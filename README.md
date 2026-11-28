@@ -1,0 +1,446 @@
+# Temporal Currency Converter
+
+A web app that converts money between currencies **and across time**. "How much is 100 USD in EUR today?" is the basic case. The app also answers questions like "What were 50 Deutsche Marks in 1975 worth in today's US dollars?", "What would £20 today have been worth in 1950?", and, as a reference tool, "Roughly what was a Venetian ducat of 1500 worth in today's money?"
+
+> **Status:** Proposal / pre-implementation. This document is the source of truth for scope and should be broken down directly into an implementation plan (see [Milestones](#milestones)). Decisions already made are recorded in [§9 Decisions](#9-decisions). Unresolved items are in [§10 Open questions](#10-open-questions).
+
+---
+
+## 1. Goals
+
+| ID | Goal |
+|----|------|
+| G1 | Convert between any two currencies using reasonably current exchange rates. |
+| G2 | Let either side of the conversion be pinned to a specific year, so users can reason about value over time (inflation + historical exchange rates). |
+| G3 | Support an exhaustive currency list, including currencies that no longer exist (e.g. DEM, FRF, ITL, Soviet ruble, pre-decimal GBP). Go back as far as the data allows, as early as the 15th century or before, and clearly mark how reliable the data is. |
+| G4 | Make that large list easy to navigate, with year-aware filtering, quick search, and an advanced browse/search dialog. |
+| G5 | Make every currency recognizable at a glance through an icon plus supporting text. |
+| G6 | Work equally well on mobile and desktop. |
+| G7 | Work as seamlessly as is reasonable in offline environments. |
+| G8 | Be transparent. Every result can be traced step by step, including its data sources and how reliable they are. |
+
+## 2. Non-goals (v1)
+
+- Real-time / intraday rates or trading use cases. Daily granularity is enough for "current". **Yearly** granularity is enough for historical, except for high-inflation periods (see F11).
+- Cryptocurrencies. These are out of scope.
+- User accounts, saved history synced across devices. Local persistence only.
+- Sub-national or private currencies (company scrip, local currencies), unless trivially available.
+- Financial-grade accuracy guarantees. Historical figures are estimates based on the most reliable data and are presented as such.
+
+## 3. Glossary
+
+- **Currency**: A monetary unit with an identity (code, name, issuer) and a validity period. Example: `DEM`, 1948–2001.
+- **Unit of account**: A currency that existed for reckoning but had no (or few) physical coins, e.g. the *livre tournois* or the pound sterling before 1489. It is modeled as a currency with `kind: 'account'`.
+- **Denomination system**: How a currency's units subdivide. It may be non-decimal, e.g. pre-1971 GBP: £1 = 20 shillings (s), 1s = 12 pence (d).
+- **Lineage**: The graph of currencies that succeed each other in an economy, connected by fixed conversion ratios. Example: `FRF (old franc) → FRF (new franc, 1960, 100:1) → EUR (1999, 6.55957:1)`. It is a graph, not a chain, because currencies can merge (EUR has many predecessors) and split (the ruble after 1991).
+- **Redenomination**: A succession event with a fixed legal ratio, such as a currency reform or euro adoption.
+- **Pinned period**: The point in time one side of a conversion is anchored to. Normally a year. It can be a year-month for high-inflation periods (F11). If a side has no pin, it means "now".
+- **Price index**: A per-economy, per-period deflator (normally CPI, or a reconstructed price series for early periods) used to move value through time.
+- **Reliability tier**: A grade attached to every data point and carried through to every result (see §6.3).
+- **High-inflation episode**: A curated period for a given economy where annual averages are misleading (see F11).
+
+---
+
+## 4. Functional requirements
+
+### 4.1 Conversion
+
+| ID | Requirement |
+|----|-------------|
+| F1 | The user picks a **source** currency + amount and a **target** currency. The result is computed once both currencies are selected, and recomputes whenever the amount, a currency, or a pin changes. |
+| F2 | Each side has an optional **pin** (year, or year-month where F11 applies). Unpinned means "current". |
+| F3 | Amounts can be entered on either side. Editing the target recomputes the source (bidirectional). |
+| F4 | A **swap** control exchanges the two sides, including their pins. |
+| F5 | The result shows a short **explanation of the calculation path**, e.g. "100 DEM (1975) → inflated via German CPI 1975→1998 → 1.95583 DEM/EUR → inflated via Eurozone HICP 1999→2026 → USD at today's rate". It is a collapsible disclosure. Each step shows its source and reliability tier. |
+| F6 | When a pinned year is outside a currency's validity period, the app either offers to use the lineage successor/predecessor automatically (default) or shows a clear message. |
+| F7 | When the data needed for a calculation is missing, interpolated, or low-tier, the result is flagged with a visible **reliability indicator** (the lowest tier used in any step) and a note. |
+| F8 | The date and source of the rates in use are always visible (e.g. "Rates: Frankfurter, 2026-11-27"). |
+| F9 | A **method toggle** switches between "inflate then convert" (default) and "convert then inflate" (§4.2). An optional side-by-side view shows both results and how much they differ. |
+| F10 | **Denomination-aware input/output** *(deferred, M6)*: Currencies with non-decimal denomination systems (e.g. £sd, Dutch guilders/stuivers/penningen, livres/sols/deniers) can be entered and displayed in their native sub-units (e.g. `£2 7s 6d`). The explanation shows the sub-unit arithmetic, e.g. "£2 7s 6d = 2 + 7/20 + 6/240 = £2.375". Decimalisation events are also covered (e.g. 1971 UK: 1 new penny = 2.4d). |
+| F11 | **High-inflation handling**: When a pin falls inside a curated high-inflation episode, the result is flagged. The user is prompted to (a) use the nearest stable year *before the episode* (not just the previous year, since episodes often span several years) or (b) switch to finer granularity (monthly, or daily where available). The finer data is downloaded on demand and cached for offline use (U8). See §6.4. |
+
+### 4.2 Calculation model
+
+When both sides are pinned to different periods, the order of the steps changes the result. Both orders are supported (F9). The default is fixed so that behavior is deterministic.
+
+**Default: "inflate then convert"**
+
+1. Start with amount `A` in currency `X` at period `P1`. If `X` was not valid in `P1`, resolve it through `X`'s lineage to the currency valid in `P1` (F6).
+2. Move `A` through time from `P1` to `P2` using the price index of `X`'s economy. Follow `X`'s lineage across redenominations (applying fixed ratios) to the currency valid in `P2`, called `X'`.
+3. Convert `X'` → target currency `Z` at the `P2` exchange rate. If `Z` was not valid in `P2`, resolve through `Z`'s lineage (see "Merge predecessors" below).
+
+This answers "what is this money worth in its own economy at `P2`, expressed in the target currency?" It reflects the source economy's inflation.
+
+**Alternative: "convert then inflate"**
+
+1. Convert `X` → `Z` using the exchange rate for `P1`. If `Z` did not exist in `P1`, convert to `Z`'s **lineage predecessor** valid in `P1`, called `Z₀`.
+2. Move the amount through time from `P1` to `P2` using the price index of `Z`'s economy, following `Z`'s lineage from `Z₀` to `Z`.
+
+This answers "what was this money worth in the target currency back then, and what is that worth in the target currency at `P2`?" It reflects the target economy's inflation.
+
+**Rules**
+
+- Within a lineage, redenominations are exact fixed ratios. They are never market rates.
+- If `P1 == P2`, there is no inflation step, only the FX step for that period. Both methods give the same result.
+- Historical FX uses **annual average** rates (monthly within high-inflation episodes).
+- When no direct rate exists between two currencies in a period, use a **cross rate via a hub** (USD from the 20th century, GBP in the 19th century, and a bullion bridge before that, see below). The hub used appears in the explanation.
+- **Bullion bridge (pre-modern):** Before reliable market FX series exist, rates are derived from each currency's official silver (or gold) content per unit in that period. The result is marked tier C or lower.
+- **Merge predecessors:** When a currency has several predecessors (e.g. EUR from DEM, FRF, ITL…), the app picks one. It uses the predecessor in the source currency's own lineage when there is one, otherwise the link marked `primary`. The user can override this choice in the explanation panel.
+  - **EUR:** The primary predecessor is the basket-unit series: **ECU** (`XEU`, 1979–1998, converted 1:1 to EUR) and before that the **EUA** (European Unit of Account, 1975–1978, 1:1 with the ECU at its introduction). The price index for this period is a synthetic Eurozone index built from national CPIs, weighted by the basket weights. It is tier B where official back-calculated HICP exists, otherwise tier C. Before the basket units existed, there is no default for EUR, and the user must pick a national predecessor (e.g. DEM).
+- Price index gaps of 5 years or fewer are linearly interpolated and flagged (F7). Larger gaps make the calculation unavailable for that path, and the app says which data is missing.
+- Every step records `{ operation, inputs, output, source, tier }`. The explanation (F5) and the reliability indicator (F7) are derived from these records.
+
+### 4.3 Currency selection
+
+| ID | Requirement |
+|----|-------------|
+| S1 | Each side has a compact **quick picker**, a combobox with type-ahead search by code, name, country, or symbol (e.g. typing `mark`, `DEM`, `Germany`, or `₰` all find DEM). |
+| S2 | The quick picker shows **favorites/recents** first, then the rest grouped (Current / Historical, or by region). |
+| S3 | When a side has a pinned year, its list is **filtered to currencies valid in that year**. A toggle lets users show all. |
+| S4 | A top-level **advanced search dialog** shows a responsive **card grid**. It includes filters for region, status (current/historical), era/year range, type (national, monetary union, colonial, unit of account, etc.), and minimum reliability tier. It has sort options (name, code, start year). |
+| S5 | Each card shows the icon, name, code, symbol, issuer/country, validity years, successor/predecessor if any, and the data coverage range with its reliability. Selecting a card assigns it to the active side. |
+| S6 | Pickers are fully keyboard-accessible and screen-reader friendly (ARIA combobox/listbox/dialog patterns). |
+
+### 4.4 Currency iconography
+
+| ID | Requirement |
+|----|-------------|
+| I1 | Every currency shows a **generated glyph badge** (currency symbol or code on a colored disc). When a **primary icon** exists, it is shown next to the badge. The primary icon is a dedicated image (coin/note photo or illustration) if there is one, otherwise the issuer flag (historical flag for the right era if available). If there is neither, the badge appears alone. |
+| I2 | Icons always appear alongside text (code + name). Color or images are never the only identifier. |
+| I3 | Icons are small (SVG preferred, otherwise optimized WebP), lazily loaded in large lists, and have alt text. |
+| I4 | All imagery has a recorded source and license (see §6.3). |
+
+### 4.5 General UX
+
+| ID | Requirement |
+|----|-------------|
+| U1 | Mobile-first responsive layout. On narrow screens the sides stack vertically. On wide screens they sit side by side. |
+| U2 | Year pin control: a toggle plus year input/slider, bounded by the data available for that currency. The slider track is **shaded by reliability tier** so users can see where the data gets thin before they pick a year. High-inflation episodes are marked on the track. |
+| U3 | Number formatting follows the user's locale (`Intl.NumberFormat`). Currency-specific decimals apply (e.g. JPY has 0). It can be optionally customized in settings (U9). |
+| U4 | Current state is reflected in the URL (`?from=DEM&fromYear=1975&amount=50&to=USD&method=itc`) so conversions are shareable and bookmarkable. |
+| U5 | Favorites, recents, and last-used conversion persist in `localStorage`. |
+| U6 | Light and dark themes follow the system preference. There is also an unobtrusive in-UI toggle, with the choice persisted. |
+| U7 | Works offline after the first load, using cached data (PWA). Stale data is labeled as such, e.g. "Rates from 2026-11-20 (offline)". |
+| U8 | **Offline data packs:** Data that loads on demand (deep-history tables, high-inflation detail series, bespoke icons) is cached once fetched. Settings offer "Download everything for offline use" with the size shown first. |
+| U9 | **Settings panel**: number format override, default conversion method (F9), theme, offline data packs (U8), and minimum reliability tier shown in lists. Settings persist in `localStorage`. |
+
+---
+
+## 5. Architecture
+
+### 5.1 Stack
+
+| Concern | Choice | Notes |
+|---------|--------|-------|
+| Language | TypeScript (strict) | Shared types between the data pipeline and the app. |
+| Framework | **SvelteKit** (Svelte 5, runes) | `adapter-static`. The app can be fully static. |
+| Build | Vite | |
+| PWA | `@vite-pwa/sveltekit` (Workbox) | Precache the app shell and core data. Runtime-cache data packs. |
+| Styling | Scoped Svelte styles + CSS custom properties for design tokens | No heavy UI kit. Small in-house component library. |
+| Unit tests | Vitest | The conversion engine needs heavy coverage. |
+| Component tests | Vitest + @testing-library/svelte | |
+| E2E | Playwright | Mobile and desktop viewports, plus an offline scenario. |
+| Lint/format | ESLint + Prettier + svelte-check | Enforced in CI. |
+| Package manager | pnpm | |
+
+### 5.2 Module layout (proposed)
+
+```
+src/
+  lib/
+    domain/              # Pure TS, no Svelte imports
+      types.ts           # Currency, LineageLink, PriceIndex, FxSeries, Period, Step, ConversionRequest/Result
+      period.ts          # Year / year-month periods, comparisons, episode lookup
+      lineage.ts         # Lineage graph: resolve currency valid at P, fixed-ratio hops, merge predecessor choice
+      denominations.ts   # Non-decimal sub-unit parsing/formatting/arithmetic (F10)
+      inflation.ts       # Index lookups, interpolation, tier propagation
+      fx.ts              # Rate lookup (current + historical), hub cross rates, bullion bridge
+      convert.ts         # Both §4.2 methods; returns result + Step[]
+      reliability.ts     # Tier definitions, min-tier aggregation
+    data/
+      loader.ts          # Fetch/cache datasets + data packs; current-rate fallback chain
+      catalog.ts         # Currency catalog queries: search, filter by year/region/tier
+    stores/              # Svelte state (selection, pins, method, favorites, settings, URL sync)
+    components/
+      primitives/        # Button, Combobox, Dialog, Card, YearInput, Icon, TierBadge...
+      CurrencyPicker/    # Quick picker (S1–S3)
+      CurrencyBrowser/   # Advanced search dialog + card grid (S4–S5)
+      ConversionSide/    # One side: picker + amount + pin
+      YearPin/           # Tier-shaded slider + episode markers (U2)
+      Explanation/       # F5 calculation path + method toggle (F9)
+      Settings/          # U9
+  routes/
+    +page.svelte         # Main converter
+    about/sources/       # Attributions + data methodology (§6.3)
+scripts/
+  data/                  # Build-time pipeline: fetch, normalize, validate, emit JSON
+  rates/                 # Daily current-rate snapshot job (§6.5)
+static/
+  data/
+    core/                # Catalog, lineage, modern FX + CPI (precached)
+    packs/               # Per-era / per-region deep history, episode detail series (on demand)
+    rates/latest.json    # Daily snapshot
+  icons/currencies/      # Icon assets
+```
+
+Principle: everything in `lib/domain` is pure and framework-free, so it can be unit-tested exhaustively and reused (e.g. later in a CLI or API).
+
+### 5.3 Data flow
+
+- **Build time:** `scripts/data` pulls the source datasets (§6.2), normalizes them into the app's schema, validates them (schema + invariants such as "lineage ratios exist", "every currency has an icon", and "every data point has a tier and source"), and writes versioned JSON. Output is split into **core** (precached) and **packs** (lazy).
+- **Daily:** `scripts/rates` produces `rates/latest.json` (§6.5).
+- **Runtime:** The app loads core data. It fetches the current-rate snapshot from the same origin. Packs load when a pin or browse filter needs them, and are then cached (U8).
+
+---
+
+## 6. Data
+
+### 6.1 Data model (sketch)
+
+```ts
+type CurrencyId = string;     // ISO 4217 where available, else namespaced e.g. "X-LIVRE-TOURNOIS"
+type Year = number;           // may be < 1500; negative for BCE if ever needed
+type Period = { year: Year; month?: 1|2|3|4|5|6|7|8|9|10|11|12 };
+type Tier = 'A' | 'B' | 'C' | 'D';   // see §6.3
+
+interface Currency {
+  id: CurrencyId;
+  iso?: string;               // "DEM"
+  isoNumeric?: string;
+  name: string;               // "Deutsche Mark"
+  aliases: string[];          // search terms
+  symbol?: string;            // "DM"
+  minorUnits: number;         // decimals for modern decimal display
+  denominations?: Denomination[]; // non-decimal systems (F10)
+  issuers: string[];          // ISO 3166 (incl. historical codes like "DD", "SU") or namespaced polities
+  region: Region;
+  validFrom: Year;
+  validTo?: Year;             // undefined = current
+  kind: 'national' | 'union' | 'colonial' | 'account' | 'other';
+  economy: EconomyId;         // which price index applies
+  icon: IconRef;
+}
+
+interface Denomination {      // ordered largest → smallest
+  name: string;               // "shilling"
+  symbol?: string;            // "s"
+  perParent: number;          // 20 shillings per pound
+}
+
+interface LineageLink {       // predecessor -> successor
+  from: CurrencyId;
+  to: CurrencyId;
+  date: Period;
+  ratio: number;              // units of `from` per 1 unit of `to`
+  primary?: boolean;          // default predecessor when `to` has several (§4.2)
+  source: SourceId;
+}
+
+interface PriceIndex {
+  economy: EconomyId;
+  annual: Record<Year, { value: number; tier: Tier }>;
+  source: SourceId;
+}
+
+interface FxSeries {          // vs. hub; hub varies by era
+  currency: CurrencyId;
+  hub: CurrencyId | 'XAG' | 'XAU';
+  annual: Record<Year, { value: number; tier: Tier }>;
+  source: SourceId;
+}
+
+interface InflationEpisode {  // F11
+  economy: EconomyId;
+  from: Period; to: Period;
+  peakMonthlyRate?: number;
+  stableAnchor: Year;         // suggested year before the episode
+  detailPack?: PackId;        // monthly/daily series, loaded on demand
+}
+```
+
+### 6.2 Historical data sources (to be validated in M0 / M5)
+
+| Need | Candidates | Era | Notes |
+|------|-----------|-----|-------|
+| Historical FX (annual, modern) | World Bank `PA.NUS.FCRF`, IMF IFS, FRED / Bank of England series, ECB SDW | about 1950+ | Broad coverage, generally tier A–B. |
+| Historical FX (long-run) | Clio Infra "Exchange rates to UK£ / US$", Global Financial Data (paid), Denzel *Handbook of World Exchange Rates 1590–1914* (print) | about 1500–1950 | Clio Infra is open. Coverage is uneven. Tier B–C. |
+| Bullion content | Clio Infra "Silver content of currencies", Allen–Unger Global Commodity Prices DB | pre-1800 | Feeds the bullion bridge. Tier C–D. |
+| Price indices (modern) | World Bank CPI `FP.CPI.TOTL`, OECD, national statistics offices | 1960+ | Tier A. |
+| Price indices (long-run) | Bank of England *A Millennium of Macroeconomic Data* (UK CPI 1209–2016, OGL), MeasuringWorth (check terms), Jordà-Schularick-Taylor Macrohistory DB, Global Price and Income History Group (UC Davis) | 1200s–1960 | Strongest for UK, US, NL, FR, ES, IT. Tier B–D. |
+| High-inflation detail | National statistics archives, academic reconstructions (e.g. Weimar monthly WPI/CPI, Hungarian pengő 1945–46), IMF country reports | episode-specific | Monthly where possible. Hand-curated. |
+| Currency catalog | ISO 4217 current + historic lists (List One / List Three), Wikidata (CC0) for pre-ISO currencies and succession | all | |
+| Euro fixed rates | Council Regulation (EC) 2866/98 and later accession regulations | 1999+ | Exact, tier A. |
+| Flags | `flag-icons` (MIT) for current. Wikimedia Commons for historical (per-file license). | | |
+| Coin/note imagery | Wikimedia Commons, Numista (check terms) | | Per-asset attribution required. |
+
+### 6.3 Data governance and reliability
+
+Every data point carries a **tier**. Each result shows the lowest tier used in any of its steps.
+
+| Tier | Meaning | Typical examples | UI treatment |
+|------|---------|------------------|--------------|
+| A | Official / exact | Legal fixed ratios, modern central-bank FX, national CPI | No flag |
+| B | Authoritative reconstruction | Central-bank or academic long-run series (e.g. BoE millennium dataset post-1700) | Subtle badge |
+| C | Estimated | Sparse sources, bullion-bridge FX, early price baskets | Visible warning + note |
+| D | Rough / reference only | Interpolated across gaps, very early medieval estimates, hyperinflation annual averages | Prominent warning, "order of magnitude only" wording |
+
+- Every dataset and asset records `source`, `license`, `retrievedAt`, and `url` in a manifest. An **Attributions & Methodology** page (`/about/sources`) is generated from it.
+- Data is split by era/region so deep history never slows down the common case (N1).
+
+### 6.4 High-inflation episodes
+
+Is prompting the user to use the previous year sufficient? **No, not on its own.** Many episodes lasted several years, so the previous year is often also distorted. Examples (to be curated and validated):
+
+| Economy | Approx. episode | Notes |
+|---------|-----------------|-------|
+| Germany | 1921–1923 | Peak 1923. Monthly and some daily data exist. Rentenmark reform 1923 (10¹² : 1). |
+| Austria, Hungary, Poland | 1921–1924 | Post-WWI. Several redenominations. |
+| Greece | 1941–1944 | Wartime. |
+| Hungary | 1945–1946 | Worst recorded hyperinflation (pengő → forint). |
+| China | 1947–1949 | |
+| Argentina, Brazil, Peru, Bolivia, Nicaragua | 1970s–1994 | Long *high*-inflation periods (often 100 %+/yr for years) with brief hyperinflation peaks and multiple redenominations. |
+| Yugoslavia | 1992–1994 | |
+| Former Soviet states | 1992–1995 | |
+| Zimbabwe | 2007–2009 | Official data ends mid-2008. Later data is estimated (tier D). |
+| Venezuela | 2016–present | Ongoing. Official data is irregular. |
+
+Approach:
+1. **Curate episodes** (`InflationEpisode`) using a threshold, e.g. annual inflation above 100 %, extended to the surrounding high-inflation years. The threshold is applied in the pipeline and then reviewed by hand.
+2. **Suggest the stable anchor**: the last year before the episode began, not simply the previous year.
+3. **Offer finer granularity**: a per-episode detail pack with monthly (or daily, where it exists) FX and price series. It is downloaded on request and cached (U8). Pins inside episodes can then be year-month.
+4. Where no finer data exists, keep the annual figure but mark it tier D with an explicit note.
+
+### 6.5 Current rates provider
+
+Options researched (Nov 2026). Limits are from the providers' pricing pages. Redistribution terms **must be confirmed in each provider's ToS during M0**, because a public snapshot counts as redistribution.
+
+Because the snapshot job runs **once a day from CI**, it uses only about 30–60 requests/month per source. Even the smallest free tiers are enough for volume. The deciding factors are **license terms** (commercial use, redistribution) and **data quality**, not quotas. Keys live in CI secrets and never reach the client.
+
+**Keyless**
+
+| Option | Coverage | Terms / limits | Fit |
+|--------|----------|----------------|-----|
+| **Frankfurter** (`api.frankfurter.dev`) | 219 currencies, blended from about 112 central banks + BIS/IMF. Outlier screening and official pegs are applied. Daily. USD history back to 1948. | No key. Rate-limited without a fixed quota. No uptime guarantee. Code is MIT and self-hostable. Data is subject to each provider's terms. | **Primary.** Official sources and a transparent methodology. |
+| **fawazahmed0/exchange-api** (jsDelivr + Cloudflare Pages mirror) | 200+ (incl. crypto/metals, filtered out). Daily. Dated snapshots from 2024. | No key. **CC0** (public domain). No rate limits. Author asks clients to implement the mirror fallback. | **Fallback.** See below. |
+| ExchangeRate-API open access (`open.er-api.com`) | ~160. Daily. | Attribution link required. **Redistribution not allowed.** 429 lockout for 20 min. | Poor fit. Its terms don't allow publishing a cached snapshot. |
+
+**Keyed (free tier → first paid tier)**
+
+| Provider | Free tier | First paid tier | Coverage | Notes |
+|----------|-----------|-----------------|----------|-------|
+| **CurrencyBeacon** | 5,000 req/mo, hourly | $10/mo: 50k, 15 min | Broad fiat | Most generous free tier. Commercial use is listed as a feature, but confirm per plan. |
+| **ExchangeRate-API** (keyed) | 1,500 req/mo, daily | $10/mo: 30k, hourly, 30+ yrs history | ~161–165 | Simple, established. Check whether the keyed tiers allow redistribution. |
+| **Open Exchange Rates** | 1,000 req/mo, hourly, **USD base only** | $12/mo: 10k, any base | 200+ | Long-running and widely used. A USD-only base is fine for us (cross rates). Terms are in its T&C/Acceptable Use pages. |
+| **currencyapi.com** | 300 req/mo, daily, **private use only** | $12.99/mo: 15k, hourly, commercial | 171 fiat | The free tier is ruled out for a public app. Paid is fine. |
+| **Fixer** (apilayer) | 100 req/mo, hourly | $14.99/mo: 10k, any base | ~174 | The free tier is likely restricted to an EUR base. apilayer siblings (currencylayer, exchangerate.host) have similar 100/mo tiers. |
+
+**What fawazahmed0 adds over Frankfurter**
+- **Independent failure domain.** It is a different maintainer, different infrastructure (jsDelivr npm CDN + Cloudflare Pages), and different upstream data. An outage or rate-limit at Frankfurter doesn't affect it.
+- **Clear license.** The data is CC0, so republishing it in our snapshot raises no license questions. Frankfurter's blend is presumably fine, but its data is "subject to each provider's terms".
+- **No rate limits** and static files on a CDN. This matters if the client ever fetches directly (§10 Q4), because Frankfurter's public API is rate-limited.
+- **Possible coverage gaps filled.** It includes some currencies central banks don't publish daily (e.g. heavily controlled or sanctioned currencies), which Frankfurter may lack. This needs verifying in M0.
+- **Trade-offs:** Its upstream sources aren't documented, there's no outlier screening, and it depends on a single maintainer. Values from it are therefore **tier B** in the snapshot, versus tier A for Frankfurter, and are used only to fill gaps or when Frankfurter fails.
+
+**Recommendation: same-origin daily snapshot, no client-side third-party calls by default.**
+- A scheduled CI job (daily, after the ECB/central-bank publish window) fetches from **Frankfurter**. On failure or missing currencies it fills from **fawazahmed0/exchange-api**. It records per-currency source and date, validates sanity (e.g. day-over-day jumps above X % are flagged for review), and deploys `rates/latest.json`.
+- The client reads only the same-origin snapshot. This means there are no CORS or key issues, no privacy leakage to third parties, it works offline, and there is one source of truth for F8.
+- Optional enhancement: if the snapshot is more than 48 h old, the client may query Frankfurter directly.
+- If a keyed provider is added later (§10 Q5), the same job calls it with a key held in CI secrets. No proxy is required. Shortlist: **CurrencyBeacon** (most generous free tier) or **Open Exchange Rates** (most established), pending ToS review for redistribution.
+
+---
+
+## 7. Non-functional requirements
+
+| ID | Requirement |
+|----|-------------|
+| N1 | **Performance:** Initial JS under ~100 KB gzipped. Initial (core) data under ~150 KB gzipped. Deep history, episode detail, and icons load lazily. LCP under 2.5 s on mid-range mobile on 4G. |
+| N2 | **Accessibility:** WCAG 2.2 AA. Full keyboard operation. Meets the contrast requirements. Supports reduced motion. Reliability tiers are conveyed by text/icon as well as color. |
+| N3 | **Correctness:** The conversion engine has ≥ 95 % line coverage plus golden tests against known reference values (e.g. euro fixed rates, BoE/BLS inflation calculators, MeasuringWorth-style references), covering both methods. |
+| N4 | **Resilience:** If the snapshot can't be loaded, the app falls back to the precached copy with a visible notice. It never shows a blank result. |
+| N5 | **Maintainability:** The data pipeline is re-runnable and idempotent. Rates refresh daily. Historical datasets refresh on a slower schedule (monthly) via PR. |
+| N6 | **Browser support:** The last 2 versions of evergreen browsers, plus iOS Safari 16+. |
+
+---
+
+## 8. Hosting and CI
+
+- Static hosting (e.g. Cloudflare Pages, Netlify, or GitHub Pages).
+- CI on each PR: install, lint, type-check, unit, build, e2e (Playwright, mobile and desktop projects, offline scenario).
+- Scheduled workflows:
+  - **Daily:** rates snapshot (§6.5) → validate → deploy.
+  - **Monthly:** regenerate historical datasets → open a PR with a diff summary for review.
+
+---
+
+## 9. Decisions
+
+| # | Topic | Decision |
+|---|-------|----------|
+| D1 | Two-pin semantics | Default is **inflate then convert**. The **convert then inflate** toggle ships in v1 (F9, §4.2). |
+| D2 | Historical depth | Go **as far back as data allows** (15th century or earlier). Reliability is clearly marked (§6.3). Modern era (about 1900+) ships first. Deep history is a deferred phase (M5). |
+| D3 | "Exhaustive" scope | All ISO 4217 current + historic codes, plus notable pre-ISO currencies and units of account, added as data allows. |
+| D4 | Sub-units / pre-decimal | Denomination-aware entry and display with transparent sub-unit arithmetic (F10). Deferred to M6. Decimal entry works until then. |
+| D5 | Hyperinflation | Curated episodes, a stable-anchor suggestion, and on-demand monthly/daily detail packs (F11, §6.4). |
+| D6 | Live rates provider | Daily same-origin snapshot from Frankfurter with a fawazahmed0/exchange-api fallback (§6.5). Keyed providers are optional (§10 Q5). |
+| D7 | Icon sourcing | Flags + generated glyph badges for everything. Bespoke coin/note images for about 20–30 notable legacy currencies. |
+| D8 | Crypto | Out of scope. |
+| D9 | Merge predecessors | Use the source currency's own lineage first, otherwise the `primary` link. For EUR, the primary is the ECU/EUA series with a synthetic Eurozone index. It is shown in the explanation and can be overridden (§4.2). |
+| D10 | Icon layout | A glyph badge is always shown. A primary icon (dedicated image, otherwise flag) appears next to it when available (I1). |
+
+## 10. Open questions
+
+1. **Pre-modern economies:** Price indices are city- or region-based before nation-states (e.g. Amsterdam, Antwerp, Florence). Should "economy" map to these regions explicitly? *Proposed: yes. `EconomyId` can be a city/region with a validity range.*
+2. **Bullion bridge vs market rates:** When both a market rate and a silver-content-derived rate exist pre-1800, which wins? *Proposed: market rate, with the bullion figure shown as a cross-check.*
+3. **Episode threshold:** Should the threshold be annual inflation above 100 % or the Cagan definition (above 50 %/month)? *Proposed: above 100 %/yr to catch long high-inflation periods. Cagan peaks are marked within them.*
+4. **Snapshot staleness:** At what age does the client fetch Frankfurter directly, if at all? *Proposed: 48 h, and only when online.*
+5. **Keyed provider:** Should a keyed provider be added to the daily snapshot job as a third source, for coverage or as a cross-check (§6.5)? *Proposed: not for v1. Revisit if the M0 coverage check finds gaps that neither free source fills.*
+
+---
+
+## Milestones
+
+Each milestone should produce shippable increments and maps cleanly to plan phases.
+
+### M0: Foundations and data spike
+- Scaffold SvelteKit + TS + Vite + PWA plugin + ESLint/Prettier + Vitest + Playwright + CI.
+- Spike the modern data sources (§6.2) and the rates snapshot job (§6.5). Confirm coverage and licenses.
+- Define the domain types (`lib/domain/types.ts`), tiers, and JSON schemas. Resolve the open questions in §10 as far as they affect M1–M2.
+- **Exit:** Repo builds and tests in CI. The daily snapshot job runs. Source decisions recorded.
+
+### M1: Core converter (current rates only)
+- Data pipeline v1: catalog of current ISO currencies. Daily rate snapshot.
+- `fx.ts` and `convert.ts` (no time dimension).
+- UI: two `ConversionSide`s, quick picker (S1–S2), swap, bidirectional entry, locale formatting, URL state, source/date display (F8).
+- **Exit:** A usable current-rate converter is deployed, mobile and desktop.
+
+### M2: Time dimension (modern era, about 1900+)
+- Pipeline: historical ISO currencies, lineage graph (incl. euro fixed rates and merges), CPI indices, annual FX, tiers.
+- `period.ts`, `lineage.ts`, `inflation.ts`, `reliability.ts`. Both §4.2 methods with step records.
+- UI: year pins with tier-shaded slider (F2, U2), year-filtered lists (S3), explanation panel + method toggle (F5, F9), validity handling (F6), reliability indicator (F7).
+- **Exit:** Golden tests pass for a reference set of cross-era conversions under both methods.
+
+### M3: Browse, identify, settings
+- Advanced search dialog with card grid, filters (incl. tier), and sorting (S4–S5).
+- Icon system with fallback chain (I1–I4). Flags + generated badges for all currencies. Bespoke images for the priority set.
+- Favorites/recents (S2, U5). Settings panel (U3, U6, U9).
+- **Exit:** Every currency in the catalog has an icon and a card. The accessibility audit passes.
+
+### M4: Offline, polish, resilience
+- PWA offline (U7), data packs infrastructure + "download everything" (U8), theming toggle (U6), performance budget enforcement (N1), Attributions & Methodology page (§6.3).
+- Monthly historical refresh workflow (N5).
+- **Exit:** Lighthouse ≥ 90 across categories on mobile. The offline e2e scenario passes.
+
+### M5: Deep history (deferred)
+- Pre-1900 currencies and units of account. Long-run price indices and FX (Clio Infra, BoE millennium dataset, GPIH, etc.). Bullion bridge. Region-based economies.
+- Packs split by era/region.
+- **Exit:** Reference conversions (e.g. 1700 GBP → today, 1600 Dutch guilder → GBP) match published estimates within documented tolerances. Every result shows the correct tier.
+
+### M6: Sub-units and high-inflation detail (deferred)
+- Denomination systems + native entry/display + sub-unit explanations (F10).
+- Curated high-inflation episodes, stable-anchor prompts, monthly/daily detail packs, year-month pins (F11, §6.4).
+- **Exit:** £sd round-trips correctly. Weimar 1923 and Hungary 1946 conversions work at monthly granularity with appropriate warnings.
+
+### Post-v1 ideas
+- Alternative deflators (wages, GDP per capita) as in MeasuringWorth's "relative worth" measures.
+- Chart of a value over time across a year range, with tier shading.
+- CLI or JSON API reusing `lib/domain`.
