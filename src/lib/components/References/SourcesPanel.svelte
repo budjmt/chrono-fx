@@ -1,0 +1,551 @@
+<script lang="ts">
+	import { displayCode, normalize } from '#lib/data/catalog.js';
+	import {
+		CONTEXT,
+		GROUPS,
+		LINEAGE_SOURCE_TIER,
+		type SourceGroup
+	} from '#lib/data/source-context.js';
+	import { onMount } from 'svelte';
+	import type { History, LineageLink, Reference, Source, Tier } from '#lib/domain/types.js';
+	import { inText, reference, refFor, sortKey, type Run } from '#lib/format/citation.js';
+	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
+	import { worstTier } from '#lib/domain/reliability.js';
+
+	interface Props {
+		/** Catalog and current-rate sources (always available). */
+		sources: Source[];
+		/** Historical data; loaded on demand when the panel opens. */
+		history?: History;
+		/** Called when the panel opens, so the page can load the history data. */
+		onopen?: () => void;
+	}
+
+	let { sources, history, onopen }: Props = $props();
+
+	let open = $state(false);
+	let query = $state('');
+
+	interface Entry {
+		key: string;
+		group: SourceGroup;
+		ref?: Reference;
+		name: string;
+		context: string;
+		/** Lineage links citing this source, shown under it. */
+		links?: LineageLink[];
+		/**
+		 * Several citations of one source (e.g. Wikipedia articles, ISO 4217 amendments), listed
+		 * under the source's heading, each with its own link and the changes it supports.
+		 */
+		usages?: Usage[];
+		/**
+		 * Several data sets or reports from one publisher in the same subsection (e.g. the World
+		 * Bank's CPI and GDP series), listed under the publisher's name.
+		 */
+		parts?: Entry[];
+		/** Confidence values from this source get, and where it differs. */
+		tier: Tier;
+		tierNote?: string;
+		/** Extra references the entry's links rest on. */
+		also?: Reference[];
+		/** Normalised text the search runs over: citation plus context. */
+		haystack: string;
+	}
+
+	interface Usage {
+		key: string;
+		ref?: Reference;
+		name: string;
+		links: LineageLink[];
+		also: Reference[];
+		haystack: string;
+	}
+
+	/** A reference without its leading author, for an entry listed under that author. */
+	const withoutAuthor = (r: Reference): Run[] => {
+		const runs = reference(r);
+		const head = r.author?.replace(/\.?$/, '.');
+		const first = runs[0];
+		if (!head || !first || first.url || !first.text.startsWith(head)) return runs;
+		return [{ text: first.text.slice(head.length).trimStart() }, ...runs.slice(1)];
+	};
+
+	const runsText = (runs: Run[]) => runs.map((r) => r.text).join('');
+	const ratio = (l: LineageLink) =>
+		l.ratio >= 1
+			? `1 ${displayCode(l.to)} = ${l.ratio.toLocaleString('en')} ${displayCode(l.from)}`
+			: `1 ${displayCode(l.from)} = ${(1 / l.ratio).toLocaleString('en', { maximumSignificantDigits: 6 })} ${displayCode(l.to)}`;
+	const linkLine = (l: LineageLink) =>
+		`${displayCode(l.from)} → ${displayCode(l.to)} (${l.date}): ${ratio(l)}`;
+
+	const entries: Entry[] = $derived.by(() => {
+		const out: Entry[] = [];
+		const seen = new Set<string>(); // eslint-disable-line svelte/prefer-svelte-reactivity
+		const add = (s: Source) => {
+			if (seen.has(s.id) || s.id === 'definition') return;
+			const c = CONTEXT[s.id];
+			if (!c) return; // lineage sources are listed per citation below
+			seen.add(s.id);
+			const ref = refFor(s);
+			out.push({
+				key: s.id,
+				group: c.group,
+				ref,
+				name: s.name,
+				context: c.context,
+				tier: c.tier,
+				...(c.tierNote ? { tierNote: c.tierNote } : {}),
+				haystack: normalize(
+					`${ref ? runsText(reference(ref)) + ' ' + inText(ref) : s.name} ${c.context}`
+				)
+			});
+		};
+		for (const s of sources) add(s);
+		for (const s of history?.sources ?? []) add(s);
+
+		// Merge data sources that share a publisher within a subsection under that publisher.
+		const byPublisher = new Map<string, Entry[]>(); // eslint-disable-line svelte/prefer-svelte-reactivity
+		for (const e of out) {
+			if (!e.ref?.author) continue;
+			const k = `${e.group}:${e.ref.author}`;
+			byPublisher.set(k, [...(byPublisher.get(k) ?? []), e]);
+		}
+		for (const [k, parts] of byPublisher) {
+			if (parts.length < 2) continue;
+			const author = parts[0]!.ref!.author!;
+			for (const p of parts) out.splice(out.indexOf(p), 1);
+			parts.sort((a, b) => a.ref!.title.localeCompare(b.ref!.title, 'en'));
+			out.push({
+				key: `publisher:${k}`,
+				group: parts[0]!.group,
+				name: author,
+				context: '',
+				parts,
+				tier: worstTier(parts.map((p) => p.tier)),
+				haystack: normalize(author)
+			});
+		}
+
+		// Lineage citations, grouped by source: a source cited once is one entry; a source cited
+		// several times (one Wikipedia article per currency) is one entry listing each citation.
+		const bySource = new Map<string, Map<string, LineageLink[]>>(); // eslint-disable-line svelte/prefer-svelte-reactivity
+		for (const l of history?.lineage ?? []) {
+			const cites = bySource.get(l.source) ?? new Map<string, LineageLink[]>(); // eslint-disable-line svelte/prefer-svelte-reactivity
+			const k = l.url ?? l.citation;
+			cites.set(k, [...(cites.get(k) ?? []), l]);
+			bySource.set(l.source, cites);
+		}
+		const usageOf = (k: string, links: LineageLink[]): Usage => {
+			const first = links[0]!;
+			const ref = refFor({ name: first.citation, url: first.url ?? '', ref: first.ref });
+			const notes = links.map((l) => l.note ?? '').join(' ');
+			return {
+				key: k,
+				ref,
+				name: first.citation,
+				links,
+				also: links.flatMap((l) => l.seeAlso ?? []),
+				haystack: normalize(
+					`${ref ? runsText(reference(ref)) + ' ' + inText(ref) : first.citation} ${links.map(linkLine).join(' ')} ${notes} ${links.map((l) => `${l.from} ${l.to}`).join(' ')}`
+				)
+			};
+		};
+		for (const [source, cites] of bySource) {
+			const usages = [...cites].map(([k, links]) => usageOf(k, links));
+			const tier: Tier = LINEAGE_SOURCE_TIER[source] ?? 'A';
+			if (usages.length === 1) {
+				const u = usages[0]!;
+				const context = `Ratio and date for ${u.links.map(linkLine).join('; ')}.`;
+				out.push({
+					key: `lineage:${u.key}`,
+					group: 'lineage',
+					...(u.ref ? { ref: u.ref } : {}),
+					name: u.name,
+					context,
+					links: u.links,
+					tier,
+					also: u.also,
+					haystack: u.haystack
+				});
+				continue;
+			}
+			const src = history?.sources.find((s) => s.id === source);
+			const ref = src ? refFor(src) : undefined;
+			const changes = usages.reduce((n, u) => n + u.links.length, 0);
+			const context = `${usages.length} citations supporting ${changes} currency changes.`;
+			usages.sort((a, b) =>
+				(a.ref?.title ?? a.name).localeCompare(b.ref?.title ?? b.name, 'en', { numeric: true })
+			);
+			out.push({
+				key: `lineage-source:${source}`,
+				group: 'lineage',
+				...(ref ? { ref } : {}),
+				name: src?.name ?? source,
+				context,
+				usages,
+				tier,
+				haystack: normalize(
+					`${ref ? runsText(reference(ref)) + ' ' + inText(ref) : (src?.name ?? source)}`
+				)
+			});
+		}
+		return out;
+	});
+
+	const filtered = $derived.by(() => {
+		const words = normalize(query).split(/\s+/).filter(Boolean);
+		const match = (text: string) => words.every((w) => text.includes(w));
+		const hits = !words.length
+			? entries
+			: entries.flatMap((e) => {
+					if (e.parts) {
+						const parts = e.parts.filter((p) => match(`${e.haystack} ${p.haystack}`));
+						return parts.length ? [{ ...e, parts }] : [];
+					}
+					if (!e.usages) return match(e.haystack) ? [e] : [];
+					// Keep the citations that match, with the source heading counting for all of them.
+					const usages = e.usages.filter((u) => match(`${e.haystack} ${u.haystack}`));
+					return usages.length ? [{ ...e, usages }] : [];
+				});
+		return GROUPS.map((g) => ({
+			...g,
+			items: hits
+				.filter((e) => e.group === g.id)
+				.sort((a, b) =>
+					(a.ref ? sortKey(a.ref) : a.name.toLowerCase()).localeCompare(
+						b.ref ? sortKey(b.ref) : b.name.toLowerCase()
+					)
+				)
+		})).filter((g) => g.items.length);
+	});
+
+	const total = $derived(filtered.reduce((n, g) => n + g.items.length, 0));
+
+	let details: HTMLDetailsElement | undefined = $state();
+
+	/** In-app citations link to `#source-…`: open the panel (and its data) to show the entry. */
+	function followHash() {
+		if (!location.hash.startsWith('#source-') || !details) return;
+		query = '';
+		details.open = true;
+		onopen?.();
+		const id = location.hash.slice(1);
+		const show = () => document.getElementById(id)?.scrollIntoView({ block: 'center' });
+		requestAnimationFrame(() => requestAnimationFrame(show));
+		setTimeout(show, 400);
+	}
+	onMount(() => {
+		followHash();
+		window.addEventListener('hashchange', followHash);
+		return () => window.removeEventListener('hashchange', followHash);
+	});
+
+	function toggle(e: Event) {
+		open = (e.currentTarget as HTMLDetailsElement).open;
+		if (open) onopen?.();
+	}
+</script>
+
+{#snippet runLink(run: Run)}
+	{#if run.url}
+		<!-- External reference, not an app route. -->
+		<!-- eslint-disable svelte/no-navigation-without-resolve -->
+		<a
+			href={run.url}
+			target={run.url.startsWith('#') ? undefined : '_blank'}
+			rel="noopener noreferrer"
+		>
+			{#if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
+		</a>
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
+	{:else if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
+{/snippet}
+
+<!-- A citation under its source's heading: just its own linked title (and date, if any). -->
+{#snippet title(u: Usage)}
+	{@const runs = u.ref ? reference(u.ref) : []}
+	{@const linked = runs.find((r) => r.url && !r.url.startsWith('#') && r.text !== r.url)}
+	{#if linked}
+		{@render runLink({ ...linked, text: linked.text.replace(/[.\s]+$/, '') })}{u.ref?.date &&
+		u.ref.type !== 'encyclopedia'
+			? ` (${u.ref.date})`
+			: ''}
+	{:else if u.ref}
+		{#each runs as run, i (i)}{@render runLink(run)}{/each}
+	{:else}
+		{u.name}
+	{/if}
+{/snippet}
+
+{#snippet changes(links: LineageLink[])}
+	<ul class="links">
+		{#each links as l (l.from + l.to)}
+			<li>
+				<span class="ccy">{displayCode(l.from)} → {displayCode(l.to)}</span>
+				({l.date}): {ratio(l)}
+				<TierBadge tier={l.tier} compact />
+				{#if l.note}<span class="note">{l.note}</span>{/if}
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
+<details class="sources" bind:this={details} ontoggle={toggle}>
+	<summary><span class="title">All sources</span></summary>
+	<div class="body">
+		<label class="search">
+			<span class="visually-hidden">Search sources</span>
+			<input
+				type="search"
+				bind:value={query}
+				placeholder="Search sources, e.g. “Ghana”, “ISO 4217”, “1958”, “price index”"
+				autocomplete="off"
+				spellcheck="false"
+			/>
+		</label>
+		<p class="count" aria-live="polite">
+			{total} source{total === 1 ? '' : 's'}{query.trim()
+				? ` matching “${query.trim()}”`
+				: ''}{#if !history}
+				· loading historical sources…{/if}
+		</p>
+		{#each filtered as group (group.id)}
+			<section>
+				<h3>{group.title}</h3>
+				<p class="blurb">{group.blurb}</p>
+				<ul>
+					{#each group.items as e (e.key)}
+						<li id="source-{e.key.replace(/[^a-z0-9]+/gi, '-')}">
+							{#if e.parts}
+								<p class="cite publisher">{e.name}</p>
+								<ul class="usages">
+									{#each e.parts as part (part.key)}
+										<li id="source-{part.key.replace(/[^a-z0-9]+/gi, '-')}">
+											<p class="usage">
+												{#each part.ref ? withoutAuthor(part.ref) : [] as run, i (i)}{@render runLink(
+														run
+													)}{/each}
+												<TierBadge tier={part.tier} />
+											</p>
+											{#if part.tierNote}<p class="context part">{part.tierNote}</p>{/if}
+											<p class="context part">{part.context}</p>
+										</li>
+									{/each}
+								</ul>
+							{:else}
+								<p class="cite">
+									{#if e.ref}
+										{#each reference(e.ref) as run, i (i)}
+											{#if run.url}
+												<!-- External reference, not an app route. -->
+												<!-- eslint-disable svelte/no-navigation-without-resolve -->
+												<a href={run.url} target="_blank" rel="noopener noreferrer">
+													{#if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
+												</a>
+												<!-- eslint-enable svelte/no-navigation-without-resolve -->
+											{:else if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
+										{/each}
+									{:else}
+										{e.name}
+									{/if}
+									<TierBadge tier={e.tier} />
+								</p>
+								{#each e.also ?? [] as extra, k (k)}
+									<p class="cite also">
+										{#each reference(extra) as run, i (i)}
+											{#if run.url}
+												<!-- External reference, not an app route. -->
+												<!-- eslint-disable svelte/no-navigation-without-resolve -->
+												<a
+													href={run.url}
+													target={run.url.startsWith('#') ? undefined : '_blank'}
+													rel="noopener noreferrer"
+												>
+													{#if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
+												</a>
+												<!-- eslint-enable svelte/no-navigation-without-resolve -->
+											{:else if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
+										{/each}
+									</p>
+								{/each}
+								{#if e.tierNote}<p class="context">{e.tierNote}</p>{/if}
+								{#if e.usages}
+									{@const n = e.usages.reduce((k, u) => k + u.links.length, 0)}
+									<p class="context">
+										{e.usages.length} citation{e.usages.length === 1 ? '' : 's'}, supporting {n} currency
+										change{n === 1 ? '' : 's'}{query.trim() ? ' (matching the search)' : ''}.
+									</p>
+									<ul class="usages">
+										{#each e.usages as u (u.key)}
+											<li id="source-lineage-{u.key.replace(/[^a-z0-9]+/gi, '-')}">
+												<p class="usage">
+													{@render title(u)}
+													{#each u.also as extra, k (k)}
+														<span class="see-also">
+															see also {#each reference(extra) as run, i (i)}{@render runLink(
+																	run
+																)}{/each}
+														</span>
+													{/each}
+												</p>
+												{@render changes(u.links)}
+											</li>
+										{/each}
+									</ul>
+								{:else if e.links}
+									{@render changes(e.links)}
+								{:else}
+									<p class="context">{e.context}</p>
+								{/if}
+							{/if}
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{:else}
+			<p class="empty">No sources match “{query}”.</p>
+		{/each}
+	</div>
+</details>
+
+<style>
+	.sources {
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+	}
+	summary {
+		padding: 0.55rem 0.9rem;
+		cursor: pointer;
+		font-family: var(--serif);
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+	.body {
+		padding: 0 0.9rem 0.9rem;
+		border-top: 1px solid var(--border);
+	}
+	.search input {
+		width: 100%;
+		margin-top: 0.75rem;
+		padding: 0.5rem 0.7rem;
+		border: 1.5px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--surface-2);
+		color: inherit;
+		font: inherit;
+	}
+	.search input:focus-visible {
+		outline: none;
+		border-color: var(--accent);
+	}
+	.count {
+		margin: 0.35rem 0 0;
+		font-size: 0.8rem;
+		color: var(--text-muted);
+	}
+	h3 {
+		margin: 1.6rem 0 0;
+		padding-bottom: 0.2rem;
+		border-bottom: 2px solid var(--accent);
+		font-family: var(--serif);
+		font-size: 1.2rem;
+		font-weight: 700;
+		line-height: 1.25;
+		color: var(--text);
+	}
+	section:first-of-type h3 {
+		margin-top: 1.1rem;
+	}
+	.blurb {
+		margin: 0.3rem 0 0.5rem;
+		font-size: 0.82rem;
+		color: var(--text-muted);
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	section > ul > li {
+		padding: 0.45rem 0;
+		border-top: 1px solid var(--border);
+	}
+	.cite {
+		margin: 0;
+		padding-left: 1.6em;
+		text-indent: -1.6em;
+		font-family: var(--serif);
+		font-size: 0.92rem;
+		line-height: 1.45;
+		overflow-wrap: anywhere;
+	}
+	.cite :global(.tier) {
+		margin-left: 0.4rem;
+		text-indent: 0;
+		vertical-align: 0.1em;
+	}
+	.also {
+		margin-top: 0.15rem;
+	}
+	li:target {
+		background: color-mix(in srgb, var(--accent) 12%, transparent);
+	}
+	.cite a {
+		color: inherit;
+		text-decoration-color: var(--accent-2);
+	}
+	.context,
+	.links {
+		margin: 0.2rem 0 0 1.6em;
+		font-size: 0.82rem;
+		color: var(--text-muted);
+	}
+	.publisher {
+		font-weight: 600;
+	}
+	.usages .context.part {
+		margin-left: 0;
+	}
+	.usages {
+		margin: 0.3rem 0 0 1.6em;
+	}
+	.usages > li {
+		padding: 0.3rem 0;
+		border-top: 1px dashed var(--border);
+	}
+	.usage {
+		margin: 0;
+		font-family: var(--serif);
+		font-size: 0.88rem;
+		overflow-wrap: anywhere;
+	}
+	.usage a {
+		color: inherit;
+		text-decoration-color: var(--accent-2);
+	}
+	.usages .links {
+		margin-left: 0;
+	}
+	.see-also {
+		font-size: 0.92em;
+		color: var(--text-muted);
+	}
+	.links li {
+		padding: 0.1rem 0;
+	}
+	.ccy {
+		font-family: var(--mono);
+		font-size: 0.85em;
+		font-weight: 600;
+	}
+	.note {
+		display: block;
+		font-style: italic;
+	}
+	.empty {
+		margin: 0.75rem 0 0;
+		color: var(--text-muted);
+	}
+</style>

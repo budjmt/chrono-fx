@@ -1,0 +1,210 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
+	import type { Currency } from '#lib/domain/types.js';
+	import { currencySymbol } from '#lib/format/currency.js';
+	import { symbolPattern } from '#lib/format/number.js';
+
+	interface Props {
+		id: string;
+		heading: string;
+		amount: string;
+		amountLabel: string;
+		invalid?: boolean;
+		oninput: (text: string) => void;
+		picker: Snippet;
+		/** F2: optional year pin under the picker. */
+		pin?: Snippet;
+		/** F2: the pin toggle, beside the picker. */
+		pinButton?: Snippet;
+		/** When this side is: "today" or a pinned year, shown next to the heading. */
+		when?: string;
+		/** This amount is calculated from the other side (the other one was typed). */
+		calculated?: boolean;
+		/** Colours the amount with the currency's badge colour and shows its symbol. */
+		currency?: Currency;
+		/** Places the symbol before or after the amount, as this locale writes money. */
+		locale?: string;
+	}
+
+	let {
+		id,
+		heading,
+		amount,
+		amountLabel,
+		invalid = false,
+		oninput,
+		picker,
+		pin,
+		pinButton,
+		when,
+		calculated = false,
+		currency,
+		locale
+	}: Props = $props();
+
+	const symbol = $derived(currencySymbol(currency));
+	const symbolAfter = $derived(!symbolPattern(locale, currency?.iso).before);
+</script>
+
+<section
+	class="side"
+	aria-labelledby="{id}-heading"
+	style:--hue={currency ? hueFor(currency.id) : undefined}
+>
+	<h2 id="{id}-heading">
+		{heading}{#if when}<span class="when">· {when}</span>{/if}
+	</h2>
+	<div class="picker-row">
+		<div class="picker-cell">{@render picker()}</div>
+		{@render pinButton?.()}
+	</div>
+	<div class="pin-slot">{@render pin?.()}</div>
+	<div class="amount-row">
+		<label class="visually-hidden" for="{id}-amount">{amountLabel}</label>
+		{#if symbol}<span class="symbol" class:after={symbolAfter} aria-hidden="true">
+				{symbol}
+			</span>{/if}
+		<input
+			id="{id}-amount"
+			class="amount"
+			class:has-symbol={!!symbol}
+			class:symbol-after={!!symbol && symbolAfter}
+			style:--sym-len={symbol ? [...new Intl.Segmenter().segment(symbol)].length : 0}
+			type="text"
+			inputmode="decimal"
+			autocomplete="off"
+			spellcheck="false"
+			aria-invalid={invalid}
+			value={amount}
+			oninput={(e) => oninput(e.currentTarget.value)}
+			onfocus={(e) => e.currentTarget.select()}
+			aria-describedby={calculated ? `${id}-derived` : undefined}
+		/>
+		<span class="derived" id="{id}-derived" class:shown={calculated}>
+			{calculated ? 'Calculated' : 'Entered'}
+		</span>
+	</div>
+</section>
+
+<style>
+	/* Four rows (heading, picker, pin, amount) shared with the other side via subgrid, so the
+	   two sides line up whether or not either has a year pin. */
+	.side {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		row-gap: 0.6rem;
+		min-width: 0;
+	}
+	.picker-row {
+		display: flex;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+	.picker-cell {
+		flex: 1;
+		min-width: 0;
+	}
+	.pin-slot {
+		display: flex;
+		flex-direction: column;
+		align-self: start;
+	}
+	.amount-row {
+		position: relative;
+		align-self: end;
+	}
+	.derived {
+		position: absolute;
+		top: 0.3rem;
+		right: 0.5rem;
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+		visibility: hidden;
+	}
+	.derived.shown {
+		visibility: visible;
+	}
+	.when {
+		margin-left: 0.4em;
+		color: var(--accent);
+		letter-spacing: 0.08em;
+	}
+	h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0;
+		font-size: 0.72rem;
+		font-weight: 600;
+		font-stretch: 85%;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+	h2::after {
+		content: '';
+		flex: 1;
+		height: 1px;
+		background: var(--border);
+	}
+	.side {
+		--cur: oklch(var(--badge-l) var(--badge-c) var(--hue, 250));
+	}
+	.symbol {
+		position: absolute;
+		left: 0.75rem;
+		top: 50%;
+		transform: translateY(-50%);
+		font-size: clamp(1.3rem, 4vw, 1.75rem);
+		font-weight: 600;
+		color: var(--cur);
+		pointer-events: none;
+	}
+	.symbol.after {
+		left: auto;
+		right: 0.75rem;
+	}
+	.has-symbol {
+		/* Wide enough for script symbols like ℛℳ, not just $ or €. */
+		padding-left: calc(1.25rem + var(--sym-len) * 0.95em) !important;
+	}
+	.has-symbol.symbol-after {
+		padding-left: 0.75rem !important;
+		padding-right: calc(1.25rem + var(--sym-len) * 0.95em);
+	}
+	.amount {
+		width: 100%;
+		padding: 0.55rem 0.75rem 0.5rem;
+		border: 1.5px solid var(--border);
+		border-bottom: 3px solid var(--cur);
+		border-radius: var(--radius-sm);
+		background: var(--surface-2);
+		color: inherit;
+		font: inherit;
+		font-size: clamp(1.6rem, 5vw, 2.15rem);
+		font-variant-numeric: tabular-nums slashed-zero;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		transition:
+			border-color 0.15s,
+			background-color 0.15s;
+	}
+	.amount:hover {
+		border-color: var(--text-muted);
+		border-bottom-color: var(--cur);
+	}
+	.amount:focus-visible {
+		outline: none;
+		border-color: var(--accent);
+		background: var(--surface);
+		box-shadow: 0 0 0 1px var(--accent);
+	}
+	.amount[aria-invalid='true'] {
+		border-color: var(--negative);
+	}
+</style>

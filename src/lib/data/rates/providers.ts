@@ -1,0 +1,100 @@
+/**
+ * Current-rate providers (README §6.5). Both send `access-control-allow-origin: *`, so the
+ * browser calls them directly. No proxy, key or scheduled job is involved.
+ */
+import type { Source } from '#lib/domain/types.js';
+import type { ProviderRates } from './merge.js';
+
+type Fetch = typeof fetch;
+
+export interface ProviderOptions {
+	/** Extra request headers (the build script sends a user agent; browsers can't). */
+	headers?: Record<string, string>;
+	timeoutMs?: number;
+}
+
+export const FRANKFURTER_URL = 'https://api.frankfurter.dev/v2/rates?base=USD';
+
+/** Primary first, then the mirror the author asks clients to fall back to. */
+export const FAWAZAHMED0_URLS = [
+	'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json',
+	'https://latest.currency-api.pages.dev/v1/currencies/usd.min.json'
+] as const;
+
+export const FRANKFURTER: Source = {
+	id: 'frankfurter',
+	name: 'Frankfurter (central bank blend)',
+	url: 'https://frankfurter.dev/',
+	license: 'Free incl. commercial use; per-provider terms',
+	ref: {
+		type: 'software',
+		author: 'Frankfurter',
+		title: 'Frankfurter: Exchange rates API',
+		detail: 'v2',
+		url: 'https://frankfurter.dev/'
+	}
+};
+
+export const FAWAZAHMED0: Source = {
+	id: 'fawazahmed0',
+	name: 'fawazahmed0/exchange-api',
+	url: 'https://github.com/fawazahmed0/exchange-api',
+	license: 'CC0-1.0',
+	ref: {
+		type: 'software',
+		author: 'Ahmed, F.',
+		title: 'exchange-api',
+		container: 'GitHub',
+		url: 'https://github.com/fawazahmed0/exchange-api'
+	}
+};
+
+async function getJson<T>(fetch: Fetch, url: string, opts: ProviderOptions): Promise<T> {
+	const res = await fetch(url, {
+		headers: { accept: 'application/json', ...opts.headers },
+		signal: AbortSignal.timeout(opts.timeoutMs ?? 10_000)
+	});
+	if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+	return (await res.json()) as T;
+}
+
+export async function fromFrankfurter(
+	fetch: Fetch,
+	opts: ProviderOptions = {}
+): Promise<ProviderRates> {
+	const rows = await getJson<{ date: string; base: string; quote: string; rate: number }[]>(
+		fetch,
+		FRANKFURTER_URL,
+		opts
+	);
+	return {
+		source: FRANKFURTER,
+		tier: 'A',
+		rates: new Map(rows.map((r) => [r.quote.toUpperCase(), { perUsd: r.rate, date: r.date }]))
+	};
+}
+
+export async function fromFawazahmed0(
+	fetch: Fetch,
+	opts: ProviderOptions = {}
+): Promise<ProviderRates> {
+	let lastError: unknown;
+	for (const url of FAWAZAHMED0_URLS) {
+		try {
+			const data = await getJson<{ date: string; usd: Record<string, number> }>(fetch, url, opts);
+			return {
+				source: FAWAZAHMED0,
+				tier: 'B',
+				rates: new Map(
+					Object.entries(data.usd).map(([k, v]) => [
+						k.toUpperCase(),
+						{ perUsd: v, date: data.date }
+					])
+				)
+			};
+		} catch (e) {
+			lastError = e;
+		}
+	}
+	throw lastError;
+}

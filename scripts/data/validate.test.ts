@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { EXPLAINED_MOVES } from './curation.js';
+import { loadDataFiles, validateData } from './validate.js';
+
+describe('committed data', () => {
+	const files = loadDataFiles();
+
+	it('passes every invariant', () => {
+		expect(validateData(files)).toEqual([]);
+	});
+
+	it('only explains moves that are still in the data', () => {
+		for (const key of Object.keys(EXPLAINED_MOVES)) {
+			const [series, year] = key.split(':') as [string, string];
+			const [kind, id] = series.split('.') as ['fx' | 'cpi', string];
+			const s = files.history[kind][id];
+			expect(s, key).toBeDefined();
+			expect(s!.values[Number(year) - s!.start], key).not.toBeNull();
+		}
+	});
+});
+
+describe('validateData', () => {
+	const files = loadDataFiles();
+	const withFx = (values: (number | null)[]) => ({
+		...files,
+		history: {
+			...files.history,
+			fx: {
+				...files.history.fx,
+				USD: {
+					start: 2000,
+					values,
+					segments: [[2000, 2001, 0, 'A'] as [number, number, number, 'A']]
+				}
+			}
+		}
+	});
+
+	it('catches a unit error (rate ×10¹²)', () => {
+		expect(validateData(withFx([4.2, 4.2e12]))).toContain(
+			'fx.USD[2001]: rate moved ×1.00e+12 in a year (unit error?)'
+		);
+	});
+
+	it('catches a value no segment covers', () => {
+		expect(validateData(withFx([1, 1, 1]))).toContain(
+			'fx.USD[2002]: value not covered by any segment'
+		);
+	});
+});

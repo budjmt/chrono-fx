@@ -1,0 +1,15 @@
+node_modules
+/.svelte-kit
+/build
+/build-file
+/test-results
+/playwright-report
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+/.cache
+
+# Personal Claude Code settings
+.claude/settings.local.json

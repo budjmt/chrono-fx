@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest';
+import { history } from '#lib/test/fixtures.js';
+import type { History } from './types.js';
+import { latestYear, priceRatio } from './inflation.js';
+
+const withGap = (gap: number): History => {
+	const values = [100, ...Array(gap).fill(null), 200];
+	return {
+		...history,
+		cpi: {
+			XX: {
+				start: 2000,
+				values,
+				segments: [
+					[2000, 2000, 1, 'A'],
+					[2001 + gap, 2001 + gap, 1, 'A']
+				]
+			}
+		}
+	};
+};
+
+describe('priceRatio', () => {
+	it('is the ratio of index values', () => {
+		const r = priceRatio(history, 'US', 1970, 2020);
+		expect(r.ok && r.factor).toBeCloseTo(5);
+		expect(r.ok && r.tier).toBe('A');
+		expect(r.ok && r.sources).toEqual(['test-cpi']);
+	});
+
+	it('deflates when going back in time', () => {
+		const r = priceRatio(history, 'US', 2020, 1970);
+		expect(r.ok && r.factor).toBeCloseTo(0.2);
+	});
+
+	it('interpolates an endpoint inside a short gap and flags it tier D', () => {
+		const r = priceRatio(withGap(3), 'XX', 2000, 2002);
+		expect(r.ok && r.interpolated).toEqual([2002]);
+		expect(r.ok && r.tier).toBe('D');
+		// log-linear: 100 → 200 over 4 years, so year 2 is 100·2^(2/4)
+		expect(r.ok && r.factor).toBeCloseTo(Math.SQRT2);
+	});
+
+	it('refuses gaps longer than five years', () => {
+		const r = priceRatio(withGap(6), 'XX', 2000, 2007);
+		expect(r.ok).toBe(false);
+		expect(!r.ok && r.missing).toEqual([2001, 2002, 2003, 2004, 2005, 2006]);
+	});
+
+	it('never bridges a gap that ends at a break', () => {
+		const h = withGap(2);
+		h.cpi.XX!.breaks = [2003];
+		const across = priceRatio(h, 'XX', 2000, 2003);
+		expect(across.ok).toBe(false);
+		expect(!across.ok && across.missing).toEqual([2001, 2002]);
+		// Neither side of the break can interpolate into the gap either.
+		expect(priceRatio(h, 'XX', 2000, 2001).ok).toBe(false);
+		expect(priceRatio(h, 'XX', 2002, 2003).ok).toBe(false);
+		// Without the break the same gap is bridged.
+		expect(priceRatio(withGap(2), 'XX', 2000, 2003).ok).toBe(true);
+	});
+
+	it('reports a missing economy', () => {
+		expect(priceRatio(history, 'ZZ', 1990, 2000).ok).toBe(false);
+	});
+});
+
+describe('latestYear', () => {
+	it('is the last year with data', () => {
+		expect(latestYear(history, 'US')).toBe(2025);
+	});
+});

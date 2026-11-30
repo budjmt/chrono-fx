@@ -1,0 +1,39 @@
+/**
+ * Plain-language explanations for conversions that can't be computed (F6, F7).
+ */
+import type { ConversionFailure, CurrencyId, EconomyId, Year } from '#lib/domain/types.js';
+
+export interface FailureContext {
+	currencyName: (id: CurrencyId) => string;
+	economyName: (id: EconomyId) => string;
+}
+
+function years(list: Year[]): string {
+	if (!list.length) return '';
+	const sorted = [...list].sort((a, b) => a - b);
+	const first = sorted[0]!;
+	const last = sorted.at(-1)!;
+	return first === last ? String(first) : `${first}–${last}`;
+}
+
+export function describeFailure(f: ConversionFailure, ctx: FailureContext): string {
+	switch (f.reason) {
+		case 'invalid-amount':
+			return 'Enter a valid amount.';
+		case 'unknown-currency':
+			return `Unknown currency ${f.currency}.`;
+		case 'no-rate':
+			return `No current rate is available for ${ctx.currencyName(f.currency)}.`;
+		case 'history-loading':
+		case 'historical-unavailable':
+			return 'Loading historical data…';
+		case 'not-in-use':
+			return `${ctx.currencyName(f.currency)} wasn’t in use in ${f.year}, and no predecessor or successor in its lineage was either. Try a year when it was in use.`;
+		case 'no-history-rate':
+			return `No ${f.year} exchange rate is available for ${ctx.currencyName(f.currency)} yet.`;
+		case 'no-price-index':
+			return `No consumer price data for ${ctx.economyName(f.economy)} covers ${f.missing.length ? years(f.missing) : `${f.from}–${f.to}`}.`;
+		case 'deferred':
+			return f.message;
+	}
+}

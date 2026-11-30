@@ -1,0 +1,580 @@
+/**
+ * Loaders for the historical datasets chosen in M0 (docs/research/m0-data-sources.md).
+ * Each returns plain observations; unit normalization happens in build-history.ts.
+ */
+import { createRequire } from 'node:module';
+import { utcStamp, yearOf } from '../../../src/lib/domain/period.js';
+import type { Reference, Source } from '../../../src/lib/domain/types.js';
+import { cached, cachedJson, cacheRetrievalDate, cachedText } from './fetch.js';
+import { readFirstSheet } from './xlsx.js';
+
+export interface Obs {
+	/** ISO 3166 alpha-2, or an aggregate: "XC" (WB euro area), "XM" (BIS euro area), "EA". */
+	area: string;
+	year: number;
+	value: number;
+	/** Reporting currency where the source states it (BIS). */
+	unit?: string;
+	/** How the value was adjusted on the way in, for the explanation (F5). */
+	note?: string;
+}
+
+/**
+ * Data sets are updated continuously, so references carry the date the cached sources were
+ * downloaded (not the date of this run, so rebuilds are idempotent).
+ */
+const TODAY = cacheRetrievalDate() ?? utcStamp().today;
+const YEAR = String(yearOf(TODAY));
+const ds = (r: Omit<Reference, 'type' | 'date' | 'retrieved'>, date = YEAR): Reference => ({
+	type: 'dataset',
+	date,
+	retrieved: TODAY,
+	...r
+});
+
+export const SOURCES: Record<string, Source> = {
+	definition: { id: 'definition', name: 'Base currency (USD = 1)', url: '' },
+	'wb-fx': {
+		id: 'wb-fx',
+		name: 'World Bank, Official exchange rate (PA.NUS.FCRF)',
+		url: 'https://data.worldbank.org/indicator/PA.NUS.FCRF',
+		license: 'CC BY 4.0',
+		ref: ds({
+			author: 'World Bank',
+			title: 'Official exchange rate (LCU per US$, period average)',
+			detail: 'PA.NUS.FCRF',
+			container: 'World Development Indicators',
+			url: 'https://data.worldbank.org/indicator/PA.NUS.FCRF'
+		})
+	},
+	'wb-cpi': {
+		id: 'wb-cpi',
+		name: 'World Bank, Consumer price index (FP.CPI.TOTL)',
+		url: 'https://data.worldbank.org/indicator/FP.CPI.TOTL',
+		license: 'CC BY 4.0',
+		ref: ds({
+			author: 'World Bank',
+			title: 'Consumer price index (2010 = 100)',
+			detail: 'FP.CPI.TOTL',
+			container: 'World Development Indicators',
+			url: 'https://data.worldbank.org/indicator/FP.CPI.TOTL'
+		})
+	},
+	'wb-gdp': {
+		id: 'wb-gdp',
+		name: 'World Bank, GDP in current US$ (NY.GDP.MKTP.CD), used as weights',
+		url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD',
+		license: 'CC BY 4.0',
+		ref: ds({
+			author: 'World Bank',
+			title: 'GDP (current US$)',
+			detail: 'NY.GDP.MKTP.CD',
+			container: 'World Development Indicators',
+			url: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.CD'
+		})
+	},
+	'bis-fx': {
+		id: 'bis-fx',
+		name: 'BIS, US dollar exchange rates (WS_XRU)',
+		url: 'https://data.bis.org/topics/XRU',
+		license: 'BIS terms: free reuse with source cited',
+		ref: ds({
+			author: 'Bank for International Settlements',
+			title: 'US dollar exchange rates',
+			detail: 'WS_XRU',
+			container: 'BIS Data Portal',
+			url: 'https://data.bis.org/topics/XRU'
+		})
+	},
+	'bis-cpi': {
+		id: 'bis-cpi',
+		name: 'BIS, Long series on consumer prices (WS_LONG_CPI)',
+		url: 'https://data.bis.org/topics/CPI',
+		license: 'BIS terms: free reuse with source cited',
+		ref: ds({
+			author: 'Bank for International Settlements',
+			title: 'Consumer prices, long series',
+			detail: 'WS_LONG_CPI',
+			container: 'BIS Data Portal',
+			url: 'https://data.bis.org/topics/CPI'
+		})
+	},
+	'imf-fx': {
+		id: 'imf-fx',
+		name: 'IMF, Exchange Rates (ER), from International Financial Statistics',
+		url: 'https://data.imf.org/',
+		license: 'IMF terms: free non-commercial reuse with attribution',
+		ref: ds({
+			author: 'International Monetary Fund',
+			title: 'Exchange rates (ER)',
+			detail: 'International Financial Statistics',
+			container: 'IMF Data',
+			url: 'https://data.imf.org/'
+		})
+	},
+	'imf-weo': {
+		id: 'imf-weo',
+		name: 'IMF, World Economic Outlook: consumer prices (PCPI), actual years only',
+		url: 'https://data.imf.org/',
+		license: 'IMF terms: free non-commercial reuse with attribution',
+		ref: ds({
+			author: 'International Monetary Fund',
+			title: 'World Economic Outlook database',
+			detail: 'PCPI, consumer prices index',
+			container: 'IMF Data',
+			url: 'https://data.imf.org/'
+		})
+	},
+	'escwa-sa-1989': {
+		id: 'escwa-sa-1989',
+		name: 'ESCWA, Statistical Abstract of the ESCWA Region 1978–1987 (12th issue), table VIII-5',
+		url: 'https://digitallibrary.un.org/record/97359',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'Economic and Social Commission for Western Asia',
+			date: '1989',
+			title:
+				'Statistical abstract of the region of the Economic and Social Commission for Western Asia, 1978–1987',
+			detail: '12th issue, E/ESCWA/STAT/89/27, table VIII-5, p. 145',
+			publisher: 'United Nations',
+			url: 'https://digitallibrary.un.org/record/97359'
+		}
+	},
+	'un-syb-1981': {
+		id: 'un-syb-1981',
+		name: 'United Nations, Statistical Yearbook 1981, table 37',
+		url: 'https://digitallibrary.un.org/record/47183',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1983',
+			title: 'Statistical yearbook 1981',
+			detail: 'ST/ESA/STAT/SER.S/8, table 37, p. 169',
+			publisher: 'United Nations',
+			url: 'https://digitallibrary.un.org/record/47183'
+		}
+	},
+	'un-syb-1985': {
+		id: 'un-syb-1985',
+		name: 'United Nations, Statistical Yearbook 1985/86, table 26',
+		url: 'https://digitallibrary.un.org/record/56539',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1988',
+			title: 'Statistical yearbook 1985/86',
+			detail: 'ST/ESA/STAT/SER.S/11, table 26, p. 117',
+			publisher: 'United Nations',
+			url: 'https://digitallibrary.un.org/record/56539'
+		}
+	},
+	'imf-cr-96-44': {
+		id: 'imf-cr-96-44',
+		name: 'IMF, Djibouti: Statistical Annex (Country Report 96/44), table 15',
+		url: 'https://www.imf.org/en/Publications/CR/Issues/2016/12/30/Djibouti-Statistical-Annex-702',
+		license: 'IMF terms: free non-commercial reuse with attribution',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '1996',
+			title: 'Djibouti: Statistical annex',
+			detail: 'IMF Staff Country Report No. 96/44, table 15, p. 15',
+			url: 'https://www.imf.org/en/Publications/CR/Issues/2016/12/30/Djibouti-Statistical-Annex-702'
+		}
+	},
+	'fed-bms': {
+		id: 'fed-bms',
+		name: 'Federal Reserve, Banking and Monetary Statistics 1941–1970, table 15.24',
+		url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1941-1970-41',
+		license: 'Public domain (US federal government work)',
+		ref: {
+			type: 'book',
+			author: 'Board of Governors of the Federal Reserve System',
+			date: '1976',
+			title: 'Banking and monetary statistics, 1941–1970',
+			detail: 'Table 15.24, pp. 1035–1046',
+			container: 'FRASER, Federal Reserve Bank of St. Louis',
+			url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1941-1970-41'
+		}
+	},
+	'imf-par': {
+		id: 'imf-par',
+		name: 'IMF par values, Annual Reports 1949 (Appendix XVII) and 1950 (Appendix I)',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1949.pdf',
+		license: 'IMF terms: free non-commercial reuse with attribution',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '1949',
+			title: 'Annual report of the Executive Directors for the fiscal year ended April 30, 1949',
+			detail:
+				'Appendix XVII, Schedule of par values as of July 1, 1949; with Annual Report 1950, Appendix I',
+			url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1949.pdf'
+		}
+	},
+	'clio-fx': {
+		id: 'clio-fx',
+		name: 'Clio Infra, Exchange Rates to US Dollar (Denzel; Schneider et al.; IMF IFS)',
+		url: 'https://doi.org/10.34894/NBIFGP',
+		license: 'CC0 1.0',
+		ref: ds(
+			{
+				author: 'Bosch, R.',
+				title: 'Exchange rates to US dollar',
+				detail: 'Version 1',
+				container: 'DataverseNL',
+				publisher: 'International Institute of Social History',
+				url: 'https://doi.org/10.34894/NBIFGP'
+			},
+			'2014'
+		)
+	},
+	'clio-cpi': {
+		id: 'clio-cpi',
+		name: 'Clio Infra, Inflation',
+		url: 'https://doi.org/10.34894/MMUGQL',
+		license: 'CC0 1.0',
+		ref: ds(
+			{
+				author: 'de Zwart, P.',
+				title: 'Inflation',
+				detail: 'Version 1',
+				container: 'DataverseNL',
+				publisher: 'International Institute of Social History',
+				url: 'https://doi.org/10.34894/MMUGQL'
+			},
+			'2011'
+		)
+	},
+	'eurostat-ecu': {
+		id: 'eurostat-ecu',
+		name: 'Eurostat, ECU/EUR exchange rates (ert_bil_eur_a)',
+		url: 'https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a/default/table',
+		license: 'CC BY 4.0',
+		ref: ds({
+			author: 'Eurostat',
+			title: 'Euro/ECU exchange rates: annual data',
+			detail: 'ert_bil_eur_a',
+			url: 'https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a/default/table'
+		})
+	},
+	'eurostat-hicp': {
+		id: 'eurostat-hicp',
+		name: 'Eurostat, HICP annual average index (prc_hicp_aind)',
+		url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table',
+		license: 'CC BY 4.0',
+		ref: ds({
+			author: 'Eurostat',
+			title: 'HICP: annual data (average index and rate of change)',
+			detail: 'prc_hicp_aind',
+			url: 'https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table'
+		})
+	},
+	'ea-synthetic': {
+		id: 'ea-synthetic',
+		name: 'Synthetic euro-area consumer price index, 1960–1989 (derived in this app)',
+		// In-app anchor: the Sources panel entry explains how it is built and from what.
+		url: '#source-ea-synthetic',
+		license: 'Derived from World Bank data (CC BY 4.0)',
+		ref: {
+			type: 'dataset',
+			title: 'Synthetic euro-area consumer price index, 1960–1989',
+			detail: 'derived from World Bank FP.CPI.TOTL and NY.GDP.MKTP.CD',
+			url: '#source-ea-synthetic'
+		}
+	}
+};
+
+// ── World Bank ────────────────────────────────────────────────────────────────
+
+type WbRow = { country: { id: string }; date: string; value: number | null };
+
+export async function worldBank(indicator: string): Promise<Obs[]> {
+	const [, rows] = await cachedJson<[unknown, WbRow[]]>(
+		`wb-${indicator}.json`,
+		`https://api.worldbank.org/v2/country/all/indicator/${indicator}?format=json&per_page=30000&date=1960:2030`
+	);
+	return rows
+		.filter((r) => r.value !== null && r.value > 0)
+		.map((r) => ({ area: r.country.id, year: Number(r.date), value: r.value! }));
+}
+
+// ── BIS ───────────────────────────────────────────────────────────────────────
+
+function parseCsv(text: string): Record<string, string>[] {
+	const [head, ...lines] = text.trim().split(/\r?\n/);
+	const cols = head!.split(',');
+	return lines.map((line) => {
+		// BIS titles contain commas only inside quotes; split respecting quotes.
+		const cells: string[] = [];
+		let cur = '';
+		let q = false;
+		for (const ch of line) {
+			if (ch === '"') q = !q;
+			else if (ch === ',' && !q) {
+				cells.push(cur);
+				cur = '';
+			} else cur += ch;
+		}
+		cells.push(cur);
+		return Object.fromEntries(cols.map((c, i) => [c, cells[i] ?? '']));
+	});
+}
+
+export async function bisFx(): Promise<Obs[]> {
+	const rows = parseCsv(
+		await cachedText('bis-xru.csv', 'https://stats.bis.org/api/v1/data/WS_XRU/A....?format=csv')
+	);
+	return rows
+		.filter((r) => r.COLLECTION === 'A' && r.OBS_VALUE && r.OBS_VALUE !== 'NaN')
+		.map((r) => ({
+			area: r.REF_AREA!,
+			year: Number(r.TIME_PERIOD),
+			value: Number(r.OBS_VALUE),
+			unit: r.CURRENCY
+		}))
+		.filter((o) => o.value > 0);
+}
+
+export async function bisCpi(): Promise<Obs[]> {
+	const rows = parseCsv(
+		await cachedText('bis-cpi.csv', 'https://stats.bis.org/api/v1/data/WS_LONG_CPI/A..?format=csv')
+	);
+	return rows
+		.filter((r) => r.UNIT_MEASURE === '628' && r.OBS_VALUE && r.OBS_VALUE !== 'NaN')
+		.map((r) => ({ area: r.REF_AREA!, year: Number(r.TIME_PERIOD), value: Number(r.OBS_VALUE) }))
+		.filter((o) => o.value > 0);
+}
+
+// ── IMF ───────────────────────────────────────────────────────────────────────
+
+/** ISO 3166 alpha-3 → alpha-2, from CLDR. */
+function alpha3Index(): Map<string, string> {
+	const require = createRequire(import.meta.url);
+	const m = require('cldr-core/supplemental/codeMappings.json').supplemental.codeMappings as Record<
+		string,
+		{ _alpha3?: string }
+	>;
+	return new Map(
+		Object.entries(m)
+			.filter(([k, v]) => /^[A-Z]{2}$/.test(k) && v._alpha3)
+			.map(([k, v]) => [v._alpha3!, k])
+	);
+}
+
+/**
+ * National currency per US dollar, annual average, 1948–1962. IFS's annual series cover about
+ * 160 economies from 1950 (versus ~25 in Clio Infra), filling the post-war gap.
+ */
+export async function imfFx(): Promise<Obs[]> {
+	const rows = parseCsv(
+		await cachedText(
+			'imf-er-1948-1962.csv',
+			'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/.XDC_USD.PA_RT.A?startPeriod=1948&endPeriod=1962',
+			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
+		)
+	);
+	const a2 = alpha3Index();
+	return rows
+		.map((r) => ({
+			area: a2.get(r.COUNTRY!) ?? r.COUNTRY!,
+			year: Number(r.TIME_PERIOD),
+			value: Number(r.OBS_VALUE)
+		}))
+		.filter((o) => o.value > 0 && /^[A-Z]{2}$/.test(o.area));
+}
+
+/**
+ * Consumer price index, annual average, from the World Economic Outlook: only the years up to
+ * each country's last actual (not projected) year. Used to fill gaps inside other series.
+ */
+export async function imfWeoCpi(): Promise<Obs[]> {
+	const rows = parseCsv(
+		await cachedText(
+			'imf-weo-pcpi.csv',
+			'https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.PCPI.A?startPeriod=1980',
+			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
+		)
+	);
+	const a2 = alpha3Index();
+	return rows
+		.filter((r) => Number(r.TIME_PERIOD) <= Number(r.LATEST_ACTUAL_ANNUAL_DATA))
+		.map((r) => ({
+			area: a2.get(r.COUNTRY!) ?? r.COUNTRY!,
+			year: Number(r.TIME_PERIOD),
+			value: Number(r.OBS_VALUE)
+		}))
+		.filter((o) => o.value > 0 && /^[A-Z]{2}$/.test(o.area));
+}
+
+// ── Clio Infra ────────────────────────────────────────────────────────────────
+
+/** English country name → ISO 3166 alpha-2, from ICU, plus Clio's own spellings. */
+function countryNameIndex(): Map<string, string> {
+	const names = new Intl.DisplayNames(['en'], { type: 'region' });
+	const map = new Map<string, string>();
+	const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+	for (const a of A)
+		for (const b of A) {
+			const code = a + b;
+			try {
+				// Skip deprecated aliases (ICU names FX "France" and DD "Germany").
+				if (Intl.getCanonicalLocales(`und-${code}`)[0] !== `und-${code}`) continue;
+				const n = names.of(code);
+				if (n && n !== code) map.set(n.toLowerCase(), code);
+			} catch {
+				/* not a region */
+			}
+		}
+	const extra: Record<string, string> = {
+		'united states': 'US',
+		'united kingdom': 'GB',
+		russia: 'RU',
+		'russian federation': 'RU',
+		'south korea': 'KR',
+		'korea, republic of': 'KR',
+		'north korea': 'KP',
+		'czech republic': 'CZ',
+		'slovak republic': 'SK',
+		'ivory coast': 'CI',
+		"cote d'ivoire": 'CI',
+		'congo, democratic republic of the': 'CD',
+		'congo, democratic republic of': 'CD',
+		'democratic republic of the congo': 'CD',
+		'congo, republic of': 'CG',
+		'republic of the congo': 'CG',
+		congo: 'CG',
+		burma: 'MM',
+		myanmar: 'MM',
+		'cape verde': 'CV',
+		macedonia: 'MK',
+		swaziland: 'SZ',
+		iran: 'IR',
+		syria: 'SY',
+		laos: 'LA',
+		vietnam: 'VN',
+		taiwan: 'TW',
+		bolivia: 'BO',
+		venezuela: 'VE',
+		tanzania: 'TZ',
+		moldova: 'MD',
+		'east timor': 'TL',
+		'timor-leste': 'TL',
+		'the gambia': 'GM',
+		gambia: 'GM',
+		bahamas: 'BS',
+		'hong kong': 'HK',
+		'brunei darussalam': 'BN',
+		brunei: 'BN',
+		turkey: 'TR',
+		türkiye: 'TR'
+	};
+	for (const [k, v] of Object.entries(extra)) map.set(k, v);
+	return map;
+}
+
+async function clioSheet(file: string, url: string): Promise<Map<string, Map<number, number>>> {
+	const rows = readFirstSheet(await cached(file, url));
+	const headerIdx = rows.findIndex((r) => Object.values(r).some((v) => /^1900(\.0)?$/.test(v)));
+	const header = rows[headerIdx]!;
+	const yearCols = Object.entries(header)
+		.filter(([, v]) => /^\d{4}(\.0)?$/.test(v))
+		.map(([col, v]) => [col, Math.round(Number(v))] as const);
+	const nameCol = Object.entries(header).find(([, v]) => /country name/i.test(v))?.[0] ?? 'D';
+	const index = countryNameIndex();
+	const out = new Map<string, Map<number, number>>();
+	const unmatched = new Set<string>();
+	for (const row of rows.slice(headerIdx + 1)) {
+		const name = row[nameCol]?.trim();
+		if (!name) continue;
+		const iso = index.get(name.toLowerCase());
+		if (!iso) {
+			unmatched.add(name);
+			continue;
+		}
+		const series = out.get(iso) ?? new Map<number, number>();
+		for (const [col, year] of yearCols) {
+			const v = row[col];
+			// Historical-border rows overlap; keep the first value seen for a year.
+			if (v !== undefined && v !== '' && !series.has(year)) {
+				const n = Number(v);
+				if (Number.isFinite(n)) series.set(year, n);
+			}
+		}
+		out.set(iso, series);
+	}
+	if (unmatched.size)
+		console.log(
+			`  Clio: ${unmatched.size} names unmatched (e.g. ${[...unmatched].slice(0, 5).join(', ')})`
+		);
+	return out;
+}
+
+const dataverseFile = (id: number) => `https://dataverse.nl/api/access/datafile/${id}`;
+
+export async function clioFx(): Promise<Obs[]> {
+	const m = await clioSheet('clio-fx-usd.xlsx', dataverseFile(575908));
+	return [...m].flatMap(([area, s]) =>
+		[...s].filter(([, v]) => v > 0).map(([year, value]) => ({ area, year, value }))
+	);
+}
+
+/** Annual inflation rates in percent. */
+export async function clioInflation(): Promise<Obs[]> {
+	const m = await clioSheet('clio-inflation.xlsx', dataverseFile(575954));
+	return [...m].flatMap(([area, s]) => [...s].map(([year, value]) => ({ area, year, value })));
+}
+
+// ── Eurostat (JSON-stat 2.0) ──────────────────────────────────────────────────
+
+interface JsonStat {
+	id: string[];
+	size: number[];
+	value: Record<string, number>;
+	dimension: Record<string, { category: { index: Record<string, number> } }>;
+}
+
+function jsonStatSeries(d: JsonStat, fixed: Record<string, string>): Map<number, number> {
+	// Row-major index over all dimensions; `fixed` picks one category per non-time dimension.
+	const out = new Map<number, number>();
+	const timeIdx = d.dimension.time!.category.index;
+	for (const [year, t] of Object.entries(timeIdx)) {
+		let flat = 0;
+		for (let i = 0; i < d.id.length; i++) {
+			const dim = d.id[i]!;
+			const pos = dim === 'time' ? t : (d.dimension[dim]!.category.index[fixed[dim] ?? ''] ?? 0);
+			flat = flat * d.size[i]! + pos;
+		}
+		const v = d.value[String(flat)];
+		if (v !== undefined) out.set(Number(year), v);
+	}
+	return out;
+}
+
+const EUROSTAT = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data';
+
+/** ECU (EUA before 1979) / EUR per 1 USD. */
+export async function eurostatEcu(): Promise<Obs[]> {
+	const d = await cachedJson<JsonStat>(
+		'eurostat-ecu-usd.json',
+		`${EUROSTAT}/ert_bil_eur_a?format=JSON&currency=USD&statinfo=AVG&lang=en`
+	);
+	return [...jsonStatSeries(d, { currency: 'USD', statinfo: 'AVG' })].map(([year, usdPer]) => ({
+		area: 'EA',
+		year,
+		value: 1 / usdPer
+	}));
+}
+
+export async function eurostatHicp(): Promise<Obs[]> {
+	const d = await cachedJson<JsonStat>(
+		'eurostat-hicp-ea.json',
+		`${EUROSTAT}/prc_hicp_aind?format=JSON&geo=EA&coicop=CP00&unit=INX_A_AVG&lang=en`
+	);
+	return [...jsonStatSeries(d, { geo: 'EA', coicop: 'CP00', unit: 'INX_A_AVG' })].map(
+		([year, value]) => ({ area: 'EA', year, value })
+	);
+}

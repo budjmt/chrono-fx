@@ -1,0 +1,128 @@
+/**
+ * Board of Governors of the Federal Reserve System (1976), Banking and Monetary Statistics,
+ * 1941–1970, table 15.24 "Foreign Exchange Rates, by Country, Monthly, 1941–70", pp. 1035–1046.
+ * Annual averages of daily New York rates, in US cents per unit of the currency of the time.
+ *
+ * Transcribed by hand from the page scans (FRASER), because the OCR layer misreads footnote
+ * markers as digits. Only 1946–1949 are used: later years are covered by IMF, BIS and World Bank
+ * data. Where the table gives official and free rates, the official rate is used, except where a
+ * footnote shows the official rate was nominal (Italy 1946–47).
+ * Cross-checked against Clio Infra: most values agree within 0.1% (both derive from New York
+ * quotations); see docs/research/m0-data-sources.md.
+ */
+import type { Obs } from './index.js';
+
+interface Row {
+	area: string;
+	page: number;
+	/** Cents per unit, 1946–1949; null where the table has no annual figure. */
+	cents: [number | null, number | null, number | null, number | null];
+	/** Per-year notes from the table's footnotes. */
+	notes?: Partial<Record<1946 | 1947 | 1948 | 1949, string>>;
+}
+
+const ROWS: Row[] = [
+	{ area: 'AU', page: 1035, cents: [321.3446, 321.0047, 321.2173, 293.8003] },
+	{
+		area: 'BE',
+		page: 1036,
+		cents: [2.2829, 2.2817, 2.2816, 2.2009],
+		notes: { 1949: 'Official rate (a bank-notes account rate also applied).' }
+	},
+	{
+		area: 'CA',
+		page: 1036,
+		cents: [95.1984, 100, 100, 97.4909],
+		notes: { 1949: 'Official rate (free rate 92.8805 cents).' }
+	},
+	{
+		area: 'DK',
+		page: 1037,
+		cents: [20.8758, 20.8637, 20.8573, 19.1168],
+		notes: { 1946: 'Based on quotations beginning Feb. 5.' }
+	},
+	{ area: 'IN', page: 1039, cents: [30.1545, 30.1642, 30.1687, 27.7062] },
+	{
+		area: 'IT',
+		page: 1040,
+		cents: [0.1867, 0.1533, 0.174, 0.1699],
+		notes: {
+			1946: 'Free-rate annual average from the table’s footnote; the official rate (0.4434 cents, about 225 lire per dollar) was nominal. Official quotations begin Mar. 22 and the free rate only on June 13, so this average covers about half the year.',
+			1947: 'Free-rate annual average from the table’s footnote; the official rate (0.3715 cents) was nominal until Nov. 27, 1947.'
+		}
+	},
+	{
+		area: 'MX',
+		page: 1041,
+		cents: [20.5807, 20.5772, 18.8595, 12.6201],
+		notes: {
+			1948: 'No quotations July 22–Oct. 12 (the devaluation period), so the average leans on the old rate.'
+		}
+	},
+	{ area: 'NL', page: 1042, cents: [37.813, 37.7601, 37.6681, 34.5279] },
+	{
+		area: 'NZ',
+		page: 1042,
+		cents: [322.6332, 322.2924, 350.4825, 365.0689],
+		notes: {
+			1948: 'The New Zealand pound was revalued to parity with sterling from Aug. 19 (footnote, p. 1043), so the annual average straddles two rates.'
+		}
+	},
+	{
+		area: 'NO',
+		page: 1043,
+		cents: [20.1762, 20.1599, 20.1586, 18.4805],
+		notes: { 1946: 'Based on quotations beginning Feb. 5.' }
+	},
+	{
+		area: 'PT',
+		page: 1043,
+		cents: [4.0501, 4.0273, 4.0183, 3.88],
+		notes: { 1946: 'Based on quotations beginning Feb. 5.' }
+	},
+	{ area: 'ZA', page: 1044, cents: [400.5, 400.7386, 400.75, 366.6215] },
+	{
+		area: 'ES',
+		page: 1045,
+		cents: [9.1324, 9.1324, 9.1324, null],
+		notes: {
+			1946: 'Based on quotations beginning Feb. 5.',
+			1948: 'Based on quotations through Dec. 17.'
+		}
+	},
+	{
+		area: 'SE',
+		page: 1045,
+		cents: [25.8592, 27.8239, 27.8244, 25.4796],
+		notes: {
+			1946: 'Based on quotations beginning Feb. 5. The krona was revalued on July 13 (the Riksbank cut its buying rate from 4.20 to 3.60 kronor per dollar; footnote, p. 1045), so the annual average straddles two rates.'
+		}
+	},
+	{
+		area: 'CH',
+		page: 1046,
+		cents: [23.3627, 23.3628, 23.3628, 23.3136],
+		notes: { 1946: 'Based on quotations beginning Feb. 5.' }
+	},
+	{ area: 'GB', page: 1046, cents: [403.2843, 402.8572, 403.1317, 368.7222] }
+];
+
+/** Years whose figure comes with a caveat strong enough to rate it B rather than A. */
+export const FED_WEAKER = new Set(['MX:1948', 'IT:1946', 'IT:1947']);
+
+export function fedFx(): Obs[] {
+	const out: Obs[] = [];
+	for (const r of ROWS)
+		r.cents.forEach((c, i) => {
+			const year = (1946 + i) as 1946 | 1947 | 1948 | 1949;
+			if (c === null) return;
+			const extra = r.notes?.[year];
+			out.push({
+				area: r.area,
+				year,
+				value: 100 / c,
+				note: `Federal Reserve, Banking and Monetary Statistics 1941–1970, table 15.24, p. ${r.page}: ${c} US cents per unit, converted to ${(100 / c).toPrecision(6)} per US dollar.${extra ? ` ${extra}` : ''}`
+			});
+		});
+	return out;
+}

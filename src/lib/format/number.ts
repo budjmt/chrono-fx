@@ -1,0 +1,259 @@
+/**
+ * Locale-aware amount formatting and parsing (U3).
+ */
+
+interface Separators {
+	group: string;
+	decimal: string;
+}
+
+const separatorCache = new Map<string, Separators>();
+
+export function separators(locale: string | undefined): Separators {
+	const key = locale ?? '';
+	let s = separatorCache.get(key);
+	if (!s) {
+		const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
+		s = {
+			group: parts.find((p) => p.type === 'group')?.value ?? ',',
+			decimal: parts.find((p) => p.type === 'decimal')?.value ?? '.'
+		};
+		separatorCache.set(key, s);
+	}
+	return s;
+}
+
+/** Below this, or at or above LARGE, amounts switch to significant figures (never "0.00"). */
+const TINY = 1e-6;
+/** Beyond 2^53 the trailing digits of a double are noise, so cap at 15 significant figures. */
+const LARGE = 1e15;
+
+/**
+ * Number of fraction digits to show: the currency's minor units, but enough
+ * to keep ~4 significant figures for small values (e.g. 0.002 KWD).
+ */
+export function fractionDigits(value: number, minorUnits: number): number {
+	const abs = Math.abs(value);
+	if (abs === 0 || abs >= 1) return minorUnits;
+	const magnitude = Math.floor(Math.log10(abs)); // e.g. 0.002 → -3
+	return Math.max(minorUnits, -magnitude + 3);
+}
+
+export interface FormatOptions {
+	/**
+	 * Use scientific notation for extreme values ("4.95E-11"). Only for display text: amount
+	 * inputs keep plain digits so the user can edit them and parse them back.
+	 */
+	scientific?: boolean;
+}
+
+export function formatAmount(
+	value: number,
+	minorUnits: number,
+	locale?: string,
+	opts: FormatOptions = {}
+): string {
+	if (!Number.isFinite(value)) return '';
+	const abs = Math.abs(value);
+	if (abs !== 0 && (abs < TINY || abs >= LARGE)) {
+		return new Intl.NumberFormat(
+			locale,
+			opts.scientific
+				? { notation: 'scientific', maximumSignificantDigits: 4 }
+				: { maximumSignificantDigits: abs < TINY ? 4 : 15 }
+		).format(value);
+	}
+	const digits = fractionDigits(value, minorUnits);
+	return new Intl.NumberFormat(locale, {
+		minimumFractionDigits: Math.min(minorUnits, digits),
+		maximumFractionDigits: digits
+	}).format(value);
+}
+
+/** The minimal currency facts needed to format money. */
+export interface MoneyCurrency {
+	/** ISO 4217 code, if any: only used to place the symbol the way the locale does. */
+	iso?: string;
+	/** Symbol to show, if any; without one the number is shown alone. */
+	symbol?: string;
+	minorUnits: number;
+}
+
+interface SymbolPattern {
+	before: boolean;
+	/** Whatever the locale puts between symbol and number (often a no-break space). */
+	gap: string;
+}
+
+const patternCache = new Map<string, SymbolPattern>();
+
+/** Where `locale` puts the currency symbol: "€100" (en) vs "100 €" (de). */
+export function symbolPattern(locale: string | undefined, iso?: string): SymbolPattern {
+	const key = `${locale ?? ''}|${iso ?? ''}`;
+	let p = patternCache.get(key);
+	if (!p) {
+		const parts = new Intl.NumberFormat(locale, {
+			style: 'currency',
+			// Any well-formed code gives the locale's placement. Non-ISO currencies borrow EUR's:
+			// "XXX" formats like a letter code, with a space the symbol may not want.
+			currency: iso && /^[A-Z]{3}$/.test(iso) ? iso : 'EUR',
+			currencyDisplay: 'narrowSymbol'
+		}).formatToParts(1);
+		const c = parts.findIndex((x) => x.type === 'currency');
+		const n = parts.findIndex((x) => x.type === 'integer');
+		const between = c < n ? parts.slice(c + 1, n) : parts.slice(n + 1, c);
+		const gap = between
+			.filter((x) => x.type === 'literal')
+			.map((x) => x.value)
+			.join('');
+		p = { before: c < n, gap };
+		patternCache.set(key, p);
+	}
+	return p;
+}
+
+/**
+ * Money for display ("$1,234.50", "1.234,50 €", "4.95E-11 $"), with the symbol placed and
+ * spaced the way `locale` does it. Uses scientific notation for extreme values.
+ */
+export function formatMoney(value: number, c: MoneyCurrency, locale?: string): string {
+	const number = formatAmount(value, c.minorUnits, locale, { scientific: true });
+	if (!number || !c.symbol) return number;
+	const { before, gap: g } = symbolPattern(locale, c.iso);
+	// ICU's currency spacing: a letter-like symbol next to the digits gets a no-break space
+	// ("ℛℳ 100.00", "Rs 5"), a sign-like one doesn't ("£14.04").
+	const touching = before ? /\p{L}$/u.test(c.symbol) : /^\p{L}/u.test(c.symbol);
+	const gap = g || (touching ? '\u00a0' : '');
+	return before ? `${c.symbol}${gap}${number}` : `${number}${gap}${c.symbol}`;
+}
+
+/** A signed percentage in the locale's style: "+27.3%", "−4,1 %". */
+export function formatPercentChange(fraction: number, locale?: string): string {
+	return new Intl.NumberFormat(locale, {
+		style: 'percent',
+		signDisplay: 'exceptZero',
+		maximumFractionDigits: 1
+	}).format(fraction);
+}
+
+// ── Parsing ───────────────────────────────────────────────────────────────────
+
+const ND = /\p{Nd}/u;
+const isDigitCodePoint = (cp: number) => cp >= 0 && ND.test(String.fromCodePoint(cp));
+
+/**
+ * Any Unicode decimal digit (Arabic-Indic ١, Persian ۱, Devanagari १, full-width １…) to ASCII.
+ * Unicode allocates decimal digits in contiguous runs of ten starting at zero, so a digit's
+ * value is its offset from the start of its run, modulo 10.
+ */
+export function foldDigits(s: string): string {
+	return s.replace(/\p{Nd}/gu, (ch) => {
+		const cp = ch.codePointAt(0)!;
+		if (cp <= 0x39) return ch;
+		let start = cp;
+		while (isDigitCodePoint(start - 1)) start--;
+		return String((cp - start) % 10);
+	});
+}
+
+/** Bidi controls that RTL locales put around numbers; never meaningful in an amount. */
+const BIDI = new RegExp('[\\u200e\\u200f\\u061c\\u202a-\\u202e\\u2066-\\u2069]', 'g');
+const SPACES = new RegExp('[\\s\\u00a0\\u202f\\u2007\\u2009]+', 'g');
+const MINUS = new RegExp('^[-\\u2212\\u2012\\u2013\\ufe63\\uff0d]');
+const ARABIC_DECIMAL = '٫'; // ٫
+const ARABIC_GROUP = '٬'; // ٬
+
+/** A digit run grouped in threes (1,234,567) or the Indian lakh style (12,34,567). */
+function validGrouping(groups: string[]): boolean {
+	const [first, ...rest] = groups;
+	if (!first || !/^[1-9]\d{0,2}$/.test(first) || !rest.length) return false;
+	if (rest.every((g) => /^\d{3}$/.test(g))) return true;
+	const last = rest.at(-1)!;
+	return (
+		/^\d{3}$/.test(last) && first.length <= 2 && rest.slice(0, -1).every((g) => /^\d{2}$/.test(g))
+	);
+}
+
+/** Read `s` with exactly one decimal character and a set of allowed group characters. */
+function interpret(s: string, decimal: string, groupChars: string): number {
+	const decimals = [...s].filter((ch) => ch === decimal).length;
+	if (decimals > 1) return NaN;
+	const [int = '', frac = ''] = decimals
+		? [s.slice(0, s.indexOf(decimal)), s.slice(s.indexOf(decimal) + 1)]
+		: [s];
+	if (!/^\d*$/.test(frac) || (!int && !frac)) return NaN;
+	if (int && !/^\d+$/.test(int)) {
+		const seps = new Set([...int].filter((ch) => !/\d/.test(ch)));
+		if (seps.size !== 1) return NaN;
+		const sep = [...seps][0]!;
+		if (!groupChars.includes(sep) || !validGrouping(int.split(sep))) return NaN;
+	}
+	return Number(`${int.replace(/\D/g, '') || '0'}.${frac || '0'}`);
+}
+
+export interface ParsedAmount {
+	/** NaN when the input isn't a valid non-negative amount. */
+	value: number;
+	/**
+	 * The decimal separator was read against the locale's convention ("1.5" typed with a German
+	 * locale, "1,5" with an English one). The UI says how it read the amount.
+	 */
+	guessed: boolean;
+}
+
+/**
+ * Parse an amount typed in `locale`. Accepts any script's digits, the locale's separators and
+ * the common alternatives (spaces, apostrophes, Arabic ٫/٬), but only in valid positions:
+ * groups of three or lakh-style 2-2-3. When the input doesn't read in the locale's convention
+ * but does with "." and "," swapped, that reading is used and flagged as guessed. Negative
+ * amounts are rejected.
+ */
+export function readAmount(input: string, locale?: string): ParsedAmount {
+	const invalid = { value: NaN, guessed: false };
+	let s = foldDigits(input).replace(BIDI, '').trim();
+	if (MINUS.test(s)) return invalid;
+	s = s.replace(/^\+/, '').replace(SPACES, ' ');
+	if (!s || !/^[\d.,' ’٫٬]+$/.test(s)) return invalid;
+	s = s.replaceAll(ARABIC_DECIMAL, '\u0000').replaceAll(ARABIC_GROUP, ' ');
+
+	const { group, decimal } = separators(locale);
+	const dec = decimal === ARABIC_DECIMAL ? '\u0000' : decimal;
+	// Locales with ٫ also see ASCII "." typed as the decimal point.
+	const primaryDecimal = s.includes('\u0000') || dec === '\u0000' ? '\u0000' : dec;
+	const other = dec === '.' ? ',' : '.';
+	const groups = ` '’${group === ARABIC_GROUP ? ' ' : group}${primaryDecimal === '\u0000' ? ',' : other}`;
+
+	const primary = interpret(s, primaryDecimal, groups.replace(primaryDecimal, ''));
+	if (!Number.isNaN(primary)) return { value: primary, guessed: false };
+
+	// The other convention: "." ↔ ",".
+	const altDecimal = primaryDecimal === '.' ? ',' : '.';
+	const alt = interpret(s, altDecimal, ` '’${altDecimal === '.' ? ',' : '.'}`);
+	return Number.isNaN(alt) ? invalid : { value: alt, guessed: true };
+}
+
+/** `readAmount(...).value`: NaN for empty or invalid input. */
+export function parseAmount(input: string, locale?: string): number {
+	return readAmount(input, locale).value;
+}
+
+/**
+ * Canonical text for an amount in a URL: plain digits with "." as the decimal point, no
+ * grouping, so a link reads the same in every locale.
+ */
+export function canonicalAmount(value: number): string {
+	if (!Number.isFinite(value)) return '';
+	// Shortest round-trip digits, never an exponent (String(1e-7) would give "1e-7").
+	return value.toLocaleString('en-US', { useGrouping: false, maximumSignificantDigits: 21 });
+}
+
+/** Parse a canonical URL amount ("1234.5"); NaN otherwise. */
+export function parseCanonicalAmount(s: string): number {
+	return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+}
+
+/** Text for an amount input: the locale's separators, full precision, no forced decimals. */
+export function editableAmount(value: number, locale?: string): string {
+	if (!Number.isFinite(value)) return '';
+	return new Intl.NumberFormat(locale, { maximumSignificantDigits: 21 }).format(value);
+}

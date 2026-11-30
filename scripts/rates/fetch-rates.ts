@@ -1,0 +1,86 @@
+/**
+ * Build-time fallback rate snapshot (README §6.5). The app fetches live rates in the
+ * browser; this snapshot is prerendered into the page and used only when every live
+ * provider fails. Refresh it before building a release. There is no scheduled job.
+ *
+ * Primary: Frankfurter (central-bank blend, tier A).
+ * Fallback: fawazahmed0/exchange-api (CC0, CDN-served, tier B), gap-fill only.
+ *
+ * Writes static/data/rates/latest.json. Exits non-zero (leaving the existing
+ * snapshot untouched) if coverage falls below MIN_COVERAGE.
+ *
+ * Run: pnpm data:rates
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { Catalog, RateSnapshot } from '../../src/lib/domain/types.js';
+import { mergeRates, type ProviderRates } from '../../src/lib/data/rates/merge.js';
+import { utcStamp } from '../../src/lib/domain/period.js';
+import { fromFawazahmed0, fromFrankfurter } from '../../src/lib/data/rates/providers.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const OUT = resolve(root, 'static/data/rates/latest.json');
+const CATALOG = resolve(root, 'static/data/core/catalog.json');
+const MIN_COVERAGE = 0.8;
+const opts = {
+	headers: { 'user-agent': 'temporal-currency-converter (rates snapshot script)' },
+	timeoutMs: 30_000
+};
+
+async function main() {
+	const catalog = JSON.parse(readFileSync(CATALOG, 'utf8')) as Catalog;
+	const wanted = new Set(
+		catalog.currencies
+			.filter((c) => c.validTo === undefined && c.kind !== 'account')
+			.map((c) => c.id)
+	);
+	const previous = existsSync(OUT)
+		? (JSON.parse(readFileSync(OUT, 'utf8')) as RateSnapshot)
+		: undefined;
+
+	const providers: ProviderRates[] = [];
+	for (const [name, fetcher] of [
+		['Frankfurter', fromFrankfurter],
+		['fawazahmed0', fromFawazahmed0]
+	] as const) {
+		try {
+			providers.push(await fetcher(fetch, opts));
+		} catch (e) {
+			console.warn(`⚠ ${name} failed: ${(e as Error).message}`);
+		}
+	}
+	if (providers.length === 0) {
+		console.error('✗ All providers failed; keeping existing snapshot.');
+		process.exit(1);
+	}
+
+	const { snapshot, missing, warnings } = mergeRates({
+		wanted,
+		providers,
+		previous,
+		...utcStamp()
+	});
+
+	const covered = Object.keys(snapshot.rates).length;
+	const coverage = covered / wanted.size;
+	const bySource = Object.values(snapshot.rates).reduce<Record<string, number>>((acc, r) => {
+		acc[r.source] = (acc[r.source] ?? 0) + 1;
+		return acc;
+	}, {});
+
+	console.log(`Coverage: ${covered}/${wanted.size} (${(coverage * 100).toFixed(1)}%)`, bySource);
+	if (missing.length) console.log(`Missing: ${missing.join(' ')}`);
+	for (const w of warnings) console.warn(`⚠ ${w}`);
+
+	if (coverage < MIN_COVERAGE) {
+		console.error(`✗ Coverage below ${MIN_COVERAGE * 100}%; keeping existing snapshot.`);
+		process.exit(1);
+	}
+
+	mkdirSync(dirname(OUT), { recursive: true });
+	writeFileSync(OUT, JSON.stringify(snapshot) + '\n');
+	console.log(`Wrote ${OUT.replace(root + '/', '')}`);
+}
+
+await main();

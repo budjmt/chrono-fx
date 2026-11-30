@@ -1,0 +1,161 @@
+@import './lib/styles/fonts.css';
+
+/*
+ * Design tokens. The look sits between a reference work (serif headings, hairline rules,
+ * citation-style footnotes) and a finance terminal (tabular figures, ink-on-paper ledger
+ * panels, vivid signal colours). Corners are deliberately sharp.
+ */
+:root {
+	color-scheme: light;
+	--bg: #f3f1ea;
+	--surface: #fffdf8;
+	--surface-2: #ece9df;
+	--border: #cfcabb;
+	--rule: #16181f;
+	--text: #16181f;
+	--text-muted: #5a5c66;
+	--accent: #1f3ee0;
+	--accent-2: #e2410b;
+	--accent-contrast: #ffffff;
+	--ink: #16181f;
+	--ink-contrast: #fffdf8;
+	--focus: #1f3ee0;
+	--positive: #007a52;
+	--negative: #c8231b;
+	--warn-bg: #ffe9a8;
+	--warn-text: #5c3a00;
+	--tier-a: #007a52;
+	--tier-b: #1f3ee0;
+	--tier-c: #8f5600;
+	--tier-d: #c8231b;
+	--radius: 2px;
+	--radius-sm: 2px;
+	--shadow: 4px 4px 0 var(--rule);
+	--shadow-pop: 6px 6px 0 rgb(22 24 31 / 0.9);
+	--serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+	--font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+	--badge-l: 0.5;
+	--badge-c: 0.19;
+	/* Currency-coloured text on the result panel: dark enough for AA on --result-bg. */
+	--cur-text-l: 0.42;
+	--result-bg: #fffdf8;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		color-scheme: dark;
+		--bg: #0c0e15;
+		--surface: #141722;
+		--surface-2: #1d2130;
+		--border: #333a52;
+		--rule: #e9e6dc;
+		--text: #eceadf;
+		--text-muted: #a3a6b4;
+		--accent: #7f93ff;
+		--accent-2: #ff7040;
+		--accent-contrast: #0c0e15;
+		--ink: #eceadf;
+		--ink-contrast: #0c0e15;
+		--focus: #9aaaff;
+		--positive: #2fd394;
+		--negative: #ff6b5e;
+		--warn-bg: #3d2a00;
+		--warn-text: #ffd66b;
+		--tier-a: #2fd394;
+		--tier-b: #7f93ff;
+		--tier-c: #ffb02e;
+		--tier-d: #ff6b5e;
+		--shadow: 4px 4px 0 #000;
+		--shadow-pop: 6px 6px 0 #000;
+		--badge-l: 0.46;
+		--badge-c: 0.17;
+		--cur-text-l: 0.8;
+		--result-bg: #0f121b;
+	}
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #0c0e15;
+	--surface: #141722;
+	--surface-2: #1d2130;
+	--border: #333a52;
+	--rule: #e9e6dc;
+	--text: #eceadf;
+	--text-muted: #a3a6b4;
+	--accent: #7f93ff;
+	--accent-2: #ff7040;
+	--accent-contrast: #0c0e15;
+	--ink: #eceadf;
+	--ink-contrast: #0c0e15;
+	--focus: #9aaaff;
+	--positive: #2fd394;
+	--negative: #ff6b5e;
+	--warn-bg: #3d2a00;
+	--warn-text: #ffd66b;
+	--tier-a: #2fd394;
+	--tier-b: #7f93ff;
+	--tier-c: #ffb02e;
+	--tier-d: #ff6b5e;
+	--shadow: 4px 4px 0 #000;
+	--shadow-pop: 6px 6px 0 #000;
+	--badge-l: 0.46;
+	--badge-c: 0.17;
+	--cur-text-l: 0.8;
+	--result-bg: #0f121b;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font);
+	font-size: 16px;
+	line-height: 1.5;
+	-webkit-text-size-adjust: 100%;
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: var(--accent);
+	text-underline-offset: 0.15em;
+}
+
+::selection {
+	background: var(--accent);
+	color: var(--accent-contrast);
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+.visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}
