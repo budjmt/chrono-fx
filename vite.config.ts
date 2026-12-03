@@ -45,6 +45,8 @@ export default defineConfig(({ mode }) => {
 					precompress: false,
 					strict: true
 				}),
+				// GitHub Pages serves the site from /<repo>; the deploy job sets this.
+				...(!file && { paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` } }),
 				...(file && { output: { bundleStrategy: 'inline' } })
 			})
 		],
