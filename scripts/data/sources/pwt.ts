@@ -14,6 +14,76 @@
  */
 import type { Obs } from './index.js';
 
+/**
+ * Taiwan 1957–1982, which the World Bank and IMF leave out: PWT's yearly `xr`, in New Taiwan dollars.
+ * From 1983 it agrees with the Federal Reserve's and the BIS's rates to within 0.5%.
+ */
+const TAIWAN_XR: Record<number, number> = {
+	1957: 24.78,
+	1958: 24.78,
+	1959: 36.38,
+	1960: 36.38,
+	1961: 40,
+	1962: 40,
+	1963: 40,
+	1964: 40,
+	1965: 40,
+	1966: 40,
+	1967: 40,
+	1968: 40,
+	1969: 40,
+	1970: 40,
+	1971: 40,
+	1972: 40,
+	1973: 38.25,
+	1974: 38,
+	1975: 38,
+	1976: 38,
+	1977: 38,
+	1978: 36.95,
+	1979: 36,
+	1980: 36,
+	1981: 36.79,
+	1982: 39.12
+};
+
+/**
+ * Taiwan's household consumption deflator 1951–1980: `v_c` / `q_c` in PWT's national accounts file
+ * (pwt110_na_data.xlsx), 2021 = 1. Stands in for consumer prices before the IMF's index (1980).
+ */
+export const TAIWAN_DEFLATOR: Record<number, number> = {
+	1951: 0.07787,
+	1952: 0.09495,
+	1953: 0.11785,
+	1954: 0.11603,
+	1955: 0.12661,
+	1956: 0.14063,
+	1957: 0.15016,
+	1958: 0.15592,
+	1959: 0.16933,
+	1960: 0.19151,
+	1961: 0.19114,
+	1962: 0.19513,
+	1963: 0.19384,
+	1964: 0.19382,
+	1965: 0.19283,
+	1966: 0.19525,
+	1967: 0.19994,
+	1968: 0.2094,
+	1969: 0.2168,
+	1970: 0.22055,
+	1971: 0.22182,
+	1972: 0.22684,
+	1973: 0.25194,
+	1974: 0.34679,
+	1975: 0.37182,
+	1976: 0.3693,
+	1977: 0.39782,
+	1978: 0.41666,
+	1979: 0.46148,
+	1980: 0.55692
+};
+
 const XR: Record<string, Record<number, number>> = {
 	IQ: {
 		1991: 10,
@@ -41,3 +111,11 @@ export function pwtFx(): Obs[] {
 		}))
 	);
 }
+
+export const pwtTaiwanFx = (): Obs[] =>
+	Object.entries(TAIWAN_XR).map(([y, value]) => ({
+		area: 'TW',
+		year: Number(y),
+		value,
+		note: 'Taiwan’s rate as Penn World Table 11.0 gives it. From 1983 it agrees with the Federal Reserve’s to within 0.5%. Until the early 1960s there were several official rates at once.'
+	}));

@@ -17,8 +17,10 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { yearOf } from '../../src/lib/domain/period.js';
+import { monthAt, monthNumber, periodOf, periodText, yearOf } from '../../src/lib/domain/period.js';
 import { writeDataFile } from './write.js';
+import { Lineage } from '../../src/lib/domain/lineage.js';
+
 import { worstTier } from '../../src/lib/domain/reliability.js';
 import type {
 	AnnualSeries,
@@ -27,16 +29,17 @@ import type {
 	CurrencyId,
 	EconomyId,
 	History,
+	InflationEpisode,
 	LineageLink,
+	Monthly,
 	SeriesSegment,
 	Source,
 	Tier
 } from '../../src/lib/domain/types.js';
 import {
-	DEFERRED_FROM,
-	DEFERRED_UNTIL,
 	EXTRA_PERIODS,
-	HISTORY_DEFERRED,
+	LEFT_OUT,
+	NO_PRICES,
 	LINEAGE,
 	LINEAGE_SOURCES,
 	PRE_ISO,
@@ -44,15 +47,20 @@ import {
 } from './lineage.js';
 import {
 	bisCpi,
+	bisCpiMonthly,
 	bisFx,
+	bisFxMonthly,
 	clioFx,
 	clioInflation,
 	eurostatEcu,
 	eurostatHicp,
+	imfCpiMonthly,
 	imfFx,
+	imfFxMonthly,
 	imfWeoCpi,
 	SOURCES,
 	worldBank,
+	type MonthObs,
 	type Obs
 } from './sources/index.js';
 import {
@@ -61,28 +69,52 @@ import {
 	downgrade,
 	exchangeControl,
 	parallelPremium,
+	CLIO_UNITS,
+	DEC_NOT_RECENT,
+	DEC_RECENT,
 	DEC_YEARS,
+	CPI_MONTH_FIXES,
 	FX_EXCLUDE,
+	FX_MONTH_FIXES,
 	WEO_TAIL,
 	FX_PEGS,
 	HIGH_INFLATION_NOTE,
-	highInflationYears,
 	repairCpi,
 	splitCpi,
 	UNEXPLAINED_NOTE,
 	UNIT_RESTATEMENTS,
 	unexplainedMoves
 } from './curation.js';
+import {
+	episodesOf,
+	highYears,
+	mean,
+	monthsOf,
+	peakOf,
+	rateJumps,
+	rateMonth,
+	scalePrices,
+	dailySeries,
+	toMonthlySeries,
+	unitFactor,
+	type MonthlyPrices,
+	type MonthPoint,
+	type Months
+} from './monthly.js';
 import { citeText } from './cite.js';
-import { FED_WEAKER, fed1943Fx, fedFx } from './sources/fed-bms.js';
-import { pwtFx } from './sources/pwt.js';
+import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js';
+import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
+import { unAmaFx } from './sources/un-ama.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
+import { DAILY_RATES } from './sources/daily.js';
+import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
-import { CPI_BREAKS, EXPAT, YEARBOOK_CPI } from './sources/un-yearbooks.js';
+import { CPI_BREAKS, CPI_JOINS, EXPAT, YEARBOOK_CPI } from './sources/un-yearbooks.js';
 import { imfPars } from './sources/imf-par.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = resolve(root, 'static/data/core/history.json');
+const OUT_MONTHLY = resolve(root, 'static/data/core/monthly.json');
 
 const catalog = JSON.parse(
 	readFileSync(resolve(root, 'static/data/core/catalog.json'), 'utf8')
@@ -93,13 +125,12 @@ for (const l of LINEAGE) successors.set(l.from, [...(successors.get(l.from) ?? [
 
 const linkYear = (l: LineageLink) => yearOf(l.date);
 const EURO_AREA = new Set(['XC', 'XM', 'EA', 'EU']);
-/** Whether `area` is deferred in `year` (any year when no year is given). */
-const deferred = (area: string, year?: number) =>
-	area in HISTORY_DEFERRED &&
-	(year === undefined ||
-		(year >= (DEFERRED_FROM[area] ?? -Infinity) && year <= (DEFERRED_UNTIL[area] ?? Infinity)));
-/** Whether `area`'s deferral covers only some years, so the others are built. */
-const partlyDeferred = (area: string) => DEFERRED_FROM[area] !== undefined;
+const within = (r: [number, number] | undefined, year: number) =>
+	!!r && year >= r[0] && year <= r[1];
+/** Whether the databases' exchange rates for `area` in `year` can't be used. */
+const leftOut = (area: string, year: number) => within(LEFT_OUT[area], year);
+/** The same for prices. */
+const noPrices = (area: string, year: number) => within(NO_PRICES[area], year);
 
 /** Round to 6 significant digits to keep the file small. */
 const sig = (v: number) => Number(v.toPrecision(6));
@@ -122,6 +153,10 @@ const SHORT: Record<string, string> = {
 	'reichsamt-1925': 'the Statistisches Reichsamt',
 	'destatis-1972': 'the Federal Statistical Office',
 	'panic-2023': 'the Yugoslav statistical office (Panić 2023)',
+	'hanke-kwok-2009': 'Hanke and Kwok (2009)',
+	'botos-2016': 'Varga’s price index (Botos 2016)',
+	'nielsen-2004': 'Nielsen (2004)',
+	'danyi-2022': 'Danyi (2022)',
 	'marton-2012': 'the Hungarian Statistical Office (Marton 2012)',
 	'bundesbank-ppe': 'the Bundesbank',
 	'imf-par': 'The IMF par value',
@@ -205,12 +240,15 @@ const periods = new Map<string, Period[]>();
 			]);
 }
 
+/** Foreign money legal beside a territory's own since long ago, and so listed as its newest. */
+const SIDE_MONEY: Record<string, CurrencyId> = { HT: 'USD' };
+
 /** The currency a territory used in `year`: the newest one in use then (DE 2000 → EUR). */
 function currencyOf(area: string, year: number): Currency | undefined {
 	let best: Period | undefined;
 	for (const p of periods.get(area) ?? []) {
 		if (p.from > year || year > p.to) continue;
-		if (byId.get(p.id)?.kind === 'account') continue;
+		if (byId.get(p.id)?.kind === 'account' || SIDE_MONEY[area] === p.id) continue;
 		if (!best || p.from > best.from) best = p;
 	}
 	return best && byId.get(best.id);
@@ -341,7 +379,8 @@ function planUnits(
  */
 const UNIT_FIXES: Record<string, Record<string, CurrencyId>> = {
 	// BIS labels Sierra Leone's series SLL, but the values match SLE (as WB's do).
-	'bis-fx': { SL: 'SLE' },
+	// Its label SYP is the pound of before 2026, which had the same code.
+	'bis-fx': { SL: 'SLE', SY: 'X-SYP-1948' },
 	// WB's Turkmenistan series (1996–2001) is in TMM, not restated into TMT like most.
 	// Its Venezuelan series stops in 2017, still in VEF.
 	'wb-fx': { TM: 'TMM', VE: 'VEF' }
@@ -413,7 +452,6 @@ function ingestFx(
 			}
 			continue;
 		}
-		if (deferred(area) && !partlyDeferred(area)) continue;
 		const plan = planUnits(
 			source,
 			area,
@@ -424,7 +462,7 @@ function ingestFx(
 		);
 		const fixed = UNIT_FIXES[source]?.[area];
 		for (const o of list) {
-			if (deferred(area, o.year)) continue;
+			if (leftOut(area, o.year)) continue;
 			const now = currencyOf(area, o.year);
 			if (!now) {
 				skip(`${source}: no catalog currency in use`);
@@ -505,7 +543,6 @@ function imfToUnitsOfTheTime(obs: Obs[], rule: Rebases): Obs[] {
 	const areas = new Map<string, Obs[]>();
 	for (const o of obs) areas.set(o.area, [...(areas.get(o.area) ?? []), o]);
 	for (const [area, list] of areas) {
-		if (deferred(area, 1956)) continue;
 		if (areaUnit(area, 1956)) {
 			// Handled uniformly for all sources in ingestFx.
 			out.push(...list.filter((o) => o.year <= 1956));
@@ -599,7 +636,15 @@ const imfDecisions: string[] = [];
 
 // ── CPI ───────────────────────────────────────────────────────────────────────
 
-type Points = Map<number, { value: number; source: string; tier: Tier; note?: string }>;
+interface Point {
+	value: number;
+	source: string;
+	tier: Tier;
+	note?: string;
+	/** Its rating and note but for high inflation (SeriesSegment `inside`). */
+	inside?: { tier: Tier; note?: string };
+}
+type Points = Map<number, Point>;
 
 /**
  * Splice `extra` onto `base`: rescale each contiguous run of `extra` to match `base` where they
@@ -771,6 +816,17 @@ function clioUnitBreaks(obs: Obs[]): Obs[] {
 }
 const clioBreaks: string[] = [];
 
+/** Clio's series in another unit than the rest (CLIO_UNITS), as units per dollar. */
+function clioUnits(obs: Obs[]): Obs[] {
+	const sterling = new Map(obs.flatMap((o) => (o.area === 'GB' ? [[o.year, o.value]] : [])));
+	return obs.flatMap((o) => {
+		const u = CLIO_UNITS.find((x) => x.area === o.area && within(x.years, o.year));
+		if (!u) return [o];
+		const f = u.times === 'per pound' ? sterling.get(o.year) : u.times;
+		return f ? [{ ...o, value: o.value * f, note: u.note }] : [];
+	});
+}
+
 /**
  * Extend an index with annual inflation rates (%, year-on-year): each rate links a year to the
  * one before, so the index grows outward from whatever years it already has, backwards and
@@ -813,29 +869,30 @@ const byArea = (obs: Obs[]) => {
 
 // ── Output helpers ───────────────────────────────────────────────────────────
 
-const sourceIndex = new Map<string, number>();
-const usedSources: Source[] = [];
-function srcIdx(id: string): number {
-	let i = sourceIndex.get(id);
-	if (i === undefined) {
-		const s = SOURCES[id] ?? LINEAGE_SOURCES.find((x) => x.id === id);
-		if (!s) throw new Error(`Unknown source ${id}`);
-		i = usedSources.push(s) - 1;
-		sourceIndex.set(id, i);
-	}
-	return i;
+/** A list in which each entry is kept once, with its place in it. */
+function indexed<T>(make: (key: string) => T) {
+	const list: T[] = [];
+	const places = new Map<string, number>();
+	const at = (key: string): number => {
+		let i = places.get(key);
+		if (i === undefined) {
+			i = list.push(make(key)) - 1;
+			places.set(key, i);
+		}
+		return i;
+	};
+	return { list, at };
 }
-
-const notes: string[] = [];
-const noteIndex = new Map<string, number>();
-function noteIdx(n: string): number {
-	let i = noteIndex.get(n);
-	if (i === undefined) {
-		i = notes.push(n) - 1;
-		noteIndex.set(n, i);
-	}
-	return i;
-}
+const sourceOf = (id: string): Source => {
+	const s = SOURCES[id] ?? LINEAGE_SOURCES.find((x) => x.id === id);
+	if (!s) throw new Error(`Unknown source ${id}`);
+	return s;
+};
+const { list: usedSources, at: srcIdx } = indexed(sourceOf);
+const { list: notes, at: noteIdx } = indexed((n) => n);
+/** monthly.json has lists of its own, since it loads apart from history.json. */
+const monthlySources = indexed(sourceOf);
+const monthlyNotes = indexed((n) => n);
 
 function toSeries(points: Points): AnnualSeries | undefined {
 	const years = [...points.keys()].sort((a, b) => a - b);
@@ -851,17 +908,292 @@ function toSeries(points: Points): AnnualSeries | undefined {
 		const s = srcIdx(p.source);
 		const n = p.note === undefined ? undefined : noteIdx(p.note);
 		const last = segments.at(-1);
-		if (last && last[1] === y - 1 && last[2] === s && last[3] === p.tier && last[4] === n)
+		const inside: SeriesSegment[5] =
+			p.inside &&
+			(p.inside.note === undefined ? [p.inside.tier] : [p.inside.tier, noteIdx(p.inside.note)]);
+		if (
+			last &&
+			last[1] === y - 1 &&
+			last[2] === s &&
+			last[3] === p.tier &&
+			last[4] === n &&
+			last[5]?.[0] === inside?.[0] &&
+			last[5]?.[1] === inside?.[1]
+		)
 			last[1] = y;
+		else if (inside) segments.push([y, y, s, p.tier, n, inside]);
 		else segments.push(n === undefined ? [y, y, s, p.tier] : [y, y, s, p.tier, n]);
 	}
 	return { start, values, segments };
+}
+
+// ── Months of high inflation ──────────────────────────────────────────────────
+
+const monthsByArea = (obs: MonthObs[]) => {
+	const out = new Map<string, Months>();
+	for (const o of obs) {
+		const m = out.get(o.area) ?? new Map<number, number>();
+		m.set(o.month, o.value);
+		out.set(o.area, m);
+	}
+	return out;
+};
+
+const monthOf = (s: string) => {
+	const p = periodOf(s);
+	return monthNumber(p.year, p.month!);
+};
+
+/**
+ * Correct the months known to be wrong (FX_MONTH_FIXES), and each yearly rate averaged from them
+ * by the same proportion.
+ */
+function fixMonths(monthly: MonthObs[], yearly: Obs[][], bis: MonthObs[]) {
+	const years = new Set(
+		FX_MONTH_FIXES.map((x) => `${x.area}:${monthAt(monthOf(x.months[0])).year}`)
+	);
+	const fixOf = (o: MonthObs) =>
+		FX_MONTH_FIXES.find(
+			(x) => x.area === o.area && monthOf(x.months[0]) <= o.month && o.month <= monthOf(x.months[1])
+		);
+	const fixed = (obs: MonthObs[]) =>
+		obs.flatMap((o) => {
+			const f = fixOf(o);
+			if (!f) return [o];
+			return f.factor === undefined ? [] : [{ ...o, value: o.value * f.factor }];
+		});
+	for (const key of years) {
+		const [area, y] = [key.slice(0, 2), Number(key.slice(3))];
+		const raw = bis.filter((o) => o.area === area && monthAt(o.month).year === y);
+		const wrong = mean(raw.map((o) => o.value));
+		const right = mean(fixed(raw).map((o) => o.value));
+		const note = FX_MONTH_FIXES.filter(
+			(x) => x.area === area && monthAt(monthOf(x.months[0])).year === y
+		)
+			.map((x) => x.why)
+			.join(' ');
+		for (const list of yearly)
+			for (const o of list)
+				if (o.area === area && o.year === y) {
+					// In the months' unit, their average; in another, moved in proportion.
+					o.value = Math.abs(o.value / wrong - 1) < 0.05 ? right : (o.value * right) / wrong;
+					o.note = note;
+				}
+	}
+	return fixed(monthly);
+}
+
+/** Each economy's monthly price indices, the one to prefer first. */
+function monthlyPriceSources(bis: MonthObs[], imf: MonthObs[]) {
+	const out = new Map<EconomyId, MonthlyPrices[]>();
+	const add = (e: EconomyId, p: MonthlyPrices) => out.set(e, [...(out.get(e) ?? []), p]);
+	for (const [e, values] of monthsByArea(bis))
+		add(e, {
+			source: 'bis-cpi',
+			values,
+			tier: (y) => (y >= 1960 ? 'A' : 'B'),
+			wrong: new Set(CPI_MONTH_FIXES[e]?.map(monthOf))
+		});
+	for (const [e, values] of monthsByArea(imf))
+		add(e, {
+			source: 'imf-cpi',
+			values,
+			tier: () => 'A',
+			wrong: new Set(CPI_MONTH_FIXES[e]?.map(monthOf))
+		});
+	for (const h of HYPERINFLATIONS) add(h.economy, h.prices);
+	return out;
+}
+
+/**
+ * Monthly prices and exchange rates for every period of high inflation with data, rated by how
+ * fast prices moved that month. Adds each period's months and peak to `episodes`.
+ */
+function buildMonthly(
+	episodes: InflationEpisode[],
+	cpiPoints: ReadonlyMap<EconomyId, Points>,
+	fxPoints: ReadonlyMap<CurrencyId, Points>,
+	prices: ReadonlyMap<EconomyId, MonthlyPrices[]>,
+	bis: MonthObs[],
+	imf: MonthObs[]
+) {
+	const lineage = new Lineage(LINEAGE, (id) => byId.get(id));
+	const report: string[] = [];
+	const cpi: Monthly['cpi'] = {};
+	const cpiOut = new Map<EconomyId, { points: Map<number, MonthPoint>; used: MonthlyPrices }>();
+	const fxOut = new Map<CurrencyId, Map<number, MonthPoint>>();
+	const rates = [
+		{ source: 'bis-fx', areas: monthsByArea(bis) },
+		{ source: 'imf-fx', areas: monthsByArea(imf) }
+	];
+	for (const ep of episodes) {
+		const e = ep.economy;
+		const scaled = scalePrices(ep, cpiPoints.get(e)!, prices.get(e) ?? []);
+		if (!scaled) continue;
+		report.push(scaled.report);
+		const all = cpiOut.get(e) ?? { points: new Map(), used: scaled.used };
+		for (const [m, p] of scaled.points) all.points.set(m, p);
+		cpiOut.set(e, all);
+		const curated = HYPERINFLATIONS.filter((h) => h.economy === e).flatMap((h) => h.rates ?? []);
+		// Months with a rate only, in a year without prices: still right by "convert, then inflate".
+		const rateOnly = curated
+			.flatMap((r) => [...r.values.keys()])
+			.filter((m) => {
+				const y = monthAt(m).year;
+				return y >= ep.from && y <= ep.to && !cpiPoints.get(e)!.has(y);
+			});
+		const ms = [...scaled.points.keys(), ...rateOnly].sort((a, b) => a - b);
+		ep.months = [monthText(ms[0]!), monthText(ms.at(-1)!)];
+		const peak = peakOf(scaled.points);
+		if (peak) ep.peak = peak;
+
+		const rise = (m: number) => {
+			const [now, before] = [scaled.points.get(m), scaled.points.get(m - 1)];
+			return now && before ? now.value / before.value : 1;
+		};
+		for (const { currency, source, values, tier, note } of curated) {
+			const out = fxOut.get(currency) ?? new Map<number, MonthPoint>();
+			for (const [m, value] of values) {
+				const y = monthAt(m).year;
+				if (y >= ep.from && y <= ep.to)
+					out.set(m, rateMonth({ value, source, tier, ...(note ? { note } : {}) }, rise(m)));
+			}
+			fxOut.set(currency, out);
+		}
+
+		for (let y = ep.from; y <= ep.to; y++) {
+			// The yearly rate, in the currency that year's average is in.
+			const own = catalog.currencies.filter((c) => c.economy === e && c.kind === 'national');
+			const main = currencyOf(e, y);
+			const yearly = main && fxPoints.get(main.id)?.get(y);
+			if (!main || main.economy !== e || !yearly) continue;
+			if (curated.some((r) => r.currency === main.id)) continue;
+			const chain = [1];
+			for (let id: CurrencyId | undefined = main.id, f = 1; id;) {
+				const l: LineageLink | undefined = (successors.get(id) ?? [])[0];
+				if (!l) break;
+				f *= l.ratio;
+				chain.push(f);
+				id = l.to;
+			}
+			const hit = rates
+				.map((r) => {
+					const values = r.areas.get(e);
+					const raw = monthsOf(y).flatMap((m) => (values?.has(m) ? [values.get(m)!] : []));
+					const f = raw.length ? unitFactor(raw, yearly.value, chain) : undefined;
+					return f === undefined ? undefined : { source: r.source, values: values!, f };
+				})
+				.find((x) => x);
+			if (!hit) {
+				report.push(`  ${main.id} ${y}: no monthly exchange rate that fits the yearly one`);
+				continue;
+			}
+			for (const m of monthsOf(y)) {
+				const v = hit.values.get(m);
+				const when = monthAt(m);
+				if (v === undefined) continue;
+				for (const c of own) {
+					if (!lineage.inUse(c.id, when)) continue;
+					const there = factorTo(c.id, main.id);
+					const back = factorTo(main.id, c.id);
+					const g = there ?? (back === undefined ? undefined : 1 / back);
+					if (g === undefined) continue;
+					const control = exchangeControl(c.id, y) ?? parallelPremium(e, y, yearly.value);
+					const point: MonthPoint = {
+						value: v * hit.f * g,
+						source: hit.source,
+						tier: control ? 'C' : y >= 1960 || hit.source === 'imf-fx' ? 'A' : 'B',
+						...(control ? { note: control } : {})
+					};
+					const out = fxOut.get(c.id) ?? new Map<number, MonthPoint>();
+					out.set(m, rateMonth(point, rise(m)));
+					fxOut.set(c.id, out);
+				}
+			}
+		}
+	}
+	for (const [e, { points, used }] of cpiOut) {
+		const s = toMonthlySeries(points, monthlySources.at, monthlyNotes.at);
+		if (s) cpi[e] = used.measures ? { ...s, measures: used.measures } : s;
+	}
+	const fx: Monthly['fx'] = {};
+	for (const [id, points] of fxOut) {
+		rateJumps(points);
+		const s = toMonthlySeries(points, monthlySources.at, monthlyNotes.at);
+		if (s) fx[id] = s;
+	}
+	const days = dailySeries(DAILY_RATES, monthlySources.at, monthlyNotes.at);
+	const data: Omit<Monthly, 'version' | 'generatedAt'> = {
+		sources: monthlySources.list,
+		notes: monthlyNotes.list,
+		cpi,
+		fx,
+		days
+	};
+	return { data, report };
+}
+const monthText = (n: number) => periodText(monthAt(n));
+
+/** Sources that give what people paid, not the official rate. */
+const MARKET_RATES = new Set(['wb-dec-fx', 'zw-parallel', 'pwt-xr', 'nielsen-2004']);
+
+const WEO_ONLY =
+	'The only index we have for this country. Early years can be the IMF staff’s estimates, which it doesn’t mark.';
+/** The IMF's outlook must move with the series it extends to within this (log) in each shared year. */
+const WEO_FIT = 0.05;
+
+/**
+ * Carry an index past either end with the IMF World Economic Outlook's, if the two moved together in
+ * the years they share nearest that end (up to three).
+ */
+function extendWithWeo(e: EconomyId, base: Points, weo: ReadonlyMap<number, number>) {
+	const ends = [Math.min(...base.keys()), Math.max(...base.keys())];
+	for (const [i, end] of ends.entries()) {
+		const step = i ? 1 : -1;
+		const at = base.get(end)!;
+		if (!weo.has(end) || !weo.has(end + step)) continue;
+		const gaps = [0, 1, 2].flatMap((k) => {
+			const [a, b] = [end - k * step, end - (k + 1) * step];
+			const [p, q, r, s] = [base.get(a)?.value, base.get(b)?.value, weo.get(a), weo.get(b)];
+			return p && q && r && s ? [Math.abs(Math.log(p / q) - Math.log(r / s))] : [];
+		});
+		if (!gaps.length || Math.max(...gaps) > WEO_FIT) continue;
+		const scale = at.value / weo.get(end)!;
+		const note = `${SHORT[at.source] ?? at.source} ${i ? 'stops' : 'starts'} in ${end}; extended with ${SHORT['imf-weo']}’s index, which moves with it in the years they share.${i ? '' : ' Early years can be the IMF staff’s estimates, which it doesn’t mark.'}`;
+		for (let y = end + step; weo.has(y) && !base.has(y); y += step)
+			base.set(y, {
+				value: weo.get(y)! * scale,
+				source: 'imf-weo',
+				tier: i ? 'B' : 'C',
+				note
+			});
+		weoExtended.push(`${e} ${i ? 'after' : 'before'} ${end}`);
+	}
+}
+const weoExtended: string[] = [];
+
+/** Bridge a break with its estimate (CPI_JOINS): the earlier run moves, the later one's first year says so. */
+function joinRuns(e: EconomyId, base: Points) {
+	const join = CPI_JOINS[e];
+	if (!join) return;
+	const [a, b] = join.years.map((y) => base.get(y)?.value);
+	const first = base.get(join.at);
+	if (!a || !b || !first) throw new Error(`CPI ${e}: nothing to join at ${join.at}`);
+	const scale = b / join.ratio / a;
+	for (const [y, p] of base) if (y < join.at) base.set(y, { ...p, value: p.value * scale });
+	downgrade(first, 'D', join.note);
 }
 
 // ── Main ─────────────────────────────────────────────────────────────────────
 
 async function main() {
 	console.log('Loading sources…');
+	const [bCpiM, bFxM, iCpiM, iFxM] = await Promise.all([
+		bisCpiMonthly(),
+		bisFxMonthly(),
+		imfCpiMonthly(),
+		imfFxMonthly()
+	]);
 	const [wbFx, wbDec, wbCpi, wbGdp, bFx, bCpi, cFx, cInfl, ecu, hicp, iFx, weo] = await Promise.all(
 		[
 			worldBank('PA.NUS.FCRF'),
@@ -879,6 +1211,9 @@ async function main() {
 		]
 	);
 
+	const bisMonths = fixMonths(bFxM, [wbFx, bFx], bFxM);
+	const imfMonths = fixMonths(iFxM, [], bFxM);
+
 	// FX, in priority order (lower wins). Each source's documented convention is the default
 	// for planUnits(), which then checks it against the data.
 	ingestFx(
@@ -890,7 +1225,11 @@ async function main() {
 	);
 	// World Bank: restated into the latest national currency, not across a union/dollarization.
 	// (It does restate into the CFA franc when a country joins it: Mali 1984, Guinea-Bissau 1997.)
-	const wbRule: Rebases = (area, l) => nationalOf(area)(l) || ['XOF', 'XAF'].includes(l.to);
+	// Nor for a changeover after its newest year (Syria 2026).
+	const wbNewest = Math.max(...wbFx.map((o) => o.year));
+	const published: Rebases = (_, l) => Number(l.date.slice(0, 4)) <= wbNewest;
+	const wbRule: Rebases = (area, l) =>
+		published(area, l) && (nationalOf(area)(l) || ['XOF', 'XAF'].includes(l.to));
 	ingestFx(wbFx, 'wb-fx', 1, () => 'A', wbRule);
 	// BIS: restated up to the reporting currency it names.
 	// Its label is trusted over smoothness checks (a smooth series only shows one unit is used
@@ -944,17 +1283,29 @@ async function main() {
 		() => false,
 		{ detect: false }
 	);
+	ingestFx(
+		fed1943Gaps(),
+		'fed-bms-1914-1941',
+		1.5,
+		() => 'A',
+		() => false,
+		{ detect: false, areaUnits: false }
+	);
 	// The World Bank's alternative conversion factors, where the official average is nominal, covers
 	// part of the year or mixes two units (the others' values are excluded, FX_EXCLUDE). In the
 	// latest unit throughout. Rated C: how each was estimated isn't published.
 	ingestFx(
 		wbDec
 			.filter((o) => DEC_YEARS[o.area]?.includes(o.year))
-			.map((o) => ({ ...o, unit: currencyOf(o.area, 2030)!.id })),
+			.map((o) => ({
+				...o,
+				unit: currencyOf(o.area, wbNewest)!.id,
+				note: 'The World Bank’s own estimate of the rate in use, instead of the official average (nominal, for part of the year only, or in two units). How it is made isn’t published.'
+			})),
 		'wb-dec-fx',
-		1.5,
+		0.5,
 		() => 'C',
-		() => true,
+		published,
 		{ detect: false, areaUnits: false }
 	);
 	// Penn World Table market rates where the official rate was nominal (Iraq 1991–2002; the
@@ -967,10 +1318,46 @@ async function main() {
 		() => false,
 		{ detect: false, areaUnits: false }
 	);
+	ingestFx(
+		pwtTaiwanFx(),
+		'pwt-xr',
+		5,
+		() => 'B',
+		() => false,
+		{ detect: false, areaUnits: false }
+	);
+	// The UN, for years the others leave out (sources/un-ama.ts).
+	for (const o of await unAmaFx()) {
+		const f = o.unit ? factorTo(o.id, o.unit) : 1;
+		if (!f) throw new Error(`UN exchange rates: no lineage path ${o.id}→${o.unit}`);
+		addFx(o.id, o.year, {
+			value: o.value * f,
+			source: 'un-ama',
+			tier: o.tier,
+			priority: 4.5,
+			area: 'un-ama',
+			note: o.note
+		});
+	}
+	// The alternative factors also reach further than any official average, for a few countries.
+	ingestFx(
+		wbDec
+			.filter((o) => o.year >= DEC_RECENT && !DEC_NOT_RECENT.has(o.area))
+			.map((o) => ({
+				...o,
+				unit: currencyOf(o.area, wbNewest)?.id,
+				note: 'The official average isn’t published yet: this is the World Bank’s own estimate of the year’s rate.'
+			})),
+		'wb-dec-fx',
+		5,
+		() => 'C',
+		published,
+		{ detect: false, areaUnits: false }
+	);
 	// Clio up to 1956, with its IFS unit breaks undone (see clioUnitBreaks). From 1957 the
 	// World Bank and BIS cover the same IFS data directly.
 	ingestFx(
-		clioUnitBreaks(cFx.filter((o) => o.year < 1957)),
+		clioUnitBreaks(clioUnits(cFx.filter((o) => o.year < 1957))),
 		'clio-fx',
 		4,
 		(o) => (o.year >= 1900 ? 'B' : 'C'),
@@ -994,6 +1381,17 @@ async function main() {
 	// Yugoslavia, which the databases lack from 1961 (sources/yugoslavia.ts).
 	for (const { id, year, ...r } of yugoslavFx())
 		addFx(id, year, { ...r, priority: 1.5, area: id === 'YUM' ? 'RS' : 'YU' });
+
+	// Zimbabwe's parallel market (sources/hyperinflations.ts), where the official rate was nominal.
+	for (const { id, year, value } of zwParallelYears())
+		addFx(id, year, {
+			value,
+			source: 'zw-parallel',
+			tier: 'D',
+			priority: 0.5,
+			area: 'ZW',
+			note: ZW_YEAR_NOTE
+		});
 
 	// The gold mark's last months, so that 1914 isn't taken from the Papiermark's.
 	addFx('X-GM', 1914, {
@@ -1104,7 +1502,8 @@ async function main() {
 			const official =
 				['wb-fx', 'bis-fx', 'imf-fx', 'imf-par'].includes(best.source) ||
 				(best.source === 'clio-fx' && year >= 1950);
-			const quoted = exchangeControl(id, year);
+			// Not on a market rate, or an estimate of one.
+			const quoted = MARKET_RATES.has(best.source) ? undefined : exchangeControl(id, year);
 			const premium =
 				!quoted && issuer && official ? parallelPremium(issuer, year, best.value) : undefined;
 			// The datasets behind a premium rating appear among the sources, like those of values.
@@ -1129,7 +1528,7 @@ async function main() {
 	for (const l of LINEAGE) {
 		const from = byId.get(l.from);
 		const to = fxPoints.get(l.to);
-		if (!from || !to || deferred(from.issuers[0] ?? '', linkYear(l))) continue;
+		if (!from || !to || leftOut(from.issuers[0] ?? '', linkYear(l))) continue;
 		const pts = fxPoints.get(l.from) ?? new Map();
 		for (let y = linkYear(l); y <= (from.validTo ?? linkYear(l)); y++) {
 			const t = to.get(y);
@@ -1173,8 +1572,13 @@ async function main() {
 	const cpiPoints = new Map<EconomyId, Points>();
 	/** Breaks declared by CPI_SPLITS (curation.ts), on top of CPI_BREAKS. */
 	const curatedBreaks = new Map<EconomyId, number[]>();
+	/** Breaks nothing bridges. */
+	const breaksOf = (e: EconomyId) =>
+		[...(CPI_BREAKS[e] ?? []), ...(curatedBreaks.get(e) ?? [])].filter(
+			(y) => CPI_JOINS[e]?.at !== y
+		);
 	for (const e of economies) {
-		if (e === 'EA' || (deferred(e) && !partlyDeferred(e))) continue;
+		if (e === 'EA') continue;
 		const base: Points = new Map();
 		for (const [y, v] of wbC.get(e) ?? []) base.set(y, { value: v, source: 'wb-cpi', tier: 'A' });
 		const bis = bisC.get(e);
@@ -1185,8 +1589,8 @@ async function main() {
 			else splice(base, bis, 'bis-cpi', (y) => (y >= 1960 ? 'A' : 'B'));
 		}
 		// An economy no database covers: a yearbook run marked `seed` is the base, extended below.
-		// Deferred years go first, so they neither block the seed nor anchor a chain through them.
-		if (partlyDeferred(e)) for (const y of [...base.keys()]) if (deferred(e, y)) base.delete(y);
+		// Years left out go first, so they neither block the seed nor anchor a chain through them.
+		for (const y of [...base.keys()]) if (noPrices(e, y)) base.delete(y);
 		const seed = YEARBOOK_CPI.find((x) => x.area === e && x.seed);
 		if (seed && !base.size)
 			for (const [y, v] of Object.entries(seed.values))
@@ -1322,9 +1726,24 @@ async function main() {
 			}
 		}
 		// Gaps no other source fills: the IMF World Economic Outlook (1980 on).
-		const weoE =
-			weoC.get(e) &&
-			new Map([...weoC.get(e)!].filter(([y]) => !partlyDeferred(e) || !deferred(e, y)));
+		const weoE = weoC.get(e) && new Map([...weoC.get(e)!].filter(([y]) => !noPrices(e, y)));
+		if (weoE && !base.size) {
+			for (const [y, value] of weoE)
+				base.set(y, { value, source: 'imf-weo', tier: 'B', note: WEO_ONLY });
+		} else if (weoE) extendWithWeo(e, base, weoE);
+		// Taiwan before that index: what households' purchases cost, from the national accounts.
+		if (e === 'TW') {
+			const at = Math.min(...base.keys());
+			const scale = base.get(at)!.value / TAIWAN_DEFLATOR[at]!;
+			for (const [y, v] of Object.entries(TAIWAN_DEFLATOR))
+				if (Number(y) < at)
+					base.set(Number(y), {
+						value: v * scale,
+						source: 'pwt-na',
+						tier: 'C',
+						note: `Before ${at}, prices are the household consumption deflator from Penn World Table 11.0’s national accounts, not a consumer price index; chained at ${at}.`
+					});
+		}
 		if (weoE && WEO_TAIL.includes(e)) {
 			const end = Math.max(...base.keys());
 			const scale = base.get(end)!.value / weoE.get(end)!;
@@ -1421,13 +1840,16 @@ async function main() {
 					});
 			}
 		}
-		if (partlyDeferred(e)) for (const y of [...base.keys()]) if (deferred(e, y)) base.delete(y);
+		for (const y of [...base.keys()]) if (noPrices(e, y)) base.delete(y);
 		repairCpi(e, base);
 		doubtCpi(e, base);
+		joinRuns(e, base);
 		const splits = splitCpi(e, base);
 		if (splits.length) curatedBreaks.set(e, splits);
 		if (base.size) cpiPoints.set(e, base);
 	}
+
+	console.log(`Extended with the IMF World Economic Outlook: ${weoExtended.join('; ')}`);
 
 	// Euro area: HICP from 1996; BIS back data 1990–95; synthetic before (README §4.2, D9).
 	const ea: Points = new Map();
@@ -1466,12 +1888,21 @@ async function main() {
 	// that year's price index and the economy's exchange rates are rated D until monthly data
 	// arrives (M6).
 	const highInflation: string[] = [];
+	const episodes: InflationEpisode[] = [];
+	const monthlyPrices = monthlyPriceSources(bCpiM, iCpiM);
 	for (const [e, pts] of cpiPoints) {
-		const years = highInflationYears(pts);
-		if (!years.size) continue;
+		const years = highYears(pts, monthlyPrices.get(e) ?? []);
+		const curated = HYPERINFLATIONS.filter((h) => h.economy === e).flatMap(({ years: [a, b] }) =>
+			Array.from({ length: b - a + 1 }, (_, i) => a + i)
+		);
+		if (!years.size && !curated.length) continue;
+		const breaks = breaksOf(e);
+		episodes.push(...episodesOf(e, new Set([...years, ...curated]), pts, breaks));
 		highInflation.push(`${e}: ${[...years].sort((a, b) => a - b).join(', ')}`);
 		for (const y of years) {
-			downgrade(pts.get(y)!, 'D', HIGH_INFLATION_NOTE);
+			const point = pts.get(y)!;
+			point.inside = { tier: point.tier, ...(point.note ? { note: point.note } : {}) };
+			downgrade(point, 'D', HIGH_INFLATION_NOTE);
 			for (const c of catalog.currencies) {
 				if (c.economy !== e || (c.validFrom ?? -Infinity) > y || y > (c.validTo ?? Infinity))
 					continue;
@@ -1488,21 +1919,21 @@ async function main() {
 		['fx', fxPoints]
 	] as const) {
 		for (const [k, pts] of map) {
-			const breaks =
-				kind === 'cpi' ? [...(CPI_BREAKS[k] ?? []), ...(curatedBreaks.get(k) ?? [])] : [];
+			const breaks = kind === 'cpi' ? breaksOf(k) : [];
 			for (const y of unexplainedMoves(kind, k, pts, breaks)) {
 				downgrade(pts.get(y)!, 'D', UNEXPLAINED_NOTE);
+				delete pts.get(y)!.inside;
 				unexplained.push(`${kind}.${k}:${y}`);
 			}
 		}
 	}
 
+	const monthly = buildMonthly(episodes, cpiPoints, fxPoints, monthlyPrices, bisMonths, imfMonths);
+
 	for (const [e, pts] of cpiPoints) {
 		const s = toSeries(pts);
 		if (!s) continue;
-		const breaks = [...(CPI_BREAKS[e] ?? []), ...(curatedBreaks.get(e) ?? [])].filter(
-			(y) => pts.has(y) && !pts.has(y - 1)
-		);
+		const breaks = breaksOf(e).filter((y) => pts.has(y) && !pts.has(y - 1));
 		cpi[e] = breaks.length ? { ...s, breaks } : s;
 		// A gap across which prices "fall" by more than 10% hides a change of base: declare it.
 		const years = [...pts.keys()].sort((a, b) => a - b);
@@ -1519,6 +1950,8 @@ async function main() {
 
 	// Lineage sources are cited too.
 	for (const l of LINEAGE) srcIdx(l.source);
+	// So are those of the monthly file, which the Sources panel doesn't load.
+	for (const s of monthly.data.sources) srcIdx(s.id);
 	// GDP weights behind the synthetic euro-area index.
 	srcIdx('wb-gdp');
 
@@ -1540,14 +1973,14 @@ async function main() {
 		lineage: LINEAGE,
 		fx,
 		cpi,
-		deferred: HISTORY_DEFERRED,
-		deferredFrom: DEFERRED_FROM,
-		deferredUntil: DEFERRED_UNTIL,
-		notes
+		notes,
+		episodes
 	};
 
 	const { changed, json } = writeDataFile<History>(OUT, 'history', history);
 	if (!changed) console.log('History unchanged.');
+	const months = writeDataFile<Monthly>(OUT_MONTHLY, 'monthly', monthly.data);
+	if (!months.changed) console.log('Monthly data unchanged.');
 
 	// Report.
 	const yearsWith = (m: Record<string, AnnualSeries>, y: number) =>
@@ -1571,6 +2004,8 @@ async function main() {
 	console.log(`Curated FX exclusions: ${excluded.length}`);
 	for (const x of excluded) console.log('  ' + x);
 	console.log(`High-inflation years rated D: ${highInflation.join('; ') || 'none'}`);
+	console.log(`Periods of high inflation: ${episodes.length}`);
+	for (const r of monthly.report) console.log('  ' + r);
 	console.log(`Unexplained moves rated D: ${unexplained.join(', ') || 'none'}`);
 	console.log(
 		`Unit conventions detected from the data (overriding the source's rule): ${detections.length}`
@@ -1579,7 +2014,11 @@ async function main() {
 	console.log(`Source disagreements >5%: ${disagreements.length}`);
 	for (const d of disagreements.slice(0, 25)) console.log('  ' + d);
 	if (process.argv.includes('--all')) for (const d of disagreements) console.log('  ' + d);
-	console.log(`Wrote ${OUT.replace(root + '/', '')} (${(json.length / 1024).toFixed(0)} KB)`);
+	for (const [file, text] of [
+		[OUT, json],
+		[OUT_MONTHLY, months.json]
+	] as const)
+		console.log(`Wrote ${file.replace(root + '/', '')} (${(text.length / 1024).toFixed(0)} KB)`);
 }
 
 await main();

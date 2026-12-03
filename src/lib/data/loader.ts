@@ -1,11 +1,19 @@
 import { asset } from '$app/paths';
-import type { Catalog, Details, History, RateSnapshot, Summary } from '#lib/domain/types.js';
+import type {
+	Catalog,
+	Details,
+	History,
+	Monthly,
+	RateSnapshot,
+	Summary
+} from '#lib/domain/types.js';
 
 type Fetch = typeof fetch;
 
 export const CATALOG_PATH = 'data/core/catalog.json' as const;
 export const RATES_PATH = 'data/rates/latest.json' as const;
 export const HISTORY_PATH = 'data/core/history.json' as const;
+export const MONTHLY_PATH = 'data/core/monthly.json' as const;
 export const SUMMARY_PATH = 'data/core/summary.json' as const;
 export const DETAILS_PATH = 'data/core/details.json' as const;
 
@@ -13,6 +21,7 @@ type DataPath =
 	| typeof CATALOG_PATH
 	| typeof RATES_PATH
 	| typeof HISTORY_PATH
+	| typeof MONTHLY_PATH
 	| typeof SUMMARY_PATH
 	| typeof DETAILS_PATH;
 
@@ -55,6 +64,14 @@ export async function loadHistory(fetch: Fetch): Promise<History> {
 		return (await import('../../../static/data/core/history.json')).default as unknown as History;
 	}
 	return getJson<History>(fetch, HISTORY_PATH, versioned(HISTORY_PATH));
+}
+
+/** Monthly prices and exchange rates for periods of high inflation (docs/m6-spec.md). */
+export async function loadMonthly(fetch: Fetch): Promise<Monthly> {
+	if (BUNDLED_DATA) {
+		return (await import('../../../static/data/core/monthly.json')).default as unknown as Monthly;
+	}
+	return getJson<Monthly>(fetch, MONTHLY_PATH, versioned(MONTHLY_PATH));
 }
 
 /** Per-currency coverage and lineage for the browse dialog (scripts/data/build-summary.ts). */

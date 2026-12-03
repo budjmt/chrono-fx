@@ -9,10 +9,9 @@ missing, and what would close it. Hand-curated data lives in `scripts/data/curat
 
 The app now says "no rate available" for these instead of showing a wrong number.
 
-| Series             | Years           | Why removed                                                                                                                                                            | What would fix it                                                                   |
-| ------------------ | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Iraqi dinar FX     | 1971            | 1972–1990 restored from the sources' later unit; 1991–2002 now market rates from the Penn World Table 11.0 (rated C, D in hyperinflation years). 1971 mixes two units. | The 1971 figure in the dinar of the time (the sources switch unit during the year). |
-| Liberian dollar FX | 1974, 1992–1994 | 1975–1991 restored to the 1.00 parity; 1995–97 are market rates. 1974 mixes two units; 1992–94 official parity was nominal (market 7 → 50 per dollar).                 | An annual market-rate series for 1992–94 (IMF staff reports on Liberia).            |
+| Series             | Years     | Why removed                                                                                                                          | What would fix it                                                        |
+| ------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| Liberian dollar FX | 1992–1994 | 1975–1991 restored to the 1.00 parity; 1995–97 are market rates. The 1992–94 official parity was nominal (market 7 → 50 per dollar). | An annual market-rate series for 1992–94 (IMF staff reports on Liberia). |
 
 ## 2. Price-index problems handled conservatively
 
@@ -39,8 +38,9 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   - **Unit mismatches:** where our rate is in a different unit from Reinhart and Rogoff's (Brazil's
     cruzeiros, Argentina's pesos before 1992), the premium isn't applied. Comparing across the lineage
     factor would cover them.
-  - **After 1998:** the premium data ends; only the quoted list covers later episodes (Iran 2018–23,
-    Argentina 2012–15 and 2020–23, Syria after 2011, Nigeria 2016–23 are not covered).
+  - **After 1998:** the premium data ends; only the quoted list covers later episodes (Argentina
+    2012–15 and 2020–23, Nigeria 2016–23 and South Sudan 2018–24 are not covered). Iran, Lebanon, Syria, Sudan
+    and Yemen now use the World Bank's alternative factor (`DEC_YEARS`).
   - **Not in the premium data:** the Soviet bloc (beyond the quoted entries), Iran before 1999 (no
     official-rate match), the Reichsmark 1934–48.
 - **Afghan afghani before 2002 (fixed 2026-12-01).** The sources' pre-2002 figures are the old afghani's
@@ -51,16 +51,15 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   Vietnam 1985 (the revaluation). **Unexplained, so rated D:** FX Guinea 1986 (GNS), Iran 1993, Mexico
   1917 (MXP), Turkmenistan 1996 (TMM); CPI Colombia 1902, 1921, 1930 (see §2); Philippines 1946,
   1947; South Africa 1902. A source for each event (or showing a data error) settles it.
-- **Pre-decimal pounds.** Notes are shown for GBP, IEP, FKP, GIP (to 1970), CYP (to 1954, 20 shillings
+- **Pre-decimal money.** Shillings are read and shown for GBP, IEP, FKP, GIP (to 1970), CYP (to 1954, 20 shillings
   of 9 piastres), MTP/MTL (to 1971) and the colonial pounds whose articles state "20 shillings, each of
   12 pence". **Left out** for lack of a quote stating their own subdivision: South African pound,
   Jamaican pound, Saint Helena pound (no decimalisation year).
 - **Former country names** (search aliases) are each quoted from the country's article. Dropped for lack
   of a quote: Belgian Congo, Portuguese Timor; "Korea" and "North Korea" (CLDR has the current names).
 - **High-inflation episodes (README §6.4, M6).** Years when prices more than double are rated D
-  automatically. Still to do: the curated episode list with stable anchors, and monthly series (Germany
-  1921–23, Austria/Hungary/Poland 1921–24, Greece 1941–44, Hungary 1945–46, China 1947–49, Latin America
-  1970s–94, Yugoslavia 1992–94, former Soviet states 1992–95, Zimbabwe 2007–09, Venezuela 2016–).
+  automatically. Episodes, stable years and monthly series are done (m6-spec.md, with what is left). Still
+  to come with M5's older currencies: Austria/Hungary/Poland 1921–24, Greece 1941–44, China 1947–49.
 
 ## 4. Citations to strengthen
 
@@ -81,7 +80,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   YUM→CSD (February 2003, ISO 4217 Amendment 119: CSD replaces Yugoslavia's entry with the same numeric
   code, 891, so the same dinar; rated B as the ratio is inferred) were added 2026-12-02. The other
   Yugoslav and Bosnian dinars (X-YUF→YUD→YUN→YUR→X-YUO→X-YUG→YUM, YUN→SIT/HRD/MKN/BAD, BAD→BAN→BAM) were
-  added 2026-12-03; those after YUN are shown but not used to convert while that history is deferred (M6).
+  added 2026-12-03, and are all used to convert.
   X-YUF (1945–65), X-YUO and X-YUG (October 1993, January 1994) are this app's own entries: neither CLDR
   nor ISO List Three has them. X-YUG→YUM is rated B at 12 million to 1: Bogetić, Dragutinović and Petrović (2022, _Panoeconomicus_ 69(2)) and Dušanić agree; the 13 million also quoted is the Deutsche Mark's rate on the day.
   BAN→BAM (100:1) is rated B: Liganda states it and the Deutsche Mark pegs agree. **Still open:** TWD (1949, 40,000:1), CNY
@@ -92,7 +91,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   rates. Indonesia before 1967 and China before 1957 still have no exchange rate in any source. The Timorese escudo (TPE) has no
   fixed-ratio successor: East Timor used the rupiah under occupation, then the US dollar from 2000.
 
-- **Yugoslavia 1955–1991 and 1994–2002 (added 2026-12-03).** Only 1992–93 is deferred now. The pipeline's
+- **Yugoslavia 1955–1991 and 1994–2002 (added 2026-12-03).** 1992–93 was added with M6. The pipeline's
   databases lack it or have the wrong thing, so it is transcribed (`sources/yugoslavia.ts`, `un-yearbooks.ts`).
   - Exchange rates 1955–60: the settlement rate of 632 (World Bank 1961, p. 12), rated C because each good had its
     own multiplier. The IMF extract has only the registered par (300), which few transactions used.
@@ -106,20 +105,48 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
     1963–64. From 1994: the World Bank's index for Serbia.
   - **Still open:** 1945–54 exchange rates (par 50, then 300 from 1952; free rates of 600 to over 2,000 in 1952–54);
     prices before 1956; black-market rates for 1994–2000.
-  - **For M6 (1992–93):** monthly retail-price inflation for January 1992 to December 1994 is in Bogetić and others
+  - **1992–93 (used in M6):** monthly retail-price inflation for January 1992 to December 1994 is in Bogetić and others
     (2022), table 1 (Federal Bureau of Statistics; December 1993 and January 1994 are unreliable, says Nielsen 2004).
     Their table 2 has yearly averages for 1991–93 (116.8%, 9,437.9% and 1.145 × 10¹⁴%). The National Bank's lists give
     official Deutsche Mark rates by date for the same years. Monthly prices for 1990–96 are in Panić (2023); see
-    m6-spec.md, 3.1. The join from 1989 to 1990 is our estimate (m6-spec.md, 3.2); an official 1990 average would replace it. Missing: black-market rates by month (Petrović and Mladenović 2000 use them but print no table in the copies found).
+    m6-spec.md, 3.1. The join from 1989 to 1990 is our estimate (m6-spec.md, 3.2); an official 1990 average would replace it. The black market's mark by month, December 1990 to January 1994, is read from the graph in Nielsen (2004); a table from Petrović and Mladenović would replace it.
 
-- **Venezuela and Zimbabwe (opened 2026-12-03).** See m6-spec.md, 3.2. **Still open:** parallel rates by year
-  for Zimbabwe 1999–2007 (the official one was as little as a twentieth of the market's in September 2007);
-  Venezuela's parallel rate for 2012–18; Zimbabwe 2008; a second source for Zimbabwe's prices 1980–2007
-  (IMF country reports need a manual download). Venezuela's yearly averages after 2016 are the IMF's and
-  rest on official figures published late.
-- **More recent prices from the IMF World Economic Outlook.** Only Venezuela and Zimbabwe are extended past
-  the World Bank's last year (`WEO_TAIL`). Other economies whose index stops early could be too, once the
-  dataset's estimates are told apart from its actual figures.
+- **Venezuela and Zimbabwe (opened 2026-12-03).** See m6-spec.md, 3.2 and 11. **Still open:** Venezuela's
+  parallel rate for 2012–18; a second source for Zimbabwe's prices 1980–2007 (IMF country reports need a
+  manual download); a better source than Wikipedia's press list for Zimbabwe's parallel rates 2001–08.
+- **More prices from the IMF World Economic Outlook (done 2026-12-03).** It is the only index for Taiwan,
+  Turkmenistan, Eritrea and Somalia, and carries about 30 others back or forward where the two moved within 5% of each
+  other in the three years nearest the join (`extendWithWeo`). Years before another index starts are rated C,
+  as they can be staff estimates. **Left out** because the two disagree: Armenia, Kazakhstan, Laos, Mongolia,
+  Mozambique, Cambodia, São Tomé, South Sudan and Yemen. **Still no prices:** Cuba, North Korea, East Germany,
+  South Yemen, Bermuda, the Falklands, Gibraltar, Saint Helena, Monaco.
+- **Taiwan (opened 2026-12-03).** Rates 1957–82 from Penn World Table, and its consumption deflator for prices
+  1951–79. **Better:** the statistics office's consumer price index, kept since 1959 (not found as a file).
+- **Exchange rates filled 2026-12-03.**
+  - The UN's national accounts file (`sources/un-ama.ts`): the Soviet Union, Czechoslovakia, Albania, Mongolia,
+    Cambodia and South Yemen from 1970, Cuba, North Korea, Somalia 1990–2008, and some countries' latest years.
+    Official rates nobody could buy at are rated C, or D where the market's was many times higher.
+  - About 35 cited fixed rates (`FX_PEGS`), mostly to sterling, the dollar or the French franc before 1950.
+  - The Federal Reserve's 1943 table: Hong Kong, Turkey, India, Canada and Colombia.
+  - Haiti had none, because the US dollar is also legal there and the build took it for Haiti's own.
+  - **Still missing:** Czechoslovakia 1953–69; Albania, Mongolia and North Korea before 1970; China before 1957;
+    Indonesia 1946–66; Cambodia before 1980 and Vietnam before 1983; Thailand 1928–49; Japan 1942–49; Iceland
+    1918–47; Costa Rica, Bolivia, Peru and Paraguay before 1948; occupied Europe 1941–45.
+- **Syria's pound of 2026 (done 2026-12-03).** Worth 100 old ones, with the same code. The old one is now
+  `X-SYP-1948`, as with Venezuela, and the databases' figures to 2025 are in it. fawazahmed0 still quotes the old pound
+  (`newSyrianPounds` in `rates/providers.ts`).
+- **Today's rates that are only official (2026-12-03).** Cuba, North Korea, Sudan, Somalia and Yemen are rated D with
+  a note (`OFFICIAL_ONLY` in `rates/merge.ts`). **Still open:** no free feed has their market rates, so a
+  conversion through prices to today comes out several times too high (Sudan: 599 to the dollar, where our 2025 average is 2,213).
+  Burma, Ethiopia and Libya also have parallel markets; not checked.
+- **Indexes that stopped (2026-12-03).** Syria, Curaçao, Burma and Eritrea end in 2019, the Cayman Islands and New Caledonia in
+  2016, Yemen in 2014. They still stand in for today's prices, but are rated D (`STALE_AFTER`), so "most reliable"
+  converts first. **To fix:** newer figures from each statistics office.
+- **Clio Infra's units (checked 2026-12-03).** Every country in the Federal Reserve's 1943 table was compared
+  with ours, which turned up Belgium 1927–40 (in belgas of 5 francs), Bulgaria 1919–39 (a tenth) and Egypt 1920–41
+  (piastres). Fixed rates turned up Venezuela and El Salvador 1920–34 (per pound) and Guatemala 1925–35 (wrong).
+  See `CLIO_UNITS` and `FX_EXCLUDE`. **Still open:** the escudo for 1928–30, where the BIS is 9% below New
+  York; countries in neither (Ecuador, Bolivia, Peru 1919–21).
 
 - **Germany before 1924 (done 2026-12-03, except 1923).** The gold mark (`X-GM`, 1873–1914) and Papiermark
   (`X-PM`, 1914–1923) are linked at par in August 1914 and to the Reichsmark at 10¹²:1 (Wikipedia). Prices

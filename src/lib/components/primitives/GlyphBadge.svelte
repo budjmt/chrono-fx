@@ -41,6 +41,8 @@
 	// A cache, invalidated through `epoch`; not itself reactive state.
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity
 	const fits = new Map<string, Fit>();
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
+	const families = new Map<string, string>();
 	let ctx: CanvasRenderingContext2D | null | undefined;
 	/** Bumped when web fonts finish loading, so glyphs are measured again in the real font. */
 	let epoch = $state(0);
@@ -48,6 +50,7 @@
 	if (typeof document !== 'undefined' && document.fonts) {
 		const remeasure = () => {
 			fits.clear();
+			families.clear();
 			epoch++;
 		};
 		void document.fonts.ready.then(remeasure);
@@ -70,9 +73,12 @@
 		if (typeof document === 'undefined') return undefined;
 		ctx ??= document.createElement('canvas').getContext('2d');
 		if (!ctx) return undefined;
-		const family = getComputedStyle(document.documentElement)
-			.getPropertyValue(mono ? '--mono' : '--font')
-			.trim();
+		const name = mono ? '--mono' : '--font';
+		let family = families.get(name);
+		if (family === undefined) {
+			family = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+			families.set(name, family);
+		}
 		ctx.font = `${mono ? 500 : round ? 700 : 600} 100px ${drawn ? `${DRAWN_FAMILY}, ` : ''}${family || 'sans-serif'}`;
 		ctx.textAlign = 'left';
 		ctx.direction = 'ltr';

@@ -6,6 +6,8 @@ import {
 	formatAmount,
 	formatMoney,
 	localeDirection,
+	moneyParts,
+	symbolSide,
 	formatPercentChange,
 	fractionDigits,
 	parseAmount,
@@ -97,7 +99,7 @@ describe('formatAmount', () => {
 		expect(formatAmount(0, 2, 'en-US')).toBe('0.00');
 	});
 	it('drops noise digits beyond double precision', () => {
-		expect(formatAmount(1.2345678901234567e19, 2, 'en-US')).toBe('12,345,678,901,234,600,000');
+		expect(formatAmount(1.2345678901234567e19, 2, 'en-US')).toBe('1.23457E19');
 	});
 	it('round-trips through parseAmount, extreme values included', () => {
 		for (const locale of ['en-US', 'de-DE', 'fr-FR', 'hi-IN', 'ar-EG', 'fa-IR', 'sv-SE']) {
@@ -135,6 +137,31 @@ describe('formatMoney', () => {
 			notation: { position: 'before' as const }
 		};
 		expect(formatMoney(100, usd, 'de-DE')).toBe('$100,00');
+	});
+
+	it('keeps a home’s side for right-to-left readers too', () => {
+		const sar = {
+			symbol: '\u20c1',
+			minorUnits: 2,
+			notation: { position: 'before' as const, space: true }
+		};
+		expect(formatMoney(100, sar, 'en-US')).toBe('\u20c1\u00a0100.00');
+		expect(moneyParts(100, sar, 'he')).toMatchObject({ before: true, dir: 'ltr' });
+		expect(formatMoney(100, sar, 'he')).toBe('\u2066\u20c1\u00a0100.00\u2069');
+		expect(symbolSide(sar.notation, 'ar-SA')).toBe('left');
+		// Without a home, the reader's own way: Arabic's sign after the number is seen on its left.
+		expect(symbolSide(undefined, 'ar-EG')).toBe('left');
+		expect(symbolSide(undefined, 'de-DE')).toBe('right');
+		expect(symbolSide(undefined, 'en-US')).toBe('left');
+	});
+
+	it('writes a letter symbol flush where its home does', () => {
+		const idr = {
+			symbol: 'Rp',
+			minorUnits: 0,
+			notation: { position: 'before' as const, space: false }
+		};
+		expect(formatMoney(5000, idr, 'en-US')).toBe('Rp5,000');
 	});
 
 	it('writes the cifrão in the decimal separator’s place', () => {
@@ -200,5 +227,32 @@ describe('canonical URL amounts', () => {
 	it('turns into editable locale text', () => {
 		expect(editableAmount(1000.5, 'de-DE')).toBe('1.000,5');
 		expect(parseAmount(editableAmount(1000.5, 'de-DE'), 'de-DE')).toBe(1000.5);
+	});
+});
+
+describe('very large and small amounts', () => {
+	it('reads an exponent however it is typed', () => {
+		for (const text of ['4e29', '4E29', '4 × 10^29', '4x10^29', '4e+29'])
+			expect(parseAmount(text, 'en-US'), text).toBe(4e29);
+		expect(parseAmount('4.5e-12', 'en-US')).toBe(4.5e-12);
+		expect(parseAmount('4,5E-12', 'de-DE')).toBe(4.5e-12);
+		for (const text of ['e29', '4e', '4e2.5', '4e9999', '-4e29'])
+			expect(parseAmount(text, 'en-US'), text).toBeNaN();
+	});
+
+	it('writes amounts a field can read back, in any locale', () => {
+		for (const locale of ['en-US', 'de-DE', 'sv-SE', 'ar-EG', 'fa-IR', 'hi-IN-u-nu-deva', 'uk-UA'])
+			for (const v of [4e29, 4.6123e30, 1e15, 123456789, 0.5, 4.5e-7, 2.4e-13, 1.5e-30]) {
+				expect(parseAmount(formatAmount(v, 2, locale), locale) / v, `${locale} ${v}`).toBeCloseTo(
+					1,
+					3
+				);
+				expect(parseAmount(editableAmount(v, locale), locale), `${locale} ${v}`).toBe(v);
+			}
+	});
+
+	it('keeps links in plain digits', () => {
+		expect(parseCanonicalAmount(canonicalAmount(4e29))).toBe(4e29);
+		expect(parseCanonicalAmount(canonicalAmount(1.5e-30))).toBe(1.5e-30);
 	});
 });

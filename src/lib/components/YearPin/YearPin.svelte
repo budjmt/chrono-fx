@@ -8,6 +8,15 @@
 
 	import type { Tier, Year } from '#lib/domain/types.js';
 
+	/** A run of years marked along the track: high inflation, with or without monthly data. */
+	export interface SliderSpan {
+		from: Year;
+		to: Year;
+		/** A month of these years can be chosen. */
+		months: boolean;
+		text: string;
+	}
+
 	export interface Band {
 		tier: Tier | null;
 		/** Position and width along the track, in percent. */
@@ -41,6 +50,7 @@
 	import type { TierRange } from '#lib/format/why.js';
 	import Flyout from '#lib/components/primitives/Flyout.svelte';
 	import WhyList from '#lib/components/primitives/WhyList.svelte';
+	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
 
 	interface Props {
 		id: string;
@@ -55,12 +65,34 @@
 		explain?: (tier: Tier | null) => TierRange[];
 		/** Years to mark on the track: currency changeovers and fixed-rate changes, each told. */
 		marks?: SliderMark[];
+		/** Periods of high inflation, drawn along the track's lower edge. */
+		spans?: SliderSpan[];
 		onchange: (year: Year | undefined) => void;
 	}
 
-	let { id, side, year, min, max, tiers, explain, marks = [], onchange }: Props = $props();
+	let {
+		id,
+		side,
+		year,
+		min,
+		max,
+		tiers,
+		explain,
+		marks = [],
+		spans = [],
+		onchange
+	}: Props = $props();
 
 	const shown = $derived(marks.filter((m) => m.year >= min && m.year <= max));
+	const shownSpans = $derived(
+		spans
+			.filter((s) => s.to >= min && s.from <= max)
+			.map((s) => {
+				const [a, b] = [Math.max(s.from, min), Math.min(s.to, max)];
+				const width = 100 / (max - min + 1);
+				return { ...s, left: (a - min) * width, width: (b - a + 1) * width };
+			})
+	);
 	/** A year's place on the track, at the middle of its band. */
 	const at = (y: Year) => ((y - min + 0.5) / (max - min + 1)) * 100;
 	const MARK_KINDS = [
@@ -82,6 +114,21 @@
 		}
 	];
 
+	const SPAN_KINDS = [
+		{
+			months: true,
+			label: 'Monthly data',
+			about:
+				'Years of high inflation in which you can choose a month: pin one of them, and “Month” appears below the slider.'
+		},
+		{
+			months: false,
+			label: 'High inflation, no months',
+			about:
+				'Prices more than doubled in a year, but no monthly data was found. A yearly average is a rough guide to any date in these years.'
+		}
+	];
+
 	let draft = $state('');
 	let editing = $state(false);
 	$effect(() => {
@@ -100,6 +147,78 @@
 		if (draft.length === 4 && y >= min && y <= max) onchange(y);
 	}
 
+	/** Up or down from the year shown, never out of the range. */
+	function step(by: number) {
+		if (year === undefined) return;
+		const y = Math.min(max, Math.max(min, year + by));
+		draft = String(y);
+		if (y !== year) onchange(y);
+	}
+	const STEPS: Record<string, number> = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
+	function onYearKey(e: KeyboardEvent) {
+		const by = STEPS[e.key];
+		if (by === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+		e.preventDefault();
+		step(by);
+	}
+
+	// An arrow held down keeps going, as a number field's do.
+	let repeat: ReturnType<typeof setTimeout> | undefined;
+	function hold(e: PointerEvent, by: number) {
+		if (e.button !== 0) return;
+		// Leaves the focus where it is: on a phone, no keyboard comes up.
+		e.preventDefault();
+		(e.currentTarget as Element).setPointerCapture(e.pointerId);
+		step(by);
+		const again = () => {
+			step(by);
+			repeat = setTimeout(again, 70);
+		};
+		clearTimeout(repeat);
+		repeat = setTimeout(again, 450);
+	}
+	const release = () => clearTimeout(repeat);
+	$effect(() => release);
+
+	/**
+	 * Dragging by finger is handled here, not by the range input (which takes no touches, see the
+	 * styles): zoomed in, browsers take a drag on one for moving around the page.
+	 */
+	let track: HTMLElement | undefined = $state();
+	let slider: HTMLInputElement | undefined = $state();
+	let drag: { id: number; before: Year } | undefined;
+	let zoomed = $state(false);
+	$effect(() => {
+		const v = window.visualViewport;
+		if (!v) return;
+		const on = () => (zoomed = v.scale > 1.01);
+		on();
+		v.addEventListener('resize', on);
+		return () => v.removeEventListener('resize', on);
+	});
+	function slideTo(e: PointerEvent) {
+		const r = track!.getBoundingClientRect();
+		const i = Math.floor(((e.clientX - r.left) / r.width) * (max - min + 1));
+		const y = Math.min(max, Math.max(min, min + i));
+		if (y !== year) onchange(y);
+	}
+	function onTrackDown(e: PointerEvent) {
+		if (e.target === slider || e.button !== 0 || drag || year === undefined) return;
+		drag = { id: e.pointerId, before: year };
+		track!.setPointerCapture(e.pointerId);
+		slideTo(e);
+		slider?.focus({ preventScroll: true });
+	}
+	function onTrackMove(e: PointerEvent) {
+		if (drag?.id === e.pointerId) slideTo(e);
+	}
+	function onTrackUp(e: PointerEvent) {
+		if (drag?.id !== e.pointerId) return;
+		// The touch turned out to be a scroll: put the year back.
+		if (e.type === 'pointercancel' && drag.before !== year) onchange(drag.before);
+		drag = undefined;
+	}
+
 	const bands = $derived(tiers ? trackBands(tiers) : []);
 	/** The tiers on this track, in order, for the legend. */
 	const present = $derived(
@@ -110,7 +229,10 @@
 		if (y === undefined) return undefined;
 		const t = tierAt(y);
 		const base = t ? `${y}, data ${TIER_INFO[t].label.toLowerCase()}` : `${y}, no data`;
-		const here = shown.filter((m) => m.year === y).map((m) => m.text);
+		const here = [
+			...shown.filter((m) => m.year === y),
+			...shownSpans.filter((s) => s.from <= y && y <= s.to)
+		].map((m) => ('months' in m && m.months ? `${m.text}; monthly data` : m.text));
 		return here.length ? `${base}; ${here.join('; ')}` : base;
 	};
 </script>
@@ -119,22 +241,61 @@
 	<div class="pin" role="group" aria-label="Year for the {side} amount">
 		<div class="row">
 			<label class="visually-hidden" for="{id}-year">Year for the {side} amount</label>
-			<input
-				id="{id}-year"
-				class="year"
-				type="text"
-				inputmode="numeric"
-				autocomplete="off"
-				aria-invalid={outOfRange}
-				aria-describedby="{id}-range"
-				value={draft}
-				onfocus={() => (editing = true)}
-				onblur={() => (editing = false)}
-				oninput={(e) => onType(e.currentTarget.value)}
-			/>
+			<!-- A number field's keys and arrows on a text box: type="number" also takes "e" and "-",
+			     changes the year when the page is scrolled over it, and has no arrows on phones. -->
+			<span class="year-box" class:invalid={outOfRange}>
+				<input
+					id="{id}-year"
+					class="year"
+					type="text"
+					role="spinbutton"
+					inputmode="numeric"
+					autocomplete="off"
+					aria-valuemin={min}
+					aria-valuemax={max}
+					aria-valuenow={year}
+					aria-invalid={outOfRange}
+					aria-describedby="{id}-range"
+					value={draft}
+					onfocus={() => (editing = true)}
+					onblur={() => (editing = false)}
+					oninput={(e) => onType(e.currentTarget.value)}
+					onkeydown={onYearKey}
+				/>
+				<!-- For pointers; the box itself has the keys. -->
+				<span class="arrows" aria-hidden="true">
+					{#each [1, -1] as by (by)}
+						<button
+							type="button"
+							tabindex="-1"
+							title={by > 0 ? 'A year later' : 'A year earlier'}
+							disabled={by > 0 ? year >= max : year <= min}
+							onpointerdown={(e) => hold(e, by)}
+							onpointerup={release}
+							onpointercancel={release}
+							onlostpointercapture={release}
+							oncontextmenu={(e) => e.preventDefault()}
+						>
+							<svg viewBox="0 0 10 6">
+								<path d={by > 0 ? 'M1.5 4.8 5 1.4l3.5 3.4' : 'M1.5 1.2 5 4.6l3.5-3.4'} />
+							</svg>
+						</button>
+					{/each}
+				</span>
+			</span>
 			<!-- Re-created when the bounds change: a range input clamps its value to the bounds it
 			     had when the value was set, so a URL year below the initial default min stuck. -->
-			<div class="track">
+			<!-- The range input in it has the role, the keys and the mouse. -->
+			<!-- svelte-ignore a11y_no_static_element_interactions -->
+			<div
+				class="track"
+				class:zoomed
+				bind:this={track}
+				onpointerdown={onTrackDown}
+				onpointermove={onTrackMove}
+				onpointerup={onTrackUp}
+				onpointercancel={onTrackUp}
+			>
 				<div class="bands" aria-hidden="true">
 					{#each bands as b, i (i)}
 						<span
@@ -150,8 +311,19 @@
 						<span class="mark {m.kind}" style:left="{at(m.year)}%" title={m.text}></span>
 					{/each}
 				</div>
+				<div class="spans" aria-hidden="true">
+					{#each shownSpans as s (s.from)}
+						<span
+							class:by-month={s.months}
+							style:left="{s.left}%"
+							style:width="{s.width}%"
+							title={s.text}
+						></span>
+					{/each}
+				</div>
 				{#key `${min}-${max}`}
 					<input
+						bind:this={slider}
 						class="slider"
 						type="range"
 						{min}
@@ -165,7 +337,7 @@
 				{/key}
 			</div>
 		</div>
-		{#if present.length > 1 || bands.some((b) => b.tier === null) || shown.length}
+		{#if present.length > 1 || bands.some((b) => b.tier === null) || shown.length || shownSpans.length}
 			<!-- Each level explains, on click, which years have it and why. Screen readers also get
 			     each year's level from aria-valuetext. -->
 			<div class="legend">
@@ -198,7 +370,7 @@
 						</Flyout>
 					{/each}
 				</div>
-				{#if shown.length}<div class="legend-row">
+				{#if shown.length || shownSpans.length}<div class="legend-row">
 						{#each MARK_KINDS as k (k.kind)}
 							{@const list = shown.filter((m) => m.kind === k.kind)}
 							{#if list.length}
@@ -211,7 +383,28 @@
 									<p class="fly-desc">{k.about}</p>
 									<ul class="ranges">
 										{#each list as m, i (i)}
-											<li><span class="years">{m.year}</span> {m.text}</li>
+											<li><span class="years">{m.year}</span> <CurrencyText text={m.text} /></li>
+										{/each}
+									</ul>
+								</Flyout>
+							{/if}
+						{/each}
+						{#each SPAN_KINDS as k (k.label)}
+							{@const list = shownSpans.filter((s) => s.months === k.months)}
+							{#if list.length}
+								<Flyout label="{k.label}: which years" title="{k.label}: which years?" class="key">
+									{#snippet trigger()}<i class="span-key" class:by-month={k.months}
+										></i>{k.label}{/snippet}
+									<p class="fly-head">
+										<i class="span-key" class:by-month={k.months}></i><strong>{k.label}</strong>
+									</p>
+									<p class="fly-desc">{k.about}</p>
+									<ul class="ranges">
+										{#each list as s (s.from)}
+											<li>
+												<span class="years">{s.from === s.to ? s.from : `${s.from}–${s.to}`}</span>
+												{s.text}
+											</li>
 										{/each}
 									</ul>
 								</Flyout>
@@ -245,19 +438,64 @@
 		align-items: center;
 		gap: 0.5rem;
 	}
-	.year {
-		width: 4.2em;
-		padding: 0.2rem 0.4rem;
+	.year-box {
+		display: flex;
+		flex: none;
 		border: 1.5px solid var(--border);
 		border-radius: var(--radius-sm);
 		background: var(--surface-2);
+	}
+	.year-box:focus-within {
+		border-color: var(--accent);
+	}
+	.arrows {
+		display: flex;
+		flex-direction: column;
+		width: 1.35rem;
+		border-left: 1px solid var(--border);
+	}
+	.arrows button {
+		flex: 1;
+		display: grid;
+		place-items: center;
+		min-height: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--text-muted);
+		cursor: pointer;
+		touch-action: none;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.arrows button + button {
+		border-top: 1px solid var(--border);
+	}
+	.arrows button:hover:enabled {
+		color: var(--accent);
+	}
+	.arrows button:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+	.arrows svg {
+		width: 0.6rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+	}
+	.year {
+		width: 3.6em;
+		padding: 0.2rem 0.3rem;
+		border: 0;
+		background: none;
 		color: inherit;
 		font-family: var(--mono);
 		font-size: 0.95rem;
 		font-variant-numeric: tabular-nums slashed-zero;
 		text-align: center;
 	}
-	.year[aria-invalid='true'] {
+	.year-box.invalid {
 		border-color: var(--negative);
 	}
 	/* The native range input sits over the patterned bands, with a transparent track. */
@@ -336,6 +574,36 @@
 		vertical-align: -1px;
 		background: var(--mark, var(--text));
 	}
+	/*
+	 * Under the band, so its rating still shows: a heavy line for years with months to choose, a
+	 * thin dotted one for high inflation known by the year only.
+	 */
+	.spans {
+		position: absolute;
+		inset: calc(50% + 8px) 0 auto;
+		height: 5px;
+		pointer-events: none;
+	}
+	.spans span {
+		position: absolute;
+		top: 1px;
+		min-width: 3px;
+		border-top: 2px dotted var(--tier-d);
+	}
+	.span-key {
+		display: inline-block;
+		width: 14px;
+		margin-right: 0.15rem;
+		border-top: 2px dotted var(--tier-d);
+		vertical-align: 3px;
+	}
+	.spans .by-month,
+	.span-key.by-month {
+		border-top: 5px solid var(--tier-d);
+	}
+	.spans .by-month {
+		top: 0;
+	}
 	.slider {
 		position: relative;
 		flex: 1;
@@ -370,7 +638,7 @@
 		border-radius: 0;
 		background: var(--surface);
 	}
-	/* Tiers on one row, marks on the next. */
+	/* Tiers, then marks, each from a new line; each wraps when its line is full. */
 	.legend {
 		display: flex;
 		flex-direction: column;
@@ -381,7 +649,7 @@
 	}
 	.legend-row {
 		display: flex;
-		flex-wrap: nowrap;
+		flex-wrap: wrap;
 		gap: 0 0.2rem;
 		white-space: nowrap;
 	}
@@ -408,18 +676,36 @@
 		border: 1px solid var(--rule);
 	}
 	@media (max-width: 43.99rem) {
-		/* One run of keys, wrapping only when the line is full. */
-		.legend {
-			flex-flow: row wrap;
-			gap: 0 0.1rem;
-		}
 		.legend-row {
-			display: contents;
+			gap: 0 0.1rem;
 		}
 		.legend :global(.key) {
 			min-height: 1.6rem;
 			gap: 0.25rem;
 			padding-inline: 0.2rem;
+		}
+	}
+	/* A finger drags the track (onTrackDown); sideways only, so the page still scrolls from it. */
+	@media (pointer: coarse) {
+		.year-box {
+			height: 3rem;
+		}
+		.arrows {
+			width: 2.1rem;
+		}
+		.arrows svg {
+			width: 0.8rem;
+		}
+		.track {
+			height: 3rem;
+			touch-action: pan-y;
+		}
+		/* Zoomed in, any drag would move the page under the finger. */
+		.track.zoomed {
+			touch-action: none;
+		}
+		.slider {
+			pointer-events: none;
 		}
 	}
 	.fly-head {

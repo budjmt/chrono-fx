@@ -10,14 +10,15 @@
 		LineageLink,
 		Reference
 	} from '#lib/domain/types.js';
-	import { refFor, reference } from '#lib/format/citation.js';
+	import { refFor, reference, workKey } from '#lib/format/citation.js';
 	import { describeCoverage, territoryName } from '#lib/format/coverage.js';
-	import { isIsoCode, NON_ISO_NOTE, preDecimalNote } from '#lib/format/currency.js';
+	import { isIsoCode, NON_ISO_NOTE, subdivisionNote } from '#lib/format/currency.js';
 	import { lineageOf, sourceRuns, type SourceRun } from '#lib/format/details.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
 	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
 	import TextButton from '#lib/components/primitives/TextButton.svelte';
+	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
 	import { CONTEXT } from '#lib/data/source-context.js';
 	import type { Side } from '#lib/stores/converter.svelte.js';
 	import { codesOverTime, KIND_LABELS, REGION_LABELS, yearsInUse } from './CurrencyCard.svelte';
@@ -81,13 +82,21 @@
 	);
 	const cpiRuns = $derived(history && c.economy ? sourceRuns(history, history.cpi[c.economy]) : []);
 	const economy = $derived(c.economy && history?.economies[c.economy]?.name);
+	/** The runs of years under the work they come from, each work once, by its first year. */
+	const byWork = (list: SourceRun[]): SourceRun[][] => {
+		const key = (r: SourceRun) => {
+			const ref = refFor(r.source);
+			return ref ? workKey(ref) : r.source.id;
+		};
+		return [...Map.groupBy(list, key).values()];
+	};
 	const pictures = $derived(c.images ?? []);
 	/**
 	 * Pictures shown inline: several, or one that isn't the icon (a flag of the time shared with
 	 * another currency is pictured, but not used as the icon).
 	 */
 	const inlinePictures = $derived(pictures.length > 1 || (pictures.length === 1 && !c.icon));
-	const unit = $derived(preDecimalNote(c, undefined));
+	const unit = $derived(subdivisionNote(c));
 	const prices = $derived(summary && describeCoverage(summary.prices));
 	const fx = $derived(summary && describeCoverage(summary.fx));
 	const wikiUrl = $derived(
@@ -129,19 +138,23 @@
 
 {#snippet runs(list: SourceRun[])}
 	<ul class="runs">
-		<!-- By position: a family's codes can repeat a year, source and tier (AFA and AFN in 2002). -->
-		{#each list as r, i (i)}
+		{#each byWork(list) as work (work[0]!.source.id)}
 			<li>
-				<span class="mono">{r.from === r.to ? r.from : `${r.from}–${r.to}`}</span>
-				<TierBadge tier={r.tier} compact subject="{r.from}–{r.to} data">
-					<p>
-						{r.from === r.to ? r.from : `${r.from}–${r.to}`}: {r.source.name}.
-					</p>
-					{#if CONTEXT[r.source.id]?.tier !== r.tier && CONTEXT[r.source.id]?.tierNote}
-						<p>{CONTEXT[r.source.id]!.tierNote}</p>
-					{/if}
-				</TierBadge>
-				<span class="ref">{@render cite(refFor(r.source), r.source.name)}</span>
+				<!-- By position: a family's codes can repeat a year, source and tier (AFA and AFN in 2002). -->
+				{#each work as r, i (i)}
+					<span class="nowrap run">
+						<span class="mono">{r.from === r.to ? r.from : `${r.from}–${r.to}`}</span>
+						<TierBadge tier={r.tier} compact subject="{r.from}–{r.to} data">
+							<p>
+								{r.from === r.to ? r.from : `${r.from}–${r.to}`}: {r.source.name}.
+							</p>
+							{#if CONTEXT[r.source.id]?.tier !== r.tier && CONTEXT[r.source.id]?.tierNote}
+								<p><CurrencyText text={CONTEXT[r.source.id]!.tierNote!} except={c.id} /></p>
+							{/if}
+						</TierBadge>
+					</span>
+				{/each}
+				<span class="ref">{@render cite(refFor(work[0]!.source), work[0]!.source.name)}</span>
 			</li>
 		{/each}
 	</ul>
@@ -296,11 +309,11 @@
 		<section class="history" aria-labelledby="detail-history">
 			<h4 id="detail-history">History</h4>
 			{#if article}
-				{#each article.lead as p, i (i)}<p>{p}</p>{/each}
+				{#each article.lead as p, i (i)}<p><CurrencyText text={p} except={c.id} /></p>{/each}
 				{#if extra}
 					<!-- A further section, for a page that was thin (docs/doc-scoring.md). -->
 					<h5 class="section-name">{extra.section}</h5>
-					{#each extra.paragraphs as p, i (i)}<p>{p}</p>{/each}
+					{#each extra.paragraphs as p, i (i)}<p><CurrencyText text={p} except={c.id} /></p>{/each}
 				{/if}
 				<p class="attribution">
 					From Wikipedia,
@@ -345,16 +358,22 @@
 							{/if}
 							at
 							<span class="mono">
-								{ratio(l.ratio)}
-								{displayCode(l.from)} = 1 {displayCode(l.to)}
+								<CurrencyText
+									text={`${ratio(l.ratio)} ${displayCode(l.from)} = 1 ${displayCode(l.to)}`}
+									except={c.id}
+								/>
 							</span>
 							<TierBadge tier={l.tier} compact subject="this changeover">
 								<p>Ratio from {l.citation}.</p>
-								{#if l.note}<p>{l.note}</p>{/if}
+								{#if l.note}<p>
+										<CurrencyText text={l.note} near={[l.from, l.to]} except={c.id} />
+									</p>{/if}
 							</TierBadge>
 						</p>
 						<p class="ref">{@render cite(linkRef(l), l.citation)}</p>
-						{#if l.note}<p class="note">{l.note}</p>{/if}
+						{#if l.note}<p class="note">
+								<CurrencyText text={l.note} near={[l.from, l.to]} except={c.id} />
+							</p>{/if}
 					</li>
 				{/each}
 			</ol>
@@ -380,7 +399,7 @@
 		{#if unit}
 			<h5>Units</h5>
 			<p>
-				{unit.text}
+				<CurrencyText text={unit.text} near={[c.id]} except={c.id} />
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 				<a href={unit.url} target="_blank" rel="noopener noreferrer">({unit.citation})</a>
 			</p>
@@ -667,6 +686,9 @@
 		white-space: nowrap;
 	}
 	.changes,
+	.run {
+		margin-right: 0.4em;
+	}
 	.runs {
 		margin: 0;
 		padding: 0;

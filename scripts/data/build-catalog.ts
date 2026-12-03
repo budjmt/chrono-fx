@@ -416,14 +416,16 @@ export function territoryNotation(territory: string, code: string): Notation | u
 			}
 			const standard: string = numbers['currencyFormats-numberSystem-latn'].standard;
 			// The positive half, without marks that only steer text direction.
-			const pattern = (own?.pattern ?? standard)
-				.split(';')[0]!
-				.replace(/[\u200e\u200f\u061c]/g, '');
+			const marked = (own?.pattern ?? standard).split(';')[0]!;
+			const pattern = marked.replace(/[\u200e\u200f\u061c]/g, '');
 			const sign = pattern.indexOf('¤');
 			const digit = pattern.search(/[#0]/);
 			if (sign < 0 || digit < 0) continue;
+			// A pattern opening with a right-to-left mark (Arabic, Hebrew) runs from the right: the
+			// sign written after the number is seen on its left.
+			const fromRight = /^[\u200f\u061c]/.test(marked);
 			return {
-				position: sign < digit ? 'before' : 'after',
+				position: sign < digit !== fromRight ? 'before' : 'after',
 				...(/¤\s|\s¤/u.test(pattern) ? { space: true } : {}),
 				...(own?.decimal && /\p{Sc}/u.test(own.decimal) ? { decimal: own.decimal } : {})
 			};
@@ -548,12 +550,17 @@ export function buildCatalog(): Catalog {
 			aliases: [...new Set([...c.aliases, ...c.issuers.flatMap(formerNames)])]
 		}))
 	);
-	// Pre-decimal pounds, with the citation the UI shows (overrides.ts).
+	// Pre-decimal sub-units, with the citation the UI shows (overrides.ts).
 	for (const c of currencies) {
 		const p = PRE_DECIMAL[c.id];
 		if (p)
 			c.preDecimal = {
 				...(p.until === undefined ? {} : { until: p.until }),
+				system: p.subdivision.endsWith('pence')
+					? 'lsd'
+					: p.subdivision.endsWith('piastres')
+						? 'piastres'
+						: 'annas',
 				subdivision: p.subdivision,
 				citation: p.cite.citation,
 				url: p.cite.url

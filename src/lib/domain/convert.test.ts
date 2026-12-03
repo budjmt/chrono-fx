@@ -160,9 +160,5 @@ describe('convert across time', () => {
 			reason: 'no-price-index',
 			economy: 'DE'
 		});
-		expect(run(1, at('ZWL', 2010), at('USD', 2010))).toMatchObject({
-			ok: false,
-			reason: 'deferred'
-		});
 	});
 });

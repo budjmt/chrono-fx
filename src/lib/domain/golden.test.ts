@@ -259,7 +259,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// 1985 is the official rate while the black market ran far above it (Reinhart and Rogoff).
 		expect(tierAt(iq, 1985)).toBe('C');
 		expect(tierAt(iq, 1990)).toBe('C'); // black market five to six times the official rate
-		expect(at(iq, 1971) ?? null).toBeNull();
+		expect(at(iq, 1971)).toBeCloseTo(0.3537, 4); // the UN's, in the dinar of the time
 		// Under sanctions the official rate was nominal: market rates from the Penn World Table.
 		expect(at(iq, 1995)).toBe(1674);
 		expect(at(iq, 2002)).toBe(1957);
@@ -280,7 +280,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(link('YUM', 'CSD')).toMatchObject({ ratio: 1, date: '2003-02', source: 'iso4217' });
 	});
 
-	it('links every Yugoslav and Bosnian dinar, for reading only from 1991', () => {
+	it('links every Yugoslav and Bosnian dinar, converting along Serbia’s line', () => {
 		const ratios = Object.fromEntries(
 			history.lineage
 				.filter((l) => ['YUD', 'YUN', 'YUR', 'X-YUO', 'X-YUG', 'BAD', 'BAN'].includes(l.from))
@@ -291,18 +291,20 @@ describe('golden: data backlog (2026-11-30)', () => {
 			'YUN→SIT': 1,
 			'YUN→HRD': 1,
 			'YUN→MKN': 1,
-			'YUN→YUR': 10,
+			'YUN→YUR': undefined,
 			'YUN→BAD': 10,
-			'YUR→X-YUO': 1_000_000,
-			'X-YUO→X-YUG': 1_000_000_000,
-			'X-YUG→YUM': 12_000_000,
+			'YUR→X-YUO': undefined,
+			'X-YUO→X-YUG': undefined,
+			'X-YUG→YUM': undefined,
 			'BAD→BAN': undefined,
 			'BAN→BAM': undefined
 		});
 		expect(history.lineage.find((l) => l.from === 'YUD' && l.to === 'YUN')?.ratio).toBe(10_000);
-		// From 1992 history is deferred, so nothing converts through it.
-		expect(run(1, 'YUD', 1985, 'RSD', 2020)).toMatchObject({ ok: false, reason: 'deferred' });
-		expect(run(1, 'YUR', 1992, 'USD', 1992)).toMatchObject({ ok: false, reason: 'deferred' });
+		// 1.2 × 10²³ convertible dinars of 1990 to the new one of 1994, and prices across all four.
+		const yu = history.cpi.YU!;
+		near(at(yu, 1992)! / at(yu, 1991)!, 95.4, 0.001);
+		near(at(yu, 1993)! / at(yu, 1992)!, 1.145e12, 0.001);
+		near(amount(run(1.2e23, 'YUN', 1991, 'YUM', 1994)), at(yu, 1994)! / at(yu, 1991)!, 0.001);
 	});
 
 	it('converts the new dinar of 1994 to today, at average official rates', () => {
@@ -314,17 +316,15 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// The same dinar as today's: only prices move. World Bank, 2010 = 100.
 		const prices = history.cpi.RS!;
 		near(amount(run(1, 'YUM', 1998, 'RSD', 2020)), at(prices, 2020)! / at(prices, 1998)!, 0.001);
-		// Crossing 1992–93 in dinars says why it can't; the other method goes round it in dollars.
-		const deferred = { ok: false, reason: 'deferred' };
-		expect(run(1, 'RSD', 2020, 'USD', 1985, 'itc')).toMatchObject(deferred);
-		expect(run(1, 'USD', 1985, 'RSD', 2020, 'cti')).toMatchObject(deferred);
-		expect(run(1, 'RSD', 2020, 'USD', 1985, 'cti').ok).toBe(true);
+		// Crossing 1992–93 in dinars is an order of magnitude; the other method goes round it.
+		expect(run(1, 'RSD', 2020, 'USD', 1985, 'itc')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'RSD', 2020, 'USD', 1985, 'cti')).toMatchObject({ ok: true, tier: 'A' });
 	});
 
 	it('converts the convertible dinar of 1990 and 1991', () => {
-		// Fixed at 7 to the mark in 1990; 9, then 13 from 21 April 1991.
+		// Fixed at 7 to the mark in 1990; the black market's in 1991 (officially 9, then 13).
 		near(amount(run(1, 'DEM', 1990, 'YUN', 1990)), 7, 0.002);
-		near(amount(run(1, 'DEM', 1991, 'YUN', 1991)), (110 * 9 + 255 * 13) / 365, 0.001);
+		near(amount(run(1, 'DEM', 1991, 'YUN', 1991)), 24.3, 0.03);
 		const yu = history.cpi.YU!;
 		// Official annual average: +117.8%. The step from 1989 is an estimate.
 		near(at(yu, 1991)! / at(yu, 1990)!, 2.178, 0.002);
@@ -332,7 +332,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const r = run(10_000, 'YUD', 1989, 'YUN', 1990, 'itc');
 		near(amount(r), 7.06, 0.001);
 		expect(r.ok && r.tier).toBe('D');
-		expect(at(yu, 1992)).toBeUndefined();
 	});
 
 	it('converts the Yugoslav dinar from 1955 to 1989', () => {
@@ -372,8 +371,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(100, 'BAN', 1994, 'DEM', 1994)), 1, 0.001);
 		// 1993 had two pegs and no yearly average.
 		expect(run(1, 'BAD', 1993, 'USD', 1993)).toMatchObject({ reason: 'no-history-rate' });
-		// The Yugoslav dinar of 1992 isn't Bosnia's, though CLDR lists it there.
-		expect(run(1, 'YUR', 1993, 'USD', 1993)).toMatchObject({ ok: false, reason: 'deferred' });
 	});
 
 	it('gives Guinea-Bissau its own rates, not the CFA franc’s', () => {
@@ -396,9 +393,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(history.fx['X-GM']!, 1913)).toBeCloseTo(4.2, 1);
 		expect(at(history.fx['X-GM']!, 1914)).toBeCloseTo(4.2, 1);
 		expect(at(history.fx['X-PM']!, 1914)).toBeCloseTo(4.37, 2);
-		// 1923's annual average over the hyperinflation is left out (monthly data, M6).
-		expect(at(history.fx['X-PM']!, 1923) ?? null).toBeNull();
-		expect(run(100, 'X-PM', 1923, 'EUR', 2020).ok).toBe(false);
+		// The official average of 1923's months, an order of magnitude only.
+		near(at(history.fx['X-PM']!, 1923)!, 534_914e6, 1e-5);
+		expect(run(1e12, 'X-PM', 1923, 'EUR', 2020)).toMatchObject({ ok: true, tier: 'D' });
 		// Official comparison: 1913/14 = 100, 1924 = 130.8.
 		expect(history.cpi.DE!.breaks).toBeUndefined();
 		near(amount(run(100, 'X-GM', 1913, 'X-RM', 1924)), 130.8, 0.001);
@@ -507,26 +504,97 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(co, 1931)).toBe('B');
 	});
 
-	it('Zimbabwe is open except for 2008 to 2018', () => {
+	it('carries Zimbabwe from its first dollar to the ZiG', () => {
 		expect(run(1, 'RHD', 1975, 'USD', 1975).ok).toBe(true);
 		// Z$1 was about US$1.55 in 1980 and US$0.41 in 1990, in dollars of the time.
 		near(amount(run(1, 'ZWD', 1990, 'USD', 1990)), 1 / 2.45452, 0.001);
 		// The Rhodesian dollar became the Zimbabwean one at par; only prices move.
 		const zw = history.cpi.ZW!;
 		near(amount(run(1, 'RHD', 1975, 'ZWD', 1985)), at(zw, 1985)! / at(zw, 1975)!, 1e-6);
-		// 2006: 1,000 to 1. The official rate was 164.5 second dollars, or 164,547 first ones.
+		// The parallel market from 2001: 1,034 in 2002, where the official rate was 55.
+		near(amount(run(1, 'USD', 2002, 'ZWD', 2002)), 1034, 0.01);
+		// 2006: 1,000 to 1.
 		near(amount(run(1, 'ZWD', 2006, 'X-ZWN', 2006)), 0.001, 1e-9);
 		near(at(history.fx.ZWD!, 2006)! / at(history.fx['X-ZWN']!, 2006)!, 1000, 1e-5);
-		const deferred = { ok: false, reason: 'deferred' };
-		expect(run(1, 'ZWR', 2008, 'USD', 2008)).toMatchObject(deferred);
-		expect(run(1, 'X-ZWL-2009', 2009, 'USD', 2009)).toMatchObject(deferred);
+		// 2008 has months only: prices rose more in some of them than in most countries' centuries.
+		expect(run(1, 'ZWR', 2008, 'USD', 2008)).toMatchObject({
+			ok: false,
+			reason: 'no-history-rate'
+		});
 		expect(at(zw, 2008) ?? undefined).toBeUndefined();
-		expect(at(zw, 2018) ?? undefined).toBeUndefined();
-		// The dollar of 2019 shares its code with the fourth dollar, not its history.
+		// What banks paid for the last notes, then US dollars.
+		near(amount(run(250, 'X-ZWL-2009', 2009, 'USD', 2009)), 1, 1e-6);
+		near(amount(run(1, 'X-USD-ZW', 2012, 'USD', 2012)), 1, 1e-9);
 		near(amount(run(1, 'USD', 2020, 'ZWL', 2020)), 51.329, 0.001);
 		near(amount(run(2498.7242, 'ZWL', 2024, 'ZWG', 2024)), 1, 1e-6);
-		// Local prices can't be carried across the years in US dollars.
-		expect(run(1, 'ZWD', 1990, 'ZWL', 2020, 'itc').ok).toBe(false);
+		// Prices join across the old dollar's end. In US dollars of 2011, 1996's rose 39%.
+		const joined = run(10.0137, 'ZWD', 1996, 'USD', 2011, 'itc');
+		near(amount(joined), 1.386, 0.001);
+		expect(joined).toMatchObject({ ok: true, tier: 'D' });
+		// Through American prices it comes to about the same.
+		const other = amount(run(100, 'ZWD', 1990, 'USD', 2012, 'cti'));
+		near(amount(run(100, 'ZWD', 1990, 'USD', 2012, 'itc')), other, 0.25);
+		expect(zw.breaks).toBeUndefined();
+	});
+
+	it('gives rates where the databases’ own were missing or in another unit', () => {
+		const perDollar = (id: string, year: number) => amount(run(1, 'USD', year, id, year));
+		// In another unit: belgas of 5 francs, piastres, tenths of a lev, and prices of a pound.
+		near(perDollar('BEF', 1930), 35.8, 0.01);
+		near(perDollar('EGP', 1930), 0.2, 0.02);
+		near(perDollar('BGO', 1930), 138.7, 0.06);
+		near(perDollar('VEB', 1928), 5.2, 0.02);
+		near(perDollar('SVC', 1928), 2.02, 0.02);
+		near(perDollar('GTQ', 1934), 1, 1e-9);
+		near(perDollar('COP', 1932), 1.05, 0.005);
+		// Missing: the state's own countries from the UN, others from fixed rates.
+		near(perDollar('SUR', 1980), 0.66, 0.001);
+		near(perDollar('CSK', 1980), 14.265, 0.001);
+		near(perDollar('HTG', 1980), 5, 1e-6);
+		near(perDollar('MGF', 1990) / perDollar('MGA', 1990), 5, 1e-5);
+		near(perDollar('TWD', 1970), 40, 1e-6);
+		near(amount(run(1, 'FKP', 1990, 'GBP', 1990)), 1, 1e-9);
+		// Nominal: what was paid, not the official 42,000 and 1,507.5.
+		expect(perDollar('IRR', 2023)).toBeGreaterThan(300_000);
+		expect(perDollar('LBP', 2022)).toBeGreaterThan(20_000);
+	});
+
+	it('counts Syria’s pound of 2026 as 100 old ones', () => {
+		near(amount(run(1, 'USD', 1980, 'X-SYP-1948', 1980)), 3.925, 1e-6);
+		near(amount(run(1, 'USD', 2018, 'X-SYP-1948', 2018)), 436.5, 1e-6);
+		// The World Bank's estimate, where the official 11.225 was nominal.
+		near(amount(run(1, 'USD', 2000, 'X-SYP-1948', 2000)), 47.77, 1e-6);
+		near(amount(run(1, 'USD', 2025, 'X-SYP-1948', 2025)), 11_108.4, 1e-5);
+		// SYP pinned before 2026 is the new pound, carried back.
+		near(amount(run(1, 'USD', 2018, 'SYP', 2018)), 4.365, 1e-6);
+	});
+
+	it('rates an index that stopped years ago D when it stands in for today', () => {
+		const rate = { perUsd: 1, date: '2026-11-29', source: 'definition', tier: 'A' as const };
+		const today = { ...ctx, snapshot: { ...snapshot, rates: { USD: rate, SYP: rate, CAD: rate } } };
+		const now = (id: string, year: number) =>
+			convert(
+				{
+					amount: 100,
+					from: { currency: id, pin: { year } },
+					to: { currency: 'USD' },
+					method: 'itc'
+				},
+				today
+			);
+		// Syria's index ends in 2019, before the pound lost most of its value.
+		expect(now('X-SYP-1948', 2010)).toMatchObject({ ok: true, tier: 'D' });
+		// Also from its last year, where no change is known at all.
+		expect(now('X-SYP-1948', 2019)).toMatchObject({ ok: true, tier: 'D' });
+		expect(now('CAD', 2010)).toMatchObject({ ok: true, tier: 'A' });
+	});
+
+	it('has prices for Taiwan', () => {
+		const tw = history.cpi.TW!;
+		// The IMF's index from 1980, the national accounts' deflator before.
+		near(at(tw, 1981)! / at(tw, 1980)!, 54.7 / 49.34, 0.001);
+		near(at(tw, 1974)! / at(tw, 1973)!, 0.34679 / 0.25194, 0.001);
+		expect(tierAt(tw, 1974)).toBe('C');
 	});
 
 	it('converts all of Venezuela’s bolívares, in the unit of each', () => {
@@ -556,9 +624,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const r = run(1, 'X-SRP', 1950, 'RHD', 1975);
 		expect(r.ok).toBe(true);
 		near(amount(r), 2 * (at(zw, 1975)! / at(zw, 1950)!), 1e-6);
-		// Clio Infra carries it on to 2007, before the years of US dollars.
+		// Clio Infra carries it on to 2007.
 		near(at(zw, 2007)! / at(zw, 2006)!, 245.1, 0.001);
-		expect(zw.breaks).toEqual([2019]);
 	});
 
 	it('carries the pengő across the 1946 hyperinflation on the official comparison', () => {

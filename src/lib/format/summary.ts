@@ -2,16 +2,25 @@
  * Plain-language notes around a conversion result: substitutions (F6), the method comparison
  * (F9), and what a shared link asked for that couldn't be used (U4).
  */
-import { inUseAt } from '#lib/domain/lineage.js';
-import type { ConversionResult, Currency, CurrencyId, Year } from '#lib/domain/types.js';
+import { formatPeriod, type Period, type When } from '#lib/domain/period.js';
+import type {
+	ConversionResult,
+	Currency,
+	CurrencyId,
+	Month,
+	Step,
+	Year
+} from '#lib/domain/types.js';
 
 type Side = 'from' | 'to';
 
 export interface SubstitutionContext {
 	from: Currency;
 	to: Currency;
-	fromYear?: Year;
-	toYear?: Year;
+	/** Undefined: today. */
+	fromWhen?: Period;
+	toWhen?: Period;
+	inUse: (id: CurrencyId, when: When) => boolean;
 	name: (id: CurrencyId) => string;
 }
 
@@ -21,23 +30,33 @@ export function substitutionNotes(r: ConversionResult, ctx: SubstitutionContext)
 	const notes: string[] = [];
 	const first = r.steps[0];
 	const last = r.steps.at(-1);
-	const at = (y?: Year) => (y === undefined ? 'today' : `in ${y}`);
+	/** Where a run of unit changes ends: at the currency in use then (the peso ley, via the austral). */
+	const usedAt = (steps: Step[], end: 'from' | 'to', when: When): CurrencyId => {
+		let id: CurrencyId = '';
+		for (const s of steps) {
+			if (s.operation !== 'redenominate') break;
+			id = s[end];
+			if (ctx.inUse(id, when)) break;
+		}
+		return id;
+	};
+	const at = (p?: Period) => (p ? `in ${formatPeriod(p)}` : 'today');
 	if (
 		first?.operation === 'redenominate' &&
 		first.from === ctx.from.id &&
-		!inUseAt(ctx.from, ctx.fromYear ?? 'now')
+		!ctx.inUse(ctx.from.id, ctx.fromWhen ?? 'now')
 	) {
 		notes.push(
-			`${ctx.from.name} wasn’t in use ${at(ctx.fromYear)}, so the amount is taken as ${ctx.name(first.to)} at the fixed ratio.`
+			`${ctx.from.name} wasn’t in use ${at(ctx.fromWhen)}, so the amount is taken as ${ctx.name(usedAt(r.steps, 'to', ctx.fromWhen ?? 'now'))} at the fixed ratio.`
 		);
 	}
 	if (
 		last?.operation === 'redenominate' &&
 		last.to === ctx.to.id &&
-		!inUseAt(ctx.to, ctx.toYear ?? 'now')
+		!ctx.inUse(ctx.to.id, ctx.toWhen ?? 'now')
 	) {
 		notes.push(
-			`${ctx.to.name} wasn’t in use ${at(ctx.toYear)}; the result is converted from ${ctx.name(last.from)} at the fixed ratio.`
+			`${ctx.to.name} wasn’t in use ${at(ctx.toWhen)}; the result is converted from ${ctx.name(usedAt(r.steps.toReversed(), 'from', ctx.toWhen ?? 'now'))} at the fixed ratio.`
 		);
 	}
 	return notes;
@@ -65,6 +84,10 @@ export type LinkProblem =
 	| { kind: 'unknown-currency'; side: Side; code: string }
 	| { kind: 'invalid-amount'; text: string }
 	| { kind: 'invalid-year'; side: Side; text: string }
+	/** A month that has no monthly data: its year stands. */
+	| { kind: 'no-month'; side: Side; year: Year; month: Month }
+	/** A day without a quotation: its month stands. */
+	| { kind: 'no-day'; side: Side; year: Year; month: Month; day: number }
 	/** An earlier code of a currency, with a year outside its own (TRL in 2010): moved within. */
 	| { kind: 'code-year'; side: Side; code: string; asked: number; years: string; used: number };
 
@@ -79,6 +102,10 @@ export function describeLinkProblem(p: LinkProblem, shown: { from: string; to: s
 			return `This link’s amount “${p.text}” couldn’t be read, so the default amount is shown.`;
 		case 'invalid-year':
 			return `This link’s ${sideName(p.side)} year “${p.text}” is outside what this converter covers, so that side shows today.`;
+		case 'no-month':
+			return `There is no monthly data for ${formatPeriod(p)} here, so that side shows ${p.year} as a whole.`;
+		case 'no-day':
+			return `There is no exchange rate for ${formatPeriod(p)} here, so that side shows ${formatPeriod({ year: p.year, month: p.month })} as a whole.`;
 		case 'code-year':
 			return `This link’s ${sideName(p.side)} currency ${p.code} was in use in ${p.years}, not ${p.asked}, so that side shows ${p.used}.`;
 	}

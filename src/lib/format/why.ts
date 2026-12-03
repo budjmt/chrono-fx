@@ -4,6 +4,7 @@
  */
 import { displayCode } from '#lib/data/catalog.js';
 import { CONTEXT } from '#lib/data/source-context.js';
+import { formatPeriod, parsePeriod } from '#lib/domain/period.js';
 import type { ConversionResult, Step, StepBasis, Tier, Year } from '#lib/domain/types.js';
 
 export interface WhyContext {
@@ -29,7 +30,7 @@ function basisReason(b: StepBasis, ctx: WhyContext, years: boolean): Reason {
 		b.series === 'fx'
 			? `${displayCode(b.key)} exchange rate`
 			: `${ctx.economyName(b.key)} consumer prices`;
-	const when = years ? span(b.from, b.to) : '';
+	const when = years ? (b.month ? formatPeriod(parsePeriod(b.month)!) : span(b.from, b.to)) : '';
 	const c = CONTEXT[b.source];
 	// A source's note on where its rating differs explains a rating other than its usual one.
 	const detail = [b.note, c && c.tier !== b.tier ? clauseFor(c.tierNote, b.tier) : undefined]
@@ -70,6 +71,11 @@ export function stepReasons(
 		if (step.proxy && tier === 'C')
 			out.push({
 				text: `${ctx.economyName(step.economy)} consumer prices stand in for the whole currency union.`
+			});
+		if (step.stale && tier === 'D')
+			out.push({
+				text: `No consumer prices for ${ctx.economyName(step.economy)} in the last ${step.stale} years.`,
+				detail: 'Price changes since then are left out.'
 			});
 		if (step.interpolated.length && tier === 'D')
 			out.push({

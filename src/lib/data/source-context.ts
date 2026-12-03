@@ -91,7 +91,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Venezuela 2012–2019 and 2021, and Zimbabwe 2024, where the official average was nominal, covered part of the year or mixed two units. The World Bank’s own estimate of the rate in use, without a published method. In 2016 and 2017 the parallel rate was several times higher still.'
+			'The World Bank’s own estimate of the rate in use, without a published method. Used where the official average was nominal, covered part of the year or mixed two units (Iran, Lebanon, Myanmar, Sudan, Syria, Venezuela, Yemen, Zimbabwe 2024), and for the latest years where none is published yet.'
 	},
 	'bis-fx': {
 		group: 'fx',
@@ -112,13 +112,13 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'The Reichsmark’s New York rate for 1924 (paper-mark quotations restated at 10¹² to the reichsmark, joined to the new reichsmark’s from October 29) and 1941 (quotations through June 14), where Clio Infra’s figures are wrong; transcribed from the printed table.'
+			'Yearly averages in New York, transcribed from the printed table: Hong Kong 1916–1941, Turkey 1926–1939, India 1916–1918, Canada 1915–1918, Colombia 1926–1941, and the Reichsmark’s 1924 and 1941, where Clio Infra’s figures are wrong.'
 	},
 	'un-ama': {
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Average official exchange rates for Yugoslavia 1970–1989, which the other databases used here leave out. Given in the 1990 dinar and returned to the dinar of the time; they agree with the National Bank’s own Deutsche Mark lists within 2% in most years.'
+			'Average rates for countries and years the other databases leave out: Yugoslavia 1970–1989, the Soviet Union, Czechoslovakia, Albania, Mongolia, Cambodia, South Yemen, Cuba, North Korea, Somalia, and the latest years for a few others. Official rates of currencies that couldn’t be freely exchanged are rated C or D.'
 	},
 	'oenb-dinar': {
 		group: 'fx',
@@ -136,7 +136,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The new dinar’s official peg to the Deutsche Mark, 1994–2000, turned into yearly averages. Used instead of the World Bank’s figures, which are year-end rates. Black-market rates were often weaker.'
+			'Official rates in Deutsche Marks: fixed in 1990 (by month), and the new dinar’s peg of 1994–2000 (by year). These replace the World Bank’s figures, which are year-end rates. Black-market rates were weaker by 2000.'
 	},
 	'oecd-yugoslavia': {
 		group: 'prices',
@@ -148,7 +148,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'D',
 		context:
-			'Yugoslavia’s monthly retail price index for 1990 and 1991, averaged by year. It reprints official figures from Bukvić and Ilić (1996); the rise between the two years matches the one in Petrović, Bogetić and Vujošević (1999). Its link to 1989 is our estimate, from monthly changes in the OECD’s 1990 survey.'
+			'Yugoslavia’s monthly retail price index from 1990 to 1994, through the hyperinflation. It reprints official figures from Bukvić and Ilić (1996); its yearly rises match those in Petrović, Bogetić and Vujošević (1999). Its link to 1989 is our estimate, from monthly changes in the OECD’s 1990 survey.'
 	},
 	'reichsamt-1925': {
 		group: 'fx',
@@ -163,6 +163,36 @@ export const CONTEXT: Record<
 		context:
 			'German food prices for 1881–1913 (no wider index exists), and the official comparison of 1913/14 with 1924 that carries prices across the hyperinflation.'
 	},
+	'hanke-kwok-2009': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'Zimbabwe’s hyperinflation month by month, 2007 and 2008: official rates to July 2008, then the authors’ estimates from the prices of shares traded in both Harare and London.'
+	},
+	'zw-parallel': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'What a US dollar cost on Zimbabwe’s parallel market, month by month from 2001 to 2008, from press reports. Used because the official rate was far below it, at times less than a hundredth.'
+	},
+	'nielsen-2004': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a Deutsche Mark cost on Belgrade’s black market at the end of each month, December 1990 to January 1994. No table of it has been published, so the values were read from this paper’s graph, whose price curve, read the same way, gives the known figures to within about 3%. The last three months are less exact (D).'
+	},
+	'danyi-2022': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'What a dollar cost in pengő each day from March 1945 to July 1946, among private dealers and then on the black market. D from 14 July 1946, when it was quoted in tax pengő and is converted by estimate.'
+	},
+	'botos-2016': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Hungary’s hyperinflation month by month, July 1945 to July 1946: István Varga’s price index and the black-market dollar, both for the last day of the month.'
+	},
 	'marton-2012': {
 		group: 'prices',
 		tier: 'B',
@@ -175,11 +205,18 @@ export const CONTEXT: Record<
 		context:
 			'What a mark would buy, for 1873–1880 (prices in Nuremberg) and 1914–1919, which the Bundesbank marks as highly uncertain. Printed to one decimal, so levels are rounded by up to 4%.'
 	},
+	'pwt-na': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Taiwan’s prices 1951–1979: what households’ purchases cost, from the national accounts. It stands in for a consumer price index, which no database here has before 1980.'
+	},
 	'pwt-xr': {
 		group: 'fx',
 		tier: 'C',
+		tierNote: 'B for Taiwan 1957–1982, which agrees with other sources where they overlap.',
 		context:
-			'Exchange rates for Iraq 1991–2002, when the official rate (0.31 dinars per dollar) was nominal and the market paid hundreds to thousands. The Table’s “market+estimated” series doesn’t document how Iraq’s figures were made, so they are rated C as estimates.'
+			'Taiwan 1957–1982, which the other databases leave out. Also Iraq 1991–2002, when the official rate (0.31 dinars per dollar) was nominal and the market paid hundreds to thousands. The Table’s “market+estimated” series doesn’t document how Iraq’s figures were made, so they are rated C as estimates.'
 	},
 	'reinhart-parallel': {
 		group: 'fx',
@@ -236,12 +273,21 @@ export const CONTEXT: Record<
 		context:
 			'Annual inflation rates used to extend price indices further back (e.g. the US to 1720).'
 	},
+	'imf-cpi': {
+		group: 'prices',
+		tier: 'A',
+		tierNote:
+			'C for months in which prices rose by more than half, or where it differs from the yearly index; D where they more than doubled.',
+		context:
+			'Monthly consumer prices during high inflation, for economies the BIS doesn’t cover (Bolivia, Russia, Ukraine, Zambia…). Each year’s months are scaled to average to its yearly value.'
+	},
 	'imf-weo': {
 		group: 'prices',
 		tier: 'B',
-		tierNote: 'C for Djibouti 1991–1999, where the IMF’s figures cover expatriate households only.',
+		tierNote:
+			'C for years before another index starts, which can be the IMF staff’s estimates, and for Djibouti 1991–1999, where the figures cover expatriate households only.',
 		context:
-			'Fills gaps inside other price indices (Barbados 2020–21, Suriname 2018, Djibouti 1991–99), chained to them at both ends, or at the one end it reaches; bridges Lesotho 1997–98, where the World Bank index changes base (the earlier years are moved to join it), and replaces the World Bank’s 2001 for Lesotho. Actual years only, never projections; rated secondary because the IMF attributes the series to its staff’s calculations.'
+			'The only index for Taiwan, Turkmenistan, Eritrea and Somalia; extends others backwards or to the latest year where the two move together in the years they share; fills gaps inside others; and bridges Lesotho 1997–98, where the World Bank index changes base. Actual years only, never projections.'
 	},
 	'escwa-sa-1989': {
 		group: 'prices',

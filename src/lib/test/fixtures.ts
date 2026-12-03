@@ -134,8 +134,7 @@ export const history: History = {
 		EA: series({ 1990: 50, 2000: 70, 2020: 85, 2025: 100 }, 'C', 1),
 		AR: series({ 1970: 1e-11, 2020: 100, 2025: 200 }, 'A', 1),
 		CI: series({ 1990: 50, 2025: 100 }, 'A', 1)
-	},
-	deferred: { ZW: 'Deferred to M6.' }
+	}
 };
 
 const byId = new Map(currencies.map((c) => [c.id, c]));

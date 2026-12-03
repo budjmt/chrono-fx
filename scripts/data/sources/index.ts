@@ -3,7 +3,7 @@
  * Each returns plain observations; unit normalization happens in build-history.ts.
  */
 import { createRequire } from 'node:module';
-import { utcStamp, yearOf } from '../../../src/lib/domain/period.js';
+import { monthNumber, utcStamp, yearOf } from '../../../src/lib/domain/period.js';
 import type { Reference, Source } from '../../../src/lib/domain/types.js';
 import { cached, cachedJson, cacheRetrievalDate, cachedText } from './fetch.js';
 import { readFirstSheet } from './xlsx.js';
@@ -123,6 +123,19 @@ export const SOURCES: Record<string, Source> = {
 			detail: 'International Financial Statistics',
 			container: 'IMF Data',
 			url: 'https://data.imf.org/'
+		})
+	},
+	'imf-cpi': {
+		id: 'imf-cpi',
+		name: 'IMF, Consumer Price Index (CPI), monthly',
+		url: 'https://data.imf.org/en/datasets/IMF.STA:CPI',
+		license: 'IMF terms: free non-commercial reuse with attribution',
+		ref: ds({
+			author: 'International Monetary Fund',
+			title: 'Consumer price index (CPI)',
+			detail: 'SRP_IX, monthly',
+			container: 'IMF Data',
+			url: 'https://data.imf.org/en/datasets/IMF.STA:CPI'
 		})
 	},
 	'imf-weo': {
@@ -284,7 +297,7 @@ export const SOURCES: Record<string, Source> = {
 			type: 'dataset',
 			author: 'United Nations Statistics Division',
 			title: 'National accounts main aggregates database',
-			detail: 'Exchange rates/population, all countries: Yugoslavia (Former)',
+			detail: 'Exchange rates/population, all countries',
 			url: 'https://unstats.un.org/unsd/snaama/Downloads',
 			retrieved: '2026-12-03'
 		}
@@ -321,6 +334,7 @@ export const SOURCES: Record<string, Source> = {
 		id: 'nby-lists',
 		name: 'National Bank of Yugoslavia exchange rate lists, via Kursna Lista',
 		url: 'https://www.kursna-lista.com/en/historical-serbian-dinar-rates',
+		license: 'CC BY 4.0',
 		ref: {
 			type: 'webpage',
 			title: 'Yugoslav dinar exchange rate history 1967–1999',
@@ -332,7 +346,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'panic-2023': {
 		id: 'panic-2023',
-		name: 'Panić (2023), Implications of hyperinflation on economic activities, table 5',
+		name: 'Panić (2023), Implications of hyperinflation on economic activities, tables 5 and 7',
 		url: 'https://aas.modul.ac.at/MU/MUDoc.pl?file=thesis1361.pdf&tid=1361',
 		license: 'Official statistics, reprinted in a thesis',
 		ref: {
@@ -341,7 +355,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '2023',
 			title:
 				'Implications of hyperinflation on economic activities: The example of the former Yugoslavia',
-			detail: 'Bachelor’s thesis, table 5, p. 33, citing Bukvić and Ilić (1996)',
+			detail: 'Bachelor’s thesis, tables 5 and 7, pp. 33–37, citing Bukvić and Ilić (1996)',
 			publisher: 'Modul University Vienna',
 			url: 'https://aas.modul.ac.at/MU/MUDoc.pl?file=thesis1361.pdf&tid=1361'
 		}
@@ -372,7 +386,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '1925',
 			title: 'Zahlen zur Geldentwertung in Deutschland 1914 bis 1923',
 			detail:
-				'Sonderheft 1 zu Wirtschaft und Statistik, 5. Jahrgang; tables I (p. 5) and II.1 (p. 6)',
+				'Sonderheft 1 zu Wirtschaft und Statistik, 5. Jahrgang; tables I (p. 5), II.1 (p. 6) and IV.1 (p. 33)',
 			url: 'https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEMonografie_derivate_00001667/WiSta-Sonderheft-01.pdf'
 		}
 	},
@@ -387,6 +401,77 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Bevölkerung und Wirtschaft 1872–1972',
 			detail: 'Section XIX, table 8, p. 250',
 			url: 'https://archive.org/details/bevoelkerung-und-wirtschaft-1872-1972'
+		}
+	},
+	'hanke-kwok-2009': {
+		id: 'hanke-kwok-2009',
+		name: 'Hanke and Kwok, On the Measurement of Zimbabwe’s Hyperinflation',
+		url: 'https://www.cato.org/sites/cato.org/files/serials/files/cato-journal/2009/5/cj29n2-8.pdf',
+		ref: {
+			type: 'report',
+			author: 'Hanke, S. H., & Kwok, A. K. F.',
+			date: '2009',
+			title: 'On the measurement of Zimbabwe’s hyperinflation',
+			container: 'Cato Journal',
+			detail: '29(2), 353–364; table 1 (p. 355)',
+			url: 'https://www.cato.org/sites/cato.org/files/serials/files/cato-journal/2009/5/cj29n2-8.pdf'
+		}
+	},
+	'zw-parallel': {
+		id: 'zw-parallel',
+		name: 'Parallel-market rates of the Zimbabwean dollar, 2001–2008 (Wikipedia)',
+		url: 'https://en.wikipedia.org/wiki/Zimbabwean_dollar_(1980%E2%80%932009)#Exchange_rate_history',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'encyclopedia',
+			title: 'Zimbabwean dollar (1980–2009)',
+			container: 'Wikipedia',
+			detail: 'section “Exchange rate history”',
+			url: 'https://en.wikipedia.org/wiki/Zimbabwean_dollar_(1980%E2%80%932009)#Exchange_rate_history',
+			retrieved: '2026-12-03'
+		}
+	},
+	'nielsen-2004': {
+		id: 'nielsen-2004',
+		name: 'Nielsen, Money Demand in the Yugoslavian Hyperinflation 1991–1994',
+		url: 'https://www.nuffield.ox.ac.uk/economics/papers/2004/w31/NielsenYugo.pdf',
+		ref: {
+			type: 'report',
+			author: 'Nielsen, B.',
+			date: '2004',
+			title: 'Money demand in the Yugoslavian hyperinflation 1991–1994',
+			container: 'Nuffield College Economics Working Paper 2004-W31',
+			detail: 'figure 1 (p. 6), after Petrović and Mladenović (2000)',
+			url: 'https://www.nuffield.ox.ac.uk/economics/papers/2004/w31/NielsenYugo.pdf'
+		}
+	},
+	'danyi-2022': {
+		id: 'danyi-2022',
+		name: 'Danyi, A hiperinfláció mértéke aranyban és dollárban',
+		url: 'https://artortenet.hu/a-hiperinflacio-merteke-aranyban-es-dollarban/',
+		ref: {
+			type: 'webpage',
+			author: 'Danyi, P.',
+			date: '2022-10-05',
+			title: 'A hiperinfláció mértéke aranyban és dollárban',
+			container: 'Ártörténet',
+			detail: 'daily prices of gold and the dollar, from the archive of the Magyar Nemzeti Bank',
+			url: 'https://artortenet.hu/a-hiperinflacio-merteke-aranyban-es-dollarban/',
+			retrieved: '2026-12-03'
+		}
+	},
+	'botos-2016': {
+		id: 'botos-2016',
+		name: 'Botos, A pengő megsemmisülése, a forint születése',
+		url: 'https://www.multunk.hu/wp-content/uploads/2017/01/botosj_16_1.pdf',
+		ref: {
+			type: 'report',
+			author: 'Botos, J.',
+			date: '2016',
+			title: 'A pengő megsemmisülése, a forint születése',
+			container: 'Múltunk',
+			detail: '2016(1); table 5 (p. 178), after István Varga',
+			url: 'https://www.multunk.hu/wp-content/uploads/2017/01/botosj_16_1.pdf'
 		}
 	},
 	'marton-2012': {
@@ -413,6 +498,22 @@ export const SOURCES: Record<string, Source> = {
 			date: '2026-01',
 			title: 'Purchasing power equivalents of historical amounts in German currencies',
 			url: 'https://www.bundesbank.de/resource/blob/622372/87bb480b1c663920e787ace4585e40f0/mL/purchaising-power-equivalents-data.pdf'
+		}
+	},
+	'pwt-na': {
+		id: 'pwt-na',
+		name: 'Penn World Table 11.0, national accounts data',
+		url: 'https://doi.org/10.34894/FABVLR',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'dataset',
+			author: 'Feenstra, R. C., Inklaar, R. and Timmer, M. P.',
+			date: '2025',
+			retrieved: '2026-12-03',
+			title: 'Penn World Table version 11.0',
+			detail: 'National accounts data (pwt110_na_data.xlsx): household consumption, v_c / q_c',
+			container: 'Groningen Growth and Development Centre',
+			url: 'https://doi.org/10.34894/FABVLR'
 		}
 	},
 	'pwt-xr': {
@@ -680,6 +781,85 @@ export async function imfFx(): Promise<Obs[]> {
 			value: Number(r.OBS_VALUE)
 		}))
 		.filter((o) => o.value > 0 && /^[A-Z]{2}$/.test(o.area));
+}
+
+/** One month's value (`month` as a `monthNumber`). */
+export interface MonthObs {
+	area: string;
+	month: number;
+	value: number;
+	/** Reporting currency where the source states it (BIS). */
+	unit?: string;
+}
+
+/** "1989-07" (BIS) or "1989-M07" (IMF). */
+const readMonth = (s: string) => {
+	const m = /^(\d{4})-M?(\d{2})$/.exec(s);
+	return m ? monthNumber(Number(m[1]), Number(m[2])) : NaN;
+};
+
+const monthRows = (rows: Record<string, string>[], area: (r: Record<string, string>) => string) =>
+	rows
+		.map((r) => ({
+			area: area(r),
+			month: readMonth(r.TIME_PERIOD!),
+			value: Number(r.OBS_VALUE || NaN),
+			...(r.CURRENCY ? { unit: r.CURRENCY } : {})
+		}))
+		.filter((o) => o.value > 0 && Number.isFinite(o.month) && /^[A-Z]{2}$/.test(o.area));
+
+/** Monthly consumer prices (BIS): the series behind the yearly ones, for about 60 economies. */
+export async function bisCpiMonthly(): Promise<MonthObs[]> {
+	const rows = parseCsv(
+		await cachedText(
+			'bis-cpi-monthly.csv',
+			'https://stats.bis.org/api/v1/data/WS_LONG_CPI/M..?format=csv'
+		)
+	);
+	return monthRows(
+		rows.filter((r) => r.UNIT_MEASURE === '628'),
+		(r) => r.REF_AREA!
+	);
+}
+
+/** Monthly average exchange rates (BIS). */
+export async function bisFxMonthly(): Promise<MonthObs[]> {
+	const rows = parseCsv(
+		await cachedText(
+			'bis-xru-monthly.csv',
+			'https://stats.bis.org/api/v1/data/WS_XRU/M...A?format=csv'
+		)
+	);
+	return monthRows(rows, (r) => r.REF_AREA!);
+}
+
+/**
+ * Monthly consumer prices (IMF), for about 185 economies. SRP_IX is the IMF's long series, joined
+ * across base years; IX, the latest official index, starts later.
+ */
+export async function imfCpiMonthly(): Promise<MonthObs[]> {
+	const a2 = alpha3Index();
+	const rows = parseCsv(
+		await cachedText(
+			'imf-cpi-monthly.csv',
+			'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,CPI/.CPI._T.SRP_IX.M?detail=dataonly',
+			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
+		)
+	);
+	return monthRows(rows, (r) => a2.get(r.COUNTRY!) ?? r.COUNTRY!);
+}
+
+/** Monthly average exchange rates (IMF), national currency per US dollar. */
+export async function imfFxMonthly(): Promise<MonthObs[]> {
+	const a2 = alpha3Index();
+	const rows = parseCsv(
+		await cachedText(
+			'imf-er-monthly.csv',
+			'https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/.XDC_USD.PA_RT.M?detail=dataonly',
+			{ accept: 'application/vnd.sdmx.data+csv;version=1.0.0' }
+		)
+	);
+	return monthRows(rows, (r) => a2.get(r.COUNTRY!) ?? r.COUNTRY!);
 }
 
 /**

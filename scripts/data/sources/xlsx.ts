@@ -38,7 +38,10 @@ const decode = (s: string) =>
 
 export type Row = Record<string, string>;
 
-export function readFirstSheet(buf: Buffer): Row[] {
+export const readFirstSheet = (buf: Buffer): Row[] => readSheets(buf, 1)[0]!;
+
+/** The first `most` sheets, in file order. */
+export function readSheets(buf: Buffer, most = Infinity): Row[][] {
 	const files = unzip(buf);
 	const shared: string[] = [];
 	const ss = files.get('xl/sharedStrings.xml')?.toString('utf8');
@@ -49,11 +52,12 @@ export function readFirstSheet(buf: Buffer): Row[] {
 			);
 		}
 	}
-	const sheetName = [...files.keys()]
-		.filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n))
-		.sort()[0];
-	if (!sheetName) throw new Error('No worksheet');
-	const xml = files.get(sheetName)!.toString('utf8');
+	const names = [...files.keys()].filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort();
+	if (!names.length) throw new Error('No worksheet');
+	return names.slice(0, most).map((n) => readRows(files.get(n)!.toString('utf8'), shared));
+}
+
+function readRows(xml: string, shared: readonly string[]): Row[] {
 	const rows: Row[] = [];
 	for (const r of xml.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
 		const row: Row = {};

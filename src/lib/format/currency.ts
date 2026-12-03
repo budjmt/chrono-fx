@@ -3,7 +3,8 @@
  */
 import { displayCode } from '#lib/data/catalog.js';
 import type { Currency, Year } from '#lib/domain/types.js';
-import type { MoneyCurrency } from './number.js';
+import { formatMoney, type MoneyCurrency } from './number.js';
+import { arithmetic, split, subunitsOf } from './subunits.js';
 
 /**
  * A symbol short enough for a badge or an amount: up to three characters once a closing full
@@ -39,12 +40,38 @@ export function currencySymbol(c: Currency | undefined, year?: Year): string | u
 	return shortSymbol(s, AMOUNT_SYMBOL_MAX) ? s : undefined;
 }
 
-/** What `formatMoney` needs to place this currency's symbol. */
-export function moneyOf(c: Currency, year?: Year): MoneyCurrency {
+/**
+ * How amounts are written: as the currency's home did at the time (£2 7s 6d, 250$50, Ks. 100/-),
+ * or plain decimals with the sign in the reader's usual place. Digits and separators are the
+ * reader's either way.
+ */
+export type AmountStyle = 'currency' | 'standard';
+
+export const AMOUNT_STYLES = [
+	{
+		id: 'currency',
+		label: 'Currency-specific',
+		hint: 'As the currency was written at the time: £2 7s 6d, 250$50'
+	},
+	{ id: 'standard', label: 'Standard', hint: 'Plain decimals: £2.375, $250.50' }
+] as const satisfies readonly { id: AmountStyle; label: string; hint: string }[];
+
+/** Whether the amount style can change how `c` is written, in some year. */
+export function hasOwnStyle(c: Currency, locale?: string): boolean {
+	if (c.preDecimal) return true;
+	const sample = (style: AmountStyle) => formatMoney(1234.5, moneyOf(c, undefined, style), locale);
+	return sample('currency') !== sample('standard');
+}
+
+/** What `formatMoney` needs to write this currency's amounts. */
+export function moneyOf(c: Currency, year?: Year, style: AmountStyle = 'currency'): MoneyCurrency {
+	const plain = style === 'standard';
+	const subunits = plain ? undefined : subunitsOf(c, year);
 	return {
 		symbol: currencySymbol(c, year),
 		minorUnits: c.minorUnits,
-		...(c.notation ? { notation: c.notation } : {})
+		...(c.notation && !plain ? { notation: c.notation } : {}),
+		...(subunits ? { subunits } : {})
 	};
 }
 
@@ -58,23 +85,38 @@ export function isIsoCode(c: Currency): boolean {
 
 export const NON_ISO_NOTE = 'Not an ISO 4217 code: this converter’s own label for the currency.';
 
-/**
- * A note when `c` in `year` was a pounds-shillings-pence currency, whose amounts this app shows
- * in decimal pounds, with its source. `year` undefined means today.
- */
-export function preDecimalNote(
-	c: Currency,
-	year: Year | undefined
+/** "Until 1970, £1 = 20 shillings = 240 pence", with its source. */
+export function subdivisionNote(
+	c: Currency
 ): { text: string; citation: string; url: string } | undefined {
 	const p = c.preDecimal;
 	if (!p) return undefined;
-	const y = year ?? (c.validTo === undefined ? Infinity : c.validTo);
-	if (y > (p.until ?? Infinity)) return undefined;
+	const when = p.until === undefined ? '' : `Until ${p.until}, `;
+	return { text: `${when}${p.subdivision}.`, citation: p.citation, url: p.url };
+}
+
+/**
+ * How an amount of `c` in `year` breaks down into its sub-units, and what they add up to in
+ * decimals, with the source; undefined when it had none.
+ */
+export function subunitNote(
+	c: Currency,
+	year: Year | undefined,
+	value: number | undefined,
+	locale?: string
+): { text: string; citation: string; url: string } | undefined {
+	const s = subunitsOf(c, year);
+	const p = c.preDecimal;
+	if (!s || !p) return undefined;
+	const source = { citation: p.citation, url: p.url };
+	const units = `${year === undefined ? 'Then' : `In ${year}`} ${p.subdivision}`;
+	const x = value === undefined ? undefined : split(value, s);
+	if (!x || x.value === x.whole) return { text: `${units}.`, ...source };
+	const written = formatMoney(x.value, moneyOf(c, year), locale);
+	const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 6 }).format(value!);
+	const equals = Math.abs(value! - x.value) > 1e-5 ? '≈' : '=';
 	return {
-		text: `${c.name} amounts are shown in decimal pounds. At the time ${p.subdivision}${
-			p.subdivision.endsWith('240 pence') ? ', so £12.50 was written £12 10s 0d' : ''
-		}.`,
-		citation: p.citation,
-		url: p.url
+		text: `${units}: ${written} = ${arithmetic(x, s, locale)} ${equals} ${decimal} ${s.main}.`,
+		...source
 	};
 }

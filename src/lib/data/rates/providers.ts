@@ -74,6 +74,9 @@ export async function fromFrankfurter(
 	};
 }
 
+/** This source still quoted the Syrian pound of before 2026, 100 to the new one, in December 2026. */
+const newSyrianPounds = (perUsd: number) => (perUsd > 2000 ? perUsd / 100 : perUsd);
+
 export async function fromFawazahmed0(
 	fetch: Fetch,
 	opts: ProviderOptions = {}
@@ -88,7 +91,7 @@ export async function fromFawazahmed0(
 				rates: new Map(
 					Object.entries(data.usd).map(([k, v]) => [
 						k.toUpperCase(),
-						{ perUsd: v, date: data.date }
+						{ perUsd: k === 'syp' ? newSyrianPounds(v) : v, date: data.date }
 					])
 				)
 			};

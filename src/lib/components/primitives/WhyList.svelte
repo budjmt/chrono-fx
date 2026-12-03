@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Reason } from '#lib/format/why.js';
+	import CurrencyText from './CurrencyText.svelte';
 
 	/** The reasons for a rating, under a lead-in ("Set by:"). */
 	let { lead, reasons }: { lead?: string; reasons: Reason[] } = $props();
@@ -10,8 +11,8 @@
 	<ul>
 		{#each reasons as r (r.text)}
 			<li>
-				{r.text}
-				{#if r.detail}<span class="detail">{r.detail}</span>{/if}
+				<CurrencyText text={r.text} />
+				{#if r.detail}<span class="detail"><CurrencyText text={r.detail} /></span>{/if}
 			</li>
 		{/each}
 	</ul>

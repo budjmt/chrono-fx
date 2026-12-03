@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { displayCode, firstYear, listName, type CurrencyIndex } from '#lib/data/catalog.js';
 	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
 	import { currencySymbol, isIsoCode, NON_ISO_NOTE } from '#lib/format/currency.js';
@@ -105,20 +105,136 @@
 	const flat = $derived(groups.flatMap((g) => g.items));
 	const optionId = (i: number) => `${id}-opt-${i}`;
 
+	// ── Building the list ahead: making its rows takes far longer than showing them (over a
+	// second on a phone), so they are made while the page is idle, a few at a time, and kept. ──
+	const FIRST_ROWS = 24;
+	let built = $state(false);
+	/** The groups in the page. While closed they follow `groups` only once it settles. */
+	let shown = $state.raw<Group[]>([]);
+	/** How many rows are in the page so far. */
+	let rows = $state(0);
+	const count = (gs: Group[]) => gs.reduce((n, g) => n + g.items.length, 0);
+
+	const whenIdle = (f: () => void) => {
+		if (!window.requestIdleCallback) {
+			const t = setTimeout(f, 200);
+			return () => clearTimeout(t);
+		}
+		const id = requestIdleCallback(f);
+		return () => cancelIdleCallback(id);
+	};
+
+	onMount(() => {
+		let cancel: (() => void) | undefined;
+		let gone = false;
+		// The badges' symbols are measured as they are made, so not before the fonts are in.
+		void document.fonts?.ready.then(() => {
+			if (!gone)
+				cancel = whenIdle(() => {
+					sheet = byFinger();
+					if (sheet) fit();
+					built = true;
+				});
+		});
+		return () => {
+			gone = true;
+			cancel?.();
+		};
+	});
+
+	$effect.pre(() => {
+		if (open) shown = groups;
+	});
+	$effect(() => {
+		if (!built || open || groups === shown) return;
+		const next = groups;
+		let cancel: (() => void) | undefined;
+		// Not at every year a slider passes.
+		const timer = setTimeout(() => {
+			cancel = whenIdle(() => {
+				// After a search most rows are gone: make them again in pieces, too.
+				rows = Math.min(rows, count(shown));
+				shown = next;
+			});
+		}, 400);
+		return () => {
+			clearTimeout(timer);
+			cancel?.();
+		};
+	});
+	$effect(() => {
+		if (rows >= count(shown)) return;
+		if (!open) return whenIdle(() => (rows += FIRST_ROWS / 2));
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		// After the frame is drawn, not before it.
+		const frame = requestAnimationFrame(() => {
+			timer = setTimeout(() => (rows += FIRST_ROWS));
+		});
+		return () => {
+			cancelAnimationFrame(frame);
+			clearTimeout(timer);
+		};
+	});
+
+	// Closed and complete: scrolled to the currency chosen, so those rows are laid out too.
+	$effect(() => {
+		if (open || !built || !listbox || rows < count(shown)) return;
+		const at = shown.flatMap((g) => g.items).findIndex((c) => c.id === value);
+		const list = listbox;
+		return whenIdle(() => {
+			const row = list.querySelector<HTMLElement>(`#${CSS.escape(optionId(Math.max(0, at)))}`);
+			// Not scrollIntoView, which would move the page as well.
+			if (row) list.scrollTop = row.offsetTop - list.offsetTop - list.clientHeight / 2;
+		});
+	});
+
+	/** By finger the list opens as a sheet over the page, without the on-screen keyboard. */
+	let sheet = $state(false);
+	const byFinger = () => window.matchMedia?.('(pointer: coarse)').matches ?? false;
+	/** The part of the window the sheet can use: what the on-screen keyboard leaves. */
+	let room = $state<{ top: number; height: number; typing: boolean }>();
+	function fit() {
+		const v = window.visualViewport;
+		if (!v) return;
+		// Zoomed in, the visible part is small for another reason: take the whole window.
+		const whole = v.scale > 1.01;
+		room = whole
+			? { top: 0, height: innerHeight, typing: false }
+			: { top: v.offsetTop, height: v.height, typing: v.height < innerHeight * 0.8 };
+	}
+	$effect(() => {
+		const v = window.visualViewport;
+		if (!open || !sheet || !v) return;
+		v.addEventListener('resize', fit);
+		v.addEventListener('scroll', fit);
+		return () => {
+			v.removeEventListener('resize', fit);
+			v.removeEventListener('scroll', fit);
+		};
+	});
+
 	async function show() {
-		open = true;
+		sheet = byFinger();
 		query = '';
-		await tick();
 		active = Math.max(
 			0,
 			flat.findIndex((c) => c.id === value)
 		);
-		input?.focus();
+		rows = Math.max(rows, active + FIRST_ROWS);
+		// Before the list shows, so it is laid out once.
+		if (sheet) fit();
+		open = true;
+		await tick();
+		// Focusing the search brings up the keyboard, over most of the list: on a phone that waits
+		// until the search is tapped.
+		if (sheet) listbox?.focus({ preventScroll: true });
+		else input?.focus();
 		scrollActive();
 	}
 
 	function hide(restoreFocus = true) {
 		open = false;
+		query = '';
 		if (restoreFocus) trigger?.focus();
 	}
 
@@ -138,6 +254,7 @@
 	function move(delta: number) {
 		if (!flat.length) return;
 		active = Math.min(flat.length - 1, Math.max(0, active + delta));
+		rows = Math.max(rows, active + 1);
 		scrollActive();
 	}
 
@@ -175,11 +292,11 @@
 		if (open && root && !root.contains(e.relatedTarget as Node | null)) hide(false);
 	}
 
-	$effect(() => {
-		// Reset the highlight whenever the query changes.
-		void query;
+	/** Another search starts again from its best match. */
+	function onsearch() {
 		active = 0;
-	});
+		rows = FIRST_ROWS;
+	}
 
 	$effect(() => {
 		// Keep the highlight on an existing option when the list shrinks ("Show all" off), so
@@ -222,13 +339,30 @@
 		</svg>
 	</button>
 
-	{#if open}
-		<div class="panel">
+	{#if built || open}
+		<!-- The list has the focus when opened by finger; keys then still work from it. -->
+		<div
+			class="panel"
+			class:closed={!open}
+			inert={!open}
+			aria-hidden={!open}
+			class:sheet
+			class:typing={sheet && room?.typing}
+			style:--top={room ? `${room.top}px` : undefined}
+			style:--height={room ? `${room.height}px` : undefined}
+			onkeydown={(e) => {
+				if (e.target === listbox || e.key === 'Escape') onkeydown(e);
+			}}
+		>
+			{#if sheet}<button type="button" class="close" aria-label="Close" onclick={() => hide()}>
+					<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9" /></svg>
+				</button>{/if}
 			<input
 				class="search"
 				bind:this={input}
 				bind:value={query}
 				{onkeydown}
+				oninput={onsearch}
 				type="text"
 				role="combobox"
 				aria-expanded="true"
@@ -247,16 +381,24 @@
 					     checkbox itself stays keyboard-operable. -->
 					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 					<label onmousedown={(e) => e.preventDefault()}>
-						<input type="checkbox" bind:checked={showAll} onchange={() => input?.focus()} />
+						<input
+							type="checkbox"
+							bind:checked={showAll}
+							onchange={() => {
+								if (!sheet) input?.focus();
+							}}
+						/>
 						Show all
 					</label>
 				</div>
 			{/if}
 			<ul bind:this={listbox} id="{id}-listbox" role="listbox" aria-label={label} tabindex="-1">
-				{#each groups as group, g (group.label)}
-					{@const offset = groups.slice(0, g).reduce((n, x) => n + x.items.length, 0)}
-					<li role="presentation" class="group-label" id="{id}-group-{g}">{group.label}</li>
-					{#each group.items as c, i (c.id)}
+				{#each shown as group, g (g)}
+					{@const offset = shown.slice(0, g).reduce((n, x) => n + x.items.length, 0)}
+					{#if offset < rows}
+						<li role="presentation" class="group-label" id="{id}-group-{g}">{group.label}</li>
+					{/if}
+					{#each group.items.slice(0, Math.max(0, rows - offset)) as c, i (c.id)}
 						{@const n = offset + i}
 						<!-- svelte-ignore a11y_click_events_have_key_events (keyboard handled on the combobox input) -->
 						<li
@@ -287,7 +429,9 @@
 						</li>
 					{/each}
 				{:else}
-					<li role="presentation" class="empty">No currencies match “{query}”.</li>
+					{#if open}
+						<li role="presentation" class="empty">No currencies match “{query}”.</li>
+					{/if}
 				{/each}
 			</ul>
 			{#if onbrowse}
@@ -311,8 +455,8 @@
 	/* This app's own code for a pre-ISO currency, not an ISO 4217 one. */
 	.code.non-iso {
 		font-style: italic;
-		text-decoration: underline dotted;
-		text-underline-offset: 0.2em;
+		text-decoration: underline dotted 1px;
+		text-underline-offset: 0.15em;
 	}
 	.picker {
 		position: relative;
@@ -348,7 +492,7 @@
 		gap: 0.7rem;
 		width: 100%;
 		min-height: 3.4rem;
-		padding: 0.5rem 0.75rem;
+		padding: 0.4rem 0.75rem;
 		border: 1.5px solid var(--border);
 		border-radius: var(--radius-sm);
 		background: var(--surface);
@@ -367,6 +511,8 @@
 		flex-direction: column;
 		min-width: 0;
 		flex: 1;
+		/* Room between a code's dotted underline and the name. */
+		gap: 0.2rem;
 		line-height: 1.2;
 	}
 	.trigger .code {
@@ -405,6 +551,63 @@
 		background: var(--surface);
 		box-shadow: var(--shadow-pop);
 		overflow: hidden;
+	}
+	/* Laid out, ready to show, but clipped away whole (and inert). Faster to undo than display or
+	   visibility, which would mean styling every row again. */
+	.panel.closed {
+		clip-path: inset(100%);
+	}
+	/* Over the page, as tall as the window or what the keyboard leaves of it. */
+	.panel.sheet {
+		position: fixed;
+		z-index: 50;
+		top: calc(var(--top, 0px) + 0.5rem);
+		left: 0.5rem;
+		right: 0.5rem;
+		display: flex;
+		flex-direction: column;
+		max-width: 40rem;
+		min-width: 0;
+		height: calc(var(--height, 100dvh) - 1rem);
+		margin-inline: auto;
+		box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.45);
+	}
+	.sheet > * {
+		flex: none;
+	}
+	.sheet ul {
+		flex: 1 1 0;
+		min-height: 0;
+		max-height: none;
+	}
+	.sheet ul:focus {
+		outline: none;
+	}
+	.sheet .search {
+		padding-right: 3.25rem;
+	}
+	/* Every line for the list while the keyboard is up. */
+	.typing .browse {
+		display: none;
+	}
+	.close {
+		position: absolute;
+		top: 0;
+		right: 0;
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+	.close svg {
+		width: 1.1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
 	}
 	.search {
 		width: 100%;
@@ -455,6 +658,12 @@
 		padding: 0.4rem 0.75rem;
 		border-left: 3px solid transparent;
 		cursor: pointer;
+		/* Rows out of view are laid out and drawn only when scrolled to: their symbols are in dozens
+		   of scripts, and laying all of them out made the list slow to open. */
+		content-visibility: auto;
+		contain-intrinsic-size: auto 1.75rem;
+		/* The badge's ring and shadow reach just past the row. */
+		overflow-clip-margin: 4px;
 	}
 	[role='option'] + [role='option'] {
 		border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent);

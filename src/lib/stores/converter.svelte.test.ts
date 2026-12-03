@@ -34,12 +34,28 @@ describe('ConverterState', () => {
 		expect(s.display('to')).toBe('45');
 	});
 
-	it('swaps currencies with their amounts (F4)', () => {
+	it('swaps the direction, keeping the amount typed (F4)', () => {
 		const s = make();
 		s.swap();
 		expect([s.from, s.to]).toEqual(['EUR', 'USD']);
-		expect(s.display('to')).toBe('100');
-		expect(s.display('from')).toBe('90.00');
+		expect(s.display('from')).toBe('100');
+		expect(s.display('to')).toBe('111.11');
+		s.swap();
+		expect([s.from, s.display('from'), s.display('to')]).toEqual(['USD', '100', '90.00']);
+	});
+
+	it('keeps an amount typed on the target side there in a swap', () => {
+		const s = make();
+		s.input('to', '45');
+		s.swap();
+		expect([s.to, s.display('to'), s.display('from')]).toEqual(['USD', '45', '40.50']);
+	});
+
+	it('knows the more reliable method whichever is chosen', () => {
+		const s = make();
+		const best = s.effectiveMethod;
+		s.method = 'cti';
+		expect([s.effectiveMethod, s.bestMethod]).toEqual(['cti', best]);
 	});
 
 	it('uses currency minor units', () => {
@@ -162,5 +178,58 @@ describe('links naming an earlier code, across the catalog', () => {
 		expect(problems).toEqual([
 			{ kind: 'code-year', side: 'from', code: 'TRL', asked: 2010, years: '1922–2004', used: 2004 }
 		]);
+	});
+});
+
+describe('old sub-units in the fields', () => {
+	const catalog = JSON.parse(readFileSync('static/data/core/catalog.json', 'utf8')) as Catalog;
+	const full = new CurrencyIndex(catalog.currencies);
+	const open = (link: string, locale = 'en-GB') => {
+		const s = new ConverterState(full, snapshot, locale);
+		expect(s.applyLink(new URLSearchParams(link))).toEqual([]);
+		return s;
+	};
+
+	it('are read in years that had them, whatever the style', () => {
+		const s = open('from=GBP&fromYear=1950&to=USD');
+		for (const style of ['currency', 'standard'] as const) {
+			s.amountStyle = style;
+			s.input('from', '£2 7s 6d');
+			expect(s.parsed).toBeCloseTo(2.375, 12);
+			s.input('from', '2.375');
+			expect(s.parsed).toBe(2.375);
+		}
+		s.setYear('from', 1980);
+		s.input('from', '7/6');
+		expect(s.parsed).toBeNaN();
+	});
+
+	it('come back from a link as they were typed', () => {
+		const s = open('from=GBP&fromYear=1950&to=USD');
+		for (const text of ['2 7s 6d', '7s 6d', '1,234 17s 4½d', '6½d', '1d', '3', '¼d']) {
+			s.input('from', text);
+			expect(open(s.toSearchParams().toString()).text, text).toBe(text);
+		}
+		// An amount that isn't a whole number of farthings stays a decimal.
+		expect(open('from=GBP&fromYear=1950&to=USD&amount=2.3333').text).toBe('2.3333');
+		expect(open('from=GBP&fromYear=1980&to=USD&amount=2.375').text).toBe('2.375');
+	});
+
+	it('are rewritten in decimals when the currency or year no longer has them', () => {
+		const s = open('from=GBP&fromYear=1950&to=USD');
+		s.input('from', '7/6');
+		s.setYear('from', 1980);
+		expect(s.text).toBe('0.375');
+		const t = open('from=GBP&fromYear=1950&to=USD');
+		t.input('from', '7/6');
+		t.setCurrency('from', 'USD');
+		expect(t.text).toBe('0.375');
+	});
+
+	it('are rewritten in decimals when a swap puts them in other money', () => {
+		const s = open('from=GBP&fromYear=1950&to=USD');
+		s.input('from', '7/6');
+		s.swap();
+		expect([s.edited, s.text]).toEqual(['from', '0.375']);
 	});
 });

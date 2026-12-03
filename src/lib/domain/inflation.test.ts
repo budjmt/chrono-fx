@@ -22,19 +22,19 @@ const withGap = (gap: number): History => {
 
 describe('priceRatio', () => {
 	it('is the ratio of index values', () => {
-		const r = priceRatio(history, 'US', 1970, 2020);
+		const r = priceRatio(history, 'US', { year: 1970 }, { year: 2020 });
 		expect(r.ok && r.factor).toBeCloseTo(5);
 		expect(r.ok && r.tier).toBe('A');
 		expect(r.ok && r.sources).toEqual(['test-cpi']);
 	});
 
 	it('deflates when going back in time', () => {
-		const r = priceRatio(history, 'US', 2020, 1970);
+		const r = priceRatio(history, 'US', { year: 2020 }, { year: 1970 });
 		expect(r.ok && r.factor).toBeCloseTo(0.2);
 	});
 
 	it('interpolates an endpoint inside a short gap and flags it tier D', () => {
-		const r = priceRatio(withGap(3), 'XX', 2000, 2002);
+		const r = priceRatio(withGap(3), 'XX', { year: 2000 }, { year: 2002 });
 		expect(r.ok && r.interpolated).toEqual([2002]);
 		expect(r.ok && r.tier).toBe('D');
 		// log-linear: 100 → 200 over 4 years, so year 2 is 100·2^(2/4)
@@ -42,7 +42,7 @@ describe('priceRatio', () => {
 	});
 
 	it('refuses gaps longer than five years', () => {
-		const r = priceRatio(withGap(6), 'XX', 2000, 2007);
+		const r = priceRatio(withGap(6), 'XX', { year: 2000 }, { year: 2007 });
 		expect(r.ok).toBe(false);
 		expect(!r.ok && r.missing).toEqual([2001, 2002, 2003, 2004, 2005, 2006]);
 	});
@@ -50,26 +50,29 @@ describe('priceRatio', () => {
 	it('never bridges a gap that ends at a break', () => {
 		const h = withGap(2);
 		h.cpi.XX!.breaks = [2003];
-		const across = priceRatio(h, 'XX', 2000, 2003);
+		const across = priceRatio(h, 'XX', { year: 2000 }, { year: 2003 });
 		expect(across.ok).toBe(false);
 		expect(!across.ok && across.missing).toEqual([2001, 2002]);
 		// Neither side of the break can interpolate into the gap either.
-		expect(priceRatio(h, 'XX', 2000, 2001).ok).toBe(false);
-		expect(priceRatio(h, 'XX', 2002, 2003).ok).toBe(false);
+		expect(priceRatio(h, 'XX', { year: 2000 }, { year: 2001 }).ok).toBe(false);
+		expect(priceRatio(h, 'XX', { year: 2002 }, { year: 2003 }).ok).toBe(false);
 		// Without the break the same gap is bridged.
-		expect(priceRatio(withGap(2), 'XX', 2000, 2003).ok).toBe(true);
+		expect(priceRatio(withGap(2), 'XX', { year: 2000 }, { year: 2003 }).ok).toBe(true);
 	});
 
 	it('does not interpolate a year inside a hyperinflation, but compares the years either side', () => {
 		const h = withGap(1);
 		const s = h.cpi.XX!;
 		s.values[s.values.length - 1] = s.values[0]! * 1e9;
-		expect(priceRatio(h, 'XX', 2000, 2002)).toMatchObject({ ok: true });
-		expect(priceRatio(h, 'XX', 2000, 2001)).toMatchObject({ ok: false, missing: [2001] });
+		expect(priceRatio(h, 'XX', { year: 2000 }, { year: 2002 })).toMatchObject({ ok: true });
+		expect(priceRatio(h, 'XX', { year: 2000 }, { year: 2001 })).toMatchObject({
+			ok: false,
+			missing: [2001]
+		});
 	});
 
 	it('reports a missing economy', () => {
-		expect(priceRatio(history, 'ZZ', 1990, 2000).ok).toBe(false);
+		expect(priceRatio(history, 'ZZ', { year: 1990 }, { year: 2000 }).ok).toBe(false);
 	});
 });
 

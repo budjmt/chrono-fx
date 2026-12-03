@@ -1,0 +1,185 @@
+/** Golden tests for months of high inflation, against the real built datasets (docs/m6-spec.md §8). */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { convert } from './convert.js';
+import { Lineage } from './lineage.js';
+import { monthAt, monthNumber, parsePeriod, periodOf, periodText } from './period.js';
+import type { Catalog, ConversionMethod, History, Monthly, RateSnapshot } from './types.js';
+
+const read = <T>(p: string) =>
+	JSON.parse(readFileSync(resolve('static/data/core', p), 'utf8')) as T;
+const history = read<History>('history.json');
+const monthly = read<Monthly>('monthly.json');
+const byId = new Map(read<Catalog>('catalog.json').currencies.map((c) => [c.id, c]));
+const lineage = new Lineage(history.lineage, (id) => byId.get(id));
+const snapshot: RateSnapshot = {
+	date: '2026-11-29',
+	generatedAt: '',
+	base: 'USD',
+	rates: {},
+	sources: []
+};
+
+const run = (amount: number, from: string, to: string, method: ConversionMethod = 'itc') => {
+	const side = (s: string) => {
+		const [currency, when] = s.split('@') as [string, string];
+		return { currency, pin: parsePeriod(when)! };
+	};
+	return convert(
+		{ amount, from: side(from), to: side(to), method },
+		{ snapshot, history, lineage, monthly }
+	);
+};
+const amount = (r: ReturnType<typeof run>) => {
+	if (!r.ok) throw new Error(`conversion failed: ${JSON.stringify(r)}`);
+	return r.amount;
+};
+const near = (actual: number, expected: number, tolerance: number) =>
+	expect(Math.abs(actual / expected - 1), `${actual} for ${expected}`).toBeLessThan(tolerance);
+
+/** Prices in `to` per unit in `from`, both months of one currency. */
+const rise = (id: string, from: string, to: string) =>
+	amount(run(1, `${id}@${from}`, `${id}@${to}`));
+
+describe('golden: months', () => {
+	it('Germany 1923 (Statistisches Reichsamt 1925)', () => {
+		// 109,996 marks per dollar in June, 4.2 trillion in December.
+		near(amount(run(1_000_000, 'X-PM@1923-06', 'USD@1923', 'cti')), 1e6 / 109_996, 1e-5);
+		near(amount(run(4.2e12, 'X-PM@1923-12', 'USD@1923', 'cti')), 1, 1e-5);
+		// Cost of living, 1913/14 = 1: 7,650 in June and 3,657 million in October.
+		near(rise('X-PM', '1923-06', '1923-10'), 3657e6 / 7650, 1e-4);
+		// The months and the years are on one scale, across the change of currency.
+		near(amount(run(1e12, 'X-PM@1923-12', 'X-RM@1924')), 130.8e12 / 1247e9 / 100, 0.001);
+		expect(run(1, 'X-PM@1923-04', 'X-PM@1923-05')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-PM@1923-09', 'X-PM@1923-10')).toMatchObject({ tier: 'D' });
+	});
+
+	it('Hungary 1946 (Botos 2016, after Varga)', () => {
+		// The worst month on record: 4.19 × 10¹⁶ per cent (Hanke and Krus).
+		near(rise('X-HUP', '1946-06', '1946-07') - 1, 4.19e14, 0.001);
+		// 4.6 × 10³⁰ pengő a dollar at the end of July is 11.5 forints, against the official 11.74.
+		near(amount(run(4e29, 'X-HUP@1946-07', 'USD@1946', 'cti')), 1 / 11.5, 0.001);
+	});
+
+	it('Yugoslavia (Bukvić and Ilić 1996; the black market’s mark, Nielsen 2004)', () => {
+		// 313 million per cent in January.
+		near(amount(run(1e9, 'X-YUO@1993-12', 'X-YUG@1994-01')) - 1, 3_135_636.58 - 1, 1e-4);
+		const perMark = (id: string, m: string) => amount(run(1, `DEM@${m}`, `${id}@${m}`));
+		// The official rate in 1990; in June 1992 six times the official 200.
+		near(perMark('YUN', '1990-06'), 7, 0.05);
+		near(perMark('YUN', '1992-06'), 1150, 0.1);
+		// Ten to one in July, and the same market either side.
+		expect(perMark('YUN', '1992-06') / 10 / perMark('YUR', '1992-07')).toBeGreaterThan(0.5);
+		expect(perMark('YUN', '1992-06') / 10 / perMark('YUR', '1992-07')).toBeLessThan(1);
+	});
+
+	it('Zimbabwe 2008 (Hanke and Kwok 2009)', () => {
+		near(rise('X-ZWN', '2008-06', '2008-07') - 1, 26.0024, 1e-4);
+		near(rise('X-ZWN', '2007-07', '2008-07') - 1, 2_311_508.8887, 0.03);
+		// 10¹⁰ second dollars to a third one.
+		near(amount(run(1e10, 'X-ZWN@2008-07', 'ZWR@2008-08')), 4.685e9 / 1e8, 0.01);
+	});
+
+	it('peaks elsewhere match published ones', () => {
+		near(rise('ARA', '1989-06', '1989-07') - 1, 1.966, 0.01);
+		near(rise('PEI', '1990-07', '1990-08') - 1, 3.97, 0.01);
+		near(rise('BOP', '1985-01', '1985-02') - 1, 1.828, 0.01);
+	});
+
+	it('crosses a changeover inside a year (Brazil, 1 July 1994: 2,750 to 1)', () => {
+		const prices = amount(run(2750, 'BRR@1994-06', 'BRL@1994-07'));
+		// The old unit's month holds no real, and the new one's no cruzeiro real.
+		expect(prices).toBeGreaterThan(1);
+		expect(prices).toBeLessThan(1.6);
+		expect(run(1, 'BRL@1994-07', 'BRL@1994-12')).toMatchObject({ ok: true });
+	});
+
+	it('corrects misprinted months, and the years averaged from them', () => {
+		// Macedonia's year had four months in a unit a hundred times smaller; Angola's a slipped point.
+		const at = (id: string, y: number) => history.fx[id]!.values[y - history.fx[id]!.start]!;
+		near(at('MKD', 1993), 23.57, 0.03);
+		near(amount(run(1, 'USD@1993', 'MKD@1993-06')), 24, 0.05);
+		expect(at('AON', 1994)).toBeLessThan(55_000);
+	});
+});
+
+describe('golden: days', () => {
+	it('the dollar in Berlin (Statistisches Reichsamt 1925, pp. 9–10)', () => {
+		const perDollar = (d: string) => amount(run(1, 'USD@1923', `X-PM@${d}`, 'itc'));
+		const same = (d: string) => 1 / amount(run(1, `X-PM@${d}`, 'USD@1923', 'cti'));
+		near(same('1923-11-15'), 2.52e12, 1e-5);
+		near(same('1923-11-20'), 4.2e12, 1e-5);
+		expect(perDollar('1923-11-20')).toBeGreaterThan(perDollar('1923-11-01'));
+		// A better rating than the month's.
+		expect(run(1, 'X-PM@1923-11-15', 'USD@1923', 'cti')).toMatchObject({ tier: 'C' });
+	});
+
+	it('each month’s days average to its published average', () => {
+		for (const m of ['1922-07', '1922-12', '1923-01', '1923-06', '1923-10', '1923-11']) {
+			const s = monthly.days!['X-PM']!;
+			const start = Date.parse(s.start);
+			const days = s.values.filter(
+				(v, i) => v && new Date(start + i * 864e5).toISOString().startsWith(m)
+			) as number[];
+			const p = parsePeriod(m)!;
+			const fx = monthly.fx['X-PM']!;
+			const at = periodOf(fx.start);
+			const month = fx.values[monthNumber(p.year, p.month!) - monthNumber(at.year, at.month!)]!;
+			near(days.reduce((a, b) => a + b) / days.length, month, 0.01);
+		}
+	});
+
+	it('the dollar in Budapest (Danyi 2022)', () => {
+		near(amount(run(1306, 'X-HUP@1945-07-31', 'USD@1945', 'cti')), 1, 0.03);
+		expect(run(1, 'X-HUP@1946-07-31', 'USD@1946', 'cti')).toMatchObject({ tier: 'D' });
+	});
+
+	it('prices of a day are the month’s, moved with the dollar', () => {
+		const up = amount(run(1, 'X-PM@1923-11-01', 'X-PM@1923-11-15'));
+		near(up, 2.52e12 / 1.3e11, 0.001);
+		// So within a day the two methods agree, and the steps say which day.
+		const d = run(1, 'X-PM@1923-11-15', 'X-RM@1924');
+		expect(d.ok && d.steps.find((s) => s.operation === 'inflate')).toMatchObject({
+			fromMonth: 11,
+			fromDay: 15,
+			tier: 'D'
+		});
+	});
+
+	it('a currency without daily rates stands in with its month or year', () => {
+		const r = run(1, 'X-PM@1923-11-15', 'GBP@1923-11-15');
+		const fx = r.ok && r.steps.find((s) => s.operation === 'fx');
+		expect(fx).toMatchObject({ period: { year: 1923, month: 11, day: 15 }, yearly: ['GBP'] });
+	});
+});
+
+describe('properties: months', () => {
+	const samples = Object.entries(monthly.fx).flatMap(([id, s]) => {
+		const start = periodOf(s.start);
+		const first = monthNumber(start.year, start.month!);
+		const ms = s.values.flatMap((v, i) =>
+			v !== null && lineage.inUse(id, monthAt(first + i)) ? [periodText(monthAt(first + i))] : []
+		);
+		return ms.length < 3 ? [] : [[id, ms[0]!, ms[ms.length >> 1]!, ms.at(-1)!] as const];
+	});
+
+	it.each(samples)(
+		'%s: there and back is 1, and a stop on the way changes nothing',
+		(id, a, b, c) => {
+			const step = run(1, `${id}@${a}`, `${id}@${c}`);
+			if (!step.ok) return; // no monthly prices for the whole span
+			near(amount(run(step.amount, `${id}@${c}`, `${id}@${a}`)), 1, 1e-9);
+			const half = run(1, `${id}@${a}`, `${id}@${b}`);
+			if (half.ok) near(amount(run(half.amount, `${id}@${b}`, `${id}@${c}`)), step.amount, 1e-9);
+		}
+	);
+
+	it('rates every month at the currency’s own unit', () => {
+		// Within a month neither method moves prices, so the two agree.
+		for (const [id, , b] of samples) {
+			const [x, y] = (['itc', 'cti'] as const).map((m) => run(1, `${id}@${b}`, `USD@${b}`, m));
+			if (x!.ok && y!.ok) near(x!.amount, y!.amount, 1e-9);
+		}
+	});
+});

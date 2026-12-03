@@ -1,8 +1,8 @@
 # M6 spec: high-inflation detail and sub-units
 
-Status: **agreed** (2026-12-03). Phase 6.0 is done; nothing else is built. Covers F10, F11, §6.4, D4 and D5 of the
-[README](../README.md). Data checks behind the feasibility claims were run on 2026-12-03; each says
-what was tested.
+Status: **built** (2026-12-03), days included. Covers F10, F11, §6.4, D4 and D5 of the
+[README](../README.md). Where the build departed from the plan, this says what was built; section 11
+lists the departures and what is still open.
 
 ## 1. Summary
 
@@ -13,14 +13,14 @@ M6 is two unrelated features. They share no code and can ship in either order.
   tell them when their year falls in such a period, and offer the last stable year before it.
 - **Sub-units (F10).** Let people enter and read £2 7s 6d instead of £2.375.
 
-| Phase | What ships                                                      | Size         | Depends on |
-| ----- | --------------------------------------------------------------- | ------------ | ---------- |
-| 6.0   | German prices before 1924, Bosnia, Guinea-Bissau: **done**      | S            | –          |
-| 6.1   | Episodes, stable-year prompt, month pins, monthly data from BIS | L            | –          |
-| 6.2   | Weimar 1919–24 and Hungary 1945–46 by month                     | M            | 6.0, 6.1   |
-| 6.3   | Deferred years: Yugoslavia 1992–93, Zimbabwe 2008               | L (research) | 6.1        |
-| 6.4   | Sub-units and the amount style setting                          | M            | –          |
-| 6.5   | Optional: days, for the few weeks they illustrate               | S each       | 6.2, 6.3   |
+| Phase | What ships                                                       | Size         | Depends on |
+| ----- | ---------------------------------------------------------------- | ------------ | ---------- |
+| 6.0   | German prices before 1924, Bosnia, Guinea-Bissau: **done**       | S            | –          |
+| 6.1   | Episodes, stable-year prompt, month pins, monthly data: **done** | L            | –          |
+| 6.2   | Weimar 1920–23 and Hungary 1945–46 by month: **done**            | M            | 6.0, 6.1   |
+| 6.3   | Yugoslavia 1992–93 and Zimbabwe 2008: **done**                   | L (research) | 6.1        |
+| 6.4   | Sub-units and the amount style setting: **done**                 | M            | –          |
+| 6.5   | Days: Germany 1922–23 and Hungary 1945–46: **done**              | S each       | 6.2, 6.3   |
 
 M6 is done after 6.1, 6.2 and 6.4, which meet the README's exit criteria. 6.3 ships one economy at a
 time, whenever its data is ready.
@@ -30,9 +30,8 @@ time, whenever its data is ready.
 Settled with the user on 2026-12-03.
 
 1. **Months inside episodes, and days only where they illustrate something.** The month control appears
-   only for years in an episode. Days are a later, optional phase (6.5) for single episodes: Germany in
-   October and November 1923, Hungary in July 1946, Yugoslavia in December 1993 and January 1994.
-   `Period` leaves room for them.
+   only for years in an episode. Days (6.5) are for single episodes: Germany from July 1922 to
+   November 1923 and Hungary from March 1945 to July 1946, where the dollar was quoted daily.
 2. **One monthly file**, loaded when needed, instead of D5's pack per episode. Measured: 15 economies'
    monthly prices and rates for 1970–2002 are 27 KB gzipped. Split it if it passes 150 KB. This removes
    the dependency on M4's packs (U8).
@@ -61,11 +60,11 @@ Settled with the user on 2026-12-03.
 Tested against every economy with a year rated D since 1940 (48 economies). "Complete" means all twelve
 months of every such year, for both prices and exchange rates.
 
-| Group                         | Economies                                                                             | Source                                                                                                                                                         |
-| ----------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Complete in BIS (8)           | Argentina, Bulgaria, Brazil, Chile, Israel, Mexico, Peru, Turkey                      | BIS `WS_LONG_CPI` and `WS_XRU`, monthly                                                                                                                        |
-| Partly in BIS (9)             | Croatia, Japan, Latvia, Lithuania, North Macedonia, Poland, Romania, Serbia, Slovenia | Same, plus a second source for the missing years                                                                                                               |
-| No monthly prices in BIS (31) | Bolivia, Nicaragua, Angola, DR Congo, Russia, Ukraine, Georgia, Zambia…               | Probably the IMF's monthly CPI. **Not tested:** imf.org refuses scripted downloads, so it needs a manual one, as the IMF files already in `.cache/sources` did |
+| Group                         | Economies                                                                             | Source                                                                                                                       |
+| ----------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Complete in BIS (8)           | Argentina, Bulgaria, Brazil, Chile, Israel, Mexico, Peru, Turkey                      | BIS `WS_LONG_CPI` and `WS_XRU`, monthly                                                                                      |
+| Partly in BIS (9)             | Croatia, Japan, Latvia, Lithuania, North Macedonia, Poland, Romania, Serbia, Slovenia | Same, plus a second source for the missing years                                                                             |
+| No monthly prices in BIS (31) | Bolivia, Nicaragua, Angola, DR Congo, Russia, Ukraine, Georgia, Zambia…               | The IMF's monthly CPI and exchange rates, from its API (`api.imf.org`), which takes scripted requests. It fills most of them |
 
 The annual pipeline already uses both BIS datasets; the monthly ones are the same URLs with `M` for `A`.
 BIS states exchange rates in the currency's latest unit, so they need the same unit handling
@@ -77,7 +76,7 @@ Hand-transcribed, for 6.2 and 6.3:
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Germany 1920–24    | Cost of living, 1913/14 = 1, every month from February 1920 to December 1923: Statistisches Reichsamt (1925), p. 33. Wholesale prices, every month 1914–23: pp. 16–17                                                                                         | Dollar in Berlin, monthly averages 1914–23, p. 6; every trading day 1920–23, pp. 7–10                                                                                                                                                                       | 1924's months for the join. The old index is in _Wirtschaft und Statistik_ 1924 (no. 24, p. 770: 116, 114, 116, 122, 122.5 for July to November), but it was reformed in 1925 with a wider basket, so it doesn't mix with the 130.8 the annual series uses                                                                                                                                                |
 | Hungary 1945–46    | Cost of living, August 1939 = 1, every month end from July 1945 to July 1946: the National Bank's table in Botos (2016), table 6, p. 180                                                                                                                      | Private dollar rate, every day from 1 March 1945 to 31 July 1946, from the National Bank's archive: Danyi (2022b). Official rate from October 1945, month ends: Botos, same table                                                                           | None blocking. July's index is from the 24th or so, when the currency was losing value daily, so it doesn't match the dollar rate of the 31st. The two tables agree at month ends within a few percent, up to about 20% at the peak, except September 1945 (6,207 against 3,800; Varga has 5,400)                                                                                                         |
-| Yugoslavia 1990–93 | Retail prices, every month January 1990 to December 1996: Bukvić and Ilić (1996), reprinted in Panić (2023), tables 5 and 7                                                                                                                                   | National Bank lists by date (kursna-lista.com); official rates only                                                                                                                                                                                         | Annual: done for 1990–91 (3.2). Black-market rates (Petrović and Mladenović 2000 collected them; ask the authors). An official 1990 average on 1989, to replace our estimate of the join                                                                                                                                                                                                                  |
+| Yugoslavia 1990–93 | Retail prices, every month January 1990 to December 1996: Bukvić and Ilić (1996), reprinted in Panić (2023), tables 5 and 7                                                                                                                                   | Black-market mark, month ends, December 1990 to January 1994: read from Nielsen (2004), figure 1. Official: National Bank lists by date (kursna-lista.com)                                                                                                  | Annual: done for 1990–91 (3.2). An official 1990 average on 1989, to replace our estimate of the join                                                                                                                                                                                                                                                                                                     |
 | Zimbabwe 2006–09   | March 2007 to July 2008, official monthly and yearly rates: Hanke and Kwok (2009), table 1. The yearly rates also give the levels of January 2007 and of March 2006 to February 2007. August to 14 November 2008 are the authors' estimates from share prices | BIS to 2023, but June 2008 (1.1 × 10¹⁰) and December 2008 (4.9 × 10⁶) are in different units                                                                                                                                                                | Three redenominations; official rates were nominal. The estimates don't agree with each other: chaining their monthly rates gives 0.5 to 1.3 times the printed yearly rate for August to October, and 7,000 times for 14 November (its monthly rate overlaps October's). Use the yearly column, rated D. Nothing found for November 2008 to January 2009's join. Annual: done to 2007 and from 2019 (3.2) |
 | Venezuela 2016–    | Official CPI from December 2007, published late for 2016–19. World Bank annual: 2008–16 only                                                                                                                                                                  | BIS monthly, none from August 2018 to May 2019. The label says VEF throughout, but values from June 2019 are in the 2018 bolívar and from October 2021 in the 2021 one. Parallel rates: DolarToday, month by month 2012–2021, in Wikipedia's table (ranges) | Annual: done (3.2). The months: official and parallel rates differ widely until 2019                                                                                                                                                                                                                                                                                                                      |
 | Croatia 1990–94    | Retail prices, every month 1990 to 1994 (previous month = 100): Anušić and others (1995), p. 165, reprinted in _Mednarodno inovativno poslovanje_ 14(2), 2022, table 2                                                                                        | Not looked for yet                                                                                                                                                                                                                                          | Found 2026-12-03, not checked against the annual series                                                                                                                                                                                                                                                                                                                                                   |
@@ -104,9 +103,8 @@ within 4%. A single month near a changeover is rated D whatever its source.
   2019 the two are close (13,774 against about 15,000).
 - **Zimbabwe.** `X-ZWN` (2006–2008) and `X-ZWL-2009` are new, because ZWN was never used and ZWL was used
   twice. Prices for 1980–2007 are Clio Infra's rates. Its 2007 figure (+24,411%) fits the official monthly
-  rates in Hanke and Kwok. From 2009 to 2018 prices were in US dollars, so the two runs are kept apart
-  (`CPI_BREAKS`), and 2008–2018 stays deferred (`DEFERRED_FROM`, `DEFERRED_UNTIL`). The official average for
-  2024 mixes ZWL and ZWG, so the World Bank's factor replaces it too.
+  rates in Hanke and Kwok. From 2009 to 2018 prices were in US dollars; section 11 says how the two are
+  joined. The official average for 2024 mixes ZWL and ZWG, so the World Bank's factor replaces it too.
 - **Yugoslavia 1990–91.** Prices are yearly averages of the monthly index. The join to 1989 is our estimate.
   The OECD's 1990 survey (table 18) gives monthly and yearly changes that fix January to April, November
   and December 1989. If the monthly rate never fell between April and December, the 1989 average is
@@ -161,7 +159,7 @@ the official rate in 1980.
   because inside an episode they can differ several-fold.
 - **Values are in the currency in use that month**, as annual ones are.
 - **Official and market rates.** If both exist, use the market rate and cite the official one in the note.
-- **Hungary:** average the daily dollar rates by month, and use the National Bank's month-end prices, in plain pengő throughout, because the link to the
+- **Hungary:** Varga's index and the black-market dollar, both at month ends (Botos 2016, table 5), in plain pengő throughout, because the link to the
   forint (4 × 10²⁹) is in plain pengő. July 1946's dollar is quoted in tax pengő, at 2 × 10²¹ pengő each:
   2,300 million of them is 4.6 × 10³⁰ pengő, or 11.5 forints, against the official 11.74. Use the private
   dollar rate; the official one was about half of it. **Don't use Danyi's monthly rates** (2022, table 6).
@@ -236,19 +234,17 @@ This answers open question 3 in the README (§10) as it proposed: 100% a year, w
 **Currency in use.** For a month, `inUseAt` uses the lineage link's date when it has a month. A
 changeover on or before the 15th gives that month to the new currency; a later one starts it the month
 after. This is today's rule for years (second-half changeovers count from the next year) one level
-down. Links dated only by year need a month if they fall inside an episode: the paper mark to
-Reichsmark link, for one, says just 1924.
+down. Links dated only by year need a month if they fall inside an episode.
 
 **Exchange rates.** For a month pin, use each currency's monthly rate. A currency without one uses its
 annual average, and the step says so. That is normal for the stable side (a dollar rate is 1 anyway).
 
 **Prices**, moving between month _m_ and some other period in the same economy:
 
-| To                                     | Factor                                                   |
-| -------------------------------------- | -------------------------------------------------------- |
-| Another month on offer                 | index(month) ÷ index(m)                                  |
-| A year with all twelve months on offer | mean of that year's months ÷ index(m)                    |
-| Any other year _Y_                     | mean of join year _J_ ÷ index(m) × annual(Y) ÷ annual(J) |
+| To                     | Factor                  |
+| ---------------------- | ----------------------- |
+| Another month on offer | index(month) ÷ index(m) |
+| Any year               | annual(Y) ÷ index(m)    |
 
 _J_ is the nearest year towards _Y_ that has all twelve months and an annual value in the same run. A
 monthly index that runs across a declared break joins the two sides. The joined result is rated D unless an official comparison confirms it, as it does for
@@ -259,9 +255,8 @@ months, for prices and exchange rates alike: 1923 becomes 158.97 billion times 1
 marks per dollar, both as the Statistisches Reichsamt printed them. It is rated D, and the prompt to choose
 a month matters most there, because such a mean describes only the last weeks of the year.
 
-The pipeline checks each join. For a consumer index, the months' mean must move between any two join
-years as the annual series does, within 5%, or the build fails. A wholesale or exchange-rate index won't
-match that closely, so there the gap is measured and stated in the note, and the step is C at best.
+The pipeline puts the months on the yearly index's scale, so no join year is needed: each year's twelve
+months are scaled to average to its yearly value. Where no year has both, one named year ties them.
 
 **Method.** "Most reliable" needs no change. It compares the two results as it does now, and for a month
 deep in a hyperinflation it will usually pick "convert then inflate", which avoids the local index.
@@ -302,11 +297,10 @@ plain digits, so 1 forint in pengő would be a 30-digit field. Amount fields mus
 
 ## 6. Sub-units (phase 6.4)
 
-**Data.** `Denomination` is already in the types and unused. Fill `denominations` for the 19 currencies
-that have `preDecimal`, from the same cited text. 18 are £1 = 20s = 240d. The Cypriot pound is
-£1 = 20s = 180 piastres, so a shilling is 9 piastres. Add the rupees of 16 annas (India and Pakistan
-before decimalisation), with citations for the subdivision and the date. The date a system ended stays
-in `preDecimal.until`.
+**Data.** `preDecimal.system` names one of three systems in `format/subunits.ts`. 18 currencies are
+£1 = 20s = 240d. The Cypriot pound is £1 = 20s = 180 piastres, so a shilling is 9 piastres. The Indian
+rupee to 1956 and the Pakistani one to 1960 are 16 annas = 192 pies; there `5/8` is 5 rupees 8 annas,
+where in pounds `7/6` is 7s 6d. The date a system ended stays in `preDecimal.until`.
 
 **Entry.** One field, no separate boxes. Where the currency and year had sub-units, it accepts:
 
@@ -321,7 +315,8 @@ in `preDecimal.until`.
 Out-of-range parts are accepted and normalised (`25s` is £1 5s). `1,200` stays twelve hundred pounds in
 locales that group with commas. Anything else is invalid, as today.
 
-**Display.** Results are rounded to the nearest penny, or farthing under one shilling. The explanation
+**Display.** Results are rounded to the nearest penny, or farthing under one shilling (typed amounts keep
+their farthings). An amount under a farthing is shown as a decimal. The explanation
 shows the arithmetic (£2 7s 6d = 2 + 7/20 + 6/240 = £2.375) and the unrounded decimal. It
 replaces the "shown in decimal pounds" note.
 
@@ -344,16 +339,19 @@ annual `until` already implies.
 
 ## 7. Pipeline
 
-- `scripts/data/sources/`: monthly BIS loaders; `weimar.ts` and `pengo.ts` for transcriptions, each with
-  page references in the style of `yugoslavia.ts`.
-- `scripts/data/build-monthly.ts` (`pnpm data:monthly`), after `data:history`: writes
-  `core/monthly.json`, and adds episodes and their months to `history.json`.
-- Only episode years plus one join year either side are kept.
+- `scripts/data/sources/`: monthly BIS and IMF loaders; `hyperinflations.ts` for transcriptions
+  (Germany, Yugoslavia, Zimbabwe, Hungary), with page references.
+- `pnpm data:history` writes `core/monthly.json` too (`scripts/data/monthly.ts`), and adds episodes and
+  their months to `history.json`.
+- Only episode years are kept: 83 KB, 26 KB compressed, for 45 economies and 74 currencies.
+- Source errors in single months are corrected in `FX_MONTH_FIXES` and `CPI_MONTH_FIXES`, with the reason,
+  and the yearly rates they had spoilt are recomputed.
 - `data:validate` also checks: every value has a segment, source and rating; every unit matches the
   currency in use that month; joins (4.3); month-on-month moves over 10× are rated D; episode years
   match the annual data.
 - `monthly.json` loads when a pinned year has months, and is bundled in the single-file build.
-- `core/summary.json` and the browse cards stay annual. The details view lists the monthly sources.
+- `core/summary.json`, the browse cards and the details view stay annual. Explanations cite the monthly
+  sources.
 
 ## 8. Tests
 
@@ -377,18 +375,70 @@ annual `until` already implies.
   that, so C and D months need checking with someone who hasn't read this spec.
 - **`When` becoming an object** touches conversion, the store, caching keys and the slider. Do it first,
   alone, with no behaviour change, against the annual snapshot.
-- **Sources that can't be had.** The IMF file needs a manual download, and the Yugoslav black-market rates need an email to the authors. None blocks 6.1 or 6.4.
+- **Sources that can't be had.** The Yugoslav black-market rates were never printed as a table. They were
+  read from a published graph instead (section 11).
 
-## 10. Order of work
+## 10. Left to do
 
-1. 6.0: done.
-2. 6.1a: `When` as a period, no behaviour change. 6.1b: episodes, band and the stable-year prompt, which
-   is useful without any monthly data. 6.1c: BIS months for the eight complete economies, the month row
-   and links. 6.1d: the nine partial ones.
-3. 6.4, at any point; it is the one to pick up if the research stalls.
-4. 6.2: Weimar, then Hungary.
-5. 6.3: Yugoslavia first, since most of its data is found.
-6. 6.5: German days first. The rates are already printed in the 1925 report (pp. 7–10).
+- **Zimbabwe from mid-November 2008 to January 2009**: no price index, and the cash and bank rates are a
+  thousandfold or more apart. 2008 has months (to November) but no yearly figure, which would be November's alone.
+- **A better join for Zimbabwe** (section 11): a price survey in both currencies around early 2009.
+- **Days for Yugoslavia**, December 1993 and January 1994: no daily black-market rate found.
+- **Months without prices:** Hungary January–June 1945 (the dollar's rate is there from
+  March), Yugoslavia 1987–89, Romania before October 1990,
+  Japan before August 1946. Croatia has months for 1987–93 from the IMF.
+
+## 11. What changed while building
+
+- **Days.** `Monthly.days` holds the dollar's daily rate, in the same file, and a calendar under the months (both in disclosures, closed at first)
+  shades each day by its rating. Days without a quotation can't be chosen. No price index was kept by the day,
+  so a day's prices are its month's, moved with the dollar from the month's rate to the day's: rated C within
+  twice the month's rate and D beyond, so "most reliable" mostly uses the day's exchange rate itself.
+  - Germany: the Berlin quotation, Statistisches Reichsamt (1925), pp. 9–10. Each figure was checked against the
+    index beside it, and each month's average against p. 6.
+  - Hungary: Danyi (2022b). Sundays and holidays, which it fills in, are left out. From 14 July 1946 it quotes the
+    dollar in tax pengő. Those days are turned into pengő by estimate, right to about a quarter (D).
+- **Yugoslavia's rates for 1991–93 are the black market's**, not the official ones. Nielsen (2004), figure 1,
+  plots the mark at each month's end as vector graphics, and the curves were read by program. The price
+  curve in the same figure, read the same way, gives the published rises to about 3%. November 1993 to January
+  1994 can only be read from the level, within 10–25% (D). A month's average is taken between its two ends.
+  The official rate stays for 1990, when the two were the same.
+
+- **Hungary** uses table 5 of Botos (2016), not the National Bank's table 6 with Danyi's daily rates. Table
+  6's June index is 60 times Varga's, and its July figure predates the month's last week. Table 5 has prices
+  and the dollar for the same days.
+- **Zimbabwe** uses the official index to July 2008 and Hanke and Kwok's estimates to mid-November. Its
+  parallel rates come from Wikipedia's tables, from 2001. All are rated D.
+- **Zimbabwe is continuous.** Between its own dollars it used the US dollar, which the catalog has as
+  `X-USD-ZW` (2009–2018), one to one with the US dollar but following Zimbabwe's prices. Old dollars of 2009
+  became it at 250 to 1 (what banks paid in 2015; the market's last rate was about 300), and bank balances
+  became ZWL at par in February 2019. Prices are joined by an estimate (`CPI_JOINS`), rated D:
+  - In 1996 the market set the exchange rate, and from 2009 prices were in US dollars. So only the rise in
+    dollar prices from 1996 to 2011 is needed. World Bank price levels relative to the United States make it
+    1.39, GDP in current over constant dollars 2.01, and Penn World Table's consumption deflator 0.77. The
+    middle one is used.
+  - The index in market dollars follows Penn World Table's deflator within about 10% from 1986 to 2000, then
+    falls to a twentieth of it by 2007: official prices and market rates part. That is why an earlier join through the
+    2005 price survey was ten times out, and was dropped.
+  - 100 Zimbabwe dollars of 1990 are US$59 in 2012 through Zimbabwe's prices and US$72 through American ones.
+- **The last year of an episode** isn't rated D if prices were already steady: a yearly average at most 1.25
+  times the December before (Germany 1924; Armenia, Croatia, Georgia and Latvia in their first calm year).
+- **Nothing is deferred any more.** The app's "needs monthly data" message is gone. The pipeline still leaves
+  out the databases' exchange rates for Zimbabwe 2008–2018 (`LEFT_OUT`) and prices for 2008 (`NO_PRICES`).
+- **Yearly rates corrected**, after the months showed single wrong entries in the sources:
+
+  | Currency and year     | Was    | Now    |
+  | --------------------- | ------ | ------ |
+  | Macedonian denar 1993 | 452.72 | 23.0   |
+  | Angolan kwanza 1994   | 59,515 | 53,087 |
+  | Tajik somoni 2000     | 2.076  | 1.842  |
+  | Pound sterling 1857   | 0.1973 | 0.2050 |
+  | Yugoslav dinar 1992   | 81.287 | 4,418  |
+
+  (Per US dollar. The dinar's was the Slovenian tolar's rate; now it is the black market's. Officially it averaged 1,772.)
+
+- **"Convert, then inflate" gave the old unit** when the target year was one in which a currency was
+  replaced: €1 today came out as 0.62 kuna of 2002 instead of 4.60. Fixed in `convert.ts`.
 
 ## Sources
 
@@ -410,6 +460,11 @@ annual `until` already implies.
   <https://aas.modul.ac.at/MU/MUDoc.pl?file=thesis1361.pdf&tid=1361>
 - Danyi, P. (2022). Az 1945–1946-os hiperinfláció mértékének kritikai újraszámítása. _Statisztikai
   Szemle_, 100(12), 1106–1148. <https://doi.org/10.20311/stat2022.12.hu1106>
+- Nielsen, B. (2004). _Money demand in the Yugoslavian hyperinflation 1991–1994_ (Nuffield College Economics
+  Working Paper 2004-W31). <https://www.nuffield.ox.ac.uk/economics/papers/2004/w31/NielsenYugo.pdf>
+- Mladenović, Z., & Nielsen, B. (2009). _The role of income in money demand during hyper-inflation: the case
+  of Yugoslavia_ (Working Paper 2009-W02), p. 11, on where the rate comes from.
+  <https://www.nuffield.ox.ac.uk/economics/papers/2009/w2/MladenovicNielsen.pdf>
 - Hanke, S. H., & Kwok, A. K. F. (2009). On the measurement of Zimbabwe's hyperinflation. _Cato Journal_,
   29(2), 353–364. <https://www.cato.org/sites/cato.org/files/serials/files/cato-journal/2009/5/cj29n2-8.pdf>
 - International Monetary Fund (1996). _Bosnia and Herzegovina: Recent economic developments_ (Staff Country

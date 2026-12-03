@@ -1,4 +1,5 @@
 import type { Notation } from '#lib/domain/types.js';
+import { formatSubunits, type SubunitSystem } from './subunits.js';
 /**
  * Locale-aware amount formatting and parsing (U3).
  */
@@ -26,6 +27,8 @@ export function separators(locale: string | undefined): Separators {
 
 /** Below this, or at or above LARGE, amounts switch to significant figures (never "0.00"). */
 const TINY = 1e-6;
+/** Below this an input would be a row of zeros too, so it also takes an exponent. */
+const MINUTE = 1e-12;
 /** Beyond 2^53 the trailing digits of a double are noise, so cap at 15 significant figures. */
 const LARGE = 1e15;
 
@@ -42,8 +45,8 @@ export function fractionDigits(value: number, minorUnits: number): number {
 
 export interface FormatOptions {
 	/**
-	 * Use scientific notation for extreme values ("4.95E-11"). Only for display text: amount
-	 * inputs keep plain digits so the user can edit them and parse them back.
+	 * Use scientific notation for small values too ("4.95E-11"), for display text. Amount inputs
+	 * keep plain digits for those a person could type, and an exponent beyond (`readAmount` takes both).
 	 */
 	scientific?: boolean;
 }
@@ -59,9 +62,9 @@ export function formatAmount(
 	if (abs !== 0 && (abs < TINY || abs >= LARGE)) {
 		return new Intl.NumberFormat(
 			locale,
-			opts.scientific
-				? { notation: 'scientific', maximumSignificantDigits: 4 }
-				: { maximumSignificantDigits: abs < TINY ? 4 : 15 }
+			opts.scientific || abs < MINUTE || abs >= LARGE
+				? { notation: 'scientific', maximumSignificantDigits: opts.scientific ? 4 : 6 }
+				: { maximumSignificantDigits: 4 }
 		).format(value);
 	}
 	const digits = fractionDigits(value, minorUnits);
@@ -78,6 +81,15 @@ export interface MoneyCurrency {
 	minorUnits: number;
 	/** How the currency's home writes it; what's absent is the reader's locale's way. */
 	notation?: Notation;
+	/** Written in these rather than decimals ("£2 7s 6d"). */
+	subunits?: SubunitSystem;
+}
+
+/** The side the symbol is seen on: as the currency's home has it, else as `locale` does. */
+export function symbolSide(notation: Notation | undefined, locale?: string): 'left' | 'right' {
+	const before = (notation?.position ?? signPosition(locale).position) === 'before';
+	const ltr = !!notation?.position || localeDirection(locale) === 'ltr';
+	return before === ltr ? 'left' : 'right';
 }
 
 const patternCache = new Map<string, { position: 'before' | 'after'; space: boolean }>();
@@ -113,9 +125,13 @@ export function signPosition(locale: string | undefined): {
  */
 export function formatMoney(value: number, c: MoneyCurrency, locale?: string): string {
 	const m = moneyParts(value, c, locale);
-	if (m.fraction !== undefined) return `${m.number}${m.symbol}${m.fraction}`;
-	const s = m.before ? `${m.symbol}${m.gap}${m.number}` : `${m.number}${m.gap}${m.symbol}`;
-	return s + (m.suffix ?? '');
+	const s =
+		m.fraction !== undefined
+			? `${m.number}${m.symbol}${m.fraction}`
+			: (m.before ? `${m.symbol}${m.gap}${m.number}` : `${m.number}${m.gap}${m.symbol}`) +
+				(m.suffix ?? '');
+	// Left to right within a right-to-left reader's text (U+2066…U+2069).
+	return m.symbol && m.dir !== localeDirection(locale) ? `\u2066${s}\u2069` : s;
 }
 
 /** Money's parts, to style the symbol apart from the number: as `formatMoney` joins them. */
@@ -129,11 +145,28 @@ export interface MoneyParts {
 	fraction?: string;
 	/** After a whole amount (Notation.wholeSuffix). */
 	suffix?: string;
+	/**
+	 * The direction to lay the parts out in: left to right when written the currency's own way, so
+	 * its symbol is on the same side for every reader; else the locale's.
+	 */
+	dir: 'ltr' | 'rtl';
 }
 
 export function moneyParts(value: number, c: MoneyCurrency, locale?: string): MoneyParts {
+	const old = c.subunits && formatSubunits(value, c.subunits, locale);
+	if (old) {
+		const symbol = old.hasMain ? (c.symbol ?? '') : '';
+		return {
+			number: old.text,
+			symbol,
+			gap: /\p{L}\.?$/u.test(symbol) ? '\u00a0' : '',
+			before: true,
+			dir: 'ltr'
+		};
+	}
 	const number = formatAmount(value, c.minorUnits, locale, { scientific: true });
-	if (!number || !c.symbol) return { number, symbol: '', gap: '', before: true };
+	if (!number || !c.symbol)
+		return { number, symbol: '', gap: '', before: true, dir: localeDirection(locale) };
 	const n = c.notation;
 	// A sign in the decimal separator's place: whole units, the sign, then the cents ("250$50").
 	if (n?.decimal && Number.isFinite(value) && Math.abs(value) < 1e15) {
@@ -151,7 +184,8 @@ export function moneyParts(value: number, c: MoneyCurrency, locale?: string): Mo
 			symbol: c.symbol,
 			gap: '',
 			before: false,
-			fraction: join((t) => t === 'fraction')
+			fraction: join((t) => t === 'fraction'),
+			dir: 'ltr'
 		};
 	}
 	const written = n?.plural && Math.abs(value) !== 1 ? n.plural : c.symbol;
@@ -166,7 +200,8 @@ export function moneyParts(value: number, c: MoneyCurrency, locale?: string): Mo
 	// A symbol in a right-to-left script (؋, د.إ) beside the digits draws them into its run, so
 	// "؋100" would show as "100؋". Isolated (U+2068…U+2069), it stays where the locale puts it.
 	const symbol = RTL.test(written) ? `\u2068${written}\u2069` : written;
-	return { number, symbol, gap, before, ...suffix };
+	const dir = n?.position ? 'ltr' : localeDirection(locale);
+	return { number, symbol, gap, before, ...suffix, dir };
 }
 
 /**
@@ -257,6 +292,36 @@ function interpret(s: string, decimal: string, groupChars: string): number {
 	return Number(`${int.replace(/\D/g, '') || '0'}.${frac || '0'}`);
 }
 
+const exponentCache = new Map<string, string>();
+/** What `locale` writes between the digits and the power of ten: "E", "×10^", "أس". */
+function exponentSeparator(locale: string | undefined): string {
+	const key = locale ?? '';
+	let s = exponentCache.get(key);
+	if (s === undefined) {
+		s =
+			new Intl.NumberFormat(locale, { notation: 'scientific' })
+				.formatToParts(1e20)
+				.find((p) => p.type === 'exponentSeparator')?.value ?? 'E';
+		exponentCache.set(key, s);
+	}
+	return s;
+}
+
+function exponentOf(
+	input: string,
+	locale: string | undefined
+): { mantissa: string; power: number } | undefined {
+	const clean = (x: string) => foldDigits(x).replace(BIDI, '').trim();
+	const s = clean(input)
+		.replace(clean(exponentSeparator(locale)), 'e')
+		.replace(/\s*[×x*·]\s*10\s*\^?\s*/i, 'e');
+	const m = /^(.*\d)\s*[eE]\s*(\S?)(\d{1,3})$/.exec(s);
+	if (!m || !(m[2] === '' || m[2] === '+' || /\d/.test(m[2]!) || MINUS.test(m[2]!)))
+		return undefined;
+	const digits = /\d/.test(m[2]!) ? m[2]! + m[3]! : m[3]!;
+	return { mantissa: m[1]!, power: Number(digits) * (MINUS.test(m[2]!) ? -1 : 1) };
+}
+
 export interface ParsedAmount {
 	/** NaN when the input isn't a valid non-negative amount. */
 	value: number;
@@ -276,6 +341,13 @@ export interface ParsedAmount {
  */
 export function readAmount(input: string, locale?: string): ParsedAmount {
 	const invalid = { value: NaN, guessed: false };
+	// "4e29", "4.6×10^30": the amounts of hyperinflations (July 1946 in pengő).
+	const e = exponentOf(input, locale);
+	if (e) {
+		const m = readAmount(e.mantissa, locale);
+		const value = Number(`${m.value}e${e.power}`);
+		return Number.isFinite(value) ? { ...m, value } : invalid;
+	}
 	let s = foldDigits(input).replace(BIDI, '').trim();
 	if (MINUS.test(s)) return invalid;
 	s = s.replace(/^\+/, '').replace(SPACES, ' ');
@@ -321,5 +393,10 @@ export function parseCanonicalAmount(s: string): number {
 /** Text for an amount input: the locale's separators, full precision, no forced decimals. */
 export function editableAmount(value: number, locale?: string): string {
 	if (!Number.isFinite(value)) return '';
-	return new Intl.NumberFormat(locale, { maximumSignificantDigits: 21 }).format(value);
+	const abs = Math.abs(value);
+	const long = abs !== 0 && (abs >= LARGE || abs < MINUTE);
+	return new Intl.NumberFormat(locale, {
+		maximumSignificantDigits: long ? 15 : 21,
+		...(long ? { notation: 'scientific' } : {})
+	}).format(value);
 }

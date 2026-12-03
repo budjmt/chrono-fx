@@ -4,6 +4,7 @@ import {
 	leadSign,
 	localSymbol,
 	preferredSign,
+	territoryNotation,
 	wikidataSymbol
 } from './build-catalog.js';
 
@@ -44,6 +45,21 @@ describe('currency symbols', () => {
 		expect(infoboxSymbol('MZE', '?')).toBeUndefined();
 		expect(infoboxSymbol('ILR', '[[File:Old Sheqel sign.svg|28px]]')).toBeUndefined();
 		expect(infoboxSymbol('TRL', 'TL, [[Turkish lira sign|₺]]')).toBeUndefined();
+	});
+});
+
+describe('home notation', () => {
+	it('gives the side a sign is seen on, also from right-to-left patterns', () => {
+		const left = { position: 'before', space: true };
+		for (const [t, code] of [
+			['SA', 'SAR'],
+			['KW', 'KWD'],
+			['IL', 'ILS'],
+			['IR', 'IRR']
+		] as const)
+			expect(territoryNotation(t, code), t).toEqual(left);
+		expect(territoryNotation('SE', 'SEK')).toEqual({ position: 'after', space: true });
+		expect(territoryNotation('US', 'USD')).toEqual({ position: 'before' });
 	});
 });
 

@@ -2,8 +2,9 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
 	import type { Currency, Year } from '#lib/domain/types.js';
-	import { currencySymbol } from '#lib/format/currency.js';
-	import { signPosition } from '#lib/format/number.js';
+	import { currencySymbol, type AmountStyle } from '#lib/format/currency.js';
+	import { symbolSide } from '#lib/format/number.js';
+	import { subunitsOf } from '#lib/format/subunits.js';
 
 	interface Props {
 		id: string;
@@ -13,7 +14,7 @@
 		invalid?: boolean;
 		oninput: (text: string) => void;
 		picker: Snippet;
-		/** F2: optional year pin under the picker. */
+		/** F2: optional year pin, under the amount. */
 		pin?: Snippet;
 		/** F2: the pin toggle, beside the picker. */
 		pinButton?: Snippet;
@@ -29,6 +30,7 @@
 		locale?: string;
 		/** The side's pinned year, for the symbol in use then (YTL for the lira in 2006). */
 		year?: Year;
+		amountStyle?: AmountStyle;
 	}
 
 	let {
@@ -46,7 +48,8 @@
 		calculated = false,
 		currency,
 		locale,
-		year
+		year,
+		amountStyle = 'currency'
 	}: Props = $props();
 
 	/**
@@ -56,12 +59,19 @@
 	let started = $state(false);
 	onMount(() => (started = true));
 
-	const symbol = $derived(currencySymbol(currency, year));
+	const subunits = $derived(subunitsOf(currency, year));
+	/** "7s 6d" and "7/6" have no pounds for the sign to stand by. */
+	const minorOnly = $derived(
+		!!subunits &&
+			(/^\s*[\p{Nd}¼½¾]+\s?\p{L}/u.test(amount) ||
+				(subunits.pairIsMinor && /^[^/]+\/[^/]*$/.test(amount)))
+	);
+	const symbol = $derived(minorOnly ? undefined : currencySymbol(currency, year));
 	/** The symbol's drawn width, so the amount starts just past it, whatever its script. */
 	let symbolWidth = $state(0);
 	// As the currency's home writes it, else as the reader's locale does.
 	const symbolAfter = $derived(
-		(currency?.notation?.position ?? signPosition(locale).position) === 'after'
+		symbolSide(amountStyle === 'currency' ? currency?.notation : undefined, locale) === 'right'
 	);
 </script>
 
@@ -78,7 +88,6 @@
 		{@render actions?.()}
 		{@render pinButton?.()}
 	</div>
-	<div class="pin-slot">{@render pin?.()}</div>
 	<div class="amount-row">
 		<label class="visually-hidden" for="{id}-amount">{amountLabel}</label>
 		{#if symbol}<span
@@ -99,7 +108,7 @@
 			style:--sym-len={symbol ? [...new Intl.Segmenter().segment(symbol)].length : 0}
 			style:--sym-w={symbolWidth ? `${symbolWidth}px` : undefined}
 			type="text"
-			inputmode="decimal"
+			inputmode={subunits ? 'text' : 'decimal'}
 			autocomplete="off"
 			spellcheck="false"
 			aria-invalid={invalid}
@@ -113,15 +122,19 @@
 			{calculated ? 'Calculated' : 'Entered'}
 		</span>
 	</div>
+	<div class="pin-slot">{@render pin?.()}</div>
 </section>
 
 <style>
-	/* Four rows (heading, picker, pin, amount) shared with the other side via subgrid, so the
-	   two sides line up whether or not either has a year pin. */
+	/* Four rows (heading, picker, amount, pin) shared with the other side via subgrid, so the two
+	   sides line up. The pin comes last: however tall, it leaves the amount by its currency. */
 	.side {
 		display: grid;
 		grid-row: span 4;
 		grid-template-rows: subgrid;
+		/* Never wider than its place: a pin's contents would otherwise stretch the column, and the
+		   currency and amount with it, past the panel's edge. */
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0.6rem;
 		min-width: 0;
 	}
@@ -142,6 +155,8 @@
 	.amount-row {
 		position: relative;
 		align-self: end;
+		/* Room for the tag on its top edge. */
+		margin-top: 0.25rem;
 		container-type: inline-size;
 	}
 	.derived {

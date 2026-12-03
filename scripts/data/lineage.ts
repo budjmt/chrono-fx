@@ -22,7 +22,23 @@ const CHECKED = '2026-11-29';
 
 const LIGANDA_BA = 'https://liganda.ch/ligmohi/BA_ccyunit.html';
 
+const POLGEONOW =
+	'https://polgeonow.com/2015/11/death-of-zimbabwe-dollar-currency-demonetized.html';
+
 export const LINEAGE_SOURCES: Source[] = [
+	{
+		id: 'polgeonow-2015',
+		name: 'Political Geography Now — The death of the Zimbabwe dollar',
+		url: POLGEONOW,
+		ref: {
+			type: 'webpage',
+			title: 'The death of the Zimbabwe dollar',
+			container: 'Political Geography Now',
+			date: '2015-11',
+			url: POLGEONOW,
+			retrieved: '2026-12-03'
+		}
+	},
 	{
 		id: 'liganda',
 		name: 'Liganda — Monetary History (Bosnia-Herzegovina)',
@@ -491,9 +507,14 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Venezuelan bolívar'),
 		note: 'The “digital bolívar”, worth Bs.S 1,000,000; the code VES was kept'
 	}),
+	// Syria. The new pound kept the code SYP (X-SYP-1948 in PRE_ISO).
+	link('X-SYP-1948', 'SYP', '2026-01-01', 100, 'B', {
+		...WIKI('Syrian pound', '2026-12-03'),
+		note: 'The new pound is worth 100 old ones; the code SYP was kept'
+	}),
 	// Zimbabwe. The central bank never adopted the code ZWN for the second dollar, and ZWL was used
-	// for two dollars, in 2009 and from 2019 (X-ZWN and X-ZWL-2009 in PRE_ISO). The 2009 dollar was
-	// abandoned for foreign currencies, so nothing continues it.
+	// for two dollars, in 2009 and from 2019 (X-ZWN and X-ZWL-2009 in PRE_ISO). In between, amounts
+	// were in US dollars, which the catalog has as X-USD-ZW so that they follow Zimbabwe's prices.
 	link('RHD', 'ZWD', '1980-04-18', 1, 'B', WIKI('Zimbabwean dollar (1980–2009)', '2026-12-03')),
 	link(
 		'ZWD',
@@ -519,6 +540,25 @@ export const LINEAGE: LineageLink[] = [
 		'B',
 		WIKI('Zimbabwean dollar (1980–2009)', '2026-12-03')
 	),
+	link('X-ZWL-2009', 'X-USD-ZW', '2009-04-12', 250, 'C', {
+		source: 'polgeonow-2015',
+		citation:
+			'Political Geography Now (2015): “Z$250 trillion to $1 USD for 2008-issued notes … and Z$250 to $1 USD for 2009-issued notes”',
+		url: POLGEONOW,
+		ref: {
+			type: 'webpage',
+			title: 'The death of the Zimbabwe dollar',
+			container: 'Political Geography Now',
+			date: '2015-11',
+			url: POLGEONOW,
+			retrieved: '2026-12-03'
+		},
+		note: 'What banks paid for old notes in 2015. The dollar had gone out of use in April 2009, at about the same rate'
+	}),
+	link('X-USD-ZW', 'ZWL', '2019-02-22', 1, 'B', {
+		...WIKI('Economy of Zimbabwe', '2026-12-03'),
+		note: 'Bank balances in US dollars became Zimbabwean dollars at 1:1, and were soon worth far less. Dollars in cash kept their value'
+	}),
 	link('ZWL', 'ZWG', '2024-04-08', 2498.7242, 'B', WIKI('Zimbabwean ZiG', '2026-12-03')),
 	// “In 1990, the novo kwanza was introduced … it replaced the kwanza at par”.
 	link('AOK', 'AON', '1990', 1, 'B', {
@@ -590,13 +630,13 @@ export const LINEAGE: LineageLink[] = [
 	link('UGS', 'UGX', '1987-05-18', 100, 'B', WIKI('Ugandan shilling')),
 	link('UYP', 'UYU', '1993-03-01', 1000, 'B', WIKI('Uruguayan peso')),
 	link('VNN', 'VND', '1985-09-14', 10, 'B', WIKI('Vietnamese đồng')),
-	link('ZRZ', 'ZRN', '1993-10-22', 3_000_000, 'B', WIKI('Zairean zaire')),
+	link('ZRZ', 'ZRN', '1993-10-22', 3_000_000, 'B', WIKI('Zaire (currency)')),
 	link('ZRN', 'CDF', '1998-06-30', 100_000, 'B', WIKI('Congolese franc')),
 	link('ALK', 'ALL', '1965-08-01', 10, 'B', WIKI('Albanian lek')),
 	link('CSK', 'CZK', '1993-02-08', 1, 'B', { ...WIKI('Czech koruna'), primary: true }),
 	// The Yugoslav dinar's redenominations, the currencies that replaced it as the federation broke
-	// up, and Bosnia's dinars. Yugoslav history from 1992 is left for later (HISTORY_DEFERRED.YU):
-	// links between YUN and BAD or YUM are shown, not used to convert.
+	// up, and Bosnia's dinars. The line to Serbia's dinar is the one
+	// used to convert; the others from YUN are shown only.
 	link('X-YUF', 'YUD', '1966-01-01', 100, 'B', WIKI('Yugoslav dinar', '2026-12-03')),
 	link('YUD', 'YUN', '1990-01-01', 10_000, 'B', WIKI('Yugoslav dinar', '2026-12-03')),
 	link('YUN', 'SIT', '1991-10-08', 1, 'B', {
@@ -616,7 +656,6 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	link('YUN', 'YUR', '1992-07-01', 10, 'B', {
 		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03'),
-		informational: true,
 		note: 'In Serbia and Montenegro'
 	}),
 	link('YUN', 'BAD', '1992-07', 10, 'B', {
@@ -626,19 +665,16 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	// The dinars of October 1993 (X-YUO) and January 1994 (X-YUG): see PRE_ISO below.
 	link('YUR', 'X-YUO', '1993-10-01', 1_000_000, 'B', {
-		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03'),
-		informational: true
+		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03')
 	}),
 	link('X-YUO', 'X-YUG', '1994-01-01', 1_000_000_000, 'B', {
-		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03'),
-		informational: true
+		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03')
 	}),
 	// B: Bogetić, Dragutinović and Petrović ("fixed to 12 million old dinars to 1 new dinar") and
 	// Dušanić agree, and Wikipedia has the old dinar "remaining at about 12 million". The 13 million
 	// also quoted is the Deutsche Mark's rate on the day (13,373,454 on the National Bank's list).
 	link('X-YUG', 'YUM', '1994-01-24', 12_000_000, 'B', {
 		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03'),
-		informational: true,
 		note: 'The rate old dinars were fixed at; they circulated beside the new one until July 1994. About 13 million is also quoted: the Deutsche Mark’s rate just before, and the new dinar started at par with the mark',
 		seeAlso: [
 			{
@@ -1376,6 +1412,20 @@ export const PRE_ISO: Currency[] = [
 		kind: 'national',
 		economy: 'VE'
 	},
+	// The Syrian pound until 2025: the one of 2026, 100 times larger, kept its code.
+	{
+		id: 'X-SYP-1948',
+		name: 'Syrian Pound (1948–2025)',
+		aliases: ['Syria', 'ليرة سورية', 'lira', 'old pound', 'SYP'],
+		symbol: '£',
+		minorUnits: 0,
+		issuers: ['SY'],
+		region: 'asia',
+		validFrom: 1948,
+		validTo: 2025,
+		kind: 'national',
+		economy: 'SY'
+	},
 	// ISO 4217 assigned ZWN to the second dollar, but the central bank never used it and CLDR omits it.
 	{
 		id: 'X-ZWN',
@@ -1401,6 +1451,20 @@ export const PRE_ISO: Currency[] = [
 		region: 'africa',
 		validFrom: 2009,
 		validTo: 2009,
+		kind: 'national',
+		economy: 'ZW'
+	},
+	// What Zimbabwe used between its own dollars. The US dollar's own entry follows American prices.
+	{
+		id: 'X-USD-ZW',
+		name: 'US Dollar in Zimbabwe (2009–2019)',
+		aliases: ['Zimbabwe', 'bond notes', 'multi-currency system'],
+		symbol: 'US$',
+		minorUnits: 2,
+		issuers: ['ZW'],
+		region: 'africa',
+		validFrom: 2009,
+		validTo: 2018,
 		kind: 'national',
 		economy: 'ZW'
 	},
@@ -1459,26 +1523,19 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	// the mark in 1995 (Dayton) and ends the dinar in 1997.
 	BAM: { validFrom: 1998 },
 	BAN: { validTo: 1998 },
-	// CLDR dates a code, not the units it stood for (X-VES-2018, X-ZWN and X-ZWL-2009 above).
+	// CLDR dates a code, not the units it stood for (X-VES-2018, X-SYP-1948, X-ZWN and X-ZWL-2009 above).
 	VES: { validFrom: 2021 },
+	SYP: { validFrom: 2026 },
 	ZWD: { validTo: 2006 },
 	ZWL: { validFrom: 2019 }
 };
 
 /**
- * Years whose data mixes units or is missing in a hyperinflation. Deferred to M6 rather than risk
- * silently wrong results.
+ * Years the databases' exchange rates can't be used for, inclusive: they mix units, or are for
+ * another dollar. Zimbabwe's months of 2007–08 are in sources/hyperinflations.ts; from 2009 until
+ * 2019 it used the US dollar (X-USD-ZW).
  */
-export const HISTORY_DEFERRED: Record<string, string> = {
-	ZW: 'Zimbabwe’s hyperinflation of 2008 needs monthly data, which is planned for M6. From 2009 until 2019 it used foreign currencies.',
-	YU: 'Yugoslavia’s hyperinflation of 1992–1994 is planned for M6.'
-};
+export const LEFT_OUT: Record<string, [from: number, to: number]> = { ZW: [2008, 2018] };
 
-/**
- * First year a deferral applies (whole history when absent): Zimbabwe before 2008 is fine, and
- * Yugoslavia before 1992.
- */
-export const DEFERRED_FROM: Record<string, number> = { ZW: 2008, YU: 1992 };
-
-/** Last year a deferral applies, when the economy's later history is fine. */
-export const DEFERRED_UNTIL: Record<string, number> = { ZW: 2018 };
+/** The same for prices. Zimbabwe's from 2009 are in US dollars, and usable. */
+export const NO_PRICES: Record<string, [from: number, to: number]> = { ZW: [2008, 2008] };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inText, reference, refFor } from './citation.js';
+import { inText, reference, refFor, uniqueWorks, workKey } from './citation.js';
 
 const text = (r: Parameters<typeof reference>[0]) =>
 	reference(r)
@@ -54,5 +54,28 @@ describe('APA 7 references', () => {
 		const r = refFor({ name: 'Some page', url: 'https://example.org/' });
 		expect(r && reference(r)[0]).toMatchObject({ text: 'Some page', url: 'https://example.org/' });
 		expect(refFor({ name: 'Derived', url: '' })).toBeUndefined();
+	});
+});
+
+describe('unique works', () => {
+	const wiki = (title: string, url: string) => ({ type: 'encyclopedia' as const, title, url });
+
+	it('takes sections of one article, and repeats, as one', () => {
+		const refs = [
+			wiki('Zimbabwean dollar', 'https://en.wikipedia.org/wiki/Zimbabwean_dollar'),
+			wiki('Zimbabwean dollar', 'https://en.wikipedia.org/wiki/Zimbabwean_dollar#Exchange_rates'),
+			wiki('Peruvian sol', 'https://en.wikipedia.org/wiki/Peruvian_sol')
+		];
+		expect(uniqueWorks(refs)).toEqual([refs[0], refs[2]]);
+	});
+
+	it('tells data sets apart that share a site’s front page', () => {
+		const set = (title: string) => ({
+			type: 'dataset' as const,
+			author: 'International Monetary Fund',
+			title,
+			url: 'https://data.imf.org/'
+		});
+		expect(workKey(set('Exchange rates'))).not.toBe(workKey(set('World Economic Outlook')));
 	});
 });

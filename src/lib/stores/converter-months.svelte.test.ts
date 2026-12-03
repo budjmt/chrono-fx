@@ -1,0 +1,172 @@
+/** Months of high inflation (F11), on the built datasets. */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import { CurrencyIndex } from '#lib/data/catalog.js';
+import type { Catalog, History, Monthly } from '#lib/domain/types.js';
+import { snapshot } from '#lib/test/fixtures.js';
+import { ConverterState } from './converter.svelte.js';
+import { AppSession, MONTHLY_ERROR } from './session.svelte.js';
+
+const read = <T>(p: string) =>
+	JSON.parse(readFileSync(resolve('static/data/core', p), 'utf8')) as T;
+const index = new CurrencyIndex(read<Catalog>('catalog.json').currencies);
+const history = read<History>('history.json');
+const monthly = read<Monthly>('monthly.json');
+const flush = () => new Promise((r) => setTimeout(r, 0));
+
+const make = (link: string, loaded = true) => {
+	const s = new ConverterState(index, snapshot, 'en-US');
+	s.applyLink(new URLSearchParams(link));
+	if (loaded) {
+		s.history = history;
+		s.monthly = monthly;
+	}
+	return s;
+};
+
+describe('months on offer', () => {
+	it('only in years of high inflation, and only those with data', () => {
+		const s = make('from=ARS&fromYear=1989&to=USD');
+		expect(s.monthsOn('from')).toHaveLength(12);
+		expect(s.episode('from')).toMatchObject({ economy: 'AR', stableYear: 1974 });
+		expect(s.monthsOn('to')).toEqual([]);
+		s.setYear('from', 2010);
+		expect(s.monthsOn('from')).toEqual([]);
+		// The German index starts in February 1920.
+		const de = make('from=X-PM&fromYear=1920&to=USD');
+		expect(de.monthsOn('from')).toHaveLength(11);
+		expect(de.monthTiers('from')!.slice(0, 2)).toEqual([null, 'B']);
+	});
+
+	it('follow the currency’s country, not its neighbour’s', () => {
+		// Marks of 1990 were steady, whatever happened to the currencies that later joined the euro.
+		const s = make('from=DEM&fromYear=1990&to=USD');
+		expect(s.needsMonthly).toBe(false);
+	});
+
+	it('count while they are on offer, and are forgotten with the year', () => {
+		const s = make('from=ARS&fromYear=1989-07&to=USD');
+		expect(s.pin('from')).toEqual({ year: 1989, month: 7 });
+		const july = s.result;
+		s.setMonth('from', undefined);
+		expect(s.pin('from')).toEqual({ year: 1989 });
+		expect(july.ok && s.result.ok && july.factor !== s.result.factor).toBe(true);
+		s.setMonth('from', 7);
+		s.setCurrency('from', 'CHF');
+		expect(s.pin('from')).toEqual({ year: 1989 });
+	});
+
+	it('use the unit of the month in a year with two', () => {
+		const s = make('from=BRL&fromYear=1994-06&to=USD&toYear=1994&amount=2750');
+		const before = s.result;
+		expect(before.ok && before.steps[0]).toMatchObject({ operation: 'redenominate' });
+		s.setMonth('from', 7);
+		const after = s.result;
+		expect(after.ok && after.steps.some((x) => x.operation === 'redenominate')).toBe(false);
+	});
+
+	it('travel in links, and swap with their side', () => {
+		const s = make('from=ARS&fromYear=1989-07&to=USD&amount=5');
+		expect(s.toSearchParams().get('fromYear')).toBe('1989-07');
+		s.swap();
+		expect(s.pin('to')).toEqual({ year: 1989, month: 7 });
+		expect(s.pin('from')).toBeUndefined();
+		expect(s.toSearchParams().get('toYear')).toBe('1989-07');
+	});
+
+	it('offer the other hyperinflations’ months where a year has no figure at all', () => {
+		const s = make('from=X-HUP&fromYear=1945&to=USD');
+		expect(s.result.ok).toBe(false);
+		s.setMonth('from', 12);
+		expect(s.result).toMatchObject({ ok: true, tier: 'D' });
+	});
+});
+
+describe('days on offer', () => {
+	it('only where the dollar was quoted', () => {
+		const s = make('from=X-PM&fromYear=1923-11&to=USD');
+		// Sundays.
+		for (const d of [4, 11, 18, 25]) expect(s.daysOn('from')).not.toContain(d);
+		expect(s.dayTiers('from')).toHaveLength(30);
+		expect(s.dayTiers('from')![3]).toBeNull();
+		expect(s.dayTiers('from')![14]).toBe('C');
+		s.setMonth('from', 12);
+		expect(s.dayTiers('from')).toBeUndefined();
+		expect(make('from=ARS&fromYear=1989-07&to=USD').dayTiers('from')).toBeUndefined();
+	});
+
+	it('count, travel in links, swap, and are forgotten with the month', () => {
+		const s = make('from=X-PM&fromYear=1923-11-15&to=USD&amount=2520000000000');
+		expect(s.pin('from')).toEqual({ year: 1923, month: 11, day: 15 });
+		expect(s.toSearchParams().get('fromYear')).toBe('1923-11-15');
+		const day = s.result;
+		s.setDay('from', 1);
+		expect(day.ok && s.result.ok && s.result.factor / day.factor).toBeGreaterThan(15);
+		s.swap();
+		expect(s.pin('to')).toEqual({ year: 1923, month: 11, day: 1 });
+		s.setMonth('to', 10);
+		expect(s.pin('to')).toEqual({ year: 1923, month: 10 });
+		s.setDay('to', 2);
+		s.setYear('to', 1922);
+		expect(s.pin('to')).toEqual({ year: 1922 });
+	});
+});
+
+describe('loading the months', () => {
+	const session = async (link: string, loadMonthly: () => Promise<Monthly>) => {
+		const s = new AppSession(index, snapshot, {
+			hasTemporal: () => false,
+			loadHistory: () => Promise.resolve(history),
+			loadMonthly
+		});
+		await s.start(new URLSearchParams(link), 'en-US');
+		const settle = async () => {
+			for (let i = 0; i < 3; i++) {
+				s.syncHistory();
+				s.syncMonthly();
+				s.checkLinkMonths();
+				await flush();
+			}
+		};
+		await settle();
+		return { s, settle };
+	};
+
+	it('happens only for a year that has them', async () => {
+		const load = vi.fn(() => Promise.resolve(monthly));
+		const { s, settle } = await session('from=ARS&fromYear=2010&to=USD', load);
+		expect(load).not.toHaveBeenCalled();
+		s.conv.setYear('from', 1989);
+		await settle();
+		expect(load).toHaveBeenCalledTimes(1);
+		expect(s.conv.monthly).toBe(monthly);
+	});
+
+	it('reports a failure, and clears it on a retry', async () => {
+		const load = vi
+			.fn<() => Promise<Monthly>>()
+			.mockRejectedValueOnce(new Error('offline'))
+			.mockResolvedValueOnce(monthly);
+		const { s, settle } = await session('from=ARS&fromYear=1989-07&to=USD', load);
+		expect(s.monthlyError).toBe(MONTHLY_ERROR);
+		s.retryHistory();
+		await settle();
+		expect(s.monthlyError).toBeUndefined();
+		expect(s.conv.result.ok).toBe(true);
+	});
+
+	it('says when a link’s month isn’t on offer', async () => {
+		const { s } = await session('from=ARS&fromYear=1974-05&to=USD', () => Promise.resolve(monthly));
+		expect(s.linkProblems.map((p) => p.kind)).toEqual(['no-month']);
+		expect(s.conv.pin('from')).toEqual({ year: 1974 });
+	});
+
+	it('says when a link’s day has no rate', async () => {
+		const { s } = await session('from=X-PM&fromYear=1923-11-18&to=USD', () =>
+			Promise.resolve(monthly)
+		);
+		expect(s.linkProblems.map((p) => p.kind)).toEqual(['no-day']);
+		expect(s.conv.pin('from')).toEqual({ year: 1923, month: 11 });
+	});
+});

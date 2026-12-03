@@ -7,7 +7,8 @@
 export type CurrencyId = string;
 export type Year = number;
 export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
-export type Period = { year: Year; month?: Month };
+/** A year, one of its months, or a day of one (in the few months that have daily rates). */
+export type Period = { year: Year; month?: Month; day?: number };
 
 /** Reliability tier, A (official/exact) → D (rough). See README §6.3. */
 export type Tier = 'A' | 'B' | 'C' | 'D';
@@ -54,18 +55,18 @@ export interface Reference {
 	legal?: string;
 }
 
-export interface Denomination {
-	name: string;
-	symbol?: string;
-	perParent: number;
-}
+/** How a currency was divided before it was decimal (format/subunits.ts). */
+export type SubunitSystemId = 'lsd' | 'piastres' | 'annas';
 
 /**
  * How a currency's amounts are written: as its home country writes them (CLDR's pattern for its
  * main language), with cited exceptions. The number's own digits and separators are the reader's.
  */
 export interface Notation {
-	/** The symbol's side. Absent for a currency without one home (the euro). */
+	/**
+	 * The side the symbol is seen on, whatever the direction of the text: before is left, after is
+	 * right. Absent for a currency without one home (the euro).
+	 */
 	position?: 'before' | 'after';
 	/** A space between; false: none, even for letters ("Ks.100"). Absent: only where letters need it. */
 	space?: boolean;
@@ -130,7 +131,6 @@ export interface Currency {
 	subregion?: { code: string; name: string };
 	/** Decimals for modern decimal display. */
 	minorUnits: number;
-	denominations?: Denomination[];
 	/** ISO 3166 alpha-2 codes (including historical ones such as "DD", "SU"). */
 	issuers: string[];
 	region: Region;
@@ -143,11 +143,16 @@ export interface Currency {
 	/** The economy is a stand-in (e.g. the largest member of a currency union). */
 	economyProxy?: boolean;
 	/**
-	 * The currency was divided into shillings (`subdivision`, as its source states it) up to and
-	 * including `until` (undefined: throughout its life). Amounts are shown in decimal pounds, so
-	 * the UI says so and cites the source.
+	 * The currency was divided into other than hundredths (`subdivision`, as its source states it)
+	 * up to and including `until` (undefined: throughout its life).
 	 */
-	preDecimal?: { until?: Year; subdivision: string; citation: string; url: string };
+	preDecimal?: {
+		until?: Year;
+		system: SubunitSystemId;
+		subdivision: string;
+		citation: string;
+		url: string;
+	};
 	/** Primary icon (I1): a coin, note or flag drawn from the catalog's icon sprite. */
 	icon?: CurrencyIcon;
 	/** Every picture of the currency for the gallery, the primary icon's first (I4). */
@@ -238,7 +243,19 @@ export interface LineageLink {
  * Tiered run of years within an annual series, pointing into `History.sources`, plus an
  * optional index into `History.notes` describing how the values were adjusted.
  */
-export type SeriesSegment = [from: Year, to: Year, source: number, tier: Tier, note?: number];
+export type SeriesSegment = [
+	from: Year,
+	to: Year,
+	source: number,
+	tier: Tier,
+	note?: number,
+	/**
+	 * For years rated D only because prices more than doubled in them: their rating and note
+	 * otherwise. A yearly average says little about any date in such a year, but an index that
+	 * only passes through it is as good as its source.
+	 */
+	inside?: [tier: Tier, note?: number]
+];
 
 /** Annual values starting at `start`; `null` marks a gap. */
 export interface AnnualSeries {
@@ -263,14 +280,61 @@ export interface History {
 	fx: Record<CurrencyId, AnnualSeries>;
 	/** Consumer price index (any base) per economy. */
 	cpi: Record<EconomyId, AnnualSeries>;
-	/** Economies (and why) whose history is deliberately not offered yet. */
-	deferred: Record<EconomyId, string>;
-	/** First year each deferral applies; absent means the economy's whole history. */
-	deferredFrom?: Record<EconomyId, Year>;
-	/** Last year each deferral applies; absent means up to now. */
-	deferredUntil?: Record<EconomyId, Year>;
 	/** Plain-language descriptions of data adjustments, referenced by series segments. */
 	notes?: string[];
+	/** Periods of high inflation, for which a month can be chosen where there is monthly data. */
+	episodes?: InflationEpisode[];
+}
+
+/** Tiered run of months within a monthly series, as months from its start. */
+export type MonthlySegment = [from: number, to: number, source: number, tier: Tier, note?: number];
+
+/** Monthly values from `start` ("1919-01"); `null` marks a gap. */
+export interface MonthlySeries {
+	start: string;
+	values: (number | null)[];
+	segments: MonthlySegment[];
+}
+
+/** As `MonthlySeries`, by day from `start` ("1922-07-01"). */
+export interface DailySeries {
+	economy: EconomyId;
+	start: string;
+	values: (number | null)[];
+	segments: MonthlySegment[];
+}
+
+/** What a price index measures, when it isn't consumer prices. */
+export type PriceMeasure = 'consumer' | 'wholesale' | 'exchange-rate';
+
+/** Monthly data for periods of high inflation, loaded when a year in one is pinned. */
+export interface Monthly {
+	version: string;
+	generatedAt: string;
+	sources: Source[];
+	notes: string[];
+	/**
+	 * Price indices per economy, on the scale of the yearly ones (`History.cpi`): a year's months
+	 * average to its yearly value, so a month compares with any year directly.
+	 */
+	cpi: Record<EconomyId, MonthlySeries & { measures?: PriceMeasure }>;
+	/** Units of the currency per 1 USD, in the currency in use that month. */
+	fx: Record<CurrencyId, MonthlySeries>;
+	/** The same by day, for the worst of some hyperinflations. */
+	days?: Record<CurrencyId, DailySeries>;
+}
+
+/** A run of years in which prices kept more than doubling (README §6.4). */
+export interface InflationEpisode {
+	economy: EconomyId;
+	from: Year;
+	to: Year;
+	/** The last year before it with steady prices and dependable data, if there is one. */
+	stableYear?: Year;
+	/** The month prices rose fastest, and by how much (1 = doubled). */
+	peak?: { month: string; rate: number };
+	/** First and last month with monthly data. */
+	months?: [from: string, to: string];
 }
 
 /** Years `from`–`to` (inclusive) with data at `tier`. */
@@ -337,6 +401,8 @@ export interface CurrentRate {
 	date: string;
 	source: SourceId;
 	tier: Tier;
+	/** Why the rate is worse than its source's others. */
+	note?: string;
 }
 
 export interface RateSnapshot {
@@ -360,6 +426,8 @@ export interface StepBasis {
 	/** Years used, inclusive; absent for a current rate. */
 	from?: Year;
 	to?: Year;
+	/** The month or day used, when it is a monthly or daily value ("1923-06", "1923-11-15"). */
+	month?: string;
 	source: SourceId;
 	tier: Tier;
 	note?: string;
@@ -376,6 +444,10 @@ export type Step =
 			period: Period | 'current';
 			date?: string;
 			sources: SourceId[];
+			/** Currencies without a rate for the month asked for, taken at their yearly average. */
+			yearly?: CurrencyId[];
+			/** Currencies without a rate for the day asked for, taken at their month's average. */
+			wholeMonth?: CurrencyId[];
 			/** How the underlying data was adjusted (unit conversions, derivations). */
 			notes?: string[];
 			basis?: StepBasis[];
@@ -399,6 +471,14 @@ export type Step =
 			economy: EconomyId;
 			fromYear: Year;
 			toYear: Year;
+			/** Set when that end is a month, not the year's average. */
+			fromMonth?: Month;
+			toMonth?: Month;
+			/** With a month: a day of it, its prices estimated from the dollar's rate. */
+			fromDay?: number;
+			toDay?: number;
+			/** What the monthly index measures, when not consumer prices. */
+			measures?: PriceMeasure;
 			/** Price-level ratio toYear / fromYear. */
 			factor: number;
 			sources: SourceId[];
@@ -408,6 +488,8 @@ export type Step =
 			notes?: string[];
 			/** `toYear` is the latest year with data, standing in for "now". */
 			latest?: boolean;
+			/** Years between `toYear` (or `fromYear`) and now, when too many for it to stand in for now. */
+			stale?: number;
 			proxy?: boolean;
 			basis?: StepBasis[];
 			tier: Tier;
@@ -438,10 +520,9 @@ export type ConversionFailure =
 	| { reason: 'no-rate'; currency: CurrencyId }
 	| { reason: 'historical-unavailable' }
 	| { reason: 'history-loading' }
-	| { reason: 'not-in-use'; currency: CurrencyId; year: Year }
-	| { reason: 'no-history-rate'; currency: CurrencyId; year: Year }
+	| { reason: 'not-in-use'; currency: CurrencyId; year: Year; month?: Month; day?: number }
+	| { reason: 'no-history-rate'; currency: CurrencyId; year: Year; month?: Month; day?: number }
 	| { reason: 'no-price-index'; economy: EconomyId; from: Year; to: Year; missing: Year[] }
-	| { reason: 'deferred'; currency: CurrencyId; message: string }
 	| { reason: 'invalid-amount' };
 
 export type ConversionResult =

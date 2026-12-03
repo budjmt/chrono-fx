@@ -8,8 +8,18 @@
 	} from '#lib/data/source-context.js';
 	import { onMount } from 'svelte';
 	import type { History, LineageLink, Reference, Source, Tier } from '#lib/domain/types.js';
-	import { inText, reference, refFor, sortKey, type Run } from '#lib/format/citation.js';
+	import {
+		inText,
+		reference,
+		refFor,
+		sortKey,
+		uniqueWorks,
+		workKey,
+		type Run
+	} from '#lib/format/citation.js';
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
+	import CurrencyLink from '#lib/components/primitives/CurrencyLink.svelte';
+	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
 	import { worstTier } from '#lib/domain/reliability.js';
 
 	interface Props {
@@ -91,10 +101,6 @@
 	const linkLine = (l: LineageLink) =>
 		`${displayCode(l.from)} → ${displayCode(l.to)} (${l.date}): ${ratio(l)}`;
 
-	/** References without repeats (each euro rate cites the ECB's table alongside its act). */
-	const unique = (refs: Reference[]) => [
-		...new Map(refs.map((r) => [r.url ?? r.title, r] as const)).values()
-	];
 	const sameRefs = (a: Reference[], b: Reference[]) =>
 		a.length === b.length && a.every((r, i) => (r.url ?? r.title) === (b[i]!.url ?? b[i]!.title));
 
@@ -151,7 +157,8 @@
 		const bySource = new Map<string, Map<string, LineageLink[]>>(); // eslint-disable-line svelte/prefer-svelte-reactivity
 		for (const l of history?.lineage ?? []) {
 			const cites = bySource.get(l.source) ?? new Map<string, LineageLink[]>(); // eslint-disable-line svelte/prefer-svelte-reactivity
-			const k = l.url ?? l.citation;
+			const ref = refFor({ name: l.citation, url: l.url ?? '', ref: l.ref });
+			const k = ref ? workKey(ref) : l.citation;
 			cites.set(k, [...(cites.get(k) ?? []), l]);
 			bySource.set(l.source, cites);
 		}
@@ -164,7 +171,7 @@
 				ref,
 				name: first.citation,
 				links,
-				also: unique(links.flatMap((l) => l.seeAlso ?? [])),
+				also: uniqueWorks(links.flatMap((l) => l.seeAlso ?? [])),
 				haystack: normalize(
 					`${ref ? runsText(reference(ref)) + ' ' + inText(ref) : first.citation} ${links.map(linkLine).join(' ')} ${notes} ${links.map((l) => `${l.from} ${l.to}`).join(' ')}`
 				)
@@ -197,7 +204,7 @@
 			const shared = usages.every((u) => sameRefs(u.also, usages[0]!.also)) ? usages[0]!.also : [];
 			if (shared.length) for (const u of usages) u.also = [];
 			const changes = usages.reduce((n, u) => n + u.links.length, 0);
-			const context = `${usages.length} citations supporting ${changes} currency changes.`;
+			const context = `${usages.length} works supporting ${changes} currency changes.`;
 			usages.sort((a, b) =>
 				(a.ref?.title ?? a.name).localeCompare(b.ref?.title ?? b.name, 'en', { numeric: true })
 			);
@@ -245,7 +252,41 @@
 		})).filter((g) => g.items.length);
 	});
 
-	const total = $derived(filtered.reduce((n, g) => n + g.items.length, 0));
+	/**
+	 * The works listed, each once: a Wikipedia article or report cited for several currencies, or
+	 * in several sections, is one. A heading over its own works (Wikipedia, a publisher) is none.
+	 */
+	function worksOf(e: Entry): string[] {
+		if (e.parts) return e.parts.flatMap(worksOf);
+		const key = (x: { ref?: Reference; name: string }) => (x.ref ? workKey(x.ref) : x.name);
+		const also = (e.also ?? []).map(workKey);
+		if (!e.usages) return [key(e), ...also];
+		return [...also, ...e.usages.flatMap((u) => [key(u), ...u.also.map(workKey)])];
+	}
+	/**
+	 * Every time a source is relied on: once for each data set listed, once for each currency change
+	 * a work supports, and once for each further reference beside it.
+	 */
+	function citationsOf(e: Entry): number {
+		if (e.parts) return e.parts.reduce((n, p) => n + citationsOf(p), 0);
+		const also = e.also?.length ?? 0;
+		if (!e.usages) return also + (e.links?.length ?? 1);
+		return also + e.usages.reduce((n, u) => n + u.links.length + u.also.length, 0);
+	}
+	const citations = $derived(
+		filtered.reduce((n, g) => n + g.items.reduce((k, e) => k + citationsOf(e), 0), 0)
+	);
+	const total = $derived.by(() => {
+		// Built and discarded here.
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
+		const works = new Set(filtered.flatMap((g) => g.items.flatMap(worksOf)));
+		// The encyclopedia as a whole, beside its articles.
+		if ([...works].some((w) => w.startsWith('en.wikipedia.org/')))
+			for (const g of filtered)
+				for (const e of g.items)
+					if (e.key === 'wikipedia-infobox') worksOf(e).forEach((w) => works.delete(w));
+		return works.size;
+	});
 
 	let details: HTMLDetailsElement | undefined = $state();
 
@@ -306,24 +347,29 @@
 
 {#snippet sourceWhy(e: Entry)}
 	<p>The level values from this source usually get.</p>
-	{#if e.tierNote}<p>Except: {e.tierNote}</p>{/if}
+	{#if e.tierNote}<p>Except: <CurrencyText text={e.tierNote} /></p>{/if}
 {/snippet}
 
 {#snippet linkWhy(l: LineageLink)}
 	<p>{LINK_WHY[l.tier]}</p>
-	{#if l.note}<p>{l.note}</p>{/if}
+	{#if l.note}<p><CurrencyText text={l.note} near={[l.from, l.to]} /></p>{/if}
 {/snippet}
 
 {#snippet changes(links: LineageLink[])}
 	<ul class="links">
 		{#each links as l (l.from + l.to)}
 			<li>
-				<span class="ccy">{displayCode(l.from)} → {displayCode(l.to)}</span>
+				<span class="ccy">
+					<CurrencyLink id={l.from} text={displayCode(l.from)} /> →
+					<CurrencyLink id={l.to} text={displayCode(l.to)} />
+				</span>
 				({l.date}): {ratio(l)}
 				<TierBadge tier={l.tier} compact subject="{displayCode(l.from)} → {displayCode(l.to)}">
 					{@render linkWhy(l)}
 				</TierBadge>
-				{#if l.note}<span class="note">{l.note}</span>{/if}
+				{#if l.note}<span class="note">
+						<CurrencyText text={l.note} near={[l.from, l.to]} />
+					</span>{/if}
 			</li>
 		{/each}
 	</ul>
@@ -343,9 +389,9 @@
 			/>
 		</label>
 		<p class="count" aria-live="polite">
-			{total} source{total === 1 ? '' : 's'}{query.trim()
-				? ` matching “${query.trim()}”`
-				: ''}{#if !history}
+			{total} unique source{total === 1 ? '' : 's'}, {citations} citation{citations === 1
+				? ''
+				: 's'}{query.trim() ? ` matching “${query.trim()}”` : ''}{#if !history}
 				· loading historical sources…{/if}
 		</p>
 		{#each filtered as group (group.id)}
@@ -368,8 +414,10 @@
 														{@render sourceWhy(part)}
 													</TierBadge>{/if}
 											</p>
-											{#if part.tierNote}<p class="context part">{part.tierNote}</p>{/if}
-											<p class="context part">{part.context}</p>
+											{#if part.tierNote}<p class="context part">
+													<CurrencyText text={part.tierNote} />
+												</p>{/if}
+											<p class="context part"><CurrencyText text={part.context} /></p>
 										</li>
 									{/each}
 								</ul>
@@ -414,11 +462,11 @@
 										{/each}
 									</p>
 								{/each}
-								{#if e.tierNote}<p class="context">{e.tierNote}</p>{/if}
+								{#if e.tierNote}<p class="context"><CurrencyText text={e.tierNote} /></p>{/if}
 								{#if e.usages}
 									{@const n = e.usages.reduce((k, u) => k + u.links.length, 0)}
 									<p class="context">
-										{e.usages.length} citation{e.usages.length === 1 ? '' : 's'}, supporting {n} currency
+										{e.usages.length} work{e.usages.length === 1 ? '' : 's'}, supporting {n} currency
 										change{n === 1 ? '' : 's'}{query.trim() ? ' (matching the search)' : ''}.
 									</p>
 									<ul class="usages">
@@ -441,7 +489,7 @@
 								{:else if e.links}
 									{@render changes(e.links)}
 								{:else}
-									<p class="context">{e.context}</p>
+									<p class="context"><CurrencyText text={e.context} /></p>
 								{/if}
 							{/if}
 						</li>

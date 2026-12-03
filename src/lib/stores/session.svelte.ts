@@ -8,12 +8,20 @@
 import type { CurrencyIndex } from '#lib/data/catalog.js';
 import {
 	loadHistory as defaultLoadHistory,
+	loadMonthly as defaultLoadMonthly,
 	loadDetails as defaultLoadDetails,
 	loadSummary as defaultLoadSummary
 } from '#lib/data/loader.js';
 import { loadLiveRates as defaultLoadLiveRates } from '#lib/data/rates/live.js';
 import { hasTemporal as defaultHasTemporal } from '#lib/domain/period.js';
-import type { CurrencyId, Details, History, RateSnapshot, Summary } from '#lib/domain/types.js';
+import type {
+	CurrencyId,
+	Details,
+	History,
+	Monthly,
+	RateSnapshot,
+	Summary
+} from '#lib/domain/types.js';
 import { staleRatesNotice, type LinkProblem } from '#lib/format/summary.js';
 import { ConverterState, DEFAULTS } from './converter.svelte.js';
 
@@ -22,6 +30,7 @@ type Fetch = typeof fetch;
 export interface SessionDeps {
 	fetch: Fetch;
 	loadHistory: (fetch: Fetch) => Promise<History>;
+	loadMonthly: (fetch: Fetch) => Promise<Monthly>;
 	loadSummary: (fetch: Fetch) => Promise<Summary>;
 	loadDetails: (fetch: Fetch) => Promise<Details>;
 	loadLiveRates: typeof defaultLoadLiveRates;
@@ -29,6 +38,7 @@ export interface SessionDeps {
 }
 
 export const HISTORY_ERROR = 'Couldn’t load historical data. Check your connection and try again.';
+export const MONTHLY_ERROR = 'Couldn’t load monthly data. Check your connection and try again.';
 export const SUMMARY_ERROR = 'Couldn’t load data coverage. Check your connection and try again.';
 export const DETAILS_ERROR = 'Couldn’t load the article. Check your connection and try again.';
 
@@ -82,6 +92,7 @@ export class AppSession {
 	#historyAttempt = $state(0);
 	#historyLoading = false;
 
+	readonly #monthly: Lazy<Monthly>;
 	/** Coverage and lineage per currency, for browsing and the reliability filter. */
 	readonly #summary: Lazy<Summary>;
 	readonly #details: Lazy<Details>;
@@ -94,6 +105,7 @@ export class AppSession {
 		this.#deps = {
 			fetch: (...a) => fetch(...a),
 			loadHistory: defaultLoadHistory,
+			loadMonthly: defaultLoadMonthly,
 			loadSummary: defaultLoadSummary,
 			loadDetails: defaultLoadDetails,
 			loadLiveRates: defaultLoadLiveRates,
@@ -101,6 +113,14 @@ export class AppSession {
 			...deps
 		};
 		const d = this.#deps;
+		this.#monthly = new Lazy(
+			() =>
+				d.loadMonthly(d.fetch).then((m) => {
+					this.conv.monthly = m;
+					return m;
+				}),
+			MONTHLY_ERROR
+		);
 		this.#summary = new Lazy(() => d.loadSummary(d.fetch), SUMMARY_ERROR);
 		this.#details = new Lazy(() => d.loadDetails(d.fetch), DETAILS_ERROR);
 	}
@@ -112,6 +132,8 @@ export class AppSession {
 		this.conv.edited = 'from';
 		this.conv.fromYear = undefined;
 		this.conv.toYear = undefined;
+		this.conv.setMonth('from', undefined);
+		this.conv.setMonth('to', undefined);
 		this.conv.method = DEFAULTS.method;
 		this.linkProblems = this.conv.applyLink(params);
 	}
@@ -174,6 +196,37 @@ export class AppSession {
 			.finally(() => (this.#historyLoading = false));
 	}
 
+	/** Load the months once a pinned year has them. Reactive, and waits after a failure, as above. */
+	syncMonthly(): void {
+		if (!this.conv.needsMonthly || this.conv.monthly || this.#monthly.error) return;
+		void this.#monthly.get();
+	}
+
+	/**
+	 * A link's month that isn't on offer: said once the history shows it, and the year stands. The
+	 * same for a day, once the months are in.
+	 */
+	checkLinkMonths(): void {
+		if (!this.conv.history || !this.ready) return;
+		for (const side of ['from', 'to'] as const) {
+			const [year, month] =
+				side === 'from'
+					? [this.conv.fromYear, this.conv.fromMonth]
+					: [this.conv.toYear, this.conv.toMonth];
+			if (!month || year === undefined) continue;
+			const pin = this.conv.pin(side);
+			const day = side === 'from' ? this.conv.fromDay : this.conv.toDay;
+			if (pin?.month) {
+				if (!day || pin.day) continue;
+				this.conv.setDay(side, undefined);
+				this.linkProblems = [...this.linkProblems, { kind: 'no-day', side, year, month, day }];
+				continue;
+			}
+			this.conv.setMonth(side, undefined);
+			this.linkProblems = [...this.linkProblems, { kind: 'no-month', side, year, month }];
+		}
+	}
+
 	/** Coverage and lineage per currency, for browsing and the reliability filter. */
 	get summary(): Summary | undefined {
 		return this.#summary.value;
@@ -199,11 +252,17 @@ export class AppSession {
 	retryHistory(): void {
 		this.historyError = undefined;
 		this.#historyAttempt++;
+		if (this.#monthly.error) void this.#monthly.get();
 	}
 
-	/** The history error matters only while the conversion is waiting for history. */
-	get historyBlocking(): boolean {
+	/** Why the conversion's data isn't in: only while it is waiting for it. */
+	get blockingError(): string | undefined {
 		const r = this.conv.result;
-		return !!this.historyError && !r.ok && r.reason === 'history-loading';
+		if (r.ok || r.reason !== 'history-loading') return undefined;
+		return this.historyError ?? this.#monthly.error;
+	}
+
+	get monthlyError(): string | undefined {
+		return this.#monthly.error;
 	}
 }

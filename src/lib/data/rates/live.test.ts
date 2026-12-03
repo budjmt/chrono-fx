@@ -9,7 +9,10 @@ const frankfurterBody = [
 	{ date: '2026-11-28', base: 'USD', quote: 'EUR', rate: 0.9 },
 	{ date: '2026-11-28', base: 'USD', quote: 'GBP', rate: 0.75 }
 ];
-const fawazBody = { date: '2026-11-29', usd: { eur: 0.91, gbp: 0.76, kpw: 900 } };
+const fawazBody = {
+	date: '2026-11-29',
+	usd: { eur: 0.91, gbp: 0.76, kpw: 900, syp: 13006, lbp: 90400 }
+};
 
 type Routes = Record<string, unknown | Error>;
 
@@ -40,14 +43,18 @@ describe('loadLiveRates', () => {
 		expect(r.missing).toEqual([]);
 	});
 
-	it('fills gaps from fawazahmed0 at tier B without overriding Frankfurter', async () => {
+	it('fills gaps from fawazahmed0 at tier B (D for official-only rates) without overriding Frankfurter', async () => {
 		const fetch = mockFetch({
 			[FRANKFURTER_URL]: frankfurterBody,
 			[FAWAZAHMED0_URLS[0]]: fawazBody
 		});
-		const r = await loadLiveRates(fetch, { wanted: new Set(['EUR', 'KPW']), now });
+		const r = await loadLiveRates(fetch, { wanted: new Set(['EUR', 'KPW', 'LBP', 'SYP']), now });
+		expect(r.snapshot.rates.LBP).toMatchObject({ perUsd: 90_400, tier: 'B' });
+		// Quoted in the pound of before 2026, 100 to the new one.
+		expect(r.snapshot.rates.SYP?.perUsd).toBeCloseTo(130.06, 6);
 		expect(r.snapshot.rates.EUR?.source).toBe('frankfurter');
-		expect(r.snapshot.rates.KPW).toMatchObject({ perUsd: 900, source: 'fawazahmed0', tier: 'B' });
+		expect(r.snapshot.rates.KPW).toMatchObject({ perUsd: 900, source: 'fawazahmed0', tier: 'D' });
+		expect(r.snapshot.rates.KPW!.note).toContain('official rate');
 	});
 
 	it('falls back to the fawazahmed0 mirror when Frankfurter and jsDelivr fail', async () => {

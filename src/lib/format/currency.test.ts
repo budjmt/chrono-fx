@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import type { Currency } from '#lib/domain/types.js';
-import { currencySymbol, isIsoCode, preDecimalNote, shortSymbol } from './currency.js';
+import {
+	currencySymbol,
+	hasOwnStyle,
+	isIsoCode,
+	moneyOf,
+	shortSymbol,
+	subdivisionNote,
+	subunitNote,
+	type AmountStyle
+} from './currency.js';
+import { formatMoney } from './number.js';
 
 const c = (id: string, extra: Partial<Currency> = {}): Currency => ({
 	id,
@@ -14,6 +24,15 @@ const c = (id: string, extra: Partial<Currency> = {}): Currency => ({
 	...extra
 });
 
+describe('amount style', () => {
+	it('is offered only where it changes how amounts are written', () => {
+		expect(hasOwnStyle(c('GBP', { preDecimal: { until: 1971 } as Currency['preDecimal'] }))).toBe(
+			true
+		);
+		expect(hasOwnStyle(c('USD', { symbol: '$' }), 'en-US')).toBe(false);
+	});
+});
+
 describe('currency labels', () => {
 	it('marks the app’s own codes for pre-ISO currencies', () => {
 		expect(isIsoCode(c('GBP'))).toBe(true);
@@ -25,33 +44,52 @@ describe('currency labels', () => {
 	});
 });
 
-describe('preDecimalNote', () => {
+describe('old sub-units', () => {
 	const src = {
 		citation: 'Wikipedia, “Decimal Day”',
 		url: 'https://en.wikipedia.org/wiki/Decimal_Day'
 	};
 	const gbp = c('GBP', {
 		name: 'British Pound',
-		preDecimal: { until: 1970, subdivision: '£1 = 20 shillings = 240 pence', ...src }
+		symbol: '£',
+		notation: { position: 'before' },
+		preDecimal: {
+			until: 1970,
+			system: 'lsd',
+			subdivision: '£1 = 20 shillings = 240 pence',
+			...src
+		}
 	});
-	it('explains decimal pounds for £sd years only, with its source', () => {
-		expect(preDecimalNote(gbp, 1950)).toEqual({
-			text: 'British Pound amounts are shown in decimal pounds. At the time £1 = 20 shillings = 240 pence, so £12.50 was written £12 10s 0d.',
+	const note = (year: number | undefined, v?: number) => subunitNote(gbp, year, v, 'en-GB')?.text;
+
+	it('shows how an amount adds up, in the years that had them', () => {
+		expect(subunitNote(gbp, 1950, 2.375, 'en-GB')).toEqual({
+			text: 'In 1950 £1 = 20 shillings = 240 pence: £2 7s 6d = 2 + 7/20 + 6/240 = 2.375 pounds.',
 			...src
 		});
-		expect(preDecimalNote(gbp, 1971)).toBeUndefined();
-		expect(preDecimalNote(gbp, undefined)).toBeUndefined();
-		expect(preDecimalNote(c('USD'), 1950)).toBeUndefined();
+		expect(note(1950, 2.3781)).toMatch(/£2 7s 7d = 2 \+ 7\/20 \+ 7\/240 ≈ 2\.3781 pounds/);
+		expect(note(1950, 3)).toBe('In 1950 £1 = 20 shillings = 240 pence.');
+		expect(note(1950)).toBe('In 1950 £1 = 20 shillings = 240 pence.');
+		expect(note(1971, 2.375)).toBeUndefined();
+		expect(note(undefined, 2.375)).toBeUndefined();
+		expect(subunitNote(c('USD'), 1950, 1)).toBeUndefined();
+		expect(subdivisionNote(gbp)?.text).toBe('Until 1970, £1 = 20 shillings = 240 pence.');
 	});
-	it('states a subdivision other than pence as its source does', () => {
-		const cyp = c('CYP', {
-			name: 'Cypriot Pound',
-			validTo: 2008,
-			preDecimal: { until: 1954, subdivision: '£1 = 20 shillings = 180 piastres', ...src }
-		});
-		expect(preDecimalNote(cyp, 1950)?.text).toBe(
-			'Cypriot Pound amounts are shown in decimal pounds. At the time £1 = 20 shillings = 180 piastres.'
-		);
+
+	it('are written by default, and not in the standard style', () => {
+		const money = (v: number, year?: number, style?: AmountStyle) =>
+			formatMoney(v, moneyOf(gbp, year, style), 'en-GB');
+		expect(money(2.375, 1950)).toBe('£2 7s 6d');
+		expect(money(0.375, 1950)).toBe('7s 6d');
+		expect(money(2.375, 1950, 'standard')).toBe('£2.38');
+		expect(money(2.375, 1980)).toBe('£2.38');
+		expect(money(1e15, 1950)).toBe('£1E15');
+	});
+
+	it('leaves the home’s own notation out of the standard style', () => {
+		const pte = c('PTE', { symbol: '$', notation: { position: 'after', decimal: '$' } });
+		expect(formatMoney(250.5, moneyOf(pte), 'en-GB')).toBe('250$50');
+		expect(formatMoney(250.5, moneyOf(pte, undefined, 'standard'), 'en-GB')).toBe('$250.50');
 	});
 });
 

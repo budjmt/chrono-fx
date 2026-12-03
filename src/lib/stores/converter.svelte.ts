@@ -1,16 +1,31 @@
 import { convert, convertInverse, type ConversionContext } from '#lib/domain/convert.js';
+import { dayPointAt } from '#lib/domain/history.js';
+import { dailyOf } from '#lib/domain/inflation.js';
 import { Lineage } from '#lib/domain/lineage.js';
 import type {
 	ConversionMethod,
 	ConversionRequest,
 	ConversionResult,
+	ConversionSideInput,
 	CurrencyId,
 	History,
+	InflationEpisode,
+	Month,
+	Monthly,
+	Period,
 	RateSnapshot,
 	Tier,
 	Year
 } from '#lib/domain/types.js';
-import { EARLIEST_YEAR, yearOf } from '#lib/domain/period.js';
+import {
+	EARLIEST_YEAR,
+	daysIn,
+	monthNumber,
+	parsePeriod,
+	periodOf,
+	periodText,
+	yearOf
+} from '#lib/domain/period.js';
 import { compareReliability } from '#lib/domain/reliability.js';
 import {
 	canonicalAmount,
@@ -20,6 +35,14 @@ import {
 	readAmount,
 	type ParsedAmount
 } from '#lib/format/number.js';
+import type { AmountStyle } from '#lib/format/currency.js';
+import {
+	formatSubunits,
+	isExact,
+	readSubunits,
+	subunitsOf,
+	type SubunitSystem
+} from '#lib/format/subunits.js';
 import type { LinkProblem } from '#lib/format/summary.js';
 import { displayCode, eraAt, type CurrencyIndex } from '#lib/data/catalog.js';
 
@@ -40,6 +63,12 @@ export interface ConverterInit {
 	method?: MethodChoice;
 	fromYear?: Year;
 	toYear?: Year;
+	/** With a year: one of its months. */
+	fromMonth?: Month;
+	toMonth?: Month;
+	/** With a month: one of its days. */
+	fromDay?: number;
+	toDay?: number;
 }
 
 /**
@@ -64,6 +93,15 @@ export class ConverterState {
 	/** F2: optional year pin per side; undefined means "now". */
 	fromYear = $state<Year>();
 	toYear = $state<Year>();
+	/**
+	 * A month of the pinned year, as chosen or linked. It counts only where months are on offer
+	 * (`pin`), so changing the currency can't leave one behind that means nothing.
+	 */
+	fromMonth = $state<Month>();
+	toMonth = $state<Month>();
+	/** A day of that month, on the same terms. */
+	fromDay = $state<number>();
+	toDay = $state<number>();
 	/** Raw text of the side the user last edited. */
 	text = $state<string>(DEFAULTS.amount);
 	edited = $state<Side>('from');
@@ -72,8 +110,12 @@ export class ConverterState {
 	snapshot = $state.raw<RateSnapshot>();
 	/** Loaded on demand (see `needsHistory`). */
 	history = $state.raw<History>();
+	/** Loaded on demand (see `needsMonthly`). */
+	monthly = $state.raw<Monthly>();
 	/** BCP 47 locale for parsing/formatting; undefined = runtime default. */
 	locale = $state<string>();
+	/** Whether amounts in old sub-units are written in them; they are always read. */
+	amountStyle = $state<AmountStyle>('currency');
 
 	readonly #index: CurrencyIndex;
 
@@ -105,6 +147,124 @@ export class ConverterState {
 		);
 	}
 
+	// ── Months (F11): only for years of high inflation ─────────────────────────
+
+	/** The period of high inflation a side's year falls in, in the currency used then. */
+	episode(side: Side): InflationEpisode | undefined {
+		const year = side === 'from' ? this.fromYear : this.toYear;
+		return year === undefined ? undefined : this.episodeIn(side, year);
+	}
+
+	episodeIn(side: Side, year: Year): InflationEpisode | undefined {
+		return this.#episodes(side).find((e) => {
+			if (year < e.from || year > e.to) return false;
+			return this.#index.get(this.codeIn(side, year))?.economy === e.economy;
+		});
+	}
+
+	/** The periods in any economy whose money a side's currency was, for marking its slider. */
+	#episodes(side: Side): InflationEpisode[] {
+		const id = side === 'from' ? this.from : this.to;
+		const codes = [id, ...(this.#index.get(id)?.eras ?? []).map((e) => e.id)];
+		const family = codes.flatMap((c) => [c, ...(this.lineage?.family(c) ?? [])]);
+		const economies = family.map((c) => this.#index.get(c)?.economy);
+		return (this.history?.episodes ?? []).filter((e) => economies.includes(e.economy));
+	}
+
+	/** The periods of high inflation in a side's own currency, for its slider. */
+	episodesOf(side: Side): InflationEpisode[] {
+		return this.#episodes(side).filter((e) =>
+			Array.from({ length: e.to - e.from + 1 }, (_, i) => e.from + i).some(
+				(y) => this.episodeIn(side, y) === e
+			)
+		);
+	}
+
+	/** The months on offer for a side's year: those with monthly data. */
+	monthsOn(side: Side): Month[] {
+		const e = this.episode(side);
+		const year = side === 'from' ? this.fromYear : this.toYear;
+		if (!e?.months || year === undefined) return [];
+		const [a, b] = e.months.map((m) => {
+			const p = periodOf(m);
+			return monthNumber(p.year, p.month!);
+		}) as [number, number];
+		return Array.from({ length: 12 }, (_, i) => (i + 1) as Month).filter((m) => {
+			const n = monthNumber(year, m);
+			return a <= n && n <= b;
+		});
+	}
+
+	/** A side's pin: its year, and its month where that is on offer; undefined: today. */
+	pin(side: Side): Period | undefined {
+		return side === 'from' ? this.#fromPin : this.#toPin;
+	}
+	#fromPin: Period | undefined = $derived(this.#pinOf('from'));
+	#toPin: Period | undefined = $derived(this.#pinOf('to'));
+	#pinOf(side: Side): Period | undefined {
+		const [year, month, day] =
+			side === 'from'
+				? [this.fromYear, this.fromMonth, this.fromDay]
+				: [this.toYear, this.toMonth, this.toDay];
+		if (year === undefined) return undefined;
+		// Until the history is in, what's on offer isn't known: the month stands, and waits. So does
+		// the day, until the months are.
+		if (!month || (this.history && !this.monthsOn(side).includes(month))) return { year };
+		return day && (!this.monthly || this.daysOn(side).includes(day))
+			? { year, month, day }
+			: { year, month };
+	}
+
+	/** The days on offer in a side's month: those the dollar was quoted on. */
+	daysOn(side: Side): number[] {
+		const [year, month] =
+			side === 'from' ? [this.fromYear, this.fromMonth] : [this.toYear, this.toMonth];
+		const e = this.episode(side);
+		if (year === undefined || !month || !e || !this.monthsOn(side).includes(month)) return [];
+		const daily = dailyOf(this.monthly, e.economy)?.[1];
+		if (!daily) return [];
+		return Array.from({ length: daysIn(year, month) }, (_, i) => i + 1).filter((day) =>
+			dayPointAt(daily, { year, month, day })
+		);
+	}
+
+	/** Each day's reliability in a side's month (null: no quotation); undefined: no daily data. */
+	dayTiers(side: Side): (Tier | null)[] | undefined {
+		const [year, month] =
+			side === 'from' ? [this.fromYear, this.fromMonth] : [this.toYear, this.toMonth];
+		const on = this.daysOn(side);
+		if (!on.length) return undefined;
+		return Array.from({ length: daysIn(year!, month!) }, (_, i) =>
+			on.includes(i + 1) ? this.#tierAt(side, { year: year!, month: month!, day: i + 1 }) : null
+		);
+	}
+
+	/** The result's reliability with one side moved to `pin`. */
+	#tierAt(side: Side, pin: Period): Tier | null {
+		const other = side === 'from' ? 'to' : 'from';
+		const r = this.#better({
+			[side]: this.#sideAt(side, pin),
+			[other]: this.#sideAt(other, this.pin(other))
+		} as Pick<ConversionRequest, Side>);
+		return r.ok ? r.tier : null;
+	}
+
+	/** A pinned year in a period with months: they are offered, and rated. */
+	get needsMonthly(): boolean {
+		return this.monthsOn('from').length > 0 || this.monthsOn('to').length > 0;
+	}
+
+	/** Each month's reliability for a side's year (null: no data), as `tiersByYear` for years. */
+	monthTiers(side: Side): (Tier | null)[] | undefined {
+		const year = side === 'from' ? this.fromYear : this.toYear;
+		if (year === undefined || !this.monthly) return undefined;
+		const on = this.monthsOn(side);
+		return Array.from({ length: 12 }, (_, i) => {
+			const month = (i + 1) as Month;
+			return on.includes(month) ? this.#tierAt(side, { year, month }) : null;
+		});
+	}
+
 	/** The code `id` had in `year` (undefined: today): AFN in 1990 is AFA (Currency.eras). */
 	#eraOf(id: CurrencyId, year: Year | undefined): CurrencyId {
 		const c = this.#index.get(id);
@@ -116,9 +276,31 @@ export class ConverterState {
 	 * so its units are that year's (Afghan afghani pinned to 1990 is AFA, 1000 to today's AFN).
 	 */
 	era(side: Side): CurrencyId {
-		return side === 'from'
-			? this.#eraOf(this.from, this.fromYear)
-			: this.#eraOf(this.to, this.toYear);
+		return this.#sideAt(side, this.pin(side)).currency;
+	}
+
+	/** The currency a side's money was in `year`, following its lineage (F6). */
+	codeIn(side: Side, year: Year): CurrencyId {
+		const id = this.#eraOf(side === 'from' ? this.from : this.to, year);
+		const used = this.lineage?.resolve(id, { year });
+		return used?.ok ? used.id : id;
+	}
+
+	/** A side of the conversion as it would be at `pin`, with the code of then. */
+	#sideAt(side: Side, pin: Period | undefined): ConversionSideInput {
+		const id = side === 'from' ? this.from : this.to;
+		// A month can fall either side of a changeover in its year (Brazil, July 1994).
+		const month =
+			pin?.month && this.#index.get(id)?.eras?.find((e) => this.lineage?.inUse(e.id, pin));
+		return { currency: month ? month.id : this.#eraOf(id, pin?.year), ...(pin ? { pin } : {}) };
+	}
+
+	/** The result for a unit amount, by the chosen method, or under 'best' the more reliable. */
+	#better(sides: Pick<ConversionRequest, Side>): ConversionResult {
+		const methods: ConversionMethod[] = this.method === 'best' ? ['itc', 'cti'] : [this.method];
+		return methods
+			.map((method) => convert({ ...sides, method, amount: 1 }, this.#context()))
+			.reduce((a, b) => (compareReliability(b, a) < 0 ? b : a));
 	}
 
 	/** A catalog id for `code`: the id itself, or a pre-ISO code as shown ("RM" → "X-RM"). */
@@ -179,6 +361,10 @@ export class ConverterState {
 				problems.push({ kind: 'invalid-year', side, text: String(init[key]) });
 			}
 			this[key] = y;
+			const monthKey = side === 'from' ? 'fromMonth' : 'toMonth';
+			this[monthKey] = y === undefined || y !== init[key] ? undefined : init[monthKey];
+			const dayKey = side === 'from' ? 'fromDay' : 'toDay';
+			this[dayKey] = this[monthKey] === undefined ? undefined : init[dayKey];
 		}
 		return problems;
 	}
@@ -189,10 +375,33 @@ export class ConverterState {
 	 */
 	applyLink(p: Pick<URLSearchParams, 'get'>): LinkProblem[] {
 		const { init, problems } = ConverterState.fromSearchParams(p);
-		if (init.amount !== undefined) {
-			init.amount = editableAmount(parseCanonicalAmount(init.amount), this.locale);
-		}
-		return [...problems, ...this.apply(init)];
+		const asked = this.apply({ ...init, amount: undefined });
+		// Once the currency and year are in, so a link's 2.375 in 1950 reads £2 7s 6d.
+		if (init.amount !== undefined) this.setAmount(parseCanonicalAmount(init.amount));
+		return [...problems, ...asked];
+	}
+
+	/** Write `value` in the field last typed in, as it would be typed. */
+	setAmount(value: number) {
+		const s = this.amountStyle === 'currency' ? this.#subunits(this.edited) : undefined;
+		const old = s && isExact(value, s) ? formatSubunits(value, s, this.locale, true) : undefined;
+		this.text =
+			old && Math.abs(readSubunits(old.text, s!, this.locale) ?? value) - value < 1e-9
+				? old.text
+				: editableAmount(value, this.locale);
+	}
+
+	/** The sub-units a side's amounts are in, in its year. */
+	#subunits(side: Side): SubunitSystem | undefined {
+		return subunitsOf(this.#index.get(this.era(side)), this.pin(side)?.year);
+	}
+
+	/** Make a change that can leave "7/6" in a currency without shillings: rewritten in decimals. */
+	#keepAmount(change: () => void) {
+		const value = this.parsed;
+		change();
+		if (!Number.isNaN(value) && Number.isNaN(this.parsed))
+			this.text = editableAmount(value, this.locale);
 	}
 
 	#validYear(y: Year | undefined): Year | undefined {
@@ -203,7 +412,9 @@ export class ConverterState {
 
 	/** The typed amount as read, and whether its decimal separator had to be guessed. */
 	get reading(): ParsedAmount {
-		return readAmount(this.text, this.locale);
+		const s = this.#subunits(this.edited);
+		const value = s && readSubunits(this.text, s, this.locale);
+		return value === undefined ? readAmount(this.text, this.locale) : { value, guessed: false };
 	}
 
 	get parsed(): number {
@@ -211,16 +422,20 @@ export class ConverterState {
 	}
 
 	#request(method: ConversionMethod): Omit<ConversionRequest, 'amount'> {
-		const pin = (y?: Year) => (y === undefined ? {} : { pin: { year: y } });
 		return {
-			from: { currency: this.era('from'), ...pin(this.fromYear) },
-			to: { currency: this.era('to'), ...pin(this.toYear) },
+			from: this.#sideAt('from', this.pin('from')),
+			to: this.#sideAt('to', this.pin('to')),
 			method
 		};
 	}
 
 	#context(): ConversionContext {
-		return { snapshot: this.snapshot!, history: this.history, lineage: this.lineage };
+		return {
+			snapshot: this.snapshot!,
+			history: this.history,
+			lineage: this.lineage,
+			monthly: this.monthly
+		};
 	}
 
 	#run(method: ConversionMethod): ConversionResult {
@@ -237,12 +452,16 @@ export class ConverterState {
 		cti: this.methodMatters || this.method === 'cti' ? this.#run('cti') : undefined
 	}));
 
-	/** The method in use: the one chosen, or under 'best' the more reliable (itc on a tie). */
-	effectiveMethod: ConversionMethod = $derived.by(() => {
-		if (this.method !== 'best') return this.method;
+	/** The more reliable method here, whichever is chosen (itc on a tie). */
+	bestMethod: ConversionMethod = $derived.by(() => {
 		const { itc, cti } = this.#runs;
 		return cti && compareReliability(cti, itc) < 0 ? 'cti' : 'itc';
 	});
+
+	/** The method in use: the one chosen, or under 'best' the more reliable. */
+	effectiveMethod: ConversionMethod = $derived(
+		this.method === 'best' ? this.bestMethod : this.method
+	);
 
 	result: ConversionResult = $derived(
 		this.effectiveMethod === 'cti' ? this.#runs.cti! : this.#runs.itc
@@ -339,11 +558,10 @@ export class ConverterState {
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity
 	readonly #tierCache = new Map<string, { tiers: (Tier | null)[]; results: ConversionResult[] }>();
 
-	/** The method only matters when both the years and the currencies differ. */
+	/** The method only matters when both the periods and the currencies differ. */
 	get methodMatters(): boolean {
-		const y1 = this.fromYear ?? this.currentYear;
-		const y2 = this.toYear ?? this.currentYear;
-		return y1 !== y2 && this.from !== this.to;
+		const when = (side: Side) => periodText(this.pin(side) ?? { year: this.currentYear });
+		return when('from') !== when('to') && this.from !== this.to;
 	}
 
 	/** Amounts for both sides, regardless of which was edited. */
@@ -360,6 +578,9 @@ export class ConverterState {
 		const amounts = this.amounts;
 		if (!amounts) return '';
 		const currency = this.#index.get(this.era(side));
+		const s = this.amountStyle === 'currency' ? this.#subunits(side) : undefined;
+		const old = s && formatSubunits(amounts[side], s, this.locale);
+		if (old) return old.text;
 		return formatAmount(amounts[side], currency?.minorUnits ?? 2, this.locale);
 	}
 
@@ -370,21 +591,47 @@ export class ConverterState {
 
 	setCurrency(side: Side, id: CurrencyId) {
 		const entry = this.#index.get(id)?.familyOf ?? id;
-		if (side === 'from') this.from = entry;
-		else this.to = entry;
+		this.#keepAmount(() => {
+			if (side === 'from') this.from = entry;
+			else this.to = entry;
+		});
 	}
 
 	setYear(side: Side, year: Year | undefined) {
 		const y = this.#validYear(year);
-		if (side === 'from') this.fromYear = y;
-		else this.toYear = y;
+		this.#keepAmount(() => {
+			// A month belongs to its year.
+			if (y !== (side === 'from' ? this.fromYear : this.toYear)) this.setMonth(side, undefined);
+			if (side === 'from') this.fromYear = y;
+			else this.toYear = y;
+		});
 	}
 
-	/** F4: exchange currencies and pins; amounts travel with their currencies. */
+	/** Choose a month of the pinned year; undefined: the whole year. */
+	setMonth(side: Side, month: Month | undefined) {
+		// A day belongs to its month.
+		if (month !== (side === 'from' ? this.fromMonth : this.toMonth)) this.setDay(side, undefined);
+		if (side === 'from') this.fromMonth = month;
+		else this.toMonth = month;
+	}
+
+	/** Choose a day of the month; undefined: the whole month. */
+	setDay(side: Side, day: number | undefined) {
+		if (side === 'from') this.fromDay = day;
+		else this.toDay = day;
+	}
+
+	/**
+	 * F4: exchange currencies and pins. The typed amount stays where it was typed, so the
+	 * conversion runs the other way: 100 USD in GBP becomes 100 GBP in USD.
+	 */
 	swap() {
-		[this.from, this.to] = [this.to, this.from];
-		[this.fromYear, this.toYear] = [this.toYear, this.fromYear];
-		this.edited = this.edited === 'from' ? 'to' : 'from';
+		this.#keepAmount(() => {
+			[this.from, this.to] = [this.to, this.from];
+			[this.fromYear, this.toYear] = [this.toYear, this.fromYear];
+			[this.fromMonth, this.toMonth] = [this.toMonth, this.fromMonth];
+			[this.fromDay, this.toDay] = [this.toDay, this.fromDay];
+		});
 	}
 
 	toSearchParams(): URLSearchParams {
@@ -392,9 +639,10 @@ export class ConverterState {
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
 		const p = new URLSearchParams();
 		p.set('from', this.from);
-		if (this.fromYear !== undefined) p.set('fromYear', String(this.fromYear));
+		const [from, to] = [this.pin('from'), this.pin('to')];
+		if (from) p.set('fromYear', periodText(from));
 		p.set('to', this.to);
-		if (this.toYear !== undefined) p.set('toYear', String(this.toYear));
+		if (to) p.set('toYear', periodText(to));
 		// Canonical digits, so a link reads the same in every locale: "1.000" typed in German is
 		// 1000, which an English reader would otherwise take as 1.
 		const amount = canonicalAmount(this.parsed);
@@ -427,8 +675,12 @@ export class ConverterState {
 		for (const key of ['fromYear', 'toYear'] as const) {
 			const v = p.get(key);
 			if (v === null) continue;
-			if (/^\d{1,4}$/.test(v)) init[key] = Number(v);
-			else
+			const pin = parsePeriod(v);
+			if (pin) {
+				init[key] = pin.year;
+				if (pin.month) init[key === 'fromYear' ? 'fromMonth' : 'toMonth'] = pin.month;
+				if (pin.day) init[key === 'fromYear' ? 'fromDay' : 'toDay'] = pin.day;
+			} else
 				problems.push({ kind: 'invalid-year', side: key === 'fromYear' ? 'from' : 'to', text: v });
 		}
 		return { init, problems };

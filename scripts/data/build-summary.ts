@@ -131,7 +131,7 @@ export function buildSummary(
 			prices: sweep(c.id, () => [
 				{ currency: c.id },
 				// Its last year, the one before, or the last with prices (a last year can fall in a
-				// deferred period: Zimbabwe's dollars ended in 2009, their prices in 2007).
+				// gap: Zimbabwe's dollars ended in 2009, their prices in 2007).
 				...lastYears(c).map((y) => ({ currency: eraAt(c, y), pin: { year: y } }))
 			]),
 			// Its exchange rate that year, against the US dollar.

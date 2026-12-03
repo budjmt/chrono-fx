@@ -1,14 +1,16 @@
 <script lang="ts">
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
 	import ReferenceList from '#lib/components/References/ReferenceList.svelte';
-	import { inText, refFor } from '#lib/format/citation.js';
+	import { inText, refFor, workKey } from '#lib/format/citation.js';
 	import type { LineageLink, Reference } from '#lib/domain/types.js';
 	import type { EconomyId, Source, Step, Tier } from '#lib/domain/types.js';
 	import { displayCode as dc } from '#lib/data/catalog.js';
-	import { formatDate } from '#lib/domain/period.js';
+	import { formatDate, formatPeriod } from '#lib/domain/period.js';
 	import { formatAmount } from '#lib/format/number.js';
 	import { resultSummary, stepReasons, type WhyContext } from '#lib/format/why.js';
 	import WhyList from '#lib/components/primitives/WhyList.svelte';
+	import CurrencyLink from '#lib/components/primitives/CurrencyLink.svelte';
+	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
 
 	interface Props {
 		steps: Step[];
@@ -34,36 +36,37 @@
 	);
 	const summary = $derived(resultSummary(asResult, why));
 
+	const MEASURES = {
+		consumer: 'consumer prices',
+		wholesale: 'wholesale prices',
+		'exchange-rate': 'prices, judged by the exchange rate'
+	};
 	const tierColor = (t: Tier) => `var(--tier-${t.toLowerCase()})`;
 	/** Bold the weakest steps only when the steps' tiers actually differ. */
 	const mixed = $derived(new Set(steps.map((s) => s.tier)).size > 1);
 	const sourceName = (id: string) => sources.find((s) => s.id === id)?.name ?? id;
 
 	// APA author–date citations, each linking to the reference list below the steps.
-	const anchor = (key: string) => `ref-${key.replace(/[^a-z0-9]+/gi, '-')}`;
+	// One entry per work, however many steps cite it.
+	const anchor = (ref: Reference) => `ref-${workKey(ref).replace(/[^a-z0-9]+/gi, '-')}`;
 	const sourceRef = (id: string) => {
 		const s = sources.find((x) => x.id === id);
 		return s && refFor(s);
 	};
-	const linkKey = (l: LineageLink) => l.url ?? l.citation;
 	const linkRef = (l: LineageLink) => refFor({ name: l.citation, url: l.url ?? '', ref: l.ref });
 	const references = $derived.by(() => {
 		// A local, non-reactive accumulator inside $derived.
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
 		const out = new Map<string, { id: string; ref: Reference }>();
+		const add = (ref: Reference | undefined) => {
+			if (ref && !out.has(workKey(ref))) out.set(workKey(ref), { id: anchor(ref), ref });
+		};
 		for (const step of steps) {
 			if (step.operation === 'fx' || step.operation === 'inflate')
-				for (const id of step.sources) {
-					const ref = sourceRef(id);
-					if (ref) out.set(id, { id: anchor(id), ref });
-				}
+				for (const id of step.sources) add(sourceRef(id));
 			if (step.operation === 'redenominate') {
-				const ref = linkRef(step.link);
-				if (ref) out.set(linkKey(step.link), { id: anchor(linkKey(step.link)), ref });
-				for (const extra of step.link.seeAlso ?? []) {
-					const k = extra.url ?? extra.title;
-					out.set(k, { id: anchor(k), ref: extra });
-				}
+				add(linkRef(step.link));
+				for (const extra of step.link.seeAlso ?? []) add(extra);
 			}
 		}
 		return [...out.values()];
@@ -89,7 +92,10 @@
 	{@const shown = ids.filter((id) => id !== 'definition')}
 	{@const cited = shown.filter((id) => sourceRef(id))}
 	{#if cited.length}<span class="cites">
-			({#each cited as id, i (id)}{#if i > 0};&nbsp;{/if}<a class="cite" href="#{anchor(id)}">
+			({#each cited as id, i (id)}{#if i > 0};&nbsp;{/if}<a
+					class="cite"
+					href="#{anchor(sourceRef(id)!)}"
+				>
 					{inText(sourceRef(id)!)}
 				</a>{/each})
 		</span>{/if}{#each shown.filter((id) => !sourceRef(id)) as id (id)}&nbsp;{sourceName(id)}{/each}
@@ -106,7 +112,7 @@
 		<div class="adjusted">
 			<p class="adjusted-title">Data adjusted</p>
 			<ul>
-				{#each notes as n (n)}<li>{n}</li>{/each}
+				{#each notes as n (n)}<li><CurrencyText text={n} /></li>{/each}
 			</ul>
 		</div>
 	{/if}
@@ -154,12 +160,20 @@
 				>
 					{#if step.operation === 'fx'}
 						<p>
-							Convert <span class="ccy">{dc(step.from)}</span> →
-							<span class="ccy">{dc(step.to)}</span>
+							Convert <span class="ccy"><CurrencyLink id={step.from} text={dc(step.from)} /></span>
+							→
+							<span class="ccy"><CurrencyLink id={step.to} text={dc(step.to)} /></span>
 							at
-							{step.period === 'current' ? 'the current' : `the ${step.period.year} average`} rate:
-							<code>1 {dc(step.from)} = {fmtRate(step.rate)} {dc(step.to)}</code>
-							{#if step.via}<span class="muted">(cross rate via {step.via})</span>{/if}
+							{step.period === 'current'
+								? 'the current'
+								: `the ${formatPeriod(step.period)} average`} rate:
+							<code>
+								1 <CurrencyLink id={step.from} text={dc(step.from)} /> = {fmtRate(step.rate)}
+								<CurrencyLink id={step.to} text={dc(step.to)} />
+							</code>
+							{#if step.via}<span class="muted">
+									(cross rate via <CurrencyLink id={step.via} text={step.via} />)
+								</span>{/if}
 						</p>
 						<p class="meta">
 							{@render cites(step.sources)}{#if step.date}, observed <time
@@ -170,11 +184,34 @@
 								</time>{/if}
 							{@render stepBadge(step, i)}
 						</p>
+						{#if step.yearly?.length && step.period !== 'current'}
+							<p class="note">
+								No monthly rate for <CurrencyText text={andList(step.yearly.map(dc))} />: its
+								average for {step.period.year} stands in.
+							</p>
+						{/if}
+						{#if step.wholeMonth?.length && step.period !== 'current'}
+							<p class="note">
+								No daily rate for <CurrencyText text={andList(step.wholeMonth.map(dc))} />: its rate
+								for {formatPeriod({ year: step.period.year, month: step.period.month })} stands in.
+							</p>
+						{/if}
 						{@render adjustments(step.notes)}
 					{:else if step.operation === 'inflate'}
 						<p>
-							{step.factor >= 1 ? 'Inflate' : 'Deflate'} by {economyName(step.economy)} consumer prices,
-							<strong>{step.fromYear} → {step.toYear}</strong>:
+							{step.factor >= 1 ? 'Inflate' : 'Deflate'} by {economyName(step.economy)}
+							{MEASURES[step.measures ?? 'consumer']},
+							<strong>
+								{formatPeriod({
+									year: step.fromYear,
+									month: step.fromMonth,
+									day: step.fromDay
+								})} → {formatPeriod({
+									year: step.toYear,
+									month: step.toMonth,
+									day: step.toDay
+								})}
+							</strong>:
 							<code>× {fmtRate(step.factor)}</code>
 						</p>
 						<p class="meta">
@@ -198,9 +235,10 @@
 					{:else if step.operation === 'redenominate'}
 						<p>
 							{step.link.from === step.from ? 'Redenominate' : 'Express in'}
-							<span class="ccy">{dc(step.from)}</span> → <span class="ccy">{dc(step.to)}</span> at
-							the fixed ratio
-							<code>{ratio(step.from, step.to, step.rate)}</code>
+							<span class="ccy"><CurrencyLink id={step.from} text={dc(step.from)} /></span> →
+							<span class="ccy"><CurrencyLink id={step.to} text={dc(step.to)} /></span>
+							at the fixed ratio
+							<code><CurrencyText text={ratio(step.from, step.to, step.rate)} /></code>
 							<span class="muted">
 								(<time datetime={step.link.date} title={step.link.date}>
 									{formatDate(step.link.date, locale)}
@@ -210,11 +248,11 @@
 						<p class="meta">
 							{#if linkRef(step.link)}
 								<span class="cites">
-									(<a class="cite" href="#{anchor(linkKey(step.link))}">
+									(<a class="cite" href="#{anchor(linkRef(step.link)!)}">
 										{inText(linkRef(step.link)!)}
 									</a>{#each step.link.seeAlso ?? [] as extra (extra.url ?? extra.title)};&nbsp;<a
 											class="cite"
-											href="#{anchor(extra.url ?? extra.title)}"
+											href="#{anchor(extra)}"
 										>
 											{inText(extra)}
 										</a>{/each})
@@ -224,10 +262,14 @@
 							{/if}
 							{@render stepBadge(step, i)}
 						</p>
-						{#if step.link.note}<p class="note">{step.link.note}</p>{/if}
+						{#if step.link.note}<p class="note">
+								<CurrencyText text={step.link.note} near={[step.from, step.to]} />
+							</p>{/if}
 					{:else if step.operation === 'identity'}
 						<p>
-							Same currency (<span class="ccy">{dc(step.currency)}</span>) — no conversion needed.
+							Same currency (<span class="ccy">
+								<CurrencyLink id={step.currency} text={dc(step.currency)} />
+							</span>) — no conversion needed.
 						</p>
 					{/if}
 				</li>
@@ -331,8 +373,8 @@
 		font-family: var(--font);
 		font-size: 0.78rem;
 		font-weight: 500;
-		/* In the result's tier colour, like the badge beside it. */
-		color: var(--t, var(--tier-c));
+		/* In the result's tier colour, like the badge beside it, darker to read on its tint. */
+		color: color-mix(in srgb, var(--t, var(--tier-c)) 85%, var(--text));
 		background: color-mix(in srgb, var(--t, var(--tier-c)) 12%, var(--surface));
 		padding: 0.1rem 0.45rem;
 		border-left: 3px solid var(--t, var(--tier-c));

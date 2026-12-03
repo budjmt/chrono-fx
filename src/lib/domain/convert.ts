@@ -1,7 +1,7 @@
-import { annualCrossRate, currentCrossRate } from './fx.js';
-import { latestYear, priceRatio } from './inflation.js';
-import { invertSteps, linkYear, redenominate, inUseAt, type Lineage } from './lineage.js';
-import { yearOf as isoYear, yearOfWhen, type When } from './period.js';
+import { currentCrossRate, pastCrossRate } from './fx.js';
+import { latestYear, pricePeriod, priceRatio } from './inflation.js';
+import { invertSteps, linkYear, redenominate, type Lineage } from './lineage.js';
+import { yearOf as isoYear, sameWhen, yearOfWhen, type When } from './period.js';
 import { worstTier } from './reliability.js';
 import type {
 	ConversionFailure,
@@ -12,6 +12,8 @@ import type {
 	EconomyId,
 	History,
 	LineageLink,
+	Monthly,
+	Period,
 	RateSnapshot,
 	SourceId,
 	Step,
@@ -24,6 +26,8 @@ export interface ConversionContext {
 	/** Needed once a year is pinned or a historical currency is involved; undefined while loading. */
 	history?: History;
 	lineage?: Lineage;
+	/** Needed once a month is pinned. */
+	monthly?: Monthly;
 }
 
 type Fail = { ok: false } & ConversionFailure;
@@ -33,9 +37,11 @@ const nowYear = (ctx: ConversionContext): Year => isoYear(ctx.snapshot.date);
 
 /** A pin in the current year (or later) means "now": current rates, latest price data. */
 export function whenOf(side: ConversionSideInput, ctx: ConversionContext): When {
-	const y = side.pin?.year;
-	return y === undefined || y >= nowYear(ctx) ? 'now' : y;
+	return !side.pin || side.pin.year >= nowYear(ctx) ? 'now' : side.pin;
 }
+
+/** Where a failure is about a period: its year, and its month and day if it has them. */
+const at = (w: When, ctx: ConversionContext): Period => (w === 'now' ? { year: nowYear(ctx) } : w);
 
 const yearOf = (w: When, ctx: ConversionContext): Year => yearOfWhen(w, nowYear(ctx));
 
@@ -46,38 +52,6 @@ function factorOf(steps: Step[]): number {
 		else if (s.operation === 'inflate') f *= s.factor;
 	}
 	return f;
-}
-
-function deferredReason(ctx: ConversionContext, id: CurrencyId): Fail | undefined {
-	const c = ctx.lineage?.currency(id);
-	const economy = c?.economy;
-	const message = economy && ctx.history?.deferred[economy];
-	if (!message) return undefined;
-	// A deferral can cover only some years (Zimbabwe 2008–2018): currencies outside them are fine.
-	const from = ctx.history?.deferredFrom?.[economy];
-	if (from !== undefined && (c?.validTo ?? Infinity) <= from) return undefined;
-	const until = ctx.history?.deferredUntil?.[economy];
-	if (until !== undefined && (c?.validFrom ?? -Infinity) > until) return undefined;
-	return { ok: false, reason: 'deferred', currency: id, message };
-}
-
-/**
- * Why the lineage stops at `id`: a link from here that isn't for converting may lead into a
- * deferred currency (YUN onwards from YUD; the 1994 dinar back from YUM).
- */
-function blockedBy(
-	ctx: ConversionContext,
-	id: CurrencyId,
-	direction: 'forward' | 'back'
-): Fail | undefined {
-	const own = deferredReason(ctx, id);
-	if (own) return own;
-	for (const l of ctx.lineage?.links ?? []) {
-		if (!l.informational || (direction === 'forward' ? l.from : l.to) !== id) continue;
-		const d = deferredReason(ctx, direction === 'forward' ? l.to : l.from);
-		if (d) return d;
-	}
-	return undefined;
 }
 
 /** The currency in use at `when` that `id` turns into (or came from), with unit steps. */
@@ -95,17 +69,7 @@ function resolveAt(
 	if (!c) return { ok: false, reason: 'unknown-currency', currency: id };
 	const r = ctx.lineage.resolve(id, when, prefer);
 	if (!r.ok) {
-		const year = yearOf(when, ctx);
-		const direction = year > (c.validTo ?? Infinity) ? 'forward' : 'back';
-		let end = id;
-		for (let guard = 0; guard < 50; guard++) {
-			const link = ctx.lineage.next(end, direction, prefer);
-			if (!link) break;
-			end = direction === 'forward' ? link.to : link.from;
-		}
-		return (
-			blockedBy(ctx, end, direction) ?? { ok: false, reason: 'not-in-use', currency: id, year }
-		);
+		return { ok: false, reason: 'not-in-use', currency: id, ...at(when, ctx) };
 	}
 	return { ok: true, id: r.id, steps: r.steps };
 }
@@ -121,22 +85,21 @@ function fxAt(ctx: ConversionContext, a: CurrencyId, b: CurrencyId, when: When):
 		return { ok: true, id: b, steps: [cross.step] };
 	}
 	if (!ctx.history) return { ok: false, reason: 'history-loading' };
-	for (const id of [a, b]) {
-		const d = deferredReason(ctx, id);
-		if (d) return d;
-	}
-	const cross = annualCrossRate(ctx.history, a, b, when);
+	const cross = pastCrossRate(ctx.history, a, b, when, ctx.monthly);
 	if (!cross.ok)
-		return { ok: false, reason: 'no-history-rate', currency: cross.missing, year: when };
+		return { ok: false, reason: 'no-history-rate', currency: cross.missing, ...at(when, ctx) };
 	return { ok: true, id: b, steps: [cross.step] };
 }
+
+/** An index that ends this many years before now is no longer a fair stand-in for today's prices. */
+const STALE_AFTER = 2;
 
 interface Segment {
 	currency: CurrencyId;
 	economy: EconomyId;
 	proxy: boolean;
-	from: Year;
-	to: Year;
+	from: Period;
+	to: Period;
 	/** Unit changes at the end of this segment. */
 	links: { link: LineageLink; direction: 'forward' | 'back' }[];
 }
@@ -155,17 +118,20 @@ function travel(
 ): Leg {
 	const y1 = yearOf(from, ctx);
 	const y2 = yearOf(to, ctx);
-	if (y1 === y2 && from === to) return { ok: true, id: start, steps: [] };
+	if (sameWhen(from, to)) return { ok: true, id: start, steps: [] };
 	if (!ctx.lineage || !ctx.history) return { ok: false, reason: 'history-loading' };
 	const { lineage, history } = ctx;
-	const direction = y2 >= y1 ? 'forward' : 'back';
+	// Within a year, two months (or a month and the year) are told apart by the currency.
+	const direction =
+		y1 === y2 ? (lineage.place(start, to) < 0 ? 'back' : 'forward') : y2 > y1 ? 'forward' : 'back';
 	const lo = Math.min(y1, y2);
 	const hi = Math.max(y1, y2);
 
 	// 1. Walk the lineage, cutting the span into segments at each changeover.
 	const segments: Segment[] = [];
 	let cur = start;
-	let y = y1;
+	const end: Period = to === 'now' ? { year: y2 } : to;
+	let y: Period = from === 'now' ? { year: y1 } : from;
 	for (let guard = 0; guard < 50; guard++) {
 		const c = lineage.currency(cur);
 		if (!c) return { ok: false, reason: 'unknown-currency', currency: cur };
@@ -176,29 +142,21 @@ function travel(
 			economy: c.economy,
 			proxy: !!c.economyProxy,
 			from: y,
-			to: y2,
+			to: end,
 			links: []
 		};
-		if (inUseAt(c, to)) {
+		if (lineage.inUse(cur, to)) {
 			segments.push(seg);
 			break;
 		}
 		const link = lineage.next(cur, direction, prefer);
-		if (!link)
-			return (
-				blockedBy(ctx, cur, direction) ?? {
-					ok: false,
-					reason: 'not-in-use',
-					currency: start,
-					year: y2
-				}
-			);
-		const at = Math.min(hi, Math.max(lo, linkYear(link)));
-		seg.to = at;
+		if (!link) return { ok: false, reason: 'not-in-use', currency: start, ...at(to, ctx) };
+		const year = Math.min(hi, Math.max(lo, linkYear(link)));
+		seg.to = { year };
 		seg.links.push({ link, direction });
 		segments.push(seg);
 		cur = direction === 'forward' ? link.to : link.from;
-		y = at;
+		y = { year };
 	}
 
 	// 2. Merge neighbouring segments in the same economy (ARL→ARP→ARA→ARS is all Argentina).
@@ -219,34 +177,40 @@ function travel(
 		let a = s.from;
 		let b = s.to;
 		let latest = false;
+		/** Years of price changes left out, when the index ended long before now. */
+		let stale = 0;
 		// "Now" means the latest year the economy has data for.
 		const newest = latestYear(history, s.economy);
 		if (newest !== undefined) {
-			if (isLast && to === 'now' && b > newest) [b, latest] = [newest, true];
-			if (isFirst && from === 'now' && a > newest) [a, latest] = [newest, true];
+			if (isLast && to === 'now' && b.year > newest) [b, latest] = [{ year: newest }, true];
+			if (isFirst && from === 'now' && a.year > newest) [a, latest] = [{ year: newest }, true];
 		}
-		if (a !== b) {
-			const deferred = history.deferred[s.economy];
-			const deferredFrom = history.deferredFrom?.[s.economy] ?? -Infinity;
-			const deferredUntil = history.deferredUntil?.[s.economy] ?? Infinity;
-			if (deferred && Math.max(a, b) >= deferredFrom && Math.min(a, b) <= deferredUntil)
-				return { ok: false, reason: 'deferred', currency: s.currency, message: deferred };
-			const r = priceRatio(history, s.economy, a, b);
+		if (latest && nowYear(ctx) - newest! > STALE_AFTER) stale = nowYear(ctx) - newest!;
+		// Without a monthly index here, a month is as good as its year.
+		a = pricePeriod(ctx.monthly, s.economy, a);
+		b = pricePeriod(ctx.monthly, s.economy, b);
+		if (!sameWhen(a, b) || stale) {
+			const r = priceRatio(history, s.economy, a, b, ctx.monthly);
 			if (!r.ok)
 				return {
 					ok: false,
 					reason: 'no-price-index',
 					economy: s.economy,
-					from: a,
-					to: b,
+					from: a.year,
+					to: b.year,
 					missing: r.missing
 				};
 			steps.push({
 				operation: 'inflate',
 				currency: s.currency,
 				economy: s.economy,
-				fromYear: a,
-				toYear: b,
+				fromYear: a.year,
+				toYear: b.year,
+				...(a.month ? { fromMonth: a.month } : {}),
+				...(b.month ? { toMonth: b.month } : {}),
+				...(a.day ? { fromDay: a.day } : {}),
+				...(b.day ? { toDay: b.day } : {}),
+				...(r.measures ? { measures: r.measures } : {}),
 				factor: r.factor,
 				sources: r.sources as SourceId[],
 				interpolated: r.interpolated,
@@ -254,7 +218,8 @@ function travel(
 				basis: r.basis,
 				...(latest ? { latest } : {}),
 				...(s.proxy ? { proxy: true } : {}),
-				tier: s.proxy ? worstTier([r.tier, 'C']) : r.tier
+				...(stale ? { stale } : {}),
+				tier: stale ? 'D' : s.proxy ? worstTier([r.tier, 'C']) : r.tier
 			});
 		}
 		for (const { link, direction: d } of s.links) steps.push(redenominate(link, d));
@@ -273,17 +238,11 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 	if (!Number.isFinite(req.amount)) return { ok: false, reason: 'invalid-amount' };
 	const w1 = whenOf(req.from, ctx);
 	const w2 = whenOf(req.to, ctx);
+	if (!ctx.monthly && [w1, w2].some((w) => w !== 'now' && w.month))
+		return { ok: false, reason: 'history-loading' };
 	const X = req.from.currency;
 	const Z = req.to.currency;
 	const family = (id: CurrencyId) => ctx.lineage?.family(id);
-
-	// Deferred economies (M6) are refused up front rather than failing somewhere in the lineage.
-	if (ctx.history && (w1 !== 'now' || w2 !== 'now')) {
-		for (const id of [X, Z]) {
-			const d = deferredReason(ctx, id);
-			if (d) return d;
-		}
-	}
 
 	const steps: Step[] = [];
 	const take = (leg: Leg) => {
@@ -319,6 +278,9 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		if (moved.id !== Z) {
 			const back = resolveAt(ctx, Z, w2, family(moved.id));
 			if (!back.ok) return back;
+			// Both can be in use in the year of a changeover (the dinars of 1989 and 1990).
+			const f = take(fxAt(ctx, moved.id, back.id, w2));
+			if (f) return f;
 			steps.push(...invertSteps(back.steps));
 		}
 	}

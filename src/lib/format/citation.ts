@@ -113,3 +113,19 @@ export function inText(r: Reference): string {
 export function sortKey(r: Reference): string {
 	return (r.author ?? r.title).replace(/^The /, '').toLowerCase();
 }
+
+/**
+ * What makes two references the same work, however they are cited: the article or file they link
+ * to, whatever its section or page; or the author and title, for a site's front page (several
+ * data sets are cited with one) and for works not online.
+ */
+export function workKey(r: Reference): string {
+	const url = r.url && !r.url.startsWith('#') ? new URL(r.url) : undefined;
+	if (url && (url.pathname.length > 1 || url.search))
+		return `${url.hostname.replace(/^www\./, '')}${decodeURIComponent(url.pathname).replace(/\/$/, '')}${url.search}`;
+	return `${r.author ?? ''}|${r.title}`.toLowerCase();
+}
+
+/** The references without repeats of a work; the first citation of each stands. */
+export const uniqueWorks = (refs: readonly Reference[]): Reference[] =>
+	[...new Map([...refs].reverse().map((r) => [workKey(r), r] as const)).values()].reverse();

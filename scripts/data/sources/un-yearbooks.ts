@@ -6,6 +6,8 @@
  * Each run is chained into the main series where the two overlap (scripts/data/build-history.ts,
  * fillGaps), so only year-on-year movements matter, not the base.
  */
+import { yearMean } from '../monthly.js';
+import { YU_PRICES } from './hyperinflations.js';
 import type { Tier } from '../../../src/lib/domain/types.js';
 
 export interface YearbookCpi {
@@ -70,19 +72,21 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		area: 'YU',
 		source: 'panic-2023',
 		where: 'table 5 (monthly retail prices)',
-		values: { 1989: 0.25865, 1990: 1.8263, 1991: 3.9738 },
-		separate: [1989, 1991],
+		values: {
+			1989: 0.25865,
+			...Object.fromEntries([1990, 1991, 1992, 1993, 1994].map((y) => [y, yearMean(YU_PRICES, y)!]))
+		},
+		separate: [1989, 1994],
 		tier: () => 'D',
 		scope: (y) =>
-			`Yearly average of the official monthly index. The step from 1989 to 1990 (×7.06) is our estimate from the OECD’s monthly figures, within about 3%.${y === 1991 ? ' The federation was breaking up during 1991; the source doesn’t say which republics the index covers.' : ''}`
+			`Yearly average of the official monthly index. The step from 1989 to 1990 (×7.06) is our estimate from the OECD’s monthly figures, within about 3%.${y === 1991 ? ' The federation was breaking up during 1991; the source doesn’t say which republics the index covers.' : y > 1991 ? ' From 1992 it covers Serbia and Montenegro.' : ''}`
 	},
 	{
 		// 1956–62 are the 1965 survey's table V (1960 = 100, a worker's family of four), divided by 2.8:
 		// it has 126 and 140 for 1963 and 1964, where the later series has 45 and 50.
 		// Cost of living, total, 1969 = 100 in the other three surveys: 1963–67 from the 1972 one, 1968–77
 		// from 1981's and 1978–89 from 1990's. They agree in the years they share except 1971 (129
-		// provisional, then 128). No database covers Yugoslavia. 1990 and 1991 follow below; 1992 on
-		// is deferred (M6).
+		// provisional, then 128). No database covers Yugoslavia. 1990 to 1994 are above.
 		area: 'YU',
 		source: 'oecd-yugoslavia',
 		where: 'cost of living, total (surveys of 1972, 1981 and 1990, 1969 = 100)',
@@ -157,8 +161,9 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		area: 'DE',
 		source: 'reichsamt-1925',
 		where: 'table I, p. 5 (cost of living, 1913/14 = 1)',
-		values: { 1913: 1, 1920: 10.44, 1921: 13.37, 1922: 150.36 },
-		separate: [1920, 1922],
+		// 1923 is the mean of the twelve months (p. 33): most of it is November's and December's.
+		values: { 1913: 1, 1920: 10.44, 1921: 13.37, 1922: 150.36, 1923: 158.97e9 },
+		separate: [1920, 1923],
 		tier: () => 'B',
 		scope: (y) =>
 			y === 1920 ? 'An average of February to December, when the index began.' : undefined
@@ -206,7 +211,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 	},
 	{
 		// Yearly changes of +44,069% (1993), +780% (1994) and −12% (1995), as an index on 1995 = 100.
-		// The report's +73,109% for 1992 starts from 1991's Yugoslav dinar (deferred).
+		// The report's +73,109% for 1992 starts from 1991's Yugoslav dinar.
 		// Constant units: 10,000 of the first dinar became one new one in 1994, 100 of those a mark.
 		// A check in Deutsche Marks: from 1991 to 1995 prices rise about threefold, as in a siege.
 		area: 'BA',
@@ -594,11 +599,46 @@ export const EXPAT =
  *   - Iraq: 1960–1978 on its own base (1975 ≈ 100), 1990 on at 2010 = 100. ESCWA fills to 1987.
  *   - Djibouti: 1979–1987 (1987 = 123) doesn't fit the expatriate index from 1989 (IMF CR 96/44)
  *     and the WEO, chained at 2000; nothing covers 1988.
- *   - Zimbabwe: the index up to 2007 is in Zimbabwe dollars; from 2009 to 2018 prices were in US
- *     dollars, and from 2019 in the new dollar.
+ *   - Zimbabwe: the index up to 2007 is in Zimbabwe dollars, and from 2009 in US dollars. The two are
+ *     joined below (CPI_JOINS).
  */
 export const CPI_BREAKS: Record<string, number[]> = {
 	IQ: [1990],
 	DJ: [1989],
-	ZW: [2019]
+	ZW: [2009]
+};
+
+/**
+ * Breaks bridged by an estimate: prices in year `years[1]` were `ratio` times those of `years[0]`,
+ * in one unit throughout. Conversions across it are rated D and show the note.
+ */
+export interface CpiJoin {
+	at: number;
+	years: [from: number, to: number];
+	ratio: number;
+	note: string;
+}
+
+/**
+ * Zimbabwe, 1996 to 2011, through US dollars. In 1996 the market set the rate (10.0137 per US
+ * dollar), and from 2009 prices were in US dollars, so what is missing is how far dollar prices rose.
+ * Three estimates (2011 / 1996):
+ *   - 1.39: price levels relative to the United States (World Bank PA.NUS.PPP × 2,498.7242: 0.5383
+ *     and 0.5201), times US consumer prices (71.93 and 103.16). Used: it is the middle one.
+ *   - 2.01: GDP in current over constant US dollars (World Bank).
+ *   - 0.77: the household consumption deflator in US dollars (Penn World Table 11.0).
+ * The anchor is before 2001: from then official prices and market rates part, and price levels
+ * taken from them (the 2005 survey's among them) are several times out.
+ */
+const ZW_DOLLAR_PRICES = (0.5201 / 0.5383) * (103.1568 / 71.9312);
+/** First dollars in a US dollar from 2009: three redenominations, then 250 to 1. */
+const ZW_UNITS = 1000 * 1e10 * 1e12 * 250;
+
+export const CPI_JOINS: Record<string, CpiJoin> = {
+	ZW: {
+		at: 2009,
+		years: [1996, 2011],
+		ratio: (ZW_DOLLAR_PRICES * ZW_UNITS) / 10.0137,
+		note: 'No index spans the end of the old Zimbabwean dollar. Prices before 2008 are joined to those from 2009 by an estimate: between 1996, when the market set the exchange rate, and 2011, prices in US dollars rose 39%, going by the World Bank’s price levels. Other estimates run from a fall of 23% to a doubling, so a result across 2008 could be out by half.'
+	}
 };

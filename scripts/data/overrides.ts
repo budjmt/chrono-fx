@@ -567,14 +567,31 @@ export const formerNames = (territory: string): string[] =>
 	(FORMER_NAMES[territory] ?? []).flatMap((e) => e.names);
 
 /**
- * Pounds divided into 20 shillings (pre-decimal), by currency: the subdivision as the source
- * states it, and the last pre-decimal year (undefined: throughout the currency's life). The app
- * shows amounts in decimal pounds, so the UI says how they were written at the time. Currencies
+ * Currencies once divided into shillings or annas: the subdivision as the source states it, and
+ * the last pre-decimal year (undefined: throughout the currency's life). Currencies
  * whose article doesn't state their own subdivision are left out (the South African pound's only
  * describes sterling's; the Jamaican pound's only implies it; Saint Helena's gives no year).
  */
 const TWELVE = '£1 = 20 shillings = 240 pence';
+const ANNAS = '1 rupee = 16 annas = 192 pies';
 export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; cite: Citation }> = {
+	// The first decimal coins came on 1 April 1957 and in January 1961.
+	INR: {
+		until: 1956,
+		subdivision: ANNAS,
+		cite: wiki('Anna (coin)', [
+			'It was subdivided into four pices or twelve pies (thus there were 192 pies in a rupee).',
+			'The anna was demonetised as a currency unit when India decimalised its currency in 1957, followed by Pakistan in 1961.'
+		])
+	},
+	PKR: {
+		until: 1960,
+		subdivision: ANNAS,
+		cite: wiki('Pakistani rupee', [
+			'Like the Indian rupee, it was originally divided into 16 annas, each of 4 pice or 12 pie.',
+			'In January 1961, the currency was decimalised, with the rupee subdivided into 100 pice'
+		])
+	},
 	GBP: {
 		until: 1970,
 		subdivision: TWELVE,
@@ -777,7 +794,7 @@ export const ARTICLES: Record<string, Citation> = {
 		'the hard bolívar (bolívar fuerte in Spanish, sign: Bs.F, code: VEF) replaced the original bolívar'
 	),
 	ZMK: wiki('Zambian kwacha', 'In 2013, a new, redenominated kwacha was introduced.'),
-	ZRN: wiki('Zairean zaire', 'nouveau zaïre (1993–1998, ZRN)'),
+	ZRN: wiki('Zaire (currency)', 'nouveau zaïre (1993–1998, ZRN)'),
 	AFA: wiki('Afghan afghani', 'The original afghani (ISO 4217 code: AFA) was introduced in 1923'),
 	ARL: wiki('Argentine peso ley', 'The peso ley 18.188 (ARY; unofficially ARL'),
 	ARM: wiki(
@@ -945,8 +962,13 @@ export const ARTICLES: Record<string, Citation> = {
 		'Venezuelan bolívar',
 		'On 20 August 2018, the Maduro government launched the new sovereign bolívar currency, with Bs.S 1 worth Bs.F 100,000.'
 	),
+	'X-SYP-1948': wiki(
+		'Syrian pound',
+		'In August 2025, it was announced that the Syrian government would revalue the currency by removing two zeros and issuing new banknotes by December.'
+	),
 	'X-ZWN': zimDollar,
 	'X-ZWL-2009': zimDollar,
+	'X-USD-ZW': zimDollar,
 	ZWD: zimDollar,
 	ZWR: zimDollar,
 	ZWL: wiki(
@@ -1145,13 +1167,114 @@ const escudo = (quote: string | string[]): CuratedNotation => ({
 	cite: wiki('Cifrão', quote)
 });
 
-/** Exceptions to the notation CLDR gives a currency's home, and signs the app draws itself. */
+/**
+ * Exceptions to the notation CLDR gives a currency's home, the rules central banks set for their
+ * signs, and signs the app draws itself.
+ */
 export interface CuratedNotation extends Notation {
 	/** See Currency.drawn. */
 	drawn?: string;
 	cite: Citation;
 }
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	SAR: {
+		position: 'before',
+		space: true,
+		cite: {
+			citation: 'Saudi Central Bank, Saudi Riyal Symbol Guidelines, p. 17',
+			url: 'https://www.sama.gov.sa/ar-sa/Currency/SRS/Documents/Guidelines.pdf',
+			quote: [
+				'The symbol should be positioned to the left of the numeral.',
+				'A space is required between the symbol and the numeral.'
+			]
+		}
+	},
+	OMR: {
+		position: 'before',
+		space: true,
+		cite: {
+			citation: 'Central Bank of Oman, Omani Rial Symbol Guidelines, p. 16',
+			url: 'https://cbo.gov.om/Style%20Library/CBO/downloads/The%20Omani%20Rial%20symbol%20Guideline.pdf',
+			quote: [
+				'The symbol should be positioned to the left of the numeral',
+				'A space is required between the symbol and the numeral'
+			]
+		}
+	},
+	AED: {
+		position: 'before',
+		space: true,
+		cite: {
+			citation: 'Central Bank of the UAE, Dirham Currency Symbol Guideline',
+			url: 'https://www.centralbank.ae/media/jlhi41xu/dirham_currency_symbol_guideline_english.pdf',
+			quote: [
+				'The symbol should be positioned to the left of the numeral.',
+				'Sufficient space is required between the symbol and the numeral.'
+			]
+		}
+	},
+	MVR: {
+		// The guideline states the side; its examples show the space.
+		position: 'before',
+		space: true,
+		cite: {
+			citation: 'Maldives Monetary Authority, Usage Guideline for Maldivian Rufiyaa Symbol, p. 2',
+			url: 'https://www.mma.gov.mv/files/currency/Currency%20Symbol%20Guideline.pdf',
+			quote: 'the symbol should always be positioned to the left of the numeric figure.'
+		}
+	},
+	TRY: {
+		// ₺ goes flush; no `space: false`, as the earlier TL and YTL are letters and take one.
+		position: 'before',
+		cite: {
+			citation:
+				'Central Bank of the Republic of Türkiye, “TL Simgesi” (frequently asked questions)',
+			url: 'https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Banka+Hakkinda/Sikca+Sorulan+Sorular/TL+Simgesi',
+			quote:
+				'Uluslararası uygulamalara paralel olarak simge, rakamın (parasal tutarın) solunda ve boşluk bırakılmadan kullanılır.'
+		}
+	},
+	ILS: {
+		// CLDR's Hebrew pattern has a space.
+		position: 'before',
+		space: false,
+		cite: wiki(
+			'Shekel sign',
+			'the sign should be written to the left of the number without a space between them'
+		)
+	},
+	IDR: {
+		position: 'before',
+		space: false,
+		cite: wiki('Indonesian rupiah', [
+			'Its symbol, Rp, is placed before the amount.',
+			'In Indonesian writing, the symbol has no full stop or intervening space'
+		])
+	},
+	'X-IDR-1946': {
+		position: 'before',
+		space: false,
+		cite: wiki('Indonesian rupiah', [
+			'Its symbol, Rp, is placed before the amount.',
+			'In Indonesian writing, the symbol has no full stop or intervening space'
+		])
+	},
+	// Written the French way, not as CLDR's Arabic patterns for today's countries have it.
+	'X-DZF-1848': {
+		position: 'after',
+		space: true,
+		cite: wiki('Algerian franc', 'It was equivalent to the French franc')
+	},
+	'X-DZF': {
+		position: 'after',
+		space: true,
+		cite: wiki('Algerian franc', 'It was equivalent to the French franc')
+	},
+	KMF: {
+		position: 'after',
+		space: true,
+		cite: wiki('Comorian franc', 'Aluminium 1 FC, 2 FC, and 5 FC')
+	},
 	// CLDR gives the escudo's "$" separator for Portugal and Cape Verde; their former colonies'
 	// escudos were written the same way.
 	CVE: escudo('is the official sign of the Cape Verdean escudo (ISO 4217: CVE)'),

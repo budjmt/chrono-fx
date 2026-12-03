@@ -25,7 +25,7 @@ pnpm preview:with <cmd>  # run <cmd> against a temporary preview server (always 
 pnpm preview:stop   # stop any preview servers started from this project
 
 pnpm data:catalog   # rebuild static/data/core/catalog.json from Unicode CLDR
-pnpm data:history  # rebuild static/data/core/history.json (World Bank, BIS, Clio Infra, Eurostat;
+pnpm data:history   # rebuild static/data/core/history.json and monthly.json (World Bank, BIS, Clio Infra, Eurostat;
                     #   downloads cached in .cache/sources, --refresh to re-download)
 pnpm data:rates     # refresh static/data/rates/latest.json (Frankfurter → fawazahmed0 fallback)
 pnpm data:summary   # rebuild static/data/core/summary.json (per-currency coverage and lineage, for browsing)
@@ -63,7 +63,7 @@ pnpm data           # all of the above, then data:validate
 - **Denomination system**: How a currency's units subdivide. It may be non-decimal, e.g. pre-1971 GBP: £1 = 20 shillings (s), 1s = 12 pence (d).
 - **Lineage**: The graph of currencies that succeed each other in an economy, connected by fixed conversion ratios. Example: `FRF (old franc) → FRF (new franc, 1960, 100:1) → EUR (1999, 6.55957:1)`. It is a graph, not a chain, because currencies can merge (EUR has many predecessors) and split (the ruble after 1991).
 - **Redenomination**: A succession event with a fixed legal ratio, such as a currency reform or euro adoption.
-- **Pinned period**: The point in time one side of a conversion is anchored to. Normally a year. It can be a year-month for high-inflation periods (F11). If a side has no pin, it means "now".
+- **Pinned period**: The point in time one side of a conversion is anchored to. Normally a year. It can be a year-month for high-inflation periods, or a day where the dollar was quoted daily (F11). If a side has no pin, it means "now".
 - **Price index**: A per-economy, per-period deflator (normally CPI, or a reconstructed price series for early periods) used to move value through time.
 - **Reliability tier**: A grade attached to every data point and carried through to every result (see §6.3).
 - **High-inflation episode**: A curated period for a given economy where annual averages are misleading (see F11).
@@ -77,16 +77,16 @@ pnpm data           # all of the above, then data:validate
 | ID | Requirement |
 |----|-------------|
 | F1 | The user picks a **source** currency + amount and a **target** currency. The result is computed once both currencies are selected, and recomputes whenever the amount, a currency, or a pin changes. |
-| F2 | Each side has an optional **pin** (year, or year-month where F11 applies). Unpinned means "current". |
+| F2 | Each side has an optional **pin** (year, or month or day where F11 applies). Unpinned means "current". |
 | F3 | Amounts can be entered on either side. Editing the target recomputes the source (bidirectional). |
-| F4 | A **swap** control exchanges the two sides, including their pins. |
+| F4 | A **swap** control exchanges the two sides, including their pins. The typed amount stays in its field, so the conversion runs the other way (100 USD in GBP becomes 100 GBP in USD). |
 | F5 | The result shows a short **explanation of the calculation path**, e.g. "100 DEM (1975) → inflated via German CPI 1975→1998 → 1.95583 DEM/EUR → inflated via Eurozone HICP 1999→2026 → USD at today's rate". It is a collapsible disclosure. Each step shows its source and reliability tier. |
 | F6 | When a pinned year is outside a currency's validity period, the app either offers to use the lineage successor/predecessor automatically (default) or shows a clear message. |
 | F7 | When the data needed for a calculation is missing, interpolated, or low-tier, the result is flagged with a visible **reliability indicator** (the lowest tier used in any step) and a note. |
 | F8 | The date and source of the rates in use are always visible (e.g. "Rates: Frankfurter, 2026-11-27"). |
 | F9 | A **method toggle** offers **"most reliable"** (default), which uses whichever of the two methods in §4.2 rests on better-rated data and highlights the one in use, with the reason, or a fixed choice of "inflate then convert" or "convert then inflate". An optional side-by-side view shows both results and how much they differ. |
-| F10 | **Denomination-aware input/output** *(deferred, M6)*: Currencies with non-decimal denomination systems (e.g. £sd, Dutch guilders/stuivers/penningen, livres/sols/deniers) can be entered and displayed in their native sub-units (e.g. `£2 7s 6d`). The explanation shows the sub-unit arithmetic, e.g. "£2 7s 6d = 2 + 7/20 + 6/240 = £2.375". Decimalisation events are also covered (e.g. 1971 UK: 1 new penny = 2.4d). |
-| F11 | **High-inflation handling**: When a pin falls inside a curated high-inflation episode, the result is flagged. The user is prompted to (a) use the nearest stable year *before the episode* (not just the previous year, since episodes often span several years) or (b) switch to a month (or a day, for the few episodes where days are illustrative). The finer data is one file, loaded on demand and cached for offline use (U8). See §6.4. |
+| F10 | **Denomination-aware input/output** *(done for £sd, Cypriot piastres and rupees of 16 annas; the rest come with their currencies, M5)*: Currencies with non-decimal denomination systems (e.g. £sd, Dutch guilders/stuivers/penningen, livres/sols/deniers) can be entered and displayed in their native sub-units (e.g. `£2 7s 6d`). The explanation shows the sub-unit arithmetic, e.g. "£2 7s 6d = 2 + 7/20 + 6/240 = £2.375". Decimalisation events are also covered (e.g. 1971 UK: 1 new penny = 2.4d). |
+| F11 | **High-inflation handling**: When a pin falls inside a curated high-inflation episode, the result is flagged. The user is prompted to (a) use the nearest stable year *before the episode* (not just the previous year, since episodes often span several years) or (b) switch to a month, or to a day in the two episodes with daily rates (Germany 1922–23, Hungary 1945–46). The finer data is one file, loaded on demand and cached for offline use (U8). See §6.4. |
 
 ### 4.2 Calculation model
 
@@ -151,7 +151,7 @@ This answers "what was this money worth in the target currency back then, and wh
 | U6 | Light and dark themes follow the system preference. There is also an unobtrusive in-UI toggle, with the choice persisted. |
 | U7 | Works offline after the first load, using cached data (PWA). Stale data is labeled as such, e.g. "Rates from 2026-11-20 (offline)". |
 | U8 | **Offline data packs:** Data that loads on demand (deep-history tables, high-inflation detail series, bespoke icons) is cached once fetched. Settings offer "Download everything for offline use" with the size shown first. |
-| U9 | **Settings panel**: number format override, amount style (currency-specific or standard; planned, M6), theme, offline data packs (U8), and minimum reliability tier shown in lists. Settings persist in `localStorage`. |
+| U9 | **Settings panel**: number format override, amount style (currency-specific or standard), theme, offline data packs (U8), and minimum reliability tier shown in lists. Settings persist in `localStorage`. |
 
 ---
 
@@ -348,10 +348,10 @@ interface AnnualSeries {
 
 interface InflationEpisode {  // F11
   economy: EconomyId;
-  from: Period; to: Period;
-  peakMonthlyRate?: number;
-  stableAnchor: Year;         // suggested year before the episode
-  detailPack?: PackId;        // monthly/daily series, loaded on demand
+  from: Year; to: Year;
+  stableYear?: Year;          // suggested year before the episode
+  peak?: { month: string; rate: number };
+  months?: [string, string];  // first and last month in monthly.json
 }
 ```
 
@@ -430,7 +430,7 @@ Approach:
 3. **Offer finer granularity**: monthly FX and price series for episode years, in one file loaded on demand and cached (U8). Pins inside episodes can then be year-month.
 4. Where no finer data exists, keep the annual figure but mark it tier D with an explicit note.
 
-*Status (2026-11-30):* step 4 is implemented in the pipeline. Any year in which an economy's price index more than doubles is rated D, along with that year's exchange rates for its currencies, with a note. Clio Infra blanks next to high inflation (over 50% a year in Clio's own neighbouring values) are no longer taken as 0%; they were for Hungary 1946, Zimbabwe 2008 and Thailand 1942–43. Steps 1–3 (curated episodes, anchors, monthly data) remain M6.
+*Status (2026-11-30):* step 4 is implemented in the pipeline. Any year in which an economy's price index more than doubles is rated D, along with that year's exchange rates for its currencies, with a note. Clio Infra blanks next to high inflation (over 50% a year in Clio's own neighbouring values) are no longer taken as 0%; they were for Hungary 1946, Zimbabwe 2008 and Thailand 1942–43. Steps 1–3 are done since 2026-12-03 (M6).
 
 ### 6.5 Current rates provider
 
@@ -503,7 +503,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
 | D1 | Two-pin semantics | Default is **most reliable**: whichever of **inflate then convert** and **convert then inflate** rests on better-rated data. A toggle picks either one outright (F9, §4.2). |
 | D2 | Historical depth | Go **as far back as data allows** (15th century or earlier). Reliability is clearly marked (§6.3). Modern era (about 1900+) ships first. Deep history is a deferred phase (M5). |
 | D3 | "Exhaustive" scope | All ISO 4217 current + historic codes, plus notable pre-ISO currencies and units of account, added as data allows. |
-| D4 | Sub-units / pre-decimal | Denomination-aware entry and display with transparent sub-unit arithmetic (F10), shown by default, with a setting for currency-specific or standard amounts (U9). Deferred to M6. Decimal entry works until then. |
+| D4 | Sub-units / pre-decimal | Denomination-aware entry and display with transparent sub-unit arithmetic (F10), shown by default, with a setting for currency-specific or standard amounts (U9). Done (M6). Decimal entry works until then. |
 | D5 | Hyperinflation | Curated episodes, a stable-anchor suggestion, and monthly data inside episodes, in one file loaded when needed; days only where an episode is illustrated by them. Annual and monthly data are used together, whichever exists (F11, §6.4, [spec](docs/m6-spec.md)). |
 | D6 | Live rates provider | Live client-side fetch from Frankfurter → fawazahmed0/exchange-api → build-time bundled snapshot (§6.5). No scheduled job, no paid services. Keyed providers are not used. |
 | D7 | Icon sourcing | Flags + generated glyph badges for everything. Banknotes and coins chosen for about 20 notable legacy currencies, plus those in the infobox of a Wikipedia article about that currency alone. Symbols from CLDR (English, then the issuer's official languages), then Wikidata, then that Wikipedia infobox. |
@@ -545,11 +545,10 @@ Each milestone should produce shippable increments and maps cleanly to plan phas
 - UI: year pins with tier-shaded slider (F2, U2), year-filtered lists (S3), explanation panel + method toggle (F5, F9), validity handling (F6), reliability indicator (F7).
 - **Exit:** Golden tests pass for a reference set of cross-era conversions under both methods.
 - **Status (2026-11-29): implemented.** Lineage with per-link citations (`scripts/data/lineage.ts`), `scripts/data/build-history.ts`, `lib/domain/{lineage,inflation,history,coverage,convert}.ts`, year pins with tier-shaded slider, year-filtered picker, method toggle with side-by-side difference, step explanations. Golden tests: BLS CPI-U 1913/1970→2020, euro fixed rates (exact, both methods), sterling's 1913 gold parity, the yen's Bretton Woods parity, the 1990 Deutsche Mark and ECU, the 1938 French franc. Known gaps:
-  - Exchange rates for 1946–47 cover about 26 currencies (Clio Infra, Federal Reserve table 15.24). 1948–49 cover about 62, adding IMF par values (tier B, or C where multiple rates applied) to the Fed and Clio market rates; see the research doc for why this period is hard and what remains missing. From 1950 coverage is about 75–83 currencies, after adding mid-century currencies (CFA franc zones, East African shilling, British West African, Nigerian, Gambian, Ghanaian, Jamaican and Bahamian pounds, British West Indies dollar, Algerian francs, pre-1954 drachma, Central African pounds, Belgian Congo franc). Zimbabwe is deferred only for 2008–2018.
+  - Exchange rates for 1946–47 cover about 26 currencies (Clio Infra, Federal Reserve table 15.24). 1948–49 cover about 62, adding IMF par values (tier B, or C where multiple rates applied) to the Fed and Clio market rates; see the research doc for why this period is hard and what remains missing. From 1950 coverage is about 75–83 currencies, after adding mid-century currencies (CFA franc zones, East African shilling, British West African, Nigerian, Gambian, Ghanaian, Jamaican and Bahamian pounds, British West Indies dollar, Algerian francs, pre-1954 drachma, Central African pounds, Belgian Congo franc).
   - Every rescaled, derived, spliced or assumption-based value carries a note that the explanation shows under "Data adjusted".
   - Price indices before 1913 rely partly on Clio Infra years filled with 0% where its export left zero-inflation years blank. Those years are rated C.
-  - Zimbabwe (2008–2018) and Yugoslavia (1992–93) are deferred (M6) with an explanation in the app. Venezuela, Zimbabwe 1980–2007 and from 2019, and Yugoslavia 1990–91 were opened on 2026-12-03.
-  - High-inflation episodes are not yet flagged (F11, M6); annual averages are used.
+  - Zimbabwe's prices before 2008 are joined to those from 2009 by an estimate (rated D; [m6-spec.md](docs/m6-spec.md), section 11). 2008 itself has months only.
 
 ### M3: Browse, identify, settings
 - Advanced search dialog with card grid, filters (incl. tier), and sorting (S4–S5).
@@ -570,9 +569,14 @@ Each milestone should produce shippable increments and maps cleanly to plan phas
   - **Symbols:** 237 of 295 currencies have one (141 before): CLDR's English symbol, else CLDR's in the issuer's official languages (CHF Fr., BGN лв., MKD ден.), else Wikidata's unit symbol, else the infobox of a Wikipedia article about that currency alone. The details view says which. Signs too new for any common font (U+20C1 onwards, such as the Saudi riyal's) are bundled into a small font which is used for that range of codepoints.
   - **Signs from Wikipedia:** when CLDR gives a letter abbreviation (ریال, Rs) and the lead of the currency's own Wikipedia article names a dedicated sign (﷼, ₨) or a short one in the issuer's own script (रु), that sign is used (`preferredSign`); hand-chosen symbols stay. A lead that shows a sign as an image (the Belarusian ruble's) gets the sign's character back.
   - **Subregions:** each currency has its UN M49 subregion from CLDR (Western Asia, Southeast Asia, Central America, the Caribbean…), shown on its card and offered under each continent in the browse Region filter; one used across subregions (the euro) has none.
-  - **How amounts are written** (`Currency.notation`): the symbol's side, its space, and any sign standing in the decimal separator's place come from CLDR's pattern for the currency's home country and main language, read from the data files rather than through `Intl.NumberFormat` (which, for a currency it has no symbol for, prints the code and adds a space). Cited exceptions are in `NOTATIONS` (`scripts/data/overrides.ts`): the kyat's "Ks.100/-", the colonial escudos. A currency without one home (the euro) follows the reader's locale.
+  - **How amounts are written** (`Currency.notation`): the symbol's side, its space, and any sign standing in the decimal separator's place come from CLDR's pattern for the currency's home country and main language, read from the data files rather than through `Intl.NumberFormat` (which, for a currency it has no symbol for, prints the code and adds a space). The side is the one the symbol is seen on: in Arabic's and Hebrew's right-to-left patterns, a sign written after the number stands on its left. Amounts written this way are laid out left to right for every reader. Central banks' own rules for their signs (⃁ ⃃ ⃄ ⃂ to the left with a space, ₺ to the left without) and other cited exceptions are in `NOTATIONS` (`scripts/data/overrides.ts`): the kyat's "Ks.100/-", the colonial escudos. A currency without one home (the euro) follows the reader's locale.
   - **Signs the app draws** (`Currency.drawn`): where Unicode has no character of its own for a sign, `symbol` stays the ordinary characters people write, which is what is copied, and the app's font draws them as the sign: `$` as the cifrão for the escudos (250$50), "IS" as the old shekel's. The same small font (`pnpm fonts:derived`) gives the cedi (₵) Ghana's upright stroke. All are made from IBM Plex Sans's letters, except the old shekel (a public-domain drawing).
   - **Symbols by era:** a pinned year shows the symbol in daily use then, cited (`SYMBOLS_BEFORE`, `SIGNS_SINCE` in `scripts/data/overrides.ts`): the lira was YTL in 2005–2008 and TL in 2009–2011 before ₺, the rupee Rs before ₹, the ruble руб. before ₽, the hryvnia грн before ₴, the som сом before ⃀; the new Gulf signs (⃁ ⃃ ⃄) show from the year they were adopted. The tolar had no symbol of its own (written SIT) and the nuevo peso was N$ (CIA World Factbook 1995 and 1990).
+  - **Currencies named in text** (`format/currency-links.ts`, `primitives/CurrencyText.svelte`): a code, name or unambiguous abbreviation in a result, note, step, flyout, source or article opens that currency's details. A name several currencies share ("Argentine peso", "franc") stays plain, unless the text is about one of them.
+  - **Year field and slider by finger:** the year steps with the arrow keys, Page Up/Down and its own buttons. On touch screens the slider follows the finger itself: sideways drags move the year, also when the page is zoomed in, and vertical ones scroll. The currency list opens as a sheet sized to what the on-screen keyboard leaves.
+  - **High inflation on the slider:** a heavy line under the years with months to choose, a dotted one under those known by the year only.
+  - **Source count:** "All sources" counts works (`workKey`): an article or report cited several times, or by section, is one; Wikipedia and publishers' headings aren't counted beside their own works. Beside it, the citations: every use of a source, so one for each data set, each currency change a work supports and each further reference.
+  - **Opening the currency list:** each picker's list is built while the page is idle and kept, laid out but clipped away and inert, so opening it only has to show it (about 10 ms on a desktop, 70 ms at 4× CPU throttling; building it on opening took up to 130 ms and 1 s). It follows the pinned year once the year settles.
   - **Slider marks:** a pinned year's slider marks the currency's changeovers (cited lineage: its code changes, what it became, its main predecessor) and the years its fixed rate was reset, read from the annual exchange-rate series (a rate held within 1% against the dollar, sterling, the French franc, the mark or the euro for four years, then a step of 3% or more that held two years: sterling in 1949 and 1967, the CFA franc in 1994). Each is listed in the slider's legend and in the year's spoken value.
   - **One currency, several codes:** a code change that kept the currency's name, usually a redenomination (AFA → AFN at 1000:1, TRL → TRY at 1,000,000:1, BYB → BYR → BYN), is one entry: 25 currencies, 52 codes (`groupEras` in `scripts/data/build-catalog.ts`). A side converts with its year's code, so its units are that year’s: the afghani pinned to 1990 is AFA, and the picker, symbol and result say so ("₹24.04 INR at 2000 prices"), with a cited note on the changeover. A code counts from the year after a changeover made in the second half of a year. An older code still finds its currency in search, and a link naming one opens its currency pinned to that code's last year. Renamed currencies (the cruzeiro and the cruzado) stay separate.
   - **Left for later:** a coin or note for the drachma (no free single-coin image found yet); era flags where Wikidata's flag statements carry no dates. The offline-packs setting belongs with M4.
@@ -587,12 +591,17 @@ Each milestone should produce shippable increments and maps cleanly to plan phas
 - Packs split by era/region.
 - **Exit:** Reference conversions (e.g. 1700 GBP → today, 1600 Dutch guilder → GBP) match published estimates within documented tolerances. Every result shows the correct tier.
 
-### M6: Sub-units and high-inflation detail (deferred)
+### M6: Sub-units and high-inflation detail
 
-Agreed spec, with phases and data: [docs/m6-spec.md](docs/m6-spec.md). Its first phase is done: German prices before 1924, Bosnia, and Guinea-Bissau.
+Spec, data and what is left: [docs/m6-spec.md](docs/m6-spec.md).
 - Denomination systems + native entry/display + sub-unit explanations (F10).
 - Curated high-inflation episodes, stable-anchor prompts, monthly data, year-month pins (F11, §6.4).
 - **Exit:** £sd round-trips correctly. Weimar 1923 and Hungary 1946 conversions work at monthly granularity with appropriate warnings.
+- **Status (2026-12-03): implemented.**
+  - **Months:** a year pinned inside an episode offers its months, each shaded by its rating, and the last steady year before. `core/monthly.json` (45 economies, 74 currencies, 29 KB compressed) loads only then. Links take `fromYear=1923-06`.
+  - **Days:** a calendar under the months, for Germany July 1922–November 1923 and Hungary March 1945–July 1946, on the days the dollar was quoted. Links take `fromYear=1923-11-15`.
+  - **Opened:** Germany 1923, Hungary 1945–46, Yugoslavia 1992–93, Zimbabwe 2008 (to mid-November). Nothing is deferred any more.
+  - **Sub-units** (`lib/format/subunits.ts`): £2 7s 6d, 7/6, 6½d, Rs 5/4/6 are read and written in the years that had them, and the note under the result shows the sum. Links keep decimals. The amount style setting switches to plain decimals, and is also beside the conversion when either currency has a style of its own.
 
 ### Post-v1 ideas
 - Alternative deflators (wages, GDP per capita) as in MeasuringWorth's "relative worth" measures.

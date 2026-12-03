@@ -1,11 +1,32 @@
 /**
- * Price-level ratios between years (README §4.2, §6.3). Gaps of up to five years at an
+ * Price-level ratios between years, or months and days inside high inflation (README §4.2, §6.3). Gaps of up to five years at an
  * endpoint are interpolated (log-linear) and flagged tier D (F7), unless prices moved more than
  * tenfold across the gap; longer gaps inside the span make the calculation unavailable.
  */
-import { notesFor, pointAt, segmentsIn, seriesRange } from './history.js';
+import {
+	dayPointAt,
+	monthPointAt,
+	pointAt,
+	segmentsIn,
+	seriesRange,
+	type SeriesPoint
+} from './history.js';
+import { periodText } from './period.js';
 import { worstTier } from './reliability.js';
-import type { AnnualSeries, EconomyId, History, SourceId, StepBasis, Tier, Year } from './types.js';
+import type {
+	AnnualSeries,
+	CurrencyId,
+	DailySeries,
+	EconomyId,
+	History,
+	Monthly,
+	Period,
+	PriceMeasure,
+	SourceId,
+	StepBasis,
+	Tier,
+	Year
+} from './types.js';
 
 export const MAX_GAP = 5;
 /** Beyond this, a point between the two sides of a gap would be invented (Germany 1923). */
@@ -19,6 +40,8 @@ export type PriceRatio =
 			sources: SourceId[];
 			interpolated: Year[];
 			notes: string[];
+			/** What the monthly index used measures, when not consumer prices. */
+			measures?: PriceMeasure;
 			/** The segments spanned, clipped to the years asked for. */
 			basis: StepBasis[];
 	  }
@@ -71,40 +94,167 @@ function unbridgeable(s: AnnualSeries, from: Year, to: Year): Year[] {
 	return out;
 }
 
-export function priceRatio(history: History, economy: EconomyId, from: Year, to: Year): PriceRatio {
+/**
+ * The period an economy's price data has for `p`: the month itself where there is a monthly
+ * index (or a day of it, where the dollar was quoted), else its year.
+ */
+export function pricePeriod(monthly: Monthly | undefined, economy: EconomyId, p: Period): Period {
+	if (!monthPointAt(monthly?.cpi[economy], p)) return { year: p.year };
+	return dollarMove(monthly, economy, p) ? p : { year: p.year, month: p.month };
+}
+
+/** An economy's daily dollar rates. */
+export const dailyOf = (
+	monthly: Monthly | undefined,
+	economy: EconomyId
+): [CurrencyId, DailySeries] | undefined =>
+	Object.entries(monthly?.days ?? {}).find(([, s]) => s.economy === economy);
+
+/** How far the dollar stood from its month's rate on a day, and what that is read from. */
+function dollarMove(monthly: Monthly | undefined, economy: EconomyId, p: Period) {
+	const daily = p.day ? dailyOf(monthly, economy) : undefined;
+	if (!daily) return undefined;
+	const day = dayPointAt(daily[1], p);
+	const month = monthPointAt(monthly!.fx[daily[0]], p);
+	return day && month ? { currency: daily[0], day, factor: day.value / month.value } : undefined;
+}
+
+export const DAY_PRICES =
+	'No price index was kept by the day. This is the month’s, moved in step with the dollar from the month’s rate to the day’s. Shops could be days behind it.';
+/** A day whose dollar was further than this from its month's is an estimate of size only. */
+const NEAR_MONTH = 2;
+
+/**
+ * The yearly data between two periods, as the parts of each segment used. The years at the ends
+ * are compared directly; the index only passes through those between (SeriesSegment `inside`).
+ * A month at an end stands instead of its year.
+ */
+function yearlyParts(s: AnnualSeries, from: Period, to: Period) {
+	const [lo, hi] = from.year <= to.year ? [from, to] : [to, from];
+	const first = lo.month ? lo.year + 1 : lo.year;
+	const last = hi.month ? hi.year - 1 : hi.year;
+	if (first > last) return [];
+	const ends = new Set([...(lo.month ? [] : [lo.year]), ...(hi.month ? [] : [hi.year])]);
+	const out: { from: Year; to: Year; source: number; tier: Tier; note?: number }[] = [];
+	for (const [x, y, source, tier, note, inside] of segmentsIn(s, first, last)) {
+		const a = Math.max(x, first);
+		const b = Math.min(y, last);
+		const whole = { from: a, to: b, source, tier, ...(note === undefined ? {} : { note }) };
+		if (!inside) {
+			out.push(whole);
+			continue;
+		}
+		const between = {
+			source,
+			tier: inside[0],
+			...(inside[1] === undefined ? {} : { note: inside[1] })
+		};
+		const atA = ends.has(a);
+		const atB = b !== a && ends.has(b);
+		if (atA) out.push({ ...whole, to: a });
+		const [c, d] = [atA ? a + 1 : a, atB ? b - 1 : b];
+		if (c <= d) out.push({ from: c, to: d, ...between });
+		if (atB) out.push({ ...whole, from: b });
+	}
+	return out;
+}
+
+export function priceRatio(
+	history: History,
+	economy: EconomyId,
+	from: Period,
+	to: Period,
+	monthly?: Monthly
+): PriceRatio {
 	const s = history.cpi[economy];
-	if (!s) return { ok: false, missing: [from, to] };
-	const a = valueAt(s, from);
-	const b = valueAt(s, to);
-	const gaps = unbridgeable(s, from, to).filter((y) => y !== from && y !== to);
-	const missing = [...(a ? [] : [from]), ...(b ? [] : [to]), ...gaps];
-	if (!a || !b || gaps.length)
+	if (!s) return { ok: false, missing: [from.year, to.year] };
+	const ms = monthly?.cpi[economy];
+	// A month's index is on the yearly scale, so either kind compares with the other.
+	const level = (p: Period) => {
+		const m = monthPointAt(ms, p);
+		if (!m) return valueAt(s, p.year);
+		const move = dollarMove(monthly, economy, p);
+		return {
+			value: m.value * (move?.factor ?? 1),
+			interpolated: false,
+			month: m,
+			...(move ? { move } : {})
+		};
+	};
+	const a = level(from);
+	const b = level(to);
+	const gaps = unbridgeable(s, from.year, to.year).filter((y) => y !== from.year && y !== to.year);
+	const missing = [...(a ? [] : [from.year]), ...(b ? [] : [to.year]), ...gaps];
+	const [lo, hi] = [Math.min(from.year, to.year), Math.max(from.year, to.year)];
+	if (a && b && !gaps.length && (from.month || to.month) && breakIn(s, lo, hi)) missing.push(hi);
+	if (!a || !b || missing.length)
 		return { ok: false, missing: [...new Set(missing)].sort((x, y) => x - y) };
 
-	const segs = segmentsIn(s, from, to);
-	const interpolated = [...(a.interpolated ? [from] : []), ...(b.interpolated ? [to] : [])];
+	const interpolated = [
+		...(a.interpolated ? [from.year] : []),
+		...(b.interpolated ? [to.year] : [])
+	];
+	const basis: StepBasis[] = yearlyParts(s, from, to).map((p) => {
+		const text = p.note !== undefined ? history.notes?.[p.note] : undefined;
+		return {
+			series: 'cpi',
+			key: economy,
+			from: p.from,
+			to: p.to,
+			source: history.sources[p.source]!.id,
+			tier: p.tier,
+			...(text ? { note: text } : {})
+		};
+	});
+	for (const [p, l] of [
+		[from, a],
+		[to, b]
+	] as const) {
+		if (!('month' in l)) continue;
+		const { move } = l as { month: SeriesPoint; move?: ReturnType<typeof dollarMove> };
+		const text = l.month.note !== undefined ? monthly!.notes[l.month.note] : undefined;
+		const note = move ? DAY_PRICES : text;
+		const far = move && Math.abs(Math.log(move.factor)) > Math.log(NEAR_MONTH);
+		const entry: StepBasis = {
+			series: 'cpi',
+			key: economy,
+			from: p.year,
+			to: p.year,
+			month: periodText(move ? p : { year: p.year, month: p.month }),
+			source: monthly!.sources[l.month.source]!.id,
+			tier: move ? worstTier([l.month.tier, far ? 'D' : 'C']) : l.month.tier,
+			...(note ? { note } : {})
+		};
+		// In time order, as the yearly parts are.
+		const entries = move
+			? [
+					entry,
+					{
+						series: 'fx' as const,
+						key: move.currency,
+						from: p.year,
+						to: p.year,
+						month: periodText(p),
+						source: monthly!.sources[move.day.source]!.id,
+						tier: move.day.tier
+					}
+				]
+			: [entry];
+		if (p.year <= lo && (p === from || from.year !== to.year)) basis.unshift(...entries);
+		else basis.push(...entries);
+	}
 	return {
 		ok: true,
 		factor: b.value / a.value,
-		tier: worstTier([...segs.map((g) => g[3]), ...(interpolated.length ? (['D'] as Tier[]) : [])]),
-		sources: [...new Set(segs.map((g) => history.sources[g[2]]!.id))],
-		notes: notesFor(
-			history,
-			segs.map((g) => g[4])
-		),
+		tier: worstTier([
+			...basis.map((x) => x.tier),
+			...(interpolated.length ? (['D'] as Tier[]) : [])
+		]),
+		sources: [...new Set(basis.map((x) => x.source))],
+		notes: [...new Set(basis.flatMap((x) => x.note ?? []))],
 		interpolated,
-		basis: segs.map(([x, y, src, tier, note]) => {
-			const text = note !== undefined ? history.notes?.[note] : undefined;
-			return {
-				series: 'cpi',
-				key: economy,
-				from: Math.max(x, Math.min(from, to)),
-				to: Math.min(y, Math.max(from, to)),
-				source: history.sources[src]!.id,
-				tier,
-				...(text ? { note: text } : {})
-			};
-		})
+		...(ms?.measures && basis.some((x) => x.month) ? { measures: ms.measures } : {}),
+		basis
 	};
 }
 

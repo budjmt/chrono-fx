@@ -29,7 +29,8 @@ describe('mergeRates', () => {
 		});
 		expect(snapshot.rates.USD).toMatchObject({ perUsd: 1, source: 'definition' });
 		expect(snapshot.rates.EUR).toMatchObject({ perUsd: 0.9, source: 'frankfurter', tier: 'A' });
-		expect(snapshot.rates.KPW).toMatchObject({ perUsd: 900, source: 'fawaz', tier: 'B' });
+		expect(snapshot.rates.KPW).toMatchObject({ perUsd: 900, source: 'fawaz', tier: 'D' });
+		expect(snapshot.rates.KPW!.note).toContain('official rate');
 		expect(missing).toEqual(['ZZZ']);
 		expect(snapshot.sources.map((s) => s.id)).toEqual(['definition', 'frankfurter', 'fawaz']);
 	});

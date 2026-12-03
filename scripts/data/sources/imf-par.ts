@@ -104,7 +104,7 @@ export const PARS: Par[] = [
 	{ id: 'PYG', cents: 32.3625, tier: 'C', what: 'Paraguayan guaraní', note: MULTIPLE },
 	{ id: 'IRR', cents: 3.10078, tier: 'C', what: 'Iranian rial', note: MULTIPLE },
 	{ id: 'LBP', cents: 45.6313, tier: 'C', what: 'Lebanese pound', note: MULTIPLE },
-	{ id: 'SYP', cents: 45.6313, tier: 'C', what: 'Syrian pound', note: MULTIPLE },
+	{ id: 'X-SYP-1948', cents: 45.6313, tier: 'C', what: 'Syrian pound', note: MULTIPLE },
 	{
 		id: 'COP',
 		cents: 51.2825,

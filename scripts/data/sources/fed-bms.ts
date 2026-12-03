@@ -130,7 +130,7 @@ export function fedFx(): Obs[] {
 /**
  * Board of Governors of the Federal Reserve System (1943), Banking and Monetary Statistics
  * [1914–1941], table 173 "Foreign Exchange Rates, by Countries, Monthly", p. 671 (Germany), in
- * US cents. Used only for the two Reichsmark years Clio Infra gets wrong; transcribed from the
+ * US cents. These are the two Reichsmark years Clio Infra gets wrong; transcribed from the
  * page scan.
  *   - 1924: the table quotes cents per billion paper marks through Oct. 28 (annual average
  *     0.0230, footnote 8) and the new gold reichsmark from Oct. 29 (23.8008 cents, Oct. 29–Dec.
@@ -151,6 +151,71 @@ const FED_1943_DE: { year: number; cents: number; note: string }[] = [
 		note: 'Based on quotations through June 14, after which New York quoted no rate for the mark.'
 	}
 ];
+
+/**
+ * The same table's yearly averages (US cents) for years no other source has (or has right), read from the page scans.
+ * Yearly figures for a part of a year carry the table's footnote.
+ */
+const FED_1943: {
+	area: string;
+	page: number;
+	from: number;
+	cents: (number | null)[];
+	notes?: Record<number, string>;
+}[] = [
+	{ area: 'CA', page: 665, from: 1915, cents: [99.5979, 99.7649, 99.8109, 98.3726] },
+	{ area: 'IN', page: 664, from: 1916, cents: [32.8645, 34.2417, 36.7483] },
+	{
+		// Clio Infra's figures for 1932 and 1933 are up to twice these.
+		area: 'CO',
+		page: 668,
+		from: 1926,
+		cents: [
+			...[98.4547, 97.6879, 97.6937, 96.5512, 96.493, 96.5697, 95.275, 81.6966],
+			...[61.7799, 56.011, 57.0825, 56.7257, 55.9531, 57.0608, 57.0853, 57.0035]
+		]
+	},
+	{
+		area: 'HK',
+		page: 672,
+		from: 1916,
+		cents: [
+			...[51.2029, 64.0855, 78.5375, null, null, 52.2854, 55.7126, 52.8985, 52.4691, 56.5199],
+			...[53.329, 49.2085, 50.0717, 47.1669, 33.853, 24.3305, 23.4604, 29.4516, 38.7156, 48.2173],
+			...[31.7105, 30.6944, 30.4574, 27.4541, 22.9584, 24.5923]
+		],
+		notes: {
+			1921: 'Based on quotations June through December.',
+			1941: 'Based on quotations through December 24.'
+		}
+	},
+	{
+		area: 'TR',
+		page: 680,
+		from: 1926,
+		cents: [
+			...[52.2549, 51.3204, 50.9987, 48.4105, 47.0608, 47.1814, 47.2854, 60.4396, 79.0472],
+			...[80.3123, 80.3567, 80.1303, 80.1094, 80.8024]
+		],
+		notes: { 1939: 'Based on quotations through September 1.' }
+	}
+];
+
+export const fed1943Gaps = (): Obs[] =>
+	FED_1943.flatMap(({ area, page, from, cents, notes }) =>
+		cents.flatMap((c, i) =>
+			c === null
+				? []
+				: [
+						{
+							area,
+							year: from + i,
+							value: 100 / c,
+							note: `Federal Reserve, Banking and Monetary Statistics [1914–1941] (1943), table 173, p. ${page}: ${c} US cents, the year’s average in New York.${notes?.[from + i] ? ` ${notes[from + i]}` : ''}`
+						}
+					]
+		)
+	);
 
 export function fed1943Fx(): Obs[] {
 	return FED_1943_DE.map(({ year, cents, note }) => ({

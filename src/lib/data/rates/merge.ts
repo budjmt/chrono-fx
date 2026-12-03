@@ -6,6 +6,14 @@
 import { daysBetween } from '../../domain/period.js';
 import type { CurrencyId, CurrentRate, RateSnapshot, Source, Tier } from '#lib/domain/types.js';
 
+/**
+ * Currencies whose providers quote an official rate several times better than anyone can buy at
+ * (checked 2026-12-03 against history.json's latest years and the currencies' Wikipedia articles).
+ */
+export const OFFICIAL_ONLY: ReadonlySet<CurrencyId> = new Set(['CUP', 'KPW', 'SDG', 'SOS', 'YER']);
+export const OFFICIAL_ONLY_NOTE =
+	'This is the official rate. People pay several times as much for a dollar.';
+
 export interface ProviderRates {
 	source: Source;
 	tier: Tier;
@@ -49,7 +57,12 @@ export function mergeRates(opts: MergeOptions): MergeResult {
 		for (const p of providers) {
 			const r = p.rates.get(code);
 			if (!r || !Number.isFinite(r.perUsd) || r.perUsd <= 0) continue;
-			rates[code] = { perUsd: r.perUsd, date: r.date, source: p.source.id, tier: p.tier };
+			rates[code] = {
+				perUsd: r.perUsd,
+				date: r.date,
+				source: p.source.id,
+				...(OFFICIAL_ONLY.has(code) ? { tier: 'D', note: OFFICIAL_ONLY_NOTE } : { tier: p.tier })
+			};
 			usedSources.set(p.source.id, p.source);
 			break;
 		}

@@ -265,11 +265,38 @@ test.describe('settings (U3, U6, U9)', () => {
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 	});
 
+	test('writes old money its own way or in decimals', async ({ page }) => {
+		await ready(page, '/?from=GBP&fromYear=1950&to=USD&amount=2.375');
+		const pounds = page.getByLabel('Amount in British Pound');
+		await expect(pounds).toHaveValue('2 7s 6d');
+		await expect(page.locator('.summary')).toContainText('£2 7s 6d');
+		await expect(page.getByText('£2 7s 6d = 2 + 7/20 + 6/240 = 2.375 pounds')).toBeVisible();
+
+		await page.getByRole('button', { name: 'Settings' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Settings' });
+		await dialog.getByRole('radio', { name: /^Standard/ }).check();
+		await page.keyboard.press('Escape');
+		await expect(pounds).toHaveValue('2.375');
+		await expect(page.locator('.summary')).not.toContainText('7s 6d');
+
+		// Kept, and shillings are still read.
+		await ready(page, '/?from=GBP&fromYear=1950&to=USD&amount=2.375');
+		await expect(pounds).toHaveValue('2.375');
+		await expect(page.getByLabel('Amount in US Dollar')).not.toHaveValue('');
+		const before = await page.getByLabel('Amount in US Dollar').inputValue();
+		await pounds.fill('1');
+		await expect(page.getByLabel('Amount in US Dollar')).not.toHaveValue(before);
+		await pounds.fill('£2/7/6');
+		await expect(page.getByLabel('Amount in US Dollar')).toHaveValue(before);
+		await copyLink(page);
+		await expect(page).toHaveURL(/amount=2\.375/);
+	});
+
 	test('uses the most reliable method by default, and shows which one it used', async ({
 		page
 	}) => {
-		// The 1990s dinars are deferred, so only converting first gives a result.
-		await ready(page, '/?from=YUD&fromYear=1980&to=USD&amount=1000');
+		// Lebanon has no price index before 2008, so only converting first gives a result.
+		await ready(page, '/?from=LBP&fromYear=1980&to=USD&amount=1000');
 		const method = page.getByRole('group', { name: 'Method' });
 		await expect(method.getByRole('radio', { name: 'Most reliable' })).toBeChecked();
 		await expect(page.locator('.summary')).toContainText('USD at today’s prices');
@@ -285,6 +312,11 @@ test.describe('settings (U3, U6, U9)', () => {
 		await method.getByRole('radio', { name: 'Inflate, then convert' }).check();
 		await copyLink(page);
 		await expect(page).toHaveURL(/method=itc/);
+		// The better one is still pointed out, quietly.
+		await expect(method.locator('label.in-use')).toHaveCount(0);
+		await expect(method.locator('label', { has: page.locator('.quiet') })).toContainText(
+			'Convert, then inflate'
+		);
 
 		await page.getByRole('button', { name: 'Settings' }).click();
 		const dialog = page.getByRole('dialog', { name: 'Settings' });
@@ -315,6 +347,8 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 			'wcag22aa'
 		]);
 		if (include) axe = axe.include(include);
+		// The currency lists built ahead: inert until opened, and audited then.
+		axe = axe.exclude('.panel.closed');
 		const { violations } = await axe.analyze();
 		expect(
 			violations.map((v) => `${what}: ${v.id} (${v.nodes.map((n) => n.target).join(' ')})`)
@@ -327,6 +361,17 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 			await ready(page, '/?from=DEM&fromYear=1975&to=USD&amount=100');
 			await expect(page.getByText(/≈/)).toBeVisible();
 			await audit(page, 'converter');
+
+			await ready(page, '/?from=ARA&fromYear=1989-07&to=GBP&toYear=1950&amount=1000');
+			await page.locator('.pin-slot summary').filter({ hasText: 'Month' }).click();
+			await expect(page.getByRole('group', { name: 'Month for the source' })).toBeVisible();
+			await audit(page, 'months and shillings');
+
+			await ready(page, '/?from=X-PM&fromYear=1923-11-15&to=USD&amount=1000');
+			await page.locator('.pin-slot summary').filter({ hasText: 'Month' }).click();
+			await page.locator('.pin-slot summary').filter({ hasText: 'Day' }).click();
+			await expect(page.getByRole('group', { name: 'Day for the source' })).toBeVisible();
+			await audit(page, 'days');
 
 			await page.getByRole('button', { name: /Source currency/ }).click();
 			// Just the open picker: the rest of the page was audited above, and targets the

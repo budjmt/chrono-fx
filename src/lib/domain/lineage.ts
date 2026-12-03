@@ -2,16 +2,22 @@
  * Currency lineage graph (README §4.2, F6): which currency was in use when, and the fixed
  * ratios between predecessors and successors.
  */
-import { yearOf, type When } from './period.js';
+import { monthNumber, yearOf, type When } from './period.js';
 import type { Currency, CurrencyId, LineageLink, Step, Year } from './types.js';
 
 export type { When };
 
 export const linkYear = (l: LineageLink): Year => yearOf(l.date);
 
-export function inUseAt(c: Currency, when: When): boolean {
-	if (when === 'now') return c.validTo === undefined;
-	return (c.validFrom ?? -Infinity) <= when && when <= (c.validTo ?? Infinity);
+/**
+ * The first month (as a `monthNumber`) that belongs to the currency a link leads to: the month of
+ * the changeover, or the one after for a changeover in its second half. Undefined when the link
+ * gives only a year. Years follow the same rule one level up.
+ */
+export function linkMonth(l: LineageLink): number | undefined {
+	const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(l.date);
+	if (!m) return undefined;
+	return monthNumber(Number(m[1]), Number(m[2])) + (Number(m[3] ?? 1) > 15 ? 1 : 0);
 }
 
 /** Redenomination step converting an amount in `link.from` into `link.to`, or back. */
@@ -48,17 +54,55 @@ export function invertSteps(steps: Step[]): Step[] {
 export class Lineage {
 	readonly #succ = new Map<CurrencyId, LineageLink[]>();
 	readonly #pred = new Map<CurrencyId, LineageLink[]>();
+	/** First and last month in use (as `monthNumber`s), where a dated changeover gives them. */
+	readonly #first = new Map<CurrencyId, number>();
+	readonly #last = new Map<CurrencyId, number>();
 
 	constructor(
 		readonly links: readonly LineageLink[],
 		readonly currency: (id: CurrencyId) => Currency | undefined
 	) {
+		for (const l of links) this.#meetAt(l);
 		// Informational links are for reading, not converting (LineageLink.informational).
 		for (const l of links) {
 			if (l.informational) continue;
 			this.#succ.set(l.from, [...(this.#succ.get(l.from) ?? []), l]);
 			this.#pred.set(l.to, [...(this.#pred.get(l.to) ?? []), l]);
 		}
+	}
+
+	/**
+	 * Take the month two currencies met from their changeover, where it happened at about the
+	 * years the catalog gives (not the mark, which stayed in use beside the euro until 2002).
+	 */
+	#meetAt(l: LineageLink): void {
+		const at = linkMonth(l);
+		if (at === undefined) return;
+		const meets = (y: Year | undefined) => y !== undefined && Math.abs(y - linkYear(l)) <= 1;
+		if (meets(this.currency(l.from)?.validTo)) this.#last.set(l.from, at - 1);
+		// Of several predecessors, the first to end: its users needed the new currency then.
+		if (meets(this.currency(l.to)?.validFrom))
+			this.#first.set(l.to, Math.min(this.#first.get(l.to) ?? at, at));
+	}
+
+	/** Whether `when` falls before (-1), during (0) or after (1) a currency's use. */
+	place(id: CurrencyId, when: When): -1 | 0 | 1 {
+		const c = this.currency(id);
+		if (!c) return 0;
+		if (when === 'now') return c.validTo === undefined ? 0 : 1;
+		if (when.month) {
+			const m = monthNumber(when.year, when.month);
+			const { validFrom, validTo } = c;
+			if (m < (this.#first.get(id) ?? (validFrom ? monthNumber(validFrom, 1) : -Infinity)))
+				return -1;
+			return m > (this.#last.get(id) ?? (validTo ? monthNumber(validTo, 12) : Infinity)) ? 1 : 0;
+		}
+		if ((c.validFrom ?? -Infinity) > when.year) return -1;
+		return when.year > (c.validTo ?? Infinity) ? 1 : 0;
+	}
+
+	inUse(id: CurrencyId, when: When): boolean {
+		return this.place(id, when) === 0;
 	}
 
 	successors(id: CurrencyId): readonly LineageLink[] {
@@ -89,15 +133,20 @@ export class Lineage {
 
 	/**
 	 * Fixed-ratio path between two currencies that share a descendant they had both turned into
-	 * by `year` (DEM and FRF via EUR from 1999), so legacy units convert exactly rather than
+	 * by `when` (DEM and FRF via EUR from 1999), so legacy units convert exactly rather than
 	 * through rounded market tables.
 	 */
-	fixedPath(a: CurrencyId, b: CurrencyId, year: Year | 'now'): Step[] | undefined {
+	fixedPath(a: CurrencyId, b: CurrencyId, when: When): Step[] | undefined {
+		const later = (l: LineageLink) => {
+			if (when === 'now') return false;
+			const at = when.month ? linkMonth(l) : undefined;
+			return at === undefined ? linkYear(l) > when.year : at > monthNumber(when.year, when.month!);
+		};
 		const chain = (id: CurrencyId) => {
 			const out: { id: CurrencyId; steps: Step[] }[] = [{ id, steps: [] }];
 			for (let cur = id, steps: Step[] = []; ;) {
 				const link = this.next(cur, 'forward');
-				if (!link || (year !== 'now' && linkYear(link) > year)) return out;
+				if (!link || later(link)) return out;
 				// Only a currency that ended is a fixed denomination of its successor; the EC
 				// dollar and the Guyanese dollar it became floated apart afterwards.
 				if (this.currency(cur)?.validTo === undefined) return out;
@@ -165,11 +214,11 @@ export class Lineage {
 		for (;;) {
 			const c = this.currency(cur);
 			if (!c) return { ok: false, id: cur };
-			if (inUseAt(c, when)) return { ok: true, id: cur, steps };
+			const place = this.place(cur, when);
+			if (place === 0) return { ok: true, id: cur, steps };
 			if (seen.has(cur)) return { ok: false, id };
 			seen.add(cur);
-			const direction =
-				when === 'now' || (c.validTo !== undefined && when > c.validTo) ? 'forward' : 'back';
+			const direction = place > 0 ? 'forward' : 'back';
 			const link = this.next(cur, direction, prefer);
 			if (!link) return { ok: false, id };
 			steps.push(redenominate(link, direction));

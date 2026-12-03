@@ -13,11 +13,15 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONTEXT } from '../../src/lib/data/source-context.js';
 import { CPI_CHECK_FROM, EXPLAINED_MOVES, MAX_FX_MOVE, MIN_CPI_RATIO } from './curation.js';
-import { yearOf } from '../../src/lib/domain/period.js';
+import { monthAt, monthNumber, periodOf, periodText, yearOf } from '../../src/lib/domain/period.js';
+import { Lineage } from '../../src/lib/domain/lineage.js';
+import { pointAt } from '../../src/lib/domain/history.js';
 import type {
 	AnnualSeries,
 	Catalog,
 	History,
+	Monthly,
+	MonthlySeries,
 	RateSnapshot,
 	Summary,
 	Year
@@ -30,6 +34,7 @@ export interface DataFiles {
 	history: History;
 	rates?: RateSnapshot;
 	summary?: Summary;
+	monthly?: Monthly;
 }
 
 export function loadDataFiles(): DataFiles {
@@ -38,7 +43,8 @@ export function loadDataFiles(): DataFiles {
 		catalog: read<Catalog>('static/data/core/catalog.json'),
 		history: read<History>('static/data/core/history.json'),
 		rates: read<RateSnapshot>('static/data/rates/latest.json'),
-		summary: read<Summary>('static/data/core/summary.json')
+		summary: read<Summary>('static/data/core/summary.json'),
+		monthly: read<Monthly>('static/data/core/monthly.json')
 	};
 }
 
@@ -84,7 +90,85 @@ function checkSeries(
 	});
 }
 
-export function validateData({ catalog, history, rates, summary }: DataFiles): string[] {
+/** Beyond this factor in a month, a value is a unit mix-up unless it is rated D. */
+const MAX_MONTH_MOVE = 10;
+
+/**
+ * Monthly data: every value rated and sourced, in a currency in use that month, inside a period
+ * of high inflation, and (for a full year of prices) averaging to the yearly value.
+ */
+export function checkMonthly(m: Monthly, h: History, catalog: Catalog): string[] {
+	const problems: string[] = [];
+	const byId = new Map(catalog.currencies.map((c) => [c.id, c]));
+	const lineage = new Lineage(h.lineage, (id) => byId.get(id));
+	const each = (kind: string, key: string, s: MonthlySeries, economy: string | undefined) => {
+		const start = periodOf(s.start);
+		const first = monthNumber(start.year, start.month ?? 1);
+		const tier = new Map<number, string>();
+		for (const [from, to, src, t, note] of s.segments) {
+			if (!m.sources[src]) problems.push(`monthly ${kind}.${key}: source index ${src}`);
+			if (note !== undefined && !m.notes[note])
+				problems.push(`monthly ${kind}.${key}: note index ${note}`);
+			for (let i = from; i <= to; i++) {
+				if (tier.has(i)) problems.push(`monthly ${kind}.${key}: month ${i} covered twice`);
+				tier.set(i, t);
+			}
+		}
+		s.values.forEach((v, i) => {
+			if (v === null) return;
+			const when = monthAt(first + i);
+			const at = `monthly ${kind}.${key} ${periodText(when)}`;
+			if (!Number.isFinite(v) || v <= 0) problems.push(`${at}: value ${v}`);
+			if (!tier.has(i)) problems.push(`${at}: not covered by any segment`);
+			if (
+				!h.episodes?.some(
+					(e) => e.economy === economy && e.from <= when.year && when.year <= e.to && e.months
+				)
+			)
+				problems.push(`${at}: outside any period of high inflation`);
+			if (kind === 'fx' && !lineage.inUse(key, when)) problems.push(`${at}: not in use then`);
+			const prev = s.values[i - 1];
+			if (!prev || tier.get(i) === 'D' || tier.get(i - 1) === 'D') return;
+			if (v / prev > MAX_MONTH_MOVE || v / prev < 1 / MAX_MONTH_MOVE)
+				problems.push(`${at}: moved ×${(v / prev).toPrecision(3)} in a month (unit error?)`);
+		});
+		if (kind !== 'cpi') return;
+		for (let y = start.year; y <= monthAt(first + s.values.length - 1).year; y++) {
+			const xs = s.values.slice(monthNumber(y, 1) - first, monthNumber(y, 12) - first + 1);
+			const yearly = pointAt(h.cpi[key], y)?.value;
+			if (y * 12 < first || xs.length < 12 || !yearly || xs.some((x) => x == null)) continue;
+			const mean = xs.reduce((a: number, b) => a + b!, 0) / 12;
+			if (Math.abs(mean / yearly - 1) > 1e-4)
+				problems.push(`monthly cpi.${key} ${y}: months average ${mean}, not ${yearly}`);
+		}
+	};
+	for (const [e, s] of Object.entries(m.cpi)) each('cpi', e, s, e);
+	for (const [id, s] of Object.entries(m.fx)) each('fx', id, s, byId.get(id)?.economy);
+	for (const [id, s] of Object.entries(m.days ?? {})) {
+		const first = periodOf(s.start);
+		if (byId.get(id)?.economy !== s.economy) problems.push(`days ${id}: economy ${s.economy}`);
+		s.values.forEach((v, i) => {
+			if (v === null) return;
+			if (!Number.isFinite(v) || v <= 0) problems.push(`days ${id} ${i}: value ${v}`);
+			const runs = s.segments.filter(([a, b]) => a <= i && i <= b);
+			if (runs.length !== 1) problems.push(`days ${id} ${i}: in ${runs.length} segments`);
+		});
+		for (const [, , src, , note] of s.segments)
+			if (!m.sources[src] || (note !== undefined && !m.notes[note]))
+				problems.push(`days ${id}: unknown source or note`);
+		// The calendar is shown for a month on offer, so every day needs its month.
+		if (
+			!m.fx[id]?.values[
+				monthNumber(first.year, first.month!) -
+					monthNumber(periodOf(m.fx[id]!.start).year, periodOf(m.fx[id]!.start).month!)
+			]
+		)
+			problems.push(`days ${id}: no monthly rate for ${s.start}`);
+	}
+	return problems;
+}
+
+export function validateData({ catalog, history, rates, summary, monthly }: DataFiles): string[] {
 	const problems: string[] = [];
 	const ids = new Set(catalog.currencies.map((c) => c.id));
 
@@ -159,6 +243,8 @@ export function validateData({ catalog, history, rates, summary }: DataFiles): s
 	for (const id of Object.keys(CONTEXT))
 		if (!used.has(id) && !['frankfurter', 'fawazahmed0'].includes(id))
 			problems.push(`CONTEXT.${id}: describes a source no data file uses`);
+
+	if (monthly) problems.push(...checkMonthly(monthly, history, catalog));
 
 	// Catalog: validity years in order.
 	for (const c of catalog.currencies)

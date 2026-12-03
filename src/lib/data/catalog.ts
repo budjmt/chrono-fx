@@ -101,6 +101,8 @@ function score(entry: Indexed, q: string, raw: string): number {
 export class CurrencyIndex {
 	readonly #entries: Indexed[];
 	readonly #byId: Map<CurrencyId, Currency>;
+	/** In the order of an empty search: sorting by name is slow enough to do once. */
+	#sorted: Currency[] | undefined;
 
 	constructor(currencies: readonly Currency[]) {
 		this.#byId = new Map(currencies.map((c) => [c.id, c]));
@@ -143,8 +145,11 @@ export class CurrencyIndex {
 	 */
 	search(query: string, filter?: (c: Currency) => boolean): Currency[] {
 		const q = normalize(query);
+		if (!q) {
+			this.#sorted ??= this.all.sort(byStatusThenName);
+			return filter ? this.#sorted.filter(filter) : [...this.#sorted];
+		}
 		const candidates = filter ? this.#entries.filter((e) => filter(e.currency)) : this.#entries;
-		if (!q) return candidates.map((e) => e.currency).sort(byStatusThenName);
 
 		return candidates
 			.map((e) => ({ e, s: score(e, q, query) }))

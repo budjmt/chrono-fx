@@ -6,6 +6,7 @@
  */
 import { TIERS } from '#lib/domain/reliability.js';
 import type { CurrencyId, Tier } from '#lib/domain/types.js';
+import type { AmountStyle } from '#lib/format/currency.js';
 
 export type Theme = 'system' | 'light' | 'dark';
 
@@ -15,12 +16,15 @@ export interface Settings {
 	numberLocale: string;
 	/** Hide currencies whose data is below this tier from the pickers; 'D' shows all. */
 	minTier: Tier;
+	/** How amounts are written: as their home did then, or plain decimals. */
+	amountStyle: AmountStyle;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
 	theme: 'system',
 	numberLocale: '',
-	minTier: 'D'
+	minTier: 'D',
+	amountStyle: 'currency'
 };
 
 export const MAX_RECENTS = 6;
@@ -55,7 +59,12 @@ function readSettings(v: unknown): Settings {
 	return {
 		theme: pick(o.theme, ['system', 'light', 'dark'] as const, DEFAULT_SETTINGS.theme),
 		numberLocale,
-		minTier: pick(o.minTier, TIERS, DEFAULT_SETTINGS.minTier)
+		minTier: pick(o.minTier, TIERS, DEFAULT_SETTINGS.minTier),
+		amountStyle: pick(
+			o.amountStyle,
+			['currency', 'standard'] as const,
+			DEFAULT_SETTINGS.amountStyle
+		)
 	};
 }
 

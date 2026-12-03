@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { TIER_INFO } from '#lib/domain/reliability.js';
 	import type { Tier } from '#lib/domain/types.js';
-	import { formatAmount } from '#lib/format/number.js';
+	import { AMOUNT_STYLES } from '#lib/format/currency.js';
+	import { formatAmount, formatMoney } from '#lib/format/number.js';
+	import { SUBUNITS } from '#lib/format/subunits.js';
 	import type { Preferences, Settings, Theme } from '#lib/stores/prefs.svelte.js';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
 
@@ -55,6 +57,18 @@
 		{ id: 'light', label: 'Light' },
 		{ id: 'dark', label: 'Dark' }
 	];
+	const STYLES = $derived.by(() => {
+		const locale = s.numberLocale || browserLocale;
+		const pound = { symbol: '£', minorUnits: 2 };
+		return AMOUNT_STYLES.map((o) => ({
+			...o,
+			sample: formatMoney(
+				2.75,
+				o.id === 'currency' ? { ...pound, subunits: SUBUNITS.lsd } : pound,
+				locale
+			)
+		}));
+	});
 	const MIN_TIERS: { id: Tier; label: string }[] = [
 		{ id: 'D', label: 'Show all currencies' },
 		{ id: 'C', label: `C (${TIER_INFO.C.label}) or better` },
@@ -98,6 +112,27 @@
 			</select>
 			<span class="hint">How amounts are written and read. Links always use plain digits.</span>
 		</label>
+
+		<fieldset>
+			<legend>Amount style</legend>
+			<div class="options">
+				{#each STYLES as t (t.id)}
+					<label>
+						<input
+							type="radio"
+							name="amount-style"
+							value={t.id}
+							checked={s.amountStyle === t.id}
+							onchange={() => onupdate({ amountStyle: t.id })}
+						/>
+						<span>{t.label} <span class="sample">{t.sample}</span></span>
+					</label>
+				{/each}
+			</div>
+			<p class="hint">
+				As the currency was written at the time, or as plain decimals. Either can be typed.
+			</p>
+		</fieldset>
 
 		<label class="field">
 			<span class="legend">Currencies in lists</span>
@@ -167,6 +202,12 @@
 		gap: 0.45rem;
 		font-weight: 600;
 		cursor: pointer;
+	}
+	.sample {
+		margin-left: 0.2rem;
+		font-weight: 400;
+		color: var(--text-muted);
+		font-variant-numeric: tabular-nums;
 	}
 	input {
 		margin: 0;

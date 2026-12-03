@@ -1,7 +1,8 @@
 /**
  * Exchange rates for Yugoslavia, which the World Bank, BIS and Clio Infra lack for 1946–1990 (the
  * IMF extract, 1950–1962, has only the registered par: FX_EXCLUDE). Hand-transcribed; prices are in
- * un-yearbooks.ts (OECD, and Panić for 1990–91). 1992 on is deferred.
+ * un-yearbooks.ts (OECD, and Panić for 1990–91). The months of 1990–94 are in
+ * hyperinflations.ts.
  *
  * 1970–1989: UN National Accounts Main Aggregates, "IMF based exchange rate" (period average) for
  * "Yugoslavia (Former)", https://unstats.un.org/unsd/amaapi/api/file/30. The file is in the 1990
@@ -10,8 +11,8 @@
  * Bank's Deutsche Mark lists (kursna-lista.com), averaged by days in force: within 2% every year
  * except 1973 (5%) and 1981 (4%).
  *
- * 1990: the same UN series (11.3176, against 7 per Deutsche Mark all year: 11.310). 1991: the National
- * Bank's lists, 7 until 31 December 1990, 9 from 1 January and 13 from 21 April.
+ * 1990: the same UN series (11.3176, against 7 per Deutsche Mark all year: 11.310). 1991–1993:
+ * the black market's mark (sources/hyperinflations.ts); the official rate stood still for months.
  *
  * 1961–1969: the legal parity, Stojanović (2008), table 1, p. 202.
  *
@@ -25,6 +26,7 @@
  * Liganda. The World Bank's 1997–2000 values are year-end rates (5.91, 10.03 and 11.66 are the
  * last lists of 1997, 1998 and 1999), so they are excluded (FX_EXCLUDE).
  */
+import { YU_RATE_NOTE, yugoslavYear } from './hyperinflations.js';
 import type { Tier } from '../../../src/lib/domain/types.js';
 
 /** Dinars of 1966 (YUD) per US dollar, period average: the file's figures × 10,000. */
@@ -93,7 +95,7 @@ export interface YugoslavRate {
 	id: string;
 	year: number;
 	value: number;
-	source: 'un-ama' | 'oenb-dinar' | 'wb-yugoslavia-1961' | 'nby-lists' | 'wb-fx';
+	source: 'un-ama' | 'oenb-dinar' | 'wb-yugoslavia-1961' | 'nby-lists' | 'nielsen-2004' | 'wb-fx';
 	tier: Tier;
 	note: string;
 }
@@ -107,17 +109,28 @@ export function yugoslavFx(): YugoslavRate[] {
 			source: 'un-ama',
 			tier: 'B',
 			note: 'The official rate, fixed at 7 dinars per Deutsche Mark all year.'
-		},
-		{
-			id: 'YUN',
-			year: 1991,
-			// 110 days at 9 and 255 at 13, times the mark's average (World Bank).
-			value: ((110 * 9 + 255 * 13) / 365) * 1.65954,
-			source: 'nby-lists',
-			tier: 'C',
-			note: 'The official rate: 9 dinars per Deutsche Mark until 20 April, then 13 (weighted by days), at the mark’s average dollar rate. Dinars were worth less on the black market by the end of the year.'
 		}
 	];
+	// Both dinars of a year get the whole year's average, each in its own unit, as the price index
+	// is the whole year's too. YUR in 1993 and X-YUG in 1994 follow from the fixed ratios.
+	const whole = `${YU_RATE_NOTE} The average of the twelve months`;
+	for (const [id, year, unit] of [
+		['YUN', 1991, 1],
+		['YUN', 1992, 10],
+		['YUR', 1992, 1],
+		['X-YUO', 1993, 1]
+	] as const)
+		out.push({
+			id,
+			year,
+			value: yugoslavYear(year) * unit,
+			source: 'nielsen-2004',
+			tier: year === 1991 ? 'C' : 'D',
+			note:
+				year === 1991
+					? `${whole}.`
+					: `${whole}: most of it comes from the last of them, when the dinar was worth least.`
+		});
 	for (let year = 1955; year <= 1960; year++)
 		out.push({
 			id: 'X-YUF',

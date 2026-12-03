@@ -16,6 +16,7 @@
 	import { meetsTier, territoryName } from '#lib/format/coverage.js';
 	import type { Side } from '#lib/stores/converter.svelte.js';
 	import type { Preferences } from '#lib/stores/prefs.svelte.js';
+	import { currencyLinks, setCurrencyLinks } from '#lib/components/primitives/currency-links.js';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
 	import CurrencyCard, { KIND_LABELS, REGION_LABELS } from './CurrencyCard.svelte';
 	import CurrencyDetail from './CurrencyDetail.svelte';
@@ -209,6 +210,10 @@
 	/** The card the details were opened from, to return focus to. */
 	let origin: CurrencyId | undefined;
 	const viewed = $derived(view ? index.get(view) : undefined);
+
+	// A currency named in here is shown here.
+	const outer = currencyLinks();
+	if (outer) setCurrencyLinks({ ...outer, open: (id) => void showDetails(id) });
 
 	// Opened for one currency: straight to its details.
 	$effect(() => {

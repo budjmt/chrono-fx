@@ -1,6 +1,7 @@
 /**
  * Plain-language explanations for conversions that can't be computed (F6, F7).
  */
+import { formatPeriod } from '#lib/domain/period.js';
 import type { ConversionFailure, CurrencyId, EconomyId, Year } from '#lib/domain/types.js';
 
 export interface FailureContext {
@@ -28,12 +29,10 @@ export function describeFailure(f: ConversionFailure, ctx: FailureContext): stri
 		case 'historical-unavailable':
 			return 'Loading historical data…';
 		case 'not-in-use':
-			return `${ctx.currencyName(f.currency)} wasn’t in use in ${f.year}, and no predecessor or successor in its lineage was either. Try a year when it was in use.`;
+			return `${ctx.currencyName(f.currency)} wasn’t in use in ${formatPeriod(f)}, and no predecessor or successor in its lineage was either. Try a ${f.day ? 'day' : f.month ? 'month' : 'year'} when it was in use.`;
 		case 'no-history-rate':
-			return `No ${f.year} exchange rate is available for ${ctx.currencyName(f.currency)} yet.`;
+			return `No ${formatPeriod(f)} exchange rate is available for ${ctx.currencyName(f.currency)} yet.`;
 		case 'no-price-index':
 			return `No consumer price data for ${ctx.economyName(f.economy)} covers ${f.missing.length ? years(f.missing) : `${f.from}–${f.to}`}.`;
-		case 'deferred':
-			return f.message;
 	}
 }
