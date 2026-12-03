@@ -8,6 +8,8 @@
 	import CurrencyPicker from '#lib/components/CurrencyPicker/CurrencyPicker.svelte';
 	import Explanation from '#lib/components/Explanation/Explanation.svelte';
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
+	import Emblem from '#lib/components/Brand/Emblem.svelte';
+	import Wordmark from '#lib/components/Brand/Wordmark.svelte';
 	import PinButton from '#lib/components/YearPin/PinButton.svelte';
 	import CurrencyActions from '#lib/components/ConversionSide/CurrencyActions.svelte';
 	import YearPin, { type SliderMark } from '#lib/components/YearPin/YearPin.svelte';
@@ -601,11 +603,11 @@
 
 <main>
 	<header>
-		<p class="kicker" aria-hidden="true">
-			<span>Reference</span><span>/</span><span>Exchange</span>
-		</p>
-		<h1>ChronoFX</h1>
-		<p class="tagline">Convert money between currencies and across time.</p>
+		<div class="masthead">
+			<div class="emblem"><Emblem /></div>
+			<h1><span class="visually-hidden">ChronoFX</span><Wordmark /></h1>
+			<p class="tagline">Convert money between currencies and across time.</p>
+		</div>
 		<nav class="tools" aria-label="Tools">
 			<button type="button" onclick={() => browse(conv.edited)}>
 				<svg viewBox="0 0 20 20" aria-hidden="true">
@@ -1009,35 +1011,32 @@
 			max(2.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
 	}
 
-	/* Masthead: encyclopedia-style serif title over a double rule. */
+	/* Masthead: the emblem beside the drawn name, over a double rule. */
 	header {
 		margin-bottom: 1.5rem;
 		padding-bottom: 0.9rem;
 		border-bottom: 3px double var(--rule);
 	}
-	.kicker {
-		display: flex;
-		gap: 0.45rem;
-		margin: 0 0 0.35rem;
-		font-size: 0.72rem;
-		font-weight: 600;
-		font-stretch: 85%;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--accent);
+	.masthead {
+		--emblem: clamp(4rem, 17vw, 7rem);
+		--gap: clamp(0.75rem, 3vw, 1.4rem);
+		display: grid;
+		grid-template-columns: var(--emblem) minmax(0, 1fr);
+		column-gap: var(--gap);
+		align-items: center;
 	}
-	.kicker span:nth-child(2) {
-		color: var(--accent-2);
+	/* With room in the margin, the emblem hangs there and the name lines up with the panel. */
+	@media (min-width: 75rem) {
+		.masthead {
+			margin-left: calc(-1 * (var(--emblem) + var(--gap)));
+		}
 	}
 	h1 {
+		max-width: 23rem;
 		margin: 0;
-		font-family: var(--serif);
-		font-size: clamp(1.85rem, 5.5vw, 2.75rem);
-		font-weight: 500;
-		line-height: 1.05;
-		letter-spacing: -0.015em;
 	}
 	.tagline {
+		grid-column: 2;
 		margin: 0.4rem 0 0;
 		font-family: var(--serif);
 		font-size: 1.1rem;
