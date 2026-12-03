@@ -259,7 +259,7 @@
 		border-radius: var(--radius-sm);
 		background: linear-gradient(
 			to bottom,
-			color-mix(in oklch, var(--cur) var(--cur-tint), var(--surface)) 0 3.4rem,
+			color-mix(in oklab, var(--cur) var(--cur-tint), var(--surface)) 0 3.4rem,
 			var(--surface) 3.4rem
 		);
 		transition: border-color 0.12s;

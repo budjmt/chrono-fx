@@ -95,6 +95,7 @@
 			class="amount"
 			class:has-symbol={!!symbol}
 			class:symbol-after={!!symbol && symbolAfter}
+			style:--chars={Math.max(amount.length, 6)}
 			style:--sym-len={symbol ? [...new Intl.Segmenter().segment(symbol)].length : 0}
 			style:--sym-w={symbolWidth ? `${symbolWidth}px` : undefined}
 			type="text"
@@ -141,12 +142,18 @@
 	.amount-row {
 		position: relative;
 		align-self: end;
+		container-type: inline-size;
 	}
 	.derived {
+		/* On the field's top edge, like a legend, so a long amount never runs under it. */
 		position: absolute;
-		top: 0.3rem;
+		top: 0;
 		right: 0.5rem;
+		padding: 0 0.35rem;
+		transform: translateY(-50%);
+		background: linear-gradient(var(--surface) 50%, var(--surface-2) 50%);
 		font-size: 0.68rem;
+		line-height: 1.2;
 		font-weight: 600;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
@@ -217,13 +224,47 @@
 		background: var(--surface-2);
 		color: inherit;
 		font: inherit;
-		font-size: clamp(1.6rem, 5vw, 2.15rem);
+		/* Smaller for a long amount, so every digit shows; never under 16px. */
+		font-size: max(
+			1rem,
+			min(clamp(1.6rem, 5vw, 2.15rem), (100cqi - 2.2rem - var(--sym-w, 1rem)) / var(--chars) / 0.6)
+		);
 		font-variant-numeric: tabular-nums slashed-zero;
 		font-weight: 600;
 		letter-spacing: -0.01em;
 		transition:
 			border-color 0.15s,
 			background-color 0.15s;
+	}
+	/* Where a side is too narrow for everything on one line, the two small buttons go on the
+	   heading's: the picker keeps its width, and each button is big enough for a finger. */
+	@media (max-width: 59.99rem) {
+		.side {
+			row-gap: 0.5rem;
+		}
+		h2 {
+			min-height: 2rem;
+			padding-right: 5.1rem;
+		}
+		.picker-row :global(.actions) {
+			position: absolute;
+			bottom: calc(100% + 0.5rem);
+			right: 0;
+			display: flex;
+			gap: 0.3rem;
+			width: auto;
+		}
+		.picker-row :global(.actions button) {
+			width: 2.25rem;
+			height: 2rem;
+		}
+		/* The list opens across the whole side, not just under the picker. */
+		.picker-row {
+			position: relative;
+		}
+		.picker-row :global(.picker) {
+			position: static;
+		}
 	}
 	.amount:hover {
 		border-color: var(--text-muted);

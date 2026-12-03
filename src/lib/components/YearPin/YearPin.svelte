@@ -306,7 +306,7 @@
 		--mark: var(--accent-2);
 	}
 	.symbol {
-		--mark: light-dark(#b0129a, #ff8be0);
+		--mark: light-dark(#b0129a, #dd9fd0);
 	}
 	.mark.repeg,
 	.mark.symbol {
@@ -406,6 +406,21 @@
 		width: 18px;
 		height: 12px;
 		border: 1px solid var(--rule);
+	}
+	@media (max-width: 43.99rem) {
+		/* One run of keys, wrapping only when the line is full. */
+		.legend {
+			flex-flow: row wrap;
+			gap: 0 0.1rem;
+		}
+		.legend-row {
+			display: contents;
+		}
+		.legend :global(.key) {
+			min-height: 1.6rem;
+			gap: 0.25rem;
+			padding-inline: 0.2rem;
+		}
 	}
 	.fly-head {
 		display: flex;

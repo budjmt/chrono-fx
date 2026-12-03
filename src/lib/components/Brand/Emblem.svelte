@@ -4,7 +4,7 @@
 	the same with heavier lines and only midnight, for small sizes.
 -->
 <svg viewBox="0 0 64 64" aria-hidden="true">
-	<circle cx="32" cy="32" r="32" fill="#1f3ee0" /><path
+	<circle cx="32" cy="32" r="32" fill="var(--disc)" /><path
 		fill="#fffdf8"
 		opacity=".6"
 		d="M58.6 30.7L60.7 32L58.6 33.3L56.5 32ZM32 56.5L33.3 58.6L32 60.7L30.7 58.6Z"
@@ -19,7 +19,7 @@
 		/>
 	</g><path
 		fill="#ffc23d"
-		stroke="#1f3ee0"
+		stroke="var(--disc)"
 		stroke-width="4"
 		paint-order="stroke"
 		d="M32 2L36.2 8.2L32 14.4L27.8 8.2Z"
@@ -28,6 +28,8 @@
 
 <style>
 	svg {
+		/* A little quieter on the dark page. */
+		--disc: light-dark(#1f3ee0, #4055bb);
 		display: block;
 		width: 100%;
 	}

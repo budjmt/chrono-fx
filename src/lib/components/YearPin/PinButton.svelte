@@ -14,7 +14,8 @@
 	);
 </script>
 
-<!-- F2: icon-only toggle beside the currency picker; once pinned, × over a faint calendar. -->
+<!-- F2: icon-only toggle beside the currency picker: the same calendar either way, its days
+     replaced by an × once a year is pinned. -->
 <button
 	type="button"
 	class="pin-button"
@@ -24,16 +25,10 @@
 	title={label}
 	onclick={() => (pinned ? onunpin() : onpin())}
 >
-	<svg viewBox="0 0 16 16" aria-hidden="true">
-		<g class="calendar" stroke-width="1.4">
-			<rect x="1.5" y="2.5" width="13" height="12" fill="none" stroke="currentColor" />
-			<path d="M1.5 6h13M5 1v3M11 1v3" stroke="currentColor" />
-			{#if !pinned}<path
-					d="M4 8.5h2M7 8.5h2M10 8.5h2M4 11.5h2M7 11.5h2"
-					stroke="currentColor"
-				/>{/if}
-		</g>
-		{#if pinned}<path d="M5 7.25l6 6M11 7.25l-6 6" stroke="currentColor" stroke-width="1.2" />{/if}
+	<svg viewBox="0 0 20 20" aria-hidden="true">
+		<path d="M2.5 4h15v13.5h-15zM2.5 7.5h15M6.5 2v3.5M13.5 2v3.5" />
+		{#if pinned}<path d="m7 9.5 6 6M13 9.5l-6 6" />
+		{:else}<path d="M5.6 10.8h2M9 10.8h2M12.4 10.8h2M5.6 14.2h2M9 14.2h2" />{/if}
 	</svg>
 </button>
 
@@ -51,8 +46,11 @@
 		cursor: pointer;
 	}
 	.pin-button svg {
-		width: 1.4rem;
-		height: 1.4rem;
+		width: 1.75rem;
+		height: 1.75rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.3;
 	}
 	.pin-button:hover,
 	.pin-button:focus-visible {
@@ -62,16 +60,6 @@
 	.pinned {
 		border-style: solid;
 		color: var(--text);
-	}
-	/* Larger, so the × fits inside the calendar's page without touching its lines. */
-	.pinned svg {
-		width: 2.4rem;
-		height: 2.4rem;
-	}
-	/* A quiet backdrop, whatever colour the × takes. */
-	.pinned .calendar {
-		color: var(--border);
-		stroke-width: 0.7;
 	}
 	.pinned:hover,
 	.pinned:focus-visible {

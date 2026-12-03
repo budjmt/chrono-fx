@@ -474,7 +474,7 @@
 		gap: 1rem;
 		padding: 0.9rem 1rem;
 		border-top: 6px solid var(--cur);
-		background: color-mix(in oklch, var(--cur) var(--cur-tint), var(--surface));
+		background: color-mix(in oklab, var(--cur) var(--cur-tint), var(--surface));
 	}
 	.title {
 		flex: 1;
@@ -687,6 +687,8 @@
 		padding: 0.2rem 0;
 	}
 	.ref {
+		min-width: 0;
+		overflow-wrap: anywhere;
 		color: var(--text-muted);
 		font-size: 0.85rem;
 	}
@@ -729,6 +731,46 @@
 	.picture:hover .zoom,
 	.picture:focus-visible .zoom {
 		opacity: 1;
+	}
+	@media (max-width: 44rem) {
+		/* The tags get the full width, under the picture and the name. */
+		header {
+			display: grid;
+			grid-template-columns: auto 1fr auto;
+			gap: 0 0.9rem;
+			padding: 0.6rem 0.75rem;
+		}
+		.title {
+			display: contents;
+		}
+		.ids {
+			grid-area: 1 / 2;
+			align-self: end;
+		}
+		h3 {
+			grid-area: 2 / 2;
+			margin-bottom: 0;
+			font-size: 1.4rem;
+		}
+		header > :global(:first-child) {
+			grid-area: 1 / 1 / 3 / 1;
+			align-self: center;
+		}
+		.star {
+			grid-area: 1 / 3 / 3 / 3;
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+		.tags {
+			grid-area: 3 / 1 / 3 / -1;
+			margin-top: 0.5rem;
+		}
+	}
+	@media (max-height: 30rem) {
+		.pinned {
+			position: static;
+			box-shadow: none;
+		}
 	}
 	.muted {
 		color: var(--text-muted);

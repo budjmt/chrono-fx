@@ -341,7 +341,7 @@
 		for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
 			meta.dataset.default ??= meta.content;
 			meta.content =
-				theme === 'system' ? meta.dataset.default : theme === 'dark' ? '#0c0e15' : '#f3f1ea';
+				theme === 'system' ? meta.dataset.default : theme === 'dark' ? '#171613' : '#f3f1ea';
 		}
 	});
 
@@ -613,7 +613,7 @@
 				<svg viewBox="0 0 20 20" aria-hidden="true">
 					<path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" />
 				</svg>
-				Browse currencies
+				<span>Browse <span class="extra">currencies</span></span>
 			</button>
 			<button
 				type="button"
@@ -653,7 +653,7 @@
 					</svg>
 				{/if}
 			</button>
-			<button type="button" onclick={openSettings}>
+			<button type="button" class="settings" onclick={openSettings}>
 				<svg viewBox="0 0 20 20" aria-hidden="true">
 					<path d="M3 5h9M15 5h2M3 10h3M9 10h8M3 15h7M13 15h4" />
 					<circle cx="13.5" cy="5" r="1.6" /><circle cx="7.5" cy="10" r="1.6" /><circle
@@ -662,7 +662,7 @@
 						r="1.6"
 					/>
 				</svg>
-				Settings
+				<span>Settings</span>
 			</button>
 		</nav>
 	</header>
@@ -897,22 +897,24 @@
 						<span class="from" style:--hue={fromCurrency ? hueFor(fromCurrency.id) : undefined}>
 							{@render moneyText(summary.from)}
 						</span>
-						<!-- Conversions are estimates: ≈, in the result's reliability colour. -->
-						<span class="approx" style:color="var(--tier-{tier.toLowerCase()})">
-							<span aria-hidden="true">≈</span><span class="visually-hidden">approximately</span>
+						<span class="outcome">
+							<!-- Conversions are estimates: ≈, in the result's reliability colour. -->
+							<span class="approx" style:color="var(--tier-{tier.toLowerCase()})">
+								<span aria-hidden="true">≈</span><span class="visually-hidden">approximately</span>
+							</span>
+							<strong
+								class="to tier-{tier}"
+								style:--hue={toCurrency ? hueFor(toCurrency.id) : undefined}
+							>
+								{@render moneyText(summary.to)}
+							</strong>
+							<TierBadge {tier} compact subject="this result">
+								<WhyList
+									lead="Set by its weakest steps (see “How this was calculated”):"
+									reasons={resultSummary(conv.result, why)}
+								/>
+							</TierBadge>
 						</span>
-						<strong
-							class="to tier-{tier}"
-							style:--hue={toCurrency ? hueFor(toCurrency.id) : undefined}
-						>
-							{@render moneyText(summary.to)}
-						</strong>
-						<TierBadge {tier} compact subject="this result">
-							<WhyList
-								lead="Set by its weakest steps (see “How this was calculated”):"
-								reasons={resultSummary(conv.result, why)}
-							/>
-						</TierBadge>
 					</p>
 					{#each substitutions as note (note)}<p class="substitution">{note}</p>{/each}
 					{#each unitNotes as note (note.text)}<p class="substitution">
@@ -1079,6 +1081,87 @@
 		padding: 0;
 		margin-left: auto;
 	}
+	/* On a phone: one line of tools, and the subtitle on one line under the emblem and name. */
+	@media (max-width: 43.99rem) {
+		main {
+			padding-top: max(1rem, env(safe-area-inset-top));
+		}
+		header {
+			margin-bottom: 1rem;
+			padding-bottom: 0.7rem;
+		}
+		.tools {
+			position: relative;
+			flex-wrap: nowrap;
+			margin-top: 0.7rem;
+		}
+		.tools button {
+			min-height: 2.5rem;
+			white-space: nowrap;
+		}
+		.tools .icon-only {
+			width: 2.5rem;
+		}
+		/* Over the page for its moment, so nothing moves. */
+		.link-status {
+			position: absolute;
+		}
+		.link-status:not(:empty) {
+			z-index: 5;
+			top: calc(100% + 0.3rem);
+			left: 0;
+			padding: 0.3rem 0.7rem;
+			border: 1.5px solid currentColor;
+			border-radius: var(--radius-sm);
+			background: var(--surface);
+		}
+	}
+	@media (max-width: 35.99rem) {
+		.tools .settings {
+			width: 2.5rem;
+			justify-content: center;
+			padding: 0;
+		}
+		/* Still the button's name for screen readers. */
+		.settings span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+		}
+		.tagline {
+			grid-column: 1 / -1;
+			font-size: clamp(0.84rem, 4.35vw, 1.1rem);
+			white-space: nowrap;
+		}
+	}
+	@media (max-width: 24.49rem) {
+		.extra {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+		}
+	}
+	@media (max-width: 22.49rem) {
+		.tools {
+			gap: 0.4rem;
+		}
+		.tools button {
+			flex: none;
+			padding-inline: 0.5rem;
+		}
+		.tools .icon-only,
+		.tools .settings {
+			padding: 0;
+		}
+		main {
+			padding-inline: max(0.75rem, env(safe-area-inset-left))
+				max(0.75rem, env(safe-area-inset-right));
+		}
+	}
 	.tools svg {
 		width: 1.05rem;
 		height: 1.05rem;
@@ -1118,6 +1201,11 @@
 			grid-column: 1;
 			grid-row: 1 / span 4;
 		}
+		/* The list is wider than a narrow side: the right-hand one opens leftwards. */
+		.sides > :global(.side:last-child .panel) {
+			left: auto;
+			min-width: max(100%, 22rem);
+		}
 		.sides > :global(.side:last-child) {
 			grid-column: 3;
 			grid-row: 1 / span 4;
@@ -1154,6 +1242,18 @@
 		}
 		.arrow .narrow {
 			display: inline;
+		}
+		/* One line between the two sides, not two. */
+		.direction {
+			flex-direction: row;
+			gap: 0.9rem;
+			padding-block: 0;
+		}
+		.arrow {
+			font-size: 2.1rem;
+		}
+		.swap {
+			min-height: 2.25rem;
 		}
 	}
 	.swap {
@@ -1217,6 +1317,13 @@
 		border-radius: var(--radius-sm);
 		background: var(--result-bg);
 	}
+	/* Wraps as one, so the ≈ never ends a line. */
+	.outcome {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		min-width: 0;
+	}
 	.summary .from {
 		color: oklch(var(--cur-text-l) calc(var(--badge-c) * 0.8) var(--hue, 250));
 	}
@@ -1232,6 +1339,18 @@
 	}
 	.approx {
 		font-weight: 700;
+	}
+	@media (max-width: 22.49rem) {
+		.summary {
+			padding-inline: 0.6rem;
+			font-size: 1.15rem;
+		}
+		.outcome {
+			gap: 0.4rem;
+		}
+		.method {
+			font-size: 0.8rem;
+		}
 	}
 	.summary .to.tier-B {
 		border-bottom-color: var(--tier-b);
@@ -1249,6 +1368,10 @@
 		font-size: 0.92em;
 	}
 	/* The price year: there to read, but quieter than the amount. */
+	.summary .when,
+	.summary .ccy {
+		white-space: nowrap;
+	}
 	.summary .when {
 		font-family: var(--font);
 		font-size: 0.5em;
@@ -1339,6 +1462,51 @@
 	.method label input {
 		/* The browser's default radio margins sit it low and off-centre. */
 		margin: 0;
+	}
+	/* On a phone: the three choices side by side, the chosen one filled. */
+	@media (max-width: 43.99rem) {
+		.method {
+			display: grid;
+			grid-template-columns: 1fr 1fr 1fr;
+			gap: 0.4rem;
+			padding: 0.35rem 0.5rem 0.5rem;
+			font-size: 0.84rem;
+			line-height: 1.2;
+		}
+		.method label {
+			position: relative;
+			justify-content: center;
+			min-height: 2.75rem;
+			padding: 0.3rem;
+			border-color: var(--border);
+			text-align: center;
+			text-wrap: balance;
+		}
+		.method label input {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			opacity: 0;
+			cursor: inherit;
+		}
+		.method label:has(input:checked) {
+			border-color: var(--ink);
+			background: var(--ink);
+			color: var(--ink-contrast);
+		}
+		.method label:has(input:focus-visible) {
+			outline: 2px solid var(--focus);
+			outline-offset: 2px;
+		}
+		.method .best-reason {
+			grid-column: 1 / -1;
+		}
+		.method .in-use-tag {
+			position: absolute;
+			top: -0.45rem;
+			right: -0.35rem;
+		}
 	}
 	/* Under "Most reliable", the method actually used, in its result's reliability colour. */
 	.method label.in-use {

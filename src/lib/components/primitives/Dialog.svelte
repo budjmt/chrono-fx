@@ -84,7 +84,7 @@
 		height: min(46rem, calc(100dvh - 2rem));
 	}
 	dialog::backdrop {
-		background: rgb(12 14 21 / 0.55);
+		background: rgb(14 13 11 / 0.6);
 	}
 	.frame {
 		display: flex;
@@ -99,8 +99,8 @@
 		gap: 0.75rem;
 		min-height: 2.75rem;
 		padding-left: 1rem;
-		background: var(--ink);
-		color: var(--ink-contrast);
+		background: var(--bar);
+		color: var(--bar-text);
 	}
 	h2 {
 		margin: 0;
@@ -119,7 +119,7 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		font-size: 0.85rem;
-		color: color-mix(in srgb, var(--ink-contrast) 78%, var(--ink));
+		color: color-mix(in srgb, var(--bar-text) 78%, var(--bar));
 	}
 	.close {
 		display: grid;
@@ -134,10 +134,10 @@
 		cursor: pointer;
 	}
 	.close:hover {
-		background: color-mix(in srgb, var(--ink-contrast) 18%, var(--ink));
+		background: color-mix(in srgb, var(--bar-text) 18%, var(--bar));
 	}
 	.close:focus-visible {
-		outline: 2px solid var(--ink-contrast);
+		outline: 2px solid var(--bar-text);
 		outline-offset: -4px;
 	}
 	.close svg {
@@ -155,6 +155,30 @@
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		padding: 1rem;
+	}
+	/* A phone on its side: everything but the title bar scrolls, or the controls fill the screen. */
+	@media (max-height: 30rem) {
+		.frame {
+			overflow-y: auto;
+		}
+		header {
+			position: sticky;
+			top: 0;
+			z-index: 3;
+			flex: none;
+		}
+		.body {
+			flex: none;
+			overflow: visible;
+		}
+	}
+	@media (max-width: 43.99rem) {
+		.controls {
+			padding: 0.6rem 0.75rem;
+		}
+		.body {
+			padding-inline: 0.75rem;
+		}
 	}
 	@media (max-width: 40rem) {
 		dialog,

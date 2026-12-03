@@ -117,6 +117,9 @@
 	);
 	const nameOf = (id: CurrencyId) => index.get(id)?.name ?? id;
 
+	/** On a phone the filters fold away under the search; elsewhere they always show. */
+	let filtersOpen = $state(false);
+
 	// ── Rendering in batches: a card costs ~1 ms, so draw a screenful, then more on scroll. ──
 	const PAGE = 24;
 	let limit = $state(PAGE);
@@ -251,18 +254,37 @@
 </script>
 
 {#snippet controls()}
-	<label class="search">
-		<span class="visually-hidden">Search currencies</span>
-		<input
-			type="search"
-			bind:value={f.query}
-			placeholder="Search code, name, country or symbol"
-			autocomplete="off"
-			spellcheck="false"
-		/>
-	</label>
+	<div class="top">
+		<label class="search">
+			<span class="visually-hidden">Search currencies</span>
+			<input
+				type="search"
+				bind:value={f.query}
+				placeholder="Search code, name, country or symbol"
+				autocomplete="off"
+				spellcheck="false"
+			/>
+		</label>
+		<button
+			type="button"
+			class="filters-toggle"
+			class:set={active > 0}
+			aria-expanded={filtersOpen}
+			aria-controls="browse-filters"
+			onclick={() => (filtersOpen = !filtersOpen)}
+		>
+			<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" /></svg>
+			Filters{active ? ` (${active})` : ''}
+		</button>
+	</div>
 	<!-- Every filter and the sort order on one line, each named above its control. -->
-	<div class="filters" role="group" aria-label="Filters and sorting">
+	<div
+		id="browse-filters"
+		class="filters"
+		class:folded={!filtersOpen}
+		role="group"
+		aria-label="Filters and sorting"
+	>
 		<div class="field">
 			<label class="name" for="browse-region">Region</label>
 			<select id="browse-region" bind:value={f.region} class:set={f.region !== 'all'}>
@@ -485,8 +507,43 @@
 </Dialog>
 
 <style>
+	.top {
+		display: flex;
+		gap: 0.5rem;
+	}
 	.search {
-		display: block;
+		flex: 1;
+		min-width: 0;
+	}
+	.filters-toggle {
+		display: none;
+		align-items: center;
+		gap: 0.35rem;
+		flex: none;
+		padding: 0 0.7rem;
+		border: 1.5px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: inherit;
+		font: inherit;
+		font-size: 0.88rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.filters-toggle svg {
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.7;
+		stroke-linecap: round;
+	}
+	.filters-toggle[aria-expanded='true'] {
+		border-color: var(--rule);
+	}
+	.filters-toggle.set {
+		border-color: var(--accent);
+		color: var(--accent);
 	}
 	.search input {
 		width: 100%;
@@ -496,6 +553,9 @@
 		background: var(--surface);
 		color: inherit;
 		font: inherit;
+	}
+	.search input:placeholder-shown {
+		text-overflow: ellipsis;
 	}
 	fieldset {
 		margin: 0;
@@ -719,6 +779,47 @@
 	.more {
 		margin: 1rem 0 0;
 		text-align: center;
+	}
+	@media (max-width: 43.99rem), (max-height: 30rem) {
+		.filters-toggle {
+			display: inline-flex;
+		}
+		.filters.folded {
+			display: none;
+		}
+	}
+	/* Four to a line, then the rest, all big enough for a finger. */
+	@media (max-width: 43.99rem) {
+		.filters {
+			gap: 0.5rem;
+		}
+		.field:has(> select) {
+			flex: 1 1 auto;
+		}
+		select {
+			width: 100%;
+			max-width: none;
+		}
+		select,
+		.era input,
+		.row,
+		.direction,
+		.tier,
+		.fav,
+		.reset {
+			height: 2.5rem;
+		}
+		.sort select {
+			width: auto;
+			field-sizing: content;
+		}
+		.fav,
+		.direction {
+			width: 2.5rem;
+		}
+		.tier {
+			padding: 0 0.35rem;
+		}
 	}
 	.empty {
 		font-family: var(--serif);

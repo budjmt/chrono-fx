@@ -302,6 +302,16 @@
 	}
 	@media (max-width: 36rem) {
 		/* Title and badge share the first row; the caution takes a row of its own. */
+		.header {
+			gap: 0.35rem;
+			padding-right: 0.5rem;
+		}
+		.toggle {
+			min-height: 2.25rem;
+			gap: 0.3rem;
+			padding-inline: 0.2rem;
+			font-size: 1rem;
+		}
 		.status {
 			display: contents;
 		}
@@ -309,6 +319,12 @@
 			order: 3;
 			flex-basis: 100%;
 			text-align: left;
+		}
+	}
+	@media (max-width: 23.99rem) {
+		/* The letter alone, beside the title; the button's name still says the level. */
+		.status :global(.badge-button .label) {
+			display: none;
 		}
 	}
 	.caution {

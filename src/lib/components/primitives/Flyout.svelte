@@ -117,6 +117,17 @@
 		font: inherit;
 		cursor: pointer;
 	}
+	/* Small keys and badges: a finger's reach around each, without moving anything. */
+	@media (pointer: coarse) {
+		.trigger {
+			position: relative;
+		}
+		.trigger::after {
+			content: '';
+			position: absolute;
+			inset: -0.35rem -0.15rem;
+		}
+	}
 	.flyout:popover-open {
 		display: block;
 	}

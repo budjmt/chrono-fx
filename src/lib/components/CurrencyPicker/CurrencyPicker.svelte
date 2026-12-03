@@ -415,6 +415,9 @@
 		color: inherit;
 		font: inherit;
 	}
+	.search:placeholder-shown {
+		text-overflow: ellipsis;
+	}
 	.search::placeholder {
 		color: var(--text-muted);
 	}
@@ -471,9 +474,9 @@
 	[role='option'] .name {
 		font-family: var(--serif);
 		font-size: 1.02rem;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+		/* Long names in full, on two lines if need be. */
+		line-height: 1.15;
+		overflow-wrap: anywhere;
 	}
 	.years {
 		font-family: var(--mono);
@@ -496,6 +499,37 @@
 	}
 	.browse:hover {
 		text-decoration: underline;
+	}
+	@media (max-width: 43.99rem) {
+		.panel {
+			min-width: 0;
+		}
+		[role='option'] {
+			min-height: 2.75rem;
+		}
+	}
+	@media (max-width: 24.49rem) {
+		[role='option'] {
+			grid-template-columns: auto 2.6rem 1fr auto;
+			gap: 0.5rem;
+			padding-inline: 0.5rem;
+		}
+		.scope {
+			flex-wrap: nowrap;
+			gap: 0.4rem;
+			padding-inline: 0.6rem;
+			font-size: 0.76rem;
+		}
+	}
+	@media (max-width: 22.49rem) {
+		.trigger {
+			gap: 0.45rem;
+			padding-inline: 0.5rem;
+		}
+		/* The names need the room. */
+		.years {
+			display: none;
+		}
 	}
 	.empty {
 		padding: 1rem 0.75rem;

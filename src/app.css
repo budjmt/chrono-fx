@@ -3,7 +3,8 @@
 /*
  * Design tokens. The look sits between a reference work (serif headings, hairline rules,
  * citation-style footnotes) and a finance terminal (tabular figures, ink-on-paper ledger
- * panels, vivid signal colours). Corners are deliberately sharp.
+ * panels, vivid signal colours). Corners are deliberately sharp. The dark theme is the same paper
+ * and ink the other way round: warm neutrals, with the signal colours softened to suit.
  */
 :root {
 	color-scheme: light;
@@ -19,6 +20,9 @@
 	--accent-contrast: #ffffff;
 	--ink: #16181f;
 	--ink-contrast: #fffdf8;
+	/* A dialog's title bar. */
+	--bar: #16181f;
+	--bar-text: #fffdf8;
 	--focus: #1f3ee0;
 	--positive: #007a52;
 	--negative: #c8231b;
@@ -54,67 +58,71 @@
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
 		color-scheme: dark;
-		--bg: #0c0e15;
-		--surface: #141722;
-		--surface-2: #1d2130;
-		--border: #333a52;
-		--rule: #e9e6dc;
-		--text: #eceadf;
-		--text-muted: #a3a6b4;
-		--accent: #7f93ff;
-		--accent-2: #ff7040;
-		--accent-contrast: #0c0e15;
-		--ink: #eceadf;
-		--ink-contrast: #0c0e15;
-		--focus: #9aaaff;
-		--positive: #2fd394;
-		--negative: #ff6b5e;
-		--warn-bg: #3d2a00;
-		--warn-text: #ffd66b;
-		--tier-a: #2fd394;
-		--tier-b: #7f93ff;
-		--tier-c: #ffb02e;
-		--tier-d: #ff6b5e;
-		--shadow: 4px 4px 0 #000;
-		--shadow-pop: 6px 6px 0 #000;
+		--bg: #171613;
+		--surface: #1f1d19;
+		--surface-2: #2a2822;
+		--border: #4a463b;
+		--rule: #d9d4c5;
+		--text: #e9e5d9;
+		--text-muted: #aba798;
+		--accent: #9aa8ec;
+		--accent-2: #e28a63;
+		--accent-contrast: #171613;
+		--ink: #e9e5d9;
+		--ink-contrast: #171613;
+		--bar: #35322a;
+		--bar-text: #e9e5d9;
+		--focus: #b3bef2;
+		--positive: #6fbf98;
+		--negative: #e88d82;
+		--warn-bg: #39301a;
+		--warn-text: #e8d29a;
+		--tier-a: #6fbf98;
+		--tier-b: #9aa8ec;
+		--tier-c: #d8a860;
+		--tier-d: #e88d82;
+		--shadow: 4px 4px 0 #4a463b;
+		--shadow-pop: 6px 6px 0 #0a0907;
 		--badge-l: 0.46;
-		--badge-c: 0.17;
-		--cur-text-l: 0.8;
-		--result-bg: #0f121b;
-		--cur-tint: 30%;
+		--badge-c: 0.11;
+		--cur-text-l: 0.79;
+		--result-bg: #1f1d19;
+		--cur-tint: 26%;
 	}
 }
 
 :root[data-theme='dark'] {
 	color-scheme: dark;
-	--bg: #0c0e15;
-	--surface: #141722;
-	--surface-2: #1d2130;
-	--border: #333a52;
-	--rule: #e9e6dc;
-	--text: #eceadf;
-	--text-muted: #a3a6b4;
-	--accent: #7f93ff;
-	--accent-2: #ff7040;
-	--accent-contrast: #0c0e15;
-	--ink: #eceadf;
-	--ink-contrast: #0c0e15;
-	--focus: #9aaaff;
-	--positive: #2fd394;
-	--negative: #ff6b5e;
-	--warn-bg: #3d2a00;
-	--warn-text: #ffd66b;
-	--tier-a: #2fd394;
-	--tier-b: #7f93ff;
-	--tier-c: #ffb02e;
-	--tier-d: #ff6b5e;
-	--shadow: 4px 4px 0 #000;
-	--shadow-pop: 6px 6px 0 #000;
+	--bg: #171613;
+	--surface: #1f1d19;
+	--surface-2: #2a2822;
+	--border: #4a463b;
+	--rule: #d9d4c5;
+	--text: #e9e5d9;
+	--text-muted: #aba798;
+	--accent: #9aa8ec;
+	--accent-2: #e28a63;
+	--accent-contrast: #171613;
+	--ink: #e9e5d9;
+	--ink-contrast: #171613;
+	--bar: #35322a;
+	--bar-text: #e9e5d9;
+	--focus: #b3bef2;
+	--positive: #6fbf98;
+	--negative: #e88d82;
+	--warn-bg: #39301a;
+	--warn-text: #e8d29a;
+	--tier-a: #6fbf98;
+	--tier-b: #9aa8ec;
+	--tier-c: #d8a860;
+	--tier-d: #e88d82;
+	--shadow: 4px 4px 0 #4a463b;
+	--shadow-pop: 6px 6px 0 #0a0907;
 	--badge-l: 0.46;
-	--badge-c: 0.17;
-	--cur-text-l: 0.8;
-	--result-bg: #0f121b;
-	--cur-tint: 30%;
+	--badge-c: 0.11;
+	--cur-text-l: 0.79;
+	--result-bg: #1f1d19;
+	--cur-tint: 26%;
 }
 
 *,
@@ -149,6 +157,14 @@ a {
 :focus-visible {
 	outline: 2px solid var(--focus);
 	outline-offset: 2px;
+}
+
+/* iOS zooms the page in when a field with text under 16px takes focus. */
+@media (pointer: coarse) {
+	input:not(.amount),
+	select {
+		font-size: 1rem !important;
+	}
 }
 
 .visually-hidden {

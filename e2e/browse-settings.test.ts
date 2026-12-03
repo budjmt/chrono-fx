@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { copyLink, stubLiveRates } from './helpers.js';
 
 test.beforeEach(async ({ page }) => stubLiveRates(page));
@@ -8,6 +8,12 @@ test.beforeEach(async ({ page }) => stubLiveRates(page));
 async function ready(page: Page, url = '/') {
 	await page.goto(url);
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+}
+
+/** On a phone the browser's filters fold away behind a button. */
+async function showFilters(dialog: Locator) {
+	const toggle = dialog.getByRole('button', { name: /^Filters/ });
+	if (await toggle.isVisible()) await toggle.click();
 }
 
 test.describe('browse dialog (S4–S5)', () => {
@@ -41,6 +47,7 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(dialog).toBeVisible();
 
 		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('mark');
+		await showFilters(dialog);
 		await dialog.getByLabel('Status').selectOption('historical');
 		await dialog.getByLabel('Region').selectOption('europe');
 
@@ -149,6 +156,7 @@ test.describe('browse dialog (S4–S5)', () => {
 		await ready(page);
 		await page.getByRole('button', { name: 'Browse currencies' }).click();
 		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await showFilters(dialog);
 		const direction = dialog.getByRole('button', { name: 'Reverse the order' });
 		await expect(direction).toBeDisabled();
 		await dialog.getByLabel('Sort', { exact: true }).selectOption('Number of countries');
@@ -328,6 +336,7 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 
 			await page.getByRole('button', { name: 'Browse currencies' }).click();
 			await expect(page.getByRole('article').first()).toBeVisible();
+			await showFilters(page.getByRole('dialog', { name: 'Browse currencies' }));
 			await audit(page, 'browse');
 			await page
 				.getByRole('button', { name: /^Details of / })
