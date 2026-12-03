@@ -45,22 +45,14 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
-  # Publishes main to GitHub Pages once everything above passes.
-  # Needs Settings → Pages → Source set to "GitHub Actions".
-  deploy:
+  # The site as GitHub Pages serves it. Built apart from `deploy`, which can fail to find an
+  # artifact uploaded only a moment before.
+  site:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, e2e]
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pages: read
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -77,5 +69,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build
+
+  # Publishes main to GitHub Pages once everything above passes.
+  # Needs Settings → Pages → Source set to "GitHub Actions".
+  deploy:
+    needs: [check, e2e, site]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
