@@ -8,7 +8,7 @@
  * more than 10× in a year (a unit mix-up, like Clio's 1924 Reichsmark in paper marks) or a
  * price index falling more than 20% in a year (Greece 1956), unless rated D or explained.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONTEXT } from '../../src/lib/data/source-context.js';
@@ -19,6 +19,7 @@ import type {
 	Catalog,
 	History,
 	RateSnapshot,
+	Summary,
 	Year
 } from '../../src/lib/domain/types.js';
 
@@ -28,6 +29,7 @@ export interface DataFiles {
 	catalog: Catalog;
 	history: History;
 	rates?: RateSnapshot;
+	summary?: Summary;
 }
 
 export function loadDataFiles(): DataFiles {
@@ -35,7 +37,8 @@ export function loadDataFiles(): DataFiles {
 	return {
 		catalog: read<Catalog>('static/data/core/catalog.json'),
 		history: read<History>('static/data/core/history.json'),
-		rates: read<RateSnapshot>('static/data/rates/latest.json')
+		rates: read<RateSnapshot>('static/data/rates/latest.json'),
+		summary: read<Summary>('static/data/core/summary.json')
 	};
 }
 
@@ -81,9 +84,28 @@ function checkSeries(
 	});
 }
 
-export function validateData({ catalog, history, rates }: DataFiles): string[] {
+export function validateData({ catalog, history, rates, summary }: DataFiles): string[] {
 	const problems: string[] = [];
 	const ids = new Set(catalog.currencies.map((c) => c.id));
+
+	// M3: every currency has a card (a summary entry; build-summary.ts) and an icon: the glyph
+	// badge always, plus a sprite cell (with its image credited, I4) where it has one.
+	if (!existsSync(resolve(root, 'src/lib/assets/icons.webp'))) problems.push('icon sprite missing');
+	const cells = catalog.sprite?.count ?? 0;
+	const credits = catalog.imageCredits ?? [];
+	for (const c of catalog.currencies) {
+		if (c.icon && !(c.icon.cell >= 0 && c.icon.cell < cells))
+			problems.push(`${c.id}: icon cell ${c.icon.cell} outside the sprite (${cells} cells)`);
+		if (
+			(c.icon?.kind === 'coin' || c.icon?.kind === 'note' || c.icon?.kind === 'era-flag') &&
+			!credits[c.icon.credit ?? -1]
+		)
+			problems.push(`${c.id}: image without a credit`);
+		if (summary && !summary.currencies[c.id])
+			problems.push(`${c.id}: no summary (pnpm data:summary)`);
+	}
+	for (const id of Object.keys(summary?.currencies ?? {}))
+		if (!ids.has(id)) problems.push(`summary.${id}: not in the catalog`);
 
 	for (const [id, s] of Object.entries(history.fx)) {
 		if (!ids.has(id)) problems.push(`fx.${id}: not in the catalog`);

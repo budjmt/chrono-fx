@@ -32,11 +32,11 @@ export const GROUPS: { id: SourceGroup; title: string; blurb: string }[] = [
 
 /**
  * `tier` is the confidence values from the source get (TIER_INFO); `tierNote` says where it
- * differs.
+ * differs. Sources of imagery rather than data (flags) have no tier.
  */
 export const CONTEXT: Record<
 	SourceId,
-	{ group: SourceGroup; context: string; tier: Tier; tierNote?: string }
+	{ group: SourceGroup; context: string; tier?: Tier; tierNote?: string }
 > = {
 	frankfurter: {
 		group: 'rates',
@@ -60,6 +60,26 @@ export const CONTEXT: Record<
 		context:
 			'Currency names, symbols, decimal places and which territories used which currency when.'
 	},
+	'flag-icons': {
+		group: 'catalog',
+		context:
+			'Flags of current currencies whose code names their issuer (JPY: Japan). Unions without a single issuer (XOF) show the glyph badge alone.'
+	},
+	wikidata: {
+		group: 'catalog',
+		context:
+			'Which Wikipedia article covers each currency (by its ISO 4217 code), symbols that CLDR lacks, and the dates of historical flags: a historical currency shows its issuer’s flag of the time only when Wikidata dates one to the currency’s last year.'
+	},
+	'wikimedia-commons': {
+		group: 'catalog',
+		context:
+			'Banknote and coin pictures, and historical flags. Only freely licensed files are used; each is credited in the currency’s details.'
+	},
+	'wikipedia-infobox': {
+		group: 'catalog',
+		context:
+			'Symbols that CLDR and Wikidata lack, and banknote and coin pictures, from the infobox of an article about that currency alone.'
+	},
 	'wb-fx': {
 		group: 'fx',
 		tier: 'A',
@@ -81,6 +101,28 @@ export const CONTEXT: Record<
 		tierNote:
 			'C for official rates under exchange controls (the market rate differed); D in years when prices more than doubled.',
 		context: 'Annual exchange rates for 1950–1956, returned to the units of the time.'
+	},
+	'fed-bms-1943': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Reichsmark’s New York rate for 1924 (paper-mark quotations restated at 10¹² to the reichsmark, joined to the new reichsmark’s from October 29) and 1941 (quotations through June 14), where Clio Infra’s figures are wrong; transcribed from the printed table.'
+	},
+	'pwt-xr': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Exchange rates for Iraq 1991–2002, when the official rate (0.31 dinars per dollar) was nominal and the market paid hundreds to thousands. The Table’s “market+estimated” series doesn’t document how Iraq’s figures were made, so they are rated C as estimates.'
+	},
+	'reinhart-parallel': {
+		group: 'fx',
+		context:
+			'Rates the reliability of official exchange rates for 1946–1998: where the parallel (black) market priced the dollar more than 10% above the official rate on average in a year, and the value shown is that official rate, it is rated C (Uncertain). Not a source of the rates themselves.'
+	},
+	'irr-unified': {
+		group: 'fx',
+		context:
+			'Confirms a dual, multiple or parallel exchange market in a year before an official rate is rated C for a parallel premium (Reinhart and Rogoff).'
 	},
 	'fed-bms': {
 		group: 'fx',
@@ -132,13 +174,37 @@ export const CONTEXT: Record<
 		tier: 'B',
 		tierNote: 'C for Djibouti 1991–1999, where the IMF’s figures cover expatriate households only.',
 		context:
-			'Fills gaps inside other price indices (Barbados 2020–21, Suriname 2018, Djibouti 1991–99), chained to them at both ends, or at the one end it reaches. Actual years only, never projections; rated secondary because the IMF attributes the series to its staff’s calculations.'
+			'Fills gaps inside other price indices (Barbados 2020–21, Suriname 2018, Djibouti 1991–99), chained to them at both ends, or at the one end it reaches; bridges Lesotho 1997–98, where the World Bank index changes base (the earlier years are moved to join it), and replaces the World Bank’s 2001 for Lesotho. Actual years only, never projections; rated secondary because the IMF attributes the series to its staff’s calculations.'
 	},
 	'escwa-sa-1989': {
 		group: 'prices',
 		tier: 'A',
 		context:
 			'Iraq’s official consumer price index for 1979–1987 (Central Statistical Organization), which no database carries; transcribed from the printed table and chained to the World Bank series at 1978. Iraq published nothing for 1988–1989, and the World Bank series restarts in 1990 on a different base, so conversions across those years are unavailable.'
+	},
+	'lon-syb-1931-32': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Cost of living for Egypt 1921–1928 (Cairo), Colombia 1924–1931 (16 towns) and Italy 1929 (Milan), replacing Clio Infra’s figures, which diverge from these indices, and Hungary 1925–1928 (Budapest); transcribed from the printed table. Egypt is chained to the 1938/39 yearbook at 1929, Colombia at 1923, Italy at 1928 and 1930, Hungary to the 1942/44 yearbook at 1929.'
+	},
+	'lon-syb-1938-39': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Egypt’s cost of living for 1929–1938 (Cairo), replacing Clio Infra’s figures, which fall far below the index after 1920; transcribed from the printed table and chained at 1939, where Clio Infra rejoins it. Egypt’s earlier years are moved to join the index at 1920.'
+	},
+	'lon-syb-1942-44': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Cost of living for Southern Rhodesia 1929–1944 (six towns), the base of Rhodesian prices before 1980, which Clio Infra’s rates extend; Hungary 1929–1943 (Budapest), the pengő-era index, kept apart from the forint’s by the 1946 break; Colombia 1938–1943 (Bogotá), replacing Clio Infra’s figures, which leave 1941 blank, chained at 1937 and 1944; and the link between Egypt’s 1938 and 1939. Transcribed from the printed table.'
+	},
+	'un-syb-1961': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Consumer prices for Greece 1955–1957 (Athens) and South Korea 1952–1959 (Seoul), replacing Clio Infra’s figures for those years, which are out of line with the indices around them; transcribed from the printed table and chained to the neighbouring years (Greece at 1954 and 1958, Korea to the World Bank series at 1960).'
 	},
 	'un-syb-1981': {
 		group: 'prices',

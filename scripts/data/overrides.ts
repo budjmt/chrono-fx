@@ -3,7 +3,7 @@
  * Keep entries small and sourced where possible.
  */
 import type { CurrencyKind, EconomyId, Region, Year } from '../../src/lib/domain/types.js';
-import { wiki, type Citation } from './cite.js';
+import { factbook, wiki, type Citation } from './cite.js';
 
 export interface Override {
 	name?: string;
@@ -70,6 +70,9 @@ export const OVERRIDES: Record<string, Override> = {
 		kind: 'account'
 	},
 	EUR: { aliases: ['Eurozone', 'European Union'] },
+	// CLDR calls it "Brazilian Cruzeiro (1993–1994)", but it was a renamed currency: "A unidade do
+	// sistema monetário brasileiro passa a denominar-se 'cruzeiro real'" (Lei 8.697/1993, art. 1).
+	BRR: { name: 'Brazilian Cruzeiro Real' },
 	GBP: { aliases: ['sterling', 'quid', 'pound'] },
 	USD: { aliases: ['greenback', 'buck'] }
 };
@@ -464,6 +467,85 @@ export const FORMER_NAMES: Record<string, { names: string[]; cite: Citation }[]>
 	]
 };
 
+/**
+ * Names for ISO 3166 codes since withdrawn that still identify currency issuers in CLDR. ICU
+ * names them after their replacements (DD → "Germany", SU → "Russia"), which would put East
+ * German marks in Germany, so the catalog names them itself. The build checks each against
+ * CLDR's territory aliases (`successor`), so a code can't be given to the wrong country.
+ */
+export const WITHDRAWN_TERRITORIES: Record<
+	string,
+	{
+		name: string;
+		successor: string;
+		/** Wikidata item whose dated flags are this territory's (I1); absent: no era flag. */
+		item?: string;
+		cite: Citation;
+	}
+> = {
+	BU: {
+		name: 'Burma',
+		successor: 'MM',
+		cite: FORMER_NAMES.MM![0]!.cite
+	},
+	CS: {
+		name: 'Serbia and Montenegro',
+		successor: 'RS',
+		cite: wiki(
+			'Serbia and Montenegro',
+			'The State Union of Serbia and Montenegro (often shortened to Serbia and Montenegro)'
+		)
+	},
+	DD: {
+		item: 'Q16957',
+		name: 'East Germany',
+		successor: 'DE',
+		cite: wiki(
+			'East Germany',
+			'East Germany, officially the German Democratic Republic (GDR), was a country in Central Europe from its formation on 7 October 1949 until its reunification with West Germany'
+		)
+	},
+	SU: {
+		item: 'Q15180',
+		name: 'Soviet Union',
+		successor: 'RU',
+		cite: wiki(
+			'Soviet Union',
+			'The Soviet Union, officially the Union of Soviet Socialist Republics (USSR), was a transcontinental country'
+		)
+	},
+	TP: {
+		name: 'East Timor',
+		successor: 'TL',
+		cite: FORMER_NAMES.TL![0]!.cite
+	},
+	YD: {
+		name: 'South Yemen',
+		successor: 'YE',
+		cite: wiki(
+			'South Yemen',
+			"South Yemen, officially the People's Democratic Republic of Yemen (PDRY), abbreviated to Democratic Yemen, was a country in South Arabia"
+		)
+	},
+	YU: {
+		item: 'Q36704',
+		name: 'Yugoslavia',
+		successor: 'RS',
+		cite: wiki('Socialist Federal Republic of Yugoslavia', [
+			"The Socialist Federal Republic of Yugoslavia, known from 1945 to 1963 as the Federal People's Republic of Yugoslavia, and commonly referred to as Yugoslavia",
+			'lasted until 1992'
+		])
+	},
+	ZR: {
+		name: 'Zaire',
+		successor: 'CD',
+		cite: wiki(
+			'Zaire',
+			'Zaire (spelt Zaïre in French, and sometimes in English), officially the Democratic Republic of the Congo from 1965 to 1971 and the Republic of Zaire from 1971 to 1997'
+		)
+	}
+};
+
 /** Every former name of `territory`. */
 export const formerNames = (territory: string): string[] =>
 	(FORMER_NAMES[territory] ?? []).flatMap((e) => e.names);
@@ -603,4 +685,1062 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 			'It was equivalent to the pound sterling and was divided into 20 shillings, each of 12 pence.'
 		)
 	}
+};
+
+/**
+ * Wikipedia articles for currencies Wikidata doesn't link to one by ISO 4217 code (P498): old
+ * codes and this app's pre-ISO currencies. Each quote shows the article covers the currency; an
+ * article can cover several (Bulgarian lev for the 1881–1952 and 1952–1962 levs).
+ */
+const lev = wiki('Bulgarian lev', [
+	'=== First lev (1881–1952) ===',
+	'=== Second lev (1952–1962) ==='
+]);
+const algerianFranc = wiki(
+	'Algerian franc',
+	'The franc was the currency of Algeria between 1848 and 1964.'
+);
+const zimDollar = wiki(
+	'Zimbabwean dollar (1980–2009)',
+	'was the name of four official currencies of Zimbabwe from 1980 to 12 April 2009'
+);
+export const ARTICLES: Record<string, Citation> = {
+	ADP: wiki(
+		'Andorran peseta',
+		'The Andorran peseta (ADP) (pesseta in Catalan) was pegged at 1:1 to the Spanish peseta.'
+	),
+	ALK: wiki(
+		'Albanian lek',
+		'This coinage was again minted in 1957 and used until the currency reform of 1965.'
+	),
+	AOK: wiki('Angolan kwanza', '== First kwanza, AOK, 1977–1990 =='),
+	AON: wiki(
+		'Angolan kwanza',
+		'In 1990, the novo kwanza was introduced, with the ISO 4217 code AON.'
+	),
+	AOR: wiki('Angolan kwanza', '== Kwanza reajustado, AOR, 1995–1999 =='),
+	AZM: wiki(
+		'Azerbaijani manat',
+		'The current manat in circulation has existed since the redenomination in 2006, when old manats (AZM) were substituted'
+	),
+	BGL: wiki(
+		'Bulgarian lev',
+		'the lev was initially pegged to the Deutsche Mark (1,000 BGL = 1 DEM)'
+	),
+	BRB: wiki(
+		'Brazilian cruzeiro (1967–1986)',
+		"initially denominated cruzeiro novo (lit. 'new cruzeiro'), was the currency of Brazil between 1967 and 1986"
+	),
+	BUK: wiki('Myanmar kyat', 'The present kyat was introduced on 1 July 1952.'),
+	BYB: wiki('Belarusian ruble', '=== First ruble (BYB), 1992–2000 ==='),
+	BYR: wiki('Belarusian ruble', 'In 2000, a new ruble was introduced (ISO 4217 code BYR)'),
+	CSD: wiki('Serbian dinar', 'Between 2003 and 2006, the Serbian dinar'),
+	GHC: wiki('Ghanaian cedi', '=== Second cedi (GHC), 1967–2007 ==='),
+	ISJ: wiki('Icelandic króna', 'with 100 old krona (ISJ) being worth 1 new krona (ISK)'),
+	MRO: wiki('Mauritanian ouguiya', '== First Ouguiya (MRO) =='),
+	MTP: wiki(
+		'Maltese pound',
+		'code MTP) was the currency of Malta from 1972 until 31 December 2007.'
+	),
+	MXP: wiki('Mexican peso', 'Prior to the 1993 revaluation, the code MXP was used.'),
+	MZM: wiki('Mozambican metical', 'The metical (MZM) replaced the escudo'),
+	ROL: wiki('Romanian leu', '=== Third leu (ROL): 1952–2005 ==='),
+	SDP: wiki('Sudanese pound', '=== First pound (SDP) ==='),
+	TMM: wiki('Turkmenistan manat', '=== First manat (TMM, 1993—2009) ==='),
+	TRL: wiki('Turkish lira', 'TL 1,000,000 in old lira (ISO 4217 code "TRL")'),
+	UGS: wiki(
+		'Ugandan shilling',
+		'The first Ugandan shilling (UGS) replaced the East African shilling in 1966 at par.'
+	),
+	UYP: wiki(
+		'Uruguayan peso',
+		'The peso moneda nacional was replaced on 1 July 1975 by the nuevo peso (new peso; ISO 4217 code UYP)'
+	),
+	VEF: wiki(
+		'Venezuelan bolívar',
+		'the hard bolívar (bolívar fuerte in Spanish, sign: Bs.F, code: VEF) replaced the original bolívar'
+	),
+	ZMK: wiki('Zambian kwacha', 'In 2013, a new, redenominated kwacha was introduced.'),
+	ZRN: wiki('Zairean zaire', 'nouveau zaïre (1993–1998, ZRN)'),
+	AFA: wiki('Afghan afghani', 'The original afghani (ISO 4217 code: AFA) was introduced in 1923'),
+	ARL: wiki('Argentine peso ley', 'The peso ley 18.188 (ARY; unofficially ARL'),
+	ARM: wiki(
+		'Argentine peso moneda nacional',
+		'was the first unified national currency of Argentina. It was used from 5 November 1881 to 1 January 1970'
+	),
+	BAN: wiki(
+		'Bosnia and Herzegovina dinar',
+		'was the independent currency of Republic of Bosnia and Herzegovina between 1992 and 1998'
+	),
+	BGM: lev,
+	BGO: lev,
+	BOL: wiki(
+		'Boliviano (1864–1963)',
+		'The first boliviano was the currency of Bolivia from 1864 to 1963.'
+	),
+	BRZ: wiki(
+		'Brazilian cruzeiro (1942–1967)',
+		'was the official currency of Brazil from 1942 to 1967'
+	),
+	CLE: wiki('Chilean escudo', 'The escudo was the currency of Chile between 1960 and 1975'),
+	KRH: wiki(
+		'South Korean hwan',
+		'was the currency of South Korea between February 15, 1953, and June 9, 1962'
+	),
+	KRO: wiki(
+		'South Korean won (1945–1953)',
+		'was the first South Korean currency and was in use from August 15, 1945, to February 15, 1953'
+	),
+	MAF: wiki('Moroccan franc', 'was the currency of French Morocco from 1921'),
+	MCF: wiki(
+		'Monégasque franc',
+		'The franc (unofficially MCF) was the official currency of the Principality of Monaco'
+	),
+	MDC: wiki(
+		'Moldovan cupon',
+		'The cupon was the temporary currency of Moldova between 1992 and 1993.'
+	),
+	MKN: wiki(
+		'Macedonian denar',
+		'The first denar was a temporary currency introduced on 26 April 1992'
+	),
+	MVP: wiki(
+		'Maldivian rufiyaa',
+		'This was supplemented in 1947 by issues of banknotes denominated in rufiyaa, equal in value to the rupee.'
+	),
+	NIC: wiki(
+		'Nicaraguan córdoba',
+		'was replaced by the "new córdoba" (córdoba nuevo) at an exchange rate of 1,000 to 1'
+	),
+	RUR: wiki(
+		'Russian ruble',
+		'the Soviet ruble was replaced in Russia with the Russian ruble (code: RUR, 810)'
+	),
+	SLL: wiki(
+		'Sierra Leonean leone',
+		'the ISO 4217 code is SLE due to a redenomination of the old leone (SLL)'
+	),
+	STD: wiki('São Tomé and Príncipe dobra', 'The first dobra (STD) was introduced in 1977'),
+	VNN: wiki(
+		'Vietnamese đồng',
+		'After Vietnam was reunified, the dong was also unified on 3 May 1978.'
+	),
+	'X-AUP': wiki(
+		'Australian pound',
+		'was the currency of Australia from 1910 until 14 February 1966'
+	),
+	'X-BCF': wiki(
+		'Congolese franc',
+		"After the Free State's annexation by Belgium, the currency continued in the Belgian Congo."
+	),
+	'X-BSP': wiki('Bahamian pound', 'The pound was the currency of the Bahamas until 1966'),
+	'X-BWAP': wiki('British West African pound', 'The pound was the currency of British West Africa'),
+	'X-BWID': wiki(
+		'British West Indies dollar',
+		'was the currency of British Guiana and the Eastern Caribbean territories of the British West Indies from 1949 to 1965'
+	),
+	'X-DZF': algerianFranc,
+	'X-DZF-1848': algerianFranc,
+	'X-EAS': wiki(
+		'East African shilling',
+		'was the sterling unit of account in British-controlled areas of East Africa from 1921 until 1969'
+	),
+	'X-EUA': wiki(
+		'European Unit of Account',
+		'was a unit of account most notably used in the European Communities from 1975 to 1979'
+	),
+	'X-FIM-1860': wiki(
+		'Finnish markka',
+		'was the currency of Finland from 1860 until 28 February 2002'
+	),
+	'X-FRF-1795': wiki('French franc', 'It was reintroduced (in decimal form) in 1795.'),
+	'X-GHC-1965': wiki('Ghanaian cedi', 'The African name Cedi (1965–1967) was introduced'),
+	'X-GHP': wiki('Ghanaian pound', 'The pound was the currency of Ghana between 1958 and 1965.'),
+	'X-GMP': wiki('Gambian pound', 'was the currency of The Gambia between 1965 and 1971'),
+	'X-GRD-1944': wiki(
+		'Modern drachma',
+		'was the official currency of modern Greece from 1832 until its adoption of the euro in 2002'
+	),
+	'X-JMP': wiki(
+		'Jamaican pound',
+		'The pound was the official currency of Jamaica between 1840 and 1969.'
+	),
+	'X-MWP': wiki('Malawian pound', 'The pound was the currency of Malawi until 1971.'),
+	'X-NGP': wiki('Nigerian pound', 'The pound was the currency of Nigeria between 1907 and 1973.'),
+	'X-NZP': wiki('New Zealand pound', 'was the currency of New Zealand from 1933 until 1967'),
+	'X-RHP': wiki(
+		'Rhodesian pound',
+		'The pound was the currency of Southern Rhodesia from 1964 to 1965 and Rhodesia from 1965 until 1970.'
+	),
+	'X-HUP': wiki(
+		'Hungarian pengő',
+		'was the currency of Hungary between 1 January 1927, when it replaced the korona, and 31 July 1946, when it was replaced by the forint'
+	),
+	'X-RM': wiki('Reichsmark', 'was the currency of Germany from 1924'),
+	'X-RNP': wiki(
+		'Rhodesia and Nyasaland pound',
+		'The pound was the currency of the Federation of Rhodesia and Nyasaland.'
+	),
+	'X-SRP': wiki('Southern Rhodesian pound', 'The pound was the currency of Southern Rhodesia.'),
+	'X-ZAP': wiki(
+		'South African pound',
+		'was the currency of the Union of South Africa from the formation of the country as a British dominion in 1910'
+	),
+	'X-ZMP': wiki(
+		'Zambian pound',
+		'The pound was the currency of Zambia from independence in 1964 until decimalization on January 16, 1968.'
+	),
+	YUR: wiki(
+		'Yugoslav dinar',
+		'The dinar (Serbo-Croatian Cyrillic: динар) was the currency of Yugoslavia.'
+	),
+	ZWD: zimDollar,
+	ZWR: zimDollar,
+	ZWL: wiki(
+		'Zimbabwean dollar (2019–2024)',
+		'was the currency of Zimbabwe from February 2019 to April 2024'
+	)
+};
+
+/**
+ * Bespoke images (README D7, I1): a coin or note for notable legacy currencies, from Wikimedia
+ * Commons. The build fetches each file's license and author from Commons and refuses one that
+ * isn't free (I4). `crop` and `shape` only say how to render it: a coin is trimmed and masked to
+ * a circle; `crop` keeps one side of a file showing obverse and reverse together. Chosen by eye
+ * for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
+ */
+export const CURRENCY_IMAGES: Record<
+	string,
+	{ file: string; shape: 'coin' | 'note'; crop?: 'left' | 'top'; alt: string }
+> = {
+	ATS: { file: '1959-Austria-1-schilling-d.jpg', shape: 'coin', alt: '1 schilling coin, 1959' },
+	BEF: {
+		file: 'Belgium 1835 40 Francs.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: '40 francs coin, 1835'
+	},
+	CSK: { file: 'One Czechoslovak Crown.png', shape: 'coin', crop: 'left', alt: '1 koruna coin' },
+	CYP: { file: '1998 coin cyprus pounds.jpg', shape: 'coin', alt: 'Cypriot coin, 1998' },
+	DDM: { file: '1 Mark DDR Wertseite.JPG', shape: 'coin', alt: '1 Mark coin' },
+	DEM: {
+		file: '1-DM-Münze v. u. r. (2023-05-16 Sp 2).JPG',
+		shape: 'coin',
+		crop: 'left',
+		alt: '1 Deutsche Mark coin'
+	},
+	ESP: { file: '100 pesetas.png', shape: 'coin', alt: '100 pesetas coin' },
+	GRD: { file: '1drachma1954rev.jpg', shape: 'coin', alt: '1 drachma coin, 1954' },
+	FIM: { file: 'Finland 1 markka.jpg', shape: 'coin', crop: 'left', alt: '1 markka coin' },
+	FRF: { file: '1Franc1999avers.png', shape: 'coin', alt: '1 franc coin (Semeuse), 1999' },
+	IEP: {
+		file: '1 pound coin of Ireland (51681756966).jpg',
+		shape: 'coin',
+		alt: 'Irish coin with harp'
+	},
+	ITL: { file: 'IT-1994--Italia-Lire-100-d.jpg', shape: 'coin', alt: '100 lire coin, 1994' },
+	NLG: { file: '1 Gulden (1979) - Vorderseite.jpg', shape: 'coin', alt: '1 gulden coin, 1979' },
+	PTE: { file: 'Portugal 100 escudo.JPG', shape: 'coin', alt: '100 escudos coin' },
+	SUR: {
+		file: 'Государственный казначейский билет СССР, 1 рубль образца 1961 г. Лицевая сторона--moneymuseum-by.jpg',
+		shape: 'note',
+		alt: '1 ruble note, 1961'
+	},
+	YUD: {
+		file: 'Yugoslav 1 dinar 1965.png',
+		shape: 'coin',
+		crop: 'left',
+		alt: '1 dinar coin, 1965'
+	},
+	ZWD: { file: 'Zimbabwe $5 1980 Obverse.jpg', shape: 'note', alt: '5 dollars note, 1980' },
+	'X-AUP': {
+		file: 'AUS-31-Commonwealth Bank of Australia-Five Pounds (1954).jpg',
+		shape: 'note',
+		crop: 'top',
+		alt: '5 pounds note, 1954'
+	},
+	'X-FRF-1795': {
+		file: 'France. 5 francs coin, 1795-1796, First Republic.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: '5 francs coin, 1795–1796'
+	},
+	'X-JMP': { file: 'JAM008.JPG', shape: 'coin', crop: 'left', alt: 'Jamaican penny' },
+	'X-NZP': {
+		file: '1940 New Zealand Penny, Reverse, Proof (edit1).png',
+		shape: 'coin',
+		alt: '1 penny coin, 1940'
+	},
+	'X-RM': { file: '1 Reichsmark 1925 VS.jpg', shape: 'coin', alt: '1 Reichsmark coin, 1925' },
+	'X-ZAP': { file: 'South African Pound.jpg', shape: 'note', alt: '1 pound note' }
+};
+
+/**
+ * Flags never used as icons, whatever Wikidata dates them to: the Nazi flag (a symbol banned in
+ * Germany, StGB §86a). A currency whose era flag this would be gets no flag.
+ */
+export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']);
+
+/**
+ * Symbols of older codes that kept their currency's name (AFA → AFN), where CLDR has none and the
+ * shared Wikipedia article gives the current code's symbol (₺ dates from 2012, ₼ from 2013): the
+ * symbol the article quotes for the earlier currency.
+ */
+/**
+ * Symbols in daily use before a currency's current one (README: symbols by era), oldest first:
+ * each until its last year. A side pinned to such a year shows that one: the Turkish lira was
+ * YTL in 2005–2008 and TL in 2009–2011 before ₺. `symbol` absent: none was in common use. Where
+ * the article doesn't give the earlier form, it is CLDR's for the issuer's language (грн, сом).
+ */
+export const SYMBOLS_BEFORE: Record<string, { until: Year; symbol?: string; cite: Citation }[]> = {
+	INR: [
+		{
+			until: 2010,
+			symbol: 'Rs',
+			cite: wiki('Indian rupee sign', [
+				'Until the new sign came fully into use, the Indian rupee was commonly signified using the abbreviation Rs',
+				'The symbol was adopted and released on 12 October 2010'
+			])
+		}
+	],
+	TRY: [
+		{
+			until: 2008,
+			symbol: 'YTL',
+			cite: wiki('Turkish lira', [
+				'In the transition period between January 2005 and December 2008',
+				'It was officially abbreviated "YTL"'
+			])
+		},
+		{
+			until: 2011,
+			symbol: 'TL',
+			cite: wiki('Turkish lira', [
+				'Starting in January 2009, the "new" marking was removed from the second Turkish lira',
+				'Prime Minister Recep Tayyip Erdoğan announced the new symbol on 1 March 2012.'
+			])
+		}
+	],
+	RUB: [
+		{
+			until: 2013,
+			symbol: 'руб.',
+			cite: wiki('Ruble sign', [
+				'abbreviations such as the Latin letter ⟨R⟩ and "руб." remained in use',
+				'The design was approved by the Central Bank of Russia on 11 December 2013.'
+			])
+		}
+	],
+	UAH: [
+		{
+			until: 2003,
+			// CLDR uk: symbol-alt-variant "грн".
+			symbol: 'грн',
+			cite: wiki('Hryvnia sign', 'used for the Ukrainian hryvnia currency since 2004')
+		}
+	],
+	KGS: [
+		{
+			until: 2016,
+			// CLDR ky: symbol "сом".
+			symbol: 'сом',
+			cite: wiki(
+				'Kyrgyz som',
+				'approved an underlined С (es) as the official currency symbol for the som in February 2017'
+			)
+		}
+	],
+	GEL: [
+		{
+			// Unveiled in July 2014, so in use from 2015; CLDR gives no earlier symbol.
+			until: 2014,
+			cite: wiki(
+				'Georgian lari',
+				'On 8 July 2014, Giorgi Kadagidze, Governor of the National Bank of Georgia (NBG), unveiled the winning proposal for the sign of the national currency to the public.'
+			)
+		}
+	]
+};
+
+/**
+ * The first year a sign too new for fonts (Currency.sign) was in use; before it the currency's
+ * other symbol shows (ر.س. for the Saudi riyal before 2025).
+ */
+export const SIGNS_SINCE: Record<string, { since: Year; cite: Citation }> = {
+	SAR: {
+		since: 2025,
+		cite: wiki(
+			'Saudi riyal sign',
+			'On 20 February 2025, King Salman officially approved the symbol'
+		)
+	},
+	AED: {
+		since: 2025,
+		cite: wiki(
+			'United Arab Emirates dirham',
+			'In March 2025, the UAE Central Bank announced the creation of a Dirham currency symbol'
+		)
+	},
+	OMR: {
+		// Launched in November 2025: in use from 2026.
+		since: 2026,
+		cite: wiki(
+			'Omani rial',
+			'In November 2025, the Central Bank of Oman (CBO) launched an official currency symbol for the Omani rial'
+		)
+	}
+};
+
+export const CITED_SYMBOLS: Record<string, { symbol: string; cite: Citation }> = {
+	// The tolar had no symbol of its own: written by its code. (Wikipedia's infobox gives "T",
+	// uncited.) The 1995 Factbook prints it "(SlT)" in one place, a scan of SIT.
+	SIT: {
+		symbol: 'SIT',
+		cite: factbook(1995, 'Slovenia', 'tolars (SIT) per US$1')
+	},
+	// The Factbook tags Uruguayan pesos with "Ur" ("$Ur" for the peso uruguayo, written $): the
+	// nuevo peso was N$.
+	UYP: {
+		symbol: 'N$',
+		cite: factbook(1990, 'Uruguay', '1 new Uruguayan peso (N$Ur) = 100 centesimos')
+	},
+	AFA: {
+		symbol: 'Af',
+		cite: wiki('Afghan afghani', [
+			'sign: ؋ or Af',
+			'is the official currency of Afghanistan, a status it has held since the 1920s'
+		])
+	},
+	AZM: {
+		symbol: 'm',
+		cite: wiki('Azerbaijani manat', [
+			'The Azerbaijani manat symbol was added to Unicode',
+			'A lowercase m was used previously'
+		])
+	},
+	GHC: {
+		symbol: '₵',
+		cite: wiki(
+			'Ghanaian cedi',
+			'The second cedi was initially pegged to sterling at a rate of ₵2 = £1.'
+		)
+	},
+	MKN: { symbol: 'ден.', cite: wiki('Macedonian denar', 'The abbreviation is ден') },
+	MZM: {
+		symbol: 'MT',
+		cite: wiki(
+			'Mozambican metical',
+			'the new currency was locally abbreviated as MTn, but has since largely returned to MT'
+		)
+	},
+	SLL: { symbol: 'Le', cite: wiki('Sierra Leonean leone', 'The leone is abbreviated as Le') },
+	STD: { symbol: 'Db', cite: wiki('São Tomé and Príncipe dobra', 'It is abbreviated Db') },
+	TRL: {
+		symbol: 'TL',
+		cite: wiki('Turkish lira', 'a peg of TL 2.8 = US$1 was adopted in 1946')
+	},
+	'X-FIM-1860': {
+		symbol: 'mk',
+		cite: wiki(
+			'Finnish markka',
+			'The value of the markka was pegged to the dollar at 320 mk = US$1'
+		)
+	},
+	ZMK: {
+		symbol: 'K',
+		cite: wiki('Zambian kwacha', "During this period, the old currency was denoted by 'K'")
+	}
+};
+
+/**
+ * Flags in force during a withdrawn currency's years where Wikidata doesn't date them (I5): each
+ * a Commons file, its years, and a quote dating it. Listed oldest first; the one in force in the
+ * currency's last year is its era flag.
+ */
+export interface FlagEra {
+	file: string;
+	/** Whose flag, for the alt text ("Angola", "Southern Rhodesia"). */
+	of: string;
+	from: number;
+	/** Last year in use; open while the flag is current. */
+	to?: number;
+	cite: Citation;
+}
+const ANGOLA: FlagEra[] = [
+	{
+		file: 'Flag of Angola.svg',
+		of: 'Angola',
+		from: 1975,
+		cite: wiki(
+			'Flag of Angola',
+			'It was adopted on 11 November 1975, when Angola became independent from Portugal'
+		)
+	}
+];
+const PERU: FlagEra[] = [
+	{
+		file: 'Flag of Peru.svg',
+		of: 'Peru',
+		from: 1825,
+		cite: wiki(
+			'Flag of Peru',
+			'The current flag was adopted by the Congress of Peru on 25 February 1825'
+		)
+	}
+];
+const ISRAEL: FlagEra[] = [
+	{
+		file: 'Flag of Israel.svg',
+		of: 'Israel',
+		from: 1948,
+		cite: wiki('Flag of Israel', 'The flag of Israel was officially adopted on 28 October 1948.')
+	}
+];
+const BOSNIA: FlagEra[] = [
+	{
+		file: 'Flag of Bosnia and Herzegovina (1992–1998).svg',
+		of: 'Bosnia and Herzegovina',
+		from: 1992,
+		to: 1998,
+		cite: wiki('Flag of Bosnia and Herzegovina', [
+			'until a new flag was adopted on 20 May 1992',
+			'the former Bosnian national flag used from 1992 to 1998'
+		])
+	}
+];
+const FR_YUGOSLAVIA: FlagEra[] = [
+	{
+		file: 'Flag of Serbia and Montenegro (1992–2006).svg',
+		of: 'Yugoslavia (Serbia and Montenegro)',
+		from: 1992,
+		to: 2006,
+		cite: wiki(
+			'Flag of Serbia and Montenegro',
+			"was used from 1992 until the state's dissolution in 2006"
+		)
+	}
+];
+const BELARUS_1995: FlagEra = {
+	file: 'Flag of Belarus (1995–2012).svg',
+	of: 'Belarus',
+	from: 1995,
+	to: 2012,
+	cite: wiki(
+		'Flag of Belarus',
+		'The current design was introduced in 2012 by the State Committee for Standardisation of the Republic of Belarus, and is adapted from a design approved in a May 1995 referendum.'
+	)
+};
+const RHODESIA_1968: FlagEra = {
+	file: 'Flag of Rhodesia (1968–1979).svg',
+	of: 'Rhodesia',
+	from: 1968,
+	to: 1979,
+	cite: wiki('Flag of Rhodesia', [
+		'until a new flag (the green and white triband) was adopted in 1968',
+		'until a new flag was adopted in September 1979'
+	])
+};
+export const FLAG_ERAS: Record<string, FlagEra[]> = {
+	AOK: ANGOLA,
+	AON: ANGOLA,
+	AOR: ANGOLA,
+	ANG: [
+		{
+			file: 'Flag of the Netherlands Antilles (1959–1986).svg',
+			of: 'the Netherlands Antilles',
+			from: 1959,
+			to: 1985,
+			cite: wiki('Flag of the Netherlands Antilles', 'It was adopted on 15 December 1959.')
+		},
+		{
+			file: 'Flag of the Netherlands Antilles.svg',
+			of: 'the Netherlands Antilles',
+			from: 1986,
+			to: 2010,
+			cite: wiki('Flag of the Netherlands Antilles', [
+				'On 1 January 1986, Aruba seceded from the Netherlands Antilles',
+				'On 10 October 2010, the Netherlands Antilles was dissolved'
+			])
+		}
+	],
+	AZM: [
+		{
+			file: 'Flag of Azerbaijan.svg',
+			of: 'Azerbaijan',
+			from: 1991,
+			cite: wiki(
+				'Flag of Azerbaijan',
+				'It was reinstated, with slight variations to the colors and size, on 5 February 1991'
+			)
+		}
+	],
+	BAD: BOSNIA,
+	BAN: BOSNIA,
+	BUK: [
+		{
+			file: 'Flag of Burma (1948–1974).svg',
+			of: 'Burma',
+			from: 1948,
+			to: 1974,
+			cite: wiki(
+				'Flag of Myanmar',
+				'It was hoisted for the first time at 4:25 AM on 4 January 1948 when Burma gained its independence from the United Kingdom.'
+			)
+		},
+		{
+			file: 'Flag of Myanmar (1974–2010).svg',
+			of: 'Burma',
+			from: 1974,
+			to: 2010,
+			cite: wiki(
+				'Flag of Myanmar',
+				'was adopted by enacting the 2010 Union Flag Law and the abolishment of the 1974 State Flag Law on 21 October 2010'
+			)
+		}
+	],
+	BYB: [BELARUS_1995],
+	BYR: [BELARUS_1995, { ...BELARUS_1995, file: 'Flag of Belarus.svg', from: 2012, to: undefined }],
+	CLE: [
+		{
+			file: 'Flag of Chile.svg',
+			of: 'Chile',
+			from: 1817,
+			cite: wiki('Flag of Chile', 'It was adopted on 18 October 1817.')
+		}
+	],
+	CSD: FR_YUGOSLAVIA,
+	CSK: [
+		{
+			file: 'Flag of the Czech Republic.svg',
+			of: 'Czechoslovakia',
+			from: 1920,
+			to: 1992,
+			cite: wiki(
+				'Flag of the Czech Republic',
+				'The flag was officially approved by the National Assembly of Czechoslovakia on 30 March 1920'
+			)
+		}
+	],
+	CUC: [
+		{
+			file: 'Flag of Cuba.svg',
+			of: 'Cuba',
+			from: 1902,
+			cite: wiki('Flag of Cuba', 'officially adopted May 20, 1902')
+		}
+	],
+	GEK: [
+		{
+			file: 'Flag of Georgia (1990–2004).svg',
+			of: 'Georgia',
+			from: 1991,
+			to: 2004,
+			cite: wiki('Flag of Georgia (country)', [
+				'was reestablished as the flag of the Republic of Georgia on 8 December 1991',
+				'The flag was adopted by Parliament on 14 January 2004.'
+			])
+		}
+	],
+	GNS: [
+		{
+			file: 'Flag of Guinea.svg',
+			of: 'Guinea',
+			from: 1958,
+			cite: wiki('Flag of Guinea', 'It was adopted on 10 November 1958')
+		}
+	],
+	GWE: [
+		{
+			file: 'Flag of Portugal.svg',
+			of: 'Portugal',
+			from: 1910,
+			to: 1973,
+			cite: wiki('Flag of Portugal', 'was officially presented nationwide on 1 December 1910')
+		},
+		{
+			file: 'Flag of Guinea-Bissau.svg',
+			of: 'Guinea-Bissau',
+			from: 1973,
+			cite: wiki(
+				'Flag of Guinea-Bissau',
+				'The national flag of Guinea-Bissau was adopted on the day Guinea-Bissau proclaimed its independence from Portugal on 24 September 1973.'
+			)
+		}
+	],
+	ILP: ISRAEL,
+	ILR: ISRAEL,
+	LVR: [
+		{
+			file: 'Flag of Latvia.svg',
+			of: 'Latvia',
+			from: 1990,
+			cite: wiki(
+				'Flag of Latvia',
+				'On 27 February 1990, shortly before Latvia regained independence, the government re-adopted the traditional red-white-red flag.'
+			)
+		}
+	],
+	MAF: [
+		{
+			file: 'Flag of Morocco.svg',
+			of: 'Morocco',
+			from: 1915,
+			cite: wiki(
+				'Flag of Morocco',
+				'On 17 November 1915, Sultan Yusef signed a dahir introducing the current flag design.'
+			)
+		}
+	],
+	MDC: [
+		{
+			file: 'Flag of Moldova.svg',
+			of: 'Moldova',
+			from: 1990,
+			cite: wiki(
+				'Flag of Moldova',
+				'On this day in 1990, the tricolor was officially adopted by the Supreme Soviet of the Moldavian SSR as the state flag of the country.'
+			)
+		}
+	],
+	MGF: [
+		{
+			file: 'Flag of Madagascar.svg',
+			of: 'Madagascar',
+			from: 1958,
+			cite: wiki(
+				'Flag of Madagascar',
+				'The design was chosen by a technical commission on 15 October 1958 and officially adopted on 21 October'
+			)
+		}
+	],
+	MTP: [
+		{
+			file: 'Flag of Malta (1943–1964).svg',
+			of: 'Malta',
+			from: 1943,
+			to: 1964,
+			cite: wiki(
+				'Flag of Malta',
+				'The symbol was later officially added to the Maltese flag on 28 December 1943'
+			)
+		},
+		{
+			file: 'Flag of Malta.svg',
+			of: 'Malta',
+			from: 1964,
+			cite: wiki(
+				'Flag of Malta',
+				"The flag was changed on 21 September 1964 with Malta's independence"
+			)
+		}
+	],
+	MVP: [
+		{
+			file: 'Flag of Maldives.svg',
+			of: 'the Maldives',
+			from: 1965,
+			cite: wiki('Flag of the Maldives', 'It was adopted on 25 July 1965.')
+		}
+	],
+	PEI: PERU,
+	PES: PERU,
+	RHD: [
+		RHODESIA_1968,
+		{
+			file: 'Flag of Zimbabwe Rhodesia.svg',
+			of: 'Zimbabwe Rhodesia',
+			from: 1979,
+			to: 1979,
+			cite: wiki('Flag of Rhodesia', 'until a new flag was adopted in September 1979')
+		}
+	],
+	'X-RHP': [
+		{
+			file: 'Flag of Rhodesia (1964–1968).svg',
+			of: 'Rhodesia',
+			from: 1964,
+			to: 1968,
+			cite: wiki(
+				'Flag of Rhodesia',
+				'In April 1964 Rhodesia adopted a light Royal Air Force blue ensign'
+			)
+		},
+		RHODESIA_1968
+	],
+	YUM: FR_YUGOSLAVIA,
+	YUR: FR_YUGOSLAVIA,
+	SLL: [
+		{
+			file: 'Flag of Sierra Leone.svg',
+			of: 'Sierra Leone',
+			from: 1961,
+			cite: wiki(
+				'Flag of Sierra Leone',
+				'It was first hoisted at midnight on 27 April 1961, the day Sierra Leone became an independent country.'
+			)
+		}
+	],
+	SRG: [
+		{
+			file: 'Flag of Suriname (1959–1975).svg',
+			of: 'Suriname',
+			from: 1959,
+			to: 1975,
+			cite: wiki(
+				'Flag of Suriname',
+				'The pre-independence flag was designed by Noni Lichtveld and was adopted in 1959.'
+			)
+		},
+		{
+			file: 'Flag of Suriname.svg',
+			of: 'Suriname',
+			from: 1975,
+			cite: wiki(
+				'Flag of Suriname',
+				'The national flag of Suriname was legally adopted on 25 November 1975'
+			)
+		}
+	],
+	STD: [
+		{
+			file: 'Flag of São Tomé and Príncipe.svg',
+			of: 'São Tomé and Príncipe',
+			from: 1975,
+			cite: wiki(
+				'Flag of São Tomé and Príncipe',
+				'It was adopted upon the independence of São Tomé and Príncipe on 12 July 1975.'
+			)
+		}
+	],
+	SUR: [
+		{
+			file: 'Flag of the Soviet Union.svg',
+			of: 'the Soviet Union',
+			from: 1955,
+			to: 1991,
+			cite: wiki('Flag of the Soviet Union', [
+				'In 1923, 1924, 1936, and in 1955, statutes were adopted',
+				'the flag stayed in use with this design until the disintegration of the USSR on 26 December 1991'
+			])
+		}
+	],
+	TJR: [
+		{
+			file: 'Flag of Tajikistan.svg',
+			of: 'Tajikistan',
+			from: 1992,
+			cite: wiki(
+				'Flag of Tajikistan',
+				'The national flag of Tajikistan was adopted in November 1992'
+			)
+		}
+	],
+	TRL: [
+		{
+			file: 'Flag of Turkey.svg',
+			of: 'Turkey',
+			from: 1844,
+			cite: wiki(
+				'Flag of Turkey',
+				'The white star and crescent moon on red as the flag of the Ottoman Empire were introduced in 1844.'
+			)
+		}
+	],
+	UYP: [
+		{
+			file: 'Flag of Uruguay.svg',
+			of: 'Uruguay',
+			from: 1830,
+			cite: wiki('Flag of Uruguay', 'The formal change to the flag took place on 11 July 1830')
+		}
+	],
+	VNN: [
+		{
+			file: 'Flag of Vietnam.svg',
+			of: 'Vietnam',
+			from: 1976,
+			cite: wiki(
+				'Flag of Vietnam',
+				'The red flag of North Vietnam was later adopted as the flag of the unified Vietnam in 1976.'
+			)
+		}
+	],
+	'X-DZF-1848': [
+		{
+			file: 'Flag of France.svg',
+			of: 'France',
+			from: 1830,
+			to: 1962,
+			cite: wiki(
+				'Flag of Algeria',
+				'as a result of the July Revolution in metropolitan France, the tricolor was adopted, which remained in use until the independence of'
+			)
+		}
+	],
+	'X-DZF': [
+		{
+			file: 'Flag of France.svg',
+			of: 'France',
+			from: 1830,
+			to: 1962,
+			cite: wiki(
+				'Flag of Algeria',
+				'as a result of the July Revolution in metropolitan France, the tricolor was adopted, which remained in use until the independence of'
+			)
+		},
+		{
+			file: 'Flag of Algeria.svg',
+			of: 'Algeria',
+			from: 1962,
+			cite: wiki('Flag of Algeria', 'The flag was adopted on 3 July 1962.')
+		}
+	],
+	XEU: [
+		{
+			file: 'Flag of Europe.svg',
+			of: 'the European Communities',
+			from: 1986,
+			cite: wiki(
+				'Flag of Europe',
+				'as its de facto flag from 1986, raising it outside the Berlaymont building'
+			)
+		}
+	],
+	'X-GMP': [
+		{
+			file: 'Flag of The Gambia.svg',
+			of: 'the Gambia',
+			from: 1965,
+			cite: wiki(
+				'Flag of the Gambia',
+				'It was first hoisted at midnight on February 18, 1965, the day the Gambia became an independent country.'
+			)
+		}
+	],
+	'X-JMP': [
+		{
+			file: 'Flag of Jamaica.svg',
+			of: 'Jamaica',
+			from: 1962,
+			cite: wiki('Flag of Jamaica', 'The flag of Jamaica was adopted on 6 August 1962')
+		}
+	],
+	'X-NZP': [
+		{
+			file: 'Flag of New Zealand.svg',
+			of: 'New Zealand',
+			from: 1902,
+			cite: wiki(
+				'Flag of New Zealand',
+				'given statutory recognition in 1902 by the New Zealand Ensign Act 1901'
+			)
+		}
+	],
+	'X-SRP': [
+		{
+			file: 'Flag of Southern Rhodesia.svg',
+			of: 'Southern Rhodesia',
+			from: 1924,
+			to: 1953,
+			cite: wiki(
+				'Flag of Southern Rhodesia',
+				'The flag was in use in Southern Rhodesia (later Zimbabwe) from 1924 to 1953 and from 1963 to 1965.'
+			)
+		}
+	],
+	'X-ZMP': [
+		{
+			file: 'Flag of Zambia.svg',
+			of: 'Zambia',
+			from: 1964,
+			cite: wiki(
+				'Flag of Zambia',
+				'The national flag of Zambia was adopted upon independence on 24 October 1964'
+			)
+		}
+	],
+	'X-BWID': [
+		{
+			file: 'Flag of the West Indies Federation.svg',
+			of: 'the West Indies Federation',
+			from: 1958,
+			to: 1962,
+			cite: wiki(
+				'Flag of the West Indies Federation',
+				'The flag of the West Indies Federation was used between 1958 and 1962.'
+			)
+		}
+	],
+	YDD: [
+		{
+			file: 'Flag of South Yemen.svg',
+			of: 'South Yemen',
+			from: 1967,
+			to: 1990,
+			cite: wiki(
+				'Flag of South Yemen',
+				'The flag was adopted on 30 November 1967 when South Yemen declared independence from the United Kingdom until the Yemeni unification in 1990.'
+			)
+		},
+		{
+			file: 'Flag of Yemen.svg',
+			of: 'Yemen',
+			from: 1990,
+			cite: wiki(
+				'Flag of Yemen',
+				'It was adopted on 22 May 1990, the day of the unification of Yemen.'
+			)
+		}
+	],
+	XCG: [
+		{
+			file: 'Flag of Curaçao.svg',
+			of: 'Curaçao',
+			from: 1984,
+			cite: wiki('Flag of Curaçao', 'With some modifications, the flag was adopted on 2 July 1984.')
+		},
+		{
+			file: 'Flag of Sint Maarten.svg',
+			of: 'Sint Maarten',
+			from: 1985,
+			cite: wiki(
+				'Flag of Sint Maarten',
+				'The new banner, designed by Roselle Richardson, was adopted by the government on 13 June 1985.'
+			)
+		}
+	],
+	ZRZ: [
+		{
+			file: 'Flag of Zaire.svg',
+			of: 'Zaire',
+			from: 1971,
+			to: 1997,
+			cite: wiki(
+				'Flag of the Democratic Republic of the Congo',
+				'During the period between 1971 and 1997 as Zaire, the flag consisted of a light green fabric'
+			)
+		}
+	],
+	ZRN: [
+		{
+			file: 'Flag of Zaire.svg',
+			of: 'Zaire',
+			from: 1971,
+			to: 1997,
+			cite: wiki(
+				'Flag of the Democratic Republic of the Congo',
+				'During the period between 1971 and 1997 as Zaire, the flag consisted of a light green fabric'
+			)
+		},
+		{
+			file: 'Flag of the Democratic Republic of the Congo (1997–2003).svg',
+			of: 'the Democratic Republic of the Congo',
+			from: 1997,
+			to: 2006,
+			cite: wiki('Flag of the Democratic Republic of the Congo', [
+				'a new flag was adopted in 1997 which was closely modelled on the original post-independent flag',
+				'It was adopted on 18 February 2006.'
+			])
+		}
+	]
 };

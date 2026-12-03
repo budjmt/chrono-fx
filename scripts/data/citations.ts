@@ -4,13 +4,50 @@
  * Vitest runs the check against the cache (citations.test.ts).
  */
 import { checkCitations, fetchMissing, type Citation } from './cite.js';
-import { EXCHANGE_CONTROLS, EXPLAINED_MOVES, FX_EXCLUDE } from './curation.js';
-import { FORMER_NAMES, PRE_DECIMAL } from './overrides.js';
+import {
+	EXCHANGE_CONTROLS,
+	EXPLAINED_MOVES,
+	FX_EXCLUDE,
+	FX_PEGS,
+	UNIT_RESTATEMENTS
+} from './curation.js';
+import {
+	ARTICLES,
+	CITED_SYMBOLS,
+	SIGNS_SINCE,
+	SYMBOLS_BEFORE,
+	FLAG_ERAS,
+	FORMER_NAMES,
+	PRE_DECIMAL,
+	WITHDRAWN_TERRITORIES
+} from './overrides.js';
 
 export function allCitations(): { label: string; cite: Citation }[] {
 	return [
 		...Object.entries(FORMER_NAMES).flatMap(([t, e]) =>
 			e.map((x) => ({ label: `FORMER_NAMES.${t} (${x.names.join(', ')})`, cite: x.cite }))
+		),
+		...Object.entries(WITHDRAWN_TERRITORIES).map(([code, t]) => ({
+			label: `WITHDRAWN_TERRITORIES.${code} (${t.name})`,
+			cite: t.cite
+		})),
+		...Object.entries(ARTICLES).map(([id, cite]) => ({ label: `ARTICLES.${id}`, cite })),
+		...Object.entries(SYMBOLS_BEFORE).flatMap(([id, list]) =>
+			list.map((e) => ({
+				label: `SYMBOLS_BEFORE.${id} (${e.symbol ?? 'none'} to ${e.until})`,
+				cite: e.cite
+			}))
+		),
+		...Object.entries(SIGNS_SINCE).map(([id, s]) => ({
+			label: `SIGNS_SINCE.${id} (${s.since})`,
+			cite: s.cite
+		})),
+		...Object.entries(CITED_SYMBOLS).map(([id, s]) => ({
+			label: `CITED_SYMBOLS.${id} (${s.symbol})`,
+			cite: s.cite
+		})),
+		...Object.entries(FLAG_ERAS).flatMap(([id, eras]) =>
+			eras.map((e) => ({ label: `FLAG_ERAS.${id} ${e.file}`, cite: e.cite }))
 		),
 		...Object.entries(PRE_DECIMAL).map(([id, p]) => ({ label: `PRE_DECIMAL.${id}`, cite: p.cite })),
 		...EXCHANGE_CONTROLS.map((x) => ({
@@ -20,6 +57,11 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...Object.entries(EXPLAINED_MOVES).map(([k, cite]) => ({
 			label: `EXPLAINED_MOVES ${k}`,
 			cite
+		})),
+		...FX_PEGS.map((x) => ({ label: `FX_PEGS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
+		...UNIT_RESTATEMENTS.map((x) => ({
+			label: `UNIT_RESTATEMENTS ${x.area} ${x.years.join('–')}`,
+			cite: x.cite
 		})),
 		...FX_EXCLUDE.flatMap((x) =>
 			x.cite ? [{ label: `FX_EXCLUDE ${x.id} ${x.years.join('–')}`, cite: x.cite }] : []

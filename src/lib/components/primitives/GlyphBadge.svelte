@@ -1,4 +1,6 @@
 <script lang="ts" module>
+	import { shortSymbol } from '#lib/format/currency.js';
+
 	/** Deterministic hue from a currency id, so each currency keeps its colour everywhere. */
 	export function hueFor(id: string): number {
 		let h = 0;
@@ -6,40 +8,128 @@
 		return h;
 	}
 
-	/** Badge text: the symbol if it is short, otherwise the code. */
-	export function glyphFor(id: string, symbol?: string): string {
-		if (symbol) {
-			const graphemes = [...new Intl.Segmenter().segment(symbol)].length;
-			if (graphemes <= 2) return symbol;
-		}
-		return id.replace(/^X-/, '').slice(0, 3);
+	/**
+	 * Badge text: the symbol if it is short (up to three characters once a closing full stop is
+	 * dropped: лв, ден, د.إ, Kčs), otherwise the code.
+	 */
+	export function glyphFor(id: string, symbol?: string): { text: string; code: boolean } {
+		const short = shortSymbol(symbol);
+		if (short) return { text: short, code: false };
+		return { text: id.replace(/^X-/, '').slice(0, 3), code: true };
+	}
+
+	/**
+	 * Where to draw a glyph so its ink, not its em box, is centred and fits (all in units of the
+	 * badge size). Currency symbols differ a lot: ƒ is 0.4 em wide and ℛℳ 2.1 em; Q, ₫ and Rp
+	 * reach below the baseline; ؋, ֏ or ₾ come from whatever fallback font the device has. So
+	 * each glyph is measured with canvas text metrics, in the badge's own font stack.
+	 */
+	export interface Fit {
+		/** Font size. */
+		k: number;
+		/** Offsets of the text box's top-left from the badge centre. */
+		x: number;
+		y: number;
+	}
+
+	/** Largest ink box and font size (of the badge size): square badges, and round ones. */
+	const LIMITS = {
+		square: { w: 0.72, h: 0.56, base: 0.52 },
+		// A circle's chord shrinks away from the middle; short, wide ink fits best.
+		round: { w: 0.7, h: 0.6, base: 0.66 }
+	};
+	// A cache, invalidated through `epoch`; not itself reactive state.
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
+	const fits = new Map<string, Fit>();
+	let ctx: CanvasRenderingContext2D | null | undefined;
+	/** Bumped when web fonts finish loading, so glyphs are measured again in the real font. */
+	let epoch = $state(0);
+
+	if (typeof document !== 'undefined' && document.fonts) {
+		const remeasure = () => {
+			fits.clear();
+			epoch++;
+		};
+		void document.fonts.ready.then(remeasure);
+		document.fonts.addEventListener?.('loadingdone', remeasure);
+	}
+
+	export function fitGlyph(text: string, mono: boolean, round = false): Fit | undefined {
+		void epoch;
+		const key = `${mono ? 'm' : 's'}${round ? 'r' : ''}:${text}`;
+		const hit = fits.get(key);
+		if (hit) return hit;
+		if (typeof document === 'undefined') return undefined;
+		ctx ??= document.createElement('canvas').getContext('2d');
+		if (!ctx) return undefined;
+		const family = getComputedStyle(document.documentElement)
+			.getPropertyValue(mono ? '--mono' : '--font')
+			.trim();
+		ctx.font = `${mono ? 500 : round ? 700 : 600} 100px ${family || 'sans-serif'}`;
+		ctx.textAlign = 'left';
+		ctx.direction = 'ltr';
+		const m = ctx.measureText(text);
+		const inkW = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / 100;
+		const inkH = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 100;
+		if (!(inkW > 0 && inkH > 0)) return undefined;
+		const lim = LIMITS[round ? 'round' : 'square'];
+		const k = Math.min(lim.base, lim.w / inkW, lim.h / inkH);
+		// With line-height 1, the baseline sits at half-leading + ascent of the first font.
+		const ascent = m.fontBoundingBoxAscent / 100;
+		const descent = m.fontBoundingBoxDescent / 100;
+		const baseline = (1 - (ascent + descent)) / 2 + ascent;
+		const inkMidX = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 200;
+		const inkMidY = baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 200;
+		const fit = { k, x: -inkMidX * k, y: -inkMidY * k };
+		fits.set(key, fit);
+		return fit;
 	}
 </script>
 
 <script lang="ts">
 	import type { Currency } from '#lib/domain/types.js';
 
-	let { currency, size = '2rem' }: { currency: Currency; size?: string } = $props();
+	/**
+	 * `compact`: a small badge beside a primary icon, which shows a short symbol but not a code
+	 * (the code is always written next to the icon anyway).
+	 */
+	let {
+		currency,
+		size = '2rem',
+		compact = false
+	}: { currency: Currency; size?: string; compact?: boolean } = $props();
 
-	const glyph = $derived(glyphFor(currency.id, currency.symbol));
+	// A sign too new for common fonts (⃁) is drawn by the app's own font (fonts.css).
+	const glyph = $derived(glyphFor(currency.id, currency.sign?.char ?? currency.symbol));
+	const isCode = $derived(glyph.code);
+	const text = $derived(compact && isCode ? '' : glyph.text);
+	const fit = $derived(text ? fitGlyph(text, isCode, compact) : undefined);
 </script>
 
-<!-- Decorative: the code and name are always shown alongside (I2). -->
-<span
-	class="badge"
-	class:long={glyph.length > 2}
-	class:historical={currency.validTo !== undefined}
-	style:--hue={hueFor(currency.id)}
-	style:--size={size}
-	aria-hidden="true"
->
-	{glyph}
-</span>
+<!-- A compact badge with no symbol to show is left out: an empty dot says nothing.
+     Decorative: the code and name are always shown alongside (I2). The glyph is drawn by CSS,
+     so it isn't part of any control's text (WCAG 2.5.3, label in name). -->
+{#if text || !compact}
+	<span
+		class="badge"
+		class:compact
+		class:code={isCode}
+		class:measured={!!fit}
+		class:historical={currency.validTo !== undefined}
+		style:--hue={hueFor(currency.id)}
+		style:--size={size}
+		style:--k={fit?.k}
+		style:--x={fit?.x}
+		style:--y={fit?.y}
+		data-glyph={text}
+		aria-hidden="true"
+	></span>
+{/if}
 
 <style>
 	.badge {
-		display: inline-grid;
-		place-items: center;
+		position: relative;
+		display: inline-block;
 		flex: none;
 		width: var(--size);
 		height: var(--size);
@@ -50,14 +140,44 @@
 		color: #fff;
 		font-family: var(--font);
 		font-weight: 600;
-		font-size: calc(var(--size) * 0.48);
-		line-height: 1;
 		user-select: none;
+		overflow: hidden;
 	}
-	.long {
+	.badge::before {
+		content: attr(data-glyph);
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		line-height: 1;
+		white-space: nowrap;
+		/* Unmeasured (prerendered, or no canvas): centre the em box. */
+		font-size: calc(var(--size) * 0.46);
+		transform: translate(-50%, -50%);
+	}
+	.badge.code::before {
 		font-family: var(--mono);
+		font-weight: 500;
 		font-size: calc(var(--size) * 0.3);
 		letter-spacing: -0.03em;
+	}
+	.badge.measured::before {
+		font-size: calc(var(--size) * var(--k));
+		letter-spacing: 0;
+		transform: translate(calc(var(--size) * var(--x)), calc(var(--size) * var(--y)));
+	}
+	/* Round, in the corner of a flag or coin: a ring of the page colour separates it. */
+	.compact {
+		border-radius: 50%;
+		box-shadow:
+			0 0 0 2px var(--surface),
+			0 1px 3px 2px rgb(0 0 0 / 0.18);
+		font-weight: 700;
+	}
+	.compact::before {
+		text-shadow: 0 1px 1px rgb(0 0 0 / 0.3);
+	}
+	.compact:not(.measured)::before {
+		font-size: calc(var(--size) * 0.6);
 	}
 	.historical {
 		background: repeating-linear-gradient(
@@ -65,6 +185,8 @@
 			oklch(var(--badge-l) calc(var(--badge-c) * 0.45) var(--hue)) 0 4px,
 			oklch(calc(var(--badge-l) - 0.06) calc(var(--badge-c) * 0.45) var(--hue)) 4px 8px
 		);
+	}
+	.historical:not(.compact) {
 		outline: 1.5px dashed oklch(0.7 calc(var(--badge-c) * 0.5) var(--hue));
 		outline-offset: -3px;
 	}

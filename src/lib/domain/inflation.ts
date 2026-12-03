@@ -5,7 +5,7 @@
  */
 import { notesFor, pointAt, segmentsIn, seriesRange } from './history.js';
 import { worstTier } from './reliability.js';
-import type { AnnualSeries, EconomyId, History, SourceId, Tier, Year } from './types.js';
+import type { AnnualSeries, EconomyId, History, SourceId, StepBasis, Tier, Year } from './types.js';
 
 export const MAX_GAP = 5;
 
@@ -17,6 +17,8 @@ export type PriceRatio =
 			sources: SourceId[];
 			interpolated: Year[];
 			notes: string[];
+			/** The segments spanned, clipped to the years asked for. */
+			basis: StepBasis[];
 	  }
 	| { ok: false; missing: Year[] };
 
@@ -87,7 +89,19 @@ export function priceRatio(history: History, economy: EconomyId, from: Year, to:
 			history,
 			segs.map((g) => g[4])
 		),
-		interpolated
+		interpolated,
+		basis: segs.map(([x, y, src, tier, note]) => {
+			const text = note !== undefined ? history.notes?.[note] : undefined;
+			return {
+				series: 'cpi',
+				key: economy,
+				from: Math.max(x, Math.min(from, to)),
+				to: Math.min(y, Math.max(from, to)),
+				source: history.sources[src]!.id,
+				tier,
+				...(text ? { note: text } : {})
+			};
+		})
 	};
 }
 

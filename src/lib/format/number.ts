@@ -117,15 +117,59 @@ export function symbolPattern(locale: string | undefined, iso?: string): SymbolP
  * spaced the way `locale` does it. Uses scientific notation for extreme values.
  */
 export function formatMoney(value: number, c: MoneyCurrency, locale?: string): string {
+	const m = moneyParts(value, c, locale);
+	return m.before ? `${m.symbol}${m.gap}${m.number}` : `${m.number}${m.gap}${m.symbol}`;
+}
+
+/** Money's parts, to style the symbol apart from the number: as `formatMoney` joins them. */
+export interface MoneyParts {
+	number: string;
+	/** Empty when the currency has no short symbol. */
+	symbol: string;
+	gap: string;
+	before: boolean;
+}
+
+export function moneyParts(value: number, c: MoneyCurrency, locale?: string): MoneyParts {
 	const number = formatAmount(value, c.minorUnits, locale, { scientific: true });
-	if (!number || !c.symbol) return number;
-	const { before, gap: g } = symbolPattern(locale, c.iso);
+	if (!number || !c.symbol) return { number, symbol: '', gap: '', before: true };
+	// The locale's spacing for a sign-like symbol ($, ⃁) or for a letter-like one ("SAR", "лв"):
+	// ICU's own symbol for the code may be letters where ours is a sign.
+	const { before, gap: g } = symbolPattern(locale, /\p{L}/u.test(c.symbol) ? c.iso : 'EUR');
 	// ICU's currency spacing: a letter-like symbol next to the digits gets a no-break space
 	// ("ℛℳ 100.00", "Rs 5"), a sign-like one doesn't ("£14.04").
-	const touching = before ? /\p{L}$/u.test(c.symbol) : /^\p{L}/u.test(c.symbol);
+	// An abbreviation ending in a full stop is letter-like too ("руб. 100").
+	const touching = before ? /\p{L}\.?$/u.test(c.symbol) : /^\p{L}/u.test(c.symbol);
 	const gap = g || (touching ? '\u00a0' : '');
-	return before ? `${c.symbol}${gap}${number}` : `${number}${gap}${c.symbol}`;
+	// A symbol in a right-to-left script (؋, د.إ) beside the digits draws them into its run, so
+	// "؋100" would show as "100؋". Isolated (U+2068…U+2069), it stays where the locale puts it.
+	const symbol = RTL.test(c.symbol) ? `\u2068${c.symbol}\u2069` : c.symbol;
+	return { number, symbol, gap, before };
 }
+
+/**
+ * The writing direction of `locale` ("rtl" for Arabic, Hebrew, Persian…), for amounts formatted
+ * in it. Set explicitly: left to `dir="auto"`, an amount starting with a right-to-left symbol
+ * ("؋100.00") would be laid out right to left and read "100.00؋".
+ */
+export function localeDirection(locale: string | undefined): 'ltr' | 'rtl' {
+	try {
+		const l = new Intl.Locale(locale ?? navigatorLocale());
+		const info =
+			(l as { getTextInfo?: () => { direction?: string } }).getTextInfo?.() ??
+			(l as { textInfo?: { direction?: string } }).textInfo;
+		if (info?.direction) return info.direction === 'rtl' ? 'rtl' : 'ltr';
+		return /^(ar|arc|ckb|dv|fa|he|iw|ks|ps|sd|syr|ug|ur|yi)$/.test(l.language) ? 'rtl' : 'ltr';
+	} catch {
+		return 'ltr';
+	}
+}
+
+const navigatorLocale = () =>
+	typeof navigator === 'undefined' ? 'en' : (navigator.language ?? 'en');
+
+/** Characters of right-to-left scripts: Hebrew, Arabic, Syriac, Thaana, N'Ko and their forms. */
+const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/;
 
 /** A signed percentage in the locale's style: "+27.3%", "−4,1 %". */
 export function formatPercentChange(fraction: number, locale?: string): string {

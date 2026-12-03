@@ -1,4 +1,11 @@
 <script lang="ts" module>
+	/** A year marked on the slider's track, with what happened. */
+	export interface SliderMark {
+		year: Year;
+		kind: 'changeover' | 'repeg';
+		text: string;
+	}
+
 	import type { Tier, Year } from '#lib/domain/types.js';
 
 	export interface Band {
@@ -31,6 +38,9 @@
 
 <script lang="ts">
 	import { TIER_INFO } from '#lib/domain/reliability.js';
+	import type { TierRange } from '#lib/format/why.js';
+	import Flyout from '#lib/components/primitives/Flyout.svelte';
+	import WhyList from '#lib/components/primitives/WhyList.svelte';
 
 	interface Props {
 		id: string;
@@ -41,10 +51,31 @@
 		max: Year;
 		/** Coverage tier per year from `min` to `max`; undefined while history loads. */
 		tiers?: (Tier | null)[];
+		/** The years at a level (null: no data) and why, for the legend's flyouts. */
+		explain?: (tier: Tier | null) => TierRange[];
+		/** Years to mark on the track: currency changeovers and fixed-rate changes, each told. */
+		marks?: SliderMark[];
 		onchange: (year: Year | undefined) => void;
 	}
 
-	let { id, side, year, min, max, tiers, onchange }: Props = $props();
+	let { id, side, year, min, max, tiers, explain, marks = [], onchange }: Props = $props();
+
+	const shown = $derived(marks.filter((m) => m.year >= min && m.year <= max));
+	/** A year's place on the track, at the middle of its band. */
+	const at = (y: Year) => ((y - min + 0.5) / (max - min + 1)) * 100;
+	const MARK_KINDS = [
+		{
+			kind: 'changeover' as const,
+			label: 'Changeover',
+			about: 'The currency took a new code or was replaced, at a fixed ratio.'
+		},
+		{
+			kind: 'repeg' as const,
+			label: 'Fixed rate changed',
+			about:
+				'The exchange rate, held fixed against another currency for years, was set at a new level: a devaluation or revaluation. Read from the annual exchange-rate data.'
+		}
+	];
 
 	let draft = $state('');
 	let editing = $state(false);
@@ -70,9 +101,12 @@
 		(['A', 'B', 'C', 'D'] as const).filter((t) => bands.some((b) => b.tier === t))
 	);
 
-	const valueText = (y: Year) => {
+	const valueText = (y: Year | undefined) => {
+		if (y === undefined) return undefined;
 		const t = tierAt(y);
-		return t ? `${y}, data ${TIER_INFO[t].label.toLowerCase()}` : `${y}, no data`;
+		const base = t ? `${y}, data ${TIER_INFO[t].label.toLowerCase()}` : `${y}, no data`;
+		const here = shown.filter((m) => m.year === y).map((m) => m.text);
+		return here.length ? `${base}; ${here.join('; ')}` : base;
 	};
 </script>
 
@@ -98,8 +132,17 @@
 			<div class="track">
 				<div class="bands" aria-hidden="true">
 					{#each bands as b, i (i)}
-						<span class="band t-{b.tier ?? 'none'}" style:left="{b.left}%" style:width="{b.width}%"
+						<span
+							class="band tier-fill-{b.tier ?? 'none'}"
+							style:left="{b.left}%"
+							style:width="{b.width}%"
 						></span>
+					{/each}
+				</div>
+				<!-- Changeovers and fixed-rate changes; told in the legend, and in each year's text. -->
+				<div class="marks" aria-hidden="true">
+					{#each shown as m (`${m.kind}-${m.year}`)}
+						<span class="mark {m.kind}" style:left="{at(m.year)}%" title={m.text}></span>
 					{/each}
 				</div>
 				{#key `${min}-${max}`}
@@ -117,18 +160,58 @@
 				{/key}
 			</div>
 		</div>
-		{#if present.length > 1 || bands.some((b) => b.tier === null)}
-			<!-- Screen readers get each year's level from aria-valuetext instead. -->
-			<p class="legend" aria-hidden="true">
-				{#each present as t (t)}
-					<span><i class="swatch t-{t}"></i>{TIER_INFO[t].label}</span>
+		{#if present.length > 1 || bands.some((b) => b.tier === null) || shown.length}
+			<!-- Each level explains, on click, which years have it and why. Screen readers also get
+			     each year's level from aria-valuetext. -->
+			<div class="legend">
+				{#each [...present, ...(bands.some((b) => b.tier === null) ? [null] : [])] as t (t)}
+					{@const label = t ? TIER_INFO[t].label : 'No data'}
+					<Flyout
+						label="{label}: which years, and why"
+						title="{label}: which years, and why?"
+						class="key"
+					>
+						{#snippet trigger()}
+							<i class="swatch tier-fill-{t ?? 'none'}"></i>{label}
+						{/snippet}
+						<p class="fly-head">
+							<i class="swatch tier-fill-{t ?? 'none'}"></i>
+							<strong>{t ? `${t} · ${label}` : label}</strong>
+						</p>
+						{#if t}<p class="fly-desc">{TIER_INFO[t].description}</p>{/if}
+						<ul class="ranges">
+							{#each explain?.(t) ?? [] as r (r.from)}
+								<li>
+									<span class="years">{r.from === r.to ? r.from : `${r.from}–${r.to}`}</span>
+									{#if t}<WhyList reasons={r.reasons} />{:else}<span class="muted">
+											No exchange rate or price data for these years.
+										</span>{/if}
+								</li>
+							{/each}
+						</ul>
+					</Flyout>
 				{/each}
-				{#if bands.some((b) => b.tier === null)}<span>
-						<i class="swatch t-none"></i>No data
-					</span>{/if}
-			</p>
+				{#each MARK_KINDS as k (k.kind)}
+					{@const list = shown.filter((m) => m.kind === k.kind)}
+					{#if list.length}
+						<Flyout label="{k.label}: which years" title="{k.label}: which years?" class="key">
+							{#snippet trigger()}<i class="mark-key {k.kind}"></i>{k.label}{/snippet}
+							<p class="fly-head">
+								<i class="mark-key {k.kind}"></i>
+								<strong>{k.label}</strong>
+							</p>
+							<p class="fly-desc">{k.about}</p>
+							<ul class="ranges">
+								{#each list as m (m.year)}
+									<li><span class="years">{m.year}</span> {m.text}</li>
+								{/each}
+							</ul>
+						</Flyout>
+					{/if}
+				{/each}
+			</div>
 		{/if}
-		<p class="meta" id="{id}-range">
+		<p class="meta" id="{id}-range" class:quiet={!outOfRange && !!currentTier}>
 			{#if outOfRange}
 				<span class="warn">Data covers {min}–{max}.</span>
 			{:else if !tiers}
@@ -179,7 +262,8 @@
 	.bands {
 		position: absolute;
 		inset: 50% 0 auto;
-		height: 0.7rem;
+		box-sizing: content-box;
+		height: 12px;
 		transform: translateY(-50%);
 		border: 1px solid var(--rule);
 		background: var(--surface-2);
@@ -190,30 +274,37 @@
 		top: 0;
 		bottom: 0;
 	}
-	/* One pattern per tier, so the shading reads without colour: solid, stripes, dots, hatch. */
-	.t-A {
-		background: var(--tier-a);
+	/* Marks stand a little proud of the band, so they read over any pattern. */
+	.marks {
+		position: absolute;
+		inset: 50% 0 auto;
+		height: 20px;
+		transform: translateY(-50%);
+		pointer-events: none;
 	}
-	.t-B {
-		background: repeating-linear-gradient(
-			135deg,
-			var(--tier-b) 0 3px,
-			color-mix(in srgb, var(--tier-b) 30%, var(--surface)) 3px 5px
-		);
+	.mark {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 2px;
+		margin-left: -1px;
+		background: var(--text);
+		box-shadow: 0 0 0 1px var(--surface);
 	}
-	.t-C {
-		background:
-			radial-gradient(circle, var(--tier-c) 1.4px, transparent 1.7px) 0 0 / 4px 4px,
-			color-mix(in srgb, var(--tier-c) 25%, var(--surface));
+	.mark.repeg {
+		background: repeating-linear-gradient(var(--text) 0 3px, transparent 3px 5px);
+		box-shadow: none;
 	}
-	.t-D {
-		background:
-			repeating-linear-gradient(45deg, var(--tier-d) 0 1.5px, transparent 1.5px 4px),
-			repeating-linear-gradient(-45deg, var(--tier-d) 0 1.5px, transparent 1.5px 4px),
-			color-mix(in srgb, var(--tier-d) 20%, var(--surface));
+	.mark-key {
+		display: inline-block;
+		width: 2px;
+		height: 12px;
+		margin: 0 0.35rem 0 0.2rem;
+		vertical-align: -1px;
+		background: var(--text);
 	}
-	.t-none {
-		background: var(--surface-2);
+	.mark-key.repeg {
+		background: repeating-linear-gradient(var(--text) 0 3px, transparent 3px 5px);
 	}
 	.slider {
 		position: relative;
@@ -252,21 +343,69 @@
 	.legend {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.15rem 0.7rem;
-		margin: 0;
-		font-size: 0.7rem;
+		gap: 0.15rem 0.35rem;
+		margin: 0 0 0 -0.3rem;
+		font-size: 0.72rem;
 		color: var(--text-muted);
 	}
-	.legend span {
+	.legend :global(.key) {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
+		padding: 0.1rem 0.3rem;
+		border: 1px solid transparent;
+		border-radius: var(--radius-sm);
 	}
+	.legend :global(.key:hover),
+	.legend :global(.key[aria-expanded='true']) {
+		border-color: var(--border);
+		color: var(--text);
+	}
+	/* 24 × 12 inside the border: whole pattern tiles (6px dots, 4px hatching). */
 	.swatch {
 		display: inline-block;
-		width: 1.4rem;
-		height: 0.6rem;
+		flex: none;
+		box-sizing: content-box;
+		width: 24px;
+		height: 12px;
 		border: 1px solid var(--rule);
+	}
+	.fly-head {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0 0 0.3rem;
+	}
+	.fly-desc {
+		margin: 0 0 0.45rem;
+		color: var(--text-muted);
+	}
+	.ranges {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		max-height: 50vh;
+		overflow-y: auto;
+	}
+	.ranges li {
+		padding: 0.35rem 0;
+		border-top: 1px solid var(--border);
+	}
+	.years {
+		font-family: var(--mono);
+		font-weight: 600;
+	}
+	.muted {
+		color: var(--text-muted);
+	}
+	/* Only warnings show; the year's level is for screen readers (the legend explains levels). */
+	.meta.quiet {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
 	}
 	.meta {
 		margin: 0;

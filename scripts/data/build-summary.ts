@@ -1,0 +1,152 @@
+/**
+ * Per-currency summary for browsing (README S4–S5): which years have data, at what reliability,
+ * and each currency's predecessors and successors. Derived from the committed catalog, history
+ * and rate snapshot by running the app's own conversion code, so a card shows exactly what a
+ * conversion would get. Small (a few KB gzipped), so the browse dialog needn't load the history.
+ *
+ * Run after build-catalog and build-history: `pnpm data:summary`.
+ */
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { convert, type ConversionContext } from '../../src/lib/domain/convert.js';
+import { Lineage } from '../../src/lib/domain/lineage.js';
+import { SLIDER_FIRST_YEAR, yearOf } from '../../src/lib/domain/period.js';
+import type {
+	Catalog,
+	CoverageSpan,
+	CurrencySummary,
+	History,
+	LineageLink,
+	RateSnapshot,
+	Summary,
+	Tier,
+	Year
+} from '../../src/lib/domain/types.js';
+import { eraAt } from '../../src/lib/data/catalog.js';
+import { writeDataFile } from './write.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const read = <T>(p: string) => JSON.parse(readFileSync(resolve(root, p), 'utf8')) as T;
+
+/** Runs of equal tiers, as [from, to, tier]; years without data are left out. */
+export function spans(tiers: (Tier | null)[], start: Year): CoverageSpan[] {
+	const out: CoverageSpan[] = [];
+	tiers.forEach((t, i) => {
+		if (t === null) return;
+		const y = start + i;
+		const last = out.at(-1);
+		if (last && last[2] === t && last[1] === y - 1) last[1] = y;
+		else out.push([y, y, t]);
+	});
+	return out;
+}
+
+/**
+ * Most relevant first: the primary link (the euro's ECU, which it replaced at 1:1, before the
+ * eleven national currencies), then the earliest, then by code.
+ */
+export const byRelevance = (a: LineageLink, b: LineageLink) =>
+	Number(!!b.primary) - Number(!!a.primary) ||
+	a.date.localeCompare(b.date) ||
+	a.from.localeCompare(b.from) ||
+	a.to.localeCompare(b.to);
+
+export function buildSummary(
+	catalog: Catalog,
+	history: History,
+	snapshot: RateSnapshot
+): Omit<Summary, 'version' | 'generatedAt'> {
+	const byId = new Map(catalog.currencies.map((c) => [c.id, c]));
+	const lineage = new Lineage(history.lineage, (id) => byId.get(id));
+	const ctx: ConversionContext = { snapshot, history, lineage };
+	const now = yearOf(snapshot.date);
+
+	// A currency known by several codes converts with each year's (AFA in 1990, AFN today).
+	type Target = { currency: string; pin?: { year: Year } };
+	/** Each year's tier: the first of `to`'s targets that year that converts. */
+	const sweep = (id: string, to: (y: Year) => Target[]) => {
+		const c = byId.get(id)!;
+		const tiers: (Tier | null)[] = [];
+		for (let y = SLIDER_FIRST_YEAR; y < now; y++) {
+			let tier: Tier | null = null;
+			for (const target of to(y)) {
+				const r = convert(
+					{
+						amount: 1,
+						from: { currency: eraAt(c, y), pin: { year: y } },
+						to: target,
+						method: 'itc'
+					},
+					ctx
+				);
+				if (r.ok) {
+					tier = r.tier;
+					break;
+				}
+			}
+			tiers.push(tier);
+		}
+		return spans(tiers, SLIDER_FIRST_YEAR);
+	};
+
+	const currencies: Record<string, CurrencySummary> = {};
+	// Its own codes, for one known by several; their changeovers aren't other currencies.
+	const codesOf = (c: (typeof catalog.currencies)[number]) =>
+		new Set(c.eras ? c.eras.map((e) => e.id) : [c.id]);
+	// Another currency as listed: an earlier code by its currency's entry.
+	const entryOf = (id: string) => byId.get(id)?.familyOf ?? id;
+	for (const c of catalog.currencies) {
+		const own = codesOf(c);
+		const links = (f: (id: string) => Iterable<LineageLink>) =>
+			[...own].flatMap((id) => [...f(id)]).sort(byRelevance);
+		const predecessors = [
+			...new Set(
+				links((id) => lineage.predecessors(id))
+					.filter((l) => !own.has(l.from))
+					.map((l) => entryOf(l.from))
+			)
+		];
+		const successors = [
+			...new Set(
+				links((id) => lineage.successors(id))
+					.filter((l) => !own.has(l.to))
+					.map((l) => entryOf(l.to))
+			)
+		];
+		currencies[c.id] = {
+			// An amount of that year, valued today (in the currency's successor if it has ended);
+			// failing that, for a currency that has ended, in its own last year: the Rhodesian
+			// pound's prices are known though Zimbabwe's after 1980 aren't yet.
+			prices: sweep(c.id, () => [
+				{ currency: c.id },
+				// Its last year, or the one before (a last year can fall in a deferred period:
+				// Zimbabwe's prices from 1980, the Rhodesian dollar's last year).
+				...(c.validTo !== undefined
+					? [c.validTo, c.validTo - 1].map((y) => ({ currency: eraAt(c, y), pin: { year: y } }))
+					: [])
+			]),
+			// Its exchange rate that year, against the US dollar.
+			fx: c.id === 'USD' ? [] : sweep(c.id, (y) => [{ currency: 'USD', pin: { year: y } }]),
+			...(predecessors.length ? { predecessors } : {}),
+			...(successors.length ? { successors } : {})
+		};
+	}
+	return { currencies };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+	const summary = buildSummary(
+		read<Catalog>('static/data/core/catalog.json'),
+		read<History>('static/data/core/history.json'),
+		read<RateSnapshot>('static/data/rates/latest.json')
+	);
+	const out = resolve(root, 'static/data/core/summary.json');
+	const { changed } = writeDataFile<Summary>(out, 'summary', summary);
+	const n = Object.values(summary.currencies);
+	console.log(
+		`${changed ? 'Wrote' : 'Unchanged:'} summary for ${n.length} currencies ` +
+			`(${n.filter((s) => s.prices.length).length} with price data, ` +
+			`${n.filter((s) => s.fx.length).length} with exchange rates) → static/data/core/summary.json`
+	);
+}

@@ -6,6 +6,13 @@
 		<meta name="description" content="Convert money between currencies and across time." />
 		<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#0c0e15" media="(prefers-color-scheme: dark)" />
+		<script>
+			// U6: apply a saved theme before first paint (the page keeps it in sync afterwards).
+			try {
+				var t = JSON.parse(localStorage.getItem('tcc:prefs:v1') || '{}').settings?.theme;
+				if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+			} catch (e) {}
+		</script>
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		%sveltekit.head%
 	</head>

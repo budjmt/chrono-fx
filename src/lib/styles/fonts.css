@@ -88,3 +88,79 @@
 		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
 		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/*
+ * Currency signs the fonts above lack (₼ ₾ ₯ ₧ ₠ ⃀ …): U+20A0–20C0 from Noto Sans SemiBold,
+ * subset to 4 KB (SIL Open Font License, ../assets/fonts/OFL.txt). Many systems have no font
+ * with the newest signs, such as ⃀ (Kyrgyz som, Unicode 14), so they would show as a box.
+ * Second in each font stack, so it fills in only what the first font is missing. Its som sign is
+ * scaled to capital height (Noto draws it at x-height, small and low beside figures), as the
+ * National Bank's official sign is: a capital С over a bar.
+ */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/currency-signs.woff2') format('woff2');
+	unicode-range: U+20A0-20C0;
+}
+
+/*
+ * Single currency signs from scripts with fonts of their own (؋ ﷼ Arabic, ৳ Bengali, ֏ Armenian,
+ * ៛ Khmer, ฿ Thai), each under 1.2 KB from that script's Noto Sans, for devices without one.
+ */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-arabic.woff2') format('woff2');
+	unicode-range: U+060B, U+FDFC;
+}
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-bengali.woff2') format('woff2');
+	unicode-range: U+09F3;
+}
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-armenian.woff2') format('woff2');
+	unicode-range: U+058F;
+}
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-khmer.woff2') format('woff2');
+	unicode-range: U+17DB;
+}
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-thai.woff2') format('woff2');
+	unicode-range: U+0E3F;
+}
+
+/*
+ * Signs too new for common fonts (⃁ Saudi riyal, ⃂ rufiyaa, ⃄ Omani rial, ⃅ Belarusian ruble),
+ * made by the data pipeline from their drawings on Wikimedia Commons (scripts/data/sign-font.ts,
+ * each credited in the currency's details). Text holds the real character, so it copies as one.
+ */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-new.woff2') format('woff2');
+	unicode-range: U+20C1-20CF;
+}

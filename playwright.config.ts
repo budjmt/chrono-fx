@@ -7,7 +7,8 @@ export default defineConfig({
 	testDir: 'e2e',
 	webServer: {
 		// The single-file build is made too, for e2e/file-build.test.ts (opened via file://).
-		command: `pnpm build && pnpm build:file && pnpm preview --port ${port} --strictPort`,
+		// It comes first: `vite preview` serves the last build's output, which must be the normal one.
+		command: `pnpm build:file && pnpm build && pnpm preview --port ${port} --strictPort`,
 		port,
 		timeout: 180_000,
 		// Never attach to a stray server, and stop ours (its whole process group) when done.

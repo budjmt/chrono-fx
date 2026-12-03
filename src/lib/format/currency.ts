@@ -5,16 +5,39 @@ import { displayCode } from '#lib/data/catalog.js';
 import type { Currency, Year } from '#lib/domain/types.js';
 import type { MoneyCurrency } from './number.js';
 
-/** A short symbol worth showing next to amounts ($, €, ₺), or undefined. */
-export function currencySymbol(c: Currency | undefined): string | undefined {
-	const s = c?.symbol;
+/**
+ * A symbol short enough for a badge or an amount: up to three characters once a closing full
+ * stop is dropped ($, лв, ر.ق, Kčs); `symbol` without that stop, or undefined.
+ */
+export function shortSymbol(symbol: string | undefined): string | undefined {
+	if (!symbol) return undefined;
+	const short = symbol.replace(/[.\u200e\u200f]+$/u, '') || symbol;
+	return [...new Intl.Segmenter().segment(short)].length <= 3 ? short : undefined;
+}
+
+/**
+ * A short symbol worth showing next to amounts ($, €, ₺, ر.ق.), as the currency writes it, or
+ * undefined: the same symbol as the glyph badge shows.
+ */
+export function currencySymbol(c: Currency | undefined, year?: Year): string | undefined {
+	if (!c) return undefined;
+	// The one in daily use in `year` (undefined: today): the lira was YTL in 2006, TL in 2010.
+	if (year !== undefined) {
+		const then = c.symbolsBefore?.find((e) => year <= e.until);
+		if (then) return then.symbol && shortSymbol(then.symbol) ? then.symbol : undefined;
+	}
+	// A sign too new for common fonts (the Saudi riyal's ⃁): the app's own font draws it, from
+	// the year it came into use.
+	if (c.sign && (year === undefined || c.sign.since === undefined || year >= c.sign.since))
+		return c.sign.char;
+	const s = c.symbol;
 	if (!s || s === c.iso || s === c.id) return undefined;
-	return [...new Intl.Segmenter().segment(s)].length <= 3 ? s : undefined;
+	return shortSymbol(s) ? s : undefined;
 }
 
 /** What `formatMoney` needs to place this currency's symbol. */
-export function moneyOf(c: Currency): MoneyCurrency {
-	return { iso: c.iso, symbol: currencySymbol(c), minorUnits: c.minorUnits };
+export function moneyOf(c: Currency, year?: Year): MoneyCurrency {
+	return { iso: c.iso, symbol: currencySymbol(c, year), minorUnits: c.minorUnits };
 }
 
 /**

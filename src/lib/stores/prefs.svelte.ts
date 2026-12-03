@@ -1,0 +1,173 @@
+/**
+ * What the app remembers about one visitor (U5, U9): favorites, recently used currencies, the
+ * last conversion and settings, kept in this browser's localStorage. Storage can be missing or
+ * throw (private windows, blocked site data), so every read and write is guarded and the app
+ * works the same without it, just without memory.
+ */
+import { TIERS } from '#lib/domain/reliability.js';
+import type { CurrencyId, Tier } from '#lib/domain/types.js';
+import type { MethodChoice } from './converter.svelte.js';
+
+export type Theme = 'system' | 'light' | 'dark';
+
+export interface Settings {
+	theme: Theme;
+	/** BCP 47 locale for number formatting; '' follows the browser (U3). */
+	numberLocale: string;
+	/** Used when a link doesn't name a method (F9); 'best' picks the more reliable one. */
+	method: MethodChoice;
+	/** Hide currencies whose data is below this tier from the pickers; 'D' shows all. */
+	minTier: Tier;
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+	theme: 'system',
+	numberLocale: '',
+	method: 'itc',
+	minTier: 'D'
+};
+
+export const MAX_RECENTS = 6;
+export const STORAGE_KEY = 'tcc:prefs:v1';
+
+type Store = Pick<Storage, 'getItem' | 'setItem'>;
+
+interface Saved {
+	favorites: CurrencyId[];
+	recents: CurrencyId[];
+	/** The last conversion, as URL search params (U4's format). */
+	last?: string;
+	settings: Settings;
+}
+
+/** Distinct strings from a stored array. */
+const strings = (v: unknown): string[] =>
+	Array.isArray(v)
+		? v.filter((x, i): x is string => typeof x === 'string' && v.indexOf(x) === i)
+		: [];
+
+/** Settings read back from storage, keeping only valid values. */
+function readSettings(v: unknown): Settings {
+	const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
+	const pick = <T>(x: unknown, ok: readonly T[], d: T): T => (ok.includes(x as T) ? (x as T) : d);
+	let numberLocale = typeof o.numberLocale === 'string' ? o.numberLocale : '';
+	try {
+		if (numberLocale) numberLocale = Intl.getCanonicalLocales(numberLocale)[0] ?? '';
+	} catch {
+		numberLocale = '';
+	}
+	return {
+		theme: pick(o.theme, ['system', 'light', 'dark'] as const, DEFAULT_SETTINGS.theme),
+		numberLocale,
+		method: pick(o.method, ['itc', 'cti', 'best'] as const, DEFAULT_SETTINGS.method),
+		minTier: pick(o.minTier, TIERS, DEFAULT_SETTINGS.minTier)
+	};
+}
+
+/** The browser's localStorage, or undefined where it can't be used. */
+export function browserStorage(): Store | undefined {
+	try {
+		return typeof localStorage === 'undefined' ? undefined : localStorage;
+	} catch {
+		return undefined;
+	}
+}
+
+export class Preferences {
+	favorites = $state.raw<CurrencyId[]>([]);
+	recents = $state.raw<CurrencyId[]>([]);
+	settings = $state.raw<Settings>(DEFAULT_SETTINGS);
+	/** The last conversion's URL params, for a visit without a link. */
+	last: string | undefined;
+
+	#store: Store | undefined;
+
+	/** Read what was saved in `store`, and save there from now on. Call once, in the browser. */
+	load(store: Store | undefined): this {
+		this.#store = store;
+		let raw: string | null;
+		try {
+			raw = this.#store?.getItem(STORAGE_KEY) ?? null;
+		} catch {
+			return this;
+		}
+		if (!raw) return this;
+		let o: Record<string, unknown>;
+		try {
+			o = JSON.parse(raw) as Record<string, unknown>;
+		} catch {
+			return this;
+		}
+		this.favorites = strings(o.favorites);
+		this.recents = strings(o.recents).slice(0, MAX_RECENTS);
+		this.last = typeof o.last === 'string' ? o.last : undefined;
+		this.settings = readSettings(o.settings);
+		return this;
+	}
+
+	#save(): void {
+		const saved: Saved = {
+			favorites: this.favorites,
+			recents: this.recents,
+			...(this.last === undefined ? {} : { last: this.last }),
+			settings: this.settings
+		};
+		try {
+			this.#store?.setItem(STORAGE_KEY, JSON.stringify(saved));
+		} catch {
+			// Full or blocked: the app carries on without remembering.
+		}
+	}
+
+	isFavorite(id: CurrencyId): boolean {
+		return this.favorites.includes(id);
+	}
+
+	/**
+	 * Point saved currencies at their entries (an earlier code, AFA, at its currency, AFN), once
+	 * the catalog is known. Saves only if anything changed.
+	 */
+	remap(entry: (id: CurrencyId) => CurrencyId): void {
+		const map = (ids: CurrencyId[]) => ids.map(entry).filter((id, i, all) => all.indexOf(id) === i);
+		const favorites = map(this.favorites);
+		const recents = map(this.recents);
+		if (favorites.join() === this.favorites.join() && recents.join() === this.recents.join())
+			return;
+		this.favorites = favorites;
+		this.recents = recents;
+		this.#save();
+	}
+
+	toggleFavorite(id: CurrencyId): void {
+		this.favorites = this.isFavorite(id)
+			? this.favorites.filter((f) => f !== id)
+			: [...this.favorites, id];
+		this.#save();
+	}
+
+	/** A currency the user just chose: most recent first. */
+	used(id: CurrencyId): void {
+		if (this.recents[0] === id) return;
+		this.recents = [id, ...this.recents.filter((r) => r !== id)].slice(0, MAX_RECENTS);
+		this.#save();
+	}
+
+	rememberConversion(params: string): void {
+		if (params === this.last) return;
+		this.last = params;
+		this.#save();
+	}
+
+	update(patch: Partial<Settings>): void {
+		this.settings = readSettings({ ...this.settings, ...patch });
+		this.#save();
+	}
+
+	/** Forget favorites, recents and the last conversion (settings stay). */
+	forgetHistory(): void {
+		this.favorites = [];
+		this.recents = [];
+		this.last = undefined;
+		this.#save();
+	}
+}

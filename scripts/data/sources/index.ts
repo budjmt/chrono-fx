@@ -171,6 +171,69 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://digitallibrary.un.org/record/56539'
 		}
 	},
+	'lon-syb-1931-32': {
+		id: 'lon-syb-1931-32',
+		name: 'League of Nations, Statistical Year-Book 1931/32, table 135 a)',
+		url: 'https://deriv.nls.uk/dcn23/1912/5385/191253851.23.pdf',
+		license: 'League of Nations publication (digitised by the National Library of Scotland)',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1932',
+			title: 'Statistical year-book of the League of Nations 1931/32',
+			detail: 'Table 135 a), pp. 316–317',
+			publisher: 'League of Nations',
+			container: 'National Library of Scotland, League of Nations digitised collection',
+			url: 'https://deriv.nls.uk/dcn23/1912/5385/191253851.23.pdf'
+		}
+	},
+	'lon-syb-1938-39': {
+		id: 'lon-syb-1938-39',
+		name: 'League of Nations, Statistical Year-Book 1938/39, table 122',
+		url: 'https://deriv.nls.uk/dcn23/1912/5387/191253872.23.pdf',
+		license: 'League of Nations publication (digitised by the National Library of Scotland)',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1939',
+			title: 'Statistical year-book of the League of Nations 1938/39',
+			detail: 'Table 122, p. 234',
+			publisher: 'League of Nations',
+			container: 'National Library of Scotland, League of Nations digitised collection',
+			url: 'https://deriv.nls.uk/dcn23/1912/5387/191253872.23.pdf'
+		}
+	},
+	'lon-syb-1942-44': {
+		id: 'lon-syb-1942-44',
+		name: 'League of Nations, Statistical Year-Book 1942/44, table 95',
+		url: 'https://deriv.nls.uk/dcn23/1912/5390/191253905.23.pdf',
+		license: 'League of Nations publication (digitised by the National Library of Scotland)',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1945',
+			title: 'Statistical year-book of the League of Nations 1942/44',
+			detail: 'Table 95, pp. 196–198',
+			publisher: 'League of Nations',
+			container: 'National Library of Scotland, League of Nations digitised collection',
+			url: 'https://deriv.nls.uk/dcn23/1912/5390/191253905.23.pdf'
+		}
+	},
+	'un-syb-1961': {
+		id: 'un-syb-1961',
+		name: 'United Nations, Statistical Yearbook 1961, table 162',
+		url: 'https://digitallibrary.un.org/record/3845693',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1962',
+			title: 'Statistical yearbook 1961',
+			detail: '13th issue, table 162, pp. 482–483',
+			publisher: 'United Nations',
+			url: 'https://digitallibrary.un.org/record/3845693'
+		}
+	},
 	'imf-cr-96-44': {
 		id: 'imf-cr-96-44',
 		name: 'IMF, Djibouti: Statistical Annex (Country Report 96/44), table 15',
@@ -183,6 +246,71 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Djibouti: Statistical annex',
 			detail: 'IMF Staff Country Report No. 96/44, table 15, p. 15',
 			url: 'https://www.imf.org/en/Publications/CR/Issues/2016/12/30/Djibouti-Statistical-Annex-702'
+		}
+	},
+	'pwt-xr': {
+		id: 'pwt-xr',
+		name: 'Penn World Table 11.0, exchange rate (market+estimated)',
+		url: 'https://fred.stlouisfed.org/series/XRNCUSIQA618NRUG',
+		license: 'Public domain, citation requested (FRED)',
+		ref: {
+			type: 'dataset',
+			author: 'Feenstra, R. C., Inklaar, R. and Timmer, M. P.',
+			date: '2015',
+			retrieved: '2026-12-01',
+			title: 'The next generation of the Penn World Table',
+			detail:
+				'PWT 11.0, variable xr (exchange rate, market+estimated); American Economic Review 105(10), 3150–3182',
+			container: 'Groningen Growth and Development Centre, via FRED',
+			url: 'https://www.rug.nl/ggdc/productivity/pwt/'
+		}
+	},
+	'reinhart-parallel': {
+		id: 'reinhart-parallel',
+		name: 'Reinhart and Rogoff, Exchange rates (official and parallel), 1946–1998',
+		url: 'https://carmenreinhart.com/exchange-rates-official-and-parallel/',
+		license: 'Published by the authors for research use, with citation',
+		ref: {
+			type: 'dataset',
+			author: 'Reinhart, C. M. and Rogoff, K. S.',
+			date: '2004',
+			retrieved: '2026-12-01',
+			title: 'Exchange rates: official and parallel (monthly)',
+			detail:
+				'Background material to “The Modern History of Exchange Rate Arrangements: A Reinterpretation”, Quarterly Journal of Economics 119(1)',
+			container: 'carmenreinhart.com',
+			url: 'https://carmenreinhart.com/exchange-rates-official-and-parallel/'
+		}
+	},
+	'irr-unified': {
+		id: 'irr-unified',
+		name: 'Ilzetzki, Reinhart and Rogoff, Unified market analysis, 1946–2021',
+		url: 'https://www.ilzetzki.com/irr-data',
+		license: 'Published by the authors for research use, with citation',
+		ref: {
+			type: 'dataset',
+			author: 'Ilzetzki, E., Reinhart, C. M. and Rogoff, K. S.',
+			date: '2021',
+			retrieved: '2026-12-01',
+			title: 'Unified market analysis 1946–2021',
+			detail: 'Monthly flags for dual, multiple or parallel exchange markets',
+			container: 'ilzetzki.com',
+			url: 'https://www.ilzetzki.com/irr-data'
+		}
+	},
+	'fed-bms-1943': {
+		id: 'fed-bms-1943',
+		name: 'Federal Reserve, Banking and Monetary Statistics [1914–1941], table 173',
+		url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1914-1941-38',
+		license: 'Public domain (US federal government work)',
+		ref: {
+			type: 'book',
+			author: 'Board of Governors of the Federal Reserve System',
+			date: '1943',
+			title: 'Banking and monetary statistics',
+			detail: 'Table 173, p. 671',
+			container: 'FRASER, Federal Reserve Bank of St. Louis',
+			url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1914-1941-38'
 		}
 	},
 	'fed-bms': {

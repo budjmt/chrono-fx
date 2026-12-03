@@ -6,23 +6,64 @@
 // Sets here are immutable values, replaced wholesale ($state.raw), so they needn't be reactive.
 /* eslint-disable svelte/prefer-svelte-reactivity */
 import type { CurrencyIndex } from '#lib/data/catalog.js';
-import { loadHistory as defaultLoadHistory } from '#lib/data/loader.js';
+import {
+	loadHistory as defaultLoadHistory,
+	loadDetails as defaultLoadDetails,
+	loadSummary as defaultLoadSummary
+} from '#lib/data/loader.js';
 import { loadLiveRates as defaultLoadLiveRates } from '#lib/data/rates/live.js';
 import { hasTemporal as defaultHasTemporal } from '#lib/domain/period.js';
-import type { CurrencyId, History, RateSnapshot } from '#lib/domain/types.js';
+import type { CurrencyId, Details, History, RateSnapshot, Summary } from '#lib/domain/types.js';
 import { staleRatesNotice, type LinkProblem } from '#lib/format/summary.js';
-import { ConverterState } from './converter.svelte.js';
+import { ConverterState, type MethodChoice } from './converter.svelte.js';
 
 type Fetch = typeof fetch;
 
 export interface SessionDeps {
 	fetch: Fetch;
 	loadHistory: (fetch: Fetch) => Promise<History>;
+	loadSummary: (fetch: Fetch) => Promise<Summary>;
+	loadDetails: (fetch: Fetch) => Promise<Details>;
 	loadLiveRates: typeof defaultLoadLiveRates;
 	hasTemporal: () => boolean;
 }
 
 export const HISTORY_ERROR = 'Couldn’t load historical data. Check your connection and try again.';
+export const SUMMARY_ERROR = 'Couldn’t load data coverage. Check your connection and try again.';
+export const DETAILS_ERROR = 'Couldn’t load the article. Check your connection and try again.';
+
+/** A data file loaded once, on first use, and again after a failure. */
+class Lazy<T> {
+	value = $state.raw<T>();
+	error = $state<string>();
+	#loading: Promise<void> | undefined;
+
+	constructor(
+		readonly load: () => Promise<T>,
+		readonly message: string
+	) {}
+
+	get(): Promise<void> {
+		if (this.value) return Promise.resolve();
+		this.error = undefined;
+		this.#loading ??= this.load()
+			.then((v) => {
+				this.value = v;
+			})
+			.catch(() => {
+				this.error = this.message;
+			})
+			.finally(() => (this.#loading = undefined));
+		return this.#loading;
+	}
+}
+
+export interface StartOptions {
+	/** The last conversion (URL params), used when the link names nothing. */
+	last?: string;
+	/** The default method (settings), unless the link names one. */
+	method?: MethodChoice;
+}
 
 export class AppSession {
 	readonly conv: ConverterState;
@@ -43,6 +84,10 @@ export class AppSession {
 	#historyAttempt = $state(0);
 	#historyLoading = false;
 
+	/** Coverage and lineage per currency, for browsing and the reliability filter. */
+	readonly #summary: Lazy<Summary>;
+	readonly #details: Lazy<Details>;
+
 	readonly #deps: SessionDeps;
 
 	constructor(index: CurrencyIndex, bundled: RateSnapshot, deps: Partial<SessionDeps> = {}) {
@@ -51,10 +96,15 @@ export class AppSession {
 		this.#deps = {
 			fetch: (...a) => fetch(...a),
 			loadHistory: defaultLoadHistory,
+			loadSummary: defaultLoadSummary,
+			loadDetails: defaultLoadDetails,
 			loadLiveRates: defaultLoadLiveRates,
 			hasTemporal: defaultHasTemporal,
 			...deps
 		};
+		const d = this.#deps;
+		this.#summary = new Lazy(() => d.loadSummary(d.fetch), SUMMARY_ERROR);
+		this.#details = new Lazy(() => d.loadDetails(d.fetch), DETAILS_ERROR);
 	}
 
 	/** Notice for the selected currencies that are on the bundled rate. */
@@ -63,10 +113,19 @@ export class AppSession {
 		return staleRatesNotice([...new Set(stale)], this.bundled.date);
 	}
 
-	/** Read the link, then fetch live rates. Call once, in the browser. */
-	async start(params: Pick<URLSearchParams, 'get'>, locale: string): Promise<void> {
+	/**
+	 * Read the link (or, without one, restore the last conversion), then fetch live rates.
+	 * Call once, in the browser.
+	 */
+	async start(params: URLSearchParams, locale: string, opts: StartOptions = {}): Promise<void> {
 		this.conv.locale = locale;
-		this.linkProblems = this.conv.applyLink(params);
+		if (opts.method) this.conv.method = opts.method;
+		if (params.size === 0 && opts.last) {
+			// What was saved may name a currency since dropped from the catalog; just skip it.
+			this.conv.applyLink(new URLSearchParams(opts.last));
+		} else {
+			this.linkProblems = this.conv.applyLink(params);
+		}
 		this.ready = true;
 
 		// D6: live rates straight from the providers; the prerendered snapshot stays as fallback.
@@ -105,6 +164,28 @@ export class AppSession {
 			})
 			.catch(() => (this.historyError = HISTORY_ERROR))
 			.finally(() => (this.#historyLoading = false));
+	}
+
+	/** Coverage and lineage per currency, for browsing and the reliability filter. */
+	get summary(): Summary | undefined {
+		return this.#summary.value;
+	}
+	get summaryError(): string | undefined {
+		return this.#summary.error;
+	}
+	loadSummary(): Promise<void> {
+		return this.#summary.get();
+	}
+
+	/** Wikipedia lead sections, for currency details. */
+	get details(): Details | undefined {
+		return this.#details.value;
+	}
+	get detailsError(): string | undefined {
+		return this.#details.error;
+	}
+	loadDetails(): Promise<void> {
+		return this.#details.get();
 	}
 
 	retryHistory(): void {

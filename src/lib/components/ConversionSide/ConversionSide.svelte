@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
-	import type { Currency } from '#lib/domain/types.js';
+	import type { Currency, Year } from '#lib/domain/types.js';
 	import { currencySymbol } from '#lib/format/currency.js';
 	import { symbolPattern } from '#lib/format/number.js';
 
@@ -17,6 +17,8 @@
 		pin?: Snippet;
 		/** F2: the pin toggle, beside the picker. */
 		pinButton?: Snippet;
+		/** Favourite and details buttons, between the picker and the pin toggle. */
+		actions?: Snippet;
 		/** When this side is: "today" or a pinned year, shown next to the heading. */
 		when?: string;
 		/** This amount is calculated from the other side (the other one was typed). */
@@ -25,6 +27,8 @@
 		currency?: Currency;
 		/** Places the symbol before or after the amount, as this locale writes money. */
 		locale?: string;
+		/** The side's pinned year, for the symbol in use then (YTL for the lira in 2006). */
+		year?: Year;
 	}
 
 	let {
@@ -37,32 +41,49 @@
 		picker,
 		pin,
 		pinButton,
+		actions,
 		when,
 		calculated = false,
 		currency,
-		locale
+		locale,
+		year
 	}: Props = $props();
 
-	const symbol = $derived(currencySymbol(currency));
+	/**
+	 * Read-only until the app has started: the pre-rendered page shows the default currencies,
+	 * not a link's, so a number typed before then would land on the wrong side.
+	 */
+	let started = $state(false);
+	onMount(() => (started = true));
+
+	const symbol = $derived(currencySymbol(currency, year));
+	/** The symbol's drawn width, so the amount starts just past it, whatever its script. */
+	let symbolWidth = $state(0);
 	const symbolAfter = $derived(!symbolPattern(locale, currency?.iso).before);
 </script>
 
 <section
 	class="side"
 	aria-labelledby="{id}-heading"
-	style:--hue={currency ? hueFor(currency.id) : undefined}
+	style:--hue={currency ? hueFor(currency.familyOf ?? currency.id) : undefined}
 >
 	<h2 id="{id}-heading">
 		{heading}{#if when}<span class="when">· {when}</span>{/if}
 	</h2>
 	<div class="picker-row">
 		<div class="picker-cell">{@render picker()}</div>
+		{@render actions?.()}
 		{@render pinButton?.()}
 	</div>
 	<div class="pin-slot">{@render pin?.()}</div>
 	<div class="amount-row">
 		<label class="visually-hidden" for="{id}-amount">{amountLabel}</label>
-		{#if symbol}<span class="symbol" class:after={symbolAfter} aria-hidden="true">
+		{#if symbol}<span
+				class="symbol"
+				class:after={symbolAfter}
+				aria-hidden="true"
+				bind:offsetWidth={symbolWidth}
+			>
 				{symbol}
 			</span>{/if}
 		<input
@@ -71,11 +92,13 @@
 			class:has-symbol={!!symbol}
 			class:symbol-after={!!symbol && symbolAfter}
 			style:--sym-len={symbol ? [...new Intl.Segmenter().segment(symbol)].length : 0}
+			style:--sym-w={symbolWidth ? `${symbolWidth}px` : undefined}
 			type="text"
 			inputmode="decimal"
 			autocomplete="off"
 			spellcheck="false"
 			aria-invalid={invalid}
+			readonly={!started}
 			value={amount}
 			oninput={(e) => oninput(e.currentTarget.value)}
 			onfocus={(e) => e.currentTarget.select()}
@@ -162,20 +185,24 @@
 		transform: translateY(-50%);
 		font-size: clamp(1.3rem, 4vw, 1.75rem);
 		font-weight: 600;
-		color: var(--cur);
+		/* Text, so the theme's text lightness (AA on the input), not the badge's. */
+		color: oklch(var(--cur-text-l) var(--badge-c) var(--hue, 250));
 		pointer-events: none;
 	}
 	.symbol.after {
 		left: auto;
 		right: 0.75rem;
 	}
+	/*
+	 * Clear of the symbol: its measured width once drawn; until then an estimate from its length,
+	 * wide enough for script symbols like ℛℳ, not just $ or €.
+	 */
 	.has-symbol {
-		/* Wide enough for script symbols like ℛℳ, not just $ or €. */
-		padding-left: calc(1.25rem + var(--sym-len) * 0.95em) !important;
+		padding-left: calc(1.25rem + var(--sym-w, calc(var(--sym-len) * 0.95em))) !important;
 	}
 	.has-symbol.symbol-after {
 		padding-left: 0.75rem !important;
-		padding-right: calc(1.25rem + var(--sym-len) * 0.95em);
+		padding-right: calc(1.25rem + var(--sym-w, calc(var(--sym-len) * 0.95em)));
 	}
 	.amount {
 		width: 100%;

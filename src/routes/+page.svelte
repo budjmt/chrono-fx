@@ -1,28 +1,41 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import ConversionSide from '#lib/components/ConversionSide/ConversionSide.svelte';
 	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
+	import { SPRITE_URL, useSprite } from '#lib/components/primitives/icons.svelte.js';
 	import CurrencyPicker from '#lib/components/CurrencyPicker/CurrencyPicker.svelte';
 	import Explanation from '#lib/components/Explanation/Explanation.svelte';
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
 	import PinButton from '#lib/components/YearPin/PinButton.svelte';
-	import YearPin from '#lib/components/YearPin/YearPin.svelte';
+	import CurrencyActions from '#lib/components/ConversionSide/CurrencyActions.svelte';
+	import YearPin, { type SliderMark } from '#lib/components/YearPin/YearPin.svelte';
+	import { repegs } from '#lib/domain/pegs.js';
 	import ReliabilityGuide from '#lib/components/References/ReliabilityGuide.svelte';
 	import SourcesPanel from '#lib/components/References/SourcesPanel.svelte';
-	import { CurrencyIndex, displayCode } from '#lib/data/catalog.js';
+	import { bestTierIn } from '#lib/data/browse.js';
+	import { CurrencyIndex, displayCode, isValidIn } from '#lib/data/catalog.js';
 	import { coveredRange } from '#lib/domain/coverage.js';
-	import { inUseAt } from '#lib/domain/lineage.js';
 	import { formatDate, SLIDER_FIRST_YEAR } from '#lib/domain/period.js';
-	import { TIER_INFO } from '#lib/domain/reliability.js';
-	import type { Currency, RateSnapshot, Tier, Year } from '#lib/domain/types.js';
+	import { compareReliability, stepsAt, TIER_INFO } from '#lib/domain/reliability.js';
+	import type { Currency, CurrencyId, RateSnapshot, Tier, Year } from '#lib/domain/types.js';
+	import { meetsTier } from '#lib/format/coverage.js';
 	import { isIsoCode, moneyOf, NON_ISO_NOTE, preDecimalNote } from '#lib/format/currency.js';
 	import { describeFailure } from '#lib/format/failure.js';
-	import { editableAmount, formatMoney, formatPercentChange } from '#lib/format/number.js';
+	import {
+		editableAmount,
+		moneyParts,
+		formatPercentChange,
+		localeDirection,
+		type MoneyParts
+	} from '#lib/format/number.js';
 	import { comparisonOf, describeLinkProblem, substitutionNotes } from '#lib/format/summary.js';
 	import type { Side } from '#lib/stores/converter.svelte.js';
+	import { browserStorage, Preferences, type Settings as Prefs } from '#lib/stores/prefs.svelte.js';
 	import { AppSession } from '#lib/stores/session.svelte.js';
+	import { rangesAt, ratingKey, resultSummary, type WhyContext } from '#lib/format/why.js';
+	import WhyList from '#lib/components/primitives/WhyList.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -35,23 +48,35 @@
 	// svelte-ignore state_referenced_locally
 	const session = new AppSession(index, data.rates);
 	const conv = session.conv;
+	// svelte-ignore state_referenced_locally
+	useSprite(data.catalog.sprite);
+	/** Favorites, recents, last conversion and settings, from this browser (U5, U9). */
+	const prefs = new Preferences();
+	let browserLocale = $state<string>();
 
 	const fromCurrency = $derived(index.get(conv.from));
 	const toCurrency = $derived(index.get(conv.to));
+	/** The code each side converts with: its year's, for a currency known by several. */
+	const fromEra = $derived(index.get(conv.era('from')) ?? fromCurrency);
+	const toEra = $derived(index.get(conv.era('to')) ?? toCurrency);
 	const empty = $derived(conv.text.trim() === '');
 	const invalid = $derived(!empty && Number.isNaN(conv.parsed));
 
-	/** Name the time of an unpinned side only when the other side is pinned. */
+	/**
+	 * The price year, after the code so it can't be read as part of the amount ("₹24.04 INR at
+	 * 2000 prices", as statistical offices write "USD, 2015 prices"): "at today’s prices" for an
+	 * unpinned side when the other is pinned; nothing when neither is.
+	 */
 	const when = (y?: Year) =>
 		y !== undefined
-			? ` (${y})`
+			? `at ${y} prices`
 			: conv.fromYear !== undefined || conv.toYear !== undefined
-				? ' (today)'
+				? 'at today’s prices'
 				: '';
 
-	/** "$100.00 USD (1970)": the amount as the locale writes money, the code always. */
+	/** "$100.00 USD at 1970 prices": the amount as the locale writes money, the code, the year. */
 	const money = (c: Currency, v: number, y?: Year) => ({
-		value: formatMoney(v, moneyOf(c), conv.locale),
+		value: moneyParts(v, moneyOf(c, y), conv.locale),
 		code: displayCode(c.id),
 		iso: isIsoCode(c),
 		when: when(y)
@@ -59,10 +84,10 @@
 
 	const summary = $derived.by(() => {
 		const a = conv.amounts;
-		if (!a || !fromCurrency || !toCurrency) return undefined;
+		if (!a || !fromEra || !toEra) return undefined;
 		return {
-			from: money(fromCurrency, a.from, conv.fromYear),
-			to: money(toCurrency, a.to, conv.toYear)
+			from: money(fromEra, a.from, conv.fromYear),
+			to: money(toEra, a.to, conv.toYear)
 		};
 	});
 
@@ -77,31 +102,85 @@
 	$effect(() => session.syncHistory());
 
 	/**
-	 * Each side's shading depends on the other side's year. While that slider is being dragged,
-	 * wait for it to settle (150 ms) instead of re-running a full sweep on every tick.
+	 * Slider coverage per side (U2), from SLIDER_FIRST_YEAR to the current year. Each side is
+	 * shaded by its own data alone: its years converted against the other currency today, so
+	 * moving one slider never reshades the other. A conversion between two pinned years uses
+	 * only data both sweeps cover, so it is rated at least as well as the weaker side.
 	 */
-	let settledFromYear = $state<Year>();
-	let settledToYear = $state<Year>();
-	$effect(() => {
-		const y = conv.fromYear;
-		const t = setTimeout(() => (settledFromYear = y), settledFromYear === undefined ? 0 : 150);
-		return () => clearTimeout(t);
-	});
-	$effect(() => {
-		const y = conv.toYear;
-		const t = setTimeout(() => (settledToYear = y), settledToYear === undefined ? 0 : 150);
-		return () => clearTimeout(t);
-	});
+	/**
+	 * The slider's marks for a side's currency: its changeovers (cited lineage: its own code
+	 * changes, what it became, and its main predecessor) and the years its fixed rate was reset
+	 * (read from its exchange-rate series, for each of its codes over that code's years).
+	 */
+	function marksFor(side: Side): SliderMark[] {
+		const h = conv.history;
+		const entry = side === 'from' ? fromCurrency : toCurrency;
+		if (!h || !entry) return [];
+		const codes = entry.eras ? entry.eras.map((e) => e.id) : [entry.id];
+		const own = new Set(codes);
+		const name = (id: CurrencyId) => {
+			const c = index.get(id);
+			return c && isIsoCode(c) ? displayCode(id) : (c?.name ?? id);
+		};
+		const num = (n: number) => n.toLocaleString(conv.locale, { maximumSignificantDigits: 6 });
+		const short = (n: number) => n.toLocaleString(conv.locale, { maximumSignificantDigits: 4 });
+		const marks: SliderMark[] = [];
+		const preds = h.lineage.filter((l) => own.has(l.to) && !own.has(l.from));
+		for (const l of h.lineage) {
+			const internal = own.has(l.from) && own.has(l.to);
+			const out = own.has(l.from) && !own.has(l.to);
+			// Its main predecessor only (the euro's ECU, not every national currency).
+			const into = preds.includes(l) && (l.primary || preds.length === 1);
+			if (!internal && !out && !into) continue;
+			marks.push({
+				year: Number(l.date.slice(0, 4)),
+				kind: 'changeover',
+				text: `${num(l.ratio)} ${name(l.from)} became 1 ${name(l.to)}`
+			});
+		}
+		codes.forEach((id, i) => {
+			const first = entry.eras?.[i]?.from ?? SLIDER_FIRST_YEAR;
+			const next = entry.eras?.[i + 1]?.from;
+			const last = next === undefined ? conv.currentYear : next - 1;
+			for (const p of repegs(h, id, Math.max(first, SLIDER_FIRST_YEAR), last))
+				marks.push({
+					year: p.year,
+					kind: 'repeg',
+					// Quoted per unit of the stronger currency: "1 GBP = 4.031 USD → 2.801 USD".
+					text:
+						p.before >= 1
+							? `1 ${name(p.anchor)} = ${short(p.before)} ${name(id)} → ${short(p.after)} ${name(id)}`
+							: `1 ${name(id)} = ${short(1 / p.before)} ${name(p.anchor)} → ${short(1 / p.after)} ${name(p.anchor)}`
+				});
+		});
+		return marks.sort((a, b) => a.year - b.year);
+	}
+	const fromMarks = $derived(conv.fromYear !== undefined ? marksFor('from') : []);
+	const toMarks = $derived(conv.toYear !== undefined ? marksFor('to') : []);
 
-	/** Slider coverage per side (U2), from SLIDER_FIRST_YEAR to the current year. */
 	function coverage(side: Side) {
 		if (!conv.history || !conv.lineage) return undefined;
-		const other = side === 'from' ? settledToYear : settledFromYear;
-		const tiers = conv.tiersByYear(side, SLIDER_FIRST_YEAR, conv.currentYear, {
-			otherYear: other
+		const sweep = conv.sweep(side, SLIDER_FIRST_YEAR, conv.currentYear, {
+			otherYear: undefined
 		});
-		const range = coveredRange(tiers, SLIDER_FIRST_YEAR) ?? [conv.currentYear, conv.currentYear];
-		return { tiers: tiers.slice(range[0] - SLIDER_FIRST_YEAR), min: range[0] };
+		const covered = coveredRange(sweep.tiers, SLIDER_FIRST_YEAR);
+		const range = covered ?? [conv.currentYear, conv.currentYear];
+		const tiers = sweep.tiers.slice(range[0] - SLIDER_FIRST_YEAR);
+		const results = sweep.results.slice(range[0] - SLIDER_FIRST_YEAR);
+		return {
+			tiers,
+			min: range[0],
+			/** Some year has data (otherwise there is nowhere better to move the year to). */
+			covered: !!covered,
+			/** Which years have `tier`, and why (computed when a legend flyout opens). */
+			explain: (tier: Tier | null) =>
+				rangesAt(
+					tier,
+					range[0],
+					tiers,
+					results.map((r) => (r.ok && r.tier === tier ? ratingKey(r, why) : undefined))
+				)
+		};
 	}
 	// Depend on whether a side is pinned, not on its year, so dragging a slider doesn't recompute
 	// every year's conversion (tiersByYear never reads the side's own year).
@@ -110,16 +189,145 @@
 	const fromCoverage = $derived(fromPinned ? coverage('from') : undefined);
 	const toCoverage = $derived(toPinned ? coverage('to') : undefined);
 
+	// A new currency (on either side) can leave a pinned year outside the years it has data
+	// for: move the year to the nearest covered one rather than leave the slider stranded. Only
+	// after a change made here: a year from a link is kept, and explained if it can't be used.
+	const moved = { from: false, to: false };
+	// The currencies as last seen once the link had been applied (so applying it isn't a change).
+	let seen: { from: CurrencyId; to: CurrencyId } | undefined;
+	$effect(() => {
+		const now = { from: conv.from, to: conv.to };
+		if (!session.ready) return;
+		if (seen && now.from !== seen.from) moved.from = true;
+		if (seen && now.to !== seen.to) moved.to = true;
+		seen = now;
+	});
+	$effect(() => {
+		for (const [side, cov] of [
+			['from', fromCoverage],
+			['to', toCoverage]
+		] as const) {
+			const year = side === 'from' ? conv.fromYear : conv.toYear;
+			if (!moved[side] || !cov) continue;
+			moved[side] = false;
+			if (!cov.covered || year === undefined) continue;
+			const nearest = Math.min(Math.max(year, cov.min), conv.currentYear);
+			if (nearest !== year) untrack(() => conv.setYear(side, nearest));
+		}
+	});
+
 	/**
 	 * S3: a pinned side lists currencies in use that year (with "Show all"); an unpinned side
 	 * lists everything, grouped current / historical (S2). Historical ones convert through
 	 * their successor at the fixed ratio.
 	 */
 	function scopeFor(year: Year | undefined) {
-		return year === undefined
-			? undefined
-			: { label: `currencies in use in ${year}`, test: (c: Currency) => inUseAt(c, year) };
+		// U9: with a minimum tier set, also hide currencies whose data (that year, or at best)
+		// falls below it, once the per-currency summary is in.
+		const min = prefs.settings.minTier;
+		const summary = session.summary;
+		const reliable =
+			min === 'D' || !summary
+				? undefined
+				: (c: Currency) => {
+						const t = bestTierIn(summary.currencies[c.id], year, year);
+						return !!t && meetsTier(t, min);
+					};
+		const rated = `data rated ${min}${min === 'A' ? '' : ' or better'}`;
+		if (year === undefined)
+			return reliable ? { label: `currencies with ${rated}`, test: reliable } : undefined;
+		return {
+			label: `currencies in use in ${year}${reliable ? ` with ${rated}` : ''}`,
+			// A currency known by several codes is in use from its first (the lira's TRL in 1990).
+			test: (c: Currency) => isValidIn(c, year) && (!reliable || reliable(c))
+		};
 	}
+
+	$effect(() => {
+		if (prefs.settings.minTier !== 'D') void session.loadSummary();
+	});
+
+	// ── Browse dialog (S4) and settings (U9) ────────────────────────────────────
+	// The dialogs load after the page (when the browser is idle, or on first use), keeping them
+	// out of the initial bundle (N1).
+	let dialogs = $state<{
+		Browser: typeof import('#lib/components/CurrencyBrowser/CurrencyBrowser.svelte').default;
+		Settings: typeof import('#lib/components/Settings/Settings.svelte').default;
+	}>();
+	let dialogsLoading: Promise<void> | undefined;
+	function loadDialogs(): Promise<void> {
+		dialogsLoading ??= Promise.all([
+			import('#lib/components/CurrencyBrowser/CurrencyBrowser.svelte'),
+			import('#lib/components/Settings/Settings.svelte')
+		]).then(([b, st]) => {
+			dialogs = { Browser: b.default, Settings: st.default };
+		});
+		return dialogsLoading;
+	}
+	onMount(() => {
+		const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
+		idle(() => void loadDialogs());
+	});
+
+	let browseOpen = $state(false);
+	let browseSide = $state<Side>('from');
+	/** A currency whose details the browser opens at (the details button beside a picker). */
+	let browseDetail = $state<CurrencyId>();
+	let settingsOpen = $state(false);
+
+	async function browse(side: Side, detail?: CurrencyId) {
+		browseSide = side;
+		browseDetail = detail;
+		void session.loadSummary();
+		await loadDialogs();
+		browseOpen = true;
+	}
+
+	async function openSettings() {
+		await loadDialogs();
+		settingsOpen = true;
+	}
+
+	function choose(side: Side, id: CurrencyId) {
+		conv.setCurrency(side, id);
+		prefs.used(id);
+	}
+
+	function updateSettings(patch: Partial<Prefs>) {
+		prefs.update(patch);
+		if (patch.method) conv.method = patch.method;
+		if (patch.numberLocale !== undefined) {
+			// Rewrite the typed amount in the new convention, so it still reads the same.
+			const value = conv.parsed;
+			conv.locale = patch.numberLocale || browserLocale;
+			if (!Number.isNaN(value)) conv.text = editableAmount(value, conv.locale);
+		}
+	}
+
+	// U6: the theme, on the root element (an inline script in app.html applies it before paint).
+	$effect(() => {
+		const theme = prefs.settings.theme;
+		const root = document.documentElement;
+		if (theme === 'system') delete root.dataset.theme;
+		else root.dataset.theme = theme;
+		for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+			meta.dataset.default ??= meta.content;
+			meta.content =
+				theme === 'system' ? meta.dataset.default : theme === 'dark' ? '#0c0e15' : '#f3f1ea';
+		}
+	});
+
+	let systemDark = $state(false);
+	onMount(() => {
+		const q = matchMedia('(prefers-color-scheme: dark)');
+		systemDark = q.matches;
+		const on = (e: MediaQueryListEvent) => (systemDark = e.matches);
+		q.addEventListener('change', on);
+		return () => q.removeEventListener('change', on);
+	});
+	const dark = $derived(
+		prefs.settings.theme === 'system' ? systemDark : prefs.settings.theme === 'dark'
+	);
 
 	const failure = $derived(
 		conv.result.ok
@@ -132,10 +340,10 @@
 
 	/** F6: say when a side was taken as a predecessor or successor. */
 	const substitutions = $derived(
-		fromCurrency && toCurrency
+		fromEra && toEra
 			? substitutionNotes(conv.result, {
-					from: fromCurrency,
-					to: toCurrency,
+					from: fromEra,
+					to: toEra,
 					fromYear: conv.fromYear,
 					toYear: conv.toYear,
 					name: (id) => index.get(id)?.name ?? id
@@ -143,11 +351,44 @@
 			: []
 	);
 
+	/**
+	 * A side whose year falls under an earlier code of its currency: say which, and when it gave
+	 * way ("In 1990 the Afghan Afghani was AFA; in 2002, 1,000 AFA became 1 AFN"), cited.
+	 */
+	const eraNotes = $derived(
+		(['from', 'to'] as const).flatMap((side) => {
+			const entry = side === 'from' ? fromCurrency : toCurrency;
+			const era = conv.era(side);
+			const year = side === 'from' ? conv.fromYear : conv.toYear;
+			if (!entry?.eras || era === entry.id || year === undefined) return [];
+			const next = entry.eras[entry.eras.findIndex((e) => e.id === era) + 1];
+			const link = conv.history?.lineage.find((l) => l.from === era && l.to === next?.id);
+			if (!next || !link) return [];
+			const ratio = link.ratio.toLocaleString(conv.locale);
+			// A code of this app's own ("FRF-1795") is named instead; ISO codes are shown.
+			const label = (id: CurrencyId) => {
+				const c = index.get(id);
+				return c && isIsoCode(c) ? displayCode(id) : (c?.name ?? id);
+			};
+			const on = /^\d{4}-\d{2}-\d{2}$/.test(link.date)
+				? `on ${new Intl.DateTimeFormat(conv.locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(link.date))}`
+				: `in ${link.date.slice(0, 4)}`;
+			return [
+				{
+					text: `In ${year} the ${entry.name} was ${label(era)}: ${on}, ${ratio} ${label(era)} became 1 ${label(next.id)}.`,
+					citation: link.citation,
+					url: link.url
+				}
+			];
+		})
+	);
+
 	/** Pre-decimal pounds are shown in decimal pounds; say so. */
 	const unitNotes = $derived(
 		[
-			fromCurrency && preDecimalNote(fromCurrency, conv.fromYear),
-			toCurrency && toCurrency.id !== fromCurrency?.id && preDecimalNote(toCurrency, conv.toYear)
+			fromEra && preDecimalNote(fromEra, conv.fromYear),
+			toEra && toEra.id !== fromEra?.id && preDecimalNote(toEra, conv.toYear),
+			...eraNotes
 		].filter((n) => !!n)
 	);
 
@@ -156,12 +397,23 @@
 		...(conv.history?.sources ?? [])
 	]);
 
+	/** For saying why a result or a year has its rating. */
+	const why: WhyContext = {
+		sourceName: (id) => allSources.find((s) => s.id === id)?.name ?? id,
+		economyName: (id) => conv.history?.economies[id]?.name ?? id
+	};
+
 	/** F9 side-by-side: the other method's answer for the derived side, and how far off it is. */
 	const comparison = $derived.by(() => {
 		const c = comparisonOf(conv.result, conv.alternative);
-		const cur = conv.edited === 'from' ? toCurrency : fromCurrency;
+		const cur = conv.edited === 'from' ? toEra : fromEra;
 		if (!c || !cur) return undefined;
-		return { amount: money(cur, c.amount), diff: formatPercentChange(c.change, conv.locale) };
+		// Its price year is the derived side's, as in the result line.
+		const year = conv.edited === 'from' ? conv.toYear : conv.fromYear;
+		return {
+			amount: money(cur, c.amount, year),
+			diff: formatPercentChange(c.change, conv.locale)
+		};
 	});
 
 	const linkNotices = $derived(
@@ -175,6 +427,11 @@
 
 	const METHODS = [
 		{
+			id: 'best',
+			label: 'Most reliable',
+			hint: 'Whichever method rests on more reliable data for this conversion'
+		},
+		{
 			id: 'itc',
 			label: 'Inflate, then convert',
 			hint: 'Value in the source’s own economy, then exchanged'
@@ -186,7 +443,23 @@
 		}
 	] as const;
 
-	const tierNote = (t: Tier) => TIER_INFO[t].description;
+	/** Under "Most reliable": why the method in use was picked. */
+	const bestReason = $derived.by(() => {
+		if (conv.method !== 'best') return undefined;
+		const used = conv.result;
+		const other = conv.alternative;
+		const name = METHODS.find((m) => m.id === conv.effectiveMethod)!.label.toLowerCase();
+		if (!other) return undefined;
+		if (used.ok && !other.ok) return `Using ${name}: the other method lacks the data.`;
+		if (!used.ok || !other.ok) return undefined;
+		if (used.tier !== other.tier)
+			return `Using ${name}: rated ${used.tier}, against ${other.tier} for the other method.`;
+		if (compareReliability(used, other) === 0)
+			return `Both methods are equally reliable here (rated ${used.tier}), so the default is used: ${name}.`;
+		const n = stepsAt(used, used.tier);
+		const m = stepsAt(other, other.tier);
+		return `Using ${name}: both are rated ${used.tier}, but this one has ${n} ${used.tier}-rated step${n === 1 ? '' : 's'} to the other’s ${m}.`;
+	});
 
 	const ratesSource = $derived.by(() => {
 		const snap: RateSnapshot | undefined = conv.snapshot;
@@ -198,37 +471,68 @@
 		return { names: names.join(' + ') || 'Frankfurter', date: snap.date };
 	});
 
-	onMount(() => session.start(page.url.searchParams, navigator.language));
+	onMount(() => {
+		prefs.load(browserStorage());
+		prefs.remap((id) => index.entry(id)?.id ?? id);
+		browserLocale = navigator.language;
+		const { numberLocale, method } = prefs.settings;
+		void session.start(new URLSearchParams(page.url.search), numberLocale || browserLocale, {
+			last: prefs.last,
+			method
+		});
+		// The link has been read: a marker for tests that must not race hydration.
+		document.documentElement.dataset.hydrated = 'true';
+	});
 
-	// U4: keep the URL in sync (shallow, replacing history so typing doesn't spam back-button).
+	// Remember the conversion for the next visit (U5); the URL changes only on "Copy link".
 	$effect(() => {
 		const params = conv.toSearchParams().toString();
-		// Compare with the browser's URL: after shallow navigation `page.url` still holds the URL
-		// the page loaded with, so returning to those params would look like "no change".
-		void page.url;
-		if (!session.ready || params === new URL(location.href).searchParams.toString()) return;
-		// Query-only URL keeps the current path (`/` when hosted, `.../index.html` from disk).
-		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		goto(`?${params}`, { shallow: true, replace: true, state: {} });
+		if (session.ready) prefs.rememberConversion(params);
 	});
+
+	/** U4: put the conversion in the URL (replacing, not adding, history) and copy it. */
+	let linkStatus = $state<'idle' | 'copied' | 'shown'>('idle');
+	let linkTimer: ReturnType<typeof setTimeout> | undefined;
+	async function copyLink() {
+		const params = conv.toSearchParams().toString();
+		if (params !== new URL(location.href).searchParams.toString())
+			// Query-only URL keeps the current path (`/` when hosted, `.../index.html` from disk).
+			// eslint-disable-next-line svelte/no-navigation-without-resolve
+			await goto(`?${params}`, { shallow: true, replace: true, state: {} });
+		try {
+			await navigator.clipboard.writeText(location.href);
+			linkStatus = 'copied';
+		} catch {
+			// No clipboard (file://, or permission refused): the address bar has the link.
+			linkStatus = 'shown';
+		}
+		clearTimeout(linkTimer);
+		linkTimer = setTimeout(() => (linkStatus = 'idle'), 2500);
+	}
 
 	function onInput(side: Side) {
 		return (text: string) => conv.input(side, text);
 	}
 </script>
 
-{#snippet moneyText(m: { value: string; code: string; iso: boolean; when: string })}
-	<bdi>{m.value}</bdi>&nbsp;<span
-		class="ccy"
-		class:non-iso={!m.iso}
-		title={m.iso ? undefined : NON_ISO_NOTE}
-	>
+{#snippet moneyText(m: { value: MoneyParts; code: string; iso: boolean; when: string })}
+	<!-- The symbol in the UI's sans face, as on the badge and in the amount fields. -->
+	<bdi dir={localeDirection(conv.locale)}>
+		{#if m.value.symbol && m.value.before}<span class="sym">{m.value.symbol}</span>{m.value
+				.gap}{/if}{m.value.number}{#if m.value.symbol && !m.value.before}{m.value.gap}<span
+				class="sym"
+			>
+				{m.value.symbol}
+			</span>{/if}
+	</bdi>&nbsp;<span class="ccy" class:non-iso={!m.iso} title={m.iso ? undefined : NON_ISO_NOTE}>
 		{m.code}
-	</span>{m.when}
+	</span>{#if m.when}&nbsp;<span class="when">{m.when}</span>{/if}
 {/snippet}
 
 <svelte:head>
 	<title>Temporal Currency Converter</title>
+	<!-- One small image holds every currency icon; fetch it with the page, not after. -->
+	<link rel="preload" as="image" type="image/webp" href={SPRITE_URL} />
 </svelte:head>
 
 <main>
@@ -238,7 +542,97 @@
 		</p>
 		<h1>Temporal Currency Converter</h1>
 		<p class="tagline">Convert money between currencies and across time.</p>
+		<nav class="tools" aria-label="Tools">
+			<button type="button" onclick={() => browse(conv.edited)}>
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					<path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" />
+				</svg>
+				Browse currencies
+			</button>
+			<button
+				type="button"
+				onclick={copyLink}
+				title="Put this conversion in the address bar and copy it"
+			>
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					<path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5L9.8 5.2" />
+					<path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1.2-1.2" />
+				</svg>
+				Copy link
+			</button>
+			<span class="link-status" role="status">
+				{linkStatus === 'copied'
+					? 'Link copied'
+					: linkStatus === 'shown'
+						? 'Link is in the address bar'
+						: ''}
+			</span>
+			<button
+				type="button"
+				class="icon-only"
+				aria-label={dark ? 'Use light theme' : 'Use dark theme'}
+				title={dark ? 'Use light theme' : 'Use dark theme'}
+				onclick={() => updateSettings({ theme: dark ? 'light' : 'dark' })}
+			>
+				{#if dark}
+					<svg viewBox="0 0 20 20" aria-hidden="true">
+						<circle cx="10" cy="10" r="3.5" />
+						<path
+							d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4"
+						/>
+					</svg>
+				{:else}
+					<svg viewBox="0 0 20 20" aria-hidden="true">
+						<path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9z" />
+					</svg>
+				{/if}
+			</button>
+			<button type="button" onclick={openSettings}>
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					<path d="M3 5h9M15 5h2M3 10h3M9 10h8M3 15h7M13 15h4" />
+					<circle cx="13.5" cy="5" r="1.6" /><circle cx="7.5" cy="10" r="1.6" /><circle
+						cx="11.5"
+						cy="15"
+						r="1.6"
+					/>
+				</svg>
+				Settings
+			</button>
+		</nav>
 	</header>
+
+	{#if dialogs}<dialogs.Browser
+			bind:open={browseOpen}
+			side={browseSide}
+			locale={conv.locale}
+			detail={browseOpen ? browseDetail : undefined}
+			{index}
+			{prefs}
+			summary={session.summary}
+			summaryError={session.summaryError}
+			details={session.details}
+			detailsError={session.detailsError}
+			history={conv.history}
+			territoryNames={data.catalog.territoryNames}
+			imageCredits={data.catalog.imageCredits}
+			selected={{ from: conv.from, to: conv.to }}
+			onchoose={(side, id) => {
+				choose(side, id);
+				browseOpen = false;
+			}}
+			onretry={() => session.loadSummary()}
+			ondetails={() => {
+				void session.loadDetails();
+				session.wantHistory = true;
+			}}
+			onretrydetails={() => session.loadDetails()}
+		/>{/if}
+	{#if dialogs}<dialogs.Settings
+			bind:open={settingsOpen}
+			{prefs}
+			{browserLocale}
+			onupdate={updateSettings}
+		/>{/if}
 
 	{#if session.noTemporal}
 		<p class="browser-warning" role="alert">
@@ -257,7 +651,8 @@
 			<ConversionSide
 				id="from"
 				heading="From"
-				currency={fromCurrency}
+				currency={fromEra}
+				year={conv.fromYear}
 				locale={conv.locale}
 				when={conv.fromYear === undefined ? 'today' : String(conv.fromYear)}
 				calculated={conv.edited === 'to'}
@@ -271,10 +666,23 @@
 						id="from-picker"
 						label="Source currency"
 						value={conv.from}
+						era={conv.era('from')}
+						year={conv.fromYear}
 						{index}
 						scope={scopeFor(conv.fromYear)}
+						favorites={prefs.favorites}
+						recents={prefs.recents}
 						common={COMMON}
-						onchange={(id) => conv.setCurrency('from', id)}
+						onchange={(id) => choose('from', id)}
+						onbrowse={() => browse('from')}
+					/>
+				{/snippet}
+				{#snippet actions()}
+					<CurrencyActions
+						name={fromCurrency?.name ?? conv.from}
+						favorite={prefs.isFavorite(conv.from)}
+						onfavorite={() => prefs.toggleFavorite(conv.from)}
+						oninfo={() => browse('from', conv.from)}
 					/>
 				{/snippet}
 				{#snippet pinButton()}
@@ -293,6 +701,8 @@
 						min={fromCoverage?.min ?? 1900}
 						max={conv.currentYear}
 						tiers={fromCoverage?.tiers}
+						explain={fromCoverage?.explain}
+						marks={fromMarks}
 						onchange={(y) => conv.setYear('from', y)}
 					/>
 				{/snippet}
@@ -326,7 +736,8 @@
 			<ConversionSide
 				id="to"
 				heading="To"
-				currency={toCurrency}
+				currency={toEra}
+				year={conv.toYear}
 				locale={conv.locale}
 				when={conv.toYear === undefined ? 'today' : String(conv.toYear)}
 				calculated={conv.edited === 'from'}
@@ -340,10 +751,23 @@
 						id="to-picker"
 						label="Target currency"
 						value={conv.to}
+						era={conv.era('to')}
+						year={conv.toYear}
 						{index}
 						scope={scopeFor(conv.toYear)}
+						favorites={prefs.favorites}
+						recents={prefs.recents}
 						common={COMMON}
-						onchange={(id) => conv.setCurrency('to', id)}
+						onchange={(id) => choose('to', id)}
+						onbrowse={() => browse('to')}
+					/>
+				{/snippet}
+				{#snippet actions()}
+					<CurrencyActions
+						name={toCurrency?.name ?? conv.to}
+						favorite={prefs.isFavorite(conv.to)}
+						onfavorite={() => prefs.toggleFavorite(conv.to)}
+						oninfo={() => browse('to', conv.to)}
 					/>
 				{/snippet}
 				{#snippet pinButton()}
@@ -362,6 +786,8 @@
 						min={toCoverage?.min ?? 1900}
 						max={conv.currentYear}
 						tiers={toCoverage?.tiers}
+						explain={toCoverage?.explain}
+						marks={toMarks}
 						onchange={(y) => conv.setYear('to', y)}
 					/>
 				{/snippet}
@@ -372,11 +798,23 @@
 			<fieldset class="method">
 				<legend>Method</legend>
 				{#each METHODS as m (m.id)}
-					<label title={m.hint}>
+					{@const inUse = conv.method === 'best' && conv.effectiveMethod === m.id}
+					<label
+						title={m.hint}
+						class:in-use={inUse}
+						style:--in-use={inUse && conv.result.ok
+							? `var(--tier-${conv.result.tier.toLowerCase()})`
+							: undefined}
+					>
 						<input type="radio" name="method" value={m.id} bind:group={conv.method} />
-						{m.label}
+						{m.label}{#if inUse}<span class="in-use-tag" title="In use">
+								<svg viewBox="0 0 16 16" aria-hidden="true">
+									<path d="M4 8.4 6.8 11 12 5.2" />
+								</svg><span class="visually-hidden">(in use)</span>
+							</span>{/if}
 					</label>
 				{/each}
+				{#if bestReason}<p class="best-reason">{bestReason}</p>{/if}
 			</fieldset>
 		{/if}
 
@@ -397,14 +835,21 @@
 					>
 						{@render moneyText(summary.to)}
 					</strong>
-					<TierBadge {tier} compact />
+					<TierBadge {tier} compact subject="this result">
+						<WhyList
+							lead="Set by its weakest steps (see “How this was calculated”):"
+							reasons={resultSummary(conv.result, why)}
+						/>
+					</TierBadge>
 				</p>
 				{#each substitutions as note (note)}<p class="substitution">{note}</p>{/each}
 				{#each unitNotes as note (note.text)}<p class="substitution">
 						{note.text}
-						<!-- External source, not an app route. -->
-						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-						<a href={note.url} target="_blank" rel="noopener">({note.citation})</a>
+						{#if note.url}
+							<!-- External source, not an app route. -->
+							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+							<a href={note.url} target="_blank" rel="noopener">({note.citation})</a>
+						{:else}({note.citation}){/if}
 					</p>{/each}
 				{#if readingNote}<p class="substitution">{readingNote}</p>{/if}
 				{#if comparison}
@@ -438,9 +883,7 @@
 				tier={conv.result.tier}
 				sources={allSources}
 				economies={conv.history?.economies}
-				caution={conv.result.tier === 'C' || conv.result.tier === 'D'
-					? tierNote(conv.result.tier)
-					: undefined}
+				caution={TIER_INFO[conv.result.tier].caution}
 				locale={conv.locale}
 			/>
 		{/if}
@@ -465,6 +908,7 @@
 		</p>
 		<ReliabilityGuide />
 		<SourcesPanel
+			locale={conv.locale}
 			sources={[...data.catalog.sources, ...(conv.snapshot?.sources ?? [])]}
 			history={conv.history}
 			onopen={() => (session.wantHistory = true)}
@@ -514,6 +958,51 @@
 		font-size: 1.1rem;
 		font-style: italic;
 		color: var(--text-muted);
+	}
+	.tools {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 0.9rem;
+	}
+	.tools button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-height: 2.25rem;
+		padding: 0.35rem 0.75rem;
+		border: 1.5px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: inherit;
+		font: inherit;
+		font-size: 0.88rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.tools button:hover {
+		border-color: var(--rule);
+	}
+	.link-status {
+		align-self: center;
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--positive);
+	}
+	.tools .icon-only {
+		width: 2.25rem;
+		justify-content: center;
+		padding: 0;
+		margin-left: auto;
+	}
+	.tools svg {
+		width: 1.05rem;
+		height: 1.05rem;
+		flex: none;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
 	}
 
 	/* Ledger panel: hard edges, accent top rule, offset block shadow. */
@@ -650,22 +1139,38 @@
 	.summary .to {
 		font-weight: 650;
 		color: oklch(var(--cur-text-l) var(--badge-c) var(--hue, 250));
-		text-decoration: underline 2px var(--tier-a);
-		text-underline-position: under;
-		text-underline-offset: 0.12em;
-		text-decoration-skip-ink: none;
+		/*
+		 * The reliability rule: a border, not text-decoration, so it runs unbroken under the amount,
+		 * price year and code, whose sizes and baselines differ.
+		 */
+		border-bottom: 2px solid var(--tier-a);
+		padding-bottom: 0.06em;
 	}
 	.approx {
 		font-weight: 700;
 	}
 	.summary .to.tier-B {
-		text-decoration-color: var(--tier-b);
+		border-bottom-color: var(--tier-b);
 	}
 	.summary .to.tier-C {
-		text-decoration-color: var(--tier-c);
+		border-bottom-color: var(--tier-c);
 	}
 	.summary .to.tier-D {
-		text-decoration-color: var(--tier-d);
+		border-bottom-color: var(--tier-d);
+	}
+	/* The currency symbol, in the face the badge and amount fields use. */
+	.summary .sym {
+		font-family: var(--font);
+		font-weight: 600;
+		font-size: 0.92em;
+	}
+	/* The price year: there to read, but quieter than the amount. */
+	.summary .when {
+		font-family: var(--font);
+		font-size: 0.5em;
+		font-weight: 500;
+		color: var(--text-muted);
+		vertical-align: 0.2em;
 	}
 	.ccy {
 		font-family: var(--mono);
@@ -732,8 +1237,46 @@
 	.method label {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.35rem;
+		gap: 0.4rem;
+		/* Even on every side: the radio and the in-use tag are both round, so they balance. */
+		padding: 0.25rem 0.4rem;
+		border: 1.5px solid transparent;
+		border-radius: var(--radius-sm);
 		cursor: pointer;
+	}
+	.method label input {
+		/* The browser's default radio margins sit it low and off-centre. */
+		margin: 0;
+	}
+	/* Under "Most reliable", the method actually used, in its result's reliability colour. */
+	.method label.in-use {
+		border-color: var(--in-use, var(--accent));
+		background: color-mix(in srgb, var(--in-use, var(--accent)) 10%, transparent);
+	}
+	.in-use-tag {
+		display: inline-grid;
+		place-items: center;
+		width: 1.15rem;
+		height: 1.15rem;
+		border-radius: 50%;
+		background: var(--in-use, var(--accent));
+		/* As on the reliability badges. */
+		color: var(--surface);
+	}
+	.in-use-tag svg {
+		width: 0.8rem;
+		height: 0.8rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.best-reason {
+		flex-basis: 100%;
+		margin: 0.1rem 0 0;
+		font-size: 0.82rem;
+		color: var(--text-muted);
 	}
 	.summary.error {
 		font-family: var(--font);

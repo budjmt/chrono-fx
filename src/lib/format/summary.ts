@@ -64,7 +64,9 @@ export function comparisonOf(
 export type LinkProblem =
 	| { kind: 'unknown-currency'; side: Side; code: string }
 	| { kind: 'invalid-amount'; text: string }
-	| { kind: 'invalid-year'; side: Side; text: string };
+	| { kind: 'invalid-year'; side: Side; text: string }
+	/** An earlier code of a currency, with a year outside its own (TRL in 2010): moved within. */
+	| { kind: 'code-year'; side: Side; code: string; asked: number; years: string; used: number };
 
 const sideName = (s: Side) => (s === 'from' ? 'source' : 'target');
 
@@ -77,6 +79,8 @@ export function describeLinkProblem(p: LinkProblem, shown: { from: string; to: s
 			return `This link’s amount “${p.text}” couldn’t be read, so the default amount is shown.`;
 		case 'invalid-year':
 			return `This link’s ${sideName(p.side)} year “${p.text}” is outside what this converter covers, so that side shows today.`;
+		case 'code-year':
+			return `This link’s ${sideName(p.side)} currency ${p.code} was in use in ${p.years}, not ${p.asked}, so that side shows ${p.used}.`;
 	}
 }
 

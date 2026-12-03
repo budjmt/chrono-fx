@@ -11,24 +11,32 @@ import { defineConfig } from 'vitest/config';
  * See also `reroute` in src/hooks.ts.
  */
 /**
- * Version of the lazily loaded history data, appended to its URL so a rebuilt file is never
+ * Versions of the lazily loaded data files, appended to their URLs so a rebuilt file is never
  * served from a stale browser cache (references once vanished that way). The pipeline records
- * it, a content hash, in the data manifest; hash the file directly if the manifest lacks it.
+ * them, content hashes, in the data manifest; hash a file directly if the manifest lacks it.
  */
-const HISTORY = 'static/data/core/history.json';
 const MANIFEST = 'static/data/index.json';
-const historyVersion =
-	(existsSync(MANIFEST) &&
-		(JSON.parse(readFileSync(MANIFEST, 'utf8')) as { files: Record<string, { version: string }> })
-			.files['core/history.json']?.version) ||
-	(existsSync(HISTORY)
-		? createHash('sha256').update(readFileSync(HISTORY)).digest('hex').slice(0, 12)
-		: 'dev');
+const manifest: Record<string, { version: string }> = existsSync(MANIFEST)
+	? (JSON.parse(readFileSync(MANIFEST, 'utf8')) as { files: Record<string, { version: string }> })
+			.files
+	: {};
+const LAZY = ['core/history.json', 'core/summary.json', 'core/details.json'];
+const dataVersions = Object.fromEntries(
+	LAZY.map((f) => {
+		const path = `static/data/${f}`;
+		const v =
+			manifest[f]?.version ||
+			(existsSync(path)
+				? createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 12)
+				: 'dev');
+		return [f, v];
+	})
+);
 
 export default defineConfig(({ mode }) => {
 	const file = mode === 'file';
 	return {
-		define: { __HISTORY_VERSION__: JSON.stringify(historyVersion) },
+		define: { __DATA_VERSIONS__: JSON.stringify(dataVersions) },
 		plugins: [
 			sveltekit({
 				adapter: adapter({
@@ -40,9 +48,12 @@ export default defineConfig(({ mode }) => {
 				...(file && { output: { bundleStrategy: 'inline' } })
 			})
 		],
-		// file:// pages can't load fonts from sibling files either, so inline them as data URIs.
+		// file:// pages can't load fonts or the icon sprite from sibling files either, so inline them.
 		...(file && {
-			build: { assetsInlineLimit: (path: string) => (path.endsWith('.woff2') ? true : undefined) }
+			build: {
+				assetsInlineLimit: (path: string) =>
+					path.endsWith('.woff2') || path.endsWith('icons.webp') ? true : undefined
+			}
 		}),
 		test: {
 			include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],

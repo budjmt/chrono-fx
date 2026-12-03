@@ -1,14 +1,18 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { displayCode, listName, type CurrencyIndex } from '#lib/data/catalog.js';
-	import type { Currency, CurrencyId } from '#lib/domain/types.js';
-	import { isIsoCode, NON_ISO_NOTE } from '#lib/format/currency.js';
-	import GlyphBadge from '#lib/components/primitives/GlyphBadge.svelte';
+	import { displayCode, firstYear, listName, type CurrencyIndex } from '#lib/data/catalog.js';
+	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
+	import { currencySymbol, isIsoCode, NON_ISO_NOTE } from '#lib/format/currency.js';
+	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
 
 	interface Props {
 		id: string;
 		label: string;
 		value: CurrencyId;
+		/** The code in use for the side's year, when the currency had several (AFA for AFN in 1990). */
+		era?: CurrencyId;
+		/** The side's pinned year, for the symbol on the badge then. */
+		year?: Year;
 		index: CurrencyIndex;
 		/** Restrict selectable currencies (e.g. those with rates). */
 		filter?: (c: Currency) => boolean;
@@ -17,12 +21,30 @@
 		 * `filter`.
 		 */
 		scope?: { label: string; test: (c: Currency) => boolean };
-		/** Shown at the top when the query is empty (S2). */
+		/** Shown at the top when the query is empty, in this order (S2), each without repeats. */
+		favorites?: CurrencyId[];
+		recents?: CurrencyId[];
 		common?: CurrencyId[];
 		onchange: (id: CurrencyId) => void;
+		/** Open the advanced search dialog (S4) for this side. */
+		onbrowse?: () => void;
 	}
 
-	let { id, label, value, index, filter, scope, common = [], onchange }: Props = $props();
+	let {
+		id,
+		label,
+		value,
+		era,
+		year,
+		index,
+		filter,
+		scope,
+		favorites = [],
+		recents = [],
+		common = [],
+		onchange,
+		onbrowse
+	}: Props = $props();
 
 	let showAll = $state(false);
 	const test = $derived.by(() => {
@@ -40,6 +62,8 @@
 	let listbox: HTMLUListElement | undefined = $state();
 
 	const selected = $derived(index.get(value));
+	/** Whose code to show: the side's year's, for a currency known by several. */
+	const shownCode = $derived((era && index.get(era)) || selected!);
 
 	interface Group {
 		label: string;
@@ -52,14 +76,27 @@
 			const label = `${results.length} result${results.length === 1 ? '' : 's'}`;
 			return results.length ? [{ label, items: results }] : [];
 		}
-		const commonItems = common
-			.map((c) => index.get(c))
-			.filter((c): c is Currency => !!c && (!test || test(c)));
-		const commonIds = new Set(commonItems.map((c) => c.id));
-		// S2: common first, then current, then historical (results are already in that order).
-		const rest = results.filter((c) => !commonIds.has(c.id));
+		// S2: favorites, recent and common first, then current, then historical (results are
+		// already in that order). Each currency appears once, in the first group that has it.
+		// A plain Set: built and discarded within this derivation.
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
+		const seen = new Set<CurrencyId>();
+		const pick = (ids: CurrencyId[]) =>
+			ids
+				.map((c) => index.get(c))
+				.filter((c): c is Currency => {
+					if (!c || seen.has(c.id) || (test && !test(c))) return false;
+					seen.add(c.id);
+					return true;
+				});
+		const top = [
+			{ label: 'Favorites', items: pick(favorites) },
+			{ label: 'Recent', items: pick(recents) },
+			{ label: 'Common', items: pick(common) }
+		];
+		const rest = results.filter((c) => !seen.has(c.id));
 		return [
-			{ label: 'Common', items: commonItems },
+			...top,
 			{ label: 'Current', items: rest.filter((c) => c.validTo === undefined) },
 			{ label: 'Historical', items: rest.filter((c) => c.validTo !== undefined) }
 		].filter((g) => g.items.length);
@@ -125,7 +162,8 @@
 				hide();
 				break;
 			case 'Tab':
-				hide(false);
+				// Moving on to "Show all" or "Browse all" keeps the panel; leaving closes it
+				// (onfocusout).
 				return;
 			default:
 				return;
@@ -162,14 +200,19 @@
 		onclick={() => (open ? hide() : show())}
 	>
 		{#if selected}
-			<GlyphBadge currency={selected} />
+			<!-- The currency's picture, with the symbol of the year (BYR's Br, the lira's YTL in 2006). -->
+			<CurrencyIcon
+				currency={shownCode === selected && year === undefined
+					? selected
+					: { ...selected, symbol: currencySymbol(shownCode, year), sign: undefined }}
+			/>
 			<span class="trigger-text" id="{id}-value">
 				<span
 					class="code"
-					class:non-iso={!isIsoCode(selected)}
-					title={isIsoCode(selected) ? undefined : NON_ISO_NOTE}
+					class:non-iso={!isIsoCode(shownCode)}
+					title={isIsoCode(shownCode) ? undefined : NON_ISO_NOTE}
 				>
-					{displayCode(selected.id)}
+					{displayCode(shownCode.id)}
 				</span>
 				<span class="name">{selected.name}</span>
 			</span>
@@ -227,7 +270,7 @@
 							onclick={() => choose(c)}
 							onmousemove={() => (active = n)}
 						>
-							<GlyphBadge currency={c} size="1.75rem" />
+							<CurrencyIcon currency={c} size="1.75rem" />
 							<span
 								class="code"
 								class:non-iso={!isIsoCode(c)}
@@ -237,9 +280,9 @@
 							</span>
 							<span class="name">{listName(c)}</span>
 							{#if c.validTo !== undefined}
-								<span class="years">{c.validFrom ?? '?'}–{c.validTo}</span>
-							{:else if c.validFrom !== undefined}
-								<span class="years">since {c.validFrom}</span>
+								<span class="years">{firstYear(c) ?? '?'}–{c.validTo}</span>
+							{:else if firstYear(c) !== undefined}
+								<span class="years">since {firstYear(c)}</span>
 							{/if}
 						</li>
 					{/each}
@@ -247,6 +290,19 @@
 					<li role="presentation" class="empty">No currencies match “{query}”.</li>
 				{/each}
 			</ul>
+			{#if onbrowse}
+				<button
+					type="button"
+					class="browse"
+					onmousedown={(e) => e.preventDefault()}
+					onclick={() => {
+						hide(false);
+						onbrowse();
+					}}
+				>
+					Browse all currencies, with filters…
+				</button>
+			{/if}
 		</div>
 	{/if}
 </div>
@@ -423,6 +479,23 @@
 		font-family: var(--mono);
 		font-size: 0.75rem;
 		color: var(--text-muted);
+	}
+	.browse {
+		display: block;
+		width: 100%;
+		padding: 0.6rem 0.75rem;
+		border: 0;
+		border-top: 1.5px solid var(--rule);
+		background: var(--surface-2);
+		color: var(--accent);
+		font: inherit;
+		font-size: 0.85rem;
+		font-weight: 600;
+		text-align: left;
+		cursor: pointer;
+	}
+	.browse:hover {
+		text-decoration: underline;
 	}
 	.empty {
 		padding: 1rem 0.75rem;

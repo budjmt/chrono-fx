@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Catalog } from '#lib/domain/types.js';
-import { CurrencyIndex, isValidIn, normalize } from './catalog.js';
+import { CurrencyIndex, eraAt, firstYear, isValidIn, normalize } from './catalog.js';
 
 const catalog = JSON.parse(
 	readFileSync(new URL('../../../static/data/core/catalog.json', import.meta.url), 'utf8')
@@ -89,8 +89,45 @@ describe('CurrencyIndex.search (S1)', () => {
 		expect(top('mark', current)).not.toBe('DEM');
 	});
 
-	it('lists everything sorted when the query is empty', () => {
-		expect(index.search('')).toHaveLength(catalog.currencies.length);
+	it('lists every entry when the query is empty: earlier codes only through their currency', () => {
+		const entries = catalog.currencies.filter((c) => !c.familyOf);
+		expect(index.search('')).toHaveLength(entries.length);
+		expect(index.all.map((c) => c.id)).not.toContain('AFA');
+	});
+
+	it('finds a currency by an earlier code', () => {
+		expect(top('AFA')).toBe('AFN');
+		expect(top('TRL')).toBe('TRY');
+	});
+});
+
+describe('currencies known by several codes', () => {
+	it('joins a code change that kept the name, with each code’s first year', () => {
+		const afn = index.get('AFN')!;
+		expect(afn.eras).toEqual([
+			{ id: 'AFA', from: 1927 },
+			{ id: 'AFN', from: 2003 }
+		]);
+		expect(index.get('AFA')!.familyOf).toBe('AFN');
+		expect(index.entry('AFA')?.id).toBe('AFN');
+		expect(index.get('BYN')!.eras!.map((e) => e.id)).toEqual(['BYB', 'BYR', 'BYN']);
+	});
+
+	it('gives the code in use in a year, and the currency’s whole span', () => {
+		const afn = index.get('AFN')!;
+		expect(eraAt(afn, 1990)).toBe('AFA');
+		expect(eraAt(afn, 2002)).toBe('AFA');
+		expect(eraAt(afn, 2003)).toBe('AFN');
+		expect(eraAt(afn, 1800)).toBe('AFA');
+		expect(eraAt(index.get('USD')!, 1990)).toBe('USD');
+		expect(firstYear(afn)).toBe(1927);
+		expect(isValidIn(afn, 1990)).toBe(true);
+	});
+
+	it('keeps renamed currencies apart', () => {
+		// The cruzado replaced the cruzeiro: a different currency, not a new code.
+		expect(index.get('BRC')!.familyOf).toBeUndefined();
+		expect(index.get('DEM')!.familyOf).toBeUndefined();
 	});
 });
 

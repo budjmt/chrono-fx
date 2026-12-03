@@ -1,0 +1,545 @@
+/**
+ * Currency pictures (README I1–I4): every picture of each currency for its gallery, and a primary
+ * icon drawn from one sprite. The primary icon is, in order:
+ *
+ * 1. its issuer's current flag (flag-icons): while the currency is current, or when it is the
+ *    issuer's latest currency and the issuer has no current currency of its own (DEM, FRF);
+ * 2. its issuer's flag in the currency's last year, when Wikidata dates a flag statement to cover
+ *    that year (P41 with start/end qualifiers; Commons, free license only) and no other currency
+ *    shows the same flag;
+ * 3. a banknote, then 4. a coin: CURRENCY_IMAGES (chosen for this app), else the images in the
+ *    currency's Wikipedia infobox, when that article is about this currency alone;
+ * 5. otherwise none: the glyph badge alone.
+ *
+ * The gallery holds all of them that apply, the primary icon first. Commons files must carry a
+ * free license. All primary icons go in one WebP sprite (src/lib/assets/icons.webp), so the page
+ * loads one small file instead of one request per flag, and each records its dominant colour to
+ * show meanwhile.
+ */
+import { createRequire } from 'node:module';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+import type {
+	Currency,
+	CurrencyIcon,
+	CurrencyImage,
+	ImageCredit
+} from '../../src/lib/domain/types.js';
+import {
+	CURRENCY_IMAGES,
+	EXCLUDED_FLAG_FILES,
+	FLAG_ERAS,
+	WITHDRAWN_TERRITORIES
+} from './overrides.js';
+import {
+	commonsFiles,
+	commonsThumb,
+	flagStatements,
+	isFreeLicense,
+	plainWikitext,
+	type FlagStatement,
+	type Infobox
+} from './sources/wikimedia.js';
+
+const require = createRequire(import.meta.url);
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const FLAG_ICONS = resolve(dirname(require.resolve('flag-icons/package.json')), 'flags/4x3');
+export const SPRITE_PATH = resolve(root, 'src/lib/assets/icons.webp');
+
+/** Cell size: 2× the largest icon drawn (40 × 30 CSS px on a card). */
+export const CELL: [number, number] = [80, 60];
+const COLUMNS = 16;
+/** Pixels of each cell's edge repeated around it (see buildIcons). */
+const GUTTER = 2;
+/** Near-lossless WebP preprocessing level: 100 is lossless, lower is smaller. */
+const SPRITE_QUALITY = Number(process.env.SPRITE_QUALITY ?? 60);
+
+export const hasCurrentFlag = (territory: string) =>
+	existsSync(resolve(FLAG_ICONS, `${territory.toLowerCase()}.svg`));
+
+export type Plan =
+	| { kind: 'flag'; territory: string; alt: string }
+	| {
+			kind: 'era-flag';
+			file: string;
+			alt: string;
+			current?: string;
+			/** The cited source dating it (FLAG_ERAS), when not Wikidata. */
+			dated?: { citation: string; url: string };
+	  }
+	| {
+			kind: 'coin' | 'note';
+			file: string;
+			crop?: 'left' | 'top';
+			/** A single coin photographed on its own: masked to a circle. */
+			round?: boolean;
+			alt: string;
+			infobox?: boolean;
+			/** Face value in the currency's main unit (0.5 for 50 cents), when known. */
+			value?: number;
+			/** Found on Commons for this app (currency-pictures.json): left out unless freely licensed. */
+			found?: boolean;
+	  };
+
+/** Banknotes and coins found on Commons, one per denomination (scripts/data/currency-pictures.json). */
+export interface FoundPicture {
+	file: string;
+	/** Face value in the main unit. */
+	value: number;
+	/** As written: "50 cêntimos", "1,000 kwanzas". */
+	label: string;
+	year?: number;
+}
+const FOUND: Record<string, { notes: FoundPicture[]; coins: FoundPicture[] }> = JSON.parse(
+	readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'currency-pictures.json'), 'utf8')
+);
+
+/** The lowest whole denomination ($1, ¥1,000), else the lowest: a currency's typical picture. */
+export function typical(list: Plan[]): Plan | undefined {
+	const valueOf = (p: Plan) => ('value' in p ? p.value : undefined);
+	const known = list.filter((p) => valueOf(p) !== undefined);
+	const whole = known.filter((p) => valueOf(p)! >= 1 && Number.isInteger(valueOf(p)));
+	const by = (a: Plan, b: Plan) => valueOf(a)! - valueOf(b)!;
+	return whole.toSorted(by)[0] ?? known.toSorted(by)[0] ?? list[0];
+}
+
+/** The flag statement in force in `year` among `statements`, latest start first. */
+export function flagIn(statements: FlagStatement[], year: number): FlagStatement | undefined {
+	return statements
+		.filter(
+			(s) =>
+				s.rank !== 'deprecated' &&
+				s.start !== undefined &&
+				s.start <= year &&
+				(s.end === undefined || year <= s.end) &&
+				!EXCLUDED_FLAG_FILES.has(s.file)
+		)
+		.sort((a, b) => b.start! - a.start!)[0];
+}
+
+const datedBy = (e: { cite: { citation: string; url: string } }) => ({
+	citation: e.cite.citation,
+	url: e.cite.url
+});
+const eraAlt = (e: { of: string; from: number; to?: number }) =>
+	`Flag of ${e.of}, ${e.to === undefined ? `since ${e.from}` : e.to === e.from ? e.from : `${e.from}–${e.to}`}`;
+
+/**
+ * The flag in force for the longest part of `from`–`to` (a currency's years): the one most of
+ * its life was spent under, rather than one adopted in its last year (the afghani, 1927–2002,
+ * gets the 1930s–70s flag, not 2002's). Ties go to the later flag.
+ */
+export function flagOver(
+	statements: FlagStatement[],
+	from: number,
+	to: number
+): FlagStatement | undefined {
+	const overlap = (s: FlagStatement) => Math.min(to, s.end ?? to) - Math.max(from, s.start!) + 1;
+	return statements
+		.filter(
+			(s) =>
+				s.rank !== 'deprecated' &&
+				s.start !== undefined &&
+				!EXCLUDED_FLAG_FILES.has(s.file) &&
+				overlap(s) > 0
+		)
+		.sort((a, b) => overlap(b) - overlap(a) || b.start! - a.start!)[0];
+}
+
+const years = (s: FlagStatement) =>
+	s.end === undefined
+		? `since ${s.start}`
+		: s.end === s.start
+			? `${s.start}`
+			: `${s.start}–${s.end}`;
+
+/**
+ * The same picture, whatever its source: an undated-end Wikidata flag of a territory is the flag
+ * flag-icons draws for it today.
+ */
+export const pictureKey = (p: Plan) =>
+	p.kind === 'flag'
+		? `flag:${p.territory}`
+		: p.kind === 'era-flag' && p.current
+			? `flag:${p.current}`
+			: `${p.kind}:${p.file}`;
+
+/** The banknote and coin images in an {{Infobox currency}} (image_1, image_title_1, …). */
+export function infoboxImages(
+	box: Infobox,
+	/** The currency's name, for titles that don't say which currency ("Banknotes"). */
+	name: string
+): { kind: 'coin' | 'note'; file: string; alt: string }[] {
+	const out: { kind: 'coin' | 'note'; file: string; alt: string }[] = [];
+	for (let n = 1; n <= 6; n++) {
+		const file = plainWikitext(box[`image_${n}`] ?? '')
+			.replace(/^(File|Image):/i, '')
+			.trim();
+		if (!/\.(jpe?g|png|svg|gif|webp|tiff?)$/i.test(file)) continue;
+		const title = plainWikitext(box[`image_title_${n}`] ?? '').replace(/^[\s\p{P}]+/u, '');
+		const COIN = /coin|münze|moneda|pièce/i;
+		const NOTE = /note|bill|paper|schein|billete|billet|cédula|banknot/i;
+		// A title naming both ("Current coins and banknotes") leaves it to the file name.
+		const kindOf = (t: string) => (COIN.test(t) ? 'coin' : NOTE.test(t) ? 'note' : undefined);
+		const kind =
+			COIN.test(title) && NOTE.test(title)
+				? (kindOf(file) ?? undefined)
+				: kindOf(`${title} ${file}`);
+		if (!kind) continue;
+		const generic = !title || /^((bank)?notes?|coins?)$/i.test(title);
+		out.push({
+			kind,
+			file,
+			alt: generic ? `${name} ${kind === 'coin' ? 'coins' : 'banknote'}` : title
+		});
+	}
+	return out;
+}
+
+export interface Pictures {
+	/** Every picture of the currency, the primary first; empty when it has none. */
+	all: Plan[];
+	/** The primary icon (see the module comment). */
+	primary?: Plan;
+}
+
+/** Each currency's pictures (see the module comment). */
+export function choosePictures(
+	currencies: Currency[],
+	nameOf: (territory: string) => string,
+	statements: FlagStatement[],
+	/** Each currency's Wikipedia infobox, when its article is about it alone. */
+	boxes: Map<string, Infobox>
+): Map<string, Pictures> {
+	const byCode = new Map<string, FlagStatement[]>();
+	for (const s of statements) byCode.set(s.code, [...(byCode.get(s.code) ?? []), s]);
+
+	// The issuer named by the ISO code (JPY → JP), or a pre-ISO currency's only issuer.
+	const issuerOf = (c: Currency) =>
+		c.issuers.find((t) => t === c.id.slice(0, 2)) ??
+		(c.id.startsWith('X-') && c.issuers.length === 1 ? c.issuers[0] : undefined);
+	const byIssuer = new Map<string, Currency[]>();
+	for (const c of currencies) {
+		const t = issuerOf(c);
+		if (t) byIssuer.set(t, [...(byIssuer.get(t) ?? []), c]);
+	}
+	/** The issuer's latest currency, when none of its own is current (DEM for Germany). */
+	const lastOf = (t: string) => {
+		const list = byIssuer.get(t) ?? [];
+		if (list.some((c) => c.validTo === undefined)) return undefined;
+		return list.toSorted((a, b) => b.validTo! - a.validTo! || a.id.localeCompare(b.id))[0];
+	};
+
+	const flags = new Map<string, { current?: Plan; era?: Plan }>();
+	for (const c of currencies) {
+		const issuer = issuerOf(c);
+		if (!issuer) continue;
+		const entry: { current?: Plan; era?: Plan } = {};
+		if ((c.validTo === undefined || lastOf(issuer) === c) && hasCurrentFlag(issuer))
+			entry.current = { kind: 'flag', territory: issuer, alt: `Flag of ${nameOf(issuer)}` };
+		const curatedEras = FLAG_ERAS[c.id];
+		if (curatedEras && c.validTo !== undefined) {
+			const to = c.validTo;
+			const from = c.validFrom ?? to;
+			const span = (e: (typeof curatedEras)[number]) =>
+				Math.min(to, e.to ?? to) - Math.max(from, e.from) + 1;
+			const last = curatedEras.toSorted((a, b) => span(b) - span(a) || b.from - a.from)[0]!;
+			entry.era = { kind: 'era-flag', file: last.file, alt: eraAlt(last), dated: datedBy(last) };
+		} else if (c.validTo !== undefined) {
+			// A withdrawn code's flags are those of the item named for it; a current code's, those
+			// of the one item that carries it (several would be ambiguous).
+			const pinned = WITHDRAWN_TERRITORIES[issuer]?.item;
+			const candidates = (byCode.get(issuer) ?? []).filter((s) => !pinned || s.item === pinned);
+			const flag =
+				new Set(candidates.map((s) => s.item)).size === 1
+					? flagOver(candidates, c.validFrom ?? c.validTo, c.validTo)
+					: undefined;
+			if (flag)
+				entry.era = {
+					kind: 'era-flag',
+					file: flag.file,
+					alt: `Flag of ${nameOf(issuer)}, ${years(flag)}`,
+					...(flag.end === undefined && !pinned ? { current: issuer } : {})
+				};
+		}
+		flags.set(c.id, entry);
+	}
+	// How many currencies show each flag.
+	const users = new Map<string, number>();
+	for (const { current, era } of flags.values())
+		for (const key of new Set([current, era].filter((p) => !!p).map(pictureKey)))
+			users.set(key, (users.get(key) ?? 0) + 1);
+
+	const out = new Map<string, Pictures>();
+	for (const c of currencies) {
+		const { current, era } = flags.get(c.id) ?? {};
+		const curated = CURRENCY_IMAGES[c.id];
+		const found = FOUND[c.id] ?? { notes: [], coins: [] };
+		const foundPlan = (kind: 'note' | 'coin', f: FoundPicture): Plan => ({
+			kind,
+			file: f.file,
+			round: kind === 'coin',
+			value: f.value,
+			found: true,
+			alt: `${f.label} ${kind === 'coin' ? 'coin' : 'banknote'}${f.year ? `, ${f.year}` : ''}`
+		});
+		const objects: Plan[] = [
+			...(curated
+				? [
+						{
+							kind: curated.shape,
+							file: curated.file,
+							crop: curated.crop,
+							round: curated.shape === 'coin',
+							alt: curated.alt
+						}
+					]
+				: []),
+			...infoboxImages(boxes.get(c.id) ?? {}, c.name).map((i) => ({ ...i, infobox: true })),
+			...found.notes.map((f) => foundPlan('note', f)),
+			...found.coins.map((f) => foundPlan('coin', f))
+		];
+		// Denominations in ascending order; the curated picture, chosen for this app, leads.
+		const byValue = (list: Plan[]) =>
+			list.toSorted(
+				(a, b) => ('value' in a ? (a.value ?? -1) : -1) - ('value' in b ? (b.value ?? -1) : -1)
+			);
+		const notes = byValue(objects.filter((p) => p.kind === 'note'));
+		const coins = byValue(objects.filter((p) => p.kind === 'coin'));
+		const lead = (list: Plan[]) =>
+			list.find((p) => p === objects[0] && curated) ??
+			typical(list.filter((p) => 'found' in p && p.found)) ??
+			list[0];
+		const eras = (FLAG_ERAS[c.id] ?? [])
+			.filter(
+				(e) => e.from <= (c.validTo ?? Infinity) && (e.to ?? Infinity) >= (c.validFrom ?? -Infinity)
+			)
+			.map((e): Plan => ({ kind: 'era-flag', file: e.file, alt: eraAlt(e), dated: datedBy(e) }));
+		const uniqueEra = era && users.get(pictureKey(era)) === 1 ? era : undefined;
+		const primary = current ?? uniqueEra ?? lead(notes) ?? lead(coins);
+		const all: Plan[] = [];
+		const seen = new Set<string>();
+		for (const p of [primary, current, era, ...eras, ...notes, ...coins]) {
+			if (!p || seen.has(pictureKey(p))) continue;
+			seen.add(pictureKey(p));
+			all.push(p);
+		}
+		out.set(c.id, { all, ...(primary ? { primary } : {}) });
+	}
+	return out;
+}
+
+/** One sprite cell for `p`, as raw RGBA. */
+async function render(p: Plan): Promise<Buffer> {
+	const [W, H] = CELL;
+	const transparent = { r: 0, g: 0, b: 0, alpha: 0 };
+	if (p.kind === 'flag') {
+		return sharp(resolve(FLAG_ICONS, `${p.territory.toLowerCase()}.svg`), { density: 300 })
+			.resize(W, H, { fit: 'cover' })
+			.ensureAlpha()
+			.raw()
+			.toBuffer();
+	}
+	// A flag of the time that is still in use shares its cell with the current flag (pictureKey),
+	// so it is drawn the same way, or whichever came first would decide both: BOB showed BOL's
+	// state flag with the coat of arms.
+	if (p.kind === 'era-flag' && p.current && hasCurrentFlag(p.current))
+		return render({ kind: 'flag', territory: p.current, alt: p.alt });
+	if (p.kind === 'era-flag') {
+		return sharp(await commonsThumb(p.file, 240))
+			.resize(W, H, { fit: 'cover' })
+			.ensureAlpha()
+			.raw()
+			.toBuffer();
+	}
+	let img = sharp(await commonsThumb(p.file, 480));
+	const { width = 0, height = 0 } = await img.metadata();
+	if (p.crop === 'left')
+		img = sharp(
+			await img.extract({ left: 0, top: 0, width: Math.floor(width / 2), height }).toBuffer()
+		);
+	if (p.crop === 'top')
+		img = sharp(
+			await img.extract({ left: 0, top: 0, width, height: Math.floor(height / 2) }).toBuffer()
+		);
+	// Drop the photo's plain background around the object.
+	const trimmed = sharp(await img.trim({ threshold: 30 }).toBuffer());
+	if (!p.round) {
+		return trimmed
+			.resize(W, H, { fit: 'contain', background: transparent })
+			.ensureAlpha()
+			.raw()
+			.toBuffer();
+	}
+	// A coin: square, masked to a circle, centred in the cell.
+	const d = H;
+	const circle = Buffer.from(
+		`<svg width="${d}" height="${d}"><circle cx="${d / 2}" cy="${d / 2}" r="${d / 2}"/></svg>`
+	);
+	const coin = await trimmed
+		.resize(d, d, { fit: 'cover' })
+		.ensureAlpha()
+		.composite([{ input: circle, blend: 'dest-in' }])
+		.png()
+		.toBuffer();
+	return sharp({ create: { width: W, height: H, channels: 4, background: transparent } })
+		.composite([{ input: coin, left: (W - d) / 2, top: 0 }])
+		.raw()
+		.toBuffer();
+}
+
+/** The most common opaque colour of a cell, for the loading placeholder. */
+async function dominant(raw: Buffer): Promise<string> {
+	const [W, H] = CELL;
+	let r = 0,
+		g = 0,
+		b = 0,
+		n = 0;
+	for (let i = 0; i < W * H * 4; i += 4) {
+		if (raw[i + 3]! < 128) continue;
+		r += raw[i]!;
+		g += raw[i + 1]!;
+		b += raw[i + 2]!;
+		n++;
+	}
+	const hex = (v: number) =>
+		Math.round(v / Math.max(n, 1))
+			.toString(16)
+			.padStart(2, '0');
+	return `#${hex(r)}${hex(g)}${hex(b)}`;
+}
+
+export interface IconResult {
+	icons: Map<string, CurrencyIcon>;
+	images: Map<string, CurrencyImage[]>;
+	credits: ImageCredit[];
+	sprite: { cell: [number, number]; columns: number; count: number; gutter: number };
+}
+
+/** Choose every currency's pictures, render the sprite to src/lib/assets/icons.webp. */
+export async function buildIcons(
+	currencies: Currency[],
+	nameOf: (territory: string) => string,
+	boxes: Map<string, Infobox>
+): Promise<IconResult> {
+	const pictures = choosePictures(currencies, nameOf, await flagStatements(), boxes);
+
+	// Commons files must carry a free license (I4); record who made them. A curated file that
+	// doesn't is an error; any other is left out.
+	const files = [...pictures.values()].flatMap((p) =>
+		p.all.flatMap((x) => ('file' in x ? [x.file] : []))
+	);
+	const info = await commonsFiles(files);
+	const credits: ImageCredit[] = [];
+	const creditOf = new Map<string, number>();
+	const usable = (id: string, p: Plan) => {
+		if (!('file' in p)) return true;
+		const f = info.get(p.file);
+		if (!f || !isFreeLicense(f.license)) {
+			if (p.kind !== 'era-flag' && !('infobox' in p && p.infobox) && !('found' in p && p.found))
+				throw new Error(`${id}: ${p.file} is ${f ? `licensed ${f.license}` : 'not on Commons'}`);
+			return false;
+		}
+		if (!creditOf.has(p.file)) {
+			creditOf.set(p.file, credits.length);
+			credits.push({
+				file: f.file,
+				url: f.url,
+				license: f.license,
+				...(f.licenseUrl ? { licenseUrl: f.licenseUrl } : {})
+			});
+		}
+		return true;
+	};
+	const image = (p: Plan): CurrencyImage => ({
+		kind: p.kind,
+		alt: p.alt,
+		...('file' in p ? { credit: creditOf.get(p.file)! } : {}),
+		...(p.kind === 'flag' ? { flag: p.territory.toLowerCase() } : {}),
+		...('infobox' in p && p.infobox ? { infobox: true } : {}),
+		...(p.kind === 'era-flag' && p.dated ? { dated: p.dated } : {})
+	});
+
+	// Without its primary picture (no free license), a currency falls back to the next choice.
+	const primaries = new Map<string, Plan>();
+	const images = new Map<string, CurrencyImage[]>();
+	for (const [id, p] of pictures) {
+		const ok = p.all.filter((x) => usable(id, x));
+		const primary =
+			p.primary && ok.includes(p.primary)
+				? p.primary
+				: (typical(ok.filter((x) => x.kind === 'note')) ??
+					typical(ok.filter((x) => x.kind === 'coin')));
+		if (primary) primaries.set(id, primary);
+		const ordered = primary ? [primary, ...ok.filter((x) => x !== primary)] : ok;
+		if (ordered.length) images.set(id, ordered.map(image));
+	}
+
+	// One cell per distinct picture (EUR and XEU's flags, or two currencies' shared coin).
+	const [W, H] = CELL;
+	const cells = new Map<string, { index: number; raw: Buffer; color: string }>();
+	const icons = new Map<string, CurrencyIcon>();
+	for (const [id, p] of [...primaries].sort(([a], [b]) => a.localeCompare(b))) {
+		const key = pictureKey(p);
+		let cell = cells.get(key);
+		if (!cell) {
+			const raw = await render(p);
+			cell = { index: cells.size, raw, color: await dominant(raw) };
+			cells.set(key, cell);
+		}
+		const { credit, flag } = image(p);
+		icons.set(id, {
+			kind: p.kind,
+			cell: cell.index,
+			color: cell.color,
+			alt: p.alt,
+			...(credit !== undefined ? { credit } : {}),
+			...(flag ? { flag } : {})
+		});
+	}
+
+	const count = cells.size;
+	const rows = Math.ceil(count / COLUMNS);
+	// Each cell sits in a gutter of its own edge pixels: drawn scaled down, a cell samples a
+	// little past its edges, which would otherwise pick up its neighbours (a dark line along a
+	// flag's top).
+	const G = GUTTER;
+	const [PW, PH] = [W + 2 * G, H + 2 * G];
+	const placed = await Promise.all(
+		[...cells.values()].map(async (c) => ({
+			input: await sharp(c.raw, { raw: { width: W, height: H, channels: 4 } })
+				.extend({ top: G, bottom: G, left: G, right: G, extendWith: 'copy' })
+				.raw()
+				.toBuffer(),
+			raw: { width: PW, height: PH, channels: 4 as const },
+			left: (c.index % COLUMNS) * PW,
+			top: Math.floor(c.index / COLUMNS) * PH
+		}))
+	);
+	const sprite = await sharp({
+		create: {
+			width: COLUMNS * PW,
+			height: rows * PH,
+			channels: 4,
+			background: { r: 0, g: 0, b: 0, alpha: 0 }
+		}
+	})
+		.composite(placed)
+		// Near-lossless: flags' flat colours and fine patterns stay crisp, without lossy
+		// compression's blocks and fringes, at a fraction of fully lossless size.
+		.webp({ nearLossless: true, quality: SPRITE_QUALITY, effort: 6 })
+		.toBuffer();
+	mkdirSync(dirname(SPRITE_PATH), { recursive: true });
+	const old = existsSync(SPRITE_PATH) ? readFileSync(SPRITE_PATH) : undefined;
+	if (!old?.equals(sprite)) writeFileSync(SPRITE_PATH, sprite);
+	console.log(
+		`Icons: ${icons.size} currencies, ${count} pictures (${[...icons.values()].filter((i) => i.kind === 'flag').length} flags, ` +
+			`${[...icons.values()].filter((i) => i.kind === 'era-flag').length} era flags, ` +
+			`${[...icons.values()].filter((i) => i.kind === 'coin' || i.kind === 'note').length} coins/notes); ` +
+			`${[...images.values()].reduce((n, l) => n + l.length, 0)} gallery pictures; ` +
+			`sprite ${(sprite.length / 1024).toFixed(0)} KB`
+	);
+	return { icons, images, credits, sprite: { cell: CELL, columns: COLUMNS, count, gutter: G } };
+}

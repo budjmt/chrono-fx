@@ -1,13 +1,23 @@
 import { asset } from '$app/paths';
-import type { Catalog, History, RateSnapshot } from '#lib/domain/types.js';
+import type { Catalog, Details, History, RateSnapshot, Summary } from '#lib/domain/types.js';
 
 type Fetch = typeof fetch;
 
 export const CATALOG_PATH = 'data/core/catalog.json' as const;
 export const RATES_PATH = 'data/rates/latest.json' as const;
 export const HISTORY_PATH = 'data/core/history.json' as const;
+export const SUMMARY_PATH = 'data/core/summary.json' as const;
+export const DETAILS_PATH = 'data/core/details.json' as const;
 
-type DataPath = typeof CATALOG_PATH | typeof RATES_PATH | typeof HISTORY_PATH;
+type DataPath =
+	| typeof CATALOG_PATH
+	| typeof RATES_PATH
+	| typeof HISTORY_PATH
+	| typeof SUMMARY_PATH
+	| typeof DETAILS_PATH;
+
+/** `?v=<content hash>` for a lazily loaded file, from the data manifest (vite.config.ts). */
+const versioned = (path: DataPath) => `?v=${__DATA_VERSIONS__[path.replace(/^data\//, '')]}`;
 
 /**
  * The single-file build (`--mode file`) can't fetch its own files over file://, so its data is
@@ -23,7 +33,7 @@ async function getJson<T>(fetch: Fetch, path: DataPath, query = ''): Promise<T> 
 
 export async function loadCatalog(fetch: Fetch): Promise<Catalog> {
 	if (BUNDLED_DATA) {
-		return (await import('../../../static/data/core/catalog.json')).default as Catalog;
+		return (await import('../../../static/data/core/catalog.json')).default as unknown as Catalog;
 	}
 	return getJson<Catalog>(fetch, CATALOG_PATH);
 }
@@ -44,5 +54,21 @@ export async function loadHistory(fetch: Fetch): Promise<History> {
 	if (BUNDLED_DATA) {
 		return (await import('../../../static/data/core/history.json')).default as unknown as History;
 	}
-	return getJson<History>(fetch, HISTORY_PATH, `?v=${__HISTORY_VERSION__}`);
+	return getJson<History>(fetch, HISTORY_PATH, versioned(HISTORY_PATH));
+}
+
+/** Per-currency coverage and lineage for the browse dialog (scripts/data/build-summary.ts). */
+export async function loadSummary(fetch: Fetch): Promise<Summary> {
+	if (BUNDLED_DATA) {
+		return (await import('../../../static/data/core/summary.json')).default as unknown as Summary;
+	}
+	return getJson<Summary>(fetch, SUMMARY_PATH, versioned(SUMMARY_PATH));
+}
+
+/** Wikipedia lead sections for the detail view (scripts/data/build-details.ts). */
+export async function loadDetails(fetch: Fetch): Promise<Details> {
+	if (BUNDLED_DATA) {
+		return (await import('../../../static/data/core/details.json')).default as unknown as Details;
+	}
+	return getJson<Details>(fetch, DETAILS_PATH, versioned(DETAILS_PATH));
 }

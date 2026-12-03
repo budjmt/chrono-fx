@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Currency } from '#lib/domain/types.js';
-import { currencySymbol, isIsoCode, preDecimalNote } from './currency.js';
+import { currencySymbol, isIsoCode, preDecimalNote, shortSymbol } from './currency.js';
 
 const c = (id: string, extra: Partial<Currency> = {}): Currency => ({
 	id,
@@ -52,5 +52,54 @@ describe('preDecimalNote', () => {
 		expect(preDecimalNote(cyp, 1950)?.text).toBe(
 			'Cypriot Pound amounts are shown in decimal pounds. At the time £1 = 20 shillings = 180 piastres.'
 		);
+	});
+});
+
+describe('shortSymbol', () => {
+	it('allows three characters once a closing full stop is dropped', () => {
+		expect(shortSymbol('ر.ق.\u200f')).toBe('ر.ق');
+		expect(shortSymbol('лв.')).toBe('лв');
+		expect(shortSymbol('$')).toBe('$');
+		expect(shortSymbol('Lekë')).toBeUndefined();
+		expect(shortSymbol(undefined)).toBeUndefined();
+	});
+});
+
+describe('currencySymbol by year', () => {
+	const lira = {
+		id: 'TRY',
+		iso: 'TRY',
+		name: 'Turkish Lira',
+		aliases: [],
+		minorUnits: 2,
+		issuers: ['TR'],
+		region: 'asia',
+		kind: 'national',
+		symbol: '₺',
+		symbolsBefore: [
+			{ until: 2008, symbol: 'YTL' },
+			{ until: 2011, symbol: 'TL' }
+		]
+	} as const satisfies Currency;
+	const riyal = {
+		...lira,
+		id: 'SAR',
+		iso: 'SAR',
+		symbol: 'ر.س.',
+		symbolsBefore: undefined,
+		sign: { char: '⃁', credit: 0, since: 2025 }
+	} satisfies Currency;
+
+	it('gives the symbol in daily use that year', () => {
+		expect(currencySymbol(lira, 2006)).toBe('YTL');
+		expect(currencySymbol(lira, 2010)).toBe('TL');
+		expect(currencySymbol(lira, 2015)).toBe('₺');
+		expect(currencySymbol(lira)).toBe('₺');
+	});
+
+	it('shows a new sign only from the year it came into use', () => {
+		expect(currencySymbol(riyal, 2010)).toBe('ر.س.');
+		expect(currencySymbol(riyal, 2025)).toBe('⃁');
+		expect(currencySymbol(riyal)).toBe('⃁');
 	});
 });

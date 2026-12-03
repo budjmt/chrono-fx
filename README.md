@@ -26,6 +26,9 @@ pnpm data:catalog   # rebuild static/data/core/catalog.json from Unicode CLDR
 pnpm data:history  # rebuild static/data/core/history.json (World Bank, BIS, Clio Infra, Eurostat;
                     #   downloads cached in .cache/sources, --refresh to re-download)
 pnpm data:rates     # refresh static/data/rates/latest.json (Frankfurter → fawazahmed0 fallback)
+pnpm data:summary   # rebuild static/data/core/summary.json (per-currency coverage and lineage, for browsing)
+pnpm data:details   # rebuild static/data/core/details.json (Wikipedia lead sections for the detail view)
+pnpm data           # all of the above, then data:validate
 ```
 
 ---
@@ -79,7 +82,7 @@ pnpm data:rates     # refresh static/data/rates/latest.json (Frankfurter → faw
 | F6 | When a pinned year is outside a currency's validity period, the app either offers to use the lineage successor/predecessor automatically (default) or shows a clear message. |
 | F7 | When the data needed for a calculation is missing, interpolated, or low-tier, the result is flagged with a visible **reliability indicator** (the lowest tier used in any step) and a note. |
 | F8 | The date and source of the rates in use are always visible (e.g. "Rates: Frankfurter, 2026-11-27"). |
-| F9 | A **method toggle** switches between "inflate then convert" (default) and "convert then inflate" (§4.2). An optional side-by-side view shows both results and how much they differ. |
+| F9 | A **method toggle** switches between "inflate then convert" (default) and "convert then inflate" (§4.2), or **"most reliable"**, which uses whichever rests on better-rated data and highlights the one in use, with the reason. An optional side-by-side view shows both results and how much they differ. |
 | F10 | **Denomination-aware input/output** *(deferred, M6)*: Currencies with non-decimal denomination systems (e.g. £sd, Dutch guilders/stuivers/penningen, livres/sols/deniers) can be entered and displayed in their native sub-units (e.g. `£2 7s 6d`). The explanation shows the sub-unit arithmetic, e.g. "£2 7s 6d = 2 + 7/20 + 6/240 = £2.375". Decimalisation events are also covered (e.g. 1971 UK: 1 new penny = 2.4d). |
 | F11 | **High-inflation handling**: When a pin falls inside a curated high-inflation episode, the result is flagged. The user is prompted to (a) use the nearest stable year *before the episode* (not just the previous year, since episodes often span several years) or (b) switch to finer granularity (monthly, or daily where available). The finer data is downloaded on demand and cached for offline use (U8). See §6.4. |
 
@@ -129,7 +132,7 @@ This answers "what was this money worth in the target currency back then, and wh
 
 | ID | Requirement |
 |----|-------------|
-| I1 | Every currency shows a **generated glyph badge** (currency symbol or code on a colored disc). When a **primary icon** exists, it is shown next to the badge. The primary icon is a dedicated image (coin/note photo or illustration) if there is one, otherwise the issuer flag (historical flag for the right era if available). If there is neither, the badge appears alone. |
+| I1 | Every currency shows a **generated glyph badge** (currency symbol or code on a colored disc). When a **primary icon** exists, it leads, with the badge tucked into its corner. The primary icon is, in order: the issuer's current flag (while the currency is current, or for the issuer's last currency when it has no current one of its own); the issuer's flag of the time, when no other currency shows the same flag; a banknote; a coin. If there is none, the badge appears alone. The details view has a gallery of every picture of the currency. |
 | I2 | Icons always appear alongside text (code + name). Color or images are never the only identifier. |
 | I3 | Icons are small (SVG preferred, otherwise optimized WebP), lazily loaded in large lists, and have alt text. |
 | I4 | All imagery has a recorded source and license (see §6.3). |
@@ -139,9 +142,9 @@ This answers "what was this money worth in the target currency back then, and wh
 | ID | Requirement |
 |----|-------------|
 | U1 | Mobile-first responsive layout. On narrow screens the sides stack vertically. On wide screens they sit side by side. |
-| U2 | Year pin control: a toggle plus year input/slider, bounded by the data available for that currency. The slider track is **shaded by reliability tier** so users can see where the data gets thin before they pick a year. High-inflation episodes are marked on the track. |
+| U2 | Year pin control: a toggle plus year input/slider, bounded by the data available for that currency. The slider track is **shaded by reliability tier** so users can see where the data gets thin before they pick a year. Each side's track is shaded by its own data alone (its years converted against the other currency today), so moving one slider never reshades the other, and a conversion between two pinned years is rated at least as well as the weaker side. Changing a currency moves a pinned year it has no data for to the nearest covered one (a year from a link is kept). High-inflation episodes are marked on the track. |
 | U3 | Number formatting follows the user's locale (`Intl.NumberFormat`). Currency-specific decimals apply (e.g. JPY has 0). It can be optionally customized in settings (U9). |
-| U4 | Current state is reflected in the URL (`?from=DEM&fromYear=1975&amount=50&to=USD&method=itc`) so conversions are shareable and bookmarkable. |
+| U4 | A **Copy link** button puts the current state in the URL (`?from=DEM&fromYear=1975&amount=50&to=USD&method=itc`) and copies it, so conversions are shareable and bookmarkable. The URL doesn't change as you edit. |
 | U5 | Favorites, recents, and last-used conversion persist in `localStorage`. |
 | U6 | Light and dark themes follow the system preference. There is also an unobtrusive in-UI toggle, with the choice persisted. |
 | U7 | Works offline after the first load, using cached data (PWA). Stale data is labeled as such, e.g. "Rates from 2026-11-20 (offline)". |
@@ -186,19 +189,21 @@ src/
       loader.ts          # Fetch datasets (bundled in the single-file build)
       rates/             # Live current rates: providers, merge, fallback chain (§6.5)
       catalog.ts         # Currency catalog queries: search (folded, aliases), filter by year
+      browse.ts          # Advanced search filters and sorting (S4)
       source-context.ts  # What each source is used for, for the Sources panel
     format/              # Locale-aware numbers and money, citations, failure and summary text
     stores/
       converter.svelte.ts  # Selection, pins, method, amounts, URL (canonical amounts)
-      session.svelte.ts    # Page orchestration: link problems, history loading/retry, live rates
+      session.svelte.ts    # Page orchestration: link problems, history/summary loading, live rates
+      prefs.svelte.ts      # Favorites, recents, last conversion, settings (localStorage, guarded)
     components/
-      primitives/        # Button, Combobox, Dialog, Card, YearInput, Icon, TierBadge...
+      primitives/        # Dialog, CurrencyIcon (sprite art + badge), GlyphBadge, TierBadge
       CurrencyPicker/    # Quick picker (S1–S3)
-      CurrencyBrowser/   # Advanced search dialog + card grid (S4–S5)
+      CurrencyBrowser/   # Advanced search dialog + currency cards (S4–S5)
       ConversionSide/    # One side: picker + amount + pin
       YearPin/           # Tier-shaded slider + episode markers (U2)
       Explanation/       # F5 calculation path + method toggle (F9)
-      Settings/          # U9
+      Settings/          # Settings dialog (U3, U6, U9)
   routes/
     +page.svelte         # Main converter (rendering only; logic lives in stores/ and format/)
     about/sources/       # (planned, M4) Attributions + data methodology (§6.3); an in-page
@@ -206,16 +211,20 @@ src/
 scripts/
   data/                  # Build-time pipeline: fetch, normalize, emit JSON
     curation.ts          # Hand-curated corrections from the data audit, each with its reason
+    build-summary.ts     # Per-currency coverage (by running the app's conversions) and lineage
+    build-details.ts     # Wikipedia lead sections per currency (CC BY-SA, credited)
+    icons.ts             # Chooses each currency's icon and renders the sprite (src/lib/assets/icons.webp)
+    sources/wikimedia.ts # Wikidata, Wikipedia and Commons (cached in .cache/catalog)
     validate.ts          # Invariants over the committed data (also run as a Vitest test)
     write.ts             # Idempotent writer: content-hash versions, data manifest
   rates/                 # Build-time fallback rate snapshot (§6.5)
 static/
   data/
     index.json           # Manifest: each data file's version (content hash) and size
-    core/                # Catalog; history (lineage, FX, CPI), loaded on demand
+    core/                # Catalog; history (lineage, FX, CPI), summary and details, loaded on demand
     packs/               # (planned, M4–M5) Per-era / per-region deep history, episode detail
     rates/latest.json    # Build-time fallback snapshot
-  icons/currencies/      # Icon assets
+src/lib/assets/icons.webp  # Icon sprite: flags (flag-icons, MIT), era flags and coins/notes (Commons)
 ```
 
 Principle: everything in `lib/domain` is pure and framework-free, so it can be unit-tested exhaustively and reused (e.g. later in a CLI or API).
@@ -299,7 +308,8 @@ interface Currency {
   validTo?: Year;             // undefined = current
   kind: 'national' | 'union' | 'colonial' | 'account' | 'other';
   economy: EconomyId;         // which price index applies
-  icon: IconRef;
+  icon?: CurrencyIcon;        // primary icon (I1): sprite cell, kind, placeholder colour, alt, credit
+  wiki?: string;              // English Wikipedia article, for the detail view
 }
 
 interface Denomination {      // ordered largest → smallest
@@ -492,10 +502,10 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
 | D4 | Sub-units / pre-decimal | Denomination-aware entry and display with transparent sub-unit arithmetic (F10). Deferred to M6. Decimal entry works until then. |
 | D5 | Hyperinflation | Curated episodes, a stable-anchor suggestion, and on-demand monthly/daily detail packs (F11, §6.4). |
 | D6 | Live rates provider | Live client-side fetch from Frankfurter → fawazahmed0/exchange-api → build-time bundled snapshot (§6.5). No scheduled job, no paid services. Keyed providers are not used. |
-| D7 | Icon sourcing | Flags + generated glyph badges for everything. Bespoke coin/note images for about 20–30 notable legacy currencies. |
+| D7 | Icon sourcing | Flags + generated glyph badges for everything. Banknotes and coins chosen for about 20 notable legacy currencies, plus those in the infobox of a Wikipedia article about that currency alone. Symbols from CLDR (English, then the issuer's official languages), then Wikidata, then that Wikipedia infobox. |
 | D8 | Crypto | Out of scope. |
 | D9 | Merge predecessors | Use the source currency's own lineage first, otherwise the `primary` link. For EUR, the primary is the ECU/EUA series with a synthetic Eurozone index. It is shown in the explanation and can be overridden (§4.2). |
-| D10 | Icon layout | A glyph badge is always shown. A primary icon (dedicated image, otherwise flag) appears next to it when available (I1). |
+| D10 | Icon layout | A glyph badge is always shown. A primary icon (flag, flag of the time, banknote or coin; see I1) leads when available, with the badge as a small mark in its corner (I1). Glyphs are centered by their measured ink and scaled to fit, since currency symbols differ widely in width, depth and font (see M3). |
 | D11 | Commercial status | The app is **non-commercial**. Data licensing is chosen on that basis (§6.2). |
 | D12 | Citation style | **APA 7th edition.** It has explicit, widely adopted forms for every kind of source cited here: data sets (with version and series code), web pages (with retrieval dates), encyclopedia entries, software and APIs, reports, legislation and print. References are stored structured (`Reference` in `types.ts`) and formatted in one place (`src/lib/format/citation.ts`). The app shows author–date citations on each step, linked to a reference list. |
 
@@ -542,6 +552,24 @@ Each milestone should produce shippable increments and maps cleanly to plan phas
 - Icon system with fallback chain (I1–I4). Flags + generated badges for all currencies. Bespoke images for the priority set.
 - Favorites/recents (S2, U5). Settings panel (U3, U6, U9).
 - **Exit:** Every currency in the catalog has an icon and a card. The accessibility audit passes.
+- **Status (2026-11-30): implemented.**
+  - **Browse dialog** (`CurrencyBrowser/`): search, region, country, status, type, era ("in use between"), country, minimum reliability, favorites only; sorting by best match, name, code or start year. Opened from the header or from either picker. The filters and sort sit on one line; minimum reliability is picked on the year slider's own swatches, and favorites-only is a star. Cards render a screenful at a time, more as you scroll (opening went from 3.6 s to 0.5 s, and a keystroke from 0.6 s to under 0.2 s, at 4× CPU throttling). The dialog code loads when the browser is idle after page load.
+  - **Cards** show the icon, code, symbol, region, status and type, issuers (each filters the list to that country), years in use, predecessors and successors (each jumps to its card; the most relevant first: the `primary` link, then the earliest, so the euro's list starts with the ECU), and the years with price data and with a rate to USD, each with its tier range, in the currency's own colour. Only its "As source" and "As target" buttons pick the currency (the side the dialog was opened for is emphasised). Coverage comes from `core/summary.json` (`pnpm data:summary`), which runs the app's own conversion for every currency and year.
+  - **Detail view** (the card's ⓘ): the lead section of the currency's Wikipedia article (credited, CC BY-SA 4.0; `pnpm data:details`), every changeover with its citation, the sources behind its exchange rates and its economy's prices year by year with their tiers, pre-decimal units, and the icon's credit. The picture opens large (the Commons file, or the flag-icons SVG; the sprite's copy offline and in the single-file build), and a linked currency opens its own details. Articles come from Wikidata (ISO 4217 code → article) or, for old codes and pre-ISO currencies, a curated list whose quotes `pnpm data:citations` checks.
+  - **Icons** (D7, I1–I4): one 278 KB near-lossless WebP sprite (`scripts/data/icons.ts`, each cell in a 2px gutter of its own edge so scaled drawing doesn't bleed) instead of a request per flag; each icon shows its dominant colour until the sprite has decoded, then fades in. Of 295 currencies, 176 show their issuer's current flag (flag-icons), 15 their issuer's flag in their last year when Wikidata dates one to it and no other currency shows it (the Nazi flag is excluded), and 33 a banknote or coin (Wikimedia Commons, free licenses only, credited). The rest show the glyph badge alone. The details view's gallery holds all 368 pictures (95 currencies have more than one), each credited, with thumbnails to switch between them. Current flags also record the same flag on Commons (Wikidata's current flag of the issuer, 169 of 176), shown where flag-icons files can't be loaded: the single-file build. Withdrawn issuer codes (DD, SU, YU…) are named after the country they were, with citations.
+  - **Glyphs:** measured, the badge glyphs differ by 5× in ink width (ƒ 0.44 em, ℛℳ 2.1 em), descenders and marks put Q, Rp, ₫ and ฿ about 0.1 em low when centred by em box, and symbols such as ؋, ֏ and ៛ come from whatever fallback font the device has. Signs in the Currency Symbols block that IBM Plex lacks (₼ ₾ ₯ ₧ ₠ and the Kyrgyz som's ⃀, which few devices have a font for) come from a 4 KB subset of Noto Sans (SIL Open Font License), second in every font stack; so do ؋ ﷼ ৳ ֏ ៛ and ฿, each under 1.2 KB from its script's Noto Sans, for devices without that script. Signs newer than any common font (the Saudi riyal's ⃁, the Omani rial's ⃄, the rufiyaa's ⃂, the new Belarusian ruble's ⃅) come from a font the data pipeline builds from the SVG on Commons that Wikidata links to each sign (`scripts/data/sign-font.ts`, 1 KB, credited in the details), so text holds the real character and copies as it. The badge shows a symbol of up to three characters once a closing full stop is dropped (лв, ден, ر.ق, Kčs), otherwise the code. So each glyph is measured with canvas text metrics in the badge's own font stack (again once web fonts load), centred by its ink and scaled to fit. The glyph stays CSS-generated text, outside any control's accessible name.
+  - **"Most reliable" method** (F9): a third option, also a default in settings. It compares both methods' results (a result beats a failure; then the better worst tier; then, below A, fewer steps at that tier; all-A results tie and the default is used), highlights the method in use and says why. The year slider is shaded by the better method for each year.
+  - **Why a rating** (U2, §6.3): every reliability badge opens a flyout saying why that value has its level: the weakest inputs, by source, years and adjustment (conversion steps record the series segments they use as `basis`), with a run of changeovers summarised as one line. Each square of the year slider's legend lists the years at that level and why. Warnings beside low-rated results are one line ("Order of magnitude only").
+  - **Favorites, recents and the last conversion** (S2, U5): the quick picker lists favorites, then recent, then common currencies. A visit without a link restores the last conversion.
+  - **Settings** (U3, U6, U9): theme (also a header toggle, applied before first paint), number format, default method, minimum reliability tier in the pickers, and a way to forget stored favorites and recents. Stored in localStorage, with every access guarded.
+  - **Accessibility:** e2e runs axe (WCAG 2.2 AA tags) on the converter, the open picker, the browse dialog, a detail view and settings, in light and dark.
+  - **Symbols:** 237 of 295 currencies have one (141 before): CLDR's English symbol, else CLDR's in the issuer's official languages (CHF Fr., BGN лв., MKD ден.), else Wikidata's unit symbol, else the infobox of a Wikipedia article about that currency alone. The details view says which. Signs too new for any common font (U+20C1 onwards, such as the Saudi riyal's) are bundled into a small font which is used for that range of codepoints.
+  - **Signs from Wikipedia:** when CLDR gives a letter abbreviation (ریال, Rs) and the lead of the currency's own Wikipedia article names a dedicated sign (﷼, ₨) or a short one in the issuer's own script (रु), that sign is used (`preferredSign`); hand-chosen symbols stay. A lead that shows a sign as an image (the Belarusian ruble's) gets the sign's character back.
+  - **Subregions:** each currency has its UN M49 subregion from CLDR (Western Asia, Southeast Asia, Central America, the Caribbean…), shown on its card and offered under each continent in the browse Region filter; one used across subregions (the euro) has none.
+  - **Symbols by era:** a pinned year shows the symbol in daily use then, cited (`SYMBOLS_BEFORE`, `SIGNS_SINCE` in `scripts/data/overrides.ts`): the lira was YTL in 2005–2008 and TL in 2009–2011 before ₺, the rupee Rs before ₹, the ruble руб. before ₽, the hryvnia грн before ₴, the som сом before ⃀; the new Gulf signs (⃁ ⃃ ⃄) show from the year they were adopted. The tolar had no symbol of its own (written SIT) and the nuevo peso was N$ (CIA World Factbook 1995 and 1990).
+  - **Slider marks:** a pinned year's slider marks the currency's changeovers (cited lineage: its code changes, what it became, its main predecessor) and the years its fixed rate was reset, read from the annual exchange-rate series (a rate held within 1% against the dollar, sterling, the French franc, the mark or the euro for four years, then a step of 3% or more that held two years: sterling in 1949 and 1967, the CFA franc in 1994). Each is listed in the slider's legend and in the year's spoken value.
+  - **One currency, several codes:** a code change that kept the currency's name, usually a redenomination (AFA → AFN at 1000:1, TRL → TRY at 1,000,000:1, BYB → BYR → BYN), is one entry: 25 currencies, 52 codes (`groupEras` in `scripts/data/build-catalog.ts`). A side converts with its year's code, so its units are that year’s: the afghani pinned to 1990 is AFA, and the picker, symbol and result say so ("₹24.04 INR at 2000 prices"), with a cited note on the changeover. A code counts from the year after a changeover made in the second half of a year. An older code still finds its currency in search, and a link naming one opens its currency pinned to that code's last year. Renamed currencies (the cruzeiro and the cruzado) stay separate.
+  - **Left for later:** a coin or note for the drachma (no free single-coin image found yet); era flags where Wikidata's flag statements carry no dates. The offline-packs setting belongs with M4.
 
 ### M4: Offline, polish, resilience
 - PWA offline (U7), data packs infrastructure + "download everything" (U8), theming toggle (U6), performance budget enforcement (N1), Attributions & Methodology page (§6.3).

@@ -1,4 +1,4 @@
-# Data backlog (2026-11-30)
+# Data backlog (updated 2026-11-30)
 
 Open data work after the data audit and the review fixes. Each item says what the app does now, what's
 missing, and what would close it. Hand-curated data lives in `scripts/data/curation.ts` and
@@ -9,47 +9,47 @@ missing, and what would close it. Hand-curated data lives in `scripts/data/curat
 
 The app now says "no rate available" for these instead of showing a wrong number.
 
-| Series                 | Years     | Why removed                                                                                                | What would fix it                                                                                                                                                   |
-| ---------------------- | --------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Reichsmark (`X-RM`) FX | 1924      | Clio Infra's value is in paper marks (×10¹²).                                                              | A sourced 1924 annual average in Reichsmarks/Rentenmarks per USD, e.g. Federal Reserve, _Banking and Monetary Statistics 1914–1941_ (1943), foreign exchange table. |
-| Reichsmark FX          | 1941      | Clio Infra's 19.7/USD is 8× its own 1940 value.                                                            | Same Fed volume (1941 New York quotations), or Deutsche Bundesbank historical series.                                                                               |
-| Iraqi dinar FX         | 1971–2002 | World Bank and BIS give ~2,000/USD (0.357 in 1970, no lineage change between): an unidentified later unit. | IMF IFS official rate in dinars of the time (IFS line `rf`), or Central Bank of Iraq.                                                                               |
-| Liberian dollar FX     | 1974–1997 | World Bank and BIS give a constant 46.44/USD for two decades (1.0 through 1973).                           | IMF IFS official rate, plus a parallel-market source for the 1980s–90s (the official rate was likely nominal).                                                      |
-| Lao kip FX             | 1979      | Value (367.5) is in the old kip; 1980 is 10.                                                               | A 1979 figure in new kip, or a lineage link for the December 1979 kip reform with its ratio.                                                                        |
-| Israeli pound IMF par  | 1948–49   | Cited to IMF Annual Report 1949, Appendix XVII, which doesn't list Israel (member from 1954).              | A primary source for the 1948–49 Israeli pound par (Bank of Israel, or the Palestine Currency Board).                                                               |
+| Series             | Years           | Why removed                                                                                                                                                            | What would fix it                                                                   |
+| ------------------ | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Iraqi dinar FX     | 1971            | 1972–1990 restored from the sources' later unit; 1991–2002 now market rates from the Penn World Table 11.0 (rated C, D in hyperinflation years). 1971 mixes two units. | The 1971 figure in the dinar of the time (the sources switch unit during the year). |
+| Liberian dollar FX | 1974, 1992–1994 | 1975–1991 restored to the 1.00 parity; 1995–97 are market rates. 1974 mixes two units; 1992–94 official parity was nominal (market 7 → 50 per dollar).                 | An annual market-rate series for 1992–94 (IMF staff reports on Liberia).            |
 
 ## 2. Price-index problems handled conservatively
 
-| Economy                     | Years        | Current handling                                                                                                           | What would fix it                                                                             |
-| --------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Greece                      | 1956         | Interpolated (1955–1957), rated D: the source shows −25% then +41%.                                                        | Bank of Greece / ELSTAT CPI for 1955–57.                                                      |
-| Italy                       | 1929         | Interpolated (1928–1930), rated D: +33% then −25%.                                                                         | ISTAT historical CPI.                                                                         |
-| South Korea                 | 1953–1959    | Rated D: chained back from 1960 with Clio's −20% rate for 1960, which the World Bank index doesn't bear out.               | Bank of Korea historical CPI for the 1950s.                                                   |
-| Lesotho                     | 1997–98      | Dropped; 1999 declared a break (the World Bank index resumes 37% lower: a change of base).                                 | A consistent CPI for 1996–1999 (Bureau of Statistics Lesotho), or the two bases' link factor. |
-| Hungary                     | before 1946  | No index (the chain can't cross the 1946 hyperinflation).                                                                  | A pengő-era CPI with a documented link to the forint (or a deliberate break).                 |
-| Zimbabwe                    | 1926–1979    | No index (it had been chained back through the 2008 hyperinflation).                                                       | A Southern Rhodesia/Rhodesia CPI chained at 1980 or earlier.                                  |
-| Thailand                    | before 1943  | No index (Clio blanks next to the 1942–43 wartime inflation).                                                              | Bank of Thailand / UN Statistical Yearbook prices for the 1940s.                              |
-| Austria 1944, Colombia 1941 | single years | Clio blanks taken as 0% (Clio's documented convention), rated C. The audit suspected wartime inflation but gave no source. | A source showing the actual inflation for those years; then drop the fill.                    |
+| Economy  | Years       | Current handling                                                                                                                                                                                                                                                                                                    | What would fix it                                                                                                                                        |
+| -------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Thailand | before 1943 | No index (Clio blanks next to the 1942–43 wartime inflation). The UN _Statistical Yearbook 1958_, table 159, has Bangkok 1938–39 and 1942 on, as whole numbers (6, 11, 13 on 1953 = 100): too coarse to chain on, with no 1940–41. The League of Nations yearbooks (1929–1944) carry no Siam cost-of-living series. | Bank of Thailand or Thai National Statistical Office historical series.                                                                                  |
+| Austria  | 1944        | Clio blank taken as 0% (Clio's documented convention), rated C. Neither the UN _Statistical Yearbook 1958_ nor the League of Nations yearbooks (no Austrian series after the 1938 annexation) give 1944.                                                                                                            | Austrian statistical office (Statistik Austria) or Oesterreichische Nationalbank historical series; then drop the fill.                                  |
+| Colombia | 1932–1937   | Clio Infra (C). The League of Nations 16-town index (now used for 1924–31) was discontinued after 1931 and the Bogotá index starts in 1937; joined at 1931–32, the two runs imply a 10% rise in 1932, which is doubtful. 1930 is rated D (a 22% fall the yearbook's months confirm, but no cited event explains).   | A Colombian cost-of-living series for 1931–1937 (DANE, Contraloría General, or the League's _Monthly Bulletin of Statistics_), chained at 1931 and 1937. |
 
 Clio Infra blanks are taken as 0% (a convention the pipeline's author checked against BIS) unless Clio's
 own neighbouring years show more than 50% inflation or deflation. Rated C either way.
 
 ## 3. Curated lists needing a systematic source
 
-- **Exchange controls (official rate ≠ market rate), rated C.** Only periods a quote supports are listed:
-  Venezuela 2003–07 (VEB) and 2008–17 (VEF), China 1980–93, Myanmar 2001–12, Lebanon 2020–22,
-  Syria 1961–89, Cuba 1994–2020, North Korea 1978–2000, East Germany 1948–90, Bulgaria 1962–89,
-  Romania 1970–89. **Removed for lack of a supporting quote** (their official rates are rated as their
-  source, usually A, which is likely too high): Argentina 1940–59 and 2012–15/2020–23, Brazil 1942–59,
-  Spain 1946–59, Venezuela 1948–49 (oil rate), Burma/Myanmar before 2001, Iran 1980–92 and 2018–23,
-  Syria after 2011, North Korea after 2000, Soviet Union, Poland, Hungary, Czechoslovakia, Albania,
-  Reichsmark 1934–48. A systematic source would be far better than a list: the Ilzetzki–Reinhart–Rogoff
-  exchange-rate classification (dual/parallel markets, multiple rates, parallel premia, 1940–2019+)
-  would let the pipeline rate every country-year from data.
+- **Exchange controls (official rate ≠ market rate), rated C.** Now mostly from data (2026-12-01): for
+  1946–1998 an official rate is rated C where Reinhart and Rogoff's parallel premium averaged over 10% that
+  year, the value shown matches their official rate (within 10%), and Ilzetzki, Reinhart and Rogoff flag
+  a dual or parallel market (the last check drops Argentina's 1992–93 convertibility peso). 1,245
+  currency-years are rated C. Derived table: `scripts/data/sources/parallel-premia.json`, from
+  `scripts/data/derive/parallel-premia.py`. The quoted list still covers what the data doesn't: Venezuela
+  2003–07 (VEB) and 2008–17 (VEF), Iraq 1989–90, Liberia 1989–91, China 1980–93, Myanmar 2001–12, Lebanon
+  2020–22, Syria 1961–89, Cuba 1994–2020, North Korea 1978–2000, East Germany 1948–90, Bulgaria 1962–89,
+  Romania 1970–89, Afghanistan 1980–2001. **Still open:**
+  - **Unit mismatches:** where our rate is in a different unit from Reinhart and Rogoff's (Brazil's
+    cruzeiros, Argentina's pesos before 1992), the premium isn't applied. Comparing across the lineage
+    factor would cover them.
+  - **After 1998:** the premium data ends; only the quoted list covers later episodes (Iran 2018–23,
+    Argentina 2012–15 and 2020–23, Syria after 2011, Nigeria 2016–23 are not covered).
+  - **Not in the premium data:** the Soviet bloc (beyond the quoted entries), Iran before 1999 (no
+    official-rate match), the Reichsmark 1934–48.
+- **Afghan afghani before 2002 (fixed 2026-12-01).** The sources' pre-2002 figures are the old afghani's
+  official rate (about 17–50 per dollar), not a restatement into the new afghani; they had been multiplied
+  by 1,000. Now kept in old afghanis, and rated C for 1980–2001 (official and market rates diverged).
 - **Extreme moves, rated D unless explained.** An exchange rate moving more than 10× in a year, or prices
   falling more than 20% in a year (from 1900). Explained by a quoted event: Myanmar 2012 (the float),
   Vietnam 1985 (the revaluation). **Unexplained, so rated D:** FX Guinea 1986 (GNS), Iran 1993, Mexico
-  1917 (MXP), Turkmenistan 1996 (TMM); CPI Colombia 1902, 1921, 1931; Egypt 1921; Philippines 1946,
+  1917 (MXP), Turkmenistan 1996 (TMM); CPI Colombia 1902, 1921, 1930 (see §2); Philippines 1946,
   1947; South Africa 1902. A source for each event (or showing a data error) settles it.
 - **Pre-decimal pounds.** Notes are shown for GBP, IEP, FKP, GIP (to 1970), CYP (to 1954, 20 shillings
   of 9 piastres), MTP/MTL (to 1971) and the colonial pounds whose articles state "20 shillings, each of
@@ -64,22 +64,82 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 
 ## 4. Citations to strengthen
 
-| Item                                            | Problem                                                                                                                                                                        | Better source                                                                         |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| `CSK→CZK`, `CSK→SKK` (1993)                     | Par only implied by overstamped notes.                                                                                                                                         | Czech National Bank; Slovak currency act 1993.                                        |
-| `MGF→MGA` (2005)                                | 5:1 only implied (a "5 francs (1 ariary)" coin).                                                                                                                               | Banque Centrale de Madagascar notice.                                                 |
-| `NIC→NIO` (1991)                                | Ratio not in the cited article; rated D.                                                                                                                                       | Banco Central de Nicaragua, 1991 reform decree.                                       |
-| `GNS→GNF`                                       | Wikipedia says 1985, ISO List Three withdrew GNS in Feb 1986 (used).                                                                                                           | Banque Centrale de la République de Guinée.                                           |
-| `EUA→ECU`                                       | Rated B from Wikipedia.                                                                                                                                                        | Council Regulation (EEC) No 3180/78 (defines the ECU) → could be A.                   |
-| Euro conversion rates                           | Cite the ECB page.                                                                                                                                                             | Council Regulation (EC) No 2866/98 and accession regulations (the legal instruments). |
-| ~12 lineage dates                               | Exact day where the cited source gives only year or month (AON→AOR, ALK→ALL, GQE→XAF, BRB→BRC, X-SRP→X-RNP, both cedi links, X-DZF→DZD, MLF→XOF, X-BSP→BSD, ZRZ→ZRN, MTP→MTL). | A source for the day, or reduce the date to what the source gives.                    |
-| IMF 1965, Table 46 (Trinidad and Tobago dollar) | Not verified: the PDF is behind bot protection.                                                                                                                                | Saved as `.cache/sources/ar1965.pdf`.                                          |
-| ISO amendments 106, 107                         | The fax PDFs carry no year; 1999/2000 inferred from sequence.                                                                                                                  | ISO 4217 Maintenance Agency archive.                                                  |
+| Item                        | Problem                                                                                                                                                                        | Better source                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `CSK→CZK`, `CSK→SKK` (1993) | Par only implied by overstamped notes.                                                                                                                                         | Czech National Bank; Slovak currency act 1993.                     |
+| `MGF→MGA` (2005)            | 5:1 only implied (a "5 francs (1 ariary)" coin).                                                                                                                               | Banque Centrale de Madagascar notice.                              |
+| `GNS→GNF`                   | Wikipedia says 1985, ISO List Three withdrew GNS in Feb 1986 (used).                                                                                                           | Banque Centrale de la République de Guinée.                        |
+| ~12 lineage dates           | Exact day where the cited source gives only year or month (AON→AOR, ALK→ALL, GQE→XAF, BRB→BRC, X-SRP→X-RNP, both cedi links, X-DZF→DZD, MLF→XOF, X-BSP→BSD, ZRZ→ZRN, MTP→MTL). | A source for the day, or reduce the date to what the source gives. |
+| ISO amendments 106, 107     | The fax PDFs carry no year; 1999/2000 inferred from sequence.                                                                                                                  | ISO 4217 Maintenance Agency archive.                               |
 
 ## 5. Coverage gaps
+
+- **Lineage gaps (audit 2026-12-01).** Added from Wikipedia: RUR→KGS (1993, 200:1), RUR→KZT (1993, 500:1),
+  RUR→AMD (1993, 200:1), ETB→ERN (1997), SDG→SSP (2011), PKR→BDT (1972), ZAR→NAD (1993), ZAR→SZL (1974),
+  ZAR→BWP (1976), the last six at par; RUR→RUB marked primary; the karbovanets (UAK) runs to 1996. **Still
+  open:** ZAR→LSL and YUM→CSD (2003), whose articles don't state the ratio; TWD (1949, 40,000:1), CNY
+  (1955, 10,000:1), IDR (1965) and MYR/SGD/BND (from the Malaya and British Borneo dollar, 1967), whose
+  predecessors aren't in the catalog yet (each needs a pre-ISO entry). The Timorese escudo (TPE) has no
+  fixed-ratio successor: East Timor used the rupiah under occupation, then the US dollar from 2000.
 
 - **Germany before 1924:** no Mark/Papiermark in the catalog, so the 1914–1923 rows of §6.4 can't be
   reached, and the app doesn't say why. Needs catalog entries, lineage (Mark → Papiermark → Rentenmark →
   Reichsmark, 10¹²:1) and monthly data (M6).
 - **FX hub before 1914:** series are against USD only; README plans GBP and bullion hubs (M5).
+- **Symbols of older codes (renamed currencies).** CLDR has no symbol for most withdrawn codes, and the
+  shared Wikipedia article gives the current code's (₺ dates from 2012). Ten now carry a symbol quoted from
+  the article (`CITED_SYMBOLS`: AFA Af, AZM m, GHC ₵, MKN ден., MZM MT, SLL Le, STD Db, TRL TL, FIM-1860
+  mk, ZMK K). **No quotable source yet:** CSD, ISJ, NIC, ROL, TMM, UGS, VNN, which the app formats as a
+  bare number. Several current and union currencies also show no symbol (XOF, XAF, XPF, UZS, MOP, and
+  ALL, whose "Lekë" is longer than the three characters the app shows); see the debug page's sample
+  values (`docs/currency-pictures.html`).
 - **Pre-ISO currency days** are mostly from Wikipedia (rated B); central-bank sources would lift them to A.
+
+## Closed (2026-11-30)
+
+See `m0-data-sources.md`, "Data backlog, first pass": Iraq 1972–90 and Liberia 1975–91 exchange rates
+restored; Lao kip 1979; Israeli pound 1948–49; Greece 1955–57 and South Korea 1952–59 prices from the UN
+_Statistical Yearbook 1961_; euro conversion rates cited to the Council Regulations; IMF 1965 Table 46
+checked; `NIC→NIO` raised to B (Library of Congress country study).
+
+Second pass (see `m0-data-sources.md`, "Data backlog, second pass"): Reichsmark 1924 and 1941 from the
+Federal Reserve's 1943 table; `EUA→ECU` raised to A (Regulation 3180/78 and Decision 75/250/EEC define
+the same basket); Italy 1929 and Colombia 1938–43 prices from League of Nations yearbooks; the Bahamian
+pound's start year (1838, Chalmers 1893). Then Egypt 1921–38 (Cairo) and Colombia 1924–31 (16 towns)
+prices from the League of Nations yearbooks 1931/32, 1938/39 and 1942/44. Third pass: Rhodesian prices 1926–79 (Southern
+Rhodesia index, 1942/44 yearbook, extended with Clio Infra); the Hungarian pengő (1927–46) in the catalog,
+with a Budapest index 1924–44 kept apart from the forint's by a 1946 break; Lesotho 1997–98 bridged
+with the IMF World Economic Outlook (no break any more) and its World Bank 2001 outlier replaced.
+
+## 6. Imagery (M3)
+
+Implemented: 23 coins/notes (curated in `CURRENCY_IMAGES`, `scripts/data/overrides.ts`; Commons licenses
+checked by the build) and 57 era flags (Wikidata P41 statements dated to the currency's last year).
+Still open:
+
+- **Download (manual step): Commons banknote and coin files, via Quarry.** The API crawl of 597 categories
+  takes hours; one SQL query per group on the Wikimedia database replicas takes minutes. Quarry needs a
+  (free) Wikimedia login, so this step is yours:
+  1. Open <https://quarry.wmcloud.org/>, log in, and click **New Query**.
+  2. Set the database field to `commonswiki_p`.
+  3. Paste the whole of [`scripts/data/quarry/pictures-1-notes.sql`](../../scripts/data/quarry/pictures-1-notes.sql)
+     and click **Submit Query**. If it fails with an error mentioning `cl_target_id` or `linktarget`, use
+     the `-legacy.sql` file of the same name instead (the older database layout).
+  4. When it finishes, use **Download data → CSV** and save it as `.cache/sources/quarry-pictures-1.csv`.
+  5. Repeat for [`pictures-2-coins.sql`](../../scripts/data/quarry/pictures-2-coins.sql) →
+     `.cache/sources/quarry-pictures-2.csv` and
+     [`pictures-3-currencies.sql`](../../scripts/data/quarry/pictures-3-currencies.sql) →
+     `.cache/sources/quarry-pictures-3.csv`.
+
+  Each returns one row per file (`root`, `file`, `cats`). If one stops at Quarry's 30-minute limit, say
+  so and I'll split it smaller.
+
+- **Drachma 1944–1953 (X-GRD-1944):** GRD now shows a 1954 1-drachma coin (CC BY-SA 3.0). The 1944–53
+  drachma had no coins, only Bank of Greece notes, and Commons has no freely licensed one from those years
+  under "Banknotes issued by the Bank of Greece" (searched 2026-11-30; the search stopped at Commons' API
+  rate limit, so a second look is worthwhile).
+- **Era flags without dates:** historical currencies whose issuer's Wikidata flag statements have no
+  start/end qualifiers show no flag (e.g. Burma, Zaire, South Yemen, Serbia and Montenegro, New
+  Zealand). Adding dated P41 statements on Wikidata (with references) would fill them in.
+- **Unions** (XOF, XAF, XCD, the British West African pound, the East African shilling) show the glyph
+  badge alone; a currency board's emblem or a coin would do.

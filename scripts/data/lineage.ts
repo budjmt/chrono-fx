@@ -48,6 +48,32 @@ export const LINEAGE_SOURCES: Source[] = [
 		}
 	},
 	{
+		id: 'eu-2866-98',
+		name: 'Council Regulation (EC) No 2866/98 and its amendments (euro conversion rates)',
+		url: 'https://eur-lex.europa.eu/eli/reg/1998/2866/oj',
+		ref: {
+			type: 'legislation',
+			title: 'Council Regulation (EC) No 2866/98',
+			date: '1998-12-31',
+			legal:
+				'Council Regulation (EC) No 2866/98 of 31 December 1998 on the conversion rates between the euro and the currencies of the Member States adopting the euro, art. 1, 1998 O.J. (L 359) 1',
+			url: 'https://eur-lex.europa.eu/eli/reg/1998/2866/oj'
+		}
+	},
+	{
+		id: 'eu-3180-78',
+		name: 'Council Regulation (EEC) No 3180/78, Art. 1 (the ECU basket)',
+		url: 'https://eur-lex.europa.eu/eli/reg/1978/3180/oj',
+		ref: {
+			type: 'legislation',
+			title: 'Council Regulation (EEC) No 3180/78',
+			date: '1978-12-18',
+			legal:
+				'Council Regulation (EEC) No 3180/78 of 18 December 1978 changing the value of the unit of account used by the European Monetary Cooperation Fund, art. 1, 1978 O.J. (L 379) 1',
+			url: 'https://eur-lex.europa.eu/eli/reg/1978/3180/oj'
+		}
+	},
+	{
 		id: 'eu-1103-97',
 		name: 'Council Regulation (EC) No 1103/97, Art. 2 (ECU → euro at 1:1)',
 		url: 'https://eur-lex.europa.eu/eli/reg/1997/1103/oj',
@@ -223,8 +249,113 @@ const link = (
 	cite: L
 ): LineageLink => ({ from, to, date, ratio, tier, ...cite });
 
-const euro = (from: string, date: string, ratio: number) =>
-	link(from, 'EUR', date, ratio, 'A', ECB);
+/**
+ * The legal instrument fixing each conversion rate: Council Regulation (EC) No 2866/98, art. 1,
+ * for the founding members, and the regulation amending it for each later member (all checked
+ * against the text, 2026-11-30). The ECB's table is cited alongside.
+ */
+const EURO_REGS: Record<string, [eli: string, date: string, oj: string, name: string]> = {
+	'2866/98': [
+		'1998/2866',
+		'1998-12-31',
+		'1998 O.J. (L 359) 1',
+		'Council Regulation (EC) No 2866/98'
+	],
+	'1478/2000': [
+		'2000/1478',
+		'2000-06-19',
+		'2000 O.J. (L 167) 1',
+		'Council Regulation (EC) No 1478/2000'
+	],
+	'1086/2006': [
+		'2006/1086',
+		'2006-07-11',
+		'2006 O.J. (L 195) 1',
+		'Council Regulation (EC) No 1086/2006'
+	],
+	'1134/2007': [
+		'2007/1134',
+		'2007-07-10',
+		'2007 O.J. (L 256) 1',
+		'Council Regulation (EC) No 1134/2007'
+	],
+	'1135/2007': [
+		'2007/1135',
+		'2007-07-10',
+		'2007 O.J. (L 256) 2',
+		'Council Regulation (EC) No 1135/2007'
+	],
+	'694/2008': [
+		'2008/694',
+		'2008-07-08',
+		'2008 O.J. (L 195) 3',
+		'Council Regulation (EC) No 694/2008'
+	],
+	'671/2010': [
+		'2010/671',
+		'2010-07-13',
+		'2010 O.J. (L 196) 4',
+		'Council Regulation (EU) No 671/2010'
+	],
+	'870/2013': [
+		'2013/870',
+		'2013-07-09',
+		'2013 O.J. (L 243) 1',
+		'Council Regulation (EU) No 870/2013'
+	],
+	'851/2014': [
+		'2014/851',
+		'2014-07-23',
+		'2014 O.J. (L 233) 21',
+		'Council Regulation (EU) No 851/2014'
+	],
+	'2022/1208': [
+		'2022/1208',
+		'2022-07-12',
+		'2022 O.J. (L 187) 18',
+		'Council Regulation (EU) 2022/1208'
+	],
+	'2025/1409': [
+		'2025/1409',
+		'2025-07-08',
+		'O.J. (L series) 2025/1409',
+		'Council Regulation (EU) 2025/1409'
+	]
+};
+
+const MONTHS =
+	'January February March April May June July August September October November December'.split(
+		' '
+	);
+/** "31 December 1998", as the Official Journal titles its acts. */
+const legalDate = (iso: string) => {
+	const [y, m, d] = iso.split('-').map(Number);
+	return `${d} ${MONTHS[m! - 1]} ${y}`;
+};
+
+const euro = (
+	from: string,
+	date: string,
+	ratio: number,
+	reg: keyof typeof EURO_REGS = '2866/98'
+) => {
+	const [eli, adopted, oj, name] = EURO_REGS[reg]!;
+	const url = `https://eur-lex.europa.eu/eli/reg/${eli}/oj`;
+	return link(from, 'EUR', date, ratio, 'A', {
+		source: 'eu-2866-98',
+		citation:
+			reg === '2866/98' ? `${name}, art. 1` : `${name}, amending Regulation (EC) No 2866/98`,
+		url,
+		ref: {
+			type: 'legislation',
+			title: name,
+			date: adopted,
+			legal: `${name} of ${legalDate(adopted)}${reg === '2866/98' ? ', art. 1' : ''}, ${oj}`,
+			url
+		},
+		seeAlso: [ECB.ref]
+	});
+};
 
 export const LINEAGE: LineageLink[] = [
 	// ── Euro (fixed conversion rates) ────────────────────────────────────────────
@@ -239,16 +370,16 @@ export const LINEAGE: LineageLink[] = [
 	euro('LUF', '1999-01-01', 40.3399),
 	euro('NLG', '1999-01-01', 2.20371),
 	euro('PTE', '1999-01-01', 200.482),
-	euro('GRD', '2001-01-01', 340.75),
-	euro('SIT', '2007-01-01', 239.64),
-	euro('CYP', '2008-01-01', 0.585274),
-	euro('MTL', '2008-01-01', 0.4293),
-	euro('SKK', '2009-01-01', 30.126),
-	euro('EEK', '2011-01-01', 15.6466),
-	euro('LVL', '2014-01-01', 0.702804),
-	euro('LTL', '2015-01-01', 3.4528),
-	euro('HRK', '2023-01-01', 7.5345),
-	euro('BGN', '2026-01-01', 1.95583),
+	euro('GRD', '2001-01-01', 340.75, '1478/2000'),
+	euro('SIT', '2007-01-01', 239.64, '1086/2006'),
+	euro('CYP', '2008-01-01', 0.585274, '1135/2007'),
+	euro('MTL', '2008-01-01', 0.4293, '1134/2007'),
+	euro('SKK', '2009-01-01', 30.126, '694/2008'),
+	euro('EEK', '2011-01-01', 15.6466, '671/2010'),
+	euro('LVL', '2014-01-01', 0.702804, '870/2013'),
+	euro('LTL', '2015-01-01', 3.4528, '851/2014'),
+	euro('HRK', '2023-01-01', 7.5345, '2022/1208'),
+	euro('BGN', '2026-01-01', 1.95583, '2025/1409'),
 	// Pegged at par to a euro-legacy currency, so they share its euro rate.
 	link('ADP', 'EUR', '1999-01-01', 166.386, 'B', {
 		...WIKI('Andorran peseta'),
@@ -275,13 +406,40 @@ export const LINEAGE: LineageLink[] = [
 		}),
 		primary: true
 	},
-	link('X-EUA', 'XEU', '1979-03-13', 1, 'B', {
-		...WIKI('European Currency Unit'),
-		note: 'The ECU replaced the European Unit of Account at par'
+	// 3180/78 defines the ECU as the same nine currency amounts that Decision 75/250/EEC set for
+	// the European unit of account (0.828 DM, 0.0885 £, 1.15 FF, 109 Lit, 0.286 HFL, 3.66 BF,
+	// 0.14 LF, 0.217 DKr, 0.00759 IR£; both checked against the texts, 2026-11-30), so one ECU
+	// equals one EUA by definition. Regulation 3308/80 later replaced "European unit of account"
+	// with "ECU" throughout Community law.
+	link('X-EUA', 'XEU', '1979-01-01', 1, 'A', {
+		source: 'eu-3180-78',
+		citation: 'Council Regulation (EEC) No 3180/78, art. 1',
+		url: 'https://eur-lex.europa.eu/eli/reg/1978/3180/oj',
+		ref: {
+			type: 'legislation',
+			title: 'Council Regulation (EEC) No 3180/78',
+			date: '1978-12-18',
+			legal:
+				'Council Regulation (EEC) No 3180/78 of 18 December 1978 changing the value of the unit of account used by the European Monetary Cooperation Fund, art. 1, 1978 O.J. (L 379) 1',
+			url: 'https://eur-lex.europa.eu/eli/reg/1978/3180/oj'
+		},
+		note: 'From 1 January 1979 the ECU, defined by the same basket of currencies as the European unit of account (Council Decision 75/250/EEC), so at par',
+		seeAlso: [
+			{
+				type: 'legislation',
+				title: 'Council Decision 75/250/EEC',
+				date: '1975-04-21',
+				legal:
+					'Council Decision 75/250/EEC of 21 April 1975 on the definition and conversion of the European unit of account used for expressing the amounts of aid mentioned in Article 42 of the ACP-EEC Convention of Lomé, art. 1, 1975 O.J. (L 104) 35',
+				url: 'https://eur-lex.europa.eu/eli/dec/1975/250/oj'
+			}
+		]
 	}),
 
 	// ── ISO 4217 amendments that state the ratio ─────────────────────────────────
-	link('RUR', 'RUB', '1998-01-01', 1000, 'A', ISO(97, '1997-12-19')),
+	// Primary: the 1993 som, tenge and dram also descend from RUR, but Russia's own successor is the
+	// one a withdrawn RUR amount follows to today.
+	{ ...link('RUR', 'RUB', '1998-01-01', 1000, 'A', ISO(97, '1997-12-19')), primary: true },
 	link('BGL', 'BGN', '1999-07-05', 1000, 'A', ISO(103, '1999-06-24')),
 	link('BYB', 'BYR', '2000-01-01', 1000, 'A', ISO(106, '1999-12-10')),
 	// Amendment 107: "The effective date is 13th December 1999."
@@ -295,8 +453,9 @@ export const LINEAGE: LineageLink[] = [
 	link('BYR', 'BYN', '2016-07-01', 10_000, 'A', ISO(161, '2015')),
 	link('STD', 'STN', '2018-01-01', 1000, 'A', ISO(164, '2017')),
 	link('MRO', 'MRU', '2018-01-01', 10, 'A', ISO(165, '2017')),
-	// Amendment 171: "Effective from 1 April 2022" (the new notes circulated from 1 July).
-	link('SLL', 'SLE', '2022-04-01', 1000, 'A', ISO(171, '2022')),
+	// Amendment 171: "Effective from 1 April 2022" for the code; the new notes circulated from
+	// 1 July (CLDR currencyData: SLE from 2022-07-01), so amounts for 2022 are in old leones.
+	link('SLL', 'SLE', '2022-07-01', 1000, 'A', ISO(171, '2022')),
 	link('ANG', 'XCG', '2025-03-31', 1, 'A', ISO(176, '2023-12-06')),
 
 	// ── Ratios checked against Wikipedia article text ────────────────────────────
@@ -304,6 +463,11 @@ export const LINEAGE: LineageLink[] = [
 	link('ARL', 'ARP', '1983-06-01', 10_000, 'B', WIKI('Argentine peso argentino')),
 	link('ARP', 'ARA', '1985-06-15', 1000, 'B', WIKI('Argentine peso argentino')),
 	link('ARA', 'ARS', '1992-01-01', 10_000, 'B', WIKI('Argentine austral')),
+	// “In 1990, the novo kwanza was introduced … it replaced the kwanza at par”.
+	link('AOK', 'AON', '1990', 1, 'B', {
+		...WIKI('Angolan kwanza'),
+		note: 'At par, but only 5% of old notes could be exchanged; the rest went into government securities'
+	}),
 	link('AON', 'AOR', '1995-07-01', 1000, 'B', WIKI('Angolan kwanza')),
 	link('BGO', 'BGM', '1952-05-12', 100, 'B', WIKI('Bulgarian lev')),
 	link('BGM', 'BGL', '1962-01-01', 10, 'B', WIKI('Bulgarian lev')),
@@ -445,6 +609,30 @@ export const LINEAGE: LineageLink[] = [
 	link('X-ZMP', 'ZMK', '1968-01-16', 0.5, 'B', WIKI('Zambian pound')),
 	link('X-MWP', 'MWK', '1971', 0.5, 'B', WIKI('Malawian pound')),
 	link('X-BCF', 'ZRZ', '1967-06-23', 1000, 'B', WIKI('Zaire (currency)')),
+	// Post-Soviet currencies that replaced the rouble in 1993 (Wikipedia: "1 som = RUR 200",
+	// "₸ 1 = Rbls 500", "Rbls 200 = 1 dram"). From a currency Russia kept until 1998, so, like
+	// the links below, they mark the changeover without joining the series.
+	link('RUR', 'KGS', '1993-05-10', 200, 'B', {
+		...WIKI('Kyrgyz som'),
+		note: '200 roubles per som'
+	}),
+	link('RUR', 'KZT', '1993-11-15', 500, 'B', {
+		...WIKI('Kazakhstani tenge'),
+		note: '500 roubles per tenge'
+	}),
+	link('RUR', 'AMD', '1993-11-22', 200, 'B', {
+		...WIKI('Armenian dram'),
+		note: '200 roubles per dram'
+	}),
+	// New national currencies introduced at par with the one they replaced, which stayed in use
+	// elsewhere (Wikipedia: Eritrean nakfa, South Sudanese pound, Bangladeshi taka, Namibian
+	// dollar, Swazi lilangeni, Botswana pula).
+	link('ETB', 'ERN', '1997-11-15', 1, 'B', WIKI('Eritrean nakfa')),
+	link('SDG', 'SSP', '2011-07-18', 1, 'B', WIKI('South Sudanese pound')),
+	link('PKR', 'BDT', '1972-03-04', 1, 'B', WIKI('Bangladeshi taka')),
+	link('ZAR', 'NAD', '1993', 1, 'B', WIKI('Namibian dollar')),
+	link('ZAR', 'SZL', '1974', 1, 'B', WIKI('Swazi lilangeni')),
+	link('ZAR', 'BWP', '1976-08-23', 1, 'B', WIKI('Botswana pula')),
 	// Guyana and Barbados left the EC dollar for their own at par. These links start from a
 	// currency still in use, so Lineage.fixedPath ignores them (the pairs float later).
 	link('XCD', 'GYD', '1966', 1, 'B', WIKI('Guyanese dollar')),
@@ -463,6 +651,12 @@ export const LINEAGE: LineageLink[] = [
 	link('DDM', 'DEM', '1990-07-01', 1, 'C', {
 		...WIKI('East German mark'),
 		note: '1:1 for wages, prices and basic savings (used here); 2:1 for larger savings and debts; 3:1 for speculative money'
+	}),
+	// Across the 1945–46 hyperinflation: price indices break at 1946, so this link only connects
+	// the catalog (conversions across it are unavailable).
+	link('X-HUP', 'HUF', '1946-08-01', 4e29, 'B', {
+		...WIKI('Hungarian pengő'),
+		note: '400 octillion (4×10²⁹) pengő per forint, ending the 1945–46 hyperinflation'
 	}),
 	link('X-RM', 'DEM', '1948-06-21', 1, 'C', {
 		...WIKI('German reichsmark'),
@@ -541,6 +735,19 @@ export const PRE_ISO: Currency[] = [
 		validTo: 1948,
 		kind: 'national',
 		economy: 'DE'
+	},
+	{
+		id: 'X-HUP',
+		name: 'Hungarian pengő',
+		aliases: ['pengő', 'pengo', 'Hungary'],
+		symbol: 'P',
+		minorUnits: 2,
+		issuers: ['HU'],
+		region: 'europe',
+		validFrom: 1927,
+		validTo: 1946,
+		kind: 'national',
+		economy: 'HU'
 	},
 	{
 		id: 'X-FIM-1860',
@@ -755,6 +962,11 @@ export const PRE_ISO: Currency[] = [
 		minorUnits: 2,
 		issuers: ['BS'],
 		region: 'americas',
+		// The Bahamas legislature made sterling "the local money of account" in November 1838,
+		// replacing Bahama currency (8s. currency = $1 = 4s. 2d. sterling). Chalmers, A History
+		// of Currency in the British Colonies (1893), p. 165:
+		// https://archive.org/details/historyofcurrenc00chaluoft
+		validFrom: 1838,
 		validTo: 1966,
 		kind: 'national',
 		economy: 'BS'
@@ -874,12 +1086,17 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 ];
 
 /** Catalog validity CLDR gets wrong for the reason above. */
-export const VALIDITY_FIXES: Record<string, { validFrom: number }> = {
+export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: number }> = {
 	XOF: { validFrom: 1945 },
 	XAF: { validFrom: 1945 },
 	GHC: { validFrom: 1967 },
 	ETB: { validFrom: 1945 },
-	ZRZ: { validFrom: 1967 }
+	ZRZ: { validFrom: 1967 },
+	// Introduced 1 January 1998 (ISO 4217 Amendment 97, the RUR → RUB link); CLDR says 1999.
+	RUB: { validFrom: 1998 },
+	// In use until 16 September 1996, when the hryvnia replaced it (Wikipedia, "Karbovanets"; the
+	// UAK → UAH link). CLDR ends it in 1993.
+	UAK: { validTo: 1996 }
 };
 
 /**

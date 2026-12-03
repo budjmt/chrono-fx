@@ -1,0 +1,305 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { copyLink, stubLiveRates } from './helpers.js';
+
+test.beforeEach(async ({ page }) => stubLiveRates(page));
+
+/** Wait until the page has read its link (hydrated), so clicks reach Svelte. */
+async function ready(page: Page, url = '/') {
+	await page.goto(url);
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+}
+
+test.describe('browse dialog (S4–S5)', () => {
+	test('the main screen favourites a chosen currency and opens its details', async ({ page }) => {
+		await ready(page, '/?from=DEM&fromYear=1975&to=USD');
+		const main = page.getByRole('main');
+		const star = main.getByRole('button', { name: 'Favorite Deutsche Mark' });
+		await expect(star).toHaveAttribute('aria-pressed', 'false');
+		await star.click();
+		await expect(star).toHaveAttribute('aria-pressed', 'true');
+
+		await main.getByRole('button', { name: 'Details of US Dollar' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await expect(dialog.getByRole('heading', { name: 'US Dollar', level: 3 })).toBeVisible();
+		await dialog.getByRole('button', { name: 'All currencies' }).click();
+		// The favourite shows in the browser too.
+		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('deutsche');
+		await expect(
+			dialog
+				.getByRole('article', { name: 'Deutsche Mark' })
+				.getByRole('button', { name: 'Favorite Deutsche Mark' })
+		).toHaveAttribute('aria-pressed', 'true');
+	});
+
+	test('filters, then assigns the chosen card to the chosen side', async ({ page }) => {
+		await ready(page);
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await expect(dialog).toBeVisible();
+
+		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('mark');
+		await dialog.getByLabel('Status').selectOption('historical');
+		await dialog.getByLabel('Region').selectOption('europe');
+
+		const card = dialog
+			.getByRole('article')
+			.filter({ has: page.getByRole('heading', { name: /Deutsche Mark/ }) });
+		await expect(card).toContainText('Deutsche Mark');
+		await expect(card).toContainText('1948–2002');
+		await expect(card).toContainText(/Became\s*EUR/);
+		// Coverage comes from the summary file, with its reliability.
+		await expect(card).toContainText(/Prices\s*1948–\d{4}/);
+
+		// Filters sit on one line; the reliability filter uses the legend's swatches.
+		await dialog.getByRole('radio', { name: 'Secondary or better' }).check();
+		await expect(card).toBeVisible();
+		await dialog.getByRole('checkbox', { name: 'Favorites only' }).check();
+		await expect(card).toBeHidden();
+		await dialog.getByRole('checkbox', { name: 'Favorites only' }).uncheck();
+
+		// Each card can be used for either side.
+		await card.getByRole('button', { name: 'Use Deutsche Mark as target' }).click();
+		await expect(dialog).toBeHidden();
+		await expect(page.getByRole('button', { name: /Target currency/ })).toContainText('DEM');
+		// Focus returns to what opened the dialog.
+		await expect(page.getByRole('button', { name: 'Browse currencies' })).toBeFocused();
+	});
+
+	test('cards link to their lineage, their country and their details', async ({ page }) => {
+		await ready(page);
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('Deutsche');
+		const dem = dialog.getByRole('article', { name: 'Deutsche Mark' });
+		// Region, status and type are shown.
+		await expect(dem.getByRole('list', { name: 'Classification' })).toHaveText(
+			/Europe\s*Historical\s*National/
+		);
+		// Clicking text in the card doesn't choose it.
+		await dem.getByRole('heading').click();
+		await expect(dialog).toBeVisible();
+
+		// A successor jumps to its card (clearing the search that hides it).
+		await dem.getByRole('button', { name: 'EUR' }).click();
+		await expect(dialog.getByRole('article', { name: 'Euro', exact: true })).toBeFocused();
+
+		// An issuer filters to that country's currencies.
+		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('mark');
+		await dem.getByRole('button', { name: 'Germany' }).click();
+		await expect(dialog.getByLabel('Country')).toHaveValue('DE');
+		await expect(dialog.getByRole('article', { name: 'Japanese Yen' })).toHaveCount(0);
+
+		// The detail view: history from Wikipedia, credited, and cited changeovers.
+		await dialog.getByRole('button', { name: 'Details of Deutsche Mark' }).click();
+		await expect(dialog.getByRole('heading', { name: 'Deutsche Mark', level: 3 })).toBeFocused();
+		await expect(dialog.getByText(/From Wikipedia,/)).toContainText('CC BY-SA 4.0');
+		await expect(
+			dialog.getByRole('link', { name: /Council Regulation \(EC\) No 2866\/98/ })
+		).toBeVisible();
+		await expect(dialog.getByText(/1 Deutsche Mark coin:/)).toContainText('Wikimedia Commons');
+		// Germany has no currency of its own today, so its last one shows its flag; the gallery
+		// also has the banknote and coin, each credited.
+		// The pictures show inline, the chosen one large; it opens the lightbox at that picture.
+		const pictures = dialog.getByRole('group', { name: 'Pictures' });
+		await expect(pictures.getByRole('button')).toHaveCount(3);
+		await pictures.getByRole('button', { name: 'Coin: 1 Deutsche Mark coin' }).click();
+		await dialog.getByRole('button', { name: 'View larger: Coin, 1 Deutsche Mark coin' }).click();
+		const gallery = page.getByRole('dialog', { name: 'Pictures of the Deutsche Mark' });
+		await expect(gallery).toContainText('Wikimedia Commons');
+		await expect(
+			gallery.getByRole('button', { name: 'Coin: 1 Deutsche Mark coin' })
+		).toHaveAttribute('aria-pressed', 'true');
+		await gallery.getByRole('button', { name: 'Flag: Flag of Germany' }).click();
+		await expect(gallery).toContainText('flag-icons');
+		await page.keyboard.press('Escape');
+		await expect(gallery).toBeHidden();
+		await expect(dialog).toBeVisible();
+		// A linked currency opens its own details.
+		await dialog.getByRole('button', { name: 'Euro (EUR)' }).click();
+		await expect(dialog.getByRole('heading', { name: 'Euro', level: 3 })).toBeFocused();
+		// Its predecessors lead with the most relevant one: the ECU, replaced at 1:1.
+		await expect(dialog.locator('dd').filter({ hasText: '(XEU)' }).first()).toHaveText(
+			/^European Currency Unit \(XEU\)/
+		);
+		await dialog.getByRole('button', { name: 'All currencies' }).click();
+		await expect(dialog.getByRole('button', { name: 'Details of Deutsche Mark' })).toBeFocused();
+	});
+
+	test('opens from a picker for that side', async ({ page }) => {
+		await ready(page);
+		await page.getByRole('button', { name: /Source currency/ }).click();
+		await page.getByRole('button', { name: /Browse all currencies/ }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		// The side it was opened for is the emphasised button on each card.
+		await expect(dialog.getByRole('article').first().locator('button.primary')).toHaveText(
+			/As source/
+		);
+		await page.keyboard.press('Escape');
+		await expect(dialog).toBeHidden();
+	});
+});
+
+test.describe('reliability flyouts', () => {
+	test('explain a rating and the legend', async ({ page }) => {
+		await ready(page, '/?from=CHF&fromYear=1886&to=USD&amount=100');
+		await expect(page.getByText(/≈/)).toBeVisible();
+		// The result's badge says which inputs set its rating.
+		await page
+			.locator('.result')
+			.getByRole('button', { name: /reliability of this result/ })
+			.click();
+		const fly = page.getByRole('dialog', { name: /reliability of this result/ });
+		await expect(fly).toContainText('Set by its weakest steps');
+		await expect(fly).toContainText(/exchange rate|consumer prices/);
+		await page.keyboard.press('Escape');
+		await expect(fly).toBeHidden();
+
+		// A legend square lists the years at that level, and why.
+		const key = page
+			.locator('#from-pin-range')
+			.locator('..')
+			.getByRole('button', {
+				name: /^Uncertain: which years/
+			});
+		await key.click();
+		const legend = page.getByRole('dialog', { name: /^Uncertain: which years/ });
+		await expect(legend).toContainText(/1\d{3}–1\d{3}/);
+		await page.keyboard.press('Escape');
+	});
+});
+
+test.describe('favorites, recents and the last conversion (S2, U5)', () => {
+	test('remembers them across visits', async ({ page }) => {
+		await ready(page);
+		// A recent currency, picked in the quick picker.
+		await page.getByRole('button', { name: /Target currency/ }).click();
+		const search = page.getByRole('combobox', { name: 'Search currencies' });
+		await search.fill('yen');
+		await search.press('Enter');
+		await copyLink(page);
+		await expect(page).toHaveURL(/to=JPY/);
+
+		// A favorite, starred in the browse dialog.
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('CHF');
+		const star = dialog.getByRole('button', { name: 'Favorite Swiss Franc' });
+		await star.click();
+		await expect(star).toHaveAttribute('aria-pressed', 'true');
+		await page.keyboard.press('Escape');
+
+		// A visit without a link restores the last conversion, and the picker lists
+		// favorites and recents first.
+		await ready(page);
+		await expect(page.getByRole('button', { name: /Target currency/ })).toContainText('JPY');
+		await page.getByRole('button', { name: /Source currency/ }).click();
+		const list = page.getByRole('listbox', { name: 'Source currency' });
+		await expect(list.getByRole('presentation').first()).toHaveText('Favorites');
+		await expect(list.getByRole('option').first()).toContainText('CHF');
+		await expect(list.getByText('Recent', { exact: true })).toBeVisible();
+
+		// A link still wins over the remembered conversion.
+		await ready(page, '/?from=GBP&to=USD&amount=10');
+		await expect(page.getByRole('button', { name: /Target currency/ })).toContainText('USD');
+	});
+});
+
+test.describe('settings (U3, U6, U9)', () => {
+	test('applies and keeps the theme and number format', async ({ page }) => {
+		await ready(page, '/?from=USD&to=EUR&amount=1234.5');
+		await page.getByRole('button', { name: 'Settings' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Settings' });
+		await dialog.getByRole('radio', { name: 'Dark' }).check();
+		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+		await dialog.getByLabel('Number format').selectOption('de-DE');
+		await page.keyboard.press('Escape');
+		await expect(page.getByLabel('Amount in US Dollar')).toHaveValue('1.234,5');
+
+		await ready(page, '/?from=USD&to=EUR&amount=1234.5');
+		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+		await expect(page.getByLabel('Amount in US Dollar')).toHaveValue('1.234,5');
+		// The theme toggle in the header switches straight back.
+		await page.getByRole('button', { name: 'Use light theme' }).click();
+		await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+	});
+
+	test('offers "most reliable" as a method, and shows which one it used', async ({ page }) => {
+		await ready(page, '/?from=EUR&fromYear=1995&to=USD&toYear=2020&amount=100');
+		const method = page.getByRole('group', { name: 'Method' });
+		await method.getByRole('radio', { name: 'Most reliable' }).check();
+		await copyLink(page);
+		await expect(page).toHaveURL(/method=best/);
+		await expect(method.locator('label.in-use')).toHaveCount(1);
+		await expect(method.locator('label.in-use')).toContainText('(in use)');
+		await expect(method.getByText(/^(Using|Both methods)/)).toBeVisible();
+
+		await page.getByRole('button', { name: 'Settings' }).click();
+		await page
+			.getByRole('dialog', { name: 'Settings' })
+			.getByRole('radio', { name: /Most reliable/ })
+			.check();
+		await page.keyboard.press('Escape');
+		await ready(page, '/?from=EUR&fromYear=1995&to=USD&toYear=2020');
+		await expect(method.getByRole('radio', { name: 'Most reliable' })).toBeChecked();
+	});
+
+	test('narrows the pickers to a minimum reliability', async ({ page }) => {
+		await ready(page, '/?from=DEM&fromYear=1955&to=USD');
+		await page.getByRole('button', { name: 'Settings' }).click();
+		await page
+			.getByRole('dialog', { name: 'Settings' })
+			.getByLabel('Currencies in lists')
+			.selectOption('A');
+		await page.keyboard.press('Escape');
+		await page.getByRole('button', { name: /Source currency/ }).click();
+		await expect(page.getByText(/currencies in use in 1955 with data rated A/)).toBeVisible();
+	});
+});
+
+test.describe('accessibility audit (M3 exit, N2)', () => {
+	const audit = async (page: Page, what: string, include?: string) => {
+		let axe = new AxeBuilder({ page }).withTags([
+			'wcag2a',
+			'wcag2aa',
+			'wcag21a',
+			'wcag21aa',
+			'wcag22aa'
+		]);
+		if (include) axe = axe.include(include);
+		const { violations } = await axe.analyze();
+		expect(
+			violations.map((v) => `${what}: ${v.id} (${v.nodes.map((n) => n.target).join(' ')})`)
+		).toEqual([]);
+	};
+
+	for (const scheme of ['light', 'dark'] as const) {
+		test(`passes axe WCAG 2.2 AA (${scheme})`, async ({ page }) => {
+			await page.emulateMedia({ colorScheme: scheme });
+			await ready(page, '/?from=DEM&fromYear=1975&to=USD&amount=100');
+			await expect(page.getByText(/≈/)).toBeVisible();
+			await audit(page, 'converter');
+
+			await page.getByRole('button', { name: /Source currency/ }).click();
+			// Just the open picker: the rest of the page was audited above, and targets the
+			// popup covers for now (the slider) would otherwise count as too small.
+			await audit(page, 'picker', '.picker');
+			await page.keyboard.press('Escape');
+
+			await page.getByRole('button', { name: 'Browse currencies' }).click();
+			await expect(page.getByRole('article').first()).toBeVisible();
+			await audit(page, 'browse');
+			await page
+				.getByRole('button', { name: /^Details of / })
+				.first()
+				.click();
+			await expect(page.getByText(/From Wikipedia,|No article found/)).toBeVisible();
+			await expect(page.getByRole('heading', { name: 'Changeovers' })).toBeVisible();
+			await audit(page, 'details');
+			await page.keyboard.press('Escape');
+
+			await page.getByRole('button', { name: 'Settings' }).click();
+			await audit(page, 'settings');
+		});
+	}
+});

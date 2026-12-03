@@ -2,8 +2,11 @@
  * Hand-curated corrections to the history data, from the data audit. Each entry states why it
  * exists; the validation check (validate.ts) is there to catch new problems of the same kind.
  */
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
-import { citeText, wiki, type Citation } from './cite.js';
+import { citeText, factbook, wiki, type Citation } from './cite.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
 type Point = { value: number; source: string; tier: Tier; note?: string };
@@ -18,6 +21,8 @@ export const FX_EXCLUDE: {
 	years: [number, number];
 	/** The source to drop, or '*' for every source (they share the error). */
 	source: string;
+	/** With '*': a source to keep, which supplies the replacement (pwt-xr). */
+	keep?: string;
 	/** Evidence from the data itself, or a claim supported by `cite`. */
 	why: string;
 	cite?: Citation;
@@ -26,31 +31,130 @@ export const FX_EXCLUDE: {
 		id: 'X-RM',
 		years: [1924, 1924],
 		source: 'clio-fx',
-		why: 'Clio Infra’s 1924 value (3.6 × 10¹² per dollar) is about 10¹² times its own 1925 value (4.2): a unit mix-up, with no other source for 1924.'
+		why: 'Clio Infra’s 1924 value (3.6 × 10¹² per dollar) is about 10¹² times its own 1925 value (4.2): a unit mix-up. The Federal Reserve’s 1943 table replaces it (fed-bms-1943).'
 	},
 	{
 		id: 'X-RM',
 		years: [1941, 1941],
 		source: 'clio-fx',
-		why: 'Clio Infra’s 19.7 per dollar is about 8× its own 1940 value, and no other source covers 1941.'
+		why: 'Clio Infra’s 19.7 per dollar is about 8× its own 1940 value, far from New York’s 2.50 for the first half of 1941 (fed-bms-1943), which replaces it.'
 	},
 	{
 		id: 'IQD',
-		years: [1971, 2002],
+		years: [1971, 1971],
 		source: '*',
-		why: 'The World Bank and BIS jump from 0.357 per dollar (1970) to about 935–2,000 from 1971 with no currency change in between: a unit we can’t identify.'
+		why: 'The sources switch to a later unit during 1971 (see UNIT_RESTATEMENTS): the 1971 figure (935.6) mixes the two.'
+	},
+	{
+		id: 'IQD',
+		years: [1991, 2002],
+		source: '*',
+		keep: 'pwt-xr',
+		why: 'After the Gulf War the official rate (0.31 per dollar) was nominal: the market paid hundreds to thousands of dinars per dollar. The Penn World Table’s market rates replace the official ones.',
+		cite: factbook(
+			1995,
+			'Iraq',
+			'black-market rate (March 1995) US$1 = 1200 Iraqi dinars; semi-official rate US$1 = 650 Iraqi dinars'
+		)
 	},
 	{
 		id: 'LRD',
-		years: [1974, 1997],
+		years: [1974, 1974],
 		source: '*',
-		why: 'The World Bank and BIS jump from 1.0 per dollar (1973) to 23.7 and then a constant 46.44 for two decades, with no currency change in between: a unit or back-cast we can’t identify.'
+		why: 'The sources switch to a later unit during 1974 (see UNIT_RESTATEMENTS): the 1974 figure (23.7) mixes the two.'
 	},
 	{
-		id: 'LAK',
-		years: [1979, 1979],
+		id: 'LRD',
+		years: [1992, 1994],
 		source: '*',
-		why: 'The 1979 figure (367.5) is in the liberation kip, replaced by the new kip at 100:1 in December 1979; 1980 is 10.',
+		why: 'The official parity (1.00) was nominal: the market rate was 7 per dollar in January 1992 and 50 by October 1995, and no source gives an annual market rate for these years.',
+		cite: factbook(
+			1999,
+			'Liberia',
+			'market exchange rate: Liberian dollars (L$) per US$1--40 (December 1998), 50 (October 1995), 7 (January 1992)'
+		)
+	}
+];
+
+/**
+ * Currencies pegged to another at a cited ratio (units of `id` per unit of `to`), for years no
+ * source covers: the rate is the anchor's, times the ratio, rated B (Secondary) at best.
+ */
+export const FX_PEGS: {
+	id: CurrencyId;
+	to: CurrencyId;
+	ratio: number;
+	years: [number, number];
+	note: string;
+	cite: Citation;
+}[] = [
+	{
+		// The IMF par schedules don't list Israel (a member from 1954), so no source gives a rate.
+		id: 'ILP',
+		to: 'GBP',
+		ratio: 1,
+		years: [1948, 1949],
+		note: 'Derived from the pound sterling’s rate: the Israeli pound kept the Palestine pound’s peg of one pound sterling (to 1954).',
+		cite: wiki('Israeli pound', [
+			'The Israeli pound replaced the Palestine pound and was initially pegged at par to £1 sterling.',
+			"The Israeli pound retained the Palestine pound's sterling peg."
+		])
+	}
+];
+
+/**
+ * Whole-area unit conventions found by comparing the sources (World Bank, BIS and IMF, which all
+ * derive from IMF IFS) with known pegs: their figures for these years are in another unit, and
+ * multiplying by `scale` gives units of `unit`. A scale given as a year and value is the factor
+ * that makes the source's figure for that year equal the cited peg.
+ */
+export const UNIT_RESTATEMENTS: {
+	area: string;
+	years: [number, number];
+	unit: CurrencyId;
+	scale: number | { year: number; value: number };
+	note: string;
+	cite: Citation;
+}[] = [
+	{
+		// Constant 1,902.3 for 1974–81 and 2,002.4 for 1983–92: the pegs of US$3.3862 and
+		// US$3.2169 (5% lower) per dinar, both times the same factor (about 6,441).
+		area: 'IQ',
+		years: [1972, 2002],
+		unit: 'IQD',
+		scale: { year: 1985, value: 0.3109 },
+		note: 'The World Bank, BIS and IMF give Iraq’s rates from 1971 to 2002 in a later unit, about 6,441 times the dinar of the time (the official 0.3109 dinars per dollar appears as 2,002.4): divided back to dinars.',
+		cite: factbook(1990, 'Iraq', 'Iraqi dinars (ID) per US$1--0.3109 (fixed rate since 1982)')
+	},
+	{
+		area: 'LR',
+		years: [1975, 1994],
+		unit: 'LRD',
+		scale: { year: 1985, value: 1 },
+		note: 'The World Bank, BIS and IMF give Liberia’s rates from 1974 to 1994 as a constant 46.44 per dollar: the official parity of 1.00, restated in a later unit. Divided back to the parity.',
+		cite: factbook(1990, 'Liberia', 'Liberian dollars (L$) per US$1--1.00 (fixed rate since 1940)')
+	},
+	{
+		// The World Bank series runs on smoothly across 2002 (47.5 in 2001, 47.26 in 2002), which
+		// looks like a restatement into the new afghani (1,000 old), but the earlier years are the
+		// old afghani's official rate: about 40–50 per dollar while the market rate reached 21,000
+		// and then 36,000 (Wikipedia). Kept in old afghanis, not multiplied by 1,000.
+		area: 'AF',
+		years: [1955, 2001],
+		unit: 'AFA',
+		scale: 1,
+		note: 'The World Bank, BIS and IMF give Afghanistan’s rates before 2002 as the old afghani’s official rate (about 40–50 per dollar); its continuity with the new afghani in 2002 is a coincidence, not a restatement.',
+		cite: wiki('Afghan afghani', [
+			'an official exchange rate which was fixed by the major banks in the country, and a free market exchange rate',
+			'36,000 in January 2002.'
+		])
+	},
+	{
+		area: 'LA',
+		years: [1979, 1979],
+		unit: 'LAK',
+		scale: 0.01,
+		note: 'The 1979 average (367.5 per dollar) is in the liberation kip, which the new kip replaced at 100 to 1 in December 1979: divided by 100.',
 		cite: wiki(
 			'Lao kip',
 			'On 16 December 1979, the former Pathet Lao "liberation kip" was replaced by the new Lao kip at a rate of 100 to 1.'
@@ -68,6 +172,15 @@ export const FX_EXCLUDE: {
 export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; cite: Citation }[] =
 	[
 		{
+			ids: ['AFA'],
+			from: 1980,
+			to: 2001,
+			cite: wiki(
+				'Afghan afghani',
+				'the gap between the official and free-market exchange rates widened in the 1980s and during the civil war thereafter'
+			)
+		},
+		{
 			ids: ['VEB'],
 			from: 2003,
 			to: 2007,
@@ -82,6 +195,25 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			cite: wiki(
 				'Venezuelan bolívar',
 				'The central bank stuck to the pegged subsidised exchange rate until January 2018, which was overpriced so people began using parallel exchange rates despite a ban on publishing them.'
+			)
+		},
+		{
+			ids: ['IQD'],
+			from: 1989,
+			to: 1990,
+			cite: wiki(
+				'Iraqi dinar',
+				'in late 1989 the black market rate was reported at five to six times higher than the official rate'
+			)
+		},
+		{
+			ids: ['LRD'],
+			from: 1989,
+			to: 1991,
+			cite: factbook(
+				1990,
+				'Liberia',
+				'Liberian dollars (L$) per US$1--1.00 (fixed rate since 1940); unofficial parallel exchange rate of L$2.5 = US$1, January 1989'
 			)
 		},
 		{
@@ -167,6 +299,49 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 		}
 	];
 
+/**
+ * Annual averages of Reinhart and Rogoff's monthly parallel-market premium over the official rate
+ * (percent) and the official rate itself, 1946–1998, by country (ISO 3166 alpha-2). Derived once
+ * from their workbook by scripts/data/derive/parallel-premia.py into sources/parallel-premia.json.
+ */
+const PARALLEL: {
+	rows: Record<string, Record<string, [premium: number, official: number]>>;
+	dual: Record<string, number[]>;
+	dualCovered: Record<string, [number, number]>;
+} = JSON.parse(
+	readFileSync(
+		resolve(dirname(fileURLToPath(import.meta.url)), 'sources/parallel-premia.json'),
+		'utf8'
+	)
+);
+const PREMIA = PARALLEL.rows;
+
+/** A parallel premium above this marks the official rate as uncertain (C). */
+export const PREMIUM_THRESHOLD = 10;
+
+/**
+ * The note for an official rate whose parallel-market premium that year exceeded the threshold
+ * (rated C), else undefined. Applies only when `value` is that official rate (within 10% of
+ * Reinhart and Rogoff's): a market rate, or one in another unit, is left alone. `area` is the
+ * issuing country (ISO 3166 alpha-2); `value` is local units per US dollar.
+ */
+export function parallelPremium(area: string, year: number, value: number): string | undefined {
+	const row = PREMIA[area]?.[String(year)];
+	if (!row) return undefined;
+	const [p, official] = row;
+	if (p <= PREMIUM_THRESHOLD || Math.abs(Math.log(value / official)) > Math.log(1.1))
+		return undefined;
+	// Where Ilzetzki, Reinhart and Rogoff cover the year, they must also flag a dual or parallel
+	// market (Reinhart and Rogoff's premium for Argentina's 1992–93 convertibility peso isn't
+	// backed by one).
+	const covered = PARALLEL.dualCovered[area];
+	if (covered && year >= covered[0] && year <= covered[1] && !PARALLEL.dual[area]?.includes(year))
+		return undefined;
+	const band =
+		p > 100 ? 'more than double' : p > 50 ? '50–100% more' : p > 25 ? '25–50% more' : '10–25% more';
+	return `Official rate; on the parallel market a dollar cost ${band} on average that year (Reinhart and Rogoff, official and parallel exchange rates), so it may not reflect what the currency was worth. Treat as a rough guide.`;
+}
+
 export function exchangeControl(id: CurrencyId, year: number): string | undefined {
 	const e = EXCHANGE_CONTROLS.find((x) => x.ids.includes(id) && year >= x.from && year <= x.to);
 	return (
@@ -189,18 +364,7 @@ export const CALM_INFLATION = 50;
  * Index values inconsistent with their neighbours in every source we have, replaced by
  * log-linear interpolation and rated D (Rough).
  */
-export const CPI_REPAIRS: { economy: EconomyId; year: number; why: string }[] = [
-	{
-		economy: 'IT',
-		year: 1929,
-		why: 'The source shows prices rising 33% in 1929 and falling 25% in 1930, out of line with the years around it.'
-	},
-	{
-		economy: 'GR',
-		year: 1956,
-		why: 'The source shows prices falling 25% in 1956 and rising 41% in 1957, out of line with the years around it.'
-	}
-];
+export const CPI_REPAIRS: { economy: EconomyId; year: number; why: string }[] = [];
 
 export function repairCpi(e: EconomyId, points: Points): void {
 	for (const r of CPI_REPAIRS) {
@@ -221,13 +385,7 @@ export function repairCpi(e: EconomyId, points: Points): void {
  * Changes of base inside a source, hidden by our own chaining across them: the years bridging
  * the change are dropped and the year declared a break, so no price ratio spans it.
  */
-export const CPI_SPLITS: { economy: EconomyId; year: number; why: string }[] = [
-	{
-		economy: 'LS',
-		year: 1999,
-		why: 'The World Bank index for Lesotho resumes in 1999, after a gap, 37% below its 1996 level, so no ratio across the gap is reliable.'
-	}
-];
+export const CPI_SPLITS: { economy: EconomyId; year: number; why: string }[] = [];
 
 /** Apply CPI_SPLITS to `points`; returns the break years to declare. */
 export function splitCpi(e: EconomyId, points: Points): number[] {
@@ -246,13 +404,7 @@ export function splitCpi(e: EconomyId, points: Points): number[] {
  * Years whose level rests on a source rate that disagrees with the neighbouring index, without
  * a way to tell which is right: rated D (Rough) with a note.
  */
-export const CPI_DOUBTS: { economy: EconomyId; years: [number, number]; why: string }[] = [
-	{
-		economy: 'KR',
-		years: [1953, 1959],
-		why: 'These years are chained back from 1960 with Clio Infra’s rate for 1960 (−20%), which the World Bank index doesn’t bear out; they may be off by about a quarter.'
-	}
-];
+export const CPI_DOUBTS: { economy: EconomyId; years: [number, number]; why: string }[] = [];
 
 export function doubtCpi(e: EconomyId, points: Points): void {
 	for (const d of CPI_DOUBTS) {
@@ -306,6 +458,19 @@ export const EXPLAINED_MOVES: Record<string, Citation> = {
 	'fx.MMK:2012': wiki(
 		'Myanmar kyat',
 		'On 2 April 2012, the Central Bank of Myanmar announced that the value of the kyat against the US dollar would float, setting an initial rate of Ks.818/- per US dollar.'
+	),
+	// The 2001 figure is the official rate (47.5); 2002's comes from the new afghani at 1,000 old,
+	// i.e. the market rate the official one had left behind.
+	'fx.AFA:2002': wiki('Afghan afghani', [
+		'the gap between the official and free-market exchange rates widened in the 1980s and during the civil war thereafter',
+		'36,000 in January 2002.'
+	]),
+	// 1990 is the official 0.31; from 1991 the market rate (Penn World Table), which the
+	// official rate no longer tracked.
+	'fx.IQD:1991': factbook(
+		1995,
+		'Iraq',
+		'black-market rate (March 1995) US$1 = 1200 Iraqi dinars; semi-official rate US$1 = 650 Iraqi dinars'
 	),
 	'fx.VNN:1985': wiki(
 		'Vietnamese đồng',

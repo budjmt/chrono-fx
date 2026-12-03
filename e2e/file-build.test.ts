@@ -18,12 +18,14 @@ test.describe('single-file build (file://)', () => {
 		page.on('pageerror', (e) => errors.push(String(e)));
 		await page.goto(`${pathToFileURL(FILE).href}?from=DEM&fromYear=1975&to=USD&amount=50`);
 		await expect(page.getByRole('button', { name: /Source currency/ })).toContainText('DEM');
-		await expect(page.locator('.summary')).toContainText('USD (today)');
+		await expect(page.locator('.summary')).toContainText('USD at today’s prices');
 		const fonts = await page.evaluate(async () => {
 			await document.fonts.ready;
 			return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family);
 		});
-		expect(new Set(fonts)).toEqual(new Set(['Newsreader', 'IBM Plex Sans', 'IBM Plex Mono']));
+		// The page's three faces load from the file itself. (The currency-sign faces load only
+		// when a sign needs one, so they may or may not have yet.)
+		expect(fonts).toEqual(expect.arrayContaining(['Newsreader', 'IBM Plex Sans', 'IBM Plex Mono']));
 		expect(errors).toEqual([]);
 	});
 });

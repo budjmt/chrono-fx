@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CurrencyIndex } from '#lib/data/catalog.js';
-import type { Currency } from '#lib/domain/types.js';
+import type { Catalog, Currency } from '#lib/domain/types.js';
 import { snapshot } from '#lib/test/fixtures.js';
 import { ConverterState } from './converter.svelte.js';
 
@@ -98,5 +99,68 @@ describe('ConverterState', () => {
 		const s = make();
 		expect(s.methodMatters).toBe(false);
 		expect(s.alternative).toBeUndefined();
+	});
+});
+
+describe('a currency known by several codes', () => {
+	const afa = { ...currency('AFA'), validFrom: 1927, validTo: 2002, familyOf: 'AFN' };
+	const afn: Currency = {
+		...currency('AFN'),
+		validFrom: 2002,
+		eras: [
+			{ id: 'AFA', from: 1927 },
+			{ id: 'AFN', from: 2003 }
+		]
+	};
+	const withAfn = new CurrencyIndex([currency('USD'), afa, afn]);
+	const state = () => new ConverterState(withAfn, snapshot, 'en-US');
+
+	it('converts with the code of each side’s year', () => {
+		const s = state();
+		s.setCurrency('from', 'AFN');
+		expect(s.era('from')).toBe('AFN');
+		s.setYear('from', 1990);
+		expect(s.era('from')).toBe('AFA');
+		expect(s.from).toBe('AFN');
+	});
+
+	it('takes an earlier code as its currency, at that code’s last year', () => {
+		const s = state();
+		s.applyLink(new URLSearchParams('from=AFA&to=USD&amount=5'));
+		expect(s.from).toBe('AFN');
+		expect(s.fromYear).toBe(2002);
+		expect(s.era('from')).toBe('AFA');
+		// A pinned year in the link is kept.
+		s.applyLink(new URLSearchParams('from=AFA&fromYear=1980&to=USD'));
+		expect(s.fromYear).toBe(1980);
+		// Choosing the earlier code picks its currency.
+		s.setCurrency('to', 'AFA');
+		expect(s.to).toBe('AFN');
+		expect(s.toSearchParams().get('to')).toBe('AFN');
+	});
+});
+
+describe('links naming an earlier code, across the catalog', () => {
+	const catalog = JSON.parse(
+		readFileSync(new URL('../../../static/data/core/catalog.json', import.meta.url), 'utf8')
+	) as Catalog;
+	const real = new CurrencyIndex(catalog.currencies);
+	const members = catalog.currencies.filter((c) => c.familyOf);
+
+	it.each(members.map((c) => c.id))('%s converts with its own code and units', (id) => {
+		const s = new ConverterState(real, snapshot, 'en-US');
+		s.applyLink(new URLSearchParams(`from=${id}&to=USD`));
+		expect(s.from).toBe(real.get(id)!.familyOf);
+		expect(s.era('from')).toBe(id);
+	});
+
+	it('moves a year outside the code’s own into them, and says so', () => {
+		const s = new ConverterState(real, snapshot, 'en-US');
+		const problems = s.applyLink(new URLSearchParams('from=TRL&fromYear=2010&to=USD'));
+		expect(s.fromYear).toBe(2004);
+		expect(s.era('from')).toBe('TRL');
+		expect(problems).toEqual([
+			{ kind: 'code-year', side: 'from', code: 'TRL', asked: 2010, years: '1922–2004', used: 2004 }
+		]);
 	});
 });

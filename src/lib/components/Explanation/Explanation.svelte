@@ -7,6 +7,8 @@
 	import { displayCode as dc } from '#lib/data/catalog.js';
 	import { formatDate } from '#lib/domain/period.js';
 	import { formatAmount } from '#lib/format/number.js';
+	import { resultSummary, stepReasons, type WhyContext } from '#lib/format/why.js';
+	import WhyList from '#lib/components/primitives/WhyList.svelte';
 
 	interface Props {
 		steps: Step[];
@@ -20,6 +22,17 @@
 	}
 
 	let { steps, tier, sources, economies = {}, caution, locale }: Props = $props();
+
+	let open = $state(false);
+	const why: WhyContext = {
+		sourceName: (id) => sourceName(id),
+		economyName: (id) => economyName(id)
+	};
+	const asResult = $derived({ ok: true as const, amount: 0, factor: 1, steps, tier });
+	const weakest = $derived(
+		steps.flatMap((s, i) => (s.tier === tier && s.operation !== 'identity' ? [i + 1] : []))
+	);
+	const summary = $derived(resultSummary(asResult, why));
 
 	const tierColor = (t: Tier) => `var(--tier-${t.toLowerCase()})`;
 	/** Bold the weakest steps only when the steps' tiers actually differ. */
@@ -71,16 +84,21 @@
 </script>
 
 {#snippet cites(ids: string[])}
-	<!-- APA: several works in one parenthetical, separated by semicolons. -->
-	{@const cited = ids.filter((id) => sourceRef(id))}
-	{#if cited.length}({#each cited as id, i (id)}{#if i > 0};&nbsp;{/if}<a
-				class="cite"
-				href="#{anchor(id)}"
-			>
-				{inText(sourceRef(id)!)}
-			</a>{/each}){/if}{#each ids.filter((id) => !sourceRef(id)) as id (id)}&nbsp;{sourceName(
-			id
-		)}{/each}
+	<!-- APA: several works in one parenthetical, separated by semicolons. The US dollar's own
+	     rate (1 by definition) is not a work to cite. -->
+	{@const shown = ids.filter((id) => id !== 'definition')}
+	{@const cited = shown.filter((id) => sourceRef(id))}
+	{#if cited.length}<span class="cites">
+			({#each cited as id, i (id)}{#if i > 0};&nbsp;{/if}<a class="cite" href="#{anchor(id)}">
+					{inText(sourceRef(id)!)}
+				</a>{/each})
+		</span>{/if}{#each shown.filter((id) => !sourceRef(id)) as id (id)}&nbsp;{sourceName(id)}{/each}
+{/snippet}
+
+{#snippet stepBadge(step: Step, i: number)}
+	<TierBadge tier={step.tier} subject="step {i + 1}">
+		<WhyList lead="Rated by:" reasons={stepReasons(step, why)} />
+	</TierBadge>
 {/snippet}
 
 {#snippet adjustments(notes: string[] | undefined)}
@@ -94,106 +112,132 @@
 	{/if}
 {/snippet}
 
-<details class="explanation" style:--tier-c-acc={tierColor(tier)}>
-	<summary>
-		<span class="title">How this was calculated</span>
+<section class="explanation" style:--tier-c-acc={tierColor(tier)}>
+	<!-- A disclosure button rather than <details>: the rating beside it is a button too, and
+	     buttons can't nest. -->
+	<div class="header">
+		<h2 class="title">
+			<button
+				type="button"
+				class="toggle"
+				aria-expanded={open}
+				aria-controls="explanation-steps"
+				onclick={() => (open = !open)}
+			>
+				<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
+					<path d="M5 2.5 11 8l-6 5.5z" />
+				</svg>
+				<span class="label">How this was calculated</span>
+			</button>
+		</h2>
 		<span class="status">
 			{#if caution}<span class="caution" style:--t="var(--tier-{tier.toLowerCase()})">
 					{caution}
 				</span>{/if}
-			<TierBadge {tier} />
+			<TierBadge {tier} subject="this result">
+				<WhyList
+					lead="A result is only as reliable as its weakest step{weakest.length > 1
+						? 's'
+						: ''} (here {weakest.join(', ')}):"
+					reasons={summary}
+				/>
+			</TierBadge>
 		</span>
-	</summary>
-	<ol>
-		{#each steps as step, i (i)}
-			<li
-				style:--step-tier={tierColor(step.tier)}
-				class:weakest={mixed && step.tier === tier}
-				title={step.tier === tier && mixed ? 'Lowest-confidence step' : undefined}
-			>
-				{#if step.operation === 'fx'}
-					<p>
-						Convert <span class="ccy">{dc(step.from)}</span> →
-						<span class="ccy">{dc(step.to)}</span>
-						at
-						{step.period === 'current' ? 'the current' : `the ${step.period.year} average`} rate:
-						<code>1 {dc(step.from)} = {fmtRate(step.rate)} {dc(step.to)}</code>
-						{#if step.via}<span class="muted">(cross rate via {step.via})</span>{/if}
-					</p>
-					<p class="meta">
-						{@render cites(step.sources)}{#if step.date}, observed <time
-								datetime={step.date}
-								title={step.date}
-							>
-								{formatDate(step.date, locale)}
-							</time>{/if}
-						<TierBadge tier={step.tier} />
-					</p>
-					{@render adjustments(step.notes)}
-				{:else if step.operation === 'inflate'}
-					<p>
-						{step.factor >= 1 ? 'Inflate' : 'Deflate'} by {economyName(step.economy)} consumer prices,
-						<strong>{step.fromYear} → {step.toYear}</strong>:
-						<code>× {fmtRate(step.factor)}</code>
-					</p>
-					<p class="meta">
-						{@render cites(step.sources)}
-						<TierBadge tier={step.tier} />
-					</p>
-					{@render adjustments(step.notes)}
-					{#if step.latest}
-						<p class="note">{step.toYear} is the latest year with price data.</p>
-					{/if}
-					{#if step.interpolated.length}
-						<p class="note">
-							Interpolated across a gap in the data for {andList(step.interpolated)}.
+	</div>
+	<div id="explanation-steps" hidden={!open}>
+		<ol>
+			{#each steps as step, i (i)}
+				<li
+					style:--step-tier={tierColor(step.tier)}
+					class:weakest={mixed && step.tier === tier}
+					title={step.tier === tier && mixed ? 'Lowest-confidence step' : undefined}
+				>
+					{#if step.operation === 'fx'}
+						<p>
+							Convert <span class="ccy">{dc(step.from)}</span> →
+							<span class="ccy">{dc(step.to)}</span>
+							at
+							{step.period === 'current' ? 'the current' : `the ${step.period.year} average`} rate:
+							<code>1 {dc(step.from)} = {fmtRate(step.rate)} {dc(step.to)}</code>
+							{#if step.via}<span class="muted">(cross rate via {step.via})</span>{/if}
 						</p>
-					{/if}
-					{#if step.proxy}
-						<p class="note">
-							{economyName(step.economy)} stands in for the whole currency union here.
-						</p>
-					{/if}
-				{:else if step.operation === 'redenominate'}
-					<p>
-						{step.link.from === step.from ? 'Redenominate' : 'Express in'}
-						<span class="ccy">{dc(step.from)}</span> → <span class="ccy">{dc(step.to)}</span> at the
-						fixed ratio
-						<code>{ratio(step.from, step.to, step.rate)}</code>
-						<span class="muted">
-							(<time datetime={step.link.date} title={step.link.date}>
-								{formatDate(step.link.date, locale)}
-							</time>)
-						</span>
-					</p>
-					<p class="meta">
-						{#if linkRef(step.link)}
-							(<a class="cite" href="#{anchor(linkKey(step.link))}">
-								{inText(linkRef(step.link)!)}
-							</a>{#each step.link.seeAlso ?? [] as extra (extra.url ?? extra.title)};&nbsp;<a
-									class="cite"
-									href="#{anchor(extra.url ?? extra.title)}"
+						<p class="meta">
+							{@render cites(step.sources)}{#if step.date}, observed <time
+									datetime={step.date}
+									title={step.date}
 								>
-									{inText(extra)}
-								</a>{/each})
-						{:else}
-							{step.link.citation}
+									{formatDate(step.date, locale)}
+								</time>{/if}
+							{@render stepBadge(step, i)}
+						</p>
+						{@render adjustments(step.notes)}
+					{:else if step.operation === 'inflate'}
+						<p>
+							{step.factor >= 1 ? 'Inflate' : 'Deflate'} by {economyName(step.economy)} consumer prices,
+							<strong>{step.fromYear} → {step.toYear}</strong>:
+							<code>× {fmtRate(step.factor)}</code>
+						</p>
+						<p class="meta">
+							{@render cites(step.sources)}
+							{@render stepBadge(step, i)}
+						</p>
+						{@render adjustments(step.notes)}
+						{#if step.latest}
+							<p class="note">{step.toYear} is the latest year with price data.</p>
 						{/if}
-						<TierBadge tier={step.tier} />
-					</p>
-					{#if step.link.note}<p class="note">{step.link.note}</p>{/if}
-				{:else if step.operation === 'identity'}
-					<p>
-						Same currency (<span class="ccy">{dc(step.currency)}</span>) — no conversion needed.
-					</p>
-				{/if}
-			</li>
-		{/each}
-	</ol>
-	{#if references.length}
-		<div class="refs"><ReferenceList entries={references} /></div>
-	{/if}
-</details>
+						{#if step.interpolated.length}
+							<p class="note">
+								Interpolated across a gap in the data for {andList(step.interpolated)}.
+							</p>
+						{/if}
+						{#if step.proxy}
+							<p class="note">
+								{economyName(step.economy)} stands in for the whole currency union here.
+							</p>
+						{/if}
+					{:else if step.operation === 'redenominate'}
+						<p>
+							{step.link.from === step.from ? 'Redenominate' : 'Express in'}
+							<span class="ccy">{dc(step.from)}</span> → <span class="ccy">{dc(step.to)}</span> at
+							the fixed ratio
+							<code>{ratio(step.from, step.to, step.rate)}</code>
+							<span class="muted">
+								(<time datetime={step.link.date} title={step.link.date}>
+									{formatDate(step.link.date, locale)}
+								</time>)
+							</span>
+						</p>
+						<p class="meta">
+							{#if linkRef(step.link)}
+								<span class="cites">
+									(<a class="cite" href="#{anchor(linkKey(step.link))}">
+										{inText(linkRef(step.link)!)}
+									</a>{#each step.link.seeAlso ?? [] as extra (extra.url ?? extra.title)};&nbsp;<a
+											class="cite"
+											href="#{anchor(extra.url ?? extra.title)}"
+										>
+											{inText(extra)}
+										</a>{/each})
+								</span>
+							{:else}
+								{step.link.citation}
+							{/if}
+							{@render stepBadge(step, i)}
+						</p>
+						{#if step.link.note}<p class="note">{step.link.note}</p>{/if}
+					{:else if step.operation === 'identity'}
+						<p>
+							Same currency (<span class="ccy">{dc(step.currency)}</span>) — no conversion needed.
+						</p>
+					{/if}
+				</li>
+			{/each}
+		</ol>
+		{#if references.length}
+			<div class="refs"><ReferenceList entries={references} /></div>
+		{/if}
+	</div>
+</section>
 
 <style>
 	.explanation {
@@ -202,20 +246,49 @@
 		border-radius: var(--radius-sm);
 		background: var(--surface-2);
 	}
-	summary {
+	.header {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.5rem;
-		padding: 0.6rem 0.9rem;
-		cursor: pointer;
+		padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+	}
+	.title {
+		flex: none;
+		margin: 0;
+		font: inherit;
+	}
+	.toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.25rem 0.5rem;
+		border: 0;
+		background: none;
+		color: inherit;
 		font-family: var(--serif);
 		font-size: 1.05rem;
 		font-weight: 600;
-		list-style: none;
+		cursor: pointer;
 	}
-	summary::-webkit-details-marker {
-		display: none;
+	/* Centre the words by their capitals, not the serif's tall line box. */
+	.toggle .label {
+		line-height: 1;
+		text-box: trim-both cap alphabetic;
+	}
+	.toggle:hover {
+		color: var(--accent);
+	}
+	.chevron {
+		width: 1.15rem;
+		height: 1.15rem;
+		flex: none;
+		fill: var(--tier-c-acc, var(--accent-2));
+		transition: transform 0.15s;
+	}
+	.toggle[aria-expanded='true'] .chevron {
+		transform: rotate(90deg);
 	}
 	/* The status sits beside the title and takes the remaining width; a long caution wraps inside
 	   its own box rather than pushing the whole status onto a new line. */
@@ -226,12 +299,6 @@
 		align-items: center;
 		gap: 0.6rem;
 		min-width: 0;
-	}
-	.title {
-		flex: none;
-	}
-	summary {
-		flex-wrap: wrap;
 	}
 	@media (max-width: 36rem) {
 		/* Title and badge share the first row; the caution takes a row of its own. */
@@ -253,8 +320,7 @@
 		background: color-mix(in srgb, var(--t, var(--tier-c)) 12%, var(--surface));
 		padding: 0.1rem 0.45rem;
 		border-left: 3px solid var(--t, var(--tier-c));
-		max-width: 28rem;
-		text-wrap: balance;
+		white-space: nowrap;
 		text-align: left;
 	}
 	.cite {
@@ -283,20 +349,6 @@
 	.adjusted ul {
 		margin: 0.15rem 0 0;
 		padding-left: 1rem;
-	}
-	summary > span:first-child::before {
-		content: '▸';
-		display: inline-block;
-		width: 1.1em;
-		color: var(--tier-c-acc, var(--accent-2));
-		font-family: var(--font);
-		transition: transform 0.15s;
-	}
-	details[open] summary > span:first-child::before {
-		transform: rotate(90deg);
-	}
-	summary:hover > span:first-child {
-		color: var(--accent);
 	}
 	ol {
 		margin: 0;

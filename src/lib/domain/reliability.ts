@@ -1,4 +1,4 @@
-import type { Tier } from './types.js';
+import type { ConversionResult, Tier } from './types.js';
 
 export const TIERS: readonly Tier[] = ['A', 'B', 'C', 'D'];
 
@@ -6,7 +6,16 @@ export const TIERS: readonly Tier[] = ['A', 'B', 'C', 'D'];
  * What each tier means, and where it is applied (README §6.3). The labels describe the
  * evidence behind a value, so they fit data series, currency changes and adjustments alike.
  */
-export const TIER_INFO: Record<Tier, { label: string; description: string; usedFor: string[] }> = {
+export const TIER_INFO: Record<
+	Tier,
+	{
+		label: string;
+		description: string;
+		/** A one-line warning shown beside results at this level. */
+		caution?: string;
+		usedFor: string[];
+	}
+> = {
 	A: {
 		label: 'Official',
 		description: 'From an official body or a legal instrument.',
@@ -30,6 +39,7 @@ export const TIER_INFO: Record<Tier, { label: string; description: string; usedF
 	C: {
 		label: 'Uncertain',
 		description: 'Estimated, assumed, proxied or ambiguous. Treat with caution.',
+		caution: 'Estimated: treat with caution',
 		usedFor: [
 			'Data before 1900 from Clio Infra.',
 			'The synthetic euro-area price index before 1990.',
@@ -43,6 +53,7 @@ export const TIER_INFO: Record<Tier, { label: string; description: string; usedF
 		label: 'Rough',
 		description:
 			'Interpolated, unverified, or an annual average during hyperinflation. An order of magnitude only.',
+		caution: 'Order of magnitude only',
 		usedFor: [
 			'Years in which prices more than doubled: an annual average is a poor guide to any date within the year.',
 			'Price-index values interpolated across a gap of up to five years (none at present).',
@@ -60,4 +71,22 @@ export function worstTier(tiers: Iterable<Tier>): Tier {
 
 export function isAtLeast(tier: Tier, minimum: Tier): boolean {
 	return TIERS.indexOf(tier) <= TIERS.indexOf(minimum);
+}
+
+/**
+ * Which of two results is more reliable (negative: `a`; positive: `b`; 0: equally), for the
+ * "most reliable" method (F9). A result beats a failure; then the better worst tier wins; then,
+ * below tier A, fewer steps at that worst tier. Results resting only on official (A) data are
+ * equally reliable.
+ */
+export function compareReliability(a: ConversionResult, b: ConversionResult): number {
+	if (!a.ok || !b.ok) return (a.ok ? 0 : 1) - (b.ok ? 0 : 1);
+	const byTier = TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier);
+	if (byTier || a.tier === 'A') return byTier;
+	return stepsAt(a, a.tier) - stepsAt(b, b.tier);
+}
+
+/** How many of a result's steps are rated `tier`. */
+export function stepsAt(r: ConversionResult, tier: Tier): number {
+	return r.ok ? r.steps.filter((s) => s.tier === tier).length : 0;
 }

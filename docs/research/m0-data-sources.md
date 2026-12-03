@@ -163,6 +163,141 @@ Still missing:
 - **Iraq 1988–89:** no published index was found. The Central Statistical Organization's _Annual Abstract of Statistics_ for those years isn't online.
 - **Djibouti 1988:** not in the UN _Statistical Yearbook_, the _African Statistical Yearbook_, ILOSTAT or the IMF's 1996 _Statistical Annex_, which starts its index at 1989 = 100. Even with 1988, the World Bank's 1979–87 run would still need linking to the expatriate index. Its base is undocumented, and it may be a different index altogether.
 
+### Data backlog, first pass (2026-11-30)
+
+Closed from `docs/research/data-backlog.md`:
+
+- **Iraq and Liberia exchange rates.** The World Bank, BIS and IMF all give Iraq from 1971 and Liberia
+  from 1974 in a later unit: the official pegs times a constant (about 6,441 for Iraq, 46.44 for
+  Liberia). Iraq's constant runs exactly through both pegs (US$3.3862, then 5% lower at US$3.2169), so
+  the values are recoverable. The CIA World Factbook (public domain; Project Gutenberg texts, cached
+  and quote-checked like Wikipedia) gives the pegs and the parallel rates. Restored: Iraq 1972–1990
+  (C from 1989, when the black market paid five to six times the official rate) and Liberia 1975–1991
+  (C from 1989: L$2.5 per dollar on the parallel market). Still excluded as nominal: Iraq 1991–2002
+  (black market 1,200 per dollar in March 1995, 3,000 by late 1995) and Liberia 1992–1994 (market 7
+  per dollar in January 1992, 50 by October 1995). Liberia 1995–97 are market rates (the Factbook's
+  L$50 in October 1995 matches) and are kept. The 1971 (Iraq) and 1974 (Liberia) figures mix the two
+  units and stay out. Mechanism: `UNIT_RESTATEMENTS` in `scripts/data/curation.ts`.
+- **Lao kip 1979:** 367.5 liberation kip per dollar, divided by the 100:1 reform of December 1979.
+- **Israeli pound 1948–49:** the pound sterling's rate, since the Israeli pound kept the Palestine
+  pound's sterling peg until 1954 (`FX_PEGS`, rated B).
+- **Greece 1955–57 and South Korea 1952–59 prices:** UN _Statistical Yearbook 1961_, table 162
+  (record 3845693), replacing Clio Infra's figures. Greece (Athens) chains to Clio at 1954 and 1958
+  within 0.5%, which confirms the error was only in the three years between. Korea (Seoul, rent
+  excluded before 1955) chains to the World Bank at 1960; prices fell 3% in 1958 and rose 8% in 1960,
+  not the −20% Clio gives for 1960. Both rated B; the D ratings are gone.
+- **Euro conversion rates** are cited to Council Regulation (EC) No 2866/98, art. 1, and to the
+  regulation amending it for each later member, all checked against the texts (fetched through the
+  EU Publications Office's Cellar interface; EUR-Lex itself serves a bot challenge).
+- **IMF Annual Report 1965, Table 46,** checked in the saved PDF: Trinidad and Tobago, February 10,
+  1965, 1.71429 per dollar, p. 107, as cited.
+
+### Data backlog, second pass (2026-11-30)
+
+From the documents saved by hand to `.cache/sources/` (FRASER and the National Library of Scotland
+refuse automated clients):
+
+- **Bahamian pound start year:** 1838. Chalmers, _A History of Currency in the British Colonies_
+  (1893), p. 165: in November 1838 the Bahamas legislature enacted "that sterling should thenceforth be
+  the local money of account". Before that the islands counted in Bahama currency (8s. currency = $1 =
+  4s. 2d. sterling), so an open start had treated pre-1838 pounds as sterling.
+- **Reichsmark 1924 and 1941:** Federal Reserve, _Banking and Monetary Statistics_ (1943), table 173,
+  p. 671 (`fed-bms-1943`). 1924: 0.0230 cents per billion paper marks through Oct. 28 (23.0 cents per
+  reichsmark at the legal 10¹²:1) and 23.8008 cents per reichsmark from Oct. 29, weighted by days:
+  4.32 per dollar. 1941: 39.9676 cents, from quotations through June 14: 2.50 per dollar. Both B.
+  Building these exposed an ordering bug: the automatic check that drops a currency's Clio series when
+  it disagrees with higher-priority sources ran before the curated exclusions, so Clio's two bad
+  years (the only overlaps) condemned its good 1925–40. Exclusions now apply first.
+- **EUA→ECU raised to A.** Council Regulation (EEC) No 3180/78, art. 1, defines the ECU from
+  1 January 1979 as 0.828 DM, 0.0885 £, 1.15 FF, 109 Lit, 0.286 HFL, 3.66 BF, 0.14 LF, 0.217 DKr and
+  0.00759 IR£: exactly the amounts Council Decision 75/250/EEC, art. 1, set for the European unit of
+  account. The ECU was the EUA renamed, so 1:1 by definition (Regulation 3308/80 then replaced "European
+  unit of account" by "ECU" throughout Community law). The link's date moves from 13 March (the EMS) to
+  1 January 1979, the date the regulation gives.
+- **Italy 1929 prices:** League of Nations _Statistical Year-Book 1931/32_, table 135 a), p. 317, Milan
+  cost of living: 530, 545, 530 (1928–30), replacing the interpolated D value; chained at 1928 and 1930.
+- **Colombia 1938–43 prices:** _Statistical Year-Book 1942/44_, table 95, p. 196, Bogotá: Clio Infra
+  follows the same index but leaves 1941 blank (taken as 0%); the yearbook shows −1.3%. 1944/1937 agrees
+  within 0.4%. Rated B.
+- **Egypt 1921–38 prices:** Clio Infra follows the Cairo cost-of-living index (base Jan. 1913–July 1914)
+  to 1920 and from 1939, but falls far below it in between (1930: 86 on 1914 = 100, against 148). The
+  run is replaced from three yearbooks: 1931/32 table 135 a), p. 316 (1914 = 100, 1920–29); 1938/39
+  table 122, p. 234 (1929 = 100, one decimal, 1929–38); and 1942/44 table 95, p. 196 (whole numbers,
+  87 for both 1938 and 1939, so 1939 is taken as no change). The 1931/32 yearbook's 1931 average (121)
+  is a misprint: its months run 134–142 and the 1932/33 yearbook (table 125, p. 270) prints 138, matching
+  the 1938/39 table's 91.4. The run is chained at 1939 only, and Clio's values up to 1920 are moved
+  (×0.667) to join it at 1920; their year-to-year changes are unchanged (Clio's 1914–20 matches the
+  yearbook, 236 against 237). A both-ends chain is impossible: across 1920–39 the two disagree by 50%.
+  The yearbook's 1939–44 changes match Clio's within 3%. New build option: `chain: 'end'` in
+  `YEARBOOK_CPI`. Rated B (Cairo only).
+- **Colombia 1924–31 prices:** 1931/32 table 135 a), p. 316, 16 towns, 1923 = 100: 100, 102, 125, 112,
+  117, 112, 87, 76 (1924–31), where Clio Infra rises 3% overall. Chained at 1923. The series was
+  discontinued (absent from the 1932/33 yearbook on), and the Bogotá index starts in 1937, so nothing
+  covers 1932–36: those years stay Clio's (C), and the join implies a 10% rise in 1932, which is doubtful
+  during the depression. 1930 is rated D automatically (a 22% fall; the yearbook's months show it,
+  95 in January to 79 in December, but no cited event explains it).
+- **Not in the yearbooks:** a Siam cost-of-living series, and an Austrian one after the 1938 annexation.
+
+### Data backlog, third pass (2026-11-30)
+
+- **Rhodesia 1926–79 prices (was: none).** No database has Rhodesian prices before 1980 except Clio
+  Infra, and its rates had only been reachable by chaining back from the World Bank's 2009 start through
+  the 2008 hyperinflation. The League of Nations _Statistical Year-Book 1942/44_, table 95, p. 196, gives
+  Southern Rhodesia (6 towns, 1929 = 100, original base Aug. 1939) for 1929–44; it seeds the series
+  (new `seed` option), and Clio's rates extend it to 1979 and back to 1926. Food, fuel and light, and
+  rent only until June 1941; all items from July 1941. The 1938/39 yearbook's provisional 1938 (89.0) is
+  revised to 89.8. Clio's 1930s changes differ from the index (1938: −2.9% against +2.6%) but from 1939
+  agree closely, and its 1972–79 rise (1.80×) is within 2% of the UN _Statistical Yearbook 1981_,
+  table 37, p. 176 (1.84×; footnote: European households only). 1980 on stays deferred (M6).
+- **Hungarian pengő (was: not in the catalog; no index before 1946).** Added `X-HUP` (1 Jan 1927 –
+  31 July 1946, Wikipedia) with a link to the forint at 4×10²⁹ (B). The Budapest cost-of-living index
+  (food, fuel and light, clothing, rent; base 1913) comes from the 1942/44 yearbook, table 95, p. 198
+  (1929–43, 1929 = 100) and the 1931/32 yearbook, table 135 a), p. 317 (1925–29, chained at 1929);
+  Clio Infra, which follows the same index within about a point a year, extends it to 1924 and 1944.
+  1945 (Clio: +21,616%) is left out and 1946 is a declared break (new `separate` option), so pengő
+  conversions work within 1924–44 and are unavailable across the hyperinflation. Exchange rates for
+  1927–41 come from Clio Infra automatically.
+- **Lesotho 1997–98 (was: dropped, with a break at 1999).** The IMF World Economic Outlook is one series
+  from 1980 whose yearly changes match the World Bank's within 2.4 points (1991–96) and 0.4 (1999–2004);
+  it rises 26% over 1996–99 where the World Bank index resumes 37% lower, so that drop is a change of
+  base. 1997–98 now come from the WEO chained at 1999, with the World Bank years before moved (×0.495)
+  to join it at 1996; the break is gone. The World Bank's 2001 (−9.6%, then +33.8%) is replaced by the
+  WEO's (+8.0%, +12.2%), chained at 2000 and 2002, where the two agree within 0.2%.
+
+### Data backlog, fourth pass (2026-12-01)
+
+- **Exchange controls from data.** Reinhart and Rogoff's workbook _Exchange Rates (Official and Parallel)_
+  (carmenreinhart.com; monthly official and parallel rates and the premium, 93 countries, 1946–1998) and
+  Ilzetzki, Reinhart and Rogoff's _Unified market analysis 1946–2021_ (monthly 0/1 flags for a dual,
+  multiple or parallel market). `scripts/data/derive/parallel-premia.py` reduces them to annual averages
+  (years with 6+ months) in `scripts/data/sources/parallel-premia.json` (the .xls needs xlrd, so the
+  build reads the derived table). Rule (`parallelPremium`, `scripts/data/curation.ts`): rate C when the
+  premium is over 10%, the value shown is within 10% of their official rate (so market rates and values
+  in another unit are left alone, e.g. Liberia 1995–98), the value comes from an official-rate source
+  (World Bank, BIS, IMF, IMF par values, Clio from 1950; not the Fed's New York quotations), and, where
+  the unified-market file covers the year, it flags a dual market. The flag alone (any dual or parallel
+  market, however small the gap) marks about 45% of country-years before 1990, including the UK's
+  1946–79 investment-currency market, so it only confirms. Result: 1,245 currency-years rated C, e.g.
+  sterling and the Deutsche Mark 1950–52, the yen and the peseta 1950–59, the Indian rupee most years
+  1950–92, the Iraqi dinar 1970–90. The note bands the premium (10–25%, 25–50%, 50–100%, more than
+  double) so neighbouring years share a note.
+- **Afghan afghani units.** The World Bank series runs on smoothly across the 2002 redenomination (47.5
+  in 2001, 47.26 in 2002), which the unit check read as a restatement, so 1955–2001 were multiplied by
+  1,000 (17,197 per dollar in 1961). The earlier figures are the old afghani's official rate; the market
+  rate reached 21,000 and then 36,000 by January 2002 (Wikipedia, "Afghan afghani"), and the new afghani
+  replaced 1,000 old. Fixed with a cited unit entry (`UNIT_RESTATEMENTS`), 1980–2001 rated C (exchange
+  controls, quoted), and the 2002 jump explained. Found through the review page's sample values ($1 in
+  each currency and year).
+
+- **Iraq 1991–2002 exchange rates.** The official rate (0.31 dinars per dollar) was nominal after the
+  Gulf War, so those years had been removed. The Penn World Table 11.0's `xr` ("exchange rate,
+  market+estimated", on FRED as XRNCUSIQA618NRUG, public domain with citation) gives market rates in the
+  dinar of the time: 10, 21, 74, 458, 1,674, 1,170, 1,471, 1,620, 1,972, 2,394, 1,929, 1,957 (1991–2002),
+  joining the World Bank's 2,134 for 2003. Rated C (partly estimated; D where prices more than doubled).
+  The 1990→1991 jump is explained by the CIA World Factbook's black-market quote. The new source skips
+  Iraq's IFS-derived unit rule (`areaUnits: false`), and `FX_EXCLUDE` keeps it while dropping the official
+  figures. PWT's Liberia series is the 1.00 parity throughout, so Liberia 1992–94 stays open.
+
 ### How each source reports units (found while building M2)
 
 `scripts/data/build-history.ts` stores every exchange rate in the currency actually in use that year. The sources follow different conventions, and each one breaks its own:

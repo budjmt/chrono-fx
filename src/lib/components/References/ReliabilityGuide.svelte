@@ -15,7 +15,7 @@
 		<dl>
 			{#each TIERS as t (t)}
 				<div class="tier">
-					<dt><TierBadge tier={t} /></dt>
+					<dt><TierBadge tier={t} plain /></dt>
 					<dd>
 						<p>{TIER_INFO[t].description}</p>
 						<ul>

@@ -1,31 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
-import type { RateSnapshot } from '../src/lib/domain/types.js';
-
-const bundled = JSON.parse(
-	readFileSync(new URL('../static/data/rates/latest.json', import.meta.url), 'utf8')
-) as RateSnapshot;
-
-const PROVIDERS = /api\.frankfurter\.dev|cdn\.jsdelivr\.net|currency-api\.pages\.dev/;
-
-/**
- * Deterministic live rates: Frankfurter answers with the bundled rates, except EUR = 0.5 so
- * the live value is distinguishable; the other providers are unreachable.
- */
-async function stubLiveRates(page: Page, omit: string[] = []) {
-	await page.route(PROVIDERS, (route) => {
-		if (!route.request().url().includes('frankfurter')) return route.abort();
-		const body = Object.entries(bundled.rates)
-			.filter(([quote]) => quote !== 'USD' && !omit.includes(quote))
-			.map(([quote, r]) => ({
-				date: '2026-11-28',
-				base: 'USD',
-				quote,
-				rate: quote === 'EUR' ? 0.5 : r.perUsd
-			}));
-		return route.fulfill({ json: body });
-	});
-}
+import { expect, test } from '@playwright/test';
+import { copyLink, PROVIDERS, stubLiveRates } from './helpers.js';
 
 test.describe('converter (M1)', () => {
 	test.beforeEach(async ({ page }) => stubLiveRates(page));
@@ -38,13 +12,15 @@ test.describe('converter (M1)', () => {
 		await expect(page.getByText(/^Rates: /)).toBeVisible();
 	});
 
-	test('picks a currency by search and updates the URL', async ({ page }) => {
+	test('picks a currency by search; the URL changes only on "Copy link"', async ({ page }) => {
 		await page.goto('/');
 		await page.getByRole('button', { name: /Target currency/ }).click();
 		const search = page.getByRole('combobox', { name: 'Search currencies' });
 		await search.fill('yen');
 		await search.press('Enter');
 		await expect(page.getByRole('button', { name: /Target currency/ })).toContainText('JPY');
+		await expect(page).not.toHaveURL(/to=JPY/);
+		await copyLink(page);
 		await expect(page).toHaveURL(/to=JPY/);
 	});
 
@@ -54,12 +30,14 @@ test.describe('converter (M1)', () => {
 		await expect(page.getByRole('button', { name: /Source currency/ })).toContainText('GBP');
 		const target = page.getByLabel('Amount in US Dollar');
 		await target.fill('50');
+		await copyLink(page);
 		await expect(page).toHaveURL(/toAmount=50/);
 		const source = page.getByLabel('Amount in British Pound');
 		await expect(source).not.toHaveValue('10');
 
 		await page.getByRole('button', { name: 'Swap source and target' }).click();
 		await expect(page.getByLabel('Amount in US Dollar')).toHaveValue('50');
+		await copyLink(page);
 		await expect(page).toHaveURL(/from=USD&to=GBP&amount=50/);
 	});
 
@@ -71,7 +49,7 @@ test.describe('converter (M1)', () => {
 
 	test('explains the calculation', async ({ page }) => {
 		await page.goto('/?from=EUR&to=GBP&amount=1');
-		await page.locator('.explanation summary').click();
+		await page.locator('.explanation .toggle').click();
 		await expect(page.getByText(/cross rate via USD/)).toBeVisible();
 	});
 
@@ -104,9 +82,9 @@ test.describe('time dimension (M2)', () => {
 
 	test('restores a pinned conversion and explains it step by step', async ({ page }) => {
 		await page.goto('/?from=DEM&fromYear=1975&to=USD&toYear=2020&amount=100');
-		await expect(page.locator('.summary')).toContainText('DEM (1975)');
-		await expect(page.locator('.summary')).toContainText('USD (2020)');
-		await page.locator('.explanation summary').click();
+		await expect(page.locator('.summary')).toContainText('DEM at 1975 prices');
+		await expect(page.locator('.summary')).toContainText('USD at 2020 prices');
+		await page.locator('.explanation .toggle').click();
 		const steps = page.locator('.explanation li');
 		await expect(steps.nth(0)).toContainText('Germany consumer prices');
 		await expect(steps.nth(1)).toContainText('1 EUR = 1.95583 DEM');
@@ -119,12 +97,15 @@ test.describe('time dimension (M2)', () => {
 	test('pins a year and keeps it in the URL', async ({ page }) => {
 		await page.goto('/?from=USD&to=EUR&amount=100');
 		await page.getByRole('button', { name: 'Pin a year for the source amount' }).click();
+		await copyLink(page);
 		await expect(page).toHaveURL(/fromYear=1990/);
 		const year = page.getByRole('textbox', { name: 'Year for the source amount' });
 		await year.fill('1970');
+		await copyLink(page);
 		await expect(page).toHaveURL(/fromYear=1970/);
-		await expect(page.locator('.summary')).toContainText('USD (1970)');
+		await expect(page.locator('.summary')).toContainText('USD at 1970 prices');
 		await page.getByRole('button', { name: /Unpin the source year/ }).click();
+		await copyLink(page);
 		await expect(page).not.toHaveURL(/fromYear/);
 	});
 
@@ -141,6 +122,7 @@ test.describe('time dimension (M2)', () => {
 		const before = await page.locator('.summary strong').innerText();
 		await expect(page.getByText(/The other method gives/)).toBeVisible();
 		await page.getByRole('radio', { name: 'Convert, then inflate' }).check();
+		await copyLink(page);
 		await expect(page).toHaveURL(/method=cti/);
 		await expect(page.locator('.summary strong')).not.toHaveText(before);
 	});
@@ -161,20 +143,22 @@ test.describe('time dimension (M2)', () => {
 		await expect(page.getByRole('option', { name: /Croatian Kuna/ })).toBeVisible();
 	});
 
-	test('describes each year by what the conversion actually needs (U2)', async ({ page }) => {
+	test('shades each year by its own side’s data (U2)', async ({ page }) => {
 		// 1886 has Swiss prices but no franc exchange rate: fine when converting to today...
 		await page.goto('/?from=CHF&fromYear=1886&to=USD&amount=100');
 		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1886');
-		await expect(page.locator('.summary')).toContainText('USD (today)');
-		// ...but not when the other side is also pinned to 1886, which needs that rate.
+		await expect(page.locator('.summary')).toContainText('USD at today’s prices');
+		// ...but not when the other side is also pinned to 1886, which needs that rate. Each
+		// slider is shaded by its own side's data, so the source's shading doesn't change; the
+		// result says what is missing.
 		await page.goto('/?from=CHF&fromYear=1886&to=USD&toYear=1886&amount=100');
-		await expect(page.locator('#from-pin-range')).toContainText('No data for 1886');
+		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1886');
 		await expect(page.locator('.result')).toContainText(/No 1886 exchange rate/);
 	});
 
 	test('keeps references when both sides are pinned', async ({ page }) => {
 		await page.goto('/?from=DEM&fromYear=1975&to=USD&toYear=2020&amount=100');
-		await page.locator('.explanation summary').click();
+		await page.locator('.explanation .toggle').click();
 		await expect(page.locator('.explanation .references li').first()).toBeVisible();
 		for (const a of await page.locator('.explanation .references a').all())
 			expect((await a.innerText()).trim()).not.toBe('');
@@ -199,8 +183,8 @@ test.describe('time dimension (M2)', () => {
 		// Sources carry their confidence level.
 		await search.fill('Frankfurter');
 		await expect(
-			page.locator('.sources .cite', { hasText: 'Frankfurter' }).locator('.tier')
-		).toContainText('A');
+			page.locator('.sources .cite', { hasText: 'Frankfurter' }).getByRole('button')
+		).toHaveAccessibleName(/^A Official/);
 		await search.fill('zzzz-no-match');
 		await expect(page.getByText(/No sources match/)).toBeVisible();
 	});
@@ -215,7 +199,7 @@ test.describe('time dimension (M2)', () => {
 
 	test('links the synthetic euro-area index to its description', async ({ page }) => {
 		await page.goto('/?from=EUR&fromYear=1985&to=EUR&amount=100');
-		await page.locator('.explanation summary').click();
+		await page.locator('.explanation .toggle').click();
 		await page.locator('.explanation .references a[href="#source-ea-synthetic"]').first().click();
 		await expect(page.locator('#source-ea-synthetic')).toBeVisible();
 		await expect(page.locator('#source-ea-synthetic')).toContainText('GDP-weighted average');
@@ -230,11 +214,32 @@ test.describe('time dimension (M2)', () => {
 });
 
 test.describe('review fixes', () => {
+	test('marks changeovers and fixed-rate changes on the year slider', async ({ page }) => {
+		await page.goto('/?from=TRY&fromYear=1990&to=USD');
+		await page.waitForSelector('html[data-hydrated]');
+		const pin = page.locator('.pin-slot').first();
+		// The lira's redenomination (cited lineage) and a reset of its dollar rate (from the data).
+		await pin.getByRole('button', { name: 'Changeover: which years' }).click();
+		await expect(page.getByRole('dialog', { name: 'Changeover: which years' })).toContainText(
+			'1,000,000 TRL became 1 TRY'
+		);
+		await page.keyboard.press('Escape');
+		await expect(
+			pin.getByRole('button', { name: 'Fixed rate changed: which years' })
+		).toBeVisible();
+		// The symbol of the year: YTL in 2006, before TL and ₺.
+		await page.goto('/?from=TRY&fromYear=2006&to=USD&amount=100');
+		await page.waitForSelector('html[data-hydrated]');
+		await expect(page.locator('.summary')).toContainText('YTL');
+	});
+
 	test('a shared link keeps its amount across locales', async ({ browser }) => {
 		const de = await browser.newContext({ locale: 'de-DE' });
 		const p = await de.newPage();
 		await p.goto('/?from=EUR&to=USD');
+		await p.waitForSelector('html[data-hydrated]');
 		await p.getByLabel('Amount in Euro').fill('1.000');
+		await copyLink(p);
 		await expect(p).toHaveURL(/amount=1000(&|$)/);
 		const url = p.url();
 		await de.close();
@@ -265,5 +270,34 @@ test.describe('review fixes', () => {
 		await expect(page.locator('main')).not.toContainText('NaN');
 		await page.goto('/?from=ARL&fromYear=2017&to=USD&amount=100');
 		await expect(page.locator('.summary')).toContainText('E-');
+	});
+});
+
+test.describe('year sliders', () => {
+	test('one side’s year doesn’t reshade the other, and a new currency moves a stranded year', async ({
+		page
+	}) => {
+		await page.goto('/?from=GBP&fromYear=1950&to=JPY&toYear=1990&amount=100');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		const toBands = page.locator('.pin').nth(1).locator('.band');
+		await expect(toBands.first()).toBeVisible();
+		const before = await toBands.evaluateAll((els) =>
+			els.map((e) => e.className + e.getAttribute('style'))
+		);
+		await page.locator('#from-pin-year').fill('1900');
+		await expect(page.locator('.summary')).toContainText('at 1900 prices');
+		const after = await toBands.evaluateAll((els) =>
+			els.map((e) => e.className + e.getAttribute('style'))
+		);
+		expect(after).toEqual(before);
+
+		// The euro has no data before its basket-unit predecessors: 1900 moves to the first
+		// year it covers instead of leaving the slider stuck.
+		await page.getByRole('button', { name: /Source currency/ }).click();
+		const search = page.getByRole('combobox', { name: 'Search currencies' });
+		await search.fill('EUR');
+		await page.getByLabel('Show all').check();
+		await page.getByRole('option', { name: /^EUR/ }).first().click();
+		await expect(page.locator('#from-pin-year')).not.toHaveValue('1900');
 	});
 });

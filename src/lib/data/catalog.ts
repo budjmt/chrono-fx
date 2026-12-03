@@ -39,18 +39,32 @@ export function displayCode(id: CurrencyId): string {
  * years, so drop it there.
  */
 export function listName(c: Currency): string {
-	return c.validTo === undefined ? c.name : c.name.replace(/\s*\(\d{4}[–-]\d{4}\)$/, '');
+	return c.validTo === undefined ? c.name : c.name.replace(/\s*\(\d{4}[–—-]\d{4}\)$/, '');
 }
 
 export function isCurrent(c: Currency): boolean {
 	return c.validTo === undefined;
 }
 
+/** The first year in use: of its earliest code, for a currency known by several. */
+export function firstYear(c: Currency): Year | undefined {
+	return c.eras ? c.eras[0]!.from : c.validFrom;
+}
+
 export function isValidIn(c: Currency, year: Year): boolean {
-	return (
-		(c.validFrom === undefined || c.validFrom <= year) &&
-		(c.validTo === undefined || year <= c.validTo)
-	);
+	const from = firstYear(c);
+	return (from === undefined || from <= year) && (c.validTo === undefined || year <= c.validTo);
+}
+
+/**
+ * The code a currency had in `year` (Currency.eras): AFN in 1990 is AFA. Before its first code,
+ * the first; otherwise its own.
+ */
+export function eraAt(c: Currency, year: Year): CurrencyId {
+	if (!c.eras) return c.id;
+	let id = c.eras[0]!.id;
+	for (const e of c.eras) if (e.from === undefined || e.from <= year) id = e.id;
+	return id;
 }
 
 interface Indexed {
@@ -87,24 +101,33 @@ export class CurrencyIndex {
 
 	constructor(currencies: readonly Currency[]) {
 		this.#byId = new Map(currencies.map((c) => [c.id, c]));
-		this.#entries = currencies.map((c) => {
-			const name = normalize(c.name);
-			const code = normalize(displayCode(c.id));
-			const id = normalize(c.id);
-			return {
-				currency: c,
-				code,
-				...(id !== code ? { id } : {}),
-				name,
-				words: name.split(/[\s()–-]+/).filter(Boolean),
-				aliases: c.aliases.map(normalize),
-				symbol: c.symbol && normalize(c.symbol)
-			};
-		});
+		// An earlier code of a currency known by several is found through its entry (aliases).
+		this.#entries = currencies
+			.filter((c) => !c.familyOf)
+			.map((c) => {
+				const name = normalize(c.name);
+				const code = normalize(displayCode(c.id));
+				const id = normalize(c.id);
+				return {
+					currency: c,
+					code,
+					...(id !== code ? { id } : {}),
+					name,
+					words: name.split(/[\s()–-]+/).filter(Boolean),
+					aliases: c.aliases.map(normalize),
+					symbol: c.symbol && normalize(c.symbol)
+				};
+			});
 	}
 
 	get(id: CurrencyId): Currency | undefined {
 		return this.#byId.get(id);
+	}
+
+	/** The entry a code belongs to: itself, or for an earlier code, its currency's (AFA → AFN). */
+	entry(id: CurrencyId): Currency | undefined {
+		const c = this.#byId.get(id);
+		return c?.familyOf ? this.#byId.get(c.familyOf) : c;
 	}
 
 	get all(): Currency[] {

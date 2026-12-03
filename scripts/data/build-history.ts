@@ -58,15 +58,20 @@ import {
 	doubtCpi,
 	downgrade,
 	exchangeControl,
+	parallelPremium,
 	FX_EXCLUDE,
+	FX_PEGS,
 	HIGH_INFLATION_NOTE,
 	highInflationYears,
 	repairCpi,
 	splitCpi,
 	UNEXPLAINED_NOTE,
+	UNIT_RESTATEMENTS,
 	unexplainedMoves
 } from './curation.js';
-import { FED_WEAKER, fedFx } from './sources/fed-bms.js';
+import { citeText } from './cite.js';
+import { FED_WEAKER, fed1943Fx, fedFx } from './sources/fed-bms.js';
+import { pwtFx } from './sources/pwt.js';
 import { CPI_BREAKS, EXPAT, YEARBOOK_CPI } from './sources/un-yearbooks.js';
 import { imfPars } from './sources/imf-par.js';
 
@@ -97,6 +102,8 @@ const SHORT: Record<string, string> = {
 	'imf-fx': 'The IMF',
 	'clio-fx': 'Clio Infra',
 	'fed-bms': 'The Federal Reserve',
+	'fed-bms-1943': 'The Federal Reserve',
+	'pwt-xr': 'the Penn World Table',
 	'imf-par': 'The IMF par value',
 	'eurostat-ecu': 'Eurostat',
 	'wb-cpi': 'World Bank',
@@ -106,6 +113,10 @@ const SHORT: Record<string, string> = {
 	'escwa-sa-1989': 'the ESCWA Statistical Abstract 1978–1987',
 	'un-syb-1981': 'the UN Statistical Yearbook 1981',
 	'un-syb-1985': 'the UN Statistical Yearbook 1985/86',
+	'un-syb-1961': 'the UN Statistical Yearbook 1961',
+	'lon-syb-1931-32': 'the League of Nations Statistical Year-Book 1931/32',
+	'lon-syb-1938-39': 'the League of Nations Statistical Year-Book 1938/39',
+	'lon-syb-1942-44': 'the League of Nations Statistical Year-Book 1942/44',
 	'imf-cr-96-44': 'the IMF Djibouti Statistical Annex (1996)',
 	'eurostat-hicp': 'Eurostat',
 	'ea-synthetic': 'the synthetic index'
@@ -306,9 +317,11 @@ const UNIT_FIXES: Record<string, Record<string, CurrencyId>> = {
  */
 const AREA_UNITS: {
 	area: string;
+	from?: number;
 	until: number;
 	unit: CurrencyId;
-	scale: number;
+	/** A number, or the source's figure for `year` should equal `value` (a cited peg). */
+	scale: number | { year: number; value: number };
 	note: string;
 }[] = [
 	{
@@ -324,10 +337,19 @@ const AREA_UNITS: {
 		unit: 'ZMK',
 		scale: 1,
 		note: 'All sources give Zambia’s rates up to 1971 in kwacha (2 per pound) and only restate later years into the 2013 kwacha; converted to the currency in use at the lineage ratio.'
-	}
+	},
+	// Curated restatements, each with its citation (curation.ts).
+	...UNIT_RESTATEMENTS.map((r) => ({
+		area: r.area,
+		from: r.years[0],
+		until: r.years[1],
+		unit: r.unit,
+		scale: r.scale,
+		note: `${r.note} ${citeText(r.cite)}`
+	}))
 ];
 const areaUnit = (area: string, year: number) =>
-	AREA_UNITS.find((u) => u.area === area && year <= u.until);
+	AREA_UNITS.find((u) => u.area === area && year >= (u.from ?? -Infinity) && year <= u.until);
 
 function ingestFx(
 	obs: Obs[],
@@ -335,7 +357,7 @@ function ingestFx(
 	priority: number,
 	tierOf: (o: Obs) => Tier,
 	rebases: Rebases,
-	{ detect = true }: { detect?: boolean } = {}
+	{ detect = true, areaUnits = true }: { detect?: boolean; areaUnits?: boolean } = {}
 ) {
 	const areas = new Map<string, Obs[]>();
 	for (const o of obs) areas.set(o.area, [...(areas.get(o.area) ?? []), o]);
@@ -380,8 +402,16 @@ function ingestFx(
 			}
 			// A source can also keep reporting in an *older* unit it names (BIS: SVC after 2001,
 			// MRO after 2018).
-			const au = areaUnit(area, o.year);
+			// A source in the units of the time (Penn World Table) skips the IFS-derived area units.
+			const au = areaUnits ? areaUnit(area, o.year) : undefined;
 			if (au) {
+				const sc = au.scale;
+				const anchor = typeof sc === 'number' ? undefined : list.find((x) => x.year === sc.year);
+				const scale = typeof sc === 'number' ? sc : anchor && sc.value / anchor.value;
+				if (scale === undefined) {
+					skip(`${source}: no ${area} figure for the unit anchor year`);
+					continue;
+				}
 				const back = factorTo(au.unit, now.id);
 				const g = factorTo(now.id, au.unit) ?? (back === undefined ? undefined : 1 / back);
 				if (g === undefined) {
@@ -389,7 +419,7 @@ function ingestFx(
 					continue;
 				}
 				addFx(now.id, o.year, {
-					value: o.value * au.scale * g,
+					value: o.value * scale * g,
 					source,
 					tier: tierOf(o),
 					priority,
@@ -580,7 +610,8 @@ function fillGaps(
 	extra: Map<number, number>,
 	source: string,
 	tier: (y: number) => Tier,
-	extraNote: (y: number) => string | undefined = () => undefined
+	extraNote: (y: number) => string | undefined = () => undefined,
+	replaced = false
 ) {
 	const years = [...base.keys()].sort((a, b) => a - b);
 	const name = SHORT[source] ?? source;
@@ -606,7 +637,7 @@ function fillGaps(
 		if (a === lo + 1 && b === hi - 1 && has(lo) && has(hi)) {
 			const drift = Math.exp(sOf(hi) - sOf(lo)) - 1;
 			if (Math.abs(drift) > 0.1) continue;
-			const note = `${baseName(lo)} has no data for ${span(a, b)}; filled with ${name}'s index, chained to ${baseName(lo)} at ${lo} and ${hi}${Math.abs(drift) > 0.005 ? ` (the two differ by ${(drift * 100).toFixed(1)}% across the gap, spread evenly)` : ''}.`;
+			const note = `${replaced ? `${span(a, b)} ${a === b ? 'uses' : 'use'}` : `${baseName(lo)} has no data for ${span(a, b)}; filled with`} ${name}'s index, chained to ${baseName(lo)} at ${lo} and ${hi}${Math.abs(drift) > 0.005 ? ` (the two differ by ${(drift * 100).toFixed(1)}% across the gap, spread evenly)` : ''}.`;
 			for (let y = a; y <= b; y++)
 				set(y, Math.exp(sOf(lo) + ((sOf(hi) - sOf(lo)) * (y - lo)) / (hi - lo)), note);
 		} else if (b === hi - 1 && has(hi)) {
@@ -852,6 +883,27 @@ async function main() {
 		() => false,
 		{ detect: false }
 	);
+	// Federal Reserve table 173 (1943) for the two Reichsmark years Clio Infra gets wrong (FX_EXCLUDE).
+    // Rated B: 1924 joins paper-mark and reichsmark quotations,
+    // and 1941 covers only the first half of the year.
+	ingestFx(
+		fed1943Fx(),
+		'fed-bms-1943',
+		1.5,
+		() => 'B',
+		() => false,
+		{ detect: false }
+	);
+	// Penn World Table market rates where the official rate was nominal (Iraq 1991–2002; the
+	// official sources' values are excluded there, FX_EXCLUDE). Rated C: partly estimated.
+	ingestFx(
+		pwtFx(),
+		'pwt-xr',
+		1.5,
+		() => 'C',
+		() => false,
+		{ detect: false, areaUnits: false }
+	);
 	// Clio up to 1956, with its IFS unit breaks undone (see clioUnitBreaks). From 1957 the
 	// World Bank and BIS cover the same IFS data directly.
 	ingestFx(
@@ -876,6 +928,23 @@ async function main() {
 				note: p.note
 			});
 
+	// Curated exclusions: values wrong in the source. Applied before the Clio check below, so
+	// a known-bad Clio year doesn't count against Clio's other years.
+	const excluded: string[] = [];
+	for (const x of FX_EXCLUDE) {
+		let n = 0;
+		for (let y = x.years[0]; y <= x.years[1]; y++) {
+			const cands = fxCandidates.get(x.id)?.get(y);
+			if (!cands) continue;
+			for (let i = cands.length - 1; i >= 0; i--) {
+				if (x.source !== '*' && cands[i]!.source !== x.source) continue;
+				if (x.keep && cands[i]!.source === x.keep) continue;
+				cands.splice(i, 1);
+				n++;
+			}
+		}
+		if (n) excluded.push(`${x.id} ${x.years.join('–')} ${x.source} (${n} values): ${x.why}`);
+	}
 	// Drop a currency's Clio values if, where they overlap, they systematically disagree with a
 	// higher-priority source by more than 2× (a unit Clio uses that we can't identify). Judged
 	// separately for Clio's two eras: before 1952 (units of the time) and from 1952 (IMF-derived,
@@ -908,21 +977,6 @@ async function main() {
 			}
 		}
 	}
-	// Curated exclusions: values wrong in the source with no sourced replacement yet.
-	const excluded: string[] = [];
-	for (const x of FX_EXCLUDE) {
-		let n = 0;
-		for (let y = x.years[0]; y <= x.years[1]; y++) {
-			const cands = fxCandidates.get(x.id)?.get(y);
-			if (!cands) continue;
-			for (let i = cands.length - 1; i >= 0; i--) {
-				if (x.source !== '*' && cands[i]!.source !== x.source) continue;
-				cands.splice(i, 1);
-				n++;
-			}
-		}
-		if (n) excluded.push(`${x.id} ${x.years.join('–')} ${x.source} (${n} values): ${x.why}`);
-	}
 	for (const years of fxCandidates.values())
 		for (const [y, c] of years) if (!c.length) years.delete(y);
 
@@ -954,7 +1008,18 @@ async function main() {
 				tier: best.tier,
 				...(best.note ? { note: best.note } : {})
 			};
-			const control = exchangeControl(id, year);
+			// A quoted control period, else (1946–98) a parallel premium over 10% on an official rate.
+			const economy = byId.get(id)?.economy;
+			const issuer = economy && /^[A-Z]{2}$/.test(economy) ? economy : undefined;
+			const official =
+				['wb-fx', 'bis-fx', 'imf-fx', 'imf-par'].includes(best.source) ||
+				(best.source === 'clio-fx' && year >= 1950);
+			const quoted = exchangeControl(id, year);
+			const premium =
+				!quoted && issuer && official ? parallelPremium(issuer, year, best.value) : undefined;
+			// The datasets behind a premium rating appear among the sources, like those of values.
+			if (premium) for (const s of ['reinhart-parallel', 'irr-unified']) srcIdx(s);
+			const control = quoted ?? premium;
 			if (control) downgrade(point, 'C', control);
 			points.set(year, point);
 		}
@@ -989,6 +1054,23 @@ async function main() {
 		if (pts.size) fxPoints.set(l.from, pts);
 	}
 
+	// Cited pegs, for years no source covers (curation.ts).
+	for (const p of FX_PEGS) {
+		const to = fxPoints.get(p.to);
+		const pts = fxPoints.get(p.id) ?? new Map();
+		for (let y = p.years[0]; y <= p.years[1]; y++) {
+			const t = to?.get(y);
+			if (!t || pts.has(y)) continue;
+			pts.set(y, {
+				value: t.value * p.ratio,
+				source: t.source,
+				tier: worstTier([t.tier, 'B']),
+				note: `${p.note} ${citeText(p.cite)}`
+			});
+		}
+		if (pts.size) fxPoints.set(p.id, pts);
+	}
+
 	// CPI per economy.
 	const economies = new Set(
 		catalog.currencies.map((c) => c.economy).filter((e): e is EconomyId => !!e)
@@ -1012,6 +1094,21 @@ async function main() {
 					base.set(y, { value: v, source: 'bis-cpi', tier: y >= 1960 ? 'A' : 'B' });
 			else splice(base, bis, 'bis-cpi', (y) => (y >= 1960 ? 'A' : 'B'));
 		}
+		// An economy no database covers: a yearbook run marked `seed` is the base, extended below.
+		// Deferred years go first, so they neither block the seed nor anchor a chain through them.
+		if (DEFERRED_FROM[e] !== undefined)
+			for (const y of [...base.keys()]) if (deferred(e, y)) base.delete(y);
+		const seed = YEARBOOK_CPI.find((x) => x.area === e && x.seed);
+		if (seed && !base.size)
+			for (const [y, v] of Object.entries(seed.values))
+				base.set(Number(y), {
+					value: v,
+					source: seed.source,
+					tier: seed.tier(Number(y)),
+					note: [`Source: ${SHORT[seed.source]}, ${seed.where}.`, seed.scope?.(Number(y))]
+						.filter(Boolean)
+						.join(' ')
+				});
 		const clio = clioC.get(e);
 		if (clio && base.size) {
 			// Clio's export leaves zero-inflation years blank (checked against BIS: the blanks fall on
@@ -1039,9 +1136,10 @@ async function main() {
 				assumed.filter((a) => (y < lo ? a > y && a <= lo : y > hi ? a > hi && a <= y : false));
 			// One note per side of the chain, listing every 0% assumption it crosses.
 			const chainNote = (side: 'start' | 'end') => {
-				const src = SHORT[base.get(side === 'start' ? lo : hi)!.source];
+				const id = base.get(side === 'start' ? lo : hi)!.source;
+				const src = SHORT[id] ?? id;
 				const used = assumed.filter((a) => (side === 'start' ? a <= lo : a > hi));
-				const head = `Extended year by year with Clio Infra's annual inflation rates from the ${side} of the ${src} index.`;
+				const head = `Extended year by year with Clio Infra's annual inflation rates from the ${side} of ${src.startsWith('the ') ? src : `the ${src}`} index.`;
 				if (!used.length) return head;
 				const shown =
 					used.length > 6
@@ -1059,6 +1157,51 @@ async function main() {
 				(y) => (y < lo ? loNote : hiNote)
 			);
 		}
+		// A run before a break (CPI_BREAKS), not chained to the main series: the yearbook's
+		// values, extended with Clio Infra's rates within the years `separate` allows.
+		for (const yb of YEARBOOK_CPI.filter((x) => x.area === e && x.separate)) {
+			const [from, to] = yb.separate!;
+			const name = SHORT[yb.source];
+			const ys = Object.keys(yb.values)
+				.map(Number)
+				.sort((a, b) => a - b);
+			// A second entry for the same run is chained to the first at their latest common year.
+			const common = ys.filter((y) => base.has(y) && y < (CPI_BREAKS[e]?.[0] ?? Infinity));
+			const at = common.at(-1);
+			const scale = at === undefined ? 1 : base.get(at)!.value / yb.values[at]!;
+			for (const y of ys)
+				if (!base.has(y) || at === undefined)
+					base.set(y, {
+						value: yb.values[y]! * scale,
+						source: yb.source,
+						tier: yb.tier(y),
+						note: [
+							at === undefined
+								? undefined
+								: `Chained to ${SHORT[base.get(at)!.source] ?? base.get(at)!.source} at ${at}.`,
+							`Source: ${name}, ${yb.where}.`,
+							yb.scope?.(y)
+						]
+							.filter(Boolean)
+							.join(' ')
+					});
+			const note = (side: string) =>
+				`Extended year by year with Clio Infra's annual inflation rates from the ${side} of ${name}'s index (Clio Infra follows the same index where both have data).`;
+			for (let y = ys[0]!; y > from && clio?.has(y); y--)
+				base.set(y - 1, {
+					value: base.get(y)!.value / (1 + clio.get(y)! / 100),
+					source: 'clio-cpi',
+					tier: 'B',
+					note: note('start')
+				});
+			for (let y = ys.at(-1)! + 1; y <= to && clio?.has(y); y++)
+				base.set(y, {
+					value: base.get(y - 1)!.value * (1 + clio.get(y)! / 100),
+					source: 'clio-cpi',
+					tier: 'B',
+					note: note('end')
+				});
+		}
 		// Gaps no other source fills: the IMF World Economic Outlook (1980 on).
 		const weoE = weoC.get(e);
 		// Djibouti's 1990s figures are an expatriate index (IMF Country Report 96/44): a proxy.
@@ -1072,7 +1215,51 @@ async function main() {
 				(y) => (expat(y) ? EXPAT : undefined)
 			);
 		// Then printed UN yearbooks, for years no database has.
-		for (const yb of YEARBOOK_CPI.filter((x) => x.area === e))
+		// Entries citing the IMF World Economic Outlook take its values from the dataset.
+		const entries = YEARBOOK_CPI.filter((x) => x.area === e && !x.seed && !x.separate).map((x) =>
+			x.source === 'imf-weo' ? { ...x, values: Object.fromEntries(weoE ?? []) } : x
+		);
+		for (const yb of entries) {
+			// Years the yearbook replaces (the database values are wrong), then filled like gaps.
+			if (yb.replaces) for (let y = yb.replaces[0]; y <= yb.replaces[1]; y++) base.delete(y);
+			// Chained at the year after the run only; the years before it are moved to join the
+			// yearbook (the database's level across the run is wrong, its changes either side right).
+			if (yb.chain === 'end' && yb.replaces) {
+				const [r0, r1] = yb.replaces;
+				const at = r1 + 1;
+				const anchor = base.get(at);
+				if (!anchor || !yb.values[at])
+					throw new Error(`${e} ${yb.source}: nothing to chain at ${at}`);
+				const scale = anchor.value / yb.values[at];
+				const name = SHORT[yb.source];
+				const by = SHORT[anchor.source] ?? anchor.source;
+				for (let y = r0; y <= r1; y++) {
+					const v = yb.values[y];
+					if (!v) throw new Error(`${e} ${yb.source}: no value for ${y}`);
+					base.set(y, {
+						value: v * scale,
+						source: yb.source,
+						tier: yb.tier(y),
+						note: [
+							`${r0 === r1 ? `${r0} uses` : `${r0}–${r1} use`} ${name}'s index, chained to ${by} at ${at}. Source: ${name}, ${yb.where}.`,
+							yb.replaced,
+							yb.scope?.(y)
+						]
+							.filter(Boolean)
+							.join(' ')
+					});
+				}
+				const join = r0 - 1;
+				const old = base.get(join);
+				if (yb.values[join] && old) {
+					const f = (yb.values[join] * scale) / old.value;
+					const why = `Moved (×${f.toPrecision(3)}) to join ${name}'s index at ${join}, which links them to the later years; the year-to-year changes are unchanged.`;
+					for (const [y, p] of base)
+						if (y <= join)
+							base.set(y, { ...p, value: p.value * f, note: p.note ? `${p.note} ${why}` : why });
+				}
+				continue;
+			}
 			if (base.size)
 				fillGaps(
 					base,
@@ -1080,8 +1267,32 @@ async function main() {
 					yb.source,
 					yb.tier,
 					(y) =>
-						[`Source: ${SHORT[yb.source]}, ${yb.where}.`, yb.scope?.(y)].filter(Boolean).join(' ')
+						[`Source: ${SHORT[yb.source]}, ${yb.where}.`, yb.replaced, yb.scope?.(y)]
+							.filter(Boolean)
+							.join(' '),
+					!!yb.replaces
 				);
+			// A replaced run at the start of the series: chained to the first year left.
+			const first = Math.min(...base.keys());
+			const at = yb.values[first];
+			if (yb.replaces && at && yb.replaces[1] === first - 1) {
+				const by = SHORT[base.get(first)!.source] ?? base.get(first)!.source;
+				for (let y = first - 1; yb.values[y] && y >= yb.replaces[0]; y--)
+					base.set(y, {
+						value: (base.get(first)!.value * yb.values[y]!) / at,
+						source: yb.source,
+						tier: yb.tier(y),
+						note: [
+							`Filled with ${SHORT[yb.source]}'s index, chained to ${by} at ${first}. Source: ${SHORT[yb.source]}, ${yb.where}.`,
+							yb.replaced,
+							yb.scope?.(y)
+						]
+							.filter(Boolean)
+							.join(' ')
+							.replace(/^./, (c) => c.toUpperCase())
+					});
+			}
+		}
 		if (DEFERRED_FROM[e] !== undefined)
 			for (const y of [...base.keys()]) if (deferred(e, y)) base.delete(y);
 		repairCpi(e, base);

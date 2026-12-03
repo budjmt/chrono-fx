@@ -13,6 +13,8 @@
 	import { worstTier } from '#lib/domain/reliability.js';
 
 	interface Props {
+		/** For numbers in ratios: the reader's locale. */
+		locale?: string;
 		/** Catalog and current-rate sources (always available). */
 		sources: Source[];
 		/** Historical data; loaded on demand when the panel opens. */
@@ -21,7 +23,7 @@
 		onopen?: () => void;
 	}
 
-	let { sources, history, onopen }: Props = $props();
+	let { sources, history, locale, onopen }: Props = $props();
 
 	let open = $state(false);
 	let query = $state('');
@@ -44,11 +46,13 @@
 		 * Bank's CPI and GDP series), listed under the publisher's name.
 		 */
 		parts?: Entry[];
-		/** Confidence values from this source get, and where it differs. */
-		tier: Tier;
+		/** Confidence values from this source get, and where it differs (none for imagery). */
+		tier?: Tier;
 		tierNote?: string;
 		/** Extra references the entry's links rest on. */
 		also?: Reference[];
+		/** Link for an entry shown by name rather than by a reference. */
+		url?: string;
 		/** Normalised text the search runs over: citation plus context. */
 		haystack: string;
 	}
@@ -71,13 +75,28 @@
 		return [{ text: first.text.slice(head.length).trimStart() }, ...runs.slice(1)];
 	};
 
+	/** Why a changeover ratio has its level (scripts/data/lineage.ts rates each link). */
+	const LINK_WHY: Record<Tier, string> = {
+		A: 'The ratio is fixed by a legal instrument or an official notice, cited here.',
+		B: 'The ratio is from a reference work, checked against other sources where possible.',
+		C: 'Several ratios applied at once, or the source is ambiguous; this is the one used.',
+		D: 'No source checked gives this ratio.'
+	};
+
 	const runsText = (runs: Run[]) => runs.map((r) => r.text).join('');
 	const ratio = (l: LineageLink) =>
 		l.ratio >= 1
-			? `1 ${displayCode(l.to)} = ${l.ratio.toLocaleString('en')} ${displayCode(l.from)}`
-			: `1 ${displayCode(l.from)} = ${(1 / l.ratio).toLocaleString('en', { maximumSignificantDigits: 6 })} ${displayCode(l.to)}`;
+			? `1 ${displayCode(l.to)} = ${l.ratio.toLocaleString(locale)} ${displayCode(l.from)}`
+			: `1 ${displayCode(l.from)} = ${(1 / l.ratio).toLocaleString(locale, { maximumSignificantDigits: 6 })} ${displayCode(l.to)}`;
 	const linkLine = (l: LineageLink) =>
 		`${displayCode(l.from)} → ${displayCode(l.to)} (${l.date}): ${ratio(l)}`;
+
+	/** References without repeats (each euro rate cites the ECB's table alongside its act). */
+	const unique = (refs: Reference[]) => [
+		...new Map(refs.map((r) => [r.url ?? r.title, r] as const)).values()
+	];
+	const sameRefs = (a: Reference[], b: Reference[]) =>
+		a.length === b.length && a.every((r, i) => (r.url ?? r.title) === (b[i]!.url ?? b[i]!.title));
 
 	const entries: Entry[] = $derived.by(() => {
 		const out: Entry[] = [];
@@ -94,7 +113,7 @@
 				ref,
 				name: s.name,
 				context: c.context,
-				tier: c.tier,
+				...(c.tier ? { tier: c.tier } : {}),
 				...(c.tierNote ? { tierNote: c.tierNote } : {}),
 				haystack: normalize(
 					`${ref ? runsText(reference(ref)) + ' ' + inText(ref) : s.name} ${c.context}`
@@ -122,7 +141,7 @@
 				name: author,
 				context: '',
 				parts,
-				tier: worstTier(parts.map((p) => p.tier)),
+				tier: worstTier(parts.flatMap((p) => (p.tier ? [p.tier] : []))),
 				haystack: normalize(author)
 			});
 		}
@@ -145,7 +164,7 @@
 				ref,
 				name: first.citation,
 				links,
-				also: links.flatMap((l) => l.seeAlso ?? []),
+				also: unique(links.flatMap((l) => l.seeAlso ?? [])),
 				haystack: normalize(
 					`${ref ? runsText(reference(ref)) + ' ' + inText(ref) : first.citation} ${links.map(linkLine).join(' ')} ${notes} ${links.map((l) => `${l.from} ${l.to}`).join(' ')}`
 				)
@@ -171,7 +190,12 @@
 				continue;
 			}
 			const src = history?.sources.find((s) => s.id === source);
+			// The source is named, not cited in full: its own citations follow, one per usage, and
+			// the full reference of one of them would only repeat it.
 			const ref = src ? refFor(src) : undefined;
+			// A reference every citation shares is listed once, under the source.
+			const shared = usages.every((u) => sameRefs(u.also, usages[0]!.also)) ? usages[0]!.also : [];
+			if (shared.length) for (const u of usages) u.also = [];
 			const changes = usages.reduce((n, u) => n + u.links.length, 0);
 			const context = `${usages.length} citations supporting ${changes} currency changes.`;
 			usages.sort((a, b) =>
@@ -180,8 +204,9 @@
 			out.push({
 				key: `lineage-source:${source}`,
 				group: 'lineage',
-				...(ref ? { ref } : {}),
 				name: src?.name ?? source,
+				...(src?.url ? { url: src.url } : {}),
+				also: shared,
 				context,
 				usages,
 				tier,
@@ -268,7 +293,8 @@
 	{@const linked = runs.find((r) => r.url && !r.url.startsWith('#') && r.text !== r.url)}
 	{#if linked}
 		{@render runLink({ ...linked, text: linked.text.replace(/[.\s]+$/, '') })}{u.ref?.date &&
-		u.ref.type !== 'encyclopedia'
+		u.ref.type !== 'encyclopedia' &&
+		u.ref.type !== 'legislation'
 			? ` (${u.ref.date})`
 			: ''}
 	{:else if u.ref}
@@ -278,13 +304,25 @@
 	{/if}
 {/snippet}
 
+{#snippet sourceWhy(e: Entry)}
+	<p>The level values from this source usually get.</p>
+	{#if e.tierNote}<p>Except: {e.tierNote}</p>{/if}
+{/snippet}
+
+{#snippet linkWhy(l: LineageLink)}
+	<p>{LINK_WHY[l.tier]}</p>
+	{#if l.note}<p>{l.note}</p>{/if}
+{/snippet}
+
 {#snippet changes(links: LineageLink[])}
 	<ul class="links">
 		{#each links as l (l.from + l.to)}
 			<li>
 				<span class="ccy">{displayCode(l.from)} → {displayCode(l.to)}</span>
 				({l.date}): {ratio(l)}
-				<TierBadge tier={l.tier} compact />
+				<TierBadge tier={l.tier} compact subject="{displayCode(l.from)} → {displayCode(l.to)}">
+					{@render linkWhy(l)}
+				</TierBadge>
 				{#if l.note}<span class="note">{l.note}</span>{/if}
 			</li>
 		{/each}
@@ -326,7 +364,9 @@
 												{#each part.ref ? withoutAuthor(part.ref) : [] as run, i (i)}{@render runLink(
 														run
 													)}{/each}
-												<TierBadge tier={part.tier} />
+												{#if part.tier}<TierBadge tier={part.tier} subject={part.name}>
+														{@render sourceWhy(part)}
+													</TierBadge>{/if}
 											</p>
 											{#if part.tierNote}<p class="context part">{part.tierNote}</p>{/if}
 											<p class="context part">{part.context}</p>
@@ -346,14 +386,19 @@
 												<!-- eslint-enable svelte/no-navigation-without-resolve -->
 											{:else if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
 										{/each}
+									{:else if e.url}
+										<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+										<a href={e.url} target="_blank" rel="noopener noreferrer">{e.name}</a>
 									{:else}
 										{e.name}
 									{/if}
-									<TierBadge tier={e.tier} />
+									{#if e.tier}<TierBadge tier={e.tier} subject={e.name}>
+											{@render sourceWhy(e)}
+										</TierBadge>{/if}
 								</p>
 								{#each e.also ?? [] as extra, k (k)}
 									<p class="cite also">
-										{#each reference(extra) as run, i (i)}
+										See also {#each reference(extra) as run, i (i)}
 											{#if run.url}
 												<!-- External reference, not an app route. -->
 												<!-- eslint-disable svelte/no-navigation-without-resolve -->

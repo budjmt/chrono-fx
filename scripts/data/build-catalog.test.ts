@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest';
+import {
+	infoboxSymbol,
+	leadSign,
+	localSymbol,
+	preferredSign,
+	wikidataSymbol
+} from './build-catalog.js';
+
+describe('currency symbols', () => {
+	it('takes CLDR’s symbol in the issuer’s own language, narrow first', () => {
+		expect(localSymbol('CHF', ['CH'])).toBe('Fr.');
+		expect(localSymbol('BGN', ['BG'])).toBe('лв.');
+		// Direction marks dropped (CLDR ends Arabic symbols with U+200F).
+		expect(localSymbol('AED', ['AE'])).toBe('د.إ.');
+		// Cape Verde's is an invisible placeholder: none.
+		expect(localSymbol('CVE', ['CV'])).toBeUndefined();
+	});
+
+	it('prefers Wikidata’s symbol for every language, then the issuer’s language', () => {
+		const list = [
+			{ symbol: 'дин', lang: 'sr' },
+			{ symbol: 'din', lang: 'mul' }
+		];
+		expect(wikidataSymbol('RSD', ['RS'], list)).toBe('din');
+		expect(wikidataSymbol('RSD', ['RS'], list.slice(0, 1))).toBe('дин');
+		// Signs too new for fonts, and the code itself, are skipped.
+		expect(
+			wikidataSymbol(
+				'AED',
+				['AE'],
+				[
+					{ symbol: '⃃', lang: 'mul' },
+					{ symbol: 'AED', lang: 'mul' },
+					{ symbol: 'DH', lang: 'mul' }
+				]
+			)
+		).toBe('DH');
+	});
+
+	it('reads a single short symbol from an infobox', () => {
+		expect(infoboxSymbol('AZM', '[[Azerbaijani manat sign|₼]]')).toBe('₼');
+		expect(infoboxSymbol('RUB', '{{big|₽}}')).toBe('₽');
+		expect(infoboxSymbol('MZE', '?')).toBeUndefined();
+		expect(infoboxSymbol('ILR', '[[File:Old Sheqel sign.svg|28px]]')).toBeUndefined();
+		expect(infoboxSymbol('TRL', 'TL, [[Turkish lira sign|₺]]')).toBeUndefined();
+	});
+});
+
+describe('signs named by Wikipedia leads', () => {
+	it('reads the first form of the sign a lead names', () => {
+		expect(leadSign('The Yemeni rial (sign: ﷼; code: YER) is the currency')).toBe('﷼');
+		expect(leadSign('The afghani (sign: ؋ or Af (plural: Afs) code: AFN)')).toBe('؋');
+		expect(leadSign('The rupee (symbol: रु; code: NPR)')).toBe('रु');
+		// A sign too new for fonts is left to the sign font.
+		expect(leadSign('The Saudi riyal (symbol: ⃁; code: SAR)')).toBeUndefined();
+	});
+
+	it('prefers a dedicated sign or the issuer’s script over an abbreviation', () => {
+		expect(preferredSign('ریال', '﷼')).toEqual({ symbol: '﷼', source: 'wikipedia' });
+		expect(preferredSign('Rs', 'रु')).toEqual({ symbol: 'रु', source: 'wikipedia' });
+		expect(preferredSign('Rs', '₨')).toEqual({ symbol: '₨', source: 'wikipedia' });
+		// A sign already, or a lead naming only letters: unchanged.
+		expect(preferredSign('₹', 'Rs')).toBeUndefined();
+		expect(preferredSign('kr', 'kr.')).toBeUndefined();
+	});
+});

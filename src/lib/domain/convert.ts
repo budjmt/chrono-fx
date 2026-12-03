@@ -209,6 +209,7 @@ function travel(
 				sources: r.sources as SourceId[],
 				interpolated: r.interpolated,
 				...(r.notes.length ? { notes: r.notes } : {}),
+				basis: r.basis,
 				...(latest ? { latest } : {}),
 				...(s.proxy ? { proxy: true } : {}),
 				tier: s.proxy ? worstTier([r.tier, 'C']) : r.tier

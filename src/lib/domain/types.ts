@@ -68,6 +68,40 @@ export interface Currency {
 	/** Extra search terms: issuer names, alternative names, symbols. */
 	aliases: string[];
 	symbol?: string;
+	/**
+	 * Where the symbol comes from when not Unicode CLDR: Wikidata's unit symbol (P5061) or the
+	 * currency's Wikipedia infobox (`wiki`).
+	 */
+	symbolSource?: 'wikidata' | 'wikipedia';
+	/**
+	 * A sign too new for common fonts (U+20C1 onwards: the Saudi riyal's ⃁), drawn by the app's
+	 * own font from its picture on Commons (`credit`), which Wikidata links to the sign.
+	 */
+	sign?: {
+		char: string;
+		credit: number;
+		/** The first year it was in use; before it, `symbol` (ر.س. for the riyal before 2025). */
+		since?: Year;
+	};
+	/**
+	 * Symbols in daily use before the current one, oldest first, each until its last year: the
+	 * lira's YTL to 2008 and TL to 2011, before ₺. No `symbol`: none was in common use.
+	 */
+	symbolsBefore?: { until: Year; symbol?: string }[];
+	/**
+	 * One currency under several codes over time, kept as one entry: a code change that kept the
+	 * name, usually a redenomination (AFA → AFN, 1000:1). On the entry, which is the latest code:
+	 * every code in order, each from the year it was in use for (`from`; the first, from the
+	 * currency's start). A side pinned to a year converts with that year's code and units.
+	 */
+	eras?: { id: CurrencyId; from?: Year }[];
+	/** On an earlier code of such a currency: the entry it belongs to (AFA → AFN). */
+	familyOf?: CurrencyId;
+	/**
+	 * Its UN M49 subregion (CLDR territoryContainment), finer than `region`: 145 Western Asia,
+	 * 035 Southeast Asia, 013 Central America. Absent for one used across subregions (the euro).
+	 */
+	subregion?: { code: string; name: string };
 	/** Decimals for modern decimal display. */
 	minorUnits: number;
 	denominations?: Denomination[];
@@ -88,6 +122,62 @@ export interface Currency {
 	 * the UI says so and cites the source.
 	 */
 	preDecimal?: { until?: Year; subdivision: string; citation: string; url: string };
+	/** Primary icon (I1): a coin, note or flag drawn from the catalog's icon sprite. */
+	icon?: CurrencyIcon;
+	/** Every picture of the currency for the gallery, the primary icon's first (I4). */
+	images?: CurrencyImage[];
+	/** English Wikipedia article about the currency (for its history and the detail view). */
+	wiki?: string;
+}
+
+/**
+ * A currency's primary icon (README I1, D10), one cell of the catalog's sprite. Shown with the
+ * generated glyph badge, and always next to the code and name (I2).
+ */
+export interface CurrencyIcon {
+	/**
+	 * `flag`: the issuer's current flag; `era-flag`: the issuer's flag in the currency's last
+	 * year (Wikidata, dated); `coin` / `note`: a bespoke image (Wikimedia Commons).
+	 */
+	kind: 'flag' | 'era-flag' | 'coin' | 'note';
+	/** Cell in the sprite, row by row. */
+	cell: number;
+	/** Dominant colour (#rrggbb), shown while the sprite loads. */
+	color: string;
+	/** Alt text: "Flag of Japan", "Flag of East Germany, 1959–1990", "1 schilling coin, 1959". */
+	alt: string;
+	/** Index into `Catalog.imageCredits` (I4); flag-icons flags are credited as a source. */
+	credit?: number;
+	/** For a current flag: its flag-icons file name ("jp"), for the full-size view. */
+	flag?: string;
+}
+
+/** A picture in a currency's gallery, shown full size (I4). */
+export interface CurrencyImage {
+	kind: CurrencyIcon['kind'];
+	alt: string;
+	/** Index into `Catalog.imageCredits`: a Wikimedia Commons file. */
+	credit?: number;
+	/** A current flag's flag-icons file name ("jp"). */
+	flag?: string;
+	/**
+	 * For a current flag: the same flag on Commons (Wikidata's current flag of the issuer), an
+	 * index into `Catalog.imageCredits`, for builds that can't load flag-icons files.
+	 */
+	fallback?: number;
+	/** Found in the currency's Wikipedia infobox, rather than chosen for this app. */
+	infobox?: boolean;
+	/** An era flag's years, when a cited source (not Wikidata) dates them. */
+	dated?: { citation: string; url: string };
+}
+
+/** Author and license of a Wikimedia Commons file shown as an icon (I4). */
+export interface ImageCredit {
+	file: string;
+	/** The file's description page. */
+	url: string;
+	license: string;
+	licenseUrl?: string;
 }
 
 /** Predecessor → successor (README §6.1). Cited per link (§6.3). */
@@ -150,10 +240,55 @@ export interface History {
 	notes?: string[];
 }
 
+/** Years `from`–`to` (inclusive) with data at `tier`. */
+export type CoverageSpan = [from: Year, to: Year, tier: Tier];
+
+/** What the browse cards show about one currency (scripts/data/build-summary.ts). */
+export interface CurrencySummary {
+	/** Years an amount can be valued today, and how reliably. */
+	prices: CoverageSpan[];
+	/** Years with an exchange rate against the US dollar, and how reliably. */
+	fx: CoverageSpan[];
+	predecessors?: CurrencyId[];
+	successors?: CurrencyId[];
+}
+
+/** Longer context for the detail view (scripts/data/build-details.ts). */
+export interface Details {
+	version: string;
+	generatedAt: string;
+	/** License of the article text (Wikipedia's). */
+	license: { name: string; url: string };
+	/** When the articles were retrieved (YYYY-MM-DD). */
+	retrieved: string;
+	/** By Wikipedia article title (Currency.wiki): the lead section's paragraphs. */
+	articles: Record<string, { lead: string[] }>;
+}
+
+export interface Summary {
+	version: string;
+	generatedAt: string;
+	currencies: Record<CurrencyId, CurrencySummary>;
+}
+
 export interface Catalog {
 	version: string;
 	generatedAt: string;
 	currencies: Currency[];
+	/**
+	 * English names for withdrawn ISO 3166 issuer codes (DD: East Germany), which Intl would
+	 * name after their replacements. Other codes are named with Intl.DisplayNames.
+	 */
+	territoryNames?: Record<string, string>;
+	/** Layout of the icon sprite (src/lib/assets/icons.webp): cell size in pixels, cells per row. */
+	sprite?: {
+		cell: [width: number, height: number];
+		columns: number;
+		count: number;
+		/** Pixels around each cell repeating its edge, so scaled drawing doesn't bleed. */
+		gutter?: number;
+	};
+	imageCredits?: ImageCredit[];
 	sources: Source[];
 }
 
@@ -176,6 +311,22 @@ export interface RateSnapshot {
 }
 
 /** A single step in a calculation path (README §4.2, F5). */
+/**
+ * One run of data a step rests on (a series segment, or a current rate), so the UI can say why
+ * the step has its rating: which source, which years, which adjustment.
+ */
+export interface StepBasis {
+	series: 'fx' | 'cpi';
+	/** The currency (fx) or economy (cpi). */
+	key: string;
+	/** Years used, inclusive; absent for a current rate. */
+	from?: Year;
+	to?: Year;
+	source: SourceId;
+	tier: Tier;
+	note?: string;
+}
+
 export type Step =
 	| {
 			operation: 'fx';
@@ -189,6 +340,7 @@ export type Step =
 			sources: SourceId[];
 			/** How the underlying data was adjusted (unit conversions, derivations). */
 			notes?: string[];
+			basis?: StepBasis[];
 			tier: Tier;
 	  }
 	| {
@@ -219,6 +371,7 @@ export type Step =
 			/** `toYear` is the latest year with data, standing in for "now". */
 			latest?: boolean;
 			proxy?: boolean;
+			basis?: StepBasis[];
 			tier: Tier;
 	  }
 	| {

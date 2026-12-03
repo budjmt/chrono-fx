@@ -5,6 +5,7 @@ import {
 	foldDigits,
 	formatAmount,
 	formatMoney,
+	localeDirection,
 	formatPercentChange,
 	fractionDigits,
 	parseAmount,
@@ -110,7 +111,30 @@ describe('formatAmount', () => {
 	});
 });
 
+describe('localeDirection', () => {
+	it('is right to left for Arabic, Hebrew and Persian, else left to right', () => {
+		expect(localeDirection('ar-EG')).toBe('rtl');
+		expect(localeDirection('he')).toBe('rtl');
+		expect(localeDirection('fa-AF')).toBe('rtl');
+		expect(localeDirection('en-US')).toBe('ltr');
+		expect(localeDirection('de-DE')).toBe('ltr');
+	});
+});
+
 describe('formatMoney', () => {
+	it('spaces an abbreviation ending in a full stop like any letter symbol', () => {
+		expect(formatMoney(100, { iso: 'RUB', symbol: 'руб.', minorUnits: 2 }, 'en-US')).toBe(
+			'руб.\u00a0100.00'
+		);
+	});
+
+	it('isolates a right-to-left symbol so it stays before the digits', () => {
+		const afn = { iso: 'AFN', symbol: '؋', minorUnits: 2 };
+		expect(formatMoney(100, afn, 'en-US')).toBe('\u2068؋\u2069100.00');
+		// Left-to-right symbols are left as they are.
+		expect(formatMoney(100, { iso: 'ILS', symbol: '₪', minorUnits: 2 }, 'en-US')).toBe('₪100.00');
+	});
+
 	const eur = { iso: 'EUR', symbol: '€', minorUnits: 2 };
 	it('places the symbol the way the locale does', () => {
 		expect(formatMoney(100, eur, 'en-US')).toBe('€100.00');

@@ -126,3 +126,37 @@ export function fedFx(): Obs[] {
 		});
 	return out;
 }
+
+/**
+ * Board of Governors of the Federal Reserve System (1943), Banking and Monetary Statistics
+ * [1914–1941], table 173 "Foreign Exchange Rates, by Countries, Monthly", p. 671 (Germany), in
+ * US cents. Used only for the two Reichsmark years Clio Infra gets wrong; transcribed from the
+ * page scan.
+ *   - 1924: the table quotes cents per billion paper marks through Oct. 28 (annual average
+ *     0.0230, footnote 8) and the new gold reichsmark from Oct. 29 (23.8008 cents, Oct. 29–Dec.
+ *     31). The paper mark is restated at the legal 10¹² paper marks per reichsmark and the two
+ *     averages weighted by days (302 and 64 of 1924's 366).
+ *   - 1941: 39.9676 cents, "based on quotations through June 14" (footnote 9), when US
+ *     quotations stopped.
+ */
+const FED_1943_DE: { year: number; cents: number; note: string }[] = [
+	{
+		year: 1924,
+		cents: (302 * 23.0 + 64 * 23.8008) / 366,
+		note: 'The table quotes 0.0230 cents per billion paper marks through Oct. 28 (23.0 cents per trillion, the reichsmark’s legal equivalent) and 23.8008 cents per reichsmark from Oct. 29; the two averages are weighted by days.'
+	},
+	{
+		year: 1941,
+		cents: 39.9676,
+		note: 'Based on quotations through June 14, after which New York quoted no rate for the mark.'
+	}
+];
+
+export function fed1943Fx(): Obs[] {
+	return FED_1943_DE.map(({ year, cents, note }) => ({
+		area: 'DE',
+		year,
+		value: 100 / cents,
+		note: `Federal Reserve, Banking and Monetary Statistics [1914–1941] (1943), table 173, p. 671: ${+cents.toFixed(4)} US cents per reichsmark, converted to ${(100 / cents).toPrecision(6)} per US dollar. ${note}`
+	}));
+}

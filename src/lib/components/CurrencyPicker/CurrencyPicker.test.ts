@@ -86,6 +86,41 @@ describe('CurrencyPicker', () => {
 		expect(trigger).toHaveFocus();
 	});
 
+	it('lists favorites, then recents, then common, each currency once (S2)', async () => {
+		render(CurrencyPicker, {
+			id: 'q',
+			label: 'Target currency',
+			value: 'USD',
+			index,
+			favorites: ['DEM'],
+			recents: ['GBP', 'DEM'],
+			common: ['EUR', 'GBP'],
+			onchange: vi.fn()
+		});
+		await fireEvent.click(screen.getByRole('button', { name: /Target currency/ }));
+		const labels = screen.getAllByRole('presentation').map((e) => e.textContent?.trim());
+		expect(labels).toEqual(['Favorites', 'Recent', 'Common', 'Current']);
+		expect(screen.getAllByRole('option').map((o) => o.textContent?.match(/[A-Z]{3}/)?.[0])).toEqual(
+			['DEM', 'GBP', 'EUR', 'USD']
+		);
+	});
+
+	it('offers the browse dialog', async () => {
+		const onbrowse = vi.fn();
+		render(CurrencyPicker, {
+			id: 'r',
+			label: 'Target currency',
+			value: 'USD',
+			index,
+			onchange: vi.fn(),
+			onbrowse
+		});
+		await fireEvent.click(screen.getByRole('button', { name: /Target currency/ }));
+		await fireEvent.click(screen.getByRole('button', { name: /Browse all currencies/ }));
+		expect(onbrowse).toHaveBeenCalled();
+		expect(screen.queryByRole('combobox')).toBeNull();
+	});
+
 	it('respects the filter', async () => {
 		const { trigger } = setup((x) => x.validTo === undefined);
 		await fireEvent.click(trigger);

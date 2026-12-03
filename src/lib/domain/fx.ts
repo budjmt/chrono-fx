@@ -1,6 +1,19 @@
-import { notesFor, pointAt } from './history.js';
+import { notesFor, pointAt, type SeriesPoint } from './history.js';
 import { worstTier } from './reliability.js';
-import type { CurrencyId, History, RateSnapshot, Step, Year } from './types.js';
+import type { CurrencyId, History, RateSnapshot, Step, StepBasis, Year } from './types.js';
+
+const pointBasis = (h: History, key: CurrencyId, year: Year, p: SeriesPoint): StepBasis => {
+	const note = p.note !== undefined ? h.notes?.[p.note] : undefined;
+	return {
+		series: 'fx',
+		key,
+		from: year,
+		to: year,
+		source: h.sources[p.source]!.id,
+		tier: p.tier,
+		...(note ? { note } : {})
+	};
+};
 
 export type CrossRate = { ok: true; rate: number; step: Step } | { ok: false; missing: CurrencyId };
 
@@ -39,6 +52,10 @@ export function currentCrossRate(
 			// Report the older observation date: the result is only as fresh as its stalest input.
 			date: dates[0],
 			sources,
+			basis: [
+				{ series: 'fx', key: from, source: a.source, tier: a.tier },
+				{ series: 'fx', key: to, source: b.source, tier: b.tier }
+			],
 			tier: worstTier([a.tier, b.tier])
 		}
 	};
@@ -76,6 +93,10 @@ export function annualCrossRate(
 			period: { year },
 			sources: sources.filter((s) => s !== 'definition'),
 			...(notes.length ? { notes } : {}),
+			basis: [
+				[from, a],
+				[to, b]
+			].map(([key, p]) => pointBasis(history, key as CurrencyId, year, p as SeriesPoint)),
 			tier: worstTier([a.tier, b.tier])
 		}
 	};

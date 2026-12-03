@@ -25,6 +25,40 @@ describe('AppSession', () => {
 		expect(s.noTemporal).toBe(true);
 	});
 
+	it('restores the last conversion only without a link, and applies the default method', async () => {
+		const s = new AppSession(index, snapshot, { hasTemporal: () => false });
+		await s.start(new URLSearchParams(), 'en-US', {
+			last: 'from=DEM&to=USD&amount=5',
+			method: 'cti'
+		});
+		expect([s.conv.from, s.conv.text, s.conv.method]).toEqual(['DEM', '5', 'cti']);
+
+		const t = new AppSession(index, snapshot, { hasTemporal: () => false });
+		await t.start(new URLSearchParams('from=USD&to=DEM&method=itc'), 'en-US', {
+			last: 'from=ZZZ',
+			method: 'cti'
+		});
+		expect([t.conv.from, t.conv.method]).toEqual(['USD', 'itc']);
+		expect(t.linkProblems).toEqual([]);
+	});
+
+	it('loads the summary once, and again after a failure', async () => {
+		let calls = 0;
+		const s = new AppSession(index, snapshot, {
+			hasTemporal: () => false,
+			loadSummary: () =>
+				++calls === 1
+					? Promise.reject(new Error('offline'))
+					: Promise.resolve({ version: 'v', generatedAt: '', currencies: {} })
+		});
+		await s.loadSummary();
+		expect(s.summaryError).toBeDefined();
+		await Promise.all([s.loadSummary(), s.loadSummary()]);
+		expect([calls, s.summary?.version, s.summaryError]).toEqual([2, 'v', undefined]);
+		await s.loadSummary();
+		expect(calls).toBe(2);
+	});
+
 	it('falls back to the bundled rates with a notice when providers fail', async () => {
 		const s = new AppSession(index, snapshot, {
 			hasTemporal: () => true,

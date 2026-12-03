@@ -11,6 +11,7 @@ import type {
 	Year
 } from '#lib/domain/types.js';
 import { EARLIEST_YEAR, yearOf } from '#lib/domain/period.js';
+import { compareReliability } from '#lib/domain/reliability.js';
 import {
 	canonicalAmount,
 	editableAmount,
@@ -20,11 +21,15 @@ import {
 	type ParsedAmount
 } from '#lib/format/number.js';
 import type { LinkProblem } from '#lib/format/summary.js';
-import type { CurrencyIndex } from '#lib/data/catalog.js';
+import { displayCode, eraAt, type CurrencyIndex } from '#lib/data/catalog.js';
 
 export type { LinkProblem };
 
 export type Side = 'from' | 'to';
+
+/** A method, or 'best': whichever gives the more reliable result (compareReliability). */
+export type MethodChoice = ConversionMethod | 'best';
+export const METHOD_CHOICES: readonly MethodChoice[] = ['best', 'itc', 'cti'];
 
 export interface ConverterInit {
 	from?: CurrencyId;
@@ -32,7 +37,7 @@ export interface ConverterInit {
 	/** Amount text as the user would type it in the current locale. */
 	amount?: string;
 	edited?: Side;
-	method?: ConversionMethod;
+	method?: MethodChoice;
 	fromYear?: Year;
 	toYear?: Year;
 }
@@ -58,7 +63,8 @@ export class ConverterState {
 	/** Raw text of the side the user last edited. */
 	text = $state<string>(DEFAULTS.amount);
 	edited = $state<Side>('from');
-	method = $state<ConversionMethod>('itc');
+	/** The user's choice; `effectiveMethod` is the one in use. */
+	method = $state<MethodChoice>('itc');
 	snapshot = $state.raw<RateSnapshot>();
 	/** Loaded on demand (see `needsHistory`). */
 	history = $state.raw<History>();
@@ -90,9 +96,25 @@ export class ConverterState {
 		return (
 			this.fromYear !== undefined ||
 			this.toYear !== undefined ||
-			historical(this.from) ||
-			historical(this.to)
+			historical(this.era('from')) ||
+			historical(this.era('to'))
 		);
+	}
+
+	/** The code `id` had in `year` (undefined: today): AFN in 1990 is AFA (Currency.eras). */
+	#eraOf(id: CurrencyId, year: Year | undefined): CurrencyId {
+		const c = this.#index.get(id);
+		return c ? eraAt(c, year ?? this.currentYear) : id;
+	}
+
+	/**
+	 * The code a side converts with: for a currency known by several codes, the one of its year,
+	 * so its units are that year's (Afghan afghani pinned to 1990 is AFA, 1000 to today's AFN).
+	 */
+	era(side: Side): CurrencyId {
+		return side === 'from'
+			? this.#eraOf(this.from, this.fromYear)
+			: this.#eraOf(this.to, this.toYear);
 	}
 
 	/** A catalog id for `code`: the id itself, or a pre-ISO code as shown ("RM" → "X-RM"). */
@@ -103,12 +125,44 @@ export class ConverterState {
 	/** Apply state; returns any requested currency or year that couldn't be used. */
 	apply(init: ConverterInit): LinkProblem[] {
 		const problems: LinkProblem[] = [];
+		init = { ...init };
 		for (const side of ['from', 'to'] as const) {
 			const code = init[side];
 			if (!code) continue;
 			const id = this.resolve(code);
-			if (id) this[side] = id;
-			else problems.push({ kind: 'unknown-currency', side, code });
+			if (!id) {
+				problems.push({ kind: 'unknown-currency', side, code });
+				continue;
+			}
+			// An earlier code (TRL) is its currency's entry (TRY), in that code's own years, so the
+			// amount keeps the units the link meant: unpinned, at its last year; pinned outside
+			// them, moved to the nearest (and said).
+			const c = this.#index.get(id)!;
+			this[side] = c.familyOf ?? id;
+			const eras = c.familyOf ? this.#index.get(c.familyOf)?.eras : undefined;
+			const at = eras?.findIndex((e) => e.id === id) ?? -1;
+			if (!eras || at < 0) continue;
+			const first = eras[at]!.from;
+			const next = eras[at + 1]?.from;
+			const last = next === undefined ? undefined : next - 1;
+			const key = side === 'from' ? 'fromYear' : 'toYear';
+			const asked = init[key];
+			if (!(key in init)) {
+				if (last !== undefined) init[key] = last;
+			} else if (asked !== undefined) {
+				const used = Math.min(Math.max(asked, first ?? asked), last ?? asked);
+				if (used !== asked) {
+					problems.push({
+						kind: 'code-year',
+						side,
+						code: displayCode(id),
+						asked,
+						years: `${first ?? '?'}–${last ?? 'today'}`,
+						used
+					});
+					init[key] = used;
+				}
+			}
 		}
 		if (init.amount !== undefined) this.text = init.amount;
 		if (init.edited) this.edited = init.edited;
@@ -155,8 +209,8 @@ export class ConverterState {
 	#request(method: ConversionMethod): Omit<ConversionRequest, 'amount'> {
 		const pin = (y?: Year) => (y === undefined ? {} : { pin: { year: y } });
 		return {
-			from: { currency: this.from, ...pin(this.fromYear) },
-			to: { currency: this.to, ...pin(this.toYear) },
+			from: { currency: this.era('from'), ...pin(this.fromYear) },
+			to: { currency: this.era('to'), ...pin(this.toYear) },
 			method
 		};
 	}
@@ -173,14 +227,33 @@ export class ConverterState {
 			: convertInverse(this.parsed, base, ctx);
 	}
 
-	result: ConversionResult = $derived.by(() => this.#run(this.method));
+	/** Both methods' results (cti only when it can differ, or is chosen outright). */
+	#runs = $derived.by(() => ({
+		itc: this.#run('itc'),
+		cti: this.methodMatters || this.method === 'cti' ? this.#run('cti') : undefined
+	}));
+
+	/** The method in use: the one chosen, or under 'best' the more reliable (itc on a tie). */
+	effectiveMethod: ConversionMethod = $derived.by(() => {
+		if (this.method !== 'best') return this.method;
+		const { itc, cti } = this.#runs;
+		return cti && compareReliability(cti, itc) < 0 ? 'cti' : 'itc';
+	});
+
+	result: ConversionResult = $derived(
+		this.effectiveMethod === 'cti' ? this.#runs.cti! : this.#runs.itc
+	);
 
 	/**
 	 * F9: the same conversion under the other method, for the side-by-side comparison. Only
 	 * computed when the method matters.
 	 */
 	alternative: ConversionResult | undefined = $derived.by(() =>
-		this.methodMatters ? this.#run(this.method === 'itc' ? 'cti' : 'itc') : undefined
+		this.methodMatters
+			? this.effectiveMethod === 'itc'
+				? this.#runs.cti
+				: this.#runs.itc
+			: undefined
 	);
 
 	/**
@@ -196,6 +269,16 @@ export class ConverterState {
 		/** The other side's year to assume (undefined: today); without this, its current pin. */
 		opts?: { otherYear: Year | undefined }
 	): (Tier | null)[] {
+		return this.sweep(side, from, to, opts).tiers;
+	}
+
+	/** Each year's tier, and the result it comes from (for saying why). */
+	sweep(
+		side: Side,
+		from: Year,
+		to: Year,
+		opts?: { otherYear: Year | undefined }
+	): { tiers: (Tier | null)[]; results: ConversionResult[] } {
 		const otherYear = opts ? opts.otherYear : side === 'from' ? this.toYear : this.fromYear;
 		// Built without reading this side's own year, so dragging its slider doesn't recompute.
 		const other = side === 'from' ? 'to' : 'from';
@@ -215,29 +298,42 @@ export class ConverterState {
 		if (hit) return hit;
 		const base = {
 			[other]: {
-				currency: other === 'from' ? this.from : this.to,
+				currency: this.#eraOf(other === 'from' ? this.from : this.to, otherYear),
 				...(otherYear === undefined ? {} : { pin: { year: otherYear } })
 			},
-			method: this.method
+			method: 'itc'
 		} as Omit<ConversionRequest, 'amount' | Side>;
 		const ctx = this.#context();
 		const currency = side === 'from' ? this.from : this.to;
+		// Under 'best', each year shows the more reliable method's tier.
+		const methods: ConversionMethod[] = this.method === 'best' ? ['itc', 'cti'] : [this.method];
 		const out: (Tier | null)[] = [];
+		const all: ConversionResult[] = [];
 		for (let y = from; y <= to; y++) {
-			const r = convert(
-				{ ...base, amount: 1, [side]: { currency, pin: { year: y } } } as ConversionRequest,
-				ctx
+			const results = methods.map((method) =>
+				convert(
+					{
+						...base,
+						method,
+						amount: 1,
+						[side]: { currency: this.#eraOf(currency, y), pin: { year: y } }
+					} as ConversionRequest,
+					ctx
+				)
 			);
+			const r = results.reduce((a, b) => (compareReliability(b, a) < 0 ? b : a));
 			out.push(r.ok ? r.tier : null);
+			all.push(r);
 		}
-		this.#tierCache.set(key, out);
+		const sweep = { tiers: out, results: all };
+		this.#tierCache.set(key, sweep);
 		if (this.#tierCache.size > 32) this.#tierCache.delete(this.#tierCache.keys().next().value!);
-		return out;
+		return sweep;
 	}
 
 	/** Recent tiersByYear sweeps (insertion order, oldest first evicted). Not reactive state. */
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity
-	readonly #tierCache = new Map<string, (Tier | null)[]>();
+	readonly #tierCache = new Map<string, { tiers: (Tier | null)[]; results: ConversionResult[] }>();
 
 	/** The method only matters when both the years and the currencies differ. */
 	get methodMatters(): boolean {
@@ -259,7 +355,7 @@ export class ConverterState {
 		if (side === this.edited) return this.text;
 		const amounts = this.amounts;
 		if (!amounts) return '';
-		const currency = this.#index.get(side === 'from' ? this.from : this.to);
+		const currency = this.#index.get(this.era(side));
 		return formatAmount(amounts[side], currency?.minorUnits ?? 2, this.locale);
 	}
 
@@ -269,8 +365,9 @@ export class ConverterState {
 	}
 
 	setCurrency(side: Side, id: CurrencyId) {
-		if (side === 'from') this.from = id;
-		else this.to = id;
+		const entry = this.#index.get(id)?.familyOf ?? id;
+		if (side === 'from') this.from = entry;
+		else this.to = entry;
 	}
 
 	setYear(side: Side, year: Year | undefined) {
@@ -322,7 +419,7 @@ export class ConverterState {
 			}
 		}
 		const method = p.get('method');
-		if (method === 'itc' || method === 'cti') init.method = method;
+		if (method === 'itc' || method === 'cti' || method === 'best') init.method = method;
 		for (const key of ['fromYear', 'toYear'] as const) {
 			const v = p.get(key);
 			if (v === null) continue;
