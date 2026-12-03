@@ -23,9 +23,10 @@ test.describe('single-file build (file://)', () => {
 			await document.fonts.ready;
 			return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family);
 		});
-		// The page's three faces load from the file itself. (The currency-sign faces load only
+		// The page's two faces load from the file itself. (The currency-sign faces load only
 		// when a sign needs one, so they may or may not have yet.)
-		expect(fonts).toEqual(expect.arrayContaining(['Newsreader', 'IBM Plex Sans', 'IBM Plex Mono']));
+		expect(fonts).toEqual(expect.arrayContaining(['Newsreader', 'IBM Plex Sans']));
+		expect(fonts).not.toContain('IBM Plex Mono');
 		expect(errors).toEqual([]);
 	});
 });

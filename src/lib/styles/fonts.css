@@ -3,8 +3,11 @@
  * Only Latin + Latin Extended subsets: other scripts fall back to the system stack.
  *
  *  - Newsreader: serif for headings and prose — the "reference work" voice.
- *  - IBM Plex Sans (variable weight + width): UI text and figures — the "finance terminal" voice.
- *  - IBM Plex Mono: currency codes and rates.
+ *  - IBM Plex Sans (variable weight + width): UI text, figures, codes and years, with tabular
+ *    (fixed-width) digits where numbers line up — the "finance terminal" voice.
+ *
+ * Both draw the cedi (U+20B5) slanted, so their ranges leave it out: it comes from 'Currency
+ * Signs', below.
  */
 
 @font-face {
@@ -27,8 +30,8 @@
 		format('woff2-variations');
 	unicode-range:
 		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-		U+A720-A7FF;
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20B4, U+20B6-20C0, U+2113,
+		U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
 	font-family: 'Newsreader';
@@ -64,29 +67,8 @@
 		format('woff2-variations');
 	unicode-range:
 		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-		U+A720-A7FF;
-}
-
-@font-face {
-	font-family: 'IBM Plex Mono';
-	font-style: normal;
-	font-display: swap;
-	font-weight: 400;
-	src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
-	unicode-range:
-		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-	font-family: 'IBM Plex Mono';
-	font-style: normal;
-	font-display: swap;
-	font-weight: 600;
-	src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
-	unicode-range:
-		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20B4, U+20B6-20C0, U+2113,
+		U+2C60-2C7F, U+A720-A7FF;
 }
 
 /*
@@ -150,6 +132,15 @@
 	src: url('../assets/fonts/signs-thai.woff2') format('woff2');
 	unicode-range: U+0E3F;
 }
+/* The Sri Lankan rupee's රු (Sinhala ra with u). */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-sinhala.woff2') format('woff2');
+	unicode-range: U+0DBB, U+0DD4;
+}
 
 /*
  * Signs too new for common fonts (⃁ Saudi riyal, ⃂ rufiyaa, ⃄ Omani rial, ⃅ Belarusian ruble),
@@ -163,4 +154,27 @@
 	font-weight: 100 900;
 	src: url('../assets/fonts/signs-new.woff2') format('woff2');
 	unicode-range: U+20C1-20CF;
+}
+
+/*
+ * Signs drawn to match IBM Plex Sans, made from its letters (scripts/data/derived-glyphs.ts).
+ * The cedi's is used everywhere, over the Noto subset's slanted one (a later face wins where
+ * ranges overlap). The others stand for ordinary characters ($ as the cifrão, "IS" as the old
+ * shekel's sign), so only a currency that says so uses them (Currency.drawn, `.drawn-sign`).
+ */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/derived.woff2') format('woff2');
+	unicode-range: U+20B5;
+}
+@font-face {
+	font-family: 'Drawn Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/derived.woff2') format('woff2');
+	unicode-range: U+0024, U+0049, U+0053;
 }

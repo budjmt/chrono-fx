@@ -2,7 +2,7 @@
 	/** A year marked on the slider's track, with what happened. */
 	export interface SliderMark {
 		year: Year;
-		kind: 'changeover' | 'repeg';
+		kind: 'changeover' | 'repeg' | 'symbol';
 		text: string;
 	}
 
@@ -71,9 +71,14 @@
 		},
 		{
 			kind: 'repeg' as const,
-			label: 'Fixed rate changed',
+			label: 'Repeg',
 			about:
-				'The exchange rate, held fixed against another currency for years, was set at a new level: a devaluation or revaluation. Read from the annual exchange-rate data.'
+				'An exchange rate held fixed against another currency for years was set at a new level: a devaluation or revaluation. Read from the yearly exchange-rate data.'
+		},
+		{
+			kind: 'symbol' as const,
+			label: 'New symbol',
+			about: 'The symbol in daily use changed (each cited in the currency’s details).'
 		}
 	];
 
@@ -141,7 +146,7 @@
 				</div>
 				<!-- Changeovers and fixed-rate changes; told in the legend, and in each year's text. -->
 				<div class="marks" aria-hidden="true">
-					{#each shown as m (`${m.kind}-${m.year}`)}
+					{#each shown as m, i (i)}
 						<span class="mark {m.kind}" style:left="{at(m.year)}%" title={m.text}></span>
 					{/each}
 				</div>
@@ -164,51 +169,55 @@
 			<!-- Each level explains, on click, which years have it and why. Screen readers also get
 			     each year's level from aria-valuetext. -->
 			<div class="legend">
-				{#each [...present, ...(bands.some((b) => b.tier === null) ? [null] : [])] as t (t)}
-					{@const label = t ? TIER_INFO[t].label : 'No data'}
-					<Flyout
-						label="{label}: which years, and why"
-						title="{label}: which years, and why?"
-						class="key"
-					>
-						{#snippet trigger()}
-							<i class="swatch tier-fill-{t ?? 'none'}"></i>{label}
-						{/snippet}
-						<p class="fly-head">
-							<i class="swatch tier-fill-{t ?? 'none'}"></i>
-							<strong>{t ? `${t} · ${label}` : label}</strong>
-						</p>
-						{#if t}<p class="fly-desc">{TIER_INFO[t].description}</p>{/if}
-						<ul class="ranges">
-							{#each explain?.(t) ?? [] as r (r.from)}
-								<li>
-									<span class="years">{r.from === r.to ? r.from : `${r.from}–${r.to}`}</span>
-									{#if t}<WhyList reasons={r.reasons} />{:else}<span class="muted">
-											No exchange rate or price data for these years.
-										</span>{/if}
-								</li>
-							{/each}
-						</ul>
-					</Flyout>
-				{/each}
-				{#each MARK_KINDS as k (k.kind)}
-					{@const list = shown.filter((m) => m.kind === k.kind)}
-					{#if list.length}
-						<Flyout label="{k.label}: which years" title="{k.label}: which years?" class="key">
-							{#snippet trigger()}<i class="mark-key {k.kind}"></i>{k.label}{/snippet}
+				<div class="legend-row">
+					{#each [...present, ...(bands.some((b) => b.tier === null) ? [null] : [])] as t (t)}
+						{@const label = t ? TIER_INFO[t].label : 'No data'}
+						<Flyout
+							label="{label}: which years, and why"
+							title="{label}: which years, and why?"
+							class="key"
+						>
+							{#snippet trigger()}
+								<i class="swatch tier-fill-{t ?? 'none'}"></i>{label}
+							{/snippet}
 							<p class="fly-head">
-								<i class="mark-key {k.kind}"></i>
-								<strong>{k.label}</strong>
+								<i class="swatch tier-fill-{t ?? 'none'}"></i>
+								<strong>{t ? `${t} · ${label}` : label}</strong>
 							</p>
-							<p class="fly-desc">{k.about}</p>
+							{#if t}<p class="fly-desc">{TIER_INFO[t].description}</p>{/if}
 							<ul class="ranges">
-								{#each list as m (m.year)}
-									<li><span class="years">{m.year}</span> {m.text}</li>
+								{#each explain?.(t) ?? [] as r (r.from)}
+									<li>
+										<span class="years">{r.from === r.to ? r.from : `${r.from}–${r.to}`}</span>
+										{#if t}<WhyList reasons={r.reasons} />{:else}<span class="muted">
+												No exchange rate or price data for these years.
+											</span>{/if}
+									</li>
 								{/each}
 							</ul>
 						</Flyout>
-					{/if}
-				{/each}
+					{/each}
+				</div>
+				{#if shown.length}<div class="legend-row">
+						{#each MARK_KINDS as k (k.kind)}
+							{@const list = shown.filter((m) => m.kind === k.kind)}
+							{#if list.length}
+								<Flyout label="{k.label}: which years" title="{k.label}: which years?" class="key">
+									{#snippet trigger()}<i class="mark-key {k.kind}"></i>{k.label}{/snippet}
+									<p class="fly-head">
+										<i class="mark-key {k.kind}"></i>
+										<strong>{k.label}</strong>
+									</p>
+									<p class="fly-desc">{k.about}</p>
+									<ul class="ranges">
+										{#each list as m, i (i)}
+											<li><span class="years">{m.year}</span> {m.text}</li>
+										{/each}
+									</ul>
+								</Flyout>
+							{/if}
+						{/each}
+					</div>{/if}
 			</div>
 		{/if}
 		<p class="meta" id="{id}-range" class:quiet={!outOfRange && !!currentTier}>
@@ -282,6 +291,8 @@
 		transform: translateY(-50%);
 		pointer-events: none;
 	}
+	/* Solid lines, each with a halo of the page colour so it reads over any band pattern. Told
+	   apart by colour (none of them a level's), and a new symbol's by its round head too. */
 	.mark {
 		position: absolute;
 		top: 0;
@@ -289,22 +300,41 @@
 		width: 2px;
 		margin-left: -1px;
 		background: var(--text);
-		box-shadow: 0 0 0 1px var(--surface);
+		box-shadow: 0 0 0 1.5px var(--surface);
 	}
-	.mark.repeg {
-		background: repeating-linear-gradient(var(--text) 0 3px, transparent 3px 5px);
-		box-shadow: none;
+	.repeg {
+		--mark: var(--accent-2);
+	}
+	.symbol {
+		--mark: light-dark(#b0129a, #ff8be0);
+	}
+	.mark.repeg,
+	.mark.symbol {
+		background: var(--mark);
+	}
+	.mark.symbol::before,
+	.mark-key.symbol::before {
+		content: '';
+		position: absolute;
+		top: -3px;
+		left: 50%;
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--mark);
+		transform: translateX(-50%);
+	}
+	.mark.symbol::before {
+		box-shadow: 0 0 0 1.5px var(--surface);
 	}
 	.mark-key {
+		position: relative;
 		display: inline-block;
-		width: 2px;
+		width: 3px;
 		height: 12px;
-		margin: 0 0.35rem 0 0.2rem;
+		margin: 0 0.3rem 0 0.15rem;
 		vertical-align: -1px;
-		background: var(--text);
-	}
-	.mark-key.repeg {
-		background: repeating-linear-gradient(var(--text) 0 3px, transparent 3px 5px);
+		background: var(--mark, var(--text));
 	}
 	.slider {
 		position: relative;
@@ -340,13 +370,20 @@
 		border-radius: 0;
 		background: var(--surface);
 	}
+	/* Tiers on one row, marks on the next. */
 	.legend {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.15rem 0.35rem;
+		flex-direction: column;
+		gap: 0.1rem;
 		margin: 0 0 0 -0.3rem;
 		font-size: 0.72rem;
 		color: var(--text-muted);
+	}
+	.legend-row {
+		display: flex;
+		flex-wrap: nowrap;
+		gap: 0 0.2rem;
+		white-space: nowrap;
 	}
 	.legend :global(.key) {
 		display: inline-flex;
@@ -366,7 +403,7 @@
 		display: inline-block;
 		flex: none;
 		box-sizing: content-box;
-		width: 24px;
+		width: 18px;
 		height: 12px;
 		border: 1px solid var(--rule);
 	}

@@ -1,0 +1,88 @@
+/**
+ * How well a currency's details page is documented (docs/doc-scoring.md): points out of 10 for
+ * what a reader looks for, from the catalog, the details (Wikipedia text) and the summary.
+ */
+import type { Catalog, Currency, Details, Summary } from '../../src/lib/domain/types.js';
+
+export interface DocScore {
+	id: string;
+	name: string;
+	score: number;
+	grade: 'A' | 'B' | 'C' | 'D';
+	/** What it lost points for. */
+	missing: string[];
+}
+
+/** The name without CLDR's year range, in lower case, for finding it in text. */
+const baseName = (name: string) =>
+	name
+		.replace(/\s*\(\d{4}\s*[–—-]\s*\d{4}\)\s*$/, '')
+		.trim()
+		.toLowerCase();
+
+/** The currency's own word ("peseta" in "Andorran Peseta"). */
+const unitWord = (name: string) => baseName(name).split(/\s+/).at(-1) ?? '';
+
+export function gradeOf(score: number): DocScore['grade'] {
+	return score >= 9 ? 'A' : score >= 7 ? 'B' : score >= 5 ? 'C' : 'D';
+}
+
+export function scoreDoc(
+	c: Currency,
+	catalog: Catalog,
+	details: Details,
+	summary: Summary,
+	issuerName: (territory: string) => string
+): DocScore {
+	const missing: string[] = [];
+	let score = 0;
+	const add = (points: number, ok: boolean, why: string) => {
+		if (ok) score += points;
+		else missing.push(why);
+	};
+	const lead = c.wiki ? (details.articles[c.wiki]?.lead ?? []) : [];
+	const extra = details.extra?.[c.id]?.paragraphs ?? [];
+	const text = [...lead, ...extra].join(' ');
+	const lower = text.toLowerCase();
+	const name = baseName(c.name);
+
+	// 2: an article about this currency, not a neighbour's (the Andorran peseta's is Spain's).
+	const own =
+		!!c.wiki && (c.wiki.toLowerCase().includes(name) || lower.includes(name)) && !!lead.length;
+	add(2, own, 'article about this currency');
+	// 2: enough to read: 600+ characters (1 for 250+).
+	if (text.length >= 600) score += 2;
+	else if (text.length >= 250) {
+		score += 1;
+		missing.push('600+ characters of text');
+	} else missing.push('250+ characters of text');
+	// 1: its years.
+	const years = [c.validFrom, c.validTo].filter((y) => y !== undefined).map(String);
+	add(
+		1,
+		years.some((y) => lower.includes(y)),
+		'its years in the text'
+	);
+	// 1: its country, by name.
+	add(
+		1,
+		c.issuers.some((t) => lower.includes(issuerName(t).toLowerCase())) ||
+			lower.includes(unitWord(c.name)),
+		'its country in the text'
+	);
+	// 1: a symbol.
+	add(1, !!c.symbol || !!c.sign, 'a symbol');
+	// 1: a banknote or coin, not only a flag.
+	add(
+		1,
+		(c.images ?? []).some((i) => i.kind === 'note' || i.kind === 'coin'),
+		'a banknote or coin picture'
+	);
+	// 1: where it came from or went: a successor if it ended, and for any, some lineage or none needed.
+	const s = summary.currencies[c.id];
+	add(1, c.validTo === undefined || !!s?.successors?.length, 'what it became');
+	// 1: data to convert with.
+	add(1, !!s?.prices.length || !!s?.fx.length, 'price or exchange-rate data');
+	void catalog;
+	return { id: c.id, name: c.name, score, grade: gradeOf(score), missing };
+}

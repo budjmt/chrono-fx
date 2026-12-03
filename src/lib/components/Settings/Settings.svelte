@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { TIER_INFO } from '#lib/domain/reliability.js';
 	import type { Tier } from '#lib/domain/types.js';
-	import type { MethodChoice } from '#lib/stores/converter.svelte.js';
 	import { formatAmount } from '#lib/format/number.js';
 	import type { Preferences, Settings, Theme } from '#lib/stores/prefs.svelte.js';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
@@ -56,23 +55,6 @@
 		{ id: 'light', label: 'Light' },
 		{ id: 'dark', label: 'Dark' }
 	];
-	const METHODS: { id: MethodChoice; label: string; hint: string }[] = [
-		{
-			id: 'best',
-			label: 'Most reliable',
-			hint: 'Whichever method rests on more reliable data, decided per conversion'
-		},
-		{
-			id: 'itc',
-			label: 'Inflate, then convert',
-			hint: 'Value in the source’s own economy, then exchanged'
-		},
-		{
-			id: 'cti',
-			label: 'Convert, then inflate',
-			hint: 'Exchanged at the time, then valued in the target’s economy'
-		}
-	];
 	const MIN_TIERS: { id: Tier; label: string }[] = [
 		{ id: 'D', label: 'Show all currencies' },
 		{ id: 'C', label: `C (${TIER_INFO.C.label}) or better` },
@@ -116,27 +98,6 @@
 			</select>
 			<span class="hint">How amounts are written and read. Links always use plain digits.</span>
 		</label>
-
-		<fieldset>
-			<legend>Default method</legend>
-			<div class="options stacked">
-				{#each METHODS as m (m.id)}
-					<label>
-						<input
-							type="radio"
-							name="method"
-							value={m.id}
-							checked={s.method === m.id}
-							onchange={() => onupdate({ method: m.id })}
-						/>
-						<span>{m.label} <span class="hint">{m.hint}</span></span>
-					</label>
-				{/each}
-			</div>
-			<p class="hint">
-				Used when both sides are pinned to different years. A link can override it.
-			</p>
-		</fieldset>
 
 		<label class="field">
 			<span class="legend">Currencies in lists</span>
@@ -200,19 +161,12 @@
 		flex-wrap: wrap;
 		gap: 0.5rem 1.2rem;
 	}
-	.options.stacked {
-		flex-direction: column;
-	}
 	.options label {
 		display: flex;
 		align-items: baseline;
 		gap: 0.45rem;
 		font-weight: 600;
 		cursor: pointer;
-	}
-	.options .hint {
-		display: block;
-		font-weight: 400;
 	}
 	input {
 		margin: 0;

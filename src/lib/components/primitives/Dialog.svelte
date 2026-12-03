@@ -8,6 +8,7 @@
 	let {
 		id,
 		title,
+		note,
 		open = $bindable(false),
 		wide = false,
 		onclose,
@@ -16,6 +17,8 @@
 	}: {
 		id: string;
 		title: string;
+		/** Beside the title, quieter: a count, or what is shown. */
+		note?: string;
 		open?: boolean;
 		wide?: boolean;
 		onclose?: () => void;
@@ -42,7 +45,7 @@
 <dialog
 	bind:this={dialog}
 	class:wide
-	aria-labelledby="{id}-title"
+	aria-labelledby="{id}-title{note ? ` ${id}-note` : ''}"
 	onclose={closed}
 	onclick={(e) => {
 		if (e.target === dialog) dialog?.close();
@@ -51,6 +54,7 @@
 	<div class="frame">
 		<header>
 			<h2 id="{id}-title">{title}</h2>
+			{#if note}<p class="note" id="{id}-note">{note}</p>{/if}
 			<button type="button" class="close" onclick={() => dialog?.close()} aria-label="Close">
 				<svg viewBox="0 0 20 20" aria-hidden="true">
 					<path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2" />
@@ -88,43 +92,61 @@
 		height: 100%;
 		max-height: inherit;
 	}
+	/* A title bar in ink, as the app's panels are ruled: unmistakably the frame, not content. */
 	header {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.85rem 1rem 0.7rem;
-		border-bottom: 3px double var(--rule);
+		gap: 0.75rem;
+		min-height: 2.75rem;
+		padding-left: 1rem;
+		background: var(--ink);
+		color: var(--ink-contrast);
 	}
 	h2 {
 		margin: 0;
-		font-family: var(--serif);
-		font-size: 1.45rem;
+		font-family: var(--font);
+		font-size: 1rem;
 		font-weight: 600;
-		line-height: 1.15;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+	.note {
+		min-width: 0;
+		margin: 0;
+		padding-left: 0.75rem;
+		border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 0.85rem;
+		color: color-mix(in srgb, var(--ink-contrast) 78%, var(--ink));
 	}
 	.close {
-		display: inline-grid;
+		display: grid;
 		place-items: center;
-		width: 2.25rem;
-		height: 2.25rem;
+		align-self: stretch;
+		width: 2.75rem;
 		flex: none;
-		border: 1.5px solid var(--border);
-		border-radius: var(--radius-sm);
-		background: var(--surface);
+		margin-left: auto;
+		border: 0;
+		background: transparent;
 		color: inherit;
 		cursor: pointer;
 	}
 	.close:hover {
-		border-color: var(--rule);
+		background: color-mix(in srgb, var(--ink-contrast) 18%, var(--ink));
+	}
+	.close:focus-visible {
+		outline: 2px solid var(--ink-contrast);
+		outline-offset: -4px;
 	}
 	.close svg {
-		width: 1rem;
-		height: 1rem;
+		width: 1.1rem;
+		height: 1.1rem;
 	}
 	.controls {
 		padding: 0.75rem 1rem;
-		border-bottom: 1px solid var(--border);
+		border-bottom: 1.5px solid var(--rule);
 		background: var(--surface-2);
 	}
 	.body {

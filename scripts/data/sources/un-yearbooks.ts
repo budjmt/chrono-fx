@@ -15,11 +15,18 @@ export interface YearbookCpi {
 		| 'lon-syb-1931-32'
 		| 'lon-syb-1938-39'
 		| 'lon-syb-1942-44'
+		| 'oecd-yugoslavia'
 		| 'un-syb-1961'
 		| 'un-syb-1981'
 		| 'un-syb-1985'
 		| 'imf-cr-96-44'
-		| 'imf-weo';
+		| 'imf-cr-96-104'
+		| 'imf-weo'
+		| 'destatis-1972'
+		| 'reichsamt-1925'
+		| 'bundesbank-ppe'
+		| 'marton-2012'
+		| 'panic-2023';
 	/** Years whose database values are dropped in favour of the yearbook's, and why. */
 	replaces?: [number, number];
 	replaced?: string;
@@ -32,8 +39,9 @@ export interface YearbookCpi {
 	/** The economy's base series when no database covers it (extended with Clio Infra's rates). */
 	seed?: true;
 	/**
-	 * A run before a break (listed in CPI_BREAKS), kept apart from the main series and extended
-	 * with Clio Infra's rates within these years.
+	 * A run before the main series, extended with Clio Infra's rates within these years. Kept apart
+	 * from the main series if the economy has a break (CPI_BREAKS); otherwise chained to it, or to an
+	 * earlier entry's run, at the latest common year.
 	 */
 	separate?: [number, number];
 	/** Where in the source, for the note. */
@@ -50,6 +58,180 @@ const EGYPT_REPLACED =
 	'Replaces Clio Infra’s figures, which follow this index to 1920 and from 1939 but fall far below it in between (86 against 148 in 1930, on 1914 = 100).';
 
 export const YEARBOOK_CPI: YearbookCpi[] = [
+	{
+		// Yearly averages of the official monthly retail index (previous month = 100), chained from
+		// December 1989 = 1: 1.8263 in 1990 and 3.9738 in 1991. Their ratio, 2.176, is the official
+		// annual average (+117.8%, Petrović, Bogetić and Vujošević 1999, table 1).
+		// December 1989 against the 1989 average is worked out from the OECD's 1990 survey, table 18:
+		// monthly and yearly changes of the cost of living give January to April, November and
+		// December 1989 (0.0406, 0.0488, 0.0569, 0.0683, 0.6258 and 1) and June's rise (29.0%). If the
+		// monthly rate never fell between April and December, as in the survey's diagram 1, the 1989
+		// average is 0.2516 to 0.2657 of December's, so 1990 is 6.87 to 7.26 times 1989.
+		area: 'YU',
+		source: 'panic-2023',
+		where: 'table 5 (monthly retail prices)',
+		values: { 1989: 0.25865, 1990: 1.8263, 1991: 3.9738 },
+		separate: [1989, 1991],
+		tier: () => 'D',
+		scope: (y) =>
+			`Yearly average of the official monthly index. The step from 1989 to 1990 (×7.06) is our estimate from the OECD’s monthly figures, within about 3%.${y === 1991 ? ' The federation was breaking up during 1991; the source doesn’t say which republics the index covers.' : ''}`
+	},
+	{
+		// 1956–62 are the 1965 survey's table V (1960 = 100, a worker's family of four), divided by 2.8:
+		// it has 126 and 140 for 1963 and 1964, where the later series has 45 and 50.
+		// Cost of living, total, 1969 = 100 in the other three surveys: 1963–67 from the 1972 one, 1968–77
+		// from 1981's and 1978–89 from 1990's. They agree in the years they share except 1971 (129
+		// provisional, then 128). No database covers Yugoslavia. 1990 and 1991 follow below; 1992 on
+		// is deferred (M6).
+		area: 'YU',
+		source: 'oecd-yugoslavia',
+		where: 'cost of living, total (surveys of 1972, 1981 and 1990, 1969 = 100)',
+		values: {
+			1956: 83 / 2.8,
+			1957: 85 / 2.8,
+			1958: 90 / 2.8,
+			1959: 91 / 2.8,
+			1960: 100 / 2.8,
+			1961: 108 / 2.8,
+			1962: 119 / 2.8,
+			1963: 45,
+			1964: 50,
+			1965: 67,
+			1966: 82,
+			1967: 88,
+			1968: 93,
+			1969: 100,
+			1970: 111,
+			1971: 128,
+			1972: 149,
+			1973: 178,
+			1974: 216,
+			1975: 268,
+			1976: 299,
+			1977: 345,
+			1978: 394,
+			1979: 474,
+			1980: 617,
+			1981: 870,
+			1982: 1149,
+			1983: 1613,
+			1984: 2500,
+			1985: 4287,
+			1986: 8107,
+			1987: 17860,
+			1988: 52687,
+			1989: 712328
+		},
+		seed: true,
+		tier: () => 'B',
+		scope: (y) =>
+			y < 1963
+				? 'This year is from the 1965 survey (1960 = 100, a worker’s family of four), joined at 1963–64.'
+				: undefined
+	},
+	// Germany before the Reichsmark. Clio Infra's rates are unusable here (prices up 98% in 1917, where
+	// the official series has about 27%; −200% in 1924), so the mark era comes from official indices.
+	// The index is in constant units: the lineage turns 10¹² marks into a Reichsmark, so 1924's 130.8
+	// is 130.8 × 10¹² in marks. 1923 waits for monthly data (M6).
+	{
+		// The Federal Statistical Office's own join across the hyperinflation: 1913/14 = 100 and
+		// 1924 = 130.8. Before 1914 its series is food only, the mean of ten authors' indices (p. 245).
+		area: 'DE',
+		source: 'destatis-1972',
+		where: 'section XIX, table 8, p. 250 (1913 = 100, joined to 1913/14 = 100)',
+		// prettier-ignore
+		values: {
+			1881: 74, 1882: 73, 1883: 74, 1884: 72, 1885: 74, 1886: 75, 1887: 75, 1888: 75,
+			1889: 78, 1890: 80, 1891: 81, 1892: 81, 1893: 78, 1894: 77, 1895: 76, 1896: 75,
+			1897: 76, 1898: 79, 1899: 78, 1900: 78, 1901: 79, 1902: 80, 1903: 80, 1904: 81,
+			1905: 85, 1906: 88, 1907: 89, 1908: 90, 1909: 92, 1910: 93, 1911: 96, 1912: 102,
+			1913: 100, 1924: 130.8e12
+		},
+		separate: [1881, 1924],
+		tier: () => 'C',
+		scope: (y) => (y < 1913 ? 'Food prices only: no wider index exists before 1914.' : undefined)
+	},
+	{
+		// The national cost-of-living index (food, housing, heating, lighting, clothing). It starts in
+		// February 1920, so 1920 is an eleven-month average. 1913/14 = 1.
+		area: 'DE',
+		source: 'reichsamt-1925',
+		where: 'table I, p. 5 (cost of living, 1913/14 = 1)',
+		values: { 1913: 1, 1920: 10.44, 1921: 13.37, 1922: 150.36 },
+		separate: [1920, 1922],
+		tier: () => 'B',
+		scope: (y) =>
+			y === 1920 ? 'An average of February to December, when the index began.' : undefined
+	},
+	{
+		// Euros of 2025 per mark, to one decimal, so each level is good to about 1% in 1914–15 and
+		// 4% in 1919. The index is the inverse.
+		area: 'DE',
+		source: 'bundesbank-ppe',
+		where: 'column “Mark” (the inverse of the mark’s purchasing power)',
+		values: Object.fromEntries(
+			Object.entries({
+				...{
+					1873: 8.1,
+					1874: 7.9,
+					1875: 8.2,
+					1876: 8.3,
+					1877: 8.5,
+					1878: 8.9,
+					1879: 9.2,
+					1880: 8.8
+				},
+				...{ 1913: 6.6, 1914: 6.6, 1915: 4.9, 1916: 3.7, 1917: 2.9, 1918: 2.1, 1919: 1.4 }
+			}).map(([y, v]) => [y, 1 / v])
+		),
+		separate: [1873, 1919],
+		tier: () => 'C',
+		scope: (y) =>
+			y < 1881
+				? 'Based on prices in Nuremberg, the only city covered.'
+				: 'The Bundesbank marks 1914–1921 as “major uncertainty”: rationing and controls held official prices below what many people paid.'
+	},
+	{
+		// The World Bank starts in 2005; the two indices move alike from there.
+		area: 'BA',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [1995, 2004],
+		tier: (y) => (y < 1998 ? 'C' : 'B'),
+		scope: (y) =>
+			y < 1998
+				? 'An IMF estimate in convertible-mark terms, for a country then using several currencies.'
+				: undefined
+	},
+	{
+		// Yearly changes of +44,069% (1993), +780% (1994) and −12% (1995), as an index on 1995 = 100.
+		// The report's +73,109% for 1992 starts from 1991's Yugoslav dinar (deferred).
+		// Constant units: 10,000 of the first dinar became one new one in 1994, 100 of those a mark.
+		// A check in Deutsche Marks: from 1991 to 1995 prices rise about threefold, as in a siege.
+		area: 'BA',
+		source: 'imf-cr-96-104',
+		where: 'table 15, p. 86 (retail prices, annual percent change)',
+		values: {
+			1995: 100,
+			1994: 100 / 0.88,
+			1993: 100 / 0.88 / 8.8,
+			1992: 100 / 0.88 / 8.8 / 441.69
+		},
+		replaces: [1992, 1994],
+		tier: () => 'D',
+		scope: () =>
+			'Wartime prices under siege and shortage, in the area the government held (the Federation from 1994). The IMF calls the country’s statistics then “unusually chaotic”.'
+	},
+	{
+		// The World Bank starts in 1987, with the same year-on-year changes.
+		area: 'GW',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [1980, 1986],
+		tier: () => 'B'
+	},
 	{
 		// The World Bank's 2001 value falls 9.6% and then rises 33.8%; its 2000→2002 change
 		// matches the WEO's within 0.2%, so 2001 alone is off. Chained at 2000 and 2002.
@@ -79,10 +261,47 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		tier: () => 'B'
 	},
 	{
+		// The Statistical Office's own join across the 1945–46 hyperinflation: opening forint prices
+		// (August 1946) were 3.7 times 1938's in pengő. The index is in constant units, and the lineage
+		// turns 4 × 10²⁹ pengő into a forint. Other official figures are a little lower: 3.5 (1948
+		// yearbook) and 3.43 (National Bank), both against August 1939. 1945 waits for monthly data (M6).
+		area: 'HU',
+		source: 'marton-2012',
+		where: 'table 2, p. 378 (opening prices of 1946, 1938 = 1, forints per pengő)',
+		values: { 1938: 1, 1946: 3.7 * 4e29 },
+		separate: [1938, 1946],
+		tier: (y) => (y === 1938 ? 'B' : 'C'), // 1938 is only the base; crossing to 1946 is C
+		scope: () =>
+			'It compares controlled prices: opening forint prices were set by decree. Official comparisons range from 3.4 to 3.7 times pre-war prices.'
+	},
+	{
+		// 1952 = 100 to 1960, then 1960 = 100 to 1968 (part I, table 7), then 1968 = 100 (part II, table 14).
+		area: 'HU',
+		source: 'marton-2012',
+		where: 'table 7, p. 385, and part II, table 14, p. 492 (all items)',
+		// prettier-ignore
+		values: {
+			1952: 100, 1953: 99.6, 1954: 94.7, 1955: 93.9, 1956: 93.0, 1957: 95.2, 1958: 95.5,
+			1959: 94.3, 1960: 94.9,
+			...Object.fromEntries(
+				[100.9, 101.4, 100.8, 101.2, 101.9, 103.1, 103.5, 103.2].map((v, i) => [1961 + i, v * 0.949])
+			),
+			...Object.fromEntries(
+				[101.4, 102.8, 104.8, 107.8].map((v, i) => [1969 + i, v * 1.032 * 0.949])
+			)
+		},
+		replaces: [1953, 1971],
+		chain: 'end',
+		replaced:
+			'Replaces Clio Infra’s figures, which are blank in six of these years and have prices up 13% in 1956, where the official index has −1%.',
+		tier: () => 'B',
+		scope: () => 'Most prices were set by the state, and shortages don’t show in the index.'
+	},
+	{
 		// Budapest, base 1913, shifted to 1929 = 100; food, fuel and light, clothing and rent (A–D).
 		// No 1944 figure. Clio Infra follows this index (within about a point a year, 1925–43), so
 		// it extends the run to 1924 and 1944; 1945's hyperinflation (Clio: +21,616%) is left out.
-		// The forint (1946) starts a new series: CPI_BREAKS.
+		// The 1938 figure is shared with the entry above, which joins it to the forint.
 		area: 'HU',
 		source: 'lon-syb-1942-44',
 		where: 'table 95, p. 198 (cost of living, Budapest, 1929 = 100)',
@@ -123,7 +342,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		// yearbook's provisional 1938 is 89.0). Footnote 2: food, fuel and light, and rent until
 		// June 1941, all items from July 1941. No database has Rhodesian prices before 1980 except
 		// Clio Infra, whose 1930s changes differ from this index (1938: −2.9% against +2.6%), so
-		// this run seeds the series and Clio extends it (1945–1979, and back to 1926).
+		// this run starts the series and Clio extends it (1945–2007, and back to 1926).
 		area: 'ZW',
 		source: 'lon-syb-1942-44',
 		where: 'table 95, p. 196 (cost of living, Southern Rhodesia, 6 towns, 1929 = 100)',
@@ -145,7 +364,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 			1943: 107,
 			1944: 111
 		},
-		seed: true,
+		separate: [1926, 2007],
 		tier: () => 'B',
 		scope: (y) =>
 			y < 1941
@@ -375,7 +594,11 @@ export const EXPAT =
  *   - Iraq: 1960–1978 on its own base (1975 ≈ 100), 1990 on at 2010 = 100. ESCWA fills to 1987.
  *   - Djibouti: 1979–1987 (1987 = 123) doesn't fit the expatriate index from 1989 (IMF CR 96/44)
  *     and the WEO, chained at 2000; nothing covers 1988.
- *   - Hungary: the pengő-era index (League of Nations, 1924–1944) can't cross the 1945–46
- *     hyperinflation; the forint series starts in 1946.
+ *   - Zimbabwe: the index up to 2007 is in Zimbabwe dollars; from 2009 to 2018 prices were in US
+ *     dollars, and from 2019 in the new dollar.
  */
-export const CPI_BREAKS: Record<string, number[]> = { IQ: [1990], DJ: [1989], HU: [1946] };
+export const CPI_BREAKS: Record<string, number[]> = {
+	IQ: [1990],
+	DJ: [1989],
+	ZW: [2019]
+};

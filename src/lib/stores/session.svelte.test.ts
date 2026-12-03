@@ -25,21 +25,30 @@ describe('AppSession', () => {
 		expect(s.noTemporal).toBe(true);
 	});
 
-	it('restores the last conversion only without a link, and applies the default method', async () => {
+	it('restores the last conversion only without a link', async () => {
 		const s = new AppSession(index, snapshot, { hasTemporal: () => false });
 		await s.start(new URLSearchParams(), 'en-US', {
-			last: 'from=DEM&to=USD&amount=5',
-			method: 'cti'
+			last: 'from=DEM&to=USD&amount=5&method=cti'
 		});
 		expect([s.conv.from, s.conv.text, s.conv.method]).toEqual(['DEM', '5', 'cti']);
 
 		const t = new AppSession(index, snapshot, { hasTemporal: () => false });
 		await t.start(new URLSearchParams('from=USD&to=DEM&method=itc'), 'en-US', {
-			last: 'from=ZZZ',
-			method: 'cti'
+			last: 'from=ZZZ'
 		});
 		expect([t.conv.from, t.conv.method]).toEqual(['USD', 'itc']);
 		expect(t.linkProblems).toEqual([]);
+	});
+
+	it('uses the most reliable method when a link names none', async () => {
+		const s = new AppSession(index, snapshot, { hasTemporal: () => false });
+		await s.start(new URLSearchParams('from=DEM&to=USD'), 'en-US');
+		expect(s.conv.method).toBe('best');
+		// Back and forward: the previous conversion's method doesn't carry over.
+		s.open(new URLSearchParams('from=DEM&to=USD&method=cti'));
+		expect(s.conv.method).toBe('cti');
+		s.open(new URLSearchParams('from=DEM&to=USD'));
+		expect(s.conv.method).toBe('best');
 	});
 
 	it('loads the summary once, and again after a failure', async () => {

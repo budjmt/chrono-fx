@@ -1,0 +1,311 @@
+/**
+ * Currency signs drawn to match the app's sans (IBM Plex Sans, weight 600 as in amounts), where
+ * fonts lack them or draw them otherwise (src/lib/styles/fonts.css):
+ *
+ * - `$` as the cifrão: Plex's S with two vertical strokes through it, as the escudos are printed
+ *   (used only for them: Currency.drawn);
+ * - `₵` (U+20B5): Plex's C with a vertical stroke, Ghana's form ("GH₵"; Unicode's NamesList
+ *   allows "C with a short vertical stroke");
+ * - the old Israeli shekel's sign, never encoded in Unicode, as a ligature of "IS" (its usual
+ *   written form), so the text stays "IS" when copied. Drawn from the public-domain
+ *   reconstruction on Wikimedia Commons, "Old Sheqel sign.svg".
+ *
+ * Run: `pnpm fonts:derived` (writes src/lib/assets/fonts/derived.woff2).
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import opentype, { type Path } from 'opentype.js';
+import subsetFont from 'subset-font';
+import { commonsOriginal } from './sources/wikimedia.js';
+
+const require = createRequire(import.meta.url);
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+export const DERIVED_FONT_PATH = resolve(root, 'src/lib/assets/fonts/derived.woff2');
+const PLEX =
+	require.resolve('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-standard-normal.woff2');
+export const OLD_SHEQEL_FILE = 'Old Sheqel sign.svg';
+
+type Cmd = {
+	type: string;
+	x?: number;
+	y?: number;
+	x1?: number;
+	y1?: number;
+	x2?: number;
+	y2?: number;
+};
+
+type Pt = [number, number];
+/** A line, quadratic or cubic, as its 2, 3 or 4 points. */
+type Curve = Pt[];
+const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+/** Both halves of `c` at `t` (de Casteljau). */
+function split(c: Curve, t: number): [Curve, Curve] {
+	const [left, right]: [Pt[], Pt[]] = [[], []];
+	for (let pts = c; pts.length; pts = pts.slice(1).map((p, i) => lerp(pts[i]!, p, t))) {
+		left.push(pts[0]!);
+		right.unshift(pts.at(-1)!);
+	}
+	return [left, right];
+}
+const pointAt = (c: Curve, t: number) => split(c, t)[1][0]!;
+
+function curvesOf(path: Path): Curve[] {
+	const out: Curve[] = [];
+	let [start, at]: [Pt, Pt] = [
+		[0, 0],
+		[0, 0]
+	];
+	for (const c of path.commands as Cmd[]) {
+		if (c.type === 'M') start = at = [c.x!, c.y!];
+		else {
+			const end: Pt = c.type === 'Z' ? start : [c.x!, c.y!];
+			const curve: Curve = [at];
+			if (c.x1 !== undefined) curve.push([c.x1, c.y1!]);
+			if (c.x2 !== undefined) curve.push([c.x2, c.y2!]);
+			curve.push(end);
+			if (curve.length > 2 || at[0] !== end[0] || at[1] !== end[1]) out.push(curve);
+			at = end;
+		}
+	}
+	return out;
+}
+
+/** The pieces of `c` between its crossings of the vertical line at `x`. */
+function cutAt(c: Curve, x: number): Curve[] {
+	const STEPS = 64;
+	for (let i = 0; i < STEPS; i++) {
+		let [a, b] = [i / STEPS, (i + 1) / STEPS];
+		const below = pointAt(c, a)[0] < x;
+		if (below === pointAt(c, b)[0] < x) continue;
+		for (let n = 0; n < 40; n++) {
+			const m = (a + b) / 2;
+			if (pointAt(c, m)[0] < x === below) a = m;
+			else b = m;
+		}
+		// At an end: nothing to cut (a piece made by an earlier cut starts on the line).
+		if (b < 1e-6 || b > 1 - 1e-6) continue;
+		const [left, right] = split(c, b);
+		const y = left.at(-1)![1];
+		left[left.length - 1] = right[0] = [x, y];
+		return [left, ...cutAt(right, x)];
+	}
+	return [c];
+}
+
+/**
+ * `path` and a vertical bar through it as one outline. Not a bar laid over the letter: Firefox on
+ * Windows leaves holes where a glyph's contours overlap, at the sizes of text. The bar's ends
+ * must be clear of the outline (outside the letter, or within its stroke), and its sides must not run along an edge of it.
+ */
+function withBar(path: Path, x: number, width: number, y0: number, y1: number): Path {
+	const [x0, x1] = [x - width / 2, x + width / 2];
+	const pieces = curvesOf(path).flatMap((c) => cutAt(c, x0).flatMap((p) => cutAt(p, x1)));
+	const area = pieces.reduce((sum, c) => {
+		const [a, b] = [c[0]!, c.at(-1)!];
+		return sum + a[0] * b[1] - b[0] * a[1];
+	}, 0);
+	// The letter's outline, but for what the bar covers.
+	const kept = pieces.filter((c) => {
+		const [mx, my] = pointAt(c, 0.5);
+		return !(mx > x0 && mx < x1 && my > y0 && my < y1);
+	});
+	// The bar's outline, but for what the letter covers: along a side, inside alternates with
+	// outside at each crossing.
+	const crossings = (side: number) =>
+		pieces
+			.filter((c) => c[0]![0] === side && c.at(-1)![0] !== side)
+			.concat(pieces.filter((c) => c[0]![0] !== side && c.at(-1)![0] === side))
+			.map((c) => (c[0]![0] === side ? c[0]![1] : c.at(-1)![1]))
+			.filter((y, i, all) => all.indexOf(y) === i)
+			.sort((a, b) => a - b);
+	const bar: Curve[] = [];
+	const sides = [x0, x1].map((side) => {
+		const ys = crossings(side);
+		const inside = (y: number) => ys.filter((v) => v < y).length % 2 === 1;
+		const stops = [y0, ...ys.filter((y) => y > y0 && y < y1), y1];
+		for (let i = 1; i < stops.length; i++) {
+			const [a, b]: [Pt, Pt] = [
+				[side, stops[i - 1]!],
+				[side, stops[i]!]
+			];
+			if (!inside((a[1] + b[1]) / 2)) bar.push(side === x1 ? [a, b] : [b, a]);
+		}
+		return inside;
+	});
+	if (!sides[0]!(y0))
+		bar.push([
+			[x0, y0],
+			[x1, y0]
+		]);
+	if (!sides[0]!(y1))
+		bar.push([
+			[x1, y1],
+			[x0, y1]
+		]);
+	// Wound like the letter (above: anticlockwise), so the two outlines join end to start.
+	const rest = [...kept, ...(area > 0 ? bar : bar.map((c) => c.toReversed()))];
+	const out = new opentype.Path();
+	while (rest.length) {
+		const first = rest.shift()!;
+		out.moveTo(...first[0]!);
+		for (let c = first; ;) {
+			const end = c.at(-1)!;
+			const [p, q] = [c[1]!, c[2]!];
+			if (c.length === 2) out.lineTo(...end);
+			else if (c.length === 3) out.quadraticCurveTo(...p, ...end);
+			else out.curveTo(...p, ...q, ...end);
+			if (Math.hypot(end[0] - first[0]![0], end[1] - first[0]![1]) < 1e-3) break;
+			const next = rest.findIndex((n) => Math.hypot(n[0]![0] - end[0], n[0]![1] - end[1]) < 1e-3);
+			if (next < 0) throw new Error(`The bar at ${x} doesn't join the letter at ${end.join(', ')}`);
+			c = rest.splice(next, 1)[0]!;
+		}
+		out.closePath();
+	}
+	return out;
+}
+
+/** "C" with several curves as one "C" each: opentype.js reads only the first of them. */
+const splitCurves = (d: string) =>
+	d.replace(/C([^A-Za-z]+)/g, (_, args: string) => {
+		const n = args.trim().split(/[\s,]+/);
+		return Array.from(
+			{ length: n.length / 6 },
+			(_, i) => `C ${n.slice(i * 6, i * 6 + 6).join(' ')} `
+		).join('');
+	});
+
+const copy = (from: Path, to: Path) => {
+	for (const c of from.commands as Cmd[]) to.commands.push({ ...c });
+};
+
+export async function buildDerivedFont(oldSheqelSvg: string): Promise<Buffer> {
+	const src = await subsetFont(readFileSync(PLEX), 'SCI$', {
+		targetFormat: 'truetype',
+		variationAxes: { wght: 600 }
+	});
+	const plex = opentype.parse(src.buffer.slice(src.byteOffset, src.byteOffset + src.byteLength));
+	const glyph = (ch: string) => plex.charToGlyph(ch);
+	const S = glyph('S');
+	const C = glyph('C');
+	const I = glyph('I');
+	// Strokes lighter than the letters' stems, as Plex's own $ has.
+	const [OVER, THIN, STROKE, SIDE] = [84, 50, 74, 24];
+
+	// Cifrão: S with two full strokes, reaching a little above and below it, as $ does.
+	const sBox = S.getBoundingBox();
+	const shiftedS = () => {
+		const path = new opentype.Path();
+		copy(S.path, path);
+		for (const c of path.commands as Cmd[])
+			for (const k of ['x', 'x1', 'x2'] as const) if (c[k] !== undefined) c[k] += SIDE;
+		return path;
+	};
+	let cifrao = shiftedS();
+	const mid = (sBox.x1 + sBox.x2) / 2 + SIDE;
+	for (const x of [mid - THIN * 1.15, mid + THIN * 1.15])
+		cifrao = withBar(cifrao, x, THIN, sBox.y1 - OVER, sBox.y2 + OVER);
+
+	// For badges, about 12px tall (feature ss01), where those strokes are under a pixel wide and
+	// smear the S: heavier, wider apart, and only where they stand clear of it.
+	let small = shiftedS();
+	for (const x of [mid - 90, mid + 90]) {
+		small = withBar(small, x, 84, sBox.y1 - 150, sBox.y1 + 50);
+		// A hair wider, so its sides don't run along the other's; the font rounds it away.
+		small = withBar(small, x, 84.2, sBox.y2 - 50, sBox.y2 + 150);
+	}
+
+	// Cedi: C with one upright stroke.
+	const cBox = C.getBoundingBox();
+	const cedi = withBar(
+		C.path,
+		(cBox.x1 + cBox.x2) / 2 + 10,
+		STROKE,
+		cBox.y1 - OVER,
+		cBox.y2 + OVER
+	);
+
+	// Old shekel: the Commons drawing (85.9 × 22.1 units, y down), scaled to 1250 wide and
+	// raised to the middle of the digits' height, as so low a sign would sit under them.
+	const d = /\sd="([^"]+)"/.exec(oldSheqelSvg)?.[1];
+	if (!d) throw new Error(`${OLD_SHEQEL_FILE}: no path`);
+	const raw = opentype.Path.fromSVG(splitCurves(d), { flipY: false });
+	const k = 1250 / 85.910157;
+	const raise = (S.getBoundingBox().y2 - 22.147726 * k) / 2;
+	const sheqel = new opentype.Path();
+	for (const c of raw.commands as Cmd[]) {
+		const t = { ...c };
+		for (const [x, y] of [
+			['x', 'y'],
+			['x1', 'y1'],
+			['x2', 'y2']
+		] as const)
+			if (t[x] !== undefined) {
+				t[x] = t[x]! * k + 40;
+				t[y] = (22.147726 - t[y]!) * k + raise;
+			}
+		sheqel.commands.push(t);
+	}
+
+	const notdef = new opentype.Glyph({
+		name: '.notdef',
+		advanceWidth: 600,
+		path: new opentype.Path()
+	});
+	const glyphs = [
+		notdef,
+		new opentype.Glyph({
+			name: 'dollar.cifrao',
+			unicode: 0x24,
+			// Digits stand on both sides of it, and the strokes reach closer to them than the S does.
+			advanceWidth: S.advanceWidth! + 2 * SIDE,
+			path: cifrao
+		}),
+		new opentype.Glyph({
+			name: 'uni20B5',
+			unicode: 0x20b5,
+			advanceWidth: C.advanceWidth!,
+			path: cedi
+		}),
+		new opentype.Glyph({
+			name: 'I',
+			unicode: 0x49,
+			advanceWidth: I.advanceWidth!,
+			path: I.path
+		}),
+		new opentype.Glyph({
+			name: 'S',
+			unicode: 0x53,
+			advanceWidth: S.advanceWidth!,
+			path: S.path
+		}),
+		new opentype.Glyph({ name: 'sheqel', advanceWidth: 1330, path: sheqel }),
+		new opentype.Glyph({
+			name: 'dollar.small',
+			advanceWidth: S.advanceWidth! + 2 * SIDE,
+			path: small
+		})
+	];
+	const font = new opentype.Font({
+		familyName: 'Chrono Derived Signs',
+		styleName: 'SemiBold',
+		unitsPerEm: plex.unitsPerEm,
+		ascender: plex.ascender,
+		descender: plex.descender,
+		glyphs
+	});
+	// "IS" → the old shekel sign.
+	font.substitution.add('liga', { sub: [3, 4], by: 5 });
+	font.substitution.add('ss01', { sub: 1, by: 6 });
+	const otf = Buffer.from(font.toArrayBuffer());
+	return subsetFont(otf, '$₵IS', { targetFormat: 'woff2', keepFeatures: ['liga', 'ss01'] });
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+	const svg = (await commonsOriginal(OLD_SHEQEL_FILE)).toString('utf8');
+	const font = await buildDerivedFont(svg);
+	writeFileSync(DERIVED_FONT_PATH, font);
+	console.log(`Wrote ${DERIVED_FONT_PATH.replace(root + '/', '')} (${font.length} bytes)`);
+}

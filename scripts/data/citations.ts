@@ -16,6 +16,7 @@ import {
 	CITED_SYMBOLS,
 	SIGNS_SINCE,
 	SYMBOLS_BEFORE,
+	NOTATIONS,
 	FLAG_ERAS,
 	FORMER_NAMES,
 	PRE_DECIMAL,
@@ -32,6 +33,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 			cite: t.cite
 		})),
 		...Object.entries(ARTICLES).map(([id, cite]) => ({ label: `ARTICLES.${id}`, cite })),
+		...Object.entries(NOTATIONS).map(([id, n]) => ({ label: `NOTATIONS.${id}`, cite: n.cite })),
 		...Object.entries(SYMBOLS_BEFORE).flatMap(([id, list]) =>
 			list.map((e) => ({
 				label: `SYMBOLS_BEFORE.${id} (${e.symbol ?? 'none'} to ${e.until})`,

@@ -64,8 +64,11 @@ export async function buildSignFont(signs: { char: string; svg: string }[]): Pro
 }
 
 /** Write the font, if it changed. */
-export async function writeSignFont(signs: { char: string; svg: string }[]): Promise<void> {
+export async function writeSignFont(
+	signs: { char: string; svg: string }[],
+	path = SIGN_FONT_PATH
+): Promise<void> {
 	const font = await buildSignFont(signs);
-	const old = existsSync(SIGN_FONT_PATH) ? readFileSync(SIGN_FONT_PATH) : undefined;
-	if (!old?.equals(font)) writeFileSync(SIGN_FONT_PATH, font);
+	const old = existsSync(path) ? readFileSync(path) : undefined;
+	if (!old?.equals(font)) writeFileSync(path, font);
 }

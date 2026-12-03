@@ -2,7 +2,13 @@
  * Hand-curated corrections and enrichments layered over CLDR.
  * Keep entries small and sourced where possible.
  */
-import type { CurrencyKind, EconomyId, Region, Year } from '../../src/lib/domain/types.js';
+import type {
+	CurrencyKind,
+	EconomyId,
+	Notation,
+	Region,
+	Year
+} from '../../src/lib/domain/types.js';
 import { factbook, wiki, type Citation } from './cite.js';
 
 export interface Override {
@@ -44,6 +50,16 @@ export const OVERRIDES: Record<string, Override> = {
 	ZRZ: { economy: 'CD' },
 	ZRN: { economy: 'CD' },
 	CSD: { economy: 'RS' },
+	YUM: { economy: 'RS' },
+	// CLDR lists it for Bosnia only (Republika Srpska used it); it was Serbia and Montenegro's.
+	YUR: { economy: 'YU' },
+	// CLDR names the years the code was valid, not the unit (lineage.ts, VALIDITY_FIXES).
+	ZWD: { name: 'Zimbabwean Dollar (1980–2006)' },
+	ZWR: { name: 'Zimbabwean Dollar (2008–2009)' },
+	ZWL: { name: 'Zimbabwean Dollar (2019–2024)' },
+	// Not “Bs.S”, the bolívar of 2018: “the Central Bank has used the abbreviation "Bs."” (Wikipedia,
+	// Venezuelan bolívar).
+	VES: { symbol: 'Bs.', aliases: ['bolívar digital', 'VED'] },
 	DEM: { name: 'Deutsche Mark', symbol: 'DM', aliases: ['German Mark', 'D-Mark', '₰', 'pfennig'] },
 	DDM: { symbol: 'M', aliases: ['Mark der DDR', 'Ostmark', 'East German mark'] },
 	FRF: { symbol: 'F', aliases: ['franc', 'nouveau franc'] },
@@ -53,7 +69,7 @@ export const OVERRIDES: Record<string, Override> = {
 	NLG: { symbol: 'ƒ', aliases: ['gulden', 'florin'] },
 	BEF: { symbol: 'fr.', aliases: ['franc belge'] },
 	ATS: { symbol: 'S', aliases: ['Schilling'] },
-	PTE: { symbol: 'Esc', aliases: ['escudo'] },
+	PTE: { aliases: ['escudo', 'Esc'] },
 	FIM: { symbol: 'mk', aliases: ['markka'] },
 	IEP: { symbol: 'IR£', aliases: ['punt'] },
 	SUR: {
@@ -835,6 +851,24 @@ export const ARTICLES: Record<string, Citation> = {
 	),
 	'X-BSP': wiki('Bahamian pound', 'The pound was the currency of the Bahamas until 1966'),
 	'X-BWAP': wiki('British West African pound', 'The pound was the currency of British West Africa'),
+	'X-GM': wiki(
+		'German mark (1871)',
+		'The Coinage Act of 9 July 1873 made the mark the unit of account of the Reich gold currency'
+	),
+	'X-PM': wiki('Papiermark', 'stopped issuing gold coins backed in marks in August 1914'),
+	'X-TWD-1946': wiki('Old Taiwan dollar', 'The Old Taiwan dollar was in use from 1946 to 1949'),
+	'X-CNY-1948': wiki(
+		'Renminbi',
+		"The renminbi was introduced by the People's Bank of China in December 1948"
+	),
+	'X-IDR-1946': wiki(
+		'Indonesian rupiah',
+		'The republican government introduced Oeang Republik Indonesia (ORI) in October 1946'
+	),
+	'X-MBBD': wiki(
+		'Malaya and British Borneo dollar',
+		'was the currency of Malaya, Singapore, Sarawak, North Borneo, Brunei and the Riau Archipelago from 1953 to 1967'
+	),
 	'X-BWID': wiki(
 		'British West Indies dollar',
 		'was the currency of British Guiana and the Eastern Caribbean territories of the British West Indies from 1949 to 1965'
@@ -891,9 +925,28 @@ export const ARTICLES: Record<string, Citation> = {
 		'The pound was the currency of Zambia from independence in 1964 until decimalization on January 16, 1968.'
 	),
 	YUR: wiki(
-		'Yugoslav dinar',
-		'The dinar (Serbo-Croatian Cyrillic: динар) was the currency of Yugoslavia.'
+		'Yugoslav dinar in Serbia and Montenegro',
+		'a revaluation took place on 1 July 1992, at a ratio of 10 to 1'
 	),
+	YUM: wiki('Yugoslav dinar in Serbia and Montenegro', 'On 24 January 1994, the novi dinar'),
+	'X-YUF': wiki(
+		'Yugoslav dinar',
+		'In 1945, as Yugoslavia began to be reconstituted, the Yugoslav dinar replaced the Serbian dinar'
+	),
+	'X-YUO': wiki(
+		'Yugoslav dinar in Serbia and Montenegro',
+		'Yugoslavia re-denominated the dinar for the fourth time on 1 October 1993, at a ratio of 1 million to 1.'
+	),
+	'X-YUG': wiki(
+		'Yugoslav dinar in Serbia and Montenegro',
+		'Yugoslavia re-denominated the dinar for the fifth time on 1 January 1994'
+	),
+	'X-VES-2018': wiki(
+		'Venezuelan bolívar',
+		'On 20 August 2018, the Maduro government launched the new sovereign bolívar currency, with Bs.S 1 worth Bs.F 100,000.'
+	),
+	'X-ZWN': zimDollar,
+	'X-ZWL-2009': zimDollar,
 	ZWD: zimDollar,
 	ZWR: zimDollar,
 	ZWL: wiki(
@@ -941,11 +994,14 @@ export const CURRENCY_IMAGES: Record<
 	ITL: { file: 'IT-1994--Italia-Lire-100-d.jpg', shape: 'coin', alt: '100 lire coin, 1994' },
 	NLG: { file: '1 Gulden (1979) - Vorderseite.jpg', shape: 'coin', alt: '1 gulden coin, 1979' },
 	PTE: { file: 'Portugal 100 escudo.JPG', shape: 'coin', alt: '100 escudos coin' },
+	// The back: the article's infobox has the front (Rouble-1961-Paper-1-Obverse.jpg).
 	SUR: {
-		file: 'Государственный казначейский билет СССР, 1 рубль образца 1961 г. Лицевая сторона--moneymuseum-by.jpg',
+		file: 'Государственный казначейский билет СССР, 1 рубль образца 1961 г. Оборотная сторона--moneymuseum-by.jpg',
 		shape: 'note',
-		alt: '1 ruble note, 1961'
+		alt: '1 ruble note, 1961 (back)'
 	},
+	// One coin, not the infobox's group photo of the whole series.
+	XOF: { file: '100 francs CFA (XOF) revers.png', shape: 'coin', alt: '100 francs coin' },
 	YUD: {
 		file: 'Yugoslav 1 dinar 1965.png',
 		shape: 'coin',
@@ -953,6 +1009,16 @@ export const CURRENCY_IMAGES: Record<
 		alt: '1 dinar coin, 1965'
 	},
 	ZWD: { file: 'Zimbabwe $5 1980 Obverse.jpg', shape: 'note', alt: '5 dollars note, 1980' },
+	ZWR: {
+		file: 'Zimbabwe $100 trillion 2009 Obverse.jpg',
+		shape: 'note',
+		alt: '100 trillion dollars note, January 2009'
+	},
+	'X-ZWL-2009': {
+		file: 'Zimbabwe fourth dollar - $100 Obverse (2009).jpg',
+		shape: 'note',
+		alt: '100 dollars note, February 2009'
+	},
 	'X-AUP': {
 		file: 'AUS-31-Commonwealth Bank of Australia-Five Pounds (1954).jpg',
 		shape: 'note',
@@ -993,6 +1059,16 @@ export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']
  * the article doesn't give the earlier form, it is CLDR's for the issuer's language (грн, сом).
  */
 export const SYMBOLS_BEFORE: Record<string, { until: Year; symbol?: string; cite: Citation }[]> = {
+	PES: [
+		{
+			until: 1930,
+			symbol: 'S/.',
+			cite: wiki(
+				'Peruvian sol (1863–1985)',
+				'pegged to the French franc at a rate of 1 sol = 5 francs (S/. 5'
+			)
+		}
+	],
 	INR: [
 		{
 			until: 2010,
@@ -1062,6 +1138,47 @@ export const SYMBOLS_BEFORE: Record<string, { until: Year; symbol?: string; cite
 	]
 };
 
+const CIFRAO = 'the cifrão, a dollar sign with two strokes (Unicode has one character for both)';
+const escudo = (quote: string | string[]): CuratedNotation => ({
+	decimal: '$',
+	drawn: CIFRAO,
+	cite: wiki('Cifrão', quote)
+});
+
+/** Exceptions to the notation CLDR gives a currency's home, and signs the app draws itself. */
+export interface CuratedNotation extends Notation {
+	/** See Currency.drawn. */
+	drawn?: string;
+	cite: Citation;
+}
+export const NOTATIONS: Record<string, CuratedNotation> = {
+	// CLDR gives the escudo's "$" separator for Portugal and Cape Verde; their former colonies'
+	// escudos were written the same way.
+	CVE: escudo('is the official sign of the Cape Verdean escudo (ISO 4217: CVE)'),
+	PTE: escudo('the cifrão continued to be used as the decimal separator'),
+	TPE: escudo(['East Timor (1958–1975)', 'all using the cifrão as decimals separator']),
+	MZE: escudo(['Mozambique (1914–1980)', 'all using the cifrão as decimals separator']),
+	GWE: escudo(['Portuguese Guinea (1914–1975)', 'all using the cifrão as decimals separator']),
+	ILR: {
+		drawn:
+			'the old shekel’s sign, which was never encoded, for the usual “IS” (after the public-domain reconstruction “Old Sheqel sign.svg” on Wikimedia Commons)',
+		cite: wiki('Old Israeli shekel', [
+			'The shekel sign was used, although it was more commonly denominated as S or IS.',
+			'this symbol does not exist in Unicode'
+		])
+	},
+	MMK: {
+		position: 'before',
+		space: false,
+		plural: 'Ks.',
+		wholeSuffix: '/-',
+		cite: wiki(
+			'Myanmar kyat',
+			'The typical notation for the kyat is "K" (singular) and "Ks." (plural), placed before the numerals followed by "/-".'
+		)
+	}
+};
+
 /**
  * The first year a sign too new for fonts (Currency.sign) was in use; before it the currency's
  * other symbol shows (ر.س. for the Saudi riyal before 2025).
@@ -1092,6 +1209,64 @@ export const SIGNS_SINCE: Record<string, { since: Year; cite: Citation }> = {
 };
 
 export const CITED_SYMBOLS: Record<string, { symbol: string; cite: Citation }> = {
+	'X-GM': { symbol: 'ℳ', cite: wiki('German mark (1871)', 'sign: ℳ\uFE01') },
+	'X-PM': { symbol: 'ℳ', cite: wiki('Papiermark', 'sign: ℳ\uFE01') },
+	'X-CNY-1948': {
+		symbol: '¥',
+		cite: wiki('Renminbi', [
+			'The currency symbol for the yuan unit is ¥',
+			'Also denominated in yuan'
+		])
+	},
+	'X-IDR-1946': {
+		symbol: 'Rp',
+		cite: wiki('Indonesian rupiah', 'Its symbol, Rp, is placed before the amount.')
+	},
+	// The somoni is written SM throughout its article ("SM 1 = 1,000 Rbls"); CLDR's Tajik "сом." is
+	// the word, abbreviated.
+	// The rupee sign is the Rs ligature; Pakistan has no other official one.
+	PKR: {
+		symbol: '₨',
+		cite: wiki(
+			'Rupee sign',
+			'is a currency sign used to represent the monetary unit of account in Pakistan, Sri Lanka, Nepal, Mauritius, Seychelles, and formerly in India.'
+		)
+	},
+	TJS: { symbol: 'SM', cite: wiki('Tajikistani somoni', 'abbreviated: SM') },
+	// Its sign was never encoded; IS was the usual form.
+	ILR: {
+		symbol: 'IS',
+		cite: wiki('Old Israeli shekel', [
+			'The shekel sign was used, although it was more commonly denominated as S or IS.',
+			'this symbol does not exist in Unicode'
+		])
+	},
+	// The Andorran peseta was Spain's at par, written the same way: ₧ is the Pts ligature.
+	ADP: {
+		symbol: '₧',
+		cite: wiki(
+			'Currency Symbols (Unicode block)',
+			'The peseta sign (U+20A7), inherited from code page 437, is usually displayed as a Pts ligature'
+		)
+	},
+	// Sri Lanka's own script, as the article gives it alongside ₨ (English) and ௹ (Tamil).
+	LKR: {
+		symbol: 'රු',
+		cite: wiki('Sri Lankan rupee', 'symbol: ₨ in English, රු in Sinhala, ௹ in Tamil')
+	},
+	// The Burmese kyat of 1952–1989 shares the article: written K, as the kyat still is.
+	BUK: {
+		symbol: 'K',
+		cite: wiki('Myanmar kyat', 'The typical notation for the kyat is "K" (singular)')
+	},
+	// The sol de oro: S/o from 1931 (S/. before, SYMBOLS_BEFORE).
+	PES: {
+		symbol: 'S/o',
+		cite: wiki(
+			'Peruvian sol (1863–1985)',
+			'This peg was maintained until 1930 when Peru left the gold standard and established an official rate of S/o'
+		)
+	},
 	// The tolar had no symbol of its own: written by its code. (Wikipedia's infobox gives "T",
 	// uncited.) The 1995 Factbook prints it "(SlT)" in one place, a scan of SIT.
 	SIT: {
@@ -1241,6 +1416,20 @@ const RHODESIA_1968: FlagEra = {
 	])
 };
 export const FLAG_ERAS: Record<string, FlagEra[]> = {
+	// Not the Weimar tricolour, which is today's flag (the Deutsche Mark's), nor the swastika flag
+	// (EXCLUDED_FLAG_FILES): the black-white-red tricolour, a national flag again from 1933.
+	'X-RM': [
+		{
+			file: 'Flag of Germany (1933–1935).svg',
+			of: 'Germany',
+			from: 1933,
+			to: 1935,
+			cite: wiki(
+				'Flag of Germany',
+				"The Nazis (National Socialist German Workers' Party) re-established these colours along with the party's own swastika flag in 1933."
+			)
+		}
+	],
 	AOK: ANGOLA,
 	AON: ANGOLA,
 	AOR: ANGOLA,
@@ -1469,6 +1658,8 @@ export const FLAG_ERAS: Record<string, FlagEra[]> = {
 	],
 	YUM: FR_YUGOSLAVIA,
 	YUR: FR_YUGOSLAVIA,
+	'X-YUO': FR_YUGOSLAVIA,
+	'X-YUG': FR_YUGOSLAVIA,
 	SLL: [
 		{
 			file: 'Flag of Sierra Leone.svg',

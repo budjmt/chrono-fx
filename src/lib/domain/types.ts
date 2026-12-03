@@ -60,6 +60,23 @@ export interface Denomination {
 	perParent: number;
 }
 
+/**
+ * How a currency's amounts are written: as its home country writes them (CLDR's pattern for its
+ * main language), with cited exceptions. The number's own digits and separators are the reader's.
+ */
+export interface Notation {
+	/** The symbol's side. Absent for a currency without one home (the euro). */
+	position?: 'before' | 'after';
+	/** A space between; false: none, even for letters ("Ks.100"). Absent: only where letters need it. */
+	space?: boolean;
+	/** A sign standing in the decimal separator's place: the escudos' "250$50". */
+	decimal?: string;
+	/** The symbol for amounts other than one (the kyat's "Ks."). */
+	plural?: string;
+	/** Written after a whole amount ("/-"). */
+	wholeSuffix?: string;
+}
+
 export interface Currency {
 	id: CurrencyId;
 	iso?: string;
@@ -88,6 +105,15 @@ export interface Currency {
 	 * lira's YTL to 2008 and TL to 2011, before ₺. No `symbol`: none was in common use.
 	 */
 	symbolsBefore?: { until: Year; symbol?: string }[];
+	/** How amounts are written; what's absent follows the reader's locale. */
+	notation?: Notation;
+	/**
+	 * Set when `symbol` is ordinary characters that the app's own font draws as this currency's
+	 * sign, because Unicode has no separate character for it ($ with two strokes, the old
+	 * shekel's sign for "IS"): what is drawn, for the details. The text stays ordinary, so it
+	 * copies and searches as people write it.
+	 */
+	drawn?: string;
 	/**
 	 * One currency under several codes over time, kept as one entry: a code change that kept the
 	 * name, usually a redenomination (AFA → AFN, 1000:1). On the entry, which is the latest code:
@@ -190,6 +216,11 @@ export interface LineageLink {
 	ratio: number;
 	/** Default predecessor when `to` has several (§4.2 "merge predecessors"). */
 	primary?: boolean;
+	/**
+	 * Shown (cards, details, slider) but not used to convert: a changeover inside a period the
+	 * data doesn't cover yet (Venezuela's redenominations in hyperinflation).
+	 */
+	informational?: true;
 	/** Reflects the citation's authority (see scripts/data/lineage.ts). */
 	tier: Tier;
 	source: SourceId;
@@ -236,6 +267,8 @@ export interface History {
 	deferred: Record<EconomyId, string>;
 	/** First year each deferral applies; absent means the economy's whole history. */
 	deferredFrom?: Record<EconomyId, Year>;
+	/** Last year each deferral applies; absent means up to now. */
+	deferredUntil?: Record<EconomyId, Year>;
 	/** Plain-language descriptions of data adjustments, referenced by series segments. */
 	notes?: string[];
 }
@@ -263,6 +296,11 @@ export interface Details {
 	retrieved: string;
 	/** By Wikipedia article title (Currency.wiki): the lead section's paragraphs. */
 	articles: Record<string, { lead: string[] }>;
+	/**
+	 * For a currency whose page scored low (docs/doc-scoring.md): a further section of its
+	 * article, the one about it or its country if there is one, else its history.
+	 */
+	extra?: Record<CurrencyId, { section: string; paragraphs: string[] }>;
 }
 
 export interface Summary {

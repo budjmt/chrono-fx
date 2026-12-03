@@ -140,5 +140,12 @@
 		text-transform: none;
 		text-align: left;
 		white-space: normal;
+		/* Inherited from where the button is, though the panel floats free of it: a reference's
+		   hanging indent would push its first lines out of the panel. */
+		text-indent: 0;
+		font-style: normal;
+		font-stretch: normal;
+		overflow-wrap: break-word;
+		cursor: auto;
 	}
 </style>

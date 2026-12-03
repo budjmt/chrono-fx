@@ -47,6 +47,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://data.worldbank.org/indicator/PA.NUS.FCRF'
 		})
 	},
+	'wb-dec-fx': {
+		id: 'wb-dec-fx',
+		name: 'World Bank, DEC alternative conversion factor (PA.NUS.ATLS)',
+		url: 'https://data.worldbank.org/indicator/PA.NUS.ATLS',
+		license: 'CC BY 4.0',
+		ref: ds({
+			author: 'World Bank',
+			title: 'DEC alternative conversion factor (LCU per US$)',
+			detail: 'PA.NUS.ATLS',
+			container: 'World Development Indicators',
+			url: 'https://data.worldbank.org/indicator/PA.NUS.ATLS'
+		})
+	},
 	'wb-cpi': {
 		id: 'wb-cpi',
 		name: 'World Bank, Consumer price index (FP.CPI.TOTL)',
@@ -248,6 +261,160 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.imf.org/en/Publications/CR/Issues/2016/12/30/Djibouti-Statistical-Annex-702'
 		}
 	},
+	'imf-cr-96-104': {
+		id: 'imf-cr-96-104',
+		name: 'IMF, Bosnia and Herzegovina: Recent Economic Developments (Country Report 96/104), table 15',
+		url: 'https://www.elibrary.imf.org/view/journals/002/1996/104/article-A001-en.xml',
+		license: 'IMF terms: free non-commercial reuse with attribution',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '1996',
+			title: 'Bosnia and Herzegovina: Recent economic developments',
+			detail: 'IMF Staff Country Report No. 96/104, table 15, p. 86',
+			url: 'https://www.elibrary.imf.org/view/journals/002/1996/104/article-A001-en.xml'
+		}
+	},
+	'un-ama': {
+		id: 'un-ama',
+		name: 'United Nations, National Accounts Main Aggregates: IMF-based exchange rates',
+		url: 'https://unstats.un.org/unsd/snaama/Downloads',
+		license: 'United Nations terms: free reuse with source cited',
+		ref: {
+			type: 'dataset',
+			author: 'United Nations Statistics Division',
+			title: 'National accounts main aggregates database',
+			detail: 'Exchange rates/population, all countries: Yugoslavia (Former)',
+			url: 'https://unstats.un.org/unsd/snaama/Downloads',
+			retrieved: '2026-12-03'
+		}
+	},
+	'oenb-dinar': {
+		id: 'oenb-dinar',
+		name: 'Stojanović, Exchange rate regimes of the dinar 1945–1990 (OeNB), table 1',
+		url: 'https://www.oenb.at/en/Publications/Economics/Workshops/2008.html',
+		ref: {
+			type: 'report',
+			author: 'Stojanović, B.',
+			date: '2008',
+			title:
+				'Exchange rate regimes of the dinar 1945–1990: An assessment of appropriateness and efficiency',
+			detail: 'Proceedings of OeNB Workshops No. 13, table 1, p. 202',
+			publisher: 'Oesterreichische Nationalbank',
+			url: 'https://www.oenb.at/dam/jcr:dceeca43-b473-407e-8586-d81a3ae554cd/stojanovic_tcm16-80905.pdf'
+		}
+	},
+	'wb-yugoslavia-1961': {
+		id: 'wb-yugoslavia-1961',
+		name: 'World Bank, The economy of Yugoslavia (1961): settlement rate',
+		url: 'https://documents1.worldbank.org/curated/en/689341468303639324/pdf/multi0page.pdf',
+		ref: {
+			type: 'report',
+			author: 'International Bank for Reconstruction and Development',
+			date: '1961-01-19',
+			title: 'The economy of Yugoslavia',
+			detail: 'Currency equivalents and para. 54, p. 12',
+			url: 'https://documents1.worldbank.org/curated/en/689341468303639324/pdf/multi0page.pdf'
+		}
+	},
+	'nby-lists': {
+		id: 'nby-lists',
+		name: 'National Bank of Yugoslavia exchange rate lists, via Kursna Lista',
+		url: 'https://www.kursna-lista.com/en/historical-serbian-dinar-rates',
+		ref: {
+			type: 'webpage',
+			title: 'Yugoslav dinar exchange rate history 1967–1999',
+			container: 'Kursna Lista',
+			detail: 'December 2000 from Liganda, Monetary history: Yugoslavia',
+			url: 'https://www.kursna-lista.com/en/historical-serbian-dinar-rates',
+			retrieved: '2026-12-03'
+		}
+	},
+	'panic-2023': {
+		id: 'panic-2023',
+		name: 'Panić (2023), Implications of hyperinflation on economic activities, table 5',
+		url: 'https://aas.modul.ac.at/MU/MUDoc.pl?file=thesis1361.pdf&tid=1361',
+		license: 'Official statistics, reprinted in a thesis',
+		ref: {
+			type: 'report',
+			author: 'Panić, N.',
+			date: '2023',
+			title:
+				'Implications of hyperinflation on economic activities: The example of the former Yugoslavia',
+			detail: 'Bachelor’s thesis, table 5, p. 33, citing Bukvić and Ilić (1996)',
+			publisher: 'Modul University Vienna',
+			url: 'https://aas.modul.ac.at/MU/MUDoc.pl?file=thesis1361.pdf&tid=1361'
+		}
+	},
+	'oecd-yugoslavia': {
+		id: 'oecd-yugoslavia',
+		name: 'OECD Economic Surveys: Yugoslavia (1965, 1972, 1981 and 1990), price tables',
+		url: 'https://www.oecd.org/content/dam/oecd/en/publications/reports/1990/01/oecd-economic-surveys-yugoslavia-1990_g1g17157/eco_surveys-yucs-1990-en.pdf',
+		license: 'OECD publication',
+		ref: {
+			type: 'report',
+			author: 'Organisation for Economic Co-operation and Development',
+			date: '1990',
+			title: 'OECD economic surveys: Yugoslavia',
+			detail:
+				'Statistical annex, table I, p. 98; with the surveys of 1965 (table V, pp. 48–49), 1972 (p. 63) and 1981 (p. 56)',
+			publisher: 'OECD',
+			url: 'https://www.oecd.org/content/dam/oecd/en/publications/reports/1990/01/oecd-economic-surveys-yugoslavia-1990_g1g17157/eco_surveys-yucs-1990-en.pdf'
+		}
+	},
+	'reichsamt-1925': {
+		id: 'reichsamt-1925',
+		name: 'Statistisches Reichsamt, Zahlen zur Geldentwertung in Deutschland 1914 bis 1923 (1925)',
+		url: 'https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEMonografie_derivate_00001667/WiSta-Sonderheft-01.pdf',
+		ref: {
+			type: 'report',
+			author: 'Statistisches Reichsamt',
+			date: '1925',
+			title: 'Zahlen zur Geldentwertung in Deutschland 1914 bis 1923',
+			detail:
+				'Sonderheft 1 zu Wirtschaft und Statistik, 5. Jahrgang; tables I (p. 5) and II.1 (p. 6)',
+			url: 'https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEMonografie_derivate_00001667/WiSta-Sonderheft-01.pdf'
+		}
+	},
+	'destatis-1972': {
+		id: 'destatis-1972',
+		name: 'Statistisches Bundesamt, Bevölkerung und Wirtschaft 1872–1972',
+		url: 'https://archive.org/details/bevoelkerung-und-wirtschaft-1872-1972',
+		ref: {
+			type: 'book',
+			author: 'Statistisches Bundesamt',
+			date: '1972',
+			title: 'Bevölkerung und Wirtschaft 1872–1972',
+			detail: 'Section XIX, table 8, p. 250',
+			url: 'https://archive.org/details/bevoelkerung-und-wirtschaft-1872-1972'
+		}
+	},
+	'marton-2012': {
+		id: 'marton-2012',
+		name: 'Marton, Infláció, fogyasztói árak Magyarországon a második világháború után',
+		url: 'https://www.ksh.hu/statszemle_archive/2012/2012_05/2012_05_373.pdf',
+		ref: {
+			type: 'report',
+			author: 'Marton, Á.',
+			date: '2012',
+			title: 'Infláció, fogyasztói árak Magyarországon a második világháború után',
+			container: 'Statisztikai Szemle',
+			detail: '90(5), 373–393, and 90(6), 489–520',
+			url: 'https://www.ksh.hu/statszemle_archive/2012/2012_05/2012_05_373.pdf'
+		}
+	},
+	'bundesbank-ppe': {
+		id: 'bundesbank-ppe',
+		name: 'Deutsche Bundesbank, Purchasing power equivalents of historical amounts in German currencies',
+		url: 'https://www.bundesbank.de/resource/blob/622372/87bb480b1c663920e787ace4585e40f0/mL/purchaising-power-equivalents-data.pdf',
+		ref: {
+			type: 'report',
+			author: 'Deutsche Bundesbank',
+			date: '2026-01',
+			title: 'Purchasing power equivalents of historical amounts in German currencies',
+			url: 'https://www.bundesbank.de/resource/blob/622372/87bb480b1c663920e787ace4585e40f0/mL/purchaising-power-equivalents-data.pdf'
+		}
+	},
 	'pwt-xr': {
 		id: 'pwt-xr',
 		name: 'Penn World Table 11.0, exchange rate (market+estimated)',
@@ -298,9 +465,9 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.ilzetzki.com/irr-data'
 		}
 	},
-	'fed-bms-1943': {
-		id: 'fed-bms-1943',
-		name: 'Federal Reserve, Banking and Monetary Statistics [1914–1941], table 173',
+	'fed-bms-1914-1941': {
+		id: 'fed-bms-1914-1941',
+		name: 'Federal Reserve, Banking and Monetary Statistics 1914–1941 (published 1943), table 173',
 		url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1914-1941-38',
 		license: 'Public domain (US federal government work)',
 		ref: {
@@ -313,9 +480,9 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1914-1941-38'
 		}
 	},
-	'fed-bms': {
-		id: 'fed-bms',
-		name: 'Federal Reserve, Banking and Monetary Statistics 1941–1970, table 15.24',
+	'fed-bms-1941-1970': {
+		id: 'fed-bms-1941-1970',
+		name: 'Federal Reserve, Banking and Monetary Statistics 1941–1970 (published 1976), table 15.24',
 		url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1941-1970-41',
 		license: 'Public domain (US federal government work)',
 		ref: {

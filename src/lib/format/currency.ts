@@ -9,11 +9,14 @@ import type { MoneyCurrency } from './number.js';
  * A symbol short enough for a badge or an amount: up to three characters once a closing full
  * stop is dropped ($, лв, ر.ق, Kčs); `symbol` without that stop, or undefined.
  */
-export function shortSymbol(symbol: string | undefined): string | undefined {
+export function shortSymbol(symbol: string | undefined, max = 3): string | undefined {
 	if (!symbol) return undefined;
 	const short = symbol.replace(/[.\u200e\u200f]+$/u, '') || symbol;
-	return [...new Intl.Segmenter().segment(short)].length <= 3 ? short : undefined;
+	return [...new Intl.Segmenter().segment(short)].length <= max ? short : undefined;
 }
+
+/** Next to amounts a symbol may be a character longer than on the badge (the pataca's MOP$). */
+const AMOUNT_SYMBOL_MAX = 4;
 
 /**
  * A short symbol worth showing next to amounts ($, €, ₺, ر.ق.), as the currency writes it, or
@@ -24,7 +27,8 @@ export function currencySymbol(c: Currency | undefined, year?: Year): string | u
 	// The one in daily use in `year` (undefined: today): the lira was YTL in 2006, TL in 2010.
 	if (year !== undefined) {
 		const then = c.symbolsBefore?.find((e) => year <= e.until);
-		if (then) return then.symbol && shortSymbol(then.symbol) ? then.symbol : undefined;
+		if (then)
+			return then.symbol && shortSymbol(then.symbol, AMOUNT_SYMBOL_MAX) ? then.symbol : undefined;
 	}
 	// A sign too new for common fonts (the Saudi riyal's ⃁): the app's own font draws it, from
 	// the year it came into use.
@@ -32,12 +36,16 @@ export function currencySymbol(c: Currency | undefined, year?: Year): string | u
 		return c.sign.char;
 	const s = c.symbol;
 	if (!s || s === c.iso || s === c.id) return undefined;
-	return shortSymbol(s) ? s : undefined;
+	return shortSymbol(s, AMOUNT_SYMBOL_MAX) ? s : undefined;
 }
 
 /** What `formatMoney` needs to place this currency's symbol. */
 export function moneyOf(c: Currency, year?: Year): MoneyCurrency {
-	return { iso: c.iso, symbol: currencySymbol(c, year), minorUnits: c.minorUnits };
+	return {
+		symbol: currencySymbol(c, year),
+		minorUnits: c.minorUnits,
+		...(c.notation ? { notation: c.notation } : {})
+	};
 }
 
 /**

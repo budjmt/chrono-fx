@@ -20,7 +20,21 @@ import type { Currency, LineageLink, Reference, Source } from '../../src/lib/dom
 /** When the lineage citations were checked. */
 const CHECKED = '2026-11-29';
 
+const LIGANDA_BA = 'https://liganda.ch/ligmohi/BA_ccyunit.html';
+
 export const LINEAGE_SOURCES: Source[] = [
+	{
+		id: 'liganda',
+		name: 'Liganda — Monetary History (Bosnia-Herzegovina)',
+		url: LIGANDA_BA,
+		ref: {
+			type: 'webpage',
+			title: 'Monetary history: Bosnia-Herzegovina',
+			container: 'Liganda',
+			url: LIGANDA_BA,
+			retrieved: '2026-12-03'
+		}
+	},
 	{
 		id: 'bcca-1964',
 		name: 'British Caribbean Currency Agreement, 1964 (British Guiana Currency Ordinance No. 8 of 1965)',
@@ -209,7 +223,8 @@ const CBN = {
 	} satisfies Reference
 };
 
-const WIKI = (article: string) => {
+/** `retrieved`: when the article was read, if not with the first batch. */
+const WIKI = (article: string, retrieved = CHECKED) => {
 	const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(article.replaceAll(' ', '_'))}`;
 	return {
 		source: 'wikipedia',
@@ -220,7 +235,7 @@ const WIKI = (article: string) => {
 			title: article,
 			container: 'Wikipedia',
 			url,
-			retrieved: CHECKED
+			retrieved
 		} satisfies Reference
 	};
 };
@@ -463,6 +478,48 @@ export const LINEAGE: LineageLink[] = [
 	link('ARL', 'ARP', '1983-06-01', 10_000, 'B', WIKI('Argentine peso argentino')),
 	link('ARP', 'ARA', '1985-06-15', 1000, 'B', WIKI('Argentine peso argentino')),
 	link('ARA', 'ARS', '1992-01-01', 10_000, 'B', WIKI('Argentine austral')),
+	// Venezuela. The bolívar of 2018 and that of 2021 share the code VES (X-VES-2018 in PRE_ISO).
+	link('VEB', 'VEF', '2008-01-01', 1000, 'B', {
+		...WIKI('Venezuelan bolívar'),
+		note: 'The hard bolívar replaced the original at Bs.F 1 to Bs. 1,000'
+	}),
+	link('VEF', 'X-VES-2018', '2018-08-20', 100_000, 'B', {
+		...WIKI('Venezuelan bolívar'),
+		note: 'The sovereign bolívar replaced the hard bolívar at Bs.S 1 to Bs.F 100,000'
+	}),
+	link('X-VES-2018', 'VES', '2021-10-01', 1_000_000, 'B', {
+		...WIKI('Venezuelan bolívar'),
+		note: 'The “digital bolívar”, worth Bs.S 1,000,000; the code VES was kept'
+	}),
+	// Zimbabwe. The central bank never adopted the code ZWN for the second dollar, and ZWL was used
+	// for two dollars, in 2009 and from 2019 (X-ZWN and X-ZWL-2009 in PRE_ISO). The 2009 dollar was
+	// abandoned for foreign currencies, so nothing continues it.
+	link('RHD', 'ZWD', '1980-04-18', 1, 'B', WIKI('Zimbabwean dollar (1980–2009)', '2026-12-03')),
+	link(
+		'ZWD',
+		'X-ZWN',
+		'2006-08-01',
+		1000,
+		'B',
+		WIKI('Zimbabwean dollar (1980–2009)', '2026-12-03')
+	),
+	link(
+		'X-ZWN',
+		'ZWR',
+		'2008-08-01',
+		1e10,
+		'B',
+		WIKI('Zimbabwean dollar (1980–2009)', '2026-12-03')
+	),
+	link(
+		'ZWR',
+		'X-ZWL-2009',
+		'2009-02-02',
+		1e12,
+		'B',
+		WIKI('Zimbabwean dollar (1980–2009)', '2026-12-03')
+	),
+	link('ZWL', 'ZWG', '2024-04-08', 2498.7242, 'B', WIKI('Zimbabwean ZiG', '2026-12-03')),
 	// “In 1990, the novo kwanza was introduced … it replaced the kwanza at par”.
 	link('AOK', 'AON', '1990', 1, 'B', {
 		...WIKI('Angolan kwanza'),
@@ -537,6 +594,115 @@ export const LINEAGE: LineageLink[] = [
 	link('ZRN', 'CDF', '1998-06-30', 100_000, 'B', WIKI('Congolese franc')),
 	link('ALK', 'ALL', '1965-08-01', 10, 'B', WIKI('Albanian lek')),
 	link('CSK', 'CZK', '1993-02-08', 1, 'B', { ...WIKI('Czech koruna'), primary: true }),
+	// The Yugoslav dinar's redenominations, the currencies that replaced it as the federation broke
+	// up, and Bosnia's dinars. Yugoslav history from 1992 is left for later (HISTORY_DEFERRED.YU):
+	// links between YUN and BAD or YUM are shown, not used to convert.
+	link('X-YUF', 'YUD', '1966-01-01', 100, 'B', WIKI('Yugoslav dinar', '2026-12-03')),
+	link('YUD', 'YUN', '1990-01-01', 10_000, 'B', WIKI('Yugoslav dinar', '2026-12-03')),
+	link('YUN', 'SIT', '1991-10-08', 1, 'B', {
+		...WIKI('Slovenian tolar', '2026-12-03'),
+		informational: true,
+		note: 'At par, in Slovenia'
+	}),
+	link('YUN', 'HRD', '1991-12-23', 1, 'B', {
+		...WIKI('Croatian dinar', '2026-12-03'),
+		informational: true,
+		note: 'At par, in Croatia'
+	}),
+	link('YUN', 'MKN', '1992-04-26', 1, 'B', {
+		...WIKI('Macedonian denar', '2026-12-03'),
+		informational: true,
+		note: 'At par, in Macedonia'
+	}),
+	link('YUN', 'YUR', '1992-07-01', 10, 'B', {
+		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03'),
+		informational: true,
+		note: 'In Serbia and Montenegro'
+	}),
+	link('YUN', 'BAD', '1992-07', 10, 'B', {
+		...WIKI('Bosnia and Herzegovina dinar', '2026-12-03'),
+		informational: true,
+		note: 'In Bosnia and Herzegovina'
+	}),
+	// The dinars of October 1993 (X-YUO) and January 1994 (X-YUG): see PRE_ISO below.
+	link('YUR', 'X-YUO', '1993-10-01', 1_000_000, 'B', {
+		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03'),
+		informational: true
+	}),
+	link('X-YUO', 'X-YUG', '1994-01-01', 1_000_000_000, 'B', {
+		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03'),
+		informational: true
+	}),
+	// B: Bogetić, Dragutinović and Petrović ("fixed to 12 million old dinars to 1 new dinar") and
+	// Dušanić agree, and Wikipedia has the old dinar "remaining at about 12 million". The 13 million
+	// also quoted is the Deutsche Mark's rate on the day (13,373,454 on the National Bank's list).
+	link('X-YUG', 'YUM', '1994-01-24', 12_000_000, 'B', {
+		...WIKI('Yugoslav dinar in Serbia and Montenegro', '2026-12-03'),
+		informational: true,
+		note: 'The rate old dinars were fixed at; they circulated beside the new one until July 1994. About 13 million is also quoted: the Deutsche Mark’s rate just before, and the new dinar started at par with the mark',
+		seeAlso: [
+			{
+				type: 'report',
+				author: 'Bogetić, Ž., Dragutinović, D., & Petrović, P.',
+				date: '2022',
+				title: 'Hyperinflation and stabilization in FR Yugoslavia: 1992–1994',
+				container: 'Panoeconomicus',
+				detail: '69(2), 173–204',
+				url: 'https://doi.org/10.2298/PAN2202173B'
+			},
+			{
+				type: 'webpage',
+				author: 'Dušanić, J. B.',
+				title: 'Summary: Hyperinflation',
+				url: 'http://www.dusanic.rs/summary2.pdf',
+				retrieved: '2026-12-03'
+			}
+		]
+	}),
+	link('BAD', 'BAN', '1994-08', 10_000, 'B', WIKI('Bosnia and Herzegovina dinar', '2026-12-03')),
+	// Liganda states the ratio ("Transition 1 : 100") and the dinar's peg (100 to the Deutsche Mark
+	// from 15 July 1994). The Office of the High Representative describes "a straight exchange" of
+	// dinars "fully backed by DM reserves"; the central bank dates the first notes 22 June 1998.
+	// B, not A: no official text checked prints the ratio itself.
+	link('BAN', 'BAM', '1998-06-22', 100, 'B', {
+		source: 'liganda',
+		citation: 'Liganda, “Monetary History: Bosnia-Herzegovina”',
+		url: LIGANDA_BA,
+		ref: {
+			type: 'webpage',
+			title: 'Monetary history: Bosnia-Herzegovina',
+			container: 'Liganda',
+			url: LIGANDA_BA,
+			retrieved: '2026-12-03'
+		},
+		note: 'Matches the two pegs: 100 dinars, and 1 convertible mark, to the Deutsche Mark',
+		seeAlso: [
+			{
+				type: 'report',
+				author: 'Office of the High Representative',
+				date: '1998-05',
+				title: 'OHR economic newsletter',
+				detail: 'Vol. 1, No. 3',
+				url: 'https://www.ohr.int/ohr_archive/ohr-economic-newsletter-vol-1-no-3-may-1998-3/'
+			},
+			{
+				type: 'webpage',
+				author: 'Central Bank of Bosnia and Herzegovina',
+				date: '2018-06-22',
+				title: '20 years anniversary since putting the convertible mark in circulation',
+				url: 'https://www.cbbh.ba/press/ShowNews/1177',
+				retrieved: '2026-12-03'
+			}
+		]
+	}),
+	// ISO 4217 Amendment 119 replaces Yugoslavia's entry with Serbia and Montenegro's Serbian dinar
+	// (CSD), effective February 2003, and moves YUM to the historic list. Both carry numeric code
+	// 891: a new name for the same dinar, not a redenomination. The ratio is inferred, not stated,
+	// so the link is rated B.
+	link('YUM', 'CSD', '2003-02', 1, 'B', {
+		...ISO(119, '2003-07-29'),
+		note: 'Same dinar under a new name: ISO keeps the numeric code 891 for both'
+	}),
 	link('CSD', 'RSD', '2006-10-25', 1, 'B', { ...WIKI('Serbian dinar'), note: 'Same dinar' }),
 	// The country was renamed Myanmar on 20 June 1989 (Wikipedia, "Myanmar kyat"); ISO withdrew
 	// BUK in February 1990.
@@ -609,6 +775,26 @@ export const LINEAGE: LineageLink[] = [
 	link('X-ZMP', 'ZMK', '1968-01-16', 0.5, 'B', WIKI('Zambian pound')),
 	link('X-MWP', 'MWK', '1971', 0.5, 'B', WIKI('Malawian pound')),
 	link('X-BCF', 'ZRZ', '1967-06-23', 1000, 'B', WIKI('Zaire (currency)')),
+	// Germany (Wikipedia): the mark left gold in August 1914 (the same unit, now the Papiermark);
+	// the Reichsmark (1924) replaced it at 10¹² by way of the Rentenmark of 15 November 1923.
+	link('X-GM', 'X-PM', '1914-08', 1, 'B', {
+		...WIKI('Papiermark'),
+		note: 'The same mark, off the gold standard from August 1914'
+	}),
+	link('X-PM', 'X-RM', '1924', 1e12, 'B', {
+		...WIKI('Reichsmark'),
+		note: '10¹² marks per Reichsmark, by way of the Rentenmark (15 November 1923), which the Reichsmark replaced at par'
+	}),
+	// Asian predecessors (Wikipedia): "40,000 old dollars per one new dollar" (15 June 1949);
+	// "1 new yuan = 10,000 old yuan" (1955); "one new rupiah to 1,000 old rupiah" (13 December
+	// 1965); the Malaysian, Singapore and Brunei dollars replaced the Malaya and British Borneo
+	// dollar at par on 12 June 1967 (Malaysia's is primary: the union's price proxy is Malaysia).
+	link('X-TWD-1946', 'TWD', '1949-06-15', 40000, 'B', WIKI('New Taiwan dollar')),
+	link('X-CNY-1948', 'CNY', '1955', 10000, 'B', WIKI('Renminbi')),
+	link('X-IDR-1946', 'IDR', '1965-12-13', 1000, 'B', WIKI('Indonesian rupiah')),
+	{ ...link('X-MBBD', 'MYR', '1967-06-12', 1, 'B', WIKI('Malaysian ringgit')), primary: true },
+	link('X-MBBD', 'SGD', '1967-06-12', 1, 'B', WIKI('Singapore dollar')),
+	link('X-MBBD', 'BND', '1967', 1, 'B', WIKI('Brunei dollar')),
 	// Post-Soviet currencies that replaced the rouble in 1993 (Wikipedia: "1 som = RUR 200",
 	// "₸ 1 = Rbls 500", "Rbls 200 = 1 dram"). From a currency Russia kept until 1998, so, like
 	// the links below, they mark the changeover without joining the series.
@@ -632,6 +818,10 @@ export const LINEAGE: LineageLink[] = [
 	link('PKR', 'BDT', '1972-03-04', 1, 'B', WIKI('Bangladeshi taka')),
 	link('ZAR', 'NAD', '1993', 1, 'B', WIKI('Namibian dollar')),
 	link('ZAR', 'SZL', '1974', 1, 'B', WIKI('Swazi lilangeni')),
+	link('ZAR', 'LSL', '1980', 1, 'B', {
+		...WIKI('Common Monetary Area'),
+		note: 'Issued from 1980 at a one to one rate to the rand, which stays legal tender in Lesotho'
+	}),
 	link('ZAR', 'BWP', '1976-08-23', 1, 'B', WIKI('Botswana pula')),
 	// Guyana and Barbados left the EC dollar for their own at par. These links start from a
 	// currency still in use, so Lineage.fixedPath ignores them (the pairs float later).
@@ -652,8 +842,7 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('East German mark'),
 		note: '1:1 for wages, prices and basic savings (used here); 2:1 for larger savings and debts; 3:1 for speculative money'
 	}),
-	// Across the 1945–46 hyperinflation: price indices break at 1946, so this link only connects
-	// the catalog (conversions across it are unavailable).
+	// Across the 1945–46 hyperinflation: the price index has the same 4 × 10²⁹ in it (marton-2012).
 	link('X-HUP', 'HUF', '1946-08-01', 4e29, 'B', {
 		...WIKI('Hungarian pengő'),
 		note: '400 octillion (4×10²⁹) pengő per forint, ending the 1945–46 hyperinflation'
@@ -710,6 +899,90 @@ export const LINEAGE: LineageLink[] = [
  * spec (README §6.1). Validity years from the cited articles.
  */
 export const PRE_ISO: Currency[] = [
+	// Germany's mark before the Reichsmark: on gold until August 1914, then the Papiermark until
+	// the 1923 hyperinflation (README §6.4). Linked below; 1923 itself awaits monthly data (M6).
+	{
+		id: 'X-GM',
+		name: 'German gold mark',
+		aliases: ['Goldmark', 'Mark', 'German Empire', 'Germany'],
+		minorUnits: 2,
+		issuers: ['DE'],
+		region: 'europe',
+		validFrom: 1873,
+		validTo: 1914,
+		kind: 'national',
+		economy: 'DE'
+	},
+	{
+		id: 'X-PM',
+		name: 'German Papiermark',
+		aliases: ['Papiermark', 'paper mark', 'Mark', 'Weimar Republic', 'Germany'],
+		minorUnits: 2,
+		issuers: ['DE'],
+		region: 'europe',
+		validFrom: 1914,
+		validTo: 1923,
+		kind: 'national',
+		economy: 'DE'
+	},
+	// Predecessors of four Asian currencies, from the 1940s (each linked below with its ratio).
+	{
+		id: 'X-TWD-1946',
+		name: 'Old Taiwan dollar',
+		aliases: ['Taiwan dollar', 'Taiwan Nationalist yuan', 'TWN', 'Taiwan'],
+		minorUnits: 2,
+		issuers: ['TW'],
+		region: 'asia',
+		validFrom: 1946,
+		validTo: 1949,
+		kind: 'national',
+		economy: 'TW'
+	},
+	{
+		id: 'X-CNY-1948',
+		name: 'Renminbi (1948–1955)',
+		aliases: ['old renminbi', 'first series renminbi', 'old yuan', 'China'],
+		minorUnits: 2,
+		issuers: ['CN'],
+		region: 'asia',
+		validFrom: 1948,
+		validTo: 1955,
+		kind: 'national',
+		economy: 'CN'
+	},
+	{
+		id: 'X-IDR-1946',
+		name: 'Indonesian rupiah (1946–1965)',
+		aliases: ['old rupiah', 'Oeang Republik Indonesia', 'ORI', 'Indonesia'],
+		minorUnits: 2,
+		issuers: ['ID'],
+		region: 'asia',
+		validFrom: 1946,
+		validTo: 1965,
+		kind: 'national',
+		economy: 'ID'
+	},
+	{
+		id: 'X-MBBD',
+		name: 'Malaya and British Borneo dollar',
+		aliases: [
+			'Malayan dollar',
+			'ringgit',
+			'Malaya',
+			'Singapore',
+			'Brunei',
+			'Sarawak',
+			'North Borneo'
+		],
+		minorUnits: 2,
+		issuers: ['MY', 'SG', 'BN'],
+		region: 'asia',
+		validFrom: 1953,
+		validTo: 1967,
+		kind: 'union',
+		economy: 'MY',
+		economyProxy: true
+	},
 	{
 		id: 'X-FRF-1795',
 		name: 'French franc (1795–1959)',
@@ -1050,6 +1323,87 @@ export const PRE_ISO: Currency[] = [
 		kind: 'national',
 		economy: 'CD'
 	},
+	// The dinar before the 1966 redenomination: too old for CLDR. Wikipedia labels it YUF.
+	{
+		id: 'X-YUF',
+		name: 'Yugoslavian Federation Dinar',
+		aliases: ['Yugoslavia', 'old dinar', 'YUF'],
+		minorUnits: 2,
+		issuers: ['YU'],
+		region: 'europe',
+		validFrom: 1945,
+		validTo: 1965,
+		kind: 'national',
+		economy: 'YU'
+	},
+	// Yugoslavia's two shortest-lived dinars, missing from CLDR and from ISO 4217's list of historic
+	// codes. Wikipedia labels them YUO and YUG ("Yugoslav dinar in Serbia and Montenegro").
+	{
+		id: 'X-YUO',
+		name: 'Yugoslavian 1993 Dinar',
+		aliases: ['Yugoslavia', 'Serbia and Montenegro', 'October dinar', 'YUO'],
+		minorUnits: 2,
+		issuers: ['YU'],
+		region: 'europe',
+		validFrom: 1993,
+		validTo: 1993,
+		kind: 'national',
+		economy: 'YU'
+	},
+	{
+		id: 'X-YUG',
+		name: 'Yugoslavian 1994 Dinar',
+		aliases: ['Yugoslavia', 'Serbia and Montenegro', 'January dinar', 'YUG'],
+		minorUnits: 2,
+		issuers: ['YU'],
+		region: 'europe',
+		validFrom: 1994,
+		validTo: 1994,
+		kind: 'national',
+		economy: 'YU'
+	},
+	// The bolívar of 2018: the one of 2021, a million times larger, kept its code.
+	{
+		id: 'X-VES-2018',
+		name: 'Venezuelan Bolívar (2018–2021)',
+		aliases: ['Venezuela', 'bolívar soberano', 'VES'],
+		symbol: 'Bs.S',
+		minorUnits: 2,
+		issuers: ['VE'],
+		region: 'americas',
+		validFrom: 2018,
+		validTo: 2021,
+		kind: 'national',
+		economy: 'VE'
+	},
+	// ISO 4217 assigned ZWN to the second dollar, but the central bank never used it and CLDR omits it.
+	{
+		id: 'X-ZWN',
+		name: 'Zimbabwean Dollar (2006–2008)',
+		aliases: ['Zimbabwe', 'second dollar', 'ZWN'],
+		symbol: 'Z$',
+		minorUnits: 2,
+		issuers: ['ZW'],
+		region: 'africa',
+		validFrom: 2006,
+		validTo: 2008,
+		kind: 'national',
+		economy: 'ZW'
+	},
+	// The fourth dollar, of February to April 2009: the dollar of 2019 reused its code.
+	{
+		id: 'X-ZWL-2009',
+		name: 'Zimbabwean Dollar (2009–2009)',
+		aliases: ['Zimbabwe', 'fourth dollar', 'ZWL'],
+		symbol: 'Z$',
+		minorUnits: 2,
+		issuers: ['ZW'],
+		region: 'africa',
+		validFrom: 2009,
+		validTo: 2009,
+		kind: 'national',
+		economy: 'ZW'
+	},
 	{
 		id: 'X-EUA',
 		name: 'European Unit of Account',
@@ -1096,20 +1450,35 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	RUB: { validFrom: 1998 },
 	// In use until 16 September 1996, when the hryvnia replaced it (Wikipedia, "Karbovanets"; the
 	// UAK → UAH link). CLDR ends it in 1993.
-	UAK: { validTo: 1996 }
+	UAK: { validTo: 1996 },
+	// CLDR's dates are the territories' (PRC 1949/1953, Malaysia 1963); the currencies came later:
+	// the 1955 renminbi revaluation and the Malaysian dollar of 12 June 1967 (Wikipedia).
+	CNY: { validFrom: 1955 },
+	MYR: { validFrom: 1967 },
+	// Notes from 22 June 1998, when the dinar was exchanged (Liganda; the central bank). CLDR starts
+	// the mark in 1995 (Dayton) and ends the dinar in 1997.
+	BAM: { validFrom: 1998 },
+	BAN: { validTo: 1998 },
+	// CLDR dates a code, not the units it stood for (X-VES-2018, X-ZWN and X-ZWL-2009 above).
+	VES: { validFrom: 2021 },
+	ZWD: { validTo: 2006 },
+	ZWL: { validFrom: 2019 }
 };
 
 /**
- * Hyperinflation chains whose redenominations aren't all visible in the codes (e.g. VES in
- * 2021, ZWD in 2006). Their history is deferred to M6 rather than risk silently wrong results.
+ * Years whose data mixes units or is missing in a hyperinflation. Deferred to M6 rather than risk
+ * silently wrong results.
  */
 export const HISTORY_DEFERRED: Record<string, string> = {
-	ZW: 'The Zimbabwe dollar’s redenominations (2006–2009) need the high-inflation work planned for M6.',
-	VE: 'Venezuela’s 2021 redenomination kept the same code; its history is planned for M6.',
-	YU: 'Yugoslavia’s 1990s hyperinflation is planned for M6.',
-	BA: 'Bosnia’s wartime dinars are planned for M6.',
-	GW: 'Guinea-Bissau’s sources disagree by a factor of about 500 for 1960–1994; pending review.'
+	ZW: 'Zimbabwe’s hyperinflation of 2008 needs monthly data, which is planned for M6. From 2009 until 2019 it used foreign currencies.',
+	YU: 'Yugoslavia’s hyperinflation of 1992–1994 is planned for M6.'
 };
 
-/** First year a deferral applies (whole history when absent): Rhodesia before 1980 is fine. */
-export const DEFERRED_FROM: Record<string, number> = { ZW: 1980 };
+/**
+ * First year a deferral applies (whole history when absent): Zimbabwe before 2008 is fine, and
+ * Yugoslavia before 1992.
+ */
+export const DEFERRED_FROM: Record<string, number> = { ZW: 2008, YU: 1992 };
+
+/** Last year a deferral applies, when the economy's later history is fine. */
+export const DEFERRED_UNTIL: Record<string, number> = { ZW: 2018 };

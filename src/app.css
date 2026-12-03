@@ -36,7 +36,12 @@
 	--serif: 'Newsreader', 'Currency Signs', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 	--font:
 		'IBM Plex Sans', 'Currency Signs', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	--mono: 'IBM Plex Mono', 'Currency Signs', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+	/*
+	 * Codes, years and rates: the UI's sans with fixed-width digits (set where --mono is used),
+	 * rather than a third typeface.
+	 */
+	--mono:
+		'IBM Plex Sans', 'Currency Signs', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--badge-l: 0.5;
 	--badge-c: 0.19;
 	/* Currency-coloured text on the result panel: dark enough for AA on --result-bg. */
@@ -120,6 +125,7 @@
 
 html,
 body {
+	font-variant-numeric: tabular-nums;
 	margin: 0;
 	background: var(--bg);
 	color: var(--text);
@@ -167,12 +173,18 @@ a {
 .tier-fill-A {
 	background: var(--tier-a);
 }
+/* Hatching as 6px tiles of two stripes each, not a repeating gradient: across a wide band
+   Firefox blurs one with stops this fine into a flat tint. */
 .tier-fill-B {
-	background: repeating-linear-gradient(
-		135deg,
-		var(--tier-b) 0 2.5456px,
-		color-mix(in srgb, var(--tier-b) 28%, var(--surface)) 2.5456px 4.2426px
-	);
+	--gap: color-mix(in srgb, var(--tier-b) 28%, var(--surface));
+	background: linear-gradient(
+			135deg,
+			var(--tier-b) 0 30%,
+			var(--gap) 30% 50%,
+			var(--tier-b) 50% 80%,
+			var(--gap) 80%
+		)
+		0 0 / 6px 6px;
 }
 /* Staggered dots, like a halftone. */
 .tier-fill-C {
@@ -183,8 +195,22 @@ a {
 }
 .tier-fill-D {
 	background:
-		repeating-linear-gradient(45deg, var(--tier-d) 0 1.2728px, transparent 1.2728px 4.2426px),
-		repeating-linear-gradient(-45deg, var(--tier-d) 0 1.2728px, transparent 1.2728px 4.2426px),
+		linear-gradient(
+				45deg,
+				var(--tier-d) 0 15%,
+				transparent 15% 50%,
+				var(--tier-d) 50% 65%,
+				transparent 65%
+			)
+			0 0 / 6px 6px,
+		linear-gradient(
+				-45deg,
+				var(--tier-d) 0 15%,
+				transparent 15% 50%,
+				var(--tier-d) 50% 65%,
+				transparent 65%
+			)
+			0 0 / 6px 6px,
 		color-mix(in srgb, var(--tier-d) 18%, var(--surface));
 }
 .tier-fill-none {
@@ -198,4 +224,38 @@ a {
 		transition-duration: 0.01ms !important;
 		animation-duration: 0.01ms !important;
 	}
+}
+
+/*
+ * A currency's sign drawn by the app's own font (Currency.drawn): ordinary characters, so they
+ * copy as written. Redefines --font, so it holds wherever a component sets that face.
+ */
+.drawn-sign {
+	--font: 'Drawn Signs', 'IBM Plex Sans', system-ui, sans-serif;
+	font-family: var(--font);
+	letter-spacing: 0;
+}
+
+/* A reliability tier as a small chip in its colour, as on the result's badge. */
+.tier-chip {
+	display: inline-block;
+	min-width: 1.25em;
+	padding: 0 0.25em;
+	border-radius: var(--radius-sm);
+	color: var(--surface);
+	font-weight: 700;
+	line-height: 1.35;
+	text-align: center;
+}
+.tier-chip[data-tier='A'] {
+	background: var(--tier-a);
+}
+.tier-chip[data-tier='B'] {
+	background: var(--tier-b);
+}
+.tier-chip[data-tier='C'] {
+	background: var(--tier-c);
+}
+.tier-chip[data-tier='D'] {
+	background: var(--tier-d);
 }

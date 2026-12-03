@@ -6,7 +6,10 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** The conversion (link parameters) a history entry shows. */
+			conversion?: string;
+		}
 		// interface Platform {}
 	}
 }

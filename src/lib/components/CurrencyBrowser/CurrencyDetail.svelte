@@ -72,6 +72,7 @@
 	const name = $derived(listName(c));
 	const code = $derived(displayCode(c.id));
 	const article = $derived(c.wiki && details?.articles[c.wiki]);
+	const extra = $derived(details?.extra?.[c.id]);
 	/** Its codes: several, for a currency whose code changed (Currency.eras). */
 	const codes = $derived(c.eras ? c.eras.map((e) => e.id) : [c.id]);
 	const links = $derived(history ? lineageOf(history, codes) : []);
@@ -188,7 +189,9 @@
 					>
 						{code}
 					</span>
-					{#if c.symbol && c.symbol !== code}<span class="symbol">{c.symbol}</span>{/if}
+					{#if c.symbol && c.symbol !== code}<span class="symbol" class:drawn-sign={!!c.drawn}>
+							{c.symbol}
+						</span>{/if}
 				</p>
 				<h3 id="detail-title" tabindex="-1">{name}</h3>
 				<ul class="tags" aria-label="Classification">
@@ -265,12 +268,25 @@
 				{/if}
 				<dt>Prices</dt>
 				<dd class="mono" title={prices?.detail}>
-					{prices ? `${prices.range} · ${prices.tiers}` : summary ? 'None' : '…'}
+					{#if prices}{prices.range} ·
+						<span class="tier-chip" data-tier={prices.best}>
+							{prices.best}
+						</span>{#if prices.worst !== prices.best}–<span
+								class="tier-chip"
+								data-tier={prices.worst}
+							>
+								{prices.worst}
+							</span>{/if}{:else}{summary ? 'None' : '…'}{/if}
 				</dd>
 				{#if c.id !== 'USD'}
 					<dt>Rate to USD</dt>
 					<dd class="mono" title={fx?.detail}>
-						{fx ? `${fx.range} · ${fx.tiers}` : summary ? 'None' : '…'}
+						{#if fx}{fx.range} ·
+							<span class="tier-chip" data-tier={fx.best}>
+								{fx.best}
+							</span>{#if fx.worst !== fx.best}–<span class="tier-chip" data-tier={fx.worst}>
+									{fx.worst}
+								</span>{/if}{:else}{summary ? 'None' : '…'}{/if}
 					</dd>
 				{/if}
 			</dl>
@@ -281,11 +297,17 @@
 			<h4 id="detail-history">History</h4>
 			{#if article}
 				{#each article.lead as p, i (i)}<p>{p}</p>{/each}
+				{#if extra}
+					<!-- A further section, for a page that was thin (docs/doc-scoring.md). -->
+					<h5 class="section-name">{extra.section}</h5>
+					{#each extra.paragraphs as p, i (i)}<p>{p}</p>{/each}
+				{/if}
 				<p class="attribution">
 					From Wikipedia,
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 					<a href={wikiUrl} target="_blank" rel="noopener noreferrer">“{c.wiki}”</a>
-					(lead section, retrieved <span class="nowrap">{details!.retrieved}</span>), licensed
+					({extra ? `lead and “${extra.section}” sections` : 'lead section'}, retrieved
+					<span class="nowrap">{details!.retrieved}</span>), licensed
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 					<a href={details!.license.url} target="_blank" rel="noopener noreferrer">
 						{details!.license.name}
@@ -394,8 +416,9 @@
 			{/each}
 			<li>
 				Name, code, issuers and years in use: Unicode CLDR{c.id.startsWith('X-')
-					? ', and this converter’s own entry for a currency before ISO 4217'
+					? ', and this converter’s own entry for a currency ISO 4217 doesn’t list'
 					: ''}.
+				{#if c.drawn}Its sign is drawn by this app’s own font: {c.drawn}.{/if}
 				{#if c.symbol}Symbol: {c.symbolSource === 'wikidata'
 						? 'Wikidata (unit symbol)'
 						: c.symbolSource === 'wikipedia'
@@ -607,6 +630,9 @@
 	}
 	.facts h4,
 	.pictures h4,
+	.history .section-name {
+		margin-top: 0.4rem;
+	}
 	.history h4 {
 		margin-top: 0;
 	}

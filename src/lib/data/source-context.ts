@@ -87,6 +87,12 @@ export const CONTEXT: Record<
 			'C for official rates under exchange controls (the market rate differed); D in years when prices more than doubled.',
 		context: 'First choice for annual exchange rates from 1960.'
 	},
+	'wb-dec-fx': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Venezuela 2012–2019 and 2021, and Zimbabwe 2024, where the official average was nominal, covered part of the year or mixed two units. The World Bank’s own estimate of the rate in use, without a published method. In 2016 and 2017 the parallel rate was several times higher still.'
+	},
 	'bis-fx': {
 		group: 'fx',
 		tier: 'A',
@@ -102,11 +108,72 @@ export const CONTEXT: Record<
 			'C for official rates under exchange controls (the market rate differed); D in years when prices more than doubled.',
 		context: 'Annual exchange rates for 1950–1956, returned to the units of the time.'
 	},
-	'fed-bms-1943': {
+	'fed-bms-1914-1941': {
 		group: 'fx',
 		tier: 'B',
 		context:
 			'The Reichsmark’s New York rate for 1924 (paper-mark quotations restated at 10¹² to the reichsmark, joined to the new reichsmark’s from October 29) and 1941 (quotations through June 14), where Clio Infra’s figures are wrong; transcribed from the printed table.'
+	},
+	'un-ama': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Average official exchange rates for Yugoslavia 1970–1989, which the other databases used here leave out. Given in the 1990 dinar and returned to the dinar of the time; they agree with the National Bank’s own Deutsche Mark lists within 2% in most years.'
+	},
+	'oenb-dinar': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Yugoslav dinar’s legal parity against the dollar for 1961–1969, from a study published by the Austrian central bank. Rated C before 1966, when taxes and subsidies on trade made the rates actually paid differ from it.'
+	},
+	'wb-yugoslavia-1961': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The rate of 632 dinars per dollar that most Yugoslav trade was based on in the late 1950s, and that the World Bank used itself. Each good had its own multiplier, so it is the middle of a wide range.'
+	},
+	'nby-lists': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The new dinar’s official peg to the Deutsche Mark, 1994–2000, turned into yearly averages. Used instead of the World Bank’s figures, which are year-end rates. Black-market rates were often weaker.'
+	},
+	'oecd-yugoslavia': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Yugoslavia’s official cost-of-living index for 1956–1989, transcribed from four surveys. Those from 1972 on share a base year and agree where they overlap, apart from a provisional 1971 figure; the 1965 one is joined to them at 1963–64, where both rise 11%.'
+	},
+	'panic-2023': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'Yugoslavia’s monthly retail price index for 1990 and 1991, averaged by year. It reprints official figures from Bukvić and Ilić (1996); the rise between the two years matches the one in Petrović, Bogetić and Vujošević (1999). Its link to 1989 is our estimate, from monthly changes in the OECD’s 1990 survey.'
+	},
+	'reichsamt-1925': {
+		group: 'fx',
+		tier: 'B',
+		tierNote: 'D in 1920 and 1922, when prices more than doubled.',
+		context:
+			'Germany’s statistical office on the inflation it had just lived through: the dollar’s average price in Berlin for 1914–1922, and the national cost-of-living index for 1920–1922. Transcribed from the printed tables.'
+	},
+	'destatis-1972': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'German food prices for 1881–1913 (no wider index exists), and the official comparison of 1913/14 with 1924 that carries prices across the hyperinflation.'
+	},
+	'marton-2012': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Official Hungarian consumer prices for 1953–71, and the comparison of 1938 with the forint’s opening prices in 1946 that carries prices across the hyperinflation.'
+	},
+	'bundesbank-ppe': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'What a mark would buy, for 1873–1880 (prices in Nuremberg) and 1914–1919, which the Bundesbank marks as highly uncertain. Printed to one decimal, so levels are rounded by up to 4%.'
 	},
 	'pwt-xr': {
 		group: 'fx',
@@ -124,7 +191,7 @@ export const CONTEXT: Record<
 		context:
 			'Confirms a dual, multiple or parallel exchange market in a year before an official rate is rated C for a parallel premium (Reinhart and Rogoff).'
 	},
-	'fed-bms': {
+	'fed-bms-1941-1970': {
 		group: 'fx',
 		tier: 'A',
 		tierNote: 'B for years with a caveat (Italy 1946–47, Mexico 1948).',
@@ -198,7 +265,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Cost of living for Southern Rhodesia 1929–1944 (six towns), the base of Rhodesian prices before 1980, which Clio Infra’s rates extend; Hungary 1929–1943 (Budapest), the pengő-era index, kept apart from the forint’s by the 1946 break; Colombia 1938–1943 (Bogotá), replacing Clio Infra’s figures, which leave 1941 blank, chained at 1937 and 1944; and the link between Egypt’s 1938 and 1939. Transcribed from the printed table.'
+			'Cost of living for Southern Rhodesia 1929–1944 (six towns), the base of Rhodesian prices before 1980, which Clio Infra’s rates extend; Hungary 1929–1943 (Budapest), the pengő-era index; Colombia 1938–1943 (Bogotá), replacing Clio Infra’s figures, which leave 1941 blank, chained at 1937 and 1944; and the link between Egypt’s 1938 and 1939. Transcribed from the printed table.'
 	},
 	'un-syb-1961': {
 		group: 'prices',
@@ -218,6 +285,12 @@ export const CONTEXT: Record<
 		tierNote: 'C for 1983, when the index covers Curaçao and Bonaire only.',
 		context:
 			'The Netherlands Antilles consumer price index, standing in for Aruba (then part of the Netherlands Antilles) in 1981–1983, chained to Aruba’s World Bank series at 1980 and 1984; the two agree within half a percent over 1980–84.'
+	},
+	'imf-cr-96-104': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'Bosnian retail prices for 1992–94, from the yearly changes the statistical office in Sarajevo gave the IMF, chained to the IMF World Economic Outlook at 1995. They cover the government-held area in wartime, so they show orders of magnitude only.'
 	},
 	'imf-cr-96-44': {
 		group: 'prices',

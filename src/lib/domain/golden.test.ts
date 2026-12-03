@@ -95,11 +95,6 @@ describe('golden: coverage', () => {
 		near(amount(run(1, 'TTD', 1970, 'XCD', 1970)), 1, 0.01);
 	});
 
-	it('Zimbabwe is deferred from 1980 but Rhodesia is not', () => {
-		expect(run(1, 'RHD', 1975, 'USD', 1975).ok).toBe(true);
-		expect(run(1, 'ZWD', 1990, 'USD', 1990)).toMatchObject({ ok: false, reason: 'deferred' });
-	});
-
 	it('mid-century currencies follow their pegs (IMF, units of the time)', () => {
 		near(amount(run(1, 'X-EAS', 1955, 'GBP', 1955)), 1 / 20, 0.01); // 20 shillings to the pound
 		near(amount(run(1, 'X-BWID', 1955, 'GBP', 1955)), 1 / 4.8, 0.01); // BWI$4.80 per pound
@@ -277,6 +272,164 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(lr, 1996)!).toBeGreaterThan(40);
 	});
 
+	it('links the loti to the rand and the Yugoslav dinar to the Serbian dinar, at par', () => {
+		const link = (from: string, to: string) =>
+			history.lineage.find((l) => l.from === from && l.to === to);
+		expect(link('ZAR', 'LSL')).toMatchObject({ ratio: 1, date: '1980' });
+		// ISO 4217 Amendment 119: CSD replaces Yugoslavia's entry, same numeric code (891).
+		expect(link('YUM', 'CSD')).toMatchObject({ ratio: 1, date: '2003-02', source: 'iso4217' });
+	});
+
+	it('links every Yugoslav and Bosnian dinar, for reading only from 1991', () => {
+		const ratios = Object.fromEntries(
+			history.lineage
+				.filter((l) => ['YUD', 'YUN', 'YUR', 'X-YUO', 'X-YUG', 'BAD', 'BAN'].includes(l.from))
+				.map((l) => [`${l.from}→${l.to}`, l.informational && l.ratio])
+		);
+		expect(ratios).toEqual({
+			'YUD→YUN': undefined,
+			'YUN→SIT': 1,
+			'YUN→HRD': 1,
+			'YUN→MKN': 1,
+			'YUN→YUR': 10,
+			'YUN→BAD': 10,
+			'YUR→X-YUO': 1_000_000,
+			'X-YUO→X-YUG': 1_000_000_000,
+			'X-YUG→YUM': 12_000_000,
+			'BAD→BAN': undefined,
+			'BAN→BAM': undefined
+		});
+		expect(history.lineage.find((l) => l.from === 'YUD' && l.to === 'YUN')?.ratio).toBe(10_000);
+		// From 1992 history is deferred, so nothing converts through it.
+		expect(run(1, 'YUD', 1985, 'RSD', 2020)).toMatchObject({ ok: false, reason: 'deferred' });
+		expect(run(1, 'YUR', 1992, 'USD', 1992)).toMatchObject({ ok: false, reason: 'deferred' });
+	});
+
+	it('converts the new dinar of 1994 to today, at average official rates', () => {
+		// Pegged at 3.30 to the mark all through 1996 and 1997 (1.50477 and 1.73406 per dollar).
+		near(amount(run(1, 'DEM', 1996, 'YUM', 1996)), 3.3, 0.001);
+		near(amount(run(1, 'DEM', 1997, 'YUM', 1997)), 3.3, 0.001);
+		// 329 days at 1.00 and 36 at 3.30.
+		near(amount(run(1, 'DEM', 1995, 'YUM', 1995)), (329 + 36 * 3.3) / 365, 0.001);
+		// The same dinar as today's: only prices move. World Bank, 2010 = 100.
+		const prices = history.cpi.RS!;
+		near(amount(run(1, 'YUM', 1998, 'RSD', 2020)), at(prices, 2020)! / at(prices, 1998)!, 0.001);
+		// Crossing 1992–93 in dinars says why it can't; the other method goes round it in dollars.
+		const deferred = { ok: false, reason: 'deferred' };
+		expect(run(1, 'RSD', 2020, 'USD', 1985, 'itc')).toMatchObject(deferred);
+		expect(run(1, 'USD', 1985, 'RSD', 2020, 'cti')).toMatchObject(deferred);
+		expect(run(1, 'RSD', 2020, 'USD', 1985, 'cti').ok).toBe(true);
+	});
+
+	it('converts the convertible dinar of 1990 and 1991', () => {
+		// Fixed at 7 to the mark in 1990; 9, then 13 from 21 April 1991.
+		near(amount(run(1, 'DEM', 1990, 'YUN', 1990)), 7, 0.002);
+		near(amount(run(1, 'DEM', 1991, 'YUN', 1991)), (110 * 9 + 255 * 13) / 365, 0.001);
+		const yu = history.cpi.YU!;
+		// Official annual average: +117.8%. The step from 1989 is an estimate.
+		near(at(yu, 1991)! / at(yu, 1990)!, 2.178, 0.002);
+		near(at(yu, 1990)! / at(yu, 1989)!, 7.06, 0.001);
+		const r = run(10_000, 'YUD', 1989, 'YUN', 1990, 'itc');
+		near(amount(r), 7.06, 0.001);
+		expect(r.ok && r.tier).toBe('D');
+		expect(at(yu, 1992)).toBeUndefined();
+	});
+
+	it('converts the Yugoslav dinar from 1955 to 1989', () => {
+		// Legal parities: 750, then 1,250 from July 1965, then 12.50 new dinars (100 old).
+		near(amount(run(750, 'X-YUF', 1962, 'USD', 1962)), 1, 0.001);
+		near(amount(run(12.5, 'YUD', 1968, 'USD', 1968)), 1, 0.001);
+		// The National Bank's Deutsche Mark lists averaged 13.65 dinars in 1980 and 93.2 in 1985.
+		near(amount(run(1, 'DEM', 1980, 'YUD', 1980)), 13.65, 0.02);
+		near(amount(run(1, 'DEM', 1985, 'YUD', 1985)), 93.2, 0.02);
+		// Cost of living 1969 = 100: 67 in 1965, 617 in 1980, across the 100:1 redenomination.
+		near(amount(run(100, 'X-YUF', 1965, 'YUD', 1980)), 617 / 67, 0.001);
+		// Before 1955 the IMF has only a par few transactions used; from 1955 the settlement rate.
+		expect(at(history.fx['X-YUF']!, 1954) ?? null).toBeNull();
+		near(amount(run(632, 'X-YUF', 1957, 'USD', 1957)), 1, 0.001);
+		// The 1965 survey (1960 = 100) has 83 for 1956 and 140 for 1964.
+		near(amount(run(100, 'X-YUF', 1956, 'X-YUF', 1964)), 100 * (140 / 83), 0.001);
+		// The years prices more than doubled are only order-of-magnitude.
+		const years = [1985, 1987, 1988, 1989];
+		expect(years.map((y) => tierAt(history.fx.YUD!, y))).toEqual(['B', 'D', 'D', 'D']);
+	});
+
+	it('opens Bosnia from its first dinar, with wartime prices rated D', () => {
+		near(amount(run(100, 'BAN', 1996, 'DEM', 1996)), 1, 0.001);
+		near(amount(run(100, 'BAN', 1997, 'BAM', 1997, 'itc')), 1, 0.001);
+		near(amount(run(1.95583, 'BAM', 2010, 'EUR', 2010)), 1, 0.005);
+		// World Bank prices: 100 in 2010, 135.4 in 2025.
+		near(amount(run(100, 'BAM', 2010, 'BAM', 2025)), 135.41, 0.001);
+		// IMF report 96/104, table 15: prices up 440-fold in 1993, 8.8-fold in 1994, down 12% in 1995.
+		const ba = history.cpi.BA!;
+		near(at(ba, 1993)! / at(ba, 1992)!, 441.69, 0.001);
+		near(at(ba, 1995)! / at(ba, 1993)!, 8.8 * 0.88, 0.001);
+		expect([1992, 1993, 1994].map((y) => tierAt(ba, y))).toEqual(['D', 'D', 'D']);
+		// 10,000 old dinars to a new one.
+		near(amount(run(10_000, 'BAD', 1993, 'BAN', 1995)), 8.8 * 0.88, 0.001);
+		// The official pegs of 1994, before and after the July reform.
+		near(amount(run(650_000, 'BAD', 1994, 'DEM', 1994)), 1, 0.001);
+		near(amount(run(100, 'BAN', 1994, 'DEM', 1994)), 1, 0.001);
+		// 1993 had two pegs and no yearly average.
+		expect(run(1, 'BAD', 1993, 'USD', 1993)).toMatchObject({ reason: 'no-history-rate' });
+		// The Yugoslav dinar of 1992 isn't Bosnia's, though CLDR lists it there.
+		expect(run(1, 'YUR', 1993, 'USD', 1993)).toMatchObject({ ok: false, reason: 'deferred' });
+	});
+
+	it('gives Guinea-Bissau its own rates, not the CFA franc’s', () => {
+		const gwp = history.fx.GWP!;
+		// World Bank report 3529-GUB (1982), para. 2.26, and the CIA Factbooks of 1995 and 1999.
+		near(at(gwp, 1976)!, 30.22, 0.001);
+		near(at(gwp, 1980)!, 33.81, 0.001);
+		near(at(gwp, 1990)!, 2185, 0.001);
+		near(at(gwp, 1996)!, 26373, 0.001);
+		// The parallel market paid five times the official rate in 1980.
+		expect(tierAt(gwp, 1980)).toBe('C');
+		const gwe = history.fx.GWE!;
+		for (const y of [1950, 1954, 1958, 1970]) near(at(gwe, y)!, at(history.fx.PTE!, y)!, 0.01);
+		near(amount(run(100, 'GWP', 1990, 'GWP', 1996)), (100 * 45.759) / 4.58073, 0.001);
+	});
+
+	it('carries Germany’s gold mark and Papiermark across the hyperinflation', () => {
+		expect(history.lineage.find((l) => l.from === 'X-PM' && l.to === 'X-RM')?.ratio).toBe(1e12);
+		// The gold parity was 4.198; 1914 is split between the two marks in August.
+		expect(at(history.fx['X-GM']!, 1913)).toBeCloseTo(4.2, 1);
+		expect(at(history.fx['X-GM']!, 1914)).toBeCloseTo(4.2, 1);
+		expect(at(history.fx['X-PM']!, 1914)).toBeCloseTo(4.37, 2);
+		// 1923's annual average over the hyperinflation is left out (monthly data, M6).
+		expect(at(history.fx['X-PM']!, 1923) ?? null).toBeNull();
+		expect(run(100, 'X-PM', 1923, 'EUR', 2020).ok).toBe(false);
+		// Official comparison: 1913/14 = 100, 1924 = 130.8.
+		expect(history.cpi.DE!.breaks).toBeUndefined();
+		near(amount(run(100, 'X-GM', 1913, 'X-RM', 1924)), 130.8, 0.001);
+		// The Bundesbank's euros of 2025 per mark: 6.6 (1913), 8.5 (1900), 0.84 (1999, per Deutsche
+		// Mark). Compared in 1999 because the app then follows euro-area prices, not Germany's.
+		near(amount(run(1, 'X-GM', 1913, 'EUR', 1999)), 6.6 / 0.84 / 1.95583, 0.04);
+		near(amount(run(1, 'X-GM', 1900, 'EUR', 1999)), 8.5 / 0.84 / 1.95583, 0.04);
+		// Cost of living 13.37 times 1913/14 in 1921 (Clio Infra's rates had given 50 times).
+		near(amount(run(100, 'X-GM', 1913, 'X-PM', 1921)), 1337, 0.001);
+		const years = [1919, 1920, 1921, 1922];
+		expect(years.map((y) => tierAt(history.cpi.DE!, y))).toEqual(['C', 'D', 'B', 'D']);
+	});
+
+	it('links four Asian currencies to their predecessors (Wikipedia ratios)', () => {
+		const ratio = (from: string, to: string) =>
+			history.lineage.find((l) => l.from === from && l.to === to)?.ratio;
+		expect(ratio('X-TWD-1946', 'TWD')).toBe(40000);
+		expect(ratio('X-CNY-1948', 'CNY')).toBe(10000);
+		expect(ratio('X-IDR-1946', 'IDR')).toBe(1000);
+		expect(ratio('X-MBBD', 'MYR')).toBe(1);
+		expect(ratio('X-MBBD', 'SGD')).toBe(1);
+		// The Malaya and British Borneo dollar carries Malaysia's rates to 1966 (3.06 per dollar),
+		// and the Malaysian dollar starts with the currency, in 1967, not with Malaysia (1963).
+		const mb = history.fx['X-MBBD']!;
+		expect(at(mb, 1964)).toBeCloseTo(3.06, 2);
+		expect(byId.get('MYR')!.validFrom).toBe(1967);
+		expect(history.fx.MYR!.start).toBe(1967);
+		// A 1960 Malaya dollar reaches today's ringgit through the 1967 link.
+		expect(run(100, 'X-MBBD', 1960, 'MYR', 2020).ok).toBe(true);
+	});
+
 	it('gives older codes of renamed currencies their own era’s symbol, not the current one', () => {
 		// Quoted from the shared Wikipedia articles (CITED_SYMBOLS); ₺ dates from 2012, ₼ from 2013.
 		expect(byId.get('TRL')!.symbol).toBe('TL');
@@ -354,6 +507,44 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(co, 1931)).toBe('B');
 	});
 
+	it('Zimbabwe is open except for 2008 to 2018', () => {
+		expect(run(1, 'RHD', 1975, 'USD', 1975).ok).toBe(true);
+		// Z$1 was about US$1.55 in 1980 and US$0.41 in 1990, in dollars of the time.
+		near(amount(run(1, 'ZWD', 1990, 'USD', 1990)), 1 / 2.45452, 0.001);
+		// The Rhodesian dollar became the Zimbabwean one at par; only prices move.
+		const zw = history.cpi.ZW!;
+		near(amount(run(1, 'RHD', 1975, 'ZWD', 1985)), at(zw, 1985)! / at(zw, 1975)!, 1e-6);
+		// 2006: 1,000 to 1. The official rate was 164.5 second dollars, or 164,547 first ones.
+		near(amount(run(1, 'ZWD', 2006, 'X-ZWN', 2006)), 0.001, 1e-9);
+		near(at(history.fx.ZWD!, 2006)! / at(history.fx['X-ZWN']!, 2006)!, 1000, 1e-5);
+		const deferred = { ok: false, reason: 'deferred' };
+		expect(run(1, 'ZWR', 2008, 'USD', 2008)).toMatchObject(deferred);
+		expect(run(1, 'X-ZWL-2009', 2009, 'USD', 2009)).toMatchObject(deferred);
+		expect(at(zw, 2008) ?? undefined).toBeUndefined();
+		expect(at(zw, 2018) ?? undefined).toBeUndefined();
+		// The dollar of 2019 shares its code with the fourth dollar, not its history.
+		near(amount(run(1, 'USD', 2020, 'ZWL', 2020)), 51.329, 0.001);
+		near(amount(run(2498.7242, 'ZWL', 2024, 'ZWG', 2024)), 1, 1e-6);
+		// Local prices can't be carried across the years in US dollars.
+		expect(run(1, 'ZWD', 1990, 'ZWL', 2020, 'itc').ok).toBe(false);
+	});
+
+	it('converts all of Venezuela’s bolívares, in the unit of each', () => {
+		near(amount(run(1, 'USD', 1975, 'VEB', 1975)), 4.3, 0.005);
+		near(amount(run(1, 'USD', 2009, 'VEF', 2009)), 2.147, 0.001);
+		// The World Bank's alternative factor, not the nominal official 9.975.
+		near(amount(run(1, 'USD', 2017, 'VEF', 2017)), 3002.78, 0.001);
+		// BIS monthly averages: 315,576 for 2020 and, in the bolívar of October 2021, 6.68 for 2022.
+		near(amount(run(1, 'USD', 2020, 'X-VES-2018', 2020)), 315_576, 0.001);
+		near(amount(run(1, 'USD', 2022, 'VES', 2022)), 6.68388, 0.001);
+		// 10^14 bolívares of 2007 make one of 2021 (1,000 × 100,000 × 1,000,000).
+		const ve = history.cpi.VE!;
+		near(amount(run(1e14, 'VEB', 2007, 'VES', 2022, 'itc')), at(ve, 2022)! / at(ve, 2007)!, 1e-4);
+		expect(tierAt(ve, 2018)).toBe('D');
+		// Official inflation for 2019 (IMF World Economic Outlook, yearly average).
+		near(at(ve, 2019)! / at(ve, 2018)!, 35210006.07 / 175997.017, 0.001);
+	});
+
 	it('gives Rhodesia prices before 1980 from the Southern Rhodesia index', () => {
 		const zw = history.cpi.ZW!;
 		// 6 towns, 1929 = 100: 89.8 in 1938, 111 in 1944.
@@ -365,19 +556,28 @@ describe('golden: data backlog (2026-11-30)', () => {
 		const r = run(1, 'X-SRP', 1950, 'RHD', 1975);
 		expect(r.ok).toBe(true);
 		near(amount(r), 2 * (at(zw, 1975)! / at(zw, 1950)!), 1e-6);
-		// The Zimbabwe dollar's hyperinflation is still deferred.
-		expect(at(zw, 1980)).toBeUndefined();
+		// Clio Infra carries it on to 2007, before the years of US dollars.
+		near(at(zw, 2007)! / at(zw, 2006)!, 245.1, 0.001);
+		expect(zw.breaks).toEqual([2019]);
 	});
 
-	it('adds the pengő with a Budapest index that stops at the 1946 break', () => {
+	it('carries the pengő across the 1946 hyperinflation on the official comparison', () => {
 		const hu = history.cpi.HU!;
-		expect(hu.breaks).toContain(1946);
+		expect(hu.breaks).toBeUndefined();
 		expect(at(hu, 1938)! / at(hu, 1929)!).toBeCloseTo(0.878, 3);
 		expect(at(hu, 1929)! / at(hu, 1925)!).toBeCloseTo(117 / 109, 3);
+		expect(tierAt(hu, 1938)).toBe('B');
 		expect(run(100, 'X-HUP', 1930, 'X-HUP', 1940).ok).toBe(true);
 		expect(run(100, 'X-HUP', 1930, 'USD', 1930).ok).toBe(true);
-		// Across the hyperinflation: unavailable rather than a 29-zero guess.
-		expect(run(100, 'X-HUP', 1938, 'HUF', 1950).ok).toBe(false);
+		// Opening forint prices were 3.7 times 1938's in pengő (Marton 2012, table 2).
+		const r = run(100, 'X-HUP', 1938, 'HUF', 1946);
+		near(amount(r), 370, 0.001);
+		expect(r.ok && r.tier).toBe('C');
+		// 1956 is 93.0 on 1952 = 100 (Clio Infra had 105); 1972 is 107.8 on 1968 = 100.
+		near(at(hu, 1956)! / at(hu, 1952)!, 0.93, 0.001);
+		near(at(hu, 1972)! / at(hu, 1968)!, 1.078, 0.001);
+		// 1945 is inside the hyperinflation: nothing is interpolated.
+		expect(run(100, 'X-HUP', 1945, 'HUF', 1950).ok).toBe(false);
 	});
 
 	it('cites the EUA→ECU changeover to the regulations defining both baskets', () => {

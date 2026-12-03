@@ -13,6 +13,8 @@ describe('coverage', () => {
 		expect(describeCoverage(usd)).toEqual({
 			range: '1792–2025',
 			tiers: 'A–C',
+			best: 'A',
+			worst: 'C',
 			detail: '1792–1910 C, 1911–1959 B, 1960–2025 A',
 			gaps: 0
 		});

@@ -41,7 +41,9 @@
 				code: e.id.startsWith('X-') ? e.id.slice(2) : e.id,
 				years:
 					end !== undefined
-						? `${e.from ?? '?'}–${end}`
+						? e.from === end
+							? `${end}`
+							: `${e.from ?? '?'}–${end}`
 						: e.from !== undefined
 							? `since ${e.from}`
 							: 'current'
@@ -124,7 +126,13 @@
 		{#if cov}
 			<span title="Reliability by year: {cov.detail}">
 				{cov.range}<span class="visually-hidden">, reliability</span>
-				<span class="tiers">{cov.tiers}</span>
+				<span class="tiers">
+					<span class="tier-chip" data-tier={cov.best}>
+						{cov.best}
+					</span>{#if cov.worst !== cov.best}–<span class="tier-chip" data-tier={cov.worst}>
+							{cov.worst}
+						</span>{/if}
+				</span>
 			</span>
 		{:else if loading}
 			<span class="muted">…</span>
@@ -153,7 +161,9 @@
 			>
 				{code}
 			</span>
-			{#if c.symbol && c.symbol !== code}<span class="symbol">{c.symbol}</span>{/if}
+			{#if c.symbol && c.symbol !== code}<span class="symbol" class:drawn-sign={!!c.drawn}>
+					{c.symbol}
+				</span>{/if}
 		</div>
 		<button
 			type="button"
@@ -392,9 +402,6 @@
 	}
 	.tiers {
 		margin-left: 0.3rem;
-		padding: 0 0.3em;
-		border: 1px solid var(--border);
-		border-radius: var(--radius-sm);
 		font-weight: 600;
 	}
 	.muted {

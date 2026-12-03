@@ -1,0 +1,76 @@
+import { readFileSync } from 'node:fs';
+import opentype from 'opentype.js';
+import subsetFont from 'subset-font';
+import { describe, expect, it } from 'vitest';
+
+type Cmd = Record<'x' | 'y' | 'x1' | 'y1' | 'x2' | 'y2', number | undefined> & { type: string };
+type Edge = [x0: number, y0: number, x1: number, y1: number];
+
+/** A glyph's outline as short straight edges. */
+function edgesOf(commands: Cmd[]): Edge[] {
+	const out: Edge[] = [];
+	let [sx, sy, x, y] = [0, 0, 0, 0];
+	const to = (nx: number, ny: number) => {
+		out.push([x, y, nx, ny]);
+		[x, y] = [nx, ny];
+	};
+	for (const c of commands) {
+		if (c.type === 'M') [sx, sy, x, y] = [c.x!, c.y!, c.x!, c.y!];
+		else if (c.type === 'Z') to(sx, sy);
+		else if (c.type === 'L') to(c.x!, c.y!);
+		else {
+			// A quadratic as the cubic it equals.
+			const [x0, y0] = [x, y];
+			const cubic = c.x2 !== undefined;
+			const a = cubic ? c.x1! : x0 + (2 / 3) * (c.x1! - x0);
+			const b = cubic ? c.y1! : y0 + (2 / 3) * (c.y1! - y0);
+			const d = cubic ? c.x2! : c.x! + (2 / 3) * (c.x1! - c.x!);
+			const e = cubic ? c.y2! : c.y! + (2 / 3) * (c.y1! - c.y!);
+			for (let i = 1; i <= 12; i++) {
+				const t = i / 12;
+				const u = 1 - t;
+				const at = (p: number, q: number, r: number, s: number) =>
+					u ** 3 * p + 3 * u * u * t * q + 3 * u * t * t * r + t ** 3 * s;
+				to(at(x0, a, d, c.x!), at(y0, b, e, c.y!));
+			}
+		}
+	}
+	return out;
+}
+
+/** How often the outline goes round a point: 2 where contours lie over each other. */
+const winding = (edges: Edge[], px: number, py: number) =>
+	edges.reduce((n, [x0, y0, x1, y1]) => {
+		if (y0 <= py === y1 <= py) return n;
+		return x0 + ((py - y0) / (y1 - y0)) * (x1 - x0) > px ? n + (y1 > y0 ? 1 : -1) : n;
+	}, 0);
+
+describe('the app’s own sign fonts', () => {
+	// Firefox on Windows leaves holes where a glyph's contours overlap, at the sizes of text.
+	it.each(['derived', 'signs-new'])('%s: no glyph has overlapping contours', async (name) => {
+		const file = readFileSync(new URL(`../../src/lib/assets/fonts/${name}.woff2`, import.meta.url));
+		const text = name === 'derived' ? '$₵IS' : '\u20c1\u20c2\u20c3\u20c4\u20c5';
+		const sfnt = await subsetFont(file, text, {
+			targetFormat: 'sfnt',
+			keepFeatures: ['liga', 'ss01']
+		});
+		const font = opentype.parse(
+			sfnt.buffer.slice(sfnt.byteOffset, sfnt.byteOffset + sfnt.byteLength)
+		);
+		let drawn = 0;
+		for (let i = 0; i < font.glyphs.length; i++) {
+			const edges = edgesOf(font.glyphs.get(i).path.commands as Cmd[]);
+			if (!edges.length) continue;
+			drawn++;
+			const xs = edges.map((e) => e[0]);
+			const ys = edges.map((e) => e[1]);
+			let most = 0;
+			// Off whole units, so a sample never lies on an edge.
+			for (let x = Math.min(...xs) + 2.37; x < Math.max(...xs); x += 9)
+				for (let y = Math.min(...ys) + 2.41; y < Math.max(...ys); y += 9)
+					most = Math.max(most, Math.abs(winding(edges, x, y)));
+			expect(most, `glyph ${i}`).toBe(1);
+		}
+		expect(drawn).toBeGreaterThan(2);
+	});
+});

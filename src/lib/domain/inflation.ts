@@ -1,13 +1,15 @@
 /**
  * Price-level ratios between years (README §4.2, §6.3). Gaps of up to five years at an
- * endpoint are interpolated (log-linear) and flagged tier D (F7); longer gaps inside the span
- * make the calculation unavailable.
+ * endpoint are interpolated (log-linear) and flagged tier D (F7), unless prices moved more than
+ * tenfold across the gap; longer gaps inside the span make the calculation unavailable.
  */
 import { notesFor, pointAt, segmentsIn, seriesRange } from './history.js';
 import { worstTier } from './reliability.js';
 import type { AnnualSeries, EconomyId, History, SourceId, StepBasis, Tier, Year } from './types.js';
 
 export const MAX_GAP = 5;
+/** Beyond this, a point between the two sides of a gap would be invented (Germany 1923). */
+const MAX_GAP_MOVE = 10;
 
 export type PriceRatio =
 	| {
@@ -37,6 +39,7 @@ function valueAt(
 	const a = pointAt(s, lo);
 	const b = pointAt(s, hi);
 	if (!a || !b || hi - lo - 1 > MAX_GAP || breakIn(s, lo, hi)) return undefined;
+	if (Math.max(a.value / b.value, b.value / a.value) > MAX_GAP_MOVE) return undefined;
 	const t = (year - lo) / (hi - lo);
 	return {
 		value: Math.exp(Math.log(a.value) * (1 - t) + Math.log(b.value) * t),

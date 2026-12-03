@@ -4,6 +4,9 @@ Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/armenian)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/khmer)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/sinhala)
+Copyright 2017 IBM Corp. with Reserved Font Name "Plex": derived.woff2, made from its letters
+  S, C and I (renamed, as the licence asks).
 
 Subsets of Noto Sans: currency-signs.woff2 (U+20A0-20C0, latin-greek-cyrillic) and
 signs-*.woff2 (one currency sign each, from the script named). Modified: in

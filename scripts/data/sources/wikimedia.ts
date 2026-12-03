@@ -339,6 +339,28 @@ export const commonsOriginal = (file: string) =>
 		`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replaceAll(' ', '_'))}`
 	);
 
+/**
+ * The whole plain text of an article, with "== Section ==" headings (one request each: the API
+ * gives full text for one page at a time), cached.
+ */
+export async function fullText(title: string): Promise<string | undefined> {
+	const params = new URLSearchParams({
+		action: 'query',
+		prop: 'extracts',
+		explaintext: '1',
+		exsectionformat: 'wiki',
+		redirects: '1',
+		format: 'json',
+		formatversion: '2',
+		titles: title
+	});
+	const r = await json<{ query?: { pages: { extract?: string }[] } }>(
+		'wikipedia-full',
+		`https://en.wikipedia.org/w/api.php?${params}`
+	);
+	return r.query?.pages[0]?.extract;
+}
+
 /** A lead section that is a disambiguation page, not an article about one thing. */
 export const isDisambiguation = (extract: string) =>
 	/\b(may refer to|refers to any of|can refer to)\b/i.test(extract.slice(0, 300));

@@ -42,19 +42,24 @@ describe('Preferences', () => {
 			memory({
 				favorites: ['EUR', 3, 'EUR'],
 				recents: 'nope',
-				settings: { theme: 'purple', numberLocale: 'not a locale!', method: 'cti', minTier: 'Z' }
+				settings: { theme: 'purple', numberLocale: 'not a locale!', minTier: 'Z' }
 			})
 		);
 		expect(p.favorites).toEqual(['EUR']);
 		expect(p.recents).toEqual([]);
-		expect(p.settings).toEqual({ ...DEFAULT_SETTINGS, method: 'cti' });
-
-		expect(new Preferences().load(memory({ settings: { method: 'best' } })).settings.method).toBe(
-			'best'
-		);
+		expect(p.settings).toEqual(DEFAULT_SETTINGS);
 
 		const broken = { getItem: () => '{oops', setItem: () => {} };
 		expect(new Preferences().load(broken).favorites).toEqual([]);
+	});
+
+	it('drops the default method that earlier versions saved', () => {
+		const store = memory({ favorites: ['EUR'], settings: { theme: 'dark', method: 'itc' } });
+		const p = new Preferences().load(store);
+		expect(p.favorites).toEqual(['EUR']);
+		expect(p.settings).toEqual({ ...DEFAULT_SETTINGS, theme: 'dark' });
+		p.update({ minTier: 'B' });
+		expect(store.m.get(STORAGE_KEY)).not.toContain('method');
 	});
 
 	it('works without storage, or when storage throws', () => {

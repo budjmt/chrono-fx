@@ -3,7 +3,7 @@
 Open data work after the data audit and the review fixes. Each item says what the app does now, what's
 missing, and what would close it. Hand-curated data lives in `scripts/data/curation.ts` and
 `scripts/data/overrides.ts`; every entry there must carry a citation with a verbatim quote, checked by
-`pnpm data:citations` (see `scripts/data/cite.ts`). `pnpm data:validate` checks the committed data.
+`pnpm data:citations` (see `scripts/data/cite.ts`). `pnpm data:validate` checks the committed data. How to source, cite and record a fix: [sourcing-guide.md](sourcing-guide.md).
 
 ## 1. Values removed for lack of a sourced replacement
 
@@ -76,15 +76,62 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 
 - **Lineage gaps (audit 2026-12-01).** Added from Wikipedia: RUR→KGS (1993, 200:1), RUR→KZT (1993, 500:1),
   RUR→AMD (1993, 200:1), ETB→ERN (1997), SDG→SSP (2011), PKR→BDT (1972), ZAR→NAD (1993), ZAR→SZL (1974),
-  ZAR→BWP (1976), the last six at par; RUR→RUB marked primary; the karbovanets (UAK) runs to 1996. **Still
-  open:** ZAR→LSL and YUM→CSD (2003), whose articles don't state the ratio; TWD (1949, 40,000:1), CNY
+  ZAR→BWP (1976), the last six at par; RUR→RUB marked primary; the karbovanets (UAK) runs to 1996. ZAR→LSL (1980, at par:
+  "issuing its national currency at a one to one rate to the rand", Wikipedia, Common Monetary Area) and
+  YUM→CSD (February 2003, ISO 4217 Amendment 119: CSD replaces Yugoslavia's entry with the same numeric
+  code, 891, so the same dinar; rated B as the ratio is inferred) were added 2026-12-02. The other
+  Yugoslav and Bosnian dinars (X-YUF→YUD→YUN→YUR→X-YUO→X-YUG→YUM, YUN→SIT/HRD/MKN/BAD, BAD→BAN→BAM) were
+  added 2026-12-03; those after YUN are shown but not used to convert while that history is deferred (M6).
+  X-YUF (1945–65), X-YUO and X-YUG (October 1993, January 1994) are this app's own entries: neither CLDR
+  nor ISO List Three has them. X-YUG→YUM is rated B at 12 million to 1: Bogetić, Dragutinović and Petrović (2022, _Panoeconomicus_ 69(2)) and Dušanić agree; the 13 million also quoted is the Deutsche Mark's rate on the day.
+  BAN→BAM (100:1) is rated B: Liganda states it and the Deutsche Mark pegs agree. **Still open:** TWD (1949, 40,000:1), CNY
   (1955, 10,000:1), IDR (1965) and MYR/SGD/BND (from the Malaya and British Borneo dollar, 1967), whose
-  predecessors aren't in the catalog yet (each needs a pre-ISO entry). The Timorese escudo (TPE) has no
+  predecessors weren't in the catalog: added 2026-12-02 as X-TWD-1946, X-CNY-1948, X-IDR-1946 and X-MBBD,
+  with cited links (40,000:1, 10,000:1, 1,000:1, at par). CNY now starts in 1955 and MYR in 1967, and the
+  build applies these validity fixes to CLDR's territory periods, so X-MBBD carries Malaysia's 1960–66
+  rates. Indonesia before 1967 and China before 1957 still have no exchange rate in any source. The Timorese escudo (TPE) has no
   fixed-ratio successor: East Timor used the rupiah under occupation, then the US dollar from 2000.
 
-- **Germany before 1924:** no Mark/Papiermark in the catalog, so the 1914–1923 rows of §6.4 can't be
-  reached, and the app doesn't say why. Needs catalog entries, lineage (Mark → Papiermark → Rentenmark →
-  Reichsmark, 10¹²:1) and monthly data (M6).
+- **Yugoslavia 1955–1991 and 1994–2002 (added 2026-12-03).** Only 1992–93 is deferred now. The pipeline's
+  databases lack it or have the wrong thing, so it is transcribed (`sources/yugoslavia.ts`, `un-yearbooks.ts`).
+  - Exchange rates 1955–60: the settlement rate of 632 (World Bank 1961, p. 12), rated C because each good had its
+    own multiplier. The IMF extract has only the registered par (300), which few transactions used.
+  - 1961–69: legal parities (Stojanović 2008, OeNB Workshops 13, table 1). 1970–89: the UN's IMF-based series, in
+    1990 dinars, × 10,000. It matches the National Bank's Deutsche Mark lists (kursna-lista.com, averaged by days)
+    within 2%, except 1973 (5%) and 1981 (4%).
+  - 1994–2000: the official Deutsche Mark peg averaged by days (1.00; 3.30 from 26 November 1995; 6.00 from 2 April
+    1998; 58.67 per euro from 6 December 2000). The World Bank's 1997–2000 values are year-end rates, so they are
+    excluded. Rated C, and D for 2000, because black-market rates were weaker.
+  - Prices 1956–89: the cost-of-living index in the OECD Economic Surveys of 1965, 1972, 1981 and 1990, joined at
+    1963–64. From 1994: the World Bank's index for Serbia.
+  - **Still open:** 1945–54 exchange rates (par 50, then 300 from 1952; free rates of 600 to over 2,000 in 1952–54);
+    prices before 1956; black-market rates for 1994–2000.
+  - **For M6 (1992–93):** monthly retail-price inflation for January 1992 to December 1994 is in Bogetić and others
+    (2022), table 1 (Federal Bureau of Statistics; December 1993 and January 1994 are unreliable, says Nielsen 2004).
+    Their table 2 has yearly averages for 1991–93 (116.8%, 9,437.9% and 1.145 × 10¹⁴%). The National Bank's lists give
+    official Deutsche Mark rates by date for the same years. Monthly prices for 1990–96 are in Panić (2023); see
+    m6-spec.md, 3.1. The join from 1989 to 1990 is our estimate (m6-spec.md, 3.2); an official 1990 average would replace it. Missing: black-market rates by month (Petrović and Mladenović 2000 use them but print no table in the copies found).
+
+- **Venezuela and Zimbabwe (opened 2026-12-03).** See m6-spec.md, 3.2. **Still open:** parallel rates by year
+  for Zimbabwe 1999–2007 (the official one was as little as a twentieth of the market's in September 2007);
+  Venezuela's parallel rate for 2012–18; Zimbabwe 2008; a second source for Zimbabwe's prices 1980–2007
+  (IMF country reports need a manual download). Venezuela's yearly averages after 2016 are the IMF's and
+  rest on official figures published late.
+- **More recent prices from the IMF World Economic Outlook.** Only Venezuela and Zimbabwe are extended past
+  the World Bank's last year (`WEO_TAIL`). Other economies whose index stops early could be too, once the
+  dataset's estimates are told apart from its actual figures.
+
+- **Germany before 1924 (done 2026-12-03, except 1923).** The gold mark (`X-GM`, 1873–1914) and Papiermark
+  (`X-PM`, 1914–1923) are linked at par in August 1914 and to the Reichsmark at 10¹²:1 (Wikipedia). Prices
+  for 1873–1922 and Berlin dollar rates for 1914–22 come from official publications, replacing Clio
+  Infra's, whose price rates are unusable for Germany (m6-spec.md, 3.2). Prices join 1924 through the
+  official 1913/14 = 100 index, so the 1924 break is gone. **Still open (M6):** 1923 and the months of
+  1920–23, which the same 1925 report prints.
+- **Bosnia and Guinea-Bissau (done 2026-12-03).** See m6-spec.md, 3.2. **Still open:** Bosnia’s
+  exchange rates for 1992–93; Guinea-Bissau prices before 1980; a source for the peso's market rate in the
+  1980s.
+- **Hungary across 1946 (done 2026-12-03).** See m6-spec.md, 3.2. **Still open:** 1945 and the months; Clio
+  Infra's 1946–52 run rises 2.71-fold where the official index has 2.62.
 - **FX hub before 1914:** series are against USD only; README plans GBP and bullion hubs (M5).
 - **Symbols of older codes (renamed currencies).** CLDR has no symbol for most withdrawn codes, and the
   shared Wikipedia article gives the current code's (₺ dates from 2012). Ten now carry a symbol quoted from
@@ -108,7 +155,7 @@ the same basket); Italy 1929 and Colombia 1938–43 prices from League of Nation
 pound's start year (1838, Chalmers 1893). Then Egypt 1921–38 (Cairo) and Colombia 1924–31 (16 towns)
 prices from the League of Nations yearbooks 1931/32, 1938/39 and 1942/44. Third pass: Rhodesian prices 1926–79 (Southern
 Rhodesia index, 1942/44 yearbook, extended with Clio Infra); the Hungarian pengő (1927–46) in the catalog,
-with a Budapest index 1924–44 kept apart from the forint's by a 1946 break; Lesotho 1997–98 bridged
+with a Budapest index 1924–44 (joined to the forint's since 2026-12-03); Lesotho 1997–98 bridged
 with the IMF World Economic Outlook (no break any more) and its World Bank 2001 outlier replaced.
 
 ## 6. Imagery (M3)
@@ -116,23 +163,6 @@ with the IMF World Economic Outlook (no break any more) and its World Bank 2001 
 Implemented: 23 coins/notes (curated in `CURRENCY_IMAGES`, `scripts/data/overrides.ts`; Commons licenses
 checked by the build) and 57 era flags (Wikidata P41 statements dated to the currency's last year).
 Still open:
-
-- **Download (manual step): Commons banknote and coin files, via Quarry.** The API crawl of 597 categories
-  takes hours; one SQL query per group on the Wikimedia database replicas takes minutes. Quarry needs a
-  (free) Wikimedia login, so this step is yours:
-  1. Open <https://quarry.wmcloud.org/>, log in, and click **New Query**.
-  2. Set the database field to `commonswiki_p`.
-  3. Paste the whole of [`scripts/data/quarry/pictures-1-notes.sql`](../../scripts/data/quarry/pictures-1-notes.sql)
-     and click **Submit Query**. If it fails with an error mentioning `cl_target_id` or `linktarget`, use
-     the `-legacy.sql` file of the same name instead (the older database layout).
-  4. When it finishes, use **Download data → CSV** and save it as `.cache/sources/quarry-pictures-1.csv`.
-  5. Repeat for [`pictures-2-coins.sql`](../../scripts/data/quarry/pictures-2-coins.sql) →
-     `.cache/sources/quarry-pictures-2.csv` and
-     [`pictures-3-currencies.sql`](../../scripts/data/quarry/pictures-3-currencies.sql) →
-     `.cache/sources/quarry-pictures-3.csv`.
-
-  Each returns one row per file (`root`, `file`, `cats`). If one stops at Quarry's 30-minute limit, say
-  so and I'll split it smaller.
 
 - **Drachma 1944–1953 (X-GRD-1944):** GRD now shows a 1954 1-drachma coin (CC BY-SA 3.0). The 1944–53
   drachma had no coins, only Bank of Greece notes, and Commons has no freely licensed one from those years

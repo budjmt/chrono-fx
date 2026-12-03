@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { browse, DEFAULT_FILTERS, type BrowseFilters } from '#lib/data/browse.js';
-	import type { CurrencyIndex } from '#lib/data/catalog.js';
+	import { browse, DEFAULT_FILTERS, type BrowseFilters, type SortKey } from '#lib/data/browse.js';
+	import { COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
 	import { TIER_INFO, TIERS } from '#lib/domain/reliability.js';
 	import type {
 		CurrencyId,
@@ -73,7 +73,19 @@
 	);
 
 	const favorites = $derived(new SvelteSet(prefs.favorites));
-	const results = $derived(browse(index, f, { summary, favorites }));
+	/**
+	 * First under "Best match", as in the picker; as they were when the dialog opened, so marking a
+	 * favourite doesn't move its card away.
+	 */
+	let first = $state.raw<CurrencyId[]>(COMMON);
+	$effect.pre(() => {
+		if (open) first = untrack(() => [...prefs.favorites, ...prefs.recents, ...COMMON]);
+	});
+	const names = {
+		region: (r: Region) => REGION_LABELS[r],
+		territory: (t: string) => territoryName(t, territoryNames)
+	};
+	const results = $derived(browse(index, f, { summary, favorites, first, names }));
 	const active = $derived(
 		(f.region !== 'all' ? 1 : 0) +
 			(f.status !== 'all' ? 1 : 0) +
@@ -110,9 +122,12 @@
 	let limit = $state(PAGE);
 	let sentinel: HTMLElement | undefined = $state();
 	let grid: HTMLElement | undefined = $state();
+	// Compared by value: the filter controls are created again on leaving the details, and their
+	// bindings write the same filters back, which must not drop the cards already loaded.
+	const filterKey = $derived(JSON.stringify(f));
 	$effect(() => {
 		// A new search or filter starts again from the top.
-		void JSON.stringify(f);
+		void filterKey;
 		untrack(() => (limit = PAGE));
 	});
 	$effect(() => {
@@ -135,15 +150,17 @@
 	}
 
 	function reset() {
-		f = { ...DEFAULT_FILTERS, query: f.query, sort: f.sort };
+		f = { ...DEFAULT_FILTERS, query: f.query, sort: f.sort, desc: f.desc };
 	}
 
 	const scroller = () => grid?.closest<HTMLElement>('.body') ?? undefined;
 
 	/** Show `id`'s card: clear filters that hide it, scroll to it and flash it. */
 	async function jump(id: CurrencyId) {
+		// An earlier code (AFA) is on its currency's card (AFN).
+		id = index.entry(id)?.id ?? id;
 		view = undefined;
-		if (!results.some((c) => c.id === id)) f = { ...DEFAULT_FILTERS };
+		if (!results.some((c) => c.id === id)) f = { ...DEFAULT_FILTERS, sort: f.sort, desc: f.desc };
 		await tick();
 		const i = results.findIndex((c) => c.id === id);
 		if (i >= limit) limit = i + PAGE;
@@ -157,11 +174,31 @@
 		card.classList.add('flash');
 	}
 
-	function byIssuer(territory: string) {
+	/** Every currency of a territory: a search or filter left from before would hide some. */
+	async function byIssuer(territory: string) {
 		view = undefined;
-		f = { ...f, issuer: territory };
-		void tick().then(() => scroller()?.scrollTo({ top: 0 }));
+		f = { ...DEFAULT_FILTERS, sort: f.sort, desc: f.desc, issuer: territory };
+		await tick();
+		scroller()?.scrollTo({ top: 0 });
+		document.getElementById('browse-country')?.focus();
 	}
+
+	/** The widest used and the latest first are what those orders are for. */
+	const DESC_FIRST: SortKey[] = ['countries', 'end'];
+	function setSort(sort: SortKey) {
+		f.sort = sort;
+		f.desc = DESC_FIRST.includes(sort);
+	}
+	const SORT_LABELS: [SortKey, string][] = [
+		['match', 'Best match'],
+		['name', 'Name'],
+		['code', 'Code'],
+		['start', 'Start year'],
+		['end', 'End year'],
+		['region', 'Region'],
+		['country', 'Country'],
+		['countries', 'Number of countries']
+	];
 
 	// ── Detail view, inside the dialog; the grid keeps its place underneath. ──
 	let view = $state<CurrencyId>();
@@ -193,12 +230,20 @@
 	async function back() {
 		const id = origin ?? view;
 		view = undefined;
+		// The card may be past the cards shown so far (details opened from the main screen).
+		const i = results.findIndex((c) => c.id === id);
+		if (i >= limit) limit = i + PAGE;
 		await tick();
-		scroller()?.scrollTo({ top: savedScroll });
+		const box = scroller();
+		box?.scrollTo({ top: savedScroll });
 		const card = grid?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id ?? '')}"]`);
 		// Where the list was, unless that doesn't show the card just viewed (details opened from
-		// the main screen, or the dialog reopened): then bring the card into view.
-		card?.scrollIntoView({ block: 'nearest' });
+		// the main screen, or the dialog reopened): then bring the card to the middle.
+		if (card && box) {
+			const r = card.getBoundingClientRect();
+			const v = box.getBoundingClientRect();
+			if (r.top < v.top || r.bottom > v.bottom) card.scrollIntoView({ block: 'center' });
+		}
 		card
 			?.querySelector<HTMLElement>('button[aria-label^="Details"]')
 			?.focus({ preventScroll: true });
@@ -307,12 +352,32 @@
 		</fieldset>
 		<div class="field">
 			<label class="name" for="browse-sort">Sort</label>
-			<select id="browse-sort" bind:value={f.sort}>
-				<option value="match">Best match</option>
-				<option value="name">Name</option>
-				<option value="code">Code</option>
-				<option value="start">Start year</option>
-			</select>
+			<span class="sort">
+				<select
+					id="browse-sort"
+					value={f.sort}
+					onchange={(e) => setSort(e.currentTarget.value as SortKey)}
+				>
+					{#each SORT_LABELS as [id, label] (id)}<option value={id}>{label}</option>{/each}
+				</select>
+				<button
+					type="button"
+					class="direction"
+					disabled={f.sort === 'match'}
+					aria-label="Reverse the order"
+					aria-pressed={f.desc}
+					title={f.sort === 'match'
+						? 'Best match has no reverse'
+						: f.desc
+							? 'Descending; click for ascending'
+							: 'Ascending; click for descending'}
+					onclick={() => (f.desc = !f.desc)}
+				>
+					<svg viewBox="0 0 16 16" aria-hidden="true">
+						<path d={f.desc ? 'M8 2.5v11M3.5 9 8 13.5 12.5 9' : 'M8 13.5v-11M3.5 7 8 2.5 12.5 7'} />
+					</svg>
+				</button>
+			</span>
 		</div>
 		<label class="fav" title="Favorites only">
 			<input type="checkbox" class="overlay" bind:checked={f.favoritesOnly} />
@@ -334,6 +399,9 @@
 <Dialog
 	id="browser"
 	title="Browse currencies"
+	note={viewed
+		? 'Details'
+		: `${results.length} ${results.length === 1 ? 'currency' : 'currencies'}`}
 	wide
 	bind:open
 	header={viewed ? undefined : controls}
@@ -362,13 +430,14 @@
 		/>
 	{/if}
 	<div hidden={!!viewed}>
-		<p class="status" role="status">
+		<!-- The count shows in the title bar; announced here as it changes. -->
+		<p class="visually-hidden" role="status">
 			{results.length}
 			{results.length === 1 ? 'currency' : 'currencies'}
-			{#if f.minTier !== 'D' && !summary && !summaryError}
-				· loading reliability data…
-			{/if}
 		</p>
+		{#if f.minTier !== 'D' && !summary && !summaryError}
+			<p class="status">Loading reliability data…</p>
+		{/if}
 		{#if summaryError}
 			<p class="error">
 				{summaryError}
@@ -490,6 +559,39 @@
 		width: 3.4rem;
 		font-family: var(--mono);
 		text-align: center;
+	}
+	.sort {
+		display: flex;
+	}
+	.sort select {
+		border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+	}
+	.direction {
+		display: grid;
+		place-items: center;
+		width: 1.9rem;
+		height: 2rem;
+		padding: 0;
+		border: 1.5px solid var(--border);
+		border-left: 0;
+		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+		background: var(--surface);
+		color: var(--text);
+		cursor: pointer;
+	}
+	.direction:disabled {
+		color: var(--text-muted);
+		cursor: default;
+	}
+	.direction:disabled svg {
+		opacity: 0.4;
+	}
+	.direction svg {
+		width: 0.95rem;
+		height: 0.95rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.7;
 	}
 	.tiers {
 		gap: 0.1rem;

@@ -526,7 +526,8 @@
 		line-height: 1.45;
 		overflow-wrap: anywhere;
 	}
-	.cite :global(.tier) {
+	/* The badge in the line, not the one in its flyout. */
+	.cite :global(.trigger .tier) {
 		margin-left: 0.4rem;
 		text-indent: 0;
 		vertical-align: 0.1em;

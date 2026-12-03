@@ -1,0 +1,233 @@
+# Research sourcing and citations
+
+How to find, check, cite and record the data behind this converter: exchange rates, price indices,
+currency changes (lineage), symbols, flags and pictures. It applies to anyone adding or correcting
+data, people and AI agents alike. The rules it puts into practice are in the README, §6.3 (data
+governance and reliability); open work is in [data-backlog.md](data-backlog.md); what each source
+is and what has been done with it is in [m0-data-sources.md](m0-data-sources.md).
+
+## The rules in brief
+
+1. **Nothing rests on unstated knowledge.** Every value, ratio, date or symbol comes from a named
+   source. Every hand-curated fact carries a verbatim quote that the citation check can find in the
+   source.
+2. **Wrong is worse than missing.** If a value is wrong and nothing sourced replaces it, remove it:
+   the app then says no rate is available. Don't fill a gap with a guess.
+3. **Rate what you know.** Every data point has a tier (A Official, B Secondary, C Uncertain, D
+   Rough). Choose it by what the source supports, and say why in the note when it's not obvious.
+4. **Leave a trail.** Every change gets a reason in the code, an entry in the research notes, and a
+   test that pins the corrected figure.
+5. **Respect access controls and licences.** Use honest clients, keep within rate limits, never get
+   round a bot check, and use pictures only under a free licence.
+
+## Choosing a source
+
+### Preference order
+
+| Data                | First choice                                       | Then                                                                                | Last resort                                                    |
+| ------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Exchange rates      | World Bank (1960 on), BIS, IMF                     | Federal Reserve tables, IMF par values, Clio Infra (before 1957), printed yearbooks | Penn World Table "market+estimated" (rated C)                  |
+| Price indices       | World Bank, BIS, Eurostat                          | Clio Infra rates to extend back, IMF World Economic Outlook for gaps                | Printed yearbooks (League of Nations, UN), IMF country reports |
+| Currency changes    | The governing law, central-bank or ISO 4217 notice | Encyclopedia or numismatic reference (Wikipedia, checked)                           | None: leave the link out                                       |
+| Symbols, flag dates | CLDR, Wikidata                                     | A quote in the Wikipedia article                                                    | None: leave it out                                             |
+| Pictures            | Wikimedia Commons, free licence                    | CC0 museum collections (Smithsonian, Met, Rijksmuseum)                              | None: the glyph badge                                          |
+
+A source lower in the table can still win for a particular year when the higher one is shown to be
+wrong there. That decision is recorded, as described next.
+
+### When sources disagree
+
+Don't pick the more "official" one by default. Work out which is internally consistent and agrees
+with outside evidence:
+
+- **Check the year-on-year changes, not the levels.** Two series on different bases can agree on
+  every change. A series that jumps where the other doesn't has usually changed base or unit.
+  Example: Lesotho's World Bank index resumes in 1999 37% lower, while the IMF's runs on smoothly.
+- **Check against neighbours bound to the same anchor.** Lesotho's loti is pegged to the rand, so its
+  prices rose with South Africa's (+22%) and Eswatini's (+23%) over 1996–99, not fell 37%.
+- **Beware coincidences that look like continuity.** The World Bank's afghani series runs smoothly
+  across the 2002 redenomination (47.5 then 47.26). It looks like a restated series, but the earlier
+  years are the old afghani's official rate. They had been multiplied by 1,000 by mistake.
+- **Check official against market.** Under exchange controls the official rate can be nominal.
+  Liberia's 1995–97 figures are market rates, not the 1.00 parity, and must not be labelled
+  "official".
+- **Check units and denominations.** Sources restate the past in later units (Iraq's 1971–2002 rates
+  in a unit 6,441 times the dinar; Rhodesia in the 2006 Zimbabwe dollar). A ratio between two
+  sources equal to a lineage factor is a unit problem, not a disagreement.
+
+Write the reasoning into the entry's comment and the research notes, with the numbers.
+
+### Honest labelling
+
+Describe a source as what it is. When the auditor pointed out that the Penn World Table's Iraq
+figures are "market + estimated" with an undocumented method, the note was changed to say so,
+instead of calling them market rates. Say "the index covers Cairo only", "expatriate households
+only", "food, fuel and rent until 1941": the `scope` field of a yearbook entry exists for this.
+
+## Kinds of source and how to use each
+
+### Datasets fetched by the pipeline
+
+Registered in `SOURCES` ([sources/index.ts](../../scripts/data/sources/index.ts)) with `name`, `url`,
+`license` and a `ref` in the shape of `Reference` (type, author, date, title, detail, container,
+url, retrieved). Each also needs an entry in `CONTEXT` ([source-context.ts](../../src/lib/data/source-context.ts))
+saying what it's used for and its usual tier. Validation fails on a source no data uses and on a
+context entry with no source. A dataset that only rates values, without supplying them (Reinhart
+and Rogoff's premia), is registered in the build when used (`srcIdx`).
+
+Fetched files are cached in `.cache/sources/`, which is gitignored. The cache's newest file dates the
+history's references, so keep picture and catalog caches out of it (`.cache/catalog/`,
+`.cache/pictures/`).
+
+### Files the pipeline can't read directly
+
+When a source comes as an old binary format, or needs reshaping, derive a small committed table from
+it, with the script that made it:
+
+- [derive/parallel-premia.py](../../scripts/data/derive/parallel-premia.py) turns Reinhart and Rogoff's
+  `.xls` and Ilzetzki–Reinhart–Rogoff's `.xlsx` into
+  [sources/parallel-premia.json](../../scripts/data/sources/parallel-premia.json).
+- Record the source workbook's name and sheet in the JSON's `source` field, and the derivation in the
+  research notes.
+
+### Printed tables (yearbooks, central-bank bulletins, IMF reports)
+
+Used for gaps no database fills: League of Nations and UN statistical yearbooks, the Fed's _Banking
+and Monetary Statistics_, ESCWA abstracts, IMF country reports.
+
+1. **Work from page images, not the OCR layer.** Scans' text layers misread digits. Render the page
+   (`pdftoppm -r 200 -f N -l N`), zoom on the rows you need, and read them off the image.
+2. **Record exactly where.** Table number, printed page, the index's base and unit, and every
+   footnote that limits it (city only, excludes rent, provisional). The PDF page and the printed page
+   usually differ by a fixed offset; note it in m0-data-sources.md.
+3. **Cross-check another edition.** Later yearbooks revise earlier figures. Prefer the later
+   (Southern Rhodesia 1938: 89.0 provisional, 89.8 revised). Treat a value that disagrees with its own
+   monthly figures as a misprint (Egypt 1931: printed 121, months 134–142, next edition 138).
+4. **Transcribe into code with the source on every entry.** Price indices go in `YEARBOOK_CPI`
+   ([un-yearbooks.ts](../../scripts/data/sources/un-yearbooks.ts)) with `source`, `where`, `values`,
+   `tier` and `scope`. Exchange rates go in a small source module (see [fed-bms.ts](../../scripts/data/sources/fed-bms.ts),
+   [pwt.ts](../../scripts/data/sources/pwt.ts)).
+5. **Choose how the run joins the series:**
+   - Default: chained at both ends, only if the two agree within 10% across the gap.
+   - `replaces: [from, to]`: drop the database's years first, for values that are wrong.
+   - `chain: 'end'`: chain at the year after the run only, and move the earlier years to join it.
+     Use it when the database's level across the run is wrong but its changes either side are right
+     (Egypt 1921–38).
+   - `seed: true`: the run becomes the base when no database covers the economy (Rhodesia).
+   - `separate: [from, to]`: a run before the main series. It's chained at the latest common year, or
+     kept apart if you add a break year to `CPI_BREAKS`. Across a hyperinflation, chain only on an
+     official comparison of the two sides (Germany 1913 and 1924, Hungary 1938 and 1946).
+
+### Wikipedia and other quotable texts
+
+Wikipedia is a secondary source (tier B), used for dates, ratios, symbols and flag adoption where
+nothing official is at hand. It's used only through a verbatim quote:
+
+```ts
+cite: wiki('Kyrgyz som', 'replacing the Russian ruble … at a rate of 1 som = RUR 200');
+```
+
+- **Quote the sentence that states the fact.** "It was adopted on 11 November 1975" beats an
+  infobox field. Infoboxes aren't in the text the check reads.
+- **Quote enough to be unambiguous, no more.** Several quotes can be passed as an array. They are
+  matched case-insensitively with whitespace normalised (non-breaking spaces count).
+- **Check the quote says what you claim.** A sentence giving the wrong year (the Rhodesia and
+  Nyasaland federation "in 1956") is not a source for the right one. Leave the entry out instead.
+- **Public-domain books** go in `DOCS` in [cite.ts](../../scripts/data/cite.ts), such as the CIA World
+  Factbook editions (`factbook(1995, 'Iraq', '…')`), and are checked the same way.
+
+Where curated facts live, each with a `cite` (all registered in [citations.ts](../../scripts/data/citations.ts)):
+
+| List                                      | File         | For                                                                       |
+| ----------------------------------------- | ------------ | ------------------------------------------------------------------------- |
+| `FX_EXCLUDE`                              | curation.ts  | Values wrong in a source (with `keep` for a replacement source)           |
+| `UNIT_RESTATEMENTS`                       | curation.ts  | A source reporting an area's years in another unit                        |
+| `EXCHANGE_CONTROLS`                       | curation.ts  | Quoted periods when the official rate didn't reflect the market (rated C) |
+| `EXPLAINED_MOVES`                         | curation.ts  | An event explaining an extreme one-year move (otherwise rated D)          |
+| `FLAG_ERAS`                               | overrides.ts | A flag's years, where Wikidata doesn't date them                          |
+| `CITED_SYMBOLS`                           | overrides.ts | An older code's own symbol (TL, not ₺, for the 1922–2005 lira)            |
+| `ARTICLES`, `FORMER_NAMES`, `PRE_DECIMAL` | overrides.ts | Article choice, search aliases, pre-decimal subdivisions                  |
+
+### Currency changes (lineage)
+
+Each link in [lineage.ts](../../scripts/data/lineage.ts) is `link(from, to, date, ratio, tier, cite)`.
+`ratio` is old units per new unit (1,000 old francs = 1 new: `ratio: 1000`).
+
+- **Tier follows the citation:** A for the governing instrument (EU regulation, ISO amendment,
+  central-bank notice), B for a reference work checked against its text, C when several ratios
+  applied (name the one used in `note`), D when no source states it (avoid).
+- **Date only to the precision the source gives.** A year if it gives a year.
+- **Several successors:** a currency that split (RUR → RUB, KGS, KZT, AMD) needs one link marked
+  `primary: true`, or amounts in it can't reach the present.
+- **Validity years:** where CLDR has a currency's years wrong, fix them in `VALIDITY_FIXES`, citing the
+  source in a comment.
+
+## Rating and notes
+
+Pick the tier from README §6.3, then:
+
+- **Downgrade on evidence, not on suspicion.** A quoted control period or a measured parallel premium
+  rates an official rate C. An unexplained extreme move is D until a cited event explains it.
+- **The note says what the user should know:** what the value is (official, market, estimated), what
+  it covers, what was done to it (chained, moved, restated), and the source. Keep the wording stable
+  across years so consecutive years share a note, which keeps `history.json` small. The parallel
+  premium is banded (10–25%, 25–50%…) for that reason.
+- **Prefer "unavailable" to a bad number,** and a declared break to a chain across a hyperinflation
+  (Iraq 1990, Djibouti 1989), unless an official comparison joins the two sides.
+
+## Pictures and other media
+
+- **Free licences only:** public domain, CC0, CC BY, CC BY-SA. The build checks each Commons file's
+  licence (`isFreeLicense`) and drops one that fails.
+- **The design matters too.** A museum's CC0 covers its photograph, not a banknote's design. Recent
+  notes are often still copyrighted by the central bank. Commons applies country rules for this, so
+  prefer Commons, and treat recent issues from other sources with care.
+- **Credit by link.** The app credits a picture by its Commons file name and licence; artist fields
+  aren't shown.
+- **Search and review.** The picture pipeline is in [scripts/pictures/](../../scripts/pictures/README.md).
+  Its picks are reviewed by eye on [docs/currency-pictures.html](../currency-pictures.html) before they
+  go into the app.
+
+## Getting the material
+
+- **Honest client:** send `User-Agent: chrono-fx (research)`. For large crawls
+  (hundreds of requests to one site), Wikimedia asks for a contact. Set `CRAWL_CONTACT` in the
+  environment for that run. Never write a personal address into committed code or docs.
+- **Rate limits:** space requests (2–3 s for Wikimedia APIs), honour `Retry-After` on 429, and back
+  off on errors. Cache every response (the pipeline's fetchers do), so re-runs don't hit the server.
+- **No getting round access controls.** Don't bypass bot checks (AWS WAF challenges, captchas), spoof
+  browsers, or use mirrors to dodge rate limits. When a site needs a person (a registration form, a
+  script-driven download), ask for the file instead.
+- **Manual downloads go inline in the backlog.** Put a `**Download (manual step):**` line under the
+  item that needs it, with the exact URL and the file name to save in `.cache/sources/`. Remove it
+  once the file is in and the item is done.
+- **Licences of data:** record each dataset's terms in `SOURCES.license` (CC BY 4.0, "public domain,
+  citation requested", "published by the authors for research use, with citation"). The app is
+  non-commercial, which some terms require.
+
+## Recording the work
+
+For each change:
+
+1. **Code:** the entry, with a comment giving the reason and the numbers.
+2. **Research notes:** a dated "pass" section in [m0-data-sources.md](m0-data-sources.md), covering
+   what was wrong, what was used, the figures and the rule.
+3. **Backlog:** close or update the item in [data-backlog.md](data-backlog.md), and log what remains
+   open, with the source that would close it.
+4. **Test:** a golden test in [golden.test.ts](../../src/lib/domain/golden.test.ts) pinning the
+   corrected figure, its tier, and what must not happen (no premium note on a market rate).
+
+## Checks before you finish
+
+```sh
+pnpm data:history   # and data:catalog, data:summary, data:details as relevant
+pnpm data:validate  # coverage, ranges, lineage, plausibility, every source described
+pnpm data:citations # fetches cited articles and checks every quote
+pnpm vitest run
+pnpm check && pnpm lint
+E2E_PORT=4273 pnpm test:e2e   # a port of your own, if another session may be running tests
+```
+
+Read the build's own report too: its lists of rated-D years, unexplained moves, source disagreements
+over 5%, and dropped Clio series often show the next problem. The debug page's sample values ($1 in
+each currency and year) caught the afghani's ×1,000 error.

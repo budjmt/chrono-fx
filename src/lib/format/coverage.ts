@@ -26,6 +26,9 @@ export interface CoverageText {
 	detail: string;
 	/** Years inside the range without data. */
 	gaps: number;
+	/** Its best and worst tiers, for chips in their colours. */
+	best: Tier;
+	worst: Tier;
 }
 
 const years = (a: Year, b: Year) => (a === b ? String(a) : `${a}–${b}`);
@@ -39,6 +42,8 @@ export function describeCoverage(spans: readonly CoverageSpan[]): CoverageText |
 	return {
 		range: years(first, last),
 		tiers: present.length > 1 ? `${present[0]}–${present.at(-1)}` : present[0]!,
+		best: present[0]!,
+		worst: present.at(-1)!,
 		detail: spans.map(([a, b, t]) => `${years(a, b)} ${t}`).join(', '),
 		gaps: last - first + 1 - covered
 	};

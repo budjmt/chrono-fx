@@ -8,8 +8,9 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Catalog, Details } from '../../src/lib/domain/types.js';
-import { catalogRetrievalDate, intros } from './sources/wikimedia.js';
+import type { Catalog, Details, Summary } from '../../src/lib/domain/types.js';
+import { scoreDoc } from './doc-score.js';
+import { catalogRetrievalDate, fullText, intros } from './sources/wikimedia.js';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -36,8 +37,75 @@ export function leadParagraphs(extract: string, max = 1400): string[] {
 	return out;
 }
 
+/** The sections of an article's full text: heading and body, after the lead. */
+export function sections(text: string): { heading: string; body: string }[] {
+	const out: { heading: string; body: string }[] = [];
+	const parts = text.split(/^(={2,})\s*(.+?)\s*\1\s*$/m);
+	for (let i = 1; i + 2 < parts.length + 1; i += 3)
+		out.push({ heading: parts[i + 1]!.trim(), body: (parts[i + 2] ?? '').trim() });
+	return out;
+}
+
+const SKIP =
+	/^(see also|references|notes|sources|external links|further reading|bibliography|gallery)$/i;
+
+/** The years a heading names ("Novo kwanza, AON, 1990–1995", "1920–41: dinars"), if any. */
+export function headingYears(heading: string): [number, number] | undefined {
+	const m = /(\d{4})\s*[–—-]\s*(\d{2,4}|present)/.exec(heading);
+	if (m) {
+		const from = Number(m[1]);
+		const to =
+			m[2] === 'present'
+				? 9999
+				: m[2]!.length === 2
+					? Number(m[1]!.slice(0, 2) + m[2])
+					: Number(m[2]);
+		return [from, to];
+	}
+	const y = /\b(1[6-9]\d\d|20\d\d)\b/.exec(heading);
+	return y ? [Number(y[1]), Number(y[1])] : undefined;
+}
+
+/**
+ * The section to add for a currency whose page is thin: the one naming its code, else one
+ * whose years fall in its own, else one about its country, else the history. A section about
+ * another period (the Kingdom's dinars for the 1990s dinar) is never chosen.
+ */
+export function pickSection(
+	all: { heading: string; body: string }[],
+	c: { code: string; from?: number; to?: number; words: string[] }
+): { heading: string; body: string } | undefined {
+	const from = c.from ?? -Infinity;
+	const to = c.to ?? Infinity;
+	const scored = all
+		.filter((s) => !SKIP.test(s.heading))
+		.map((s) => {
+			const h = s.heading.toLowerCase();
+			const named = new RegExp(`\\b${c.code.toLowerCase()}\\b`).test(h);
+			// Long enough to add something; shorter is fine for its own section.
+			if (s.body.length < (named ? 80 : 200)) return { s, score: -1 };
+			const years = headingYears(s.heading);
+			// Another period: one that ends as this currency begins, or begins as it ends, too.
+			const span = to - from;
+			// Its own code settles it: "July 1992 – September 1993: Reformed dinar (YUR)" reads as 1992.
+			if (!named && years && (years[1] <= from || years[0] >= to) && span > 0)
+				return { s, score: -1 };
+			let score = 0;
+			if (named) score += 8;
+			if (years) score += 4;
+			if (c.words.some((w) => w && h.includes(w))) score += 2;
+			if (/histor/.test(h)) score += 1;
+			if (/etymolog|exchange rate|current/.test(h)) score -= 2;
+			return { s, score };
+		})
+		.filter((x) => x.score > 0)
+		.sort((a, b) => b.score - a.score);
+	return scored[0]?.s;
+}
+
 export async function buildDetails(
-	catalog: Catalog
+	catalog: Catalog,
+	summary?: Summary
 ): Promise<Omit<Details, 'version' | 'generatedAt'>> {
 	const titles = [...new Set(catalog.currencies.flatMap((c) => (c.wiki ? [c.wiki] : [])))];
 	const found = await intros(titles);
@@ -60,8 +128,44 @@ export async function buildDetails(
 			: page.extract;
 		articles[t] = { lead: leadParagraphs(extract) };
 	}
+	// Thin pages (grade C or D, docs/doc-scoring.md): add a further section of the article.
+	const extra: NonNullable<Details['extra']> = {};
+	if (summary) {
+		const names = new Intl.DisplayNames(['en'], { type: 'region' });
+		const issuerName = (t: string) => catalog.territoryNames?.[t] ?? names.of(t) ?? t;
+		const base: Details = {
+			version: '',
+			generatedAt: '',
+			license: { name: '', url: '' },
+			retrieved: '',
+			articles
+		};
+		for (const c of catalog.currencies) {
+			if (c.familyOf || !c.wiki || !articles[c.wiki]) continue;
+			if (scoreDoc(c, catalog, base, summary, issuerName).score >= 7) continue;
+			const text = await fullText(c.wiki);
+			if (!text) continue;
+			const words = [
+				...c.issuers.map((t) => issuerName(t).toLowerCase()),
+				c.name.replace(/\s*\(.*\)$/, '').toLowerCase()
+			];
+			const pick = pickSection(sections(text), {
+				code: c.iso ?? c.id.replace(/^X-/, ''),
+				...(c.validFrom !== undefined ? { from: c.validFrom } : {}),
+				...(c.validTo !== undefined ? { to: c.validTo } : {}),
+				words
+			});
+			if (!pick) continue;
+			const paragraphs = leadParagraphs(pick.body, 1100);
+			const lead = articles[c.wiki]!.lead.join(' ');
+			if (!paragraphs.length || paragraphs.every((p) => lead.includes(p))) continue;
+			extra[c.id] = { section: pick.heading, paragraphs };
+		}
+		console.log(`Added a section to ${Object.keys(extra).length} thin pages`);
+	}
 	return {
 		license: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+		...(Object.keys(extra).length ? { extra } : {}),
 		retrieved: catalogRetrievalDate() ?? '',
 		articles
 	};
@@ -71,7 +175,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 	const catalog = JSON.parse(
 		readFileSync(resolve(root, 'static/data/core/catalog.json'), 'utf8')
 	) as Catalog;
-	const details = await buildDetails(catalog);
+	const summary = JSON.parse(
+		readFileSync(resolve(root, 'static/data/core/summary.json'), 'utf8')
+	) as Summary;
+	const details = await buildDetails(catalog, summary);
 	const out = resolve(root, 'static/data/core/details.json');
 	const { changed, json } = writeDataFile<Details>(out, 'details', details);
 	console.log(

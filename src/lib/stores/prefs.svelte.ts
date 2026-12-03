@@ -6,7 +6,6 @@
  */
 import { TIERS } from '#lib/domain/reliability.js';
 import type { CurrencyId, Tier } from '#lib/domain/types.js';
-import type { MethodChoice } from './converter.svelte.js';
 
 export type Theme = 'system' | 'light' | 'dark';
 
@@ -14,8 +13,6 @@ export interface Settings {
 	theme: Theme;
 	/** BCP 47 locale for number formatting; '' follows the browser (U3). */
 	numberLocale: string;
-	/** Used when a link doesn't name a method (F9); 'best' picks the more reliable one. */
-	method: MethodChoice;
 	/** Hide currencies whose data is below this tier from the pickers; 'D' shows all. */
 	minTier: Tier;
 }
@@ -23,7 +20,6 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
 	theme: 'system',
 	numberLocale: '',
-	method: 'itc',
 	minTier: 'D'
 };
 
@@ -59,7 +55,6 @@ function readSettings(v: unknown): Settings {
 	return {
 		theme: pick(o.theme, ['system', 'light', 'dark'] as const, DEFAULT_SETTINGS.theme),
 		numberLocale,
-		method: pick(o.method, ['itc', 'cti', 'best'] as const, DEFAULT_SETTINGS.method),
 		minTier: pick(o.minTier, TIERS, DEFAULT_SETTINGS.minTier)
 	};
 }

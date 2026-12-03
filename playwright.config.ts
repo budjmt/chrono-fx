@@ -18,6 +18,12 @@ export default defineConfig({
 	use: { baseURL: `http://localhost:${port}` },
 	projects: [
 		{ name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-		{ name: 'mobile', use: { ...devices['Pixel 7'] } }
+		{ name: 'mobile', use: { ...devices['Pixel 7'] } },
+		// Only what depends on the browser's own drawing, to keep the run short.
+		{
+			name: 'firefox',
+			use: { ...devices['Desktop Firefox'] },
+			testMatch: 'rendering.test.ts'
+		}
 	]
 });

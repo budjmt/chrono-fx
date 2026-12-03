@@ -1,0 +1,39 @@
+# Documentation scoring
+
+Every currency's details page is graded on what a reader looks for there, so thin pages can be
+found and improved. `scripts/data/doc-score.ts` computes the score from the committed data;
+`pnpm data:grades` writes every currency's grade to
+[research/doc-grades.md](research/doc-grades.md).
+
+## Rubric (10 points)
+
+| Points | For                                             | Why                                                                                                                                                                       |
+| ------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2      | An article about this currency                  | A neighbour's article (the Spanish peseta's for the Andorran peseta) tells the reader about the wrong thing. Counted when the article's title or text names the currency. |
+| 2      | Enough text: 600+ characters (1 point for 250+) | A two-sentence lead says what the currency is, not its story.                                                                                                             |
+| 1      | Its years in the text                           | So the text and the "In use" years can be checked against each other.                                                                                                     |
+| 1      | Its country in the text                         | Where it was used, in words.                                                                                                                                              |
+| 1      | A symbol                                        | How amounts were written (cited where not CLDR's).                                                                                                                        |
+| 1      | A banknote or coin picture                      | A flag shows the country; a note or coin shows the money.                                                                                                                 |
+| 1      | What it became, if it ended                     | Its successor and the changeover.                                                                                                                                         |
+| 1      | Price or exchange-rate data                     | Whether it can be converted at all.                                                                                                                                       |
+
+Grades: **A** 9–10, **B** 7–8, **C** 5–6, **D** 0–4.
+
+## Improving a thin page
+
+For a page graded C or D, `build-details` adds one further section of the same Wikipedia
+article (credited like the lead: "lead and “X” sections"), chosen in this order:
+
+1. a section whose heading names the currency's code ("Novo kwanza, AON, 1990–1995");
+2. one whose heading's years fall within the currency's own;
+3. one about its country ("Andorran peseta" in the Spanish peseta's article);
+4. the article's history.
+
+A section about another period is never chosen: one whose years end as this currency begins,
+or begin as it ends (the Yugoslav Kingdom's dinars for the 1990s dinar). References, notes,
+"See also" and similar are skipped, as are sections too short to add anything.
+
+Everything shown is from the cited sources: the added text is Wikipedia's own, not written for
+the app. Points that need other data (a symbol, a picture, a lineage link, price data) are
+improved where the data is gathered; the report lists what each page still lacks.

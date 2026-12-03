@@ -28,16 +28,83 @@ export const FX_EXCLUDE: {
 	cite?: Citation;
 }[] = [
 	{
+		// The registered par: 50, then 300 from 1952. Stojanović (2008, pp. 206–207) puts a realistic
+		// rate at about 450 at the end of 1950 and free rates at 600 to 2,000 in 1952–54.
+		id: 'X-YUF',
+		years: [1950, 1960],
+		source: 'imf-fx',
+		why: 'The IMF gives the registered par, far from the rates most transactions used. The settlement rate replaces it from 1955 (wb-yugoslavia-1961).',
+		cite: wiki('Yugoslav dinar', [
+			'this was only applicable to a limited number of transactions',
+			'a system of multiple exchange rates with differing levels of government intervention applied'
+		])
+	},
+	{
+		id: 'YUM',
+		years: [1997, 2000],
+		source: 'wb-fx',
+		why: 'The World Bank’s values are year-end rates, not averages: 5.91, 10.03 and 11.66 are the National Bank’s last lists of 1997, 1998 and 1999. Averages of the official peg replace them (nby-lists).'
+	},
+	{
 		id: 'X-RM',
 		years: [1924, 1924],
 		source: 'clio-fx',
-		why: 'Clio Infra’s 1924 value (3.6 × 10¹² per dollar) is about 10¹² times its own 1925 value (4.2): a unit mix-up. The Federal Reserve’s 1943 table replaces it (fed-bms-1943).'
+		why: 'Clio Infra’s 1924 value (3.6 × 10¹² per dollar) is about 10¹² times its own 1925 value (4.2): a unit mix-up. The Federal Reserve’s 1943 table replaces it (fed-bms-1914-1941).'
 	},
 	{
 		id: 'X-RM',
 		years: [1941, 1941],
 		source: 'clio-fx',
-		why: 'Clio Infra’s 19.7 per dollar is about 8× its own 1940 value, far from New York’s 2.50 for the first half of 1941 (fed-bms-1943), which replaces it.'
+		why: 'Clio Infra’s 19.7 per dollar is about 8× its own 1940 value, far from New York’s 2.50 for the first half of 1941 (fed-bms-1914-1941), which replaces it.'
+	},
+	{
+		// An annual average over the hyperinflation (Clio: 5.6×10¹¹ per dollar) says little about
+		// any date in 1923; the year awaits monthly data (README §6.4, M6).
+		id: 'X-PM',
+		years: [1923, 1923],
+		source: '*',
+		why: 'An annual average across the 1923 hyperinflation, when the mark fell from about 18,000 to 4.2 trillion per dollar; left for monthly data (M6).',
+		cite: wiki(
+			'Rentenmark',
+			'The conversion rate was set by Schacht on November 20, when the Papiermark fell to 4.2 trillion'
+		)
+	},
+	{
+		id: 'GWE',
+		years: [1948, 1976],
+		source: 'wb-fx',
+		why: 'The World Bank gives the CFA franc’s rate (identical to Senegal’s), though Guinea-Bissau joined it only in 1997. The BIS has the country’s own rate.',
+		cite: wiki(
+			'Guinea-Bissau peso',
+			'In 1997, in an effort to stop high inflation, Guinea-Bissau adopted the CFA franc'
+		)
+	},
+	{
+		id: 'GWE',
+		years: [1948, 1976],
+		source: 'imf-fx',
+		why: 'The IMF gives the CFA franc’s rate (identical to Senegal’s), though Guinea-Bissau joined it only in 1997. The BIS has the country’s own rate.',
+		cite: wiki(
+			'Guinea-Bissau peso',
+			'In 1997, in an effort to stop high inflation, Guinea-Bissau adopted the CFA franc'
+		)
+	},
+	{
+		id: 'GWP',
+		years: [1975, 1997],
+		source: 'wb-fx',
+		why: 'The World Bank gives the CFA franc’s rate (identical to Senegal’s), though Guinea-Bissau joined it only in 1997. The BIS has the country’s own rate.',
+		cite: wiki(
+			'Guinea-Bissau peso',
+			'In 1997, in an effort to stop high inflation, Guinea-Bissau adopted the CFA franc'
+		)
+	},
+	{
+		id: 'GWE',
+		years: [1952, 1956],
+		source: 'clio-fx',
+		why: 'Clio Infra has 0.83 per dollar, where the Portuguese escudo, which it equalled, was 28.75 (as the BIS has it from 1957). The Portuguese rate replaces it (FX_PEGS).',
+		cite: wiki('Portuguese Guinean escudo', 'It was equal to the Portuguese escudo')
 	},
 	{
 		id: 'IQD',
@@ -56,6 +123,38 @@ export const FX_EXCLUDE: {
 			'Iraq',
 			'black-market rate (March 1995) US$1 = 1200 Iraqi dinars; semi-official rate US$1 = 650 Iraqi dinars'
 		)
+	},
+	{
+		id: 'VEF',
+		years: [2012, 2017],
+		source: '*',
+		keep: 'wb-dec-fx',
+		why: 'The official rate was nominal: 9.975 per dollar in 2017, when the World Bank’s alternative factor is 3,003 and the parallel market asked 5,000 to 111,000. The World Bank’s factor replaces it.',
+		cite: wiki('Venezuelan bolívar', [
+			'The central bank stuck to the pegged subsidised exchange rate until January 2018, which was overpriced so people began using parallel exchange rates despite a ban on publishing them.',
+			'In November 2013, it was almost one-tenth that of the official fixed exchange rate of Bs.F 6.30 per US dollar.'
+		])
+	},
+	{
+		id: 'X-VES-2018',
+		years: [2018, 2019],
+		source: '*',
+		keep: 'wb-dec-fx',
+		why: 'The BIS has no rates from August 2018 to May 2019, so its averages cover January to July 2018 (in the old unit) and June to December 2019 only.'
+	},
+	{
+		id: 'VES',
+		years: [2021, 2021],
+		source: '*',
+		keep: 'wb-dec-fx',
+		why: 'The BIS average (2,104,581) mixes two units: nine months in the bolívar of 2018 and three in that of October 2021.'
+	},
+	{
+		id: 'ZWG',
+		years: [2024, 2024],
+		source: '*',
+		keep: 'wb-dec-fx',
+		why: 'The official average (3,266) mixes two units: the dollar until April 2024 and the ZiG after.'
 	},
 	{
 		id: 'LRD',
@@ -77,14 +176,30 @@ export const FX_EXCLUDE: {
 ];
 
 /**
+ * Years for which the World Bank's alternative conversion factor (PA.NUS.ATLS) is used; FX_EXCLUDE
+ * drops the official rates it replaces.
+ */
+export const DEC_YEARS: Record<string, number[]> = {
+	VE: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021],
+	ZW: [2024]
+};
+
+/**
+ * Economies whose index is extended past the World Bank's last year with the IMF World Economic
+ * Outlook: without it, their recent history would stop in the middle of high inflation.
+ */
+export const WEO_TAIL = ['VE', 'ZW'];
+
+/**
  * Currencies pegged to another at a cited ratio (units of `id` per unit of `to`), for years no
- * source covers: the rate is the anchor's, times the ratio, rated B (Secondary) at best.
+ * source covers: the rate is the anchor's, times the ratio, rated B (Secondary) at best, or `tier`.
  */
 export const FX_PEGS: {
 	id: CurrencyId;
 	to: CurrencyId;
 	ratio: number;
 	years: [number, number];
+	tier?: Tier;
 	note: string;
 	cite: Citation;
 }[] = [
@@ -99,6 +214,59 @@ export const FX_PEGS: {
 			'The Israeli pound replaced the Palestine pound and was initially pegged at par to £1 sterling.',
 			"The Israeli pound retained the Palestine pound's sterling peg."
 		])
+	},
+	{
+		// The BIS has the escudo from 1957, at the same rate.
+		id: 'GWE',
+		to: 'PTE',
+		ratio: 1,
+		years: [1914, 1956],
+		note: 'Derived from the Portuguese escudo’s rate: the two were equal.',
+		cite: wiki('Portuguese Guinean escudo', 'It was equal to the Portuguese escudo')
+	},
+	{
+		// January to mid-July 1994. 1993 had two pegs (30,000 from 11 April, 650,000 from 17 June) after
+		// a rate tied to the Yugoslav dinar's, so it has no yearly average.
+		id: 'BAD',
+		to: 'DEM',
+		ratio: 650_000,
+		years: [1994, 1994],
+		tier: 'C',
+		note: 'Derived from the Deutsche Mark’s rate: officially 650,000 dinars to the mark until mid-July. Prices tripled while it held, so a mark was worth far more in practice. It circulated only in government-held areas.',
+		cite: {
+			citation: 'Liganda, “Monetary History: Bosnia-Herzegovina”',
+			url: 'https://liganda.ch/ligmohi/BA_ccyunit.html',
+			quote: "17.06.1993 Fixed German Mark at 1 : 650'000"
+		}
+	},
+	{
+		// The same peg as the next entry, when the parallel market was far from it.
+		id: 'BAN',
+		to: 'DEM',
+		ratio: 100,
+		years: [1994, 1995],
+		tier: 'C',
+		note: 'Derived from the Deutsche Mark’s rate: the dinar was fixed at 100 to the mark from 15 July 1994, but was worth less on the parallel market. It circulated only in government-held areas; others used Yugoslav dinars, Croatian kuna or Deutsche Marks.',
+		cite: {
+			citation:
+				'International Monetary Fund, Bosnia and Herzegovina: Recent economic developments (Staff Country Report 96/104, 1996), p. 33',
+			url: 'https://www.elibrary.imf.org/view/journals/002/1996/104/article-A001-en.xml',
+			quote:
+				'There is an illegal but tolerated parallel market, in which the discount has been large at times but currently about 5-10 percent.'
+		}
+	},
+	{
+		// 1997 comes from the World Bank, in convertible marks.
+		id: 'BAN',
+		to: 'DEM',
+		ratio: 100,
+		years: [1996, 1996],
+		note: 'Derived from the Deutsche Mark’s rate: the dinar was fixed at 100 to the mark from 15 July 1994. It circulated only in government-held areas; others used Yugoslav dinars, Croatian kuna or Deutsche Marks.',
+		cite: {
+			citation: 'Liganda, “Monetary History: Bosnia-Herzegovina”',
+			url: 'https://liganda.ch/ligmohi/BA_ccyunit.html',
+			quote: '15.07.1994 Fixed German Mark at 1 : 100'
+		}
 	}
 ];
 
@@ -181,6 +349,19 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			)
 		},
 		{
+			// From the SDR peg of 1978 until the devaluation of 4 May 1987 (Wikipedia, “Guinea-Bissau peso”).
+			ids: ['GWP'],
+			from: 1978,
+			to: 1986,
+			cite: {
+				citation:
+					'World Bank, Guinea-Bissau: An introductory basic economic report (3529-GUB, 1982), para. 4.31',
+				url: 'https://documents1.worldbank.org/curated/en/395661468034469765/pdf/multi0page.pdf',
+				quote:
+					'the disparity between the official exchange rate in official and parallel markets (1 to 5 in 1980)'
+			}
+		},
+		{
 			ids: ['VEB'],
 			from: 2003,
 			to: 2007,
@@ -191,10 +372,37 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 		{
 			ids: ['VEF'],
 			from: 2008,
-			to: 2017,
+			to: 2011,
 			cite: wiki(
 				'Venezuelan bolívar',
 				'The central bank stuck to the pegged subsidised exchange rate until January 2018, which was overpriced so people began using parallel exchange rates despite a ban on publishing them.'
+			)
+		},
+		{
+			ids: ['ZWD'],
+			from: 1999,
+			to: 2006,
+			cite: wiki(
+				'Zimbabwean dollar (1980–2009)',
+				"The currency's official and parallel rates continued to plummet in the context in falling incomes from exports, the chaotic redistribution of land to inexperienced farmers, and Zimbabwe's involvement in the Second Congo War."
+			)
+		},
+		{
+			ids: ['X-ZWN'],
+			from: 2006,
+			to: 2007,
+			cite: wiki('Zimbabwean dollar (1980–2009)', [
+				'The second dollar started off with an official rate of 250 and a parallel rate of 550 to the US$.',
+				'creating an official exchange rate of ZW$30000 to US$1, although the black market exchange rate was estimated to be ZW$600000 to US$1'
+			])
+		},
+		{
+			ids: ['ZWL'],
+			from: 2019,
+			to: 2023,
+			cite: wiki(
+				'Zimbabwean dollar (2019–2024)',
+				'while the parallel rate fluctuated between Z$7.00 and Z$13.00 by 3 July'
 			)
 		},
 		{

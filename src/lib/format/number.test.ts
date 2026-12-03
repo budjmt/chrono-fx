@@ -122,34 +122,62 @@ describe('localeDirection', () => {
 });
 
 describe('formatMoney', () => {
+	it('places the symbol as the currency’s home does, whatever the reader’s locale', () => {
+		const sek = {
+			symbol: 'kr',
+			minorUnits: 2,
+			notation: { position: 'after' as const, space: true }
+		};
+		expect(formatMoney(100, sek, 'en-US')).toBe('100.00\u00a0kr');
+		const usd = {
+			symbol: '$',
+			minorUnits: 2,
+			notation: { position: 'before' as const }
+		};
+		expect(formatMoney(100, usd, 'de-DE')).toBe('$100,00');
+	});
+
+	it('writes the cifrão in the decimal separator’s place', () => {
+		const cve = { symbol: '$', minorUnits: 2, notation: { decimal: '$' } };
+		expect(formatMoney(250.5, cve, 'en-US')).toBe('250$50');
+		expect(formatMoney(1234, cve, 'pt-PT')).toBe('1234$00');
+		expect(formatMoney(12345, cve, 'en-US')).toBe('12,345$00');
+	});
+
+	it('writes the kyat as K or Ks., with /- after a whole amount', () => {
+		const mmk = {
+			symbol: 'K',
+			minorUnits: 0,
+			notation: { position: 'before' as const, space: false, plural: 'Ks.', wholeSuffix: '/-' }
+		};
+		expect(formatMoney(1, mmk, 'en-US')).toBe('K1/-');
+		expect(formatMoney(818, mmk, 'en-US')).toBe('Ks.818/-');
+	});
+
 	it('spaces an abbreviation ending in a full stop like any letter symbol', () => {
-		expect(formatMoney(100, { iso: 'RUB', symbol: 'руб.', minorUnits: 2 }, 'en-US')).toBe(
-			'руб.\u00a0100.00'
-		);
+		expect(formatMoney(100, { symbol: 'руб.', minorUnits: 2 }, 'en-US')).toBe('руб.\u00a0100.00');
 	});
 
 	it('isolates a right-to-left symbol so it stays before the digits', () => {
-		const afn = { iso: 'AFN', symbol: '؋', minorUnits: 2 };
+		const afn = { symbol: '؋', minorUnits: 2 };
 		expect(formatMoney(100, afn, 'en-US')).toBe('\u2068؋\u2069100.00');
 		// Left-to-right symbols are left as they are.
-		expect(formatMoney(100, { iso: 'ILS', symbol: '₪', minorUnits: 2 }, 'en-US')).toBe('₪100.00');
+		expect(formatMoney(100, { symbol: '₪', minorUnits: 2 }, 'en-US')).toBe('₪100.00');
 	});
 
-	const eur = { iso: 'EUR', symbol: '€', minorUnits: 2 };
+	const eur = { symbol: '€', minorUnits: 2 };
 	it('places the symbol the way the locale does', () => {
 		expect(formatMoney(100, eur, 'en-US')).toBe('€100.00');
 		expect(formatMoney(100, eur, 'de-DE')).toBe('100,00 €');
 	});
 	it('handles non-ISO currencies and missing symbols', () => {
 		expect(formatMoney(5, { symbol: 'ℛℳ', minorUnits: 2 }, 'de-DE')).toBe('5,00 ℛℳ');
-		expect(formatMoney(5, { iso: 'XYZ', minorUnits: 2 }, 'en-US')).toBe('5.00');
+		expect(formatMoney(5, { minorUnits: 2 }, 'en-US')).toBe('5.00');
 		expect(formatMoney(14.04, { symbol: '£', minorUnits: 2 }, 'en-US')).toBe('£14.04');
 		expect(formatMoney(100, { symbol: 'ℛℳ', minorUnits: 2 }, 'en-US')).toBe('ℛℳ\u00a0100.00');
 	});
 	it('uses scientific notation for extreme values', () => {
-		expect(formatMoney(4.95e-11, { iso: 'USD', symbol: '$', minorUnits: 2 }, 'en-US')).toBe(
-			'$4.95E-11'
-		);
+		expect(formatMoney(4.95e-11, { symbol: '$', minorUnits: 2 }, 'en-US')).toBe('$4.95E-11');
 	});
 });
 

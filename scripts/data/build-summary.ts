@@ -90,6 +90,14 @@ export function buildSummary(
 		return spans(tiers, SLIDER_FIRST_YEAR);
 	};
 
+	const lastYears = (c: (typeof catalog.currencies)[number]): Year[] => {
+		if (c.validTo === undefined) return [];
+		const cpi = c.economy ? history.cpi[c.economy] : undefined;
+		let priced = c.validTo;
+		while (cpi && priced > cpi.start && cpi.values[priced - cpi.start] == null) priced--;
+		return [...new Set([c.validTo, c.validTo - 1, priced])];
+	};
+
 	const currencies: Record<string, CurrencySummary> = {};
 	// Its own codes, for one known by several; their changeovers aren't other currencies.
 	const codesOf = (c: (typeof catalog.currencies)[number]) =>
@@ -100,16 +108,18 @@ export function buildSummary(
 		const own = codesOf(c);
 		const links = (f: (id: string) => Iterable<LineageLink>) =>
 			[...own].flatMap((id) => [...f(id)]).sort(byRelevance);
+		// Every link, informational ones included (Venezuela's): what a card lists, not what
+		// conversions follow.
 		const predecessors = [
 			...new Set(
-				links((id) => lineage.predecessors(id))
+				links((id) => history.lineage.filter((l) => l.to === id))
 					.filter((l) => !own.has(l.from))
 					.map((l) => entryOf(l.from))
 			)
 		];
 		const successors = [
 			...new Set(
-				links((id) => lineage.successors(id))
+				links((id) => history.lineage.filter((l) => l.from === id))
 					.filter((l) => !own.has(l.to))
 					.map((l) => entryOf(l.to))
 			)
@@ -120,11 +130,9 @@ export function buildSummary(
 			// pound's prices are known though Zimbabwe's after 1980 aren't yet.
 			prices: sweep(c.id, () => [
 				{ currency: c.id },
-				// Its last year, or the one before (a last year can fall in a deferred period:
-				// Zimbabwe's prices from 1980, the Rhodesian dollar's last year).
-				...(c.validTo !== undefined
-					? [c.validTo, c.validTo - 1].map((y) => ({ currency: eraAt(c, y), pin: { year: y } }))
-					: [])
+				// Its last year, the one before, or the last with prices (a last year can fall in a
+				// deferred period: Zimbabwe's dollars ended in 2009, their prices in 2007).
+				...lastYears(c).map((y) => ({ currency: eraAt(c, y), pin: { year: y } }))
 			]),
 			// Its exchange rate that year, against the US dollar.
 			fx: c.id === 'USD' ? [] : sweep(c.id, (y) => [{ currency: 'USD', pin: { year: y } }]),

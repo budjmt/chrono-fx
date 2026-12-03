@@ -15,7 +15,7 @@ import { loadLiveRates as defaultLoadLiveRates } from '#lib/data/rates/live.js';
 import { hasTemporal as defaultHasTemporal } from '#lib/domain/period.js';
 import type { CurrencyId, Details, History, RateSnapshot, Summary } from '#lib/domain/types.js';
 import { staleRatesNotice, type LinkProblem } from '#lib/format/summary.js';
-import { ConverterState, type MethodChoice } from './converter.svelte.js';
+import { ConverterState, DEFAULTS } from './converter.svelte.js';
 
 type Fetch = typeof fetch;
 
@@ -61,8 +61,6 @@ class Lazy<T> {
 export interface StartOptions {
 	/** The last conversion (URL params), used when the link names nothing. */
 	last?: string;
-	/** The default method (settings), unless the link names one. */
-	method?: MethodChoice;
 }
 
 export class AppSession {
@@ -107,6 +105,17 @@ export class AppSession {
 		this.#details = new Lazy(() => d.loadDetails(d.fetch), DETAILS_ERROR);
 	}
 
+	/** Show the conversion of another link (back and forward). */
+	open(params: URLSearchParams): void {
+		// A link leaves out what is unset, and `applyLink` leaves alone what isn't named.
+		this.conv.text = '';
+		this.conv.edited = 'from';
+		this.conv.fromYear = undefined;
+		this.conv.toYear = undefined;
+		this.conv.method = DEFAULTS.method;
+		this.linkProblems = this.conv.applyLink(params);
+	}
+
 	/** Notice for the selected currencies that are on the bundled rate. */
 	get staleNotice(): string | undefined {
 		const stale = [this.conv.from, this.conv.to].filter((c) => this.staleRates.has(c));
@@ -119,7 +128,6 @@ export class AppSession {
 	 */
 	async start(params: URLSearchParams, locale: string, opts: StartOptions = {}): Promise<void> {
 		this.conv.locale = locale;
-		if (opts.method) this.conv.method = opts.method;
 		if (params.size === 0 && opts.last) {
 			// What was saved may name a currency since dropped from the catalog; just skip it.
 			this.conv.applyLink(new URLSearchParams(opts.last));

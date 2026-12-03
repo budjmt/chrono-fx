@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Currency, Summary } from '#lib/domain/types.js';
-import { browse, bestTierIn, DEFAULT_FILTERS, inEra } from './browse.js';
+import { browse, bestTierIn, DEFAULT_FILTERS, inEra, type SortKey } from './browse.js';
 import { CurrencyIndex } from './catalog.js';
 
 const c = (id: string, name: string, extra: Partial<Currency> = {}): Currency => ({
@@ -76,5 +76,39 @@ describe('browse (S4)', () => {
 	it('leaves the tier filter off until the summary is in', () => {
 		const all = browse(index, { ...DEFAULT_FILTERS, minTier: 'A' }, {});
 		expect(all).toHaveLength(4);
+	});
+
+	it('sorts by years, countries, region and country, either way', () => {
+		const names = {
+			region: (r: string) => r,
+			territory: (t: string) => ({ US: 'United States', DE: 'Germany', FR: 'France' })[t] ?? t
+		};
+		const world = new CurrencyIndex([
+			c('USD', 'US Dollar', { region: 'americas', validFrom: 1792, issuers: ['EC', 'US'] }),
+			c('DEM', 'Deutsche Mark', { validFrom: 1948, validTo: 2002, issuers: ['DE'] }),
+			c('FRF', 'French Franc', { validTo: 2002, issuers: ['FR', 'MC', 'AD'] }),
+			c('X-RM', 'Reichsmark', { validFrom: 1924, validTo: 1948, issuers: ['DE'] })
+		]);
+		const by = (sort: SortKey, desc = false) =>
+			browse(world, { ...DEFAULT_FILTERS, sort, desc }, { names }).map((x) => x.id);
+		expect(by('end')).toEqual(['X-RM', 'DEM', 'FRF', 'USD']);
+		expect(by('end', true)).toEqual(['USD', 'DEM', 'FRF', 'X-RM']);
+		// An unknown first year goes last either way.
+		expect(by('start')).toEqual(['USD', 'X-RM', 'DEM', 'FRF']);
+		expect(by('start', true)).toEqual(['DEM', 'X-RM', 'USD', 'FRF']);
+		expect(by('countries', true)).toEqual(['FRF', 'USD', 'DEM', 'X-RM']);
+		expect(by('region')[0]).toBe('USD');
+		// By the country it is named after, not the first one listed.
+		expect(by('country')).toEqual(['FRF', 'DEM', 'X-RM', 'USD']);
+		expect(by('name', true)[0]).toBe('USD');
+	});
+
+	it('puts the picker’s first currencies first under best match, without a query', () => {
+		const first = (query: string) =>
+			browse(index, { ...DEFAULT_FILTERS, query }, { first: ['DEM', 'USD', 'DEM'] }).map(
+				(x) => x.id
+			);
+		expect(first('')).toEqual(['DEM', 'USD', 'EUR', 'X-RM']);
+		expect(first('euro')[0]).toBe('EUR');
 	});
 });

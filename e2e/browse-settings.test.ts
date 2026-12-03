@@ -23,6 +23,8 @@ test.describe('browse dialog (S4–S5)', () => {
 		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
 		await expect(dialog.getByRole('heading', { name: 'US Dollar', level: 3 })).toBeVisible();
 		await dialog.getByRole('button', { name: 'All currencies' }).click();
+		// Back in the list at that currency, though it is far down it.
+		await expect(dialog.getByRole('article', { name: 'US Dollar', exact: true })).toBeInViewport();
 		// The favourite shows in the browser too.
 		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('deutsche');
 		await expect(
@@ -105,7 +107,7 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(pictures.getByRole('button')).toHaveCount(3);
 		await pictures.getByRole('button', { name: 'Coin: 1 Deutsche Mark coin' }).click();
 		await dialog.getByRole('button', { name: 'View larger: Coin, 1 Deutsche Mark coin' }).click();
-		const gallery = page.getByRole('dialog', { name: 'Pictures of the Deutsche Mark' });
+		const gallery = page.getByRole('dialog', { name: /^Pictures Deutsche Mark/ });
 		await expect(gallery).toContainText('Wikimedia Commons');
 		await expect(
 			gallery.getByRole('button', { name: 'Coin: 1 Deutsche Mark coin' })
@@ -126,15 +128,46 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(dialog.getByRole('button', { name: 'Details of Deutsche Mark' })).toBeFocused();
 	});
 
+	test('links reach cards not loaded yet, also after leaving the details', async ({ page }) => {
+		await ready(page);
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		// Common currencies come first, as in the picker.
+		await expect(dialog.getByRole('article').first()).toHaveAccessibleName('US Dollar');
+		// Load further cards, open one's details and go back: its card is still there.
+		const euro = dialog.getByRole('article', { name: 'Euro', exact: true });
+		await euro.getByRole('button', { name: 'XEU' }).click();
+		const ecu = dialog.getByRole('article', { name: 'European Currency Unit' });
+		await expect(ecu).toBeFocused();
+		await ecu.getByRole('button', { name: /^Details/ }).click();
+		await dialog.getByRole('button', { name: 'All currencies' }).click();
+		await expect(ecu.getByRole('button', { name: /^Details/ })).toBeFocused();
+		await expect(ecu).toBeInViewport();
+	});
+
+	test('sorts either way', async ({ page }) => {
+		await ready(page);
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		const direction = dialog.getByRole('button', { name: 'Reverse the order' });
+		await expect(direction).toBeDisabled();
+		await dialog.getByLabel('Sort', { exact: true }).selectOption('Number of countries');
+		await expect(dialog.getByRole('article').first()).toHaveAccessibleName('Euro');
+		await dialog.getByLabel('Sort', { exact: true }).selectOption('Code');
+		await expect(dialog.getByRole('article').first()).toHaveAccessibleName('Andorran Peseta');
+		await direction.click();
+		await expect(dialog.getByRole('article').first()).toHaveAccessibleName(/^Zimbabwe/);
+	});
+
 	test('opens from a picker for that side', async ({ page }) => {
 		await ready(page);
 		await page.getByRole('button', { name: /Source currency/ }).click();
 		await page.getByRole('button', { name: /Browse all currencies/ }).click();
 		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
 		// The side it was opened for is the emphasised button on each card.
-		await expect(dialog.getByRole('article').first().locator('button.primary')).toHaveText(
-			/As source/
-		);
+		await expect(
+			dialog.getByRole('article', { name: 'British Pound' }).locator('button.primary')
+		).toHaveText(/As source/);
 		await page.keyboard.press('Escape');
 		await expect(dialog).toBeHidden();
 	});
@@ -224,24 +257,31 @@ test.describe('settings (U3, U6, U9)', () => {
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 	});
 
-	test('offers "most reliable" as a method, and shows which one it used', async ({ page }) => {
-		await ready(page, '/?from=EUR&fromYear=1995&to=USD&toYear=2020&amount=100');
+	test('uses the most reliable method by default, and shows which one it used', async ({
+		page
+	}) => {
+		// The 1990s dinars are deferred, so only converting first gives a result.
+		await ready(page, '/?from=YUD&fromYear=1980&to=USD&amount=1000');
 		const method = page.getByRole('group', { name: 'Method' });
-		await method.getByRole('radio', { name: 'Most reliable' }).check();
-		await copyLink(page);
-		await expect(page).toHaveURL(/method=best/);
+		await expect(method.getByRole('radio', { name: 'Most reliable' })).toBeChecked();
+		await expect(page.locator('.summary')).toContainText('USD at today’s prices');
+		await expect(page.locator('#from-pin-range')).not.toContainText('No data');
 		await expect(method.locator('label.in-use')).toHaveCount(1);
+		await expect(method.locator('label.in-use')).toContainText('Convert, then inflate');
 		await expect(method.locator('label.in-use')).toContainText('(in use)');
-		await expect(method.getByText(/^(Using|Both methods)/)).toBeVisible();
+		await expect(method.getByText(/^Using convert, then inflate/)).toBeVisible();
+		await copyLink(page);
+		await expect(page).not.toHaveURL(/method=/);
+
+		// Choosing a method puts it in the link.
+		await method.getByRole('radio', { name: 'Inflate, then convert' }).check();
+		await copyLink(page);
+		await expect(page).toHaveURL(/method=itc/);
 
 		await page.getByRole('button', { name: 'Settings' }).click();
-		await page
-			.getByRole('dialog', { name: 'Settings' })
-			.getByRole('radio', { name: /Most reliable/ })
-			.check();
-		await page.keyboard.press('Escape');
-		await ready(page, '/?from=EUR&fromYear=1995&to=USD&toYear=2020');
-		await expect(method.getByRole('radio', { name: 'Most reliable' })).toBeChecked();
+		const dialog = page.getByRole('dialog', { name: 'Settings' });
+		await expect(dialog.getByRole('group', { name: 'Theme' })).toBeVisible();
+		await expect(dialog.getByText(/method/i)).toHaveCount(0);
 	});
 
 	test('narrows the pickers to a minimum reliability', async ({ page }) => {

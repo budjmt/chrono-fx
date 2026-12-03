@@ -1,3 +1,4 @@
+import type { Notation } from '#lib/domain/types.js';
 /**
  * Locale-aware amount formatting and parsing (U3).
  */
@@ -72,53 +73,49 @@ export function formatAmount(
 
 /** The minimal currency facts needed to format money. */
 export interface MoneyCurrency {
-	/** ISO 4217 code, if any: only used to place the symbol the way the locale does. */
-	iso?: string;
 	/** Symbol to show, if any; without one the number is shown alone. */
 	symbol?: string;
 	minorUnits: number;
+	/** How the currency's home writes it; what's absent is the reader's locale's way. */
+	notation?: Notation;
 }
 
-interface SymbolPattern {
-	before: boolean;
-	/** Whatever the locale puts between symbol and number (often a no-break space). */
-	gap: string;
-}
+const patternCache = new Map<string, { position: 'before' | 'after'; space: boolean }>();
 
-const patternCache = new Map<string, SymbolPattern>();
-
-/** Where `locale` puts the currency symbol: "€100" (en) vs "100 €" (de). */
-export function symbolPattern(locale: string | undefined, iso?: string): SymbolPattern {
-	const key = `${locale ?? ''}|${iso ?? ''}`;
+/** Where `locale` puts a currency sign: "€100" (en) vs "100 €" (de). */
+export function signPosition(locale: string | undefined): {
+	position: 'before' | 'after';
+	space: boolean;
+} {
+	const key = locale ?? '';
 	let p = patternCache.get(key);
 	if (!p) {
 		const parts = new Intl.NumberFormat(locale, {
 			style: 'currency',
-			// Any well-formed code gives the locale's placement. Non-ISO currencies borrow EUR's:
-			// "XXX" formats like a letter code, with a space the symbol may not want.
-			currency: iso && /^[A-Z]{3}$/.test(iso) ? iso : 'EUR',
+			currency: 'EUR',
 			currencyDisplay: 'narrowSymbol'
 		}).formatToParts(1);
 		const c = parts.findIndex((x) => x.type === 'currency');
 		const n = parts.findIndex((x) => x.type === 'integer');
 		const between = c < n ? parts.slice(c + 1, n) : parts.slice(n + 1, c);
-		const gap = between
-			.filter((x) => x.type === 'literal')
-			.map((x) => x.value)
-			.join('');
-		p = { before: c < n, gap };
+		p = {
+			position: c < n ? 'before' : 'after',
+			space: between.some((x) => x.type === 'literal' && /\s/u.test(x.value))
+		};
 		patternCache.set(key, p);
 	}
 	return p;
 }
 
 /**
- * Money for display ("$1,234.50", "1.234,50 €", "4.95E-11 $"), with the symbol placed and
- * spaced the way `locale` does it. Uses scientific notation for extreme values.
+ * Money for display ("$1,234.50", "1.234,50 €", "4.95E-11 $"): the number the way `locale` writes
+ * it, the symbol where the currency's home puts it, or `locale` if it has none. Uses scientific notation for extreme values.
  */
 export function formatMoney(value: number, c: MoneyCurrency, locale?: string): string {
 	const m = moneyParts(value, c, locale);
-	return m.before ? `${m.symbol}${m.gap}${m.number}` : `${m.number}${m.gap}${m.symbol}`;
+	if (m.fraction !== undefined) return `${m.number}${m.symbol}${m.fraction}`;
+	const s = m.before ? `${m.symbol}${m.gap}${m.number}` : `${m.number}${m.gap}${m.symbol}`;
+	return s + (m.suffix ?? '');
 }
 
 /** Money's parts, to style the symbol apart from the number: as `formatMoney` joins them. */
@@ -128,23 +125,48 @@ export interface MoneyParts {
 	symbol: string;
 	gap: string;
 	before: boolean;
+	/** The cents, when the symbol stands in the decimal separator's place (Notation.decimal). */
+	fraction?: string;
+	/** After a whole amount (Notation.wholeSuffix). */
+	suffix?: string;
 }
 
 export function moneyParts(value: number, c: MoneyCurrency, locale?: string): MoneyParts {
 	const number = formatAmount(value, c.minorUnits, locale, { scientific: true });
 	if (!number || !c.symbol) return { number, symbol: '', gap: '', before: true };
-	// The locale's spacing for a sign-like symbol ($, ⃁) or for a letter-like one ("SAR", "лв"):
-	// ICU's own symbol for the code may be letters where ours is a sign.
-	const { before, gap: g } = symbolPattern(locale, /\p{L}/u.test(c.symbol) ? c.iso : 'EUR');
-	// ICU's currency spacing: a letter-like symbol next to the digits gets a no-break space
-	// ("ℛℳ 100.00", "Rs 5"), a sign-like one doesn't ("£14.04").
-	// An abbreviation ending in a full stop is letter-like too ("руб. 100").
-	const touching = before ? /\p{L}\.?$/u.test(c.symbol) : /^\p{L}/u.test(c.symbol);
-	const gap = g || (touching ? '\u00a0' : '');
+	const n = c.notation;
+	// A sign in the decimal separator's place: whole units, the sign, then the cents ("250$50").
+	if (n?.decimal && Number.isFinite(value) && Math.abs(value) < 1e15) {
+		const parts = new Intl.NumberFormat(locale, {
+			minimumFractionDigits: c.minorUnits,
+			maximumFractionDigits: c.minorUnits
+		}).formatToParts(value);
+		const join = (keep: (type: string) => boolean) =>
+			parts
+				.filter((p) => keep(p.type))
+				.map((p) => p.value)
+				.join('');
+		return {
+			number: join((t) => t !== 'decimal' && t !== 'fraction'),
+			symbol: c.symbol,
+			gap: '',
+			before: false,
+			fraction: join((t) => t === 'fraction')
+		};
+	}
+	const written = n?.plural && Math.abs(value) !== 1 ? n.plural : c.symbol;
+	// The home's convention (sv-SE: "100 kr"), else the reader's locale's.
+	const { position, space } = n?.position ? { ...n, position: n.position } : signPosition(locale);
+	const before = position === 'before';
+	// A letter-like symbol beside the digits needs a space even where signs have none ("Rs 5",
+	// "руб. 100", but "£14.04"), as in ICU's currency spacing.
+	const letters = before ? /\p{L}\.?$/u.test(written) : /^\p{L}/u.test(written);
+	const gap = space || (letters && n?.space !== false) ? '\u00a0' : '';
+	const suffix = n?.wholeSuffix && Number.isInteger(value) ? { suffix: n.wholeSuffix } : {};
 	// A symbol in a right-to-left script (؋, د.إ) beside the digits draws them into its run, so
 	// "؋100" would show as "100؋". Isolated (U+2068…U+2069), it stays where the locale puts it.
-	const symbol = RTL.test(c.symbol) ? `\u2068${c.symbol}\u2069` : c.symbol;
-	return { number, symbol, gap, before };
+	const symbol = RTL.test(written) ? `\u2068${written}\u2069` : written;
+	return { number, symbol, gap, before, ...suffix };
 }
 
 /**

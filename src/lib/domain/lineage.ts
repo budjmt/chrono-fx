@@ -53,7 +53,9 @@ export class Lineage {
 		readonly links: readonly LineageLink[],
 		readonly currency: (id: CurrencyId) => Currency | undefined
 	) {
+		// Informational links are for reading, not converting (LineageLink.informational).
 		for (const l of links) {
+			if (l.informational) continue;
 			this.#succ.set(l.from, [...(this.#succ.get(l.from) ?? []), l]);
 			this.#pred.set(l.to, [...(this.#pred.get(l.to) ?? []), l]);
 		}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CurrencyIndex } from '#lib/data/catalog.js';
 import { currencies, history, snapshot } from '#lib/test/fixtures.js';
-import { ConverterState } from './converter.svelte.js';
+import { ConverterState, METHOD_CHOICES } from './converter.svelte.js';
 
 const make = (link: string) => {
 	const s = new ConverterState(new CurrencyIndex(currencies), snapshot, 'en-US');
@@ -23,12 +23,23 @@ describe('"most reliable" method (F9)', () => {
 		expect(usd.result.ok && usd.result.tier).toBe('A');
 	});
 
-	it('keeps a chosen method, and the choice in the link', () => {
+	it('is the default, and a copied link keeps the method it was copied with', () => {
+		const link = 'from=EUR&fromYear=2000&to=USD&toYear=2020&amount=100';
+		expect(make(link).method).toBe('best');
+		for (const method of METHOD_CHOICES) {
+			const s = make(`${link}&method=${method}`);
+			const params = s.toSearchParams();
+			expect(params.get('method')).toBe(method === 'best' ? null : method);
+			const t = make(params.toString());
+			expect(t.method).toBe(method);
+			expect(t.result).toEqual(s.result);
+		}
+	});
+
+	it('keeps a chosen method', () => {
 		const s = make('from=EUR&fromYear=2000&to=USD&toYear=2020&method=itc');
 		expect(s.effectiveMethod).toBe('itc');
 		expect(s.result.ok && s.result.tier).toBe('C');
-		s.method = 'best';
-		expect(s.toSearchParams().get('method')).toBe('best');
 	});
 
 	it('shades the slider by the better method for each year', () => {

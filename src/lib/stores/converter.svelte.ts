@@ -42,7 +42,11 @@ export interface ConverterInit {
 	toYear?: Year;
 }
 
-export const DEFAULTS = { from: 'USD', to: 'EUR', amount: '100' } as const;
+/**
+ * The starting state. Links leave out the default method, so changing it changes what links
+ * already shared show.
+ */
+export const DEFAULTS = { from: 'USD', to: 'EUR', amount: '100', method: 'best' } as const;
 
 /** URL parameters read back, plus anything in them that was ignored. */
 export interface LinkState {
@@ -64,7 +68,7 @@ export class ConverterState {
 	text = $state<string>(DEFAULTS.amount);
 	edited = $state<Side>('from');
 	/** The user's choice; `effectiveMethod` is the one in use. */
-	method = $state<MethodChoice>('itc');
+	method = $state<MethodChoice>(DEFAULTS.method);
 	snapshot = $state.raw<RateSnapshot>();
 	/** Loaded on demand (see `needsHistory`). */
 	history = $state.raw<History>();
@@ -395,7 +399,7 @@ export class ConverterState {
 		// 1000, which an English reader would otherwise take as 1.
 		const amount = canonicalAmount(this.parsed);
 		if (amount) p.set(this.edited === 'from' ? 'amount' : 'toAmount', amount);
-		if (this.method !== 'itc') p.set('method', this.method);
+		if (this.method !== DEFAULTS.method) p.set('method', this.method);
 		return p;
 	}
 

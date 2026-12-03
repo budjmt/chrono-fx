@@ -202,7 +202,7 @@ refuse automated clients):
   the local money of account". Before that the islands counted in Bahama currency (8s. currency = $1 =
   4s. 2d. sterling), so an open start had treated pre-1838 pounds as sterling.
 - **Reichsmark 1924 and 1941:** Federal Reserve, _Banking and Monetary Statistics_ (1943), table 173,
-  p. 671 (`fed-bms-1943`). 1924: 0.0230 cents per billion paper marks through Oct. 28 (23.0 cents per
+  p. 671 (`fed-bms-1914-1941`). 1924: 0.0230 cents per billion paper marks through Oct. 28 (23.0 cents per
   reichsmark at the legal 10¹²:1) and 23.8008 cents per reichsmark from Oct. 29, weighted by days:
   4.32 per dollar. 1941: 39.9676 cents, from quotations through June 14: 2.50 per dollar. Both B.
   Building these exposed an ordering bug: the automatic check that drops a currency's Clio series when
@@ -254,8 +254,8 @@ refuse automated clients):
   (food, fuel and light, clothing, rent; base 1913) comes from the 1942/44 yearbook, table 95, p. 198
   (1929–43, 1929 = 100) and the 1931/32 yearbook, table 135 a), p. 317 (1925–29, chained at 1929);
   Clio Infra, which follows the same index within about a point a year, extends it to 1924 and 1944.
-  1945 (Clio: +21,616%) is left out and 1946 is a declared break (new `separate` option), so pengő
-  conversions work within 1924–44 and are unavailable across the hyperinflation. Exchange rates for
+  1945 (Clio: +21,616%) is left out. Since 2026-12-03 an official comparison of 1938 with the forint's
+  opening prices joins the two sides (m6-spec.md, 3.2); 1946 used to be a break. Exchange rates for
   1927–41 come from Clio Infra automatically.
 - **Lesotho 1997–98 (was: dropped, with a break at 1999).** The IMF World Economic Outlook is one series
   from 1980 whose yearly changes match the World Bank's within 2.4 points (1991–96) and 0.4 (1999–2004);
@@ -298,15 +298,36 @@ refuse automated clients):
   Iraq's IFS-derived unit rule (`areaUnits: false`), and `FX_EXCLUDE` keeps it while dropping the official
   figures. PWT's Liberia series is the 1.00 parity throughout, so Liberia 1992–94 stays open.
 
+### Data backlog, fifth pass (2026-12-02)
+
+- **Asian predecessors.** New pre-ISO currencies, each cited to Wikipedia: the Old Taiwan dollar
+  (1946–49, 40,000:1 to TWD on 15 June 1949), the first renminbi (1948–55, 10,000:1 in 1955), the old
+  rupiah (1946–65, 1,000:1 on 13 December 1965) and the Malaya and British Borneo dollar (1953–67, a
+  union of Malaysia, Singapore and Brunei, replaced at par on 12 June 1967; Malaysia is its price
+  proxy and its primary successor). CNY now starts in 1955 and MYR in 1967 (CLDR gives the
+  territories' dates). The build now applies `VALIDITY_FIXES` to CLDR's territory periods, which gave
+  the Malaya dollar Malaysia's 1960–66 rates (3.06 per dollar) and moved RUB's start to 1998 (ISO).
+- **Germany before 1924.** The gold mark (1873–1914) and Papiermark (1914–23) are in the catalog,
+  linked at par in 1914 and to the Reichsmark at 10¹²:1 (via the Rentenmark, 1923). Clio Infra's
+  exchange rates cover 1873–1913; the Statistisches Reichsamt's 1925 report covers 1914–22 (p. 6: 4.37
+  for August–December 1914, then 4.86, 5.52, 6.58, 6.01, 19.76, 63.06, 104.57, 1,885.78). 1923
+  (534,914 million) is excluded. Prices, replacing Clio Infra's rates (98% in 1917, −200% in 1924) on
+  2026-12-03: Bundesbank purchasing power table for 1873–80 and 1914–19, Statistisches Bundesamt (1972),
+  p. 250, for 1881–1913 (food) and 1924 (130.8 on 1913/14 = 100), and the 1925 report, p. 5, for 1920–22
+  (10.44, 13.37, 150.36 on 1913/14 = 1). `separate` runs are chained to the main series at a common year
+  when no break is declared; that is how 1913 reaches 1924.
+- **The join across 1923.** The Statistisches Bundesamt's 130.8 for 1924 (1913/14 = 100) is a later
+  revision. The 1933 yearbook (p. 251) has 127.6, so the join is good to about 2.5%.
+
 ### How each source reports units (found while building M2)
 
 `scripts/data/build-history.ts` stores every exchange rate in the currency actually in use that year. The sources follow different conventions, and each one breaks its own:
 
-| Source     | Convention                                                                                                                                                                                                          | Exceptions found by cross-checking                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| World Bank | Restates the past in the country's latest _national_ currency. Doesn't restate across a switch to the euro or the US dollar (HRK, ECS, SVC), but _does_ restate into the CFA franc (Mali 1984, Guinea-Bissau 1997). | Turkmenistan 1996–2001 is in TMM, not restated (fixed explicitly).                                                  |
-| BIS        | Restates up to the reporting currency it names: euro members in EUR even before 1999; El Salvador still in SVC; Mauritania and São Tomé still in their pre-2018 units.                                              | Sierra Leone is labelled SLL but the values are SLE (fixed explicitly).                                             |
-| Clio Infra | Units of the time until 1951, then IMF IFS restated into a later national unit (see below).                                                                                                                         | Portugal's pre-1952 scale disagrees with IFS and the BIS by about 10×, so its Clio series is dropped automatically. |
+| Source     | Convention                                                                                                                                                                                                                                                                                                                         | Exceptions found by cross-checking                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| World Bank | Restates the past in the country's latest _national_ currency. Doesn't restate across a switch to the euro or the US dollar (HRK, ECS, SVC), but _does_ restate into the CFA franc (Mali 1984). For Guinea-Bissau before 1997 it, and the IMF, print the CFA franc's own rate, which is wrong; the BIS restates the peso properly. | Turkmenistan 1996–2001 is in TMM, not restated (fixed explicitly).                                                  |
+| BIS        | Restates up to the reporting currency it names: euro members in EUR even before 1999; El Salvador still in SVC; Mauritania and São Tomé still in their pre-2018 units.                                                                                                                                                             | Sierra Leone is labelled SLL but the values are SLE (fixed explicitly).                                             |
+| Clio Infra | Units of the time until 1951, then IMF IFS restated into a later national unit (see below).                                                                                                                                                                                                                                        | Portugal's pre-1952 scale disagrees with IFS and the BIS by about 10×, so its Clio series is dropped automatically. |
 
 - **Clio Infra's unit change, explained.** Its working paper (Bosch, IISH, 2014; `Exchange_Rates_USA.docx` in the DataverseNL record) lists the source per country and period:
   - **Until 1951:** Denzel's _Handbook of World Exchange Rates 1590–1914_ and _Währungen der Welt_, quoted in the units of the time.

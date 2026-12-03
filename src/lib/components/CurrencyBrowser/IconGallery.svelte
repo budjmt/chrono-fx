@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Currency, ImageCredit } from '#lib/domain/types.js';
+	import { listName } from '#lib/data/catalog.js';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
 	import { cellBackground, SPRITE_URL } from '#lib/components/primitives/icons.svelte.js';
 	import PictureThumbs from './PictureThumbs.svelte';
@@ -19,6 +20,12 @@
 	/** The primary icon is the first picture; the sprite holds a small copy of it. */
 	const inSprite = $derived(index === 0 && !!c.icon);
 	const src = $derived(shown && pictureSrc(shown, credits, 900));
+	/** "Swiss Franc, 2 of 5". */
+	const caption = $derived(
+		images.length > 1
+			? `${listName(c)}, ${Math.min(index, images.length - 1) + 1} of ${images.length}`
+			: listName(c)
+	);
 	let failed = $state(false);
 
 	$effect(() => {
@@ -31,7 +38,7 @@
 </script>
 
 {#if shown}
-	<Dialog id="gallery" title="Pictures of the {c.name}" bind:open>
+	<Dialog id="gallery" title="Pictures" note={caption} bind:open>
 		<figure>
 			<div
 				class="stage"

@@ -1,5 +1,8 @@
 import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
 
+/** The currencies most looked for, first in the picker and the browser (S2). */
+export const COMMON: CurrencyId[] = ['USD', 'EUR', 'GBP', 'JPY', 'CNY', 'CHF', 'CAD', 'AUD', 'INR'];
+
 /** Letters that don't decompose under NFKD but that people type without the diacritic. */
 const FOLD: Record<string, string> = {
 	ł: 'l',

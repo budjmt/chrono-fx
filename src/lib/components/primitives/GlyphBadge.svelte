@@ -54,9 +54,17 @@
 		document.fonts.addEventListener?.('loadingdone', remeasure);
 	}
 
-	export function fitGlyph(text: string, mono: boolean, round = false): Fit | undefined {
+	/** The app's own drawings of signs (fonts.css), as in `.drawn-sign` (app.css). */
+	const DRAWN_FAMILY = "'Drawn Signs'";
+
+	export function fitGlyph(
+		text: string,
+		mono: boolean,
+		round = false,
+		drawn = false
+	): Fit | undefined {
 		void epoch;
-		const key = `${mono ? 'm' : 's'}${round ? 'r' : ''}:${text}`;
+		const key = `${mono ? 'm' : 's'}${round ? 'r' : ''}${drawn ? 'd' : ''}:${text}`;
 		const hit = fits.get(key);
 		if (hit) return hit;
 		if (typeof document === 'undefined') return undefined;
@@ -65,7 +73,7 @@
 		const family = getComputedStyle(document.documentElement)
 			.getPropertyValue(mono ? '--mono' : '--font')
 			.trim();
-		ctx.font = `${mono ? 500 : round ? 700 : 600} 100px ${family || 'sans-serif'}`;
+		ctx.font = `${mono ? 500 : round ? 700 : 600} 100px ${drawn ? `${DRAWN_FAMILY}, ` : ''}${family || 'sans-serif'}`;
 		ctx.textAlign = 'left';
 		ctx.direction = 'ltr';
 		const m = ctx.measureText(text);
@@ -103,7 +111,9 @@
 	const glyph = $derived(glyphFor(currency.id, currency.sign?.char ?? currency.symbol));
 	const isCode = $derived(glyph.code);
 	const text = $derived(compact && isCode ? '' : glyph.text);
-	const fit = $derived(text ? fitGlyph(text, isCode, compact) : undefined);
+	// Its sign drawn by the app's font ($ as the cifrão), not for a code in its place.
+	const drawn = $derived(!!currency.drawn && !isCode);
+	const fit = $derived(text ? fitGlyph(text, isCode, compact, drawn) : undefined);
 </script>
 
 <!-- A compact badge with no symbol to show is left out: an empty dot says nothing.
@@ -114,6 +124,7 @@
 		class="badge"
 		class:compact
 		class:code={isCode}
+		class:drawn-sign={drawn}
 		class:measured={!!fit}
 		class:historical={currency.validTo !== undefined}
 		style:--hue={hueFor(currency.id)}
@@ -161,9 +172,12 @@
 		letter-spacing: -0.03em;
 	}
 	.badge.measured::before {
-		font-size: calc(var(--size) * var(--k));
+		/* Laid out 8 times as large and scaled down: browsers round a line's ascent and baseline to
+		   whole pixels, which at 7px of text put it visibly off centre. */
+		font-size: calc(var(--size) * var(--k) * 8);
 		letter-spacing: 0;
-		transform: translate(calc(var(--size) * var(--x)), calc(var(--size) * var(--y)));
+		transform-origin: 0 0;
+		transform: translate(calc(var(--size) * var(--x)), calc(var(--size) * var(--y))) scale(0.125);
 	}
 	/* Round, in the corner of a flag or coin: a ring of the page colour separates it. */
 	.compact {
@@ -175,6 +189,14 @@
 	}
 	.compact::before {
 		text-shadow: 0 1px 1px rgb(0 0 0 / 0.3);
+	}
+	.compact.measured::before {
+		text-shadow: 0 8px 8px rgb(0 0 0 / 0.3);
+	}
+	/* The cifrão as drawn for this size (derived-glyphs.ts), its strokes kept sharp. */
+	.compact.measured.drawn-sign::before {
+		font-feature-settings: 'ss01';
+		text-shadow: none;
 	}
 	.compact:not(.measured)::before {
 		font-size: calc(var(--size) * 0.6);

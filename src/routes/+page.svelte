@@ -15,7 +15,7 @@
 	import ReliabilityGuide from '#lib/components/References/ReliabilityGuide.svelte';
 	import SourcesPanel from '#lib/components/References/SourcesPanel.svelte';
 	import { bestTierIn } from '#lib/data/browse.js';
-	import { CurrencyIndex, displayCode, isValidIn } from '#lib/data/catalog.js';
+	import { COMMON, CurrencyIndex, displayCode, firstYear, isValidIn } from '#lib/data/catalog.js';
 	import { coveredRange } from '#lib/domain/coverage.js';
 	import { formatDate, SLIDER_FIRST_YEAR } from '#lib/domain/period.js';
 	import { compareReliability, stepsAt, TIER_INFO } from '#lib/domain/reliability.js';
@@ -39,8 +39,6 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-
-	const COMMON = ['USD', 'EUR', 'GBP', 'JPY', 'CNY', 'CHF', 'CAD', 'AUD', 'INR'];
 
 	// The catalog is static for the page's lifetime; rates may refresh after load.
 	// svelte-ignore state_referenced_locally
@@ -77,6 +75,7 @@
 	/** "$100.00 USD at 1970 prices": the amount as the locale writes money, the code, the year. */
 	const money = (c: Currency, v: number, y?: Year) => ({
 		value: moneyParts(v, moneyOf(c, y), conv.locale),
+		drawn: !!c.drawn,
 		code: displayCode(c.id),
 		iso: isIsoCode(c),
 		when: when(y)
@@ -153,6 +152,27 @@
 							: `1 ${name(id)} = ${short(1 / p.before)} ${name(p.anchor)} → ${short(1 / p.after)} ${name(p.anchor)}`
 				});
 		});
+		// Changes of the symbol in daily use (cited: SYMBOLS_BEFORE, SIGNS_SINCE).
+		for (const id of codes) {
+			const c = index.get(id);
+			if (!c) continue;
+			const shown = (sym: string | undefined) => sym ?? 'none';
+			const before = c.symbolsBefore ?? [];
+			before.forEach((e, i) => {
+				const next = before[i + 1]?.symbol ?? c.symbol;
+				marks.push({
+					year: e.until + 1,
+					kind: 'symbol',
+					text: `${name(id)} written ${shown(next)}, not ${shown(e.symbol)}`
+				});
+			});
+			if (c.sign?.since !== undefined)
+				marks.push({
+					year: c.sign.since,
+					kind: 'symbol',
+					text: `${name(id)} written ${c.sign.char}, not ${shown(c.symbol)}`
+				});
+		}
 		return marks.sort((a, b) => a.year - b.year);
 	}
 	const fromMarks = $derived(conv.fromYear !== undefined ? marksFor('from') : []);
@@ -165,18 +185,25 @@
 		});
 		const covered = coveredRange(sweep.tiers, SLIDER_FIRST_YEAR);
 		const range = covered ?? [conv.currentYear, conv.currentYear];
-		const tiers = sweep.tiers.slice(range[0] - SLIDER_FIRST_YEAR);
-		const results = sweep.results.slice(range[0] - SLIDER_FIRST_YEAR);
+		// The track covers the currency's whole use (the som from 1993), with years before its
+		// data shaded "No data", not only the years with data.
+		const entry = side === 'from' ? fromCurrency : toCurrency;
+		const first = entry && firstYear(entry);
+		const start = Math.max(SLIDER_FIRST_YEAR, Math.min(range[0], first ?? range[0]));
+		const tiers = sweep.tiers.slice(start - SLIDER_FIRST_YEAR);
+		const results = sweep.results.slice(start - SLIDER_FIRST_YEAR);
 		return {
 			tiers,
-			min: range[0],
+			min: start,
+			/** The first year with data, where a year without any is moved to. */
+			dataMin: range[0],
 			/** Some year has data (otherwise there is nowhere better to move the year to). */
 			covered: !!covered,
 			/** Which years have `tier`, and why (computed when a legend flyout opens). */
 			explain: (tier: Tier | null) =>
 				rangesAt(
 					tier,
-					range[0],
+					start,
 					tiers,
 					results.map((r) => (r.ok && r.tier === tier ? ratingKey(r, why) : undefined))
 				)
@@ -211,7 +238,7 @@
 			if (!moved[side] || !cov) continue;
 			moved[side] = false;
 			if (!cov.covered || year === undefined) continue;
-			const nearest = Math.min(Math.max(year, cov.min), conv.currentYear);
+			const nearest = Math.min(Math.max(year, cov.dataMin), conv.currentYear);
 			if (nearest !== year) untrack(() => conv.setYear(side, nearest));
 		}
 	});
@@ -295,7 +322,6 @@
 
 	function updateSettings(patch: Partial<Prefs>) {
 		prefs.update(patch);
-		if (patch.method) conv.method = patch.method;
 		if (patch.numberLocale !== undefined) {
 			// Rewrite the typed amount in the new convention, so it still reads the same.
 			const value = conv.parsed;
@@ -455,7 +481,7 @@
 		if (used.tier !== other.tier)
 			return `Using ${name}: rated ${used.tier}, against ${other.tier} for the other method.`;
 		if (compareReliability(used, other) === 0)
-			return `Both methods are equally reliable here (rated ${used.tier}), so the default is used: ${name}.`;
+			return `Both methods are equally reliable here (rated ${used.tier}). Using ${name}.`;
 		const n = stepsAt(used, used.tier);
 		const m = stepsAt(other, other.tier);
 		return `Using ${name}: both are rated ${used.tier}, but this one has ${n} ${used.tier}-rated step${n === 1 ? '' : 's'} to the other’s ${m}.`;
@@ -475,13 +501,13 @@
 		prefs.load(browserStorage());
 		prefs.remap((id) => index.entry(id)?.id ?? id);
 		browserLocale = navigator.language;
-		const { numberLocale, method } = prefs.settings;
+		const { numberLocale } = prefs.settings;
 		void session.start(new URLSearchParams(page.url.search), numberLocale || browserLocale, {
-			last: prefs.last,
-			method
+			last: prefs.last
 		});
 		// The link has been read: a marker for tests that must not race hydration.
 		document.documentElement.dataset.hydrated = 'true';
+		arrived = conv.toSearchParams().toString();
 	});
 
 	// Remember the conversion for the next visit (U5); the URL changes only on "Copy link".
@@ -490,15 +516,39 @@
 		if (session.ready) prefs.rememberConversion(params);
 	});
 
-	/** U4: put the conversion in the URL (replacing, not adding, history) and copy it. */
+	/**
+	 * Back and forward (U4): each history entry keeps the conversion it showed on arrival, in its
+	 * state, since the first one's URL may name none. Edits since don't change the entry.
+	 */
+	let arrived = '';
+	$effect(() => {
+		const conversion = page.state.conversion;
+		if (!session.ready || conversion === undefined || conversion === arrived) return;
+		untrack(() => {
+			arrived = conversion;
+			// As from a link: a year it names is kept even without data.
+			seen = undefined;
+			session.open(new URLSearchParams(conversion));
+		});
+	});
+
+	/** U4: put the conversion in the URL, as a new history entry, and copy it. */
 	let linkStatus = $state<'idle' | 'copied' | 'shown'>('idle');
 	let linkTimer: ReturnType<typeof setTimeout> | undefined;
 	async function copyLink() {
 		const params = conv.toSearchParams().toString();
-		if (params !== new URL(location.href).searchParams.toString())
+		if (params !== new URL(location.href).searchParams.toString()) {
+			/* eslint-disable svelte/no-navigation-without-resolve */
+			await goto(location.href, {
+				shallow: true,
+				replace: true,
+				state: { conversion: arrived }
+			});
+			arrived = params;
 			// Query-only URL keeps the current path (`/` when hosted, `.../index.html` from disk).
-			// eslint-disable-next-line svelte/no-navigation-without-resolve
-			await goto(`?${params}`, { shallow: true, replace: true, state: {} });
+			await goto(`?${params}`, { shallow: true, state: { conversion: params } });
+			/* eslint-enable svelte/no-navigation-without-resolve */
+		}
 		try {
 			await navigator.clipboard.writeText(location.href);
 			linkStatus = 'copied';
@@ -515,15 +565,29 @@
 	}
 </script>
 
-{#snippet moneyText(m: { value: MoneyParts; code: string; iso: boolean; when: string })}
-	<!-- The symbol in the UI's sans face, as on the badge and in the amount fields. -->
+{#snippet moneyText(m: {
+	value: MoneyParts;
+	code: string;
+	iso: boolean;
+	when: string;
+	drawn?: boolean;
+})}
+	<!-- The symbol in the UI's sans face, as on the badge and in the amount fields; the escudos'
+	     cifrão sits in the decimal separator's place (250$50). -->
 	<bdi dir={localeDirection(conv.locale)}>
-		{#if m.value.symbol && m.value.before}<span class="sym">{m.value.symbol}</span>{m.value
-				.gap}{/if}{m.value.number}{#if m.value.symbol && !m.value.before}{m.value.gap}<span
+		{#if m.value.fraction !== undefined}{m.value.number}<span
 				class="sym"
+				class:drawn-sign={m.drawn}
 			>
 				{m.value.symbol}
-			</span>{/if}
+			</span>{m.value.fraction}{:else}{#if m.value.symbol && m.value.before}<span
+					class="sym"
+					class:drawn-sign={m.drawn}
+				>
+					{m.value.symbol}
+				</span>{m.value.gap}{/if}{m.value.number}{#if m.value.symbol && !m.value.before}{m.value
+					.gap}<span class="sym" class:drawn-sign={m.drawn}>{m.value.symbol}</span>{/if}{m.value
+				.suffix ?? ''}{/if}
 	</bdi>&nbsp;<span class="ccy" class:non-iso={!m.iso} title={m.iso ? undefined : NON_ISO_NOTE}>
 		{m.code}
 	</span>{#if m.when}&nbsp;<span class="when">{m.when}</span>{/if}
@@ -646,248 +710,269 @@
 		<p class="notice link-notice" role="status">{notice}</p>
 	{/each}
 
-	<div class="card">
-		<div class="sides">
-			<ConversionSide
-				id="from"
-				heading="From"
-				currency={fromEra}
-				year={conv.fromYear}
-				locale={conv.locale}
-				when={conv.fromYear === undefined ? 'today' : String(conv.fromYear)}
-				calculated={conv.edited === 'to'}
-				amount={conv.display('from')}
-				amountLabel="Amount in {fromCurrency?.name ?? conv.from}"
-				invalid={conv.edited === 'from' && invalid}
-				oninput={onInput('from')}
-			>
-				{#snippet picker()}
-					<CurrencyPicker
-						id="from-picker"
-						label="Source currency"
-						value={conv.from}
-						era={conv.era('from')}
-						year={conv.fromYear}
-						{index}
-						scope={scopeFor(conv.fromYear)}
-						favorites={prefs.favorites}
-						recents={prefs.recents}
-						common={COMMON}
-						onchange={(id) => choose('from', id)}
-						onbrowse={() => browse('from')}
-					/>
-				{/snippet}
-				{#snippet actions()}
-					<CurrencyActions
-						name={fromCurrency?.name ?? conv.from}
-						favorite={prefs.isFavorite(conv.from)}
-						onfavorite={() => prefs.toggleFavorite(conv.from)}
-						oninfo={() => browse('from', conv.from)}
-					/>
-				{/snippet}
-				{#snippet pinButton()}
-					<PinButton
-						side="source"
-						pinned={conv.fromYear !== undefined}
-						onpin={() => conv.setYear('from', 1990)}
-						onunpin={() => conv.setYear('from', undefined)}
-					/>
-				{/snippet}
-				{#snippet pin()}
-					<YearPin
-						id="from-pin"
-						side="source"
-						year={conv.fromYear}
-						min={fromCoverage?.min ?? 1900}
-						max={conv.currentYear}
-						tiers={fromCoverage?.tiers}
-						explain={fromCoverage?.explain}
-						marks={fromMarks}
-						onchange={(y) => conv.setYear('from', y)}
-					/>
-				{/snippet}
-			</ConversionSide>
-
-			<div class="direction">
-				<span class="arrow" aria-hidden="true">
-					<span class="wide">→</span><span class="narrow">↓</span>
-				</span>
-				<button
-					type="button"
-					class="swap"
-					onclick={() => conv.swap()}
-					aria-label="Swap source and target"
-					title="Swap source and target"
+	<svelte:boundary onerror={(e) => console.error(e)}>
+		<div class="card">
+			<div class="sides">
+				<ConversionSide
+					id="from"
+					heading="From"
+					currency={fromEra}
+					year={conv.fromYear}
+					locale={conv.locale}
+					when={conv.fromYear === undefined ? 'today' : String(conv.fromYear)}
+					calculated={conv.edited === 'to'}
+					amount={conv.display('from')}
+					amountLabel="Amount in {fromCurrency?.name ?? conv.from}"
+					invalid={conv.edited === 'from' && invalid}
+					oninput={onInput('from')}
 				>
-					<svg viewBox="0 0 24 24" aria-hidden="true">
-						<path
-							d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
+					{#snippet picker()}
+						<CurrencyPicker
+							id="from-picker"
+							label="Source currency"
+							value={conv.from}
+							era={conv.era('from')}
+							year={conv.fromYear}
+							{index}
+							scope={scopeFor(conv.fromYear)}
+							favorites={prefs.favorites}
+							recents={prefs.recents}
+							common={COMMON}
+							onchange={(id) => choose('from', id)}
+							onbrowse={() => browse('from')}
 						/>
-					</svg>
-					<span>Swap</span>
-				</button>
+					{/snippet}
+					{#snippet actions()}
+						<CurrencyActions
+							name={fromCurrency?.name ?? conv.from}
+							favorite={prefs.isFavorite(conv.from)}
+							onfavorite={() => prefs.toggleFavorite(conv.from)}
+							oninfo={() => browse('from', conv.from)}
+						/>
+					{/snippet}
+					{#snippet pinButton()}
+						<PinButton
+							side="source"
+							pinned={conv.fromYear !== undefined}
+							onpin={() => conv.setYear('from', 1990)}
+							onunpin={() => conv.setYear('from', undefined)}
+						/>
+					{/snippet}
+					{#snippet pin()}
+						<YearPin
+							id="from-pin"
+							side="source"
+							year={conv.fromYear}
+							min={fromCoverage?.min ?? 1900}
+							max={conv.currentYear}
+							tiers={fromCoverage?.tiers}
+							explain={fromCoverage?.explain}
+							marks={fromMarks}
+							onchange={(y) => conv.setYear('from', y)}
+						/>
+					{/snippet}
+				</ConversionSide>
+
+				<div class="direction">
+					<span class="arrow" aria-hidden="true">
+						<span class="wide">→</span><span class="narrow">↓</span>
+					</span>
+					<button
+						type="button"
+						class="swap"
+						onclick={() => conv.swap()}
+						aria-label="Swap source and target"
+						title="Swap source and target"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+						<span>Swap</span>
+					</button>
+				</div>
+
+				<ConversionSide
+					id="to"
+					heading="To"
+					currency={toEra}
+					year={conv.toYear}
+					locale={conv.locale}
+					when={conv.toYear === undefined ? 'today' : String(conv.toYear)}
+					calculated={conv.edited === 'from'}
+					amount={conv.display('to')}
+					amountLabel="Amount in {toCurrency?.name ?? conv.to}"
+					invalid={conv.edited === 'to' && invalid}
+					oninput={onInput('to')}
+				>
+					{#snippet picker()}
+						<CurrencyPicker
+							id="to-picker"
+							label="Target currency"
+							value={conv.to}
+							era={conv.era('to')}
+							year={conv.toYear}
+							{index}
+							scope={scopeFor(conv.toYear)}
+							favorites={prefs.favorites}
+							recents={prefs.recents}
+							common={COMMON}
+							onchange={(id) => choose('to', id)}
+							onbrowse={() => browse('to')}
+						/>
+					{/snippet}
+					{#snippet actions()}
+						<CurrencyActions
+							name={toCurrency?.name ?? conv.to}
+							favorite={prefs.isFavorite(conv.to)}
+							onfavorite={() => prefs.toggleFavorite(conv.to)}
+							oninfo={() => browse('to', conv.to)}
+						/>
+					{/snippet}
+					{#snippet pinButton()}
+						<PinButton
+							side="target"
+							pinned={conv.toYear !== undefined}
+							onpin={() => conv.setYear('to', 1990)}
+							onunpin={() => conv.setYear('to', undefined)}
+						/>
+					{/snippet}
+					{#snippet pin()}
+						<YearPin
+							id="to-pin"
+							side="target"
+							year={conv.toYear}
+							min={toCoverage?.min ?? 1900}
+							max={conv.currentYear}
+							tiers={toCoverage?.tiers}
+							explain={toCoverage?.explain}
+							marks={toMarks}
+							onchange={(y) => conv.setYear('to', y)}
+						/>
+					{/snippet}
+				</ConversionSide>
 			</div>
 
-			<ConversionSide
-				id="to"
-				heading="To"
-				currency={toEra}
-				year={conv.toYear}
-				locale={conv.locale}
-				when={conv.toYear === undefined ? 'today' : String(conv.toYear)}
-				calculated={conv.edited === 'from'}
-				amount={conv.display('to')}
-				amountLabel="Amount in {toCurrency?.name ?? conv.to}"
-				invalid={conv.edited === 'to' && invalid}
-				oninput={onInput('to')}
-			>
-				{#snippet picker()}
-					<CurrencyPicker
-						id="to-picker"
-						label="Target currency"
-						value={conv.to}
-						era={conv.era('to')}
-						year={conv.toYear}
-						{index}
-						scope={scopeFor(conv.toYear)}
-						favorites={prefs.favorites}
-						recents={prefs.recents}
-						common={COMMON}
-						onchange={(id) => choose('to', id)}
-						onbrowse={() => browse('to')}
-					/>
-				{/snippet}
-				{#snippet actions()}
-					<CurrencyActions
-						name={toCurrency?.name ?? conv.to}
-						favorite={prefs.isFavorite(conv.to)}
-						onfavorite={() => prefs.toggleFavorite(conv.to)}
-						oninfo={() => browse('to', conv.to)}
-					/>
-				{/snippet}
-				{#snippet pinButton()}
-					<PinButton
-						side="target"
-						pinned={conv.toYear !== undefined}
-						onpin={() => conv.setYear('to', 1990)}
-						onunpin={() => conv.setYear('to', undefined)}
-					/>
-				{/snippet}
-				{#snippet pin()}
-					<YearPin
-						id="to-pin"
-						side="target"
-						year={conv.toYear}
-						min={toCoverage?.min ?? 1900}
-						max={conv.currentYear}
-						tiers={toCoverage?.tiers}
-						explain={toCoverage?.explain}
-						marks={toMarks}
-						onchange={(y) => conv.setYear('to', y)}
-					/>
-				{/snippet}
-			</ConversionSide>
-		</div>
+			<!-- Shown whenever a year is pinned, so dragging a slider through the other side's year
+		     (where the methods agree) doesn't make it vanish and the page jump. -->
+			{#if conv.from !== conv.to && (conv.fromYear !== undefined || conv.toYear !== undefined)}
+				<fieldset class="method" disabled={!conv.methodMatters}>
+					<legend>Method</legend>
+					{#each METHODS as m (m.id)}
+						{@const inUse =
+							conv.methodMatters && conv.method === 'best' && conv.effectiveMethod === m.id}
+						<label
+							title={m.hint}
+							class:in-use={inUse}
+							style:--in-use={inUse && conv.result.ok
+								? `var(--tier-${conv.result.tier.toLowerCase()})`
+								: undefined}
+						>
+							<input type="radio" name="method" value={m.id} bind:group={conv.method} />
+							{m.label}{#if inUse}<span class="in-use-tag" title="In use">
+									<svg viewBox="0 0 16 16" aria-hidden="true">
+										<path d="M4 8.4 6.8 11 12 5.2" />
+									</svg><span class="visually-hidden">(in use)</span>
+								</span>{/if}
+						</label>
+					{/each}
+					{#if !conv.methodMatters}<p class="best-reason">
+							Both sides are in the same year, so the methods give the same result.
+						</p>{:else if bestReason}<p class="best-reason">{bestReason}</p>{/if}
+				</fieldset>
+			{/if}
 
-		{#if conv.methodMatters}
-			<fieldset class="method">
-				<legend>Method</legend>
-				{#each METHODS as m (m.id)}
-					{@const inUse = conv.method === 'best' && conv.effectiveMethod === m.id}
-					<label
-						title={m.hint}
-						class:in-use={inUse}
-						style:--in-use={inUse && conv.result.ok
-							? `var(--tier-${conv.result.tier.toLowerCase()})`
-							: undefined}
+			<div class="result" aria-live="polite">
+				{#if summary}
+					{@const tier = conv.result.ok ? conv.result.tier : 'A'}
+					<p class="summary">
+						<span class="from" style:--hue={fromCurrency ? hueFor(fromCurrency.id) : undefined}>
+							{@render moneyText(summary.from)}
+						</span>
+						<!-- Conversions are estimates: ≈, in the result's reliability colour. -->
+						<span class="approx" style:color="var(--tier-{tier.toLowerCase()})">
+							<span aria-hidden="true">≈</span><span class="visually-hidden">approximately</span>
+						</span>
+						<strong
+							class="to tier-{tier}"
+							style:--hue={toCurrency ? hueFor(toCurrency.id) : undefined}
+						>
+							{@render moneyText(summary.to)}
+						</strong>
+						<TierBadge {tier} compact subject="this result">
+							<WhyList
+								lead="Set by its weakest steps (see “How this was calculated”):"
+								reasons={resultSummary(conv.result, why)}
+							/>
+						</TierBadge>
+					</p>
+					{#each substitutions as note (note)}<p class="substitution">{note}</p>{/each}
+					{#each unitNotes as note (note.text)}<p class="substitution">
+							{note.text}
+							{#if note.url}
+								<!-- External source, not an app route. -->
+								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+								<a href={note.url} target="_blank" rel="noopener">({note.citation})</a>
+							{:else}({note.citation}){/if}
+						</p>{/each}
+					{#if readingNote}<p class="substitution">{readingNote}</p>{/if}
+					{#if comparison}
+						<p class="compare">
+							The other method gives {@render moneyText(comparison.amount)} ({comparison.diff}).
+						</p>
+					{/if}
+				{:else if empty}
+					<!-- Nothing to convert yet; no error for an amount being typed. -->
+				{:else if invalid}
+					<p class="summary error">Enter a valid amount.</p>
+				{:else if session.historyBlocking}
+					<p class="summary error">
+						{session.historyError}
+						<button type="button" class="retry" onclick={() => session.retryHistory()}>
+							Retry
+						</button>
+					</p>
+				{:else if failure}
+					<p
+						class="summary {conv.result.ok || conv.result.reason !== 'history-loading'
+							? 'error'
+							: 'loading'}"
 					>
-						<input type="radio" name="method" value={m.id} bind:group={conv.method} />
-						{m.label}{#if inUse}<span class="in-use-tag" title="In use">
-								<svg viewBox="0 0 16 16" aria-hidden="true">
-									<path d="M4 8.4 6.8 11 12 5.2" />
-								</svg><span class="visually-hidden">(in use)</span>
-							</span>{/if}
-					</label>
-				{/each}
-				{#if bestReason}<p class="best-reason">{bestReason}</p>{/if}
-			</fieldset>
-		{/if}
-
-		<div class="result" aria-live="polite">
-			{#if summary}
-				{@const tier = conv.result.ok ? conv.result.tier : 'A'}
-				<p class="summary">
-					<span class="from" style:--hue={fromCurrency ? hueFor(fromCurrency.id) : undefined}>
-						{@render moneyText(summary.from)}
-					</span>
-					<!-- Conversions are estimates: ≈, in the result's reliability colour. -->
-					<span class="approx" style:color="var(--tier-{tier.toLowerCase()})">
-						<span aria-hidden="true">≈</span><span class="visually-hidden">approximately</span>
-					</span>
-					<strong
-						class="to tier-{tier}"
-						style:--hue={toCurrency ? hueFor(toCurrency.id) : undefined}
-					>
-						{@render moneyText(summary.to)}
-					</strong>
-					<TierBadge {tier} compact subject="this result">
-						<WhyList
-							lead="Set by its weakest steps (see “How this was calculated”):"
-							reasons={resultSummary(conv.result, why)}
-						/>
-					</TierBadge>
-				</p>
-				{#each substitutions as note (note)}<p class="substitution">{note}</p>{/each}
-				{#each unitNotes as note (note.text)}<p class="substitution">
-						{note.text}
-						{#if note.url}
-							<!-- External source, not an app route. -->
-							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-							<a href={note.url} target="_blank" rel="noopener">({note.citation})</a>
-						{:else}({note.citation}){/if}
-					</p>{/each}
-				{#if readingNote}<p class="substitution">{readingNote}</p>{/if}
-				{#if comparison}
-					<p class="compare">
-						The other method gives {@render moneyText(comparison.amount)} ({comparison.diff}).
+						{failure}
 					</p>
 				{/if}
-			{:else if empty}
-				<!-- Nothing to convert yet; no error for an amount being typed. -->
-			{:else if invalid}
-				<p class="summary error">Enter a valid amount.</p>
-			{:else if session.historyBlocking}
-				<p class="summary error">
-					{session.historyError}
-					<button type="button" class="retry" onclick={() => session.retryHistory()}>Retry</button>
-				</p>
-			{:else if failure}
-				<p
-					class="summary {conv.result.ok || conv.result.reason !== 'history-loading'
-						? 'error'
-						: 'loading'}"
-				>
-					{failure}
-				</p>
+			</div>
+
+			{#if conv.result.ok}
+				<Explanation
+					steps={conv.result.steps}
+					tier={conv.result.tier}
+					sources={allSources}
+					economies={conv.history?.economies}
+					caution={TIER_INFO[conv.result.tier].caution}
+					locale={conv.locale}
+				/>
 			{/if}
 		</div>
-
-		{#if conv.result.ok}
-			<Explanation
-				steps={conv.result.steps}
-				tier={conv.result.tier}
-				sources={allSources}
-				economies={conv.history?.economies}
-				caution={TIER_INFO[conv.result.tier].caution}
-				locale={conv.locale}
-			/>
-		{/if}
-	</div>
+		{#snippet failed(error, reset)}
+			<!-- A bug in one conversion shows here, not as a blank page (the app works offline and
+		     should fail gracefully). -->
+			<div class="card crashed" role="alert">
+				<p>
+					This conversion couldn’t be shown: {error instanceof Error
+						? error.message
+						: String(error)}
+				</p>
+				<button type="button" class="retry" onclick={reset}>Try again</button>
+			</div>
+		{/snippet}
+	</svelte:boundary>
 
 	<footer>
 		<h2>Sources</h2>
@@ -1186,6 +1271,10 @@
 		text-underline-offset: 0.2em;
 		cursor: help;
 	}
+	.crashed {
+		padding: 1.25rem;
+		color: var(--negative);
+	}
 	.retry {
 		margin-left: 0.5rem;
 		padding: 0.15rem 0.6rem;
@@ -1243,6 +1332,10 @@
 		border: 1.5px solid transparent;
 		border-radius: var(--radius-sm);
 		cursor: pointer;
+	}
+	.method:disabled label {
+		opacity: 0.55;
+		cursor: default;
 	}
 	.method label input {
 		/* The browser's default radio margins sit it low and off-centre. */

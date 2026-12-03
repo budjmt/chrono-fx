@@ -60,6 +60,14 @@ describe('priceRatio', () => {
 		expect(priceRatio(withGap(2), 'XX', 2000, 2003).ok).toBe(true);
 	});
 
+	it('does not interpolate a year inside a hyperinflation, but compares the years either side', () => {
+		const h = withGap(1);
+		const s = h.cpi.XX!;
+		s.values[s.values.length - 1] = s.values[0]! * 1e9;
+		expect(priceRatio(h, 'XX', 2000, 2002)).toMatchObject({ ok: true });
+		expect(priceRatio(h, 'XX', 2000, 2001)).toMatchObject({ ok: false, missing: [2001] });
+	});
+
 	it('reports a missing economy', () => {
 		expect(priceRatio(history, 'ZZ', 1990, 2000).ok).toBe(false);
 	});

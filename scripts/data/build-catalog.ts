@@ -19,6 +19,7 @@ import type {
 	Currency,
 	CurrencyImage,
 	ImageCredit,
+	Notation,
 	Region
 } from '../../src/lib/domain/types.js';
 import { buildIcons } from './icons.js';
@@ -44,6 +45,7 @@ import {
 	CITED_SYMBOLS,
 	SIGNS_SINCE,
 	SYMBOLS_BEFORE,
+	NOTATIONS,
 	formerNames,
 	INCLUDE_NON_TENDER,
 	OVERRIDES,
@@ -148,7 +150,9 @@ export function assignSubregions(currencies: Currency[]): void {
 const territoryInfo = require('cldr-core/supplemental/territoryInfo.json').supplemental
 	.territoryInfo as Record<
 	string,
-	{ languagePopulation?: Record<string, { _officialStatus?: string }> }
+	{
+		languagePopulation?: Record<string, { _officialStatus?: string; _populationPercent?: string }>;
+	}
 >;
 
 /**
@@ -313,7 +317,8 @@ function startYear(date: string): number {
  * Join codes for one currency into one entry (Currency.eras): a lineage link whose two ends have
  * the same name, apart from CLDR's year range, is a code change, usually a redenomination
  * (AFA → AFN, TRL → TRY). Chains join up (BYB → BYR → BYN). The entry is the latest code; it
- * takes the others' codes and names as search aliases, and drops a year range from its name.
+ * takes the others' codes and names as search aliases, and drops a year range from its name (or,
+ * if another currency has that name, gives the whole chain's: Zimbabwe's dollars of 1980–2009).
  */
 export function groupEras(currencies: Currency[], links: LineageLink[]): void {
 	const byId = new Map(currencies.map((c) => [c.id, c]));
@@ -353,6 +358,10 @@ export function groupEras(currencies: Currency[], links: LineageLink[]): void {
 			id = link?.from;
 		}
 		if (!ok || chain.length < 2) continue;
+		// Two changes that count from the same year: the earlier one keeps the year it happened in
+		// (Zimbabwe, August 2008 and February 2009), or its unit would never be used.
+		for (let i = chain.length - 2; i > 0; i--)
+			if (chain[i]!.from === chain[i + 1]!.from) chain[i]!.from = chain[i]!.from! - 1;
 		head.eras = chain;
 		const aliases = new Set(head.aliases);
 		for (const { id: m } of chain.slice(0, -1)) {
@@ -363,11 +372,78 @@ export function groupEras(currencies: Currency[], links: LineageLink[]): void {
 			for (const a of member.aliases) aliases.add(a);
 		}
 		head.aliases = [...aliases].filter((a) => a !== head.name);
-		head.name = head.name.replace(/\s*\(\d{4}\s*[–—-]\s*\d{4}\)\s*$/, '');
+		const members = new Set(chain.map((c) => c.id));
+		const name = head.name.replace(/\s*\(\d{4}\s*[–—-]\s*\d{4}\)\s*$/, '');
+		const shared = currencies.some(
+			(c) => !members.has(c.id) && baseName(c.name) === baseName(name)
+		);
+		head.name =
+			shared && head.validTo !== undefined
+				? `${name} (${chain[0]!.from ?? ''}–${head.validTo})`
+				: name;
 	}
 }
 
 const displayCodeOf = (id: string) => (id.startsWith('X-') ? id.slice(2) : id);
+
+/** Official languages of a territory, the most spoken first (Bolivia: Spanish before Aymara). */
+const mainLanguages = (territory: string): string[] => {
+	const share = (l: string) =>
+		Number(
+			territoryInfo[territory]?.languagePopulation?.[l.replace('-', '_')]?._populationPercent ?? 0
+		);
+	return officialLanguages(territory).sort((a, b) => share(b) - share(a));
+};
+
+/**
+ * How `territory` writes amounts in currency `code`, from CLDR's data itself: the main language's
+ * currency pattern ("¤#,##0.00", "#,##0.00 ¤") and any exception it lists for that currency: a
+ * pattern of its own (the lira in Italian) or a sign for its decimal separator (the escudo's "$").
+ * Not through Intl.NumberFormat, which for a currency it has no symbol for prints the code and
+ * adds a space for the letters, so old and obscure currencies would differ from current ones.
+ */
+export function territoryNotation(territory: string, code: string): Notation | undefined {
+	for (const lang of mainLanguages(territory)) {
+		for (const locale of [`${lang}-${territory}`, lang]) {
+			let numbers;
+			let own: { pattern?: string; decimal?: string } | undefined;
+			try {
+				numbers = require(`cldr-numbers-full/main/${locale}/numbers.json`).main[locale].numbers;
+				own = require(`cldr-numbers-full/main/${locale}/currencies.json`).main[locale].numbers
+					.currencies[code];
+			} catch {
+				continue; // no CLDR data for this locale
+			}
+			const standard: string = numbers['currencyFormats-numberSystem-latn'].standard;
+			// The positive half, without marks that only steer text direction.
+			const pattern = (own?.pattern ?? standard)
+				.split(';')[0]!
+				.replace(/[\u200e\u200f\u061c]/g, '');
+			const sign = pattern.indexOf('¤');
+			const digit = pattern.search(/[#0]/);
+			if (sign < 0 || digit < 0) continue;
+			return {
+				position: sign < digit ? 'before' : 'after',
+				...(/¤\s|\s¤/u.test(pattern) ? { space: true } : {}),
+				...(own?.decimal && /\p{Sc}/u.test(own.decimal) ? { decimal: own.decimal } : {})
+			};
+		}
+	}
+	return undefined;
+}
+
+/**
+ * A currency's home notation: its primary issuer's, or the one all its issuers share (the CFA
+ * francs). None where they differ (the euro): the reader's locale decides. A vanished country
+ * (DD) is read as the one CLDR replaces it with.
+ */
+export function homeNotation(c: Pick<Currency, 'id' | 'iso' | 'issuers'>): Notation | undefined {
+	const primary = c.issuers.find((t) => t === c.id.slice(0, 2));
+	const found = (primary ? [primary] : c.issuers)
+		.map((t) => territoryNotation(WITHDRAWN_TERRITORIES[t]?.successor ?? t, c.iso ?? c.id))
+		.filter((n) => n !== undefined);
+	return new Set(found.map((n) => JSON.stringify(n))).size === 1 ? found[0] : undefined;
+}
 
 function mostCommon<T>(items: T[]): T | undefined {
 	const counts = new Map<T, number>();
@@ -633,6 +709,10 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 					i.flag && fallbacks.has(i.flag) ? { ...i, fallback: fallbacks.get(i.flag)! } : i
 				);
 			const wiki = articles.get(c.id);
+			// Its home's way of writing it, with cited exceptions.
+			const { drawn, cite, ...curated } = NOTATIONS[c.id] ?? { cite: undefined };
+			void cite;
+			const notation: Notation = { ...homeNotation(c), ...curated };
 			const found = signs.get(c.id);
 			const since = SIGNS_SINCE[c.id]?.since;
 			const sign = found && (since === undefined ? found : { ...found, since });
@@ -644,6 +724,10 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 				...c,
 				...(sign ? { sign } : {}),
 				...(before ? { symbolsBefore: before } : {}),
+				...(Object.keys(notation).length ? { notation } : {}),
+				// A sign in the separator's place is the currency's symbol too.
+				...(notation.decimal ? { symbol: notation.decimal } : {}),
+				...(drawn ? { drawn } : {}),
 				...(icon ? { icon } : {}),
 				...(gallery ? { images: gallery } : {}),
 				...(wiki ? { wiki } : {})

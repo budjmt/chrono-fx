@@ -34,11 +34,13 @@ import type {
 } from '../../src/lib/domain/types.js';
 import {
 	DEFERRED_FROM,
+	DEFERRED_UNTIL,
 	EXTRA_PERIODS,
 	HISTORY_DEFERRED,
 	LINEAGE,
 	LINEAGE_SOURCES,
-	PRE_ISO
+	PRE_ISO,
+	VALIDITY_FIXES
 } from './lineage.js';
 import {
 	bisCpi,
@@ -59,7 +61,9 @@ import {
 	downgrade,
 	exchangeControl,
 	parallelPremium,
+	DEC_YEARS,
 	FX_EXCLUDE,
+	WEO_TAIL,
 	FX_PEGS,
 	HIGH_INFLATION_NOTE,
 	highInflationYears,
@@ -72,6 +76,8 @@ import {
 import { citeText } from './cite.js';
 import { FED_WEAKER, fed1943Fx, fedFx } from './sources/fed-bms.js';
 import { pwtFx } from './sources/pwt.js';
+import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
+import { yugoslavFx } from './sources/yugoslavia.js';
 import { CPI_BREAKS, EXPAT, YEARBOOK_CPI } from './sources/un-yearbooks.js';
 import { imfPars } from './sources/imf-par.js';
 
@@ -89,7 +95,11 @@ const linkYear = (l: LineageLink) => yearOf(l.date);
 const EURO_AREA = new Set(['XC', 'XM', 'EA', 'EU']);
 /** Whether `area` is deferred in `year` (any year when no year is given). */
 const deferred = (area: string, year?: number) =>
-	area in HISTORY_DEFERRED && (year === undefined || year >= (DEFERRED_FROM[area] ?? -Infinity));
+	area in HISTORY_DEFERRED &&
+	(year === undefined ||
+		(year >= (DEFERRED_FROM[area] ?? -Infinity) && year <= (DEFERRED_UNTIL[area] ?? Infinity)));
+/** Whether `area`'s deferral covers only some years, so the others are built. */
+const partlyDeferred = (area: string) => DEFERRED_FROM[area] !== undefined;
 
 /** Round to 6 significant digits to keep the file small. */
 const sig = (v: number) => Number(v.toPrecision(6));
@@ -101,11 +111,22 @@ const SHORT: Record<string, string> = {
 	'bis-fx': 'The BIS',
 	'imf-fx': 'The IMF',
 	'clio-fx': 'Clio Infra',
-	'fed-bms': 'The Federal Reserve',
-	'fed-bms-1943': 'The Federal Reserve',
+	'fed-bms-1941-1970': 'The Federal Reserve',
+	'fed-bms-1914-1941': 'The Federal Reserve',
 	'pwt-xr': 'the Penn World Table',
+	'un-ama': 'The UN',
+	'oenb-dinar': 'The Austrian central bank study',
+	'wb-yugoslavia-1961': 'The World Bank’s 1961 report',
+	'nby-lists': 'The National Bank of Yugoslavia',
+	'oecd-yugoslavia': 'the OECD Economic Surveys of Yugoslavia',
+	'reichsamt-1925': 'the Statistisches Reichsamt',
+	'destatis-1972': 'the Federal Statistical Office',
+	'panic-2023': 'the Yugoslav statistical office (Panić 2023)',
+	'marton-2012': 'the Hungarian Statistical Office (Marton 2012)',
+	'bundesbank-ppe': 'the Bundesbank',
 	'imf-par': 'The IMF par value',
 	'eurostat-ecu': 'Eurostat',
+	'wb-dec-fx': 'The World Bank',
 	'wb-cpi': 'World Bank',
 	'bis-cpi': 'BIS',
 	'clio-cpi': 'Clio Infra',
@@ -118,6 +139,7 @@ const SHORT: Record<string, string> = {
 	'lon-syb-1938-39': 'the League of Nations Statistical Year-Book 1938/39',
 	'lon-syb-1942-44': 'the League of Nations Statistical Year-Book 1942/44',
 	'imf-cr-96-44': 'the IMF Djibouti Statistical Annex (1996)',
+	'imf-cr-96-104': 'the IMF report on Bosnia (1996)',
 	'eurostat-hicp': 'Eurostat',
 	'ea-synthetic': 'the synthetic index'
 };
@@ -162,6 +184,19 @@ const periods = new Map<string, Period[]>();
 			...(periods.get(p.area) ?? []),
 			{ id: p.id, from: p.from, to: p.to ?? Infinity }
 		]);
+	// The catalog's validity fixes override CLDR's territory dates (MYR from 1967, not 1963). One that
+	// starts a currency earlier stops at the end of what the territory used before: the CFA franc
+	// dates from 1945, but Guinea-Bissau had its own currency until 1997.
+	for (const list of periods.values())
+		for (const p of list) {
+			const v = VALIDITY_FIXES[p.id];
+			if (v?.validFrom !== undefined)
+				p.from = Math.max(
+					v.validFrom,
+					...list.filter((x) => x.id !== p.id && x.from < p.from && x.to <= p.from).map((x) => x.to)
+				);
+			if (v?.validTo !== undefined) p.to = v.validTo;
+		}
 	for (const c of PRE_ISO)
 		for (const area of c.issuers)
 			periods.set(area, [
@@ -308,7 +343,8 @@ const UNIT_FIXES: Record<string, Record<string, CurrencyId>> = {
 	// BIS labels Sierra Leone's series SLL, but the values match SLE (as WB's do).
 	'bis-fx': { SL: 'SLE' },
 	// WB's Turkmenistan series (1996–2001) is in TMM, not restated into TMT like most.
-	'wb-fx': { TM: 'TMM' }
+	// Its Venezuelan series stops in 2017, still in VEF.
+	'wb-fx': { TM: 'TMM', VE: 'VEF' }
 };
 
 /**
@@ -330,6 +366,14 @@ const AREA_UNITS: {
 		unit: 'RHD',
 		scale: 1000,
 		note: 'All sources restate pre-1980 Rhodesian rates in the 2006 Zimbabwe dollar, which removed three zeros (ISO 4217 Amendment No. 133, 2006): multiplied by 1,000 to get Rhodesian dollars, then converted to the currency in use at the lineage ratio.'
+	},
+	{
+		area: 'ZW',
+		from: 1980,
+		until: 2007,
+		unit: 'X-ZWN',
+		scale: 1,
+		note: 'All sources give Zimbabwe’s rates up to 2007 in the second dollar, which removed three zeros in August 2006; converted to the currency in use at the lineage ratio.'
 	},
 	{
 		area: 'ZM',
@@ -369,7 +413,7 @@ function ingestFx(
 			}
 			continue;
 		}
-		if (deferred(area) && DEFERRED_FROM[area] === undefined) continue;
+		if (deferred(area) && !partlyDeferred(area)) continue;
 		const plan = planUnits(
 			source,
 			area,
@@ -818,19 +862,22 @@ function toSeries(points: Points): AnnualSeries | undefined {
 
 async function main() {
 	console.log('Loading sources…');
-	const [wbFx, wbCpi, wbGdp, bFx, bCpi, cFx, cInfl, ecu, hicp, iFx, weo] = await Promise.all([
-		worldBank('PA.NUS.FCRF'),
-		worldBank('FP.CPI.TOTL'),
-		worldBank('NY.GDP.MKTP.CD'),
-		bisFx(),
-		bisCpi(),
-		clioFx(),
-		clioInflation(),
-		eurostatEcu(),
-		eurostatHicp(),
-		imfFx(),
-		imfWeoCpi()
-	]);
+	const [wbFx, wbDec, wbCpi, wbGdp, bFx, bCpi, cFx, cInfl, ecu, hicp, iFx, weo] = await Promise.all(
+		[
+			worldBank('PA.NUS.FCRF'),
+			worldBank('PA.NUS.ATLS'),
+			worldBank('FP.CPI.TOTL'),
+			worldBank('NY.GDP.MKTP.CD'),
+			bisFx(),
+			bisCpi(),
+			clioFx(),
+			clioInflation(),
+			eurostatEcu(),
+			eurostatHicp(),
+			imfFx(),
+			imfWeoCpi()
+		]
+	);
 
 	// FX, in priority order (lower wins). Each source's documented convention is the default
 	// for planUnits(), which then checks it against the data.
@@ -849,8 +896,11 @@ async function main() {
 	// Its label is trusted over smoothness checks (a smooth series only shows one unit is used
 	// throughout; the label says which).
 	// README §6.3 rates BIS exchange rates A from 1960; earlier ones are back data (B).
+	// The label says VEF for Venezuela throughout, but from 2018 the values are in the unit of the time.
 	ingestFx(
-		bFx,
+		bFx.map((o) =>
+			o.area === 'VE' && o.year >= 2018 ? { ...o, unit: currencyOf('VE', o.year)!.id } : o
+		),
 		'bis-fx',
 		2,
 		(o) => (o.year >= 1960 ? 'A' : 'B'),
@@ -877,22 +927,35 @@ async function main() {
 	// percent, and mixing the two conventions skews cross rates (GBP→AUP in 1949).
 	ingestFx(
 		fedFx(),
-		'fed-bms',
+		'fed-bms-1941-1970',
 		1.5,
 		(o) => (FED_WEAKER.has(`${o.area}:${o.year}`) ? 'B' : 'A'),
 		() => false,
 		{ detect: false }
 	);
 	// Federal Reserve table 173 (1943) for the two Reichsmark years Clio Infra gets wrong (FX_EXCLUDE).
-    // Rated B: 1924 joins paper-mark and reichsmark quotations,
-    // and 1941 covers only the first half of the year.
+	// Rated B: 1924 joins paper-mark and reichsmark quotations,
+	// and 1941 covers only the first half of the year.
 	ingestFx(
 		fed1943Fx(),
-		'fed-bms-1943',
+		'fed-bms-1914-1941',
 		1.5,
 		() => 'B',
 		() => false,
 		{ detect: false }
+	);
+	// The World Bank's alternative conversion factors, where the official average is nominal, covers
+	// part of the year or mixes two units (the others' values are excluded, FX_EXCLUDE). In the
+	// latest unit throughout. Rated C: how each was estimated isn't published.
+	ingestFx(
+		wbDec
+			.filter((o) => DEC_YEARS[o.area]?.includes(o.year))
+			.map((o) => ({ ...o, unit: currencyOf(o.area, 2030)!.id })),
+		'wb-dec-fx',
+		1.5,
+		() => 'C',
+		() => true,
+		{ detect: false, areaUnits: false }
 	);
 	// Penn World Table market rates where the official rate was nominal (Iraq 1991–2002; the
 	// official sources' values are excluded there, FX_EXCLUDE). Rated C: partly estimated.
@@ -927,6 +990,33 @@ async function main() {
 				area: 'imf-par',
 				note: p.note
 			});
+
+	// Yugoslavia, which the databases lack from 1961 (sources/yugoslavia.ts).
+	for (const { id, year, ...r } of yugoslavFx())
+		addFx(id, year, { ...r, priority: 1.5, area: id === 'YUM' ? 'RS' : 'YU' });
+
+	// The gold mark's last months, so that 1914 isn't taken from the Papiermark's.
+	addFx('X-GM', 1914, {
+		value: BERLIN_DOLLAR_GOLD_1914,
+		source: 'reichsamt-1925',
+		tier: 'B',
+		priority: 1.5,
+		area: 'DE',
+		note: 'The average price of a dollar in Berlin from January to July.'
+	});
+	// The Papiermark's Berlin rate, the average price of a dollar (sources/germany.ts).
+	for (const [y, value] of Object.entries(BERLIN_DOLLAR))
+		addFx('X-PM', Number(y), {
+			value,
+			source: 'reichsamt-1925',
+			tier: 'B',
+			priority: 1.5,
+			area: 'DE',
+			note:
+				y === '1914'
+					? 'The average price of a dollar in Berlin from August to December.'
+					: 'The average price of a dollar in Berlin, from monthly averages.'
+		});
 
 	// Curated exclusions: values wrong in the source. Applied before the Clio check below, so
 	// a known-bad Clio year doesn't count against Clio's other years.
@@ -1064,7 +1154,7 @@ async function main() {
 			pts.set(y, {
 				value: t.value * p.ratio,
 				source: t.source,
-				tier: worstTier([t.tier, 'B']),
+				tier: worstTier([t.tier, p.tier ?? 'B']),
 				note: `${p.note} ${citeText(p.cite)}`
 			});
 		}
@@ -1084,7 +1174,7 @@ async function main() {
 	/** Breaks declared by CPI_SPLITS (curation.ts), on top of CPI_BREAKS. */
 	const curatedBreaks = new Map<EconomyId, number[]>();
 	for (const e of economies) {
-		if (e === 'EA' || (deferred(e) && DEFERRED_FROM[e] === undefined)) continue;
+		if (e === 'EA' || (deferred(e) && !partlyDeferred(e))) continue;
 		const base: Points = new Map();
 		for (const [y, v] of wbC.get(e) ?? []) base.set(y, { value: v, source: 'wb-cpi', tier: 'A' });
 		const bis = bisC.get(e);
@@ -1096,8 +1186,7 @@ async function main() {
 		}
 		// An economy no database covers: a yearbook run marked `seed` is the base, extended below.
 		// Deferred years go first, so they neither block the seed nor anchor a chain through them.
-		if (DEFERRED_FROM[e] !== undefined)
-			for (const y of [...base.keys()]) if (deferred(e, y)) base.delete(y);
+		if (partlyDeferred(e)) for (const y of [...base.keys()]) if (deferred(e, y)) base.delete(y);
 		const seed = YEARBOOK_CPI.find((x) => x.area === e && x.seed);
 		if (seed && !base.size)
 			for (const [y, v] of Object.entries(seed.values))
@@ -1157,8 +1246,8 @@ async function main() {
 				(y) => (y < lo ? loNote : hiNote)
 			);
 		}
-		// A run before a break (CPI_BREAKS), not chained to the main series: the yearbook's
-		// values, extended with Clio Infra's rates within the years `separate` allows.
+		// A run before the main series, kept apart by a break (CPI_BREAKS) or chained to it: the
+		// yearbook's values, extended with Clio Infra's rates within the years `separate` allows.
 		for (const yb of YEARBOOK_CPI.filter((x) => x.area === e && x.separate)) {
 			const [from, to] = yb.separate!;
 			const name = SHORT[yb.source];
@@ -1185,25 +1274,64 @@ async function main() {
 							.filter(Boolean)
 							.join(' ')
 					});
-			const note = (side: string) =>
-				`Extended year by year with Clio Infra's annual inflation rates from the ${side} of ${name}'s index (Clio Infra follows the same index where both have data).`;
-			for (let y = ys[0]!; y > from && clio?.has(y); y--)
+			const note = (side: string, assumed: boolean) =>
+				`Extended year by year with Clio Infra's annual inflation rates from the ${side} of ${name}'s index (Clio Infra follows the same index where both have data).` +
+				(assumed
+					? ' Clio Infra is blank this year; taken as 0% inflation between calm neighbouring years.'
+					: '');
+			// Clio's rate for `y`; a single blank between calm years is 0% (as in the main series).
+			const rate = (y: number): { r: number; assumed: boolean } | undefined => {
+				const r = clio?.get(y);
+				if (r !== undefined) return { r, assumed: false };
+				const a = clio?.get(y - 1);
+				const b = clio?.get(y + 1);
+				return a !== undefined &&
+					b !== undefined &&
+					Math.abs(a) <= CALM_INFLATION &&
+					Math.abs(b) <= CALM_INFLATION
+					? { r: 0, assumed: true }
+					: undefined;
+			};
+			const tierOf = (y: number, assumed: boolean): Tier => (assumed || y < 1900 ? 'C' : 'B');
+			// Years another separate entry for this economy supplies are left to it (Budapest
+			// 1925–29 from the 1931/32 yearbook, not Clio's rates).
+			const claimed = new Set(
+				YEARBOOK_CPI.filter((x) => x.area === e && x.separate && x !== yb).flatMap((x) =>
+					Object.keys(x.values).map(Number)
+				)
+			);
+			for (let y = ys[0]!; y > from; y--) {
+				const g = rate(y);
+				if (!g || claimed.has(y - 1)) break;
 				base.set(y - 1, {
-					value: base.get(y)!.value / (1 + clio.get(y)! / 100),
+					value: base.get(y)!.value / (1 + g.r / 100),
 					source: 'clio-cpi',
-					tier: 'B',
-					note: note('start')
+					tier: tierOf(y - 1, g.assumed),
+					note: note('start', g.assumed)
 				});
-			for (let y = ys.at(-1)! + 1; y <= to && clio?.has(y); y++)
+			}
+			for (let y = ys.at(-1)! + 1; y <= to; y++) {
+				const g = rate(y);
+				if (!g || claimed.has(y)) break;
 				base.set(y, {
-					value: base.get(y - 1)!.value * (1 + clio.get(y)! / 100),
+					value: base.get(y - 1)!.value * (1 + g.r / 100),
 					source: 'clio-cpi',
-					tier: 'B',
-					note: note('end')
+					tier: tierOf(y, g.assumed),
+					note: note('end', g.assumed)
 				});
+			}
 		}
 		// Gaps no other source fills: the IMF World Economic Outlook (1980 on).
-		const weoE = weoC.get(e);
+		const weoE =
+			weoC.get(e) &&
+			new Map([...weoC.get(e)!].filter(([y]) => !partlyDeferred(e) || !deferred(e, y)));
+		if (weoE && WEO_TAIL.includes(e)) {
+			const end = Math.max(...base.keys());
+			const scale = base.get(end)!.value / weoE.get(end)!;
+			const note = `${SHORT[base.get(end)!.source]} stops in ${end}; extended with ${SHORT['imf-weo']}’s index, chained at ${end}.`;
+			for (const [y, v] of weoE)
+				if (y > end) base.set(y, { value: v * scale, source: 'imf-weo', tier: 'B', note });
+		}
 		// Djibouti's 1990s figures are an expatriate index (IMF Country Report 96/44): a proxy.
 		const expat = (y: number) => e === 'DJ' && y < 2000;
 		if (weoE && base.size)
@@ -1293,8 +1421,7 @@ async function main() {
 					});
 			}
 		}
-		if (DEFERRED_FROM[e] !== undefined)
-			for (const y of [...base.keys()]) if (deferred(e, y)) base.delete(y);
+		if (partlyDeferred(e)) for (const y of [...base.keys()]) if (deferred(e, y)) base.delete(y);
 		repairCpi(e, base);
 		doubtCpi(e, base);
 		const splits = splitCpi(e, base);
@@ -1415,6 +1542,7 @@ async function main() {
 		cpi,
 		deferred: HISTORY_DEFERRED,
 		deferredFrom: DEFERRED_FROM,
+		deferredUntil: DEFERRED_UNTIL,
 		notes
 	};
 

@@ -24,6 +24,78 @@ test.describe('converter (M1)', () => {
 		await expect(page).toHaveURL(/to=JPY/);
 	});
 
+	test('draws the cifrão and the cedi with the app’s own font', async ({ page }) => {
+		await page.goto('/?from=PTE&to=GHS&amount=250.5');
+		await expect(page.locator('.summary .sym').first()).toBeVisible();
+		await page.evaluate(() => document.fonts.ready);
+		// The fonts the browser really used: a sign another font also has could come from that one.
+		const cdp = await page.context().newCDPSession(page);
+		await cdp.send('DOM.enable');
+		await cdp.send('CSS.enable');
+		const fontsOf = async (selector: string) => {
+			const { root } = await cdp.send('DOM.getDocument');
+			const { nodeIds } = await cdp.send('DOM.querySelectorAll', {
+				nodeId: root.nodeId,
+				selector
+			});
+			return Promise.all(
+				nodeIds.map(async (nodeId) =>
+					(await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts.map((f) => f.familyName)
+				)
+			);
+		};
+		for (const selector of ['.summary .sym', '.badge.compact'])
+			await expect(async () => {
+				const used = await fontsOf(selector);
+				expect(used.length).toBeGreaterThanOrEqual(2);
+				for (const fonts of used) expect(fonts).toContain('Chrono Derived Signs');
+			}).toPass({ timeout: 5000 });
+	});
+
+	test('goes back and forward through copied links', async ({ page }) => {
+		await page.goto('/?from=GBP&to=USD&amount=10');
+		const source = page.getByRole('button', { name: /Source currency/ });
+		await expect(source).toContainText('GBP');
+		await page.getByLabel('Amount in British Pound').fill('20');
+		await copyLink(page);
+		await expect(page).toHaveURL(/amount=20/);
+		await page.getByRole('button', { name: 'Swap source and target' }).click();
+		await copyLink(page);
+		await expect(page).toHaveURL(/from=USD&to=GBP/);
+
+		await page.goBack();
+		await expect(source).toContainText('GBP');
+		await expect(page.getByLabel('Amount in British Pound')).toHaveValue('20');
+		await page.goBack();
+		await expect(page).toHaveURL(/amount=10$/);
+		await expect(page.getByLabel('Amount in British Pound')).toHaveValue('10');
+		await page.goForward();
+		await page.goForward();
+		await expect(source).toContainText('USD');
+		// After a reload too, and without adding entries of its own.
+		await page.reload();
+		await expect(source).toContainText('USD');
+		await page.goBack();
+		await expect(source).toContainText('GBP');
+		await expect(page.getByLabel('Amount in British Pound')).toHaveValue('20');
+	});
+
+	test('goes back to the first page, whose address names no conversion', async ({ page }) => {
+		await page.goto('/');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		const target = page.getByRole('button', { name: /Target currency/ });
+		await target.click();
+		const search = page.getByRole('combobox', { name: 'Search currencies' });
+		await search.fill('yen');
+		await search.press('Enter');
+		await copyLink(page);
+		await page.goBack();
+		await expect(page).not.toHaveURL(/to=/);
+		await expect(target).toContainText('EUR');
+		await page.goForward();
+		await expect(target).toContainText('JPY');
+	});
+
 	test('supports editing the target amount and swapping', async ({ page }) => {
 		await page.goto('/?from=GBP&to=USD&amount=10');
 		// The prerendered page is USD→EUR until hydration applies the URL; wait for it.
@@ -118,7 +190,7 @@ test.describe('time dimension (M2)', () => {
 	});
 
 	test('switches calculation method (F9)', async ({ page }) => {
-		await page.goto('/?from=USD&fromYear=1990&to=JPY&toYear=2020&amount=100');
+		await page.goto('/?from=USD&fromYear=1990&to=JPY&toYear=2020&amount=100&method=itc');
 		const before = await page.locator('.summary strong').innerText();
 		await expect(page.getByText(/The other method gives/)).toBeVisible();
 		await page.getByRole('radio', { name: 'Convert, then inflate' }).check();
@@ -206,14 +278,35 @@ test.describe('time dimension (M2)', () => {
 	});
 
 	test('explains deferred and unavailable conversions', async ({ page }) => {
-		await page.goto('/?from=ZWL&fromYear=2010&to=USD&amount=100');
-		await expect(page.locator('.result')).toContainText(/high-inflation work planned for M6/);
+		await page.goto('/?from=ZWR&fromYear=2008&to=USD&amount=100');
+		await expect(page.locator('.result')).toContainText(
+			/hyperinflation of 2008 needs monthly data/
+		);
 		await page.goto('/?from=EUR&fromYear=1970&to=USD&amount=100');
 		await expect(page.locator('.result')).toContainText(/wasn’t in use in 1970/);
+		// The Zimbabwean dollar of 2019 reused the code of the one abandoned in 2009.
+		await page.goto('/?from=ZWL&fromYear=2010&to=USD&amount=100');
+		await expect(page.locator('.result')).toContainText(/wasn’t in use in 2010/);
 	});
 });
 
 test.describe('review fixes', () => {
+	test('pins currencies with crowded histories without breaking the page', async ({ page }) => {
+		const errors: string[] = [];
+		page.on('pageerror', (e) => errors.push(String(e)));
+		// Several changeovers, symbol changes and repegs, some in the same year.
+		for (const q of [
+			'from=RUB&fromYear=1995',
+			'from=TRY&fromYear=1990',
+			'from=BYN&fromYear=2010'
+		]) {
+			await page.goto(`/?${q}&to=USD`);
+			await page.waitForSelector('html[data-hydrated]');
+			await expect(page.locator('.summary')).toBeVisible();
+		}
+		expect(errors).toEqual([]);
+	});
+
 	test('marks changeovers and fixed-rate changes on the year slider', async ({ page }) => {
 		await page.goto('/?from=TRY&fromYear=1990&to=USD');
 		await page.waitForSelector('html[data-hydrated]');
@@ -224,9 +317,7 @@ test.describe('review fixes', () => {
 			'1,000,000 TRL became 1 TRY'
 		);
 		await page.keyboard.press('Escape');
-		await expect(
-			pin.getByRole('button', { name: 'Fixed rate changed: which years' })
-		).toBeVisible();
+		await expect(pin.getByRole('button', { name: 'Repeg: which years' })).toBeVisible();
 		// The symbol of the year: YTL in 2006, before TL and ₺.
 		await page.goto('/?from=TRY&fromYear=2006&to=USD&amount=100');
 		await page.waitForSelector('html[data-hydrated]');

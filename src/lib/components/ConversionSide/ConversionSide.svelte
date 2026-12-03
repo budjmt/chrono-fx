@@ -3,7 +3,7 @@
 	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
 	import type { Currency, Year } from '#lib/domain/types.js';
 	import { currencySymbol } from '#lib/format/currency.js';
-	import { symbolPattern } from '#lib/format/number.js';
+	import { signPosition } from '#lib/format/number.js';
 
 	interface Props {
 		id: string;
@@ -59,7 +59,10 @@
 	const symbol = $derived(currencySymbol(currency, year));
 	/** The symbol's drawn width, so the amount starts just past it, whatever its script. */
 	let symbolWidth = $state(0);
-	const symbolAfter = $derived(!symbolPattern(locale, currency?.iso).before);
+	// As the currency's home writes it, else as the reader's locale does.
+	const symbolAfter = $derived(
+		(currency?.notation?.position ?? signPosition(locale).position) === 'after'
+	);
 </script>
 
 <section
@@ -80,6 +83,7 @@
 		<label class="visually-hidden" for="{id}-amount">{amountLabel}</label>
 		{#if symbol}<span
 				class="symbol"
+				class:drawn-sign={!!currency?.drawn}
 				class:after={symbolAfter}
 				aria-hidden="true"
 				bind:offsetWidth={symbolWidth}

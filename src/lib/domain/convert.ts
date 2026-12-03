@@ -53,10 +53,31 @@ function deferredReason(ctx: ConversionContext, id: CurrencyId): Fail | undefine
 	const economy = c?.economy;
 	const message = economy && ctx.history?.deferred[economy];
 	if (!message) return undefined;
-	// A deferral can start partway through (Zimbabwe from 1980): earlier currencies are fine.
+	// A deferral can cover only some years (Zimbabwe 2008–2018): currencies outside them are fine.
 	const from = ctx.history?.deferredFrom?.[economy];
 	if (from !== undefined && (c?.validTo ?? Infinity) <= from) return undefined;
+	const until = ctx.history?.deferredUntil?.[economy];
+	if (until !== undefined && (c?.validFrom ?? -Infinity) > until) return undefined;
 	return { ok: false, reason: 'deferred', currency: id, message };
+}
+
+/**
+ * Why the lineage stops at `id`: a link from here that isn't for converting may lead into a
+ * deferred currency (YUN onwards from YUD; the 1994 dinar back from YUM).
+ */
+function blockedBy(
+	ctx: ConversionContext,
+	id: CurrencyId,
+	direction: 'forward' | 'back'
+): Fail | undefined {
+	const own = deferredReason(ctx, id);
+	if (own) return own;
+	for (const l of ctx.lineage?.links ?? []) {
+		if (!l.informational || (direction === 'forward' ? l.from : l.to) !== id) continue;
+		const d = deferredReason(ctx, direction === 'forward' ? l.to : l.from);
+		if (d) return d;
+	}
+	return undefined;
 }
 
 /** The currency in use at `when` that `id` turns into (or came from), with unit steps. */
@@ -73,7 +94,19 @@ function resolveAt(
 	if (!ctx.lineage || !ctx.history) return { ok: false, reason: 'history-loading' };
 	if (!c) return { ok: false, reason: 'unknown-currency', currency: id };
 	const r = ctx.lineage.resolve(id, when, prefer);
-	if (!r.ok) return { ok: false, reason: 'not-in-use', currency: id, year: yearOf(when, ctx) };
+	if (!r.ok) {
+		const year = yearOf(when, ctx);
+		const direction = year > (c.validTo ?? Infinity) ? 'forward' : 'back';
+		let end = id;
+		for (let guard = 0; guard < 50; guard++) {
+			const link = ctx.lineage.next(end, direction, prefer);
+			if (!link) break;
+			end = direction === 'forward' ? link.to : link.from;
+		}
+		return (
+			blockedBy(ctx, end, direction) ?? { ok: false, reason: 'not-in-use', currency: id, year }
+		);
+	}
 	return { ok: true, id: r.id, steps: r.steps };
 }
 
@@ -151,7 +184,15 @@ function travel(
 			break;
 		}
 		const link = lineage.next(cur, direction, prefer);
-		if (!link) return { ok: false, reason: 'not-in-use', currency: start, year: y2 };
+		if (!link)
+			return (
+				blockedBy(ctx, cur, direction) ?? {
+					ok: false,
+					reason: 'not-in-use',
+					currency: start,
+					year: y2
+				}
+			);
 		const at = Math.min(hi, Math.max(lo, linkYear(link)));
 		seg.to = at;
 		seg.links.push({ link, direction });
@@ -187,7 +228,8 @@ function travel(
 		if (a !== b) {
 			const deferred = history.deferred[s.economy];
 			const deferredFrom = history.deferredFrom?.[s.economy] ?? -Infinity;
-			if (deferred && Math.max(a, b) >= deferredFrom)
+			const deferredUntil = history.deferredUntil?.[s.economy] ?? Infinity;
+			if (deferred && Math.max(a, b) >= deferredFrom && Math.min(a, b) <= deferredUntil)
 				return { ok: false, reason: 'deferred', currency: s.currency, message: deferred };
 			const r = priceRatio(history, s.economy, a, b);
 			if (!r.ok)
