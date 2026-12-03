@@ -24,7 +24,7 @@ const OUT = resolve(root, 'static/data/rates/latest.json');
 const CATALOG = resolve(root, 'static/data/core/catalog.json');
 const MIN_COVERAGE = 0.8;
 const opts = {
-	headers: { 'user-agent': 'temporal-currency-converter (rates snapshot script)' },
+	headers: { 'user-agent': 'chrono-fx (rates snapshot script)' },
 	timeoutMs: 30_000
 };
 

@@ -6,7 +6,7 @@ test.describe('converter (M1)', () => {
 
 	test('shows a default conversion', async ({ page }) => {
 		await page.goto('/');
-		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Temporal Currency Converter');
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('ChronoFX');
 		await expect(page.getByLabel('Amount in US Dollar')).toHaveValue('100');
 		await expect(page.getByLabel('Amount in Euro')).not.toHaveValue('');
 		await expect(page.getByText(/^Rates: /)).toBeVisible();

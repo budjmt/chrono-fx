@@ -530,7 +530,7 @@
 {/snippet}
 
 <svelte:head>
-	<title>Temporal Currency Converter</title>
+	<title>ChronoFX</title>
 	<!-- One small image holds every currency icon; fetch it with the page, not after. -->
 	<link rel="preload" as="image" type="image/webp" href={SPRITE_URL} />
 </svelte:head>
@@ -540,7 +540,7 @@
 		<p class="kicker" aria-hidden="true">
 			<span>Reference</span><span>/</span><span>Exchange</span>
 		</p>
-		<h1>Temporal Currency Converter</h1>
+		<h1>ChronoFX</h1>
 		<p class="tagline">Convert money between currencies and across time.</p>
 		<nav class="tools" aria-label="Tools">
 			<button type="button" onclick={() => browse(conv.edited)}>

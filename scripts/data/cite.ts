@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const WIKI_CACHE = resolve(root, '.cache/sources/wiki');
 
+const USER_AGENT = 'chrono-fx (citation check)';
+
 export interface Citation {
 	/** Human-readable reference, e.g. Wikipedia, “Sri Lanka”. */
 	citation: string;
@@ -139,7 +141,7 @@ export async function fetchMissing(cites: Citation[]): Promise<void> {
 	for (const d of new Set(cites.map((c) => c.doc).filter((d): d is DocId => !!d))) {
 		if (existsSync(docFile(d))) continue;
 		const res = await fetch(DOCS[d].text, {
-			headers: { 'user-agent': 'temporal-currency-converter (citation check)' }
+			headers: { 'user-agent': USER_AGENT }
 		});
 		if (!res.ok) throw new Error(`${d}: HTTP ${res.status}`);
 		writeFileSync(docFile(d), await res.text());
@@ -165,7 +167,7 @@ export async function fetchMissing(cites: Citation[]): Promise<void> {
 		let res: Response | undefined;
 		for (let attempt = 0; attempt < 5; attempt++) {
 			res = await fetch(url, {
-				headers: { 'user-agent': 'temporal-currency-converter (citation check)' }
+				headers: { 'user-agent': USER_AGENT }
 			});
 			if (res.status !== 429 && res.status < 500) break;
 			const wait = Number(res.headers.get('retry-after')) || 30 * (attempt + 1);

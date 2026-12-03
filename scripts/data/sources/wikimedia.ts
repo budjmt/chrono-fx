@@ -12,7 +12,7 @@ import { utcDateOf } from '../../../src/lib/domain/period.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 export const CATALOG_CACHE = resolve(root, '.cache/catalog');
-const USER_AGENT = 'temporal-currency-converter (data pipeline)';
+const USER_AGENT = 'chrono-fx (data pipeline)';
 const refresh = process.argv.includes('--refresh');
 const GAP_MS = 1500;
 

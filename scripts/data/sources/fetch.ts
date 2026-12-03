@@ -9,7 +9,7 @@ import { utcDateOf } from '../../../src/lib/domain/period.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const CACHE = resolve(root, '.cache/sources');
-const USER_AGENT = 'temporal-currency-converter (data pipeline)';
+const USER_AGENT = 'chrono-fx (data pipeline)';
 const refresh = process.argv.includes('--refresh');
 
 export async function cached(

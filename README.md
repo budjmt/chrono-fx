@@ -1,4 +1,4 @@
-# Temporal Currency Converter
+# ChronoFX
 
 A web app that converts money between currencies **and across time**. "How much is 100 USD in EUR today?" is the basic case. The app also answers questions like "What were 50 Deutsche Marks in 1975 worth in today's US dollars?", "What would £20 today have been worth in 1950?", and, as a reference tool, "Roughly what was a Venetian ducat of 1500 worth in today's money?"
 
