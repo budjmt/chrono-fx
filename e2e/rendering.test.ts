@@ -50,8 +50,9 @@ async function sign(page: Page, text: string, className = ''): Promise<[number, 
 			el.className = className!;
 			el.textContent = text!;
 			document.body.append(el);
+			// The white shadow covers the page where the screenshot rounds a fractional width up.
 			el.style.cssText =
-				'position:fixed;inset:0 auto auto 0;z-index:9999;padding:40px;background:#fff;color:#000;font-size:200px;line-height:1.3;font-weight:600';
+				'position:fixed;inset:0 auto auto 0;z-index:9999;padding:40px;background:#fff;box-shadow:0 0 0 4px #fff;color:#000;font-size:200px;line-height:1.3;font-weight:600';
 			el.style.fontFamily = getComputedStyle(el).getPropertyValue('--font');
 		},
 		[text, className]
