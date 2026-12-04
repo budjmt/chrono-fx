@@ -7,6 +7,8 @@
  * fillGaps), so only year-on-year movements matter, not the base.
  */
 import { yearMean } from '../monthly.js';
+import { AUSTRIA_CPI } from './oenb-cpi.js';
+import { seemhn } from './seemhn.js';
 import { YU_PRICES } from './hyperinflations.js';
 import type { Tier } from '../../../src/lib/domain/types.js';
 
@@ -28,7 +30,9 @@ export interface YearbookCpi {
 		| 'reichsamt-1925'
 		| 'bundesbank-ppe'
 		| 'marton-2012'
-		| 'panic-2023';
+		| 'panic-2023'
+		| 'oenb-cpi'
+		| 'seemhn';
 	/** Years whose database values are dropped in favour of the yearbook's, and why. */
 	replaces?: [number, number];
 	replaced?: string;
@@ -59,7 +63,77 @@ export interface YearbookCpi {
 const EGYPT_REPLACED =
 	'Replaces Clio Infra’s figures, which follow this index to 1920 and from 1939 but fall far below it in between (86 against 148 in 1930, on 1914 = 100).';
 
+/** Bulgaria: retail prices to 1912, the market index to 1922, then the cost of living, chained. */
+function bulgaria(): Record<number, number> {
+	const [retail, market, living] = [seemhn('BG5C_A'), seemhn('BG5D_A'), seemhn('BG5A_A')];
+	const toMarket = market[1912]! / retail[1912]!;
+	const toLiving = living[1922]! / market[1922]!;
+	return Object.fromEntries([
+		...Object.entries(retail).map(([y, v]) => [y, v * toMarket * toLiving]),
+		...Object.entries(market)
+			.filter(([y]) => Number(y) > 1912 && Number(y) < 1922)
+			.map(([y, v]) => [y, v * toLiving]),
+		...Object.entries(living)
+	]);
+}
+
 export const YEARBOOK_CPI: YearbookCpi[] = [
+	{
+		area: 'AT',
+		source: 'oenb-cpi',
+		where: 'table 6',
+		values: AUSTRIA_CPI,
+		separate: [1800, 1960],
+		replaces: [1937, 1959],
+		replaced:
+			'Replaces figures up to 5% off in single years around 1950, and 9% over the whole time.',
+		tier: (y) => (y < 1820 || (y > 1914 && y < 1925) || (y > 1938 && y < 1948) ? 'C' : 'B'),
+		scope: (y) =>
+			y < 1820
+				? 'Based on the price of silver: the only measure of what paper money bought.'
+				: (y > 1914 && y < 1925) || (y > 1938 && y < 1948)
+					? 'Official retail prices, which rationing held below what many people paid.'
+					: undefined
+	},
+	{
+		area: 'GR',
+		source: 'seemhn',
+		where: 'table GR 5.1_A, the cost of living',
+		values: seemhn('GR5A_A'),
+		separate: [1914, 1941],
+		tier: () => 'B'
+	},
+	{
+		area: 'BG',
+		source: 'seemhn',
+		where: 'table BG 5_A',
+		values: bulgaria(),
+		separate: [1887, 1941],
+		tier: (y) => (y < 1922 ? 'C' : 'B'),
+		scope: (y) =>
+			y <= 1912
+				? 'Retail prices of 98 goods, chained at 1912.'
+				: y < 1922
+					? 'The general index of market prices, chained at 1912 and 1922.'
+					: 'The cost of living in 12 towns.'
+	},
+	{
+		area: 'RO',
+		source: 'seemhn',
+		where: 'table RO 5_A, retail prices',
+		values: seemhn('RO5A_A'),
+		separate: [1921, 1941],
+		tier: () => 'C',
+		scope: () => 'Bucharest only: food, other goods and fuel.'
+	},
+	{
+		area: 'AL',
+		source: 'seemhn',
+		where: 'table AL 5_A, retail prices',
+		values: seemhn('AL5B_A'),
+		separate: [1928, 1937],
+		tier: () => 'C'
+	},
 	{
 		// Yearly averages of the official monthly retail index (previous month = 100), chained from
 		// December 1989 = 1: 1.8263 in 1990 and 3.9738 in 1991. Their ratio, 2.176, is the official
@@ -603,7 +677,11 @@ export const EXPAT =
  *     joined below (CPI_JOINS).
  */
 export const CPI_BREAKS: Record<string, number[]> = {
+	AL: [1989],
+	BG: [1980],
+	GR: [1944],
 	IQ: [1990],
+	RO: [1970],
 	DJ: [1989],
 	ZW: [2009]
 };

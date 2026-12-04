@@ -5,7 +5,7 @@
 
 <!-- What the A–D badges mean and where each level is applied (README §6.3). -->
 <details class="guide" id="reliability">
-	<summary>What the reliability levels mean</summary>
+	<summary>Reliability levels</summary>
 	<div class="body">
 		<p class="intro">
 			Every value, currency change and adjustment carries a level. A conversion takes the lowest

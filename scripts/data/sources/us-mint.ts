@@ -1,0 +1,78 @@
+/**
+ * Currencies that were silver coins, from what silver was worth: the US Mint's yearly value of the
+ * silver dollar's 371¼ grains (24.0566 g) at the average price of silver, in gold dollars (Annual
+ * Report of the Director of the Mint for 1912, table 17, p. 102; read from the page image). It is applied
+ * through the pound, which was gold throughout, because US dollars were paper from 1862 to 1878.
+ */
+import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
+import { citeText, wiki, type Citation } from '../cite.js';
+
+const FROM = 1837;
+const DOLLAR = [
+	...[1.009, 1.008, 1.023, 1.023, 1.018, 1.007, 1.003, 1.008, 1.004, 1.005, 1.011, 1.008, 1.013],
+	...[1.018, 1.034, 1.025, 1.042, 1.042, 1.039, 1.039, 1.046, 1.039, 1.052, 1.045, 1.031, 1.041],
+	...[1.04, 1.04, 1.035, 1.036, 1.027, 1.025, 1.024, 1.027, 1.025, 1.022, 1.00368, 0.98909],
+	...[0.96086, 0.90039, 0.92958, 0.89222, 0.86928, 0.88564, 0.87575, 0.87833, 0.85754, 0.85904],
+	...[0.82379, 0.76931, 0.75755, 0.72683, 0.72325, 0.80927, 0.76416, 0.67401, 0.60351, 0.49097],
+	...[0.50587, 0.52257, 0.46745, 0.4564, 0.46525, 0.47958, 0.46093, 0.40835, 0.4196, 0.44763],
+	...[0.472, 0.52353, 0.51164, 0.41371, 0.40234, 0.41825, 0.41709]
+];
+const DOLLAR_GRAMS = 24.0566;
+const GOLD_DOLLARS_PER_POUND = 4.8665;
+
+const COINS: {
+	id: CurrencyId;
+	years: [number, number][];
+	/** Pure silver in one unit. */
+	grams: number;
+	cite: Citation;
+}[] = [
+	{
+		id: 'MXP',
+		years: [
+			[1858, 1885],
+			[1888, 1898]
+		],
+		grams: 24.44,
+		cite: wiki(
+			'Mexican peso',
+			'The post-independence silver peso contained 27.07 grams of 90.3% fine silver (24.44 g fine)'
+		)
+	},
+	{
+		id: 'ECS',
+		years: [[1884, 1898]],
+		grams: 22.5,
+		cite: wiki('Ecuadorian sucre', 'The sucre was tied to 22.5 g of fine silver')
+	},
+	{
+		id: 'HKD',
+		years: [[1895, 1911]],
+		grams: 24.44,
+		cite: wiki(
+			'Hong Kong dollar',
+			'of the same value and similar likeness to their Spanish/Mexican counterparts'
+		)
+	}
+];
+
+export const SILVER_FX = COINS.flatMap(({ id, years, grams, cite }) =>
+	years.flatMap(([from, to]) =>
+		Array.from({ length: to - from + 1 }, (_, i) => {
+			const year = from + i;
+			const dollar = DOLLAR[year - FROM];
+			if (!dollar) throw new Error(`US Mint: no silver value for ${year}`);
+			return {
+				id,
+				to: 'GBP',
+				year,
+				ratio: GOLD_DOLLARS_PER_POUND / ((dollar * grams) / DOLLAR_GRAMS),
+				source: 'us-mint-1912' as const,
+				tier: 'C' as Tier,
+				note: `Worked out from the silver in it, ${grams} g, at the year’s average price of silver (US Mint), and the pound’s rate to the dollar. ${citeText(cite)}`
+			};
+		})
+	)
+);
+/** For `pnpm data:citations`. */
+export const SILVER_CITES = COINS.map(({ id, cite }) => ({ label: `us-mint ${id}`, cite }));

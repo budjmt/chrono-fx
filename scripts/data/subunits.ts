@@ -6,6 +6,7 @@
  */
 import type { Currency, CurrencySubunit, Details } from '../../src/lib/domain/types.js';
 import { factbook, wiki, type Citation } from './cite.js';
+import { OLDER_SUBUNITS } from './older-currencies.js';
 import { plainWikitext, type Infobox } from './sources/wikimedia.js';
 
 /** "{{frac|1|100}}", "{{Fraction|100}}", "<sup>1</sup>⁄<sub>20</sub>": how many make one. */
@@ -169,6 +170,17 @@ const CENTIMES = {
  * Angolan kwanza of 1977 had lwei; the infobox gives today's cêntimos).
  */
 export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Citation }> = {
+	...Object.fromEntries(
+		Object.entries(OLDER_SUBUNITS).map(([id, { units, cite }]) => [
+			id,
+			{
+				units: units.map(({ name, per, plural, years }) =>
+					unit(per, name, plural, undefined, years ? { years } : {})
+				),
+				cite
+			}
+		])
+	),
 	AOK: {
 		units: [unit(100, 'lwei')],
 		cite: wiki('Angolan kwanza', 'which was then subdivided into 100 lwei')

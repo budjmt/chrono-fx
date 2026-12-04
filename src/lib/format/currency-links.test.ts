@@ -28,7 +28,7 @@ describe('currencies named in text', () => {
 		]);
 		expect(found('the pound sterling, the Polish złoty and forints')).toEqual([
 			'pound sterling=GBP',
-			'Polish złoty=PLN',
+			'złoty=PLN',
 			'forints=HUF'
 		]);
 	});

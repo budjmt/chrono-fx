@@ -374,6 +374,38 @@ University Library (`https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/…`, 
 - All rated C: nobody could freely change these currencies. The UN Digital Library, the first choice for the UN's own
   yearbooks, now answers scripts with a bot check, so it wasn't used.
 
+### Data backlog, eighth pass (2026-12-04)
+
+West Germany's parity tables (editions 1955, 1961, 1962 and 1967) compared with ours: about 2,000 currency-years, of which 1,598
+were within 2%. Most others were years with a change, or parities nobody traded at. The rest led to a second
+comparison, with every official rate in Reinhart and Rogoff's workbook (1946–98) across redenominations, and one of the
+World Bank with the BIS and the UN. They turned up faults in the databases, not only in single years:
+
+- **Brazil 1960–93 was 19% too high, rated A.** The IMF's series is 1.19 times the BIS's and Reinhart and Rogoff's in every year,
+  and the World Bank and the UN repeat it. The CIA _World Factbook 1990_ prints 2.83392 novos cruzados for 1989 (the
+  World Bank: 3.37), 0.26238 for 1988, 0.03923 for 1987, 0.01366 for 1986 and 0.00620 for 1985. Scaled back by the
+  1989 figure (`UNIT_RESTATEMENTS`), the other four come out right. The cause is unknown. 1994 mixes both and is the BIS's. With the
+  yearly rate right, the months of 1981–94 now come from the BIS, whose March 1986 is the Cruzado Plan's 13.8.
+- **Mali 1962–67 was half as valuable as it should be.** The World Bank gives CFA francs, which the build converted at 1984's two to
+  one, but the Malian franc was at par until 4 May 1967 (Wikipedia; the yearbook has 0.405 US cents at the end of 1966).
+- **Canada 1945 and 1950 were upside down.** The BIS has US dollars per Canadian dollar until September 1950. Now 1.10 (Federal
+  Reserve, official; its free rate is 1.105) and 1.089 (the IMF).
+- **The IMF's 1950–56 "period averages" are year-end rates for some countries.** Korea has 180 hwan for 1953, set in
+  December, and 500 for 1955, from August; Bolivia 1956 has December's rate (about 7,750) where it was 190 until then. Also Peru,
+  Iceland 1950, Ecuador 1950, Lebanon, Venezuela (3.20–3.75 around a fixed 3.35) and Mexico 1954 (the BIS too). Canada's is an average. Replaced by averages from Reinhart and Rogoff, the Federal Reserve or dated parities.
+- **The BIS rounds after dropping zeros.** Turkey's 2.80 to the dollar is 0.000003 new lira, so it became 3, and so did 1957–59,
+  when the average rose to 9.02. Uruguay 1957–59 and Bolivia 1957–59 too. The Argentine peso 1940–59 is also rounded (4 for about 4.2), and is left.
+- **Iran 1955–57 and Chile 1952–56:** a nominal parity, and Clio Infra's figures that fit no rate found. Now Reinhart and Rogoff's, which
+  meet the yearbook's dated parities.
+- **Filled:** the Czechoslovak koruna 1947 and 1950–52 (50 until the reform of June 1953; 1953 had been derived from the new one's),
+  the Romanian leu 1948–51 (150), and the Djibouti franc 1949–76, which now starts in 1949 rather than at independence.
+- **Ratings.** `parallelPremium` compared only figures in the same unit, so it passed over countries that redenominated (Brazil, Argentina, Chile,
+  Peru, Israel, Iceland…), and it ignored a rate between the official one and the parallel one. Both are now rated C when a dollar cost over 10%
+  more on the parallel market. Poland 1951–69, Hungary 1949–67 and Romania 1957–69 had A or B and are C, like the rest of the Eastern bloc: the rates
+  are right, but nobody could trade at them.
+
+In all: 36 new currency-years, 112 changed and 276 rated lower; prices, lineage and episodes are unchanged.
+
 ### How each source reports units (found while building M2)
 
 `scripts/data/build-history.ts` stores every exchange rate in the currency actually in use that year. The sources follow different conventions, and each one breaks its own:
@@ -473,10 +505,32 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Austro-Hungarian gulden (1754–1892) and krone (1892–1918):** rates from 1858, after the gulden became decimal (105 new to 100 old), to 1917.
   Clio Infra's pound rates keep to gulden until 1899. The krone leads to both the Austrian krone (primary) and the Hungarian korona.
 - **Austrian krone (1919–25), schilling (1925–38), Hungarian korona (1919–26):** Clio Infra's dollar rates. Those of the collapse (`FX_COLLAPSES`)
-  are rated D. 1925 (Austria) and 1926 (Hungary) mix two units and are left out. The schilling isn't joined to that of 1945: the Reichsmark came between.
+  are rated D. 1925 (Austria) and 1926 (Hungary) mix two units and are left out. The schilling wasn't joined to that of 1945 at first (see below).
 - **Imperial ruble (1704–1922):** rates 1839–1917, in silver and then credit roubles; before 1839 Clio Infra gives assignats. It isn't joined to the Soviet
   ruble, whose redenominations of 1922–24 need a source first. With no Russian prices before 1989, it converts by "convert, then inflate" or through US prices.
 - **Norwegian krone:** from 1875, not 1905 (CLDR's date is independence). 1875–1913 at par with Sweden's.
+
+### Older currencies, and sources for them (2026-12-04)
+
+56 currencies that the ISO codes and CLDR leave out (`scripts/data/older-currencies.ts`), from the Prussian thaler and the Ottoman lira to
+the interwar złoty, each with quoted dates, sub-units and links. With the new sources below, 2,951 currency-years of rates were added. No earlier rate
+changed. Nothing is linked where no stated rate joins two currencies of one name (the Baltic ones, the złoty, the yuan).
+
+- **South-East European Monetary History Network, data volume (2014)** (`sources/seemhn.ts`; workbooks at bankofalbania.org; non-commercial
+  reproduction with acknowledgement). Rates: Greece 1877–1914, Romania 1882–1914, Bulgaria 1890–1918, Serbia 1892–1913 (from the price of gold
+  coins), Albania 1927–39. Prices: Greece 1914–41, Bulgaria 1887–1941, Romania 1921–40, Albania 1928–37. Yugoslavia has only wholesale prices: not used.
+- **Austria's prices 1800–1959** (`sources/oenb-cpi.ts`): Hubmann, Jobst and Maier (2020), table 6, every year checked against the printed
+  inflation rates (table 7). They replace the earlier figures from 1937, which were up to 5% off in single years around 1950 and 9% overall. The schilling of
+  1925 is now joined to that of 1945 at 1.5, through the Reichsmark (C: only the first 150 per person were exchanged at par).
+- **Argentina 1885–98** (`sources/williams.ts`): the average gold premium, Williams (1920), pp. 62, 139 and 156.
+- **Silver coins** (`sources/us-mint.ts`): the US Mint's yearly value of silver, 1837–1911 (read from the page image), for Mexico 1858–98, Ecuador
+  1884–98 and Hong Kong 1895–1911. Within about 5% of the market where both are known. Rated C.
+- **Nicaragua 1946–87:** the IMF, and everyone who uses it, has 1.46 times the official rate (10.30 in the 1960s instead of 7.05). Reinhart and Rogoff have it right.
+- **Clio Infra, 1952–56:** Chile's and Uruguay's rates are divided by a million and a thousand million. Undone in `CLIO_UNITS`.
+- **Older runs of prices** (`CLIO_PRICE_RUNS`): China, Russia, Siam, Korea, Italy, Poland, Algeria, Cuba, Mauritius and Greece before 1914. A break keeps them apart
+  from the later index, so they compare years within the run only. Germany 1800–72 is chained; it is mostly food and swings more than twice as much as the Bundesbank's index.
+- **Bermuda, Cuba and Monaco:** the World Bank's GDP deflator, rated C.
+- **Left out:** Danzig, the gold yuan, the Spanish real; the peso and Malayan dollar under Japanese occupation.
 
 ## Gaps to plan around (M2)
 

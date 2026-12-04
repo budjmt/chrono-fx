@@ -194,3 +194,39 @@ test('a finger drags the slider, zoomed in or not, and scrolls past it', async (
 	expect(Number(await year.inputValue())).toBeLessThan(right);
 	expect(await at()).toBe(left);
 });
+
+test('the page lines up, with larger text too', async ({ page }) => {
+	const box = async (l: Locator) => (await l.boundingBox())!;
+	for (const width of [320, 360, 393, 430]) {
+		await page.setViewportSize({ width, height: 850 });
+		await ready(page, '/');
+		const side = page.locator('.side').first();
+		const actions = await box(side.locator('.actions'));
+		const pin = await box(side.locator('.pin-button'));
+		expect(Math.abs(actions.x - pin.x)).toBeLessThan(1);
+		expect(Math.abs(actions.width - pin.width)).toBeLessThan(1);
+
+		const arrow = await box(page.locator('div.direction .arrow'));
+		const card = await box(page.locator('.sides'));
+		expect(Math.abs(arrow.x + arrow.width / 2 - (card.x + card.width / 2))).toBeLessThan(1);
+
+		for (const size of ['100%', '115%', '130%']) {
+			await page.evaluate((s) => {
+				document.documentElement.style.fontSize = s;
+				document.body.style.fontSize = '1rem';
+			}, size);
+			const header = await box(page.locator('main > header'));
+			for (const b of await page.locator('.tools button').all()) {
+				const { x, width: w } = await box(b);
+				expect(x + w, `${width} at ${size}`).toBeLessThanOrEqual(header.x + header.width + 1);
+			}
+			const summary = page.locator('#reliability > summary');
+			const lines = await summary.evaluate((e) => {
+				const r = document.createRange();
+				r.selectNodeContents(e);
+				return r.getClientRects().length;
+			});
+			expect(lines, `${width} at ${size}`).toBe(1);
+		}
+	}
+});

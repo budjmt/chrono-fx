@@ -59,6 +59,12 @@ const SPRITE_QUALITY = Number(process.env.SPRITE_QUALITY ?? 60);
 export const hasCurrentFlag = (territory: string) =>
 	existsSync(resolve(FLAG_ICONS, `${territory.toLowerCase()}.svg`));
 
+/**
+ * The part of a picture to draw: one half, or a box (fractions of its width and height) around one
+ * object among several.
+ */
+export type Crop = 'left' | 'top' | { x: number; y: number; width: number; height: number };
+
 export type Plan =
 	| { kind: 'flag'; territory: string; alt: string }
 	| {
@@ -72,7 +78,7 @@ export type Plan =
 	| {
 			kind: 'coin' | 'note';
 			file: string;
-			crop?: 'left' | 'top';
+			crop?: Crop;
 			/** A single coin photographed on its own: masked to a circle. */
 			round?: boolean;
 			alt: string;
@@ -363,6 +369,17 @@ async function render(p: Plan): Promise<Buffer> {
 	if (p.crop === 'top')
 		img = sharp(
 			await img.extract({ left: 0, top: 0, width, height: Math.floor(height / 2) }).toBuffer()
+		);
+	if (typeof p.crop === 'object')
+		img = sharp(
+			await img
+				.extract({
+					left: Math.round(p.crop.x * width),
+					top: Math.round(p.crop.y * height),
+					width: Math.round(p.crop.width * width),
+					height: Math.round(p.crop.height * height)
+				})
+				.toBuffer()
 		);
 	// Drop the photo's plain background around the object.
 	const trimmed = sharp(await img.trim({ threshold: 30 }).toBuffer());

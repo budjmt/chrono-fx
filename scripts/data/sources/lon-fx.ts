@@ -42,8 +42,45 @@ interface Row {
 	weaker?: Record<number, Tier>;
 }
 
+const yearly = <T>(from: number, to: number, v: T): Record<number, T> =>
+	Object.fromEntries(Array.from({ length: to - from + 1 }, (_, i) => [from + i, v]));
+
 /** US cents per unit in New York, 1929 yearbook. */
 const CENTS_1929: (Row & { page: number })[] = [
+	// Older currencies (../older-currencies.ts).
+	{
+		id: 'X-GTP',
+		page: 231,
+		from: 1921,
+		values: [1.978, 1.808, 1.661, 1.668]
+	},
+	{ id: 'X-NIC-1912', page: 231, from: 1921, values: [98, 98.6, 99, 99, 99, 99, 99.3, 100, 100] },
+	{
+		id: 'X-CNT',
+		page: 232,
+		from: 1921,
+		values: [70.74, 74.71, 72, 72.71, 75.77, 69.12, 62.37, 64.28, 58.42]
+	},
+	{ id: 'X-NIG', page: 232, from: 1921, values: [33.6, 38, 38.4, 37.3, 40.7, 40.4, 40.1] },
+	{ id: 'X-EEM', page: 233, from: 1921, values: [0.291, 0.294, 0.29] },
+	{ id: 'X-PLZ-1924', page: 234, from: 1924, values: [19.23, 17.7], weaker: { 1924: 'C' } },
+	{ id: 'X-CSK-1919', page: 234, from: 1921, values: [1.26, 2.41, 2.96, 2.95, 2.97, 2.96, 2.96] },
+	{ id: 'X-YUD-1920', page: 234, from: 1921, values: [2.37, 1.35, 1.07, 1.28, 1.71, 1.76, 1.76] },
+	{
+		id: 'X-SUR-1924',
+		page: 234,
+		from: 1924,
+		values: [506.1, 515.2, 515, 514.9, 515, 515].map((x) => x / 10),
+		notes: Object.fromEntries(
+			[1924, 1925, 1926, 1927, 1928, 1929].map((y) => [
+				y,
+				'The table has the chervonets, of 10 roubles, and says its quotations aren’t the free market’s.'
+			])
+		),
+		weaker: Object.fromEntries(
+			[1924, 1925, 1926, 1927, 1928, 1929].map((y) => [y, y < 1926 ? 'C' : 'D'])
+		)
+	},
 	{ id: 'BOL', page: 231, from: 1921, values: [22.9, 25.9, 31.8, 29.7, 33.8, 34.1, 34.4] },
 	{ id: 'COP', page: 231, from: 1922, values: [92.4, 95.8, 98.7, 98] },
 	{ id: 'CRC', page: 231, from: 1921, values: [22.6, 23, 22.1, 24.6, 25, 25, 25] },
@@ -77,6 +114,13 @@ const CENTS_1929: (Row & { page: number })[] = [
 
 /** US cents per unit, 1942/44 yearbook, p. 207. */
 const CENTS_1940: Row[] = [
+	{
+		id: 'X-CNY-1914',
+		from: 1940,
+		values: [6, 5.31],
+		notes: { 1941: 'For part of the year.' },
+		weaker: { 1940: 'C', 1941: 'C' }
+	},
 	{ id: 'BOL', from: 1940, values: [2.56, 2.31] },
 	{ id: 'CRC', from: 1940, values: [17.79, 17.79] },
 	{ id: 'CUP', from: 1940, values: [90, 97.5] },
@@ -106,6 +150,104 @@ const CENTS_1940: Row[] = [
 
 /** Percentages of the 1929 gold parity, which is in US cents of 1929. */
 const PERCENT: (Row & { page: string; parity: number })[] = [
+	// Older currencies (../older-currencies.ts).
+	{
+		// The table has the milréis, of 1,000 réis (11.96 cents).
+		id: 'X-BRR',
+		page: '208',
+		parity: 0.01196,
+		from: 1935,
+		values: [28.7, 28.5, 30.5, 28.9, 26.2, 24.8, 25],
+		notes: yearly(
+			1935,
+			1941,
+			'The free market’s rate. Exporters had to sell part of what they earned at an official one, about 30% lower in 1935–37.'
+		)
+	},
+	{
+		id: 'X-CLP-1817',
+		page: '208',
+		parity: 12.17,
+		from: 1932,
+		values: [24.6, 20.4, 19.7, 20, 18.5, 19, ...Array<number>(7).fill(19.4)],
+		notes: yearly(
+			1932,
+			1944,
+			'The export rate, “on the basis of which most business is transacted” (1938/39, p. 223). The official one gave fewer pesos for a dollar.'
+		)
+	},
+	{
+		id: 'X-UYP-1862',
+		page: '209',
+		parity: 103.42,
+		from: 1932,
+		values: [45.5, 45.4, 46.1, 46.1, 45.7, 45.2, 36.8, 35.4, ...Array<number>(5).fill(37.6)],
+		notes: yearly(
+			1932,
+			1944,
+			'The official rate. On the free market, from 1935, a dollar cost a quarter to twice as much again.'
+		),
+		weaker: yearly(1932, 1944, 'C')
+	},
+	{
+		id: 'X-CNY-1914',
+		page: '209',
+		parity: 41.76,
+		from: 1928,
+		values: [110.1, 100, 71.6, 53.3, 52.5, 49.4, 48.7, 52, 42.2, 41.9, 30.2, 16.8],
+		weaker: { 1938: 'C', 1939: 'C' }
+	},
+	{
+		id: 'X-NIG',
+		page: '209',
+		parity: 40.2,
+		from: 1928,
+		values: [100, 99.8, 100, 100, 100.3, 100.5, 100.3, 100.5, 95.4, 81.2, 81, 78.8, 78.6],
+		notes: { 1940: 'For part of the year.' },
+		weaker: { 1940: 'C' }
+	},
+	{ id: 'X-IRQ', page: '209', parity: 8.931, from: 1928, values: [114.7, 100, 86.4, 64.7] },
+	{
+		id: 'X-LUF-1854',
+		page: '211',
+		parity: 2.781,
+		from: 1928,
+		values: [100.2, 100.1, 100.3, 100.2, 100.1, 100.2, 99.9, 92.3, 90, 89.6, 89.7, 89.5, 89.7],
+		notes: { 1940: 'For part of the year.' },
+		weaker: { 1940: 'C' }
+	},
+	{
+		id: 'X-ROL-1867',
+		page: '211',
+		parity: 0.5982,
+		from: 1935,
+		values: [89.8, 72.4, 72, 72.3, 70, 49.6],
+		notes: yearly(
+			1935,
+			1940,
+			'The official rate. Those who sold foreign money got up to 40% more for it (1938/39, p. 224).'
+		),
+		weaker: yearly(1935, 1940, 'C')
+	},
+	{
+		id: 'X-CSK-1919',
+		page: '211',
+		parity: 2.963,
+		from: 1928,
+		values: [100, 99.9, 100, 100, 100, 100.4, 85.4, 83.4, 80.1, 69.6, 69.1]
+	},
+	{
+		id: 'X-YUD-1920',
+		page: '211',
+		parity: 1.7612,
+		from: 1928,
+		values: [99.9, 99.9, 100.4, 100.4, 93.2, 77.7, 76.9, 77, 77.2, 77.3, 77.5, 76.1, 75.3],
+		notes: yearly(
+			1933,
+			1940,
+			'With the 20 to 28½% premium that sellers of foreign money got from October 1932 (1938/39, p. 224).'
+		)
+	},
 	{
 		id: 'BOL',
 		page: '208',
@@ -318,4 +460,50 @@ export const ISK_PER_POUND: { years: [number, number]; rate: number; note: strin
 		rate: (94 * 22.15 + 271 * 27) / 365,
 		note: 'Iceland held the króna at 22.15 to the pound sterling until April 1939, then at 27 (League of Nations, Statistical Year-Book 1938/39, pp. 221 and 223): weighted by days.'
 	}
+];
+
+/** Pence sterling per unit (1929, p. 232), applied to each year's dollar rate. */
+const PENCE_1929: { id: CurrencyId; from: number; values: number[]; what: string }[] = [
+	{
+		id: 'X-IRQ',
+		from: 1921,
+		values: [4.835, 4.201, 4.964, 5.59, 5.646, 5.131, 4.772],
+		what: 'pence sterling, the year’s average in Tehran'
+	},
+	{
+		id: 'THB',
+		from: 1921,
+		values: [25 + 5 / 32, 25 + 5 / 32, 22 + 1 / 16, 22 + 1 / 8, 22.25, 22 + 3 / 16, 22.25],
+		what: 'pence sterling, the year’s average in London'
+	}
+];
+
+/** Rates to another currency, in units of it, applied to that one's dollar rate. */
+export const LON_CROSS: {
+	id: CurrencyId;
+	to: CurrencyId;
+	year: number;
+	ratio: number;
+	source: LonSource;
+	tier?: Tier;
+	note: string;
+}[] = [
+	...PENCE_1929.flatMap(({ id, from, values, what }) =>
+		values.map((v, i) => ({
+			id,
+			to: 'GBP',
+			year: from + i,
+			ratio: 240 / v,
+			source: 'lon-fx-1929' as const,
+			note: `${+v.toFixed(3)} ${what} (League of Nations, Statistical Year-Book 1929, p. 232), and the pound’s rate to the dollar.`
+		}))
+	),
+	...Array.from({ length: 12 }, (_, i) => ({
+		id: 'X-PYP',
+		to: 'ARM',
+		year: 1923 + i,
+		ratio: 18.75,
+		source: 'lon-fx-1938-39' as const,
+		note: 'Paraguay held its peso at 18.75 to the Argentine paper peso from 1923 to August 1935 (League of Nations, Statistical Year-Book 1938/39, p. 223).'
+	}))
 ];

@@ -252,26 +252,23 @@
 			background-color 0.15s;
 	}
 	/* Where a side is too narrow for everything on one line, the two small buttons go on the
-	   heading's: the picker keeps its width, and each button is big enough for a finger. */
+	   heading's: the picker keeps its width, and together they are as wide as the pin toggle below. */
 	@media (max-width: 59.99rem) {
 		.side {
 			row-gap: 0.5rem;
 		}
 		h2 {
 			min-height: 2rem;
-			padding-right: 5.1rem;
+			padding-right: 4rem;
 		}
 		.picker-row :global(.actions) {
 			position: absolute;
 			bottom: calc(100% + 0.5rem);
 			right: 0;
-			display: flex;
-			gap: 0.3rem;
-			width: auto;
-		}
-		.picker-row :global(.actions button) {
-			width: 2.25rem;
-			height: 2rem;
+			grid-template: 2rem / 1fr 1fr;
+			gap: 0.25rem;
+			/* PinButton's width. */
+			width: 3.4rem;
 		}
 		/* The list opens across the whole side, not just under the picker. */
 		.picker-row {

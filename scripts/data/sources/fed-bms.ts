@@ -4,9 +4,9 @@
  * Annual averages of daily New York rates, in US cents per unit of the currency of the time.
  *
  * Transcribed by hand from the page scans (FRASER), because the OCR layer misreads footnote
- * markers as digits. Only 1946–1949 are used: later years are covered by IMF, BIS and World Bank
+ * markers as digits. Mostly 1946–1949 are used: later years are covered by IMF, BIS and World Bank
  * data. Where the table gives official and free rates, the official rate is used, except where a
- * footnote shows the official rate was nominal (Italy 1946–47).
+ * footnote shows the official rate was nominal (Italy 1946–47). LATER has two years the others get wrong.
  * Cross-checked against Clio Infra: most values agree within 0.1% (both derive from New York
  * quotations); see docs/research/m0-data-sources.md.
  */
@@ -107,6 +107,18 @@ const ROWS: Row[] = [
 	{ area: 'GB', page: 1046, cents: [403.2843, 402.8572, 403.1317, 368.7222] }
 ];
 
+/** Years outside 1946–49 the other sources get wrong (FX_EXCLUDE). */
+const LATER: { area: string; page: number; year: number; cents: number; note: string }[] = [
+	{ area: 'CA', page: 1036, year: 1945, cents: 90.909, note: 'Official rate (free rate 90.4849).' },
+	{
+		area: 'MX',
+		page: 1041,
+		year: 1954,
+		cents: 9.0515,
+		note: 'The peso was devalued from 8.65 to 12.50 to the dollar on April 19, so the annual average straddles two rates.'
+	}
+];
+
 /** Years whose figure comes with a caveat strong enough to rate it B rather than A. */
 export const FED_WEAKER = new Set(['MX:1948', 'IT:1946', 'IT:1947']);
 
@@ -123,6 +135,13 @@ export function fedFx(): Obs[] {
 				value: 100 / c,
 				note: `Federal Reserve, Banking and Monetary Statistics 1941–1970, table 15.24, p. ${r.page}: ${c} US cents per unit, converted to ${(100 / c).toPrecision(6)} per US dollar.${extra ? ` ${extra}` : ''}`
 			});
+		});
+	for (const r of LATER)
+		out.push({
+			area: r.area,
+			year: r.year,
+			value: 100 / r.cents,
+			note: `Federal Reserve, Banking and Monetary Statistics 1941–1970, table 15.24, p. ${r.page}: ${r.cents} US cents per unit, converted to ${(100 / r.cents).toPrecision(6)} per US dollar. ${r.note}`
 		});
 	return out;
 }

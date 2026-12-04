@@ -53,7 +53,37 @@ export const CLIO_UNITS: {
 		years: [1920, 1934] as [number, number],
 		times: 'per pound' as const,
 		note: 'Clio Infra’s figure for this year is the price of a pound sterling, not of a dollar (it falls to the dollar’s in 1936, when the rate hadn’t changed): divided by the pound’s rate in dollars.'
-	}))
+	})),
+	{
+		area: 'BR',
+		years: [1879, 1941],
+		times: 1000,
+		note: 'Clio Infra gives milréis, of 1,000 réis: multiplied by 1,000.'
+	},
+	...(
+		[
+			['CL', 1e6],
+			['UY', 1e9]
+		] as const
+	).map(([area, times]) => ({
+		area,
+		years: [1952, 1956] as [number, number],
+		times,
+		note: `Clio Infra divides these years’ rates by ${times.toLocaleString('en')}, for the zeros dropped since: multiplied back.`
+	})),
+	{
+		area: 'RO',
+		years: [1919, 1940],
+		times: 10,
+		note: 'Clio Infra’s figures are a tenth of what New York quoted (League of Nations, Statistical Year-Book 1929, p. 234, and 1938/39, p. 229) and of its own to the pound: multiplied by 10.'
+	},
+	{
+		// Shanghai taels; 0.715 to the dollar in 1928 by the League's own figures for the two.
+		area: 'CN',
+		years: [1914, 1926],
+		times: 1 / 0.72,
+		note: 'From the Shanghai tael, which Clio Infra gives and foreign exchange was quoted in. The yuan was 0.72 of one (Wikipedia, “Yuan (currency)”).'
+	}
 ];
 
 /**
@@ -64,10 +94,11 @@ export const CLIO_UNITS: {
  * Left out, because the unit isn't the currency's or can't be told:
  *   - Mexico 1822–53 (4.00–4.21 per pound): makes the peso worth 17% more than the US dollar, a coin
  *     with about as much silver. It follows the price of silver, so perhaps pence per ounce of pesos.
- *   - Argentina 1881–98: gold pesos, when the paper peso people used floated against gold.
+ *     FX_PEGS and sources/us-mint.ts have it instead.
+ *   - Argentina 1881–98: gold pesos, when the paper peso people used floated against gold
+ *     (sources/williams.ts has that).
  *   - Cuba 1859–83: which peso isn't said, and it swings from 4.4 to 9.7 in wartime.
- *   - Belgium before 1844 (about 12), Switzerland before 1852 (about 10.9), Denmark before 1875
- *     (about 9) and Jamaica in 1840 (1.71): an older money.
+ *   - Belgium before 1844 (about 12), Switzerland before 1852 (about 10.9) and Jamaica in 1840 (1.71): an older money.
  *   - France 1796–97: the years when paper money collapsed.
  */
 export const CLIO_POUND: {
@@ -136,7 +167,62 @@ export const CLIO_POUND: {
 		note: 'Clio Infra gives milréis, of 1,000 réis: multiplied by 1,000.'
 	},
 	// Silver and then credit roubles. To 1838 (about 22 to the pound) it gives paper assignats, 3½ to one.
-	{ area: 'RU', id: 'X-RUE', years: [1839, 1913] }
+	{ area: 'RU', id: 'X-RUE', years: [1839, 1913] },
+	{
+		area: 'BR',
+		id: 'X-BRR',
+		years: [1808, 1914],
+		rate: (v) => v * 1000,
+		note: 'Clio Infra gives milréis, of 1,000 réis: multiplied by 1,000.'
+	},
+	{ area: 'CL', id: 'X-CLP-1817', years: [1827, 1918] },
+	{ area: 'UY', id: 'X-UYP-1862', years: [1871, 1918] },
+	{
+		// Silver, like the thaler: 3 marks banco became 4.5 gold marks, and 3 gold marks a thaler.
+		area: 'DE',
+		id: 'X-DET',
+		years: [1821, 1872],
+		rate: (v) => v / 2,
+		note: 'Clio Infra gives marks banco of Hamburg, where Germany’s foreign exchange was traded. Two were a thaler: 3 marks banco became 4.5 gold marks in 1873, and a thaler 3.'
+	},
+	{ area: 'DK', id: 'X-DKR', years: [1819, 1874] },
+	{
+		area: 'SE',
+		id: 'X-SER',
+		years: [1803, 1857],
+		rate: (v) => v * 1.5,
+		note: 'Clio Infra gives riksdaler banco, each worth 1½ of the riksdaler prices were in: multiplied by 1.5.'
+	},
+	{ area: 'SE', id: 'X-SER', years: [1858, 1872] },
+	{
+		area: 'EE',
+		id: 'X-EEM',
+		years: [1924, 1927],
+		rate: (v) => v * 100,
+		note: 'Clio Infra gives units of 100 marks: multiplied by 100.'
+	},
+	{ area: 'EE', id: 'X-EEK-1928', years: [1928, 1940] },
+	{ area: 'LV', id: 'X-LVL-1922', years: [1924, 1940] },
+	{ area: 'LT', id: 'X-LTL-1922', years: [1925, 1940] },
+	{ area: 'TR', id: 'X-OTK', years: [1790, 1843] },
+	{
+		area: 'TR',
+		id: 'X-OTL',
+		years: [1844, 1914],
+		rate: (v) => v / 100,
+		note: 'Clio Infra gives kuruş, 100 to the lira: divided by 100.'
+	},
+	{ area: 'TR', id: 'X-OTL', years: [1921, 1922] },
+	{ area: 'TR', id: 'TRL', years: [1922, 1924] },
+	// 1891 (24) is far from the years around it (35 and 36).
+	{ area: 'IR', id: 'X-IRQ', years: [1825, 1890] },
+	{ area: 'IR', id: 'X-IRQ', years: [1892, 1914] },
+	{ area: 'CN', id: 'X-CNT', years: [1857, 1897] },
+	{ area: 'CN', id: 'X-CNT', years: [1930, 1932] },
+	{ area: 'SG', id: 'X-SSD', years: [1898, 1938] },
+	{ area: 'SG', id: 'X-MYD', years: [1945, 1952] },
+	{ area: 'MU', id: 'MUR', years: [1877, 1914] },
+	{ area: 'VN', id: 'X-ICP', years: [1888, 1916] }
 ];
 
 /** Years when a currency lost most of its value, and no price index says so: an average tells little. */
@@ -150,6 +236,11 @@ export const FX_COLLAPSES: { id: CurrencyId; years: [number, number]; note: stri
 		id: 'X-HUK',
 		years: [1919, 1925],
 		note: 'The korona was collapsing: a dollar cost 455 on average in 1921 and 71,429 in 1925. A year’s average says little about any one day.'
+	},
+	{
+		id: 'X-PLM',
+		years: [1919, 1924],
+		note: 'The marka was collapsing: a dollar cost 180 on average in 1920 and 5,000 in 1922. A year’s average says little about any one day.'
 	}
 ];
 
@@ -182,6 +273,43 @@ export const FX_EXCLUDE: {
 	cite?: Citation;
 }[] = [
 	...GOLD_DOLLARS,
+	{
+		id: 'X-NIC-1912',
+		years: [1946, 1987],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The IMF, and so everyone who uses its figures, gives 1.46 times the córdoba’s official rate in these years (10.30 per dollar in the 1960s, when it was 7.05): changing the units went wrong. Reinhart and Rogoff have the right ones.'
+	},
+	{
+		id: 'X-DET',
+		years: [1700, 1873],
+		source: 'clio-fx',
+		why: 'Clio Infra’s dollar rates for Germany go from marks banco to thalers and gold dollars without saying so. Its rates to the pound replace them.'
+	},
+	{
+		id: 'X-PLM',
+		years: [1923, 1924],
+		source: 'clio-fx',
+		why: 'Clio Infra’s figures (62,700, then 3.6 million) aren’t averages of years in which a dollar went from 18,000 marks to 9 million.'
+	},
+	{
+		id: 'X-PLZ-1924',
+		years: [1924, 1924],
+		source: 'clio-fx',
+		why: 'Clio Infra’s figure (3.6 million) is in marks.'
+	},
+	{
+		id: 'X-GTP',
+		years: [1920, 1925],
+		source: 'clio-fx',
+		why: 'Clio Infra’s figures (1.2 to 2.9) aren’t pesos per dollar, of which there were about 60 (League of Nations, Statistical Year-Book 1929, p. 231).'
+	},
+	{
+		id: 'X-NIC-1912',
+		years: [1920, 1938],
+		source: 'clio-fx',
+		why: 'Clio Infra’s figures (3.5 to 5) are the price of a pound sterling: the córdoba was about a dollar (League of Nations, Statistical Year-Book 1929, p. 231).'
+	},
 	{
 		id: 'X-ATS-1925',
 		years: [1925, 1925],
@@ -225,6 +353,115 @@ export const FX_EXCLUDE: {
 		source: '*',
 		keep: 'stjb-ddr-1957',
 		why: 'The databases carry 1962’s rate (1.17 new leva, 11.70 of these) back through years when the lev was 6.80 to the dollar (sources/german-yearbooks.ts).'
+	},
+	// Found against West Germany’s parity tables and Reinhart and Rogoff’s monthly rates (2026-12-04).
+	{
+		id: 'CAD',
+		years: [1945, 1950],
+		source: 'bis-fx',
+		why: 'The BIS has US dollars per Canadian dollar (0.91) until September 1950 and Canadian per US dollar after.'
+	},
+	{
+		id: 'BRL',
+		years: [1994, 1994],
+		source: 'wb-fx',
+		why: 'The World Bank’s average includes months 19% too high (see UNIT_RESTATEMENTS).'
+	},
+	{
+		id: 'BRR',
+		years: [1994, 1994],
+		source: 'wb-fx',
+		why: 'The World Bank’s average includes months 19% too high (see UNIT_RESTATEMENTS).'
+	},
+	{
+		id: 'MXP',
+		years: [1954, 1954],
+		source: '*',
+		keep: 'fed-bms-1941-1970',
+		why: 'The IMF and the BIS have 12.50 for the whole year: until 19 April the rate was 8.65.'
+	},
+	{
+		id: 'ECS',
+		years: [1950, 1950],
+		source: '*',
+		keep: 'stjb-1955',
+		why: 'The IMF has the rate of the last month, 15.00, for the whole year: until December it was 13.50.'
+	},
+	{
+		id: 'ISJ',
+		years: [1950, 1950],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The IMF’s “averages” for 1950–56 are year-end rates here, not averages: the króna was devalued in March.'
+	},
+	{
+		id: 'KRO',
+		years: [1950, 1953],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The IMF’s “averages” for 1950–56 are year-end rates here, not averages.'
+	},
+	{
+		id: 'KRH',
+		years: [1953, 1955],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The IMF’s “averages” for 1950–56 are year-end rates here, not averages: 180 dates from December 1953 and 500 from August 1955.'
+	},
+	{
+		id: 'BOL',
+		years: [1950, 1959],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The IMF’s “averages” for 1950–56 are year-end rates here, not averages (190 to the dollar until December 1956, then about 7,750). The BIS rounds its figures after dropping the zeros of later redenominations, which leaves one digit.'
+	},
+	{
+		id: 'PES',
+		years: [1950, 1956],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The IMF’s “averages” for 1950–56 are year-end rates here, not averages.'
+	},
+	{
+		id: 'LBP',
+		years: [1948, 1956],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The parity of 1948–49 was nominal. The IMF’s “averages” for 1950–56 are year-end rates here, not averages.'
+	},
+	{
+		id: 'VEB',
+		years: [1950, 1956],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The IMF’s figures wander between 3.20 and 3.75 while the rate was fixed at 3.35.'
+	},
+	{
+		id: 'TRL',
+		years: [1950, 1959],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The BIS rounds its figures after dropping the zeros of later redenominations, which leaves one digit: 3 for 2.80, and for 1957–59 too, when the rate rose to 9.02.'
+	},
+	{
+		id: 'X-UYP-1862',
+		years: [1957, 1959],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The BIS rounds its figures after dropping the zeros of later redenominations, which leaves one digit: 4, 7 and 10.'
+	},
+	{
+		id: 'IRR',
+		years: [1955, 1957],
+		source: '*',
+		keep: 'reinhart-parallel',
+		why: 'The parity of 32.25 was nominal: by 1956 buyers paid 75.75, which became the parity in May 1957.'
+	},
+	{
+		id: 'X-CLP-1817',
+		years: [1952, 1956],
+		source: 'clio-fx',
+		why: 'Clio Infra has 62 for 1952 and 71 to 336 after, where the official rate was 31, then 110 from October 1953.'
 	},
 	{
 		id: 'EGP',
@@ -461,6 +698,469 @@ export const FX_PEGS: {
 	note: string;
 	cite: Citation;
 }[] = [
+	// Older currencies (older-currencies.ts).
+	...(
+		[
+			[
+				'X-GBP-AU',
+				1825,
+				1909,
+				'Australian pound',
+				'A variety of pegs to sterling applied until December 1931'
+			],
+			[
+				'X-GBP-NZ',
+				1840,
+				1932,
+				'New Zealand pound',
+				'Prior to this, New Zealand used the pound sterling since the Treaty of Waitangi in 1840.'
+			],
+			[
+				'X-GBP-ZA',
+				1825,
+				1909,
+				'South African pound',
+				'sterling and its associated coinage became the currency of every British territory in Southern Africa'
+			]
+		] as const
+	).map(([id, from, to, article, quote]) => ({
+		id,
+		to: 'GBP',
+		ratio: 1,
+		years: [from, to] as [number, number],
+		note: 'The same pound as Britain’s. Banks charged a few percent to send money there or back.',
+		cite: wiki(article, quote)
+	})),
+	{
+		id: 'X-PAP',
+		to: 'GBP',
+		ratio: 1,
+		years: [1928, 1947],
+		note: 'Derived from a fixed rate. One Palestine pound was one pound sterling.',
+		cite: wiki('Palestine pound', '1:1 with sterling and divided into 1,000 mils')
+	},
+	{
+		id: 'X-CNT',
+		to: 'X-CNY-1914',
+		ratio: 0.72,
+		years: [1914, 1920],
+		note: 'Derived from a fixed rate. One yuan was 0.72 tael.',
+		cite: wiki('Yuan (currency)', 'The yuan was valued at 0.72 tael')
+	},
+	{
+		id: 'X-CNY-1914',
+		to: 'X-CNT',
+		ratio: 1 / 0.72,
+		years: [1927, 1927],
+		note: 'Derived from a fixed rate. One yuan was 0.72 tael.',
+		cite: wiki('Yuan (currency)', 'The yuan was valued at 0.72 tael')
+	},
+	{
+		id: 'X-RSD-1868',
+		to: 'X-FRF-1795',
+		ratio: 1,
+		years: [1873, 1891],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One Serbian dinar was one French franc; gold cost a little more.',
+		cite: wiki(
+			'Serbian dinar',
+			'Between 1873 and 1894, the dinar was pegged at par to the French franc'
+		)
+	},
+	{
+		id: 'MXP',
+		to: 'USD',
+		ratio: 1,
+		years: [1822, 1857],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Mexican silver pesos passed as dollars in the United States until 1857.',
+		cite: wiki('Mexican peso', 'were legal tender in the United States until 1857')
+	},
+	{
+		id: 'BEF',
+		to: 'X-FRF-1795',
+		ratio: 1,
+		years: [1832, 1843],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One Belgian franc was one French franc.',
+		cite: wiki('Belgian franc', 'which was equivalent to the French franc')
+	},
+	{
+		id: 'X-DZF-1848',
+		to: 'X-FRF-1795',
+		ratio: 1,
+		years: [1848, 1899],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One Algerian franc was one French franc.',
+		cite: wiki('Algerian franc', 'It was equivalent to the French franc')
+	},
+	{
+		id: 'X-BCF',
+		to: 'BEF',
+		ratio: 1,
+		years: [1887, 1914],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One Belgian Congo franc was one Belgian franc.',
+		cite: wiki('Congolese franc', 'The francs were equal in value to the Belgian franc.')
+	},
+	{
+		id: 'X-BSP',
+		to: 'GBP',
+		ratio: 1,
+		years: [1838, 1899],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One Bahamian pound was one pound sterling.',
+		cite: wiki('Bahamian pound', 'It was equivalent to the pound sterling')
+	},
+	{
+		id: 'PES',
+		to: 'X-FRF-1795',
+		ratio: 1 / 5,
+		years: [1863, 1874],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One sol was five French francs.',
+		cite: wiki(
+			'Peruvian sol (1863–1985)',
+			'The sol was initially pegged to the French franc at a rate of 1 sol = 5 francs'
+		)
+	},
+	{
+		id: 'PES',
+		to: 'GBP',
+		ratio: 10,
+		years: [1901, 1914],
+		tier: 'B',
+		note: 'Derived from a fixed rate. Ten soles were a pound sterling.',
+		cite: wiki(
+			'Peruvian sol (1863–1985)',
+			'The peg to the franc was replaced in 1901 by a link to sterling at a rate of 10 soles = 1 pound'
+		)
+	},
+	{
+		id: 'ECS',
+		to: 'GBP',
+		ratio: 10,
+		years: [1899, 1913],
+		tier: 'B',
+		note: 'Derived from a fixed rate. One sucre was two shillings sterling.',
+		cite: wiki('Ecuadorian sucre', 'equivalent to 2 shillings sterling')
+	},
+	{
+		id: 'COP',
+		to: 'GBP',
+		ratio: 5,
+		years: [1907, 1914],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Five pesos were a pound sterling.',
+		cite: wiki('Colombian peso', '5 pesos = 1 pound')
+	},
+	{
+		id: 'VEB',
+		to: 'X-FRF-1795',
+		ratio: 1,
+		years: [1887, 1914],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One gold bolívar was one gold franc.',
+		cite: wiki('Venezuelan bolívar', 'following the principles of the Latin Monetary Union')
+	},
+	{
+		id: 'X-TWY',
+		to: 'JPY',
+		ratio: 1,
+		years: [1895, 1945],
+		note: 'Derived from a fixed rate. One Taiwanese yen was one Japanese yen.',
+		cite: wiki('Taiwanese yen', 'It was on a par with and circulated alongside the Japanese yen.')
+	},
+	{
+		id: 'X-KRY',
+		to: 'JPY',
+		ratio: 1,
+		years: [1910, 1944],
+		note: 'Derived from a fixed rate. One Korean yen was one Japanese yen.',
+		cite: wiki('Korean yen', 'It was pegged to the Japanese yen at par')
+	},
+	{
+		id: 'X-ICP',
+		to: 'X-FRF-1795',
+		ratio: 1 / 10,
+		years: [1931, 1940],
+		note: 'Derived from a fixed rate. One piastre was 10 French francs.',
+		cite: wiki(
+			'French Indochinese piastre',
+			'the piastre was pegged to the franc at a rate of 1 piastre = 10 francs'
+		)
+	},
+	{
+		id: 'X-ICP',
+		to: 'X-FRF-1795',
+		ratio: 1 / 17,
+		years: [1946, 1952],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One piastre was officially 17 French francs. In Indochina it was worth about 10.',
+		cite: wiki(
+			'French Indochinese piastre',
+			'This increased rate created huge financial opportunity by exchanging piastres into francs since the real value of piastres remained around 10 francs in Indochina'
+		)
+	},
+	{
+		id: 'X-TNF',
+		to: 'X-FRF-1795',
+		ratio: 1,
+		years: [1891, 1957],
+		note: 'Derived from a fixed rate. One Tunisian franc was one French franc.',
+		cite: wiki('Tunisian franc', 'was equivalent to the French franc')
+	},
+	{
+		id: 'X-LSP',
+		to: 'X-FRF-1795',
+		ratio: 1 / 20,
+		years: [1920, 1940],
+		note: 'Derived from a fixed rate. One pound was 20 French francs.',
+		cite: wiki(
+			'Syrian pound',
+			'The pound (or livre in French) was introduced in 1919 and was set at a value of 20 francs.'
+		)
+	},
+	{
+		id: 'X-LSP',
+		to: 'GBP',
+		ratio: 8.83125,
+		years: [1941, 1945],
+		note: 'Derived from a fixed rate. The pound was fixed at 8.83125 to the pound sterling.',
+		cite: wiki(
+			'Syrian pound',
+			'the peg to the French franc was replaced by a peg to sterling of LS 8.83125 = £1'
+		)
+	},
+	{
+		id: 'X-LSP',
+		to: 'X-FRF-1795',
+		ratio: 1 / 54.35,
+		years: [1946, 1947],
+		note: 'Derived from a fixed rate. One pound was 54.35 French francs.',
+		cite: wiki(
+			'Syrian pound',
+			'the pound was pegged once again to the franc at a rate of LS 1 = 54.35 F'
+		)
+	},
+	{
+		id: 'X-LUF-1854',
+		to: 'BEF',
+		ratio: 1,
+		years: [1854, 1927],
+		note: 'Derived from a fixed rate. One Luxembourg franc was one Belgian franc.',
+		cite: wiki(
+			'Luxembourg franc',
+			'In 1854, Luxembourg began issuing its own franc, at par with the Belgian franc (BF/FB).'
+		)
+	},
+	{
+		id: 'X-MYD',
+		to: 'GBP',
+		ratio: 60 / 7,
+		years: [1939, 1941],
+		note: 'Derived from a fixed rate. The dollar was fixed at two shillings and four pence sterling.',
+		cite: wiki(
+			'Malayan dollar',
+			'with 1 dollar = two shillings four pence sterling (60 dollars = 7 pounds)'
+		)
+	},
+	{
+		id: 'X-GUR',
+		to: 'GBP',
+		ratio: 40 / 3,
+		years: [1959, 1965],
+		note: 'Derived from a fixed rate. The rupee was fixed at 13⅓ to the pound sterling.',
+		cite: wiki('Gulf rupee', 'The Indian rupee was pegged to the British pound')
+	},
+	{
+		id: 'X-AOR',
+		to: 'PTE',
+		ratio: 1,
+		years: [1928, 1958],
+		note: 'Derived from a fixed rate. One angolar was one Portuguese escudo.',
+		cite: wiki('Angolan escudo', 'The angolar was pegged at parity with the Portuguese escudo')
+	},
+	{
+		id: 'X-AOE',
+		to: 'PTE',
+		ratio: 1,
+		years: [1958, 1976],
+		note: 'Derived from a fixed rate. One Angolan escudo was one Portuguese escudo.',
+		cite: wiki('Angolan escudo', 'was equivalent to the Portuguese escudo')
+	},
+	{
+		id: 'MZE',
+		to: 'PTE',
+		ratio: 1,
+		years: [1914, 1976],
+		note: 'Derived from a fixed rate. One Mozambican escudo was one Portuguese escudo.',
+		cite: wiki('Mozambican escudo', 'It was equal in value to the Portuguese escudo until 1977.')
+	},
+	{
+		id: 'X-FJP',
+		to: 'GBP',
+		ratio: 1,
+		years: [1873, 1930],
+		note: 'Derived from a fixed rate. One Fijian pound was one pound sterling.',
+		cite: wiki(
+			'Fijian pound',
+			'From its earliest days as a British colony, sterling coinage circulated in Fiji'
+		)
+	},
+	{
+		id: 'X-FJP',
+		to: 'GBP',
+		ratio: 1.1125,
+		years: [1934, 1966],
+		note: 'Derived from a fixed rate. The Fijian pound was fixed at £1 2s 3d to the pound sterling.',
+		cite: wiki('Fijian pound', 'in 1933 the Fiji pound was devalued to £1/2/3 Fijian = £1 stg')
+	},
+	{
+		id: 'X-TOP-1921',
+		to: 'GBP',
+		ratio: 1.25,
+		years: [1937, 1966],
+		note: 'Derived from a fixed rate. One Tongan pound was 16 shillings sterling.',
+		cite: wiki(
+			'Tongan pound',
+			'In 1936, one Tongan pound was devalued to be worth 16 shillings sterling'
+		)
+	},
+	{
+		id: 'X-WSP',
+		to: 'X-GBP-NZ',
+		ratio: 1,
+		years: [1914, 1932],
+		note: 'Derived from a fixed rate. The same pound as New Zealand’s.',
+		cite: wiki(
+			'Western Samoan pound',
+			'In 1914, following the New Zealand occupation of German Samoa, the pound sterling replaced the German mark as the currency of the territory.'
+		)
+	},
+	{
+		id: 'X-WSP',
+		to: 'X-NZP',
+		ratio: 1,
+		years: [1933, 1966],
+		note: 'Derived from a fixed rate. One Western Samoan pound was one New Zealand pound.',
+		cite: wiki(
+			'Western Samoan pound',
+			'the Samoan unit followed the same course as the New Zealand pound'
+		)
+	},
+	{
+		id: 'X-NHF',
+		to: 'XPF',
+		ratio: 1,
+		years: [1946, 1968],
+		note: 'Derived from a fixed rate. The franc was part of the CFP franc.',
+		cite: wiki('New Hebrides franc', 'Between 1945 and 1969, it was part of the CFP franc.')
+	},
+	{
+		id: 'X-NHF',
+		to: 'AUD',
+		ratio: 100,
+		years: [1969, 1972],
+		note: 'Derived from a fixed rate. The franc was held at 100 to the Australian dollar.',
+		cite: wiki(
+			'New Hebrides franc',
+			'maintained the relationship with the Australian dollar of 100 francs = 1 dollar until 1973'
+		)
+	},
+	{
+		id: 'X-NFD',
+		to: 'GBP',
+		ratio: 4.8,
+		years: [1865, 1894],
+		note: 'Derived from a fixed rate. The dollar was fixed at 4s 2d sterling (4.80 to the pound).',
+		cite: wiki(
+			'Newfoundland dollar',
+			'the dollar replaced the pound at a rate of 1 dollar = 4 shillings 2 pence sterling or 1 pound = $4.80'
+		)
+	},
+	{
+		id: 'X-NFD',
+		to: 'CAD',
+		ratio: 1,
+		years: [1895, 1948],
+		note: 'Derived from a fixed rate. One Newfoundland dollar was one Canadian dollar.',
+		cite: wiki(
+			'Newfoundland dollar',
+			'the value of the Newfoundland dollar was adjusted to set it equal to the Canadian dollar'
+		)
+	},
+	{
+		id: 'PHP',
+		to: 'USD',
+		ratio: 2,
+		years: [1903, 1941],
+		note: 'Derived from a fixed rate. The peso was fixed at two to the US dollar.',
+		cite: wiki(
+			'Philippine peso',
+			'Its peg of ₱2 to the U.S. dollar was maintained until independence in 1946.'
+		)
+	},
+	{
+		// West Germany's yearbook of 1967 (p. 385) has the same parity, from 22 March 1949.
+		id: 'DJF',
+		to: 'USD',
+		ratio: 214.392,
+		years: [1949, 1969],
+		note: 'Derived from a fixed rate. The franc was fixed at 214.392 to the US dollar in March 1949.',
+		cite: wiki(
+			'Djiboutian franc',
+			'In 1949, an independent Djiboutian franc came into being when the local currency was pegged to the US dollar at a rate of 214.392 francs = 1 dollar.'
+		)
+	},
+	{
+		id: 'BZD',
+		to: 'USD',
+		ratio: 1,
+		years: [1894, 1948],
+		note: 'Derived from a fixed rate. One British Honduras dollar was one US dollar.',
+		cite: wiki(
+			'Belize dollar',
+			'The current rate with the US dollar reflects the devaluation of 50% in relation to the original parity with the US dollar in 1885, which last applied in 1949.'
+		)
+	},
+	{
+		id: 'BZD',
+		to: 'GBP',
+		ratio: 4,
+		years: [1950, 1977],
+		note: 'Derived from a fixed rate. The dollar was fixed at four to the pound sterling.',
+		cite: wiki('Belize dollar', 'In 1978, the link to the British pound of BZ$4 = £1 was abandoned')
+	},
+	{
+		id: 'LKR',
+		to: 'INR',
+		ratio: 1,
+		years: [1885, 1947],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Ceylon’s notes and Indian rupees were exchanged one for one. The source doesn’t say until when.',
+		cite: wiki(
+			'Sri Lankan rupee',
+			'being mutually convertible at the office of the Currency Commissioners at a nominal par without any commission of one Ceylon rupee note to one Indian rupee coin'
+		)
+	},
+	{
+		id: 'X-SUR-1947',
+		to: 'USD',
+		ratio: 4,
+		years: [1950, 1960],
+		tier: 'D',
+		note: 'Derived from a fixed rate. The official rate, 4 roubles to the dollar. The rouble couldn’t be freely exchanged, so it says little about what money was worth.',
+		cite: wiki('Soviet ruble', 'from US$1 = 4 old rubles (0.4 new ruble)')
+	},
+	{
+		id: 'X-LYP',
+		to: 'GBP',
+		ratio: 1,
+		years: [1951, 1966],
+		note: 'Derived from a fixed rate. One Libyan pound was one pound sterling.',
+		cite: wiki('Libyan pound', 'was equal in value to one pound sterling')
+	},
 	{
 		id: 'NOK',
 		to: 'SEK',
@@ -1245,6 +1945,11 @@ export const FX_PEGS: {
 	}
 ];
 
+const MALI = [
+	'1 July 1962 to 4 May 1967: Peg with the French franc (1 MLF = 0.02 FRF = 1 XOF).',
+	'5 May 1967 to 31 May 1984: Devalued by 50% (1 MLF = 0.01 FRF = 0.50 XOF)'
+];
+
 /**
  * Whole-area unit conventions found by comparing the sources (World Bank, BIS and IMF, which all
  * derive from IMF IFS) with known pegs: their figures for these years are in another unit, and
@@ -1291,6 +1996,34 @@ export const UNIT_RESTATEMENTS: {
 			'an official exchange rate which was fixed by the major banks in the country, and a free market exchange rate',
 			'36,000 in January 2002.'
 		])
+	},
+	{
+		// The BIS, Reinhart and Rogoff and the Factbook agree with each other for every year; the IMF's
+		// series (and the World Bank's and the UN's, taken from it) is the same 1.19 times too high from
+		// 1960 to 1993. The Factbook's 1985–88 check the scale: 0.00620, 0.01366, 0.03923 and 0.26238.
+		area: 'BR',
+		years: [1960, 1993],
+		unit: 'BRN',
+		scale: { year: 1989, value: 2.83392 },
+		note: 'The World Bank’s rates for Brazil from 1960 to 1993 are all 19% too high: 3.37 for 1989, where the average was 2.83. Divided back.',
+		cite: factbook(1990, 'Brazil', 'novos cruzados (NCr$) per US$1--2.83392 (1989)')
+	},
+	{
+		area: 'ML',
+		years: [1962, 1966],
+		unit: 'MLF',
+		scale: 1,
+		note: 'The World Bank gives CFA francs, and until May 1967 a Malian franc was worth one, not half of one.',
+		cite: wiki('Malian franc', MALI)
+	},
+	{
+		area: 'ML',
+		years: [1967, 1967],
+		unit: 'MLF',
+		// 124 days at par, then 241 at two to one.
+		scale: (124 + 2 * 241) / 365,
+		note: 'The World Bank gives CFA francs: converted at par until 4 May 1967 and at two to one after, weighted by days.',
+		cite: wiki('Malian franc', MALI)
 	},
 	{
 		area: 'LA',
@@ -1594,17 +2327,28 @@ const PREMIA = PARALLEL.rows;
 export const PREMIUM_THRESHOLD = 10;
 
 /**
- * The note for an official rate whose parallel-market premium that year exceeded the threshold
- * (rated C), else undefined. Applies only when `value` is that official rate (within 10% of
- * Reinhart and Rogoff's): a market rate, or one in another unit, is left alone. `area` is the
- * issuing country (ISO 3166 alpha-2); `value` is local units per US dollar.
+ * The note for a rate people couldn't freely buy dollars at (rated C), else undefined: the parallel
+ * market's was over the threshold above it that year. Either `value` is the official rate (within
+ * 10% of Reinhart and Rogoff's), or it lies between the official and the parallel one, as where
+ * exporters, importers and travellers each had their own; a market rate is left alone. `area` is the
+ * issuing country (ISO 3166 alpha-2); `value` is local units per US dollar, and `units` what one is
+ * worth in the country's other currencies, as their table is mostly in a later one.
  */
-export function parallelPremium(area: string, year: number, value: number): string | undefined {
+export function parallelPremium(
+	area: string,
+	year: number,
+	value: number,
+	units: readonly number[] = [1]
+): string | undefined {
 	const row = PREMIA[area]?.[String(year)];
 	if (!row) return undefined;
 	const [p, official] = row;
-	if (p <= PREMIUM_THRESHOLD || Math.abs(Math.log(value / official)) > Math.log(1.1))
-		return undefined;
+	const off = (f: number) => Math.abs(Math.log((value * f) / official));
+	const ratio = (value * units.reduce((a, b) => (off(b) < off(a) ? b : a), 1)) / official;
+	const isOfficial = Math.abs(Math.log(ratio)) <= Math.log(1.1);
+	// What the parallel market asked over the rate shown.
+	const gap = isOfficial ? p : ((1 + p / 100) / ratio - 1) * 100;
+	if (gap <= PREMIUM_THRESHOLD || ratio < 1 / 1.1) return undefined;
 	// Where Ilzetzki, Reinhart and Rogoff cover the year, they must also flag a dual or parallel
 	// market (Reinhart and Rogoff's premium for Argentina's 1992–93 convertibility peso isn't
 	// backed by one).
@@ -1612,8 +2356,14 @@ export function parallelPremium(area: string, year: number, value: number): stri
 	if (covered && year >= covered[0] && year <= covered[1] && !PARALLEL.dual[area]?.includes(year))
 		return undefined;
 	const band =
-		p > 100 ? 'more than double' : p > 50 ? '50–100% more' : p > 25 ? '25–50% more' : '10–25% more';
-	return `Official rate; on the parallel market a dollar cost ${band} on average that year (Reinhart and Rogoff, official and parallel exchange rates), so it may not reflect what the currency was worth. Treat as a rough guide.`;
+		gap > 100
+			? 'more than double'
+			: gap > 50
+				? '50–100% more'
+				: gap > 25
+					? '25–50% more'
+					: '10–25% more';
+	return `${isOfficial ? 'Official rate' : 'One of several rates in use'}; on the parallel market a dollar cost ${band} on average that year (Reinhart and Rogoff, official and parallel exchange rates), so it may not reflect what the currency was worth. Treat as a rough guide.`;
 }
 
 export function exchangeControl(id: CurrencyId, year: number): string | undefined {
@@ -1673,6 +2423,36 @@ export function splitCpi(e: EconomyId, points: Points): number[] {
 	}
 	return out;
 }
+
+/**
+ * Older runs of Clio Infra's inflation rates that nothing joins to the later index: an index of
+ * their own, with a break after it. Good for comparing years inside the run, not for reaching
+ * today's prices. `joined` runs are chained to the first later year instead.
+ */
+export const CLIO_PRICE_RUNS: {
+	economy: EconomyId;
+	years: [number, number];
+	joined?: true;
+	why?: string;
+}[] = [
+	{
+		economy: 'DE',
+		years: [1800, 1872],
+		joined: true,
+		why: 'Mostly food prices: where both have data (1873–1901) they swing more than twice as much from year to year as the Bundesbank’s index.'
+	},
+	{ economy: 'CN', years: [1857, 1941] },
+	{ economy: 'CU', years: [1904, 1934] },
+	{ economy: 'CU', years: [1937, 1957] },
+	{ economy: 'DZ', years: [1939, 1961] },
+	{ economy: 'GR', years: [1833, 1913], joined: true },
+	{ economy: 'IT', years: [1861, 1895] },
+	{ economy: 'KR', years: [1910, 1939] },
+	{ economy: 'MU', years: [1946, 1957] },
+	{ economy: 'PL', years: [1924, 1938] },
+	{ economy: 'RU', years: [1853, 1910] },
+	{ economy: 'TH', years: [1902, 1941] }
+];
 
 /**
  * Years whose level rests on a source rate that disagrees with the neighbouring index, without

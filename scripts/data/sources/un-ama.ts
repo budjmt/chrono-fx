@@ -80,6 +80,13 @@ export const UN_FILLS: {
 		tier: 'B',
 		note: 'The IMF’s official average in the dinar of the time; the other databases change unit during the year.'
 	},
+	{
+		country: 'Djibouti',
+		id: 'DJF',
+		years: [1970, 1976],
+		tier: 'B',
+		note: 'The IMF’s official average. The franc was fixed to the US dollar.'
+	},
 	{ country: 'Afghanistan', id: 'AFN', years: [2021, 2024], tier: 'B', note: RECENT },
 	{ country: 'Guinea', id: 'GNF', years: [2021, 2024], tier: 'B', note: RECENT },
 	{ country: 'Malawi', id: 'MWK', years: [2024, 2024], tier: 'B', note: RECENT },

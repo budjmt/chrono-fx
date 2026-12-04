@@ -83,6 +83,7 @@ import {
 	FX_PEGS,
 	HIGH_INFLATION_NOTE,
 	repairCpi,
+	CLIO_PRICE_RUNS,
 	splitCpi,
 	UNEXPLAINED_NOTE,
 	UNIT_RESTATEMENTS,
@@ -107,7 +108,10 @@ import {
 import { citeText } from './cite.js';
 import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js';
 import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
-import { ISK_PER_POUND, lonFx } from './sources/lon-fx.js';
+import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
+import { SILVER_FX } from './sources/us-mint.js';
+import { ARGENTINA_FX } from './sources/williams.js';
+import { SEEMHN_FX } from './sources/seemhn.js';
 import { germanYearbookFx } from './sources/german-yearbooks.js';
 import { reinhartFx } from './sources/reinhart-fx.js';
 import { unAmaFx } from './sources/un-ama.js';
@@ -162,6 +166,10 @@ const SHORT: Record<string, string> = {
 	'lon-fx-1938-39': 'The League of Nations',
 	'lon-fx-1941-42': 'The League of Nations',
 	'lon-fx-1942-44': 'The League of Nations',
+	'us-mint-1912': 'The US Mint',
+	'williams-1920': 'Williams (1920)',
+	seemhn: 'the south-east European central banks’ data volume',
+	'oenb-cpi': 'the Austrian central bank',
 	'oenb-dinar': 'The Austrian central bank study',
 	'wb-yugoslavia-1961': 'The World Bank’s 1961 report',
 	'nby-lists': 'The National Bank of Yugoslavia',
@@ -179,6 +187,7 @@ const SHORT: Record<string, string> = {
 	'eurostat-ecu': 'Eurostat',
 	'wb-dec-fx': 'The World Bank',
 	'wb-cpi': 'World Bank',
+	'wb-deflator': 'World Bank',
 	'bis-cpi': 'BIS',
 	'clio-cpi': 'Clio Infra',
 	'imf-weo': 'the IMF World Economic Outlook',
@@ -248,8 +257,9 @@ const periods = new Map<string, Period[]>();
 				);
 			if (v?.validTo !== undefined) p.to = v.validTo;
 		}
+	// Newfoundland, now in Canada, had its own dollar beside Canada's.
 	for (const c of PRE_ISO)
-		for (const area of c.issuers)
+		for (const area of c.id === 'X-NFD' ? [] : c.issuers)
 			periods.set(area, [
 				...(periods.get(area) ?? []),
 				{ id: c.id, from: c.validFrom ?? -Infinity, to: c.validTo ?? Infinity }
@@ -333,6 +343,10 @@ interface Transition {
 const STEADY_GAP = 4;
 const STEADY_YEARS = [1935, 1971] as const;
 const STEADY_MOVE = 1.02;
+/** Economies whose prices are the World Bank's GDP deflator, because no source has a consumer index. */
+const DEFLATOR_ONLY = new Set<EconomyId>(['BM', 'CU', 'MC']);
+/** Not where the gap is Japan’s occupation, which brought its own money. */
+const OCCUPIED = new Set(['PHP', 'X-MYD']);
 const steady: string[] = [];
 
 const detections: string[] = [];
@@ -455,6 +469,16 @@ const AREA_UNITS: {
 ];
 const areaUnit = (area: string, year: number) =>
 	AREA_UNITS.find((u) => u.area === area && year >= (u.from ?? -Infinity) && year <= u.until);
+
+/** What one `id` is worth in each currency of its economy at a fixed ratio to it. */
+const unitsOf = (id: CurrencyId): number[] =>
+	catalog.currencies
+		.filter((c) => c.economy === byId.get(id)?.economy)
+		.flatMap((c) => {
+			const there = factorTo(c.id, id);
+			const back = factorTo(id, c.id);
+			return there ?? (back && 1 / back) ?? [];
+		});
 
 function ingestFx(
 	obs: Obs[],
@@ -1120,7 +1144,8 @@ function buildMonthly(
 					const back = factorTo(main.id, c.id);
 					const g = there ?? (back === undefined ? undefined : 1 / back);
 					if (g === undefined) continue;
-					const control = exchangeControl(c.id, y) ?? parallelPremium(e, y, yearly.value);
+					const control =
+						exchangeControl(c.id, y) ?? parallelPremium(e, y, yearly.value, unitsOf(main.id));
 					const point: MonthPoint = {
 						value: v * hit.f * g,
 						source: hit.source,
@@ -1203,6 +1228,46 @@ function extendWithWeo(e: EconomyId, base: Points, weo: ReadonlyMap<number, numb
 }
 const weoExtended: string[] = [];
 
+/** Add one of CLIO_PRICE_RUNS to `base`; returns the break to declare after it. */
+function addPriceRun(
+	base: Points,
+	clio: ReadonlyMap<number, number> | undefined,
+	run: (typeof CLIO_PRICE_RUNS)[number]
+): number[] {
+	const [from, to] = run.years;
+	const name = `${run.economy} ${from}–${to}`;
+	const next = Math.min(...[...base.keys()].filter((y) => y > to));
+	if (!clio || !Number.isFinite(next) || [...base.keys()].some((y) => y >= from && y <= to))
+		throw new Error(`Price run ${name}: no rates, nothing after it, or it overlaps the index`);
+	if (run.joined && next !== to + 1) throw new Error(`Price run ${name} doesn't reach the index`);
+	const last = run.joined ? next : to;
+	const blanks: number[] = [];
+	const index = new Map([[last, run.joined ? base.get(next)!.value : 100]]);
+	for (let y = last; y > from; y--) {
+		const r = clio.get(y);
+		if (r === undefined) {
+			if (!clio.has(y - 1) || !(clio.has(y + 1) || y === last))
+				throw new Error(`Price run ${name}: no rate for ${y}`);
+			blanks.push(y);
+		}
+		index.set(y - 1, index.get(y)! / (1 + (r ?? 0) / 100));
+	}
+	const note = [
+		run.joined
+			? `Extended year by year with Clio Infra's annual inflation rates from ${next}.`
+			: `Built from Clio Infra's annual inflation rates for ${from}–${to}. No source links these prices to later ones, so they can only be compared with each other.`,
+		run.why,
+		blanks.length
+			? `Clio Infra is blank for ${blanks.reverse().join(', ')}; taken as 0% inflation.`
+			: undefined
+	]
+		.filter(Boolean)
+		.join(' ');
+	for (const [y, value] of index)
+		if (y <= to) base.set(y, { value, source: 'clio-cpi', tier: 'C', note });
+	return run.joined ? [] : [next];
+}
+
 /** Bridge a break with its estimate (CPI_JOINS): the earlier run moves, the later one's first year says so. */
 function joinRuns(e: EconomyId, base: Points) {
 	const join = CPI_JOINS[e];
@@ -1225,8 +1290,8 @@ async function main() {
 		imfCpiMonthly(),
 		imfFxMonthly()
 	]);
-	const [wbFx, wbDec, wbCpi, wbGdp, bFx, bCpi, cFx, cInfl, ecu, hicp, iFx, weo] = await Promise.all(
-		[
+	const [wbFx, wbDec, wbCpi, wbGdp, bFx, bCpi, cFx, cInfl, ecu, hicp, iFx, weo, wbDeflator] =
+		await Promise.all([
 			worldBank('PA.NUS.FCRF'),
 			worldBank('PA.NUS.ATLS'),
 			worldBank('FP.CPI.TOTL'),
@@ -1238,9 +1303,9 @@ async function main() {
 			eurostatEcu(),
 			eurostatHicp(),
 			imfFx(),
-			imfWeoCpi()
-		]
-	);
+			imfWeoCpi(),
+			worldBank('NY.GDP.DEFL.ZS')
+		]);
 
 	const bisMonths = fixMonths(bFxM, [wbFx, bFx], bFxM);
 	const imfMonths = fixMonths(iFxM, [], bFxM);
@@ -1382,7 +1447,7 @@ async function main() {
 	}
 	// The Eastern bloc's official rates, which the databases lack or get wrong (sources/german-yearbooks.ts).
 	for (const { id, year, ...r } of germanYearbookFx())
-		addFx(id, year, { ...r, priority: 1.5, area: 'stjb' });
+		addFx(id, year, { ...r, priority: 0.9, area: 'stjb' });
 	// Reinhart and Rogoff, only for years no other source has (sources/reinhart-fx.ts).
 	for (const o of reinhartFx())
 		addFx(o.id, o.year, {
@@ -1559,7 +1624,9 @@ async function main() {
 			// Not on a market rate, or an estimate of one.
 			const quoted = MARKET_RATES.has(best.source) ? undefined : exchangeControl(id, year);
 			const premium =
-				!quoted && issuer && official ? parallelPremium(issuer, year, best.value) : undefined;
+				!quoted && issuer && official
+					? parallelPremium(issuer, year, best.value, unitsOf(id))
+					: undefined;
 			// The datasets behind a premium rating appear among the sources, like those of values.
 			if (premium) for (const s of ['reinhart-parallel', 'irr-unified']) srcIdx(s);
 			const control = quoted ?? premium;
@@ -1619,6 +1686,19 @@ async function main() {
 		if (pts.size) fxPoints.set(p.id, pts);
 	}
 
+	for (const p of [...LON_CROSS, ...SEEMHN_FX, ...ARGENTINA_FX, ...SILVER_FX]) {
+		const pts = fxPoints.get(p.id) ?? new Map();
+		const to = p.to === 'USD' ? { value: 1, tier: 'A' as Tier } : fxPoints.get(p.to)?.get(p.year);
+		if (!to || pts.has(p.year)) continue;
+		pts.set(p.year, {
+			value: to.value * p.ratio,
+			source: p.source,
+			tier: worstTier([to.tier, p.tier ?? 'B']),
+			note: p.note
+		});
+		fxPoints.set(p.id, pts);
+	}
+
 	for (const p of ISK_PER_POUND) {
 		const pts = fxPoints.get('ISJ')!;
 		for (let y = p.years[0]; y <= p.years[1]; y++) {
@@ -1660,6 +1740,7 @@ async function main() {
 			const a = years[i - 1];
 			if (a === undefined || b - a < 2 || b - a - 1 > STEADY_GAP) return;
 			if (a < STEADY_YEARS[0] || b > STEADY_YEARS[1]) return;
+			if (OCCUPIED.has(id) && a < 1945) return;
 			const [p, q] = [pts.get(a)!, pts.get(b)!];
 			if (Math.abs(Math.log(p.value / q.value)) > Math.log(STEADY_MOVE)) return;
 			steady.push(`${id} ${a + 1}-${b - 1}: ${num(p.value)} → ${num(q.value)}`);
@@ -1680,6 +1761,7 @@ async function main() {
 		catalog.currencies.map((c) => c.economy).filter((e): e is EconomyId => !!e)
 	);
 	const wbC = byArea(wbCpi);
+	const deflators = byArea(wbDeflator);
 	const bisC = byArea(bCpi);
 	const clioC = byArea(cInfl);
 	const weoC = byArea(weo);
@@ -1716,6 +1798,15 @@ async function main() {
 					note: [`Source: ${SHORT[seed.source]}, ${seed.where}.`, seed.scope?.(Number(y))]
 						.filter(Boolean)
 						.join(' ')
+				});
+		// Places without a consumer price index: the prices of everything the economy produces.
+		if (!base.size && DEFLATOR_ONLY.has(e))
+			for (const [y, value] of deflators.get(e) ?? [])
+				base.set(y, {
+					value,
+					source: 'wb-deflator',
+					tier: 'C',
+					note: 'No consumer price index was found. These are the prices of everything the economy produces (the GDP deflator), which can move differently from what households pay.'
 				});
 		const clio = clioC.get(e);
 		if (clio && base.size) {
@@ -1769,6 +1860,7 @@ async function main() {
 		// yearbook's values, extended with Clio Infra's rates within the years `separate` allows.
 		for (const yb of YEARBOOK_CPI.filter((x) => x.area === e && x.separate)) {
 			const [from, to] = yb.separate!;
+			if (yb.replaces) for (let y = yb.replaces[0]; y <= yb.replaces[1]; y++) base.delete(y);
 			const name = SHORT[yb.source];
 			const ys = Object.keys(yb.values)
 				.map(Number)
@@ -1788,6 +1880,7 @@ async function main() {
 								? undefined
 								: `Chained to ${SHORT[base.get(at)!.source] ?? base.get(at)!.source} at ${at}.`,
 							`Source: ${name}, ${yb.where}.`,
+							yb.replaces && y >= yb.replaces[0] ? yb.replaced : undefined,
 							yb.scope?.(y)
 						]
 							.filter(Boolean)
@@ -1960,7 +2053,16 @@ async function main() {
 		doubtCpi(e, base);
 		joinRuns(e, base);
 		const splits = splitCpi(e, base);
-		if (splits.length) curatedBreaks.set(e, splits);
+		// Older runs of Clio's rates, newest first so that each break lands on the run after it.
+		for (const run of CLIO_PRICE_RUNS.filter((r) => r.economy === e).sort(
+			(a, b) => b.years[0] - a.years[0]
+		))
+			splits.push(...addPriceRun(base, clio, run));
+		if (splits.length)
+			curatedBreaks.set(
+				e,
+				splits.sort((a, b) => a - b)
+			);
 		if (base.size) cpiPoints.set(e, base);
 	}
 

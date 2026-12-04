@@ -98,6 +98,8 @@ export const PARS: Par[] = [
 	sterling('X-BWAP', 'West African pound'),
 	sterling('X-SRP', 'Southern Rhodesian pound'),
 	sterling('X-JMP', 'Jamaican pound'),
+	{ id: 'X-CSK-1945', cents: 2, tier: 'B', what: 'Czechoslovak koruna' },
+	{ id: 'MUR', cents: 30.225, change: ['1949-09-18', 21], tier: 'B', what: 'Mauritian rupee' },
 	// Multiple-rate systems.
 	{ id: 'CRC', cents: 17.8094, tier: 'C', what: 'Costa Rican colón', note: MULTIPLE },
 	{ id: 'BOL', cents: 2.38095, tier: 'C', what: 'Bolivian boliviano', note: MULTIPLE },

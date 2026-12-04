@@ -73,6 +73,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://data.worldbank.org/indicator/FP.CPI.TOTL'
 		})
 	},
+	'wb-deflator': {
+		id: 'wb-deflator',
+		name: 'World Bank, GDP deflator (NY.GDP.DEFL.ZS)',
+		url: 'https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS',
+		license: 'CC BY 4.0',
+		ref: ds({
+			author: 'World Bank',
+			title: 'GDP deflator (base year varies by country)',
+			detail: 'NY.GDP.DEFL.ZS',
+			container: 'World Development Indicators',
+			url: 'https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS'
+		})
+	},
 	'wb-gdp': {
 		id: 'wb-gdp',
 		name: 'World Bank, GDP in current US$ (NY.GDP.MKTP.CD), used as weights',
@@ -255,6 +268,71 @@ export const SOURCES: Record<string, Source> = {
 			detail: 'Table 61, p. 86*',
 			container: 'Mannheim University Library, digitised statistical yearbooks',
 			url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1970/pdf/514402644_0643.pdf'
+		}
+	},
+	'us-mint-1912': {
+		id: 'us-mint-1912',
+		name: 'Annual Report of the Director of the Mint, 1912, table 17 (value of silver)',
+		url: 'https://archive.org/details/annualreportofdi1913unit_e1p6',
+		license: 'Public domain (US federal government work)',
+		ref: {
+			type: 'report',
+			author: 'United States, Director of the Mint',
+			date: '1913',
+			title: 'Annual report of the Director of the Mint for the fiscal year ended June 30, 1912',
+			detail: 'Table 17, p. 102',
+			publisher: 'Government Printing Office',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/annualreportofdi1913unit_e1p6'
+		}
+	},
+	'williams-1920': {
+		id: 'williams-1920',
+		name: 'Williams, Argentine International Trade under Inconvertible Paper Money',
+		url: 'https://archive.org/details/argentineinterna00willuoft',
+		license: 'Public domain (published 1920)',
+		ref: {
+			type: 'book',
+			author: 'Williams, J. H.',
+			date: '1920',
+			title: 'Argentine international trade under inconvertible paper money, 1880–1900',
+			detail: 'Yearly averages of the gold premium, pp. 62, 139 and 156',
+			publisher: 'Harvard University Press',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/argentineinterna00willuoft'
+		}
+	},
+	seemhn: {
+		id: 'seemhn',
+		name: 'South-Eastern European Monetary and Economic Statistics (four central banks, 2014)',
+		url: 'https://bankofalbania.org/Publications/SEEMHN/SEEMHN_Data_Volume',
+		license: 'Reproduction permitted for non-commercial purposes, with the source acknowledged',
+		ref: {
+			type: 'book',
+			author:
+				'Bank of Greece, Bulgarian National Bank, National Bank of Romania and Oesterreichische Nationalbank',
+			date: '2014',
+			title:
+				'South-Eastern European monetary and economic statistics from the nineteenth century to World War II',
+			detail: 'Tables GR, OE, BG, RO, SE, YU and AL 3_A; GR 5.1_A, BG 5_A, RO 5_A and AL 5_A',
+			publisher: 'Athens, Sofia, Bucharest and Vienna',
+			url: 'https://bankofalbania.org/Publications/SEEMHN/SEEMHN_Data_Volume'
+		}
+	},
+	'oenb-cpi': {
+		id: 'oenb-cpi',
+		name: 'Oesterreichische Nationalbank, A new long-run consumer price index for Austria',
+		url: 'https://www.oenb.at/dam/jcr:ca9a17b8-4fa3-4165-927b-b5e802a2d2e4/06_MOP_Q3_20_A-new-long-run-consumer-price-index.pdf',
+		license: 'Reproduction permitted for non-commercial purposes, with the source acknowledged',
+		ref: {
+			type: 'report',
+			author: 'Hubmann, G., Jobst, C., & Maier, M.',
+			date: '2020',
+			title: 'A new long-run consumer price index for Austria (1800–2018)',
+			detail: 'Table 6, pp. 80–81',
+			container: 'Monetary Policy & the Economy, Q3/20',
+			publisher: 'Oesterreichische Nationalbank',
+			url: 'https://www.oenb.at/dam/jcr:ca9a17b8-4fa3-4165-927b-b5e802a2d2e4/06_MOP_Q3_20_A-new-long-run-consumer-price-index.pdf'
 		}
 	},
 	'lon-fx-1929': {

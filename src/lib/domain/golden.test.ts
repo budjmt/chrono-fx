@@ -93,7 +93,7 @@ describe('golden: coverage', () => {
 		// per unit are averaged, then inverted, as in the Federal Reserve's annual averages.
 		const perUsd = 100 / (403 * (260 / 365) + 280 * (105 / 365));
 		near(amount(run(1, 'USD', 1949, 'X-JMP', 1949)), perUsd, 0.001);
-		const r = run(1, 'LBP', 1949, 'USD', 1949);
+		const r = run(1, 'CRC', 1949, 'USD', 1949);
 		expect(r.ok && r.tier).toBe('C'); // multiple rates: the par may have been nominal
 	});
 
@@ -638,6 +638,52 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(history.fx.BGM!, 1955)).toBe('C');
 	});
 
+	it('undoes the World Bank’s 19% on Brazil, 1960–93', () => {
+		const perDollar = (id: string, year: number) => amount(run(1, 'USD', year, id, year));
+		// Checked against the CIA World Factbook 1990: only 1989 sets the scale.
+		near(perDollar('BRN', 1989), 2.83392, 1e-4);
+		near(perDollar('BRC', 1988), 262.38, 1e-3);
+		near(perDollar('BRC', 1987), 39.23, 1e-3);
+		near(perDollar('BRC', 1986), 13.66, 1e-3);
+		near(perDollar('BRB', 1985), 6200, 1e-3);
+		// The free market at the end of 1966, unchanged since 1965 (West Germany's yearbook).
+		near(perDollar('BRZ', 1966), 2210, 0.01);
+		near(perDollar('BRL', 1994), 0.6444, 1e-3);
+	});
+
+	it('has yearly averages where the databases have year-end, rounded or inverted rates', () => {
+		const perDollar = (id: string, year: number) => amount(run(1, 'USD', year, id, year));
+		near(perDollar('CAD', 1945), 1.1, 1e-3); // the BIS has 0.91, US dollars per Canadian
+		near(perDollar('CAD', 1950), 1.089, 1e-3);
+		near(perDollar('MXP', 1954), 100 / 9.0515, 1e-3); // 8.65 until April, then 12.50
+		near(perDollar('KRH', 1953), 70, 1e-3); // 60, and 180 from December
+		near(perDollar('BOL', 1956), 840.48, 1e-3); // 190 until December
+		near(perDollar('BOL', 1953), (133 * 60 + 232 * 190) / 365, 0.03);
+		near(perDollar('TRL', 1955), 2.8, 1e-3); // the BIS rounds to 3
+		near(perDollar('TRL', 1959), 9.015, 1e-3);
+		near(perDollar('VEB', 1954), 3.35, 1e-3);
+		near(perDollar('ECS', 1950), 13.62, 1e-3);
+		near(perDollar('X-CSK-1945', 1951), 50, 1e-3);
+		near(perDollar('DJF', 1955), 214.392, 1e-3);
+	});
+
+	it('keeps Mali’s franc at par with the CFA franc until its devaluation of May 1967', () => {
+		const perCfa = (year: number) => amount(run(1, 'XOF', year, 'MLF', year));
+		near(perCfa(1965), 1, 0.005);
+		near(perCfa(1967), 1.66, 0.005);
+		near(perCfa(1970), 2, 0.005);
+	});
+
+	it('rates C an official rate in an older unit, and one between the official and the parallel', () => {
+		expect(tierAt(history.fx.BRB!, 1977)).toBe('C');
+		expect(tierAt(history.fx.CLE!, 1965)).toBe('C');
+		expect(tierAt(history.fx.PYG!, 1954)).toBe('C');
+		// Thailand's is the free market's.
+		expect(tierAt(history.fx.THB!, 1953)).toBe('A');
+		// As controlled as Czechoslovakia's.
+		for (const id of ['PLZ', 'HUF', 'ROL']) expect(tierAt(history.fx[id]!, 1962)).toBe('C');
+	});
+
 	it('counts Syria’s pound of 2026 as 100 old ones', () => {
 		near(amount(run(1, 'USD', 1980, 'X-SYP-1948', 1980)), 3.925, 1e-6);
 		near(amount(run(1, 'USD', 2018, 'X-SYP-1948', 2018)), 436.5, 1e-6);
@@ -764,6 +810,84 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// The forint's predecessor in 1913 is the common krone.
 		near(amount(run(1, 'USD', 1913, 'X-AHK', 1913)), 4.94, 0.01);
 		expect(tierAt(history.fx['X-ATK']!, 1922)).toBe('D');
+	});
+
+	it('joins the older currencies at their cited rates', () => {
+		for (const [from, y1, to, y2, per] of [
+			['X-DET', 1872, 'X-GM', 1874, 1 / 3],
+			['X-DKR', 1874, 'DKK', 1875, 1 / 2],
+			['X-SER', 1872, 'SEK', 1874, 1],
+			['X-BRR', 1940, 'BRZ', 1944, 1000],
+			['X-RSD-1868', 1913, 'X-YUD-1920', 1920, 1],
+			['X-GBP-AU', 1909, 'X-AUP', 1911, 1]
+		] as const) {
+			const link = history.lineage.find((l) => l.from === from && l.to === to);
+			expect(link?.ratio, `${from}→${to}`).toBeCloseTo(per, 9);
+			expect(at(history.fx[from]!, y1), `${from} ${y1}`).toBeGreaterThan(0);
+			expect(at(history.fx[to]!, y2), `${to} ${y2}`).toBeGreaterThan(0);
+		}
+	});
+
+	it('has the older currencies near their parities', () => {
+		for (const [id, year, perPound] of [
+			['X-GRD-1832', 1912, 25.22],
+			['X-ROL-1867', 1905, 25.22],
+			['BGO', 1905, 25.22],
+			['X-OTL', 1905, 1.1],
+			['X-DET', 1870, 6.8],
+			['PES', 1910, 10],
+			['ECS', 1905, 10],
+			// Paper at 2.2727 to a gold peso, 5.04 of which were a pound.
+			['ARM', 1905, 11.45]
+		] as const)
+			near(amount(run(1, 'GBP', year, id, year)), perPound, 0.03);
+		for (const [id, year, perDollar] of [
+			['X-CSK-1919', 1928, 33.75],
+			['X-PLZ-1924', 1930, 8.91],
+			['X-LTL-1922', 1928, 10],
+			['X-YUD-1920', 1928, 56.8],
+			['X-NIC-1912', 1965, 7.05],
+			['X-CLP-1817', 1950, 31],
+			// Paper pesos at the height of the crisis: 287% more than gold ones.
+			['ARM', 1891, 4.01]
+		] as const)
+			near(at(history.fx[id]!, year)!, perDollar, 0.02);
+	});
+
+	it('meets the market where a silver rate takes over', () => {
+		// Two sources, a year apart: the coin's silver, then the rate in London.
+		near(at(history.fx.MXP!, 1898)! / at(history.fx.MXP!, 1899)!, 1, 0.06);
+		near(at(history.fx.MXP!, 1885)! / at(history.fx.MXP!, 1886)!, 0.9, 0.05);
+	});
+
+	it('follows Austrian prices from 1800 to today', () => {
+		const s = history.cpi.AT!;
+		// Hubmann, Jobst and Maier (2020), table 6: 1914 = 100, 1925 = 1,504,300, 1937 = 100.9 on 1925.
+		near(at(s, 1914)! / at(s, 1800)!, 100 / 5.7, 0.001);
+		near(at(s, 1925)! / at(s, 1914)!, 15_043, 0.001);
+		near(at(s, 2018)! / at(s, 1925)!, 76.355, 0.03);
+		expect(s.breaks).toBeUndefined();
+		// 2 kronen a gulden, 10,000 a schilling, 1.5 of those one of 1945.
+		near(
+			amount(run(1, 'X-AHG', 1880, 'ATS', 1995)),
+			((2 / 10_000 / 1.5) * at(s, 1995)!) / at(s, 1880)!,
+			0.001
+		);
+	});
+
+	it('keeps older runs of prices apart from later ones', () => {
+		for (const [e, from, to, later] of [
+			['GR', 1833, 1941, 1944],
+			['BG', 1887, 1941, 1980],
+			['RO', 1921, 1941, 1970],
+			['CU', 1904, 1934, 1937]
+		] as const) {
+			const s = history.cpi[e]!;
+			expect(at(s, from)).toBeGreaterThan(0);
+			expect(at(s, to)).toBeGreaterThan(0);
+			expect(s.breaks).toContain(later);
+		}
+		expect(run(100, 'X-GRD-1832', 1910, 'GRD', 1960).ok).toBe(false);
 	});
 
 	it('keeps 1862–78 in paper dollars on both sides of a cross rate', () => {

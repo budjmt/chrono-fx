@@ -1,6 +1,6 @@
 /**
- * Official rates of the Eastern bloc, 1946–69, from the parity tables of the two Germanies' statistical
- * yearbooks, read from the page scans (Mannheim University Library). They agree with each other:
+ * Official rates of the Eastern bloc, 1946–69, and of Ecuador in 1950, from the parity tables of the
+ * two Germanies' statistical yearbooks, read from the page scans (Mannheim University Library). They agree with each other:
  *   - West, 1955, pp. 368–369: US cents at the end of 1948 and of 1952–54, and the dates parities changed.
  *   - West, 1967, p. 385: parities at the end of 1966 and the dates they began.
  *   - East, 1957, p. 531 (as of 1 February 1958): parities and the periods they were in force from 1949, in East German
@@ -8,7 +8,9 @@
  *   - East, 1970, p. 86* (January 1970): the same for that month.
  * The East's editions of 1959 and 1962 (December 1959 and 1961) have the same parities as 1957's.
  *
- * Nobody could freely change these currencies, so all are rated C. A year with a change is weighted by days.
+ * Nobody could freely change the Eastern bloc's currencies, so all are rated C. They go before the
+ * databases, which have the same figures for Poland, Hungary and Romania without saying so. A year
+ * with a change is weighted by days.
  */
 import type { CurrencyId } from '../../../src/lib/domain/types.js';
 
@@ -16,6 +18,9 @@ export type GermanSource = 'stjb-1955' | 'stjb-1967' | 'stjb-ddr-1957' | 'stjb-d
 
 const CONTROLLED =
 	'The currency couldn’t be freely exchanged, so it says little about what money was worth.';
+
+/** Not one of the controlled currencies. */
+const ECUADOR = 'ECS';
 
 const RATES: {
 	id: CurrencyId;
@@ -74,6 +79,62 @@ const RATES: {
 		what: 'The official rate, 6.00 lei to the dollar from February 1954 (p. 385).'
 	},
 	{
+		id: 'ROL',
+		years: [1957, 1966],
+		perUsd: 6,
+		source: 'stjb-1967',
+		what: 'The official rate, 6.00 lei to the dollar from February 1954 (p. 385).'
+	},
+	{
+		id: 'ROL',
+		years: [1967, 1969],
+		perUsd: 6,
+		source: 'stjb-ddr-1970',
+		what: 'The official rate, 6.00 lei to the dollar (p. 86*).'
+	},
+	{
+		id: 'X-ROL-1947',
+		years: [1948, 1948],
+		perUsd: 150,
+		source: 'stjb-1955',
+		what: 'The official rate at the end of the year, 0.667 US cents (150 lei to the dollar; p. 368).'
+	},
+	{
+		id: 'X-ROL-1947',
+		years: [1949, 1951],
+		perUsd: 150,
+		source: 'stjb-ddr-1957',
+		what: 'The official rate, about 150 lei to the dollar until the reform of January 1952 (p. 531).'
+	},
+	{
+		id: 'PLZ',
+		years: [1951, 1966],
+		perUsd: 4,
+		source: 'stjb-1967',
+		what: 'The official rate, 4.00 złotys to the dollar from 30 October 1950 (p. 385).'
+	},
+	{
+		id: 'PLZ',
+		years: [1967, 1969],
+		perUsd: 4,
+		source: 'stjb-ddr-1970',
+		what: 'The official rate, 4.00 złotys to the dollar (p. 86*).'
+	},
+	{
+		id: 'X-CSK-1945',
+		years: [1947, 1952],
+		perUsd: 50,
+		source: 'stjb-1955',
+		what: 'The official rate, 50 korunas to the dollar from 18 December 1946 until the reform of June 1953 (pp. 368–369).'
+	},
+	{
+		id: 'X-CSK-1945',
+		years: [1953, 1953],
+		perUsd: 50,
+		source: 'stjb-1955',
+		what: 'The official rate until the reform of 1 June, 50 korunas to the dollar (pp. 368–369).'
+	},
+	{
 		id: 'CSK',
 		years: [1953, 1966],
 		perUsd: 7.2,
@@ -89,10 +150,25 @@ const RATES: {
 	},
 	{
 		id: 'HUF',
-		years: [1946, 1948],
+		years: [1946, 1966],
 		perUsd: 11.74,
 		source: 'stjb-1967',
 		what: 'The official rate, 11.74 forints to the dollar from August 1946 (p. 385).'
+	},
+	{
+		id: 'HUF',
+		years: [1967, 1967],
+		perUsd: 11.74,
+		source: 'stjb-ddr-1970',
+		what: 'The official rate, 11.74 forints to the dollar (p. 86*). From 1968 we have the World Bank’s, the rate for trade, which is five times as many.'
+	},
+	{
+		// Parities as printed, in US cents: 7.407 at the end of 1948 and 6.667 from 2 December 1950.
+		id: ECUADOR,
+		years: [1950, 1950],
+		perUsd: (335 * 13.5 + 30 * 15) / 365,
+		source: 'stjb-1955',
+		what: 'The official rate, 13.50 sucres to the dollar until 2 December, then 15.00: weighted by days (pp. 368–369). Several rates applied.'
 	},
 	{
 		id: 'ALK',
@@ -146,7 +222,7 @@ export function germanYearbookFx() {
 			value: perUsd,
 			source,
 			tier: 'C' as const,
-			note: `${what} ${CONTROLLED}`
+			note: id === ECUADOR ? what : `${what} ${CONTROLLED}`
 		}))
 	);
 }

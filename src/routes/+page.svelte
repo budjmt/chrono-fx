@@ -1119,7 +1119,11 @@
 
 				<div class="direction">
 					<span class="arrow" aria-hidden="true">
-						<span class="wide">→</span><span class="narrow">↓</span>
+						<span class="wide">→</span>
+						<!-- Drawn, not a character: fonts place ↓ above the middle of its line. -->
+						<svg class="narrow" viewBox="0 0 20 28">
+							<path d="M8.8 1h2.4v19.5l6.3-4.2 1 1.4L10 27l-8.5-9.3 1-1.4 6.3 4.2z" />
+						</svg>
 					</span>
 					<button
 						type="button"
@@ -1489,12 +1493,13 @@
 			margin-bottom: 1rem;
 			padding-bottom: 0.7rem;
 		}
+		/* Larger text wraps the last buttons to a second line, never past the rule's end. */
 		.tools {
 			position: relative;
-			flex-wrap: nowrap;
 			margin-top: 0.7rem;
 		}
 		.tools button {
+			flex: none;
 			min-height: 2.5rem;
 			white-space: nowrap;
 		}
@@ -1534,8 +1539,7 @@
 			font-size: clamp(0.84rem, 4.35vw, 1.1rem);
 			white-space: nowrap;
 		}
-	}
-	@media (max-width: 24.49rem) {
+		/* Without it the four buttons fit one line with room for larger text. */
 		.extra {
 			position: absolute;
 			width: 1px;
@@ -1549,7 +1553,6 @@
 			gap: 0.4rem;
 		}
 		.tools button {
-			flex: none;
 			padding-inline: 0.5rem;
 		}
 		.tools .icon-only,
@@ -1641,18 +1644,23 @@
 			display: none;
 		}
 		.arrow .narrow {
-			display: inline;
+			display: block;
+			width: 1.25rem;
+			height: 1.75rem;
+			fill: currentColor;
 		}
-		/* One line between the two sides, not two. */
+		/* One line between the two sides, not two: the arrow in the middle, Swap at the end. */
 		.direction {
-			flex-direction: row;
-			gap: 0.9rem;
+			display: grid;
+			grid-template-columns: 1fr auto 1fr;
 			padding-block: 0;
 		}
 		.arrow {
-			font-size: 2.1rem;
+			grid-column: 2;
 		}
 		.swap {
+			grid-column: 3;
+			justify-self: end;
 			min-height: 2.25rem;
 		}
 	}

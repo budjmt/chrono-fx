@@ -11,6 +11,7 @@ import {
 	FX_PEGS,
 	UNIT_RESTATEMENTS
 } from './curation.js';
+import { SILVER_CITES } from './sources/us-mint.js';
 import { CITED_SUBUNITS } from './subunits.js';
 import {
 	ARTICLES,
@@ -65,6 +66,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 			label: `EXPLAINED_MOVES ${k}`,
 			cite
 		})),
+		...SILVER_CITES,
 		...FX_PEGS.map((x) => ({ label: `FX_PEGS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UNIT_RESTATEMENTS.map((x) => ({
 			label: `UNIT_RESTATEMENTS ${x.area} ${x.years.join('–')}`,

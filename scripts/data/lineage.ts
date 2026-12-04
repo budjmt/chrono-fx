@@ -16,6 +16,7 @@
  * Verification notes: docs/research/m0-data-sources.md §"Lineage and redenominations".
  */
 import type { Currency, LineageLink, Reference, Source } from '../../src/lib/domain/types.js';
+import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 
 /** When the lineage citations were checked. */
 const CHECKED = '2026-11-29';
@@ -824,7 +825,9 @@ export const LINEAGE: LineageLink[] = [
 	// Portugal and Austria-Hungary (Wikipedia): "1 escudo = 1000 réis"; "1 gulden = 2 kronen"; the krone
 	// split in 1919, Austria's and Hungary's replacing it at par (Austria's is primary: the bank was in
 	// Vienna); "one schilling to 10,000 paper kronen"; "12,500 korona = 1 pengő". The schilling of 1925
-	// ended in the Reichsmark (1938), so it isn't joined to that of 1945.
+	// ended in the Reichsmark, “at a rate of 1.50 schilling for one Reichsmark”, and that of 1945
+	// replaced the Reichsmark: “The exchange rate to the Reichsmark was 1:1, limited to 150 schilling
+	// per person”. Linked directly, because prices in between are Austria's own.
 	link('X-PTR', 'PTE', '1911-05-22', 1000, 'B', WIKI('Portuguese real')),
 	link('X-AHG', 'X-AHK', '1892', 0.5, 'B', WIKI('Austro-Hungarian gulden')),
 	{
@@ -836,6 +839,10 @@ export const LINEAGE: LineageLink[] = [
 	},
 	link('X-AHK', 'X-HUK', '1919', 1, 'B', WIKI('Hungarian korona')),
 	link('X-ATK', 'X-ATS-1925', '1925-03-01', 10_000, 'B', WIKI('Austrian schilling')),
+	link('X-ATS-1925', 'ATS', '1945-11-30', 1.5, 'C', {
+		...WIKI('Austrian schilling'),
+		note: 'Through the Reichsmark: 1.50 old schillings to one in 1938, and one to a new schilling in 1945, for the first 150 each person had'
+	}),
 	link('X-HUK', 'X-HUP', '1927-01-01', 12_500, 'B', WIKI('Hungarian korona')),
 	// Asian predecessors (Wikipedia): "40,000 old dollars per one new dollar" (15 June 1949);
 	// "1 new yuan = 10,000 old yuan" (1955); "one new rupiah to 1,000 old rupiah" (13 December
@@ -943,7 +950,17 @@ export const LINEAGE: LineageLink[] = [
 				url: 'https://nicaragua.justia.com/nacionales/decretos-ejecutivos/ley-de-correccion-monetaria-mar-3-1991/gdoc'
 			}
 		]
-	})
+	}),
+	// Older currencies (older-currencies.ts), checked against the articles on 2026-12-04.
+	...OLDER.flatMap((o) =>
+		(o.successors ?? []).map((x) => ({
+			...link(o.id, x.to, x.date, x.ratio, x.tier ?? 'B', {
+				...WIKI(x.article, '2026-12-04'),
+				...(x.note ? { note: x.note } : {})
+			}),
+			...(x.primary ? { primary: true } : {})
+		}))
+	)
 ];
 
 /**
@@ -951,6 +968,7 @@ export const LINEAGE: LineageLink[] = [
  * spec (README §6.1). Validity years from the cited articles.
  */
 export const PRE_ISO: Currency[] = [
+	...OLDER_CURRENCIES,
 	// Germany's mark before the Reichsmark: on gold until August 1914, then the Papiermark until
 	// the 1923 hyperinflation (README §6.4). Linked below; 1923 itself awaits monthly data (M6).
 	{
@@ -1616,6 +1634,25 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 
 /** Catalog validity CLDR gets wrong for the reason above. */
 export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: number }> = {
+	// “effective 1 January 1872” (Wikipedia, “Sri Lankan rupee”); CLDR has 1978.
+	LKR: { validFrom: 1872 },
+	// “The schilling was reintroduced after World War II on 30 November 1945” (“Austrian schilling”).
+	ATS: { validFrom: 1945 },
+	// “In 1894, the government introduced notes” (“Belize dollar”), the British Honduras dollar then.
+	BZD: { validFrom: 1894 },
+	// “the Philippine Coinage Act of 1903” (“Philippine peso”); CLDR has 1946, independence.
+	PHP: { validFrom: 1903 },
+	// “from 1914 until 1980” (“Mozambican escudo”); CLDR has 1975, independence.
+	MZE: { validFrom: 1914 },
+	// “In 1877, coins for 1, 2, 5, 10 and 20 cents were introduced” (“Mauritian rupee”).
+	MUR: { validFrom: 1877 },
+	// The first pound coin, “in 1489” (“Pound sterling”); CLDR has 1694, the Bank of England.
+	GBP: { validFrom: 1489 },
+	// “In 1902, the government began to increase the value of the baht” (“Thai baht”), which left silver;
+	// CLDR has 1928.
+	THB: { validFrom: 1902 },
+	// “from 1434 until 2002” (“Dutch guilder”); CLDR has 1813, the kingdom.
+	NLG: { validFrom: 1434 },
 	XOF: { validFrom: 1945 },
 	XAF: { validFrom: 1945 },
 	GHC: { validFrom: 1967 },
@@ -1623,6 +1660,9 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	ZRZ: { validFrom: 1967 },
 	// Introduced 1 January 1998 (ISO 4217 Amendment 97, the RUR → RUB link); CLDR says 1999.
 	RUB: { validFrom: 1998 },
+	// “In 1949, an independent Djiboutian franc came into being” (Wikipedia, “Djiboutian franc”); CLDR
+	// has 1977, independence.
+	DJF: { validFrom: 1949 },
 	// “The krone was introduced in 1875” (Wikipedia, “Norwegian krone”); CLDR has 1905, independence.
 	NOK: { validFrom: 1875 },
 	// In use until 16 September 1996, when the hryvnia replaced it (Wikipedia, "Karbovanets"; the

@@ -10,6 +10,8 @@ import type {
 	Year
 } from '../../src/lib/domain/types.js';
 import { factbook, wiki, type Citation } from './cite.js';
+import type { Crop } from './icons.js';
+import { OLDER_ARTICLES, OLDER_LSD } from './older-currencies.js';
 
 export interface Override {
 	name?: string;
@@ -575,6 +577,9 @@ export const formerNames = (territory: string): string[] =>
 const TWELVE = '£1 = 20 shillings = 240 pence';
 const ANNAS = '1 rupee = 16 annas = 192 pies';
 export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; cite: Citation }> = {
+	...Object.fromEntries(
+		Object.entries(OLDER_LSD).map(([id, cite]) => [id, { subdivision: TWELVE, cite }])
+	),
 	// The first decimal coins came on 1 April 1957 and in January 1961.
 	INR: {
 		until: 1956,
@@ -738,6 +743,7 @@ const zimDollar = wiki(
 	'was the name of four official currencies of Zimbabwe from 1980 to 12 April 2009'
 );
 export const ARTICLES: Record<string, Citation> = {
+	...OLDER_ARTICLES,
 	ADP: wiki(
 		'Andorran peseta',
 		'The Andorran peseta (ADP) (pesseta in Catalan) was pegged at 1:1 to the Spanish peseta.'
@@ -1006,12 +1012,12 @@ export const ARTICLES: Record<string, Citation> = {
  * Bespoke images (README D7, I1): a coin or note for notable legacy currencies, from Wikimedia
  * Commons. The build fetches each file's license and author from Commons and refuses one that
  * isn't free (I4). `crop` and `shape` only say how to render it: a coin is trimmed and masked to
- * a circle; `crop` keeps one side of a file showing obverse and reverse together. Chosen by eye
- * for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
+ * a circle; `crop` keeps one side of a file showing obverse and reverse together, or one object of a
+ * group (a box, in fractions of the picture). Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<
 	string,
-	{ file: string; shape: 'coin' | 'note'; crop?: 'left' | 'top'; alt: string }
+	{ file: string; shape: 'coin' | 'note'; crop?: Crop; alt: string }
 > = {
 	ATS: { file: '1959-Austria-1-schilling-d.jpg', shape: 'coin', alt: '1 schilling coin, 1959' },
 	BEF: {
@@ -1046,6 +1052,14 @@ export const CURRENCY_IMAGES: Record<
 		file: 'Государственный казначейский билет СССР, 1 рубль образца 1961 г. Оборотная сторона--moneymuseum-by.jpg',
 		shape: 'note',
 		alt: '1 ruble note, 1961 (back)'
+	},
+	// One coin of the infobox's group photo (Commons has no picture of a circulating one alone), the
+	// same denomination as XOF's. The gallery shows the whole photo.
+	XAF: {
+		file: 'Africacoins.png',
+		shape: 'coin',
+		crop: { x: 0.417, y: 0.03, width: 0.262, height: 0.508 },
+		alt: '100 francs coin, and the others of the current series'
 	},
 	// One coin, not the infobox's group photo of the whole series.
 	XOF: { file: '100 francs CFA (XOF) revers.png', shape: 'coin', alt: '100 francs coin' },

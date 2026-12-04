@@ -85,7 +85,8 @@ export const CONTEXT: Record<
 		tier: 'A',
 		tierNote:
 			'C for official rates under exchange controls (the market rate differed); D in years when prices more than doubled.',
-		context: 'First choice for annual exchange rates from 1960.'
+		context:
+			'First choice for annual exchange rates from 1960. Its figures for Brazil 1960–1993 are 19% too high and are scaled back.'
 	},
 	'wb-dec-fx': {
 		group: 'fx',
@@ -113,6 +114,25 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'Yearly averages in New York, transcribed from the printed table: Hong Kong 1916–1941, Turkey 1926–1939, India 1916–1918, Canada 1915–1918, Colombia 1926–1941, and the Reichsmark’s 1924 and 1941, where Clio Infra’s figures are wrong. Also single years in which Clio Infra or the BIS is 6–13% off: Belgium 1926, France 1919 and 1927, Italy 1919, Portugal 1928–1930, Spain 1936 and Finland 1940.'
+	},
+	seemhn: {
+		group: 'fx',
+		tier: 'B',
+		tierNote: 'C or D for wartime and official rates; prices are B or C.',
+		context:
+			'Yearly averages from the central banks of south-eastern Europe: rates for Greece 1877–1914, Romania 1882–1914 and the 1940s, Bulgaria 1890–1918, Serbia 1892–1913, Albania 1927–1939 and single Ottoman and Yugoslav years, and prices for Greece 1914–1941, Bulgaria 1887–1941, Romania 1921–1940 and Albania 1928–1937. Those prices don’t connect to later ones.'
+	},
+	'williams-1920': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The yearly premium on gold in Argentina for 1885–1898, when its paper peso floated: what makes a paper peso’s rate out of a gold one’s.'
+	},
+	'us-mint-1912': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The yearly value of silver, for currencies that were silver coins and have no market rate: Mexico 1858–1898, Ecuador 1884–1898 and Hong Kong 1895–1911. Within about 5% of the market where both are known.'
 	},
 	'lon-fx-1929': {
 		group: 'fx',
@@ -144,31 +164,31 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Official rates of Bulgaria 1948 and 1952–54 and Romania 1952–53. Read from the page scan. Nobody could freely change these currencies.'
+			'Official rates of Bulgaria 1948 and 1952–54, Romania 1948 and 1952–53, Czechoslovakia 1947–53 and Ecuador 1950. Read from the page scan. Nobody could freely change the Eastern bloc’s currencies.'
 	},
 	'stjb-1967': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Official rates of Czechoslovakia 1953–66, Romania 1954–56, Hungary 1946–48 and Albania 1965–66, with the dates they began. Read from the page scan. Nobody could freely change these currencies.'
+			'Official rates of Czechoslovakia 1953–66, Romania 1954–66, Hungary 1946–66, Poland 1951–66 and Albania 1965–66, with the dates they began. Read from the page scan. Nobody could freely change these currencies.'
 	},
 	'stjb-ddr-1957': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Official rates of Bulgaria 1949–52 and 1955–61, Albania 1949–65 and Mongolia 1955–61, with the periods they were in force. Read from the page scan. Nobody could freely change these currencies.'
+			'Official rates of Bulgaria 1949–52 and 1955–61, Romania 1949–51, Albania 1949–65 and Mongolia 1955–61, with the periods they were in force. Read from the page scan. Nobody could freely change these currencies.'
 	},
 	'stjb-ddr-1970': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Official rates of Czechoslovakia and Albania 1967–69, Mongolia 1962–69 and North Korea 1959–69. Read from the page scan. Nobody could freely change these currencies.'
+			'Official rates of Czechoslovakia, Albania, Poland, Romania and Hungary (1967) to 1969, Mongolia 1962–69 and North Korea 1959–69. Read from the page scan. Nobody could freely change these currencies.'
 	},
 	'un-ama': {
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Average rates for countries and years the other databases leave out: Yugoslavia 1970–1989, the Soviet Union, Czechoslovakia, Albania, Mongolia, Cambodia, South Yemen, Cuba, North Korea, Somalia, and the latest years for a few others. Official rates of currencies that couldn’t be freely exchanged are rated C or D.'
+			'Average rates for countries and years the other databases leave out: Yugoslavia 1970–1989, the Soviet Union, Czechoslovakia, Albania, Mongolia, Cambodia, South Yemen, Cuba, North Korea, Somalia, Djibouti 1970–1976, and the latest years for a few others. Official rates of currencies that couldn’t be freely exchanged are rated C or D.'
 	},
 	'oenb-dinar': {
 		group: 'fx',
@@ -272,9 +292,9 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		tierNote:
-			'D where a dollar cost five times the official rate or more on the parallel market; B for Venezuela and the Dominican Republic.',
+			'D where a dollar cost five times the official rate or more on the parallel market; B where the parallel market asked no more, or there wasn’t one.',
 		context:
-			'Rates the reliability of official exchange rates for 1946–1998: where the parallel (black) market priced the dollar more than 10% above the official rate on average in a year, and the value shown is that official rate, it is rated C (Uncertain). Also gives the rate itself for about 60 years between 1942 and 1966 that no other source has (China, Indonesia, Japan, Peru and others).'
+			'Rates the reliability of official exchange rates for 1946–1998: where a dollar cost over 10% more on the parallel (black) market than the official rate shown, or one of several, it is rated C (Uncertain). Also gives the rate itself for about 160 years between 1942 and 1987 that no other source has, or has right (China, Indonesia, Japan, Nicaragua, Chile, Turkey, Bolivia and others).'
 	},
 	'irr-unified': {
 		group: 'fx',
@@ -286,7 +306,7 @@ export const CONTEXT: Record<
 		tier: 'A',
 		tierNote: 'B for years with a caveat (Italy 1946–47, Mexico 1948).',
 		context:
-			'Annual New York exchange rates for 1946–1949 (16 countries), transcribed from the printed table and checked against the scans; outranks BIS, the IMF and Clio Infra for those years, so 1949 cross rates use one averaging convention.'
+			'Annual New York exchange rates for 1946–1949 (16 countries), Canada 1945 and Mexico 1954, transcribed from the printed table and checked against the scans; outranks BIS, the IMF and Clio Infra for those years, so 1949 cross rates use one averaging convention.'
 	},
 	'imf-par': {
 		group: 'fx',
@@ -307,7 +327,7 @@ export const CONTEXT: Record<
 		tier: 'B',
 		tierNote: 'C before 1900.',
 		context:
-			'Rates to the pound sterling (Denzel; Währungen der Welt) for 1801–1918, where no source has one to the dollar, and for 1862–78, when Clio Infra’s own dollar rates are in gold rather than paper dollars.'
+			'Rates to the pound sterling (Denzel; Währungen der Welt) for 1790–1948, where no source has one to the dollar, and for 1862–78, when Clio Infra’s own dollar rates are in gold rather than paper dollars.'
 	},
 	'eurostat-ecu': {
 		group: 'fx',
@@ -318,6 +338,12 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'A',
 		context: 'First choice for consumer price indices from 1960.'
+	},
+	'wb-deflator': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Prices of everything the economy produces, for Bermuda, Cuba and Monaco, where no consumer price index was found.'
 	},
 	'bis-cpi': {
 		group: 'prices',
@@ -372,6 +398,13 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'Cost of living for Southern Rhodesia 1929–1944 (six towns), the base of Rhodesian prices before 1980, which Clio Infra’s rates extend; Hungary 1929–1943 (Budapest), the pengő-era index; Colombia 1938–1943 (Bogotá), replacing Clio Infra’s figures, which leave 1941 blank, chained at 1937 and 1944; and the link between Egypt’s 1938 and 1939. Transcribed from the printed table.'
+	},
+	'oenb-cpi': {
+		group: 'prices',
+		tier: 'B',
+		tierNote: 'C before 1820 and for 1915–1924 and 1939–1947.',
+		context:
+			'Austria’s consumer prices for 1800–1959, as its central bank chained them through the empire’s end, the hyperinflation of 1921–1922 and the changes of currency; joined to the World Bank’s index at 1960.'
 	},
 	'un-syb-1961': {
 		group: 'prices',

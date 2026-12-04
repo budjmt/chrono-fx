@@ -18,7 +18,6 @@ The app now says "no rate available" for these instead of showing a wrong number
 | Economy  | Years       | Current handling                                                                                                                                                                                                                                                                                                    | What would fix it                                                                                                                                        |
 | -------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Thailand | before 1943 | No index (Clio blanks next to the 1942–43 wartime inflation). The UN _Statistical Yearbook 1958_, table 159, has Bangkok 1938–39 and 1942 on, as whole numbers (6, 11, 13 on 1953 = 100): too coarse to chain on, with no 1940–41. The League of Nations yearbooks (1929–1944) carry no Siam cost-of-living series. | Bank of Thailand or Thai National Statistical Office historical series.                                                                                  |
-| Austria  | 1944        | Clio blank taken as 0% (Clio's documented convention), rated C. Neither the UN _Statistical Yearbook 1958_ nor the League of Nations yearbooks (no Austrian series after the 1938 annexation) give 1944.                                                                                                            | Austrian statistical office (Statistik Austria) or Oesterreichische Nationalbank historical series; then drop the fill.                                  |
 | Colombia | 1932–1937   | Clio Infra (C). The League of Nations 16-town index (now used for 1924–31) was discontinued after 1931 and the Bogotá index starts in 1937; joined at 1931–32, the two runs imply a 10% rise in 1932, which is doubtful. 1930 is rated D (a 22% fall the yearbook's months confirm, but no cited event explains).   | A Colombian cost-of-living series for 1931–1937 (DANE, Contraloría General, or the League's _Monthly Bulletin of Statistics_), chained at 1931 and 1937. |
 
 Clio Infra blanks are taken as 0% (a convention the pipeline's author checked against BIS) unless Clio's
@@ -29,15 +28,14 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **Exchange controls (official rate ≠ market rate), rated C.** Now mostly from data (2026-12-01): for
   1946–1998 an official rate is rated C where Reinhart and Rogoff's parallel premium averaged over 10% that
   year, the value shown matches their official rate (within 10%), and Ilzetzki, Reinhart and Rogoff flag
-  a dual or parallel market (the last check drops Argentina's 1992–93 convertibility peso). 1,245
-  currency-years are rated C. Derived table: `scripts/data/sources/parallel-premia.json`, from
+  a dual or parallel market (the last check drops Argentina's 1992–93 convertibility peso). About 1,270
+  currency-years are rated C for it. Derived table: `scripts/data/sources/parallel-premia.json`, from
   `scripts/data/derive/parallel-premia.py`. The quoted list still covers what the data doesn't: Venezuela
   2003–07 (VEB) and 2008–17 (VEF), Iraq 1989–90, Liberia 1989–91, China 1980–93, Myanmar 2001–12, Lebanon
   2020–22, Syria 1961–89, Cuba 1994–2020, North Korea 1978–2000, East Germany 1948–90, Bulgaria 1962–89,
   Romania 1970–89, Afghanistan 1980–2001. **Still open:**
-  - **Unit mismatches:** where our rate is in a different unit from Reinhart and Rogoff's (Brazil's
-    cruzeiros, Argentina's pesos before 1992), the premium isn't applied. Comparing across the lineage
-    factor would cover them.
+  - ~~Unit mismatches~~ (done 2026-12-04): rates are compared across redenominations, and a rate between the official and the
+    parallel one counts too (m0-data-sources.md, "Data backlog, eighth pass").
   - **After 1998:** the premium data ends; only the quoted list covers later episodes. Added 2026-12-04:
     Argentina 2012–15 and 2022–23, Burma 2022–25, Libya 2020, Uzbekistan 2017, Turkmenistan 2021–25, South Sudan
     2024, Burundi, Eritrea and Malawi 2025, and Afghanistan 1955–79. Each covers only the years its quote
@@ -142,7 +140,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   - Gaps of up to four years between 1935 and 1971 whose rate is the same (within 2%) on both sides, rated C
     (`STEADY_GAP` in `build-history.ts`; the build lists them).
   - Cited fixed rates: the Andorran peseta, the pataca 1936–49, the Australian pound 1922–27 and South Korea 1945–49.
-  - **Still missing:** Albania 1946–48, Mongolia before 1955; China before 1950; Indonesia 1946–49; Cambodia before 1980
+  - **Still missing:** Albania 1946–48, Mongolia before 1955; China before 1950; Indonesia 1946–49; Cambodia before 1954 and 1975–79
     and Vietnam before 1983; Thailand 1942–47; Japan 1942–45; Paraguay 1943–45; Afghanistan 1927–54; Nepal 1933–51; the
     pataca 1950–66; Mauritius 1934–47; Yugoslavia 1945–54; Germany 1945–48; Bulgaria 1945; Hungary 1942–46 (pengő).
   - **Left as they are:** the pengő 1936–40 (Clio Infra includes the official premium, so it is up to a third weaker than
@@ -166,8 +164,20 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **The Eastern bloc's official rates (done 2026-12-04, 1946–69).** From the two Germanies' statistical yearbooks
   (`sources/german-yearbooks.ts`; m0-data-sources.md, "Data backlog, seventh pass"): Czechoslovakia 1953–69, Romania
   1952–56, Hungary 1946–48, Albania 1949–69, Mongolia 1955–69, North Korea 1959–69, Bulgaria 1948–61. Bulgaria 1953–61 was wrong
-  (11.70 leva, rated A or B; now 6.80, C). The same tables have West Germany's parities for about 90 countries, a cross-check for
-  1948–66 not yet used in full.
+  (11.70 leva, rated A or B; now 6.80, C). The same tables' parities for about 90 countries
+  were compared with ours for 1948–66 (next item).
+- **Rates checked against West Germany's tables and Reinhart and Rogoff (done 2026-12-04).** See m0-data-sources.md, "Data backlog, eighth
+  pass": Brazil 1960–93 (19% too high), Mali 1962–67 (double), Canada 1945 and 1950 (inverted), and year-end or rounded figures for Bolivia,
+  Peru, Korea, Turkey, Uruguay, Venezuela, Lebanon, Mexico 1954, Iceland 1950 and Ecuador 1950. **Still open:**
+  - **Poland 1970–89 and Hungary 1968–89** are still rated A, though dollars couldn't be freely bought. Needs a quote for each.
+  - **Austria 1950** (the IMF's 20.00, against 16.3 by the dates of change), **Israel 1953–55** (one of several rates) and the **French franc 1949**
+    (Clio Infra's 237, against 289): rated C, B for France.
+  - **The IMF's 1950–56 figures for countries Reinhart and Rogoff don't have:** Taiwan (15.65, 18.78 and 32.28, each for two years) and Nepal could be
+    year-end too.
+  - **The Argentine peso 1940–59,** rounded by the BIS to whole pesos: up to 10% off. Reinhart and Rogoff start in 1946 and differ on 1948–50 and 1955.
+  - **Currencies not in the catalog** that the tables cover: South Vietnam's piastre (35 to 1961, 118 at the end of 1966), Laos's royal kip (80 from October 1958,
+    503 at the end of 1966), Poland's złoty of 1944–50 (400) and North Korea's won before 1959 (120).
+  - **The cause of Brazil's 1.19** is unknown; worth reporting to the IMF and the World Bank.
 - **Prices before 1945 that don't join ours.** The League's 1942/44 yearbook (table 95, pp. 196–199) has cost-of-living
   indexes for Iran 1936–43, Greece 1931–40, Belgium 1929–39, Bulgaria 1929–43, Burma 1931–41, Saigon 1929–43 and Batavia
   1929–41. Ours start later, so each needs a source across the gap, such as the first UN yearbooks (1948–50).
@@ -187,7 +197,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   See `CLIO_UNITS` and `FX_EXCLUDE`. **Fixed 2026-12-04**, from the League's
   yearbooks: Argentina 1899–1933 was in gold pesos (2.27 times too strong), Peru 1919–21 in libras of 10 soles, the BIS's
   escudo 9% off in 1928–30, and single years for Belgium, France, Italy, Spain and Finland. Argentina 1885–98 (gold
-  pesos while paper floated) is dropped. **Still open:** a paper-peso rate for 1885–98.
+  pesos while paper floated) was dropped, and now comes from the gold premium (`sources/williams.ts`).
 
 - **Germany before 1924 (done 2026-12-03, except 1923).** The gold mark (`X-GM`, 1873–1914) and Papiermark
   (`X-PM`, 1914–1923) are linked at par in August 1914 and to the Reichsmark at 10¹²:1 (Wikipedia). Prices
@@ -212,21 +222,23 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 
 - **Next steps for coverage (surveyed 2026-12-04).** Conversions through US prices are done (README §4.2). Then, in order:
   1. ~~Clio Infra's rates to the pound~~: done 2026-12-04, see `m0-data-sources.md`, "Clio Infra's rates to the pound".
-     Still open there: Mexico 1822–53 (unit unknown), Argentina 1881–98 (needs the gold premium) and Cuba 1859–83 (which peso?).
-     The same file has Brazil, Chile, China, Persia, Singapore, Turkey, Uruguay and Indochina, for when those currencies are
-     added (next point).
-  2. **Currencies before 1914 and between the wars.** 22 economies have prices from before their first currency here (the
-     Netherlands 314 years, Spain 300, Norway still 210 before 1875): a currency and a cited link are enough to use them. Portugal, Norway from 1875,
-     Austria-Hungary and its successors, and Russia are done (2026-12-04, see `m0-data-sources.md`). No currency in 1913 for China, the
-     Ottoman Empire, Brazil, Chile, Greece, Romania, Siam or Persia. Prices still missing: Austria before 1937, Hungary before 1924,
-     Russia before 1989. Czechoslovakia and Yugoslavia between the wars are in the same Clio Infra files.
-     The South-East European central banks' data volume (nbs.rs, XLSX; terms not checked) has rates for Austria-Hungary
-     1863–1914, the Ottoman Empire 1880–1913, Greece 1877–1941, Romania 1880–1947, Bulgaria 1886–1947 and Serbia 1892–1913.
-  3. **Gold and silver parities, only where there is no market rate,** and only for dated years of real convertibility:
+     Mexico and Argentina, left out there, are done from other sources. Still open: Cuba 1859–83 (which peso?).
+  2. ~~Currencies before 1914 and between the wars~~: done 2026-12-04, see `m0-data-sources.md`, "Older currencies, and sources for them".
+     **Needs files that couldn't be fetched from here:**
+     - Soviet prices 1913–90: the article on consumer price indices and real wages in the USSR (_Modern History of Russia_, St Petersburg
+       University, 2025). It would join Russia's 1853–1910 run to 1989 and cover every Soviet ruble.
+     - China 1950–62: _China Compendium of Statistics 1949–2008_, consumer prices (the online yearbook starts in 1978). For 1937–57,
+       "Prices in Communist China" (_Journal of Asian Studies_) has Shanghai's cost of living on both sides of 1949.
+     - Greece 1941–44: Agapitidis, "The inflation of the cost of living and wages in Greece during the German occupation"
+       (_International Labour Review_, 1945). It would join 1833–1941 to today.
+     - Spain: the Bank of Spain's exchange rates 1880–1998, to check Clio Infra's and settle 1946–48.
+     - Austria by month, 1914–25: the replication data of the index above (doi:10.15456/vswg.2020009.155049; the site turns scripts away).
+       **No file found:** Hungary 1914–24, Romania 1941–70, Bulgaria 1941–80, Poland 1938–45, Italy 1895–1902, Czechoslovakia's rate 1945–46.
+  3. **Gold and silver parities, only where there is no market rate** (partly done, `sources/us-mint.ts`), and only for dated years of real convertibility:
      they match our 1880–1913 rates within about 2% for the pound, mark, franc and guilder, but not for the yen before 1897
      or Argentina's paper peso. The US Mint's annual reports (FRASER) print the values of foreign coins. Never across
      time: £1 of 1913 is about 5 times as much today by gold as by prices.
-  4. **Prices for Bermuda (from 1960), Cuba and Monaco (from 1970):** the World Bank's GDP deflator (`NY.GDP.DEFL.ZS`), rated C.
+  4. ~~Prices for Bermuda, Cuba and Monaco~~: done 2026-12-04 (GDP deflator, rated C).
   5. **What money buys across countries.** Both methods end at a market exchange rate, which undervalues money in poorer countries. The
      World Bank's purchasing power parities (`PA.NUS.PPP`, from 1990) could give a second figure for recent target years, and
      wages or GDP per person a "share of income" one. Either answers another question, so beside the result and not in place of it.

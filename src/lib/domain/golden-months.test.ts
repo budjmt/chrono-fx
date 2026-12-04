@@ -55,6 +55,12 @@ describe('golden: months', () => {
 		expect(run(1, 'X-PM@1923-09', 'X-PM@1923-10')).toMatchObject({ tier: 'D' });
 	});
 
+	it('Brazil’s fixed rates of 1986 and 1989, without the World Bank’s 19%', () => {
+		// The Cruzado Plan's 13.80 to the dollar, and the new cruzado's one to one.
+		near(amount(run(1, 'USD@1986-04', 'BRC@1986-04')), 13.805, 1e-3);
+		near(amount(run(1, 'USD@1989-03', 'BRN@1989-03')), 1, 0.005);
+	});
+
 	it('Hungary 1946 (Botos 2016, after Varga)', () => {
 		// The worst month on record: 4.19 × 10¹⁶ per cent (Hanke and Krus).
 		near(rise('X-HUP', '1946-06', '1946-07') - 1, 4.19e14, 0.001);

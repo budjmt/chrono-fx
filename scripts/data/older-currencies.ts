@@ -1,0 +1,1102 @@
+/**
+ * Currencies of the 18th to mid-20th centuries that the ISO codes and CLDR leave out: what each
+ * was, when it was used, how it was divided and what replaced it. Everything about one currency is in
+ * one entry; `PRE_ISO` and `LINEAGE` (lineage.ts), `ARTICLES` and `PRE_DECIMAL` (overrides.ts) and
+ * `CITED_SUBUNITS` (subunits.ts) are built from these. Their exchange rates are in curation.ts
+ * (Clio Infra's units, fixed rates) and sources/lon-fx.ts (the League of Nations).
+ *
+ * Every quote is checked against the article (`pnpm data:citations`). Where a later currency has the
+ * same name but no stated rate joins the two (Estonia's, Latvia's and Lithuania's, Poland's złoty,
+ * China's yuan), there is no link.
+ */
+import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
+import { wiki, type Citation } from './cite.js';
+
+interface Successor {
+	to: string;
+	/** The changeover day, or just the year. */
+	date: string;
+	/** Units of this currency per unit of the successor. */
+	ratio: number;
+	article: string;
+	tier?: Tier;
+	note?: string;
+	primary?: true;
+}
+
+interface OlderCurrency {
+	id: string;
+	name: string;
+	aliases: string[];
+	issuers: string[];
+	region: Currency['region'];
+	years: [from: number, to: number];
+	economy: string;
+	symbol?: string;
+	minorUnits?: number;
+	kind?: Currency['kind'];
+	/** The economy's prices stand in for a territory that isn't it. */
+	economyProxy?: true;
+	cite: Citation;
+	/** Its sub-units, and the passage that gives them. */
+	units?: { units: CurrencySubunit[]; quote: string };
+	/** Divided into 20 shillings of 12 pence throughout: the passage that says so. */
+	lsd?: string;
+	successors?: Successor[];
+}
+
+const u = (per: number, name: string, plural?: string, use?: string): CurrencySubunit => ({
+	name,
+	per,
+	...(plural ? { plural } : {}),
+	...(use ? { years: use } : {})
+});
+
+export const OLDER: OlderCurrency[] = [
+	// ── Latin America ─────────────────────────────────────────────────────────
+	{
+		id: 'X-BRR',
+		name: 'Brazilian real (to 1942)',
+		aliases: ['réis', 'reis', 'milréis', 'mil-réis', 'conto', 'Empire of Brazil', 'Brazil'],
+		issuers: ['BR'],
+		region: 'americas',
+		years: [1808, 1942],
+		economy: 'BR',
+		minorUnits: 0,
+		cite: wiki(
+			'Brazilian real (old)',
+			'remained in use until 1942, when it was replaced by the cruzeiro'
+		),
+		successors: [{ to: 'BRZ', date: '1942-11-01', ratio: 1000, article: 'Brazilian real (old)' }]
+	},
+	{
+		id: 'X-CLP-1817',
+		name: 'Chilean peso (1817–1960)',
+		aliases: ['Chile'],
+		issuers: ['CL'],
+		region: 'americas',
+		years: [1817, 1960],
+		economy: 'CL',
+		cite: wiki(
+			'Chilean peso (1817–1960)',
+			'was the legal tender of Chile from 1817 until 1960, when it was replaced by the escudo'
+		),
+		units: {
+			units: [u(8, 'real', 'reales', 'to 1851'), u(100, 'centavo', undefined, 'from 1851')],
+			quote:
+				'in 1851 the decimal system was established in the peso, which was made up of 100 centavos'
+		},
+		successors: [{ to: 'CLE', date: '1960-01-01', ratio: 1000, article: 'Chilean escudo' }]
+	},
+	{
+		id: 'X-UYP-1862',
+		name: 'Uruguayan peso (to 1975)',
+		aliases: ['peso moneda nacional', 'peso fuerte', 'old peso', 'Uruguay'],
+		issuers: ['UY'],
+		region: 'americas',
+		years: [1862, 1975],
+		economy: 'UY',
+		cite: wiki(
+			'Uruguayan peso',
+			'The peso moneda nacional was replaced on 1 July 1975 by the nuevo peso'
+		),
+		units: {
+			units: [u(100, 'centésimo')],
+			quote: 'The nuevo peso was also subdivided into 100 centésimos.'
+		},
+		successors: [{ to: 'UYP', date: '1975-07-01', ratio: 1000, article: 'Uruguayan peso' }]
+	},
+	{
+		id: 'X-PYP',
+		name: 'Paraguayan peso',
+		aliases: ['Paraguay'],
+		issuers: ['PY'],
+		region: 'americas',
+		years: [1856, 1943],
+		economy: 'PY',
+		cite: wiki('Paraguayan peso', 'The peso was the currency of Paraguay between 1856 and 1944.'),
+		units: {
+			units: [u(8, 'real', 'reales', 'to 1870'), u(100, 'centavo', undefined, 'from 1870')],
+			quote: 'Until 1870, the peso was subdivided into 8 reales.'
+		},
+		successors: [{ to: 'PYG', date: '1943-10-05', ratio: 100, article: 'Paraguayan peso' }]
+	},
+	{
+		id: 'X-GTP',
+		name: 'Guatemalan peso',
+		aliases: ['Guatemala'],
+		issuers: ['GT'],
+		region: 'americas',
+		years: [1859, 1925],
+		economy: 'GT',
+		cite: wiki('Guatemalan peso', 'The peso was the currency of Guatemala between 1859 and 1925.'),
+		units: {
+			units: [u(8, 'real', 'reales'), u(100, 'centavo', undefined, 'from 1869')],
+			quote: 'In 1869, the centavo was introduced, worth one hundredth of a peso'
+		},
+		successors: [{ to: 'GTQ', date: '1925', ratio: 60, article: 'Guatemalan peso' }]
+	},
+	{
+		id: 'X-NIC-1912',
+		name: 'Nicaraguan córdoba (1912–1988)',
+		aliases: ['Nicaragua'],
+		issuers: ['NI'],
+		region: 'americas',
+		years: [1912, 1988],
+		economy: 'NI',
+		cite: wiki('Nicaraguan córdoba', [
+			'This law created the monetary unit "córdoba"',
+			'the córdoba, under the Sandinista regime\'s "Operation Berta" (Operación Berta), was replaced by the "new córdoba" (córdoba nuevo) at an exchange rate of 1,000 to 1'
+		]),
+		units: { units: [u(100, 'centavo')], quote: 'It is subdivided into 100 centavos.' },
+		successors: [{ to: 'NIC', date: '1988-02-14', ratio: 1000, article: 'Nicaraguan córdoba' }]
+	},
+
+	// ── Northern and western Europe ───────────────────────────────────────────
+	{
+		// The Prussian thaler, and from 1857 the Vereinsthaler, which weighed 0.2% less.
+		id: 'X-DET',
+		name: 'Prussian thaler and Vereinsthaler',
+		aliases: ['Thaler', 'Taler', 'Reichsthaler', 'Prussia', 'German Confederation', 'Germany'],
+		issuers: ['DE'],
+		region: 'europe',
+		years: [1750, 1873],
+		economy: 'DE',
+		cite: wiki('Vereinsthaler', [
+			'The Vereinsthaler was introduced in 1857 to replace the various versions of the North German thaler, many of which were already set at par with the Prussian thaler.',
+			'the Goldmark was introduced in 1873 at a rate of 3 marks = 1 Vereinsthaler'
+		]),
+		units: {
+			units: [
+				u(30, 'Silbergroschen', 'Silbergroschen', 'from 1821'),
+				u(360, 'Pfennig', 'Pfennig', 'from 1821')
+			],
+			quote:
+				'the Vereinsthaler was the standard unit of account, divided into 30 Silbergroschen, each of 12 Pfennig'
+		},
+		successors: [{ to: 'X-GM', date: '1873-07-09', ratio: 1 / 3, article: 'Vereinsthaler' }]
+	},
+	{
+		id: 'X-DKR',
+		name: 'Danish rigsdaler (1813–1874)',
+		aliases: ['rigsbankdaler', 'rixdollar', 'Denmark'],
+		issuers: ['DK'],
+		region: 'europe',
+		years: [1813, 1874],
+		economy: 'DK',
+		cite: wiki('Danish rigsdaler', [
+			'in favor of a new rigsbankdaler reduced to 1⁄2 a Rigsdaler specie',
+			'the rigsdaler was replaced by the Danish krone on 1 January 1875'
+		]),
+		units: { units: [u(96, 'skilling', 'skilling')], quote: '96 skilling made one rigsbankdaler' },
+		successors: [{ to: 'DKK', date: '1875-01-01', ratio: 0.5, article: 'Danish krone' }]
+	},
+	{
+		// The unit prices were in: riksdaler riksgälds from 1789 (renamed riksmynt), which the krona
+		// replaced at par. The riksdaler banco was worth 1½ of it.
+		id: 'X-SER',
+		name: 'Swedish riksdaler (1777–1873)',
+		aliases: ['riksdaler riksgälds', 'riksdaler riksmynt', 'rixdollar', 'Sweden'],
+		issuers: ['SE'],
+		region: 'europe',
+		years: [1777, 1873],
+		economy: 'SE',
+		cite: wiki('Swedish riksdaler', [
+			'Between 1777 and 1873, it was the currency of Sweden.',
+			'The Scandinavian Monetary Union replaced the riksdaler riksmynt in 1873 with a new currency, the krona.'
+		]),
+		units: {
+			units: [u(48, 'skilling', 'skilling', 'to 1855'), u(100, 'öre', 'öre', 'from 1855')],
+			quote:
+				'One riksdaler specie was equal to 4 riksdaler riksmynt, each of which was divided into 100 öre.'
+		},
+		successors: [
+			{
+				to: 'SEK',
+				date: '1873',
+				ratio: 1,
+				article: 'Swedish krona',
+				note: 'The riksdaler riksmynt, once called riksgälds, which prices were in'
+			}
+		]
+	},
+	{
+		id: 'X-NOR',
+		name: 'Norwegian speciedaler',
+		aliases: ['spesidaler', 'rigsdaler', 'Norway'],
+		issuers: ['NO'],
+		region: 'europe',
+		years: [1816, 1874],
+		economy: 'NO',
+		cite: wiki(
+			'Norwegian rigsdaler',
+			'The rigsdaler specie was a unit of silver currency used in Norway from 1544, renamed as the speciedaler in 1816 and used until 1873.'
+		),
+		units: {
+			units: [u(120, 'skilling', 'skilling')],
+			quote: 'renaming the specie coin as the Speciedaler but still divided into 120 skillings'
+		},
+		successors: [{ to: 'NOK', date: '1875', ratio: 0.25, article: 'Norwegian rigsdaler' }]
+	},
+	{
+		id: 'X-LUF-1854',
+		name: 'Luxembourg franc (1854–1941)',
+		aliases: ['Luxembourg'],
+		issuers: ['LU'],
+		region: 'europe',
+		years: [1854, 1941],
+		economy: 'LU',
+		cite: wiki(
+			'Luxembourg franc',
+			'was the currency of Luxembourg between 1854 and 2002, except from 1941 to 1944'
+		),
+		units: { units: [u(100, 'centime')], quote: 'subdivided into 100 centimes' }
+	},
+
+	// ── Central and eastern Europe ────────────────────────────────────────────
+	{
+		id: 'X-GRD-1832',
+		name: 'Greek drachma (1832–1944)',
+		aliases: ['Greece'],
+		issuers: ['GR'],
+		region: 'europe',
+		years: [1832, 1944],
+		economy: 'GR',
+		cite: wiki('Modern drachma', 'The modern drachma was introduced in May 1832'),
+		units: {
+			units: [u(100, 'lepton', 'lepta')],
+			quote: 'The drachma was subdivided into 100 lepta.'
+		},
+		successors: [{ to: 'X-GRD-1944', date: '1944-11-11', ratio: 5e10, article: 'Modern drachma' }]
+	},
+	{
+		id: 'X-ROL-1867',
+		name: 'Romanian leu (1867–1947)',
+		aliases: ['lei', 'Romania'],
+		issuers: ['RO'],
+		region: 'europe',
+		years: [1867, 1947],
+		economy: 'RO',
+		cite: wiki(
+			'Romanian leu',
+			'On 22 April 1867, a bimetallic currency was adopted, with the leu equal to 5 grams of 83.5% silver or 0.29032 grams of gold.'
+		),
+		units: { units: [u(100, 'ban', 'bani')], quote: 'It is subdivided into 100 bani' },
+		successors: [{ to: 'X-ROL-1947', date: '1947-08-15', ratio: 20_000, article: 'Romanian leu' }]
+	},
+	{
+		id: 'X-ROL-1947',
+		name: 'Romanian leu (1947–1952)',
+		aliases: ['lei', 'stabilized leu', 'Romania'],
+		issuers: ['RO'],
+		region: 'europe',
+		years: [1947, 1952],
+		economy: 'RO',
+		cite: wiki(
+			'Romanian leu',
+			'took place on 15 August 1947, replacing the old leu at a rate of 20,000 old lei = 1 stabilized leu'
+		),
+		units: { units: [u(100, 'ban', 'bani')], quote: 'It is subdivided into 100 bani' }
+	},
+	{
+		id: 'X-RSD-1868',
+		name: 'Serbian dinar (1868–1920)',
+		aliases: ['Serbia', 'Kingdom of Serbia'],
+		issuers: ['RS'],
+		region: 'europe',
+		years: [1868, 1920],
+		economy: 'YU',
+		cite: wiki(
+			'Serbian dinar',
+			'In 1920, the Serbian dinar was replaced at par by the Yugoslav dinar'
+		),
+		units: {
+			units: [u(100, 'para', 'para')],
+			quote: 'One dinar was formerly subdivided into 100 para'
+		},
+		successors: [{ to: 'X-YUD-1920', date: '1920', ratio: 1, article: 'Serbian dinar' }]
+	},
+	{
+		id: 'X-ALF',
+		name: 'Albanian gold franc',
+		aliases: ['Albania', 'franga ari', 'lek'],
+		issuers: ['AL'],
+		region: 'europe',
+		years: [1926, 1939],
+		economy: 'AL',
+		cite: wiki(
+			'Albanian lek',
+			'Between 1926 and 1939, the main unit of Albanian currency was the franga ari'
+		),
+		units: {
+			units: [u(5, 'lek', 'lekë'), u(100, 'qindar ar', 'qindar ar')],
+			quote: 'worth 5 Lek and divided into 100 qindar ar'
+		}
+	},
+	{
+		id: 'X-YUD-1920',
+		name: 'Yugoslav dinar (1920–1941)',
+		aliases: ['Kingdom of Yugoslavia', 'Serbs, Croats and Slovenes', 'Serbia', 'Croatia'],
+		issuers: ['YU'],
+		region: 'europe',
+		years: [1920, 1941],
+		economy: 'YU',
+		cite: wiki(
+			'Yugoslav dinar',
+			'It was introduced in 1920 in the Kingdom of Serbs, Croats and Slovenes'
+		),
+		units: { units: [u(100, 'para')], quote: 'The dinar was subdivided into 100 para' },
+		successors: [
+			{
+				to: 'X-YUF',
+				date: '1945',
+				ratio: 20,
+				article: 'Serbian dinar',
+				tier: 'C',
+				note: 'By way of the Serbian dinar of the occupation, which replaced it at par. The Croatian kuna, also at par, was exchanged at 40'
+			}
+		]
+	},
+	{
+		id: 'X-CSK-1919',
+		name: 'Czechoslovak koruna (1919–1939)',
+		aliases: ['crown', 'Kč', 'Czechoslovakia', 'Bohemia', 'Slovakia'],
+		issuers: ['CZ', 'SK'],
+		region: 'europe',
+		years: [1919, 1939],
+		economy: 'CZ',
+		cite: wiki(
+			'Czechoslovak koruna',
+			'was the currency of Czechoslovakia from 10 April 1919 to 14 March 1939'
+		),
+		units: {
+			units: [u(100, 'haléř', 'haléře')],
+			quote: 'One koruna equalled 100 haléřů'
+		},
+		successors: [
+			{
+				to: 'X-CSK-1945',
+				date: '1945-11-01',
+				ratio: 1,
+				article: 'Czechoslovak koruna',
+				note: 'By way of the korunas of Bohemia and Moravia and of Slovakia, both at par'
+			}
+		]
+	},
+	{
+		id: 'X-CSK-1945',
+		name: 'Czechoslovak koruna (1945–1953)',
+		aliases: ['crown', 'Kčs', 'Czechoslovakia', 'Bohemia', 'Slovakia'],
+		issuers: ['CZ', 'SK'],
+		region: 'europe',
+		years: [1945, 1953],
+		economy: 'CZ',
+		cite: wiki(
+			'Czechoslovak koruna',
+			'The Czechoslovak koruna was re-established in 1945, replacing the two previous currencies at par.'
+		),
+		units: {
+			units: [u(100, 'haléř', 'haléře')],
+			quote: 'One koruna equalled 100 haléřů'
+		},
+		successors: [
+			{
+				to: 'CSK',
+				date: '1953-06-01',
+				ratio: 5,
+				article: 'Czechoslovak koruna',
+				tier: 'C',
+				note: '5 to 1 for the first 1,500 korunas; the rest was exchanged at 50 to 1'
+			}
+		]
+	},
+	{
+		id: 'X-PLM',
+		name: 'Polish marka',
+		aliases: ['Polish mark', 'marka polska', 'Poland'],
+		issuers: ['PL'],
+		region: 'europe',
+		years: [1917, 1924],
+		economy: 'PL',
+		cite: wiki(
+			'Polish marka',
+			'was the temporary currency of the Kingdom of Poland and of the Republic of Poland between 1917 and 1924'
+		),
+		units: { units: [u(100, 'fenig', 'fenigi')], quote: 'It was subdivided into 100 Fenigów' },
+		successors: [
+			{ to: 'X-PLZ-1924', date: '1924-04-29', ratio: 1_800_000, article: 'Polish marka' }
+		]
+	},
+	{
+		id: 'X-PLZ-1924',
+		name: 'Polish złoty (1924–1939)',
+		aliases: ['zloty', 'Poland'],
+		issuers: ['PL'],
+		region: 'europe',
+		years: [1924, 1939],
+		economy: 'PL',
+		cite: wiki('Polish złoty', [
+			'It replaced the marka at a rate of 1 złoty to 1,800,000 marks and was subdivided into 100 grosz rather than the traditional 30 grosz.'
+		]),
+		units: {
+			units: [u(100, 'grosz', 'groszy')],
+			quote: 'was subdivided into 100 grosz rather than the traditional 30 grosz'
+		}
+	},
+	{
+		id: 'X-EEM',
+		name: 'Estonian mark',
+		aliases: ['Eesti mark', 'marka', 'Estonia'],
+		issuers: ['EE'],
+		region: 'europe',
+		years: [1918, 1927],
+		economy: 'EE',
+		cite: wiki('Estonian mark', 'was the currency of Estonia between 1918 and 1928'),
+		units: { units: [u(100, 'penn', 'penni')], quote: 'It was divided into 100 penns' },
+		successors: [{ to: 'X-EEK-1928', date: '1928-01-01', ratio: 100, article: 'Estonian mark' }]
+	},
+	{
+		id: 'X-EEK-1928',
+		name: 'Estonian kroon (1928–1940)',
+		aliases: ['crown', 'Estonia'],
+		issuers: ['EE'],
+		region: 'europe',
+		years: [1928, 1940],
+		economy: 'EE',
+		cite: wiki(
+			'Estonian kroon',
+			'was the official currency of Estonia for two periods in history: 1928–1940 and 1992–2011'
+		),
+		units: {
+			units: [u(100, 'sent', 'senti')],
+			quote: 'The kroon was subdivided into 100 cents (senti; singular sent).'
+		}
+	},
+	{
+		id: 'X-LVL-1922',
+		name: 'Latvian lats (1922–1940)',
+		aliases: ['lati', 'Latvia'],
+		issuers: ['LV'],
+		region: 'europe',
+		years: [1922, 1940],
+		economy: 'LV',
+		cite: wiki('Latvian lats', 'was the currency of Latvia from 1922 until 1940'),
+		units: {
+			units: [u(100, 'santīms', 'santīmi')],
+			quote: 'was subdivided into 100 santīmi (singular: santīms'
+		}
+	},
+	{
+		id: 'X-LTL-1922',
+		name: 'Lithuanian litas (1922–1941)',
+		aliases: ['litai', 'Lithuania'],
+		issuers: ['LT'],
+		region: 'europe',
+		years: [1922, 1941],
+		economy: 'LT',
+		cite: wiki('Lithuanian litas', [
+			'The litas was first introduced on 2 October 1922',
+			'The litas was replaced by the Soviet ruble in April 1941'
+		]),
+		units: {
+			units: [u(100, 'centas', 'centai')],
+			quote:
+				'The litas was established at a value of 10 litas = 1 US dollar and was subdivided into 100 centai.'
+		}
+	},
+	{
+		id: 'X-SUR-1924',
+		name: 'Soviet rouble (1924–1947)',
+		aliases: ['ruble', 'chervonets', 'USSR', 'Soviet Union', 'Russia'],
+		issuers: ['SU'],
+		region: 'europe',
+		years: [1924, 1947],
+		economy: 'RU',
+		cite: wiki('Soviet ruble', '=== Fourth Soviet ruble, 7 March 1924 – 1947 ==='),
+		units: {
+			units: [u(100, 'kopeck')],
+			quote: '10, 15, 20 and 50 kopecks and 1 ruble in cupro-nickel-zinc'
+		},
+		successors: [
+			{
+				to: 'X-SUR-1947',
+				date: '1947-12-16',
+				ratio: 10,
+				article: 'Monetary reform in the Soviet Union, 1947',
+				tier: 'C',
+				note: 'For cash. The first 3,000 roubles in a savings account were exchanged at par'
+			}
+		]
+	},
+	{
+		id: 'X-SUR-1947',
+		name: 'Soviet rouble (1947–1961)',
+		aliases: ['ruble', 'USSR', 'Soviet Union', 'Russia'],
+		issuers: ['SU'],
+		region: 'europe',
+		years: [1947, 1960],
+		economy: 'RU',
+		cite: wiki(
+			'Soviet ruble',
+			'On 1 January 1961, the currency was revalued again at a rate of 10:1'
+		),
+		units: {
+			units: [u(100, 'kopeck')],
+			quote: '10, 15, 20 and 50 kopecks and 1 ruble in cupro-nickel-zinc'
+		},
+		successors: [{ to: 'SUR', date: '1961-01-01', ratio: 10, article: 'Soviet ruble' }]
+	},
+
+	// ── The Middle East and North Africa ──────────────────────────────────────
+	{
+		id: 'X-OTK',
+		name: 'Ottoman kuruş (1688–1844)',
+		aliases: ['piastre', 'kurush', 'Ottoman Empire', 'Turkey'],
+		issuers: ['TR'],
+		region: 'asia',
+		years: [1688, 1843],
+		economy: 'TR',
+		cite: wiki(
+			'Kuruş',
+			'Until the 1844 subdivision of the former Ottoman gold lira, the kuruş was the standard unit of currency within the Ottoman Empire, and was subdivided into 40 para or 120 akçe.'
+		),
+		units: {
+			units: [u(40, 'para'), u(120, 'akçe')],
+			quote: 'was subdivided into 40 para or 120 akçe'
+		},
+		successors: [{ to: 'X-OTL', date: '1844', ratio: 100, article: 'Ottoman lira' }]
+	},
+	{
+		id: 'X-OTL',
+		name: 'Ottoman lira',
+		aliases: ['Turkish pound', 'livre turque', 'Ottoman Empire', 'Turkey'],
+		issuers: ['TR'],
+		region: 'asia',
+		years: [1844, 1922],
+		economy: 'TR',
+		cite: wiki('Ottoman lira', [
+			'was the currency of the Ottoman Empire from 1844 until 1927, when it was replaced by the Turkish lira',
+			'with the piastre continuing to circulate as a subdivision of the lira, with 100 piastres = 1 lira'
+		]),
+		units: {
+			units: [u(100, 'kuruş', 'kuruş'), u(4000, 'para')],
+			quote: 'with 40 para = 1 piastre'
+		},
+		successors: [
+			{
+				to: 'TRL',
+				date: '1923',
+				ratio: 1,
+				article: 'Turkish lira',
+				note: 'The same paper notes, which stayed in use until 1927'
+			}
+		]
+	},
+	{
+		id: 'X-IRQ',
+		name: 'Iranian qiran',
+		aliases: ['kran', 'qeran', 'toman', 'Persia', 'Iran'],
+		issuers: ['IR'],
+		region: 'asia',
+		years: [1825, 1932],
+		economy: 'IR',
+		cite: wiki('Iranian qiran', 'was a currency of Iran between 1825 and 1932'),
+		units: {
+			units: [u(20, 'shahi'), u(1000, 'dinar')],
+			quote: 'It was subdivided into 20 shahi or 1000 dinar and was worth one tenth of a toman.'
+		},
+		successors: [{ to: 'IRR', date: '1932', ratio: 1, article: 'Iranian qiran' }]
+	},
+	{
+		id: 'X-LSP',
+		name: 'Lebanese–Syrian pound',
+		aliases: [
+			'lira',
+			'livre',
+			'Syrian pound',
+			'Lebanese pound',
+			'French Mandate',
+			'Syria',
+			'Lebanon'
+		],
+		issuers: ['SY', 'LB'],
+		region: 'asia',
+		years: [1919, 1948],
+		economy: 'SY',
+		cite: wiki('Syrian pound', [
+			'The pound (or livre in French) was introduced in 1919 and was set at a value of 20 francs.',
+			'The Lebanese and Syrian currencies split in 1948.'
+		]),
+		units: {
+			units: [u(100, 'piastre')],
+			quote: 'The pound is nominally divided into 100 piastres'
+		},
+		successors: [
+			{ to: 'X-SYP-1948', date: '1948', ratio: 1, article: 'Syrian pound', primary: true },
+			{ to: 'LBP', date: '1948', ratio: 1, article: 'Lebanese pound' }
+		]
+	},
+	{
+		id: 'X-PAP',
+		name: 'Palestine pound',
+		aliases: [
+			'Palestine lira',
+			'lira eretz israelit',
+			'Mandatory Palestine',
+			'Transjordan',
+			'Israel',
+			'Jordan'
+		],
+		issuers: ['PS', 'IL', 'JO'],
+		region: 'asia',
+		years: [1927, 1949],
+		economy: 'IL',
+		minorUnits: 3,
+		cite: wiki('Palestine pound', [
+			'was the currency of the British Mandate of Palestine from 1 November 1927 to 14 May 1948',
+			'was also the currency of Transjordan until 1949 when it was replaced by the Jordanian dinar'
+		]),
+		units: { units: [u(1000, 'mil')], quote: '1:1 with sterling and divided into 1,000 mils' },
+		successors: [
+			{
+				to: 'ILP',
+				date: '1948',
+				ratio: 1,
+				article: 'Israeli pound',
+				primary: true,
+				note: 'Both were at par with sterling'
+			},
+			{
+				to: 'JOD',
+				date: '1950',
+				ratio: 1,
+				article: 'Palestine pound',
+				note: 'Both were at par with sterling'
+			}
+		]
+	},
+	{
+		id: 'X-TNF',
+		name: 'Tunisian franc',
+		aliases: ['Tunisia'],
+		issuers: ['TN'],
+		region: 'africa',
+		years: [1891, 1958],
+		economy: 'TN',
+		cite: wiki('Tunisian franc', 'was the currency of Tunisia between 1891 and 1958'),
+		units: { units: [u(100, 'centime')], quote: 'It was divided into 100 centimes' },
+		successors: [{ to: 'TND', date: '1958', ratio: 1000, article: 'Tunisian franc' }]
+	},
+	{
+		id: 'X-LYP',
+		name: 'Libyan pound',
+		aliases: ['Libya'],
+		issuers: ['LY'],
+		region: 'africa',
+		years: [1951, 1971],
+		economy: 'LY',
+		minorUnits: 3,
+		cite: wiki('Libyan pound', 'was the currency of Libya between 1951 and 1971'),
+		units: {
+			units: [u(100, 'piastre'), u(1000, 'millieme')],
+			quote: 'It was divided into 100 piastres (قرش, qirsh) and 1000 milliemes (مليم).'
+		},
+		successors: [{ to: 'LYD', date: '1971', ratio: 1, article: 'Libyan pound' }]
+	},
+	{
+		id: 'X-GUR',
+		name: 'Gulf rupee',
+		aliases: [
+			'Persian Gulf rupee',
+			'external rupee',
+			'Trucial States',
+			'Bahrain',
+			'Qatar',
+			'Oman',
+			'Kuwait'
+		],
+		issuers: ['BH', 'QA', 'AE', 'OM', 'KW'],
+		region: 'asia',
+		years: [1959, 1970],
+		economy: 'BH',
+		kind: 'union',
+		cite: wiki(
+			'Gulf rupee',
+			'was the official currency used in the British protectorates of the Arabian Peninsula that are around the Persian Gulf between 1959 and 1966 (1970 Oman)'
+		),
+		successors: [
+			{ to: 'BHD', date: '1965', ratio: 10, article: 'Gulf rupee', primary: true },
+			{ to: 'X-QDR', date: '1966', ratio: 1, article: 'Gulf rupee' }
+		]
+	},
+	{
+		id: 'X-QDR',
+		name: 'Qatar and Dubai riyal',
+		aliases: ['Trucial States', 'Qatar', 'Dubai', 'United Arab Emirates'],
+		issuers: ['QA', 'AE'],
+		region: 'asia',
+		years: [1966, 1973],
+		economy: 'QA',
+		cite: wiki(
+			'Qatari riyal',
+			'introduced the Qatar and Dubai riyal following the signing of the Qatar-Dubai Currency Agreement on 21 March 1966'
+		),
+		units: {
+			units: [u(100, 'dirham')],
+			quote:
+				'In 1966, coins were introduced in the name of Qatar and Dubai for 1, 5, 10, 25, and 50 dirhams.'
+		},
+		successors: [
+			{ to: 'QAR', date: '1973-05-19', ratio: 1, article: 'Qatari riyal', primary: true },
+			{ to: 'AED', date: '1973-05-19', ratio: 1, article: 'United Arab Emirates dirham' }
+		]
+	},
+
+	// ── Africa ────────────────────────────────────────────────────────────────
+	{
+		id: 'X-GNF-1960',
+		name: 'Guinean franc (1960–1971)',
+		aliases: ['Guinea'],
+		issuers: ['GN'],
+		region: 'africa',
+		years: [1960, 1971],
+		economy: 'GN',
+		minorUnits: 0,
+		cite: wiki('Guinean franc', 'was introduced on 1 March 1960 to replace the CFA franc'),
+		successors: [{ to: 'GNS', date: '1971', ratio: 10, article: 'Guinean franc' }]
+	},
+	{
+		id: 'X-AOR',
+		name: 'Angolan angolar',
+		aliases: ['angolares', 'Portuguese Angola', 'Angola'],
+		issuers: ['AO'],
+		region: 'africa',
+		years: [1928, 1958],
+		economy: 'AO',
+		cite: wiki('Angolan angolar', 'was the currency of Portuguese Angola between 1928 and 1958'),
+		units: {
+			units: [u(20, 'macuta'), u(100, 'centavo')],
+			quote: 'It was subdivided into 100 centavos or 20 macutas.'
+		},
+		successors: [
+			{
+				to: 'X-AOE',
+				date: '1958',
+				ratio: 1,
+				article: 'Angolan escudo',
+				note: 'Both were at par with the Portuguese escudo'
+			}
+		]
+	},
+	{
+		id: 'X-AOE',
+		name: 'Angolan escudo (1958–1977)',
+		aliases: ['Portuguese Angola', 'Angola'],
+		issuers: ['AO'],
+		region: 'africa',
+		years: [1958, 1977],
+		economy: 'AO',
+		cite: wiki(
+			'Angolan escudo',
+			'The escudo was the currency of Angola between 1914 and 1928 and again between 1958 and 1977.'
+		),
+		units: {
+			units: [u(100, 'centavo')],
+			quote: 'It was subdivided into 100 centavos with the macuta worth 5 centavos'
+		},
+		successors: [{ to: 'AOK', date: '1977', ratio: 1, article: 'Angolan escudo' }]
+	},
+
+	// ── Asia ──────────────────────────────────────────────────────────────────
+	{
+		// The tael of Shanghai, the one foreign exchange was quoted in.
+		id: 'X-CNT',
+		name: 'Chinese tael (Shanghai)',
+		aliases: ['liang', 'sycee', 'Qing dynasty', 'China'],
+		issuers: ['CN'],
+		region: 'asia',
+		years: [1843, 1933],
+		economy: 'CN',
+		cite: wiki('History of Chinese currency', [
+			'The liang was often referred to by Europeans by the Malay term tael.',
+			'1 tael = 10 mace = 100 candareens'
+		]),
+		units: {
+			units: [u(10, 'mace', 'mace'), u(100, 'candareen')],
+			quote: '1 tael = 10 mace = 100 candareens'
+		}
+	},
+	{
+		id: 'X-CNY-1914',
+		name: 'Chinese yuan (1914–1948)',
+		aliases: ['Chinese dollar', 'Mexican dollar', 'fabi', 'Republic of China', 'China'],
+		issuers: ['CN'],
+		region: 'asia',
+		years: [1914, 1948],
+		economy: 'CN',
+		cite: wiki('Yuan (currency)', [
+			'The yuan was valued at 0.72 tael',
+			'Banknotes of the yuan suffered from hyperinflation following the Second World War and were replaced in August 1948 by notes denominated in gold yuan'
+		])
+	},
+	{
+		id: 'X-SSD',
+		name: 'Straits dollar',
+		aliases: ['Straits Settlements', 'Malaya', 'Singapore', 'Malaysia', 'Brunei'],
+		issuers: ['SG', 'MY', 'BN'],
+		region: 'asia',
+		years: [1898, 1938],
+		economy: 'MY',
+		cite: wiki(
+			'Straits dollar',
+			'The Straits dollar was the currency of the Straits Settlements from 1898 until 1939.'
+		),
+		units: { units: [u(100, 'cent')], quote: 'using a system of 100 cents = 1 dollar' },
+		successors: [{ to: 'X-MYD', date: '1939', ratio: 1, article: 'Straits dollar' }]
+	},
+	{
+		id: 'X-MYD',
+		name: 'Malayan dollar',
+		aliases: ['ringgit', 'Malaya', 'Singapore', 'Malaysia', 'Brunei'],
+		issuers: ['MY', 'SG', 'BN'],
+		region: 'asia',
+		years: [1939, 1952],
+		economy: 'MY',
+		cite: wiki(
+			'Malayan dollar',
+			'was the currency of the British colonies and protectorates in Malaya and Brunei until 1953'
+		),
+		successors: [
+			{ to: 'X-MBBD', date: '1953', ratio: 1, article: 'Malaya and British Borneo dollar' }
+		]
+	},
+	{
+		id: 'X-TWY',
+		name: 'Taiwanese yen',
+		aliases: ['Japanese Taiwan', 'Formosa', 'Taiwan'],
+		issuers: ['TW'],
+		region: 'asia',
+		years: [1895, 1946],
+		economy: 'TW',
+		cite: wiki('Taiwanese yen', 'was the currency of Japanese Taiwan from 1895 to 1946'),
+		units: {
+			units: [u(100, 'sen', 'sen')],
+			quote: 'The yen was subdivided into 100 sen'
+		},
+		successors: [{ to: 'X-TWD-1946', date: '1946', ratio: 1, article: 'Taiwanese yen' }]
+	},
+	{
+		id: 'X-KRY',
+		name: 'Korean yen',
+		aliases: ['Chōsen', 'Japanese Korea', 'Korea'],
+		issuers: ['KR', 'KP'],
+		region: 'asia',
+		years: [1910, 1945],
+		economy: 'KR',
+		cite: wiki('Korean yen', 'The yen was the currency of Japanese Korea from 1910 to 1945.'),
+		units: { units: [u(100, 'sen', 'sen')], quote: 'The yen was subdivided into 100 sen.' },
+		successors: [{ to: 'KRO', date: '1945', ratio: 1, article: 'Korean yen' }]
+	},
+	{
+		id: 'X-ICP',
+		name: 'French Indochinese piastre',
+		aliases: ['piastre de commerce', 'Indochina', 'Vietnam', 'Cambodia', 'Laos'],
+		issuers: ['VN', 'KH', 'LA'],
+		region: 'asia',
+		years: [1885, 1953],
+		economy: 'VN',
+		cite: wiki('French Indochinese piastre', [
+			'was the currency of French Indochina between 1887 and 1954',
+			'It was first used in 1885.'
+		]),
+		units: { units: [u(100, 'cent')], quote: 'It was subdivided into 100 cents' },
+		successors: [{ to: 'X-KHR-1953', date: '1953', ratio: 1, article: 'Cambodian riel' }]
+	},
+	{
+		id: 'X-KHR-1953',
+		name: 'Cambodian riel (1953–1975)',
+		aliases: ['Kingdom of Cambodia', 'Khmer Republic', 'Cambodia'],
+		issuers: ['KH'],
+		region: 'asia',
+		years: [1953, 1975],
+		economy: 'KH',
+		cite: wiki(
+			'Cambodian riel',
+			'There have been two distinct riels, the first issued between 1953 and May 1975.'
+		),
+		units: {
+			units: [u(100, 'centime', undefined, 'to 1959'), u(100, 'sen', 'sen', 'from 1959')],
+			quote: 'The riel was at first subdivided into 100 centimes'
+		}
+	},
+	{
+		id: 'X-NIG',
+		name: 'Netherlands Indies guilder',
+		aliases: ['gulden', 'Dutch East Indies', 'Indonesia'],
+		issuers: ['ID'],
+		region: 'asia',
+		years: [1817, 1949],
+		economy: 'ID',
+		cite: wiki(
+			'Netherlands Indies gulden',
+			"which issued silver 'Netherlands Indies' guilder and fractional silver and copper coins until Indonesian independence in 1945"
+		)
+	},
+
+	// ── Sterling in the colonies ──────────────────────────────────────────────
+	// The same pound as Britain's, with each country's own prices (as for US dollars in Zimbabwe).
+	{
+		id: 'X-GBP-AU',
+		name: 'British pound in Australia (to 1910)',
+		aliases: ['pound sterling', 'New South Wales', 'Victoria', 'Australian colonies', 'Australia'],
+		symbol: '£',
+		issuers: ['AU'],
+		region: 'oceania',
+		years: [1825, 1909],
+		economy: 'AU',
+		cite: wiki(
+			'Australian pound',
+			'was the currency of Australia from 1910 until 14 February 1966'
+		),
+		lsd: 'Like other £sd currencies, it was subdivided into 20 shillings (denoted by s), each of which was subdivided into 12 pence (denoted by d).',
+		successors: [{ to: 'X-AUP', date: '1910', ratio: 1, article: 'Australian pound' }]
+	},
+	{
+		id: 'X-GBP-NZ',
+		name: 'British pound in New Zealand (1840–1933)',
+		aliases: ['pound sterling', 'New Zealand'],
+		symbol: '£',
+		issuers: ['NZ'],
+		region: 'oceania',
+		years: [1840, 1932],
+		economy: 'NZ',
+		cite: wiki(
+			'New Zealand pound',
+			'Prior to this, New Zealand used the pound sterling since the Treaty of Waitangi in 1840.'
+		),
+		lsd: 'Like the pound sterling, it was subdivided into 20 shillings (abbreviation s or /) each of 12 pence (symbol d).',
+		successors: [{ to: 'X-NZP', date: '1933', ratio: 1, article: 'New Zealand pound' }]
+	},
+	{
+		id: 'X-GBP-ZA',
+		name: 'British pound in South Africa (1825–1910)',
+		aliases: ['pound sterling', 'Cape Colony', 'Natal', 'Transvaal', 'South Africa'],
+		symbol: '£',
+		issuers: ['ZA'],
+		region: 'africa',
+		years: [1825, 1909],
+		economy: 'ZA',
+		cite: wiki('South African pound', [
+			'In 1825, an imperial order-in-council made sterling coinage legal tender in all the British colonies.',
+			'sterling and its associated coinage became the currency of every British territory in Southern Africa'
+		]),
+		lsd: 'At that time sterling followed the Carolingian monetary system of a pound divided into 20 shillings, each of 12 pence.',
+		successors: [{ to: 'X-ZAP', date: '1910', ratio: 1, article: 'South African pound' }]
+	},
+
+	// ── The Pacific and Newfoundland ──────────────────────────────────────────
+	{
+		id: 'X-FJP',
+		name: 'Fijian pound',
+		aliases: ['Fiji'],
+		symbol: '£',
+		issuers: ['FJ'],
+		region: 'oceania',
+		years: [1873, 1968],
+		economy: 'FJ',
+		cite: wiki('Fijian pound', 'was the currency of Fiji between 1873 and 1969'),
+		lsd: 'It was subdivided into 20 shillings, each of 12 pence.',
+		successors: [{ to: 'FJD', date: '1969-01-15', ratio: 0.5, article: 'Fijian pound' }]
+	},
+	{
+		id: 'X-TOP-1921',
+		name: 'Tongan pound',
+		aliases: ['Tonga'],
+		symbol: '£',
+		issuers: ['TO'],
+		region: 'oceania',
+		years: [1921, 1966],
+		economy: 'TO',
+		cite: wiki('Tongan pound', 'The pound was the currency of Tonga between 1921 until 1967.'),
+		lsd: 'it was subdivided into 20 shillings, each of 12 pence',
+		successors: [{ to: 'TOP', date: '1967', ratio: 0.5, article: 'Tongan pound' }]
+	},
+	{
+		id: 'X-WSP',
+		name: 'Western Samoan pound',
+		aliases: ['Samoa'],
+		symbol: '£',
+		issuers: ['WS'],
+		region: 'oceania',
+		years: [1914, 1966],
+		economy: 'WS',
+		cite: wiki(
+			'Western Samoan pound',
+			'The pound was the currency of Western Samoa between 1914 and 1967.'
+		),
+		lsd: 'It was subdivided into 20 shillings, each of 12 pence.',
+		successors: [{ to: 'WST', date: '1967', ratio: 0.5, article: 'Western Samoan pound' }]
+	},
+	{
+		id: 'X-NHF',
+		name: 'New Hebrides franc',
+		aliases: ['New Hebrides', 'Vanuatu'],
+		issuers: ['VU'],
+		region: 'oceania',
+		years: [1941, 1980],
+		economy: 'VU',
+		minorUnits: 0,
+		cite: wiki(
+			'New Hebrides franc',
+			'The franc was the currency of the Anglo-French Condominium of the Pacific island group of the New Hebrides'
+		),
+		successors: [{ to: 'VUV', date: '1981', ratio: 1, article: 'New Hebrides franc' }]
+	},
+	{
+		id: 'X-NFD',
+		name: 'Newfoundland dollar',
+		aliases: ['Newfoundland', 'Canada'],
+		symbol: '$',
+		issuers: ['CA'],
+		region: 'americas',
+		years: [1865, 1949],
+		economy: 'CA',
+		economyProxy: true,
+		cite: wiki(
+			'Newfoundland dollar',
+			'The dollar was the currency of the colony of Newfoundland and, later, the Dominion of Newfoundland, from 1865 until 1949'
+		),
+		units: { units: [u(100, 'cent')], quote: 'It was subdivided into 100 cents.' },
+		successors: [{ to: 'CAD', date: '1949-04-01', ratio: 1, article: 'Newfoundland dollar' }]
+	}
+];
+
+export const OLDER_CURRENCIES: Currency[] = OLDER.map((o) => ({
+	id: o.id,
+	name: o.name,
+	aliases: o.aliases,
+	...(o.symbol ? { symbol: o.symbol } : {}),
+	minorUnits: o.minorUnits ?? 2,
+	issuers: o.issuers,
+	region: o.region,
+	validFrom: o.years[0],
+	validTo: o.years[1],
+	kind: o.kind ?? 'national',
+	economy: o.economy,
+	...(o.economyProxy ? { economyProxy: true } : {})
+}));
+
+export const OLDER_ARTICLES: Record<string, Citation> = Object.fromEntries(
+	OLDER.map((o) => [o.id, o.cite])
+);
+
+export const OLDER_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Citation }> =
+	Object.fromEntries(
+		OLDER.flatMap((o) =>
+			o.units ? [[o.id, { units: o.units.units, cite: wiki(o.cite.article!, o.units.quote) }]] : []
+		)
+	);
+
+export const OLDER_LSD: Record<string, Citation> = Object.fromEntries(
+	OLDER.flatMap((o) => (o.lsd ? [[o.id, wiki(o.cite.article!, o.lsd)]] : []))
+);

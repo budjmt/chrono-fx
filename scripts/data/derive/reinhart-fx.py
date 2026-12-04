@@ -10,15 +10,24 @@ WANTED = [
     ('INDONESIA', 'ID', 1950, 1966, 1),
     ('JAPAN', 'JP', 1946, 1949, 1),
     ('THAILAND', 'TH', 1948, 1950, 1),
-    ('PERU', 'PE', 1946, 1949, 1e9),  # new soles; here the sol of 1863-1985
+    ('PERU', 'PE', 1946, 1956, 1e9),  # new soles; here the sol of 1863-1985
     ('PARAGUAY', 'PY', 1946, 1951, 1),
     ('PAKISTAN', 'PK', 1948, 1949, 1),
     ('GERMANY', 'DE', 1949, 1949, 1),
     ('TURKEY', 'TR', 1946, 1946, 1),
+    ('TURKEY', 'TR', 1950, 1959, 1),
     ('GREECE', 'GR', 1946, 1950, 1),
     ('SPAIN', 'ES', 1949, 1949, 1),
-    ('VENEZUELA, REP. BOL.', 'VE', 1957, 1959, 1),
+    ('VENEZUELA, REP. BOL.', 'VE', 1950, 1959, 1),
     ('DOMINICAN REPUBLIC', 'DO', 1947, 1947, 1),
+    ('NICARAGUA', 'NI', 1946, 1987, 5e9),  # in córdobas of 1991; here those of 1912-1988
+    ('CHILE', 'CL', 1946, 1956, 1e6),  # in pesos of 1975; here those of 1817-1960
+    ('BOLIVIA', 'BO', 1950, 1959, 1e9),  # in bolivianos of 1987; here those before 1963
+    ('LEBANON', 'LB', 1948, 1956, 1),
+    ('URUGUAY', 'UY', 1957, 1959, 1e6),  # in pesos of 1993; here those before 1975
+    ('ICELAND', 'IS', 1950, 1950, 100),  # in krónur of 1981; here those before
+    ('IRAN, I.R. OF', 'IR', 1955, 1957, 1),
+    ('KOREA', 'KR', 1950, 1955, 10),  # in won of 1962; here the hwan of 1953-62
 ]
 # Parts of years: from the Deutsche Mark's first full month, and the rate the war left.
 PARTS = [

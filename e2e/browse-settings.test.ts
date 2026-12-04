@@ -142,7 +142,7 @@ test.describe('browse dialog (S4–S5)', () => {
 		await page.getByRole('button', { name: 'Browse currencies' }).click();
 		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
 		await dialog.getByRole('searchbox').fill('GBP');
-		await dialog.getByRole('button', { name: 'Details of British Pound' }).click();
+		await dialog.getByRole('button', { name: 'Details of British Pound', exact: true }).click();
 		const units = dialog.locator('.units');
 		await expect(units).toContainText('Until 1970: 20 shillings (s), each of 12 pence (d)');
 		await expect(units).toContainText('Since 1971: 100 pence (p)');
@@ -369,6 +369,8 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 
 	for (const scheme of ['light', 'dark'] as const) {
 		test(`passes axe WCAG 2.2 AA (${scheme})`, async ({ page }) => {
+			// Seven audits, each several seconds when other tests run beside it.
+			test.slow();
 			await page.emulateMedia({ colorScheme: scheme });
 			await ready(page, '/?from=DEM&fromYear=1975&to=USD&amount=100');
 			await expect(page.getByText(/≈/)).toBeVisible();
