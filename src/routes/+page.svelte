@@ -935,7 +935,7 @@
 			<p class="tagline">Convert money between currencies and across time.</p>
 		</div>
 		<nav class="tools" aria-label="Tools">
-			<button type="button" onclick={() => browse(conv.edited)}>
+			<button type="button" title="Browse currencies" onclick={() => browse(conv.edited)}>
 				<svg viewBox="0 0 20 20" aria-hidden="true">
 					<circle cx="10" cy="10" r="7.5" />
 					<ellipse cx="10" cy="10" rx="3.2" ry="7.5" />
@@ -952,7 +952,7 @@
 					<path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5L9.8 5.2" />
 					<path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1.2-1.2" />
 				</svg>
-				Copy link
+				<span>Copy link</span>
 			</button>
 			<span class="link-status" role="status">
 				{linkStatus === 'copied'
@@ -1562,6 +1562,21 @@
 		main {
 			padding-inline: max(0.75rem, env(safe-area-inset-left))
 				max(0.75rem, env(safe-area-inset-right));
+		}
+	}
+	@media (max-width: 20.49rem) {
+		.tools button {
+			width: 2.5rem;
+			justify-content: center;
+			padding: 0;
+		}
+		.tools button > span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
 		}
 	}
 	.tools svg {
