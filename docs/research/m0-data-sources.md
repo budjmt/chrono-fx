@@ -319,6 +319,61 @@ refuse automated clients):
 - **The join across 1923.** The Statistisches Bundesamt's 130.8 for 1924 (1913/14 = 100) is a later
   revision. The 1933 yearbook (p. 251) has 127.6, so the join is good to about 2.5%.
 
+### Data backlog, sixth pass (2026-12-04)
+
+Exchange rates for 81 currency-years between 1942 and 1971 that had none. No existing value changed. (The lev of 1947–51 was
+corrected in the seventh pass.)
+
+- **Reinhart and Rogoff's workbook** (_Exchange Rates (Official and Parallel)_, monthly from 1946), which so far only
+  rated other sources' rates, has official rates for many of the gaps.
+  - **Check first:** compared with ours for 1946–60, its official rates are the same wherever a rate was fixed. 1949
+    differs by 5% for sterling and what followed it, because it averages by month and counts September at the new rate.
+    Elsewhere the differences are multiple-rate systems.
+  - **Units:** it restates into later units. Factors used: Indonesia × 1,000 and China × 10,000 (before the reforms of
+    1965 and 1955), Peru × 10⁹ (new soles to the sol of 1863), Greece × 1,000 (before 1954).
+  - **Rule:** lowest priority, so it only fills. The official rate, rated C; D where the parallel rate was five times as
+    much or more (Indonesia 1950, 1960 and 1962–66, Japan 1946, the Deutsche Mark 1948, Paraguay 1951). B for Venezuela
+    and the Dominican Republic, which show no parallel market in those years.
+  - **Parallel rate instead, for two.** Thailand 1948–49: the IMF's rate for 1950 (22.34) is the free market's (theirs
+    is 22.35; the official one 12.50). Greece 1946–49: they keep the official rate at 5,000 until April 1951, when the IMF
+    already has 15,000 for 1950.
+  - **Left out:** Indonesia 1946–49 (2.65, the colonial guilder's rate, not the Republic's rupiah), the Reichsmark at 1.00
+    to the dollar, Mauritius 1946–47 (6.87, where its par gives 3.31), Liberia 1992–94 (4.50–4.95, against 42 in 1995).
+  - **Sweden and Turkey 1942–45:** January 1946's rates (4.20 and 1.30) are 1941's (4.196 and 1.314), so the years
+    between are taken as unchanged, rated C. The League's 1942/44 yearbook has no figures for European currencies
+    after 1941.
+  - `scripts/data/derive/reinhart-fx.py` makes `scripts/data/sources/reinhart-fx.json`.
+- **Cited fixed rates** (`FX_PEGS`). The lev at 32.75 to the Reichsmark is 81.9 to the dollar, which the League's
+  figure for 1941 (82.0) confirms; rated D for 1942–44. Then 286.50 to the dollar, rated C.
+- **The Reichsmark no longer takes the Deutsche Mark's 1948 rate,** which is for the months after it ended.
+
+### Data backlog, seventh pass (2026-12-04)
+
+The Eastern bloc's official rates, from parity tables in both Germanies' statistical yearbooks, digitised by Mannheim
+University Library (`https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/…`, one PDF a page). Read from the page images.
+
+| Edition                | Table                               | Gives                                                    |
+| ---------------------- | ----------------------------------- | -------------------------------------------------------- |
+| West 1955, pp. 368–369 | Währungs- und Valutaparitäten       | US cents at the end of 1948 and 1952–54, dates of change |
+| West 1961, p. 392      | Paritäten wichtiger Valuten         | The end of 1960, and since when                          |
+| West 1967, p. 385      | Paritäten und Vergleichswerte       | The end of 1966, and since when                          |
+| East 1957, p. 531      | Währungsparitäten (1 February 1958) | Each parity since 1949 and the period it was in force    |
+| East 1959, p. 248      | The same (December 1959)            | That month                                               |
+| East 1962, p. 60*      | The same (December 1961)            | That month; the lev's new parity from 1 January 1962     |
+| East 1970, p. 86*      | Kursnotierungen (January 1970)      | That month                                               |
+
+- **They agree.** The East's are in its own mark: divided by 3.33 to the dollar until October 1953 and 2.22 after, they give the
+  West's cents for Bulgaria, Czechoslovakia, Hungary, Poland and Romania. Dates differ by a few weeks for the Bulgarian reform
+  (12 May or 15 June 1952) and Romania's 1954 change; the West's 1967 edition is used (1 February 1954, where 1955's prints 2 January).
+- **Bulgaria was wrong.** The IMF, BIS and World Bank have 11.70 leva for 1953–61, which is 1962's 1.17 new leva times ten. Every
+  table here has 6.80 until the end of 1961 (0.130687 g of gold), then 1.17 (0.759548 g). They are excluded (`FX_EXCLUDE`).
+- **The old lev was 286.50 until the 1952 reform** (0.349 US cents at the end of 1948; 1.17 East German marks per 100 for
+  1949–52). Wikipedia's 143.25 from March 1947 was used for a few hours in the sixth pass and is withdrawn. 1947 is
+  taken as unchanged between 1946 and 1948.
+- **The pengő no longer takes the forint's 1946 rate,** for the same reason as the Reichsmark.
+- All rated C: nobody could freely change these currencies. The UN Digital Library, the first choice for the UN's own
+  yearbooks, now answers scripts with a bot check, so it wasn't used.
+
 ### How each source reports units (found while building M2)
 
 `scripts/data/build-history.ts` stores every exchange rate in the currency actually in use that year. The sources follow different conventions, and each one breaks its own:
@@ -391,6 +446,37 @@ refuse automated clients):
 - **Union members:** members that left a currency union restate their whole past in the new currency (Mauritania left the CFA franc in 1973). So only members still using a union currency are used for its rate.
 - **Cross-check:** after normalisation, 5 currency series still disagree between sources by more than 2×. All are multiple-rate regimes or hyperinflation years (Argentina 1973–74, Hungary 1968–75, Syria 2011–16, Yemen 2018, Peru 1990). The highest-priority source (World Bank) is used, and `--all` lists every disagreement over 5%.
 - **Name matching:** ICU names the deprecated codes FX and DD "France" and "Germany", which once shadowed FR in the Clio name match. Deprecated aliases are now skipped.
+
+### Clio Infra's rates to the pound (2026-12-04)
+
+"Exchange Rates to UK Pound" (doi:10.34894/5NLBWR, CC0), from Denzel and _Währungen der Welt_. Its working paper names each
+series' quotation ("D, London on Madrid") but not its unit. `CLIO_POUND` (`scripts/data/curation.ts`) lists the years used and
+those left out. They are taken to the dollar with the pound's own rate, so a conversion to or from the pound gives the source's figure.
+
+- **Result:** 511 new currency-years for 18 currencies (1801–1918), and 80 corrected. Rated B from 1900, C before.
+- **Corrected: gold and paper dollars, 1862–78.** The dollar wasn't exchanged for gold then. Our pound and US prices were in paper dollars
+  (£1 = $7.49 in 1865; Officer, in the Bank of England's dataset, has $7.69), but Clio Infra's dollar rates for the guilder,
+  French, Belgian and Swiss francs, mark and yen were in gold ones from 1864 or 1865. £1 of 1865 gave 18.3 guilders instead of 11.9.
+- **Spain, two units.** To 1898, pesos of 5 pesetas. From 1899, pence per peso, as London quoted Madrid: a list of London rates has
+  "41 5/8 41 7/8 Pence for 1 peso" (chestofbooks.com, _Money and Banking_, "Characteristics of the Chief Markets for Foreign Bills").
+  Checked against the chart of pesetas per pound in Banco de España, _Estudios de Historia Económica_ 47, p. 44 (after Martín Aceña):
+  within about 4%, through the peak of 1898. The Bank's own table (1880–1998) couldn't be downloaded.
+- **Argentina 1906–14:** gold pesos, divided by 0.44 as in `CLIO_UNITS`.
+- **Mexico 1822–53, left out:** 4.00–4.21 per pound makes the peso worth 17% more than the dollar, with about as much silver. It may be
+  pence per ounce of coined pesos; no source found says so.
+
+### Old money of Austria-Hungary, Portugal, Russia and Norway (2026-12-04)
+
+Seven currencies added and one extended, with 313 currency-years of rates. Dates and ratios are from Wikipedia, quoted.
+
+- **Portuguese real (1430–1911):** rates 1801–1911, from milréis. Joined to the escudo at 1,000, so Portugal's prices (from 1672) carry it on.
+- **Austro-Hungarian gulden (1754–1892) and krone (1892–1918):** rates from 1858, after the gulden became decimal (105 new to 100 old), to 1917.
+  Clio Infra's pound rates keep to gulden until 1899. The krone leads to both the Austrian krone (primary) and the Hungarian korona.
+- **Austrian krone (1919–25), schilling (1925–38), Hungarian korona (1919–26):** Clio Infra's dollar rates. Those of the collapse (`FX_COLLAPSES`)
+  are rated D. 1925 (Austria) and 1926 (Hungary) mix two units and are left out. The schilling isn't joined to that of 1945: the Reichsmark came between.
+- **Imperial ruble (1704–1922):** rates 1839–1917, in silver and then credit roubles; before 1839 Clio Infra gives assignats. It isn't joined to the Soviet
+  ruble, whose redenominations of 1922–24 need a source first. With no Russian prices before 1989, it converts by "convert, then inflate" or through US prices.
+- **Norwegian krone:** from 1875, not 1905 (CLDR's date is independence). 1875–1913 at par with Sweden's.
 
 ## Gaps to plan around (M2)
 

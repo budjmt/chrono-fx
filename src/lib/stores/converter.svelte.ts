@@ -26,13 +26,14 @@ import {
 	periodText,
 	yearOf
 } from '#lib/domain/period.js';
-import { compareReliability } from '#lib/domain/reliability.js';
+import { compareReliability, keepsPayersPrices } from '#lib/domain/reliability.js';
 import {
 	canonicalAmount,
 	editableAmount,
 	formatAmount,
 	parseCanonicalAmount,
 	readAmount,
+	takesName,
 	type ParsedAmount
 } from '#lib/format/number.js';
 import type { AmountStyle } from '#lib/format/currency.js';
@@ -50,9 +51,17 @@ export type { LinkProblem };
 
 export type Side = 'from' | 'to';
 
-/** A method, or 'best': whichever gives the more reliable result (compareReliability). */
-export type MethodChoice = ConversionMethod | 'best';
-export const METHOD_CHOICES: readonly MethodChoice[] = ['best', 'itc', 'cti'];
+/**
+ * A method, or one of two ways of picking it for each conversion:
+ * - 'accurate': the payer's own prices (itc) wherever they give a fair result (keepsPayersPrices).
+ * - 'supported': whichever rests on better-rated data (compareReliability).
+ *
+ * The third method, through US prices, can't be chosen: both fall back on it when the others fail.
+ */
+export type MethodChoice = Exclude<ConversionMethod, 'ref'> | 'accurate' | 'supported';
+export const METHOD_CHOICES: readonly MethodChoice[] = ['accurate', 'supported', 'itc', 'cti'];
+export const isAutomatic = (m: MethodChoice): m is 'accurate' | 'supported' =>
+	m === 'accurate' || m === 'supported';
 
 export interface ConverterInit {
 	from?: CurrencyId;
@@ -75,7 +84,7 @@ export interface ConverterInit {
  * The starting state. Links leave out the default method, so changing it changes what links
  * already shared show.
  */
-export const DEFAULTS = { from: 'USD', to: 'EUR', amount: '100', method: 'best' } as const;
+export const DEFAULTS = { from: 'USD', to: 'EUR', amount: '100', method: 'accurate' } as const;
 
 /** URL parameters read back, plus anything in them that was ignored. */
 export interface LinkState {
@@ -116,6 +125,8 @@ export class ConverterState {
 	locale = $state<string>();
 	/** Whether amounts in old sub-units are written in them; they are always read. */
 	amountStyle = $state<AmountStyle>('currency');
+	/** Whether large and small amounts are written with names (1.235 M, 123 Qi). */
+	numberNames = $state(true);
 
 	readonly #index: CurrencyIndex;
 
@@ -182,9 +193,13 @@ export class ConverterState {
 
 	/** The months on offer for a side's year: those with monthly data. */
 	monthsOn(side: Side): Month[] {
-		const e = this.episode(side);
 		const year = side === 'from' ? this.fromYear : this.toYear;
-		if (!e?.months || year === undefined) return [];
+		return year === undefined ? [] : this.monthsIn(side, year);
+	}
+
+	monthsIn(side: Side, year: Year): Month[] {
+		const e = this.episodeIn(side, year);
+		if (!e?.months) return [];
 		const [a, b] = e.months.map((m) => {
 			const p = periodOf(m);
 			return monthNumber(p.year, p.month!);
@@ -192,6 +207,17 @@ export class ConverterState {
 		return Array.from({ length: 12 }, (_, i) => (i + 1) as Month).filter((m) => {
 			const n = monthNumber(year, m);
 			return a <= n && n <= b;
+		});
+	}
+
+	/**
+	 * A year without a figure of its own can still have its months: Zimbabwe's 2008 ran through too
+	 * many prices to average. For years already known to have no yearly figure.
+	 */
+	monthsOnly(side: Side, year: Year): boolean {
+		return this.monthsIn(side, year).some((month) => {
+			const pin = { year, month };
+			return !!this.lineage?.resolve(this.#sideAt(side, pin).currency, pin).ok;
 		});
 	}
 
@@ -228,6 +254,17 @@ export class ConverterState {
 		);
 	}
 
+	/** The months of a side's year with days to choose from, known before the days are loaded. */
+	monthsWithDays(side: Side): Month[] {
+		const days = this.episode(side)?.days;
+		const year = side === 'from' ? this.fromYear : this.toYear;
+		if (!days || year === undefined) return [];
+		return this.monthsOn(side).filter((month) => {
+			const m = periodText({ year, month });
+			return days[0] <= m && m <= days[1];
+		});
+	}
+
 	/** Each day's reliability in a side's month (null: no quotation); undefined: no daily data. */
 	dayTiers(side: Side): (Tier | null)[] | undefined {
 		const [year, month] =
@@ -242,11 +279,19 @@ export class ConverterState {
 	/** The result's reliability with one side moved to `pin`. */
 	#tierAt(side: Side, pin: Period): Tier | null {
 		const other = side === 'from' ? 'to' : 'from';
+		const at = this.pin(other);
+		// The other side still waits for its own month: rated against it, every month would have none.
+		const waits =
+			!!at && !at.month && !this.#yearHasRate(other, at.year) && this.monthsOnly(other, at.year);
 		const r = this.#better({
 			[side]: this.#sideAt(side, pin),
-			[other]: this.#sideAt(other, this.pin(other))
+			[other]: this.#sideAt(other, waits ? undefined : at)
 		} as Pick<ConversionRequest, Side>);
 		return r.ok ? r.tier : null;
+	}
+
+	#yearHasRate(side: Side, year: Year): boolean {
+		return this.sweep(side, year, year, { otherYear: undefined }).tiers[0] !== null;
 	}
 
 	/** A pinned year in a period with months: they are offered, and rated. */
@@ -295,12 +340,24 @@ export class ConverterState {
 		return { currency: month ? month.id : this.#eraOf(id, pin?.year), ...(pin ? { pin } : {}) };
 	}
 
-	/** The result for a unit amount, by the chosen method, or under 'best' the more reliable. */
-	#better(sides: Pick<ConversionRequest, Side>): ConversionResult {
-		const methods: ConversionMethod[] = this.method === 'best' ? ['itc', 'cti'] : [this.method];
-		return methods
-			.map((method) => convert({ ...sides, method, amount: 1 }, this.#context()))
-			.reduce((a, b) => (compareReliability(b, a) < 0 ? b : a));
+	/** The result for a unit amount, by the chosen method, or the one picked for it. */
+	#better(sides: Pick<ConversionRequest, Side>, ctx = this.#context()): ConversionResult {
+		const run = (method: ConversionMethod) => convert({ ...sides, method, amount: 1 }, ctx);
+		if (!isAutomatic(this.method)) return run(this.method);
+		const itc = run('itc');
+		const accurate = this.method === 'accurate';
+		if (accurate && itc.ok && itc.tier !== 'D') return itc;
+		const cti = run('cti');
+		if (accurate && keepsPayersPrices(itc, cti)) return itc;
+		const r = compareReliability(cti, itc) < 0 ? cti : itc;
+		if (r.ok || !this.#mayUseReference) return r;
+		const ref = run('ref');
+		return ref.ok ? ref : r;
+	}
+
+	/** One currency across time is about its own prices: another country's would say nothing. */
+	get #mayUseReference(): boolean {
+		return this.from !== this.to;
 	}
 
 	/** A catalog id for `code`: the id itself, or a pre-ISO code as shown ("RM" → "X-RM"). */
@@ -388,7 +445,7 @@ export class ConverterState {
 		this.text =
 			old && Math.abs(readSubunits(old.text, s!, this.locale) ?? value) - value < 1e-9
 				? old.text
-				: editableAmount(value, this.locale);
+				: editableAmount(value, this.locale, this.numberNames);
 	}
 
 	/** The sub-units a side's amounts are in, in its year. */
@@ -401,7 +458,7 @@ export class ConverterState {
 		const value = this.parsed;
 		change();
 		if (!Number.isNaN(value) && Number.isNaN(this.parsed))
-			this.text = editableAmount(value, this.locale);
+			this.text = editableAmount(value, this.locale, this.numberNames);
 	}
 
 	#validYear(y: Year | undefined): Year | undefined {
@@ -446,33 +503,41 @@ export class ConverterState {
 			: convertInverse(this.parsed, base, ctx);
 	}
 
-	/** Both methods' results (cti only when it can differ, or is chosen outright). */
-	#runs = $derived.by(() => ({
-		itc: this.#run('itc'),
-		cti: this.methodMatters || this.method === 'cti' ? this.#run('cti') : undefined
-	}));
+	/**
+	 * Each method's result: cti only when it can differ, or is chosen outright; ref only when
+	 * neither of the others gives one.
+	 */
+	#runs = $derived.by(() => {
+		const itc = this.#run('itc');
+		const cti = this.methodMatters || this.method === 'cti' ? this.#run('cti') : undefined;
+		const stuck = this.methodMatters && this.#mayUseReference && !itc.ok && !cti?.ok;
+		return { itc, cti, ref: stuck ? this.#run('ref') : undefined };
+	});
 
 	/** The more reliable method here, whichever is chosen (itc on a tie). */
 	bestMethod: ConversionMethod = $derived.by(() => {
-		const { itc, cti } = this.#runs;
+		const { itc, cti, ref } = this.#runs;
+		if (ref?.ok) return 'ref';
 		return cti && compareReliability(cti, itc) < 0 ? 'cti' : 'itc';
 	});
 
-	/** The method in use: the one chosen, or under 'best' the more reliable. */
-	effectiveMethod: ConversionMethod = $derived(
-		this.method === 'best' ? this.bestMethod : this.method
-	);
+	bestResult: ConversionResult = $derived(this.#runs[this.bestMethod]!);
 
-	result: ConversionResult = $derived(
-		this.effectiveMethod === 'cti' ? this.#runs.cti! : this.#runs.itc
-	);
+	/** The method in use: the one chosen, or the one picked for this conversion. */
+	effectiveMethod: ConversionMethod = $derived.by(() => {
+		if (!isAutomatic(this.method)) return this.method;
+		const { itc, cti } = this.#runs;
+		return this.method === 'accurate' && keepsPayersPrices(itc, cti) ? 'itc' : this.bestMethod;
+	});
+
+	result: ConversionResult = $derived(this.#runs[this.effectiveMethod]!);
 
 	/**
 	 * F9: the same conversion under the other method, for the side-by-side comparison. Only
-	 * computed when the method matters.
+	 * computed when the method matters, and not for US prices, used when both others fail.
 	 */
 	alternative: ConversionResult | undefined = $derived.by(() =>
-		this.methodMatters
+		this.methodMatters && this.effectiveMethod !== 'ref'
 			? this.effectiveMethod === 'itc'
 				? this.#runs.cti
 				: this.#runs.itc
@@ -523,28 +588,21 @@ export class ConverterState {
 			[other]: {
 				currency: this.#eraOf(other === 'from' ? this.from : this.to, otherYear),
 				...(otherYear === undefined ? {} : { pin: { year: otherYear } })
-			},
-			method: 'itc'
-		} as Omit<ConversionRequest, 'amount' | Side>;
+			}
+		};
 		const ctx = this.#context();
 		const currency = side === 'from' ? this.from : this.to;
-		// Under 'best', each year shows the more reliable method's tier.
-		const methods: ConversionMethod[] = this.method === 'best' ? ['itc', 'cti'] : [this.method];
+		// Under an automatic choice, each year shows the tier of the method picked for it.
 		const out: (Tier | null)[] = [];
 		const all: ConversionResult[] = [];
 		for (let y = from; y <= to; y++) {
-			const results = methods.map((method) =>
-				convert(
-					{
-						...base,
-						method,
-						amount: 1,
-						[side]: { currency: this.#eraOf(currency, y), pin: { year: y } }
-					} as ConversionRequest,
-					ctx
-				)
+			const r = this.#better(
+				{
+					...base,
+					[side]: { currency: this.#eraOf(currency, y), pin: { year: y } }
+				} as Pick<ConversionRequest, Side>,
+				ctx
 			);
-			const r = results.reduce((a, b) => (compareReliability(b, a) < 0 ? b : a));
 			out.push(r.ok ? r.tier : null);
 			all.push(r);
 		}
@@ -579,9 +637,12 @@ export class ConverterState {
 		if (!amounts) return '';
 		const currency = this.#index.get(this.era(side));
 		const s = this.amountStyle === 'currency' ? this.#subunits(side) : undefined;
-		const old = s && formatSubunits(amounts[side], s, this.locale);
+		const named = this.numberNames && takesName(amounts[side]);
+		const old = s && !named && formatSubunits(amounts[side], s, this.locale);
 		if (old) return old.text;
-		return formatAmount(amounts[side], currency?.minorUnits ?? 2, this.locale);
+		return formatAmount(amounts[side], currency?.minorUnits ?? 2, this.locale, {
+			names: this.numberNames
+		});
 	}
 
 	input(side: Side, text: string) {
@@ -671,7 +732,9 @@ export class ConverterState {
 			}
 		}
 		const method = p.get('method');
-		if (method === 'itc' || method === 'cti' || method === 'best') init.method = method;
+		// 'best' is what 'supported' was called in older links.
+		const choice = METHOD_CHOICES.find((m) => m === (method === 'best' ? 'supported' : method));
+		if (choice) init.method = choice;
 		for (const key of ['fromYear', 'toYear'] as const) {
 			const v = p.get(key);
 			if (v === null) continue;

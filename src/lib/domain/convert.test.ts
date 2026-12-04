@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { history, lineage, snapshot } from '#lib/test/fixtures.js';
-import { convert, convertInverse } from './convert.js';
+import { convert, convertInverse, isOneToOne } from './convert.js';
 
 const ctx = { snapshot };
 const pair = (from = 'USD', to = 'EUR') => ({
@@ -57,7 +57,7 @@ describe('convertInverse', () => {
 // ── Time dimension (M2) ──────────────────────────────────────────────────────
 
 const hctx = { snapshot, history, lineage };
-type Method = 'itc' | 'cti';
+type Method = 'itc' | 'cti' | 'ref';
 const at = (currency: string, year?: number) => ({ currency, ...(year ? { pin: { year } } : {}) });
 const run = (
 	amount: number,
@@ -159,6 +159,69 @@ describe('convert across time', () => {
 			ok: false,
 			reason: 'no-price-index',
 			economy: 'DE'
+		});
+	});
+});
+
+describe('isOneToOne', () => {
+	const at = (from: string, y1: number | undefined, to: string, y2 = y1) =>
+		convert(
+			{
+				amount: 100,
+				from: { currency: from, ...(y1 ? { pin: { year: y1 } } : {}) },
+				to: { currency: to, ...(y2 ? { pin: { year: y2 } } : {}) },
+				method: 'itc'
+			},
+			hctx
+		);
+
+	it('holds for one currency at one time', () => {
+		expect(isOneToOne(at('USD', undefined, 'USD'))).toBe(true);
+		expect(isOneToOne(at('USD', 1990, 'USD'))).toBe(true);
+	});
+
+	it('holds for two currencies exchanged 1:1', () => {
+		const rates = { ...snapshot.rates, BMD: { ...snapshot.rates.EUR!, perUsd: 1 } };
+		const par = convert(req(5, 'USD', 'BMD'), { snapshot: { ...snapshot, rates } });
+		expect(isOneToOne(par)).toBe(true);
+	});
+
+	it('fails for other rates, across years, and without a result', () => {
+		expect(isOneToOne(at('USD', undefined, 'EUR'))).toBe(false);
+		expect(isOneToOne(at('USD', 1990, 'USD', 2000))).toBe(false);
+		expect(isOneToOne({ ok: false, reason: 'invalid-amount' })).toBe(false);
+		// Level prices are still an estimate.
+		const moved = at('USD', 1990, 'USD', 2000);
+		expect(isOneToOne(moved.ok ? { ...moved, factor: 1 } : moved)).toBe(false);
+	});
+});
+
+describe('through US prices (ref)', () => {
+	it('goes by dollars at both ends and US prices between, rated C at best', () => {
+		const r = run(100, at('DEM', 1990), at('XOF', 2025), 'ref');
+		expect(r.ok && r.amount).toBeCloseTo((100 / 1.6) * (110 / 50) * 600);
+		expect(r.ok && r.tier).toBe('C');
+		expect(r.ok && r.steps).toMatchObject([
+			{ operation: 'fx', from: 'DEM', to: 'USD', tier: 'A' },
+			{ operation: 'inflate', economy: 'US', reference: true, tier: 'C' },
+			{ operation: 'fx', from: 'USD', to: 'XOF', tier: 'A' }
+		]);
+	});
+
+	it('undoes itself the other way round, and ends in the target’s own unit', () => {
+		const there = run(1, at('DEM', 1990), at('EUR', 2020), 'ref');
+		const back = run(1, at('EUR', 2020), at('DEM', 1990), 'ref');
+		expect(there.ok && back.ok && there.factor * back.factor).toBeCloseTo(1, 10);
+		// The target didn't exist yet: its predecessor's rate, then the fixed ratio.
+		const early = run(1, at('XOF', 2000), at('EUR', 1990), 'ref');
+		expect(early.ok && early.steps.at(-1)).toMatchObject({ operation: 'redenominate', to: 'EUR' });
+	});
+
+	it('needs an exchange rate at both ends', () => {
+		expect(run(1, at('XOF', 1970), at('DEM', 2000), 'ref')).toMatchObject({
+			ok: false,
+			reason: 'no-history-rate',
+			currency: 'XOF'
 		});
 	});
 });

@@ -53,6 +53,17 @@ const amount = (r: ReturnType<typeof run>) => {
 const near = (actual: number, expected: number, tolerance: number) =>
 	expect(Math.abs(actual / expected - 1)).toBeLessThan(tolerance);
 
+describe('golden: through US prices', () => {
+	it('baht of 1930 in Saudi riyals of 2020, where neither has prices for the time between', () => {
+		for (const m of ['itc', 'cti'] as const)
+			expect(run(1, 'THB', 1930, 'SAR', 2020, m).ok).toBe(false);
+		const r = run(100, 'THB', 1930, 'SAR', 2020, 'ref');
+		// About 2.2 baht to the dollar then (11 to the pound); BLS: 16.7 → 258.811; the riyal's 3.75 peg.
+		near(amount(r), (100 / (11 / 4.8665)) * (258.811 / 16.7) * 3.75, 0.02);
+		expect(r.ok && r.tier).toBe('C');
+	});
+});
+
 describe('golden: inflation calculators', () => {
 	it('US CPI-U 1970 → 2020 (BLS: 38.8 → 258.811)', () => {
 		near(amount(run(100, 'USD', 1970, 'USD', 2020)), (100 * 258.811) / 38.8, 0.01);
@@ -559,6 +570,74 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(perDollar('LBP', 2022)).toBeGreaterThan(20_000);
 	});
 
+	it('fills 1921–44 from the League of Nations’ yearbooks', () => {
+		const perDollar = (id: string, year: number) => amount(run(1, 'USD', year, id, year));
+		// US cents as printed for 1940 (1942/44, p. 207), and parity × percentage / the dollar's.
+		near(perDollar('PES', 1940), 100 / 16.79, 1e-5);
+		near(perDollar('CRC', 1944), 100 / 17.77, 0.001);
+		near(perDollar('THB', 1935), 100 / 44.91, 0.001);
+		near(perDollar('IRR', 1938), 100 / 6.075, 0.001);
+		near(perDollar('SVC', 1935), 2.5, 0.003);
+		// 22.15 króna to a pound of US$4.89.
+		near(perDollar('ISJ', 1938), 22.15 / 4.889, 0.003);
+		// Occupation rates: the gulden at 1.327 Reichsmarks, the franc at 0.05.
+		near(amount(run(1, 'NLG', 1942, 'X-FRF-1795', 1942)), 1.327 * 20, 1e-5);
+		expect(tierAt(history.fx.NLG!, 1942)).toBe('D');
+		// The paper peso was 0.44 of the gold one the database has.
+		near(perDollar('ARM', 1928), 2.35, 0.005);
+		near(perDollar('PES', 1920), 2.07, 0.005);
+		// Unchanged between 1944 and 1948, when no one printed it.
+		near(perDollar('CRC', 1946), 5.63, 0.005);
+		expect(tierAt(history.fx.CRC!, 1946)).toBe('C');
+	});
+
+	it('fills 1942–66 from Reinhart and Rogoff, where no other source has a rate', () => {
+		const perDollar = (id: string, year: number) => amount(run(1, 'USD', year, id, year));
+		near(perDollar('X-CNY-1948', 1953), 23_430, 1e-5);
+		near(perDollar('CNY', 1956), 2.46, 1e-5);
+		near(perDollar('X-IDR-1946', 1955), 11.4, 1e-5);
+		// 32 times as much on the parallel market.
+		expect(tierAt(history.fx['X-IDR-1946']!, 1963)).toBe('D');
+		near(perDollar('JPY', 1949), 337.5, 1e-5);
+		near(perDollar('PES', 1947), 6.535, 0.001);
+		near(perDollar('SEK', 1943), 4.2, 1e-5);
+		expect(tierAt(history.fx.SEK!, 1943)).toBe('C');
+		// The free market's, which is what we have from 1950, not the official 9.95 and 5,000.
+		near(perDollar('THB', 1948), 19.975, 1e-5);
+		near(perDollar('X-GRD-1944', 1949), 14_066.7, 1e-5);
+		// The colonial guilder's rate isn't the Republic's rupiah's, nor the new mark's the old one's.
+		const has = (id: string, year: number) => {
+			const f = history.fx[id]!;
+			return (f.values[year - f.start] ?? null) !== null;
+		};
+		expect(has('X-IDR-1946', 1949)).toBe(false);
+		expect(has('X-RM', 1948)).toBe(false);
+		expect(has('X-HUP', 1946)).toBe(false);
+	});
+
+	it('follows the lev’s pegs to the Reichsmark and the dollar, 1942–51', () => {
+		const perDollar = (year: number) => amount(run(1, 'USD', year, 'BGO', year));
+		near(perDollar(1943), 32.75 * 2.5, 1e-5);
+		near(perDollar(1946), 286.5, 1e-5);
+		near(perDollar(1950), 286.5, 1e-5);
+		expect(tierAt(history.fx.BGO!, 1943)).toBe('D');
+	});
+
+	it('has the Eastern bloc’s official rates from the German yearbooks', () => {
+		const perDollar = (id: string, year: number) => amount(run(1, 'USD', year, id, year));
+		// 14.706 US cents, not 1962's 1.17 new leva carried back.
+		near(perDollar('BGM', 1954), 6.8, 1e-5);
+		near(perDollar('BGM', 1961), 6.8, 1e-5);
+		near(perDollar('BGL', 1963), 1.17, 1e-5);
+		near(perDollar('CSK', 1960), 100 / 13.889, 1e-3);
+		near(perDollar('ROL', 1953), 100 / 8.929, 1e-3);
+		near(perDollar('HUF', 1947), 100 / 8.518, 1e-3);
+		near(perDollar('ALK', 1955), 50, 1e-5);
+		near(perDollar('ALL', 1968), 5, 1e-5);
+		near(perDollar('MNT', 1960), 4, 1e-5);
+		expect(tierAt(history.fx.BGM!, 1955)).toBe('C');
+	});
+
 	it('counts Syria’s pound of 2026 as 100 old ones', () => {
 		near(amount(run(1, 'USD', 1980, 'X-SYP-1948', 1980)), 3.925, 1e-6);
 		near(amount(run(1, 'USD', 2018, 'X-SYP-1948', 2018)), 436.5, 1e-6);
@@ -645,6 +724,69 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(at(hu, 1972)! / at(hu, 1968)!, 1.078, 0.001);
 		// 1945 is inside the hyperinflation: nothing is interpolated.
 		expect(run(100, 'X-HUP', 1945, 'HUF', 1950).ok).toBe(false);
+	});
+
+	it('has the pound’s rates before 1914 near their gold parities', () => {
+		for (const [id, year, perPound] of [
+			['SEK', 1890, 18.16],
+			['DKK', 1890, 18.16],
+			['X-FIM-1860', 1900, 25.22],
+			['BEF', 1890, 25.22],
+			['CAD', 1890, 4.8667],
+			['EGP', 1905, 0.975],
+			['INR', 1899, 15],
+			// 5.04 gold pesos, at 0.44 to the paper one.
+			['ARM', 1910, 5.04 / 0.44]
+		] as const)
+			// Bills were quoted up to about 1% away from parity.
+			near(amount(run(1, 'GBP', year, id, year)), perPound, 0.015);
+	});
+
+	it('has the old money of Austria-Hungary, Portugal, Russia and Norway near its parities', () => {
+		for (const [id, year, perPound] of [
+			['X-AHK', 1905, 24.02],
+			['X-AHK', 1898, 24.02],
+			['X-RUE', 1905, 9.46],
+			['NOK', 1890, 18.16],
+			['X-ATS-1925', 1928, 34.585]
+		] as const)
+			near(amount(run(1, 'GBP', year, id, year)), perPound, 0.015);
+		// 4$500 to the pound from 1854; London quoted three-month bills, which cost less than cash.
+		near(amount(run(1, 'GBP', 1870, 'X-PTR', 1870)), 4500, 0.03);
+		// Units across the changeovers: 1 gulden = 2 kronen, 1,000 réis = 1 escudo, 10,000 kronen = 1 schilling.
+		near(at(history.fx['X-AHK']!, 1893)! / at(history.fx['X-AHG']!, 1891)!, 2, 0.08);
+		near(at(history.fx['X-PTR']!, 1910)! / at(history.fx.PTE!, 1912)!, 1000, 0.03);
+		near(at(history.fx['X-ATK']!, 1924)! / at(history.fx['X-ATS-1925']!, 1926)!, 10_000, 0.01);
+		// Portugal's prices carry the real on; a ruble of 1900 has nothing of its own to follow.
+		expect(run(1000, 'X-PTR', 1900, 'EUR', 2020).ok).toBe(true);
+		expect(run(1, 'X-RUE', 1900, 'USD', 2020).ok).toBe(false);
+		expect(run(1, 'X-RUE', 1900, 'USD', 2020, 'cti').ok).toBe(true);
+		// The forint's predecessor in 1913 is the common krone.
+		near(amount(run(1, 'USD', 1913, 'X-AHK', 1913)), 4.94, 0.01);
+		expect(tierAt(history.fx['X-ATK']!, 1922)).toBe('D');
+	});
+
+	it('keeps 1862–78 in paper dollars on both sides of a cross rate', () => {
+		// Neither the guilder nor the franc left its parity with the pound; only the dollar fell.
+		for (const year of [1864, 1865, 1870, 1875]) {
+			near(amount(run(1, 'GBP', year, 'NLG', year)), 12.1, 0.03);
+			near(amount(run(1, 'GBP', year, 'X-FRF-1795', year)), 25.22, 0.015);
+			near(amount(run(1, 'GBP', year, 'CHF', year)), 25.22, 0.015);
+		}
+		// Officer’s rate for 1865 (Bank of England, A millennium of macroeconomic data, A33) is $7.69.
+		near(amount(run(1, 'GBP', 1865, 'USD', 1865)), 7.69, 0.03);
+	});
+
+	it('reads Spain’s pesos and pence per peso as pesetas per pound', () => {
+		// Read off the chart in Banco de España, Estudios de Historia Económica 47, p. 44.
+		for (const [year, perPound] of [
+			[1880, 25],
+			[1898, 39.2],
+			[1899, 31.4],
+			[1901, 34.8],
+			[1914, 26.1]
+		] as const)
+			near(amount(run(1, 'GBP', year, 'ESP', year)), perPound, 0.04);
 	});
 
 	it('cites the EUA→ECU changeover to the regulations defining both baskets', () => {

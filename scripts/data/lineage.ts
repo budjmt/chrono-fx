@@ -821,6 +821,22 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Reichsmark'),
 		note: '10¹² marks per Reichsmark, by way of the Rentenmark (15 November 1923), which the Reichsmark replaced at par'
 	}),
+	// Portugal and Austria-Hungary (Wikipedia): "1 escudo = 1000 réis"; "1 gulden = 2 kronen"; the krone
+	// split in 1919, Austria's and Hungary's replacing it at par (Austria's is primary: the bank was in
+	// Vienna); "one schilling to 10,000 paper kronen"; "12,500 korona = 1 pengő". The schilling of 1925
+	// ended in the Reichsmark (1938), so it isn't joined to that of 1945.
+	link('X-PTR', 'PTE', '1911-05-22', 1000, 'B', WIKI('Portuguese real')),
+	link('X-AHG', 'X-AHK', '1892', 0.5, 'B', WIKI('Austro-Hungarian gulden')),
+	{
+		...link('X-AHK', 'X-ATK', '1919-03-12', 1, 'B', {
+			...WIKI('Austro-Hungarian krone'),
+			note: 'The same notes, stamped by the new republic'
+		}),
+		primary: true
+	},
+	link('X-AHK', 'X-HUK', '1919', 1, 'B', WIKI('Hungarian korona')),
+	link('X-ATK', 'X-ATS-1925', '1925-03-01', 10_000, 'B', WIKI('Austrian schilling')),
+	link('X-HUK', 'X-HUP', '1927-01-01', 12_500, 'B', WIKI('Hungarian korona')),
 	// Asian predecessors (Wikipedia): "40,000 old dollars per one new dollar" (15 June 1949);
 	// "1 new yuan = 10,000 old yuan" (1955); "one new rupiah to 1,000 old rupiah" (13 December
 	// 1965); the Malaysian, Singapore and Brunei dollars replaced the Malaya and British Borneo
@@ -960,6 +976,101 @@ export const PRE_ISO: Currency[] = [
 		validTo: 1923,
 		kind: 'national',
 		economy: 'DE'
+	},
+	// Before 1914 and between the wars: rates from Clio Infra (CLIO_POUND, clio-fx).
+	{
+		id: 'X-PTR',
+		name: 'Portuguese real',
+		aliases: ['réis', 'reis', 'milréis', 'mil-réis', 'Portugal'],
+		minorUnits: 0,
+		issuers: ['PT'],
+		region: 'europe',
+		validFrom: 1430,
+		validTo: 1911,
+		kind: 'national',
+		economy: 'PT'
+	},
+	{
+		id: 'X-AHG',
+		name: 'Austro-Hungarian gulden',
+		aliases: ['florin', 'forint', 'Gulden', 'Austrian Empire', 'Austria', 'Hungary', 'Bohemia'],
+		minorUnits: 2,
+		issuers: ['AT', 'HU'],
+		region: 'europe',
+		validFrom: 1754,
+		validTo: 1892,
+		kind: 'national',
+		economy: 'AT'
+	},
+	{
+		id: 'X-AHK',
+		name: 'Austro-Hungarian krone',
+		aliases: [
+			'crown',
+			'Krone',
+			'korona',
+			'koruna',
+			'Austria-Hungary',
+			'Austria',
+			'Hungary',
+			'Bohemia'
+		],
+		minorUnits: 2,
+		issuers: ['AT', 'HU'],
+		region: 'europe',
+		validFrom: 1892,
+		validTo: 1918,
+		kind: 'national',
+		economy: 'AT'
+	},
+	{
+		id: 'X-ATK',
+		name: 'Austrian krone',
+		aliases: ['crown', 'Krone', 'Austria', 'German-Austria'],
+		minorUnits: 2,
+		issuers: ['AT'],
+		region: 'europe',
+		validFrom: 1919,
+		validTo: 1925,
+		kind: 'national',
+		economy: 'AT'
+	},
+	{
+		id: 'X-ATS-1925',
+		name: 'Austrian schilling (1925–1938)',
+		aliases: ['first schilling', 'Austria'],
+		symbol: 'S',
+		minorUnits: 2,
+		issuers: ['AT'],
+		region: 'europe',
+		validFrom: 1925,
+		validTo: 1938,
+		kind: 'national',
+		economy: 'AT'
+	},
+	{
+		id: 'X-HUK',
+		name: 'Hungarian korona',
+		aliases: ['crown', 'korona', 'Hungary'],
+		minorUnits: 2,
+		issuers: ['HU'],
+		region: 'europe',
+		validFrom: 1919,
+		validTo: 1926,
+		kind: 'national',
+		economy: 'HU'
+	},
+	{
+		id: 'X-RUE',
+		name: 'Imperial Russian ruble',
+		aliases: ['rouble', 'tsarist ruble', 'Russian Empire', 'Russia'],
+		minorUnits: 2,
+		issuers: ['RU'],
+		region: 'europe',
+		validFrom: 1704,
+		validTo: 1922,
+		kind: 'national',
+		economy: 'RU'
 	},
 	// Predecessors of four Asian currencies, from the 1940s (each linked below with its ratio).
 	{
@@ -1512,6 +1623,8 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	ZRZ: { validFrom: 1967 },
 	// Introduced 1 January 1998 (ISO 4217 Amendment 97, the RUR → RUB link); CLDR says 1999.
 	RUB: { validFrom: 1998 },
+	// “The krone was introduced in 1875” (Wikipedia, “Norwegian krone”); CLDR has 1905, independence.
+	NOK: { validFrom: 1875 },
 	// In use until 16 September 1996, when the hryvnia replaced it (Wikipedia, "Karbovanets"; the
 	// UAK → UAH link). CLDR ends it in 1993.
 	UAK: { validTo: 1996 },

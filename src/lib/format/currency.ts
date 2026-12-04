@@ -2,9 +2,9 @@
  * How currencies are labelled next to amounts: symbol, code, and caveats about the units.
  */
 import { displayCode } from '#lib/data/catalog.js';
-import type { Currency, Year } from '#lib/domain/types.js';
+import type { Currency, CurrencySubunit, Year } from '#lib/domain/types.js';
 import { formatMoney, type MoneyCurrency } from './number.js';
-import { arithmetic, split, subunitsOf } from './subunits.js';
+import { arithmetic, split, SUBUNITS, subunitsOf } from './subunits.js';
 
 /**
  * A symbol short enough for a badge or an amount: up to three characters once a closing full
@@ -37,7 +37,9 @@ export function currencySymbol(c: Currency | undefined, year?: Year): string | u
 		return c.sign.char;
 	const s = c.symbol;
 	if (!s || s === c.iso || s === c.id) return undefined;
-	return shortSymbol(s, AMOUNT_SYMBOL_MAX) ? s : undefined;
+	const short = shortSymbol(s, AMOUNT_SYMBOL_MAX);
+	// Beside an amount, an Arabic abbreviation's last full stop would stand alone at its far left.
+	return short && /\p{Script=Arabic}/u.test(s) ? short : short && s;
 }
 
 /**
@@ -55,6 +57,16 @@ export const AMOUNT_STYLES = [
 	},
 	{ id: 'standard', label: 'Standard', hint: 'Plain decimals: £2.375, $250.50' }
 ] as const satisfies readonly { id: AmountStyle; label: string; hint: string }[];
+
+/** How amounts from a million, and below 0.0001, are written (number-names.ts). */
+export const EXTREMES = [
+	{ id: 'names', label: 'Names', hint: 'With named powers of ten: 1.235 M (million), 123 Qi' },
+	{
+		id: 'digits',
+		label: 'Digits',
+		hint: 'In full, with a power of ten beyond 15 digits: 1,234,567.89, 1.23E20'
+	}
+] as const;
 
 /** Whether the amount style can change how `c` is written, in some year. */
 export function hasOwnStyle(c: Currency, locale?: string): boolean {
@@ -93,6 +105,44 @@ export function subdivisionNote(
 	if (!p) return undefined;
 	const when = p.until === undefined ? '' : `Until ${p.until}, `;
 	return { text: `${when}${p.subdivision}.`, citation: p.citation, url: p.url };
+}
+
+/**
+ * What a currency is divided into, a line each: "100 cents (¢)", and for one with other units
+ * before it was decimal "Until 1970: 20 shillings (s), each of 12 pence (d), written £2 7s 6d".
+ */
+export function dividedInto(
+	c: Currency,
+	units: readonly CurrencySubunit[] = [],
+	locale?: string
+): string[] {
+	const number = new Intl.NumberFormat(locale);
+	const named = (n: number, u: { name: string; plural?: string; symbol?: string }) =>
+		`${number.format(n)}\u00a0${u.plural ?? u.name}${u.symbol ? ` (${u.symbol})` : ''}`;
+	const lines: string[] = [];
+	const p = c.preDecimal;
+	if (p) {
+		const system = SUBUNITS[p.system];
+		const each = system.units.map((u) => named(u.per, { ...u, symbol: u.sign })).join(', each of ');
+		const example = formatMoney(2.375, moneyOf(c, p.until ?? c.validTo), locale).replaceAll(
+			' ',
+			'\u00a0'
+		);
+		lines.push(`${p.until === undefined ? '' : `Until ${p.until}: `}${each}, written ${example}`);
+	}
+	// One unit under several names (a centime is also a Rappen) is one line.
+	const same = Map.groupBy(units, (u) => `${u.per} ${u.years ?? ''} ${u.use ?? ''}`);
+	for (const group of same.values()) {
+		const { years, use, per } = group[0]!;
+		const note =
+			years ?? (use === 'past' ? 'no longer used' : use === 'never' ? 'only on paper' : undefined);
+		const names = group.map((u, i) =>
+			i ? named(per, u).replace(/^\S+?\u00a0/u, '') : named(per, u)
+		);
+		const since = p?.until === undefined ? '' : `Since ${p.until + 1}: `;
+		lines.push(since + names.join(' or ') + (note ? `, ${note}` : ''));
+	}
+	return lines;
 }
 
 /**

@@ -91,6 +91,12 @@ function fxAt(ctx: ConversionContext, a: CurrencyId, b: CurrencyId, when: When):
 	return { ok: true, id: b, steps: [cross.step] };
 }
 
+/**
+ * The currency whose economy stands in when neither side's prices can be followed (method 'ref'):
+ * rates are quoted in it, and its own price index has no gaps.
+ */
+export const REFERENCE: CurrencyId = 'USD';
+
 /** An index that ends this many years before now is no longer a fair stand-in for today's prices. */
 const STALE_AFTER = 2;
 
@@ -233,6 +239,8 @@ function travel(
  *   (following its lineage), then convert at the target period's rate.
  * - "convert then inflate" (cti): convert at the source period's rate, then move the result
  *   through time in the target's economy.
+ * Or through the reference economy ("ref"): convert to dollars at the source period's rate, move
+ * them through time with US prices, then convert at the target period's rate.
  */
 export function convert(req: ConversionRequest, ctx: ConversionContext): ConversionResult {
 	if (!Number.isFinite(req.amount)) return { ok: false, reason: 'invalid-amount' };
@@ -266,6 +274,22 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		if (!tgt.ok) return tgt;
 		const f = take(fxAt(ctx, moved.id, tgt.id, w2));
 		if (f) return f;
+		steps.push(...invertSteps(tgt.steps));
+	} else if (req.method === 'ref') {
+		const there = take(fxAt(ctx, src.id, REFERENCE, w1));
+		if (there) return there;
+		const moved = travel(ctx, REFERENCE, w1, w2);
+		if (!moved.ok) return moved;
+		// Prices of a country that is neither side's: an estimate, however good the index.
+		steps.push(
+			...moved.steps.map((s) =>
+				s.operation === 'inflate' ? { ...s, reference: true, tier: worstTier([s.tier, 'C']) } : s
+			)
+		);
+		const tgt = resolveAt(ctx, Z, w2, family(src.id));
+		if (!tgt.ok) return tgt;
+		const back = take(fxAt(ctx, REFERENCE, tgt.id, w2));
+		if (back) return back;
 		steps.push(...invertSteps(tgt.steps));
 	} else {
 		const tgt = resolveAt(ctx, Z, w1, family(src.id));
@@ -309,4 +333,13 @@ export function convertInverse(
 	if (!unit.ok) return unit;
 	if (!Number.isFinite(targetAmount)) return { ok: false, reason: 'invalid-amount' };
 	return { ...unit, amount: targetAmount / unit.factor };
+}
+
+/**
+ * Whether both sides are the same money: one currency, or two exchanged 1:1, with no price change
+ * between them. Anything moved through time is an estimate, even where prices came out level.
+ */
+export function isOneToOne(r: ConversionResult): boolean {
+	// The factor of rates that cancel out (1.95583 ÷ 1.95583) can be off by a rounding error.
+	return r.ok && Math.abs(r.factor - 1) < 1e-9 && r.steps.every((s) => s.operation !== 'inflate');
 }

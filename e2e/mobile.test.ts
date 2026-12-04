@@ -16,7 +16,10 @@ async function fits(page: Page, what: string) {
 	const out = await page.evaluate(() => {
 		const root = document.querySelector('dialog[open]') ?? document.body;
 		return [...root.querySelectorAll('*')]
-			.filter((e) => e.checkVisibility() && !e.closest('.visually-hidden, svg'))
+			.filter(
+				(e) =>
+					e.checkVisibility({ visibilityProperty: true }) && !e.closest('.visually-hidden, svg')
+			)
 			.filter((e) => {
 				const r = e.getBoundingClientRect();
 				return r.width > 0 && (r.left < -1 || r.right > innerWidth + 1);
@@ -94,7 +97,7 @@ test('a long amount shows every digit', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 640 });
 	await ready(page, '/?from=ZWL&to=IDR&amount=987654321987');
 	const field = page.getByRole('textbox', { name: /Amount in Zimbabwean/ });
-	await expect(field).toHaveValue('987,654,321,987');
+	await expect(field).toHaveValue(/^987\.654321987\sB$/);
 	expect(await field.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
 });
 

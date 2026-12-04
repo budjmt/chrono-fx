@@ -29,7 +29,7 @@ pnpm data:history   # rebuild static/data/core/history.json and monthly.json (Wo
                     #   downloads cached in .cache/sources, --refresh to re-download)
 pnpm data:rates     # refresh static/data/rates/latest.json (Frankfurter → fawazahmed0 fallback)
 pnpm data:summary   # rebuild static/data/core/summary.json (per-currency coverage and lineage, for browsing)
-pnpm data:details   # rebuild static/data/core/details.json (Wikipedia lead sections for the detail view)
+pnpm data:details   # rebuild static/data/core/details.json (Wikipedia lead sections and sub-units for the detail view)
 pnpm data           # all of the above, then data:validate
 ```
 
@@ -83,14 +83,14 @@ pnpm data           # all of the above, then data:validate
 | F5 | The result shows a short **explanation of the calculation path**, e.g. "100 DEM (1975) → inflated via German CPI 1975→1998 → 1.95583 DEM/EUR → inflated via Eurozone HICP 1999→2026 → USD at today's rate". It is a collapsible disclosure. Each step shows its source and reliability tier. |
 | F6 | When a pinned year is outside a currency's validity period, the app either offers to use the lineage successor/predecessor automatically (default) or shows a clear message. |
 | F7 | When the data needed for a calculation is missing, interpolated, or low-tier, the result is flagged with a visible **reliability indicator** (the lowest tier used in any step) and a note. |
-| F8 | The date and source of the rates in use are always visible (e.g. "Rates: Frankfurter, 2026-11-27"). |
-| F9 | A **method toggle** offers **"most reliable"** (default), which uses whichever of the two methods in §4.2 rests on better-rated data and highlights the one in use, with the reason, or a fixed choice of "inflate then convert" or "convert then inflate". An optional side-by-side view shows both results and how much they differ. |
+| F8 | The sources behind the result shown are always visible, by publisher, with the date of current rates and the year of past ones (e.g. "Rates: Frankfurter, 2026-11-27", "Prices: BIS + World Bank"). Sources the result doesn't use aren't named: two pinned years need no current rate. |
+| F9 | A **method toggle** offers **"most accurate"** (default), which uses "inflate then convert" and turns to the other method only where that has no result or, rated D, a worse one; **"most supported"**, which uses whichever of the two rests on better-rated data; or a fixed choice of "inflate then convert" or "convert then inflate". Under the first two, the method in use is highlighted with the reason, and when neither has the data the amount goes **through US prices** (§4.2), which is said. Under the result, the range the two methods give and how much they differ. |
 | F10 | **Denomination-aware input/output** *(done for £sd, Cypriot piastres and rupees of 16 annas; the rest come with their currencies, M5)*: Currencies with non-decimal denomination systems (e.g. £sd, Dutch guilders/stuivers/penningen, livres/sols/deniers) can be entered and displayed in their native sub-units (e.g. `£2 7s 6d`). The explanation shows the sub-unit arithmetic, e.g. "£2 7s 6d = 2 + 7/20 + 6/240 = £2.375". Decimalisation events are also covered (e.g. 1971 UK: 1 new penny = 2.4d). |
 | F11 | **High-inflation handling**: When a pin falls inside a curated high-inflation episode, the result is flagged. The user is prompted to (a) use the nearest stable year *before the episode* (not just the previous year, since episodes often span several years) or (b) switch to a month, or to a day in the two episodes with daily rates (Germany 1922–23, Hungary 1945–46). The finer data is one file, loaded on demand and cached for offline use (U8). See §6.4. |
 
 ### 4.2 Calculation model
 
-When both sides are pinned to different periods, the order of the steps changes the result. Both orders are supported (F9). The default, "most reliable", picks the one resting on better-rated data, and "inflate then convert" when they tie, so behavior is deterministic. It isn't configurable, so a link without a method means the same for everyone.
+When both sides are pinned to different periods, the order of the steps changes the result. Both orders are supported (F9). The default, "most accurate", keeps to "inflate then convert", the closest to what the amount was worth to the person paying it, and turns to the other only where that has no result, or only an order of magnitude (D) when the other does better. "Most supported" picks the one resting on better-rated data, and "inflate then convert" when they tie, so it can answer a different question from one year to the next. Both are deterministic. It isn't configurable, so a link without a method means the same for everyone.
 
 **"Inflate then convert"**
 
@@ -106,6 +106,16 @@ This answers "what is this money worth in its own economy at `P2`, expressed in 
 2. Move the amount through time from `P1` to `P2` using the price index of `Z`'s economy, following `Z`'s lineage from `Z₀` to `Z`.
 
 This answers "what was this money worth in the target currency back then, and what is that worth in the target currency at `P2`?" It reflects the target economy's inflation.
+
+**"Through US prices"** (only when both of the above fail, and only under "most accurate" and "most supported")
+
+1. Convert `X` → US dollars at the exchange rate for `P1`.
+2. Move the dollars from `P1` to `P2` with the US price index.
+3. Convert the dollars → `Z` at the exchange rate for `P2`, resolving `Z` as above.
+
+This needs an exchange rate at both ends and no price index of either side's. It answers "what would this money's worth in dollars buy in the US, expressed in the target currency?", which is neither economy's own inflation, so it is never rated above C. It can't be chosen or put in a link. It isn't used for one currency across time, where another country's prices would say nothing. Measured over every currency in use in a year against every current one, unweighted, it raised the pairs that convert from 56% to 95% for 1925, 61% to 94% for 1938 and 71% to 94% for 1950.
+
+**Why a range, and not an error that compounds with the years:** the gap between the two methods doesn't grow steadily with time (median ×1.27 for 1913, ×1.61 for 1960 and ×1.19 for 2000, against today's dollar), and much of it is a real change in relative prices, not bad data. So the result shows the range, and the tiers speak for the data.
 
 **Rules**
 
@@ -151,7 +161,7 @@ This answers "what was this money worth in the target currency back then, and wh
 | U6 | Light and dark themes follow the system preference. There is also an unobtrusive in-UI toggle, with the choice persisted. |
 | U7 | Works offline after the first load, using cached data (PWA). Stale data is labeled as such, e.g. "Rates from 2026-11-20 (offline)". |
 | U8 | **Offline data packs:** Data that loads on demand (deep-history tables, high-inflation detail series, bespoke icons) is cached once fetched. Settings offer "Download everything for offline use" with the size shown first. |
-| U9 | **Settings panel**: number format override, amount style (currency-specific or standard), theme, offline data packs (U8), and minimum reliability tier shown in lists. Settings persist in `localStorage`. |
+| U9 | **Settings panel**: number format override, amount style (currency-specific or standard), amounts from a million and below 0.0001 (named by default: 1.235 M, 123 Qi; or in digits: 1,234,567.89, 1.23E20), whether results show currency codes, theme, offline data packs (U8), and minimum reliability tier shown in lists. Settings persist in `localStorage`. |
 
 ---
 
@@ -184,7 +194,7 @@ src/
       denominations.ts   # (planned) Non-decimal sub-unit parsing/formatting/arithmetic (F10)
       inflation.ts       # Index lookups, interpolation, tier propagation
       fx.ts              # Rate lookup (current + historical), hub cross rates, bullion bridge
-      convert.ts         # Both §4.2 methods; returns result + Step[]
+      convert.ts         # The §4.2 methods; returns result + Step[]
       reliability.ts     # Tier definitions, min-tier aggregation
       history.ts, coverage.ts  # Series lookups; per-year coverage for the slider
     data/
@@ -500,7 +510,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
 
 | # | Topic | Decision |
 |---|-------|----------|
-| D1 | Two-pin semantics | Default is **most reliable**: whichever of **inflate then convert** and **convert then inflate** rests on better-rated data. A toggle picks either one outright (F9, §4.2). |
+| D1 | Two-pin semantics | Default is **most accurate** (since 2026-12-04): **inflate then convert**, or **convert then inflate** where that has no result or is rated D and the other isn't, or, when neither has one, US prices (rated C at best). **Most supported**, the earlier default, takes whichever rests on better-rated data. A toggle picks either of the two outright (F9, §4.2). |
 | D2 | Historical depth | Go **as far back as data allows** (15th century or earlier). Reliability is clearly marked (§6.3). Modern era (about 1900+) ships first. Deep history is a deferred phase (M5). |
 | D3 | "Exhaustive" scope | All ISO 4217 current + historic codes, plus notable pre-ISO currencies and units of account, added as data allows. |
 | D4 | Sub-units / pre-decimal | Denomination-aware entry and display with transparent sub-unit arithmetic (F10), shown by default, with a setting for currency-specific or standard amounts (U9). Done (M6). Decimal entry works until then. |
@@ -558,10 +568,10 @@ Each milestone should produce shippable increments and maps cleanly to plan phas
 - **Status (2026-11-30): implemented.**
   - **Browse dialog** (`CurrencyBrowser/`): search, region, country, status, type, era ("in use between"), country, minimum reliability, favorites only; sorting by best match (the picker's order: favorites, recent and common first), name, code, start or end year, region, country or number of countries, either way. Opened from the header or from either picker. The filters and sort sit on one line; minimum reliability is picked on the year slider's own swatches, and favorites-only is a star. Cards render a screenful at a time, more as you scroll (opening went from 3.6 s to 0.5 s, and a keystroke from 0.6 s to under 0.2 s, at 4× CPU throttling). The dialog code loads when the browser is idle after page load.
   - **Cards** show the icon, code, symbol, region, status and type, issuers (each filters the list to that country), years in use, predecessors and successors (each jumps to its card; the most relevant first: the `primary` link, then the earliest, so the euro's list starts with the ECU), and the years with price data and with a rate to USD, each with its tier range, in the currency's own colour. Only its "As source" and "As target" buttons pick the currency (the side the dialog was opened for is emphasised). Coverage comes from `core/summary.json` (`pnpm data:summary`), which runs the app's own conversion for every currency and year.
-  - **Detail view** (the card's ⓘ): the lead section of the currency's Wikipedia article (credited, CC BY-SA 4.0; `pnpm data:details`), every changeover with its citation, the sources behind its exchange rates and its economy's prices year by year with their tiers, pre-decimal units, and the icon's credit. The picture opens large (the Commons file, or the flag-icons SVG; the sprite's copy offline and in the single-file build), and a linked currency opens its own details. Articles come from Wikidata (ISO 4217 code → article) or, for old codes and pre-ISO currencies, a curated list whose quotes `pnpm data:citations` checks.
+  - **Detail view** (the card's ⓘ): the lead section of the currency's Wikipedia article (credited, CC BY-SA 4.0; `pnpm data:details`), every changeover with its citation, the sources behind its exchange rates and its economy's prices year by year with their tiers, what it is divided into (names, ratios and symbols, from the article's infobox or a quoted source: `scripts/data/subunits.ts`; pre-decimal units too), and the icon's credit. The picture opens large (the Commons file, or the flag-icons SVG; the sprite's copy offline and in the single-file build), and a linked currency opens its own details. Articles come from Wikidata (ISO 4217 code → article) or, for old codes and pre-ISO currencies, a curated list whose quotes `pnpm data:citations` checks.
   - **Icons** (D7, I1–I4): one 278 KB near-lossless WebP sprite (`scripts/data/icons.ts`, each cell in a 2px gutter of its own edge so scaled drawing doesn't bleed) instead of a request per flag; each icon shows its dominant colour until the sprite has decoded, then fades in. Of 295 currencies, 176 show their issuer's current flag (flag-icons), 15 their issuer's flag in their last year when Wikidata dates one to it and no other currency shows it (the Nazi flag is excluded), and 33 a banknote or coin (Wikimedia Commons, free licenses only, credited). The rest show the glyph badge alone. The details view's gallery holds all 368 pictures (95 currencies have more than one), each credited, with thumbnails to switch between them. Current flags also record the same flag on Commons (Wikidata's current flag of the issuer, 169 of 176), shown where flag-icons files can't be loaded: the single-file build. Withdrawn issuer codes (DD, SU, YU…) are named after the country they were, with citations.
   - **Glyphs:** measured, the badge glyphs differ by 5× in ink width (ƒ 0.44 em, ℛℳ 2.1 em), descenders and marks put Q, Rp, ₫ and ฿ about 0.1 em low when centred by em box, and symbols such as ؋, ֏ and ៛ come from whatever fallback font the device has. Signs in the Currency Symbols block that IBM Plex lacks (₼ ₾ ₯ ₧ ₠ and the Kyrgyz som's ⃀, which few devices have a font for) come from a 4 KB subset of Noto Sans (SIL Open Font License), second in every font stack; so do ؋ ﷼ ৳ ֏ ៛ and ฿, each under 1.2 KB from its script's Noto Sans, for devices without that script. Signs newer than any common font (the Saudi riyal's ⃁, the Omani rial's ⃄, the rufiyaa's ⃂, the new Belarusian ruble's ⃅) come from a font the data pipeline builds from the SVG on Commons that Wikidata links to each sign (`scripts/data/sign-font.ts`, 1 KB, credited in the details), so text holds the real character and copies as it. The badge shows a symbol of up to three characters once a closing full stop is dropped (лв, ден, ر.ق, Kčs), otherwise the code. So each glyph is measured with canvas text metrics in the badge's own font stack (again once web fonts load), centred by its ink and scaled to fit. The glyph stays CSS-generated text, outside any control's accessible name.
-  - **"Most reliable" method** (F9): a third option, and the default. It compares both methods' results (a result beats a failure; then the better worst tier; then, below A, fewer steps at that tier; all-A results tie, and a tie uses "inflate then convert"), highlights the method in use and says why. The year slider is shaded by the better method for each year.
+  - **"Most supported" method** (F9): first called "most reliable", and the default until "most accurate" (2026-12-04). It compares both methods' results (a result beats a failure; then the better worst tier; then, below A, fewer steps at that tier; all-A results tie, and a tie uses "inflate then convert"), highlights the method in use and says why. The year slider is shaded by the better method for each year.
   - **Why a rating** (U2, §6.3): every reliability badge opens a flyout saying why that value has its level: the weakest inputs, by source, years and adjustment (conversion steps record the series segments they use as `basis`), with a run of changeovers summarised as one line. Each square of the year slider's legend lists the years at that level and why. Warnings beside low-rated results are one line ("Order of magnitude only").
   - **Favorites, recents and the last conversion** (S2, U5): the quick picker lists favorites, then recent, then common currencies. A visit without a link restores the last conversion.
   - **Settings** (U3, U6, U9): theme (also a header toggle, applied before first paint), number format, minimum reliability tier in the pickers, and a way to forget stored favorites and recents. Stored in localStorage, with every access guarded.

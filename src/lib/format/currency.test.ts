@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Currency } from '#lib/domain/types.js';
 import {
 	currencySymbol,
+	dividedInto,
 	hasOwnStyle,
 	isIsoCode,
 	moneyOf,
@@ -136,8 +137,39 @@ describe('currencySymbol by year', () => {
 	});
 
 	it('shows a new sign only from the year it came into use', () => {
-		expect(currencySymbol(riyal, 2010)).toBe('ر.س.');
+		expect(currencySymbol(riyal, 2010)).toBe('ر.س');
 		expect(currencySymbol(riyal, 2025)).toBe('⃁');
 		expect(currencySymbol(riyal)).toBe('⃁');
+	});
+});
+
+describe('dividedInto', () => {
+	const lines = (...a: Parameters<typeof dividedInto>) =>
+		dividedInto(a[0], a[1], 'en-US').map((l) => l.replaceAll('\u00a0', ' '));
+
+	it('gives each unit with its symbol, and units of one size together', () => {
+		expect(lines(c('USD'), [{ name: 'cent', plural: 'cents', symbol: '¢', per: 100 }])).toEqual([
+			'100 cents (¢)'
+		]);
+		expect(
+			lines(c('CHF'), [
+				{ name: 'Rappen', symbol: 'Rp.', per: 100 },
+				{ name: 'centime', plural: 'centimes', symbol: 'c.', per: 100 },
+				{ name: 'mil', plural: 'mils', per: 1000, use: 'past' }
+			])
+		).toEqual(['100 Rappen (Rp.) or centimes (c.)', '1,000 mils, no longer used']);
+		expect(lines(c('VUV'))).toEqual([]);
+	});
+
+	it('tells how money was divided and written before it was decimal', () => {
+		const pre = { until: 1970, system: 'lsd', subdivision: '', citation: '', url: '' } as const;
+		expect(
+			lines(c('GBP', { symbol: '£', preDecimal: pre }), [
+				{ name: 'penny', plural: 'pence', symbol: 'p', per: 100 }
+			])
+		).toEqual([
+			'Until 1970: 20 shillings (s), each of 12 pence (d), written £2 7s 6d',
+			'Since 1971: 100 pence (p)'
+		]);
 	});
 });

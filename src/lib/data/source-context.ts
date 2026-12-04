@@ -112,7 +112,57 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Yearly averages in New York, transcribed from the printed table: Hong Kong 1916–1941, Turkey 1926–1939, India 1916–1918, Canada 1915–1918, Colombia 1926–1941, and the Reichsmark’s 1924 and 1941, where Clio Infra’s figures are wrong.'
+			'Yearly averages in New York, transcribed from the printed table: Hong Kong 1916–1941, Turkey 1926–1939, India 1916–1918, Canada 1915–1918, Colombia 1926–1941, and the Reichsmark’s 1924 and 1941, where Clio Infra’s figures are wrong. Also single years in which Clio Infra or the BIS is 6–13% off: Belgium 1926, France 1919 and 1927, Italy 1919, Portugal 1928–1930, Spain 1936 and Finland 1940.'
+	},
+	'lon-fx-1929': {
+		group: 'fx',
+		tier: 'B',
+		tierNote: 'C for rates that weren’t always the free market’s.',
+		context:
+			'Yearly averages in New York for the 1920s, transcribed from the printed table, for years the databases leave out: Bolivia, Colombia, Costa Rica, Ecuador, Peru and Turkey.'
+	},
+	'lon-fx-1938-39': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Yearly averages for 1928, and the Australian pound’s for 1928–1932, worked out from the printed percentages of each currency’s gold value.'
+	},
+	'lon-fx-1941-42': {
+		group: 'fx',
+		tier: 'B',
+		context: 'The Icelandic króna 1926–1944, held to the pound sterling and then to the US dollar.'
+	},
+	'lon-fx-1942-44': {
+		group: 'fx',
+		tier: 'B',
+		tierNote:
+			'C where several rates applied; D for rates set by occupiers, which nobody could freely use, and for Bolivia’s nominal rate of 1935–1936.',
+		context:
+			'Yearly averages for 1929–1944, worked out from the printed percentages of gold value, or printed in US cents for 1940 and 1941: Bolivia, Costa Rica, Peru, El Salvador, Venezuela, Cuba, Iran, Siam, Turkey and Bulgaria. Also the rates fixed in occupied Europe, French North Africa and the Belgian Congo.'
+	},
+	'stjb-1955': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Official rates of Bulgaria 1948 and 1952–54 and Romania 1952–53. Read from the page scan. Nobody could freely change these currencies.'
+	},
+	'stjb-1967': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Official rates of Czechoslovakia 1953–66, Romania 1954–56, Hungary 1946–48 and Albania 1965–66, with the dates they began. Read from the page scan. Nobody could freely change these currencies.'
+	},
+	'stjb-ddr-1957': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Official rates of Bulgaria 1949–52 and 1955–61, Albania 1949–65 and Mongolia 1955–61, with the periods they were in force. Read from the page scan. Nobody could freely change these currencies.'
+	},
+	'stjb-ddr-1970': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Official rates of Czechoslovakia and Albania 1967–69, Mongolia 1962–69 and North Korea 1959–69. Read from the page scan. Nobody could freely change these currencies.'
 	},
 	'un-ama': {
 		group: 'fx',
@@ -220,8 +270,11 @@ export const CONTEXT: Record<
 	},
 	'reinhart-parallel': {
 		group: 'fx',
+		tier: 'C',
+		tierNote:
+			'D where a dollar cost five times the official rate or more on the parallel market; B for Venezuela and the Dominican Republic.',
 		context:
-			'Rates the reliability of official exchange rates for 1946–1998: where the parallel (black) market priced the dollar more than 10% above the official rate on average in a year, and the value shown is that official rate, it is rated C (Uncertain). Not a source of the rates themselves.'
+			'Rates the reliability of official exchange rates for 1946–1998: where the parallel (black) market priced the dollar more than 10% above the official rate on average in a year, and the value shown is that official rate, it is rated C (Uncertain). Also gives the rate itself for about 60 years between 1942 and 1966 that no other source has (China, Indonesia, Japan, Peru and others).'
 	},
 	'irr-unified': {
 		group: 'fx',
@@ -248,6 +301,13 @@ export const CONTEXT: Record<
 		tierNote: 'C before 1900.',
 		context:
 			'Exchange rates before 1957 (Denzel; Währungen der Welt; IMF), with unit changes undone.'
+	},
+	'clio-gbp': {
+		group: 'fx',
+		tier: 'B',
+		tierNote: 'C before 1900.',
+		context:
+			'Rates to the pound sterling (Denzel; Währungen der Welt) for 1801–1918, where no source has one to the dollar, and for 1862–78, when Clio Infra’s own dollar rates are in gold rather than paper dollars.'
 	},
 	'eurostat-ecu': {
 		group: 'fx',

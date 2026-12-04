@@ -11,6 +11,7 @@ import {
 	FX_PEGS,
 	UNIT_RESTATEMENTS
 } from './curation.js';
+import { CITED_SUBUNITS } from './subunits.js';
 import {
 	ARTICLES,
 	CITED_SYMBOLS,
@@ -52,6 +53,10 @@ export function allCitations(): { label: string; cite: Citation }[] {
 			eras.map((e) => ({ label: `FLAG_ERAS.${id} ${e.file}`, cite: e.cite }))
 		),
 		...Object.entries(PRE_DECIMAL).map(([id, p]) => ({ label: `PRE_DECIMAL.${id}`, cite: p.cite })),
+		...Object.entries(CITED_SUBUNITS).map(([id, s]) => ({
+			label: `CITED_SUBUNITS.${id}`,
+			cite: s.cite
+		})),
 		...EXCHANGE_CONTROLS.map((x) => ({
 			label: `EXCHANGE_CONTROLS ${x.ids.join('/')} ${x.from}–${x.to}`,
 			cite: x.cite

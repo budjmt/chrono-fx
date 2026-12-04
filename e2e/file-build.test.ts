@@ -29,4 +29,40 @@ test.describe('single-file build (file://)', () => {
 		expect(fonts).not.toContain('IBM Plex Mono');
 		expect(errors).toEqual([]);
 	});
+
+	for (const how of ['a link', 'the last visit'] as const)
+		test(`shows nothing but the conversion of ${how} while it loads`, async ({ page }) => {
+			const url = pathToFileURL(FILE).href;
+			const link = `${url}?from=DEM&fromYear=1975&to=JPY&amount=50`;
+			if (how === 'the last visit') {
+				await page.goto(link);
+				await expect(page.locator('.summary')).toContainText('JPY');
+			}
+			// Every frame: the currencies and the panel's height, if it can be seen.
+			await page.addInitScript(() => {
+				const seen: string[] = [];
+				Object.assign(window, { __seen: seen });
+				const look = () => {
+					// Not the header on its own either.
+					const header = document.querySelector('main > header');
+					const panel = document.querySelector('.card .summary');
+					const shown = (e: Element | null) => !!e && getComputedStyle(e).visibility === 'visible';
+					if (shown(header) && !shown(panel)) seen.push('header alone');
+					const card = document.querySelector<HTMLElement>('.card');
+					if (card && getComputedStyle(card).visibility === 'visible') {
+						const names = [...card.querySelectorAll('.trigger')].map((t) => t.textContent);
+						const now = `${names.join(' → ').replace(/\s+/g, ' ')} ${Math.round(card.offsetHeight / 8)}`;
+						if (seen.at(-1) !== now) seen.push(now);
+					}
+					requestAnimationFrame(look);
+				};
+				look();
+			});
+			await page.goto(how === 'a link' ? link : url);
+			await expect(page.locator('.summary')).toContainText('JPY');
+			await page.waitForTimeout(500);
+			const seen = await page.evaluate(() => (window as unknown as { __seen: string[] }).__seen);
+			expect(seen).toHaveLength(1);
+			expect(seen[0]).toContain('DEM');
+		});
 });

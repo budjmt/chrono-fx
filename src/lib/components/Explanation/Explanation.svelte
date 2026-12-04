@@ -11,6 +11,7 @@
 	import WhyList from '#lib/components/primitives/WhyList.svelte';
 	import CurrencyLink from '#lib/components/primitives/CurrencyLink.svelte';
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
+	import GlossaryLink from '#lib/components/primitives/GlossaryLink.svelte';
 
 	interface Props {
 		steps: Step[];
@@ -21,9 +22,19 @@
 		/** Shown in the header for low-reliability results (F7). */
 		caution?: string;
 		locale?: string;
+		/** Name powers of ten in extreme rates rather than write an exponent. */
+		numberNames?: boolean;
 	}
 
-	let { steps, tier, sources, economies = {}, caution, locale }: Props = $props();
+	let {
+		steps,
+		tier,
+		sources,
+		economies = {},
+		caution,
+		locale,
+		numberNames = false
+	}: Props = $props();
 
 	let open = $state(false);
 	const why: WhyContext = {
@@ -73,7 +84,8 @@
 	});
 	const economyName = (id: EconomyId) => economies[id]?.name ?? id;
 	// Scientific notation for extreme factors (a 1923 mark is ~1e-12 of a dollar), never "0.0000".
-	const fmtRate = (r: number) => formatAmount(r, 4, locale, { scientific: true });
+	const fmtRate = (r: number) =>
+		formatAmount(r, 4, locale, { scientific: true, names: numberNames });
 	const andList = (xs: (string | number)[]) =>
 		new Intl.ListFormat('en', { type: 'conjunction' }).format(xs.map(String));
 	/** Rates far from 1 read better the other way round (1 EUR = 1.95583 DEM). */
@@ -112,7 +124,7 @@
 		<div class="adjusted">
 			<p class="adjusted-title">Data adjusted</p>
 			<ul>
-				{#each notes as n (n)}<li><CurrencyText text={n} /></li>{/each}
+				{#each notes as n (n)}<li><CurrencyText text={n} glossary /></li>{/each}
 			</ul>
 		</div>
 	{/if}
@@ -172,7 +184,10 @@
 								<CurrencyLink id={step.to} text={dc(step.to)} />
 							</code>
 							{#if step.via}<span class="muted">
-									(cross rate via <CurrencyLink id={step.via} text={step.via} />)
+									(<GlossaryLink id="cross-rate" text="cross rate" /> via <CurrencyLink
+										id={step.via}
+										text={step.via}
+									/>)
 								</span>{/if}
 						</p>
 						<p class="meta">
@@ -199,7 +214,9 @@
 						{@render adjustments(step.notes)}
 					{:else if step.operation === 'inflate'}
 						<p>
-							{step.factor >= 1 ? 'Inflate' : 'Deflate'} by {economyName(step.economy)}
+							<GlossaryLink id="inflate" text={step.factor >= 1 ? 'Inflate' : 'Deflate'} /> by {economyName(
+								step.economy
+							)}
 							{MEASURES[step.measures ?? 'consumer']},
 							<strong>
 								{formatPeriod({
@@ -224,7 +241,16 @@
 						{/if}
 						{#if step.interpolated.length}
 							<p class="note">
-								Interpolated across a gap in the data for {andList(step.interpolated)}.
+								<GlossaryLink id="interpolated" text="Interpolated" /> across a gap in the data for {andList(
+									step.interpolated
+								)}.
+							</p>
+						{/if}
+						{#if step.reference}
+							<p class="note">
+								US prices stand in for both currencies’ own, which can’t be followed over these
+								years. This is what the money’s worth in dollars would buy in the United States, not
+								in either currency’s own country.
 							</p>
 						{/if}
 						{#if step.proxy}
@@ -234,7 +260,10 @@
 						{/if}
 					{:else if step.operation === 'redenominate'}
 						<p>
-							{step.link.from === step.from ? 'Redenominate' : 'Express in'}
+							{#if step.link.from === step.from}<GlossaryLink
+									id="redenomination"
+									text="Redenominate"
+								/>{:else}Express in{/if}
 							<span class="ccy"><CurrencyLink id={step.from} text={dc(step.from)} /></span> →
 							<span class="ccy"><CurrencyLink id={step.to} text={dc(step.to)} /></span>
 							at the fixed ratio
@@ -263,7 +292,7 @@
 							{@render stepBadge(step, i)}
 						</p>
 						{#if step.link.note}<p class="note">
-								<CurrencyText text={step.link.note} near={[step.from, step.to]} />
+								<CurrencyText text={step.link.note} near={[step.from, step.to]} glossary />
 							</p>{/if}
 					{:else if step.operation === 'identity'}
 						<p>

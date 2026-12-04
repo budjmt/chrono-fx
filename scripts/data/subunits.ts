@@ -1,0 +1,299 @@
+/**
+ * What each currency is divided into (cents, kopecks, fils), for its details: read from the
+ * {{Infobox currency}} of its Wikipedia article, or quoted from a source where that says nothing,
+ * or speaks of another currency the article covers. Pre-decimal units (shillings and pence) are
+ * the catalog's (PRE_DECIMAL in overrides.ts).
+ */
+import type { Currency, CurrencySubunit, Details } from '../../src/lib/domain/types.js';
+import { factbook, wiki, type Citation } from './cite.js';
+import { plainWikitext, type Infobox } from './sources/wikimedia.js';
+
+/** "{{frac|1|100}}", "{{Fraction|100}}", "<sup>1</sup>⁄<sub>20</sub>": how many make one. */
+export function ratioOf(raw: string | undefined): number | undefined {
+	const s = raw?.replaceAll(',', '') ?? '';
+	const m =
+		/\{\{\s*frac(?:tion)?\s*\|\s*(?:(\d+)\s*\|\s*)?(\d+)\s*\}\}/i.exec(s) ??
+		/<sup>(\d+)<\/sup>\s*⁄\s*<sub>(\d+)<\/sub>/.exec(s);
+	if (!m) return undefined;
+	const per = Number(m[2]) / Number(m[1] ?? 1);
+	return per > 1 && Number.isInteger(per) ? per : undefined;
+}
+
+/** No longer used, or never: worth saying beside the unit. */
+const DISUSED =
+	/defunct|obsolete|no longer|discontinued|out of circulation|not in circulation|withdrawn/i;
+const NEVER = /never|theoretical|notional/i;
+
+/** Text of one field: templates that hold words kept, brackets apart. */
+function words(raw: string | undefined): { text: string; aside: string } {
+	const kept = (raw ?? '')
+		.replace(/<!--[\s\S]*?-->/g, '')
+		.replace(/<sup>.*?<\/sup>/g, '')
+		.replace(/\{\{\s*(?:efn|refn|citation needed|cn)\b(?:[^{}]|\{\{[^{}]*\}\})*\}\}/gi, '')
+		.replace(/\{\{\s*(?:native name|lang|langx)\s*\|[^|{}]*\|([^|{}]*)(?:\|[^{}]*)?\}\}/gi, '$1')
+		.replace(/<br\s*\/?>/gi, ' / ');
+	const s = plainWikitext(kept).replace(/'{2,}/g, '').replace(/\s+/g, ' ').trim();
+	const asides = [...s.matchAll(/\(([^()]*)\)/g)].map((m) => m[1]!);
+	const text = s
+		.replace(/\s*\([^()]*\)/g, '')
+		.replace(/[\s/]+$/, '')
+		.trim();
+	return { text, aside: asides.join('; ') };
+}
+
+/** Plurals the infoboxes leave out: English's own, and words that take an "s". */
+const TAKES_S = /^(cent|centavo|centime|c[eéê]ntimo|centésimo|kopeck|piastre|shilling|mill?|dime)$/;
+const pluralOf = (name: string) =>
+	name === 'penny' ? 'pence' : TAKES_S.test(name) ? `${name}s` : undefined;
+
+/**
+ * The units of an infobox, largest first. Undefined when it names none, or in a way this can't
+ * read as one plain name each (several languages, years): those are in READINGS.
+ */
+export function infoboxSubunits(box: Infobox | undefined): CurrencySubunit[] | undefined {
+	const out: CurrencySubunit[] = [];
+	for (const i of [1, 2, 3]) {
+		const { text, aside } = words(box?.[`subunit_name_${i}`]);
+		if (!text) continue;
+		const per = ratioOf(box![`subunit_ratio_${i}`]);
+		if (!per || !/^[\p{L}\p{M}’'ʻ -]+$/u.test(text) || /\b(or|none)\b/i.test(text))
+			return undefined;
+		// Lower case, as words are in English; German nouns keep theirs.
+		const name = /^(Pfennig|Reichspfennig)$/i.test(text)
+			? text[0]!.toUpperCase() + text.slice(1)
+			: text[0]!.toLowerCase() + text.slice(1);
+		const inline = words(box![`subunit_inline_note_${i}`]);
+		const said = `${aside} ${inline.text} ${inline.aside}`;
+		// Not an Arabic plural: in English it is 1000 fils, not 1000 fulūs.
+		const p = words(box![`plural_subunit_${i}`]);
+		const given = /arabic|note/i.test(p.aside) ? '' : p.text.toLowerCase();
+		const plural =
+			pluralOf(name) ??
+			(given !== name.toLowerCase() && /^[\p{L}\p{M}]+$/u.test(given) ? given : undefined);
+		// "s or /–": the first. Some give it in brackets after the name: "cent (c)".
+		const symbol = [words(box![`symbol_subunit_${i}`]).text, aside]
+			.map((x) => x.split(/,|\s+or\s+/)[0]!.trim())
+			.find((x) => /^(?:[\p{L}¢₥₰]{1,2}|[\p{L}]{1,2}\.)$/u.test(x));
+		out.push({
+			name,
+			per,
+			...(plural ? { plural } : {}),
+			...(symbol ? { symbol } : {}),
+			...(NEVER.test(said) ? { use: 'never' } : DISUSED.test(said) ? { use: 'past' } : {})
+		});
+	}
+	return out.length ? out.sort((a, b) => a.per - b.per) : undefined;
+}
+
+const unit = (
+	per: number,
+	name: string,
+	plural = pluralOf(name),
+	symbol?: string,
+	more: Pick<CurrencySubunit, 'use' | 'years'> = {}
+): CurrencySubunit => ({
+	name,
+	per,
+	...(plural && plural !== name ? { plural } : {}),
+	...(symbol ? { symbol } : {}),
+	...more
+});
+const past = { use: 'past' } as const;
+
+/** Infoboxes read by hand: a name in several languages, with years, or misspelt. */
+const READINGS: Record<string, CurrencySubunit[]> = {
+	BEF: [unit(100, 'centime', undefined, 'c.')],
+	BOL: [unit(100, 'centavo')],
+	CHF: [
+		unit(100, 'Rappen', undefined, 'Rp.'),
+		unit(100, 'centime', undefined, 'c.'),
+		unit(100, 'centesimo', 'centesimi', 'ct.'),
+		unit(100, 'rap', 'raps', 'rp.')
+	],
+	CNY: [unit(10, 'jiao', undefined, '角'), unit(100, 'fen', undefined, '分')],
+	CSK: [unit(100, 'haléř'), unit(100, 'halier')],
+	CUC: [unit(100, 'centavo', undefined, '¢')],
+	CYP: [unit(100, 'cent'), unit(1000, 'mil')],
+	CZK: [unit(100, 'haléř', undefined, 'h')],
+	DDM: [unit(100, 'Pfennig', undefined, 'pf')],
+	// The infobox spells it with a Greek omicron.
+	GRD: [unit(100, 'lepton', 'lepta', 'λ')],
+	GWP: [unit(100, 'centavo')],
+	HKD: [unit(100, 'cent'), unit(1000, 'mil', undefined, undefined, past)],
+	HUF: [unit(100, 'fillér', undefined, undefined, { years: 'to 1999' })],
+	IEP: [unit(100, 'penny', undefined, 'p')],
+	ILP: [
+		unit(1000, 'mil', undefined, undefined, { years: '1951–1952' }),
+		unit(1000, 'pruta', 'prutot', undefined, { years: '1952–1960' }),
+		unit(100, 'agora', 'agorot', undefined, { years: '1960–1980' })
+	],
+	ILR: [unit(100, 'new agora', 'new agorot')],
+	ILS: [unit(100, 'agora', 'agorot')],
+	ITL: [unit(100, 'centesimo', 'centesimi', undefined, past)],
+	JOD: [unit(10, 'dirham'), unit(100, 'qirsh'), unit(100, 'piastre'), unit(1000, 'fils')],
+	LTL: [unit(100, 'centas', 'centai', 'ct')],
+	LUF: [unit(100, 'centime', undefined, 'Cmes')],
+	LVL: [unit(100, 'santīms', 'santīmi', 's')],
+	MAD: [unit(100, 'santim', 'santimat')],
+	PES: [
+		unit(5, 'peseta', 'pesetas', undefined, { years: '1880–1882' }),
+		unit(10, 'dinero', 'dineros'),
+		unit(100, 'centavo')
+	],
+	PHP: [unit(100, 'sentimo'), unit(100, 'centavo')],
+	RSD: [unit(100, 'para', undefined, undefined, past)],
+	RUB: [unit(100, 'kopeck', undefined, 'к')],
+	SKK: [unit(100, 'halier', undefined, 'h')],
+	SOS: [unit(100, 'cent')],
+	TND: [unit(1000, 'millime', 'millimes')],
+	'X-AHG': [
+		unit(60, 'kreuzer', undefined, undefined, { years: 'to 1857' }),
+		unit(100, 'kreuzer', undefined, undefined, { years: 'from 1857' })
+	],
+	'X-AHK': [unit(100, 'heller'), unit(100, 'fillér')]
+};
+
+const PARA = 'The dinar was subdivided into 100 para';
+const para = (article: string) => ({ units: [unit(100, 'para')], cite: wiki(article, PARA) });
+const STOTINKI = {
+	units: [unit(100, 'stotinka', 'stotinki', 'ст.')],
+	cite: wiki('Bulgarian lev', 'The lev was subdivided into 100 stotinki')
+};
+const CENTIMES = {
+	units: [unit(100, 'centime')],
+	cite: wiki('Algerian franc', 'It was subdivided into 100 centimes')
+};
+
+/**
+ * Quoted, where the article has no infobox, or one about a later currency it also covers (the
+ * Angolan kwanza of 1977 had lwei; the infobox gives today's cêntimos).
+ */
+export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Citation }> = {
+	AOK: {
+		units: [unit(100, 'lwei')],
+		cite: wiki('Angolan kwanza', 'which was then subdivided into 100 lwei')
+	},
+	AON: {
+		units: [unit(100, 'lwei')],
+		cite: factbook(1995, 'Angola', '1 new kwanza (NKz) = 100 lwei')
+	},
+	ARS: {
+		units: [unit(100, 'centavo')],
+		cite: wiki('Argentine peso', 'It is subdivided into 100 centavos')
+	},
+	BAD: {
+		units: [unit(100, 'para')],
+		cite: factbook(1995, 'Bosnia and Herzegovina', '1 dinar = 100 para')
+	},
+	BAN: {
+		units: [unit(100, 'para')],
+		cite: factbook(1995, 'Bosnia and Herzegovina', '1 dinar = 100 para')
+	},
+	BBD: {
+		units: [unit(100, 'cent')],
+		cite: factbook(1995, 'Barbados', '1 Barbadian dollar (Bds$) = 100 cents')
+	},
+	BGL: STOTINKI,
+	BGM: STOTINKI,
+	BGO: STOTINKI,
+	BUK: {
+		units: [unit(100, 'pya', 'pyas')],
+		cite: factbook(1990, 'Burma', '1 kyat (K) = 100 pyas')
+	},
+	CLP: {
+		units: [unit(100, 'centavo')],
+		cite: factbook(1995, 'Chile', '1 Chilean peso (Ch$) = 100 centavos')
+	},
+	HNL: {
+		units: [unit(100, 'centavo')],
+		cite: factbook(1990, 'Honduras', '1 lempira (L) = 100 centavos')
+	},
+	JPY: {
+		units: [unit(100, 'sen', undefined, undefined, past)],
+		cite: factbook(1990, 'Japan', '1 yen (Y) = 100 sen')
+	},
+	MAF: {
+		units: [unit(100, 'centime')],
+		cite: wiki('Moroccan franc', 'It was divided into 100 centimes')
+	},
+	MOP: {
+		units: [unit(100, 'avo', 'avos')],
+		cite: wiki('Macanese pataca', 'It is subdivided into 100 avos')
+	},
+	MXP: {
+		units: [unit(100, 'centavo')],
+		cite: factbook(1990, 'Mexico', '1 Mexican peso (Mex$) = 100 centavos')
+	},
+	SDP: {
+		units: [unit(100, 'piastre', undefined, 'PT'), unit(1000, 'millim', 'millims', 'mm')],
+		cite: wiki(
+			'Sudanese pound',
+			'the post 1956 Sudanese pound was divided into 100 PT, each subdivided into 10 mms'
+		)
+	},
+	UGX: {
+		units: [unit(100, 'cent', undefined, undefined, { years: 'to 2013' })],
+		cite: factbook(1995, 'Uganda', '1 Ugandan shilling (USh) = 100 cents')
+	},
+	'X-ATS-1925': {
+		units: [unit(100, 'groschen')],
+		cite: wiki('Austrian schilling', 'The schilling was divided into 100 Groschen')
+	},
+	'X-BCF': {
+		units: [unit(100, 'centime')],
+		cite: wiki('Congolese franc', 'In the past, it was subdivided into 100 centimes')
+	},
+	'X-DZF': CENTIMES,
+	'X-DZF-1848': CENTIMES,
+	'X-RUE': {
+		units: [unit(100, 'kopeck')],
+		cite: wiki('Russian ruble', 'when it was divided into 100 kopecks')
+	},
+	'X-YUF': para('Yugoslav dinar'),
+	'X-YUG': para('Yugoslav dinar in Serbia and Montenegro'),
+	'X-YUO': para('Yugoslav dinar in Serbia and Montenegro'),
+	YUD: para('Yugoslav dinar'),
+	YUM: para('Yugoslav dinar in Serbia and Montenegro'),
+	YUN: para('Yugoslav dinar'),
+	YUR: para('Yugoslav dinar in Serbia and Montenegro'),
+	ZRN: {
+		units: [unit(100, 'new likuta', 'new makuta', 'NK')],
+		cite: wiki('Zaire (currency)', 'It was subdivided into 100 new makuta (symbol: "NK")')
+	},
+	ZRZ: {
+		units: [unit(100, 'likuta', 'makuta', 'K'), unit(10000, 'sengi', undefined, 's')],
+		cite: wiki('Zaire (currency)', [
+			'The zaire was subdivided into 100 makuta (singular: likuta, symbol: "K"',
+			'each of 100 sengi (symbol: "s"'
+		])
+	}
+};
+
+/** The one currency an infobox speaks of, where the article covers several. */
+const INFOBOX_IS_ABOUT = new Set(
+	'AOA ATS BGN CDF CNY ESP MMK MTL MVR MXN RUB SDG X-ZWL-2009'.split(' ')
+);
+
+/** Every currency's sub-units, for `Details.subunits`. */
+export function subunitsByCurrency(
+	currencies: readonly Currency[],
+	boxes: ReadonlyMap<string, Infobox | undefined>
+): NonNullable<Details['subunits']> {
+	const entries = currencies.filter((c) => !c.familyOf);
+	const readers = Map.groupBy(entries, (c) => c.wiki);
+	const out: NonNullable<Details['subunits']> = {};
+	for (const c of entries) {
+		const cited = CITED_SUBUNITS[c.id];
+		if (cited) {
+			const { citation, url } = cited.cite;
+			out[c.id] = { units: cited.units, source: { citation, url } };
+			continue;
+		}
+		// Never decimal: its units are the catalog's.
+		if (!c.wiki || (c.preDecimal && c.preDecimal.until === undefined)) continue;
+		if (readers.get(c.wiki)!.length > 1 && !INFOBOX_IS_ABOUT.has(c.id)) continue;
+		const units = READINGS[c.id] ?? infoboxSubunits(boxes.get(c.wiki));
+		if (units) out[c.id] = { units };
+	}
+	return out;
+}

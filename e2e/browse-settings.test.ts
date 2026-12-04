@@ -135,6 +135,20 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(dialog.getByRole('button', { name: 'Details of Deutsche Mark' })).toBeFocused();
 	});
 
+	test('details say what a currency is divided into, with symbols and sources', async ({
+		page
+	}) => {
+		await ready(page, '/?from=GBP&to=USD&amount=100');
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await dialog.getByRole('searchbox').fill('GBP');
+		await dialog.getByRole('button', { name: 'Details of British Pound' }).click();
+		const units = dialog.locator('.units');
+		await expect(units).toContainText('Until 1970: 20 shillings (s), each of 12 pence (d)');
+		await expect(units).toContainText('Since 1971: 100 pence (p)');
+		await expect(dialog.getByRole('heading', { name: 'Sub-units' })).toBeVisible();
+	});
+
 	test('links reach cards not loaded yet, also after leaving the details', async ({ page }) => {
 		await ready(page);
 		await page.getByRole('button', { name: 'Browse currencies' }).click();
@@ -292,19 +306,17 @@ test.describe('settings (U3, U6, U9)', () => {
 		await expect(page).toHaveURL(/amount=2\.375/);
 	});
 
-	test('uses the most reliable method by default, and shows which one it used', async ({
-		page
-	}) => {
-		// Lebanon has no price index before 2008, so only converting first gives a result.
-		await ready(page, '/?from=LBP&fromYear=1980&to=USD&amount=1000');
+	test('picks the method by default, and shows which one it used', async ({ page }) => {
+		// Lebanon has no price index before 1980, so only converting first gives a result.
+		await ready(page, '/?from=LBP&fromYear=1960&to=USD&amount=1000');
 		const method = page.getByRole('group', { name: 'Method' });
-		await expect(method.getByRole('radio', { name: 'Most reliable' })).toBeChecked();
+		await expect(method.getByRole('radio', { name: 'Most accurate' })).toBeChecked();
 		await expect(page.locator('.summary')).toContainText('USD at today’s prices');
 		await expect(page.locator('#from-pin-range')).not.toContainText('No data');
 		await expect(method.locator('label.in-use')).toHaveCount(1);
 		await expect(method.locator('label.in-use')).toContainText('Convert, then inflate');
 		await expect(method.locator('label.in-use')).toContainText('(in use)');
-		await expect(method.getByText(/^Using convert, then inflate/)).toBeVisible();
+		await expect(page.getByText(/^Using convert, then inflate/)).toBeVisible();
 		await copyLink(page);
 		await expect(page).not.toHaveURL(/method=/);
 
@@ -312,9 +324,9 @@ test.describe('settings (U3, U6, U9)', () => {
 		await method.getByRole('radio', { name: 'Inflate, then convert' }).check();
 		await copyLink(page);
 		await expect(page).toHaveURL(/method=itc/);
-		// The better one is still pointed out, quietly.
+		// The better one is still pointed out.
 		await expect(method.locator('label.in-use')).toHaveCount(0);
-		await expect(method.locator('label', { has: page.locator('.quiet') })).toContainText(
+		await expect(method.locator('label', { has: page.locator('.suggested') })).toContainText(
 			'Convert, then inflate'
 		);
 

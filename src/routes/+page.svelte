@@ -8,6 +8,7 @@
 	import CurrencyPicker from '#lib/components/CurrencyPicker/CurrencyPicker.svelte';
 	import Explanation from '#lib/components/Explanation/Explanation.svelte';
 	import ButtonGroup from '#lib/components/primitives/ButtonGroup.svelte';
+	import OverflowRow from '#lib/components/primitives/OverflowRow.svelte';
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
 	import Emblem from '#lib/components/Brand/Emblem.svelte';
 	import Wordmark from '#lib/components/Brand/Wordmark.svelte';
@@ -18,12 +19,17 @@
 	import MonthRow from '#lib/components/YearPin/MonthRow.svelte';
 	import PickerDisclosure from '#lib/components/YearPin/PickerDisclosure.svelte';
 	import YearPin, {
+		type YearData,
 		type SliderMark,
 		type SliderSpan
 	} from '#lib/components/YearPin/YearPin.svelte';
+	import { isOneToOne } from '#lib/domain/convert.js';
 	import { repegs } from '#lib/domain/pegs.js';
+	import Glossary from '#lib/components/References/Glossary.svelte';
+	import Methodology from '#lib/components/References/Methodology.svelte';
 	import ReliabilityGuide from '#lib/components/References/ReliabilityGuide.svelte';
 	import SourcesPanel from '#lib/components/References/SourcesPanel.svelte';
+	import { BUNDLED_DATA } from '#lib/data/loader.js';
 	import { bestTierIn } from '#lib/data/browse.js';
 	import {
 		COMMON,
@@ -43,10 +49,11 @@
 		type Period
 	} from '#lib/domain/period.js';
 	import { compareReliability, stepsAt, TIER_INFO } from '#lib/domain/reliability.js';
-	import type { Currency, CurrencyId, RateSnapshot, Tier, Year } from '#lib/domain/types.js';
+	import type { ConversionResult, Currency, CurrencyId, Year } from '#lib/domain/types.js';
 	import { meetsTier } from '#lib/format/coverage.js';
 	import {
 		AMOUNT_STYLES,
+		EXTREMES,
 		hasOwnStyle,
 		isIsoCode,
 		moneyOf,
@@ -57,13 +64,17 @@
 	import {
 		editableAmount,
 		moneyParts,
+		nameNote,
+		takesName,
 		formatPercentChange,
 		type MoneyParts
 	} from '#lib/format/number.js';
 	import { comparisonOf, describeLinkProblem, substitutionNotes } from '#lib/format/summary.js';
-	import type { Side } from '#lib/stores/converter.svelte.js';
+	import { isAutomatic, type Side } from '#lib/stores/converter.svelte.js';
 	import { browserStorage, Preferences, type Settings as Prefs } from '#lib/stores/prefs.svelte.js';
 	import { AppSession } from '#lib/stores/session.svelte.js';
+	import { usedSources } from '#lib/format/used-sources.js';
+	import { CONTEXT } from '#lib/data/source-context.js';
 	import { rangesAt, ratingKey, resultSummary, type WhyContext } from '#lib/format/why.js';
 	import WhyList from '#lib/components/primitives/WhyList.svelte';
 	import { setCurrencyLinks } from '#lib/components/primitives/currency-links.js';
@@ -110,15 +121,24 @@
 				? 'at today’s prices'
 				: '';
 
+	/** Letters that hang below the line, beside figures that stand on it (ر.س). */
+	const ARABIC = /\p{Script=Arabic}/u;
+
 	/** "$100.00 USD at 1970 prices": the amount as the locale writes money, the code, the year. */
-	const money = (c: Currency, v: number, p?: Period) => ({
-		value: moneyParts(v, moneyOf(c, p?.year, prefs.settings.amountStyle), conv.locale),
-		drawn: !!c.drawn,
-		id: c.id,
-		code: displayCode(c.id),
-		iso: isIsoCode(c),
-		when: when(p)
-	});
+	const money = (c: Currency, v: number, p?: Period) => {
+		const { amountStyle, extremes, showCodes } = prefs.settings;
+		const names = extremes === 'names';
+		const value = moneyParts(v, { ...moneyOf(c, p?.year, amountStyle), names }, conv.locale);
+		return {
+			value,
+			drawn: !!c.drawn,
+			id: c.id,
+			// Without a symbol, nothing else would say what the number is.
+			code: showCodes || !value.symbol ? displayCode(c.id) : undefined,
+			iso: isIsoCode(c),
+			when: when(p)
+		};
+	};
 
 	const summary = $derived.by(() => {
 		const a = conv.amounts;
@@ -128,6 +148,17 @@
 			to: money(toEra, a.to, conv.pin('to'))
 		};
 	});
+
+	/** Amounts large or small enough that how to write them is a choice. */
+	const extreme = $derived(
+		conv.amounts ? [conv.amounts.from, conv.amounts.to].filter(takesName) : []
+	);
+	/** What "QaQa" stands for, where an amount uses it. */
+	const nameNotes = $derived(
+		prefs.settings.extremes === 'names'
+			? [...new Set(extreme.flatMap((v) => nameNote(v, 2, conv.locale) ?? []))]
+			: []
+	);
 
 	/** How an amount typed in the other decimal convention was read ("1,5" in English). */
 	const readingNote = $derived.by(() => {
@@ -221,7 +252,7 @@
 
 	/**
 	 * Its periods of high inflation, told: "Prices rose fastest in July 1989: by 197% in a month."
-	 * Years with months to choose from are apart from those without.
+	 * Years with months to choose from are apart from those without; those with days come again.
 	 */
 	function spansFor(side: Side): SliderSpan[] {
 		return conv.episodesOf(side).flatMap((e) => {
@@ -230,9 +261,19 @@
 				: `high inflation in ${economyNameOf(e.economy)}`;
 			const [a, b] = e.months?.map((m) => parsePeriod(m)!.year) ?? [e.to + 1, e.to];
 			return [
-				{ from: e.from, to: a! - 1, months: false, text },
-				{ from: a!, to: b!, months: true, text },
-				{ from: b! + 1, to: e.to, months: false, text }
+				{ from: e.from, to: a! - 1, detail: 'year' as const, text },
+				{ from: a!, to: b!, detail: 'month' as const, text },
+				{ from: b! + 1, to: e.to, detail: 'year' as const, text },
+				...(e.days
+					? [
+							{
+								from: parsePeriod(e.days[0])!.year,
+								to: parsePeriod(e.days[1])!.year,
+								detail: 'day' as const,
+								text: `exchange rates by the day, ${e.days.map((m) => formatPeriod(parsePeriod(m)!)).join(' to ')}`
+							}
+						]
+					: [])
 			].filter((s) => s.from <= s.to);
 		});
 	}
@@ -265,6 +306,14 @@
 					: undefined
 		};
 	}
+	/** A side's month or day, and its reliability, once its months are in. */
+	function withinYear(side: Side) {
+		const pin = conv.pin(side);
+		if (!pin?.month) return undefined;
+		const tiers = pin.day ? conv.dayTiers(side) : conv.monthTiers(side);
+		const tier = tiers?.[(pin.day ?? pin.month) - 1];
+		return tier === undefined ? undefined : { text: formatPeriod(pin), tier };
+	}
 	const nameOf = (id: CurrencyId) => {
 		const c = index.get(id);
 		return c ? listName(c) : id;
@@ -288,7 +337,11 @@
 		const sweep = conv.sweep(side, SLIDER_FIRST_YEAR, conv.currentYear, {
 			otherYear: undefined
 		});
-		const covered = coveredRange(sweep.tiers, SLIDER_FIRST_YEAR);
+		/** As shown: a year without a figure of its own can still have its months. */
+		const all = sweep.tiers.map(
+			(t, i): YearData => t ?? (conv.monthsOnly(side, SLIDER_FIRST_YEAR + i) ? 'months' : null)
+		);
+		const covered = coveredRange(all, SLIDER_FIRST_YEAR);
 		const range = covered ?? [conv.currentYear, conv.currentYear];
 		// The track covers the currency's whole use (the som from 1993), with years before its
 		// data shaded "No data", not only the years with data.
@@ -296,20 +349,22 @@
 		const first = entry && firstYear(entry);
 		const start = Math.max(SLIDER_FIRST_YEAR, Math.min(range[0], first ?? range[0]));
 		const tiers = sweep.tiers.slice(start - SLIDER_FIRST_YEAR);
+		const shown = all.slice(start - SLIDER_FIRST_YEAR);
 		const results = sweep.results.slice(start - SLIDER_FIRST_YEAR);
 		return {
 			tiers,
+			shown,
 			min: start,
 			/** The first year with data, where a year without any is moved to. */
 			dataMin: range[0],
 			/** Some year has data (otherwise there is nowhere better to move the year to). */
 			covered: !!covered,
 			/** Which years have `tier`, and why (computed when a legend flyout opens). */
-			explain: (tier: Tier | null) =>
+			explain: (tier: YearData) =>
 				rangesAt(
 					tier,
 					start,
-					tiers,
+					shown,
 					results.map((r) => (r.ok && r.tier === tier ? ratingKey(r, why) : undefined))
 				)
 		};
@@ -433,9 +488,10 @@
 			conv.locale = patch.numberLocale || browserLocale;
 			if (!Number.isNaN(value)) conv.setAmount(value);
 		}
-		if (patch.amountStyle !== undefined) {
+		if (patch.amountStyle !== undefined || patch.extremes !== undefined) {
 			const value = conv.parsed;
-			conv.amountStyle = patch.amountStyle;
+			conv.amountStyle = prefs.settings.amountStyle;
+			conv.numberNames = prefs.settings.extremes === 'names';
 			if (!Number.isNaN(value)) conv.setAmount(value);
 		}
 	}
@@ -465,13 +521,27 @@
 		prefs.settings.theme === 'system' ? systemDark : prefs.settings.theme === 'dark'
 	);
 
+	/** A side pinned to a whole year that only its months have figures for. */
+	function wantsMonth(side: Side): Year | undefined {
+		const pin = conv.pin(side);
+		const cov = side === 'from' ? fromCoverage : toCoverage;
+		return pin && !pin.month && cov?.shown[pin.year - cov.min] === 'months' ? pin.year : undefined;
+	}
+	const monthWanted = $derived(
+		(['from', 'to'] as const).flatMap((side) => {
+			const year = wantsMonth(side);
+			return year === undefined ? [] : [{ year, name: nameOf(conv.codeIn(side, year)) }];
+		})[0]
+	);
 	const failure = $derived(
 		conv.result.ok
 			? undefined
-			: describeFailure(conv.result, {
-					currencyName: (id) => index.get(id)?.name ?? id,
-					economyName: (id) => conv.history?.economies[id]?.name ?? id
-				})
+			: monthWanted
+				? `There is no figure for the whole of ${monthWanted.year} for ${monthWanted.name}, only for its months. Choose a month of ${monthWanted.year}.`
+				: describeFailure(conv.result, {
+						currencyName: (id) => index.get(id)?.name ?? id,
+						economyName: (id) => conv.history?.economies[id]?.name ?? id
+					})
 	);
 
 	/** F6: say when a side was taken as a predecessor or successor. */
@@ -540,33 +610,42 @@
 		economyName: (id) => conv.history?.economies[id]?.name ?? id
 	};
 
-	/** F9 side-by-side: the other method's answer for the derived side, and how far off it is. */
+	/** F9: the range the two methods give for the derived side, and how far off the other one is. */
 	const comparison = $derived.by(() => {
 		const c = comparisonOf(conv.result, conv.alternative);
 		const cur = conv.edited === 'from' ? toEra : fromEra;
-		if (!c || !cur) return undefined;
+		if (!c || !cur || !conv.result.ok) return undefined;
+		const [low, high] = [conv.result.amount, c.amount].sort((a, b) => a - b) as [number, number];
 		// Its price year is the derived side's, as in the result line.
 		const pin = conv.pin(conv.edited === 'from' ? 'to' : 'from');
 		return {
-			amount: money(cur, c.amount, pin),
+			// The price year is said once, after the second amount.
+			low: { ...money(cur, low, pin), when: '' },
+			high: money(cur, high, pin),
 			diff: formatPercentChange(c.change, conv.locale)
 		};
 	});
 
 	const linkNotices = $derived(
-		session.linkProblems.map((p) =>
-			describeLinkProblem(p, {
+		session.linkProblems.map((problem) => ({
+			problem,
+			text: describeLinkProblem(problem, {
 				from: fromCurrency?.name ?? conv.from,
 				to: toCurrency?.name ?? conv.to
 			})
-		)
+		}))
 	);
 
 	const METHODS = [
 		{
-			id: 'best',
-			label: 'Most reliable',
-			hint: 'Whichever method rests on more reliable data for this conversion'
+			id: 'accurate',
+			label: 'Most accurate',
+			hint: 'Closest to what it was worth to the person paying: inflate, then convert, or another method only where that lacks good enough data'
+		},
+		{
+			id: 'supported',
+			label: 'Most supported',
+			hint: 'Whichever method rests on more reliable data for this conversion, or US prices if neither has any'
 		},
 		{
 			id: 'itc',
@@ -580,6 +659,14 @@
 		}
 	] as const;
 
+	const CODES = [
+		{ id: 'show', label: 'Show', hint: '$100.00 USD' },
+		{ id: 'hide', label: 'Hide', hint: '$100.00' }
+	] as const;
+
+	const tierColor = (r: ConversionResult | undefined) =>
+		r?.ok ? `var(--tier-${r.tier.toLowerCase()})` : undefined;
+
 	/** Wherever a year is pinned, so dragging a slider doesn't make it come and go. */
 	const methodShown = $derived(
 		conv.from !== conv.to && (conv.fromYear !== undefined || conv.toYear !== undefined)
@@ -589,15 +676,29 @@
 		[fromCurrency, toCurrency].some((c) => c && hasOwnStyle(c, conv.locale))
 	);
 
-	/** Under "Most reliable": why the method in use was picked. */
+	/** Under "Most accurate" and "Most supported": why the method in use was picked. */
 	const bestReason = $derived.by(() => {
-		if (conv.method !== 'best') return undefined;
+		if (!isAutomatic(conv.method)) return undefined;
+		if (conv.effectiveMethod === 'ref')
+			return 'Neither method has the data here, so this goes through US prices: a rough guide only.';
 		const used = conv.result;
 		const other = conv.alternative;
 		const name = METHODS.find((m) => m.id === conv.effectiveMethod)!.label.toLowerCase();
 		if (!other) return undefined;
 		if (used.ok && !other.ok) return `Using ${name}: the other method lacks the data.`;
 		if (!used.ok || !other.ok) return undefined;
+		if (conv.method === 'accurate') {
+			if (conv.effectiveMethod === 'cti')
+				return `Using ${name}: prices where the money was spent give only an order of magnitude here (rated ${other.tier}).`;
+			const why = `Using ${name}: it follows prices where the money was spent.`;
+			return compareReliability(other, used) < 0
+				? `${why} The other method has better data here (${
+						used.tier === other.tier
+							? `fewer ${used.tier}-rated steps`
+							: `rated ${other.tier}, against ${used.tier}`
+					}).`
+				: why;
+		}
 		if (used.tier !== other.tier)
 			return `Using ${name}: rated ${used.tier}, against ${other.tier} for the other method.`;
 		if (compareReliability(used, other) === 0)
@@ -607,28 +708,51 @@
 		return `Using ${name}: both are rated ${used.tier}, but this one has ${n} ${used.tier}-rated step${n === 1 ? '' : 's'} to the other’s ${m}.`;
 	});
 
-	const ratesSource = $derived.by(() => {
-		const snap: RateSnapshot | undefined = conv.snapshot;
-		if (!snap) return undefined;
-		const used = new Set(
-			[conv.from, conv.to].map((c) => snap.rates[c]?.source).filter((s) => s && s !== 'definition')
-		);
-		const names = snap.sources.filter((s) => used.has(s.id)).map((s) => s.name.split(' (')[0]);
-		return { names: names.join(' + ') || 'Frankfurter', date: snap.date };
-	});
+	/** The sources behind the result shown, not every source there is (F8). */
+	const used = $derived(
+		conv.result.ok
+			? usedSources(conv.result.steps, [
+					...(conv.snapshot?.sources ?? []),
+					...(conv.history?.sources ?? [])
+				])
+			: []
+	);
+	/** Already the address's hash, the link wouldn't open a list since closed. */
+	function openSource(id: string) {
+		const list = document.getElementById(`source-${id}`)?.closest('details');
+		if (list) list.open = true;
+	}
 
 	onMount(() => {
 		prefs.load(browserStorage());
 		prefs.remap((id) => index.entry(id)?.id ?? id);
 		browserLocale = navigator.language;
-		const { numberLocale, amountStyle } = prefs.settings;
+		const { numberLocale, amountStyle, extremes } = prefs.settings;
 		conv.amountStyle = amountStyle;
+		conv.numberNames = extremes === 'names';
 		void session.start(new URLSearchParams(page.url.search), numberLocale || browserLocale, {
 			last: prefs.last
 		});
 		// The link has been read: a marker for tests that must not race hydration.
 		document.documentElement.dataset.hydrated = 'true';
 		arrived = conv.toSearchParams().toString();
+	});
+
+	/**
+	 * The prerendered page shows the default conversion. Where another is coming, app.html hides it
+	 * until that one is in, with its data (or it takes long enough to say so).
+	 */
+	const reveal = () => delete document.documentElement.dataset.pending;
+	/** The single-file build has its data with it, so it is worth the wait for a complete page. */
+	const REVEAL_AFTER = BUNDLED_DATA ? 5000 : 600;
+	$effect(() => {
+		const r = conv.result;
+		const waiting = !r.ok && r.reason === 'history-loading' && !session.blockingError;
+		if (session.ready && !waiting) reveal();
+	});
+	onMount(() => {
+		const timer = setTimeout(reveal, REVEAL_AFTER);
+		return () => clearTimeout(timer);
 	});
 
 	// Remember the conversion for the next visit (U5); the URL changes only on "Copy link".
@@ -718,6 +842,7 @@
 					{year}
 					{month}
 					tiers={conv.monthTiers(side)}
+					withDays={conv.monthsWithDays(side)}
 					yearTier={e.yearTier}
 					onchange={(m) => conv.setMonth(side, m)}
 				/>
@@ -752,6 +877,7 @@
 				from={e.from}
 				to={e.to}
 				months={e.months}
+				yearly={e.yearTier ? undefined : year}
 				stable={e.stable}
 				onstable={(y) => conv.setYear(side, y)}
 			/>
@@ -762,7 +888,7 @@
 {#snippet moneyText(m: {
 	value: MoneyParts;
 	id: CurrencyId;
-	code: string;
+	code: string | undefined;
 	iso: boolean;
 	when: string;
 	drawn?: boolean;
@@ -773,19 +899,26 @@
 		{#if m.value.fraction !== undefined}{m.value.number}<span
 				class="sym"
 				class:drawn-sign={m.drawn}
+				class:arabic={ARABIC.test(m.value.symbol)}
 			>
 				{m.value.symbol}
 			</span>{m.value.fraction}{:else}{#if m.value.symbol && m.value.before}<span
 					class="sym"
 					class:drawn-sign={m.drawn}
+					class:arabic={ARABIC.test(m.value.symbol)}
 				>
 					{m.value.symbol}
 				</span>{m.value.gap}{/if}{m.value.number}{#if m.value.symbol && !m.value.before}{m.value
-					.gap}<span class="sym" class:drawn-sign={m.drawn}>{m.value.symbol}</span>{/if}{m.value
-				.suffix ?? ''}{/if}
-	</bdi>&nbsp;<span class="ccy" class:non-iso={!m.iso}>
-		<CurrencyLink id={m.id} text={m.code} note={m.iso ? undefined : NON_ISO_NOTE} />
-	</span>{#if m.when}&nbsp;<span class="when">{m.when}</span>{/if}
+					.gap}<span
+					class="sym"
+					class:drawn-sign={m.drawn}
+					class:arabic={ARABIC.test(m.value.symbol)}
+				>
+					{m.value.symbol}
+				</span>{/if}{m.value.suffix ?? ''}{/if}
+	</bdi>{#if m.code}&nbsp;<span class="ccy" class:non-iso={!m.iso}>
+			<CurrencyLink id={m.id} text={m.code} note={m.iso ? undefined : NON_ISO_NOTE} />
+		</span>{/if}{#if m.when}&nbsp;<span class="when">{m.when}</span>{/if}
 {/snippet}
 
 <svelte:head>
@@ -903,8 +1036,18 @@
 		</p>
 	{/if}
 
-	{#each linkNotices as notice (notice)}
-		<p class="notice link-notice" role="status"><CurrencyText text={notice} {near} /></p>
+	{#each linkNotices as { problem, text } (problem)}
+		<div class="notice link-notice">
+			<p role="status"><CurrencyText {text} {near} /></p>
+			<button
+				type="button"
+				aria-label="Close this notice"
+				title="Close"
+				onclick={() => session.dismissProblem(problem)}
+			>
+				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+			</button>
+		</div>
 	{/each}
 
 	<svelte:boundary onerror={(e) => console.error(e)}>
@@ -963,7 +1106,8 @@
 							year={conv.fromYear}
 							min={fromCoverage?.min ?? 1900}
 							max={conv.currentYear}
-							tiers={fromCoverage?.tiers}
+							tiers={fromCoverage?.shown}
+							within={withinYear('from')}
 							explain={fromCoverage?.explain}
 							marks={fromMarks}
 							spans={fromSpans}
@@ -1051,7 +1195,8 @@
 							year={conv.toYear}
 							min={toCoverage?.min ?? 1900}
 							max={conv.currentYear}
-							tiers={toCoverage?.tiers}
+							tiers={toCoverage?.shown}
+							within={withinYear('to')}
 							explain={toCoverage?.explain}
 							marks={toMarks}
 							spans={toSpans}
@@ -1062,62 +1207,87 @@
 				</ConversionSide>
 			</div>
 
-			<!-- Shown whenever a year is pinned, so dragging a slider through the other side's year
-		     (where the methods agree) doesn't make it vanish and the page jump. -->
-			{#if methodShown || styleShown}
-				<div class="choices">
-					{#if methodShown}
+			{#snippet methodChoice()}
+				<ButtonGroup
+					name="method"
+					legend="Method"
+					options={METHODS}
+					value={conv.method}
+					onchange={(m) => (conv.method = m)}
+					disabled={!conv.methodMatters}
+					inUse={conv.methodMatters && isAutomatic(conv.method) && conv.effectiveMethod !== 'ref'
+						? conv.effectiveMethod
+						: undefined}
+					suggested={conv.methodMatters && !isAutomatic(conv.method)
+						? {
+								// Going through US prices isn't a choice of its own, but what "Most accurate" does.
+								id: conv.bestMethod === 'ref' ? 'accurate' : conv.bestMethod,
+								why: conv.bestMethod === 'ref' ? 'has a result here' : 'most supported here',
+								color: tierColor(conv.bestResult)
+							}
+						: undefined}
+					inUseColor={tierColor(conv.result)}
+				/>
+			{/snippet}
+			<!-- The method is shown whenever a year is pinned, so dragging a slider through the other side's
+			     year (where the methods agree) doesn't make it vanish and the page jump. -->
+			<div class="choices">
+				<OverflowRow label="Display" first={methodShown ? methodChoice : undefined}>
+					{#snippet rest(prefix)}
+						{#if styleShown}
+							<ButtonGroup
+								name="{prefix}amount-style-here"
+								legend="Amounts"
+								options={AMOUNT_STYLES}
+								value={conv.amountStyle}
+								onchange={(amountStyle) => updateSettings({ amountStyle })}
+							/>
+						{/if}
+						{#if extreme.length}
+							<ButtonGroup
+								name="{prefix}extremes-here"
+								legend={extreme.some((v) => v > 1) ? 'Large numbers' : 'Small numbers'}
+								options={EXTREMES}
+								value={prefs.settings.extremes}
+								onchange={(extremes) => updateSettings({ extremes })}
+							/>
+						{/if}
 						<ButtonGroup
-							name="method"
-							legend="Method"
-							options={METHODS}
-							value={conv.method}
-							onchange={(m) => (conv.method = m)}
-							disabled={!conv.methodMatters}
-							inUse={conv.methodMatters && conv.method === 'best'
-								? conv.effectiveMethod
-								: undefined}
-							suggested={conv.methodMatters && conv.method !== 'best'
-								? { id: conv.bestMethod, why: 'most reliable here' }
-								: undefined}
-							inUseColor={conv.result.ok
-								? `var(--tier-${conv.result.tier.toLowerCase()})`
-								: undefined}
-						>
-							{#snippet note()}
-								{#if !conv.methodMatters}<p class="best-reason">
-										Both sides are in the same {conv.pin('from')?.day
-											? 'day'
-											: conv.pin('from')?.month
-												? 'month'
-												: 'year'}, so the methods give the same result.
-									</p>{:else if bestReason}<p class="best-reason">{bestReason}</p>{/if}
-							{/snippet}
-						</ButtonGroup>
-					{/if}
-					{#if styleShown}
-						<ButtonGroup
-							name="amount-style-here"
-							legend="Amounts"
-							options={AMOUNT_STYLES}
-							value={conv.amountStyle}
-							onchange={(amountStyle) => updateSettings({ amountStyle })}
+							name="{prefix}codes-here"
+							legend="Currency codes"
+							options={CODES}
+							value={prefs.settings.showCodes ? 'show' : 'hide'}
+							onchange={(v) => updateSettings({ showCodes: v === 'show' })}
 						/>
-					{/if}
-				</div>
-			{/if}
+					{/snippet}
+				</OverflowRow>
+				{#if methodShown}
+					<!-- Below them all: in the method's own group, a long reason would widen it. -->
+					{#if !conv.methodMatters}<p class="best-reason">
+							Both sides are in the same {conv.pin('from')?.day
+								? 'day'
+								: conv.pin('from')?.month
+									? 'month'
+									: 'year'}, so the methods give the same result.
+						</p>{:else if bestReason}<p class="best-reason">{bestReason}</p>{/if}
+				{/if}
+			</div>
 
 			<div class="result" aria-live="polite">
 				{#if summary}
 					{@const tier = conv.result.ok ? conv.result.tier : 'A'}
+					{@const exact = isOneToOne(conv.result)}
 					<p class="summary">
 						<span class="from" style:--hue={fromCurrency ? hueFor(fromCurrency.id) : undefined}>
 							{@render moneyText(summary.from)}
 						</span>
 						<span class="outcome">
-							<!-- Conversions are estimates: ≈, in the result's reliability colour. -->
+							<!-- Conversions are estimates: ≈, in the result's reliability colour. Not so for the
+							     same money on both sides. -->
 							<span class="approx" style:color="var(--tier-{tier.toLowerCase()})">
-								<span aria-hidden="true">≈</span><span class="visually-hidden">approximately</span>
+								<span aria-hidden="true">{exact ? '=' : '≈'}</span><span class="visually-hidden">
+									{exact ? 'equals' : 'approximately'}
+								</span>
 							</span>
 							<strong
 								class="to tier-{tier}"
@@ -1144,10 +1314,12 @@
 								<a href={note.url} target="_blank" rel="noopener">({note.citation})</a>
 							{:else}({note.citation}){/if}
 						</p>{/each}
+					{#each nameNotes as note (note)}<p class="substitution">{note}</p>{/each}
 					{#if readingNote}<p class="substitution">{readingNote}</p>{/if}
 					{#if comparison}
 						<p class="compare">
-							The other method gives {@render moneyText(comparison.amount)} ({comparison.diff}).
+							Depending on the method, {@render moneyText(comparison.low)} to
+							{@render moneyText(comparison.high)} (the other method gives {comparison.diff}).
 						</p>
 					{/if}
 				{:else if empty}
@@ -1181,6 +1353,7 @@
 					economies={conv.history?.economies}
 					caution={TIER_INFO[conv.result.tier].caution}
 					locale={conv.locale}
+					numberNames={conv.numberNames}
 				/>
 			{/if}
 		</div>
@@ -1200,22 +1373,23 @@
 
 	<footer>
 		<h2>Sources</h2>
-		{#if ratesSource}
+		{#each used as u (u.label)}
+			<!-- On one line: no space before a comma. -->
+			<!-- prettier-ignore -->
 			<p class="rates">
-				Rates: {ratesSource.names},
-				<time datetime={ratesSource.date} title={ratesSource.date}>
-					{formatDate(ratesSource.date, conv.locale)}
-				</time>
+				{u.label}: {#each u.parts as p, i (i)}{#if i};&nbsp;{/if}{#each p.names as n, k (n.id)}{#if k}&nbsp;+&nbsp;{/if}{#if CONTEXT[n.id]}<a href="#source-{n.id}" onclick={() => openSource(n.id)}>{n.name}</a>{:else}{n.name}{/if}{/each}{#if p.when}, {p.when}{/if}{#if p.date}, <time datetime={p.date} title={p.date}>{formatDate(p.date, conv.locale)}</time>{/if}{/each}
 			</p>
-		{/if}
+		{/each}
 		{#if session.ratesNotice ?? session.staleNotice}<p class="notice" role="status">
 				{session.ratesNotice ?? session.staleNotice}
 			</p>{/if}
 		<p class="muted">
-			Reference rates for information only. Each redenomination cites its source in “How this was
-			calculated”; citations follow APA (7th ed.).
+			The sources of the result above, for information only. “How this was calculated” cites each
+			step’s in full, in APA style (7th ed.).
 		</p>
+		<Methodology />
 		<ReliabilityGuide />
+		<Glossary />
 		<SourcesPanel
 			locale={conv.locale}
 			sources={[...data.catalog.sources, ...(conv.snapshot?.sources ?? [])]}
@@ -1543,7 +1717,7 @@
 		border-radius: var(--radius-sm);
 		background: var(--result-bg);
 	}
-	/* Wraps as one, so the ≈ never ends a line. */
+	/* Wraps as one, so the ≈ or = never ends a line. */
 	.outcome {
 		display: inline-flex;
 		align-items: baseline;
@@ -1589,6 +1763,11 @@
 		font-family: var(--font);
 		font-weight: 600;
 		font-size: 0.92em;
+	}
+	/* Arabic abbreviations are mostly below the line: raised to stand level with the figures. */
+	.sym.arabic {
+		position: relative;
+		top: -0.09em;
 	}
 	/* The price year: there to read, but quieter than the amount. */
 	.summary .when,
@@ -1649,12 +1828,6 @@
 		margin: 0.35rem 0 0;
 		font-size: 0.88rem;
 		color: var(--text-muted);
-	}
-	/* The method and the amount style: side by side where there's room. */
-	.choices {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.8rem 1.75rem;
 	}
 	.best-reason {
 		margin: 0.4rem 0 0;
@@ -1724,6 +1897,38 @@
 		font-family: var(--font);
 	}
 	.link-notice {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
 		margin: 0 0 1rem;
+	}
+	.link-notice p {
+		flex: 1;
+		margin: 0;
+	}
+	.link-notice button {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		margin: -0.15rem -0.3rem -0.15rem 0;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+	.link-notice button:hover {
+		background: color-mix(in srgb, currentColor 12%, transparent);
+	}
+	.link-notice svg {
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
 	}
 </style>

@@ -75,7 +75,7 @@ export function isAtLeast(tier: Tier, minimum: Tier): boolean {
 
 /**
  * Which of two results is more reliable (negative: `a`; positive: `b`; 0: equally), for the
- * "most reliable" method (F9). A result beats a failure; then the better worst tier wins; then,
+ * "most supported" method (F9). A result beats a failure; then the better worst tier wins; then,
  * below tier A, fewer steps at that worst tier. Results resting only on official (A) data are
  * equally reliable.
  */
@@ -84,6 +84,15 @@ export function compareReliability(a: ConversionResult, b: ConversionResult): nu
 	const byTier = TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier);
 	if (byTier || a.tier === 'A') return byTier;
 	return stepsAt(a, a.tier) - stepsAt(b, b.tier);
+}
+
+/**
+ * Whether "most accurate" (F9) can keep to the payer's own prices: `itc` has a result, and one
+ * better than an order of magnitude (D), unless the other method does no better.
+ */
+export function keepsPayersPrices(itc: ConversionResult, cti?: ConversionResult): boolean {
+	if (!itc.ok) return false;
+	return itc.tier !== 'D' || !cti?.ok || cti.tier === 'D';
 }
 
 /** How many of a result's steps are rated `tier`. */

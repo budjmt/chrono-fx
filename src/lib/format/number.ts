@@ -1,4 +1,5 @@
 import type { Notation } from '#lib/domain/types.js';
+import { abbreviationOf, explainName, nameNumber, splitNamed } from './number-names.js';
 import { formatSubunits, type SubunitSystem } from './subunits.js';
 /**
  * Locale-aware amount formatting and parsing (U3).
@@ -29,6 +30,9 @@ export function separators(locale: string | undefined): Separators {
 const TINY = 1e-6;
 /** Below this an input would be a row of zeros too, so it also takes an exponent. */
 const MINUTE = 1e-12;
+/** From a million, and below a ten-thousandth, amounts take names when those are wanted. */
+const NAMED_FROM = 1e6;
+const NAMED_BELOW = 1e-4;
 /** Beyond 2^53 the trailing digits of a double are noise, so cap at 15 significant figures. */
 const LARGE = 1e15;
 
@@ -49,6 +53,48 @@ export interface FormatOptions {
 	 * keep plain digits for those a person could type, and an exponent beyond (`readAmount` takes both).
 	 */
 	scientific?: boolean;
+	/**
+	 * Name powers of ten, from a million and below 0.0001: "1.235 M", and "123 Qi" for "1.23E20"
+	 * (number-names.ts).
+	 */
+	names?: boolean;
+}
+
+/** Figures shown where an amount needs an exponent or a name. */
+const SHORT = 4;
+
+/** "123 Qi"; undefined where there are no names for it. */
+function namedAmount(value: number, digits: number, locale?: string): string | undefined {
+	const n = nameNumber(value, digits);
+	if (!n) return undefined;
+	const number = new Intl.NumberFormat(locale, { maximumSignificantDigits: digits }).format(
+		n.coefficient
+	);
+	const text = `${number}\u00a0${abbreviationOf(n)}`;
+	return localeDirection(locale) === 'rtl' ? `\u2066${text}\u2069` : text;
+}
+
+/** Whether a result this large or small can be shown with a name ("1.235 M", "0.05 Kth"). */
+export function takesName(value: number): boolean {
+	const abs = Math.abs(value);
+	return Number.isFinite(value) && abs !== 0 && (abs < NAMED_BELOW || abs >= NAMED_FROM);
+}
+
+/**
+ * What the names in an amount shown stand for, and the amount in full where the name's few
+ * figures leave some out; undefined if it is shown without any.
+ */
+export function nameNote(value: number, minorUnits = 2, locale?: string): string | undefined {
+	const n = takesName(value) ? nameNumber(value, SHORT) : undefined;
+	if (!n) return undefined;
+	const cut = !n.fraction && Math.abs(value) < LARGE && Number(value.toPrecision(SHORT)) !== value;
+	return explainName(n) + (cut ? `; in full, ${formatAmount(value, minorUnits, locale)}` : '');
+}
+
+/** Whether a result this large or small is shown with an exponent, without names. */
+function needsExponent(value: number): boolean {
+	const abs = Math.abs(value);
+	return Number.isFinite(value) && abs !== 0 && (abs < TINY || abs >= LARGE);
 }
 
 export function formatAmount(
@@ -59,13 +105,16 @@ export function formatAmount(
 ): string {
 	if (!Number.isFinite(value)) return '';
 	const abs = Math.abs(value);
-	if (abs !== 0 && (abs < TINY || abs >= LARGE)) {
-		return new Intl.NumberFormat(
-			locale,
-			opts.scientific || abs < MINUTE || abs >= LARGE
-				? { notation: 'scientific', maximumSignificantDigits: opts.scientific ? 4 : 6 }
-				: { maximumSignificantDigits: 4 }
-		).format(value);
+	if (opts.names && takesName(value)) {
+		const named = namedAmount(value, opts.scientific ? SHORT : 6, locale);
+		if (named) return named;
+	}
+	if (needsExponent(value)) {
+		const exponent = opts.scientific || abs < MINUTE || abs >= LARGE;
+		return new Intl.NumberFormat(locale, {
+			maximumSignificantDigits: exponent && !opts.scientific ? 6 : SHORT,
+			...(exponent ? { notation: 'scientific' } : {})
+		}).format(value);
 	}
 	const digits = fractionDigits(value, minorUnits);
 	return new Intl.NumberFormat(locale, {
@@ -83,6 +132,8 @@ export interface MoneyCurrency {
 	notation?: Notation;
 	/** Written in these rather than decimals ("£2 7s 6d"). */
 	subunits?: SubunitSystem;
+	/** Large and small amounts with names (FormatOptions). */
+	names?: boolean;
 }
 
 /** The side the symbol is seen on: as the currency's home has it, else as `locale` does. */
@@ -153,7 +204,8 @@ export interface MoneyParts {
 }
 
 export function moneyParts(value: number, c: MoneyCurrency, locale?: string): MoneyParts {
-	const old = c.subunits && formatSubunits(value, c.subunits, locale);
+	const named = !!c.names && takesName(value);
+	const old = !named && c.subunits && formatSubunits(value, c.subunits, locale);
 	if (old) {
 		const symbol = old.hasMain ? (c.symbol ?? '') : '';
 		return {
@@ -164,12 +216,15 @@ export function moneyParts(value: number, c: MoneyCurrency, locale?: string): Mo
 			dir: 'ltr'
 		};
 	}
-	const number = formatAmount(value, c.minorUnits, locale, { scientific: true });
+	const number = formatAmount(value, c.minorUnits, locale, {
+		scientific: true,
+		names: c.names
+	});
 	if (!number || !c.symbol)
 		return { number, symbol: '', gap: '', before: true, dir: localeDirection(locale) };
 	const n = c.notation;
 	// A sign in the decimal separator's place: whole units, the sign, then the cents ("250$50").
-	if (n?.decimal && Number.isFinite(value) && Math.abs(value) < 1e15) {
+	if (n?.decimal && !named && Number.isFinite(value) && Math.abs(value) < 1e15) {
 		const parts = new Intl.NumberFormat(locale, {
 			minimumFractionDigits: c.minorUnits,
 			maximumFractionDigits: c.minorUnits
@@ -196,7 +251,8 @@ export function moneyParts(value: number, c: MoneyCurrency, locale?: string): Mo
 	// "руб. 100", but "£14.04"), as in ICU's currency spacing.
 	const letters = before ? /\p{L}\.?$/u.test(written) : /^\p{L}/u.test(written);
 	const gap = space || (letters && n?.space !== false) ? '\u00a0' : '';
-	const suffix = n?.wholeSuffix && Number.isInteger(value) ? { suffix: n.wholeSuffix } : {};
+	const suffix =
+		n?.wholeSuffix && !named && Number.isInteger(value) ? { suffix: n.wholeSuffix } : {};
 	// A symbol in a right-to-left script (؋, د.إ) beside the digits draws them into its run, so
 	// "؋100" would show as "100؋". Isolated (U+2068…U+2069), it stays where the locale puts it.
 	const symbol = RTL.test(written) ? `\u2068${written}\u2069` : written;
@@ -342,10 +398,12 @@ export interface ParsedAmount {
 export function readAmount(input: string, locale?: string): ParsedAmount {
 	const invalid = { value: NaN, guessed: false };
 	// "4e29", "4.6×10^30": the amounts of hyperinflations (July 1946 in pengő).
-	const e = exponentOf(input, locale);
+	// "1.5 QaQa", "3 million": the same, named.
+	const e = exponentOf(input, locale) ?? splitNamed(foldDigits(input).replace(BIDI, '').trim());
 	if (e) {
 		const m = readAmount(e.mantissa, locale);
-		const value = Number(`${m.value}e${e.power}`);
+		const [digits, power = '0'] = String(m.value).split('e');
+		const value = Number(`${digits}e${Number(power) + e.power}`);
 		return Number.isFinite(value) ? { ...m, value } : invalid;
 	}
 	let s = foldDigits(input).replace(BIDI, '').trim();
@@ -391,10 +449,12 @@ export function parseCanonicalAmount(s: string): number {
 }
 
 /** Text for an amount input: the locale's separators, full precision, no forced decimals. */
-export function editableAmount(value: number, locale?: string): string {
+export function editableAmount(value: number, locale?: string, names = false): string {
 	if (!Number.isFinite(value)) return '';
 	const abs = Math.abs(value);
 	const long = abs !== 0 && (abs >= LARGE || abs < MINUTE);
+	const named = names && takesName(value) ? namedAmount(value, 15, locale) : undefined;
+	if (named) return named;
 	return new Intl.NumberFormat(locale, {
 		maximumSignificantDigits: long ? 15 : 21,
 		...(long ? { notation: 'scientific' } : {})

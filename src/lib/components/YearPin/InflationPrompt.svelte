@@ -9,18 +9,21 @@
 		to: Year;
 		/** Months are on offer, just above. */
 		months: boolean;
+		/** The year pinned, when it has no figure of its own. */
+		yearly?: Year;
 		/** The last steady year before, and the currency then if it was another. */
 		stable?: { year: Year; currency?: { id: CurrencyId; name: string } };
 		onstable: (year: Year) => void;
 	}
 
-	let { economy, from, to, months, stable, onstable }: Props = $props();
+	let { economy, from, to, months, yearly, stable, onstable }: Props = $props();
 </script>
 
 <!-- F11: one line, not a dialog. It goes once a month is chosen. -->
 <p class="prompt">
-	Prices in {economy} rose very fast {from === to ? `in ${from}` : `between ${from} and ${to}`}, so
-	a yearly average is only a rough guide.
+	Prices in {economy} rose very fast {from === to ? `in ${from}` : `between ${from} and ${to}`},
+	{#if yearly === undefined}so a yearly average is only a rough guide.{:else}and there is no average
+		for {yearly}.{/if}
 	{#if months && stable}Choose a month above, or{:else if months}Choose a month above.{/if}
 	{#if stable}
 		<span class="choice">

@@ -12,7 +12,7 @@
 	} from '#lib/domain/types.js';
 	import { refFor, reference, workKey } from '#lib/format/citation.js';
 	import { describeCoverage, territoryName } from '#lib/format/coverage.js';
-	import { isIsoCode, NON_ISO_NOTE, subdivisionNote } from '#lib/format/currency.js';
+	import { dividedInto, isIsoCode, NON_ISO_NOTE, subdivisionNote } from '#lib/format/currency.js';
 	import { lineageOf, sourceRuns, type SourceRun } from '#lib/format/details.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
 	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
@@ -97,6 +97,8 @@
 	 */
 	const inlinePictures = $derived(pictures.length > 1 || (pictures.length === 1 && !c.icon));
 	const unit = $derived(subdivisionNote(c));
+	const subunits = $derived(details?.subunits?.[c.id]);
+	const divided = $derived(dividedInto(c, subunits?.units, locale));
 	const prices = $derived(summary && describeCoverage(summary.prices));
 	const fx = $derived(summary && describeCoverage(summary.fx));
 	const wikiUrl = $derived(
@@ -263,6 +265,12 @@
 							</span>{i < c.eras.length - 1 ? ', ' : ''}{/each}
 					</dd>
 				{/if}
+				{#if divided.length}
+					<dt>Divided into</dt>
+					<dd class="units">
+						{#each divided as line (line)}<span>{line}</span>{/each}
+					</dd>
+				{/if}
 				{#if summary?.predecessors}
 					<dt>Replaced</dt>
 					<dd>
@@ -396,13 +404,20 @@
 			<h5>Prices{economy ? ` (${economy})` : ''}</h5>
 			{#if cpiRuns.length}{@render runs(cpiRuns)}{:else}<p class="muted">No price index.</p>{/if}
 		{/if}
-		{#if unit}
-			<h5>Units</h5>
-			<p>
-				<CurrencyText text={unit.text} near={[c.id]} except={c.id} />
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-				<a href={unit.url} target="_blank" rel="noopener noreferrer">({unit.citation})</a>
-			</p>
+		{#if unit || subunits}
+			<h5>Sub-units</h5>
+			{#if unit}<p>
+					<CurrencyText text={unit.text} near={[c.id]} except={c.id} />
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+					<a href={unit.url} target="_blank" rel="noopener noreferrer">({unit.citation})</a>
+				</p>{/if}
+			{#if subunits}<p>
+					{unit ? 'Decimal ones' : 'Names, ratios and symbols'}:
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+					<a href={subunits.source?.url ?? wikiUrl} target="_blank" rel="noopener noreferrer">
+						{subunits.source?.citation ?? `Wikipedia, “${c.wiki}”`}
+					</a>{subunits.source ? '' : ' (infobox)'}.
+				</p>{/if}
 		{/if}
 		<h5>Pictures and catalog</h5>
 		<ul class="runs">
@@ -673,6 +688,12 @@
 		font-family: var(--font);
 		font-size: 0.78rem;
 		color: var(--text-muted);
+	}
+	.units span {
+		display: block;
+	}
+	.units span + span {
+		margin-top: 0.25rem;
 	}
 	.era-code {
 		font-family: var(--mono);

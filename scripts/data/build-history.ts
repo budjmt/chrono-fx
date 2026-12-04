@@ -52,6 +52,7 @@ import {
 	bisFxMonthly,
 	clioFx,
 	clioInflation,
+	clioPoundFx,
 	eurostatEcu,
 	eurostatHicp,
 	imfCpiMonthly,
@@ -69,6 +70,8 @@ import {
 	downgrade,
 	exchangeControl,
 	parallelPremium,
+	CLIO_POUND,
+	FX_COLLAPSES,
 	CLIO_UNITS,
 	DEC_NOT_RECENT,
 	DEC_RECENT,
@@ -104,6 +107,9 @@ import {
 import { citeText } from './cite.js';
 import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js';
 import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
+import { ISK_PER_POUND, lonFx } from './sources/lon-fx.js';
+import { germanYearbookFx } from './sources/german-yearbooks.js';
+import { reinhartFx } from './sources/reinhart-fx.js';
 import { unAmaFx } from './sources/un-ama.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
@@ -142,10 +148,20 @@ const SHORT: Record<string, string> = {
 	'bis-fx': 'The BIS',
 	'imf-fx': 'The IMF',
 	'clio-fx': 'Clio Infra',
+	'clio-gbp': 'Clio Infra',
 	'fed-bms-1941-1970': 'The Federal Reserve',
 	'fed-bms-1914-1941': 'The Federal Reserve',
 	'pwt-xr': 'the Penn World Table',
 	'un-ama': 'The UN',
+	'reinhart-parallel': 'Reinhart and Rogoff',
+	'stjb-1955': 'West Germany’s yearbook',
+	'stjb-1967': 'West Germany’s yearbook',
+	'stjb-ddr-1957': 'East Germany’s yearbook',
+	'stjb-ddr-1970': 'East Germany’s yearbook',
+	'lon-fx-1929': 'The League of Nations',
+	'lon-fx-1938-39': 'The League of Nations',
+	'lon-fx-1941-42': 'The League of Nations',
+	'lon-fx-1942-44': 'The League of Nations',
 	'oenb-dinar': 'The Austrian central bank study',
 	'wb-yugoslavia-1961': 'The World Bank’s 1961 report',
 	'nby-lists': 'The National Bank of Yugoslavia',
@@ -312,6 +328,12 @@ interface Transition {
 	link: LineageLink;
 	rebased: boolean;
 }
+
+/** Gaps filled because the rate was the same before and after: how long, when, and how close. */
+const STEADY_GAP = 4;
+const STEADY_YEARS = [1935, 1971] as const;
+const STEADY_MOVE = 1.02;
+const steady: string[] = [];
 
 const detections: string[] = [];
 
@@ -1123,6 +1145,15 @@ function buildMonthly(
 		if (s) fx[id] = s;
 	}
 	const days = dailySeries(DAILY_RATES, monthlySources.at, monthlyNotes.at);
+	for (const r of DAILY_RATES) {
+		const dates = [...r.values.keys()].sort();
+		const [first, last] = [dates[0]!, dates.at(-1)!].map((d) => d.slice(0, 7)) as [string, string];
+		const ep = episodes.find(
+			(e) => e.economy === r.economy && e.from <= yearOf(first) && yearOf(last) <= e.to
+		);
+		if (!ep) throw new Error(`Daily rates of ${r.currency}: outside any period of high inflation`);
+		ep.days = [first, last];
+	}
 	const data: Omit<Monthly, 'version' | 'generatedAt'> = {
 		sources: monthlySources.list,
 		notes: monthlyNotes.list,
@@ -1326,6 +1357,16 @@ async function main() {
 		() => false,
 		{ detect: false, areaUnits: false }
 	);
+	// The League of Nations, for years the others leave out or get wrong (sources/lon-fx.ts).
+	for (const o of lonFx())
+		addFx(o.id, o.year, {
+			value: o.value,
+			source: o.source,
+			tier: o.tier,
+			priority: 1.5,
+			area: 'lon',
+			note: o.note
+		});
 	// The UN, for years the others leave out (sources/un-ama.ts).
 	for (const o of await unAmaFx()) {
 		const f = o.unit ? factorTo(o.id, o.unit) : 1;
@@ -1339,6 +1380,19 @@ async function main() {
 			note: o.note
 		});
 	}
+	// The Eastern bloc's official rates, which the databases lack or get wrong (sources/german-yearbooks.ts).
+	for (const { id, year, ...r } of germanYearbookFx())
+		addFx(id, year, { ...r, priority: 1.5, area: 'stjb' });
+	// Reinhart and Rogoff, only for years no other source has (sources/reinhart-fx.ts).
+	for (const o of reinhartFx())
+		addFx(o.id, o.year, {
+			value: o.value,
+			source: 'reinhart-parallel',
+			tier: o.tier,
+			priority: 7,
+			area: 'reinhart',
+			note: o.note
+		});
 	// The alternative factors also reach further than any official average, for a few countries.
 	ingestFx(
 		wbDec
@@ -1510,6 +1564,8 @@ async function main() {
 			if (premium) for (const s of ['reinhart-parallel', 'irr-unified']) srcIdx(s);
 			const control = quoted ?? premium;
 			if (control) downgrade(point, 'C', control);
+			const collapse = FX_COLLAPSES.find((x) => x.id === id && within(x.years, year));
+			if (collapse) downgrade(point, 'D', collapse.note);
 			points.set(year, point);
 		}
 		fxPoints.set(id, points);
@@ -1529,6 +1585,8 @@ async function main() {
 		const from = byId.get(l.from);
 		const to = fxPoints.get(l.to);
 		if (!from || !to || leftOut(from.issuers[0] ?? '', linkYear(l))) continue;
+		// The new money's first rate is for the months after these two had collapsed and ended.
+		if (l.from === 'X-RM' || l.from === 'X-HUP') continue;
 		const pts = fxPoints.get(l.from) ?? new Map();
 		for (let y = linkYear(l); y <= (from.validTo ?? linkYear(l)); y++) {
 			const t = to.get(y);
@@ -1543,22 +1601,79 @@ async function main() {
 		if (pts.size) fxPoints.set(l.from, pts);
 	}
 
-	// Cited pegs, for years no source covers (curation.ts).
-	for (const p of FX_PEGS) {
-		const to = fxPoints.get(p.to);
+	// Clio Infra's rates to the pound, where there is none to the dollar.
+	const clioPound = await clioPoundFx();
+	for (const p of CLIO_POUND) {
 		const pts = fxPoints.get(p.id) ?? new Map();
 		for (let y = p.years[0]; y <= p.years[1]; y++) {
-			const t = to?.get(y);
-			if (!t || pts.has(y)) continue;
+			const v = clioPound.get(p.area)?.get(y);
+			const gbp = fxPoints.get('GBP')!.get(y);
+			if (!v || !gbp || pts.has(y)) continue;
 			pts.set(y, {
-				value: t.value * p.ratio,
-				source: t.source,
-				tier: worstTier([t.tier, p.tier ?? 'B']),
-				note: `${p.note} ${citeText(p.cite)}`
+				value: gbp.value * (p.rate?.(v) ?? v),
+				source: 'clio-gbp',
+				tier: worstTier([gbp.tier, y >= 1900 ? 'B' : 'C']),
+				note: `From the rate to the pound sterling, and the pound’s to the dollar.${p.note ? ` ${p.note}` : ''}${y >= 1862 && y <= 1878 ? ' These are paper dollars, which weren’t exchanged for gold from 1862 to 1878.' : ''}`
 			});
 		}
 		if (pts.size) fxPoints.set(p.id, pts);
 	}
+
+	for (const p of ISK_PER_POUND) {
+		const pts = fxPoints.get('ISJ')!;
+		for (let y = p.years[0]; y <= p.years[1]; y++) {
+			const gbp = fxPoints.get('GBP')!.get(y);
+			if (gbp && !pts.has(y))
+				pts.set(y, {
+					value: gbp.value * p.rate,
+					source: 'lon-fx-1941-42',
+					tier: worstTier([gbp.tier, 'B']),
+					note: p.note
+				});
+		}
+	}
+
+	// Cited pegs, for years no source covers (curation.ts).
+	const fillPegs = () => {
+		for (const p of FX_PEGS) {
+			const to = fxPoints.get(p.to);
+			const pts = fxPoints.get(p.id) ?? new Map();
+			for (let y = p.years[0]; y <= p.years[1]; y++) {
+				const t = to?.get(y);
+				if (!t || pts.has(y)) continue;
+				pts.set(y, {
+					value: t.value * p.ratio,
+					source: t.source,
+					tier: worstTier([t.tier, p.tier ?? 'B']),
+					note: `${p.note} ${citeText(p.cite)}`
+				});
+			}
+			if (pts.size) fxPoints.set(p.id, pts);
+		}
+	};
+	fillPegs();
+
+	// Short gaps with the same rate on both sides: currencies were mostly held fixed then.
+	for (const [id, pts] of fxPoints) {
+		const years = [...pts.keys()].sort((a, b) => a - b);
+		years.forEach((b, i) => {
+			const a = years[i - 1];
+			if (a === undefined || b - a < 2 || b - a - 1 > STEADY_GAP) return;
+			if (a < STEADY_YEARS[0] || b > STEADY_YEARS[1]) return;
+			const [p, q] = [pts.get(a)!, pts.get(b)!];
+			if (Math.abs(Math.log(p.value / q.value)) > Math.log(STEADY_MOVE)) return;
+			steady.push(`${id} ${a + 1}-${b - 1}: ${num(p.value)} → ${num(q.value)}`);
+			for (let y = a + 1; y < b; y++)
+				pts.set(y, {
+					value: p.value,
+					source: p.source,
+					tier: worstTier([p.tier, q.tier, 'C']),
+					note: `No source has a rate for this year. It is taken as unchanged, because ${a}’s and ${b}’s are the same (within 2%) and official rates were mostly fixed then.`
+				});
+		});
+	}
+	// Again, for currencies fixed to one the gaps were just filled in.
+	fillPegs();
 
 	// CPI per economy.
 	const economies = new Set(
@@ -2011,6 +2126,8 @@ async function main() {
 		`Unit conventions detected from the data (overriding the source's rule): ${detections.length}`
 	);
 	for (const d of detections) console.log('  ' + d);
+	console.log(`Short gaps filled with an unchanged exchange rate: ${steady.length}`);
+	for (const d of steady) console.log('  ' + d);
 	console.log(`Source disagreements >5%: ${disagreements.length}`);
 	for (const d of disagreements.slice(0, 25)) console.log('  ' + d);
 	if (process.argv.includes('--all')) for (const d of disagreements) console.log('  ' + d);

@@ -72,6 +72,10 @@ export function stepReasons(
 			out.push({
 				text: `${ctx.economyName(step.economy)} consumer prices stand in for the whole currency union.`
 			});
+		if (step.reference && tier === 'C')
+			out.push({
+				text: `${ctx.economyName(step.economy)} consumer prices stand in for both currencies’ own.`
+			});
 		if (step.stale && tier === 'D')
 			out.push({
 				text: `No consumer prices for ${ctx.economyName(step.economy)} in the last ${step.stale} years.`,
@@ -149,10 +153,10 @@ export interface TierRange {
  * The year ranges a track shows at `tier`, each with why: consecutive years at that tier with
  * the same reasons form one range.
  */
-export function rangesAt(
-	tier: Tier | null,
+export function rangesAt<T extends string | null>(
+	tier: T,
 	first: Year,
-	tiers: readonly (Tier | null)[],
+	tiers: readonly T[],
 	reasons: readonly (Reason[] | undefined)[]
 ): TierRange[] {
 	const out: TierRange[] = [];

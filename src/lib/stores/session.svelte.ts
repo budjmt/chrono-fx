@@ -138,6 +138,11 @@ export class AppSession {
 		this.linkProblems = this.conv.applyLink(params);
 	}
 
+	/** The reader has closed a notice about the link. */
+	dismissProblem(p: LinkProblem): void {
+		this.linkProblems = this.linkProblems.filter((x) => x !== p);
+	}
+
 	/** Notice for the selected currencies that are on the bundled rate. */
 	get staleNotice(): string | undefined {
 		const stale = [this.conv.from, this.conv.to].filter((c) => this.staleRates.has(c));

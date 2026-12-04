@@ -134,6 +134,23 @@ test.describe('converter (M1)', () => {
 		await expect(page.getByText(/^Rates: Frankfurter/)).toBeVisible();
 	});
 
+	test('names the sources the result uses, and only those', async ({ page }) => {
+		await page.goto('/?from=GBP&fromYear=1950&to=USD&toYear=1975&amount=1&method=itc');
+		const used = page.locator('footer .rates');
+		await expect(used.filter({ hasText: /^\s*Rates: .*, 1975/ })).toBeVisible();
+		await expect(used.filter({ hasText: /^\s*Prices: / })).toBeVisible();
+		await expect(used.filter({ hasText: 'Frankfurter' })).toHaveCount(0);
+		// A name leads to its entry among all sources.
+		await used.getByRole('link').first().click();
+		await expect(page.locator('details.sources')).toHaveAttribute('open', '');
+	});
+
+	test('has a methodology section', async ({ page }) => {
+		await page.goto('/');
+		await page.locator('#methodology summary').click();
+		await expect(page.locator('#methodology')).toContainText('Two orders, two questions');
+	});
+
 	test('flags a selected currency whose live rate is missing', async ({ page }) => {
 		await page.unrouteAll();
 		await stubLiveRates(page, ['GBP']);
@@ -182,7 +199,7 @@ test.describe('time dimension (M2)', () => {
 		await trigger.click();
 		await expect(list.getByRole('option', { selected: true })).toContainText('ZMW');
 		await expect(list.getByRole('option', { selected: true })).toBeInViewport();
-		await page.getByRole('combobox', { name: 'Search currencies' }).fill('forint');
+		await page.getByRole('combobox', { name: 'Search currencies' }).fill('baht');
 		await expect(rows).toHaveCount(1);
 		await page.keyboard.press('Escape');
 		await expect(list).toHaveCount(0);
@@ -233,6 +250,17 @@ test.describe('time dimension (M2)', () => {
 		await expect(
 			page.getByRole('dialog', { name: 'Monthly data: which years' }).locator('.years')
 		).toHaveText('1968');
+		await expect(side.locator('.by-day')).toHaveCount(0);
+
+		// Germany's has days too, from July 1922: marked on the slider, and in its months.
+		await page.goto('/?from=X-PM&fromYear=1922&to=USD&amount=100');
+		await expect(side.locator('.spans .by-day')).toHaveCount(1);
+		await expect(side.getByRole('button', { name: 'Daily data: which years' })).toBeVisible();
+		await side.locator('summary').filter({ hasText: 'Month' }).click();
+		const months = page.getByRole('group', { name: 'Month for the source' });
+		await expect(months.locator('.by-day')).toHaveCount(6);
+		await expect(months.getByRole('radio', { name: /^July 1922.*by the day too/ })).toBeEnabled();
+		await expect(months.getByRole('radio', { name: /^June 1922.*by the day too/ })).toHaveCount(0);
 	});
 
 	test('opens the details of a currency named anywhere', async ({ page }) => {
@@ -260,11 +288,28 @@ test.describe('time dimension (M2)', () => {
 	test('switches calculation method (F9)', async ({ page }) => {
 		await page.goto('/?from=USD&fromYear=1990&to=JPY&toYear=2020&amount=100&method=itc');
 		const before = await page.locator('.summary strong').innerText();
-		await expect(page.getByText(/The other method gives/)).toBeVisible();
+		await expect(
+			page.getByText(/Depending on the method, .* to .*the other method gives/)
+		).toBeVisible();
 		await page.getByRole('radio', { name: 'Convert, then inflate' }).check();
 		await copyLink(page);
 		await expect(page).toHaveURL(/method=cti/);
 		await expect(page.locator('.summary strong')).not.toHaveText(before);
+	});
+
+	test('goes through US prices when neither method has the data, and says so', async ({ page }) => {
+		await page.goto('/?from=THB&fromYear=1930&to=SAR&toYear=2020&amount=100');
+		await expect(page.locator('.summary')).toContainText('SAR');
+		await expect(page.getByText(/^Neither method has the data here/)).toBeVisible();
+		await expect(page.getByText(/Depending on the method/)).toHaveCount(0);
+		await page.getByRole('button', { name: /How this was calculated/ }).click();
+		await expect(page.getByText(/US prices stand in for both currencies’ own/)).toBeVisible();
+		// A method chosen outright has no such fallback.
+		await page.getByRole('radio', { name: 'Inflate, then convert' }).check();
+		await expect(page.getByText(/No consumer price data for Thailand/)).toBeVisible();
+		await expect(page.locator('label', { has: page.locator('.suggested') })).toContainText(
+			'Most accurate'
+		);
 	});
 
 	test('lists currencies in use in the pinned year, with an option to show all (S3)', async ({
@@ -284,16 +329,16 @@ test.describe('time dimension (M2)', () => {
 	});
 
 	test('shades each year by its own side’s data (U2)', async ({ page }) => {
-		// 1886 has Swiss prices but no franc exchange rate: fine when converting to today...
-		await page.goto('/?from=CHF&fromYear=1886&to=USD&amount=100');
-		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1886');
+		// 1850 has Swiss prices but no franc exchange rate: fine when converting to today...
+		await page.goto('/?from=CHF&fromYear=1850&to=USD&amount=100');
+		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1850');
 		await expect(page.locator('.summary')).toContainText('USD at today’s prices');
-		// ...but not when the other side is also pinned to 1886, which needs that rate. Each
+		// ...but not when the other side is also pinned to 1850, which needs that rate. Each
 		// slider is shaded by its own side's data, so the source's shading doesn't change; the
 		// result says what is missing.
-		await page.goto('/?from=CHF&fromYear=1886&to=USD&toYear=1886&amount=100');
-		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1886');
-		await expect(page.locator('.result')).toContainText(/No 1886 exchange rate/);
+		await page.goto('/?from=CHF&fromYear=1850&to=USD&toYear=1850&amount=100');
+		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1850');
+		await expect(page.locator('.result')).toContainText(/No 1850 exchange rate/);
 	});
 
 	test('keeps references when both sides are pinned', async ({ page }) => {
@@ -342,6 +387,113 @@ test.describe('time dimension (M2)', () => {
 		await expect(page.locator('#reliability')).toContainText('synthetic euro-area price index');
 	});
 
+	test('explains its terms in a glossary', async ({ page }) => {
+		await page.goto('/');
+		const glossary = page.locator('#glossary');
+		const term = glossary.getByText('Redenomination', { exact: true });
+		await expect(term).toBeHidden();
+		await glossary.locator('summary').click();
+		await expect(term).toBeVisible();
+	});
+
+	test('links terms in the calculation to the glossary', async ({ page }) => {
+		await page.goto('/?from=DEM&fromYear=1975&to=USD&amount=50');
+		await page.locator('.explanation .toggle').click();
+		const entry = page.locator('#glossary-inflate');
+		const link = page.locator('#explanation-steps').getByRole('link', { name: /^(In|De)flate$/ });
+		await link.first().click();
+		await expect(entry).toBeInViewport();
+		// Again, with the address already there.
+		await page.locator('#glossary summary').click();
+		await expect(entry).toBeHidden();
+		await link.first().click();
+		await expect(entry).toBeInViewport();
+	});
+
+	test('hides currency codes in the result, and remembers it', async ({ page }) => {
+		await page.goto('/?from=USD&to=EUR&amount=100');
+		const summary = page.locator('.result .summary');
+		await expect(summary).toContainText('USD');
+		await page
+			.getByRole('group', { name: 'Currency codes' })
+			.getByRole('radio', { name: 'Hide' })
+			.check();
+		await expect(summary).not.toContainText('USD');
+		await expect(summary).toContainText('$');
+		await page.reload();
+		await expect(summary).toBeVisible();
+		await expect(summary).not.toContainText('EUR');
+		await page.getByRole('button', { name: 'Settings' }).click();
+		await page.getByLabel('Show the code in the result').check();
+		await expect(summary).toContainText('EUR');
+	});
+
+	test('keeps the options on one line, the rest in a menu where they don’t fit', async ({
+		page
+	}) => {
+		const method = page.getByRole('group', { name: 'Method' });
+		const codes = page.getByRole('group', { name: 'Currency codes' });
+		const menu = page.getByRole('button', { name: 'Display', exact: true });
+		await page.setViewportSize({ width: 1280, height: 900 });
+		await page.goto('/?from=GBP&fromYear=1950&to=USD&amount=100');
+		await expect(method).toBeVisible();
+		await expect(menu).toHaveCount(0);
+		const top = async (l: typeof method) => Math.round((await l.boundingBox())!.y);
+		expect(await top(codes)).toBe(await top(method));
+		expect(await top(page.getByRole('group', { name: 'Amounts' }))).toBe(await top(method));
+
+		await page.setViewportSize({ width: 390, height: 800 });
+		await expect(codes).toHaveCount(0);
+		await menu.click();
+		await codes.getByRole('radio', { name: 'Hide' }).check();
+		await expect(page.locator('.result .summary')).not.toContainText('GBP');
+		await page.keyboard.press('Escape');
+		await page.setViewportSize({ width: 1280, height: 900 });
+		await expect(codes.getByRole('radio', { name: 'Hide' })).toBeChecked();
+	});
+
+	test('names powers of ten instead of writing an exponent', async ({ page }) => {
+		await page.goto('/?from=USD&to=USD&amount=1234567.89');
+		const summary = page.locator('.result .summary');
+		await expect(summary).toContainText(/1\.235\sM/);
+		await expect(page.locator('.result')).toContainText('in full, 1,234,567.89');
+
+		await page.goto('/?from=USD&to=USD&amount=2000000000000000000000000000000');
+		await expect(summary).toContainText(/2\sQaQa/);
+		const choice = page.getByRole('group', { name: 'Large numbers' });
+		await choice.getByRole('radio', { name: 'Digits' }).check();
+		await expect(summary).toContainText('2E30');
+		await choice.getByRole('radio', { name: 'Names' }).check();
+		await expect(page.locator('.result')).toContainText('quadrillion quadrillion (10³⁰)');
+		const amount = page.getByLabel('Amount in US Dollar').first();
+		await expect(amount).toHaveValue(/^2\sQaQa$/);
+		await amount.fill('3 Bth');
+		await expect(summary).toContainText(/0\.003\sMth/);
+	});
+
+	test('closes the notice about a month without data', async ({ page }) => {
+		await page.goto('/?from=DEM&fromYear=1923-06&to=USD&amount=100');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		await page.getByRole('button', { name: /Source currency/ }).click();
+		const search = page.getByRole('combobox', { name: 'Search currencies' });
+		await search.fill('CHF');
+		await search.press('Enter');
+		const notice = page.getByText(/There is no monthly data for June 1923/);
+		await expect(notice).toBeVisible();
+		await page.getByRole('button', { name: 'Close this notice' }).click();
+		await expect(notice).toBeHidden();
+	});
+
+	test('writes = between equal amounts of the same money, ≈ otherwise', async ({ page }) => {
+		const sign = page.locator('.result .approx');
+		await page.goto('/?from=USD&to=USD&amount=100');
+		await expect(sign).toHaveText(/=\s*equals/);
+		await page.goto('/?from=USD&fromYear=1990&to=PAB&toYear=1990&amount=100');
+		await expect(sign).toHaveText(/=\s*equals/);
+		await page.goto('/?from=USD&fromYear=1990&to=USD&toYear=2000&amount=100');
+		await expect(sign).toHaveText(/≈\s*approximately/);
+	});
+
 	test('links the synthetic euro-area index to its description', async ({ page }) => {
 		await page.goto('/?from=EUR&fromYear=1985&to=EUR&amount=100');
 		await page.locator('.explanation .toggle').click();
@@ -360,6 +512,17 @@ test.describe('time dimension (M2)', () => {
 });
 
 test.describe('months of high inflation (F11)', () => {
+	test('says so when only a year’s months have data', async ({ page }) => {
+		await page.goto('/?from=USD&to=ZWG&toYear=2008-03&amount=1');
+		const side = page.getByRole('region', { name: /^To/ });
+		await expect(side.getByText('Rough data for March 2008')).toBeVisible();
+		await expect(side.getByText(/No data for/)).toHaveCount(0);
+
+		await page.goto('/?from=USD&to=ZWG&toYear=2008&amount=1');
+		await expect(side.getByText('Data for the months of 2008 only')).toBeVisible();
+		await expect(page.getByText(/only for its months\. Choose a month of 2008/)).toBeVisible();
+	});
+
 	test.beforeEach(async ({ page }) => stubLiveRates(page));
 	const LINK = '/?from=X-PM&fromYear=1923&to=USD&toYear=1923&amount=1000000';
 	const open = async (page: Page, url: string) => {
@@ -474,6 +637,8 @@ test.describe('months of high inflation (F11)', () => {
 	test('switches how old money is written, beside the conversion', async ({ page }) => {
 		await open(page, '/?from=USD&fromYear=1950&to=GBP&toYear=1950&amount=10');
 		const style = page.getByRole('group', { name: 'Amounts' });
+		const menu = page.getByRole('button', { name: 'Display', exact: true });
+		if (page.viewportSize()!.width < 700) await menu.click();
 		const pounds = page.getByLabel('Amount in British Pound');
 		await expect(pounds).toHaveValue(/s/);
 		await style.getByRole('radio', { name: /Standard/ }).check();
@@ -571,7 +736,7 @@ test.describe('review fixes', () => {
 		await expect(page.locator('.summary')).toBeVisible();
 		await expect(page.locator('main')).not.toContainText('NaN');
 		await page.goto('/?from=ARL&fromYear=2017&to=USD&amount=100');
-		await expect(page.locator('.summary')).toContainText('E-');
+		await expect(page.locator('.summary')).toContainText(/0\.0\d+\sBth/);
 	});
 });
 

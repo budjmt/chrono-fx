@@ -258,7 +258,7 @@ a month matters most there, because such a mean describes only the last weeks of
 The pipeline puts the months on the yearly index's scale, so no join year is needed: each year's twelve
 months are scaled to average to its yearly value. Where no year has both, one named year ties them.
 
-**Method.** "Most reliable" needs no change. It compares the two results as it does now, and for a month
+**Method.** "Most reliable" (now "most supported") needs no change, and "most accurate" leaves D-rated prices for a better-rated rate. It compares the two results as it does now, and for a month
 deep in a hyperinflation it will usually pick "convert then inflate", which avoids the local index.
 
 **Worked example** (and golden test): 1,000,000 marks, June 1923, to dollars in the same month. The

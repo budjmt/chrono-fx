@@ -197,6 +197,130 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://digitallibrary.un.org/record/56539'
 		}
 	},
+	'stjb-1955': {
+		id: 'stjb-1955',
+		name: 'West Germany, Statistical Yearbook 1955, currency parities',
+		url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1955/pdf/514402342_0412.pdf',
+		license: 'Official publication (digitised by Mannheim University Library)',
+		ref: {
+			type: 'book',
+			author: 'Statistisches Bundesamt',
+			date: '1955',
+			title: 'Statistisches Jahrbuch für die Bundesrepublik Deutschland 1955',
+			detail: '“Währungs- und Valutaparitäten”, pp. 368–369',
+			container: 'Mannheim University Library, digitised statistical yearbooks',
+			url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1955/pdf/514402342_0412.pdf'
+		}
+	},
+	'stjb-1967': {
+		id: 'stjb-1967',
+		name: 'West Germany, Statistical Yearbook 1967, currency parities',
+		url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1967/pdf/514402342_0405.pdf',
+		license: 'Official publication (digitised by Mannheim University Library)',
+		ref: {
+			type: 'book',
+			author: 'Statistisches Bundesamt',
+			date: '1967',
+			title: 'Statistisches Jahrbuch für die Bundesrepublik Deutschland 1967',
+			detail: '“Paritäten und Vergleichswerte”, p. 385',
+			container: 'Mannheim University Library, digitised statistical yearbooks',
+			url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1967/pdf/514402342_0405.pdf'
+		}
+	},
+	'stjb-ddr-1957': {
+		id: 'stjb-ddr-1957',
+		name: 'East Germany, Statistical Yearbook 1957, currency parities',
+		url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1957/pdf/514402644_0567.pdf',
+		license: 'Official publication (digitised by Mannheim University Library)',
+		ref: {
+			type: 'book',
+			author: 'Staatliche Zentralverwaltung für Statistik',
+			date: '1958',
+			title: 'Statistisches Jahrbuch der Deutschen Demokratischen Republik 1957',
+			detail: '“Währungsparitäten”, p. 531',
+			container: 'Mannheim University Library, digitised statistical yearbooks',
+			url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1957/pdf/514402644_0567.pdf'
+		}
+	},
+	'stjb-ddr-1970': {
+		id: 'stjb-ddr-1970',
+		name: 'East Germany, Statistical Yearbook 1970, currency parities',
+		url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1970/pdf/514402644_0643.pdf',
+		license: 'Official publication (digitised by Mannheim University Library)',
+		ref: {
+			type: 'book',
+			author: 'Staatliche Zentralverwaltung für Statistik',
+			date: '1970',
+			title: 'Statistisches Jahrbuch der Deutschen Demokratischen Republik 1970',
+			detail: 'Table 61, p. 86*',
+			container: 'Mannheim University Library, digitised statistical yearbooks',
+			url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1970/pdf/514402644_0643.pdf'
+		}
+	},
+	'lon-fx-1929': {
+		id: 'lon-fx-1929',
+		name: 'League of Nations, Statistical Year-Book 1929, table 107',
+		url: 'https://deriv.nls.uk/dcn23/1912/1514/191215144.23.pdf',
+		license: 'League of Nations publication (digitised by the National Library of Scotland)',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1930',
+			title: 'Statistical year-book of the League of Nations 1929',
+			detail: 'Table 107, pp. 231–236',
+			publisher: 'League of Nations',
+			container: 'National Library of Scotland, League of Nations digitised collection',
+			url: 'https://deriv.nls.uk/dcn23/1912/1514/191215144.23.pdf'
+		}
+	},
+	'lon-fx-1938-39': {
+		id: 'lon-fx-1938-39',
+		name: 'League of Nations, Statistical Year-Book 1938/39, table 120',
+		url: 'https://deriv.nls.uk/dcn23/1912/5387/191253872.23.pdf',
+		license: 'League of Nations publication (digitised by the National Library of Scotland)',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1939',
+			title: 'Statistical year-book of the League of Nations 1938/39',
+			detail: 'Table 120, pp. 220–230',
+			publisher: 'League of Nations',
+			container: 'National Library of Scotland, League of Nations digitised collection',
+			url: 'https://deriv.nls.uk/dcn23/1912/5387/191253872.23.pdf'
+		}
+	},
+	'lon-fx-1941-42': {
+		id: 'lon-fx-1941-42',
+		name: 'League of Nations, Statistical Year-Book 1941/42, table 93',
+		url: 'https://deriv.nls.uk/dcn23/1912/5388/191253881.23.pdf',
+		license: 'League of Nations publication (digitised by the National Library of Scotland)',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1943',
+			title: 'Statistical year-book of the League of Nations 1941/42',
+			detail: 'Table 93, pp. 180–191',
+			publisher: 'League of Nations',
+			container: 'National Library of Scotland, League of Nations digitised collection',
+			url: 'https://deriv.nls.uk/dcn23/1912/5388/191253881.23.pdf'
+		}
+	},
+	'lon-fx-1942-44': {
+		id: 'lon-fx-1942-44',
+		name: 'League of Nations, Statistical Year-Book 1942/44, table 96',
+		url: 'https://deriv.nls.uk/dcn23/1912/5390/191253905.23.pdf',
+		license: 'League of Nations publication (digitised by the National Library of Scotland)',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1945',
+			title: 'Statistical year-book of the League of Nations 1942/44',
+			detail: 'Table 96, pp. 200–211',
+			publisher: 'League of Nations',
+			container: 'National Library of Scotland, League of Nations digitised collection',
+			url: 'https://deriv.nls.uk/dcn23/1912/5390/191253905.23.pdf'
+		}
+	},
 	'lon-syb-1931-32': {
 		id: 'lon-syb-1931-32',
 		name: 'League of Nations, Statistical Year-Book 1931/32, table 135 a)',
@@ -628,6 +752,23 @@ export const SOURCES: Record<string, Source> = {
 			'2014'
 		)
 	},
+	'clio-gbp': {
+		id: 'clio-gbp',
+		name: 'Clio Infra, Exchange Rates to UK Pound (Denzel; Schneider et al.)',
+		url: 'https://doi.org/10.34894/5NLBWR',
+		license: 'CC0 1.0',
+		ref: ds(
+			{
+				author: 'Bosch, R., & van den Bos, K.',
+				title: 'Exchange rates to UK pound',
+				detail: 'Version 3',
+				container: 'DataverseNL',
+				publisher: 'International Institute of Social History',
+				url: 'https://doi.org/10.34894/5NLBWR'
+			},
+			'2014'
+		)
+	},
 	'clio-cpi': {
 		id: 'clio-cpi',
 		name: 'Clio Infra, Inflation',
@@ -995,6 +1136,11 @@ export async function clioFx(): Promise<Obs[]> {
 	return [...m].flatMap(([area, s]) =>
 		[...s].filter(([, v]) => v > 0).map(([year, value]) => ({ area, year, value }))
 	);
+}
+
+/** Units per pound sterling, as published: which years are usable, and in what unit, is in CLIO_POUND. */
+export async function clioPoundFx(): Promise<Map<string, Map<number, number>>> {
+	return clioSheet('clio-fx-gbp.xlsx', dataverseFile(575905));
 }
 
 /** Annual inflation rates in percent. */

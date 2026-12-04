@@ -34,7 +34,7 @@ describe('months on offer', () => {
 		s.setYear('from', 2010);
 		expect(s.monthsOn('from')).toEqual([]);
 		// The German index starts in February 1920.
-		const de = make('from=X-PM&fromYear=1920&to=USD');
+		const de = make('from=X-PM&fromYear=1920&to=USD&method=supported');
 		expect(de.monthsOn('from')).toHaveLength(11);
 		expect(de.monthTiers('from')!.slice(0, 2)).toEqual([null, 'B']);
 	});
@@ -43,6 +43,30 @@ describe('months on offer', () => {
 		// Marks of 1990 were steady, whatever happened to the currencies that later joined the euro.
 		const s = make('from=DEM&fromYear=1990&to=USD');
 		expect(s.needsMonthly).toBe(false);
+	});
+
+	it('are all that some years have', () => {
+		for (const [link, only, not] of [
+			['from=USD&to=ZWG&toYear=2008', [2008], [2007, 2009, 2018]],
+			['from=USD&to=HUF&toYear=1945', [1945], [1944]],
+			// The tolar came in October 1991.
+			['from=USD&to=SIT&toYear=1991', [1991], [1990]],
+			['from=USD&to=DEM&toYear=1990', [], [1922]]
+		] as const) {
+			const s = make(link);
+			for (const y of only) {
+				expect(s.tiersByYear('to', y, y, { otherYear: undefined })).toEqual([null]);
+				expect(s.monthsOnly('to', y)).toBe(true);
+				expect(s.monthTiers('to')!.some((t) => t)).toBe(true);
+			}
+			for (const y of not)
+				expect(
+					s.tiersByYear('to', y, y, { otherYear: undefined })[0] === null && s.monthsOnly('to', y)
+				).toBe(false);
+		}
+		// Two such years: either side's months can be chosen first.
+		const both = make('from=HUF&fromYear=1945&to=ZWG&toYear=2008');
+		expect(both.monthTiers('to')![2]).toBe('D');
 	});
 
 	it('count while they are on offer, and are forgotten with the year', () => {

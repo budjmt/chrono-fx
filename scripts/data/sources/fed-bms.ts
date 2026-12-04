@@ -163,6 +163,23 @@ const FED_1943: {
 	cents: (number | null)[];
 	notes?: Record<number, string>;
 }[] = [
+	// Clio Infra (or the BIS, for Portugal) is 6–13% off in these years, and the League of Nations'
+	// yearbooks have the same as the table, except for 1919, which they don't cover.
+	{
+		area: 'BE',
+		page: 663,
+		from: 1926,
+		cents: [(298 * 3.3721 + (67 * 13.9095) / 5) / 365],
+		notes: {
+			1926: 'The average for the franc until October 25 (3.3721) and a fifth of that for the belga after (13.9095), weighted by days.'
+		}
+	},
+	{ area: 'FR', page: 670, from: 1919, cents: [13.682] },
+	{ area: 'FR', page: 670, from: 1927, cents: [3.924] },
+	{ area: 'IT', page: 673, from: 1919, cents: [11.369] },
+	{ area: 'PT', page: 676, from: 1928, cents: [4.4675, 4.4714, 4.494] },
+	{ area: 'ES', page: 678, from: 1936, cents: [12.3138] },
+	{ area: 'FI', page: 670, from: 1940, cents: [1.871] },
 	{ area: 'CA', page: 665, from: 1915, cents: [99.5979, 99.7649, 99.8109, 98.3726] },
 	{ area: 'IN', page: 664, from: 1916, cents: [32.8645, 34.2417, 36.7483] },
 	{
@@ -211,7 +228,7 @@ export const fed1943Gaps = (): Obs[] =>
 							area,
 							year: from + i,
 							value: 100 / c,
-							note: `Federal Reserve, Banking and Monetary Statistics [1914–1941] (1943), table 173, p. ${page}: ${c} US cents, the year’s average in New York.${notes?.[from + i] ? ` ${notes[from + i]}` : ''}`
+							note: `Federal Reserve, Banking and Monetary Statistics [1914–1941] (1943), table 173, p. ${page}: ${+c.toFixed(4)} US cents, the year’s average in New York.${notes?.[from + i] ? ` ${notes[from + i]}` : ''}`
 						}
 					]
 		)

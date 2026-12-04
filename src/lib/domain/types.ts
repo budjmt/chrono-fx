@@ -335,6 +335,8 @@ export interface InflationEpisode {
 	peak?: { month: string; rate: number };
 	/** First and last month with monthly data. */
 	months?: [from: string, to: string];
+	/** First and last month with daily exchange rates. */
+	days?: [from: string, to: string];
 }
 
 /** Years `from`–`to` (inclusive) with data at `tier`. */
@@ -348,6 +350,20 @@ export interface CurrencySummary {
 	fx: CoverageSpan[];
 	predecessors?: CurrencyId[];
 	successors?: CurrencyId[];
+}
+
+/** What a currency is divided into: 100 cents (¢). */
+export interface CurrencySubunit {
+	name: string;
+	plural?: string;
+	/** As written after an amount: ¢, p, gr. */
+	symbol?: string;
+	/** How many make up the main unit. */
+	per: number;
+	/** When, if not for as long as the currency: "1952–1960", "to 1857". */
+	years?: string;
+	/** No longer used (too small, or withdrawn), or only ever on paper. */
+	use?: 'past' | 'never';
 }
 
 /** Longer context for the detail view (scripts/data/build-details.ts). */
@@ -365,6 +381,14 @@ export interface Details {
 	 * article, the one about it or its country if there is one, else its history.
 	 */
 	extra?: Record<CurrencyId, { section: string; paragraphs: string[] }>;
+	/**
+	 * What each currency is divided into, largest first; without a citation, as the infobox of its
+	 * article says (scripts/data/subunits.ts). Pre-decimal units are in `Currency.preDecimal`.
+	 */
+	subunits?: Record<
+		CurrencyId,
+		{ units: CurrencySubunit[]; source?: { citation: string; url: string } }
+	>;
 }
 
 export interface Summary {
@@ -491,6 +515,8 @@ export type Step =
 			/** Years between `toYear` (or `fromYear`) and now, when too many for it to stand in for now. */
 			stale?: number;
 			proxy?: boolean;
+			/** Neither side's economy: the reference one's prices stand in for them. */
+			reference?: boolean;
 			basis?: StepBasis[];
 			tier: Tier;
 	  }
@@ -500,7 +526,11 @@ export type Step =
 			tier: Tier;
 	  };
 
-export type ConversionMethod = 'itc' | 'cti';
+/**
+ * Inflate then convert, convert then inflate, or through the reference economy's prices
+ * (REFERENCE in convert.ts), for when neither side's own can be followed (README §4.2).
+ */
+export type ConversionMethod = 'itc' | 'cti' | 'ref';
 
 export interface ConversionSideInput {
 	currency: CurrencyId;

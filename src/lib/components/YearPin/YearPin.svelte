@@ -8,17 +8,20 @@
 
 	import type { Tier, Year } from '#lib/domain/types.js';
 
-	/** A run of years marked along the track: high inflation, with or without monthly data. */
+	/** A run of years marked along the track: high inflation, and how finely it can be pinned. */
 	export interface SliderSpan {
 		from: Year;
 		to: Year;
-		/** A month of these years can be chosen. */
-		months: boolean;
+		/** The finest that can be chosen in these years. */
+		detail: 'year' | 'month' | 'day';
 		text: string;
 	}
 
+	/** A year's reliability; 'months': none for the year, but for its months; null: no data. */
+	export type YearData = Tier | 'months' | null;
+
 	export interface Band {
-		tier: Tier | null;
+		tier: YearData;
 		/** Position and width along the track, in percent. */
 		left: number;
 		width: number;
@@ -28,7 +31,7 @@
 	 * The slider track as bands, one per run of years with the same tier (U2). Each tier is drawn
 	 * with its own pattern as well as its colour, so the shading doesn't rely on colour alone.
 	 */
-	export function trackBands(tiers: (Tier | null)[]): Band[] {
+	export function trackBands(tiers: YearData[]): Band[] {
 		const out: Band[] = [];
 		let i = 0;
 		while (i < tiers.length) {
@@ -60,9 +63,11 @@
 		min: Year;
 		max: Year;
 		/** Coverage tier per year from `min` to `max`; undefined while history loads. */
-		tiers?: (Tier | null)[];
+		tiers?: YearData[];
+		/** The month or day chosen in the year, and its reliability. */
+		within?: { text: string; tier: Tier | null };
 		/** The years at a level (null: no data) and why, for the legend's flyouts. */
-		explain?: (tier: Tier | null) => TierRange[];
+		explain?: (tier: YearData) => TierRange[];
 		/** Years to mark on the track: currency changeovers and fixed-rate changes, each told. */
 		marks?: SliderMark[];
 		/** Periods of high inflation, drawn along the track's lower edge. */
@@ -77,6 +82,7 @@
 		min,
 		max,
 		tiers,
+		within,
 		explain,
 		marks = [],
 		spans = [],
@@ -90,7 +96,8 @@
 			.map((s) => {
 				const [a, b] = [Math.max(s.from, min), Math.min(s.to, max)];
 				const width = 100 / (max - min + 1);
-				return { ...s, left: (a - min) * width, width: (b - a + 1) * width };
+				const left = (a - min) * width;
+				return { ...s, left, width: (b - a + 1) * width, middle: left + ((b - a + 1) * width) / 2 };
 			})
 	);
 	/** A year's place on the track, at the middle of its band. */
@@ -116,16 +123,22 @@
 
 	const SPAN_KINDS = [
 		{
-			months: true,
+			detail: 'month' as const,
 			label: 'Monthly data',
 			about:
 				'Years of high inflation in which you can choose a month: pin one of them, and “Month” appears below the slider.'
 		},
 		{
-			months: false,
-			label: 'High inflation, no months',
+			detail: 'day' as const,
+			label: 'Daily data',
 			about:
-				'Prices more than doubled in a year, but no monthly data was found. A yearly average is a rough guide to any date in these years.'
+				'Within these years you can also choose a day: pick a month marked the same way, and “Day” appears below it.'
+		},
+		{
+			detail: 'year' as const,
+			label: 'High inflation',
+			about:
+				'Years only: prices more than doubled in a year, but no monthly data was found. A yearly average is a rough guide to any date in these years.'
 		}
 	];
 
@@ -137,6 +150,8 @@
 
 	const tierAt = (y: Year) => tiers?.[y - min] ?? null;
 	const currentTier = $derived(year === undefined ? null : tierAt(year));
+	/** What the line below tells of: the month or day chosen, or else the year. */
+	const told = $derived(within ?? { text: String(year), tier: currentTier });
 	const outOfRange = $derived(
 		editing && /^\d{4}$/.test(draft) && (Number(draft) < min || Number(draft) > max)
 	);
@@ -220,7 +235,8 @@
 	}
 
 	const bands = $derived(tiers ? trackBands(tiers) : []);
-	/** The tiers on this track, in order, for the legend. */
+	const labelOf = (t: Tier | null) => (t ? TIER_INFO[t].label : 'No data');
+	/** The tiers on this track, in order, for the legend. Not "months only": too few years to see. */
 	const present = $derived(
 		(['A', 'B', 'C', 'D'] as const).filter((t) => bands.some((b) => b.tier === t))
 	);
@@ -228,14 +244,26 @@
 	const valueText = (y: Year | undefined) => {
 		if (y === undefined) return undefined;
 		const t = tierAt(y);
-		const base = t ? `${y}, data ${TIER_INFO[t].label.toLowerCase()}` : `${y}, no data`;
+		const base =
+			t === 'months'
+				? `${y}, data for its months only`
+				: t
+					? `${y}, data ${TIER_INFO[t].label.toLowerCase()}`
+					: `${y}, no data`;
 		const here = [
 			...shown.filter((m) => m.year === y),
 			...shownSpans.filter((s) => s.from <= y && y <= s.to)
-		].map((m) => ('months' in m && m.months ? `${m.text}; monthly data` : m.text));
+		].map((m) => ('detail' in m && m.detail === 'month' ? `${m.text}; monthly data` : m.text));
 		return here.length ? `${base}; ${here.join('; ')}` : base;
 	};
 </script>
+
+{#snippet spanKey(detail: SliderSpan['detail'])}
+	{#if detail === 'day'}<i class="by-day key-mark"></i>{:else}<i
+			class="span-key"
+			class:by-month={detail === 'month'}
+		></i>{/if}
+{/snippet}
 
 {#if year !== undefined}
 	<div class="pin" role="group" aria-label="Year for the {side} amount">
@@ -312,13 +340,18 @@
 					{/each}
 				</div>
 				<div class="spans" aria-hidden="true">
-					{#each shownSpans as s (s.from)}
-						<span
-							class:by-month={s.months}
-							style:left="{s.left}%"
-							style:width="{s.width}%"
-							title={s.text}
-						></span>
+					{#each shownSpans as s (`${s.detail}-${s.from}`)}
+						{#if s.detail === 'day'}
+							<!-- Two years or so: too short for a line of their own, so a mark on the months’. -->
+							<i class="by-day" style:left="{s.middle}%" title={s.text}></i>
+						{:else}
+							<span
+								class:by-month={s.detail === 'month'}
+								style:left="{s.left}%"
+								style:width="{s.width}%"
+								title={s.text}
+							></span>
+						{/if}
 					{/each}
 				</div>
 				{#key `${min}-${max}`}
@@ -343,7 +376,7 @@
 			<div class="legend">
 				<div class="legend-row">
 					{#each [...present, ...(bands.some((b) => b.tier === null) ? [null] : [])] as t (t)}
-						{@const label = t ? TIER_INFO[t].label : 'No data'}
+						{@const label = labelOf(t)}
 						<Flyout
 							label="{label}: which years, and why"
 							title="{label}: which years, and why?"
@@ -390,14 +423,11 @@
 							{/if}
 						{/each}
 						{#each SPAN_KINDS as k (k.label)}
-							{@const list = shownSpans.filter((s) => s.months === k.months)}
+							{@const list = shownSpans.filter((s) => s.detail === k.detail)}
 							{#if list.length}
 								<Flyout label="{k.label}: which years" title="{k.label}: which years?" class="key">
-									{#snippet trigger()}<i class="span-key" class:by-month={k.months}
-										></i>{k.label}{/snippet}
-									<p class="fly-head">
-										<i class="span-key" class:by-month={k.months}></i><strong>{k.label}</strong>
-									</p>
+									{#snippet trigger()}{@render spanKey(k.detail)}{k.label}{/snippet}
+									<p class="fly-head">{@render spanKey(k.detail)}<strong>{k.label}</strong></p>
 									<p class="fly-desc">{k.about}</p>
 									<ul class="ranges">
 										{#each list as s (s.from)}
@@ -413,15 +443,17 @@
 					</div>{/if}
 			</div>
 		{/if}
-		<p class="meta" id="{id}-range" class:quiet={!outOfRange && !!currentTier}>
+		<p class="meta" id="{id}-range" class:quiet={!outOfRange && !!told.tier}>
 			{#if outOfRange}
 				<span class="warn">Data covers {min}–{max}.</span>
 			{:else if !tiers}
 				Loading coverage…
-			{:else if currentTier}
-				{TIER_INFO[currentTier].label} data for {year}
+			{:else if told.tier === 'months'}
+				Data for the months of {told.text} only
+			{:else if told.tier}
+				{TIER_INFO[told.tier].label} data for {told.text}
 			{:else}
-				<span class="warn">No data for {year}</span>
+				<span class="warn">No data for {told.text}</span>
 			{/if}
 		</p>
 	</div>
@@ -603,6 +635,23 @@
 	}
 	.spans .by-month {
 		top: 0;
+	}
+	/* A diamond on the months' line; the month picker marks its months with days the same way. */
+	.by-day {
+		position: absolute;
+		top: -1px;
+		width: 7px;
+		height: 7px;
+		margin-left: -3.5px;
+		background: var(--text);
+		box-shadow: 0 0 0 1.5px var(--surface);
+		transform: rotate(45deg);
+	}
+	.by-day.key-mark {
+		position: static;
+		display: inline-block;
+		margin: 0 0.25rem;
+		box-shadow: none;
 	}
 	.slider {
 		position: relative;

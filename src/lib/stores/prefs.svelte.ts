@@ -8,6 +8,7 @@ import { TIERS } from '#lib/domain/reliability.js';
 import type { CurrencyId, Tier } from '#lib/domain/types.js';
 import type { AmountStyle } from '#lib/format/currency.js';
 
+export type Extremes = 'names' | 'digits';
 export type Theme = 'system' | 'light' | 'dark';
 
 export interface Settings {
@@ -18,13 +19,19 @@ export interface Settings {
 	minTier: Tier;
 	/** How amounts are written: as their home did then, or plain decimals. */
 	amountStyle: AmountStyle;
+	/** Large and small amounts: 1.235 M and 123 Qi, or 1,234,567.89 and 1.23E20. */
+	extremes: Extremes;
+	/** Show the currency's code after amounts in the result. */
+	showCodes: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
 	theme: 'system',
 	numberLocale: '',
 	minTier: 'D',
-	amountStyle: 'currency'
+	amountStyle: 'currency',
+	extremes: 'names',
+	showCodes: true
 };
 
 export const MAX_RECENTS = 6;
@@ -64,7 +71,9 @@ function readSettings(v: unknown): Settings {
 			o.amountStyle,
 			['currency', 'standard'] as const,
 			DEFAULT_SETTINGS.amountStyle
-		)
+		),
+		extremes: pick(o.extremes, ['names', 'digits'] as const, DEFAULT_SETTINGS.extremes),
+		showCodes: pick(o.showCodes, [true, false], DEFAULT_SETTINGS.showCodes)
 	};
 }
 

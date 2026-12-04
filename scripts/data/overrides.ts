@@ -928,6 +928,31 @@ export const ARTICLES: Record<string, Citation> = {
 		'was the currency of Hungary between 1 January 1927, when it replaced the korona, and 31 July 1946, when it was replaced by the forint'
 	),
 	'X-RM': wiki('Reichsmark', 'was the currency of Germany from 1924'),
+	'X-PTR': wiki(
+		'Portuguese real',
+		'was the unit of currency of Portugal and the Portuguese Empire from around 1430 until 1911'
+	),
+	'X-AHG': wiki(
+		'Austro-Hungarian gulden',
+		'was the currency of the lands of the House of Habsburg between 1754 and 1892'
+	),
+	'X-AHK': wiki(
+		'Austro-Hungarian krone',
+		'was the official currency of Austria-Hungary from 1892 (when it replaced the gulden as part of the adoption of the gold standard) until the dissolution of the empire in 1918'
+	),
+	'X-ATK': wiki(
+		'Austrian krone',
+		'after the dissolution of the Austro-Hungarian Empire (1919) until the introduction of the Austrian schilling (1925)'
+	),
+	'X-ATS-1925': wiki(
+		'Austrian schilling',
+		'was a currency of Austria from 1925 to 1938 and from 1945 to 2002'
+	),
+	'X-HUK': wiki(
+		'Hungarian korona',
+		'It suffered a serious inflation and was replaced by the pengő on 1 January 1927.'
+	),
+	'X-RUE': wiki('Russian ruble', '=== Imperial ruble (1704–1922) ==='),
 	'X-RNP': wiki(
 		'Rhodesia and Nyasaland pound',
 		'The pound was the currency of the Federation of Rhodesia and Nyasaland.'

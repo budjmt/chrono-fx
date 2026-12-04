@@ -40,15 +40,15 @@ describe('AppSession', () => {
 		expect(t.linkProblems).toEqual([]);
 	});
 
-	it('uses the most reliable method when a link names none', async () => {
+	it('uses the default method when a link names none', async () => {
 		const s = new AppSession(index, snapshot, { hasTemporal: () => false });
 		await s.start(new URLSearchParams('from=DEM&to=USD'), 'en-US');
-		expect(s.conv.method).toBe('best');
+		expect(s.conv.method).toBe('accurate');
 		// Back and forward: the previous conversion's method doesn't carry over.
 		s.open(new URLSearchParams('from=DEM&to=USD&method=cti'));
 		expect(s.conv.method).toBe('cti');
 		s.open(new URLSearchParams('from=DEM&to=USD'));
-		expect(s.conv.method).toBe('best');
+		expect(s.conv.method).toBe('accurate');
 	});
 
 	it('loads the summary once, and again after a failure', async () => {

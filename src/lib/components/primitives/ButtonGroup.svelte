@@ -1,6 +1,4 @@
 <script lang="ts" generics="T extends string">
-	import type { Snippet } from 'svelte';
-
 	interface Props {
 		/** Shared by the radio buttons, so unique on the page. */
 		name: string;
@@ -13,9 +11,7 @@
 		inUse?: T;
 		inUseColor?: string;
 		/** An option worth noticing though another was chosen, and why. */
-		suggested?: { id: T; why: string };
-		/** Under the buttons. */
-		note?: Snippet;
+		suggested?: { id: T; why: string; color?: string };
 	}
 
 	let {
@@ -27,8 +23,7 @@
 		disabled = false,
 		inUse,
 		inUseColor,
-		suggested,
-		note
+		suggested
 	}: Props = $props();
 </script>
 
@@ -56,7 +51,8 @@
 							(in use)
 						</span>
 					</span>{:else if suggested?.id === o.id}<span
-						class="in-use-tag quiet"
+						class="in-use-tag suggested"
+						style:--in-use={suggested.color}
 						title={suggested.why}
 					>
 						<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4 6.8 11 12 5.2" /></svg><span
@@ -68,7 +64,6 @@
 			</label>
 		{/each}
 	</div>
-	{@render note?.()}
 </fieldset>
 
 <style>
@@ -102,7 +97,7 @@
 		justify-content: center;
 		gap: 0.4rem;
 		min-height: 2.25rem;
-		padding: 0.3rem 0.8rem;
+		padding: 0.3rem 0.7rem;
 		line-height: 1.2;
 		text-align: center;
 		text-wrap: balance;
@@ -155,11 +150,6 @@
 		/* As on the reliability badges. */
 		color: var(--surface);
 	}
-	.in-use-tag.quiet {
-		background: none;
-		color: inherit;
-		opacity: 0.65;
-	}
 	svg {
 		width: 0.8rem;
 		height: 0.8rem;
@@ -183,11 +173,6 @@
 			top: -0.5rem;
 			right: -0.3rem;
 			z-index: 1;
-		}
-		/* Inside its button: with nothing behind it, it can't sit across the edge. */
-		.in-use-tag.quiet {
-			top: 0;
-			right: 0;
 		}
 	}
 	@media (max-width: 22.49rem) {

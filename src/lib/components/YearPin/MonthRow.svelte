@@ -11,16 +11,19 @@
 		month?: Month;
 		/** Each month's reliability (null: no data); undefined while the months load. */
 		tiers?: (Tier | null)[];
+		/** Months with days to choose from. */
+		withDays?: Month[];
 		/** The whole year's. */
 		yearTier?: Tier | null;
 		onchange: (month: Month | undefined) => void;
 	}
 
-	let { id, side, year, month, tiers, yearTier, onchange }: Props = $props();
+	let { id, side, year, month, tiers, withDays = [], yearTier, onchange }: Props = $props();
 
 	const MONTHS = Array.from({ length: 12 }, (_, i) => (i + 1) as Month);
-	const rating = (t: Tier | null | undefined) =>
-		t ? `data ${TIER_INFO[t].label.toLowerCase()}` : 'no data';
+	const rating = (m: Month, t: Tier | null | undefined) =>
+		(t ? `data ${TIER_INFO[t].label.toLowerCase()}` : 'no data') +
+		(t && withDays.includes(m) ? ', by the day too' : '');
 </script>
 
 <!-- F11: a month of a year of high inflation, whose yearly average says little. -->
@@ -39,20 +42,24 @@
 	{#each MONTHS as m (m)}
 		{@const t = tiers?.[m - 1]}
 		{@const name = `${monthName(m)} ${year}`}
-		<label title="{name}: {tiers ? rating(t) : 'loading'}" class:off={!t}>
+		<label title="{name}: {tiers ? rating(m, t) : 'loading'}" class:off={!t}>
 			<input
 				type="radio"
 				name="{id}-month"
-				aria-label="{name}, {tiers ? rating(t) : 'loading'}"
+				aria-label="{name}, {tiers ? rating(m, t) : 'loading'}"
 				checked={month === m}
 				disabled={!t && month !== m}
 				onchange={() => onchange(m)}
 			/>
 			<span class="name" aria-hidden="true">{monthName(m, 'en', 'short')}</span>
+			{#if t && withDays.includes(m)}<i class="by-day" aria-hidden="true"></i>{/if}
 			<i class="fill tier-fill-{t ?? 'none'}" aria-hidden="true"></i>
 		</label>
 	{/each}
 </fieldset>
+{#if withDays.some((m) => tiers?.[m - 1])}
+	<p class="key" aria-hidden="true"><i class="by-day"></i> Has daily data</p>
+{/if}
 
 <style>
 	/* Whole year across the top, then the months in one run of six by two. */
@@ -94,6 +101,32 @@
 	}
 	.name {
 		padding: 0.22rem 0.1rem;
+	}
+	/* As on the year slider (YearPin). */
+	.by-day {
+		width: 6px;
+		height: 6px;
+		background: currentColor;
+		transform: rotate(45deg);
+	}
+	label .by-day {
+		position: absolute;
+		top: 4px;
+		right: 4px;
+		width: 5px;
+		height: 5px;
+		pointer-events: none;
+	}
+	label:has(:checked) .by-day {
+		background: var(--surface);
+	}
+	.key {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin: 0.25rem 0 0 0.2rem;
+		color: var(--text-muted);
+		font-size: 0.72rem;
 	}
 	.fill {
 		display: block;

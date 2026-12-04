@@ -232,6 +232,15 @@ a {
 .tier-fill-none {
 	background: var(--surface-2);
 }
+/* No figure for the year, but for its months: upright rules, like a calendar's. */
+.tier-fill-months {
+	background: repeating-linear-gradient(
+		90deg,
+		var(--surface-2) 0 2px,
+		var(--text-muted) 2px 3px,
+		var(--surface-2) 3px 4px
+	);
+}
 
 @media (prefers-reduced-motion: reduce) {
 	*,

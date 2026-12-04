@@ -7,12 +7,42 @@
 		<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)" />
 		<script>
-			// U6: apply a saved theme before first paint (the page keeps it in sync afterwards).
+			// Before first paint. A failure here leaves the page as prerendered.
 			try {
-				var t = JSON.parse(localStorage.getItem('tcc:prefs:v1') || '{}').settings?.theme;
-				if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+				var root = document.documentElement;
+				var saved = JSON.parse(localStorage.getItem('tcc:prefs:v1') || '{}');
+			} catch (e) {
+				saved = {};
+			}
+			try {
+				var s = saved.settings || {};
+				// U6: a saved theme (the page keeps it in sync afterwards).
+				if (s.theme === 'light' || s.theme === 'dark') root.dataset.theme = s.theme;
+				// The prerendered page is the default conversion. If a link or the last visit has another,
+				// or it will be written another way, nothing is drawn until the app has that one: the
+				// page then appears once, complete. On a slow connection, the header and an empty panel
+				// come first.
+				var link = /[?&](from|to|amount|toAmount|fromYear|toYear|method)=/.test(location.search);
+				var last = saved.last && saved.last !== 'from=USD&to=EUR&amount=100';
+				if (link || last || s.numberLocale || s.showCodes === false) {
+					root.dataset.pending = '';
+					// Should the app never start, better the default than nothing.
+					setTimeout(function () {
+						if ('pending' in root.dataset) root.dataset.pending = 'slow';
+					}, 1000);
+					setTimeout(function () {
+						delete root.dataset.pending;
+					}, 8000);
+				}
 			} catch (e) {}
 		</script>
+		<style>
+			[data-pending=''] main,
+			[data-pending='slow'] .card > *,
+			[data-pending='slow'] footer {
+				visibility: hidden;
+			}
+		</style>
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		%sveltekit.head%
 	</head>

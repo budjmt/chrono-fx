@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { TIER_INFO } from '#lib/domain/reliability.js';
 	import type { Tier } from '#lib/domain/types.js';
-	import { AMOUNT_STYLES } from '#lib/format/currency.js';
+	import { AMOUNT_STYLES, EXTREMES } from '#lib/format/currency.js';
 	import { formatAmount, formatMoney } from '#lib/format/number.js';
+	import { NUMBER_NAMES } from '#lib/format/number-names.js';
 	import { SUBUNITS } from '#lib/format/subunits.js';
 	import type { Preferences, Settings, Theme } from '#lib/stores/prefs.svelte.js';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
@@ -131,6 +132,58 @@
 			</div>
 			<p class="hint">
 				As the currency was written at the time, or as plain decimals. Either can be typed.
+			</p>
+		</fieldset>
+
+		<fieldset>
+			<legend>Large and small amounts</legend>
+			<div class="options">
+				{#each EXTREMES as t (t.id)}
+					<label>
+						<input
+							type="radio"
+							name="extremes"
+							value={t.id}
+							checked={s.extremes === t.id}
+							onchange={() => onupdate({ extremes: t.id })}
+						/>
+						<span>
+							{t.label}
+							<span class="sample">
+								{[1234567.89, 1.23e20]
+									.map((v) =>
+										formatAmount(v, 2, s.numberLocale || browserLocale, {
+											scientific: true,
+											names: t.id === 'names'
+										})
+									)
+									.join(', ')}
+							</span>
+						</span>
+					</label>
+				{/each}
+			</div>
+			<p class="hint">
+				{NUMBER_NAMES.map((n) => `${n.abbr} ${n.name}`).join(', ')}. Together they multiply: QaQa is
+				a quadrillion quadrillion. With “th” they are fractions: 0.5 Bth is half a billionth.
+			</p>
+		</fieldset>
+
+		<fieldset>
+			<legend>Currency codes</legend>
+			<div class="options">
+				<label>
+					<input
+						type="checkbox"
+						name="show-codes"
+						checked={s.showCodes}
+						onchange={(e) => onupdate({ showCodes: e.currentTarget.checked })}
+					/>
+					Show the code in the result
+				</label>
+			</div>
+			<p class="hint">
+				$100.00 USD, or $100.00. Amounts in a currency without a symbol always have the code.
 			</p>
 		</fieldset>
 

@@ -36,6 +36,18 @@ export const CLIO_UNITS: {
 		times: 10,
 		note: 'Clio Infra’s figures are a tenth of what New York quoted in every year from 1922 to 1938 (Federal Reserve, Banking and Monetary Statistics, 1943, table 173, p. 665): multiplied by 10.'
 	},
+	{
+		area: 'AR',
+		years: [1899, 1933],
+		times: 1 / 0.44,
+		note: 'Clio Infra gives these years in gold pesos. The paper peso, the one people used, was worth 0.44 of one by law from 1899 (League of Nations, Statistical Year-Book 1941/42, p. 182): divided by 0.44. The League’s own figures for 1934 on are in paper pesos, and match.'
+	},
+	{
+		area: 'PE',
+		years: [1919, 1921],
+		times: 10,
+		note: 'Clio Infra gives these years in libras, worth 10 soles (League of Nations, Statistical Year-Book 1929, p. 236): multiplied by 10.'
+	},
 	...['VE', 'SV'].map((area) => ({
 		area,
 		years: [1920, 1934] as [number, number],
@@ -43,6 +55,116 @@ export const CLIO_UNITS: {
 		note: 'Clio Infra’s figure for this year is the price of a pound sterling, not of a dollar (it falls to the dollar’s in 1936, when the rate hadn’t changed): divided by the pound’s rate in dollars.'
 	}))
 ];
+
+/**
+ * Clio Infra's rates to the pound, for years without a rate to the dollar: taken to the dollar with
+ * the pound's own rate. Each series was checked year by year against our rates where they overlap
+ * (within 3% apart from wars), or against the sources named here. Only the years listed are used.
+ *
+ * Left out, because the unit isn't the currency's or can't be told:
+ *   - Mexico 1822–53 (4.00–4.21 per pound): makes the peso worth 17% more than the US dollar, a coin
+ *     with about as much silver. It follows the price of silver, so perhaps pence per ounce of pesos.
+ *   - Argentina 1881–98: gold pesos, when the paper peso people used floated against gold.
+ *   - Cuba 1859–83: which peso isn't said, and it swings from 4.4 to 9.7 in wartime.
+ *   - Belgium before 1844 (about 12), Switzerland before 1852 (about 10.9), Denmark before 1875
+ *     (about 9) and Jamaica in 1840 (1.71): an older money.
+ *   - France 1796–97: the years when paper money collapsed.
+ */
+export const CLIO_POUND: {
+	area: string;
+	id: CurrencyId;
+	years: [from: number, to: number];
+	/** Units of `id` per pound, from Clio's figure. */
+	rate?: (v: number) => number;
+	note?: string;
+}[] = [
+	{
+		area: 'AR',
+		id: 'ARM',
+		years: [1906, 1914],
+		rate: (v) => v / 0.44,
+		note: 'Clio Infra gives gold pesos. The paper peso, the one people used, was worth 0.44 of one by law from 1899 (League of Nations, Statistical Year-Book 1941/42, p. 182): divided by 0.44.'
+	},
+	{ area: 'AU', id: 'X-AUP', years: [1910, 1918] },
+	{ area: 'BE', id: 'BEF', years: [1844, 1914] },
+	{ area: 'BO', id: 'BOL', years: [1909, 1913] },
+	{ area: 'CA', id: 'CAD', years: [1858, 1899] },
+	{ area: 'CH', id: 'CHF', years: [1852, 1914] },
+	{ area: 'DE', id: 'X-GM', years: [1873, 1878] },
+	{ area: 'DK', id: 'DKK', years: [1875, 1898] },
+	{ area: 'EG', id: 'EGP', years: [1885, 1914] },
+	{
+		area: 'ES',
+		id: 'ESP',
+		years: [1868, 1898],
+		rate: (v) => v * 5,
+		note: 'Clio Infra gives pesos of 5 pesetas: multiplied by 5. The result is within about 3% of the pesetas per pound charted by the Bank of Spain (Estudios de Historia Económica 47, p. 44).'
+	},
+	{
+		// London quoted Madrid in pence: “41 5/8 41 7/8 Pence for 1 peso” (Money and Banking,
+		// “Characteristics of the Chief Markets for Foreign Bills”, chestofbooks.com).
+		area: 'ES',
+		id: 'ESP',
+		years: [1899, 1914],
+		rate: (v) => (240 / v) * 5,
+		note: 'Clio Infra gives these years the way London quoted them, in pence per peso of 5 pesetas: turned into pesetas per pound. The result is within about 4% of the pesetas per pound charted by the Bank of Spain (Estudios de Historia Económica 47, p. 44).'
+	},
+	{ area: 'FI', id: 'X-FIM-1860', years: [1865, 1912] },
+	{ area: 'FR', id: 'X-FRF-1795', years: [1801, 1878] },
+	{ area: 'IN', id: 'INR', years: [1835, 1899] },
+	{ area: 'IT', id: 'ITL', years: [1862, 1914] },
+	{ area: 'JM', id: 'X-JMP', years: [1841, 1899] },
+	{ area: 'JP', id: 'JPY', years: [1871, 1878] },
+	{ area: 'MX', id: 'MXP', years: [1886, 1899] },
+	{ area: 'NL', id: 'NLG', years: [1813, 1878] },
+	{ area: 'SE', id: 'SEK', years: [1873, 1906] },
+	// Decimal from 1857, at 105 new gulden to 100 old. The krone, at 2 to the gulden, from 1892; Clio
+	// goes over to it in 1900, and has it per dollar from then.
+	{ area: 'AT', id: 'X-AHG', years: [1858, 1892] },
+	{
+		area: 'AT',
+		id: 'X-AHK',
+		years: [1892, 1899],
+		rate: (v) => v * 2,
+		note: 'Clio Infra still gives gulden, of 2 kronen: multiplied by 2.'
+	},
+	{
+		area: 'PT',
+		id: 'X-PTR',
+		years: [1801, 1910],
+		rate: (v) => v * 1000,
+		note: 'Clio Infra gives milréis, of 1,000 réis: multiplied by 1,000.'
+	},
+	// Silver and then credit roubles. To 1838 (about 22 to the pound) it gives paper assignats, 3½ to one.
+	{ area: 'RU', id: 'X-RUE', years: [1839, 1913] }
+];
+
+/** Years when a currency lost most of its value, and no price index says so: an average tells little. */
+export const FX_COLLAPSES: { id: CurrencyId; years: [number, number]; note: string }[] = [
+	{
+		id: 'X-ATK',
+		years: [1919, 1923],
+		note: 'The krone was collapsing: a dollar cost 516 on average in 1920 and 71,069 in 1923. A year’s average says little about any one day.'
+	},
+	{
+		id: 'X-HUK',
+		years: [1919, 1925],
+		note: 'The korona was collapsing: a dollar cost 455 on average in 1921 and 71,429 in 1925. A year’s average says little about any one day.'
+	}
+];
+
+/**
+ * From 1862 to 1878 the United States used paper dollars that weren't exchanged for gold. Our pound
+ * and US prices are in those (the pound was $7.49 in 1865), but Clio Infra's other dollar rates go over to
+ * gold dollars, from 1864 or 1865: a guilder that year would be worth two thirds as much through the
+ * dollar as through the pound. Its rates to the pound replace them (CLIO_POUND).
+ */
+const GOLD_DOLLARS = ['BEF', 'CHF', 'JPY', 'NLG', 'X-FRF-1795', 'X-GM'].map((id) => ({
+	id,
+	years: [1862, 1878] as [number, number],
+	source: 'clio-fx',
+	why: 'Clio Infra gives gold dollars for most of 1862–78, when the pound’s rate and US prices are in paper ones. Its rates to the pound replace them.'
+}));
 
 /**
  * Exchange-rate observations that are wrong in the source and have no sourced replacement yet.
@@ -59,6 +181,51 @@ export const FX_EXCLUDE: {
 	why: string;
 	cite?: Citation;
 }[] = [
+	...GOLD_DOLLARS,
+	{
+		id: 'X-ATS-1925',
+		years: [1925, 1925],
+		source: 'clio-fx',
+		why: 'Clio Infra’s figure (11,849) mixes kronen and schillings.'
+	},
+	{
+		id: 'X-ATK',
+		years: [1925, 1925],
+		source: 'clio-fx',
+		why: 'Clio Infra’s figure (11,849) mixes kronen and schillings.'
+	},
+	{
+		id: 'X-HUK',
+		years: [1926, 1926],
+		source: 'clio-fx',
+		why: 'Clio Infra’s figure (5.69) is in pengő, which began in 1927.'
+	},
+	{
+		id: 'X-RUE',
+		years: [1918, 1922],
+		source: 'clio-fx',
+		why: 'Clio Infra has 7.32 to the dollar for 1918 and 7.14 for 1919, steady through the civil war. No source checked confirms that anyone could trade at it.'
+	},
+	{
+		id: 'ARM',
+		years: [1885, 1898],
+		source: 'clio-fx',
+		why: 'Clio Infra gives gold pesos. Until the 1899 law the paper peso floated against them, and fell to about a third of one.'
+	},
+	{
+		id: 'BGM',
+		years: [1952, 1954],
+		source: '*',
+		keep: 'stjb-1955',
+		why: 'The databases carry 1962’s rate (1.17 new leva, 11.70 of these) back through years when the lev was 6.80 to the dollar (sources/german-yearbooks.ts).'
+	},
+	{
+		id: 'BGM',
+		years: [1955, 1961],
+		source: '*',
+		keep: 'stjb-ddr-1957',
+		why: 'The databases carry 1962’s rate (1.17 new leva, 11.70 of these) back through years when the lev was 6.80 to the dollar (sources/german-yearbooks.ts).'
+	},
 	{
 		id: 'EGP',
 		years: [1920, 1941],
@@ -295,26 +462,160 @@ export const FX_PEGS: {
 	cite: Citation;
 }[] = [
 	{
-		id: 'VEB',
+		id: 'NOK',
+		to: 'SEK',
+		ratio: 1,
+		years: [1875, 1913],
+		note: 'Derived from a fixed rate. The krone was worth the same as Sweden’s krona until 1914.',
+		cite: wiki(
+			'Norwegian krone',
+			'The Scandinavian currencies were mutually exchangeable at par until 1914'
+		)
+	},
+	{
+		id: 'BGO',
+		to: 'X-RM',
+		ratio: 32.75,
+		years: [1942, 1944],
+		tier: 'D',
+		note: 'Derived from a fixed rate. The lev was 32.75 to the Reichsmark until September 1944. Nobody could change it to dollars at that.',
+		cite: wiki(
+			'Bulgarian lev',
+			'in 1940, the lev was pegged to the German Reichsmark at a rate of 32.75 leva = 1 Reichsmark.'
+		)
+	},
+	{
+		id: 'BGO',
 		to: 'USD',
-		ratio: 3.914,
-		years: [1935, 1935],
-		note: 'Derived from a fixed rate. The bolívar was fixed at 3.914 to the US dollar from 1934 to 1937.',
-		cite: wiki('Venezuelan bolívar', [
-			'the bolívar exchange rate was fixed in terms of the US dollar',
-			'a rate which lasted until 1941'
+		ratio: 286.5,
+		years: [1946, 1946],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The lev was 286.50 to the dollar from December 1945.',
+		cite: wiki(
+			'Bulgarian lev',
+			'A series of pegs to the U.S. dollar followed: 120 leva = 1 dollar in October 1945, 286.50 leva in December 1945 and 143.25 leva in March 1947.'
+		)
+	},
+	{
+		id: 'ETB',
+		to: 'USD',
+		ratio: 2.48447,
+		years: [1945, 1947],
+		note: 'Derived from a fixed rate. The birr was 2.48447 to the US dollar.',
+		cite: wiki('Ethiopian birr', [
+			'The birr was reintroduced on 23 July 1945',
+			'It was pegged to the U.S. dollar at a central rate of 1 birr = US$0.4025, or 2.48447 birr = US$1.'
 		])
 	},
 	{
-		id: 'VEB',
+		// 263 days at 49.60 to the dollar, then 102 at 5.50 French francs, of which a dollar was about 350.
+		id: 'XPF',
 		to: 'USD',
-		ratio: 3.18,
-		years: [1938, 1940],
-		note: 'Derived from a fixed rate. The bolívar was fixed at 3.18 to the US dollar.',
-		cite: wiki('Venezuelan bolívar', [
-			'the bolívar exchange rate was fixed in terms of the US dollar',
-			'a rate which lasted until 1941'
+		ratio: (263 * 49.6 + (102 * 350) / 5.5) / 365,
+		years: [1949, 1949],
+		tier: 'C',
+		note: 'Derived from fixed rates. The CFP franc was 49.60 to the dollar until 20 September 1949, then 5.50 French francs (about 64 to the dollar): weighted by days.',
+		cite: wiki('CFP franc', [
+			'26 December 1945 to 20 September 1949 – Fixed exchange with the US dollar at US$1 = F.CFP 49.60.',
+			'21 September 1949 to 31 December 1959 – Fixed exchange rate with the old French franc at F.CFP 1 = FF 5.50'
 		])
+	},
+	{
+		id: 'ANG',
+		to: 'USD',
+		ratio: 1.88585,
+		years: [1971, 1971],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The guilder went from 1.88585 to 1.79 to the US dollar during this year. The source doesn’t say when: this is the rate before.',
+		cite: wiki('Netherlands Antillean guilder', [
+			'dollar of 1.88585 guilders = 1 dollar established.',
+			'The peg was adjusted to 1.79 guilders = 1 dollar in 1971.'
+		])
+	},
+	{
+		id: 'YDD',
+		to: 'GBP',
+		ratio: 1,
+		years: [1967, 1969],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One dinar was one pound sterling in 1965, and still was in 1970.',
+		cite: wiki('Yemeni dinar', 'thus setting the dinar initially equal to one pound sterling')
+	},
+	{
+		id: 'ADP',
+		to: 'ESP',
+		ratio: 1,
+		years: [1936, 1998],
+		note: 'Derived from a fixed rate. One Andorran peseta was one Spanish peseta.',
+		cite: wiki('Spanish peseta', 'was pegged at 1:1 to the Spanish peseta.')
+	},
+	{
+		id: 'MOP',
+		to: 'PTE',
+		ratio: 1 / 5.5,
+		years: [1936, 1949],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The pataca was 5.50 Portuguese escudos from 1935. The source doesn’t say until when.',
+		cite: wiki(
+			'Macanese pataca',
+			'the Macau pataca was pegged to the Portuguese escudo at a rate of MOP 1 = Esc 5$50'
+		)
+	},
+	{
+		id: 'X-AUP',
+		to: 'GBP',
+		ratio: 1,
+		years: [1922, 1927],
+		note: 'Derived from a fixed rate. One Australian pound was one pound sterling.',
+		cite: wiki('Australian pound', 'The Australian currency was fixed in value to sterling.')
+	},
+	{
+		id: 'KRO',
+		to: 'USD',
+		ratio: 15,
+		years: [1945, 1946],
+		tier: 'C',
+		note: 'Derived from the official rates listed in the article: 15 won to the dollar.',
+		cite: wiki(
+			'South Korean won',
+			'The South Korean won initially had a fixed exchange rate to the U.S. dollar at a rate of 15 won to 1 dollar.'
+		)
+	},
+	{
+		id: 'KRO',
+		to: 'USD',
+		ratio: 31.3,
+		years: [1947, 1947],
+		tier: 'C',
+		note: 'Derived from the official rates listed in the article: 15 won to the dollar until 14 July 1947, then 50: the average by days.',
+		cite: wiki(
+			'South Korean won',
+			'The South Korean won initially had a fixed exchange rate to the U.S. dollar at a rate of 15 won to 1 dollar.'
+		)
+	},
+	{
+		id: 'KRO',
+		to: 'USD',
+		ratio: 150.5,
+		years: [1948, 1948],
+		tier: 'C',
+		note: 'Derived from the official rates listed in the article: 50 won to the dollar until September 1948, then 450: the average by days.',
+		cite: wiki(
+			'South Korean won',
+			'The South Korean won initially had a fixed exchange rate to the U.S. dollar at a rate of 15 won to 1 dollar.'
+		)
+	},
+	{
+		id: 'KRO',
+		to: 'USD',
+		ratio: 698,
+		years: [1949, 1949],
+		tier: 'C',
+		note: 'Derived from the official rates listed in the article: 450 won to the dollar until 13 June 1949, then 900 for most uses: the average by days.',
+		cite: wiki(
+			'South Korean won',
+			'The South Korean won initially had a fixed exchange rate to the U.S. dollar at a rate of 15 won to 1 dollar.'
+		)
 	},
 	{
 		id: 'EGP',
@@ -1013,6 +1314,106 @@ export const UNIT_RESTATEMENTS: {
  */
 export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; cite: Citation }[] =
 	[
+		{
+			ids: ['AFA'],
+			from: 1955,
+			to: 1979,
+			cite: wiki(
+				'Afghan afghani',
+				'However, for some periods, a dual exchange rate regime existed in Afghanistan: an official exchange rate which was fixed by the major banks in the country, and a free market exchange rate'
+			)
+		},
+		{
+			ids: ['ARS'],
+			from: 2012,
+			to: 2015,
+			cite: wiki('Argentine peso', [
+				'At the end of 2011, exchange control measures were implemented',
+				'the appearance of multiple exchange rates and a parallel market',
+				'In December 2015, US dollar exchange restrictions were removed'
+			])
+		},
+		{
+			ids: ['ARS'],
+			from: 2022,
+			to: 2023,
+			cite: wiki(
+				'Argentine peso',
+				'was quoted at 131.22 pesos at the official rate and 298 pesos, 2.27 times higher (+127%), in unregulated markets.'
+			)
+		},
+		{
+			ids: ['BIF'],
+			from: 2025,
+			to: 2025,
+			cite: wiki(
+				'Burundian franc',
+				'dollar was officially quoted at 2800 francs, it was quoted at over 7500 francs in the black market.'
+			)
+		},
+		{
+			ids: ['ERN'],
+			from: 2025,
+			to: 2025,
+			cite: wiki(
+				'Eritrean nakfa',
+				'The de facto exchange rate of the currency is around 100 ERN for US$1.'
+			)
+		},
+		{
+			ids: ['LYD'],
+			from: 2020,
+			to: 2020,
+			cite: wiki(
+				'Libyan dinar',
+				'the dinar was devalued to US$1 = LD 4.48 for all transactions following exchange rate unification, closing the gap between the official and black market exchange rates.'
+			)
+		},
+		{
+			ids: ['MMK'],
+			from: 2022,
+			to: 2025,
+			cite: wiki('Myanmar kyat', [
+				'causing the value of the kyat to plummet to 3500 kyats per USD in the informal market as of August 2022.',
+				'By May 2024, the exchange rate had increased to 5000/- per USD on the black market'
+			])
+		},
+		{
+			ids: ['MWK'],
+			from: 2025,
+			to: 2025,
+			cite: wiki(
+				'Malawian kwacha',
+				'in the street, US dollars can bring a black market rate of 4300 kwachas.'
+			)
+		},
+		{
+			ids: ['SSP'],
+			from: 2024,
+			to: 2024,
+			cite: wiki(
+				'South Sudanese pound',
+				'the commercially available exchange rate was SSP 2290.94 for US$1, and the parallel exchange rate was SSP 4850 for US$1.'
+			)
+		},
+		{
+			ids: ['TMT'],
+			from: 2021,
+			to: 2025,
+			cite: wiki(
+				'Turkmenistan manat',
+				'A black market for exchange rate exists as cash exchanges are forbidden by law in Turkmenistan.'
+			)
+		},
+		{
+			ids: ['UZS'],
+			from: 2017,
+			to: 2017,
+			cite: wiki(
+				'Uzbekistani sum',
+				"The new rate was even weaker than the sum's black-market convertibility of about 7,700 to the dollar."
+			)
+		},
 		{
 			ids: ['AFA'],
 			from: 1980,
