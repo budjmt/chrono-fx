@@ -5,4 +5,5 @@ static/data
 test-results
 playwright-report
 README.md
+docs/spec.md
 docs/currency-pictures.html

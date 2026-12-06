@@ -1,5 +1,5 @@
 /**
- * Current-rate providers (README §6.5). Both send `access-control-allow-origin: *`, so the
+ * Current-rate providers (docs/spec.md §6.5). Both send `access-control-allow-origin: *`, so the
  * browser calls them directly. No proxy, key or scheduled job is involved.
  */
 import type { Source } from '#lib/domain/types.js';

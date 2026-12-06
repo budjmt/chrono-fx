@@ -1,5 +1,5 @@
 /**
- * APA 7th edition references and in-text citations for `Reference` (README §6.3).
+ * APA 7th edition references and in-text citations for `Reference` (docs/spec.md §6.3).
  *
  * APA was chosen because it has explicit, widely adopted forms for every kind of source the
  * app cites (data sets, web pages, encyclopedia entries, software, reports, legislation and

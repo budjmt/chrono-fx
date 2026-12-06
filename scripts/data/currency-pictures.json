@@ -1,1 +1,6381 @@
-{}
+{
+	"AFA": {
+		"notes": [
+			{
+				"file": "20 Afghanis (1963, Top).jpg",
+				"value": 20,
+				"label": "20 afghanis",
+				"year": 1961
+			},
+			{
+				"file": "100 Afghanis (1963 - top).jpg",
+				"value": 100,
+				"label": "100 afghanis",
+				"year": 1961
+			}
+		],
+		"coins": [
+			{
+				"file": "50 Pul (1980) Obverse.jpg",
+				"value": 0.5,
+				"label": "50 pul",
+				"year": 1980
+			},
+			{
+				"file": "5 Afghani (1961).jpg",
+				"value": 5,
+				"label": "5 afghanis",
+				"year": 1961
+			},
+			{
+				"file": "Afghanistan 500 Afghanis 1981 front.jpg",
+				"value": 500,
+				"label": "500 afghanis",
+				"year": 1981
+			}
+		]
+	},
+	"AFN": {
+		"notes": [
+			{
+				"file": "50 Afghanis (2019 - top).jpg",
+				"value": 50,
+				"label": "50 afghanis",
+				"year": 2019
+			},
+			{
+				"file": "100 Afghanis (2019 - top).jpg",
+				"value": 100,
+				"label": "100 afghanis",
+				"year": 2019
+			},
+			{
+				"file": "500 Afghanis (2022 - top).jpg",
+				"value": 500,
+				"label": "500 afghanis",
+				"year": 2022
+			},
+			{
+				"file": "1000 Afghanis (2022 - top).jpg",
+				"value": 1000,
+				"label": "1,000 afghanis",
+				"year": 2022
+			}
+		],
+		"coins": [
+			{
+				"file": "5 Afghani (2004).jpg",
+				"value": 5,
+				"label": "5 afghanis",
+				"year": 2004
+			}
+		]
+	},
+	"ALK": {
+		"notes": [
+			{
+				"file": "ALB0019o.jpg",
+				"value": 10,
+				"label": "10 lekë",
+				"year": 1947
+			},
+			{
+				"file": "50 Lek Albania (1947) O.jpg",
+				"value": 50,
+				"label": "50 lekë",
+				"year": 1947
+			},
+			{
+				"file": "100 Lek Albania (1947) O.jpg",
+				"value": 100,
+				"label": "100 lekë",
+				"year": 1947
+			},
+			{
+				"file": "500 Lek Albania (1947) O.jpg",
+				"value": 500,
+				"label": "500 lekë",
+				"year": 1947
+			},
+			{
+				"file": "1000 Lek Albania (1947) O.jpg",
+				"value": 1000,
+				"label": "1,000 lekë",
+				"year": 1947
+			}
+		],
+		"coins": []
+	},
+	"ALL": {
+		"notes": [
+			{
+				"file": "1 lek obverse.jpg",
+				"value": 1,
+				"label": "1 lek",
+				"year": 1976
+			},
+			{
+				"file": "3 lek reverse.jpg",
+				"value": 3,
+				"label": "3 lekë",
+				"year": 1976
+			},
+			{
+				"file": "5 lek obverse.jpg",
+				"value": 5,
+				"label": "5 lekë",
+				"year": 1976
+			},
+			{
+				"file": "10 lek obverse.jpg",
+				"value": 10,
+				"label": "10 lekë",
+				"year": 1976
+			},
+			{
+				"file": "25 lek reverse.jpg",
+				"value": 25,
+				"label": "25 lekë",
+				"year": 1976
+			},
+			{
+				"file": "50 lek obverse.jpg",
+				"value": 50,
+				"label": "50 lekë",
+				"year": 1976
+			},
+			{
+				"file": "100 lek obverse.jpg",
+				"value": 100,
+				"label": "100 lekë",
+				"year": 1993
+			},
+			{
+				"file": "ALB0071-2012o.jpg",
+				"value": 200,
+				"label": "200 lekë",
+				"year": 2012
+			},
+			{
+				"file": "500 lek obverse.jpg",
+				"value": 500,
+				"label": "500 lekë",
+				"year": 1996
+			},
+			{
+				"file": "ALBW2019-01000o.jpg",
+				"value": 1000,
+				"label": "1,000 lekë",
+				"year": 2019
+			},
+			{
+				"file": "Albania-5000-(July-2019)-front-600dpi.jpg",
+				"value": 5000,
+				"label": "5,000 lekë",
+				"year": 2019
+			},
+			{
+				"file": "ALBW2019-10000o.jpg",
+				"value": 10000,
+				"label": "10,000 lekë",
+				"year": 2019
+			}
+		],
+		"coins": [
+			{
+				"file": "1 lek of Albania in 2008 Obverse.png",
+				"value": 1,
+				"label": "1 lek",
+				"year": 2008
+			},
+			{
+				"file": "5 lekë of Albania in 2011 Obverse.png",
+				"value": 5,
+				"label": "5 lekë",
+				"year": 2011
+			},
+			{
+				"file": "20 lekë of Albania in 2012 Obverse.png",
+				"value": 20,
+				"label": "20 lekë",
+				"year": 2012
+			},
+			{
+				"file": "50 Leke 2003 Obverse.jpg",
+				"value": 50,
+				"label": "50 lekë",
+				"year": 2003
+			},
+			{
+				"file": "Prerja 100 Lekë emetim i vitit 2000 (Pamja e prapme).jpg",
+				"value": 100,
+				"label": "100 lekë",
+				"year": 2000
+			}
+		]
+	},
+	"AMD": {
+		"notes": [
+			{
+				"file": "Billete armenio 1000 dram año 2018.jpg",
+				"value": 1000,
+				"label": "1,000 dram",
+				"year": 2018
+			},
+			{
+				"file": "Billete armenio 2000 dram año 2018.jpg",
+				"value": 2000,
+				"label": "2,000 dram",
+				"year": 2018
+			},
+			{
+				"file": "Billete armenio 5000 dram armenio año 2018.jpg",
+				"value": 5000,
+				"label": "5,000 dram",
+				"year": 2018
+			},
+			{
+				"file": "Billete armenio 10000 dram armenio año 2018.jpg",
+				"value": 10000,
+				"label": "10,000 dram",
+				"year": 2018
+			},
+			{
+				"file": "Billete armenio 20000 dram año 2018.jpg",
+				"value": 20000,
+				"label": "20,000 dram",
+				"year": 2018
+			},
+			{
+				"file": "Billete armenio 50000 dram año 2018.jpg",
+				"value": 50000,
+				"label": "50,000 dram",
+				"year": 2018
+			}
+		],
+		"coins": [
+			{
+				"file": "AM 10 dram Ag 1998 Spitak a.png",
+				"value": 10,
+				"label": "10 dram",
+				"year": 1998
+			},
+			{
+				"file": "20 Dram ARM 2003.png",
+				"value": 20,
+				"label": "20 dram",
+				"year": 2003
+			},
+			{
+				"file": "AM-Noah's Ark-2014-200dram.png",
+				"value": 200,
+				"label": "200 dram",
+				"year": 2014
+			}
+		]
+	},
+	"ANG": {
+		"notes": [
+			{
+				"file": "10 Guilders - Curaçaosche Bank (1943) 02.jpg",
+				"value": 10,
+				"label": "10 guilders",
+				"year": 1943
+			},
+			{
+				"file": "25 Guilders - Curaçaosche Bank (1943) 01.jpg",
+				"value": 25,
+				"label": "25 guilders",
+				"year": 1943
+			},
+			{
+				"file": "100 Guilders - Curaçaosche Bank (1948) 01.jpg",
+				"value": 100,
+				"label": "100 guilders",
+				"year": 1948
+			}
+		],
+		"coins": [
+			{
+				"file": "Netherlands Antilles 10 cent reverse (5642440176).jpg",
+				"value": 0.1,
+				"label": "10 cents"
+			},
+			{
+				"file": "1998 Netherlands Antiles 25 cent (5646189168).jpg",
+				"value": 0.25,
+				"label": "25 cents",
+				"year": 1998
+			},
+			{
+				"file": "Netherlands Antilles - 50 Cent of 1989.jpg",
+				"value": 0.5,
+				"label": "50 cents",
+				"year": 1989
+			},
+			{
+				"file": "50 Gulden of Netherlands Antilles - Beatrix, 1980.png",
+				"value": 50,
+				"label": "50 guilders",
+				"year": 1980
+			}
+		]
+	},
+	"ARL": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1973-Argentina-50-centavos-d.jpg",
+				"value": 0.5,
+				"label": "50 centavos",
+				"year": 1973
+			}
+		]
+	},
+	"ARM": {
+		"notes": [
+			{
+				"file": "Argentine, Billet de 10 centavos édité en 1884.jpg",
+				"value": 0.1,
+				"label": "10 centavos",
+				"year": 1884
+			},
+			{
+				"file": "República Arbentina - Caja de Conversión 5 Pesos State Note 1897.JPG",
+				"value": 5,
+				"label": "5 pesos",
+				"year": 1897
+			},
+			{
+				"file": "Billete 500pesos 1891.jpg",
+				"value": 500,
+				"label": "500 pesos",
+				"year": 1891
+			}
+		],
+		"coins": [
+			{
+				"file": "Moneda de 1 centavo de 1947 - Peso Moneda Nacional - Argentina.png",
+				"value": 0.01,
+				"label": "1 centavo",
+				"year": 1947
+			},
+			{
+				"file": "Obverse of 2 centavos 1890, Argentina.jpg",
+				"value": 0.02,
+				"label": "2 centavos",
+				"year": 1890
+			},
+			{
+				"file": "1952-Argentina-5-centavos-r.jpg",
+				"value": 0.05,
+				"label": "5 centavos",
+				"year": 1952
+			},
+			{
+				"file": "Argentina 10 centavos 1883.jpg",
+				"value": 0.1,
+				"label": "10 centavos",
+				"year": 1883
+			},
+			{
+				"file": "Argentina 20 centavos 1883.jpg",
+				"value": 0.2,
+				"label": "20 centavos",
+				"year": 1883
+			},
+			{
+				"file": "1 peso 1881.jpg",
+				"value": 1,
+				"label": "1 peso",
+				"year": 1881
+			}
+		]
+	},
+	"ARS": {
+		"notes": [
+			{
+				"file": "100 pesos eva peron 2022 a.jpg",
+				"value": 100,
+				"label": "100 pesos",
+				"year": 2022
+			},
+			{
+				"file": "200 pesos banknote - Animales Autóctonos - Obverse.jpg",
+				"value": 200,
+				"label": "200 pesos",
+				"year": 2016
+			},
+			{
+				"file": "500 pesos delvalle belgrano a.jpg",
+				"value": 500,
+				"label": "500 pesos"
+			}
+		],
+		"coins": []
+	},
+	"ATS": {
+		"notes": [
+			{
+				"file": "AMC austria 0.5 schilling.jpg",
+				"value": 0.5,
+				"label": "½ schilling",
+				"year": 1944
+			},
+			{
+				"file": "AMC austria 1 schilling.jpg",
+				"value": 1,
+				"label": "1 schilling",
+				"year": 1944
+			},
+			{
+				"file": "AMC austria 2 schilling.jpg",
+				"value": 2,
+				"label": "2 schillings",
+				"year": 1944
+			},
+			{
+				"file": "AMC austria 5 schilling.jpg",
+				"value": 5,
+				"label": "5 schillings",
+				"year": 1944
+			},
+			{
+				"file": "AMC austria 10 schilling.jpg",
+				"value": 10,
+				"label": "10 schillings",
+				"year": 1944
+			},
+			{
+				"file": "Austria 20 S 1945 - 13.12.45-24.12.47.jpg",
+				"value": 20,
+				"label": "20 schillings",
+				"year": 1945
+			},
+			{
+				"file": "Amc austria 25 schilling.jpg",
+				"value": 25,
+				"label": "25 schillings",
+				"year": 1944
+			},
+			{
+				"file": "Amc austria 50 schilling.jpg",
+				"value": 50,
+				"label": "50 schillings",
+				"year": 1944
+			},
+			{
+				"file": "AMC austria 100 schilling.jpg",
+				"value": 100,
+				"label": "100 schillings",
+				"year": 1944
+			},
+			{
+				"file": "AMC austria 1000 schilling.jpg",
+				"value": 1000,
+				"label": "1,000 schillings",
+				"year": 1944
+			}
+		],
+		"coins": []
+	},
+	"AUD": {
+		"notes": [
+			{
+				"file": "Australia 10dollar note 1968.jpg",
+				"value": 10,
+				"label": "10 dollars",
+				"year": 1968
+			}
+		],
+		"coins": [
+			{
+				"file": "1966 Round 50 Cent Coin Obverse.png",
+				"value": 0.5,
+				"label": "50 cents",
+				"year": 1966
+			}
+		]
+	},
+	"AZM": {
+		"notes": [
+			{
+				"file": "1 manat 1993, Azerbaijan (obverse).jpg",
+				"value": 1,
+				"label": "1 manat",
+				"year": 1993
+			},
+			{
+				"file": "500 manat 1993, Azerbaijan (obverse).jpg",
+				"value": 500,
+				"label": "500 manat",
+				"year": 1993
+			},
+			{
+				"file": "1000 manat 2001, Azerbaijan (obverse).jpg",
+				"value": 1000,
+				"label": "1,000 manat",
+				"year": 2001
+			},
+			{
+				"file": "AzerbaijanP21b-10000Manat-(1994) f-1.jpg",
+				"value": 10000,
+				"label": "10,000 manat",
+				"year": 1994
+			},
+			{
+				"file": "AzerbaijanP22-50000Manat-1995-donatedir f.jpg",
+				"value": 50000,
+				"label": "50,000 manat",
+				"year": 1995
+			}
+		],
+		"coins": [
+			{
+				"file": "AZ-1996-100manat-Fuzuli-a.png",
+				"value": 100,
+				"label": "100 manat",
+				"year": 1996
+			}
+		]
+	},
+	"AZN": {
+		"notes": [
+			{
+				"file": "1 manat obv (2021).jpg",
+				"value": 1,
+				"label": "1 manat",
+				"year": 2021
+			},
+			{
+				"file": "5 manat obv (2021).jpg",
+				"value": 5,
+				"label": "5 manat",
+				"year": 2021
+			},
+			{
+				"file": "10 manat 2022 (obverse).jpg",
+				"value": 10,
+				"label": "10 manat",
+				"year": 2022
+			},
+			{
+				"file": "Azerbaijan 20 manat 2020 obverse.jpg",
+				"value": 20,
+				"label": "20 manat",
+				"year": 2020
+			},
+			{
+				"file": "50 manat obv (2021).jpg",
+				"value": 50,
+				"label": "50 manat",
+				"year": 2021
+			},
+			{
+				"file": "100 manat.jpg",
+				"value": 100,
+				"label": "100 manat",
+				"year": 2026
+			},
+			{
+				"file": "200 Azerbaijani manat in 2018 Obverse.jpg",
+				"value": 200,
+				"label": "200 manat",
+				"year": 2018
+			}
+		],
+		"coins": [
+			{
+				"file": "AZ-2019-5manat-University-b.png",
+				"value": 5,
+				"label": "5 manat",
+				"year": 2019
+			},
+			{
+				"file": "AZ-2020-50manat-Karabakh-a.png",
+				"value": 50,
+				"label": "50 manat",
+				"year": 2020
+			},
+			{
+				"file": "AZ-2016-100manat-Deal-b.png",
+				"value": 100,
+				"label": "100 manat",
+				"year": 2016
+			}
+		]
+	},
+	"BEF": {
+		"notes": [
+			{
+				"file": "1000 Franc Note.jpg",
+				"value": 1000,
+				"label": "1,000 francs"
+			}
+		],
+		"coins": []
+	},
+	"BGN": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Bulgaria 1 Stotinka 2000.jpg",
+				"value": 0.01,
+				"label": "1 stotinka",
+				"year": 2000
+			}
+		]
+	},
+	"BGO": {
+		"notes": [
+			{
+				"file": "5leva 1922.jpg",
+				"value": 5,
+				"label": "5 leva",
+				"year": 1922
+			},
+			{
+				"file": "10Leva 1922.jpg",
+				"value": 10,
+				"label": "10 leva",
+				"year": 1922
+			},
+			{
+				"file": "20leva 1922.jpg",
+				"value": 20,
+				"label": "20 leva",
+				"year": 1922
+			},
+			{
+				"file": "50leva 1922.jpg",
+				"value": 50,
+				"label": "50 leva",
+				"year": 1922
+			},
+			{
+				"file": "100leva 1922.jpg",
+				"value": 100,
+				"label": "100 leva",
+				"year": 1922
+			},
+			{
+				"file": "500Leva 1922.jpg",
+				"value": 500,
+				"label": "500 leva",
+				"year": 1922
+			},
+			{
+				"file": "1000Leva 1925.jpg",
+				"value": 1000,
+				"label": "1,000 leva",
+				"year": 1925
+			},
+			{
+				"file": "5000Leva 1925.jpg",
+				"value": 5000,
+				"label": "5,000 leva",
+				"year": 1925
+			}
+		],
+		"coins": [
+			{
+				"file": "5 stotinki 1913.jpg",
+				"value": 0.05,
+				"label": "5 stotinki",
+				"year": 1913
+			},
+			{
+				"file": "10 stotinki 1888 y 1906.jpg",
+				"value": 0.1,
+				"label": "10 stotinki",
+				"year": 1888
+			},
+			{
+				"file": "Bulgaria 20 stotinka.JPG",
+				"value": 0.2,
+				"label": "20 stotinki",
+				"year": 1912
+			},
+			{
+				"file": "Bulgarian Coin 50 Stotinki 1937 Reverse.jpg",
+				"value": 0.5,
+				"label": "50 stotinki",
+				"year": 1937
+			},
+			{
+				"file": "1 leva 1925.jpg",
+				"value": 1,
+				"label": "1 lev",
+				"year": 1925
+			},
+			{
+				"file": "Bulgarian Coin 2 Leva 1882 Reverse.jpg",
+				"value": 2,
+				"label": "2 leva",
+				"year": 1882
+			},
+			{
+				"file": "5 leva Ferdinand I - 1894.png",
+				"value": 5,
+				"label": "5 leva",
+				"year": 1894
+			},
+			{
+				"file": "100 leva Boris III 1934.png",
+				"value": 100,
+				"label": "100 leva",
+				"year": 1934
+			}
+		]
+	},
+	"BHD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Bahrain-5-fils-1965.jpg",
+				"value": 0.005,
+				"label": "5 fils",
+				"year": 1965
+			},
+			{
+				"file": "Bahrain-10-fils-1965 (1).jpg",
+				"value": 0.01,
+				"label": "10 fils",
+				"year": 1965
+			},
+			{
+				"file": "Bahrain-25-fils-1965 (1).jpg",
+				"value": 0.025,
+				"label": "25 fils",
+				"year": 1965
+			},
+			{
+				"file": "Bahrain-50-fils-1965 (1).jpg",
+				"value": 0.05,
+				"label": "50 fils",
+				"year": 1965
+			},
+			{
+				"file": "100 Fils (1965).jpg",
+				"value": 0.1,
+				"label": "100 fils",
+				"year": 1965
+			}
+		]
+	},
+	"BMD": {
+		"notes": [
+			{
+				"file": "Bermuda 2 Dollar observe.jpg",
+				"value": 2,
+				"label": "2 dollars"
+			}
+		],
+		"coins": [
+			{
+				"file": "1 dollar Bermuda 1972.png",
+				"value": 1,
+				"label": "1 dollar",
+				"year": 1972
+			}
+		]
+	},
+	"BND": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "20 Dollars - Hassanal Bolkiah 1988.png",
+				"value": 20,
+				"label": "20 dollars",
+				"year": 1988
+			}
+		]
+	},
+	"BOL": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Bolivia 1 boliviano 1872 obverse.jpg",
+				"value": 1,
+				"label": "1 boliviano",
+				"year": 1872
+			}
+		]
+	},
+	"BOP": {
+		"notes": [
+			{
+				"file": "10 Pesos Bolivianos - German Busch - 1963 Front.jpg",
+				"value": 10,
+				"label": "10 pesos",
+				"year": 1963
+			}
+		],
+		"coins": []
+	},
+	"BRB": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Moeda FAO 1 centavo do Brasil 1975.jpg",
+				"value": 0.01,
+				"label": "1 centavo",
+				"year": 1975
+			},
+			{
+				"file": "Moeda FAO 2 centavos do Brasil 1975.jpg",
+				"value": 0.02,
+				"label": "2 centavos",
+				"year": 1975
+			},
+			{
+				"file": "Moeda FAO 5 centavos do Brasil 1976.jpg",
+				"value": 0.05,
+				"label": "5 centavos",
+				"year": 1976
+			},
+			{
+				"file": "10 centavos Brazilian cruzeiro (1974) front.JPG",
+				"value": 0.1,
+				"label": "10 centavos",
+				"year": 1974
+			},
+			{
+				"file": "50 centavos Brazilian cruzeiro (1970) front.JPG",
+				"value": 0.5,
+				"label": "50 centavos",
+				"year": 1970
+			},
+			{
+				"file": "Moeda de 1 cruzeiro de 1975.jpg",
+				"value": 1,
+				"label": "1 cruzeiro",
+				"year": 1975
+			},
+			{
+				"file": "Moeda de 5 cruzeiros de 1981 - anverso.jpg",
+				"value": 5,
+				"label": "5 cruzeiros",
+				"year": 1981
+			},
+			{
+				"file": "10-cruzeiros-novos-1985-anverso.png",
+				"value": 10,
+				"label": "10 cruzeiros",
+				"year": 1985
+			},
+			{
+				"file": "20-cruzeiros-novos-1984-anverso.png",
+				"value": 20,
+				"label": "20 cruzeiros",
+				"year": 1984
+			},
+			{
+				"file": "50 Cruzeiros BRB de 1985.png",
+				"value": 50,
+				"label": "50 cruzeiros",
+				"year": 1985
+			},
+			{
+				"file": "100-cruzeiros-novos-1985-anverso.png",
+				"value": 100,
+				"label": "100 cruzeiros",
+				"year": 1985
+			},
+			{
+				"file": "200-cruzeiros-novos-1985-anverso.png",
+				"value": 200,
+				"label": "200 cruzeiros",
+				"year": 1985
+			},
+			{
+				"file": "500 cruzeiros de Brasil - Anverso.jpg",
+				"value": 500,
+				"label": "500 cruzeiros",
+				"year": 1985
+			}
+		]
+	},
+	"BRC": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 centavo de Cruzado BRC de 1986.png",
+				"value": 0.01,
+				"label": "1 centavo",
+				"year": 1986
+			},
+			{
+				"file": "10 centavos de Cruzado BRC de 1986 (verso).png",
+				"value": 0.1,
+				"label": "10 centavos",
+				"year": 1986
+			},
+			{
+				"file": "1 Cruzado BRC de 1988.png",
+				"value": 1,
+				"label": "1 cruzado",
+				"year": 1988
+			},
+			{
+				"file": "5-cruzados-1986.png",
+				"value": 5,
+				"label": "5 cruzados",
+				"year": 1986
+			},
+			{
+				"file": "10 Cruzados BRC de 1988.png",
+				"value": 10,
+				"label": "10 cruzados",
+				"year": 1988
+			}
+		]
+	},
+	"BRE": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "5 Cruzeiros BRE de 1990.png",
+				"value": 5,
+				"label": "5 cruzeiros",
+				"year": 1990
+			},
+			{
+				"file": "50-cruzeiros-1991-anverso.png",
+				"value": 50,
+				"label": "50 cruzeiros",
+				"year": 1991
+			},
+			{
+				"file": "100 Cruzeiros BRE de 1992.png",
+				"value": 100,
+				"label": "100 cruzeiros",
+				"year": 1992
+			},
+			{
+				"file": "500-cruzeiros-1992-anverso.png",
+				"value": 500,
+				"label": "500 cruzeiros",
+				"year": 1992
+			}
+		]
+	},
+	"BRL": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 Centavo (1997) - Vorderseite (alt).jpg",
+				"value": 0.01,
+				"label": "1 centavo",
+				"year": 1997
+			},
+			{
+				"file": "5 CENTAVOS Brasil 1998.jpg",
+				"value": 0.05,
+				"label": "5 centavos",
+				"year": 1998
+			},
+			{
+				"file": "10 Centavos (2018) - Vorderseite.jpg",
+				"value": 0.1,
+				"label": "10 centavos",
+				"year": 2018
+			},
+			{
+				"file": "25 Centavos (2021) - Vorderseite.jpg",
+				"value": 0.25,
+				"label": "25 centavos",
+				"year": 2021
+			},
+			{
+				"file": "50 Centavos (2018) - Vorderseite.jpg",
+				"value": 0.5,
+				"label": "50 centavos",
+				"year": 2018
+			},
+			{
+				"file": "1 Real (2017) - Vorderseite.jpg",
+				"value": 1,
+				"label": "1 real",
+				"year": 2017
+			}
+		]
+	},
+	"BRZ": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "10 Centavos de Cruzeiro BRZ de 1945.png",
+				"value": 0.1,
+				"label": "10 centavos",
+				"year": 1945
+			},
+			{
+				"file": "20 Centavos de Cruzeiro BRZ de 1953.png",
+				"value": 0.2,
+				"label": "20 centavos",
+				"year": 1953
+			},
+			{
+				"file": "50 Centavos de Cruzeiro BRZ de 1955.png",
+				"value": 0.5,
+				"label": "50 centavos",
+				"year": 1955
+			},
+			{
+				"file": "1 Cruzeiro (BRZ) de 1944.png",
+				"value": 1,
+				"label": "1 cruzeiro",
+				"year": 1944
+			},
+			{
+				"file": "2 Cruzeiros BRZ de 1945.png",
+				"value": 2,
+				"label": "2 cruzeiros",
+				"year": 1945
+			},
+			{
+				"file": "5-cruzeiros-1943-anverso.png",
+				"value": 5,
+				"label": "5 cruzeiros",
+				"year": 1943
+			},
+			{
+				"file": "10-cruzeiros-1965-anverso.png",
+				"value": 10,
+				"label": "10 cruzeiros",
+				"year": 1965
+			},
+			{
+				"file": "20-cruzeiros-1965-anverso.png",
+				"value": 20,
+				"label": "20 cruzeiros",
+				"year": 1965
+			},
+			{
+				"file": "50 Cruzeiros (BRZ) - 1965.png",
+				"value": 50,
+				"label": "50 cruzeiros",
+				"year": 1965
+			}
+		]
+	},
+	"BSD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Baha1966onecentobv.jpg",
+				"value": 0.01,
+				"label": "1 cent",
+				"year": 1966
+			},
+			{
+				"file": "2 dollar Bahamas 1970.png",
+				"value": 2,
+				"label": "2 dollars",
+				"year": 1970
+			}
+		]
+	},
+	"BTN": {
+		"notes": [
+			{
+				"file": "1 Ngultrum Buthan.jpg",
+				"value": 1,
+				"label": "1 ngultrum"
+			},
+			{
+				"file": "10 Ngultrum Vorderseite.jpg",
+				"value": 10,
+				"label": "10 ngultrum"
+			},
+			{
+				"file": "20 Ngultrum Vorderseite.jpg",
+				"value": 20,
+				"label": "20 ngultrum"
+			},
+			{
+				"file": "50 Ngultrum Vorderseite.jpg",
+				"value": 50,
+				"label": "50 ngultrum"
+			},
+			{
+				"file": "100 Ngultrum Vorderseite.jpg",
+				"value": 100,
+				"label": "100 ngultrum"
+			},
+			{
+				"file": "500 Ngultrum banknote 1st series (A).png",
+				"value": 500,
+				"label": "500 ngultrum"
+			}
+		],
+		"coins": [
+			{
+				"file": "5 chetrums 1974 BTN011.JPG",
+				"value": 0.05,
+				"label": "5 chetrums",
+				"year": 1974
+			},
+			{
+				"file": "1ngultrum.jpg",
+				"value": 1,
+				"label": "1 ngultrum"
+			}
+		]
+	},
+	"BUK": {
+		"notes": [
+			{
+				"file": "1952Burma1Kyat.jpg",
+				"value": 1,
+				"label": "1 kyat",
+				"year": 1952
+			},
+			{
+				"file": "1952Burma5Kyat.jpg",
+				"value": 5,
+				"label": "5 kyat",
+				"year": 1952
+			},
+			{
+				"file": "1952Burma10Kyat.jpg",
+				"value": 10,
+				"label": "10 kyat",
+				"year": 1952
+			}
+		],
+		"coins": [
+			{
+				"file": "Burma 1 pya 1953.jpg",
+				"value": 0.01,
+				"label": "1 pya",
+				"year": 1953
+			}
+		]
+	},
+	"BYB": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Памятная монета Борисоглебская церковь. Гродно серия Памятники архитектуры Беларуси 1 рубль back.jpg",
+				"value": 1,
+				"label": "1 ruble",
+				"year": 1999
+			}
+		]
+	},
+	"BYR": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "BE-2009-20roubles-Stork-a.png",
+				"value": 20,
+				"label": "20 rubles",
+				"year": 2009
+			},
+			{
+				"file": "BY-2009-50roubles-Squirrel-a.png",
+				"value": 50,
+				"label": "50 rubles",
+				"year": 2009
+			}
+		]
+	},
+	"BZD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Belize 1 Cent - Obverse.jpg",
+				"value": 0.01,
+				"label": "1 cent"
+			},
+			{
+				"file": "Belize 5 cents coin 2022 obverse.jpg",
+				"value": 0.05,
+				"label": "5 cents",
+				"year": 2022
+			},
+			{
+				"file": "Belize 50 Cent Coin - Obverse.jpg",
+				"value": 0.5,
+				"label": "50 cents"
+			},
+			{
+				"file": "Belize 1 Dollar Coin.jpg",
+				"value": 1,
+				"label": "1 dollar"
+			}
+		]
+	},
+	"CAD": {
+		"notes": [
+			{
+				"file": "1881 $5 Bill Bank of Nova Scotia.png",
+				"value": 5,
+				"label": "5 dollars",
+				"year": 1881
+			},
+			{
+				"file": "Molsons Bank ten-dollar banknote from 1905.jpg",
+				"value": 10,
+				"label": "10 dollars",
+				"year": 1905
+			}
+		],
+		"coins": [
+			{
+				"file": "Monnaie - Canada, Victoria, 1 cent, Heaton, 1858 - btv1b113375090 (1 of 2).jpg",
+				"value": 0.01,
+				"label": "1 cent",
+				"year": 1858
+			},
+			{
+				"file": "Monnaie - Canada, Victoria, 5 cents, Heaton, 1858 - btv1b11337504r (1 of 2).jpg",
+				"value": 0.05,
+				"label": "5 cents",
+				"year": 1858
+			},
+			{
+				"file": "1977 Canada 10 cents (5198403999).jpg",
+				"value": 0.1,
+				"label": "10 cents",
+				"year": 1977
+			},
+			{
+				"file": "Canadian 25 cents 1973.png",
+				"value": 0.25,
+				"label": "25 cents",
+				"year": 1973
+			},
+			{
+				"file": "1953 Canada Silver 50 Cents – Obverse.png",
+				"value": 0.5,
+				"label": "50 cents",
+				"year": 1953
+			},
+			{
+				"file": "1 dollar Elizabeth II Canada - 1965.png",
+				"value": 1,
+				"label": "1 dollar",
+				"year": 1965
+			},
+			{
+				"file": "10 dollar gold coin (Canada).png",
+				"value": 10,
+				"label": "10 dollars",
+				"year": 1913
+			}
+		]
+	},
+	"COP": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "50 Pesos COL - Anverso.jpg",
+				"value": 50,
+				"label": "50 pesos"
+			},
+			{
+				"file": "Moneda 200 pesos colombianos 2016.jpg",
+				"value": 200,
+				"label": "200 pesos",
+				"year": 2016
+			},
+			{
+				"file": "Moneda 500 pesos Colombia COP-Versión 2012- Sello.jpg",
+				"value": 500,
+				"label": "500 pesos",
+				"year": 2012
+			},
+			{
+				"file": "Moneda 1 000 pesos colombianos.jpg",
+				"value": 1000,
+				"label": "1,000 pesos"
+			}
+		]
+	},
+	"CRC": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "COSTA RICA, 10 Colones à l'effigie de Christophe Colomb.jpg",
+				"value": 10,
+				"label": "10 colones",
+				"year": 1900
+			}
+		]
+	},
+	"CSD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 dinar coin (2005).jpg",
+				"value": 1,
+				"label": "1 dinar",
+				"year": 2005
+			},
+			{
+				"file": "2 dinar coin reverse (2003).jpg",
+				"value": 2,
+				"label": "2 dinars",
+				"year": 2003
+			},
+			{
+				"file": "5 dinar coin (2003).jpg",
+				"value": 5,
+				"label": "5 dinars",
+				"year": 2003
+			},
+			{
+				"file": "10 dinar coin (2003).jpg",
+				"value": 10,
+				"label": "10 dinars",
+				"year": 2003
+			},
+			{
+				"file": "20 dinar coin (2003).jpg",
+				"value": 20,
+				"label": "20 dinars",
+				"year": 2003
+			}
+		]
+	},
+	"CSK": {
+		"notes": [
+			{
+				"file": "50 Korun Czechoslovakia 1953.jpg",
+				"value": 50,
+				"label": "50 korun",
+				"year": 1953
+			}
+		],
+		"coins": []
+	},
+	"CUP": {
+		"notes": [
+			{
+				"file": "Cuba 200 Pesos banknote of 1891.jpg",
+				"value": 200,
+				"label": "200 pesos",
+				"year": 1891
+			}
+		],
+		"coins": [
+			{
+				"file": "Monnaie - Cuba, 1 centavo, 1963 - btv1b113369506 (1 of 2).jpg",
+				"value": 0.01,
+				"label": "1 centavo",
+				"year": 1963
+			},
+			{
+				"file": "5 Pesos en or à l'effigie de José Marti.jpg",
+				"value": 5,
+				"label": "5 pesos",
+				"year": 1916
+			}
+		]
+	},
+	"CVE": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 Escudo of Cape Verde 02.png",
+				"value": 1,
+				"label": "1 escudo"
+			},
+			{
+				"file": "Cabo Verde-5 escudos-Campanula jacobaea.jpg",
+				"value": 5,
+				"label": "5 escudos"
+			}
+		]
+	},
+	"CYP": {
+		"notes": [
+			{
+				"file": "Cyprus-1-pound-1955-F.jpg",
+				"value": 1,
+				"label": "1 pound",
+				"year": 1955
+			}
+		],
+		"coins": []
+	},
+	"DDM": {
+		"notes": [
+			{
+				"file": "5-Mark Banknote of the German Democratic Republic (DDR), 1975 Issue.jpg",
+				"value": 5,
+				"label": "5 mark",
+				"year": 1975
+			},
+			{
+				"file": "10Mark DDR.JPG",
+				"value": 10,
+				"label": "10 mark",
+				"year": 1971
+			},
+			{
+				"file": "20Mark DDR.JPG",
+				"value": 20,
+				"label": "20 mark",
+				"year": 1975
+			},
+			{
+				"file": "50-Mark Banknote of the German Democratic Republic (DDR), 1971 Issue.jpg",
+				"value": 50,
+				"label": "50 mark",
+				"year": 1971
+			},
+			{
+				"file": "100-Mark Banknote of the German Democratic Republic (DDR), 1975 Issue.jpg",
+				"value": 100,
+				"label": "100 mark",
+				"year": 1975
+			},
+			{
+				"file": "500mark-ddr.jpg",
+				"value": 500,
+				"label": "500 mark",
+				"year": 1985
+			}
+		],
+		"coins": []
+	},
+	"DJF": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Djibouti-1-franc-1977 (1).jpg",
+				"value": 1,
+				"label": "1 franc",
+				"year": 1977
+			},
+			{
+				"file": "Djibouti-2-francs-1996 (1).jpg",
+				"value": 2,
+				"label": "2 francs",
+				"year": 1996
+			},
+			{
+				"file": "Djibouti-5-francs-1991 (1).jpg",
+				"value": 5,
+				"label": "5 francs",
+				"year": 1991
+			},
+			{
+				"file": "Djibouti-10-francs-2007 (1).jpg",
+				"value": 10,
+				"label": "10 francs",
+				"year": 2007
+			},
+			{
+				"file": "Djibouti-20-francs-1991 (1).jpg",
+				"value": 20,
+				"label": "20 francs",
+				"year": 1991
+			}
+		]
+	},
+	"DKK": {
+		"notes": [
+			{
+				"file": "50 Kroner - Bagside - 1926.png",
+				"value": 50,
+				"label": "50 kroner",
+				"year": 1926
+			},
+			{
+				"file": "100 Kroner - Bagside - 1922.png",
+				"value": 100,
+				"label": "100 kroner",
+				"year": 1922
+			},
+			{
+				"file": "500 Kroner - Forside - 1941.png",
+				"value": 500,
+				"label": "500 kroner",
+				"year": 1941
+			}
+		],
+		"coins": [
+			{
+				"file": "Christian IX 10 øre.JPG",
+				"value": 0.1,
+				"label": "10 øre",
+				"year": 1899
+			},
+			{
+				"file": "DK 1 Krone 1966 2.jpg",
+				"value": 1,
+				"label": "1 krone",
+				"year": 1966
+			}
+		]
+	},
+	"DOP": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 centavo 1969.jpg",
+				"value": 0.01,
+				"label": "1 centavo",
+				"year": 1969
+			}
+		]
+	},
+	"ESP": {
+		"notes": [
+			{
+				"file": "Billete de diez pesetas españolas de 1935.jpg",
+				"value": 10,
+				"label": "10 pesetas",
+				"year": 1935
+			},
+			{
+				"file": "Billete de 25 pesetas - Calderón de la Barca.jpg",
+				"value": 25,
+				"label": "25 pesetas",
+				"year": 1928
+			},
+			{
+				"file": "Billete de cincuenta pesetas de 1928.jpg",
+				"value": 50,
+				"label": "50 pesetas",
+				"year": 1928
+			},
+			{
+				"file": "Billete de cien pesetas españolas de 1925.jpg",
+				"value": 100,
+				"label": "100 pesetas",
+				"year": 1925
+			},
+			{
+				"file": "Billete de quinientas pesetas españolas de 1931.jpg",
+				"value": 500,
+				"label": "500 pesetas",
+				"year": 1931
+			},
+			{
+				"file": "Billete de mil pesetas españolas de 1928.jpg",
+				"value": 1000,
+				"label": "1,000 pesetas",
+				"year": 1928
+			}
+		],
+		"coins": []
+	},
+	"EUR": {
+		"notes": [
+			{
+				"file": "5 euroskavra.jpg",
+				"value": 5,
+				"label": "5 euro"
+			},
+			{
+				"file": "200€ Banknote 2019 02.jpg",
+				"value": 200,
+				"label": "200 euro",
+				"year": 2019
+			}
+		],
+		"coins": [
+			{
+				"file": "1 Cent Euro 2026.jpg",
+				"value": 0.01,
+				"label": "1 cent"
+			},
+			{
+				"file": "LV 2 centi.png",
+				"value": 0.02,
+				"label": "2 cents",
+				"year": 2014
+			},
+			{
+				"file": "1-2-5 cent de.jpg",
+				"value": 0.05,
+				"label": "5 cents"
+			},
+			{
+				"file": "10 Cents, Estland- 2011, obverse.jpg",
+				"value": 0.1,
+				"label": "10 cents",
+				"year": 2011
+			},
+			{
+				"file": "Brandenburger Tor 2026.jpg",
+				"value": 0.2,
+				"label": "20 cents",
+				"year": 2026
+			},
+			{
+				"file": "Obverse of Portuguese 50 cent euro coin.jpg",
+				"value": 0.5,
+				"label": "50 cents"
+			},
+			{
+				"file": "2005 Euro Portugal (5143814385).jpg",
+				"value": 1,
+				"label": "1 euro",
+				"year": 2005
+			},
+			{
+				"file": "1999 Euro (France mint) (5136129109).jpg",
+				"value": 2,
+				"label": "2 euro",
+				"year": 1999
+			}
+		]
+	},
+	"FIM": {
+		"notes": [
+			{
+				"file": "10 markkaa 1980 e.jpg",
+				"value": 10,
+				"label": "10 markkaa",
+				"year": 1980
+			},
+			{
+				"file": "500 markkaa 1975 e.jpg",
+				"value": 500,
+				"label": "500 markkaa",
+				"year": 1975
+			}
+		],
+		"coins": []
+	},
+	"FJD": {
+		"notes": [
+			{
+				"file": "Fiji 10 dollar note, reverse side (8031928059).jpg",
+				"value": 10,
+				"label": "10 dollars"
+			},
+			{
+				"file": "Fiji 100 Dollar observe.jpg",
+				"value": 100,
+				"label": "100 dollars"
+			}
+		],
+		"coins": []
+	},
+	"GBP": {
+		"notes": [
+			{
+				"file": "1 Pound - Bank of England (1816) Confucians 01.jpg",
+				"value": 1,
+				"label": "1 pound",
+				"year": 1816
+			},
+			{
+				"file": "BelfastBankingCo-2Pounds NewYorkBranch 1866 UlsterMuseum-Belfast 20220531.jpg",
+				"value": 2,
+				"label": "2 pounds",
+				"year": 1866
+			},
+			{
+				"file": "Kingdom of England Exchequer note-5 Pounds (1697).jpg",
+				"value": 5,
+				"label": "5 pounds",
+				"year": 1697
+			}
+		],
+		"coins": [
+			{
+				"file": "Monnaie - Royaume-Uni, George III, 1-4 penny, 1806 - btv1b11310031q (2 of 2).jpg",
+				"value": 0.0010416666666666667,
+				"label": "¼ penny",
+				"year": 1806
+			},
+			{
+				"file": "1 Penny à l'effigie de Georges IV.jpg",
+				"value": 0.004166666666666667,
+				"label": "1 penny",
+				"year": 1826
+			},
+			{
+				"file": "Monnaie - Royaume-Uni, Guillaume IV d'Angleterre, 1,5 pence, 1834 - btv1b113101118 (1 of 2).jpg",
+				"value": 0.00625,
+				"label": "1½ pence",
+				"year": 1834
+			},
+			{
+				"file": "Monnaie - Royaume-Uni, Guillaume IV d'Angleterre, 3 pence, 1831 - btv1b11310097w (1 of 2).jpg",
+				"value": 0.0125,
+				"label": "3 pence",
+				"year": 1831
+			},
+			{
+				"file": "Monnaie - Royaume-Uni, George III, 4 pence, 1800 - btv1b113099884 (1 of 2).jpg",
+				"value": 0.016666666666666666,
+				"label": "4 pence",
+				"year": 1800
+			},
+			{
+				"file": "Monnaie - Royaume-Uni, Charles Ier d'Angleterre, 1-2 pound, 1642 - btv1b11310144v (1 of 2).jpg",
+				"value": 0.5,
+				"label": "½ pound",
+				"year": 1642
+			},
+			{
+				"file": "Monnaie - Royaume-Uni, George III, 2 pounds, 1820 - btv1b11310038v (1 of 2).jpg",
+				"value": 2,
+				"label": "2 pounds",
+				"year": 1820
+			},
+			{
+				"file": "Monnaie - Royaume-Uni, George III, 5 pounds, 1820 - btv1b11310037d (1 of 2).jpg",
+				"value": 5,
+				"label": "5 pounds",
+				"year": 1820
+			}
+		]
+	},
+	"GEK": {
+		"notes": [
+			{
+				"file": "GeorgiaP27-50Kuponi-(1993)-donatedfvt f.jpg",
+				"value": 50,
+				"label": "50 kuponi",
+				"year": 1993
+			}
+		],
+		"coins": []
+	},
+	"GEL": {
+		"notes": [
+			{
+				"file": "1lari.jpg",
+				"value": 1,
+				"label": "1 lari",
+				"year": 2002
+			},
+			{
+				"file": "2lari.jpg",
+				"value": 2,
+				"label": "2 lari",
+				"year": 2002
+			},
+			{
+				"file": "Georgian new 5 lari avers.png",
+				"value": 5,
+				"label": "5 lari",
+				"year": 2017
+			},
+			{
+				"file": "Upgraded-10-lari.png",
+				"value": 10,
+				"label": "10 lari",
+				"year": 2019
+			},
+			{
+				"file": "Georgia - 20 Laris - 2016.jpg",
+				"value": 20,
+				"label": "20 lari",
+				"year": 2016
+			},
+			{
+				"file": "50 lari.jpg",
+				"value": 50,
+				"label": "50 lari",
+				"year": 2004
+			},
+			{
+				"file": "100lari.jpg",
+				"value": 100,
+				"label": "100 lari"
+			},
+			{
+				"file": "200 lari. Georgia, 2006 a.jpg",
+				"value": 200,
+				"label": "200 lari",
+				"year": 2006
+			}
+		],
+		"coins": [
+			{
+				"file": "GE-2004-1lari-Football-a.png",
+				"value": 1,
+				"label": "1 lari",
+				"year": 2004
+			},
+			{
+				"file": "GE-2006-2lari-Football-Ag-a.png",
+				"value": 2,
+				"label": "2 lari",
+				"year": 2006
+			},
+			{
+				"file": "GE-2019-5lari-Constituent-Assembly-Ag-a.png",
+				"value": 5,
+				"label": "5 lari",
+				"year": 2019
+			},
+			{
+				"file": "GE-2009-10lari-Church-b.png",
+				"value": 10,
+				"label": "10 lari",
+				"year": 2009
+			},
+			{
+				"file": "GE-2008-20lari-Opimpic-Ag-a.png",
+				"value": 20,
+				"label": "20 lari",
+				"year": 2008
+			},
+			{
+				"file": "GE-2006-50lari-Fleece-b.png",
+				"value": 50,
+				"label": "50 lari",
+				"year": 2006
+			},
+			{
+				"file": "GE-2006-100lari-Fleece-a.png",
+				"value": 100,
+				"label": "100 lari",
+				"year": 2006
+			}
+		]
+	},
+	"GHC": {
+		"notes": [
+			{
+				"file": "1 cedi (1979).jpg",
+				"value": 1,
+				"label": "1 cedi",
+				"year": 1979
+			},
+			{
+				"file": "2 cedis (1972).jpg",
+				"value": 2,
+				"label": "2 cedis",
+				"year": 1977
+			},
+			{
+				"file": "5 cedis (1979).jpg",
+				"value": 5,
+				"label": "5 cedis",
+				"year": 1982
+			},
+			{
+				"file": "10 cedi (1978), front-1.jpg",
+				"value": 10,
+				"label": "10 cedis",
+				"year": 1978
+			},
+			{
+				"file": "20 cedis (1984).jpg",
+				"value": 20,
+				"label": "20 cedis",
+				"year": 1984
+			},
+			{
+				"file": "50 cedis (1979).jpg",
+				"value": 50,
+				"label": "50 cedis",
+				"year": 1979
+			},
+			{
+				"file": "1000 cedis (1991).png",
+				"value": 1000,
+				"label": "1,000 cedis",
+				"year": 1991
+			},
+			{
+				"file": "2000 cedis (1994).png",
+				"value": 2000,
+				"label": "2,000 cedis",
+				"year": 1994
+			},
+			{
+				"file": "10000 cedis (2002).jpg",
+				"value": 10000,
+				"label": "10,000 cedis",
+				"year": 2002
+			},
+			{
+				"file": "20000 cedis (2002).jpg",
+				"value": 20000,
+				"label": "20,000 cedis",
+				"year": 2002
+			}
+		],
+		"coins": [
+			{
+				"file": "50 pesewas (new cedi).jpg",
+				"value": 0.5,
+				"label": "50 pesewas",
+				"year": 1979
+			},
+			{
+				"file": "1 cedi (new cedi).jpg",
+				"value": 1,
+				"label": "1 cedi",
+				"year": 1979
+			},
+			{
+				"file": "Münze Ghana Muschel 1991 Steel 20 cedis coin showing a cowrie shell.jpg",
+				"value": 20,
+				"label": "20 cedis",
+				"year": 1991
+			}
+		]
+	},
+	"GMD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Gambia 1 dalasi-2.JPG",
+				"value": 1,
+				"label": "1 dalasi",
+				"year": 1998
+			}
+		]
+	},
+	"GNF": {
+		"notes": [
+			{
+				"file": "Guinea 100 francs 1998.jpg",
+				"value": 100,
+				"label": "100 francs",
+				"year": 1998
+			},
+			{
+				"file": "Avers d'un billet de 500 francs guinéens de 2022.jpg",
+				"value": 500,
+				"label": "500 francs",
+				"year": 2022
+			}
+		],
+		"coins": []
+	},
+	"GTQ": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Monnaie - Guatemala, République, 5 centavos, 1969 - btv1b11346747g (1 of 2).jpg",
+				"value": 0.05,
+				"label": "5 centavos",
+				"year": 1969
+			},
+			{
+				"file": "Monnaie - Guatemala, République, 10 centavos, 1986 - btv1b11346745k (1 of 2).jpg",
+				"value": 0.1,
+				"label": "10 centavos",
+				"year": 1986
+			},
+			{
+				"file": "Monnaie - Guatemala, République, 25 centavos, 1969 - btv1b11346743p (1 of 2).jpg",
+				"value": 0.25,
+				"label": "25 centavos",
+				"year": 1969
+			}
+		]
+	},
+	"GYD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Qayana-1-Dollar.jpg",
+				"value": 1,
+				"label": "1 dollar"
+			}
+		]
+	},
+	"HKD": {
+		"notes": [
+			{
+				"file": "Hkd 10dollar note sc obverse.jpg",
+				"value": 10,
+				"label": "10 dollars"
+			},
+			{
+				"file": "50 dollar note, Hong Kong & Shanghai Banking Corporation, 1930 - Hong Kong Museum of History - DSC01012.JPG",
+				"value": 50,
+				"label": "50 dollars",
+				"year": 1930
+			},
+			{
+				"file": "100 dollar note, Hong Kong & Shanghai Banking Corporation, 1930 - Hong Kong Museum of History - DSC01014.JPG",
+				"value": 100,
+				"label": "100 dollars",
+				"year": 1930
+			},
+			{
+				"file": "500 dollar note, Hong Kong & Shanghai Banking Corporation, 1930 - Hong Kong Museum of History - DSC01016.JPG",
+				"value": 500,
+				"label": "500 dollars",
+				"year": 1930
+			}
+		],
+		"coins": [
+			{
+				"file": "5 cents - Hong Kong (1937) - Scott Semans.jpg",
+				"value": 0.05,
+				"label": "5 cents",
+				"year": 1937
+			},
+			{
+				"file": "10 cents - Hong Kong (1939) - Scott Semans.jpg",
+				"value": 0.1,
+				"label": "10 cents",
+				"year": 1939
+			},
+			{
+				"file": "20 Cents - Hong Kong (1904 - King Edward VII) MA-Shops.jpg",
+				"value": 0.2,
+				"label": "20 cents",
+				"year": 1904
+			},
+			{
+				"file": "King George VI Hong Kong 50 Cents 1951.jpg",
+				"value": 0.5,
+				"label": "50 cents",
+				"year": 1951
+			}
+		]
+	},
+	"HRK": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1995-Croazia-5-lipa-r.jpg",
+				"value": 0.05,
+				"label": "5 lipa",
+				"year": 1995
+			},
+			{
+				"file": "1999-Croazia-10-lipa-d.jpg",
+				"value": 0.1,
+				"label": "10 lipa",
+				"year": 1999
+			},
+			{
+				"file": "1995-Croazia-20-lipa-r.jpg",
+				"value": 0.2,
+				"label": "20 lipa",
+				"year": 1995
+			},
+			{
+				"file": "1995-Croazia-1-Kuna-r.jpg",
+				"value": 1,
+				"label": "1 kuna",
+				"year": 1995
+			}
+		]
+	},
+	"HTG": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Monnaie - Haïti, 1 centime, Paris, 1895 - btv1b113370739 (1 of 2).jpg",
+				"value": 0.01,
+				"label": "1 centime",
+				"year": 1895
+			},
+			{
+				"file": "Haiti 5 Centimes 1905.JPG",
+				"value": 0.05,
+				"label": "5 centimes",
+				"year": 1905
+			},
+			{
+				"file": "Monnaie - Haïti, 10 centimes, 1881 - btv1b11337071d (1 of 2).jpg",
+				"value": 0.1,
+				"label": "10 centimes",
+				"year": 1881
+			},
+			{
+				"file": "Monnaie - Haïti, 20 centimes, 1881 - btv1b113370684 (1 of 2).jpg",
+				"value": 0.2,
+				"label": "20 centimes",
+				"year": 1881
+			},
+			{
+				"file": "Monnaie - Haïti, 50 centimes, 1882 - btv1b113370667 (1 of 2).jpg",
+				"value": 0.5,
+				"label": "50 centimes",
+				"year": 1882
+			},
+			{
+				"file": "Monnaie - Haïti, 1 gourde, 1881 - btv1b11336940s (1 of 2).jpg",
+				"value": 1,
+				"label": "1 gourde",
+				"year": 1881
+			}
+		]
+	},
+	"HUF": {
+		"notes": [
+			{
+				"file": "500 forint.jpg",
+				"value": 500,
+				"label": "500 forint",
+				"year": 1980
+			}
+		],
+		"coins": [
+			{
+				"file": "10 fillér mnk.jpg",
+				"value": 0.1,
+				"label": "10 fillér",
+				"year": 1946
+			},
+			{
+				"file": "20 fillér recés.jpg",
+				"value": 0.2,
+				"label": "20 fillér",
+				"year": 1946
+			},
+			{
+				"file": "5 Forint-előlap.jpg",
+				"value": 5,
+				"label": "5 forint"
+			},
+			{
+				"file": "50 Forint Comemmorative Ambulance Front.jpg",
+				"value": 50,
+				"label": "50 forint"
+			},
+			{
+				"file": "100 Forint Comemmorative Army Front.jpg",
+				"value": 100,
+				"label": "100 forint"
+			}
+		]
+	},
+	"IDR": {
+		"notes": [
+			{
+				"file": "Indonesia 1968 250s o.jpg",
+				"value": 2.5,
+				"label": "2½ rupiah",
+				"year": 1968
+			},
+			{
+				"file": "Sudirman 5 rupiah note 1968.JPG",
+				"value": 5,
+				"label": "5 rupiah",
+				"year": 1968
+			},
+			{
+				"file": "Indonesia 1968 10r o.jpg",
+				"value": 10,
+				"label": "10 rupiah",
+				"year": 1968
+			},
+			{
+				"file": "Indonesia 1968 25r o.jpg",
+				"value": 25,
+				"label": "25 rupiah",
+				"year": 1968
+			},
+			{
+				"file": "Indonesia 1968 50r o.jpg",
+				"value": 50,
+				"label": "50 rupiah",
+				"year": 1968
+			},
+			{
+				"file": "Indonesia 1968 100r o.jpg",
+				"value": 100,
+				"label": "100 rupiah",
+				"year": 1968
+			},
+			{
+				"file": "العمله 176.jpg",
+				"value": 2000,
+				"label": "2,000 rupiah",
+				"year": 2022
+			},
+			{
+				"file": "TE-2022-5000-depan.jpg",
+				"value": 5000,
+				"label": "5,000 rupiah",
+				"year": 2022
+			},
+			{
+				"file": "TE-2022-10000-depan.jpg",
+				"value": 10000,
+				"label": "10,000 rupiah",
+				"year": 2022
+			},
+			{
+				"file": "TE-2022-20000-depan.jpg",
+				"value": 20000,
+				"label": "20,000 rupiah",
+				"year": 2022
+			},
+			{
+				"file": "TE-2022-50000-depan.jpg",
+				"value": 50000,
+				"label": "50,000 rupiah",
+				"year": 2022
+			},
+			{
+				"file": "TE-2022-100000-depan.jpg",
+				"value": 100000,
+				"label": "100,000 rupiah",
+				"year": 2022
+			}
+		],
+		"coins": [
+			{
+				"file": "1970 Indonesia 5 Rupiah (30159738908).jpg",
+				"value": 5,
+				"label": "5 rupiah",
+				"year": 1970
+			},
+			{
+				"file": "New 100 rupiah front.jpg",
+				"value": 100,
+				"label": "100 rupiah"
+			},
+			{
+				"file": "200 rupiah coin obverse.jpg",
+				"value": 200,
+				"label": "200 rupiah"
+			},
+			{
+				"file": "500 rupiah coin obverse.jpg",
+				"value": 500,
+				"label": "500 rupiah"
+			},
+			{
+				"file": "1000 rupiah coin obverse.jpg",
+				"value": 1000,
+				"label": "1,000 rupiah",
+				"year": 2010
+			}
+		]
+	},
+	"ILP": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1-Agora-hatashlad-RJP.jpg",
+				"value": 0.01,
+				"label": "1 agora"
+			},
+			{
+				"file": "5 agorot 1976 obverse & reverse.png",
+				"value": 0.05,
+				"label": "5 agorot",
+				"year": 1976
+			},
+			{
+				"file": "10 Agorot (1960).jpg",
+				"value": 0.1,
+				"label": "10 agorot",
+				"year": 1962
+			},
+			{
+				"file": "25-Agorot-hatashlag-RJP.jpg",
+				"value": 0.25,
+				"label": "25 agorot"
+			},
+			{
+				"file": "Israel 1 pound 1967 obverse & reverse.png",
+				"value": 1,
+				"label": "1 pound",
+				"year": 1979
+			},
+			{
+				"file": "Israel 5 pound 1978 obverse & reverse.png",
+				"value": 5,
+				"label": "5 pounds",
+				"year": 1978
+			}
+		]
+	},
+	"ILS": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 Shekel-Münze-Vorderseite.jpeg",
+				"value": 1,
+				"label": "1 shekel"
+			}
+		]
+	},
+	"INR": {
+		"notes": [
+			{
+				"file": "India, 5 rupees note, 1871.jpg",
+				"value": 5,
+				"label": "5 rupees",
+				"year": 1871
+			},
+			{
+				"file": "India, 10 rupees note, 1901.jpg",
+				"value": 10,
+				"label": "10 rupees",
+				"year": 1901
+			},
+			{
+				"file": "India, Portrait Note of Queen Victoria, 20 Rupees, 1861.jpg",
+				"value": 20,
+				"label": "20 rupees",
+				"year": 1861
+			},
+			{
+				"file": "100 Rupee Note issued by the Government of India.jpg",
+				"value": 100,
+				"label": "100 rupees"
+			}
+		],
+		"coins": []
+	},
+	"IRR": {
+		"notes": [
+			{
+				"file": "Iran 10000 rials 1992 2.jpg",
+				"value": 10000,
+				"label": "10,000 rials",
+				"year": 1992
+			}
+		],
+		"coins": [
+			{
+				"file": "Iran, 1000 Rials, Tomb of Shah Cheragh, Shiraz.png",
+				"value": 1000,
+				"label": "1,000 rials"
+			}
+		]
+	},
+	"ISJ": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "5 aurar ISK (1926-1942).png",
+				"value": 0.05,
+				"label": "5 aurar",
+				"year": 1940
+			}
+		]
+	},
+	"JOD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "JOR - 1 qirsh.jpg",
+				"value": 0.01,
+				"label": "1 qirsh"
+			},
+			{
+				"file": "JOR - 1 dinar.jpg",
+				"value": 1,
+				"label": "1 dinar"
+			}
+		]
+	},
+	"KES": {
+		"notes": [
+			{
+				"file": "Kenya 50 Shilling banknote, reverse.jpg",
+				"value": 50,
+				"label": "50 shillings"
+			}
+		],
+		"coins": [
+			{
+				"file": "10 Shillings of Kenya 03.png",
+				"value": 10,
+				"label": "10 shillings"
+			}
+		]
+	},
+	"KGS": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "KG 2008 CuZn 1tyiyn a.png",
+				"value": 0.01,
+				"label": "1 tyiyn",
+				"year": 2008
+			},
+			{
+				"file": "KG 2008 CuZn 10tyiyn a.png",
+				"value": 0.1,
+				"label": "10 tyiyn",
+				"year": 2008
+			},
+			{
+				"file": "KG 2008 CuZn 50tyiyn a.png",
+				"value": 0.5,
+				"label": "50 tyiyn",
+				"year": 2008
+			},
+			{
+				"file": "KG 2008 Ni 3som a.png",
+				"value": 3,
+				"label": "3 som",
+				"year": 2008
+			}
+		]
+	},
+	"KHR": {
+		"notes": [
+			{
+				"file": "100 riel 2001 obverse.jpg",
+				"value": 100,
+				"label": "100 riel",
+				"year": 2001
+			},
+			{
+				"file": "2000 Riel obverse.jpg",
+				"value": 2000,
+				"label": "2,000 riel",
+				"year": 2001
+			},
+			{
+				"file": "5000 riel 2001 reverse.jpg",
+				"value": 5000,
+				"label": "5,000 riel",
+				"year": 2001
+			},
+			{
+				"file": "10000 riel 2001 reverse.jpg",
+				"value": 10000,
+				"label": "10,000 riel",
+				"year": 2001
+			},
+			{
+				"file": "50000 riel reverse.jpg",
+				"value": 50000,
+				"label": "50,000 riel",
+				"year": 2001
+			}
+		],
+		"coins": [
+			{
+				"file": "Cambodian 500 riel obverse.jpg",
+				"value": 500,
+				"label": "500 riel"
+			}
+		]
+	},
+	"KPW": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "North korea-1-chon-1959 (2).jpg",
+				"value": 0.01,
+				"label": "1 chon",
+				"year": 1959
+			},
+			{
+				"file": "North korea-5-chon-1959 (2).jpg",
+				"value": 0.05,
+				"label": "5 chon",
+				"year": 1959
+			},
+			{
+				"file": "10chon.JPG",
+				"value": 0.1,
+				"label": "10 chon"
+			}
+		]
+	},
+	"KRW": {
+		"notes": [
+			{
+				"file": "1000 KRW 2009 ob.jpg",
+				"value": 1000,
+				"label": "1,000 won",
+				"year": 2009
+			},
+			{
+				"file": "Products-16574.jpg",
+				"value": 2000,
+				"label": "2,000 won",
+				"year": 2017
+			}
+		],
+		"coins": [
+			{
+				"file": "South korea-1-won-1967 (1).jpg",
+				"value": 1,
+				"label": "1 won",
+				"year": 1967
+			},
+			{
+				"file": "CORÉE DU SUD 5 Won représentant le Geobukseon (bateau tortue).jpg",
+				"value": 5,
+				"label": "5 won",
+				"year": 1983
+			},
+			{
+				"file": "CORÉE DU SUD, 100 Won à l'effigie de l'Amiral Yi Sun-Shin.jpg",
+				"value": 100,
+				"label": "100 won",
+				"year": 2008
+			}
+		]
+	},
+	"KWD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Kuwait-1-fils-1961.jpg",
+				"value": 1,
+				"label": "1 fils",
+				"year": 1961
+			},
+			{
+				"file": "Kuwait-5-fils-1961.jpg",
+				"value": 5,
+				"label": "5 fils",
+				"year": 1961
+			},
+			{
+				"file": "Kuwait-10-fils-1961.jpg",
+				"value": 10,
+				"label": "10 fils",
+				"year": 1961
+			},
+			{
+				"file": "Kuwait-20-fils-1961 (1).jpg",
+				"value": 20,
+				"label": "20 fils",
+				"year": 1961
+			},
+			{
+				"file": "Kuwait-50-fils-1961 (1).jpg",
+				"value": 50,
+				"label": "50 fils",
+				"year": 1961
+			},
+			{
+				"file": "Kuwait-100-fils-1961 (1).jpg",
+				"value": 100,
+				"label": "100 fils",
+				"year": 1961
+			}
+		]
+	},
+	"LAK": {
+		"notes": [
+			{
+				"file": "1 Laotian kip in 1979 Obverse.jpg",
+				"value": 1,
+				"label": "1 kip",
+				"year": 1979
+			},
+			{
+				"file": "5 Laotian kip in 1979 Obverse.jpg",
+				"value": 5,
+				"label": "5 kip",
+				"year": 1979
+			},
+			{
+				"file": "10 Laotian kip in 1979 Obverse.jpg",
+				"value": 10,
+				"label": "10 kip",
+				"year": 1979
+			},
+			{
+				"file": "20 Laotian kip in 1979 Obverse.jpg",
+				"value": 20,
+				"label": "20 kip",
+				"year": 1979
+			},
+			{
+				"file": "50 Laotian kip in 1979 Obverse.jpg",
+				"value": 50,
+				"label": "50 kip",
+				"year": 1979
+			},
+			{
+				"file": "100 Laotian kip in 1979 Obverse.jpg",
+				"value": 100,
+				"label": "100 kip",
+				"year": 1979
+			},
+			{
+				"file": "Money.Laos (Photo by DAVID HOLT, 2011) (1).jpg",
+				"value": 500,
+				"label": "500 kip",
+				"year": 2011
+			},
+			{
+				"file": "1000 Laotian kip in 2003 Obverse.jpg",
+				"value": 1000,
+				"label": "1,000 kip",
+				"year": 2003
+			},
+			{
+				"file": "2000 Laotian kip in 2011 Obverse.jpg",
+				"value": 2000,
+				"label": "2,000 kip"
+			},
+			{
+				"file": "5000 Laotian kip in 2003 Obverse.jpg",
+				"value": 5000,
+				"label": "5,000 kip",
+				"year": 2003
+			},
+			{
+				"file": "10000 Laotian kip in 2002 Obverse.jpg",
+				"value": 10000,
+				"label": "10,000 kip",
+				"year": 2002
+			},
+			{
+				"file": "20000 Laotian kip in 2003 Obverse.jpg",
+				"value": 20000,
+				"label": "20,000 kip",
+				"year": 2003
+			},
+			{
+				"file": "50000 Laotian kip in 2004 Obverse.jpg",
+				"value": 50000,
+				"label": "50,000 kip",
+				"year": 2004
+			},
+			{
+				"file": "100.000 Laotian kip in 2020 Obverse.jpg",
+				"value": 100000,
+				"label": "100,000 kip",
+				"year": 2020
+			}
+		],
+		"coins": []
+	},
+	"LBP": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1-Piastre-Lebanon-1955.jpg",
+				"value": 0.01,
+				"label": "1 piastre",
+				"year": 1955
+			},
+			{
+				"file": "Lebanon-2-1-2-piastres-1955.jpg",
+				"value": 0.025,
+				"label": "2½ piastres",
+				"year": 1955
+			},
+			{
+				"file": "5-Piastres-Lebanon-1961.jpg",
+				"value": 0.05,
+				"label": "5 piastres",
+				"year": 1961
+			},
+			{
+				"file": "10-Piastres-Lebanon-1961.jpg",
+				"value": 0.1,
+				"label": "10 piastres",
+				"year": 1961
+			},
+			{
+				"file": "25-Piastres-Lebanon-1969.jpg",
+				"value": 0.25,
+				"label": "25 piastres",
+				"year": 1969
+			},
+			{
+				"file": "Lebanon 50 Piastres obv 1975.jpg",
+				"value": 0.5,
+				"label": "50 piastres",
+				"year": 1975
+			}
+		]
+	},
+	"LKR": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Colonial coin Ceylon (Sri Lanka) 10 cents 1944 (A).jpg",
+				"value": 0.1,
+				"label": "10 cents",
+				"year": 1944
+			}
+		]
+	},
+	"LRD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "5Cents-Liberia.jpg",
+				"value": 0.05,
+				"label": "5 cents"
+			},
+			{
+				"file": "10Cents-Liberia.jpg",
+				"value": 0.1,
+				"label": "10 cents"
+			},
+			{
+				"file": "25Cents-Liberia.jpg",
+				"value": 0.25,
+				"label": "25 cents"
+			},
+			{
+				"file": "50Cents-Liberia.jpg",
+				"value": 0.5,
+				"label": "50 cents"
+			},
+			{
+				"file": "Reverse of the 1 Dollar coin of Liberia (1968).jpg",
+				"value": 1,
+				"label": "1 dollar",
+				"year": 1968
+			}
+		]
+	},
+	"LSL": {
+		"notes": [
+			{
+				"file": "10 maloti lesotho.jpg",
+				"value": 10,
+				"label": "10 maloti"
+			},
+			{
+				"file": "Lesotho 100 maloti averse 2013.jpg",
+				"value": 100,
+				"label": "100 maloti",
+				"year": 2013
+			},
+			{
+				"file": "Lesotho 200 maloti averse 2015.jpg",
+				"value": 200,
+				"label": "200 maloti",
+				"year": 2015
+			}
+		],
+		"coins": []
+	},
+	"LTL": {
+		"notes": [
+			{
+				"file": "1 litas (1994).jpg",
+				"value": 1,
+				"label": "1 litas",
+				"year": 1994
+			},
+			{
+				"file": "2 litai (1993).jpg",
+				"value": 2,
+				"label": "2 litai",
+				"year": 1993
+			},
+			{
+				"file": "5 litai (1993).jpg",
+				"value": 5,
+				"label": "5 litai",
+				"year": 1993
+			},
+			{
+				"file": "10 litai (1997).jpg",
+				"value": 10,
+				"label": "10 litai",
+				"year": 1997
+			},
+			{
+				"file": "20 litai (1997).jpg",
+				"value": 20,
+				"label": "20 litai",
+				"year": 1997
+			},
+			{
+				"file": "50 litai (2003).jpg",
+				"value": 50,
+				"label": "50 litai",
+				"year": 2003
+			},
+			{
+				"file": "100 litai (2000).jpg",
+				"value": 100,
+				"label": "100 litai",
+				"year": 2000
+			},
+			{
+				"file": "LTU 200 Litu 1997 obv.jpg",
+				"value": 200,
+				"label": "200 litų",
+				"year": 1997
+			},
+			{
+				"file": "500 litai (2000).jpg",
+				"value": 500,
+				"label": "500 litai",
+				"year": 2000
+			}
+		],
+		"coins": [
+			{
+				"file": "10 centai (1997).jpg",
+				"value": 0.1,
+				"label": "10 centai",
+				"year": 2000
+			},
+			{
+				"file": "20 centai (1997).jpg",
+				"value": 0.2,
+				"label": "20 centai",
+				"year": 2000
+			},
+			{
+				"file": "50 centai (1997).jpg",
+				"value": 0.5,
+				"label": "50 centai",
+				"year": 2000
+			},
+			{
+				"file": "1 litas coin (1997).jpg",
+				"value": 1,
+				"label": "1 litas",
+				"year": 2000
+			},
+			{
+				"file": "2 litai coin (1997).jpg",
+				"value": 2,
+				"label": "2 litai",
+				"year": 2000
+			},
+			{
+				"file": "5 litai coin (1997).jpg",
+				"value": 5,
+				"label": "5 litai",
+				"year": 2000
+			}
+		]
+	},
+	"LUF": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 franc Luxembourg Charlotte (1960)-avers.png",
+				"value": 1,
+				"label": "1 franc",
+				"year": 1960
+			},
+			{
+				"file": "Lussemburgo 5 franchi.JPG",
+				"value": 5,
+				"label": "5 francs",
+				"year": 1986
+			},
+			{
+				"file": "100 Francs - Jean of Luxemburg 1964.png",
+				"value": 100,
+				"label": "100 francs",
+				"year": 1964
+			}
+		]
+	},
+	"LVL": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1Lats pinecone.png",
+				"value": 1,
+				"label": "1 lats",
+				"year": 2006
+			},
+			{
+				"file": "2Lati 1999.png",
+				"value": 2,
+				"label": "2 lati",
+				"year": 1999
+			}
+		]
+	},
+	"LYD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "50 dirham coin, SPLAJ, Libya (17124353540).jpg",
+				"value": 0.05,
+				"label": "50 dirhams"
+			},
+			{
+				"file": "Libyan dinar - 100 dirhams - obverse.jpg",
+				"value": 0.1,
+				"label": "100 dirhams"
+			}
+		]
+	},
+	"MAD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1dirham - 2002.png",
+				"value": 1,
+				"label": "1 dirham",
+				"year": 2002
+			},
+			{
+				"file": "2dirhams - 2002.png",
+				"value": 2,
+				"label": "2 dirhams",
+				"year": 2002
+			},
+			{
+				"file": "5dirhams - 1987.png",
+				"value": 5,
+				"label": "5 dirhams",
+				"year": 1987
+			},
+			{
+				"file": "10dirhams - 1995.png",
+				"value": 10,
+				"label": "10 dirhams",
+				"year": 1995
+			}
+		]
+	},
+	"MAF": {
+		"notes": [
+			{
+				"file": "Moroccan 10 franc note 1943.jpg",
+				"value": 10,
+				"label": "10 francs",
+				"year": 1943
+			}
+		],
+		"coins": [
+			{
+				"file": "Coin empire chérifien (former french colony now Morocco) 1 franc (A).jpg",
+				"value": 1,
+				"label": "1 franc"
+			},
+			{
+				"file": "Coin empire chérifien (former french colony now Morocco) 5 francs 1946 (A).jpg",
+				"value": 5,
+				"label": "5 francs",
+				"year": 1946
+			}
+		]
+	},
+	"MDL": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1ban-md.png",
+				"value": 0.01,
+				"label": "1 ban"
+			},
+			{
+				"file": "5bani-md.png",
+				"value": 0.05,
+				"label": "5 bani"
+			},
+			{
+				"file": "10bani-md.png",
+				"value": 0.1,
+				"label": "10 bani"
+			},
+			{
+				"file": "25bani-md.png",
+				"value": 0.25,
+				"label": "25 bani"
+			},
+			{
+				"file": "50bani-md-1993.png",
+				"value": 0.5,
+				"label": "50 bani",
+				"year": 1993
+			},
+			{
+				"file": "1 Leu-Moldova-2018.png",
+				"value": 1,
+				"label": "1 leu",
+				"year": 2018
+			},
+			{
+				"file": "2 Lei-Moldova-2018.png",
+				"value": 2,
+				"label": "2 lei",
+				"year": 2018
+			},
+			{
+				"file": "5 Lei-Moldova-2018.png",
+				"value": 5,
+				"label": "5 lei",
+				"year": 2018
+			},
+			{
+				"file": "10 Lei-Moldova-2018.png",
+				"value": 10,
+				"label": "10 lei",
+				"year": 2018
+			}
+		]
+	},
+	"MGA": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 Ariary 2004.jpg",
+				"value": 1,
+				"label": "1 ariary",
+				"year": 2004
+			},
+			{
+				"file": "10 Ariary 1999 mint side.jpg",
+				"value": 10,
+				"label": "10 ariary",
+				"year": 1999
+			}
+		]
+	},
+	"MNT": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Mongolei - 500 Tögrög - Evolution Pterosaurier 2018 - Reverse.jpg",
+				"value": 500,
+				"label": "500 tögrög",
+				"year": 2018
+			}
+		]
+	},
+	"MRO": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Mauritania-1-ouguiya-2009.jpg",
+				"value": 1,
+				"label": "1 ouguiya",
+				"year": 2009
+			},
+			{
+				"file": "Mauritania-5-ouguiya-2009.jpg",
+				"value": 5,
+				"label": "5 ouguiya",
+				"year": 2009
+			},
+			{
+				"file": "Mauritania-10-ouguiya-2009.jpg",
+				"value": 10,
+				"label": "10 ouguiya",
+				"year": 2009
+			},
+			{
+				"file": "Mauritania-20-ouguiya-2009.jpg",
+				"value": 20,
+				"label": "20 ouguiya",
+				"year": 2009
+			},
+			{
+				"file": "Mauritania-50-ouguiya-2010 (1).jpg",
+				"value": 50,
+				"label": "50 ouguiya",
+				"year": 2010
+			}
+		]
+	},
+	"MTL": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 Cent, Malta, 2007.jpg",
+				"value": 0.01,
+				"label": "1 cent",
+				"year": 2007
+			},
+			{
+				"file": "Pieces 2 cent de malte.png",
+				"value": 0.02,
+				"label": "2 cents",
+				"year": 1976
+			}
+		]
+	},
+	"MVR": {
+		"notes": [
+			{
+				"file": "Malediven 5 Rufiyaa Rear.jpg",
+				"value": 5,
+				"label": "5 rufiyaa"
+			},
+			{
+				"file": "Malediven 10 Rufiyaa Front.jpg",
+				"value": 10,
+				"label": "10 rufiyaa"
+			},
+			{
+				"file": "Malediven 20 Rufiyaa Front.jpg",
+				"value": 20,
+				"label": "20 rufiyaa"
+			},
+			{
+				"file": "Malediven 50 Rufiyaa Front.jpg",
+				"value": 50,
+				"label": "50 rufiyaa"
+			},
+			{
+				"file": "Malediven 100 Rufiyaa Front.jpg",
+				"value": 100,
+				"label": "100 rufiyaa"
+			},
+			{
+				"file": "Malediven 500 Rufiyaa Front.jpg",
+				"value": 500,
+				"label": "500 rufiyaa"
+			}
+		],
+		"coins": [
+			{
+				"file": "MALADIVES COUNTRY COIN 1 RUFIYAA FRONT VIEW.jpg",
+				"value": 1,
+				"label": "1 rufiyaa"
+			},
+			{
+				"file": "MALADIVES COIN 2 RUFIYAA FRONT VIEW.jpg",
+				"value": 2,
+				"label": "2 rufiyaa"
+			}
+		]
+	},
+	"MXN": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1peso 2025.png",
+				"value": 1,
+				"label": "1 peso",
+				"year": 2025
+			}
+		]
+	},
+	"MXP": {
+		"notes": [
+			{
+				"file": "Billete de 1 peso del Ejército Constitucionalista de México (anverso).jpg",
+				"value": 1,
+				"label": "1 peso",
+				"year": 1914
+			},
+			{
+				"file": "Billete de 2 pesos del Gobierno Provisional de México (anverso).jpg",
+				"value": 2,
+				"label": "2 pesos",
+				"year": 1915
+			},
+			{
+				"file": "Billete de 5 pesos del Banco Yucateco (Reselllo del Banco Peninsular Mexicano)(anverso).jpg",
+				"value": 5,
+				"label": "5 pesos",
+				"year": 1903
+			},
+			{
+				"file": "Billete de 10 pesos del Gobierno Provisional de México (anverso).jpg",
+				"value": 10,
+				"label": "10 pesos",
+				"year": 1914
+			},
+			{
+				"file": "Billete de 20 pesos del Gobierno Provisional de México (anverso).jpg",
+				"value": 20,
+				"label": "20 pesos",
+				"year": 1914
+			},
+			{
+				"file": "Banco Mercantil de Yucatan 50 Pesos 1904 Ob.jpg",
+				"value": 50,
+				"label": "50 pesos",
+				"year": 1904
+			},
+			{
+				"file": "Manco Mercantil de Yucatan 500 Pesos 1900.jpg",
+				"value": 500,
+				"label": "500 pesos",
+				"year": 1900
+			}
+		],
+		"coins": [
+			{
+				"file": "1 centavo de México de 1894 (anverso y reverso).jpg",
+				"value": 0.01,
+				"label": "1 centavo",
+				"year": 1894
+			},
+			{
+				"file": "2 centavos de México de 1906 (anverso y reverso).jpg",
+				"value": 0.02,
+				"label": "2 centavos",
+				"year": 1906
+			},
+			{
+				"file": "5 centavos de México de 1925 (anverso y reverso).jpg",
+				"value": 0.05,
+				"label": "5 centavos",
+				"year": 1925
+			},
+			{
+				"file": "10 centavos de México de 1920 (anverso y reverso).jpg",
+				"value": 0.1,
+				"label": "10 centavos",
+				"year": 1920
+			},
+			{
+				"file": "20 centavos de México de 1913 (anverso y reverso).jpg",
+				"value": 0.2,
+				"label": "20 centavos",
+				"year": 1913
+			},
+			{
+				"file": "25 centavos de Zacatecas de 1889 (anverso y reverso).JPG",
+				"value": 0.25,
+				"label": "25 centavos",
+				"year": 1889
+			},
+			{
+				"file": "50 centavos de Guanajuato de 1880 (anverso y reverso).JPG",
+				"value": 0.5,
+				"label": "50 centavos",
+				"year": 1880
+			},
+			{
+				"file": "1 peso de México de 1866 (anverso y reverso).JPG",
+				"value": 1,
+				"label": "1 peso",
+				"year": 1866
+			},
+			{
+				"file": "2 pesos de México de 1920 (anverso y reverso).jpg",
+				"value": 2,
+				"label": "2 pesos",
+				"year": 1920
+			}
+		]
+	},
+	"MYR": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "10 sen de Malaisie 3.JPG",
+				"value": 0.1,
+				"label": "10 sen"
+			}
+		]
+	},
+	"NIO": {
+		"notes": [
+			{
+				"file": "10 Cordoba front 2015.jpg",
+				"value": 10,
+				"label": "10 córdobas",
+				"year": 2015
+			}
+		],
+		"coins": []
+	},
+	"NLG": {
+		"notes": [
+			{
+				"file": "Banknote 5 guilders 1879.JPG",
+				"value": 5,
+				"label": "5 guilders",
+				"year": 1879
+			},
+			{
+				"file": "Banknote 10 guilders 1879.jpg",
+				"value": 10,
+				"label": "10 guilders",
+				"year": 1879
+			},
+			{
+				"file": "Banknote 25 guilders 1889.jpg",
+				"value": 25,
+				"label": "25 guilders",
+				"year": 1889
+			},
+			{
+				"file": "100 Gulden biljet met luitspeelster.jpg",
+				"value": 100,
+				"label": "100 guilders",
+				"year": 1935
+			}
+		],
+		"coins": []
+	},
+	"NOK": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Norway 1 Krone 1940 obverse H7 monogram.jpg",
+				"value": 1,
+				"label": "1 krone",
+				"year": 1940
+			}
+		]
+	},
+	"NPR": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Obverse of a 10 Paisa coin of Nepal.jpg",
+				"value": 0.1,
+				"label": "10 paisa"
+			},
+			{
+				"file": "1 Rupee-Republic coin.jpg",
+				"value": 1,
+				"label": "1 rupee"
+			},
+			{
+				"file": "2 rupee-Nepal Republic.png",
+				"value": 2,
+				"label": "2 rupees"
+			},
+			{
+				"file": "Nepali 10 rupees coin.jpg",
+				"value": 10,
+				"label": "10 rupees"
+			}
+		]
+	},
+	"NZD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1969-Elizabeth-New-Zelands-1-dollar-d.jpg",
+				"value": 1,
+				"label": "1 dollar",
+				"year": 1969
+			}
+		]
+	},
+	"PAB": {
+		"notes": [
+			{
+				"file": "Panama Banknote 1 Balboa 1941.jpg",
+				"value": 1,
+				"label": "1 balboa",
+				"year": 1941
+			}
+		],
+		"coins": [
+			{
+				"file": "1 balboa Panama 1966.png",
+				"value": 1,
+				"label": "1 balboa",
+				"year": 1966
+			}
+		]
+	},
+	"PEI": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "10 céntimos de Inti anv 1985.png",
+				"value": 0.1,
+				"label": "10 céntimos",
+				"year": 1985
+			}
+		]
+	},
+	"PEN": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Monnaie - Pérou, République, 2 soles, 1995 - btv1b11346921q (1 of 2).jpg",
+				"value": 2,
+				"label": "2 soles",
+				"year": 1995
+			}
+		]
+	},
+	"PGK": {
+		"notes": [
+			{
+				"file": "Papua-Nowa Gwinea 12 - 2 kina.jpg",
+				"value": 2,
+				"label": "2 kina"
+			}
+		],
+		"coins": [
+			{
+				"file": "1 Toea - Elizabeth II Birdwing Butterfly (51643592755).jpg",
+				"value": 0.01,
+				"label": "1 toea"
+			},
+			{
+				"file": "2 Toea - Elizabeth II Scorpion Fish (51682646460).jpg",
+				"value": 0.02,
+				"label": "2 toea"
+			},
+			{
+				"file": "5 Toea - Elizabeth II Pig Nosed Turtle (51641909272).jpg",
+				"value": 0.05,
+				"label": "5 toea"
+			},
+			{
+				"file": "10 Toea - Elizabeth II Spotted Cuscus (51682429999).jpg",
+				"value": 0.1,
+				"label": "10 toea"
+			}
+		]
+	},
+	"PHP": {
+		"notes": [
+			{
+				"file": "20-peso VICTORY-CBP banknote obverse.png",
+				"value": 20,
+				"label": "20 pesos"
+			},
+			{
+				"file": "50-peso VICTORY-CBP banknote obverse.png",
+				"value": 50,
+				"label": "50 pesos"
+			},
+			{
+				"file": "100 Peso (1936) Obverse.jpg",
+				"value": 100,
+				"label": "100 pesos",
+				"year": 1936
+			},
+			{
+				"file": "500-peso VICTORY-CBP banknote obverse.png",
+				"value": 500,
+				"label": "500 pesos"
+			}
+		],
+		"coins": []
+	},
+	"PLZ": {
+		"notes": [
+			{
+				"file": "Polish 20 Zlotych, 1982(obverse).webp",
+				"value": 20,
+				"label": "20 złotych",
+				"year": 1982
+			},
+			{
+				"file": "Polish 50 Zlotych, 1988(obverse).webp",
+				"value": 50,
+				"label": "50 złotych",
+				"year": 1988
+			},
+			{
+				"file": "Polish 100 Zlotych, 1988(obverse).webp",
+				"value": 100,
+				"label": "100 złotych",
+				"year": 1988
+			},
+			{
+				"file": "Polish 200 Zlotych, 1986(obverse).webp",
+				"value": 200,
+				"label": "200 złotych",
+				"year": 1986
+			},
+			{
+				"file": "Polish 500 Zlotych, 1982(obverse).webp",
+				"value": 500,
+				"label": "500 złotych",
+				"year": 1982
+			},
+			{
+				"file": "Polish 1000 Zlotych, 1982(obverse).webp",
+				"value": 1000,
+				"label": "1,000 złotych",
+				"year": 1979
+			},
+			{
+				"file": "Polish 2000 Zlotych, 1977(obverse).webp",
+				"value": 2000,
+				"label": "2,000 złotych",
+				"year": 1977
+			},
+			{
+				"file": "Polish 5000 Zlotych, 1982(obverse).webp",
+				"value": 5000,
+				"label": "5,000 złotych",
+				"year": 1982
+			},
+			{
+				"file": "Polish 10000 Zlotych, 1987(obverse).webp",
+				"value": 10000,
+				"label": "10,000 złotych",
+				"year": 1979
+			},
+			{
+				"file": "Polish 20000 Zlotych, 1989(obverse).webp",
+				"value": 20000,
+				"label": "20,000 złotych",
+				"year": 1989
+			}
+		],
+		"coins": []
+	},
+	"PYG": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Moneda de 100 guaraníes 1990.webp",
+				"value": 100,
+				"label": "100 guaraní",
+				"year": 1990
+			},
+			{
+				"file": "Moneda de 1000 guaraníes 2008.webp",
+				"value": 1000,
+				"label": "1,000 guaraní",
+				"year": 2008
+			}
+		]
+	},
+	"ROL": {
+		"notes": [
+			{
+				"file": "Billet de 10 lei.jpg",
+				"value": 10,
+				"label": "10 lei",
+				"year": 1966
+			},
+			{
+				"file": "Billet de 25 lei.jpg",
+				"value": 25,
+				"label": "25 lei",
+				"year": 1966
+			},
+			{
+				"file": "100 lei foarte vechi (1966).jpg",
+				"value": 100,
+				"label": "100 lei",
+				"year": 1966
+			},
+			{
+				"file": "5000 lei 1993 obverse.jpg",
+				"value": 5000,
+				"label": "5,000 lei",
+				"year": 1993
+			},
+			{
+				"file": "50000 lei 1996 obverse.jpg",
+				"value": 50000,
+				"label": "50,000 lei",
+				"year": 1996
+			}
+		],
+		"coins": [
+			{
+				"file": "Coin Romania 1 ban 1952.jpg",
+				"value": 0.01,
+				"label": "1 ban",
+				"year": 1952
+			},
+			{
+				"file": "Romania, 3 bani 1952, avers.png",
+				"value": 0.03,
+				"label": "3 bani",
+				"year": 1952
+			},
+			{
+				"file": "Coin Romania 5 bani 1975.jpg",
+				"value": 0.05,
+				"label": "5 bani",
+				"year": 1975
+			},
+			{
+				"file": "Coin Romania 10 bani 1956.jpg",
+				"value": 0.1,
+				"label": "10 bani",
+				"year": 1956
+			},
+			{
+				"file": "Coin Romania 15 bani 1975.jpg",
+				"value": 0.15,
+				"label": "15 bani",
+				"year": 1975
+			},
+			{
+				"file": "25 Bani, R.P.R. (ROM - 1960).jpg",
+				"value": 0.25,
+				"label": "25 bani",
+				"year": 1960
+			},
+			{
+				"file": "Coin Romania 50 bani 1955.jpg",
+				"value": 0.5,
+				"label": "50 bani",
+				"year": 1955
+			},
+			{
+				"file": "Coin Romania 1 leu 1966.jpg",
+				"value": 1,
+				"label": "1 leu",
+				"year": 1966
+			},
+			{
+				"file": "Coin Romania 3 lei 1966.jpg",
+				"value": 3,
+				"label": "3 lei",
+				"year": 1966
+			},
+			{
+				"file": "Romanian coin 5 lei 1978.png",
+				"value": 5,
+				"label": "5 lei",
+				"year": 1978
+			},
+			{
+				"file": "Coin Romania 10 lei 1993.jpg",
+				"value": 10,
+				"label": "10 lei",
+				"year": 1993
+			},
+			{
+				"file": "Coin Romania 20 lei 1993.jpg",
+				"value": 20,
+				"label": "20 lei",
+				"year": 1993
+			},
+			{
+				"file": "Coin Romania 50 lei 1996.jpg",
+				"value": 50,
+				"label": "50 lei",
+				"year": 1996
+			},
+			{
+				"file": "Coin Romania 100 lei 1993.jpg",
+				"value": 100,
+				"label": "100 lei",
+				"year": 1993
+			},
+			{
+				"file": "Romania !L1000 2001.jpg",
+				"value": 1000,
+				"label": "1,000 lei",
+				"year": 2001
+			}
+		]
+	},
+	"RON": {
+		"notes": [
+			{
+				"file": "10 Lei.png",
+				"value": 10,
+				"label": "10 lei",
+				"year": 2008
+			}
+		],
+		"coins": [
+			{
+				"file": "Romania L0.01 2013.jpg",
+				"value": 0.01,
+				"label": "1 ban",
+				"year": 2013
+			},
+			{
+				"file": "Romania L0.05 2008.jpg",
+				"value": 0.05,
+				"label": "5 bani",
+				"year": 2008
+			},
+			{
+				"file": "Romania L0.10 2013.jpg",
+				"value": 0.1,
+				"label": "10 bani",
+				"year": 2013
+			},
+			{
+				"file": "Romania, 50 bani 2018, avers.jpg",
+				"value": 0.5,
+				"label": "50 bani",
+				"year": 2018
+			}
+		]
+	},
+	"RSD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 dinar (2019).png",
+				"value": 1,
+				"label": "1 dinar",
+				"year": 2019
+			},
+			{
+				"file": "2 dinar coin (2019).png",
+				"value": 2,
+				"label": "2 dinars",
+				"year": 2019
+			},
+			{
+				"file": "5 dinar coin (2019).png",
+				"value": 5,
+				"label": "5 dinars",
+				"year": 2019
+			},
+			{
+				"file": "20 dinar coin (2007).jpg",
+				"value": 20,
+				"label": "20 dinars",
+				"year": 2007
+			}
+		]
+	},
+	"RUB": {
+		"notes": [
+			{
+				"file": "Banknote 10 rubles 2004 front.jpg",
+				"value": 10,
+				"label": "10 rubles",
+				"year": 2004
+			},
+			{
+				"file": "Banknote 50 rubles 2004 front.jpg",
+				"value": 50,
+				"label": "50 rubles",
+				"year": 2004
+			},
+			{
+				"file": "100 rubles obverse 2022.jpg",
+				"value": 100,
+				"label": "100 rubles",
+				"year": 2022
+			},
+			{
+				"file": "200 rubles 2017 obverse.jpg",
+				"value": 200,
+				"label": "200 rubles",
+				"year": 2017
+			},
+			{
+				"file": "Banknote 500 rubles 2004 front.jpg",
+				"value": 500,
+				"label": "500 rubles",
+				"year": 2004
+			},
+			{
+				"file": "1000 rubles obverse 2023.jpg",
+				"value": 1000,
+				"label": "1,000 rubles",
+				"year": 2023
+			},
+			{
+				"file": "5000 rubles obverse 2023.jpg",
+				"value": 5000,
+				"label": "5,000 rubles",
+				"year": 2023
+			}
+		],
+		"coins": [
+			{
+				"file": "1 Rouble, Russian Federation, Moscow Mint, magnetic, 2020.png",
+				"value": 1,
+				"label": "1 ruble",
+				"year": 2020
+			},
+			{
+				"file": "2 rubles, Russian Federation, 2026.png",
+				"value": 2,
+				"label": "2 rubles",
+				"year": 2026
+			},
+			{
+				"file": "10 Roubles, Russian Federation, 2011.png",
+				"value": 10,
+				"label": "10 rubles",
+				"year": 2011
+			}
+		]
+	},
+	"RUR": {
+		"notes": [
+			{
+				"file": "Banknote 100 rubles (1993) front.jpg",
+				"value": 100,
+				"label": "100 rubles",
+				"year": 1993
+			},
+			{
+				"file": "Banknote 200 rubles (1993) front.jpg",
+				"value": 200,
+				"label": "200 rubles",
+				"year": 1993
+			},
+			{
+				"file": "Banknote 500 rubles (1993) front.jpg",
+				"value": 500,
+				"label": "500 rubles",
+				"year": 1993
+			},
+			{
+				"file": "Banknote 1000 rubles (1993) front.jpg",
+				"value": 1000,
+				"label": "1,000 rubles",
+				"year": 1993
+			},
+			{
+				"file": "Banknote 5000 rubles (1993) front.jpg",
+				"value": 5000,
+				"label": "5,000 rubles",
+				"year": 1993
+			},
+			{
+				"file": "Banknote 10000 rubles (1993) front.jpg",
+				"value": 10000,
+				"label": "10,000 rubles",
+				"year": 1993
+			},
+			{
+				"file": "Banknote 50000 rubles (1993) front.jpg",
+				"value": 50000,
+				"label": "50,000 rubles",
+				"year": 1993
+			}
+		],
+		"coins": []
+	},
+	"SAR": {
+		"notes": [
+			{
+				"file": "SaudiArabiaP16-1Riyal-AH1379-(1977) b.jpg",
+				"value": 1,
+				"label": "1 riyal",
+				"year": 1977
+			},
+			{
+				"file": "SaudiArabiaP3-5Riyals-AH1373(1954)-donatedgs f.jpg",
+				"value": 5,
+				"label": "5 riyals",
+				"year": 1954
+			},
+			{
+				"file": "SaudiArabiaP1-10Riyals-(1953)-donatedcz f.jpg",
+				"value": 10,
+				"label": "10 riyals",
+				"year": 1953
+			},
+			{
+				"file": "SaudiArabiaP19-50Riyals-AH1379(1976) f.jpg",
+				"value": 50,
+				"label": "50 riyals",
+				"year": 1976
+			},
+			{
+				"file": "SaudiArabiaP20-100Riyals-(1976)-donatedth f.jpg",
+				"value": 100,
+				"label": "100 riyals",
+				"year": 1976
+			},
+			{
+				"file": "SaudiArabiaP26b-500Riyals-LAH1379(1983)-donatedth f.jpg",
+				"value": 500,
+				"label": "500 riyals",
+				"year": 1983
+			}
+		],
+		"coins": [
+			{
+				"file": "Saudi arabia-1 halala-1963 (1).jpg",
+				"value": 0.01,
+				"label": "1 halala",
+				"year": 1963
+			},
+			{
+				"file": "Saudi arabia-5 halalas-1972 (1).jpg",
+				"value": 0.05,
+				"label": "5 halalas",
+				"year": 1972
+			},
+			{
+				"file": "Saudi arabia-10 halalas-1972.jpg",
+				"value": 0.1,
+				"label": "10 halalas",
+				"year": 1972
+			},
+			{
+				"file": "Saudi arabia-25 halalas-1972 (1).jpg",
+				"value": 0.25,
+				"label": "25 halalas",
+				"year": 1972
+			},
+			{
+				"file": "50 Halala,Bildseite (1972).jpg",
+				"value": 0.5,
+				"label": "50 halalas",
+				"year": 1972
+			},
+			{
+				"file": "Saudi arabia-100 halalas-1980.jpg",
+				"value": 1,
+				"label": "100 halalas",
+				"year": 1980
+			},
+			{
+				"file": "Saudi arabia-2-riyals-2016 (1).jpg",
+				"value": 2,
+				"label": "2 riyals",
+				"year": 2016
+			}
+		]
+	},
+	"SCR": {
+		"notes": [
+			{
+				"file": "Seychelles 500 Rupee observe.jpg",
+				"value": 500,
+				"label": "500 rupees"
+			}
+		],
+		"coins": [
+			{
+				"file": "Seychelles 25 cents.JPG",
+				"value": 0.25,
+				"label": "25 cents",
+				"year": 1989
+			}
+		]
+	},
+	"SEK": {
+		"notes": [
+			{
+				"file": "Banknote from Sweden 10 kronor 1910.jpg",
+				"value": 10,
+				"label": "10 kronor",
+				"year": 1910
+			},
+			{
+				"file": "SWE-31-Sveriges Riksbank-1000 Kronor (1909, specimen).jpg",
+				"value": 1000,
+				"label": "1,000 kronor",
+				"year": 1909
+			}
+		],
+		"coins": []
+	},
+	"SGD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "10 Dollars of Singapore - Freighter beside Wharf 1976.png",
+				"value": 10,
+				"label": "10 dollars",
+				"year": 1976
+			}
+		]
+	},
+	"SIT": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 tolar (1993-2007).jpg",
+				"value": 1,
+				"label": "1 tolar",
+				"year": 1993
+			},
+			{
+				"file": "2 tolarja (1993-2007).jpg",
+				"value": 2,
+				"label": "2 tolarja"
+			},
+			{
+				"file": "5 tolarjev (1993-2007).jpg",
+				"value": 5,
+				"label": "5 tolarjev"
+			},
+			{
+				"file": "10 tolarjev (1993-2007).jpg",
+				"value": 10,
+				"label": "10 tolarjev"
+			},
+			{
+				"file": "20 tolarjev (1993-2007).jpg",
+				"value": 20,
+				"label": "20 tolarjev"
+			},
+			{
+				"file": "50 tolarjev (1993-2007).jpg",
+				"value": 50,
+				"label": "50 tolarjev"
+			}
+		]
+	},
+	"SOS": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Somalia-5-centesimi-1967.jpg",
+				"value": 0.05,
+				"label": "5 centesimi",
+				"year": 1967
+			}
+		]
+	},
+	"SUR": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 kopeck 1974, USSR (obverse).jpg",
+				"value": 0.01,
+				"label": "1 kopeck",
+				"year": 1974
+			},
+			{
+				"file": "2 kopecks 1973, USSR (obverse).jpg",
+				"value": 0.02,
+				"label": "2 kopecks",
+				"year": 1973
+			},
+			{
+				"file": "1 рубль СССР 1988 г.jpg",
+				"value": 1,
+				"label": "1 ruble",
+				"year": 1988
+			}
+		]
+	},
+	"SVC": {
+		"notes": [
+			{
+				"file": "El Salvador, 1 colon note (a) J1.jpg",
+				"value": 1,
+				"label": "1 colón",
+				"year": 1979
+			},
+			{
+				"file": "El Salvador 10 Colones banknote of 1959..jpg",
+				"value": 10,
+				"label": "10 colones",
+				"year": 1959
+			}
+		],
+		"coins": [
+			{
+				"file": "1 centavo de colón salvadoreño.jpg",
+				"value": 0.01,
+				"label": "1 centavo",
+				"year": 1976
+			},
+			{
+				"file": "2 centavos de colón salvadoreño del año 1974.jpg",
+				"value": 0.02,
+				"label": "2 centavos",
+				"year": 1974
+			},
+			{
+				"file": "3 centavos de colón salvadoreño 1974.jpg",
+				"value": 0.03,
+				"label": "3 centavos",
+				"year": 1974
+			},
+			{
+				"file": "5 centavos de Colón Salvadoreño.jpg",
+				"value": 0.05,
+				"label": "5 centavos",
+				"year": 1998
+			},
+			{
+				"file": "10 centavos de colón Salvadoreño.jpg",
+				"value": 0.1,
+				"label": "10 centavos",
+				"year": 1987
+			},
+			{
+				"file": "25 centavos de colon salvadóreño.jpg",
+				"value": 0.25,
+				"label": "25 centavos",
+				"year": 1988
+			},
+			{
+				"file": "50 centavos de Colón.jpg",
+				"value": 0.5,
+				"label": "50 centavos",
+				"year": 1970
+			}
+		]
+	},
+	"THB": {
+		"notes": [
+			{
+				"file": "Ngeon Kradad Luang 1 Baht.jpg",
+				"value": 1,
+				"label": "1 baht"
+			}
+		],
+		"coins": [
+			{
+				"file": "1 satang 1941, Thailand (obverse).jpg",
+				"value": 0.01,
+				"label": "1 satang",
+				"year": 1941
+			},
+			{
+				"file": "5 satang 1937, Thailand (obverse).jpg",
+				"value": 0.05,
+				"label": "5 satang",
+				"year": 1937
+			},
+			{
+				"file": "10 satang 1957, Thailand, bronze (obverse) (cropped).jpg",
+				"value": 0.1,
+				"label": "10 satang",
+				"year": 1957
+			},
+			{
+				"file": "25 satang 1946, Thailand, youthful portrait (obverse).jpg",
+				"value": 0.25,
+				"label": "25 satang",
+				"year": 1946
+			},
+			{
+				"file": "50 satang 1957, Thailand (obverse).jpg",
+				"value": 0.5,
+				"label": "50 satang",
+				"year": 1957
+			},
+			{
+				"file": "1 baht 1961, Thailand, Arrival of King Rama IX and Queen Sirikit (obverse).jpg",
+				"value": 1,
+				"label": "1 baht",
+				"year": 1961
+			}
+		]
+	},
+	"TJS": {
+		"notes": [
+			{
+				"file": "Tajikistan 10 Somoni 2018 (O).jpg",
+				"value": 10,
+				"label": "10 somoni",
+				"year": 2018
+			},
+			{
+				"file": "Tajikistan 20 Somoni 2018 (O).jpg",
+				"value": 20,
+				"label": "20 somoni",
+				"year": 2018
+			},
+			{
+				"file": "Tajikistan 50 Somoni 2018 (O).jpg",
+				"value": 50,
+				"label": "50 somoni",
+				"year": 2018
+			},
+			{
+				"file": "Tajikistan 100 Somoni 2017 (O).jpg",
+				"value": 100,
+				"label": "100 somoni",
+				"year": 2017
+			},
+			{
+				"file": "Tajikistan 200 Somoni 2018 (O).jpg",
+				"value": 200,
+				"label": "200 somoni",
+				"year": 2018
+			},
+			{
+				"file": "Tajikistan 500 Somoni 2018 (O).jpg",
+				"value": 500,
+				"label": "500 somoni",
+				"year": 2018
+			}
+		],
+		"coins": [
+			{
+				"file": "TJ 1 diram 2011 av.png",
+				"value": 0.01,
+				"label": "1 diram",
+				"year": 2011
+			},
+			{
+				"file": "TJ 2 diram 2011 av.png",
+				"value": 0.02,
+				"label": "2 dirams",
+				"year": 2011
+			},
+			{
+				"file": "5 Dirams TJ 2001.png",
+				"value": 0.05,
+				"label": "5 dirams",
+				"year": 2001
+			},
+			{
+				"file": "10 Dirams TJ 2001.png",
+				"value": 0.1,
+				"label": "10 dirams",
+				"year": 2001
+			},
+			{
+				"file": "20 Dirams TJ 2001.png",
+				"value": 0.2,
+				"label": "20 dirams",
+				"year": 2001
+			},
+			{
+				"file": "25 Dirams TJ 2001.png",
+				"value": 0.25,
+				"label": "25 dirams",
+				"year": 2001
+			},
+			{
+				"file": "50 Dirams TJ 2001.png",
+				"value": 0.5,
+				"label": "50 dirams",
+				"year": 2001
+			},
+			{
+				"file": "1 Somoni TJ 2001.png",
+				"value": 1,
+				"label": "1 somoni",
+				"year": 2001
+			},
+			{
+				"file": "3 Somoni TJ 2001.png",
+				"value": 3,
+				"label": "3 somoni",
+				"year": 2001
+			}
+		]
+	},
+	"TMM": {
+		"notes": [
+			{
+				"file": "1 manat. Türkmenistan, 1993 a.jpg",
+				"value": 1,
+				"label": "1 manat",
+				"year": 1993
+			},
+			{
+				"file": "5 manat. Türkmenistan, 1993 a.jpg",
+				"value": 5,
+				"label": "5 manat",
+				"year": 1993
+			},
+			{
+				"file": "10 manat. Türkmenistan, 1993 a.jpg",
+				"value": 10,
+				"label": "10 manat",
+				"year": 1993
+			},
+			{
+				"file": "20 manat. Türkmenistan, 1993 a.jpg",
+				"value": 20,
+				"label": "20 manat",
+				"year": 1993
+			},
+			{
+				"file": "50 manat. Türkmenistan, 1993 a.jpg",
+				"value": 50,
+				"label": "50 manat",
+				"year": 1993
+			},
+			{
+				"file": "100 manat. Türkmenistan, 1993 a.jpg",
+				"value": 100,
+				"label": "100 manat",
+				"year": 1993
+			},
+			{
+				"file": "500 manat. Türkmenistan, 1993 a.jpg",
+				"value": 500,
+				"label": "500 manat",
+				"year": 1993
+			},
+			{
+				"file": "1000 manat. Türkmenistan, 1995 a.jpg",
+				"value": 1000,
+				"label": "1,000 manat",
+				"year": 1995
+			},
+			{
+				"file": "5000 manat. Türkmenistan, 1996 a.jpg",
+				"value": 5000,
+				"label": "5,000 manat",
+				"year": 1996
+			},
+			{
+				"file": "10000 manat. Türkmenistan, 1996 a.jpg",
+				"value": 10000,
+				"label": "10,000 manat",
+				"year": 1996
+			}
+		],
+		"coins": [
+			{
+				"file": "TM-2004-500manat-Ak Bugdaý-b.png",
+				"value": 500,
+				"label": "500 manat",
+				"year": 2004
+			},
+			{
+				"file": "TM-2007-1000manat-Independence-b.png",
+				"value": 1000,
+				"label": "1,000 manat",
+				"year": 2007
+			}
+		]
+	},
+	"TMT": {
+		"notes": [
+			{
+				"file": "1 Manat (Schein, 2020) - Vorderseite.jpg",
+				"value": 1,
+				"label": "1 manat",
+				"year": 2020
+			},
+			{
+				"file": "5 Manat (2020) - Vorderseite.jpg",
+				"value": 5,
+				"label": "5 manat",
+				"year": 2020
+			},
+			{
+				"file": "10 Manat (2020) - Vorderseite.jpg",
+				"value": 10,
+				"label": "10 manat",
+				"year": 2020
+			},
+			{
+				"file": "20 Manat (2020) - Vorderseite.jpg",
+				"value": 20,
+				"label": "20 manat",
+				"year": 2020
+			},
+			{
+				"file": "50 Manat (2020) - Vorderseite.jpg",
+				"value": 50,
+				"label": "50 manat",
+				"year": 2020
+			},
+			{
+				"file": "100 Manat (2020) - Vorderseite.jpg",
+				"value": 100,
+				"label": "100 manat",
+				"year": 2020
+			}
+		],
+		"coins": [
+			{
+				"file": "1 Manat (2010) - Vorderseite.jpg",
+				"value": 1,
+				"label": "1 manat",
+				"year": 2010
+			},
+			{
+				"file": "2 Manat (2010) - Vorderseite.jpg",
+				"value": 2,
+				"label": "2 manat",
+				"year": 2010
+			}
+		]
+	},
+	"TND": {
+		"notes": [
+			{
+				"file": "5 dinars Slaheddine el amami face.jpg",
+				"value": 5,
+				"label": "5 dinars"
+			},
+			{
+				"file": "10 Dinars TND Tawhida Ben Cheikh front 01.jpg",
+				"value": 10,
+				"label": "10 dinars"
+			},
+			{
+				"file": "20 Dinars, Front.jpg",
+				"value": 20,
+				"label": "20 dinars"
+			},
+			{
+				"file": "50 dinars Hedi Nouira TND 2022 01.jpg",
+				"value": 50,
+				"label": "50 dinars",
+				"year": 2022
+			}
+		],
+		"coins": [
+			{
+				"file": "1 millime Tunisia TND 1960.png",
+				"value": 0.001,
+				"label": "1 millime",
+				"year": 1960
+			},
+			{
+				"file": "2 millimes Tunisia TND 1960.png",
+				"value": 0.002,
+				"label": "2 millimes",
+				"year": 1960
+			},
+			{
+				"file": "5millimes.jpg",
+				"value": 0.005,
+				"label": "5 millimes"
+			},
+			{
+				"file": "10 millimes.jpg",
+				"value": 0.01,
+				"label": "10 millimes"
+			},
+			{
+				"file": "50 millimes.jpg",
+				"value": 0.05,
+				"label": "50 millimes"
+			},
+			{
+				"file": "100 Millimes.jpg",
+				"value": 0.1,
+				"label": "100 millimes"
+			},
+			{
+				"file": "200 millimes TND.png",
+				"value": 0.2,
+				"label": "200 millimes"
+			},
+			{
+				"file": "2 dinars TND.png",
+				"value": 2,
+				"label": "2 dinars"
+			}
+		]
+	},
+	"TOP": {
+		"notes": [
+			{
+				"file": "Tonga 100 Paanga observe.jpg",
+				"value": 100,
+				"label": "100 paʻanga"
+			}
+		],
+		"coins": [
+			{
+				"file": "Tonga 50 Seniti 1975 back.jpg",
+				"value": 0.5,
+				"label": "50 seniti",
+				"year": 1975
+			},
+			{
+				"file": "Tonga 2 Paanga.JPG",
+				"value": 2,
+				"label": "2 paʻanga"
+			}
+		]
+	},
+	"TPE": {
+		"notes": [
+			{
+				"file": "100 Escudo timor.jpg",
+				"value": 100,
+				"label": "100 escudos"
+			}
+		],
+		"coins": []
+	},
+	"TRL": {
+		"notes": [
+			{
+				"file": "5 Liras 1927.jpg",
+				"value": 5,
+				"label": "5 liras",
+				"year": 1927
+			}
+		],
+		"coins": [
+			{
+				"file": "10 Lira (Turkey).jpg",
+				"value": 10,
+				"label": "10 liras",
+				"year": 1986
+			},
+			{
+				"file": "Turkey 1500 Lira 1981 front.jpg",
+				"value": 1500,
+				"label": "1,500 liras",
+				"year": 1981
+			}
+		]
+	},
+	"TRY": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Repubblica di turchia, monete da 5 lire commemorative del 950° anniversario della presa selgiuchide di ani, 2014, 01.jpg",
+				"value": 5,
+				"label": "5 liras",
+				"year": 2014
+			}
+		]
+	},
+	"TTD": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Trinidad and Tobago 50 cents.jpg",
+				"value": 0.5,
+				"label": "50 cents",
+				"year": 1967
+			}
+		]
+	},
+	"TZS": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Tanzania 100 shillings-2.JPG",
+				"value": 100,
+				"label": "100 shillings"
+			},
+			{
+				"file": "Tanzania 200 shillings-2.JPG",
+				"value": 200,
+				"label": "200 shillings"
+			}
+		]
+	},
+	"UZS": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "50 som 2001.jpg",
+				"value": 50,
+				"label": "50 soʻm",
+				"year": 2001
+			},
+			{
+				"file": "200 SUM 2018.jpg",
+				"value": 200,
+				"label": "200 soʻm",
+				"year": 2018
+			},
+			{
+				"file": "500 SUM 2018.jpg",
+				"value": 500,
+				"label": "500 soʻm",
+				"year": 2018
+			},
+			{
+				"file": "1000 Som avers.jpg",
+				"value": 1000,
+				"label": "1,000 som"
+			}
+		]
+	},
+	"VEB": {
+		"notes": [
+			{
+				"file": "Billete de 10 Bolívares del Banco Comercial de Maracaibo 1916 01.jpg",
+				"value": 10,
+				"label": "10 bolívares",
+				"year": 1916
+			}
+		],
+		"coins": [
+			{
+				"file": "5 bolivar of Venezuela - 1929.png",
+				"value": 5,
+				"label": "5 bolívares",
+				"year": 1929
+			}
+		]
+	},
+	"VEF": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Moneda de 1 céntimo de bolívar anverso 2009.png",
+				"value": 0.01,
+				"label": "1 céntimo",
+				"year": 2009
+			},
+			{
+				"file": "1 Bolívar Fuerte (2009).jpg",
+				"value": 1,
+				"label": "1 bolívar",
+				"year": 2009
+			}
+		]
+	},
+	"VND": {
+		"notes": [
+			{
+				"file": "Vietnam 500 dong banknote, 1988 obverse side.jpg",
+				"value": 500,
+				"label": "500 dong",
+				"year": 1988
+			}
+		],
+		"coins": []
+	},
+	"WST": {
+		"notes": [
+			{
+				"file": "Samoa 100 Tala observe.jpg",
+				"value": 100,
+				"label": "100 tala"
+			}
+		],
+		"coins": []
+	},
+	"X-ALF": {
+		"notes": [
+			{
+				"file": "5 lekë 1926 obv.jpg",
+				"value": 1,
+				"label": "5 lek (1 gold franc)",
+				"year": 1926
+			}
+		],
+		"coins": [
+			{
+				"file": "1 leke 1926 para.jpg",
+				"value": 0.2,
+				"label": "1 lek",
+				"year": 1926
+			}
+		]
+	},
+	"X-ATK": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Gold 20 Kronen 1923 vorne.png",
+				"value": 20,
+				"label": "20 kronen",
+				"year": 1923
+			},
+			{
+				"file": "100 Kronen 1924 Österreich.png",
+				"value": 100,
+				"label": "100 kronen",
+				"year": 1924
+			},
+			{
+				"file": "200 Kronen 1924 vorne.png",
+				"value": 200,
+				"label": "200 kronen",
+				"year": 1924
+			},
+			{
+				"file": "1000 Kronen 1924 hinten - 1200dpi.jpg",
+				"value": 1000,
+				"label": "1,000 kronen",
+				"year": 1924
+			}
+		]
+	},
+	"X-ATS-1925": {
+		"notes": [
+			{
+				"file": "5 schilling 1927.jpg",
+				"value": 5,
+				"label": "5 schillings",
+				"year": 1927
+			}
+		],
+		"coins": [
+			{
+				"file": "25 Schilling 1926 Gold Hartig.jpg",
+				"value": 25,
+				"label": "25 schillings",
+				"year": 1926
+			},
+			{
+				"file": "Österreich - 100 Schilling Münze, 1936, Avers.JPG",
+				"value": 100,
+				"label": "100 schillings",
+				"year": 1936
+			}
+		]
+	},
+	"X-AUP": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Proof Coin - 1 Penny, Australia, 1945.jpg",
+				"value": 0.004166666666666667,
+				"label": "1 penny",
+				"year": 1945
+			},
+			{
+				"file": "Coin-1-shilling-australia-1938-738551-large.jpg",
+				"value": 0.05,
+				"label": "1 shilling",
+				"year": 1938
+			}
+		]
+	},
+	"X-BRR": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Brazil 1819 - 20 reis, John VI.jpg",
+				"value": 20,
+				"label": "20 reis",
+				"year": 1819
+			},
+			{
+				"file": "Brazil 1816 - 40 reis, John VI.jpg",
+				"value": 40,
+				"label": "40 reis",
+				"year": 1816
+			},
+			{
+				"file": "200 reis 1871 avers.jpg",
+				"value": 200,
+				"label": "200 reis",
+				"year": 1871
+			},
+			{
+				"file": "Brazil, 1889 - 500 reals, First Republic.jpg",
+				"value": 500,
+				"label": "500 reals",
+				"year": 1889
+			},
+			{
+				"file": "2000 reis Pedro II - 1888 - 1.png",
+				"value": 2000,
+				"label": "2,000 reis",
+				"year": 1888
+			}
+		]
+	},
+	"X-CLP-1817": {
+		"notes": [
+			{
+				"file": "10 PESOS SPECIMEN.JPG",
+				"value": 10,
+				"label": "10 pesos"
+			}
+		],
+		"coins": [
+			{
+				"file": "Monnaie - Chili, République, 1 peso, Santiago, 1831 - btv1b113469727 (1 of 2).jpg",
+				"value": 1,
+				"label": "1 peso",
+				"year": 1831
+			}
+		]
+	},
+	"X-CNT": {
+		"notes": [
+			{
+				"file": "10 Taels - Commercial Bank of China (1920) Confucians 03.jpg",
+				"value": 10,
+				"label": "10 taels",
+				"year": 1920
+			},
+			{
+				"file": "大清帝國 100 Taels - Imperial Bank of China, Shanghai branch (1898) 01.jpg",
+				"value": 100,
+				"label": "100 taels",
+				"year": 1898
+			}
+		],
+		"coins": []
+	},
+	"X-CNY-1914": {
+		"notes": [
+			{
+				"file": "2 Yuan - Bank of Hopei (1934) 01.jpg",
+				"value": 2,
+				"label": "2 yuan",
+				"year": 1934
+			},
+			{
+				"file": "Central Bank of China-1936-5 Yuan.jpg",
+				"value": 5,
+				"label": "5 yuan",
+				"year": 1936
+			},
+			{
+				"file": "10 Yuan - China and South Sea Bank Limited (1927) 02.jpg",
+				"value": 10,
+				"label": "10 yuan",
+				"year": 1927
+			},
+			{
+				"file": "25 Yuan - Bank of Communications (1941).jpg",
+				"value": 25,
+				"label": "25 yuan",
+				"year": 1941
+			},
+			{
+				"file": "Republic of China former Currency, 100 yuan CNC Front.jpg",
+				"value": 100,
+				"label": "100 yuan",
+				"year": 1936
+			},
+			{
+				"file": "400 Yuan, Central Bank of China (1945) 01.jpg",
+				"value": 400,
+				"label": "400 yuan",
+				"year": 1945
+			},
+			{
+				"file": "1000 Yuan, Central Bank of China (1944) 03.jpg",
+				"value": 1000,
+				"label": "1,000 yuan",
+				"year": 1944
+			},
+			{
+				"file": "2500 Yuan, Central Bank of China (1945) 04.jpg",
+				"value": 2500,
+				"label": "2,500 yuan",
+				"year": 1945
+			},
+			{
+				"file": "10.000 Yuan - Central Bank of China (1947) 01.jpg",
+				"value": 10000,
+				"label": "10.000 yuan",
+				"year": 1947
+			}
+		],
+		"coins": [
+			{
+				"file": "1 yuan - Sun Yat Sen - 1927 (Obverse).png",
+				"value": 1,
+				"label": "1 yuan",
+				"year": 1927
+			}
+		]
+	},
+	"X-CSK-1919": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "20 Korun 1937 obverse.jpg",
+				"value": 20,
+				"label": "20 korun",
+				"year": 1937
+			}
+		]
+	},
+	"X-DET": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "2 Vereinsthaler of Frankfurt 1860.png",
+				"value": 2,
+				"label": "2 vereinsthaler",
+				"year": 1861
+			}
+		]
+	},
+	"X-DKR": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "2 rigsdaler Christian IX 1863.png",
+				"value": 2,
+				"label": "2 rigsdaler",
+				"year": 1863
+			}
+		]
+	},
+	"X-DZF-1848": {
+		"notes": [
+			{
+				"file": "AlgeriaP91-5Francs-1942 b.jpg",
+				"value": 5,
+				"label": "5 francs",
+				"year": 1942
+			},
+			{
+				"file": "Billet de 100 francs recto 1911.jpg",
+				"value": 100,
+				"label": "100 francs",
+				"year": 1911
+			}
+		],
+		"coins": []
+	},
+	"X-EAS": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1924 East African 1 cent coin reverse.jpg",
+				"value": 0.01,
+				"label": "1 cent",
+				"year": 1924
+			},
+			{
+				"file": "1935 East African 5 cent coin reverse.jpg",
+				"value": 0.05,
+				"label": "5 cents",
+				"year": 1935
+			},
+			{
+				"file": "1925 East African 1 Shilling coin reverse.jpg",
+				"value": 1,
+				"label": "1 shilling",
+				"year": 1925
+			}
+		]
+	},
+	"X-EEK-1928": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "2 krooni 1930 avers.jpg",
+				"value": 2,
+				"label": "2 krooni",
+				"year": 1930
+			}
+		]
+	},
+	"X-FIM-1860": {
+		"notes": [
+			{
+				"file": "100 markkaa - People's Commissariat (1909 - issued Jan-May 1918) Westnorfolk-2004 02.jpg",
+				"value": 100,
+				"label": "100 markkaa",
+				"year": 1909
+			}
+		],
+		"coins": [
+			{
+				"file": "1 penni 1909, Grand Duchy of Finland (obverse).jpg",
+				"value": 0.01,
+				"label": "1 penni",
+				"year": 1909
+			},
+			{
+				"file": "10 penni 1915, Grand Duchy of Finland (obverse).jpg",
+				"value": 0.1,
+				"label": "10 penni",
+				"year": 1915
+			},
+			{
+				"file": "25 penniä.jpg",
+				"value": 0.25,
+				"label": "25 penni",
+				"year": 1899
+			},
+			{
+				"file": "2 Markkaa of Grand Duchy of Finland 1908.png",
+				"value": 2,
+				"label": "2 markkaa",
+				"year": 1908
+			},
+			{
+				"file": "5 markkaa 1955 achter 300.JPG",
+				"value": 5,
+				"label": "5 markkaa",
+				"year": 1955
+			},
+			{
+				"file": "1879 Finnland 10 Markkaa.JPG",
+				"value": 10,
+				"label": "10 markkaa",
+				"year": 1879
+			}
+		]
+	},
+	"X-FRF-1795": {
+		"notes": [
+			{
+				"file": "France 5 Francs-1922.jpg",
+				"value": 5,
+				"label": "5 francs",
+				"year": 1922
+			},
+			{
+				"file": "Recto d'un billet de 20 francs de 1942.JPG",
+				"value": 20,
+				"label": "20 francs",
+				"year": 1942
+			},
+			{
+				"file": "Recto d'un billet de 100 francs de 1946.JPG",
+				"value": 100,
+				"label": "100 francs",
+				"year": 1946
+			},
+			{
+				"file": "France 300 Francs-1938-2.jpg",
+				"value": 300,
+				"label": "300 francs",
+				"year": 1938
+			},
+			{
+				"file": "France 500 francs 1817.jpg",
+				"value": 500,
+				"label": "500 francs",
+				"year": 1817
+			},
+			{
+				"file": "France 1000 francs bleu A.jpg",
+				"value": 1000,
+				"label": "1,000 francs",
+				"year": 1875
+			},
+			{
+				"file": "France 5000 Francs-1939-2.jpg",
+				"value": 5000,
+				"label": "5,000 francs",
+				"year": 1939
+			},
+			{
+				"file": "France 10000 francs Bonaparte 01.jpg",
+				"value": 10000,
+				"label": "10,000 francs",
+				"year": 1956
+			}
+		],
+		"coins": []
+	},
+	"X-GBP-AU": {
+		"notes": [
+			{
+				"file": "AUS-Colonial Bank of Australasia 1 Pound Sterling 1-6-1886.jpg",
+				"value": 1,
+				"label": "1 pound",
+				"year": 1886
+			},
+			{
+				"file": "AUS-Mercantile Bank of Sydney 5 Pounds 1-1-1877.jpg",
+				"value": 5,
+				"label": "5 pounds",
+				"year": 1877
+			}
+		],
+		"coins": []
+	},
+	"X-GHC-1965": {
+		"notes": [
+			{
+				"file": "1 cedi (1965).jpg",
+				"value": 1,
+				"label": "1 cedi",
+				"year": 1965
+			},
+			{
+				"file": "5 cedis (1965).jpg",
+				"value": 5,
+				"label": "5 cedis",
+				"year": 1965
+			},
+			{
+				"file": "10 cedis (1965).jpg",
+				"value": 10,
+				"label": "10 cedis",
+				"year": 1965
+			},
+			{
+				"file": "50 cedis (1965).jpg",
+				"value": 50,
+				"label": "50 cedis",
+				"year": 1965
+			},
+			{
+				"file": "100 cedis (1965).jpg",
+				"value": 100,
+				"label": "100 cedis",
+				"year": 1965
+			},
+			{
+				"file": "1000 cedis (1965).jpg",
+				"value": 1000,
+				"label": "1,000 cedis",
+				"year": 1965
+			}
+		],
+		"coins": []
+	},
+	"X-GRD-1832": {
+		"notes": [
+			{
+				"file": "Greece-50lepta-1920 front.jpg",
+				"value": 0.5,
+				"label": "50 lepta",
+				"year": 1920
+			},
+			{
+				"file": "Greece-1Drachma-1918 front.jpg",
+				"value": 1,
+				"label": "1 drachma",
+				"year": 1918
+			},
+			{
+				"file": "Greece-2Drachma-1918a front.jpg",
+				"value": 2,
+				"label": "2 drachmas",
+				"year": 1918
+			},
+			{
+				"file": "NBG banknote-1912.jpg",
+				"value": 5,
+				"label": "5 drachmas",
+				"year": 1912
+			},
+			{
+				"file": "Banknote national-bank-greece 1926.jpg",
+				"value": 10,
+				"label": "10 drachmas",
+				"year": 1926
+			},
+			{
+				"file": "Greece-20drachma-1926 front.jpg",
+				"value": 20,
+				"label": "20 drachmas",
+				"year": 1926
+			},
+			{
+				"file": "Banknote national-bank-greece 1923.jpg",
+				"value": 25,
+				"label": "25 drachmas",
+				"year": 1923
+			},
+			{
+				"file": "Greece-50Drachmai-1923 front.jpg",
+				"value": 50,
+				"label": "50 drachmai",
+				"year": 1923
+			},
+			{
+				"file": "Greece-100drachma-1927 front.jpg",
+				"value": 100,
+				"label": "100 drachmas",
+				"year": 1927
+			},
+			{
+				"file": "500-drx-1923-neon-front.jpg",
+				"value": 500,
+				"label": "500 drachmas",
+				"year": 1923
+			},
+			{
+				"file": "1000-drachmas-1901-front.jpg",
+				"value": 1000,
+				"label": "1,000 drachmas",
+				"year": 1901
+			},
+			{
+				"file": "5000 Drachmas banknote 1932-Front.jpg",
+				"value": 5000,
+				"label": "5,000 drachmas",
+				"year": 1932
+			},
+			{
+				"file": "10000 Drachmas banknote 1942-Back.jpg",
+				"value": 10000,
+				"label": "10,000 drachmas",
+				"year": 1942
+			}
+		],
+		"coins": []
+	},
+	"X-GRD-1944": {
+		"notes": [
+			{
+				"file": "Konstantinos Kanaris 100 Drachma Front.png",
+				"value": 100,
+				"label": "100 drachmas",
+				"year": 1944
+			}
+		],
+		"coins": []
+	},
+	"X-GTP": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 peso Guatemala - 1864.png",
+				"value": 1,
+				"label": "1 peso",
+				"year": 1864
+			}
+		]
+	},
+	"X-IDR-1946": {
+		"notes": [
+			{
+				"file": "Indonesia 1951 1r r.jpg",
+				"value": 1,
+				"label": "1 rupiah",
+				"year": 1951
+			},
+			{
+				"file": "IND-39-Republik Indonesia - 2.5 Rupiah (1951).jpg",
+				"value": 2.5,
+				"label": "2½ rupiah",
+				"year": 1951
+			},
+			{
+				"file": "Indonesia 1952 5r o.jpg",
+				"value": 5,
+				"label": "5 rupiah",
+				"year": 1952
+			},
+			{
+				"file": "Indonesia 1960 25r o.jpg",
+				"value": 25,
+				"label": "25 rupiah",
+				"year": 1960
+			},
+			{
+				"file": "Indonesia 1964 50r o.jpg",
+				"value": 50,
+				"label": "50 rupiah",
+				"year": 1964
+			},
+			{
+				"file": "Collectie NMvWereldculturen, TM-4328-28, Bankbiljet - rupiah- Bankbiljet, één van de eerste van de onafhankelijke Republiek Indonesia, 1952.jpg",
+				"value": 100,
+				"label": "100 rupiah",
+				"year": 1952
+			},
+			{
+				"file": "Indonesia 1947 II 250r r.jpg",
+				"value": 250,
+				"label": "250 rupiah",
+				"year": 1947
+			},
+			{
+				"file": "Indonesia 1958 500r o.jpg",
+				"value": 500,
+				"label": "500 rupiah",
+				"year": 1958
+			},
+			{
+				"file": "Indonesia 1960 1000r o.jpg",
+				"value": 1000,
+				"label": "1,000 rupiah",
+				"year": 1960
+			},
+			{
+				"file": "Indonesia 1960 2500r o.jpg",
+				"value": 2500,
+				"label": "2,500 rupiah",
+				"year": 1960
+			},
+			{
+				"file": "Indonesia 1957 5000r r.jpg",
+				"value": 5000,
+				"label": "5,000 rupiah",
+				"year": 1957
+			},
+			{
+				"file": "Indonesia 1964 10000r r.jpg",
+				"value": 10000,
+				"label": "10,000 rupiah",
+				"year": 1964
+			}
+		],
+		"coins": []
+	},
+	"X-JMP": {
+		"notes": [
+			{
+				"file": "1940 Jamaica 10 Shilling note.jpg",
+				"value": 0.5,
+				"label": "10 shillings",
+				"year": 1940
+			}
+		],
+		"coins": []
+	},
+	"X-KHR-1953": {
+		"notes": [
+			{
+				"file": "1 Riel - Banque Nationale du Cambodge (1955) Art-Hanoi 02.jpg",
+				"value": 1,
+				"label": "1 riel",
+				"year": 1955
+			}
+		],
+		"coins": []
+	},
+	"X-LSP": {
+		"notes": [
+			{
+				"file": "5-Piastres-syria-1942.jpg",
+				"value": 0.05,
+				"label": "5 piastres",
+				"year": 1942
+			},
+			{
+				"file": "10-Piastres-syria-1942.jpg",
+				"value": 0.1,
+				"label": "10 piastres",
+				"year": 1942
+			},
+			{
+				"file": "SYRIAN 25 PIASTRES 1919.jpg",
+				"value": 0.25,
+				"label": "25 piastres",
+				"year": 1919
+			},
+			{
+				"file": "50-Piastres-Lebanon-1925.png",
+				"value": 0.5,
+				"label": "50 piastres",
+				"year": 1925
+			},
+			{
+				"file": "100-Piastres-Syria-1919.jpg",
+				"value": 1,
+				"label": "100 piastres",
+				"year": 1919
+			},
+			{
+				"file": "500-Piastres-Syria-1919.jpg",
+				"value": 5,
+				"label": "500 piastres",
+				"year": 1919
+			}
+		],
+		"coins": [
+			{
+				"file": "1-Piastre-Lebanon-1936.jpg",
+				"value": 0.01,
+				"label": "1 piastre",
+				"year": 1936
+			},
+			{
+				"file": "2-Piastres-Great Lebanon-1925.jpg",
+				"value": 0.02,
+				"label": "2 piastres",
+				"year": 1925
+			},
+			{
+				"file": "5-Piastres-Lebanon-1940.jpg",
+				"value": 0.05,
+				"label": "5 piastres",
+				"year": 1940
+			},
+			{
+				"file": "10-Piastres-Lebanon-1929.jpg",
+				"value": 0.1,
+				"label": "10 piastres",
+				"year": 1929
+			},
+			{
+				"file": "25-Piastres-Lebanon-1933.jpg",
+				"value": 0.25,
+				"label": "25 piastres",
+				"year": 1933
+			},
+			{
+				"file": "50-Piastres-Lebanon-1936.jpg",
+				"value": 0.5,
+				"label": "50 piastres",
+				"year": 1936
+			}
+		]
+	},
+	"X-LTL-1922": {
+		"notes": [
+			{
+				"file": "LTU 1 Centas 1922 obv.jpg",
+				"value": 0.01,
+				"label": "1 centas",
+				"year": 1922
+			},
+			{
+				"file": "LTU 2 Centas 1922.11 obv.jpg",
+				"value": 0.02,
+				"label": "2 centų",
+				"year": 1922
+			},
+			{
+				"file": "LTU 5 Centai 1922 obv.jpg",
+				"value": 0.05,
+				"label": "5 centai",
+				"year": 1922
+			},
+			{
+				"file": "LTU 20 Centu 1922 obv.jpg",
+				"value": 0.2,
+				"label": "20 centu",
+				"year": 1922
+			},
+			{
+				"file": "LTU 50 Centu 1922 obv.jpg",
+				"value": 0.5,
+				"label": "50 centu",
+				"year": 1922
+			},
+			{
+				"file": "LTU 5 Litai 1929 obv.jpg",
+				"value": 5,
+				"label": "5 litai",
+				"year": 1929
+			},
+			{
+				"file": "LTU 10 Litu 1922 obv.jpg",
+				"value": 10,
+				"label": "10 litu",
+				"year": 1922
+			},
+			{
+				"file": "LTU 20 Litu 1930 obv.jpg",
+				"value": 20,
+				"label": "20 litu",
+				"year": 1930
+			},
+			{
+				"file": "LTU 50 Litu 1928 obv.jpg",
+				"value": 50,
+				"label": "50 litu",
+				"year": 1928
+			},
+			{
+				"file": "100-litas-specimen-1928.png",
+				"value": 100,
+				"label": "100 litai",
+				"year": 1928
+			},
+			{
+				"file": "LTU 500 Litu 1924 obv.jpg",
+				"value": 500,
+				"label": "500 litu",
+				"year": 1924
+			},
+			{
+				"file": "Banknote 1000 litas. 1924.jpg",
+				"value": 1000,
+				"label": "1,000 litai",
+				"year": 1924
+			}
+		],
+		"coins": []
+	},
+	"X-LUF-1854": {
+		"notes": [
+			{
+				"file": "5 Francs - Grand Duchy of Luxembourg (1914) Bisco5 01.jpg",
+				"value": 5,
+				"label": "5 francs",
+				"year": 1914
+			},
+			{
+				"file": "Pierre Blanc - 20 Franken - Grand-Duché de Luxembourg (1929) - obverse.png",
+				"value": 20,
+				"label": "20 franken",
+				"year": 1929
+			}
+		],
+		"coins": [
+			{
+				"file": "10 Francs - Charlotte of Luxemburg 1929.png",
+				"value": 10,
+				"label": "10 francs",
+				"year": 1929
+			}
+		]
+	},
+	"X-LVL-1922": {
+		"notes": [
+			{
+				"file": "10 lats in 1933 obverse.jpg",
+				"value": 10,
+				"label": "10 lati",
+				"year": 1933
+			},
+			{
+				"file": "Latvia 50lati.jpg",
+				"value": 50,
+				"label": "50 lati",
+				"year": 1934
+			}
+		],
+		"coins": [
+			{
+				"file": "1lats 1924 latvia.jpg",
+				"value": 1,
+				"label": "1 lats",
+				"year": 1924
+			},
+			{
+				"file": "Two latvian lats 1925.jpg",
+				"value": 2,
+				"label": "2 lati",
+				"year": 1925
+			},
+			{
+				"file": "Five Latvian Lats 1931.jpg",
+				"value": 5,
+				"label": "5 lati",
+				"year": 1931
+			}
+		]
+	},
+	"X-LYP": {
+		"notes": [
+			{
+				"file": "LibyaP9-1Pound-L1951-donatedowl f.jpg",
+				"value": 1,
+				"label": "1 pound",
+				"year": 1951
+			}
+		],
+		"coins": []
+	},
+	"X-NHF": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "100 Francs of New Hebrides 1966.png",
+				"value": 100,
+				"label": "100 francs",
+				"year": 1966
+			}
+		]
+	},
+	"X-NIC-1912": {
+		"notes": [
+			{
+				"file": "Nicaragua 1 Cordoba banknote of 1941.jpg",
+				"value": 1,
+				"label": "1 córdoba",
+				"year": 1941
+			},
+			{
+				"file": "20 Córdoba Banknote Nicaragua 1985 Vorderseite Konterfei Comandante Germán Pomares Ordonez.jpg",
+				"value": 20,
+				"label": "20 córdobas",
+				"year": 1985
+			}
+		],
+		"coins": [
+			{
+				"file": "1 córdoba coin from 1983.jpg",
+				"value": 1,
+				"label": "1 córdoba",
+				"year": 1983
+			}
+		]
+	},
+	"X-NIG": {
+		"notes": [
+			{
+				"file": "IND-(NethEastInd)-Government recepis-1 Gulden (1846) unsigned remainder.jpg",
+				"value": 1,
+				"label": "1 guilder",
+				"year": 1846
+			},
+			{
+				"file": "Netherlands Indies-99-De Javasche Bank-2.5 Gulden (1948).jpg",
+				"value": 2.5,
+				"label": "2½ guilders",
+				"year": 1948
+			},
+			{
+				"file": "IND-(NethEastInd)-Government recepis-5 Gulden (1846) issued.jpg",
+				"value": 5,
+				"label": "5 guilders",
+				"year": 1846
+			},
+			{
+				"file": "IND-(NethEastInd)-Government recepis-10 Gulden (1846) unsigned remainder.jpg",
+				"value": 10,
+				"label": "10 guilders",
+				"year": 1846
+			},
+			{
+				"file": "IND-(NethEastInd)-Government recepis-25 Gulden (1846) issued.jpg",
+				"value": 25,
+				"label": "25 guilders",
+				"year": 1846
+			},
+			{
+				"file": "IND-(NethEastInd)-Government recepis-100 Gulden (1846) unsigned remainder.jpg",
+				"value": 100,
+				"label": "100 guilders",
+				"year": 1846
+			},
+			{
+				"file": "Netherlands Indies-95-De Javasche Bank-500 Gulden (1946).jpg",
+				"value": 500,
+				"label": "500 guilders",
+				"year": 1946
+			},
+			{
+				"file": "Netherlands Indies-96-De Javasche Bank-1000 Gulden (1946).jpg",
+				"value": 1000,
+				"label": "1,000 guilders",
+				"year": 1946
+			}
+		],
+		"coins": []
+	},
+	"X-NOR": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 Speciedaler Noorwegen 1821.jpg",
+				"value": 1,
+				"label": "1 speciedaler",
+				"year": 1821
+			}
+		]
+	},
+	"X-PLZ-1924": {
+		"notes": [
+			{
+				"file": "2 złote banknote (Poland, 1936).jpg",
+				"value": 2,
+				"label": "2 złote",
+				"year": 1936
+			},
+			{
+				"file": "5 złotych banknote (Poland, 1930).jpg",
+				"value": 5,
+				"label": "5 złotych",
+				"year": 1930
+			},
+			{
+				"file": "10 zl-20-07-1926.jpg",
+				"value": 10,
+				"label": "10 zloty",
+				"year": 1926
+			},
+			{
+				"file": "20 zl-02-01-1928.jpg",
+				"value": 20,
+				"label": "20 zloty",
+				"year": 1928
+			},
+			{
+				"file": "50zl 1936.jpg",
+				"value": 50,
+				"label": "50 zloty",
+				"year": 1936
+			},
+			{
+				"file": "КП347-14-2-Банкнота 100 злотых 1932 front.jpg",
+				"value": 100,
+				"label": "100 zloty",
+				"year": 1932
+			}
+		],
+		"coins": [
+			{
+				"file": "1 grosz 1935.jpg",
+				"value": 0.01,
+				"label": "1 grosz",
+				"year": 1935
+			},
+			{
+				"file": "Pilsudski 2 złote 1936.jpg",
+				"value": 2,
+				"label": "2 złote",
+				"year": 1936
+			},
+			{
+				"file": "5 złotych 1931.jpg",
+				"value": 5,
+				"label": "5 złotych",
+				"year": 1931
+			}
+		]
+	},
+	"X-PTR": {
+		"notes": [
+			{
+				"file": "Portugal500reis 1891.jpg",
+				"value": 500,
+				"label": "500 reis",
+				"year": 1891
+			}
+		],
+		"coins": [
+			{
+				"file": "Portugal 40 Reis 1847 - Obverse.JPG",
+				"value": 40,
+				"label": "40 reis",
+				"year": 1814
+			},
+			{
+				"file": "Silver 50 Reis of Jose I of Portugal (1750-1777AD). (FindID 993281).jpg",
+				"value": 50,
+				"label": "50 reis"
+			},
+			{
+				"file": "Post-Medieval Coin, Half Cruzado (200-reis) of King John IV of Portugal (FindID 227236).jpg",
+				"value": 200,
+				"label": "200 reis"
+			},
+			{
+				"file": "400 reis of John V of Portugal (obverse) (FindID 854834).jpg",
+				"value": 400,
+				"label": "400 reis"
+			},
+			{
+				"file": "500 reais ouro D. Sebastião.JPG",
+				"value": 500,
+				"label": "500 reais"
+			},
+			{
+				"file": "PUBLIC-758022, Portuguese 1000 reis 1720 (FindID 652199).jpg",
+				"value": 1000,
+				"label": "1,000 reis",
+				"year": 1720
+			},
+			{
+				"file": "Regno di portogallo, 4000 reis, in oro, con stemma reale, 1696.jpg",
+				"value": 4000,
+				"label": "4,000 reis",
+				"year": 1696
+			},
+			{
+				"file": "10000 Reis à l'effigie de Louis Ier, 1879.jpg",
+				"value": 10000,
+				"label": "10,000 reis",
+				"year": 1879
+			}
+		]
+	},
+	"X-PYP": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Moneda de 1 peso paraguayo 1925.webp",
+				"value": 1,
+				"label": "1 peso",
+				"year": 1925
+			}
+		]
+	},
+	"X-RM": {
+		"notes": [
+			{
+				"file": "German Banknote 10 Reichsmark 1929, obverse.jpg",
+				"value": 10,
+				"label": "10 Reichsmark",
+				"year": 1929
+			},
+			{
+				"file": "Elsbeth Binsenstock @ Banknote 20 Reichsmark 1924.jpg",
+				"value": 20,
+				"label": "20 Reichsmark",
+				"year": 1924
+			},
+			{
+				"file": "100 Reichsmark 1924-10-11.jpg",
+				"value": 100,
+				"label": "100 Reichsmark",
+				"year": 1924
+			},
+			{
+				"file": "1000 Reichsmark 1924-10-11.jpg",
+				"value": 1000,
+				"label": "1,000 Reichsmark",
+				"year": 1924
+			}
+		],
+		"coins": []
+	},
+	"X-ROL-1867": {
+		"notes": [
+			{
+				"file": "10 bani 1917 avers.jpg",
+				"value": 0.1,
+				"label": "10 bani",
+				"year": 1917
+			},
+			{
+				"file": "25 bani 1917 avers.jpg",
+				"value": 0.25,
+				"label": "25 bani",
+				"year": 1917
+			},
+			{
+				"file": "50 bani BGR 1917 obverse.jpg",
+				"value": 0.5,
+				"label": "50 bani",
+				"year": 1917
+			},
+			{
+				"file": "1 leu BGR 1917 obverse.jpg",
+				"value": 1,
+				"label": "1 leu",
+				"year": 1917
+			},
+			{
+				"file": "2 lei 1920 avers.jpg",
+				"value": 2,
+				"label": "2 lei",
+				"year": 1920
+			},
+			{
+				"file": "5 Lei 1920 obverse.jpg",
+				"value": 5,
+				"label": "5 lei",
+				"year": 1920
+			},
+			{
+				"file": "10 Lei 1920 obverse.jpg",
+				"value": 10,
+				"label": "10 lei",
+				"year": 1920
+			},
+			{
+				"file": "20 lei 1920 obverse.jpg",
+				"value": 20,
+				"label": "20 lei",
+				"year": 1920
+			},
+			{
+				"file": "50 Lei 1920 obverse.jpg",
+				"value": 50,
+				"label": "50 lei",
+				"year": 1920
+			},
+			{
+				"file": "100 lei BGR 1917 obverse.jpg",
+				"value": 100,
+				"label": "100 lei",
+				"year": 1917
+			},
+			{
+				"file": "200 Lei 1920 obverse.jpg",
+				"value": 200,
+				"label": "200 lei",
+				"year": 1920
+			},
+			{
+				"file": "Romania 500 Lei banknote of 1936, King Carol II of Romania.jpg",
+				"value": 500,
+				"label": "500 lei",
+				"year": 1936
+			},
+			{
+				"file": "1000 lei 1928 - 1939 avers.jpg",
+				"value": 1000,
+				"label": "1,000 lei",
+				"year": 1928
+			},
+			{
+				"file": "2000 lei 1944 avers.jpg",
+				"value": 2000,
+				"label": "2,000 lei",
+				"year": 1944
+			},
+			{
+				"file": "5000 lei 1943 avers.jpg",
+				"value": 5000,
+				"label": "5,000 lei",
+				"year": 1943
+			},
+			{
+				"file": "10000 lei 1946 avers.jpg",
+				"value": 10000,
+				"label": "10,000 lei",
+				"year": 1946
+			},
+			{
+				"file": "100000 lei 1946 avers.jpg",
+				"value": 100000,
+				"label": "100,000 lei",
+				"year": 1946
+			}
+		],
+		"coins": [
+			{
+				"file": "Coin Romania 1 ban 1900.jpg",
+				"value": 0.01,
+				"label": "1 ban",
+				"year": 1900
+			},
+			{
+				"file": "Romania, 2 bani 1882, avers.png",
+				"value": 0.02,
+				"label": "2 bani",
+				"year": 1882
+			},
+			{
+				"file": "Romania, 5 bani 1900, avers.png",
+				"value": 0.05,
+				"label": "5 bani",
+				"year": 1900
+			},
+			{
+				"file": "Coin Romania 10 bani 1867.jpg",
+				"value": 0.1,
+				"label": "10 bani",
+				"year": 1867
+			},
+			{
+				"file": "Romania, 20 bani 1900, avers.png",
+				"value": 0.2,
+				"label": "20 bani",
+				"year": 1900
+			},
+			{
+				"file": "Coin Romania 25 bani 1921.jpg",
+				"value": 0.25,
+				"label": "25 bani",
+				"year": 1921
+			},
+			{
+				"file": "Romania, 50 bani 1884, avers.png",
+				"value": 0.5,
+				"label": "50 bani",
+				"year": 1884
+			},
+			{
+				"file": "Romania, 1 leu 1873, avers.png",
+				"value": 1,
+				"label": "1 leu",
+				"year": 1873
+			},
+			{
+				"file": "Romania, 2 lei 1881, avers.png",
+				"value": 2,
+				"label": "2 lei",
+				"year": 1881
+			},
+			{
+				"file": "Romania, 5 lei 1906, avers.png",
+				"value": 5,
+				"label": "5 lei",
+				"year": 1906
+			},
+			{
+				"file": "Coin Romania 10 lei 1930.jpg",
+				"value": 10,
+				"label": "10 lei",
+				"year": 1930
+			},
+			{
+				"file": "Romania, 25 lei 1906.jpg",
+				"value": 25,
+				"label": "25 lei",
+				"year": 1906
+			},
+			{
+				"file": "Romania, 50 lei 1906, avers si revers.jpg",
+				"value": 50,
+				"label": "50 lei",
+				"year": 1906
+			},
+			{
+				"file": "Coin Romania 100 lei 1936.jpg",
+				"value": 100,
+				"label": "100 lei",
+				"year": 1936
+			},
+			{
+				"file": "Romania, 250 lei 1941, TPT, avers.png",
+				"value": 250,
+				"label": "250 lei",
+				"year": 1941
+			},
+			{
+				"file": "Coin Romania 500 lei 1945.jpg",
+				"value": 500,
+				"label": "500 lei",
+				"year": 1945
+			},
+			{
+				"file": "Coin Romania 2000 lei 1946.jpg",
+				"value": 2000,
+				"label": "2,000 lei",
+				"year": 1946
+			},
+			{
+				"file": "Romania, 25000 lei 1946, avers.png",
+				"value": 25000,
+				"label": "25,000 lei",
+				"year": 1946
+			},
+			{
+				"file": "Romania, 100.000 lei 1946, avers.png",
+				"value": 100000,
+				"label": "100.000 lei",
+				"year": 1946
+			}
+		]
+	},
+	"X-ROL-1947": {
+		"notes": [
+			{
+				"file": "20 lei (1950) - front.jpg",
+				"value": 20,
+				"label": "20 lei",
+				"year": 1950
+			},
+			{
+				"file": "500 lei 1949 obverse.jpg",
+				"value": 500,
+				"label": "500 lei",
+				"year": 1949
+			},
+			{
+				"file": "1000 lei (1948) - front.jpg",
+				"value": 1000,
+				"label": "1,000 lei",
+				"year": 1948
+			}
+		],
+		"coins": [
+			{
+				"file": "Coin Romania 1 leu 1949.jpg",
+				"value": 1,
+				"label": "1 leu",
+				"year": 1949
+			},
+			{
+				"file": "Romania, 2 lei 1951, avers.jpg",
+				"value": 2,
+				"label": "2 lei",
+				"year": 1951
+			},
+			{
+				"file": "Coin Romania 5 lei 1949.jpg",
+				"value": 5,
+				"label": "5 lei",
+				"year": 1949
+			},
+			{
+				"file": "Romania, 20 lei 1951, avers.png",
+				"value": 20,
+				"label": "20 lei",
+				"year": 1951
+			}
+		]
+	},
+	"X-RSD-1868": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "5 Para - Kingdom of Serbia (1879) F. Tomaselli.jpg",
+				"value": 0.05,
+				"label": "5 para",
+				"year": 1879
+			},
+			{
+				"file": "10 para RSD (1868).png",
+				"value": 0.1,
+				"label": "10 para",
+				"year": 1868
+			},
+			{
+				"file": "1 dinar RSD (1904-1915).png",
+				"value": 1,
+				"label": "1 dinar",
+				"year": 1915
+			},
+			{
+				"file": "5 Dinara - Petar I 100th Anniversary of the Karađorđević Dynasty 1904.png",
+				"value": 5,
+				"label": "5 dinara",
+				"year": 1904
+			}
+		]
+	},
+	"X-RUE": {
+		"notes": [
+			{
+				"file": "Государственный кредитный билет 1 рубль. НБ-382. Лицевая сторона--moneymuseum-by.jpg",
+				"value": 1,
+				"label": "1 ruble",
+				"year": 1898
+			},
+			{
+				"file": "Russian Empire 1905 3 F.jpg",
+				"value": 3,
+				"label": "3 rubles",
+				"year": 1905
+			},
+			{
+				"file": "Russian Empire-1909-Banknote-5-УА Series-Shipov-P. Baryshev-Obverse.png",
+				"value": 5,
+				"label": "5 rubles",
+				"year": 1909
+			},
+			{
+				"file": "Банкнота, кредитный билет 10 рублей образца 1909 года. ДЯ 207500. Лицевая сторона--moneymuseum-by.jpg",
+				"value": 10,
+				"label": "10 rubles",
+				"year": 1909
+			},
+			{
+				"file": "Государственный казначейский знак 20 рублей. Лицевая сторона--moneymuseum-by.jpg",
+				"value": 20,
+				"label": "20 rubles",
+				"year": 1917
+			},
+			{
+				"file": "Russian Empire-1909-Banknote-25-ЕФ Series-Obverse.png",
+				"value": 25,
+				"label": "25 rubles",
+				"year": 1909
+			},
+			{
+				"file": "40 рублей.jpg",
+				"value": 40,
+				"label": "40 rubles",
+				"year": 1917
+			},
+			{
+				"file": "Государственный кредитный билет, 250 рублей. АА-053. Оборотная сторона--moneymuseum-by.jpg",
+				"value": 250,
+				"label": "250 rubles",
+				"year": 1917
+			}
+		],
+		"coins": [
+			{
+				"file": "1-2 Rubel (Poltina), 1710, Peter I the Great.jpg",
+				"value": 0.5,
+				"label": "½ rubel",
+				"year": 1710
+			},
+			{
+				"file": "1 ruble Russia 1913.png",
+				"value": 1,
+				"label": "1 ruble",
+				"year": 1913
+			},
+			{
+				"file": "INC-973-r Два рубля 1718 г. (реверс).png",
+				"value": 2,
+				"label": "2 rubles",
+				"year": 1718
+			},
+			{
+				"file": "5 roubles gold Nikolay II.png",
+				"value": 5,
+				"label": "5 rubles",
+				"year": 1898
+			}
+		]
+	},
+	"X-SER": {
+		"notes": [
+			{
+				"file": "Copper banknote with death threat for counterfeiting, 10 Riksdaler, 1803 AD, TM24662 - Tekniska museet - Stockholm, Sweden - DSC01544.JPG",
+				"value": 10,
+				"label": "10 riksdaler",
+				"year": 1803
+			}
+		],
+		"coins": [
+			{
+				"file": "1 Riksdaler - Gustav III 1781.jpg",
+				"value": 1,
+				"label": "1 riksdaler",
+				"year": 1781
+			}
+		]
+	},
+	"X-SSD": {
+		"notes": [
+			{
+				"file": "StraitsSettlementsP17a-5Dollars-1934-donateddz f.jpg",
+				"value": 5,
+				"label": "5 dollars",
+				"year": 1934
+			}
+		],
+		"coins": []
+	},
+	"X-TNF": {
+		"notes": [
+			{
+				"file": "1 franc - 1920 - Tunisie - obverse.jpg",
+				"value": 1,
+				"label": "1 franc",
+				"year": 1920
+			},
+			{
+				"file": "2 franc - 1943 - Tunisia - obverse.jpg",
+				"value": 2,
+				"label": "2 francs",
+				"year": 1943
+			},
+			{
+				"file": "50 francs - 1941 - reverse.jpg",
+				"value": 50,
+				"label": "50 francs",
+				"year": 1941
+			},
+			{
+				"file": "1000 francs - 1946 - obverse - Tunisie Algérie.jpg",
+				"value": 1000,
+				"label": "1,000 francs",
+				"year": 1946
+			}
+		],
+		"coins": [
+			{
+				"file": "1 franc - 1941 - Tunisia.jpg",
+				"value": 1,
+				"label": "1 franc",
+				"year": 1941
+			},
+			{
+				"file": "2 francs - 1941 - Tunisia.jpg",
+				"value": 2,
+				"label": "2 francs",
+				"year": 1941
+			},
+			{
+				"file": "5 francs - 1946 - Tunisia.jpg",
+				"value": 5,
+				"label": "5 francs",
+				"year": 1946
+			},
+			{
+				"file": "20 Franc - Ahmad II of Tunisia 1934.png",
+				"value": 20,
+				"label": "20 francs",
+				"year": 1934
+			},
+			{
+				"file": "50 francs - 1950 - Tunisia.jpg",
+				"value": 50,
+				"label": "50 francs",
+				"year": 1950
+			},
+			{
+				"file": "100 francs - 1950 - Tunisia.jpg",
+				"value": 100,
+				"label": "100 francs",
+				"year": 1950
+			}
+		]
+	},
+	"X-UYP-1862": {
+		"notes": [
+			{
+				"file": "1 Peso (Uruguay, 1896).jpg",
+				"value": 1,
+				"label": "1 peso"
+			},
+			{
+				"file": "URU-S181-Banco Herrera, Eastman & Ca-10 Pesos (1873).jpg",
+				"value": 10,
+				"label": "10 pesos",
+				"year": 1873
+			},
+			{
+				"file": "URU-S292-El Banco Maua & Cia-20 Pesos (1871, uniface).jpg",
+				"value": 20,
+				"label": "20 pesos",
+				"year": 1871
+			},
+			{
+				"file": "URU-S238r-Banco de Londres y Rio de la Plata-50 Pesos (1872, uniface).jpg",
+				"value": 50,
+				"label": "50 pesos",
+				"year": 1872
+			},
+			{
+				"file": "URU-S214b-Banco Italiano-100 Pesos (1887, face only).jpg",
+				"value": 100,
+				"label": "100 pesos",
+				"year": 1887
+			}
+		],
+		"coins": [
+			{
+				"file": "Monnaie - Uruguay, République orientale, 1 peso, 1877 - btv1b11346968h (1 of 2).jpg",
+				"value": 1,
+				"label": "1 peso",
+				"year": 1877
+			}
+		]
+	},
+	"X-ZAP": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "2.5 Shilling South African Pound 1924.png",
+				"value": 0.125,
+				"label": "2½ shillings",
+				"year": 1924
+			},
+			{
+				"file": "Moneda de 5 shillings de Sudafrica (1949). Museo de Prehistoria de Valencia.jpg",
+				"value": 0.25,
+				"label": "5 shillings",
+				"year": 1949
+			}
+		]
+	},
+	"XAF": {
+		"notes": [
+			{
+				"file": "Cameroun, Banque Centrale, specimen 5000 francs, ND (1961).jpg",
+				"value": 5000,
+				"label": "5,000 francs",
+				"year": 1961
+			}
+		],
+		"coins": []
+	},
+	"XPF": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "5 Franc coin (CFP), obverse.png",
+				"value": 5,
+				"label": "5 francs"
+			},
+			{
+				"file": "French 10 francs polynesia 1975 (A).jpg",
+				"value": 10,
+				"label": "10 francs",
+				"year": 1975
+			},
+			{
+				"file": "20 francs Nouvelle Calédonie 2.png",
+				"value": 20,
+				"label": "20 francs",
+				"year": 1967
+			},
+			{
+				"file": "50 Franc coin (CFP), obverse.png",
+				"value": 50,
+				"label": "50 francs"
+			},
+			{
+				"file": "100 Franc coin (CFP), obverse.png",
+				"value": 100,
+				"label": "100 francs"
+			},
+			{
+				"file": "200 Franc coin (CFP), obverse.png",
+				"value": 200,
+				"label": "200 francs"
+			}
+		]
+	},
+	"YER": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "Yemen-5-rials-2001-front.jpg",
+				"value": 5,
+				"label": "5 rials",
+				"year": 2001
+			}
+		]
+	},
+	"ZAR": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1962 South African 10 Cent Coin featuring The Lady of Good Hope.png",
+				"value": 0.1,
+				"label": "10 cents",
+				"year": 1962
+			},
+			{
+				"file": "Springbock-Südafrika-1Rand.jpg",
+				"value": 1,
+				"label": "1 rand"
+			}
+		]
+	},
+	"ZMK": {
+		"notes": [],
+		"coins": [
+			{
+				"file": "1 ngwee 1972.jpg",
+				"value": 0.01,
+				"label": "1 ngwee",
+				"year": 1972
+			},
+			{
+				"file": "2 ngwee 1968 ZMB002.JPG",
+				"value": 0.02,
+				"label": "2 ngwee",
+				"year": 1968
+			}
+		]
+	}
+}

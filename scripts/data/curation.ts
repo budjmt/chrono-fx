@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
-import { citeText, factbook, wiki, type Citation } from './cite.js';
+import { citeText, factbook, read, wiki, type Citation } from './cite.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
 type Point = { value: number; source: string; tier: Tier; note?: string };
@@ -236,6 +236,14 @@ export const FX_COLLAPSES: { id: CurrencyId; years: [number, number]; note: stri
 		id: 'X-HUK',
 		years: [1919, 1925],
 		note: 'The korona was collapsing: a dollar cost 455 on average in 1921 and 71,429 in 1925. A year’s average says little about any one day.'
+	},
+	{
+		// Clio Infra's 1914–16 (3.11, 12.58, 22.01) are paper pesos of the Revolution. Coin held its
+		// value: "The U.S. dollar was worth 2.00 silver pesos from 1905 to 1929" (Wikipedia, "Mexican
+		// peso"). See EXPLAINED_MOVES fx.MXP:1917 for the paper's collapse.
+		id: 'MXP',
+		years: [1914, 1916],
+		note: 'This is the rate of the Revolution’s paper money, which was collapsing: a dollar cost 3.11 paper pesos on average in 1914 and 22.01 in 1916, while silver coin held at about 2. A year’s average says little about any one day.'
 	},
 	{
 		id: 'X-PLM',
@@ -1998,9 +2006,10 @@ export const UNIT_RESTATEMENTS: {
 		])
 	},
 	{
-		// The BIS, Reinhart and Rogoff and the Factbook agree with each other for every year; the IMF's
-		// series (and the World Bank's and the UN's, taken from it) is the same 1.19 times too high from
-		// 1960 to 1993. The Factbook's 1985–88 check the scale: 0.00620, 0.01366, 0.03923 and 0.26238.
+		// The central bank (sources/bcb-fx.ts), the BIS, Reinhart and Rogoff and the Factbook agree; the
+		// IMF's series (and the World Bank's and the UN's, taken from it) is 1.19 times too high until May
+		// 1994: it converts at about 2,311 cruzeiros reais to the real instead of 2,750. The yearly rates
+		// come from the central bank; this keeps the IMF's months and any fallback in scale.
 		area: 'BR',
 		years: [1960, 1993],
 		unit: 'BRN',
@@ -2296,6 +2305,49 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			])
 		},
 		{
+			// The IMF's 6.095 for 1952–53 is this peg (1.28 × 4.762 rupees to the dollar); 1954's 7.095 is
+			// already nearer the market's 1.60 × 4.762 = 7.62.
+			ids: ['NPR'],
+			from: 1952,
+			to: 1953,
+			cite: wiki(
+				'Nepalese rupee',
+				'In 1952, the government of Nepal officially pegged the Nepalese rupee at रु1.28 = ₹1, although the market rate remained at रु1.60 = ₹1.'
+			)
+		},
+		{
+			// The World Bank's 4.00, 3.68 and 3.32 are this gold parity at $35, $38 and $42.22 an ounce:
+			// a unit of account for foreign trade, priced in zlotys at many times it (33.20 from 1979).
+			ids: ['PLZ'],
+			from: 1970,
+			to: 1978,
+			cite: wiki(
+				'Polish złoty',
+				'Initially, by law with effect from 1950, 1 złoty was worth 0.222168 grams of pure gold.'
+			)
+		},
+		{
+			// The Factbook lists 1985–89; 1979–84 (Poland) and 1968–84 (Hungary) have no quote yet.
+			ids: ['PLZ'],
+			from: 1985,
+			to: 1989,
+			cite: factbook(
+				1990,
+				'Poland',
+				'conversion of the military budget into US dollars using the official administratively set exchange rate would produce misleading results'
+			)
+		},
+		{
+			ids: ['HUF'],
+			from: 1985,
+			to: 1989,
+			cite: factbook(
+				1990,
+				'Hungary',
+				'conversion of the military budget into US dollars using the official administratively set exchange rate would produce misleading results'
+			)
+		},
+		{
 			ids: ['ROL'],
 			from: 1970,
 			to: 1989,
@@ -2434,6 +2486,11 @@ export const CLIO_PRICE_RUNS: {
 	years: [number, number];
 	joined?: true;
 	why?: string;
+	/**
+	 * A year whose Clio rate spans a change of base in the source index: the rate is multiplied
+	 * by `factor` (the old base in units of the new), so the run measures prices, not the rebasing.
+	 */
+	rebase?: { year: number; factor: number; why: string; cite: Citation };
 }[] = [
 	{
 		economy: 'DE',
@@ -2449,7 +2506,28 @@ export const CLIO_PRICE_RUNS: {
 	{ economy: 'IT', years: [1861, 1895] },
 	{ economy: 'KR', years: [1910, 1939] },
 	{ economy: 'MU', years: [1946, 1957] },
-	{ economy: 'PL', years: [1924, 1938] },
+	// Warsaw's cost of living (the League's table) runs 169, 184, 189 in March–September 1926, then
+	// 115 in December, footnoted "since end of 1926, basic prices in new zlotys": the 1914 base was
+	// re-expressed at the new parity of 1.719 zlotys of 1927 to one of 1924. 115 × 1.719 = 198
+	// continues the old run. Clio Infra's 1927 rate (−35.8%) is that step (July to July, 178 →
+	// 115, is −35.4%); its later years match the League's (1928: +7.5% against +7.0%).
+	{
+		economy: 'PL',
+		years: [1924, 1938],
+		rebase: {
+			year: 1927,
+			factor: 1.719,
+			why: 'For 1927 Clio Infra’s rate crosses a change of base in the Warsaw index (from the end of 1926, the 1914 prices restated in new zlotys, 1.719 to the old); it is corrected by that factor.',
+			cite: read(
+				'League of Nations, Statistical Year-Book 1929, table 109, p. 243 (footnotes p. 246); Statistical Year-Book 1931/32, table 135, p. 318, and table 133, p. 310, note 11',
+				'https://deriv.nls.uk/dcn23/1912/1514/191215144.23.pdf',
+				[
+					'Poland : since 1922, zloty prices. Since end of 1926, basic prices in new zlotys.',
+					'Poland, 13. X. 1927 (1 zloty of 1924 = 1.719 new zloty)'
+				]
+			)
+		}
+	},
 	{ economy: 'RU', years: [1853, 1910] },
 	{ economy: 'TH', years: [1902, 1941] }
 ];
@@ -2522,7 +2600,7 @@ export const CPI_MONTH_FIXES: Record<string, string[]> = {
 	GN: ['2007-01']
 };
 
-/** Inflation above this (100% a year) makes an annual average a poor guide (README §6.4). */
+/** Inflation above this (100% a year) makes an annual average a poor guide (docs/spec.md §6.4). */
 export const HIGH_INFLATION = 2;
 
 /** Years in which prices more than doubled, from an index. */
@@ -2577,6 +2655,34 @@ export const EXPLAINED_MOVES: Record<string, Citation> = {
 		1995,
 		'Iraq',
 		'black-market rate (March 1995) US$1 = 1200 Iraqi dinars; semi-official rate US$1 = 650 Iraqi dinars'
+	),
+	// The syli's last rate is the SDR peg (24.3 to the dollar in 1985); 1986 is the new franc at par,
+	// devalued in January to 300, then floated from 340 (Liganda, "Monetary History: Guinea").
+	'fx.GNS:1986': read(
+		'Liganda, “Monetary History: Guinea”',
+		'https://liganda.ch/ligmohi/GN_monhist.html',
+		'In early January 1986, the Syli was abolished, and the 2nd Guinean Franc was introduced at par. The new currency was devalued by more than 90%'
+	),
+	// 1914–16 are rates for the paper money of the Revolution (FX_COLLAPSES); 1917 is the metallic
+	// peso again, at about the 2.00 to the dollar it held from 1905 to 1929.
+	'fx.MXP:1917': wiki('Bank of Mexico', [
+		'the population began to lose faith in paper money',
+		'That same year Carranza issued his own "unforgeable" notes in May though these lost all value by July of the same year.'
+	]),
+	// Not an event, but a second series: Albania's official wholesale index (1927 = 100) runs 90, 74
+	// and 57 in 1931–33, falls of 18% and 23%, where SEEMHN's retail prices fall 21% and 32%.
+	...Object.fromEntries(
+		['cpi.AL:1932', 'cpi.AL:1933'].map((k) => [
+			k,
+			read(
+				'League of Nations, Statistical Year-Book 1933/34, table 118, p. 247 (Albania, official, 1927 = 100)',
+				'https://deriv.nls.uk/dcn23/1912/5385/191253857.23.pdf',
+				[
+					'Table 118. INDEX NUMBERS OF WHOLESALE PRICES.',
+					'Indices based on a period other than 1913 (or 1914) are shown in italics (China: 1926 ; Albania: 1927 ; Mexico: 1929).'
+				]
+			)
+		])
 	),
 	'fx.VNN:1985': wiki(
 		'Vietnamese đồng',

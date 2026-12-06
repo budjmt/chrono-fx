@@ -1,5 +1,5 @@
 /**
- * Per-currency summary for browsing (README S4–S5): which years have data, at what reliability,
+ * Per-currency summary for browsing (docs/spec.md S4–S5): which years have data, at what reliability,
  * and each currency's predecessors and successors. Derived from the committed catalog, history
  * and rate snapshot by running the app's own conversion code, so a card shows exactly what a
  * conversion would get. Small (a few KB gzipped), so the browse dialog needn't load the history.

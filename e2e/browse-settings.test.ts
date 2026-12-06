@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { copyLink, stubLiveRates } from './helpers.js';
+import { copyLink, historySettled, stubLiveRates } from './helpers.js';
 
 test.beforeEach(async ({ page }) => stubLiveRates(page));
 
@@ -243,6 +243,7 @@ test.describe('favorites, recents and the last conversion (S2, U5)', () => {
 		await star.click();
 		await expect(star).toHaveAttribute('aria-pressed', 'true');
 		await page.keyboard.press('Escape');
+		await historySettled(page);
 
 		// A visit without a link restores the last conversion, and the picker lists
 		// favorites and recents first.

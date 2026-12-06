@@ -1,5 +1,5 @@
 /**
- * Price-level ratios between years, or months and days inside high inflation (README §4.2, §6.3). Gaps of up to five years at an
+ * Price-level ratios between years, or months and days inside high inflation (docs/spec.md §4.2, §6.3). Gaps of up to five years at an
  * endpoint are interpolated (log-linear) and flagged tier D (F7), unless prices moved more than
  * tenfold across the gap; longer gaps inside the span make the calculation unavailable.
  */

@@ -1,0 +1,106 @@
+import { expect, test, type Page } from '@playwright/test';
+import { stubLiveRates } from './helpers.js';
+
+test.beforeEach(async ({ page }) => stubLiveRates(page));
+
+async function details(page: Page, code: string, name: RegExp) {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	await dialog.getByRole('searchbox').fill(code);
+	await dialog.getByRole('button', { name }).first().click();
+	await expect(dialog.getByRole('heading', { level: 3 })).toBeVisible();
+	return dialog;
+}
+
+test('the pictures beside the large one show whole, and never scroll sideways', async ({
+	page
+}) => {
+	const dialog = await details(page, 'RUB', /^Details of Russian Ruble/);
+	const column = dialog.locator('.viewer .thumbs');
+	await expect(column.getByRole('button').first()).toBeVisible();
+	expect(await column.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+	const box = (await column.boundingBox())!;
+	for (const t of await column.getByRole('button').all()) {
+		const b = (await t.boundingBox())!;
+		expect(b.x).toBeGreaterThanOrEqual(box.x - 0.5);
+		expect(b.x + b.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+	}
+});
+
+test('the lightbox keeps its pictures in a row under the one shown, which stays put', async ({
+	page
+}) => {
+	const dialog = await details(page, 'RUB', /^Details of Russian Ruble/);
+	await dialog.locator('.viewer .large').click();
+	const gallery = page.getByRole('dialog', { name: 'Pictures' });
+	const strip = gallery.getByRole('group', { name: 'Pictures' });
+	await expect(strip).toBeInViewport({ ratio: 1 });
+	const at = async () => (await strip.boundingBox())!;
+	const before = await at();
+	const scroll = () => strip.evaluate((e) => e.scrollLeft);
+	const left = await scroll();
+	// A thumbnail in view, chosen: neither the row nor its scroll moves. (Whole in view, as the
+	// test's click would otherwise scroll it in itself.)
+	await strip.getByRole('button').nth(2).click();
+	await strip.getByRole('button').nth(1).click();
+	await expect(strip.getByRole('button').nth(1)).toHaveAttribute('aria-pressed', 'true');
+	const shown = await scroll();
+	await strip
+		.getByRole('button')
+		.nth(2)
+		.evaluate((b: HTMLElement) => b.click());
+	await expect(strip.getByRole('button').nth(2)).toHaveAttribute('aria-pressed', 'true');
+	expect(await at()).toEqual(before);
+	expect(await scroll()).toBe(shown);
+	expect(shown).toBeGreaterThanOrEqual(left);
+	await expect(gallery).toHaveAccessibleName(/Pictures/);
+	await expect(page.locator('#gallery-note')).toHaveText(/3 of \d+/);
+
+	// The arrows, and the keyboard's, step through them.
+	await gallery.getByRole('button', { name: 'Next picture' }).click();
+	await expect(page.locator('#gallery-note')).toHaveText(/4 of \d+/);
+	await page.keyboard.press('ArrowLeft');
+	await expect(page.locator('#gallery-note')).toHaveText(/3 of \d+/);
+	await gallery.getByRole('button', { name: 'Previous picture' }).click();
+	await gallery.getByRole('button', { name: 'Previous picture' }).click();
+	await expect(gallery.getByRole('button', { name: 'Previous picture' })).toBeDisabled();
+	expect(await at()).toEqual(before);
+});
+
+test('fractions are drawn as fractions, a run-together mixed number apart', async ({ page }) => {
+	const dialog = await details(page, 'KHR', /^Details of Cambodian Riel/);
+	const frac = dialog.locator('.frac').filter({ hasText: '10' }).first();
+	await expect(frac.locator('sup')).toHaveText('1');
+	await expect(frac.locator('sub')).toHaveText('10');
+});
+
+test('no line of the details starts with a comma or a full stop', async ({ page }) => {
+	for (const width of [360, 412, 768]) {
+		await page.setViewportSize({ width, height: 900 });
+		const dialog = await details(page, 'BRL', /^Details of Brazilian Real/);
+		await expect(dialog.getByRole('heading', { name: 'Pictures and catalog' })).toBeVisible();
+		const leading = await page.evaluate(() => {
+			const root = document.querySelector('dialog[open]')!;
+			const out: string[] = [];
+			const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+			for (let n: Node | null; (n = walker.nextNode());) {
+				const t = n as Text;
+				if (!/^[,.;:]/.test(t.data) || !t.parentElement?.checkVisibility()) continue;
+				const own = document.createRange();
+				own.setStart(t, 0);
+				own.setEnd(t, 1);
+				const me = own.getClientRects()[0];
+				const before = document.createRange();
+				before.setStart(root, 0);
+				before.setEnd(t, 0);
+				const prev = [...before.getClientRects()].filter((r) => r.width > 0).at(-1);
+				if (me && prev && me.top > prev.top + prev.height / 2 && me.left < prev.left)
+					out.push(t.data.slice(0, 20));
+			}
+			return out;
+		});
+		expect(leading, `at ${width}`).toEqual([]);
+	}
+});

@@ -113,7 +113,7 @@ interface Segment {
 /**
  * Move an amount held in `start` (in use at `from`) through time to `to`, following the
  * lineage across redenominations and switching price index whenever the economy changes
- * (README §4.2; F5's "German CPI 1975→1998 → 1.95583 DEM/EUR → euro-area HICP 1999→…").
+ * (docs/spec.md §4.2; F5's "German CPI 1975→1998 → 1.95583 DEM/EUR → euro-area HICP 1999→…").
  */
 function travel(
 	ctx: ConversionContext,
@@ -234,7 +234,7 @@ function travel(
 }
 
 /**
- * Orchestrates a conversion (README §4.2), in either order:
+ * Orchestrates a conversion (docs/spec.md §4.2), in either order:
  * - "inflate then convert" (itc): move the amount through time in the source's own economy
  *   (following its lineage), then convert at the target period's rate.
  * - "convert then inflate" (cti): convert at the source period's rate, then move the result

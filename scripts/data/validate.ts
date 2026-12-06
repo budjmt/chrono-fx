@@ -1,5 +1,5 @@
 /**
- * Invariants over the committed data (README §5.3 "validates them"). Run by the pipeline
+ * Invariants over the committed data (docs/spec.md §5.3 "validates them"). Run by the pipeline
  * (`pnpm data:validate`) and by Vitest (validate.test.ts), so a broken file fails CI.
  *
  * Structural checks: every value covered by a segment, indices in range, lineage endpoints in

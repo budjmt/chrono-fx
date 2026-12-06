@@ -36,12 +36,20 @@ const NAMED_BELOW = 1e-4;
 /** Beyond 2^53 the trailing digits of a double are noise, so cap at 15 significant figures. */
 const LARGE = 1e15;
 
+/** Below this, rounding to whole units would change an amount noticeably (3.25 to 3). */
+const WHOLE_FROM = 100;
+
 /**
  * Number of fraction digits to show: the currency's minor units, but enough
  * to keep ~4 significant figures for small values (e.g. 0.002 KWD).
+ *
+ * A currency without minor units today often had them once, when a unit was worth more (a dollar
+ * was 3.25 Lebanese pounds in 1955): its small amounts keep two digits, unless they are whole.
  */
 export function fractionDigits(value: number, minorUnits: number): number {
 	const abs = Math.abs(value);
+	if (minorUnits === 0 && abs >= 1 && abs < WHOLE_FROM)
+		return Number.isInteger(Number(abs.toFixed(2))) ? 0 : 2;
 	if (abs === 0 || abs >= 1) return minorUnits;
 	const magnitude = Math.floor(Math.log10(abs)); // e.g. 0.002 → -3
 	return Math.max(minorUnits, -magnitude + 3);
@@ -118,7 +126,7 @@ export function formatAmount(
 	}
 	const digits = fractionDigits(value, minorUnits);
 	return new Intl.NumberFormat(locale, {
-		minimumFractionDigits: Math.min(minorUnits, digits),
+		minimumFractionDigits: Math.abs(value) < 1 ? Math.min(minorUnits, digits) : digits,
 		maximumFractionDigits: digits
 	}).format(value);
 }

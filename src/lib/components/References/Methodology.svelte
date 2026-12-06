@@ -2,7 +2,7 @@
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
 </script>
 
-<!-- What a result means, and how it is worked out (README §4.2). -->
+<!-- What a result means, and how it is worked out (docs/spec.md §4.2). -->
 <details class="method" id="methodology">
 	<summary>Methodology</summary>
 	<div class="body">

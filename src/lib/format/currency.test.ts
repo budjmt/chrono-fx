@@ -141,6 +141,22 @@ describe('currencySymbol by year', () => {
 		expect(currencySymbol(riyal, 2025)).toBe('⃁');
 		expect(currencySymbol(riyal)).toBe('⃁');
 	});
+
+	it('spaces each symbol by its own rule', () => {
+		const dirham = {
+			...lira,
+			id: 'AED',
+			iso: 'AED',
+			symbol: 'Dh',
+			symbolsBefore: [{ until: 1990, symbol: 'DH', space: true }],
+			notation: { position: 'before', space: false },
+			sign: { char: '⃃', credit: 0, since: 2025, space: true }
+		} satisfies Currency;
+		const at = (year: number) => formatMoney(5, moneyOf(dirham, year), 'en').replace(/\s/gu, ' ');
+		expect(at(1985)).toBe('DH 5.00');
+		expect(at(2010)).toBe('Dh5.00');
+		expect(at(2026)).toBe('⃃ 5.00');
+	});
 });
 
 describe('dividedInto', () => {

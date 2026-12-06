@@ -688,7 +688,25 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 			title && readers.get(title) === 1 ? leadSign(leads.get(title)?.extract ?? '') : undefined;
 		// An older code's own symbol, quoted from the shared article (TL, not ₺, for TRL).
 		const cited = CITED_SYMBOLS[c.id];
-		if (cited) return { ...c, symbol: cited.symbol, symbolSource: 'wikipedia' };
+		// The form it replaces still finds the currency in a search (₫, ₧).
+		const aliases =
+			cited && c.symbol && c.symbol !== cited.symbol ? [...c.aliases, c.symbol] : c.aliases;
+		if (cited?.cite.article)
+			return { ...c, aliases, symbol: cited.symbol, symbolSource: 'wikipedia' };
+		if (cited) {
+			const { citation, url } = cited.cite;
+			return {
+				...c,
+				aliases,
+				symbol: cited.symbol,
+				symbolSource: 'document',
+				symbolCite: { citation, url },
+				...(cited.note ? { symbolNote: cited.note } : {}),
+				...(cited.also
+					? { symbolAlso: { citation: cited.also.citation, url: cited.also.url } }
+					: {})
+			};
+		}
 		// A symbol chosen by hand (OVERRIDES: IR£) stays.
 		const better = OVERRIDES[c.id]?.symbol ? undefined : preferredSign(c.symbol, lead);
 		if (better) return { ...c, symbol: better.symbol, symbolSource: better.source };
@@ -722,10 +740,16 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 			const notation: Notation = { ...homeNotation(c), ...curated };
 			const found = signs.get(c.id);
 			const since = SIGNS_SINCE[c.id]?.since;
-			const sign = found && (since === undefined ? found : { ...found, since });
-			const before = SYMBOLS_BEFORE[c.id]?.map(({ until, symbol }) => ({
+			const spacing = SIGNS_SINCE[c.id]?.spacing;
+			const sign = found && {
+				...found,
+				...(since === undefined ? {} : { since }),
+				...(spacing ? { space: spacing.space } : {})
+			};
+			const before = SYMBOLS_BEFORE[c.id]?.map(({ until, symbol, spacing }) => ({
 				until,
-				...(symbol ? { symbol } : {})
+				...(symbol ? { symbol } : {}),
+				...(symbol && spacing ? { space: spacing.space } : {})
 			}));
 			return {
 				...c,

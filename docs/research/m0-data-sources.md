@@ -43,7 +43,7 @@ on exact counts.
 ### Current rates (M1)
 
 - **Coverage:** Frankfurter (200 currencies incl. crypto) and fawazahmed0 (339) **both cover all 153 current catalog currencies**. The spec's "fawazahmed0 may fill coverage gaps" doesn't hold today. Its value is purely an independent backup.
-- **CORS:** All three endpoints send `access-control-allow-origin: *`: Frankfurter, jsDelivr and the `currency-api.pages.dev` mirror. **The browser can fetch rates directly, so a daily snapshot job isn't needed** (see the README §5.3 diagram).
+- **CORS:** All three endpoints send `access-control-allow-origin: *`: Frankfurter, jsDelivr and the `currency-api.pages.dev` mirror. **The browser can fetch rates directly, so a daily snapshot job isn't needed** (see the spec §5.3 diagram).
 - **Frankfurter terms:** No quotas (rate-limited only against abuse), no SLA ("fine for production if you cache"), commercial use allowed, attribution appreciated but not required, caching allowed indefinitely. Per-provider figures (`expand=providers`) fall under each central bank's terms; the blended rate is Frankfurter's own. It has 112 upstream providers.
 - **fawazahmed0:** CC0. Caching per `cache-control`: jsDelivr `max-age=604800, s-maxage=43200`; the mirror `max-age=0`. Prefer the mirror for freshness, or add a cache-busting dated path (`@YYYY-MM-DD`).
 - **Privacy trade-off:** Fetching live from the browser exposes the visitor's IP to frankfurter.dev and, on failure, jsDelivr/Cloudflare. That reverses the spec's earlier "no client-side third-party calls" stance, and needs a line on the Attributions & Methodology page.
@@ -101,7 +101,7 @@ on exact counts.
 ### Lineage and redenominations
 
 - Wikidata has 303 currencies with ISO codes, but only **64 of the catalog's 117 historical currencies have a successor** (P1366), 22 historical codes are missing entirely, and **no conversion ratios** are recorded. It also has errors, e.g. SUR → RUB, skipping RUR. It was not used.
-- **Decision: hand-curate lineage** in `scripts/data/lineage.ts`, one record per link: `{from, to, date, ratio, primary?, tier, source, citation, url?, note?}` (README §6.1), tiered by citation (README §6.3).
+- **Decision: hand-curate lineage** in `scripts/data/lineage.ts`, one record per link: `{from, to, date, ratio, primary?, tier, source, citation, url?, note?}` (spec §6.1), tiered by citation (spec §6.3).
 - **How the M2 links were sourced and checked (2026-11-29):**
   - **Successors** come from Wikipedia's table of historical ISO 4217 codes (which cites ISO's own List Three) and ISO's current List Three XML.
   - **21 euro conversion rates**, tier A, from the ECB's list. The ECU→EUR 1:1 is cited to Regulation (EC) No 1103/97.
@@ -381,11 +381,22 @@ were within 2%. Most others were years with a change, or parities nobody traded 
 comparison, with every official rate in Reinhart and Rogoff's workbook (1946–98) across redenominations, and one of the
 World Bank with the BIS and the UN. They turned up faults in the databases, not only in single years:
 
-- **Brazil 1960–93 was 19% too high, rated A.** The IMF's series is 1.19 times the BIS's and Reinhart and Rogoff's in every year,
-  and the World Bank and the UN repeat it. The CIA _World Factbook 1990_ prints 2.83392 novos cruzados for 1989 (the
-  World Bank: 3.37), 0.26238 for 1988, 0.03923 for 1987, 0.01366 for 1986 and 0.00620 for 1985. Scaled back by the
-  1989 figure (`UNIT_RESTATEMENTS`), the other four come out right. The cause is unknown. 1994 mixes both and is the BIS's. With the
-  yearly rate right, the months of 1981–94 now come from the BIS, whose March 1986 is the Cruzado Plan's 13.8.
+- **Brazil 1960–93 was 19% too high, rated A.** The IMF's series (`ER`, monthly and yearly) is 1.19 times the BIS's in every
+  month from 1960 to May 1994, and exactly the BIS's from June 1994. The World Bank and the UN repeat the IMF's. So the IMF converted
+  everything before the real at about 2,311 cruzeiros reais to the real, where the law fixed 2,750 (Medida Provisória 542, 30 June
+  1994). Where 2,311 came from isn't known: no note from the IMF, the World Bank or the UN on it was found. The ratio wobbles
+  (1.17–1.25) only where the restated figures are tiny and rounded, and it is 1.1930 to 1989 and 1.1901 after: rounding too.
+  - **Which is right:** the figures of the time, before any restatement, all side with the BIS. In 1966 the rate held at 2,220
+    cruzeiros all year (the central bank's year-end and average both; West Germany's yearbook 2,210), where the IMF has 2,641.96;
+    the Cruzado Plan froze the rate from March 1986, which the BIS has as 13.805 a month and the IMF as 16.47; the new cruzado
+    started at one to the dollar in January 1989 (CEPAL: "Tipo cambio oficial 1 cruzado nuevo igual a 1 dólar"; the BIS 0.9975,
+    the IMF 1.19); and the CIA _World Factbook 1990_ prints 2.83392 for 1989, 0.26238 for 1988, 0.03923 for 1987, 0.01366 for
+    1986 and 0.00620 for 1985.
+  - **Brazil's central bank** settles it: its yearly average selling rate (SGS series 3694, in each year's currency; 3691–3694 are
+    the year-end and average buying and selling rates) matches the rescaled figures within 2% every year from 1960 to 1994, and within 0.5% in
+    most. It is now the source for those years (`sources/bcb-fx.ts`, tier A before the usual ratings). The IMF's figures are still
+    divided by 1.19 (`UNIT_RESTATEMENTS`), for its months and any fallback.
+  - With the yearly rate right, the months of 1981–94 come from the BIS.
 - **Mali 1962–67 was half as valuable as it should be.** The World Bank gives CFA francs, which the build converted at 1984's two to
   one, but the Malian franc was at par until 4 May 1967 (Wikipedia; the yearbook has 0.405 US cents at the end of 1966).
 - **Canada 1945 and 1950 were upside down.** The BIS has US dollars per Canadian dollar until September 1950. Now 1.10 (Federal
@@ -405,6 +416,61 @@ World Bank with the BIS and the UN. They turned up faults in the databases, not 
   are right, but nobody could trade at them.
 
 In all: 36 new currency-years, 112 changed and 276 rated lower; prices, lineage and episodes are unchanged.
+
+### Data backlog, ninth pass (2026-12-05)
+
+The open items left by the eighth pass:
+
+- **Argentina 1940–59 is left as it is.** The BIS's whole pesos aren't the problem: from 1951 it is within 4% of Reinhart and
+  Rogoff. Before that Argentina had several rates at once, and which one to show is a choice, not a rounding: the Federal
+  Reserve's New York quotation is 29.77 US cents (3.36 pesos) for 1940–41, with a special export rate of 4.22 from March 1941
+  (_Banking and Monetary Statistics 1914–1941_, table 173, p. 662); Reinhart and Rogoff's official rate is 4.23 for 1946–48 and
+  rises to 9.37 in 1950, where the BIS has 4, 5, 6 and 11; and from 1956 their "official" rate is their parallel one. The years
+  with a parallel premium are already rated C. The IMF has nothing for Argentina before 1960.
+- **Nepal 1952–56 are averages, not year-end rates.** They follow the pegs Wikipedia lists against the Indian rupee (4.762 to the
+  dollar): 1.28 in 1952–53 (6.095), 1.755 falling to 1.305 in 1955–57 (8.31, 6.69, 6.26). The 1952 peg was nominal ("the market
+  rate remained at रु1.60 = ₹1"), so 1952–53 are rated C.
+- **Poland 1970–78 was its gold parity, rated A.** The World Bank's 4.00, 3.68 and 3.32 are the złoty's 0.222168 g of gold (1950)
+  at the dollar's official gold price of $35, $38 (1972) and $42.22 (1973): a unit of account for foreign trade, which was priced
+  at many times it. In 1979 the series jumps to 33.20, ten times 3.32. Rated C like 1950–69, with that quote. 1985–89, and
+  Hungary's 1985–89, are rated C on the CIA _World Factbook 1990_: "conversion of the military budget into US dollars using the
+  official administratively set exchange rate would produce misleading results" (in both countries' entries).
+- **Not found:** a quote for Poland 1979–84 or Hungary 1968–84. Wikipedia's articles on the złoty and the forint say nothing on
+  the official rate's standing; Reinhart and Rogoff's workbook has neither country; Ilzetzki, Reinhart and Rogoff flag a dual or
+  parallel market in every year to 1994 (Poland) and 1992 (Hungary), but give no rates; and West Germany's yearbook dropped its
+  parity table after 1967 (the 1980 edition has only currency names, p. 592).
+
+### Data backlog, tenth pass (2026-12-05)
+
+The extreme one-year moves rated D as unexplained (data-backlog.md §3). The build listed 16; four are settled.
+
+- **Poland 1927 was a rebasing, not a 36% fall in prices.** Warsaw's cost of living in the League's _Statistical Year-Book 1929_
+  (table 109, p. 243) runs 169, 184 and 189 in March–September 1926, then 115 in December, footnoted "Poland : since 1922, zloty
+  prices. Since end of 1926, basic prices in new zlotys" (p. 246). The 1914 base prices were restated at the new parity: "Poland, 13. X. 1927 (1 zloty of 1924 = 1.719 new zloty)" (_Year-Book 1931/32_, table 133, p. 310, note 11), and 115 × 1.719 = 198
+  continues the old run. Clio Infra's 1927 rate, −35.8%, is that step (July to July, 178 to 115, is −35.4%); its later rates match
+  the League's (1928: +7.5% against +7.0%). The 1931/32 edition restarts Warsaw in 1927 on the new basis, so there is no overlap
+  month to check the factor against. Corrected by `rebase` on the run in `CLIO_PRICE_RUNS`: 1927 is now +10.3%, close to the
+  League's months (1926 average about 185 on the old basis, 1927 about 118 × 1.719 = 203).
+- **Mexico 1914–16 were rates for paper money, and 1917 is the coin again.** Clio Infra's 3.11, 12.58 and 22.01 pesos to the
+  dollar are the Revolution's paper ("the population began to lose faith in paper money"; Carranza's "unforgeable" notes "lost all
+  value by July" 1916: Wikipedia, "Bank of Mexico"), while "the U.S. dollar was worth 2.00 silver pesos from 1905 to 1929"
+  (Wikipedia, "Mexican peso"). 1914–16 are rated D with a note (`FX_COLLAPSES`), and 1917 (1.91) is explained.
+- **Guinea 1986: the syli's end and a devaluation of over 90%.** Liganda: "In early January 1986, the Syli was abolished, and the
+  2nd Guinean Franc was introduced at par. The new currency was devalued by more than 90%"; its table dates the decree to
+  3 January 1986, the new notes to 6 January and the syli's demonetisation to 28 January, with an official rate of 300 to the
+  dollar, then a floating one from 340. The GNS→GNF link now has that day and source (it had 1986 from ISO List Three, which
+  withdraws GNS in February 1986, now under `seeAlso`; Wikipedia's 1985 is unsupported). The _World Factbook 1990_ has 22.47 for 1985 and
+  235.63 for 1986; ours is 333.45 (World Bank), and the jump is over 10× either way.
+- **Albania 1932–33 is confirmed by a second series.** The official wholesale index (League, _Year-Book 1933/34_, table 118,
+  p. 247, 1927 = 100) is 90, 74 and 57 in 1931–33: falls of 18% and 23%, where SEEMHN's retail prices fall 21% and 32%. Rated C.
+- **Left as D, with reasons:**
+  - _Look like errors in Clio Infra:_ China 1912 (halves, then doubles back in 1913), Colombia 1902 (−29%, then +27%), Thailand
+    1918–20 (68, 121, 216, then 81) and Thailand 1913. A second series would settle them; none found.
+  - _Plausibly real, but no quote states the fall:_ Cuba 1932, Thailand 1931 and Colombia 1930 (the Depression), Venezuela and
+    Colombia 1921 (the post-war slump), the Philippines 1946–47 (prices falling back after the liberation), South Africa and
+    Greece 1902. Wikipedia's articles on the Depression in Latin America and on Thailand's economy mention it, but not prices.
+    The League's yearbooks have no cost-of-living or wholesale series for Cuba, Siam, Venezuela or the Philippines in these years,
+    and its Colombian index starts in 1923.
 
 ### How each source reports units (found while building M2)
 
@@ -540,7 +606,7 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
 
 ## Resolved decisions
 
-- **Commercial status:** non-commercial (README D11). IMF is usable; JST and MeasuringWorth are used only for validation.
+- **Commercial status:** non-commercial (spec D11). IMF is usable; JST and MeasuringWorth are used only for validation.
 - **Clio Infra terms:** found without contacting IISH. The datasets are CC0 on DataverseNL.
 
 ## Sources

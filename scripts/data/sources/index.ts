@@ -504,6 +504,20 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-03'
 		}
 	},
+	'bcb-fx': {
+		id: 'bcb-fx',
+		name: 'Banco Central do Brasil, SGS series 3694: US dollar, selling rate, yearly average',
+		url: 'https://dadosabertos.bcb.gov.br/dataset/3692-sgs',
+		license: 'Open Data Commons Open Database License (ODbL)',
+		ref: {
+			type: 'dataset',
+			author: 'Banco Central do Brasil',
+			title: 'Taxa de câmbio - Livre - Dólar americano (venda) - Média de período - anual',
+			detail: 'Sistema Gerenciador de Séries Temporais, series 3694',
+			url: 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.3694/dados?formato=json',
+			retrieved: '2026-12-04'
+		}
+	},
 	'oenb-dinar': {
 		id: 'oenb-dinar',
 		name: 'Stojanović, Exchange rate regimes of the dinar 1945–1990 (OeNB), table 1',

@@ -1,0 +1,4732 @@
+[
+	{
+		"id": "flag:ANG:Flag of the Netherlands Antilles (1959–1986).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:ANG:Flag of the Netherlands Antilles.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:AOK:Flag of Angola.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:AON:Flag of Angola.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:AOR:Flag of Angola.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:AZM:Flag of Azerbaijan.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:BAD:Flag of Bosnia and Herzegovina (1992–1998).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:BAN:Flag of Bosnia and Herzegovina (1992–1998).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:BUK:Flag of Burma (1948–1974).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:BUK:Flag of Myanmar (1974–2010).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:BYB:Flag of Belarus (1995–2012).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:BYR:Flag of Belarus (1995–2012).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:BYR:Flag of Belarus.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:CLE:Flag of Chile.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:CSD:Flag of Serbia and Montenegro (1992–2006).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:CSK:Flag of the Czech Republic.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:CUC:Flag of Cuba.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:GEK:Flag of Georgia (1990–2004).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:GNS:Flag of Guinea.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:GWE:Flag of Portugal.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:GWE:Flag of Guinea-Bissau.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:ILP:Flag of Israel.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:ILR:Flag of Israel.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:LVR:Flag of Latvia.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:MAF:Flag of Morocco.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:MDC:Flag of Moldova.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:MGF:Flag of Madagascar.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:MTP:Flag of Malta (1943–1964).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:MTP:Flag of Malta.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:MVP:Flag of Maldives.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:PEI:Flag of Peru.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:PES:Flag of Peru.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:RHD:Flag of Rhodesia (1968–1979).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:RHD:Flag of Zimbabwe Rhodesia.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:SLL:Flag of Sierra Leone.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:SRG:Flag of Suriname (1959–1975).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:SRG:Flag of Suriname.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:STD:Flag of São Tomé and Príncipe.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:SUR:Flag of the Soviet Union.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:TJR:Flag of Tajikistan.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:TRL:Flag of Turkey.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:UYP:Flag of Uruguay.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:VNN:Flag of Vietnam.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-BWID:Flag of the West Indies Federation.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-DZF:Flag of France.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-DZF:Flag of Algeria.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-DZF-1848:Flag of France.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-GMP:Flag of The Gambia.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-JMP:Flag of Jamaica.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-NZP:Flag of New Zealand.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-RHP:Flag of Rhodesia (1964–1968).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-RHP:Flag of Rhodesia (1968–1979).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-SRP:Flag of Southern Rhodesia.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:X-ZMP:Flag of Zambia.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:XCG:Flag of Curaçao.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:XCG:Flag of Sint Maarten.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:XEU:Flag of Europe.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:YDD:Flag of South Yemen.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:YDD:Flag of Yemen.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:YUM:Flag of Serbia and Montenegro (1992–2006).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:YUR:Flag of Serbia and Montenegro (1992–2006).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:ZRN:Flag of Zaire.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:ZRN:Flag of the Democratic Republic of the Congo (1997–2003).svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "flag:ZRZ:Flag of Zaire.svg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AFA:20 Afghanis (1963, Top).jpg",
+		"verdict": "ok",
+		"note": "Design correct. Date on the note is SH 1340 (= 1961), not 1963 as stated in \"Issue year\" (still inside the currency's years)."
+	},
+	{
+		"id": "note:AFA:100 Afghanis (1963 - top).jpg",
+		"verdict": "ok",
+		"note": "Design correct. Date on the note is SH 1340 (= 1961), not 1963 as stated in \"Issue year\" (still inside the currency's years)."
+	},
+	{
+		"id": "note:AFN:50 Afghanis (2019 - top).jpg",
+		"verdict": "ok",
+		"note": "Right note, but photographed with a heavy shadow across the left half; a cleaner scan would be better."
+	},
+	{
+		"id": "note:AFN:100 Afghanis (2019 - top).jpg",
+		"verdict": "ok",
+		"note": "Right note, but photographed with a heavy shadow across the left half; a cleaner scan would be better."
+	},
+	{
+		"id": "note:AFN:500 Afghanis (2022 - top).jpg",
+		"verdict": "ok",
+		"note": "Right note, but photographed with a heavy shadow across the left half; a cleaner scan would be better."
+	},
+	{
+		"id": "note:AFN:1000 Afghanis (2022 - top).jpg",
+		"verdict": "ok",
+		"note": "Right note, but photographed with a heavy shadow across the left half; a cleaner scan would be better."
+	},
+	{
+		"id": "note:ALK:1Lek.jpg",
+		"verdict": "wrong",
+		"note": "This is the 1964-dated 1 lek of the NEW lek (ALL), issued with the August 1965 reform (10 old = 1 new), not the 1946-65 lek (ALK). Also shows the reverse (castle), not the obverse. Use a 1947/1949/1957 note."
+	},
+	{
+		"id": "note:ALK:AlbaniaP34a-3Leke-1964-donated f.jpg",
+		"verdict": "wrong",
+		"note": "1964-dated note of the NEW lek (ALL), issued with the August 1965 reform (10 old = 1 new), not the 1946-65 lek (ALK)."
+	},
+	{
+		"id": "note:ALK:AlbaniaP35a-5Leke-1964-donated f.jpg",
+		"verdict": "wrong",
+		"note": "1964-dated note of the NEW lek (ALL), issued with the August 1965 reform (10 old = 1 new), not the 1946-65 lek (ALK)."
+	},
+	{
+		"id": "note:ALK:ALB0019o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALK:25Leke(1964).jpg",
+		"verdict": "wrong",
+		"note": "1964-dated note of the NEW lek (ALL), issued with the August 1965 reform (10 old = 1 new), not the 1946-65 lek (ALK)."
+	},
+	{
+		"id": "note:ALK:50 Lek Albania (1947) O.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALK:100 Lek Albania (1947) O.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALK:200Lek-Qemali.jpg",
+		"verdict": "wrong",
+		"note": "200 leke \"Banka e Shqiperise\" with Ismail Qemali: a post-communist (1992-96) note of the modern lek (ALL), not the 1946-65 lek (ALK) and not 1964."
+	},
+	{
+		"id": "note:ALK:500 Lek Albania (1947) O.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALK:1000 Lek Albania (1947) O.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALL:1 lek obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALL:3 lek reverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse; an obverse exists."
+	},
+	{
+		"id": "note:ALL:5 lek obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALL:10 lek obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALL:25 lek reverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse."
+	},
+	{
+		"id": "note:ALL:50 lek obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALL:100 lek obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALL:ALB0071-2012o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALL:500 lek obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALL:ALBW2019-01000o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALL:2000 Leków - przód.jpg",
+		"verdict": "ok",
+		"note": "Proof."
+	},
+	{
+		"id": "note:ALL:AlbaniaP50a-50LekValute(=2500Leke)-(1992)-donated f.jpg",
+		"verdict": "wrong",
+		"note": "Face value is 50 \"lek valute\" (a foreign-exchange lek worth 50 leke), not 2,500 leke."
+	},
+	{
+		"id": "note:ALL:Albania-5000-(July-2019)-front-600dpi.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALL:ALBW2019-10000o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AMD:100dram 1998 portret only.png",
+		"verdict": "wrong",
+		"note": "Not the note: a crop of Viktor Hambartsumyan's portrait only. No denomination or issuer is visible."
+	},
+	{
+		"id": "note:AMD:Billete armenio 1000 dram año 2018.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AMD:Billete armenio 2000 dram año 2018.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AMD:Billete armenio 5000 dram armenio año 2018.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AMD:Billete armenio 10000 dram armenio año 2018.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AMD:Billete armenio 20000 dram año 2018.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AMD:Billete armenio 50000 dram año 2018.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ANG:10 Guilders - Curaçaosche Bank (1943) 02.jpg",
+		"verdict": "ok",
+		"note": "Shows the arms side (\"CURACAO 1943\")."
+	},
+	{
+		"id": "note:ANG:25 Guilders - Curaçaosche Bank (1943) 01.jpg",
+		"verdict": "ok",
+		"note": "Specimen."
+	},
+	{
+		"id": "note:ANG:100 Guilders - Curaçaosche Bank (1948) 01.jpg",
+		"verdict": "ok",
+		"note": "Specimen."
+	},
+	{
+		"id": "note:ARM:Argentine, Billet de 10 centavos édité en 1884.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse."
+	},
+	{
+		"id": "note:ARM:República Arbentina - Caja de Conversión 5 Pesos State Note 1897.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ARM:Billete 500pesos 1891.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ARS:100 pesos eva peron 2022 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ARS:200 pesos banknote - Animales Autóctonos - Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ARS:500 pesos delvalle belgrano a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ATS:20 Schilling 1948-avers.jpg",
+		"verdict": "ok",
+		"note": "Specimen (perforated and overprinted MUSTER); dated February 1946, issued 1948."
+	},
+	{
+		"id": "note:AUD:Australia 10dollar note 1968.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AZM:1 manat 1993, Azerbaijan (obverse).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AZM:5 manat obv.jpg",
+		"verdict": "wrong",
+		"note": "A note of the new manat (AZN): printed with a 2005 copyright date but issued on 1 January 2006 at 1 new = 5,000 old; not the 1993-2006 manat (AZM)."
+	},
+	{
+		"id": "note:AZM:10 manat obv.jpg",
+		"verdict": "wrong",
+		"note": "A note of the new manat (AZN): printed with a 2005 copyright date but issued on 1 January 2006 at 1 new = 5,000 old; not the 1993-2006 manat (AZM)."
+	},
+	{
+		"id": "note:AZM:20 manat obv.jpg",
+		"verdict": "wrong",
+		"note": "A note of the new manat (AZN): printed with a 2005 copyright date but issued on 1 January 2006 at 1 new = 5,000 old; not the 1993-2006 manat (AZM)."
+	},
+	{
+		"id": "note:AZM:50-manat front.jpg",
+		"verdict": "wrong",
+		"note": "A note of the new manat (AZN): printed with a 2005 copyright date but issued on 1 January 2006 at 1 new = 5,000 old; not the 1993-2006 manat (AZM)."
+	},
+	{
+		"id": "note:AZM:100 manat obv.jpg",
+		"verdict": "wrong",
+		"note": "A note of the new manat (AZN): printed with a 2005 copyright date but issued on 1 January 2006 at 1 new = 5,000 old; not the 1993-2006 manat (AZM)."
+	},
+	{
+		"id": "note:AZM:500 manat 1993, Azerbaijan (obverse).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AZM:1000 manat 2001, Azerbaijan (obverse).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AZM:AzerbaijanP21b-10000Manat-(1994) f-1.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AZM:AzerbaijanP22-50000Manat-1995-donatedir f.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AZN:1 manat obv (2021).jpg",
+		"verdict": "ok",
+		"note": "Specimen."
+	},
+	{
+		"id": "note:AZN:5 manat obv (2021).jpg",
+		"verdict": "ok",
+		"note": "Specimen."
+	},
+	{
+		"id": "note:AZN:10 manat 2022 (obverse).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AZN:Azerbaijan 20 manat 2020 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AZN:50 manat obv (2021).jpg",
+		"verdict": "ok",
+		"note": "Specimen."
+	},
+	{
+		"id": "note:AZN:100 manat.jpg",
+		"verdict": "ok",
+		"note": "Specimen."
+	},
+	{
+		"id": "note:AZN:200 Azerbaijani manat in 2018 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:AZN:Azerbaijan 500 manat Karabakh obverse.jpg",
+		"verdict": "ok",
+		"note": "Commemorative note."
+	},
+	{
+		"id": "note:BEF:Billet de 1.000 francs émis par la banque Joseph J. Le Grelle dans les années 1840.png",
+		"verdict": "wrong",
+		"note": "Unissued, blank form of a private Antwerp banker (\"Joseph J. Le Grelle\", date \"184_\"), not a national-bank or state Belgian franc note; unrepresentative as the icon."
+	},
+	{
+		"id": "note:BGO:5leva 1922.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BGO:10Leva 1922.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BGO:20leva 1922.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BGO:50leva 1922.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BGO:100leva 1922.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BGO:500Leva 1922.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BGO:1000Leva 1925.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BGO:5000Leva 1925.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BMD:Bermuda 2 Dollar observe.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BND:Malaya 1 Dollar.jpg",
+		"verdict": "wrong",
+		"note": "Japanese occupation note for Malaya (\"The Japanese Government\", prefix MO, 1942), not a Brunei dollar (from 1967)."
+	},
+	{
+		"id": "note:BND:Banknote (AM 2004.35.3-5).jpg",
+		"verdict": "wrong",
+		"note": "Japanese occupation note for Malaya (\"The Japanese Government\", prefix MR, 1942), not a Brunei or Singapore dollar (both from 1967). The \"2004\" is a museum accession number."
+	},
+	{
+		"id": "note:BOP:10 Pesos Bolivianos - German Busch - 1963 Front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BTN:1 Ngultrum banknote 1st series (A).png",
+		"verdict": "ok",
+		"note": "Right currency and value; later printing than the \"1st series\" in the file name."
+	},
+	{
+		"id": "note:BTN:10 Ngultrum Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BTN:20 Ngultrum Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BTN:50 Ngultrum Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BTN:100 Ngultrum Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BTN:500 Ngultrum banknote 1st series (A).png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BUK:1952Burma1Kyat.jpg",
+		"verdict": "ok",
+		"note": "Cancelled/specimen copy with four punch holes."
+	},
+	{
+		"id": "note:BUK:1952Burma5Kyat.jpg",
+		"verdict": "ok",
+		"note": "Cancelled copy with punch holes."
+	},
+	{
+		"id": "note:BUK:1952Burma10Kyat.jpg",
+		"verdict": "ok",
+		"note": "Cancelled copy with punch holes."
+	},
+	{
+		"id": "note:CAD:1881 $5 Bill Bank of Nova Scotia.png",
+		"verdict": "ok",
+		"note": "Chartered-bank issue (Bank of Nova Scotia, 1881), in Canadian dollars; a Bank of Canada note would represent the currency better."
+	},
+	{
+		"id": "note:CAD:Molsons Bank ten-dollar banknote from 1905.jpg",
+		"verdict": "ok",
+		"note": "Chartered-bank issue (Molsons Bank, 1905)."
+	},
+	{
+		"id": "note:CAD:Queen Elizabeth II eyes 20 Dollars Canada.jpg",
+		"verdict": "wrong",
+		"note": "Not the note: an extreme close-up of the Queen's eyes."
+	},
+	{
+		"id": "note:CAD:100 Dollars, Montreal Bank, date unclear - Bank of Montréal Museum - Bank of Montreal, Main Montreal Branch - 119, rue Saint-Jacques, Montreal, Quebec, Canada - DSC08432.jpg",
+		"verdict": "wrong",
+		"note": "An unissued form of the \"Montreal Bank\" (a name of about 1817-22), before the Canadian dollar (1858)."
+	},
+	{
+		"id": "note:CSK:50 Korun Czechoslovakia 1953.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:CUP:Cuba 200 Pesos banknote of 1891.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:CYP:Cyprus-1-pound-1955-F.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:DDM:ThomasMüntzerDDR5Mark.jpg",
+		"verdict": "wrong",
+		"note": "Not the note: a crop of Thomas Muentzer's portrait only. No denomination visible."
+	},
+	{
+		"id": "note:DDM:Bundesarchiv Bild 183-P0206-0300, Mark der DDR, 10 Mark, Rückseite.jpg",
+		"verdict": "ok",
+		"note": "Black-and-white archive photo of the reverse; poor."
+	},
+	{
+		"id": "note:DDM:20 Mark mit Kontrollnummer im Typensatz.jpg",
+		"verdict": "wrong",
+		"note": "Not the whole note: a close-up of the serial number and arms, with no denomination visible."
+	},
+	{
+		"id": "note:DDM:50 Mark der DDR mit Kontrollnummer im Computersatz.jpg",
+		"verdict": "wrong",
+		"note": "Not the whole note: a close-up of the serial number and arms, with no denomination visible."
+	},
+	{
+		"id": "note:DDM:Bundesarchiv Bild 183-T0927-0022, Mark der DDR, 100 Mark, Karl Marx.jpg",
+		"verdict": "ok",
+		"note": "Black-and-white archive photo of a specimen."
+	},
+	{
+		"id": "note:DDM:500mark-ddr.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:DKK:GRE-A37-Greenland-50 Øre (1874).jpg",
+		"verdict": "wrong",
+		"note": "A trading-post voucher valid only in Greenland (\"Denne Anviisning gjelder for 50 Ore ved Handelsstederne i Gronland\", 1874), not a Danish krone banknote."
+	},
+	{
+		"id": "note:DKK:50 Kroner - Bagside - 1926.png",
+		"verdict": "ok",
+		"note": "Shows the reverse (file: \"Bagside\"); an obverse exists."
+	},
+	{
+		"id": "note:DKK:100 Kroner - Bagside - 1922.png",
+		"verdict": "ok",
+		"note": "Shows the reverse."
+	},
+	{
+		"id": "note:DKK:500 Kroner - Forside - 1941.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ECS:HistoriaSageo-ECU-Billete-10000sucre.png",
+		"verdict": "wrong",
+		"note": "Wrong denomination: this is the 50,000 sucres note (Eloy Alfaro), not 10,000. Low resolution too."
+	},
+	{
+		"id": "note:ESP:Billete de diez pesetas españolas de 1935.jpg",
+		"verdict": "ok",
+		"note": "Both sides of one note in one image; the obverse alone would be better."
+	},
+	{
+		"id": "note:ESP:Billete de 25 pesetas - Calderón de la Barca.jpg",
+		"verdict": "ok",
+		"note": "Both sides of one note in one image."
+	},
+	{
+		"id": "note:ESP:Billete de cincuenta pesetas de 1928.jpg",
+		"verdict": "ok",
+		"note": "Both sides of one note in one image."
+	},
+	{
+		"id": "note:ESP:Billete de cien pesetas españolas de 1925.jpg",
+		"verdict": "ok",
+		"note": "Both sides of one note in one image."
+	},
+	{
+		"id": "note:ESP:Billete de quinientas pesetas españolas de 1931.jpg",
+		"verdict": "ok",
+		"note": "Both sides of one note in one image."
+	},
+	{
+		"id": "note:ESP:Billete de mil pesetas españolas de 1928.jpg",
+		"verdict": "ok",
+		"note": "Both sides of one note in one image."
+	},
+	{
+		"id": "note:EUR:Flickr - cyclonebill - Poletter (1).jpg",
+		"verdict": "wrong",
+		"note": "Photo of a bag of liquorice, a pen and a few coins; no banknote (there is no 20 cent euro note)."
+	},
+	{
+		"id": "note:EUR:Collections of the Imperial War Museum Q30191.jpg",
+		"verdict": "wrong",
+		"note": "A First World War French municipal 50 centimes scrip (Imperial War Museum photo), not a euro (there is no 50 cent note)."
+	},
+	{
+		"id": "note:EUR:5 euroskavra.jpg",
+		"verdict": "ok",
+		"note": "Specimen."
+	},
+	{
+		"id": "note:EUR:Verschenken 002 2009 08 04.jpg",
+		"verdict": "wrong",
+		"note": "Photo of a wedding gift decoration (folded money among toys), not a 10 euro note."
+	},
+	{
+		"id": "note:EUR:20EuroFrontIR1000.png",
+		"verdict": "wrong",
+		"note": "Infrared photo: the design of the 20 euro note is almost invisible."
+	},
+	{
+		"id": "note:EUR:Euro infratot.jpg",
+		"verdict": "wrong",
+		"note": "Photo of a 50 euro note in normal and infrared light, four views in one."
+	},
+	{
+		"id": "note:EUR:Affiche 83 Cliente Fr.jpg",
+		"verdict": "wrong",
+		"note": "Poster of the film \"Cliente\", not a 100 euro note."
+	},
+	{
+		"id": "note:EUR:200€ Banknote 2019 02.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse."
+	},
+	{
+		"id": "note:EUR:Shod soočenja 18.JPG",
+		"verdict": "wrong",
+		"note": "Photo of a street protest in Ljubljana, not a 500 euro note."
+	},
+	{
+		"id": "note:FIM:10 markkaa 1980 e.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:FIM:500 markkaa 1975 e.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:FJD:Fiji 10 dollar note, reverse side (8031928059).jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse, creased, on a dark background; poor for an icon."
+	},
+	{
+		"id": "note:FJD:Fiji 100 Dollar observe.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:GBP:1 Pound - Bank of England (1816) Confucians 04.jpg",
+		"verdict": "wrong",
+		"note": "Shows the blank back of the note with the print showing through in mirror image; nothing is legible. Use the front."
+	},
+	{
+		"id": "note:GBP:BelfastBankingCo-2Pounds NewYorkBranch 1866 UlsterMuseum-Belfast 20220531.jpg",
+		"verdict": "ok",
+		"note": "Issued in New York by the Belfast Banking Company, payable in sterling; paid and cancelled. Unusual as an example of a pound note."
+	},
+	{
+		"id": "note:GBP:Kingdom of England Exchequer note-5 Pounds (1697).jpg",
+		"verdict": "ok",
+		"note": "An interest-bearing Exchequer bill rather than an ordinary banknote; both sides shown."
+	},
+	{
+		"id": "note:GBP:10 Pounds - British Linen Company (1872-1904) Confucians 01.jpg",
+		"verdict": "ok",
+		"note": "Printer's proof in a grading holder."
+	},
+	{
+		"id": "note:GBP:20 Pounds - British Linen Company (1872-1904) PROOF PMG - 53 - Confucians 02.jpg",
+		"verdict": "wrong",
+		"note": "Shows the blank back of a proof in a grading holder; nothing to see."
+	},
+	{
+		"id": "note:GBP:Bristol Bank 50 pound note, proof. Bristol, England, 1830s. On display at the British Museum in London.jpg",
+		"verdict": "ok",
+		"note": "Unissued proof of a provincial bank."
+	},
+	{
+		"id": "note:GEK:GeorgiaP27-50Kuponi-(1993)-donatedfvt f.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:GEL:1lari.jpg",
+		"verdict": "ok",
+		"note": "Note is dated 2002, not 1995 as in \"Issue year\"."
+	},
+	{
+		"id": "note:GEL:2lari.jpg",
+		"verdict": "ok",
+		"note": "Dated 2002, not 1995 as in \"Issue year\"."
+	},
+	{
+		"id": "note:GEL:Georgian new 5 lari avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:GEL:Upgraded-10-lari.png",
+		"verdict": "ok",
+		"note": "Printed date is 2019, not 2016."
+	},
+	{
+		"id": "note:GEL:Georgia - 20 Laris - 2016.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:GEL:50 lari.jpg",
+		"verdict": "ok",
+		"note": "Dated 2004, not 1995 as in \"Issue year\"."
+	},
+	{
+		"id": "note:GEL:100lari.jpg",
+		"verdict": "ok",
+		"note": "The design is the later issue, not clearly 1995."
+	},
+	{
+		"id": "note:GEL:200 lari. Georgia, 2006 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:GHC:10 cedi (1978), front-1.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:HKD:Hkd 10dollar note sc obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:HKD:50 dollar note, Hong Kong & Shanghai Banking Corporation, 1930 - Hong Kong Museum of History - DSC01012.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:HKD:100 dollar note, Hong Kong & Shanghai Banking Corporation, 1930 - Hong Kong Museum of History - DSC01014.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:HKD:500 dollar note, Hong Kong & Shanghai Banking Corporation, 1930 - Hong Kong Museum of History - DSC01016.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:HUF:500 forint.jpg",
+		"verdict": "ok",
+		"note": "Note is dated 30 September 1980, not 1947 as in \"Issue year\" (which also makes \"HUF 1947\" a sample year without a basis)."
+	},
+	{
+		"id": "note:INR:India, 5 rupees note, 1871.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:INR:India, 10 rupees note, 1901.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:INR:India, Portrait Note of Queen Victoria, 20 Rupees, 1861.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:INR:Government of Hyderabad, 100-rupee Sicca Osmania, 1920.jpg",
+		"verdict": "wrong",
+		"note": "A 100 rupees Osmania Sicca note of the Government of Hyderabad, a separate princely-state currency, not the (British) Indian rupee."
+	},
+	{
+		"id": "note:IRR:Iran 10000 rials 1992 2.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse."
+	},
+	{
+		"id": "note:IRR:Iranian banknote printing facility (1).jpg",
+		"verdict": "wrong",
+		"note": "Photo of a printing works with uncut sheets, not a single note."
+	},
+	{
+		"id": "note:KES:Kenya 50 Shilling banknote, reverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse."
+	},
+	{
+		"id": "note:KHR:100 riel 2001 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:KHR:2000 Riel obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:KHR:5000 riel 2001 reverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse."
+	},
+	{
+		"id": "note:KHR:10000 riel 2001 reverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse."
+	},
+	{
+		"id": "note:KHR:50000 riel reverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse."
+	},
+	{
+		"id": "note:KRW:1000 KRW 2009 ob.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:KRW:Products-16574.jpg",
+		"verdict": "ok",
+		"note": "Issued in 2017 for the 2018 Winter Olympics, not 2000: the \"year\" is the face value misread (it also produced the \"KRW 2000\" sample)."
+	},
+	{
+		"id": "note:LAK:1 Laotian kip in 1979 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:5 Laotian kip in 1979 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:10 Laotian kip in 1979 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:20 Laotian kip in 1979 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:50 Laotian kip in 1979 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:100 Laotian kip in 1979 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:Money.Laos (Photo by DAVID HOLT, 2011) (1).jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse."
+	},
+	{
+		"id": "note:LAK:1000 Laotian kip in 2003 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:Lao kip 2000.jpg",
+		"verdict": "wrong",
+		"note": "Poor picture: very dark and small in the frame."
+	},
+	{
+		"id": "note:LAK:5000 Laotian kip in 2003 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:10000 Laotian kip in 2002 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:20000 Laotian kip in 2003 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:50000 Laotian kip in 2004 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LAK:100.000 Laotian kip in 2020 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LSL:Lesotho 10 maloti 2015 averse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LSL:Lesotho 100 maloti averse 2013.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LSL:Lesotho 200 maloti averse 2015.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LVL:На самом деле это не правда, 10 лс заснято с другого места - panoramio.jpg",
+		"verdict": "wrong",
+		"note": "Not a banknote: a wooden landscape photo frame painted as a \"10 latu\" note."
+	},
+	{
+		"id": "note:MAF:Moroccan 10 franc note 1943.jpg",
+		"verdict": "ok",
+		"note": "Both sides of one note in one image; the obverse alone would be better."
+	},
+	{
+		"id": "note:MVR:Malediven 5 Rufiyaa Rear.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse, with heavy creases and glare."
+	},
+	{
+		"id": "note:MVR:Malediven 10 Rufiyaa Front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:MVR:Malediven 20 Rufiyaa Front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:MVR:Malediven 50 Rufiyaa Front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:MVR:Malediven 100 Rufiyaa Front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:MVR:Malediven 500 Rufiyaa Front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:MXP:Estado de Yucatan 1 Centavo Oro Nacional.jpg",
+		"verdict": "wrong",
+		"note": "Local issue: paper of the State of Yucatan during the Revolution, not a national Mexican peso note."
+	},
+	{
+		"id": "note:MXP:Billete de 5 centavos del Ejército Constitucionalista de Yucatán (anverso).jpg",
+		"verdict": "wrong",
+		"note": "Local issue: paper of the State of Yucatan during the Revolution, not a national Mexican peso note."
+	},
+	{
+		"id": "note:MXP:20 centavos Comisión Reguladora del Mercado de Henequén.jpg",
+		"verdict": "wrong",
+		"note": "Local issue: paper of Yucatan's henequen market commission (Comision Reguladora del Mercado de Henequen, 1914), not a national Mexican peso note."
+	},
+	{
+		"id": "note:MXP:Billete de 50 centavos de la Comisión Reguladora del Henequén en Yucatán (anverso).jpg",
+		"verdict": "wrong",
+		"note": "Local issue: paper of Yucatan's henequen market commission (Comision Reguladora del Mercado de Henequen, 1914), not a national Mexican peso note."
+	},
+	{
+		"id": "note:MXP:Billete de 1 peso del Ejército Constitucionalista de México (anverso).jpg",
+		"verdict": "ok",
+		"note": "Revolutionary issue (Ejercito Constitucionalista, 1914), in pesos."
+	},
+	{
+		"id": "note:MXP:Billete de 2 pesos del Gobierno Provisional de México (anverso).jpg",
+		"verdict": "ok",
+		"note": "Constitutionalist provisional government issue (Veracruz, 1914-15): revolutionary paper, not a typical peso note."
+	},
+	{
+		"id": "note:MXP:Billete de 5 pesos de la Tesorería General del Estado de Yucatán (anverso).jpg",
+		"verdict": "wrong",
+		"note": "Local issue: paper of the State of Yucatan during the Revolution, not a national Mexican peso note."
+	},
+	{
+		"id": "note:MXP:Billete de 10 pesos del Estado de Chihuahua de 1914 (anverso).jpg",
+		"verdict": "wrong",
+		"note": "Local issue: State of Chihuahua under the revolutionary forces (1914), not a national Mexican peso note."
+	},
+	{
+		"id": "note:MXP:Billete de 20 pesos del Gobierno Provisional de México (anverso).jpg",
+		"verdict": "ok",
+		"note": "Constitutionalist provisional government issue (Veracruz, 1914-15): revolutionary paper, not a typical peso note."
+	},
+	{
+		"id": "note:MXP:Banco Mercantil de Yucatan 50 Pesos 1904 Ob.jpg",
+		"verdict": "ok",
+		"note": "Chartered-bank issue (Banco Mercantil de Yucatan), overprinted Banco Peninsular Mexicano."
+	},
+	{
+		"id": "note:MXP:100 Pesos - Sr. Dñ. Benito Aznar S., Merida (1889) Hpear-tex 02.jpg",
+		"verdict": "wrong",
+		"note": "A private cheque form drawn on a Merida merchant (Benito Aznar, 1889), undated and unsigned; not a banknote of the Mexican peso."
+	},
+	{
+		"id": "note:MXP:Manco Mercantil de Yucatan 500 Pesos 1900.jpg",
+		"verdict": "ok",
+		"note": "Chartered-bank specimen (Banco Mercantil de Yucatan)."
+	},
+	{
+		"id": "note:NGN:Early 20 Naira Note used in Nigeria.jpg",
+		"verdict": "wrong",
+		"note": "Photo of several notes behind dark glass; the 20 naira is small and barely legible."
+	},
+	{
+		"id": "note:NIO:10 Cordoba front 2015.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:NLG:Banknote 5 guilders 1879.JPG",
+		"verdict": "ok",
+		"note": "Photo of an exhibit; legible."
+	},
+	{
+		"id": "note:NLG:Banknote 10 guilders 1879.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:NLG:Banknote 25 guilders 1889.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:NLG:50 Guilders - Curaçaosche Bank (1930) 01.jpg",
+		"verdict": "wrong",
+		"note": "A note of De Curacaosche Bank (1930), the Curacao guilder, not the Dutch guilder."
+	},
+	{
+		"id": "note:NLG:100 Gulden biljet met luitspeelster.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:NLG:1000 Guilders - De Surinaamsche Bank (1925-1948) 02.jpg",
+		"verdict": "wrong",
+		"note": "A note of De Surinaamsche Bank, the Surinamese guilder, not the Dutch guilder; also the reverse of a cancelled copy."
+	},
+	{
+		"id": "note:PAB:Panama Banknote 1 Balboa 1941.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PGK:Papua new Guinea 5 Kina observe.jpg",
+		"verdict": "wrong",
+		"note": "Wrong denomination: this is the 100 kina note (\"One Hundred Kina\"), not 5 kina."
+	},
+	{
+		"id": "note:PHP:20-peso VICTORY-CBP banknote obverse.png",
+		"verdict": "ok",
+		"note": "\"Victory Series No. 66\", the Central Bank overprint being on the other side."
+	},
+	{
+		"id": "note:PHP:50-peso VICTORY-CBP banknote obverse.png",
+		"verdict": "ok",
+		"note": "Victory series Treasury Certificate; the Commons description says it carries the Central Bank overprint of 1949 (on the other side)."
+	},
+	{
+		"id": "note:PHP:Melchora100pesos.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PHP:500-peso VICTORY-CBP banknote obverse.png",
+		"verdict": "ok",
+		"note": "Victory series Treasury Certificate; the Commons description says it carries the Central Bank overprint of 1949 (on the other side)."
+	},
+	{
+		"id": "note:PKR:RBI 10 Rupees, King George VI, obverse.jpg",
+		"verdict": "wrong",
+		"note": "Reserve Bank of India 10 rupees (George VI, C. D. Deshmukh) without the \"Government of Pakistan\" overprint: an Indian rupee note, not a Pakistani one."
+	},
+	{
+		"id": "note:PKR:100 Rupees Eagle Note Front.jpg",
+		"verdict": "wrong",
+		"note": "An Indian note with the portrait of a British king (signed Deshmukh, \"for the Reserve Bank of India\"), not Pakistani. The heading also reads \"The East India Company\", which cannot belong to a Reserve Bank note, so the picture looks altered."
+	},
+	{
+		"id": "note:PLZ:Polish 20 Zlotych, 1982(obverse).webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PLZ:Polish 50 Zlotych, 1988(obverse).webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PLZ:Polish 100 Zlotych, 1988(obverse).webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PLZ:Polish 200 Zlotych, 1986(obverse).webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PLZ:Polish 500 Zlotych, 1982(obverse).webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PLZ:Polish 1000 Zlotych, 1982(obverse).webp",
+		"verdict": "ok",
+		"note": "Dated 1979, not 1982 as in \"Issue year\"."
+	},
+	{
+		"id": "note:PLZ:Polish 2000 Zlotych, 1977(obverse).webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PLZ:Polish 5000 Zlotych, 1982(obverse).webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PLZ:Polish 10000 Zlotych, 1987(obverse).webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PLZ:Polish 20000 Zlotych, 1989(obverse).webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ROL:Billet de 10 lei.jpg",
+		"verdict": "ok",
+		"note": "Both sides of one note in one image; the obverse alone would be better."
+	},
+	{
+		"id": "note:ROL:Billet de 25 lei.jpg",
+		"verdict": "ok",
+		"note": "Both sides of one note in one image."
+	},
+	{
+		"id": "note:ROL:100 lei foarte vechi (1966).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ROL:Romania 2000 lei eclipse hologram.jpg",
+		"verdict": "wrong",
+		"note": "Photo of laser light diffracted by the note's security element, not the 2,000 lei note."
+	},
+	{
+		"id": "note:ROL:5000 lei 1993 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ROL:50000 lei 1996 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RON:10 Lei.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RON:20 Lei Banca Naţională a României ROMW2021-020commo.jpg",
+		"verdict": "ok",
+		"note": "Commemorative note."
+	},
+	{
+		"id": "note:RON:100 Lei Banca Naţională a României ROMW2019-100o.jpg",
+		"verdict": "ok",
+		"note": "Commemorative note."
+	},
+	{
+		"id": "note:RUB:Banknote 10 rubles 2004 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUB:Banknote 50 rubles 2004 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUB:100 rubles obverse 2022.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUB:200 rubles 2017 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUB:Banknote 500 rubles 2004 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUB:1000 rubles obverse 2023.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUB:5000 rubles obverse 2023.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUR:Banknote 100 rubles (1993) front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUR:Banknote 200 rubles (1993) front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUR:Banknote 500 rubles (1993) front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUR:Banknote 1000 rubles (1993) front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUR:Banknote 5000 rubles (1993) front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUR:Banknote 10000 rubles (1993) front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:RUR:Banknote 50000 rubles (1993) front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:SAR:SaudiArabiaP16-1Riyal-AH1379-(1977) b.jpg",
+		"verdict": "ok",
+		"note": "Shows the English-language side."
+	},
+	{
+		"id": "note:SAR:SaudiArabiaP3-5Riyals-AH1373(1954)-donatedgs f.jpg",
+		"verdict": "ok",
+		"note": "A \"pilgrim receipt\" of the Saudi Arabian Monetary Agency, the forerunner of its banknotes."
+	},
+	{
+		"id": "note:SAR:SaudiArabiaP1-10Riyals-(1953)-donatedcz f.jpg",
+		"verdict": "ok",
+		"note": "A \"pilgrim receipt\" of the Saudi Arabian Monetary Agency, the forerunner of its banknotes."
+	},
+	{
+		"id": "note:SAR:SaudiArabiaP19-50Riyals-AH1379(1976) f.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:SAR:SaudiArabiaP20-100Riyals-(1976)-donatedth f.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:SAR:SaudiArabiaP26b-500Riyals-LAH1379(1983)-donatedth f.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:SCR:Seychelles 500 Rupee observe.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:SDD:Sudan 200 Dinar note.jpg",
+		"verdict": "wrong",
+		"note": "Dark photo of a pile of notes and coins from several countries; the 200 dinars is partly hidden."
+	},
+	{
+		"id": "note:SGD:Japanese invasion one cent front.jpg",
+		"verdict": "wrong",
+		"note": "Japanese occupation note (prefix B, the letter of the Burma series), not a Singapore dollar (from 1967)."
+	},
+	{
+		"id": "note:SGD:Malayan Dollar note, 20 cent, Obverse.jpg",
+		"verdict": "wrong",
+		"note": "A note of the Board of Commissioners of Currency, Malaya (1 July 1941): the Malayan dollar, not the Singapore dollar (from 1967)."
+	},
+	{
+		"id": "note:SGD:Malayan Dollar note, 50 cent, Obverse.jpg",
+		"verdict": "wrong",
+		"note": "A note of the Board of Commissioners of Currency, Malaya (1 July 1941): the Malayan dollar, not the Singapore dollar (from 1967)."
+	},
+	{
+		"id": "note:SGD:Malaya 1 Dollar.jpg",
+		"verdict": "wrong",
+		"note": "Japanese occupation note for Malaya (\"The Japanese Government\", prefix MO, 1942), not a Singapore dollar (from 1967)."
+	},
+	{
+		"id": "note:SGD:Banknote (AM 2004.35.3-5).jpg",
+		"verdict": "wrong",
+		"note": "Japanese occupation note for Malaya (\"The Japanese Government\", prefix MR, 1942), not a Brunei or Singapore dollar (both from 1967). The \"2004\" is a museum accession number."
+	},
+	{
+		"id": "note:SVC:El Salvador, 1 colon note (a) J1.jpg",
+		"verdict": "ok",
+		"note": "Dated 23 March 1979; very worn."
+	},
+	{
+		"id": "note:SVC:El Salvador 10 Colones banknote of 1959..jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:THB:1 Baht Mai.png",
+		"verdict": "wrong",
+		"note": "A modern recreation of a 19th-century \"Mai\" paper (\"Unus ticalis / One Tical\"), not a genuine note and long before 1928."
+	},
+	{
+		"id": "note:THB:Ngeon Kradad Luang 5 Baht.jpg",
+		"verdict": "wrong",
+		"note": "A Siamese note of the reign of Rama V (d. 1910), denominated in ticals: before the currency's stated start (1928)."
+	},
+	{
+		"id": "note:THB:Ngeon Kradad Luang 10 Baht.jpg",
+		"verdict": "wrong",
+		"note": "A Siamese note of the reign of Rama V (d. 1910), denominated in ticals: before the currency's stated start (1928)."
+	},
+	{
+		"id": "note:THB:Ngeon Kradad Luang 40 Baht.jpg",
+		"verdict": "wrong",
+		"note": "A Siamese note of the reign of Rama V (d. 1910), denominated in ticals: before the currency's stated start (1928)."
+	},
+	{
+		"id": "note:THB:Ngeon Kradad Luang 100 Baht.jpg",
+		"verdict": "wrong",
+		"note": "A Siamese note of the reign of Rama V (d. 1910), denominated in ticals: before the currency's stated start (1928)."
+	},
+	{
+		"id": "note:THB:Ngeon Kradad Luang 400 Baht.jpg",
+		"verdict": "wrong",
+		"note": "A Siamese note of the reign of Rama V (d. 1910), denominated in ticals: before the currency's stated start (1928)."
+	},
+	{
+		"id": "note:TJS:Tajikistan 10 Somoni 2018 (O).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TJS:Tajikistan 20 Somoni 2018 (O).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TJS:Tajikistan 50 Somoni 2018 (O).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TJS:Tajikistan 100 Somoni 2017 (O).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TJS:Tajikistan 200 Somoni 2018 (O).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TJS:Tajikistan 500 Somoni 2018 (O).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMM:1 manat. Türkmenistan, 1993 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMM:5 manat. Türkmenistan, 1993 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMM:10 manat. Türkmenistan, 1993 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMM:20 manat. Türkmenistan, 1993 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMM:50 manat. Türkmenistan, 1993 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMM:100 manat. Türkmenistan, 1993 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMM:500 manat. Türkmenistan, 1993 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMM:1000 manat. Türkmenistan, 1995 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMM:5000 manat. Türkmenistan, 1996 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMM:10000 manat. Türkmenistan, 1996 a.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMT:1 Manat (Schein, 2020) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMT:5 Manat (2020) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMT:10 Manat (2020) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMT:20 Manat (2020) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMT:50 Manat (2020) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TMT:100 Manat (2020) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TND:5 dinars Slaheddine el amami face.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TND:10 Dinars TND Tawhida Ben Cheikh front 01.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TND:20 Dinars, Front.jpg",
+		"verdict": "ok",
+		"note": "Creased and held in the hand, partly out of frame."
+	},
+	{
+		"id": "note:TND:50 dinars Hedi Nouira TND 2022 01.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TOP:Tonga 100 Paanga observe.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:TPE:100 Escudo timor.jpg",
+		"verdict": "ok",
+		"note": "Very worn copy."
+	},
+	{
+		"id": "note:TRL:5 Liras 1927.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:VEB:Billete de 10 Bolívares del Banco Comercial de Maracaibo 1916 01.jpg",
+		"verdict": "ok",
+		"note": "Specimen."
+	},
+	{
+		"id": "note:VEB:Billete de 100 Bolívares de Banco de de Venezuela 1890 000.jpg",
+		"verdict": "ok",
+		"note": "Chartered-bank specimen (Banco de Venezuela)."
+	},
+	{
+		"id": "note:VND:Hinh anh dong tien 1 Dong cua ngan hang quoc gia viet nam 2014-02-09 09-38.jpg",
+		"verdict": "wrong",
+		"note": "National Bank of Vietnam (South Vietnam) 1 dong of the 1950s, \"Ngan-Hang Quoc-Gia Viet-Nam\"; not the 1985- dong of the Socialist Republic."
+	},
+	{
+		"id": "note:VND:Vietnam 500 dong banknote, 1988 obverse side.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:WST:Samoa 100 Tala observe.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-DZF-1848:AlgeriaP91-5Francs-1942 b.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-DZF-1848:Billet de 100 francs recto 1911.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-FIM-1860:100 markkaa - People's Commissariat (1909 - issued Jan-May 1918) Westnorfolk-2004 02.jpg",
+		"verdict": "ok",
+		"note": "A 1909-type note; the Commons page says this one was issued in 1918 by the People's Delegation."
+	},
+	{
+		"id": "note:X-FRF-1795:La Rochelle-1920-monnaie de nécessité-1 franc-recto.jpg",
+		"verdict": "wrong",
+		"note": "Local emergency scrip of the La Rochelle Chamber of Commerce (September 1920), not a national French franc note."
+	},
+	{
+		"id": "note:X-FRF-1795:Billet de 2 francs.jpg",
+		"verdict": "ok",
+		"note": "Allied supplementary franc note of 1944; both sides in one image."
+	},
+	{
+		"id": "note:X-FRF-1795:France 5 Francs-1922.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-FRF-1795:Billet de 10 francs.jpg",
+		"verdict": "ok",
+		"note": "Allied supplementary franc note of 1944; both sides in one image."
+	},
+	{
+		"id": "note:X-FRF-1795:Recto d'un billet de 20 francs de 1942.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-FRF-1795:FRA-A83a-Mandats Territoriaux-25 Francs (1796).jpg",
+		"verdict": "ok",
+		"note": "\"Promesse de mandat territorial\" (1796): short-lived revolutionary paper valued in francs, not a typical franc note."
+	},
+	{
+		"id": "note:X-FRF-1795:Billet 50 francs recto.jpg",
+		"verdict": "ok",
+		"note": "Allied supplementary franc note of 1944, not a Banque de France note."
+	},
+	{
+		"id": "note:X-FRF-1795:Recto d'un billet de 100 francs de 1946.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-FRF-1795:FRA-A85b-Mandats Territoriaux-250 Francs (1796).jpg",
+		"verdict": "ok",
+		"note": "\"Promesse de mandat territorial\" (1796): short-lived revolutionary paper valued in francs, not a typical franc note."
+	},
+	{
+		"id": "note:X-FRF-1795:France 300 Francs-1938-2.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-FRF-1795:France 500 francs 1817.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-FRF-1795:France 1000 francs bleu A.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-FRF-1795:France 5000 Francs-1939-2.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-FRF-1795:France 10000 francs Bonaparte 01.jpg",
+		"verdict": "ok",
+		"note": "Dated 2-11-1956, not 1942 as in \"Issue year\"."
+	},
+	{
+		"id": "note:X-GRD-1944:Konstantinos Kanaris 100 Drachma Front.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1944:5.000.000 drachmas, 1944 (3543707844).jpg",
+		"verdict": "wrong",
+		"note": "Inflation note of the old drachma (before the reform of November 1944, 50 billion old = 1 new), not the 1944-53 drachma; it is also an exhibit photo with its label."
+	},
+	{
+		"id": "note:X-JMP:1940 Jamaica 10 Shilling note.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RM:German Banknote 10 Reichsmark 1929, obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RM:Elsbeth Binsenstock @ Banknote 20 Reichsmark 1924.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RM:50 Reichsmark 1938-1945--avers.jpg",
+		"verdict": "ok",
+		"note": "A Reichskreditkassen note, made for German-occupied territories; valued in Reichsmark but not a Reichsbank note."
+	},
+	{
+		"id": "note:X-RM:100 Reichsmark banknote.jpg",
+		"verdict": "ok",
+		"note": "Shows the reverse of the 1935 type; 1948 is not its issue year."
+	},
+	{
+		"id": "note:XAF:Cameroun, Banque Centrale, specimen 5000 francs, ND (1961).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:AFA:50 Pul (1980) Obverse.jpg",
+		"verdict": "ok",
+		"note": "Obverse only: the value is on the other side."
+	},
+	{
+		"id": "coin:AFA:5 Afghani (1961).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:AFA:Afghanistan 500 Afghanis 1981 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:AFN:5 Afghani (2004).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ALK:5 qindarka 1964.jpg",
+		"verdict": "wrong",
+		"note": "Dated 1964 but made for the new lek introduced in 1965 at 1 new = 10 old; not the 1946-65 lek. The Bank of Albania confirms the 10:1 reform of 1965; that the 1964-dated coins belong to it rests on a Numista listing I could not open."
+	},
+	{
+		"id": "coin:ALK:10 qindarka 1964.jpg",
+		"verdict": "wrong",
+		"note": "Dated 1964 but made for the new lek introduced in 1965 at 1 new = 10 old; not the 1946-65 lek. The Bank of Albania confirms the 10:1 reform of 1965; that the 1964-dated coins belong to it rests on a Numista listing I could not open."
+	},
+	{
+		"id": "coin:ALK:20 qindarka 1964.jpg",
+		"verdict": "wrong",
+		"note": "Dated 1964 but made for the new lek introduced in 1965 at 1 new = 10 old; not the 1946-65 lek. The Bank of Albania confirms the 10:1 reform of 1965; that the 1964-dated coins belong to it rests on a Numista listing I could not open."
+	},
+	{
+		"id": "coin:ALK:50 qindarka 1964.jpg",
+		"verdict": "wrong",
+		"note": "Dated 1964 but made for the new lek introduced in 1965 at 1 new = 10 old; not the 1946-65 lek. The Bank of Albania confirms the 10:1 reform of 1965; that the 1964-dated coins belong to it rests on a Numista listing I could not open."
+	},
+	{
+		"id": "coin:ALK:Albania 30 - 100 leke.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (100 leke 1957, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:ALL:1 lek of Albania in 2008 Obverse.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ALL:5 lekë of Albania in 2011 Obverse.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ALL:10 Leke v 1968.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:ALL:20 lekë of Albania in 2012 Obverse.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ALL:50 Leke 2003 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ALL:Prerja 100 Lekë emetim i vitit 2000 (Pamja e prapme).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:ALL:200 Lekë 90% ar i vitit 2001.jpg",
+		"verdict": "ok",
+		"note": "Gold collector coin; strongly yellow picture."
+	},
+	{
+		"id": "coin:AMD:AM 5 dram Ag 1998 Valuta a.png",
+		"verdict": "ok",
+		"note": "Non-circulating commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:AMD:AM 10 dram Ag 1998 Spitak a.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:AMD:20 Dram ARM 2003.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:AMD:AM-2012-50dram-Aragatsotn.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:AMD:AM-Noah's Ark-gold-2017-100dram.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:AMD:AM-Noah's Ark-2014-200dram.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:AMD:AM-2013-500dram-AlphabetAg-b3.png",
+		"verdict": "ok",
+		"note": "Commemorative, and the side shown has no value."
+	},
+	{
+		"id": "coin:ANG:Netherlands Antilles 10 cent reverse (5642440176).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:ANG:1998 Netherlands Antiles 25 cent (5646189168).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ANG:Netherlands Antilles - 50 Cent of 1989.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ANG:50 Gulden of Netherlands Antilles - Beatrix, 1980.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ARL:1973-Argentina-50-centavos-d.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ARM:Moneda de 1 centavo de 1947 - Peso Moneda Nacional - Argentina.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ARM:Obverse of 2 centavos 1890, Argentina.jpg",
+		"verdict": "ok",
+		"note": "Dark, worn and without the value side."
+	},
+	{
+		"id": "coin:ARM:1952-Argentina-5-centavos-r.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ARM:Argentina 10 centavos 1883.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ARM:Argentina 20 centavos 1883.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ARM:50 Centavos Moneda Nacional A-B 1903.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:ARM:1 peso 1881.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ARM:5 Peso Moneda Nacional A-B 1903.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:ARM:10 Peso Moneda Nacional A-B 1903.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:ARM:50 Peso Moneda Nacional A-B 1950.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:AUD:1966 Round 50 Cent Coin Obverse.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:AZM:1 AZM 1993 both sides.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (1 manat 1993, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:AZM:5 manat 1993, Azerbaijan (both sides).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:AZM:10 AZM 1993 both sides.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:AZM:50 AZM 1993 both sides.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:AZM:AZ-1996-100manat-Fuzuli-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:AZM:500 manat 1993, Azerbaijan (both sides).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:AZM:1000 manat 1993, Azerbaijan (both sides).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:AZM:10000 AZM 1994 both sides.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:AZM:50000 AZM 1995 both sides.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:AZN:AZ-2019-5manat-University-b.png",
+		"verdict": "ok",
+		"note": "Non-circulating commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:AZN:AZ-2020-50manat-Karabakh-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:AZN:AZ-2016-100manat-Deal-b.png",
+		"verdict": "ok",
+		"note": "Commemorative, and the side shown has no value."
+	},
+	{
+		"id": "coin:AZN:200 manatlıq əsginaz.jpg",
+		"verdict": "wrong",
+		"note": "A leaflet on the security features of the 200 manat banknote, filed as a coin."
+	},
+	{
+		"id": "coin:BGN:Bulgaria 1 Stotinka 2000.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BGO:5 stotinki 1913.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BGO:10 stotinki 1888 y 1906.jpg",
+		"verdict": "ok",
+		"note": "Two coins (1888 and 1906), four pictures in one image."
+	},
+	{
+		"id": "coin:BGO:Bulgaria 20 stotinka.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BGO:Bulgarian Coin 50 Stotinki 1937 Reverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BGO:1 leva 1925.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BGO:Bulgarian Coin 2 Leva 1882 Reverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BGO:5 leva Ferdinand I - 1894.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BGO:100 leva Boris III 1934.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BHD:Bahrain-5-fils-1965.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BHD:Bahrain-10-fils-1965 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BHD:Bahrain-25-fils-1965 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BHD:Bahrain-50-fils-1965 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BHD:100 Fils (1965).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BHD:500 Fils Isa bin Salman (Isa Town) - 1968.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:BMD:1 dollar Bermuda 1972.png",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:BND:20 Dollars - Hassanal Bolkiah 1988.png",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:BOL:Bolivia 1 boliviano 1872 obverse.jpg",
+		"verdict": "ok",
+		"note": "Obverse only: the denomination is on the other side."
+	},
+	{
+		"id": "coin:BOP:Bolivia-10centavos.jpg",
+		"verdict": "wrong",
+		"note": "Dated 1902 (caduceus type): a coin of the old boliviano (BOL, 1863-1963), not of the peso boliviano (BOP, 1963-86)."
+	},
+	{
+		"id": "coin:BRB:Moeda FAO 1 centavo do Brasil 1975.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRB:Moeda FAO 2 centavos do Brasil 1975.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRB:Moeda FAO 5 centavos do Brasil 1976.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRB:10 centavos Brazilian cruzeiro (1974) front.JPG",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRB:50 centavos Brazilian cruzeiro (1970) front.JPG",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRB:Moeda de 1 cruzeiro de 1975.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRB:Moeda de 5 cruzeiros de 1981 - anverso.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRB:10-cruzeiros-novos-1985-anverso.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRB:20-cruzeiros-novos-1984-anverso.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRB:50 Cruzeiros BRB de 1985.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRB:100-cruzeiros-1984.png",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:BRB:200-cruzeiros-novos-1985-anverso.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRB:500 cruzeiros de Brasil - Anverso.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRC:1 centavo de Cruzado BRC de 1986.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRC:10 centavos de Cruzado BRC de 1986 (verso).png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRC:1 Cruzado BRC de 1988.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRC:5-cruzados-1986.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRC:10 Cruzados BRC de 1988.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRE:5 Cruzeiros BRE de 1990.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRE:50-cruzeiros-1991-anverso.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRE:100-cruzeiros-1990.png",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:BRE:500-cruzeiros-1992-anverso.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRE:5000-cruzeiros-tiradentes-1992-anverso.png",
+		"verdict": "ok",
+		"note": "Commemorative, and the side shown has no value."
+	},
+	{
+		"id": "coin:BRL:1 Centavo (1997) - Vorderseite (alt).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRL:5 CENTAVOS Brasil 1998.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRL:10 Centavos (2018) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRL:25 Centavos (2021) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRL:50 Centavos (2018) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRL:1 Real (2017) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRL:5-reais-2002-penta-reverso.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:BRZ:10 Centavos de Cruzeiro BRZ de 1945.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRZ:20 Centavos de Cruzeiro BRZ de 1953.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRZ:50 Centavos de Cruzeiro BRZ de 1955.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRZ:1 Cruzeiro (BRZ) de 1944.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRZ:2-cruzeiros-1958.png",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:BRZ:5-cruzeiros-1961.png",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:BRZ:10-cruzeiros-1965-anverso.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRZ:20-cruzeiros-1965-anverso.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRZ:50 Cruzeiros (BRZ) - 1965.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BSD:Baha1966onecentobv.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BSD:2 dollar Bahamas 1970.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BTN:5 chetrums 1974 BTN011.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BTN:1 Ngultrum Buthan.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (1 ngultrum, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:BUK:Burma 1 pya 1953.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BYB:Памятная монета Борисоглебская церковь. Гродно серия Памятники архитектуры Беларуси 1 рубль back.jpg",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:BYR:1 kopeck, Belarus, 2009.jpg",
+		"verdict": "wrong",
+		"note": "Dated 2009 but put into circulation on 1 July 2016 for the new ruble (BYN); the 2000-2016 ruble (BYR) had no circulation coins."
+	},
+	{
+		"id": "coin:BYR:BYR 2009 1-2R.jpg",
+		"verdict": "wrong",
+		"note": "Page of a central-bank leaflet showing two denominations (1 and 2 rubles), not one coin. These coins are dated 2009 but were issued on 1 July 2016 for the new ruble (BYN), not the 2000-2016 ruble (BYR)."
+	},
+	{
+		"id": "coin:BYR:2 roubles of Belarus (obverse).png",
+		"verdict": "wrong",
+		"note": "Dated 2009 but put into circulation on 1 July 2016 for the new ruble (BYN); the 2000-2016 ruble (BYR) had no circulation coins."
+	},
+	{
+		"id": "coin:BYR:BE-2009-20roubles-Stork-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:BYR:BY-2009-50roubles-Squirrel-a.png",
+		"verdict": "ok",
+		"note": "Commemorative, and the side shown has no value."
+	},
+	{
+		"id": "coin:BZD:Belize 1 Cent - Obverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BZD:Belize 5 cents coin 2022 obverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BZD:Belize 50 Cent Coin - Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BZD:Belize 1 Dollar Coin.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BZD:5 Dollars of Belize, Keel-Billed Toucan 1974.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:BZD:10 dollar of Belize Great Curassow - 1974.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:CAD:Canada Newfoundland George V 1 Cent 1936 (obv).jpg",
+		"verdict": "wrong",
+		"note": "A coin of Newfoundland, a separate colony and dominion with its own dollar until 1949, not of Canada; also the side without the value."
+	},
+	{
+		"id": "coin:CAD:Épreuve de 5 cents en laiton du Canada représentant George VI.jpg",
+		"verdict": "ok",
+		"note": "Trial strike in brass, not the colour of the circulating coin."
+	},
+	{
+		"id": "coin:CAD:Canada Newfoundland George V 10 Cents 1912 (obv).jpg",
+		"verdict": "wrong",
+		"note": "A coin of Newfoundland, a separate colony and dominion with its own dollar until 1949, not of Canada; also the side without the value."
+	},
+	{
+		"id": "coin:CAD:Epreuve de 25 cents en laiton représentant un orignal.jpg",
+		"verdict": "ok",
+		"note": "Trial strike in brass, not the colour of the circulating coin."
+	},
+	{
+		"id": "coin:CAD:Canada Newfoundland Edward VII 50 Cents 1908 (obv).jpg",
+		"verdict": "wrong",
+		"note": "A coin of Newfoundland, a separate colony and dominion with its own dollar until 1949, not of Canada; also the side without the value."
+	},
+	{
+		"id": "coin:CAD:1 dollar Elizabeth II Canada - 1965.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CAD:Canada Newfoundland Victoria gold 2 Dollars 1870 (obv).jpg",
+		"verdict": "wrong",
+		"note": "A coin of Newfoundland, a separate colony and dominion with its own dollar until 1949, not of Canada; also the side without the value."
+	},
+	{
+		"id": "coin:CAD:5 dollars coin made of flower, Mosaïcanada 2017.jpg",
+		"verdict": "wrong",
+		"note": "Photo of a flower bed made to look like a Canada 150 coin, not a coin."
+	},
+	{
+		"id": "coin:CAD:10 dollar gold coin (Canada).png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CNY:5 Fen - East Hebei Autonomous Council - Scott Semans.jpg",
+		"verdict": "wrong",
+		"note": "A coin of the Japanese-backed East Hopei government (Chi Tung Bank, 1937), not of the People's Republic of China."
+	},
+	{
+		"id": "coin:CNY:1 Yuan - Local Bank of Layang.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (1 yuan of a local bank, both sides) filed as a coin, and a Republican-era local issue, not the People's Republic's yuan (from 1948/1953)."
+	},
+	{
+		"id": "coin:COP:50 Pesos COL - Anverso.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:COP:Moneda 200 pesos colombianos 2016.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:COP:Moneda 500 pesos Colombia COP-Versión 2012- Sello.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:COP:Moneda 1 000 pesos colombianos.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CRC:COSTA RICA, 10 Colones à l'effigie de Christophe Colomb.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CSD:1 dinar coin (2005).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CSD:2 dinar coin reverse (2003).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:CSD:5 dinar coin (2003).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CSD:10 dinar coin (2003).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CSD:20 dinar coin (2003).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CUP:Monnaie - Cuba, 1 centavo, 1963 - btv1b113369506 (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Value in words only, worn."
+	},
+	{
+		"id": "coin:CUP:5 Pesos en or à l'effigie de José Marti.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CVE:1 Escudo of Cape Verde 02.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CVE:Cabo Verde-5 escudos-Campanula jacobaea.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:DJF:Djibouti-1-franc-1977 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:DJF:Djibouti-2-francs-1996 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:DJF:Djibouti-5-francs-1991 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:DJF:Djibouti-10-francs-2007 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:DJF:Djibouti-20-francs-1991 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:DKK:Christian IX 10 øre.JPG",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:DKK:Greenlandic 50 øre coin from 1926, by Omar Hoftun.jpg",
+		"verdict": "wrong",
+		"note": "A coin of Greenland (Gronlands Styrelse, 1926), not of Denmark."
+	},
+	{
+		"id": "coin:DKK:DK 1 Krone 1966 2.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:DKK:2 Kroner - Frederik VIII Death of Christian IX 1906.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:DKK:10 Kroner of Denmark - Frederik IX, Wedding of Princess Benedikte 1968.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:DOP:1 centavo 1969.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:DOP:1 Peso of Dominicana - 100th Anniversary of the Restoration of the Republic 1963.png",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:ERN:Valle dei sicomori, il grande sicomoro, confronto con la moneta da 5 nakfa 2.jpg",
+		"verdict": "wrong",
+		"note": "A 5 nakfa banknote held up in a landscape photo, filed as a coin."
+	},
+	{
+		"id": "coin:EUR:Irish 1 cent euro 2008.jpg",
+		"verdict": "wrong",
+		"note": "Poor picture: the coin is tiny in the frame and half in shadow; no value visible."
+	},
+	{
+		"id": "coin:EUR:LV 2 centi.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:EUR:IPod Shuffle 2G.jpg",
+		"verdict": "wrong",
+		"note": "Photo of the insides of a music player with a 5 cent coin for scale."
+	},
+	{
+		"id": "coin:EUR:10 Cents, Estland- 2011, obverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:EUR:Brandenburger Tor 2026.jpg",
+		"verdict": "ok",
+		"note": "Shows the national side without the value."
+	},
+	{
+		"id": "coin:EUR:Obverse of Portuguese 50 cent euro coin.jpg",
+		"verdict": "ok",
+		"note": "Shows the national side without the value; off-centre."
+	},
+	{
+		"id": "coin:EUR:2005 Euro Portugal (5143814385).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:EUR:1999 Euro (France mint) (5136129109).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:EUR:Moneda 5 euros España 2011.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:EUR:10 Euro Cent 2026.jpg",
+		"verdict": "wrong",
+		"note": "A 10 cent coin, not 10 euro."
+	},
+	{
+		"id": "coin:EUR:Монета 250 лет со дня рождения Михаила Клеофаса Огинского 20 евро front.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:EUR:Italy-50-euro-cent-2002.jpg",
+		"verdict": "wrong",
+		"note": "A 50 cent coin, not 50 euro."
+	},
+	{
+		"id": "coin:GBP:1 Penny à l'effigie de Georges IV.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, Guillaume IV d'Angleterre, 1,5 pence, 1834 - btv1b113101118 (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, George III, 1-2 penny, 1812 - btv1b11310036z (1 of 2).jpg",
+		"verdict": "wrong",
+		"note": "A halfpenny (file name \"1-2 penny\", 1812), not 2 pence: the fraction was misread."
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, Guillaume IV d'Angleterre, 3 pence, 1831 - btv1b11310097w (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, George III, 1-4 penny, 1806 - btv1b11310031q (1 of 2).jpg",
+		"verdict": "wrong",
+		"note": "A farthing (file name \"1-4 penny\", 1806), not 4 pence: the fraction was misread."
+	},
+	{
+		"id": "coin:GBP:1 Pound - Bank of England (1816) Confucians 01.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (Bank of England 1 pound, 1816, in a grading holder) filed as a coin. It would be a good picture for the banknote card, whose own picture shows the blank back."
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, George III, 2 pounds, 1820 - btv1b11310038v (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:GBP:Verso Pennsylvania. 5 pounds 1775 urn-3 HBS.Baker.AC 1083669.jpeg",
+		"verdict": "wrong",
+		"note": "Pennsylvania paper money of 1775 (5 pounds), a colonial currency, filed as a British coin."
+	},
+	{
+		"id": "coin:GEL:GE-2004-1lari-Football-a.png",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:GEL:GE-2006-2lari-Football-Ag-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:GEL:GE-2019-5lari-Constituent-Assembly-Ag-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:GEL:GE-2009-10lari-Church-b.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:GEL:GE-2008-20lari-Opimpic-Ag-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:GEL:GE-2006-50lari-Fleece-b.png",
+		"verdict": "ok",
+		"note": "Collector coin; the side shown has no value."
+	},
+	{
+		"id": "coin:GEL:GE-2006-100lari-Fleece-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:GHC:50 pesewas (new cedi).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:GHC:1 cedi (new cedi).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:GHC:2 cedis (1972).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:GHC:5 cedis (1979).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:GHC:10 cedi (1984).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:GHC:20 cedis (1984).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:GHC:50 cedis (1979).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:GHC:1000 cedis (1991).png",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:GHC:2000 cedis (1994).png",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:GHC:10000 cedis (2002).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:GHC:20000 cedis (2002).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:GHS:50 Cedi 2012 001.png",
+		"verdict": "wrong",
+		"note": "Two copies of a 50 cedi banknote from a \"Know Your Currency\" leaflet, filed as a coin."
+	},
+	{
+		"id": "coin:GMD:Gambia 1 dalasi-2.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:GTQ:Monnaie - Guatemala, République, 5 centavos, 1969 - btv1b11346747g (1 of 2).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:GTQ:Monnaie - Guatemala, République, 10 centavos, 1986 - btv1b11346745k (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:GTQ:Monnaie - Guatemala, République, 25 centavos, 1969 - btv1b11346743p (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:GYD:Qayana-1-Dollar.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:GYD:5 Dollars of Guyana - Independence 1976.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:HKD:5 cents - Hong Kong (1937) - Scott Semans.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:HKD:10 cents - Hong Kong (1939) - Scott Semans.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:HKD:20 Cents - Hong Kong (1904 - King Edward VII) MA-Shops.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:HKD:King George VI Hong Kong 50 Cents 1951.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:HKD:1902 Old Hong Kong 1 dollar coin.png",
+		"verdict": "ok",
+		"note": "A British trade dollar, legal tender in Hong Kong from 1895; not a coin of the Hong Kong government. Dark, with glare."
+	},
+	{
+		"id": "coin:HKD:HK 上環 Sheung Wan 磅巷 Pound Lane green leaves July 2017 Lnv2 two HKD2 dollars.jpg",
+		"verdict": "wrong",
+		"note": "Photo of a leaf with two coins on it; the coins are tiny and unreadable."
+	},
+	{
+		"id": "coin:HNL:5 lempiras.webp",
+		"verdict": "wrong",
+		"note": "A banknote (5 lempiras, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:HNL:10 Lempiras.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:HNL:20 lempiras Honduras 2022.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:HRK:1995-Croazia-5-lipa-r.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:HRK:1999-Croazia-10-lipa-d.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:HRK:1995-Croazia-20-lipa-r.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:HRK:1995-Croazia-1-Kuna-r.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:HTG:Monnaie - Haïti, 1 centime, Paris, 1895 - btv1b113370739 (1 of 2).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:HTG:Haiti 5 Centimes 1905.JPG",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:HTG:Monnaie - Haïti, 10 centimes, 1881 - btv1b11337071d (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:HTG:Monnaie - Haïti, 20 centimes, 1881 - btv1b113370684 (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:HTG:Monnaie - Haïti, 50 centimes, 1882 - btv1b113370667 (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:HTG:HAI-137-Banque Nationale De la Republique D’Haiti-1 Gourde (1916).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (1 gourde, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:HUF:10 fillér mnk.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:HUF:20 fillér recés.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:HUF:5 Forint-előlap.jpg",
+		"verdict": "ok",
+		"note": "A modern 5 forint (design from 1992), not 1946 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:HUF:Magyar Forintérme 10.svg",
+		"verdict": "ok",
+		"note": "A drawing, not a photo; modern design, not 1946 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:HUF:50 Forint Comemmorative Ambulance Front.jpg",
+		"verdict": "ok",
+		"note": "Modern design, not 1946 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:HUF:100 Forint Comemmorative Army Front.jpg",
+		"verdict": "ok",
+		"note": "Modern design, not 1946 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:HUF:200 Forint Petőfi Comemmorative.jpg",
+		"verdict": "ok",
+		"note": "The 2023 commemorative design (Petofi), not 1946 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:IDR:New 100 rupiah front.jpg",
+		"verdict": "ok",
+		"note": "Small in the frame; needs cropping."
+	},
+	{
+		"id": "coin:IDR:200 rupiah coin obverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:IDR:500 rupiah coin obverse.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:IDR:1000 rupiah coin obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ILP:1-Agora-hatashlad-RJP.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ILP:5 agorot 1976 obverse & reverse.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ILP:10 Agorot (1960).jpg",
+		"verdict": "ok",
+		"note": "Dated 5722 (1962), not 1960 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:ILP:25-Agorot-hatashlag-RJP.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ILP:Israel 1 pound 1967 obverse & reverse.png",
+		"verdict": "ok",
+		"note": "Dated 5739 (1979) in Hebrew, not 1967 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:ILP:Israel 5 pound 1978 obverse & reverse.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ILS:1 Shekel-Münze-Vorderseite.jpeg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ILS:10-shekel coin standing on edge.jpg",
+		"verdict": "wrong",
+		"note": "Poor picture: a small coin standing on a table in a room photo."
+	},
+	{
+		"id": "coin:IRR:Iran, 1000 Rials, Tomb of Shah Cheragh, Shiraz.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ISJ:5 aurar ISK (1926-1942).png",
+		"verdict": "ok",
+		"note": "Dated 1940, not 1926 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:JOD:JOR - 1 qirsh.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:JOD:JOR - 1 dinar.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KES:10 Shillings of Kenya 03.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KGS:KG 2008 CuZn 1tyiyn a.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KGS:KG 2008 CuZn 10tyiyn a.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KGS:KG 2008 CuZn 50tyiyn a.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KGS:KG-2013-1som-Saimaluu-Tash-a.png",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:KGS:KG 2008 Ni 3som a.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KGS:Bubusara Beyshenalieva on 5 som note.jpg",
+		"verdict": "wrong",
+		"note": "A crop of a banknote (the portrait), filed as a coin."
+	},
+	{
+		"id": "coin:KGS:KG-1995-10som-Manas-a.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:KGS:Kurmanjan Datka on 50 som note.jpg",
+		"verdict": "wrong",
+		"note": "A crop of a banknote (the portrait), filed as a coin."
+	},
+	{
+		"id": "coin:KHR:Cambodian 500 riel obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KPW:North korea-1-chon-1959 (2).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KPW:North korea-5-chon-1959 (2).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KPW:10chon.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KRW:South korea-1-won-1967 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KRW:CORÉE DU SUD 5 Won représentant le Geobukseon (bateau tortue).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KRW:CORÉE DU SUD, 100 Won à l'effigie de l'Amiral Yi Sun-Shin.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KWD:Kuwait-1-fils-1961.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KWD:Kuwait-5-fils-1961.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:KWD:Kuwait-10-fils-1961.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KWD:Kuwait-20-fils-1961 (1).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:KWD:Kuwait-50-fils-1961 (1).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:KWD:Kuwait-100-fils-1961 (1).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:LBP:1-Piastre-Lebanon-1955.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LBP:Lebanon-2-1-2-piastres-1955 (1).jpg",
+		"verdict": "wrong",
+		"note": "A 2 1/2 piastre coin, not 2 piastres: the fraction was dropped."
+	},
+	{
+		"id": "coin:LBP:5-Piastres-Lebanon-1961.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LBP:10-Piastres-Lebanon-1961.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LBP:25-Piastres-Lebanon-1969.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LBP:Lebanon 50 Piastres obv 1975.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:LKR:SriLanka 2Rupees.jpg",
+		"verdict": "ok",
+		"note": "Commemorative (Mahaweli project)."
+	},
+	{
+		"id": "coin:LKR:20 Rupee coin - Front.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:LRD:5Cents-Liberia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LRD:10Cents-Liberia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LRD:25Cents-Liberia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LRD:50Cents-Liberia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LRD:Reverse of the 1 Dollar coin of Liberia (1968).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LRD:Lib5$.png",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:LRD:10Dollars-Liberia.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:LRD:50Dollars-Liberia.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:LSL:10 maloti lesotho.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (10 maloti, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:LTL:10 centai (1997).jpg",
+		"verdict": "ok",
+		"note": "The coins shown are dated 2000, not 1997 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:LTL:20 centai (1997).jpg",
+		"verdict": "ok",
+		"note": "The coins shown are dated 2000, not 1997 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:LTL:50 centai (1997).jpg",
+		"verdict": "ok",
+		"note": "The coins shown are dated 2000, not 1997 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:LTL:1 litas coin (1997).jpg",
+		"verdict": "ok",
+		"note": "Dated 2000, not 1997 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:LTL:2 litai coin (1997).jpg",
+		"verdict": "ok",
+		"note": "The coins shown are dated 2000, not 1997 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:LTL:5 litai coin (1997).jpg",
+		"verdict": "ok",
+		"note": "The coins shown are dated 2000, not 1997 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:LTL:10 litai (1997).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:LTL:20 litai (1997).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:LTL:50 litai (2003).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:LUF:1 franc Luxembourg Charlotte (1960)-avers.png",
+		"verdict": "ok",
+		"note": "Heavy green colour cast."
+	},
+	{
+		"id": "coin:LUF:Lussemburgo 5 franchi.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LYD:50 dirham coin, SPLAJ, Libya (17124353540).jpg",
+		"verdict": "ok",
+		"note": "The year 2015 is not on the coin: it's the older scalloped design."
+	},
+	{
+		"id": "coin:LYD:Libyan dinar - 100 dirhams - obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MAD:1dirham - 2002.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MAD:2dirhams - 2002.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MAD:5dirhams - 1987.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MAD:10dirhams - 1995.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MAF:Coin empire chérifien (former french colony now Morocco) 1 franc (A).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MAF:Coin empire chérifien (former french colony now Morocco) 5 francs 1946 (A).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:MDL:1ban-md.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MDL:5bani-md.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MDL:10bani-md.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MDL:25bani-md.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MDL:50bani-md-1993.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MDL:1 Leu-Moldova-2018.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MDL:2 Lei-Moldova-2018.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MDL:5 Lei-Moldova-2018.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MDL:10 Lei-Moldova-2018.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MDL:MD-2026-50lei-a.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:MGA:1 Ariary 2004.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MGA:10 Ariary 1999 mint side.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MGF:5 francs tete de zébu.jpg",
+		"verdict": "wrong",
+		"note": "Colonial Madagascar coin (\"Republique Francaise\", 1953), from before the Malagasy franc (1963-2004)."
+	},
+	{
+		"id": "coin:MNT:Mongolei - 500 Tögrög - Evolution Pterosaurier 2018 - Reverse.jpg",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:MRO:Mauritania-1-ouguiya-2009.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MRO:Mauritania-5-ouguiya-2009.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MRO:Mauritania-10-ouguiya-2009.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MRO:Mauritania-20-ouguiya-2009.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MRO:Mauritania-50-ouguiya-2010 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MTL:1 Cent, Malta, 2007.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MTL:Pieces 2 cent de malte.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MTL:1+2+5 Cents, Malta.jpg",
+		"verdict": "wrong",
+		"note": "A euro coin of Malta dated 2008 (euro cents), not the Maltese lira it replaced."
+	},
+	{
+		"id": "coin:MTL:10+20+50 Cents, Malta.jpg",
+		"verdict": "wrong",
+		"note": "A euro coin of Malta dated 2008 (euro cents), not the Maltese lira it replaced."
+	},
+	{
+		"id": "coin:MVR:MALADIVES COUNTRY COIN 1 RUFIYAA FRONT VIEW.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MVR:MALADIVES COIN 2 RUFIYAA FRONT VIEW.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MVR:5000 RUFIYAA MALDIVES.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:MXN:1peso 2025.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MXP:1 centavo de México de 1894 (anverso y reverso).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MXP:2 centavos de México de 1906 (anverso y reverso).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MXP:5 centavos de México de 1925 (anverso y reverso).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MXP:10 centavos de México de 1920 (anverso y reverso).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MXP:20 centavos de México de 1913 (anverso y reverso).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MXP:25 centavos de Zacatecas de 1889 (anverso y reverso).JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MXP:50 centavos de Guanajuato de 1880 (anverso y reverso).JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MXP:1 peso de Culiacán de 1915 (anverso y reverso).jpg",
+		"verdict": "wrong",
+		"note": "Poor picture: a crudely cast revolutionary peso (Culiacan, 1915) so worn that neither value, date nor legend can be read; unusable as an icon."
+	},
+	{
+		"id": "coin:MXP:2 pesos de Oaxaca de 1915 (busto de base redonda)(DOS PESOS)(anverso y reverso).jpg",
+		"verdict": "wrong",
+		"note": "Local revolutionary issue (\"Moneda provisional\", State of Oaxaca, 1915), not a national coin."
+	},
+	{
+		"id": "coin:MXP:5 Pesos Centennial of Carranza's Birth 1959.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:MXP:10 Pesos - State of Chihuahua (1915) Patinanumismatics 04.png",
+		"verdict": "wrong",
+		"note": "A detail of the seal on a State of Chihuahua banknote, filed as a coin."
+	},
+	{
+		"id": "coin:MXP:20 pesos de México de 1980-1984 (cospel).jpg",
+		"verdict": "wrong",
+		"note": "A blank, unstruck disc: no design, value or date."
+	},
+	{
+		"id": "coin:MXP:50 Pesos - Sonora, Mexico (01.03.1915) Anything Anywhere.png",
+		"verdict": "wrong",
+		"note": "A revolutionary-era banknote (both sides) of a Mexican state or state bank, filed as a coin."
+	},
+	{
+		"id": "coin:MXP:100 Pesos - Banco del Estado de Chihuahua, Chihuahua, Mexico (1913) Anything Anywhere.png",
+		"verdict": "wrong",
+		"note": "A revolutionary-era banknote (both sides) of a Mexican state or state bank, filed as a coin."
+	},
+	{
+		"id": "coin:MXP:500 pesos de México de 1986-1992 (cospel).jpg",
+		"verdict": "wrong",
+		"note": "A blank, unstruck disc: no design, value or date."
+	},
+	{
+		"id": "coin:MYR:MUS Koin perak Inggris 5 sen; 1.jpg",
+		"verdict": "wrong",
+		"note": "A silver 5 cents of the Straits Settlements (British colonial, Queen Victoria), not a Malaysian 5 sen."
+	},
+	{
+		"id": "coin:MYR:10 sen de Malaisie 3.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MYR:MUS Koin perak Inggris 20 sen; 1.jpg",
+		"verdict": "wrong",
+		"note": "A 20 cents of the Straits Settlements (British colonial, dated in the 1800s), with a hole drilled in it; not a Malaysian 20 sen."
+	},
+	{
+		"id": "coin:NOK:Norway 1 Krone 1940 obverse H7 monogram.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:NOK:10 Kroner - Olav V Constitution Sesquicentennial 1964.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:NPR:Rana Bahadur 1 paisa.jpg",
+		"verdict": "wrong",
+		"note": "Worn hand-struck coins of King Rana Bahadur (late 18th century), long before the Nepalese rupee's stated start (1933)."
+	},
+	{
+		"id": "coin:NPR:Obverse of a 10 Paisa coin of Nepal.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:NPR:1 Rupee-Republic coin.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:NPR:2 rupee-Nepal Republic.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:NPR:Nepali 10 rupees coin.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:NZD:Coin, commemorative (AM 2015.49.1-2).jpg",
+		"verdict": "ok",
+		"note": "Commemorative, and the side shown has no value."
+	},
+	{
+		"id": "coin:NZD:1969-Elizabeth-New-Zelands-1-dollar-d.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:OMR:100 baisa de Oman.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:OMR:1 rial de Oman.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (1 rial, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:PAB:1 balboa Panama 1966.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:PAB:5 Balboas of Panama - Belisario Porras 1975.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:PEI:10 céntimos de Inti anv 1985.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:PEN:1 SOL 2010 anverso.svg",
+		"verdict": "ok",
+		"note": "A line drawing, not a photo of the coin."
+	},
+	{
+		"id": "coin:PEN:Monnaie - Pérou, République, 2 soles, 1995 - btv1b11346921q (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:PGK:1 Toea - Elizabeth II Birdwing Butterfly (51643592755).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:PGK:2 Toea - Elizabeth II Scorpion Fish (51682646460).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:PGK:5 Toea - Elizabeth II Pig Nosed Turtle (51641909272).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:PGK:10 Toea - Elizabeth II Spotted Cuscus (51682429999).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:PGK:Papua-Nowa Gwinea 12 - 2 kina.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (2 kina, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:PGK:5 Kina of Papua New Guinea - Elizabeth II, bird-of-paradise 1975.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:PYG:Moneda de 100 guaraníes 1990.webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:PYG:Moneda de 1000 guaraníes 2008.webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Coin Romania 1 ban 1952.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Romania, 3 bani 1952, avers.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:ROL:Coin Romania 5 bani 1952.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Coin Romania 10 bani 1956.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Coin Romania 15 bani 1975.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:25 Bani, R.P.R. (ROM - 1960).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Coin Romania 50 bani 1955.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Coin Romania 1 leu 1966.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Coin Romania 3 lei 1966.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Romanian coin 5 lei 1978.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Coin Romania 10 lei 1993.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Coin Romania 20 lei 1993.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Coin Romania 50 lei 1996.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Coin Romania 100 lei 1993.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Romania, 500 lei 1998, avers.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:ROL:Romania !L1000 2001.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ROL:Romania 2000 lei eclipse hologram projected.jpg",
+		"verdict": "wrong",
+		"note": "Laser projection of a banknote's hologram, filed as a coin."
+	},
+	{
+		"id": "coin:ROL:Romania, 5000 lei, 2000-08-01, Mihai Vitezul, avers.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:RON:Romania L0.01 2013.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:RON:Romania L0.05 2008.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:RON:Romania L0.10 2013.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:RON:Romania, 50 bani 2018, avers.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:RON:Stamps of Romania, 2015-044.jpg",
+		"verdict": "wrong",
+		"note": "A postage stamp (8.10 lei, 2015) picturing an 1870 coin, not a 1 leu coin."
+	},
+	{
+		"id": "coin:RON:Romania, 10 lei 2019, Istoria Aurului, avers.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:RON:Stamps of Romania, 2013-63.jpg",
+		"verdict": "wrong",
+		"note": "A postage stamp (3.30 lei, 2013) picturing an 1870 coin, not a 20 lei coin."
+	},
+	{
+		"id": "coin:RON:Romania 100 lei gold 2011.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:RON:Romania, 200 lei 2010, Patriarhia, avers.png",
+		"verdict": "ok",
+		"note": "Commemorative or proof."
+	},
+	{
+		"id": "coin:RSD:1 dinar (2019).png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:RSD:2 dinar coin (2019).png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:RSD:5 dinar coin (2019).png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:RSD:10 dinar coin (2009).jpg",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:RSD:20 dinar coin (2007).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:RUB:1 Rouble, Russian Federation, Moscow Mint, magnetic, 2020.png",
+		"verdict": "ok",
+		"note": "Die-cracked error coin; a normal one would be better."
+	},
+	{
+		"id": "coin:RUB:2 rubles, Russian Federation, 2026.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:RUB:RR5111-0211 3 рубля серебро 2011 аверс.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:RUB:10 Roubles, Russian Federation, 2011.png",
+		"verdict": "ok",
+		"note": "Error coin with a die crack; a normal example would be better."
+	},
+	{
+		"id": "coin:RUB:Russia 100 Rubles 2018 FIFA World Cup.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (2018 World Cup, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:RUB:200-Ruble-Note-for-the-Russian-Occupation-of-Crimea-2014.jpg",
+		"verdict": "wrong",
+		"note": "A 200 ruble note design for Crimea dated 2014, filed as a coin. The Bank of Russia's own 200 ruble note came out in 2017 with a different design (see the banknote card), so this one is not a regular issue."
+	},
+	{
+		"id": "coin:RUB:Security thread of 500 roubles 2010.jpg",
+		"verdict": "wrong",
+		"note": "Three close-ups of a banknote's security thread, filed as a coin."
+	},
+	{
+		"id": "coin:RUB:5000 rubles 2023 obverse f001.jpg",
+		"verdict": "wrong",
+		"note": "Close-up of the watermark of the 5,000 ruble note, filed as a coin."
+	},
+	{
+		"id": "coin:SAR:Saudi arabia-1 halala-1963 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SAR:Saudi arabia-5 halalas-1972 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SAR:Saudi arabia-10 halalas-1972.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:SAR:Saudi arabia-25 halalas-1972 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SAR:50 Halala,Bildseite (1972).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:SAR:Saudi arabia-100 halalas-1980.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SAR:Saudi arabia-2-riyals-2016 (1).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SAR:1968 Saudi 10 Riyal.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (10 riyals, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:SCR:Seychelles 25 cents.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SCR:Seychelles 25 rupees 1977.png",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:SGD:10 Dollars of Singapore - Freighter beside Wharf 1976.png",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:SIT:1 tolar (1993-2007).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SIT:2 tolarja (1993-2007).jpg",
+		"verdict": "ok",
+		"note": "Dated between 1995 and 2004, not 1993 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:SIT:5 tolarjev (1993-2007).jpg",
+		"verdict": "ok",
+		"note": "Dated between 1995 and 2004, not 1993 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:SIT:10 tolarjev (1993-2007).jpg",
+		"verdict": "ok",
+		"note": "Dated between 1995 and 2004, not 1993 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:SIT:20 tolarjev (1993-2007).jpg",
+		"verdict": "ok",
+		"note": "Dated between 1995 and 2004, not 1993 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:SIT:50 tolarjev (1993-2007).jpg",
+		"verdict": "ok",
+		"note": "Dated between 1995 and 2004, not 1993 as in \"Issue year\"."
+	},
+	{
+		"id": "coin:SOS:Somalia-5-centesimi-1967.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SVC:1 centavo de colón salvadoreño.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SVC:2 centavos de colón salvadoreño del año 1974.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SVC:3 centavos de colón salvadoreño 1974.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SVC:5 centavos de Colón Salvadoreño.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SVC:10 centavos de colón Salvadoreño.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SVC:25 centavos de colon salvadóreño.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SVC:50 centavos de Colón.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SVC:1 colon el salvador 1925.jpg",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:SVC:El Salvador 5 Colones 2000.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:SVC:25 colones 1977.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:SVC:50 colones sv de 1971.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:THB:1 satang 1941, Thailand (obverse).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:THB:5 satang 1937, Thailand (obverse).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:THB:10 satang 1957, Thailand, bronze (obverse) (cropped).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:THB:25 satang 1946, Thailand, youthful portrait (obverse).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:THB:50 satang 1957, Thailand (obverse).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:THB:1 baht 1961, Thailand, Arrival of King Rama IX and Queen Sirikit (obverse).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:THB:2 Baht Obverse.png",
+		"verdict": "ok",
+		"note": "A drawing of the coin, side without the value."
+	},
+	{
+		"id": "coin:THB:4 Baht Obverse.png",
+		"verdict": "ok",
+		"note": "A drawing, small in the frame, side without the value."
+	},
+	{
+		"id": "coin:THB:5 baht rand.jpg",
+		"verdict": "wrong",
+		"note": "A diagram comparing the edge shapes of two coins, not a coin."
+	},
+	{
+		"id": "coin:THB:10 baht obverse.jpg",
+		"verdict": "wrong",
+		"note": "Poor picture: the coin is tiny, dark and unreadable on a table."
+	},
+	{
+		"id": "coin:THB:50 Baht - Rama IX The World Fellowship of Buddhists 1971.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:TJS:TJ 1 diram 2011 av.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TJS:TJ 2 diram 2011 av.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TJS:5 Dirams TJ 2001.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TJS:10 Dirams TJ 2001.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TJS:20 Dirams TJ 2001.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TJS:25 Dirams TJ 2001.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TJS:50 Dirams TJ 2001.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TJS:1 Somoni TJ 2001.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TJS:3 Somoni TJ 2001.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TJS:TJ-2006-5somoni-Independence-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:TMM:TM-2004-500manat-Ak Bugdaý-b.png",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:TMM:TM-2007-1000manat-Independence-b.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:TMM:Turkmenistan 10,000 Manat 1996 UNC Banknote.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (10,000 manat, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:TMT:1 Manat (2010) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TMT:2 Manat (2010) - Vorderseite.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TMT:TM-2011-10manat-Monument-a.png",
+		"verdict": "ok",
+		"note": "Commemorative, and the side shown has no value."
+	},
+	{
+		"id": "coin:TMT:TM-2012-20manat-Constitution-a.png",
+		"verdict": "ok",
+		"note": "Commemorative, and the side shown has no value."
+	},
+	{
+		"id": "coin:TMT:TM-2014-50manat-Railway-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:TMT:TM-2016-100manat-Independence-b.png",
+		"verdict": "ok",
+		"note": "Commemorative, and the side shown has no value."
+	},
+	{
+		"id": "coin:TND:1 millime Tunisia TND 1960.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TND:2 millimes Tunisia TND 1960.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TND:5millimes.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TND:10 millimes.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TND:50 millimes.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TND:100 Millimes.jpg",
+		"verdict": "ok",
+		"note": "Lying on a table, small in the frame but legible."
+	},
+	{
+		"id": "coin:TND:200 millimes TND.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TND:1 dinar of Tunisia - Saint Augustinus 1969.png",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:TND:2 dinars TND.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TOP:Tonga 10 Seniti 1975 front.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:TOP:Tonga 50 Seniti 1975 back.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:TOP:Tonga 1 Pa'anga 1979 front.jpg",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:TOP:Tonga 2 Paanga.JPG",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:TOP:Tonga, 20 Paʻanga 1980, FAO, Rural Women's Advancement.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:TPE:100 centavos.jpg",
+		"verdict": "wrong",
+		"note": "A bimetallic 100 centavos of independent East Timor (centavos at par with US cents), not the Timorese escudo of Portuguese Timor (1959-)."
+	},
+	{
+		"id": "coin:TPE:Vergleich gefälschter und echter 200-Centavos-Münze Osttimors.png",
+		"verdict": "wrong",
+		"note": "A comparison of a fake and a real 200 centavos coin of independent East Timor (centavos at par with US cents), not the Timorese escudo."
+	},
+	{
+		"id": "coin:TRL:10 Lira (Turkey).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TRL:Turkey 1500 Lira 1981 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TRY:Repubblica di turchia, monete da 5 lire commemorative del 950° anniversario della presa selgiuchide di ani, 2014, 01.jpg",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:TTD:Trinidad and Tobago 50 cents.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TTD:5 dollars Republic of Trinidad & Tobago 1976.png",
+		"verdict": "ok",
+		"note": "Commemorative; a circulation coin would represent the currency better."
+	},
+	{
+		"id": "coin:TTD:10 dollar Elizabeth II Independence - 1972.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:TWD:Taiwan-5Chiao-1949.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TZS:Tanzania 100 shillings-2.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:TZS:Tanzania 200 shillings-2.JPG",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:UAK:Ukrainian matchbox, matchstick, 1 hryvnia coin, 5 kopiyok coin (to scale).svg",
+		"verdict": "wrong",
+		"note": "Drawing of a match and three hryvnia-era coins (two 1 hryvnia and a 5 kopiyok), all from the hryvnia that replaced the karbovanets in 1996; several objects, wrong currency."
+	},
+	{
+		"id": "coin:USD:2 cent 1872.jpg",
+		"verdict": "wrong",
+		"note": "A 2 centavos coin of Ecuador (\"Republica del Ecuador\", 1872), not a US coin."
+	},
+	{
+		"id": "coin:USD:Dominican Republic - 10 Cent Coin.jpg",
+		"verdict": "wrong",
+		"note": "A 10 centavos coin of the Dominican Republic (1897), not a US coin."
+	},
+	{
+		"id": "coin:USD:Monnaie - Haïti, Président Geffrard, 20 centimes, 1863 - btv1b113370595 (2 of 2).jpg",
+		"verdict": "wrong",
+		"note": "A 20 centimes coin of Haiti (President Geffrard, 1863), not a US coin."
+	},
+	{
+		"id": "coin:USD:SilverCertificate1Dollar.jpg",
+		"verdict": "wrong",
+		"note": "Banknotes (two $1 silver certificates: one back, one front) filed as a coin."
+	},
+	{
+		"id": "coin:USD:US-$2-LT-1862-Fr-41.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:USD:US-$5-DN-1861-Fr.1.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:USD:US-$10-IBN-1864-Fr.196a.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:USD:US-$20-DN-1861-Fr.12.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:USD:US-$50-GC-1913-Fr-1199.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:USD:US-$100-GC-1863-FR-1166c.jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:UZS:50 som 2001.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:UZS:100 som 2009.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:UZS:200 SUM 2018.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:UZS:500 SUM 2018.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:UZS:1,000 som coin (front).jpg",
+		"verdict": "wrong",
+		"note": "Poor picture: the coin is tiny in the frame and unreadable."
+	},
+	{
+		"id": "coin:VEB:Moneda de 1 céntimo de bolívar reverso 2007.png",
+		"verdict": "wrong",
+		"note": "A 1 centimo dated 2007 of the bolivar fuerte, issued in January 2008 (VEF); not the old bolivar (VEB). It also shows the side without the value."
+	},
+	{
+		"id": "coin:VEB:1 Bolivar 2007 BsF.jpg",
+		"verdict": "wrong",
+		"note": "A 1 bolivar coin dated 2007 of the bolivar fuerte, issued on 1 January 2008 (VEF); not the old bolivar (VEB)."
+	},
+	{
+		"id": "coin:VEB:5 bolivar of Venezuela - 1929.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:VEB:VEN-S233-Banco Mercantil Y Agricola-100 Bolivares (1929).jpg",
+		"verdict": "wrong",
+		"note": "A private bank's banknote (Banco Mercantil y Agricola, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:VEF:Moneda de 1 céntimo de bolívar anverso 2009.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:VEF:1 Bolívar Fuerte (2009).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-AUP:Proof Coin - 1 Penny, Australia, 1945.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-AUP:Coin-1-shilling-australia-1938-738551-large.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:X-EAS:1924 East African 1 cent coin reverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-EAS:1935 East African 5 cent coin reverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-EAS:1925 East African 1 Shilling coin reverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-FIM-1860:1 penni 1909, Grand Duchy of Finland (obverse).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:X-FIM-1860:Kansan5penniä.jpg",
+		"verdict": "ok",
+		"note": "Coinage of the Finnish People's Delegation in the 1918 civil war, shown in a holder; not a regular issue."
+	},
+	{
+		"id": "coin:X-FIM-1860:10 penni 1915, Grand Duchy of Finland (obverse).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:X-FIM-1860:25 penniä.jpg",
+		"verdict": "ok",
+		"note": "Small in the frame."
+	},
+	{
+		"id": "coin:X-FIM-1860:2 Markkaa of Grand Duchy of Finland 1908.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-FIM-1860:5 markkaa 1955 achter 300.JPG",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:X-FIM-1860:1879 Finnland 10 Markkaa.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-GHC-1965:1 cedi (1965).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (1 cedi, both sides) filed as a coin."
+	},
+	{
+		"id": "coin:X-GHC-1965:5 cedis (1965).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:X-GHC-1965:10 cedis (1965).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:X-GHC-1965:50 cedis (1965).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:X-GHC-1965:100 cedis (1965).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:X-GHC-1965:1000 cedis (1965).jpg",
+		"verdict": "wrong",
+		"note": "A banknote (both sides) filed as a coin."
+	},
+	{
+		"id": "coin:X-ZAP:Moneda de 5 shillings de Sudafrica (1949). Museo de Prehistoria de Valencia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:XPF:5 Franc coin (CFP), obverse.png",
+		"verdict": "ok",
+		"note": "Design side only: the value isn't visible on this face."
+	},
+	{
+		"id": "coin:XPF:French 10 francs polynesia 1975 (A).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:XPF:20 francs Nouvelle Calédonie 2.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:XPF:50 Franc coin (CFP), obverse.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:XPF:100 Franc coin (CFP), obverse.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:XPF:200 Franc coin (CFP), obverse.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:YER:Yemen-5-rials-2001-front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ZAR:1962 South African 10 Cent Coin featuring The Lady of Good Hope.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ZAR:Namibia-Dollar-50-Cent-Coin-back.jpg",
+		"verdict": "wrong",
+		"note": "A 50 cents coin of Namibia (2008), not of South Africa; also the side without the value."
+	},
+	{
+		"id": "coin:ZAR:Springbock-Südafrika-1Rand.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ZMK:1 ngwee 1972.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:ZMK:2 ngwee 1968 ZMB002.JPG",
+		"verdict": "ok",
+		"note": ""
+	}
+]

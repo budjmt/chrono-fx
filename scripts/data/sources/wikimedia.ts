@@ -1,6 +1,6 @@
 /**
  * Wikidata, Wikipedia and Wikimedia Commons, for the catalog's articles, flags and images
- * (README I1, I4). Responses are cached under .cache/catalog (apart from .cache/sources, whose
+ * (docs/spec.md I1, I4). Responses are cached under .cache/catalog (apart from .cache/sources, whose
  * newest file dates the history's references); pass --refresh to re-download. Requests are
  * spaced out and retried on HTTP 429, as Wikimedia asks of bots.
  */

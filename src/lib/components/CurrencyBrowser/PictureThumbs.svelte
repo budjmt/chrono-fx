@@ -7,19 +7,54 @@
 		images,
 		credits,
 		index = $bindable(0),
-		vertical = false
+		layout = 'wrap'
 	}: {
 		images: CurrencyImage[];
 		credits: ImageCredit[];
 		index?: number;
-		/** A column beside the picture, rather than a row beneath it. */
-		vertical?: boolean;
+		/**
+		 * `column`: beside the picture, scrolling down. `row`: one line under it, scrolling across
+		 * (a carousel). `wrap`: as many lines as they take.
+		 */
+		layout?: 'wrap' | 'column' | 'row';
 	} = $props();
 
+	let list: HTMLElement | undefined = $state();
+	/** Chosen here, so in view already: the list stays exactly where it is. */
+	let tapped = false;
+
 	$effect(() => loadFlags(images));
+
+	// Chosen otherwise (arrows, keys): brought into view if it isn't. By hand, not
+	// scrollIntoView, which would also scroll whatever holds the list.
+	$effect(() => {
+		const b = list?.children[index] as HTMLElement | undefined;
+		if (tapped) {
+			tapped = false;
+			return;
+		}
+		if (!list || !b) return;
+		const pad = 4;
+		if (layout === 'row') {
+			if (b.offsetLeft < list.scrollLeft) list.scrollLeft = b.offsetLeft - pad;
+			else if (b.offsetLeft + b.offsetWidth > list.scrollLeft + list.clientWidth)
+				list.scrollLeft = b.offsetLeft + b.offsetWidth - list.clientWidth + pad;
+		} else if (layout === 'column') {
+			if (b.offsetTop < list.scrollTop) list.scrollTop = b.offsetTop - pad;
+			else if (b.offsetTop + b.offsetHeight > list.scrollTop + list.clientHeight)
+				list.scrollTop = b.offsetTop + b.offsetHeight - list.clientHeight + pad;
+		}
+	});
 </script>
 
-<div class="thumbs" class:vertical role="group" aria-label="Pictures">
+<div
+	bind:this={list}
+	class="thumbs"
+	class:column={layout === 'column'}
+	class:row={layout === 'row'}
+	role="group"
+	aria-label="Pictures"
+>
 	{#each images as img, i (i)}
 		{@const t = pictureSrc(img, credits, 160)}
 		<button
@@ -28,7 +63,10 @@
 			aria-pressed={i === index}
 			aria-label="{PICTURE_KIND[img.kind]}: {img.alt}"
 			title={img.alt}
-			onclick={() => (index = i)}
+			onclick={() => {
+				tapped = i !== index;
+				index = i;
+			}}
 		>
 			{#if t}<img src={t} alt="" loading="lazy" />{:else}<span class="kind">
 					{PICTURE_KIND[img.kind]}
@@ -39,19 +77,36 @@
 
 <style>
 	.thumbs {
+		position: relative;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;
 		margin-top: 0.6rem;
 	}
-	.vertical {
+	.column {
 		flex-direction: column;
 		flex-wrap: nowrap;
 		margin-top: 0;
-		/* Scrolls when there are more than fit beside the picture. */
+		/* Scrolls down when there are more than fit beside the picture; never across. */
 		max-height: 100%;
-		overflow-y: auto;
+		overflow: hidden auto;
+		scrollbar-width: thin;
 		padding: 2px;
+	}
+	/* As wide as the column leaves, beside a scrollbar if there is one, so each shows whole. */
+	.column .thumb {
+		width: 100%;
+	}
+	.row {
+		flex-wrap: nowrap;
+		margin-top: 0;
+		overflow: auto hidden;
+		scrollbar-width: thin;
+		padding: 2px;
+	}
+	.row .thumb {
+		width: 6rem;
+		height: 4.5rem;
 	}
 	.thumb {
 		display: grid;

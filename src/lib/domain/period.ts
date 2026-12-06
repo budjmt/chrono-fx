@@ -1,5 +1,5 @@
 /**
- * Calendar helpers (README §5 "period.ts"). All date handling goes through here: parsing ISO
+ * Calendar helpers (docs/spec.md §5 "period.ts"). All date handling goes through here: parsing ISO
  * date strings, the periods a conversion side can be pinned to, year bounds, and date
  * arithmetic built on the JS Temporal API. Dates stay plain ISO strings in data, snapshots and
  * URLs; Temporal objects are only used inside these functions.

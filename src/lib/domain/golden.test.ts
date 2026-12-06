@@ -1,5 +1,5 @@
 /**
- * Golden tests against the real built datasets (README N3): reference values from official
+ * Golden tests against the real built datasets (docs/spec.md N3): reference values from official
  * calculators, fixed legal ratios and well-documented historical parities, for both methods.
  * Rebuild the data with `pnpm data` if these fail after a source update.
  */
@@ -638,17 +638,18 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(history.fx.BGM!, 1955)).toBe('C');
 	});
 
-	it('undoes the World Bank’s 19% on Brazil, 1960–93', () => {
+	it('has Brazil’s rates from its central bank, not the World Bank’s 19% too high', () => {
 		const perDollar = (id: string, year: number) => amount(run(1, 'USD', year, id, year));
-		// Checked against the CIA World Factbook 1990: only 1989 sets the scale.
-		near(perDollar('BRN', 1989), 2.83392, 1e-4);
-		near(perDollar('BRC', 1988), 262.38, 1e-3);
-		near(perDollar('BRC', 1987), 39.23, 1e-3);
-		near(perDollar('BRC', 1986), 13.66, 1e-3);
-		near(perDollar('BRB', 1985), 6200, 1e-3);
-		// The free market at the end of 1966, unchanged since 1965 (West Germany's yearbook).
-		near(perDollar('BRZ', 1966), 2210, 0.01);
-		near(perDollar('BRL', 1994), 0.6444, 1e-3);
+		// Banco Central do Brasil, SGS 3694; the CIA World Factbook 1990 has 2.83392, 0.26238,
+		// 0.03923 and 0.01366 thousand for 1989–86.
+		near(perDollar('BRN', 1989), 2.83, 1e-4);
+		near(perDollar('BRC', 1988), 265.572, 1e-4);
+		near(perDollar('BRC', 1986), 13.655, 1e-4);
+		near(perDollar('BRB', 1985), 6222.284, 1e-4);
+		// The fixed rate of 1966 (West Germany's yearbook: 2,210 at the end of the year).
+		near(perDollar('BRZ', 1966), 2220, 1e-4);
+		near(perDollar('BRR', 1993), 90.23, 1e-4);
+		near(perDollar('BRL', 1994), 0.6453, 1e-4);
 	});
 
 	it('has yearly averages where the databases have year-end, rounded or inverted rates', () => {
@@ -682,6 +683,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(history.fx.THB!, 1953)).toBe('A');
 		// As controlled as Czechoslovakia's.
 		for (const id of ['PLZ', 'HUF', 'ROL']) expect(tierAt(history.fx[id]!, 1962)).toBe('C');
+		// Poland's 3.32 of the 1970s is its 1950 gold parity at $42.22 an ounce; 1979 has 33.20.
+		expect(tierAt(history.fx.PLZ!, 1975)).toBe('C');
+		expect(tierAt(history.fx.HUF!, 1987)).toBe('C');
+		// Nepal's 1952 peg, where the market's rate was a quarter higher.
+		expect(tierAt(history.fx.NPR!, 1952)).toBe('C');
 	});
 
 	it('counts Syria’s pound of 2026 as 100 old ones', () => {
@@ -911,6 +917,25 @@ describe('golden: data backlog (2026-11-30)', () => {
 			[1914, 26.1]
 		] as const)
 			near(amount(run(1, 'GBP', year, 'ESP', year)), perPound, 0.04);
+	});
+
+	it('explains or rates the extreme moves of the tenth pass (2026-12-05)', () => {
+		// Poland 1927: Clio's −36% was the Warsaw index's rebasing (1.719 new zlotys to the old).
+		const pl = history.cpi.PL!;
+		near(at(pl, 1927)! / at(pl, 1926)!, 1.103, 0.01);
+		expect(tierAt(pl, 1927)).toBe('C');
+		// Mexico 1914–16: the Revolution's paper money, rated D; 1917 the coin again, at about 2.
+		const mx = history.fx.MXP!;
+		for (const y of [1914, 1915, 1916]) expect(tierAt(mx, y)).toBe('D');
+		expect(tierAt(mx, 1917)).toBe('B');
+		near(at(mx, 1917)!, 2, 0.1);
+		// Guinea 1986: the syli's end and the franc's devaluation, explained; no longer D.
+		expect(tierAt(history.fx.GNS!, 1986)).toBe('C');
+		const gn = history.lineage.find((x) => x.from === 'GNS' && x.to === 'GNF')!;
+		expect(gn.date).toBe('1986-01-06');
+		expect(gn.source).toBe('liganda-gn');
+		// Albania 1932–33: confirmed by the official wholesale index.
+		for (const y of [1932, 1933]) expect(tierAt(history.cpi.AL!, y)).toBe('C');
 	});
 
 	it('cites the EUA→ECU changeover to the regulations defining both baskets', () => {

@@ -1,0 +1,196 @@
+{
+	"coin:EUR:1 Cent Euro 2026.jpg": {
+		"year": null
+	},
+	"coin:HUF:100 Forint Comemmorative Army Front.jpg": {
+		"year": null
+	},
+	"coin:HUF:200 Forint Petőfi Comemmorative.jpg": {
+		"year": null
+	},
+	"coin:HUF:5 Forint-előlap.jpg": {
+		"year": null
+	},
+	"coin:HUF:50 Forint Comemmorative Ambulance Front.jpg": {
+		"year": null
+	},
+	"coin:HUF:Magyar Forintérme 10.svg": {
+		"year": null
+	},
+	"coin:ILP:10 Agorot (1960).jpg": {
+		"year": 1962
+	},
+	"coin:ILP:Israel 1 pound 1967 obverse & reverse.png": {
+		"year": 1979
+	},
+	"coin:ISJ:5 aurar ISK (1926-1942).png": {
+		"year": 1940
+	},
+	"coin:LBP:Lebanon-2-1-2-piastres-1955.jpg": {
+		"value": 0.025,
+		"label": "2½ piastres"
+	},
+	"coin:LTL:1 litas coin (1997).jpg": {
+		"year": 2000
+	},
+	"coin:LTL:10 centai (1997).jpg": {
+		"year": 2000
+	},
+	"coin:LTL:2 litai coin (1997).jpg": {
+		"year": 2000
+	},
+	"coin:LTL:20 centai (1997).jpg": {
+		"year": 2000
+	},
+	"coin:LTL:5 litai coin (1997).jpg": {
+		"year": 2000
+	},
+	"coin:LTL:50 centai (1997).jpg": {
+		"year": 2000
+	},
+	"coin:LYD:50 dirham coin, SPLAJ, Libya (17124353540).jpg": {
+		"year": null
+	},
+	"coin:SIT:10 tolarjev (1993-2007).jpg": {
+		"year": null
+	},
+	"coin:SIT:2 tolarja (1993-2007).jpg": {
+		"year": null,
+		"label": "2 tolarja"
+	},
+	"coin:SIT:20 tolarjev (1993-2007).jpg": {
+		"year": null
+	},
+	"coin:SIT:5 tolarjev (1993-2007).jpg": {
+		"year": null
+	},
+	"coin:SIT:50 tolarjev (1993-2007).jpg": {
+		"year": null
+	},
+	"coin:UZS:50 som 2001.jpg": {
+		"label": "50 soʻm"
+	},
+	"coin:X-ALF:1 leke 1926 para.jpg": {
+		"value": 0.2,
+		"label": "1 lek"
+	},
+	"coin:X-DET:2 Vereinsthaler of Frankfurt 1860.png": {
+		"year": 1861
+	},
+	"coin:X-PTR:Portugal 40 Reis 1847 - Obverse.JPG": {
+		"year": 1814
+	},
+	"coin:X-PTR:Silver 50 Reis of Jose I of Portugal (1750-1777AD). (FindID 993281).jpg": {
+		"year": null
+	},
+	"coin:X-RSD-1868:1 dinar RSD (1904-1915).png": {
+		"year": 1915
+	},
+	"coin:X-ZAP:2.5 Shilling South African Pound 1924.png": {
+		"label": "2½ shillings"
+	},
+	"note:AFA:100 Afghanis (1963 - top).jpg": {
+		"year": 1961
+	},
+	"note:AFA:20 Afghanis (1963, Top).jpg": {
+		"year": 1961
+	},
+	"note:ATS:AMC austria 0.5 schilling.jpg": {
+		"year": 1944
+	},
+	"note:ATS:AMC austria 1 schilling.jpg": {
+		"year": 1944
+	},
+	"note:ATS:AMC austria 10 schilling.jpg": {
+		"year": 1944
+	},
+	"note:ATS:AMC austria 100 schilling.jpg": {
+		"year": 1944
+	},
+	"note:ATS:AMC austria 1000 schilling.jpg": {
+		"year": 1944
+	},
+	"note:ATS:AMC austria 2 schilling.jpg": {
+		"year": 1944
+	},
+	"note:ATS:AMC austria 5 schilling.jpg": {
+		"year": 1944
+	},
+	"note:ATS:Amc austria 25 schilling.jpg": {
+		"year": 1944
+	},
+	"note:ATS:Amc austria 50 schilling.jpg": {
+		"year": 1944
+	},
+	"note:BTN:1 Ngultrum banknote 1st series (A).png": {
+		"year": null
+	},
+	"note:GEL:100lari.jpg": {
+		"year": null
+	},
+	"note:GEL:1lari.jpg": {
+		"year": 2002
+	},
+	"note:GEL:2lari.jpg": {
+		"year": 2002
+	},
+	"note:GEL:50 lari.jpg": {
+		"year": 2004
+	},
+	"note:GEL:Upgraded-10-lari.png": {
+		"year": 2019
+	},
+	"note:GHC:2 cedis (1972).jpg": {
+		"year": 1977
+	},
+	"note:GHC:5 cedis (1979).jpg": {
+		"year": 1982
+	},
+	"note:HUF:500 forint.jpg": {
+		"year": 1980
+	},
+	"note:IDR:Indonesia 1968 250s o.jpg": {
+		"value": 2.5,
+		"label": "2½ rupiah"
+	},
+	"note:IDR:العمله 176.jpg": {
+		"year": 2022
+	},
+	"note:KRW:Products-16574.jpg": {
+		"year": 2017
+	},
+	"note:LAK:2000 Laotian kip in 2011 Obverse.jpg": {
+		"year": null
+	},
+	"note:LTL:LTU 200 Litu 1997 obv.jpg": {
+		"label": "200 litų"
+	},
+	"note:PLZ:Polish 1000 Zlotych, 1982(obverse).webp": {
+		"year": 1979
+	},
+	"note:PLZ:Polish 10000 Zlotych, 1987(obverse).webp": {
+		"year": 1979
+	},
+	"note:SVC:El Salvador, 1 colon note (a) J1.jpg": {
+		"year": 1979
+	},
+	"note:X-ALF:5 lekë 1926 obv.jpg": {
+		"value": 1.0,
+		"label": "5 lek (1 gold franc)"
+	},
+	"note:X-CLP-1817:10 PESOS SPECIMEN.JPG": {
+		"year": null
+	},
+	"note:X-FRF-1795:France 10000 francs Bonaparte 01.jpg": {
+		"year": 1956
+	},
+	"note:X-LTL-1922:LTU 2 Centas 1922.11 obv.jpg": {
+		"label": "2 centų"
+	},
+	"note:X-RM:100 Reichsmark banknote.jpg": {
+		"year": 1935
+	},
+	"note:X-UYP-1862:1 Peso (Uruguay, 1896).jpg": {
+		"year": null
+	}
+}

@@ -1,5 +1,5 @@
 /**
- * Build-time fallback rate snapshot (README §6.5). The app fetches live rates in the
+ * Build-time fallback rate snapshot (docs/spec.md §6.5). The app fetches live rates in the
  * browser; this snapshot is prerendered into the page and used only when every live
  * provider fails. Refresh it before building a release. There is no scheduled job.
  *

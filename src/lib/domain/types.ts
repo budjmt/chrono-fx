@@ -1,5 +1,5 @@
 /**
- * Core domain types. See README §6.1.
+ * Core domain types. See docs/spec.md §6.1.
  * Everything in `lib/domain` is pure and framework-free.
  */
 
@@ -10,7 +10,7 @@ export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 /** A year, one of its months, or a day of one (in the few months that have daily rates). */
 export type Period = { year: Year; month?: Month; day?: number };
 
-/** Reliability tier, A (official/exact) → D (rough). See README §6.3. */
+/** Reliability tier, A (official/exact) → D (rough). See docs/spec.md §6.3. */
 export type Tier = 'A' | 'B' | 'C' | 'D';
 
 export type Region = 'africa' | 'americas' | 'asia' | 'europe' | 'oceania' | 'international';
@@ -88,9 +88,14 @@ export interface Currency {
 	symbol?: string;
 	/**
 	 * Where the symbol comes from when not Unicode CLDR: Wikidata's unit symbol (P5061) or the
-	 * currency's Wikipedia infobox (`wiki`).
+	 * currency's Wikipedia infobox (`wiki`), or a document that writes amounts with it (`symbolCite`).
 	 */
-	symbolSource?: 'wikidata' | 'wikipedia';
+	symbolSource?: 'wikidata' | 'wikipedia' | 'document';
+	symbolCite?: { citation: string; url: string };
+	/** A second source for the symbol, shown beside `symbolCite` (often its Wikipedia article). */
+	symbolAlso?: { citation: string; url: string };
+	/** For readers: why the symbol is written this way, e.g. where it differs from Wikipedia's. */
+	symbolNote?: string;
 	/**
 	 * A sign too new for common fonts (U+20C1 onwards: the Saudi riyal's ⃁), drawn by the app's
 	 * own font from its picture on Commons (`credit`), which Wikidata links to the sign.
@@ -100,12 +105,15 @@ export interface Currency {
 		credit: number;
 		/** The first year it was in use; before it, `symbol` (ر.س. for the riyal before 2025). */
 		since?: Year;
+		/** Its own space rule beside amounts, where it differs from `notation` (the dirham's ⃃ 5). */
+		space?: boolean;
 	};
 	/**
 	 * Symbols in daily use before the current one, oldest first, each until its last year: the
 	 * lira's YTL to 2008 and TL to 2011, before ₺. No `symbol`: none was in common use.
 	 */
-	symbolsBefore?: { until: Year; symbol?: string }[];
+	/** `space`: that symbol's own space rule beside amounts, where it differs from `notation`. */
+	symbolsBefore?: { until: Year; symbol?: string; space?: boolean }[];
 	/** How amounts are written; what's absent follows the reader's locale. */
 	notation?: Notation;
 	/**
@@ -138,7 +146,7 @@ export interface Currency {
 	/** Undefined means the currency is still current. */
 	validTo?: Year;
 	kind: CurrencyKind;
-	/** Which price index applies (README §4.2). */
+	/** Which price index applies (docs/spec.md §4.2). */
 	economy?: EconomyId;
 	/** The economy is a stand-in (e.g. the largest member of a currency union). */
 	economyProxy?: boolean;
@@ -162,7 +170,7 @@ export interface Currency {
 }
 
 /**
- * A currency's primary icon (README I1, D10), one cell of the catalog's sprite. Shown with the
+ * A currency's primary icon (docs/spec.md I1, D10), one cell of the catalog's sprite. Shown with the
  * generated glyph badge, and always next to the code and name (I2).
  */
 export interface CurrencyIcon {
@@ -211,7 +219,7 @@ export interface ImageCredit {
 	licenseUrl?: string;
 }
 
-/** Predecessor → successor (README §6.1). Cited per link (§6.3). */
+/** Predecessor → successor (docs/spec.md §6.1). Cited per link (§6.3). */
 export interface LineageLink {
 	from: CurrencyId;
 	to: CurrencyId;
@@ -269,7 +277,7 @@ export interface AnnualSeries {
 	breaks?: Year[];
 }
 
-/** Historical data (README §5.3 "core"), loaded on demand when a year is pinned. */
+/** Historical data (docs/spec.md §5.3 "core"), loaded on demand when a year is pinned. */
 export interface History {
 	version: string;
 	generatedAt: string;
@@ -324,7 +332,7 @@ export interface Monthly {
 	days?: Record<CurrencyId, DailySeries>;
 }
 
-/** A run of years in which prices kept more than doubling (README §6.4). */
+/** A run of years in which prices kept more than doubling (docs/spec.md §6.4). */
 export interface InflationEpisode {
 	economy: EconomyId;
 	from: Year;
@@ -438,7 +446,7 @@ export interface RateSnapshot {
 	sources: Source[];
 }
 
-/** A single step in a calculation path (README §4.2, F5). */
+/** A single step in a calculation path (docs/spec.md §4.2, F5). */
 /**
  * One run of data a step rests on (a series segment, or a current rate), so the UI can say why
  * the step has its rating: which source, which years, which adjustment.
@@ -528,7 +536,7 @@ export type Step =
 
 /**
  * Inflate then convert, convert then inflate, or through the reference economy's prices
- * (REFERENCE in convert.ts), for when neither side's own can be followed (README §4.2).
+ * (REFERENCE in convert.ts), for when neither side's own can be followed (docs/spec.md §4.2).
  */
 export type ConversionMethod = 'itc' | 'cti' | 'ref';
 

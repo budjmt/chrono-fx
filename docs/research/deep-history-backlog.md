@@ -1,0 +1,227 @@
+# Deep-history backlog: back to Rome (opened 2026-12-05)
+
+Goal: **an unbroken chain from today back to at least 211 BC** (the first denarius). For every year in that span,
+at least one currency in the catalog is valid, and it converts to today by some method (cited links, prices, or a
+bullion bridge), with a rating. Every gap that remains is stated, not papered over.
+
+This is M5 (spec §M5, D2). The rules don't change: every value in `curation.ts`, `overrides.ts` or
+`older-currencies.ts` carries a citation with a verbatim quote, checked by `pnpm data:citations`
+([sourcing-guide.md](sourcing-guide.md)). The dates, weights and sources below are **leads, from the literature, not
+yet checked**; each one needs its quote before it enters the data.
+
+## Where we are
+
+- **Earliest currencies:** Portuguese real (1430), Dutch guilder (1434), pound sterling (1489, which is the first
+  pound coin, not the unit's start), Ottoman kuruş (1688), the imperial ruble (1704).
+- **Earliest prices:** Great Britain and the Netherlands from 1499, Spain from 1500 (Clio Infra, C); Norway 1665,
+  Portugal 1672, the US 1720.
+- **Earliest exchange rates:** 1789–1794 (GBP, USD, NLG, the kuruş).
+- **So nothing converts before 1499**, and nothing converts _between countries_ before about 1790.
+
+## 1. Engineering first (blocks everything before 1000)
+
+- [ ] **Years before 1000 and BC.** `Year` is a number, but several places assume four digits:
+      `lineage.ts:18` (`^(\d{4})-…`), `catalog.ts:45` and `currency-links.ts:90` (the `(1817–1960)` suffix), URL
+      parsing of `fromYear`/`toYear`, the slider, and every formatter of a year. Decide the convention (astronomical
+      years internally, so 1 BC = 0 and 44 BC = −43; shown as "44 BC") and test the 1 BC → AD 1 boundary.
+- [ ] **Sparse series.** `AnnualSeries` is a dense array with `null` gaps. Two thousand years of mostly empty values
+      is wasteful, and ancient data comes as points ("wheat at 8 drachmas an artaba, c. AD 150") or periods. Add
+      anchor points with a span ("c. 150, ±25 years") and a rule for between them: interpolate, or refuse, with a rating.
+- [ ] **A rating below D: `E` (order of magnitude).** A Roman price converted to today is right to within a factor
+      of 2 or 3 at best, and coarse conversions are acceptable (decided 2026-12-05) as long as they say so. Add `E` to
+      `Tier`, with its own badge and wording, and show a range beside the figure ("about £15, between £8 and £25")
+      where the sources give one. Everything marked (E) below is expected to rate `E`: a weight of metal and a few
+      prices, not a series.
+- [ ] **Methods for deep time.** CPI chaining across 2,000 years means little. Add the bridges the spec plans
+      (§6.1 `hub`, open question 2) as methods the user picks and the explanation names:
+  - [ ] **Silver weight:** amount → grams of silver (the coin's or unit's content that year) → today's silver price.
+  - [ ] **Gold weight:** the same through gold, with the gold:silver ratio by period.
+  - [ ] **Wheat (or barley, or rice):** what the amount bought in grain then, priced in grain today.
+  - [ ] **Labour:** days of an unskilled worker's wage then and now (Scheidel's wheat wages; Allen's welfare
+        ratios). Already a post-v1 idea; deep time needs it most, because it answers "how much was this to a person".
+- [ ] **Units of account vs coins.** Medieval money was a unit (the pound of 240 pence) whose silver changed with each
+      coinage. Model the unit as the currency, with a silver-content series (grams per unit, per year or per coinage)
+      as its own series beside `fx` and `cpi`.
+- [ ] **Economies that aren't countries.** The Roman Empire, the Carolingian realm, Byzantium, the caliphates. `issuers`
+      and `economy` take ISO territories; add `X-` regions (spec M5: "region-based economies"), with the modern
+      territories they covered for search.
+- [ ] **(Deferred, §5) Priced items, not just currencies.** Tulip bulbs, a modius of wheat, a legionary's year: things with a price in a
+      currency at given dates, entered as "1 item" and converted through that currency. A small catalog kind of its own,
+      so commodities that were never money can be added without pretending they were.
+- [ ] **Packs.** Keep `core/history.json` modern; deep history loads as era packs (spec M5, M4's pack plumbing).
+- [ ] **Golden tests** (M5 exit): reference conversions from published estimates, e.g. a denarius as a day's wage
+      (Matthew 20:2 is the cliché; Scheidel and Rathbone give data), Diocletian's Edict prices, a florin of 1300,
+      £1 of 1300 by Clark's index.
+
+## 2. The spine, newest to oldest
+
+One unbroken line, the shortest route to Rome. **Pound sterling → (bullion bridge) → Carolingian denier → Merovingian
+denier → late Roman solidus and nummus → denarius.** The £sd system is itself the Carolingian _libra, solidus,
+denarius_, so the names carry through even where no legal ratio does.
+
+### 2.1 Pound sterling, 1209–1499: prices
+
+- [ ] **Bank of England, _A Millennium of Macroeconomic Data_** (Open Government Licence): English CPI from 1209
+      (Clark's), with wages, silver and gold prices. Replaces Clio Infra's 1499–1660 (C) and goes back 290 years.
+      Check the licence's attribution wording and whether the spreadsheet can be fetched.
+- [ ] **Move GBP's start** from 1489 to the unit's start (a pound of 240 pence was a unit of account from the
+      Anglo-Saxon period); cite it. The sovereign of 1489 becomes a note.
+- [ ] Cross-check with Thorold Rogers, _A History of Agriculture and Prices in England_ (1259–1793, public domain)
+      and Farmer's chapters in _The Agrarian History of England and Wales_ vols II–III.
+
+### 2.2 Exchange rates before 1790 (so other countries join the spine)
+
+- [ ] **Spufford, _Handbook of Medieval Exchange_** (Royal Historical Society, 1986): quoted rates between medieval
+      currencies, 12th–15th century. The main source for 1200–1500. Check reuse terms.
+- [ ] **Denzel, _Handbook of World Exchange Rates, 1590–1914_** (2010; spec §6.2). Print.
+- [ ] **Allen–Unger Global Commodity Prices database**: prices in grams of silver for dozens of cities from the
+      13th century, with the silver content of each money. Gives the bullion bridge for many currencies at once.
+      Check licence.
+- [ ] Clio Infra's "Silver content of currencies" (CC0, if as the others) for the grams-per-unit series.
+
+### 2.3 English penny, c. 780–1209: silver and sparse prices
+
+- [ ] **Currency:** the penny (Offa's broad penny, c. 780s; earlier sceattas), with the pound and shilling as units.
+      Silver content by coinage from Martin Allen, _Mints and Money in Medieval England_ (2012) and Mayhew,
+      _Sterling: The History of a Currency_.
+- [ ] **Prices:** none continuous. Points from law codes (e.g. Æthelstan's values of livestock), Domesday (1086),
+      and Farmer's 12th-century prices. Rated D or range.
+- [ ] **Join to 1209** through the silver bridge, and test that bridge against the first decades of Clark's index.
+
+### 2.4 Carolingian and Frankish deniers, c. 670–c. 900
+
+- [ ] **Merovingian silver denier** (from about the 670s), **Pepin's reform (755)**, **Charlemagne's (c. 793–794)**:
+      the heavier denier, 240 to the pound and 12 to the solidus of account. Sources: Grierson and Blackburn,
+      _Medieval European Coinage_ vol. 1 (1986).
+- [ ] **Prices:** the Capitulary of Frankfurt (794) fixed grain and bread prices in deniers; the Edict of Pîtres
+      (864). Points, rated D.
+- [ ] **Links:** to the English penny (Offa followed the Frankish model) and to the French denier, and so the
+      **livre tournois** (2.6) and the Italian lira. By silver, not by law.
+
+### 2.5 Late Roman and early Byzantine gold, 309–c. 700
+
+- [ ] **Solidus** (Constantine, c. 309/312, 72 to the Roman pound), kept to the 11th century: the
+      steadiest coin of the whole span, so the gold bridge is strong here. Hendy, _Studies in the Byzantine
+      Monetary Economy c. 300–1450_ (1985).
+- [ ] **Merovingian gold** (solidus and tremissis, 5th–7th century), which leads to the silver denier.
+- [ ] **Prices:** wheat in solidi from Egyptian papyri and the codes (e.g. "solidus per x modii"); Morrisson and
+      Cheynet, "Prices and wages in the Byzantine world" (_Economic History of Byzantium_, 2002).
+
+### 2.6 Diocletian and the 3rd-century collapse, 215–309
+
+- [ ] **Antoninianus** (215) and its debasement to a few percent silver by 270; Aurelian's reform (274);
+      Diocletian's reform (294) and the **denarius communis** as unit of account.
+- [ ] **Diocletian's Edict on Maximum Prices (301)**: hundreds of prices in denarii, and the currency edict
+      that doubled face values the same year. The best single price list of antiquity.
+- [ ] **A high-inflation episode** (spec §6.4): prices in Egypt rose many times over the 3rd and 4th centuries
+      (Rathbone). Same treatment as the modern ones: rated D, with stable years before.
+
+### 2.7 Denarius, 211 BC–AD 215
+
+- [ ] **Currency:** the denarius (c. 211 BC, 10 asses, retariffed to 16 c. 141 BC), the sestertius (¼ denarius,
+      the usual unit of account), the as; the aureus (25 denarii under Augustus). Sub-units for F10.
+- [ ] **Silver content by emperor:** Walker, _The Metrology of the Roman Silver Coinage_ (BAR, 1976–78); Butcher and
+      Ponting, _The Metallurgy of Roman Silver Coinage_ (2014). Nero's reform (64) is the first big step.
+- [ ] **Prices:** wheat in Roman Egypt (Rathbone, "Prices and price formation in Roman Egypt", 2009); Duncan-Jones,
+      _The Economy of the Roman Empire_ and _Money and Government in the Roman Empire_; Temin, _The Roman Market
+      Economy_ (2013); Harl, _Coinage in the Roman Economy, 300 BC to AD 700_ (1996). Points, D or range.
+- [ ] **Wages:** legionary pay (225 denarii a year under Augustus, raised by Domitian and Severus), and Scheidel's
+      wheat wages ("Real wages in early economies", _JESHO_ 2010).
+
+### 2.8 Stretch: Roman bronze before the denarius
+
+- [ ] **Aes grave and the as** (early 3rd century BC). Thin data; only worth it if 2.7 is solid.
+
+## 3. Parallel chains (after the spine)
+
+Each joins the spine by the bullion bridge and gives a second, independent line, which is the best check on the first.
+
+| Chain                                                                           | Links to today                                                                                      | Leads                                                                                                                                                                                            | Priority                                                                                    |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| **Livre tournois** (c. 1203–1795)                                               | Franc germinal at 1 franc = 1 livre 3 deniers (80:81), a cited legal ratio to `X-FRF-1795`          | French prices: Hoffman et al. (GPIH); d'Avenel (with care)                                                                                                                                       | High: a legal link, and Paris prices are good                                               |
+| **Venetian ducat (1284) and lira; Florentine florin (1252)**                    | Italian lira 1862 (`ITL`) via the Austrian lira or the Sardinian lira                               | Lane and Mueller, _Money and Banking in Medieval and Renaissance Venice_ (1985); Malanima's Italian prices 1250–1860                                                                             | High: the spec's own example is a ducat of 1500                                             |
+| **Spanish maravedí and real; real de a ocho (1497)**                            | US dollar (Coinage Act 1792, "the value of a Spanish milled dollar"), the Mexican peso, the peseta  | Hamilton, _American Treasure and the Price Revolution_ (1501–1650) and his Valencia, Aragon and Navarre volume (1351–1500)                                                                       | High: links three current currencies                                                        |
+| **Pound Scots** (to 1707)                                                       | GBP at 12:1 (Act of Union)                                                                          | Gibson and Smout, _Prices, Food and Wages in Scotland 1550–1780_                                                                                                                                 | Medium: an exact legal ratio                                                                |
+| **Rhenish gulden and Reichstaler**                                              | `X-DET`, `X-AHG`                                                                                    | Allen–Unger; Metz for Germany                                                                                                                                                                    | Medium                                                                                      |
+| **Ottoman akçe** (c. 1326–1688)                                                 | `X-OTK` (the kuruş was 120 akçe at first; check)                                                    | Pamuk, _A Monetary History of the Ottoman Empire_ (2000) and his Istanbul prices from 1469                                                                                                       | Medium                                                                                      |
+| **Muscovite denga and kopek** (1534 reform)                                     | `X-RUE` (1704)                                                                                      | Mironov's prices                                                                                                                                                                                 | Low                                                                                         |
+| **Mughal rupee** (Sher Shah, 1540s)                                             | INR (1835): about the same weight of silver, so a bullion link                                      | Habib, _The Agrarian System of Mughal India_; the _Ain-i-Akbari_ (1595) price list                                                                                                               | Medium: takes INR back three centuries                                                      |
+| **Japanese ryō and mon** (Tokugawa, 1601)                                       | JPY at 1 yen = 1 ryō (New Currency Act, 1871)                                                       | Osaka rice prices; Miyamoto                                                                                                                                                                      | High: an exact legal ratio                                                                  |
+| **Chinese cash and tael** (wu zhu 118 BC, kaiyuan tongbao 621, Song paper 1024) | `X-CNT` (1843)                                                                                      | Peng Xinwei, _A Monetary History of China_ (rice prices by dynasty); von Glahn, _Fountain of Fortune_                                                                                            | Medium: a second chain to antiquity, by rice                                                |
+| **Byzantine nomisma and hyperpyron** (to 1092, then to the 1350s)               | Venice (the ducat replaced it in the Levant)                                                        | Hendy; Morrisson and Cheynet                                                                                                                                                                     | Medium: joins 2.5 to the Venetian chain                                                     |
+| **Maria Theresa thaler** (1780 restrike; a Conventionsthaler of 1753)           | The Ethiopian birr (1945), and the Austro-Hungarian gulden (`X-AHG`, 2 gulden to the thaler; check) | Silver content fixed since 1780; rates to the birr and the rupee in Red Sea and Aden trade; Tschoegl, "Maria Theresa's thaler: a case of international money" (_Eastern Economic Journal_, 2001) | Medium: a trade coin used across Ethiopia, Arabia and East Africa into the mid-20th century |
+| **Islamic dinar and dirham** (Abd al-Malik's reform, 696–697)                   | the akçe, Mamluk and Safavid coins (`X-IRQ`)                                                        | Ashtor, _Histoire des prix et des salaires dans l'Orient médiéval_ (1969)                                                                                                                        | Low: hard to join to today                                                                  |
+
+## 4. Other ancient currencies: worth adding?
+
+Nothing is ruled out (2026-12-05): coarse, `E`-rated conversions are welcome where better data is missing. Verdicts use four tests: a known metal content or a stated ratio to a neighbour; some prices; a quotable source; and
+whether people ask about it.
+
+| Currency                                                   | Era                          | Data                                                                                                                                                                      | Verdict                                                                                               |
+| ---------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Athenian drachma** (6 obols; mina = 100, talent = 6,000) | c. 510–c. 100 BC             | Silver well known; wages and prices in Loomis, _Wages, Welfare Costs and Inflation in Classical Athens_ (1998); Scheidel's wheat wages                                    | **Add.** Asked about constantly (talents in the Bible and the histories); good data for 5th–4th c. BC |
+| **Babylonian silver shekel** (≈ 8.3 g; 60 to the mina)     | c. 2100–100 BC, by weight    | Laws of Eshnunna and of Hammurabi (prices and wages in silver and barley); the astronomical diaries' prices for Babylon, 385–61 BC (van der Spek et al., an open dataset) | **Add, by weight.** The longest and densest ancient price series there is                             |
+| **Persian daric and siglos**                               | c. 520–330 BC                | Weights known; ratio 20 sigloi to the daric                                                                                                                               | **Maybe:** joins the shekel and the drachma, little else                                              |
+| **Ptolemaic drachma** (silver, then copper)                | 305–30 BC                    | Copper inflation in the papyri; von Reden, _Money in Ptolemaic Egypt_ (2007)                                                                                              | **Maybe:** an inflation episode, hard units                                                           |
+| **Egyptian deben** (a weight of copper, later silver)      | New Kingdom, c. 1550–1070 BC | Janssen, _Commodity Prices from the Ramessid Period_ (1975), Deir el-Medina                                                                                               | **Maybe:** good prices, a unit of account rather than coin                                            |
+| **Lydian electrum stater**                                 | c. 630–550 BC                | The first coins; gold:silver mix varies                                                                                                                                   | **Maybe:** by weight of gold and silver (E)                                                           |
+| **Seleucid, Parthian and Sasanian drachms**                | 312 BC–AD 651                | Weights; few prices                                                                                                                                                       | **Maybe:** by silver weight, joined to the drachma (E)                                                |
+| **Carthaginian shekel; Celtic staters**                    | 4th–1st c. BC                | Few prices                                                                                                                                                                | **Maybe:** by weight (E)                                                                              |
+| **Mauryan and Kushan coins; Gupta dinar**                  | 3rd c. BC–6th c. AD          | Weights; prices rare                                                                                                                                                      | **Maybe:** by weight; joins the rupee chain (3) once it exists (E)                                    |
+| **Qin ban liang, Han wu zhu**                              | 221 BC on                    | Rice and grain prices in Peng                                                                                                                                             | **Add** as the start of the Chinese chain (3)                                                         |
+| **Aksumite gold**                                          | 3rd–7th c.                   | Very few prices                                                                                                                                                           | **Maybe:** by gold weight against the solidus (E)                                                     |
+
+## 5. Commodities and commodity money (deferred 2026-12-05)
+
+**Deferred,** except gold and silver: no other commodity as something to convert from or to (wheat, priced items
+such as tulips or an acre of land, commodity money). **In scope (2026-12-05):** `XAU` and `XAG` (5.1). **Still needed now:** the series the spine
+uses internally as bridges, under §1 Methods and §2: silver and gold prices, the gold:silver ratio, grain prices and
+wages. The notes below are kept for when this is picked up.
+
+Two different things: **measures** (gold, silver, wheat, wages), which every deep conversion needs as a bridge or a
+result, and **commodity money** (cowries, cacao), which people ask about and which can sometimes be joined to a currency.
+
+### 5.1 Measures
+
+- [ ] **In scope: gold and silver as currencies** (`XAU`, `XAG`, already ISO 4217 codes; the current-rate feeds quote them).
+      A troy ounce of either becomes something to convert from and to, and the bullion bridge uses the same series.
+      Long-run prices: the Bank of England's millennium data. (MeasuringWorth's gold price from 1257 is validation only,
+      as now.) Gold:silver ratio by period, which also links the gold and silver spines (2.5, 2.4).
+- [ ] **Wheat** (and barley for Mesopotamia, rice for China and Japan) as a measure: "what it bought in grain". The
+      common denominator from Babylon to today. Today's price: FAO or the World Bank's commodity prices ("Pink Sheet").
+- [ ] **A day's unskilled wage** (§1, Methods).
+- [ ] **Copper:** only as the bridge for bronze coins (the as, Chinese cash, the deben). Not as a result.
+
+### 5.2 Commodity money: evaluated
+
+| Commodity                                                                                                                                                                                    | Where and when                                                                       | Joins a currency?                                                                                                                                                                                                                                                                                                                                                                                                      | Verdict                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Cowrie shells**                                                                                                                                                                            | Shang China; Indian Ocean; West Africa to the early 20th c.                          | Yes: Hogendorn and Johnson, _The Shell Money of the Slave Trade_ (1986), give cowries per pound sterling over the 18th–19th c.                                                                                                                                                                                                                                                                                         | **Add**, with care in the notes about the trade they financed                                                         |
+| **Manillas** (brass bracelets)                                                                                                                                                               | West Africa, 15th c. to 1949                                                         | Yes: redeemed for British West African pounds in 1948–49, at stated rates                                                                                                                                                                                                                                                                                                                                              | **Add**: a legal exit to a currency already in the catalog                                                            |
+| **Cacao beans**                                                                                                                                                                              | Aztec and colonial Mexico                                                            | A Tlaxcala price list of 1545 (Nahuatl) gives prices in beans; colonial rates in reales                                                                                                                                                                                                                                                                                                                                | **Add**: well documented and often asked about                                                                        |
+| **Tobacco** (Virginia, Maryland)                                                                                                                                                             | 1619–18th c., legal tender and tobacco notes                                         | Yes: statutes rate it in shillings                                                                                                                                                                                                                                                                                                                                                                                     | **Add** as a colonial unit, joined to the colonial pounds                                                             |
+| **Wampum**                                                                                                                                                                                   | New England, legal tender c. 1637–1661                                               | Yes: Massachusetts rated beads per penny (check the years and rates)                                                                                                                                                                                                                                                                                                                                                   | **Add** if the statutes can be quoted                                                                                 |
+| **Made Beaver** (Hudson's Bay Company)                                                                                                                                                       | 18th–19th c. unit of account                                                         | Yes: the company's standards of trade                                                                                                                                                                                                                                                                                                                                                                                  | **Maybe:** documented, narrow                                                                                         |
+| **Vaðmál and the cow-value (kúgildi)**                                                                                                                                                       | Iceland, from the Grágás law                                                         | Law gives equivalences in silver and cloth                                                                                                                                                                                                                                                                                                                                                                             | **Maybe**                                                                                                             |
+| **Cattle** (Homeric oxen)                                                                                                                                                                    | Iliad: armour worth 100 oxen against 9                                               | No money to join                                                                                                                                                                                                                                                                                                                                                                                                       | **Maybe:** through early Roman fines restated in asses (an ox at 100 asses, a sheep at 10; check) (E)                 |
+| **Salt**                                                                                                                                                                                     | "Salary" etymology is mostly folk tale; salt bars in Ethiopia (amole) to the 20th c. | Ethiopian amole has some rates to the Maria Theresa thaler                                                                                                                                                                                                                                                                                                                                                             | **Maybe:** the amole, by its rates to the Maria Theresa thaler (E)                                                    |
+| **Tulip bulbs** (and, by the same route, **an acre of land** per region: English farmland from Clark 2002, US farmland from the USDA, a Roman iugerum from Columella; never one global acre) | Dutch Republic, the mania of 1634–37 and after                                       | Already priced in guilders (`NLG`, prices from 1499), so a bulb converts once it has a price: Thompson, "The tulipmania: fact or artifact?" (_Public Choice_, 2007) indexes the contract prices; Garber, _Famous First Bubbles_ (2000) and Goldgar, _Tulipmania_ (2007) give single sales and later prices. Contracts of 1637 were mostly never paid (Haarlem let buyers settle for a small fraction; check the share) | **Add** as priced items, not money: "a Semper Augustus bulb, 1637" → guilders → today, rated D for the mania's prices |
+| **Hacksilver** (Viking)                                                                                                                                                                      | 9th–11th c., by weight                                                               | Silver weight only                                                                                                                                                                                                                                                                                                                                                                                                     | **Maybe:** the silver measure under its Norse weights (the eyrir) (E)                                                 |
+| **Rai stones** (Yap)                                                                                                                                                                         | Prices not quantifiable                                                              | No                                                                                                                                                                                                                                                                                                                                                                                                                     | **Maybe:** an entry that explains why no figure is possible; nothing to convert                                       |
+| **Tea bricks, iron bars, Katanga crosses, Kissi pennies**                                                                                                                                    | 19th–20th c.                                                                         | Scattered                                                                                                                                                                                                                                                                                                                                                                                                              | **Maybe:** where a colonial rate to a currency can be quoted (E)                                                      |
+
+## 6. Order of work
+
+1. §1 years before 1000 and BC; ranges; sparse series. Nothing ancient can ship without them.
+2. `XAU` and `XAG` (5.1), with the Bank of England's silver and gold prices and the gold:silver ratio: useful on
+   their own, and the bullion bridge.
+3. 2.1: Clark's English index to 1209. Biggest gain for the least work.
+4. 2.2: Allen–Unger and Clio Infra's silver contents; then the livre tournois, ducat, Spanish real and ryō (legal links).
+5. 2.7 then 2.6: the denarius and Diocletian, with wheat and wages. The end the user cares about.
+6. 2.5, 2.4, 2.3: fill the middle (gold solidus, Frankish denier, English penny). At this point the chain is unbroken.
+7. 4: the drachma and shekel.
+8. The maybes in 4, rated `E`, as data turns up: none of them blocks continuity.
+9. Deferred: the rest of §5 and priced items (other commodities, tulips, land).
+
+**Continuity check to add to `pnpm data:validate`:** for each year from −210 to today, list the currencies valid that
+year that convert to today by any method; fail if a year has none.

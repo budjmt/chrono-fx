@@ -17,7 +17,7 @@ improvements.
 The app converts money between currencies and across time, with cited sources, reliability tiers
 (A Official, B Secondary, C Uncertain, D Rough) and an explanation of each step. Start by reading:
 
-- `README.md`: §4 functional requirements (U3 locale formatting, S1–S6 picker, F5–F9), §6.3 tiers,
+- `docs/spec.md`: §4 functional requirements (U3 locale formatting, S1–S6 picker, F5–F9), §6.3 tiers,
   and the decisions.
 - `src/routes/+page.svelte`, and the components in `src/lib/components/` (CurrencyPicker,
   ConversionSide, YearPin and PinButton, Explanation, References, primitives).
@@ -52,7 +52,7 @@ dark colour scheme.
    order in other languages, sentences built from fragments, units embedded in prose, and
    identifiers (`X-RM`, codes) exposed to users. Suggest an extraction approach suited to
    SvelteKit (e.g. ICU MessageFormat), without implementing it.
-4. **Documentation.** Whether `README.md` and the research doc explain locale behaviour,
+4. **Documentation.** Whether `README.md`, `docs/spec.md` and the research doc explain locale behaviour,
    terminology (redenomination, par value, proxy economy) and caveats clearly for an international
    audience, and where a glossary would help.
 5. **General i18n improvements.** Suggestions beyond accuracy: locale-aware defaults (currency

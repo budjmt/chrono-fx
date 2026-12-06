@@ -1,6 +1,6 @@
 // Pick one Commons file per denomination for each currency's banknotes and coins.
 // node select.mjs catalog.json → picks.json (+ summary on stdout)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 const DATA = new URL('../../.cache/pictures/', import.meta.url);
 
 const catalog = JSON.parse(readFileSync(process.argv[2], 'utf8'));
@@ -10,6 +10,15 @@ const { names, currencyCats } = JSON.parse(
 );
 const NOW = 2026;
 const SUBUNITS = JSON.parse(readFileSync(new URL('subunits.json', DATA), 'utf8'));
+/** Pictures the reviews found wrong (docs/currency-verdicts*.json), as "kind:currency:file". */
+const rejected = new Set(
+	['currency-verdicts.json', 'currency-verdicts-new.json']
+		.map((f) => new URL(`../../docs/${f}`, import.meta.url))
+		.filter((f) => existsSync(f))
+		.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')))
+		.filter((v) => v.verdict === 'wrong')
+		.map((v) => v.id)
+);
 const clean = (w) =>
 	w
 		.replace(/<!--.*$/, '')
@@ -175,7 +184,12 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function denomination(text, words, subs) {
 	// "1000 kwanzas", "1,000 Kwanzas", "5-shilling", "½ penny"
-	const t = text.replace(/_/g, ' ');
+	const t = text
+		.replace(/_/g, ' ')
+		// "1-2 penny" is a halfpenny, "2-1-2 piastres" two and a half: neither is 2.
+		.replace(/\b(\d)-1-2(?=\s)/g, '$1.5')
+		.replace(/\b1-2(?=\s)/g, '½')
+		.replace(/\b1-4(?=\s)/g, '¼');
 	const NUM = '(\\d[\\d.,\\s]*\\d|\\d|½|¼)(\\s*-?\\s*)';
 	const tryUnits = (ws, per, minor) => {
 		if (!ws.length) return undefined;
@@ -329,9 +343,19 @@ for (const c of currencies) {
 	for (const f of pool.values()) {
 		if (!isFree(f.license)) continue;
 		let kind = kindOf(f);
-		// A near-square picture is a single coin, whatever its categories say.
-		if (kind === 'note' && f.w && f.h && f.w / f.h < 1.25 && f.h / f.w < 1.25) kind = 'coin';
-		if (!kind || !need[kind]) continue;
+		// A near-square picture filed under banknotes is a single coin only when something says so:
+		// most are a note's two sides, one above the other.
+		if (
+			kind === 'note' &&
+			f.w &&
+			f.h &&
+			f.w / f.h < 1.25 &&
+			f.h / f.w < 1.25 &&
+			/\bcoins?\b|moneda|münze|munze|pièce|\bmoeda/i.test(`${f.title} ${f.cats.join(' ')}`)
+		)
+			kind = 'coin';
+		if (!kind || !need[kind] || rejected.has(`${kind}:${c.id}:${f.title.replace(/^File:/, '')}`))
+			continue;
 		// Filed under several countries (a Yugoslav note under Croatia, Serbia, …): only its own category counts.
 		const where = countriesOf.get(f.title);
 		if (!f.own && where && where.size > 1) continue;

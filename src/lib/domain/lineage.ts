@@ -1,5 +1,5 @@
 /**
- * Currency lineage graph (README §4.2, F6): which currency was in use when, and the fixed
+ * Currency lineage graph (docs/spec.md §4.2, F6): which currency was in use when, and the fixed
  * ratios between predecessors and successors.
  */
 import { monthNumber, yearOf, type When } from './period.js';

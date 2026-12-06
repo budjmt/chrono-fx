@@ -1,5 +1,5 @@
 /**
- * Live current rates, fetched from the browser (README §6.5, D6):
+ * Live current rates, fetched from the browser (docs/spec.md §6.5, D6):
  * Frankfurter → fawazahmed0 (only if Frankfurter fails or lacks a currency) → the snapshot
  * bundled at build time, per currency.
  */

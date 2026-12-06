@@ -1,6 +1,6 @@
 /**
  * Where each source is used, and how much confidence the app gives it, for the Sources panel
- * (README §6.3). Lineage citations get their context from the links themselves.
+ * (docs/spec.md §6.3). Lineage citations get their context from the links themselves.
  */
 import type { SourceId, Tier } from '#lib/domain/types.js';
 
@@ -86,7 +86,7 @@ export const CONTEXT: Record<
 		tierNote:
 			'C for official rates under exchange controls (the market rate differed); D in years when prices more than doubled.',
 		context:
-			'First choice for annual exchange rates from 1960. Its figures for Brazil 1960–1993 are 19% too high and are scaled back.'
+			'First choice for annual exchange rates from 1960. Its figures for Brazil 1960–1993 are 19% too high: Brazil’s central bank is used instead.'
 	},
 	'wb-dec-fx': {
 		group: 'fx',
@@ -189,6 +189,12 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'Average rates for countries and years the other databases leave out: Yugoslavia 1970–1989, the Soviet Union, Czechoslovakia, Albania, Mongolia, Cambodia, South Yemen, Cuba, North Korea, Somalia, Djibouti 1970–1976, and the latest years for a few others. Official rates of currencies that couldn’t be freely exchanged are rated C or D.'
+	},
+	'bcb-fx': {
+		group: 'fx',
+		tier: 'A',
+		context:
+			'Brazil’s official yearly average rate for 1960–1994, in the currency of each year. Used instead of the World Bank’s and the IMF’s, which are 19% too high for those years.'
 	},
 	'oenb-dinar': {
 		group: 'fx',

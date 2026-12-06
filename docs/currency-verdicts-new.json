@@ -1,0 +1,2307 @@
+[
+	{
+		"id": "coin:ARM:10 Peso Moneda Nacional A-B 1950.jpg",
+		"verdict": "wrong",
+		"note": "A banknote filed as a coin."
+	},
+	{
+		"id": "coin:ARM:5 Peso Moneda Nacional A-B 1950.jpg",
+		"verdict": "wrong",
+		"note": "A banknote filed as a coin."
+	},
+	{
+		"id": "coin:ARM:50 Centavos Moneda Nacional A-B 1950.jpg",
+		"verdict": "wrong",
+		"note": "A banknote filed as a coin."
+	},
+	{
+		"id": "coin:ARM:50 peso Moneda Nacional 1964 A.jpg",
+		"verdict": "wrong",
+		"note": "A banknote filed as a coin."
+	},
+	{
+		"id": "coin:BRB:100-cruzeiros-novos-1985-anverso.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BRE:100 Cruzeiros BRE de 1992.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRZ:2 Cruzeiros BRZ de 1945.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BRZ:5-cruzeiros-1943-anverso.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:BTN:1ngultrum.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:BYR:1 ruble Belarus 2009 obverse.png",
+		"verdict": "wrong",
+		"note": "Dated 2009 but put into circulation on 1 July 2016 for the new ruble (BYN)."
+	},
+	{
+		"id": "coin:BYR:2 roubles of Belarus (reverse).png",
+		"verdict": "wrong",
+		"note": "Dated 2009 but put into circulation on 1 July 2016 for the new ruble (BYN)."
+	},
+	{
+		"id": "coin:CAD:1953 Canada Silver 50 Cents – Obverse.png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:CAD:1977 Canada 10 cents (5198403999).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CAD:5 dollars coin shaped in flower, Mosaïcanada 2017.jpg",
+		"verdict": "wrong",
+		"note": "Photo of a flower bed made to look like a coin."
+	},
+	{
+		"id": "coin:CAD:Canadian 25 cents 1973.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:CAD:Monnaie - Canada, Victoria, 1 cent, Heaton, 1858 - btv1b113375090 (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:CAD:Monnaie - Canada, Victoria, 5 cents, Heaton, 1858 - btv1b11337504r (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:EEK:5 krooni 1993 Mita.jpg",
+		"verdict": "wrong",
+		"note": "A close-up of part of the coin."
+	},
+	{
+		"id": "coin:EUR:1 Cent Euro 2026.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:EUR:1-2-5 cent de.jpg",
+		"verdict": "ok",
+		"note": "Shows the national side (Germany) without the value."
+	},
+	{
+		"id": "coin:EUR:50 euro cent coin with European Union flag.jpg",
+		"verdict": "wrong",
+		"note": "A computer-made illustration."
+	},
+	{
+		"id": "coin:EUR:Moneda 10 euros España 2016.jpg",
+		"verdict": "ok",
+		"note": "Collector coin."
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, Charles Ier d'Angleterre, 1-2 pound, 1642 - btv1b11310144v (1 of 2).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, George III, 1-2 penny, 1812 - btv1b11310036z (2 of 2).jpg",
+		"verdict": "wrong",
+		"note": "A private halfpenny token (1812), not a coin of the realm."
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, George III, 1-4 penny, 1806 - btv1b11310031q (2 of 2).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, George III, 4 pence, 1800 - btv1b113099884 (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, George III, 5 pounds, 1820 - btv1b11310037d (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:GBP:Monnaie - Royaume-Uni, Guillaume IV d'Angleterre, 2 pence, 1831 - btv1b11310098b (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Gold proof of the Maundy twopence; the side shown has no value."
+	},
+	{
+		"id": "coin:GHC:Münze Ghana Muschel 1991 Steel 20 cedis coin showing a cowrie shell.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:HTG:Monnaie - Haïti, 1 gourde, 1881 - btv1b11336940s (1 of 2).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:IDR:1970 Indonesia 5 Rupiah (30159738908).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:KGS:KG-2015-CuNi-5som-Kyzkuumai-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:LBP:Lebanon-2-1-2-piastres-1955.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LKR:5 Rupees of Ceylon - 1957.png",
+		"verdict": "ok",
+		"note": "Commemorative coin (2,500 years of Buddhism)."
+	},
+	{
+		"id": "coin:LKR:Colonial coin Ceylon (Sri Lanka) 10 cents 1944 (A).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:LTL:LT-2013-25litai-Sąjūdis-b.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:LTL:Tytuvenai Architectural Ensemble 50Litas Aversum.jpg",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:LUF:100 Francs - Jean of Luxemburg 1964.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LVL:1Lats pinecone.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LVL:2Lati 1999.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:LVL:LV-1993-100latu-Statehood-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:LVL:LV-1996-10latu-Crex-a.png",
+		"verdict": "ok",
+		"note": "Commemorative or collector coin."
+	},
+	{
+		"id": "coin:LVL:Old 5 lats obverse.jpg",
+		"verdict": "wrong",
+		"note": "Dated 1931: a coin of the first lats (1922-40), not the 1993-2013 lats."
+	},
+	{
+		"id": "coin:LVL:T.Zalkalns 20-lati- Latvia 2008. Obverse.png",
+		"verdict": "ok",
+		"note": "Commemorative coin; the side shown has no value."
+	},
+	{
+		"id": "coin:MXP:1 peso de México de 1866 (anverso y reverso).JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MXP:10 pesos de México de 1974-1977 (cospel).jpg",
+		"verdict": "wrong",
+		"note": "A blank, unstruck disc."
+	},
+	{
+		"id": "coin:MXP:2 pesos de México de 1920 (anverso y reverso).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:MYR:MUS Koin perak Inggris 20 sen; 2.jpg",
+		"verdict": "wrong",
+		"note": "A coin of the Straits Settlements, not of Malaysia."
+	},
+	{
+		"id": "coin:MYR:MUS Koin perak Inggris 5 sen; 2.jpg",
+		"verdict": "wrong",
+		"note": "A coin of the Straits Settlements, not of Malaysia."
+	},
+	{
+		"id": "coin:ROL:Coin Romania 5 bani 1975.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SUR:1 kopeck 1974, USSR (obverse).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:SUR:1 рубль СССР 1988 г.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:SUR:2 kopecks 1973, USSR (obverse).jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:SUR:RR3012-0009R 5р-1990-Успенський собор в Москві. r.jpg",
+		"verdict": "ok",
+		"note": "Commemorative coin."
+	},
+	{
+		"id": "coin:SUR:RR3111-0001.png",
+		"verdict": "ok",
+		"note": "Commemorative coin."
+	},
+	{
+		"id": "coin:SUR:RR3112-0001 5 rubles USSR 1977 Silver avers.png",
+		"verdict": "wrong",
+		"note": "The value was misread from the catalogue number."
+	},
+	{
+		"id": "coin:SUR:RR3114-0003R 10 рублів 1977 ЛМД \"Карта СРСР\" Олімпіада.jpg",
+		"verdict": "ok",
+		"note": "Commemorative coin."
+	},
+	{
+		"id": "coin:THB:10 baht no image.png",
+		"verdict": "wrong",
+		"note": "A placeholder drawing marked \"no image\"."
+	},
+	{
+		"id": "coin:THB:5 baht no image.png",
+		"verdict": "wrong",
+		"note": "A placeholder drawing marked \"no image\"."
+	},
+	{
+		"id": "coin:USD:Dominican Republic - 10 Cent Coin.png",
+		"verdict": "wrong",
+		"note": "A Dominican half peso of 1897."
+	},
+	{
+		"id": "coin:UZS:1000 Som avers.jpg",
+		"verdict": "ok",
+		"note": "Modern circulation coin."
+	},
+	{
+		"id": "coin:X-ALF:1 leke 1926 para.jpg",
+		"verdict": "ok",
+		"note": "One lek was a fifth of a gold franc."
+	},
+	{
+		"id": "coin:X-ATK:100 Kronen 1924 Österreich.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ATK:1000 Kronen 1924 hinten - 1200dpi.jpg",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:X-ATK:200 Kronen 1924 vorne.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ATK:Gold 20 Kronen 1923 vorne.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ATS-1925:2 Schilling 1932 Haydn vorne.jpg",
+		"verdict": "ok",
+		"note": "Commemorative (Haydn)."
+	},
+	{
+		"id": "coin:X-ATS-1925:25 Schilling 1926 Gold Hartig.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ATS-1925:Österreich - 100 Schilling Münze, 1936, Avers.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-BRR:1.000 reis Carlos I 1898.png",
+		"verdict": "wrong",
+		"note": "A Portuguese coin (fourth centenary of the discovery of India, 1898)."
+	},
+	{
+		"id": "coin:X-BRR:200 reis 1871 avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-BRR:2000 reis Pedro II - 1888 - 1.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-BRR:Brazil 1816 - 40 reis, John VI.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-BRR:Brazil 1819 - 20 reis, John VI.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-BRR:Brazil, 1889 - 500 reals, First Republic.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-CLP-1817:Monnaie - Chili, République, 1 peso, Santiago, 1831 - btv1b113469727 (1 of 2).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-CNY-1914:1 yuan - Sun Yat Sen - 1927 (Obverse).png",
+		"verdict": "ok",
+		"note": "Shows the side without the value."
+	},
+	{
+		"id": "coin:X-CNY-1948:5 Fen - East Hebei Autonomous Council - Scott Semans.jpg",
+		"verdict": "wrong",
+		"note": "A coin of the East Hopei or Nanking-era governments, not of the People's Bank renminbi."
+	},
+	{
+		"id": "coin:X-CSK-1919:10 Korun 1928 obverse.jpg",
+		"verdict": "ok",
+		"note": "Commemorative (ten years of the republic), with the value as \"10 Kč\"."
+	},
+	{
+		"id": "coin:X-CSK-1919:20 Korun 1937 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-DET:2 Vereinsthaler of Frankfurt 1860.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-DKR:2 rigsdaler Christian IX 1863.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-EEK-1928:2 krooni 1930 avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-GTP:1 peso Guatemala - 1864.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ICP:1 Piastre-Peso - French Protectorate of Cambodia - Scott Semans 02.png",
+		"verdict": "wrong",
+		"note": "A Cambodian piece dated 1860, before the Indochinese piastre (1885), and only its two heads."
+	},
+	{
+		"id": "coin:X-IRQ:Reverse of 1 Qiran Iranian Coin - Fath Ali Shah Qhajar - 1831.jpg",
+		"verdict": "wrong",
+		"note": "Shows arms with a lion and a dragon and no value or date: it looks like a pattern, and cannot be confirmed as a circulating qiran."
+	},
+	{
+		"id": "coin:X-KRY:500 yen next to 500 South Korean won coin.jpg",
+		"verdict": "wrong",
+		"note": "Modern Japanese 500 yen and South Korean 500 won coins."
+	},
+	{
+		"id": "coin:X-LSP:1-Piastre-Lebanon-1936.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-LSP:10-Piastres-Lebanon-1929.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-LSP:2-Piastres-Great Lebanon-1925.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-LSP:25-Piastres-Lebanon-1933.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-LSP:5-Piastres-Lebanon-1940.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-LSP:50-Piastres-Lebanon-1936.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-LUF-1854:10 Francs - Charlotte of Luxemburg 1929.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-LVL-1922:1lats 1924 latvia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-LVL-1922:Five Latvian Lats 1931.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-LVL-1922:Two latvian lats 1925.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-NHF:100 Francs of New Hebrides 1966.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-NIC-1912:1 córdoba coin from 1983.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-NOR:1 Speciedaler Noorwegen 1821.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PLZ-1924:1 grosz 1935.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PLZ-1924:100 zlotych 1925 35mm srebro.jpg",
+		"verdict": "wrong",
+		"note": "A pattern for a 100 zlotych coin, not a circulating coin."
+	},
+	{
+		"id": "coin:X-PLZ-1924:5 złotych 1931.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PLZ-1924:Fałszerstwo z epoki 10 złotych 1932.jpg",
+		"verdict": "wrong",
+		"note": "A contemporary counterfeit, as its file name says."
+	},
+	{
+		"id": "coin:X-PLZ-1924:PROBA 20 zlotych 1925 Boleslaw Chrobry nowe srebro.jpg",
+		"verdict": "wrong",
+		"note": "A pattern (PROBA in the file name), not a circulating coin."
+	},
+	{
+		"id": "coin:X-PLZ-1924:Pilsudski 2 złote 1936.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PLZ-1924:Replika 1 złoty 1929.jpg",
+		"verdict": "wrong",
+		"note": "A modern replica, as its file name says."
+	},
+	{
+		"id": "coin:X-PLZ-1924:Replika 50 zlotych 1924 klęczący rycerz.jpg",
+		"verdict": "wrong",
+		"note": "A modern replica, as its file name says."
+	},
+	{
+		"id": "coin:X-PTR:10000 Reis à l'effigie de Louis Ier, 1879.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PTR:400 reis of John V of Portugal (obverse) (FindID 854834).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PTR:500 reais ouro D. Sebastião.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PTR:PUBLIC-758022, Portuguese 1000 reis 1720 (FindID 652199).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PTR:Portugal 40 Reis 1847 - Obverse.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PTR:Portugal, 1865 - 20 reals, Luis I (Azores).jpg",
+		"verdict": "wrong",
+		"note": "A coin for the Azores, whose reis were worth less than Portugal's."
+	},
+	{
+		"id": "coin:X-PTR:Post-Medieval Coin, Half Cruzado (200-reis) of King John IV of Portugal (FindID 227236).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PTR:Post-Medieval Coin,10 reis of King Juan (John) V of Portugal (FindID 883089).jpg",
+		"verdict": "wrong",
+		"note": "Corroded: the design cannot be made out."
+	},
+	{
+		"id": "coin:X-PTR:Post-medieval coin, 5 reis of Pedro II (reverse) (FindID 184131).jpg",
+		"verdict": "wrong",
+		"note": "Corroded: the design cannot be made out."
+	},
+	{
+		"id": "coin:X-PTR:Regno di portogallo, 4000 reis, in oro, con stemma reale, 1696.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PTR:Reverse of 3 reis of Pedro II of Portugal (FindID 77211).jpg",
+		"verdict": "wrong",
+		"note": "Corroded: hardly more than the numeral can be made out."
+	},
+	{
+		"id": "coin:X-PTR:Silver 50 Reis of Jose I of Portugal (1750-1777AD). (FindID 993281).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-PYP:Moneda de 1 peso paraguayo 1925.webp",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-QDR:Fujairah-2-riyals-1970 (1).jpg",
+		"verdict": "wrong",
+		"note": "A Fujairah collector coin with President Nixon, not the Qatar and Dubai riyal."
+	},
+	{
+		"id": "coin:X-QDR:Fujairah-5-riyals-1970.jpg",
+		"verdict": "wrong",
+		"note": "A Fujairah collector coin, not the Qatar and Dubai riyal."
+	},
+	{
+		"id": "coin:X-ROL-1867:Coin Romania 1 ban 1900.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Coin Romania 10 bani 1867.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Coin Romania 10 lei 1930.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Coin Romania 100 lei 1936.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Coin Romania 2000 lei 1946.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Coin Romania 25 bani 1921.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Coin Romania 500 lei 1945.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 1 leu 1873, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 100.000 lei 1946, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 2 bani 1882, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 2 lei 1881, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 20 bani 1900, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 20 lei 1868, replica 2005, avers.png",
+		"verdict": "wrong",
+		"note": "A 2005 replica, as its file name says."
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 200 lei 1935, pattern, avers.jpg",
+		"verdict": "wrong",
+		"note": "A pattern for a 200 lei coin, not a circulating coin."
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 25 lei 1906.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 250 lei 1941, TPT, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 25000 lei 1946, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 5 bani 1900, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 5 lei 1906, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 50 bani 1884, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1867:Romania, 50 lei 1906, avers si revers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1947:Coin Romania 1 leu 1949.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1947:Coin Romania 5 lei 1949.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1947:Romania, 2 lei 1951, avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ROL-1947:Romania, 20 lei 1951, avers.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-RSD-1868:1 dinar RSD (1904-1915).png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-RSD-1868:10 para RSD (1868).png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-RSD-1868:5 Dinara - Petar I 100th Anniversary of the Karađorđević Dynasty 1904.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-RSD-1868:5 Para - Kingdom of Serbia (1879) F. Tomaselli.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-RUE:1 ruble Russia 1913.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-RUE:1-2 Rubel (Poltina), 1710, Peter I the Great.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-RUE:5 roubles gold Nikolay II.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-RUE:INC-973-r Два рубля 1718 г. (реверс).png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-RUE:Münzlöffel Vorderseite, Münze 1,5 Rubel wohl ukrainisch vom 10. Oktober 1836.jpg",
+		"verdict": "wrong",
+		"note": "A spoon made from a coin."
+	},
+	{
+		"id": "coin:X-SER:1 Riksdaler - Gustav III 1781.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-SER:1870 Swedish 4 riksdaler obverse.png",
+		"verdict": "wrong",
+		"note": "An engraving of a 4 riksdaler piece, not a photograph of a coin."
+	},
+	{
+		"id": "coin:X-SUR-1947:RR3009-0001 20 year coin for end of WW2 1.tiff",
+		"verdict": "wrong",
+		"note": "The one-ruble commemorative coin for 20 years since the war, issued in 1965 in the rouble of 1961, not this one."
+	},
+	{
+		"id": "coin:X-TNF:1 franc - 1941 - Tunisia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-TNF:100 francs - 1950 - Tunisia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-TNF:2 francs - 1941 - Tunisia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-TNF:20 Franc - Ahmad II of Tunisia 1934.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-TNF:5 francs - 1946 - Tunisia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-TNF:50 francs - 1950 - Tunisia.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-UYP-1862:Monnaie - Uruguay, République orientale, 1 peso, 1877 - btv1b11346968h (1 of 2).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "coin:X-ZAP:2.5 Shilling South African Pound 1924.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:ALK:AlbaniaP33a-1Lek-1964-donated f.jpg",
+		"verdict": "wrong",
+		"note": "1964-dated note of the new lek (ALL) of 1965, not the 1946-65 lek."
+	},
+	{
+		"id": "note:ALK:AlbaniaP34a-3Leke-1964-donated b.jpg",
+		"verdict": "wrong",
+		"note": "1964-dated note of the new lek (ALL) of 1965, not the 1946-65 lek."
+	},
+	{
+		"id": "note:ALK:AlbaniaP35a-5Leke-1964-donated b.jpg",
+		"verdict": "wrong",
+		"note": "1964-dated note of the new lek (ALL) of 1965, not the 1946-65 lek."
+	},
+	{
+		"id": "note:ALK:AlbaniaP37a-25Leke-1964-donated f.jpg",
+		"verdict": "wrong",
+		"note": "1964-dated note of the new lek (ALL) of 1965, not the 1946-65 lek."
+	},
+	{
+		"id": "note:ALL:AlbaniaP50a-50LekValute(=2500Leke)-(1992)-donated b.jpg",
+		"verdict": "wrong",
+		"note": "Face value is 50 \"lek valute\" (a foreign-exchange lek), not 2,500 leke."
+	},
+	{
+		"id": "note:ATS:AMC austria 0.5 schilling.jpg",
+		"verdict": "ok",
+		"note": "Allied military schilling, \"Serie 1944\", issued in Austria from 1945; both sides in one picture."
+	},
+	{
+		"id": "note:ATS:AMC austria 1 schilling.jpg",
+		"verdict": "ok",
+		"note": "Allied military schilling, \"Serie 1944\", issued in Austria from 1945; both sides in one picture."
+	},
+	{
+		"id": "note:ATS:AMC austria 10 schilling.jpg",
+		"verdict": "ok",
+		"note": "Allied military schilling, \"Serie 1944\", issued in Austria from 1945; both sides in one picture."
+	},
+	{
+		"id": "note:ATS:AMC austria 100 schilling.jpg",
+		"verdict": "ok",
+		"note": "Allied military schilling, \"Serie 1944\", issued in Austria from 1945; both sides in one picture."
+	},
+	{
+		"id": "note:ATS:AMC austria 1000 schilling.jpg",
+		"verdict": "ok",
+		"note": "Allied military schilling, \"Serie 1944\", issued in Austria from 1945; both sides in one picture."
+	},
+	{
+		"id": "note:ATS:AMC austria 2 schilling.jpg",
+		"verdict": "ok",
+		"note": "Allied military schilling, \"Serie 1944\", issued in Austria from 1945; both sides in one picture."
+	},
+	{
+		"id": "note:ATS:AMC austria 5 schilling.jpg",
+		"verdict": "ok",
+		"note": "Allied military schilling, \"Serie 1944\", issued in Austria from 1945; both sides in one picture."
+	},
+	{
+		"id": "note:ATS:Amc austria 25 schilling.jpg",
+		"verdict": "ok",
+		"note": "Allied military schilling, \"Serie 1944\", issued in Austria from 1945; both sides in one picture."
+	},
+	{
+		"id": "note:ATS:Amc austria 50 schilling.jpg",
+		"verdict": "ok",
+		"note": "Allied military schilling, \"Serie 1944\", issued in Austria from 1945; both sides in one picture."
+	},
+	{
+		"id": "note:ATS:Austria 20 S 1945 - 13.12.45-24.12.47.jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:AZM:100 Azerbaijani manat in 2005 Obverse.jpg",
+		"verdict": "wrong",
+		"note": "A note of the new manat (AZN), issued from January 2006, not the 1993-2006 manat."
+	},
+	{
+		"id": "note:AZM:20 Azerbaijani manat in 2005 Obverse.jpg",
+		"verdict": "wrong",
+		"note": "A note of the new manat (AZN), issued from January 2006, not the 1993-2006 manat."
+	},
+	{
+		"id": "note:AZM:5 manat Gül Tigin Yazıları.jpg",
+		"verdict": "wrong",
+		"note": "A text overlay covers half of the note; also the new manat (AZN)."
+	},
+	{
+		"id": "note:AZM:50 Azerbaijani manat in 2005 Obverse.jpg",
+		"verdict": "wrong",
+		"note": "A note of the new manat (AZN), issued from January 2006, not the 1993-2006 manat."
+	},
+	{
+		"id": "note:AZM:BAKU OLD CITY.MAIDEN TOWER.SHIRVANSHAHS PALACE.BANKNOTE.שטר כסף. העיר העתיקה באקו.ארמון השירוואנשאה.מגדל העלמה.jpg",
+		"verdict": "wrong",
+		"note": "A note of the new manat (AZN), issued from January 2006, not the 1993-2006 manat."
+	},
+	{
+		"id": "note:AZN:200 manatlıq əsginaz.jpg",
+		"verdict": "wrong",
+		"note": "A leaflet on the note's security features, not the note."
+	},
+	{
+		"id": "note:BEF:1000 Franc Note.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:BND:Banknote (AM 2004.35.3-3).jpg",
+		"verdict": "wrong",
+		"note": "Japanese occupation note for Malaya (prefix MR, 1942)."
+	},
+	{
+		"id": "note:BOB:Melchor Pérez de Holguín en el Billete de 50 Bolivianos (Bs.).jpg",
+		"verdict": "wrong",
+		"note": "A crop of the portrait side, not the whole note."
+	},
+	{
+		"id": "note:BTN:1 Ngultrum Buthan.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:CAD:10 Dollars, Montreal Bank, undated - Bank of Montréal Museum - Bank of Montreal, Main Montreal Branch - 119, rue Saint-Jacques, Montreal, Quebec, Canada - DSC08435.jpg",
+		"verdict": "wrong",
+		"note": "\"Montreal Bank\" note of the early 1800s, before the Canadian dollar (1858)."
+	},
+	{
+		"id": "note:CAD:CAN-S1861-The Mechanics Bank, Montreal-5 Dollars (1837).jpg",
+		"verdict": "wrong",
+		"note": "A Montreal bank's note dated 1837, before the Canadian dollar (1858)."
+	},
+	{
+		"id": "note:CNY:1 Yuan - Liu Bao Shan Tang (刘寳善堂) private bank (Undated) Cnsales2012 04.jpg",
+		"verdict": "wrong",
+		"note": "A Republican-era local note, not the People's Republic's yuan."
+	},
+	{
+		"id": "note:DDM:100-Mark Banknote of the German Democratic Republic (DDR), 1975 Issue.jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:DDM:10Mark DDR.JPG",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:DDM:20Mark DDR.JPG",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:DDM:5-Mark Banknote of the German Democratic Republic (DDR), 1975 Issue.jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:DDM:50-Mark Banknote of the German Democratic Republic (DDR), 1971 Issue.jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:DKK:50 Øre - Handelsstederne i Grönland (1874) 01.jpg",
+		"verdict": "wrong",
+		"note": "A trading-post voucher valid only in Greenland."
+	},
+	{
+		"id": "note:EEK:20 krooni esikülg.jpg",
+		"verdict": "wrong",
+		"note": "A 1932 note of the first kroon (1928-40), not the 1992-2010 kroon."
+	},
+	{
+		"id": "note:EUR:001 2013 07 02 Numbers.jpg",
+		"verdict": "wrong",
+		"note": "A fan of several 500 euro notes."
+	},
+	{
+		"id": "note:EUR:20EuroFrontUV250.png",
+		"verdict": "wrong",
+		"note": "Infrared or ultraviolet security picture, not the note as seen."
+	},
+	{
+		"id": "note:EUR:50EuroFrontIR1000.png",
+		"verdict": "wrong",
+		"note": "Infrared or ultraviolet security picture, not the note as seen."
+	},
+	{
+		"id": "note:EUR:Euro 2013 01 03 01 COMP.jpg",
+		"verdict": "wrong",
+		"note": "Infrared or ultraviolet security picture, not the note as seen."
+	},
+	{
+		"id": "note:EUR:Jack Wolfskin money belt - brown (cropped).JPG",
+		"verdict": "wrong",
+		"note": "Photo of a purse with several notes."
+	},
+	{
+		"id": "note:GBP:1 Pound - Bank of England (1816) Confucians 01.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:GBP:20 Pounds - British Linen Company (1872-1904) PROOF PMG - 53 - Confucians 01.jpg",
+		"verdict": "ok",
+		"note": "Printer's proof in a grading holder."
+	},
+	{
+		"id": "note:GHC:1 cedi (1979).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:GHC:1000 cedis (1991).png",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:GHC:10000 cedis (2002).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:GHC:2 cedis (1972).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:GHC:20 cedis (1984).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:GHC:2000 cedis (1994).png",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:GHC:20000 cedis (2002).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:GHC:5 cedis (1979).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:GHC:50 cedis (1979).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:GHS:50 Cedi 2012 001.png",
+		"verdict": "wrong",
+		"note": "Two copies of a note from a \"Know Your Currency\" leaflet."
+	},
+	{
+		"id": "note:GNF:Avers d'un billet de 500 francs guinéens de 2022.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:GNF:Guinea 100 francs 1998.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:1000 rupiah (PMR; obverse), Bengkulu Museum, 2015-04-19.jpg",
+		"verdict": "wrong",
+		"note": "Local emergency paper of the 1945-49 revolution, photographed in a museum case; not the 1965 rupiah."
+	},
+	{
+		"id": "note:IDR:500 rupiah (PMR reverse), Bengkulu Museum, 2015-04-19.jpg",
+		"verdict": "wrong",
+		"note": "Local emergency paper of the 1945-49 revolution, photographed in a museum case; not the 1965 rupiah."
+	},
+	{
+		"id": "note:IDR:Indonesia 1968 100r o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:Indonesia 1968 10r o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:Indonesia 1968 250s o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:Indonesia 1968 25r o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:Indonesia 1968 50r o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:Sudirman 5 rupiah note 1968.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:TE-2022-10000-depan.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:TE-2022-100000-depan.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:TE-2022-20000-depan.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:TE-2022-5000-depan.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:TE-2022-50000-depan.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:IDR:Банкнота 1 рупия для Нидерландской Ост-Индии, DAI NIPPON TEIKOKU SEIHU, SN. Лицевая сторона--moneymuseum-by.webp",
+		"verdict": "wrong",
+		"note": "Japanese occupation note of the Netherlands Indies."
+	},
+	{
+		"id": "note:IDR:العمله 176.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:INR:100 Rupee Note issued by the Government of India.jpg",
+		"verdict": "ok",
+		"note": "Specimen."
+	},
+	{
+		"id": "note:IRR:Iranian banknote printing facility (2).jpg",
+		"verdict": "wrong",
+		"note": "Photo of a printing works."
+	},
+	{
+		"id": "note:LAK:2000 Laotian kip in 2011 Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LSL:10 maloti lesotho.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LTL:1 litas (1994).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LTL:10 litai (1997).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LTL:100 litai (2000).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LTL:2 litai (1993).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LTL:20 litai (1997).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LTL:5 litai (1993).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LTL:50 litai (2003).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LTL:500 litai (2000).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:LTL:LTU 200 Litu 1997 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:MVR:5000 RUFIYAA MALDIVES.jpg",
+		"verdict": "ok",
+		"note": "Commemorative note; both sides in one picture."
+	},
+	{
+		"id": "note:MXP:10 Centavos - Banco Nacional de Mexico en Xalapa, Veracruz, Mexico (01.07.1914) Anything Anywhere.jpg",
+		"verdict": "wrong",
+		"note": "Voucher of the Chamber of Commerce of Xalapa."
+	},
+	{
+		"id": "note:MXP:100 Pesos - Banco del Estado de Chihuahua, Chihuahua, Mexico (1913) Anything Anywhere.png",
+		"verdict": "wrong",
+		"note": "A state bank's note of the Revolution (Chihuahua, 1913)."
+	},
+	{
+		"id": "note:MXP:50 Pesos - Sonora, Mexico (01.03.1915) Anything Anywhere.png",
+		"verdict": "wrong",
+		"note": "Local issue of a Mexican state during the Revolution."
+	},
+	{
+		"id": "note:MXP:Billete de 10 pesos del Gobierno Provisional de México (anverso).jpg",
+		"verdict": "ok",
+		"note": "Revolutionary issue of the provisional government (Veracruz), 1914."
+	},
+	{
+		"id": "note:MXP:Billete de 5 centavos del Ejército Constitucionalista de Yucatán (reverso).jpg",
+		"verdict": "wrong",
+		"note": "Local issue of a Mexican state during the Revolution."
+	},
+	{
+		"id": "note:MXP:Billete de 5 pesos del Banco Yucateco (Reselllo del Banco Peninsular Mexicano)(anverso).jpg",
+		"verdict": "ok",
+		"note": "Chartered-bank issue (Banco Yucateco), overprinted Banco Peninsular Mexicano."
+	},
+	{
+		"id": "note:MXP:Billete de 50 centavos de la Tesorería General del Estado de Yucatán (anverso).jpg",
+		"verdict": "wrong",
+		"note": "Local issue of a Mexican state during the Revolution."
+	},
+	{
+		"id": "note:NLG:1000 Guilders - De Surinaamsche Bank (1925-1948) 01.jpg",
+		"verdict": "wrong",
+		"note": "A note of De Surinaamsche Bank, the Surinamese guilder."
+	},
+	{
+		"id": "note:NLG:25 cents - West-Indische Bank (1837).jpg",
+		"verdict": "wrong",
+		"note": "A voucher of the West-Indische Bank, Suriname."
+	},
+	{
+		"id": "note:NLG:50 Guilders - Curaçaosche Bank (1930) 02.jpg",
+		"verdict": "wrong",
+		"note": "A note of De Curacaosche Bank, the Curacao guilder."
+	},
+	{
+		"id": "note:PGK:Papua-Nowa Gwinea 12 - 2 kina.jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:PHP:100 Peso (1936) Obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:PHP:PHI-115-Japanese Government (Philippines)-1000 Pesos (1945).jpg",
+		"verdict": "wrong",
+		"note": "Japanese occupation peso, not the Philippine peso."
+	},
+	{
+		"id": "note:PKR:100 Rupees Eagle Note Back.jpg",
+		"verdict": "wrong",
+		"note": "A Reserve Bank of India note without the \"Government of Pakistan\" inscription."
+	},
+	{
+		"id": "note:PKR:RBI 10 Rupees, King George VI, reverse.jpg",
+		"verdict": "wrong",
+		"note": "A Reserve Bank of India note without the \"Government of Pakistan\" inscription."
+	},
+	{
+		"id": "note:ROL:Masts detail from the 1000-lei Eminescu banknote, 1991.png",
+		"verdict": "wrong",
+		"note": "A crop of the note."
+	},
+	{
+		"id": "note:ROL:Romania 2000 lei eclipse hologram projected.jpg",
+		"verdict": "wrong",
+		"note": "Photo of laser light diffracted by the note, not the note."
+	},
+	{
+		"id": "note:RUB:200-Ruble-Note-for-the-Russian-Occupation-of-Crimea-2014.jpg",
+		"verdict": "wrong",
+		"note": "A fantasy design for Crimea, not a Bank of Russia note."
+	},
+	{
+		"id": "note:RUB:Security thread of 500 roubles 2010.jpg",
+		"verdict": "wrong",
+		"note": "Close-ups of the security thread."
+	},
+	{
+		"id": "note:SEK:Banknote from Sweden 10 kronor 1910.jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:SEK:SWE-31-Sveriges Riksbank-1000 Kronor (1909, specimen).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:SGD:Banknote (AM 2004.35.3-3).jpg",
+		"verdict": "wrong",
+		"note": "Japanese occupation note for Malaya (prefix MR, 1942)."
+	},
+	{
+		"id": "note:SGD:Japanese invasion one cent reverse.jpg",
+		"verdict": "wrong",
+		"note": "Japanese occupation note (Burma design), not Singapore."
+	},
+	{
+		"id": "note:THB:Ngeon Kradad Luang 1 Baht.jpg",
+		"verdict": "ok",
+		"note": "Siamese note inscribed \"1 Tical\" (baht); a faint picture."
+	},
+	{
+		"id": "note:VND:Mat sau 1 dong ngan hang quoc gia viet nam 2014-02-09 09-45.jpg",
+		"verdict": "wrong",
+		"note": "A note of the Republic of Vietnam (South Vietnam), not the 1985 dong."
+	},
+	{
+		"id": "note:X-ALF:5 lekë 1926 obv.jpg",
+		"verdict": "ok",
+		"note": "Inscribed \"5 lek, 1 frank ar\": one gold franc."
+	},
+	{
+		"id": "note:X-ATS-1925:5 schilling 1927.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-CLP-1817:1 peso-Chile 1891.jpg",
+		"verdict": "wrong",
+		"note": "Scrip of the Nitrate Railways Company, not money of the state or a bank."
+	},
+	{
+		"id": "note:X-CLP-1817:10 PESOS SPECIMEN.JPG",
+		"verdict": "ok",
+		"note": "A specimen of the Banco Central type with \"Un condor\"; not dated 1927."
+	},
+	{
+		"id": "note:X-CLP-1817:ChilePS362r-5Pesos-1877-donated f.jpg",
+		"verdict": "ok",
+		"note": "Private-bank issue (Banco del Pobre), as Chile's notes were until 1898."
+	},
+	{
+		"id": "note:X-CNT:10 Taels - Commercial Bank of China (1920) Confucians 03.jpg",
+		"verdict": "ok",
+		"note": "Payable at Shanghai in taels."
+	},
+	{
+		"id": "note:X-CNT:2 Taels - T'ien I Bank (1909) Confucians 01.jpg",
+		"verdict": "wrong",
+		"note": "In another place's tael, not Shanghai's."
+	},
+	{
+		"id": "note:X-CNT:250 Taels in silver - Rishengchangji (日昇昌記) - Guangxu 33 (1907) Cnsales2012 03.webp",
+		"verdict": "wrong",
+		"note": "In another place's tael, not Shanghai's."
+	},
+	{
+		"id": "note:X-CNT:3 Taels - Sinkiang Sub-Prefecture Administration Finance Treasury (1932) 02.jpg",
+		"verdict": "wrong",
+		"note": "In another place's tael, not Shanghai's."
+	},
+	{
+		"id": "note:X-CNT:5 Taels - Hunan Pao Hsing Mineral Bank (1912) 01.jpg",
+		"verdict": "wrong",
+		"note": "In another place's tael, not Shanghai's."
+	},
+	{
+		"id": "note:X-CNT:50 Taels - Sinkiang Provincial Government - Finance Department Treasury (1933).jpg",
+		"verdict": "wrong",
+		"note": "In another place's tael, not Shanghai's."
+	},
+	{
+		"id": "note:X-CNT:50,000 Taels (五萬兩) - Ho Wah Bank (和華銀行) issue 銀票足銀 (光緒三十年 - 1904年) KKNews - Obverse & Reverse.jpg",
+		"verdict": "wrong",
+		"note": "In another place's tael, not Shanghai's."
+	},
+	{
+		"id": "note:X-CNT:大清帝國 1 Tael (Market Silver) - Jiangsi Silver Monetary Bureau (1907) 01.jpg",
+		"verdict": "wrong",
+		"note": "In another place's tael, not Shanghai's."
+	},
+	{
+		"id": "note:X-CNT:大清帝國 100 Taels - Imperial Bank of China, Shanghai branch (1898) 01.jpg",
+		"verdict": "ok",
+		"note": "Payable at Shanghai in taels."
+	},
+	{
+		"id": "note:X-CNT:大清帝國 5 Mace (½ Tael) - Imperial Bank of China, Peking branch (1898) 02.jpg",
+		"verdict": "wrong",
+		"note": "In another place's tael, not Shanghai's."
+	},
+	{
+		"id": "note:X-CNT:直隸 500 Taels - Commercial Guarantee Bank of Chihli (1912).jpg",
+		"verdict": "wrong",
+		"note": "In another place's tael, not Shanghai's."
+	},
+	{
+		"id": "note:X-CNY-1914:1.000.000 Yuan - Sinkiang Provincial Bank (1948) 02.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:10 Yuan - China and South Sea Bank Limited (1927) 02.jpg",
+		"verdict": "ok",
+		"note": "Issue of a commercial bank (China and South Sea Bank, Shanghai)."
+	},
+	{
+		"id": "note:X-CNY-1914:10.000 Yuan - Central Bank of China (1947) 01.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-CNY-1914:1000 Yuan, Central Bank of China (1944) 03.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-CNY-1914:2 Yuan - Bank of Hopei (1934) 01.jpg",
+		"verdict": "ok",
+		"note": "Regional issue (Bank of Hopei, Tientsin)."
+	},
+	{
+		"id": "note:X-CNY-1914:20 Yuan (Gold), Central Bank of China (1948) 01.jpg",
+		"verdict": "wrong",
+		"note": "Gold yuan of August 1948, which replaced this currency at 3 million to 1."
+	},
+	{
+		"id": "note:X-CNY-1914:20.000 Yuan - Sinkiang Commercial and Industrial Bank (1947) 01.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:2000 Yuan - Sinkiang Commercial and Industrial Bank (1947) 01.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:25 Yuan - Bank of Communications (1941).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-CNY-1914:2500 Yuan, Central Bank of China (1945) 04.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-CNY-1914:300 Yuan - Industrial and Commercial Bank of Sinkiang, Ili branch (1948) 02.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:3000 Yuan - Industrial and Commercial Bank of Sinkiang, Ili branch (1947) 02.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:400 Yuan, Central Bank of China (1945) 01.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-CNY-1914:50 Yuan - Central Bank of China (1948).jpg",
+		"verdict": "wrong",
+		"note": "Gold yuan of August 1948, which replaced this currency at 3 million to 1."
+	},
+	{
+		"id": "note:X-CNY-1914:Central Bank of China-1936-5 Yuan.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-CNY-1914:Central Reserve Bank of China, 1 Yuan, Obverse, Series 1940, Green colored Variant, Watson Printing Co.jpg",
+		"verdict": "wrong",
+		"note": "A note of the Central Reserve Bank, the currency of the Japanese-backed government in Nanking."
+	},
+	{
+		"id": "note:X-CNY-1914:Republic of China former Currency, 100 yuan CNC Front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-CNY-1914:½ Yuan - Sikang Provincial Bank (1939) 02.jpg",
+		"verdict": "wrong",
+		"note": "Provincial note of Sikang in Tibetan currency, not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:民国三十七年（1948年）10万元新省币背面，100,000-yuan Xinjiang provincial note, issued in 1948.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:民国三十七年（1948年）新疆商业银行伍拾萬圆新省币正面, 500,000-yuan Xinjiang provincial note, issued in 1948.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:民国三十七年（1948年）新疆省银行叁佰萬圆新省币正面, 3,000,000-yuan Xinjiang provincial note, issued in 1948.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:民国三十五年（1946年）新疆商业银行伍佰圆新省币背面, 500-yuan Xinjiang provincial note, issued in 1946.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:民国三十六年（1947年）新疆商业银行伍仟圆新省币背面, 5,000-yuan Xinjiang provincial note, issued in 1947.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:民国三十四年（1945年）新疆商业银行贰百圆新省币背面, 200-yuan Xinjiang provincial note, issued in 1945.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1914:民国二十八年（1939年）新疆商业银行叁圆新省币正面, 3-yuan Xinjiang provincial note, issued in 1939.jpg",
+		"verdict": "wrong",
+		"note": "Xinjiang had a currency of its own; this is not the national yuan."
+	},
+	{
+		"id": "note:X-CNY-1948:1 Fen - Provincial Bank of Kweichow (1949) 02.jpg",
+		"verdict": "wrong",
+		"note": "A note of a Nationalist provincial bank, not of the People's Bank of China."
+	},
+	{
+		"id": "note:X-CNY-1948:1 Jiao - Provincial Bank of Kweichow (1949) 02.jpg",
+		"verdict": "wrong",
+		"note": "A note of a Nationalist provincial bank, not of the People's Bank of China."
+	},
+	{
+		"id": "note:X-CNY-1948:5 Fen - The Hainan Bank (1949) 01.jpg",
+		"verdict": "wrong",
+		"note": "A note of a Nationalist provincial bank, not of the People's Bank of China."
+	},
+	{
+		"id": "note:X-CNY-1948:5 Jiao - Fukien Provincial Bank (1949).jpg",
+		"verdict": "wrong",
+		"note": "A note of a Nationalist provincial bank, not of the People's Bank of China."
+	},
+	{
+		"id": "note:X-FRF-1795:200 Francs - French protectorate of Tonkin (1887) Cdma59 01.jpg",
+		"verdict": "wrong",
+		"note": "A treasury draft of the Tonkin protectorate, not a banknote of France."
+	},
+	{
+		"id": "note:X-FRF-1795:La Rochelle-1920-monnaie de nécessité-1 franc-verso.jpg",
+		"verdict": "wrong",
+		"note": "A La Rochelle chamber of commerce emergency voucher of 1920, not a note of the French franc itself."
+	},
+	{
+		"id": "note:X-GBP-AU:AUS-Colonial Bank of Australasia 1 Pound Sterling 1-6-1886.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GBP-AU:AUS-Mercantile Bank of Sydney 5 Pounds 1-1-1877.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GBP-ZA:1 Pound - Orange Free State - Postnote (1898) M. Veissid & Co.jpg",
+		"verdict": "wrong",
+		"note": "A postal order of the Orange Free State, not a banknote."
+	},
+	{
+		"id": "note:X-GBP-ZA:10 Pounds - Transvaal (1900) Bisco5 02.jpg",
+		"verdict": "wrong",
+		"note": "The back of the note: rules and empty boxes, no value."
+	},
+	{
+		"id": "note:X-GBP-ZA:5 Pounds - Montagu Bank (circa 1860) Bisco5 03.jpg",
+		"verdict": "wrong",
+		"note": "The blank back of the note, with only the print showing through."
+	},
+	{
+		"id": "note:X-GHC-1965:1 cedi (1965).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:X-GHC-1965:10 cedis (1965).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:X-GHC-1965:100 cedis (1965).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:X-GHC-1965:1000 cedis (1965).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:X-GHC-1965:5 cedis (1965).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:X-GHC-1965:50 cedis (1965).jpg",
+		"verdict": "ok",
+		"note": "Both sides in one picture."
+	},
+	{
+		"id": "note:X-GRD-1832:1000-drachmas-1901-front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:10000 Drachmas banknote 1942-Back.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:500-drx-1923-neon-front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:5000 Drachmas banknote 1932-Front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:Banknote national-bank-greece 1923.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:Banknote national-bank-greece 1926.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:Greece-100drachma-1927 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:Greece-1Drachma-1918 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:Greece-20drachma-1926 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:Greece-2Drachma-1918a front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:Greece-50Drachmai-1923 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:Greece-50lepta-1920 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-GRD-1832:NBG banknote-1912.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-HUK:10 korona felulbelyegzett eleje 8-bit.png",
+		"verdict": "wrong",
+		"note": "Carries a Czechoslovak adhesive stamp, so it shows Czechoslovak and not Hungarian money."
+	},
+	{
+		"id": "note:X-ICP:1 piastre annam 1946.jpg",
+		"verdict": "wrong",
+		"note": "A 1946 note of the Democratic Republic of Vietnam (mot dong), not a French Indochinese piastre."
+	},
+	{
+		"id": "note:X-IDR-1946:10 rupiah 1960.jpg",
+		"verdict": "wrong",
+		"note": "A crumpled note photographed with part of another one."
+	},
+	{
+		"id": "note:X-IDR-1946:Collectie NMvWereldculturen, TM-4328-28, Bankbiljet - rupiah- Bankbiljet, één van de eerste van de onafhankelijke Republiek Indonesia, 1952.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:IND-39-Republik Indonesia - 2.5 Rupiah (1951).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Indonesia 1947 II 250r r.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Indonesia 1951 1r r.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Indonesia 1952 5r o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Indonesia 1957 5000r r.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Indonesia 1958 500r o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Indonesia 1960 1000r o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Indonesia 1960 2500r o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Indonesia 1960 25r o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Indonesia 1964 10000r r.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Indonesia 1964 50r o.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-IDR-1946:Netherlands Indies-97-De Javasche Bank-Half Gulden (1948).jpg",
+		"verdict": "wrong",
+		"note": "A half-gulden note of De Javasche Bank of 1948: Netherlands Indies money, not the Republic's rupiah."
+	},
+	{
+		"id": "note:X-IRQ:German Banknote 25 Qiran on 10 Mark ob.jpg",
+		"verdict": "wrong",
+		"note": "A German 10 mark note overprinted 25 qiran in the First World War, not an Iranian issue."
+	},
+	{
+		"id": "note:X-KHR-1953:1 Riel - Banque Nationale du Cambodge (1955) Art-Hanoi 02.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LSP:1 Piastre.jpg",
+		"verdict": "wrong",
+		"note": "A faint proof numbered 000000; the design can hardly be seen."
+	},
+	{
+		"id": "note:X-LSP:10-Piastres-syria-1942.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LSP:100-Piastres-Syria-1919.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LSP:2½-Piastres-syria-1945.jpg",
+		"verdict": "wrong",
+		"note": "A Syrian revenue stamp, not a banknote."
+	},
+	{
+		"id": "note:X-LSP:5-Piastres-syria-1942.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LSP:50-Piastres-Lebanon-1925.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LSP:500-Piastres-Syria-1919.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LSP:SYRIAN 25 PIASTRES 1919.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:100-litas-specimen-1928.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:Banknote 1000 litas. 1924.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:LTU 1 Centas 1922 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:LTU 10 Litu 1922 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:LTU 2 Centas 1922.11 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:LTU 20 Centu 1922 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:LTU 20 Litu 1930 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:LTU 5 Centai 1922 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:LTU 5 Litai 1929 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:LTU 50 Centu 1922 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:LTU 50 Litu 1928 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LTL-1922:LTU 500 Litu 1924 obv.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LUF-1854:5 Francs - Grand Duchy of Luxembourg (1914) Bisco5 01.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LUF-1854:Pierre Blanc - 20 Franken - Grand-Duché de Luxembourg (1929) - obverse.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LVL-1922:10 lats in 1933 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LVL-1922:Latvia 50lati.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-LYP:LibyaP9-1Pound-L1951-donatedowl f.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-NIC-1912:20 Córdoba Banknote Nicaragua 1985 Vorderseite Konterfei Comandante Germán Pomares Ordonez.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-NIC-1912:Nicaragua 1 Cordoba banknote of 1941.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-NIG:IND-(NethEastInd)-Government recepis-1 Gulden (1846) unsigned remainder.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-NIG:IND-(NethEastInd)-Government recepis-10 Gulden (1846) unsigned remainder.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-NIG:IND-(NethEastInd)-Government recepis-100 Gulden (1846) unsigned remainder.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-NIG:IND-(NethEastInd)-Government recepis-25 Gulden (1846) issued.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-NIG:IND-(NethEastInd)-Government recepis-5 Gulden (1846) issued.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-NIG:MUS B.14.3. Uang kertas sanering, devaluasi 50 Gulden; 1.jpg",
+		"verdict": "wrong",
+		"note": "Half of a cut note above a museum text panel."
+	},
+	{
+		"id": "note:X-NIG:Netherlands Indies-95-De Javasche Bank-500 Gulden (1946).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-NIG:Netherlands Indies-96-De Javasche Bank-1000 Gulden (1946).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-NIG:Netherlands Indies-99-De Javasche Bank-2.5 Gulden (1948).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-PLZ-1924:10 zl-20-07-1926.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-PLZ-1924:2 złote banknote (Poland, 1936).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-PLZ-1924:20 zl-02-01-1928.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-PLZ-1924:5 złotych banknote (Poland, 1930).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-PLZ-1924:500 złotych 15 sierpnia 1939 WZÓR awers.jpg",
+		"verdict": "wrong",
+		"note": "Specimen of a note dated August 1939; it belongs to a series that was not put into circulation before the war."
+	},
+	{
+		"id": "note:X-PLZ-1924:50zl 1936.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-PLZ-1924:Fotoprojekt 1 złoty 1939.jpg",
+		"verdict": "wrong",
+		"note": "A mounted black and white proof marked 23-9-41, after this zloty ended."
+	},
+	{
+		"id": "note:X-PLZ-1924:КП347-14-2-Банкнота 100 злотых 1932 front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-PTR:Portugal500reis 1891.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RM:100 Reichsmark 1924-10-11.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RM:1000 Reichsmark 1924-10-11.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RM:KF-Lagergeld-10Reichspfennig.jpg",
+		"verdict": "wrong",
+		"note": "Prisoner-of-war camp money, not Reichsmark currency."
+	},
+	{
+		"id": "note:X-ROL-1867:1 leu BGR 1917 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:10 Lei 1920 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:10 bani 1917 avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:100 lei BGR 1917 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:1000 lei 1928 - 1939 avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:10000 lei 1946 avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:100000 lei 1946 avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:2 lei 1920 avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:20 lei 1920 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:200 Lei 1920 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:2000 lei 1944 avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:25 bani 1917 avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:5 Lei 1920 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:50 Lei 1920 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:50 bani BGR 1917 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:5000 lei 1943 avers.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1867:Romania 500 Lei banknote of 1936, King Carol II of Romania.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1947:1000 lei (1948) - front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1947:20 lei (1950) - front.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-ROL-1947:500 lei 1949 obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RUE:1000 roubles Blagoveshchensk Branch of Govertment Bank front.png",
+		"verdict": "wrong",
+		"note": "A 1920 note of the Blagoveshchensk branch, a regional issue of the Civil War."
+	},
+	{
+		"id": "note:X-RUE:20.000 Rubles - Bukharan People's Soviet Republic (1921) V1 02.jpg",
+		"verdict": "wrong",
+		"note": "A 1921 note of the Bukharan People's Soviet Republic."
+	},
+	{
+		"id": "note:X-RUE:200 Roubles cossacks 1919.jpg",
+		"verdict": "wrong",
+		"note": "A 1919 note of the Armed Forces of South Russia in the Civil War."
+	},
+	{
+		"id": "note:X-RUE:2500 рублей. Аверс.jpg",
+		"verdict": "wrong",
+		"note": "A 1922 note with Arabic-script text from Central Asia, not an imperial ruble."
+	},
+	{
+		"id": "note:X-RUE:40 рублей.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RUE:50 Rubles - South Russian Government Bank (1920) Bisco5 02.jpg",
+		"verdict": "wrong",
+		"note": "A 1920 note of the South Russian government in the Civil War, not of the Russian state."
+	},
+	{
+		"id": "note:X-RUE:500 Rubles - Far Eastern Republic (1920) Bisco5 01.jpg",
+		"verdict": "wrong",
+		"note": "A 1920 note of the Far Eastern Republic."
+	},
+	{
+		"id": "note:X-RUE:Banknote from Russia 100 Rubel 1918.jpg",
+		"verdict": "wrong",
+		"note": "A note issued in the Far East in the Civil War (dated 1918), not by the imperial or Provisional government."
+	},
+	{
+		"id": "note:X-RUE:Russian Empire 1905 3 F.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RUE:Russian Empire-1909-Banknote-25-ЕФ Series-Obverse.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RUE:Russian Empire-1909-Banknote-5-УА Series-Shipov-P. Baryshev-Obverse.png",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RUE:Банкнота, кредитный билет 10 рублей образца 1909 года. ДЯ 207500. Лицевая сторона--moneymuseum-by.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RUE:Государственный казначейский знак 20 рублей. Лицевая сторона--moneymuseum-by.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RUE:Государственный кредитный билет 1 рубль. НБ-382. Лицевая сторона--moneymuseum-by.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RUE:Государственный кредитный билет, 250 рублей. АА-053. Оборотная сторона--moneymuseum-by.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-RUE:Деникинки. 10000 рублей 1919. Аверс.jpg",
+		"verdict": "wrong",
+		"note": "A 1919 note of the Armed Forces of South Russia in the Civil War."
+	},
+	{
+		"id": "note:X-RUE:Донские деньги - 5000 рублей. Аверс. 1919. Ростов.jpg",
+		"verdict": "wrong",
+		"note": "A 1919 note issued at Rostov in the Civil War."
+	},
+	{
+		"id": "note:X-SER:Copper banknote with death threat for counterfeiting, 10 Riksdaler, 1803 AD, TM24662 - Tekniska museet - Stockholm, Sweden - DSC01544.JPG",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-SSD:StraitsSettlementsP17a-5Dollars-1934-donateddz f.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-TNF:1 franc - 1920 - Tunisie - obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-TNF:1000 francs - 1946 - obverse - Tunisie Algérie.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-TNF:2 franc - 1943 - Tunisia - obverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-TNF:50 francs - 1941 - reverse.jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-UYP-1862:1 Peso (Uruguay, 1896).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-UYP-1862:URU-S181-Banco Herrera, Eastman & Ca-10 Pesos (1873).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-UYP-1862:URU-S214b-Banco Italiano-100 Pesos (1887, face only).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-UYP-1862:URU-S238r-Banco de Londres y Rio de la Plata-50 Pesos (1872, uniface).jpg",
+		"verdict": "ok",
+		"note": ""
+	},
+	{
+		"id": "note:X-UYP-1862:URU-S292-El Banco Maua & Cia-20 Pesos (1871, uniface).jpg",
+		"verdict": "ok",
+		"note": ""
+	}
+]

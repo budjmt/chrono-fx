@@ -99,7 +99,7 @@ function rateAt(history: History, monthly: Monthly | undefined, id: CurrencyId, 
 }
 
 /**
- * Cross rate between two currencies in `when`, via USD (README §4.2): the average of a year, or
+ * Cross rate between two currencies in `when`, via USD (docs/spec.md §4.2): the average of a year, or
  * of a month (or a day's rate) where there is data for it. Each currency must have a value for then in the
  * currency actually in use.
  */

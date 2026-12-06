@@ -4,6 +4,7 @@
 	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
 	import { currencySymbol, isIsoCode, NON_ISO_NOTE } from '#lib/format/currency.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
+	import { Layer } from '#lib/stores/layers.svelte.js';
 
 	interface Props {
 		id: string;
@@ -213,7 +214,14 @@
 		};
 	});
 
+	/** Back closes the list, as it would a page (a phone's back gesture most of all). */
+	// svelte-ignore state_referenced_locally
+	const layer = new Layer(id, () => {
+		if (open) hide(false);
+	});
+
 	async function show() {
+		void layer.push(() => open);
 		sheet = byFinger();
 		query = '';
 		active = Math.max(
@@ -233,6 +241,7 @@
 	}
 
 	function hide(restoreFocus = true) {
+		layer.pop();
 		open = false;
 		query = '';
 		if (restoreFocus) trigger?.focus();

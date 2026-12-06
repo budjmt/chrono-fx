@@ -9,6 +9,8 @@ declare global {
 		interface PageState {
 			/** The conversion (link parameters) a history entry shows. */
 			conversion?: string;
+			/** Popups open over the page, a step each, for Back to undo (lib/stores/layers). */
+			layers?: string[];
 		}
 		// interface Platform {}
 	}

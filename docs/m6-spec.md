@@ -1,7 +1,7 @@
 # M6 spec: high-inflation detail and sub-units
 
 Status: **built** (2026-12-03), days included. Covers F10, F11, §6.4, D4 and D5 of the
-[README](../README.md). Where the build departed from the plan, this says what was built; section 11
+[spec](spec.md). Where the build departed from the plan, this says what was built; section 11
 lists the departures and what is still open.
 
 ## 1. Summary
@@ -22,7 +22,7 @@ M6 is two unrelated features. They share no code and can ship in either order.
 | 6.4   | Sub-units and the amount style setting: **done**                 | M            | –          |
 | 6.5   | Days: Germany 1922–23 and Hungary 1945–46: **done**              | S each       | 6.2, 6.3   |
 
-M6 is done after 6.1, 6.2 and 6.4, which meet the README's exit criteria. 6.3 ships one economy at a
+M6 is done after 6.1, 6.2 and 6.4, which meet the spec's exit criteria. 6.3 ships one economy at a
 time, whenever its data is ready.
 
 ### Decisions
@@ -227,7 +227,7 @@ The pipeline derives them, then a curated list in `curation.ts` corrects them.
    better. If the data starts inside the episode there isn't one, and the app doesn't offer it.
 4. Curated changes need a citation and a quote, like every other curated fact.
 
-This answers open question 3 in the README (§10) as it proposed: 100% a year, with Cagan peaks marked.
+This answers open question 3 in the spec (§10) as it proposed: 100% a year, with Cagan peaks marked.
 
 ### 4.3 Conversion
 
@@ -355,7 +355,7 @@ annual `until` already implies.
 
 ## 8. Tests
 
-- **Exit tests from the README:** £sd round-trips for every farthing from 0 to £2, through text, link and
+- **Exit tests from the spec:** £sd round-trips for every farthing from 0 to £2, through text, link and
   storage. Weimar 1923 and Hungary 1946 convert by month with a D warning.
 - **Golden, each against a figure from a source other than the one used:** a 1923 mark against a
   published dollar quotation; July 1946 pengő to forint and to dollars at 11.74 forints; Argentina,

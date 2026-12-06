@@ -1,5 +1,5 @@
 /**
- * Lookups into the annual series in `History` (README §6).
+ * Lookups into the annual series in `History` (docs/spec.md §6).
  */
 import { dayNumber, monthNumber, parsePeriod, periodOf } from './period.js';
 import type {

@@ -1,8 +1,8 @@
 /**
- * Currency lineage: redenominations, replacements and fixed conversions (README §4.2, §6.1).
+ * Currency lineage: redenominations, replacements and fixed conversions (docs/spec.md §4.2, §6.1).
  *
  * Every link cites where its ratio and date come from, and its tier reflects that citation
- * (README §6.3, "Lineage is cited per link"):
+ * (docs/spec.md §6.3, "Lineage is cited per link"):
  *   A: ratio stated in the governing instrument or an official notice (EU regulation, ECB,
  *      central bank, ISO 4217 amendment).
  *   B: ratio stated in a reputable secondary reference (Wikipedia, checked against the article
@@ -22,6 +22,7 @@ import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 const CHECKED = '2026-11-29';
 
 const LIGANDA_BA = 'https://liganda.ch/ligmohi/BA_ccyunit.html';
+const LIGANDA_GN = 'https://liganda.ch/ligmohi/GN_ccyunit.html';
 
 const POLGEONOW =
 	'https://polgeonow.com/2015/11/death-of-zimbabwe-dollar-currency-demonetized.html';
@@ -50,6 +51,18 @@ export const LINEAGE_SOURCES: Source[] = [
 			container: 'Liganda',
 			url: LIGANDA_BA,
 			retrieved: '2026-12-03'
+		}
+	},
+	{
+		id: 'liganda-gn',
+		name: 'Liganda — Monetary History (Guinea)',
+		url: LIGANDA_GN,
+		ref: {
+			type: 'webpage',
+			title: 'Monetary history: Guinea',
+			container: 'Liganda',
+			url: LIGANDA_GN,
+			retrieved: '2026-12-05'
 		}
 	},
 	{
@@ -585,9 +598,22 @@ export const LINEAGE: LineageLink[] = [
 	link('GEK', 'GEL', '1995-10-02', 1_000_000, 'B', WIKI('Georgian lari')),
 	link('GHC', 'GHS', '2007-07-01', 10_000, 'B', WIKI('Ghanaian cedi')),
 	// Wikipedia says the franc returned "in 1985"; ISO withdrew the syli in February 1986.
-	link('GNS', 'GNF', '1986', 1, 'B', {
-		...ISO_LIST3('GNS, Syli, withdrawn 1986-02'),
-		note: 'At par (Wikipedia, “Guinean franc”, dates the reintroduction to 1985)'
+	// Liganda: "Presidential decree [No. 4] on the currency reform" of 3 January 1986, new notes from
+	// 6 January, the syli demonetised on 28 January; "Transition 1 : 1". ISO List Three withdraws GNS
+	// in February 1986. Wikipedia ("Guinean franc") dates the franc's return to 1985, which neither has.
+	link('GNS', 'GNF', '1986-01-06', 1, 'B', {
+		source: 'liganda-gn',
+		citation: 'Liganda, “Monetary History: Guinea”',
+		url: LIGANDA_GN,
+		ref: {
+			type: 'webpage',
+			title: 'Monetary history: Guinea',
+			container: 'Liganda',
+			url: LIGANDA_GN,
+			retrieved: '2026-12-05'
+		},
+		note: 'At par, by the decree of 3 January 1986; the syli was demonetised on 28 January',
+		seeAlso: [ISO_LIST3('GNS, Syli, withdrawn 1986-02').ref]
 	}),
 	link('GQE', 'XAF', '1985-01-02', 4, 'B', WIKI('Equatorial Guinean ekwele')),
 	link('GWP', 'XOF', '1997-05-02', 65, 'B', WIKI('Guinea-Bissau peso')),
@@ -755,7 +781,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-NZP', 'NZD', '1967-07-10', 0.5, 'B', WIKI('New Zealand pound')),
 	link('X-ZAP', 'ZAR', '1961-02-14', 0.5, 'B', WIKI('South African pound')),
 
-	// Mid-century currencies, so the IMF's 1950s data has somewhere to go (README M2 gaps).
+	// Mid-century currencies, so the IMF's 1950s data has somewhere to go (docs/spec.md M2 gaps).
 	// Each successor's own article states the date and the par ratio ("replaced the East African
 	// shilling at par"); Uganda's gives only the year.
 	{ ...link('X-EAS', 'KES', '1966-09-14', 1, 'B', WIKI('Kenyan shilling')), primary: true },
@@ -965,12 +991,12 @@ export const LINEAGE: LineageLink[] = [
 
 /**
  * Pre-ISO currencies needed for 1900+ coverage of major economies. Namespaced ids per the
- * spec (README §6.1). Validity years from the cited articles.
+ * spec (docs/spec.md §6.1). Validity years from the cited articles.
  */
 export const PRE_ISO: Currency[] = [
 	...OLDER_CURRENCIES,
 	// Germany's mark before the Reichsmark: on gold until August 1914, then the Papiermark until
-	// the 1923 hyperinflation (README §6.4). Linked below; 1923 itself awaits monthly data (M6).
+	// the 1923 hyperinflation (docs/spec.md §6.4). Linked below; 1923 itself awaits monthly data (M6).
 	{
 		id: 'X-GM',
 		name: 'German gold mark',

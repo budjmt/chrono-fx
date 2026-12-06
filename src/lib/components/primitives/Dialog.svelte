@@ -11,6 +11,7 @@
 		note,
 		open = $bindable(false),
 		wide = false,
+		fill = false,
 		onclose,
 		header,
 		children
@@ -21,6 +22,8 @@
 		note?: string;
 		open?: boolean;
 		wide?: boolean;
+		/** Nearly the whole screen, and the body doesn't scroll: it lays itself out to fit. */
+		fill?: boolean;
 		onclose?: () => void;
 		/** Controls under the title that stay put while the body scrolls. */
 		header?: Snippet;
@@ -45,6 +48,7 @@
 <dialog
 	bind:this={dialog}
 	class:wide
+	class:fill
 	aria-labelledby="{id}-title{note ? ` ${id}-note` : ''}"
 	onclose={closed}
 	onclick={(e) => {
@@ -82,6 +86,16 @@
 	dialog.wide {
 		width: min(64rem, calc(100vw - 2rem));
 		height: min(46rem, calc(100dvh - 2rem));
+	}
+	dialog.fill {
+		width: min(80rem, calc(100vw - 2rem));
+		height: calc(100dvh - 2rem);
+		max-height: calc(100dvh - 2rem);
+	}
+	.fill .body {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
 	}
 	dialog::backdrop {
 		background: rgb(14 13 11 / 0.6);
@@ -171,6 +185,14 @@
 			flex: none;
 			overflow: visible;
 		}
+		.fill .frame {
+			overflow: hidden;
+		}
+		.fill .body {
+			flex: 1;
+			overflow: hidden;
+			padding-block: 0.5rem;
+		}
 	}
 	@media (max-width: 43.99rem) {
 		.controls {
@@ -182,7 +204,8 @@
 	}
 	@media (max-width: 40rem) {
 		dialog,
-		dialog.wide {
+		dialog.wide,
+		dialog.fill {
 			width: 100vw;
 			max-width: 100vw;
 			height: 100dvh;

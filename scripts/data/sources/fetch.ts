@@ -40,7 +40,7 @@ export const cachedJson = async <T>(name: string, url: string) =>
 /**
  * When the cached sources were last downloaded (UTC date of the newest file), or undefined
  * with an empty cache. References cite this as their retrieval date, so rebuilding from the
- * same cache produces identical output (README N5).
+ * same cache produces identical output (docs/spec.md N5).
  */
 export function cacheRetrievalDate(): string | undefined {
 	if (!existsSync(CACHE)) return undefined;

@@ -85,6 +85,15 @@ describe('fractionDigits', () => {
 		expect(fractionDigits(0.002345, 2)).toBe(6);
 		expect(fractionDigits(0.5, 2)).toBe(4);
 	});
+	it('keeps two digits of a small amount in a currency without minor units', () => {
+		// A dollar was 3.25 Lebanese pounds in 1955, and 10.44 pesetas in 1931.
+		expect(formatAmount(3.25, 0, 'en')).toBe('3.25');
+		expect(formatAmount(10.4384, 0, 'en')).toBe('10.44');
+		expect(formatAmount(2.3, 0, 'en')).toBe('2.30');
+		expect(formatAmount(5, 0, 'en')).toBe('5');
+		expect(formatAmount(99.999, 0, 'en')).toBe('100');
+		expect(formatAmount(149.7, 0, 'en')).toBe('150');
+	});
 });
 
 describe('formatAmount', () => {

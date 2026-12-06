@@ -9,7 +9,7 @@ import type {
 	Region,
 	Year
 } from '../../src/lib/domain/types.js';
-import { factbook, wiki, type Citation } from './cite.js';
+import { factbook, read, wiki, type Citation } from './cite.js';
 import type { Crop } from './icons.js';
 import { OLDER_ARTICLES, OLDER_LSD } from './older-currencies.js';
 
@@ -31,7 +31,7 @@ export const UNION_CODES = new Set(['EUR', 'XOF', 'XAF', 'XCD', 'XPF', 'XCG', 'A
 export const INCLUDE_NON_TENDER = new Set(['XEU']);
 
 /**
- * Price-index economy for shared currencies (README §4.2). The euro uses the euro-area index;
+ * Price-index economy for shared currencies (docs/spec.md §4.2). The euro uses the euro-area index;
  * other unions use their largest member economy as a proxy, which is flagged in results.
  */
 export const UNION_ECONOMIES: Record<string, Override> = {
@@ -1009,7 +1009,7 @@ export const ARTICLES: Record<string, Citation> = {
 };
 
 /**
- * Bespoke images (README D7, I1): a coin or note for notable legacy currencies, from Wikimedia
+ * Bespoke images (docs/spec.md D7, I1): a coin or note for notable legacy currencies, from Wikimedia
  * Commons. The build fetches each file's license and author from Commons and refuses one that
  * isn't free (I4). `crop` and `shape` only say how to render it: a coin is trimmed and masked to
  * a circle; `crop` keeps one side of a file showing obverse and reverse together, or one object of a
@@ -1099,7 +1099,20 @@ export const CURRENCY_IMAGES: Record<
 		alt: '1 penny coin, 1940'
 	},
 	'X-RM': { file: '1 Reichsmark 1925 VS.jpg', shape: 'coin', alt: '1 Reichsmark coin, 1925' },
-	'X-ZAP': { file: 'South African Pound.jpg', shape: 'note', alt: '1 pound note' }
+	'X-ZAP': { file: 'South African Pound.jpg', shape: 'note', alt: '1 pound note' },
+	// Its only other picture is a collage of several notes, fanned out.
+	ZWL: {
+		file: 'Reserve Bank of Zimbabwe 5 dollars 2019 obverse.jpg',
+		shape: 'note',
+		alt: '5 dollars banknote, 2019'
+	},
+	// The only one on Commons: the front note of a display case, photographed in a dark room.
+	XCG: {
+		file: '20 gliders 2025.jpg',
+		shape: 'note',
+		crop: { x: 0.13, y: 0.37, width: 0.84, height: 0.47 },
+		alt: '50 guilders banknote'
+	}
 };
 
 /**
@@ -1114,12 +1127,15 @@ export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']
  * symbol the article quotes for the earlier currency.
  */
 /**
- * Symbols in daily use before a currency's current one (README: symbols by era), oldest first:
+ * Symbols in daily use before a currency's current one (docs/spec.md: symbols by era), oldest first:
  * each until its last year. A side pinned to such a year shows that one: the Turkish lira was
  * YTL in 2005–2008 and TL in 2009–2011 before ₺. `symbol` absent: none was in common use. Where
  * the article doesn't give the earlier form, it is CLDR's for the issuer's language (грн, сом).
  */
-export const SYMBOLS_BEFORE: Record<string, { until: Year; symbol?: string; cite: Citation }[]> = {
+export const SYMBOLS_BEFORE: Record<
+	string,
+	{ until: Year; symbol?: string; cite: Citation; spacing?: { space: boolean; cite: Citation } }[]
+> = {
 	PES: [
 		{
 			until: 1930,
@@ -1216,6 +1232,336 @@ export interface CuratedNotation extends Notation {
 	cite: Citation;
 }
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	MDL: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'National Bank of Moldova, inflation report, February 2026',
+			'https://bnm.md/files/Caseta_1_RI_februarie_2026.pdf',
+			'3,62 lei/litru'
+		)
+	},
+	MRU: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Le Calame (Nouakchott), 16 June 2024',
+			'https://www.lecalame.info/?q=node/16022',
+			'le petit mouton qu’il a acquis à 4000 MRU'
+		)
+	},
+	KHR: {
+		position: 'after',
+		space: false,
+		cite: read(
+			'Kampong Speu Provincial Department of Information, 4 December 2026',
+			'https://kampongspeu.info.gov.kh/km/article/01a23f6c-f340-7681-8b2b-54edd1ef8164',
+			'១៤,០០០,០០០៛'
+		)
+	},
+	MZN: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Banco de Moçambique, METIX instant payments',
+			'https://www.bancomoc.mz/pt/areas-de-actuacao/sistemas-de-pagamentos/metix/',
+			'200.000,00 MT para particulares'
+		)
+	},
+	LBP: {
+		position: 'before',
+		space: false,
+		cite: read(
+			"L'Orient Today, Fuel prices climb again in Lebanon",
+			'https://today.lorientlejour.com/article/1477101/fuel-prices-climb-again-in-lebanon.html',
+			'Diesel shows a similar trend, with an increase of LL38,000'
+		)
+	},
+	SYP: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Syria Today (sp-today.com), fuel prices',
+			'https://sp-today.com/ar/',
+			'بنزين 95 195 ل.س جديدة / لتر'
+		)
+	},
+	'X-SYP-1948': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Athr Press, on the new Syrian banknotes',
+			'https://athrpress.com/%d8%b1%d9%88%d9%8a%d8%aa%d8%b1%d8%b2-%d8%b3%d9%88%d8%b1%d9%8a%d8%a7-%d8%b3%d8%aa%d8%b5%d8%af%d8%b1-%d8%a3%d9%88%d8%b1%d8%a7%d9%82%d8%a7%d9%8b-%d9%86%d9%82%d8%af%d9%8a%d8%a9-%d8%ac%d8%af%d9%8a%d8%af/%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af/',
+			'صورة رئيس النظام السابق حافظ الأسد على فئة 1000 ل.س'
+		)
+	},
+	EGP: {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Al-Ahram Weekly, Rising milk prices, 14 September 2023',
+			'https://english.ahram.org.eg/NewsContent/50/1201/508267/AlAhram-Weekly/Egypt/Rising-milk-prices.aspx',
+			'packaged milk has surged to LE40, rising from LE30'
+		)
+	},
+	LAK: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Lao Telecom, questions and answers',
+			'https://www.laotel.com/la/faq.php',
+			'ລາຄາຂາຍຊິມ 60,000 ກີບ'
+		)
+	},
+	MAD: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Morocco, Ministry of Finance, tax circular no. 737 (Finance Act 2026)',
+			'https://www.finances.gov.ma/Publication/dgi/2026/NC737LF2026.pdf',
+			'pour le prix de 7 800 000 DH'
+		)
+	},
+	LKR: {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Yatiyantota Pradeshiya Sabha, fees for services',
+			'https://yatiyantota.ps.gov.lk/?page_id=114',
+			'ගාස්තු රු.10.00'
+		)
+	},
+	XCD: {
+		position: 'before',
+		space: false,
+		cite: read(
+			'St Kitts and Nevis Information Service, 6 November 2026',
+			'https://www.sknis.gov.kn/2026/11/06/government-subsidies-keep-st-kitts-and-nevis-cooking-gas-prices-lowest-in-the-eccu/',
+			'keep the cost of a 20-pound cylinder at EC$30'
+		)
+	},
+	MOP: {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Macau Daily Times, diesel subsidy scheme, May 2026',
+			'https://macaudailytimes.com.mo/govt-rolls-out-two-month-diesel-subsidy-scheme-with-mop80-million-budget.html',
+			'a diesel price subsidy of MOP3.3 per liter'
+		)
+	},
+	GNF: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Guinéenews, 4 July 2026',
+			'https://guineenews.org/2026/07/04/grave-penurie-dessence-a-kindia-le-litre-se-negocie-entre-25-et-30-000-gnf-au-marche-noir/',
+			'le litre se négocie entre 25 et 30 000 GNF au marché noir'
+		)
+	},
+	DJF: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Djibouti, Decree 2005-0101/PRE on a new banknote',
+			'https://www.journalofficiel.dj/arabe/textes-juridiques/page/457',
+			'portant émission d’un nouveau billet de 1.000 FDJ'
+		)
+	},
+	STN: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Diário da Assembleia Nacional (São Tomé e Príncipe), 17 December 2020',
+			'https://www2.camara.leg.br/saotomeeprincipe/diarios-da-an/xi-legislatura-22-11-2018/ii-serie-a/5.a-sessao-legislativa/DAN016-IIS.pdf',
+			'Despesas de Funcionamento fixadas no valor de Dbs 2.136.609.000,00'
+		)
+	},
+	MLF: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'UNIDO, report on industry in Mali, 1979',
+			'https://downloads.unido.org/ot/47/88/4788160/00001-10000_09987.pdf',
+			'40. 000 FM/mois'
+		)
+	},
+	GNS: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Guinea, copyright law of 1980, article 48',
+			'https://www.wipo.int/wipolex/fr/text/493832',
+			'avec un minimum de 500 sylis'
+		)
+	},
+	TMT: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Azatlyk Radiosy (Turkmen service of Radio Free Europe/Radio Liberty)',
+			'https://www.azathabar.com/a/prezident-saparyndan-on-it-pisikler-oldurildi-turkmen-news/33908363.html',
+			'her öldürilen it üçin 10 manat'
+		)
+	},
+	BGL: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'National Statistical Institute of Bulgaria, Statistical Yearbook 1991',
+			'https://www.nsi.bg/file/17628/God1991.pdf',
+			'до 0,49 лв. са включени в долната групировка'
+		)
+	},
+	BGM: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Central Statistical Office of Bulgaria, Statistical Yearbook 1956',
+			'https://www.nsi.bg/file/17457/God1956.pdf',
+			'До 100 лв.'
+		)
+	},
+	DOP: {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Diario Libre (Santo Domingo), 26 September 2025',
+			'https://diariolibre.com/economia/energia/2025/09/26/el-precio-de-los-combustibles-queda-sin-variacion/3258710',
+			'se destinarán RD$143.8 MM en subsidios'
+		)
+	},
+	NAD: {
+		position: 'before',
+		space: false,
+		cite: read(
+			'The Namibian, on fuel prices',
+			'https://www.namibian.com.na/fuel-prices-to-remain-unchanged-in-october/',
+			'averaging N$17.49 per US dollar in September'
+		)
+	},
+	ZWL: {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Commercial Farmers’ Union of Zimbabwe, on the 2019 mid-term budget',
+			'https://cfuzim.org/wp-content/uploads/2019/08/budgetmid19.pdf',
+			'Total revenues for 2019 are projected at ZWL$14.06 billion'
+		)
+	},
+	ERN: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Gazette of Eritrean Laws, 26 January 2017, its price',
+			'https://www.cms.int/dugong/sites/default/files/document/cms_nlp_eri_notice_127_2017.pdf',
+			'Price Nakfa 25'
+		)
+	},
+	VND: {
+		position: 'after',
+		space: false,
+		cite: read(
+			'VietnamFinance, on a supermarket promotion',
+			'https://vietnamfinance.vn/chuong-trinh-quang-ba-hang-viet-lon-nhat-nam-cua-saigon-coop-d131765.html',
+			'hóa đơn từ 80.000đ'
+		)
+	},
+	SRD: {
+		position: 'before',
+		space: true,
+		cite: read('Starnieuws (Paramaribo)', 'https://www.starnieuws.com/', 'SRD 13.000 buitgemaakt')
+	},
+	SCR: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Seychelles, Licences Act (Act 23 of 2010)',
+			'https://faolex.fao.org/docs/pdf/sey144173.pdf',
+			'the annual gross turnover does not exceed SCR100,000'
+		)
+	},
+	GRD: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Greek Ministry of Finance, circular ΠΟΛ.1060 of 23 February 1998',
+			'https://www.taxheaven.gr/circulars/1596',
+			'Από 20.000 δρχ. σε 25.000 δρχ. το ποσό της μείωσης'
+		)
+	},
+	MGF: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Madagascar, Law 97-041 on ionising radiation, article 46',
+			'https://faolex.fao.org/docs/pdf/mad27015.pdf',
+			'une peine d’amende de 5.000.000 FMG à 50.000.000 FMG'
+		)
+	},
+	MRO: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Mauritania, Finance Law 2011-009 for 2011',
+			'https://www.finances.gov.mr/Recueil_des_textes_relatifs_a_la_mission_du_Ministere/LF/TEXTES/LFI/Loi%202011-009%20LFI%20pour%202011.pdf',
+			'trois cents millions d’ouguiyas (300.000.000 UM)'
+		)
+	},
+	AON: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Diário da República (Angola), 9 June 1995, its price',
+			'https://faolex.fao.org/docs/pdf/ang120478.pdf',
+			'NKz 18 000.00'
+		)
+	},
+	AOR: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Diário da República (Angola), 29 March 1996, its price',
+			'https://faolex.fao.org/docs/pdf/ang65282.pdf',
+			'KzR 6 000.00'
+		)
+	},
+	ZRZ: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Supreme Court of Justice of Zaire, judgment of 1984',
+			'https://www.droitcongolais.info/EN/files/3.14.-arret-1984.pdf',
+			'48.300, 48.400 et 48.600 Z, soit au total 145.300 Z'
+		)
+	},
+	ZRN: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Info-Zaïre no. 111, February 1996',
+			'https://www.africa.upenn.edu/Urgent_Action/apic_21296.html',
+			'a monthly salary of 3 million NZ ($195 US)'
+		)
+	},
+	// Both CFA francs are written after the amount in the French-speaking states that use them.
+	XOF: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Prime Minister’s Office of Senegal, “Baisse des prix des hydrocarbures”',
+			'https://primature.sn/publications/communiques-officiels/baisse-des-prix-des-hydrocarbures',
+			'Ancien prix : 990 FCFA/litre'
+		)
+	},
+	XAF: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'KOACI, 3 February 2024, on fuel prices in Cameroon',
+			'https://www.koaci.com/article/2024/02/03/cameroun/economie/cameroun-nouvelle-hausse-du-prix-du-carburant-un-an-apres-la-derniere-augmentation_175565.html',
+			'en hausse de 110 FCFA pour le super'
+		)
+	},
 	SAR: {
 		position: 'before',
 		space: true,
@@ -1240,17 +1586,15 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			]
 		}
 	},
+	// The press writes Dh3.28; the 2025 sign keeps its own space (SIGNS_SINCE).
 	AED: {
 		position: 'before',
-		space: true,
-		cite: {
-			citation: 'Central Bank of the UAE, Dirham Currency Symbol Guideline',
-			url: 'https://www.centralbank.ae/media/jlhi41xu/dirham_currency_symbol_guideline_english.pdf',
-			quote: [
-				'The symbol should be positioned to the left of the numeral.',
-				'Sufficient space is required between the symbol and the numeral.'
-			]
-		}
+		space: false,
+		cite: read(
+			'Gulf News, UAE petrol prices for December 2026',
+			'https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-december-2026-announced-1.500765579',
+			'Super 98 petrol will cost Dh3.28 a litre'
+		)
 	},
 	MVR: {
 		// The guideline states the side; its examples show the space.
@@ -1345,7 +1689,27 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
  * The first year a sign too new for fonts (Currency.sign) was in use; before it the currency's
  * other symbol shows (ر.س. for the Saudi riyal before 2025).
  */
-export const SIGNS_SINCE: Record<string, { since: Year; cite: Citation }> = {
+/** `spacing`: the sign's own space rule, where it differs from the currency's notation. */
+export const SIGNS_SINCE: Record<
+	string,
+	{ since: Year; cite: Citation; spacing?: { space: boolean; cite: Citation } }
+> = {
+	BYN: {
+		since: 2026,
+		cite: read(
+			'National Legal Internet Portal of Belarus, February 2026',
+			'https://pravo.by/novosti/novosti-pravo-by/2026/february/92133/',
+			'Постановлением Правления Национального банка от 27 января 2026 г. № 25 установлен графический знак официальной денежной единицы'
+		)
+	},
+	MVR: {
+		since: 2022,
+		cite: read(
+			'The Edition (Malé), 3 July 2022',
+			'https://edition.mv/currency/25138',
+			'Maldives Monetary Authority (MMA) officially introduces the new currency sign for Maldivian Rufiyaa'
+		)
+	},
 	SAR: {
 		since: 2025,
 		cite: wiki(
@@ -1355,6 +1719,17 @@ export const SIGNS_SINCE: Record<string, { since: Year; cite: Citation }> = {
 	},
 	AED: {
 		since: 2025,
+		spacing: {
+			space: true,
+			cite: {
+				citation: 'Central Bank of the UAE, Dirham Currency Symbol Guideline',
+				url: 'https://www.centralbank.ae/media/jlhi41xu/dirham_currency_symbol_guideline_english.pdf',
+				quote: [
+					'The symbol should be positioned to the left of the numeral.',
+					'Sufficient space is required between the symbol and the numeral.'
+				]
+			}
+		},
 		cite: wiki(
 			'United Arab Emirates dirham',
 			'In March 2025, the UAE Central Bank announced the creation of a Dirham currency symbol'
@@ -1370,7 +1745,23 @@ export const SIGNS_SINCE: Record<string, { since: Year; cite: Citation }> = {
 	}
 };
 
-export const CITED_SYMBOLS: Record<string, { symbol: string; cite: Citation }> = {
+const PTAS = {
+	symbol: 'ptas.',
+	cite: read(
+		'Agricultura (Madrid), 1985, no. 640',
+		'https://mapa.gob.es/ministerio/pags/Biblioteca/Revistas/pdf%5FAgri%2FAgri%5F1985%5F640%5Fcompleta%2Epdf',
+		'cuesta 82 ptas., el litro'
+	)
+};
+
+/**
+ * `also`: a second source shown beside the first, e.g. the Wikipedia article. `note`: shown to
+ * readers, e.g. why the symbol differs from the one Wikipedia gives.
+ */
+export const CITED_SYMBOLS: Record<
+	string,
+	{ symbol: string; cite: Citation; also?: Citation; note?: string }
+> = {
 	'X-GM': { symbol: 'ℳ', cite: wiki('German mark (1871)', 'sign: ℳ\uFE01') },
 	'X-PM': { symbol: 'ℳ', cite: wiki('Papiermark', 'sign: ℳ\uFE01') },
 	'X-CNY-1948': {
@@ -1384,16 +1775,17 @@ export const CITED_SYMBOLS: Record<string, { symbol: string; cite: Citation }> =
 		symbol: 'Rp',
 		cite: wiki('Indonesian rupiah', 'Its symbol, Rp, is placed before the amount.')
 	},
-	// The somoni is written SM throughout its article ("SM 1 = 1,000 Rbls"); CLDR's Tajik "сом." is
-	// the word, abbreviated.
-	// The rupee sign is the Rs ligature; Pakistan has no other official one.
+	// Pakistani papers print Rs, not the ligature ₨.
 	PKR: {
-		symbol: '₨',
-		cite: wiki(
-			'Rupee sign',
-			'is a currency sign used to represent the monetary unit of account in Pakistan, Sri Lanka, Nepal, Mauritius, Seychelles, and formerly in India.'
+		symbol: 'Rs',
+		cite: read(
+			'The Express Tribune (Karachi), 2026',
+			'https://tribune.com.pk/story/2595174/petrol-becomes-costlier-by-rs8-per-litre',
+			'Petrol becomes costlier by Rs8 per litre'
 		)
 	},
+	// The somoni is written SM throughout its article ("SM 1 = 1,000 Rbls"); CLDR's Tajik "сом." is
+	// the word, abbreviated.
 	TJS: { symbol: 'SM', cite: wiki('Tajikistani somoni', 'abbreviated: SM') },
 	// Its sign was never encoded; IS was the usual form.
 	ILR: {
@@ -1403,19 +1795,10 @@ export const CITED_SYMBOLS: Record<string, { symbol: string; cite: Citation }> =
 			'this symbol does not exist in Unicode'
 		])
 	},
-	// The Andorran peseta was Spain's at par, written the same way: ₧ is the Pts ligature.
-	ADP: {
-		symbol: '₧',
-		cite: wiki(
-			'Currency Symbols (Unicode block)',
-			'The peseta sign (U+20A7), inherited from code page 437, is usually displayed as a Pts ligature'
-		)
-	},
-	// Sri Lanka's own script, as the article gives it alongside ₨ (English) and ௹ (Tamil).
-	LKR: {
-		symbol: 'රු',
-		cite: wiki('Sri Lankan rupee', 'symbol: ₨ in English, රු in Sinhala, ௹ in Tamil')
-	},
+	// CLDR's ₧ is a typewriter's ligature; people wrote "ptas" or "pts" after the amount.
+	ESP: PTAS,
+	// The Andorran peseta was Spain's at par, counted in the same notes and coins.
+	ADP: PTAS,
 	// The Burmese kyat of 1952–1989 shares the article: written K, as the kyat still is.
 	BUK: {
 		symbol: 'K',
@@ -1486,6 +1869,420 @@ export const CITED_SYMBOLS: Record<string, { symbol: string; cite: Citation }> =
 	ZMK: {
 		symbol: 'K',
 		cite: wiki('Zambian kwacha', "During this period, the old currency was denoted by 'K'")
+	},
+	// As written in the countries themselves, where CLDR's English data has another form (₤, RF, USh,
+	// ZK, CFPF, ₯) or none. Each was seen in at least two documents
+	// (docs/currency-audit-progress.json lists them); one is quoted here.
+	// SRD, SCR and KMF amounts are written with the code, which the app shows in the currency’s name.
+	DJF: {
+		symbol: 'FDJ',
+		cite: read(
+			'Djibouti, Decree 2005-0101/PRE on a new banknote',
+			'https://www.journalofficiel.dj/arabe/textes-juridiques/page/457',
+			'portant émission d’un nouveau billet de 1.000 FDJ'
+		)
+	},
+	STN: {
+		symbol: 'Dbs',
+		cite: read(
+			'Diário da Assembleia Nacional (São Tomé e Príncipe), 17 December 2020',
+			'https://www2.camara.leg.br/saotomeeprincipe/diarios-da-an/xi-legislatura-22-11-2018/ii-serie-a/5.a-sessao-legislativa/DAN016-IIS.pdf',
+			'Despesas de Funcionamento fixadas no valor de Dbs 2.136.609.000,00'
+		)
+	},
+	MLF: {
+		symbol: 'FM',
+		cite: read(
+			'UNIDO, report on industry in Mali, 1979',
+			'https://downloads.unido.org/ot/47/88/4788160/00001-10000_09987.pdf',
+			'40. 000 FM/mois'
+		)
+	},
+	GNS: {
+		symbol: 'sylis',
+		cite: read(
+			'Guinea, copyright law of 1980, article 48',
+			'https://www.wipo.int/wipolex/fr/text/493832',
+			'avec un minimum de 500 sylis'
+		)
+	},
+	TMT: {
+		symbol: 'manat',
+		cite: read(
+			'Azatlyk Radiosy (Turkmen service of Radio Free Europe/Radio Liberty)',
+			'https://www.azathabar.com/a/prezident-saparyndan-on-it-pisikler-oldurildi-turkmen-news/33908363.html',
+			'her öldürilen it üçin 10 manat'
+		)
+	},
+	BGL: {
+		symbol: 'лв.',
+		cite: read(
+			'National Statistical Institute of Bulgaria, Statistical Yearbook 1991',
+			'https://www.nsi.bg/file/17628/God1991.pdf',
+			'до 0,49 лв. са включени в долната групировка'
+		)
+	},
+	BGM: {
+		symbol: 'лв.',
+		cite: read(
+			'Central Statistical Office of Bulgaria, Statistical Yearbook 1956',
+			'https://www.nsi.bg/file/17457/God1956.pdf',
+			'До 100 лв.'
+		)
+	},
+	DOP: {
+		symbol: 'RD$',
+		cite: read(
+			'Diario Libre (Santo Domingo), 26 September 2025',
+			'https://diariolibre.com/economia/energia/2025/09/26/el-precio-de-los-combustibles-queda-sin-variacion/3258710',
+			'se destinarán RD$143.8 MM en subsidios'
+		)
+	},
+	NAD: {
+		symbol: 'N$',
+		cite: read(
+			'The Namibian, on fuel prices',
+			'https://www.namibian.com.na/fuel-prices-to-remain-unchanged-in-october/',
+			'averaging N$17.49 per US dollar in September'
+		)
+	},
+	ZWL: {
+		symbol: 'ZWL$',
+		cite: read(
+			'Commercial Farmers’ Union of Zimbabwe, on the 2019 mid-term budget',
+			'https://cfuzim.org/wp-content/uploads/2019/08/budgetmid19.pdf',
+			'Total revenues for 2019 are projected at ZWL$14.06 billion'
+		)
+	},
+	ERN: {
+		symbol: 'Nakfa',
+		cite: read(
+			'Gazette of Eritrean Laws, 26 January 2017, its price',
+			'https://www.cms.int/dugong/sites/default/files/document/cms_nlp_eri_notice_127_2017.pdf',
+			'Price Nakfa 25'
+		)
+	},
+	VND: {
+		symbol: 'đ',
+		cite: read(
+			'VietnamFinance, on a supermarket promotion',
+			'https://vietnamfinance.vn/chuong-trinh-quang-ba-hang-viet-lon-nhat-nam-cua-saigon-coop-d131765.html',
+			'hóa đơn từ 80.000đ'
+		)
+	},
+	SRD: {
+		symbol: 'SRD',
+		cite: read('Starnieuws (Paramaribo)', 'https://www.starnieuws.com/', 'SRD 13.000 buitgemaakt')
+	},
+	SCR: {
+		symbol: 'SCR',
+		cite: read(
+			'Seychelles, Licences Act (Act 23 of 2010)',
+			'https://faolex.fao.org/docs/pdf/sey144173.pdf',
+			'the annual gross turnover does not exceed SCR100,000'
+		)
+	},
+	KMF: {
+		symbol: 'KMF',
+		cite: read(
+			'Ministry of Finance of the Comoros, citizens’ budget 2024',
+			'https://finances.gouv.km/wp-content/uploads/2024/11/Direction-generale-du-Budjet-2024.pdf',
+			'Subvention de la chambre d’agriculture 115 000 000 KMF'
+		)
+	},
+	// Guinean francs are written with the code, as SRD is.
+	MDL: {
+		symbol: 'lei',
+		cite: read(
+			'National Bank of Moldova, inflation report, February 2026',
+			'https://bnm.md/files/Caseta_1_RI_februarie_2026.pdf',
+			'3,62 lei/litru'
+		)
+	},
+	GNF: {
+		symbol: 'GNF',
+		cite: read(
+			'Guinéenews, 4 July 2026',
+			'https://guineenews.org/2026/07/04/grave-penurie-dessence-a-kindia-le-litre-se-negocie-entre-25-et-30-000-gnf-au-marche-noir/',
+			'le litre se négocie entre 25 et 30 000 GNF au marché noir'
+		)
+	},
+	// Egyptian English-language press has written LE since at least the 1970s; E£ isn't used.
+	MRU: {
+		symbol: 'MRU',
+		cite: read(
+			'Le Calame (Nouakchott), 16 June 2024',
+			'https://www.lecalame.info/?q=node/16022',
+			'le petit mouton qu’il a acquis à 4000 MRU'
+		),
+		also: read(
+			'Chinguitel, prepaid tariffs',
+			'https://www.chinguitel.mr/new_site/View/Individual/prepaid_mauritanian.php',
+			'MauriNet 512 Mo 20 MRU'
+		),
+		note: 'Since the 2018 redenomination (10 old ouguiyas = 1 new), Latin-script prices are written MRU; before it, UM. Arabic writes the word أوقية, often adding جديدة (new) or قديمة (old).'
+	},
+	KHR: {
+		symbol: '៛',
+		cite: read(
+			'Kampong Speu Provincial Department of Information, 4 December 2026',
+			'https://kampongspeu.info.gov.kh/km/article/01a23f6c-f340-7681-8b2b-54edd1ef8164',
+			'១៤,០០០,០០០៛'
+		),
+		also: read(
+			'Cambodia, Ministry of Commerce, fuel prices for 11–20 March 2025',
+			'https://www.moc.gov.kh/kh/news/2928',
+			'ចុះថ្លៃ ១០០៛'
+		),
+		note: 'Cambodian government documents write ៛ after the amount (the Royal Gazette did so in 2004: ១.១៣៧.៥០០៛); newspapers usually write the word រៀល (riel) instead.'
+	},
+	MZN: {
+		symbol: 'MT',
+		cite: read(
+			'Banco de Moçambique, METIX instant payments',
+			'https://www.bancomoc.mz/pt/areas-de-actuacao/sistemas-de-pagamentos/metix/',
+			'200.000,00 MT para particulares'
+		),
+		also: read(
+			'Vodacom Moçambique, prepaid tariffs',
+			'https://www.vm.co.mz/artigo/tarifario-pre-pago',
+			'5.5 MT/min'
+		),
+		note: 'MTn marked the new metical only during the 2006 changeover, when old and new notes circulated together; from 1 January 2007 the abbreviation went back to MT.'
+	},
+	LBP: {
+		symbol: 'LL',
+		cite: read(
+			"L'Orient Today, Fuel prices climb again in Lebanon",
+			'https://today.lorientlejour.com/article/1477101/fuel-prices-climb-again-in-lebanon.html',
+			'Diesel shows a similar trend, with an increase of LL38,000'
+		)
+	},
+	SYP: {
+		symbol: 'ل.س',
+		cite: read(
+			'Syria Today (sp-today.com), fuel prices',
+			'https://sp-today.com/ar/',
+			'بنزين 95 195 ل.س جديدة / لتر'
+		)
+	},
+	'X-SYP-1948': {
+		symbol: 'ل.س',
+		cite: read(
+			'Athr Press, on the new Syrian banknotes',
+			'https://athrpress.com/%d8%b1%d9%88%d9%8a%d8%aa%d8%b1%d8%b2-%d8%b3%d9%88%d8%b1%d9%8a%d8%a7-%d8%b3%d8%aa%d8%b5%d8%af%d8%b1-%d8%a3%d9%88%d8%b1%d8%a7%d9%82%d8%a7%d9%8b-%d9%86%d9%82%d8%af%d9%8a%d8%a9-%d8%ac%d8%af%d9%8a%d8%af/%d8%a7%d9%82%d8%aa%d8%b5%d8%a7%d8%af/',
+			'صورة رئيس النظام السابق حافظ الأسد على فئة 1000 ل.س'
+		)
+	},
+	EGP: {
+		symbol: 'LE',
+		cite: read(
+			'Al-Ahram Weekly, Rising milk prices, 14 September 2023',
+			'https://english.ahram.org.eg/NewsContent/50/1201/508267/AlAhram-Weekly/Egypt/Rising-milk-prices.aspx',
+			'packaged milk has surged to LE40, rising from LE30'
+		),
+		also: read(
+			'World Bank, Agricultural Price Management in Egypt, 1978',
+			'https://documents1.worldbank.org/curated/en/958571468770933593/pdf/multi0page.pdf',
+			'direct producer subsidies between 1973 and 1976 is shown as LE 602 millions'
+		)
+	},
+	// Lao documents and notes write the word ກີບ; ₭ is a 1997 computer code-page character.
+	LAK: {
+		symbol: 'ກີບ',
+		cite: read(
+			'Lao Telecom, questions and answers',
+			'https://www.laotel.com/la/faq.php',
+			'ລາຄາຂາຍຊິມ 60,000 ກີບ'
+		),
+		also: read(
+			'Unicode L2/98-061, KIP SIGN proposal, 1998',
+			'https://www.unicode.org/L2/L1998/98061.pdf',
+			'This character is required per STENO Lao PDR regulation.'
+		),
+		note: 'Wikipedia gives ₭. That sign comes from a 1997 Lao rule for computer character sets, not from use: the 1998 proposal that added it to Unicode attached no printed examples, and the Lao notes we checked, from 1957 to 2020, write the amount with the word ກີບ (kip), as Lao documents do today: 60,000 ກີບ.'
+	},
+	// UAE English-language press writes Dh; the 2025 sign replaces it from then (SIGNS_SINCE).
+	AED: {
+		symbol: 'Dh',
+		cite: read(
+			'Gulf News, UAE petrol prices for December 2026',
+			'https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-december-2026-announced-1.500765579',
+			'Super 98 petrol will cost Dh3.28 a litre'
+		)
+	},
+	// Moroccan government and press write DH after the amount, not د.م.
+	MAD: {
+		symbol: 'DH',
+		cite: read(
+			'Morocco, Ministry of Finance, tax circular no. 737 (Finance Act 2026)',
+			'https://www.finances.gov.ma/Publication/dgi/2026/NC737LF2026.pdf',
+			'pour le prix de 7 800 000 DH'
+		)
+	},
+	// Sinhala documents write the rupee's abbreviation with its full stop: රු.10.00.
+	LKR: {
+		symbol: 'රු.',
+		cite: read(
+			'Yatiyantota Pradeshiya Sabha, fees for services',
+			'https://yatiyantota.ps.gov.lk/?page_id=114',
+			'ගාස්තු රු.10.00'
+		),
+		also: wiki('Sri Lankan rupee', 'symbol: ₨ in English, රු in Sinhala, ௹ in Tamil')
+	},
+	// The islands' governments and press write EC$, which tells it from other dollars.
+	XCD: {
+		symbol: 'EC$',
+		cite: read(
+			'St Kitts and Nevis Information Service, 6 November 2026',
+			'https://www.sknis.gov.kn/2026/11/06/government-subsidies-keep-st-kitts-and-nevis-cooking-gas-prices-lowest-in-the-eccu/',
+			'keep the cost of a 20-pound cylinder at EC$30'
+		)
+	},
+	// Macau's English-language press and government write the code, not MOP$.
+	MOP: {
+		symbol: 'MOP',
+		cite: read(
+			'Macau Daily Times, diesel subsidy scheme, May 2026',
+			'https://macaudailytimes.com.mo/govt-rolls-out-two-month-diesel-subsidy-scheme-with-mop80-million-budget.html',
+			'a diesel price subsidy of MOP3.3 per liter'
+		)
+	},
+	AON: {
+		symbol: 'NKz',
+		cite: read(
+			'Diário da República (Angola), 9 June 1995, its price',
+			'https://faolex.fao.org/docs/pdf/ang120478.pdf',
+			'NKz 18 000.00'
+		)
+	},
+	AOR: {
+		symbol: 'KzR',
+		cite: read(
+			'Diário da República (Angola), 29 March 1996, its price',
+			'https://faolex.fao.org/docs/pdf/ang65282.pdf',
+			'KzR 6 000.00'
+		)
+	},
+	ZRZ: {
+		symbol: 'Z',
+		cite: read(
+			'Supreme Court of Justice of Zaire, judgment of 1984',
+			'https://www.droitcongolais.info/EN/files/3.14.-arret-1984.pdf',
+			'48.300, 48.400 et 48.600 Z, soit au total 145.300 Z'
+		)
+	},
+	ZRN: {
+		symbol: 'NZ',
+		cite: read(
+			'Info-Zaïre no. 111, February 1996',
+			'https://www.africa.upenn.edu/Urgent_Action/apic_21296.html',
+			'a monthly salary of 3 million NZ ($195 US)'
+		)
+	},
+	GRD: {
+		symbol: 'δρχ.',
+		cite: read(
+			'Greek Ministry of Finance, circular ΠΟΛ.1060 of 23 February 1998',
+			'https://www.taxheaven.gr/circulars/1596',
+			'Από 20.000 δρχ. σε 25.000 δρχ. το ποσό της μείωσης'
+		)
+	},
+	MGF: {
+		symbol: 'FMG',
+		cite: read(
+			'Madagascar, Law 97-041 on ionising radiation, article 46',
+			'https://faolex.fao.org/docs/pdf/mad27015.pdf',
+			'une peine d’amende de 5.000.000 FMG à 50.000.000 FMG'
+		)
+	},
+	MRO: {
+		symbol: 'UM',
+		cite: read(
+			'Mauritania, Finance Law 2011-009 for 2011',
+			'https://www.finances.gov.mr/Recueil_des_textes_relatifs_a_la_mission_du_Ministere/LF/TEXTES/LFI/Loi%202011-009%20LFI%20pour%202011.pdf',
+			'trois cents millions d’ouguiyas (300.000.000 UM)'
+		)
+	},
+	ITL: {
+		symbol: 'L.',
+		cite: read(
+			'Gazzetta Ufficiale della Repubblica Italiana, 6 April 1999',
+			'https://www.gazzettaufficiale.it/eli/gu/1999/04/06/79/sg/pdf',
+			'L. 6.479.972.650'
+		)
+	},
+	MXP: {
+		symbol: '$',
+		cite: read(
+			'Diario Oficial de la Federación (Mexico), 1 April 1970',
+			'https://sidof.segob.gob.mx/notas/getNewsletter/01-04-1970/Matutina/201227',
+			'Valor del Bono $10,000.00'
+		)
+	},
+	ROL: {
+		symbol: 'lei',
+		cite: read(
+			'Romania, Ordinance 41/1998 on industrial property fees',
+			'https://www.wipo.int/wipolex/en/text/498080',
+			'amenda de la 100.000 la 500.000 lei'
+		)
+	},
+	RWF: {
+		symbol: 'Frw',
+		cite: read(
+			'Ministry of Finance and Economic Planning of Rwanda, 2026/27 budget',
+			'https://www.minecofin.gov.rw/news-detail/government-presents-budget-framework-centered-on-resilience-and-inclusion',
+			'The Government plans to allocate Frw 7,796.3 billion'
+		)
+	},
+	UGX: {
+		symbol: 'Shs',
+		cite: read(
+			'The Independent (Kampala), 1 December 2026',
+			'https://www.independent.co.ug/dfcu-secures-shs141-96bn-afreximbank-facility-to-finance-ugandan-businesses/',
+			'dfcu secures Shs141.96bn Afreximbank facility to finance Ugandan businesses'
+		)
+	},
+	XAF: {
+		symbol: 'FCFA',
+		cite: read(
+			'KOACI, 3 February 2024, on fuel prices in Cameroon',
+			'https://www.koaci.com/article/2024/02/03/cameroun/economie/cameroun-nouvelle-hausse-du-prix-du-carburant-un-an-apres-la-derniere-augmentation_175565.html',
+			'en hausse de 110 FCFA pour le super'
+		)
+	},
+	XOF: {
+		symbol: 'FCFA',
+		cite: read(
+			'Prime Minister’s Office of Senegal, “Baisse des prix des hydrocarbures”',
+			'https://primature.sn/publications/communiques-officiels/baisse-des-prix-des-hydrocarbures',
+			'Ancien prix : 990 FCFA/litre'
+		)
+	},
+	XPF: {
+		symbol: 'F\u00a0CFP',
+		cite: read(
+			'French Polynesia, Arrêté 767 CM of 20 June 2012',
+			'https://www.service-public.pf/dpam/wp-content/uploads/sites/20/2025/09/Arrete-n°-767-CM-du-20-juin-2012-consolide-01.07.24.pdf',
+			'une amende de 178 997 F CFP'
+		)
+	},
+	ZMW: {
+		symbol: 'K',
+		cite: read(
+			'News Diggers! (Lusaka), 4 December 2026',
+			'https://diggers.news/opinion/2026/12/04/we-must-brace-ourselves-for-a-higher-cost-of-living/',
+			'Diesel is now fetching K38.18, up from K34.45'
+		)
+	},
+	SDP: {
+		symbol: 'LS',
+		cite: read(
+			'World Bank, Sudan: Third Highway Project (1985)',
+			'https://documents1.worldbank.org/curated/en/237161468340797921/pdf/multi-page.pdf',
+			'toll revenue in 1981 totalled LS 935,000'
+		)
 	}
 };
 

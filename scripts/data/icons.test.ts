@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { choosePictures, flagIn, flagOver, infoboxImages } from './icons.js';
+import { choosePictures, flagIn, flagOver, infoboxImages, objectBox } from './icons.js';
 import type { Currency } from '../../src/lib/domain/types.js';
 import type { FlagStatement } from './sources/wikimedia.js';
 
@@ -122,5 +122,48 @@ describe('choosePictures', () => {
 			file: 'Flag of Germany (3-2).svg'
 		});
 		expect(p.get('X-DEM-1920')?.all.map((x) => x.kind)).toEqual(['era-flag', 'note']);
+	});
+});
+
+/** A white picture with dark rectangles [x, y, width, height], as RGBA. */
+function picture(width: number, height: number, rects: number[][], shade = 40) {
+	const px = new Uint8Array(width * height * 4).fill(255);
+	for (const [x, y, w, h] of rects)
+		for (let j = y!; j < y! + h!; j++)
+			for (let i = x!; i < x! + w!; i++) px.set([shade, shade, shade, 255], (j * width + i) * 4);
+	return px;
+}
+
+describe('objectBox', () => {
+	it('keeps the obverse of a coin shown beside its reverse', () => {
+		const px = picture(200, 100, [
+			[10, 10, 80, 80],
+			[110, 10, 80, 80]
+		]);
+		expect(objectBox(px, 200, 100, 4)).toEqual({ left: 10, top: 10, width: 80, height: 80 });
+	});
+
+	it('keeps the front of a note shown above its back, however thin the gap', () => {
+		const px = picture(200, 200, [
+			[10, 5, 180, 90],
+			[10, 97, 180, 90]
+		]);
+		expect(objectBox(px, 200, 200, 4)).toEqual({ left: 10, top: 5, width: 180, height: 90 });
+	});
+
+	it('keeps a note whole across a pale band, and a small panel beside its main part', () => {
+		// A narrow printed panel, a band of nothing, then the rest of the note.
+		const px = picture(300, 120, [
+			[0, 10, 40, 100],
+			[60, 10, 240, 100]
+		]);
+		expect(objectBox(px, 300, 120, 4)).toEqual({ left: 0, top: 10, width: 300, height: 100 });
+	});
+
+	it('trims a transparent background', () => {
+		const px = new Uint8Array(100 * 100 * 4);
+		for (let j = 20; j < 70; j++)
+			for (let i = 30; i < 80; i++) px.set([200, 150, 50, 255], (j * 100 + i) * 4);
+		expect(objectBox(px, 100, 100, 4)).toEqual({ left: 30, top: 20, width: 50, height: 50 });
 	});
 });

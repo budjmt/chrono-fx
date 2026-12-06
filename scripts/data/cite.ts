@@ -68,6 +68,13 @@ export const wiki = (article: string, quote: string | string[]): Citation => ({
 	article
 });
 
+/** A document opened and read by hand: its passage isn't checked again when the data is built. */
+export const read = (citation: string, url: string, quote: string | string[]): Citation => ({
+	citation,
+	url,
+	quote
+});
+
 /** A citation as text for a note shown to users: Source: Wikipedia, “X”: “quote”. */
 export const citeText = (c: Citation) =>
 	`Source: ${c.citation}: ${quotes(c)

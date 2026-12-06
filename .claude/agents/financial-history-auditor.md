@@ -25,7 +25,7 @@ inflated with a price index and converted at annual-average exchange rates, foll
 currency's lineage (redenominations, replacements, monetary unions) with cited fixed ratios. Every
 step carries a reliability tier, A–D, and a citation. Start by reading:
 
-- `README.md`: the spec. §4.2 calculation model, §6.3 tier definitions, D1–D12 decisions, M2 gaps.
+- `docs/spec.md`: the spec. §4.2 calculation model, §6.3 tier definitions, D1–D12 decisions, M2 gaps.
 - `docs/research/m0-data-sources.md`: source choices, unit conventions, known gaps and rationale.
 - `scripts/data/lineage.ts`: every redenomination link, with ratio, date, tier, citation, URL, note.
 - `scripts/data/build-history.ts`: how sources are normalised, prioritised, spliced and adjusted

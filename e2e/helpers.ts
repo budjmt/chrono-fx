@@ -32,3 +32,8 @@ export async function copyLink(page: Page) {
 	await page.getByRole('button', { name: 'Copy link' }).click();
 	await expect(page.getByRole('status').filter({ hasText: /^Link / })).toBeVisible();
 }
+
+/** Popups closed: their steps are off the history (lib/stores/layers), before loading a page. */
+export async function historySettled(page: Page) {
+	await expect(page.locator('html')).not.toHaveAttribute('data-history-busy', 'true');
+}

@@ -918,7 +918,9 @@
 				</span>{/if}{m.value.suffix ?? ''}{/if}
 	</bdi>{#if m.code}&nbsp;<span class="ccy" class:non-iso={!m.iso}>
 			<CurrencyLink id={m.id} text={m.code} note={m.iso ? undefined : NON_ISO_NOTE} />
-		</span>{/if}{#if m.when}&nbsp;<span class="when">{m.when}</span>{/if}
+		</span>{/if}<!-- A space that may break: the price year goes to the next line rather than the
+	     figures being split. -->{m.when &&
+		' '}{#if m.when}<span class="when">{m.when}</span>{/if}
 {/snippet}
 
 <svelte:head>
@@ -934,66 +936,67 @@
 			<h1><span class="visually-hidden">ChronoFX</span><Wordmark /></h1>
 			<p class="tagline">Convert money between currencies and across time.</p>
 		</div>
-		<nav class="tools" aria-label="Tools">
-			<button type="button" title="Browse currencies" onclick={() => browse(conv.edited)}>
+	</header>
+	<!-- Under the masthead's rule, over the converter. -->
+	<nav class="tools" aria-label="Tools">
+		<button type="button" title="Browse currencies" onclick={() => browse(conv.edited)}>
+			<svg viewBox="0 0 20 20" aria-hidden="true">
+				<circle cx="10" cy="10" r="7.5" />
+				<ellipse cx="10" cy="10" rx="3.2" ry="7.5" />
+				<path d="M2.5 10h15" />
+			</svg>
+			<span>Browse <span class="extra">currencies</span></span>
+		</button>
+		<button
+			type="button"
+			onclick={copyLink}
+			title="Put this conversion in the address bar and copy it"
+		>
+			<svg viewBox="0 0 20 20" aria-hidden="true">
+				<path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5L9.8 5.2" />
+				<path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1.2-1.2" />
+			</svg>
+			<span>Copy link</span>
+		</button>
+		<span class="link-status" role="status">
+			{linkStatus === 'copied'
+				? 'Link copied'
+				: linkStatus === 'shown'
+					? 'Link is in the address bar'
+					: ''}
+		</span>
+		<button
+			type="button"
+			class="icon-only"
+			aria-label={dark ? 'Use light theme' : 'Use dark theme'}
+			title={dark ? 'Use light theme' : 'Use dark theme'}
+			onclick={() => updateSettings({ theme: dark ? 'light' : 'dark' })}
+		>
+			{#if dark}
 				<svg viewBox="0 0 20 20" aria-hidden="true">
-					<circle cx="10" cy="10" r="7.5" />
-					<ellipse cx="10" cy="10" rx="3.2" ry="7.5" />
-					<path d="M2.5 10h15" />
-				</svg>
-				<span>Browse <span class="extra">currencies</span></span>
-			</button>
-			<button
-				type="button"
-				onclick={copyLink}
-				title="Put this conversion in the address bar and copy it"
-			>
-				<svg viewBox="0 0 20 20" aria-hidden="true">
-					<path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5L9.8 5.2" />
-					<path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1.2-1.2" />
-				</svg>
-				<span>Copy link</span>
-			</button>
-			<span class="link-status" role="status">
-				{linkStatus === 'copied'
-					? 'Link copied'
-					: linkStatus === 'shown'
-						? 'Link is in the address bar'
-						: ''}
-			</span>
-			<button
-				type="button"
-				class="icon-only"
-				aria-label={dark ? 'Use light theme' : 'Use dark theme'}
-				title={dark ? 'Use light theme' : 'Use dark theme'}
-				onclick={() => updateSettings({ theme: dark ? 'light' : 'dark' })}
-			>
-				{#if dark}
-					<svg viewBox="0 0 20 20" aria-hidden="true">
-						<circle cx="10" cy="10" r="3.5" />
-						<path
-							d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4"
-						/>
-					</svg>
-				{:else}
-					<svg viewBox="0 0 20 20" aria-hidden="true">
-						<path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9z" />
-					</svg>
-				{/if}
-			</button>
-			<button type="button" class="settings" onclick={openSettings}>
-				<svg viewBox="0 0 20 20" aria-hidden="true">
-					<path d="M3 5h9M15 5h2M3 10h3M9 10h8M3 15h7M13 15h4" />
-					<circle cx="13.5" cy="5" r="1.6" /><circle cx="7.5" cy="10" r="1.6" /><circle
-						cx="11.5"
-						cy="15"
-						r="1.6"
+					<circle cx="10" cy="10" r="3.5" />
+					<path
+						d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4"
 					/>
 				</svg>
-				<span>Settings</span>
-			</button>
-		</nav>
-	</header>
+			{:else}
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					<path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9z" />
+				</svg>
+			{/if}
+		</button>
+		<button type="button" class="settings" onclick={openSettings}>
+			<svg viewBox="0 0 20 20" aria-hidden="true">
+				<path d="M3 5h9M15 5h2M3 10h3M9 10h8M3 15h7M13 15h4" />
+				<circle cx="13.5" cy="5" r="1.6" /><circle cx="7.5" cy="10" r="1.6" /><circle
+					cx="11.5"
+					cy="15"
+					r="1.6"
+				/>
+			</svg>
+			<span>Settings</span>
+		</button>
+	</nav>
 
 	{#if dialogs}<dialogs.Browser
 			bind:open={browseOpen}
@@ -1211,6 +1214,80 @@
 				</ConversionSide>
 			</div>
 
+			<!-- The result straight under the amounts, the first thing to see; the choices that shape it
+			     follow. -->
+			<div class="result" aria-live="polite">
+				{#if summary}
+					{@const tier = conv.result.ok ? conv.result.tier : 'A'}
+					{@const exact = isOneToOne(conv.result)}
+					<p class="summary">
+						<span class="from" style:--hue={fromCurrency ? hueFor(fromCurrency.id) : undefined}>
+							{@render moneyText(summary.from)}
+						</span>
+						<span class="outcome">
+							<!-- Conversions are estimates: ≈, in the result's reliability colour. Not so for the
+							     same money on both sides. -->
+							<span class="approx" style:color="var(--tier-{tier.toLowerCase()})">
+								<span aria-hidden="true">{exact ? '=' : '≈'}</span><span class="visually-hidden">
+									{exact ? 'equals' : 'approximately'}
+								</span>
+							</span>
+							<strong
+								class="to tier-{tier}"
+								style:--hue={toCurrency ? hueFor(toCurrency.id) : undefined}
+							>
+								<span class="ruled">{@render moneyText(summary.to)}</span>
+							</strong>
+							<TierBadge {tier} compact subject="this result">
+								<WhyList
+									lead="Set by its weakest steps (see “How this was calculated”):"
+									reasons={resultSummary(conv.result, why)}
+								/>
+							</TierBadge>
+						</span>
+					</p>
+					{#each substitutions as note (note)}<p class="substitution">
+							<CurrencyText text={note} {near} />
+						</p>{/each}
+					{#each unitNotes as note (note.text)}<p class="substitution">
+							<CurrencyText text={note.text} {near} />
+							{#if note.url}
+								<!-- External source, not an app route. -->
+								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+								<a href={note.url} target="_blank" rel="noopener">({note.citation})</a>
+							{:else}({note.citation}){/if}
+						</p>{/each}
+					{#each nameNotes as note (note)}<p class="substitution">{note}</p>{/each}
+					{#if readingNote}<p class="substitution">{readingNote}</p>{/if}
+					{#if comparison}
+						<p class="compare">
+							Depending on the method, {@render moneyText(comparison.low)} to
+							{@render moneyText(comparison.high)} (the other method gives {comparison.diff}).
+						</p>
+					{/if}
+				{:else if empty}
+					<!-- Nothing to convert yet; no error for an amount being typed. -->
+				{:else if invalid}
+					<p class="summary error">Enter a valid amount.</p>
+				{:else if session.blockingError}
+					<p class="summary error">
+						{session.blockingError}
+						<button type="button" class="retry" onclick={() => session.retryHistory()}>
+							Retry
+						</button>
+					</p>
+				{:else if failure}
+					<p
+						class="summary {conv.result.ok || conv.result.reason !== 'history-loading'
+							? 'error'
+							: 'loading'}"
+					>
+						<!-- One item of the line's flex box, not one per currency. -->
+						<span><CurrencyText text={failure} {near} /></span>
+					</p>
+				{/if}
+			</div>
+
 			{#snippet methodChoice()}
 				<ButtonGroup
 					name="method"
@@ -1274,78 +1351,6 @@
 									? 'month'
 									: 'year'}, so the methods give the same result.
 						</p>{:else if bestReason}<p class="best-reason">{bestReason}</p>{/if}
-				{/if}
-			</div>
-
-			<div class="result" aria-live="polite">
-				{#if summary}
-					{@const tier = conv.result.ok ? conv.result.tier : 'A'}
-					{@const exact = isOneToOne(conv.result)}
-					<p class="summary">
-						<span class="from" style:--hue={fromCurrency ? hueFor(fromCurrency.id) : undefined}>
-							{@render moneyText(summary.from)}
-						</span>
-						<span class="outcome">
-							<!-- Conversions are estimates: ≈, in the result's reliability colour. Not so for the
-							     same money on both sides. -->
-							<span class="approx" style:color="var(--tier-{tier.toLowerCase()})">
-								<span aria-hidden="true">{exact ? '=' : '≈'}</span><span class="visually-hidden">
-									{exact ? 'equals' : 'approximately'}
-								</span>
-							</span>
-							<strong
-								class="to tier-{tier}"
-								style:--hue={toCurrency ? hueFor(toCurrency.id) : undefined}
-							>
-								{@render moneyText(summary.to)}
-							</strong>
-							<TierBadge {tier} compact subject="this result">
-								<WhyList
-									lead="Set by its weakest steps (see “How this was calculated”):"
-									reasons={resultSummary(conv.result, why)}
-								/>
-							</TierBadge>
-						</span>
-					</p>
-					{#each substitutions as note (note)}<p class="substitution">
-							<CurrencyText text={note} {near} />
-						</p>{/each}
-					{#each unitNotes as note (note.text)}<p class="substitution">
-							<CurrencyText text={note.text} {near} />
-							{#if note.url}
-								<!-- External source, not an app route. -->
-								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-								<a href={note.url} target="_blank" rel="noopener">({note.citation})</a>
-							{:else}({note.citation}){/if}
-						</p>{/each}
-					{#each nameNotes as note (note)}<p class="substitution">{note}</p>{/each}
-					{#if readingNote}<p class="substitution">{readingNote}</p>{/if}
-					{#if comparison}
-						<p class="compare">
-							Depending on the method, {@render moneyText(comparison.low)} to
-							{@render moneyText(comparison.high)} (the other method gives {comparison.diff}).
-						</p>
-					{/if}
-				{:else if empty}
-					<!-- Nothing to convert yet; no error for an amount being typed. -->
-				{:else if invalid}
-					<p class="summary error">Enter a valid amount.</p>
-				{:else if session.blockingError}
-					<p class="summary error">
-						{session.blockingError}
-						<button type="button" class="retry" onclick={() => session.retryHistory()}>
-							Retry
-						</button>
-					</p>
-				{:else if failure}
-					<p
-						class="summary {conv.result.ok || conv.result.reason !== 'history-loading'
-							? 'error'
-							: 'loading'}"
-					>
-						<!-- One item of the line's flex box, not one per currency. -->
-						<span><CurrencyText text={failure} {near} /></span>
-					</p>
 				{/if}
 			</div>
 
@@ -1418,7 +1423,6 @@
 
 	/* Masthead: the emblem beside the drawn name, over a double rule. */
 	header {
-		margin-bottom: 1.5rem;
 		padding-bottom: 0.9rem;
 		border-bottom: 3px double var(--rule);
 	}
@@ -1448,11 +1452,12 @@
 		font-style: italic;
 		color: var(--text-muted);
 	}
+	/* Under the rule, over the panel. */
 	.tools {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;
-		margin-top: 0.9rem;
+		margin: 0.9rem 0 1.25rem;
 	}
 	.tools button {
 		display: inline-flex;
@@ -1490,13 +1495,12 @@
 			padding-top: max(1rem, env(safe-area-inset-top));
 		}
 		header {
-			margin-bottom: 1rem;
 			padding-bottom: 0.7rem;
 		}
 		/* Larger text wraps the last buttons to a second line, never past the rule's end. */
 		.tools {
 			position: relative;
-			margin-top: 0.7rem;
+			margin: 0.7rem 0 1rem;
 		}
 		.tools button {
 			flex: none;
@@ -1521,6 +1525,17 @@
 		}
 	}
 	@media (max-width: 35.99rem) {
+		.tagline {
+			grid-column: 1 / -1;
+			font-size: clamp(0.84rem, 4.35vw, 1.1rem);
+			white-space: nowrap;
+		}
+	}
+	/*
+	 * The tools give up their labels in turn as room runs out: first Settings's (an icon of its
+	 * own), then "currencies" from Browse.
+	 */
+	@media (max-width: 35.99rem) {
 		.tools .settings {
 			width: 2.5rem;
 			justify-content: center;
@@ -1534,12 +1549,17 @@
 			overflow: hidden;
 			clip: rect(0 0 0 0);
 		}
-		.tagline {
-			grid-column: 1 / -1;
-			font-size: clamp(0.84rem, 4.35vw, 1.1rem);
-			white-space: nowrap;
+	}
+	/* A little closer, so "Browse currencies" still fits a 412-pixel phone. */
+	@media (max-width: 27.99rem) {
+		.tools {
+			gap: 0.4rem;
 		}
-		/* Without it the four buttons fit one line with room for larger text. */
+		.tools button {
+			padding-inline: 0.6rem;
+		}
+	}
+	@media (max-width: 25.49rem) {
 		.extra {
 			position: absolute;
 			width: 1px;
@@ -1549,9 +1569,6 @@
 		}
 	}
 	@media (max-width: 22.49rem) {
-		.tools {
-			gap: 0.4rem;
-		}
 		.tools button {
 			padding-inline: 0.5rem;
 		}
@@ -1577,6 +1594,69 @@
 			overflow: hidden;
 			clip: rect(0 0 0 0);
 			white-space: nowrap;
+		}
+	}
+	/*
+	 * Tablets, and phones on their side: the screen is short for its width, and the converter and
+	 * its result should show without scrolling. The masthead shrinks.
+	 */
+	@media (min-width: 44rem) and (max-height: 68rem) {
+		main {
+			padding-top: max(1rem, env(safe-area-inset-top));
+		}
+		header {
+			padding-bottom: 0.6rem;
+		}
+		.masthead {
+			--emblem: 3.6rem;
+			--gap: 0.8rem;
+		}
+		h1 {
+			width: 14rem;
+		}
+		.tagline {
+			margin-top: 0.15rem;
+			font-size: 0.95rem;
+		}
+		.tools {
+			margin: 0.6rem 0 1rem;
+		}
+	}
+	/* A phone on its side: a few hundred pixels tall, so only what the converter needs. */
+	@media (min-width: 44rem) and (max-height: 30rem) {
+		main {
+			padding-top: max(0.6rem, env(safe-area-inset-top));
+		}
+		header {
+			padding-bottom: 0.4rem;
+		}
+		.tools {
+			margin: 0.5rem 0 0.75rem;
+		}
+		.masthead {
+			--emblem: 2.6rem;
+			--gap: 0.6rem;
+			/* The subtitle beside the name, not under it: a line less. */
+			grid-template-columns: var(--emblem) auto auto;
+		}
+		h1 {
+			width: 10.5rem;
+		}
+		.tagline {
+			grid-column: 3;
+			max-width: 12rem;
+			margin: 0;
+			font-size: 0.82rem;
+			line-height: 1.25;
+		}
+		main .card {
+			padding-block: 0.9rem;
+		}
+		.tools button {
+			min-height: 2.5rem;
+		}
+		.tools .icon-only {
+			width: 2.5rem;
 		}
 	}
 	.tools svg {
@@ -1724,7 +1804,7 @@
 		gap: 0.2rem 0.6rem;
 		margin: 0;
 		font-family: var(--serif);
-		font-size: clamp(1.3rem, 4vw, 1.85rem);
+		font-size: clamp(1.5rem, 5vw, 2.4rem);
 		font-variant-numeric: lining-nums tabular-nums;
 		line-height: 1.2;
 		overflow-wrap: anywhere;
@@ -1735,8 +1815,9 @@
 	 * takes the result's tier colour and sits below descenders rather than through them.
 	 */
 	.summary {
-		padding: 0.55rem 0.8rem 0.7rem;
-		border: 1px solid var(--border);
+		padding: 0.6rem 0.9rem 0.8rem;
+		border: 1.5px solid var(--border);
+		border-left: 5px solid var(--accent);
 		border-radius: var(--radius-sm);
 		background: var(--result-bg);
 	}
@@ -1747,18 +1828,26 @@
 		gap: 0.6rem;
 		min-width: 0;
 	}
+	/* What was given, quieter and smaller than what it comes to. */
 	.summary .from {
+		font-size: 0.72em;
 		color: oklch(var(--cur-text-l) calc(var(--badge-c) * 0.8) var(--hue, 250));
 	}
 	.summary .to {
-		font-weight: 650;
+		--line: var(--tier-a);
+		font-weight: 700;
 		color: oklch(var(--cur-text-l) var(--badge-c) var(--hue, 250));
-		/*
-		 * The reliability rule: a border, not text-decoration, so it runs unbroken under the amount,
-		 * price year and code, whose sizes and baselines differ.
-		 */
-		border-bottom: 2px solid var(--tier-a);
-		padding-bottom: 0.06em;
+	}
+	/*
+	 * The reliability rule: a border, not text-decoration, so it runs unbroken under the amount,
+	 * price year and code, whose sizes and baselines differ. On an inline box, so a result that
+	 * wraps has it under each of its lines.
+	 */
+	.summary .ruled {
+		border-bottom: 3px solid var(--line);
+		padding-bottom: 0.04em;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
 	}
 	.approx {
 		font-weight: 700;
@@ -1766,20 +1855,20 @@
 	@media (max-width: 22.49rem) {
 		.summary {
 			padding-inline: 0.6rem;
-			font-size: 1.15rem;
+			font-size: 1.35rem;
 		}
 		.outcome {
 			gap: 0.4rem;
 		}
 	}
 	.summary .to.tier-B {
-		border-bottom-color: var(--tier-b);
+		--line: var(--tier-b);
 	}
 	.summary .to.tier-C {
-		border-bottom-color: var(--tier-c);
+		--line: var(--tier-c);
 	}
 	.summary .to.tier-D {
-		border-bottom-color: var(--tier-d);
+		--line: var(--tier-d);
 	}
 	/* The currency symbol, in the face the badge and amount fields use. */
 	.summary .sym {
@@ -1799,14 +1888,15 @@
 	}
 	.summary .when {
 		font-family: var(--font);
-		font-size: 0.5em;
+		/* Legible beside the smaller amount too. */
+		font-size: max(0.5em, 0.8rem);
 		font-weight: 500;
 		color: var(--text-muted);
 		vertical-align: 0.2em;
 	}
 	.ccy {
 		font-family: var(--mono);
-		font-size: 0.62em;
+		font-size: max(0.62em, 0.85rem);
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		vertical-align: 0.12em;

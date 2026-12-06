@@ -37,14 +37,25 @@ async function onOneLine(items: Locator) {
 	expect(Math.max(...middles) - Math.min(...middles)).toBeLessThan(4);
 }
 
-for (const [width, height] of [
-	[320, 640],
-	[360, 740],
-	[390, 844],
-	[430, 932],
-	[740, 360]
-] as const) {
-	test(`everything fits at ${width} × ${height}`, async ({ page }) => {
+/**
+ * CSS pixels. Samsung's latest (2026) Galaxy phones, as their browsers report them (sizes from
+ * viewport tables; the Fold's inner screen is approximate), on end and on their side, and others.
+ */
+const PHONES = [
+	['small', 320, 640],
+	['Galaxy S26', 360, 780],
+	['Galaxy S26+', 384, 832],
+	['iPhone 17', 393, 852],
+	['Galaxy S26 Ultra', 412, 891],
+	['Galaxy Z Flip7', 412, 960],
+	['iPhone 17 Pro Max', 440, 956],
+	['Galaxy S26 on its side', 780, 360],
+	['Galaxy S26 Ultra on its side', 891, 412],
+	['Galaxy Z Fold7, open', 884, 1032]
+] as const;
+
+for (const [name, width, height] of PHONES) {
+	test(`everything fits on a ${name} (${width} × ${height})`, async ({ page }) => {
 		await page.setViewportSize({ width, height });
 		await ready(page, PINNED);
 		await expect(page.locator('.summary')).toContainText('at 1990 prices');
@@ -66,7 +77,9 @@ for (const [width, height] of [
 		await page.getByRole('button', { name: 'Browse currencies' }).click();
 		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
 		await expect(dialog.getByRole('article').first()).toBeVisible();
-		await dialog.getByRole('button', { name: /^Filters/ }).click();
+		// Folded away under the search on a phone; always there on a wider screen (an open Fold).
+		const filters = dialog.getByRole('button', { name: /^Filters/ });
+		if (await filters.isVisible()) await filters.click();
 		await dialog.getByLabel('Region').selectOption('europe');
 		await fits(page, 'browser');
 		await page.keyboard.press('Escape');
@@ -197,7 +210,7 @@ test('a finger drags the slider, zoomed in or not, and scrolls past it', async (
 
 test('the page lines up, with larger text too', async ({ page }) => {
 	const box = async (l: Locator) => (await l.boundingBox())!;
-	for (const width of [320, 360, 393, 430]) {
+	for (const width of [320, 360, 384, 393, 412, 440]) {
 		await page.setViewportSize({ width, height: 850 });
 		await ready(page, '/');
 		const side = page.locator('.side').first();
@@ -228,5 +241,36 @@ test('the page lines up, with larger text too', async ({ page }) => {
 			});
 			expect(lines, `${width} at ${size}`).toBe(1);
 		}
+	}
+});
+
+test('the tools give up their labels in turn: Settings’s first, then Browse’s “currencies”', async ({
+	page
+}) => {
+	const tools = page.getByRole('navigation', { name: 'Tools' });
+	/** Whether a button's label shows (not only to screen readers). */
+	const shows = (text: string) =>
+		tools.getByText(text, { exact: true }).evaluate((e) => e.getBoundingClientRect().width > 1);
+	for (const [width, height, settings, currencies] of [
+		[600, 900, true, true],
+		[440, 956, false, true],
+		[412, 891, false, true],
+		[384, 832, false, false],
+		[360, 780, false, false],
+		[891, 412, true, true],
+		[744, 1053, true, true]
+	] as const) {
+		await page.setViewportSize({ width, height });
+		await ready(page, '/');
+		const at = `${width} × ${height}`;
+		expect(await shows('Settings'), at).toBe(settings);
+		expect(await shows('currencies'), at).toBe(currencies);
+		await onOneLine(tools.getByRole('button'));
+		// Under the masthead's rule, over the panel.
+		const header = (await page.locator('main > header').boundingBox())!;
+		const row = (await tools.boundingBox())!;
+		const card = (await page.locator('.card').boundingBox())!;
+		expect(row.y, at).toBeGreaterThanOrEqual(header.y + header.height);
+		expect(row.y + row.height, at).toBeLessThanOrEqual(card.y);
 	}
 });

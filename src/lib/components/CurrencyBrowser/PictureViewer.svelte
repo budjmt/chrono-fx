@@ -60,7 +60,7 @@
 			</svg>
 		</button>
 		{#if images.length > 1}
-			<div class="side"><PictureThumbs {images} {credits} bind:index vertical /></div>
+			<div class="side"><PictureThumbs {images} {credits} bind:index layout="column" /></div>
 		{/if}
 		<p class="caption">{shown.alt}</p>
 	</div>

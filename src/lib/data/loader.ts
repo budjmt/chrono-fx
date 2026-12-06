@@ -56,7 +56,7 @@ export async function loadRates(fetch: Fetch): Promise<RateSnapshot> {
 }
 
 /**
- * Historical FX, price indices and lineage (README §5.3). Loaded on demand, the first time a
+ * Historical FX, price indices and lineage (docs/spec.md §5.3). Loaded on demand, the first time a
  * year is pinned or a historical currency is chosen, so it stays out of the initial page.
  */
 export async function loadHistory(fetch: Fetch): Promise<History> {

@@ -16,30 +16,41 @@ export function shortSymbol(symbol: string | undefined, max = 3): string | undef
 	return [...new Intl.Segmenter().segment(short)].length <= max ? short : undefined;
 }
 
-/** Next to amounts a symbol may be a character longer than on the badge (the pataca's MOP$). */
-const AMOUNT_SYMBOL_MAX = 4;
+/** Next to amounts a symbol may be longer than on the badge (the pataca's MOP$, the franc's F CFP). */
+const AMOUNT_SYMBOL_MAX = 5;
 
 /**
  * A short symbol worth showing next to amounts ($, €, ₺, ر.ق.), as the currency writes it, or
  * undefined: the same symbol as the glyph badge shows.
  */
 export function currencySymbol(c: Currency | undefined, year?: Year): string | undefined {
-	if (!c) return undefined;
+	return c && symbolInUse(c, year).symbol;
+}
+
+/**
+ * The symbol written beside amounts in `year`, with its own space rule where it has one: each
+ * symbol keeps its own (Dh5 before 2025, the dirham sign's ⃃ 5 after). `space` absent: the
+ * currency's notation decides.
+ */
+function symbolInUse(c: Currency, year?: Year): { symbol?: string; space?: boolean } {
 	// The one in daily use in `year` (undefined: today): the lira was YTL in 2006, TL in 2010.
 	if (year !== undefined) {
 		const then = c.symbolsBefore?.find((e) => year <= e.until);
-		if (then)
-			return then.symbol && shortSymbol(then.symbol, AMOUNT_SYMBOL_MAX) ? then.symbol : undefined;
+		if (then) {
+			const symbol =
+				then.symbol && shortSymbol(then.symbol, AMOUNT_SYMBOL_MAX) ? then.symbol : undefined;
+			return { symbol, ...(symbol && then.space !== undefined ? { space: then.space } : {}) };
+		}
 	}
 	// A sign too new for common fonts (the Saudi riyal's ⃁): the app's own font draws it, from
 	// the year it came into use.
 	if (c.sign && (year === undefined || c.sign.since === undefined || year >= c.sign.since))
-		return c.sign.char;
+		return { symbol: c.sign.char, ...(c.sign.space !== undefined ? { space: c.sign.space } : {}) };
 	const s = c.symbol;
-	if (!s || s === c.iso || s === c.id) return undefined;
+	if (!s || s === c.iso || s === c.id) return {};
 	const short = shortSymbol(s, AMOUNT_SYMBOL_MAX);
 	// Beside an amount, an Arabic abbreviation's last full stop would stand alone at its far left.
-	return short && /\p{Script=Arabic}/u.test(s) ? short : short && s;
+	return { symbol: short && /\p{Script=Arabic}/u.test(s) ? short : short && s };
 }
 
 /**
@@ -79,10 +90,14 @@ export function hasOwnStyle(c: Currency, locale?: string): boolean {
 export function moneyOf(c: Currency, year?: Year, style: AmountStyle = 'currency'): MoneyCurrency {
 	const plain = style === 'standard';
 	const subunits = plain ? undefined : subunitsOf(c, year);
+	const { symbol, space } = symbolInUse(c, year);
+	// The shown symbol's own space rule, where it has one, over the currency's.
+	const notation =
+		space === undefined ? c.notation : c.notation ? { ...c.notation, space } : { space };
 	return {
-		symbol: currencySymbol(c, year),
+		symbol,
 		minorUnits: c.minorUnits,
-		...(c.notation && !plain ? { notation: c.notation } : {}),
+		...(notation && !plain ? { notation } : {}),
 		...(subunits ? { subunits } : {})
 	};
 }

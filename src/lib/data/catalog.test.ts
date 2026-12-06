@@ -59,6 +59,10 @@ describe('CurrencyIndex.search (S1)', () => {
 		['Burma', 'MMK'],
 		["Cote d'Ivoire", 'XOF'],
 		['₨', 'PKR'],
+		// Signs the app no longer shows: documents write đ, δρχ. and ptas.
+		['₫', 'VND'],
+		['₯', 'GRD'],
+		['₧', 'ESP'],
 		['рубль', 'RUB'] // CLDR names in the issuer's languages (Belarus's rouble matches too)
 	])('finds %s among the results (%s)', (q, id) => {
 		expect(index.search(q).map((c) => c.id)).toContain(id);

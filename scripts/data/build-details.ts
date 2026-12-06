@@ -1,5 +1,5 @@
 /**
- * Longer context for each currency's detail view (README S5): the lead section of its English
+ * Longer context for each currency's detail view (docs/spec.md S5): the lead section of its English
  * Wikipedia article (catalog `wiki`, chosen in build-catalog), credited and licensed as
  * Wikipedia requires (CC BY-SA 4.0). Loaded only when someone opens a currency's details.
  *

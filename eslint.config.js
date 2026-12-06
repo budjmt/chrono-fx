@@ -7,6 +7,7 @@ import ts from 'typescript-eslint';
 export default ts.config(
 	{
 		ignores: [
+			'.cache/',
 			'build/',
 			'build-file/',
 			'.svelte-kit/',

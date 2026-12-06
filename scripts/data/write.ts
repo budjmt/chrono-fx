@@ -1,5 +1,5 @@
 /**
- * Writes pipeline output idempotently (README N5): `version` is a hash of the content, and a file
+ * Writes pipeline output idempotently (docs/spec.md N5): `version` is a hash of the content, and a file
  * whose content hasn't changed is left untouched, `generatedAt` included. Each write also
  * records the file in `static/data/index.json`, the manifest of data files with their versions
  * and sizes (for cache-busting, and later for data packs and "download everything").

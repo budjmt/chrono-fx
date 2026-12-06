@@ -2,7 +2,7 @@
 
 How to find, check, cite and record the data behind this converter: exchange rates, price indices,
 currency changes (lineage), symbols, flags and pictures. It applies to anyone adding or correcting
-data, people and AI agents alike. The rules it puts into practice are in the README, §6.3 (data
+data, people and AI agents alike. The rules it puts into practice are in the spec, §6.3 (data
 governance and reliability); open work is in [data-backlog.md](data-backlog.md); what each source
 is and what has been done with it is in [m0-data-sources.md](m0-data-sources.md).
 
@@ -164,7 +164,7 @@ Each link in [lineage.ts](../../scripts/data/lineage.ts) is `link(from, to, date
 
 ## Rating and notes
 
-Pick the tier from README §6.3, then:
+Pick the tier from spec §6.3, then:
 
 - **Downgrade on evidence, not on suspicion.** A quoted control period or a measured parallel premium
   rates an official rate C. An unexplained extreme move is D until a cited event explains it.

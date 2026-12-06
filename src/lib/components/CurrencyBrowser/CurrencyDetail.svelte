@@ -43,6 +43,8 @@
 		onchoose,
 		onfavorite,
 		onback,
+		previous,
+		onprevious,
 		onjump,
 		onissuer,
 		onretry
@@ -63,7 +65,11 @@
 		side: Side;
 		onchoose: (side: Side) => void;
 		onfavorite: () => void;
+		/** To the grid of every currency. */
 		onback: () => void;
+		/** The currency viewed before this one, if any: its name. */
+		previous?: string;
+		onprevious?: () => void;
 		/** Show another currency's details. */
 		onjump: (id: CurrencyId) => void;
 		onissuer: (territory: string) => void;
@@ -165,9 +171,18 @@
 <div class="detail" style:--hue={hueFor(c.id)}>
 	<!-- Pinned while the details scroll under it. -->
 	<div class="pinned">
-		<button type="button" class="back" onclick={onback}>
-			<span aria-hidden="true">←</span> All currencies
-		</button>
+		<div class="nav">
+			{#if previous}
+				<button type="button" class="back" onclick={onprevious}>
+					<span aria-hidden="true">←</span>
+					<span class="visually-hidden">Back to</span>
+					<span class="previous">{previous}</span>
+				</button>
+			{/if}
+			<button type="button" class="back" onclick={onback}>
+				{#if !previous}<span aria-hidden="true">←</span>{/if} All currencies
+			</button>
+		</div>
 
 		<header>
 			{#if c.icon && pictures.length === 1}
@@ -420,7 +435,7 @@
 				</p>{/if}
 		{/if}
 		<h5>Pictures and catalog</h5>
-		<ul class="runs">
+		<ul class="credits">
 			{#each pictures as img, i (i)}
 				{@const credit = img.credit !== undefined ? imageCredits[img.credit] : undefined}
 				{#if credit}
@@ -453,7 +468,18 @@
 					? ', and this converter’s own entry for a currency ISO 4217 doesn’t list'
 					: ''}.
 				{#if c.drawn}Its sign is drawn by this app’s own font: {c.drawn}.{/if}
-				{#if c.symbol}Symbol: {c.symbolSource === 'wikidata'
+				{#if c.symbol && c.symbolCite}
+					Symbol: as written in
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+					<a href={c.symbolCite.url} target="_blank" rel="noopener noreferrer">
+						{c.symbolCite.citation}
+					</a>{#if c.symbolAlso}; see also
+						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+						<a href={c.symbolAlso.url} target="_blank" rel="noopener noreferrer">
+							{c.symbolAlso.citation}
+						</a>{/if}.
+					{#if c.symbolNote}{c.symbolNote}{/if}
+				{:else if c.symbol}Symbol: {c.symbolSource === 'wikidata'
 						? 'Wikidata (unit symbol)'
 						: c.symbolSource === 'wikipedia'
 							? 'the Wikipedia article'
@@ -491,8 +517,16 @@
 		background: var(--surface);
 		box-shadow: 0 6px 6px -6px rgb(0 0 0 / 0.25);
 	}
-	.back {
+	.nav {
+		display: flex;
+		gap: 0.5rem;
+		min-width: 0;
 		margin-bottom: 0.6rem;
+	}
+	.back {
+		display: inline-flex;
+		gap: 0.35rem;
+		min-width: 0;
 		padding: 0.3rem 0.6rem;
 		border: 1.5px solid var(--border);
 		border-radius: var(--radius-sm);
@@ -501,6 +535,14 @@
 		font: inherit;
 		font-weight: 600;
 		cursor: pointer;
+	}
+	.back:last-child {
+		flex: none;
+	}
+	.previous {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 	header {
 		display: flex;
@@ -721,6 +763,17 @@
 	}
 	.changes p {
 		margin: 0;
+	}
+	/* Running text, so punctuation stays with the link before it (as flex items it wrapped alone). */
+	.credits {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.credits li {
+		padding: 0.2rem 0;
+		/* Long file names. */
+		overflow-wrap: anywhere;
 	}
 	.runs li {
 		display: flex;

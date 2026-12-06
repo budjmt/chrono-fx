@@ -1,5 +1,5 @@
 /**
- * Pure merge logic for current rates (README §6.5): used live in the browser and by the
+ * Pure merge logic for current rates (docs/spec.md §6.5): used live in the browser and by the
  * build-time fallback snapshot script.
  */
 // Relative, not #lib: this module also runs in the Node build scripts.

@@ -20,6 +20,7 @@
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
 	import CurrencyCard, { KIND_LABELS, REGION_LABELS } from './CurrencyCard.svelte';
 	import CurrencyDetail from './CurrencyDetail.svelte';
+	import { Layer } from '#lib/stores/layers.svelte.js';
 
 	/** S4: the advanced search dialog, a filterable, sortable grid of every currency. */
 	let {
@@ -163,7 +164,7 @@
 	async function jump(id: CurrencyId) {
 		// An earlier code (AFA) is on its currency's card (AFN).
 		id = index.entry(id)?.id ?? id;
-		view = undefined;
+		leaveDetails();
 		if (!results.some((c) => c.id === id)) f = { ...DEFAULT_FILTERS, sort: f.sort, desc: f.desc };
 		await tick();
 		const i = results.findIndex((c) => c.id === id);
@@ -180,7 +181,7 @@
 
 	/** Every currency of a territory: a search or filter left from before would hide some. */
 	async function byIssuer(territory: string) {
-		view = undefined;
+		leaveDetails();
 		f = { ...DEFAULT_FILTERS, sort: f.sort, desc: f.desc, issuer: territory };
 		await tick();
 		scroller()?.scrollTo({ top: 0 });
@@ -205,7 +206,9 @@
 	];
 
 	// ── Detail view, inside the dialog; the grid keeps its place underneath. ──
-	let view = $state<CurrencyId>();
+	/** The currencies whose details were opened in turn, the one shown last; Back goes down it. */
+	let trail = $state<CurrencyId[]>([]);
+	const view = $derived(trail.at(-1));
 	let savedScroll = 0;
 	/** The card the details were opened from, to return focus to. */
 	let origin: CurrencyId | undefined;
@@ -215,29 +218,68 @@
 	const outer = currencyLinks();
 	if (outer) setCurrencyLinks({ ...outer, open: (id) => void showDetails(id) });
 
-	// Opened for one currency: straight to its details.
-	$effect(() => {
-		if (open && detail) untrack(() => void showDetails(detail));
+	/**
+	 * The browser's Back (a phone's back gesture) goes back through the currencies viewed, then
+	 * to the grid, then closes the dialog: an entry each for the dialog and each currency.
+	 */
+	const layer = new Layer('browser', (depth) => {
+		if (depth === 0) {
+			trail = [];
+			open = false;
+		} else if (depth - 1 < trail.length) {
+			trail = trail.slice(0, depth - 1);
+			if (trail.length) void showTop();
+			else void toGrid();
+		}
 	});
+	$effect(() => {
+		if (!open) return;
+		untrack(() => {
+			void layer.push(() => open);
+			// Opened for one currency: straight to its details.
+			if (detail) void showDetails(detail);
+		});
+	});
+	function closed() {
+		layer.pop();
+		trail = [];
+	}
+	/** Back to the grid, from details opened anywhere along the trail. */
+	function leaveDetails() {
+		layer.pop(trail.length);
+		trail = [];
+	}
 
 	/** Open `id`'s details; from another currency's details, the grid's place is kept. */
 	async function showDetails(id: CurrencyId) {
 		// An earlier code (AFA) is shown as its currency (AFN).
 		id = index.entry(id)?.id ?? id;
+		if (id === view) return;
 		if (!view) {
 			savedScroll = scroller()?.scrollTop ?? 0;
 			origin = id;
 		}
-		view = id;
+		trail = [...trail, id];
+		void layer.push(() => open && trail.includes(id));
 		ondetails();
+		await showTop();
+	}
+	async function showTop() {
 		await tick();
 		scroller()?.scrollTo({ top: 0 });
 		document.getElementById('detail-title')?.focus();
 	}
 
-	async function back() {
+	/** The details' own Back button: the currency viewed before, or the grid. */
+	function back() {
+		layer.pop(1);
+		trail = trail.slice(0, -1);
+		if (trail.length) void showTop();
+		else void toGrid();
+	}
+
+	async function toGrid() {
 		const id = origin ?? view;
-		view = undefined;
 		// The card may be past the cards shown so far (details opened from the main screen).
 		const i = results.findIndex((c) => c.id === id);
 		if (i >= limit) limit = i + PAGE;
@@ -432,7 +474,7 @@
 	wide
 	bind:open
 	header={viewed ? undefined : controls}
-	onclose={() => (view = undefined)}
+	onclose={closed}
 >
 	{#if viewed}
 		<CurrencyDetail
@@ -450,7 +492,12 @@
 			{side}
 			onchoose={(s) => onchoose(s, viewed.id)}
 			onfavorite={() => prefs.toggleFavorite(viewed.id)}
-			onback={back}
+			onback={() => {
+				leaveDetails();
+				void toGrid();
+			}}
+			previous={trail.length > 1 ? nameOf(trail.at(-2)!) : undefined}
+			onprevious={back}
 			onjump={showDetails}
 			onissuer={byIssuer}
 			onretry={onretrydetails}

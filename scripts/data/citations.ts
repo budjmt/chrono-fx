@@ -5,6 +5,7 @@
  */
 import { checkCitations, fetchMissing, type Citation } from './cite.js';
 import {
+	CLIO_PRICE_RUNS,
 	EXCHANGE_CONTROLS,
 	EXPLAINED_MOVES,
 	FX_EXCLUDE,
@@ -37,19 +38,22 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...Object.entries(ARTICLES).map(([id, cite]) => ({ label: `ARTICLES.${id}`, cite })),
 		...Object.entries(NOTATIONS).map(([id, n]) => ({ label: `NOTATIONS.${id}`, cite: n.cite })),
 		...Object.entries(SYMBOLS_BEFORE).flatMap(([id, list]) =>
-			list.map((e) => ({
-				label: `SYMBOLS_BEFORE.${id} (${e.symbol ?? 'none'} to ${e.until})`,
-				cite: e.cite
-			}))
+			list.flatMap((e) => {
+				const label = `SYMBOLS_BEFORE.${id} (${e.symbol ?? 'none'} to ${e.until})`;
+				return [
+					{ label, cite: e.cite },
+					...(e.spacing ? [{ label: `${label} spacing`, cite: e.spacing.cite }] : [])
+				];
+			})
 		),
-		...Object.entries(SIGNS_SINCE).map(([id, s]) => ({
-			label: `SIGNS_SINCE.${id} (${s.since})`,
-			cite: s.cite
-		})),
-		...Object.entries(CITED_SYMBOLS).map(([id, s]) => ({
-			label: `CITED_SYMBOLS.${id} (${s.symbol})`,
-			cite: s.cite
-		})),
+		...Object.entries(SIGNS_SINCE).flatMap(([id, s]) => [
+			{ label: `SIGNS_SINCE.${id} (${s.since})`, cite: s.cite },
+			...(s.spacing ? [{ label: `SIGNS_SINCE.${id} spacing`, cite: s.spacing.cite }] : [])
+		]),
+		...Object.entries(CITED_SYMBOLS).flatMap(([id, s]) => [
+			{ label: `CITED_SYMBOLS.${id} (${s.symbol})`, cite: s.cite },
+			...(s.also ? [{ label: `CITED_SYMBOLS.${id} also`, cite: s.also }] : [])
+		]),
 		...Object.entries(FLAG_ERAS).flatMap(([id, eras]) =>
 			eras.map((e) => ({ label: `FLAG_ERAS.${id} ${e.file}`, cite: e.cite }))
 		),
@@ -66,6 +70,11 @@ export function allCitations(): { label: string; cite: Citation }[] {
 			label: `EXPLAINED_MOVES ${k}`,
 			cite
 		})),
+		...CLIO_PRICE_RUNS.flatMap((r) =>
+			r.rebase
+				? [{ label: `CLIO_PRICE_RUNS ${r.economy} ${r.rebase.year}`, cite: r.rebase.cite }]
+				: []
+		),
 		...SILVER_CITES,
 		...FX_PEGS.map((x) => ({ label: `FX_PEGS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UNIT_RESTATEMENTS.map((x) => ({

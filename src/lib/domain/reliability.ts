@@ -3,7 +3,7 @@ import type { ConversionResult, Tier } from './types.js';
 export const TIERS: readonly Tier[] = ['A', 'B', 'C', 'D'];
 
 /**
- * What each tier means, and where it is applied (README §6.3). The labels describe the
+ * What each tier means, and where it is applied (docs/spec.md §6.3). The labels describe the
  * evidence behind a value, so they fit data series, currency changes and adjustments alike.
  */
 export const TIER_INFO: Record<

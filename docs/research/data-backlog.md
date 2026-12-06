@@ -1,4 +1,4 @@
-# Data backlog (updated 2026-12-04)
+# Data backlog (updated 2026-12-05)
 
 Open data work after the data audit and the review fixes. Each item says what the app does now, what's
 missing, and what would close it. Hand-curated data lives in `scripts/data/curation.ts` and
@@ -49,16 +49,20 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   by 1,000. Now kept in old afghanis, and rated C for 1980–2001 (official and market rates diverged).
 - **Extreme moves, rated D unless explained.** An exchange rate moving more than 10× in a year, or prices
   falling more than 20% in a year (from 1900). Explained by a quoted event: Myanmar 2012 (the float),
-  Vietnam 1985 (the revaluation). **Unexplained, so rated D:** FX Guinea 1986 (GNS), Iran 1993, Mexico
-  1917 (MXP), Turkmenistan 1996 (TMM); CPI Colombia 1902, 1921, 1930 (see §2); Philippines 1946,
-  1947; South Africa 1902. A source for each event (or showing a data error) settles it.
+  Vietnam 1985 (the revaluation), Guinea 1986 (the syli's end and devaluation), Mexico 1917 (paper money's
+  collapse, with 1914–16 rated D as paper rates), and Albania 1932–33 (confirmed by the official wholesale
+  index). Poland 1927 was a rebasing in the source, now corrected (m0-data-sources.md, "Data backlog,
+  tenth pass"). **Unexplained, so rated D:** CPI China 1912, Thailand 1913 and 1920, Colombia 1902 (each
+  looks like an error in Clio Infra); Cuba 1932, Thailand 1931, Colombia 1921 and 1930 (see §2),
+  Venezuela 1921, the Philippines 1946–47, Greece and South Africa 1902 (each plausibly real). A second
+  price series, or a quote stating the fall, settles each one.
 - **Pre-decimal money.** Shillings are read and shown for GBP, IEP, FKP, GIP (to 1970), CYP (to 1954, 20 shillings
   of 9 piastres), MTP/MTL (to 1971) and the colonial pounds whose articles state "20 shillings, each of
   12 pence". **Left out** for lack of a quote stating their own subdivision: South African pound,
   Jamaican pound, Saint Helena pound (no decimalisation year).
 - **Former country names** (search aliases) are each quoted from the country's article. Dropped for lack
   of a quote: Belgian Congo, Portuguese Timor; "Korea" and "North Korea" (CLDR has the current names).
-- **High-inflation episodes (README §6.4, M6).** Years when prices more than double are rated D
+- **High-inflation episodes (spec §6.4, M6).** Years when prices more than double are rated D
   automatically. Episodes, stable years and monthly series are done (m6-spec.md, with what is left). Still
   to come with M5's older currencies: Austria/Hungary/Poland 1921–24, Greece 1941–44, China 1947–49.
 
@@ -68,7 +72,6 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
 | `CSK→CZK`, `CSK→SKK` (1993) | Par only implied by overstamped notes.                                                                                                                                         | Czech National Bank; Slovak currency act 1993.                     |
 | `MGF→MGA` (2005)            | 5:1 only implied (a "5 francs (1 ariary)" coin).                                                                                                                               | Banque Centrale de Madagascar notice.                              |
-| `GNS→GNF`                   | Wikipedia says 1985, ISO List Three withdrew GNS in Feb 1986 (used).                                                                                                           | Banque Centrale de la République de Guinée.                        |
 | ~12 lineage dates           | Exact day where the cited source gives only year or month (AON→AOR, ALK→ALL, GQE→XAF, BRB→BRC, X-SRP→X-RNP, both cedi links, X-DZF→DZD, MLF→XOF, X-BSP→BSD, ZRZ→ZRN, MTP→MTL). | A source for the day, or reduce the date to what the source gives. |
 | ISO amendments 106, 107     | The fax PDFs carry no year; 1999/2000 inferred from sequence.                                                                                                                  | ISO 4217 Maintenance Agency archive.                               |
 
@@ -169,15 +172,17 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **Rates checked against West Germany's tables and Reinhart and Rogoff (done 2026-12-04).** See m0-data-sources.md, "Data backlog, eighth
   pass": Brazil 1960–93 (19% too high), Mali 1962–67 (double), Canada 1945 and 1950 (inverted), and year-end or rounded figures for Bolivia,
   Peru, Korea, Turkey, Uruguay, Venezuela, Lebanon, Mexico 1954, Iceland 1950 and Ecuador 1950. **Still open:**
-  - **Poland 1970–89 and Hungary 1968–89** are still rated A, though dollars couldn't be freely bought. Needs a quote for each.
+  - ~~Poland 1970–89 and Hungary 1968–89~~ (2026-12-05, ninth pass): Poland 1970–78 (its gold parity) and 1985–89, Hungary
+    1985–89 are rated C. **Still A for want of a quote:** Poland 1979–84 and Hungary 1968–84.
   - **Austria 1950** (the IMF's 20.00, against 16.3 by the dates of change), **Israel 1953–55** (one of several rates) and the **French franc 1949**
     (Clio Infra's 237, against 289): rated C, B for France.
-  - **The IMF's 1950–56 figures for countries Reinhart and Rogoff don't have:** Taiwan (15.65, 18.78 and 32.28, each for two years) and Nepal could be
-    year-end too.
-  - **The Argentine peso 1940–59,** rounded by the BIS to whole pesos: up to 10% off. Reinhart and Rogoff start in 1946 and differ on 1948–50 and 1955.
+  - **Taiwan 1950–56:** the IMF's 15.65, 18.78 and 32.28, each for two years, could be year-end rates or one of several; no second
+    source found. (Nepal's are averages; done in the ninth pass.)
+  - ~~The Argentine peso 1940–59~~ (ninth pass): a choice among several rates rather than rounding; left as it is.
   - **Currencies not in the catalog** that the tables cover: South Vietnam's piastre (35 to 1961, 118 at the end of 1966), Laos's royal kip (80 from October 1958,
     503 at the end of 1966), Poland's złoty of 1944–50 (400) and North Korea's won before 1959 (120).
-  - **The cause of Brazil's 1.19** is unknown; worth reporting to the IMF and the World Bank.
+  - **The cause of Brazil's 1.19** is unknown (the IMF converted at about 2,311 cruzeiros reais to the real, not 2,750); worth
+    reporting to the IMF and the World Bank. Brazil's central bank is now the source for 1960–94.
 - **Prices before 1945 that don't join ours.** The League's 1942/44 yearbook (table 95, pp. 196–199) has cost-of-living
   indexes for Iran 1936–43, Greece 1931–40, Belgium 1929–39, Bulgaria 1929–43, Burma 1931–41, Saigon 1929–43 and Batavia
   1929–41. Ours start later, so each needs a source across the gap, such as the first UN yearbooks (1948–50).
@@ -210,7 +215,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   1980s.
 - **Hungary across 1946 (done 2026-12-03).** See m6-spec.md, 3.2. **Still open:** 1945 and the months; Clio
   Infra's 1946–52 run rises 2.71-fold where the official index has 2.62.
-- **FX hub before 1914:** series are against USD only; README plans GBP and bullion hubs (M5).
+- **FX hub before 1914:** series are against USD only; the spec plans GBP and bullion hubs (M5).
 - **Symbols of older codes (renamed currencies).** CLDR has no symbol for most withdrawn codes, and the
   shared Wikipedia article gives the current code's (₺ dates from 2012). Ten now carry a symbol quoted from
   the article (`CITED_SYMBOLS`: AFA Af, AZM m, GHC ₵, MKN ден., MZM MT, SLL Le, STD Db, TRL TL, FIM-1860
@@ -220,7 +225,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   values (`docs/currency-pictures.html`).
 - **Pre-ISO currency days** are mostly from Wikipedia (rated B); central-bank sources would lift them to A.
 
-- **Next steps for coverage (surveyed 2026-12-04).** Conversions through US prices are done (README §4.2). Then, in order:
+- **Next steps for coverage (surveyed 2026-12-04).** Conversions through US prices are done (spec §4.2). Then, in order:
   1. ~~Clio Infra's rates to the pound~~: done 2026-12-04, see `m0-data-sources.md`, "Clio Infra's rates to the pound".
      Mexico and Argentina, left out there, are done from other sources. Still open: Cuba 1859–83 (which peso?).
   2. ~~Currencies before 1914 and between the wars~~: done 2026-12-04, see `m0-data-sources.md`, "Older currencies, and sources for them".
@@ -242,6 +247,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   5. **What money buys across countries.** Both methods end at a market exchange rate, which undervalues money in poorer countries. The
      World Bank's purchasing power parities (`PA.NUS.PPP`, from 1990) could give a second figure for recent target years, and
      wages or GDP per person a "share of income" one. Either answers another question, so beside the result and not in place of it.
+  6. **Back to Rome (M5, opened 2026-12-05):** an unbroken chain to 211 BC, and which other ancient currencies and
+     commodities to add. Its own list: [deep-history-backlog.md](deep-history-backlog.md).
   - **Decided against (2026-12-04): a dated list of reference currencies.** The hub only joins two rates and cancels out. Where its prices
     matter (through US prices), British ones move the result by 10% or less for the years sampled in 1820–1913 and up to 26% for 1938–2010,
     without trend; switching hubs would put a step in the results at each switch.

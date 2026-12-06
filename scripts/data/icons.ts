@@ -1,5 +1,5 @@
 /**
- * Currency pictures (README I1–I4): every picture of each currency for its gallery, and a primary
+ * Currency pictures (docs/spec.md I1–I4): every picture of each currency for its gallery, and a primary
  * icon drawn from one sprite. The primary icon is, in order:
  *
  * 1. its issuer's current flag (flag-icons): while the currency is current, or when it is the
@@ -324,7 +324,8 @@ export function choosePictures(
 			)
 			.map((e): Plan => ({ kind: 'era-flag', file: e.file, alt: eraAlt(e), dated: datedBy(e) }));
 		const uniqueEra = era && users.get(pictureKey(era)) === 1 ? era : undefined;
-		const primary = current ?? uniqueEra ?? lead(notes) ?? lead(coins);
+		const chosen = curated && [...notes, ...coins].find((p) => p === objects[0]);
+		const primary = current ?? uniqueEra ?? chosen ?? lead(notes) ?? lead(coins);
 		const all: Plan[] = [];
 		const seen = new Set<string>();
 		for (const p of [primary, current, era, ...eras, ...notes, ...coins]) {
@@ -335,6 +336,95 @@ export function choosePictures(
 		out.set(c.id, { all, ...(primary ? { primary } : {}) });
 	}
 	return out;
+}
+
+export interface Box {
+	left: number;
+	top: number;
+	width: number;
+	height: number;
+}
+
+/**
+ * Where the first object in a photo is, past the plain background around it: the obverse of a
+ * coin shown beside its reverse, the front of a banknote shown above its back (as Commons files
+ * of both sides often are). Objects are told apart by the background between them: columns, then
+ * rows, with no more than a speck of anything else; the first is kept (left, then top), and so on
+ * until it stands alone. `pixels` are raw, `channels` per pixel.
+ */
+export function objectBox(
+	pixels: Uint8Array,
+	width: number,
+	height: number,
+	channels: number
+): Box {
+	const at = (x: number, y: number) => (y * width + x) * channels;
+	// The background: transparent, or the colour most of the picture's edge has.
+	const edge: number[] = [];
+	for (let x = 0; x < width; x++) edge.push(at(x, 0), at(x, height - 1));
+	for (let y = 0; y < height; y++) edge.push(at(0, y), at(width - 1, y));
+	const alpha = channels === 4;
+	const clearEdge = alpha && edge.filter((i) => pixels[i + 3]! < 128).length > edge.length / 2;
+	const median = (c: number) => {
+		const v = edge.map((i) => pixels[i + c]!).sort((a, b) => a - b);
+		return v[v.length >> 1]!;
+	};
+	const bg = [0, 1, 2].map(median);
+	const ink = new Uint8Array(width * height);
+	for (let y = 0; y < height; y++)
+		for (let x = 0; x < width; x++) {
+			const i = at(x, y);
+			if (alpha && pixels[i + 3]! < 128) continue;
+			if (clearEdge) ink[y * width + x] = 1;
+			else {
+				const d = Math.max(...[0, 1, 2].map((c) => Math.abs(pixels[i + c]! - bg[c]!)));
+				if (d > 40) ink[y * width + x] = 1;
+			}
+		}
+
+	let box: Box = { left: 0, top: 0, width, height };
+	/**
+	 * The lines (columns or rows) of the first object within `box`: the first of two or more
+	 * large runs of lines with something on them, parted by background; otherwise (one object,
+	 * perhaps with paler bands across it) all of them.
+	 */
+	const first = (across: boolean): [number, number] | undefined => {
+		const [from, to] = across ? [box.left, box.left + box.width] : [box.top, box.top + box.height];
+		const [a, b] = across ? [box.top, box.top + box.height] : [box.left, box.left + box.width];
+		const span = to - from;
+		const has: boolean[] = [];
+		for (let k = from; k < to; k++) {
+			let n = 0;
+			for (let j = a; j < b; j++) n += ink[across ? j * width + k : k * width + j]!;
+			// A speck, a shadow's tail or a scanner's line doesn't join two objects.
+			has.push(n > (b - a) * 0.04);
+		}
+		const runs: [number, number][] = [];
+		for (let k = 0; k < span; k++) {
+			if (!has[k]) continue;
+			const last = runs.at(-1);
+			if (last && last[1] === k) last[1] = k + 1;
+			else runs.push([k, k + 1]);
+		}
+		if (!runs.length) return undefined;
+		// Each side of a coin or note is a good part of the picture; a narrower run is part of one
+		// (a pale note's printed panel) or beside it (a date stamp, a ruler's mark).
+		const large = runs.filter(([s, e]) => e - s >= span * 0.25);
+		const [s, e] = large.length >= 2 ? large[0]! : [runs[0]![0], runs.at(-1)![1]];
+		return [s + from, e + from];
+	};
+	for (let pass = 0; pass < 6; pass++) {
+		const before = JSON.stringify(box);
+		for (const across of [true, false]) {
+			const r = first(across);
+			if (!r) continue;
+			box = across
+				? { ...box, left: r[0], width: r[1] - r[0] }
+				: { ...box, top: r[0], height: r[1] - r[0] };
+		}
+		if (JSON.stringify(box) === before) break;
+	}
+	return box;
 }
 
 /** One sprite cell for `p`, as raw RGBA. */
@@ -381,9 +471,16 @@ async function render(p: Plan): Promise<Buffer> {
 				})
 				.toBuffer()
 		);
-	// Drop the photo's plain background around the object.
-	const trimmed = sharp(await img.trim({ threshold: 30 }).toBuffer());
-	if (!p.round) {
+	// The first object alone (one side of a coin or note), without the background around it.
+	const flat = await img.clone().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+	let box = objectBox(flat.data, flat.info.width, flat.info.height, 4);
+	// Two coins touching, with no background between them: one half.
+	if (p.round && box.width > box.height * 1.7) box = { ...box, width: Math.round(box.width / 2) };
+	if (p.round && box.height > box.width * 1.7) box = { ...box, height: Math.round(box.height / 2) };
+	const trimmed = sharp(await img.extract(box).toBuffer());
+	// Round when it is one coin, alone and about as wide as tall; a circle would cut anything else.
+	const square = box.width / box.height;
+	if (p.kind !== 'coin' || square < 0.85 || square > 1.18) {
 		return trimmed
 			.resize(W, H, { fit: 'contain', background: transparent })
 			.ensureAlpha()

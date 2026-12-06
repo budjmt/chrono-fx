@@ -3,7 +3,7 @@
 	import { TIER_INFO, TIERS } from '#lib/domain/reliability.js';
 </script>
 
-<!-- What the A–D badges mean and where each level is applied (README §6.3). -->
+<!-- What the A–D badges mean and where each level is applied (docs/spec.md §6.3). -->
 <details class="guide" id="reliability">
 	<summary>Reliability levels</summary>
 	<div class="body">

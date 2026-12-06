@@ -1,6 +1,6 @@
 /**
  * Build static/data/core/history.json: annual FX and CPI series plus the cited lineage
- * (README §5.3, §6; sources and their quirks: docs/research/m0-data-sources.md).
+ * (docs/spec.md §5.3, §6; sources and their quirks: docs/research/m0-data-sources.md).
  *
  * FX values are stored as units per 1 USD *in the currency actually in use that year*, so
  * the app never has to undo a source's restatement. Each source reports in a different unit:
@@ -115,6 +115,7 @@ import { SEEMHN_FX } from './sources/seemhn.js';
 import { germanYearbookFx } from './sources/german-yearbooks.js';
 import { reinhartFx } from './sources/reinhart-fx.js';
 import { unAmaFx } from './sources/un-ama.js';
+import { bcbFx } from './sources/bcb-fx.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
@@ -157,6 +158,7 @@ const SHORT: Record<string, string> = {
 	'fed-bms-1914-1941': 'The Federal Reserve',
 	'pwt-xr': 'the Penn World Table',
 	'un-ama': 'The UN',
+	'bcb-fx': 'Brazil’s central bank',
 	'reinhart-parallel': 'Reinhart and Rogoff',
 	'stjb-1955': 'West Germany’s yearbook',
 	'stjb-1967': 'West Germany’s yearbook',
@@ -1250,13 +1252,17 @@ function addPriceRun(
 				throw new Error(`Price run ${name}: no rate for ${y}`);
 			blanks.push(y);
 		}
-		index.set(y - 1, index.get(y)! / (1 + (r ?? 0) / 100));
+		const rebase = run.rebase?.year === y ? run.rebase.factor : 1;
+		index.set(y - 1, index.get(y)! / ((1 + (r ?? 0) / 100) * rebase));
 	}
+	if (run.rebase && !clio.has(run.rebase.year))
+		throw new Error(`Price run ${name}: no rate to rebase in ${run.rebase.year}`);
 	const note = [
 		run.joined
 			? `Extended year by year with Clio Infra's annual inflation rates from ${next}.`
 			: `Built from Clio Infra's annual inflation rates for ${from}–${to}. No source links these prices to later ones, so they can only be compared with each other.`,
 		run.why,
+		run.rebase?.why,
 		blanks.length
 			? `Clio Infra is blank for ${blanks.reverse().join(', ')}; taken as 0% inflation.`
 			: undefined
@@ -1330,7 +1336,7 @@ async function main() {
 	// BIS: restated up to the reporting currency it names.
 	// Its label is trusted over smoothness checks (a smooth series only shows one unit is used
 	// throughout; the label says which).
-	// README §6.3 rates BIS exchange rates A from 1960; earlier ones are back data (B).
+	// docs/spec.md §6.3 rates BIS exchange rates A from 1960; earlier ones are back data (B).
 	// The label says VEF for Venezuela throughout, but from 2018 the values are in the unit of the time.
 	ingestFx(
 		bFx.map((o) =>
@@ -1445,6 +1451,9 @@ async function main() {
 			note: o.note
 		});
 	}
+	// Brazil's central bank, where the IMF's series is 19% too high (sources/bcb-fx.ts).
+	for (const { id, year, value } of await bcbFx())
+		addFx(id, year, { value, source: 'bcb-fx', tier: 'A', priority: 0.9, area: 'bcb' });
 	// The Eastern bloc's official rates, which the databases lack or get wrong (sources/german-yearbooks.ts).
 	for (const { id, year, ...r } of germanYearbookFx())
 		addFx(id, year, { ...r, priority: 0.9, area: 'stjb' });
@@ -1619,7 +1628,7 @@ async function main() {
 			const economy = byId.get(id)?.economy;
 			const issuer = economy && /^[A-Z]{2}$/.test(economy) ? economy : undefined;
 			const official =
-				['wb-fx', 'bis-fx', 'imf-fx', 'imf-par'].includes(best.source) ||
+				['wb-fx', 'bis-fx', 'imf-fx', 'imf-par', 'bcb-fx'].includes(best.source) ||
 				(best.source === 'clio-fx' && year >= 1950);
 			// Not on a market rate, or an estimate of one.
 			const quoted = MARKET_RATES.has(best.source) ? undefined : exchangeControl(id, year);
@@ -2068,7 +2077,7 @@ async function main() {
 
 	console.log(`Extended with the IMF World Economic Outlook: ${weoExtended.join('; ')}`);
 
-	// Euro area: HICP from 1996; BIS back data 1990–95; synthetic before (README §4.2, D9).
+	// Euro area: HICP from 1996; BIS back data 1990–95; synthetic before (docs/spec.md §4.2, D9).
 	const ea: Points = new Map();
 	for (const o of hicp) ea.set(o.year, { value: o.value, source: 'eurostat-hicp', tier: 'A' });
 	const bisXm = bisC.get('XM');
@@ -2101,7 +2110,7 @@ async function main() {
 			p.note = `No official euro-area price index exists before 1990, so this year uses a synthetic one: each year's inflation is the GDP-weighted average of the 11 founding members' consumer-price inflation (Germany, France, Italy, Spain, the Netherlands, Belgium, Austria, Portugal, Finland, Ireland and Luxembourg; World Bank CPI and GDP), chained onto the BIS euro-area index at ${firstEa}.`;
 	cpiPoints.set('EA', ea);
 
-	// README §6.4: inside a high-inflation year an annual figure says little about any date, so
+	// docs/spec.md §6.4: inside a high-inflation year an annual figure says little about any date, so
 	// that year's price index and the economy's exchange rates are rated D until monthly data
 	// arrives (M6).
 	const highInflation: string[] = [];
