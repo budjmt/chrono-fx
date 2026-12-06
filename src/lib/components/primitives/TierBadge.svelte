@@ -109,6 +109,19 @@
 	.tier-D {
 		--tier: var(--tier-d);
 	}
+	/* E is no figure, only a size: hollow and dashed, where A–D are solid. Kept dashed when
+	   compact, so the letter alone never passes for one of theirs. */
+	.tier-E {
+		--tier: var(--tier-e);
+		border-style: dashed;
+	}
+	.tier-E .letter {
+		background: color-mix(in srgb, var(--tier-e) 16%, var(--surface));
+		color: var(--tier-e);
+	}
+	.compact.tier-E {
+		border-width: 1.5px;
+	}
 	.head {
 		margin: 0 0 0.45rem;
 	}

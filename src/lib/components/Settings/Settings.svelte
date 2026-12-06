@@ -71,7 +71,8 @@
 		}));
 	});
 	const MIN_TIERS: { id: Tier; label: string }[] = [
-		{ id: 'D', label: 'Show all currencies' },
+		{ id: 'E', label: 'Show all currencies' },
+		{ id: 'D', label: `D (${TIER_INFO.D.label}) or better` },
 		{ id: 'C', label: `C (${TIER_INFO.C.label}) or better` },
 		{ id: 'B', label: `B (${TIER_INFO.B.label}) or better` },
 		{ id: 'A', label: `A (${TIER_INFO.A.label}) only` }

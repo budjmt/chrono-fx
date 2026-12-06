@@ -3,6 +3,7 @@
  * what a reader looks for, from the catalog, the details (Wikipedia text) and the summary.
  */
 import type { Catalog, Currency, Details, Summary } from '../../src/lib/domain/types.js';
+import { NAME_YEARS } from '../../src/lib/domain/period.js';
 
 export interface DocScore {
 	id: string;
@@ -14,11 +15,7 @@ export interface DocScore {
 }
 
 /** The name without CLDR's year range, in lower case, for finding it in text. */
-const baseName = (name: string) =>
-	name
-		.replace(/\s*\(\d{4}\s*[–—-]\s*\d{4}\)\s*$/, '')
-		.trim()
-		.toLowerCase();
+const baseName = (name: string) => name.replace(NAME_YEARS, '').trim().toLowerCase();
 
 /** The currency's own word ("peseta" in "Andorran Peseta"). */
 const unitWord = (name: string) => baseName(name).split(/\s+/).at(-1) ?? '';

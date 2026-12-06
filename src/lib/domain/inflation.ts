@@ -4,6 +4,7 @@
  * tenfold across the gap; longer gaps inside the span make the calculation unavailable.
  */
 import {
+	anchorAt,
 	dayPointAt,
 	monthPointAt,
 	pointAt,
@@ -82,7 +83,8 @@ function unbridgeable(s: AnnualSeries, from: Year, to: Year): Year[] {
 	const out: Year[] = [];
 	let run: Year[] = [];
 	for (let y = a; y <= b; y++) {
-		if (s.values[y - s.start] == null) run.push(y);
+		// Before the yearly values, a year the anchors give (history.ts anchorAt) is as good as one.
+		if (y < s.start ? !anchorAt(s, y) : s.values[y - s.start] == null) run.push(y);
 		else {
 			const broken = y > a && s.breaks?.includes(y);
 			if (run.length > MAX_GAP || (broken && run.length)) out.push(...run);
@@ -136,6 +138,28 @@ function yearlyParts(s: AnnualSeries, from: Period, to: Period) {
 	if (first > last) return [];
 	const ends = new Set([...(lo.month ? [] : [lo.year]), ...(hi.month ? [] : [hi.year])]);
 	const out: { from: Year; to: Year; source: number; tier: Tier; note?: number }[] = [];
+	// Years before the yearly values, from the anchors: a run per point, or per stretch between.
+	for (let y = first; y <= Math.min(last, s.start - 1); y++) {
+		const p = anchorAt(s, y);
+		if (!p) continue;
+		const prev = out.at(-1);
+		if (
+			prev &&
+			prev.to === y - 1 &&
+			prev.tier === p.tier &&
+			prev.source === p.source &&
+			prev.note === p.note
+		)
+			prev.to = y;
+		else
+			out.push({
+				from: y,
+				to: y,
+				source: p.source,
+				tier: p.tier,
+				...(p.note === undefined ? {} : { note: p.note })
+			});
+	}
 	for (const [x, y, source, tier, note, inside] of segmentsIn(s, first, last)) {
 		const a = Math.max(x, first);
 		const b = Math.min(y, last);

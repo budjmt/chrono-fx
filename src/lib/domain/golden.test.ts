@@ -965,3 +965,33 @@ describe('golden: data invariants', () => {
 			}
 	});
 });
+
+describe('golden: gold and silver by the troy ounce (M5)', () => {
+	it('prices an ounce at the statutory and market prices of its year', () => {
+		near(amount(run(1, 'XAU', 1900, 'USD', 1900, 'cti')), 20.67, 0.001);
+		near(amount(run(1, 'XAU', 1950, 'USD', 1950, 'cti')), 35, 0.001);
+		// Through the pound in the greenback years: gold traded at a premium in paper dollars.
+		near(amount(run(1, 'XAU', 1865, 'USD', 1865, 'cti')), 31.8, 0.05);
+		// Sterling's own: £3 17s 10½d a standard ounce, so about £4.25 a fine one.
+		near(amount(run(1, 'XAU', 1850, 'GBP', 1850, 'cti')), 4.2477, 0.001);
+		// Silver in 1900: about 62 cents (US Mint).
+		near(amount(run(1, 'XAG', 1900, 'USD', 1900, 'cti')), 0.62, 0.02);
+	});
+
+	it('moves an ounce through time only as money, since metal has no price index', () => {
+		// Sold in 1900 for $20.67, which has followed US prices since.
+		const sold = run(1, 'XAU', 1900, 'USD', 2020, 'cti');
+		expect(sold.ok).toBe(true);
+		expect(run(1, 'XAU', 1900, 'USD', 2020, 'itc').ok).toBe(false);
+		// Dollars of 1900 brought to 2020 prices, then bought gold at the 2020 price.
+		const bought = run(20.67, 'USD', 1900, 'XAU', 2020, 'itc');
+		expect(bought.ok).toBe(true);
+		expect(amount(bought)).toBeLessThan(1); // gold outpaced US prices
+	});
+
+	it('leaves out the years no source covers rather than guess', () => {
+		expect(run(1, 'XAU', 1933, 'USD', 1933, 'cti').ok).toBe(false); // the price was moved
+		expect(run(1, 'XAU', 1810, 'GBP', 1810, 'cti').ok).toBe(false); // sterling inconvertible
+		expect(run(1, 'XAG', 1940, 'USD', 1940, 'cti').ok).toBe(false); // no source yet
+	});
+});

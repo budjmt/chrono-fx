@@ -20,13 +20,21 @@ import type {
 import {
 	EARLIEST_YEAR,
 	daysIn,
+	formatYear,
+	formatYears,
 	monthNumber,
 	parsePeriod,
 	periodOf,
 	periodText,
 	yearOf
 } from '#lib/domain/period.js';
-import { compareReliability, keepsPayersPrices } from '#lib/domain/reliability.js';
+import {
+	compareReliability,
+	decimalsForTier,
+	isAtLeast,
+	keepsPayersPrices,
+	roundForTier
+} from '#lib/domain/reliability.js';
 import {
 	canonicalAmount,
 	editableAmount,
@@ -346,7 +354,8 @@ export class ConverterState {
 		if (!isAutomatic(this.method)) return run(this.method);
 		const itc = run('itc');
 		const accurate = this.method === 'accurate';
-		if (accurate && itc.ok && itc.tier !== 'D') return itc;
+		// Unless it is rough or worse, when the other method may be better supported.
+		if (accurate && itc.ok && isAtLeast(itc.tier, 'C')) return itc;
 		const cti = run('cti');
 		if (accurate && keepsPayersPrices(itc, cti)) return itc;
 		const r = compareReliability(cti, itc) < 0 ? cti : itc;
@@ -400,7 +409,10 @@ export class ConverterState {
 						side,
 						code: displayCode(id),
 						asked,
-						years: `${first ?? '?'}–${last ?? 'today'}`,
+						years:
+							last === undefined
+								? `${first === undefined ? '?' : formatYear(first)}–today`
+								: formatYears(first, last),
 						used
 					});
 					init[key] = used;
@@ -415,7 +427,7 @@ export class ConverterState {
 			if (!(key in init)) continue;
 			const y = this.#validYear(init[key]);
 			if (init[key] !== undefined && y === undefined) {
-				problems.push({ kind: 'invalid-year', side, text: String(init[key]) });
+				problems.push({ kind: 'invalid-year', side, text: periodText({ year: init[key] }) });
 			}
 			this[key] = y;
 			const monthKey = side === 'from' ? 'fromMonth' : 'toMonth';
@@ -626,9 +638,10 @@ export class ConverterState {
 	amounts: { from: number; to: number } | undefined = $derived.by(() => {
 		const r = this.result;
 		if (!r.ok) return undefined;
+		const amount = roundForTier(r.amount, r.tier);
 		return this.edited === 'from'
-			? { from: this.parsed, to: r.amount }
-			: { from: r.amount, to: this.parsed };
+			? { from: this.parsed, to: amount }
+			: { from: amount, to: this.parsed };
 	});
 
 	display(side: Side): string {
@@ -640,9 +653,9 @@ export class ConverterState {
 		const named = this.numberNames && takesName(amounts[side]);
 		const old = s && !named && formatSubunits(amounts[side], s, this.locale);
 		if (old) return old.text;
-		return formatAmount(amounts[side], currency?.minorUnits ?? 2, this.locale, {
-			names: this.numberNames
-		});
+		const tier = this.result.ok ? this.result.tier : 'A';
+		const decimals = decimalsForTier(amounts[side], tier, currency?.minorUnits ?? 2);
+		return formatAmount(amounts[side], decimals, this.locale, { names: this.numberNames });
 	}
 
 	input(side: Side, text: string) {

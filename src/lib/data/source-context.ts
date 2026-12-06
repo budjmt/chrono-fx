@@ -134,6 +134,30 @@ export const CONTEXT: Record<
 		context:
 			'The yearly value of silver, for currencies that were silver coins and have no market rate: Mexico 1858–1898, Ecuador 1884–1898 and Hong Kong 1895–1911. Within about 5% of the market where both are known.'
 	},
+	'wb-cmo': {
+		group: 'fx',
+		tier: 'A',
+		context:
+			'Gold and silver prices in dollars an ounce from 1960, the yearly average of the monthly London fixing (gold since June 2025 the spot price). Silver before 1962 is the unrefined grade.'
+	},
+	'uk-guinea-1717': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The pound’s gold, 7.32 g, from the guinea of 1717: the price of gold in 1789–1796 and 1821–1878, while sterling could be changed for it. Not 1797–1820, when it couldn’t.'
+	},
+	'us-gold-dollar': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The dollar’s statutory price of gold, $20.67 an ounce, for 1879–1932. Dollars could be changed for gold at it, so the market kept close; not 1862–1878, when dollars were paper.'
+	},
+	'us-gold-reserve-1934': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The dollar’s statutory price of gold, $35 an ounce, for 1934–1959, which central banks kept the free market near. From 1960 the World Bank’s market prices are used.'
+	},
 	'lon-fx-1929': {
 		group: 'fx',
 		tier: 'B',

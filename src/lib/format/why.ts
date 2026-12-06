@@ -4,7 +4,7 @@
  */
 import { displayCode } from '#lib/data/catalog.js';
 import { CONTEXT } from '#lib/data/source-context.js';
-import { formatPeriod, parsePeriod } from '#lib/domain/period.js';
+import { formatPeriod, formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
 import type { ConversionResult, Step, StepBasis, Tier, Year } from '#lib/domain/types.js';
 
 export interface WhyContext {
@@ -20,7 +20,7 @@ export interface Reason {
 }
 
 const span = (from?: Year, to?: Year) =>
-	from === undefined ? '' : from === to || to === undefined ? `${from}` : `${from}–${to}`;
+	from === undefined ? '' : to === undefined ? formatYear(from) : formatYears(from, to);
 
 /** Short source name: "BIS, Long series on consumer prices (WS_LONG_CPI)" → before " (". */
 const short = (name: string) => name.split(' (')[0]!;

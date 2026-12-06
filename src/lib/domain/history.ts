@@ -20,10 +20,52 @@ export interface SeriesPoint {
 	source: number;
 	/** Index into `History.notes`. */
 	note?: number;
+	/** The range the sources give, for a value from anchors ("between 8 and 25"). */
+	low?: number;
+	high?: number;
 }
+
+/**
+ * The value for a year from a series' anchors (AnnualSeries.anchors): the point whose span takes
+ * the year (the nearest, if several do), else one interpolated geometrically between the points
+ * either side when they are within `reach` years, rated E, with its range interpolated likewise.
+ */
+export function anchorAt(s: AnnualSeries, year: Year): SeriesPoint | undefined {
+	const list = s.anchors;
+	if (!list?.length) return undefined;
+	let best: (typeof list)[number] | undefined;
+	for (const a of list) {
+		const d = Math.abs(year - a.year);
+		if (d <= a.span && (!best || d < Math.abs(year - best.year))) best = a;
+	}
+	if (best) return pointOf(best);
+	const i = list.findIndex((a) => a.year > year);
+	if (i <= 0) return undefined;
+	const [a, b] = [list[i - 1]!, list[i]!];
+	// From the edges of their spans: a span already stands for the years it covers.
+	const [lo, hi] = [a.year + a.span, b.year - b.span];
+	if (s.reach === undefined || hi - lo > s.reach) return undefined;
+	const t = (year - lo) / (hi - lo);
+	const mid = (x: number, y: number) => Math.exp(Math.log(x) * (1 - t) + Math.log(y) * t);
+	const range =
+		a.low !== undefined && a.high !== undefined && b.low !== undefined && b.high !== undefined
+			? { low: mid(a.low, b.low), high: mid(a.high, b.high) }
+			: {};
+	return { value: mid(a.value, b.value), tier: 'E', source: a.source, ...range };
+}
+
+const pointOf = (a: NonNullable<AnnualSeries['anchors']>[number]): SeriesPoint => ({
+	value: a.value,
+	tier: a.tier,
+	source: a.source,
+	...(a.note !== undefined ? { note: a.note } : {}),
+	...(a.low !== undefined && a.high !== undefined ? { low: a.low, high: a.high } : {})
+});
 
 export function pointAt(s: AnnualSeries | undefined, year: Year): SeriesPoint | undefined {
 	if (!s) return undefined;
+	// Before the yearly values (or a series of anchors alone): the anchors.
+	if (year < s.start || !s.values.length) return anchorAt(s, year);
 	const value = s.values[year - s.start];
 	if (value == null) return undefined;
 	const seg = s.segments.find(([from, to]) => from <= year && year <= to);
@@ -53,15 +95,18 @@ function at(s: Pick<MonthlySeries, 'values' | 'segments'>, i: number): SeriesPoi
 	return { value, tier: seg[3], source: seg[2], ...(seg[4] !== undefined ? { note: seg[4] } : {}) };
 }
 
-/** First and last years with a value. */
+/** First and last years with a value, the anchors' spans included. */
 export function seriesRange(s: AnnualSeries | undefined): [Year, Year] | undefined {
 	if (!s) return undefined;
 	let last = s.values.length - 1;
 	while (last >= 0 && s.values[last] == null) last--;
-	if (last < 0) return undefined;
 	let first = 0;
-	while (s.values[first] == null) first++;
-	return [s.start + first, s.start + last];
+	while (first <= last && s.values[first] == null) first++;
+	const a = s.anchors?.[0];
+	const z = s.anchors?.at(-1);
+	const from = a ? a.year - a.span : last >= 0 ? s.start + first : undefined;
+	const to = last >= 0 ? s.start + last : z ? z.year + z.span : undefined;
+	return from === undefined || to === undefined ? undefined : [from, to];
 }
 
 /** Distinct adjustment notes for the given note indices. */

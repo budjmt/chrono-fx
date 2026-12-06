@@ -369,7 +369,10 @@ Every data point carries a **tier**. Each result shows the lowest tier used in a
 | A | Official | From an official body or a legal instrument | Frankfurter rates; World Bank, IMF, Federal Reserve, Eurostat, BIS (1960+) data; fixed ratios set by law or official notice | No flag |
 | B | Secondary | From a reputable compilation or reference work, checked against other data where possible | fawazahmed0 fallback rates; Clio Infra (1900+); BIS prices and exchange rates before 1960; ratios checked against encyclopedia articles; official figures with a caveat | Subtle badge |
 | C | Uncertain | Estimated, assumed, proxied or ambiguous | Official exchange rates under exchange controls, where the market rate differed (curated list: multiple-rate regimes, inconvertible currencies); Clio Infra before 1900; the synthetic euro-area index; union currencies priced with one member's index; 0% gap-fill assumptions; changeovers with several ratios | Visible warning + note |
-| D | Rough | Interpolated, unverified, or averaged over hyperinflation; order of magnitude only | Years in which prices more than doubled; interpolated price-index endpoints and ratios found in no source (none at present) | Prominent warning |
+| D | Rough | Interpolated, unverified, or averaged over hyperinflation: a figure, but it may be far off | Years in which prices more than doubled; interpolated price-index endpoints and ratios found in no source (none at present) | Prominent warning |
+| E | Order of magnitude | Not a figure, only its size: right to within a few times either way | Deep history (M5): money converted through a weight of metal, or a few prices with no series; years between two sparse data points (`AnnualSeries.anchors`) | Its own hue (red-violet, outside A–D's green-to-red run), a pattern of short dashes, a dashed hollow badge and a dashed rule; the result is rounded to two significant figures and reads "about" in words |
+
+**E is not one more step down from D (decided 2026-12-06).** D is a figure that may be wrong; E is no figure at all, only a size. So E differs from D in every cue at once (hue, pattern, badge, rule, wording, rounding), not just in its letter, and "Show all currencies" in the reliability filters now means E or better. Settings saved before E, whose 'D' meant "show all", are read as E.
 
 Labels were revised after M2 (previously Authoritative and Estimated for B and C): "Authoritative" overstated encyclopedia-checked ratios and the fawazahmed0 fallback, and "Estimated" didn't cover assumptions, proxies or ambiguous changeovers. The app explains the levels in "Reliability levels" (footer), and "All sources" labels each source with the level its values usually get.
 
@@ -571,6 +574,7 @@ Each milestone should produce shippable increments and maps cleanly to plan phas
 - Pre-1900 currencies and units of account. Long-run price indices and FX (Clio Infra, BoE millennium dataset, GPIH, etc.). Bullion bridge. Region-based economies.
 - Packs split by era/region.
 - **Exit:** Reference conversions (e.g. 1700 GBP → today, 1600 Dutch guilder → GBP) match published estimates within documented tolerances. Every result shows the correct tier.
+- **Status (2026-12-06): started.** Plan and order of work: [research/deep-history-backlog.md](research/deep-history-backlog.md). Done: years before 1000 and BCE (shown as BCE, and CE below 1000), sparse series (anchor points), tier E (§6.3), and gold and silver by the troy ounce (`XAU`, `XAG`). The Bank of England's long-run data is validation only (licence), so English prices before 1499 need another source.
 
 ### M6: Sub-units and high-inflation detail
 

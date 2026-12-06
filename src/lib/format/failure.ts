@@ -1,7 +1,7 @@
 /**
  * Plain-language explanations for conversions that can't be computed (F6, F7).
  */
-import { formatPeriod } from '#lib/domain/period.js';
+import { formatPeriod, formatYears } from '#lib/domain/period.js';
 import type { ConversionFailure, CurrencyId, EconomyId, Year } from '#lib/domain/types.js';
 
 export interface FailureContext {
@@ -14,7 +14,7 @@ function years(list: Year[]): string {
 	const sorted = [...list].sort((a, b) => a - b);
 	const first = sorted[0]!;
 	const last = sorted.at(-1)!;
-	return first === last ? String(first) : `${first}–${last}`;
+	return formatYears(first, last);
 }
 
 export function describeFailure(f: ConversionFailure, ctx: FailureContext): string {
@@ -33,6 +33,6 @@ export function describeFailure(f: ConversionFailure, ctx: FailureContext): stri
 		case 'no-history-rate':
 			return `No ${formatPeriod(f)} exchange rate is available for ${ctx.currencyName(f.currency)} yet.`;
 		case 'no-price-index':
-			return `No consumer price data for ${ctx.economyName(f.economy)} covers ${f.missing.length ? years(f.missing) : `${f.from}–${f.to}`}.`;
+			return `No consumer price data for ${ctx.economyName(f.economy)} covers ${f.missing.length ? years(f.missing) : formatYears(f.from, f.to)}.`;
 	}
 }

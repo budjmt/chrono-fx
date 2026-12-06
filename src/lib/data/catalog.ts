@@ -1,4 +1,5 @@
 import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
+import { NAME_YEARS } from '#lib/domain/period.js';
 
 /** The currencies most looked for, first in the picker and the browser (S2). */
 export const COMMON: CurrencyId[] = ['USD', 'EUR', 'GBP', 'JPY', 'CNY', 'CHF', 'CAD', 'AUD', 'INR'];
@@ -42,7 +43,7 @@ export function displayCode(id: CurrencyId): string {
  * years, so drop it there.
  */
 export function listName(c: Currency): string {
-	return c.validTo === undefined ? c.name : c.name.replace(/\s*\(\d{4}[–—-]\d{4}\)$/, '');
+	return c.validTo === undefined ? c.name : c.name.replace(NAME_YEARS, '');
 }
 
 export function isCurrent(c: Currency): boolean {

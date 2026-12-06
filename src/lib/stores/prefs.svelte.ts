@@ -4,7 +4,7 @@
  * throw (private windows, blocked site data), so every read and write is guarded and the app
  * works the same without it, just without memory.
  */
-import { TIERS } from '#lib/domain/reliability.js';
+import { LOWEST_TIER, TIERS } from '#lib/domain/reliability.js';
 import type { CurrencyId, Tier } from '#lib/domain/types.js';
 import type { AmountStyle } from '#lib/format/currency.js';
 
@@ -15,7 +15,7 @@ export interface Settings {
 	theme: Theme;
 	/** BCP 47 locale for number formatting; '' follows the browser (U3). */
 	numberLocale: string;
-	/** Hide currencies whose data is below this tier from the pickers; 'D' shows all. */
+	/** Hide currencies whose data is below this tier from the pickers; the lowest, E, shows all. */
 	minTier: Tier;
 	/** How amounts are written: as their home did then, or plain decimals. */
 	amountStyle: AmountStyle;
@@ -28,7 +28,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
 	theme: 'system',
 	numberLocale: '',
-	minTier: 'D',
+	minTier: LOWEST_TIER,
 	amountStyle: 'currency',
 	extremes: 'names',
 	showCodes: true
@@ -37,6 +37,9 @@ export const DEFAULT_SETTINGS: Settings = {
 export const MAX_RECENTS = 6;
 export const STORAGE_KEY = 'tcc:prefs:v1';
 
+/** Marks settings saved since E joined the tiers, so their 'D' is "D or better", not "show all". */
+const TIER_SCALE = 'A-E';
+
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 
 interface Saved {
@@ -44,7 +47,7 @@ interface Saved {
 	recents: CurrencyId[];
 	/** The last conversion, as URL search params (U4's format). */
 	last?: string;
-	settings: Settings;
+	settings: Settings & { tierScale?: typeof TIER_SCALE };
 }
 
 /** Distinct strings from a stored array. */
@@ -66,7 +69,11 @@ function readSettings(v: unknown): Settings {
 	return {
 		theme: pick(o.theme, ['system', 'light', 'dark'] as const, DEFAULT_SETTINGS.theme),
 		numberLocale,
-		minTier: pick(o.minTier, TIERS, DEFAULT_SETTINGS.minTier),
+		// Saved before E (tierScale absent), 'D' was the lowest tier and meant "show all".
+		minTier:
+			o.minTier === 'D' && o.tierScale !== TIER_SCALE
+				? LOWEST_TIER
+				: pick(o.minTier, TIERS, DEFAULT_SETTINGS.minTier),
 		amountStyle: pick(
 			o.amountStyle,
 			['currency', 'standard'] as const,
@@ -123,7 +130,7 @@ export class Preferences {
 			favorites: this.favorites,
 			recents: this.recents,
 			...(this.last === undefined ? {} : { last: this.last }),
-			settings: this.settings
+			settings: { ...this.settings, tierScale: TIER_SCALE }
 		};
 		try {
 			this.#store?.setItem(STORAGE_KEY, JSON.stringify(saved));
@@ -172,7 +179,8 @@ export class Preferences {
 	}
 
 	update(patch: Partial<Settings>): void {
-		this.settings = readSettings({ ...this.settings, ...patch });
+		// Settings in memory are on today's scale: their 'D' is "D or better".
+		this.settings = readSettings({ ...this.settings, ...patch, tierScale: TIER_SCALE });
 		this.#save();
 	}
 

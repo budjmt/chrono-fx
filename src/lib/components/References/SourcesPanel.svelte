@@ -90,7 +90,8 @@
 		A: 'The ratio is fixed by a legal instrument or an official notice, cited here.',
 		B: 'The ratio is from a reference work, checked against other sources where possible.',
 		C: 'Several ratios applied at once, or the source is ambiguous; this is the one used.',
-		D: 'No source checked gives this ratio.'
+		D: 'No source checked gives this ratio.',
+		E: 'No law or quotation links the two; the ratio is only what each was worth in silver or gold.'
 	};
 
 	const runsText = (runs: Run[]) => runs.map((r) => r.text).join('');

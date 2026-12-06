@@ -2,6 +2,7 @@
  * How currencies are labelled next to amounts: symbol, code, and caveats about the units.
  */
 import { displayCode } from '#lib/data/catalog.js';
+import { formatYear } from '#lib/domain/period.js';
 import type { Currency, CurrencySubunit, Year } from '#lib/domain/types.js';
 import { formatMoney, type MoneyCurrency } from './number.js';
 import { arithmetic, split, SUBUNITS, subunitsOf } from './subunits.js';
@@ -174,7 +175,7 @@ export function subunitNote(
 	const p = c.preDecimal;
 	if (!s || !p) return undefined;
 	const source = { citation: p.citation, url: p.url };
-	const units = `${year === undefined ? 'Then' : `In ${year}`} ${p.subdivision}`;
+	const units = `${year === undefined ? 'Then' : `In ${formatYear(year)}`} ${p.subdivision}`;
 	const x = value === undefined ? undefined : split(value, s);
 	if (!x || x.value === x.whole) return { text: `${units}.`, ...source };
 	const written = formatMoney(x.value, moneyOf(c, year), locale);

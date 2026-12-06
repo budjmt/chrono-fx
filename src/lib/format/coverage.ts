@@ -2,6 +2,7 @@
  * Coverage summaries for browsing (S5) and the reliability filter (U9), from the per-currency
  * spans in summary.json.
  */
+import { formatYears } from '#lib/domain/period.js';
 import { TIERS } from '#lib/domain/reliability.js';
 import type { CoverageSpan, Tier, Year } from '#lib/domain/types.js';
 
@@ -31,7 +32,7 @@ export interface CoverageText {
 	worst: Tier;
 }
 
-const years = (a: Year, b: Year) => (a === b ? String(a) : `${a}–${b}`);
+const years = formatYears;
 
 export function describeCoverage(spans: readonly CoverageSpan[]): CoverageText | undefined {
 	if (!spans.length) return undefined;

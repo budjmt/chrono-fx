@@ -62,6 +62,15 @@ describe('Preferences', () => {
 		expect(store.m.get(STORAGE_KEY)).not.toContain('method');
 	});
 
+	it('reads a "show all" saved before tier E as show all, and keeps "D or better" from then on', () => {
+		// Before E, the lowest tier D was what "Show all currencies" saved.
+		const before = new Preferences().load(memory({ settings: { minTier: 'D' } }));
+		expect(before.settings.minTier).toBe('E');
+		const store = memory();
+		new Preferences().load(store).update({ minTier: 'D' });
+		expect(new Preferences().load(store).settings.minTier).toBe('D');
+	});
+
 	it('works without storage, or when storage throws', () => {
 		const throwing = {
 			getItem: () => {

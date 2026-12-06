@@ -3,7 +3,7 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import { browse, DEFAULT_FILTERS, type BrowseFilters, type SortKey } from '#lib/data/browse.js';
 	import { COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
-	import { TIER_INFO, TIERS } from '#lib/domain/reliability.js';
+	import { LOWEST_TIER, TIER_INFO, TIERS } from '#lib/domain/reliability.js';
 	import type {
 		CurrencyId,
 		CurrencyKind,
@@ -93,7 +93,7 @@
 			(f.status !== 'all' ? 1 : 0) +
 			(f.kind !== 'all' ? 1 : 0) +
 			(f.from !== undefined || f.to !== undefined ? 1 : 0) +
-			(f.minTier !== 'D' ? 1 : 0) +
+			(f.minTier !== LOWEST_TIER ? 1 : 0) +
 			(f.issuer ? 1 : 0) +
 			(f.favoritesOnly ? 1 : 0)
 	);
@@ -541,7 +541,7 @@
 					<label
 						class="tier"
 						class:included={meetsTier(t, f.minTier)}
-						title={t === 'D'
+						title={t === LOWEST_TIER
 							? 'Any reliability'
 							: `${TIER_INFO[t].label}${t === 'A' ? ' only' : ' or better'}`}
 					>
@@ -555,7 +555,9 @@
 						<i class="swatch tier-fill-{t}" aria-hidden="true"></i>
 						<span class="letter" aria-hidden="true">{t}</span>
 						<span class="visually-hidden">
-							{t === 'D' ? 'Any' : `${TIER_INFO[t].label}${t === 'A' ? ' only' : ' or better'}`}
+							{t === LOWEST_TIER
+								? 'Any'
+								: `${TIER_INFO[t].label}${t === 'A' ? ' only' : ' or better'}`}
 						</span>
 					</label>
 				{/each}
@@ -654,7 +656,7 @@
 			{results.length}
 			{results.length === 1 ? 'currency' : 'currencies'}
 		</p>
-		{#if f.minTier !== 'D' && !summary && !summaryError}
+		{#if f.minTier !== LOWEST_TIER && !summary && !summaryError}
 			<p class="status">Loading reliability data…</p>
 		{/if}
 		{#if summaryError}

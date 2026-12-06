@@ -12,6 +12,7 @@ import {
 	FX_PEGS,
 	UNIT_RESTATEMENTS
 } from './curation.js';
+import { BULLION_CITES } from './sources/bullion.js';
 import { SILVER_CITES } from './sources/us-mint.js';
 import { CITED_SUBUNITS } from './subunits.js';
 import {
@@ -76,6 +77,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 				: []
 		),
 		...SILVER_CITES,
+		...BULLION_CITES,
 		...FX_PEGS.map((x) => ({ label: `FX_PEGS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UNIT_RESTATEMENTS.map((x) => ({
 			label: `UNIT_RESTATEMENTS ${x.area} ${x.years.join('–')}`,

@@ -104,6 +104,18 @@ describe('ConverterState', () => {
 		]);
 	});
 
+	it('reads and writes years before 1 CE as BCE in links', () => {
+		const s = make();
+		expect(s.applyLink(new URLSearchParams('from=GBP&fromYear=44BCE&toYear=79'))).toEqual([]);
+		expect([s.pin('from'), s.pin('to')]).toEqual([{ year: -43 }, { year: 79 }]);
+		const params = s.toSearchParams();
+		expect([params.get('fromYear'), params.get('toYear')]).toEqual(['44BCE', '79']);
+		// Before the earliest year a pin may take (3000 BCE): today, with a note.
+		expect(make().applyLink(new URLSearchParams('fromYear=5000BCE'))).toEqual([
+			{ kind: 'invalid-year', side: 'from', text: '5000BCE' }
+		]);
+	});
+
 	it('resolves pre-ISO codes as shown ("RM" → X-RM)', () => {
 		const withRm = new CurrencyIndex([...index.all, { ...currency('X-RM'), iso: undefined }]);
 		const s = new ConverterState(withRm, snapshot, 'en-US');

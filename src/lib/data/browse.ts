@@ -12,6 +12,7 @@ import type {
 	Tier,
 	Year
 } from '#lib/domain/types.js';
+import { LOWEST_TIER } from '#lib/domain/reliability.js';
 import { bestTier, meetsTier } from '#lib/format/coverage.js';
 import { displayCode, firstYear, listName, type CurrencyIndex } from './catalog.js';
 
@@ -28,7 +29,7 @@ export interface BrowseFilters {
 	/** In use at some point in [from, to]; either end may be open. */
 	from?: Year;
 	to?: Year;
-	/** Data at least this reliable (within the era, when one is set); 'D' = any. */
+	/** Data at least this reliable (within the era, when one is set); the lowest tier, E, = any. */
 	minTier: Tier;
 	/** Issued or used in this territory (ISO 3166 code). */
 	issuer?: string;
@@ -43,7 +44,7 @@ export const DEFAULT_FILTERS: BrowseFilters = {
 	region: 'all',
 	status: 'all',
 	kind: 'all',
-	minTier: 'D',
+	minTier: LOWEST_TIER,
 	favoritesOnly: false,
 	sort: 'match',
 	desc: false
@@ -117,7 +118,7 @@ export function browse(
 		inEra(c, f.from, f.to) &&
 		(!f.issuer || c.issuers.includes(f.issuer)) &&
 		(!f.favoritesOnly || !!opts.favorites?.has(c.id)) &&
-		(f.minTier === 'D' ||
+		(f.minTier === LOWEST_TIER ||
 			!opts.summary ||
 			((t) => !!t && meetsTier(t, f.minTier))(
 				bestTierIn(opts.summary.currencies[c.id], f.from, f.to)

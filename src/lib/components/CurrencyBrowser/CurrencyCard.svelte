@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { firstYear } from '#lib/data/catalog.js';
+	import { formatYear, formatYears } from '#lib/domain/period.js';
 	import type { Currency, CurrencyKind, Region } from '#lib/domain/types.js';
 
 	export const REGION_LABELS: Record<Region, string> = {
@@ -22,9 +23,9 @@
 	export function yearsInUse(c: Currency): string {
 		const from = firstYear(c);
 		return c.validTo !== undefined
-			? `${from ?? '?'}–${c.validTo}`
+			? formatYears(from, c.validTo)
 			: from !== undefined
-				? `Since ${from}`
+				? `Since ${formatYear(from)}`
 				: 'Current';
 	}
 
@@ -41,11 +42,9 @@
 				code: e.id.startsWith('X-') ? e.id.slice(2) : e.id,
 				years:
 					end !== undefined
-						? e.from === end
-							? `${end}`
-							: `${e.from ?? '?'}–${end}`
+						? formatYears(e.from, end)
 						: e.from !== undefined
-							? `since ${e.from}`
+							? `since ${formatYear(e.from)}`
 							: 'current'
 			};
 		});
@@ -200,24 +199,25 @@
 		<li>{KIND_LABELS[c.kind]}</li>
 	</ul>
 	<dl>
-		<dt>{issuers.length === 1 ? 'Issuer' : 'Used in'}</dt>
-		<dd>
-			{#each shownIssuers as t, i (t.code)}<TextButton
-					title="Show currencies of {t.name}"
-					onclick={() => onissuer(t.code)}
-				>
-					{t.name}
-				</TextButton>{i < shownIssuers.length - 1
-					? ', '
-					: ''}{/each}{#if issuers.length > MAX_ISSUERS}<span
-					title={issuers
-						.slice(MAX_ISSUERS)
-						.map((t) => t.name)
-						.join(', ')}
-				>
-					{` and ${issuers.length - MAX_ISSUERS} more`}
-				</span>{/if}
-		</dd>
+		<!-- None for gold and silver, which no one issues. -->
+		{#if issuers.length}<dt>{issuers.length === 1 ? 'Issuer' : 'Used in'}</dt>
+			<dd>
+				{#each shownIssuers as t, i (t.code)}<TextButton
+						title="Show currencies of {t.name}"
+						onclick={() => onissuer(t.code)}
+					>
+						{t.name}
+					</TextButton>{i < shownIssuers.length - 1
+						? ', '
+						: ''}{/each}{#if issuers.length > MAX_ISSUERS}<span
+						title={issuers
+							.slice(MAX_ISSUERS)
+							.map((t) => t.name)
+							.join(', ')}
+					>
+						{` and ${issuers.length - MAX_ISSUERS} more`}
+					</span>{/if}
+			</dd>{/if}
 		<dt>In use</dt>
 		<dd class="years">{yearsInUse(c)}</dd>
 		{#if c.eras}

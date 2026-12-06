@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
 	daysBetween,
+	dayNumber,
+	formatDate,
 	formatPeriod,
+	formatYear,
+	formatYears,
 	hasTemporal,
 	monthAt,
 	monthNumber,
@@ -50,5 +54,66 @@ describe('months', () => {
 		expect([weekday(1923, 11, 15), weekday(1945, 7, 1), weekday(1975, 11, 30)]).toEqual([4, 7, 7]);
 		expect(formatPeriod({ year: 1923, month: 6 })).toBe('June 1923');
 		expect(formatPeriod({ year: 1923 })).toBe('1923');
+	});
+});
+
+describe('years before 1000 and BCE', () => {
+	it('are shown as BCE, and as CE only below 1000', () => {
+		expect([2026, 1000, 999, 1, 0, -1, -43, -210].map(formatYear)).toEqual([
+			'2026',
+			'1000',
+			'999 CE',
+			'1 CE',
+			'1 BCE',
+			'2 BCE',
+			'44 BCE',
+			'211 BCE'
+		]);
+		expect(formatPeriod({ year: -43, month: 3, day: 15 })).toBe('15 March 44 BCE');
+	});
+
+	it('write the era once in a span that keeps to one', () => {
+		expect(formatYears(1817, 1960)).toBe('1817–1960');
+		expect(formatYears(-509, -99)).toBe('510–100 BCE');
+		expect(formatYears(309, 700)).toBe('309–700 CE');
+		expect(formatYears(700, 1050)).toBe('700–1050 CE');
+		expect(formatYears(-210, 215)).toBe('211 BCE – 215 CE');
+		expect(formatYears(0, 1)).toBe('1 BCE – 1 CE');
+		expect(formatYears(-43, -43)).toBe('44 BCE');
+	});
+
+	it('have no year 0: 1 BCE is followed by 1 CE', () => {
+		expect(parsePeriod('1BCE')!.year + 1).toBe(parsePeriod('1 CE')!.year);
+		expect(formatYear(parsePeriod('1 BCE')!.year + 1)).toBe('1 CE');
+		for (const t of ['0 BCE', '0 CE', '-5 BCE', 'AD 5 BCE'])
+			expect(parsePeriod(t), t).toBeUndefined();
+	});
+
+	it('are written in links as people write them, and read back in any usual form', () => {
+		expect(periodText({ year: -43 })).toBe('44BCE');
+		expect(periodText({ year: 0 })).toBe('1BCE');
+		expect(periodText({ year: 79 })).toBe('79');
+		for (const t of ['44BCE', '44 BCE', '44 bc', '44BC', '-43']) {
+			expect(parsePeriod(t), t).toEqual({ year: -43 });
+		}
+		for (const t of ['79', '79 CE', 'AD 79', 'ad79', '79AD'])
+			expect(parsePeriod(t), t).toEqual({ year: 79 });
+		expect(parsePeriod('44BCE-03-15')).toEqual({ year: -43, month: 3, day: 15 });
+		expect(periodText({ year: -43, month: 3, day: 15 })).toBe('44BCE-03-15');
+	});
+
+	it('count days and months across years 0–99 and below zero', () => {
+		// Date.UTC would read 79 as 1979.
+		expect(dayNumber(80, 1, 1) - dayNumber(79, 1, 1)).toBe(365);
+		expect(dayNumber(1, 1, 1) - dayNumber(0, 1, 1)).toBe(366); // 1 BCE was a leap year (proleptic)
+		expect(monthAt(monthNumber(-43, 3))).toEqual({ year: -43, month: 3 });
+		expect(monthAt(monthNumber(0, 12) + 1)).toEqual({ year: 1, month: 1 });
+		expect(weekday(1970, 1, 1)).toBe(4); // a Thursday, as before
+	});
+
+	it('show a bare ISO year with its era', () => {
+		expect(formatDate('-000043')).toBe('44 BCE');
+		expect(formatDate('0079')).toBe('79 CE');
+		expect(formatDate('1923')).toBe('1923');
 	});
 });

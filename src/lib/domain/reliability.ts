@@ -1,6 +1,9 @@
 import type { ConversionResult, Tier } from './types.js';
 
-export const TIERS: readonly Tier[] = ['A', 'B', 'C', 'D'];
+export const TIERS: readonly Tier[] = ['A', 'B', 'C', 'D', 'E'];
+
+/** The lowest tier: a minimum of this lets everything through ("show all"). */
+export const LOWEST_TIER: Tier = 'E';
 
 /**
  * What each tier means, and where it is applied (docs/spec.md §6.3). The labels describe the
@@ -52,15 +55,48 @@ export const TIER_INFO: Record<
 	D: {
 		label: 'Rough',
 		description:
-			'Interpolated, unverified, or an annual average during hyperinflation. An order of magnitude only.',
-		caution: 'Order of magnitude only',
+			'Interpolated, unverified, or an annual average during hyperinflation. A figure, but it may be far off.',
+		caution: 'Rough: may be far off',
 		usedFor: [
 			'Years in which prices more than doubled: an annual average is a poor guide to any date within the year.',
 			'Price-index values interpolated across a gap of up to five years (none at present).',
 			'Any changeover ratio not found in any source checked (none at present).'
 		]
+	},
+	/*
+	 * Not one more step down from D: D is a figure that may be wrong, E is no figure at all, only
+	 * its size. So it is drawn apart (its own hue, pattern and dashed badge), and its results are
+	 * rounded and said with "about", never shown to the cent.
+	 */
+	E: {
+		label: 'Order of magnitude',
+		description:
+			'Not a figure, only its size: right to within a few times either way. From a weight of metal or a handful of prices, centuries or millennia ago, with no price series to follow.',
+		caution: 'Order of magnitude only: within a few times either way',
+		usedFor: [
+			'Ancient and early medieval money, converted through its weight in silver or gold, or through grain and wages (none at present).'
+		]
 	}
 };
+
+/**
+ * A result as precise as its tier allows: an order of magnitude (E) to two significant figures,
+ * so it is never read as exact (£37, not £36.82; 41,000, not 40,862.17). Others unchanged.
+ */
+export function roundForTier(value: number, tier: Tier): number {
+	return tier === 'E' && Number.isFinite(value) && value !== 0
+		? Number(value.toPrecision(2))
+		: value;
+}
+
+/**
+ * The decimals to show a result with: for E, those its two significant figures use (37, 3.7,
+ * 0.37), so "about £37" doesn't end in ".00"; otherwise the currency's minor units.
+ */
+export function decimalsForTier(value: number, tier: Tier, minorUnits: number): number {
+	if (tier !== 'E' || !Number.isFinite(value) || value === 0) return minorUnits;
+	return Math.max(0, 1 - Math.floor(Math.log10(Math.abs(value))));
+}
 
 /** The worst (least reliable) of the given tiers. Defaults to 'A' for an empty list. */
 export function worstTier(tiers: Iterable<Tier>): Tier {
@@ -88,11 +124,12 @@ export function compareReliability(a: ConversionResult, b: ConversionResult): nu
 
 /**
  * Whether "most accurate" (F9) can keep to the payer's own prices: `itc` has a result, and one
- * better than an order of magnitude (D), unless the other method does no better.
+ * better than rough (C or better), unless the other method does no better.
  */
 export function keepsPayersPrices(itc: ConversionResult, cti?: ConversionResult): boolean {
 	if (!itc.ok) return false;
-	return itc.tier !== 'D' || !cti?.ok || cti.tier === 'D';
+	const ctiBetter = !!cti?.ok && TIERS.indexOf(cti.tier) < TIERS.indexOf(itc.tier);
+	return isAtLeast(itc.tier, 'C') || !ctiBetter;
 }
 
 /** How many of a result's steps are rated `tier`. */

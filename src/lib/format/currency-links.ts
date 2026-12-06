@@ -6,6 +6,7 @@
  */
 import { displayCode, normalize, type CurrencyIndex } from '#lib/data/catalog.js';
 import type { CurrencyId } from '#lib/domain/types.js';
+import { NAME_YEARS } from '#lib/domain/period.js';
 
 export interface TextPart {
 	text: string;
@@ -86,8 +87,6 @@ const UNITS: Record<string, CurrencyId> = {
 /** Codes of this app's own that also stand for something else (the Philippines' central bank). */
 const NOT_CODES = new Set(['BSP']);
 
-/** "Brazilian Cruzeiro (1990–1993)" → "Brazilian Cruzeiro". */
-const YEARS = /\s*\(\d{4}[–—-]\d{4}\)$/;
 const WORD = /(?:\p{Lu}\.){2,}|\bSt\.|[\p{L}\p{M}\p{N}_]+(?:[.'’ʻ][\p{L}\p{M}\p{N}_]+)*/gu;
 
 interface Word {
@@ -130,8 +129,8 @@ export class CurrencyNames {
 		const own = new Set<string>();
 		for (const c of all) {
 			add(c.name, c.id);
-			if (!YEARS.test(c.name)) own.add(keyOf(c.name));
-			else add(c.name.replace(YEARS, ''), c.id);
+			if (!NAME_YEARS.test(c.name)) own.add(keyOf(c.name));
+			else add(c.name.replace(NAME_YEARS, ''), c.id);
 			// An earlier code's own name ("Indonesian rupiah (1946–1965)") is its currency's too.
 			for (const e of c.eras ?? []) add(index.get(e.id)?.name ?? c.name, c.id);
 		}

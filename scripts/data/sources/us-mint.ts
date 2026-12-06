@@ -7,8 +7,10 @@
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 import { citeText, wiki, type Citation } from '../cite.js';
 
-const FROM = 1837;
-const DOLLAR = [
+/** The first year of `DOLLAR`. */
+export const FROM = 1837;
+/** The silver dollar's silver, in gold dollars, each year from `FROM`. */
+export const DOLLAR = [
 	...[1.009, 1.008, 1.023, 1.023, 1.018, 1.007, 1.003, 1.008, 1.004, 1.005, 1.011, 1.008, 1.013],
 	...[1.018, 1.034, 1.025, 1.042, 1.042, 1.039, 1.039, 1.046, 1.039, 1.052, 1.045, 1.031, 1.041],
 	...[1.04, 1.04, 1.035, 1.036, 1.027, 1.025, 1.024, 1.027, 1.025, 1.022, 1.00368, 0.98909],
@@ -17,8 +19,8 @@ const DOLLAR = [
 	...[0.50587, 0.52257, 0.46745, 0.4564, 0.46525, 0.47958, 0.46093, 0.40835, 0.4196, 0.44763],
 	...[0.472, 0.52353, 0.51164, 0.41371, 0.40234, 0.41825, 0.41709]
 ];
-const DOLLAR_GRAMS = 24.0566;
-const GOLD_DOLLARS_PER_POUND = 4.8665;
+export const DOLLAR_GRAMS = 24.0566;
+export const GOLD_DOLLARS_PER_POUND = 4.8665;
 
 const COINS: {
 	id: CurrencyId;

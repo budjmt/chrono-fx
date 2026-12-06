@@ -49,7 +49,8 @@
 </script>
 
 <script lang="ts">
-	import { TIER_INFO } from '#lib/domain/reliability.js';
+	import { TIER_INFO, TIERS } from '#lib/domain/reliability.js';
+	import { formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
 	import type { TierRange } from '#lib/format/why.js';
 	import Flyout from '#lib/components/primitives/Flyout.svelte';
 	import WhyList from '#lib/components/primitives/WhyList.svelte';
@@ -145,32 +146,53 @@
 	let draft = $state('');
 	let editing = $state(false);
 	$effect(() => {
-		if (!editing) draft = year === undefined ? '' : String(year);
+		if (!editing) draft = year === undefined ? '' : formatYear(year);
 	});
 
 	const tierAt = (y: Year) => tiers?.[y - min] ?? null;
 	const currentTier = $derived(year === undefined ? null : tierAt(year));
 	/** What the line below tells of: the month or day chosen, or else the year. */
-	const told = $derived(within ?? { text: String(year), tier: currentTier });
-	const outOfRange = $derived(
-		editing && /^\d{4}$/.test(draft) && (Number(draft) < min || Number(draft) > max)
-	);
+	const told = $derived(within ?? { text: formatYear(year!), tier: currentTier });
+
+	/**
+	 * The year typed, once it can't be the start of another: four digits, or a number with its
+	 * era ("44 BCE", "79 CE"), or anything readable once the box is left or Enter pressed.
+	 * "44" alone waits, as it may become "44 BCE".
+	 */
+	function typed(text: string, done = false): Year | undefined {
+		const t = text.trim();
+		if (!done && !/^\d{4}$/.test(t) && !/\d\s*(b?ce|bc|ad)$/i.test(t) && !/^ad\s*\d/i.test(t))
+			return undefined;
+		const p = parsePeriod(t);
+		return p && !p.month ? p.year : undefined;
+	}
+	const draftYear = $derived(editing ? typed(draft) : undefined);
+	const outOfRange = $derived(draftYear !== undefined && (draftYear < min || draftYear > max));
 
 	function onType(value: string) {
-		draft = value.replace(/\D/g, '').slice(0, 4);
-		const y = Number(draft);
-		if (draft.length === 4 && y >= min && y <= max) onchange(y);
+		// Digits, a minus for an astronomical year, and the letters of an era.
+		draft = value.replace(/[^\d\s\-bcdeaBCDEA]/g, '').slice(0, 10);
+		const y = typed(draft);
+		if (y !== undefined && y >= min && y <= max && y !== year) onchange(y);
+	}
+
+	/** On leaving the box or pressing Enter: take a shorter year ("79", "-43"), or show the pinned one again. */
+	function commit() {
+		const y = typed(draft, true);
+		if (y !== undefined && y >= min && y <= max && y !== year) onchange(y);
+		else if (year !== undefined) draft = formatYear(year);
 	}
 
 	/** Up or down from the year shown, never out of the range. */
 	function step(by: number) {
 		if (year === undefined) return;
 		const y = Math.min(max, Math.max(min, year + by));
-		draft = String(y);
+		draft = formatYear(y);
 		if (y !== year) onchange(y);
 	}
 	const STEPS: Record<string, number> = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
 	function onYearKey(e: KeyboardEvent) {
+		if (e.key === 'Enter') return commit();
 		const by = STEPS[e.key];
 		if (by === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
 		e.preventDefault();
@@ -237,19 +259,17 @@
 	const bands = $derived(tiers ? trackBands(tiers) : []);
 	const labelOf = (t: Tier | null) => (t ? TIER_INFO[t].label : 'No data');
 	/** The tiers on this track, in order, for the legend. Not "months only": too few years to see. */
-	const present = $derived(
-		(['A', 'B', 'C', 'D'] as const).filter((t) => bands.some((b) => b.tier === t))
-	);
+	const present = $derived(TIERS.filter((t) => bands.some((b) => b.tier === t)));
 
 	const valueText = (y: Year | undefined) => {
 		if (y === undefined) return undefined;
 		const t = tierAt(y);
 		const base =
 			t === 'months'
-				? `${y}, data for its months only`
+				? `${formatYear(y)}, data for its months only`
 				: t
-					? `${y}, data ${TIER_INFO[t].label.toLowerCase()}`
-					: `${y}, no data`;
+					? `${formatYear(y)}, data ${TIER_INFO[t].label.toLowerCase()}`
+					: `${formatYear(y)}, no data`;
 		const here = [
 			...shown.filter((m) => m.year === y),
 			...shownSpans.filter((s) => s.from <= y && y <= s.to)
@@ -275,18 +295,23 @@
 				<input
 					id="{id}-year"
 					class="year"
+					class:era={min < 1000}
 					type="text"
 					role="spinbutton"
-					inputmode="numeric"
+					inputmode={min <= 0 ? 'text' : 'numeric'}
 					autocomplete="off"
 					aria-valuemin={min}
 					aria-valuemax={max}
 					aria-valuenow={year}
+					aria-valuetext={formatYear(year)}
 					aria-invalid={outOfRange}
 					aria-describedby="{id}-range"
 					value={draft}
 					onfocus={() => (editing = true)}
-					onblur={() => (editing = false)}
+					onblur={() => {
+						commit();
+						editing = false;
+					}}
 					oninput={(e) => onType(e.currentTarget.value)}
 					onkeydown={onYearKey}
 				/>
@@ -393,7 +418,7 @@
 							<ul class="ranges">
 								{#each explain?.(t) ?? [] as r (r.from)}
 									<li>
-										<span class="years">{r.from === r.to ? r.from : `${r.from}–${r.to}`}</span>
+										<span class="years">{formatYears(r.from, r.to)}</span>
 										{#if t}<WhyList reasons={r.reasons} />{:else}<span class="muted">
 												No exchange rate or price data for these years.
 											</span>{/if}
@@ -416,7 +441,10 @@
 									<p class="fly-desc">{k.about}</p>
 									<ul class="ranges">
 										{#each list as m, i (i)}
-											<li><span class="years">{m.year}</span> <CurrencyText text={m.text} /></li>
+											<li>
+												<span class="years">{formatYear(m.year)}</span>
+												<CurrencyText text={m.text} />
+											</li>
 										{/each}
 									</ul>
 								</Flyout>
@@ -432,7 +460,7 @@
 									<ul class="ranges">
 										{#each list as s (s.from)}
 											<li>
-												<span class="years">{s.from === s.to ? s.from : `${s.from}–${s.to}`}</span>
+												<span class="years">{formatYears(s.from, s.to)}</span>
 												{s.text}
 											</li>
 										{/each}
@@ -445,7 +473,7 @@
 		{/if}
 		<p class="meta" id="{id}-range" class:quiet={!outOfRange && !!told.tier}>
 			{#if outOfRange}
-				<span class="warn">Data covers {min}–{max}.</span>
+				<span class="warn">Data covers {formatYears(min, max)}.</span>
 			{:else if !tiers}
 				Loading coverage…
 			{:else if told.tier === 'months'}
@@ -526,6 +554,10 @@
 		font-size: 0.95rem;
 		font-variant-numeric: tabular-nums slashed-zero;
 		text-align: center;
+	}
+	/* Room for "2100 BCE" where the years reach back so far. */
+	.year.era {
+		width: 6.6em;
 	}
 	.year-box.invalid {
 		border-color: var(--negative);

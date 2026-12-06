@@ -43,13 +43,20 @@
 	import {
 		formatDate,
 		formatPeriod,
+		formatYear,
 		monthName,
 		parsePeriod,
 		SLIDER_FIRST_YEAR,
 		type Period
 	} from '#lib/domain/period.js';
-	import { compareReliability, stepsAt, TIER_INFO } from '#lib/domain/reliability.js';
-	import type { ConversionResult, Currency, CurrencyId, Year } from '#lib/domain/types.js';
+	import {
+		compareReliability,
+		decimalsForTier,
+		LOWEST_TIER,
+		stepsAt,
+		TIER_INFO
+	} from '#lib/domain/reliability.js';
+	import type { ConversionResult, Currency, CurrencyId, Tier, Year } from '#lib/domain/types.js';
 	import { meetsTier } from '#lib/format/coverage.js';
 	import {
 		AMOUNT_STYLES,
@@ -124,11 +131,16 @@
 	/** Letters that hang below the line, beside figures that stand on it (ر.س). */
 	const ARABIC = /\p{Script=Arabic}/u;
 
-	/** "$100.00 USD at 1970 prices": the amount as the locale writes money, the code, the year. */
-	const money = (c: Currency, v: number, p?: Period) => {
+	/**
+	 * "$100.00 USD at 1970 prices": the amount as the locale writes money, the code, the year. A
+	 * result rated E ("about $40") without decimals it doesn't have (decimalsForTier).
+	 */
+	const money = (c: Currency, v: number, p?: Period, tier: Tier = 'A') => {
 		const { amountStyle, extremes, showCodes } = prefs.settings;
 		const names = extremes === 'names';
-		const value = moneyParts(v, { ...moneyOf(c, p?.year, amountStyle), names }, conv.locale);
+		const m = moneyOf(c, p?.year, amountStyle);
+		const minorUnits = decimalsForTier(v, tier, m.minorUnits);
+		const value = moneyParts(v, { ...m, minorUnits, names }, conv.locale);
 		return {
 			value,
 			drawn: !!c.drawn,
@@ -143,9 +155,11 @@
 	const summary = $derived.by(() => {
 		const a = conv.amounts;
 		if (!a || !fromEra || !toEra) return undefined;
+		const tier = conv.result.ok ? conv.result.tier : 'A';
+		// Only the side worked out is rounded; the side typed is as typed.
 		return {
-			from: money(fromEra, a.from, conv.pin('from')),
-			to: money(toEra, a.to, conv.pin('to'))
+			from: money(fromEra, a.from, conv.pin('from'), conv.edited === 'from' ? 'A' : tier),
+			to: money(toEra, a.to, conv.pin('to'), conv.edited === 'to' ? 'A' : tier)
 		};
 	});
 
@@ -426,7 +440,7 @@
 		const min = prefs.settings.minTier;
 		const summary = session.summary;
 		const reliable =
-			min === 'D' || !summary
+			min === LOWEST_TIER || !summary
 				? undefined
 				: (c: Currency) => {
 						const t = bestTierIn(summary.currencies[c.id], year, year);
@@ -436,14 +450,14 @@
 		if (year === undefined)
 			return reliable ? { label: `currencies with ${rated}`, test: reliable } : undefined;
 		return {
-			label: `currencies in use in ${year}${reliable ? ` with ${rated}` : ''}`,
+			label: `currencies in use in ${formatYear(year)}${reliable ? ` with ${rated}` : ''}`,
 			// A currency known by several codes is in use from its first (the lira's TRL in 1990).
 			test: (c: Currency) => isValidIn(c, year) && (!reliable || reliable(c))
 		};
 	}
 
 	$effect(() => {
-		if (prefs.settings.minTier !== 'D') void session.loadSummary();
+		if (prefs.settings.minTier !== LOWEST_TIER) void session.loadSummary();
 	});
 
 	// ── Browse dialog (S4) and settings (U9) ────────────────────────────────────
@@ -549,7 +563,7 @@
 		conv.result.ok
 			? undefined
 			: monthWanted
-				? `There is no figure for the whole of ${monthWanted.year} for ${monthWanted.name}, only for its months. Choose a month of ${monthWanted.year}.`
+				? `There is no figure for the whole of ${formatYear(monthWanted.year)} for ${monthWanted.name}, only for its months. Choose a month of ${formatYear(monthWanted.year)}.`
 				: describeFailure(conv.result, {
 						currencyName: (id) => index.get(id)?.name ?? id,
 						economyName: (id) => conv.history?.economies[id]?.name ?? id
@@ -1238,11 +1252,17 @@
 						</span>
 						<span class="outcome">
 							<!-- Conversions are estimates: ≈, in the result's reliability colour. Not so for the
-							     same money on both sides. -->
-							<span class="approx" style:color="var(--tier-{tier.toLowerCase()})">
-								<span aria-hidden="true">{exact ? '=' : '≈'}</span><span class="visually-hidden">
-									{exact ? 'equals' : 'approximately'}
-								</span>
+							     same money on both sides. An order of magnitude (E) says so in words: "about". -->
+							<span
+								class="approx"
+								class:word={tier === 'E'}
+								style:color="var(--tier-{tier.toLowerCase()})"
+							>
+								{#if tier === 'E' && !exact}about{:else}<span aria-hidden="true">
+										{exact ? '=' : '≈'}
+									</span><span class="visually-hidden">
+										{exact ? 'equals' : 'approximately'}
+									</span>{/if}
 							</span>
 							<strong
 								class="to tier-{tier}"
@@ -1881,6 +1901,18 @@
 	}
 	.summary .to.tier-D {
 		--line: var(--tier-d);
+	}
+	/* Dashed, as E's badge: a size, not a figure. */
+	.summary .to.tier-E {
+		--line: var(--tier-e);
+	}
+	.summary .to.tier-E .ruled {
+		border-bottom-style: dashed;
+	}
+	.approx.word {
+		font-size: 0.6em;
+		font-weight: 600;
+		letter-spacing: 0.02em;
 	}
 	/* The currency symbol, in the face the badge and amount fields use. */
 	.summary .sym {

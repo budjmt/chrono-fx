@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { displayCode, listName } from '#lib/data/catalog.js';
+	import { formatYears } from '#lib/domain/period.js';
 	import type {
 		Currency,
 		CurrencyId,
@@ -158,10 +159,10 @@
 				<!-- By position: a family's codes can repeat a year, source and tier (AFA and AFN in 2002). -->
 				{#each work as r, i (i)}
 					<span class="nowrap run">
-						<span class="mono">{r.from === r.to ? r.from : `${r.from}–${r.to}`}</span>
-						<TierBadge tier={r.tier} compact subject="{r.from}–{r.to} data">
+						<span class="mono">{formatYears(r.from, r.to)}</span>
+						<TierBadge tier={r.tier} compact subject="{formatYears(r.from, r.to)} data">
 							<p>
-								{r.from === r.to ? r.from : `${r.from}–${r.to}`}: {r.source.name}.
+								{formatYears(r.from, r.to)}: {r.source.name}.
 							</p>
 							{#if CONTEXT[r.source.id]?.tier !== r.tier && CONTEXT[r.source.id]?.tierNote}
 								<p><CurrencyText text={CONTEXT[r.source.id]!.tierNote!} except={c.id} /></p>
@@ -270,12 +271,14 @@
 		<section class="facts" aria-labelledby="detail-overview">
 			<h4 id="detail-overview">Overview</h4>
 			<dl>
-				<dt>{c.issuers.length === 1 ? 'Issuer' : 'Used in'}</dt>
-				<dd>
-					{#each c.issuers as t, i (t)}<TextButton onclick={() => onissuer(t)}>
-							{territoryName(t, territoryNames)}
-						</TextButton>{i < c.issuers.length - 1 ? ', ' : ''}{/each}
-				</dd>
+				{#if c.issuers.length}
+					<dt>{c.issuers.length === 1 ? 'Issuer' : 'Used in'}</dt>
+					<dd>
+						{#each c.issuers as t, i (t)}<TextButton onclick={() => onissuer(t)}>
+								{territoryName(t, territoryNames)}
+							</TextButton>{i < c.issuers.length - 1 ? ', ' : ''}{/each}
+					</dd>
+				{/if}
 				<dt>In use</dt>
 				<dd class="years">{yearsInUse(c)}</dd>
 				{#if c.eras}

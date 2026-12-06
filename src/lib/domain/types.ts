@@ -10,8 +10,11 @@ export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 /** A year, one of its months, or a day of one (in the few months that have daily rates). */
 export type Period = { year: Year; month?: Month; day?: number };
 
-/** Reliability tier, A (official/exact) → D (rough). See docs/spec.md §6.3. */
-export type Tier = 'A' | 'B' | 'C' | 'D';
+/**
+ * Reliability tier, A (official/exact) → D (rough), then E: not a figure at all, only an order of
+ * magnitude (a weight of metal and a few prices, for deep history). See docs/spec.md §6.3.
+ */
+export type Tier = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export type Region = 'africa' | 'americas' | 'asia' | 'europe' | 'oceania' | 'international';
 
@@ -265,11 +268,39 @@ export type SeriesSegment = [
 	inside?: [tier: Tier, note?: number]
 ];
 
+/**
+ * One value known about a time rather than a year: "wheat at 8 drachmas an artaba, c. 150 CE"
+ * is `{ year: 150, span: 25, value: 8 }`. Ancient and medieval data comes as these, not series.
+ */
+export interface SeriesAnchor {
+	year: Year;
+	/** It holds this many years either side ("c. 150, ±25"); 0: that year only. */
+	span: number;
+	value: number;
+	/** Where the sources give a range: "between 8 and 25". */
+	low?: number;
+	high?: number;
+	tier: Tier;
+	/** Index into `History.sources`. */
+	source: number;
+	/** Index into `History.notes`. */
+	note?: number;
+}
+
 /** Annual values starting at `start`; `null` marks a gap. */
 export interface AnnualSeries {
 	start: Year;
 	values: (number | null)[];
 	segments: SeriesSegment[];
+	/**
+	 * Points before the yearly values, oldest first (history.ts `anchorAt`). A year within a
+	 * point's span takes it; one between two points no more than `reach` years apart is
+	 * interpolated between them, rated E. Further apart, there is no value: nothing is invented
+	 * across centuries.
+	 */
+	anchors?: SeriesAnchor[];
+	/** Years apart two anchors may be and still be joined. Absent: never joined. */
+	reach?: number;
 	/**
 	 * Years whose value is not chained to the years before (e.g. a source's two runs on
 	 * different bases, with missing years between). No ratio or interpolation may span one.

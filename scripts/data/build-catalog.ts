@@ -11,7 +11,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { utcStamp, yearOf } from '../../src/lib/domain/period.js';
+import { NAME_YEARS, utcStamp, yearOf } from '../../src/lib/domain/period.js';
 import { writeDataFile } from './write.js';
 import type {
 	LineageLink,
@@ -25,6 +25,7 @@ import type {
 import { buildIcons } from './icons.js';
 import { writeSignFont } from './sign-font.js';
 import { LINEAGE, PRE_ISO, VALIDITY_FIXES } from './lineage.js';
+import { METALS } from './sources/bullion.js';
 import {
 	catalogRetrievalDate,
 	infoboxes,
@@ -302,11 +303,7 @@ export function infoboxSymbol(code: string, raw: string | undefined): string | u
 }
 
 /** A name without the year range CLDR adds to some ("Afghan Afghani (1927–2002)"). */
-const baseName = (name: string) =>
-	name
-		.replace(/\s*\(\d{4}\s*[–—-]\s*\d{4}\)\s*$/, '')
-		.trim()
-		.toLowerCase();
+const baseName = (name: string) => name.replace(NAME_YEARS, '').trim().toLowerCase();
 
 /** The first year a code was in use for: a changeover after midyear counts from the next. */
 function startYear(date: string): number {
@@ -374,7 +371,7 @@ export function groupEras(currencies: Currency[], links: LineageLink[]): void {
 		}
 		head.aliases = [...aliases].filter((a) => a !== head.name);
 		const members = new Set(chain.map((c) => c.id));
-		const name = head.name.replace(/\s*\(\d{4}\s*[–—-]\s*\d{4}\)\s*$/, '');
+		const name = head.name.replace(NAME_YEARS, '');
 		const shared = currencies.some(
 			(c) => !members.has(c.id) && baseName(c.name) === baseName(name)
 		);
@@ -551,6 +548,8 @@ export function buildCatalog(): Catalog {
 			aliases: [...new Set([...c.aliases, ...c.issuers.flatMap(formerNames)])]
 		}))
 	);
+	// Gold and silver, by the troy ounce (sources/bullion.ts).
+	currencies.push(...METALS);
 	// Pre-decimal sub-units, with the citation the UI shows (overrides.ts).
 	for (const c of currencies) {
 		const p = PRE_DECIMAL[c.id];

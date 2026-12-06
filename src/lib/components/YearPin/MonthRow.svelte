@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { monthName } from '#lib/domain/period.js';
+	import { formatYear, monthName } from '#lib/domain/period.js';
 	import { TIER_INFO } from '#lib/domain/reliability.js';
 	import type { Month, Tier, Year } from '#lib/domain/types.js';
 
@@ -29,7 +29,7 @@
 <!-- F11: a month of a year of high inflation, whose yearly average says little. -->
 <fieldset class="months" aria-busy={!tiers}>
 	<legend class="visually-hidden">Month for the {side} amount</legend>
-	<label class="whole" title="The average of {year}">
+	<label class="whole" title="The average of {formatYear(year)}">
 		<input
 			type="radio"
 			name="{id}-month"
@@ -41,7 +41,7 @@
 	</label>
 	{#each MONTHS as m (m)}
 		{@const t = tiers?.[m - 1]}
-		{@const name = `${monthName(m)} ${year}`}
+		{@const name = `${monthName(m)} ${formatYear(year)}`}
 		<label title="{name}: {tiers ? rating(m, t) : 'loading'}" class:off={!t}>
 			<input
 				type="radio"

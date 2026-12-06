@@ -15,7 +15,7 @@ export const linkYear = (l: LineageLink): Year => yearOf(l.date);
  * gives only a year. Years follow the same rule one level up.
  */
 export function linkMonth(l: LineageLink): number | undefined {
-	const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(l.date);
+	const m = /^([+-]?\d{4,6})-(\d{2})(?:-(\d{2}))?$/.exec(l.date);
 	if (!m) return undefined;
 	return monthNumber(Number(m[1]), Number(m[2])) + (Number(m[3] ?? 1) > 15 ? 1 : 0);
 }

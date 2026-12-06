@@ -286,6 +286,58 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/annualreportofdi1913unit_e1p6'
 		}
 	},
+	'wb-cmo': {
+		id: 'wb-cmo',
+		name: 'World Bank, Commodity Price Data (the Pink Sheet), monthly',
+		url: 'https://www.worldbank.org/en/research/commodity-markets',
+		license: 'CC BY 4.0',
+		ref: ds({
+			author: 'World Bank',
+			title: 'Commodity price data (the Pink Sheet): monthly prices',
+			detail: 'CMO-Historical-Data-Monthly',
+			container: 'Commodity Markets',
+			url: 'https://www.worldbank.org/en/research/commodity-markets'
+		})
+	},
+	'uk-guinea-1717': {
+		id: 'uk-guinea-1717',
+		name: 'Royal Proclamation of 22 December 1717 (the guinea at 21 shillings)',
+		url: 'https://en.wikipedia.org/wiki/Gold_standard',
+		license: 'Public domain (statute)',
+		ref: {
+			type: 'legislation',
+			title: 'Royal Proclamation fixing the guinea at twenty-one shillings',
+			date: '1717',
+			legal: 'Royal Proclamation of 22 December 1717',
+			url: 'https://en.wikipedia.org/wiki/Gold_standard'
+		}
+	},
+	'us-gold-dollar': {
+		id: 'us-gold-dollar',
+		name: 'Coinage Act of 1834 and Gold Standard Act of 1900 (gold at $20.67 an ounce)',
+		url: 'https://en.wikipedia.org/wiki/Gold_Standard_Act',
+		license: 'Public domain (US statute)',
+		ref: {
+			type: 'legislation',
+			title: 'Gold Standard Act',
+			date: '1900',
+			legal: 'Gold Standard Act, ch. 41, 31 Stat. 45 (1900)',
+			url: 'https://en.wikipedia.org/wiki/Gold_Standard_Act'
+		}
+	},
+	'us-gold-reserve-1934': {
+		id: 'us-gold-reserve-1934',
+		name: 'Gold Reserve Act of 1934 (gold at $35 an ounce)',
+		url: 'https://en.wikipedia.org/wiki/Gold_Reserve_Act',
+		license: 'Public domain (US statute)',
+		ref: {
+			type: 'legislation',
+			title: 'Gold Reserve Act of 1934',
+			date: '1934',
+			legal: 'Gold Reserve Act of 1934, ch. 6, 48 Stat. 337',
+			url: 'https://en.wikipedia.org/wiki/Gold_Reserve_Act'
+		}
+	},
 	'williams-1920': {
 		id: 'williams-1920',
 		name: 'Williams, Argentine International Trade under Inconvertible Paper Money',

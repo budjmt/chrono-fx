@@ -2,7 +2,7 @@
  * Plain-language notes around a conversion result: substitutions (F6), the method comparison
  * (F9), and what a shared link asked for that couldn't be used (U4).
  */
-import { formatPeriod, type Period, type When } from '#lib/domain/period.js';
+import { formatPeriod, formatYear, type Period, type When } from '#lib/domain/period.js';
 import type {
 	ConversionResult,
 	Currency,
@@ -103,11 +103,11 @@ export function describeLinkProblem(p: LinkProblem, shown: { from: string; to: s
 		case 'invalid-year':
 			return `This link’s ${sideName(p.side)} year “${p.text}” is outside what this converter covers, so that side shows today.`;
 		case 'no-month':
-			return `There is no monthly data for ${formatPeriod(p)} here, so that side shows ${p.year} as a whole.`;
+			return `There is no monthly data for ${formatPeriod(p)} here, so that side shows ${formatYear(p.year)} as a whole.`;
 		case 'no-day':
 			return `There is no exchange rate for ${formatPeriod(p)} here, so that side shows ${formatPeriod({ year: p.year, month: p.month })} as a whole.`;
 		case 'code-year':
-			return `This link’s ${sideName(p.side)} currency ${p.code} was in use in ${p.years}, not ${p.asked}, so that side shows ${p.used}.`;
+			return `This link’s ${sideName(p.side)} currency ${p.code} was in use in ${p.years}, not ${formatYear(p.asked)}, so that side shows ${formatYear(p.used)}.`;
 	}
 }
 

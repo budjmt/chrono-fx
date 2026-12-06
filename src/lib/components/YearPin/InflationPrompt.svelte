@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { CurrencyId, Year } from '#lib/domain/types.js';
+	import { formatYear } from '#lib/domain/period.js';
 	import CurrencyLink from '#lib/components/primitives/CurrencyLink.svelte';
 
 	interface Props {
@@ -29,7 +30,7 @@
 		<span class="choice">
 			<button type="button" onclick={() => onstable(stable.year)}>
 				{months ? 'use' : 'Use'}
-				{stable.year}
+				{formatYear(stable.year)}
 			</button>{#if !stable.currency},{/if}
 		</span>
 		{#if stable.currency}(<CurrencyLink

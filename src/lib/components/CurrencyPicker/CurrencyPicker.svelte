@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { displayCode, firstYear, listName, type CurrencyIndex } from '#lib/data/catalog.js';
+	import { formatYear, formatYears } from '#lib/domain/period.js';
 	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
 	import { currencySymbol, isIsoCode, NON_ISO_NOTE } from '#lib/format/currency.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
@@ -431,9 +432,9 @@
 							</span>
 							<span class="name">{listName(c)}</span>
 							{#if c.validTo !== undefined}
-								<span class="years">{firstYear(c) ?? '?'}–{c.validTo}</span>
+								<span class="years">{formatYears(firstYear(c), c.validTo)}</span>
 							{:else if firstYear(c) !== undefined}
-								<span class="years">since {firstYear(c)}</span>
+								<span class="years">since {formatYear(firstYear(c)!)}</span>
 							{/if}
 						</li>
 					{/each}

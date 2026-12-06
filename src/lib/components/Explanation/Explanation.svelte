@@ -5,7 +5,7 @@
 	import type { LineageLink, Reference } from '#lib/domain/types.js';
 	import type { EconomyId, Source, Step, Tier } from '#lib/domain/types.js';
 	import { displayCode as dc } from '#lib/data/catalog.js';
-	import { formatDate, formatPeriod } from '#lib/domain/period.js';
+	import { formatDate, formatPeriod, formatYear } from '#lib/domain/period.js';
 	import { formatAmount } from '#lib/format/number.js';
 	import { resultSummary, stepReasons, type WhyContext } from '#lib/format/why.js';
 	import WhyList from '#lib/components/primitives/WhyList.svelte';
@@ -202,7 +202,7 @@
 						{#if step.yearly?.length && step.period !== 'current'}
 							<p class="note">
 								No monthly rate for <CurrencyText text={andList(step.yearly.map(dc))} />: its
-								average for {step.period.year} stands in.
+								average for {formatYear(step.period.year)} stands in.
 							</p>
 						{/if}
 						{#if step.wholeMonth?.length && step.period !== 'current'}
@@ -237,7 +237,7 @@
 						</p>
 						{@render adjustments(step.notes)}
 						{#if step.latest}
-							<p class="note">{step.toYear} is the latest year with price data.</p>
+							<p class="note">{formatYear(step.toYear)} is the latest year with price data.</p>
 						{/if}
 						{#if step.interpolated.length}
 							<p class="note">
