@@ -294,7 +294,7 @@ export const SOURCES: Record<string, Source> = {
 		ref: {
 			type: 'report',
 			author: 'United States, Director of the Mint',
-			date: '1950–1961',
+			date: '1961',
 			title: 'Annual report of the Director of the Mint (fiscal years 1950 and 1961)',
 			detail: 'Price of silver in New York: 1950, p. 72; 1961, table 25, p. 37',
 			publisher: 'Government Printing Office',

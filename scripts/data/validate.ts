@@ -202,6 +202,20 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 
 	// Lineage: endpoints exist, ratios positive, dates parse, sources known, no cycles.
 	const sourceIds = new Set(history.sources.map((s) => s.id));
+	// A reference's date is cited by year (citation.ts), so it must parse.
+	for (const s of history.sources) {
+		for (const [field, d] of [
+			['date', s.ref?.date],
+			['retrieved', s.ref?.retrieved]
+		] as const) {
+			if (d === undefined) continue;
+			try {
+				yearOf(d);
+			} catch {
+				problems.push(`source ${s.id}: ref ${field} ${d} is not ISO`);
+			}
+		}
+	}
 	const next = new Map<string, string[]>();
 	for (const l of history.lineage) {
 		const name = `lineage ${l.from}→${l.to}`;
