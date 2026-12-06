@@ -767,4 +767,106 @@ test.describe('year sliders', () => {
 		await page.getByRole('option', { name: /^EUR/ }).first().click();
 		await expect(page.locator('#from-pin-year')).not.toHaveValue('1900');
 	});
+	const sourceSlider = (page: Page) =>
+		page.getByRole('slider', { name: 'Year for the source amount' });
+	/** The middle of the source track's label for a year, and of its track. */
+	async function tickAt(page: Page, year: string) {
+		const tick = page.locator('.pin').first().locator('.tick', { hasText: year });
+		await expect(tick).toBeVisible();
+		const t = (await tick.boundingBox())!;
+		const r = (await page.locator('.track').first().boundingBox())!;
+		return { x: t.x + t.width / 2, y: r.y + r.height / 2, track: r };
+	}
+
+	test('Page Up and Down step ten years, a hundred with Shift, on the slider and the year box', async ({
+		page
+	}) => {
+		await page.goto('/?from=GBP&fromYear=1950&to=USD&amount=1');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		const slider = sourceSlider(page);
+		const year = page.locator('#from-pin-year');
+		const min = await slider.getAttribute('min');
+		const max = await slider.getAttribute('max');
+		await slider.focus();
+		for (const [key, value] of [
+			['PageUp', '1960'],
+			['Shift+PageUp', max!],
+			['Home', min!],
+			['End', max!],
+			['ArrowLeft', String(Number(max) - 1)],
+			['PageDown', String(Number(max) - 11)],
+			['Shift+PageDown', String(Number(max) - 111)]
+		] as const) {
+			await page.keyboard.press(key);
+			await expect(slider, key).toHaveValue(value);
+			await expect(year, key).toHaveValue(value);
+		}
+		await year.focus();
+		await year.press('Shift+PageDown');
+		await expect(year).toHaveValue(String(Number(max) - 211));
+		await expect(slider).toHaveValue(String(Number(max) - 211));
+	});
+
+	test('tells a year before the common era', async ({ page }) => {
+		await page.goto('/?from=DENARIUS&fromYear=40CE&to=USD&amount=1');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		const slider = sourceSlider(page);
+		await slider.focus();
+		await page.keyboard.press('Home');
+		await expect(slider).toHaveAttribute('aria-valuetext', /^211 BCE, /);
+		await expect(page.locator('#from-pin-year')).toHaveValue('211 BCE');
+	});
+
+	test('a long track gives recent years more room, and the thumb follows its scale', async ({
+		page
+	}) => {
+		await page.goto('/?from=GBP&fromYear=1300&to=USD&amount=1');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		const slider = sourceSlider(page);
+		await expect(slider).toHaveAttribute('min', '1209');
+		const at1900 = await tickAt(page, '1900');
+		await page.mouse.click(at1900.x, at1900.y);
+		expect(Math.abs(Number(await slider.inputValue()) - 1900)).toBeLessThanOrEqual(3);
+		await expect(slider).toBeFocused();
+		const { track } = at1900;
+		await page.mouse.click(track.x + track.width * 0.95, at1900.y);
+		expect(Number(await slider.inputValue())).toBeGreaterThanOrEqual(1990);
+
+		// Typed, the thumb goes to the year's place on the scale.
+		await page.locator('#from-pin-year').fill('1900');
+		await expect(slider).toHaveValue('1900');
+		const thumb = (await page.locator('.pin').first().locator('.thumb').boundingBox())!;
+		expect(Math.abs(thumb.x + thumb.width / 2 - at1900.x)).toBeLessThan(2);
+	});
+
+	test('a short track stays linear, without labels', async ({ page }) => {
+		await page.goto('/?from=USD&fromYear=1950&to=EUR&amount=1');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		const slider = sourceSlider(page);
+		const pin = page.locator('.pin').first();
+		await expect(pin.locator('.band').first()).toBeVisible();
+		await expect(pin.locator('.tick')).toHaveCount(0);
+		const [min, max] = [
+			Number(await slider.getAttribute('min')),
+			Number(await slider.getAttribute('max'))
+		];
+		expect(max - min + 1).toBeLessThanOrEqual(300);
+		const r = (await pin.locator('.track').boundingBox())!;
+		await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+		const expected = Math.round(min + (max - min + 1) / 2);
+		expect(Math.abs(Number(await slider.inputValue()) - expected)).toBeLessThanOrEqual(1);
+	});
+
+	test('a long run without data is squeezed, and drawn as cut short', async ({ page }) => {
+		await page.goto('/?from=DENARIUS&fromYear=40CE&to=USD&amount=1');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		const pin = page.locator('.pin').first();
+		const gap = pin.locator('.band').last();
+		await expect(gap).toHaveClass(/tier-fill-none/);
+		await expect(gap).toHaveClass(/squeezed/);
+		await expect(gap.locator('svg.break')).toHaveCount(1);
+		const g = (await gap.boundingBox())!;
+		const r = (await pin.locator('.track').boundingBox())!;
+		expect(g.width).toBeLessThanOrEqual(r.width * 0.1);
+	});
 });

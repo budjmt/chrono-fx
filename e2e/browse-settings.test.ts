@@ -387,12 +387,17 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 
 	for (const scheme of ['light', 'dark'] as const) {
 		test(`passes axe WCAG 2.2 AA (${scheme})`, async ({ page }) => {
-			// Seven audits, each several seconds when other tests run beside it.
+			// Eight audits, each several seconds when other tests run beside it.
 			test.slow();
 			await page.emulateMedia({ colorScheme: scheme });
 			await ready(page, '/?from=DEM&fromYear=1975&to=USD&amount=100');
 			await expect(page.getByText(/≈/)).toBeVisible();
 			await audit(page, 'converter');
+
+			// Both sides on long tracks: their labelled years and drawn thumbs.
+			await ready(page, '/?from=GBP&fromYear=1450&to=DENARIUS&toYear=44BCE&amount=100');
+			await expect(page.locator('.pin').nth(1).locator('.tick').first()).toBeVisible();
+			await audit(page, 'long tracks');
 
 			await ready(page, '/?from=ARA&fromYear=1989-07&to=GBP&toYear=1950&amount=1000');
 			await page.locator('.pin-slot summary').filter({ hasText: 'Month' }).click();

@@ -8,6 +8,7 @@
  * between two points no more than `REACH` apart are joined, rated E. Where the source gives a
  * range ("greater than 90% silver"), the point carries it.
  */
+import { englishWheat } from './allen-unger.js';
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, wiki, type Citation } from '../cite.js';
 import { pinkSheetYearly, TROY_OUNCE, type BullionRatio } from './bullion.js';
@@ -404,7 +405,12 @@ const perOunce = (grams: number) => TROY_OUNCE / grams;
 export async function ancientSeries(): Promise<AncientSeries[]> {
 	return [
 		...ANCIENT_FX,
-		{ id: 'X-WHEAT', hub: 'XAG', reach: REACH, anchors: await harperWheat() },
+		{
+			id: 'X-WHEAT',
+			hub: 'XAG',
+			reach: REACH,
+			anchors: [...(await harperWheat()), ...(await englishWheat())]
+		},
 		{ id: 'X-WAGE', hub: 'XAG', reach: REACH, anchors: await harperWages() }
 	];
 }

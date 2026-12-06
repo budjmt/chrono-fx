@@ -17,41 +17,24 @@
 		text: string;
 	}
 
-	/** A year's reliability; 'months': none for the year, but for its months; null: no data. */
-	export type YearData = Tier | 'months' | null;
-
-	export interface Band {
-		tier: YearData;
-		/** Position and width along the track, in percent. */
-		left: number;
-		width: number;
-	}
-
-	/**
-	 * The slider track as bands, one per run of years with the same tier (U2). Each tier is drawn
-	 * with its own pattern as well as its colour, so the shading doesn't rely on colour alone.
-	 */
-	export function trackBands(tiers: YearData[]): Band[] {
-		const out: Band[] = [];
-		let i = 0;
-		while (i < tiers.length) {
-			let j = i;
-			while (j + 1 < tiers.length && tiers[j + 1] === tiers[i]) j++;
-			out.push({
-				tier: tiers[i] ?? null,
-				left: (i / tiers.length) * 100,
-				width: ((j + 1 - i) / tiers.length) * 100
-			});
-			i = j + 1;
-		}
-		return out;
-	}
+	export { trackBands, type Band, type YearData } from './scale.js';
+	import type { YearData } from './scale.js';
 </script>
 
 <script lang="ts">
 	import { TIER_INFO, TIERS } from '#lib/domain/reliability.js';
 	import { formatYear, formatYears, parsePeriod } from '#lib/domain/period.js';
 	import type { TierRange } from '#lib/format/why.js';
+	import {
+		centreOf,
+		leftOf,
+		trackBands,
+		trackScale,
+		squeezedGaps,
+		trackTicks,
+		widthOf,
+		yearAt
+	} from './scale.js';
 	import Flyout from '#lib/components/primitives/Flyout.svelte';
 	import WhyList from '#lib/components/primitives/WhyList.svelte';
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
@@ -90,19 +73,54 @@
 		onchange
 	}: Props = $props();
 
+	/**
+	 * Where each year sits along the track: linear for short tracks; long ones give recent
+	 * centuries more room and squeeze long runs without data (scale.ts). Never depends on the
+	 * year chosen, so the track doesn't move under the user.
+	 */
+	const edges = $derived(trackScale(min, max, tiers));
+	const gaps = $derived(squeezedGaps(min, max, tiers));
+	const ticks = $derived(trackTicks(min, max, tiers));
+	/**
+	 * Labels spaced by share of the track can still crowd on a narrow one, or with larger text:
+	 * hide each that touches one ranked before it.
+	 */
+	let tickRow: HTMLElement | undefined = $state();
+	$effect(() => {
+		const row = tickRow;
+		void ticks;
+		if (!row) return;
+		const fit = () => {
+			const labels = [...row.querySelectorAll<HTMLElement>('.tick')].sort(
+				(a, b) => Number(a.dataset.rank) - Number(b.dataset.rank)
+			);
+			const kept: DOMRect[] = [];
+			for (const l of labels) {
+				l.removeAttribute('data-crowded');
+				const r = l.getBoundingClientRect();
+				if (kept.some((k) => r.left < k.right + 6 && k.left < r.right + 6))
+					l.setAttribute('data-crowded', '');
+				else kept.push(r);
+			}
+		};
+		fit();
+		const watch = new ResizeObserver(fit);
+		watch.observe(row);
+		void document.fonts?.ready.then(fit);
+		return () => watch.disconnect();
+	});
 	const shown = $derived(marks.filter((m) => m.year >= min && m.year <= max));
 	const shownSpans = $derived(
 		spans
 			.filter((s) => s.to >= min && s.from <= max)
 			.map((s) => {
 				const [a, b] = [Math.max(s.from, min), Math.min(s.to, max)];
-				const width = 100 / (max - min + 1);
-				const left = (a - min) * width;
-				return { ...s, left, width: (b - a + 1) * width, middle: left + ((b - a + 1) * width) / 2 };
+				const [left, width] = [leftOf(edges, min, a), widthOf(edges, min, a, b)];
+				return { ...s, left, width, middle: left + width / 2 };
 			})
 	);
 	/** A year's place on the track, at the middle of its band. */
-	const at = (y: Year) => ((y - min + 0.5) / (max - min + 1)) * 100;
+	const at = (y: Year) => centreOf(edges, min, y);
 	const MARK_KINDS = [
 		{
 			kind: 'changeover' as const,
@@ -191,12 +209,27 @@
 		if (y !== year) onchange(y);
 	}
 	const STEPS: Record<string, number> = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
+	/** Page Up and Down move ten years, a hundred with Shift; arrows one (the year box only). */
+	function keyStep(e: KeyboardEvent, arrows: boolean): number | undefined {
+		if (e.altKey || e.ctrlKey || e.metaKey) return undefined;
+		if (!arrows && e.key.startsWith('Arrow')) return undefined;
+		const by = STEPS[e.key];
+		return by !== undefined && e.shiftKey && e.key.startsWith('Page') ? by * 10 : by;
+	}
 	function onYearKey(e: KeyboardEvent) {
 		if (e.key === 'Enter') return commit();
-		const by = STEPS[e.key];
-		if (by === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+		const by = keyStep(e, true);
+		if (by === undefined) return;
 		e.preventDefault();
 		step(by);
+	}
+	/** The range input's own Page Up/Down step a tenth of its range: hundreds of years on a long one. */
+	function onSliderKey(e: KeyboardEvent) {
+		const by = keyStep(e, false);
+		if (by === undefined || year === undefined) return;
+		e.preventDefault();
+		const y = Math.min(max, Math.max(min, year + by));
+		if (y !== year) onchange(y);
 	}
 
 	// An arrow held down keeps going, as a number field's do.
@@ -218,8 +251,9 @@
 	$effect(() => release);
 
 	/**
-	 * Dragging by finger is handled here, not by the range input (which takes no touches, see the
-	 * styles): zoomed in, browsers take a drag on one for moving around the page.
+	 * Every pointer is handled here, not by the range input (which takes none, see the styles):
+	 * the track's scale isn't the input's linear one, and zoomed in, browsers take a drag on a
+	 * range input for moving around the page. The input keeps the focus, keys and role.
 	 */
 	let track: HTMLElement | undefined = $state();
 	let slider: HTMLInputElement | undefined = $state();
@@ -235,16 +269,18 @@
 	});
 	function slideTo(e: PointerEvent) {
 		const r = track!.getBoundingClientRect();
-		const i = Math.floor(((e.clientX - r.left) / r.width) * (max - min + 1));
-		const y = Math.min(max, Math.max(min, min + i));
+		const y = yearAt(edges, min, (e.clientX - r.left) / r.width);
 		if (y !== year) onchange(y);
 	}
 	function onTrackDown(e: PointerEvent) {
-		if (e.target === slider || e.button !== 0 || drag || year === undefined) return;
+		if (e.button !== 0 || drag || year === undefined) return;
+		// No mouse events follow, so the focus given to the slider stays, and no text is selected.
+		e.preventDefault();
 		drag = { id: e.pointerId, before: year };
 		track!.setPointerCapture(e.pointerId);
-		slideTo(e);
+		// Focus first: leaving the year box commits what it shows, which mustn't undo the slide.
 		slider?.focus({ preventScroll: true });
+		slideTo(e);
 	}
 	function onTrackMove(e: PointerEvent) {
 		if (drag?.id === e.pointerId) slideTo(e);
@@ -256,7 +292,7 @@
 		drag = undefined;
 	}
 
-	const bands = $derived(tiers ? trackBands(tiers) : []);
+	const bands = $derived(tiers ? trackBands(tiers, edges) : []);
 	const labelOf = (t: Tier | null) => (t ? TIER_INFO[t].label : 'No data');
 	/** The tiers on this track, in order, for the legend. Not "months only": too few years to see. */
 	const present = $derived(TIERS.filter((t) => bands.some((b) => b.tier === t)));
@@ -287,7 +323,7 @@
 
 {#if year !== undefined}
 	<div class="pin" role="group" aria-label="Year for the {side} amount">
-		<div class="row">
+		<div class="row" class:ticked={ticks.length > 0}>
 			<label class="visually-hidden" for="{id}-year">Year for the {side} amount</label>
 			<!-- A number field's keys and arrows on a text box: type="number" also takes "e" and "-",
 			     changes the year when the page is scrolled over it, and has no arrows on phones. -->
@@ -338,7 +374,7 @@
 			</span>
 			<!-- Re-created when the bounds change: a range input clamps its value to the bounds it
 			     had when the value was set, so a URL year below the initial default min stuck. -->
-			<!-- The range input in it has the role, the keys and the mouse. -->
+			<!-- The range input in it has the role and the keys; the track takes every pointer. -->
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
 			<div
 				class="track"
@@ -351,11 +387,21 @@
 			>
 				<div class="bands" aria-hidden="true">
 					{#each bands as b, i (i)}
+						{@const squeezed = gaps.some(([a]) => a === min + b.start)}
 						<span
 							class="band tier-fill-{b.tier ?? 'none'}"
+							class:squeezed
 							style:left="{b.left}%"
 							style:width="{b.width}%"
-						></span>
+						>
+							{#if squeezed}
+								<!-- Many years cut short, as on a broken axis. -->
+								<svg class="break" viewBox="0 0 10 16" preserveAspectRatio="none">
+									<path class="cut" d="M2 16 6 0h2L4 16z" />
+									<path d="M2 16 6 0M4 16 8 0" />
+								</svg>
+							{/if}
+						</span>
 					{/each}
 				</div>
 				<!-- Changeovers and fixed-rate changes; told in the legend, and in each year's text. -->
@@ -391,8 +437,28 @@
 						aria-label="Year for the {side} amount"
 						aria-valuetext={valueText(year)}
 						oninput={(e) => onchange(Number(e.currentTarget.value))}
+						onkeydown={onSliderKey}
 					/>
 				{/key}
+				<!-- Drawn here, on the track's own scale; the input's own thumb is invisible. -->
+				<span class="thumb" aria-hidden="true" style:left="{at(year)}%"></span>
+				{#if ticks.length}
+					<!-- Where the scale changes density, and years labelled: the spacing isn't even. -->
+					{#each ticks.filter((t) => t.seam !== undefined) as t (t.year)}
+						<i class="seam" aria-hidden="true" style:left="{t.seam}%"></i>
+					{/each}
+					<div class="ticks" aria-hidden="true" bind:this={tickRow}>
+						{#each ticks.filter((t) => t.label) as t (t.year)}
+							<span
+								class="tick {t.end ?? 'mid'}"
+								data-rank={t.rank}
+								style:left={t.end ? undefined : `${t.at}%`}
+							>
+								{formatYear(t.year)}
+							</span>
+						{/each}
+					</div>
+				{/if}
 			</div>
 		</div>
 		{#if present.length > 1 || bands.some((b) => b.tier === null) || shown.length || shownSpans.length}
@@ -562,13 +628,24 @@
 	.year-box.invalid {
 		border-color: var(--negative);
 	}
-	/* The native range input sits over the patterned bands, with a transparent track. */
+	/* Room under a long track for its labelled years. */
+	.row.ticked {
+		padding-bottom: 0.9rem;
+	}
+	/*
+	 * The native range input sits over the patterned bands, invisible: the thumb is drawn on the
+	 * track's own scale, and the track takes the pointer (onTrackDown).
+	 */
 	.track {
 		position: relative;
 		flex: 1;
 		min-width: 0;
+		min-height: 1.5rem;
 		display: flex;
 		align-items: center;
+		cursor: pointer;
+		user-select: none;
+		-webkit-user-select: none;
 	}
 	.bands {
 		position: absolute;
@@ -584,6 +661,80 @@
 		position: absolute;
 		top: 0;
 		bottom: 0;
+	}
+	/* A long run without data, squeezed: two slanted strokes, as where an axis is broken. */
+	.break {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		width: 8px;
+		height: 100%;
+		margin-left: -4px;
+		overflow: visible;
+	}
+	.break path {
+		fill: none;
+		stroke: var(--rule);
+		stroke-width: 1.2;
+		vector-effect: non-scaling-stroke;
+	}
+	.break .cut {
+		fill: var(--surface);
+		stroke: none;
+	}
+	/* A notch through the band's top edge where the years get more or less room. */
+	.seam {
+		position: absolute;
+		top: calc(50% - 10px);
+		width: 1px;
+		height: 4px;
+		margin-left: -0.5px;
+		background: var(--rule);
+		pointer-events: none;
+	}
+	.ticks {
+		position: absolute;
+		inset: calc(50% + 14px) 0 auto;
+		height: 0.8rem;
+		font-size: 0.68rem;
+		line-height: 1;
+		color: var(--text-muted);
+		font-variant-numeric: tabular-nums;
+		pointer-events: none;
+	}
+	.tick {
+		position: absolute;
+		top: 0;
+		white-space: nowrap;
+	}
+	.tick.mid {
+		transform: translateX(-50%);
+	}
+	.ticks :global(.tick[data-crowded]) {
+		visibility: hidden;
+	}
+	.tick.start {
+		left: 0;
+	}
+	.tick.end {
+		right: 0;
+	}
+	/* Over the bands, marks and spans, as the native thumb was. */
+	.thumb {
+		position: absolute;
+		top: 50%;
+		width: 0.7rem;
+		height: 1.25rem;
+		margin-left: -0.35rem;
+		box-sizing: border-box;
+		border: 1.5px solid var(--rule);
+		background: var(--surface);
+		transform: translateY(-50%);
+		pointer-events: none;
+	}
+	.slider:focus-visible ~ .thumb {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
 	}
 	/* Marks stand a little proud of the band, so they read over any pattern. */
 	.marks {
@@ -685,6 +836,7 @@
 		margin: 0 0.25rem;
 		box-shadow: none;
 	}
+	/* Kept in place over the track, so screen readers' touch exploration still finds it. */
 	.slider {
 		position: relative;
 		flex: 1;
@@ -693,7 +845,8 @@
 		margin: 0;
 		background: transparent;
 		appearance: none;
-		cursor: pointer;
+		opacity: 0;
+		pointer-events: none;
 	}
 	.slider::-webkit-slider-runnable-track {
 		height: 0.7rem;
@@ -731,7 +884,8 @@
 	.legend-row {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 0.2rem;
+		/* Wrapped keys as far apart as two rows: 24px targets (SC 2.5.8). */
+		gap: 0.1rem 0.2rem;
 		white-space: nowrap;
 	}
 	.legend :global(.key) {
@@ -785,8 +939,29 @@
 		.track.zoomed {
 			touch-action: none;
 		}
-		.slider {
-			pointer-events: none;
+	}
+	/* The browser drew the native thumb in system colours; the drawn one needs them set. */
+	@media (forced-colors: active) {
+		.thumb {
+			forced-color-adjust: none;
+			border-color: CanvasText;
+			background: Canvas;
+		}
+		.slider:focus-visible ~ .thumb {
+			outline-color: Highlight;
+		}
+		.seam,
+		.break path {
+			forced-color-adjust: none;
+		}
+		.seam {
+			background: CanvasText;
+		}
+		.break path {
+			stroke: CanvasText;
+		}
+		.break .cut {
+			fill: Canvas;
 		}
 	}
 	.fly-head {

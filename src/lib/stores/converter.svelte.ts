@@ -574,8 +574,9 @@ export class ConverterState {
 			(this.deep && (this.methodMatters || none))
 				? this.#run('wheat')
 				: undefined;
-		// In days of work: only when chosen (wheat is then its comparison).
-		const labour = this.method === 'labour' ? this.#run('labour') : undefined;
+		// In days of work: when chosen (wheat is then its comparison), and before 1500 to know
+		// whether to offer it; never picked automatically.
+		const labour = this.method === 'labour' || this.deep ? this.#run('labour') : undefined;
 		return { itc, cti, ref, metal, wheat, labour };
 	});
 
@@ -583,6 +584,14 @@ export class ConverterState {
 	get pricesReach(): boolean {
 		const { itc, cti } = this.#runs;
 		return itc.ok || !!cti?.ok;
+	}
+
+	/**
+	 * Whether a method gives a result here, so the page offers only those that do (or the one
+	 * chosen). True where it isn't worked out, which is where the page doesn't offer it.
+	 */
+	gives(method: Exclude<ConversionMethod, 'ref'>): boolean {
+		return this.#runs[method]?.ok ?? true;
 	}
 
 	/** The more reliable method here, whichever is chosen (itc on a tie). */

@@ -1100,9 +1100,9 @@ describe('golden: in wheat (M5)', () => {
 		expect(sold && sold.operation === 'fx' && sold.period !== 'current').toBe(true);
 	});
 
-	it('has no wheat price between late antiquity and 1960', () => {
+	it('has no wheat price between late antiquity and 1260, nor between 1914 and 1960', () => {
 		expect(run(1, 'X-WHEAT', 1200, 'USD', 2020, 'cti').ok).toBe(false);
-		expect(run(1, 'USD', 1900, 'USD', 2020, 'wheat').ok).toBe(false);
+		expect(run(1, 'USD', 1930, 'USD', 2020, 'wheat').ok).toBe(false);
 	});
 });
 
@@ -1229,5 +1229,90 @@ describe('golden: the pound sterling by silver, 1209–1788 (M5)', () => {
 
 	it('starts with its data in 1209', () => {
 		expect(run(1, 'GBP', 1208, 'XAG', 1208, 'cti').ok).toBe(false);
+	});
+});
+
+describe('golden: wheat in medieval England (M5)', () => {
+	const HL_PER_OZ = (year: number) => amount(run(1, 'XAG', year, 'X-WHEAT', year, 'cti'));
+
+	it('prices wheat every harvest year 1260–1500 from Rogers', () => {
+		// 1260: 57 pence a quarter (Rogers via Allen–Unger), 27.3 g of silver a hectolitre.
+		near(31.1034768 / HL_PER_OZ(1260), 27.3, 5e-3);
+		expect(run(1, 'XAG', 1400, 'X-WHEAT', 1400, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+		// Between Egypt's last price (c. 700) and England's first: nothing.
+		expect(run(1, 'XAG', 1000, 'X-WHEAT', 1000, 'cti').ok).toBe(false);
+	});
+
+	it('continues with Mitchell’s averages to 1914, then nothing until the World Bank’s 1960', () => {
+		// 1750 itself is a cheap year; around it, about 32s. a quarter at 0.464 g a penny and
+		// 2.82 hl a quarter is about 63 g a hectolitre, and Mitchell's 1745–1764 average is 66 g.
+		near(31.1034768 / HL_PER_OZ(1750), 54.5, 5e-3);
+		const mean = (a: number, b: number) =>
+			Array.from({ length: b - a + 1 }, (_, i) => 31.1034768 / HL_PER_OZ(a + i)).reduce(
+				(x, y) => x + y
+			) /
+			(b - a + 1);
+		near(mean(1745, 1764), 66, 0.05);
+		// 1914: 34s. 11d. a quarter, at 1914's silver (a penny about 1.15 g): about 165 g.
+		near(31.1034768 / HL_PER_OZ(1914), 164.1, 5e-3);
+		expect(run(1, 'XAG', 1930, 'X-WHEAT', 1930, 'cti').ok).toBe(false);
+	});
+
+	it('buys and sells a medieval pound’s wheat', () => {
+		const r = run(1, 'GBP', 1300, 'USD', 2020, 'wheat');
+		expect(r.ok).toBe(true);
+		// Rogers's 1261–1400 average of 70.75 d. a quarter puts a pound at about 3.4 quarters
+		// (about 9.6 hl); any year's pound buys between 1 and 30 hl.
+		const hl = amount(run(1, 'GBP', 1300, 'X-WHEAT', 1300, 'cti'));
+		expect(hl).toBeGreaterThan(1);
+		expect(hl).toBeLessThan(30);
+	});
+});
+
+describe('golden: English prices 1209–1498 (M5)', () => {
+	// Gregory Clark's cost-of-living index (Bank of England, A millennium of macroeconomic data,
+	// A47 column BG; used only to check): decade averages against 1490–1509.
+	const CLARK: Record<number, number> = {
+		1210: 0.622,
+		1230: 0.726,
+		1250: 0.765,
+		1270: 0.989,
+		1290: 0.988,
+		1310: 1.187,
+		1330: 0.936,
+		1350: 1.114,
+		1370: 1.158,
+		1390: 0.992,
+		1410: 1.056,
+		1430: 1.078,
+		1450: 0.968,
+		1470: 0.989
+	};
+	const cpi = history.cpi.GB!;
+	const at = (y: number) => cpi.values[y - cpi.start]!;
+	const logMean = (from: number, n: number) =>
+		Array.from({ length: n }, (_, i) => Math.log(at(from + i))).reduce((a, b) => a + b) / n;
+	const base = logMean(1490, 20);
+
+	it('starts in 1209 and follows Clark’s index by decade', () => {
+		expect(cpi.start).toBe(1209);
+		for (const [decade, clark] of Object.entries(CLARK)) {
+			const ours = Math.exp(logMean(Number(decade), 10) - base);
+			const off = ours / clark - 1;
+			// Within 8% from 1330; before, it runs low (no meat, ale or rent), never by more than 30%.
+			if (Number(decade) >= 1330) expect(Math.abs(off), `${decade}s`).toBeLessThan(0.08);
+			else {
+				expect(off, `${decade}s`).toBeGreaterThan(-0.3);
+				expect(off, `${decade}s`).toBeLessThan(0.05);
+			}
+		}
+	});
+
+	it('inflates a medieval pound, rated by its years', () => {
+		expect(run(1, 'GBP', 1400, 'GBP', 1499)).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'GBP', 1300, 'GBP', 1499)).toMatchObject({ ok: true, tier: 'D' });
+		// 1210 has no prices: it lies between its neighbours.
+		expect(run(1, 'GBP', 1210, 'GBP', 1499)).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'GBP', 1208, 'GBP', 1499).ok).toBe(false);
 	});
 });

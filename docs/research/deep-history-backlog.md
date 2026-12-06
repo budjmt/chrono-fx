@@ -27,8 +27,10 @@ yet checked**; each one needs its quote before it enters the data.
 ## 1. Engineering first (blocks everything before 1000)
 
 - [x] **Years before 1000 and BCE** (done 2026-12-06: `formatYear`, `formatYears`, `parsePeriod` and `NAME_YEARS` in
-      `period.ts`; links write `fromYear=44BCE`; pins reach 3000 BCE; the slider still starts at 1500 until data
-      reaches further). `Year` is a number, but several places assume four digits:
+      `period.ts`; links write `fromYear=44BCE`; pins reach 3000 BCE). The slider reaches a currency's first
+      year; over 300 years its track is drawn to a weighted scale (1900 on ×6, 1500–1899 ×2), long runs without
+      data are squeezed behind a break mark, and Page Up/Down step 10 years (Shift: 100); see
+      `YearPin/scale.ts` and `m5/slider-design.md` (done 2026-12-06). `Year` is a number, but several places assume four digits:
       `lineage.ts:18` (`^(\d{4})-…`), `catalog.ts:45` and `currency-links.ts:90` (the `(1817–1960)` suffix), URL
       parsing of `fromYear`/`toYear`, the slider, and every formatter of a year. Convention: astronomical years
       internally (1 BCE = 0, 44 BCE = −43). **Shown as BCE and CE (decided 2026-12-06), never BC and AD**: "44 BCE",
@@ -121,9 +123,16 @@ denarius_, so the names carry through even where no legal ratio does.
       silver every year 1209–1788 from Allen–Unger (CC0; `sources/allen-unger.ts`): 26 points in silver (hub `XAG`),
       B from Allen's own series (1259 on), C for 1209–1258 (carried back along Clark's); Wikipedia's 1158 penny
       and 1601 pound confirm it. So a pound of 1300 converts by weight of silver; "by weight of metal" now takes
-      the metal a currency's history is quoted in for the year (`metalOf(ctx, id, when)`). Next: English prices
-      1209–1499 from Allen–Unger's `Commodities.tab` (Clark, Rogers), as a price index; the slider for long
-      ranges (being designed).
+      the metal a currency's history is quoted in for the year (`metalOf(ctx, id, when)`). Wheat in England
+      every year 1260–1914 (Allen–Unger's `Commodities.tab`, B): Rogers's Southern England to 1702, then
+      Mitchell's averages, which match England's average prices (1745–64: 66 g of silver a hectolitre against
+      about 63 g from 32s. a quarter). It joins Egypt's in `X-WHEAT`, so a pound of 1300 converts "in wheat"
+      (≈ $212 of 2020; $211 by silver). Not used: Clark's "England" and Exeter wheat (10–20 times low) and the
+      Winchester series (a steady two-thirds of Mitchell's; another measure). Still open: 1915–1959.
+      **English prices 1209–1498** (`englishPrices`, done 2026-12-06): an index fitted to 22 of Clark's series
+      (an item's level plus a year's, groups weighted towards food), chained to Clio Infra over 1499–1520.
+      Checked against Clark's own index (Bank of England A47, validation only): within 7% by decade from 1330
+      (C), 11–20% below before (D; no meat, ale or rent in the file). So a pound of 1300 inflates: ≈ $906 of 2020. Methods that give no result are no longer offered (`ConverterState.gives`).
 - [ ] Cross-check with Thorold Rogers, _A History of Agriculture and Prices in England_ (1259–1793, public domain)
       and Farmer's chapters in _The Agrarian History of England and Wales_ vols II–III.
 

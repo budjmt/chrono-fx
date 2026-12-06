@@ -79,7 +79,7 @@
 		type MoneyParts
 	} from '#lib/format/number.js';
 	import { comparisonOf, describeLinkProblem, substitutionNotes } from '#lib/format/summary.js';
-	import { isAutomatic, type Side } from '#lib/stores/converter.svelte.js';
+	import { isAutomatic, type MethodChoice, type Side } from '#lib/stores/converter.svelte.js';
 	import { browserStorage, Preferences, type Settings as Prefs } from '#lib/stores/prefs.svelte.js';
 	import { AppSession } from '#lib/stores/session.svelte.js';
 	import { usedSources } from '#lib/format/used-sources.js';
@@ -733,17 +733,16 @@
 	const metalName = $derived(conv.metalSide === 'XAG' ? 'silver' : 'gold');
 	/**
 	 * The methods, with "in wheat" and "in days of work" before 1500 and "by weight of metal" where
-	 * a side is metal money. Before 1500, the two price methods only where they give a result (or
-	 * one is chosen): ancient money has no prices to follow.
+	 * a side is metal money; each of those three only where it gives a result, and the two price
+	 * methods, before 1500, only where either does (ancient money has no prices to follow). The
+	 * chosen method always stays, so a link that names one keeps it.
 	 */
-	const methodOptions = $derived([
-		...METHODS.filter(
-			(m) =>
-				!conv.deep ||
-				conv.pricesReach ||
-				!(m.id === 'itc' || m.id === 'cti') ||
-				conv.method === m.id
-		),
+	const offered = (id: string) => {
+		if (isAutomatic(id as MethodChoice) || conv.method === id) return true;
+		if (id === 'itc' || id === 'cti') return !conv.deep || conv.pricesReach;
+		return conv.gives(id as 'wheat' | 'labour' | 'metal');
+	};
+	const goodMethods = $derived([
 		...(conv.deep
 			? [
 					{
@@ -768,6 +767,7 @@
 				]
 			: [])
 	]);
+	const methodOptions = $derived([...METHODS, ...goodMethods].filter((m) => offered(m.id)));
 	const methodLabel = (m: string) => methodOptions.find((o) => o.id === m)?.label ?? m;
 
 	const CODES = [

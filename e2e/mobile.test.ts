@@ -208,6 +208,40 @@ test('a finger drags the slider, zoomed in or not, and scrolls past it', async (
 	expect(await at()).toBe(left);
 });
 
+test('a tap sets the year, and a long track keeps modern years apart', async ({ page }) => {
+	await ready(page, '/?from=GBP&fromYear=1300&to=USD&amount=1');
+	const slider = page.getByRole('slider', { name: 'Year for the source amount' });
+	await expect(slider).toHaveAttribute('min', '1209');
+	const track = page.locator('.track').first();
+	await track.scrollIntoViewIfNeeded();
+	const r = (await track.boundingBox())!;
+	expect(r.height).toBeGreaterThanOrEqual(24);
+	await track.tap({ position: { x: r.width * 0.75, y: r.height / 2 } });
+	await expect(slider).not.toHaveValue('1300');
+
+	// From the 1900 label, 40px to the right: a few decades, not a century or more.
+	const tick = (await page
+		.locator('.pin')
+		.first()
+		.locator('.tick', { hasText: '1900' })
+		.boundingBox())!;
+	const cdp = await page.context().newCDPSession(page);
+	const [x, y] = [tick.x + tick.width / 2, r.y + r.height / 2];
+	const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', dx = 0) =>
+		cdp.send('Input.dispatchTouchEvent', {
+			type,
+			touchPoints: type === 'touchEnd' ? [] : [{ x: x + dx, y }]
+		});
+	await touch('touchStart');
+	const start = Number(await slider.inputValue());
+	expect(Math.abs(start - 1900)).toBeLessThanOrEqual(3);
+	for (let i = 1; i <= 10; i++) await touch('touchMove', 4 * i);
+	await touch('touchEnd');
+	const end = Number(await slider.inputValue());
+	expect(end).toBeGreaterThan(start);
+	expect(end - start).toBeLessThan(60);
+});
+
 test('the page lines up, with larger text too', async ({ page }) => {
 	const box = async (l: Locator) => (await l.boundingBox())!;
 	for (const width of [320, 360, 384, 393, 412, 440]) {

@@ -110,7 +110,7 @@ import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js'
 import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { SILVER_FX } from './sources/us-mint.js';
-import { poundSilver } from './sources/allen-unger.js';
+import { ENGLISH_PRICES_C_FROM, englishPrices, poundSilver } from './sources/allen-unger.js';
 import { ancientSeries, wageRatios, wheatRatios } from './sources/ancient.js';
 import { bullionRatios } from './sources/bullion.js';
 import { ARGENTINA_FX } from './sources/williams.js';
@@ -195,6 +195,7 @@ const SHORT: Record<string, string> = {
 	'wb-deflator': 'World Bank',
 	'bis-cpi': 'BIS',
 	'clio-cpi': 'Clio Infra',
+	'allen-unger-prices': 'Allen–Unger',
 	'imf-weo': 'the IMF World Economic Outlook',
 	'escwa-sa-1989': 'the ESCWA Statistical Abstract 1978–1987',
 	'un-syb-1981': 'the UN Statistical Yearbook 1981',
@@ -1277,6 +1278,41 @@ function addPriceRun(
 	return run.joined ? [] : [next];
 }
 
+/**
+ * England's prices 1209 to Clio Infra's start, from Allen–Unger's goods (englishPrices): scaled
+ * to the existing series by the geometric mean of their ratio over the years both cover; years
+ * with no price at all (before 1245) are filled geometrically between their neighbours.
+ */
+function chainMedievalGB(base: Points, medieval: Map<number, number>) {
+	const at = Math.min(...base.keys());
+	const both = [...medieval.keys()].filter((y) => y >= at && base.has(y));
+	if (both.length < 10)
+		throw new Error(`English prices: only ${both.length} years overlap at ${at}`);
+	const scale = Math.exp(
+		both.reduce((s, y) => s + Math.log(base.get(y)!.value / medieval.get(y)!), 0) / both.length
+	);
+	const first = Math.min(...medieval.keys());
+	const how = `Prices of grain, dairy, herring, drink, fuel, cloth, salt and iron in pence (Gregory Clark’s series, in Allen and Unger’s Global Commodity Prices), as an index weighted by group, chained to Clio Infra over ${both[0]}–${both.at(-1)}. Meat, ale and rent aren’t in it`;
+	const note = (y: number, filled: boolean) =>
+		`${how}${y < ENGLISH_PRICES_C_FROM ? `; before ${ENGLISH_PRICES_C_FROM} it runs 11–20% below Gregory Clark’s own index` : ''}.${filled ? ' No prices survive for this year; it lies between its neighbours.' : ''}`;
+	for (let y = first; y < at; y++) {
+		let value = medieval.get(y);
+		const filled = value === undefined;
+		if (filled) {
+			const lo = Math.max(...[...medieval.keys()].filter((k) => k < y));
+			const hi = Math.min(...[...medieval.keys()].filter((k) => k > y));
+			const t = (y - lo) / (hi - lo);
+			value = Math.exp((1 - t) * Math.log(medieval.get(lo)!) + t * Math.log(medieval.get(hi)!));
+		}
+		base.set(y, {
+			value: value! * scale,
+			source: 'allen-unger-prices',
+			tier: filled || y < ENGLISH_PRICES_C_FROM ? 'D' : 'C',
+			note: note(y, filled)
+		});
+	}
+}
+
 /** Bridge a break with its estimate (CPI_JOINS): the earlier run moves, the later one's first year says so. */
 function joinRuns(e: EconomyId, base: Points) {
 	const join = CPI_JOINS[e];
@@ -1790,6 +1826,8 @@ async function main() {
 		[...(CPI_BREAKS[e] ?? []), ...(curatedBreaks.get(e) ?? [])].filter(
 			(y) => CPI_JOINS[e]?.at !== y
 		);
+	/** English prices before Clio Infra's start (sources/allen-unger.ts). */
+	const medievalGB = await englishPrices();
 	for (const e of economies) {
 		if (e === 'EA') continue;
 		const base: Points = new Map();
@@ -1968,6 +2006,8 @@ async function main() {
 						note: `Before ${at}, prices are the household consumption deflator from Penn World Table 11.0’s national accounts, not a consumer price index; chained at ${at}.`
 					});
 		}
+		// England before 1499: an index of goods' prices in pence, chained over the years both cover.
+		if (e === 'GB') chainMedievalGB(base, medievalGB);
 		if (weoE && WEO_TAIL.includes(e)) {
 			const end = Math.max(...base.keys());
 			const scale = base.get(end)!.value / weoE.get(end)!;

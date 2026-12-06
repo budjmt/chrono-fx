@@ -6,9 +6,15 @@ import { stubLiveRates } from './helpers.js';
  * the app's own font, and flyouts. The only tests that also run in Firefox (playwright.config.ts).
  */
 
-/** Rows of an element's screenshot, as luminance 0–255. */
-async function pixels(page: Page, target: Locator): Promise<number[][]> {
-	const png = (await target.screenshot()).toString('base64');
+/** Rows of an element's screenshot (or of part of the page), as luminance 0–255. */
+async function pixels(
+	page: Page,
+	target: Locator,
+	clip?: { x: number; y: number; width: number; height: number }
+): Promise<number[][]> {
+	const png = (clip ? await page.screenshot({ clip }) : await target.screenshot()).toString(
+		'base64'
+	);
 	return page.evaluate(async (data) => {
 		const img = new Image();
 		img.src = `data:image/png;base64,${data}`;
@@ -94,6 +100,35 @@ test.describe('rendering', () => {
 				expect(contrast, `tier ${tier} at ${x}px`).toBeGreaterThan(50);
 			}
 		}
+	});
+
+	test('draws one thumb on the track, with a focus ring that shows over the bands', async ({
+		page
+	}) => {
+		await page.goto('/?from=GBP&fromYear=1950&to=USD&amount=1');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		const pin = page.locator('.pin').first();
+		const thumb = pin.locator('.thumb');
+		await expect(thumb).toBeVisible();
+		// The native input's thumb is there for keys and screen readers, but not drawn.
+		expect(await pin.locator('.slider').evaluate((e) => getComputedStyle(e).opacity)).toBe('0');
+		const t = (await thumb.boundingBox())!;
+		const clip = { x: t.x - 6, y: t.y - 6, width: t.width + 12, height: t.height + 12 };
+		const before = await pixels(page, page.locator('body'), clip);
+		// The thumb's dark edge stands out from its light fill.
+		const inside = before.slice(8, -8).map((r) => r.slice(6, -6));
+		const lum = inside.flat();
+		expect(Math.max(...lum) - Math.min(...lum)).toBeGreaterThan(100);
+
+		await page.locator('#from-pin-year').focus();
+		await page.keyboard.press('Tab');
+		await expect(pin.locator('.slider')).toBeFocused();
+		const after = await pixels(page, page.locator('body'), clip);
+		// The ring: a band around the thumb that changed, and by much.
+		const changed = after.flatMap((row, y) =>
+			row.filter((v, x) => Math.abs(v - before[y]![x]!) > 40)
+		).length;
+		expect(changed).toBeGreaterThan(2 * (t.width + t.height));
 	});
 
 	test('draws the cedi with an upright stroke', async ({ page }) => {

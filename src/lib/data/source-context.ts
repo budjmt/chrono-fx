@@ -134,6 +134,18 @@ export const CONTEXT: Record<
 		context:
 			'The silver in a pound sterling of 240 pence, every year from 1209 to 1788, from Robert Allen’s London series (carried back from 1259 along Gregory Clark’s), in Allen and Unger’s open database. It lets the pound convert by weight of silver before its rate to the dollar begins; it agrees with the mint’s recorded standards.'
 	},
+	'allen-unger-wheat': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'The price of wheat in Southern England every harvest year from 1260 to 1914: to 1702 as Thorold Rogers gathered it from manor and college accounts, then B. R. Mitchell’s English averages, in grams of silver a litre in Allen and Unger’s open database. It prices wheat for the "in wheat" method in medieval years; one region’s wheat stands for the period’s prices.'
+	},
+	'allen-unger-prices': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'English prices from 1209 until Clio Infra’s series begins in 1499: an index we build from Gregory Clark’s yearly prices of grain, dairy, herring, drink, fuel, cloth, salt and iron, as Allen and Unger’s open database gives them, weighted towards food. It has no meat, ale or rent, so before 1330 it runs 11–20% below Clark’s own index; from 1330 it is within 7% of it by decade.'
+	},
 	'us-mint-silver': {
 		group: 'fx',
 		tier: 'B',
