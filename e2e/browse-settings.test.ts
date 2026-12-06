@@ -260,6 +260,8 @@ test.describe('favorites, recents and the last conversion (S2, U5)', () => {
 		await star.click();
 		await expect(star).toHaveAttribute('aria-pressed', 'true');
 		await page.keyboard.press('Escape');
+		// Closing takes its history entry off; wait for that before loading the page again.
+		await expect(dialog).toBeHidden();
 		await historySettled(page);
 
 		// A visit without a link restores the last conversion, and the picker lists

@@ -80,6 +80,7 @@
 	} from '#lib/format/number.js';
 	import { comparisonOf, describeLinkProblem, substitutionNotes } from '#lib/format/summary.js';
 	import { isAutomatic, type MethodChoice, type Side } from '#lib/stores/converter.svelte.js';
+	import { inTurn } from '#lib/stores/layers.svelte.js';
 	import { browserStorage, Preferences, type Settings as Prefs } from '#lib/stores/prefs.svelte.js';
 	import { AppSession } from '#lib/stores/session.svelte.js';
 	import { usedSources } from '#lib/format/used-sources.js';
@@ -897,7 +898,9 @@
 	let linkTimer: ReturnType<typeof setTimeout> | undefined;
 	async function copyLink() {
 		const params = conv.toSearchParams().toString();
-		if (params !== new URL(location.href).searchParams.toString()) {
+		// After any popup's own history steps, which would otherwise undo the new entry.
+		await inTurn(async () => {
+			if (params === new URL(location.href).searchParams.toString()) return;
 			/* eslint-disable svelte/no-navigation-without-resolve */
 			await goto(location.href, {
 				shallow: true,
@@ -908,7 +911,7 @@
 			// Query-only URL keeps the current path (`/` when hosted, `.../index.html` from disk).
 			await goto(`?${params}`, { shallow: true, state: { conversion: params } });
 			/* eslint-enable svelte/no-navigation-without-resolve */
-		}
+		});
 		try {
 			await navigator.clipboard.writeText(location.href);
 			linkStatus = 'copied';

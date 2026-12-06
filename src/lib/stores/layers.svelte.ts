@@ -29,6 +29,12 @@ function next(f: () => Promise<unknown> | void) {
 	return queue;
 }
 
+/**
+ * Another change to the history, in turn with the popups' own: a list closed just before would
+ * otherwise step Back over it (the link "Copy link" writes, after picking a currency).
+ */
+export const inTurn = (f: () => Promise<unknown>) => next(f);
+
 /** Back by `n` entries, settled once the router has applied the earlier entry's state. */
 function back(n: number) {
 	return new Promise<void>((resolve) => {
