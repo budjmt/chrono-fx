@@ -282,7 +282,7 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 };
 
 /** The one currency an infobox speaks of, where the article covers several. */
-const INFOBOX_IS_ABOUT = new Set(
+export const INFOBOX_IS_ABOUT = new Set(
 	'AOA ATS BGN CDF CNY ESP MMK MTL MVR MXN RUB SDG X-ZWL-2009'.split(' ')
 );
 

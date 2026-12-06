@@ -16,8 +16,8 @@ export function shortSymbol(symbol: string | undefined, max = 3): string | undef
 	return [...new Intl.Segmenter().segment(short)].length <= max ? short : undefined;
 }
 
-/** Next to amounts a symbol may be longer than on the badge (the pataca's MOP$, the franc's F CFP). */
-const AMOUNT_SYMBOL_MAX = 5;
+/** Next to amounts a symbol may be longer than on the badge (the pataca's MOP$, the somoni's сомонӣ). */
+const AMOUNT_SYMBOL_MAX = 6;
 
 /**
  * A short symbol worth showing next to amounts ($, €, ₺, ر.ق.), as the currency writes it, or

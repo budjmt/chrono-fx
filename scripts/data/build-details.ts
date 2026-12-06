@@ -12,6 +12,7 @@ import type { Catalog, Details, Summary } from '../../src/lib/domain/types.js';
 import { scoreDoc } from './doc-score.js';
 import { catalogRetrievalDate, fullText, infoboxes, intros } from './sources/wikimedia.js';
 import { subunitsByCurrency } from './subunits.js';
+import { denominationsByCurrency } from './denominations.js';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -164,14 +165,18 @@ export async function buildDetails(
 		}
 		console.log(`Added a section to ${Object.keys(extra).length} thin pages`);
 	}
-	const subunits = subunitsByCurrency(catalog.currencies, await infoboxes(titles));
+	const boxes = await infoboxes(titles);
+	const subunits = subunitsByCurrency(catalog.currencies, boxes);
 	console.log(`Sub-units of ${Object.keys(subunits).length} currencies`);
+	const denominations = denominationsByCurrency(catalog.currencies, boxes);
+	console.log(`Coins and banknotes of ${Object.keys(denominations).length} currencies`);
 	return {
 		license: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
 		...(Object.keys(extra).length ? { extra } : {}),
 		retrieved: catalogRetrievalDate() ?? '',
 		articles,
-		subunits
+		subunits,
+		denominations
 	};
 }
 

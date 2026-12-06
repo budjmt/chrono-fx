@@ -260,21 +260,33 @@
 				? `high inflation in ${economyNameOf(e.economy)}, fastest in ${formatPeriod(parsePeriod(e.peak.month)!)} (${formatPercentChange(e.peak.rate, conv.locale)} in the month)`
 				: `high inflation in ${economyNameOf(e.economy)}`;
 			const [a, b] = e.months?.map((m) => parsePeriod(m)!.year) ?? [e.to + 1, e.to];
+			const [d0, d1] = e.days?.map((m) => parsePeriod(m)!.year) ?? [e.to + 1, e.to];
+			// Only the years this side's money was the episode's: the Kyrgyz som's slider shows the
+			// rouble's episode up to 1993, not its months after the som took over.
+			const own = (y: Year) => conv.episodeIn(side, y) === e;
+			const runs = (detail: SliderSpan['detail'], from: Year, to: Year, text: string) => {
+				const out: SliderSpan[] = [];
+				for (let y = from; y <= to; y++) {
+					if (!own(y)) continue;
+					const last = out.at(-1);
+					if (last && last.to === y - 1) last.to = y;
+					else out.push({ from: y, to: y, detail, text });
+				}
+				return out;
+			};
 			return [
-				{ from: e.from, to: a! - 1, detail: 'year' as const, text },
-				{ from: a!, to: b!, detail: 'month' as const, text },
-				{ from: b! + 1, to: e.to, detail: 'year' as const, text },
+				...runs('year', e.from, Math.min(a! - 1, e.to), text),
+				...runs('month', a!, b!, text),
+				...runs('year', Math.max(b! + 1, e.from), e.to, text),
 				...(e.days
-					? [
-							{
-								from: parsePeriod(e.days[0])!.year,
-								to: parsePeriod(e.days[1])!.year,
-								detail: 'day' as const,
-								text: `exchange rates by the day, ${e.days.map((m) => formatPeriod(parsePeriod(m)!)).join(' to ')}`
-							}
-						]
+					? runs(
+							'day',
+							d0!,
+							d1!,
+							`exchange rates by the day, ${e.days.map((m) => formatPeriod(parsePeriod(m)!)).join(' to ')}`
+						)
 					: [])
-			].filter((s) => s.from <= s.to);
+			];
 		});
 	}
 	const fromSpans = $derived(conv.fromYear !== undefined && conv.history ? spansFor('from') : []);

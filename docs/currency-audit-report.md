@@ -1,6 +1,6 @@
 # Currency picture and value audit
 
-Updated 2026-12-05T17:18. Source page: `docs/currency-pictures.html` (not changed).
+Updated 2026-12-06T02:58. Source page: `docs/currency-pictures.html` (not changed).
 
 ## Totals
 
@@ -13,7 +13,7 @@ Updated 2026-12-05T17:18. Source page: `docs/currency-pictures.html` (not change
 | Of which icon picks | 224      | 39    | 0         | 0         | 263   |
 | **All 1393 items**  | 1104     | 251   | 38        | 0         | 1393  |
 
-Symbols in real use: of 381 country and symbol pairs, 213 have three or more documents from two or more publishers, 55 have fewer, 113 have none yet.
+Symbols in real use: of 381 country and symbol pairs, 217 have three or more documents from two or more publishers, 67 have fewer, 97 have none yet.
 
 Extra sample values, one for each symbol the page had no sample for: 80 verified, 50 uncertain, 4 without any rate in the app.
 
@@ -404,10 +404,15 @@ Each example is a document I opened in which the symbol stands next to an amount
 - **AED `⃃`** (United Arab Emirates Dirham): unchecked, 0 documents from 0 publishers
   - Also found written as `درهم`: `8500 درهم` ([source](https://www.emaratalyoum.com/hotline/humanitarian-cases/MMUN2OOP6VPMPFFURRBDIICDOI/)), `4.24 درهم` ([source](https://www.cnbcarabia.com/160599/2026/30/11/أسعار-البنزين-في-الإمارات-تنخفض-بنحو-22--في-ديسمبر-والديزل-بـ10.7-)), `3.95 درهم` ([source](https://www.albayan.ae/economy/business/uae-economy/1455695))
   - Also found written as `AED`: `AED3.09` ([source](https://www.zawya.com/en/business/uae-petrol-diesel-prices-for-december-2026-announced-2627688)), `AED 0.7` ([source](https://www.dewa.gov.ae/en/consumer/ev-community/ev-account-charging-card-management))
-- **AFN `؋`** (Afghan Afghani): verified, 3 documents from 3 publishers
+- **AFA `Af`** (Afghan Afghani (1927–2002)): uncertain, 1 documents from 1 publishers
+  - `Af. 5,545,440`: Contribution of the UnIted States Government $44,640,959 $92424 cr Af. 5,545,440 (using an average of Af. 60 per U.S. (Dol· lar) ([source](https://digitalcommons.unomaha.edu/cgi/viewcontent.cgi?article=2260&context=kabultimes))
+  - Also found written as `afghanis`: `1000 afghanis` ([source](https://digitalcommons.unomaha.edu/cgi/viewcontent.cgi?article=2260&context=kabultimes))
+- **AFN `؋`** (Afghan Afghani): verified, 6 documents from 6 publishers
   - `۲۵ ؋`: رژی هیت گازدار || Hit کد T3z9 کابل | وطن مارکت از ۲۵ ؋ ۱۷ % انرژی هیت گازدار || Hit کد T3z9 کابل | وطن م ([source](https://4sough.com/))
   - `1,200 ؋`: آخرین آگهی‌ها افزودن به علاقه‌مندی 48 بازدید هرات 1,200 ؋ ادکلن وننو از برند فرنچ اونیو | خرید عطر یونیسکس ([source](https://bazzaregolbahar.com/))
   - `۱۵۰ ؋`: قلیان شمش برنج کارینو ۴٬۱۵۰ ؋ ۴٬۵۰۰ ≈ $63.12 USD اندروید ۸۰۰ ؋ ([source](https://yaktabazar.com/af))
+  - `100 ؋`: Sunshine Egg 100 ؋ Add to cart Egg with Tomato Sause 120 ؋ Add to cart ([source](https://kaboorarestaurant.com/shop/))
+  - `؋250`: Pizza Yemek Special Pizza ؋250 Add Chicken Pizza ؋200 Add Beef Pizza ؋200 ([source](https://loqma.af/restaurants/yemek-fast-food))
   - Also found written as `افغانی`: `۵۵۰ افغانی` ([source](https://da.azadiradio.com/a/33907905.html)), `افغانی ۶۶.۸۹` ([source](https://pajhwok.com/fa/)), `افغانی ۶۶.۳۷` ([source](https://pajhwok.com/fa/2026/11/22/cattle-farm-in1-jawzjan-1an-opportunity-for-employment-and-economic-support-for-women-in-need/))
   - Also found written as `afs`: `89 afs` ([source](https://pajhwok.com/2026/10/10/diesel-petrol-prices-fall-in-kabul/)), `78 afs` ([source](https://pajhwok.com/2026/11/28/gold-gas-prices-up-petrol-diesel-rates-down-in-kabul/)), `2,600 afs` ([source](https://pajhwok.com/2026/11/21/petrol-sugar-rice-prices-fall-in-kabul/))
   - Also found written as `AFN`: `2026 AFN` ([source](https://pajhwok.com/2026/10/10/diesel-petrol-prices-fall-in-kabul/)), `110 AFN` ([source](https://www.roshan.af/)), `2026 AFN` ([source](https://pajhwok.com/2026/11/28/gold-gas-prices-up-petrol-diesel-rates-down-in-kabul/))
@@ -474,6 +479,10 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `Afl. 500`: roba unanimemente ley pa brinda sosten mensual di Afl. 500 na mayornan di mucha cu necesidad di cuido intensiv ([source](https://www.bondia.com/sector-cultural-di-aruba-tin-potencial-economico-pero-ta-enfrenta-limitacionnan-financiero-y-structural/))
   - `Afl.111.8`: vo comercial na Aruba por duna un balor agrega di Afl.111.8 miyon pa aña Reemplasando cierto importacion cu pr ([source](https://diario.aw/))
   - `Afl. 112`: upuesto supletorio 2026 ta proyecta un surplus di Afl. 112 miyon Bo por gusta tambe Resultado Lotto anochi pa ([source](https://24ora.com/resultado-lotto-merdia-pa-dia-03-di-december-2026/))
+- **AZM `manat`** (Azerbaijani Manat (1993–2006)): uncertain, 1 documents from 1 publishers
+  - `1 manat`: Əskinaslar 1 manat 10 manat 100 manat 500 manat 10000 manat 5 manat 50 manat ([source](https://web.archive.org/web/20031202225922/http://www.nba.az/az/currency/50000.shtml))
+  - Also found written as `млрд. манатов`: `23,9 млрд. манатов` ([source](https://news.day.az/economy/21284.html))
+  - Also found written as `milyon manat`: `10222000,0 milyon manat` ([source](https://e-qanun.az/framework/5521))
 - **AZN `₼`** (Azerbaijani Manat): verified, 6 documents from 2 publishers
   - `10 ₼`: n bahaya Bahadan ucuza Filterlər Qiymət 89 1000 - 10 ₼ 0 0 rəy Simsiz qulaqlıq Samsung Galaxy Buds Core White ([source](https://www.bakuelectronics.az/kampaniyalar/samsungdan-aksesuar-modellerine-ozel-teklif))
   - `520.00 ₼`: məhsullar Təmir və tikinti Sizin üçün seçdik -42% 520.00 ₼ 899.99 ₼ Smartfon Xiaomi Redmi 15 8GB/256GB NFC Mid ([source](https://birmarket.az/))
@@ -583,6 +592,10 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `Nu 765`: read 1,734 views ESP education loan scheme faces Nu 765M gap; government rules out continuation The governmen ([source](https://kuenselonline.com/))
   - `Nu 127.50`: er 29, 2026 0 346 Latest News Pig Farmers Welcome Nu 127.50 Subsidy Top-Up, Seek Flexible Eligibility Rules Po ([source](https://businessbhutan.bt/))
   - `Nu. 364`: ct (GDP) increased from Nu 280 billion in 2023 to Nu. 364 billion, while hydropower generation capacity rose f ([source](https://thebhutanese.bt/out-migration-rising-youth-unemployment-challenge-13th-fyp-commitments-despite-progress/))
+- **BUK `K`** (Burmese Kyat): uncertain, 1 documents from 1 publishers
+  - `K 25`: 5 September 1987, 13th Waxing of Tawthalin 1349 BE, K 25 (Kyats twenty-five), K 35 ([source](https://www.burmalibrary.org/sites/burmalibrary.org/files/obl/docs3/87-09.txt))
+  - Also found written as `Kyats`: `40 Kyats` ([source](https://www.burmalibrary.org/sites/burmalibrary.org/files/obl/docs3/87-09.txt))
+  - Also found written as `kyats`: `90 kyats` ([source](https://www.burmalibrary.org/sites/burmalibrary.org/files/obl/docs3/87-09.txt)), `15 kyats` ([source](https://www.burmalibrary.org/sites/burmalibrary.org/files/obl/docs3/BPS88-11.pdf))
 - **BWP `P`** (Botswanan Pula): verified, 4 documents from 3 publishers
   - `P5.63`: award 2026 staff writer | 02 December 2026 Balopi P5.63m corruption case heads to High Court for trial Larona ([source](https://www.mmegi.bw/))
   - `P200`: ounterfeiting Mutilated Currency Notes and Coins P200 P100 P50 P20 P10 Markets Domestic Markets Money Market O ([source](https://www.bankofbotswana.bw/))
@@ -933,6 +946,9 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `1299 ₾`: & Dryer EU Plug თმის უნივერსალური სტაილერი -28% 1299 ₾ 1799 ₾ Dyson HS08 RdVe/Gd 1300W თმის დასახვევი -19% 16 ([source](https://extra.ge/))
   - `1839.00 ₾`: ი Jonr Cordless Vacuum ED 12 Lite დამატება - 20 % 1839.00 ₾ 2299.00 ₾ თვეში : 74 ₾ - დან ხელის მტვერსასრუტი Ti ([source](https://veli.store/category/teqnika/sivrcis-dasuftaveba/mtversasrutebi/khelis-mtversasrutebi/3070/))
   - Also found written as `ლარი`: `2.5902 ლარი` ([source](https://www.interpressnews.ge/ka/))
+- **GHC `¢`** (Ghanaian Cedi (1979–2007)): uncertain, 1 documents from 1 publishers
+  - `¢8`: Executive of the Junior Officers Mess is claiming ¢8 million from Arko of Space FM ([source](https://www.modernghana.com/entertainment/3757/2-musicians-for-court-for-breach-of-contract.html))
+  - Also found written as `cedis`: `17,500 cedis` ([source](https://www.ghanaweb.com/GhanaHomePage/business/Prices-of-petroleum-products-to-go-up-54739))
 - **GHS `GH₵`** (Ghanaian Cedi): verified, 6 documents from 4 publishers
   - `GH₵ 84`: 2MB - 32MB Phone - 1000mAH - Deep Blue 3.8 (1773) GH₵ 84 GH₵ 100 -16% Nokia Imported 105 4th Edition Dual Sim ([source](https://www.jumia.com.gh/phones-tablets/))
   - `GH₵550`: o reduce Ghana’s food import bill Gov’t allocates GH₵550m to build 10 modern storage centers to manage excess ([source](https://www.myjoyonline.com/business/))
@@ -1029,6 +1045,8 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `IS23.3`: first half of the year. These purchases absorbed IS23.3 billion in 1982, compared with IS13 billion the year b ([source](https://boi.org.il/media/fu5n05ya/pe_1.pdf))
   - `IS23.3`: the Bank of Israel. These purchases siphoned out IS23.3 billion in 1982, as against IS13 billion last year (t ([source](https://boi.org.il/media/y10o1snw/pe_3.pdf))
   - `IS54`: se of bank shares from the public, to the tune of IS54 billion, prevented a steeper drop in their value. The p ([source](https://boi.org.il/media/ctogqex0/pe_1.pdf))
+  - Also found written as `שקלים`: `4,500 שקלים` ([source](https://www.nli.org.il/he/newspapers/kolhair/1982/08/31/01/article/25.4))
+  - Also found written as `שקל`: `1 120 שקל` ([source](https://www.nli.org.il/he/newspapers/hairtlv/1983/03/25/01/article/84.1))
 - **ILS `₪`** (Israeli New Shekel, IL): verified, 6 documents from 4 publishers
   - `729 ₪`: שולבת צבעונית Epson EcoTank L3350 Wi-Fi בצבע שחור 729 ₪ מחיר באילת: 617 ₪ מחיר רגיל: 729 ₪ BLACK FRIDAY מקציף ([source](https://www.ivory.co.il/))
   - `280 ₪`: יל חשמלי Ninja AG653 Grill Max Pro (8) 4.0 החל מ- 280 ₪ משלוח חינם השוואת מחירים גריל + מעשנה חשמלי Ninja Wood ([source](https://www.zap.co.il/))
@@ -1209,6 +1227,10 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `88,999 ден.`: РОДРОМ ТЕХНОМАРКЕТ ГЕВГЕЛИЈА Откажи Редовна Цена: 88,999 ден. SMART цена: 59,991 ден. Откажи Опис SCREEN SIZE ([source](https://www.tehnomarket.com.mk/product/29394527/sony-xr-65x92kaep-65-4k-ultra-hd-smart-led-google-tv))
   - `11,999 ден.`: АЈМОНД ТЕХНОМАРКЕТ ГЕВГЕЛИЈА Откажи Редовна Цена: 11,999 ден. SMART цена: 8,999 ден. Откажи Опис CPU: Octa-cor ([source](https://www.tehnomarket.com.mk/product/29391949/doogee-n40-pro-black-quad-core-2ghz6gb128gbdual-sim16mp4x20mpa11go))
   - Also found written as `денари`: `20.000 денари` ([source](https://faktor.mk/)), `20.000 денари` ([source](https://faktor.mk/sonuvamemenuvame-po-osmi-pat-stopanska-banka-dodeluva-grantovi-vo-vkupna-vrednost-od-30000-evra-za-proekti-shto-pottiknuvaat-inkluzija))
+- **MKN `ден.`** (Macedonian Denar (1992–1993)): uncertain, 1 documents from 1 publishers
+  - `113 ден`: компензација по 113 ден/кгр. за количини брашно тип 500 ([source](https://slvesnik.com.mk/Issues/7911ECF5CED14D89BCAD015DEE8DD4A3.pdf))
+  - Also found written as `денари`: `25.000 денари` ([source](https://slvesnik.com.mk/Issues/7911ECF5CED14D89BCAD015DEE8DD4A3.pdf))
+  - Also found written as `динари`: `48динари` ([source](https://slvesnik.com.mk/Issues/1839F44BED194B21A4F115A847550605.pdf))
 - **MLF `FM`** (Malian Franc): verified, 3 documents from 2 publishers
   - `448,5 FM`: 1981 a varie com..~e suit:!/ Moyenne 1975 1 us $ 448,5 FM 1976 us $ 497 ,0 1977 1 us $ 470,5 1978 1 us $ 418, ([source](https://downloads.unido.org/ot/48/03/4803895/10001-15000_11920.pdf))
   - `FM 2.98`: iry imports into Mali increased by almost 80%, to FM 2.98 billion, between 1979 and 1982. Only 8.6% of this in ([source](https://cgspace.cgiar.org/rest/bitstreams/9181d556-d194-4649-9f15-232a1e4d4e4c/retrieve))
@@ -1288,6 +1310,8 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `RM12`: o content ALL IT Hypermarket close EXTRA discount RM12 off with minimum spend of RM600 *Auto Applied EXTRA dis ([source](https://www.allithypermarket.com.my/))
   - `RM3,400`: es Corporate News 20h ago Six GLICs adopt higher RM3,400 living wage benchmark Letters 23h ago Helping Malaysi ([source](https://www.thestar.com.my/news/nation/2026/12/03/epf-40-achieve-basic-savings))
   - `RM12`: Hypermarket Skip to content close EXTRA discount RM12 off with minimum spend of RM600 *Auto Applied EXTRA dis ([source](https://www.allithypermarket.com.my/products/ocypus-gamma-a40-argb-digital-a40-argb-a40-4-heat-pipes-single-tower-air-cooler))
+- **MZM `MT`** (Mozambican Metical (1980–2006)): unchecked, 0 documents from 0 publishers
+  - Also found written as `meticais`: `812,163 meticais` ([source](https://web.archive.org/web/20041215134341/http://www.poptel.org.uk/mozambique-news/newsletter/aim250.html))
 - **MZN `MT`** (Mozambican Metical): verified, 4 documents from 3 publishers
   - `6.338,00 MT`: cultura, Pecuária, Caça e Silvicultura (Sector 1) 6.338,00 MT 6.688, 00 MT [1] Pesca marítima, industrial e se ([source](https://www.dlapiperafrica.com/pt/mozambique/insights/2025/Approval-of-New-Minimum-Wages-2025))
   - `5.5 MT`: Pré-Pago Tarifa por minuto (MT) Vodacom - Vodacom 5.5 MT/min Vodacom - Outra rede nacional 5.5 MT/min Voda ([source](https://www.vm.co.mz/artigo/tarifario-pre-pago))
@@ -1361,6 +1385,14 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `S/700`: Pensión 65 cobrarán el doble en 2027 y recibirán S/700 bimestral: presupuesto fue oficializado por Redacción ([source](https://rpp.pe/economia))
   - `S/ 200`: os meses Guadalupe Gamboa PLUS G Economía Bono de S/ 200: así podrás saber si estás en la lista de beneficiari ([source](https://gestion.pe/))
   - `S/140.000`: das entre 2020 y 2025 representaron una salida de S/140.000 millones, equivalente al 13% del PBI. Perú Maritza ([source](https://elcomercio.pe/economia/))
+- **PES `S/.`** (Peruvian Sol (1863–1965)): verified, 3 documents from 3 publishers
+  - `S/. 60,000`: SESENTA MIL CON 06/100 SOLES ORO ( S/. 60,000) menos los descuentos de Ley ([source](https://www.gob.pe/institucion/igp/normas-legales/377232-00066-igp-1982))
+  - `S/. 428,011`: veintiocho mil once millones de soles oro (S/. 428,011’) para proyectos de inversión ([source](https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/C1EBCAB7002D80B405257C20006DB3C9/$FILE/23350.pdf))
+  - `S/. 3`: TRES MILLONES DE SOLES ORO (S/. 3'000,000.00) en favor del Instituto Peruano del Deporte ([source](<http://sistemas.ipd.gob.pe/secgral/resolucionesIPD/1983/201-300-AD-1983%20(3)/262-AD-83.pdf>))
+- **PES `S/.`** (Peruvian Sol (1863–1965)): verified, 3 documents from 3 publishers
+  - `S/. 60,000`: SESENTA MIL CON 06/100 SOLES ORO ( S/. 60,000) menos los descuentos de Ley ([source](https://www.gob.pe/institucion/igp/normas-legales/377232-00066-igp-1982))
+  - `S/. 428,011`: veintiocho mil once millones de soles oro (S/. 428,011’) para proyectos de inversión ([source](https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/C1EBCAB7002D80B405257C20006DB3C9/$FILE/23350.pdf))
+  - `S/. 3`: TRES MILLONES DE SOLES ORO (S/. 3'000,000.00) en favor del Instituto Peruano del Deporte ([source](<http://sistemas.ipd.gob.pe/secgral/resolucionesIPD/1983/201-300-AD-1983%20(3)/262-AD-83.pdf>))
 - **PGK `K`** (Papua New Guinean Kina): verified, 5 documents from 2 publishers
   - `K750`: e bill for Haiveta December 4, 2026 Police to get K750 million December 4, 2026 ABG remains ‘committed’ to cau ([source](https://www.thenational.com.pg/))
   - `K864`: Shadow Treasurer questions: Two Government books, K864 million apart. Which one is the truth? by Scholar Kassa ([source](https://postcourier.com.pg/))
@@ -1439,15 +1471,16 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `руб. 04.12.2026,`: ыделит на реестр интернет-рекламы около 2,3 млрд руб. 04.12.2026, 19:47 Роскомнадзор в 2026–2028 годах выделит ([source](https://www.kommersant.ru/doc/9163795))
   - `руб. 22`: производителя бытовой техники Beko – на 2,2 млрд руб. 22 сентября ООО «СалютДевайсы» (SberDevices) подало иск ([source](https://www.vedomosti.ru/business/articles/2026/12/03/1417856-predstavitelstvo-belorusskogo-horizont))
   - `руб. 4`: обложения санкция составит 28 тыс. вместо 10 тыс. руб. 4 декабря 2026 18:30 Социальная сфера Какие выплаты сем ([source](https://base.garant.ru/))
-- **RWF `Frw`** (Rwandan Franc): verified, 6 documents from 7 publishers
+- **RWF `Frw`** (Rwandan Franc): verified, 6 documents from 8 publishers
   - `104 Frw`: 60 imaze ishinzwe MU RWANDA 4 DEC, 06:01 Miliyari 104 Frw zigiye gushorwa mu kubungabunga ubuzima bw’abaturiye ([source](https://www.kigalitoday.com/))
   - `890Frw`: kwirinda inkongi December 4, 2026 Arenga miliyoni 890Frw amaze kwishyurwa abaturage muri VUP December 4, 2026 ([source](https://umuseke.rw/))
   - `50 Frw`: x wa Jean Damascene Iradukunda wegukanye Miliyoni 50 Frw Perezida Macron yunamiye José Chameleone avuga ko yar ([source](https://inyarwanda.com/))
   - `Frw 7,796.3`: Budget Estimates The Government plans to allocate Frw 7,796.3 billion for the 2026/27 fiscal year, representin ([source](https://www.minecofin.gov.rw/news-detail/government-presents-budget-framework-centered-on-resilience-and-inclusion))
   - `Frw7,091,931`: An additional nine consumers received a combined Frw7,091,931 for invoices issued between July and September 2 ([source](https://www.ktpress.rw/?p=122594))
   - Also found written as `Rwf`: `Rwf40` ([source](https://www.newtimes.co.rw/business)), `Rwf137.5` ([source](https://www.ktpress.rw/)), `Rwf40` ([source](https://www.ktpress.rw/2026/12/rwanda-plans-over-500000-tonne-port-in-karongi-to-link-trade-with-drc/))
-  - Also found written as `FRW`: `500 FRW` ([source](https://www.mtn.co.rw/data-bundles-2/))
-  - Also found written as `amafaranga`: `amafaranga 83` ([source](https://igihe.com/mu-rwanda/article/ibiciro-bya-lisansi-byiyongereyeho-amafaranga-83))
+  - Also found written as `FRW`: `500 FRW` ([source](https://www.mtn.co.rw/data-bundles-2/)), `FRW 1,481.83` ([source](https://www.bnr.rw/documents/Weekly_Bulletin__09_November_2026.pdf)), `392.113.333.664 FRW` ([source](https://www.minijust.gov.rw/fileadmin/user_upload/Minijust/Official_gazettes_2/______________________2008_Official_Gazettes/Official_Gazette_no_Special_of_31.12.2008.pdf))
+  - Also found written as `amafaranga`: `amafaranga 83` ([source](https://igihe.com/mu-rwanda/article/ibiciro-bya-lisansi-byiyongereyeho-amafaranga-83)), `amafaranga 635.` ([source](https://www.kigalitoday.com/amakuru/mu-rwanda/article/igiciro-cya-lisansi-cyazamuwe-kugera-ku-2-938-frw))
+  - Also found written as `RWF`: `392.113.333.664 RWF` ([source](https://www.minijust.gov.rw/fileadmin/user_upload/Minijust/Official_gazettes_2/______________________2008_Official_Gazettes/Official_Gazette_no_Special_of_31.12.2008.pdf)), `RWF40` ([source](https://www.ktpress.rw/2026/04/personalised-taxis-public-transport-fares-to-remain-unchanged-as-petrol-prices-jump-nearly-28/)), `1000 RWF` ([source](https://bk.rw/personal/funds-transfers))
 - **SAR `ر.س.`** (Saudi Riyal): verified, 4 documents from 2 publishers
   - `200 ر.س`: ر أبحث عن متجر بالقرب منك توصيل مجاني عند الطلب بـ200 ر.س دعم على مدار الساعة والأسبوع دعم مخصص للإجابة على أس ([source](https://www.hnak.com/ar-sa))
   - `1600 ر.س`: تفيدة أجنبي مدة تنفيذ الخدمة يوم واحد رسوم الخدمة 1600 ر.س بدء الخدمة وصف الخدمة الاشتراطات والمتطلبات خطوات ا ([source](https://scbc.gov.sa/ar/eservices/details/28ec0251-7c16-4e12-fa06-08dd6ab9228a))
@@ -1512,6 +1545,9 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `Le500`: o create a Special Credit Facility to the tune of Le500 billion to support the production, procurement and dis ([source](https://politicosl.com/articles/sierra-leone-central-bank%E2%80%99s-measures-businesses))
   - `Le1,430,000.00`: million four hundred and thirty thousand Leones (Le1,430,000.00) … by the time I arrived at the scene my room ([source](https://awokonewspaper.sl/female-lt-complains-to-human-rights-commission-sexual-harassment-in-army/))
   - Also found written as `NLe`: `NLe13` ([source](https://sierraloaded.sl/)), `NLe24,109` ([source](https://sierraloaded.sl/business/leone-drops-to-3th-among-africas-currencies/)), `NLe2,500` ([source](https://sierraloaded.sl/lifestyle/how-much-does-it-cost-to-live-in-freetown/))
+- **SLL `Le`** (Sierra Leonean Leone (1964—2022)): uncertain, 2 documents from 2 publishers
+  - `Le 30`: Mining companies pay over Le 30bn as community development fund BUSINESS Sierra Leone ([source](https://www.awokonewspaper.sl/mining-companies-pay-over-le-30bn-as-community-development-fund/))
+  - `Le10,000`: increased from ten thousand Leones (Le10,000) to twelve thousand Leones (Le12,000) ([source](https://sierraloaded.sl/news/sierra-leone-government-announces-new-fuel-price/))
 - **SOS `S`** (Somali Shilling): unchecked, 0 documents from 0 publishers
   - Also found written as `SOS`: `28,118.33 SOS` ([source](https://intelpoint.co/?p=4766))
 - **SRD `SRD`** (Surinamese Dollar): verified, 5 documents from 4 publishers
@@ -1524,14 +1560,23 @@ Each example is a document I opened in which the symbol stands next to an amount
   - Also found written as `SR$`: `SR$2.271` ([source](https://dailyfuels.com/suriname/?lang=de))
 - **SSP `£`** (South Sudanese Pound): unchecked, 0 documents from 0 publishers
   - Also found written as `SSP`: `SSP 38.86` ([source](https://eyeradio.org/)), `SSP 38.86` ([source](https://eyeradio.org/korok-womens-savings-group-accumulates-ssp-38-86-million-to-improve-members-livelihoods/)), `SSP 50` ([source](https://www.radiotamazuj.org/en/news/article/opinion-a-licence-to-rule-south-sudans-election-fees-and-the-privatisation-of-democracy))
-- **STN `Dbs`** (São Tomé & Príncipe Dobra): verified, 6 documents from 4 publishers
+- **STD `Dbs`** (São Tomé & Príncipe Dobra (1977–2017)): verified, 5 documents from 4 publishers
+  - `Dbs3.000.000,00`: -Lote A: Dbs3.000.000,00(Três milhões de dobras); -Lote B: Dbs2.000.000,00(Doi ([source](https://www.telanon.info/anuncios/2015/01/15/18454/concurso-publico-internacional-2/))
+  - `17.853,14 Dbs`: ou seja, 17.853,14 Dbs/1USD em Abril contra 18.133,82 Dbs/1USD ([source](https://www.bcstp.st/Upload/Publicacoes/Sistuacao_Monetaria_Cambial/Boletim_Maio2014.pdf))
+  - `Dbs. 37.500,00`: Uma no valor nominal de Dbs. 37.500,00 (trinta e sete mi- lhões ([source](https://ministeriopublico.st/Docs/leis/DR.pdf))
+  - `Dbs. 100.000.000,00`: até ao limite de Dbs. 100.000.000,00 (cem milhões de dobras) ([source](https://ager.st/images/DL_26.pdf))
+  - `13.000 Dbs`: 19. Arroz sai de 13.000 Dbs para 23.500 Dbs 20. Implementação da ditadura ([source](https://www.telanon.info/sondagens/2015/11/29/20633/1-ano-de-governo-de-maioria-absoluta/))
+- **STN `Dbs`** (São Tomé & Príncipe Dobra): verified, 6 documents from 8 publishers
   - `Dbs 2.600`: ada ao exterior. Para este programa foram dotados Dbs 2.600 milhares o que representa 0,04% do total do OGE pa ([source](https://www2.camara.leg.br/saotomeeprincipe/diarios-da-an/xii-legislatura-8-11-22-a-8-11-26/ii-serie/5.a-sessao-legislativa/DAN15-IIS.pdf))
   - `Dbs 2.200,00`: ) 5% para os que auferem rendimentos superiores a Dbs 2.200,00 (duas mil e duzentas dobras) até Dbs.4.400,00 ( ([source](https://mirandalawfirm.com/download/1608/6b9365190e527e29b05e2b56c8948204/sao_tome_e_principe_noticias_do_direito_abril_de_2020.pdf))
   - `1000 Dbs`: ia equivale a 1 unidade da nova família: Exemplo: 1000 Dbs = 1 nDb 11. Como é feita a conversão da actual fa ([source](https://www.bcstp.st/Reforma_Monetaria))
   - `13,14 Dbs`: DAS Angola Belgica Espanha França Italia Portugal 13,14 Dbs p/ minuto Brazil Cabo Verde Canada EUA Guiné Biss ([source](https://www.unitel.st/tarifarios.php))
-  - `Dbs 2.136.609.000,00`: As Despesas de Funcionamento fixadas no valor de Dbs 2.136.609.000,00 (dois mil milhões, cento e trinta e sei ([source](https://www2.camara.leg.br/saotomeeprincipe/diarios-da-an/xi-legislatura-22-11-2018/ii-serie-a/5.a-sessao-legislativa/DAN016-IIS.pdf))
+  - `Dbs37,800,000,000.00`: equivale a aproximadamente Dbs: 18,000.00. Temos Dbs37,800,000,000.00/18,000 = USD: 2,100,000.00) O Governo venderá o a ([source](https://www.telanon.info/economia/2012/10/19/11586/arroz-do-japao-vai-ser-vendido-a-13-mil-e-quinhentas-dobras/))
   - Also found written as `dobras`: `37 dobras` ([source](https://forbesafricalusofona.com/?p=165841)), `21.92 dobras` ([source](https://www.riotimesonline.com/sao-tome-fuel-shortage-petrol-kerosene-2026/)), `182 dobras` ([source](https://www2.camara.leg.br/saotomeeprincipe/diarios-da-an/xii-legislatura-8-11-22-a-8-11-26/ii-serie/5.a-sessao-legislativa/DAN15-IIS.pdf))
-  - Also found written as `Db`: `29.500,00 Db` ([source](https://www.bcstp.st/Reforma_Monetaria))
+  - Also found written as `Db`: `29.500,00 Db` ([source](https://www.bcstp.st/Reforma_Monetaria)), `Db.100.000,00` ([source](https://www.bcstp.st/Bcstp/rm/brochura.pdf))
+  - Also found written as `Dobras`: `13.500 Dobras` ([source](https://www.telanon.info/economia/2012/10/19/11586/arroz-do-japao-vai-ser-vendido-a-13-mil-e-quinhentas-dobras/)), `1.000 Dobras` ([source](https://www.bcstp.st/Bcstp/rm/brochura.pdf))
+  - Also found written as `nDb`: `32, 321 nDb` ([source](https://www.bcstp.st/Bcstp/rm/Exemplos.pdf))
+  - Also found written as `Db.`: `Db.100.000,00` ([source](https://www.bcstp.st/Bcstp/rm/brochura.pdf)), `29.500,00 Db` ([source](https://www.bcstp.st/Reforma_Monetaria))
 - **SUR `руб`** (Soviet Rouble): uncertain, 2 documents from 2 publishers
   - `500 руб`: х и служащих достигла 442 руб., в 1947 г. - около 500 руб. вместо 339 руб. в 1940 г.. Таким образом, за 1941-1 ([source](https://vk.ru/@planned_economy-ussr-after-war))
   - `60 руб`: вляется це­ ной 1 кв. м ткани в рублях. 4800:80 — 60 руб. кв. м. 2. Цена 1 м ткани руб. 198.— при ширине 142 е ([source](https://digar.ee/arhiiv/en/download/218555))
@@ -1550,11 +1595,18 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `฿69`: e Cream) ไอติมงาดำพรีเมี่ยม ฿65 ไอติมโอวัลตินเฟลค ฿69 ไอติมมะพร้าวน้ำหอม ฿69 Copyright 2010-2026 Wongnai Media ([source](https://www.wongnai.com/delivery/businesses/2533713DF/order))
   - `฿6`: เพิ่มท็อปปิ้ง)2ชิ้น ฿6 ปีโป้(เพิ่มท็อปปิ้ง) 2ชิ้น ฿6 เจลลี่ป็อบ ฿20 ฟองนม ฿20 Copyright 2010-2026 Wongnai Medi ([source](https://www.wongnai.com/delivery/businesses/957459SZ/order))
   - Also found written as `บาท`: `300 บาท` ([source](https://www.thairath.co.th/money)), `2.62 บาท` ([source](https://www.thairath.co.th/money/investment/stocks/2976178)), `100 บาท` ([source](https://www.thairath.co.th/money/economics/thai_economics/2976197))
-- **TJS `SM`** (Tajikistani Somoni): unchecked, 0 documents from 0 publishers
-  - Also found written as `сомонӣ`: `сомонӣ 5` ([source](https://www.nbt.tj/)), `932,31 сомонӣ` ([source](https://asiaplus.news/tg/2026/12/04/subh-ba-hajr-tojikiston-yak-ruz-dar-tarih-zodruzi-shahsiyatho-vazi-havo-baroi-4-dekabri-soli-2026/)), `0.1123 сомонӣ` ([source](https://khovar.tj/))
+- **TJS `сомонӣ`** (Tajikistani Somoni): verified, 6 documents from 4 publishers
+  - `сомонӣ 5`: сабикаҳо, гр Нархи фуруш, сомонӣ Нархи бозхарид, сомонӣ 5 5651.40 5539.50 10 11180.89 10959.49 20 22228.36 217 ([source](https://www.nbt.tj/))
+  - `932,31 сомонӣ`: ва барои 10 рӯз Қурби расмӣ, 4 декабр 100 доллар 932,31 сомонӣ 1 000 рубл 112,30 сомонӣ $ Қурби асъор ва табд ([source](https://asiaplus.news/tg/2026/12/04/subh-ba-hajr-tojikiston-yak-ruz-dar-tarih-zodruzi-shahsiyatho-vazi-havo-baroi-4-dekabri-soli-2026/))
+  - `0.1123 сомонӣ`: борад 8:10 ҚУРБИ АСЪОР: 1 рубли русӣ аз 0.1010 то 0.1123 сомонӣ муқаррар гардидааст 8:05 ТАҚВИМИ АМИТ «ХОВАР»: ([source](https://khovar.tj/))
+  - `100 сомонӣ`: ё бо ҳадафҳои шахсӣ.” Бонки Миллӣ навиштааст, аз 100 сомонӣ пардохт 97 сомонӣ ба ҳисоби соҳибкор, 2 сомонӣ ба ([source](https://www.ozodi.org/a/sayfiddin-chi-guna-az-bozdoshtgoh-ba-jang-raft/33913242.html))
+  - `сомонӣ 36`: 0 300 2017 2018 2019 2020 2021 2022 2023 2024 млн сомонӣ 36 Сармоякунонии низоми суғурта ба зиёд гардидани дор ([source](https://nbt.tj/files/program/СТРАТЕГИЯ_tj.pdf))
   - Also found written as `с.`: `843,15 с.` ([source](https://alifshop.tj/?rs=alif.shop_redirekt)), `619 с.` ([source](https://alifshop.tj/product/vypryamitel-dyson-airstrait-straightener-ht01-1600-vt-rozovyy?sid=&position=15&s_type=main)), `50 с.` ([source](https://alifshop.tj/product/chehol-silikonovyy-unicase-dlya-airpods-pro-3-chernyy?sid=&position=9&s_type=main))
   - Also found written as `сомони`: `1, 5, 10, 20, 50, 100 сомони` ([source](https://www.nbt.tj/ru/news/650121/)), `13 сомони` ([source](https://toptj.com/news/2007/7/31/predlozheny_potolki_cen_na_stolichnykh_rynkakh)), `4,5 сомони` ([source](https://toptj.com/news/2007/11/30/novyy_vzljot_cen_obzor_smi))
   - Also found written as `TJS`: `200 TJS` ([source](https://www.tcell.tj/en/private-individuals/mobile-connection/877?categoryId=642))
+  - Also found written as `c.`: `212 000 c.` ([source](https://somon.tj/))
+  - Also found written as `Смн`: `25 Смн` ([source](https://www.ttl.tj/ru))
+  - Also found written as `смн.`: `37.00 смн.` ([source](https://ant.tj/))
 - **TMT `manat`** (Turkmenistani Manat): verified, 6 documents from 6 publishers
   - `200 manat`: anyşyga girizdi Dolanyşyga täze girizilen gymmaty 200 manat bolan polimer banknotyň ýüz tarapynda «Arkadag» bi ([source](https://www.cbt.tm/))
   - `10 manat`: öldürip tabşyran işgärlere her öldürilen it üçin 10 manat, her öldürilen pişik üçin 5 manat pul tölenýändigini ([source](https://www.azathabar.com/a/prezident-saparyndan-on-it-pisikler-oldurildi-turkmen-news/33908363.html))
@@ -1718,6 +1770,16 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `Sh. 48`: te land to applicants, who in return for a fee cf Sh. 48/- per acre may have the land mechanically cultivated ([source](https://digitallibrary.un.org/record/843718/files/A_3174--T_1205-EN.pdf))
   - `Sh. 1`: table ... 30% „ 8. On Ghee, Butter and Cheese ... Sh. 1/- per lb. 9. On Motor Cars, including Motor Bi- cycles ([source](https://libraryir.parliament.go.ke/bitstreams/3f8b3392-0a37-49fd-83b1-b31fe2a9365f/download))
   - Also found written as `Shs.`: `Shs. 60` ([source](https://libraryir.parliament.go.ke/bitstreams/3f8b3392-0a37-49fd-83b1-b31fe2a9365f/download)), `Shs. 84` ([source](https://digitallibrary.un.org/record/843718/files/A_3174--T_1205-EN.pdf))
+- **X-FIM-1860 `mk`** (Finnish markka (1860–1962)): uncertain, 1 documents from 1 publishers
+  - `72 000 mk`: ensimmäisessä eli kalleimmassa kuntaryhmässä 72 000 mk toisessa kuntaryhmässä 63 000 mk ja kolmann ([source](https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1956/347))
+  - Also found written as `markkaa`: `24 000 markkaa` ([source](https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1956/347))
+- **X-GM `ℳ`** (German gold mark): uncertain, 1 documents from 1 publishers
+  - `1,750,000 ℳ`: Raten zum Bau zweier Kreuzer II. Klaſſe: 1,750,000 ℳ;als erſte Rate zum Bau eines Kreuzers IV. Klaſ ([source](https://www.deutsche-digitale-bibliothek.de/newspaper/item/OJQDFP6DE5ODZRUIOKDFTYF4DHSSNC56))
+  - Also found written as `Mark`: `90 Mark` ([source](https://de.wikisource.org/wiki/M%C3%BCnzgesetz)), `50,000 Mark` ([source](https://www.deutsche-digitale-bibliothek.de/newspaper/item/OJQDFP6DE5ODZRUIOKDFTYF4DHSSNC56))
+  - Also found written as `Mk.`: `Mk. 3.25` ([source](https://www.deutsche-digitale-bibliothek.de/newspaper/item/G5SN2CAW4Y4N6V7RIFFZGN6BXUUBZZ7U))
+- **X-IDR-1946 `Rp`** (Indonesian rupiah (1946–1965)): uncertain, 1 documents from 1 publishers
+  - `Rp. 0.75`: kartupos bergambar (berwarna) dari harga Rp. 0.75 dan Rp. 0.50 DALAM PERSEDIAAN ([source](https://resolver.kb.nl/resolve?urn=ddd:010865611:mpeg21:a0079:ocr))
+  - Also found written as `rupiah`: `rupiah 1953` ([source](https://resolver.kb.nl/resolve?urn=ddd:010861439:mpeg21:a0001:ocr))
 - **X-NGP `£`** (Nigerian pound): verified, 3 documents from 3 publishers
   - `£5.8`: stimates for 1963-64 show that it will not exceed £5.8 million. The figures for 1962-63 and 1963-64 include ex ([source](https://nigeriareposit.nln.gov.ng/bitstreams/9d8b2299-0657-4390-9819-4e14c0b3b5bb/download))
   - `£10`: only E2.3 mil- lion in 1955/56 and slightly over £10 million in 1956/57 were chargeable to the new Federal de ([source](https://documents1.worldbank.org/curated/en/168411468099258074/pdf/multi0page.pdf))
@@ -1730,11 +1792,18 @@ Each example is a document I opened in which the symbol stands next to an amount
 - **X-PLM `Mp`** (Polish marka): unchecked, 0 documents from 0 publishers
   - Also found written as `mk`: `200 mk` ([source](https://api.sejm.gov.pl/eli/acts/DU/1922/319/text.pdf)), `500.000 mk` ([source](https://api.sejm.gov.pl/eli/acts/DU/1922/751/text.pdf)), `500 mk` ([source](https://api.sejm.gov.pl/eli/acts/DU/1922/316/text.pdf))
   - Also found written as `marek`: `marek 1` ([source](https://api.sejm.gov.pl/eli/acts/DU/1922/319/text.pdf)), `350.000.000.000 marek` ([source](https://api.sejm.gov.pl/eli/acts/DU/1922/751/text.pdf)), `50 marek` ([source](https://api.sejm.gov.pl/eli/acts/DU/1922/316/text.pdf))
+- **X-PM `ℳ`** (German Papiermark): uncertain, 1 documents from 1 publishers
+  - `37 500 ℳ`: Armenkollegiums beriefen, wurden 37 500 ℳ für den Erweiterungsbau der Station für Pflan ([source](https://www.deutsche-digitale-bibliothek.de/newspaper/item/LSXNKOGPUJE7FM2ZVIRECDQKPMK4I5AL?issuepage=2))
+  - Also found written as `Mk.`: `10 000 Mk.` ([source](https://www.deutsche-digitale-bibliothek.de/newspaper/item/LSXNKOGPUJE7FM2ZVIRECDQKPMK4I5AL?issuepage=2)), `300 000 Mk.` ([source](https://www.deutsche-digitale-bibliothek.de/newspaper/item/RVF5QPVZPMXQP5ZZCGBVHCILMG6FAYYM?issuepage=2))
+  - Also found written as `Mark`: `450 000 Mark` ([source](https://www.deutsche-digitale-bibliothek.de/newspaper/item/RVF5QPVZPMXQP5ZZCGBVHCILMG6FAYYM?issuepage=2))
+  - Also found written as `M.`: `66 400 M.` ([source](https://www.deutsche-digitale-bibliothek.de/newspaper/item/RVF5QPVZPMXQP5ZZCGBVHCILMG6FAYYM?issuepage=2))
 - **X-RM `ℛℳ`** (German Reichsmark): unchecked, 0 documents from 0 publishers
   - Also found written as `RM`: `500000 RM` ([source](https://bundesbank.de/resource/blob/607868/195d1b540a2053d42fe9f2b735835115/472B63F073F071307366337C94F8C870/das-papiergeld-im-deutschen-reich-data.pdf))
 - **X-SRP `£`** (Southern Rhodesian pound): uncertain, 2 documents from 2 publishers
   - `000.00 £`: 000.00 £400 000.00 £300 000.00 £200 000.00 £100 000.00 £ 0.00 1894 1895 1896 1897 1898 1899 1900 1901 1902 19 ([source](https://scholar.ufs.ac.za/server/api/core/bitstreams/6784c964-8f38-4070-bc70-71e0db0faba4/content))
   - `£5.8`: ted to increase from £h.4 million in 1956-1957 to £5.8 million in 1961- 1962, or over 31%. This increase while ([source](https://documents1.worldbank.org/curated/en/604101468345540068/pdf/multi-page.pdf))
+- **X-SYP-1948 `ل.س`** (Syrian Pound (1948–2025)): uncertain, 1 documents from 1 publishers
+  - `/1200/ ل.س`: أ‌- /1200/ ل.س ألف ومئتا ليرة سورية عن كل ساعة عمل في مراقبة امتحان ([source](https://archive.sana.sy/%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%A3%D8%B3%D8%AF-%D9%8A%D8%B5%D8%AF%D8%B1-%D8%AB%D9%84%D8%A7%D8%AB%D8%A9-%D9%85%D8%B1%D8%A7%D8%B3%D9%8A%D9%85-%D8%A8%D8%AA%D8%B9%D8%AF%D9%8A%D9%84/))
 - **XAF `FCFA`** (Central African CFA Franc, CM): verified, 3 documents from 2 publishers
   - `204,98 FCFA`: de l’État camerounais au litre de super passe de 204,98 FCFA en novembre à 51,87 FCFA en décembre 2026, soit ([source](https://www.investiraucameroun.com/))
   - `FCFA 100,000`: gions --> Régions Au Marché: Onion Prices Drop To FCFA 100,000/Bag Par 04 Dec 2026 08:16 Onion prices in Doual ([source](https://www.cameroon-tribune.cm/))
@@ -1915,6 +1984,8 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `R12.6`: TION CRISIS KZN’s poorest schools shortchanged by R12.6bn since 2016 By Nosiphiwe Nyangana and Rod Amner XENOB ([source](https://www.dailymaverick.co.za/))
   - `R10`: le the three directors also face maximum fines of R10-million each or 10 years in jail. Out of the court arena ([source](https://www.dailymaverick.co.za/article/2026-12-04-upl-suits-back-in-court-over-2021-cornubia-chemical-inferno/?dm_source=blocks-list-item&dm_medium=card-link&dm_campaign=inform&dm_position=15))
   - `R10.4`: d line). There is no way the City can afford the R10.4-billion SA Municipal Workers’ Union settlement for annu ([source](https://www.dailymaverick.co.za/article/2026-12-03-why-joburgs-credit-rating-was-downgraded-in-14-charts/?dm_source=blocks-list-item&dm_medium=card-link&dm_campaign=inform&dm_position=3))
+- **ZMK `K`** (Zambian Kwacha (1968–2012)): uncertain, 1 documents from 1 publishers
+  - `K4,846.27.`: Kwacha was weaker by 4.4 per cent against the United States Dollar, at K4,846.27. ([source](https://www.parliament.gov.zm/node/1441))
 - **ZMW `K`** (Zambian Kwacha): verified, 6 documents from 3 publishers
   - `K34.63,`: Energy Fuel prices surge as ERB raises petrol to K34.63, diesel to K38.18 per litre The Energy Regulation Boa ([source](https://www.zambiamonitor.com/))
   - `K38.18,`: e price of fuel has risen. Diesel is now fetching K38.18, up from K34.45, while petrol has gone up to K34.63 f ([source](https://diggers.news/))
@@ -1928,6 +1999,8 @@ Each example is a document I opened in which the symbol stands next to an amount
 - **ZRZ `Z`** (Zairean Zaire (1971–1993)): uncertain, 2 documents from 2 publishers
   - `50.000 Z`: e six mois à cinq ans et d’une amende de 5.000 à 50.000 Z. ou d’une de ces peines seulement, quiconque aura fr ([source](https://faolex.fao.org/docs/pdf/cng70291.pdf))
   - `48.600 Z`: bre 1982 portant respectivement 48.300, 48.400 et 48.600 Z, soit au total 145.300 Z. Le 21 juin 1982, le préve ([source](https://www.droitcongolais.info/EN/files/3.14.-arret-1984.pdf))
+  - Also found written as `zaïres`: `1.000,00 zaïres` ([source](https://www.leganet.be/Legislation/Droit%20Public/compta/OL.30.09.1978.htm))
+  - Also found written as `Zaïres`: `10.000 Zaïres` ([source](https://www.droitcongolais.info/files/231.04.86-Ordonnance-loi-du-5-avril-1986_droits-d-auteurs-et-droits-voisins.pdf))
 - **ZWD `Z$`** (Zimbabwean Dollar (1980–2006)): uncertain, 1 documents from 1 publishers
   - `Z$400`: d petrol prices went up at the weekend from about Z$400 000 ($1,60) per litre to between Z$600 000 and Z$650 0 ([source](https://mg.co.za/article/2006-08-08-zimbabwe-faces-further-fuel-woes))
 - **ZWG `ZiG`** (Zimbabwean Gold): verified, 3 documents from 2 publishers
@@ -1940,7 +2013,7 @@ Each example is a document I opened in which the symbol stands next to an amount
   - `ZWL$14.06`: MEWORK • Total revenues for 2019 are projected at ZWL$14.06 billion comprised of: • Tax revenue amounting ZWL$ ([source](https://cfuzim.org/wp-content/uploads/2019/08/budgetmid19.pdf))
   - Also found written as `ZWL`: `2018, ZWL` ([source](https://www.unicef.org/esa/media/6496/file/UNICEF-Zimbabwe-2020-Education-Budget-Brief.pdf)), `ZWL2,000` ([source](https://taxnews.ey.com/news/2020-1955))
 
-No example found yet (113): ADP `ptas.`, AED `⃃`, AFA `Af`, ARA `₳`, ARL `$L`, AZM `m`, BRB `Cr$`, BUK `K`, BYB `Br`, BYN `⃅`, BYR `Br`, CHF `Fr.`, CUC `$`, CUP `$`, GHC `₵`, GWE `$`, ILP `ל״י`, ILS `₪`, IRR `﷼`, KGS `⃀`, KPW `₩`, LVR `Lvr`, MKN `ден.`, MTP `£M`, MVR `Rf`, MVR `⃂`, MZE `$`, MZM `MT`, NLG `ƒ`, OMR `⃄`, PEI `I.`, PES `S/o`, PES `S/.`, RHD `$`, RUR `р.`, SAR `⃁`, SDD `د.س.`, SDG `ج.س.`, SLL `Le`, SOS `S`, SRG `ƒ`, SSP `£`, STD `Db`, SVC `₡`, TJS `SM`, TND `د.ت.`, TOP `T$`, TPE `$`, TRY `₺`, TRY `YTL`, TWD `$`, TZS `TSh`, USD `$`, VEF `Bs`, X-ATK `K`, X-ATS-1925 `S`, X-AUP `£`, X-BCF `F`, X-BRR `Rs$`, X-BSP `£`, X-BWAP `£`, X-BWID `BWI$`, X-CLP-1817 `$`, X-CNY-1914 `¥`, X-CNY-1948 `¥`, X-DZF `NF`, X-DZF-1848 `F`, X-EEM `EEM`, X-FIM-1860 `mk`, X-FJP `£`, X-FRF-1795 `F`, X-GBP-AU `£`, X-GBP-NZ `£`, X-GBP-ZA `£`, X-GHC-1965 `₵`, X-GHP `£`, X-GM `ℳ`, X-GMP `£`, X-GRD-1944 `₯`, X-HUP `P`, X-ICP `$`, X-IDR-1946 `Rp`, X-JMP `£`, X-KRY `圓`, X-LYP `£L`, X-MBBD `$`, X-MWP `£`, X-NFD `$`, X-NHF `Fr`, X-NIG `ƒ`, X-NZP `£`, X-OTL `L.T.`, X-PLM `Mp`, X-PM `ℳ`, X-RHP `£`, X-RM `ℛℳ`, X-RNP `£`, X-SYP-1948 `ل.س`, X-TNF `F`, X-TOP-1921 `£`, X-TWD-1946 `TW$`, X-USD-ZW `US$`, X-VES-2018 `Bs.S`, X-WSP `£`, X-ZAP `£`, X-ZMP `£`, X-ZWL-2009 `Z$`, X-ZWN `Z$`, XEU `₠`, YDD `£`, YER `﷼`, ZMK `K`, ZWR `Z$`
+No example found yet (97): ADP `ptas.`, AED `⃃`, ARA `₳`, ARL `$L`, BRB `Cr$`, BYB `Br`, BYN `⃅`, BYR `Br`, CHF `Fr.`, CUC `$`, CUP `$`, GWE `$`, ILP `ל״י`, ILS `₪`, IRR `﷼`, KGS `⃀`, KPW `₩`, LVR `Lvr`, MTP `£M`, MVR `Rf`, MVR `⃂`, MZE `$`, MZM `MT`, NLG `ƒ`, OMR `⃄`, PEI `I.`, RHD `$`, RUR `р.`, SAR `⃁`, SDD `د.س.`, SDG `ج.س.`, SOS `S`, SRG `ƒ`, SSP `£`, SVC `₡`, TND `د.ت.`, TOP `T$`, TPE `$`, TRY `₺`, TRY `YTL`, TWD `$`, TZS `TSh`, USD `$`, VEF `Bs`, X-ATK `K`, X-ATS-1925 `S`, X-AUP `£`, X-BCF `F`, X-BRR `Rs$`, X-BSP `£`, X-BWAP `£`, X-BWID `BWI$`, X-CLP-1817 `$`, X-CNY-1914 `¥`, X-CNY-1948 `元`, X-DZF `NF`, X-DZF-1848 `F`, X-EEM `EEM`, X-FJP `£`, X-FRF-1795 `F`, X-GBP-AU `£`, X-GBP-NZ `£`, X-GBP-ZA `£`, X-GHC-1965 `₵`, X-GHP `£`, X-GMP `£`, X-GRD-1944 `₯`, X-HUP `P`, X-ICP `$`, X-JMP `£`, X-KRY `圓`, X-LYP `£L`, X-MBBD `$`, X-MWP `£`, X-NFD `$`, X-NHF `Fr`, X-NIG `ƒ`, X-NZP `£`, X-OTL `L.T.`, X-PLM `Mp`, X-RHP `£`, X-RM `ℛℳ`, X-RNP `£`, X-TNF `F`, X-TOP-1921 `£`, X-TWD-1946 `TW$`, X-USD-ZW `US$`, X-VES-2018 `Bs.S`, X-WSP `£`, X-ZAP `£`, X-ZMP `£`, X-ZWL-2009 `Z$`, X-ZWN `Z$`, XEU `₠`, YDD `£`, YER `﷼`, ZWR `Z$`
 
 ## Extra sample values for symbols
 

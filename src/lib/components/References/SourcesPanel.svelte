@@ -295,6 +295,8 @@
 		if (!location.hash.startsWith('#source-') || !details) return;
 		query = '';
 		details.open = true;
+		// Drawn now, not at the toggle event, so the entry is there to scroll to.
+		open = true;
 		onopen?.();
 		const id = location.hash.slice(1);
 		const show = () => document.getElementById(id)?.scrollIntoView({ block: 'center' });
@@ -377,129 +379,131 @@
 
 <details class="sources" bind:this={details} ontoggle={toggle}>
 	<summary><span class="title">All sources</span></summary>
-	<div class="body">
-		<label class="search">
-			<span class="visually-hidden">Search sources</span>
-			<input
-				type="search"
-				bind:value={query}
-				placeholder="Search sources, e.g. “Ghana”, “ISO 4217”, “1958”, “price index”"
-				autocomplete="off"
-				spellcheck="false"
-			/>
-		</label>
-		<p class="count" aria-live="polite">
-			{total} unique source{total === 1 ? '' : 's'}, {citations} citation{citations === 1
-				? ''
-				: 's'}{query.trim() ? ` matching “${query.trim()}”` : ''}{#if !history}
-				· loading historical sources…{/if}
-		</p>
-		{#each filtered as group (group.id)}
-			<section>
-				<h3>{group.title}</h3>
-				<p class="blurb">{group.blurb}</p>
-				<ul>
-					{#each group.items as e (e.key)}
-						<li id="source-{e.key.replace(/[^a-z0-9]+/gi, '-')}">
-							{#if e.parts}
-								<p class="cite publisher">{e.name}</p>
-								<ul class="usages">
-									{#each e.parts as part (part.key)}
-										<li id="source-{part.key.replace(/[^a-z0-9]+/gi, '-')}">
-											<p class="usage">
-												{#each part.ref ? withoutAuthor(part.ref) : [] as run, i (i)}{@render runLink(
-														run
-													)}{/each}
-												{#if part.tier}<TierBadge tier={part.tier} subject={part.name}>
-														{@render sourceWhy(part)}
-													</TierBadge>{/if}
-											</p>
-											{#if part.tierNote}<p class="context part">
-													<CurrencyText text={part.tierNote} />
-												</p>{/if}
-											<p class="context part"><CurrencyText text={part.context} /></p>
-										</li>
-									{/each}
-								</ul>
-							{:else}
-								<p class="cite">
-									{#if e.ref}
-										{#each reference(e.ref) as run, i (i)}
-											{#if run.url}
-												<!-- External reference, not an app route. -->
-												<!-- eslint-disable svelte/no-navigation-without-resolve -->
-												<a href={run.url} target="_blank" rel="noopener noreferrer">
-													{#if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
-												</a>
-												<!-- eslint-enable svelte/no-navigation-without-resolve -->
-											{:else if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
-										{/each}
-									{:else if e.url}
-										<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-										<a href={e.url} target="_blank" rel="noopener noreferrer">{e.name}</a>
-									{:else}
-										{e.name}
-									{/if}
-									{#if e.tier}<TierBadge tier={e.tier} subject={e.name}>
-											{@render sourceWhy(e)}
-										</TierBadge>{/if}
-								</p>
-								{#each e.also ?? [] as extra, k (k)}
-									<p class="cite also">
-										See also {#each reference(extra) as run, i (i)}
-											{#if run.url}
-												<!-- External reference, not an app route. -->
-												<!-- eslint-disable svelte/no-navigation-without-resolve -->
-												<a
-													href={run.url}
-													target={run.url.startsWith('#') ? undefined : '_blank'}
-													rel="noopener noreferrer"
-												>
-													{#if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
-												</a>
-												<!-- eslint-enable svelte/no-navigation-without-resolve -->
-											{:else if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
-										{/each}
-									</p>
-								{/each}
-								{#if e.tierNote}<p class="context"><CurrencyText text={e.tierNote} /></p>{/if}
-								{#if e.usages}
-									{@const n = e.usages.reduce((k, u) => k + u.links.length, 0)}
-									<p class="context">
-										{e.usages.length} work{e.usages.length === 1 ? '' : 's'}, supporting {n} currency
-										change{n === 1 ? '' : 's'}{query.trim() ? ' (matching the search)' : ''}.
-									</p>
+	<!-- Drawn only while open: hundreds of entries, drawn again whenever the historical data
+	     arrives, which held up the page when the details of a currency asked for it. -->
+	{#if open}<div class="body">
+			<label class="search">
+				<span class="visually-hidden">Search sources</span>
+				<input
+					type="search"
+					bind:value={query}
+					placeholder="Search sources, e.g. “Ghana”, “ISO 4217”, “1958”, “price index”"
+					autocomplete="off"
+					spellcheck="false"
+				/>
+			</label>
+			<p class="count" aria-live="polite">
+				{total} unique source{total === 1 ? '' : 's'}, {citations} citation{citations === 1
+					? ''
+					: 's'}{query.trim() ? ` matching “${query.trim()}”` : ''}{#if !history}
+					· loading historical sources…{/if}
+			</p>
+			{#each filtered as group (group.id)}
+				<section>
+					<h3>{group.title}</h3>
+					<p class="blurb">{group.blurb}</p>
+					<ul>
+						{#each group.items as e (e.key)}
+							<li id="source-{e.key.replace(/[^a-z0-9]+/gi, '-')}">
+								{#if e.parts}
+									<p class="cite publisher">{e.name}</p>
 									<ul class="usages">
-										{#each e.usages as u (u.key)}
-											<li id="source-lineage-{u.key.replace(/[^a-z0-9]+/gi, '-')}">
+										{#each e.parts as part (part.key)}
+											<li id="source-{part.key.replace(/[^a-z0-9]+/gi, '-')}">
 												<p class="usage">
-													{@render title(u)}
-													{#each u.also as extra, k (k)}
-														<span class="see-also">
-															see also {#each reference(extra) as run, i (i)}{@render runLink(
-																	run
-																)}{/each}
-														</span>
-													{/each}
+													{#each part.ref ? withoutAuthor(part.ref) : [] as run, i (i)}{@render runLink(
+															run
+														)}{/each}
+													{#if part.tier}<TierBadge tier={part.tier} subject={part.name}>
+															{@render sourceWhy(part)}
+														</TierBadge>{/if}
 												</p>
-												{@render changes(u.links)}
+												{#if part.tierNote}<p class="context part">
+														<CurrencyText text={part.tierNote} />
+													</p>{/if}
+												<p class="context part"><CurrencyText text={part.context} /></p>
 											</li>
 										{/each}
 									</ul>
-								{:else if e.links}
-									{@render changes(e.links)}
 								{:else}
-									<p class="context"><CurrencyText text={e.context} /></p>
+									<p class="cite">
+										{#if e.ref}
+											{#each reference(e.ref) as run, i (i)}
+												{#if run.url}
+													<!-- External reference, not an app route. -->
+													<!-- eslint-disable svelte/no-navigation-without-resolve -->
+													<a href={run.url} target="_blank" rel="noopener noreferrer">
+														{#if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
+													</a>
+													<!-- eslint-enable svelte/no-navigation-without-resolve -->
+												{:else if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
+											{/each}
+										{:else if e.url}
+											<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+											<a href={e.url} target="_blank" rel="noopener noreferrer">{e.name}</a>
+										{:else}
+											{e.name}
+										{/if}
+										{#if e.tier}<TierBadge tier={e.tier} subject={e.name}>
+												{@render sourceWhy(e)}
+											</TierBadge>{/if}
+									</p>
+									{#each e.also ?? [] as extra, k (k)}
+										<p class="cite also">
+											See also {#each reference(extra) as run, i (i)}
+												{#if run.url}
+													<!-- External reference, not an app route. -->
+													<!-- eslint-disable svelte/no-navigation-without-resolve -->
+													<a
+														href={run.url}
+														target={run.url.startsWith('#') ? undefined : '_blank'}
+														rel="noopener noreferrer"
+													>
+														{#if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
+													</a>
+													<!-- eslint-enable svelte/no-navigation-without-resolve -->
+												{:else if run.italic}<i>{run.text}</i>{:else}{run.text}{/if}
+											{/each}
+										</p>
+									{/each}
+									{#if e.tierNote}<p class="context"><CurrencyText text={e.tierNote} /></p>{/if}
+									{#if e.usages}
+										{@const n = e.usages.reduce((k, u) => k + u.links.length, 0)}
+										<p class="context">
+											{e.usages.length} work{e.usages.length === 1 ? '' : 's'}, supporting {n} currency
+											change{n === 1 ? '' : 's'}{query.trim() ? ' (matching the search)' : ''}.
+										</p>
+										<ul class="usages">
+											{#each e.usages as u (u.key)}
+												<li id="source-lineage-{u.key.replace(/[^a-z0-9]+/gi, '-')}">
+													<p class="usage">
+														{@render title(u)}
+														{#each u.also as extra, k (k)}
+															<span class="see-also">
+																see also {#each reference(extra) as run, i (i)}{@render runLink(
+																		run
+																	)}{/each}
+															</span>
+														{/each}
+													</p>
+													{@render changes(u.links)}
+												</li>
+											{/each}
+										</ul>
+									{:else if e.links}
+										{@render changes(e.links)}
+									{:else}
+										<p class="context"><CurrencyText text={e.context} /></p>
+									{/if}
 								{/if}
-							{/if}
-						</li>
-					{/each}
-				</ul>
-			</section>
-		{:else}
-			<p class="empty">No sources match “{query}”.</p>
-		{/each}
-	</div>
+							</li>
+						{/each}
+					</ul>
+				</section>
+			{:else}
+				<p class="empty">No sources match “{query}”.</p>
+			{/each}
+		</div>{/if}
 </details>
 
 <style>

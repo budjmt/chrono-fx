@@ -247,7 +247,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   5. **What money buys across countries.** Both methods end at a market exchange rate, which undervalues money in poorer countries. The
      World Bank's purchasing power parities (`PA.NUS.PPP`, from 1990) could give a second figure for recent target years, and
      wages or GDP per person a "share of income" one. Either answers another question, so beside the result and not in place of it.
-  6. **Back to Rome (M5, opened 2026-12-05):** an unbroken chain to 211 BC, and which other ancient currencies and
+  6. **Back to Rome (M5, opened 2026-12-05):** an unbroken chain to 211 BCE, and which other ancient currencies and
      commodities to add. Its own list: [deep-history-backlog.md](deep-history-backlog.md).
   - **Decided against (2026-12-04): a dated list of reference currencies.** The hub only joins two rates and cancels out. Where its prices
     matter (through US prices), British ones move the result by 10% or less for the years sampled in 1820–1913 and up to 26% for 1938–2010,

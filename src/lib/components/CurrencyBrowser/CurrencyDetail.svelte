@@ -4,6 +4,7 @@
 		Currency,
 		CurrencyId,
 		CurrencySummary,
+		DenominationGroup,
 		Details,
 		History,
 		ImageCredit,
@@ -105,6 +106,12 @@
 	const unit = $derived(subdivisionNote(c));
 	const subunits = $derived(details?.subunits?.[c.id]);
 	const divided = $derived(dividedInto(c, subunits?.units, locale));
+	const denominations = $derived(details?.denominations?.[c.id]);
+	/** A group's heading: none for those in common use. */
+	const groupLabel = (g: DenominationGroup) =>
+		g.note ?? (g.use === 'rare' ? 'Rarely used' : g.use === 'past' ? 'Withdrawn' : undefined);
+	const articleUrl = (title: string) =>
+		`https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
 	const prices = $derived(summary && describeCoverage(summary.prices));
 	const fx = $derived(summary && describeCoverage(summary.fx));
 	const wikiUrl = $derived(
@@ -286,6 +293,23 @@
 						{#each divided as line (line)}<span>{line}</span>{/each}
 					</dd>
 				{/if}
+				{#each [['Banknotes', denominations?.banknotes, denominations?.banknoteArticle] as const, ['Coins', denominations?.coins, denominations?.coinArticle] as const] as [label, groups, about] (label)}
+					{#if groups?.length}
+						<dt>{label}</dt>
+						<dd class="denominations">
+							{#each groups as g, i (i)}
+								{@const heading = groupLabel(g)}
+								<span class:past={g.use === 'past'}>
+									{#if heading}<span class="group">{`${heading}: `}</span>{/if}{g.items.join(', ')}
+								</span>
+							{/each}
+							{#if about}<span class="more">
+									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+									<a href={articleUrl(about)} target="_blank" rel="noopener noreferrer">{about}</a>
+								</span>{/if}
+						</dd>
+					{/if}
+				{/each}
 				{#if summary?.predecessors}
 					<dt>Replaced</dt>
 					<dd>
@@ -433,6 +457,14 @@
 						{subunits.source?.citation ?? `Wikipedia, “${c.wiki}”`}
 					</a>{subunits.source ? '' : ' (infobox)'}.
 				</p>{/if}
+		{/if}
+		{#if denominations}
+			<h5>Banknotes and coins</h5>
+			<p>
+				Which are in use, rarely used or withdrawn:
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+				<a href={wikiUrl} target="_blank" rel="noopener noreferrer">Wikipedia, “{c.wiki}”</a> (infobox).
+			</p>
 		{/if}
 		<h5>Pictures and catalog</h5>
 		<ul class="credits">
@@ -736,6 +768,22 @@
 	}
 	.units span + span {
 		margin-top: 0.25rem;
+	}
+	.denominations > span {
+		display: block;
+	}
+	.denominations > span + span {
+		margin-top: 0.25rem;
+	}
+	.denominations .group {
+		display: inline;
+		color: var(--text-muted);
+	}
+	.denominations .past {
+		color: var(--text-muted);
+	}
+	.denominations .more {
+		font-size: 0.85em;
 	}
 	.era-code {
 		font-family: var(--mono);

@@ -45,6 +45,13 @@ export default defineConfig(({ mode }) => {
 					precompress: false,
 					strict: true
 				}),
+				prerender: {
+					// The sources list is drawn when its panel opens, which a link to an entry does
+					// (SourcesPanel's followHash): its entries aren't in the page until then.
+					handleMissingId: ({ id, message }) => {
+						if (!id.startsWith('source-')) throw new Error(message);
+					}
+				},
 				// GitHub Pages serves the site from /<repo>; the deploy job sets this.
 				...(!file && { paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` } }),
 				...(file && { output: { bundleStrategy: 'inline' } })
@@ -54,7 +61,9 @@ export default defineConfig(({ mode }) => {
 		...(file && {
 			build: {
 				assetsInlineLimit: (path: string) =>
-					path.endsWith('.woff2') || path.endsWith('icons.webp') ? true : undefined
+					path.endsWith('.woff2') || path.endsWith('icons.webp') || path.includes('/assets/flags/')
+						? true
+						: undefined
 			}
 		}),
 		test: {

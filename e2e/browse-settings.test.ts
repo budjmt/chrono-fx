@@ -75,6 +75,19 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(page.getByRole('button', { name: 'Browse currencies' })).toBeFocused();
 	});
 
+	test('a lineage link far down the list scrolls its card into view at once', async ({ page }) => {
+		await ready(page);
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('Rhodesian');
+		const rhd = dialog.getByRole('article', { name: 'Rhodesian Dollar' });
+		// Its successor is well past the cards drawn so far, whose heights are only estimated.
+		await rhd.getByRole('button', { name: 'ZWL-2009' }).click();
+		const zwl = dialog.locator('[data-id="X-ZWL-2009"]');
+		await expect(zwl).toBeFocused();
+		await expect(zwl).toBeInViewport({ ratio: 0.5 });
+	});
+
 	test('cards link to their lineage, their country and their details', async ({ page }) => {
 		await ready(page);
 		await page.getByRole('button', { name: 'Browse currencies' }).click();
@@ -147,6 +160,10 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(units).toContainText('Until 1970: 20 shillings (s), each of 12 pence (d)');
 		await expect(units).toContainText('Since 1971: 100 pence (p)');
 		await expect(dialog.getByRole('heading', { name: 'Sub-units' })).toBeVisible();
+		// Its banknotes, from the infobox: in common use, then rarely used.
+		const notes = dialog.locator('.denominations').first();
+		await expect(notes).toContainText('£5, £10, £20, £50');
+		await expect(notes).toContainText('Rarely used: £1, £100');
 	});
 
 	test('links reach cards not loaded yet, also after leaving the details', async ({ page }) => {

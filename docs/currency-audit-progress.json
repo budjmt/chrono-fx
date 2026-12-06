@@ -1,8 +1,8 @@
 {
 	"symbol_counts": {
-		"unchecked": 113,
-		"verified": 213,
-		"uncertain": 55
+		"unchecked": 97,
+		"verified": 217,
+		"uncertain": 67
 	},
 	"symbol_note": "Added on request: every country and symbol pair in the app catalogue needs three documents (original language preferred, never Wikipedia) with the symbol beside an amount. verified = 3 or more documents from 2 or more publishers, each opened; uncertain = 1 or more; unchecked = none found yet.",
 	"symbols": [
@@ -148,10 +148,26 @@
 			"symbol": "Af",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://digitalcommons.unomaha.edu/cgi/viewcontent.cgi?article=2260&context=kabultimes",
+					"written": "Af. 5,545,440",
+					"quote": "Contribution of the UnIted States Government $44,640,959 $92424 cr Af. 5,545,440 (using an average of Af. 60 per U.S. (Dol· lar)",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"afghanis": [
+					{
+						"url": "https://digitalcommons.unomaha.edu/cgi/viewcontent.cgi?article=2260&context=kabultimes",
+						"written": "1000 afghanis",
+						"quote": "the agreement prQvides that Afghanistan will pay 1000 afghanis '''monthly to each volunteer",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:AFN:؋",
@@ -162,7 +178,7 @@
 			"symbol": "؋",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 3,
+			"publishers": 6,
 			"examples": [
 				{
 					"url": "https://4sough.com/",
@@ -178,6 +194,24 @@
 					"url": "https://yaktabazar.com/af",
 					"written": "۱۵۰ ؋",
 					"quote": "قلیان شمش برنج کارینو ۴٬۱۵۰ ؋ ۴٬۵۰۰ ≈ $63.12 USD اندروید ۸۰۰ ؋",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://kaboorarestaurant.com/shop/",
+					"written": "100 ؋",
+					"quote": "Sunshine Egg 100 ؋ Add to cart Egg with Tomato Sause 120 ؋ Add to cart",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://loqma.af/restaurants/yemek-fast-food",
+					"written": "؋250",
+					"quote": "Pizza Yemek Special Pizza ؋250 Add Chicken Pizza ؋200 Add Beef Pizza ؋200",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://waasita.com/listing/%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%DB%8C%D8%A7%D8%A8%DB%8C-%D8%A2%D9%86%D9%84%D8%A7%DB%8C%D9%86/",
+					"written": "15,000؋",
+					"quote": "ژانویه 26, 2025 8:06 ق.ظکابل مشهور 15,000؋ بازار یابی آنلاین آموزش صفر تا صد",
 					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
 				}
 			],
@@ -756,18 +790,42 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:AZM:m",
+			"id": "symbol:AZM:manat",
 			"kind": "symbol",
 			"currency": "AZM",
 			"country": "AZ",
 			"name": "Azerbaijani Manat (1993–2006)",
-			"symbol": "m",
+			"symbol": "manat",
 			"used_until": null,
-			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://web.archive.org/web/20031202225922/http://www.nba.az/az/currency/50000.shtml",
+					"written": "1 manat",
+					"quote": "Əskinaslar 1 manat 10 manat 100 manat 500 manat 10000 manat 5 manat 50 manat",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"млрд. манатов": [
+					{
+						"url": "https://news.day.az/economy/21284.html",
+						"written": "23,9 млрд. манатов",
+						"quote": "вырос с 23,9 млрд. манатов до 24,4 млрд. манатов против 16,2 млрд. манатов",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				],
+				"milyon manat": [
+					{
+						"url": "https://e-qanun.az/framework/5521",
+						"written": "10222000,0 milyon manat",
+						"quote": "gəlirləri 10222000,0 milyon manat, xərcləri 11016000,0 milyon manat (o cümlədən",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:AZN:₼",
@@ -1635,10 +1693,40 @@
 			"symbol": "K",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.burmalibrary.org/sites/burmalibrary.org/files/obl/docs3/87-09.txt",
+					"written": "K 25",
+					"quote": "5 September 1987, 13th Waxing of Tawthalin 1349 BE, K 25 (Kyats twenty-five), K 35",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"Kyats": [
+					{
+						"url": "https://www.burmalibrary.org/sites/burmalibrary.org/files/obl/docs3/87-09.txt",
+						"written": "40 Kyats",
+						"quote": "Lamin Taya Clinic, Thamaing Rd. Junction Price 40 Kyats. Will be sent by V.P.P.",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				],
+				"kyats": [
+					{
+						"url": "https://www.burmalibrary.org/sites/burmalibrary.org/files/obl/docs3/87-09.txt",
+						"written": "90 kyats",
+						"quote": "two new banknotes in the denominations of 45 and 90 kyats respectively",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					},
+					{
+						"url": "https://www.burmalibrary.org/sites/burmalibrary.org/files/obl/docs3/BPS88-11.pdf",
+						"written": "15 kyats",
+						"quote": "With a monthly salary of 15 kyats, Maung Htin -- under the pen name Pho Wazira",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:BWP:P",
@@ -4399,18 +4487,34 @@
 			}
 		},
 		{
-			"id": "symbol:GHC:₵",
+			"id": "symbol:GHC:¢",
 			"kind": "symbol",
 			"currency": "GHC",
 			"country": "GH",
 			"name": "Ghanaian Cedi (1979–2007)",
-			"symbol": "₵",
+			"symbol": "¢",
 			"used_until": null,
-			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"in_page_samples": false,
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.modernghana.com/entertainment/3757/2-musicians-for-court-for-breach-of-contract.html",
+					"written": "¢8",
+					"quote": "Executive of the Junior Officers Mess is claiming ¢8 million from Arko of Space FM",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"cedis": [
+					{
+						"url": "https://www.ghanaweb.com/GhanaHomePage/business/Prices-of-petroleum-products-to-go-up-54739",
+						"written": "17,500 cedis",
+						"quote": "Ghana sold diesel at 17,500 cedis per gallon, Togo sold it at",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:GHS:GH₵",
@@ -5192,7 +5296,24 @@
 				}
 			],
 			"status": "uncertain",
-			"written_instead": {}
+			"written_instead": {
+				"שקלים": [
+					{
+						"url": "https://www.nli.org.il/he/newspapers/kolhair/1982/08/31/01/article/25.4",
+						"written": "4,500 שקלים",
+						"quote": "מנוי שנתי למאה סרטים: 4,500 שקלים. לחמישים סרטים: 3,000 שקלים",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				],
+				"שקל": [
+					{
+						"url": "https://www.nli.org.il/he/newspapers/hairtlv/1983/03/25/01/article/84.1",
+						"written": "1 120 שקל",
+						"quote": "U- 1 120 שקל הון והארץ קלאסי",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:ILS:IL:₪",
@@ -6816,10 +6937,34 @@
 			"symbol": "ден.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://slvesnik.com.mk/Issues/7911ECF5CED14D89BCAD015DEE8DD4A3.pdf",
+					"written": "113 ден",
+					"quote": "компензација по 113 ден/кгр. за количини брашно тип 500",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"денари": [
+					{
+						"url": "https://slvesnik.com.mk/Issues/7911ECF5CED14D89BCAD015DEE8DD4A3.pdf",
+						"written": "25.000 денари",
+						"quote": "Претплатата за 1992 година изнесува 25.000 денари. Овој број чини 2.000 денари.",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				],
+				"динари": [
+					{
+						"url": "https://slvesnik.com.mk/Issues/1839F44BED194B21A4F115A847550605.pdf",
+						"written": "48динари",
+						"quote": "колоните5и6семенуваатигласат:48динари44динари56динари50динари",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:MLF:FM",
@@ -7505,7 +7650,16 @@
 			"publishers": 0,
 			"examples": [],
 			"status": "unchecked",
-			"written_instead": {}
+			"written_instead": {
+				"meticais": [
+					{
+						"url": "https://web.archive.org/web/20041215134341/http://www.poptel.org.uk/mozambique-news/newsletter/aim250.html",
+						"written": "812,163 meticais",
+						"quote": "bring the minimum wage from the current figure of 812,163 meticais a month to 1,007,082 meticais",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:MZN:MT",
@@ -8170,17 +8324,36 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:PES:S/o",
+			"id": "symbol:PES:S/.",
 			"kind": "symbol",
 			"currency": "PES",
 			"country": "PE",
 			"name": "Peruvian Sol (1863–1965)",
-			"symbol": "S/o",
+			"symbol": "S/.",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://www.gob.pe/institucion/igp/normas-legales/377232-00066-igp-1982",
+					"written": "S/. 60,000",
+					"quote": "SESENTA MIL CON 06/100 SOLES ORO ( S/. 60,000) menos los descuentos de Ley",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/C1EBCAB7002D80B405257C20006DB3C9/$FILE/23350.pdf",
+					"written": "S/. 428,011",
+					"quote": "veintiocho mil once millones de soles oro (S/. 428,011’) para proyectos de inversión",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "http://sistemas.ipd.gob.pe/secgral/resolucionesIPD/1983/201-300-AD-1983%20(3)/262-AD-83.pdf",
+					"written": "S/. 3",
+					"quote": "TRES MILLONES DE SOLES ORO (S/. 3'000,000.00) en favor del Instituto Peruano del Deporte",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -8192,9 +8365,28 @@
 			"symbol": "S/.",
 			"used_until": 1930,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 3,
+			"examples": [
+				{
+					"url": "https://www.gob.pe/institucion/igp/normas-legales/377232-00066-igp-1982",
+					"written": "S/. 60,000",
+					"quote": "SESENTA MIL CON 06/100 SOLES ORO ( S/. 60,000) menos los descuentos de Ley",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/C1EBCAB7002D80B405257C20006DB3C9/$FILE/23350.pdf",
+					"written": "S/. 428,011",
+					"quote": "veintiocho mil once millones de soles oro (S/. 428,011’) para proyectos de inversión",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "http://sistemas.ipd.gob.pe/secgral/resolucionesIPD/1983/201-300-AD-1983%20(3)/262-AD-83.pdf",
+					"written": "S/. 3",
+					"quote": "TRES MILLONES DE SOLES ORO (S/. 3'000,000.00) en favor del Instituto Peruano del Deporte",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -8851,7 +9043,7 @@
 			"symbol": "Frw",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 7,
+			"publishers": 8,
 			"examples": [
 				{
 					"url": "https://www.kigalitoday.com/",
@@ -8909,6 +9101,16 @@
 						"written": "500 FRW",
 						"quote": "Data bundles 1.5GB 24 Hours 500 FRW 2.5GB 24 Hours 1,000 FRW",
 						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					},
+					{
+						"url": "https://www.bnr.rw/documents/Weekly_Bulletin__09_November_2026.pdf",
+						"written": "FRW 1,481.83",
+						"quote": ", 2026, the Rwandan Franc (FRW) was exchanged at FRW 1,481.83 per US dollar compared to FRW 1458.08 per US dol"
+					},
+					{
+						"url": "https://www.minijust.gov.rw/fileadmin/user_upload/Minijust/Official_gazettes_2/______________________2008_Official_Gazettes/Official_Gazette_no_Special_of_31.12.2008.pdf",
+						"written": "392.113.333.664 FRW",
+						"quote": "ANGA MAGANA ATANDATU NA MIRONGO ITANDATU N’ANE (392.113.333.664 FRW). Ibisobanuro birambuye byerekeye amafarang"
 					}
 				],
 				"amafaranga": [
@@ -8916,6 +9118,31 @@
 						"url": "https://igihe.com/mu-rwanda/article/ibiciro-bya-lisansi-byiyongereyeho-amafaranga-83",
 						"written": "amafaranga 83",
 						"quote": "Ibiciro bya lisansi byiyongereyeho amafaranga 83 U Rwanda By Ferdinand Maniraguha",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					},
+					{
+						"url": "https://www.kigalitoday.com/amakuru/mu-rwanda/article/igiciro-cya-lisansi-cyazamuwe-kugera-ku-2-938-frw",
+						"written": "amafaranga 635.",
+						"quote": "lisansi ivuye ku mafaranga 2,303 , ikaba yiyongereyeho amafaranga 635. Icyakora, Mazutu yo yagumye",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				],
+				"RWF": [
+					{
+						"url": "https://www.minijust.gov.rw/fileadmin/user_upload/Minijust/Official_gazettes_2/______________________2008_Official_Gazettes/Official_Gazette_no_Special_of_31.12.2008.pdf",
+						"written": "392.113.333.664 RWF",
+						"quote": "ND, SIX HUNDRED AND SIXTY FOUR RWANDAN FRANCS (392.113.333.664 RWF). Details of the tax and non tax revenue"
+					},
+					{
+						"url": "https://www.ktpress.rw/2026/04/personalised-taxis-public-transport-fares-to-remain-unchanged-as-petrol-prices-jump-nearly-28/",
+						"written": "RWF40",
+						"quote": "BNR GIVES GOVERNMENT RWF40BN DIVIDEND FROM ITS RWF137.5BN",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					},
+					{
+						"url": "https://bk.rw/personal/funds-transfers",
+						"written": "1000 RWF",
+						"quote": "Transfers to other banks via digital channels 1000 RWF Inward local transfers Free",
 						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
 					}
 				]
@@ -9444,9 +9671,22 @@
 			"symbol": "Le",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 2,
+			"examples": [
+				{
+					"url": "https://www.awokonewspaper.sl/mining-companies-pay-over-le-30bn-as-community-development-fund/",
+					"written": "Le 30",
+					"quote": "Mining companies pay over Le 30bn as community development fund BUSINESS Sierra Leone",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://sierraloaded.sl/news/sierra-leone-government-announces-new-fuel-price/",
+					"written": "Le10,000",
+					"quote": "increased from ten thousand Leones (Le10,000) to twelve thousand Leones (Le12,000)",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -9573,17 +9813,48 @@
 			}
 		},
 		{
-			"id": "symbol:STD:Db",
+			"id": "symbol:STD:Dbs",
 			"kind": "symbol",
 			"currency": "STD",
 			"country": "ST",
 			"name": "São Tomé & Príncipe Dobra (1977–2017)",
-			"symbol": "Db",
+			"symbol": "Dbs",
 			"used_until": null,
-			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"in_page_samples": false,
+			"publishers": 4,
+			"examples": [
+				{
+					"url": "https://www.telanon.info/anuncios/2015/01/15/18454/concurso-publico-internacional-2/",
+					"written": "Dbs3.000.000,00",
+					"quote": "-Lote A: Dbs3.000.000,00(Três milhões de dobras); -Lote B: Dbs2.000.000,00(Doi",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://www.bcstp.st/Upload/Publicacoes/Sistuacao_Monetaria_Cambial/Boletim_Maio2014.pdf",
+					"written": "17.853,14 Dbs",
+					"quote": "ou seja, 17.853,14 Dbs/1USD em Abril contra 18.133,82 Dbs/1USD",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://ministeriopublico.st/Docs/leis/DR.pdf",
+					"written": "Dbs. 37.500,00",
+					"quote": "Uma no valor nominal de Dbs. 37.500,00 (trinta e sete mi- lhões",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://ager.st/images/DL_26.pdf",
+					"written": "Dbs. 100.000.000,00",
+					"quote": "até ao limite de Dbs. 100.000.000,00 (cem milhões de dobras)",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				},
+				{
+					"url": "https://www.telanon.info/sondagens/2015/11/29/20633/1-ano-de-governo-de-maioria-absoluta/",
+					"written": "13.000 Dbs",
+					"quote": "19. Arroz sai de 13.000 Dbs para 23.500 Dbs 20. Implementação da ditadura",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "verified",
 			"written_instead": {}
 		},
 		{
@@ -9595,7 +9866,7 @@
 			"symbol": "Dbs",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 4,
+			"publishers": 8,
 			"examples": [
 				{
 					"url": "https://www2.camara.leg.br/saotomeeprincipe/diarios-da-an/xii-legislatura-8-11-22-a-8-11-26/ii-serie/5.a-sessao-legislativa/DAN15-IIS.pdf",
@@ -9618,14 +9889,14 @@
 					"quote": "DAS Angola Belgica Espanha França Italia Portugal 13,14 Dbs p/ minuto Brazil Cabo Verde Canada EUA Guiné Biss"
 				},
 				{
-					"url": "https://www2.camara.leg.br/saotomeeprincipe/diarios-da-an/xi-legislatura-22-11-2018/ii-serie-a/5.a-sessao-legislativa/DAN016-IIS.pdf",
-					"written": "Dbs 2.136.609.000,00",
-					"quote": "rados nas suas componentes seguintes: a) As Despesas de Funcionamento fixadas no valor de Dbs 2.136.609.000,00 (dois mil milhões, cento e trinta e seis milhões, seiscenta"
+					"url": "https://www.telanon.info/economia/2012/10/19/11586/arroz-do-japao-vai-ser-vendido-a-13-mil-e-quinhentas-dobras/",
+					"written": "Dbs37,800,000,000.00",
+					"quote": " equivale a aproximadamente Dbs: 18,000.00. Temos Dbs37,800,000,000.00/18,000 = USD: 2,100,000.00) O Governo venderá o a"
 				},
 				{
-					"url": "https://www.mirandalawfirm.com/download/1759/4875e4a9bdef214a34e4e63102e36a7a/sao_tome_e_principe_noticias_do_direito_setembro_de_2020.pdf",
-					"written": "25 Dbs",
-					"quote": "os anteriormente previstos. Os rendimentos até 2 SMFP estão sujeitos a uma taxa mínima de 25 Dbs. Ficam isentos de contribuição: a. Os rendimentos iguais ou"
+					"url": "https://cst.st/PT/pessoal/movel/internet-no-telemovel/netfone-pre-pago",
+					"written": "1,1 Dbs",
+					"quote": " Característica Valor Unidade de Taxação MB Preço 1,1 Dbs Dbs/MB Excedente 1,1 Dbs NETFONE DIÁRIO Caracterí"
 				}
 			],
 			"status": "verified",
@@ -9648,6 +9919,42 @@
 					}
 				],
 				"Db": [
+					{
+						"url": "https://www.bcstp.st/Reforma_Monetaria",
+						"written": "29.500,00 Db",
+						"quote": "deverá ser indicada da seguinte forma: 29,50 nDb. 29.500,00 Db. 16. O que acontecerá no dia 1 de Janeiro de 2018"
+					},
+					{
+						"url": "https://www.bcstp.st/Bcstp/rm/brochura.pdf",
+						"written": "Db.100.000,00",
+						"quote": " de S. Tomé e Príncipe 5 16. A nota de (Db.100.000,00) é a mais utilizada nas grandes transacções. Este"
+					}
+				],
+				"Dobras": [
+					{
+						"url": "https://www.telanon.info/economia/2012/10/19/11586/arroz-do-japao-vai-ser-vendido-a-13-mil-e-quinhentas-dobras/",
+						"written": "13.500 Dobras",
+						"quote": "19 de Outubro de 2012 at 13:05 Arroz ofertado por 13.500 Dobras/Kg, não estará muito caro??? Responder Anjo do Cé"
+					},
+					{
+						"url": "https://www.bcstp.st/Bcstp/rm/brochura.pdf",
+						"written": "1.000 Dobras",
+						"quote": " cuja nota de maior valor facial emitida foi a de 1.000 Dobras; em 1996 pelo Banco Central de São Tomé e Prínci"
+					}
+				],
+				"nDb": [
+					{
+						"url": "https://www.bcstp.st/Bcstp/rm/Exemplos.pdf",
+						"written": "32, 321 nDb",
+						"quote": "ito: 𝐷𝑏 32 321,00 1000 = 𝑛𝐷𝑏 32, 321 nDb 24,60 nDb 32,30  Converter a “Nova Família” para "
+					}
+				],
+				"Db.": [
+					{
+						"url": "https://www.bcstp.st/Bcstp/rm/brochura.pdf",
+						"written": "Db.100.000,00",
+						"quote": " de S. Tomé e Príncipe 5 16. A nota de (Db.100.000,00) é a mais utilizada nas grandes transacções. Este"
+					},
 					{
 						"url": "https://www.bcstp.st/Reforma_Monetaria",
 						"written": "29.500,00 Db",
@@ -9827,35 +10134,49 @@
 			}
 		},
 		{
-			"id": "symbol:TJS:SM",
+			"id": "symbol:TJS:сомонӣ",
 			"kind": "symbol",
 			"currency": "TJS",
 			"country": "TJ",
 			"name": "Tajikistani Somoni",
-			"symbol": "SM",
+			"symbol": "сомонӣ",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 4,
+			"examples": [
+				{
+					"url": "https://www.nbt.tj/",
+					"written": "сомонӣ 5",
+					"quote": "ченакии тиллои БМТ дар 07.12.2026 Ҳаҷми сабикаҳо, гр Нархи фуруш, сомонӣ Нархи бозхарид, сомонӣ 5 5651.40 5539.50 10 11180.89 10959.49 20 22228.36 21788.20 5"
+				},
+				{
+					"url": "https://asiaplus.news/tg/2026/12/04/subh-ba-hajr-tojikiston-yak-ruz-dar-tarih-zodruzi-shahsiyatho-vazi-havo-baroi-4-dekabri-soli-2026/",
+					"written": "932,31 сомонӣ",
+					"quote": "аво дар 38 шаҳри Тоҷикистон Имрӯз, фардо ва барои 10 рӯз Қурби расмӣ, 4 декабр 100 доллар 932,31 сомонӣ 1 000 рубл 112,30 сомонӣ $ Қурби асъор ва табдили маблағ Бо"
+				},
+				{
+					"url": "https://khovar.tj/",
+					"written": "0.1123 сомонӣ",
+					"quote": "ои Тоҷикистон борон ва барфи бошиддат меборад 8:10 ҚУРБИ АСЪОР: 1 рубли русӣ аз 0.1010 то 0.1123 сомонӣ муқаррар гардидааст 8:05 ТАҚВИМИ АМИТ «ХОВАР»: имрӯз 4 дека"
+				},
+				{
+					"url": "https://www.ozodi.org/a/sayfiddin-chi-guna-az-bozdoshtgoh-ba-jang-raft/33913242.html",
+					"written": "100 сомонӣ",
+					"quote": "ӣ месупорад: барои пардохти мол, хадамот ё бо ҳадафҳои шахсӣ.” Бонки Миллӣ навиштааст, аз 100 сомонӣ пардохт 97 сомонӣ ба ҳисоби соҳибкор, 2 сомонӣ барои молиёт"
+				},
+				{
+					"url": "https://nbt.tj/files/program/СТРАТЕГИЯ_tj.pdf",
+					"written": "сомонӣ 36",
+					"quote": "орӣ ва таҳлилҳои БМТ 0 50 100 150 200 250 300 2017 2018 2019 2020 2021 2022 2023 2024 млн сомонӣ 36 Сармоякунонии низоми суғурта ба зиёд гардидани дороиҳои он"
+				},
+				{
+					"url": "https://khovar.tj/2026/05/urbi-asor-1-dollari-ima-az-9-3567-to-9-3700-somon-mu-arrar-shudaast/",
+					"written": "9.3700 сомонӣ",
+					"quote": " ҚУРБИ АСЪОР: 1 доллари ИМА аз 9.3567 то 9.3700 сомонӣ муқаррар шудааст | АМИТ \"Ховар\" Тоҷикӣ Русский En"
+				}
+			],
+			"status": "verified",
 			"written_instead": {
-				"сомонӣ": [
-					{
-						"url": "https://www.nbt.tj/",
-						"written": "сомонӣ 5",
-						"quote": "ченакии тиллои БМТ дар 07.12.2026 Ҳаҷми сабикаҳо, гр Нархи фуруш, сомонӣ Нархи бозхарид, сомонӣ 5 5651.40 5539.50 10 11180.89 10959.49 20 22228.36 21788.20 5"
-					},
-					{
-						"url": "https://asiaplus.news/tg/2026/12/04/subh-ba-hajr-tojikiston-yak-ruz-dar-tarih-zodruzi-shahsiyatho-vazi-havo-baroi-4-dekabri-soli-2026/",
-						"written": "932,31 сомонӣ",
-						"quote": "аво дар 38 шаҳри Тоҷикистон Имрӯз, фардо ва барои 10 рӯз Қурби расмӣ, 4 декабр 100 доллар 932,31 сомонӣ 1 000 рубл 112,30 сомонӣ $ Қурби асъор ва табдили маблағ Бо"
-					},
-					{
-						"url": "https://khovar.tj/",
-						"written": "0.1123 сомонӣ",
-						"quote": "ои Тоҷикистон борон ва барфи бошиддат меборад 8:10 ҚУРБИ АСЪОР: 1 рубли русӣ аз 0.1010 то 0.1123 сомонӣ муқаррар гардидааст 8:05 ТАҚВИМИ АМИТ «ХОВАР»: имрӯз 4 дека"
-					}
-				],
 				"с.": [
 					{
 						"url": "https://alifshop.tj/?rs=alif.shop_redirekt",
@@ -9895,6 +10216,28 @@
 						"url": "https://www.tcell.tj/en/private-individuals/mobile-connection/877?categoryId=642",
 						"written": "200 TJS",
 						"quote": "alls within the network 300 SMS Across Tajikistan 200 TJS Monthly subscription fee *207*13# Plan activation"
+					}
+				],
+				"c.": [
+					{
+						"url": "https://somon.tj/",
+						"written": "212 000 c.",
+						"quote": "изнеса Отдам даром Zeekr, Li Auto, Tesla и другие 212 000 c. Changan Q05, 2026 Changan Q05, 2026 149 000 c. GA"
+					}
+				],
+				"Смн": [
+					{
+						"url": "https://www.ttl.tj/ru",
+						"written": "25 Смн",
+						"quote": "ная цена! Услуги ТТЛ-ТВ Интерактивное телевидение 25 Смн / месяц Общее количество каналов 165 HD каналы 52"
+					}
+				],
+				"смн.": [
+					{
+						"url": "https://ant.tj/",
+						"written": "37.00 смн.",
+						"quote": "Оборудование сдается в аренду 37.00 смн./мес. Подключить Подробнее Пакет “Стандартный”",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
 					}
 				]
 			}
@@ -11481,12 +11824,12 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-CNY-1948:¥",
+			"id": "symbol:X-CNY-1948:元",
 			"kind": "symbol",
 			"currency": "X-CNY-1948",
 			"country": "CN",
 			"name": "Renminbi (1948–1955)",
-			"symbol": "¥",
+			"symbol": "元",
 			"used_until": null,
 			"in_page_samples": false,
 			"publishers": 0,
@@ -11588,10 +11931,26 @@
 			"symbol": "mk",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1956/347",
+					"written": "72 000 mk",
+					"quote": "ensimmäisessä eli kalleimmassa kuntaryhmässä 72 000 mk toisessa kuntaryhmässä 63 000 mk ja kolmann",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"markkaa": [
+					{
+						"url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/1956/347",
+						"written": "24 000 markkaa",
+						"quote": "Eläkkeen perusosa on 24 000 markkaa vuodessa. Perusosa korotetaan, jos eläk",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-FJP:£",
@@ -11700,10 +12059,40 @@
 			"symbol": "ℳ",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/OJQDFP6DE5ODZRUIOKDFTYF4DHSSNC56",
+					"written": "1,750,000 ℳ",
+					"quote": "Raten zum Bau zweier Kreuzer II. Klaſſe: 1,750,000 ℳ;als erſte Rate zum Bau eines Kreuzers IV. Klaſ",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"Mark": [
+					{
+						"url": "https://de.wikisource.org/wiki/M%C3%BCnzgesetz",
+						"written": "90 Mark",
+						"quote": "900 Theile Silber und 100 Theile Kupfer, so daß 90 Mark in Silbermünzen 1 Pfund wiegen",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					},
+					{
+						"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/OJQDFP6DE5ODZRUIOKDFTYF4DHSSNC56",
+						"written": "50,000 Mark",
+						"quote": "Lebensverſicherungspolice über 50,000 Mark, welche ſich nebſt den bis zur Stunde",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				],
+				"Mk.": [
+					{
+						"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/G5SN2CAW4Y4N6V7RIFFZGN6BXUUBZZ7U",
+						"written": "Mk. 3.25",
+						"quote": "Bezugspreis vierteljährlich Mk. 3.25 K bei allen Poſtanſtalten des Deutſchen Reiches",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-GMP:£",
@@ -11770,10 +12159,26 @@
 			"symbol": "Rp",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://resolver.kb.nl/resolve?urn=ddd:010865611:mpeg21:a0079:ocr",
+					"written": "Rp. 0.75",
+					"quote": "kartupos bergambar (berwarna) dari harga Rp. 0.75 dan Rp. 0.50 DALAM PERSEDIAAN",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"rupiah": [
+					{
+						"url": "https://resolver.kb.nl/resolve?urn=ddd:010861439:mpeg21:a0001:ocr",
+						"written": "rupiah 1953",
+						"quote": "Deficit 1952 — 2,785 miljard rupiah 1953 — 2,068",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-JMP:£",
@@ -12048,10 +12453,48 @@
 			"symbol": "ℳ",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
-			"written_instead": {}
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/LSXNKOGPUJE7FM2ZVIRECDQKPMK4I5AL?issuepage=2",
+					"written": "37 500 ℳ",
+					"quote": "Armenkollegiums beriefen, wurden 37 500 ℳ für den Erweiterungsbau der Station für Pflan",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
+			"written_instead": {
+				"Mk.": [
+					{
+						"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/LSXNKOGPUJE7FM2ZVIRECDQKPMK4I5AL?issuepage=2",
+						"written": "10 000 Mk.",
+						"quote": "mit Geldſtrafe bis zu 10 000 Mk. beſtraft. Verarbeitete Milch.",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					},
+					{
+						"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/RVF5QPVZPMXQP5ZZCGBVHCILMG6FAYYM?issuepage=2",
+						"written": "300 000 Mk.",
+						"quote": "Schöne Milchziegen kosteten bis zu 300 000 Mk. Der Gemüsemarkt",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				],
+				"Mark": [
+					{
+						"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/RVF5QPVZPMXQP5ZZCGBVHCILMG6FAYYM?issuepage=2",
+						"written": "450 000 Mark",
+						"quote": "Preise bewegten sich zwischen 380 000 und 450 000 Mark, bei besonders schönen Tieren",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				],
+				"M.": [
+					{
+						"url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/RVF5QPVZPMXQP5ZZCGBVHCILMG6FAYYM?issuepage=2",
+						"written": "66 400 M.",
+						"quote": "in Brandversicherungssachen erhöht auf 66 400 M., bezw. 60 800 M. bezw. 59 200 «M.",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:X-RHP:£",
@@ -12137,9 +12580,16 @@
 			"symbol": "ل.س",
 			"used_until": null,
 			"in_page_samples": false,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://archive.sana.sy/%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%A3%D8%B3%D8%AF-%D9%8A%D8%B5%D8%AF%D8%B1-%D8%AB%D9%84%D8%A7%D8%AB%D8%A9-%D9%85%D8%B1%D8%A7%D8%B3%D9%8A%D9%85-%D8%A8%D8%AA%D8%B9%D8%AF%D9%8A%D9%84/",
+					"written": "/1200/ ل.س",
+					"quote": "أ‌- /1200/ ل.س ألف ومئتا ليرة سورية عن كل ساعة عمل في مراقبة امتحان",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -13795,9 +14245,16 @@
 			"symbol": "K",
 			"used_until": null,
 			"in_page_samples": true,
-			"publishers": 0,
-			"examples": [],
-			"status": "unchecked",
+			"publishers": 1,
+			"examples": [
+				{
+					"url": "https://www.parliament.gov.zm/node/1441",
+					"written": "K4,846.27.",
+					"quote": "Kwacha was weaker by 4.4 per cent against the United States Dollar, at K4,846.27.",
+					"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+				}
+			],
+			"status": "uncertain",
 			"written_instead": {}
 		},
 		{
@@ -13899,7 +14356,24 @@
 				}
 			],
 			"status": "uncertain",
-			"written_instead": {}
+			"written_instead": {
+				"zaïres": [
+					{
+						"url": "https://www.leganet.be/Legislation/Droit%20Public/compta/OL.30.09.1978.htm",
+						"written": "1.000,00 zaïres",
+						"quote": "dont la dépense totale dépasse 1.000,00 zaïres, sans excéder 3.000,00 zaïres sont",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				],
+				"Zaïres": [
+					{
+						"url": "https://www.droitcongolais.info/files/231.04.86-Ordonnance-loi-du-5-avril-1986_droits-d-auteurs-et-droits-voisins.pdf",
+						"written": "10.000 Zaïres",
+						"quote": "d’une amende de 5.000 à 10.000 Zaïres ou",
+						"via": "read in the user’s Chrome by a browser worker, not opened by the audit script"
+					}
+				]
+			}
 		},
 		{
 			"id": "symbol:ZWD:Z$",
@@ -14011,7 +14485,7 @@
 	],
 	"project": "ChronoFX currency image and data audit",
 	"source_page": "docs/currency-pictures.html",
-	"updated_at": "2026-12-05T17:18",
+	"updated_at": "2026-12-06T02:58",
 	"status": "complete",
 	"tracking_states": ["unchecked", "verified", "wrong", "uncertain"],
 	"total_items": 1393,

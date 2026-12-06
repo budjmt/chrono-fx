@@ -3,11 +3,22 @@ import type { Currency, CurrencyImage, ImageCredit } from '#lib/domain/types.js'
 /**
  * Where a currency's pictures (I4) come from at full size: current flags are flag-icons SVGs,
  * each loaded only when shown; the rest are Wikimedia Commons files. The single-file build can't
- * load sibling files, so there flags fall back to the icon sprite.
+ * load sibling files, so there a flag is the same flag on Commons (`fallback`), or where Commons
+ * has none it may show, flag-icons' own inlined (src/lib/assets/flags, written by build-catalog).
  */
 const FLAGS: Record<string, () => Promise<string>> =
 	import.meta.env.MODE === 'file'
-		? {}
+		? Object.fromEntries(
+				Object.entries(
+					import.meta.glob<string>('/src/lib/assets/flags/*.svg', {
+						query: '?url',
+						import: 'default'
+					})
+				).map(([path, load]) => [
+					path.replace('/src/lib/assets/flags/', '/node_modules/flag-icons/flags/4x3/'),
+					load
+				])
+			)
 		: import.meta.glob<string>('/node_modules/flag-icons/flags/4x3/*.svg', {
 				query: '?url',
 				import: 'default'

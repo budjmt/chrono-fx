@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick, untrack } from 'svelte';
+	import { flushSync, tick, untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { browse, DEFAULT_FILTERS, type BrowseFilters, type SortKey } from '#lib/data/browse.js';
 	import { COMMON, type CurrencyIndex } from '#lib/data/catalog.js';
@@ -122,31 +122,130 @@
 	/** On a phone the filters fold away under the search; elsewhere they always show. */
 	let filtersOpen = $state(false);
 
-	// ── Rendering in batches: a card costs ~1 ms, so draw a screenful, then more on scroll. ──
-	const PAGE = 24;
-	let limit = $state(PAGE);
-	let sentinel: HTMLElement | undefined = $state();
+	// ── Cards made as they come near. A card costs ~1 ms to make (several on a phone), so each
+	// currency has a light placeholder in the grid, and its card is made only within three
+	// screens of view, so it's there before it's scrolled to. Every card's place is there from
+	// the start: going to one far down (a lineage link, back from details) makes only the cards
+	// around it.
+	/**
+	 * Made on opening, before the placeholders can be seen: about a screenful, as the dialog fits
+	 * them (cards are at least 17rem wide and about 19rem tall), from 4 on a phone to 9 or so.
+	 */
+	function screenful() {
+		const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+		// The dialog's size (Dialog, wide), less its padding.
+		const width = Math.min(64 * rem, innerWidth - 2 * rem) - 2 * rem;
+		const height = Math.min(46 * rem, innerHeight);
+		const columns = Math.max(1, Math.floor(width / (17.75 * rem)));
+		return Math.min(12, columns * Math.ceil(height / (19 * rem)));
+	}
 	let grid: HTMLElement | undefined = $state();
-	// Compared by value: the filter controls are created again on leaving the details, and their
-	// bindings write the same filters back, which must not drop the cards already loaded.
-	const filterKey = $derived(JSON.stringify(f));
-	$effect(() => {
-		// A new search or filter starts again from the top.
-		void filterKey;
-		untrack(() => (limit = PAGE));
+	const made = new SvelteSet<CurrencyId>();
+	$effect.pre(() => {
+		// Opened at a currency's details: none yet, the grid is out of sight.
+		if (open && !detail)
+			untrack(() => results.slice(0, screenful()).forEach((c) => made.add(c.id)));
 	});
+	// A search or filter drops the cards it hides, so widening it again doesn't make them all
+	// at once.
 	$effect(() => {
-		if (!sentinel) return;
-		const io = new IntersectionObserver(
+		const ids = new Set(results.map((c) => c.id));
+		untrack(() => [...made].forEach((id) => ids.has(id) || made.delete(id)));
+	});
+	const slot = (id: CurrencyId | undefined) =>
+		id
+			? (grid?.querySelector<HTMLElement>(`[data-slot="${CSS.escape(id)}"]`) ?? undefined)
+			: undefined;
+	/** Make `id`'s card now, and return it. */
+	function make(id: CurrencyId | undefined) {
+		if (!id || !slot(id)) return undefined;
+		if (!made.has(id)) flushSync(() => made.add(id));
+		return slot(id)?.querySelector<HTMLElement>('[data-id]') ?? undefined;
+	}
+
+	/** Near the view, but not in it: made a few a frame, so scrolling stays smooth. */
+	// Bookkeeping only, never shown: no reactive set needed.
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
+	const due = new Set<CurrencyId>();
+	let observers: IntersectionObserver[] = [];
+	$effect(() => {
+		if (!grid) return;
+		// Measured against what scrolls (the dialog, not the window), so the margin counts.
+		const root = scroller();
+		const near = new IntersectionObserver(
 			(entries) => {
-				if (entries.some((e) => e.isIntersecting)) limit += PAGE * 2;
+				for (const e of entries) {
+					const id = (e.target as HTMLElement).dataset.slot as CurrencyId;
+					// Drawn while near; further off, skipped (see .grid > li).
+					e.target.classList.toggle('near', e.isIntersecting);
+					if (e.isIntersecting && !made.has(id)) due.add(id);
+					else due.delete(id);
+				}
+				if (due.size) makeSoon();
 			},
-			{ rootMargin: '600px 0px' }
+			{ root, rootMargin: '300% 0px' }
 		);
-		io.observe(sentinel);
-		return () => io.disconnect();
+		// In view: made at once, whatever the budget.
+		const inView = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries)
+					if (e.isIntersecting) made.add((e.target as HTMLElement).dataset.slot as CurrencyId);
+			},
+			{ root }
+		);
+		observers = [near, inView];
+		for (const li of grid.children) observers.forEach((o) => o.observe(li));
+		return () => {
+			observers.forEach((o) => o.disconnect());
+			observers = [];
+			due.clear();
+		};
 	});
-	const shown = $derived(results.slice(0, limit));
+	const watch = (li: HTMLElement) => {
+		observers.forEach((o) => o.observe(li));
+		return () => observers.forEach((o) => o.unobserve(li));
+	};
+
+	/** Work for when the browser has nothing else to do (Safari has no idle callbacks: a pause). */
+	const idle = (f: IdleRequestCallback): number =>
+		typeof requestIdleCallback === 'function'
+			? requestIdleCallback(f)
+			: window.setTimeout(() => f({ didTimeout: false, timeRemaining: () => 8 }), 100);
+	const stop = (handle: number) =>
+		typeof cancelIdleCallback === 'function' ? cancelIdleCallback(handle) : clearTimeout(handle);
+
+	/**
+	 * Then, while nothing else is happening, the rest in order: a scroll soon meets only cards
+	 * already made, never their skeletons.
+	 */
+	$effect(() => {
+		void results;
+		const list = grid;
+		if (!list || !open) return;
+		let handle = 0;
+		const fill = (deadline: IdleDeadline) => {
+			for (const li of list.querySelectorAll<HTMLElement>(':scope > li.slot')) {
+				if (deadline.timeRemaining() < 3) return void (handle = idle(fill));
+				flushSync(() => made.add(li.dataset.slot as CurrencyId));
+			}
+		};
+		handle = idle(fill);
+		return () => stop(handle);
+	});
+	let frameId = 0;
+	function makeSoon() {
+		frameId ||= requestAnimationFrame(() => {
+			frameId = 0;
+			// Within a few milliseconds a frame; the rest wait for the next.
+			const end = performance.now() + 6;
+			for (const id of due) {
+				due.delete(id);
+				if (!made.has(id)) flushSync(() => made.add(id));
+				if (performance.now() > end) break;
+			}
+			if (due.size) makeSoon();
+		});
+	}
 
 	/** A year box: blank or an integer; anything else is ignored. */
 	function year(v: string): number | undefined {
@@ -158,7 +257,28 @@
 		f = { ...DEFAULT_FILTERS, query: f.query, sort: f.sort, desc: f.desc };
 	}
 
-	const scroller = () => grid?.closest<HTMLElement>('.body') ?? undefined;
+	/** What scrolls the grid: the dialog's body, or on a small screen the whole dialog. */
+	function scroller(): HTMLElement | undefined {
+		for (let e = grid?.parentElement; e; e = e.parentElement)
+			if (/auto|scroll/.test(getComputedStyle(e).overflowY)) return e;
+		return undefined;
+	}
+
+	const frame = () =>
+		new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+
+	/**
+	 * Bring `card` to the middle. The placeholders around it have an estimated height; once in
+	 * view they become cards of their real one and move it. Scroll again until it stays put.
+	 */
+	async function centre(card: HTMLElement) {
+		for (let i = 0; i < 6; i++) {
+			card.scrollIntoView({ block: 'center' });
+			const top = card.getBoundingClientRect().top;
+			await frame();
+			if (!card.isConnected || Math.abs(card.getBoundingClientRect().top - top) < 1) return;
+		}
+	}
 
 	/** Show `id`'s card: clear filters that hide it, scroll to it and flash it. */
 	async function jump(id: CurrencyId) {
@@ -167,13 +287,10 @@
 		leaveDetails();
 		if (!results.some((c) => c.id === id)) f = { ...DEFAULT_FILTERS, sort: f.sort, desc: f.desc };
 		await tick();
-		const i = results.findIndex((c) => c.id === id);
-		if (i >= limit) limit = i + PAGE;
-		await tick();
-		const card = grid?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
+		const card = make(id);
 		if (!card) return;
-		card.scrollIntoView({ block: 'center' });
 		card.focus({ preventScroll: true });
+		await centre(card);
 		card.classList.remove('flash');
 		void card.offsetWidth;
 		card.classList.add('flash');
@@ -243,6 +360,27 @@
 	function closed() {
 		layer.pop();
 		trail = [];
+		savedScroll = 0;
+		tearDown();
+	}
+
+	/**
+	 * Closing: the cards are taken down a few at a time when the browser is idle, not all at once
+	 * as the dialog closes, which held it on screen (the dialog keeps them till then). Reopened
+	 * before that's done, it keeps those still up.
+	 */
+	let tearing = $state(false);
+	function tearDown() {
+		tearing = true;
+		const step = (deadline: IdleDeadline) => {
+			if (open) return void (tearing = false);
+			for (const id of [...made]) {
+				if (deadline.timeRemaining() < 3) return void idle(step);
+				flushSync(() => made.delete(id));
+			}
+			tearing = false;
+		};
+		idle(step);
 	}
 	/** Back to the grid, from details opened anywhere along the trail. */
 	function leaveDetails() {
@@ -280,19 +418,23 @@
 
 	async function toGrid() {
 		const id = origin ?? view;
-		// The card may be past the cards shown so far (details opened from the main screen).
-		const i = results.findIndex((c) => c.id === id);
-		if (i >= limit) limit = i + PAGE;
 		await tick();
 		const box = scroller();
 		box?.scrollTo({ top: savedScroll });
-		const card = grid?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id ?? '')}"]`);
+		// Not made yet if the details were opened from the main screen.
+		const card = make(id);
 		// Where the list was, unless that doesn't show the card just viewed (details opened from
 		// the main screen, or the dialog reopened): then bring the card to the middle.
 		if (card && box) {
 			const r = card.getBoundingClientRect();
 			const v = box.getBoundingClientRect();
-			if (r.top < v.top || r.bottom > v.bottom) card.scrollIntoView({ block: 'center' });
+			if (r.top < v.top || r.bottom > v.bottom) {
+				card
+					.querySelector<HTMLElement>('button[aria-label^="Details"]')
+					?.focus({ preventScroll: true });
+				await centre(card);
+				return;
+			}
 		}
 		card
 			?.querySelector<HTMLElement>('button[aria-label^="Details"]')
@@ -472,6 +614,7 @@
 		? 'Details'
 		: `${results.length} ${results.length === 1 ? 'currency' : 'currencies'}`}
 	wide
+	keep={tearing}
 	bind:open
 	header={viewed ? undefined : controls}
 	onclose={closed}
@@ -503,7 +646,9 @@
 			onretry={onretrydetails}
 		/>
 	{/if}
-	<div hidden={!!viewed}>
+	<!-- Kept laid out behind the details, not removed from the layout (display: none), so going
+	     back is quick. -->
+	<div class="cards" class:away={!!viewed}>
 		<!-- The count shows in the title bar; announced here as it changes. -->
 		<p class="visually-hidden" role="status">
 			{results.length}
@@ -521,33 +666,33 @@
 
 		{#if results.length}
 			<ul class="grid" bind:this={grid}>
-				{#each shown as c (c.id)}
-					<li>
-						<CurrencyCard
-							currency={c}
-							summary={summary?.currencies[c.id]}
-							loading={!summary && !summaryError}
-							{territoryNames}
-							{nameOf}
-							favorite={favorites.has(c.id)}
-							{selected}
-							{side}
-							onchoose={(s) => onchoose(s, c.id)}
-							onfavorite={() => prefs.toggleFavorite(c.id)}
-							ondetails={() => showDetails(c.id)}
-							onjump={jump}
-							onissuer={byIssuer}
-						/>
+				{#each results as c (c.id)}
+					<li
+						data-slot={c.id}
+						class:slot={!made.has(c.id)}
+						aria-hidden={made.has(c.id) ? undefined : 'true'}
+						{@attach watch}
+					>
+						{#if made.has(c.id)}
+							<CurrencyCard
+								currency={c}
+								summary={summary?.currencies[c.id]}
+								loading={!summary && !summaryError}
+								{territoryNames}
+								{nameOf}
+								favorite={favorites.has(c.id)}
+								{selected}
+								{side}
+								onchoose={(s) => onchoose(s, c.id)}
+								onfavorite={() => prefs.toggleFavorite(c.id)}
+								ondetails={() => showDetails(c.id)}
+								onjump={jump}
+								onissuer={byIssuer}
+							/>
+						{/if}
 					</li>
 				{/each}
 			</ul>
-			{#if limit < results.length}
-				<p class="more" bind:this={sentinel}>
-					<button type="button" onclick={() => (limit += PAGE * 2)}>
-						Show more ({results.length - limit} left)
-					</button>
-				</p>
-			{/if}
 		{:else}
 			<p class="empty">
 				No currencies match{f.query.trim() ? ` “${f.query.trim()}”` : ''}{active
@@ -785,24 +930,15 @@
 	.reset {
 		height: 2rem;
 		margin-left: auto;
+		font-size: 0.8rem;
+		color: var(--text-muted);
 		white-space: nowrap;
 	}
 	.reset:disabled {
 		opacity: 0.45;
 		cursor: default;
 	}
-	.reset,
 	.error button,
-	.more button {
-		padding: 0.35rem 0.7rem;
-		border: 1.5px solid var(--rule);
-		border-radius: var(--radius-sm);
-		background: var(--surface);
-		color: inherit;
-		font: inherit;
-		font-weight: 600;
-		cursor: pointer;
-	}
 	.status {
 		margin: 0 0 0.75rem;
 		font-size: 0.8rem;
@@ -819,18 +955,53 @@
 		padding: 0;
 		list-style: none;
 	}
+	/* Cards far from view skip layout and paint, so showing and hiding the grid with all its
+	   cards made stays quick; those within three screens (near) are drawn, so a quick scroll
+	   meets them ready. */
 	.grid > li {
-		/* Off-screen cards skip layout and paint until scrolled to. */
 		content-visibility: auto;
-		contain-intrinsic-size: auto 18rem;
+		contain-intrinsic-size: auto 19rem;
+	}
+	.grid > li:global(.near) {
+		content-visibility: visible;
+	}
+	/* A card not made yet, drawn as its skeleton: the header band, then bars where the name,
+	   tags and details go, and the two buttons. Backgrounds only, so a placeholder stays one
+	   element; and still: an animation on each of hundreds of them made opening the dialog
+	   several times slower. */
+	.grid > li.slot {
+		--bar: color-mix(in oklab, var(--text) 9%, var(--surface));
+		--b: linear-gradient(var(--bar), var(--bar));
+		/* Darker on the header band. */
+		--h: linear-gradient(var(--head-bar), var(--head-bar));
+		--head-bar: color-mix(in oklab, var(--text) 18%, var(--surface));
+		height: 19rem;
+		border: 1.5px solid var(--border);
+		border-top-width: 5px;
+		border-radius: var(--radius-sm);
+		background:
+			var(--h) 0.8rem 1.2rem / 2rem 1.2rem,
+			var(--h) 3.3rem 1.3rem / 4.5rem 1rem,
+			var(--b) 0.8rem 4.3rem / 55% 1.2rem,
+			var(--b) 0.8rem 6.2rem / 62% 0.95rem,
+			var(--b) 0.8rem 8rem / 78% 0.7rem,
+			var(--b) 0.8rem 9.5rem / 64% 0.7rem,
+			var(--b) 0.8rem 11rem / 72% 0.7rem,
+			var(--b) 0.8rem 12.5rem / 58% 0.7rem,
+			var(--b) 0.8rem calc(100% - 0.75rem) / calc(50% - 1.15rem) 2.1rem,
+			var(--b) calc(100% - 0.8rem) calc(100% - 0.75rem) / calc(50% - 1.15rem) 2.1rem,
+			linear-gradient(var(--bar), var(--bar)) 0 0 / 100% 3.4rem,
+			var(--surface);
+		background-repeat: no-repeat;
+	}
+	/* Out of sight and of the accessibility tree, its layout kept for coming back. */
+	.cards.away {
+		content-visibility: hidden;
+		contain-intrinsic-size: 0 0;
 	}
 	.grid :global(article:focus) {
 		outline: 3px solid var(--focus);
 		outline-offset: 2px;
-	}
-	.more {
-		margin: 1rem 0 0;
-		text-align: center;
 	}
 	@media (max-width: 43.99rem), (max-height: 30rem) {
 		.filters-toggle {

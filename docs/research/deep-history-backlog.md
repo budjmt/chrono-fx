@@ -1,6 +1,6 @@
 # Deep-history backlog: back to Rome (opened 2026-12-05)
 
-Goal: **an unbroken chain from today back to at least 211 BC** (the first denarius). For every year in that span,
+Goal: **an unbroken chain from today back to at least 211 BCE** (the first denarius). For every year in that span,
 at least one currency in the catalog is valid, and it converts to today by some method (cited links, prices, or a
 bullion bridge), with a rating. Every gap that remains is stated, not papered over.
 
@@ -20,18 +20,28 @@ yet checked**; each one needs its quote before it enters the data.
 
 ## 1. Engineering first (blocks everything before 1000)
 
-- [ ] **Years before 1000 and BC.** `Year` is a number, but several places assume four digits:
+- [ ] **Years before 1000 and BCE.** `Year` is a number, but several places assume four digits:
       `lineage.ts:18` (`^(\d{4})-…`), `catalog.ts:45` and `currency-links.ts:90` (the `(1817–1960)` suffix), URL
-      parsing of `fromYear`/`toYear`, the slider, and every formatter of a year. Decide the convention (astronomical
-      years internally, so 1 BC = 0 and 44 BC = −43; shown as "44 BC") and test the 1 BC → AD 1 boundary.
+      parsing of `fromYear`/`toYear`, the slider, and every formatter of a year. Convention: astronomical years
+      internally (1 BCE = 0, 44 BCE = −43). **Shown as BCE and CE (decided 2026-12-06), never BC and AD**: "44 BCE",
+      and "CE" only where a year could be misread (years below 1000, and ranges that cross zero: "211 BCE – 215 CE").
+      There is no year 0 on screen. Test the 1 BCE → 1 CE boundary.
 - [ ] **Sparse series.** `AnnualSeries` is a dense array with `null` gaps. Two thousand years of mostly empty values
-      is wasteful, and ancient data comes as points ("wheat at 8 drachmas an artaba, c. AD 150") or periods. Add
+      is wasteful, and ancient data comes as points ("wheat at 8 drachmas an artaba, c. 150 CE") or periods. Add
       anchor points with a span ("c. 150, ±25 years") and a rule for between them: interpolate, or refuse, with a rating.
 - [ ] **A rating below D: `E` (order of magnitude).** A Roman price converted to today is right to within a factor
       of 2 or 3 at best, and coarse conversions are acceptable (decided 2026-12-05) as long as they say so. Add `E` to
       `Tier`, with its own badge and wording, and show a range beside the figure ("about £15, between £8 and £25")
       where the sources give one. Everything marked (E) below is expected to rate `E`: a weight of metal and a few
       prices, not a series.
+  - **E must be clearly different from D (decided 2026-12-06),** not one more step on the same scale. D is a
+    figure that may be wrong; E is not a figure at all, only an order of magnitude. So E gets its own colour, fill
+    pattern and badge (the tiers already use both colour and pattern: `src/app.css` `--tier-*`, `.tier-fill-*`). The
+    result shows a range or "about", never a bare precise number, and its wording says it is an estimate to within
+    a few times.
+  - 'D' is used as "any" or "worst" in code (`browse.ts` `minTier`, `prefs.svelte.ts`, Settings "Show all
+    currencies", `CurrencyBrowser.svelte`, `converter.svelte.ts:349`). Each must become 'E' or be decided case by
+    case, or E currencies will be hidden or misfiled.
 - [ ] **Methods for deep time.** CPI chaining across 2,000 years means little. Add the bridges the spec plans
       (§6.1 `hub`, open question 2) as methods the user picks and the explanation names:
   - [ ] **Silver weight:** amount → grams of silver (the coin's or unit's content that year) → today's silver price.
@@ -116,21 +126,21 @@ denarius_, so the names carry through even where no legal ratio does.
 - [ ] **A high-inflation episode** (spec §6.4): prices in Egypt rose many times over the 3rd and 4th centuries
       (Rathbone). Same treatment as the modern ones: rated D, with stable years before.
 
-### 2.7 Denarius, 211 BC–AD 215
+### 2.7 Denarius, 211 BCE–215 CE
 
-- [ ] **Currency:** the denarius (c. 211 BC, 10 asses, retariffed to 16 c. 141 BC), the sestertius (¼ denarius,
+- [ ] **Currency:** the denarius (c. 211 BCE, 10 asses, retariffed to 16 c. 141 BCE), the sestertius (¼ denarius,
       the usual unit of account), the as; the aureus (25 denarii under Augustus). Sub-units for F10.
 - [ ] **Silver content by emperor:** Walker, _The Metrology of the Roman Silver Coinage_ (BAR, 1976–78); Butcher and
       Ponting, _The Metallurgy of Roman Silver Coinage_ (2014). Nero's reform (64) is the first big step.
 - [ ] **Prices:** wheat in Roman Egypt (Rathbone, "Prices and price formation in Roman Egypt", 2009); Duncan-Jones,
       _The Economy of the Roman Empire_ and _Money and Government in the Roman Empire_; Temin, _The Roman Market
-      Economy_ (2013); Harl, _Coinage in the Roman Economy, 300 BC to AD 700_ (1996). Points, D or range.
+      Economy_ (2013); Harl, _Coinage in the Roman Economy, 300 BCE to 700 CE_ (1996). Points, D or range.
 - [ ] **Wages:** legionary pay (225 denarii a year under Augustus, raised by Domitian and Severus), and Scheidel's
       wheat wages ("Real wages in early economies", _JESHO_ 2010).
 
 ### 2.8 Stretch: Roman bronze before the denarius
 
-- [ ] **Aes grave and the as** (early 3rd century BC). Thin data; only worth it if 2.7 is solid.
+- [ ] **Aes grave and the as** (early 3rd century BCE). Thin data; only worth it if 2.7 is solid.
 
 ## 3. Parallel chains (after the spine)
 
@@ -147,7 +157,7 @@ Each joins the spine by the bullion bridge and gives a second, independent line,
 | **Muscovite denga and kopek** (1534 reform)                                     | `X-RUE` (1704)                                                                                      | Mironov's prices                                                                                                                                                                                 | Low                                                                                         |
 | **Mughal rupee** (Sher Shah, 1540s)                                             | INR (1835): about the same weight of silver, so a bullion link                                      | Habib, _The Agrarian System of Mughal India_; the _Ain-i-Akbari_ (1595) price list                                                                                                               | Medium: takes INR back three centuries                                                      |
 | **Japanese ryō and mon** (Tokugawa, 1601)                                       | JPY at 1 yen = 1 ryō (New Currency Act, 1871)                                                       | Osaka rice prices; Miyamoto                                                                                                                                                                      | High: an exact legal ratio                                                                  |
-| **Chinese cash and tael** (wu zhu 118 BC, kaiyuan tongbao 621, Song paper 1024) | `X-CNT` (1843)                                                                                      | Peng Xinwei, _A Monetary History of China_ (rice prices by dynasty); von Glahn, _Fountain of Fortune_                                                                                            | Medium: a second chain to antiquity, by rice                                                |
+| **Chinese cash and tael** (wu zhu 118 BCE, kaiyuan tongbao 621, Song paper 1024) | `X-CNT` (1843)                                                                                      | Peng Xinwei, _A Monetary History of China_ (rice prices by dynasty); von Glahn, _Fountain of Fortune_                                                                                            | Medium: a second chain to antiquity, by rice                                                |
 | **Byzantine nomisma and hyperpyron** (to 1092, then to the 1350s)               | Venice (the ducat replaced it in the Levant)                                                        | Hendy; Morrisson and Cheynet                                                                                                                                                                     | Medium: joins 2.5 to the Venetian chain                                                     |
 | **Maria Theresa thaler** (1780 restrike; a Conventionsthaler of 1753)           | The Ethiopian birr (1945), and the Austro-Hungarian gulden (`X-AHG`, 2 gulden to the thaler; check) | Silver content fixed since 1780; rates to the birr and the rupee in Red Sea and Aden trade; Tschoegl, "Maria Theresa's thaler: a case of international money" (_Eastern Economic Journal_, 2001) | Medium: a trade coin used across Ethiopia, Arabia and East Africa into the mid-20th century |
 | **Islamic dinar and dirham** (Abd al-Malik's reform, 696–697)                   | the akçe, Mamluk and Safavid coins (`X-IRQ`)                                                        | Ashtor, _Histoire des prix et des salaires dans l'Orient médiéval_ (1969)                                                                                                                        | Low: hard to join to today                                                                  |
@@ -159,16 +169,16 @@ whether people ask about it.
 
 | Currency                                                   | Era                          | Data                                                                                                                                                                      | Verdict                                                                                               |
 | ---------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| **Athenian drachma** (6 obols; mina = 100, talent = 6,000) | c. 510–c. 100 BC             | Silver well known; wages and prices in Loomis, _Wages, Welfare Costs and Inflation in Classical Athens_ (1998); Scheidel's wheat wages                                    | **Add.** Asked about constantly (talents in the Bible and the histories); good data for 5th–4th c. BC |
-| **Babylonian silver shekel** (≈ 8.3 g; 60 to the mina)     | c. 2100–100 BC, by weight    | Laws of Eshnunna and of Hammurabi (prices and wages in silver and barley); the astronomical diaries' prices for Babylon, 385–61 BC (van der Spek et al., an open dataset) | **Add, by weight.** The longest and densest ancient price series there is                             |
-| **Persian daric and siglos**                               | c. 520–330 BC                | Weights known; ratio 20 sigloi to the daric                                                                                                                               | **Maybe:** joins the shekel and the drachma, little else                                              |
-| **Ptolemaic drachma** (silver, then copper)                | 305–30 BC                    | Copper inflation in the papyri; von Reden, _Money in Ptolemaic Egypt_ (2007)                                                                                              | **Maybe:** an inflation episode, hard units                                                           |
-| **Egyptian deben** (a weight of copper, later silver)      | New Kingdom, c. 1550–1070 BC | Janssen, _Commodity Prices from the Ramessid Period_ (1975), Deir el-Medina                                                                                               | **Maybe:** good prices, a unit of account rather than coin                                            |
-| **Lydian electrum stater**                                 | c. 630–550 BC                | The first coins; gold:silver mix varies                                                                                                                                   | **Maybe:** by weight of gold and silver (E)                                                           |
-| **Seleucid, Parthian and Sasanian drachms**                | 312 BC–AD 651                | Weights; few prices                                                                                                                                                       | **Maybe:** by silver weight, joined to the drachma (E)                                                |
-| **Carthaginian shekel; Celtic staters**                    | 4th–1st c. BC                | Few prices                                                                                                                                                                | **Maybe:** by weight (E)                                                                              |
-| **Mauryan and Kushan coins; Gupta dinar**                  | 3rd c. BC–6th c. AD          | Weights; prices rare                                                                                                                                                      | **Maybe:** by weight; joins the rupee chain (3) once it exists (E)                                    |
-| **Qin ban liang, Han wu zhu**                              | 221 BC on                    | Rice and grain prices in Peng                                                                                                                                             | **Add** as the start of the Chinese chain (3)                                                         |
+| **Athenian drachma** (6 obols; mina = 100, talent = 6,000) | c. 510–c. 100 BCE             | Silver well known; wages and prices in Loomis, _Wages, Welfare Costs and Inflation in Classical Athens_ (1998); Scheidel's wheat wages                                    | **Add.** Asked about constantly (talents in the Bible and the histories); good data for 5th–4th c. BCE |
+| **Babylonian silver shekel** (≈ 8.3 g; 60 to the mina)     | c. 2100–100 BCE, by weight    | Laws of Eshnunna and of Hammurabi (prices and wages in silver and barley); the astronomical diaries' prices for Babylon, 385–61 BCE (van der Spek et al., an open dataset) | **Add, by weight.** The longest and densest ancient price series there is                             |
+| **Persian daric and siglos**                               | c. 520–330 BCE                | Weights known; ratio 20 sigloi to the daric                                                                                                                               | **Maybe:** joins the shekel and the drachma, little else                                              |
+| **Ptolemaic drachma** (silver, then copper)                | 305–30 BCE                    | Copper inflation in the papyri; von Reden, _Money in Ptolemaic Egypt_ (2007)                                                                                              | **Maybe:** an inflation episode, hard units                                                           |
+| **Egyptian deben** (a weight of copper, later silver)      | New Kingdom, c. 1550–1070 BCE | Janssen, _Commodity Prices from the Ramessid Period_ (1975), Deir el-Medina                                                                                               | **Maybe:** good prices, a unit of account rather than coin                                            |
+| **Lydian electrum stater**                                 | c. 630–550 BCE                | The first coins; gold:silver mix varies                                                                                                                                   | **Maybe:** by weight of gold and silver (E)                                                           |
+| **Seleucid, Parthian and Sasanian drachms**                | 312 BCE–651 CE                | Weights; few prices                                                                                                                                                       | **Maybe:** by silver weight, joined to the drachma (E)                                                |
+| **Carthaginian shekel; Celtic staters**                    | 4th–1st c. BCE                | Few prices                                                                                                                                                                | **Maybe:** by weight (E)                                                                              |
+| **Mauryan and Kushan coins; Gupta dinar**                  | 3rd c. BCE–6th c. CE          | Weights; prices rare                                                                                                                                                      | **Maybe:** by weight; joins the rupee chain (3) once it exists (E)                                    |
+| **Qin ban liang, Han wu zhu**                              | 221 BCE on                    | Rice and grain prices in Peng                                                                                                                                             | **Add** as the start of the Chinese chain (3)                                                         |
 | **Aksumite gold**                                          | 3rd–7th c.                   | Very few prices                                                                                                                                                           | **Maybe:** by gold weight against the solidus (E)                                                     |
 
 ## 5. Commodities and commodity money (deferred 2026-12-05)
@@ -212,7 +222,7 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
 
 ## 6. Order of work
 
-1. §1 years before 1000 and BC; ranges; sparse series. Nothing ancient can ship without them.
+1. §1 years before 1000 and BCE; ranges; sparse series. Nothing ancient can ship without them.
 2. `XAU` and `XAG` (5.1), with the Bank of England's silver and gold prices and the gold:silver ratio: useful on
    their own, and the bullion bridge.
 3. 2.1: Clark's English index to 1209. Biggest gain for the least work.

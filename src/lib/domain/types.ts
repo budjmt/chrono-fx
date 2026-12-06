@@ -374,6 +374,28 @@ export interface CurrencySubunit {
 	use?: 'past' | 'never';
 }
 
+/**
+ * Coins or banknotes of one standing, as the infobox lists them: "$1, $5, $10", or "rarely
+ * used: $2", or "discontinued, but still legal tender: $500, $1,000".
+ */
+export interface DenominationGroup {
+	/** In common use, rarely used, or withdrawn (no longer issued, or demonetised). */
+	use: 'common' | 'rare' | 'past';
+	/** How the article puts it, when more than `use`: "Discontinued, but still legal tender". */
+	note?: string;
+	/** As written: "$1", "25¢ (quarter)", "1,000 som". */
+	items: string[];
+}
+
+/** A currency's coins and banknotes (scripts/data/denominations.ts). */
+export interface CurrencyDenominations {
+	banknotes?: DenominationGroup[];
+	coins?: DenominationGroup[];
+	/** Wikipedia articles about them: "Banknotes of the United States dollar". */
+	banknoteArticle?: string;
+	coinArticle?: string;
+}
+
 /** Longer context for the detail view (scripts/data/build-details.ts). */
 export interface Details {
 	version: string;
@@ -397,6 +419,8 @@ export interface Details {
 		CurrencyId,
 		{ units: CurrencySubunit[]; source?: { citation: string; url: string } }
 	>;
+	/** Coins and banknotes, current and past, as the infobox of its article lists them. */
+	denominations?: Record<CurrencyId, CurrencyDenominations>;
 }
 
 export interface Summary {

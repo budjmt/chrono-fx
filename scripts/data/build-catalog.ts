@@ -7,7 +7,7 @@
  *
  * Run: pnpm data:catalog
  */
-import { readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,6 +43,7 @@ import {
 import {
 	ARTICLES,
 	CITED_SYMBOLS,
+	FLAG_FILES,
 	SIGNS_SINCE,
 	SYMBOLS_BEFORE,
 	NOTATIONS,
@@ -630,6 +631,19 @@ function withdrawnTerritoryNames(used: Set<string>): Record<string, string> {
 	return out;
 }
 
+/** Flag-icons SVGs the single-file build inlines (pictures.svelte.ts): those with no fallback. */
+export const INLINE_FLAGS = resolve(root, 'src/lib/assets/flags');
+
+function writeInlineFlags(codes: string[]) {
+	const from = resolve(dirname(require.resolve('flag-icons/package.json')), 'flags/4x3');
+	rmSync(INLINE_FLAGS, { recursive: true, force: true });
+	mkdirSync(INLINE_FLAGS, { recursive: true });
+	for (const code of codes.sort()) {
+		const svg = resolve(from, `${code}.svg`);
+		if (existsSync(svg)) copyFileSync(svg, resolve(INLINE_FLAGS, `${code}.svg`));
+	}
+}
+
 const FLAG_ICONS_VERSION = (require('flag-icons/package.json') as { version: string }).version;
 
 /**
@@ -844,6 +858,11 @@ async function flagFallbacksAndSigns(
 	const flagFile = new Map<string, string>();
 	const statements = await flagStatements();
 	for (const code of codes) {
+		const chosen = FLAG_FILES[code];
+		if (chosen) {
+			flagFile.set(code, chosen);
+			continue;
+		}
 		// The flag in use now: open-ended, not deprecated; when several items carry the code (BY:
 		// Belarus and the Byelorussian SSR), the one adopted most recently, preferred rank first.
 		const open = statements
@@ -892,6 +911,9 @@ async function flagFallbacksAndSigns(
 		const credit = creditFor(file);
 		if (credit !== undefined) fallbacks.set(code, credit);
 	}
+	// Any left without one (FLAG_FILES covers those known): the single-file build inlines
+	// flag-icons' own, so a flag is never the sprite's blur.
+	writeInlineFlags([...codes].filter((c) => !fallbacks.has(c)));
 	const signs = new Map<string, NonNullable<Currency['sign']>>();
 	const drawn = new Map<string, string>();
 	for (const [id, s] of signFiles) {

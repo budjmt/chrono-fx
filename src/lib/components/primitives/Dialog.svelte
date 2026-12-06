@@ -12,6 +12,7 @@
 		open = $bindable(false),
 		wide = false,
 		fill = false,
+		keep = false,
 		onclose,
 		header,
 		children
@@ -24,6 +25,11 @@
 		wide?: boolean;
 		/** Nearly the whole screen, and the body doesn't scroll: it lays itself out to fit. */
 		fill?: boolean;
+		/**
+		 * Keep the content after closing, until this turns false: for content that is slow to
+		 * remove, taken down a little at a time rather than all at once as the dialog closes.
+		 */
+		keep?: boolean;
 		onclose?: () => void;
 		/** Controls under the title that stay put while the body scrolls. */
 		header?: Snippet;
@@ -67,7 +73,7 @@
 		</header>
 		{#if header}<div class="controls">{@render header()}</div>{/if}
 		<div class="body">
-			{#if open}{@render children()}{/if}
+			{#if open || keep}{@render children()}{/if}
 		</div>
 	</div>
 </dialog>

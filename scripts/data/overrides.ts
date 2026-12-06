@@ -1122,6 +1122,19 @@ export const CURRENCY_IMAGES: Record<
 export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']);
 
 /**
+ * The Commons file of a current flag (flag-icons code) where Wikidata doesn't give a usable one,
+ * for builds that can't load flag-icons (the single-file build):
+ * - eu: no item with an ISO 3166 code carries the EU's flag. The same file is the ECU's flag of
+ *   the time (FLAG_ERAS.XEU); the European unit of account (1975–78) predates any EC flag.
+ * - om: Wikidata's "Flag of Oman.svg" is under the Open Government Licence – Oman, which excludes
+ *   official government emblems; this drawing, made independently, is {{PD-flag}}.
+ */
+export const FLAG_FILES: Record<string, string> = {
+	eu: 'Flag of Europe.svg',
+	om: 'Flag of Oman (2-1).svg'
+};
+
+/**
  * Symbols of older codes that kept their currency's name (AFA → AFN), where CLDR has none and the
  * shared Wikipedia article gives the current code's symbol (₺ dates from 2012, ₼ from 2013): the
  * symbol the article quotes for the earlier currency.
@@ -1239,6 +1252,15 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'National Bank of Moldova, inflation report, February 2026',
 			'https://bnm.md/files/Caseta_1_RI_februarie_2026.pdf',
 			'3,62 lei/litru'
+		)
+	},
+	TJS: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Khovar (National Information Agency of Tajikistan), May 2009',
+			'https://khovar.tj/2009/05/narhi-ord-az-70-ba-90-95-somon-1250-bolo-raft/',
+			'аз 130-135 сомонӣ ба 70 -75 сомонӣ паст фароварда шуд'
 		)
 	},
 	MRU: {
@@ -1365,6 +1387,51 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Djibouti, Decree 2005-0101/PRE on a new banknote',
 			'https://www.journalofficiel.dj/arabe/textes-juridiques/page/457',
 			'portant émission d’un nouveau billet de 1.000 FDJ'
+		)
+	},
+	GHC: {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Modern Ghana, 31 December 2006',
+			'https://www.modernghana.com/entertainment/3757/2-musicians-for-court-for-breach-of-contract.html',
+			'claiming ¢8 million'
+		)
+	},
+	STD: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Téla Nón (São Tomé), on the first national minimum wage, 30 September 2015',
+			'https://www.telanon.info/economia/2015/09/30/20197/sao-tome-e-principe-fixa-pela-primeira-vez-o-salario-minimo-nacional/',
+			'compra um kilo de arroz por Dbs 20.000,00'
+		)
+	},
+	AZM: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'National Bank of Azerbaijan, banknotes, 2003 (Internet Archive copy)',
+			'https://web.archive.org/web/20031202225922/http://www.nba.az/az/currency/50000.shtml',
+			'10000 manat'
+		)
+	},
+	PES: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Peru, Law 23350 (budget for 1982), 29 December 1981',
+			'https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/C1EBCAB7002D80B405257C20006DB3C9/$FILE/23350.pdf',
+			'millones de soles oro (S/. 428,011’)'
+		)
+	},
+	'X-CNY-1948': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'People’s Daily (人民日报), 15 March 1950 (transcription)',
+			'https://rmrb.zhouenlai.info/%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%881946-2003%EF%BC%89/1950/03/1950-03-15.htm',
+			'全月经营总额为人民币一百三十五亿五千五百余万元'
 		)
 	},
 	STN: {
@@ -1765,11 +1832,14 @@ export const CITED_SYMBOLS: Record<
 	'X-GM': { symbol: 'ℳ', cite: wiki('German mark (1871)', 'sign: ℳ\uFE01') },
 	'X-PM': { symbol: 'ℳ', cite: wiki('Papiermark', 'sign: ℳ\uFE01') },
 	'X-CNY-1948': {
-		symbol: '¥',
-		cite: wiki('Renminbi', [
-			'The currency symbol for the yuan unit is ¥',
-			'Also denominated in yuan'
-		])
+		symbol: '元',
+		cite: read(
+			'People’s Daily (人民日报), 15 March 1950 (transcription)',
+			'https://rmrb.zhouenlai.info/%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%881946-2003%EF%BC%89/1950/03/1950-03-15.htm',
+			'全月经营总额为人民币一百三十五亿五千五百余万元'
+		),
+		also: wiki('Renminbi', 'The currency symbol for the yuan unit is ¥'),
+		note: 'People’s Daily and the 1955 State Council order write 元 (yuan) after the amount, usually in Chinese numerals; ¥ for the renminbi came later.'
 	},
 	'X-IDR-1946': {
 		symbol: 'Rp',
@@ -1784,9 +1854,20 @@ export const CITED_SYMBOLS: Record<
 			'Petrol becomes costlier by Rs8 per litre'
 		)
 	},
-	// The somoni is written SM throughout its article ("SM 1 = 1,000 Rbls"); CLDR's Tajik "сом." is
-	// the word, abbreviated.
-	TJS: { symbol: 'SM', cite: wiki('Tajikistani somoni', 'abbreviated: SM') },
+	TJS: {
+		symbol: 'сомонӣ',
+		cite: read(
+			'Khovar (National Information Agency of Tajikistan), May 2009',
+			'https://khovar.tj/2009/05/narhi-ord-az-70-ba-90-95-somon-1250-bolo-raft/',
+			'аз 130-135 сомонӣ ба 70 -75 сомонӣ паст фароварда шуд'
+		),
+		also: read(
+			'Radio Ozodi (RFE/RL Tajik service)',
+			'https://www.ozodi.org/a/2129582.html',
+			'100 то 150 сомонӣ қимат дошт'
+		),
+		note: 'Wikipedia and currency converters give SM, but no Tajik document we found writes it. Tajik texts write the word сомонӣ (somoni) after the amount; Russian ones сомони, and some shops and telecoms abbreviate it с.'
+	},
 	// Its sign was never encoded; IS was the usual form.
 	ILR: {
 		symbol: 'IS',
@@ -1806,11 +1887,18 @@ export const CITED_SYMBOLS: Record<
 	},
 	// The sol de oro: S/o from 1931 (S/. before, SYMBOLS_BEFORE).
 	PES: {
-		symbol: 'S/o',
-		cite: wiki(
-			'Peruvian sol (1863–1985)',
-			'This peg was maintained until 1930 when Peru left the gold standard and established an official rate of S/o'
-		)
+		symbol: 'S/.',
+		cite: read(
+			'Peru, Law 23350 (budget for 1982), 29 December 1981',
+			'https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/C1EBCAB7002D80B405257C20006DB3C9/$FILE/23350.pdf',
+			'millones de soles oro (S/. 428,011’)'
+		),
+		also: read(
+			'Instituto Peruano del Deporte, resolution 262-AD-83, 1983',
+			'https://sistemas.ipd.gob.pe/secgral/resolucionesIPD/1983/201-300-AD-1983%20(3)/262-AD-83.pdf',
+			"MONTO : S/. 3'000,000.00"
+		),
+		note: 'Wikipedia writes S/o, but Peruvian laws and resolutions of the time write S/. before the amount.'
 	},
 	// The tolar had no symbol of its own: written by its code. (Wikipedia's infobox gives "T",
 	// uncited.) The 1995 Factbook prints it "(SlT)" in one place, a scan of SIT.
@@ -1832,18 +1920,27 @@ export const CITED_SYMBOLS: Record<
 		])
 	},
 	AZM: {
-		symbol: 'm',
-		cite: wiki('Azerbaijani manat', [
-			'The Azerbaijani manat symbol was added to Unicode',
-			'A lowercase m was used previously'
-		])
+		symbol: 'manat',
+		cite: read(
+			'National Bank of Azerbaijan, banknotes, 2003 (Internet Archive copy)',
+			'https://web.archive.org/web/20031202225922/http://www.nba.az/az/currency/50000.shtml',
+			'10000 manat'
+		),
+		also: read(
+			'Day.Az, 1 March 2005',
+			'https://news.day.az/economy/21284.html',
+			'вырос с 23,9 млрд. манатов'
+		),
+		note: 'Wikipedia gives a lowercase m, but the documents of the time we found write the word: manat in Azerbaijani, манатов in Russian, after the amount.'
 	},
 	GHC: {
-		symbol: '₵',
-		cite: wiki(
-			'Ghanaian cedi',
-			'The second cedi was initially pegged to sterling at a rate of ₵2 = £1.'
-		)
+		symbol: '¢',
+		cite: read(
+			'Modern Ghana, 31 December 2006',
+			'https://www.modernghana.com/entertainment/3757/2-musicians-for-court-for-breach-of-contract.html',
+			'claiming ¢8 million'
+		),
+		note: 'The ₵ sign came with the new cedi in 2007; old-cedi amounts were written with the cent sign ¢.'
 	},
 	MKN: { symbol: 'ден.', cite: wiki('Macedonian denar', 'The abbreviation is ден') },
 	MZM: {
@@ -1854,7 +1951,14 @@ export const CITED_SYMBOLS: Record<
 		)
 	},
 	SLL: { symbol: 'Le', cite: wiki('Sierra Leonean leone', 'The leone is abbreviated as Le') },
-	STD: { symbol: 'Db', cite: wiki('São Tomé and Príncipe dobra', 'It is abbreviated Db') },
+	STD: {
+		symbol: 'Dbs',
+		cite: read(
+			'Téla Nón (São Tomé), public tender notice, 15 January 2015',
+			'https://www.telanon.info/anuncios/2015/01/15/18454/concurso-publico-internacional-2/',
+			'Dbs3.000.000,00(Três milhões de dobras)'
+		)
+	},
 	TRL: {
 		symbol: 'TL',
 		cite: wiki('Turkish lira', 'a peg of TL 2.8 = US$1 was adopted in 1946')

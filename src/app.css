@@ -254,11 +254,14 @@ a {
 /*
  * A currency's sign drawn by the app's own font (Currency.drawn): ordinary characters, so they
  * copy as written. Redefines --font, so it holds wherever a component sets that face.
+ * Selected whole: a ligature of several characters ("IS" as the old shekel's sign) would
+ * otherwise highlight in parts, as if the one sign were two.
  */
 .drawn-sign {
 	--font: 'Drawn Signs', 'IBM Plex Sans', system-ui, sans-serif;
 	font-family: var(--font);
 	letter-spacing: 0;
+	user-select: all;
 }
 
 /* A reliability tier as a small chip in its colour, as on the result's badge. */
