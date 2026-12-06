@@ -71,7 +71,27 @@ export function reference(r: Reference): Run[] {
 	const date = `(${dateOf(r.date)}).`;
 	const detail = r.detail ? ` (${r.detail})` : '';
 	const label = LABEL[r.type] ? ` [${LABEL[r.type]}]` : '';
-	if (r.type === 'encyclopedia') {
+	if (r.type === 'article' || r.type === 'chapter') {
+		// The work itself in plain type; the journal or book it is in, in italics.
+		runs.push({ text: `${end(r.author ?? r.title)} ${date} ` });
+		if (r.author) runs.push({ text: end(r.title), url: r.url }, { text: ' ' });
+		if (r.type === 'article') {
+			runs.push({ text: r.container ?? '', italic: true });
+			if (r.volume) {
+				const m = /^(\d+)(\(.*\))?$/.exec(r.volume);
+				const [vol, issue] = m ? [m[1]!, m[2] ?? ''] : [r.volume, ''];
+				runs.push({ text: ', ' }, { text: vol, italic: true }, { text: issue });
+			}
+			runs.push({ text: end(r.pages ? `, ${r.pages}` : '') + ' ' });
+		} else {
+			const eds = r.editor ? `${r.editor} (${/&|,/.test(r.editor) ? 'Eds.' : 'Ed.'}), ` : '';
+			runs.push({ text: `In ${eds}` });
+			runs.push({ text: r.container ?? '', italic: true });
+			const pp = [r.detail, r.pages && `pp. ${r.pages}`].filter(Boolean).join(', ');
+			runs.push({ text: end(pp ? ` (${pp})` : '') + ' ' });
+			if (r.publisher) runs.push({ text: end(r.publisher) + ' ' });
+		}
+	} else if (r.type === 'encyclopedia') {
 		// Unsigned entry: title in the author position, then "In Container".
 		runs.push({ text: r.title, url: r.url });
 		runs.push({ text: `. ${date} In ` });
@@ -104,8 +124,13 @@ export function inText(r: Reference): string {
 	const year = r.date ? String(yearOf(r.date)) : 'n.d.';
 	if (r.type === 'legislation') return `${r.title}, ${year}`;
 	if (!r.author) return `“${r.title},” ${year}`;
-	// "Bosch, R." → "Bosch"
-	const author = r.author.includes(', ') ? r.author.split(',')[0] : r.author;
+	// "Bosch, R." → "Bosch"; "Butcher, K., & Ponting, M." → "Butcher & Ponting"; three or more,
+	// "Wood et al.". An organisation's name is kept whole.
+	const people = r.author.split(/,?\s+&\s+/).flatMap((p) => p.split(/(?<=\.),\s+/));
+	const surname = (p: string) => (p.includes(', ') ? p.split(',')[0]! : p);
+	const names = people.map(surname);
+	const author =
+		names.length > 2 ? `${names[0]} et al.` : names.length === 2 ? names.join(' & ') : names[0]!;
 	return `${author}, ${year}`;
 }
 

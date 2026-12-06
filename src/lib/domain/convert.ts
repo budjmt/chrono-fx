@@ -233,6 +233,30 @@ function travel(
 	return { ok: true, id: cur, steps };
 }
 
+/** A hectolitre of wheat: the good method 'wheat' keeps (scripts/data/sources/ancient.ts). */
+export const WHEAT: CurrencyId = 'X-WHEAT';
+
+/** The metals, which are their own (XAU, XAG). */
+const METALS = new Set<CurrencyId>(['XAU', 'XAG']);
+
+/**
+ * The metal a currency was money of: its own (Currency.metal), or itself for gold and silver.
+ * Undefined for paper money.
+ */
+export function metalOf(ctx: ConversionContext, id: CurrencyId): CurrencyId | undefined {
+	if (METALS.has(id)) return id;
+	const c = ctx.lineage?.currency(id);
+	return c?.metal ?? (c?.familyOf ? ctx.lineage?.currency(c.familyOf)?.metal : undefined);
+}
+
+/**
+ * The metal for method 'metal': the source's, else the target's, else gold (paper money of the
+ * gold-standard era is the usual comparison).
+ */
+export function metalFor(ctx: ConversionContext, from: CurrencyId, to: CurrencyId): CurrencyId {
+	return metalOf(ctx, from) ?? metalOf(ctx, to) ?? 'XAU';
+}
+
 /**
  * Orchestrates a conversion (docs/spec.md §4.2), in either order:
  * - "inflate then convert" (itc): move the amount through time in the source's own economy
@@ -241,6 +265,9 @@ function travel(
  *   through time in the target's economy.
  * Or through the reference economy ("ref"): convert to dollars at the source period's rate, move
  * them through time with US prices, then convert at the target period's rate.
+ * Or by weight of metal ("metal"): buy the metal at the source period's rate, keep the ounces,
+ * and sell them at the target period's (the bullion bridge, for money older than any price index).
+ * Or in wheat ("wheat"): the same with hectolitres of wheat, which says what the money would buy.
  */
 export function convert(req: ConversionRequest, ctx: ConversionContext): ConversionResult {
 	if (!Number.isFinite(req.amount)) return { ok: false, reason: 'invalid-amount' };
@@ -274,6 +301,30 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		if (!tgt.ok) return tgt;
 		const f = take(fxAt(ctx, moved.id, tgt.id, w2));
 		if (f) return f;
+		steps.push(...invertSteps(tgt.steps));
+	} else if (req.method === 'metal' || req.method === 'wheat') {
+		// Buy the good then, keep it, sell it later. Wheat stands for all prices (C at best).
+		const good = req.method === 'wheat' ? WHEAT : metalFor(ctx, X, Z);
+		// No live rate quotes wheat: "now" is its latest year of prices.
+		const at = (w: When): When => {
+			if (w !== 'now' || ctx.snapshot.rates[good]) return w;
+			const s = ctx.history?.fx[good];
+			return s?.values.length ? { year: s.start + s.values.length - 1 } : w;
+		};
+		const bought = take(fxAt(ctx, src.id, good, at(w1)));
+		if (bought) return bought;
+		if (!sameWhen(w1, w2))
+			steps.push({
+				operation: 'hold',
+				good,
+				fromYear: yearOf(w1, ctx),
+				toYear: yearOf(w2, ctx),
+				tier: good === WHEAT ? 'C' : 'A'
+			});
+		const tgt = resolveAt(ctx, Z, w2, family(src.id));
+		if (!tgt.ok) return tgt;
+		const sold = take(fxAt(ctx, good, tgt.id, at(w2)));
+		if (sold) return sold;
 		steps.push(...invertSteps(tgt.steps));
 	} else if (req.method === 'ref') {
 		const there = take(fxAt(ctx, src.id, REFERENCE, w1));

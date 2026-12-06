@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
-import { citeText, factbook, read, wiki, type Citation } from './cite.js';
+import { book, citeText, factbook, read, wiki, type Citation } from './cite.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
 type Point = { value: number; source: string; tier: Tier; note?: string };
@@ -2490,7 +2490,8 @@ export const CLIO_PRICE_RUNS: {
 	 * A year whose Clio rate spans a change of base in the source index: the rate is multiplied
 	 * by `factor` (the old base in units of the new), so the run measures prices, not the rebasing.
 	 */
-	rebase?: { year: number; factor: number; why: string; cite: Citation };
+	/** Its citations: one per source, where the base and the factor are in different books. */
+	rebase?: { year: number; factor: number; why: string; cites: Citation[] };
 }[] = [
 	{
 		economy: 'DE',
@@ -2518,14 +2519,16 @@ export const CLIO_PRICE_RUNS: {
 			year: 1927,
 			factor: 1.719,
 			why: 'For 1927 Clio Infra’s rate crosses a change of base in the Warsaw index (from the end of 1926, the 1914 prices restated in new zlotys, 1.719 to the old); it is corrected by that factor.',
-			cite: read(
-				'League of Nations, Statistical Year-Book 1929, table 109, p. 243 (footnotes p. 246); Statistical Year-Book 1931/32, table 135, p. 318, and table 133, p. 310, note 11',
-				'https://deriv.nls.uk/dcn23/1912/1514/191215144.23.pdf',
-				[
-					'Poland : since 1922, zloty prices. Since end of 1926, basic prices in new zlotys.',
-					'Poland, 13. X. 1927 (1 zloty of 1924 = 1.719 new zloty)'
-				]
-			)
+			cites: [
+				// Table 109, p. 243, footnotes p. 246.
+				book(
+					'lon-yearbook-1929',
+					246,
+					'Poland : since 1922, zloty prices. Since end of 1926, basic prices in new zlotys.'
+				),
+				// Table 133, p. 310, note 11 (and table 135, p. 318).
+				book('lon-yearbook-1931-32', 310, 'Poland, 13. X. 1927 (1 zloty of 1924 = 1.719 new zloty)')
+			]
 		}
 	},
 	{ economy: 'RU', years: [1853, 1910] },
@@ -2674,14 +2677,11 @@ export const EXPLAINED_MOVES: Record<string, Citation> = {
 	...Object.fromEntries(
 		['cpi.AL:1932', 'cpi.AL:1933'].map((k) => [
 			k,
-			read(
-				'League of Nations, Statistical Year-Book 1933/34, table 118, p. 247 (Albania, official, 1927 = 100)',
-				'https://deriv.nls.uk/dcn23/1912/5385/191253857.23.pdf',
-				[
-					'Table 118. INDEX NUMBERS OF WHOLESALE PRICES.',
-					'Indices based on a period other than 1913 (or 1914) are shown in italics (China: 1926 ; Albania: 1927 ; Mexico: 1929).'
-				]
-			)
+			// Table 118 (Albania, official, 1927 = 100).
+			book('lon-yearbook-1933-34', 247, [
+				'Table 118. INDEX NUMBERS OF WHOLESALE PRICES.',
+				'Indices based on a period other than 1913 (or 1914) are shown in italics (China: 1926 ; Albania: 1927 ; Mexico: 1929).'
+			])
 		])
 	),
 	'fx.VNN:1985': wiki(

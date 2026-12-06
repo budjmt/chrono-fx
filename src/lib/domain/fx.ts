@@ -98,10 +98,55 @@ function rateAt(history: History, monthly: Monthly | undefined, id: CurrencyId, 
 	};
 }
 
+/** Units of a currency per one of `node`, with the data it rests on. */
+interface Link {
+	node: CurrencyId;
+	value: number;
+	basis: StepBasis[];
+	yearly: boolean;
+	onDay: boolean;
+	wholeMonth: boolean;
+}
+
 /**
- * Cross rate between two currencies in `when`, via USD (docs/spec.md §4.2): the average of a year, or
- * of a month (or a day's rate) where there is data for it. Each currency must have a value for then in the
- * currency actually in use.
+ * What `id` is worth in each currency its rates are quoted in, in turn, as far as `when` has
+ * data: itself, then its hub (the dollar, unless the series names another: AnnualSeries.hub),
+ * then that one's hub, ending at the dollar.
+ */
+function chainOf(
+	history: History,
+	monthly: Monthly | undefined,
+	id: CurrencyId,
+	when: Period
+): Link[] {
+	const out: Link[] = [
+		{ node: id, value: 1, basis: [], yearly: false, onDay: false, wholeMonth: false }
+	];
+	for (let node = id; node !== 'USD' && out.length < 6;) {
+		const r = rateAt(history, monthly, node, when);
+		if (!r) break;
+		const prev = out.at(-1)!;
+		// A hub is what a series' anchors are quoted in; its yearly values are always per dollar.
+		const s = history.fx[node];
+		const anchored = !!s?.hub && (when.year < s.start || !s.values.length);
+		node = anchored ? s.hub! : 'USD';
+		out.push({
+			node,
+			value: prev.value * r.value,
+			basis: [...prev.basis, r.basis],
+			yearly: prev.yearly || r.yearly,
+			onDay: prev.onDay || r.onDay,
+			wholeMonth: prev.wholeMonth || r.wholeMonth
+		});
+	}
+	return out;
+}
+
+/**
+ * Cross rate between two currencies in `when` (docs/spec.md §4.2), through the first currency
+ * both are quoted in: the dollar, or for older money an ounce of silver or gold. The average of a
+ * year, or of a month (or a day's rate) where there is data for it. Each currency must have a
+ * value for then in the currency actually in use.
  */
 export function pastCrossRate(
 	history: History,
@@ -113,12 +158,13 @@ export function pastCrossRate(
 	if (from === to) {
 		return { ok: true, rate: 1, step: { operation: 'identity', currency: from, tier: 'A' } };
 	}
-	const a = rateAt(history, monthly, from, when);
-	if (!a) return { ok: false, missing: from };
-	const b = rateAt(history, monthly, to, when);
-	if (!b) return { ok: false, missing: to };
+	const as = chainOf(history, monthly, from, when);
+	const bs = chainOf(history, monthly, to, when);
+	const a = as.find((x) => bs.some((y) => y.node === x.node));
+	if (!a) return { ok: false, missing: as.length === 1 ? from : to };
+	const b = bs.find((y) => y.node === a.node)!;
 	const rate = b.value / a.value;
-	const basis = [a.basis, b.basis];
+	const basis = [...a.basis, ...b.basis];
 	const sources = [...new Set(basis.map((x) => x.source))].filter((x) => x !== 'definition');
 	const notes = [...new Set(basis.flatMap((x) => x.note ?? []))];
 	const yearly = [...(a.yearly ? [from] : []), ...(b.yearly ? [to] : [])];
@@ -126,6 +172,7 @@ export function pastCrossRate(
 	const wholeMonth = onDay ? [...(a.wholeMonth ? [from] : []), ...(b.wholeMonth ? [to] : [])] : [];
 	// Neither side has the month: it is simply the year's rate. The same for the day.
 	const inMonth = basis.some((x) => x.month);
+	const via = a.node !== from && a.node !== to ? a.node : undefined;
 	return {
 		ok: true,
 		rate,
@@ -134,7 +181,7 @@ export function pastCrossRate(
 			from,
 			to,
 			rate,
-			via: from !== 'USD' && to !== 'USD' ? 'USD' : undefined,
+			...(via ? { via } : {}),
 			period: onDay ? when : inMonth ? { year: when.year, month: when.month } : { year: when.year },
 			sources,
 			...(inMonth && yearly.length ? { yearly } : {}),

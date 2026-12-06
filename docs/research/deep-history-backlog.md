@@ -50,9 +50,21 @@ yet checked**; each one needs its quote before it enters the data.
     case, or E currencies will be hidden or misfiled.
 - [ ] **Methods for deep time.** CPI chaining across 2,000 years means little. Add the bridges the spec plans
       (§6.1 `hub`, open question 2) as methods the user picks and the explanation names:
-  - [ ] **Silver weight:** amount → grams of silver (the coin's or unit's content that year) → today's silver price.
-  - [ ] **Gold weight:** the same through gold, with the gold:silver ratio by period.
-  - [ ] **Wheat (or barley, or rice):** what the amount bought in grain then, priced in grain today.
+  - [x] **Silver weight and gold weight** (done 2026-12-06, decided by the user the same day: method `metal`, "By
+        weight of silver/gold", `convert.ts`). Buy the metal at the earlier year's rate, keep it (a `hold` step), sell
+        it at the later year's. Offered wherever a side is metal money (`Currency.metal`, or XAU/XAG themselves),
+        gold for paper money; "most accurate" and "most supported" fall back on it when no prices reach back. Rates
+        through a metal come from `AnnualSeries.hub` (fx.ts follows hubs until both sides meet), so a denarius never
+        passes through a dollar. The summary says "at today’s price of silver", not "prices".
+  - [ ] **The gold:silver ratio by period,** so gold money converts by silver and the reverse.
+  - [x] **Wheat** (done 2026-12-06: method `wheat`, "In wheat"; `X-WHEAT`, a hectolitre, in
+        `sources/ancient.ts`). What the money bought in wheat then, at a later year's price of wheat. Ancient prices:
+        Harper's database (Roman Egypt, 1–700 CE, grams of silver a hectolitre; used with its citation, decided
+        2026-12-06), by quarter-century, C with three prices or more, D with fewer; joined between, E. Today: the
+        World Bank's US hard red winter wheat from 1960, at 77.23 kg a hectolitre (Wikipedia, "Bushel"); "now" is
+        its latest year, as no live rate quotes wheat. The hold step is C: wheat stands for all prices. Offered when a
+        side is pinned before 1500; the automatic choices take it before weight of metal, which is then the comparison.
+  - [ ] **Barley, rice:** the same for Mesopotamia and East Asia.
   - [ ] **Labour:** days of an unskilled worker's wage then and now (Scheidel's wheat wages; Allen's welfare
         ratios). Already a post-v1 idea; deep time needs it most, because it answers "how much was this to a person".
 - [ ] **Units of account vs coins.** Medieval money was a unit (the pound of 240 pence) whose silver changed with each
@@ -140,8 +152,35 @@ denarius_, so the names carry through even where no legal ratio does.
 
 ### 2.7 Denarius, 211 BCE–215 CE
 
+- [x] **First cut (2026-12-06, `scripts/data/sources/ancient.ts`):** `X-DENARIUS`, 211 BCE–300 CE, by weight of
+      silver. Wikipedia's "Denarius" for 211 BCE–63 CE (4.5 g, then 3.9 g at over 90%), 200 CE (at most 1.9 g, D) and
+      300 CE (0.15 g). 64–100 CE reign by reign from Butcher and Ponting's assays (2011, page-checked) at Wikipedia's
+      3.24–3.4 g: Nero after 64, 80–90% (C); 69–81, 80% (B); Domitian 82–84, pure (C); 85–99, 90% (B); Trajan's
+      reform of 100, 80% (B). Years between are joined, E. Walker's metrology (1976) would add the weights.
 - [ ] **Currency:** the denarius (c. 211 BCE, 10 asses, retariffed to 16 c. 141 BCE), the sestertius (¼ denarius,
       the usual unit of account), the as; the aureus (25 denarii under Augustus). Sub-units for F10.
+- [ ] **Sources held as PDFs, quotes page-checked (2026-12-06, `BOOKS` in `scripts/data/cite.ts`):** Butcher and
+      Ponting, "The denarius in the first century" (2011; Nero to Trajan, by assay); Wood, Ponting and Butcher, "Mints
+      not mines" (_Internet Archaeology_ 61, 2023, CC BY); Duncan-Jones, "The price of wheat in Roman Egypt under the
+      Principate" (_Chiron_ 6, 1976); Harper, "People, plagues, and prices in the Roman world" (_JEH_ 2016; its
+      data file is on DARMC, darmc.harvard.edu, which refuses scripted downloads); Kelly, "Third-century price
+      inflation reassessed" (_TRAJ_ 2021, CC BY, with a data supplement); Scheidel, "Real wages in Roman Egypt"
+      (2008 working paper). Not found free: Scheidel's _JESHO_ 2010 paper (SSRN blocks scripts; Academia.edu has
+      it), Rathbone 2009 and 1997, Duncan-Jones's books (archive.org lends _Money and Government_ only).
+- [x] **Harper's database** (DARMC Scholarly Data Series 2016-5, `.cache/sources/harper-2016-egypt-prices.xlsx`,
+      from a Google Sheet export): wheat prices in drachmas, denarii and solidi, in silver grams per hectolitre;
+      wages; rents; the denarius against gold. No licence stated; **used with its citation (decided 2026-12-06).**
+      Wheat in silver is in use (§1, method `wheat`); wages are next (the labour method).
+- [ ] **Not free: to buy or borrow.** Scheidel, "Real wages in early economies" (_JESHO_ 53, 2010; Brill,
+      https://doi.org/10.1163/156852010X506038; no free copy reachable: SSRN blocks scripts, Academia.edu's
+      download is broken). Rathbone, "Earnings and costs" in Bowman and Wilson (eds.), _Quantifying the Roman
+      Economy_ (OUP 2009; e-book ISBN 9780191570049, Oxford Academic,
+      https://doi.org/10.1093/acprof:oso/9780199562596.001.0001). Rathbone and von Reden, "Mediterranean grain
+      prices in classical antiquity" in van der Spek et al. (eds.), _A History of Market Performance_ (Routledge
+      2015; chapter e-book on Taylor & Francis; prices in grams of silver per hectolitre). Duncan-Jones, _Money and
+      Government in the Roman Empire_ (CUP 1994; e-book on Cambridge Core; archive.org lends it) and _The Economy of
+      the Roman Empire_ (CUP 1974/1982; print only). Butcher and Ponting, _The Metallurgy of Roman Silver Coinage_
+      (CUP 2014; e-book on Cambridge Core). Rathbone, "Prices and price formation in Roman Egypt" (1997; print only).
 - [ ] **Silver content by emperor:** Walker, _The Metrology of the Roman Silver Coinage_ (BAR, 1976–78); Butcher and
       Ponting, _The Metallurgy of Roman Silver Coinage_ (2014). Nero's reform (64) is the first big step.
 - [ ] **Prices:** wheat in Roman Egypt (Rathbone, "Prices and price formation in Roman Egypt", 2009); Duncan-Jones,
@@ -248,7 +287,8 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
 3. 2.1: Clark's English index to 1209. Biggest gain for the least work, but the Bank of England's data is
    validation only (2.1): needs another source.
 4. 2.2: Allen–Unger and Clio Infra's silver contents; then the livre tournois, ducat, Spanish real and ryō (legal links).
-5. 2.7 then 2.6: the denarius and Diocletian, with wheat and wages. The end the user cares about.
+5. 2.7 then 2.6: the denarius and Diocletian, with wheat and wages. The end the user cares about. Started
+   (2026-12-06): the denarius by weight of silver, and the method that carries it (§1).
 6. 2.5, 2.4, 2.3: fill the middle (gold solidus, Frankish denier, English penny). At this point the chain is unbroken.
 7. 4: the drachma and shekel.
 8. The maybes in 4, rated `E`, as data turns up: none of them blocks continuity.

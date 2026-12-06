@@ -110,6 +110,7 @@ import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js'
 import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { SILVER_FX } from './sources/us-mint.js';
+import { ancientSeries, wheatRatios } from './sources/ancient.js';
 import { bullionRatios } from './sources/bullion.js';
 import { ARGENTINA_FX } from './sources/williams.js';
 import { SEEMHN_FX } from './sources/seemhn.js';
@@ -1696,7 +1697,7 @@ async function main() {
 		if (pts.size) fxPoints.set(p.id, pts);
 	}
 
-	const bullion = await bullionRatios();
+	const bullion = [...(await bullionRatios()), ...(await wheatRatios())];
 	for (const p of [...LON_CROSS, ...SEEMHN_FX, ...ARGENTINA_FX, ...SILVER_FX, ...bullion]) {
 		const pts = fxPoints.get(p.id) ?? new Map();
 		const to = p.to === 'USD' ? { value: 1, tier: 'A' as Tier } : fxPoints.get(p.to)?.get(p.year);
@@ -2174,6 +2175,25 @@ async function main() {
 	for (const [id, pts] of fxPoints) {
 		const s = toSeries(pts);
 		if (s) fx[id] = s;
+	}
+	// Money older than any yearly rate: points quoted in ounces of its metal (sources/ancient.ts).
+	// Wheat has both: points in silver in antiquity, yearly dollar prices from 1960.
+	for (const a of await ancientSeries()) {
+		const yearly = fx[a.id];
+		fx[a.id] = {
+			start: yearly?.start ?? a.anchors[0]!.year,
+			values: yearly?.values ?? [],
+			segments: yearly?.segments ?? [],
+			anchors: a.anchors.map(({ source, note, value, low, high, ...p }) => ({
+				...p,
+				value: sig(value),
+				...(low !== undefined && high !== undefined ? { low: sig(low), high: sig(high) } : {}),
+				source: srcIdx(source),
+				note: noteIdx(note)
+			})),
+			reach: a.reach,
+			hub: a.hub
+		};
 	}
 
 	// Lineage sources are cited too.

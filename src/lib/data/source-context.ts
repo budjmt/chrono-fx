@@ -152,6 +152,24 @@ export const CONTEXT: Record<
 		context:
 			'The dollar’s statutory price of gold, $20.67 an ounce, for 1879–1932. Dollars could be changed for gold at it, so the market kept close; not 1862–1878, when dollars were paper.'
 	},
+	'harper-2016': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Prices of wheat in Roman Egypt from papyri, 1–700 CE, in grams of silver a hectolitre (from Rathbone and von Reden’s tables), accompanying Harper’s “People, plagues, and prices in the Roman world” (Journal of Economic History, 2016). Grouped here by quarter-century; Egypt stands for the empire.'
+	},
+	'butcher-ponting-2011': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Laboratory assays of the Rome mint’s denarii, reign by reign from Nero to Trajan (64–100 CE): how fine their silver was. With the coin’s weight, the silver in a denarius in each of those years.'
+	},
+	'wiki-denarius': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The silver in a Roman denarius from its introduction (211 BCE) to 300 CE, from its weight and purity. Converted by weight of silver, at a later year’s price of silver: what the metal is worth, not what the coin would buy.'
+	},
 	'us-gold-reserve-1934': {
 		group: 'fx',
 		tier: 'B',

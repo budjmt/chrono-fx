@@ -54,7 +54,9 @@
 		decimalsForTier,
 		LOWEST_TIER,
 		stepsAt,
-		TIER_INFO
+		roundForTier,
+		TIER_INFO,
+		worstTier
 	} from '#lib/domain/reliability.js';
 	import type { ConversionResult, Currency, CurrencyId, Tier, Year } from '#lib/domain/types.js';
 	import { meetsTier } from '#lib/format/coverage.js';
@@ -121,12 +123,28 @@
 	 * 2000 prices", as statistical offices write "USD, 2015 prices"): "at today’s prices" for an
 	 * unpinned side when the other is pinned; nothing when neither is.
 	 */
-	const when = (p?: Period) =>
-		p
-			? `at ${formatPeriod(p)} prices`
-			: conv.fromYear !== undefined || conv.toYear !== undefined
-				? 'at today’s prices'
-				: '';
+	const when = (p?: Period, later = false) => {
+		const pinned = conv.fromYear !== undefined || conv.toYear !== undefined;
+		// By weight of metal, the amount is the metal's worth, not a price level: "1 denarius in
+		// 50 CE ≈ $5.38 at today’s price of silver".
+		const good =
+			conv.effectiveMethod === 'wheat'
+				? 'wheat'
+				: conv.effectiveMethod === 'metal'
+					? metalName
+					: '';
+		if (conv.result.ok && good && pinned) {
+			const at = p ? `the ${formatPeriod(p)}` : 'today’s';
+			return later ? `at ${at} price of ${good}` : p ? `in ${formatPeriod(p)}` : 'today';
+		}
+		return p ? `at ${formatPeriod(p)} prices` : pinned ? 'at today’s prices' : '';
+	};
+	/** Whether `side` is the later of the two (the one the metal is sold in). */
+	const isLater = (side: Side) => {
+		const year = (s: Side) => conv.pin(s)?.year ?? conv.currentYear;
+		const other = side === 'from' ? 'to' : 'from';
+		return year(side) > year(other) || (year(side) === year(other) && side === 'to');
+	};
 
 	/** Letters that hang below the line, beside figures that stand on it (ر.س). */
 	const ARABIC = /\p{Script=Arabic}/u;
@@ -135,7 +153,7 @@
 	 * "$100.00 USD at 1970 prices": the amount as the locale writes money, the code, the year. A
 	 * result rated E ("about $40") without decimals it doesn't have (decimalsForTier).
 	 */
-	const money = (c: Currency, v: number, p?: Period, tier: Tier = 'A') => {
+	const money = (c: Currency, v: number, p?: Period, tier: Tier = 'A', later = false) => {
 		const { amountStyle, extremes, showCodes } = prefs.settings;
 		const names = extremes === 'names';
 		const m = moneyOf(c, p?.year, amountStyle);
@@ -148,7 +166,7 @@
 			// Without a symbol, nothing else would say what the number is.
 			code: showCodes || !value.symbol ? displayCode(c.id) : undefined,
 			iso: isIsoCode(c),
-			when: when(p)
+			when: when(p, later)
 		};
 	};
 
@@ -158,8 +176,14 @@
 		const tier = conv.result.ok ? conv.result.tier : 'A';
 		// Only the side worked out is rounded; the side typed is as typed.
 		return {
-			from: money(fromEra, a.from, conv.pin('from'), conv.edited === 'from' ? 'A' : tier),
-			to: money(toEra, a.to, conv.pin('to'), conv.edited === 'to' ? 'A' : tier)
+			from: money(
+				fromEra,
+				a.from,
+				conv.pin('from'),
+				conv.edited === 'from' ? 'A' : tier,
+				isLater('from')
+			),
+			to: money(toEra, a.to, conv.pin('to'), conv.edited === 'to' ? 'A' : tier, isLater('to'))
 		};
 	});
 
@@ -360,23 +384,36 @@
 
 	function coverage(side: Side) {
 		if (!conv.history || !conv.lineage) return undefined;
-		const sweep = conv.sweep(side, SLIDER_FIRST_YEAR, conv.currentYear, {
-			otherYear: undefined
-		});
+		const entry = side === 'from' ? fromCurrency : toCurrency;
+		const first = entry && firstYear(entry);
+		// Money older than 1500 (the denarius) starts the track at its own first year. A sweep runs
+		// one conversion a year, so one that ended long before 1500 is swept only through its life.
+		const base = Math.min(SLIDER_FIRST_YEAR, first ?? SLIDER_FIRST_YEAR);
+		const last =
+			base < SLIDER_FIRST_YEAR && entry?.validTo !== undefined && entry.validTo < SLIDER_FIRST_YEAR
+				? entry.validTo
+				: conv.currentYear;
+		const swept = conv.sweep(side, base, last, { otherYear: undefined });
+		const pad = Array.from({ length: conv.currentYear - last }, () => null);
+		const sweep = {
+			tiers: [...swept.tiers, ...pad],
+			results: [
+				...swept.results,
+				...pad.map((): ConversionResult => ({ ok: false, reason: 'history-loading' }))
+			]
+		};
 		/** As shown: a year without a figure of its own can still have its months. */
 		const all = sweep.tiers.map(
-			(t, i): YearData => t ?? (conv.monthsOnly(side, SLIDER_FIRST_YEAR + i) ? 'months' : null)
+			(t, i): YearData => t ?? (conv.monthsOnly(side, base + i) ? 'months' : null)
 		);
-		const covered = coveredRange(all, SLIDER_FIRST_YEAR);
+		const covered = coveredRange(all, base);
 		const range = covered ?? [conv.currentYear, conv.currentYear];
 		// The track covers the currency's whole use (the som from 1993), with years before its
 		// data shaded "No data", not only the years with data.
-		const entry = side === 'from' ? fromCurrency : toCurrency;
-		const first = entry && firstYear(entry);
-		const start = Math.max(SLIDER_FIRST_YEAR, Math.min(range[0], first ?? range[0]));
-		const tiers = sweep.tiers.slice(start - SLIDER_FIRST_YEAR);
-		const shown = all.slice(start - SLIDER_FIRST_YEAR);
-		const results = sweep.results.slice(start - SLIDER_FIRST_YEAR);
+		const start = Math.max(base, Math.min(range[0], first ?? range[0]));
+		const tiers = sweep.tiers.slice(start - base);
+		const shown = all.slice(start - base);
+		const results = sweep.results.slice(start - base);
 		return {
 			tiers,
 			shown,
@@ -644,10 +681,15 @@
 		const [low, high] = [conv.result.amount, c.amount].sort((a, b) => a - b) as [number, number];
 		// Its price year is the derived side's, as in the result line.
 		const pin = conv.pin(conv.edited === 'from' ? 'to' : 'from');
+		// Rounded as the rougher of the two is (an order of magnitude to two figures).
+		const tier = worstTier([
+			conv.result.tier,
+			...(conv.alternative?.ok ? [conv.alternative.tier] : [])
+		]);
 		return {
 			// The price year is said once, after the second amount.
-			low: { ...money(cur, low, pin), when: '' },
-			high: money(cur, high, pin),
+			low: { ...money(cur, roundForTier(low, tier), pin, tier), when: '' },
+			high: money(cur, roundForTier(high, tier), pin, tier),
 			diff: formatPercentChange(c.change, conv.locale)
 		};
 	});
@@ -685,6 +727,32 @@
 		}
 	] as const;
 
+	/** "gold" or "silver": the metal of a side that is metal money (conv.metalSide). */
+	const metalName = $derived(conv.metalSide === 'XAG' ? 'silver' : 'gold');
+	/** The methods, with "in wheat" before 1500 and "by weight of metal" where a side is metal money. */
+	const methodOptions = $derived([
+		...METHODS,
+		...(conv.deep
+			? [
+					{
+						id: 'wheat' as const,
+						label: 'In wheat',
+						hint: 'What the money bought in wheat then, priced in wheat later: what it would buy, measured in bread'
+					}
+				]
+			: []),
+		...(conv.metalSide
+			? [
+					{
+						id: 'metal' as const,
+						label: `By weight of ${metalName}`,
+						hint: `Bought as ${metalName} then, kept, and sold later: what the same ${metalName} is worth, not what it would buy`
+					}
+				]
+			: [])
+	]);
+	const methodLabel = (m: string) => methodOptions.find((o) => o.id === m)?.label ?? m;
+
 	const CODES = [
 		{ id: 'show', label: 'Show', hint: '$100.00 USD' },
 		{ id: 'hide', label: 'Hide', hint: '$100.00' }
@@ -707,9 +775,13 @@
 		if (!isAutomatic(conv.method)) return undefined;
 		if (conv.effectiveMethod === 'ref')
 			return 'Neither method has the data here, so this goes through US prices: a rough guide only.';
+		if (conv.effectiveMethod === 'wheat')
+			return 'No price index reaches back so far, so this goes in wheat: what the money bought in wheat then, at a later price of wheat.';
+		if (conv.effectiveMethod === 'metal')
+			return `No prices reach back so far, so this goes by weight of ${metalName}: what the same ${metalName} is worth, not what it would buy.`;
 		const used = conv.result;
 		const other = conv.alternative;
-		const name = METHODS.find((m) => m.id === conv.effectiveMethod)!.label.toLowerCase();
+		const name = methodLabel(conv.effectiveMethod).toLowerCase();
 		if (!other) return undefined;
 		if (used.ok && !other.ok) return `Using ${name}: the other method lacks the data.`;
 		if (!used.ok || !other.ok) return undefined;
@@ -1324,7 +1396,7 @@
 				<ButtonGroup
 					name="method"
 					legend="Method"
-					options={METHODS}
+					options={methodOptions}
 					value={conv.method}
 					onchange={(m) => (conv.method = m)}
 					disabled={!conv.methodMatters}

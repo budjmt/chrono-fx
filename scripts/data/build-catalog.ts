@@ -25,6 +25,7 @@ import type {
 import { buildIcons } from './icons.js';
 import { writeSignFont } from './sign-font.js';
 import { LINEAGE, PRE_ISO, VALIDITY_FIXES } from './lineage.js';
+import { ANCIENT } from './sources/ancient.js';
 import { METALS } from './sources/bullion.js';
 import {
 	catalogRetrievalDate,
@@ -549,7 +550,7 @@ export function buildCatalog(): Catalog {
 		}))
 	);
 	// Gold and silver, by the troy ounce (sources/bullion.ts).
-	currencies.push(...METALS);
+	currencies.push(...METALS, ...ANCIENT);
 	// Pre-decimal sub-units, with the citation the UI shows (overrides.ts).
 	for (const c of currencies) {
 		const p = PRE_DECIMAL[c.id];

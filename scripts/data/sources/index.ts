@@ -325,6 +325,53 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://en.wikipedia.org/wiki/Gold_Standard_Act'
 		}
 	},
+	'harper-2016': {
+		id: 'harper-2016',
+		name: 'Harper, Database of Prices, Wages, and Rents for Roman Egypt (DARMC 2016-5)',
+		url: 'https://darmc.harvard.edu/news/new-data-available-download',
+		license: 'No licence stated; used with the citation it asks for (decided 2026-12-06)',
+		ref: {
+			type: 'dataset',
+			author: 'Harper, K.',
+			date: '2016',
+			title:
+				'Database of prices, wages, and rents for Roman Egypt from the first through seventh centuries AD',
+			detail: 'DARMC Scholarly Data Series 2016-5',
+			publisher: 'Center for Geographic Analysis, Harvard University',
+			url: 'https://darmc.harvard.edu/news/new-data-available-download',
+			retrieved: '2026-12-06'
+		}
+	},
+	'butcher-ponting-2011': {
+		id: 'butcher-ponting-2011',
+		name: 'Butcher and Ponting, The denarius in the first century (assays, Nero to Trajan)',
+		url: 'https://wrap.warwick.ac.uk/id/eprint/37877',
+		ref: {
+			type: 'chapter',
+			author: 'Butcher, K., & Ponting, M.',
+			date: '2011',
+			title: 'The denarius in the first century',
+			editor: 'N. Holmes',
+			container: 'Proceedings of the XIVth International Numismatic Congress, Glasgow 2009',
+			detail: 'Vol. 1',
+			pages: '557–568',
+			publisher: 'International Numismatic Council',
+			url: 'https://wrap.warwick.ac.uk/id/eprint/37877'
+		}
+	},
+	'wiki-denarius': {
+		id: 'wiki-denarius',
+		name: 'Wikipedia — Denarius (weight and silver content)',
+		url: 'https://en.wikipedia.org/wiki/Denarius',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Denarius',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Denarius',
+			retrieved: '2026-12-06'
+		}
+	},
 	'us-gold-reserve-1934': {
 		id: 'us-gold-reserve-1934',
 		name: 'Gold Reserve Act of 1934 (gold at $35 an ounce)',

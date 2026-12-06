@@ -995,3 +995,113 @@ describe('golden: gold and silver by the troy ounce (M5)', () => {
 		expect(run(1, 'XAG', 1940, 'USD', 1940, 'cti').ok).toBe(false); // no source yet
 	});
 });
+
+describe('golden: by weight of metal (M5)', () => {
+	it('keeps the ounce: what the same gold is worth later, at that later price', () => {
+		// An ounce kept from 1900 to 2020 is an ounce, at the 2020 price (about $1,770).
+		const kept = run(1, 'XAU', 1900, 'USD', 2020, 'metal');
+		const price2020 = amount(run(1, 'XAU', 2020, 'USD', 2020, 'cti'));
+		near(amount(kept), price2020, 1e-9);
+		expect(price2020).toBeGreaterThan(1500);
+		expect(kept.ok && kept.steps.some((s) => s.operation === 'hold')).toBe(true);
+		// Dollars of 1900 bought gold at $20.67, kept to 2020, and sold.
+		near(amount(run(20.67, 'USD', 1900, 'USD', 2020, 'metal')), price2020, 0.01 * price2020);
+	});
+
+	it('goes by gold for paper money, by silver for silver money', () => {
+		const r = run(1, 'USD', 1900, 'USD', 2020, 'metal');
+		expect(r.ok && r.steps.find((s) => s.operation === 'hold')).toMatchObject({ good: 'XAU' });
+		const s = run(1, 'X-DENARIUS', 50, 'USD', 2020, 'metal');
+		expect(s.ok && s.steps.find((x) => x.operation === 'hold')).toMatchObject({ good: 'XAG' });
+	});
+
+	it('values a denarius by its silver, through no dollar of its own time', () => {
+		const silver2020 = amount(run(1, 'XAG', 2020, 'USD', 2020, 'cti'));
+		// 3.7 g of silver in 50 CE: 3.7 / 31.1 of an ounce at the 2020 price.
+		const d = run(1, 'X-DENARIUS', 50, 'USD', 2020, 'metal');
+		near(amount(d), (silver2020 * 3.7) / 31.1034768, 0.01 * silver2020);
+		expect(d.ok && d.tier).toBe('C');
+		const step = d.ok ? d.steps[0] : undefined;
+		expect(step).toMatchObject({ operation: 'fx', from: 'X-DENARIUS', to: 'XAG' });
+		// Its first coins, 211 BCE: 4.5 g.
+		near(amount(run(1, 'X-DENARIUS', -210, 'XAG', -210, 'cti')), 4.5 / 31.1034768, 1e-4);
+	});
+
+	it('follows the assayed fineness reign by reign, Nero to Trajan', () => {
+		const grams = (year: number) =>
+			amount(run(1, 'X-DENARIUS', year, 'XAG', year, 'cti')) * 31.1034768;
+		// 80% under Vespasian, pure under Domitian 82–84, 90% from 85, 80% again in 100.
+		near(grams(75), Math.sqrt(3.24 * 0.8 * 3.4 * 0.8), 0.01);
+		expect(grams(83)).toBeGreaterThan(grams(75));
+		near(grams(90), Math.sqrt(3.24 * 0.9 * 3.4 * 0.9), 0.01);
+		expect(grams(100)).toBeLessThan(grams(90));
+		const d = run(1, 'X-DENARIUS', 75, 'USD', 2020, 'metal');
+		expect(d.ok && d.tier).toBe('B');
+	});
+
+	it('rates the debasement between two cited standards an order of magnitude (E)', () => {
+		const d = run(1, 'X-DENARIUS', 250, 'USD', 2020, 'metal');
+		expect(d.ok && d.tier).toBe('E');
+		// Between 1.9 g (200 CE) and 0.15 g (300 CE).
+		const g = amount(run(1, 'X-DENARIUS', 250, 'XAG', 250, 'cti')) * 31.1034768;
+		expect(g).toBeGreaterThan(0.15);
+		expect(g).toBeLessThan(1.9);
+	});
+
+	it('has no other method for it: no price index reaches back so far', () => {
+		expect(run(1, 'X-DENARIUS', 50, 'USD', 2020, 'itc').ok).toBe(false);
+		expect(run(1, 'X-DENARIUS', 50, 'USD', 2020, 'cti').ok).toBe(false);
+		expect(run(1, 'X-DENARIUS', 50, 'USD', 2020, 'ref').ok).toBe(false);
+		// Nor any year outside its life.
+		expect(run(1, 'X-DENARIUS', 400, 'USD', 2020, 'metal').ok).toBe(false);
+	});
+});
+
+describe('golden: in wheat (M5)', () => {
+	const KG_PER_HL = (27.2155 / ((2150.42 * 2.54 ** 3) / 1000)) * 100;
+
+	it('prices a hectolitre of wheat by the World Bank’s tonne, and in Roman Egypt in silver', () => {
+		near(KG_PER_HL, 77.23, 0.01);
+		// 2020: US HRW averaged about $232 a tonne, so about $18 a hectolitre.
+		const hl2020 = amount(run(1, 'X-WHEAT', 2020, 'USD', 2020, 'cti'));
+		expect(hl2020).toBeGreaterThan(14);
+		expect(hl2020).toBeLessThan(22);
+		// 25–49 CE: Harper's median, 16.95 g of silver a hectolitre.
+		near(amount(run(1, 'X-WHEAT', 37, 'XAG', 37, 'cti')) * 31.1034768, 16.95, 0.01);
+	});
+
+	it('says what a denarius bought in wheat, and what that wheat costs today', () => {
+		// 40 CE, within the 25–49 point: 3.7 g of silver buys 3.7 / 16.95 of a hectolitre.
+		const d = run(1, 'X-DENARIUS', 40, 'USD', 2020, 'wheat');
+		expect(d.ok).toBe(true);
+		const hl2020 = amount(run(1, 'X-WHEAT', 2020, 'USD', 2020, 'cti'));
+		near(amount(d), (3.7 / 16.95) * hl2020, 0.02 * hl2020);
+		expect(d.ok && d.steps.find((s) => s.operation === 'hold')).toMatchObject({
+			good: 'X-WHEAT',
+			tier: 'C'
+		});
+		// Wheat stands for all prices: C at best.
+		expect(d.ok && d.tier).toBe('C');
+	});
+
+	it('prices today’s wheat at its latest year, since no live rate quotes it', () => {
+		const now = convert(
+			{
+				amount: 1,
+				from: { currency: 'X-DENARIUS', pin: { year: 40 } },
+				to: { currency: 'USD' },
+				method: 'wheat'
+			},
+			ctx
+		);
+		expect(now.ok).toBe(true);
+		const sold = now.ok ? now.steps.findLast((s) => s.operation === 'fx') : undefined;
+		expect(sold).toMatchObject({ from: 'X-WHEAT', to: 'USD' });
+		expect(sold && sold.operation === 'fx' && sold.period !== 'current').toBe(true);
+	});
+
+	it('has no wheat price between late antiquity and 1960', () => {
+		expect(run(1, 'X-WHEAT', 1200, 'USD', 2020, 'cti').ok).toBe(false);
+		expect(run(1, 'USD', 1900, 'USD', 2020, 'wheat').ok).toBe(false);
+	});
+});

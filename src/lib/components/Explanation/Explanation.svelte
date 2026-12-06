@@ -83,6 +83,8 @@
 		return [...out.values()];
 	});
 	const economyName = (id: EconomyId) => economies[id]?.name ?? id;
+	/** What a hold step keeps. */
+	const GOODS: Record<string, string> = { XAU: 'gold', XAG: 'silver', 'X-WHEAT': 'wheat' };
 	// Scientific notation for extreme factors (a 1923 mark is ~1e-12 of a dollar), never "0.0000".
 	const fmtRate = (r: number) =>
 		formatAmount(r, 4, locale, { scientific: true, names: numberNames });
@@ -294,6 +296,24 @@
 						{#if step.link.note}<p class="note">
 								<CurrencyText text={step.link.note} near={[step.from, step.to]} glossary />
 							</p>{/if}
+					{:else if step.operation === 'hold'}
+						{@const good = GOODS[step.good] ?? step.good}
+						<p>
+							Keep the {good} from {formatYear(step.fromYear)} to {formatYear(step.toYear)}: the
+							same
+							{step.good === 'X-WHEAT' ? 'amount' : 'weight'}, sold at the later price
+							{@render stepBadge(step, i)}
+						</p>
+						<p class="note">
+							{#if step.good === 'X-WHEAT'}
+								Wheat stands in for all prices: what the money would buy in bread, then and now.
+								Wheat was most of what most people spent; today it is a small part, so this flatters
+								the past.
+							{:else}
+								This follows the price of {good}, not prices in general: it says what the metal is
+								worth, not what the money would buy.
+							{/if}
+						</p>
 					{:else if step.operation === 'identity'}
 						<p>
 							Same currency (<span class="ccy">

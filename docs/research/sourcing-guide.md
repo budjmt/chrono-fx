@@ -135,6 +135,17 @@ cite: wiki('Kyrgyz som', 'replacing the Russian ruble … at a rate of 1 som = R
   Nyasaland federation "in 1956") is not a source for the right one. Leave the entry out instead.
 - **Public-domain books** go in `DOCS` in [cite.ts](../../scripts/data/cite.ts), such as the CIA World
   Factbook editions (`factbook(1995, 'Iraq', '…')`), and are checked the same way.
+- **Books and papers we have as PDFs** go in `BOOKS` in cite.ts (new ones in `.cache/books/`), cited with the printed page:
+  `book('hanke-kwok-2009', 353, '…')`. Keep the PDF under `.cache/` (git ignores it; most books
+  are under copyright, so they are never committed), set `file` to its path and `offset` so that
+  printed page `n` is PDF page `n + offset`, and point `url` at the publisher's page or DOI.
+  `pnpm data:citations` reads each PDF once into `.cache/books/` (`pdf_text.py`, PyMuPDF; pages
+  without a text layer, or with one that extracts as gibberish, are read with Tesseract), then checks the quote is on the cited page or runs
+  on to the next. It says which page a quote is really on. Words broken over a line ("hyper-
+  inflation") and ligatures are joined; a quote broken by a running head over a page turn is cited
+  as two quotes. A book whose PDF isn't held where the check runs is reported, not skipped: hand
+  its check to whoever has the PDF. Needs PyMuPDF (`PDF_PYTHON`, default
+  `~/.local/share/pdf-tools/bin/python`) and, for scans, Tesseract (`TESSERACT`, or on `PATH`).
 
 Where curated facts live, each with a `cite` (all registered in [citations.ts](../../scripts/data/citations.ts)):
 

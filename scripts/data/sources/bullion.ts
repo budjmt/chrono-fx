@@ -58,7 +58,7 @@ export const TROY_OUNCE = 31.1034768;
 
 /** A year's rate of the metal, as ounces per unit of `to`. */
 export interface BullionRatio {
-	id: 'XAU' | 'XAG';
+	id: string;
 	to: 'GBP' | 'USD';
 	year: number;
 	ratio: number;
@@ -144,31 +144,36 @@ export const WB_CMO_URL =
 	'https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx';
 
 /** Yearly averages of the World Bank's monthly prices, whole years only. */
-export async function wbBullion(): Promise<BullionRatio[]> {
+/**
+ * A Pink Sheet column's yearly averages: the mean of each full year's twelve monthly prices
+ * ("Gold", "Silver" in dollars an ounce; "Wheat, US HRW" in dollars a tonne).
+ */
+export async function pinkSheetYearly(name: string): Promise<Map<number, number>> {
 	const rows = readSheets(await cached('wb-cmo-monthly.xlsx', WB_CMO_URL), 2)[1]!;
 	const header = rows.find((r) => Object.values(r).includes('Gold'));
 	if (!header) throw new Error('Pink Sheet: no Gold column');
-	const col = (name: string) => {
-		const c = Object.entries(header).find(([, v]) => v === name)?.[0];
-		if (!c) throw new Error(`Pink Sheet: no ${name} column`);
-		return c;
-	};
+	const c = Object.entries(header).find(([, v]) => v === name)?.[0];
+	if (!c) throw new Error(`Pink Sheet: no ${name} column`);
+	const byYear = new Map<number, number[]>();
+	for (const r of rows) {
+		const m = /^(\d{4})M(\d{2})$/.exec(r.A ?? '');
+		const v = Number(r[c]);
+		if (!m || !Number.isFinite(v) || v <= 0) continue;
+		byYear.set(Number(m[1]), [...(byYear.get(Number(m[1])) ?? []), v]);
+	}
+	const out = new Map<number, number>();
+	for (const [year, prices] of byYear)
+		if (prices.length === 12) out.set(year, prices.reduce((a, b) => a + b, 0) / 12);
+	return out;
+}
+
+export async function wbBullion(): Promise<BullionRatio[]> {
 	const out: BullionRatio[] = [];
 	for (const [id, name] of [
 		['XAU', 'Gold'],
 		['XAG', 'Silver']
 	] as const) {
-		const c = col(name);
-		const byYear = new Map<number, number[]>();
-		for (const r of rows) {
-			const m = /^(\d{4})M(\d{2})$/.exec(r.A ?? '');
-			const v = Number(r[c]);
-			if (!m || !Number.isFinite(v) || v <= 0) continue;
-			byYear.set(Number(m[1]), [...(byYear.get(Number(m[1])) ?? []), v]);
-		}
-		for (const [year, prices] of byYear) {
-			if (prices.length < 12) continue;
-			const mean = prices.reduce((a, b) => a + b, 0) / 12;
+		for (const [year, mean] of await pinkSheetYearly(name))
 			out.push({
 				id,
 				to: 'USD',
@@ -181,7 +186,6 @@ export async function wbBullion(): Promise<BullionRatio[]> {
 						? 'The average of the year’s monthly prices (World Bank). Before 1962, unrefined silver.'
 						: 'The average of the year’s monthly prices (World Bank).'
 			});
-		}
 	}
 	return out;
 }

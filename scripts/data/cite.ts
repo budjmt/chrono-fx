@@ -5,8 +5,14 @@
  *
  * Wikipedia articles are cached as API extracts under .cache/sources/wiki/ (`pnpm
  * data:citations` fetches missing ones); the check runs against that cache.
+ *
+ * Books and papers we have as PDFs (`BOOKS`, cited with `book`) are checked against their text,
+ * page by page: each PDF's pages are read once into .cache/books/ (pdf_text.py, with OCR for
+ * scanned pages). The PDFs themselves stay out of the repository: most are under copyright.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,6 +31,10 @@ export interface Citation {
 	article?: string;
 	/** A plain-text document in DOCS, when the source is one (checked against the cache). */
 	doc?: DocId;
+	/** A book or paper in BOOKS, when the source is one (checked against its PDF's text). */
+	book?: BookId;
+	/** With `book`: the page cited, as printed. The quote may run on to the next page. */
+	page?: number;
 }
 
 /**
@@ -60,6 +70,151 @@ export const factbook = (
 	const doc = `cia-factbook-${year}` as const;
 	return { citation: `${DOCS[doc].citation}, “${country}”`, url: DOCS[doc].url, quote, doc };
 };
+
+/**
+ * Books and papers cited from a PDF we hold. `file` is the PDF, relative to the repository (under
+ * .cache/, which git ignores); `offset` is how far the PDF's page numbers run ahead of the printed
+ * ones (printed page n is PDF page n + offset: a book whose page 1 is the PDF's 7th has offset 6;
+ * a paper whose first page is printed 353, offset −352). Without `offset` (numbering that varies
+ * through the scan, or none), a quote is checked anywhere in the book, not on its page.
+ * `url` is where a reader finds it: a publisher's page or a library's copy, not ours.
+ */
+interface Book {
+	citation: string;
+	url: string;
+	file: string;
+	offset?: number;
+}
+
+/** A League of Nations Statistical Year-Book, as the National Library of Scotland scanned it. */
+const lon = (edition: string, scan: string, offset: number): Book => ({
+	citation: `League of Nations, Statistical Year-Book ${edition}`,
+	url: `https://deriv.nls.uk/dcn23/${scan.slice(0, 4)}/${scan.slice(4, 8)}/${scan}.23.pdf`,
+	file: `.cache/sources/league-of-nations-${edition.replace('/', '-').replace(/^(\d{4})-(\d{2})$/, '$1-$2')}-${scan}.23.pdf`,
+	offset
+});
+
+export const BOOKS = {
+	'hanke-kwok-2009': {
+		citation:
+			'Hanke, S. H., & Kwok, A. K. F. (2009). On the measurement of Zimbabwe’s hyperinflation',
+		url: 'https://www.cato.org/sites/cato.org/files/serials/files/cato-journal/2009/5/cj29n2-8.pdf',
+		file: '.cache/sources/hanke-and-kwock-2009-cj29n2-8.pdf',
+		offset: -352
+	},
+	'imf-ar-1965': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1965',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1965.pdf',
+		file: '.cache/sources/ar1965.pdf',
+		offset: 15
+	},
+	'imf-djibouti-1996': {
+		citation:
+			'International Monetary Fund, Djibouti—Statistical Annex (IMF Staff Country Report No. 96/44)',
+		url: 'https://www.elibrary.imf.org/view/journals/002/1996/044/article-A001-en.xml',
+		file: '.cache/sources/imf-djibouti-stat-annex.1996.issue-044-en.pdf',
+		offset: 7
+	},
+	'imf-bosnia-1996': {
+		citation:
+			'International Monetary Fund, Bosnia and Herzegovina—Recent Economic Developments (IMF Staff Country Report No. 96/104)',
+		url: 'https://www.elibrary.imf.org/view/journals/002/1996/104/article-A001-en.xml',
+		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
+		offset: 3
+	},
+	'fed-bms-1914-1941': {
+		citation:
+			'Board of Governors of the Federal Reserve System, Banking and Monetary Statistics, 1914–1941',
+		url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1914-1941-38',
+		file: '.cache/sources/BMS14-41_complete.pdf'
+	},
+	'fed-bms-1943-part-2': {
+		citation:
+			'Board of Governors of the Federal Reserve System, Banking and Monetary Statistics, Part II (1943)',
+		url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1914-1941-38',
+		file: '.cache/sources/bms_pt2_1943.pdf'
+	},
+	'fed-bms-1941-1970': {
+		citation:
+			'Board of Governors of the Federal Reserve System, Banking and Monetary Statistics, 1941–1970',
+		url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1941-1970-41',
+		file: '.cache/sources/BMS41-70_complete.pdf'
+	},
+	// Roman money and prices (M5). Free copies: open access, or from the author or publisher.
+	'scheidel-2008': {
+		citation:
+			'Scheidel, W. (2008). Real wages in Roman Egypt: A contribution to recent work on pre-modern living standards (Princeton/Stanford Working Papers in Classics)',
+		url: 'https://www.ancientportsantiques.com/wp-content/uploads/Documents/AUTHORS/Scheidel2008-Wages.pdf',
+		file: '.cache/books/scheidel-2008-real-wages-roman-egypt.pdf',
+		offset: 0
+	},
+	'harper-2016': {
+		citation:
+			'Harper, K. (2016). People, plagues, and prices in the Roman world: The evidence from Egypt. Journal of Economic History, 76(3), 803–839',
+		url: 'https://doi.org/10.1017/S0022050716000826',
+		file: '.cache/books/harper-2016-people-plagues-prices.pdf',
+		offset: -802
+	},
+	'kelly-2021': {
+		citation:
+			'Kelly, P. V. (2021). Third-century price inflation reassessed. Theoretical Roman Archaeology Journal, 4(1), 5',
+		url: 'https://doi.org/10.16995/traj.4338',
+		file: '.cache/books/kelly-2021-third-century-price-inflation.pdf',
+		offset: 0
+	},
+	'duncan-jones-1976': {
+		citation:
+			'Duncan-Jones, R. P. (1976). The price of wheat in Roman Egypt under the Principate. Chiron, 6, 241–262',
+		url: 'https://publications.dainst.org/journals/chiron/1456/5805',
+		file: '.cache/books/duncan-jones-1976-price-of-wheat.pdf',
+		offset: -239
+	},
+	'butcher-ponting-2011': {
+		citation:
+			'Butcher, K., & Ponting, M. (2011). The denarius in the first century. In N. Holmes (Ed.), Proceedings of the XIVth International Numismatic Congress, Glasgow 2009 (Vol. 1, pp. 557–568)',
+		url: 'https://wrap.warwick.ac.uk/id/eprint/37877',
+		file: '.cache/books/butcher-ponting-2011-denarius-first-century.pdf',
+		offset: -556
+	},
+	'wood-ponting-butcher-2023': {
+		citation:
+			'Wood, J. R., Ponting, M., & Butcher, K. (2023). Mints not mines: A macroscale investigation of Roman silver coinage. Internet Archaeology, 61',
+		url: 'https://doi.org/10.11141/ia.61.10',
+		file: '.cache/books/wood-ponting-butcher-2023-mints-not-mines.pdf'
+	},
+	'eu-3180-78': {
+		citation: 'Council Regulation (EEC) No 3180/78',
+		url: 'https://eur-lex.europa.eu/eli/reg/1978/3180/oj',
+		file: '.cache/sources/CELEX_31978R3180_EN_TXT.pdf'
+	},
+	'lon-yearbook-1929': lon('1929', '191215144', 6),
+	'lon-yearbook-1930-31': lon('1930/31', '191225742', 6),
+	'lon-yearbook-1931-32': lon('1931/32', '191253851', 6),
+	'lon-yearbook-1932-33': lon('1932/33', '191253854', 8),
+	'lon-yearbook-1933-34': lon('1933/34', '191253857', 8),
+	'lon-yearbook-1934-35': lon('1934/35', '191253860', 10),
+	'lon-yearbook-1935-36': lon('1935/36', '191253863', 6),
+	'lon-yearbook-1936-37': lon('1936/37', '191253866', 6),
+	'lon-yearbook-1937-38': lon('1937/38', '191253869', 4),
+	'lon-yearbook-1938-39': lon('1938/39', '191253872', 8),
+	'lon-yearbook-1939-40': lon('1939/40', '191253875', 4),
+	'lon-yearbook-1940-41': lon('1940/41', '191253878', 4),
+	'lon-yearbook-1941-42': lon('1941/42', '191253881', 86),
+	'lon-yearbook-1942-44': lon('1942/44', '191253905', 6)
+} as const satisfies Record<string, Book>;
+export type BookId = keyof typeof BOOKS;
+/** Each book's pages as text (pdf_text.py's output), by id. */
+export const BOOK_CACHE = resolve(root, '.cache/books');
+
+/** A passage on a printed page of a book or paper in BOOKS. */
+export const book = (id: BookId, page: number, quote: string | string[]): Citation => ({
+	citation: `${BOOKS[id].citation}, p. ${page}`,
+	url: BOOKS[id].url,
+	quote,
+	book: id,
+	page
+});
 
 export const wiki = (article: string, quote: string | string[]): Citation => ({
 	citation: `Wikipedia, “${article}”`,
@@ -102,6 +257,48 @@ function docText(doc: DocId): string | undefined {
 	return existsSync(f) ? readFileSync(f, 'utf8') : undefined;
 }
 
+const bookFile = (id: BookId) => resolve(BOOK_CACHE, `${id}.json`);
+
+/** A book's pages, or undefined when its PDF hasn't been read (`readBooks`). */
+function bookPages(id: BookId): string[] | undefined {
+	const f = bookFile(id);
+	return existsSync(f)
+		? (JSON.parse(readFileSync(f, 'utf8')) as { pages: string[] }).pages
+		: undefined;
+}
+
+/**
+ * PDF text as prose: ligatures unfolded (ﬁ → fi), and words broken across lines joined
+ * ("hyper-\ninflation" → "hyperinflation"). A hyphen that belongs to the word is lost too, so
+ * book quotes are compared with their hyphens taken out the same way (`bookNorm`).
+ */
+const prose = (s: string) =>
+	s
+		// Some typesetting leaves a space after a ligature ("signiﬁ cant").
+		.replace(/([\uFB00-\uFB06])\s+(?=\p{Ll})/gu, '$1')
+		.normalize('NFKC')
+		.replace(/(\p{L})[-‐\u00AD]\s*\n\s*(\p{L})/gu, '$1$2');
+const bookNorm = (s: string) => norm(prose(s)).replace(/(\p{L})-(\p{L})/gu, '$1$2');
+
+/**
+ * Where `quote` is in a book: the PDF page index it starts on, or undefined. Looked for on the
+ * cited page and the next together (a quote can run over), then anywhere, to say where it is.
+ * A running head other than the page number breaks a quote over a page turn: cite its two parts
+ * as two quotes.
+ */
+export function findInBook(pages: string[], quote: string, from?: number): number | undefined {
+	const q = bookNorm(quote);
+	// Over a page turn, without the next page's number at its head ("cen-" | "354" | "tury").
+	const next = (i: number) => (pages[i + 1] ?? '').replace(/^\s*\d+\s*\n/, '');
+	const at = (i: number) => bookNorm(`${pages[i] ?? ''}${next(i)}`).includes(q);
+	if (from !== undefined && at(from)) return from;
+	// Elsewhere: the page it is wholly on, else the one it starts on.
+	const alone = pages.findIndex((p) => bookNorm(p).includes(q));
+	if (alone >= 0) return alone;
+	const i = pages.findIndex((_, i) => at(i));
+	return i < 0 ? undefined : i;
+}
+
 function articleText(article: string): string | undefined {
 	const f = cacheFile(article);
 	if (!existsSync(f)) return undefined;
@@ -118,6 +315,26 @@ export function checkCitations(cites: { label: string; cite: Citation }[]): stri
 	for (const { label, cite } of cites) {
 		const qs = quotes(cite);
 		if (!qs.length || qs.some((q) => !q.trim())) problems.push(`${label}: citation has no quote`);
+		if (cite.book) {
+			const b = BOOKS[cite.book];
+			const pages = bookPages(cite.book);
+			if (pages === undefined) {
+				problems.push(`${label}: ${cite.book} not read (pnpm data:citations; PDF ${b.file})`);
+				continue;
+			}
+			const offset = 'offset' in b ? b.offset : undefined;
+			const want =
+				cite.page === undefined || offset === undefined ? undefined : cite.page + offset - 1;
+			for (const q of qs) {
+				const i = findInBook(pages, q, want);
+				if (i === undefined) problems.push(`${label}: quote not found in ${cite.citation}: “${q}”`);
+				else if (want !== undefined && i !== want)
+					problems.push(
+						`${label}: quote is on p. ${i - offset! + 1}, not p. ${cite.page}, of ${b.citation}: “${q}”`
+					);
+			}
+			continue;
+		}
 		if (cite.doc) {
 			const text = docText(cite.doc);
 			if (text === undefined) {
@@ -142,8 +359,35 @@ export function checkCitations(cites: { label: string; cite: Citation }[]): stri
 	return problems;
 }
 
+/** The Python with PyMuPDF that reads PDFs (pdf_text.py). */
+const PDF_PYTHON =
+	process.env.PDF_PYTHON ?? resolve(homedir(), '.local/share/pdf-tools/bin/python');
+
+/**
+ * Read the PDFs of the books `cites` refer to into .cache/books/, where not read yet or changed
+ * since. A PDF we don't have is left for checkCitations to report.
+ */
+export function readBooks(cites: Citation[]): void {
+	mkdirSync(BOOK_CACHE, { recursive: true });
+	for (const id of new Set(cites.map((c) => c.book).filter((b): b is BookId => !!b))) {
+		const pdf = resolve(root, BOOKS[id].file);
+		if (!existsSync(pdf)) continue;
+		const out = bookFile(id);
+		if (existsSync(out) && statSync(out).mtimeMs >= statSync(pdf).mtimeMs) continue;
+		console.log(`  ↓ ${id} (reading ${BOOKS[id].file})`);
+		if (!existsSync(PDF_PYTHON))
+			throw new Error(
+				`${id}: reading PDFs needs Python with PyMuPDF; set PDF_PYTHON (now ${PDF_PYTHON})`
+			);
+		execFileSync(PDF_PYTHON, ['-I', resolve(root, 'scripts/data/pdf_text.py'), pdf, out], {
+			stdio: ['ignore', 'inherit', 'inherit']
+		});
+	}
+}
+
 /** Fetch the articles and documents `cites` refer to that aren't cached yet, politely. */
 export async function fetchMissing(cites: Citation[]): Promise<void> {
+	readBooks(cites);
 	mkdirSync(TEXT_CACHE, { recursive: true });
 	for (const d of new Set(cites.map((c) => c.doc).filter((d): d is DocId => !!d))) {
 		if (existsSync(docFile(d))) continue;

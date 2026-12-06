@@ -1,4 +1,4 @@
-import { convert, convertInverse, type ConversionContext } from '#lib/domain/convert.js';
+import { convert, convertInverse, metalOf, type ConversionContext } from '#lib/domain/convert.js';
 import { dayPointAt } from '#lib/domain/history.js';
 import { dailyOf } from '#lib/domain/inflation.js';
 import { Lineage } from '#lib/domain/lineage.js';
@@ -65,11 +65,26 @@ export type Side = 'from' | 'to';
  * - 'supported': whichever rests on better-rated data (compareReliability).
  *
  * The third method, through US prices, can't be chosen: both fall back on it when the others fail.
+ * The fourth, by weight of metal, can be, where a side is metal money (`metalSide`); the fifth,
+ * in wheat, where a side is pinned before 1500 (`deep`). Both automatic choices fall back on
+ * wheat, then metal, when no prices can be followed (ancient money).
  */
 export type MethodChoice = Exclude<ConversionMethod, 'ref'> | 'accurate' | 'supported';
-export const METHOD_CHOICES: readonly MethodChoice[] = ['accurate', 'supported', 'itc', 'cti'];
+export const METHOD_CHOICES: readonly MethodChoice[] = [
+	'accurate',
+	'supported',
+	'itc',
+	'cti',
+	'wheat',
+	'metal'
+];
 export const isAutomatic = (m: MethodChoice): m is 'accurate' | 'supported' =>
 	m === 'accurate' || m === 'supported';
+
+/** Before 1500 there are no price indices; wheat prices are what there is (method 'wheat'). */
+const DEEP_BEFORE: Year = 1500;
+const isDeep = (sides: { from: { pin?: Period }; to: { pin?: Period } }) =>
+	[sides.from.pin, sides.to.pin].some((p) => p && p.year < DEEP_BEFORE);
 
 export interface ConverterInit {
 	from?: CurrencyId;
@@ -359,14 +374,32 @@ export class ConverterState {
 		const cti = run('cti');
 		if (accurate && keepsPayersPrices(itc, cti)) return itc;
 		const r = compareReliability(cti, itc) < 0 ? cti : itc;
-		if (r.ok || !this.#mayUseReference) return r;
-		const ref = run('ref');
-		return ref.ok ? ref : r;
+		if (r.ok) return r;
+		const ref = this.#mayUseReference ? run('ref') : undefined;
+		if (ref?.ok) return ref;
+		const wheat = isDeep(sides) ? run('wheat') : undefined;
+		if (wheat?.ok) return wheat;
+		const metal = this.metalSide ? run('metal') : undefined;
+		return metal?.ok ? metal : r;
+	}
+
+	/** A side pinned before 1500: wheat prices are the measure there (method 'wheat'). */
+	get deep(): boolean {
+		return isDeep({ from: { pin: this.pin('from') }, to: { pin: this.pin('to') } });
 	}
 
 	/** One currency across time is about its own prices: another country's would say nothing. */
 	get #mayUseReference(): boolean {
 		return this.from !== this.to;
+	}
+
+	/**
+	 * The metal of a side that is metal money (gold, silver, or coins of them such as the
+	 * denarius), for the "by weight of metal" method; undefined when both are paper.
+	 */
+	get metalSide(): CurrencyId | undefined {
+		const ctx = this.#context();
+		return metalOf(ctx, this.from) ?? metalOf(ctx, this.to);
 	}
 
 	/** A catalog id for `code`: the id itself, or a pre-ISO code as shown ("RM" → "X-RM"). */
@@ -523,13 +556,29 @@ export class ConverterState {
 		const itc = this.#run('itc');
 		const cti = this.methodMatters || this.method === 'cti' ? this.#run('cti') : undefined;
 		const stuck = this.methodMatters && this.#mayUseReference && !itc.ok && !cti?.ok;
-		return { itc, cti, ref: stuck ? this.#run('ref') : undefined };
+		const ref = stuck ? this.#run('ref') : undefined;
+		// By weight of metal: when chosen, as the comparison where a side is metal, or when
+		// nothing else gives a result (money older than any price index).
+		const none = !itc.ok && !cti?.ok && !ref?.ok;
+		const metal =
+			this.method === 'metal' || (this.metalSide && (this.methodMatters || none))
+				? this.#run('metal')
+				: undefined;
+		// In wheat likewise, where a side is pinned before 1500.
+		const wheat =
+			this.method === 'wheat' || (this.deep && (this.methodMatters || none))
+				? this.#run('wheat')
+				: undefined;
+		return { itc, cti, ref, metal, wheat };
 	});
 
 	/** The more reliable method here, whichever is chosen (itc on a tie). */
 	bestMethod: ConversionMethod = $derived.by(() => {
-		const { itc, cti, ref } = this.#runs;
+		const { itc, cti, ref, metal, wheat } = this.#runs;
 		if (ref?.ok) return 'ref';
+		// No prices: what the money would buy in wheat, else what its metal is worth.
+		if (!itc.ok && !cti?.ok && wheat?.ok) return 'wheat';
+		if (!itc.ok && !cti?.ok && metal?.ok) return 'metal';
 		return cti && compareReliability(cti, itc) < 0 ? 'cti' : 'itc';
 	});
 
@@ -548,13 +597,19 @@ export class ConverterState {
 	 * F9: the same conversion under the other method, for the side-by-side comparison. Only
 	 * computed when the method matters, and not for US prices, used when both others fail.
 	 */
-	alternative: ConversionResult | undefined = $derived.by(() =>
-		this.methodMatters && this.effectiveMethod !== 'ref'
-			? this.effectiveMethod === 'itc'
-				? this.#runs.cti
-				: this.#runs.itc
-			: undefined
-	);
+	alternative: ConversionResult | undefined = $derived.by(() => {
+		if (!this.methodMatters || this.effectiveMethod === 'ref') return undefined;
+		const { itc, cti, metal, wheat } = this.#runs;
+		const prices = cti && compareReliability(cti, itc) < 0 ? cti : itc;
+		// Wheat against metal (the denarius: what it bought, and what its silver is worth), else
+		// against the better price method; a price method against the other, or, where that has
+		// no result, against wheat or metal (gold of 1900).
+		if (this.effectiveMethod === 'wheat') return metal?.ok ? metal : prices;
+		if (this.effectiveMethod === 'metal') return wheat?.ok ? wheat : prices;
+		const other = this.effectiveMethod === 'itc' ? cti : itc;
+		if (other?.ok) return other;
+		return wheat?.ok ? wheat : metal?.ok ? metal : other;
+	});
 
 	/**
 	 * U2: the reliability this conversion would have with `side` pinned to each year in

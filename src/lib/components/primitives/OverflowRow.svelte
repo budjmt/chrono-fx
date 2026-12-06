@@ -104,6 +104,11 @@
 		.first {
 			max-width: 27rem;
 		}
+		/* Five or six (in wheat, by weight of metal, for ancient money) take the room they need;
+		   the rest go to the menu. */
+		.first:has(:global(.buttons label:nth-of-type(5))) {
+			max-width: 42rem;
+		}
 		.row:not(.alone) > :is(.first, .shelf) :global(.buttons label),
 		.row:not(.alone) .face {
 			min-height: 2.75rem;

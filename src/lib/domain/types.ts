@@ -40,7 +40,16 @@ export interface Source {
  * encyclopedia entries, software, reports and (via legal style) legislation.
  */
 export interface Reference {
-	type: 'dataset' | 'webpage' | 'encyclopedia' | 'report' | 'legislation' | 'software' | 'book';
+	type:
+		| 'dataset'
+		| 'webpage'
+		| 'encyclopedia'
+		| 'report'
+		| 'legislation'
+		| 'software'
+		| 'book'
+		| 'article'
+		| 'chapter';
 	/** Organisation, or "Surname, I." for people; omitted for unsigned encyclopedia entries. */
 	author?: string;
 	/** "YYYY" or "YYYY-MM-DD"; omitted = n.d. */
@@ -48,8 +57,14 @@ export interface Reference {
 	title: string;
 	/** Version, edition, series code or report number, shown in parentheses after the title. */
 	detail?: string;
-	/** Website, database or encyclopedia the item is part of. */
+	/** Website, database or encyclopedia the item is part of; the journal of an article; the book of a chapter. */
 	container?: string;
+	/** An article's volume and issue, "76(3)". */
+	volume?: string;
+	/** An article's or chapter's pages, "803–839". */
+	pages?: string;
+	/** A chapter's book's editors, as printed: "N. Holmes", "A. Bowman & A. Wilson". */
+	editor?: string;
 	publisher?: string;
 	url?: string;
 	/** Retrieval date (YYYY-MM-DD) for content that changes over time. */
@@ -151,6 +166,11 @@ export interface Currency {
 	kind: CurrencyKind;
 	/** Which price index applies (docs/spec.md §4.2). */
 	economy?: EconomyId;
+	/**
+	 * The metal its coins were, for the "by weight of metal" method (convert.ts): silver for the
+	 * denarius. Gold and silver themselves (XAU, XAG) are their own.
+	 */
+	metal?: 'XAU' | 'XAG';
 	/** The economy is a stand-in (e.g. the largest member of a currency union). */
 	economyProxy?: boolean;
 	/**
@@ -301,6 +321,14 @@ export interface AnnualSeries {
 	anchors?: SeriesAnchor[];
 	/** Years apart two anchors may be and still be joined. Absent: never joined. */
 	reach?: number;
+	/**
+	 * What the anchors are units of this currency per: absent, one US dollar; else a currency
+	 * that has a series itself (an ounce of silver, `XAG`, for the denarius, which predates the
+	 * dollar by two thousand years). Yearly values are always per dollar, so one series can be
+	 * quoted in silver in antiquity and in dollars today (wheat). fx.ts follows hubs until both
+	 * sides meet.
+	 */
+	hub?: CurrencyId;
 	/**
 	 * Years whose value is not chained to the years before (e.g. a source's two runs on
 	 * different bases, with missing years between). No ratio or interpolation may span one.
@@ -584,6 +612,19 @@ export type Step =
 			tier: Tier;
 	  }
 	| {
+			/**
+			 * Keep an amount of a good from one time to another: an ounce of metal stays an ounce
+			 * (method 'metal'; exact in metal, it shows the metal's price then and now, not prices
+			 * in general), or a hectolitre of wheat a hectolitre (method 'wheat'; wheat standing for
+			 * all prices, so rated C at best).
+			 */
+			operation: 'hold';
+			good: CurrencyId;
+			fromYear: Year;
+			toYear: Year;
+			tier: Tier;
+	  }
+	| {
 			operation: 'identity';
 			currency: CurrencyId;
 			tier: Tier;
@@ -592,8 +633,9 @@ export type Step =
 /**
  * Inflate then convert, convert then inflate, or through the reference economy's prices
  * (REFERENCE in convert.ts), for when neither side's own can be followed (docs/spec.md §4.2).
+ * Or by weight of metal: bought as gold or silver then, kept, and sold (M5's bullion bridge).
  */
-export type ConversionMethod = 'itc' | 'cti' | 'ref';
+export type ConversionMethod = 'itc' | 'cti' | 'ref' | 'metal' | 'wheat';
 
 export interface ConversionSideInput {
 	currency: CurrencyId;

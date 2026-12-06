@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { Reference } from '#lib/domain/types.js';
 import { inText, reference, refFor, uniqueWorks, workKey } from './citation.js';
 
 const text = (r: Parameters<typeof reference>[0]) =>
@@ -54,6 +55,54 @@ describe('APA 7 references', () => {
 		const r = refFor({ name: 'Some page', url: 'https://example.org/' });
 		expect(r && reference(r)[0]).toMatchObject({ text: 'Some page', url: 'https://example.org/' });
 		expect(refFor({ name: 'Derived', url: '' })).toBeUndefined();
+	});
+});
+
+describe('APA 7 articles and chapters', () => {
+	it('formats a journal article: title plain, journal and volume italic, pages', () => {
+		const r: Reference = {
+			type: 'article',
+			author: 'Harper, K.',
+			date: '2016',
+			title: 'People, plagues, and prices in the Roman world',
+			container: 'Journal of Economic History',
+			volume: '76(3)',
+			pages: '803–839',
+			url: 'https://doi.org/10.1017/S0022050716000826'
+		};
+		expect(text(r)).toBe(
+			'Harper, K. (2016). People, plagues, and prices in the Roman world. Journal of Economic History, 76(3), 803–839. https://doi.org/10.1017/S0022050716000826'
+		);
+		expect(
+			reference(r)
+				.filter((x) => x.italic)
+				.map((x) => x.text)
+		).toEqual(['Journal of Economic History', '76']);
+		expect(inText(r)).toBe('Harper, 2016');
+	});
+
+	it('formats a chapter in an edited book, and names two authors in text', () => {
+		const r: Reference = {
+			type: 'chapter',
+			author: 'Butcher, K., & Ponting, M.',
+			date: '2011',
+			title: 'The denarius in the first century',
+			editor: 'N. Holmes',
+			container: 'Proceedings of the XIVth International Numismatic Congress',
+			detail: 'Vol. 1',
+			pages: '557–568',
+			publisher: 'International Numismatic Council'
+		};
+		expect(text(r)).toBe(
+			'Butcher, K., & Ponting, M. (2011). The denarius in the first century. In N. Holmes (Ed.), Proceedings of the XIVth International Numismatic Congress (Vol. 1, pp. 557–568). International Numismatic Council. '
+		);
+		expect(inText(r)).toBe('Butcher & Ponting, 2011');
+		expect(inText({ ...r, author: 'Wood, J. R., Ponting, M., & Butcher, K.' })).toBe(
+			'Wood et al., 2011'
+		);
+		expect(inText({ ...r, author: 'International Monetary Fund' })).toBe(
+			'International Monetary Fund, 2011'
+		);
 	});
 });
 

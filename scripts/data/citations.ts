@@ -12,6 +12,7 @@ import {
 	FX_PEGS,
 	UNIT_RESTATEMENTS
 } from './curation.js';
+import { ANCIENT_CITES } from './sources/ancient.js';
 import { BULLION_CITES } from './sources/bullion.js';
 import { SILVER_CITES } from './sources/us-mint.js';
 import { CITED_SUBUNITS } from './subunits.js';
@@ -72,12 +73,14 @@ export function allCitations(): { label: string; cite: Citation }[] {
 			cite
 		})),
 		...CLIO_PRICE_RUNS.flatMap((r) =>
-			r.rebase
-				? [{ label: `CLIO_PRICE_RUNS ${r.economy} ${r.rebase.year}`, cite: r.rebase.cite }]
-				: []
+			(r.rebase?.cites ?? []).map((cite) => ({
+				label: `CLIO_PRICE_RUNS ${r.economy} ${r.rebase!.year}`,
+				cite
+			}))
 		),
 		...SILVER_CITES,
 		...BULLION_CITES,
+		...ANCIENT_CITES,
 		...FX_PEGS.map((x) => ({ label: `FX_PEGS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UNIT_RESTATEMENTS.map((x) => ({
 			label: `UNIT_RESTATEMENTS ${x.area} ${x.years.join('–')}`,

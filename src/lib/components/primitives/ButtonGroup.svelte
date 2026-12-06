@@ -106,6 +106,21 @@
 	label + label {
 		border-left: 1px solid var(--rule);
 	}
+	/* Five or six on a phone (the methods, for ancient money): two rows of three. */
+	@media (max-width: 43.99rem) {
+		.buttons:has(label:nth-of-type(5)) {
+			flex-wrap: wrap;
+		}
+		.buttons:has(label:nth-of-type(5)) label {
+			flex-basis: 30%;
+		}
+		.buttons:has(label:nth-of-type(5)) label:nth-of-type(3n + 1) {
+			border-left: 0;
+		}
+		.buttons:has(label:nth-of-type(5)) label:nth-of-type(n + 4) {
+			border-top: 1px solid var(--rule);
+		}
+	}
 	/* Over the whole button, so it takes the click. */
 	input {
 		position: absolute;
