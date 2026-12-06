@@ -216,7 +216,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The silver in a Roman denarius from its introduction (211 BCE) to 300 CE, from its weight and purity. Converted by weight of silver, at a later year’s price of silver: what the metal is worth, not what the coin would buy.'
+			'The silver in a Roman denarius from its introduction (211 BCE) to 200 CE, from its weight and purity. Converted by weight of silver, at a later year’s price of silver: what the metal is worth, not what the coin would buy.'
+	},
+	'marussi-2022': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Caracalla’s antoninianus of 215, a coin tariffed at two denarii: its weight and its silver, from chemical analyses of Roman coins. It gives the denarius’s silver when the denarius was counted in these coins.'
+	},
+	'kropff-2016': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Diocletian’s Edict on Maximum Prices of 301, in Kropff’s translation: a pound of refined silver at 6,000 denarii. By then the denarius was a unit of account, and the Edict’s bullion price is what one was worth in silver. Between 215 and 301 the denarius’s silver is estimated (an order of magnitude): most of its fall came in the 260s.'
 	},
 	'us-gold-reserve-1934': {
 		group: 'fx',

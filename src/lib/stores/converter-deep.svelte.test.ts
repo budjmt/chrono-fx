@@ -46,3 +46,23 @@ describe('which methods give a result before 1500', () => {
 		expect(make('from=GBP&fromYear=1900&to=USD').metalSide).toBeUndefined();
 	});
 });
+
+describe('"In wheat" after 1500, while yearly wheat prices run (to 1914)', () => {
+	it('is offered for 1900, but not picked over prices', () => {
+		const s = make('from=USD&fromYear=1900&to=USD');
+		expect(s.wheatEra).toBe(true);
+		expect(s.deep).toBe(false);
+		expect(s.gives('wheat')).toBe(true);
+		expect(s.effectiveMethod).not.toBe('wheat');
+		expect(s.gives('labour')).toBe(true); // not worked out: days of work isn't offered
+	});
+
+	it('is not offered from 1915, where the yearly prices stop', () => {
+		expect(make('from=USD&fromYear=1930&to=USD').wheatEra).toBe(false);
+	});
+
+	it('gives a result in wheat for 1900 when chosen', () => {
+		const s = make('from=USD&fromYear=1900&to=USD&method=wheat');
+		expect(s.result.ok).toBe(true);
+	});
+});

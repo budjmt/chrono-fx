@@ -365,9 +365,9 @@
 								earned it, in days of their work. Today’s day is eight hours at the US federal
 								minimum wage.
 							{:else if step.good === 'X-WHEAT'}
-								Wheat stands in for all prices: what the money would buy in bread, then and now.
-								Wheat was most of what most people spent; today it is a small part, so this flatters
-								the past.
+								Wheat stands in for all prices: what the money would buy in bread, then and now. For
+								most of history bread was most of what most people spent; today wheat is a small
+								part, so this flatters the past.
 							{:else}
 								This follows the price of {good}, not prices in general: it says what the metal is
 								worth, not what the money would buy.

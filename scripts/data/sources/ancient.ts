@@ -27,7 +27,7 @@ export const ANCIENT: Currency[] = [
 		issuers: [],
 		region: 'europe',
 		validFrom: -210,
-		validTo: 300,
+		validTo: 301,
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Denarius'
@@ -365,18 +365,36 @@ const STANDARDS: Standard[] = [
 		],
 		source: 'wiki-denarius'
 	},
+	// From Caracalla the denarius was counted in antoniniani of two denarii, then, as they lost
+	// their silver, it became a unit of account; its worth in silver is then the Edict's.
 	{
-		years: [300, 300],
-		grams: 0.15,
+		years: [215, 215],
+		grams: (5.11 * 0.5) / 2,
 		tier: 'C',
-		how: 'A 3 g coin of 5% silver: 0.15 g of silver.',
+		how: 'Caracalla’s antoninianus, tariffed at 2 denarii: 5.11 g of about 50% silver, so about 1.28 g of silver a denarius.',
 		cites: [
-			wiki(DENARIUS, [
-				'Later Roman emperors also reduced its weight to 3 grams in the late 3rd century.',
-				'plummeted to 5% purity by 300 AD'
+			book('marussi-2022', 2, [
+				'This coin has been valued at 2 denarii',
+				'it was equal to 1 1 2 denarii in weight (5.11 g)',
+				'the silver content dropped from about 50% to 42%'
 			])
 		],
-		source: 'wiki-denarius'
+		source: 'marussi-2022'
+	},
+	{
+		// The Edict on Maximum Prices, late 301: a Roman pound of 328.9 g for 6,000 denarii.
+		years: [301, 301],
+		grams: 328.9 / 6000,
+		tier: 'B',
+		how: 'The Edict on Maximum Prices (301) sets a pound of refined silver at 6,000 denarii; at 328.9 g a pound, 0.055 g of silver a denarius. The coins of the day were tariffed above their silver.',
+		cites: [
+			book('kropff-2016', 58, 'Refined silver of the first quality 1 lb 6.000'),
+			wiki(
+				'Ancient Roman units of measurement',
+				'Modern estimates of the libra range from 322 to 329 g (11.4 to 11.6 oz) with 5076 grains or 328.9 g (11.60 oz) an accepted figure.'
+			)
+		],
+		source: 'kropff-2016'
 	}
 ];
 

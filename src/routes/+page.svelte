@@ -733,7 +733,7 @@
 	/** "gold" or "silver": the metal of a side that is metal money (conv.metalSide). */
 	const metalName = $derived(conv.metalSide === 'XAG' ? 'silver' : 'gold');
 	/**
-	 * The methods, with "in wheat" and "in days of work" before 1500 and "by weight of metal" where
+	 * The methods, with "in wheat" before 1915, "in days of work" before 1500 and "by weight of metal" where
 	 * a side is metal money; each of those three only where it gives a result, and the two price
 	 * methods, before 1500, only where either does (ancient money has no prices to follow). The
 	 * chosen method always stays, so a link that names one keeps it.
@@ -744,13 +744,17 @@
 		return conv.gives(id as 'wheat' | 'labour' | 'metal');
 	};
 	const goodMethods = $derived([
-		...(conv.deep
+		...(conv.wheatEra
 			? [
 					{
 						id: 'wheat' as const,
 						label: 'In wheat',
 						hint: 'What the money bought in wheat then, priced in wheat later: what it would buy, measured in bread'
-					},
+					}
+				]
+			: []),
+		...(conv.deep
+			? [
 					{
 						id: 'labour' as const,
 						label: 'In days of work',

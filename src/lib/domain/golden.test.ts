@@ -1042,10 +1042,19 @@ describe('golden: by weight of metal (M5)', () => {
 	it('rates the debasement between two cited standards an order of magnitude (E)', () => {
 		const d = run(1, 'X-DENARIUS', 250, 'USD', 2020, 'metal');
 		expect(d.ok && d.tier).toBe('E');
-		// Between 1.9 g (200 CE) and 0.15 g (300 CE).
+		// Between 1.28 g (215, Caracalla's antoninianus) and 0.055 g (301, the Edict).
 		const g = amount(run(1, 'X-DENARIUS', 250, 'XAG', 250, 'cti')) * 31.1034768;
-		expect(g).toBeGreaterThan(0.15);
-		expect(g).toBeLessThan(1.9);
+		expect(g).toBeGreaterThan(0.055);
+		expect(g).toBeLessThan(1.28);
+	});
+
+	it('ends with the Edict on Maximum Prices: 6,000 denarii a pound of silver', () => {
+		// A pound of 328.9 g (Wikipedia, "Ancient Roman units of measurement").
+		near(amount(run(6000, 'X-DENARIUS', 301, 'XAG', 301, 'cti')) * 31.1034768, 328.9, 1e-3);
+		expect(run(1, 'X-DENARIUS', 301, 'XAG', 301, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+		// Caracalla's antoninianus of 215: 5.11 g of about 50% silver, for 2 denarii.
+		near(amount(run(1, 'X-DENARIUS', 215, 'XAG', 215, 'cti')) * 31.1034768, 1.2775, 1e-3);
+		expect(run(1, 'X-DENARIUS', 302, 'XAG', 302, 'cti').ok).toBe(false);
 	});
 
 	it('has no other method for it: no price index reaches back so far', () => {

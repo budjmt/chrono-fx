@@ -129,6 +129,8 @@ denarius_, so the names carry through even where no legal ratio does.
       about 63 g from 32s. a quarter). It joins Egypt's in `X-WHEAT`, so a pound of 1300 converts "in wheat"
       (≈ $212 of 2020; $211 by silver). Not used: Clark's "England" and Exeter wheat (10–20 times low) and the
       Winchester series (a steady two-thirds of Mitchell's; another measure). Still open: 1915–1959.
+      "In wheat" is offered wherever a side is pinned before 1915 (`wheatEra`), but picked by itself only
+      before 1500, where no prices reach.
       **English prices 1209–1498** (`englishPrices`, done 2026-12-06): an index fitted to 22 of Clark's series
       (an item's level plus a year's, groups weighted towards food), chained to Clio Infra over 1499–1520.
       Checked against Clark's own index (Bank of England A47, validation only): within 7% by decade from 1330
@@ -180,9 +182,16 @@ denarius_, so the names carry through even where no legal ratio does.
 ### 2.6 Diocletian and the 3rd-century collapse, 215–309
 
 - [ ] **Antoninianus** (215) and its debasement to a few percent silver by 270; Aurelian's reform (274);
-      Diocletian's reform (294) and the **denarius communis** as unit of account.
+      Diocletian's reform (294) and the **denarius communis** as unit of account. Started 2026-12-06: the
+      denarius's silver at 215 from Caracalla's antoninianus (2 denarii, 5.11 g of about 50%: 1.28 g a
+      denarius, C, Marussi et al. 2022 p. 2), replacing Wikipedia's "3 g of 5% by 300" (a coin's metal, not
+      the unit's worth). 215–301 is estimated between the points (E). Open: the 260s collapse and 274
+      (Estiot's chart and Aurelian's XXI need weights from a checkable source); after 301, the denarius in
+      Egypt's talents (late-roman.md Table 3a; 1 T = 1,500 den is an assumption).
 - [ ] **Diocletian's Edict on Maximum Prices (301)**: hundreds of prices in denarii, and the currency edict
-      that doubled face values the same year. The best single price list of antiquity.
+      that doubled face values the same year. The best single price list of antiquity. Started 2026-12-06:
+      its pound of refined silver at 6,000 denarii (Kropff p. 58; a pound of 328.9 g) ends the denarius,
+      0.055 g of silver a denarius (B); the denarius now runs to 301. Open: its wheat and wage prices.
 - [ ] **A high-inflation episode** (spec §6.4): prices in Egypt rose many times over the 3rd and 4th centuries
       (Rathbone). Same treatment as the modern ones: rated D, with stable years before.
 

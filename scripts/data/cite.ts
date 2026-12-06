@@ -201,6 +201,20 @@ export const BOOKS = {
 		file: '.cache/books/kelly-2021-third-century-price-inflation.pdf',
 		offset: 0
 	},
+	'kropff-2016': {
+		citation:
+			'Kropff, A. (2016). An English translation of the Edict on Maximum Prices, also known as the Price Edict of Diocletian (Version 2.1)',
+		url: 'https://kark.uib.no/antikk/dias/priceedict.pdf',
+		file: '.cache/books/kropff-2016-edict.pdf',
+		offset: 0
+	},
+	'marussi-2022': {
+		citation:
+			'Marussi, G., Crosera, M., Prenesti, E., Cristofori, D., Callegher, B., & Adami, G. (2022). A multi-analytical approach on silver-copper coins of the Roman Empire to elucidate the economy of the 3rd century A.D. Molecules, 27(20), 6903',
+		url: 'https://doi.org/10.3390/molecules27206903',
+		file: '.cache/books/marussi-2022.pdf',
+		offset: 0
+	},
 	'duncan-jones-1976': {
 		citation:
 			'Duncan-Jones, R. P. (1976). The price of wheat in Roman Egypt under the Principate. Chiron, 6, 241–262',

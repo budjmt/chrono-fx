@@ -65,8 +65,9 @@ export type Side = 'from' | 'to';
  * - 'supported': whichever rests on better-rated data (compareReliability).
  *
  * The third method, through US prices, can't be chosen: both fall back on it when the others fail.
- * The fourth, by weight of metal, can be, where a side is metal money (`metalSide`); the fifth
- * and sixth, in wheat and in days of work, where a side is pinned before 1500 (`deep`). Both
+ * The fourth, by weight of metal, can be, where a side is metal money (`metalSide`); the fifth,
+ * in wheat, where a side is pinned before 1915 (`wheatEra`); the sixth, in days of work, where a
+ * side is pinned before 1500 (`deep`). Both
  * automatic choices fall back on wheat, then metal, when no prices can be followed (ancient
  * money); days of work, with far fewer data (wages of 75–174 CE), only when chosen.
  */
@@ -87,6 +88,8 @@ export const isAutomatic = (m: MethodChoice): m is 'accurate' | 'supported' =>
 const DEEP_BEFORE: Year = 1500;
 const isDeep = (sides: { from: { pin?: Period }; to: { pin?: Period } }) =>
 	[sides.from.pin, sides.to.pin].some((p) => p && p.year < DEEP_BEFORE);
+/** Wheat prices run every year to 1914 (then again from 1960): offered as a measure until then. */
+const WHEAT_BEFORE: Year = 1915;
 
 export interface ConverterInit {
 	from?: CurrencyId;
@@ -390,6 +393,11 @@ export class ConverterState {
 		return isDeep({ from: { pin: this.pin('from') }, to: { pin: this.pin('to') } });
 	}
 
+	/** A side pinned before 1915, while yearly wheat prices run: "In wheat" is offered. */
+	get wheatEra(): boolean {
+		return [this.pin('from'), this.pin('to')].some((p) => p && p.year < WHEAT_BEFORE);
+	}
+
 	/** One currency across time is about its own prices: another country's would say nothing. */
 	get #mayUseReference(): boolean {
 		return this.from !== this.to;
@@ -567,11 +575,12 @@ export class ConverterState {
 			this.method === 'metal' || (this.metalSide && (this.methodMatters || none))
 				? this.#run('metal')
 				: undefined;
-		// In wheat likewise, where a side is pinned before 1500.
+		// In wheat likewise, where a side is pinned before 1915 (picked by itself only before 1500,
+		// where nothing else gives a result).
 		const wheat =
 			this.method === 'wheat' ||
 			this.method === 'labour' ||
-			(this.deep && (this.methodMatters || none))
+			(this.wheatEra && (this.methodMatters || none))
 				? this.#run('wheat')
 				: undefined;
 		// In days of work: when chosen (wheat is then its comparison), and before 1500 to know

@@ -494,6 +494,39 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'marussi-2022': {
+		id: 'marussi-2022',
+		name: 'Marussi et al. (2022), silver-copper coins of the Roman Empire (the antoninianus)',
+		url: 'https://doi.org/10.3390/molecules27206903',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'article',
+			author: 'Marussi, G., Crosera, M., Prenesti, E., Cristofori, D., Callegher, B., & Adami, G.',
+			date: '2022',
+			title:
+				'A multi-analytical approach on silver-copper coins of the Roman Empire to elucidate the economy of the 3rd century A.D.',
+			container: 'Molecules',
+			volume: '27(20)',
+			pages: '6903',
+			url: 'https://doi.org/10.3390/molecules27206903'
+		}
+	},
+	'kropff-2016': {
+		id: 'kropff-2016',
+		name: 'Kropff, English translation of the Edict on Maximum Prices (301)',
+		url: 'https://kark.uib.no/antikk/dias/priceedict.pdf',
+		license: 'No licence stated; a price cited as a fact, with a short quote',
+		ref: {
+			type: 'book',
+			author: 'Kropff, A.',
+			date: '2016',
+			title:
+				'An English translation of the Edict on Maximum Prices, also known as the Price Edict of Diocletian',
+			detail: 'Version 2.1',
+			url: 'https://kark.uib.no/antikk/dias/priceedict.pdf',
+			retrieved: '2026-12-06'
+		}
+	},
 	'us-gold-reserve-1934': {
 		id: 'us-gold-reserve-1934',
 		name: 'Gold Reserve Act of 1934 (gold at $35 an ounce)',
