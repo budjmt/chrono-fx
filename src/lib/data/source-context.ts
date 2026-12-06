@@ -128,6 +128,24 @@ export const CONTEXT: Record<
 		context:
 			'The yearly premium on gold in Argentina for 1885–1898, when its paper peso floated: what makes a paper peso’s rate out of a gold one’s.'
 	},
+	'allen-unger': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The silver in a pound sterling of 240 pence, every year from 1209 to 1788, from Robert Allen’s London series (carried back from 1259 along Gregory Clark’s), in Allen and Unger’s open database. It lets the pound convert by weight of silver before its rate to the dollar begins; it agrees with the mint’s recorded standards.'
+	},
+	'us-mint-silver': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The year’s average price of silver in New York, 1913–1959, as the US Mint compiled it from market quotations: asked prices to 1917, the mean of bid and asked to 1944, “official” prices from 1945. It closes the gap between the Mint’s earlier series and the World Bank’s from 1960.'
+	},
+	'us-mint-ratio': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'How many ounces of silver an ounce of gold was worth each year since 1687 (Soetbeer’s figures to 1832, then London’s). With the pound’s fixed gold it gives silver in 1789–1796 and 1821–1836, worked out rather than a quoted price of silver.'
+	},
 	'us-mint-1912': {
 		group: 'fx',
 		tier: 'C',
@@ -163,6 +181,24 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'Laboratory assays of the Rome mint’s denarii, reign by reign from Nero to Trajan (64–100 CE): how fine their silver was. With the coin’s weight, the silver in a denarius in each of those years.'
+	},
+	'wiki-solidus': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The gold in the Roman and Byzantine solidus, from Constantine (c. 312) to Alexios I’s reform (1092): about 4.5 g for seven centuries, then each reign’s carats as it was debased. Converted by weight of gold, or through gold’s price in silver into wheat and wages.'
+	},
+	'wiki-siliqua': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Gold at about twelve times its weight in silver in Diocletian’s Edict on Maximum Prices (301 CE), for converting gold coins into silver prices before the 1:14.4 of late antiquity.'
+	},
+	'wiki-us-min-wage': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money older than any price index.'
 	},
 	'wiki-denarius': {
 		group: 'fx',

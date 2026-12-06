@@ -1,9 +1,12 @@
 """
 Text of each page of a PDF, for the citation checker (scripts/data/cite.ts, `book`).
 
-    pdf_text.py <in.pdf> <out.json> [--ocr-below N]
+    pdf_text.py <in.pdf> <out.json> [--ocr-below N] [--ocr-pages 70,72]
 
-Writes {"pages": [text of page 1, page 2, ...], "ocr": [indices of pages read by OCR]}.
+Writes {"pages": [text of page 1, page 2, ...], "ocr": [indices of pages read by OCR],
+"forced": [the --ocr-pages given]}. Pages given with --ocr-pages (1-based PDF pages) are always
+read by OCR, as one block of text (tables read row by row): for scans whose own text layer garbles
+them without being caught by the tests below.
 A page whose text layer has fewer than N characters (default 200) is rendered and read with
 Tesseract instead: a scan without a text layer, or with only a running head. So is one whose
 text layer is unreadable (`readable` below 0.3: fonts without a Unicode map, which extract as
@@ -44,12 +47,12 @@ def tesseract() -> str | None:
     return home if os.path.exists(home) else None
 
 
-def ocr(page: "pymupdf.Page", exe: str) -> str:
+def ocr(page: "pymupdf.Page", exe: str, block: bool = False) -> str:
     with tempfile.TemporaryDirectory() as tmp:
         png = os.path.join(tmp, "page.png")
         page.get_pixmap(dpi=300).save(png)
         out = subprocess.run(
-            [exe, png, "stdout", "-l", "eng"],
+            [exe, png, "stdout", "-l", "eng", *(["--psm", "6"] if block else [])],
             capture_output=True,
             text=True,
             check=True,
@@ -64,8 +67,15 @@ def main() -> None:
         i = args.index("--ocr-below")
         below = int(args[i + 1])
         del args[i : i + 2]
+    forced: list[int] = []
+    if "--ocr-pages" in args:
+        i = args.index("--ocr-pages")
+        forced = [int(p) for p in args[i + 1].split(",") if p]
+        del args[i : i + 2]
     src, dst = args
     exe = tesseract()
+    if forced and not exe:
+        sys.exit("--ocr-pages needs Tesseract (TESSERACT, or tesseract on PATH)")
     pages: list[str] = []
     ocred: list[int] = []
     with pymupdf.open(src) as doc:
@@ -74,6 +84,10 @@ def main() -> None:
         garbled = bool(scores) and scores[len(scores) // 2] < 0.4
         for i, page in enumerate(doc):
             text = texts[i]
+            if i + 1 in forced:
+                pages.append(ocr(page, exe, block=True))
+                ocred.append(i)
+                continue
             thin = len(text.strip()) < below
             if exe and (thin or garbled or readable(text) < 0.3):
                 read = ocr(page, exe)
@@ -86,7 +100,7 @@ def main() -> None:
                     ocred.append(i)
             pages.append(text)
     with open(dst, "w", encoding="utf-8") as f:
-        json.dump({"pages": pages, "ocr": ocred}, f, ensure_ascii=False)
+        json.dump({"pages": pages, "ocr": ocred, "forced": forced}, f, ensure_ascii=False)
     print(f"{len(pages)} pages, {len(ocred)} by OCR", file=sys.stderr)
 
 

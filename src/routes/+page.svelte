@@ -129,13 +129,15 @@
 		// 50 CE ≈ $5.38 at today’s price of silver".
 		const good =
 			conv.effectiveMethod === 'wheat'
-				? 'wheat'
+				? 'price of wheat'
 				: conv.effectiveMethod === 'metal'
-					? metalName
-					: '';
+					? `price of ${metalName}`
+					: conv.effectiveMethod === 'labour'
+						? 'wage for a day’s work'
+						: '';
 		if (conv.result.ok && good && pinned) {
 			const at = p ? `the ${formatPeriod(p)}` : 'today’s';
-			return later ? `at ${at} price of ${good}` : p ? `in ${formatPeriod(p)}` : 'today';
+			return later ? `at ${at} ${good}` : p ? `in ${formatPeriod(p)}` : 'today';
 		}
 		return p ? `at ${formatPeriod(p)} prices` : pinned ? 'at today’s prices' : '';
 	};
@@ -729,15 +731,30 @@
 
 	/** "gold" or "silver": the metal of a side that is metal money (conv.metalSide). */
 	const metalName = $derived(conv.metalSide === 'XAG' ? 'silver' : 'gold');
-	/** The methods, with "in wheat" before 1500 and "by weight of metal" where a side is metal money. */
+	/**
+	 * The methods, with "in wheat" and "in days of work" before 1500 and "by weight of metal" where
+	 * a side is metal money. Before 1500, the two price methods only where they give a result (or
+	 * one is chosen): ancient money has no prices to follow.
+	 */
 	const methodOptions = $derived([
-		...METHODS,
+		...METHODS.filter(
+			(m) =>
+				!conv.deep ||
+				conv.pricesReach ||
+				!(m.id === 'itc' || m.id === 'cti') ||
+				conv.method === m.id
+		),
 		...(conv.deep
 			? [
 					{
 						id: 'wheat' as const,
 						label: 'In wheat',
 						hint: 'What the money bought in wheat then, priced in wheat later: what it would buy, measured in bread'
+					},
+					{
+						id: 'labour' as const,
+						label: 'In days of work',
+						hint: 'How many days of unskilled work the money paid for then, paid at a later wage: what it was worth to those who earned it'
 					}
 				]
 			: []),

@@ -146,11 +146,37 @@
 		if (open && !detail)
 			untrack(() => results.slice(0, screenful()).forEach((c) => made.add(c.id)));
 	});
-	// A search or filter drops the cards it hides, so widening it again doesn't make them all
-	// at once.
+	/**
+	 * A new search, filter or order (favourites and recents first, as they were when it opened)
+	 * starts again from the top with a screenful of cards. The rest go back to placeholders
+	 * first, and only then does the grid (`listed`) take the new order, a moment later but before
+	 * it's drawn: so it moves placeholders, not every card made (moving hundreds of cards took
+	 * most of a second on a phone). Compared by value: leaving the details makes the filter
+	 * controls again, and they write the same filters back.
+	 */
+	const orderKey = $derived(JSON.stringify(f) + first.join());
+	let shownKey = untrack(() => orderKey);
+	let listed = $state.raw(untrack(() => results));
+	$effect.pre(() => {
+		const next = results;
+		const key = orderKey;
+		untrack(() => {
+			if (key === shownKey) return void (listed = next);
+			shownKey = key;
+			const keep = new Set(next.slice(0, screenful()).map((c) => c.id));
+			[...made].forEach((id) => keep.has(id) || made.delete(id));
+			keep.forEach((id) => made.add(id));
+			queueMicrotask(() => (listed = results));
+		});
+	});
+	/** After a change of filters: the cards taken down, then the grid in its new order. */
+	const settled = async () => {
+		await tick();
+		await tick();
+	};
 	$effect(() => {
-		const ids = new Set(results.map((c) => c.id));
-		untrack(() => [...made].forEach((id) => ids.has(id) || made.delete(id)));
+		void orderKey;
+		untrack(() => scroller()?.scrollTo({ top: 0 }));
 	});
 	const slot = (id: CurrencyId | undefined) =>
 		id
@@ -286,7 +312,7 @@
 		id = index.entry(id)?.id ?? id;
 		leaveDetails();
 		if (!results.some((c) => c.id === id)) f = { ...DEFAULT_FILTERS, sort: f.sort, desc: f.desc };
-		await tick();
+		await settled();
 		const card = make(id);
 		if (!card) return;
 		card.focus({ preventScroll: true });
@@ -300,7 +326,7 @@
 	async function byIssuer(territory: string) {
 		leaveDetails();
 		f = { ...DEFAULT_FILTERS, sort: f.sort, desc: f.desc, issuer: territory };
-		await tick();
+		await settled();
 		scroller()?.scrollTo({ top: 0 });
 		document.getElementById('browse-country')?.focus();
 	}
@@ -353,8 +379,9 @@
 		if (!open) return;
 		untrack(() => {
 			void layer.push(() => open);
-			// Opened for one currency: straight to its details.
+			// Opened for one currency: straight to its details; otherwise at the top of the grid.
 			if (detail) void showDetails(detail);
+			else void tick().then(() => scroller()?.scrollTo({ top: 0 }));
 		});
 	});
 	function closed() {
@@ -668,7 +695,7 @@
 
 		{#if results.length}
 			<ul class="grid" bind:this={grid}>
-				{#each results as c (c.id)}
+				{#each listed as c (c.id)}
 					<li
 						data-slot={c.id}
 						class:slot={!made.has(c.id)}

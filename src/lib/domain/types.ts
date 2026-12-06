@@ -615,8 +615,9 @@ export type Step =
 			/**
 			 * Keep an amount of a good from one time to another: an ounce of metal stays an ounce
 			 * (method 'metal'; exact in metal, it shows the metal's price then and now, not prices
-			 * in general), or a hectolitre of wheat a hectolitre (method 'wheat'; wheat standing for
-			 * all prices, so rated C at best).
+			 * in general), a hectolitre of wheat a hectolitre (method 'wheat'; wheat standing for
+			 * all prices, so rated C at best), or a day's unskilled work a day (method 'labour';
+			 * one wage standing for all incomes, C at best).
 			 */
 			operation: 'hold';
 			good: CurrencyId;
@@ -634,8 +635,9 @@ export type Step =
  * Inflate then convert, convert then inflate, or through the reference economy's prices
  * (REFERENCE in convert.ts), for when neither side's own can be followed (docs/spec.md §4.2).
  * Or by weight of metal: bought as gold or silver then, kept, and sold (M5's bullion bridge).
+ * Or in wheat, or in days of unskilled work, the same way (M5).
  */
-export type ConversionMethod = 'itc' | 'cti' | 'ref' | 'metal' | 'wheat';
+export type ConversionMethod = 'itc' | 'cti' | 'ref' | 'metal' | 'wheat' | 'labour';
 
 export interface ConversionSideInput {
 	currency: CurrencyId;

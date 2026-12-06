@@ -8,14 +8,17 @@
  * - Gold at the dollar's statutory price, $20.67 an ounce (1879–1932) and $35 (1934–1959). The
  *   market kept close to the mint price while money was convertible, so B, not A. 1933, the year
  *   the dollar left gold and the price was moved, is left out: no single price stood for it.
- * - Silver at its average price in gold dollars, 1837–1912 (US Mint; us-mint.ts), through the pound.
+ * - Silver at its average price in gold dollars, 1837–1911 (US Mint; us-mint.ts), through the pound.
  * - Both from 1960: the World Bank's monthly prices (the "Pink Sheet", CC BY 4.0), averaged by year.
  *   Silver before 1962 is the unrefined grade.
  *
- * Silver from 1913 to 1959 and before 1837, and gold in 1797–1820, have no source yet.
+ * - Silver in New York, 1912–1959 (the Mint's later reports), and 1789–1796 and 1821–1836 from
+ *   the pound's gold at the year's gold:silver ratio (Soetbeer; C, worked out).
+ *
+ * Silver before 1789 and in 1797–1820, and gold in 1797–1820, have no source yet.
  */
 import type { Currency, Tier } from '../../../src/lib/domain/types.js';
-import { citeText, wiki } from '../cite.js';
+import { book, citeText, wiki } from '../cite.js';
 import { cached } from './fetch.js';
 import { DOLLAR, DOLLAR_GRAMS, FROM, GOLD_DOLLARS_PER_POUND } from './us-mint.js';
 import { readSheets } from './xlsx.js';
@@ -140,6 +143,143 @@ const STATUTORY: BullionRatio[] = [
 	}))
 ];
 
+/**
+ * Silver in New York, 1912–1959: the year's average in dollars a fine ounce, from the Mint's
+ * annual reports (public domain), checked against the page images: the 1950 report for 1912–1949
+ * ("official" prices from 1945, which it prefers to the 1947 report's mean of bid and asked), the
+ * 1961 report's "equivalent of average per fine ounce" for 1950–1959.
+ */
+const SILVER_NY: Record<number, number> = {
+	1912: 0.62006,
+	1913: 0.61241,
+	1914: 0.56331,
+	1915: 0.51062,
+	1916: 0.67151,
+	1917: 0.84,
+	1918: 0.98445,
+	1919: 1.12087,
+	1920: 1.0194,
+	1921: 0.63096,
+	1922: 0.67934,
+	1923: 0.65239,
+	1924: 0.67111,
+	1925: 0.69406,
+	1926: 0.62428,
+	1927: 0.5668,
+	1928: 0.58488,
+	1929: 0.53306,
+	1930: 0.38466,
+	1931: 0.29013,
+	1932: 0.28204,
+	1933: 0.34997,
+	1934: 0.48283,
+	1935: 0.64582,
+	1936: 0.45399,
+	1937: 0.45195,
+	1938: 0.43537,
+	1939: 0.39395,
+	1940: 0.35085,
+	1941: 0.35095,
+	1942: 0.38645,
+	1943: 0.45062,
+	1944: 0.45062,
+	1945: 0.51928,
+	1946: 0.80151,
+	1947: 0.7182,
+	1948: 0.74361,
+	1949: 0.7193,
+	1950: 0.74243,
+	1951: 0.89457,
+	1952: 0.85026,
+	1953: 0.85273,
+	1954: 0.85335,
+	1955: 0.89188,
+	1956: 0.90917,
+	1957: 0.90911,
+	1958: 0.89133,
+	1959: 0.91293
+};
+export const SILVER_NY_CITES = {
+	'1912–1949': book('us-mint-ar-1950', 72, [
+		'average price of silver per fine ounce in New York since',
+		'mean of bid and asked prices 1918-1944'
+	]),
+	'1950–1959': book(
+		'us-mint-ar-1961',
+		37,
+		'Price of silver in the New York bullion market, 1950-60'
+	)
+};
+
+/**
+ * Silver to gold, each year 1687–1838 (Soetbeer to 1832, then Pixley and Abell), from the Mint's
+ * report for 1912, checked against the page image. With the pound's gold it gives silver where
+ * no price of silver is held: 1789–1796 and 1821–1836, when sterling was gold and has a rate to
+ * the dollar.
+ */
+const SOETBEER: Record<number, number> = {
+	1789: 14.75,
+	1790: 15.04,
+	1791: 15.05,
+	1792: 15.17,
+	1793: 15.0,
+	1794: 15.37,
+	1795: 15.55,
+	1796: 15.65,
+	1821: 15.95,
+	1822: 15.8,
+	1823: 15.84,
+	1824: 15.82,
+	1825: 15.7,
+	1826: 15.76,
+	1827: 15.74,
+	1828: 15.78,
+	1829: 15.78,
+	1830: 15.82,
+	1831: 15.72,
+	1832: 15.73,
+	1833: 15.93,
+	1834: 15.73,
+	1835: 15.8,
+	1836: 15.72
+};
+export const SOETBEER_CITE = book('us-mint-ar-1912', 291, [
+	'Commercial ratio of silver to gold each year since 1687.',
+	'ratios are taken from Dr. A. Soetbeer'
+]);
+
+/** For `pnpm data:citations`. */
+export const MINT_SILVER_CITES = [
+	{ label: 'bullion silver NY 1912–1949', cite: SILVER_NY_CITES['1912–1949'] },
+	{ label: 'bullion silver NY 1950–1959', cite: SILVER_NY_CITES['1950–1959'] },
+	{ label: 'bullion gold:silver 1687–1838', cite: SOETBEER_CITE }
+];
+
+const MINT_SILVER: BullionRatio[] = [
+	...Object.entries(SILVER_NY).map(([y, price]) => {
+		const year = Number(y);
+		const cite = SILVER_NY_CITES[year < 1950 ? '1912–1949' : '1950–1959'];
+		return {
+			id: 'XAG',
+			to: 'USD' as const,
+			year,
+			ratio: 1 / price,
+			source: 'us-mint-silver',
+			tier: 'B' as Tier,
+			note: `The year’s average price of silver in New York, $${price.toFixed(5)} a fine ounce (US Mint${year >= 1945 && year < 1950 ? '; “official” prices from 1945' : ''}). ${citeText(cite)}`
+		};
+	}),
+	...Object.entries(SOETBEER).map(([y, ratio]) => ({
+		id: 'XAG',
+		to: 'GBP' as const,
+		year: Number(y),
+		ratio: GOLD_OZ_PER_POUND * ratio,
+		source: 'us-mint-ratio',
+		tier: 'C' as Tier,
+		note: `The pound’s gold, 7.32 g, at ${ratio.toFixed(2)} ounces of silver to the ounce of gold, the year’s commercial ratio (${Number(y) <= 1832 ? 'Soetbeer' : 'Pixley and Abell'}, in the US Mint’s report for 1912): worked out from two figures, not a price of silver. ${citeText(SOETBEER_CITE)}`
+	}))
+];
+
 export const WB_CMO_URL =
 	'https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx';
 
@@ -192,5 +332,5 @@ export async function wbBullion(): Promise<BullionRatio[]> {
 
 /** All of it, newest sources first, so the World Bank's prices win where both have a year. */
 export async function bullionRatios(): Promise<BullionRatio[]> {
-	return [...(await wbBullion()), ...STATUTORY];
+	return [...(await wbBullion()), ...STATUTORY, ...MINT_SILVER];
 }

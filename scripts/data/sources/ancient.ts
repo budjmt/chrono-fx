@@ -31,6 +31,28 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG',
 		wiki: 'Denarius'
 	},
+	{
+		id: 'X-SOLIDUS',
+		name: 'Roman and Byzantine solidus',
+		aliases: [
+			'solidus',
+			'solidi',
+			'nomisma',
+			'bezant',
+			'Byzantine Empire',
+			'Later Roman Empire',
+			'Constantine',
+			'Roman gold'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		validFrom: 312,
+		validTo: 1092,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Solidus (coin)'
+	},
 	// The good method 'wheat' keeps (convert.ts WHEAT): what money would buy, measured in bread.
 	{
 		id: 'X-WHEAT',
@@ -41,6 +63,17 @@ export const ANCIENT: Currency[] = [
 		region: 'international',
 		kind: 'other',
 		wiki: 'Wheat'
+	},
+	// The good method 'labour' keeps: what money was worth in days of unskilled work.
+	{
+		id: 'X-WAGE',
+		name: 'Day’s wage (unskilled)',
+		aliases: ['wage', 'day’s wage', 'labour', 'labor', 'work', 'minimum wage'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'international',
+		kind: 'other',
+		wiki: 'Wage'
 	}
 ];
 
@@ -91,31 +124,113 @@ export async function harperWheat(): Promise<AncientAnchor[]> {
 	const sheets = readSheets(await cached('harper-2016-egypt-prices.xlsx', HARPER_URL), 40);
 	const sheet = sheets.find((s) => s[0]?.B === 'Silver_grams_per_hectoliter');
 	if (!sheet) throw new Error('Harper: no sheet of silver grams per hectolitre');
+	return quarterCenturies(
+		sheet.slice(1).map((r) => [Number(r.A), Number(r.B)]),
+		(g) =>
+			`Wheat in Roman Egypt, ${g.from}–${g.to} CE: the median of ${g.n === 1 ? 'one price' : `${g.n} prices`}, ${g.median.toFixed(1)} g of silver a hectolitre${g.n > 1 ? ` (from ${g.lo.toFixed(1)} to ${g.hi.toFixed(1)} g)` : ''}, from Harper’s database. Egypt’s prices stand for the empire’s.`
+	);
+}
+
+/** A quarter-century of Harper's observations, for its note. */
+interface Group {
+	from: number;
+	to: number;
+	n: number;
+	median: number;
+	lo: number;
+	hi: number;
+}
+
+/**
+ * Observations (year, grams of silver) grouped by quarter-century: each group's median, with its
+ * lowest and highest as the range; C with three or more, D with fewer. As units per ounce.
+ */
+function quarterCenturies(obs: [number, number][], note: (g: Group) => string): AncientAnchor[] {
 	const groups = new Map<number, number[]>();
-	for (const row of sheet.slice(1)) {
-		const [year, grams] = [Number(row.A), Number(row.B)];
+	for (const [year, grams] of obs) {
 		if (!Number.isFinite(year) || !(grams > 0)) continue;
 		const g = Math.floor(year / WHEAT_BIN) * WHEAT_BIN;
 		groups.set(g, [...(groups.get(g) ?? []), grams]);
 	}
 	return [...groups]
 		.sort(([a], [b]) => a - b)
-		.map(([from, prices]) => {
-			prices.sort((a, b) => a - b);
-			const median = prices[Math.floor(prices.length / 2)]!;
-			const [lo, hi] = [prices[0]!, prices.at(-1)!];
-			const to = from + WHEAT_BIN - 1;
-			const n = prices.length;
+		.map(([from, values]) => {
+			values.sort((a, b) => a - b);
+			const g: Group = {
+				from,
+				to: from + WHEAT_BIN - 1,
+				n: values.length,
+				median: values[Math.floor(values.length / 2)]!,
+				lo: values[0]!,
+				hi: values.at(-1)!
+			};
 			return {
 				year: from + Math.floor(WHEAT_BIN / 2),
 				span: Math.floor(WHEAT_BIN / 2),
-				value: TROY_OUNCE / median,
-				...(n > 1 ? { low: TROY_OUNCE / hi, high: TROY_OUNCE / lo } : {}),
-				tier: n >= WHEAT_FEW ? 'C' : 'D',
+				value: TROY_OUNCE / g.median,
+				...(g.n > 1 ? { low: TROY_OUNCE / g.hi, high: TROY_OUNCE / g.lo } : {}),
+				tier: g.n >= WHEAT_FEW ? 'C' : 'D',
 				source: 'harper-2016',
-				note: `Wheat in Roman Egypt, ${from}–${to} CE: the median of ${n === 1 ? 'one price' : `${n} prices`}, ${median.toFixed(1)} g of silver a hectolitre${n > 1 ? ` (from ${lo.toFixed(1)} to ${hi.toFixed(1)} g)` : ''}, from Harper’s database. Egypt’s prices stand for the empire’s.`
+				note: note(g)
 			};
 		});
+}
+
+/**
+ * An Egyptian obol in grams of silver, by Harper's Table 2: a denarius of ~3.36 g is a
+ * tetradrachm, of 4 drachmai of 7 obols each, so 3.36 / 28 = 0.12 g. (His sheet's
+ * `grams_silver_per_day` column counts 0.48 g an obol, a seventh of a tetradrachm: four times
+ * too much against his own wheat prices, 8 drachmai an artaba being 17.3 g a hectolitre.)
+ */
+const OBOL_GRAMS = 3.36 / 4 / 7;
+export const OBOL_CITE = book('harper-2016', 814, [
+	'The Roman denarius was nominally worth ~3.36 g of silver',
+	'7 obols = 1 drachma',
+	'4 drachmai = 1 tetradrachm',
+	'1 tetradrachm = 1 denarius'
+]);
+
+/**
+ * Daily wages for unskilled work in Roman Egypt, 75–174 CE (Harper's sheet of them, in obols a
+ * day), as grams of silver at 0.12 g an obol, grouped as wheat is. His later wages are in wheat,
+ * not silver; they are left out rather than turned back into silver through the wheat prices.
+ */
+export async function harperWages(): Promise<AncientAnchor[]> {
+	const sheets = readSheets(await cached('harper-2016-egypt-prices.xlsx', HARPER_URL), 40);
+	const sheet = sheets.find((s) => s[0]?.C === 'grams_silver_per_day');
+	if (!sheet || sheet[0]?.B !== 'Amount_Value')
+		throw new Error('Harper: no sheet of wages in obols a day');
+	return quarterCenturies(
+		// Only the rows he put into silver (to 174 CE) are in obols; later amounts are in other units.
+		sheet
+			.slice(1)
+			.filter((r) => Number(r.C) > 0)
+			.map((r) => [Number(r.A), Number(r.B) * OBOL_GRAMS]),
+		(g) =>
+			`A day’s wage for unskilled work in Roman Egypt, ${g.from}–${g.to} CE: the median of ${g.n === 1 ? 'one wage' : `${g.n} wages`}, ${(g.median / OBOL_GRAMS).toFixed(1)} obols, ${g.median.toFixed(2)} g of silver${g.n > 1 ? ` (from ${g.lo.toFixed(2)} to ${g.hi.toFixed(2)} g)` : ''}, from Harper’s database, at 0.12 g an obol. ${citeText(OBOL_CITE)} Egypt’s wages stand for the empire’s.`
+	);
+}
+
+/** Today's day of unskilled work: eight hours at the US federal minimum wage. */
+export const MIN_WAGE_CITE = wiki(
+	'Minimum wage in the United States',
+	'The federal minimum wage in the United States has been $7.25 per hour since July 2009'
+);
+const MIN_WAGE = 7.25;
+const HOURS_A_DAY = 8;
+
+/** A day's wage in dollars for each full year at $7.25 (2010 on), as days per dollar. */
+export function wageRatios(through: number): BullionRatio[] {
+	const day = MIN_WAGE * HOURS_A_DAY;
+	return Array.from({ length: through - 2010 + 1 }, (_, i) => ({
+		id: 'X-WAGE',
+		to: 'USD',
+		year: 2010 + i,
+		ratio: 1 / day,
+		source: 'wiki-us-min-wage',
+		tier: 'B',
+		note: `Eight hours at the US federal minimum wage, $${MIN_WAGE.toFixed(2)} an hour: $${day.toFixed(2)} a day. ${citeText(MIN_WAGE_CITE)}`
+	}));
 }
 
 const DENARIUS = 'Denarius';
@@ -285,39 +400,176 @@ export interface AncientSeries {
 
 const perOunce = (grams: number) => TROY_OUNCE / grams;
 
-/** The denarius and wheat's ancient points (wheat's from Harper's sheet, read when the data is built). */
+/** The denarius's, wheat's and wages' ancient points (the last two from Harper's sheets). */
 export async function ancientSeries(): Promise<AncientSeries[]> {
-	return [...ANCIENT_FX, { id: 'X-WHEAT', hub: 'XAG', reach: REACH, anchors: await harperWheat() }];
+	return [
+		...ANCIENT_FX,
+		{ id: 'X-WHEAT', hub: 'XAG', reach: REACH, anchors: await harperWheat() },
+		{ id: 'X-WAGE', hub: 'XAG', reach: REACH, anchors: await harperWages() }
+	];
 }
 
-export const ANCIENT_FX: AncientSeries[] = [
+/** A coin's standards as points: coins per troy ounce of its metal. */
+const anchorsOf = (standards: Standard[]): AncientAnchor[] =>
+	standards.map((s) => {
+		const [from, to] = s.years;
+		return {
+			// The middle of its years, holding for half of them either side.
+			year: Math.floor((from + to) / 2),
+			span: Math.ceil((to - from) / 2),
+			value: perOunce(s.grams),
+			// More metal in a coin is fewer coins to the ounce.
+			...(s.low !== undefined && s.high !== undefined
+				? { low: perOunce(s.high), high: perOunce(s.low) }
+				: {}),
+			tier: s.tier,
+			source: s.source,
+			note: `${s.how} ${s.cites.map(citeText).join(' ')}`
+		};
+	});
+
+const SOLIDUS = 'Solidus (coin)';
+
+/** The solidus's span: Constantine's of c. 312 to Alexios I's reform of 1092. */
+export const SOLIDUS_CITE = wiki(SOLIDUS, [
+	'reintroduced for mass circulation by Constantine the Great in c. AD 312',
+	'The nomisma was finally abolished by Alexios I Komnenos in 1092'
+]);
+
+/** The solidus's weight, and a fineness in carats (of 24) from the 11th century's debasement. */
+const SOLIDUS_GRAMS = 4.5;
+function debased(years: [Year, Year], carats: number, reign: string, quote: string): Standard {
+	const grams = (SOLIDUS_GRAMS * carats) / 24;
+	return {
+		years,
+		grams,
+		tier: 'C',
+		how: `${reign}: a coin of 4.5 g at about ${carats} carats (${Math.round((carats / 24) * 100)}% gold): ${grams.toFixed(2)} g of gold.`,
+		cites: [
+			wiki(SOLIDUS, [
+				'the histamenon nomisma maintained the traditional weight of 4.5 grams',
+				quote
+			])
+		],
+		source: 'wiki-solidus'
+	};
+}
+
+/**
+ * The solidus by its gold: 72 to the Roman pound, about 4.5 g (Wikipedia; Harper's 4.51 g),
+ * until Michael IV began debasing it in 1034; then each reign's carats. None for 1081–1092,
+ * where the source gives only "0 to 8 carats".
+ */
+const SOLIDUS_STANDARDS: Standard[] = [
 	{
-		id: 'X-DENARIUS',
+		years: [312, 1033],
+		grams: 4.48,
+		low: 4.45,
+		high: 4.51,
+		tier: 'B',
+		how: 'Struck at 72 to the Roman pound of gold: about 4.45 to 4.51 g of gold, taken as 4.48 g.',
+		cites: [
+			wiki(SOLIDUS, [
+				'its weight of about 4.45 grams remained relatively constant for seven centuries',
+				"Constantine's solidus was struck at a rate of 72 to a Roman pound (of about 326.6 g) of gold",
+				'he began the slow process of debasing both the tetarteron nomisma and the histamenon nomisma'
+			]),
+			book(
+				'harper-2016',
+				814,
+				'From Constantine onward, the solidus weighed 1/72 of a Roman pound = 24 carats = 1 solidus ~4.51g of gold'
+			)
+		],
+		source: 'wiki-solidus'
+	},
+	debased(
+		[1042, 1055],
+		21,
+		'Constantine IX',
+		'about 21 carats (87.5% pure) during the reign of Constantine IX Monomachos (1042–1055)'
+	),
+	debased(
+		[1059, 1067],
+		18,
+		'Constantine X',
+		'18 carats (75%) under Constantine X Doukas (1059–1067)'
+	),
+	debased(
+		[1068, 1071],
+		16,
+		'Romanos IV',
+		'16 carats (66.7%) under Romanos IV Diogenes (1068–1071)'
+	),
+	debased(
+		[1072, 1078],
+		14,
+		'Michael VII',
+		"The coin's purity reached 14 carats (58%) under Michael VII Doukas (1071–1078)"
+	),
+	debased(
+		[1079, 1081],
+		8,
+		'Nikephoros III',
+		'8 carats (33%) under Nikephoros III Botaneiates (1078–1081)'
+	)
+];
+
+/**
+ * Gold in silver in antiquity, so gold coins (the solidus) meet wheat and wages, which are in
+ * silver: 1:12 in Diocletian's Edict of 301, and 1:14.4 from about 350, the ratio Harper's wheat
+ * prices in gold were turned into silver with. As ounces of gold per ounce of silver.
+ */
+const GOLD_IN_SILVER: { years: [Year, Year]; ratio: number; source: string; cite: Citation }[] = [
+	{
+		years: [301, 301],
+		ratio: 12,
+		source: 'wiki-siliqua',
+		cite: wiki(
+			'Siliqua',
+			"gold was worth about 12 times as much as silver in ancient Rome (in Diocletian's Edict on Maximum Prices of 301)"
+		)
+	},
+	{
+		years: [350, 650],
+		ratio: 14.4,
+		source: 'harper-2016',
+		cite: book(
+			'harper-2016',
+			819,
+			'The gold:silver value ratio in late antiquity, from ~AD 350 on, is accepted to be 1:14.4'
+		)
+	}
+];
+
+export const ANCIENT_FX: AncientSeries[] = [
+	{ id: 'X-DENARIUS', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
+	{ id: 'X-SOLIDUS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
+	{
+		id: 'XAU',
 		hub: 'XAG',
 		reach: REACH,
-		anchors: STANDARDS.map((s) => {
-			const [from, to] = s.years;
-			return {
-				// The middle of its years, holding for half of them either side.
-				year: Math.floor((from + to) / 2),
-				span: Math.ceil((to - from) / 2),
-				value: perOunce(s.grams),
-				// More silver in a coin is fewer coins to the ounce.
-				...(s.low !== undefined && s.high !== undefined
-					? { low: perOunce(s.high), high: perOunce(s.low) }
-					: {}),
-				tier: s.tier,
-				source: s.source,
-				note: `${s.how} ${s.cites.map(citeText).join(' ')}`
-			};
-		})
+		anchors: GOLD_IN_SILVER.map((g) => ({
+			year: Math.floor((g.years[0] + g.years[1]) / 2),
+			span: Math.ceil((g.years[1] - g.years[0]) / 2),
+			value: 1 / g.ratio,
+			tier: 'C',
+			source: g.source,
+			note: `Gold at ${g.ratio} times its weight in silver, ${g.years[0] === g.years[1] ? g.years[0] : `${g.years[0]}–${g.years[1]}`} CE. ${citeText(g.cite)}`
+		}))
 	}
 ];
 
 export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-DENARIUS', cite: DENARIUS_CITE },
+	{ label: 'ANCIENT X-SOLIDUS', cite: SOLIDUS_CITE },
 	{ label: 'ANCIENT X-WHEAT (kg a hectolitre)', cite: BUSHEL_CITE },
+	{ label: 'ANCIENT X-WAGE (US minimum wage)', cite: MIN_WAGE_CITE },
+	{ label: 'ANCIENT X-WAGE (an obol in silver)', cite: OBOL_CITE },
 	...STANDARDS.flatMap((s) =>
 		s.cites.map((cite) => ({ label: `ANCIENT X-DENARIUS ${s.years.join('–')}`, cite }))
-	)
+	),
+	...SOLIDUS_STANDARDS.flatMap((s) =>
+		s.cites.map((cite) => ({ label: `ANCIENT X-SOLIDUS ${s.years.join('–')}`, cite }))
+	),
+	...GOLD_IN_SILVER.map((g) => ({ label: `ANCIENT XAU in XAG ${g.years.join('–')}`, cite: g.cite }))
 ];

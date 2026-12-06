@@ -1672,8 +1672,11 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	MZE: { validFrom: 1914 },
 	// “In 1877, coins for 1, 2, 5, 10 and 20 cents were introduced” (“Mauritian rupee”).
 	MUR: { validFrom: 1877 },
-	// The first pound coin, “in 1489” (“Pound sterling”); CLDR has 1694, the Bank of England.
-	GBP: { validFrom: 1489 },
+	// The unit is older: “The pound was a unit of account in Anglo-Saxon England. By the ninth
+	// century it was equal to 240 silver pence.” (“Pound sterling”). It starts here where its data
+	// does, its silver year by year from 1209 (sources/allen-unger.ts); the first pound coin came
+	// “in 1489”. CLDR has 1694, the Bank of England.
+	GBP: { validFrom: 1209 },
 	// “In 1902, the government began to increase the value of the baht” (“Thai baht”), which left silver;
 	// CLDR has 1928.
 	THB: { validFrom: 1902 },

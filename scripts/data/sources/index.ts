@@ -270,6 +270,56 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1970/pdf/514402644_0643.pdf'
 		}
 	},
+	'allen-unger': {
+		id: 'allen-unger',
+		name: 'Allen–Unger Global Commodity Prices database (DANS edition): the pound sterling in silver',
+		url: 'https://doi.org/10.17026/dans-zsu-xavf',
+		license: 'CC0 1.0',
+		ref: {
+			type: 'dataset',
+			author: 'Allen, R. C., & Unger, R. W.',
+			date: '2026',
+			title: 'Allen–Unger Global Commodity Prices database',
+			detail: 'Currencies: London, British Pound (grams of silver); Version 2',
+			publisher: 'DANS Data Station Social Sciences and Humanities',
+			url: 'https://doi.org/10.17026/dans-zsu-xavf',
+			retrieved: '2026-12-06'
+		}
+	},
+	'us-mint-silver': {
+		id: 'us-mint-silver',
+		name: 'Annual Reports of the Director of the Mint, 1950 and 1961 (price of silver in New York)',
+		url: 'https://fraser.stlouisfed.org/title/annual-report-director-mint-6098',
+		license: 'Public domain (US federal government work)',
+		ref: {
+			type: 'report',
+			author: 'United States, Director of the Mint',
+			date: '1950–1961',
+			title: 'Annual report of the Director of the Mint (fiscal years 1950 and 1961)',
+			detail: 'Price of silver in New York: 1950, p. 72; 1961, table 25, p. 37',
+			publisher: 'Government Printing Office',
+			container: 'FRASER, Federal Reserve Bank of St. Louis',
+			url: 'https://fraser.stlouisfed.org/title/annual-report-director-mint-6098',
+			retrieved: '2026-12-06'
+		}
+	},
+	'us-mint-ratio': {
+		id: 'us-mint-ratio',
+		name: 'Annual Report of the Director of the Mint, 1912 (commercial ratio of silver to gold since 1687)',
+		url: 'https://archive.org/details/annualreportofdi1913unit_e1p6',
+		license: 'Public domain (US federal government work)',
+		ref: {
+			type: 'report',
+			author: 'United States, Director of the Mint',
+			date: '1913',
+			title: 'Annual report of the Director of the Mint for the fiscal year ended June 30, 1912',
+			detail: 'Commercial ratio of silver to gold each year since 1687, p. 291',
+			publisher: 'Government Printing Office',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/annualreportofdi1913unit_e1p6',
+			retrieved: '2026-12-06'
+		}
+	},
 	'us-mint-1912': {
 		id: 'us-mint-1912',
 		name: 'Annual Report of the Director of the Mint, 1912, table 17 (value of silver)',
@@ -357,6 +407,45 @@ export const SOURCES: Record<string, Source> = {
 			pages: '557–568',
 			publisher: 'International Numismatic Council',
 			url: 'https://wrap.warwick.ac.uk/id/eprint/37877'
+		}
+	},
+	'wiki-solidus': {
+		id: 'wiki-solidus',
+		name: 'Wikipedia — Solidus (coin) (weight and gold content)',
+		url: 'https://en.wikipedia.org/wiki/Solidus_(coin)',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Solidus (coin)',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Solidus_(coin)',
+			retrieved: '2026-12-06'
+		}
+	},
+	'wiki-siliqua': {
+		id: 'wiki-siliqua',
+		name: 'Wikipedia — Siliqua (gold against silver in 301)',
+		url: 'https://en.wikipedia.org/wiki/Siliqua',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Siliqua',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Siliqua',
+			retrieved: '2026-12-06'
+		}
+	},
+	'wiki-us-min-wage': {
+		id: 'wiki-us-min-wage',
+		name: 'Wikipedia — Minimum wage in the United States',
+		url: 'https://en.wikipedia.org/wiki/Minimum_wage_in_the_United_States',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Minimum wage in the United States',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Minimum_wage_in_the_United_States',
+			retrieved: '2026-12-06'
 		}
 	},
 	'wiki-denarius': {

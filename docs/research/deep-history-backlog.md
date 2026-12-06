@@ -17,6 +17,12 @@ yet checked**; each one needs its quote before it enters the data.
   Portugal 1672, the US 1720.
 - **Earliest exchange rates:** 1789–1794 (GBP, USD, NLG, the kuruş).
 - **So nothing converts before 1499**, and nothing converts _between countries_ before about 1790.
+- **Research reports (2026-12-06), every figure with a verbatim quote, page and licence:**
+  [m5/gold-silver.md](m5/gold-silver.md) (gold:silver ratios, silver 1912–1959, gold in £ 1663–1838),
+  [m5/medieval.md](m5/medieval.md) (the sterling penny by silver; Allen–Unger, CC0; Frankish laws),
+  [m5/late-roman.md](m5/late-roman.md) (the antoninianus, Diocletian's Edict, 4th-century Egypt),
+  [m5/grain-wages.md](m5/grain-wages.md) (Babylonian barley, CC0; wheat wages by era; China and Japan),
+  [m5/golden-refs.md](m5/golden-refs.md) (21 candidate golden tests).
 
 ## 1. Engineering first (blocks everything before 1000)
 
@@ -56,7 +62,10 @@ yet checked**; each one needs its quote before it enters the data.
         gold for paper money; "most accurate" and "most supported" fall back on it when no prices reach back. Rates
         through a metal come from `AnnualSeries.hub` (fx.ts follows hubs until both sides meet), so a denarius never
         passes through a dollar. The summary says "at today’s price of silver", not "prices".
-  - [ ] **The gold:silver ratio by period,** so gold money converts by silver and the reverse.
+  - [ ] **The gold:silver ratio by period,** so gold money converts by silver and the reverse. Started
+        (2026-12-06): `XAU` has anchors in silver (hub `XAG`) for antiquity, 1:12 in 301 (Wikipedia, "Siliqua")
+        and 1:14.4 for 350–650 (Harper 2016, p. 819: the ratio his wheat prices in gold were put into silver
+        with), each C. Needed: the rest of antiquity, the Middle Ages, and 1650–1837.
   - [x] **Wheat** (done 2026-12-06: method `wheat`, "In wheat"; `X-WHEAT`, a hectolitre, in
         `sources/ancient.ts`). What the money bought in wheat then, at a later year's price of wheat. Ancient prices:
         Harper's database (Roman Egypt, 1–700 CE, grams of silver a hectolitre; used with its citation, decided
@@ -65,8 +74,17 @@ yet checked**; each one needs its quote before it enters the data.
         its latest year, as no live rate quotes wheat. The hold step is C: wheat stands for all prices. Offered when a
         side is pinned before 1500; the automatic choices take it before weight of metal, which is then the comparison.
   - [ ] **Barley, rice:** the same for Mesopotamia and East Asia.
-  - [ ] **Labour:** days of an unskilled worker's wage then and now (Scheidel's wheat wages; Allen's welfare
-        ratios). Already a post-v1 idea; deep time needs it most, because it answers "how much was this to a person".
+  - [x] **Labour** (done 2026-12-06: method `labour`, "In days of work"; `X-WAGE`, a day of unskilled work). How
+        many days of work the money paid for then, paid at a later day's wage. Ancient wages: Harper's daily wages in
+        obols, 75–174 CE, at 0.12 g of silver an obol (his Table 2, p. 814: a 3.36 g denarius = a tetradrachm = 4
+        drachmai of 7 obols; his sheet's `grams_silver_per_day` counts 0.48 g, four times too much against his own
+        wheat prices, and is not used), so about 5 l of wheat a day, as Scheidel 2008 finds; by quarter-century as
+        wheat is (his later wages are in wheat and are left out
+        rather than turned back into silver). Today: eight hours at the US federal minimum wage, $7.25 since July 2009
+        (Wikipedia), 2010 to wheat's last year. The hold step is C (one wage for all incomes). Offered before 1500
+        beside wheat, never picked automatically (far fewer data), compared against wheat. Before 1500 the two price
+        methods are offered only where they give a result. Next: more wages (Scheidel's wheat wages; Allen's welfare
+        ratios), and a fuller "today" than the US minimum wage.
 - [ ] **Units of account vs coins.** Medieval money was a unit (the pound of 240 pence) whose silver changed with each
       coinage. Model the unit as the currency, with a silver-content series (grams per unit, per year or per coinage)
       as its own series beside `fx` and `cpi`.
@@ -98,8 +116,14 @@ denarius_, so the names carry through even where no legal ratio does.
       grants permission for non-commercial re-use ... particularly in an academic or education context"). Much of
       the data is also third parties' (Clark). **Decided 2026-12-06: validation only** (as MeasuringWorth), never shipped. Openly licensed sources for 1209–1498 are
       still to find: Clark's own published series, Allen's GPIH data.
-- [ ] **Move GBP's start** from 1489 to the unit's start (a pound of 240 pence was a unit of account from the
-      Anglo-Saxon period); cite it. The sovereign of 1489 becomes a note.
+- [x] **Move GBP's start** from 1489 (done 2026-12-06): to **1209**, where its data starts (decided with the user;
+      the unit is older, "By the ninth century it was equal to 240 silver pence", noted in `lineage.ts`). Its
+      silver every year 1209–1788 from Allen–Unger (CC0; `sources/allen-unger.ts`): 26 points in silver (hub `XAG`),
+      B from Allen's own series (1259 on), C for 1209–1258 (carried back along Clark's); Wikipedia's 1158 penny
+      and 1601 pound confirm it. So a pound of 1300 converts by weight of silver; "by weight of metal" now takes
+      the metal a currency's history is quoted in for the year (`metalOf(ctx, id, when)`). Next: English prices
+      1209–1499 from Allen–Unger's `Commodities.tab` (Clark, Rogers), as a price index; the slider for long
+      ranges (being designed).
 - [ ] Cross-check with Thorold Rogers, _A History of Agriculture and Prices in England_ (1259–1793, public domain)
       and Farmer's chapters in _The Agrarian History of England and Wales_ vols II–III.
 
@@ -134,9 +158,12 @@ denarius_, so the names carry through even where no legal ratio does.
 
 ### 2.5 Late Roman and early Byzantine gold, 309–c. 700
 
-- [ ] **Solidus** (Constantine, c. 309/312, 72 to the Roman pound), kept to the 11th century: the
+- [x] **Solidus** (Constantine, c. 309/312, 72 to the Roman pound), kept to the 11th century: the
       steadiest coin of the whole span, so the gold bridge is strong here. Hendy, _Studies in the Byzantine
-      Monetary Economy c. 300–1450_ (1985).
+      Monetary Economy c. 300–1450_ (1985). Done 2026-12-06 (`X-SOLIDUS`, 312–1092, `sources/ancient.ts`):
+      4.45–4.51 g of gold to 1033 (Wikipedia; Harper p. 814), B; then each reign's carats from Wikipedia,
+      1042–1081, C; none for Alexios I's "0 to 8 carats" (1081–1092). Through gold's price in silver it
+      buys wheat as Harper's prices in gold say (3–5 hl, about 10–12 artabai, 350–600).
 - [ ] **Merovingian gold** (solidus and tremissis, 5th–7th century), which leads to the silver denier.
 - [ ] **Prices:** wheat in solidi from Egyptian papyri and the codes (e.g. "solidus per x modii"); Morrisson and
       Cheynet, "Prices and wages in the Byzantine world" (_Economic History of Byzantium_, 2002).
@@ -170,7 +197,7 @@ denarius_, so the names carry through even where no legal ratio does.
 - [x] **Harper's database** (DARMC Scholarly Data Series 2016-5, `.cache/sources/harper-2016-egypt-prices.xlsx`,
       from a Google Sheet export): wheat prices in drachmas, denarii and solidi, in silver grams per hectolitre;
       wages; rents; the denarius against gold. No licence stated; **used with its citation (decided 2026-12-06).**
-      Wheat in silver is in use (§1, method `wheat`); wages are next (the labour method).
+      Wheat in silver is in use (§1, method `wheat`), and wages in silver (method `labour`).
 - [ ] **Not free: to buy or borrow.** Scheidel, "Real wages in early economies" (_JESHO_ 53, 2010; Brill,
       https://doi.org/10.1163/156852010X506038; no free copy reachable: SSRN blocks scripts, Academia.edu's
       download is broken). Rathbone, "Earnings and costs" in Bowman and Wilson (eds.), _Quantifying the Roman
@@ -252,11 +279,19 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
     (statutes, B); 1960 on, the World Bank's monthly prices (CC BY 4.0, A). Not 1797–1820 (sterling inconvertible)
     nor 1933 (the price was moved).
   - Silver 1837–1911 from the US Mint's report through sterling (B); 1960 on, the World Bank (A).
-  - [ ] **Silver 1912–1959 and before 1837** (the gap). Leads: later Mint reports (public domain) tabulate the
-        price of silver by year; the Fed's _Banking and Monetary Statistics_ (cached) for 1914–1970.
-  - [ ] **Gold before 1789** (the pound's series starts then) and 1797–1820 (market price in paper pounds).
-  - [ ] **Gold:silver ratio** by period, which also links the gold and silver spines (2.5, 2.4). MeasuringWorth's
-        gold price from 1257 stays validation only.
+  - [x] **Silver 1912–1959** (done 2026-12-06, `bullion.ts` `SILVER_NY`): New York averages from the Mint's
+        reports for 1950 (p. 72, 1912–1949; "official" prices from 1945, not the 1947 report's bid–asked mean) and
+        1961 (table 25, p. 37), B; every year checked against the page images (research: `m5/gold-silver.md`).
+  - [ ] **Silver before 1837.** Done for 1789–1796 and 1821–1836: the pound's gold × the year's ratio (Soetbeer,
+        Mint report 1912 p. 291), C. Still open: 1797–1820 (Tooke's London prices, vol. II pp. 384–385, public
+        domain, transcribed in `m5/gold-silver.md` §4) and before 1789.
+  - [ ] **Gold before 1789** (the pound's series starts then) and 1797–1820 (market price in paper pounds; Tooke
+        and Cannan, transcribed in `m5/gold-silver.md` §2b, §4).
+  - [ ] **Gold:silver ratio** by period, which also links the gold and silver spines (2.5, 2.4). Have: 301 and
+        350–650 CE (anchors), 1789–1836 yearly (Soetbeer). Sourced in `m5/gold-silver.md` and not yet used:
+        Soetbeer yearly from 1687 and 20-year means from 1501 (Laughlin 1895, p. 220), English mint ratios of
+        1344–1464 (Wikipedia), ancient points. MeasuringWorth's gold price from 1257 stays validation only.
+        The book checker can force OCR on given pages (`ocrPages`) for scans whose own text garbles a table.
 - [ ] **Wheat** (and barley for Mesopotamia, rice for China and Japan) as a measure: "what it bought in grain". The
       common denominator from Babylon to today. Today's price: FAO or the World Bank's commodity prices ("Pink Sheet").
 - [ ] **A day's unskilled wage** (§1, Methods).

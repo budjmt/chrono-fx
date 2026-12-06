@@ -84,7 +84,33 @@
 	});
 	const economyName = (id: EconomyId) => economies[id]?.name ?? id;
 	/** What a hold step keeps. */
-	const GOODS: Record<string, string> = { XAU: 'gold', XAG: 'silver', 'X-WHEAT': 'wheat' };
+	const GOODS: Record<string, string> = {
+		XAU: 'gold',
+		XAG: 'silver',
+		'X-WHEAT': 'wheat',
+		'X-WAGE': 'days of work'
+	};
+	/**
+	 * Goods that aren't currencies, for steps that buy or sell them: "1 DENARIUS paid for 1.82
+	 * days of unskilled work", "A day of unskilled work is paid 58.00 USD in 2025".
+	 */
+	const UNITS: Record<string, { verb: string; unit: string; one: string; cost: string }> = {
+		'X-WHEAT': {
+			verb: 'bought',
+			unit: 'hectolitres of wheat',
+			one: 'A hectolitre of wheat',
+			cost: 'costs'
+		},
+		'X-WAGE': {
+			verb: 'paid for',
+			unit: 'days of unskilled work',
+			one: 'A day of unskilled work',
+			cost: 'is paid'
+		}
+	};
+	/** An amount of a good or money for it: to the cent, as the data's precision allows. */
+	const fmtGood = (r: number) =>
+		r >= 0.01 ? formatAmount(r, 2, locale, { names: numberNames }) : fmtRate(r);
 	// Scientific notation for extreme factors (a 1923 mark is ~1e-12 of a dollar), never "0.0000".
 	const fmtRate = (r: number) =>
 		formatAmount(r, 4, locale, { scientific: true, names: numberNames });
@@ -173,18 +199,42 @@
 					title={step.tier === tier && mixed ? 'Lowest-confidence step' : undefined}
 				>
 					{#if step.operation === 'fx'}
+						{@const bought = UNITS[step.to]}
+						{@const sold = UNITS[step.from]}
+						{@const when = step.period === 'current' ? 'now' : `in ${formatPeriod(step.period)}`}
 						<p>
-							Convert <span class="ccy"><CurrencyLink id={step.from} text={dc(step.from)} /></span>
-							→
-							<span class="ccy"><CurrencyLink id={step.to} text={dc(step.to)} /></span>
-							at
-							{step.period === 'current'
-								? 'the current'
-								: `the ${formatPeriod(step.period)} average`} rate:
-							<code>
-								1 <CurrencyLink id={step.from} text={dc(step.from)} /> = {fmtRate(step.rate)}
-								<CurrencyLink id={step.to} text={dc(step.to)} />
-							</code>
+							{#if bought}
+								<!-- Wheat and work aren't currencies: say what the money paid for. -->
+								In {step.period === 'current' ? 'today’s prices' : formatPeriod(step.period)},
+								<code>
+									1 <CurrencyLink id={step.from} text={dc(step.from)} />
+									{bought.verb}
+									{fmtGood(step.rate)}
+									{bought.unit}
+								</code>
+							{:else if sold}
+								{sold.one}
+								{sold.cost}
+								<code>
+									{fmtGood(step.rate)}
+									<CurrencyLink id={step.to} text={dc(step.to)} />
+								</code>
+								{when}
+							{:else}
+								Convert <span class="ccy">
+									<CurrencyLink id={step.from} text={dc(step.from)} />
+								</span>
+								→
+								<span class="ccy"><CurrencyLink id={step.to} text={dc(step.to)} /></span>
+								at
+								{step.period === 'current'
+									? 'the current'
+									: `the ${formatPeriod(step.period)} average`} rate:
+								<code>
+									1 <CurrencyLink id={step.from} text={dc(step.from)} /> = {fmtRate(step.rate)}
+									<CurrencyLink id={step.to} text={dc(step.to)} />
+								</code>
+							{/if}
 							{#if step.via}<span class="muted">
 									(<GlossaryLink id="cross-rate" text="cross rate" /> via <CurrencyLink
 										id={step.via}
@@ -299,13 +349,22 @@
 					{:else if step.operation === 'hold'}
 						{@const good = GOODS[step.good] ?? step.good}
 						<p>
-							Keep the {good} from {formatYear(step.fromYear)} to {formatYear(step.toYear)}: the
-							same
-							{step.good === 'X-WHEAT' ? 'amount' : 'weight'}, sold at the later price
+							{#if step.good === 'X-WAGE'}
+								The same number of days of unskilled work, from {formatYear(step.fromYear)} to
+								{formatYear(step.toYear)}, paid at the later wage
+							{:else}
+								Keep the {good} from {formatYear(step.fromYear)} to {formatYear(step.toYear)}: the
+								same
+								{step.good === 'X-WHEAT' ? 'amount' : 'weight'}, sold at the later price
+							{/if}
 							{@render stepBadge(step, i)}
 						</p>
 						<p class="note">
-							{#if step.good === 'X-WHEAT'}
+							{#if step.good === 'X-WAGE'}
+								One wage stands in for all incomes: what the money was worth to the people who
+								earned it, in days of their work. Today’s day is eight hours at the US federal
+								minimum wage.
+							{:else if step.good === 'X-WHEAT'}
 								Wheat stands in for all prices: what the money would buy in bread, then and now.
 								Wheat was most of what most people spent; today it is a small part, so this flatters
 								the past.

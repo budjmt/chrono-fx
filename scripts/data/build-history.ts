@@ -110,7 +110,8 @@ import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js'
 import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { SILVER_FX } from './sources/us-mint.js';
-import { ancientSeries, wheatRatios } from './sources/ancient.js';
+import { poundSilver } from './sources/allen-unger.js';
+import { ancientSeries, wageRatios, wheatRatios } from './sources/ancient.js';
 import { bullionRatios } from './sources/bullion.js';
 import { ARGENTINA_FX } from './sources/williams.js';
 import { SEEMHN_FX } from './sources/seemhn.js';
@@ -1697,7 +1698,10 @@ async function main() {
 		if (pts.size) fxPoints.set(p.id, pts);
 	}
 
-	const bullion = [...(await bullionRatios()), ...(await wheatRatios())];
+	const wheat = await wheatRatios();
+	// Today's day of work, through the same last year as wheat's prices.
+	const wages = wageRatios(Math.max(...wheat.map((w) => w.year)));
+	const bullion = [...(await bullionRatios()), ...wheat, ...wages];
 	for (const p of [...LON_CROSS, ...SEEMHN_FX, ...ARGENTINA_FX, ...SILVER_FX, ...bullion]) {
 		const pts = fxPoints.get(p.id) ?? new Map();
 		const to = p.to === 'USD' ? { value: 1, tier: 'A' as Tier } : fxPoints.get(p.to)?.get(p.year);
@@ -2177,10 +2181,12 @@ async function main() {
 		if (s) fx[id] = s;
 	}
 	// Money older than any yearly rate: points quoted in ounces of its metal (sources/ancient.ts).
-	// Wheat has both: points in silver in antiquity, yearly dollar prices from 1960.
-	for (const a of await ancientSeries()) {
+	// Wheat has both: points in silver in antiquity, yearly dollar prices from 1960; so has the
+	// pound: its silver to 1788 (sources/allen-unger.ts), its dollar rate from 1789.
+	for (const a of [...(await ancientSeries()), await poundSilver()]) {
 		const yearly = fx[a.id];
 		fx[a.id] = {
+			...yearly,
 			start: yearly?.start ?? a.anchors[0]!.year,
 			values: yearly?.values ?? [],
 			segments: yearly?.segments ?? [],

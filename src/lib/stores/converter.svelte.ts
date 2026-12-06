@@ -65,9 +65,10 @@ export type Side = 'from' | 'to';
  * - 'supported': whichever rests on better-rated data (compareReliability).
  *
  * The third method, through US prices, can't be chosen: both fall back on it when the others fail.
- * The fourth, by weight of metal, can be, where a side is metal money (`metalSide`); the fifth,
- * in wheat, where a side is pinned before 1500 (`deep`). Both automatic choices fall back on
- * wheat, then metal, when no prices can be followed (ancient money).
+ * The fourth, by weight of metal, can be, where a side is metal money (`metalSide`); the fifth
+ * and sixth, in wheat and in days of work, where a side is pinned before 1500 (`deep`). Both
+ * automatic choices fall back on wheat, then metal, when no prices can be followed (ancient
+ * money); days of work, with far fewer data (wages of 75–174 CE), only when chosen.
  */
 export type MethodChoice = Exclude<ConversionMethod, 'ref'> | 'accurate' | 'supported';
 export const METHOD_CHOICES: readonly MethodChoice[] = [
@@ -76,6 +77,7 @@ export const METHOD_CHOICES: readonly MethodChoice[] = [
 	'itc',
 	'cti',
 	'wheat',
+	'labour',
 	'metal'
 ];
 export const isAutomatic = (m: MethodChoice): m is 'accurate' | 'supported' =>
@@ -395,11 +397,12 @@ export class ConverterState {
 
 	/**
 	 * The metal of a side that is metal money (gold, silver, or coins of them such as the
-	 * denarius), for the "by weight of metal" method; undefined when both are paper.
+	 * denarius), or money whose history is quoted in a metal in its pinned year (the pound before
+	 * 1789, in silver), for the "by weight of metal" method; undefined when both are paper.
 	 */
 	get metalSide(): CurrencyId | undefined {
 		const ctx = this.#context();
-		return metalOf(ctx, this.from) ?? metalOf(ctx, this.to);
+		return metalOf(ctx, this.from, this.pin('from')) ?? metalOf(ctx, this.to, this.pin('to'));
 	}
 
 	/** A catalog id for `code`: the id itself, or a pre-ISO code as shown ("RM" → "X-RM"). */
@@ -566,11 +569,21 @@ export class ConverterState {
 				: undefined;
 		// In wheat likewise, where a side is pinned before 1500.
 		const wheat =
-			this.method === 'wheat' || (this.deep && (this.methodMatters || none))
+			this.method === 'wheat' ||
+			this.method === 'labour' ||
+			(this.deep && (this.methodMatters || none))
 				? this.#run('wheat')
 				: undefined;
-		return { itc, cti, ref, metal, wheat };
+		// In days of work: only when chosen (wheat is then its comparison).
+		const labour = this.method === 'labour' ? this.#run('labour') : undefined;
+		return { itc, cti, ref, metal, wheat, labour };
 	});
+
+	/** Whether either price method gives a result: not for money older than any price index. */
+	get pricesReach(): boolean {
+		const { itc, cti } = this.#runs;
+		return itc.ok || !!cti?.ok;
+	}
 
 	/** The more reliable method here, whichever is chosen (itc on a tie). */
 	bestMethod: ConversionMethod = $derived.by(() => {
@@ -603,7 +616,9 @@ export class ConverterState {
 		const prices = cti && compareReliability(cti, itc) < 0 ? cti : itc;
 		// Wheat against metal (the denarius: what it bought, and what its silver is worth), else
 		// against the better price method; a price method against the other, or, where that has
-		// no result, against wheat or metal (gold of 1900).
+		// no result, against wheat or metal (gold of 1900). Days of work against wheat: what it
+		// was worth to those who earned it, and what it would buy.
+		if (this.effectiveMethod === 'labour') return wheat?.ok ? wheat : metal?.ok ? metal : prices;
 		if (this.effectiveMethod === 'wheat') return metal?.ok ? metal : prices;
 		if (this.effectiveMethod === 'metal') return wheat?.ok ? wheat : prices;
 		const other = this.effectiveMethod === 'itc' ? cti : itc;

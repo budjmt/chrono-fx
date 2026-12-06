@@ -992,7 +992,7 @@ describe('golden: gold and silver by the troy ounce (M5)', () => {
 	it('leaves out the years no source covers rather than guess', () => {
 		expect(run(1, 'XAU', 1933, 'USD', 1933, 'cti').ok).toBe(false); // the price was moved
 		expect(run(1, 'XAU', 1810, 'GBP', 1810, 'cti').ok).toBe(false); // sterling inconvertible
-		expect(run(1, 'XAG', 1940, 'USD', 1940, 'cti').ok).toBe(false); // no source yet
+		expect(run(1, 'XAG', 1805, 'USD', 1805, 'cti').ok).toBe(false); // no source yet
 	});
 });
 
@@ -1103,5 +1103,131 @@ describe('golden: in wheat (M5)', () => {
 	it('has no wheat price between late antiquity and 1960', () => {
 		expect(run(1, 'X-WHEAT', 1200, 'USD', 2020, 'cti').ok).toBe(false);
 		expect(run(1, 'USD', 1900, 'USD', 2020, 'wheat').ok).toBe(false);
+	});
+});
+
+describe('golden: in days of work (M5)', () => {
+	const DAY_2020 = 7.25 * 8;
+
+	it('pays today’s day at eight hours of the federal minimum wage', () => {
+		// Six significant figures, as the data is stored.
+		near(amount(run(1, 'X-WAGE', 2020, 'USD', 2020, 'cti')), DAY_2020, 1e-5);
+	});
+
+	it('says how many days of work a denarius paid for, at today’s wage', () => {
+		// 92 CE: a coin of 3.24 to 3.4 g at 90% silver (Butcher and Ponting); one wage of
+		// 75–99 CE, 3.42 obols a day at 0.12 g an obol (Harper, Table 2), so D.
+		const silver = Math.sqrt(3.24 * 0.9 * 3.4 * 0.9);
+		const wage = 3.42 * (3.36 / 28);
+		const d = run(1, 'X-DENARIUS', 92, 'USD', 2020, 'labour');
+		near(amount(d), (silver / wage) * DAY_2020, 0.01);
+		expect(d.ok && d.steps.find((s) => s.operation === 'hold')).toMatchObject({
+			good: 'X-WAGE',
+			tier: 'C'
+		});
+		expect(d.ok && d.tier).toBe('D');
+	});
+
+	it('pays a Roman labourer a few litres of wheat a day, as Scheidel and Harper find', () => {
+		// Scheidel (2008, Table 3) and Harper's real wages: about 4.8 l of wheat a day in the
+		// 2nd century. Here a day's wage in silver, bought in wheat at Harper's silver prices.
+		for (const year of [112, 137]) {
+			const hl = amount(run(1, 'X-WAGE', year, 'X-WHEAT', year, 'cti'));
+			expect(hl).toBeGreaterThan(0.03);
+			expect(hl).toBeLessThan(0.08);
+		}
+	});
+
+	it('has no wage after Harper’s silver wages end (174 CE)', () => {
+		expect(run(1, 'X-DENARIUS', 250, 'USD', 2020, 'labour').ok).toBe(false);
+	});
+});
+
+describe('golden: the solidus (M5)', () => {
+	const OZ = 31.1034768;
+
+	it('is about 4.48 g of gold for seven centuries, then debased by the carat', () => {
+		near(amount(run(1, 'X-SOLIDUS', 500, 'XAU', 500, 'cti')) * OZ, 4.48, 1e-4);
+		// Nikephoros III: 8 carats of a 4.5 g coin.
+		near(amount(run(1, 'X-SOLIDUS', 1080, 'XAU', 1080, 'cti')) * OZ, 1.5, 1e-4);
+		// Alexios I's 0 to 8 carats is no value; nor after the reform of 1092.
+		expect(run(1, 'X-SOLIDUS', 1090, 'XAU', 1090, 'cti').ok).toBe(false);
+	});
+
+	it('meets silver at 1:14.4 in late antiquity, and 1:12 in 301', () => {
+		// Gold coin to silver ounces, through gold's price in silver.
+		near(amount(run(1, 'X-SOLIDUS', 500, 'XAG', 500, 'cti')) * OZ, 4.48 * 14.4, 1e-4);
+		near(amount(run(1, 'XAU', 301, 'XAG', 301, 'cti')), 12, 1e-4);
+	});
+
+	it('buys wheat in the 6th century as Harper’s prices in gold say', () => {
+		// 4.48 g of gold at 14.4 is 64.5 g of silver; wheat in grams of silver from Harper.
+		const hl = amount(run(1, 'X-SOLIDUS', 500, 'X-WHEAT', 500, 'cti'));
+		const gPerHl = amount(run(1, 'X-WHEAT', 500, 'XAG', 500, 'cti')) * OZ;
+		near(hl, (4.48 * 14.4) / gPerHl, 1e-4);
+		const d = run(1, 'X-SOLIDUS', 500, 'USD', 2020, 'wheat');
+		expect(d.ok).toBe(true);
+		expect(d.ok && d.tier).toMatch(/^[CDE]$/);
+	});
+
+	it('goes by weight of gold to today', () => {
+		const kept = run(1, 'X-SOLIDUS', 500, 'USD', 2020, 'metal');
+		const ounce2020 = amount(run(1, 'XAU', 2020, 'USD', 2020, 'cti'));
+		near(amount(kept), (4.48 / OZ) * ounce2020, 1e-3);
+		expect(kept.ok && kept.steps.find((s) => s.operation === 'hold')).toMatchObject({
+			good: 'XAU'
+		});
+	});
+});
+
+describe('golden: silver 1912–1959 and gold:silver before 1837 (M5)', () => {
+	it('prices silver at the Mint’s New York averages, 1912–1959', () => {
+		// Annual Report of the Director of the Mint, 1950, p. 72 (1912–1949); 1961, p. 37.
+		for (const [year, price] of [
+			[1912, 0.62006],
+			[1932, 0.28204],
+			[1945, 0.51928],
+			[1959, 0.91293]
+		] as const) {
+			const r = run(1, 'XAG', year, 'USD', year, 'cti');
+			near(amount(r), price, 1e-4);
+			expect(r.ok && r.tier).toBe('B');
+		}
+	});
+
+	it('works silver out from the pound’s gold and the year’s ratio, rated C', () => {
+		// 1830: Soetbeer's 15.82 ounces of silver to one of gold.
+		const ratio = amount(run(1, 'XAU', 1830, 'XAG', 1830, 'cti'));
+		near(ratio, 15.82, 1e-4);
+		const r = run(1, 'XAG', 1830, 'USD', 1830, 'cti');
+		expect(r.ok && r.tier).toBe('C');
+		// None while sterling was paper (1797–1820), nor before the pound's dollar rate (1789).
+		expect(run(1, 'XAG', 1810, 'USD', 1810, 'cti').ok).toBe(false);
+		expect(run(1, 'XAG', 1780, 'USD', 1780, 'cti').ok).toBe(false);
+	});
+});
+
+describe('golden: the pound sterling by silver, 1209–1788 (M5)', () => {
+	const OZ = 31.1034768;
+	const grams = (year: number) => amount(run(1, 'GBP', year, 'XAG', year, 'cti')) * OZ;
+
+	it('holds 240 sterling pennies of silver, then the debasements', () => {
+		// 240 × 1.349 g (Henry II's penny, Wikipedia); 111.36 g from 1601 (Wikipedia).
+		near(grams(1300), 319.64, 1e-3);
+		near(grams(1250), 324.14, 1e-3);
+		near(grams(1551), 25.92, 1e-3); // the Great Debasement's lowest
+		near(grams(1700), 111.36, 1e-3);
+		expect(run(1, 'GBP', 1250, 'XAG', 1250, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'GBP', 1300, 'XAG', 1300, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+	});
+
+	it('converts a medieval pound by weight of silver to today', () => {
+		const r = run(1, 'GBP', 1300, 'USD', 2020, 'metal');
+		const ounce2020 = amount(run(1, 'XAG', 2020, 'USD', 2020, 'cti'));
+		near(amount(r), (319.64 / OZ) * ounce2020, 1e-3);
+	});
+
+	it('starts with its data in 1209', () => {
+		expect(run(1, 'GBP', 1208, 'XAG', 1208, 'cti').ok).toBe(false);
 	});
 });

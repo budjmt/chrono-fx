@@ -235,26 +235,44 @@ function travel(
 
 /** A hectolitre of wheat: the good method 'wheat' keeps (scripts/data/sources/ancient.ts). */
 export const WHEAT: CurrencyId = 'X-WHEAT';
+/** A day's unskilled work: the good method 'labour' keeps. */
+export const WAGE: CurrencyId = 'X-WAGE';
 
 /** The metals, which are their own (XAU, XAG). */
 const METALS = new Set<CurrencyId>(['XAU', 'XAG']);
 
 /**
- * The metal a currency was money of: its own (Currency.metal), or itself for gold and silver.
+ * The metal a currency was money of: its own (Currency.metal), or itself for gold and silver; or,
+ * at `when`, the metal its history is quoted in then (the pound before 1789, in silver).
  * Undefined for paper money.
  */
-export function metalOf(ctx: ConversionContext, id: CurrencyId): CurrencyId | undefined {
+export function metalOf(
+	ctx: ConversionContext,
+	id: CurrencyId,
+	when?: When
+): CurrencyId | undefined {
 	if (METALS.has(id)) return id;
 	const c = ctx.lineage?.currency(id);
-	return c?.metal ?? (c?.familyOf ? ctx.lineage?.currency(c.familyOf)?.metal : undefined);
+	const own = c?.metal ?? (c?.familyOf ? ctx.lineage?.currency(c.familyOf)?.metal : undefined);
+	if (own || !when || when === 'now') return own;
+	// As fx.ts follows a hub: for years before the series' own values, or where it has none.
+	const s = ctx.history?.fx[id];
+	const anchored = !!s?.hub && (when.year < s.start || !s.values.length);
+	return anchored && METALS.has(s.hub!) ? s.hub : undefined;
 }
 
 /**
  * The metal for method 'metal': the source's, else the target's, else gold (paper money of the
  * gold-standard era is the usual comparison).
  */
-export function metalFor(ctx: ConversionContext, from: CurrencyId, to: CurrencyId): CurrencyId {
-	return metalOf(ctx, from) ?? metalOf(ctx, to) ?? 'XAU';
+export function metalFor(
+	ctx: ConversionContext,
+	from: CurrencyId,
+	to: CurrencyId,
+	w1?: When,
+	w2?: When
+): CurrencyId {
+	return metalOf(ctx, from, w1) ?? metalOf(ctx, to, w2) ?? 'XAU';
 }
 
 /**
@@ -268,6 +286,8 @@ export function metalFor(ctx: ConversionContext, from: CurrencyId, to: CurrencyI
  * Or by weight of metal ("metal"): buy the metal at the source period's rate, keep the ounces,
  * and sell them at the target period's (the bullion bridge, for money older than any price index).
  * Or in wheat ("wheat"): the same with hectolitres of wheat, which says what the money would buy.
+ * Or in days of work ("labour"): the same with days of unskilled work, which says what it was
+ * worth to the people who earned it.
  */
 export function convert(req: ConversionRequest, ctx: ConversionContext): ConversionResult {
 	if (!Number.isFinite(req.amount)) return { ok: false, reason: 'invalid-amount' };
@@ -302,10 +322,12 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		const f = take(fxAt(ctx, moved.id, tgt.id, w2));
 		if (f) return f;
 		steps.push(...invertSteps(tgt.steps));
-	} else if (req.method === 'metal' || req.method === 'wheat') {
-		// Buy the good then, keep it, sell it later. Wheat stands for all prices (C at best).
-		const good = req.method === 'wheat' ? WHEAT : metalFor(ctx, X, Z);
-		// No live rate quotes wheat: "now" is its latest year of prices.
+	} else if (req.method === 'metal' || req.method === 'wheat' || req.method === 'labour') {
+		// Buy the good then, keep it, sell it later. Wheat stands for all prices, a day's wage for
+		// all incomes: C at best.
+		const good =
+			req.method === 'wheat' ? WHEAT : req.method === 'labour' ? WAGE : metalFor(ctx, X, Z, w1, w2);
+		// No live rate quotes wheat or wages: "now" is their latest year.
 		const at = (w: When): When => {
 			if (w !== 'now' || ctx.snapshot.rates[good]) return w;
 			const s = ctx.history?.fx[good];
@@ -317,9 +339,10 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 			steps.push({
 				operation: 'hold',
 				good,
-				fromYear: yearOf(w1, ctx),
-				toYear: yearOf(w2, ctx),
-				tier: good === WHEAT ? 'C' : 'A'
+				// The years of the prices used: wheat's and wages' "now" is their latest year.
+				fromYear: yearOf(at(w1), ctx),
+				toYear: yearOf(at(w2), ctx),
+				tier: good === WHEAT || good === WAGE ? 'C' : 'A'
 			});
 		const tgt = resolveAt(ctx, Z, w2, family(src.id));
 		if (!tgt.ok) return tgt;

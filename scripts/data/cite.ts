@@ -84,6 +84,11 @@ interface Book {
 	url: string;
 	file: string;
 	offset?: number;
+	/**
+	 * Printed pages to read by OCR whatever their text layer: scans whose own OCR garbles a table
+	 * ("Sootbcor" for Soetbeer) though it isn't garbled enough to be caught (pdf_text.py).
+	 */
+	ocrPages?: number[];
 }
 
 /** A League of Nations Statistical Year-Book, as the National Library of Scotland scanned it. */
@@ -101,6 +106,39 @@ export const BOOKS = {
 		url: 'https://www.cato.org/sites/cato.org/files/serials/files/cato-journal/2009/5/cj29n2-8.pdf',
 		file: '.cache/sources/hanke-and-kwock-2009-cj29n2-8.pdf',
 		offset: -352
+	},
+	// The US Mint's annual reports (public domain): silver's price and its ratio to gold.
+	'us-mint-ar-1912': {
+		citation:
+			'United States, Director of the Mint, Annual Report for the fiscal year ended June 30, 1912 (1913)',
+		url: 'https://archive.org/details/annualreportofdi1913unit_e1p6',
+		file: '.cache/books/us-mint-ar-1912.pdf',
+		ocrPages: [290, 291],
+		offset: 10
+	},
+	'us-mint-ar-1947': {
+		citation:
+			'United States, Director of the Mint, Annual Report for the fiscal year ended June 30, 1947',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/usmint/usmint_1947_annual-report.pdf',
+		file: '.cache/books/us-mint-ar-1947.pdf',
+		ocrPages: [69],
+		offset: 3
+	},
+	'us-mint-ar-1950': {
+		citation:
+			'United States, Director of the Mint, Annual Report for the fiscal year ended June 30, 1950',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/usmint/usmint_1950_annual-report.pdf',
+		file: '.cache/books/us-mint-ar-1950.pdf',
+		ocrPages: [72],
+		offset: -2
+	},
+	'us-mint-ar-1961': {
+		citation:
+			'United States, Director of the Mint, Annual Report for the fiscal year ended June 30, 1961',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/usmint/usmint_1961_annual-report.pdf',
+		file: '.cache/books/us-mint-ar-1961.pdf',
+		ocrPages: [37],
+		offset: 6
 	},
 	'imf-ar-1965': {
 		citation:
@@ -370,18 +408,35 @@ const PDF_PYTHON =
 export function readBooks(cites: Citation[]): void {
 	mkdirSync(BOOK_CACHE, { recursive: true });
 	for (const id of new Set(cites.map((c) => c.book).filter((b): b is BookId => !!b))) {
-		const pdf = resolve(root, BOOKS[id].file);
+		const book: Book = BOOKS[id];
+		const pdf = resolve(root, book.file);
 		if (!existsSync(pdf)) continue;
 		const out = bookFile(id);
-		if (existsSync(out) && statSync(out).mtimeMs >= statSync(pdf).mtimeMs) continue;
-		console.log(`  ↓ ${id} (reading ${BOOKS[id].file})`);
+		// PDF pages (1-based) to read by OCR; the cache is stale if they changed.
+		const forced = (book.ocrPages ?? []).map((p) => p + (book.offset ?? 0));
+		const fresh =
+			existsSync(out) &&
+			statSync(out).mtimeMs >= statSync(pdf).mtimeMs &&
+			JSON.stringify(
+				(JSON.parse(readFileSync(out, 'utf8')) as { forced?: number[] }).forced ?? []
+			) === JSON.stringify(forced);
+		if (fresh) continue;
+		console.log(`  ↓ ${id} (reading ${book.file})`);
 		if (!existsSync(PDF_PYTHON))
 			throw new Error(
 				`${id}: reading PDFs needs Python with PyMuPDF; set PDF_PYTHON (now ${PDF_PYTHON})`
 			);
-		execFileSync(PDF_PYTHON, ['-I', resolve(root, 'scripts/data/pdf_text.py'), pdf, out], {
-			stdio: ['ignore', 'inherit', 'inherit']
-		});
+		execFileSync(
+			PDF_PYTHON,
+			[
+				'-I',
+				resolve(root, 'scripts/data/pdf_text.py'),
+				pdf,
+				out,
+				...(forced.length ? ['--ocr-pages', forced.join(',')] : [])
+			],
+			{ stdio: ['ignore', 'inherit', 'inherit'] }
+		);
 	}
 }
 

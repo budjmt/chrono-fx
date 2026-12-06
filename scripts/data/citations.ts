@@ -12,8 +12,9 @@ import {
 	FX_PEGS,
 	UNIT_RESTATEMENTS
 } from './curation.js';
+import { POUND_SILVER_CITES } from './sources/allen-unger.js';
 import { ANCIENT_CITES } from './sources/ancient.js';
-import { BULLION_CITES } from './sources/bullion.js';
+import { BULLION_CITES, MINT_SILVER_CITES } from './sources/bullion.js';
 import { SILVER_CITES } from './sources/us-mint.js';
 import { CITED_SUBUNITS } from './subunits.js';
 import {
@@ -80,7 +81,9 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		),
 		...SILVER_CITES,
 		...BULLION_CITES,
+		...MINT_SILVER_CITES,
 		...ANCIENT_CITES,
+		...POUND_SILVER_CITES.map((cite, i) => ({ label: `ALLEN-UNGER pound ${i}`, cite })),
 		...FX_PEGS.map((x) => ({ label: `FX_PEGS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UNIT_RESTATEMENTS.map((x) => ({
 			label: `UNIT_RESTATEMENTS ${x.area} ${x.years.join('–')}`,
