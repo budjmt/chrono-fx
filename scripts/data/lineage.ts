@@ -775,6 +775,9 @@ export const LINEAGE: LineageLink[] = [
 	}),
 
 	// Pre-ISO predecessors added to the catalog (see PRE_ISO below).
+	// The livre tournois became the franc germinal at 1 franc = 1 livre 3 deniers (1.0125 livres):
+	// "In August 1795, the Monetary Law replaced the livre" (Wikipedia, "French franc").
+	link('X-LIVRE', 'X-FRF-1795', '1795', 1.0125, 'B', WIKI('French franc')),
 	link('X-FRF-1795', 'FRF', '1960-01-01', 100, 'B', WIKI('French franc')),
 	link('X-FIM-1860', 'FIM', '1963-01-01', 100, 'B', WIKI('Finnish markka')),
 	link('X-AUP', 'AUD', '1966-02-14', 0.5, 'B', WIKI('Australian pound')),

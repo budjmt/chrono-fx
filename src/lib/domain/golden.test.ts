@@ -1361,11 +1361,70 @@ describe('golden: the livre tournois, 1258–1513 (M5)', () => {
 		expect(grams(1420)).toBeLessThan(10);
 		expect(run(1, 'X-LIVRE', 1420, 'XAG', 1420, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 		near(grams(1500), (17.8487 * 4.5 * (11 + 487 / 715)) / (45 + 261 / 455), 0.01);
-		expect(run(1, 'X-LIVRE', 1514, 'XAG', 1514, 'cti').ok).toBe(false);
+	});
+
+	it('meets Louis XV’s écu of 1726 and the franc germinal of 1795', () => {
+		// Wikipedia, "French franc": the 6-livre écu of 1726 held 27.03 g of fine silver (at legal
+		// fineness; Wailly's pied is at tolerance), and the franc of 4.5 g was 1.0125 livres.
+		expect(Math.abs(grams(1730) / (27.03 / 6) - 1)).toBeLessThan(0.015);
+		expect(Math.abs(grams(1795) / (4.5 / 1.0125) - 1)).toBeLessThan(0.005);
+		expect(run(1, 'X-LIVRE', 1720, 'XAG', 1720, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'X-LIVRE', 1785, 'XAG', 1785, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+		expect(run(1, 'X-LIVRE', 1795, 'XAG', 1795, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'X-LIVRE', 1796, 'XAG', 1796, 'cti').ok).toBe(false);
+	});
+
+	it('becomes the franc at 1 livre 3 deniers', () => {
+		const r = run(81, 'X-LIVRE', 1795, 'X-FRF-1795', 1795, 'cti');
+		expect(r.ok).toBe(true);
+		near(amount(r), 80, 0.005);
 	});
 
 	it('goes by weight of silver to today', () => {
 		expect(run(1, 'X-LIVRE', 1400, 'USD', 2020, 'metal').ok).toBe(true);
+		expect(run(1, 'X-LIVRE', 1780, 'USD', 2020, 'metal').ok).toBe(true);
+	});
+});
+
+describe('golden: the Athenian drachma and the Babylonian shekel (M5)', () => {
+	const OZ = 31.1034768;
+
+	it('weighs the drachma at the Attic 4.31 g, and the shekel at 8.4 g', () => {
+		near(amount(run(1, 'X-DRACHMA', -300, 'XAG', -300, 'cti')) * OZ, 4.31, 1e-4);
+		near(amount(run(1, 'X-SHEKEL', -1000, 'XAG', -1000, 'cti')) * OZ, 8.4, 1e-4);
+		expect(run(1, 'X-DRACHMA', -510, 'XAG', -510, 'cti').ok).toBe(false);
+		expect(run(1, 'X-SHEKEL', -1000, 'XAG', -1000, 'cti')).toMatchObject({ tier: 'C' });
+	});
+
+	it('buys 17.28 litres of wheat a drachma at the end of the 5th century', () => {
+		// 3 drachmas a medimnos of 51.84 litres.
+		const r = run(1, 'X-DRACHMA', -404, 'X-WHEAT', -404, 'cti');
+		near(amount(r), 51.84 / 3 / 100, 1e-6);
+		expect(r).toMatchObject({ tier: 'D' });
+		// In silver, about 25 g a hectolitre: the order of Roman Egypt's 17.5 g.
+		const grams = (4.31 * 3) / 0.5184;
+		expect(grams).toBeGreaterThan(17.5);
+		expect(grams).toBeLessThan(2 * 17.5);
+	});
+
+	it('pays a labourer a third of a drachma a day, and Hammurabi’s 30 days a shekel', () => {
+		near(amount(run(1, 'X-DRACHMA', -440, 'X-WAGE', -440, 'cti')), 3, 1e-9);
+		near(amount(run(1, 'X-SHEKEL', -1799, 'X-WAGE', -1799, 'cti')), 30, 1e-9);
+		// Law 273: 6 and 5 grains of 180 a day, 30 to 36 days a shekel.
+		const days = amount(run(1, 'X-SHEKEL', -1799, 'X-WAGE', -1799, 'cti'));
+		expect(days).toBeGreaterThanOrEqual(180 / 6);
+		expect(days).toBeLessThanOrEqual(180 / 5);
+	});
+
+	it('converts to today by silver, wheat and work', () => {
+		for (const [id, year, method] of [
+			['X-DRACHMA', -300, 'metal'],
+			['X-DRACHMA', -404, 'wheat'],
+			['X-DRACHMA', -440, 'labour'],
+			['X-SHEKEL', -500, 'metal'],
+			['X-SHEKEL', -1799, 'labour']
+		] as const)
+			expect(run(1, id, year, 'USD', 2020, method).ok, `${id} ${year} ${method}`).toBe(true);
 	});
 });
 

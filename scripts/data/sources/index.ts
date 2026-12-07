@@ -680,6 +680,32 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'wiki-attic': {
+		id: 'wiki-attic',
+		name: 'Wikipedia — Attic weight, Tetradrachm, Medimnos and Ancient drachma (silver, wheat and wages)',
+		url: 'https://en.wikipedia.org/wiki/Attic_weight',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Attic weight',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Attic_weight',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-shekel': {
+		id: 'wiki-shekel',
+		name: 'Wikipedia — Shekel and Talent (measurement) (weight and Hammurabi’s wage)',
+		url: 'https://en.wikipedia.org/wiki/Shekel',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Shekel',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Shekel',
+			retrieved: '2026-12-07'
+		}
+	},
 	'wiki-denarius': {
 		id: 'wiki-denarius',
 		name: 'Wikipedia — Denarius (weight and silver content)',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EXPLAINED_MOVES } from './curation.js';
-import { loadDataFiles, validateData } from './validate.js';
+import { checkContinuity, loadDataFiles, validateData } from './validate.js';
 
 describe('committed data', () => {
 	const files = loadDataFiles();
@@ -47,5 +47,29 @@ describe('validateData', () => {
 		expect(validateData(withFx([1, 1, 1]))).toContain(
 			'fx.USD[2002]: value not covered by any segment'
 		);
+	});
+});
+
+describe('checkContinuity', () => {
+	const { catalog, history } = loadDataFiles();
+	const without = (id: string) => ({
+		...catalog,
+		currencies: catalog.currencies.filter((c) => c.id !== id)
+	});
+
+	it('finds no gap from 211 BCE to today', () => {
+		expect(checkContinuity(catalog, history)).toEqual([]);
+	});
+
+	it('names the years a missing link in the chain leaves uncovered', () => {
+		expect(checkContinuity(without('X-DENARIUS'), history)).toEqual([
+			'continuity: no currency converts to today in 60 BCE–311'
+		]);
+		expect(checkContinuity(without('X-SOLIDUS'), history)).toEqual([
+			'continuity: no currency converts to today in 389–674'
+		]);
+		expect(checkContinuity(without('X-PENNY'), history)).toEqual([
+			'continuity: no currency converts to today in 1093–1208'
+		]);
 	});
 });

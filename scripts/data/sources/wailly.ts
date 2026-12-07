@@ -1,5 +1,5 @@
 /**
- * The livre tournois in silver, 1258–1513, from Wailly's Table V (1857): each standard's silver
+ * The livre tournois in silver, 1258–1795, from Wailly's Table V (1857): each standard's silver
  * pied, as transcribed in wailly-1857.txt, made grams of fine silver in a livre, averaged over
  * each year by how long each standard held.
  *
@@ -46,7 +46,7 @@ export function standards(
 	for (const line of text.split('\n')) {
 		if (!/^\d{4}/.test(line)) continue;
 		const [date, rest] = line.split('|') as [string, string];
-		const m = /^(\d+)(?: (\d+)\/(\d+))?( C)?$/.exec(rest.trim());
+		const m = /^(\d+)(?: (\d+)\/(\d+))?( CS?)?$/.exec(rest.trim());
 		if (!m) throw new Error(`Wailly: can't read "${line}"`);
 		const pied = Number(m[1]) + (m[2] ? Number(m[2]) / Number(m[3]) : 0);
 		const grams = LIVRE_GRAMS_PIED / pied;
@@ -58,24 +58,35 @@ export function standards(
 			prev.calculated ||= !!m[4];
 			continue;
 		}
-		out.push({ from: when(date), date, pied, calculated: !!m[4], grams });
+		let from = when(date);
+		// A month with no day, after a dated row of the same month ("1704, mai" after "1704, mai 15"):
+		// Wailly's order says it came later, so it takes effect halfway to the month's end.
+		if (prev && from < prev.from && /^\d{4}-\d{2}$/.test(date) && prev.date.startsWith(date))
+			from = (prev.from + from + 30.44 / 365.25) / 2;
+		out.push({ from, date, pied, calculated: !!m[4], grams });
 	}
 	for (let i = 1; i < out.length; i++)
 		if (out[i]!.from < out[i - 1]!.from) throw new Error(`Wailly: ${out[i]!.date} out of order`);
 	return out;
 }
 
-/** Years of quick changes, when the law ran ahead of the coins: Wailly's standards are C there. */
+/**
+ * Years of quick changes, when the law ran ahead of the coins: Wailly's standards are C there
+ * (the 1350s, the civil war, John Law's system).
+ */
 const UNSETTLED: [Year, Year][] = [
 	[1352, 1360],
-	[1417, 1438]
+	[1417, 1438],
+	[1718, 1726]
 ];
-export const LAST = 1513;
+/** Wailly's table ends in February 1793; its last standard is carried to the franc (1795), C. */
+const TABLE_ENDS = 1793;
+export const LAST = 1795;
 
-/** A point a year, 1258–1513: livres per ounce of silver, averaged over the year's standards. */
+/** A point a year, 1258–1795: livres per ounce of silver, averaged over the year's standards. */
 export function livreAnchors(list = standards()): AncientAnchor[] {
-	const note = (tier: Tier) =>
-		`The livre tournois in silver, from the standard of its silver coins in Wailly’s tables (1857), averaged over the year${tier === 'B' ? '' : '; standards changed often, or Wailly calculated them'}. ${WAILLY_CITES.map(citeText).join(' ')}`;
+	const note = (tier: Tier, year: Year) =>
+		`The livre tournois in silver, from the standard of its silver coins in Wailly’s tables (1857), averaged over the year${year > TABLE_ENDS ? '; his tables end in 1793, and the last standard is carried to the franc of 1795' : tier === 'B' ? '' : '; standards changed often, or Wailly calculated them'}. ${WAILLY_CITES.map(citeText).join(' ')}`;
 	const out: AncientAnchor[] = [];
 	for (let year = Math.floor(list[0]!.from); year <= LAST; year++) {
 		let sum = 0;
@@ -89,8 +100,8 @@ export function livreAnchors(list = standards()): AncientAnchor[] {
 			calculated ||= s.calculated;
 		}
 		const unsettled = UNSETTLED.some(([a, b]) => a <= year && year <= b);
-		const tier: Tier = calculated || unsettled ? 'C' : 'B';
-		out.push({ year, span: 0, value: sum, tier, source: 'wailly-1857', note: note(tier) });
+		const tier: Tier = calculated || unsettled || year > TABLE_ENDS ? 'C' : 'B';
+		out.push({ year, span: 0, value: sum, tier, source: 'wailly-1857', note: note(tier, year) });
 	}
 	return out;
 }

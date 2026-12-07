@@ -185,13 +185,15 @@ denarius_, so the names carry through even where no legal ratio does.
       need a gold:silver ratio for 800–1070 (Pîtres gives a legal 1:12 for 864 only), or wheat by region.
 - [ ] **Links:** to the English penny (Offa followed the Frankish model) and to the French denier, and so the
       **livre tournois** (2.6) and the Italian lira. By silver, not by law.
-- [x] **Livre tournois, 1258–1513:** done 2026-12-06 (`X-LIVRE`, `sources/wailly.ts`). Wailly 1857, Table V's silver
-      pied at each change (229 rows, pp. 222–225), transcribed from the page images into
-      `sources/wailly-1857.txt` and checked by eye by the user (11 rows corrected); grams = Table IV's 17.374436744
-      francs at pied 12 × 12 ÷ pied × 4.5 g (Table IV quote page-checked, p. 204), averaged over each year. B, C where
-      Wailly calculated a pied or in 1352–1360 and 1417–1438. 80.3 g in 1258 (Wikipedia's 80.88 g is at legal
-      fineness), 6.6 g in 1420, 20.6 g in 1500. Not used: Allen–Unger's French rows (wrong, `m5/frankish.md`).
-      Left: Wailly's later tables, 1514–1795, to the franc germinal (1 franc = 1 livre 3 deniers); a price series.
+- [x] **Livre tournois, 1258–1795:** done 2026-12-06/07 (`X-LIVRE`, `sources/wailly.ts`). Wailly 1857, Table V's
+      silver pied at each change (366 rows, pp. 222–230, to 6 February 1793), transcribed from the page images into
+      `sources/wailly-1857.txt` and checked by eye by the user (14 rows corrected; three read otherwise than printed,
+      noted in the file); grams = Table IV's 17.374436744 francs at pied 12 × 12 ÷ pied × 4.5 g (Table IV quote
+      page-checked, p. 204), averaged over each year. B; C where Wailly calculated a pied, in 1352–1360, 1417–1438
+      and John Law's 1718–1726, and for 1793–1795, the last standard carried to the franc. 80.3 g in 1258
+      (Wikipedia's 80.88 g is at legal fineness), 6.6 g in 1420, 20.6 g in 1500, 7.3 g in 1700, 4.45 g from 1726
+      (the écu's 27.03 g ÷ 6 = 4.505 g; the franc's 4.5 g ÷ 1.0125 = 4.444 g). Linked to `X-FRF-1795` in 1795 at
+      1.0125 livres a franc. Not used: Allen–Unger's French rows (wrong, `m5/frankish.md`). Left: a price series.
 
 ### 2.5 Late Roman and early Byzantine gold, 309–c. 700
 
@@ -386,9 +388,14 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
 5. 2.7 then 2.6: the denarius and Diocletian, with wheat and wages. The end the user cares about. Started
    (2026-12-06): the denarius by weight of silver, and the method that carries it (§1).
 6. 2.5, 2.4, 2.3: fill the middle (gold solidus, Frankish denier, English penny). At this point the chain is unbroken.
-7. 4: the drachma and shekel.
+7. 4: the drachma and shekel. Started 2026-12-07: `X-DRACHMA` (c. 510–100 BCE, 4.31 g of silver on the Attic
+   standard, C; wheat c. 404 BCE at 3 drachmas a medimnos of 51.84 L and a labourer's third of a drachma a day before
+   431 BCE, both D) and `X-SHEKEL` (c. 2100–61 BCE, a weight of 8.4 g, C; Hammurabi's ten shekels a year, D), all from
+   Wikipedia. Left: Loomis's Athenian prices (copyright, print); van der Spek's CC0 Babylonian barley, 582–61 BCE
+   (barley isn't wheat: a `grain` measure or `X-BARLEY` first); the Ur III and Eshnunna norms.
 8. The maybes in 4, rated `E`, as data turns up: none of them blocks continuity.
 9. Deferred: the rest of §5 and priced items (other commodities, tulips, land).
 
-**Continuity check to add to `pnpm data:validate`:** for each year from −210 to today, list the currencies valid that
+**Continuity check in `pnpm data:validate`** (done 2026-12-07, `checkContinuity`; no gaps: the denarius to 388, the
+solidus 312–1092, the English penny 765–1208, then sterling): for each year from −210 to today, list the currencies valid that
 year that convert to today by any method; fail if a year has none.

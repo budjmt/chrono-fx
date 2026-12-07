@@ -127,13 +127,68 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// Wailly's tables from Saint Louis's coinage; his silver standards run on past 1513, but
-		// only to here are they transcribed (sources/wailly-1857.txt).
+		// Wailly's tables from Saint Louis's coinage to February 1793; then the franc of 1795.
 		validFrom: 1258,
 		validTo: LAST,
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Livre tournois'
+	},
+	{
+		id: 'X-DRACHMA',
+		name: 'Athenian drachma',
+		aliases: [
+			'drachma',
+			'drachmae',
+			'drachmai',
+			'drachm',
+			'Attic drachma',
+			'tetradrachm',
+			'owl',
+			'obol',
+			'mina',
+			'talent',
+			'Athens',
+			'Classical Greece',
+			'ancient Greece',
+			'Hellenistic'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The Attic standard, from the first owls (c. 510 BCE) to the late Hellenistic issues.
+		validFrom: -509,
+		validTo: -99,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Ancient drachma'
+	},
+	{
+		id: 'X-SHEKEL',
+		name: 'Babylonian shekel (of silver)',
+		aliases: [
+			'shekel',
+			'shekels',
+			'šiqlu',
+			'mina',
+			'Babylon',
+			'Babylonia',
+			'Mesopotamia',
+			'Hammurabi',
+			'Ur III',
+			'Assyria',
+			'Sumer'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// A weight of silver, not a coin: from the Ur III norms (c. 2100 BCE) to the last
+		// Babylonian prices in silver (61 BCE).
+		validFrom: -2099,
+		validTo: -60,
+		kind: 'other',
+		metal: 'XAG',
+		wiki: 'Shekel'
 	},
 	// The good method 'wheat' keeps (convert.ts WHEAT): what money would buy, measured in bread.
 	{
@@ -640,6 +695,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			hub: 'XAG',
 			reach: REACH,
 			anchors: [
+				athensWheat(),
 				...(await harperWheat()),
 				frankfurtWheat(),
 				byzantineWheat(),
@@ -650,7 +706,14 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			id: 'X-WAGE',
 			hub: 'XAG',
 			reach: REACH,
-			anchors: [...(await harperWages()), edictWage(), byzantineWage(), serjeantWage()]
+			anchors: [
+				hammurabiWage(),
+				athensWage(),
+				...(await harperWages()),
+				edictWage(),
+				byzantineWage(),
+				serjeantWage()
+			]
 		}
 	];
 }
@@ -1153,6 +1216,103 @@ const serjeantWage = (): AncientAnchor => ({
 });
 
 /**
+ * The Athenian drachma: 4.31 g of silver on the Attic standard (its tetradrachm 17.2–17.28 g,
+ * the late "New Style" one about 16.7 g), C. Wheat at the end of the 5th century, 3 drachmas a
+ * medimnos of 51.84 litres; a labourer's day before the Peloponnesian War, a third of a drachma.
+ * Single prices from a survey article, so D, in the drachma itself.
+ */
+const ATTIC = wiki('Attic weight', [
+	'The Attic weight was based on a drachma of 4.31 grams',
+	'At the time of Alexander the Great, the Attic tetradrachm weighed 17.28 g of silver.'
+]);
+const NEW_STYLE = wiki(
+	'Tetradrachm',
+	'"New Style" or stephanephoric tetradrachm, struck on a broad, thin flan, slightly lighter at about 16.7 g'
+);
+const DRACHMA_STANDARDS: Standard[] = [
+	{
+		years: [-509, -99],
+		grams: 4.31,
+		low: 16.7 / 4,
+		high: 17.28 / 4,
+		tier: 'C',
+		how: 'The Athenian drachma on the Attic standard: 4.31 g of silver (a tetradrachm of 16.7 to 17.28 g).',
+		cites: [ATTIC, NEW_STYLE],
+		source: 'wiki-attic'
+	}
+];
+const MEDIMNOS_LITRES = 51.84;
+const ATHENS_WHEAT_CITES = [
+	wiki(
+		'Tetradrachm',
+		'wheat sold in Athens at the end of that century for three drachmai per medimnos of 48 choinices'
+	),
+	wiki('Medimnos', 'In Attica, it was approximately equal to 51.84 litres')
+];
+const athensWheat = (): AncientAnchor => ({
+	year: -404,
+	span: 10,
+	value: MEDIMNOS_LITRES / 3 / 100,
+	tier: 'D',
+	source: 'wiki-attic',
+	note: `Wheat in Athens at the end of the 5th century BCE: 3 drachmas a medimnos of 51.84 litres, ${(MEDIMNOS_LITRES / 3).toFixed(1)} litres a drachma. ${ATHENS_WHEAT_CITES.map(citeText).join(' ')}`,
+	hub: 'X-DRACHMA'
+});
+const ATHENS_WAGE_CITES = [
+	wiki(
+		'Ancient drachma',
+		'Before the Peloponnesian War (beginning in 431), which caused significant inflation, a laborer might earn one-third of a drachma per day.'
+	)
+];
+const athensWage = (): AncientAnchor => ({
+	year: -440,
+	span: 10,
+	value: 3,
+	tier: 'D',
+	source: 'wiki-attic',
+	note: `A labourer’s day in Athens before the Peloponnesian War (431 BCE): a third of a drachma. ${ATHENS_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-DRACHMA'
+});
+
+/**
+ * The Babylonian shekel, a weight of silver: about 8.4 g (C; local standards ran from 7 to 17 g).
+ * Hammurabi's laws set unskilled work at about ten shekels a year: over 250 to 360 working
+ * days, 25 to 36 days a shekel, D. That matches law 273's 6 and 5 grains (of 180) a day.
+ */
+const SHEKEL_STANDARDS: Standard[] = [
+	{
+		years: [-2099, -60],
+		grams: 8.4,
+		tier: 'C',
+		how: 'The Babylonian shekel: about 8.4 g of silver (a weight; local standards varied).',
+		cites: [
+			wiki(
+				'Talent (measurement)',
+				'The Babylonian weights are approximately: shekel (8.4 g, 0.30 oz), mina (504 g, 1 lb 1.8 oz) and talent (30.2 kg, 66 lb 9 oz).'
+			)
+		],
+		source: 'wiki-shekel'
+	}
+];
+const HAMMURABI_CITES = [
+	wiki(
+		'Shekel',
+		'The Code of Hammurabi (circa 1800 BC) sets the value of unskilled labour at approximately ten shekels per year of work'
+	)
+];
+const hammurabiWage = (): AncientAnchor => ({
+	year: -1799,
+	span: 50,
+	value: Math.sqrt(25 * 36),
+	low: 25,
+	high: 36,
+	tier: 'D',
+	source: 'wiki-shekel',
+	note: `Unskilled work in Hammurabi’s laws (c. 1800 BCE): about ten shekels a year, so 25 to 36 days a shekel over 250 to 360 working days. ${HAMMURABI_CITES.map(citeText).join(' ')}`,
+	hub: 'X-SHEKEL'
+});
+
+/**
  * Wheat in Francia in 794: the Capitulary of Frankfurt's maximum, 4 deniers a modius (Devroey's
  * Table 4), of 40 to 55 litres (no agreed size): a point in the denier itself, D.
  */
@@ -1272,6 +1432,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-DENIER', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
 	{ id: 'X-PENNY', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
 	{ id: 'X-LIVRE', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
+	{ id: 'X-DRACHMA', hub: 'XAG', reach: REACH, anchors: anchorsOf(DRACHMA_STANDARDS) },
+	{ id: 'X-SHEKEL', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
 	{
 		id: 'XAU',
 		hub: 'XAG',
@@ -1316,5 +1478,11 @@ export const ANCIENT_CITES = [
 	...SERJEANT_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 1161–1167 (England)', cite })),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT 800–1070 (Byzantium)', cite })),
-	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 550–1092 (Byzantium)', cite }))
+	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 550–1092 (Byzantium)', cite })),
+	...[...DRACHMA_STANDARDS, ...SHEKEL_STANDARDS].flatMap((s) =>
+		s.cites.map((cite) => ({ label: `ANCIENT ${s.source} ${s.years.join('–')}`, cite }))
+	),
+	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT c. 404 BCE (Athens)', cite })),
+	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE c. 440 BCE (Athens)', cite })),
+	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE c. 1800 BCE (Hammurabi)', cite }))
 ];

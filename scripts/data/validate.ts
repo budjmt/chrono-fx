@@ -16,9 +16,11 @@ import { CPI_CHECK_FROM, EXPLAINED_MOVES, MAX_FX_MOVE, MIN_CPI_RATIO } from './c
 import { monthAt, monthNumber, periodOf, periodText, yearOf } from '../../src/lib/domain/period.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 import { pointAt } from '../../src/lib/domain/history.js';
+import { convert } from '../../src/lib/domain/convert.js';
 import type {
 	AnnualSeries,
 	Catalog,
+	ConversionMethod,
 	History,
 	Monthly,
 	MonthlySeries,
@@ -265,8 +267,70 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 		if (c.validFrom !== undefined && c.validTo !== undefined && c.validFrom > c.validTo)
 			problems.push(`catalog ${c.id}: valid ${c.validFrom}–${c.validTo}`);
 
+	problems.push(...checkContinuity(catalog, history));
+
 	return problems;
 }
+
+/** The first year the timeline must reach: the denarius's (211 BCE). */
+export const CONTINUITY_FROM: Year = -210;
+const CONTINUITY_METHODS: ConversionMethod[] = ['cti', 'itc', 'metal', 'wheat', 'labour'];
+
+/**
+ * Continuity (docs/research/deep-history-backlog.md §6): every year from 211 BCE to the last
+ * year of US prices has some currency in use that converts, by some method, to US dollars of
+ * that last year. Gaps are listed as runs of years.
+ */
+export function checkContinuity(catalog: Catalog, history: History): string[] {
+	const byId = new Map(catalog.currencies.map((c) => [c.id, c]));
+	const lineage = new Lineage(history.lineage, (id) => byId.get(id));
+	const ctx = {
+		snapshot: {
+			date: '2000-01-01',
+			generatedAt: '',
+			base: 'USD',
+			rates: {},
+			sources: []
+		} as RateSnapshot,
+		history,
+		lineage
+	};
+	const us = history.cpi['US'];
+	if (!us) return ['continuity: no US prices'];
+	const last = us.start + us.values.length - 1;
+	// Old currencies first: they're the ones that can fail; most years then stop at the first try.
+	const dated = catalog.currencies
+		.filter((c) => c.validFrom !== undefined)
+		.sort((a, b) => a.validFrom! - b.validFrom!);
+	const converts = (id: string, year: Year) =>
+		CONTINUITY_METHODS.some(
+			(method) =>
+				convert(
+					{
+						amount: 1,
+						from: { currency: id, pin: { year } },
+						to: { currency: 'USD', pin: { year: last } },
+						method
+					},
+					ctx
+				).ok
+		);
+	const gaps: [Year, Year][] = [];
+	for (let year = CONTINUITY_FROM; year <= last; year++) {
+		const inUse = dated.filter((c) => c.validFrom! <= year && year <= (c.validTo ?? last));
+		if (year >= 1800 && inUse.some((c) => c.id === 'USD')) continue;
+		if (inUse.some((c) => converts(c.id, year))) continue;
+		const prev = gaps.at(-1);
+		if (prev && prev[1] === year - 1) prev[1] = year;
+		else gaps.push([year, year]);
+	}
+	return gaps.map(
+		([a, b]) =>
+			`continuity: no currency converts to today in ${a === b ? periodYear(a) : `${periodYear(a)}–${periodYear(b)}`}`
+	);
+}
+
+const periodYear = (y: Year) => (y <= 0 ? `${1 - y} BCE` : `${y}`);
 
 if (import.meta.url === `file://${process.argv[1]}`) {
 	const problems = validateData(loadDataFiles());

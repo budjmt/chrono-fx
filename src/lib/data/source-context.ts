@@ -200,6 +200,18 @@ export const CONTEXT: Record<
 		context:
 			'Laboratory assays of the Rome mint’s denarii, reign by reign from Nero to Trajan (64–100 CE): how fine their silver was. With the coin’s weight, the silver in a denarius in each of those years.'
 	},
+	'wiki-attic': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Athenian drachma on the Attic standard, about 4.31 g of silver, c. 510–100 BCE; with one wheat price (3 drachmas a medimnos, c. 400 BCE) and one labourer’s wage (a third of a drachma a day, before 431 BCE), each a single figure from a survey, so rated D.'
+	},
+	'wiki-shekel': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Babylonian shekel, a weight of about 8.4 g of silver rather than a coin, c. 2100–61 BCE; with Hammurabi’s wage for unskilled work, about ten shekels a year (c. 1800 BCE), rated D. Local shekels ran from 7 to 17 g, so these are rough.'
+	},
 	'wiki-solidus': {
 		group: 'fx',
 		tier: 'B',

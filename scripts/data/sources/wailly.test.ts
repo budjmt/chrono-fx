@@ -21,6 +21,14 @@ describe('Wailly’s livre tournois (1857)', () => {
 		expect(list[2]!.grams).toBeCloseTo(2 / (1 / a + 1 / b), 9);
 		expect(() => standards('1300|12\n1299|12')).toThrow(/out of order/);
 		expect(() => standards('1300|twelve')).toThrow(/can't read/);
+		// Wailly's "C.S." reads as calculated.
+		expect(standards('1438-04-30|32 32/59 CS')[0]!.calculated).toBe(true);
+	});
+
+	it('puts a month with no day after a dated row of the same month, as Wailly orders them', () => {
+		const [a, b] = standards('1704-05-15|10\n1704-05|20');
+		expect(b!.from).toBeGreaterThan(a!.from);
+		expect(b!.from).toBeLessThan(1704 + 5 / 12);
 	});
 
 	it('agrees with Wailly’s own Table IV: pied 11 487/715 is 17.8487 francs a livre', () => {
