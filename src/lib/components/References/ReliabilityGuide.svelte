@@ -4,8 +4,12 @@
 </script>
 
 <!-- What the A–D badges mean and where each level is applied (docs/spec.md §6.3). -->
-<details class="guide" id="reliability">
-	<summary>Reliability levels</summary>
+<details class="guide disclosure" id="reliability">
+	<summary>
+		<svg class="disclosure-chevron" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M5 2.5 11 8l-6 5.5z" />
+		</svg>Reliability levels
+	</summary>
 	<div class="body">
 		<p class="intro">
 			Every value, currency change and adjustment carries a level. A conversion takes the lowest

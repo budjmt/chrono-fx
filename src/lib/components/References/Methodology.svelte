@@ -3,8 +3,12 @@
 </script>
 
 <!-- What a result means, and how it is worked out (docs/spec.md §4.2). -->
-<details class="method" id="methodology">
-	<summary>Methodology</summary>
+<details class="method disclosure" id="methodology">
+	<summary>
+		<svg class="disclosure-chevron" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M5 2.5 11 8l-6 5.5z" />
+		</svg>Methodology
+	</summary>
 	<div class="body">
 		<h3>What a result is</h3>
 		<p>

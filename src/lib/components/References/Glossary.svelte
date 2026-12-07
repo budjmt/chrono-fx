@@ -19,8 +19,12 @@
 </script>
 
 <!-- Beside the guide to the reliability levels, which explains those. -->
-<details class="glossary" id="glossary" bind:this={details}>
-	<summary>Glossary</summary>
+<details class="glossary disclosure" id="glossary" bind:this={details}>
+	<summary>
+		<svg class="disclosure-chevron" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M5 2.5 11 8l-6 5.5z" />
+		</svg>Glossary
+	</summary>
 	<div class="body">
 		<dl>
 			{#each TERMS as { id, term, meaning } (id)}

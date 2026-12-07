@@ -378,8 +378,12 @@
 	</ul>
 {/snippet}
 
-<details class="sources" bind:this={details} ontoggle={toggle}>
-	<summary><span class="title">All sources</span></summary>
+<details class="sources disclosure" bind:this={details} ontoggle={toggle}>
+	<summary>
+		<svg class="disclosure-chevron" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M5 2.5 11 8l-6 5.5z" />
+		</svg><span class="title">All sources</span>
+	</summary>
 	<!-- Drawn only while open: hundreds of entries, drawn again whenever the historical data
 	     arrives, which held up the page when the details of a currency asked for it. -->
 	{#if open}<div class="body">

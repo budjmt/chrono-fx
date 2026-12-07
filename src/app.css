@@ -255,6 +255,30 @@ a {
 	);
 }
 
+/*
+ * The disclosures at the foot of the page: the same turning arrow as "How this was calculated",
+ * in the colour of the browser's own marker it replaces.
+ */
+details.disclosure > summary {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	list-style: none;
+}
+details.disclosure > summary::-webkit-details-marker {
+	display: none;
+}
+.disclosure-chevron {
+	width: 1.15rem;
+	height: 1.15rem;
+	flex: none;
+	fill: currentColor;
+	transition: transform 0.15s;
+}
+details.disclosure[open] > summary > .disclosure-chevron {
+	transform: rotate(90deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
