@@ -87,28 +87,28 @@
 	const GOODS: Record<string, string> = {
 		XAU: 'gold',
 		XAG: 'silver',
-		'X-WHEAT': 'wheat',
-		'X-BARLEY': 'barley',
-		'X-WAGE': 'days of work'
+		'X-XWT': 'wheat',
+		'X-XBL': 'barley',
+		'X-XWG': 'days of work'
 	};
 	/**
 	 * Goods that aren't currencies, for steps that buy or sell them: "1 DENARIUS paid for 1.82
 	 * days of unskilled work", "A day of unskilled work is paid 58.00 USD in 2025".
 	 */
 	const UNITS: Record<string, { verb: string; unit: string; one: string; cost: string }> = {
-		'X-WHEAT': {
+		'X-XWT': {
 			verb: 'bought',
 			unit: 'hectolitres of wheat',
 			one: 'A hectolitre of wheat',
 			cost: 'costs'
 		},
-		'X-BARLEY': {
+		'X-XBL': {
 			verb: 'bought',
 			unit: 'hectolitres of barley',
 			one: 'A hectolitre of barley',
 			cost: 'costs'
 		},
-		'X-WAGE': {
+		'X-XWG': {
 			verb: 'paid for',
 			unit: 'days of unskilled work',
 			one: 'A day of unskilled work',
@@ -356,27 +356,27 @@
 					{:else if step.operation === 'hold'}
 						{@const good = GOODS[step.good] ?? step.good}
 						<p>
-							{#if step.good === 'X-WAGE'}
+							{#if step.good === 'X-XWG'}
 								The same number of days of unskilled work, from {formatYear(step.fromYear)} to
 								{formatYear(step.toYear)}, paid at the later wage
 							{:else}
 								Keep the {good} from {formatYear(step.fromYear)} to {formatYear(step.toYear)}: the
 								same
-								{step.good === 'X-WHEAT' || step.good === 'X-BARLEY' ? 'amount' : 'weight'}, sold at
-								the later price
+								{step.good === 'X-XWT' || step.good === 'X-XBL' ? 'amount' : 'weight'}, sold at the
+								later price
 							{/if}
 							{@render stepBadge(step, i)}
 						</p>
 						<p class="note">
-							{#if step.good === 'X-WAGE'}
+							{#if step.good === 'X-XWG'}
 								One wage stands in for all incomes: what the money was worth to the people who
 								earned it, in days of their work. Today’s day is eight hours at the US federal
 								minimum wage.
-							{:else if step.good === 'X-WHEAT'}
+							{:else if step.good === 'X-XWT'}
 								Wheat stands in for all prices: what the money would buy in bread, then and now. For
 								most of history bread was most of what most people spent; today wheat is a small
 								part, so this flatters the past.
-							{:else if step.good === 'X-BARLEY'}
+							{:else if step.good === 'X-XBL'}
 								Barley stands in for all prices: in Babylon it was the staple grain, and wages and
 								rations were paid in it. Today barley is mostly animal feed and malt, and cheap, so
 								this flatters the past even more than wheat does.

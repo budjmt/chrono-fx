@@ -421,7 +421,7 @@ export class ConverterState {
 		return metalOf(ctx, this.from, this.pin('from')) ?? metalOf(ctx, this.to, this.pin('to'));
 	}
 
-	/** A catalog id for `code`: the id itself, or a pre-ISO code as shown ("RM" → "X-RM"). */
+	/** A catalog id for `code`: the id itself, or a pre-ISO code as shown ("DER" → "X-DER"). */
 	resolve(code: string): CurrencyId | undefined {
 		return (this.#index.get(code) ?? this.#index.get(`X-${code}`))?.id;
 	}

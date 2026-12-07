@@ -26,7 +26,7 @@ export const REACH = 100;
 
 export const ANCIENT: Currency[] = [
 	{
-		id: 'X-DENARIUS',
+		id: 'X-XRD',
 		name: 'Roman denarius',
 		aliases: ['denarius', 'denarii', 'Rome', 'Roman Republic', 'Roman Empire', 'Roman silver'],
 		minorUnits: 2,
@@ -40,7 +40,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Denarius'
 	},
 	{
-		id: 'X-SOLIDUS',
+		id: 'X-XRS',
 		name: 'Roman and Byzantine solidus',
 		aliases: [
 			'solidus',
@@ -62,7 +62,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Solidus (coin)'
 	},
 	{
-		id: 'X-DENIER',
+		id: 'X-XFD',
 		name: 'Frankish denier',
 		aliases: [
 			'denier',
@@ -88,7 +88,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Denier'
 	},
 	{
-		id: 'X-PENNY',
+		id: 'X-XEP',
 		name: 'English penny (before 1209)',
 		aliases: [
 			'penny',
@@ -115,7 +115,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Penny (English coin)'
 	},
 	{
-		id: 'X-LIVRE',
+		id: 'X-XLT',
 		name: 'French livre tournois',
 		aliases: [
 			'livre',
@@ -140,7 +140,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Livre tournois'
 	},
 	{
-		id: 'X-DRACHMA',
+		id: 'X-XAR',
 		name: 'Athenian drachma',
 		aliases: [
 			'drachma',
@@ -169,7 +169,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
-		id: 'X-SHEKEL',
+		id: 'X-XBS',
 		name: 'Babylonian shekel (of silver)',
 		aliases: [
 			'shekel',
@@ -196,7 +196,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Shekel'
 	},
 	{
-		id: 'X-HYPERPYRON',
+		id: 'X-XBH',
 		name: 'Byzantine hyperpyron',
 		aliases: [
 			'hyperpyron',
@@ -218,7 +218,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Hyperpyron'
 	},
 	{
-		id: 'X-VENLIRA',
+		id: 'X-XVL',
 		name: 'Venetian lira',
 		aliases: ['lira veneta', 'lira piccola', 'lire', 'Venice', 'Republic of Venice', 'Venetian'],
 		minorUnits: 2,
@@ -232,7 +232,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Venetian lira'
 	},
 	{
-		id: 'X-FLORIN',
+		id: 'X-XFF',
 		name: 'Florentine florin',
 		aliases: [
 			'florin',
@@ -252,7 +252,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Florin'
 	},
 	{
-		id: 'X-RHGULDEN',
+		id: 'X-XRG',
 		name: 'Rhenish gulden',
 		aliases: [
 			'Rheinischer Gulden',
@@ -274,7 +274,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Florin'
 	},
 	{
-		id: 'X-FLLIRA',
+		id: 'X-XFL',
 		name: 'Florentine lira',
 		aliases: [
 			'Tuscan lira',
@@ -296,7 +296,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Tuscan lira'
 	},
 	{
-		id: 'X-TUSFIORINO',
+		id: 'X-XTF',
 		name: 'Tuscan fiorino',
 		aliases: ['fiorino', 'fiorini', 'Tuscan florin', 'Tuscany', 'Grand Duchy of Tuscany'],
 		minorUnits: 2,
@@ -309,7 +309,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Tuscan fiorino'
 	},
 	{
-		id: 'X-DUCAT',
+		id: 'X-XVD',
 		name: 'Venetian ducat',
 		aliases: [
 			'ducat',
@@ -331,7 +331,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ducat'
 	},
 	{
-		id: 'X-SPDOLLAR',
+		id: 'X-XSD',
 		name: 'Spanish dollar (piece of eight)',
 		aliases: [
 			'Spanish dollar',
@@ -358,7 +358,7 @@ export const ANCIENT: Currency[] = [
 	},
 	// The good method 'wheat' keeps (convert.ts WHEAT): what money would buy, measured in bread.
 	{
-		id: 'X-WHEAT',
+		id: 'X-XWT',
 		name: 'Wheat (hectolitre)',
 		aliases: ['wheat', 'grain', 'bread', 'hectolitre', 'artaba', 'modius', 'bushel'],
 		minorUnits: 2,
@@ -372,7 +372,7 @@ export const ANCIENT: Currency[] = [
 	},
 	// The good method 'barley' keeps: Babylon's staple, where its prices are barley's.
 	{
-		id: 'X-BARLEY',
+		id: 'X-XBL',
 		name: 'Barley (hectolitre)',
 		aliases: ['barley', 'hectolitre', 'gur', 'kor', 'sila'],
 		minorUnits: 2,
@@ -386,7 +386,7 @@ export const ANCIENT: Currency[] = [
 	},
 	// The good method 'labour' keeps: what money was worth in days of unskilled work.
 	{
-		id: 'X-WAGE',
+		id: 'X-XWG',
 		name: 'Day’s wage (unskilled)',
 		aliases: ['wage', 'day’s wage', 'labour', 'labor', 'work', 'minimum wage'],
 		minorUnits: 2,
@@ -423,7 +423,7 @@ export async function barleyRatios(): Promise<BullionRatio[]> {
 	const out: BullionRatio[] = [];
 	for (const [year, perTonne] of await pinkSheetYearly('Barley'))
 		out.push({
-			id: 'X-BARLEY',
+			id: 'X-XBL',
 			to: 'USD',
 			year,
 			ratio: 1 / ((perTonne * BARLEY_KG_PER_HECTOLITRE) / 1000),
@@ -482,7 +482,7 @@ export async function wheatRatios(): Promise<BullionRatio[]> {
 	const out: BullionRatio[] = [];
 	for (const [year, perTonne] of await pinkSheetYearly('Wheat, US HRW'))
 		out.push({
-			id: 'X-WHEAT',
+			id: 'X-XWT',
 			to: 'USD',
 			year,
 			ratio: 1 / ((perTonne * KG_PER_HECTOLITRE) / 1000),
@@ -528,7 +528,7 @@ async function usFarmWheat(): Promise<BullionRatio[]> {
 		const perBushel = Number(r.G);
 		if (year < US_FARM_YEARS[0] || year > US_FARM_YEARS[1] || !(perBushel > 0)) continue;
 		out.push({
-			id: 'X-WHEAT',
+			id: 'X-XWT',
 			to: 'USD',
 			year,
 			ratio: hlPerBushel / perBushel / US_FARM_DISCOUNT,
@@ -677,7 +677,7 @@ const HOURS_A_DAY = 8;
 export function wageRatios(through: number): BullionRatio[] {
 	const day = MIN_WAGE * HOURS_A_DAY;
 	return Array.from({ length: through - 2010 + 1 }, (_, i) => ({
-		id: 'X-WAGE',
+		id: 'X-XWG',
 		to: 'USD',
 		year: 2010 + i,
 		ratio: 1 / day,
@@ -940,17 +940,17 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 	const byYear = (a: AncientAnchor, b: AncientAnchor) => a.year - b.year;
 	return [
 		...ANCIENT_FX.map((s) =>
-			s.id === 'X-DENARIUS'
+			s.id === 'X-XRD'
 				? { ...s, anchors: anchorsOf([...STANDARDS, ...late]) }
 				: s.id === 'XAU'
 					? { ...s, anchors: [...s.anchors, ...florence].sort(byYear) }
-					: s.id === 'X-VENLIRA'
+					: s.id === 'X-XVL'
 						? { ...s, anchors: [...s.anchors, ...venice].sort(byYear) }
 						: s
 		),
 		await florentineLiraSilver(),
 		{
-			id: 'X-WHEAT',
+			id: 'X-XWT',
 			hub: 'XAG',
 			reach: REACH,
 			anchors: [
@@ -962,7 +962,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			]
 		},
 		{
-			id: 'X-WAGE',
+			id: 'X-XWG',
 			hub: 'XAG',
 			reach: REACH,
 			anchors: [
@@ -975,7 +975,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				statuteWage()
 			]
 		},
-		{ id: 'X-BARLEY', hub: 'XAG', reach: REACH, anchors: await babylonBarley() }
+		{ id: 'X-XBL', hub: 'XAG', reach: REACH, anchors: await babylonBarley() }
 	];
 }
 
@@ -1488,7 +1488,7 @@ const serjeantWage = (): AncientAnchor => ({
 	tier: 'D',
 	source: 'round-1895',
 	note: `A serjeant’s pay in England, 1161–1167: a penny a day (a knight’s, 8 pence), from the Pipe Rolls. A soldier’s wage stands for unskilled work. ${SERJEANT_CITES.map(citeText).join(' ')}`,
-	hub: 'X-PENNY'
+	hub: 'X-XEP'
 });
 
 /**
@@ -1555,7 +1555,7 @@ const athensWheat = (): AncientAnchor => ({
 	tier: 'D',
 	source: 'wiki-attic',
 	note: `Wheat in Athens at the end of the 5th century BCE: 3 drachmas a medimnos of 51.84 litres, ${(MEDIMNOS_LITRES / 3).toFixed(1)} litres a drachma. ${ATHENS_WHEAT_CITES.map(citeText).join(' ')}`,
-	hub: 'X-DRACHMA'
+	hub: 'X-XAR'
 });
 const ATHENS_WAGE_CITES = [
 	wiki(
@@ -1570,7 +1570,7 @@ const athensWage = (): AncientAnchor => ({
 	tier: 'D',
 	source: 'wiki-attic',
 	note: `A labourer’s day in Athens before the Peloponnesian War (431 BCE): a third of a drachma. ${ATHENS_WAGE_CITES.map(citeText).join(' ')}`,
-	hub: 'X-DRACHMA'
+	hub: 'X-XAR'
 });
 
 /**
@@ -1921,7 +1921,7 @@ const VENLIRA_1472: AncientAnchor = {
 	value: 6.2,
 	tier: 'C',
 	source: 'wiki-venlira',
-	hub: 'X-DUCAT',
+	hub: 'X-XVD',
 	note: `The gold ducat at 6.2 lire piccole in 1472. ${citeText(VENLIRA_1472_CITE)}`
 };
 const VENLIRA_STANDARDS: Standard[] = [
@@ -1994,7 +1994,7 @@ const hammurabiWage = (): AncientAnchor => ({
 	tier: 'D',
 	source: 'wiki-shekel',
 	note: `Unskilled work in Hammurabi’s laws (c. 1800 BCE): about ten shekels a year, so 25 to 36 days a shekel over 250 to 360 working days. ${HAMMURABI_CITES.map(citeText).join(' ')}`,
-	hub: 'X-SHEKEL'
+	hub: 'X-XBS'
 });
 
 /**
@@ -2016,12 +2016,12 @@ function frankfurtWheat(): AncientAnchor {
 		tier: 'D',
 		source: DEVROEY,
 		note: `Wheat in Francia, 794: at most 4 deniers a modius of 40 to 55 litres (the Capitulary of Frankfurt), ${(per(40) * 100).toFixed(0)} to ${(per(55) * 100).toFixed(1)} litres a denier. ${FRANKFURT_CITES.map(citeText).join(' ')}`,
-		hub: 'X-DENIER'
+		hub: 'X-XFD'
 	};
 }
 
 /**
- * Byzantine wheat and wages, quoted in the gold coin itself (hub `X-SOLIDUS`), so the coin's
+ * Byzantine wheat and wages, quoted in the gold coin itself (hub `X-XRS`), so the coin's
  * own gold carries them, and no gold:silver ratio is needed where none is known (700–1100).
  * Wheat: 1/12 nomisma a modios of 17.084 litres, "from the ninth to the eleventh century, up to
  * … Michael VII's reign" (1071). Wages: 10 nomismata a year, "from the sixth to the thirteenth
@@ -2062,7 +2062,7 @@ function byzantine(
 		tier,
 		source: 'morrisson-cheynet-2002',
 		note: `${how} ${cites.map(citeText).join(' ')}`,
-		hub: 'X-SOLIDUS'
+		hub: 'X-XRS'
 	};
 }
 
@@ -2394,25 +2394,25 @@ const GOLD_IN_SILVER: {
 ];
 
 export const ANCIENT_FX: AncientSeries[] = [
-	{ id: 'X-DENARIUS', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
-	{ id: 'X-SOLIDUS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
-	{ id: 'X-DENIER', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
-	{ id: 'X-PENNY', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
-	{ id: 'X-LIVRE', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
-	{ id: 'X-DRACHMA', hub: 'XAG', reach: REACH, anchors: anchorsOf(DRACHMA_STANDARDS) },
-	{ id: 'X-SHEKEL', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
-	{ id: 'X-DUCAT', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
-	{ id: 'X-HYPERPYRON', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
+	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
+	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
+	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
+	{ id: 'X-XEP', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
+	{ id: 'X-XLT', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
+	{ id: 'X-XAR', hub: 'XAG', reach: REACH, anchors: anchorsOf(DRACHMA_STANDARDS) },
+	{ id: 'X-XBS', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
+	{ id: 'X-XVD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
+	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{
-		id: 'X-VENLIRA',
+		id: 'X-XVL',
 		hub: 'XAG',
 		reach: REACH,
 		anchors: [...anchorsOf(EARLY_VENLIRA), VENLIRA_1472, ...anchorsOf(VENLIRA_STANDARDS)]
 	},
-	{ id: 'X-FLORIN', hub: 'XAU', reach: REACH, anchors: anchorsOf(FLORIN_STANDARDS) },
-	{ id: 'X-TUSFIORINO', hub: 'XAG', reach: REACH, anchors: anchorsOf(TUSFIORINO_STANDARDS) },
-	{ id: 'X-RHGULDEN', hub: 'XAU', reach: REACH, anchors: anchorsOf(RHGULDEN_STANDARDS) },
-	{ id: 'X-SPDOLLAR', hub: 'XAG', reach: REACH, anchors: anchorsOf(SPDOLLAR_STANDARDS) },
+	{ id: 'X-XFF', hub: 'XAU', reach: REACH, anchors: anchorsOf(FLORIN_STANDARDS) },
+	{ id: 'X-XTF', hub: 'XAG', reach: REACH, anchors: anchorsOf(TUSFIORINO_STANDARDS) },
+	{ id: 'X-XRG', hub: 'XAU', reach: REACH, anchors: anchorsOf(RHGULDEN_STANDARDS) },
+	{ id: 'X-XSD', hub: 'XAG', reach: REACH, anchors: anchorsOf(SPDOLLAR_STANDARDS) },
 	{
 		id: 'XAU',
 		hub: 'XAG',
@@ -2435,18 +2435,18 @@ export const ANCIENT_FX: AncientSeries[] = [
 export const ANCIENT_CITES = [
 	...DARIC_CITES.map((cite, i) => ({ label: `ANCIENT XAU in XAG (daric) ${i}`, cite })),
 	...AUREUS_CITES.map((cite, i) => ({ label: `ANCIENT XAU in XAG (aureus) ${i}`, cite })),
-	{ label: 'ANCIENT X-VENLIRA 1472 (in ducats)', cite: VENLIRA_1472_CITE },
-	{ label: 'ANCIENT X-DENARIUS', cite: DENARIUS_CITE },
-	{ label: 'ANCIENT X-SOLIDUS', cite: SOLIDUS_CITE },
-	{ label: 'ANCIENT X-WHEAT (kg a hectolitre)', cite: BUSHEL_CITE },
-	{ label: 'ANCIENT X-BARLEY (kg a hectolitre)', cite: BARLEY_CITE },
-	{ label: 'ANCIENT X-WAGE (US minimum wage)', cite: MIN_WAGE_CITE },
-	{ label: 'ANCIENT X-WAGE (an obol in silver)', cite: OBOL_CITE },
+	{ label: 'ANCIENT X-XVL 1472 (in ducats)', cite: VENLIRA_1472_CITE },
+	{ label: 'ANCIENT X-XRD', cite: DENARIUS_CITE },
+	{ label: 'ANCIENT X-XRS', cite: SOLIDUS_CITE },
+	{ label: 'ANCIENT X-XWT (kg a hectolitre)', cite: BUSHEL_CITE },
+	{ label: 'ANCIENT X-XBL (kg a hectolitre)', cite: BARLEY_CITE },
+	{ label: 'ANCIENT X-XWG (US minimum wage)', cite: MIN_WAGE_CITE },
+	{ label: 'ANCIENT X-XWG (an obol in silver)', cite: OBOL_CITE },
 	...STANDARDS.flatMap((s) =>
-		s.cites.map((cite) => ({ label: `ANCIENT X-DENARIUS ${s.years.join('–')}`, cite }))
+		s.cites.map((cite) => ({ label: `ANCIENT X-XRD ${s.years.join('–')}`, cite }))
 	),
 	...SOLIDUS_STANDARDS.flatMap((s) =>
-		s.cites.map((cite) => ({ label: `ANCIENT X-SOLIDUS ${s.years.join('–')}`, cite }))
+		s.cites.map((cite) => ({ label: `ANCIENT X-XRS ${s.years.join('–')}`, cite }))
 	),
 	...GOLD_IN_SILVER.filter(
 		(g, i) =>
@@ -2455,21 +2455,21 @@ export const ANCIENT_CITES = [
 		label: `ANCIENT XAU in XAG ${g.years.join('–')}`,
 		cite: g.cite
 	})),
-	...TALENT_CITES.map((cite) => ({ label: 'ANCIENT X-DENARIUS after 301 (a talent)', cite })),
-	{ label: 'ANCIENT X-WAGE 301 (the Edict)', cite: EDICT_WAGE_CITE },
-	{ label: 'ANCIENT X-DENIER', cite: DEVROEY_SPAN },
-	...WAILLY_CITES.map((cite) => ({ label: 'ANCIENT X-LIVRE (Wailly)', cite })),
+	...TALENT_CITES.map((cite) => ({ label: 'ANCIENT X-XRD after 301 (a talent)', cite })),
+	{ label: 'ANCIENT X-XWG 301 (the Edict)', cite: EDICT_WAGE_CITE },
+	{ label: 'ANCIENT X-XFD', cite: DEVROEY_SPAN },
+	...WAILLY_CITES.map((cite) => ({ label: 'ANCIENT X-XLT (Wailly)', cite })),
 	...DENIER_STANDARDS.flatMap((s) =>
-		s.cites.map((cite) => ({ label: `ANCIENT X-DENIER ${s.years.join('–')}`, cite }))
+		s.cites.map((cite) => ({ label: `ANCIENT X-XFD ${s.years.join('–')}`, cite }))
 	),
 	...PENNY_STANDARDS.flatMap((s) =>
-		s.cites.map((cite) => ({ label: `ANCIENT X-PENNY ${s.years.join('–')}`, cite }))
+		s.cites.map((cite) => ({ label: `ANCIENT X-XEP ${s.years.join('–')}`, cite }))
 	),
-	...SERJEANT_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 1161–1167 (England)', cite })),
-	...STATUTE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 1342–1350 (England)', cite })),
-	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT 794 (Frankfurt)', cite })),
-	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT 800–1070 (Byzantium)', cite })),
-	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 550–1092 (Byzantium)', cite })),
+	...SERJEANT_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1161–1167 (England)', cite })),
+	...STATUTE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1342–1350 (England)', cite })),
+	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),
+	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 800–1070 (Byzantium)', cite })),
+	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 550–1092 (Byzantium)', cite })),
 	...[
 		...DRACHMA_STANDARDS,
 		...SHEKEL_STANDARDS,
@@ -2484,7 +2484,7 @@ export const ANCIENT_CITES = [
 	].flatMap((s) =>
 		s.cites.map((cite) => ({ label: `ANCIENT ${s.source} ${s.years.join('–')}`, cite }))
 	),
-	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT c. 404 BCE (Athens)', cite })),
-	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE c. 440 BCE (Athens)', cite })),
-	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE c. 1800 BCE (Hammurabi)', cite }))
+	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT c. 404 BCE (Athens)', cite })),
+	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
+	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite }))
 ];

@@ -116,11 +116,11 @@ describe('ConverterState', () => {
 		]);
 	});
 
-	it('resolves pre-ISO codes as shown ("RM" → X-RM)', () => {
-		const withRm = new CurrencyIndex([...index.all, { ...currency('X-RM'), iso: undefined }]);
+	it('resolves pre-ISO codes as shown ("DER" → X-DER)', () => {
+		const withRm = new CurrencyIndex([...index.all, { ...currency('X-DER'), iso: undefined }]);
 		const s = new ConverterState(withRm, snapshot, 'en-US');
-		expect(s.applyLink(new URLSearchParams('from=RM'))).toEqual([]);
-		expect(s.from).toBe('X-RM');
+		expect(s.applyLink(new URLSearchParams('from=DER'))).toEqual([]);
+		expect(s.from).toBe('X-DER');
 	});
 
 	it('only computes the other method when it matters', () => {

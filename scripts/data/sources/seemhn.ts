@@ -42,14 +42,14 @@ const FRANCS_PER_DOLLAR = 5.18262;
 
 const ROWS: Row[] = [
 	{
-		id: 'X-GRD-1832',
+		id: 'X-GRR',
 		code: 'GR3A_A',
 		years: [1877, 1914],
 		to: 'GBP',
 		what: 'the National Bank of Greece’s rate for the pound'
 	},
 	{
-		id: 'X-GRD-1832',
+		id: 'X-GRR',
 		code: 'GR3C_A',
 		years: [1941, 1941],
 		to: 'USD',
@@ -57,14 +57,14 @@ const ROWS: Row[] = [
 		what: 'the Bank of Greece’s rate, mostly from before the occupation began in April'
 	},
 	{
-		id: 'X-ROL-1867',
+		id: 'X-ROE',
 		code: 'RO3C_A',
 		years: [1882, 1914],
 		to: 'GBP',
 		what: 'the rate for the pound in Bucharest'
 	},
 	{
-		id: 'X-ROL-1867',
+		id: 'X-ROE',
 		code: 'RO3F_A',
 		years: [1941, 1941],
 		to: 'USD',
@@ -72,7 +72,7 @@ const ROWS: Row[] = [
 		what: 'the official rate, without the premium paid on top, which nearly doubled it'
 	},
 	{
-		id: 'X-ROL-1867',
+		id: 'X-ROE',
 		code: 'RO3G_A',
 		years: [1945, 1946],
 		to: 'USD',
@@ -111,7 +111,7 @@ const ROWS: Row[] = [
 	},
 	{
 		// The price of a 20-dinar gold coin, as heavy as 20 gold francs, in silver and paper dinars.
-		id: 'X-RSD-1868',
+		id: 'X-RSN',
 		code: 'SE3A_A',
 		years: [1892, 1913],
 		to: 'GBP',
@@ -119,7 +119,7 @@ const ROWS: Row[] = [
 		what: 'worked out from the price of 20-dinar gold coins in Belgrade'
 	},
 	{
-		id: 'X-YUD-1920',
+		id: 'X-YUA',
 		code: 'YU3A_A',
 		years: [1920, 1920],
 		to: 'USD',

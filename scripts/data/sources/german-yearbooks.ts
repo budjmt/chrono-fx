@@ -93,14 +93,14 @@ const RATES: {
 		what: 'The official rate, 6.00 lei to the dollar (p. 86*).'
 	},
 	{
-		id: 'X-ROL-1947',
+		id: 'X-ROU',
 		years: [1948, 1948],
 		perUsd: 150,
 		source: 'stjb-1955',
 		what: 'The official rate at the end of the year, 0.667 US cents (150 lei to the dollar; p. 368).'
 	},
 	{
-		id: 'X-ROL-1947',
+		id: 'X-ROU',
 		years: [1949, 1951],
 		perUsd: 150,
 		source: 'stjb-ddr-1957',
@@ -121,14 +121,14 @@ const RATES: {
 		what: 'The official rate, 4.00 złotys to the dollar (p. 86*).'
 	},
 	{
-		id: 'X-CSK-1945',
+		id: 'X-CSR',
 		years: [1947, 1952],
 		perUsd: 50,
 		source: 'stjb-1955',
 		what: 'The official rate, 50 korunas to the dollar from 18 December 1946 until the reform of June 1953 (pp. 368–369).'
 	},
 	{
-		id: 'X-CSK-1945',
+		id: 'X-CSR',
 		years: [1953, 1953],
 		perUsd: 50,
 		source: 'stjb-1955',

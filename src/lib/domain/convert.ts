@@ -235,11 +235,11 @@ function travel(
 }
 
 /** A hectolitre of wheat: the good method 'wheat' keeps (scripts/data/sources/ancient.ts). */
-export const WHEAT: CurrencyId = 'X-WHEAT';
+export const WHEAT: CurrencyId = 'X-XWT';
 /** A hectolitre of barley: the good method 'barley' keeps (Babylon's staple). */
-export const BARLEY: CurrencyId = 'X-BARLEY';
+export const BARLEY: CurrencyId = 'X-XBL';
 /** A day's unskilled work: the good method 'labour' keeps. */
-export const WAGE: CurrencyId = 'X-WAGE';
+export const WAGE: CurrencyId = 'X-XWG';
 
 /** The metals, which are their own (XAU, XAG). */
 const METALS = new Set<CurrencyId>(['XAU', 'XAG']);

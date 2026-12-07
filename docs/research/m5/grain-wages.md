@@ -216,7 +216,7 @@ description before use.
 
 1. **Barley for Mesopotamia (method `wheat`, or a `barley` measure):** load van der Spek's CC0 Babylon file directly.
    It's already in g silver per 100 L and monthly, 582–61 BCE. Tier B from 385 BCE, C before. Barley isn't wheat, so
-   either label the measure "grain" or add `X-BARLEY` and explain it. Settle the year-numbering question first.
+   either label the measure "grain" or add `X-XBL` and explain it. Settle the year-numbering question first.
 2. **Older anchors (tier B, legal or administrative):** Ur III 1 shekel = 300 sila (CC BY Cripps). Eshnunna 1 gur per
    shekel. Hammurabi §273 day wage 6/5 še = about 1/30 shekel (0.28 g silver; about 10 L barley). Use the public-domain
    King/Johns texts, with the 1/180 še from Wikipedia. Show these as single points, not a series.

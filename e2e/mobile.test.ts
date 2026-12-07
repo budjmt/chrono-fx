@@ -92,7 +92,7 @@ for (const [name, width, height] of PHONES) {
 
 test('months of high inflation and old money fit a small phone', async ({ page }) => {
 	await page.setViewportSize({ width: 320, height: 640 });
-	await ready(page, '/?from=GBP&fromYear=1923&to=X-PM&toYear=1923-11&amount=1234.86875');
+	await ready(page, '/?from=GBP&fromYear=1923&to=X-DEP&toYear=1923-11&amount=1234.86875');
 	await expect(page.locator('.months label')).toHaveCount(13);
 	await expect(page.getByLabel('Amount in British Pound')).toHaveValue(/^1,234 17s 4/);
 	await expect(page.locator('.days label')).toHaveCount(31);

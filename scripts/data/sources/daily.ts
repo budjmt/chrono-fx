@@ -80,7 +80,7 @@ const BUDAPEST = days(`
 
 export const DAILY_RATES: DailyRates[] = [
 	{
-		currency: 'X-PM',
+		currency: 'X-DEP',
 		economy: 'DE',
 		source: 'reichsamt-1925',
 		values: BERLIN,

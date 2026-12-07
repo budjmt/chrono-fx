@@ -30,14 +30,14 @@ describe('which methods give a result before 1500', () => {
 	});
 
 	it('a denarius of 92 CE: wheat, wages and silver', () => {
-		const s = make('from=DENARIUS&fromYear=92&to=USD');
+		const s = make('from=XRD&fromYear=92&to=USD');
 		expect(s.gives('wheat')).toBe(true);
 		expect(s.gives('labour')).toBe(true);
 		expect(s.gives('metal')).toBe(true);
 	});
 
 	it('a denarius of 250 CE: no wages recorded then', () => {
-		const s = make('from=DENARIUS&fromYear=250&to=USD');
+		const s = make('from=XRD&fromYear=250&to=USD');
 		expect(s.gives('labour')).toBe(false);
 		expect(s.gives('wheat')).toBe(true);
 	});

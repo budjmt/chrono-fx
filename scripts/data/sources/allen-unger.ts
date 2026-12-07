@@ -329,7 +329,7 @@ export const FLORENTINE_LIRA_CITES = [
  */
 export async function florentineLiraSilver(): Promise<AncientSeries> {
 	return silverSeries({
-		id: 'X-FLLIRA',
+		id: 'X-XFL',
 		geography: 'Florence',
 		name: 'Florentine Lira',
 		from: 1252,

@@ -50,7 +50,7 @@ dark colour scheme.
    right-to-left layout, line breaking and truncation of long names, and pluralisation.
 3. **Translation readiness.** Hard-coded English strings, string concatenation that breaks word
    order in other languages, sentences built from fragments, units embedded in prose, and
-   identifiers (`X-RM`, codes) exposed to users. Suggest an extraction approach suited to
+   identifiers (`X-DER`, codes) exposed to users. Suggest an extraction approach suited to
    SvelteKit (e.g. ICU MessageFormat), without implementing it.
 4. **Documentation.** Whether `README.md`, `docs/spec.md` and the research doc explain locale behaviour,
    terminology (redenomination, par value, proxy economy) and caveats clearly for an international

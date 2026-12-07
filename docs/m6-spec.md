@@ -95,13 +95,13 @@ within 4%. A single month near a changeover is rated D whatever its source.
 
 **Venezuela, Zimbabwe and Yugoslavia 1990–91: opened 2026-12-03**, as yearly figures.
 
-- **Venezuela.** The code VES covers two units a million apart, so the catalog has `X-VES-2018`
+- **Venezuela.** The code VES covers two units a million apart, so the catalog has `X-VEL`
   (2018–2021), and VES starts in 2021. Prices: World Bank to 2016, then the IMF's _World Economic Outlook_.
   The official average can't be used for 2012–2019 (nominal, or only part of the year) or 2021 (two units
   in one average). The World Bank's alternative conversion factor (PA.NUS.ATLS) replaces it, rated C or D.
   It isn't the parallel rate: for 2017 it is 3,003, where the parallel market asked 5,000 to 111,000. From
   2019 the two are close (13,774 against about 15,000).
-- **Zimbabwe.** `X-ZWN` (2006–2008) and `X-ZWL-2009` are new, because ZWN was never used and ZWL was used
+- **Zimbabwe.** `X-ZWN` (2006–2008) and `X-ZWF` are new, because ZWN was never used and ZWL was used
   twice. Prices for 1980–2007 are Clio Infra's rates. Its 2007 figure (+24,411%) fits the official monthly
   rates in Hanke and Kwok. From 2009 to 2018 prices were in US dollars; section 11 says how the two are
   joined. The official average for 2024 mixes ZWL and ZWG, so the World Bank's factor replaces it too.

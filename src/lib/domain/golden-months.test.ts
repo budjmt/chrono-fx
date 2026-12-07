@@ -45,14 +45,14 @@ const rise = (id: string, from: string, to: string) =>
 describe('golden: months', () => {
 	it('Germany 1923 (Statistisches Reichsamt 1925)', () => {
 		// 109,996 marks per dollar in June, 4.2 trillion in December.
-		near(amount(run(1_000_000, 'X-PM@1923-06', 'USD@1923', 'cti')), 1e6 / 109_996, 1e-5);
-		near(amount(run(4.2e12, 'X-PM@1923-12', 'USD@1923', 'cti')), 1, 1e-5);
+		near(amount(run(1_000_000, 'X-DEP@1923-06', 'USD@1923', 'cti')), 1e6 / 109_996, 1e-5);
+		near(amount(run(4.2e12, 'X-DEP@1923-12', 'USD@1923', 'cti')), 1, 1e-5);
 		// Cost of living, 1913/14 = 1: 7,650 in June and 3,657 million in October.
-		near(rise('X-PM', '1923-06', '1923-10'), 3657e6 / 7650, 1e-4);
+		near(rise('X-DEP', '1923-06', '1923-10'), 3657e6 / 7650, 1e-4);
 		// The months and the years are on one scale, across the change of currency.
-		near(amount(run(1e12, 'X-PM@1923-12', 'X-RM@1924')), 130.8e12 / 1247e9 / 100, 0.001);
-		expect(run(1, 'X-PM@1923-04', 'X-PM@1923-05')).toMatchObject({ tier: 'B' });
-		expect(run(1, 'X-PM@1923-09', 'X-PM@1923-10')).toMatchObject({ tier: 'D' });
+		near(amount(run(1e12, 'X-DEP@1923-12', 'X-DER@1924')), 130.8e12 / 1247e9 / 100, 0.001);
+		expect(run(1, 'X-DEP@1923-04', 'X-DEP@1923-05')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-DEP@1923-09', 'X-DEP@1923-10')).toMatchObject({ tier: 'D' });
 	});
 
 	it('Brazil’s fixed rates of 1986 and 1989, without the World Bank’s 19%', () => {
@@ -112,24 +112,24 @@ describe('golden: months', () => {
 
 describe('golden: days', () => {
 	it('the dollar in Berlin (Statistisches Reichsamt 1925, pp. 9–10)', () => {
-		const perDollar = (d: string) => amount(run(1, 'USD@1923', `X-PM@${d}`, 'itc'));
-		const same = (d: string) => 1 / amount(run(1, `X-PM@${d}`, 'USD@1923', 'cti'));
+		const perDollar = (d: string) => amount(run(1, 'USD@1923', `X-DEP@${d}`, 'itc'));
+		const same = (d: string) => 1 / amount(run(1, `X-DEP@${d}`, 'USD@1923', 'cti'));
 		near(same('1923-11-15'), 2.52e12, 1e-5);
 		near(same('1923-11-20'), 4.2e12, 1e-5);
 		expect(perDollar('1923-11-20')).toBeGreaterThan(perDollar('1923-11-01'));
 		// A better rating than the month's.
-		expect(run(1, 'X-PM@1923-11-15', 'USD@1923', 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-DEP@1923-11-15', 'USD@1923', 'cti')).toMatchObject({ tier: 'C' });
 	});
 
 	it('each month’s days average to its published average', () => {
 		for (const m of ['1922-07', '1922-12', '1923-01', '1923-06', '1923-10', '1923-11']) {
-			const s = monthly.days!['X-PM']!;
+			const s = monthly.days!['X-DEP']!;
 			const start = Date.parse(s.start);
 			const days = s.values.filter(
 				(v, i) => v && new Date(start + i * 864e5).toISOString().startsWith(m)
 			) as number[];
 			const p = parsePeriod(m)!;
-			const fx = monthly.fx['X-PM']!;
+			const fx = monthly.fx['X-DEP']!;
 			const at = periodOf(fx.start);
 			const month = fx.values[monthNumber(p.year, p.month!) - monthNumber(at.year, at.month!)]!;
 			near(days.reduce((a, b) => a + b) / days.length, month, 0.01);
@@ -142,10 +142,10 @@ describe('golden: days', () => {
 	});
 
 	it('prices of a day are the month’s, moved with the dollar', () => {
-		const up = amount(run(1, 'X-PM@1923-11-01', 'X-PM@1923-11-15'));
+		const up = amount(run(1, 'X-DEP@1923-11-01', 'X-DEP@1923-11-15'));
 		near(up, 2.52e12 / 1.3e11, 0.001);
 		// So within a day the two methods agree, and the steps say which day.
-		const d = run(1, 'X-PM@1923-11-15', 'X-RM@1924');
+		const d = run(1, 'X-DEP@1923-11-15', 'X-DER@1924');
 		expect(d.ok && d.steps.find((s) => s.operation === 'inflate')).toMatchObject({
 			fromMonth: 11,
 			fromDay: 15,
@@ -154,7 +154,7 @@ describe('golden: days', () => {
 	});
 
 	it('a currency without daily rates stands in with its month or year', () => {
-		const r = run(1, 'X-PM@1923-11-15', 'GBP@1923-11-15');
+		const r = run(1, 'X-DEP@1923-11-15', 'GBP@1923-11-15');
 		const fx = r.ok && r.steps.find((s) => s.operation === 'fx');
 		expect(fx).toMatchObject({ period: { year: 1923, month: 11, day: 15 }, yearly: ['GBP'] });
 	});

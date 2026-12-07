@@ -11665,9 +11665,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-ATS-1925:S",
+			"id": "symbol:X-ATC:S",
 			"kind": "symbol",
-			"currency": "X-ATS-1925",
+			"currency": "X-ATC",
 			"country": "AT",
 			"name": "Austrian schilling (1925–1938)",
 			"symbol": "S",
@@ -11707,9 +11707,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-BRR:Rs$",
+			"id": "symbol:X-BRS:Rs$",
 			"kind": "symbol",
-			"currency": "X-BRR",
+			"currency": "X-BRS",
 			"country": "BR",
 			"name": "Brazilian real (to 1942)",
 			"symbol": "Rs$",
@@ -11760,9 +11760,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-BWAP:£",
+			"id": "symbol:X-XWP:£",
 			"kind": "symbol",
-			"currency": "X-BWAP",
+			"currency": "X-XWP",
 			"country": "NG",
 			"name": "British West African pound",
 			"symbol": "£",
@@ -11774,9 +11774,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-BWID:BWI$",
+			"id": "symbol:X-XWD:BWI$",
 			"kind": "symbol",
-			"currency": "X-BWID",
+			"currency": "X-XWD",
 			"country": "TT",
 			"name": "British West Indies dollar",
 			"symbol": "BWI$",
@@ -11796,9 +11796,9 @@
 			}
 		},
 		{
-			"id": "symbol:X-CLP-1817:$",
+			"id": "symbol:X-CLS:$",
 			"kind": "symbol",
-			"currency": "X-CLP-1817",
+			"currency": "X-CLS",
 			"country": "CL",
 			"name": "Chilean peso (1817–1960)",
 			"symbol": "$",
@@ -11810,9 +11810,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-CNY-1914:¥",
+			"id": "symbol:X-CNU:¥",
 			"kind": "symbol",
-			"currency": "X-CNY-1914",
+			"currency": "X-CNU",
 			"country": "CN",
 			"name": "Chinese yuan (1914–1948)",
 			"symbol": "¥",
@@ -11824,9 +11824,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-CNY-1948:元",
+			"id": "symbol:X-CNR:元",
 			"kind": "symbol",
-			"currency": "X-CNY-1948",
+			"currency": "X-CNR",
 			"country": "CN",
 			"name": "Renminbi (1948–1955)",
 			"symbol": "元",
@@ -11852,9 +11852,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-DZF-1848:F",
+			"id": "symbol:X-DZR:F",
 			"kind": "symbol",
-			"currency": "X-DZF-1848",
+			"currency": "X-DZR",
 			"country": "DZ",
 			"name": "Algerian franc (1848–1959)",
 			"symbol": "F",
@@ -11923,9 +11923,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-FIM-1860:mk",
+			"id": "symbol:X-FIR:mk",
 			"kind": "symbol",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"country": "FI",
 			"name": "Finnish markka (1860–1962)",
 			"symbol": "mk",
@@ -11967,9 +11967,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-FRF-1795:F",
+			"id": "symbol:X-FRR:F",
 			"kind": "symbol",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"country": "FR",
 			"name": "French franc (1795–1959)",
 			"symbol": "F",
@@ -12023,9 +12023,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-GHC-1965:₵",
+			"id": "symbol:X-GHD:₵",
 			"kind": "symbol",
-			"currency": "X-GHC-1965",
+			"currency": "X-GHD",
 			"country": "GH",
 			"name": "Ghanaian cedi (1965–1967)",
 			"symbol": "₵",
@@ -12037,9 +12037,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-GHP:£",
+			"id": "symbol:X-GHN:£",
 			"kind": "symbol",
-			"currency": "X-GHP",
+			"currency": "X-GHN",
 			"country": "GH",
 			"name": "Ghanaian pound",
 			"symbol": "£",
@@ -12051,9 +12051,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-GM:ℳ",
+			"id": "symbol:X-DEG:ℳ",
 			"kind": "symbol",
-			"currency": "X-GM",
+			"currency": "X-DEG",
 			"country": "DE",
 			"name": "German gold mark",
 			"symbol": "ℳ",
@@ -12109,9 +12109,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-GRD-1944:₯",
+			"id": "symbol:X-GRC:₯",
 			"kind": "symbol",
-			"currency": "X-GRD-1944",
+			"currency": "X-GRC",
 			"country": "GR",
 			"name": "Greek drachma (1944–1953)",
 			"symbol": "₯",
@@ -12151,9 +12151,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-IDR-1946:Rp",
+			"id": "symbol:X-IDP:Rp",
 			"kind": "symbol",
-			"currency": "X-IDR-1946",
+			"currency": "X-IDP",
 			"country": "ID",
 			"name": "Indonesian rupiah (1946–1965)",
 			"symbol": "Rp",
@@ -12223,9 +12223,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-MBBD:$",
+			"id": "symbol:X-XMB:$",
 			"kind": "symbol",
-			"currency": "X-MBBD",
+			"currency": "X-XMB",
 			"country": "MY",
 			"name": "Malaya and British Borneo dollar",
 			"symbol": "$",
@@ -12445,9 +12445,9 @@
 			}
 		},
 		{
-			"id": "symbol:X-PM:ℳ",
+			"id": "symbol:X-DEP:ℳ",
 			"kind": "symbol",
-			"currency": "X-PM",
+			"currency": "X-DEP",
 			"country": "DE",
 			"name": "German Papiermark",
 			"symbol": "ℳ",
@@ -12511,9 +12511,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-RM:ℛℳ",
+			"id": "symbol:X-DER:ℛℳ",
 			"kind": "symbol",
-			"currency": "X-RM",
+			"currency": "X-DER",
 			"country": "DE",
 			"name": "German Reichsmark",
 			"symbol": "ℛℳ",
@@ -12572,9 +12572,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-SYP-1948:ل.س",
+			"id": "symbol:X-SYL:ل.س",
 			"kind": "symbol",
-			"currency": "X-SYP-1948",
+			"currency": "X-SYL",
 			"country": "SY",
 			"name": "Syrian Pound (1948–2025)",
 			"symbol": "ل.س",
@@ -12607,9 +12607,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-TOP-1921:£",
+			"id": "symbol:X-TON:£",
 			"kind": "symbol",
-			"currency": "X-TOP-1921",
+			"currency": "X-TON",
 			"country": "TO",
 			"name": "Tongan pound",
 			"symbol": "£",
@@ -12621,9 +12621,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-TWD-1946:TW$",
+			"id": "symbol:X-TWL:TW$",
 			"kind": "symbol",
-			"currency": "X-TWD-1946",
+			"currency": "X-TWL",
 			"country": "TW",
 			"name": "Old Taiwan dollar",
 			"symbol": "TW$",
@@ -12649,9 +12649,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-VES-2018:Bs.S",
+			"id": "symbol:X-VEL:Bs.S",
 			"kind": "symbol",
-			"currency": "X-VES-2018",
+			"currency": "X-VEL",
 			"country": "VE",
 			"name": "Venezuelan Bolívar (2018–2021)",
 			"symbol": "Bs.S",
@@ -12705,9 +12705,9 @@
 			"written_instead": {}
 		},
 		{
-			"id": "symbol:X-ZWL-2009:Z$",
+			"id": "symbol:X-ZWF:Z$",
 			"kind": "symbol",
-			"currency": "X-ZWL-2009",
+			"currency": "X-ZWF",
 			"country": "ZW",
 			"name": "Zimbabwean Dollar (1980–2009)",
 			"symbol": "Z$",
@@ -15111,9 +15111,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg"]
 		},
 		{
-			"id": "flag:X-BWID:Flag of the West Indies Federation.svg",
+			"id": "flag:X-XWD:Flag of the West Indies Federation.svg",
 			"kind": "flag",
-			"currency": "X-BWID",
+			"currency": "X-XWD",
 			"icon": true,
 			"should_show": "Flag of the West Indies Federation",
 			"stated_year": "1958–1962",
@@ -15152,9 +15152,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:Flag_of_Algeria.svg"]
 		},
 		{
-			"id": "flag:X-DZF-1848:Flag of France.svg",
+			"id": "flag:X-DZR:Flag of France.svg",
 			"kind": "flag",
-			"currency": "X-DZF-1848",
+			"currency": "X-DZR",
 			"icon": true,
 			"should_show": "Flag of France",
 			"stated_year": "1830–1962",
@@ -19670,9 +19670,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:Samoa_100_Tala_observe.jpg"]
 		},
 		{
-			"id": "note:X-DZF-1848:AlgeriaP91-5Francs-1942 b.jpg",
+			"id": "note:X-DZR:AlgeriaP91-5Francs-1942 b.jpg",
 			"kind": "note",
-			"currency": "X-DZF-1848",
+			"currency": "X-DZR",
 			"icon": true,
 			"should_show": "5 Francs banknote of the Algerian franc (1848–1959)",
 			"stated_year": "1942",
@@ -19683,9 +19683,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:AlgeriaP91-5Francs-1942_b.jpg"]
 		},
 		{
-			"id": "note:X-DZF-1848:Billet de 100 francs recto 1911.jpg",
+			"id": "note:X-DZR:Billet de 100 francs recto 1911.jpg",
 			"kind": "note",
-			"currency": "X-DZF-1848",
+			"currency": "X-DZR",
 			"icon": false,
 			"should_show": "100 francs banknote of the Algerian franc (1848–1959)",
 			"stated_year": "1911",
@@ -19696,9 +19696,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:Billet_de_100_francs_recto_1911.jpg"]
 		},
 		{
-			"id": "note:X-FIM-1860:100 markkaa - People's Commissariat (1909 - issued Jan-May 1918) Westnorfolk-2004 02.jpg",
+			"id": "note:X-FIR:100 markkaa - People's Commissariat (1909 - issued Jan-May 1918) Westnorfolk-2004 02.jpg",
 			"kind": "note",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"icon": true,
 			"should_show": "100 markkaa banknote of the Finnish markka (1860–1962)",
 			"stated_year": "1909",
@@ -19709,9 +19709,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "note:X-FRF-1795:La Rochelle-1920-monnaie de nécessité-1 franc-recto.jpg",
+			"id": "note:X-FRR:La Rochelle-1920-monnaie de nécessité-1 franc-recto.jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": true,
 			"should_show": "1 franc banknote of the French franc (1795–1959)",
 			"stated_year": "1920",
@@ -19725,9 +19725,9 @@
 			"app_now": "not shown"
 		},
 		{
-			"id": "note:X-FRF-1795:Billet de 2 francs.jpg",
+			"id": "note:X-FRR:Billet de 2 francs.jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "2 francs banknote of the French franc (1795–1959)",
 			"stated_year": "1944",
@@ -19738,9 +19738,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:Billet_de_2_francs.jpg"]
 		},
 		{
-			"id": "note:X-FRF-1795:France 5 Francs-1922.jpg",
+			"id": "note:X-FRR:France 5 Francs-1922.jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "5 Francs banknote of the French franc (1795–1959)",
 			"stated_year": "1922",
@@ -19751,9 +19751,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:France_5_Francs-1922.jpg"]
 		},
 		{
-			"id": "note:X-FRF-1795:Billet de 10 francs.jpg",
+			"id": "note:X-FRR:Billet de 10 francs.jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "10 francs banknote of the French franc (1795–1959)",
 			"stated_year": "1944",
@@ -19764,9 +19764,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:Billet_de_10_francs.jpg"]
 		},
 		{
-			"id": "note:X-FRF-1795:Recto d'un billet de 20 francs de 1942.JPG",
+			"id": "note:X-FRR:Recto d'un billet de 20 francs de 1942.JPG",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "20 francs banknote of the French franc (1795–1959)",
 			"stated_year": "1942",
@@ -19777,9 +19777,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "note:X-FRF-1795:FRA-A83a-Mandats Territoriaux-25 Francs (1796).jpg",
+			"id": "note:X-FRR:FRA-A83a-Mandats Territoriaux-25 Francs (1796).jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "25 Francs banknote of the French franc (1795–1959)",
 			"stated_year": "1796",
@@ -19792,9 +19792,9 @@
 			]
 		},
 		{
-			"id": "note:X-FRF-1795:Billet 50 francs recto.jpg",
+			"id": "note:X-FRR:Billet 50 francs recto.jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "50 francs banknote of the French franc (1795–1959)",
 			"stated_year": "1944",
@@ -19805,9 +19805,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:Billet_50_francs_recto.jpg"]
 		},
 		{
-			"id": "note:X-FRF-1795:Recto d'un billet de 100 francs de 1946.JPG",
+			"id": "note:X-FRR:Recto d'un billet de 100 francs de 1946.JPG",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "100 francs banknote of the French franc (1795–1959)",
 			"stated_year": "1946",
@@ -19818,9 +19818,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "note:X-FRF-1795:FRA-A85b-Mandats Territoriaux-250 Francs (1796).jpg",
+			"id": "note:X-FRR:FRA-A85b-Mandats Territoriaux-250 Francs (1796).jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "250 Francs banknote of the French franc (1795–1959)",
 			"stated_year": "1796",
@@ -19833,9 +19833,9 @@
 			]
 		},
 		{
-			"id": "note:X-FRF-1795:France 300 Francs-1938-2.jpg",
+			"id": "note:X-FRR:France 300 Francs-1938-2.jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "300 Francs banknote of the French franc (1795–1959)",
 			"stated_year": "1938",
@@ -19846,9 +19846,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:France_300_Francs-1938-2.jpg"]
 		},
 		{
-			"id": "note:X-FRF-1795:France 500 francs 1817.jpg",
+			"id": "note:X-FRR:France 500 francs 1817.jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "500 francs banknote of the French franc (1795–1959)",
 			"stated_year": "1817",
@@ -19859,9 +19859,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:France_500_francs_1817.jpg"]
 		},
 		{
-			"id": "note:X-FRF-1795:France 1000 francs bleu A.jpg",
+			"id": "note:X-FRR:France 1000 francs bleu A.jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "1000 francs banknote of the French franc (1795–1959)",
 			"stated_year": "1875",
@@ -19872,9 +19872,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:France_1000_francs_bleu_A.jpg"]
 		},
 		{
-			"id": "note:X-FRF-1795:France 5000 Francs-1939-2.jpg",
+			"id": "note:X-FRR:France 5000 Francs-1939-2.jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "5000 Francs banknote of the French franc (1795–1959)",
 			"stated_year": "1939",
@@ -19885,9 +19885,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:France_5000_Francs-1939-2.jpg"]
 		},
 		{
-			"id": "note:X-FRF-1795:France 10000 francs Bonaparte 01.jpg",
+			"id": "note:X-FRR:France 10000 francs Bonaparte 01.jpg",
 			"kind": "note",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"icon": false,
 			"should_show": "10000 francs banknote of the French franc (1795–1959)",
 			"stated_year": "1942",
@@ -19900,9 +19900,9 @@
 			]
 		},
 		{
-			"id": "note:X-GRD-1944:Konstantinos Kanaris 100 Drachma Front.png",
+			"id": "note:X-GRC:Konstantinos Kanaris 100 Drachma Front.png",
 			"kind": "note",
-			"currency": "X-GRD-1944",
+			"currency": "X-GRC",
 			"icon": true,
 			"should_show": "100 Drachma banknote of the Greek drachma (1944–1953)",
 			"stated_year": "1944",
@@ -19915,9 +19915,9 @@
 			]
 		},
 		{
-			"id": "note:X-GRD-1944:5.000.000 drachmas, 1944 (3543707844).jpg",
+			"id": "note:X-GRC:5.000.000 drachmas, 1944 (3543707844).jpg",
 			"kind": "note",
-			"currency": "X-GRD-1944",
+			"currency": "X-GRC",
 			"icon": false,
 			"should_show": "5.000.000 drachmas banknote of the Greek drachma (1944–1953)",
 			"stated_year": "1944",
@@ -19944,9 +19944,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:1940_Jamaica_10_Shilling_note.jpg"]
 		},
 		{
-			"id": "note:X-RM:German Banknote 10 Reichsmark 1929, obverse.jpg",
+			"id": "note:X-DER:German Banknote 10 Reichsmark 1929, obverse.jpg",
 			"kind": "note",
-			"currency": "X-RM",
+			"currency": "X-DER",
 			"icon": true,
 			"should_show": "10 Reichsmark banknote of the German Reichsmark",
 			"stated_year": "1929",
@@ -19959,9 +19959,9 @@
 			]
 		},
 		{
-			"id": "note:X-RM:Elsbeth Binsenstock @ Banknote 20 Reichsmark 1924.jpg",
+			"id": "note:X-DER:Elsbeth Binsenstock @ Banknote 20 Reichsmark 1924.jpg",
 			"kind": "note",
-			"currency": "X-RM",
+			"currency": "X-DER",
 			"icon": false,
 			"should_show": "20 Reichsmark banknote of the German Reichsmark",
 			"stated_year": "1924",
@@ -19974,9 +19974,9 @@
 			]
 		},
 		{
-			"id": "note:X-RM:50 Reichsmark 1938-1945--avers.jpg",
+			"id": "note:X-DER:50 Reichsmark 1938-1945--avers.jpg",
 			"kind": "note",
-			"currency": "X-RM",
+			"currency": "X-DER",
 			"icon": false,
 			"should_show": "50 Reichsmark banknote of the German Reichsmark",
 			"stated_year": "1938",
@@ -19987,9 +19987,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:50_Reichsmark_1938-1945--avers.jpg"]
 		},
 		{
-			"id": "note:X-RM:100 Reichsmark banknote.jpg",
+			"id": "note:X-DER:100 Reichsmark banknote.jpg",
 			"kind": "note",
-			"currency": "X-RM",
+			"currency": "X-DER",
 			"icon": false,
 			"should_show": "100 Reichsmark banknote of the German Reichsmark",
 			"stated_year": "1948",
@@ -27437,9 +27437,9 @@
 			]
 		},
 		{
-			"id": "coin:X-FIM-1860:1 penni 1909, Grand Duchy of Finland (obverse).jpg",
+			"id": "coin:X-FIR:1 penni 1909, Grand Duchy of Finland (obverse).jpg",
 			"kind": "coin",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"icon": false,
 			"should_show": "1 penni coin of the Finnish markka (1860–1962)",
 			"stated_year": "1909",
@@ -27452,9 +27452,9 @@
 			]
 		},
 		{
-			"id": "coin:X-FIM-1860:Kansan5penniä.jpg",
+			"id": "coin:X-FIR:Kansan5penniä.jpg",
 			"kind": "coin",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"icon": false,
 			"should_show": "5 penni coin of the Finnish markka (1860–1962)",
 			"stated_year": "1918",
@@ -27465,9 +27465,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:Kansan5penni%C3%A4.jpg"]
 		},
 		{
-			"id": "coin:X-FIM-1860:10 penni 1915, Grand Duchy of Finland (obverse).jpg",
+			"id": "coin:X-FIR:10 penni 1915, Grand Duchy of Finland (obverse).jpg",
 			"kind": "coin",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"icon": false,
 			"should_show": "10 penni coin of the Finnish markka (1860–1962)",
 			"stated_year": "1915",
@@ -27480,9 +27480,9 @@
 			]
 		},
 		{
-			"id": "coin:X-FIM-1860:25 penniä.jpg",
+			"id": "coin:X-FIR:25 penniä.jpg",
 			"kind": "coin",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"icon": false,
 			"should_show": "25 penni coin of the Finnish markka (1860–1962)",
 			"stated_year": "1899",
@@ -27493,9 +27493,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:25_penni%C3%A4.jpg"]
 		},
 		{
-			"id": "coin:X-FIM-1860:2 Markkaa of Grand Duchy of Finland 1908.png",
+			"id": "coin:X-FIR:2 Markkaa of Grand Duchy of Finland 1908.png",
 			"kind": "coin",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"icon": true,
 			"should_show": "2 Markkaa coin of the Finnish markka (1860–1962)",
 			"stated_year": "1908",
@@ -27508,9 +27508,9 @@
 			]
 		},
 		{
-			"id": "coin:X-FIM-1860:5 markkaa 1955 achter 300.JPG",
+			"id": "coin:X-FIR:5 markkaa 1955 achter 300.JPG",
 			"kind": "coin",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"icon": false,
 			"should_show": "5 markkaa coin of the Finnish markka (1860–1962)",
 			"stated_year": "1955",
@@ -27521,9 +27521,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:5_markkaa_1955_achter_300.JPG"]
 		},
 		{
-			"id": "coin:X-FIM-1860:1879 Finnland 10 Markkaa.JPG",
+			"id": "coin:X-FIR:1879 Finnland 10 Markkaa.JPG",
 			"kind": "coin",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"icon": false,
 			"should_show": "10 Markkaa coin of the Finnish markka (1860–1962)",
 			"stated_year": "1879",
@@ -27534,9 +27534,9 @@
 			"source_urls": ["https://commons.wikimedia.org/wiki/File:1879_Finnland_10_Markkaa.JPG"]
 		},
 		{
-			"id": "coin:X-GHC-1965:1 cedi (1965).jpg",
+			"id": "coin:X-GHD:1 cedi (1965).jpg",
 			"kind": "coin",
-			"currency": "X-GHC-1965",
+			"currency": "X-GHD",
 			"icon": true,
 			"should_show": "1 cedi coin of the Ghanaian cedi (1965–1967)",
 			"stated_year": "1965",
@@ -27548,9 +27548,9 @@
 			"app_now": "refiled as a banknote"
 		},
 		{
-			"id": "coin:X-GHC-1965:5 cedis (1965).jpg",
+			"id": "coin:X-GHD:5 cedis (1965).jpg",
 			"kind": "coin",
-			"currency": "X-GHC-1965",
+			"currency": "X-GHD",
 			"icon": false,
 			"should_show": "5 cedis coin of the Ghanaian cedi (1965–1967)",
 			"stated_year": "1965",
@@ -27562,9 +27562,9 @@
 			"app_now": "refiled as a banknote"
 		},
 		{
-			"id": "coin:X-GHC-1965:10 cedis (1965).jpg",
+			"id": "coin:X-GHD:10 cedis (1965).jpg",
 			"kind": "coin",
-			"currency": "X-GHC-1965",
+			"currency": "X-GHD",
 			"icon": false,
 			"should_show": "10 cedis coin of the Ghanaian cedi (1965–1967)",
 			"stated_year": "1965",
@@ -27576,9 +27576,9 @@
 			"app_now": "refiled as a banknote"
 		},
 		{
-			"id": "coin:X-GHC-1965:50 cedis (1965).jpg",
+			"id": "coin:X-GHD:50 cedis (1965).jpg",
 			"kind": "coin",
-			"currency": "X-GHC-1965",
+			"currency": "X-GHD",
 			"icon": false,
 			"should_show": "50 cedis coin of the Ghanaian cedi (1965–1967)",
 			"stated_year": "1965",
@@ -27590,9 +27590,9 @@
 			"app_now": "refiled as a banknote"
 		},
 		{
-			"id": "coin:X-GHC-1965:100 cedis (1965).jpg",
+			"id": "coin:X-GHD:100 cedis (1965).jpg",
 			"kind": "coin",
-			"currency": "X-GHC-1965",
+			"currency": "X-GHD",
 			"icon": false,
 			"should_show": "100 cedis coin of the Ghanaian cedi (1965–1967)",
 			"stated_year": "1965",
@@ -27604,9 +27604,9 @@
 			"app_now": "refiled as a banknote"
 		},
 		{
-			"id": "coin:X-GHC-1965:1000 cedis (1965).jpg",
+			"id": "coin:X-GHD:1000 cedis (1965).jpg",
 			"kind": "coin",
-			"currency": "X-GHC-1965",
+			"currency": "X-GHD",
 			"icon": false,
 			"should_show": "1000 cedis coin of the Ghanaian cedi (1965–1967)",
 			"stated_year": "1965",
@@ -35611,9 +35611,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-BWAP:1964",
+			"id": "sample:X-XWP:1964",
 			"kind": "sample",
-			"currency": "X-BWAP",
+			"currency": "X-XWP",
 			"name": "British West African pound",
 			"year": "1964",
 			"display": "$1.00 in 1964 = £0.3571",
@@ -35631,9 +35631,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-BWID:1964",
+			"id": "sample:X-XWD:1964",
 			"kind": "sample",
-			"currency": "X-BWID",
+			"currency": "X-XWD",
 			"name": "British West Indies dollar",
 			"year": "1964",
 			"display": "$1.00 in 1964 = 1.71 no symbol",
@@ -35677,9 +35677,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-DZF-1848:1911",
+			"id": "sample:X-DZR:1911",
 			"kind": "sample",
-			"currency": "X-DZF-1848",
+			"currency": "X-DZR",
 			"name": "Algerian franc (1848–1959)",
 			"year": "1911",
 			"display": "1 US dollar in 1911: no conversion (no-history-rate)",
@@ -35692,9 +35692,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-DZF-1848:1942",
+			"id": "sample:X-DZR:1942",
 			"kind": "sample",
-			"currency": "X-DZF-1848",
+			"currency": "X-DZR",
 			"name": "Algerian franc (1848–1959)",
 			"year": "1942",
 			"display": "1 US dollar in 1942: no conversion (no-history-rate)",
@@ -35778,9 +35778,9 @@
 			}
 		},
 		{
-			"id": "sample:X-FIM-1860:1879",
+			"id": "sample:X-FIR:1879",
 			"kind": "sample",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"name": "Finnish markka (1860–1962)",
 			"year": "1879",
 			"display": "1 US dollar in 1879: no conversion (no-history-rate)",
@@ -35793,9 +35793,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-FIM-1860:1909",
+			"id": "sample:X-FIR:1909",
 			"kind": "sample",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"name": "Finnish markka (1860–1962)",
 			"year": "1909",
 			"display": "1 US dollar in 1909: no conversion (no-history-rate)",
@@ -35808,9 +35808,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-FIM-1860:1955",
+			"id": "sample:X-FIR:1955",
 			"kind": "sample",
-			"currency": "X-FIM-1860",
+			"currency": "X-FIR",
 			"name": "Finnish markka (1860–1962)",
 			"year": "1955",
 			"display": "$1.00 in 1955 = mk 230.00",
@@ -35828,9 +35828,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-FRF-1795:1796",
+			"id": "sample:X-FRR:1796",
 			"kind": "sample",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"name": "French franc (1795–1959)",
 			"year": "1796",
 			"display": "1 US dollar in 1796: no conversion (no-history-rate)",
@@ -35843,9 +35843,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-FRF-1795:1938",
+			"id": "sample:X-FRR:1938",
 			"kind": "sample",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"name": "French franc (1795–1959)",
 			"year": "1938",
 			"display": "$1.00 in 1938 = F 34.89",
@@ -35863,9 +35863,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-FRF-1795:1946",
+			"id": "sample:X-FRR:1946",
 			"kind": "sample",
-			"currency": "X-FRF-1795",
+			"currency": "X-FRR",
 			"name": "French franc (1795–1959)",
 			"year": "1946",
 			"display": "$1.00 in 1946 = F 118.91",
@@ -35883,9 +35883,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-GHC-1965:1965",
+			"id": "sample:X-GHD:1965",
 			"kind": "sample",
-			"currency": "X-GHC-1965",
+			"currency": "X-GHD",
 			"name": "Ghanaian cedi (1965–1967)",
 			"year": "1965",
 			"display": "$1.00 in 1965 = ₵0.8567",
@@ -35903,9 +35903,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-GHP:1964",
+			"id": "sample:X-GHN:1964",
 			"kind": "sample",
-			"currency": "X-GHP",
+			"currency": "X-GHN",
 			"name": "Ghanaian pound",
 			"year": "1964",
 			"display": "$1.00 in 1964 = £0.357",
@@ -35943,9 +35943,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-GRD-1944:1944",
+			"id": "sample:X-GRC:1944",
 			"kind": "sample",
-			"currency": "X-GRD-1944",
+			"currency": "X-GRC",
 			"name": "Greek drachma (1944–1953)",
 			"year": "1944",
 			"display": "1 US dollar in 1944: no conversion (no-history-rate)",
@@ -36068,9 +36068,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-RM:1924",
+			"id": "sample:X-DER:1924",
 			"kind": "sample",
-			"currency": "X-RM",
+			"currency": "X-DER",
 			"name": "German Reichsmark",
 			"year": "1924",
 			"display": "$1.00 in 1924 = ℛℳ 4.32",
@@ -36088,9 +36088,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-RM:1938",
+			"id": "sample:X-DER:1938",
 			"kind": "sample",
-			"currency": "X-RM",
+			"currency": "X-DER",
 			"name": "German Reichsmark",
 			"year": "1938",
 			"display": "$1.00 in 1938 = ℛℳ 2.49",
@@ -36108,9 +36108,9 @@
 			"source_urls": []
 		},
 		{
-			"id": "sample:X-RM:1948",
+			"id": "sample:X-DER:1948",
 			"kind": "sample",
-			"currency": "X-RM",
+			"currency": "X-DER",
 			"name": "German Reichsmark",
 			"year": "1948",
 			"display": "1 US dollar in 1948: no conversion (no-history-rate)",
@@ -38141,9 +38141,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-ATS-1925:S",
+			"id": "symbol-sample:X-ATC:S",
 			"kind": "symbol-sample",
-			"currency": "X-ATS-1925",
+			"currency": "X-ATC",
 			"name": "Austrian schilling (1925–1938)",
 			"symbol": "S",
 			"year": 1931,
@@ -38155,9 +38155,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-BRR:Rs$",
+			"id": "symbol-sample:X-BRS:Rs$",
 			"kind": "symbol-sample",
-			"currency": "X-BRR",
+			"currency": "X-BRS",
 			"name": "Brazilian real (to 1942)",
 			"symbol": "Rs$",
 			"year": 1874,
@@ -38169,9 +38169,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-BWID:BWI$",
+			"id": "symbol-sample:X-XWD:BWI$",
 			"kind": "symbol-sample",
-			"currency": "X-BWID",
+			"currency": "X-XWD",
 			"name": "British West Indies dollar",
 			"symbol": "BWI$",
 			"year": 1956,
@@ -38187,9 +38187,9 @@
 			"note": ""
 		},
 		{
-			"id": "symbol-sample:X-CLP-1817:$",
+			"id": "symbol-sample:X-CLS:$",
 			"kind": "symbol-sample",
-			"currency": "X-CLP-1817",
+			"currency": "X-CLS",
 			"name": "Chilean peso (1817–1960)",
 			"symbol": "$",
 			"year": 1888,
@@ -38201,9 +38201,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-CNY-1914:¥",
+			"id": "symbol-sample:X-CNU:¥",
 			"kind": "symbol-sample",
-			"currency": "X-CNY-1914",
+			"currency": "X-CNU",
 			"name": "Chinese yuan (1914–1948)",
 			"symbol": "¥",
 			"year": 1930,
@@ -38215,9 +38215,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-CNY-1948:¥",
+			"id": "symbol-sample:X-CNR:¥",
 			"kind": "symbol-sample",
-			"currency": "X-CNY-1948",
+			"currency": "X-CNR",
 			"name": "Renminbi (1948–1955)",
 			"symbol": "¥",
 			"year": 1951,
@@ -38229,9 +38229,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-DZF-1848:F",
+			"id": "symbol-sample:X-DZR:F",
 			"kind": "symbol-sample",
-			"currency": "X-DZF-1848",
+			"currency": "X-DZR",
 			"name": "Algerian franc (1848–1959)",
 			"symbol": "F",
 			"year": 1903,
@@ -38343,9 +38343,9 @@
 			"note": ""
 		},
 		{
-			"id": "symbol-sample:X-GM:ℳ",
+			"id": "symbol-sample:X-DEG:ℳ",
 			"kind": "symbol-sample",
-			"currency": "X-GM",
+			"currency": "X-DEG",
 			"name": "German gold mark",
 			"symbol": "ℳ",
 			"year": 1893,
@@ -38361,9 +38361,9 @@
 			"note": ""
 		},
 		{
-			"id": "symbol-sample:X-GRD-1944:₯",
+			"id": "symbol-sample:X-GRC:₯",
 			"kind": "symbol-sample",
-			"currency": "X-GRD-1944",
+			"currency": "X-GRC",
 			"name": "Greek drachma (1944–1953)",
 			"symbol": "₯",
 			"year": 1948,
@@ -38407,9 +38407,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-IDR-1946:Rp",
+			"id": "symbol-sample:X-IDP:Rp",
 			"kind": "symbol-sample",
-			"currency": "X-IDR-1946",
+			"currency": "X-IDP",
 			"name": "Indonesian rupiah (1946–1965)",
 			"symbol": "Rp",
 			"year": 1955,
@@ -38471,9 +38471,9 @@
 			"note": ""
 		},
 		{
-			"id": "symbol-sample:X-MBBD:$",
+			"id": "symbol-sample:X-XMB:$",
 			"kind": "symbol-sample",
-			"currency": "X-MBBD",
+			"currency": "X-XMB",
 			"name": "Malaya and British Borneo dollar",
 			"symbol": "$",
 			"year": 1959,
@@ -38573,9 +38573,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-PM:ℳ",
+			"id": "symbol-sample:X-DEP:ℳ",
 			"kind": "symbol-sample",
-			"currency": "X-PM",
+			"currency": "X-DEP",
 			"name": "German Papiermark",
 			"symbol": "ℳ",
 			"year": 1918,
@@ -38587,9 +38587,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-SYP-1948:£",
+			"id": "symbol-sample:X-SYL:£",
 			"kind": "symbol-sample",
-			"currency": "X-SYP-1948",
+			"currency": "X-SYL",
 			"name": "Syrian Pound (1948–2025)",
 			"symbol": "£",
 			"year": 1986,
@@ -38615,9 +38615,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-TOP-1921:£",
+			"id": "symbol-sample:X-TON:£",
 			"kind": "symbol-sample",
-			"currency": "X-TOP-1921",
+			"currency": "X-TON",
 			"name": "Tongan pound",
 			"symbol": "£",
 			"year": 1943,
@@ -38629,9 +38629,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-TWD-1946:TW$",
+			"id": "symbol-sample:X-TWL:TW$",
 			"kind": "symbol-sample",
-			"currency": "X-TWD-1946",
+			"currency": "X-TWL",
 			"name": "Old Taiwan dollar",
 			"symbol": "TW$",
 			"year": null,
@@ -38657,9 +38657,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-VES-2018:Bs.S",
+			"id": "symbol-sample:X-VEL:Bs.S",
 			"kind": "symbol-sample",
-			"currency": "X-VES-2018",
+			"currency": "X-VEL",
 			"name": "Venezuelan Bolívar (2018–2021)",
 			"symbol": "Bs.S",
 			"year": 2019,
@@ -38685,9 +38685,9 @@
 			"note": "No raw series within 1% (none covers this currency and year)."
 		},
 		{
-			"id": "symbol-sample:X-ZWL-2009:Z$",
+			"id": "symbol-sample:X-ZWF:Z$",
 			"kind": "symbol-sample",
-			"currency": "X-ZWL-2009",
+			"currency": "X-ZWF",
 			"name": "Zimbabwean Dollar (1980–2009)",
 			"symbol": "Z$",
 			"year": 2009,

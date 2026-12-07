@@ -121,7 +121,7 @@ export const CLIO_POUND: {
 	{ area: 'BO', id: 'BOL', years: [1909, 1913] },
 	{ area: 'CA', id: 'CAD', years: [1858, 1899] },
 	{ area: 'CH', id: 'CHF', years: [1852, 1914] },
-	{ area: 'DE', id: 'X-GM', years: [1873, 1878] },
+	{ area: 'DE', id: 'X-DEG', years: [1873, 1878] },
 	{ area: 'DK', id: 'DKK', years: [1875, 1898] },
 	{ area: 'EG', id: 'EGP', years: [1885, 1914] },
 	{
@@ -140,8 +140,8 @@ export const CLIO_POUND: {
 		rate: (v) => (240 / v) * 5,
 		note: 'Clio Infra gives these years the way London quoted them, in pence per peso of 5 pesetas: turned into pesetas per pound. The result is within about 4% of the pesetas per pound charted by the Bank of Spain (Estudios de Historia Económica 47, p. 44).'
 	},
-	{ area: 'FI', id: 'X-FIM-1860', years: [1865, 1912] },
-	{ area: 'FR', id: 'X-FRF-1795', years: [1801, 1878] },
+	{ area: 'FI', id: 'X-FIR', years: [1865, 1912] },
+	{ area: 'FR', id: 'X-FRR', years: [1801, 1878] },
 	{ area: 'IN', id: 'INR', years: [1835, 1899] },
 	{ area: 'IT', id: 'ITL', years: [1862, 1914] },
 	{ area: 'JM', id: 'X-JMP', years: [1841, 1899] },
@@ -170,13 +170,13 @@ export const CLIO_POUND: {
 	{ area: 'RU', id: 'X-RUE', years: [1839, 1913] },
 	{
 		area: 'BR',
-		id: 'X-BRR',
+		id: 'X-BRS',
 		years: [1808, 1914],
 		rate: (v) => v * 1000,
 		note: 'Clio Infra gives milréis, of 1,000 réis: multiplied by 1,000.'
 	},
-	{ area: 'CL', id: 'X-CLP-1817', years: [1827, 1918] },
-	{ area: 'UY', id: 'X-UYP-1862', years: [1871, 1918] },
+	{ area: 'CL', id: 'X-CLS', years: [1827, 1918] },
+	{ area: 'UY', id: 'X-UYN', years: [1871, 1918] },
 	{
 		// Silver, like the thaler: 3 marks banco became 4.5 gold marks, and 3 gold marks a thaler.
 		area: 'DE',
@@ -201,9 +201,9 @@ export const CLIO_POUND: {
 		rate: (v) => v * 100,
 		note: 'Clio Infra gives units of 100 marks: multiplied by 100.'
 	},
-	{ area: 'EE', id: 'X-EEK-1928', years: [1928, 1940] },
-	{ area: 'LV', id: 'X-LVL-1922', years: [1924, 1940] },
-	{ area: 'LT', id: 'X-LTL-1922', years: [1925, 1940] },
+	{ area: 'EE', id: 'X-EER', years: [1928, 1940] },
+	{ area: 'LV', id: 'X-LVT', years: [1924, 1940] },
+	{ area: 'LT', id: 'X-LTS', years: [1925, 1940] },
 	{ area: 'TR', id: 'X-OTK', years: [1790, 1843] },
 	{
 		area: 'TR',
@@ -258,7 +258,7 @@ export const FX_COLLAPSES: { id: CurrencyId; years: [number, number]; note: stri
  * gold dollars, from 1864 or 1865: a guilder that year would be worth two thirds as much through the
  * dollar as through the pound. Its rates to the pound replace them (CLIO_POUND).
  */
-const GOLD_DOLLARS = ['BEF', 'CHF', 'JPY', 'NLG', 'X-FRF-1795', 'X-GM'].map((id) => ({
+const GOLD_DOLLARS = ['BEF', 'CHF', 'JPY', 'NLG', 'X-FRR', 'X-DEG'].map((id) => ({
 	id,
 	years: [1862, 1878] as [number, number],
 	source: 'clio-fx',
@@ -282,7 +282,7 @@ export const FX_EXCLUDE: {
 }[] = [
 	...GOLD_DOLLARS,
 	{
-		id: 'X-NIC-1912',
+		id: 'X-NIR',
 		years: [1946, 1987],
 		source: '*',
 		keep: 'reinhart-parallel',
@@ -301,7 +301,7 @@ export const FX_EXCLUDE: {
 		why: 'Clio Infra’s figures (62,700, then 3.6 million) aren’t averages of years in which a dollar went from 18,000 marks to 9 million.'
 	},
 	{
-		id: 'X-PLZ-1924',
+		id: 'X-PLL',
 		years: [1924, 1924],
 		source: 'clio-fx',
 		why: 'Clio Infra’s figure (3.6 million) is in marks.'
@@ -313,13 +313,13 @@ export const FX_EXCLUDE: {
 		why: 'Clio Infra’s figures (1.2 to 2.9) aren’t pesos per dollar, of which there were about 60 (League of Nations, Statistical Year-Book 1929, p. 231).'
 	},
 	{
-		id: 'X-NIC-1912',
+		id: 'X-NIR',
 		years: [1920, 1938],
 		source: 'clio-fx',
 		why: 'Clio Infra’s figures (3.5 to 5) are the price of a pound sterling: the córdoba was about a dollar (League of Nations, Statistical Year-Book 1929, p. 231).'
 	},
 	{
-		id: 'X-ATS-1925',
+		id: 'X-ATC',
 		years: [1925, 1925],
 		source: 'clio-fx',
 		why: 'Clio Infra’s figure (11,849) mixes kronen and schillings.'
@@ -452,7 +452,7 @@ export const FX_EXCLUDE: {
 		why: 'The BIS rounds its figures after dropping the zeros of later redenominations, which leaves one digit: 3 for 2.80, and for 1957–59 too, when the rate rose to 9.02.'
 	},
 	{
-		id: 'X-UYP-1862',
+		id: 'X-UYN',
 		years: [1957, 1959],
 		source: '*',
 		keep: 'reinhart-parallel',
@@ -466,7 +466,7 @@ export const FX_EXCLUDE: {
 		why: 'The parity of 32.25 was nominal: by 1956 buyers paid 75.75, which became the parity in May 1957.'
 	},
 	{
-		id: 'X-CLP-1817',
+		id: 'X-CLS',
 		years: [1952, 1956],
 		source: 'clio-fx',
 		why: 'Clio Infra has 62 for 1952 and 71 to 336 after, where the official rate was 31, then 110 from October 1953.'
@@ -532,19 +532,19 @@ export const FX_EXCLUDE: {
 		why: 'The World Bank’s values are year-end rates, not averages: 5.91, 10.03 and 11.66 are the National Bank’s last lists of 1997, 1998 and 1999. Averages of the official peg replace them (nby-lists).'
 	},
 	{
-		id: 'X-RM',
+		id: 'X-DER',
 		years: [1924, 1924],
 		source: 'clio-fx',
 		why: 'Clio Infra’s 1924 value (3.6 × 10¹² per dollar) is about 10¹² times its own 1925 value (4.2): a unit mix-up. The Federal Reserve’s 1943 table replaces it (fed-bms-1914-1941).'
 	},
 	{
-		id: 'X-RM',
+		id: 'X-DER',
 		years: [1941, 1941],
 		source: 'clio-fx',
 		why: 'Clio Infra’s 19.7 per dollar is about 8× its own 1940 value, far from New York’s 2.50 for the first half of 1941 (fed-bms-1914-1941), which replaces it.'
 	},
 	{
-		id: 'X-PM',
+		id: 'X-DEP',
 		years: [1923, 1923],
 		source: 'clio-fx',
 		why: 'Clio Infra has 5.6 × 10¹¹ marks per dollar; the official average of the months in Berlin, 534,914 million, replaces it (reichsamt-1925).',
@@ -621,7 +621,7 @@ export const FX_EXCLUDE: {
 		])
 	},
 	{
-		id: 'X-VES-2018',
+		id: 'X-VEL',
 		years: [2018, 2019],
 		source: '*',
 		keep: 'wb-dec-fx',
@@ -749,14 +749,14 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'X-CNT',
-		to: 'X-CNY-1914',
+		to: 'X-CNU',
 		ratio: 0.72,
 		years: [1914, 1920],
 		note: 'Derived from a fixed rate. One yuan was 0.72 tael.',
 		cite: wiki('Yuan (currency)', 'The yuan was valued at 0.72 tael')
 	},
 	{
-		id: 'X-CNY-1914',
+		id: 'X-CNU',
 		to: 'X-CNT',
 		ratio: 1 / 0.72,
 		years: [1927, 1927],
@@ -764,8 +764,8 @@ export const FX_PEGS: {
 		cite: wiki('Yuan (currency)', 'The yuan was valued at 0.72 tael')
 	},
 	{
-		id: 'X-RSD-1868',
-		to: 'X-FRF-1795',
+		id: 'X-RSN',
+		to: 'X-FRR',
 		ratio: 1,
 		years: [1873, 1891],
 		tier: 'C',
@@ -786,7 +786,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'BEF',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1,
 		years: [1832, 1843],
 		tier: 'C',
@@ -794,8 +794,8 @@ export const FX_PEGS: {
 		cite: wiki('Belgian franc', 'which was equivalent to the French franc')
 	},
 	{
-		id: 'X-DZF-1848',
-		to: 'X-FRF-1795',
+		id: 'X-DZR',
+		to: 'X-FRR',
 		ratio: 1,
 		years: [1848, 1899],
 		tier: 'C',
@@ -822,7 +822,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'PES',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1 / 5,
 		years: [1863, 1874],
 		tier: 'C',
@@ -864,7 +864,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'VEB',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1,
 		years: [1887, 1914],
 		tier: 'C',
@@ -889,7 +889,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'X-ICP',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1 / 10,
 		years: [1931, 1940],
 		note: 'Derived from a fixed rate. One piastre was 10 French francs.',
@@ -900,7 +900,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'X-ICP',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1 / 17,
 		years: [1946, 1952],
 		tier: 'C',
@@ -912,7 +912,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'X-TNF',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1,
 		years: [1891, 1957],
 		note: 'Derived from a fixed rate. One Tunisian franc was one French franc.',
@@ -920,7 +920,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'X-LSP',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1 / 20,
 		years: [1920, 1940],
 		note: 'Derived from a fixed rate. One pound was 20 French francs.',
@@ -942,7 +942,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'X-LSP',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1 / 54.35,
 		years: [1946, 1947],
 		note: 'Derived from a fixed rate. One pound was 54.35 French francs.',
@@ -952,7 +952,7 @@ export const FX_PEGS: {
 		)
 	},
 	{
-		id: 'X-LUF-1854',
+		id: 'X-LUR',
 		to: 'BEF',
 		ratio: 1,
 		years: [1854, 1927],
@@ -982,7 +982,7 @@ export const FX_PEGS: {
 		cite: wiki('Gulf rupee', 'The Indian rupee was pegged to the British pound')
 	},
 	{
-		id: 'X-AOR',
+		id: 'X-AOG',
 		to: 'PTE',
 		ratio: 1,
 		years: [1928, 1958],
@@ -1025,7 +1025,7 @@ export const FX_PEGS: {
 		cite: wiki('Fijian pound', 'in 1933 the Fiji pound was devalued to £1/2/3 Fijian = £1 stg')
 	},
 	{
-		id: 'X-TOP-1921',
+		id: 'X-TON',
 		to: 'GBP',
 		ratio: 1.25,
 		years: [1937, 1966],
@@ -1153,7 +1153,7 @@ export const FX_PEGS: {
 		)
 	},
 	{
-		id: 'X-SUR-1947',
+		id: 'X-SUL',
 		to: 'USD',
 		ratio: 4,
 		years: [1950, 1960],
@@ -1182,7 +1182,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'BGO',
-		to: 'X-RM',
+		to: 'X-DER',
 		ratio: 32.75,
 		years: [1942, 1944],
 		tier: 'D',
@@ -1379,7 +1379,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'XOF',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1 / 1.7,
 		years: [1946, 1948],
 		note: 'Derived from a fixed rate. One CFA franc was 1.70 French francs (2 from 17 October 1948).',
@@ -1387,7 +1387,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'XOF',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1 / 2,
 		years: [1949, 1949],
 		note: 'Derived from a fixed rate. One CFA franc was 2 French francs.',
@@ -1395,7 +1395,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'XAF',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1 / 1.7,
 		years: [1946, 1948],
 		note: 'Derived from a fixed rate. One CFA franc was 1.70 French francs (2 from 17 October 1948).',
@@ -1403,7 +1403,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'XAF',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1 / 2,
 		years: [1949, 1949],
 		note: 'Derived from a fixed rate. One CFA franc was 2 French francs.',
@@ -1422,7 +1422,7 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'XPF',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1 / 5.5,
 		years: [1950, 1959],
 		note: 'Derived from a fixed rate. One CFP franc was 5.50 French francs.',
@@ -1716,15 +1716,15 @@ export const FX_PEGS: {
 	},
 	{
 		id: 'MAF',
-		to: 'X-FRF-1795',
+		to: 'X-FRR',
 		ratio: 1,
 		years: [1921, 1949],
 		note: 'Derived from a fixed rate. One Moroccan franc was one French franc.',
 		cite: wiki('Moroccan franc', 'The Moroccan franc was equal in value to the French franc.')
 	},
 	{
-		id: 'X-DZF-1848',
-		to: 'X-FRF-1795',
+		id: 'X-DZR',
+		to: 'X-FRR',
 		ratio: 1,
 		years: [1900, 1949],
 		note: 'Derived from a fixed rate. One Algerian franc was one French franc.',
@@ -1809,7 +1809,7 @@ export const FX_PEGS: {
 		cite: wiki('Jamaican pound', 'always equal to the pound sterling.')
 	},
 	{
-		id: 'X-BWAP',
+		id: 'X-XWP',
 		to: 'GBP',
 		ratio: 1,
 		years: [1912, 1947],
@@ -1861,7 +1861,7 @@ export const FX_PEGS: {
 	},
 	...(
 		[
-			['X-ZWL-2009', 250, 'Z$250 to $1 USD for 2009-issued notes'],
+			['X-ZWF', 250, 'Z$250 to $1 USD for 2009-issued notes'],
 			['ZWR', 250e12, 'Z$250 trillion to $1 USD for 2008-issued notes']
 		] as const
 	).map(([id, ratio, quote]) => ({
@@ -2260,7 +2260,7 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			])
 		},
 		{
-			ids: ['X-SYP-1948'],
+			ids: ['X-SYL'],
 			from: 1961,
 			to: 1989,
 			cite: wiki('Syrian pound', [

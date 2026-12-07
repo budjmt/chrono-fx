@@ -429,7 +429,7 @@ function planUnits(
 const UNIT_FIXES: Record<string, Record<string, CurrencyId>> = {
 	// BIS labels Sierra Leone's series SLL, but the values match SLE (as WB's do).
 	// Its label SYP is the pound of before 2026, which had the same code.
-	'bis-fx': { SL: 'SLE', SY: 'X-SYP-1948' },
+	'bis-fx': { SL: 'SLE', SY: 'X-SYL' },
 	// WB's Turkmenistan series (1996–2001) is in TMM, not restated into TMT like most.
 	// Its Venezuelan series stops in 2017, still in VEF.
 	'wb-fx': { TM: 'TMM', VE: 'VEF' }
@@ -1568,7 +1568,7 @@ async function main() {
 		});
 
 	// The gold mark's last months, so that 1914 isn't taken from the Papiermark's.
-	addFx('X-GM', 1914, {
+	addFx('X-DEG', 1914, {
 		value: BERLIN_DOLLAR_GOLD_1914,
 		source: 'reichsamt-1925',
 		tier: 'B',
@@ -1578,7 +1578,7 @@ async function main() {
 	});
 	// The Papiermark's Berlin rate, the average price of a dollar (sources/germany.ts).
 	for (const [y, value] of Object.entries(BERLIN_DOLLAR))
-		addFx('X-PM', Number(y), {
+		addFx('X-DEP', Number(y), {
 			value,
 			source: 'reichsamt-1925',
 			tier: 'B',
@@ -1711,7 +1711,7 @@ async function main() {
 		if (l.informational) continue;
 		if (!from || !to || leftOut(from.issuers[0] ?? '', linkYear(l))) continue;
 		// The new money's first rate is for the months after these two had collapsed and ended.
-		if (l.from === 'X-RM' || l.from === 'X-HUP') continue;
+		if (l.from === 'X-DER' || l.from === 'X-HUP') continue;
 		const pts = fxPoints.get(l.from) ?? new Map();
 		for (let y = linkYear(l); y <= (from.validTo ?? linkYear(l)); y++) {
 			const t = to.get(y);

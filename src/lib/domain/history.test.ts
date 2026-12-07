@@ -68,11 +68,11 @@ describe('series anchors (sparse data)', () => {
 			hub: 'XAG',
 			anchors: [
 				{ year: 1300, span: 0, value: 40, tier: 'C', source: 0 },
-				{ year: 1400, span: 10, value: 2, tier: 'C', source: 0, hub: 'X-SOLIDUS' }
+				{ year: 1400, span: 10, value: 2, tier: 'C', source: 0, hub: 'X-XRS' }
 			]
 		};
 		expect(hubAt(mixed, 1300)).toBe('XAG');
-		expect(hubAt(mixed, 1400)).toBe('X-SOLIDUS');
+		expect(hubAt(mixed, 1400)).toBe('X-XRS');
 		expect(anchorAt(mixed, 1345)).toBeUndefined();
 		expect(hubAt(mixed, 1345)).toBe('XAG'); // no value: the series' hub
 		expect(hubAt(mixed, 1500)).toBe('USD'); // yearly values are per dollar

@@ -684,14 +684,14 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 		subdivision: TWELVE,
 		cite: wiki('Nigerian pound', 'The pound was subdivided into 20 shillings, each of 12 pence')
 	},
-	'X-BWAP': {
+	'X-XWP': {
 		subdivision: TWELVE,
 		cite: wiki(
 			'British West African pound',
 			'It was equal to one pound sterling and was similarly subdivided into 20 shillings, each of 12 pence.'
 		)
 	},
-	'X-GHP': {
+	'X-GHN': {
 		subdivision: TWELVE,
 		cite: wiki('Ghanaian pound', 'It was subdivided into 20 shillings, each of 12 pence.')
 	},
@@ -885,31 +885,31 @@ export const ARTICLES: Record<string, Citation> = {
 		"After the Free State's annexation by Belgium, the currency continued in the Belgian Congo."
 	),
 	'X-BSP': wiki('Bahamian pound', 'The pound was the currency of the Bahamas until 1966'),
-	'X-BWAP': wiki('British West African pound', 'The pound was the currency of British West Africa'),
-	'X-GM': wiki(
+	'X-XWP': wiki('British West African pound', 'The pound was the currency of British West Africa'),
+	'X-DEG': wiki(
 		'German mark (1871)',
 		'The Coinage Act of 9 July 1873 made the mark the unit of account of the Reich gold currency'
 	),
-	'X-PM': wiki('Papiermark', 'stopped issuing gold coins backed in marks in August 1914'),
-	'X-TWD-1946': wiki('Old Taiwan dollar', 'The Old Taiwan dollar was in use from 1946 to 1949'),
-	'X-CNY-1948': wiki(
+	'X-DEP': wiki('Papiermark', 'stopped issuing gold coins backed in marks in August 1914'),
+	'X-TWL': wiki('Old Taiwan dollar', 'The Old Taiwan dollar was in use from 1946 to 1949'),
+	'X-CNR': wiki(
 		'Renminbi',
 		"The renminbi was introduced by the People's Bank of China in December 1948"
 	),
-	'X-IDR-1946': wiki(
+	'X-IDP': wiki(
 		'Indonesian rupiah',
 		'The republican government introduced Oeang Republik Indonesia (ORI) in October 1946'
 	),
-	'X-MBBD': wiki(
+	'X-XMB': wiki(
 		'Malaya and British Borneo dollar',
 		'was the currency of Malaya, Singapore, Sarawak, North Borneo, Brunei and the Riau Archipelago from 1953 to 1967'
 	),
-	'X-BWID': wiki(
+	'X-XWD': wiki(
 		'British West Indies dollar',
 		'was the currency of British Guiana and the Eastern Caribbean territories of the British West Indies from 1949 to 1965'
 	),
 	'X-DZF': algerianFranc,
-	'X-DZF-1848': algerianFranc,
+	'X-DZR': algerianFranc,
 	'X-EAS': wiki(
 		'East African shilling',
 		'was the sterling unit of account in British-controlled areas of East Africa from 1921 until 1969'
@@ -918,15 +918,12 @@ export const ARTICLES: Record<string, Citation> = {
 		'European Unit of Account',
 		'was a unit of account most notably used in the European Communities from 1975 to 1979'
 	),
-	'X-FIM-1860': wiki(
-		'Finnish markka',
-		'was the currency of Finland from 1860 until 28 February 2002'
-	),
-	'X-FRF-1795': wiki('French franc', 'It was reintroduced (in decimal form) in 1795.'),
-	'X-GHC-1965': wiki('Ghanaian cedi', 'The African name Cedi (1965–1967) was introduced'),
-	'X-GHP': wiki('Ghanaian pound', 'The pound was the currency of Ghana between 1958 and 1965.'),
+	'X-FIR': wiki('Finnish markka', 'was the currency of Finland from 1860 until 28 February 2002'),
+	'X-FRR': wiki('French franc', 'It was reintroduced (in decimal form) in 1795.'),
+	'X-GHD': wiki('Ghanaian cedi', 'The African name Cedi (1965–1967) was introduced'),
+	'X-GHN': wiki('Ghanaian pound', 'The pound was the currency of Ghana between 1958 and 1965.'),
 	'X-GMP': wiki('Gambian pound', 'was the currency of The Gambia between 1965 and 1971'),
-	'X-GRD-1944': wiki(
+	'X-GRC': wiki(
 		'Modern drachma',
 		'was the official currency of modern Greece from 1832 until its adoption of the euro in 2002'
 	),
@@ -945,7 +942,7 @@ export const ARTICLES: Record<string, Citation> = {
 		'Hungarian pengő',
 		'was the currency of Hungary between 1 January 1927, when it replaced the korona, and 31 July 1946, when it was replaced by the forint'
 	),
-	'X-RM': wiki('Reichsmark', 'was the currency of Germany from 1924'),
+	'X-DER': wiki('Reichsmark', 'was the currency of Germany from 1924'),
 	'X-PTR': wiki(
 		'Portuguese real',
 		'was the unit of currency of Portugal and the Portuguese Empire from around 1430 until 1911'
@@ -962,7 +959,7 @@ export const ARTICLES: Record<string, Citation> = {
 		'Austrian krone',
 		'after the dissolution of the Austro-Hungarian Empire (1919) until the introduction of the Austrian schilling (1925)'
 	),
-	'X-ATS-1925': wiki(
+	'X-ATC': wiki(
 		'Austrian schilling',
 		'was a currency of Austria from 1925 to 1938 and from 1945 to 2002'
 	),
@@ -1001,16 +998,16 @@ export const ARTICLES: Record<string, Citation> = {
 		'Yugoslav dinar in Serbia and Montenegro',
 		'Yugoslavia re-denominated the dinar for the fifth time on 1 January 1994'
 	),
-	'X-VES-2018': wiki(
+	'X-VEL': wiki(
 		'Venezuelan bolívar',
 		'On 20 August 2018, the Maduro government launched the new sovereign bolívar currency, with Bs.S 1 worth Bs.F 100,000.'
 	),
-	'X-SYP-1948': wiki(
+	'X-SYL': wiki(
 		'Syrian pound',
 		'In August 2025, it was announced that the Syrian government would revalue the currency by removing two zeros and issuing new banknotes by December.'
 	),
 	'X-ZWN': zimDollar,
-	'X-ZWL-2009': zimDollar,
+	'X-ZWF': zimDollar,
 	'X-USD-ZW': zimDollar,
 	ZWD: zimDollar,
 	ZWR: zimDollar,
@@ -1088,7 +1085,7 @@ export const CURRENCY_IMAGES: Record<
 		shape: 'note',
 		alt: '100 trillion dollars note, January 2009'
 	},
-	'X-ZWL-2009': {
+	'X-ZWF': {
 		file: 'Zimbabwe fourth dollar - $100 Obverse (2009).jpg',
 		shape: 'note',
 		alt: '100 dollars note, February 2009'
@@ -1099,7 +1096,7 @@ export const CURRENCY_IMAGES: Record<
 		crop: 'top',
 		alt: '5 pounds note, 1954'
 	},
-	'X-FRF-1795': {
+	'X-FRR': {
 		file: 'France. 5 francs coin, 1795-1796, First Republic.jpg',
 		shape: 'coin',
 		crop: 'left',
@@ -1111,7 +1108,7 @@ export const CURRENCY_IMAGES: Record<
 		shape: 'coin',
 		alt: '1 penny coin, 1940'
 	},
-	'X-RM': { file: '1 Reichsmark 1925 VS.jpg', shape: 'coin', alt: '1 Reichsmark coin, 1925' },
+	'X-DER': { file: '1 Reichsmark 1925 VS.jpg', shape: 'coin', alt: '1 Reichsmark coin, 1925' },
 	'X-ZAP': { file: 'South African Pound.jpg', shape: 'note', alt: '1 pound note' },
 	// Its only other picture is a collage of several notes, fanned out.
 	ZWL: {
@@ -1129,42 +1126,42 @@ export const CURRENCY_IMAGES: Record<
 	// Units before banknotes, and without a flag: one coin of the unit, or of its system, from its
 	// own era. Museum and auction photographs (the Met, the BnF, CNG, the Portable Antiquities Scheme).
 	// The anonymous Roma and Dioscuri type, the denarius's first.
-	'X-DENARIUS': {
+	'X-XRD': {
 		file: 'Caecidius Noctua, denarius, 194-190 BC, RRC 135-1.jpg',
 		shape: 'coin',
 		crop: 'left',
 		alt: 'Denarius with the head of Roma, 194–190 BCE'
 	},
-	'X-SOLIDUS': {
+	'X-XRS': {
 		file: 'Gold Solidus of Justinian I (527–65) MET DP100644.jpg',
 		shape: 'coin',
 		alt: 'Gold solidus of Justinian I, 527–565'
 	},
-	'X-DRACHMA': {
+	'X-XAR': {
 		file: '001-athens-drachm-1.jpg',
 		shape: 'coin',
 		crop: 'left',
 		alt: 'Athenian drachm with the head of Athena, 449–420 BCE'
 	},
-	'X-DENIER': {
+	'X-XFD': {
 		file: 'Charlemagne denier Mayence 812 814.jpg',
 		shape: 'coin',
 		alt: 'Denier of Charlemagne, Mainz, 812–814'
 	},
 	// Offa's, from about 765: the first English pennies.
-	'X-PENNY': {
+	'X-XEP': {
 		file: 'Offa, King of Mercia, silver penny; (obverse).png',
 		shape: 'coin',
 		alt: 'Silver penny of Offa of Mercia'
 	},
-	'X-DUCAT': {
+	'X-XVD': {
 		file: 'Venezia Ducato 1400.jpg',
 		shape: 'coin',
 		crop: 'left',
 		alt: 'Gold ducat of Doge Michele Steno, 1400–1413'
 	},
 	// A unit of account: the gros tournois was worth a sou (12 deniers) of it when first struck.
-	'X-LIVRE': {
+	'X-XLT': {
 		file: 'Louis IX Gros Tournois 1266-1270.jpg',
 		shape: 'coin',
 		// Inside the display's clips, which hold it at either side.
@@ -1172,7 +1169,7 @@ export const CURRENCY_IMAGES: Record<
 		alt: 'Gros tournois of Louis IX, 1266–1270'
 	},
 	// The pillars side: the pillars of Hercules, the likely origin of the $ sign.
-	'X-SPDOLLAR': {
+	'X-XSD': {
 		file: '8 Reales Carlos III 1763 MM.png',
 		shape: 'coin',
 		crop: 'left',
@@ -1192,18 +1189,18 @@ export const CURRENCY_IMAGES: Record<
 	// Units that were never coins or notes. Babylon weighed its silver: a shekel was a weight.
 	// The Met's 1980.324.2: Mesopotamia, late 3rd–early 2nd millennium BCE, 2,470 g (about five
 	// minas). In profile on a plain ground, it reads as a duck even at icon size.
-	'X-SHEKEL': {
+	'X-XBS': {
 		file: 'Weight in the shape of a duck MET me 1980 324 2.jpg',
 		shape: 'object',
 		crop: { x: 0.04, y: 0.15, width: 0.94, height: 0.75 },
 		alt: 'Duck-shaped stone weight, Mesopotamia, about 2000 BCE'
 	},
-	'X-BARLEY': {
+	'X-XBL': {
 		file: 'Hordeum vulgare f. hexastichon, ripe ear.jpg',
 		shape: 'object',
 		alt: 'Ripe ear of six-row barley'
 	},
-	'X-WHEAT': {
+	'X-XWT': {
 		file: 'Wheat close-up.JPG',
 		shape: 'object',
 		crop: { x: 0.3, y: 0.22, width: 0.6, height: 0.45 },
@@ -1211,7 +1208,7 @@ export const CURRENCY_IMAGES: Record<
 	},
 	XAU: { file: 'Gold1oz.jpg', shape: 'object', alt: 'One troy ounce gold bar' },
 	XAG: { file: 'Silver Bar 01.jpg', shape: 'object', alt: '5 kg silver bar' },
-	'X-WAGE': {
+	'X-XWG': {
 		file: 'Mednyánszky, László - Day Labourer.jpg',
 		shape: 'object',
 		crop: { x: 0, y: 0.05, width: 1, height: 0.6 },
@@ -1230,7 +1227,7 @@ export const GALLERY_IMAGES: Record<
 > = {
 	// Babylon weighed its silver; coins came only with the Persians, and stayed rare there. The
 	// Persian siglos (Greek for shekel) and the silver struck at Babylon itself after 331 BCE.
-	'X-SHEKEL': [
+	'X-XBS': [
 		{
 			file: 'PERSIA, Alexandrine Empire. Mazaios. Satrap of Babylon, circa 331-328 BC.jpg',
 			shape: 'coin',
@@ -1439,7 +1436,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'بنزين 95 195 ل.س جديدة / لتر'
 		)
 	},
-	'X-SYP-1948': {
+	'X-SYL': {
 		position: 'after',
 		space: true,
 		cite: read(
@@ -1556,7 +1553,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'millones de soles oro (S/. 428,011’)'
 		)
 	},
-	'X-CNY-1948': {
+	'X-CNR': {
 		position: 'after',
 		space: false,
 		cite: read(
@@ -1832,7 +1829,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'In Indonesian writing, the symbol has no full stop or intervening space'
 		])
 	},
-	'X-IDR-1946': {
+	'X-IDP': {
 		position: 'before',
 		space: false,
 		cite: wiki('Indonesian rupiah', [
@@ -1841,7 +1838,7 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		])
 	},
 	// Written the French way, not as CLDR's Arabic patterns for today's countries have it.
-	'X-DZF-1848': {
+	'X-DZR': {
 		position: 'after',
 		space: true,
 		cite: wiki('Algerian franc', 'It was equivalent to the French franc')
@@ -1961,15 +1958,15 @@ export const CITED_SYMBOLS: Record<
 	{ symbol: string; cite: Citation; also?: Citation; note?: string }
 > = {
 	// Ancient units' own signs, as encoded in Unicode.
-	'X-DENARIUS': {
+	'X-XRD': {
 		symbol: '𐆖',
 		cite: wiki('Denarius', [
 			'symbol: 𐆖',
 			'a numeral monogram that appeared on the obverse in the Republican period'
 		])
 	},
-	'X-LIVRE': { symbol: '₶', cite: wiki('Livre tournois', 'abbreviation: ₶ or £') },
-	'X-DRACHMA': {
+	'X-XLT': { symbol: '₶', cite: wiki('Livre tournois', 'abbreviation: ₶ or £') },
+	'X-XAR': {
 		symbol: '𐅻',
 		cite: read(
 			'The Unicode Standard, code chart “Ancient Greek Numbers” (U+10140–1018F)',
@@ -1979,7 +1976,7 @@ export const CITED_SYMBOLS: Record<
 		note: 'The sign for drachmas in the acrophonic numerals of Attic inscriptions.'
 	},
 	// The solidus's Greek name: nomisma.
-	'X-SOLIDUS': {
+	'X-XRS': {
 		symbol: '𐆎',
 		cite: read(
 			'The Unicode Standard, code chart “Ancient Greek Numbers” (U+10140–1018F)',
@@ -1989,7 +1986,7 @@ export const CITED_SYMBOLS: Record<
 		also: wiki('Solidus (coin)', "The solidus (Latin 'solid'; pl.: solidi) or nomisma")
 	},
 	// The logogram Babylonian scribes wrote for the shekel (Sumerian gín, Akkadian šiqlu).
-	'X-SHEKEL': {
+	'X-XBS': {
 		symbol: '𒂆',
 		cite: read(
 			'ePSD2 (electronic Pennsylvania Sumerian Dictionary), “giŋ [unit]”',
@@ -2002,9 +1999,9 @@ export const CITED_SYMBOLS: Record<
 	// The metals' signs since antiquity: the Sun's for gold, the Moon's for silver.
 	XAU: { symbol: '☉', cite: wiki('Alchemical symbol', 'Gold, corresponding with the Sun ☉') },
 	XAG: { symbol: '☽', cite: wiki('Alchemical symbol', 'Silver, corresponding with the Moon ☽') },
-	'X-GM': { symbol: 'ℳ', cite: wiki('German mark (1871)', 'sign: ℳ\uFE01') },
-	'X-PM': { symbol: 'ℳ', cite: wiki('Papiermark', 'sign: ℳ\uFE01') },
-	'X-CNY-1948': {
+	'X-DEG': { symbol: 'ℳ', cite: wiki('German mark (1871)', 'sign: ℳ\uFE01') },
+	'X-DEP': { symbol: 'ℳ', cite: wiki('Papiermark', 'sign: ℳ\uFE01') },
+	'X-CNR': {
 		symbol: '元',
 		cite: read(
 			'People’s Daily (人民日报), 15 March 1950 (transcription)',
@@ -2014,7 +2011,7 @@ export const CITED_SYMBOLS: Record<
 		also: wiki('Renminbi', 'The currency symbol for the yuan unit is ¥'),
 		note: 'People’s Daily and the 1955 State Council order write 元 (yuan) after the amount, usually in Chinese numerals; ¥ for the renminbi came later.'
 	},
-	'X-IDR-1946': {
+	'X-IDP': {
 		symbol: 'Rp',
 		cite: wiki('Indonesian rupiah', 'Its symbol, Rp, is placed before the amount.')
 	},
@@ -2136,7 +2133,7 @@ export const CITED_SYMBOLS: Record<
 		symbol: 'TL',
 		cite: wiki('Turkish lira', 'a peg of TL 2.8 = US$1 was adopted in 1946')
 	},
-	'X-FIM-1860': {
+	'X-FIR': {
 		symbol: 'mk',
 		cite: wiki(
 			'Finnish markka',
@@ -2343,7 +2340,7 @@ export const CITED_SYMBOLS: Record<
 			'بنزين 95 195 ل.س جديدة / لتر'
 		)
 	},
-	'X-SYP-1948': {
+	'X-SYL': {
 		symbol: 'ل.س',
 		cite: read(
 			'Athr Press, on the new Syrian banknotes',
@@ -2654,7 +2651,7 @@ const RHODESIA_1968: FlagEra = {
 export const FLAG_ERAS: Record<string, FlagEra[]> = {
 	// Not the Weimar tricolour, which is today's flag (the Deutsche Mark's), nor the swastika flag
 	// (EXCLUDED_FLAG_FILES): the black-white-red tricolour, a national flag again from 1933.
-	'X-RM': [
+	'X-DER': [
 		{
 			file: 'Flag of Germany (1933–1935).svg',
 			of: 'Germany',
@@ -2992,7 +2989,7 @@ export const FLAG_ERAS: Record<string, FlagEra[]> = {
 			)
 		}
 	],
-	'X-DZF-1848': [
+	'X-DZR': [
 		{
 			file: 'Flag of France.svg',
 			of: 'France',
@@ -3086,7 +3083,7 @@ export const FLAG_ERAS: Record<string, FlagEra[]> = {
 			)
 		}
 	],
-	'X-BWID': [
+	'X-XWD': [
 		{
 			file: 'Flag of the West Indies Federation.svg',
 			of: 'the West Indies Federation',

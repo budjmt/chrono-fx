@@ -3,7 +3,7 @@
  * Everything in `lib/domain` is pure and framework-free.
  */
 
-/** ISO 4217 code where available, else a namespaced id such as "X-LIVRE-TOURNOIS". */
+/** ISO 4217 code where available, else a namespaced id such as "X-XLT" (the livre tournois). */
 export type CurrencyId = string;
 export type Year = number;
 export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
@@ -316,7 +316,7 @@ export interface SeriesAnchor {
 	note?: number;
 	/**
 	 * What this point is quoted in, where it differs from the series' `hub`: Byzantine wheat
-	 * prices are in gold coins (`X-SOLIDUS`), Egypt's in silver. Points in different hubs are
+	 * prices are in gold coins (`X-XRS`), Egypt's in silver. Points in different hubs are
 	 * never joined.
 	 */
 	hub?: CurrencyId;

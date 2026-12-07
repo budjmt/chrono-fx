@@ -34,7 +34,7 @@ describe('months on offer', () => {
 		s.setYear('from', 2010);
 		expect(s.monthsOn('from')).toEqual([]);
 		// The German index starts in February 1920.
-		const de = make('from=X-PM&fromYear=1920&to=USD&method=supported');
+		const de = make('from=X-DEP&fromYear=1920&to=USD&method=supported');
 		expect(de.monthsOn('from')).toHaveLength(11);
 		expect(de.monthTiers('from')!.slice(0, 2)).toEqual([null, 'B']);
 	});
@@ -109,7 +109,7 @@ describe('months on offer', () => {
 
 describe('days on offer', () => {
 	it('only where the dollar was quoted', () => {
-		const s = make('from=X-PM&fromYear=1923-11&to=USD');
+		const s = make('from=X-DEP&fromYear=1923-11&to=USD');
 		// Sundays.
 		for (const d of [4, 11, 18, 25]) expect(s.daysOn('from')).not.toContain(d);
 		expect(s.dayTiers('from')).toHaveLength(30);
@@ -121,7 +121,7 @@ describe('days on offer', () => {
 	});
 
 	it('count, travel in links, swap, and are forgotten with the month', () => {
-		const s = make('from=X-PM&fromYear=1923-11-15&to=USD&amount=2520000000000');
+		const s = make('from=X-DEP&fromYear=1923-11-15&to=USD&amount=2520000000000');
 		expect(s.pin('from')).toEqual({ year: 1923, month: 11, day: 15 });
 		expect(s.toSearchParams().get('fromYear')).toBe('1923-11-15');
 		const day = s.result;
@@ -187,7 +187,7 @@ describe('loading the months', () => {
 	});
 
 	it('says when a link’s day has no rate', async () => {
-		const { s } = await session('from=X-PM&fromYear=1923-11-18&to=USD', () =>
+		const { s } = await session('from=X-DEP&fromYear=1923-11-18&to=USD', () =>
 			Promise.resolve(monthly)
 		);
 		expect(s.linkProblems.map((p) => p.kind)).toEqual(['no-day']);

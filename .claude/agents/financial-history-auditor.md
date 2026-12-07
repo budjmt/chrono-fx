@@ -88,7 +88,7 @@ Return a single report, most severe first. For each finding:
 
 - **Severity:** Critical (wrong numbers shown to users), Major (wrong or unsupported citation or
   tier, misleading text), Minor (imprecision, weaker-than-available source), Note.
-- **Where:** file and line, data key (e.g. `fx.X-RHP[1966]`, lineage `X-BWID→TTD`), or UI screen
+- **Where:** file and line, data key (e.g. `fx.X-RHP[1966]`, lineage `X-XWD→TTD`), or UI screen
   and URL query.
 - **Claim vs evidence:** what the app says, what the source says (quote it, with page or table),
   and how you verified it.

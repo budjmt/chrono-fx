@@ -215,7 +215,7 @@
 		"note": ""
 	},
 	{
-		"id": "flag:X-BWID:Flag of the West Indies Federation.svg",
+		"id": "flag:X-XWD:Flag of the West Indies Federation.svg",
 		"verdict": "ok",
 		"note": ""
 	},
@@ -230,7 +230,7 @@
 		"note": ""
 	},
 	{
-		"id": "flag:X-DZF-1848:Flag of France.svg",
+		"id": "flag:X-DZR:Flag of France.svg",
 		"verdict": "ok",
 		"note": ""
 	},
@@ -1825,97 +1825,97 @@
 		"note": ""
 	},
 	{
-		"id": "note:X-DZF-1848:AlgeriaP91-5Francs-1942 b.jpg",
+		"id": "note:X-DZR:AlgeriaP91-5Francs-1942 b.jpg",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-DZF-1848:Billet de 100 francs recto 1911.jpg",
+		"id": "note:X-DZR:Billet de 100 francs recto 1911.jpg",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-FIM-1860:100 markkaa - People's Commissariat (1909 - issued Jan-May 1918) Westnorfolk-2004 02.jpg",
+		"id": "note:X-FIR:100 markkaa - People's Commissariat (1909 - issued Jan-May 1918) Westnorfolk-2004 02.jpg",
 		"verdict": "ok",
 		"note": "A 1909-type note; the Commons page says this one was issued in 1918 by the People's Delegation."
 	},
 	{
-		"id": "note:X-FRF-1795:La Rochelle-1920-monnaie de nécessité-1 franc-recto.jpg",
+		"id": "note:X-FRR:La Rochelle-1920-monnaie de nécessité-1 franc-recto.jpg",
 		"verdict": "wrong",
 		"note": "Local emergency scrip of the La Rochelle Chamber of Commerce (September 1920), not a national French franc note."
 	},
 	{
-		"id": "note:X-FRF-1795:Billet de 2 francs.jpg",
+		"id": "note:X-FRR:Billet de 2 francs.jpg",
 		"verdict": "ok",
 		"note": "Allied supplementary franc note of 1944; both sides in one image."
 	},
 	{
-		"id": "note:X-FRF-1795:France 5 Francs-1922.jpg",
+		"id": "note:X-FRR:France 5 Francs-1922.jpg",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-FRF-1795:Billet de 10 francs.jpg",
+		"id": "note:X-FRR:Billet de 10 francs.jpg",
 		"verdict": "ok",
 		"note": "Allied supplementary franc note of 1944; both sides in one image."
 	},
 	{
-		"id": "note:X-FRF-1795:Recto d'un billet de 20 francs de 1942.JPG",
+		"id": "note:X-FRR:Recto d'un billet de 20 francs de 1942.JPG",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-FRF-1795:FRA-A83a-Mandats Territoriaux-25 Francs (1796).jpg",
+		"id": "note:X-FRR:FRA-A83a-Mandats Territoriaux-25 Francs (1796).jpg",
 		"verdict": "ok",
 		"note": "\"Promesse de mandat territorial\" (1796): short-lived revolutionary paper valued in francs, not a typical franc note."
 	},
 	{
-		"id": "note:X-FRF-1795:Billet 50 francs recto.jpg",
+		"id": "note:X-FRR:Billet 50 francs recto.jpg",
 		"verdict": "ok",
 		"note": "Allied supplementary franc note of 1944, not a Banque de France note."
 	},
 	{
-		"id": "note:X-FRF-1795:Recto d'un billet de 100 francs de 1946.JPG",
+		"id": "note:X-FRR:Recto d'un billet de 100 francs de 1946.JPG",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-FRF-1795:FRA-A85b-Mandats Territoriaux-250 Francs (1796).jpg",
+		"id": "note:X-FRR:FRA-A85b-Mandats Territoriaux-250 Francs (1796).jpg",
 		"verdict": "ok",
 		"note": "\"Promesse de mandat territorial\" (1796): short-lived revolutionary paper valued in francs, not a typical franc note."
 	},
 	{
-		"id": "note:X-FRF-1795:France 300 Francs-1938-2.jpg",
+		"id": "note:X-FRR:France 300 Francs-1938-2.jpg",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-FRF-1795:France 500 francs 1817.jpg",
+		"id": "note:X-FRR:France 500 francs 1817.jpg",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-FRF-1795:France 1000 francs bleu A.jpg",
+		"id": "note:X-FRR:France 1000 francs bleu A.jpg",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-FRF-1795:France 5000 Francs-1939-2.jpg",
+		"id": "note:X-FRR:France 5000 Francs-1939-2.jpg",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-FRF-1795:France 10000 francs Bonaparte 01.jpg",
+		"id": "note:X-FRR:France 10000 francs Bonaparte 01.jpg",
 		"verdict": "ok",
 		"note": "Dated 2-11-1956, not 1942 as in \"Issue year\"."
 	},
 	{
-		"id": "note:X-GRD-1944:Konstantinos Kanaris 100 Drachma Front.png",
+		"id": "note:X-GRC:Konstantinos Kanaris 100 Drachma Front.png",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-GRD-1944:5.000.000 drachmas, 1944 (3543707844).jpg",
+		"id": "note:X-GRC:5.000.000 drachmas, 1944 (3543707844).jpg",
 		"verdict": "wrong",
 		"note": "Inflation note of the old drachma (before the reform of November 1944, 50 billion old = 1 new), not the 1944-53 drachma; it is also an exhibit photo with its label."
 	},
@@ -1925,22 +1925,22 @@
 		"note": ""
 	},
 	{
-		"id": "note:X-RM:German Banknote 10 Reichsmark 1929, obverse.jpg",
+		"id": "note:X-DER:German Banknote 10 Reichsmark 1929, obverse.jpg",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-RM:Elsbeth Binsenstock @ Banknote 20 Reichsmark 1924.jpg",
+		"id": "note:X-DER:Elsbeth Binsenstock @ Banknote 20 Reichsmark 1924.jpg",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "note:X-RM:50 Reichsmark 1938-1945--avers.jpg",
+		"id": "note:X-DER:50 Reichsmark 1938-1945--avers.jpg",
 		"verdict": "ok",
 		"note": "A Reichskreditkassen note, made for German-occupied territories; valued in Reichsmark but not a Reichsbank note."
 	},
 	{
-		"id": "note:X-RM:100 Reichsmark banknote.jpg",
+		"id": "note:X-DER:100 Reichsmark banknote.jpg",
 		"verdict": "ok",
 		"note": "Shows the reverse of the 1935 type; 1948 is not its issue year."
 	},
@@ -4600,67 +4600,67 @@
 		"note": ""
 	},
 	{
-		"id": "coin:X-FIM-1860:1 penni 1909, Grand Duchy of Finland (obverse).jpg",
+		"id": "coin:X-FIR:1 penni 1909, Grand Duchy of Finland (obverse).jpg",
 		"verdict": "ok",
 		"note": "Shows the side without the value."
 	},
 	{
-		"id": "coin:X-FIM-1860:Kansan5penniä.jpg",
+		"id": "coin:X-FIR:Kansan5penniä.jpg",
 		"verdict": "ok",
 		"note": "Coinage of the Finnish People's Delegation in the 1918 civil war, shown in a holder; not a regular issue."
 	},
 	{
-		"id": "coin:X-FIM-1860:10 penni 1915, Grand Duchy of Finland (obverse).jpg",
+		"id": "coin:X-FIR:10 penni 1915, Grand Duchy of Finland (obverse).jpg",
 		"verdict": "ok",
 		"note": "Shows the side without the value."
 	},
 	{
-		"id": "coin:X-FIM-1860:25 penniä.jpg",
+		"id": "coin:X-FIR:25 penniä.jpg",
 		"verdict": "ok",
 		"note": "Small in the frame."
 	},
 	{
-		"id": "coin:X-FIM-1860:2 Markkaa of Grand Duchy of Finland 1908.png",
+		"id": "coin:X-FIR:2 Markkaa of Grand Duchy of Finland 1908.png",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "coin:X-FIM-1860:5 markkaa 1955 achter 300.JPG",
+		"id": "coin:X-FIR:5 markkaa 1955 achter 300.JPG",
 		"verdict": "ok",
 		"note": "Shows the side without the value."
 	},
 	{
-		"id": "coin:X-FIM-1860:1879 Finnland 10 Markkaa.JPG",
+		"id": "coin:X-FIR:1879 Finnland 10 Markkaa.JPG",
 		"verdict": "ok",
 		"note": ""
 	},
 	{
-		"id": "coin:X-GHC-1965:1 cedi (1965).jpg",
+		"id": "coin:X-GHD:1 cedi (1965).jpg",
 		"verdict": "wrong",
 		"note": "A banknote (1 cedi, both sides) filed as a coin."
 	},
 	{
-		"id": "coin:X-GHC-1965:5 cedis (1965).jpg",
+		"id": "coin:X-GHD:5 cedis (1965).jpg",
 		"verdict": "wrong",
 		"note": "A banknote (both sides) filed as a coin."
 	},
 	{
-		"id": "coin:X-GHC-1965:10 cedis (1965).jpg",
+		"id": "coin:X-GHD:10 cedis (1965).jpg",
 		"verdict": "wrong",
 		"note": "A banknote (both sides) filed as a coin."
 	},
 	{
-		"id": "coin:X-GHC-1965:50 cedis (1965).jpg",
+		"id": "coin:X-GHD:50 cedis (1965).jpg",
 		"verdict": "wrong",
 		"note": "A banknote (both sides) filed as a coin."
 	},
 	{
-		"id": "coin:X-GHC-1965:100 cedis (1965).jpg",
+		"id": "coin:X-GHD:100 cedis (1965).jpg",
 		"verdict": "wrong",
 		"note": "A banknote (both sides) filed as a coin."
 	},
 	{
-		"id": "coin:X-GHC-1965:1000 cedis (1965).jpg",
+		"id": "coin:X-GHD:1000 cedis (1965).jpg",
 		"verdict": "wrong",
 		"note": "A banknote (both sides) filed as a coin."
 	},

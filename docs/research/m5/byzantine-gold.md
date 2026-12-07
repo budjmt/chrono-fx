@@ -132,7 +132,7 @@ Iraq, 8th c.: "wheat was sold for the equivalent of 1⁄65 nomisma per modios" (
 Cross-check (derived): 10–12 nomismata a year at 12 modioi a nomisma is 120–144 modioi = **20–25 hl of wheat a year**,
 against the military ration of "30 modioi wheat" a year (Table 20, p. 870). Consistent.
 
-### C. Gold coin: weight and fineness, 491–1350 (to extend `X-SOLIDUS` and run on to the hyperpyron)
+### C. Gold coin: weight and fineness, 491–1350 (to extend `X-XRS` and run on to the hyperpyron)
 
 | Years       | Figure (verbatim)                                                                                                                                                         | Source + page                                                                                                                                                                              | Tier                    |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- |

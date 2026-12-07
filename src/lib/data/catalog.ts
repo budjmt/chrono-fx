@@ -32,7 +32,7 @@ export function normalize(s: string): string {
 		.trim();
 }
 
-/** Code to show: namespaced pre-ISO ids lose their "X-" prefix (X-RM → RM). */
+/** Code to show: namespaced pre-ISO ids lose their "X-" prefix (X-DER → DER). */
 export function displayCode(id: CurrencyId): string {
 	return id.startsWith('X-') ? id.slice(2) : id;
 }

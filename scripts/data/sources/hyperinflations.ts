@@ -256,7 +256,7 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		economy: 'DE',
 		years: [1920, 1923],
 		prices: { source: 'reichsamt-1925', values: REICH_COST_OF_LIVING, tier: () => 'B' },
-		rates: [{ currency: 'X-PM', source: 'reichsamt-1925', values: BERLIN_MONTHS, tier: 'B' }]
+		rates: [{ currency: 'X-DEP', source: 'reichsamt-1925', values: BERLIN_MONTHS, tier: 'B' }]
 	},
 	{
 		economy: 'YU',

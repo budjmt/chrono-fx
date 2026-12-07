@@ -83,7 +83,7 @@
 	"coin:X-PTR:Silver 50 Reis of Jose I of Portugal (1750-1777AD). (FindID 993281).jpg": {
 		"year": null
 	},
-	"coin:X-RSD-1868:1 dinar RSD (1904-1915).png": {
+	"coin:X-RSN:1 dinar RSD (1904-1915).png": {
 		"year": 1915
 	},
 	"coin:X-ZAP:2.5 Shilling South African Pound 1924.png": {
@@ -178,19 +178,19 @@
 		"value": 1.0,
 		"label": "5 lek (1 gold franc)"
 	},
-	"note:X-CLP-1817:10 PESOS SPECIMEN.JPG": {
+	"note:X-CLS:10 PESOS SPECIMEN.JPG": {
 		"year": null
 	},
-	"note:X-FRF-1795:France 10000 francs Bonaparte 01.jpg": {
+	"note:X-FRR:France 10000 francs Bonaparte 01.jpg": {
 		"year": 1956
 	},
-	"note:X-LTL-1922:LTU 2 Centas 1922.11 obv.jpg": {
+	"note:X-LTS:LTU 2 Centas 1922.11 obv.jpg": {
 		"label": "2 centų"
 	},
-	"note:X-RM:100 Reichsmark banknote.jpg": {
+	"note:X-DER:100 Reichsmark banknote.jpg": {
 		"year": 1935
 	},
-	"note:X-UYP-1862:1 Peso (Uruguay, 1896).jpg": {
+	"note:X-UYN:1 Peso (Uruguay, 1896).jpg": {
 		"year": null
 	}
 }

@@ -42,7 +42,8 @@ describe('CurrencyIndex.search (S1)', () => {
 	it.each([
 		['AUP', 'X-AUP'], // pre-ISO currencies by the code the list shows
 		['NZP', 'X-NZP'],
-		['RM', 'X-RM'],
+		['DER', 'X-DER'],
+		['Reichsmark', 'X-DER'],
 		['x-aup', 'X-AUP'],
 		['złoty', 'PLN'],
 		['円', 'JPY'],

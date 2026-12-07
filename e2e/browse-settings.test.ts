@@ -82,8 +82,8 @@ test.describe('browse dialog (S4–S5)', () => {
 		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('Rhodesian');
 		const rhd = dialog.getByRole('article', { name: 'Rhodesian Dollar' });
 		// Its successor is well past the cards drawn so far, whose heights are only estimated.
-		await rhd.getByRole('button', { name: 'ZWL-2009' }).click();
-		const zwl = dialog.locator('[data-id="X-ZWL-2009"]');
+		await rhd.getByRole('button', { name: 'ZWF' }).click();
+		const zwl = dialog.locator('[data-id="X-ZWF"]');
 		await expect(zwl).toBeFocused();
 		await expect(zwl).toBeInViewport({ ratio: 0.5 });
 	});
@@ -397,7 +397,7 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 			await audit(page, 'converter');
 
 			// Both sides on long tracks: their labelled years and drawn thumbs.
-			await ready(page, '/?from=GBP&fromYear=1450&to=DENARIUS&toYear=44BCE&amount=100');
+			await ready(page, '/?from=GBP&fromYear=1450&to=XRD&toYear=44BCE&amount=100');
 			await expect(page.locator('.pin').nth(1).locator('.tick').first()).toBeVisible();
 			await audit(page, 'long tracks');
 
@@ -406,7 +406,7 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 			await expect(page.getByRole('group', { name: 'Month for the source' })).toBeVisible();
 			await audit(page, 'months and shillings');
 
-			await ready(page, '/?from=X-PM&fromYear=1923-11-15&to=USD&amount=1000');
+			await ready(page, '/?from=X-DEP&fromYear=1923-11-15&to=USD&amount=1000');
 			await page.locator('.pin-slot summary').filter({ hasText: 'Month' }).click();
 			await page.locator('.pin-slot summary').filter({ hasText: 'Day' }).click();
 			await expect(page.getByRole('group', { name: 'Day for the source' })).toBeVisible();

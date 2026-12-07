@@ -272,7 +272,7 @@ test.describe('time dimension (M2)', () => {
 		await expect(side.locator('.by-day')).toHaveCount(0);
 
 		// Germany's has days too, from July 1922: marked on the slider, and in its months.
-		await page.goto('/?from=X-PM&fromYear=1922&to=USD&amount=100');
+		await page.goto('/?from=X-DEP&fromYear=1922&to=USD&amount=100');
 		await expect(side.locator('.spans .by-day')).toHaveCount(1);
 		await expect(side.getByRole('button', { name: 'Daily data: which years' })).toBeVisible();
 		await side.locator('summary').filter({ hasText: 'Month' }).click();
@@ -543,7 +543,7 @@ test.describe('months of high inflation (F11)', () => {
 	});
 
 	test.beforeEach(async ({ page }) => stubLiveRates(page));
-	const LINK = '/?from=X-PM&fromYear=1923&to=USD&toYear=1923&amount=1000000';
+	const LINK = '/?from=X-DEP&fromYear=1923&to=USD&toYear=1923&amount=1000000';
 	const open = async (page: Page, url: string) => {
 		await page.goto(url);
 		await page.waitForSelector('html[data-hydrated]');
@@ -743,8 +743,8 @@ test.describe('review fixes', () => {
 	});
 
 	test('resolves a pre-ISO code as shown, and finds it in search', async ({ page }) => {
-		await page.goto('/?from=RM&fromYear=1930&to=USD&amount=100');
-		await expect(page.getByRole('button', { name: /Source currency/ })).toContainText('RM');
+		await page.goto('/?from=DER&fromYear=1930&to=USD&amount=100');
+		await expect(page.getByRole('button', { name: /Source currency/ })).toContainText('DER');
 		await page.getByRole('button', { name: /Target currency/ }).click();
 		await page.getByRole('combobox', { name: 'Search currencies' }).fill('AUP');
 		await expect(page.getByRole('option').first()).toContainText('Australian pound');
@@ -827,7 +827,7 @@ test.describe('year sliders', () => {
 	});
 
 	test('tells a year before the common era', async ({ page }) => {
-		await page.goto('/?from=DENARIUS&fromYear=40CE&to=USD&amount=1');
+		await page.goto('/?from=XRD&fromYear=40CE&to=USD&amount=1');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 		const slider = sourceSlider(page);
 		await slider.focus();
@@ -877,7 +877,7 @@ test.describe('year sliders', () => {
 	});
 
 	test('a long run without data is squeezed, and drawn as cut short', async ({ page }) => {
-		await page.goto('/?from=DENARIUS&fromYear=40CE&to=USD&amount=1');
+		await page.goto('/?from=XRD&fromYear=40CE&to=USD&amount=1');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 		const pin = page.locator('.pin').first();
 		const gap = pin.locator('.band').last();
@@ -892,7 +892,7 @@ test.describe('year sliders', () => {
 	test('offers "In barley" for Babylonian money, and picks it where wheat has no price', async ({
 		page
 	}) => {
-		await page.goto('/?from=SHEKEL&fromYear=203BCE&to=USD&amount=1');
+		await page.goto('/?from=XBS&fromYear=203BCE&to=USD&amount=1');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 		const barley = page.getByRole('radio', { name: /^In barley/ });
 		await expect(barley).toBeVisible();

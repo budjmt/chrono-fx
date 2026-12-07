@@ -54,7 +54,7 @@ const CENTS_1929: (Row & { page: number })[] = [
 		from: 1921,
 		values: [1.978, 1.808, 1.661, 1.668]
 	},
-	{ id: 'X-NIC-1912', page: 231, from: 1921, values: [98, 98.6, 99, 99, 99, 99, 99.3, 100, 100] },
+	{ id: 'X-NIR', page: 231, from: 1921, values: [98, 98.6, 99, 99, 99, 99, 99.3, 100, 100] },
 	{
 		id: 'X-CNT',
 		page: 232,
@@ -63,11 +63,11 @@ const CENTS_1929: (Row & { page: number })[] = [
 	},
 	{ id: 'X-NIG', page: 232, from: 1921, values: [33.6, 38, 38.4, 37.3, 40.7, 40.4, 40.1] },
 	{ id: 'X-EEM', page: 233, from: 1921, values: [0.291, 0.294, 0.29] },
-	{ id: 'X-PLZ-1924', page: 234, from: 1924, values: [19.23, 17.7], weaker: { 1924: 'C' } },
-	{ id: 'X-CSK-1919', page: 234, from: 1921, values: [1.26, 2.41, 2.96, 2.95, 2.97, 2.96, 2.96] },
-	{ id: 'X-YUD-1920', page: 234, from: 1921, values: [2.37, 1.35, 1.07, 1.28, 1.71, 1.76, 1.76] },
+	{ id: 'X-PLL', page: 234, from: 1924, values: [19.23, 17.7], weaker: { 1924: 'C' } },
+	{ id: 'X-CSO', page: 234, from: 1921, values: [1.26, 2.41, 2.96, 2.95, 2.97, 2.96, 2.96] },
+	{ id: 'X-YUA', page: 234, from: 1921, values: [2.37, 1.35, 1.07, 1.28, 1.71, 1.76, 1.76] },
 	{
-		id: 'X-SUR-1924',
+		id: 'X-SUB',
 		page: 234,
 		from: 1924,
 		values: [506.1, 515.2, 515, 514.9, 515, 515].map((x) => x / 10),
@@ -115,7 +115,7 @@ const CENTS_1929: (Row & { page: number })[] = [
 /** US cents per unit, 1942/44 yearbook, p. 207. */
 const CENTS_1940: Row[] = [
 	{
-		id: 'X-CNY-1914',
+		id: 'X-CNU',
 		from: 1940,
 		values: [6, 5.31],
 		notes: { 1941: 'For part of the year.' },
@@ -153,7 +153,7 @@ const PERCENT: (Row & { page: string; parity: number })[] = [
 	// Older currencies (../older-currencies.ts).
 	{
 		// The table has the milréis, of 1,000 réis (11.96 cents).
-		id: 'X-BRR',
+		id: 'X-BRS',
 		page: '208',
 		parity: 0.01196,
 		from: 1935,
@@ -165,7 +165,7 @@ const PERCENT: (Row & { page: string; parity: number })[] = [
 		)
 	},
 	{
-		id: 'X-CLP-1817',
+		id: 'X-CLS',
 		page: '208',
 		parity: 12.17,
 		from: 1932,
@@ -177,7 +177,7 @@ const PERCENT: (Row & { page: string; parity: number })[] = [
 		)
 	},
 	{
-		id: 'X-UYP-1862',
+		id: 'X-UYN',
 		page: '209',
 		parity: 103.42,
 		from: 1932,
@@ -190,7 +190,7 @@ const PERCENT: (Row & { page: string; parity: number })[] = [
 		weaker: yearly(1932, 1944, 'C')
 	},
 	{
-		id: 'X-CNY-1914',
+		id: 'X-CNU',
 		page: '209',
 		parity: 41.76,
 		from: 1928,
@@ -208,7 +208,7 @@ const PERCENT: (Row & { page: string; parity: number })[] = [
 	},
 	{ id: 'X-IRQ', page: '209', parity: 8.931, from: 1928, values: [114.7, 100, 86.4, 64.7] },
 	{
-		id: 'X-LUF-1854',
+		id: 'X-LUR',
 		page: '211',
 		parity: 2.781,
 		from: 1928,
@@ -217,7 +217,7 @@ const PERCENT: (Row & { page: string; parity: number })[] = [
 		weaker: { 1940: 'C' }
 	},
 	{
-		id: 'X-ROL-1867',
+		id: 'X-ROE',
 		page: '211',
 		parity: 0.5982,
 		from: 1935,
@@ -230,14 +230,14 @@ const PERCENT: (Row & { page: string; parity: number })[] = [
 		weaker: yearly(1935, 1940, 'C')
 	},
 	{
-		id: 'X-CSK-1919',
+		id: 'X-CSO',
 		page: '211',
 		parity: 2.963,
 		from: 1928,
 		values: [100, 99.9, 100, 100, 100, 100.4, 85.4, 83.4, 80.1, 69.6, 69.1]
 	},
 	{
-		id: 'X-YUD-1920',
+		id: 'X-YUA',
 		page: '211',
 		parity: 1.7612,
 		from: 1928,
@@ -336,8 +336,8 @@ const FIXED: {
 			['NLG', 1941, 1944, 1 / 1.327, '1 gulden = 1.327 RM'],
 			['BEF', 1941, 1944, 12.5, '1 belga (5 francs) = 0.40 RM'],
 			['LUF', 1944, 1944, 10, '1 franc = 0.10 RM'],
-			['X-FRF-1795', 1941, 1944, 20, '1 franc = 0.05 RM'],
-			['X-RM', 1942, 1944, 1, 'its last official rate']
+			['X-FRR', 1941, 1944, 20, '1 franc = 0.05 RM'],
+			['X-DER', 1942, 1944, 1, 'its last official rate']
 		] as const
 	).map(([id, from, to, perMark, what]) => ({
 		id,
@@ -347,11 +347,11 @@ const FIXED: {
 		source: 'lon-fx-1942-44' as const,
 		page: '201–202',
 		what:
-			id === 'X-RM'
+			id === 'X-DER'
 				? 'The mark’s last official rate, 2.50 to the dollar. No one traded the two after 1941.'
 				: `${what}. ${OCCUPIED}`
 	})),
-	...(['X-DZF-1848', 'MAF'] as const).flatMap((id) => [
+	...(['X-DZR', 'MAF'] as const).flatMap((id) => [
 		{
 			id,
 			years: [1941, 1942] as [number, number],

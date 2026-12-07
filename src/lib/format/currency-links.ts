@@ -20,8 +20,8 @@ const NAMES: Record<CurrencyId, string[]> = {
 	CNY: ['renminbi'],
 	DEM: ['Deutsche Mark', 'Deutschmark', 'D-Mark'],
 	XEU: ['European Currency Unit'],
-	'X-GM': ['goldmark'],
-	'X-RM': ['Reichsmark']
+	'X-DEG': ['goldmark'],
+	'X-DER': ['Reichsmark']
 };
 
 /** Written in capitals, and read as nothing else here. */
@@ -66,7 +66,7 @@ const UNITS: Record<string, CurrencyId> = {
 	nakfa: 'ERN',
 	ngultrum: 'BTN',
 	ouguiya: 'MRU',
-	papiermark: 'X-PM',
+	papiermark: 'X-DEP',
 	pataca: 'MOP',
 	pengo: 'X-HUP',
 	pula: 'BWP',
@@ -147,7 +147,7 @@ export class CurrencyNames {
 		for (const c of all)
 			for (const id of [c.id, ...(c.eras ?? []).map((e) => e.id)]) {
 				const code = displayCode(id);
-				// Two letters of this app's own (RM, PM) mean other things in a text.
+				// Codes of this app's own that mean other things in a text are left out (NOT_CODES).
 				if (/^[A-Z]{3,}$/.test(code) && !NOT_CODES.has(code)) this.#codes.set(code, id);
 			}
 		for (const [a, id] of Object.entries(ABBREVIATIONS)) if (known(id)) this.#codes.set(a, id);

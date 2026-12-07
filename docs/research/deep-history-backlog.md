@@ -68,7 +68,7 @@ yet checked**; each one needs its quote before it enters the data.
         (2026-12-06): `XAU` has anchors in silver (hub `XAG`) for antiquity, 1:12 in 301 (Wikipedia, "Siliqua")
         and 1:14.4 for 350–650 (Harper 2016, p. 819: the ratio his wheat prices in gold were put into silver
         with), each C. Needed: the rest of antiquity, the Middle Ages, and 1650–1837.
-  - [x] **Wheat** (done 2026-12-06: method `wheat`, "In wheat"; `X-WHEAT`, a hectolitre, in
+  - [x] **Wheat** (done 2026-12-06: method `wheat`, "In wheat"; `X-XWT`, a hectolitre, in
         `sources/ancient.ts`). What the money bought in wheat then, at a later year's price of wheat. Ancient prices:
         Harper's database (Roman Egypt, 1–700 CE, grams of silver a hectolitre; used with its citation, decided
         2026-12-06), by quarter-century, C with three prices or more, D with fewer; joined between, E. Today: the
@@ -76,7 +76,7 @@ yet checked**; each one needs its quote before it enters the data.
         its latest year, as no live rate quotes wheat. The hold step is C: wheat stands for all prices. Offered when a
         side is pinned before 1500; the automatic choices take it before weight of metal, which is then the comparison.
   - [ ] **Barley, rice:** the same for Mesopotamia and East Asia.
-  - [x] **Labour** (done 2026-12-06: method `labour`, "In days of work"; `X-WAGE`, a day of unskilled work). How
+  - [x] **Labour** (done 2026-12-06: method `labour`, "In days of work"; `X-XWG`, a day of unskilled work). How
         many days of work the money paid for then, paid at a later day's wage. Ancient wages: Harper's daily wages in
         obols, 75–174 CE, at 0.12 g of silver an obol (his Table 2, p. 814: a 3.36 g denarius = a tetradrachm = 4
         drachmai of 7 obols; his sheet's `grams_silver_per_day` counts 0.48 g, four times too much against his own
@@ -126,7 +126,7 @@ denarius_, so the names carry through even where no legal ratio does.
       the metal a currency's history is quoted in for the year (`metalOf(ctx, id, when)`). Wheat in England
       every year 1260–1914 (Allen–Unger's `Commodities.tab`, B): Rogers's Southern England to 1702, then
       Mitchell's averages, which match England's average prices (1745–64: 66 g of silver a hectolitre against
-      about 63 g from 32s. a quarter). It joins Egypt's in `X-WHEAT`, so a pound of 1300 converts "in wheat"
+      about 63 g from 32s. a quarter). It joins Egypt's in `X-XWT`, so a pound of 1300 converts "in wheat"
       (≈ $212 of 2020; $211 by silver). Not used: Clark's "England" and Exeter wheat (10–20 times low) and the
       Winchester series (a steady two-thirds of Mitchell's; another measure). **1915–1959** (done
       2026-12-06): the US farm price of wheat (USDA ERS Wheat Data, Table 1, public domain), raised 11.8%
@@ -155,7 +155,7 @@ denarius_, so the names carry through even where no legal ratio does.
 
 ### 2.3 English penny, c. 780–1209: silver and sparse prices
 
-- [x] **Currency:** done 2026-12-06 as `X-PENNY`, "English penny (before 1209)", 765–1208, its own currency so the
+- [x] **Currency:** done 2026-12-06 as `X-XEP`, "English penny (before 1209)", 765–1208, its own currency so the
       pound's slider keeps starting at 1209 (research in `m5/english-penny.md`). Sixteen periods of weight from free
       BNJ/NC articles (Naismith 2010, MacKay 2015 and 2019, Blunt 1974, Lyon 2006, Nightingale 2008, Allen 2005;
       © the societies, quotes page-checked). Fineness measured for Burgred (60–70%), Æthelred I (30–35%), Alfred's
@@ -173,7 +173,7 @@ denarius_, so the names carry through even where no legal ratio does.
 ### 2.4 Carolingian and Frankish deniers, c. 670–c. 900
 
 - [x] **Merovingian silver denier** (from about the 670s), **Pepin's reform (755)**, **Charlemagne's (c. 793–794)**:
-      done 2026-12-06 (`X-DENIER`, 675–877, `sources/ancient.ts`; research in `m5/frankish.md`). Each period's
+      done 2026-12-06 (`X-XFD`, 675–877, `sources/ancient.ts`; research in `m5/frankish.md`). Each period's
       weight × its assayed fineness from Devroey, _RBN_ 161 (2015; free PDF, no licence stated; Table 2, p. 188):
       Merovingian 1.35 g at 40–100% (D), Pepin 1.24 g at 92.0%, Charlemagne before 793/4 1.3 g at 88.1%, after
       1.7 g at 92.8% (B), Louis 92.3% then 83.8% after 822, Charles the Bald 66.6% before Pîtres (D), 94.2% after
@@ -185,21 +185,21 @@ denarius_, so the names carry through even where no legal ratio does.
       need a gold:silver ratio for 800–1070 (Pîtres gives a legal 1:12 for 864 only), or wheat by region.
 - [ ] **Links:** to the English penny (Offa followed the Frankish model) and to the French denier, and so the
       **livre tournois** (2.6) and the Italian lira. By silver, not by law.
-- [x] **Livre tournois, 1258–1795:** done 2026-12-06/07 (`X-LIVRE`, `sources/wailly.ts`). Wailly 1857, Table V's
+- [x] **Livre tournois, 1258–1795:** done 2026-12-06/07 (`X-XLT`, `sources/wailly.ts`). Wailly 1857, Table V's
       silver pied at each change (366 rows, pp. 222–230, to 6 February 1793), transcribed from the page images into
       `sources/wailly-1857.txt` and checked by eye by the user (14 rows corrected; three read otherwise than printed,
       noted in the file); grams = Table IV's 17.374436744 francs at pied 12 × 12 ÷ pied × 4.5 g (Table IV quote
       page-checked, p. 204), averaged over each year. B; C where Wailly calculated a pied, in 1352–1360, 1417–1438
       and John Law's 1718–1726, and for 1793–1795, the last standard carried to the franc. 80.3 g in 1258
       (Wikipedia's 80.88 g is at legal fineness), 6.6 g in 1420, 20.6 g in 1500, 7.3 g in 1700, 4.45 g from 1726
-      (the écu's 27.03 g ÷ 6 = 4.505 g; the franc's 4.5 g ÷ 1.0125 = 4.444 g). Linked to `X-FRF-1795` in 1795 at
+      (the écu's 27.03 g ÷ 6 = 4.505 g; the franc's 4.5 g ÷ 1.0125 = 4.444 g). Linked to `X-FRR` in 1795 at
       1.0125 livres a franc. Not used: Allen–Unger's French rows (wrong, `m5/frankish.md`). Left: a price series.
 
 ### 2.5 Late Roman and early Byzantine gold, 309–c. 700
 
 - [x] **Solidus** (Constantine, c. 309/312, 72 to the Roman pound), kept to the 11th century: the
       steadiest coin of the whole span, so the gold bridge is strong here. Hendy, _Studies in the Byzantine
-      Monetary Economy c. 300–1450_ (1985). Done 2026-12-06 (`X-SOLIDUS`, 312–1092, `sources/ancient.ts`):
+      Monetary Economy c. 300–1450_ (1985). Done 2026-12-06 (`X-XRS`, 312–1092, `sources/ancient.ts`):
       4.45–4.51 g of gold to 1033 (Wikipedia; Harper p. 814), B; then each reign's carats from Wikipedia,
       1042–1081, C; Alexios I before 1092 at 10.6% gold by assay (Morrisson 2002, p. 931), C. Through gold's price in silver it
       buys wheat as Harper's prices in gold say (3–5 hl, about 10–12 artabai, 350–600).
@@ -207,7 +207,7 @@ denarius_, so the names carry through even where no legal ratio does.
 - [x] **Prices:** done 2026-12-06 from Morrisson and Cheynet, "Prices and wages in the Byzantine world"
       (_Economic History of Byzantium_, 2002, CC BY-NC-ND; `m5/byzantine-gold.md`). Wheat at 1⁄12 nomisma a modios of
       17.084 l, 800–1070, C; a modest wage of 10 nomismata a year over their 250 working days, 550–1092, D. Both are
-      quoted in the coin itself (a point's own `hub`, `X-SOLIDUS`), since no gold:silver ratio is known for 700–1100;
+      quoted in the coin itself (a point's own `hub`, `X-XRS`), since no gold:silver ratio is known for 700–1100;
       points in different hubs are never joined, so 700–799 has no wheat price. Left: their ~25 single-year wheat
       prices (Table 5, many in crises), and the hyperpyron after 1092.
 
@@ -232,7 +232,7 @@ denarius_, so the names carry through even where no legal ratio does.
       that doubled face values the same year. The best single price list of antiquity. Started 2026-12-06:
       its pound of refined silver at 6,000 denarii (Kropff p. 58; a pound of 328.9 g) ends the denarius,
       0.055 g of silver a denarius (B). Its wage (done 2026-12-06): a farm labourer's 25 denarii a day with
-      his keep (Kropff p. 17), 1.37 g of silver, is a point of `X-WAGE` (D: a ceiling, and cash beside
+      his keep (Kropff p. 17), 1.37 g of silver, is a point of `X-XWG` (D: a ceiling, and cash beside
       meals), so "In days of work" works for 301; it buys about 5.5 l of wheat, near the 2nd century's 4.8 l.
       Its wheat (100 denarii a kastrensis modius of 17.51 l, pp. 5, 10: about 31 g of silver a hectolitre) is
       a golden test of Harper's 300–324 papyri (24.7 g), not a point of its own: it is a maximum, and
@@ -242,7 +242,7 @@ denarius_, so the names carry through even where no legal ratio does.
 
 ### 2.7 Denarius, 211 BCE–215 CE
 
-- [x] **First cut (2026-12-06, `scripts/data/sources/ancient.ts`):** `X-DENARIUS`, 211 BCE–300 CE, by weight of
+- [x] **First cut (2026-12-06, `scripts/data/sources/ancient.ts`):** `X-XRD`, 211 BCE–300 CE, by weight of
       silver. Wikipedia's "Denarius" for 211 BCE–63 CE (4.5 g, then 3.9 g at over 90%), 200 CE (at most 1.9 g, D) and
       300 CE (0.15 g). 64–100 CE reign by reign from Butcher and Ponting's assays (2011, page-checked) at Wikipedia's
       3.24–3.4 g: Nero after 64, 80–90% (C); 69–81, 80% (B); Domitian 82–84, pure (C); 85–99, 90% (B); Trajan's
@@ -289,7 +289,7 @@ Each joins the spine by the bullion bridge and gives a second, independent line,
 
 | Chain                                                                            | Links to today                                                                                      | Leads                                                                                                                                                                                            | Priority                                                                                    |
 | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| **Livre tournois** (c. 1203–1795)                                                | Franc germinal at 1 franc = 1 livre 3 deniers (80:81), a cited legal ratio to `X-FRF-1795`          | French prices: Hoffman et al. (GPIH); d'Avenel (with care)                                                                                                                                       | High: a legal link, and Paris prices are good                                               |
+| **Livre tournois** (c. 1203–1795)                                                | Franc germinal at 1 franc = 1 livre 3 deniers (80:81), a cited legal ratio to `X-FRR`               | French prices: Hoffman et al. (GPIH); d'Avenel (with care)                                                                                                                                       | High: a legal link, and Paris prices are good                                               |
 | **Venetian ducat (1284) and lira; Florentine florin (1252)**                     | Italian lira 1862 (`ITL`) via the Austrian lira or the Sardinian lira                               | Lane and Mueller, _Money and Banking in Medieval and Renaissance Venice_ (1985); Malanima's Italian prices 1250–1860                                                                             | High: the spec's own example is a ducat of 1500                                             |
 | **Spanish maravedí and real; real de a ocho (1497)**                             | US dollar (Coinage Act 1792, "the value of a Spanish milled dollar"), the Mexican peso, the peseta  | Hamilton, _American Treasure and the Price Revolution_ (1501–1650) and his Valencia, Aragon and Navarre volume (1351–1500)                                                                       | High: links three current currencies                                                        |
 | **Pound Scots** (to 1707)                                                        | GBP at 12:1 (Act of Union)                                                                          | Gibson and Smout, _Prices, Food and Wages in Scotland 1550–1780_                                                                                                                                 | Medium: an exact legal ratio                                                                |
@@ -387,7 +387,7 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
 4. 2.2: Allen–Unger and Clio Infra's silver contents; then the livre tournois, ducat, Spanish real and ryō (legal links).
    Done 2026-12-07: the livre tournois (1258–1795, to the franc); the Dutch guilder's silver, 1450–1791, from
    Allen–Unger (van Zanden's Amsterdam series; within 1% of Wikipedia's 1434, 1541 and 1680 figures, within 3% of
-   the 1792 dollar rate; C before 1540); `X-DUCAT` (3.545 g of 99.47% gold, 1284–1797) and `X-SPDOLLAR` (25.561,
+   the 1792 dollar rate; C before 1540); `X-XVD` (3.545 g of 99.47% gold, 1284–1797) and `X-XSD` (25.561,
    24.809 and 24.443 g of silver from 1497, 1728 and 1772; £0.2228 in 1750, near the usual 4s 6d), from Wikipedia.
    Not done: the ryō (Allen–Unger's "Osaka Ryo" of 12.9 g in 1600 can't be grams of silver a ryō, against Wikipedia's
    official 50 monme, about 187 g: needs research); the Shanghai tael before 1857 (Allen–Unger's is a general tael
@@ -406,10 +406,10 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
 5. 2.7 then 2.6: the denarius and Diocletian, with wheat and wages. The end the user cares about. Started
    (2026-12-06): the denarius by weight of silver, and the method that carries it (§1).
 6. 2.5, 2.4, 2.3: fill the middle (gold solidus, Frankish denier, English penny). At this point the chain is unbroken.
-7. 4: the drachma and shekel. Started 2026-12-07: `X-DRACHMA` (c. 510–100 BCE, 4.31 g of silver on the Attic
+7. 4: the drachma and shekel. Started 2026-12-07: `X-XAR` (c. 510–100 BCE, 4.31 g of silver on the Attic
    standard, C; wheat c. 404 BCE at 3 drachmas a medimnos of 51.84 L and a labourer's third of a drachma a day before
-   431 BCE, both D) and `X-SHEKEL` (c. 2100–61 BCE, a weight of 8.4 g, C; Hammurabi's ten shekels a year, D), all from
-   Wikipedia. Barley done the same day: `X-BARLEY` and an "in barley" method, with van der Spek's CC0 Babylonian
+   431 BCE, both D) and `X-XBS` (c. 2100–61 BCE, a weight of 8.4 g, C; Hammurabi's ten shekels a year, D), all from
+   Wikipedia. Barley done the same day: `X-XBL` and an "in barley" method, with van der Spek's CC0 Babylonian
    prices, 582–61 BCE (each year's median; B from 385 BCE, C before; years without a price E) and the World Bank's
    barley to 2019 (61.78 kg a hectolitre). Left: Loomis's Athenian prices (copyright, print); the Ur III and
    Eshnunna norms.
@@ -421,24 +421,24 @@ solidus 312–1092, the English penny 765–1208, then sterling): for each year 
 year that convert to today by any method; fail if a year has none.
 
 **Lineage of older money (2026-12-07).** Links only where value carried over, each with a checked quote
-(`ANCIENT_LINK_QUOTES`, lineage.ts): converting links `X-PENNY` → `GBP` (1209, 240) and `X-SPDOLLAR` → `MXP` (1822,
-par), both B; shown but not converted through (`informational`), `X-SPDOLLAR` → `USD` (1792, par, B; it outlived the
-link), `X-DENARIUS` → `X-SOLIDUS` (c. 312, 275,000 denarii, D), `X-DRACHMA` → `X-DENARIUS` (146 BCE, par, D) and
-`X-DENIER` → `X-PENNY` (c. 765, par, D). Informational links no longer make yearly rates in the build. Not linked:
+(`ANCIENT_LINK_QUOTES`, lineage.ts): converting links `X-XEP` → `GBP` (1209, 240) and `X-XSD` → `MXP` (1822,
+par), both B; shown but not converted through (`informational`), `X-XSD` → `USD` (1792, par, B; it outlived the
+link), `X-XRD` → `X-XRS` (c. 312, 275,000 denarii, D), `X-XAR` → `X-XRD` (146 BCE, par, D) and
+`X-XFD` → `X-XEP` (c. 765, par, D). Informational links no longer make yearly rates in the build. Not linked:
 the denarius to the denier (a name passed on, centuries and grams apart), the denier to the livre tournois
 (240 deniers, but not the Carolingian denier's), the shekel (Josephus's half-shekel of two drachmas is the Tyrian
 one, not the Babylonian 8.4 g), the solidus after 1092 (its successor, the hyperpyron, isn't in the catalog), the
 ducat (Venice's end in 1797 has no successor in the catalog).
-Added the same day to close gaps in the lineage: `X-HYPERPYRON` (gold, 1092–1352: 4.45 g at 20.5 carats, 18 under
-Nicaea, 15 under Michael VIII, 12 from Andronikos II; C/D) and `X-VENLIRA` (silver: 4.30 g in 1578 and 2.43 g in
+Added the same day to close gaps in the lineage: `X-XBH` (gold, 1092–1352: 4.45 g at 20.5 carats, 18 under
+Nicaea, 15 under Michael VIII, 12 from Andronikos II; C/D) and `X-XVL` (silver: 4.30 g in 1578 and 2.43 g in
 1739 from the scudo of 30.1 g at 7 and 12.4 lire, 2.4 g from 1750 to 1848; C/B), all from Wikipedia. Links, shown
 only: solidus → hyperpyron (1092, about 8 to one, worked out from their gold, D), ducat → Venetian lira (22 lire to
 the zecchino after 1750, B), Venetian lira → Italian lira (0.5116, 1848, B). Checks: a ducat of 1780 is 21.6 lire;
 a lira of 1840 is 0.529 francs. Not added: the stavraton (1367–1453, half a hyperpyron), since Wikipedia gives its
 weight but not its fineness; the Venetian lira before 1578 (its figures before then are in gold ducats).
 Then, the same day: the Venetian lira back to 1200 from the grosso of 2.1 g (26 piccoli in 1200, 32 in 1284, 48 in
-1350; C) and the ducat at 6.2 lire in 1472 (a point in ducats); `X-FLORIN` (3.499 g of gold, 1252–1533, B) and
-`X-RHGULDEN` (3.54 g at 98% in 1354, 3.51 g at 79% by 1419, 3.240 g at 77% by 1626; C), from Wikipedia ("Florin");
+1350; C) and the ducat at 6.2 lire in 1472 (a point in ducats); `X-XFF` (3.499 g of gold, 1252–1533, B) and
+`X-XRG` (3.54 g at 98% in 1354, 3.51 g at 79% by 1419, 3.240 g at 77% by 1626; C), from Wikipedia ("Florin");
 links, shown only, florin → ducat (1284, par) and florin → Rhenish gulden (1354, par); and gold against silver in
 1284, 10.7, from Venice's ducat at 18 grossi of 2.1 g (D), so gold money meets silver money from 1284, not 1344.
 Still empty: the Venetian lira 1351–1471 and 1473–1577, the Rhenish gulden 1420–1625 (figures more than 100 years
@@ -452,9 +452,9 @@ Then, harder data from Allen–Unger (CC0) in place of scattered points:
   Soetbeer's 10.75 for 1501–1520. Gold now meets silver from 1252.
 - The Venetian lira, 1390–1471 and 1473–1577, from Malanima ("Venetian Lire", C). Not before 1390: there it runs about
   40% above the lira the grosso implies (14.8 g in 1350 against 10.5 g). 1351–1389 is estimated (E).
-- `X-FLLIRA`, the Florentine (Tuscan) lira, 1252–1826, from Malanima ("Florentine Lira", C): 35.0 g in 1252, when the
+- `X-XFL`, the Florentine (Tuscan) lira, 1252–1826, from Malanima ("Florentine Lira", C): 35.0 g in 1252, when the
   florin was "equal to the lira" (the app: 1.07); 3.80 g from 1791, against Wikipedia's 3.78 g in 1803.
-- `X-TUSFIORINO`, the Tuscan fiorino, 1826–1859: 1⅔ lire of 3.78 g = 6.3 g, and at its end 1.4 Italian lire of 4.5 g,
+- `X-XTF`, the Tuscan fiorino, 1826–1859: 1⅔ lire of 3.78 g = 6.3 g, and at its end 1.4 Italian lire of 4.5 g,
   also 6.3 g (C). Links, shown only: Florentine lira → fiorino (1826, 1⅔), fiorino → Italian lira (1859, 1.4).
 - The Rhenish gulden's 1559 standard, 2.50 g of fine gold, "minted until the 18th century", runs 1559–1626 (B), in
   place of the lone 1626 figure. Its 1420–1558 stays empty: the silver Guldengroschen was its "equivalent

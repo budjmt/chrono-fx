@@ -108,7 +108,7 @@ describe('golden: coverage', () => {
 
 	it('mid-century currencies follow their pegs (IMF, units of the time)', () => {
 		near(amount(run(1, 'X-EAS', 1955, 'GBP', 1955)), 1 / 20, 0.01); // 20 shillings to the pound
-		near(amount(run(1, 'X-BWID', 1955, 'GBP', 1955)), 1 / 4.8, 0.01); // BWI$4.80 per pound
+		near(amount(run(1, 'X-XWD', 1955, 'GBP', 1955)), 1 / 4.8, 0.01); // BWI$4.80 per pound
 		near(amount(run(175, 'XOF', 1955, 'USD', 1955)), 1, 0.01); // 1 CFA franc = 2 old French francs
 	});
 
@@ -149,7 +149,7 @@ describe('golden: historical exchange rates', () => {
 	});
 
 	it('the old French franc in 1938 (Federal Reserve: 2.878 US cents)', () => {
-		near(amount(run(1, 'USD', 1938, 'X-FRF-1795', 1938)), 1 / 0.02878, 0.015);
+		near(amount(run(1, 'USD', 1938, 'X-FRR', 1938)), 1 / 0.02878, 0.015);
 	});
 });
 
@@ -165,14 +165,14 @@ describe('golden: cross-era paths', () => {
 	});
 
 	it('a 1930 Reichsmark reaches today’s euro via the Deutsche Mark', () => {
-		const r = run(100, 'X-RM', 1930, 'EUR', 2020);
+		const r = run(100, 'X-DER', 1930, 'EUR', 2020);
 		expect(r.ok).toBe(true);
 		const units = r.ok
 			? r.steps
 					.filter((s) => s.operation === 'redenominate')
 					.map((s) => s.operation === 'redenominate' && `${s.from}→${s.to}`)
 			: [];
-		expect(units).toEqual(['X-RM→DEM', 'DEM→EUR']);
+		expect(units).toEqual(['X-DER→DEM', 'DEM→EUR']);
 		expect(r.ok && r.tier).toBe('C'); // several ratios applied in 1948
 	});
 
@@ -400,23 +400,23 @@ describe('golden: data backlog (2026-11-30)', () => {
 	});
 
 	it('carries Germany’s gold mark and Papiermark across the hyperinflation', () => {
-		expect(history.lineage.find((l) => l.from === 'X-PM' && l.to === 'X-RM')?.ratio).toBe(1e12);
+		expect(history.lineage.find((l) => l.from === 'X-DEP' && l.to === 'X-DER')?.ratio).toBe(1e12);
 		// The gold parity was 4.198; 1914 is split between the two marks in August.
-		expect(at(history.fx['X-GM']!, 1913)).toBeCloseTo(4.2, 1);
-		expect(at(history.fx['X-GM']!, 1914)).toBeCloseTo(4.2, 1);
-		expect(at(history.fx['X-PM']!, 1914)).toBeCloseTo(4.37, 2);
+		expect(at(history.fx['X-DEG']!, 1913)).toBeCloseTo(4.2, 1);
+		expect(at(history.fx['X-DEG']!, 1914)).toBeCloseTo(4.2, 1);
+		expect(at(history.fx['X-DEP']!, 1914)).toBeCloseTo(4.37, 2);
 		// The official average of 1923's months, an order of magnitude only.
-		near(at(history.fx['X-PM']!, 1923)!, 534_914e6, 1e-5);
-		expect(run(1e12, 'X-PM', 1923, 'EUR', 2020)).toMatchObject({ ok: true, tier: 'D' });
+		near(at(history.fx['X-DEP']!, 1923)!, 534_914e6, 1e-5);
+		expect(run(1e12, 'X-DEP', 1923, 'EUR', 2020)).toMatchObject({ ok: true, tier: 'D' });
 		// Official comparison: 1913/14 = 100, 1924 = 130.8.
 		expect(history.cpi.DE!.breaks).toBeUndefined();
-		near(amount(run(100, 'X-GM', 1913, 'X-RM', 1924)), 130.8, 0.001);
+		near(amount(run(100, 'X-DEG', 1913, 'X-DER', 1924)), 130.8, 0.001);
 		// The Bundesbank's euros of 2025 per mark: 6.6 (1913), 8.5 (1900), 0.84 (1999, per Deutsche
 		// Mark). Compared in 1999 because the app then follows euro-area prices, not Germany's.
-		near(amount(run(1, 'X-GM', 1913, 'EUR', 1999)), 6.6 / 0.84 / 1.95583, 0.04);
-		near(amount(run(1, 'X-GM', 1900, 'EUR', 1999)), 8.5 / 0.84 / 1.95583, 0.04);
+		near(amount(run(1, 'X-DEG', 1913, 'EUR', 1999)), 6.6 / 0.84 / 1.95583, 0.04);
+		near(amount(run(1, 'X-DEG', 1900, 'EUR', 1999)), 8.5 / 0.84 / 1.95583, 0.04);
 		// Cost of living 13.37 times 1913/14 in 1921 (Clio Infra's rates had given 50 times).
-		near(amount(run(100, 'X-GM', 1913, 'X-PM', 1921)), 1337, 0.001);
+		near(amount(run(100, 'X-DEG', 1913, 'X-DEP', 1921)), 1337, 0.001);
 		const years = [1919, 1920, 1921, 1922];
 		expect(years.map((y) => tierAt(history.cpi.DE!, y))).toEqual(['C', 'D', 'B', 'D']);
 	});
@@ -424,19 +424,19 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('links four Asian currencies to their predecessors (Wikipedia ratios)', () => {
 		const ratio = (from: string, to: string) =>
 			history.lineage.find((l) => l.from === from && l.to === to)?.ratio;
-		expect(ratio('X-TWD-1946', 'TWD')).toBe(40000);
-		expect(ratio('X-CNY-1948', 'CNY')).toBe(10000);
-		expect(ratio('X-IDR-1946', 'IDR')).toBe(1000);
-		expect(ratio('X-MBBD', 'MYR')).toBe(1);
-		expect(ratio('X-MBBD', 'SGD')).toBe(1);
+		expect(ratio('X-TWL', 'TWD')).toBe(40000);
+		expect(ratio('X-CNR', 'CNY')).toBe(10000);
+		expect(ratio('X-IDP', 'IDR')).toBe(1000);
+		expect(ratio('X-XMB', 'MYR')).toBe(1);
+		expect(ratio('X-XMB', 'SGD')).toBe(1);
 		// The Malaya and British Borneo dollar carries Malaysia's rates to 1966 (3.06 per dollar),
 		// and the Malaysian dollar starts with the currency, in 1967, not with Malaysia (1963).
-		const mb = history.fx['X-MBBD']!;
+		const mb = history.fx['X-XMB']!;
 		expect(at(mb, 1964)).toBeCloseTo(3.06, 2);
 		expect(byId.get('MYR')!.validFrom).toBe(1967);
 		expect(history.fx.MYR!.start).toBe(1967);
 		// A 1960 Malaya dollar reaches today's ringgit through the 1967 link.
-		expect(run(100, 'X-MBBD', 1960, 'MYR', 2020).ok).toBe(true);
+		expect(run(100, 'X-XMB', 1960, 'MYR', 2020).ok).toBe(true);
 	});
 
 	it('gives older codes of renamed currencies their own era’s symbol, not the current one', () => {
@@ -464,7 +464,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 	});
 
 	it('takes the Reichsmark’s 1924 and 1941 rates from the Federal Reserve’s 1943 table', () => {
-		const rm = history.fx['X-RM']!;
+		const rm = history.fx['X-DER']!;
 		// Table 173, p. 671: 23.0 cents per trillion paper marks to Oct. 28, 23.8008 after.
 		expect(at(rm, 1924)).toBeCloseTo(4.3215, 3);
 		expect(at(rm, 1941)).toBeCloseTo(100 / 39.9676, 4);
@@ -536,7 +536,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		});
 		expect(at(zw, 2008) ?? undefined).toBeUndefined();
 		// What banks paid for the last notes, then US dollars.
-		near(amount(run(250, 'X-ZWL-2009', 2009, 'USD', 2009)), 1, 1e-6);
+		near(amount(run(250, 'X-ZWF', 2009, 'USD', 2009)), 1, 1e-6);
 		near(amount(run(1, 'X-USD-ZW', 2012, 'USD', 2012)), 1, 1e-9);
 		near(amount(run(1, 'USD', 2020, 'ZWL', 2020)), 51.329, 0.001);
 		near(amount(run(2498.7242, 'ZWL', 2024, 'ZWG', 2024)), 1, 1e-6);
@@ -583,7 +583,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// 22.15 króna to a pound of US$4.89.
 		near(perDollar('ISJ', 1938), 22.15 / 4.889, 0.003);
 		// Occupation rates: the gulden at 1.327 Reichsmarks, the franc at 0.05.
-		near(amount(run(1, 'NLG', 1942, 'X-FRF-1795', 1942)), 1.327 * 20, 1e-5);
+		near(amount(run(1, 'NLG', 1942, 'X-FRR', 1942)), 1.327 * 20, 1e-5);
 		expect(tierAt(history.fx.NLG!, 1942)).toBe('D');
 		// The paper peso was 0.44 of the gold one the database has.
 		near(perDollar('ARM', 1928), 2.35, 0.005);
@@ -595,25 +595,25 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('fills 1942–66 from Reinhart and Rogoff, where no other source has a rate', () => {
 		const perDollar = (id: string, year: number) => amount(run(1, 'USD', year, id, year));
-		near(perDollar('X-CNY-1948', 1953), 23_430, 1e-5);
+		near(perDollar('X-CNR', 1953), 23_430, 1e-5);
 		near(perDollar('CNY', 1956), 2.46, 1e-5);
-		near(perDollar('X-IDR-1946', 1955), 11.4, 1e-5);
+		near(perDollar('X-IDP', 1955), 11.4, 1e-5);
 		// 32 times as much on the parallel market.
-		expect(tierAt(history.fx['X-IDR-1946']!, 1963)).toBe('D');
+		expect(tierAt(history.fx['X-IDP']!, 1963)).toBe('D');
 		near(perDollar('JPY', 1949), 337.5, 1e-5);
 		near(perDollar('PES', 1947), 6.535, 0.001);
 		near(perDollar('SEK', 1943), 4.2, 1e-5);
 		expect(tierAt(history.fx.SEK!, 1943)).toBe('C');
 		// The free market's, which is what we have from 1950, not the official 9.95 and 5,000.
 		near(perDollar('THB', 1948), 19.975, 1e-5);
-		near(perDollar('X-GRD-1944', 1949), 14_066.7, 1e-5);
+		near(perDollar('X-GRC', 1949), 14_066.7, 1e-5);
 		// The colonial guilder's rate isn't the Republic's rupiah's, nor the new mark's the old one's.
 		const has = (id: string, year: number) => {
 			const f = history.fx[id]!;
 			return (f.values[year - f.start] ?? null) !== null;
 		};
-		expect(has('X-IDR-1946', 1949)).toBe(false);
-		expect(has('X-RM', 1948)).toBe(false);
+		expect(has('X-IDP', 1949)).toBe(false);
+		expect(has('X-DER', 1948)).toBe(false);
 		expect(has('X-HUP', 1946)).toBe(false);
 	});
 
@@ -666,7 +666,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(perDollar('TRL', 1959), 9.015, 1e-3);
 		near(perDollar('VEB', 1954), 3.35, 1e-3);
 		near(perDollar('ECS', 1950), 13.62, 1e-3);
-		near(perDollar('X-CSK-1945', 1951), 50, 1e-3);
+		near(perDollar('X-CSR', 1951), 50, 1e-3);
 		near(perDollar('DJF', 1955), 214.392, 1e-3);
 	});
 
@@ -693,11 +693,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 	});
 
 	it('counts Syria’s pound of 2026 as 100 old ones', () => {
-		near(amount(run(1, 'USD', 1980, 'X-SYP-1948', 1980)), 3.925, 1e-6);
-		near(amount(run(1, 'USD', 2018, 'X-SYP-1948', 2018)), 436.5, 1e-6);
+		near(amount(run(1, 'USD', 1980, 'X-SYL', 1980)), 3.925, 1e-6);
+		near(amount(run(1, 'USD', 2018, 'X-SYL', 2018)), 436.5, 1e-6);
 		// The World Bank's estimate, where the official 11.225 was nominal.
-		near(amount(run(1, 'USD', 2000, 'X-SYP-1948', 2000)), 47.77, 1e-6);
-		near(amount(run(1, 'USD', 2025, 'X-SYP-1948', 2025)), 11_108.4, 1e-5);
+		near(amount(run(1, 'USD', 2000, 'X-SYL', 2000)), 47.77, 1e-6);
+		near(amount(run(1, 'USD', 2025, 'X-SYL', 2025)), 11_108.4, 1e-5);
 		// SYP pinned before 2026 is the new pound, carried back.
 		near(amount(run(1, 'USD', 2018, 'SYP', 2018)), 4.365, 1e-6);
 	});
@@ -716,9 +716,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 				today
 			);
 		// Syria's index ends in 2019, before the pound lost most of its value.
-		expect(now('X-SYP-1948', 2010)).toMatchObject({ ok: true, tier: 'D' });
+		expect(now('X-SYL', 2010)).toMatchObject({ ok: true, tier: 'D' });
 		// Also from its last year, where no change is known at all.
-		expect(now('X-SYP-1948', 2019)).toMatchObject({ ok: true, tier: 'D' });
+		expect(now('X-SYL', 2019)).toMatchObject({ ok: true, tier: 'D' });
 		expect(now('CAD', 2010)).toMatchObject({ ok: true, tier: 'A' });
 	});
 
@@ -736,7 +736,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// The World Bank's alternative factor, not the nominal official 9.975.
 		near(amount(run(1, 'USD', 2017, 'VEF', 2017)), 3002.78, 0.001);
 		// BIS monthly averages: 315,576 for 2020 and, in the bolívar of October 2021, 6.68 for 2022.
-		near(amount(run(1, 'USD', 2020, 'X-VES-2018', 2020)), 315_576, 0.001);
+		near(amount(run(1, 'USD', 2020, 'X-VEL', 2020)), 315_576, 0.001);
 		near(amount(run(1, 'USD', 2022, 'VES', 2022)), 6.68388, 0.001);
 		// 10^14 bolívares of 2007 make one of 2021 (1,000 × 100,000 × 1,000,000).
 		const ve = history.cpi.VE!;
@@ -784,7 +784,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		for (const [id, year, perPound] of [
 			['SEK', 1890, 18.16],
 			['DKK', 1890, 18.16],
-			['X-FIM-1860', 1900, 25.22],
+			['X-FIR', 1900, 25.22],
 			['BEF', 1890, 25.22],
 			['CAD', 1890, 4.8667],
 			['EGP', 1905, 0.975],
@@ -802,7 +802,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 			['X-AHK', 1898, 24.02],
 			['X-RUE', 1905, 9.46],
 			['NOK', 1890, 18.16],
-			['X-ATS-1925', 1928, 34.585]
+			['X-ATC', 1928, 34.585]
 		] as const)
 			near(amount(run(1, 'GBP', year, id, year)), perPound, 0.015);
 		// 4$500 to the pound from 1854; London quoted three-month bills, which cost less than cash.
@@ -810,7 +810,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Units across the changeovers: 1 gulden = 2 kronen, 1,000 réis = 1 escudo, 10,000 kronen = 1 schilling.
 		near(at(history.fx['X-AHK']!, 1893)! / at(history.fx['X-AHG']!, 1891)!, 2, 0.08);
 		near(at(history.fx['X-PTR']!, 1910)! / at(history.fx.PTE!, 1912)!, 1000, 0.03);
-		near(at(history.fx['X-ATK']!, 1924)! / at(history.fx['X-ATS-1925']!, 1926)!, 10_000, 0.01);
+		near(at(history.fx['X-ATK']!, 1924)! / at(history.fx['X-ATC']!, 1926)!, 10_000, 0.01);
 		// Portugal's prices carry the real on; a ruble of 1900 has nothing of its own to follow.
 		expect(run(1000, 'X-PTR', 1900, 'EUR', 2020).ok).toBe(true);
 		expect(run(1, 'X-RUE', 1900, 'USD', 2020).ok).toBe(false);
@@ -822,11 +822,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('joins the older currencies at their cited rates', () => {
 		for (const [from, y1, to, y2, per] of [
-			['X-DET', 1872, 'X-GM', 1874, 1 / 3],
+			['X-DET', 1872, 'X-DEG', 1874, 1 / 3],
 			['X-DKR', 1874, 'DKK', 1875, 1 / 2],
 			['X-SER', 1872, 'SEK', 1874, 1],
-			['X-BRR', 1940, 'BRZ', 1944, 1000],
-			['X-RSD-1868', 1913, 'X-YUD-1920', 1920, 1],
+			['X-BRS', 1940, 'BRZ', 1944, 1000],
+			['X-RSN', 1913, 'X-YUA', 1920, 1],
 			['X-GBP-AU', 1909, 'X-AUP', 1911, 1]
 		] as const) {
 			const link = history.lineage.find((l) => l.from === from && l.to === to);
@@ -838,8 +838,8 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('has the older currencies near their parities', () => {
 		for (const [id, year, perPound] of [
-			['X-GRD-1832', 1912, 25.22],
-			['X-ROL-1867', 1905, 25.22],
+			['X-GRR', 1912, 25.22],
+			['X-ROE', 1905, 25.22],
 			['BGO', 1905, 25.22],
 			['X-OTL', 1905, 1.1],
 			['X-DET', 1870, 6.8],
@@ -850,12 +850,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 		] as const)
 			near(amount(run(1, 'GBP', year, id, year)), perPound, 0.03);
 		for (const [id, year, perDollar] of [
-			['X-CSK-1919', 1928, 33.75],
-			['X-PLZ-1924', 1930, 8.91],
-			['X-LTL-1922', 1928, 10],
-			['X-YUD-1920', 1928, 56.8],
-			['X-NIC-1912', 1965, 7.05],
-			['X-CLP-1817', 1950, 31],
+			['X-CSO', 1928, 33.75],
+			['X-PLL', 1930, 8.91],
+			['X-LTS', 1928, 10],
+			['X-YUA', 1928, 56.8],
+			['X-NIR', 1965, 7.05],
+			['X-CLS', 1950, 31],
 			// Paper pesos at the height of the crisis: 287% more than gold ones.
 			['ARM', 1891, 4.01]
 		] as const)
@@ -895,14 +895,14 @@ describe('golden: data backlog (2026-11-30)', () => {
 			expect(at(s, to)).toBeGreaterThan(0);
 			expect(s.breaks).toContain(later);
 		}
-		expect(run(100, 'X-GRD-1832', 1910, 'GRD', 1960).ok).toBe(false);
+		expect(run(100, 'X-GRR', 1910, 'GRD', 1960).ok).toBe(false);
 	});
 
 	it('keeps 1862–78 in paper dollars on both sides of a cross rate', () => {
 		// Neither the guilder nor the franc left its parity with the pound; only the dollar fell.
 		for (const year of [1864, 1865, 1870, 1875]) {
 			near(amount(run(1, 'GBP', year, 'NLG', year)), 12.1, 0.03);
-			near(amount(run(1, 'GBP', year, 'X-FRF-1795', year)), 25.22, 0.015);
+			near(amount(run(1, 'GBP', year, 'X-FRR', year)), 25.22, 0.015);
 			near(amount(run(1, 'GBP', year, 'CHF', year)), 25.22, 0.015);
 		}
 		// Officer’s rate for 1865 (Bank of England, A millennium of macroeconomic data, A33) is $7.69.
@@ -1012,48 +1012,46 @@ describe('golden: by weight of metal (M5)', () => {
 	it('goes by gold for paper money, by silver for silver money', () => {
 		const r = run(1, 'USD', 1900, 'USD', 2020, 'metal');
 		expect(r.ok && r.steps.find((s) => s.operation === 'hold')).toMatchObject({ good: 'XAU' });
-		const s = run(1, 'X-DENARIUS', 50, 'USD', 2020, 'metal');
+		const s = run(1, 'X-XRD', 50, 'USD', 2020, 'metal');
 		expect(s.ok && s.steps.find((x) => x.operation === 'hold')).toMatchObject({ good: 'XAG' });
 	});
 
 	it('values a denarius by its silver, through no dollar of its own time', () => {
 		const silver2020 = amount(run(1, 'XAG', 2020, 'USD', 2020, 'cti'));
 		// 3.7 g of silver in 50 CE: 3.7 / 31.1 of an ounce at the 2020 price.
-		const d = run(1, 'X-DENARIUS', 50, 'USD', 2020, 'metal');
+		const d = run(1, 'X-XRD', 50, 'USD', 2020, 'metal');
 		near(amount(d), (silver2020 * 3.7) / 31.1034768, 0.01 * silver2020);
 		expect(d.ok && d.tier).toBe('C');
 		const step = d.ok ? d.steps[0] : undefined;
-		expect(step).toMatchObject({ operation: 'fx', from: 'X-DENARIUS', to: 'XAG' });
+		expect(step).toMatchObject({ operation: 'fx', from: 'X-XRD', to: 'XAG' });
 		// Its first coins, 211 BCE: 4.5 g.
-		near(amount(run(1, 'X-DENARIUS', -210, 'XAG', -210, 'cti')), 4.5 / 31.1034768, 1e-4);
+		near(amount(run(1, 'X-XRD', -210, 'XAG', -210, 'cti')), 4.5 / 31.1034768, 1e-4);
 	});
 
 	it('follows the assayed fineness reign by reign, Nero to Trajan', () => {
-		const grams = (year: number) =>
-			amount(run(1, 'X-DENARIUS', year, 'XAG', year, 'cti')) * 31.1034768;
+		const grams = (year: number) => amount(run(1, 'X-XRD', year, 'XAG', year, 'cti')) * 31.1034768;
 		// 80% under Vespasian, pure under Domitian 82–84, 90% from 85, 80% again in 100.
 		near(grams(75), Math.sqrt(3.24 * 0.8 * 3.4 * 0.8), 0.01);
 		expect(grams(83)).toBeGreaterThan(grams(75));
 		near(grams(90), Math.sqrt(3.24 * 0.9 * 3.4 * 0.9), 0.01);
 		expect(grams(100)).toBeLessThan(grams(90));
-		const d = run(1, 'X-DENARIUS', 75, 'USD', 2020, 'metal');
+		const d = run(1, 'X-XRD', 75, 'USD', 2020, 'metal');
 		expect(d.ok && d.tier).toBe('B');
 	});
 
 	it('rates the debasement between two cited standards an order of magnitude (E)', () => {
-		const d = run(1, 'X-DENARIUS', 250, 'USD', 2020, 'metal');
+		const d = run(1, 'X-XRD', 250, 'USD', 2020, 'metal');
 		expect(d.ok && d.tier).toBe('E');
 		// Between 1.1 g (238) and under 0.05 g (268), Estiot and Mairat.
-		const g = amount(run(1, 'X-DENARIUS', 250, 'XAG', 250, 'cti')) * 31.1034768;
+		const g = amount(run(1, 'X-XRD', 250, 'XAG', 250, 'cti')) * 31.1034768;
 		expect(g).toBeGreaterThan(0.05);
 		expect(g).toBeLessThan(1.1);
 	});
 
 	it('follows the collapse and Aurelian’s reform through the coins worth 2 denarii', () => {
-		const grams = (year: number) =>
-			amount(run(1, 'X-DENARIUS', year, 'XAG', year, 'cti')) * 31.1034768;
+		const grams = (year: number) => amount(run(1, 'X-XRD', year, 'XAG', year, 'cti')) * 31.1034768;
 		const tier = (year: number) => {
-			const r = run(1, 'X-DENARIUS', year, 'XAG', year, 'cti');
+			const r = run(1, 'X-XRD', year, 'XAG', year, 'cti');
 			return r.ok ? r.tier : undefined;
 		};
 		// 238: about 2.2 g of silver in an antoninianus of 2 denarii (C).
@@ -1073,32 +1071,32 @@ describe('golden: by weight of metal (M5)', () => {
 
 	it('passes through the Edict on Maximum Prices: 6,000 denarii a pound of silver', () => {
 		// A pound of 328.9 g (Wikipedia, "Ancient Roman units of measurement").
-		near(amount(run(6000, 'X-DENARIUS', 301, 'XAG', 301, 'cti')) * 31.1034768, 328.9, 1e-3);
-		expect(run(1, 'X-DENARIUS', 301, 'XAG', 301, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+		near(amount(run(6000, 'X-XRD', 301, 'XAG', 301, 'cti')) * 31.1034768, 328.9, 1e-3);
+		expect(run(1, 'X-XRD', 301, 'XAG', 301, 'cti')).toMatchObject({ ok: true, tier: 'B' });
 		// Caracalla's antoninianus of 215: 5.11 g of about 50% silver, for 2 denarii.
-		near(amount(run(1, 'X-DENARIUS', 215, 'XAG', 215, 'cti')) * 31.1034768, 1.2775, 1e-3);
+		near(amount(run(1, 'X-XRD', 215, 'XAG', 215, 'cti')) * 31.1034768, 1.2775, 1e-3);
 	});
 
 	it('goes on to 388 as a unit of account, from the price of gold in talents (D)', () => {
-		const gold = (year: number) => amount(run(1, 'XAU', year, 'X-DENARIUS', year, 'cti'));
+		const gold = (year: number) => amount(run(1, 'XAU', year, 'X-XRD', year, 'cti'));
 		// A talent of 6,000 drachmas, 4 to the denarius: 1,500 denarii. A Roman pound of gold
 		// (328.9 g) in 333 cost 7,200 T (P. Vindob. G 25840) and 7,680 T (PSI 14.1423).
 		const pound333 = Math.sqrt(7200 * 7680) * 1500;
 		near(gold(333) * (328.9 / 31.1034768), pound333, 1e-3 * pound333);
-		expect(run(1, 'X-DENARIUS', 333, 'XAG', 333, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'X-XRD', 333, 'XAG', 333, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 		// 339: 13,200 T a pound, so a solidus of 1/72 pound was 275,000 denarii, as Harper has it.
 		near((gold(339) * (328.9 / 31.1034768)) / 72, 275000, 275);
 		// The inflation: from 1,000 denarii a solidus's gold in 301 to tens of millions by 388.
 		expect(gold(388) / gold(301)).toBeGreaterThan(10000);
-		expect(run(1, 'X-DENARIUS', 389, 'XAG', 389, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XRD', 389, 'XAG', 389, 'cti').ok).toBe(false);
 	});
 
 	it('has no other method for it: no price index reaches back so far', () => {
-		expect(run(1, 'X-DENARIUS', 50, 'USD', 2020, 'itc').ok).toBe(false);
-		expect(run(1, 'X-DENARIUS', 50, 'USD', 2020, 'cti').ok).toBe(false);
-		expect(run(1, 'X-DENARIUS', 50, 'USD', 2020, 'ref').ok).toBe(false);
+		expect(run(1, 'X-XRD', 50, 'USD', 2020, 'itc').ok).toBe(false);
+		expect(run(1, 'X-XRD', 50, 'USD', 2020, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XRD', 50, 'USD', 2020, 'ref').ok).toBe(false);
 		// Nor any year outside its life.
-		expect(run(1, 'X-DENARIUS', 400, 'USD', 2020, 'metal').ok).toBe(false);
+		expect(run(1, 'X-XRD', 400, 'USD', 2020, 'metal').ok).toBe(false);
 	});
 });
 
@@ -1108,21 +1106,21 @@ describe('golden: in wheat (M5)', () => {
 	it('prices a hectolitre of wheat by the World Bank’s tonne, and in Roman Egypt in silver', () => {
 		near(KG_PER_HL, 77.23, 0.01);
 		// 2020: US HRW averaged about $232 a tonne, so about $18 a hectolitre.
-		const hl2020 = amount(run(1, 'X-WHEAT', 2020, 'USD', 2020, 'cti'));
+		const hl2020 = amount(run(1, 'X-XWT', 2020, 'USD', 2020, 'cti'));
 		expect(hl2020).toBeGreaterThan(14);
 		expect(hl2020).toBeLessThan(22);
 		// 25–49 CE: Harper's median, 16.95 g of silver a hectolitre.
-		near(amount(run(1, 'X-WHEAT', 37, 'XAG', 37, 'cti')) * 31.1034768, 16.95, 0.01);
+		near(amount(run(1, 'X-XWT', 37, 'XAG', 37, 'cti')) * 31.1034768, 16.95, 0.01);
 	});
 
 	it('says what a denarius bought in wheat, and what that wheat costs today', () => {
 		// 40 CE, within the 25–49 point: 3.7 g of silver buys 3.7 / 16.95 of a hectolitre.
-		const d = run(1, 'X-DENARIUS', 40, 'USD', 2020, 'wheat');
+		const d = run(1, 'X-XRD', 40, 'USD', 2020, 'wheat');
 		expect(d.ok).toBe(true);
-		const hl2020 = amount(run(1, 'X-WHEAT', 2020, 'USD', 2020, 'cti'));
+		const hl2020 = amount(run(1, 'X-XWT', 2020, 'USD', 2020, 'cti'));
 		near(amount(d), (3.7 / 16.95) * hl2020, 0.02 * hl2020);
 		expect(d.ok && d.steps.find((s) => s.operation === 'hold')).toMatchObject({
-			good: 'X-WHEAT',
+			good: 'X-XWT',
 			tier: 'C'
 		});
 		// Wheat stands for all prices: C at best.
@@ -1133,7 +1131,7 @@ describe('golden: in wheat (M5)', () => {
 		const now = convert(
 			{
 				amount: 1,
-				from: { currency: 'X-DENARIUS', pin: { year: 40 } },
+				from: { currency: 'X-XRD', pin: { year: 40 } },
 				to: { currency: 'USD' },
 				method: 'wheat'
 			},
@@ -1141,12 +1139,12 @@ describe('golden: in wheat (M5)', () => {
 		);
 		expect(now.ok).toBe(true);
 		const sold = now.ok ? now.steps.findLast((s) => s.operation === 'fx') : undefined;
-		expect(sold).toMatchObject({ from: 'X-WHEAT', to: 'USD' });
+		expect(sold).toMatchObject({ from: 'X-XWT', to: 'USD' });
 		expect(sold && sold.operation === 'fx' && sold.period !== 'current').toBe(true);
 	});
 
 	it('has no wheat price between late antiquity and 1260', () => {
-		expect(run(1, 'X-WHEAT', 1200, 'USD', 2020, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XWT', 1200, 'USD', 2020, 'cti').ok).toBe(false);
 	});
 });
 
@@ -1155,7 +1153,7 @@ describe('golden: in days of work (M5)', () => {
 
 	it('pays today’s day at eight hours of the federal minimum wage', () => {
 		// Six significant figures, as the data is stored.
-		near(amount(run(1, 'X-WAGE', 2020, 'USD', 2020, 'cti')), DAY_2020, 1e-5);
+		near(amount(run(1, 'X-XWG', 2020, 'USD', 2020, 'cti')), DAY_2020, 1e-5);
 	});
 
 	it('says how many days of work a denarius paid for, at today’s wage', () => {
@@ -1163,10 +1161,10 @@ describe('golden: in days of work (M5)', () => {
 		// 75–99 CE, 3.42 obols a day at 0.12 g an obol (Harper, Table 2), so D.
 		const silver = Math.sqrt(3.24 * 0.9 * 3.4 * 0.9);
 		const wage = 3.42 * (3.36 / 28);
-		const d = run(1, 'X-DENARIUS', 92, 'USD', 2020, 'labour');
+		const d = run(1, 'X-XRD', 92, 'USD', 2020, 'labour');
 		near(amount(d), (silver / wage) * DAY_2020, 0.01);
 		expect(d.ok && d.steps.find((s) => s.operation === 'hold')).toMatchObject({
-			good: 'X-WAGE',
+			good: 'X-XWG',
 			tier: 'C'
 		});
 		expect(d.ok && d.tier).toBe('D');
@@ -1176,25 +1174,25 @@ describe('golden: in days of work (M5)', () => {
 		// Scheidel (2008, Table 3) and Harper's real wages: about 4.8 l of wheat a day in the
 		// 2nd century. Here a day's wage in silver, bought in wheat at Harper's silver prices.
 		for (const year of [112, 137]) {
-			const hl = amount(run(1, 'X-WAGE', year, 'X-WHEAT', year, 'cti'));
+			const hl = amount(run(1, 'X-XWG', year, 'X-XWT', year, 'cti'));
 			expect(hl).toBeGreaterThan(0.03);
 			expect(hl).toBeLessThan(0.08);
 		}
 	});
 
 	it('has no wage between Harper’s silver wages (to 174 CE) and the Edict (301)', () => {
-		expect(run(1, 'X-DENARIUS', 250, 'USD', 2020, 'labour').ok).toBe(false);
+		expect(run(1, 'X-XRD', 250, 'USD', 2020, 'labour').ok).toBe(false);
 	});
 
 	it('pays a farm labourer 25 denarii a day in 301, with his keep (the Edict, D)', () => {
 		// Kropff p. 17: "Farm labourer, with maintenance For a day 25".
-		near(amount(run(25, 'X-DENARIUS', 301, 'X-WAGE', 301, 'cti')), 1, 1e-4);
-		const d = run(25, 'X-DENARIUS', 301, 'USD', 2020, 'labour');
+		near(amount(run(25, 'X-XRD', 301, 'X-XWG', 301, 'cti')), 1, 1e-4);
+		const d = run(25, 'X-XRD', 301, 'USD', 2020, 'labour');
 		near(amount(d), DAY_2020, 1e-3 * DAY_2020);
 		expect(d.ok && d.tier).toBe('D');
 		// 1.37 g of silver bought about 5.5 litres of wheat at Egypt's prices around 301, near
 		// the 4.8 l of the 2nd century (Scheidel), and that besides the labourer's meals.
-		const hl = amount(run(1, 'X-WAGE', 301, 'X-WHEAT', 301, 'cti'));
+		const hl = amount(run(1, 'X-XWG', 301, 'X-XWT', 301, 'cti'));
 		expect(hl).toBeGreaterThan(0.04);
 		expect(hl).toBeLessThan(0.07);
 	});
@@ -1206,7 +1204,7 @@ describe('golden: the Edict’s wheat against Egypt’s papyri (M5)', () => {
 		// 6,000 denarii a pound (328.9 g) of silver: about 31 g of silver a hectolitre. A maximum,
 		// so at or above Harper's papyri of 300–324.
 		const edict = ((100 / 17.51) * 100 * 328.9) / 6000;
-		const egypt = 31.1034768 / amount(run(1, 'XAG', 312, 'X-WHEAT', 312, 'cti'));
+		const egypt = 31.1034768 / amount(run(1, 'XAG', 312, 'X-XWT', 312, 'cti'));
 		expect(edict).toBeGreaterThan(egypt * 0.9);
 		expect(edict).toBeLessThan(egypt * 2);
 	});
@@ -1216,60 +1214,60 @@ describe('golden: the solidus (M5)', () => {
 	const OZ = 31.1034768;
 
 	it('is about 4.48 g of gold for seven centuries, then debased by the carat', () => {
-		near(amount(run(1, 'X-SOLIDUS', 500, 'XAU', 500, 'cti')) * OZ, 4.48, 1e-4);
+		near(amount(run(1, 'X-XRS', 500, 'XAU', 500, 'cti')) * OZ, 4.48, 1e-4);
 		// Nikephoros III: 8 carats of a 4.5 g coin.
-		near(amount(run(1, 'X-SOLIDUS', 1080, 'XAU', 1080, 'cti')) * OZ, 1.5, 1e-4);
+		near(amount(run(1, 'X-XRS', 1080, 'XAU', 1080, 'cti')) * OZ, 1.5, 1e-4);
 		// Alexios I before his reform: 10.6% gold by assay (Morrisson p. 931). None after 1092.
-		near(amount(run(1, 'X-SOLIDUS', 1090, 'XAU', 1090, 'cti')) * OZ, 4.5 * 0.106, 1e-4);
-		expect(run(1, 'X-SOLIDUS', 1093, 'XAU', 1093, 'cti').ok).toBe(false);
+		near(amount(run(1, 'X-XRS', 1090, 'XAU', 1090, 'cti')) * OZ, 4.5 * 0.106, 1e-4);
+		expect(run(1, 'X-XRS', 1093, 'XAU', 1093, 'cti').ok).toBe(false);
 	});
 
 	it('buys about 2 hectolitres of wheat in Constantinople, 800–1070 (Morrisson–Cheynet, C)', () => {
 		// "1⁄12 nomisma per modios" (p. 830) of 17.084 litres (p. 817), in the coin itself: no
 		// gold:silver ratio is known for these centuries, and none is needed.
-		const r = run(1, 'X-SOLIDUS', 900, 'X-WHEAT', 900, 'cti');
+		const r = run(1, 'X-XRS', 900, 'X-XWT', 900, 'cti');
 		near(amount(r), (12 * 17.084) / 100, 1e-4);
 		expect(r.ok && r.tier).toBe('C');
 		// After Michael VII's crisis, none; and the gold-coin points are never joined to Egypt's
 		// silver ones (700–799 has no value).
-		expect(run(1, 'X-SOLIDUS', 1075, 'X-WHEAT', 1075, 'cti').ok).toBe(false);
-		expect(run(1, 'X-SOLIDUS', 750, 'X-WHEAT', 750, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XRS', 1075, 'X-XWT', 1075, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XRS', 750, 'X-XWT', 750, 'cti').ok).toBe(false);
 		// The coin's later debasement carries through: the same 12 modioi in a coin of less gold.
-		const d = run(1, 'X-SOLIDUS', 900, 'USD', 2020, 'wheat');
+		const d = run(1, 'X-XRS', 900, 'USD', 2020, 'wheat');
 		expect(d.ok && d.tier).toBe('C');
 	});
 
 	it('pays 25 days of modest work a coin, 550–1092 (Morrisson–Cheynet, D)', () => {
 		// "10 nomismata a year" (p. 869) over their "250 working days" (p. 867).
-		const r = run(1, 'X-SOLIDUS', 900, 'X-WAGE', 900, 'cti');
+		const r = run(1, 'X-XRS', 900, 'X-XWG', 900, 'cti');
 		near(amount(r), 25, 1e-6);
 		expect(r.ok && r.tier).toBe('D');
 		// A day's wage buys about 8 litres of wheat: near Roman Egypt's 5 l, as a check.
-		const litres = amount(run(1, 'X-WAGE', 900, 'X-WHEAT', 900, 'cti')) * 100;
+		const litres = amount(run(1, 'X-XWG', 900, 'X-XWT', 900, 'cti')) * 100;
 		expect(litres).toBeGreaterThan(5);
 		expect(litres).toBeLessThan(12);
-		const d = run(1, 'X-SOLIDUS', 900, 'USD', 2020, 'labour');
+		const d = run(1, 'X-XRS', 900, 'USD', 2020, 'labour');
 		expect(d.ok).toBe(true);
 	});
 
 	it('meets silver at 1:14.4 in late antiquity, and 1:12 in 301', () => {
 		// Gold coin to silver ounces, through gold's price in silver.
-		near(amount(run(1, 'X-SOLIDUS', 500, 'XAG', 500, 'cti')) * OZ, 4.48 * 14.4, 1e-4);
+		near(amount(run(1, 'X-XRS', 500, 'XAG', 500, 'cti')) * OZ, 4.48 * 14.4, 1e-4);
 		near(amount(run(1, 'XAU', 301, 'XAG', 301, 'cti')), 12, 1e-4);
 	});
 
 	it('buys wheat in the 6th century as Harper’s prices in gold say', () => {
 		// 4.48 g of gold at 14.4 is 64.5 g of silver; wheat in grams of silver from Harper.
-		const hl = amount(run(1, 'X-SOLIDUS', 500, 'X-WHEAT', 500, 'cti'));
-		const gPerHl = amount(run(1, 'X-WHEAT', 500, 'XAG', 500, 'cti')) * OZ;
+		const hl = amount(run(1, 'X-XRS', 500, 'X-XWT', 500, 'cti'));
+		const gPerHl = amount(run(1, 'X-XWT', 500, 'XAG', 500, 'cti')) * OZ;
 		near(hl, (4.48 * 14.4) / gPerHl, 1e-4);
-		const d = run(1, 'X-SOLIDUS', 500, 'USD', 2020, 'wheat');
+		const d = run(1, 'X-XRS', 500, 'USD', 2020, 'wheat');
 		expect(d.ok).toBe(true);
 		expect(d.ok && d.tier).toMatch(/^[CDE]$/);
 	});
 
 	it('goes by weight of gold to today', () => {
-		const kept = run(1, 'X-SOLIDUS', 500, 'USD', 2020, 'metal');
+		const kept = run(1, 'X-XRS', 500, 'USD', 2020, 'metal');
 		const ounce2020 = amount(run(1, 'XAU', 2020, 'USD', 2020, 'cti'));
 		near(amount(kept), (4.48 / OZ) * ounce2020, 1e-3);
 		expect(kept.ok && kept.steps.find((s) => s.operation === 'hold')).toMatchObject({
@@ -1280,36 +1278,36 @@ describe('golden: the solidus (M5)', () => {
 
 describe('golden: the Frankish denier (M5)', () => {
 	const OZ = 31.1034768;
-	const grams = (year: number) => amount(run(1, 'X-DENIER', year, 'XAG', year, 'cti')) * OZ;
+	const grams = (year: number) => amount(run(1, 'X-XFD', year, 'XAG', year, 'cti')) * OZ;
 
 	it('follows its silver through the Carolingian reforms (Devroey 2015)', () => {
 		near(grams(760), 1.24 * 0.92, 1e-4); // Pepin III
 		near(grams(800), 1.7 * 0.928, 1e-4); // Charlemagne's heavy denier, 793/4
 		near(grams(850), 1.7 * 0.666, 1e-4); // Charles the Bald before Pîtres
 		near(grams(870), 1.7 * 0.942, 1e-4); // after Pîtres, 864
-		expect(run(1, 'X-DENIER', 800, 'XAG', 800, 'cti')).toMatchObject({ ok: true, tier: 'B' });
-		const merovingian = run(1, 'X-DENIER', 700, 'XAG', 700, 'cti');
+		expect(run(1, 'X-XFD', 800, 'XAG', 800, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+		const merovingian = run(1, 'X-XFD', 700, 'XAG', 700, 'cti');
 		expect(merovingian).toMatchObject({ ok: true, tier: 'D' });
-		expect(run(1, 'X-DENIER', 878, 'XAG', 878, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XFD', 878, 'XAG', 878, 'cti').ok).toBe(false);
 	});
 
 	it('buys 10 to 14 litres of wheat in 794 at Frankfurt’s ceiling (D)', () => {
 		// 4 deniers a modius of 40 to 55 litres (Devroey pp. 205, 207).
-		const r = run(1, 'X-DENIER', 794, 'X-WHEAT', 794, 'cti');
+		const r = run(1, 'X-XFD', 794, 'X-XWT', 794, 'cti');
 		near(amount(r), Math.sqrt(0.1 * 0.1375), 1e-4);
 		expect(r.ok && r.tier).toBe('D');
 		// About 15 g of silver a hectolitre: below Egypt's 25–40 g of the 6th–7th centuries.
 		const gPerHl = (1.7 * 0.928) / amount(r);
 		expect(gPerHl).toBeGreaterThan(10);
 		expect(gPerHl).toBeLessThan(20);
-		expect(run(1, 'X-DENIER', 794, 'USD', 2020, 'wheat').ok).toBe(true);
+		expect(run(1, 'X-XFD', 794, 'USD', 2020, 'wheat').ok).toBe(true);
 		// From 800 wheat is Byzantium's, in gold coins: with no gold:silver ratio shipped then, a
 		// denier can't reach it.
-		expect(run(1, 'X-DENIER', 830, 'X-WHEAT', 830, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XFD', 830, 'X-XWT', 830, 'cti').ok).toBe(false);
 	});
 
 	it('goes by weight of silver to today', () => {
-		const kept = run(1, 'X-DENIER', 800, 'USD', 2020, 'metal');
+		const kept = run(1, 'X-XFD', 800, 'USD', 2020, 'metal');
 		const ounce2020 = amount(run(1, 'XAG', 2020, 'USD', 2020, 'cti'));
 		near(amount(kept), ((1.7 * 0.928) / OZ) * ounce2020, 1e-3);
 	});
@@ -1317,15 +1315,15 @@ describe('golden: the Frankish denier (M5)', () => {
 
 describe('golden: the English penny before 1209 (M5)', () => {
 	const OZ = 31.1034768;
-	const grams = (year: number) => amount(run(1, 'X-PENNY', year, 'XAG', year, 'cti')) * OZ;
+	const grams = (year: number) => amount(run(1, 'X-XEP', year, 'XAG', year, 'cti')) * OZ;
 
 	it('loses most of its silver in the 870s, and gets it back (MacKay 2015, 2019)', () => {
 		near(grams(860), 1.375 * 0.65, 1e-3); // Burgred: 1.30–1.45 g at 60–70%
 		near(grams(873), 1.075 * 0.2, 1e-3); // Alfred's Lunettes: about 20%
 		expect(grams(890) / grams(873)).toBeGreaterThan(6); // the heavier penny of c. 880
-		expect(run(1, 'X-PENNY', 873, 'XAG', 873, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'X-XEP', 873, 'XAG', 873, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 		// Where the silver content is unmeasured, D, with the range from 60% to fine silver.
-		expect(run(1, 'X-PENNY', 930, 'XAG', 930, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'X-XEP', 930, 'XAG', 930, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 	});
 
 	it('meets the pound sterling’s silver at 1209 within a few percent', () => {
@@ -1334,34 +1332,34 @@ describe('golden: the English penny before 1209 (M5)', () => {
 		const pound = amount(run(1, 'GBP', 1209, 'XAG', 1209, 'cti')) * OZ;
 		expect(Math.abs(grams(1208) * 240 - pound) / pound).toBeLessThan(0.05);
 		// From 1209 a penny is 1/240 of the pound (the lineage link).
-		near(amount(run(1, 'X-PENNY', 1209, 'XAG', 1209, 'cti')) * OZ, pound / 240, 1e-6);
+		near(amount(run(1, 'X-XEP', 1209, 'XAG', 1209, 'cti')) * OZ, pound / 240, 1e-6);
 	});
 
 	it('pays a serjeant’s day in the 1160s (Round 1895, D)', () => {
-		const r = run(1, 'X-PENNY', 1164, 'X-WAGE', 1164, 'cti');
+		const r = run(1, 'X-XEP', 1164, 'X-XWG', 1164, 'cti');
 		near(amount(r), 1, 1e-6);
 		expect(r.ok && r.tier).toBe('D');
-		expect(run(1, 'X-PENNY', 1164, 'USD', 2020, 'labour').ok).toBe(true);
-		expect(run(1, 'X-PENNY', 1164, 'USD', 2020, 'metal').ok).toBe(true);
+		expect(run(1, 'X-XEP', 1164, 'USD', 2020, 'labour').ok).toBe(true);
+		expect(run(1, 'X-XEP', 1164, 'USD', 2020, 'metal').ok).toBe(true);
 	});
 });
 
 describe('golden: the livre tournois, 1258–1513 (M5)', () => {
 	const OZ = 31.1034768;
-	const grams = (year: number) => amount(run(1, 'X-LIVRE', year, 'XAG', year, 'cti')) * OZ;
+	const grams = (year: number) => amount(run(1, 'X-XLT', year, 'XAG', year, 'cti')) * OZ;
 
 	it('starts at Saint Louis’s 80 g of silver, near Wikipedia’s figure for 1266', () => {
 		// Wailly's Table IV: 17.8487 francs of 4.5 g; Wikipedia: the gros tournois of 4.044 g fine
 		// was a sou, so a livre of 20 sous is 80.88 g (at legal rather than tolerance fineness).
 		near(grams(1266), 17.8487 * 4.5, 0.01);
 		expect(Math.abs(grams(1266) / 80.88 - 1)).toBeLessThan(0.01);
-		expect(run(1, 'X-LIVRE', 1266, 'XAG', 1266, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+		expect(run(1, 'X-XLT', 1266, 'XAG', 1266, 'cti')).toMatchObject({ ok: true, tier: 'B' });
 	});
 
 	it('falls through Philip IV’s debasement, the 1350s and the civil war of 1417–1422', () => {
 		expect(grams(1305)).toBeLessThan(grams(1290) / 2.5);
 		expect(grams(1420)).toBeLessThan(10);
-		expect(run(1, 'X-LIVRE', 1420, 'XAG', 1420, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'X-XLT', 1420, 'XAG', 1420, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 		near(grams(1500), (17.8487 * 4.5 * (11 + 487 / 715)) / (45 + 261 / 455), 0.01);
 	});
 
@@ -1370,21 +1368,21 @@ describe('golden: the livre tournois, 1258–1513 (M5)', () => {
 		// fineness; Wailly's pied is at tolerance), and the franc of 4.5 g was 1.0125 livres.
 		expect(Math.abs(grams(1730) / (27.03 / 6) - 1)).toBeLessThan(0.015);
 		expect(Math.abs(grams(1795) / (4.5 / 1.0125) - 1)).toBeLessThan(0.005);
-		expect(run(1, 'X-LIVRE', 1720, 'XAG', 1720, 'cti')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'X-LIVRE', 1785, 'XAG', 1785, 'cti')).toMatchObject({ ok: true, tier: 'B' });
-		expect(run(1, 'X-LIVRE', 1795, 'XAG', 1795, 'cti')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'X-LIVRE', 1796, 'XAG', 1796, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XLT', 1720, 'XAG', 1720, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'X-XLT', 1785, 'XAG', 1785, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+		expect(run(1, 'X-XLT', 1795, 'XAG', 1795, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'X-XLT', 1796, 'XAG', 1796, 'cti').ok).toBe(false);
 	});
 
 	it('becomes the franc at 1 livre 3 deniers', () => {
-		const r = run(81, 'X-LIVRE', 1795, 'X-FRF-1795', 1795, 'cti');
+		const r = run(81, 'X-XLT', 1795, 'X-FRR', 1795, 'cti');
 		expect(r.ok).toBe(true);
 		near(amount(r), 80, 0.005);
 	});
 
 	it('goes by weight of silver to today', () => {
-		expect(run(1, 'X-LIVRE', 1400, 'USD', 2020, 'metal').ok).toBe(true);
-		expect(run(1, 'X-LIVRE', 1780, 'USD', 2020, 'metal').ok).toBe(true);
+		expect(run(1, 'X-XLT', 1400, 'USD', 2020, 'metal').ok).toBe(true);
+		expect(run(1, 'X-XLT', 1780, 'USD', 2020, 'metal').ok).toBe(true);
 	});
 });
 
@@ -1392,15 +1390,15 @@ describe('golden: the Athenian drachma and the Babylonian shekel (M5)', () => {
 	const OZ = 31.1034768;
 
 	it('weighs the drachma at the Attic 4.31 g, and the shekel at 8.4 g', () => {
-		near(amount(run(1, 'X-DRACHMA', -300, 'XAG', -300, 'cti')) * OZ, 4.31, 1e-4);
-		near(amount(run(1, 'X-SHEKEL', -1000, 'XAG', -1000, 'cti')) * OZ, 8.4, 1e-4);
-		expect(run(1, 'X-DRACHMA', -510, 'XAG', -510, 'cti').ok).toBe(false);
-		expect(run(1, 'X-SHEKEL', -1000, 'XAG', -1000, 'cti')).toMatchObject({ tier: 'C' });
+		near(amount(run(1, 'X-XAR', -300, 'XAG', -300, 'cti')) * OZ, 4.31, 1e-4);
+		near(amount(run(1, 'X-XBS', -1000, 'XAG', -1000, 'cti')) * OZ, 8.4, 1e-4);
+		expect(run(1, 'X-XAR', -510, 'XAG', -510, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XBS', -1000, 'XAG', -1000, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
 	it('buys 17.28 litres of wheat a drachma at the end of the 5th century', () => {
 		// 3 drachmas a medimnos of 51.84 litres.
-		const r = run(1, 'X-DRACHMA', -404, 'X-WHEAT', -404, 'cti');
+		const r = run(1, 'X-XAR', -404, 'X-XWT', -404, 'cti');
 		near(amount(r), 51.84 / 3 / 100, 1e-6);
 		expect(r).toMatchObject({ tier: 'D' });
 		// In silver, about 25 g a hectolitre: the order of Roman Egypt's 17.5 g.
@@ -1410,21 +1408,21 @@ describe('golden: the Athenian drachma and the Babylonian shekel (M5)', () => {
 	});
 
 	it('pays a labourer a third of a drachma a day, and Hammurabi’s 30 days a shekel', () => {
-		near(amount(run(1, 'X-DRACHMA', -440, 'X-WAGE', -440, 'cti')), 3, 1e-9);
-		near(amount(run(1, 'X-SHEKEL', -1799, 'X-WAGE', -1799, 'cti')), 30, 1e-9);
+		near(amount(run(1, 'X-XAR', -440, 'X-XWG', -440, 'cti')), 3, 1e-9);
+		near(amount(run(1, 'X-XBS', -1799, 'X-XWG', -1799, 'cti')), 30, 1e-9);
 		// Law 273: 6 and 5 grains of 180 a day, 30 to 36 days a shekel.
-		const days = amount(run(1, 'X-SHEKEL', -1799, 'X-WAGE', -1799, 'cti'));
+		const days = amount(run(1, 'X-XBS', -1799, 'X-XWG', -1799, 'cti'));
 		expect(days).toBeGreaterThanOrEqual(180 / 6);
 		expect(days).toBeLessThanOrEqual(180 / 5);
 	});
 
 	it('converts to today by silver, wheat and work', () => {
 		for (const [id, year, method] of [
-			['X-DRACHMA', -300, 'metal'],
-			['X-DRACHMA', -404, 'wheat'],
-			['X-DRACHMA', -440, 'labour'],
-			['X-SHEKEL', -500, 'metal'],
-			['X-SHEKEL', -1799, 'labour']
+			['X-XAR', -300, 'metal'],
+			['X-XAR', -404, 'wheat'],
+			['X-XAR', -440, 'labour'],
+			['X-XBS', -500, 'metal'],
+			['X-XBS', -1799, 'labour']
 		] as const)
 			expect(run(1, id, year, 'USD', 2020, method).ok, `${id} ${year} ${method}`).toBe(true);
 	});
@@ -1459,21 +1457,21 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 	const OZ = 31.1034768;
 
 	it('holds 3.526 g of gold a ducat, 1284–1797', () => {
-		near(amount(run(1, 'X-DUCAT', 1500, 'XAU', 1500, 'cti')) * OZ, 3.545 * 0.9947, 1e-4);
-		expect(run(1, 'X-DUCAT', 1500, 'XAU', 1500, 'cti')).toMatchObject({ tier: 'B' });
-		expect(run(1, 'X-DUCAT', 1800, 'XAU', 1800, 'cti').ok).toBe(false);
-		expect(run(1, 'X-DUCAT', 1500, 'USD', 2020, 'metal').ok).toBe(true);
+		near(amount(run(1, 'X-XVD', 1500, 'XAU', 1500, 'cti')) * OZ, 3.545 * 0.9947, 1e-4);
+		expect(run(1, 'X-XVD', 1500, 'XAU', 1500, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-XVD', 1800, 'XAU', 1800, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XVD', 1500, 'USD', 2020, 'metal').ok).toBe(true);
 	});
 
 	it('weighs the Spanish dollar at each reform', () => {
-		const grams = (year: number) => amount(run(1, 'X-SPDOLLAR', year, 'XAG', year, 'cti')) * OZ;
+		const grams = (year: number) => amount(run(1, 'X-XSD', year, 'XAG', year, 'cti')) * OZ;
 		near(grams(1600), 25.561, 1e-4);
 		near(grams(1750), 24.809, 1e-4);
 		near(grams(1800), 24.443, 1e-4);
 	});
 
 	it('is worth about four shillings and sixpence in 1750, by their silver', () => {
-		const pounds = amount(run(1, 'X-SPDOLLAR', 1750, 'GBP', 1750, 'cti'));
+		const pounds = amount(run(1, 'X-XSD', 1750, 'GBP', 1750, 'cti'));
 		expect(Math.abs(pounds / (54 / 240) - 1)).toBeLessThan(0.02);
 	});
 });
@@ -1506,7 +1504,7 @@ describe('golden: gold against silver, 1344–1788 (M5)', () => {
 
 	it('fills 1790, which the yearly rates leave empty, from the pound’s silver and Soetbeer', () => {
 		near(amount(run(1, 'XAU', 1790, 'GBP', 1790, 'cti')), 4.2, 0.01);
-		near(amount(run(1, 'GBP', 1790, 'X-LIVRE', 1790, 'cti')), 25, 0.02);
+		near(amount(run(1, 'GBP', 1790, 'X-XLT', 1790, 'cti')), 25, 0.02);
 		// The metal method still values a pound of 1790 by gold, like 1789 and 1791.
 		const metal = (y: number) => amount(run(1, 'GBP', y, 'USD', 2020, 'metal'));
 		near(metal(1790), metal(1791), 0.02);
@@ -1531,21 +1529,21 @@ describe('golden: gold against silver, 1344–1788 (M5)', () => {
 	});
 
 	it('values a ducat of 1500 at about 4s 4d, and one of 1750 at about 9s 2d', () => {
-		near(amount(run(1, 'X-DUCAT', 1500, 'GBP', 1500, 'cti')), 52 / 240, 0.02);
-		near(amount(run(1, 'X-DUCAT', 1750, 'GBP', 1750, 'cti')), 110 / 240, 0.02);
+		near(amount(run(1, 'X-XVD', 1500, 'GBP', 1500, 'cti')), 52 / 240, 0.02);
+		near(amount(run(1, 'X-XVD', 1750, 'GBP', 1750, 'cti')), 110 / 240, 0.02);
 	});
 });
 
 describe('golden: barley in Babylon (M5)', () => {
 	it('prices a year at the median of its months, from van der Spek’s file', () => {
 		// 203 BCE (−202): 3.72 and 3.75 g of silver a hectolitre; 572 BCE (−571): 10.62 g.
-		near(amount(run(1, 'X-SHEKEL', -202, 'X-BARLEY', -202, 'cti')), 8.4 / 3.735, 1e-4);
-		near(amount(run(1, 'X-SHEKEL', -571, 'X-BARLEY', -571, 'cti')), 8.4 / 10.62, 1e-4);
+		near(amount(run(1, 'X-XBS', -202, 'X-XBL', -202, 'cti')), 8.4 / 3.735, 1e-4);
+		near(amount(run(1, 'X-XBS', -571, 'X-XBL', -571, 'cti')), 8.4 / 10.62, 1e-4);
 	});
 
 	it('rates the diaries’ years B and estimates the years between them, E', () => {
 		const OZ = 31.1034768;
-		const barley = (year: number) => run(OZ, 'XAG', year, 'X-BARLEY', year, 'cti');
+		const barley = (year: number) => run(OZ, 'XAG', year, 'X-XBL', year, 'cti');
 		expect(barley(-202)).toMatchObject({ ok: true, tier: 'B' });
 		expect(barley(-571)).toMatchObject({ ok: true, tier: 'C' });
 		expect(barley(-200)).toMatchObject({ ok: true, tier: 'E' });
@@ -1553,11 +1551,11 @@ describe('golden: barley in Babylon (M5)', () => {
 	});
 
 	it('goes to today in barley, from the shekel and the drachma', () => {
-		const r = run(1, 'X-SHEKEL', -202, 'USD', 2019, 'barley');
+		const r = run(1, 'X-XBS', -202, 'USD', 2019, 'barley');
 		expect(r).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'X-DRACHMA', -202, 'USD', 2019, 'barley').ok).toBe(true);
+		expect(run(1, 'X-XAR', -202, 'USD', 2019, 'barley').ok).toBe(true);
 		// Barley has no price in Rome's years.
-		expect(run(1, 'X-DENARIUS', 50, 'USD', 2019, 'barley').ok).toBe(false);
+		expect(run(1, 'X-XRD', 50, 'USD', 2019, 'barley').ok).toBe(false);
 	});
 });
 
@@ -1611,21 +1609,21 @@ describe('golden: the pound sterling by silver, 1209–1788 (M5)', () => {
 	it('starts with its data in 1209, and is 240 pennies before', () => {
 		near(
 			amount(run(1, 'GBP', 1208, 'XAG', 1208, 'cti')),
-			240 * amount(run(1, 'X-PENNY', 1208, 'XAG', 1208, 'cti')),
+			240 * amount(run(1, 'X-XEP', 1208, 'XAG', 1208, 'cti')),
 			1e-6
 		);
 	});
 });
 
 describe('golden: wheat in medieval England (M5)', () => {
-	const HL_PER_OZ = (year: number) => amount(run(1, 'XAG', year, 'X-WHEAT', year, 'cti'));
+	const HL_PER_OZ = (year: number) => amount(run(1, 'XAG', year, 'X-XWT', year, 'cti'));
 
 	it('prices wheat every harvest year 1260–1500 from Rogers', () => {
 		// 1260: 57 pence a quarter (Rogers via Allen–Unger), 27.3 g of silver a hectolitre.
 		near(31.1034768 / HL_PER_OZ(1260), 27.3, 5e-3);
-		expect(run(1, 'XAG', 1400, 'X-WHEAT', 1400, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+		expect(run(1, 'XAG', 1400, 'X-XWT', 1400, 'cti')).toMatchObject({ ok: true, tier: 'B' });
 		// Between Egypt's last price (c. 700) and England's first: nothing in silver.
-		expect(run(1, 'XAG', 1000, 'X-WHEAT', 1000, 'cti').ok).toBe(false);
+		expect(run(1, 'XAG', 1000, 'X-XWT', 1000, 'cti').ok).toBe(false);
 	});
 
 	it('continues with Mitchell’s averages to 1914', () => {
@@ -1647,14 +1645,14 @@ describe('golden: wheat in medieval England (M5)', () => {
 		expect(r.ok).toBe(true);
 		// Rogers's 1261–1400 average of 70.75 d. a quarter puts a pound at about 3.4 quarters
 		// (about 9.6 hl); any year's pound buys between 1 and 30 hl.
-		const hl = amount(run(1, 'GBP', 1300, 'X-WHEAT', 1300, 'cti'));
+		const hl = amount(run(1, 'GBP', 1300, 'X-XWT', 1300, 'cti'));
 		expect(hl).toBeGreaterThan(1);
 		expect(hl).toBeLessThan(30);
 	});
 });
 
 describe('golden: wheat 1915–1959 from US farm prices (M5)', () => {
-	const HL_PER_USD = (year: number) => amount(run(1, 'USD', year, 'X-WHEAT', year, 'cti'));
+	const HL_PER_USD = (year: number) => amount(run(1, 'USD', year, 'X-XWT', year, 'cti'));
 	const BUSHEL_HL = (2150.42 * 2.54 ** 3) / 100000;
 	const geomean = (xs: number[]) => Math.exp(xs.reduce((a, x) => a + Math.log(x), 0) / xs.length);
 	const years = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -1699,7 +1697,7 @@ describe('golden: wheat 1915–1959 from US farm prices (M5)', () => {
 	it('prices each year at the farm price, raised 11.8% to market prices (C)', () => {
 		for (const y of [1915, 1932, 1945, 1959]) {
 			near(HL_PER_USD(y), BUSHEL_HL / FARM[y]! / 1.118, 1e-4);
-			expect(run(1, 'USD', y, 'X-WHEAT', y, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+			expect(run(1, 'USD', y, 'X-XWT', y, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 		}
 		expect(run(1, 'USD', 1930, 'USD', 2020, 'wheat').ok).toBe(true);
 	});
@@ -1823,34 +1821,34 @@ describe('golden: older money’s lineage (M5)', () => {
 		history.lineage.find((l) => l.from === from && l.to === to);
 
 	it('the penny becomes the pound at 240 to one, so a pound of 1100 is pennies', () => {
-		expect(link('X-PENNY', 'GBP')).toMatchObject({ ratio: 240, tier: 'B' });
-		expect(link('X-PENNY', 'GBP')).not.toHaveProperty('informational');
+		expect(link('X-XEP', 'GBP')).toMatchObject({ ratio: 240, tier: 'B' });
+		expect(link('X-XEP', 'GBP')).not.toHaveProperty('informational');
 		near(
 			amount(run(1, 'GBP', 1100, 'USD', 2020, 'metal')),
-			240 * amount(run(1, 'X-PENNY', 1100, 'USD', 2020, 'metal')),
+			240 * amount(run(1, 'X-XEP', 1100, 'USD', 2020, 'metal')),
 			1e-6
 		);
 	});
 
 	it('the Spanish dollar becomes the Mexican peso at par, so a peso of 1800 is weighed in silver', () => {
-		expect(link('X-SPDOLLAR', 'MXP')).toMatchObject({ ratio: 1, tier: 'B' });
+		expect(link('X-XSD', 'MXP')).toMatchObject({ ratio: 1, tier: 'B' });
 		near(
 			amount(run(1, 'MXP', 1800, 'USD', 2020, 'metal')),
-			amount(run(1, 'X-SPDOLLAR', 1800, 'USD', 2020, 'metal')),
+			amount(run(1, 'X-XSD', 1800, 'USD', 2020, 'metal')),
 			1e-6
 		);
 	});
 
 	it('shows, but never converts through, the looser ties', () => {
 		for (const [from, to] of [
-			['X-SPDOLLAR', 'USD'],
-			['X-DENARIUS', 'X-SOLIDUS'],
-			['X-DRACHMA', 'X-DENARIUS'],
-			['X-DENIER', 'X-PENNY']
+			['X-XSD', 'USD'],
+			['X-XRD', 'X-XRS'],
+			['X-XAR', 'X-XRD'],
+			['X-XFD', 'X-XEP']
 		])
 			expect(link(from!, to!), `${from} → ${to}`).toMatchObject({ informational: true });
 		// The Spanish dollar keeps its silver after 1792: no yearly dollar rate from the link.
-		expect(history.fx['X-SPDOLLAR']!.values).toEqual([]);
+		expect(history.fx['X-XSD']!.values).toEqual([]);
 		expect(run(1, 'USD', 1750, 'GBP', 1750, 'cti').ok).toBe(false);
 	});
 });
@@ -1859,26 +1857,26 @@ describe('golden: the hyperpyron and the Venetian lira (M5)', () => {
 	const OZ = 31.1034768;
 
 	it('weighs the hyperpyron’s gold by its carats, reign by reign', () => {
-		const grams = (y: number) => amount(run(1, 'X-HYPERPYRON', y, 'XAU', y, 'cti')) * OZ;
+		const grams = (y: number) => amount(run(1, 'X-XBH', y, 'XAU', y, 'cti')) * OZ;
 		near(grams(1100), (4.45 * 20.5) / 24, 1e-4);
 		near(grams(1270), (4.45 * 15) / 24, 1e-4);
 		near(grams(1300), (4.45 * 12) / 24, 1e-4);
-		expect(run(1, 'X-HYPERPYRON', 1360, 'XAU', 1360, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XBH', 1360, 'XAU', 1360, 'cti').ok).toBe(false);
 	});
 
 	it('values the Venetian lira by its silver, near its stated tariffs', () => {
 		// The zecchino passed for 22 lire after 1750, and the lira for 0.5116 Italian lire
 		// (= francs, at par) in 1848 (Wikipedia, "Venetian lira").
-		near(amount(run(1, 'X-DUCAT', 1780, 'X-VENLIRA', 1780, 'cti')), 22, 0.03);
-		near(amount(run(1, 'X-VENLIRA', 1840, 'X-FRF-1795', 1840, 'cti')), 0.5116, 0.04);
-		near(amount(run(1, 'X-VENLIRA', 1578, 'XAG', 1578, 'cti')) * OZ, 30.1 / 7, 1e-4);
+		near(amount(run(1, 'X-XVD', 1780, 'X-XVL', 1780, 'cti')), 22, 0.03);
+		near(amount(run(1, 'X-XVL', 1840, 'X-FRR', 1840, 'cti')), 0.5116, 0.04);
+		near(amount(run(1, 'X-XVL', 1578, 'XAG', 1578, 'cti')) * OZ, 30.1 / 7, 1e-4);
 	});
 
 	it('links them to what came before and after, shown only', () => {
 		for (const [from, to] of [
-			['X-SOLIDUS', 'X-HYPERPYRON'],
-			['X-DUCAT', 'X-VENLIRA'],
-			['X-VENLIRA', 'ITL']
+			['X-XRS', 'X-XBH'],
+			['X-XVD', 'X-XVL'],
+			['X-XVL', 'ITL']
 		])
 			expect(
 				history.lineage.find((l) => l.from === from && l.to === to),
@@ -1892,26 +1890,26 @@ describe('golden: the florin, and Venice’s lira back to 1200 (M5)', () => {
 	const silver = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;
 
 	it('weighs the florin at 3.499 g of gold, at par with the ducat it was copied by', () => {
-		near(amount(run(1, 'X-FLORIN', 1400, 'XAU', 1400, 'cti')) * OZ, 3.499, 1e-4);
-		near(amount(run(1, 'X-FLORIN', 1400, 'X-DUCAT', 1400, 'cti')), 3.499 / (3.545 * 0.9947), 1e-4);
-		expect(run(1, 'X-FLORIN', 1540, 'XAU', 1540, 'cti').ok).toBe(false);
+		near(amount(run(1, 'X-XFF', 1400, 'XAU', 1400, 'cti')) * OZ, 3.499, 1e-4);
+		near(amount(run(1, 'X-XFF', 1400, 'X-XVD', 1400, 'cti')), 3.499 / (3.545 * 0.9947), 1e-4);
+		expect(run(1, 'X-XFF', 1540, 'XAU', 1540, 'cti').ok).toBe(false);
 	});
 
 	it('follows the grosso of 2.1 g: 26 piccoli in 1200, 32 in 1284, 48 in 1350', () => {
-		near(silver('X-VENLIRA', 1200), (240 * 2.1) / 26, 1e-4);
-		near(silver('X-VENLIRA', 1284), (240 * 2.1) / 32, 1e-4);
-		near(silver('X-VENLIRA', 1350), (240 * 2.1) / 48, 1e-4);
-		near(amount(run(1, 'X-DUCAT', 1472, 'X-VENLIRA', 1472, 'cti')), 6.2, 1e-4);
+		near(silver('X-XVL', 1200), (240 * 2.1) / 26, 1e-4);
+		near(silver('X-XVL', 1284), (240 * 2.1) / 32, 1e-4);
+		near(silver('X-XVL', 1350), (240 * 2.1) / 48, 1e-4);
+		near(amount(run(1, 'X-XVD', 1472, 'X-XVL', 1472, 'cti')), 6.2, 1e-4);
 	});
 
 	it('values the new ducat near its 2.4 lire of 1284, at Florence’s ratio', () => {
-		near(amount(run(1, 'X-DUCAT', 1284, 'X-VENLIRA', 1284, 'cti')), 2.4, 0.02);
+		near(amount(run(1, 'X-XVD', 1284, 'X-XVL', 1284, 'cti')), 2.4, 0.02);
 	});
 });
 
 describe('golden: the Rhenish gulden (M5)', () => {
 	const OZ = 31.1034768;
-	const gold = (y: number) => amount(run(1, 'X-RHGULDEN', y, 'XAU', y, 'cti')) * OZ;
+	const gold = (y: number) => amount(run(1, 'X-XRG', y, 'XAU', y, 'cti')) * OZ;
 
 	it('follows the ordinances’ steps, 1354–1626, with no year empty', () => {
 		near(gold(1354), 3.469, 1e-4);
@@ -1925,10 +1923,10 @@ describe('golden: the Rhenish gulden (M5)', () => {
 		near(gold(1500), 2.527, 1e-4);
 		near(gold(1600), 2.5, 1e-4);
 		near(3.24 * 0.77, 2.5, 0.003);
-		near(amount(run(1, 'X-RHGULDEN', 1354, 'X-FLORIN', 1354, 'cti')), 1, 0.01);
+		near(amount(run(1, 'X-XRG', 1354, 'X-XFF', 1354, 'cti')), 1, 0.01);
 		for (let y = 1354; y <= 1626; y++)
-			expect(run(1, 'X-RHGULDEN', y, 'XAU', y, 'cti'), `${y}`).toMatchObject({ ok: true });
-		expect(run(1, 'X-RHGULDEN', 1450, 'XAU', 1450, 'cti')).toMatchObject({ tier: 'C' });
+			expect(run(1, 'X-XRG', y, 'XAU', y, 'cti'), `${y}`).toMatchObject({ ok: true });
+		expect(run(1, 'X-XRG', 1450, 'XAU', 1450, 'cti')).toMatchObject({ tier: 'C' });
 	});
 });
 
@@ -1948,16 +1946,16 @@ describe('golden: Florence’s gold:silver ratio, its lira and the Tuscan fiorin
 	});
 
 	it('puts the florin at par with the Florentine lira in 1252, and the lira at 3.8 g by 1803', () => {
-		near(amount(run(1, 'X-FLORIN', 1252, 'X-FLLIRA', 1252, 'cti')), 1, 0.08);
-		near(amount(run(1, 'X-FLLIRA', 1803, 'XAG', 1803, 'cti')) * OZ, 3.78, 0.01);
+		near(amount(run(1, 'X-XFF', 1252, 'X-XFL', 1252, 'cti')), 1, 0.08);
+		near(amount(run(1, 'X-XFL', 1803, 'XAG', 1803, 'cti')) * OZ, 3.78, 0.01);
 	});
 
 	it('makes the fiorino 1⅔ Tuscan lire and 1.4 Italian lire (francs), both by silver', () => {
-		near(amount(run(1, 'X-TUSFIORINO', 1826, 'X-FLLIRA', 1826, 'cti')), 5 / 3, 0.01);
-		near(amount(run(1, 'X-TUSFIORINO', 1859, 'X-FRF-1795', 1859, 'cti')), 1.4, 0.02);
+		near(amount(run(1, 'X-XTF', 1826, 'X-XFL', 1826, 'cti')), 5 / 3, 0.01);
+		near(amount(run(1, 'X-XTF', 1859, 'X-FRR', 1859, 'cti')), 1.4, 0.02);
 		for (const [from, to] of [
-			['X-FLLIRA', 'X-TUSFIORINO'],
-			['X-TUSFIORINO', 'ITL']
+			['X-XFL', 'X-XTF'],
+			['X-XTF', 'ITL']
 		])
 			expect(
 				history.lineage.find((l) => l.from === from && l.to === to),
@@ -1966,12 +1964,12 @@ describe('golden: Florence’s gold:silver ratio, its lira and the Tuscan fiorin
 	});
 
 	it('fills the Venetian lira 1390–1577 from Malanima, near the checked points', () => {
-		const silver = (y: number) => amount(run(1, 'X-VENLIRA', y, 'XAG', y, 'cti')) * OZ;
+		const silver = (y: number) => amount(run(1, 'X-XVL', y, 'XAG', y, 'cti')) * OZ;
 		near(silver(1400), 8.6, 0.001);
 		// The ducat at 6.2 lire by 1472 (Wikipedia), and still about that in 1500.
-		near(amount(run(1, 'X-DUCAT', 1500, 'X-VENLIRA', 1500, 'cti')), 6.2, 0.03);
+		near(amount(run(1, 'X-XVD', 1500, 'X-XVL', 1500, 'cti')), 6.2, 0.03);
 		// 1351–1389, between 1350's grosso figure and Malanima's from 1390, is estimated.
-		expect(run(1, 'X-VENLIRA', 1370, 'XAG', 1370, 'cti')).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-XVL', 1370, 'XAG', 1370, 'cti')).toMatchObject({ tier: 'E' });
 	});
 });
 
@@ -1985,15 +1983,15 @@ describe('golden: more gaps filled (M5)', () => {
 		expect(run(1, 'XAU', 1147, 'XAG', 1147, 'cti')).toMatchObject({ tier: 'D' });
 		expect(run(1, 'XAU', 1170, 'XAG', 1170, 'cti')).toMatchObject({ tier: 'E' });
 		// So a penny meets gold, and a hyperpyron silver, from 1147.
-		expect(run(1, 'X-PENNY', 1150, 'XAU', 1150, 'cti').ok).toBe(true);
-		expect(run(1, 'X-HYPERPYRON', 1200, 'X-PENNY', 1200, 'cti').ok).toBe(true);
+		expect(run(1, 'X-XEP', 1150, 'XAU', 1150, 'cti').ok).toBe(true);
+		expect(run(1, 'X-XBH', 1200, 'X-XEP', 1200, 'cti').ok).toBe(true);
 	});
 
 	it('fills the Venetian lira 1601–1749 from Malanima, and estimates 1579–1600', () => {
-		const silver = (y: number) => amount(run(1, 'X-VENLIRA', y, 'XAG', y, 'cti')) * OZ;
+		const silver = (y: number) => amount(run(1, 'X-XVL', y, 'XAG', y, 'cti')) * OZ;
 		near(silver(1601), 4.3, 0.001);
 		near(silver(1745), 2.38, 0.001);
-		expect(run(1, 'X-VENLIRA', 1590, 'XAG', 1590, 'cti')).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-XVL', 1590, 'XAG', 1590, 'cti')).toMatchObject({ tier: 'E' });
 		near(silver(1590), 4.3, 0.01);
 	});
 
@@ -2009,17 +2007,13 @@ describe('golden: the Persian daric’s ratio, and the Confessor’s heavy penny
 	it('takes gold at about 13 times silver c. 500–330 BCE, from the daric at 20 sigloi', () => {
 		near(amount(run(1, 'XAU', -400, 'XAG', -400, 'cti')), (20 * 5.5) / 8.4, 1e-4);
 		expect(run(1, 'XAU', -400, 'XAG', -400, 'cti')).toMatchObject({ tier: 'D' });
-		near(
-			amount(run(1, 'X-DRACHMA', -400, 'XAU', -400, 'cti')) * OZ,
-			4.31 / ((20 * 5.5) / 8.4),
-			0.01
-		);
+		near(amount(run(1, 'X-XAR', -400, 'XAU', -400, 'cti')) * OZ, 4.31 / ((20 * 5.5) / 8.4), 0.01);
 		// After Alexander (330 BCE) nothing is recorded until 301 CE.
 		expect(run(1, 'XAU', -200, 'XAG', -200, 'cti').ok).toBe(false);
 	});
 
 	it('weighs the heavy Expanding Cross penny of c. 1052 at 1.65–1.69 g', () => {
-		const g = amount(run(1, 'X-PENNY', 1052, 'XAG', 1052, 'cti')) * OZ;
+		const g = amount(run(1, 'X-XEP', 1052, 'XAG', 1052, 'cti')) * OZ;
 		expect(g).toBeGreaterThan(1.4);
 		expect(g).toBeLessThan(1.69);
 	});
@@ -2063,10 +2057,10 @@ describe('golden: gold against silver in Rome, from the aureus (M5)', () => {
 
 describe('golden: a labourer’s day in England, 1342–1350 (M5)', () => {
 	it('is 1½ pence in summer, the Statute of Labourers’ wage of 1346 (D)', () => {
-		near(amount(run(1, 'GBP', 1346, 'X-WAGE', 1346, 'cti')), 160, 1e-9);
+		near(amount(run(1, 'GBP', 1346, 'X-XWG', 1346, 'cti')), 160, 1e-9);
 		expect(run(1, 'GBP', 1346, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 		// About 1.8 g of silver, which bought about 5 litres of wheat: near Rome's 4.8.
-		const litres = amount(run(1, 'X-WAGE', 1346, 'X-WHEAT', 1346, 'cti')) * 100;
+		const litres = amount(run(1, 'X-XWG', 1346, 'X-XWT', 1346, 'cti')) * 100;
 		expect(litres).toBeGreaterThan(4);
 		expect(litres).toBeLessThan(7);
 	});

@@ -104,7 +104,7 @@ export function moneyOf(c: Currency, year?: Year, style: AmountStyle = 'currency
 }
 
 /**
- * Codes shown for pre-ISO currencies ("AUP", "RM", "FRF-1795") are this app's own, not
+ * Codes shown for pre-ISO currencies ("AUP", "DER", "XRD") are this app's own, not
  * ISO 4217 codes, and the UI marks them so nobody takes them for official ones.
  */
 export function isIsoCode(c: Currency): boolean {

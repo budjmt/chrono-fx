@@ -62,16 +62,16 @@ describe('checkContinuity', () => {
 	});
 
 	it('names the years a missing link in the chain leaves uncovered', () => {
-		expect(checkContinuity(without('X-DENARIUS'), history)).toEqual([
+		expect(checkContinuity(without('X-XRD'), history)).toEqual([
 			'continuity: no currency converts to today in 60 BCE–311'
 		]);
-		expect(checkContinuity(without('X-SOLIDUS'), history)).toEqual([
+		expect(checkContinuity(without('X-XRS'), history)).toEqual([
 			'continuity: no currency converts to today in 389–674'
 		]);
 		// The hyperpyron covers 1093–1208 too, and the Venetian lira from 1200: only without the
 		// penny and the hyperpyron is there a gap.
-		expect(checkContinuity(without('X-PENNY'), history)).toEqual([]);
-		expect(checkContinuity(without('X-PENNY', 'X-HYPERPYRON'), history)).toEqual([
+		expect(checkContinuity(without('X-XEP'), history)).toEqual([]);
+		expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([
 			'continuity: no currency converts to today in 1093–1199'
 		]);
 	});

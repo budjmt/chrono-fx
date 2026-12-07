@@ -89,9 +89,9 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   nor ISO List Three has them. X-YUG→YUM is rated B at 12 million to 1: Bogetić, Dragutinović and Petrović (2022, _Panoeconomicus_ 69(2)) and Dušanić agree; the 13 million also quoted is the Deutsche Mark's rate on the day.
   BAN→BAM (100:1) is rated B: Liganda states it and the Deutsche Mark pegs agree. **Still open:** TWD (1949, 40,000:1), CNY
   (1955, 10,000:1), IDR (1965) and MYR/SGD/BND (from the Malaya and British Borneo dollar, 1967), whose
-  predecessors weren't in the catalog: added 2026-12-02 as X-TWD-1946, X-CNY-1948, X-IDR-1946 and X-MBBD,
+  predecessors weren't in the catalog: added 2026-12-02 as X-TWL, X-CNR, X-IDP and X-XMB,
   with cited links (40,000:1, 10,000:1, 1,000:1, at par). CNY now starts in 1955 and MYR in 1967, and the
-  build applies these validity fixes to CLDR's territory periods, so X-MBBD carries Malaysia's 1960–66
+  build applies these validity fixes to CLDR's territory periods, so X-XMB carries Malaysia's 1960–66
   rates. Indonesia before 1967 and China before 1957 still have no exchange rate in any source. The Timorese escudo (TPE) has no
   fixed-ratio successor: East Timor used the rupiah under occupation, then the US dollar from 2000.
 
@@ -187,7 +187,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   indexes for Iran 1936–43, Greece 1931–40, Belgium 1929–39, Bulgaria 1929–43, Burma 1931–41, Saigon 1929–43 and Batavia
   1929–41. Ours start later, so each needs a source across the gap, such as the first UN yearbooks (1948–50).
 - **Syria's pound of 2026 (done 2026-12-03).** Worth 100 old ones, with the same code. The old one is now
-  `X-SYP-1948`, as with Venezuela, and the databases' figures to 2025 are in it. fawazahmed0 still quotes the old pound
+  `X-SYL`, as with Venezuela, and the databases' figures to 2025 are in it. fawazahmed0 still quotes the old pound
   (`newSyrianPounds` in `rates/providers.ts`).
 - **Today's rates that are only official (2026-12-03).** Cuba, North Korea, Sudan, Somalia and Yemen are rated D with
   a note (`OFFICIAL_ONLY` in `rates/merge.ts`). Eritrea and Turkmenistan (D) and Burma, Burundi and Malawi (C) were added 2026-12-04. **Still open:** no free feed has their market rates, so a
@@ -204,8 +204,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   escudo 9% off in 1928–30, and single years for Belgium, France, Italy, Spain and Finland. Argentina 1885–98 (gold
   pesos while paper floated) was dropped, and now comes from the gold premium (`sources/williams.ts`).
 
-- **Germany before 1924 (done 2026-12-03, except 1923).** The gold mark (`X-GM`, 1873–1914) and Papiermark
-  (`X-PM`, 1914–1923) are linked at par in August 1914 and to the Reichsmark at 10¹²:1 (Wikipedia). Prices
+- **Germany before 1924 (done 2026-12-03, except 1923).** The gold mark (`X-DEG`, 1873–1914) and Papiermark
+  (`X-DEP`, 1914–1923) are linked at par in August 1914 and to the Reichsmark at 10¹²:1 (Wikipedia). Prices
   for 1873–1922 and Berlin dollar rates for 1914–22 come from official publications, replacing Clio
   Infra's, whose price rates are unusable for Germany (m6-spec.md, 3.2). Prices join 1924 through the
   official 1913/14 = 100 index, so the 1924 break is gone. **Still open (M6):** 1923 and the months of
@@ -218,7 +218,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **FX hub before 1914:** series are against USD only; the spec plans GBP and bullion hubs (M5).
 - **Symbols of older codes (renamed currencies).** CLDR has no symbol for most withdrawn codes, and the
   shared Wikipedia article gives the current code's (₺ dates from 2012). Ten now carry a symbol quoted from
-  the article (`CITED_SYMBOLS`: AFA Af, AZM m, GHC ₵, MKN ден., MZM MT, SLL Le, STD Db, TRL TL, FIM-1860
+  the article (`CITED_SYMBOLS`: AFA Af, AZM m, GHC ₵, MKN ден., MZM MT, SLL Le, STD Db, TRL TL, FIR
   mk, ZMK K). **No quotable source yet:** CSD, ISJ, NIC, ROL, TMM, UGS, VNN, which the app formats as a
   bare number. Several current and union currencies also show no symbol (XOF, XAF, XPF, UZS, MOP, and
   ALL, whose "Lekë" is longer than the three characters the app shows); see the debug page's sample
@@ -276,7 +276,7 @@ Implemented: 23 coins/notes (curated in `CURRENCY_IMAGES`, `scripts/data/overrid
 checked by the build) and 57 era flags (Wikidata P41 statements dated to the currency's last year).
 Still open:
 
-- **Drachma 1944–1953 (X-GRD-1944):** GRD now shows a 1954 1-drachma coin (CC BY-SA 3.0). The 1944–53
+- **Drachma 1944–1953 (X-GRC):** GRD now shows a 1954 1-drachma coin (CC BY-SA 3.0). The 1944–53
   drachma had no coins, only Bank of Greece notes, and Commons has no freely licensed one from those years
   under "Banknotes issued by the Bank of Greece" (searched 2026-11-30; the search stopped at Commons' API
   rate limit, so a second look is worthwhile).

@@ -541,26 +541,26 @@ export const LINEAGE: LineageLink[] = [
 	link('ARL', 'ARP', '1983-06-01', 10_000, 'B', WIKI('Argentine peso argentino')),
 	link('ARP', 'ARA', '1985-06-15', 1000, 'B', WIKI('Argentine peso argentino')),
 	link('ARA', 'ARS', '1992-01-01', 10_000, 'B', WIKI('Argentine austral')),
-	// Venezuela. The bolívar of 2018 and that of 2021 share the code VES (X-VES-2018 in PRE_ISO).
+	// Venezuela. The bolívar of 2018 and that of 2021 share the code VES (X-VEL in PRE_ISO).
 	link('VEB', 'VEF', '2008-01-01', 1000, 'B', {
 		...WIKI('Venezuelan bolívar'),
 		note: 'The hard bolívar replaced the original at Bs.F 1 to Bs. 1,000'
 	}),
-	link('VEF', 'X-VES-2018', '2018-08-20', 100_000, 'B', {
+	link('VEF', 'X-VEL', '2018-08-20', 100_000, 'B', {
 		...WIKI('Venezuelan bolívar'),
 		note: 'The sovereign bolívar replaced the hard bolívar at Bs.S 1 to Bs.F 100,000'
 	}),
-	link('X-VES-2018', 'VES', '2021-10-01', 1_000_000, 'B', {
+	link('X-VEL', 'VES', '2021-10-01', 1_000_000, 'B', {
 		...WIKI('Venezuelan bolívar'),
 		note: 'The “digital bolívar”, worth Bs.S 1,000,000; the code VES was kept'
 	}),
-	// Syria. The new pound kept the code SYP (X-SYP-1948 in PRE_ISO).
-	link('X-SYP-1948', 'SYP', '2026-01-01', 100, 'B', {
+	// Syria. The new pound kept the code SYP (X-SYL in PRE_ISO).
+	link('X-SYL', 'SYP', '2026-01-01', 100, 'B', {
 		...WIKI('Syrian pound', '2026-12-03'),
 		note: 'The new pound is worth 100 old ones; the code SYP was kept'
 	}),
 	// Zimbabwe. The central bank never adopted the code ZWN for the second dollar, and ZWL was used
-	// for two dollars, in 2009 and from 2019 (X-ZWN and X-ZWL-2009 in PRE_ISO). In between, amounts
+	// for two dollars, in 2009 and from 2019 (X-ZWN and X-ZWF in PRE_ISO). In between, amounts
 	// were in US dollars, which the catalog has as X-USD-ZW so that they follow Zimbabwe's prices.
 	link('RHD', 'ZWD', '1980-04-18', 1, 'B', WIKI('Zimbabwean dollar (1980–2009)', '2026-12-03')),
 	link(
@@ -581,13 +581,13 @@ export const LINEAGE: LineageLink[] = [
 	),
 	link(
 		'ZWR',
-		'X-ZWL-2009',
+		'X-ZWF',
 		'2009-02-02',
 		1e12,
 		'B',
 		WIKI('Zimbabwean dollar (1980–2009)', '2026-12-03')
 	),
-	link('X-ZWL-2009', 'X-USD-ZW', '2009-04-12', 250, 'C', {
+	link('X-ZWF', 'X-USD-ZW', '2009-04-12', 250, 'C', {
 		source: 'polgeonow-2015',
 		citation:
 			'Political Geography Now (2015): “Z$250 trillion to $1 USD for 2008-issued notes … and Z$250 to $1 USD for 2009-issued notes”',
@@ -810,74 +810,74 @@ export const LINEAGE: LineageLink[] = [
 	// Pre-ISO predecessors added to the catalog (see PRE_ISO below).
 	// The livre tournois became the franc germinal at 1 franc = 1 livre 3 deniers (1.0125 livres):
 	// "In August 1795, the Monetary Law replaced the livre" (Wikipedia, "French franc").
-	link('X-LIVRE', 'X-FRF-1795', '1795', 1.0125, 'B', WIKI('French franc')),
+	link('X-XLT', 'X-FRR', '1795', 1.0125, 'B', WIKI('French franc')),
 	// Older money (M5). Each note's quote is checked (ANCIENT_LINK_QUOTES, citations.ts). Only
 	// where the value carried over; a name passed on (denarius → denier) is not a link.
-	link('X-PENNY', 'GBP', '1209', 240, 'B', {
+	link('X-XEP', 'GBP', '1209', 240, 'B', {
 		...WIKI('Penny (English coin)', '2026-12-07'),
 		note: 'The pound was 240 pennies throughout: “Pennies of the same nominal value, 1⁄240 of a pound sterling, were in circulation continuously until the creation of the Kingdom of Great Britain in 1707.” The app’s pound starts in 1209, where its figures do.'
 	}),
-	link('X-SPDOLLAR', 'MXP', '1822', 1, 'B', {
+	link('X-XSD', 'MXP', '1822', 1, 'B', {
 		...WIKI('Spanish dollar', '2026-12-07'),
 		note: 'Mexico’s peso carried the Spanish dollar on at par: “Following independence in 1821, Mexican coinage of silver reales and gold escudos followed that of Spanish lines”.'
 	}),
-	link('X-SPDOLLAR', 'USD', '1792', 1, 'B', {
+	link('X-XSD', 'USD', '1792', 1, 'B', {
 		...WIKI('Coinage Act of 1792', '2026-12-07'),
 		informational: true,
 		note: 'The US dollar was defined by it: the Act gave the dollar “the value of a Spanish milled dollar as the same is now current”. The Spanish dollar stayed in use, and legal tender in the United States until 1857.'
 	}),
-	link('X-DENARIUS', 'X-SOLIDUS', '0312', 275_000, 'D', {
+	link('X-XRD', 'X-XRS', '0312', 275_000, 'D', {
 		...WIKI('Solidus (coin)', '2026-12-07'),
 		informational: true,
 		note: 'Constantine’s gold solidus (c. 312) took over as the coin the empire counted in; the denarius, by then a unit of account, kept falling: “the solidus was worth 275,000 increasingly debased denarii”.'
 	}),
-	link('X-DRACHMA', 'X-DENARIUS', '-0145', 1, 'D', {
+	link('X-XAR', 'X-XRD', '-0145', 1, 'D', {
 		...WIKI('Ancient drachma', '2026-12-07'),
 		informational: true,
 		note: 'Under Rome (Greece from 146 BCE) the drachma was reckoned with the denarius, each about 4 g of silver: “a silver drachma (or denarius), which constituted a day’s wage for a manual laborer”.'
 	}),
-	link('X-SOLIDUS', 'X-HYPERPYRON', '1092', 8, 'D', {
+	link('X-XRS', 'X-XBH', '1092', 8, 'D', {
 		...WIKI('Hyperpyron', '2026-12-07'),
 		informational: true,
 		note: 'Alexios I replaced the debased solidus (nomisma) with the hyperpyron in 1092: “in 1092, Emperor Alexios I Komnenos … introduced a new gold coin, the hyperpyron”. About 8 to one is worked out from their gold (3.80 g against 0.48 g), not a legal rate.'
 	}),
-	link('X-FLORIN', 'X-DUCAT', '1284', 1, 'B', {
+	link('X-XFF', 'X-XVD', '1284', 1, 'B', {
 		...WIKI('Venetian lira', '2026-12-07'),
 		informational: true,
 		note: 'Venice’s ducat copied Florence’s florin, about 3.5 g of gold each: “Issued in 1284 in imitation of the Florentine florin and containing around 3.5 g fine gold”. The florin went on until 1533.'
 	}),
-	link('X-FLORIN', 'X-RHGULDEN', '1354', 1, 'B', {
+	link('X-XFF', 'X-XRG', '1354', 1, 'B', {
 		...WIKI('Florin', '2026-12-07'),
 		informational: true,
 		note: 'The Rhine mints copied the florin: “A variant of the florin was the Rhenish gulden … initially at a standard practically identical to the Florentine florin”. It was debased after; the florin went on unchanged.'
 	}),
-	link('X-FLLIRA', 'X-TUSFIORINO', '1826', 5 / 3, 'B', {
+	link('X-XFL', 'X-XTF', '1826', 5 / 3, 'B', {
 		...WIKI('Tuscan fiorino', '2026-12-07'),
 		informational: true,
 		note: 'Leopold II replaced the Tuscan lira with the fiorino: “The fiorino replaced the Tuscan lira at a rate of 1+2⁄3 lire = 1 fiorino.”'
 	}),
-	link('X-TUSFIORINO', 'ITL', '1859', 1 / 1.4, 'B', {
+	link('X-XTF', 'ITL', '1859', 1 / 1.4, 'B', {
 		...WIKI('Tuscan fiorino', '2026-12-07'),
 		informational: true,
 		note: 'Tuscany moved to the Italian lira: the fiorino “was replaced in 1859 by a provisional currency denominated in "Italian lira", equal to the Sardinian lira, with 1 fiorino = 1.4 Italian lire”. The Italian lira here starts in 1862.'
 	}),
-	link('X-DUCAT', 'X-VENLIRA', '1750', 1 / 22, 'B', {
+	link('X-XVD', 'X-XVL', '1750', 1 / 22, 'B', {
 		...WIKI('Venetian lira', '2026-12-07'),
 		informational: true,
 		note: 'Venice counted in lire; after 1750 the gold ducat (zecchino) passed for 22 lire: “Gold Zecchino (or sequin, ducat; also in multiples): 22 lire”. The lira outlived the ducat (1797).'
 	}),
-	link('X-VENLIRA', 'ITL', '1848', 1 / 0.5116, 'B', {
+	link('X-XVL', 'ITL', '1848', 1 / 0.5116, 'B', {
 		...WIKI('Venetian lira', '2026-12-07'),
 		informational: true,
 		note: 'The Italian lira replaced it in 1848, “with the latter valued at 0.5116 Italian lira”. Venice joined Italy, and its lira, in 1866; the Italian lira here starts in 1862.'
 	}),
-	link('X-DENIER', 'X-PENNY', '0765', 1, 'D', {
+	link('X-XFD', 'X-XEP', '0765', 1, 'D', {
 		...WIKI('Penny (English coin)', '2026-12-07'),
 		informational: true,
 		note: 'The English penny followed the Frankish denier: “These coins were similar in size and weight to the continental deniers of the period”.'
 	}),
-	link('X-FRF-1795', 'FRF', '1960-01-01', 100, 'B', WIKI('French franc')),
-	link('X-FIM-1860', 'FIM', '1963-01-01', 100, 'B', WIKI('Finnish markka')),
+	link('X-FRR', 'FRF', '1960-01-01', 100, 'B', WIKI('French franc')),
+	link('X-FIR', 'FIM', '1963-01-01', 100, 'B', WIKI('Finnish markka')),
 	link('X-AUP', 'AUD', '1966-02-14', 0.5, 'B', WIKI('Australian pound')),
 	link('X-NZP', 'NZD', '1967-07-10', 0.5, 'B', WIKI('New Zealand pound')),
 	link('X-ZAP', 'ZAR', '1961-02-14', 0.5, 'B', WIKI('South African pound')),
@@ -891,20 +891,20 @@ export const LINEAGE: LineageLink[] = [
 	{
 		// "Notes were issued on 1 July 1959" (Central Bank of Nigeria); Wikipedia's British West
 		// African pound article only says "beginning in 1958".
-		...link('X-BWAP', 'X-NGP', '1959-07-01', 1, 'A', CBN),
+		...link('X-XWP', 'X-NGP', '1959-07-01', 1, 'A', CBN),
 		primary: true
 	},
-	link('X-BWAP', 'SLL', '1964-08-04', 0.5, 'B', WIKI('Sierra Leonean leone')),
-	link('X-BWAP', 'X-GMP', '1964-10-01', 1, 'B', WIKI('British West African pound')),
+	link('X-XWP', 'SLL', '1964-08-04', 0.5, 'B', WIKI('Sierra Leonean leone')),
+	link('X-XWP', 'X-GMP', '1964-10-01', 1, 'B', WIKI('British West African pound')),
 	link('X-NGP', 'NGN', '1973-01-01', 0.5, 'B', WIKI('Nigerian pound')),
 	link('X-GMP', 'GMD', '1971-07-01', 0.2, 'B', WIKI('Gambian pound')),
-	{ ...link('X-BWID', 'XCD', '1965', 1, 'B', WIKI('British West Indies dollar')), primary: true },
+	{ ...link('X-XWD', 'XCD', '1965', 1, 'B', WIKI('British West Indies dollar')), primary: true },
 	link('X-JMP', 'JMD', '1969-09-08', 0.5, 'B', {
 		...WIKI('Jamaican pound'),
 		note: 'The dollar was worth 10 shillings, half a pound'
 	}),
-	link('X-GRD-1944', 'GRD', '1954-05-01', 1000, 'B', WIKI('Modern drachma')),
-	link('X-BWID', 'TTD', '1964-12-14', 1, 'A', {
+	link('X-GRC', 'GRD', '1954-05-01', 1000, 'B', WIKI('Modern drachma')),
+	link('X-XWD', 'TTD', '1964-12-14', 1, 'A', {
 		source: 'bcca-1964',
 		citation:
 			'British Caribbean Currency Agreement, 1964, art. 11(6)(b); IMF Annual Report 1965, table 46',
@@ -941,11 +941,11 @@ export const LINEAGE: LineageLink[] = [
 	link('X-BCF', 'ZRZ', '1967-06-23', 1000, 'B', WIKI('Zaire (currency)')),
 	// Germany (Wikipedia): the mark left gold in August 1914 (the same unit, now the Papiermark);
 	// the Reichsmark (1924) replaced it at 10¹² by way of the Rentenmark of 15 November 1923.
-	link('X-GM', 'X-PM', '1914-08', 1, 'B', {
+	link('X-DEG', 'X-DEP', '1914-08', 1, 'B', {
 		...WIKI('Papiermark'),
 		note: 'The same mark, off the gold standard from August 1914'
 	}),
-	link('X-PM', 'X-RM', '1924', 1e12, 'B', {
+	link('X-DEP', 'X-DER', '1924', 1e12, 'B', {
 		...WIKI('Reichsmark'),
 		note: '10¹² marks per Reichsmark, by way of the Rentenmark (15 November 1923), which the Reichsmark replaced at par'
 	}),
@@ -965,8 +965,8 @@ export const LINEAGE: LineageLink[] = [
 		primary: true
 	},
 	link('X-AHK', 'X-HUK', '1919', 1, 'B', WIKI('Hungarian korona')),
-	link('X-ATK', 'X-ATS-1925', '1925-03-01', 10_000, 'B', WIKI('Austrian schilling')),
-	link('X-ATS-1925', 'ATS', '1945-11-30', 1.5, 'C', {
+	link('X-ATK', 'X-ATC', '1925-03-01', 10_000, 'B', WIKI('Austrian schilling')),
+	link('X-ATC', 'ATS', '1945-11-30', 1.5, 'C', {
 		...WIKI('Austrian schilling'),
 		note: 'Through the Reichsmark: 1.50 old schillings to one in 1938, and one to a new schilling in 1945, for the first 150 each person had'
 	}),
@@ -975,12 +975,12 @@ export const LINEAGE: LineageLink[] = [
 	// "1 new yuan = 10,000 old yuan" (1955); "one new rupiah to 1,000 old rupiah" (13 December
 	// 1965); the Malaysian, Singapore and Brunei dollars replaced the Malaya and British Borneo
 	// dollar at par on 12 June 1967 (Malaysia's is primary: the union's price proxy is Malaysia).
-	link('X-TWD-1946', 'TWD', '1949-06-15', 40000, 'B', WIKI('New Taiwan dollar')),
-	link('X-CNY-1948', 'CNY', '1955', 10000, 'B', WIKI('Renminbi')),
-	link('X-IDR-1946', 'IDR', '1965-12-13', 1000, 'B', WIKI('Indonesian rupiah')),
-	{ ...link('X-MBBD', 'MYR', '1967-06-12', 1, 'B', WIKI('Malaysian ringgit')), primary: true },
-	link('X-MBBD', 'SGD', '1967-06-12', 1, 'B', WIKI('Singapore dollar')),
-	link('X-MBBD', 'BND', '1967', 1, 'B', WIKI('Brunei dollar')),
+	link('X-TWL', 'TWD', '1949-06-15', 40000, 'B', WIKI('New Taiwan dollar')),
+	link('X-CNR', 'CNY', '1955', 10000, 'B', WIKI('Renminbi')),
+	link('X-IDP', 'IDR', '1965-12-13', 1000, 'B', WIKI('Indonesian rupiah')),
+	{ ...link('X-XMB', 'MYR', '1967-06-12', 1, 'B', WIKI('Malaysian ringgit')), primary: true },
+	link('X-XMB', 'SGD', '1967-06-12', 1, 'B', WIKI('Singapore dollar')),
+	link('X-XMB', 'BND', '1967', 1, 'B', WIKI('Brunei dollar')),
 	// Post-Soviet currencies that replaced the rouble in 1993 (Wikipedia: "1 som = RUR 200",
 	// "₸ 1 = Rbls 500", "Rbls 200 = 1 dram"). From a currency Russia kept until 1998, so, like
 	// the links below, they mark the changeover without joining the series.
@@ -1013,10 +1013,10 @@ export const LINEAGE: LineageLink[] = [
 	// currency still in use, so Lineage.fixedPath ignores them (the pairs float later).
 	link('XCD', 'GYD', '1966', 1, 'B', WIKI('Guyanese dollar')),
 	link('XCD', 'BBD', '1973', 1, 'B', WIKI('Barbadian dollar')),
-	{ ...link('X-BWAP', 'X-GHP', '1958', 1, 'B', WIKI('British West African pound')) },
-	link('X-GHP', 'X-GHC-1965', '1965-07-19', 1 / 2.4, 'B', WIKI('Ghanaian cedi')),
-	link('X-GHC-1965', 'GHC', '1967-02-23', 1.2, 'B', WIKI('Ghanaian cedi')),
-	link('X-DZF-1848', 'X-DZF', '1960-01-01', 100, 'B', WIKI('Algerian franc')),
+	{ ...link('X-XWP', 'X-GHN', '1958', 1, 'B', WIKI('British West African pound')) },
+	link('X-GHN', 'X-GHD', '1965-07-19', 1 / 2.4, 'B', WIKI('Ghanaian cedi')),
+	link('X-GHD', 'GHC', '1967-02-23', 1.2, 'B', WIKI('Ghanaian cedi')),
+	link('X-DZR', 'X-DZF', '1960-01-01', 100, 'B', WIKI('Algerian franc')),
 	link('X-DZF', 'DZD', '1964-04-01', 1, 'B', WIKI('Algerian franc')),
 	link('X-BSP', 'BSD', '1966-05-25', 7 / 20, 'B', {
 		...WIKI('Bahamian pound'),
@@ -1033,7 +1033,7 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Hungarian pengő'),
 		note: '400 octillion (4×10²⁹) pengő per forint, ending the 1945–46 hyperinflation'
 	}),
-	link('X-RM', 'DEM', '1948-06-21', 1, 'C', {
+	link('X-DER', 'DEM', '1948-06-21', 1, 'C', {
 		...WIKI('German reichsmark'),
 		note: 'Prices, wages and current accounts converted 1:1 (used here, so price indices stay continuous); most other money balances 10:1'
 	}),
@@ -1099,7 +1099,7 @@ export const PRE_ISO: Currency[] = [
 	// Germany's mark before the Reichsmark: on gold until August 1914, then the Papiermark until
 	// the 1923 hyperinflation (docs/spec.md §6.4). Linked below; 1923 itself awaits monthly data (M6).
 	{
-		id: 'X-GM',
+		id: 'X-DEG',
 		name: 'German gold mark',
 		aliases: ['Goldmark', 'Mark', 'German Empire', 'Germany'],
 		minorUnits: 2,
@@ -1111,7 +1111,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'DE'
 	},
 	{
-		id: 'X-PM',
+		id: 'X-DEP',
 		name: 'German Papiermark',
 		aliases: ['Papiermark', 'paper mark', 'Mark', 'Weimar Republic', 'Germany'],
 		minorUnits: 2,
@@ -1181,7 +1181,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'AT'
 	},
 	{
-		id: 'X-ATS-1925',
+		id: 'X-ATC',
 		name: 'Austrian schilling (1925–1938)',
 		aliases: ['first schilling', 'Austria'],
 		symbol: 'S',
@@ -1219,7 +1219,7 @@ export const PRE_ISO: Currency[] = [
 	},
 	// Predecessors of four Asian currencies, from the 1940s (each linked below with its ratio).
 	{
-		id: 'X-TWD-1946',
+		id: 'X-TWL',
 		name: 'Old Taiwan dollar',
 		aliases: ['Taiwan dollar', 'Taiwan Nationalist yuan', 'TWN', 'Taiwan'],
 		minorUnits: 2,
@@ -1231,7 +1231,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'TW'
 	},
 	{
-		id: 'X-CNY-1948',
+		id: 'X-CNR',
 		name: 'Renminbi (1948–1955)',
 		aliases: ['old renminbi', 'first series renminbi', 'old yuan', 'China'],
 		minorUnits: 2,
@@ -1243,7 +1243,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'CN'
 	},
 	{
-		id: 'X-IDR-1946',
+		id: 'X-IDP',
 		name: 'Indonesian rupiah (1946–1965)',
 		aliases: ['old rupiah', 'Oeang Republik Indonesia', 'ORI', 'Indonesia'],
 		minorUnits: 2,
@@ -1255,7 +1255,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'ID'
 	},
 	{
-		id: 'X-MBBD',
+		id: 'X-XMB',
 		name: 'Malaya and British Borneo dollar',
 		aliases: [
 			'Malayan dollar',
@@ -1276,7 +1276,7 @@ export const PRE_ISO: Currency[] = [
 		economyProxy: true
 	},
 	{
-		id: 'X-FRF-1795',
+		id: 'X-FRR',
 		name: 'French franc (1795–1959)',
 		aliases: ['old franc', 'ancien franc', 'France'],
 		symbol: 'F',
@@ -1289,7 +1289,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'FR'
 	},
 	{
-		id: 'X-RM',
+		id: 'X-DER',
 		name: 'German Reichsmark',
 		aliases: ['Reichsmark', 'RM', 'Germany'],
 		symbol: 'ℛℳ',
@@ -1315,7 +1315,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'HU'
 	},
 	{
-		id: 'X-FIM-1860',
+		id: 'X-FIR',
 		name: 'Finnish markka (1860–1962)',
 		aliases: ['old markka', 'Finland'],
 		minorUnits: 2,
@@ -1380,7 +1380,7 @@ export const PRE_ISO: Currency[] = [
 		economyProxy: true
 	},
 	{
-		id: 'X-BWAP',
+		id: 'X-XWP',
 		name: 'British West African pound',
 		aliases: ['Nigeria', 'Gold Coast', 'Ghana', 'Sierra Leone', 'Gambia', 'West Africa'],
 		symbol: '£',
@@ -1420,7 +1420,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'GM'
 	},
 	{
-		id: 'X-BWID',
+		id: 'X-XWD',
 		name: 'British West Indies dollar',
 		aliases: [
 			'BWI$',
@@ -1455,7 +1455,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'JM'
 	},
 	{
-		id: 'X-GRD-1944',
+		id: 'X-GRC',
 		name: 'Greek drachma (1944–1953)',
 		aliases: ['Greece', 'old drachma'],
 		symbol: '₯',
@@ -1468,7 +1468,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'GR'
 	},
 	{
-		id: 'X-GHP',
+		id: 'X-GHN',
 		name: 'Ghanaian pound',
 		aliases: ['Ghana'],
 		symbol: '£',
@@ -1481,7 +1481,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'GH'
 	},
 	{
-		id: 'X-GHC-1965',
+		id: 'X-GHD',
 		name: 'Ghanaian cedi (1965–1967)',
 		aliases: ['Ghana', 'first cedi'],
 		symbol: '₵',
@@ -1494,7 +1494,7 @@ export const PRE_ISO: Currency[] = [
 		economy: 'GH'
 	},
 	{
-		id: 'X-DZF-1848',
+		id: 'X-DZR',
 		name: 'Algerian franc (1848–1959)',
 		aliases: ['Algeria', 'old franc'],
 		symbol: 'F',
@@ -1656,7 +1656,7 @@ export const PRE_ISO: Currency[] = [
 	},
 	// The bolívar of 2018: the one of 2021, a million times larger, kept its code.
 	{
-		id: 'X-VES-2018',
+		id: 'X-VEL',
 		name: 'Venezuelan Bolívar (2018–2021)',
 		aliases: ['Venezuela', 'bolívar soberano', 'VES'],
 		symbol: 'Bs.S',
@@ -1670,7 +1670,7 @@ export const PRE_ISO: Currency[] = [
 	},
 	// The Syrian pound until 2025: the one of 2026, 100 times larger, kept its code.
 	{
-		id: 'X-SYP-1948',
+		id: 'X-SYL',
 		name: 'Syrian Pound (1948–2025)',
 		aliases: ['Syria', 'ليرة سورية', 'lira', 'old pound', 'SYP'],
 		symbol: '£',
@@ -1698,7 +1698,7 @@ export const PRE_ISO: Currency[] = [
 	},
 	// The fourth dollar, of February to April 2009: the dollar of 2019 reused its code.
 	{
-		id: 'X-ZWL-2009',
+		id: 'X-ZWF',
 		name: 'Zimbabwean Dollar (2009–2009)',
 		aliases: ['Zimbabwe', 'fourth dollar', 'ZWL'],
 		symbol: 'Z$',
@@ -1806,7 +1806,7 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	// the mark in 1995 (Dayton) and ends the dinar in 1997.
 	BAM: { validFrom: 1998 },
 	BAN: { validTo: 1998 },
-	// CLDR dates a code, not the units it stood for (X-VES-2018, X-SYP-1948, X-ZWN and X-ZWL-2009 above).
+	// CLDR dates a code, not the units it stood for (X-VEL, X-SYL, X-ZWN and X-ZWF above).
 	VES: { validFrom: 2021 },
 	SYP: { validFrom: 2026 },
 	ZWD: { validTo: 2006 },

@@ -52,9 +52,9 @@ const LEBANON =
 	'In practice the free market’s: no one traded at the parity agreed with the IMF, 2.19 pounds.';
 
 const FILLS: Fill[] = [
-	{ area: 'CN', id: 'X-CNY-1948', years: [1950, 1955], times: 10_000 },
+	{ area: 'CN', id: 'X-CNR', years: [1950, 1955], times: 10_000 },
 	{ area: 'CN', id: 'CNY', years: [1955, 1956] },
-	{ area: 'ID', id: 'X-IDR-1946', years: [1950, 1965], times: 1000 },
+	{ area: 'ID', id: 'X-IDP', years: [1950, 1965], times: 1000 },
 	{ area: 'ID', id: 'IDR', years: [1965, 1966] },
 	{ area: 'JP', id: 'JPY', years: [1946, 1949] },
 	{
@@ -95,7 +95,7 @@ const FILLS: Fill[] = [
 	},
 	{
 		area: 'GR',
-		id: 'X-GRD-1944',
+		id: 'X-GRC',
 		years: [1946, 1949],
 		times: 1000,
 		parallel: true,
@@ -104,13 +104,13 @@ const FILLS: Fill[] = [
 	{ area: 'ES', id: 'ESP', years: [1949, 1949] },
 	{ area: 'VE', id: 'VEB', years: [1950, 1959], tier: 'B' },
 	{ area: 'DO', id: 'DOP', years: [1947, 1947], tier: 'B' },
-	{ area: 'NI', id: 'X-NIC-1912', years: [1946, 1987] },
-	{ area: 'CL', id: 'X-CLP-1817', years: [1946, 1956] },
+	{ area: 'NI', id: 'X-NIR', years: [1946, 1987] },
+	{ area: 'CL', id: 'X-CLS', years: [1946, 1956] },
 	{ area: 'BO', id: 'BOL', years: [1950, 1956] },
 	{ area: 'BO', id: 'BOL', years: [1957, 1959], tier: 'B' },
 	{ area: 'LB', id: 'LBP', years: [1948, 1948], note: LEBANON },
 	{ area: 'LB', id: 'LBP', years: [1949, 1956], tier: 'B', note: LEBANON },
-	{ area: 'UY', id: 'X-UYP-1862', years: [1957, 1959], tier: 'B' },
+	{ area: 'UY', id: 'X-UYN', years: [1957, 1959], tier: 'B' },
 	{ area: 'IS', id: 'ISJ', years: [1950, 1950] },
 	{ area: 'IR', id: 'IRR', years: [1955, 1955] },
 	{ area: 'IR', id: 'IRR', years: [1956, 1957], tier: 'B' },

@@ -55,7 +55,7 @@ const u = (per: number, name: string, plural?: string, use?: string): CurrencySu
 export const OLDER: OlderCurrency[] = [
 	// ── Latin America ─────────────────────────────────────────────────────────
 	{
-		id: 'X-BRR',
+		id: 'X-BRS',
 		name: 'Brazilian real (to 1942)',
 		aliases: ['réis', 'reis', 'milréis', 'mil-réis', 'conto', 'Empire of Brazil', 'Brazil'],
 		issuers: ['BR'],
@@ -70,7 +70,7 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'BRZ', date: '1942-11-01', ratio: 1000, article: 'Brazilian real (old)' }]
 	},
 	{
-		id: 'X-CLP-1817',
+		id: 'X-CLS',
 		name: 'Chilean peso (1817–1960)',
 		aliases: ['Chile'],
 		issuers: ['CL'],
@@ -89,7 +89,7 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'CLE', date: '1960-01-01', ratio: 1000, article: 'Chilean escudo' }]
 	},
 	{
-		id: 'X-UYP-1862',
+		id: 'X-UYN',
 		name: 'Uruguayan peso (to 1975)',
 		aliases: ['peso moneda nacional', 'peso fuerte', 'old peso', 'Uruguay'],
 		issuers: ['UY'],
@@ -137,7 +137,7 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'GTQ', date: '1925', ratio: 60, article: 'Guatemalan peso' }]
 	},
 	{
-		id: 'X-NIC-1912',
+		id: 'X-NIR',
 		name: 'Nicaraguan córdoba (1912–1988)',
 		aliases: ['Nicaragua'],
 		issuers: ['NI'],
@@ -174,7 +174,7 @@ export const OLDER: OlderCurrency[] = [
 			quote:
 				'the Vereinsthaler was the standard unit of account, divided into 30 Silbergroschen, each of 12 Pfennig'
 		},
-		successors: [{ to: 'X-GM', date: '1873-07-09', ratio: 1 / 3, article: 'Vereinsthaler' }]
+		successors: [{ to: 'X-DEG', date: '1873-07-09', ratio: 1 / 3, article: 'Vereinsthaler' }]
 	},
 	{
 		id: 'X-DKR',
@@ -239,7 +239,7 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'NOK', date: '1875', ratio: 0.25, article: 'Norwegian rigsdaler' }]
 	},
 	{
-		id: 'X-LUF-1854',
+		id: 'X-LUR',
 		name: 'Luxembourg franc (1854–1941)',
 		aliases: ['Luxembourg'],
 		issuers: ['LU'],
@@ -255,7 +255,7 @@ export const OLDER: OlderCurrency[] = [
 
 	// ── Central and eastern Europe ────────────────────────────────────────────
 	{
-		id: 'X-GRD-1832',
+		id: 'X-GRR',
 		name: 'Greek drachma (1832–1944)',
 		aliases: ['Greece'],
 		issuers: ['GR'],
@@ -267,10 +267,10 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(100, 'lepton', 'lepta')],
 			quote: 'The drachma was subdivided into 100 lepta.'
 		},
-		successors: [{ to: 'X-GRD-1944', date: '1944-11-11', ratio: 5e10, article: 'Modern drachma' }]
+		successors: [{ to: 'X-GRC', date: '1944-11-11', ratio: 5e10, article: 'Modern drachma' }]
 	},
 	{
-		id: 'X-ROL-1867',
+		id: 'X-ROE',
 		name: 'Romanian leu (1867–1947)',
 		aliases: ['lei', 'Romania'],
 		issuers: ['RO'],
@@ -282,10 +282,10 @@ export const OLDER: OlderCurrency[] = [
 			'On 22 April 1867, a bimetallic currency was adopted, with the leu equal to 5 grams of 83.5% silver or 0.29032 grams of gold.'
 		),
 		units: { units: [u(100, 'ban', 'bani')], quote: 'It is subdivided into 100 bani' },
-		successors: [{ to: 'X-ROL-1947', date: '1947-08-15', ratio: 20_000, article: 'Romanian leu' }]
+		successors: [{ to: 'X-ROU', date: '1947-08-15', ratio: 20_000, article: 'Romanian leu' }]
 	},
 	{
-		id: 'X-ROL-1947',
+		id: 'X-ROU',
 		name: 'Romanian leu (1947–1952)',
 		aliases: ['lei', 'stabilized leu', 'Romania'],
 		issuers: ['RO'],
@@ -299,7 +299,7 @@ export const OLDER: OlderCurrency[] = [
 		units: { units: [u(100, 'ban', 'bani')], quote: 'It is subdivided into 100 bani' }
 	},
 	{
-		id: 'X-RSD-1868',
+		id: 'X-RSN',
 		name: 'Serbian dinar (1868–1920)',
 		aliases: ['Serbia', 'Kingdom of Serbia'],
 		issuers: ['RS'],
@@ -314,7 +314,7 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(100, 'para', 'para')],
 			quote: 'One dinar was formerly subdivided into 100 para'
 		},
-		successors: [{ to: 'X-YUD-1920', date: '1920', ratio: 1, article: 'Serbian dinar' }]
+		successors: [{ to: 'X-YUA', date: '1920', ratio: 1, article: 'Serbian dinar' }]
 	},
 	{
 		id: 'X-ALF',
@@ -334,7 +334,7 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
-		id: 'X-YUD-1920',
+		id: 'X-YUA',
 		name: 'Yugoslav dinar (1920–1941)',
 		aliases: ['Kingdom of Yugoslavia', 'Serbs, Croats and Slovenes', 'Serbia', 'Croatia'],
 		issuers: ['YU'],
@@ -358,7 +358,7 @@ export const OLDER: OlderCurrency[] = [
 		]
 	},
 	{
-		id: 'X-CSK-1919',
+		id: 'X-CSO',
 		name: 'Czechoslovak koruna (1919–1939)',
 		aliases: ['crown', 'Kč', 'Czechoslovakia', 'Bohemia', 'Slovakia'],
 		issuers: ['CZ', 'SK'],
@@ -375,7 +375,7 @@ export const OLDER: OlderCurrency[] = [
 		},
 		successors: [
 			{
-				to: 'X-CSK-1945',
+				to: 'X-CSR',
 				date: '1945-11-01',
 				ratio: 1,
 				article: 'Czechoslovak koruna',
@@ -384,7 +384,7 @@ export const OLDER: OlderCurrency[] = [
 		]
 	},
 	{
-		id: 'X-CSK-1945',
+		id: 'X-CSR',
 		name: 'Czechoslovak koruna (1945–1953)',
 		aliases: ['crown', 'Kčs', 'Czechoslovakia', 'Bohemia', 'Slovakia'],
 		issuers: ['CZ', 'SK'],
@@ -423,12 +423,10 @@ export const OLDER: OlderCurrency[] = [
 			'was the temporary currency of the Kingdom of Poland and of the Republic of Poland between 1917 and 1924'
 		),
 		units: { units: [u(100, 'fenig', 'fenigi')], quote: 'It was subdivided into 100 Fenigów' },
-		successors: [
-			{ to: 'X-PLZ-1924', date: '1924-04-29', ratio: 1_800_000, article: 'Polish marka' }
-		]
+		successors: [{ to: 'X-PLL', date: '1924-04-29', ratio: 1_800_000, article: 'Polish marka' }]
 	},
 	{
-		id: 'X-PLZ-1924',
+		id: 'X-PLL',
 		name: 'Polish złoty (1924–1939)',
 		aliases: ['zloty', 'Poland'],
 		issuers: ['PL'],
@@ -453,10 +451,10 @@ export const OLDER: OlderCurrency[] = [
 		economy: 'EE',
 		cite: wiki('Estonian mark', 'was the currency of Estonia between 1918 and 1928'),
 		units: { units: [u(100, 'penn', 'penni')], quote: 'It was divided into 100 penns' },
-		successors: [{ to: 'X-EEK-1928', date: '1928-01-01', ratio: 100, article: 'Estonian mark' }]
+		successors: [{ to: 'X-EER', date: '1928-01-01', ratio: 100, article: 'Estonian mark' }]
 	},
 	{
-		id: 'X-EEK-1928',
+		id: 'X-EER',
 		name: 'Estonian kroon (1928–1940)',
 		aliases: ['crown', 'Estonia'],
 		issuers: ['EE'],
@@ -473,7 +471,7 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
-		id: 'X-LVL-1922',
+		id: 'X-LVT',
 		name: 'Latvian lats (1922–1940)',
 		aliases: ['lati', 'Latvia'],
 		issuers: ['LV'],
@@ -487,7 +485,7 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
-		id: 'X-LTL-1922',
+		id: 'X-LTS',
 		name: 'Lithuanian litas (1922–1941)',
 		aliases: ['litai', 'Lithuania'],
 		issuers: ['LT'],
@@ -505,7 +503,7 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
-		id: 'X-SUR-1924',
+		id: 'X-SUB',
 		name: 'Soviet rouble (1924–1947)',
 		aliases: ['ruble', 'chervonets', 'USSR', 'Soviet Union', 'Russia'],
 		issuers: ['SU'],
@@ -519,7 +517,7 @@ export const OLDER: OlderCurrency[] = [
 		},
 		successors: [
 			{
-				to: 'X-SUR-1947',
+				to: 'X-SUL',
 				date: '1947-12-16',
 				ratio: 10,
 				article: 'Monetary reform in the Soviet Union, 1947',
@@ -529,7 +527,7 @@ export const OLDER: OlderCurrency[] = [
 		]
 	},
 	{
-		id: 'X-SUR-1947',
+		id: 'X-SUL',
 		name: 'Soviet rouble (1947–1961)',
 		aliases: ['ruble', 'USSR', 'Soviet Union', 'Russia'],
 		issuers: ['SU'],
@@ -632,7 +630,7 @@ export const OLDER: OlderCurrency[] = [
 			quote: 'The pound is nominally divided into 100 piastres'
 		},
 		successors: [
-			{ to: 'X-SYP-1948', date: '1948', ratio: 1, article: 'Syrian pound', primary: true },
+			{ to: 'X-SYL', date: '1948', ratio: 1, article: 'Syrian pound', primary: true },
 			{ to: 'LBP', date: '1948', ratio: 1, article: 'Lebanese pound' }
 		]
 	},
@@ -754,7 +752,7 @@ export const OLDER: OlderCurrency[] = [
 
 	// ── Africa ────────────────────────────────────────────────────────────────
 	{
-		id: 'X-GNF-1960',
+		id: 'X-GNR',
 		name: 'Guinean franc (1960–1971)',
 		aliases: ['Guinea'],
 		issuers: ['GN'],
@@ -766,7 +764,7 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'GNS', date: '1971', ratio: 10, article: 'Guinean franc' }]
 	},
 	{
-		id: 'X-AOR',
+		id: 'X-AOG',
 		name: 'Angolan angolar',
 		aliases: ['angolares', 'Portuguese Angola', 'Angola'],
 		issuers: ['AO'],
@@ -827,7 +825,7 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
-		id: 'X-CNY-1914',
+		id: 'X-CNU',
 		name: 'Chinese yuan (1914–1948)',
 		aliases: ['Chinese dollar', 'Mexican dollar', 'fabi', 'Republic of China', 'China'],
 		issuers: ['CN'],
@@ -867,7 +865,7 @@ export const OLDER: OlderCurrency[] = [
 			'was the currency of the British colonies and protectorates in Malaya and Brunei until 1953'
 		),
 		successors: [
-			{ to: 'X-MBBD', date: '1953', ratio: 1, article: 'Malaya and British Borneo dollar' }
+			{ to: 'X-XMB', date: '1953', ratio: 1, article: 'Malaya and British Borneo dollar' }
 		]
 	},
 	{
@@ -883,7 +881,7 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(100, 'sen', 'sen')],
 			quote: 'The yen was subdivided into 100 sen'
 		},
-		successors: [{ to: 'X-TWD-1946', date: '1946', ratio: 1, article: 'Taiwanese yen' }]
+		successors: [{ to: 'X-TWL', date: '1946', ratio: 1, article: 'Taiwanese yen' }]
 	},
 	{
 		id: 'X-KRY',
@@ -910,10 +908,10 @@ export const OLDER: OlderCurrency[] = [
 			'It was first used in 1885.'
 		]),
 		units: { units: [u(100, 'cent')], quote: 'It was subdivided into 100 cents' },
-		successors: [{ to: 'X-KHR-1953', date: '1953', ratio: 1, article: 'Cambodian riel' }]
+		successors: [{ to: 'X-KHL', date: '1953', ratio: 1, article: 'Cambodian riel' }]
 	},
 	{
-		id: 'X-KHR-1953',
+		id: 'X-KHL',
 		name: 'Cambodian riel (1953–1975)',
 		aliases: ['Kingdom of Cambodia', 'Khmer Republic', 'Cambodia'],
 		issuers: ['KH'],
@@ -1009,7 +1007,7 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'FJD', date: '1969-01-15', ratio: 0.5, article: 'Fijian pound' }]
 	},
 	{
-		id: 'X-TOP-1921',
+		id: 'X-TON',
 		name: 'Tongan pound',
 		aliases: ['Tonga'],
 		symbol: '£',

@@ -247,7 +247,7 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 		units: [unit(100, 'cent', undefined, undefined, { years: 'to 2013' })],
 		cite: factbook(1995, 'Uganda', '1 Ugandan shilling (USh) = 100 cents')
 	},
-	'X-ATS-1925': {
+	'X-ATC': {
 		units: [unit(100, 'groschen')],
 		cite: wiki('Austrian schilling', 'The schilling was divided into 100 Groschen')
 	},
@@ -256,7 +256,7 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 		cite: wiki('Congolese franc', 'In the past, it was subdivided into 100 centimes')
 	},
 	'X-DZF': CENTIMES,
-	'X-DZF-1848': CENTIMES,
+	'X-DZR': CENTIMES,
 	'X-RUE': {
 		units: [unit(100, 'kopeck')],
 		cite: wiki('Russian ruble', 'when it was divided into 100 kopecks')
@@ -283,7 +283,7 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 
 /** The one currency an infobox speaks of, where the article covers several. */
 export const INFOBOX_IS_ABOUT = new Set(
-	'AOA ATS BGN CDF CNY ESP MMK MTL MVR MXN RUB SDG X-ZWL-2009'.split(' ')
+	'AOA ATS BGN CDF CNY ESP MMK MTL MVR MXN RUB SDG X-ZWF'.split(' ')
 );
 
 /** Every currency's sub-units, for `Details.subunits`. */

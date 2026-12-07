@@ -83,7 +83,7 @@ export const PARS: Par[] = [
 		note: '20 shillings per pound sterling.'
 	},
 	{
-		id: 'X-BWID',
+		id: 'X-XWD',
 		cents: 83.9583,
 		change: ['1949-09-18', 58.3333],
 		tier: 'B',
@@ -95,10 +95,10 @@ export const PARS: Par[] = [
 	sterling('GIP', 'Gibraltar pound'),
 	sterling('MTP', 'Maltese pound'),
 	sterling('FKP', 'Falkland Islands pound'),
-	sterling('X-BWAP', 'West African pound'),
+	sterling('X-XWP', 'West African pound'),
 	sterling('X-SRP', 'Southern Rhodesian pound'),
 	sterling('X-JMP', 'Jamaican pound'),
-	{ id: 'X-CSK-1945', cents: 2, tier: 'B', what: 'Czechoslovak koruna' },
+	{ id: 'X-CSR', cents: 2, tier: 'B', what: 'Czechoslovak koruna' },
 	{ id: 'MUR', cents: 30.225, change: ['1949-09-18', 21], tier: 'B', what: 'Mauritian rupee' },
 	// Multiple-rate systems.
 	{ id: 'CRC', cents: 17.8094, tier: 'C', what: 'Costa Rican colón', note: MULTIPLE },
@@ -106,7 +106,7 @@ export const PARS: Par[] = [
 	{ id: 'PYG', cents: 32.3625, tier: 'C', what: 'Paraguayan guaraní', note: MULTIPLE },
 	{ id: 'IRR', cents: 3.10078, tier: 'C', what: 'Iranian rial', note: MULTIPLE },
 	{ id: 'LBP', cents: 45.6313, tier: 'C', what: 'Lebanese pound', note: MULTIPLE },
-	{ id: 'X-SYP-1948', cents: 45.6313, tier: 'C', what: 'Syrian pound', note: MULTIPLE },
+	{ id: 'X-SYL', cents: 45.6313, tier: 'C', what: 'Syrian pound', note: MULTIPLE },
 	{
 		id: 'COP',
 		cents: 51.2825,

@@ -271,7 +271,7 @@ flowchart LR
 ### 6.1 Data model (sketch)
 
 ```ts
-type CurrencyId = string;     // ISO 4217 where available, else namespaced e.g. "X-LIVRE-TOURNOIS"
+type CurrencyId = string;     // ISO 4217 where available, else namespaced e.g. "X-XLT"
 type Year = number;           // may be < 1500; negative for BCE if ever needed
 type Period = { year: Year; month?: 1|2|3|4|5|6|7|8|9|10|11|12 };
 type Tier = 'A' | 'B' | 'C' | 'D';   // see §6.3
