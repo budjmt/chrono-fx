@@ -18,6 +18,39 @@
 import type { Currency, LineageLink, Reference, Source } from '../../src/lib/domain/types.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 
+/** The quotes behind the older money's links (in their notes), for the citation check. */
+export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
+	[
+		'Penny (English coin)',
+		'Pennies of the same nominal value, 1⁄240 of a pound sterling, were in circulation continuously until the creation of the Kingdom of Great Britain in 1707.'
+	],
+	[
+		'Spanish dollar',
+		'Following independence in 1821, Mexican coinage of silver reales and gold escudos followed that of Spanish lines'
+	],
+	['Spanish dollar', 'it remained legal tender in the United States until the Coinage Act of 1857'],
+	['Coinage Act of 1792', 'the value of a Spanish milled dollar as the same is now current'],
+	['Solidus (coin)', 'the solidus was worth 275,000 increasingly debased denarii'],
+	['Hyperpyron', 'introduced a new gold coin, the hyperpyron'],
+	['Venetian lira', 'Gold Zecchino (or sequin, ducat; also in multiples): 22 lire'],
+	['Venetian lira', 'with the latter valued at 0.5116 Italian lira'],
+	['Florin', 'A variant of the florin was the Rhenish gulden'],
+	['Tuscan fiorino', 'The fiorino replaced the Tuscan lira at a rate of 1+2⁄3 lire = 1 fiorino.'],
+	['Tuscan fiorino', 'with 1 fiorino = 1.4 Italian lire'],
+	[
+		'Venetian lira',
+		'Issued in 1284 in imitation of the Florentine florin and containing around 3.5 g fine gold'
+	],
+	[
+		'Ancient drachma',
+		"a silver drachma (or denarius), which constituted a day's wage for a manual laborer"
+	],
+	[
+		'Penny (English coin)',
+		'These coins were similar in size and weight to the continental deniers of the period'
+	]
+];
+
 /** When the lineage citations were checked. */
 const CHECKED = '2026-11-29';
 
@@ -778,6 +811,71 @@ export const LINEAGE: LineageLink[] = [
 	// The livre tournois became the franc germinal at 1 franc = 1 livre 3 deniers (1.0125 livres):
 	// "In August 1795, the Monetary Law replaced the livre" (Wikipedia, "French franc").
 	link('X-LIVRE', 'X-FRF-1795', '1795', 1.0125, 'B', WIKI('French franc')),
+	// Older money (M5). Each note's quote is checked (ANCIENT_LINK_QUOTES, citations.ts). Only
+	// where the value carried over; a name passed on (denarius → denier) is not a link.
+	link('X-PENNY', 'GBP', '1209', 240, 'B', {
+		...WIKI('Penny (English coin)', '2026-12-07'),
+		note: 'The pound was 240 pennies throughout: “Pennies of the same nominal value, 1⁄240 of a pound sterling, were in circulation continuously until the creation of the Kingdom of Great Britain in 1707.” The app’s pound starts in 1209, where its figures do.'
+	}),
+	link('X-SPDOLLAR', 'MXP', '1822', 1, 'B', {
+		...WIKI('Spanish dollar', '2026-12-07'),
+		note: 'Mexico’s peso carried the Spanish dollar on at par: “Following independence in 1821, Mexican coinage of silver reales and gold escudos followed that of Spanish lines”.'
+	}),
+	link('X-SPDOLLAR', 'USD', '1792', 1, 'B', {
+		...WIKI('Coinage Act of 1792', '2026-12-07'),
+		informational: true,
+		note: 'The US dollar was defined by it: the Act gave the dollar “the value of a Spanish milled dollar as the same is now current”. The Spanish dollar stayed in use, and legal tender in the United States until 1857.'
+	}),
+	link('X-DENARIUS', 'X-SOLIDUS', '0312', 275_000, 'D', {
+		...WIKI('Solidus (coin)', '2026-12-07'),
+		informational: true,
+		note: 'Constantine’s gold solidus (c. 312) took over as the coin the empire counted in; the denarius, by then a unit of account, kept falling: “the solidus was worth 275,000 increasingly debased denarii”.'
+	}),
+	link('X-DRACHMA', 'X-DENARIUS', '-0145', 1, 'D', {
+		...WIKI('Ancient drachma', '2026-12-07'),
+		informational: true,
+		note: 'Under Rome (Greece from 146 BCE) the drachma was reckoned with the denarius, each about 4 g of silver: “a silver drachma (or denarius), which constituted a day’s wage for a manual laborer”.'
+	}),
+	link('X-SOLIDUS', 'X-HYPERPYRON', '1092', 8, 'D', {
+		...WIKI('Hyperpyron', '2026-12-07'),
+		informational: true,
+		note: 'Alexios I replaced the debased solidus (nomisma) with the hyperpyron in 1092: “in 1092, Emperor Alexios I Komnenos … introduced a new gold coin, the hyperpyron”. About 8 to one is worked out from their gold (3.80 g against 0.48 g), not a legal rate.'
+	}),
+	link('X-FLORIN', 'X-DUCAT', '1284', 1, 'B', {
+		...WIKI('Venetian lira', '2026-12-07'),
+		informational: true,
+		note: 'Venice’s ducat copied Florence’s florin, about 3.5 g of gold each: “Issued in 1284 in imitation of the Florentine florin and containing around 3.5 g fine gold”. The florin went on until 1533.'
+	}),
+	link('X-FLORIN', 'X-RHGULDEN', '1354', 1, 'B', {
+		...WIKI('Florin', '2026-12-07'),
+		informational: true,
+		note: 'The Rhine mints copied the florin: “A variant of the florin was the Rhenish gulden … initially at a standard practically identical to the Florentine florin”. It was debased after; the florin went on unchanged.'
+	}),
+	link('X-FLLIRA', 'X-TUSFIORINO', '1826', 5 / 3, 'B', {
+		...WIKI('Tuscan fiorino', '2026-12-07'),
+		informational: true,
+		note: 'Leopold II replaced the Tuscan lira with the fiorino: “The fiorino replaced the Tuscan lira at a rate of 1+2⁄3 lire = 1 fiorino.”'
+	}),
+	link('X-TUSFIORINO', 'ITL', '1859', 1 / 1.4, 'B', {
+		...WIKI('Tuscan fiorino', '2026-12-07'),
+		informational: true,
+		note: 'Tuscany moved to the Italian lira: the fiorino “was replaced in 1859 by a provisional currency denominated in "Italian lira", equal to the Sardinian lira, with 1 fiorino = 1.4 Italian lire”. The Italian lira here starts in 1862.'
+	}),
+	link('X-DUCAT', 'X-VENLIRA', '1750', 1 / 22, 'B', {
+		...WIKI('Venetian lira', '2026-12-07'),
+		informational: true,
+		note: 'Venice counted in lire; after 1750 the gold ducat (zecchino) passed for 22 lire: “Gold Zecchino (or sequin, ducat; also in multiples): 22 lire”. The lira outlived the ducat (1797).'
+	}),
+	link('X-VENLIRA', 'ITL', '1848', 1 / 0.5116, 'B', {
+		...WIKI('Venetian lira', '2026-12-07'),
+		informational: true,
+		note: 'The Italian lira replaced it in 1848, “with the latter valued at 0.5116 Italian lira”. Venice joined Italy, and its lira, in 1866; the Italian lira here starts in 1862.'
+	}),
+	link('X-DENIER', 'X-PENNY', '0765', 1, 'D', {
+		...WIKI('Penny (English coin)', '2026-12-07'),
+		informational: true,
+		note: 'The English penny followed the Frankish denier: “These coins were similar in size and weight to the continental deniers of the period”.'
+	}),
 	link('X-FRF-1795', 'FRF', '1960-01-01', 100, 'B', WIKI('French franc')),
 	link('X-FIM-1860', 'FIM', '1963-01-01', 100, 'B', WIKI('Finnish markka')),
 	link('X-AUP', 'AUD', '1966-02-14', 0.5, 'B', WIKI('Australian pound')),

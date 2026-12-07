@@ -354,7 +354,8 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 					? BARLEY
 					: req.method === 'labour'
 						? WAGE
-						: metalFor(ctx, X, Z, w1, w2);
+						: // The money actually in use then (MXP of 1800 is the Spanish dollar), else as asked.
+							(metalOf(ctx, src.id, w1) ?? metalFor(ctx, X, Z, w1, w2));
 		// No live rate quotes wheat or wages: "now" is their latest year.
 		const at = (w: When): When => {
 			if (w !== 'now' || ctx.snapshot.rates[good]) return w;

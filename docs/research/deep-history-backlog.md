@@ -419,3 +419,81 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
 **Continuity check in `pnpm data:validate`** (done 2026-12-07, `checkContinuity`; no gaps: the denarius to 388, the
 solidus 312–1092, the English penny 765–1208, then sterling): for each year from −210 to today, list the currencies valid that
 year that convert to today by any method; fail if a year has none.
+
+**Lineage of older money (2026-12-07).** Links only where value carried over, each with a checked quote
+(`ANCIENT_LINK_QUOTES`, lineage.ts): converting links `X-PENNY` → `GBP` (1209, 240) and `X-SPDOLLAR` → `MXP` (1822,
+par), both B; shown but not converted through (`informational`), `X-SPDOLLAR` → `USD` (1792, par, B; it outlived the
+link), `X-DENARIUS` → `X-SOLIDUS` (c. 312, 275,000 denarii, D), `X-DRACHMA` → `X-DENARIUS` (146 BCE, par, D) and
+`X-DENIER` → `X-PENNY` (c. 765, par, D). Informational links no longer make yearly rates in the build. Not linked:
+the denarius to the denier (a name passed on, centuries and grams apart), the denier to the livre tournois
+(240 deniers, but not the Carolingian denier's), the shekel (Josephus's half-shekel of two drachmas is the Tyrian
+one, not the Babylonian 8.4 g), the solidus after 1092 (its successor, the hyperpyron, isn't in the catalog), the
+ducat (Venice's end in 1797 has no successor in the catalog).
+Added the same day to close gaps in the lineage: `X-HYPERPYRON` (gold, 1092–1352: 4.45 g at 20.5 carats, 18 under
+Nicaea, 15 under Michael VIII, 12 from Andronikos II; C/D) and `X-VENLIRA` (silver: 4.30 g in 1578 and 2.43 g in
+1739 from the scudo of 30.1 g at 7 and 12.4 lire, 2.4 g from 1750 to 1848; C/B), all from Wikipedia. Links, shown
+only: solidus → hyperpyron (1092, about 8 to one, worked out from their gold, D), ducat → Venetian lira (22 lire to
+the zecchino after 1750, B), Venetian lira → Italian lira (0.5116, 1848, B). Checks: a ducat of 1780 is 21.6 lire;
+a lira of 1840 is 0.529 francs. Not added: the stavraton (1367–1453, half a hyperpyron), since Wikipedia gives its
+weight but not its fineness; the Venetian lira before 1578 (its figures before then are in gold ducats).
+Then, the same day: the Venetian lira back to 1200 from the grosso of 2.1 g (26 piccoli in 1200, 32 in 1284, 48 in
+1350; C) and the ducat at 6.2 lire in 1472 (a point in ducats); `X-FLORIN` (3.499 g of gold, 1252–1533, B) and
+`X-RHGULDEN` (3.54 g at 98% in 1354, 3.51 g at 79% by 1419, 3.240 g at 77% by 1626; C), from Wikipedia ("Florin");
+links, shown only, florin → ducat (1284, par) and florin → Rhenish gulden (1354, par); and gold against silver in
+1284, 10.7, from Venice's ducat at 18 grossi of 2.1 g (D), so gold money meets silver money from 1284, not 1344.
+Still empty: the Venetian lira 1351–1471 and 1473–1577, the Rhenish gulden 1420–1625 (figures more than 100 years
+apart, or in different metals).
+Then, harder data from Allen–Unger (CC0) in place of scattered points:
+
+- Gold against silver, 1252–1499: yearly, from the florin's price in silver in Florence (Cipolla, "Florentine
+  Florin") over its 3.499 g of gold (C). It replaces Venice's 1284 point and England's four mint ratios (1344, 1351,
+  1412, 1464; `wiki-pound-ratios` removed): Florence's is a market price every year, England's were legal ratios and
+  run up to 21% off it (12.5 in 1412 against 10.3). Checks: 10.6 in 1284 against Venice's 10.7; 10.4 in 1499 against
+  Soetbeer's 10.75 for 1501–1520. Gold now meets silver from 1252.
+- The Venetian lira, 1390–1471 and 1473–1577, from Malanima ("Venetian Lire", C). Not before 1390: there it runs about
+  40% above the lira the grosso implies (14.8 g in 1350 against 10.5 g). 1351–1389 is estimated (E).
+- `X-FLLIRA`, the Florentine (Tuscan) lira, 1252–1826, from Malanima ("Florentine Lira", C): 35.0 g in 1252, when the
+  florin was "equal to the lira" (the app: 1.07); 3.80 g from 1791, against Wikipedia's 3.78 g in 1803.
+- `X-TUSFIORINO`, the Tuscan fiorino, 1826–1859: 1⅔ lire of 3.78 g = 6.3 g, and at its end 1.4 Italian lire of 4.5 g,
+  also 6.3 g (C). Links, shown only: Florentine lira → fiorino (1826, 1⅔), fiorino → Italian lira (1859, 1.4).
+- The Rhenish gulden's 1559 standard, 2.50 g of fine gold, "minted until the 18th century", runs 1559–1626 (B), in
+  place of the lone 1626 figure. Its 1420–1558 stays empty: the silver Guldengroschen was its "equivalent
+  denomination value in silver" (1486, 1524), but points in silver don't join the gold points either side.
+  More gaps filled after a scan of every older currency's own years:
+- Gold against silver from 1147, not 1252: 10.3 in 1147 (French crusaders' exchange at Constantinople, Odo of Deuil)
+  and 11.9 in 1190 (the accord of Frederick I and Isaac II), both from Morrisson, "Byzantine money" (2002), p. 965,
+  D; 1148–1251 estimated (E). The hyperpyron meets silver money, and the penny gold, from 1147. 651–1146 stays empty:
+  the miliaresion's tariff is no metal ratio (m5/byzantine-gold.md §D).
+- The Venetian lira, 1601–1738 and 1740–1749, from Malanima (4.3 g in 1601 matches the scudo's 4.30 g of 1578; 2.38 g
+  in 1738 against 2.43 g in 1739); 1579–1600 estimated, since Malanima's 5.0 g there is 16% above 1578's figure. No
+  year of the lira is empty now.
+- The guilder from 1434: Wikipedia's gulden of 32.6 g (`wiki-guilder`), within 0.6% of Allen–Unger's 32.4 g from 1450;
+  1435–1449 estimated.
+  Still open: the Rhenish gulden's 1420–1558; gold against silver 651–1146; the penny's estimated stretches (797–850,
+  940–988, 1088–1128 and others).
+  Then: the Rhenish gulden in full, 1354–1626, from German Wikipedia ("Rheinischer Gulden", a checked web document,
+  `dewiki-rhgulden`): 3.469 g in 1354, 3.396 g from 1386, 3.322 g from 1399, 3.248 g from 1409, 2.952 g by 1417,
+  19 carats 1420–1489 (2.80–2.723 g), 2.527 g from 1490; the ordinances' ideal weights (C), agreeing with English
+  Wikipedia's 1354, 1419 and 1559 figures. Gold against silver c. 500–330 BCE, 13.1 (12.7–13.8), from the Persian daric
+  of 8.4 g at 20 sigloi of 5.40–5.60 g (D; `wiki-daric`), so the drachma and the shekel meet gold in those years. The
+  penny of c. 1052, Edward the Confessor's heavy Expanding Cross, 1.65–1.69 g (Lyon 2006, p. 236; D). Not usable: the
+  mancus (4.25 g of gold, "or a unit of account of thirty silver pence"): with the penny's silver it implies 1.5 to 10.9,
+  since 30 pence stayed its book value while the penny was debased, so no metal ratio. Still estimated: the penny's
+  797–850, 940–988 and 1088–1128 (no quotable figure in the sources read).
+  Gold against silver 698–1065 from the Islamic world (scripts/data/sources/mmie.ts) is CHECK ONLY, not shipped:
+  Measuring the Medieval Islamic Economy (Western University) has no licence, and Western's terms forbid re-using its
+  content "without the express prior written permission of Western" (decided 2026-12-07; the project's contact is
+  maya@uwo.ca, if permission is wanted). From Ashtor's and Goitein's dinar–dirham rates and the coins' assays it gives
+  10.5–13.0 for six periods 698–1065; a golden test, run where its files are cached, checks that this stays between the
+  ratios shipped either side (14.4 to 650, 10.3 in 1147). 651–1146 stays without a shipped ratio.
+  And Rome (`wiki-aureus`): the treasury's 1 to 12 in the 3rd century BCE (300–202 BCE), and the aureus at 25 denarii:
+  11.7 (10.9–12.5) for 46 BCE–63 CE, from Caesar's aureus of about 8 g and Augustus's 7.79 g against the denarius's
+  3.5–3.9 g of silver; 10.0 (8.9–11.6) for 64–99, Nero's aureus of 7.3 g against denarii of 3.24–3.4 g at 80–100%. All D,
+  being tariffs. Not 100–300: the 25 held "during the 1st and 2nd centuries" while the denarius lost its silver, so
+  by 160 it would imply 7.4, no metal ratio. Still without a ratio: 200–47 BCE and 100–300 CE (and the drachma after
+  200 BCE).
+  A labourer's day in England, 1342–1350 (`wiki-statute-labourers`): 1½ pence in summer without food, a mason's
+  servant's wage as the Statute of Labourers (1351) held it to 1346's (Wikipedia's translation of the schedule). D, being
+  a summer ceiling. A pound of 1346 is 160 days; a day's 1.8 g of silver bought about 5 litres of wheat. It doesn't
+  join the serjeant's penny of 1164 (a different currency) or reach past 1350: English wages for 1351–1914 are still
+  open (Clark's and Phelps Brown–Hopkins's series have no open licence).

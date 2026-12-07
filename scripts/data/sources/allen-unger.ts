@@ -123,7 +123,7 @@ const GUILDER_B_FROM: Year = 1540;
  * within 3% of what the first dollar rate implies (24.06 g ÷ 2.577 = 9.34 g).
  */
 export async function guilderSilver(): Promise<AncientSeries> {
-	return silverSeries({
+	const series = await silverSeries({
 		id: 'NLG',
 		geography: 'Amsterdam',
 		name: 'Dutch Guilder',
@@ -133,6 +133,17 @@ export async function guilderSilver(): Promise<AncientSeries> {
 		describe: (run, tier) =>
 			`The guilder of 20 stuivers held ${run.grams.toFixed(2)} g of silver, ${span(run)}: van Zanden’s Amsterdam series (Allen–Unger, Global Commodity Prices)${tier === 'C' ? '; before 1540 the standard swung with debasements and recoinages' : ''}. ${GUILDER_SILVER_CITES.map(citeText).join(' ')}`
 	});
+	// 1434, the guilder's first figure (Wikipedia's 32.6 g, within 0.6% of 1450's 32.4 g): the
+	// years between are estimated, so the series reaches 16 years.
+	const first: AncientAnchor = {
+		year: 1434,
+		span: 0,
+		value: TROY_OUNCE / 32.6,
+		tier: 'C',
+		source: 'wiki-guilder',
+		note: `The gulden of 1434, 20 stuivers, held 32.6 g of silver. ${citeText(GUILDER_SILVER_CITES[0]!)}`
+	};
+	return { ...series, reach: 1450 - 1434, anchors: [first, ...series.anchors] };
 }
 
 interface Run {
@@ -147,15 +158,17 @@ const span = (run: Run) => (run.from === run.to ? `${run.from}` : `${run.from}�
  * ounces of silver: one per run of years at the same standard (two where a run has an even number
  * of years, so that none reaches into the next).
  */
-async function silverSeries(o: {
-	id: string;
+/**
+ * A series' grams of silver from Allen–Unger's Currencies table, `from`–`until` without a gap, as
+ * runs of years at the same value and tier.
+ */
+async function runsOf(o: {
 	geography: string;
 	name: string;
 	from: Year;
 	until: Year;
 	tierOf: (year: Year) => Tier;
-	describe: (run: Run, tier: Tier) => string;
-}): Promise<AncientSeries> {
+}): Promise<Run[]> {
 	const text = (await cached('allen-unger-currencies.tab', ALLEN_UNGER_URL)).toString('latin1');
 	const years = parseCsv(text)
 		.filter((r) => r.Geography === o.geography && r.Name === o.name)
@@ -166,22 +179,33 @@ async function silverSeries(o: {
 		throw new Error(
 			`Allen–Unger: ${o.name}'s silver should run ${o.from}–${o.until} without a gap`
 		);
-
-	// Runs of the same standard, and of the same tier.
-	const tierOf = o.tierOf;
 	const runs: Run[] = [];
 	for (const { year, grams } of years) {
 		const last = runs.at(-1);
-		if (last && Math.abs(last.grams - grams) < 1e-9 && tierOf(last.to) === tierOf(year))
+		if (last && Math.abs(last.grams - grams) < 1e-9 && o.tierOf(last.to) === o.tierOf(year))
 			last.to = year;
 		else runs.push({ from: year, to: year, grams });
 	}
+	return runs;
+}
 
+/**
+ * Anchors for runs: [year − span, year + span] covers an odd number of years, so a run with an
+ * even number takes two, and none reaches into the next.
+ */
+function anchorsOfRuns(
+	runs: Run[],
+	o: {
+		tierOf: (year: Year) => Tier;
+		value: (run: Run) => number;
+		describe: (run: Run, tier: Tier) => string;
+		source?: string;
+	}
+): AncientAnchor[] {
 	const anchors: AncientAnchor[] = [];
 	for (const run of runs) {
-		const tier = tierOf(run.from);
+		const tier = o.tierOf(run.from);
 		const note = o.describe(run, tier);
-		// [year − span, year + span] covers an odd number of years; an even run takes two.
 		const pieces: [Year, Year][] =
 			(run.to - run.from) % 2 === 0
 				? [[run.from, run.to]]
@@ -193,13 +217,127 @@ async function silverSeries(o: {
 			anchors.push({
 				year: (from + to) / 2,
 				span: (to - from) / 2,
-				value: TROY_OUNCE / run.grams,
+				value: o.value(run),
 				tier,
-				source: 'allen-unger',
+				source: o.source ?? 'allen-unger',
 				note
 			});
 	}
+	return anchors;
+}
+
+async function silverSeries(o: {
+	id: string;
+	geography: string;
+	name: string;
+	from: Year;
+	until: Year;
+	tierOf: (year: Year) => Tier;
+	describe: (run: Run, tier: Tier) => string;
+}): Promise<AncientSeries> {
+	const runs = await runsOf(o);
+	const anchors = anchorsOfRuns(runs, { ...o, value: (run) => TROY_OUNCE / run.grams });
 	return { id: o.id, hub: 'XAG', reach: 0, anchors };
+}
+
+/** The florin's 3.499 g of gold (Wikipedia, "Florin"). */
+const FLORIN_GOLD = 3.499;
+export const FLORIN_GOLD_CITE = wiki(
+	'Florin',
+	"It had 54 grains (3.499 grams, 0.1125 troy ounces) of nominally pure or 'fine' gold"
+);
+/** Florence's ratio runs to 1499: Laughlin's 20-year averages take over from 1501 (ancient.ts). */
+export const FLORENCE_RATIO_UNTIL: Year = 1499;
+
+/**
+ * Gold against silver in Florence, 1252–1499, year by year: the florin's price in silver
+ * (Cipolla's series, in Allen–Unger's "Florentine Florin") over its 3.499 g of gold. As ounces of
+ * gold per ounce of silver, the XAU series' unit. C: one market's price of its own gold coin.
+ * Checked: 10.6 in 1284, against 10.7 from Venice's ducat at 18 grossi; 10.8 in 1503, against
+ * Soetbeer's 10.75 for 1501–1520.
+ */
+export async function florenceGoldRatios(): Promise<AncientAnchor[]> {
+	const runs = await runsOf({
+		geography: 'Florence',
+		name: 'Florentine Florin',
+		from: 1252,
+		until: FLORENCE_RATIO_UNTIL,
+		tierOf: () => 'C'
+	});
+	return anchorsOfRuns(runs, {
+		tierOf: () => 'C',
+		value: (run) => FLORIN_GOLD / run.grams,
+		describe: (run) =>
+			`Gold at ${(run.grams / FLORIN_GOLD).toFixed(2)} times its weight in silver, ${span(run)}: the florin at ${run.grams.toFixed(1)} g of silver in Florence (Cipolla, in Allen–Unger, Global Commodity Prices). ${citeText(FLORIN_GOLD_CITE)}`
+	});
+}
+
+/**
+ * The Venetian lira's silver where Wikipedia's figures leave gaps, 1390–1471, 1473–1577,
+ * 1601–1738 and 1740–1749, from Malanima's Venice series (Allen–Unger, "Venetian Lire"). Before
+ * 1390 it runs about 40% above the lira the grosso implies (14.8 g in 1350 against 10.5 g), so it
+ * isn't used there; from 1390 it agrees with the checked points (8.6 g in 1400, against 8.8 g
+ * between 1350 and 1472; 4.3 g in 1601, the scudo's 4.30 g of 1578; 2.38 g in 1738, against 2.43 g
+ * in 1739). Its 5.0 g of 1555–1600 is 16% above 1578's figure, so 1579–1600 is left to estimate
+ * between 1578 and 1601. C.
+ */
+export async function venetianLiraSilver(): Promise<AncientAnchor[]> {
+	const describe = (run: Run) =>
+		`The Venetian lira held ${run.grams.toFixed(2)} g of silver, ${span(run)}: Malanima’s Venice series (Allen–Unger, Global Commodity Prices).`;
+	const out: AncientAnchor[] = [];
+	for (const [from, until] of [
+		[1390, 1471],
+		[1473, 1577],
+		[1601, 1738],
+		[1740, 1749]
+	] as [Year, Year][]) {
+		const runs = await runsOf({
+			geography: 'Venice',
+			name: 'Venetian Lire',
+			from,
+			until,
+			tierOf: () => 'C'
+		});
+		out.push(
+			...anchorsOfRuns(runs, {
+				tierOf: () => 'C',
+				value: (run) => TROY_OUNCE / run.grams,
+				describe
+			})
+		);
+	}
+	return out;
+}
+
+/** The florin "equal to the lira" in 1252, and the Tuscan lira's silver in 1803. */
+export const FLORENTINE_LIRA_CITES = [
+	wiki(
+		'Florin',
+		'At the time the value of the florin was equal to the lira of 20 shillings (soldi), with a shilling divided into 12 pfennigs (piccoli).'
+	),
+	wiki(
+		'Tuscan lira',
+		'In 1803 the Tuscan lira was equivalent to 0.84 French francs, 0.84 Italian lira, or 3.78 grams of fine silver.'
+	)
+];
+
+/**
+ * The Florentine (later Tuscan) lira's silver, 1252–1826, from Malanima's Florence series
+ * (Allen–Unger, "Florentine Lira"), until the Tuscan fiorino replaced it. Checked: 35.0 g in 1252,
+ * when the florin (37.5 g of silver in Florence) was "equal to the lira"; 3.80 g from 1791,
+ * against Wikipedia's 3.78 g in 1803. C: decade benchmarks for most of it.
+ */
+export async function florentineLiraSilver(): Promise<AncientSeries> {
+	return silverSeries({
+		id: 'X-FLLIRA',
+		geography: 'Florence',
+		name: 'Florentine Lira',
+		from: 1252,
+		until: 1826,
+		tierOf: () => 'C',
+		describe: (run) =>
+			`The Florentine lira of 20 soldi held ${run.grams.toFixed(2)} g of silver, ${span(run)}: Malanima’s Florence series (Allen–Unger, Global Commodity Prices). ${FLORENTINE_LIRA_CITES.map(citeText).join(' ')}`
+	});
 }
 
 /** The DANS edition's Commodities table (CC0). */

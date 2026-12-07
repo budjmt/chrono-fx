@@ -52,9 +52,9 @@ describe('validateData', () => {
 
 describe('checkContinuity', () => {
 	const { catalog, history } = loadDataFiles();
-	const without = (id: string) => ({
+	const without = (...ids: string[]) => ({
 		...catalog,
-		currencies: catalog.currencies.filter((c) => c.id !== id)
+		currencies: catalog.currencies.filter((c) => !ids.includes(c.id))
 	});
 
 	it('finds no gap from 211 BCE to today', () => {
@@ -68,8 +68,11 @@ describe('checkContinuity', () => {
 		expect(checkContinuity(without('X-SOLIDUS'), history)).toEqual([
 			'continuity: no currency converts to today in 389–674'
 		]);
-		expect(checkContinuity(without('X-PENNY'), history)).toEqual([
-			'continuity: no currency converts to today in 1093–1208'
+		// The hyperpyron covers 1093–1208 too, and the Venetian lira from 1200: only without the
+		// penny and the hyperpyron is there a gap.
+		expect(checkContinuity(without('X-PENNY'), history)).toEqual([]);
+		expect(checkContinuity(without('X-PENNY', 'X-HYPERPYRON'), history)).toEqual([
+			'continuity: no currency converts to today in 1093–1199'
 		]);
 	});
 });

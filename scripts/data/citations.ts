@@ -3,7 +3,7 @@
  * appears in its source. `pnpm data:citations` fetches any article not cached yet, then checks;
  * Vitest runs the check against the cache (citations.test.ts).
  */
-import { checkCitations, fetchMissing, type Citation } from './cite.js';
+import { checkCitations, fetchMissing, wiki, type Citation } from './cite.js';
 import {
 	CLIO_PRICE_RUNS,
 	EXCHANGE_CONTROLS,
@@ -12,8 +12,15 @@ import {
 	FX_PEGS,
 	UNIT_RESTATEMENTS
 } from './curation.js';
-import { GUILDER_SILVER_CITES, POUND_SILVER_CITES } from './sources/allen-unger.js';
+import {
+	FLORENTINE_LIRA_CITES,
+	FLORIN_GOLD_CITE,
+	GUILDER_SILVER_CITES,
+	POUND_SILVER_CITES
+} from './sources/allen-unger.js';
+import { DINAR_DIRHAM_CITES } from './sources/mmie.js';
 import { ANCIENT_CITES } from './sources/ancient.js';
+import { ANCIENT_LINK_QUOTES } from './lineage.js';
 import { BULLION_CITES, MINT_SILVER_CITES } from './sources/bullion.js';
 import { SILVER_CITES } from './sources/us-mint.js';
 import { CITED_SUBUNITS } from './subunits.js';
@@ -83,8 +90,18 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...BULLION_CITES,
 		...MINT_SILVER_CITES,
 		...ANCIENT_CITES,
+		...ANCIENT_LINK_QUOTES.map(([article, quote]) => ({
+			label: `LINEAGE (older money) ${article}`,
+			cite: wiki(article, quote)
+		})),
 		...POUND_SILVER_CITES.map((cite, i) => ({ label: `ALLEN-UNGER pound ${i}`, cite })),
 		...GUILDER_SILVER_CITES.map((cite, i) => ({ label: `ALLEN-UNGER guilder ${i}`, cite })),
+		...FLORENTINE_LIRA_CITES.map((cite, i) => ({
+			label: `ALLEN-UNGER Florentine lira ${i}`,
+			cite
+		})),
+		{ label: 'ALLEN-UNGER florin gold (Florence ratio)', cite: FLORIN_GOLD_CITE },
+		...DINAR_DIRHAM_CITES.map((cite, i) => ({ label: `MMIE dinar and dirham ${i}`, cite })),
 		...FX_PEGS.map((x) => ({ label: `FX_PEGS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UNIT_RESTATEMENTS.map((x) => ({
 			label: `UNIT_RESTATEMENTS ${x.area} ${x.years.join('–')}`,

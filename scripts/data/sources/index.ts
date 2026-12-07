@@ -698,19 +698,6 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/historyofbimetal00laug'
 		}
 	},
-	'wiki-pound-ratios': {
-		id: 'wiki-pound-ratios',
-		name: 'Wikipedia — Pound sterling (England’s gold:silver mint ratios, 1344–1464)',
-		url: 'https://en.wikipedia.org/wiki/Pound_sterling',
-		license: 'CC BY-SA 4.0',
-		ref: {
-			type: 'webpage',
-			title: 'Pound sterling',
-			container: 'Wikipedia',
-			url: 'https://en.wikipedia.org/wiki/Pound_sterling',
-			retrieved: '2026-12-07'
-		}
-	},
 	'wiki-siliqua': {
 		id: 'wiki-siliqua',
 		name: 'Wikipedia — Siliqua (gold against silver in 301)',
@@ -747,6 +734,123 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Attic weight',
 			container: 'Wikipedia',
 			url: 'https://en.wikipedia.org/wiki/Attic_weight',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-hyperpyron': {
+		id: 'wiki-hyperpyron',
+		name: 'Wikipedia — Hyperpyron (its gold by reign)',
+		url: 'https://en.wikipedia.org/wiki/Hyperpyron',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Hyperpyron',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Hyperpyron',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-venlira': {
+		id: 'wiki-venlira',
+		name: 'Wikipedia — Venetian lira (its silver, 1578–1848)',
+		url: 'https://en.wikipedia.org/wiki/Venetian_lira',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Venetian lira',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Venetian_lira',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-tuscany': {
+		id: 'wiki-tuscany',
+		name: 'Wikipedia — Tuscan fiorino and Tuscan lira',
+		url: 'https://en.wikipedia.org/wiki/Tuscan_fiorino',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Tuscan fiorino',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Tuscan_fiorino',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-guilder': {
+		id: 'wiki-guilder',
+		name: 'Wikipedia — Dutch guilder (the gulden of 1434)',
+		url: 'https://en.wikipedia.org/wiki/Dutch_guilder',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Dutch guilder',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Dutch_guilder',
+			retrieved: '2026-12-07'
+		}
+	},
+	'dewiki-rhgulden': {
+		id: 'dewiki-rhgulden',
+		name: 'Wikipedia (Deutsch) — Rheinischer Gulden (its standards, 1354–1559)',
+		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Rheinischer Gulden',
+			container: 'Wikipedia (Deutsch)',
+			url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-daric': {
+		id: 'wiki-daric',
+		name: 'Wikipedia — Daric and Siglos (the Persian daric at 20 sigloi)',
+		url: 'https://en.wikipedia.org/wiki/Daric',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Daric',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Daric',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-statute-labourers': {
+		id: 'wiki-statute-labourers',
+		name: 'Wikipedia — Statute of Labourers 1351 (its wage schedule)',
+		url: 'https://en.wikipedia.org/wiki/Statute_of_Labourers_1351',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Statute of Labourers 1351',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Statute_of_Labourers_1351',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-aureus': {
+		id: 'wiki-aureus',
+		name: 'Wikipedia — Aureus (Rome’s gold for silver at 1:12; the aureus at 25 denarii)',
+		url: 'https://en.wikipedia.org/wiki/Aureus',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Aureus',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Aureus',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-florin': {
+		id: 'wiki-florin',
+		name: 'Wikipedia — Florin (the Florentine florin’s gold)',
+		url: 'https://en.wikipedia.org/wiki/Florin',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Florin',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Florin',
 			retrieved: '2026-12-07'
 		}
 	},

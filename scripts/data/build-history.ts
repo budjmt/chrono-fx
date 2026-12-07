@@ -1706,6 +1706,9 @@ async function main() {
 	for (const l of LINEAGE) {
 		const from = byId.get(l.from);
 		const to = fxPoints.get(l.to);
+		// A link shown but not converted through (the Spanish dollar to the US dollar, which it
+		// outlived) makes no denomination of the one money in the other.
+		if (l.informational) continue;
 		if (!from || !to || leftOut(from.issuers[0] ?? '', linkYear(l))) continue;
 		// The new money's first rate is for the months after these two had collapsed and ended.
 		if (l.from === 'X-RM' || l.from === 'X-HUP') continue;

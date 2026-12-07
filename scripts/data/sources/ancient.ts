@@ -8,7 +8,12 @@
  * between two points no more than `REACH` apart are joined, rated E. Where the source gives a
  * range ("greater than 90% silver"), the point carries it.
  */
-import { englishWheat } from './allen-unger.js';
+import {
+	englishWheat,
+	florenceGoldRatios,
+	florentineLiraSilver,
+	venetianLiraSilver
+} from './allen-unger.js';
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, wiki, type Citation } from '../cite.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
@@ -189,6 +194,119 @@ export const ANCIENT: Currency[] = [
 		kind: 'other',
 		metal: 'XAG',
 		wiki: 'Shekel'
+	},
+	{
+		id: 'X-HYPERPYRON',
+		name: 'Byzantine hyperpyron',
+		aliases: [
+			'hyperpyron',
+			'hyperpyra',
+			'bezant',
+			'perpero',
+			'Byzantine Empire',
+			'Byzantium',
+			'Nicaea'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Alexios I's gold coin of 1092, to the last struck under John VI (1347–1352).
+		validFrom: 1092,
+		validTo: 1352,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Hyperpyron'
+	},
+	{
+		id: 'X-VENLIRA',
+		name: 'Venetian lira',
+		aliases: ['lira veneta', 'lira piccola', 'lire', 'Venice', 'Republic of Venice', 'Venetian'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Venice's money of account, from its first figure here (1200) to the Italian lira (1848).
+		validFrom: 1200,
+		validTo: 1848,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Venetian lira'
+	},
+	{
+		id: 'X-FLORIN',
+		name: 'Florentine florin',
+		aliases: [
+			'florin',
+			'fiorino d’oro',
+			'fiorino',
+			'Florence',
+			'Republic of Florence',
+			'gold florin'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		validFrom: 1252,
+		validTo: 1533,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Florin'
+	},
+	{
+		id: 'X-RHGULDEN',
+		name: 'Rhenish gulden',
+		aliases: [
+			'Rheinischer Gulden',
+			'gulden',
+			'goldgulden',
+			'Rhine',
+			'Holy Roman Empire',
+			'Reichsgulden',
+			'Germany'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The Rhine mints' gold gulden, from their convention of 1354 to its last figure here (1626).
+		validFrom: 1354,
+		validTo: 1626,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Florin'
+	},
+	{
+		id: 'X-FLLIRA',
+		name: 'Florentine lira',
+		aliases: [
+			'Tuscan lira',
+			'lira fiorentina',
+			'lira toscana',
+			'lire',
+			'Florence',
+			'Tuscany',
+			'Grand Duchy of Tuscany'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Florence's money of account, then the Grand Duchy's, to the Tuscan fiorino (1826).
+		validFrom: 1252,
+		validTo: 1826,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Tuscan lira'
+	},
+	{
+		id: 'X-TUSFIORINO',
+		name: 'Tuscan fiorino',
+		aliases: ['fiorino', 'fiorini', 'Tuscan florin', 'Tuscany', 'Grand Duchy of Tuscany'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		validFrom: 1826,
+		validTo: 1859,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Tuscan fiorino'
 	},
 	{
 		id: 'X-DUCAT',
@@ -817,10 +935,20 @@ const perOunce = (grams: number) => TROY_OUNCE / grams;
 /** The denarius's, wheat's and wages' ancient points (the last two from Harper's sheets). */
 export async function ancientSeries(): Promise<AncientSeries[]> {
 	const late = await harperGoldDenarius();
+	const florence = await florenceGoldRatios();
+	const venice = await venetianLiraSilver();
+	const byYear = (a: AncientAnchor, b: AncientAnchor) => a.year - b.year;
 	return [
 		...ANCIENT_FX.map((s) =>
-			s.id === 'X-DENARIUS' ? { ...s, anchors: anchorsOf([...STANDARDS, ...late]) } : s
+			s.id === 'X-DENARIUS'
+				? { ...s, anchors: anchorsOf([...STANDARDS, ...late]) }
+				: s.id === 'XAU'
+					? { ...s, anchors: [...s.anchors, ...florence].sort(byYear) }
+					: s.id === 'X-VENLIRA'
+						? { ...s, anchors: [...s.anchors, ...venice].sort(byYear) }
+						: s
 		),
+		await florentineLiraSilver(),
 		{
 			id: 'X-WHEAT',
 			hub: 'XAG',
@@ -843,7 +971,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				...(await harperWages()),
 				edictWage(),
 				byzantineWage(),
-				serjeantWage()
+				serjeantWage(),
+				statuteWage()
 			]
 		},
 		{ id: 'X-BARLEY', hub: 'XAG', reach: REACH, anchors: await babylonBarley() }
@@ -1265,6 +1394,21 @@ const PENNY_STANDARDS: Standard[] = [
 		'lyon-2006'
 	),
 	penny(
+		[1052, 1052],
+		[1.65, 1.69],
+		undefined,
+		'D',
+		'Edward the Confessor’s heavy Expanding Cross',
+		[
+			book(
+				'lyon-2006',
+				236,
+				'heavy Expanding Cross issue of c.1052, with a peak in the range 1.65-1.69 g for all mints combined'
+			)
+		],
+		'lyon-2006'
+	),
+	penny(
 		[1053, 1065],
 		1.33,
 		undefined,
@@ -1348,6 +1492,29 @@ const serjeantWage = (): AncientAnchor => ({
 });
 
 /**
+ * A labourer's day in England before the Black Death: the Statute of Labourers (1351) held masons'
+ * servants to 1½ pence a day in summer "without meat and drink", the wages of 1346 "or four years
+ * before" (Wikipedia's translation). A legal ceiling for the summer, so D.
+ */
+const STATUTE_CITES = [
+	wiki('Statute of Labourers 1351', [
+		'shall take the liveries and wages accustomed in the twentieth year or four years before',
+		'a master mason 4 d and other masons 3 d and their servants 1½ d',
+		'without meat and drink that is from Easter to Michaelmas'
+	])
+];
+const statuteWage = (): AncientAnchor => ({
+	year: 1346,
+	span: 4,
+	// Days per pound: 240 pence at 1½ a day.
+	value: 240 / 1.5,
+	tier: 'D',
+	source: 'wiki-statute-labourers',
+	note: `A labourer’s day in England, 1342–1350: 1½ pence in summer without food, a mason’s servant’s wage as the Statute of Labourers (1351) held it to 1346’s. A legal ceiling, for the summer. ${STATUTE_CITES.map(citeText).join(' ')}`,
+	hub: 'GBP'
+});
+
+/**
  * The Athenian drachma: 4.31 g of silver on the Attic standard (its tetradrachm 17.2–17.28 g,
  * the late "New Style" one about 16.7 g), C. Wheat at the end of the 5th century, 3 drachmas a
  * medimnos of 51.84 litres; a labourer's day before the Peloponnesian War, a third of a drachma.
@@ -1416,6 +1583,177 @@ const athensWage = (): AncientAnchor => ({
  * dollar: 25.561 g of silver from 1497, 24.809 g from 1728, 24.443 g from 1772 (its true
  * fineness then perhaps 0.89, not 0.9028: 24.08 g), B.
  */
+/** The florin: 3.499 g of fine gold, unchanged 1252–1533, B. */
+const FLORIN_STANDARDS: Standard[] = [
+	{
+		years: [1252, 1533],
+		grams: 3.499,
+		tier: 'B',
+		how: 'The Florentine florin: 54 grains (3.499 g) of fine gold, unchanged from 1252 to 1533.',
+		cites: [
+			wiki(
+				'Florin',
+				'struck from 1252 to 1533 with no significant change in its design or metal content standard during that time'
+			),
+			wiki(
+				'Florin',
+				"It had 54 grains (3.499 grams, 0.1125 troy ounces) of nominally pure or 'fine' gold"
+			)
+		],
+		source: 'wiki-florin'
+	}
+];
+/** English Wikipedia ("Florin") on the Rhenish gulden: 3.54 g at 98% in 1354, 3.51 g at 79% by 1419, 3.240 g at 77% by 1626. */
+const RHENISH = (quote: string) => wiki('Florin', quote);
+/**
+ * The Rhenish gulden's standards from German Wikipedia ("Rheinischer Gulden"), its ideal
+ * weights worked out from "Der Schlüßel zu des Teutschen Reichs Münz-Archiv": coins often fell
+ * short of them (a valuation day of 1551 found German gulden at 15 carats).
+ */
+const DE_GULDEN = (quote: string) => doc('dewiki-rheinischer-gulden', quote);
+const DE_IDEAL = DE_GULDEN(
+	'Alle diese und die nachfolgenden Gewichtsangaben sind Idealwerte, die sich rein rechnerisch aus den Angaben in Der Schlüßel zu des Teutschen Reichs Münz-Archiv ergeben.'
+);
+const DE_STEPS = DE_GULDEN(
+	'der Goldanteil wurde jedoch über 22½ Karat 1399 (= 3,322 g), 22 Karat 1409 (= 3,248 g) bis auf 20 Karat (= 2,952 g) abgesenkt'
+);
+const RHGULDEN_STANDARDS: Standard[] = [
+	{
+		years: [1354, 1385],
+		grams: 3.469,
+		tier: 'B',
+		how: 'The electors’ first gulden: a true florin, 66 to the Cologne mark of 233.856 g, 23½ carats: 3.469 g of fine gold (the same as the florin’s 3.54 g at 98%).',
+		cites: [
+			DE_GULDEN(
+				'66 von ihnen gingen auf die Kölner Mark von 233,856 g, das Raugewicht betrug also 3,543 g, der Feingehalt von 23½ Karat bedeutete ein Feingewicht von 3,469 g.'
+			),
+			RHENISH(
+				'under a series of monetary conventions starting in 1354, initially at a standard practically identical to the Florentine florin (98% gold, 3.54 g)'
+			)
+		],
+		source: 'dewiki-rhgulden'
+	},
+	{
+		years: [1386, 1398],
+		grams: 3.396,
+		tier: 'C',
+		how: 'From the Rhine Mint Union of 1386, 23 carats: 3.396 g.',
+		cites: [
+			DE_GULDEN('gründete mit den drei Erzbischöfen 1386 den Rheinischen Münzverein'),
+			DE_GULDEN(
+				'Aber schon mit Gründung des Münzvereines wurde der Feingehalt auf 23 Karat reduziert (= 3,396 g Gold)'
+			),
+			DE_IDEAL
+		],
+		source: 'dewiki-rhgulden'
+	},
+	{
+		years: [1399, 1408],
+		grams: 3.322,
+		tier: 'C',
+		how: 'From 1399, 22½ carats: 3.322 g.',
+		cites: [DE_STEPS, DE_IDEAL],
+		source: 'dewiki-rhgulden'
+	},
+	{
+		years: [1409, 1416],
+		grams: 3.248,
+		tier: 'C',
+		how: 'From 1409, 22 carats: 3.248 g.',
+		cites: [DE_STEPS, DE_IDEAL],
+		source: 'dewiki-rhgulden'
+	},
+	{
+		years: [1417, 1419],
+		grams: 2.952,
+		tier: 'C',
+		how: 'By 1417, 20 carats: 2.952 g (the electors told the emperor 22, having secretly agreed on 20).',
+		cites: [
+			DE_STEPS,
+			DE_GULDEN(
+				'Als sie dem Kaiser 1417 mitteilten, ihren Gulden zu 22 Karat ausbringen zu wollen, hatten sie sich untereinander in einer geheimen Zusatzvereinbarung schon längst auf 20 Karat geeinigt.'
+			),
+			DE_IDEAL
+		],
+		source: 'dewiki-rhgulden'
+	},
+	{
+		years: [1420, 1489],
+		grams: (2.805 + 2.723) / 2,
+		low: 2.723,
+		high: 2.805,
+		tier: 'C',
+		how: '1420–1490, 19 carats, the coin lightened from 66 to 68 to the mark: from 2.80 g to 2.723 g of fine gold (English Wikipedia’s 1419 figure, 2.76 g, falls between).',
+		cites: [
+			DE_GULDEN(
+				'Von 1420 bis 1490 sollte der Feingehalt 19 Karat betragen, allerdings wurde das Raugewicht nach und nach verringert, von 66 Stück pro Gewichtsmark auf 68, was am Ende dieses Zeitraums ein Gesamtgewicht von 3,439 g und ein Feingewicht von 2,723 g bedeutete.'
+			),
+			RHENISH(
+				'By 1419, the weight had been slightly reduced (to 3.51 grams) and the alloy was substantially reduced (to 79% gold).'
+			),
+			DE_IDEAL
+		],
+		source: 'dewiki-rhgulden'
+	},
+	{
+		years: [1490, 1558],
+		grams: 2.527,
+		tier: 'C',
+		how: 'From 1490 (adopted by the Diet of Worms, 1495), 71⅓ to the mark at 18½ carats: 2.527 g.',
+		cites: [
+			DE_GULDEN(
+				'Auf dem Reichstags zu Worms 1495 wurden die von den rheinischen Kurfürsten 1490 festgelegten Werte übernommen: Aufzahl 71⅓ auf die raue Mark (= 3,278 g) und Feingehalt 18½ Karat (= 2,527 g).'
+			),
+			DE_IDEAL
+		],
+		source: 'dewiki-rhgulden'
+	},
+	{
+		years: [1559, 1626],
+		grams: 2.5,
+		tier: 'B',
+		how: 'From 1559, 1/72 of a Cologne mark at 18½ carats: 2.50 g of fine gold; in 1626, 3.240 g at 77% (2.49 g).',
+		cites: [
+			wiki(
+				'Rhenish gulden',
+				'In 1559 the latter was prescribed as 1⁄72nd a Cologne Mark of gold, 181⁄2 karats - hence, 2.50 g fine gold.'
+			),
+			wiki(
+				'Rhenish gulden',
+				'This standard Rhenish gulden was minted until the 18th century, and was minted concurrently with the gold ducat.'
+			),
+			RHENISH(
+				'By 1626, the alloy had been slightly reduced again (to 77% gold), while the weight was more substantially reduced (to 3.240 g).'
+			)
+		],
+		source: 'wiki-florin'
+	}
+];
+/**
+ * The Tuscan fiorino: 1⅔ Tuscan lire of 3.78 g (6.30 g of silver), and 1.4 Italian lire of 4.5 g
+ * at its end (6.30 g): the two rates agree.
+ */
+const TUSCAN_LIRA_SILVER = 3.78;
+const TUSFIORINO_STANDARDS: Standard[] = [
+	{
+		years: [1826, 1859],
+		grams: (5 / 3) * TUSCAN_LIRA_SILVER,
+		tier: 'C',
+		how: 'The fiorino of 1⅔ Tuscan lire, at the lira’s 3.78 g of silver; at its end it was 1.4 Italian lire of 4.5 g, the same 6.3 g.',
+		cites: [
+			wiki(
+				'Tuscan fiorino',
+				'The fiorino replaced the Tuscan lira at a rate of 1+2⁄3 lire = 1 fiorino.'
+			),
+			wiki(
+				'Tuscan lira',
+				'In 1803 the Tuscan lira was equivalent to 0.84 French francs, 0.84 Italian lira, or 3.78 grams of fine silver.'
+			),
+			wiki('Tuscan fiorino', 'with 1 fiorino = 1.4 Italian lire')
+		],
+		source: 'wiki-tuscany'
+	}
+];
 const DUCAT_STANDARDS: Standard[] = [
 	{
 		years: [1284, 1797],
@@ -1470,6 +1808,159 @@ const SPDOLLAR_STANDARDS: Standard[] = [
 			)
 		],
 		source: 'wiki-spdollar'
+	}
+];
+
+/**
+ * The hyperpyron: 4.45 g at 20.5 carats from 1092, debased to 18 carats under Nicaea
+ * (1204–1261), 15 under Michael VIII and 12 under Andronikos II, the last struck in 1352.
+ */
+const HYPERPYRON = (quote: string) => wiki('Hyperpyron', quote);
+const HYPER_WEIGHT = 4.45;
+const carats = (k: number) => (HYPER_WEIGHT * k) / 24;
+const HYPERPYRON_STANDARDS: Standard[] = [
+	{
+		years: [1092, 1203],
+		grams: carats(20.5),
+		tier: 'C',
+		how: 'Alexios I’s hyperpyron: 4.45 g at 20.5 carats.',
+		cites: [
+			HYPERPYRON(
+				'This was of the same standard weight (4.45 grams) as the solidus, but only 20.5 carat purity (0.854 fineness) instead of the standard 24 carat'
+			)
+		],
+		source: 'wiki-hyperpyron'
+	},
+	{
+		years: [1204, 1258],
+		grams: carats(19.25),
+		low: carats(18),
+		high: carats(20.5),
+		tier: 'D',
+		how: 'Under the Empire of Nicaea, falling gradually from 20.5 to 18 carats.',
+		cites: [
+			HYPERPYRON(
+				'under the Empire of Nicaea (1204–1261), its gold content fell gradually to 18 carats'
+			)
+		],
+		source: 'wiki-hyperpyron'
+	},
+	{
+		years: [1259, 1281],
+		grams: carats(15),
+		tier: 'C',
+		how: 'Under Michael VIII Palaiologos, 15 carats.',
+		cites: [HYPERPYRON('under Michael VIII Palaiologos (r. 1259–1282) to 15')],
+		source: 'wiki-hyperpyron'
+	},
+	{
+		years: [1282, 1352],
+		grams: carats(12),
+		tier: 'D',
+		how: 'From Andronikos II, 12 carats, in coins “far from uniform” in weight, to the last struck under John VI.',
+		cites: [
+			HYPERPYRON(
+				'under his son and successor Andronikos II Palaiologos (r. 1282–1328) to 12 carats'
+			),
+			HYPERPYRON('in the 14th century, their weight was far from uniform'),
+			HYPERPYRON(
+				'The last hyperpyra, and thus the last Byzantine gold coins, were struck by Emperor John VI Kantakouzenos (r. 1347–1352).'
+			)
+		],
+		source: 'wiki-hyperpyron'
+	}
+];
+
+/**
+ * The Venetian lira (lira piccola) in silver: a scudo of 30.1 g for 7 lire in 1578 and 12.4 by
+ * 1739, then 2.4 g from 1750 (checked: the 1797 tollero of 23.4 g for 10 lire is 2.34 g).
+ */
+const VENICE = (quote: string) => wiki('Venetian lira', quote);
+/** The grosso of 2.1 g of silver, at 26 piccoli in 1200, 32 in 1284 and 48 by 1350 (240 to the lira). */
+const GROSSO = 2.1;
+const GROSSO_CITE = VENICE(
+	'It contained 2.1 g fine silver and was valued in 1200 CE at 26 denari piccoli, increasing to 48 piccoli by 1350.'
+);
+const EARLY_VENLIRA: Standard[] = [
+	{
+		years: [1200, 1200],
+		grams: (240 * GROSSO) / 26,
+		low: 240 * 0.08,
+		high: (240 * GROSSO) / 26,
+		tier: 'C',
+		how: 'The grosso of 2.1 g at 26 piccoli, 240 piccoli to the lira (the piccolo itself held only 0.08 g).',
+		cites: [GROSSO_CITE, VENICE('it contained only 0.08 g fine silver by 1200 CE')],
+		source: 'wiki-venlira'
+	},
+	{
+		years: [1284, 1284],
+		grams: (240 * GROSSO) / 32,
+		tier: 'C',
+		how: 'The grosso at 32 piccoli, when the gold ducat was issued at 18 grossi (2.4 lire).',
+		cites: [
+			VENICE(
+				'it was initially valued at 2.4 lire piccole or 18 silver grossi (each grosso then worth 32 piccoli)'
+			)
+		],
+		source: 'wiki-venlira'
+	},
+	{
+		years: [1350, 1350],
+		grams: (240 * GROSSO) / 48,
+		tier: 'C',
+		how: 'The grosso at 48 piccoli.',
+		cites: [GROSSO_CITE],
+		source: 'wiki-venlira'
+	}
+];
+/** 1472: the gold ducat at 6.2 lire, a point quoted in ducats (its own hub). */
+const VENLIRA_1472_CITE = VENICE('By 1472 its value has increased to 6.2 lire piccole.');
+const VENLIRA_1472: AncientAnchor = {
+	year: 1472,
+	span: 0,
+	value: 6.2,
+	tier: 'C',
+	source: 'wiki-venlira',
+	hub: 'X-DUCAT',
+	note: `The gold ducat at 6.2 lire piccole in 1472. ${citeText(VENLIRA_1472_CITE)}`
+};
+const VENLIRA_STANDARDS: Standard[] = [
+	{
+		years: [1578, 1578],
+		grams: 30.1 / 7,
+		tier: 'C',
+		how: 'The scudo d’argento of 30.1 g of silver, issued for 7 lire.',
+		cites: [
+			VENICE(
+				"The scudo d'argento of 30.1 g fine silver was introduced in 1578 for 7 lire, rising to 12.4 lire by 1739."
+			)
+		],
+		source: 'wiki-venlira'
+	},
+	{
+		years: [1739, 1739],
+		grams: 30.1 / 12.4,
+		tier: 'C',
+		how: 'The same scudo, at 12.4 lire.',
+		cites: [
+			VENICE(
+				"The scudo d'argento of 30.1 g fine silver was introduced in 1578 for 7 lire, rising to 12.4 lire by 1739."
+			)
+		],
+		source: 'wiki-venlira'
+	},
+	{
+		years: [1750, 1848],
+		grams: 2.4,
+		tier: 'B',
+		how: 'From 1750, 2.4 g of silver a lira.',
+		cites: [
+			VENICE(
+				'their post-1750 currency system when the lira piccola contained 2.4 grams fine silver'
+			),
+			VENICE('The tollero of 23.4 g fine silver was issued in 1797 for 10 lire.')
+		],
+		source: 'wiki-venlira'
 	}
 ];
 
@@ -1598,7 +2089,6 @@ const byzantineWage = (): AncientAnchor =>
  * silver: 1:12 in Diocletian's Edict of 301, and 1:14.4 from about 350, the ratio Harper's wheat
  * prices in gold were turned into silver with. As ounces of gold per ounce of silver.
  */
-const POUND = (quote: string) => wiki('Pound sterling', quote);
 /** Soetbeer's yearly commercial ratio, 1687–1791 (bullion.ts has 1789 on), from the same page. */
 const EARLY_SOETBEER: Record<number, number> = {
 	1687: 14.94,
@@ -1722,6 +2212,112 @@ const LAUGHLIN_RATIOS: [Year, Year, number][] = [
 	[1661, 1680, 15],
 	[1681, 1686, 14.98]
 ];
+/**
+ * Gold against silver in the Achaemenid empire, c. 500–330 BCE: Darius's daric of 8.4 g of gold
+ * was worth 20 sigloi of 5.40–5.60 g of silver, about 13 to one (12.7–13.8 over the daric's
+ * 8.10–8.50 g). An official ratio, and the coins' fineness isn't given (taken as fine): D.
+ */
+const DARIC_CITES = [
+	wiki(
+		'Daric',
+		'Darius I (521–486 BC) introduced a new thick gold coin which had a standard weight of 8.4 grams, equaling in value 20 silver coins.'
+	),
+	wiki('Siglos', 'The Siglos was 5.40-5.60 grams each'),
+	wiki('Siglos', 'A Daric was between 8.10 and 8.50 grams in weight'),
+	wiki(
+		'Daric',
+		"Their use ended with Alexander the Great's invasion in 330 BC, after which they were mostly melted down and recoined as coins of Alexander."
+	)
+];
+const DARIC_RATIO = (20 * 5.5) / 8.4;
+const DARIC_ANCHOR: AncientAnchor = {
+	// 500–330 BCE, astronomically −499 to −329.
+	year: -414,
+	span: 85,
+	value: 1 / DARIC_RATIO,
+	low: 8.1 / (20 * 5.6),
+	high: 8.5 / (20 * 5.4),
+	tier: 'D',
+	source: 'wiki-daric',
+	note: `Gold at about ${DARIC_RATIO.toFixed(1)} times its weight in silver (12.7–13.8), c. 500–330 BCE: the Persian daric of 8.4 g of gold was worth 20 silver sigloi of 5.40–5.60 g. An official ratio; the coins’ fineness isn’t given. ${DARIC_CITES.map(citeText).join(' ')}`
+};
+
+/**
+ * Gold against silver in Rome before 301, from Wikipedia's "Aureus": the treasury sold gold for
+ * silver at 1 to 12 in the 3rd century BCE; and the aureus was tariffed at 25 denarii, so with the
+ * denarius's silver (the standards above): about 11.7 from Caesar's aureus of about 8 g (Augustus's
+ * 7.79 g) to 63 CE, and about 10 after Nero's reform (an aureus of 7.3 g, denarii of 3.24–3.4 g at
+ * 80–100% silver, to 99). Not later: the tariff held while the denarius kept losing silver, so it
+ * stopped tracking the metals (by 160 it would give 7.4). Tariffs, not market prices: D.
+ */
+const AUREUS = (quote: string) => wiki('Aureus', quote);
+const AUREUS_CITES = [
+	AUREUS(
+		'According to the needs of the state finances, the gold in the reserve was sold for minted silver, at a ratio of 1 to 12.'
+	),
+	AUREUS(
+		'Julius Caesar struck the coin more often, and standardized the weight at one-fortieth of a Roman pound, about 8 grams.'
+	),
+	AUREUS(
+		'The aureus, which mint was placed at Lugdunum, weighed 1⁄42 of a pound (7.79 grams) and was worth 25 denarii and 100 sestertii.'
+	),
+	AUREUS(
+		'The mass of the aureus was decreased to 1⁄45 of a Roman pound (7.3 g) during the reign of Nero'
+	),
+	AUREUS(
+		'While the correspondence of 25 denarii for 1 aureus was maintained during the 1st and 2nd centuries'
+	)
+];
+const romanRatio = (
+	years: [Year, Year],
+	ratio: number,
+	low: number,
+	high: number,
+	what: string,
+	cites: Citation[]
+): AncientAnchor => ({
+	year: (years[0] + years[1]) / 2,
+	span: (years[1] - years[0]) / 2,
+	value: 1 / ratio,
+	low: 1 / high,
+	high: 1 / low,
+	tier: 'D',
+	source: 'wiki-aureus',
+	note: `Gold at about ${ratio.toFixed(1)} times its weight in silver${low === high ? '' : ` (${low.toFixed(1)}–${high.toFixed(1)})`}: ${what}. ${cites.map(citeText).join(' ')}`
+});
+const REPUBLIC_DENARIUS = STANDARDS.find((s) => s.years[0] === -199)!;
+const NERO_DENARIUS = {
+	low: WEIGHT[0] * 0.8,
+	high: WEIGHT[1],
+	mid: ((WEIGHT[0] + WEIGHT[1]) / 2) * 0.9
+};
+const ROMAN_RATIOS: AncientAnchor[] = [
+	romanRatio(
+		[-299, -201],
+		12,
+		12,
+		12,
+		'Rome’s treasury sold its gold for silver at 1 to 12 in the 3rd century BCE',
+		[AUREUS_CITES[0]!]
+	),
+	romanRatio(
+		[-45, 63],
+		(25 * REPUBLIC_DENARIUS.grams) / 7.9,
+		(25 * REPUBLIC_DENARIUS.low!) / 8,
+		(25 * REPUBLIC_DENARIUS.high!) / 7.79,
+		`46 BCE–63 CE, the aureus of about 8 g (Caesar), then 7.79 g (Augustus), at 25 denarii of ${REPUBLIC_DENARIUS.low}–${REPUBLIC_DENARIUS.high} g of silver`,
+		[AUREUS_CITES[1]!, AUREUS_CITES[2]!, AUREUS_CITES[4]!]
+	),
+	romanRatio(
+		[64, 99],
+		(25 * NERO_DENARIUS.mid) / 7.3,
+		(25 * NERO_DENARIUS.low) / 7.3,
+		(25 * NERO_DENARIUS.high) / 7.3,
+		'64–99 CE, Nero’s aureus of 7.3 g at 25 denarii of 3.24–3.4 g at 80–100% silver',
+		[AUREUS_CITES[3]!, AUREUS_CITES[4]!, NERO_WEIGHT]
+	)
+];
+
 const GOLD_IN_SILVER: {
 	years: [Year, Year];
 	ratio: number;
@@ -1752,38 +2348,32 @@ const GOLD_IN_SILVER: {
 		)
 	},
 	{
-		years: [1344, 1344],
-		ratio: 11,
+		// Odo of Deuil's account of the Second Crusade (1147): 2 deniers of 0.39 g of silver for
+		// 1/48 of a hyperpyron of 3.65 g of gold.
+		years: [1147, 1147],
+		ratio: 10.3,
 		tier: 'D',
-		source: 'wiki-pound-ratios',
-		what: 'the ratio prevailing on the Continent (England’s mint paid 12.55)',
-		cite: POUND(
-			'The resulting gold-silver ratio of 1:12.55 was much higher than the ratio of 1:11 prevailing in the Continent'
+		source: 'morrisson-2002',
+		what: 'French crusaders’ exchange at Constantinople (Odo of Deuil, 1147)',
+		cite: book(
+			'morrisson-2002',
+			965,
+			'imply a gold:silver ratio of 1:10.3, which is not far from the 1:11.9 ratio that has been deduced from the explicit accord drawn up between Frederick I and Isaac II'
 		)
 	},
 	{
-		years: [1351, 1351],
-		ratio: 10.5,
+		// The accord of Frederick I and Isaac II on the Third Crusade (1189–1190): a mark of 231.16 g
+		// of silver at 5½ hyperpyra of 19.4 g of gold.
+		years: [1190, 1190],
+		ratio: 11.9,
 		tier: 'D',
-		source: 'wiki-pound-ratios',
-		what: 'England’s mint ratio (the noble at 6s 8d)',
-		cite: POUND('The pure gold-silver ratio was thus 1:(80 × 15.73 / 119.38) = 1:10.5.')
-	},
-	{
-		years: [1412, 1412],
-		ratio: 10.3,
-		tier: 'D',
-		source: 'wiki-pound-ratios',
-		what: 'England’s mint ratio',
-		cite: POUND('The gold-silver ratio went down to 40 × 0.899 / 3.481 = 10.3.')
-	},
-	{
-		years: [1464, 1464],
-		ratio: 11.2,
-		tier: 'D',
-		source: 'wiki-pound-ratios',
-		what: 'England’s mint ratio',
-		cite: POUND('The gold-silver ratio rose again to 40 × 0.719⁄2.578 = 11.2.')
+		source: 'morrisson-2002',
+		what: 'the accord of Frederick I and Isaac II, a mark of silver at 5½ hyperpyra (1189–1190)',
+		cite: book(
+			'morrisson-2002',
+			965,
+			'imply a gold:silver ratio of 1:10.3, which is not far from the 1:11.9 ratio that has been deduced from the explicit accord drawn up between Frederick I and Isaac II'
+		)
 	},
 	...LAUGHLIN_RATIOS.map(([from, to, ratio]) => ({
 		years: [from, to] as [Year, Year],
@@ -1812,23 +2402,40 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-DRACHMA', hub: 'XAG', reach: REACH, anchors: anchorsOf(DRACHMA_STANDARDS) },
 	{ id: 'X-SHEKEL', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
 	{ id: 'X-DUCAT', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
+	{ id: 'X-HYPERPYRON', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
+	{
+		id: 'X-VENLIRA',
+		hub: 'XAG',
+		reach: REACH,
+		anchors: [...anchorsOf(EARLY_VENLIRA), VENLIRA_1472, ...anchorsOf(VENLIRA_STANDARDS)]
+	},
+	{ id: 'X-FLORIN', hub: 'XAU', reach: REACH, anchors: anchorsOf(FLORIN_STANDARDS) },
+	{ id: 'X-TUSFIORINO', hub: 'XAG', reach: REACH, anchors: anchorsOf(TUSFIORINO_STANDARDS) },
+	{ id: 'X-RHGULDEN', hub: 'XAU', reach: REACH, anchors: anchorsOf(RHGULDEN_STANDARDS) },
 	{ id: 'X-SPDOLLAR', hub: 'XAG', reach: REACH, anchors: anchorsOf(SPDOLLAR_STANDARDS) },
 	{
 		id: 'XAU',
 		hub: 'XAG',
 		reach: REACH,
-		anchors: GOLD_IN_SILVER.map((g) => ({
-			year: Math.floor((g.years[0] + g.years[1]) / 2),
-			span: Math.ceil((g.years[1] - g.years[0]) / 2),
-			value: 1 / g.ratio,
-			tier: g.tier,
-			source: g.source,
-			note: `Gold at ${g.ratio} times its weight in silver, ${g.years[0] === g.years[1] ? g.years[0] : `${g.years[0]}–${g.years[1]}`}${g.years[1] < 1000 ? ' CE' : ''}${g.what ? `: ${g.what}` : ''}. ${citeText(g.cite)}`
-		}))
+		anchors: [
+			DARIC_ANCHOR,
+			...ROMAN_RATIOS,
+			...GOLD_IN_SILVER.map((g) => ({
+				year: Math.floor((g.years[0] + g.years[1]) / 2),
+				span: Math.ceil((g.years[1] - g.years[0]) / 2),
+				value: 1 / g.ratio,
+				tier: g.tier,
+				source: g.source,
+				note: `Gold at ${g.ratio} times its weight in silver, ${g.years[0] === g.years[1] ? g.years[0] : `${g.years[0]}–${g.years[1]}`}${g.years[1] < 1000 ? ' CE' : ''}${g.what ? `: ${g.what}` : ''}. ${citeText(g.cite)}`
+			}))
+		]
 	}
 ];
 
 export const ANCIENT_CITES = [
+	...DARIC_CITES.map((cite, i) => ({ label: `ANCIENT XAU in XAG (daric) ${i}`, cite })),
+	...AUREUS_CITES.map((cite, i) => ({ label: `ANCIENT XAU in XAG (aureus) ${i}`, cite })),
+	{ label: 'ANCIENT X-VENLIRA 1472 (in ducats)', cite: VENLIRA_1472_CITE },
 	{ label: 'ANCIENT X-DENARIUS', cite: DENARIUS_CITE },
 	{ label: 'ANCIENT X-SOLIDUS', cite: SOLIDUS_CITE },
 	{ label: 'ANCIENT X-WHEAT (kg a hectolitre)', cite: BUSHEL_CITE },
@@ -1859,11 +2466,23 @@ export const ANCIENT_CITES = [
 		s.cites.map((cite) => ({ label: `ANCIENT X-PENNY ${s.years.join('–')}`, cite }))
 	),
 	...SERJEANT_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 1161–1167 (England)', cite })),
+	...STATUTE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 1342–1350 (England)', cite })),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT 800–1070 (Byzantium)', cite })),
 	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 550–1092 (Byzantium)', cite })),
-	...[...DRACHMA_STANDARDS, ...SHEKEL_STANDARDS, ...DUCAT_STANDARDS, ...SPDOLLAR_STANDARDS].flatMap(
-		(s) => s.cites.map((cite) => ({ label: `ANCIENT ${s.source} ${s.years.join('–')}`, cite }))
+	...[
+		...DRACHMA_STANDARDS,
+		...SHEKEL_STANDARDS,
+		...DUCAT_STANDARDS,
+		...SPDOLLAR_STANDARDS,
+		...HYPERPYRON_STANDARDS,
+		...EARLY_VENLIRA,
+		...VENLIRA_STANDARDS,
+		...FLORIN_STANDARDS,
+		...RHGULDEN_STANDARDS,
+		...TUSFIORINO_STANDARDS
+	].flatMap((s) =>
+		s.cites.map((cite) => ({ label: `ANCIENT ${s.source} ${s.years.join('–')}`, cite }))
 	),
 	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT c. 404 BCE (Athens)', cite })),
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE c. 440 BCE (Athens)', cite })),

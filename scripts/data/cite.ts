@@ -76,6 +76,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://ric.mom.fr/en/info/sysmon',
 		text: 'https://ric.mom.fr/en/info/sysmon',
 		html: true
+	},
+	'dewiki-rheinischer-gulden': {
+		citation: 'Wikipedia (Deutsch), „Rheinischer Gulden“',
+		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',
+		text: 'https://de.wikipedia.org/w/index.php?title=Rheinischer_Gulden&action=render',
+		html: true
 	}
 };
 export type DocId = string;

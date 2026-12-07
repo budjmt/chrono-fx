@@ -132,7 +132,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'The silver in a pound sterling of 240 pence, every year from 1209 to 1788, from Robert Allen’s London series (carried back from 1259 along Gregory Clark’s), in Allen and Unger’s open database. It lets the pound convert by weight of silver before its rate to the dollar begins; it agrees with the mint’s recorded standards.'
+			'Silver in old money of account, year by year, in Allen and Unger’s open database: the pound sterling of 240 pence, 1209–1791 (Robert Allen’s London series, carried back from 1259 along Gregory Clark’s); the Dutch guilder, 1450–1791 (van Zanden); the Florentine lira, 1252–1826, and the Venetian lira, 1390–1577 (Malanima); and the florin’s price in silver in Florence, 1252–1499 (Cipolla), which gives gold’s worth in silver. They let this money convert by weight of silver before a yearly rate to the dollar begins; each agrees with figures recorded elsewhere.'
 	},
 	'allen-unger-wheat': {
 		group: 'prices',
@@ -206,6 +206,60 @@ export const CONTEXT: Record<
 		context:
 			'Prices of barley in Babylon, 582–61 BCE, in grams of silver a hectolitre, mostly from the astronomical diaries, which recorded the market each month from the 4th century BCE. Each year’s median prices the "in barley" method; from 385 BCE they’re rated B, before that, with only a few prices, C.'
 	},
+	'wiki-hyperpyron': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Byzantine hyperpyron’s gold: 4.45 g at 20.5 carats from Alexios I’s reform of 1092, falling to 18 carats under Nicaea, 15 under Michael VIII and 12 under Andronikos II; the last were struck about 1352. Converted by weight of gold.'
+	},
+	'wiki-venlira': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Venetian lira’s silver, from the grosso of 2.1 g at 26, 32 and 48 piccoli (19.4 g in 1200, 15.8 g in 1284, 10.5 g in 1350), the gold ducat at 6.2 lire in 1472, the scudo of 30.1 g at 7 and then 12.4 lire (4.3 g in 1578, 2.4 g in 1739), and 2.4 g from 1750 until the Italian lira replaced it in 1848. Converted by weight of silver, and through silver into wheat and wages.'
+	},
+	'wiki-tuscany': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Tuscan fiorino of 1826–1859: 1⅔ Tuscan lire, at the lira’s 3.78 g of silver (as Wikipedia gives it for 1803), 6.3 g; it was replaced at 1.4 Italian lire, the same 6.3 g at the lira’s 4.5 g.'
+	},
+	'wiki-guilder': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The guilder’s first figure: the gulden of 1434, 20 stuivers, at 32.6 g of silver, within 0.6% of the 32.4 g Allen and Unger’s data gives from 1450; the years between are estimated.'
+	},
+	'dewiki-rhgulden': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Rhenish gulden’s gold, step by step from German Wikipedia: 3.469 g in 1354, 3.396 g from 1386, 3.322 g from 1399, 3.248 g from 1409, 2.952 g by 1417, 19 carats from 1420 (2.80 g falling to 2.723 g by 1490), 2.527 g from 1490. These are the ordinances’ ideal weights, worked out from Der Schlüßel zu des Teutschen Reichs Münz-Archiv; coins often fell short.'
+	},
+	'wiki-daric': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
+	},
+	'wiki-statute-labourers': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A labourer’s day in England before the Black Death: the Statute of Labourers (1351) held a mason’s servant to 1½ pence a day in summer, without food, the wage of 1346. A legal ceiling for the summer months, so it may overstate a year’s average day.'
+	},
+	'wiki-aureus': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Gold against silver in Rome: the treasury’s 1 to 12 in the 3rd century BCE, and the aureus tariffed at 25 denarii, which with the denarius’s silver gives about 11.7 from Caesar to 63 CE and about 10 after Nero’s reform, to 99. Not later: the tariff held while the denarius lost its silver.'
+	},
+	'wiki-florin': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Florentine florin’s gold: 54 grains (3.499 g), struck without significant change from 1252 to 1533; and the Rhenish gulden that copied it: 3.54 g at 98% in 1354, 3.51 g at 79% by 1419, 3.240 g at 77% by 1626. Converted by weight of gold, and through gold into silver money, wheat and wages from 1284.'
+	},
 	'wiki-ducat': {
 		group: 'fx',
 		tier: 'B',
@@ -241,12 +295,6 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'Gold against silver by twenty-year averages, 1501–1686, from Soetbeer’s 1879 figures as Laughlin reprinted them: 10.75 at first, 14 by the 1620s and 15 by the 1660s, as American silver flooded Europe. Used to turn gold coins into silver prices, wheat and wages.'
-	},
-	'wiki-pound-ratios': {
-		group: 'fx',
-		tier: 'D',
-		context:
-			'Gold against silver in 1344, 1351, 1412 and 1464, worked out from English coins’ weights and values: 10.3–11.2. These are mint ratios, set by law, and the market’s may have differed (in 1344 England’s mint paid 12.55 against the Continent’s 11, and this uses the 11).'
 	},
 	'wiki-siliqua': {
 		group: 'fx',
