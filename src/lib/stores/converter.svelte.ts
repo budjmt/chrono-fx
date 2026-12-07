@@ -66,9 +66,10 @@ export type Side = 'from' | 'to';
  *
  * The third method, through US prices, can't be chosen: both fall back on it when the others fail.
  * The fourth, by weight of metal, can be, where a side is metal money (`metalSide`); the fifth,
- * in wheat, where a side is pinned before 1915 (`wheatEra`); the sixth, in days of work, where a
- * side is pinned before 1500 (`deep`). Both
- * automatic choices fall back on wheat, then metal, when no prices can be followed (ancient
+ * in wheat, where a side is pinned before 1915 (`wheatEra`); the sixth and seventh, in barley
+ * (Babylon's prices) and in days of work, where a side is pinned before 1500 (`deep`) and they give
+ * a result. Both automatic choices fall back on wheat, then barley, then metal, when no prices can
+ * be followed (ancient
  * money); days of work, with far fewer data (wages of 75–174 CE, and the Edict's of 301), only when chosen.
  */
 export type MethodChoice = Exclude<ConversionMethod, 'ref'> | 'accurate' | 'supported';
@@ -78,6 +79,7 @@ export const METHOD_CHOICES: readonly MethodChoice[] = [
 	'itc',
 	'cti',
 	'wheat',
+	'barley',
 	'labour',
 	'metal'
 ];
@@ -388,6 +390,8 @@ export class ConverterState {
 		if (ref?.ok) return ref;
 		const wheat = isDeep(sides) ? run('wheat') : undefined;
 		if (wheat?.ok) return wheat;
+		const barley = isDeep(sides) ? run('barley') : undefined;
+		if (barley?.ok) return barley;
 		const metal = this.metalSide ? run('metal') : undefined;
 		return metal?.ok ? metal : r;
 	}
@@ -590,7 +594,9 @@ export class ConverterState {
 		// In days of work: when chosen (wheat is then its comparison), and before 1500 to know
 		// whether to offer it; never picked automatically.
 		const labour = this.method === 'labour' || this.deep ? this.#run('labour') : undefined;
-		return { itc, cti, ref, metal, wheat, labour };
+		// In barley: Babylon's prices, so only before 1500; picked by itself where wheat has none.
+		const barley = this.method === 'barley' || this.deep ? this.#run('barley') : undefined;
+		return { itc, cti, ref, metal, wheat, barley, labour };
 	});
 
 	/** Whether either price method gives a result: not for money older than any price index. */
@@ -609,10 +615,11 @@ export class ConverterState {
 
 	/** The more reliable method here, whichever is chosen (itc on a tie). */
 	bestMethod: ConversionMethod = $derived.by(() => {
-		const { itc, cti, ref, metal, wheat } = this.#runs;
+		const { itc, cti, ref, metal, wheat, barley } = this.#runs;
 		if (ref?.ok) return 'ref';
-		// No prices: what the money would buy in wheat, else what its metal is worth.
+		// No prices: what the money would buy in wheat or barley, else what its metal is worth.
 		if (!itc.ok && !cti?.ok && wheat?.ok) return 'wheat';
+		if (!itc.ok && !cti?.ok && barley?.ok) return 'barley';
 		if (!itc.ok && !cti?.ok && metal?.ok) return 'metal';
 		return cti && compareReliability(cti, itc) < 0 ? 'cti' : 'itc';
 	});
@@ -634,14 +641,17 @@ export class ConverterState {
 	 */
 	alternative: ConversionResult | undefined = $derived.by(() => {
 		if (!this.methodMatters || this.effectiveMethod === 'ref') return undefined;
-		const { itc, cti, metal, wheat } = this.#runs;
+		const { itc, cti, metal, barley } = this.#runs;
+		// Barley stands in for wheat where wheat has no price (Babylon).
+		const wheat = this.#runs.wheat?.ok ? this.#runs.wheat : barley;
 		const prices = cti && compareReliability(cti, itc) < 0 ? cti : itc;
 		// Wheat against metal (the denarius: what it bought, and what its silver is worth), else
 		// against the better price method; a price method against the other, or, where that has
 		// no result, against wheat or metal (gold of 1900). Days of work against wheat: what it
 		// was worth to those who earned it, and what it would buy.
 		if (this.effectiveMethod === 'labour') return wheat?.ok ? wheat : metal?.ok ? metal : prices;
-		if (this.effectiveMethod === 'wheat') return metal?.ok ? metal : prices;
+		if (this.effectiveMethod === 'wheat' || this.effectiveMethod === 'barley')
+			return metal?.ok ? metal : prices;
 		if (this.effectiveMethod === 'metal') return wheat?.ok ? wheat : prices;
 		const other = this.effectiveMethod === 'itc' ? cti : itc;
 		if (other?.ok) return other;

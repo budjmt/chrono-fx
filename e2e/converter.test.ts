@@ -869,4 +869,17 @@ test.describe('year sliders', () => {
 		const r = (await pin.locator('.track').boundingBox())!;
 		expect(g.width).toBeLessThanOrEqual(r.width * 0.1);
 	});
+
+	test('offers "In barley" for Babylonian money, and picks it where wheat has no price', async ({
+		page
+	}) => {
+		await page.goto('/?from=SHEKEL&fromYear=203BCE&to=USD&amount=1');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		const barley = page.getByRole('radio', { name: /^In barley/ });
+		await expect(barley).toBeVisible();
+		await expect(page.getByRole('radio', { name: /^In wheat/ })).toHaveCount(0);
+		await expect(page.getByText(/so this goes in barley/)).toBeVisible();
+		await barley.check();
+		await expect(page.getByText('at today’s price of barley')).toBeVisible();
+	});
 });

@@ -391,8 +391,10 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
 7. 4: the drachma and shekel. Started 2026-12-07: `X-DRACHMA` (c. 510–100 BCE, 4.31 g of silver on the Attic
    standard, C; wheat c. 404 BCE at 3 drachmas a medimnos of 51.84 L and a labourer's third of a drachma a day before
    431 BCE, both D) and `X-SHEKEL` (c. 2100–61 BCE, a weight of 8.4 g, C; Hammurabi's ten shekels a year, D), all from
-   Wikipedia. Left: Loomis's Athenian prices (copyright, print); van der Spek's CC0 Babylonian barley, 582–61 BCE
-   (barley isn't wheat: a `grain` measure or `X-BARLEY` first); the Ur III and Eshnunna norms.
+   Wikipedia. Barley done the same day: `X-BARLEY` and an "in barley" method, with van der Spek's CC0 Babylonian
+   prices, 582–61 BCE (each year's median; B from 385 BCE, C before; years without a price E) and the World Bank's
+   barley to 2019 (61.78 kg a hectolitre). Left: Loomis's Athenian prices (copyright, print); the Ur III and
+   Eshnunna norms.
 8. The maybes in 4, rated `E`, as data turns up: none of them blocks continuity.
 9. Deferred: the rest of §5 and priced items (other commodities, tulips, land).
 

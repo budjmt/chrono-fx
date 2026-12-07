@@ -236,6 +236,8 @@ function travel(
 
 /** A hectolitre of wheat: the good method 'wheat' keeps (scripts/data/sources/ancient.ts). */
 export const WHEAT: CurrencyId = 'X-WHEAT';
+/** A hectolitre of barley: the good method 'barley' keeps (Babylon's staple). */
+export const BARLEY: CurrencyId = 'X-BARLEY';
 /** A day's unskilled work: the good method 'labour' keeps. */
 export const WAGE: CurrencyId = 'X-WAGE';
 
@@ -285,7 +287,8 @@ export function metalFor(
  * them through time with US prices, then convert at the target period's rate.
  * Or by weight of metal ("metal"): buy the metal at the source period's rate, keep the ounces,
  * and sell them at the target period's (the bullion bridge, for money older than any price index).
- * Or in wheat ("wheat"): the same with hectolitres of wheat, which says what the money would buy.
+ * Or in wheat ("wheat"): the same with hectolitres of wheat, which says what the money would buy;
+ * or in barley ("barley"), where barley was the staple (Babylon).
  * Or in days of work ("labour"): the same with days of unskilled work, which says what it was
  * worth to the people who earned it.
  */
@@ -322,11 +325,22 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		const f = take(fxAt(ctx, moved.id, tgt.id, w2));
 		if (f) return f;
 		steps.push(...invertSteps(tgt.steps));
-	} else if (req.method === 'metal' || req.method === 'wheat' || req.method === 'labour') {
+	} else if (
+		req.method === 'metal' ||
+		req.method === 'wheat' ||
+		req.method === 'barley' ||
+		req.method === 'labour'
+	) {
 		// Buy the good then, keep it, sell it later. Wheat stands for all prices, a day's wage for
 		// all incomes: C at best.
 		const good =
-			req.method === 'wheat' ? WHEAT : req.method === 'labour' ? WAGE : metalFor(ctx, X, Z, w1, w2);
+			req.method === 'wheat'
+				? WHEAT
+				: req.method === 'barley'
+					? BARLEY
+					: req.method === 'labour'
+						? WAGE
+						: metalFor(ctx, X, Z, w1, w2);
 		// No live rate quotes wheat or wages: "now" is their latest year.
 		const at = (w: When): When => {
 			if (w !== 'now' || ctx.snapshot.rates[good]) return w;
@@ -342,7 +356,7 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 				// The years of the prices used: wheat's and wages' "now" is their latest year.
 				fromYear: yearOf(at(w1), ctx),
 				toYear: yearOf(at(w2), ctx),
-				tier: good === WHEAT || good === WAGE ? 'C' : 'A'
+				tier: good === WHEAT || good === BARLEY || good === WAGE ? 'C' : 'A'
 			});
 		const tgt = resolveAt(ctx, Z, w2, family(src.id));
 		if (!tgt.ok) return tgt;

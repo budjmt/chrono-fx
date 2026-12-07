@@ -111,7 +111,7 @@ import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { SILVER_FX } from './sources/us-mint.js';
 import { ENGLISH_PRICES_C_FROM, englishPrices, poundSilver } from './sources/allen-unger.js';
-import { ancientSeries, wageRatios, wheatRatios } from './sources/ancient.js';
+import { ancientSeries, barleyRatios, wageRatios, wheatRatios } from './sources/ancient.js';
 import { bullionRatios } from './sources/bullion.js';
 import { ARGENTINA_FX } from './sources/williams.js';
 import { SEEMHN_FX } from './sources/seemhn.js';
@@ -1737,7 +1737,7 @@ async function main() {
 	const wheat = await wheatRatios();
 	// Today's day of work, through the same last year as wheat's prices.
 	const wages = wageRatios(Math.max(...wheat.map((w) => w.year)));
-	const bullion = [...(await bullionRatios()), ...wheat, ...wages];
+	const bullion = [...(await bullionRatios()), ...wheat, ...(await barleyRatios()), ...wages];
 	for (const p of [...LON_CROSS, ...SEEMHN_FX, ...ARGENTINA_FX, ...SILVER_FX, ...bullion]) {
 		const pts = fxPoints.get(p.id) ?? new Map();
 		const to = p.to === 'USD' ? { value: 1, tier: 'A' as Tier } : fxPoints.get(p.to)?.get(p.year);

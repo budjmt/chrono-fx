@@ -448,6 +448,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://en.wikipedia.org/wiki/Gold_Standard_Act'
 		}
 	},
+	'babylon-prices': {
+		id: 'babylon-prices',
+		name: 'van der Spek, van Leeuwen & van Zanden, Monthly prices of various commodities in Babylon, 582–61 BCE',
+		url: 'https://doi.org/10.34894/VJZ5Z9',
+		license: 'CC0 1.0',
+		ref: {
+			type: 'dataset',
+			author: 'van der Spek, R. J., van Leeuwen, B., & van Zanden, J. L.',
+			date: '2014',
+			title: 'Monthly prices of various commodities in Babylon, -582BC to -61BC',
+			publisher: 'DataverseNL',
+			url: 'https://doi.org/10.34894/VJZ5Z9',
+			retrieved: '2026-12-07'
+		}
+	},
 	'harper-2016': {
 		id: 'harper-2016',
 		name: 'Harper, Database of Prices, Wages, and Rents for Roman Egypt (DARMC 2016-5)',

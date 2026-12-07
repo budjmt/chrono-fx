@@ -201,6 +201,17 @@ export const ANCIENT: Currency[] = [
 		kind: 'other',
 		wiki: 'Wheat'
 	},
+	// The good method 'barley' keeps: Babylon's staple, where its prices are barley's.
+	{
+		id: 'X-BARLEY',
+		name: 'Barley (hectolitre)',
+		aliases: ['barley', 'hectolitre', 'gur', 'kor', 'sila'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'international',
+		kind: 'other',
+		wiki: 'Barley'
+	},
 	// The good method 'labour' keeps: what money was worth in days of unskilled work.
 	{
 		id: 'X-WAGE',
@@ -224,6 +235,69 @@ export const BUSHEL_CITE = wiki('Bushel', [
 ]);
 const BUSHEL_LITRES = (2150.42 * 2.54 ** 3) / 1000;
 export const KG_PER_HECTOLITRE = (27.2155 / BUSHEL_LITRES) * 100;
+
+/** A US bushel of barley weighs 48 lb (21.7724 kg), so 61.78 kg a hectolitre. */
+export const BARLEY_CITE = wiki('Bushel', 'Barley: 48 lb (21.7724 kg)');
+export const BARLEY_KG_PER_HECTOLITRE = (21.7724 / BUSHEL_LITRES) * 100;
+
+/**
+ * Barley in dollars, 1960–2019: the World Bank's barley price (it stops in August 2020), a year's
+ * average, as hectolitres per dollar.
+ */
+export async function barleyRatios(): Promise<BullionRatio[]> {
+	const out: BullionRatio[] = [];
+	for (const [year, perTonne] of await pinkSheetYearly('Barley'))
+		out.push({
+			id: 'X-BARLEY',
+			to: 'USD',
+			year,
+			ratio: 1 / ((perTonne * BARLEY_KG_PER_HECTOLITRE) / 1000),
+			source: 'wb-cmo',
+			tier: 'A',
+			note: `Barley, the average of the year’s monthly prices by the tonne (World Bank), at ${BARLEY_KG_PER_HECTOLITRE.toFixed(2)} kg a hectolitre. ${citeText(BARLEY_CITE)}`
+		});
+	return out;
+}
+
+/**
+ * Barley in Babylon, 582–61 BCE: van der Spek, van Leeuwen and van Zanden's monthly prices
+ * (CC0), already in grams of silver a hectolitre, mostly from the astronomical diaries. Their
+ * years are BCE written with a minus sign ("-582BC to -61BC"), so 582 BCE is −581 here. Each
+ * year's median is a point: B from 385 BCE, where the diaries run, C before (a few scattered
+ * prices). Babylon's barley stands for the Near East's.
+ */
+export const BABYLON_URL = 'https://dataverse.nl/api/access/datafile/573029';
+const DIARIES_FROM: Year = -384;
+export async function babylonBarley(): Promise<AncientAnchor[]> {
+	const rows = readSheets(await cached('babylon-prices.xlsx', BABYLON_URL), 1)[0]!;
+	const byYear = new Map<Year, number[]>();
+	for (const r of rows) {
+		const year = Number(r.A);
+		const grams = Number(r.C);
+		if (!Number.isInteger(year) || year >= 0 || !(grams > 0)) continue;
+		const astronomical = year + 1;
+		byYear.set(astronomical, [...(byYear.get(astronomical) ?? []), grams]);
+	}
+	return [...byYear]
+		.sort(([a], [b]) => a - b)
+		.map(([year, prices]) => {
+			const sorted = [...prices].sort((a, b) => a - b);
+			const mid = sorted.length / 2;
+			const median =
+				sorted.length % 2 ? sorted[Math.floor(mid)]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+			const tier: Tier = year >= DIARIES_FROM ? 'B' : 'C';
+			return {
+				year,
+				span: 0,
+				value: perOunce(median),
+				low: perOunce(sorted.at(-1)!),
+				high: perOunce(sorted[0]!),
+				tier,
+				source: 'babylon-prices',
+				note: `Barley in Babylon, ${1 - year} BCE: ${median.toFixed(1)} g of silver a hectolitre, the median of ${prices.length} monthly price${prices.length === 1 ? '' : 's'} (${sorted[0]!.toFixed(1)}–${sorted.at(-1)!.toFixed(1)} g)${tier === 'B' ? ', from the astronomical diaries' : ''}.`
+			};
+		});
+}
 
 /**
  * Wheat in dollars, from 1960: the World Bank's US hard red winter wheat, a year's average, as
@@ -714,7 +788,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				byzantineWage(),
 				serjeantWage()
 			]
-		}
+		},
+		{ id: 'X-BARLEY', hub: 'XAG', reach: REACH, anchors: await babylonBarley() }
 	];
 }
 
@@ -1453,6 +1528,7 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-DENARIUS', cite: DENARIUS_CITE },
 	{ label: 'ANCIENT X-SOLIDUS', cite: SOLIDUS_CITE },
 	{ label: 'ANCIENT X-WHEAT (kg a hectolitre)', cite: BUSHEL_CITE },
+	{ label: 'ANCIENT X-BARLEY (kg a hectolitre)', cite: BARLEY_CITE },
 	{ label: 'ANCIENT X-WAGE (US minimum wage)', cite: MIN_WAGE_CITE },
 	{ label: 'ANCIENT X-WAGE (an obol in silver)', cite: OBOL_CITE },
 	...STANDARDS.flatMap((s) =>

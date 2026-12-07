@@ -200,6 +200,12 @@ export const CONTEXT: Record<
 		context:
 			'Laboratory assays of the Rome mint’s denarii, reign by reign from Nero to Trajan (64–100 CE): how fine their silver was. With the coin’s weight, the silver in a denarius in each of those years.'
 	},
+	'babylon-prices': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Prices of barley in Babylon, 582–61 BCE, in grams of silver a hectolitre, mostly from the astronomical diaries, which recorded the market each month from the 4th century BCE. Each year’s median prices the "in barley" method; from 385 BCE they’re rated B, before that, with only a few prices, C.'
+	},
 	'wiki-attic': {
 		group: 'fx',
 		tier: 'C',

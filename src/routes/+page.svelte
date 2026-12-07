@@ -131,11 +131,13 @@
 		const good =
 			conv.effectiveMethod === 'wheat'
 				? 'price of wheat'
-				: conv.effectiveMethod === 'metal'
-					? `price of ${metalName}`
-					: conv.effectiveMethod === 'labour'
-						? 'wage for a day’s work'
-						: '';
+				: conv.effectiveMethod === 'barley'
+					? 'price of barley'
+					: conv.effectiveMethod === 'metal'
+						? `price of ${metalName}`
+						: conv.effectiveMethod === 'labour'
+							? 'wage for a day’s work'
+							: '';
 		if (conv.result.ok && good && pinned) {
 			const at = p ? `the ${formatPeriod(p)}` : 'today’s';
 			return later ? `at ${at} ${good}` : p ? `in ${formatPeriod(p)}` : 'today';
@@ -733,7 +735,7 @@
 	/** "gold" or "silver": the metal of a side that is metal money (conv.metalSide). */
 	const metalName = $derived(conv.metalSide === 'XAG' ? 'silver' : 'gold');
 	/**
-	 * The methods, with "in wheat" before 1915, "in days of work" before 1500 and "by weight of metal" where
+	 * The methods, with "in wheat" before 1915, "in barley" and "in days of work" before 1500 and "by weight of metal" where
 	 * a side is metal money; each of those three only where it gives a result, and the two price
 	 * methods, before 1500, only where either does (ancient money has no prices to follow). The
 	 * chosen method always stays, so a link that names one keeps it.
@@ -741,7 +743,7 @@
 	const offered = (id: string) => {
 		if (isAutomatic(id as MethodChoice) || conv.method === id) return true;
 		if (id === 'itc' || id === 'cti') return !conv.deep || conv.pricesReach;
-		return conv.gives(id as 'wheat' | 'labour' | 'metal');
+		return conv.gives(id as 'wheat' | 'barley' | 'labour' | 'metal');
 	};
 	const goodMethods = $derived([
 		...(conv.wheatEra
@@ -755,6 +757,11 @@
 			: []),
 		...(conv.deep
 			? [
+					{
+						id: 'barley' as const,
+						label: 'In barley',
+						hint: 'What the money bought in barley then, priced in barley later: Babylon’s staple, where its prices are barley’s'
+					},
 					{
 						id: 'labour' as const,
 						label: 'In days of work',
@@ -799,6 +806,8 @@
 			return 'Neither method has the data here, so this goes through US prices: a rough guide only.';
 		if (conv.effectiveMethod === 'wheat')
 			return 'No price index reaches back so far, so this goes in wheat: what the money bought in wheat then, at a later price of wheat.';
+		if (conv.effectiveMethod === 'barley')
+			return 'No price index or wheat price reaches back so far, so this goes in barley: what the money bought in barley then, at a later price of barley.';
 		if (conv.effectiveMethod === 'metal')
 			return `No prices reach back so far, so this goes by weight of ${metalName}: what the same ${metalName} is worth, not what it would buy.`;
 		const used = conv.result;

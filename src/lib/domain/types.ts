@@ -643,7 +643,7 @@ export type Step =
  * Or by weight of metal: bought as gold or silver then, kept, and sold (M5's bullion bridge).
  * Or in wheat, or in days of unskilled work, the same way (M5).
  */
-export type ConversionMethod = 'itc' | 'cti' | 'ref' | 'metal' | 'wheat' | 'labour';
+export type ConversionMethod = 'itc' | 'cti' | 'ref' | 'metal' | 'wheat' | 'barley' | 'labour';
 
 export interface ConversionSideInput {
 	currency: CurrencyId;

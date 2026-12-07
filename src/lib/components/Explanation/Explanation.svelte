@@ -88,6 +88,7 @@
 		XAU: 'gold',
 		XAG: 'silver',
 		'X-WHEAT': 'wheat',
+		'X-BARLEY': 'barley',
 		'X-WAGE': 'days of work'
 	};
 	/**
@@ -99,6 +100,12 @@
 			verb: 'bought',
 			unit: 'hectolitres of wheat',
 			one: 'A hectolitre of wheat',
+			cost: 'costs'
+		},
+		'X-BARLEY': {
+			verb: 'bought',
+			unit: 'hectolitres of barley',
+			one: 'A hectolitre of barley',
 			cost: 'costs'
 		},
 		'X-WAGE': {
@@ -355,7 +362,8 @@
 							{:else}
 								Keep the {good} from {formatYear(step.fromYear)} to {formatYear(step.toYear)}: the
 								same
-								{step.good === 'X-WHEAT' ? 'amount' : 'weight'}, sold at the later price
+								{step.good === 'X-WHEAT' || step.good === 'X-BARLEY' ? 'amount' : 'weight'}, sold at
+								the later price
 							{/if}
 							{@render stepBadge(step, i)}
 						</p>
@@ -368,6 +376,10 @@
 								Wheat stands in for all prices: what the money would buy in bread, then and now. For
 								most of history bread was most of what most people spent; today wheat is a small
 								part, so this flatters the past.
+							{:else if step.good === 'X-BARLEY'}
+								Barley stands in for all prices: in Babylon it was the staple grain, and wages and
+								rations were paid in it. Today barley is mostly animal feed and malt, and cheap, so
+								this flatters the past even more than wheat does.
 							{:else}
 								This follows the price of {good}, not prices in general: it says what the metal is
 								worth, not what the money would buy.

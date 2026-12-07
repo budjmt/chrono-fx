@@ -1428,6 +1428,31 @@ describe('golden: the Athenian drachma and the Babylonian shekel (M5)', () => {
 	});
 });
 
+describe('golden: barley in Babylon (M5)', () => {
+	it('prices a year at the median of its months, from van der Spek’s file', () => {
+		// 203 BCE (−202): 3.72 and 3.75 g of silver a hectolitre; 572 BCE (−571): 10.62 g.
+		near(amount(run(1, 'X-SHEKEL', -202, 'X-BARLEY', -202, 'cti')), 8.4 / 3.735, 1e-4);
+		near(amount(run(1, 'X-SHEKEL', -571, 'X-BARLEY', -571, 'cti')), 8.4 / 10.62, 1e-4);
+	});
+
+	it('rates the diaries’ years B and estimates the years between them, E', () => {
+		const OZ = 31.1034768;
+		const barley = (year: number) => run(OZ, 'XAG', year, 'X-BARLEY', year, 'cti');
+		expect(barley(-202)).toMatchObject({ ok: true, tier: 'B' });
+		expect(barley(-571)).toMatchObject({ ok: true, tier: 'C' });
+		expect(barley(-200)).toMatchObject({ ok: true, tier: 'E' });
+		expect(barley(-1000).ok).toBe(false);
+	});
+
+	it('goes to today in barley, from the shekel and the drachma', () => {
+		const r = run(1, 'X-SHEKEL', -202, 'USD', 2019, 'barley');
+		expect(r).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'X-DRACHMA', -202, 'USD', 2019, 'barley').ok).toBe(true);
+		// Barley has no price in Rome's years.
+		expect(run(1, 'X-DENARIUS', 50, 'USD', 2019, 'barley').ok).toBe(false);
+	});
+});
+
 describe('golden: silver 1912–1959 and gold:silver before 1837 (M5)', () => {
 	it('prices silver at the Mint’s New York averages, 1912–1959', () => {
 		// Annual Report of the Director of the Mint, 1950, p. 72 (1912–1949); 1961, p. 37.
