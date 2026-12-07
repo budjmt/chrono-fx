@@ -110,7 +110,13 @@ import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js'
 import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { SILVER_FX } from './sources/us-mint.js';
-import { ENGLISH_PRICES_C_FROM, englishPrices, poundSilver } from './sources/allen-unger.js';
+import {
+	ENGLISH_PRICES_C_FROM,
+	englishPrices,
+	guilderSilver,
+	poundSilver
+} from './sources/allen-unger.js';
+import { ONS_FROM, onsCpi } from './sources/ons.js';
 import { ancientSeries, barleyRatios, wageRatios, wheatRatios } from './sources/ancient.js';
 import { bullionRatios } from './sources/bullion.js';
 import { ARGENTINA_FX } from './sources/williams.js';
@@ -194,6 +200,7 @@ const SHORT: Record<string, string> = {
 	'wb-cpi': 'World Bank',
 	'wb-deflator': 'World Bank',
 	'bis-cpi': 'BIS',
+	'ons-cpi': 'the ONS',
 	'clio-cpi': 'Clio Infra',
 	'allen-unger-prices': 'Allen–Unger',
 	'imf-weo': 'the IMF World Economic Outlook',
@@ -1828,6 +1835,10 @@ async function main() {
 		);
 	/** English prices before Clio Infra's start (sources/allen-unger.ts). */
 	const medievalGB = await englishPrices();
+	/** The UK's prices 1770–1870 follow Clio Infra's rates, not BIS's (see below). */
+	const [GB_CLIO_FROM, GB_CLIO_TO] = [1770, 1870];
+	/** The UK from 1950: the ONS's own CPI, not the World Bank's (sources/ons.ts). */
+	const ukCpi = await onsCpi();
 	for (const e of economies) {
 		if (e === 'EA') continue;
 		const base: Points = new Map();
@@ -1838,6 +1849,34 @@ async function main() {
 				for (const [y, v] of bis)
 					base.set(y, { value: v, source: 'bis-cpi', tier: y >= 1960 ? 'A' : 'B' });
 			else splice(base, bis, 'bis-cpi', (y) => (y >= 1960 ? 'A' : 'B'));
+		}
+		if (e === 'GB') {
+			// 1771–1870: Clio Infra's yearly rates, not BIS's level. BIS's UK series rises 1.17-fold
+			// over 1770–1870, where Clio's rises 1.54-fold and Feinstein's (in the Bank of England's
+			// long-run data, used only to check) 1.55-fold. Chained back from BIS's 1870, and the
+			// years before 1770 moved with it, so BIS keeps its shape there (where it, not Clio,
+			// matches the Bank's).
+			const rates = clioC.get('GB')!;
+			const old1770 = base.get(GB_CLIO_FROM)!.value;
+			let v = base.get(GB_CLIO_TO)!.value;
+			for (let y = GB_CLIO_TO; y > GB_CLIO_FROM; y--) {
+				const r = rates.get(y);
+				if (r === undefined) throw new Error(`Clio Infra: no UK inflation for ${y}`);
+				v /= 1 + r / 100;
+				base.set(y - 1, {
+					value: v,
+					source: 'clio-cpi',
+					tier: 'B',
+					note: 'Clio Infra’s yearly inflation rates for 1771–1870, in place of the BIS series, which shows a quarter less inflation over that century than Clio’s or Feinstein’s.'
+				});
+			}
+			for (const [y, p] of base)
+				if (y < GB_CLIO_FROM) base.set(y, { ...p, value: (p.value * v) / old1770 });
+			// Linked to what comes before (BIS) at the ONS's first year, and replacing it from there.
+			const link = base.get(ONS_FROM)!.value / ukCpi.get(ONS_FROM)!.value;
+			for (const y of [...base.keys()]) if (y >= ONS_FROM) base.delete(y);
+			for (const [y, p] of ukCpi)
+				base.set(y, { value: p.value * link, source: 'ons-cpi', tier: p.tier });
 		}
 		// An economy no database covers: a yearbook run marked `seed` is the base, extended below.
 		// Years left out go first, so they neither block the seed nor anchor a chain through them.
@@ -2223,7 +2262,7 @@ async function main() {
 	// Money older than any yearly rate: points quoted in ounces of its metal (sources/ancient.ts).
 	// Wheat has both: points in silver in antiquity, yearly dollar prices from 1960; so has the
 	// pound: its silver to 1788 (sources/allen-unger.ts), its dollar rate from 1789.
-	for (const a of [...(await ancientSeries()), await poundSilver()]) {
+	for (const a of [...(await ancientSeries()), await poundSilver(), await guilderSilver()]) {
 		const yearly = fx[a.id];
 		fx[a.id] = {
 			...yearly,

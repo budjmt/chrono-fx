@@ -18,8 +18,11 @@ import { cached } from './fetch.js';
 export const ALLEN_UNGER_URL =
 	'https://ssh.datastations.nl/api/access/datafile/183975?format=original';
 
-/** The pound's own series stops where its yearly rate to the dollar starts. */
-const UNTIL: Year = 1788;
+/**
+ * The pound's silver runs to 1791, a little past where its yearly rate to the dollar starts (1789):
+ * the points after that fill only years the rate leaves empty (1790; history.ts pointAt).
+ */
+const UNTIL: Year = 1791;
 /** Allen's own series starts in 1259; the years before are carried back along Clark's. */
 const ALLEN_FROM: Year = 1259;
 
@@ -72,23 +75,101 @@ function parseCsv(text: string): Record<string, string>[] {
 }
 
 /**
- * The pound's grams of silver, 1209–1788, as anchors in ounces of silver: one per run of years at
+ * The pound's grams of silver, 1209–1791, as anchors in ounces of silver: one per run of years at
  * the same standard (two where a run has an even number of years, so that none reaches into the
  * next). B from Allen's own series, C for 1209–1258, carried back.
  */
 export async function poundSilver(): Promise<AncientSeries> {
+	return silverSeries({
+		id: 'GBP',
+		geography: 'London',
+		name: 'British Pound',
+		from: 1209,
+		until: UNTIL,
+		tierOf: (y) => (y < ALLEN_FROM ? 'C' : 'B'),
+		describe: (run, tier) => {
+			const how =
+				tier === 'C'
+					? 'carried back from 1259 along Clark’s series'
+					: 'Allen’s London series, from the mint’s standards';
+			// Wikipedia's figure, where it confirms the run: 240 × 1.349 g, and 111.36 g.
+			const confirms = POUND_SILVER_CITES.filter(
+				(_, i) => Math.abs(run.grams - [240 * 1.349, 111.36][i]!) / run.grams < 0.005
+			);
+			return `The pound of 240 pence held ${run.grams.toFixed(2)} g of silver (${(run.grams / 240).toFixed(3)} g a penny), ${span(run)}: ${how} (Allen–Unger, Global Commodity Prices).${confirms.map((c) => ` ${citeText(c)}`).join('')}`;
+		}
+	});
+}
+
+/** The guilder's silver: Wikipedia's 1434 gulden, the 1541 Karolusgulden and the 1680 gulden. */
+export const GUILDER_SILVER_CITES = [
+	wiki(
+		'Dutch guilder',
+		'The gulden, equal to 20 stuiver or 32.6 g fine silver, and approximately equal to the French livre parisis.'
+	),
+	wiki('Dutch guilder', 'the silver Karolusgulden of 19.07 grams fine silver in 1541'),
+	wiki(
+		'Dutch guilder',
+		'A silver 1-gulden denomination weighing 10.61 g, 0.91 fine, was minted by the States of Holland and West Friesland in 1680.'
+	)
+];
+/** Before 1540 the series swings (the 1480s' debasements and recoinages): C. */
+const GUILDER_B_FROM: Year = 1540;
+
+/**
+ * The Dutch guilder's grams of silver, 1450–1791 (van Zanden's Amsterdam series, from de Vries
+ * and van der Woude), before its yearly rate to the dollar starts (1792). Within 1% of Wikipedia's
+ * 32.6 g (1434) and 19.07 g (1541) and of the 1680 coin's 9.66 g; the 9.61 g of 1681–1791 is
+ * within 3% of what the first dollar rate implies (24.06 g ÷ 2.577 = 9.34 g).
+ */
+export async function guilderSilver(): Promise<AncientSeries> {
+	return silverSeries({
+		id: 'NLG',
+		geography: 'Amsterdam',
+		name: 'Dutch Guilder',
+		from: 1450,
+		until: 1791,
+		tierOf: (y) => (y < GUILDER_B_FROM ? 'C' : 'B'),
+		describe: (run, tier) =>
+			`The guilder of 20 stuivers held ${run.grams.toFixed(2)} g of silver, ${span(run)}: van Zanden’s Amsterdam series (Allen–Unger, Global Commodity Prices)${tier === 'C' ? '; before 1540 the standard swung with debasements and recoinages' : ''}. ${GUILDER_SILVER_CITES.map(citeText).join(' ')}`
+	});
+}
+
+interface Run {
+	from: Year;
+	to: Year;
+	grams: number;
+}
+const span = (run: Run) => (run.from === run.to ? `${run.from}` : `${run.from}–${run.to}`);
+
+/**
+ * A currency's grams of silver, year by year from Allen–Unger's Currencies table, as anchors in
+ * ounces of silver: one per run of years at the same standard (two where a run has an even number
+ * of years, so that none reaches into the next).
+ */
+async function silverSeries(o: {
+	id: string;
+	geography: string;
+	name: string;
+	from: Year;
+	until: Year;
+	tierOf: (year: Year) => Tier;
+	describe: (run: Run, tier: Tier) => string;
+}): Promise<AncientSeries> {
 	const text = (await cached('allen-unger-currencies.tab', ALLEN_UNGER_URL)).toString('latin1');
 	const years = parseCsv(text)
-		.filter((r) => r.Geography === 'London' && r.Name === 'British Pound')
+		.filter((r) => r.Geography === o.geography && r.Name === o.name)
 		.map((r) => ({ year: Number(r.Year), grams: Number(r.Factor) }))
-		.filter((r) => r.year <= UNTIL && r.grams > 0)
+		.filter((r) => r.year >= o.from && r.year <= o.until && r.grams > 0)
 		.sort((a, b) => a.year - b.year);
-	if (years[0]?.year !== 1209 || years.length !== UNTIL - 1209 + 1)
-		throw new Error(`Allen–Unger: the pound's silver should run 1209–${UNTIL} without a gap`);
+	if (years[0]?.year !== o.from || years.length !== o.until - o.from + 1)
+		throw new Error(
+			`Allen–Unger: ${o.name}'s silver should run ${o.from}–${o.until} without a gap`
+		);
 
 	// Runs of the same standard, and of the same tier.
-	const tierOf = (y: Year): Tier => (y < ALLEN_FROM ? 'C' : 'B');
-	const runs: { from: Year; to: Year; grams: number }[] = [];
+	const tierOf = o.tierOf;
+	const runs: Run[] = [];
 	for (const { year, grams } of years) {
 		const last = runs.at(-1);
 		if (last && Math.abs(last.grams - grams) < 1e-9 && tierOf(last.to) === tierOf(year))
@@ -99,15 +180,7 @@ export async function poundSilver(): Promise<AncientSeries> {
 	const anchors: AncientAnchor[] = [];
 	for (const run of runs) {
 		const tier = tierOf(run.from);
-		const how =
-			tier === 'C'
-				? 'carried back from 1259 along Clark’s series'
-				: 'Allen’s London series, from the mint’s standards';
-		// Wikipedia's figure, where it confirms the run: 240 × 1.349 g, and 111.36 g.
-		const confirms = POUND_SILVER_CITES.filter(
-			(_, i) => Math.abs(run.grams - [240 * 1.349, 111.36][i]!) / run.grams < 0.005
-		);
-		const note = `The pound of 240 pence held ${run.grams.toFixed(2)} g of silver (${(run.grams / 240).toFixed(3)} g a penny), ${run.from === run.to ? run.from : `${run.from}–${run.to}`}: ${how} (Allen–Unger, Global Commodity Prices).${confirms.map((c) => ` ${citeText(c)}`).join('')}`;
+		const note = o.describe(run, tier);
 		// [year − span, year + span] covers an odd number of years; an even run takes two.
 		const pieces: [Year, Year][] =
 			(run.to - run.from) % 2 === 0
@@ -126,7 +199,7 @@ export async function poundSilver(): Promise<AncientSeries> {
 				note
 			});
 	}
-	return { id: 'GBP', hub: 'XAG', reach: 0, anchors };
+	return { id: o.id, hub: 'XAG', reach: 0, anchors };
 }
 
 /** The DANS edition's Commodities table (CC0). */

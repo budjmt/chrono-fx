@@ -152,6 +152,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://data.bis.org/topics/CPI'
 		})
 	},
+	'ons-cpi': {
+		id: 'ons-cpi',
+		name: 'ONS, Consumer Prices Index (D7BT, from 1988; modelled estimates JFDN, 1950–1987)',
+		url: 'https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23',
+		license: 'Open Government Licence v3.0',
+		ref: ds({
+			author: 'Office for National Statistics',
+			title:
+				'CPI index 00: all items, 2015=100 (D7BT); Consumer price inflation, historical data, UK 1950 to 1988 (JFDN)',
+			container: 'ONS',
+			url: 'https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23'
+		})
+	},
 	'imf-fx': {
 		id: 'imf-fx',
 		name: 'IMF, Exchange Rates (ER), from International Financial Statistics',
@@ -669,6 +682,35 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'laughlin-1895': {
+		id: 'laughlin-1895',
+		name: 'Laughlin, The History of Bimetallism in the United States (1895), Appendix II.A',
+		url: 'https://archive.org/details/historyofbimetal00laug',
+		license: 'Public domain (1895)',
+		ref: {
+			type: 'book',
+			author: 'Laughlin, J. L.',
+			date: '1895',
+			title: 'The history of bimetallism in the United States',
+			detail:
+				'Appendix II.A, “Average ratios of silver to gold, by periods, since 1500”, p. 220, after Soetbeer (1879)',
+			publisher: 'D. Appleton',
+			url: 'https://archive.org/details/historyofbimetal00laug'
+		}
+	},
+	'wiki-pound-ratios': {
+		id: 'wiki-pound-ratios',
+		name: 'Wikipedia — Pound sterling (England’s gold:silver mint ratios, 1344–1464)',
+		url: 'https://en.wikipedia.org/wiki/Pound_sterling',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Pound sterling',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Pound_sterling',
+			retrieved: '2026-12-07'
+		}
+	},
 	'wiki-siliqua': {
 		id: 'wiki-siliqua',
 		name: 'Wikipedia — Siliqua (gold against silver in 301)',
@@ -705,6 +747,32 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Attic weight',
 			container: 'Wikipedia',
 			url: 'https://en.wikipedia.org/wiki/Attic_weight',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-ducat': {
+		id: 'wiki-ducat',
+		name: 'Wikipedia — Ducat (the Venetian ducat’s gold)',
+		url: 'https://en.wikipedia.org/wiki/Ducat',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Ducat',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Ducat',
+			retrieved: '2026-12-07'
+		}
+	},
+	'wiki-spdollar': {
+		id: 'wiki-spdollar',
+		name: 'Wikipedia — Spanish dollar (its silver by reform)',
+		url: 'https://en.wikipedia.org/wiki/Spanish_dollar',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Spanish dollar',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Spanish_dollar',
 			retrieved: '2026-12-07'
 		}
 	},

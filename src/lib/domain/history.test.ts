@@ -41,6 +41,27 @@ describe('series anchors (sparse data)', () => {
 		expect(anchorAt({ ...sparse, reach: undefined }, 1345)).toBeUndefined();
 	});
 
+	it('fill a year the yearly values leave empty, only where a point’s span covers it', () => {
+		const holed: AnnualSeries = {
+			start: 1500,
+			values: [100, null, 120, null, 140],
+			segments: [[1500, 1504, 0, 'B']],
+			anchors: [
+				{ year: 1480, span: 21, value: 5, tier: 'C', source: 0 },
+				{ year: 1510, span: 0, value: 9, tier: 'C', source: 0 }
+			],
+			reach: 150,
+			hub: 'XAG'
+		};
+		expect(pointAt(holed, 1500)).toMatchObject({ value: 100, tier: 'B' });
+		expect(hubAt(holed, 1500)).toBe('USD');
+		expect(pointAt(holed, 1501)).toMatchObject({ value: 5, tier: 'C' });
+		expect(hubAt(holed, 1501)).toBe('XAG');
+		// 1503: no point covers it, and none is estimated between 1480's span and 1510.
+		expect(pointAt(holed, 1503)).toBeUndefined();
+		expect(hubAt(holed, 1503)).toBe('USD');
+	});
+
 	it('keep a point’s own hub, and never join points in different hubs', () => {
 		const mixed: AnnualSeries = {
 			...sparse,

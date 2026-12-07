@@ -1428,6 +1428,111 @@ describe('golden: the Athenian drachma and the Babylonian shekel (M5)', () => {
 	});
 });
 
+describe('golden: the Dutch guilder in silver, 1450–1791 (M5)', () => {
+	const OZ = 31.1034768;
+	const grams = (year: number) => amount(run(1, 'NLG', year, 'XAG', year, 'cti')) * OZ;
+
+	it('matches Wikipedia’s gulden of 1434, Karolusgulden of 1541 and gulden of 1680', () => {
+		expect(Math.abs(grams(1450) / 32.6 - 1)).toBeLessThan(0.01);
+		expect(Math.abs(grams(1541) / 19.07 - 1)).toBeLessThan(0.01);
+		expect(Math.abs(grams(1700) / (10.61 * 0.91) - 1)).toBeLessThan(0.01);
+		expect(run(1, 'NLG', 1460, 'XAG', 1460, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'NLG', 1600, 'XAG', 1600, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'NLG', 1449, 'XAG', 1449, 'cti').ok).toBe(false);
+	});
+
+	it('meets its first dollar rate (1792) within 3%, and the pound at about 11 guilders', () => {
+		const silver1791 = grams(1791);
+		const dollar1792 = amount(run(1, 'NLG', 1792, 'USD', 1792, 'cti'));
+		// The dollar of 1792: 371.25 grains, 24.06 g of silver.
+		expect(Math.abs(silver1791 / (dollar1792 * 24.06) - 1)).toBeLessThan(0.03);
+		const perPound = 1 / amount(run(1, 'NLG', 1700, 'GBP', 1700, 'cti'));
+		expect(perPound).toBeGreaterThan(10);
+		expect(perPound).toBeLessThan(13);
+	});
+});
+
+describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
+	const OZ = 31.1034768;
+
+	it('holds 3.526 g of gold a ducat, 1284–1797', () => {
+		near(amount(run(1, 'X-DUCAT', 1500, 'XAU', 1500, 'cti')) * OZ, 3.545 * 0.9947, 1e-4);
+		expect(run(1, 'X-DUCAT', 1500, 'XAU', 1500, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-DUCAT', 1800, 'XAU', 1800, 'cti').ok).toBe(false);
+		expect(run(1, 'X-DUCAT', 1500, 'USD', 2020, 'metal').ok).toBe(true);
+	});
+
+	it('weighs the Spanish dollar at each reform', () => {
+		const grams = (year: number) => amount(run(1, 'X-SPDOLLAR', year, 'XAG', year, 'cti')) * OZ;
+		near(grams(1600), 25.561, 1e-4);
+		near(grams(1750), 24.809, 1e-4);
+		near(grams(1800), 24.443, 1e-4);
+	});
+
+	it('is worth about four shillings and sixpence in 1750, by their silver', () => {
+		const pounds = amount(run(1, 'X-SPDOLLAR', 1750, 'GBP', 1750, 'cti'));
+		expect(Math.abs(pounds / (54 / 240) - 1)).toBeLessThan(0.02);
+	});
+});
+
+describe('golden: gold against silver, 1344–1788 (M5)', () => {
+	const ratio = (year: number) => amount(run(1, 'XAU', year, 'XAG', year, 'cti'));
+
+	it('follows England’s mint ratios, Soetbeer’s averages and his yearly figures', () => {
+		near(ratio(1351), 10.5, 1e-4);
+		near(ratio(1412), 10.3, 1e-4);
+		near(ratio(1510), 10.75, 1e-4);
+		near(ratio(1630), 14, 1e-4);
+		near(ratio(1717), 15.13, 1e-4);
+		near(ratio(1760), 14.14, 1e-4);
+		expect(run(1, 'XAU', 1717, 'XAG', 1717, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'XAU', 1351, 'XAG', 1351, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
+	it('leaves no ratio where none is recorded (651–1343)', () => {
+		expect(run(1, 'XAU', 1000, 'XAG', 1000, 'cti').ok).toBe(false);
+	});
+
+	it('prices gold in pounds near Newton’s £3 17s 10½d an ounce of 22-carat gold (1717)', () => {
+		near(
+			amount(run(1, 'XAU', 1717, 'GBP', 1717, 'cti')),
+			(3 + 17 / 20 + 10.5 / 240) * (12 / 11),
+			0.01
+		);
+	});
+
+	it('fills 1790, which the yearly rates leave empty, from the pound’s silver and Soetbeer', () => {
+		near(amount(run(1, 'XAU', 1790, 'GBP', 1790, 'cti')), 4.2, 0.01);
+		near(amount(run(1, 'GBP', 1790, 'X-LIVRE', 1790, 'cti')), 25, 0.02);
+		// The metal method still values a pound of 1790 by gold, like 1789 and 1791.
+		const metal = (y: number) => amount(run(1, 'GBP', y, 'USD', 2020, 'metal'));
+		near(metal(1790), metal(1791), 0.02);
+		// Gaps left on purpose stay gaps: gold 1797–1820, and 1933.
+		expect(run(1, 'XAU', 1800, 'GBP', 1800, 'cti').ok).toBe(false);
+		expect(run(1, 'XAU', 1933, 'USD', 1933, 'cti').ok).toBe(false);
+	});
+
+	it('values the pound by gold from 1717, with a note saying why, and by silver before', () => {
+		const metal = (y: number) => run(1, 'GBP', y, 'USD', 2020, 'metal');
+		const hold = (y: number) => {
+			const r = metal(y);
+			return r.ok ? r.steps.find((s) => s.operation === 'hold') : undefined;
+		};
+		expect(hold(1716)).toMatchObject({ good: 'XAG' });
+		expect(hold(1716)).not.toHaveProperty('note');
+		expect(hold(1750)).toMatchObject({ good: 'XAU', note: expect.stringContaining('1717') });
+		// No jump where the data changes from silver to gold (1788 to 1789).
+		near(amount(metal(1788)), amount(metal(1789)), 0.05);
+		// 1931 on: paper, so the comparison metal is the target's or gold, without the note.
+		expect(hold(1950)).not.toHaveProperty('note');
+	});
+
+	it('values a ducat of 1500 at about 4s 4d, and one of 1750 at about 9s 2d', () => {
+		near(amount(run(1, 'X-DUCAT', 1500, 'GBP', 1500, 'cti')), 52 / 240, 0.02);
+		near(amount(run(1, 'X-DUCAT', 1750, 'GBP', 1750, 'cti')), 110 / 240, 0.02);
+	});
+});
+
 describe('golden: barley in Babylon (M5)', () => {
 	it('prices a year at the median of its months, from van der Spek’s file', () => {
 		// 203 BCE (−202): 3.72 and 3.75 g of silver a hectolitre; 572 BCE (−571): 10.62 g.
@@ -1649,5 +1754,59 @@ describe('golden: English prices 1209–1498 (M5)', () => {
 		// 1210 has no prices: it lies between its neighbours.
 		expect(run(1, 'GBP', 1210, 'GBP', 1499)).toMatchObject({ ok: true, tier: 'D' });
 		expect(run(1, 'GBP', 1208, 'GBP', 1499).ok).toBe(false);
+	});
+});
+
+describe('golden: M5 exit, the spec’s reference conversions', () => {
+	// The Bank of England's preferred CPI (A millennium of macroeconomic data, A47 column D; used
+	// only to check, as its licence allows): £1 of each year in pounds of 2016. The app's index is
+	// built from other sources (Allen–Unger, Clio Infra, BIS, the ONS's 2022 revision of its
+	// 1950–1987 estimates), so the tolerance is 15%: a published estimate, not the same index.
+	const BOE_2016: Record<number, number> = {
+		1300: 666.48,
+		1400: 660.43,
+		1500: 729.97,
+		1600: 182.99,
+		1700: 129.94,
+		1750: 157.3,
+		1800: 59.7,
+		1900: 89.03
+	};
+
+	it('inflates a pound of 1700 (and other years) to 2016 within 15% of the Bank’s index', () => {
+		for (const [year, boe] of Object.entries(BOE_2016)) {
+			const ours = amount(run(1, 'GBP', Number(year), 'GBP', 2016));
+			expect(Math.abs(ours / boe - 1), `${year}`).toBeLessThan(0.15);
+		}
+		near(amount(run(1, 'GBP', 1700, 'GBP', 2016)), BOE_2016[1700]!, 0.1);
+		expect(run(1, 'GBP', 1700, 'GBP', 2016)).toMatchObject({ tier: 'B' });
+	});
+
+	it('converts a guilder of 1600 into pounds by their silver, between Wikipedia’s 1583 and 1618 values', () => {
+		// "The Dutch Republic's Rijksdaalder of 25.40 g fine silver … was valued at 42 stuivers
+		// (2.1 G) in 1583, and repeatedly raised in value until it reached 50 stuivers (2.5 G) in
+		// 1618 – hence, 10.16 g silver in a gulden." (Wikipedia, "Dutch guilder").
+		const OZ = 31.1034768;
+		const grams = (y: number) => amount(run(1, 'NLG', y, 'XAG', y, 'cti')) * OZ;
+		near(grams(1583), 25.4 / 2.1, 0.03);
+		near(grams(1618), 10.16, 0.03);
+		// The pound of 1601: 111.36 g of silver (Wikipedia, "Pound sterling").
+		const perPound = amount(run(1, 'GBP', 1600, 'NLG', 1600, 'cti'));
+		expect(perPound).toBeGreaterThan(111.36 / (25.4 / 2.1));
+		expect(perPound).toBeLessThan(111.36 / 10.16);
+		expect(run(1, 'NLG', 1600, 'GBP', 1600, 'cti')).toMatchObject({ tier: 'B' });
+	});
+});
+
+describe('golden: the UK’s prices follow the ONS from 1950, and Clio Infra for 1771–1870', () => {
+	const cpi = history.cpi.GB!;
+	const at = (y: number) => cpi.values[y - cpi.start]!;
+
+	it('rises by the ONS CPI’s annual averages (D7BT: 1989 52.2, 1990 55.9; 2015 = 100)', () => {
+		near(at(1990) / at(1989), 55.9 / 52.2, 1e-3);
+	});
+
+	it('rises 1.54-fold over 1770–1870, as Clio’s rates and Feinstein’s index do', () => {
+		near(at(1870) / at(1770), 1.536, 0.01);
 	});
 });

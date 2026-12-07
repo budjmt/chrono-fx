@@ -539,7 +539,8 @@ export function buildCatalog(): Catalog {
 				: { validTo: VALIDITY_FIXES[code]?.validTo ?? Math.max(...(a.to as number[])) }),
 			kind: o.kind ?? (UNION_CODES.has(code) ? 'union' : 'national'),
 			economy: o.economy ?? primary ?? issuers[0],
-			...(o.economyProxy ? { economyProxy: true } : {})
+			...(o.economyProxy ? { economyProxy: true } : {}),
+			...(o.goldStandard ? { goldStandard: o.goldStandard } : {})
 		});
 	}
 	// Pre-ISO currencies get the same former-name aliases as ISO ones.
@@ -721,8 +722,11 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 					: {})
 			};
 		}
-		// A symbol chosen by hand (OVERRIDES: IR£) stays.
-		const better = OVERRIDES[c.id]?.symbol ? undefined : preferredSign(c.symbol, lead);
+		// A symbol chosen by hand (OVERRIDES: IR£, or an emoji for a commodity) stays.
+		const better =
+			OVERRIDES[c.id]?.symbol || c.symbolSource === 'emoji'
+				? undefined
+				: preferredSign(c.symbol, lead);
 		if (better) return { ...c, symbol: better.symbol, symbolSource: better.source };
 		if (c.symbol) return c;
 		const fromWikidata = wikidataSymbol(c.id, c.issuers, wikidata.get(c.iso ?? c.id) ?? []);

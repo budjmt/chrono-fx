@@ -385,6 +385,24 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
 3. 2.1: Clark's English index to 1209. Biggest gain for the least work, but the Bank of England's data is
    validation only (2.1): needs another source.
 4. 2.2: Allen–Unger and Clio Infra's silver contents; then the livre tournois, ducat, Spanish real and ryō (legal links).
+   Done 2026-12-07: the livre tournois (1258–1795, to the franc); the Dutch guilder's silver, 1450–1791, from
+   Allen–Unger (van Zanden's Amsterdam series; within 1% of Wikipedia's 1434, 1541 and 1680 figures, within 3% of
+   the 1792 dollar rate; C before 1540); `X-DUCAT` (3.545 g of 99.47% gold, 1284–1797) and `X-SPDOLLAR` (25.561,
+   24.809 and 24.443 g of silver from 1497, 1728 and 1772; £0.2228 in 1750, near the usual 4s 6d), from Wikipedia.
+   Not done: the ryō (Allen–Unger's "Osaka Ryo" of 12.9 g in 1600 can't be grams of silver a ryō, against Wikipedia's
+   official 50 monme, about 187 g: needs research); the Shanghai tael before 1857 (Allen–Unger's is a general tael
+   of 37.3 g, 6% off the 1857 dollar rate).
+   Gold against silver, 1344–1788 (done 2026-12-07): England's mint ratios 1344 (the Continent's 11), 1351, 1412
+   and 1464 from Wikipedia ("Pound sterling", D); Soetbeer's 20-year averages 1501–1686 from Laughlin (1895,
+   Appendix II.A, page-checked heading, C); Soetbeer's yearly figures 1687–1788 from the Mint's 1912 report (C), every
+   one found in the page's OCR. Checks: gold at £4.23 an ounce in 1717 against Newton's £4.25; a ducat at 4s 4d in
+   1500 and 9s 2d in 1750. Still no ratio for 651–1343, so gold coins (the solidus, the ducat before 1344) can't meet
+   silver money or wheat then. The 1790 hole (no sterling–dollar rate that year) is filled: a year a yearly series
+   leaves empty now takes a point whose span covers it (history.ts pointAt, never estimated between points), and the
+   pound's silver and Soetbeer's ratios run to 1791 for it; only GBP and XAU 1790 are affected. Decided 2026-12-07: "by weight of metal" values the pound by gold from 1717 (Newton's guinea; gold
+   by law from 1816) to 1931, though its figures before 1789 are in silver; before 1717, by silver. `Currency.goldStandard`
+   (overrides.ts) carries the years and a note, which the explanation shows on the metal step. It applies only where
+   the data is in silver (1717–1788), so a pound of 1900 is still paper and isn't offered the method.
 5. 2.7 then 2.6: the denarius and Diocletian, with wheat and wages. The end the user cares about. Started
    (2026-12-06): the denarius by weight of silver, and the method that carries it (§1).
 6. 2.5, 2.4, 2.3: fill the middle (gold solidus, Frankish denier, English penny). At this point the chain is unbroken.

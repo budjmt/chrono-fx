@@ -285,3 +285,50 @@ Still open:
   Zealand). Adding dated P41 statements on Wikidata (with references) would fill them in.
 - **Unions** (XOF, XAF, XCD, the British West African pound, the East African shilling) show the glyph
   badge alone; a currency board's emblem or a coin would do.
+- **Pre-modern units and commodities (2026-12-07):** done: coins for the denarius, drachma, solidus,
+  denier, penny, ducat, livre tournois (a gros tournois), Spanish dollar, kuruş and qiran; and a third
+  picture kind, `object`, for units that were never coins or notes: a Mesopotamian duck-shaped weight (the Met's 1980.324.2, CC0)
+  for the
+  Babylonian shekel, an ear of barley, ears of wheat, a one-ounce gold bar, a silver bar and
+  Mednyánszky's _Day Labourer_ for the day's wage (all `CURRENCY_IMAGES`). Signs: 𐆖 (denarius),
+  𐅻 (drachma), 𐆎 (nomisma, the solidus), ₶ (livre tournois), and the metals' ☉ (gold) and ☽
+  (silver), in `CITED_SYMBOLS`; units with no sign of their own get a Noto Emoji pictograph, drawn in
+  outline in the text's colour (`symbolSource: 'emoji'`, said so in the details): 🌾 for wheat and
+  barley, ⚒ for the day's wage. The fonts are subsets in `src/lib/assets/fonts/` (signs-symbols-2,
+  signs-symbols, signs-cuneiform, signs-emoji). Still open:
+  - **The shekel's gallery (done, 2026-12-07):** Babylon struck no shekel coins; its silver was
+    weighed. The gallery adds the nearest real coins (`GALLERY_IMAGES`, a new list for pictures after
+    the icon): a silver lion stater of Mazaios struck at Babylon (331–328 BCE) and a Persian siglos
+    (the Greek name for the shekel) struck at Sardis (c. 420–375 BCE), each labelled as such.
+  - **The shekel's sign (done, 2026-12-07):** 𒂆, the logogram gín (ePSD2 reads giŋ₄: "a unit of
+    weight, shekel", Akkadian šiqlu), cited to ePSD2 and drawn from a Noto Sans Cuneiform subset
+    (`signs-cuneiform.woff2`). ORACC's server leaves out its intermediate certificate: fetch it from
+    the AIA address in the server's certificate (InCommon RSA Server CA 2, crt.sectigo.com) and verify
+    against it, rather than turning verification off. Barley's ŠE (𒊺) would be the same kind of sign,
+    but the barley unit is an international hectolitre, not Babylon's measure, so the emoji stays.
+  - **Abbreviations from accounts:** the penny and the denier were written d. (denarius), but the
+    Wikipedia quote found ("d. (denarius) … were used to represent pence", "Solidus (coin)") is about
+    Britain before 1971. A medieval source is wanted (a pipe-roll or Domesday transcription). Wikipedia's
+    "Ducat" names Dꝭ (16th century) and a sign like ⌗ (18th–19th), which differ by era; the Spanish
+    dollar was written $ and ps; the kuruş غروش and the qiran قران are names, not signs. Each needs a
+    quoted document of its time before it goes in.
+- **Twentieth-century currencies without a picture (52, e.g. the Angolan kwanzas, the Yugoslav dinars,
+  the British West African pound, the Malayan dollars):** the harvest in `scripts/pictures/` finds
+  candidates for these; run it for them and review the picks on `docs/currency-pictures.html`.
+
+## UK prices: ONS from 1950, Clio Infra for 1771–1870 (2026-12-07)
+
+Found while checking M5's exit test (£1 of 1700 to today) against the Bank of England's long-run CPI, used only to
+check. Two departures, which had roughly cancelled out (the app was 11% low for 1700):
+
+- **1974–2001:** the World Bank's UK CPI ran 0.5–2.5 points a year above the ONS CPI (1990: 8.1% against 7.0%),
+  likely an RPI- or CPIH-like series; not confirmed. The UK now uses the ONS from 1950: D7BT (annual, 2015 = 100,
+  A) from 1988 and the ONS's modelled CPI (JFDN, monthly averaged by year, "not National Statistics", B) for
+  1950–1987, linked on 1988. Open Government Licence. `scripts/data/sources/ons.ts`.
+- **1770–1870:** BIS's UK series rises 1.17-fold, against 1.54 for Clio Infra's yearly rates and 1.55 for
+  Feinstein's index (the Bank's). The UK now follows Clio's rates there (B), chained back from BIS's 1870, with BIS
+  kept before 1770, where it matches the Bank's and Clio doesn't (0.92 against 0.85 over 1661–1770).
+
+Result: within 15% of the Bank's index for every year checked from 1300 to 1900 (1700: 8% low). Left: the ONS's
+2022 estimates show about 3% less inflation in 1950–1955 than the older ones the Bank used; other countries still
+use the World Bank's CPI, unchecked against national offices in the same way.

@@ -106,9 +106,10 @@ export interface Currency {
 	symbol?: string;
 	/**
 	 * Where the symbol comes from when not Unicode CLDR: Wikidata's unit symbol (P5061) or the
-	 * currency's Wikipedia infobox (`wiki`), or a document that writes amounts with it (`symbolCite`).
+	 * currency's Wikipedia infobox (`wiki`), or a document that writes amounts with it (`symbolCite`);
+	 * `emoji`: a pictograph this app chose for a unit with no sign of its own (wheat's 🌾).
 	 */
-	symbolSource?: 'wikidata' | 'wikipedia' | 'document';
+	symbolSource?: 'wikidata' | 'wikipedia' | 'document' | 'emoji';
 	symbolCite?: { citation: string; url: string };
 	/** A second source for the symbol, shown beside `symbolCite` (often its Wikipedia article). */
 	symbolAlso?: { citation: string; url: string };
@@ -171,6 +172,12 @@ export interface Currency {
 	 * denarius. Gold and silver themselves (XAU, XAG) are their own.
 	 */
 	metal?: 'XAU' | 'XAG';
+	/**
+	 * Years its paper or token money was, in practice, gold: "by weight of metal" values it by
+	 * gold then, whatever its history is quoted in (the pound, 1717–1931, while its data before
+	 * 1789 is in silver). With the note shown for it.
+	 */
+	goldStandard?: { from: Year; to: Year; note: string };
 	/** The economy is a stand-in (e.g. the largest member of a currency union). */
 	economyProxy?: boolean;
 	/**
@@ -199,9 +206,11 @@ export interface Currency {
 export interface CurrencyIcon {
 	/**
 	 * `flag`: the issuer's current flag; `era-flag`: the issuer's flag in the currency's last
-	 * year (Wikidata, dated); `coin` / `note`: a bespoke image (Wikimedia Commons).
+	 * year (Wikidata, dated); `coin` / `note`: a bespoke image (Wikimedia Commons); `object`: a
+	 * picture of a unit that was never a coin or a note (a Babylonian shekel weight, an ear of wheat,
+	 * a gold bar).
 	 */
-	kind: 'flag' | 'era-flag' | 'coin' | 'note';
+	kind: 'flag' | 'era-flag' | 'coin' | 'note' | 'object';
 	/** Cell in the sprite, row by row. */
 	cell: number;
 	/** Dominant colour (#rrggbb), shown while the sprite loads. */
@@ -630,6 +639,8 @@ export type Step =
 			fromYear: Year;
 			toYear: Year;
 			tier: Tier;
+			/** Why this metal, where it isn't what the data is quoted in (Currency.goldStandard). */
+			note?: string;
 	  }
 	| {
 			operation: 'identity';

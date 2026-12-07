@@ -33,8 +33,27 @@ export interface SeriesPoint {
  * values; for its anchors, the point's own hub, else the series'.
  */
 export function hubAt(s: AnnualSeries | undefined, year: Year): CurrencyId {
-	if (!s?.hub || (year >= s.start && s.values.length)) return 'USD';
+	if (!s?.hub) return 'USD';
+	if (year >= s.start && s.values.length) {
+		if (s.values[year - s.start] != null) return 'USD';
+		const a = coveringAnchor(s, year);
+		return a ? (a.hub ?? s.hub) : 'USD';
+	}
 	return anchorAt(s, year)?.hub ?? s.hub;
+}
+
+/**
+ * The anchor whose own span takes `year` (the nearest, if several do): what fills a year the
+ * yearly values leave empty, where a point covers it. Never estimated between points, so a gap
+ * the yearly values leave on purpose stays one unless a source covers it.
+ */
+function coveringAnchor(s: AnnualSeries, year: Year): SeriesPoint | undefined {
+	let best: NonNullable<AnnualSeries['anchors']>[number] | undefined;
+	for (const a of s.anchors ?? []) {
+		const d = Math.abs(year - a.year);
+		if (d <= a.span && (!best || d < Math.abs(year - best.year))) best = a;
+	}
+	return best && pointOf(best);
 }
 
 /**
@@ -45,12 +64,8 @@ export function hubAt(s: AnnualSeries | undefined, year: Year): CurrencyId {
 export function anchorAt(s: AnnualSeries, year: Year): SeriesPoint | undefined {
 	const list = s.anchors;
 	if (!list?.length) return undefined;
-	let best: (typeof list)[number] | undefined;
-	for (const a of list) {
-		const d = Math.abs(year - a.year);
-		if (d <= a.span && (!best || d < Math.abs(year - best.year))) best = a;
-	}
-	if (best) return pointOf(best);
+	const covering = coveringAnchor(s, year);
+	if (covering) return covering;
 	const i = list.findIndex((a) => a.year > year);
 	if (i <= 0) return undefined;
 	const [a, b] = [list[i - 1]!, list[i]!];
@@ -86,7 +101,8 @@ export function pointAt(s: AnnualSeries | undefined, year: Year): SeriesPoint | 
 	// Before the yearly values (or a series of anchors alone): the anchors.
 	if (year < s.start || !s.values.length) return anchorAt(s, year);
 	const value = s.values[year - s.start];
-	if (value == null) return undefined;
+	// A year the yearly values leave empty: a point that covers it, if any.
+	if (value == null) return coveringAnchor(s, year);
 	const seg = s.segments.find(([from, to]) => from <= year && year <= to);
 	if (!seg) return undefined;
 	return { value, tier: seg[3], source: seg[2], ...(seg[4] !== undefined ? { note: seg[4] } : {}) };

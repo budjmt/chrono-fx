@@ -11,7 +11,7 @@
 import { englishWheat } from './allen-unger.js';
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, wiki, type Citation } from '../cite.js';
-import { pinkSheetYearly, TROY_OUNCE, type BullionRatio } from './bullion.js';
+import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
 import { LAST, livreAnchors, WAILLY_CITES } from './wailly.js';
 import { readSheets } from './xlsx.js';
@@ -190,6 +190,54 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG',
 		wiki: 'Shekel'
 	},
+	{
+		id: 'X-DUCAT',
+		name: 'Venetian ducat',
+		aliases: [
+			'ducat',
+			'ducats',
+			'zecchino',
+			'sequin',
+			'Venice',
+			'Republic of Venice',
+			'Venetian gold'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The gold ducat, on its 1284 standard until Napoleon ended the Republic (1797).
+		validFrom: 1284,
+		validTo: 1797,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Ducat'
+	},
+	{
+		id: 'X-SPDOLLAR',
+		name: 'Spanish dollar (piece of eight)',
+		aliases: [
+			'Spanish dollar',
+			'piece of eight',
+			'pieces of eight',
+			'peso de ocho',
+			'real de a ocho',
+			'eight reales',
+			'peso',
+			'Spain',
+			'Spanish Empire',
+			'New Spain',
+			'Potosí'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'international',
+		// From the reform of 1497 to Mexico's independence (1821), whose peso carried it on.
+		validFrom: 1497,
+		validTo: 1821,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Spanish dollar'
+	},
 	// The good method 'wheat' keeps (convert.ts WHEAT): what money would buy, measured in bread.
 	{
 		id: 'X-WHEAT',
@@ -198,6 +246,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'international',
+		// No sign of its own: a sheaf of grain (Noto Emoji; drawn by the app's font).
+		symbol: '🌾',
+		symbolSource: 'emoji',
 		kind: 'other',
 		wiki: 'Wheat'
 	},
@@ -209,6 +260,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'international',
+		// No sign of its own: a sheaf of grain, as for wheat (Unicode has no barley emoji).
+		symbol: '🌾',
+		symbolSource: 'emoji',
 		kind: 'other',
 		wiki: 'Barley'
 	},
@@ -220,6 +274,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'international',
+		// No sign of its own: a hammer and pick, for labour.
+		symbol: '⚒',
+		symbolSource: 'emoji',
 		kind: 'other',
 		wiki: 'Wage'
 	}
@@ -1354,6 +1411,68 @@ const athensWage = (): AncientAnchor => ({
  * Hammurabi's laws set unskilled work at about ten shekels a year: over 250 to 360 working
  * days, 25 to 36 days a shekel, D. That matches law 273's 6 and 5 grains (of 180) a day.
  */
+/**
+ * The Venetian ducat: 3.545 g of 99.47% gold, unchanged from 1284 to 1797, B. The Spanish
+ * dollar: 25.561 g of silver from 1497, 24.809 g from 1728, 24.443 g from 1772 (its true
+ * fineness then perhaps 0.89, not 0.9028: 24.08 g), B.
+ */
+const DUCAT_STANDARDS: Standard[] = [
+	{
+		years: [1284, 1797],
+		grams: 3.545 * 0.9947,
+		tier: 'B',
+		how: 'The Venetian ducat: 3.545 g of 99.47% gold, on its standard of 1284 until 1797.',
+		cites: [
+			wiki(
+				'Ducat',
+				'The Venetian ducat contained 3.545 grams of 99.47% fine gold, the highest purity medieval metallurgy could produce.'
+			),
+			wiki(
+				'Ducat',
+				'All of these coins continued to use the designs and weight standards of the original 1284 ducat.'
+			)
+		],
+		source: 'wiki-ducat'
+	}
+];
+const SPANISH = (quote: string) => wiki('Spanish dollar', quote);
+const SPDOLLAR_STANDARDS: Standard[] = [
+	{
+		years: [1497, 1727],
+		grams: 25.561,
+		tier: 'B',
+		how: 'The Spanish dollar of 1497: 8⅜ to a Castilian mark of silver, 0.9306 fine, 25.561 g of silver.',
+		cites: [
+			SPANISH(
+				'In 1497: 8+3⁄8 dollars to a Castilian mark of silver (230.0465 grams), 134⁄144 or 0.9306 fine (25.561 g fine silver'
+			)
+		],
+		source: 'wiki-spdollar'
+	},
+	{
+		years: [1728, 1771],
+		grams: 24.809,
+		tier: 'B',
+		how: 'The Spanish dollar of 1728: 8½ to a mark, 11/12 fine, 24.809 g of silver.',
+		cites: [SPANISH('In 1728: $8.50 to a mark, 11⁄12 or 0.9167 fine (24.809 g fine silver')],
+		source: 'wiki-spdollar'
+	},
+	{
+		years: [1772, 1821],
+		grams: 24.443,
+		low: (24.443 * 0.89) / 0.9028,
+		high: 24.443,
+		tier: 'B',
+		how: 'The Spanish dollar of 1772: 8½ to a mark, 0.9028 fine, 24.443 g of silver (perhaps 0.89 fine in fact).',
+		cites: [
+			SPANISH(
+				'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
+			)
+		],
+		source: 'wiki-spdollar'
+	}
+];
+
 const SHEKEL_STANDARDS: Standard[] = [
 	{
 		years: [-2099, -60],
@@ -1479,10 +1598,142 @@ const byzantineWage = (): AncientAnchor =>
  * silver: 1:12 in Diocletian's Edict of 301, and 1:14.4 from about 350, the ratio Harper's wheat
  * prices in gold were turned into silver with. As ounces of gold per ounce of silver.
  */
-const GOLD_IN_SILVER: { years: [Year, Year]; ratio: number; source: string; cite: Citation }[] = [
+const POUND = (quote: string) => wiki('Pound sterling', quote);
+/** Soetbeer's yearly commercial ratio, 1687–1791 (bullion.ts has 1789 on), from the same page. */
+const EARLY_SOETBEER: Record<number, number> = {
+	1687: 14.94,
+	1688: 14.94,
+	1689: 15.02,
+	1690: 15.02,
+	1691: 14.98,
+	1692: 14.92,
+	1693: 14.83,
+	1694: 14.87,
+	1695: 15.02,
+	1696: 15,
+	1697: 15.2,
+	1698: 15.07,
+	1699: 14.94,
+	1700: 14.81,
+	1701: 15.07,
+	1702: 15.52,
+	1703: 15.17,
+	1704: 15.22,
+	1705: 15.11,
+	1706: 15.27,
+	1707: 15.44,
+	1708: 15.41,
+	1709: 15.31,
+	1710: 15.22,
+	1711: 15.29,
+	1712: 15.31,
+	1713: 15.24,
+	1714: 15.13,
+	1715: 15.11,
+	1716: 15.09,
+	1717: 15.13,
+	1718: 15.11,
+	1719: 15.09,
+	1720: 15.04,
+	1721: 15.05,
+	1722: 15.17,
+	1723: 15.2,
+	1724: 15.11,
+	1725: 15.11,
+	1726: 15.15,
+	1727: 15.24,
+	1728: 15.11,
+	1729: 14.92,
+	1730: 14.81,
+	1731: 14.94,
+	1732: 15.09,
+	1733: 15.18,
+	1734: 15.39,
+	1735: 15.41,
+	1736: 15.18,
+	1737: 15.02,
+	1738: 14.91,
+	1739: 14.91,
+	1740: 14.94,
+	1741: 14.92,
+	1742: 14.85,
+	1743: 14.85,
+	1744: 14.87,
+	1745: 14.98,
+	1746: 15.13,
+	1747: 15.26,
+	1748: 15.11,
+	1749: 14.8,
+	1750: 14.55,
+	1751: 14.39,
+	1752: 14.54,
+	1753: 14.54,
+	1754: 14.48,
+	1755: 14.68,
+	1756: 14.94,
+	1757: 14.87,
+	1758: 14.85,
+	1759: 14.15,
+	1760: 14.14,
+	1761: 14.54,
+	1762: 15.27,
+	1763: 14.99,
+	1764: 14.7,
+	1765: 14.83,
+	1766: 14.8,
+	1767: 14.85,
+	1768: 14.8,
+	1769: 14.72,
+	1770: 14.62,
+	1771: 14.66,
+	1772: 14.52,
+	1773: 14.62,
+	1774: 14.62,
+	1775: 14.72,
+	1776: 14.55,
+	1777: 14.54,
+	1778: 14.68,
+	1779: 14.8,
+	1780: 14.72,
+	1781: 14.78,
+	1782: 14.42,
+	1783: 14.48,
+	1784: 14.7,
+	1785: 14.92,
+	1786: 14.96,
+	1787: 14.92,
+	1788: 14.65,
+	// Also in bullion.ts's yearly series; here they fill only years it leaves empty (1790).
+	1789: 14.75,
+	1790: 15.04,
+	1791: 15.05
+};
+const LAUGHLIN = book('laughlin-1895', 220, 'Average Ratios of Silver to Gold');
+/** Laughlin's Appendix II.A (Soetbeer 1879): average ratios by period, 1501–1700. */
+const LAUGHLIN_RATIOS: [Year, Year, number][] = [
+	[1501, 1520, 10.75],
+	[1521, 1540, 11.25],
+	[1541, 1560, 11.3],
+	[1561, 1580, 11.5],
+	[1581, 1600, 11.8],
+	[1601, 1620, 12.25],
+	[1621, 1640, 14],
+	[1641, 1660, 14.5],
+	[1661, 1680, 15],
+	[1681, 1686, 14.98]
+];
+const GOLD_IN_SILVER: {
+	years: [Year, Year];
+	ratio: number;
+	tier: Tier;
+	source: string;
+	cite: Citation;
+	what?: string;
+}[] = [
 	{
 		years: [301, 301],
 		ratio: 12,
+		tier: 'C',
 		source: 'wiki-siliqua',
 		cite: wiki(
 			'Siliqua',
@@ -1492,13 +1743,64 @@ const GOLD_IN_SILVER: { years: [Year, Year]; ratio: number; source: string; cite
 	{
 		years: [350, 650],
 		ratio: 14.4,
+		tier: 'C',
 		source: 'harper-2016',
 		cite: book(
 			'harper-2016',
 			819,
 			'The gold:silver value ratio in late antiquity, from ~AD 350 on, is accepted to be 1:14.4'
 		)
-	}
+	},
+	{
+		years: [1344, 1344],
+		ratio: 11,
+		tier: 'D',
+		source: 'wiki-pound-ratios',
+		what: 'the ratio prevailing on the Continent (England’s mint paid 12.55)',
+		cite: POUND(
+			'The resulting gold-silver ratio of 1:12.55 was much higher than the ratio of 1:11 prevailing in the Continent'
+		)
+	},
+	{
+		years: [1351, 1351],
+		ratio: 10.5,
+		tier: 'D',
+		source: 'wiki-pound-ratios',
+		what: 'England’s mint ratio (the noble at 6s 8d)',
+		cite: POUND('The pure gold-silver ratio was thus 1:(80 × 15.73 / 119.38) = 1:10.5.')
+	},
+	{
+		years: [1412, 1412],
+		ratio: 10.3,
+		tier: 'D',
+		source: 'wiki-pound-ratios',
+		what: 'England’s mint ratio',
+		cite: POUND('The gold-silver ratio went down to 40 × 0.899 / 3.481 = 10.3.')
+	},
+	{
+		years: [1464, 1464],
+		ratio: 11.2,
+		tier: 'D',
+		source: 'wiki-pound-ratios',
+		what: 'England’s mint ratio',
+		cite: POUND('The gold-silver ratio rose again to 40 × 0.719⁄2.578 = 11.2.')
+	},
+	...LAUGHLIN_RATIOS.map(([from, to, ratio]) => ({
+		years: [from, to] as [Year, Year],
+		ratio,
+		tier: 'C' as Tier,
+		source: 'laughlin-1895',
+		what: 'the average for the period (Soetbeer)',
+		cite: LAUGHLIN
+	})),
+	...Object.entries(EARLY_SOETBEER).map(([y, ratio]) => ({
+		years: [Number(y), Number(y)] as [Year, Year],
+		ratio,
+		tier: 'C' as Tier,
+		source: 'us-mint-1912',
+		what: 'the year’s commercial ratio (Soetbeer)',
+		cite: SOETBEER_CITE
+	}))
 ];
 
 export const ANCIENT_FX: AncientSeries[] = [
@@ -1509,6 +1811,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-LIVRE', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
 	{ id: 'X-DRACHMA', hub: 'XAG', reach: REACH, anchors: anchorsOf(DRACHMA_STANDARDS) },
 	{ id: 'X-SHEKEL', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
+	{ id: 'X-DUCAT', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
+	{ id: 'X-SPDOLLAR', hub: 'XAG', reach: REACH, anchors: anchorsOf(SPDOLLAR_STANDARDS) },
 	{
 		id: 'XAU',
 		hub: 'XAG',
@@ -1517,9 +1821,9 @@ export const ANCIENT_FX: AncientSeries[] = [
 			year: Math.floor((g.years[0] + g.years[1]) / 2),
 			span: Math.ceil((g.years[1] - g.years[0]) / 2),
 			value: 1 / g.ratio,
-			tier: 'C',
+			tier: g.tier,
 			source: g.source,
-			note: `Gold at ${g.ratio} times its weight in silver, ${g.years[0] === g.years[1] ? g.years[0] : `${g.years[0]}–${g.years[1]}`} CE. ${citeText(g.cite)}`
+			note: `Gold at ${g.ratio} times its weight in silver, ${g.years[0] === g.years[1] ? g.years[0] : `${g.years[0]}–${g.years[1]}`}${g.years[1] < 1000 ? ' CE' : ''}${g.what ? `: ${g.what}` : ''}. ${citeText(g.cite)}`
 		}))
 	}
 ];
@@ -1537,7 +1841,10 @@ export const ANCIENT_CITES = [
 	...SOLIDUS_STANDARDS.flatMap((s) =>
 		s.cites.map((cite) => ({ label: `ANCIENT X-SOLIDUS ${s.years.join('–')}`, cite }))
 	),
-	...GOLD_IN_SILVER.map((g) => ({
+	...GOLD_IN_SILVER.filter(
+		(g, i) =>
+			g.source !== 'us-mint-1912' && GOLD_IN_SILVER.findIndex((h) => h.cite === g.cite) === i
+	).map((g) => ({
 		label: `ANCIENT XAU in XAG ${g.years.join('–')}`,
 		cite: g.cite
 	})),
@@ -1555,8 +1862,8 @@ export const ANCIENT_CITES = [
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT 800–1070 (Byzantium)', cite })),
 	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 550–1092 (Byzantium)', cite })),
-	...[...DRACHMA_STANDARDS, ...SHEKEL_STANDARDS].flatMap((s) =>
-		s.cites.map((cite) => ({ label: `ANCIENT ${s.source} ${s.years.join('–')}`, cite }))
+	...[...DRACHMA_STANDARDS, ...SHEKEL_STANDARDS, ...DUCAT_STANDARDS, ...SPDOLLAR_STANDARDS].flatMap(
+		(s) => s.cites.map((cite) => ({ label: `ANCIENT ${s.source} ${s.years.join('–')}`, cite }))
 	),
 	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT c. 404 BCE (Athens)', cite })),
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE c. 440 BCE (Athens)', cite })),

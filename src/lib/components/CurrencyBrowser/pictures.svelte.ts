@@ -77,5 +77,6 @@ export const PICTURE_KIND: Record<CurrencyImage['kind'], string> = {
 	flag: 'Flag',
 	'era-flag': 'Flag of the time',
 	note: 'Banknote',
-	coin: 'Coin'
+	coin: 'Coin',
+	object: 'Object'
 };

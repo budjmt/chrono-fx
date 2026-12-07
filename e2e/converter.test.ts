@@ -208,6 +208,25 @@ test.describe('time dimension (M2)', () => {
 		await expect(list.getByRole('option', { selected: true })).toContainText('ZMW');
 	});
 
+	test('keeps every code clear of its name, and the names in line', async ({ page }) => {
+		await page.goto('/?from=USD&to=EUR&amount=1');
+		await page.getByRole('button', { name: /Target currency/ }).click();
+		const rows = page.locator('#to-picker-listbox [role="option"]');
+		await expect.poll(() => rows.count()).toBeGreaterThan(200);
+		const codes = await rows.evaluateAll((all) =>
+			all.map((row) => {
+				row.scrollIntoView();
+				const code = row.querySelector('.code')!;
+				const name = row.querySelector('.name')!.getBoundingClientRect().left;
+				const end = code.getBoundingClientRect().left + code.scrollWidth;
+				return { code: code.textContent!.trim(), clear: end <= name, name };
+			})
+		);
+		expect(codes.filter((c) => !c.clear).map((c) => c.code)).toEqual([]);
+		const first = codes[0]!.name;
+		expect(codes.filter((c) => c.name !== first).map((c) => c.code)).toEqual([]);
+	});
+
 	test('pins a year and keeps it in the URL', async ({ page }) => {
 		await page.goto('/?from=USD&to=EUR&amount=100');
 		await page.getByRole('button', { name: 'Pin a year for the source amount' }).click();

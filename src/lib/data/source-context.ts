@@ -206,6 +206,18 @@ export const CONTEXT: Record<
 		context:
 			'Prices of barley in Babylon, 582–61 BCE, in grams of silver a hectolitre, mostly from the astronomical diaries, which recorded the market each month from the 4th century BCE. Each year’s median prices the "in barley" method; from 385 BCE they’re rated B, before that, with only a few prices, C.'
 	},
+	'wiki-ducat': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Venetian ducat’s gold: 3.545 g at 99.47%, on the same standard from 1284 until Napoleon ended the Republic in 1797. Converted by weight of gold.'
+	},
+	'wiki-spdollar': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Spanish dollar’s silver at each reform: 25.561 g from 1497, 24.809 g from 1728, 24.443 g from 1772 (perhaps less: its true fineness then is believed to have been 0.89). Converted by weight of silver, and through silver into wheat and wages.'
+	},
 	'wiki-attic': {
 		group: 'fx',
 		tier: 'C',
@@ -223,6 +235,18 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'The gold in the Roman and Byzantine solidus, from Constantine (c. 312) to Alexios I’s reform (1092): about 4.5 g for seven centuries, then each reign’s carats as it was debased. Converted by weight of gold, or through gold’s price in silver into wheat and wages.'
+	},
+	'laughlin-1895': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Gold against silver by twenty-year averages, 1501–1686, from Soetbeer’s 1879 figures as Laughlin reprinted them: 10.75 at first, 14 by the 1620s and 15 by the 1660s, as American silver flooded Europe. Used to turn gold coins into silver prices, wheat and wages.'
+	},
+	'wiki-pound-ratios': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Gold against silver in 1344, 1351, 1412 and 1464, worked out from English coins’ weights and values: 10.3–11.2. These are mint ratios, set by law, and the market’s may have differed (in 1344 England’s mint paid 12.55 against the Continent’s 11, and this uses the 11).'
 	},
 	'wiki-siliqua': {
 		group: 'fx',
@@ -554,6 +578,13 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'Prices of everything the economy produces, for Bermuda, Cuba and Monaco, where no consumer price index was found.'
+	},
+	'ons-cpi': {
+		group: 'prices',
+		tier: 'A',
+		tierNote: 'B for 1950–1987, the ONS’s modelled estimates.',
+		context:
+			'The UK’s consumer prices from 1950: the ONS’s own CPI from 1988, and its modelled estimates of the CPI for 1950–1987, linked to the longer series before. Used instead of the World Bank’s UK series, which runs above it in 1974–2001; the Bank of England’s long-run data uses the ONS CPI too.'
 	},
 	'bis-cpi': {
 		group: 'prices',

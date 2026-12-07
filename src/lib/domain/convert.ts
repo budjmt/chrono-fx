@@ -258,9 +258,23 @@ export function metalOf(
 	const c = ctx.lineage?.currency(id);
 	const own = c?.metal ?? (c?.familyOf ? ctx.lineage?.currency(c.familyOf)?.metal : undefined);
 	if (own || !when || when === 'now') return own;
-	// As fx.ts follows a hub: for years before the series' own values, or where it has none.
-	const hub = hubAt(ctx.history?.fx[id], when.year);
+	// As fx.ts follows a hub, but only before the series' yearly values: a point filling a year
+	// they leave empty (the pound in 1790) doesn't make the money silver for that year alone.
+	const s = ctx.history?.fx[id];
+	if (s && s.values.length && when.year >= s.start) return undefined;
+	// Quoted in silver, but gold in practice (the pound, 1717–1788): gold. Only here, so a pound
+	// of 1900 stays paper and the method isn't offered for it.
+	if (goldNote(ctx, id, when)) return 'XAU';
+	const hub = hubAt(s, when.year);
 	return METALS.has(hub) ? hub : undefined;
+}
+
+/** The note for valuing `id` by gold at `when` under its gold standard, if that applies. */
+function goldNote(ctx: ConversionContext, id: CurrencyId, when?: When): string | undefined {
+	const c = ctx.lineage?.currency(id);
+	const g = c?.goldStandard;
+	if (!g || c.metal || !when || when === 'now') return undefined;
+	return g.from <= when.year && when.year <= g.to ? g.note : undefined;
 }
 
 /**
@@ -349,6 +363,10 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		};
 		const bought = take(fxAt(ctx, src.id, good, at(w1)));
 		if (bought) return bought;
+		const note =
+			req.method === 'metal'
+				? (goldNote(ctx, X, w1) ?? (metalOf(ctx, X, w1) ? undefined : goldNote(ctx, Z, w2)))
+				: undefined;
 		if (!sameWhen(w1, w2))
 			steps.push({
 				operation: 'hold',
@@ -356,7 +374,8 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 				// The years of the prices used: wheat's and wages' "now" is their latest year.
 				fromYear: yearOf(at(w1), ctx),
 				toYear: yearOf(at(w2), ctx),
-				tier: good === WHEAT || good === BARLEY || good === WAGE ? 'C' : 'A'
+				tier: good === WHEAT || good === BARLEY || good === WAGE ? 'C' : 'A',
+				...(note ? { note } : {})
 			});
 		const tgt = resolveAt(ctx, Z, w2, family(src.id));
 		if (!tgt.ok) return tgt;

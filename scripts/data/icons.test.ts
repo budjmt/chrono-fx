@@ -91,6 +91,14 @@ describe('choosePictures', () => {
 		expect(p.get('X-DE-1')?.primary?.kind).toBe('era-flag');
 	});
 
+	it('shows a curated object for a unit that was never a coin or a note', () => {
+		// X-SHEKEL's is a Babylonian duck weight (CURRENCY_IMAGES); it has no issuer, so no flag.
+		const p = choosePictures([{ ...cur('X-SHEKEL', 'XX'), issuers: [] }], names, [], new Map());
+		expect(p.get('X-SHEKEL')?.primary).toMatchObject({ kind: 'object', round: false });
+		// Its GALLERY_IMAGES follow it: coins struck later, never in its place.
+		expect(p.get('X-SHEKEL')?.all.map((x) => x.kind)).toEqual(['object', 'coin', 'coin']);
+	});
+
 	it('shows a period flag only when no other currency shows the same flag', () => {
 		const ao = [{ ...s('Flag of Angola.svg', 1975), code: 'AO', item: 'Q916' }];
 		const p = choosePictures(

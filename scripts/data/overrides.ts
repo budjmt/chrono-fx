@@ -22,6 +22,8 @@ export interface Override {
 	economy?: EconomyId;
 	/** The economy is a stand-in for a multi-country union. */
 	economyProxy?: boolean;
+	/** Currency.goldStandard. */
+	goldStandard?: { from: number; to: number; note: string };
 }
 
 /** Monetary unions and shared currencies. */
@@ -91,7 +93,17 @@ export const OVERRIDES: Record<string, Override> = {
 	// CLDR calls it "Brazilian Cruzeiro (1993–1994)", but it was a renamed currency: "A unidade do
 	// sistema monetário brasileiro passa a denominar-se 'cruzeiro real'" (Lei 8.697/1993, art. 1).
 	BRR: { name: 'Brazilian Cruzeiro Real' },
-	GBP: { aliases: ['sterling', 'quid', 'pound'] },
+	GBP: {
+		aliases: ['sterling', 'quid', 'pound'],
+		// "By weight of metal" follows history, not the data's metal: the pound's figures before
+		// 1789 are in silver (Allen–Unger), but Newton's guinea of 1717 overvalued gold and put
+		// Britain on gold in practice; it left gold in 1931. Decided 2026-12-07.
+		goldStandard: {
+			from: 1717,
+			to: 1931,
+			note: 'From 1717 to 1931 the pound is valued by gold. Its figures before 1789 are in silver, but Newton’s guinea of 1717 overvalued gold, and Britain was on gold in practice from then (by law from 1816) until it left gold in 1931. Before 1717 it is valued by silver.'
+		}
+	},
 	USD: { aliases: ['greenback', 'buck'] }
 };
 
@@ -1013,11 +1025,12 @@ export const ARTICLES: Record<string, Citation> = {
  * Commons. The build fetches each file's license and author from Commons and refuses one that
  * isn't free (I4). `crop` and `shape` only say how to render it: a coin is trimmed and masked to
  * a circle; `crop` keeps one side of a file showing obverse and reverse together, or one object of a
- * group (a box, in fractions of the picture). Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
+ * group (a box, in fractions of the picture). An `object` (for a unit that was never a coin or a
+ * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<
 	string,
-	{ file: string; shape: 'coin' | 'note'; crop?: Crop; alt: string }
+	{ file: string; shape: 'coin' | 'note' | 'object'; crop?: Crop; alt: string }
 > = {
 	ATS: { file: '1959-Austria-1-schilling-d.jpg', shape: 'coin', alt: '1 schilling coin, 1959' },
 	BEF: {
@@ -1112,7 +1125,125 @@ export const CURRENCY_IMAGES: Record<
 		shape: 'note',
 		crop: { x: 0.13, y: 0.37, width: 0.84, height: 0.47 },
 		alt: '50 guilders banknote'
+	},
+	// Units before banknotes, and without a flag: one coin of the unit, or of its system, from its
+	// own era. Museum and auction photographs (the Met, the BnF, CNG, the Portable Antiquities Scheme).
+	// The anonymous Roma and Dioscuri type, the denarius's first.
+	'X-DENARIUS': {
+		file: 'Caecidius Noctua, denarius, 194-190 BC, RRC 135-1.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Denarius with the head of Roma, 194–190 BCE'
+	},
+	'X-SOLIDUS': {
+		file: 'Gold Solidus of Justinian I (527–65) MET DP100644.jpg',
+		shape: 'coin',
+		alt: 'Gold solidus of Justinian I, 527–565'
+	},
+	'X-DRACHMA': {
+		file: '001-athens-drachm-1.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Athenian drachm with the head of Athena, 449–420 BCE'
+	},
+	'X-DENIER': {
+		file: 'Charlemagne denier Mayence 812 814.jpg',
+		shape: 'coin',
+		alt: 'Denier of Charlemagne, Mainz, 812–814'
+	},
+	// Offa's, from about 765: the first English pennies.
+	'X-PENNY': {
+		file: 'Offa, King of Mercia, silver penny; (obverse).png',
+		shape: 'coin',
+		alt: 'Silver penny of Offa of Mercia'
+	},
+	'X-DUCAT': {
+		file: 'Venezia Ducato 1400.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Gold ducat of Doge Michele Steno, 1400–1413'
+	},
+	// A unit of account: the gros tournois was worth a sou (12 deniers) of it when first struck.
+	'X-LIVRE': {
+		file: 'Louis IX Gros Tournois 1266-1270.jpg',
+		shape: 'coin',
+		// Inside the display's clips, which hold it at either side.
+		crop: { x: 0.05, y: 0.05, width: 0.9, height: 0.9 },
+		alt: 'Gros tournois of Louis IX, 1266–1270'
+	},
+	// The pillars side: the pillars of Hercules, the likely origin of the $ sign.
+	'X-SPDOLLAR': {
+		file: '8 Reales Carlos III 1763 MM.png',
+		shape: 'coin',
+		crop: 'left',
+		alt: '8 reales (pillar dollar), Mexico City, 1763'
+	},
+	'X-OTK': {
+		file: '6 Kurus of Mahmud II 1834.png',
+		shape: 'coin',
+		crop: 'left',
+		alt: '6 kuruş coin of Mahmud II, 1834'
+	},
+	'X-IRQ': {
+		file: 'Obverse of 1 Qiran Iranian Coin - Fath Ali Shah Qhajar - 1830.jpg',
+		shape: 'coin',
+		alt: '1 qiran coin of Fath Ali Shah, 1830'
+	},
+	// Units that were never coins or notes. Babylon weighed its silver: a shekel was a weight.
+	// The Met's 1980.324.2: Mesopotamia, late 3rd–early 2nd millennium BCE, 2,470 g (about five
+	// minas). In profile on a plain ground, it reads as a duck even at icon size.
+	'X-SHEKEL': {
+		file: 'Weight in the shape of a duck MET me 1980 324 2.jpg',
+		shape: 'object',
+		crop: { x: 0.04, y: 0.15, width: 0.94, height: 0.75 },
+		alt: 'Duck-shaped stone weight, Mesopotamia, about 2000 BCE'
+	},
+	'X-BARLEY': {
+		file: 'Hordeum vulgare f. hexastichon, ripe ear.jpg',
+		shape: 'object',
+		alt: 'Ripe ear of six-row barley'
+	},
+	'X-WHEAT': {
+		file: 'Wheat close-up.JPG',
+		shape: 'object',
+		crop: { x: 0.3, y: 0.22, width: 0.6, height: 0.45 },
+		alt: 'Ripe ears of wheat'
+	},
+	XAU: { file: 'Gold1oz.jpg', shape: 'object', alt: 'One troy ounce gold bar' },
+	XAG: { file: 'Silver Bar 01.jpg', shape: 'object', alt: '5 kg silver bar' },
+	'X-WAGE': {
+		file: 'Mednyánszky, László - Day Labourer.jpg',
+		shape: 'object',
+		crop: { x: 0, y: 0.05, width: 1, height: 0.6 },
+		alt: 'Day Labourer, painting by László Mednyánszky'
 	}
+};
+
+/**
+ * More pictures for a currency's gallery, after its icon (CURRENCY_IMAGES; without one, the first of
+ * these can become the icon, like any banknote or coin): chosen by eye, checked for a free licence
+ * like the rest.
+ */
+export const GALLERY_IMAGES: Record<
+	string,
+	{ file: string; shape: 'coin' | 'note' | 'object'; crop?: Crop; alt: string }[]
+> = {
+	// Babylon weighed its silver; coins came only with the Persians, and stayed rare there. The
+	// Persian siglos (Greek for shekel) and the silver struck at Babylon itself after 331 BCE.
+	'X-SHEKEL': [
+		{
+			file: 'PERSIA, Alexandrine Empire. Mazaios. Satrap of Babylon, circa 331-328 BC.jpg',
+			shape: 'coin',
+			crop: 'left',
+			alt: 'Silver lion stater of Mazaios, struck at Babylon, 331–328 BCE (Baal enthroned)'
+		},
+		{
+			file: 'Coin of Achaemenid Empire (Xerxes II to Artaxerxes II).jpg',
+			shape: 'coin',
+			crop: 'left',
+			alt: 'Persian silver siglos (shekel), 5.43 g, struck at Sardis, about 420–375 BCE'
+		}
+	]
 };
 
 /**
@@ -1829,6 +1960,48 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation; note?: string }
 > = {
+	// Ancient units' own signs, as encoded in Unicode.
+	'X-DENARIUS': {
+		symbol: '𐆖',
+		cite: wiki('Denarius', [
+			'symbol: 𐆖',
+			'a numeral monogram that appeared on the obverse in the Republican period'
+		])
+	},
+	'X-LIVRE': { symbol: '₶', cite: wiki('Livre tournois', 'abbreviation: ₶ or £') },
+	'X-DRACHMA': {
+		symbol: '𐅻',
+		cite: read(
+			'The Unicode Standard, code chart “Ancient Greek Numbers” (U+10140–1018F)',
+			'https://www.unicode.org/charts/PDF/U10140.pdf',
+			'1017B 𐅻 GREEK DRACHMA SIGN'
+		),
+		note: 'The sign for drachmas in the acrophonic numerals of Attic inscriptions.'
+	},
+	// The solidus's Greek name: nomisma.
+	'X-SOLIDUS': {
+		symbol: '𐆎',
+		cite: read(
+			'The Unicode Standard, code chart “Ancient Greek Numbers” (U+10140–1018F)',
+			'https://www.unicode.org/charts/PDF/U10140.pdf',
+			'1018E 𐆎 NOMISMA SIGN • currency sign and marker of weight'
+		),
+		also: wiki('Solidus (coin)', "The solidus (Latin 'solid'; pl.: solidi) or nomisma")
+	},
+	// The logogram Babylonian scribes wrote for the shekel (Sumerian gín, Akkadian šiqlu).
+	'X-SHEKEL': {
+		symbol: '𒂆',
+		cite: read(
+			'ePSD2 (electronic Pennsylvania Sumerian Dictionary), “giŋ [unit]”',
+			'https://oracc.museum.upenn.edu/epsd2/sux/o0028200',
+			['wr. giŋ₄ "a unit of weight, shekel; a unit of area; a unit of volume" [1] 𒂆', 'Akk. šiqlu']
+		),
+		also: wiki('Shekel', 'a unit of weight equivalent to the Sumerian gin2'),
+		note: 'The cuneiform sign for the shekel, read gín (giŋ₄), which Akkadian texts wrote for šiqlu.'
+	},
+	// The metals' signs since antiquity: the Sun's for gold, the Moon's for silver.
+	XAU: { symbol: '☉', cite: wiki('Alchemical symbol', 'Gold, corresponding with the Sun ☉') },
+	XAG: { symbol: '☽', cite: wiki('Alchemical symbol', 'Silver, corresponding with the Moon ☽') },
 	'X-GM': { symbol: 'ℳ', cite: wiki('German mark (1871)', 'sign: ℳ\uFE01') },
 	'X-PM': { symbol: 'ℳ', cite: wiki('Papiermark', 'sign: ℳ\uFE01') },
 	'X-CNY-1948': {

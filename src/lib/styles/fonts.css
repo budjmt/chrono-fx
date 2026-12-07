@@ -132,6 +132,44 @@
 	src: url('../assets/fonts/signs-thai.woff2') format('woff2');
 	unicode-range: U+0E3F;
 }
+/* Ancient units' signs and the metals': the drachma's 𐅻, the nomisma's (solidus's) 𐆎, the
+   denarius's 𐆖 and gold's ☉ from Noto Sans Symbols 2, silver's ☽ from Noto Sans Symbols (few
+   devices have a font for the first three). */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-symbols-2.woff2') format('woff2');
+	unicode-range: U+1017B, U+1018E, U+10196, U+2609;
+}
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-symbols.woff2') format('woff2');
+	unicode-range: U+263D;
+}
+/* The Babylonian shekel's 𒂆 (gín), from Noto Sans Cuneiform. */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-cuneiform.woff2') format('woff2');
+	unicode-range: U+12086;
+}
+/* Commodities with no sign of their own: wheat's and barley's 🌾 and a day's wage's ⚒, from
+   Noto Emoji, drawn in outline in the text's colour like every other sign (not a colour emoji). */
+@font-face {
+	font-family: 'Currency Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('../assets/fonts/signs-emoji.woff2') format('woff2');
+	unicode-range: U+1F33E, U+2692;
+}
 /* The Sri Lankan rupee's රු (Sinhala ra with u). */
 @font-face {
 	font-family: 'Currency Signs';

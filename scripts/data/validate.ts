@@ -183,7 +183,10 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 		if (c.icon && !(c.icon.cell >= 0 && c.icon.cell < cells))
 			problems.push(`${c.id}: icon cell ${c.icon.cell} outside the sprite (${cells} cells)`);
 		if (
-			(c.icon?.kind === 'coin' || c.icon?.kind === 'note' || c.icon?.kind === 'era-flag') &&
+			(c.icon?.kind === 'coin' ||
+				c.icon?.kind === 'note' ||
+				c.icon?.kind === 'object' ||
+				c.icon?.kind === 'era-flag') &&
 			!credits[c.icon.credit ?? -1]
 		)
 			problems.push(`${c.id}: image without a credit`);

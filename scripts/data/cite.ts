@@ -165,6 +165,13 @@ export const BOOKS = {
 		offset: -352
 	},
 	// The US Mint's annual reports (public domain): silver's price and its ratio to gold.
+	'laughlin-1895': {
+		citation:
+			'J. Laurence Laughlin, The History of Bimetallism in the United States (New York: D. Appleton, 1895)',
+		url: 'https://archive.org/details/historyofbimetal00laug',
+		file: '.cache/books/laughlin-1895.pdf',
+		offset: 70
+	},
 	'us-mint-ar-1912': {
 		citation:
 			'United States, Director of the Mint, Annual Report for the fiscal year ended June 30, 1912 (1913)',

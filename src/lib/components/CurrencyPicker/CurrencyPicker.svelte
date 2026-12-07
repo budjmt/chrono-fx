@@ -426,6 +426,7 @@
 							<span
 								class="code"
 								class:non-iso={!isIsoCode(c)}
+								class:long={displayCode(c.id).length > 5}
 								title={isIsoCode(c) ? undefined : NON_ISO_NOTE}
 							>
 								{displayCode(c.id)}
@@ -665,7 +666,9 @@
 	}
 	[role='option'] {
 		display: grid;
-		grid-template-columns: auto 3.25rem 1fr auto;
+		/* One width for every row's code, so the names line up: wide enough for the longest code
+		   (DENARIUS, KHR-1953) set as .long below. */
+		grid-template-columns: auto 3.75rem 1fr auto;
 		align-items: center;
 		gap: 0.6rem;
 		padding: 0.4rem 0.75rem;
@@ -693,7 +696,14 @@
 		font-family: var(--mono);
 		font-size: 0.9rem;
 	}
+	/* The app's own longer codes, smaller and condensed to keep to the column on one line. */
+	[role='option'] .code.long {
+		font-size: var(--long-code-size, 0.8rem);
+		font-stretch: 75%;
+		white-space: nowrap;
+	}
 	[role='option'] .name {
+		min-width: 0;
 		font-family: var(--serif);
 		font-size: 1.02rem;
 		/* Long names in full, on two lines if need be. */
@@ -732,7 +742,8 @@
 	}
 	@media (max-width: 24.49rem) {
 		[role='option'] {
-			grid-template-columns: auto 2.6rem 1fr auto;
+			grid-template-columns: auto 3.4rem 1fr auto;
+			--long-code-size: 0.72rem;
 			gap: 0.5rem;
 			padding-inline: 0.5rem;
 		}

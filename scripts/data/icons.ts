@@ -8,7 +8,8 @@
  *    that year (P41 with start/end qualifiers; Commons, free license only) and no other currency
  *    shows the same flag;
  * 3. a banknote, then 4. a coin: CURRENCY_IMAGES (chosen for this app), else the images in the
- *    currency's Wikipedia infobox, when that article is about this currency alone;
+ *    currency's Wikipedia infobox, when that article is about this currency alone; or an object
+ *    (CURRENCY_IMAGES) for a unit that was never a coin or a note (a shekel weight, a gold bar);
  * 5. otherwise none: the glyph badge alone.
  *
  * The gallery holds all of them that apply, the primary icon first. Commons files must carry a
@@ -30,6 +31,7 @@ import type {
 import {
 	CURRENCY_IMAGES,
 	EXCLUDED_FLAG_FILES,
+	GALLERY_IMAGES,
 	FLAG_ERAS,
 	WITHDRAWN_TERRITORIES
 } from './overrides.js';
@@ -76,7 +78,7 @@ export type Plan =
 			dated?: { citation: string; url: string };
 	  }
 	| {
-			kind: 'coin' | 'note';
+			kind: 'coin' | 'note' | 'object';
 			file: string;
 			crop?: Crop;
 			/** A single coin photographed on its own: masked to a circle. */
@@ -303,6 +305,13 @@ export function choosePictures(
 						}
 					]
 				: []),
+			...(GALLERY_IMAGES[c.id] ?? []).map((g): Plan => ({
+				kind: g.shape,
+				file: g.file,
+				crop: g.crop,
+				round: g.shape === 'coin',
+				alt: g.alt
+			})),
 			...infoboxImages(boxes.get(c.id) ?? {}, c.name).map((i) => ({ ...i, infobox: true })),
 			...found.notes.map((f) => foundPlan('note', f)),
 			...found.coins.map((f) => foundPlan('coin', f))
@@ -314,6 +323,7 @@ export function choosePictures(
 			);
 		const notes = byValue(objects.filter((p) => p.kind === 'note'));
 		const coins = byValue(objects.filter((p) => p.kind === 'coin'));
+		const things = objects.filter((p) => p.kind === 'object');
 		const lead = (list: Plan[]) =>
 			list.find((p) => p === objects[0] && curated) ??
 			typical(list.filter((p) => 'found' in p && p.found)) ??
@@ -324,11 +334,11 @@ export function choosePictures(
 			)
 			.map((e): Plan => ({ kind: 'era-flag', file: e.file, alt: eraAlt(e), dated: datedBy(e) }));
 		const uniqueEra = era && users.get(pictureKey(era)) === 1 ? era : undefined;
-		const chosen = curated && [...notes, ...coins].find((p) => p === objects[0]);
+		const chosen = curated && [...notes, ...coins, ...things].find((p) => p === objects[0]);
 		const primary = current ?? uniqueEra ?? chosen ?? lead(notes) ?? lead(coins);
 		const all: Plan[] = [];
 		const seen = new Set<string>();
-		for (const p of [primary, current, era, ...eras, ...notes, ...coins]) {
+		for (const p of [primary, current, era, ...eras, ...notes, ...coins, ...things]) {
 			if (!p || seen.has(pictureKey(p))) continue;
 			seen.add(pictureKey(p));
 			all.push(p);
@@ -585,7 +595,8 @@ export async function buildIcons(
 			p.primary && ok.includes(p.primary)
 				? p.primary
 				: (typical(ok.filter((x) => x.kind === 'note')) ??
-					typical(ok.filter((x) => x.kind === 'coin')));
+					typical(ok.filter((x) => x.kind === 'coin')) ??
+					ok.find((x) => x.kind === 'object'));
 		if (primary) primaries.set(id, primary);
 		const ordered = primary ? [primary, ...ok.filter((x) => x !== primary)] : ok;
 		if (ordered.length) images.set(id, ordered.map(image));
@@ -651,7 +662,8 @@ export async function buildIcons(
 	console.log(
 		`Icons: ${icons.size} currencies, ${count} pictures (${[...icons.values()].filter((i) => i.kind === 'flag').length} flags, ` +
 			`${[...icons.values()].filter((i) => i.kind === 'era-flag').length} era flags, ` +
-			`${[...icons.values()].filter((i) => i.kind === 'coin' || i.kind === 'note').length} coins/notes); ` +
+			`${[...icons.values()].filter((i) => i.kind === 'coin' || i.kind === 'note').length} coins/notes, ` +
+			`${[...icons.values()].filter((i) => i.kind === 'object').length} objects); ` +
 			`${[...images.values()].reduce((n, l) => n + l.length, 0)} gallery pictures; ` +
 			`sprite ${(sprite.length / 1024).toFixed(0)} KB`
 	);

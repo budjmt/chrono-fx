@@ -385,6 +385,9 @@
 								worth, not what the money would buy.
 							{/if}
 						</p>
+						{#if step.note}
+							<p class="note">{step.note}</p>
+						{/if}
 					{:else if step.operation === 'identity'}
 						<p>
 							Same currency (<span class="ccy">
