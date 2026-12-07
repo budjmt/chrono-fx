@@ -268,10 +268,16 @@ test('the page lines up, with larger text too', async ({ page }) => {
 				expect(x + w, `${width} at ${size}`).toBeLessThanOrEqual(header.x + header.width + 1);
 			}
 			const summary = page.locator('#reliability > summary');
+			// Lines of its text: the disclosure arrow beside it is a box of its own, not a line.
 			const lines = await summary.evaluate((e) => {
-				const r = document.createRange();
-				r.selectNodeContents(e);
-				return r.getClientRects().length;
+				const tops = new Set<number>();
+				for (const n of e.childNodes) {
+					if (n.nodeType !== Node.TEXT_NODE || !n.textContent?.trim()) continue;
+					const r = document.createRange();
+					r.selectNodeContents(n);
+					for (const rect of r.getClientRects()) tops.add(Math.round(rect.top));
+				}
+				return tops.size;
 			});
 			expect(lines, `${width} at ${size}`).toBe(1);
 		}
