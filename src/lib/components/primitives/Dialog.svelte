@@ -41,31 +41,51 @@
 	$effect(() => {
 		if (!dialog) return;
 		if (open && !dialog.open) dialog.showModal();
-		else if (!open && dialog.open) dialog.close();
+		else if (!open && dialog.open) shut();
 	});
 
 	function closed() {
 		open = false;
 		onclose?.();
 	}
+
+	/**
+	 * Closes now and says so now. The dialog's own close event comes a task later: a click or a
+	 * page load in between (reopening it from a link, say) would have been undone by it.
+	 */
+	let early = 0;
+	function shut() {
+		if (!dialog?.open) return;
+		early++;
+		dialog.close();
+		closed();
+	}
+	function onCloseEvent() {
+		if (early > 0) early--;
+		else closed();
+	}
 </script>
 
-<!-- Clicks on the backdrop land on the dialog itself; Escape is handled natively. -->
+<!-- Clicks on the backdrop land on the dialog itself; Escape (cancel) closes it the same way. -->
 <dialog
 	bind:this={dialog}
 	class:wide
 	class:fill
 	aria-labelledby="{id}-title{note ? ` ${id}-note` : ''}"
-	onclose={closed}
+	onclose={onCloseEvent}
+	oncancel={(e) => {
+		e.preventDefault();
+		shut();
+	}}
 	onclick={(e) => {
-		if (e.target === dialog) dialog?.close();
+		if (e.target === dialog) shut();
 	}}
 >
 	<div class="frame">
 		<header>
 			<h2 id="{id}-title">{title}</h2>
 			{#if note}<p class="note" id="{id}-note">{note}</p>{/if}
-			<button type="button" class="close" onclick={() => dialog?.close()} aria-label="Close">
+			<button type="button" class="close" onclick={shut} aria-label="Close">
 				<svg viewBox="0 0 20 20" aria-hidden="true">
 					<path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2" />
 				</svg>
