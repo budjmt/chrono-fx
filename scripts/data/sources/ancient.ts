@@ -27,7 +27,8 @@ export const ANCIENT: Currency[] = [
 		issuers: [],
 		region: 'europe',
 		validFrom: -210,
-		validTo: 301,
+		// From 301 a unit of account, counted in Egypt's papyri to 388.
+		validTo: 388,
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Denarius'
@@ -260,6 +261,24 @@ export async function harperWages(): Promise<AncientAnchor[]> {
 		(g) =>
 			`A day’s wage for unskilled work in Roman Egypt, ${g.from}–${g.to} CE: the median of ${g.n === 1 ? 'one wage' : `${g.n} wages`}, ${(g.median / OBOL_GRAMS).toFixed(1)} obols, ${g.median.toFixed(2)} g of silver${g.n > 1 ? ` (from ${g.lo.toFixed(2)} to ${g.hi.toFixed(2)} g)` : ''}, from Harper’s database, at 0.12 g an obol. ${citeText(OBOL_CITE)} Egypt’s wages stand for the empire’s.`
 	);
+}
+
+/**
+ * A farm labourer's day in 301, from the Edict on Maximum Prices: 25 denarii with his keep, at
+ * the Edict's 6,000 denarii a pound of silver. A ceiling, in cash beside meals, so rated D.
+ */
+const EDICT_WAGE_CITE = book('kropff-2016', 17, 'Farm labourer, with maintenance For a day 25');
+const EDICT_SILVER_CITE = book('kropff-2016', 58, 'Refined silver of the first quality 1 lb 6.000');
+function edictWage(): AncientAnchor {
+	const grams = (25 * 328.9) / 6000;
+	return {
+		year: 301,
+		span: 0,
+		value: TROY_OUNCE / grams,
+		tier: 'D',
+		source: 'kropff-2016',
+		note: `A farm labourer’s day in Diocletian’s Edict on Maximum Prices (301): 25 denarii with his keep, the most he could be paid. At 6,000 denarii a pound (328.9 g) of silver, ${grams.toFixed(2)} g of silver, besides his meals. ${citeText(EDICT_WAGE_CITE)} ${citeText(EDICT_SILVER_CITE)}`
+	};
 }
 
 /** Today's day of unskilled work: eight hours at the US federal minimum wage. */
@@ -529,16 +548,83 @@ const perOunce = (grams: number) => TROY_OUNCE / grams;
 
 /** The denarius's, wheat's and wages' ancient points (the last two from Harper's sheets). */
 export async function ancientSeries(): Promise<AncientSeries[]> {
+	const late = await harperGoldDenarius();
 	return [
-		...ANCIENT_FX,
+		...ANCIENT_FX.map((s) =>
+			s.id === 'X-DENARIUS' ? { ...s, anchors: anchorsOf([...STANDARDS, ...late]) } : s
+		),
 		{
 			id: 'X-WHEAT',
 			hub: 'XAG',
 			reach: REACH,
 			anchors: [...(await harperWheat()), ...(await englishWheat())]
 		},
-		{ id: 'X-WAGE', hub: 'XAG', reach: REACH, anchors: await harperWages() }
+		{ id: 'X-WAGE', hub: 'XAG', reach: REACH, anchors: [...(await harperWages()), edictWage()] }
 	];
+}
+
+/**
+ * Egypt's accounts after 301 count in talents of 6,000 drachmas, and a denarius was a
+ * tetradrachm, four drachmas: a talent is 1,500 denarii.
+ */
+const TALENT_CITES = [
+	wiki('Talent (measurement)', 'An Attic talent was the equivalent of 60 minae or 6,000 drachmae.'),
+	wiki('Tetradrachm', 'It was nominally equivalent to four drachmae.'),
+	doc(ESTIOT, '(1 tetradrachm = 1 denarius)')
+];
+const DRACHMAS_PER_DENARIUS = 4;
+/** The Roman pound, as the Edict's silver is weighed (328.9 g). */
+const ROMAN_POUND = 328.9;
+/** Papyri Harper's sheet holds that the earlier points already cover, or that it misreads. */
+const GOLD_SKIP = new Set(['Price Edict', 'P. Panop. Beatty 2.216', 'P. Oxy. 48.3429']);
+
+/** Gold's worth in silver in `year`: 12 in 301, 14.4 from 350, and between them geometrically. */
+const goldInSilver = (year: Year) => {
+	const [a, b] = GOLD_IN_SILVER;
+	if (year >= b!.years[0]) return b!.ratio;
+	const t = (year - a!.years[0]) / (b!.years[0] - a!.years[0]);
+	return a!.ratio * (b!.ratio / a!.ratio) ** Math.max(0, t);
+};
+
+/**
+ * The denarius after 301, a unit of account, from the price of gold in Egypt's papyri (Bagnall's,
+ * in Harper's database: sheet "Silver prices 4C", drachmas a pound of gold, Harper's talents
+ * times 6,000). Each year's papyri are one point, at their geometric mean, with their range. As
+ * a denarius's worth in silver: a pound of gold, at gold's worth in silver that year, for so many
+ * denarii. Rated D: prices from a few papyri, and gold in silver estimated between 301 and 350.
+ */
+async function harperGoldDenarius(): Promise<Standard[]> {
+	const sheets = readSheets(await cached('harper-2016-egypt-prices.xlsx', HARPER_URL), 40);
+	const sheet = sheets.find((s) => s[0]?.C === 'Denarii_per_pound_gold');
+	if (!sheet) throw new Error("Harper's database: no sheet of gold prices in talents");
+	const byYear = new Map<Year, { papyrus: string; text: string; drachmas: number }[]>();
+	for (const r of sheet.slice(1)) {
+		const year = Math.floor(Number(r.A));
+		const drachmas = Number(r.D);
+		if (!r.B || !(year > 301) || !(drachmas > 0) || GOLD_SKIP.has(String(r.B).trim())) continue;
+		const list = byYear.get(year) ?? [];
+		list.push({ papyrus: String(r.B).trim(), text: String(r.C).trim(), drachmas });
+		byYear.set(year, list);
+	}
+	if (byYear.size < 15)
+		throw new Error(`Harper's gold prices: only ${byYear.size} years after 301`);
+	const silver = (year: Year, drachmas: number) =>
+		(ROMAN_POUND * goldInSilver(year)) / (drachmas / DRACHMAS_PER_DENARIUS);
+	return [...byYear].map(([year, ps]) => {
+		const each = ps.map((p) => silver(year, p.drachmas));
+		const grams = Math.exp(each.reduce((a, g) => a + Math.log(g), 0) / each.length);
+		const ratio = goldInSilver(year);
+		const denarii = (ROMAN_POUND / grams) * ratio;
+		return {
+			years: [year, year],
+			grams,
+			...(ps.length > 1 ? { low: Math.min(...each), high: Math.max(...each) } : {}),
+			tier: 'D',
+			how: `In ${year}, a pound of gold cost ${ps.map((p) => `${p.text} (${p.papyrus})`).join('; ')} in Egypt: about ${Math.round(denarii).toLocaleString('en-US')} denarii at 1,500 to the talent. At gold ${ratio.toFixed(1)} times silver, ${grams < 0.001 ? grams.toExponential(2) : grams.toPrecision(2)} g of silver a denarius (Harper’s database, from Bagnall).`,
+			cites: TALENT_CITES,
+			source: 'harper-2016'
+		} satisfies Standard;
+	});
 }
 
 /** A coin's standards as points: coins per troy ounce of its metal. */
@@ -703,5 +789,10 @@ export const ANCIENT_CITES = [
 	...SOLIDUS_STANDARDS.flatMap((s) =>
 		s.cites.map((cite) => ({ label: `ANCIENT X-SOLIDUS ${s.years.join('–')}`, cite }))
 	),
-	...GOLD_IN_SILVER.map((g) => ({ label: `ANCIENT XAU in XAG ${g.years.join('–')}`, cite: g.cite }))
+	...GOLD_IN_SILVER.map((g) => ({
+		label: `ANCIENT XAU in XAG ${g.years.join('–')}`,
+		cite: g.cite
+	})),
+	...TALENT_CITES.map((cite) => ({ label: 'ANCIENT X-DENARIUS after 301 (a talent)', cite })),
+	{ label: 'ANCIENT X-WAGE 301 (the Edict)', cite: EDICT_WAGE_CITE }
 ];

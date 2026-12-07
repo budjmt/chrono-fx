@@ -1070,13 +1070,26 @@ describe('golden: by weight of metal (M5)', () => {
 		expect(grams(294)).toBeLessThan(grams(274));
 	});
 
-	it('ends with the Edict on Maximum Prices: 6,000 denarii a pound of silver', () => {
+	it('passes through the Edict on Maximum Prices: 6,000 denarii a pound of silver', () => {
 		// A pound of 328.9 g (Wikipedia, "Ancient Roman units of measurement").
 		near(amount(run(6000, 'X-DENARIUS', 301, 'XAG', 301, 'cti')) * 31.1034768, 328.9, 1e-3);
 		expect(run(1, 'X-DENARIUS', 301, 'XAG', 301, 'cti')).toMatchObject({ ok: true, tier: 'B' });
 		// Caracalla's antoninianus of 215: 5.11 g of about 50% silver, for 2 denarii.
 		near(amount(run(1, 'X-DENARIUS', 215, 'XAG', 215, 'cti')) * 31.1034768, 1.2775, 1e-3);
-		expect(run(1, 'X-DENARIUS', 302, 'XAG', 302, 'cti').ok).toBe(false);
+	});
+
+	it('goes on to 388 as a unit of account, from the price of gold in talents (D)', () => {
+		const gold = (year: number) => amount(run(1, 'XAU', year, 'X-DENARIUS', year, 'cti'));
+		// A talent of 6,000 drachmas, 4 to the denarius: 1,500 denarii. A Roman pound of gold
+		// (328.9 g) in 333 cost 7,200 T (P. Vindob. G 25840) and 7,680 T (PSI 14.1423).
+		const pound333 = Math.sqrt(7200 * 7680) * 1500;
+		near(gold(333) * (328.9 / 31.1034768), pound333, 1e-3 * pound333);
+		expect(run(1, 'X-DENARIUS', 333, 'XAG', 333, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+		// 339: 13,200 T a pound, so a solidus of 1/72 pound was 275,000 denarii, as Harper has it.
+		near((gold(339) * (328.9 / 31.1034768)) / 72, 275000, 275);
+		// The inflation: from 1,000 denarii a solidus's gold in 301 to tens of millions by 388.
+		expect(gold(388) / gold(301)).toBeGreaterThan(10000);
+		expect(run(1, 'X-DENARIUS', 389, 'XAG', 389, 'cti').ok).toBe(false);
 	});
 
 	it('has no other method for it: no price index reaches back so far', () => {
@@ -1168,8 +1181,33 @@ describe('golden: in days of work (M5)', () => {
 		}
 	});
 
-	it('has no wage after Harper’s silver wages end (174 CE)', () => {
+	it('has no wage between Harper’s silver wages (to 174 CE) and the Edict (301)', () => {
 		expect(run(1, 'X-DENARIUS', 250, 'USD', 2020, 'labour').ok).toBe(false);
+	});
+
+	it('pays a farm labourer 25 denarii a day in 301, with his keep (the Edict, D)', () => {
+		// Kropff p. 17: "Farm labourer, with maintenance For a day 25".
+		near(amount(run(25, 'X-DENARIUS', 301, 'X-WAGE', 301, 'cti')), 1, 1e-4);
+		const d = run(25, 'X-DENARIUS', 301, 'USD', 2020, 'labour');
+		near(amount(d), DAY_2020, 1e-3 * DAY_2020);
+		expect(d.ok && d.tier).toBe('D');
+		// 1.37 g of silver bought about 5.5 litres of wheat at Egypt's prices around 301, near
+		// the 4.8 l of the 2nd century (Scheidel), and that besides the labourer's meals.
+		const hl = amount(run(1, 'X-WAGE', 301, 'X-WHEAT', 301, 'cti'));
+		expect(hl).toBeGreaterThan(0.04);
+		expect(hl).toBeLessThan(0.07);
+	});
+});
+
+describe('golden: the Edict’s wheat against Egypt’s papyri (M5)', () => {
+	it('puts its ceiling for wheat near what Egypt paid around 301', () => {
+		// The Edict: 100 denarii for a kastrensis modius of 17.51 litres (Kropff pp. 5, 10), at its
+		// 6,000 denarii a pound (328.9 g) of silver: about 31 g of silver a hectolitre. A maximum,
+		// so at or above Harper's papyri of 300–324.
+		const edict = ((100 / 17.51) * 100 * 328.9) / 6000;
+		const egypt = 31.1034768 / amount(run(1, 'XAG', 312, 'X-WHEAT', 312, 'cti'));
+		expect(edict).toBeGreaterThan(egypt * 0.9);
+		expect(edict).toBeLessThan(egypt * 2);
 	});
 });
 

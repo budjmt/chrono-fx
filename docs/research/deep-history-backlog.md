@@ -194,12 +194,22 @@ denarius_, so the names carry through even where no legal ratio does.
       checked against the cached page; the citation checker now reads web pages as text): 238, about 2.2 g
       in an antoninianus of 2 denarii (1.1 g, C); 268, under 0.1 g (0.05 g, an upper bound, D); 274,
       Aurelian's 4.03 g at 5% for 2 denarii (0.10 g, C); 294, the same coin at 4 denarii (0.05 g, C). Years
-      between are estimated (E). Not used: Estiot's chart readings for 244–266 (no text to quote). Open:
-      after 301, the denarius in Egypt's talents (late-roman.md Table 3a; 1 T = 1,500 den is an assumption).
+      between are estimated (E). Not used: Estiot's chart readings for 244–266 (no text to quote). **After
+      301** (done 2026-12-06): the denarius runs to 388 as a unit of account, from the price of gold in
+      Egypt's papyri (Harper's sheet "Silver prices 4C", from Bagnall; 18 years, 305–388; D). A talent is
+      1,500 denarii, each step cited: a talent of 6,000 drachmae (Wikipedia, "Talent"), a tetradrachm of four
+      (Wikipedia, "Tetradrachm"), "1 tetradrachm = 1 denarius" (Estiot and Mairat). Gold in silver at 12
+      (301) to 14.4 (350), geometric between. Skipped: P. Oxy. 48.3429 (380; Harper's figure drops its
+      thousands). Check: 13,200 T a pound in 339 is 275,000 denarii a solidus, as Harper has it.
 - [ ] **Diocletian's Edict on Maximum Prices (301)**: hundreds of prices in denarii, and the currency edict
       that doubled face values the same year. The best single price list of antiquity. Started 2026-12-06:
       its pound of refined silver at 6,000 denarii (Kropff p. 58; a pound of 328.9 g) ends the denarius,
-      0.055 g of silver a denarius (B); the denarius now runs to 301. Open: its wheat and wage prices.
+      0.055 g of silver a denarius (B). Its wage (done 2026-12-06): a farm labourer's 25 denarii a day with
+      his keep (Kropff p. 17), 1.37 g of silver, is a point of `X-WAGE` (D: a ceiling, and cash beside
+      meals), so "In days of work" works for 301; it buys about 5.5 l of wheat, near the 2nd century's 4.8 l.
+      Its wheat (100 denarii a kastrensis modius of 17.51 l, pp. 5, 10: about 31 g of silver a hectolitre) is
+      a golden test of Harper's 300–324 papyri (24.7 g), not a point of its own: it is a maximum, and
+      Harper's group already covers 301.
 - [ ] **A high-inflation episode** (spec §6.4): prices in Egypt rose many times over the 3rd and 4th centuries
       (Rathbone). Same treatment as the modern ones: rated D, with stable years before.
 

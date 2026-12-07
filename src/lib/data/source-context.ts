@@ -192,7 +192,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Prices of wheat in Roman Egypt from papyri, 1–700 CE, in grams of silver a hectolitre (from Rathbone and von Reden’s tables), accompanying Harper’s “People, plagues, and prices in the Roman world” (Journal of Economic History, 2016). Grouped here by quarter-century; Egypt stands for the empire.'
+			'Prices of wheat in Roman Egypt from papyri, 1–700 CE, in grams of silver a hectolitre (from Rathbone and von Reden’s tables), accompanying Harper’s “People, plagues, and prices in the Roman world” (Journal of Economic History, 2016). Grouped here by quarter-century; Egypt stands for the empire. Its prices of gold in talents, 305–388 (from Bagnall’s Currency and Inflation), give the denarius after 301, when it was a unit of account: a talent of 6,000 drachmas is 1,500 denarii, and gold is taken at 12 to 14.4 times silver.'
 	},
 	'butcher-ponting-2011': {
 		group: 'fx',
@@ -234,7 +234,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Diocletian’s Edict on Maximum Prices of 301, in Kropff’s translation: a pound of refined silver at 6,000 denarii. By then the denarius was a unit of account, and the Edict’s bullion price is what one was worth in silver.'
+			'Diocletian’s Edict on Maximum Prices of 301, in Kropff’s translation: a pound of refined silver at 6,000 denarii, and a farm labourer’s day at 25 denarii with his keep. By then the denarius was a unit of account, and the Edict’s bullion price is what one was worth in silver. Its prices are maxima, so the wage is rated D.'
 	},
 	'estiot-mairat-2012': {
 		group: 'fx',

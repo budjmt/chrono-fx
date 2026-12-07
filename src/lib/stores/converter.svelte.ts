@@ -69,7 +69,7 @@ export type Side = 'from' | 'to';
  * in wheat, where a side is pinned before 1915 (`wheatEra`); the sixth, in days of work, where a
  * side is pinned before 1500 (`deep`). Both
  * automatic choices fall back on wheat, then metal, when no prices can be followed (ancient
- * money); days of work, with far fewer data (wages of 75–174 CE), only when chosen.
+ * money); days of work, with far fewer data (wages of 75–174 CE, and the Edict's of 301), only when chosen.
  */
 export type MethodChoice = Exclude<ConversionMethod, 'ref'> | 'accurate' | 'supported';
 export const METHOD_CHOICES: readonly MethodChoice[] = [
