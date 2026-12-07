@@ -55,6 +55,59 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAU',
 		wiki: 'Solidus (coin)'
 	},
+	{
+		id: 'X-DENIER',
+		name: 'Frankish denier',
+		aliases: [
+			'denier',
+			'deniers',
+			'denarius novus',
+			'Merovingian denier',
+			'Carolingian denier',
+			'Francia',
+			'Frankish Empire',
+			'Carolingian Empire',
+			'Charlemagne',
+			'Frankish silver'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The silver denier from the 670s to the death of Charles the Bald (877), whose last reform
+		// (Pîtres, 864) is where the sources' series of finenesses ends.
+		validFrom: 675,
+		validTo: 877,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Denier'
+	},
+	{
+		id: 'X-PENNY',
+		name: 'English penny (before 1209)',
+		aliases: [
+			'penny',
+			'pence',
+			'Anglo-Saxon penny',
+			'Norman penny',
+			'Offa',
+			'Alfred the Great',
+			'Anglo-Saxon England',
+			'Kingdom of England',
+			'Mercia',
+			'Wessex',
+			'Tealby penny',
+			'Short Cross'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Offa's pennies of the 760s to the eve of the pound sterling's data (GBP from 1209).
+		validFrom: 765,
+		validTo: 1208,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Penny (English coin)'
+	},
 	// The good method 'wheat' keeps (convert.ts WHEAT): what money would buy, measured in bread.
 	{
 		id: 'X-WHEAT',
@@ -535,6 +588,8 @@ export interface AncientAnchor {
 	tier: Tier;
 	source: string;
 	note: string;
+	/** Quoted in this, not the series' hub (SeriesAnchor.hub): Byzantine prices, in the coin. */
+	hub?: string;
 }
 
 export interface AncientSeries {
@@ -557,9 +612,19 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			id: 'X-WHEAT',
 			hub: 'XAG',
 			reach: REACH,
-			anchors: [...(await harperWheat()), ...(await englishWheat())]
+			anchors: [
+				...(await harperWheat()),
+				frankfurtWheat(),
+				byzantineWheat(),
+				...(await englishWheat())
+			]
 		},
-		{ id: 'X-WAGE', hub: 'XAG', reach: REACH, anchors: [...(await harperWages()), edictWage()] }
+		{
+			id: 'X-WAGE',
+			hub: 'XAG',
+			reach: REACH,
+			anchors: [...(await harperWages()), edictWage(), byzantineWage(), serjeantWage()]
+		}
 	];
 }
 
@@ -729,8 +794,423 @@ const SOLIDUS_STANDARDS: Standard[] = [
 		8,
 		'Nikephoros III',
 		'8 carats (33%) under Nikephoros III Botaneiates (1078–1081)'
+	),
+	{
+		years: [1082, 1092],
+		grams: SOLIDUS_GRAMS * 0.106,
+		tier: 'C',
+		how: `Alexios I, before his reform of 1092: a coin of 4.5 g at 10.6% gold by assay: ${(SOLIDUS_GRAMS * 0.106).toFixed(2)} g of gold.`,
+		cites: [book('morrisson-2002', 931, 'Alexios I Komnenos (prereform) 1081–92 10.6')],
+		source: 'morrisson-2002'
+	}
+];
+
+/**
+ * The Frankish denier by its silver (Devroey 2015): each period's weight times its fineness,
+ * the finenesses from the assays of the Cabinet des Médailles' deniers (his Table 2, p. 188).
+ */
+const DEVROEY = 'devroey-2015';
+const DEVROEY_SPAN = book(
+	DEVROEY,
+	181,
+	'Il était devenu la monnaie prédominante en Neustrie, en Aquitaine et en Provence depuis les années 670'
+);
+const HEAVY = book(DEVROEY, 197, 'La masse du denier est relevée de 30% de 1,3 g à 1,7 g');
+function denier(
+	years: [Year, Year],
+	weight: number,
+	fine: number,
+	tier: Tier,
+	who: string,
+	cites: Citation[]
+): Standard {
+	const grams = (weight * fine) / 100;
+	return {
+		years,
+		grams,
+		tier,
+		how: `${who}: a denier of ${weight} g at ${fine}% silver: ${grams.toFixed(2)} g of silver.`,
+		cites,
+		source: DEVROEY
+	};
+}
+const DENIER_STANDARDS: Standard[] = [
+	{
+		years: [675, 750],
+		grams: 1.35 * 0.7,
+		low: 1.35 * 0.4,
+		high: 1.35,
+		tier: 'D',
+		how: 'Merovingian deniers: 1.35 g in theory, at 40% to 100% silver: 0.54 to 1.35 g of silver, taken as 0.95 g.',
+		cites: [
+			book(DEVROEY, 181, [
+				'Les premiers deniers mérovingiens ont une masse théorique de 1,35 g',
+				'les titres d’argent varient de 40 à 100%'
+			])
+		],
+		source: DEVROEY
+	},
+	denier([751, 768], 1.24, 92.0, 'C', 'Pepin III', [
+		book(DEVROEY, 182, '1 denier = c. 1,24 g'),
+		book(DEVROEY, 188, 'Pépin III 751-768 92,0')
+	]),
+	denier([769, 793], 1.3, 88.1, 'C', 'Charlemagne before his reform', [
+		HEAVY,
+		book(DEVROEY, 188, 'cl. 2 770-793/4 88,1')
+	]),
+	denier([794, 813], 1.7, 92.8, 'B', 'Charlemagne’s heavy denier (793/4)', [
+		HEAVY,
+		book(DEVROEY, 188, 'cl. 3 793/4-812/4 92,8')
+	]),
+	denier([814, 821], 1.7, 92.3, 'C', 'Louis the Pious', [
+		book(DEVROEY, 198, 'conservèrent le poids et l’aloi des pièces de Charlemagne'),
+		book(DEVROEY, 188, 'Louis le Pieux cl. 1 814-818 92,3')
+	]),
+	denier([822, 839], 1.7, 83.8, 'C', 'Louis the Pious after 822', [
+		book(DEVROEY, 188, 'cl. 3 822-840 83,8')
+	]),
+	denier([840, 863], 1.7, 66.6, 'D', 'Charles the Bald before Pîtres (weights irregular)', [
+		book(DEVROEY, 188, 'Charles le Chauve pér. 1 840-864 66,6')
+	]),
+	denier([864, 877], 1.7, 94.2, 'B', 'Charles the Bald after the Edict of Pîtres (864)', [
+		book(DEVROEY, 203, 'Les nouveaux deniers reprennent la masse (1,7 g)'),
+		book(DEVROEY, 188, 'pér. 2 864-877 94,2')
+	])
+];
+
+/**
+ * The English penny by its silver, c. 765–1208: each period's weight from hoard studies, times
+ * its fineness where measured (Burgred's and Alfred's debasement; one assayed penny of William I;
+ * sterling from 1158). Elsewhere the fineness is unmeasured: William I's 91.4%, between the
+ * pre-debasement norm of 60% and fine silver, rated D.
+ */
+const GRAIN = 0.0648;
+const STERLING = wiki('Pound sterling', [
+	'The early pennies were struck from fine silver (as pure as was available)',
+	'of 92.5% silver minted into 240 pennies, each penny containing 20.82 grains (1.349 g) of fine silver'
+]);
+const WILLIAM_ASSAY = doc('brooke-1916', [
+	'a double assay of a penny of William I',
+	'has produced the results (1) 10 oz. 19 dwt. 18grs., and (2) 10 oz. 18 dwt. 22 grs.'
+]);
+// 10 oz 19 dwt 18 gr and 10 oz 18 dwt 22 gr of the troy pound's 5,760 grains.
+const WILLIAM_FINE = [5254 / 5760, 5274 / 5760] as const;
+const NORM_LOW = 0.6;
+const BURGRED_SILVER = book('mackay-2015', 130, 'were typically in the range 60–70% silver');
+const LUNETTES_WEIGHT = book(
+	'mackay-2015',
+	132,
+	'c.1.22 g for Æthelred I and c.1.00–1.15 g for Alfred'
+);
+type Span = number | readonly [number, number];
+const lo = (x: Span) => (typeof x === 'number' ? x : x[0]);
+const hi = (x: Span) => (typeof x === 'number' ? x : x[1]);
+const mid = (x: Span) => (lo(x) + hi(x)) / 2;
+
+function penny(
+	years: [Year, Year],
+	weight: Span,
+	fine: Span | undefined,
+	tier: Tier,
+	who: string,
+	cites: Citation[],
+	source: string
+): Standard {
+	const f: Span = fine ?? [NORM_LOW, 1];
+	const at = fine ?? (WILLIAM_FINE[0] + WILLIAM_FINE[1]) / 2;
+	const grams = mid(weight) * mid(at as Span);
+	const pct = (x: number) => `${Math.round(x * 100)}%`;
+	const w = typeof weight === 'number' ? `${weight} g` : `${weight[0]}–${weight[1]} g`;
+	const s =
+		fine === undefined
+			? `fineness unmeasured, taken as William I’s ${pct(mid(at as Span))} (from ${pct(NORM_LOW)} to fine silver)`
+			: typeof fine === 'number'
+				? `${pct(fine)} silver`
+				: `${pct(fine[0])}–${pct(fine[1])} silver`;
+	return {
+		years,
+		grams,
+		...(lo(weight) * lo(f) !== hi(weight) * hi(f)
+			? { low: lo(weight) * lo(f), high: hi(weight) * hi(f) }
+			: {}),
+		tier,
+		how: `${who}: a penny of ${w}, ${s}: ${grams.toFixed(2)} g of silver.`,
+		cites: fine === undefined ? [...cites, WILLIAM_ASSAY, STERLING, BURGRED_SILVER] : cites,
+		source
+	};
+}
+
+const PENNY_STANDARDS: Standard[] = [
+	penny(
+		[765, 792],
+		1.18,
+		undefined,
+		'D',
+		'Offa’s Light coinage',
+		[
+			book('naismith-2010', 82, 'extremely similar overall average weights of approximately 1.18 g')
+		],
+		'naismith-2010'
+	),
+	penny(
+		[793, 796],
+		1.3,
+		undefined,
+		'D',
+		'Offa’s Heavy coinage (792/3)',
+		[
+			book('naismith-2010', 77, 'a new weight standard of c.1.45 g'),
+			book('naismith-2010', 82, '1.31 g mean and 1.30 g median')
+		],
+		'naismith-2010'
+	),
+	penny(
+		[852, 865],
+		[1.3, 1.45],
+		[0.6, 0.7],
+		'C',
+		'Burgred of Mercia',
+		[
+			book('mackay-2015', 132, [
+				'have a median weight of c.1.40–1.45 g',
+				'establishing the weight for the Mercian penny at c.1.30–1.35 g'
+			]),
+			BURGRED_SILVER
+		],
+		'mackay-2015'
+	),
+	penny(
+		[866, 870],
+		1.22,
+		[0.3, 0.35],
+		'C',
+		'Æthelred I’s Lunettes pennies',
+		[book('mackay-2015', 131, 'Wessex Lunettes typically 30–35% silver'), LUNETTES_WEIGHT],
+		'mackay-2015'
+	),
+	penny(
+		[871, 876],
+		[1.0, 1.15],
+		0.2,
+		'C',
+		'Alfred’s Lunettes pennies',
+		[book('mackay-2015', 131, 'coins of Alfred in 871–76 at c.20%'), LUNETTES_WEIGHT],
+		'mackay-2015'
+	),
+	penny(
+		[880, 898],
+		1.6,
+		undefined,
+		'D',
+		'Alfred’s heavier penny (c. 880)',
+		[book('mackay-2019', 21, 'the heavier weight penny at c.1.60 g, beginning c.880')],
+		'mackay-2019'
+	),
+	penny(
+		[899, 924],
+		+(26 * GRAIN).toFixed(3),
+		undefined,
+		'D',
+		'Edward the Elder (26 grains)',
+		[book('blunt-1974', 58, 'a standard weight as high as 26 gr')],
+		'blunt-1974'
+	),
+	penny(
+		[925, 939],
+		+(25 * GRAIN).toFixed(3),
+		undefined,
+		'D',
+		'Æthelstan (25 grains)',
+		[book('blunt-1974', 59, 'the evidence suggests a standard of at any rate 25 gr')],
+		'blunt-1974'
+	),
+	penny(
+		[990, 1019],
+		[1.65, 1.74],
+		undefined,
+		'D',
+		'Æthelred II’s heaviest issues',
+		[book('lyon-2006', 236, '1.65-1.69 g (Crux) and 1.70-1.74 g')],
+		'lyon-2006'
+	),
+	penny(
+		[1020, 1051],
+		[1.15, 1.19],
+		undefined,
+		'D',
+		'Cnut to Edward the Confessor (at most)',
+		[book('lyon-2006', 236, 'never minted to a standard greater than 1.15-1.19 g')],
+		'lyon-2006'
+	),
+	penny(
+		[1053, 1065],
+		1.33,
+		undefined,
+		'D',
+		'Edward the Confessor after 1053',
+		[book('nightingale-2008', 179, 'a modal weight of c.1.33 g')],
+		'nightingale-2008'
+	),
+	penny(
+		[1083, 1087],
+		1.371,
+		WILLIAM_FINE,
+		'C',
+		'William I’s and II’s Paxs type',
+		[book('lyon-2006', 232, 'giving a mean weight of 21.15 grains (1.371 g)'), WILLIAM_ASSAY],
+		'lyon-2006'
+	),
+	penny(
+		[1130, 1135],
+		+(21.6 * GRAIN).toFixed(3),
+		undefined,
+		'D',
+		'Henry I (21.6 grains)',
+		[book('lyon-2006', 232, 'a median of 21.6 grains, or 250 to the pound')],
+		'lyon-2006'
+	),
+	penny(
+		[1153, 1157],
+		1.33,
+		undefined,
+		'D',
+		'Stephen and Henry II before 1158',
+		[book('nightingale-2008', 183, 'between 1153/4 and 1158 that Allen finds was 1.33 g')],
+		'nightingale-2008'
+	),
+	{
+		years: [1158, 1179],
+		grams: 1.349,
+		tier: 'C',
+		how: 'Henry II’s Tealby penny: 240 to the Tower pound of sterling silver (92.5%): 1.349 g of silver.',
+		cites: [
+			STERLING,
+			book(
+				'allen-2005',
+				232,
+				'It is certainly possible that the standard of 1158–80 was 240d. per tower pound'
+			)
+		],
+		source: 'allen-2005'
+	},
+	penny(
+		[1180, 1208],
+		1.42,
+		0.925,
+		'C',
+		'The Short Cross coinage (246 to the Tower pound)',
+		[
+			book('allen-2005', 231, 'with a penny of about 22.0 gr. or 1.42 g'),
+			book('allen-2005', 227, 'the standard may have been 246d. per tower pound in this period'),
+			STERLING
+		],
+		'allen-2005'
 	)
 ];
+
+/** A serjeant's pay in the 1160s: a penny a day (Round, from the Pipe Rolls). In the penny, D. */
+const SERJEANT_CITES = [
+	doc('round-1895', [
+		'works out at a penny a day for a year of 364 days',
+		'This works out at exactly 8d. a day for the miles'
+	])
+];
+const serjeantWage = (): AncientAnchor => ({
+	year: 1164,
+	span: 3,
+	value: 1,
+	tier: 'D',
+	source: 'round-1895',
+	note: `A serjeant’s pay in England, 1161–1167: a penny a day (a knight’s, 8 pence), from the Pipe Rolls. A soldier’s wage stands for unskilled work. ${SERJEANT_CITES.map(citeText).join(' ')}`,
+	hub: 'X-PENNY'
+});
+
+/**
+ * Wheat in Francia in 794: the Capitulary of Frankfurt's maximum, 4 deniers a modius (Devroey's
+ * Table 4), of 40 to 55 litres (no agreed size): a point in the denier itself, D.
+ */
+const FRANKFURT_CITES = [
+	book(DEVROEY, 205, 'Froment 24 livres 4 deniers 6 deniers'),
+	book(DEVROEY, 207, 'une fourchette raisonnable de 40 à 55 ℓ de grain pour le muid')
+];
+function frankfurtWheat(): AncientAnchor {
+	const per = (litres: number) => litres / 4 / 100;
+	return {
+		year: 794,
+		span: 0,
+		value: Math.sqrt(per(40) * per(55)),
+		low: per(40),
+		high: per(55),
+		tier: 'D',
+		source: DEVROEY,
+		note: `Wheat in Francia, 794: at most 4 deniers a modius of 40 to 55 litres (the Capitulary of Frankfurt), ${(per(40) * 100).toFixed(0)} to ${(per(55) * 100).toFixed(1)} litres a denier. ${FRANKFURT_CITES.map(citeText).join(' ')}`,
+		hub: 'X-DENIER'
+	};
+}
+
+/**
+ * Byzantine wheat and wages, quoted in the gold coin itself (hub `X-SOLIDUS`), so the coin's
+ * own gold carries them, and no gold:silver ratio is needed where none is known (700–1100).
+ * Wheat: 1/12 nomisma a modios of 17.084 litres, "from the ninth to the eleventh century, up to
+ * … Michael VII's reign" (1071). Wages: 10 nomismata a year, "from the sixth to the thirteenth
+ * century", over the authors' own 250 working days; here to the coin's end in 1092.
+ */
+const MODIOS_LITRES = 17.084;
+const BYZANTINE_WHEAT_CITES = [
+	book(
+		'morrisson-cheynet-2002',
+		830,
+		'From the ninth to the eleventh century, wheat was normally sold in Constantinople for 1⁄12 nomisma per modios, up to the critical period of revolts and invasions during Michael VII’s reign'
+	),
+	book('morrisson-cheynet-2002', 817, '17.084 liters (Schilbach, Metrologie, 95)')
+];
+const BYZANTINE_WAGE_CITES = [
+	book(
+		'morrisson-cheynet-2002',
+		869,
+		'The more modest salaries hover at around 1 nomisma a month or 10 nomismata a year, though employment was not assured throughout the year'
+	),
+	book('morrisson-cheynet-2002', 869, 'from the sixth to the thirteenth century'),
+	book('morrisson-cheynet-2002', 867, 'We have calculated the annual salary over 250 working days')
+];
+const WORKING_DAYS = 250;
+
+function byzantine(
+	years: [Year, Year],
+	value: number,
+	tier: Tier,
+	how: string,
+	cites: Citation[]
+): AncientAnchor {
+	const [from, to] = years;
+	return {
+		year: Math.floor((from + to) / 2),
+		span: Math.ceil((to - from) / 2),
+		value,
+		tier,
+		source: 'morrisson-cheynet-2002',
+		note: `${how} ${cites.map(citeText).join(' ')}`,
+		hub: 'X-SOLIDUS'
+	};
+}
+
+const byzantineWheat = (): AncientAnchor =>
+	byzantine(
+		[800, 1070],
+		(12 * MODIOS_LITRES) / 100,
+		'C',
+		`Wheat in Constantinople, 800–1070: 12 modioi of ${MODIOS_LITRES} litres to the gold coin, ${((12 * MODIOS_LITRES) / 100).toFixed(2)} hectolitres.`,
+		BYZANTINE_WHEAT_CITES
+	);
+
+const byzantineWage = (): AncientAnchor =>
+	byzantine(
+		[550, 1092],
+		WORKING_DAYS / 10,
+		'D',
+		`A modest Byzantine wage, 550–1092: about 10 gold coins a year, over ${WORKING_DAYS} working days: ${WORKING_DAYS / 10} days of work to the coin.`,
+		BYZANTINE_WAGE_CITES
+	);
 
 /**
  * Gold in silver in antiquity, so gold coins (the solidus) meet wheat and wages, which are in
@@ -762,6 +1242,8 @@ const GOLD_IN_SILVER: { years: [Year, Year]; ratio: number; source: string; cite
 export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-DENARIUS', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-SOLIDUS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
+	{ id: 'X-DENIER', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
+	{ id: 'X-PENNY', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
 	{
 		id: 'XAU',
 		hub: 'XAG',
@@ -794,5 +1276,16 @@ export const ANCIENT_CITES = [
 		cite: g.cite
 	})),
 	...TALENT_CITES.map((cite) => ({ label: 'ANCIENT X-DENARIUS after 301 (a talent)', cite })),
-	{ label: 'ANCIENT X-WAGE 301 (the Edict)', cite: EDICT_WAGE_CITE }
+	{ label: 'ANCIENT X-WAGE 301 (the Edict)', cite: EDICT_WAGE_CITE },
+	{ label: 'ANCIENT X-DENIER', cite: DEVROEY_SPAN },
+	...DENIER_STANDARDS.flatMap((s) =>
+		s.cites.map((cite) => ({ label: `ANCIENT X-DENIER ${s.years.join('–')}`, cite }))
+	),
+	...PENNY_STANDARDS.flatMap((s) =>
+		s.cites.map((cite) => ({ label: `ANCIENT X-PENNY ${s.years.join('–')}`, cite }))
+	),
+	...SERJEANT_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 1161–1167 (England)', cite })),
+	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT 794 (Frankfurt)', cite })),
+	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-WHEAT 800–1070 (Byzantium)', cite })),
+	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-WAGE 550–1092 (Byzantium)', cite }))
 ];

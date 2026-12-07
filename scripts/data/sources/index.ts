@@ -32,6 +32,33 @@ const ds = (r: Omit<Reference, 'type' | 'date' | 'retrieved'>, date = YEAR): Ref
 	...r
 });
 
+/** An article of the British Numismatic Journal (free PDFs, © the British Numismatic Society). */
+const bnj = (
+	id: string,
+	name: string,
+	author: string,
+	date: string,
+	title: string,
+	volume: string,
+	pages: string,
+	url: string
+): Source => ({
+	id,
+	name,
+	url,
+	license: '© British Numismatic Society, free PDF; figures cited as facts, with short quotes',
+	ref: {
+		type: 'article',
+		author,
+		date,
+		title,
+		container: 'British Numismatic Journal',
+		volume,
+		pages,
+		url
+	}
+});
+
 export const SOURCES: Record<string, Source> = {
 	definition: { id: 'definition', name: 'Base currency (USD = 1)', url: '' },
 	'wb-fx': {
@@ -453,6 +480,150 @@ export const SOURCES: Record<string, Source> = {
 			pages: '557–568',
 			publisher: 'International Numismatic Council',
 			url: 'https://wrap.warwick.ac.uk/id/eprint/37877'
+		}
+	},
+	'naismith-2010': bnj(
+		'naismith-2010',
+		'Naismith, The coinage of Offa revisited (penny weights, c. 765–796)',
+		'Naismith, R.',
+		'2010',
+		'The coinage of Offa revisited',
+		'80',
+		'76–106',
+		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2010_BNJ_80_4.pdf'
+	),
+	'mackay-2015': bnj(
+		'mackay-2015',
+		'MacKay, The coinage of Burgred of Mercia (penny weights and silver, 852–876)',
+		'MacKay, W. A.',
+		'2015',
+		'The coinage of Burgred of Mercia 852–874',
+		'85',
+		'101–237',
+		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2015_BNJ_85_3.pdf'
+	),
+	'mackay-2019': bnj(
+		'mackay-2019',
+		'MacKay, The London Monogram coinage of Alfred the Great (the heavier penny, c. 880)',
+		'MacKay, W. A.',
+		'2019',
+		'The London Monogram coinage of Alfred the Great and the Danelaw',
+		'89',
+		'19–60',
+		'https://www.britnumsoc.org/images/Annual_BNJ/2019v89/02.pdf'
+	),
+	'blunt-1974': bnj(
+		'blunt-1974',
+		'Blunt, The coinage of Athelstan (penny weights, 899–939)',
+		'Blunt, C. E.',
+		'1974',
+		'The coinage of Athelstan, 924–939: A survey',
+		'42',
+		'35–158',
+		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1974_BNJ_42_6.pdf'
+	),
+	'lyon-2006': bnj(
+		'lyon-2006',
+		'Lyon, Silver weight and minted weight in England (penny weights, c. 990–1135)',
+		'Lyon, S.',
+		'2006',
+		'Silver weight and minted weight in England c. 1000–1320, with a discussion of Domesday terminology, Edwardian farthings, and the origin of English troy',
+		'76',
+		'227–241',
+		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2006_BNJ_76_9.pdf'
+	),
+	'nightingale-2008': bnj(
+		'nightingale-2008',
+		'Nightingale, English medieval weight-standards revisited (penny weights, 1053–1158)',
+		'Nightingale, P.',
+		'2008',
+		'English medieval weight-standards revisited',
+		'78',
+		'177–193',
+		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2008_BNJ_78_7.pdf'
+	),
+	'allen-2005': {
+		id: 'allen-2005',
+		name: 'Allen, The weight standard of the English coinage 1158–1279',
+		url: 'https://www.royalnumismaticsociety.org/NC_Offprints/NC165/NC165_16_Allen.pdf',
+		license: '© Royal Numismatic Society, free offprint; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Allen, M.',
+			date: '2005',
+			title: 'The weight standard of the English coinage 1158–1279',
+			container: 'Numismatic Chronicle',
+			volume: '165',
+			pages: '227–233',
+			url: 'https://www.royalnumismaticsociety.org/NC_Offprints/NC165/NC165_16_Allen.pdf'
+		}
+	},
+	'round-1895': {
+		id: 'round-1895',
+		name: 'Round, Feudal England (soldiers’ pay from the Pipe Rolls of the 1160s)',
+		url: 'https://archive.org/details/feudalenglandhis00rounuoft',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Round, J. H.',
+			date: '1895',
+			title: 'Feudal England: Historical studies on the XIth and XIIth centuries',
+			publisher: 'Swan Sonnenschein',
+			url: 'https://archive.org/details/feudalenglandhis00rounuoft'
+		}
+	},
+	'devroey-2015': {
+		id: 'devroey-2015',
+		name: 'Devroey, Carolingian coinage and markets (the denier’s weight and silver, 675–877)',
+		url: 'https://dipot.ulb.ac.be/dspace/bitstream/2013/220435/4/RBN2015.pdf',
+		license: 'No licence stated; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Devroey, J.-P.',
+			date: '2015',
+			title: 'Activité monétaire, marchés et politique à l’âge des empereurs carolingiens',
+			container: 'Revue belge de numismatique et de sigillographie',
+			volume: '161',
+			pages: '177–232',
+			url: 'https://dipot.ulb.ac.be/dspace/bitstream/2013/220435/4/RBN2015.pdf'
+		}
+	},
+	'morrisson-cheynet-2002': {
+		id: 'morrisson-cheynet-2002',
+		name: 'Morrisson and Cheynet, Prices and wages in the Byzantine world (wheat and wages in nomismata)',
+		url: 'https://archive.org/details/laiou-economic-history-of-byzantium',
+		license: 'CC BY-NC-ND 4.0 (Dumbarton Oaks); prices cited as facts, with short quotes',
+		ref: {
+			type: 'chapter',
+			author: 'Morrisson, C., & Cheynet, J.-C.',
+			date: '2002',
+			title: 'Prices and wages in the Byzantine world',
+			editor: 'A. E. Laiou',
+			container:
+				'The economic history of Byzantium: From the seventh through the fifteenth century',
+			detail: 'Vol. 2',
+			pages: '815–878',
+			publisher: 'Dumbarton Oaks',
+			url: 'https://archive.org/details/laiou-economic-history-of-byzantium'
+		}
+	},
+	'morrisson-2002': {
+		id: 'morrisson-2002',
+		name: 'Morrisson, Byzantine money (the gold coin’s fineness by reign, from assays)',
+		url: 'https://archive.org/details/laiou-economic-history-of-byzantium',
+		license: 'CC BY-NC-ND 4.0 (Dumbarton Oaks); a fineness cited as a fact, with a short quote',
+		ref: {
+			type: 'chapter',
+			author: 'Morrisson, C.',
+			date: '2002',
+			title: 'Byzantine money: Its production and circulation',
+			editor: 'A. E. Laiou',
+			container:
+				'The economic history of Byzantium: From the seventh through the fifteenth century',
+			detail: 'Vol. 3',
+			pages: '909–966',
+			publisher: 'Dumbarton Oaks',
+			url: 'https://archive.org/details/laiou-economic-history-of-byzantium'
 		}
 	},
 	'wiki-solidus': {

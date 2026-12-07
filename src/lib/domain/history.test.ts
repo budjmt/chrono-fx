@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { history } from '#lib/test/fixtures.js';
-import { anchorAt, pointAt, seriesRange } from './history.js';
+import { anchorAt, hubAt, pointAt, seriesRange } from './history.js';
 import { priceRatio } from './inflation.js';
 import type { AnnualSeries, History } from './types.js';
 
@@ -39,6 +39,23 @@ describe('series anchors (sparse data)', () => {
 		expect(anchorAt(sparse, 700)).toBeUndefined(); // 175 to 1300
 		expect(anchorAt(sparse, -500)).toBeUndefined(); // before the first
 		expect(anchorAt({ ...sparse, reach: undefined }, 1345)).toBeUndefined();
+	});
+
+	it('keep a point’s own hub, and never join points in different hubs', () => {
+		const mixed: AnnualSeries = {
+			...sparse,
+			hub: 'XAG',
+			anchors: [
+				{ year: 1300, span: 0, value: 40, tier: 'C', source: 0 },
+				{ year: 1400, span: 10, value: 2, tier: 'C', source: 0, hub: 'X-SOLIDUS' }
+			]
+		};
+		expect(hubAt(mixed, 1300)).toBe('XAG');
+		expect(hubAt(mixed, 1400)).toBe('X-SOLIDUS');
+		expect(anchorAt(mixed, 1345)).toBeUndefined();
+		expect(hubAt(mixed, 1345)).toBe('XAG'); // no value: the series' hub
+		expect(hubAt(mixed, 1500)).toBe('USD'); // yearly values are per dollar
+		expect(hubAt(sparse, 1300)).toBe('USD'); // no hub at all
 	});
 
 	it('leave the yearly values as they were', () => {

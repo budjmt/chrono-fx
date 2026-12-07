@@ -1218,8 +1218,37 @@ describe('golden: the solidus (M5)', () => {
 		near(amount(run(1, 'X-SOLIDUS', 500, 'XAU', 500, 'cti')) * OZ, 4.48, 1e-4);
 		// Nikephoros III: 8 carats of a 4.5 g coin.
 		near(amount(run(1, 'X-SOLIDUS', 1080, 'XAU', 1080, 'cti')) * OZ, 1.5, 1e-4);
-		// Alexios I's 0 to 8 carats is no value; nor after the reform of 1092.
-		expect(run(1, 'X-SOLIDUS', 1090, 'XAU', 1090, 'cti').ok).toBe(false);
+		// Alexios I before his reform: 10.6% gold by assay (Morrisson p. 931). None after 1092.
+		near(amount(run(1, 'X-SOLIDUS', 1090, 'XAU', 1090, 'cti')) * OZ, 4.5 * 0.106, 1e-4);
+		expect(run(1, 'X-SOLIDUS', 1093, 'XAU', 1093, 'cti').ok).toBe(false);
+	});
+
+	it('buys about 2 hectolitres of wheat in Constantinople, 800–1070 (Morrisson–Cheynet, C)', () => {
+		// "1⁄12 nomisma per modios" (p. 830) of 17.084 litres (p. 817), in the coin itself: no
+		// gold:silver ratio is known for these centuries, and none is needed.
+		const r = run(1, 'X-SOLIDUS', 900, 'X-WHEAT', 900, 'cti');
+		near(amount(r), (12 * 17.084) / 100, 1e-4);
+		expect(r.ok && r.tier).toBe('C');
+		// After Michael VII's crisis, none; and the gold-coin points are never joined to Egypt's
+		// silver ones (700–799 has no value).
+		expect(run(1, 'X-SOLIDUS', 1075, 'X-WHEAT', 1075, 'cti').ok).toBe(false);
+		expect(run(1, 'X-SOLIDUS', 750, 'X-WHEAT', 750, 'cti').ok).toBe(false);
+		// The coin's later debasement carries through: the same 12 modioi in a coin of less gold.
+		const d = run(1, 'X-SOLIDUS', 900, 'USD', 2020, 'wheat');
+		expect(d.ok && d.tier).toBe('C');
+	});
+
+	it('pays 25 days of modest work a coin, 550–1092 (Morrisson–Cheynet, D)', () => {
+		// "10 nomismata a year" (p. 869) over their "250 working days" (p. 867).
+		const r = run(1, 'X-SOLIDUS', 900, 'X-WAGE', 900, 'cti');
+		near(amount(r), 25, 1e-6);
+		expect(r.ok && r.tier).toBe('D');
+		// A day's wage buys about 8 litres of wheat: near Roman Egypt's 5 l, as a check.
+		const litres = amount(run(1, 'X-WAGE', 900, 'X-WHEAT', 900, 'cti')) * 100;
+		expect(litres).toBeGreaterThan(5);
+		expect(litres).toBeLessThan(12);
+		const d = run(1, 'X-SOLIDUS', 900, 'USD', 2020, 'labour');
+		expect(d.ok).toBe(true);
 	});
 
 	it('meets silver at 1:14.4 in late antiquity, and 1:12 in 301', () => {
@@ -1245,6 +1274,73 @@ describe('golden: the solidus (M5)', () => {
 		expect(kept.ok && kept.steps.find((s) => s.operation === 'hold')).toMatchObject({
 			good: 'XAU'
 		});
+	});
+});
+
+describe('golden: the Frankish denier (M5)', () => {
+	const OZ = 31.1034768;
+	const grams = (year: number) => amount(run(1, 'X-DENIER', year, 'XAG', year, 'cti')) * OZ;
+
+	it('follows its silver through the Carolingian reforms (Devroey 2015)', () => {
+		near(grams(760), 1.24 * 0.92, 1e-4); // Pepin III
+		near(grams(800), 1.7 * 0.928, 1e-4); // Charlemagne's heavy denier, 793/4
+		near(grams(850), 1.7 * 0.666, 1e-4); // Charles the Bald before Pîtres
+		near(grams(870), 1.7 * 0.942, 1e-4); // after Pîtres, 864
+		expect(run(1, 'X-DENIER', 800, 'XAG', 800, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+		const merovingian = run(1, 'X-DENIER', 700, 'XAG', 700, 'cti');
+		expect(merovingian).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'X-DENIER', 878, 'XAG', 878, 'cti').ok).toBe(false);
+	});
+
+	it('buys 10 to 14 litres of wheat in 794 at Frankfurt’s ceiling (D)', () => {
+		// 4 deniers a modius of 40 to 55 litres (Devroey pp. 205, 207).
+		const r = run(1, 'X-DENIER', 794, 'X-WHEAT', 794, 'cti');
+		near(amount(r), Math.sqrt(0.1 * 0.1375), 1e-4);
+		expect(r.ok && r.tier).toBe('D');
+		// About 15 g of silver a hectolitre: below Egypt's 25–40 g of the 6th–7th centuries.
+		const gPerHl = (1.7 * 0.928) / amount(r);
+		expect(gPerHl).toBeGreaterThan(10);
+		expect(gPerHl).toBeLessThan(20);
+		expect(run(1, 'X-DENIER', 794, 'USD', 2020, 'wheat').ok).toBe(true);
+		// From 800 wheat is Byzantium's, in gold coins: with no gold:silver ratio known then, a
+		// denier can't reach it.
+		expect(run(1, 'X-DENIER', 801, 'X-WHEAT', 801, 'cti').ok).toBe(false);
+	});
+
+	it('goes by weight of silver to today', () => {
+		const kept = run(1, 'X-DENIER', 800, 'USD', 2020, 'metal');
+		const ounce2020 = amount(run(1, 'XAG', 2020, 'USD', 2020, 'cti'));
+		near(amount(kept), ((1.7 * 0.928) / OZ) * ounce2020, 1e-3);
+	});
+});
+
+describe('golden: the English penny before 1209 (M5)', () => {
+	const OZ = 31.1034768;
+	const grams = (year: number) => amount(run(1, 'X-PENNY', year, 'XAG', year, 'cti')) * OZ;
+
+	it('loses most of its silver in the 870s, and gets it back (MacKay 2015, 2019)', () => {
+		near(grams(860), 1.375 * 0.65, 1e-3); // Burgred: 1.30–1.45 g at 60–70%
+		near(grams(873), 1.075 * 0.2, 1e-3); // Alfred's Lunettes: about 20%
+		expect(grams(890) / grams(873)).toBeGreaterThan(6); // the heavier penny of c. 880
+		expect(run(1, 'X-PENNY', 873, 'XAG', 873, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		// Where the silver content is unmeasured, D, with the range from 60% to fine silver.
+		expect(run(1, 'X-PENNY', 930, 'XAG', 930, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+	});
+
+	it('meets the pound sterling’s silver at 1209 within a few percent', () => {
+		// Short Cross: 1.42 g of sterling (Allen 2005); the pound's 1209 from Allen–Unger.
+		near(grams(1200), 1.42 * 0.925, 1e-3);
+		const pound = amount(run(1, 'GBP', 1209, 'XAG', 1209, 'cti')) * OZ;
+		expect(Math.abs(grams(1208) * 240 - pound) / pound).toBeLessThan(0.05);
+		expect(run(1, 'X-PENNY', 1209, 'XAG', 1209, 'cti').ok).toBe(false);
+	});
+
+	it('pays a serjeant’s day in the 1160s (Round 1895, D)', () => {
+		const r = run(1, 'X-PENNY', 1164, 'X-WAGE', 1164, 'cti');
+		near(amount(r), 1, 1e-6);
+		expect(r.ok && r.tier).toBe('D');
+		expect(run(1, 'X-PENNY', 1164, 'USD', 2020, 'labour').ok).toBe(true);
+		expect(run(1, 'X-PENNY', 1164, 'USD', 2020, 'metal').ok).toBe(true);
 	});
 });
 

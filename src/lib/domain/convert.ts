@@ -1,4 +1,5 @@
 import { currentCrossRate, pastCrossRate } from './fx.js';
+import { hubAt } from './history.js';
 import { latestYear, pricePeriod, priceRatio } from './inflation.js';
 import { invertSteps, linkYear, redenominate, type Lineage } from './lineage.js';
 import { yearOf as isoYear, sameWhen, yearOfWhen, type When } from './period.js';
@@ -256,9 +257,8 @@ export function metalOf(
 	const own = c?.metal ?? (c?.familyOf ? ctx.lineage?.currency(c.familyOf)?.metal : undefined);
 	if (own || !when || when === 'now') return own;
 	// As fx.ts follows a hub: for years before the series' own values, or where it has none.
-	const s = ctx.history?.fx[id];
-	const anchored = !!s?.hub && (when.year < s.start || !s.values.length);
-	return anchored && METALS.has(s.hub!) ? s.hub : undefined;
+	const hub = hubAt(ctx.history?.fx[id], when.year);
+	return METALS.has(hub) ? hub : undefined;
 }
 
 /**

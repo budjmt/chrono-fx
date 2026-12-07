@@ -155,20 +155,34 @@ denarius_, so the names carry through even where no legal ratio does.
 
 ### 2.3 English penny, c. 780–1209: silver and sparse prices
 
-- [ ] **Currency:** the penny (Offa's broad penny, c. 780s; earlier sceattas), with the pound and shilling as units.
-      Silver content by coinage from Martin Allen, _Mints and Money in Medieval England_ (2012) and Mayhew,
-      _Sterling: The History of a Currency_.
-- [ ] **Prices:** none continuous. Points from law codes (e.g. Æthelstan's values of livestock), Domesday (1086),
-      and Farmer's 12th-century prices. Rated D or range.
-- [ ] **Join to 1209** through the silver bridge, and test that bridge against the first decades of Clark's index.
+- [x] **Currency:** done 2026-12-06 as `X-PENNY`, "English penny (before 1209)", 765–1208, its own currency so the
+      pound's slider keeps starting at 1209 (research in `m5/english-penny.md`). Sixteen periods of weight from free
+      BNJ/NC articles (Naismith 2010, MacKay 2015 and 2019, Blunt 1974, Lyon 2006, Nightingale 2008, Allen 2005;
+      © the societies, quotes page-checked). Fineness measured for Burgred (60–70%), Æthelred I (30–35%), Alfred's
+      Lunettes (20%), William I (91.4%, one assayed coin, Brooke 1916) and sterling from 1158; elsewhere taken as
+      William I's 91.4% with a range from 60% to fine, D. The 9th-century debasement is the big swing: 0.89 g of
+      silver in the 850s, 0.22 g in 871–876, 1.46 g from c. 880. Not used: Wikipedia's "22½ grains since the
+      Conquest" (the hoards say 1.37 g), and Biggs 2013 (973–1200 weights, not found).
+- [ ] **Prices:** a serjeant's penny a day in the 1160s (Round 1895, Pipe Rolls), D, a point in the penny for "In
+      days of work". Not used: Hall's 1173 wheat (garbled scan, "load" size unclear), Domesday, the law codes.
+      There is no wheat price before 1260, so "In wheat" has nothing for the penny.
+- [x] **Join to 1209:** the Short Cross penny × 240 is within 5% of Allen–Unger's pound of 1209 (golden test). Not
+      joined by prices: wheat doubled in silver between 1173 and the 1260s (`m5/english-penny.md` §D), so silver
+      alone would overstate 12th-century prices.
 
 ### 2.4 Carolingian and Frankish deniers, c. 670–c. 900
 
-- [ ] **Merovingian silver denier** (from about the 670s), **Pepin's reform (755)**, **Charlemagne's (c. 793–794)**:
-      the heavier denier, 240 to the pound and 12 to the solidus of account. Sources: Grierson and Blackburn,
-      _Medieval European Coinage_ vol. 1 (1986).
-- [ ] **Prices:** the Capitulary of Frankfurt (794) fixed grain and bread prices in deniers; the Edict of Pîtres
-      (864). Points, rated D.
+- [x] **Merovingian silver denier** (from about the 670s), **Pepin's reform (755)**, **Charlemagne's (c. 793–794)**:
+      done 2026-12-06 (`X-DENIER`, 675–877, `sources/ancient.ts`; research in `m5/frankish.md`). Each period's
+      weight × its assayed fineness from Devroey, _RBN_ 161 (2015; free PDF, no licence stated; Table 2, p. 188):
+      Merovingian 1.35 g at 40–100% (D), Pepin 1.24 g at 92.0%, Charlemagne before 793/4 1.3 g at 88.1%, after
+      1.7 g at 92.8% (B), Louis 92.3% then 83.8% after 822, Charles the Bald 66.6% before Pîtres (D), 94.2% after
+      (B). Ends 877, where the assays do. Left: Louis's possible 1.8 g of 816/8–822 ("peut-être"), and the 10th
+      century's decline.
+- [ ] **Prices:** the Capitulary of Frankfurt (794): done, wheat at 4 deniers a modius of 40–55 l, a point quoted in
+      the denier itself (D). Not used, because Byzantium's wheat in gold coins holds 800–1070 and a year takes one
+      point: the famine maximum of 806 (6 d.), the free price of 829 (12 d.), the Reims wage of 0.44 d. a day. They
+      need a gold:silver ratio for 800–1070 (Pîtres gives a legal 1:12 for 864 only), or wheat by region.
 - [ ] **Links:** to the English penny (Offa followed the Frankish model) and to the French denier, and so the
       **livre tournois** (2.6) and the Italian lira. By silver, not by law.
 
@@ -178,11 +192,15 @@ denarius_, so the names carry through even where no legal ratio does.
       steadiest coin of the whole span, so the gold bridge is strong here. Hendy, _Studies in the Byzantine
       Monetary Economy c. 300–1450_ (1985). Done 2026-12-06 (`X-SOLIDUS`, 312–1092, `sources/ancient.ts`):
       4.45–4.51 g of gold to 1033 (Wikipedia; Harper p. 814), B; then each reign's carats from Wikipedia,
-      1042–1081, C; none for Alexios I's "0 to 8 carats" (1081–1092). Through gold's price in silver it
+      1042–1081, C; Alexios I before 1092 at 10.6% gold by assay (Morrisson 2002, p. 931), C. Through gold's price in silver it
       buys wheat as Harper's prices in gold say (3–5 hl, about 10–12 artabai, 350–600).
 - [ ] **Merovingian gold** (solidus and tremissis, 5th–7th century), which leads to the silver denier.
-- [ ] **Prices:** wheat in solidi from Egyptian papyri and the codes (e.g. "solidus per x modii"); Morrisson and
-      Cheynet, "Prices and wages in the Byzantine world" (_Economic History of Byzantium_, 2002).
+- [x] **Prices:** done 2026-12-06 from Morrisson and Cheynet, "Prices and wages in the Byzantine world"
+      (_Economic History of Byzantium_, 2002, CC BY-NC-ND; `m5/byzantine-gold.md`). Wheat at 1⁄12 nomisma a modios of
+      17.084 l, 800–1070, C; a modest wage of 10 nomismata a year over their 250 working days, 550–1092, D. Both are
+      quoted in the coin itself (a point's own `hub`, `X-SOLIDUS`), since no gold:silver ratio is known for 700–1100;
+      points in different hubs are never joined, so 700–799 has no wheat price. Left: their ~25 single-year wheat
+      prices (Table 5, many in crises), and the hyperpyron after 1092.
 
 ### 2.6 Diocletian and the 3rd-century collapse, 215–309
 

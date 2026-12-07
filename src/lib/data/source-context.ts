@@ -230,6 +230,72 @@ export const CONTEXT: Record<
 		context:
 			'Caracalla’s antoninianus of 215, a coin tariffed at two denarii: its weight and its silver, from chemical analyses of Roman coins. It gives the denarius’s silver when the denarius was counted in these coins.'
 	},
+	'naismith-2010': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weight of Offa’s pennies, the first English pennies: about 1.18 g in his Light coinage, 1.30 g in his Heavy coinage of 792/3. Their silver content wasn’t measured, so it is taken as an assayed Norman penny’s, 91%, between the 60% of the 850s and fine silver: rated D.'
+	},
+	'mackay-2015': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The English penny’s debasement of the 850s–870s, from metal analyses: Burgred of Mercia’s pennies at 60–70% silver, Æthelred I’s at 30–35%, Alfred’s of 871–876 at about 20%. A pound of 240 pence held about 200 g of silver in the 850s, about 50 g in the early 870s.'
+	},
+	'mackay-2019': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Alfred’s heavier penny of about 1.60 g from c. 880, after the debased pennies of the 870s. Its silver content is taken as an assayed Norman penny’s (91%): rated D.'
+	},
+	'blunt-1974': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The weight standard of the English penny under Edward the Elder (up to 26 grains, 1.68 g) and Æthelstan (at least 25 grains, 1.62 g). Silver content taken as an assayed Norman penny’s: rated D.'
+	},
+	'lyon-2006': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'English penny weights from hoards, c. 990–1135: Æthelred II’s heaviest issues at 1.65–1.74 g, never above 1.15–1.19 g from about 1020 to 1052, William’s Paxs type of the 1080s at 1.371 g (641 coins), Henry I’s at 21.6 grains. With one assayed penny of William I (91.4% silver) the Paxs type is rated C; the rest D, their silver unmeasured.'
+	},
+	'nightingale-2008': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'English penny weights of about 1.33 g after 1053 (Edward the Confessor) and in 1153–1158. Silver content taken as an assayed Norman penny’s: rated D.'
+	},
+	'allen-2005': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The weight of the English penny from Henry II’s reform of 1158: probably 240 to the Tower pound to 1180, then perhaps 246 (about 1.42 g) in the Short Cross coinage, of sterling silver (92.5%). The pound sterling’s own data starts in 1209.'
+	},
+	'round-1895': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Soldiers’ pay in England from the Pipe Rolls of the 1160s: a serjeant a penny a day, a knight eight pence. A soldier’s wage stands in for a day of unskilled work: rated D.'
+	},
+	'devroey-2015': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Frankish silver denier from the 670s to 877: each period’s weight (1.35 g for the Merovingian denier, 1.24 g under Pepin, 1.7 g from Charlemagne’s reform of 793/4) times its silver content as assayed in the Bibliothèque nationale’s coins. Rated B for the two reformed coinages, C between, D for the Merovingian deniers (40% to 100% silver) and Charles the Bald’s irregular coins before 864. Also the Capitulary of Frankfurt’s ceiling for wheat in 794, 4 deniers a modius of 40 to 55 litres (no size is agreed), rated D.'
+	},
+	'morrisson-cheynet-2002': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Byzantine prices and wages in gold coins (nomismata, the solidus). Wheat “normally sold in Constantinople for 1⁄12 nomisma per modios” from the ninth to the eleventh century, a modios being 17.084 litres: about 2 hectolitres to the coin, rated C. A modest wage was about 10 nomismata a year, here over the authors’ own 250 working days: 25 days to the coin, rated D. Both are in the coin itself, so its gold carries them to other money.'
+	},
+	'morrisson-2002': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The gold in the Byzantine coin by reign, from assays. Used for Alexios I’s coins before his reform of 1092, at 10.6% gold.'
+	},
 	'kropff-2016': {
 		group: 'fx',
 		tier: 'B',

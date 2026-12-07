@@ -58,6 +58,18 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://www.gutenberg.org/ebooks/27676',
 		text: 'https://mirrors.xmission.com/gutenberg/2/7/6/7/27676/27676-0.txt'
 	},
+	'brooke-1916': {
+		citation:
+			'Brooke, G. C. (1916). A catalogue of English coins in the British Museum: The Norman kings (Vol. 1). British Museum',
+		url: 'https://archive.org/details/catalogueofengli01brituoft',
+		text: 'https://archive.org/download/catalogueofengli01brituoft/catalogueofengli01brituoft_djvu.txt'
+	},
+	'round-1895': {
+		citation:
+			'Round, J. H. (1895). Feudal England: Historical studies on the XIth and XIIth centuries',
+		url: 'https://archive.org/details/feudalenglandhis00rounuoft',
+		text: 'https://archive.org/download/feudalenglandhis00rounuoft/feudalenglandhis00rounuoft_djvu.txt'
+	},
 	'estiot-mairat-2012': {
 		citation:
 			'Estiot, S., & Mairat, J. (2012). Monetary system. In Roman Imperial Coinage V online (MER-RIC). CNRS HiSoMA',
@@ -252,6 +264,80 @@ export const BOOKS = {
 		url: 'https://kark.uib.no/antikk/dias/priceedict.pdf',
 		file: '.cache/books/kropff-2016-edict.pdf',
 		offset: 0
+	},
+	// The English penny before 1209: free PDFs of the British Numismatic Journal (© the British
+	// Numismatic Society) and the Numismatic Chronicle (© the Royal Numismatic Society).
+	'naismith-2010': {
+		citation:
+			'Naismith, R. (2010). The coinage of Offa revisited. British Numismatic Journal, 80, 76–106',
+		url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2010_BNJ_80_4.pdf',
+		file: '.cache/books/naismith-2010.pdf',
+		offset: -74
+	},
+	'mackay-2015': {
+		citation:
+			'MacKay, W. A. (2015). The coinage of Burgred of Mercia 852–874. British Numismatic Journal, 85, 101–237',
+		url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2015_BNJ_85_3.pdf',
+		file: '.cache/books/mackay-2015.pdf',
+		offset: -100
+	},
+	'mackay-2019': {
+		citation:
+			'MacKay, W. A. (2019). The London Monogram coinage of Alfred the Great and the Danelaw. British Numismatic Journal, 89, 19–60',
+		url: 'https://www.britnumsoc.org/images/Annual_BNJ/2019v89/02.pdf',
+		file: '.cache/books/mackay-2019.pdf',
+		offset: -18
+	},
+	'blunt-1974': {
+		citation:
+			'Blunt, C. E. (1974). The coinage of Athelstan, 924–939: A survey. British Numismatic Journal, 42, 35–158',
+		url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1974_BNJ_42_6.pdf',
+		file: '.cache/books/blunt-1974.pdf',
+		offset: -34
+	},
+	'lyon-2006': {
+		citation:
+			'Lyon, S. (2006). Silver weight and minted weight in England c. 1000–1320, with a discussion of Domesday terminology, Edwardian farthings, and the origin of English troy. British Numismatic Journal, 76, 227–241',
+		url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2006_BNJ_76_9.pdf',
+		file: '.cache/books/lyon-2006.pdf',
+		offset: -226
+	},
+	'nightingale-2008': {
+		citation:
+			'Nightingale, P. (2008). English medieval weight-standards revisited. British Numismatic Journal, 78, 177–193',
+		url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2008_BNJ_78_7.pdf',
+		file: '.cache/books/nightingale-2008.pdf',
+		offset: -176
+	},
+	'allen-2005': {
+		citation:
+			'Allen, M. (2005). The weight standard of the English coinage 1158–1279. Numismatic Chronicle, 165, 227–233',
+		url: 'https://www.royalnumismaticsociety.org/NC_Offprints/NC165/NC165_16_Allen.pdf',
+		file: '.cache/books/allen-2005.pdf',
+		offset: -226
+	},
+	'devroey-2015': {
+		citation:
+			'Devroey, J.-P. (2015). Activité monétaire, marchés et politique à l’âge des empereurs carolingiens. Revue belge de numismatique et de sigillographie, 161, 177–232',
+		url: 'https://dipot.ulb.ac.be/dspace/bitstream/2013/220435/4/RBN2015.pdf',
+		file: '.cache/books/devroey-2015.pdf',
+		offset: -175
+	},
+	// One PDF of Laiou (ed.), The Economic History of Byzantium (archive.org, CC BY-NC-ND): plates
+	// between the chapters shift its page numbers, so a key per chapter.
+	'morrisson-cheynet-2002': {
+		citation:
+			'Morrisson, C., & Cheynet, J.-C. (2002). Prices and wages in the Byzantine world. In A. E. Laiou (Ed.), The economic history of Byzantium (Vol. 2, pp. 815–878). Dumbarton Oaks',
+		url: 'https://archive.org/details/laiou-economic-history-of-byzantium',
+		file: '.cache/books/laiou-2002-ehb.pdf',
+		offset: 114
+	},
+	'morrisson-2002': {
+		citation:
+			'Morrisson, C. (2002). Byzantine money: Its production and circulation. In A. E. Laiou (Ed.), The economic history of Byzantium (Vol. 3, pp. 909–966). Dumbarton Oaks',
+		url: 'https://archive.org/details/laiou-economic-history-of-byzantium',
+		file: '.cache/books/laiou-2002-ehb.pdf',
+		offset: 128
 	},
 	'marussi-2022': {
 		citation:

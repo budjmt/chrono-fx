@@ -305,6 +305,12 @@ export interface SeriesAnchor {
 	source: number;
 	/** Index into `History.notes`. */
 	note?: number;
+	/**
+	 * What this point is quoted in, where it differs from the series' `hub`: Byzantine wheat
+	 * prices are in gold coins (`X-SOLIDUS`), Egypt's in silver. Points in different hubs are
+	 * never joined.
+	 */
+	hub?: CurrencyId;
 }
 
 /** Annual values starting at `start`; `null` marks a gap. */

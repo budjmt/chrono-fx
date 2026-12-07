@@ -4,6 +4,7 @@
 import { dayNumber, monthNumber, parsePeriod, periodOf } from './period.js';
 import type {
 	AnnualSeries,
+	CurrencyId,
 	DailySeries,
 	History,
 	Monthly,
@@ -23,6 +24,17 @@ export interface SeriesPoint {
 	/** The range the sources give, for a value from anchors ("between 8 and 25"). */
 	low?: number;
 	high?: number;
+	/** What an anchor's value is quoted in, where it isn't the series' hub (SeriesAnchor.hub). */
+	hub?: CurrencyId;
+}
+
+/**
+ * What a series' value for `year` is units of this currency per: the dollar for its yearly
+ * values; for its anchors, the point's own hub, else the series'.
+ */
+export function hubAt(s: AnnualSeries | undefined, year: Year): CurrencyId {
+	if (!s?.hub || (year >= s.start && s.values.length)) return 'USD';
+	return anchorAt(s, year)?.hub ?? s.hub;
 }
 
 /**
@@ -44,14 +56,20 @@ export function anchorAt(s: AnnualSeries, year: Year): SeriesPoint | undefined {
 	const [a, b] = [list[i - 1]!, list[i]!];
 	// From the edges of their spans: a span already stands for the years it covers.
 	const [lo, hi] = [a.year + a.span, b.year - b.span];
-	if (s.reach === undefined || hi - lo > s.reach) return undefined;
+	if (s.reach === undefined || hi - lo > s.reach || a.hub !== b.hub) return undefined;
 	const t = (year - lo) / (hi - lo);
 	const mid = (x: number, y: number) => Math.exp(Math.log(x) * (1 - t) + Math.log(y) * t);
 	const range =
 		a.low !== undefined && a.high !== undefined && b.low !== undefined && b.high !== undefined
 			? { low: mid(a.low, b.low), high: mid(a.high, b.high) }
 			: {};
-	return { value: mid(a.value, b.value), tier: 'E', source: a.source, ...range };
+	return {
+		value: mid(a.value, b.value),
+		tier: 'E',
+		source: a.source,
+		...range,
+		...(a.hub ? { hub: a.hub } : {})
+	};
 }
 
 const pointOf = (a: NonNullable<AnnualSeries['anchors']>[number]): SeriesPoint => ({
@@ -59,7 +77,8 @@ const pointOf = (a: NonNullable<AnnualSeries['anchors']>[number]): SeriesPoint =
 	tier: a.tier,
 	source: a.source,
 	...(a.note !== undefined ? { note: a.note } : {}),
-	...(a.low !== undefined && a.high !== undefined ? { low: a.low, high: a.high } : {})
+	...(a.low !== undefined && a.high !== undefined ? { low: a.low, high: a.high } : {}),
+	...(a.hub ? { hub: a.hub } : {})
 });
 
 export function pointAt(s: AnnualSeries | undefined, year: Year): SeriesPoint | undefined {

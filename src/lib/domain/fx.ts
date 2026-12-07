@@ -1,4 +1,4 @@
-import { dayPointAt, monthPointAt, pointAt } from './history.js';
+import { dayPointAt, hubAt, monthPointAt, pointAt } from './history.js';
 import { periodText } from './period.js';
 import { worstTier } from './reliability.js';
 import type {
@@ -127,9 +127,7 @@ function chainOf(
 		if (!r) break;
 		const prev = out.at(-1)!;
 		// A hub is what a series' anchors are quoted in; its yearly values are always per dollar.
-		const s = history.fx[node];
-		const anchored = !!s?.hub && (when.year < s.start || !s.values.length);
-		node = anchored ? s.hub! : 'USD';
+		node = hubAt(history.fx[node], when.year);
 		out.push({
 			node,
 			value: prev.value * r.value,
