@@ -7,6 +7,7 @@ import {
 	book,
 	checkCitations,
 	findInBook,
+	pageText,
 	quotes,
 	readBooks,
 	WIKI_CACHE
@@ -56,5 +57,18 @@ describe('book citations, checked against the PDF', () => {
 		expect(checkCitations(on(353, 'the first deflation of the 21st century'))).toEqual([
 			expect.stringContaining('quote not found')
 		]);
+	});
+});
+
+describe('web page citations, checked against the page’s text', () => {
+	it('drops markup: inline without a space, blocks as breaks, scripts entirely', () => {
+		const text = pageText(
+			'<p>the <em>aurelianus</em>, the weight of which&nbsp;had been raised to 1/80</p><p>Next</p>' +
+				'<script>var a = "<p>no</p>";</script><p>Caf&eacute; &#8217;20 for 1&#x2019;</p>'
+		);
+		expect(text).toContain('the aurelianus, the weight of which had been raised to 1/80');
+		expect(text).toMatch(/1\/80\s+Next/);
+		expect(text).not.toContain('var a');
+		expect(text).toContain('’20 for 1’');
 	});
 });

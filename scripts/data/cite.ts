@@ -38,10 +38,11 @@ export interface Citation {
 }
 
 /**
- * Public-domain plain-text documents cited for curated data, cached under .cache/sources/texts/.
- * `url` is the page cited; `text` the plain-text file fetched (a Project Gutenberg mirror).
+ * Documents cited for curated data, cached as text under .cache/sources/texts/. `url` is the page
+ * cited; `text` the file fetched: plain text (a Project Gutenberg mirror), or a web page (`html`),
+ * kept as its text without markup (`pageText`), for short quotes of pages under copyright.
  */
-export const DOCS = {
+export const DOCS: Record<string, { citation: string; url: string; text: string; html?: true }> = {
 	'cia-factbook-1990': {
 		citation: 'Central Intelligence Agency, The World Factbook 1990',
 		url: 'https://www.gutenberg.org/ebooks/14',
@@ -56,10 +57,53 @@ export const DOCS = {
 		citation: 'Central Intelligence Agency, The World Factbook 1999',
 		url: 'https://www.gutenberg.org/ebooks/27676',
 		text: 'https://mirrors.xmission.com/gutenberg/2/7/6/7/27676/27676-0.txt'
+	},
+	'estiot-mairat-2012': {
+		citation:
+			'Estiot, S., & Mairat, J. (2012). Monetary system. In Roman Imperial Coinage V online (MER-RIC). CNRS HiSoMA',
+		url: 'https://ric.mom.fr/en/info/sysmon',
+		text: 'https://ric.mom.fr/en/info/sysmon',
+		html: true
 	}
-} as const;
-export type DocId = keyof typeof DOCS;
+};
+export type DocId = string;
 export const TEXT_CACHE = resolve(root, '.cache/sources/texts');
+
+/** A document's text, quoted. */
+export const doc = (id: DocId, quote: string | string[]): Citation => {
+	const d = DOCS[id];
+	if (!d) throw new Error(`unknown document ${id}`);
+	return { citation: d.citation, url: d.url, quote, doc: id };
+};
+
+/**
+ * A web page's text: scripts and styles dropped, block elements as breaks, inline markup (links,
+ * emphasis) removed without a space, so "<em>aurelianus</em>, the" reads "aurelianus, the".
+ */
+export function pageText(html: string): string {
+	const entities: Record<string, string> = {
+		amp: '&',
+		lt: '<',
+		gt: '>',
+		quot: '"',
+		apos: "'",
+		nbsp: ' '
+	};
+	return html
+		.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+		.replace(
+			/<\/?(p|div|br|li|ul|ol|h[1-6]|table|tr|td|th|section|header|footer|nav|figure|figcaption|blockquote)\b[^>]*>/gi,
+			'\n'
+		)
+		.replace(/<[^>]+>/g, '')
+		.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e: string) =>
+			e[0] === '#'
+				? String.fromCodePoint(
+						e[1]?.toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1))
+					)
+				: (entities[e.toLowerCase()] ?? m)
+		);
+}
 
 /** The CIA World Factbook of `year` (US Government work, public domain), by country. */
 export const factbook = (
@@ -68,7 +112,8 @@ export const factbook = (
 	quote: string | string[]
 ): Citation => {
 	const doc = `cia-factbook-${year}` as const;
-	return { citation: `${DOCS[doc].citation}, “${country}”`, url: DOCS[doc].url, quote, doc };
+	const d = DOCS[doc]!;
+	return { citation: `${d.citation}, “${country}”`, url: d.url, quote, doc };
 };
 
 /**
@@ -460,11 +505,13 @@ export async function fetchMissing(cites: Citation[]): Promise<void> {
 	mkdirSync(TEXT_CACHE, { recursive: true });
 	for (const d of new Set(cites.map((c) => c.doc).filter((d): d is DocId => !!d))) {
 		if (existsSync(docFile(d))) continue;
-		const res = await fetch(DOCS[d].text, {
+		const source = DOCS[d]!;
+		const res = await fetch(source.text, {
 			headers: { 'user-agent': USER_AGENT }
 		});
 		if (!res.ok) throw new Error(`${d}: HTTP ${res.status}`);
-		writeFileSync(docFile(d), await res.text());
+		const body = await res.text();
+		writeFileSync(docFile(d), source.html ? pageText(body) : body);
 		console.log(`  ↓ ${d}`);
 		await new Promise((r) => setTimeout(r, 2000));
 	}

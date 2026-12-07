@@ -382,6 +382,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.worldbank.org/en/research/commodity-markets'
 		})
 	},
+	'ers-wheat': {
+		id: 'ers-wheat',
+		name: 'USDA Economic Research Service, Wheat Data (all years), Table 1: the farm price of wheat',
+		url: 'https://www.ers.usda.gov/data-products/wheat-data',
+		license: 'Public domain (US government work)',
+		ref: ds({
+			author: 'USDA Economic Research Service',
+			title: 'Wheat data: all years',
+			detail:
+				'Table 1, Wheat: planted acreage, harvested acreage, production, yield, and farm price (from NASS)',
+			url: 'https://www.ers.usda.gov/data-products/wheat-data'
+		})
+	},
 	'uk-guinea-1717': {
 		id: 'uk-guinea-1717',
 		name: 'Royal Proclamation of 22 December 1717 (the guinea at 21 shillings)',
@@ -524,6 +537,23 @@ export const SOURCES: Record<string, Source> = {
 				'An English translation of the Edict on Maximum Prices, also known as the Price Edict of Diocletian',
 			detail: 'Version 2.1',
 			url: 'https://kark.uib.no/antikk/dias/priceedict.pdf',
+			retrieved: '2026-12-06'
+		}
+	},
+	'estiot-mairat-2012': {
+		id: 'estiot-mairat-2012',
+		name: 'Estiot and Mairat, "Monetary system", Roman Imperial Coinage V online (CNRS HiSoMA)',
+		url: 'https://ric.mom.fr/en/info/sysmon',
+		license:
+			'© Estiot, Mairat, CNRS HiSoMA 2012; weights and tariffs cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'Estiot, S., & Mairat, J.',
+			date: '2012',
+			title: 'Monetary system',
+			container: 'Roman Imperial Coinage V online (MER-RIC)',
+			detail: 'Summary of Estiot, BNCMER XII.1 (2004), pp. 39–48; English translation by R. Bland',
+			url: 'https://ric.mom.fr/en/info/sysmon',
 			retrieved: '2026-12-06'
 		}
 	},

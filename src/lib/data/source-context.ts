@@ -140,6 +140,12 @@ export const CONTEXT: Record<
 		context:
 			'The price of wheat in Southern England every harvest year from 1260 to 1914: to 1702 as Thorold Rogers gathered it from manor and college accounts, then B. R. Mitchell’s English averages, in grams of silver a litre in Allen and Unger’s open database. It prices wheat for the "in wheat" method in medieval years; one region’s wheat stands for the period’s prices.'
 	},
+	'ers-wheat': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'The price US farmers received for wheat, dollars a bushel, each marketing year from June, as USDA records it. It prices wheat for the "in wheat" method from 1915 to 1959, between England’s wheat and the World Bank’s, raised by 11.8%: wheat cost that much more at market than at the farm gate, measured against both over 1900–1914 and 1960–1974.'
+	},
 	'allen-unger-prices': {
 		group: 'prices',
 		tier: 'C',
@@ -228,7 +234,13 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Diocletian’s Edict on Maximum Prices of 301, in Kropff’s translation: a pound of refined silver at 6,000 denarii. By then the denarius was a unit of account, and the Edict’s bullion price is what one was worth in silver. Between 215 and 301 the denarius’s silver is estimated (an order of magnitude): most of its fall came in the 260s.'
+			'Diocletian’s Edict on Maximum Prices of 301, in Kropff’s translation: a pound of refined silver at 6,000 denarii. By then the denarius was a unit of account, and the Edict’s bullion price is what one was worth in silver.'
+	},
+	'estiot-mairat-2012': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Estiot and Mairat’s account of the Roman coinage from 238 to 301: the antoninianus, worth 2 denarii, fell from about 2.2 g of silver to under 0.1 g by 268; Aurelian’s coin of 274 held 5% of 4.03 g; by 294 it traded at 4 denarii. These give the denarius’s silver through the collapse; years between are estimated.'
 	},
 	'us-gold-reserve-1934': {
 		group: 'fx',

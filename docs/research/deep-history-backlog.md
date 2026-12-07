@@ -128,9 +128,14 @@ denarius_, so the names carry through even where no legal ratio does.
       Mitchell's averages, which match England's average prices (1745–64: 66 g of silver a hectolitre against
       about 63 g from 32s. a quarter). It joins Egypt's in `X-WHEAT`, so a pound of 1300 converts "in wheat"
       (≈ $212 of 2020; $211 by silver). Not used: Clark's "England" and Exeter wheat (10–20 times low) and the
-      Winchester series (a steady two-thirds of Mitchell's; another measure). Still open: 1915–1959.
-      "In wheat" is offered wherever a side is pinned before 1915 (`wheatEra`), but picked by itself only
-      before 1500, where no prices reach.
+      Winchester series (a steady two-thirds of Mitchell's; another measure). **1915–1959** (done
+      2026-12-06): the US farm price of wheat (USDA ERS Wheat Data, Table 1, public domain), raised 11.8%
+      (C): the farm gate was that much cheaper than English wheat over 1900–1914 (13.4%) and the World
+      Bank's export price over 1960–1974 (10.2%), so the series joins both without a jump. Wheat now runs
+      every year from 1260. "In wheat" is offered as a method only where a side is pinned before 1915
+      (`wheatEra`; decided 2026-12-06: a fifth method button folds the display options into the "Display"
+      menu on desktop, which years as common as 1950 shouldn't pay for), and picked by itself only before
+      1500, where no prices reach. Later years are still priced in wheat as the other side.
       **English prices 1209–1498** (`englishPrices`, done 2026-12-06): an index fitted to 22 of Clark's series
       (an item's level plus a year's, groups weighted towards food), chained to Clio Infra over 1499–1520.
       Checked against Clark's own index (Bank of England A47, validation only): within 7% by decade from 1330
@@ -185,9 +190,12 @@ denarius_, so the names carry through even where no legal ratio does.
       Diocletian's reform (294) and the **denarius communis** as unit of account. Started 2026-12-06: the
       denarius's silver at 215 from Caracalla's antoninianus (2 denarii, 5.11 g of about 50%: 1.28 g a
       denarius, C, Marussi et al. 2022 p. 2), replacing Wikipedia's "3 g of 5% by 300" (a coin's metal, not
-      the unit's worth). 215–301 is estimated between the points (E). Open: the 260s collapse and 274
-      (Estiot's chart and Aurelian's XXI need weights from a checkable source); after 301, the denarius in
-      Egypt's talents (late-roman.md Table 3a; 1 T = 1,500 den is an assumption).
+      the unit's worth). The collapse and the reforms from Estiot and Mairat's text (RIC V online, quotes
+      checked against the cached page; the citation checker now reads web pages as text): 238, about 2.2 g
+      in an antoninianus of 2 denarii (1.1 g, C); 268, under 0.1 g (0.05 g, an upper bound, D); 274,
+      Aurelian's 4.03 g at 5% for 2 denarii (0.10 g, C); 294, the same coin at 4 denarii (0.05 g, C). Years
+      between are estimated (E). Not used: Estiot's chart readings for 244–266 (no text to quote). Open:
+      after 301, the denarius in Egypt's talents (late-roman.md Table 3a; 1 T = 1,500 den is an assumption).
 - [ ] **Diocletian's Edict on Maximum Prices (301)**: hundreds of prices in denarii, and the currency edict
       that doubled face values the same year. The best single price list of antiquity. Started 2026-12-06:
       its pound of refined silver at 6,000 denarii (Kropff p. 58; a pound of 328.9 g) ends the denarius,

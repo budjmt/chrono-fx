@@ -88,7 +88,11 @@ export const isAutomatic = (m: MethodChoice): m is 'accurate' | 'supported' =>
 const DEEP_BEFORE: Year = 1500;
 const isDeep = (sides: { from: { pin?: Period }; to: { pin?: Period } }) =>
 	[sides.from.pin, sides.to.pin].some((p) => p && p.year < DEEP_BEFORE);
-/** Wheat prices run every year to 1914 (then again from 1960): offered as a measure until then. */
+/**
+ * Wheat prices run every year from 1260, but "In wheat" is offered only for a side pinned before
+ * 1915: a fifth method button folds the display options into a menu, which years as common as
+ * 1950 shouldn't pay for. Later years are still priced in wheat as the other side.
+ */
 const WHEAT_BEFORE: Year = 1915;
 
 export interface ConverterInit {
@@ -393,7 +397,7 @@ export class ConverterState {
 		return isDeep({ from: { pin: this.pin('from') }, to: { pin: this.pin('to') } });
 	}
 
-	/** A side pinned before 1915, while yearly wheat prices run: "In wheat" is offered. */
+	/** A side pinned before 1915: "In wheat" is offered. */
 	get wheatEra(): boolean {
 		return [this.pin('from'), this.pin('to')].some((p) => p && p.year < WHEAT_BEFORE);
 	}

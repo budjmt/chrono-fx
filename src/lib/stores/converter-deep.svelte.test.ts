@@ -47,7 +47,7 @@ describe('which methods give a result before 1500', () => {
 	});
 });
 
-describe('"In wheat" after 1500, while yearly wheat prices run (to 1914)', () => {
+describe('"In wheat" after 1500, for years before 1915', () => {
 	it('is offered for 1900, but not picked over prices', () => {
 		const s = make('from=USD&fromYear=1900&to=USD');
 		expect(s.wheatEra).toBe(true);
@@ -57,8 +57,10 @@ describe('"In wheat" after 1500, while yearly wheat prices run (to 1914)', () =>
 		expect(s.gives('labour')).toBe(true); // not worked out: days of work isn't offered
 	});
 
-	it('is not offered from 1915, where the yearly prices stop', () => {
+	it('is not offered from 1915, though wheat is priced then (US farm prices)', () => {
 		expect(make('from=USD&fromYear=1930&to=USD').wheatEra).toBe(false);
+		// Chosen through a link, it still gives a result.
+		expect(make('from=USD&fromYear=1930&to=USD&method=wheat').result.ok).toBe(true);
 	});
 
 	it('gives a result in wheat for 1900 when chosen', () => {

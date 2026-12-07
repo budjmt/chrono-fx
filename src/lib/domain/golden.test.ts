@@ -1042,10 +1042,32 @@ describe('golden: by weight of metal (M5)', () => {
 	it('rates the debasement between two cited standards an order of magnitude (E)', () => {
 		const d = run(1, 'X-DENARIUS', 250, 'USD', 2020, 'metal');
 		expect(d.ok && d.tier).toBe('E');
-		// Between 1.28 g (215, Caracalla's antoninianus) and 0.055 g (301, the Edict).
+		// Between 1.1 g (238) and under 0.05 g (268), Estiot and Mairat.
 		const g = amount(run(1, 'X-DENARIUS', 250, 'XAG', 250, 'cti')) * 31.1034768;
-		expect(g).toBeGreaterThan(0.055);
-		expect(g).toBeLessThan(1.28);
+		expect(g).toBeGreaterThan(0.05);
+		expect(g).toBeLessThan(1.1);
+	});
+
+	it('follows the collapse and Aurelian’s reform through the coins worth 2 denarii', () => {
+		const grams = (year: number) =>
+			amount(run(1, 'X-DENARIUS', year, 'XAG', year, 'cti')) * 31.1034768;
+		const tier = (year: number) => {
+			const r = run(1, 'X-DENARIUS', year, 'XAG', year, 'cti');
+			return r.ok ? r.tier : undefined;
+		};
+		// 238: about 2.2 g of silver in an antoninianus of 2 denarii (C).
+		near(grams(238), 1.1, 1e-3);
+		expect(tier(238)).toBe('C');
+		// 268: less than 0.1 g a coin, an upper bound (D).
+		near(grams(268), 0.05, 1e-3);
+		expect(tier(268)).toBe('D');
+		// 274: the aurelianus, 4.03 g at 5%, at 2 denarii; 294: traded at 4 (C).
+		near(grams(274), (4.03 * 0.05) / 2, 1e-3);
+		near(grams(294), (4.03 * 0.05) / 4, 1e-3);
+		expect([tier(274), tier(294)]).toEqual(['C', 'C']);
+		// The reform raised the denarius's silver; the market wore it down again.
+		expect(grams(274)).toBeGreaterThan(grams(268));
+		expect(grams(294)).toBeLessThan(grams(274));
 	});
 
 	it('ends with the Edict on Maximum Prices: 6,000 denarii a pound of silver', () => {
@@ -1109,9 +1131,8 @@ describe('golden: in wheat (M5)', () => {
 		expect(sold && sold.operation === 'fx' && sold.period !== 'current').toBe(true);
 	});
 
-	it('has no wheat price between late antiquity and 1260, nor between 1914 and 1960', () => {
+	it('has no wheat price between late antiquity and 1260', () => {
 		expect(run(1, 'X-WHEAT', 1200, 'USD', 2020, 'cti').ok).toBe(false);
-		expect(run(1, 'USD', 1930, 'USD', 2020, 'wheat').ok).toBe(false);
 	});
 });
 
@@ -1252,7 +1273,7 @@ describe('golden: wheat in medieval England (M5)', () => {
 		expect(run(1, 'XAG', 1000, 'X-WHEAT', 1000, 'cti').ok).toBe(false);
 	});
 
-	it('continues with Mitchell’s averages to 1914, then nothing until the World Bank’s 1960', () => {
+	it('continues with Mitchell’s averages to 1914', () => {
 		// 1750 itself is a cheap year; around it, about 32s. a quarter at 0.464 g a penny and
 		// 2.82 hl a quarter is about 63 g a hectolitre, and Mitchell's 1745–1764 average is 66 g.
 		near(31.1034768 / HL_PER_OZ(1750), 54.5, 5e-3);
@@ -1264,7 +1285,6 @@ describe('golden: wheat in medieval England (M5)', () => {
 		near(mean(1745, 1764), 66, 0.05);
 		// 1914: 34s. 11d. a quarter, at 1914's silver (a penny about 1.15 g): about 165 g.
 		near(31.1034768 / HL_PER_OZ(1914), 164.1, 5e-3);
-		expect(run(1, 'XAG', 1930, 'X-WHEAT', 1930, 'cti').ok).toBe(false);
 	});
 
 	it('buys and sells a medieval pound’s wheat', () => {
@@ -1275,6 +1295,69 @@ describe('golden: wheat in medieval England (M5)', () => {
 		const hl = amount(run(1, 'GBP', 1300, 'X-WHEAT', 1300, 'cti'));
 		expect(hl).toBeGreaterThan(1);
 		expect(hl).toBeLessThan(30);
+	});
+});
+
+describe('golden: wheat 1915–1959 from US farm prices (M5)', () => {
+	const HL_PER_USD = (year: number) => amount(run(1, 'USD', year, 'X-WHEAT', year, 'cti'));
+	const BUSHEL_HL = (2150.42 * 2.54 ** 3) / 100000;
+	const geomean = (xs: number[]) => Math.exp(xs.reduce((a, x) => a + Math.log(x), 0) / xs.length);
+	const years = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+	/** ERS Wheat Data, Table 1: the all-wheat farm price, dollars a bushel. */
+	const FARM: Record<number, number> = {
+		1900: 0.621,
+		1901: 0.631,
+		1902: 0.63,
+		1903: 0.693,
+		1904: 0.926,
+		1905: 0.747,
+		1906: 0.66,
+		1907: 0.866,
+		1908: 0.967,
+		1909: 0.986,
+		1910: 0.906,
+		1911: 0.865,
+		1912: 0.798,
+		1913: 0.789,
+		1914: 0.971,
+		1915: 0.956,
+		1932: 0.375,
+		1945: 1.49,
+		1959: 1.76,
+		1960: 1.74,
+		1961: 1.83,
+		1962: 2.04,
+		1963: 1.85,
+		1964: 1.37,
+		1965: 1.35,
+		1966: 1.63,
+		1967: 1.39,
+		1968: 1.24,
+		1969: 1.25,
+		1970: 1.33,
+		1971: 1.34,
+		1972: 1.76,
+		1973: 3.95,
+		1974: 4.09
+	};
+
+	it('prices each year at the farm price, raised 11.8% to market prices (C)', () => {
+		for (const y of [1915, 1932, 1945, 1959]) {
+			near(HL_PER_USD(y), BUSHEL_HL / FARM[y]! / 1.118, 1e-4);
+			expect(run(1, 'USD', y, 'X-WHEAT', y, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		}
+		expect(run(1, 'USD', 1930, 'USD', 2020, 'wheat').ok).toBe(true);
+	});
+
+	it('is 11.8% cheaper at the farm than England’s wheat before and the World Bank’s after', () => {
+		// The farm price against each neighbour: hectolitres a dollar bought at the farm, over
+		// those the neighbour's price bought. Its geometric mean over both overlaps is the 1.118.
+		const farm = (y: number) => BUSHEL_HL / FARM[y]!;
+		const before = years(1900, 1914).map((y) => farm(y) / HL_PER_USD(y));
+		const after = years(1960, 1974).map((y) => farm(y) / HL_PER_USD(y));
+		near(geomean(before), 1.134, 0.01);
+		near(geomean(after), 1.102, 0.01);
+		near(geomean([...before, ...after]), 1.118, 0.005);
 	});
 });
 

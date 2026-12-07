@@ -10,7 +10,7 @@
  */
 import { englishWheat } from './allen-unger.js';
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, wiki, type Citation } from '../cite.js';
+import { book, citeText, doc, wiki, type Citation } from '../cite.js';
 import { pinkSheetYearly, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
 import { readSheets } from './xlsx.js';
@@ -105,6 +105,56 @@ export async function wheatRatios(): Promise<BullionRatio[]> {
 			tier: 'A',
 			note: `US hard red winter wheat, the average of the year’s monthly prices by the tonne (World Bank), at ${KG_PER_HECTOLITRE.toFixed(2)} kg a hectolitre. ${citeText(BUSHEL_CITE)}`
 		});
+	return [...out, ...(await usFarmWheat())];
+}
+
+/** USDA's wheat yearbook tables (ERS "Wheat Data", all years), a US government work. */
+export const ERS_WHEAT_URL = 'https://www.ers.usda.gov/media/5706/wheat-data-all-years.xlsx';
+/** The years US farm prices fill, between England's wheat (to 1914) and the World Bank's (1960). */
+const US_FARM_YEARS: [Year, Year] = [1915, 1959];
+/**
+ * How much dearer wheat was where the series on either side were priced than at the US farm gate:
+ * the geometric mean, over 1900–1914 and 1960–1974, of the hectolitres a dollar bought at the
+ * farm against in Southern England (1.134) and at the Gulf ports (1.102). The golden tests
+ * measure it again from the built data.
+ */
+export const US_FARM_DISCOUNT = 1.118;
+
+/**
+ * Wheat 1915–1959: the US season-average price received by farmers, dollars a bushel (ERS Wheat
+ * Data, Table 1, from NASS), for the marketing year starting in June of each year. Raised by the
+ * farm gate's discount, so it joins the market prices either side; rated C for that.
+ */
+async function usFarmWheat(): Promise<BullionRatio[]> {
+	const sheets = readSheets(await cached('ers-wheat-data-all-years.xlsx', ERS_WHEAT_URL), 60);
+	const table = sheets.find((s) => String(s[0]?.A ?? '').startsWith('Table 1-Wheat'));
+	if (!table) throw new Error('ERS wheat data: no Table 1');
+	const head = table[1] ?? {};
+	if (
+		!String(head.G ?? '').includes('farm price') ||
+		!String(head.G).includes('dollars per bushel')
+	)
+		throw new Error(`ERS wheat data: Table 1's price column has moved (${String(head.G)})`);
+	const hlPerBushel = BUSHEL_LITRES / 100;
+	const out: BullionRatio[] = [];
+	for (const r of table) {
+		if (r.A !== 'All wheat') continue;
+		const year = Number(String(r.B).slice(0, 4));
+		const perBushel = Number(r.G);
+		if (year < US_FARM_YEARS[0] || year > US_FARM_YEARS[1] || !(perBushel > 0)) continue;
+		out.push({
+			id: 'X-WHEAT',
+			to: 'USD',
+			year,
+			ratio: hlPerBushel / perBushel / US_FARM_DISCOUNT,
+			source: 'ers-wheat',
+			tier: 'C',
+			note: `US farm price of wheat, $${perBushel} a bushel in the marketing year ${r.B} (USDA), raised ${Math.round((US_FARM_DISCOUNT - 1) * 100)}% to market prices, at ${BUSHEL_LITRES.toFixed(3)} litres a bushel. ${citeText(BUSHEL_CITE)}`
+		});
+	}
+	const years = out.length;
+	if (years !== US_FARM_YEARS[1] - US_FARM_YEARS[0] + 1)
+		throw new Error(`ERS wheat data: ${years} years of farm prices for 1915–1959`);
 	return out;
 }
 
@@ -235,6 +285,8 @@ export function wageRatios(through: number): BullionRatio[] {
 }
 
 const DENARIUS = 'Denarius';
+/** Estiot and Mairat's "Monetary system" in RIC V online: the coinage of 238–301. */
+const ESTIOT = 'estiot-mairat-2012';
 
 /** The denarius's start: its introduction shortly before 211 BCE. */
 export const DENARIUS_CITE = wiki(DENARIUS, [
@@ -380,6 +432,62 @@ const STANDARDS: Standard[] = [
 			])
 		],
 		source: 'marussi-2022'
+	},
+	// The collapse and the reforms, from Estiot and Mairat's summary of the coinage: the
+	// antoninianus at its tariff of 2 denarii, then Aurelian's coin, at 2 denarii and at market.
+	{
+		years: [238, 238],
+		grams: 2.2 / 2,
+		tier: 'C',
+		how: 'The antoninianus, struck again from 238 and still worth 2 denarii, held about 2.2 g of silver: about 1.1 g a denarius.',
+		cites: [
+			doc(ESTIOT, [
+				'which was temporarily abandoned before being reintroduced in 238',
+				'but was worth 2 denarii',
+				'In thirty years, the weight of silver in the antoninianus dropped from roughly 2.2 g to less than 0.1 g.'
+			])
+		],
+		source: 'estiot-mairat-2012'
+	},
+	{
+		// "Less than 0.1 g" a coin: an upper bound only.
+		years: [268, 268],
+		grams: 0.1 / 2,
+		tier: 'D',
+		how: 'By 268 the antoninianus held less than 0.1 g of silver: at most 0.05 g a denarius, at its tariff of 2.',
+		cites: [
+			doc(ESTIOT, [
+				'Between 238 and 268, the antoninianus underwent a sharp depreciation',
+				'In thirty years, the weight of silver in the antoninianus dropped from roughly 2.2 g to less than 0.1 g.'
+			])
+		],
+		source: 'estiot-mairat-2012'
+	},
+	{
+		years: [274, 274],
+		grams: (4.03 * 0.05) / 2,
+		tier: 'C',
+		how: 'Aurelian’s reform (274): the aurelianus of 4.03 g at a guaranteed 5% silver, valued at 2 denarii: about 0.1 g of silver a denarius.',
+		cites: [
+			doc(ESTIOT, [
+				'a theoretical weight of 4.03 g',
+				'Its silver content was guaranteed at 5%',
+				'which was valued at two denarii as under Caracalla'
+			])
+		],
+		source: 'estiot-mairat-2012'
+	},
+	{
+		years: [294, 294],
+		grams: (4.03 * 0.05) / 4,
+		tier: 'C',
+		how: 'By 294 the aurelianus traded at 4 denarii, above its face value: about 0.05 g of silver a denarius.',
+		cites: [
+			doc(ESTIOT, [
+				'the aurelianus was certainly traded by the public above its face value, to rapidly reach 4 denarii, its value in 294'
+			])
+		],
+		source: 'estiot-mairat-2012'
 	},
 	{
 		// The Edict on Maximum Prices, late 301: a Roman pound of 328.9 g for 6,000 denarii.
