@@ -1344,6 +1344,31 @@ describe('golden: the English penny before 1209 (M5)', () => {
 	});
 });
 
+describe('golden: the livre tournois, 1258–1513 (M5)', () => {
+	const OZ = 31.1034768;
+	const grams = (year: number) => amount(run(1, 'X-LIVRE', year, 'XAG', year, 'cti')) * OZ;
+
+	it('starts at Saint Louis’s 80 g of silver, near Wikipedia’s figure for 1266', () => {
+		// Wailly's Table IV: 17.8487 francs of 4.5 g; Wikipedia: the gros tournois of 4.044 g fine
+		// was a sou, so a livre of 20 sous is 80.88 g (at legal rather than tolerance fineness).
+		near(grams(1266), 17.8487 * 4.5, 0.01);
+		expect(Math.abs(grams(1266) / 80.88 - 1)).toBeLessThan(0.01);
+		expect(run(1, 'X-LIVRE', 1266, 'XAG', 1266, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+	});
+
+	it('falls through Philip IV’s debasement, the 1350s and the civil war of 1417–1422', () => {
+		expect(grams(1305)).toBeLessThan(grams(1290) / 2.5);
+		expect(grams(1420)).toBeLessThan(10);
+		expect(run(1, 'X-LIVRE', 1420, 'XAG', 1420, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		near(grams(1500), (17.8487 * 4.5 * (11 + 487 / 715)) / (45 + 261 / 455), 0.01);
+		expect(run(1, 'X-LIVRE', 1514, 'XAG', 1514, 'cti').ok).toBe(false);
+	});
+
+	it('goes by weight of silver to today', () => {
+		expect(run(1, 'X-LIVRE', 1400, 'USD', 2020, 'metal').ok).toBe(true);
+	});
+});
+
 describe('golden: silver 1912–1959 and gold:silver before 1837 (M5)', () => {
 	it('prices silver at the Mint’s New York averages, 1912–1959', () => {
 		// Annual Report of the Director of the Mint, 1950, p. 72 (1912–1949); 1961, p. 37.

@@ -572,6 +572,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/feudalenglandhis00rounuoft'
 		}
 	},
+	'wailly-1857': {
+		id: 'wailly-1857',
+		name: 'Wailly, Mémoire sur les variations de la livre tournois (its silver, 1258–1513)',
+		url: 'https://archive.org/details/MemoireSurLesVariationsDeLaLivreTournoisDepuisLeRegneDeSaint-louis',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Wailly, N. de',
+			date: '1857',
+			title:
+				'Mémoire sur les variations de la livre tournois depuis le règne de saint Louis jusqu’à l’établissement de la monnaie décimale',
+			publisher: 'Imprimerie impériale',
+			url: 'https://archive.org/details/MemoireSurLesVariationsDeLaLivreTournoisDepuisLeRegneDeSaint-louis'
+		}
+	},
 	'devroey-2015': {
 		id: 'devroey-2015',
 		name: 'Devroey, Carolingian coinage and markets (the denier’s weight and silver, 675–877)',

@@ -316,6 +316,14 @@ export const BOOKS = {
 		file: '.cache/books/allen-2005.pdf',
 		offset: -226
 	},
+	// Google's scan, for its text layer (Table V's rows are in sources/wailly-1857.txt).
+	'wailly-1857': {
+		citation:
+			'Wailly, N. de (1857). Mémoire sur les variations de la livre tournois depuis le règne de saint Louis jusqu’à l’établissement de la monnaie décimale. Imprimerie impériale',
+		url: 'https://archive.org/details/bub_gb_FOUZAAAAYAAJ',
+		file: '.cache/books/wailly-1857.pdf',
+		offset: 8
+	},
 	'devroey-2015': {
 		citation:
 			'Devroey, J.-P. (2015). Activité monétaire, marchés et politique à l’âge des empereurs carolingiens. Revue belge de numismatique et de sigillographie, 161, 177–232',

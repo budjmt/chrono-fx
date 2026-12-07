@@ -13,6 +13,7 @@ import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, wiki, type Citation } from '../cite.js';
 import { pinkSheetYearly, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
+import { LAST, livreAnchors, WAILLY_CITES } from './wailly.js';
 import { readSheets } from './xlsx.js';
 
 /** Years apart two points may be and still be joined (E): the denarius's debasement of 100–300 CE. */
@@ -107,6 +108,32 @@ export const ANCIENT: Currency[] = [
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Penny (English coin)'
+	},
+	{
+		id: 'X-LIVRE',
+		name: 'French livre tournois',
+		aliases: [
+			'livre',
+			'livre tournois',
+			'livres',
+			'denier tournois',
+			'sou',
+			'sol',
+			'Kingdom of France',
+			'France',
+			'Saint Louis',
+			'Philip IV'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Wailly's tables from Saint Louis's coinage; his silver standards run on past 1513, but
+		// only to here are they transcribed (sources/wailly-1857.txt).
+		validFrom: 1258,
+		validTo: LAST,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Livre tournois'
 	},
 	// The good method 'wheat' keeps (convert.ts WHEAT): what money would buy, measured in bread.
 	{
@@ -1244,6 +1271,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-SOLIDUS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
 	{ id: 'X-DENIER', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
 	{ id: 'X-PENNY', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
+	{ id: 'X-LIVRE', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
 	{
 		id: 'XAU',
 		hub: 'XAG',
@@ -1278,6 +1306,7 @@ export const ANCIENT_CITES = [
 	...TALENT_CITES.map((cite) => ({ label: 'ANCIENT X-DENARIUS after 301 (a talent)', cite })),
 	{ label: 'ANCIENT X-WAGE 301 (the Edict)', cite: EDICT_WAGE_CITE },
 	{ label: 'ANCIENT X-DENIER', cite: DEVROEY_SPAN },
+	...WAILLY_CITES.map((cite) => ({ label: 'ANCIENT X-LIVRE (Wailly)', cite })),
 	...DENIER_STANDARDS.flatMap((s) =>
 		s.cites.map((cite) => ({ label: `ANCIENT X-DENIER ${s.years.join('–')}`, cite }))
 	),

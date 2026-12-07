@@ -278,6 +278,12 @@ export const CONTEXT: Record<
 		context:
 			'Soldiers’ pay in England from the Pipe Rolls of the 1160s: a serjeant a penny a day, a knight eight pence. A soldier’s wage stands in for a day of unskilled work: rated D.'
 	},
+	'wailly-1857': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The livre tournois in silver from Saint Louis to 1513: the legal standard of France’s silver coins at each change, from Wailly’s tables of 1857, in grams of silver by his own conversion (a decimal franc of 4.5 g), averaged over each year. Transcribed from the page images and checked by eye, as the scan’s text can’t be read there. Rated B; C where Wailly calculated a standard himself, and in 1352–1360 and 1417–1438, when standards changed every few months.'
+	},
 	'devroey-2015': {
 		group: 'fx',
 		tier: 'C',

@@ -185,6 +185,13 @@ denarius_, so the names carry through even where no legal ratio does.
       need a gold:silver ratio for 800–1070 (Pîtres gives a legal 1:12 for 864 only), or wheat by region.
 - [ ] **Links:** to the English penny (Offa followed the Frankish model) and to the French denier, and so the
       **livre tournois** (2.6) and the Italian lira. By silver, not by law.
+- [x] **Livre tournois, 1258–1513:** done 2026-12-06 (`X-LIVRE`, `sources/wailly.ts`). Wailly 1857, Table V's silver
+      pied at each change (229 rows, pp. 222–225), transcribed from the page images into
+      `sources/wailly-1857.txt` and checked by eye by the user (11 rows corrected); grams = Table IV's 17.374436744
+      francs at pied 12 × 12 ÷ pied × 4.5 g (Table IV quote page-checked, p. 204), averaged over each year. B, C where
+      Wailly calculated a pied or in 1352–1360 and 1417–1438. 80.3 g in 1258 (Wikipedia's 80.88 g is at legal
+      fineness), 6.6 g in 1420, 20.6 g in 1500. Not used: Allen–Unger's French rows (wrong, `m5/frankish.md`).
+      Left: Wailly's later tables, 1514–1795, to the franc germinal (1 franc = 1 livre 3 deniers); a price series.
 
 ### 2.5 Late Roman and early Byzantine gold, 309–c. 700
 
