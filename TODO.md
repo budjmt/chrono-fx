@@ -1,6 +1,6 @@
 # TODO
 
-Remaining work, by milestone. Requirement IDs and § numbers refer to [docs/spec.md](docs/spec.md). Data gaps are tracked in more detail in [docs/research/data-backlog.md](docs/research/data-backlog.md) and [docs/research/deep-history-backlog.md](docs/research/deep-history-backlog.md).
+Remaining work, by milestone. Requirement IDs and § numbers refer to [docs/spec.md](docs/spec.md). Data gaps are tracked in more detail in [docs/research/data-backlog.md](docs/research/data-backlog.md) and [docs/research/deep-history-backlog.md](docs/research/deep-history-backlog.md). Research tasks drawn from them, with IDs, are in [docs/research/BACKLOG.md](docs/research/BACKLOG.md).
 
 ## M4: Offline, polish, resilience
 

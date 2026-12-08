@@ -4,7 +4,8 @@ How to find, check, cite and record the data behind this converter: exchange rat
 currency changes (lineage), symbols, flags and pictures. It applies to anyone adding or correcting
 data, people and AI agents alike. The rules it puts into practice are in the spec, §6.3 (data
 governance and reliability); open work is in [data-backlog.md](data-backlog.md); what each source
-is and what has been done with it is in [m0-data-sources.md](m0-data-sources.md).
+is and what has been done with it is in [m0-data-sources.md](m0-data-sources.md). How AI agents divide and hand over research work is in
+[PROTOCOL.md](PROTOCOL.md).
 
 ## The rules in brief
 

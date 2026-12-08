@@ -86,3 +86,4 @@ Each push to `main` runs CI (lint, type-check, unit, build, e2e) and then deploy
 - [TODO.md](TODO.md): remaining work
 - [docs/m6-spec.md](docs/m6-spec.md): sub-units and high-inflation detail
 - [docs/research/](docs/research/): data source research, sourcing guide and backlogs
+- [AGENTS.md](AGENTS.md) and [docs/research/PROTOCOL.md](docs/research/PROTOCOL.md): how AI agents share research work; tasks in [docs/research/BACKLOG.md](docs/research/BACKLOG.md)
