@@ -861,6 +861,17 @@ P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §6,
 
 **Closed 2026-12-10 by Claude Code, as the user decided** (commit `R-013, …: …`): no ryō link. The 1871 law, Ueda's tables and the Bank of Japan's redemption prices were verified, but 1:1 holds only for accounts (a Keichō koban redeemed at 10.06 yen), and Ueda's standards are documented, not reconstructed. No production change.
 
+**Reopened and integrated 2026-12-10 by Claude Code, as the user asked** (commit `R-038: …`): the ryō is in the
+catalog (`X-XRY`, 1601–1871), converted by the gold in its koban, recoinage by recoinage: Keichō 1601 (4.76 monme at
+84.3–86.8%), Genroku 1695 (57.4%), Hōei 1710 (2.5 monme, 84.3%), Kyōhō 1714 (86.8%), Genbun 1736 (3.5 monme,
+65.7%), Bunsei 1819 (56.4%), Tenpō 1837 (3 monme, 56.8%), Ansei 1859 (2.4 monme) and Man'en 1860 (0.88 monme), from
+Japanese Wikipedia's list of issues (CC BY-SA), which agrees with Ueda's Table A-1 issue by issue; Ueda stays
+check-only. A monme is 3.75 g (its Meiji value). Tier C: older koban circulated beside newer ones at their own
+prices, and the silver in the alloy is left out. The 1871 one-for-one link to the yen is shown but not converted
+through (`informational`), citing the old coins' exchange by metal content. Amounts can be entered in bu and shu
+(1 ryō = 4 bu = 16 shu, Wikipedia "Tokugawa coinage"). Still open: the silver monme and copper mon, which floated
+against gold; the Osaka rice prices (Kimura's source, Kobe's rights).
+
 - **Question:** The ryō links to the yen at 1:1 (New Currency Act, 1871), a legal link worth having. But
   Allen–Unger's "Osaka Ryo" of 12.9 g in 1600 can't be grams of silver a ryō, against Wikipedia's official 50 monme
   (about 187 g). What is Allen–Unger's unit, and what is the ryō's silver (or gold) content by period, 1601–1871?

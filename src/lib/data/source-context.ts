@@ -236,6 +236,12 @@ export const CONTEXT: Record<
 		context:
 			'The guilder’s first figure: the gulden of 1434, 20 stuivers, at 32.6 g of silver, within 0.6% of the 32.4 g Allen and Unger’s data gives from 1450; the years between are estimated.'
 	},
+	'jawiki-koban': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Japanese ryō by the gold in its koban, from Japanese Wikipedia’s list of issues (legal weights and gold content, agreeing with Ueda’s 1993 table): 15.05–15.49 g from 1601, 10.25 g from 1695, 7.90 g from 1710, 15.49 g from 1714, 8.62 g from 1736, 7.40 g from 1819, 6.39 g from 1837, 5.11 g in 1859 and 1.88 g from 1860. Older coins circulated beside newer ones at their own prices, and the silver in the alloy is left out.'
+	},
 	'dewiki-rhgulden': {
 		group: 'fx',
 		tier: 'C',

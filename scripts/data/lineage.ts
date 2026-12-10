@@ -31,6 +31,10 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	],
 	['Spanish dollar', 'it remained legal tender in the United States until the Coinage Act of 1857'],
 	['Coinage Act of 1792', 'the value of a Spanish milled dollar as the same is now current'],
+	[
+		'Ryō (Japanese coin)',
+		'On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.'
+	],
 	['Solidus (coin)', 'the solidus was worth 275,000 increasingly debased denarii'],
 	['Hyperpyron', 'introduced a new gold coin, the hyperpyron'],
 	['Venetian lira', 'Gold Zecchino (or sequin, ducat; also in multiples): 22 lire'],
@@ -298,6 +302,14 @@ export const LINEAGE_CITES: { label: string; cite: Citation }[] = [
 		cite: doc(
 			'bog-evolution',
 			'was introduced on 17th February, 1967 to replace the 1965 cedi at a rate of ¢ 1.20=N¢ 1.00'
+		)
+	},
+	// Quoted in the X-XRY → JPY note (R-038).
+	{
+		label: 'X-XRY → JPY (note)',
+		cite: doc(
+			'jawiki-koban',
+			'それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された'
 		)
 	}
 ];
@@ -913,6 +925,11 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XSD', 'MXP', '1822', 1, 'B', {
 		...WIKI('Spanish dollar', '2026-12-07'),
 		note: 'Mexico’s peso carried the Spanish dollar on at par: “Following independence in 1821, Mexican coinage of silver reales and gold escudos followed that of Spanish lines”.'
+	}),
+	link('X-XRY', 'JPY', '1871-06-27', 1, 'B', {
+		...WIKI('Ryō (Japanese coin)', '2026-12-10'),
+		informational: true,
+		note: 'The yen replaced the ryō by name, for accounts: “On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.” Old coins were exchanged for the new by the gold and silver in each (Japanese Wikipedia, “Koban” (小判): “それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された”), so the app converts the ryō by the gold in its koban, not through this link.'
 	}),
 	link('X-XSD', 'USD', '1792', 1, 'B', {
 		...WIKI('Coinage Act of 1792', '2026-12-07'),

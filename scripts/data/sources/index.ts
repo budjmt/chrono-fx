@@ -833,6 +833,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'jawiki-koban': {
+		id: 'jawiki-koban',
+		name: 'Wikipedia (Japanese) — Koban, 小判 (its issues, 1601–1860)',
+		url: 'https://ja.wikipedia.org/wiki/%E5%B0%8F%E5%88%A4',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: '小判 (Koban)',
+			container: 'Wikipedia (Japanese)',
+			url: 'https://ja.wikipedia.org/wiki/%E5%B0%8F%E5%88%A4',
+			retrieved: '2026-12-10'
+		}
+	},
 	'dewiki-rhgulden': {
 		id: 'dewiki-rhgulden',
 		name: 'Wikipedia (Deutsch) — Rheinischer Gulden (its standards, 1354–1559)',

@@ -114,6 +114,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://nautilus.org/publications/books/dprkbb/economy/dprk-briefing-book-tables-of-modern-monetary-systems-asia/',
 		html: true
 	},
+	// The koban's issues (R-038).
+	'jawiki-koban': {
+		citation: 'Wikipedia (Japanese), “Koban” (小判)',
+		url: 'https://ja.wikipedia.org/wiki/%E5%B0%8F%E5%88%A4',
+		text: 'https://ja.wikipedia.org/w/index.php?title=%E5%B0%8F%E5%88%A4&action=render',
+		html: true
+	},
 	'dewiki-rheinischer-gulden': {
 		citation: 'Wikipedia (Deutsch), „Rheinischer Gulden“',
 		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',

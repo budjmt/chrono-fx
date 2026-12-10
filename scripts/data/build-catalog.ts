@@ -562,7 +562,9 @@ export function buildCatalog(): Catalog {
 					? 'lsd'
 					: p.subdivision.endsWith('piastres')
 						? 'piastres'
-						: 'annas',
+						: p.subdivision.endsWith('shu')
+							? 'ryo'
+							: 'annas',
 				subdivision: p.subdivision,
 				citation: p.cite.citation,
 				url: p.cite.url

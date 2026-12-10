@@ -331,6 +331,31 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ducat'
 	},
 	{
+		id: 'X-XRY',
+		name: 'Japanese ryō',
+		aliases: [
+			'ryō',
+			'ryo',
+			'ryou',
+			'両',
+			'koban',
+			'小判',
+			'Tokugawa',
+			'Edo',
+			'Edo period',
+			'Japan'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The Tokugawa gold ryō, from the Keichō koban of 1601 until the yen replaced it in 1871 (R-038).
+		validFrom: 1601,
+		validTo: 1871,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Ryō (Japanese coin)'
+	},
+	{
 		id: 'X-XSD',
 		name: 'Spanish dollar (piece of eight)',
 		aliases: [
@@ -1817,6 +1842,68 @@ const DUCAT_STANDARDS: Standard[] = [
 		source: 'wiki-ducat'
 	}
 ];
+/**
+ * The ryō by the koban, its one-ryō gold coin (R-038). Each recoinage's legal weight and gold
+ * content, from Japanese Wikipedia's list (after the Ōkurashō's 1875 tables and contemporary
+ * records); Ueda (1993, Table A-1) gives the same to rounding. A monme is taken as 3.75 g, its
+ * Meiji value. Each issue holds from its year until the next, though older koban circulated beside
+ * newer ones at their own prices, so C. Silver, 13–43% of the alloy, is left out.
+ */
+const MONME = 3.75;
+const JA_KOBAN = (quote: string) => doc('jawiki-koban', quote);
+const MONME_CITE = wiki(
+	'Momme (unit)',
+	'Since the Meiji era 1 momme has been reformed to equal exactly 3.75 grams in SI units.'
+);
+function koban(
+	years: [Year, Year],
+	name: string,
+	monme: number,
+	gold: number | [number, number],
+	quote: string
+): Standard {
+	const [lo, hi] = typeof gold === 'number' ? [gold, gold] : gold;
+	const g = (pct: number) => (monme * MONME * pct) / 100;
+	const range = lo === hi ? `${lo}%` : `${lo}–${hi}%`;
+	return {
+		years,
+		grams: (g(lo) + g(hi)) / 2,
+		...(lo === hi ? {} : { low: g(lo), high: g(hi) }),
+		tier: 'C',
+		how: `The ${name} koban, one ryō: ${monme} monme (${(monme * MONME).toFixed(2)} g) at ${range} gold, ${lo === hi ? `${g(lo).toFixed(2)} g` : `${g(lo).toFixed(2)}–${g(hi).toFixed(2)} g`} of gold. Older koban still passed at their own prices.`,
+		cites: [JA_KOBAN(quote), MONME_CITE],
+		source: 'jawiki-koban'
+	};
+}
+const RYO_STANDARDS: Standard[] = [
+	koban(
+		[1601, 1694],
+		'Keichō',
+		4.76,
+		[84.3, 86.8],
+		'（慶長6年（1601年）頃、14,727,055両（推定値）、4.76匁、84.3%→86.8%）'
+	),
+	koban(
+		[1695, 1709],
+		'Genroku',
+		4.76,
+		57.4,
+		'（元禄8年（1695年）9月、13,936,220両1分、4.76匁、57.4%）'
+	),
+	koban([1710, 1713], 'Hōei', 2.5, 84.3, '（宝永7年（1710年）4月、11,515,500両、2.5匁、84.3%）'),
+	koban([1714, 1735], 'Kyōhō', 4.76, 86.8, '（正徳4年（1714年）8月、8,280,000両、4.76匁、86.8%）'),
+	koban(
+		[1736, 1818],
+		'Genbun',
+		3.5,
+		65.7,
+		'（元文元年（1736年）5月、17,435,711両1分、3.5匁、65.7%）'
+	),
+	koban([1819, 1836], 'Bunsei', 3.5, 56.4, '（文政2年（1819年）6月、11,043,360両、3.5匁、56.4%）'),
+	koban([1837, 1858], 'Tenpō', 3, 56.8, '（天保8年（1837年）7月、8,120,450両、3匁、56.8%）'),
+	koban([1859, 1859], 'Ansei', 2.4, 56.8, '（安政6年（1859年）5月、351,000両、2.4匁、56.8%）'),
+	koban([1860, 1871], 'Man’en', 0.88, 56.8, '（万延元年（1860年）2月、666,700両、0.88匁、56.8%）')
+];
 const SPANISH = (quote: string) => wiki('Spanish dollar', quote);
 const SPDOLLAR_STANDARDS: Standard[] = [
 	{
@@ -2446,6 +2533,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XAR', hub: 'XAG', reach: REACH, anchors: anchorsOf(DRACHMA_STANDARDS) },
 	{ id: 'X-XBS', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
 	{ id: 'X-XVD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
+	{ id: 'X-XRY', hub: 'XAU', reach: REACH, anchors: anchorsOf(RYO_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{
 		id: 'X-XVL',
@@ -2518,6 +2606,7 @@ export const ANCIENT_CITES = [
 		...DRACHMA_STANDARDS,
 		...SHEKEL_STANDARDS,
 		...DUCAT_STANDARDS,
+		...RYO_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,
 		...EARLY_VENLIRA,

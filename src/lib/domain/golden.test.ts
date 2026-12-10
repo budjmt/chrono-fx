@@ -1492,6 +1492,31 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XVD', 1500, 'USD', 2020, 'metal').ok).toBe(true);
 	});
 
+	it('weighs the ryō by its koban, recoinage by recoinage (R-038)', () => {
+		const grams = (year: number) => amount(run(1, 'X-XRY', year, 'XAU', year, 'cti')) * OZ;
+		const koban = (monme: number, pct: number) => (monme * 3.75 * pct) / 100;
+		near(grams(1650), (koban(4.76, 84.3) + koban(4.76, 86.8)) / 2, 1e-3);
+		near(grams(1700), koban(4.76, 57.4), 1e-3);
+		near(grams(1712), koban(2.5, 84.3), 1e-3);
+		near(grams(1720), koban(4.76, 86.8), 1e-3);
+		near(grams(1800), koban(3.5, 65.7), 1e-3);
+		near(grams(1830), koban(3.5, 56.4), 1e-3);
+		near(grams(1850), koban(3, 56.8), 1e-3);
+		near(grams(1859), koban(2.4, 56.8), 1e-3);
+		near(grams(1865), koban(0.88, 56.8), 1e-3);
+		expect(run(1, 'X-XRY', 1700, 'XAU', 1700, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-XRY', 1600, 'XAU', 1600, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XRY', 1850, 'USD', 2020, 'metal').ok).toBe(true);
+	});
+
+	it('links the ryō to the yen one-for-one for reading only, as the 1871 act did (R-038)', () => {
+		const l = history.lineage.find((x) => x.from === 'X-XRY' && x.to === 'JPY')!;
+		expect(l).toMatchObject({ ratio: 1, date: '1871-06-27', informational: true });
+		// Converted by gold: a Man’en koban's 1.87 g against the yen's 1.5 g.
+		const r = run(1, 'X-XRY', 1870, 'XAU', 1870, 'cti');
+		near(amount(r) * OZ, (0.88 * 3.75 * 56.8) / 100, 1e-3);
+	});
+
 	it('weighs the Spanish dollar at each reform', () => {
 		const grams = (year: number) => amount(run(1, 'X-XSD', year, 'XAG', year, 'cti')) * OZ;
 		near(grams(1600), 25.561, 1e-4);

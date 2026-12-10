@@ -299,6 +299,18 @@ test.describe('settings (U3, U6, U9)', () => {
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 	});
 
+	test('writes the ryō in bu and shu, and reads them typed (R-038)', async ({ page }) => {
+		await ready(page, '/?from=X-XRY&fromYear=1850&to=USD&amount=2.8125');
+		const ryo = page.getByLabel('Amount in Japanese ryō');
+		await expect(ryo).toHaveValue('2 3bu 1shu');
+		await expect(page.getByText('2 3bu 1shu = 2 + 3/4 + 1/16 = 2.8125 ryō')).toBeVisible();
+		await ryo.fill('1 2bu');
+		await ryo.press('Enter');
+		await expect(page.getByText('1 2bu = 1 + 2/4 = 1.5 ryō')).toBeVisible();
+		await expect(page.getByLabel('Amount in US Dollar')).not.toHaveValue('');
+		if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+	});
+
 	test('writes old money its own way or in decimals', async ({ page }) => {
 		await ready(page, '/?from=GBP&fromYear=1950&to=USD&amount=2.375');
 		const pounds = page.getByLabel('Amount in British Pound');

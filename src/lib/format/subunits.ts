@@ -61,6 +61,17 @@ export const SUBUNITS: Record<SubunitSystemId, SubunitSystem> = {
 		],
 		quarters: false,
 		pairIsMinor: false
+	},
+	// The Tokugawa gold units: 1 ryō = 4 bu = 16 shu (R-038).
+	ryo: {
+		id: 'ryo',
+		main: 'ryō',
+		units: [
+			{ name: 'bu', plural: 'bu', sign: 'bu', per: 4 },
+			{ name: 'shu', plural: 'shu', sign: 'shu', per: 4 }
+		],
+		quarters: false,
+		pairIsMinor: false
 	}
 };
 

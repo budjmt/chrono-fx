@@ -74,7 +74,7 @@ export interface Reference {
 }
 
 /** How a currency was divided before it was decimal (format/subunits.ts). */
-export type SubunitSystemId = 'lsd' | 'piastres' | 'annas';
+export type SubunitSystemId = 'lsd' | 'piastres' | 'annas' | 'ryo';
 
 /**
  * How a currency's amounts are written: as its home country writes them (CLDR's pattern for its

@@ -10,7 +10,7 @@ import {
 	subunitsOf
 } from './subunits.js';
 
-const { lsd, piastres, annas } = SUBUNITS;
+const { lsd, piastres, annas, ryo } = SUBUNITS;
 const text = (v: number, s = lsd, locale = 'en-GB') => formatSubunits(v, s, locale)?.text;
 const at = (l: number, s = 0, d = 0) => l + s / 20 + d / 240;
 
@@ -128,6 +128,14 @@ describe('other systems', () => {
 		// Two numbers are rupees and annas.
 		expect(readSubunits('5/8', annas)).toBe(5.5);
 		expect(readSubunits('5/4/-', annas)).toBe(5.25);
+	});
+
+	it('ryō: 4 bu of 4 shu (R-038)', () => {
+		expect(text(2 + 3 / 4 + 1 / 16, ryo, 'en')).toBe('2 3bu 1shu');
+		expect(text(0.5, ryo, 'en')).toBe('2bu');
+		for (const t of ['2 3bu 1shu', '2 3 bu 1 shu', '2/3/1', '2-3-1'])
+			expect(readSubunits(t, ryo, 'en'), t).toBeCloseTo(2 + 3 / 4 + 1 / 16, 12);
+		expect(readSubunits('3/2', ryo)).toBe(3.5);
 	});
 
 	it('apply to the years before decimalisation', () => {

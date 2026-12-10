@@ -592,6 +592,14 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	...Object.fromEntries(
 		Object.entries(OLDER_LSD).map(([id, cite]) => [id, { subdivision: TWELVE, cite }])
 	),
+	// The Tokugawa gold units, throughout the ryō's life (R-038).
+	'X-XRY': {
+		subdivision: '1 ryō = 4 bu = 16 shu',
+		cite: wiki(
+			'Tokugawa coinage',
+			'One Ryō was worth 4 Bu, 16 Shu, or 4,000 Mon (a cheap copper coin).'
+		)
+	},
 	// The first decimal coins came on 1 April 1957 and in January 1961.
 	INR: {
 		until: 1956,
