@@ -442,6 +442,13 @@ export const BOOKS = {
 		file: '.cache/books/imf-cr-17-80.pdf',
 		offset: 5
 	},
+	'imf-cr-18-117': {
+		citation:
+			'International Monetary Fund, Republic of Uzbekistan: 2018 Article IV Consultation (IMF Country Report No. 18/117)',
+		url: 'https://www.imf.org/-/media/Files/Publications/CR/2018/cr18117.ashx',
+		file: '.cache/books/imf-cr-18-117.pdf',
+		offset: 5
+	},
 	'imf-cr-19-92': {
 		citation:
 			'International Monetary Fund, Nigeria: 2019 Article IV Consultation (IMF Country Report No. 19/92)',

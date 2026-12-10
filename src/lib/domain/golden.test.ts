@@ -2120,6 +2120,13 @@ describe('golden: exchange controls after 1998 (R-004, 2026-12-09)', () => {
 		return n === undefined ? undefined : history.notes?.[n];
 	};
 
+	it('Uzbekistan: C where the IMF’s chart shows the black market well above, A where they meet', () => {
+		const uz = fx('UZS');
+		for (const y of [1998, 2002, 2009, 2016, 2017]) expect(segAt(uz, y)[3], `${y}`).toBe('C');
+		for (const y of [1997, 2003, 2008, 2018]) expect(segAt(uz, y)[3], `${y}`).toBe('A');
+		expect(noteAt(uz, 2010)).toMatch(/Country Report No\. 18\/117/);
+	});
+
 	it('keeps the official averages (WDI) and rates them C, citing the IMF or World Bank', () => {
 		// WDI PA.NUS.FCRF, release of 2026-11-11, local units per US dollar.
 		const official: [string, number, number][] = [

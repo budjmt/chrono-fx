@@ -2481,6 +2481,28 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			)
 		},
 		{
+			// R-004: the IMF's chart of the two rates (Figure 2, panel B, 1998–2017) shows the black
+			// market's well above the official in 1998–2002 and from 2009; in 2003–08 the two nearly meet.
+			ids: ['UZS'],
+			from: 1998,
+			to: 2002,
+			cite: book(
+				'imf-cr-18-117',
+				5,
+				'FX at the official exchange rate was allocated to preferred customers and activities, while the remainder of FX demand had to be covered in the black market, where the spread sometimes rose to over 100 percent'
+			)
+		},
+		{
+			ids: ['UZS'],
+			from: 2009,
+			to: 2016,
+			cite: book(
+				'imf-cr-18-117',
+				5,
+				'FX at the official exchange rate was allocated to preferred customers and activities, while the remainder of FX demand had to be covered in the black market, where the spread sometimes rose to over 100 percent'
+			)
+		},
+		{
 			ids: ['UZS'],
 			from: 2017,
 			to: 2017,

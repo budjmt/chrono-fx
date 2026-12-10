@@ -201,8 +201,16 @@ exchange rate … The system resulted in a dual exchange rate regime where the o
 unofficial black-market rate. Differences between the official and unofficial rates were high". It gives no start
 date, so no years were changed. imf.org refused both the 2018 Article IV report (CR 18/117) and its mission
 concluding statement (HTTP 403, not retried); a search summary attributes to that statement a black-market premium
-of more than 100% from 2014 (unverified). Next: CR 18/117 by manual download, for a dated premium. Libya,
-Turkmenistan and Eritrea (A for 1999–2019, 2009–20 and 1997–2024) not yet searched.
+of more than 100% from 2014 (unverified). Libya, Turkmenistan and Eritrea (A for 1999–2019, 2009–20 and 1997–2024)
+not yet searched.
+
+**Uzbekistan, integrated 2026-12-10 by Claude Code** (commit `R-004: …`), from CR 18/117, which the user downloaded
+(text page 5, ¶3): "FX at the official exchange rate was allocated to preferred customers and activities, while the
+remainder of FX demand had to be covered in the black market, where the spread sometimes rose to over 100 percent".
+Its Figure 2, panel B charts both rates for 1998–2017: the black market's is well above the official in 1998–2002
+and from 2009, and the two nearly meet in 2003–08 (read from the chart; no figures printed). The official rate is
+now C for 1998–2002 and 2009–2016 (2017 was already C); 1996–97 (before the chart) and 2003–08 stay A. The report
+is cited from `.cache/books/imf-cr-18-117.pdf` (imf.org refuses scripted downloads).
 
 - **Question:** After 1998 the premium data ends, and only quoted entries rate an official rate C. Not covered
   for lack of a quote: Argentina 2019–21, Nigeria 2016–23, South Sudan 2018–23, Ethiopia before 2024, and the
