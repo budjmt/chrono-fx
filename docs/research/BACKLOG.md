@@ -54,7 +54,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex       |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | handed-off | Codex       |                                              |
 | [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | open       |             |                                              |
-| [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | handed-off | Codex       |                                              |
+| [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | open       |             |                                              |
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
 | [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | handed-off | Codex       |                                              |
 | [R-020](#r-020) | Series with no file found                                                        | P3  | open       |             |                                              |
@@ -427,6 +427,12 @@ IFS 668 and National Bank of Liberia records.
 P2 · Suited to: Deep Research · Origin: [data-backlog §2](data-backlog.md#2-price-index-problems-handled-conservatively)
 
 Codex checked original pages, the Clio workbook and the shipped series on 2026-12-08. The [Deep Research report](investigations/R-017-thailand-colombia-prices/R-017-prices-thailand-colombia.md) and [partial handoff](investigations/R-017-thailand-colombia-prices/HANDOFF.md) document the Thailand 1942 gap and Colombia's 1931–32 splice. Integration decisions and further source checks are pending.
+
+**Integrated in part 2026-12-10 by Claude Code** (commit `R-017: …`), as the user decided: Colombia's two runs are
+joined at 1932 with Clio Infra's own change for that year, −18.5841% (file 575954, re-read), rated D
+(`CPI_JOINS.CO`). 100 pesos of 1931 are now 81.42 in 1932, not 110.38. The note doesn't claim Clio tracks the food
+series (1933: +38% against +1.8%). Thailand: documentation only; 1942 stays blank. Open: a Colombian
+cost-of-living series for 1931–37 and the Bank of Thailand's tables.
 
 - **Question:** Thailand has no index before 1943 (the UN yearbook's Bangkok series is too coarse; the League's
   has none). Colombia 1932–37 is Clio Infra (C), between the League's 16-town index (to 1931) and Bogotá's (from

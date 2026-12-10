@@ -726,6 +726,15 @@ const ZW_DOLLAR_PRICES = (0.5201 / 0.5383) * (103.1568 / 71.9312);
 const ZW_UNITS = 1000 * 1e10 * 1e12 * 250;
 
 export const CPI_JOINS: Record<string, CpiJoin> = {
+	// R-017: the League's 16-town index ends in 1931 and Clio Infra's figures run on from 1932 on another
+	// scale, which made prices rise 10.4% in 1932. Clio Infra's own change for 1932 (file 575954) is
+	// −18.5840707965%. The user chose this join, at D, over a break (2026-12-10).
+	CO: {
+		at: 1932,
+		years: [1931, 1932],
+		ratio: 1 - 0.185840707965,
+		note: 'No index spans 1931–32 in Colombia: the League of Nations’ 16-town index ends in 1931, and the figures from 1932 are on another scale. They are joined using Clio Infra’s fall in prices for 1932, 18.6%. The two may not cover the same goods or towns.'
+	},
 	ZW: {
 		at: 2009,
 		years: [1996, 2011],

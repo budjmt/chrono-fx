@@ -2402,3 +2402,17 @@ describe('golden: the ruble’s 1991 auction rate and the krone before 1875 (R-0
 		}
 	});
 });
+
+describe('golden: Colombia’s prices joined at 1932 (R-017, 2026-12-10)', () => {
+	it('carries Clio Infra’s 1932 fall across the join, at D', () => {
+		const f = run(100, 'COP', 1931, 'COP', 1932);
+		near(amount(f), 81.415929, 1e-5);
+		expect(f).toMatchObject({ ok: true, tier: 'D' });
+		near(amount(run(100, 'COP', 1932, 'COP', 1931)), 122.826087, 1e-5);
+	});
+
+	it('leaves each side as it was', () => {
+		near(amount(run(100, 'COP', 1924, 'COP', 1931)), 76, 1e-5);
+		near(amount(run(100, 'COP', 1932, 'COP', 1933)), 138.405797, 1e-5);
+	});
+});
