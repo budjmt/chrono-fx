@@ -1,0 +1,20 @@
+economy,period,source_scope,native_base,monthly_observations,native_index_or_annual_mean,app_level,disposition,url
+BE,1939,Statbel historical retail/consumer index,1971=100,12,16.505,,benchmark only; do not bridge wartime gap,https://bestat.statbel.fgov.be/bestat/api/views/6afce1bb-9d0b-422a-bd58-48fd0b8aa897/result/CSV
+BE,1940,Statbel historical retail/consumer index,1971=100,4,,,benchmark only; do not bridge wartime gap,https://bestat.statbel.fgov.be/bestat/api/views/6afce1bb-9d0b-422a-bd58-48fd0b8aa897/result/CSV
+BE,1941,Statbel historical retail/consumer index,1971=100,0,,,benchmark only; do not bridge wartime gap,https://bestat.statbel.fgov.be/bestat/api/views/6afce1bb-9d0b-422a-bd58-48fd0b8aa897/result/CSV
+BE,1942,Statbel historical retail/consumer index,1971=100,0,,,benchmark only; do not bridge wartime gap,https://bestat.statbel.fgov.be/bestat/api/views/6afce1bb-9d0b-422a-bd58-48fd0b8aa897/result/CSV
+BE,1943,Statbel historical retail/consumer index,1971=100,0,,,benchmark only; do not bridge wartime gap,https://bestat.statbel.fgov.be/bestat/api/views/6afce1bb-9d0b-422a-bd58-48fd0b8aa897/result/CSV
+BE,1944,Statbel historical retail/consumer index,1971=100,0,,,benchmark only; do not bridge wartime gap,https://bestat.statbel.fgov.be/bestat/api/views/6afce1bb-9d0b-422a-bd58-48fd0b8aa897/result/CSV
+BE,1945,Statbel historical retail/consumer index,1971=100,0,,,benchmark only; do not bridge wartime gap,https://bestat.statbel.fgov.be/bestat/api/views/6afce1bb-9d0b-422a-bd58-48fd0b8aa897/result/CSV
+BE,1946,Statbel historical retail/consumer index,1971=100,0,,11.0982,benchmark only; do not bridge wartime gap,https://bestat.statbel.fgov.be/bestat/api/views/6afce1bb-9d0b-422a-bd58-48fd0b8aa897/result/CSV
+BE,1947,Statbel historical retail/consumer index,1971=100,12,53.4758333333,11.7164,benchmark only; do not bridge wartime gap,https://bestat.statbel.fgov.be/bestat/api/views/6afce1bb-9d0b-422a-bd58-48fd0b8aa897/result/CSV
+BE,1948,Statbel historical retail/consumer index,1971=100,12,61.3575,13.4445,benchmark only; do not bridge wartime gap,https://bestat.statbel.fgov.be/bestat/api/views/6afce1bb-9d0b-422a-bd58-48fd0b8aa897/result/CSV
+GR,1940,SEEMHN Athens cost of living,September 1938–August 1939=100,,111.2,2.402,old-segment anchor,https://www.nbs.rs/export/sites/NBS_site/documents/publikacije/konferencije/seemhn_dctf/III._GREECE.pdf#page=70
+GR,1941 full,SEEMHN Athens cost of living,September 1938–August 1939=100,,309.3,4.36,app level aligns with Jan–Nov 201.9,https://www.nbs.rs/export/sites/NBS_site/documents/publikacije/konferencije/seemhn_dctf/III._GREECE.pdf#page=70
+GR,1942,SEEMHN Athens cost of living,September 1938–August 1939=100,,6787.6,,D candidate; hold for break fix,https://www.nbs.rs/export/sites/NBS_site/documents/publikacije/konferencije/seemhn_dctf/III._GREECE.pdf#page=70
+GR,1943,SEEMHN Athens cost of living,September 1938–August 1939=100,,28613.4,,D candidate; hold for break fix,https://www.nbs.rs/export/sites/NBS_site/documents/publikacije/konferencije/seemhn_dctf/III._GREECE.pdf#page=70
+GR,1944-11-10,SEEMHN Athens cost of living,September 1938–August 1939=100,,18850000000000,,dated old-unit index,https://www.nbs.rs/export/sites/NBS_site/documents/publikacije/konferencije/seemhn_dctf/III._GREECE.pdf#page=70
+GR,1944 Nov 11–30,SEEMHN Athens cost of living,1938=100,,394.6,0.00843786,partial month; review annual app provenance,https://www.nbs.rs/export/sites/NBS_site/documents/publikacije/konferencije/seemhn_dctf/III._GREECE.pdf#page=70
+GR,1945,SEEMHN Athens cost of living,1938=100,,1895.7,0.0405776,post-reform benchmark,https://www.nbs.rs/export/sites/NBS_site/documents/publikacije/konferencije/seemhn_dctf/III._GREECE.pdf#page=70
+GR,1946,SEEMHN Athens cost of living,1938=100,,14522.5,0.300274,post-reform benchmark,https://www.nbs.rs/export/sites/NBS_site/documents/publikacije/konferencije/seemhn_dctf/III._GREECE.pdf#page=70
+GR,1947,SEEMHN Athens cost of living,1938=100,,17462.7,0.357083,post-reform validation anchor,https://www.nbs.rs/export/sites/NBS_site/documents/publikacije/konferencije/seemhn_dctf/III._GREECE.pdf#page=70

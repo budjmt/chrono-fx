@@ -1,0 +1,7 @@
+record,year_or_span,local_unit,weight_or_rate,unit,basis,source,disposition
+shipped_fx,1857,Shanghai accounting tael,0.605155,taels per USD,sterling cross,Clio sterling v3 China row geacron/274 MZ and shipped GBP,retain C
+shipped_fx,1858,Shanghai accounting tael,0.670773,taels per USD,sterling cross,Clio sterling v3 China row geacron/274 NA and shipped GBP,retain C
+currency_table,1857,Shanghai Tael,37.3,g per tael,Silver with fine versus gross unresolved,Allen–Unger currencies Geography Shanghai Market Qing Year 1857,check only
+mature_account_standard,mature convention date under review,Shanghai accounting tael,33.5990,g fine silver per tael,derived 518.512 grains times 0.06479891,Leavens pp. 92–94 PDF pp. 110–112 checked from images,await 1857 applicability and rights
+silver_dollar_analogue,1857,Shanghai accounting tael,39.7528,g fine silver per implied tael,derived USD coin parity,US Mint 1915 p. 85 table 11 and shipped FX,sensitivity only
+silver_price_analogue,1857,Shanghai accounting tael,38.0046,g fine silver per implied tael,derived annual US bullion price,US Mint 1915 p. 85 table 11 and shipped FX,sensitivity only

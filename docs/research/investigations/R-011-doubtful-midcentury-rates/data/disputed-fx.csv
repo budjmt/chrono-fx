@@ -1,0 +1,9 @@
+currency,year,imf_reported_period_average,mirror_end_period,app_value,app_tier,proposed_value,proposed_tier,basis
+TWD,1950,10.299999999,10.30,10.30,A,10.30,C,autumn import selling 10.30; earlier rates changed
+TWD,1951,15.649999999,15.65,15.65,A,15.65,C,certificate selling; year-end; source acquisition pending
+TWD,1952,15.649999999,15.65,15.65,A,15.65,C,certificate selling; continuity unverified locally
+TWD,1953,18.779999999,18.78,18.78,A,18.78,C,late-year tax-inclusive certificate selling
+TWD,1954,18.779999999,18.78,18.78,A,18.78,C,UN year-end other import selling
+TWD,1955,32.279999999,32.28,32.28,A,32.28,C,UN year-end other import selling
+TWD,1956,32.279999999,32.28,32.28,A,32.28,C,UN year-end other import selling
+TWD,1957,30.853799999,32.28,24.78,B,24.78,C,PWT annual proxy; matches UN year-end government import selling; IMF period average distinct

@@ -1,0 +1,10 @@
+id,place,period,type,measure,quantity,amount_drachmas,measure_units_per_drachma,tier_candidate,locator,source_url,reuse,disposition
+auction-137,Athens,414/3 BCE,confiscation auction,wheat basket,1,6.5,,C,IG I³ 421 col. III l. 137,https://telota.bbaw.de/ig/digitale-edition/inschrift/IG%20I%C2%B3%20421,CC BY 4.0,basket only and price partly restored
+auction-138,Athens,414/3 BCE,confiscation auction,wheat basket,1,6,,C,IG I³ 421 col. III l. 138,https://telota.bbaw.de/ig/digitale-edition/inschrift/IG%20I%C2%B3%20421,CC BY 4.0,basket only and price partly restored
+auction-139,Athens,414/3 BCE,confiscation auction,wheat basket,1,6.333333333,,C,IG I³ 421 col. III l. 139,https://telota.bbaw.de/ig/digitale-edition/inschrift/IG%20I%C2%B3%20421,CC BY 4.0,basket only
+carpentry-6,Erechtheion,409/8 BCE,recorded skilled cash wage,carpenter day,6,6,1,B,IG I³ 475 ll. 253–255,https://telota.bbaw.de/ig/digitale-edition/inschrift/IG%20I%C2%B3%20475,CC BY 4.0,context and keep unknown
+carpentry-3,Erechtheion,409/8 BCE,recorded skilled cash wage,carpenter day,3,3,1,B,IG I³ 475 l. 255,https://telota.bbaw.de/ig/digitale-edition/inschrift/IG%20I%C2%B3%20475,CC BY 4.0,context and keep unknown
+carpentry-5,Erechtheion,409/8 BCE,recorded skilled cash wage,carpenter day,5,5,1,B,IG I³ 475 ll. 255–256,https://telota.bbaw.de/ig/digitale-edition/inschrift/IG%20I%C2%B3%20475,CC BY 4.0,context and keep unknown
+eleusis-wheat,Eleusis,329/8 BCE,civic-directed sale,wheat medimnos,1,6,0.166666667,B,IG II² 1672 ll. 286–287,https://epigraphy.packhum.org/text/3897,consultation only,local administered price
+eleusis-wheat-exception,Eleusis,329/8 BCE,civic-directed sale exception,wheat medimnos,10,50,0.2,B,IG II² 1672 ll. 287–288,https://epigraphy.packhum.org/text/3897,consultation only,local administered price exception
+eleusis-barley,Eleusis,329/8 BCE,civic-directed sale,barley medimnos,1,3,0.333333333,B,IG II² 1672 ll. 282–283,https://epigraphy.packhum.org/text/3897,consultation only,local administered price

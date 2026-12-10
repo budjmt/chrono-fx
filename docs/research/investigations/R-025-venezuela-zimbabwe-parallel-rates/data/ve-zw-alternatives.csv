@@ -1,0 +1,45 @@
+economy,period,measure,currency_variant,unit,period_basis,app_baseline,checked_comparator,candidate_tier_or_disposition,locator
+VE,2012,FX,VEF,VEF per USD,"Published annual market average, source basis unresolved",4.65246,10.82,C/D comparison only,Harvard Table B5.1
+VE,2013,FX,VEF,VEF per USD,"Published annual market average, source basis unresolved",9.43862,35.17,C/D comparison only,Harvard Table B5.1
+VE,2014,FX,VEF,VEF per USD,"Published annual market average, source basis unresolved",22.3889,90.55,C/D comparison only,Harvard Table B5.1
+VE,2015,FX,VEF,VEF per USD,"Published annual market average, source basis unresolved",84.6308,517.85,C/D comparison only,Harvard Table B5.1
+VE,2016,FX,VEF,VEF per USD,January–August only,317.845,943.75,Hold,Harvard Table B5.1
+VE,2017,FX,VEF,VEF per USD,Comparable full-year value unavailable,3002.78,,Hold,Incoming report and failed local downloads
+VE,2018,FX,VEF,VEF per USD,Comparable full-year value unavailable,6190000,,Hold,Incoming report and failed local downloads
+ZW,2001,FX,ZWD,Local units per USD,"Roadside year-label; settlement, averaging and denomination unresolved",215,,Hold,Mawowa and Matongo Table 2 lead; R-026 instrument verification
+ZW,2002,FX,ZWD,Local units per USD,"Roadside year-label; settlement, averaging and denomination unresolved",1034.37,,Hold,Mawowa and Matongo Table 2 lead; R-026 instrument verification
+ZW,2003,FX,ZWD,Local units per USD,"Roadside year-label; settlement, averaging and denomination unresolved",3731.78,,Hold,Mawowa and Matongo Table 2 lead; R-026 instrument verification
+ZW,2004,FX,ZWD,Local units per USD,"Roadside year-label; settlement, averaging and denomination unresolved",5746.7,,Hold,Mawowa and Matongo Table 2 lead; R-026 instrument verification
+ZW,2005,FX,ZWD,Local units per USD,"Roadside year-label; settlement, averaging and denomination unresolved",43671.4,,Hold,Mawowa and Matongo Table 2 lead; R-026 instrument verification
+ZW,2006,FX,X-ZWN,Local units per USD,"Roadside year-label; settlement, averaging and denomination unresolved",848.021,,Hold,Mawowa and Matongo Table 2 lead; R-026 instrument verification
+ZW,2007,FX,X-ZWN,Local units per USD,"Roadside year-label; settlement, averaging and denomination unresolved",676942,,Hold,Mawowa and Matongo Table 2 lead; R-026 instrument verification
+ZW,2008,FX,ZWR,Local units per USD,"Cash, transfer and share series kept distinct",,,Hold,Mawowa and Matongo Table 2 lead; R-026 instrument verification
+ZW,1980,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,1.98626e-26,,Hold,Original acquisition leads in incoming report
+ZW,1981,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,2.24845e-26,,Hold,Original acquisition leads in incoming report
+ZW,1982,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,2.48228e-26,,Hold,Original acquisition leads in incoming report
+ZW,1983,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,3.05818e-26,,Hold,Original acquisition leads in incoming report
+ZW,1984,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,3.67898e-26,,Hold,Original acquisition leads in incoming report
+ZW,1985,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,3.98434e-26,,Hold,Original acquisition leads in incoming report
+ZW,1986,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,4.56207e-26,,Hold,Original acquisition leads in incoming report
+ZW,1987,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,5.13233e-26,,Hold,Original acquisition leads in incoming report
+ZW,1988,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,5.51212e-26,,Hold,Original acquisition leads in incoming report
+ZW,1989,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,6.21767e-26,,Hold,Original acquisition leads in incoming report
+ZW,1990,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,7.29955e-26,,Hold,Original acquisition leads in incoming report
+ZW,1991,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,9.05144e-26,,Hold,Original acquisition leads in incoming report
+ZW,1992,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,1.28168e-25,,Hold,Original acquisition leads in incoming report
+ZW,1993,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,1.64312e-25,,Hold,Original acquisition leads in incoming report
+ZW,1994,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,2.00789e-25,,Hold,Original acquisition leads in incoming report
+ZW,1995,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,2.45967e-25,,Hold,Original acquisition leads in incoming report
+ZW,1996,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,2.99095e-25,,Hold,Original acquisition leads in incoming report
+ZW,1997,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,3.55325e-25,,Hold,Original acquisition leads in incoming report
+ZW,1998,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,4.66542e-25,,Hold,Original acquisition leads in incoming report
+ZW,1999,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,7.39561e-25,,Hold,Original acquisition leads in incoming report
+ZW,2000,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,1.15273e-24,,Hold,Original acquisition leads in incoming report
+ZW,2001,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,2.03696e-24,,Hold,Original acquisition leads in incoming report
+ZW,2002,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,4.88994e-24,,Hold,Original acquisition leads in incoming report
+ZW,2003,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,2.59997e-23,,Hold,Original acquisition leads in incoming report
+ZW,2004,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,9.94178e-23,,Hold,Original acquisition leads in incoming report
+ZW,2005,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,3.99776e-22,,Hold,Original acquisition leads in incoming report
+ZW,2006,CPI,ZW,Shipped normalised index,Independent series or matched time basis unresolved,4.78404e-21,,Hold,Original acquisition leads in incoming report
+ZW,2007,CPI,ZW,Shipped normalised index,Raw Clio growth verified; time basis and independent comparator unresolved,1.17261e-18,,Hold,Clio Data!ST1343 / INFO leads in incoming report
+ZW,2009-01-05,FX,ZWR,ZWR per USD,Dated cash test versus same-day RTGS (2 quadrillion),,7000000000,Instrument benchmark,Makochekanwa printed p. 17 PDF p. 18

@@ -4,13 +4,13 @@
      BACKLOG.md with a link here. This is what Claude Code reads to integrate the work; keep it short and exact.
      The evidence is in REPORT.md. Delete these comments. -->
 
-| Field          | Value                            |
-| -------------- | -------------------------------- |
-| Task           | R-XXX                            |
-| From           | <!-- agent and model -->         |
-| Date           | YYYY-MM-DD                       |
-| Branch, commit | `research/R-XXX-<slug>`, `<sha>` |
-| Report         | [REPORT.md](REPORT.md)           |
+| Field                 | Value                                                                    |
+| --------------------- | ------------------------------------------------------------------------ |
+| Task                  | R-XXX                                                                    |
+| From                  | <!-- agent and model -->                                                 |
+| Date                  | YYYY-MM-DD                                                               |
+| Checkout and baseline | <!-- local checkout or authorised branch, revision and data versions --> |
+| Report                | `REPORT.md` in this task folder                                          |
 
 ## Outcome
 
@@ -32,6 +32,11 @@
 ## Proposed golden tests
 
 <!-- run(...) calls with expected values, tolerances and tiers, as in src/lib/domain/golden.test.ts. -->
+
+## Quantitative impact
+
+<!-- Link to the report section. Summarise the largest measured change, coverage added and regression risk.
+     If a measurement is unavailable, say what would make it possible. -->
 
 ## Decisions needed
 

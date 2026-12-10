@@ -1,0 +1,25 @@
+# R-049 verification · Third-century Roman coinage and Egyptian prices
+
+Partial verification on 2026-12-08 at `844ba8c`, history `history-eadc6b0213b9`. See the [Deep Research return](2026-12-08-R-049-research.md), [evidence register](data/third-century-evidence.csv) and [engine replay](data/check-third-century-baseline.mts).
+
+## Coins and accounting units
+
+- **Trebonianus Gallus, 251–253 CE.** The repository PDF returned HTTP 200. Table 1, printed p. 133 (PDF p. 10), shows **45.17% and 46.98% Ag** at two spots on the fracture and **76.25% Ag** nearer the surface. The mass is 1.86 g on printed p. 131. This is a perforated specimen from Weklice grave 642, RIC IV 39. If the core readings represent the entire coin, the implied silver is 0.840–0.874 g. Spot analysis alone does not establish that assumption. The Polish Academy repository assigns **CC BY 4.0**. [Article record and licence](https://rcin.org.pl/dlibra/publication/280885/edition/243872), [printed table](https://rcin.org.pl/Content/243872/280885.pdf#page=10).
+- **Early and late comparisons use different methods.** Marussi et al., Table 2, specimen A48, gives 4.4082 g and 51.3% Ag in drilled material, which derives to 2.2614 g of silver. The issue window is 238–244 CE. Pagano et al., Table 1, Rome specimen 18, gives 3.9 g under Gallienus. Its pXRF assay samples the surface, which is a different measurement from the drilled sample or the fracture. Keep specimens and compositional methods separate from averages. [Marussi et al., Table 2](https://www.mdpi.com/1420-3049/27/20/6903), [Pagano et al., Tables 1–2](https://www.mdpi.com/2571-9408/6/2/110).
+- **Published phase benchmarks.** Bland, printed p. 517, gives Aemilian’s 253 radiate about 3.4 g at 35%, and the late-Valerian example about 2.9 g at 15% around 260. The accessible text was checked. The underlying assay table and bulk definition were unavailable. MER-RIC gives 238 and 268 endpoints and separates the 274 reformed radiate from older circulating radiates. It describes changes in tariff and geography during the reform. The app’s intermediate numbers cannot be validated by averaging these figures across rulers or denominations. [Bland, p. 517 text](https://www.academia.edu/2525499/From_Gordian_III_to_the_Gallic_Empire_AD_238_74_in_W_E_Metcalf_ed_Handbook_of_Greek_and_Roman_Coinage_Oxford_University_Press_2012), [MER-RIC monetary system](https://ric.mom.fr/en/info/sysmon).
+
+## Egypt
+
+Kelly’s article PDF returned HTTP 200. Printed p. 9 distinguishes private wheat prices from state transactions and cautions that a fitted curve cannot establish short-term price movements. The wheat result describes relative stability up to about 274, while the other price indicators can rise earlier. P.NYU I 18, lines 4–6, actually records eight talents with 12 artabas each of wheat and another item. The reported 2,000 per artaba uses the combined volume and a conditional 6,000-units-per-talent assumption. It gives no wheat-only price. CPR VI 75 could not be opened in the web reader; the restored amount and unit basis remain unresolved. The 276 commutation and the 263 and 270 private observations in the incoming register still need original locator checks. No general price benchmark or post-reform link has been established. [Kelly, p. 9](https://doi.org/10.16995/traj.4338), [P.NYU I 18](https://papyri.info/editions/p.nyu/1/18), [incoming price evidence register](2026-12-08-R-049-research.md).
+
+## Quantitative impact
+
+The shipped catalog has a Roman denarius (`X-XRD`) and no separate antoninianus. `history.fx.X-XRD` stores units per troy ounce of silver. The 238 and 268 values imply 1.1 and 0.05 g per nominal denarius (C and D), from the radiate tariff assumption. Intermediate points are geometric interpolations, graded E. The incoming report’s linear physical-coin comparison is a sensitivity scenario. The app supplies no physical-coin result to compare directly with a specimen.
+
+| Representative output for 100 nominal denarii | Shipped result | Conditional coin-based result | Difference |
+| --- | ---: | ---: | ---: |
+| 252 CE, Weklice specimen | 26.00 g E | 42.01–43.69 g if its core represents the bulk and 50 coins represent 100 nominal units | +16.01 to +17.69 g (+61.59% to +68.06%) |
+| 253 CE, Aemilian | 23.45 g E | 59.50 g at 50 × 3.4 × 0.35 | +36.05 g (+153.71%) |
+| c. 260 CE, late Valerian | 11.40 g E | 21.75 g at 50 × 2.9 × 0.15 | +10.35 g (+90.77%) |
+
+The discrepancy depends on denomination equivalence and chosen issue. There are zero new production observations. The replay also gives 0.2412 hl of app wheat per 100 Roman denarii in 263 and 0.1820 hl in 270 (E), both from the Egyptian proxy via the denarius-to-silver model. Native Egyptian prices per artaba cannot be compared numerically with those outputs without a contemporaneous currency relationship. No Egyptian inflation episode exists in the shipped data for this period. A coin-site estimate should preserve the existing denarius and wheat methods until an issue and valuation relationship can be represented and verified. [Replay](data/check-third-century-baseline.mts).

@@ -1,0 +1,63 @@
+date,currency,nbs_locator,nbs_market_cell,fed_dem_per_usd,derived_local_units_per_usd,review_status
+1993-12-01,X-YUO,"1993 grid PDF 1, December 1",observed,1.7175,85875000,matched market/Fed dates; research candidate
+1993-12-02,X-YUO,"1993 grid PDF 1, December 2",observed,1.722,1.0332e+08,matched market/Fed dates; research candidate
+1993-12-03,X-YUO,"1993 grid PDF 1, December 3",observed,1.7215,1.0329e+08,matched market/Fed dates; research candidate
+1993-12-04,X-YUO,"1993 grid PDF 1, December 4",observed,,,FX cross unavailable; no Fed quote
+1993-12-05,X-YUO,"1993 grid PDF 1, December 5",observed,,,FX cross unavailable; no Fed quote
+1993-12-06,X-YUO,"1993 grid PDF 1, December 6",observed,1.7065,2.55975e+08,matched market/Fed dates; research candidate
+1993-12-07,X-YUO,"1993 grid PDF 1, December 7",observed,1.7058,2.5587e+08,matched market/Fed dates; research candidate
+1993-12-08,X-YUO,"1993 grid PDF 1, December 8",observed,1.7055,2.55825e+08,matched market/Fed dates; research candidate
+1993-12-09,X-YUO,"1993 grid PDF 1, December 9",observed,1.706,3.8385e+08,matched market/Fed dates; research candidate
+1993-12-10,X-YUO,"1993 grid PDF 1, December 10",observed,1.698,5.094e+08,matched market/Fed dates; research candidate
+1993-12-11,X-YUO,"1993 grid PDF 1, December 11",observed,,,FX cross unavailable; no Fed quote
+1993-12-12,X-YUO,"1993 grid PDF 1, December 12",observed,,,FX cross unavailable; no Fed quote
+1993-12-13,X-YUO,"1993 grid PDF 1, December 13",observed,1.705,2.046e+09,matched market/Fed dates; research candidate
+1993-12-14,X-YUO,"1993 grid PDF 1, December 14",observed,1.7142,2.22846e+09,matched market/Fed dates; research candidate
+1993-12-15,X-YUO,"1993 grid PDF 1, December 15",observed,1.7163,1.7163e+09,matched market/Fed dates; research candidate
+1993-12-16,X-YUO,"1993 grid PDF 1, December 16",observed,1.7085,5.97975e+09,matched market/Fed dates; research candidate
+1993-12-17,X-YUO,"1993 grid PDF 2, December 17",observed,1.705,1.1935e+10,matched market/Fed dates; research candidate
+1993-12-18,X-YUO,"1993 grid PDF 2, December 18",observed,,,FX cross unavailable; no Fed quote
+1993-12-19,X-YUO,"1993 grid PDF 2, December 19",observed,,,FX cross unavailable; no Fed quote
+1993-12-20,X-YUO,"1993 grid PDF 2, December 20",observed,1.7136,3.4272e+10,matched market/Fed dates; research candidate
+1993-12-21,X-YUO,"1993 grid PDF 2, December 21",observed,1.709,3.418e+10,matched market/Fed dates; research candidate
+1993-12-22,X-YUO,"1993 grid PDF 2, December 22",observed,1.7015,6.806e+10,matched market/Fed dates; research candidate
+1993-12-23,X-YUO,"1993 grid PDF 2, December 23",observed,1.694,8.47e+10,matched market/Fed dates; research candidate
+1993-12-24,X-YUO,"1993 grid PDF 2, December 24",observed,1.6975,1.6975e+11,matched market/Fed dates; research candidate
+1993-12-25,X-YUO,"1993 grid PDF 2, December 25",observed,,,FX cross unavailable; no Fed quote
+1993-12-26,X-YUO,"1993 grid PDF 2, December 26",observed,,,FX cross unavailable; no Fed quote
+1993-12-27,X-YUO,"1993 grid PDF 2, December 27",observed,1.7005,8.5025e+11,matched market/Fed dates; research candidate
+1993-12-28,X-YUO,"1993 grid PDF 2, December 28",observed,1.701,1.0206e+12,matched market/Fed dates; research candidate
+1993-12-29,X-YUO,"1993 grid PDF 2, December 29",observed,1.718,1.3744e+12,matched market/Fed dates; research candidate
+1993-12-30,X-YUO,"1993 grid PDF 2, December 30",observed,1.735,1.735e+12,matched market/Fed dates; research candidate
+1993-12-31,X-YUO,"1993 grid PDF 2, December 31",observed,1.7395,8.6975e+12,matched market/Fed dates; research candidate
+1994-01-01,X-YUG,"1994–95 grid PDF 1, January 1",observed,,,FX cross unavailable; no Fed quote
+1994-01-02,X-YUG,"1994–95 grid PDF 1, January 2",observed,,,FX cross unavailable; no Fed quote
+1994-01-03,X-YUG,"1994–95 grid PDF 1, January 3",observed,1.742,13936,matched market/Fed dates; research candidate
+1994-01-04,X-YUG,"1994–95 grid PDF 1, January 4",observed,1.738,17380,matched market/Fed dates; research candidate
+1994-01-05,X-YUG,"1994–95 grid PDF 1, January 5",observed,1.741,19151,matched market/Fed dates; research candidate
+1994-01-06,X-YUG,"1994–95 grid PDF 1, January 6",observed,1.7425,78412.5,matched market/Fed dates; research candidate
+1994-01-07,X-YUG,"1994–95 grid PDF 1, January 7",observed,1.7317,173170,matched market/Fed dates; research candidate
+1994-01-08,X-YUG,"1994–95 grid PDF 1, January 8",observed,,,FX cross unavailable; no Fed quote
+1994-01-09,X-YUG,"1994–95 grid PDF 1, January 9",observed,,,FX cross unavailable; no Fed quote
+1994-01-10,X-YUG,"1994–95 grid PDF 1, January 10",observed,1.7343,277488,matched market/Fed dates; research candidate
+1994-01-11,X-YUG,"1994–95 grid PDF 1, January 11",observed,1.7395,434875,matched market/Fed dates; research candidate
+1994-01-12,X-YUG,"1994–95 grid PDF 1, January 12",observed,1.735,520500,matched market/Fed dates; research candidate
+1994-01-13,X-YUG,"1994–95 grid PDF 1, January 13",observed,1.7508,1225560,matched market/Fed dates; research candidate
+1994-01-14,X-YUG,"1994–95 grid PDF 1, January 14",observed,1.751,2626500,matched market/Fed dates; research candidate
+1994-01-15,X-YUG,"1994–95 grid PDF 1, January 15",observed,,,FX cross unavailable; no Fed quote
+1994-01-16,X-YUG,"1994–95 grid PDF 1, January 16",observed,,,FX cross unavailable; no Fed quote
+1994-01-17,X-YUG,"1994–95 grid PDF 1, January 17",observed,,,FX cross unavailable; no Fed quote
+1994-01-18,X-YUG,"1994–95 grid PDF 1, January 18",observed,1.7465,17465000,matched market/Fed dates; research candidate
+1994-01-19,X-YUG,"1994–95 grid PDF 1, January 19",observed,1.7465,20958000,matched market/Fed dates; research candidate
+1994-01-20,X-YUG,"1994–95 grid PDF 1, January 20",observed,1.7368,26052000,matched market/Fed dates; research candidate
+1994-01-21,X-YUG,"1994–95 grid PDF 1, January 21",observed,1.747,34940000,matched market/Fed dates; research candidate
+1994-01-22,X-YUG,"1994–95 grid PDF 1, January 22",observed,,,FX cross unavailable; no Fed quote
+1994-01-23,X-YUG,"1994–95 grid PDF 1, January 23",observed,,,FX cross unavailable; no Fed quote
+1994-01-24,YUM,"1994–95 grid PDF 1, January 24",observed,1.7505,,outside X-YUO/X-YUG pilot; coordinate R-015
+1994-01-25,YUM,"1994–95 grid PDF 1, January 25",observed,1.7538,,outside X-YUO/X-YUG pilot; coordinate R-015
+1994-01-26,YUM,"1994–95 grid PDF 1, January 26",observed,1.7468,,outside X-YUO/X-YUG pilot; coordinate R-015
+1994-01-27,YUM,"1994–95 grid PDF 1, January 27",observed,1.7453,,outside X-YUO/X-YUG pilot; coordinate R-015
+1994-01-28,YUM,"1994–95 grid PDF 1, January 28",observed,1.733,,outside X-YUO/X-YUG pilot; coordinate R-015
+1994-01-29,YUM,"1994–95 grid PDF 1, January 29",observed,,,outside X-YUO/X-YUG pilot; coordinate R-015
+1994-01-30,YUM,"1994–95 grid PDF 1, January 30",observed,,,outside X-YUO/X-YUG pilot; coordinate R-015
+1994-01-31,YUM,"1994–95 grid PDF 1, January 31",observed,1.7399,,outside X-YUO/X-YUG pilot; coordinate R-015

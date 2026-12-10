@@ -1,0 +1,6 @@
+year,from,to,basis,nominal_quote,metal_from_g_per_unit,metal_to_g_per_unit,shipped_gbp_per_100,comparison_gbp_per_100,signed_difference_gbp,percent_difference,source_locator,source_url,disposition
+1600,NLG,GBP,London on Amsterdam bill,1041.98 NLG per GBP 100,11.42,115.07,9.92436481,9.59711319,-0.32725162,-3.29746,McCusker and Hart Table 5.3 printed p. 73,https://ndl.ethernet.edu.et/server/api/core/bitstreams/bbdf5e3e-4071-4ab9-922d-d3206018339e/content#page=89,copyrighted benchmark
+1600,NLG,GBP,Amsterdam on London attestation,33.95 schellingen per GBP with 12 grooten per schelling and 40 per guilder,11.42,115.07,9.92436481,9.81836033,-0.10600448,-1.06812,McCusker and Hart Table 5.2 printed p. 72,https://ndl.ethernet.edu.et/server/api/core/bitstreams/bbdf5e3e-4071-4ab9-922d-d3206018339e/content#page=88,copyrighted benchmark
+1600,NLG,GBP,secondary GBP workbook,10.4025798398 NLG per GBP,11.42,115.07,9.92436481,9.613,-0.31136481,-3.13738,Clio GBP v3 file 575905 Data!DC723,https://doi.org/10.34894/5NLBWR,trial only pending Denzel quote definition
+1700,X-XLT,GBP,app metal only,,7.26424820,111.35786561,6.52333642,,,,shipped Wailly and Allen–Unger anchors,,market match unavailable in held evidence
+1772,X-XSD,GBP,app metal only,,24.44300293,111.35786561,21.94995638,,,,shipped Spanish dollar and Allen–Unger anchors,,market match unavailable in held evidence

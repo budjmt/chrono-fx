@@ -1,0 +1,8 @@
+tested_year,issue,gross_median_g,winchester_weight_count,assay_median_fraction,assays_count,scenario_g_fine_per_penny,shipped_g_fine_per_100,shipped_tier,disposition
+959,Edgar Circumscription Cross,1.42,24,0.5736,5,0.814512,150.754,E,unpaired scenario
+972,Edgar Circumscription Cross,1.42,24,0.5736,5,0.814512,152.539,E,unpaired scenario
+973,Edgar Reform Small Cross,1.55,30,0.9571,5,1.483505,152.677,E,primary candidate pending verification gates
+975,Edward and Aethelred Small Cross,1.47,16,0.9413,7,1.383711,152.953,E,unpaired scenario
+979,First Hand a,1.63,59,0.9464,17,1.542632,153.508,E,unpaired scenario
+979,First Hand b,1.48,73,0.9464,17,1.400672,153.508,E,unpaired scenario
+988,Second Hand,1.40,58,0.9122,10,1.27708,154.764,E,unpaired scenario

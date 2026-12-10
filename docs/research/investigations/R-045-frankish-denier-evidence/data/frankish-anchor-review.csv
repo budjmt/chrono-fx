@@ -1,0 +1,11 @@
+subject,place,date_or_span,observation,unit,candidate,shipped_comparator,source,disposition
+Louis class II,Frankish mint standard,819-821,nominal gross,g per denier,1.8,1.7,Devroey 2015 p. 183 Table 1 and p. 198,proposed after review
+Louis class II,Frankish mint standard,819-821,elemental silver mean,percent,93.3,92.3,Devroey 2015 p. 188 Table 2,proposed after review
+Louis class II,Frankish mint standard,819-821,derived fine mass,g per 100 deniers,167.940,156.910,Devroey 2015 Tables 1-2 and current replay,proposed C
+Nevers Fecamp group,Nevers,c.975-985,mean of 12 paired assays and masses,g fine Ag per denier,1.053283,,Peigney and Sarah 2017 pp. 287 320 325-326,local evidence
+Merovingian gross standard,Francia,c.670-675,metrological reconstruction,g gross per denier,1.35,1.35,Lafaurie 1982 p. 29,retain
+Parisis conversion,France,1647,bookkeeping ratio,livres tournois per livre parisis,1.25,,Le Gendre 1647 p. 178,documentation
+Nijmegen wheat,Nijmegen capitulary,806,legal sale ceiling,deniers per modius,6,,Boretius MGH p. 132 c. 18,documentation
+Paris council wheat,reported western provinces,829,possible sale and coerced purchase,deniers per modius,12 / 4,,Council of Paris c. 52 via Naismith 2026 appendix,documentation
+Paris council wine,reported western provinces,829,possible sale and coerced purchase,deniers per modius,20 / 6,,Council of Paris c. 52 via Naismith 2026 appendix,documentation
+Reims commutation,Saint-Remi de Reims,9th century,service obligation,deniers per day,4/9,,Devroey 2015 p. 207,documentation

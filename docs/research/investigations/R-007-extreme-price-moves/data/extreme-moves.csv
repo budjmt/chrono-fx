@@ -1,0 +1,14 @@
+economy,year,previous_shipped_level,shipped_level,shipped_change_pct,shipped_source,shipped_tier,comparison_source,comparison_change_pct,disposition
+CN,1912,4.581,2.24234,-51.051299,clio-cpi,D,Raeburn wholesale in silver Table 1,-2.830189,Independent restricted wholesale basket; investigate
+TH,1913,86.167,65.326,-24.186754,clio-cpi,D,Williamson Appendix Table 8.2,-24.186704,Same historical proxy; clarify source
+TH,1920,216.453,81.231,-62.471761,clio-cpi,D,Williamson Appendix Table 8.2,-62.471847,Same historical proxy; clarify source
+TH,1931,78.6106,45.582,-42.015453,clio-cpi,D,Williamson Appendix Table 8.2,-42.015504,Same historical proxy; clarify source
+CO,1902,0.00244108,0.00172311,-29.411982,clio-cpi,D,López Mejía Cuadro 4; Pardo seven foods,338.600000,Published table text conflicts; independent image needed
+CO,1921,0.00665313,0.00467474,-29.736229,clio-cpi,D,López Mejía Cuadro 7; López Medellín food,-25.700000,Direction corroborated; exact scope and original image pending
+CO,1930,0.005879,0.00456673,-22.321313,lon-syb-1931-32,D,,,Baseline checked; source verification pending
+CU,1932,120.202,92.9293,-22.689057,clio-cpi,D,,,Baseline checked; source verification pending
+VE,1921,0.0197831,0.0147951,-25.213440,clio-cpi,D,,,Baseline checked; source verification pending
+PH,1946,2.06761,1.55071,-24.999879,clio-cpi,D,,,Baseline checked; source verification pending
+PH,1947,1.55071,1.15222,-25.697261,clio-cpi,D,,,Baseline checked; source verification pending
+GR,1902,0.105273,0.0783963,-25.530478,clio-cpi,D,,,Baseline checked; source verification pending
+ZA,1902,0.739664,0.57851,-21.787460,clio-cpi,D,,,Baseline checked; source verification pending

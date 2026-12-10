@@ -1,0 +1,20 @@
+# R-003 handoff · Poland and Hungary pilot
+
+Review the [23 target observations](data/pre-1999-controls.csv) and [verified sources](REPORT.md). Apply any approved changes through the ordinary builder, keeping the market/official distinction and all current rate values.
+
+## Proposed intervals
+
+In `scripts/data/curation.ts`, use `EXCHANGE_CONTROLS` entries of the form `{ ids, from, to, cite }`. Register the documents with the existing `book()` citation mechanism where page text supports the quote. The table gives the citation content and the annual intervals. These intervals include 1981 Hungary as a mixed year. A period note or source gloss should give the October boundary.
+
+| ids       | from |   to | Citation and excerpt or figure label                                                                                                                                                                                                                                                                                                                                           |
+| --------- | ---: | ---: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `['PLZ']` | 1979 | 1981 | Marer (1985), table 3-7 p. 58, “Poland: Zloty/Dollar Exchange Rates, 1970-82”. Include the table’s parallel official/commercial/tourist columns in the evidence record. [Image](https://documents1.worldbank.org/curated/en/356581468742460389/pdf/multi-page.pdf#page=76)                                                                                                     |
+| `['PLZ']` | 1982 | 1984 | World Bank (1987), vol. I p. 143 ¶91, “it settled to about four times the official rate and has retained this relative level.” The paragraph dates the increase to early 1982. [Image](https://documents1.worldbank.org/curated/en/962151468297307753/pdf/PUB6736000Pola0Main0report00010of02.pdf#page=162)                                                                    |
+| `['HUF']` | 1968 | 1981 | Marer (1985), p. 55, “the commercial and tourist rates were unified”, with the 1968 start and differing rates supported by World Bank memorandum table 3.12 p. 23. [Marer](https://documents1.worldbank.org/curated/en/356581468742460389/pdf/multi-page.pdf#page=73), [memorandum](https://documents1.worldbank.org/curated/en/659841468034515709/pdf/multi0page.pdf#page=30) |
+| `['HUF']` | 1982 | 1984 | Asea and Dueker (1995), “Official and Black Market Exchange Rates For Hungary”, figure 2. The axis and chart establish the specific period and divergence. [Image](https://s3.amazonaws.com/real.stlouisfed.org/wp/1995/1995-003.pdf#page=22)                                                                                                                                  |
+
+If the automatic checker cannot read the plotted title, cite the text in §4 as well and retain the image locator for visual review. The source of the rate values remains the World Bank. The `downgrade` helper appends the control note and uses the worse tier. Under that rule PLZ 1982 stays D, including its existing high-inflation explanation. The current generic control note works for these entries. Distinguishing commercial rates from the black market in the display is an optional wording improvement for review.
+
+## Integration checks
+
+Confirm exactly 22 A-to-C changes and one note appended to an existing D. Compare all 23 rates and the years immediately outside the proposed intervals. Run citation checks, data validation and golden conversions. Check the effect of automatic method choice on sample cross-date routes before release. Link the final decisions from the data-source notes. The pilot leaves the documented [broader inventory](data/follow-up-inventory.csv) for separate claims.

@@ -1,0 +1,44 @@
+currency,year,candidate_lcu_per_usd,original_wdi_lcu_per_usd,basis,source_locator,disposition,proposed_tier
+X-SVP,1955,35,,basic official fixed,IMF AR1957 p. 137 and House 91-1228 p. 3,conditional,C
+X-SVP,1956,35,,basic official fixed,IMF AR1957 p. 137 and House 91-1228 p. 3,first-pass review,C
+X-SVP,1957,35,,basic official fixed,IMF AR1957 p. 137 and House 91-1228 p. 3,first-pass review,C
+X-SVP,1958,35,,basic official fixed,IMF AR1957 p. 137 and House 91-1228 p. 3,first-pass review,C
+X-SVP,1959,35,,basic official fixed,IMF AR1957 p. 137 and House 91-1228 p. 3,first-pass review,C
+X-SVP,1960,35,,basic official fixed,IMF AR1957 p. 137 and House 91-1228 p. 3,first-pass review,C
+X-SVP,1961,35,,basic official fixed,IMF AR1957 p. 137 and House 91-1228 p. 3,first-pass review,C
+X-SVP,1962,60,,effective official composite,IDA P-749 Table 11 PDF p. 47,later review,C
+X-SVP,1963,60,,effective official composite,IDA P-749 Table 11 PDF p. 47,later review,C
+X-SVP,1964,60,,effective official composite,IDA P-749 Table 11 PDF p. 47,later review,C
+X-SVP,1965,60,,effective official composite,IDA P-749 Table 11 PDF p. 47,later review,C
+X-SVP,1966,89,,full-year effective official composite,IDA P-749 Table 11 PDF p. 47,later review,C
+X-SVP,1967,118,,effective official fixed,Federal Reserve IFDP 9 p. 5 and IDA P-749 Table 11,first-pass review,C
+X-SVP,1968,118,,effective official fixed,Federal Reserve IFDP 9 p. 5 and IDA P-749 Table 11,first-pass review,C
+X-SVP,1969,118,,effective official fixed,Federal Reserve IFDP 9 p. 5 and IDA P-749 Table 11,first-pass review,C
+X-SVP,1970,,,annual gap,,no annual candidate,
+X-SVP,1971,286,,parallel annual average,UN A/CN.2/R.403 Annex I PDF p. 4,later review,C
+X-SVP,1972,,,annual gap,,no annual candidate,
+X-SVP,1973,,,annual gap,,no annual candidate,
+X-SVP,1974,,,annual gap,,no annual candidate,
+X-SVP,1975,,,annual gap,,no annual candidate,
+X-LRK,1955,,,annual gap,,no annual candidate,
+X-LRK,1956,,,annual gap,,no annual candidate,
+X-LRK,1957,35,,basic official fixed,GAO B-133080 p. 8 and FRED FXRATELAA618NUPN scale check,first-pass review,C
+X-LRK,1958,46.25,,monthly-equivalent hypothesis,FRED FXRATELAA618NUPN and GAO B-133080 p. 8,later review,C
+X-LRK,1959,80,,basic official fixed,GAO B-133080 p. 8 and FRED FXRATELAA618NUPN scale check,first-pass review,C
+X-LRK,1960,80,80.0001547257747,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1961,80,80.0001547257747,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1962,80,80.0001547257747,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1963,80,80.0001547257747,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1964,240,240.000464177324,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1965,240,240.000464177324,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1966,240,240.000464177324,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1967,240,240.000464177324,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1968,240,240.000464177324,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1969,240,240.000464177324,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1970,240,240.000464177324,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1971,240,240.000464177324,basic official WDI annual,WDI LAO PA.NUS.FCRF country-year row,first-pass review,C
+X-LRK,1972,510,510.000986376813,WDI annual quote regime under review,WDI LAO PA.NUS.FCRF country-year row,later review,C
+X-LRK,1973,600,600.00116044331,WDI annual quote regime under review,WDI LAO PA.NUS.FCRF country-year row,later review,C
+X-LRK,1974,600,600.00116044331,WDI annual quote regime under review,WDI LAO PA.NUS.FCRF country-year row,later review,C
+X-LRK,1975,725,725.001402202333,WDI annual quote regime under review,WDI LAO PA.NUS.FCRF country-year row,later review,C
+X-LRK,1976,,429.167267947815,currency transition,WDI LAO PA.NUS.FCRF country-year row,no royal annual candidate,

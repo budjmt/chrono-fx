@@ -1,0 +1,9 @@
+currency,year_or_period,place,locator,reading,verification,decision
+X-XEP,1086,Cambridgeshire,Domesday p. XXI right column Badburgham,xl den with abbreviation stroke,Facsimile visually checked,Historical example only
+X-XEP,1086,Cambridgeshire,Domesday p. XXI right column Papesuuorde,xii den with abbreviation stroke,Facsimile visually checked,Same manuscript as Badburgham
+X-XFD,early tenth century,Laon,MS 424 f. 109v; Garipzanov sec. 3,d(ena)r(ios) XX,Scholarly transcription checked,Outside current currency validity
+X-XFD,early tenth century,Laon,MS 424 f. 149v; Garipzanov sec. 6,d(ena)r(ii) XII,Scholarly transcription checked,Same hand; outside current currency validity
+X-XVD,1795,Leipzig,von Clausberg image 38 abbreviations table,hash-like sign beside Ducaten,Printed image visually checked,Generic ducat; Venetian identity not established
+X-XVD,1848,Grimma,Schiebe printed p. 39 viewer image 69,hash-like sign beside Ducat,Printed image visually checked,Generic ducat; outside current Venetian currency validity
+X-XSD,1778-09-12,New Orleans,Pollock reproduction; Cajori fig. 4 printed p. 528,$ before 8613 with distinct smaller component 4,Published photograph visually checked,Candidate dated usage note
+X-XSD,1778-09-12,New Orleans,Pollock reproduction; Cajori fig. 4 printed p. 528,Flourished mark before 5997,Published photograph visually checked,Shape visible; literal ps and smaller unit unresolved

@@ -1,0 +1,19 @@
+date,precision,measure,unit,value,basket_or_instrument,source_locator,verified,join_role,disposition
+2008-11-14,day,stored reconstructed CPI,index normalised to 2010=100,2307.92,stock-implied endpoint,built monthly offset 22; Hanke and Kwok 2009 table 1 p. 355,code and image,old side endpoint only,retain D
+2008-11,month,retail maize grain,USD/kg,0.46,Mbare market Harare,FEWS NET Dec 2008–Jan 2009 p. 3,text and image,commodity comparison,check only
+2008-11,month,cash FX,ZWR/USD,773367,street-cash monthly average,IASB 2010 staff paper p. 21 table,table image,FX only,check only
+2008-11,month,share-implied FX,ZWR/USD,75700617933333300,OMIR monthly average,IASB 2010 staff paper p. 21 table,table image,FX proxy only,check only
+2008-11,month,shipped FX,ZWR/USD,669000000000,press compilation and share-price proxy,monthly.fx.ZWR offset 3,code,FX only,retain D pending instrument audit
+2008-12,month,retail maize grain,USD/kg,0.85,Mbare market Harare,FEWS NET Dec 2008–Jan 2009 p. 3,text and image,commodity comparison,check only
+2008-12,month,cash FX,ZWR/USD,629748387,street-cash monthly average,IASB 2010 staff paper p. 21 table,table image,FX only,check only
+2008-12,month,share-implied FX,ZWR/USD,13091290322580600,month-labelled OMIR accounting proxy,IASB 2010 staff paper p. 21 table,table image,FX proxy only,check only; underlying method unknown
+2008-12,month,family basket,ZWR,86400000000,reported CCZ basket cash or bank basis unstated,Al Jazeera 2009-01-26 economic-quagmire section,report only,potential basket input,original item sheet unavailable
+2008-12,month,family basket,USD,288,parenthetical equivalent; collection unclear,Al Jazeera 2009-01-26 economic-quagmire section,report only,candidate quotient 3e8 ZWR/USD,disqualified as a bridge; same implied rate on wage
+2008-12,month,all-items CPI,index December 2008=100,100.0,USD-price CPI reference,Reserve Bank of Zimbabwe December 2009 MPS p. 21 Inflation Profile; IMF CR 09/139 statistical appendix,table image and statistical appendix,USD side only,separate scoped candidate; reuse pending
+2009-01-05,day,cash FX,ZWR/USD,7000000000,reported black-market banknotes,Makochekanwa 2009 p. 17 §4.2.5,page image,FX only,check only; underlying dealer records unknown
+2009-01-05,day,transfer FX,ZWR/USD,2000000000000000,reported RTGS deposit,Makochekanwa 2009 p. 17 §4.2.5,page image,FX only,check only; underlying dealer records unknown
+2009-01,month,retail maize grain,USD/kg,0.57,Mbare market Harare,FEWS NET Dec 2008–Jan 2009 p. 3,text and image,commodity comparison,check only
+2009-01-26,day,illustrative basket,USD,24.20,10 items; October 2008 same USD basket 43.45,Reserve Bank of Zimbabwe January 2009 MPS p. 68 totals,table image,USD comparison only,check only
+2009-01,month,all-items CPI,index December 2008=100,97.7,USD-price CPI; January monthly change minus 2.30 percent,Reserve Bank of Zimbabwe December 2009 MPS p. 21 Inflation Profile; IMF CR 09/139 statistical appendix,table image and statistical appendix,USD side only,separate scoped candidate; reuse pending
+2009-02,month,all-items CPI,index December 2008=100,94.6,USD-price CPI,Reserve Bank of Zimbabwe December 2009 MPS p. 21 Inflation Profile,table image,USD benchmark only,check for later packet
+2009,year,stored USD-era CPI,index normalised to 2010=100,97.066,annual CPI and D join marker,built history cpi.ZW 2009,code,current join result,retain D

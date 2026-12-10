@@ -1,0 +1,5 @@
+currency,year,shipped_lcu_per_usd,shipped_source,tier,quote_basis,disposition
+CSK,1969,7.2,stjb-ddr-1970,C,official parity,retain
+CSK,1970,27,un-ama,C,matches documented commercial rate,retain and annotate
+KPW,1969,1.2012,stjb-ddr-1970,C,derived nominal parity from builder,retain
+KPW,1970,2.57,un-ama,C,matches documented noncommercial rate,retain and annotate

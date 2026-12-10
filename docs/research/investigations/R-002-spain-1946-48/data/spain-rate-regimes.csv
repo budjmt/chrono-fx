@@ -1,0 +1,19 @@
+year,period,transaction_class,rate_esp_per_usd,aggregation,source_record,app_rate_esp_per_usd,app_tier,disposition
+1946,1946-02-05 onward,New York dollar quotation,10.95,inverse of average daily cents per peseta,Fed 1976 table 15.24 p. 1045 year row and footnote 2,10.95,A,Retain at C
+1946,1946-12-26,IEME ordinary buying dollars,10.95,dated official quote,BOE 360 p. 3321 Dólares ordinary Compra,10.95,A,Confirms level of retained rate
+1946,1946-12-26,IEME ordinary selling dollars,11.22,dated official quote,BOE 360 p. 3321 Dólares ordinary Venta,10.95,A,Context for authorised imports
+1946,1946,parallel market,25.47,published annual series,Banco de España 2014 appendix A.4 p. 115 series 26c,10.95,A,Comparison only
+1947,1947,New York dollar quotation,10.95,inverse of average daily cents per peseta,Fed 1976 table 15.24 p. 1045 year row,10.95,A,Retain at C
+1947,1947-08-30,IEME ordinary buying dollars,10.95,dated official quote,BOE 242 p. 2125 Dólares ordinary Compra,10.95,A,Confirms level of retained rate
+1947,1947-08-30,IEME ordinary selling dollars,11.22,dated official quote,BOE 242 p. 2125 Dólares ordinary Venta,10.95,A,Context for authorised imports
+1947,1947,parallel market,33.93,published annual series,Banco de España 2014 appendix A.4 p. 115 series 26c,10.95,A,Comparison only
+1948,through 1948-12-17,New York dollar quotation,10.95,inverse of average daily cents per peseta,Fed 1976 table 15.24 p. 1045 year row and footnote 5,10.95,A,Retain at C and note December schedules
+1948,1948-11-11,IEME ordinary buying dollars,10.95,dated official quote,BOE 316 p. 2769 Dólares ordinary Compra,10.95,A,Confirms level of retained rate
+1948,1948-11-11,IEME ordinary selling dollars,11.22,dated official quote,BOE 316 p. 2769 Dólares ordinary Venta,10.95,A,Context for authorised imports before rollout
+1948,1948-12-17,salt exports,12.59,dated commodity schedule,BOE 352 p. 3113 Exportaciones Sal,10.95,A,December example only
+1948,1948-12-23,selected industrial machinery imports,27.375,dated commodity schedule,BOE 358 p. 3161 Importaciones Maquinaria,10.95,A,December example that rounds to the Reinhart December value
+1948,1948-12-29,penicillin and named pharmaceuticals imports,19.71,dated commodity schedule,BOE 364 p. 3201 Importaciones Penicilina,10.95,A,December example only
+1948,1948,parallel market,34.02,published annual series,Banco de España 2014 appendix A.4 p. 115 series 26c,10.95,A,Comparison only
+1949,1949,official series with transaction coverage under review,30.385,arithmetic average of 12 monthly observations,Reinhart and Rogoff official column BZ rows 44–55,30.385,C,Keep provisionally with qualification
+1949,1949,estimated merchandise trade,14.97,annual weighted reconstruction,Serrano Sanz and Asensio Castillo 1997 table 1 p. 558,30.385,C,Conditional policy alternative only
+1949,1949,parallel market,40.27,published annual series,Banco de España 2014 appendix A.4 p. 115 series 26c,30.385,C,Comparison only

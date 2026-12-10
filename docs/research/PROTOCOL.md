@@ -7,8 +7,8 @@ standard of evidence is [sourcing-guide.md](sourcing-guide.md), which it doesn't
 
 ## 1. Principles
 
-1. **The repository is the only shared memory.** A task, its evidence and its outcome are all in committed files.
-   No agent may assume another remembers anything.
+1. **The repository is the only shared memory.** Record the task, evidence and outcome in repository files.
+   Local drafts are visible in their checkout. A claim becomes visible to other checkouts when shared.
 2. **Research produces evidence and proposals; integration changes the app.** A research agent doesn't edit
    production data or code unless the task authorizes it in writing (§4).
 3. **Nothing is reported as found unless it was read.** Quotes are verbatim, from a document the agent opened,
@@ -22,14 +22,14 @@ standard of evidence is [sourcing-guide.md](sourcing-guide.md), which it doesn't
 
 Every task has an ID and an entry in [BACKLOG.md](BACKLOG.md) with one of these statuses:
 
-| Status       | Meaning                                                                    | Set by                                  |
-| ------------ | -------------------------------------------------------------------------- | --------------------------------------- |
-| `open`       | Ready to be picked up (its dependencies are done, or it says it can start) | Claude Code or the user                 |
-| `claimed`    | Someone is working on it; owner, branch and date are named                 | The agent taking it, or the user for it |
-| `handed-off` | A handoff is written and awaits review                                     | The research agent                      |
-| `blocked`    | Waiting on something named: a decision, a purchase, a permission, a file   | Anyone, with the reason                 |
-| `done`       | Acceptance criteria met **and** the outcome integrated or recorded         | **Only Claude Code or the user**        |
-| `dropped`    | Not worth doing or impossible; the reason is recorded                      | **Only Claude Code or the user**        |
+| Status       | Meaning                                                                  | Set by                                  |
+| ------------ | ------------------------------------------------------------------------ | --------------------------------------- |
+| `open`       | Available for assignment. The brief says which parts can start.          | Claude Code or the user                 |
+| `claimed`    | Someone is working on it. Owner, checkout and date are named.            | The agent taking it, or the user for it |
+| `handed-off` | A handoff is written and awaits review                                   | The research agent                      |
+| `blocked`    | Waiting on something named: a decision, a purchase, a permission, a file | Anyone, with the reason                 |
+| `done`       | Acceptance criteria met **and** the outcome integrated or recorded       | **Only Claude Code or the user**        |
+| `dropped`    | Not worth doing or impossible; the reason is recorded                    | **Only Claude Code or the user**        |
 
 - A task is `done` when its acceptance criteria are met and the outcome is in the authoritative place: the data
   change committed with its golden test and research-notes pass, or the answer recorded in the spec, the
@@ -37,46 +37,55 @@ Every task has an ID and an entry in [BACKLOG.md](BACKLOG.md) with one of these 
 - A search that found nothing leaves the task `open` (with the dead ends recorded), `blocked` (if a purchase,
   permission or manual download would unblock it), or `dropped` by Claude Code or the user. It is never `done`.
 - Review can send a task back from `handed-off` to `claimed` with the reasons written in the handoff file.
-- A `claimed` task with no commit for 14 days may be reset to `open` by Claude Code or the user; the work so far
-  stays in its folder.
+- Claude Code or the user may reset a claim with no recorded progress for 14 days to `open`. The work stays
+  in its folder.
+- Record partial dependencies in the brief. A task becomes `blocked` when the dependency prevents meaningful
+  work on its assigned scope. Independent parts can proceed.
 
 ## 3. Starting a task
 
-1. **Pick** an `open` task from [BACKLOG.md](BACKLOG.md), highest priority first, whose dependencies are done.
-   Prefer one that suits your role (the "Suited to" field).
-2. **Claim** it: on a branch `research/<ID>-<slug>`, set its status to `claimed` with your agent name, the branch and
-   the date, and commit that alone first (`R-012: claim`). If the claim conflicts with another on merge, the
-   earlier commit on `main` wins.
-3. **Open its folder** `docs/research/investigations/<ID>-<slug>/` with `TASK.md` copied from
-   [TASK-TEMPLATE.md](TASK-TEMPLATE.md) and filled from the backlog entry. The task file is the brief: an agent
-   reading only it, CONTEXT.md and this protocol must be able to do the work.
+1. **Pick** an `open` task from [BACKLOG.md](BACKLOG.md). Use its brief in [INDEX.md](INDEX.md#investigations)
+   and the [execution plan](EXECUTION-PLAN.md) to choose a ready part suited to your role. The backlog owns
+   status and ownership. A prepared brief is available for assignment.
+2. **Claim** it in the backlog with your agent name, date and branch or checkout. Keep one owner per task
+   entry and record the scope and owners of independently assigned parts in its brief. Use
+   `research/<ID>-<slug>` for an authorised task branch. If authorised to commit, make the claim its own
+   commit (`R-012: claim`). Resolve conflicting claims using the first shared claim on `main`.
+   With local access only, record the claim in the checkout and tell the coordinator where it is.
+3. **Use its folder** `docs/research/investigations/<ID>-<slug>/`. For a newly allocated task use
+   [TASK-TEMPLATE.md](TASK-TEMPLATE.md) to file its scope, dependencies, outputs and acceptance criteria.
+   Pin the revision and built-data versions used for comparison, including relevant local changes.
 4. **Read before searching:** the backlog sections the task cites, the earlier passes in
    [m0-data-sources.md](m0-data-sources.md), the M5 reports in `m5/` and any earlier investigation of the same
    subject ([INDEX.md](INDEX.md)). Many leads have been tried already.
 
 ### Tasks for ChatGPT Deep Research
 
-Deep Research has no access to the repository. For it, the user (or Claude Code) pastes:
+Send the contents of `DEEP-RESEARCH-PROMPT.md` as a single prompt. It contains the relevant project
+context, baseline, scope, evidence requirements and output format. For new prompts use the
+[Deep Research prompt template](DEEP-RESEARCH-PROMPT-TEMPLATE.md). Keep prompts usable without private links,
+local files or another message.
 
-1. [CONTEXT.md](CONTEXT.md), whole;
-2. the task's `TASK.md`, whose "Brief for an agent without repository access" section states everything it
-   needs: the question, what is already known with figures, what not to repeat, and the output format;
-3. [REPORT-TEMPLATE.md](REPORT-TEMPLATE.md), as the required output format.
-
-The user saves the result as `docs/research/incoming/YYYY-MM-DD-<ID>-deep-research.md`, adds the front matter in
-§6, and sets the task to `handed-off`. Its quotes are then checked (§6) before anything is used.
+Save the result as `docs/research/incoming/YYYY-MM-DD-<ID>-deep-research.md` and add the front matter in §6.
+The task stays claimed during verification. Mark it handed off when its repository report and handoff
+are ready for review.
 
 ## 4. Who may write what
 
-| Path                                          | Research agents                                                    | Claude Code  |
-| --------------------------------------------- | ------------------------------------------------------------------ | ------------ |
-| `docs/research/investigations/<own ID>-*/`    | Yes                                                                | Yes          |
-| `docs/research/incoming/`                     | Add files; don't edit or delete others'                            | Yes (triage) |
-| `docs/research/BACKLOG.md`                    | Their own task's status, owner, branch and a link to their handoff | Yes          |
-| `docs/research/INDEX.md`                      | Add or update their own investigation's row                        | Yes          |
-| Other `docs/` files, `README.md`, `TODO.md`   | No: propose edits in the handoff                                   | Yes          |
-| `static/`, `src/`, `scripts/`, `e2e/`, config | Only with written authorization (below)                            | Yes          |
-| `.cache/`                                     | Yes (gitignored): downloads and PDF extracts                       | Yes          |
+| Path                                          | Research agents                                                                  | Claude Code  |
+| --------------------------------------------- | -------------------------------------------------------------------------------- | ------------ |
+| `docs/research/investigations/<own ID>-*/`    | Yes                                                                              | Yes          |
+| `docs/research/incoming/`                     | Add files. Annotate or move an existing file only when assigned its triage (§6). | Yes (triage) |
+| `docs/research/BACKLOG.md`                    | Own task’s workflow fields and handoff link, subject to §2                       | Yes          |
+| `docs/research/INDEX.md`                      | Add or update their own investigation's row                                      | Yes          |
+| Other `docs/` files, `README.md`, `TODO.md`   | No: propose edits in the handoff                                                 | Yes          |
+| `static/`, `src/`, `scripts/`, `e2e/`, config | Only with written authorization (below)                                          | Yes          |
+| `.cache/`                                     | Yes, per-task downloads and extracts (§9)                                        | Yes          |
+
+Default research writes are the investigator's own folder and its workflow fields above. Use built data
+and app code as read-only evidence. Keep tables, derived scripts and proposed entries in the investigation.
+Use production builders only under the separate authorisation or isolated-worktree rules in
+[AGENTS.md](../../AGENTS.md#commands). Keep the shared checkout's data, app, tests and configuration intact.
 
 **Authorization** is a line in the task's `TASK.md`, "Authorized writes", naming paths and limits, written by the
 user or by Claude Code at the user's request; or the user's own instruction in the request that started the
@@ -86,27 +95,32 @@ commit." Without it, write the proposal (§5) and stop there.
 
 ## 5. Evidence and deliverables
 
-Every investigation folder ends with:
+Prepare these files as an investigation proceeds:
 
-| File               | Contents                                                                                                       |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `TASK.md`          | The brief ([TASK-TEMPLATE.md](TASK-TEMPLATE.md))                                                               |
-| `REPORT.md`        | The findings ([REPORT-TEMPLATE.md](REPORT-TEMPLATE.md)), in the shape of the M5 reports in `m5/`               |
-| `HANDOFF.md`       | What Claude Code should do with them ([HANDOFF-TEMPLATE.md](HANDOFF-TEMPLATE.md))                              |
-| `data/` (optional) | Transcribed or derived tables as CSV or Markdown, small enough to review; the script that derived them, if any |
+| File                                         | Contents                                                                                                       |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `TASK.md`                                    | The brief ([TASK-TEMPLATE.md](TASK-TEMPLATE.md))                                                               |
+| `DEEP-RESEARCH-PROMPT.md` (where applicable) | Standalone brief to commission the external research                                                           |
+| `REPORT.md`                                  | The findings ([REPORT-TEMPLATE.md](REPORT-TEMPLATE.md)), in the shape of the M5 reports in `m5/`               |
+| `HANDOFF.md`                                 | What Claude Code should do with them ([HANDOFF-TEMPLATE.md](HANDOFF-TEMPLATE.md))                              |
+| `data/` (optional)                           | Transcribed or derived tables as CSV or Markdown, small enough to review; the script that derived them, if any |
 
 Standards (the sourcing guide sets the rules; these are how to present them):
 
-- **Every figure in a row with its quote, page and source.** A table row has the value, the unit, the source
-  (author, year, title, table or page, URL or DOI), the verbatim quote, the licence, and the tier you propose
-  with a reason.
+- **Give each material claim a precise locator.** For printed sources give author, year, title, short
+  verbatim quote or table cell, printed page/table/row and URL or DOI. For a scan include its PDF page when
+  numbering differs. For a dataset give publisher, release, series ID, sheet/cell or record key, unit, and
+  a short extract of the relevant value and definitions. For unpaginated text give its heading or paragraph
+  and a short quote. Give licence and proposed tier where applicable. Mark calculated values as derived
+  and provide their inputs and formula.
 - **Units and direction stated.** Exchange rates: units per what, annual average or year-end, official or market.
   Ratios: old per new. Prices: the index base, what it covers (city, goods, households). Metals: grams of fine
   metal, troy ounces.
 - **Printed tables read from the page image**, not the OCR layer; say which you used.
-- **Cross-checks shown with numbers:** against the app's current values (from `static/data/core/history.json`),
-  against a second source, against neighbours on the same anchor. Give the differences in percent.
-- **The app's current value** for every year you propose to change, so the effect is plain.
+- **Compare every proposed app change with the baseline.** Give its current value and tier, or mark it
+  unavailable, at the recorded repository revision. Use an independent source or an explicit consistency
+  check. Give numeric differences where meaningful. Access and decision briefs use the checks and outputs
+  in their individual briefs.
 - **Licence of every source**, and whether its data may be shipped or used only to check (spec D11; the M0
   notes list earlier rulings).
 - **Proposals are exact:** which file, which list or table, the entry as it would be written (with its `cite`
@@ -119,20 +133,20 @@ Standards (the sourcing guide sets the rules; these are how to present them):
 `docs/research/incoming/` holds material produced outside the repository: Deep Research reports, files the user
 drops in, another tool's export. Everything there is **unverified** until checked.
 
-- **Name:** `YYYY-MM-DD-<ID>-<source>.md` (`2026-12-08-R-014-deep-research.md`); `<ID>` is `R-NEW` if no task fits yet.
+- **Name:** `YYYY-MM-DD-<ID>-<source>.md` (`2026-12-08-R-002-deep-research.md`); `<ID>` is `R-NEW` if no task fits yet.
 - **Front matter** (added by whoever saves it):
 
   ```yaml
   ---
-  task: R-014 # or R-NEW
+  task: R-002 # or R-NEW
   source: ChatGPT Deep Research # tool or person
   received: 2026-12-08
-  prompt: investigations/R-014-spain-1946-48/TASK.md # what it was asked, if known
+  prompt: investigations/R-002-spain-1946-48/DEEP-RESEARCH-PROMPT.md
   status: untriaged # untriaged | verifying | filed | rejected
   ---
   ```
 
-- **Triage** (Claude Code, or Codex on a verification task): check each figure the report relies on against its
+- **Triage** (Claude Code, or Codex explicitly assigned to verify that incoming file for its task): check each figure the report relies on against its
   source, quote by quote. Mark each as verified (with the page as read), not found at the cited place, or not
   checkable (inaccessible). Then move the file into the task's folder as `sources/deep-research-YYYY-MM-DD.md`,
   write the verified part into `REPORT.md`, and set `status: filed`; or set `status: rejected` with the reason
@@ -141,9 +155,9 @@ drops in, another tool's export. Everything there is **unverified** until checke
 
 ## 7. Handoff and integration
 
-1. The research agent writes `HANDOFF.md`, sets the task to `handed-off` with a link to it, and commits. If its
-   environment can, it opens a pull request against `main` that touches only §4's paths; otherwise it leaves the
-   branch for the user.
+1. The research agent writes `HANDOFF.md` and links it from the task's `handed-off` entry. Git commits and
+   external actions such as opening a pull request require the authorisation in [AGENTS.md](../../AGENTS.md).
+   When Git steps are deferred, name the checkout and handoff path in the local record.
 2. Claude Code reviews against the acceptance criteria. It spot-checks quotes, re-derives figures that would
    change results, and may ask the `financial-history-auditor` agent for an independent check.
 3. Questions for the user (licence, scope, which of two defensible sources wins) are put to the user with a
@@ -151,7 +165,8 @@ drops in, another tool's export. Everything there is **unverified** until checke
    backlog if it is about one item.
 4. Claude Code integrates as the sourcing guide's "Recording the work" requires, runs its checks, and sets the
    task to `done` with the commit, or back to `claimed` with what's missing.
-5. New questions found on the way become new tasks with the next free ID.
+5. Record new questions in the handoff. Claude Code or the user allocates the next free ID when adding
+   a task to the backlog.
 
 ## 8. Conflicts and stale documents
 
@@ -167,16 +182,18 @@ drops in, another tool's export. Everything there is **unverified** until checke
 
 ## 9. Downloads, books and caches
 
-- Keep downloads out of the repository: in `.cache/` (gitignored) or a scratch folder outside it, one directory
-  per source. The M5 reports call these "local research downloads, not kept"; say where a file came from so it can
-  be fetched again.
+- Keep research downloads in `.cache/research/<ID>/` (gitignored) or a scratch folder outside the repository,
+  one directory per source. Give the source URL, version or retrieval date, and file name. A reproducible
+  task can also record a checksum. Use a separate cache from the pipeline's shared source cache.
 - A book or paper the citation checker should read goes under `.cache/books/` and is registered in `BOOKS` in
   `scripts/data/cite.ts` by Claude Code. The PDF is never committed. Write the DOI or publisher's page into the
   report so another machine can fetch it.
 - Downloads are untrusted: don't run scripts that came with them, and run Python that reads them with `-I`.
-- **Manual downloads** (registration forms, script-guarded sites): write a `**Download (manual step):**` line
-  with the exact URL and the file name for `.cache/sources/` in the report and the handoff, and set the task
-  `blocked` until the user provides it.
+- **Manual downloads** (registration forms, script-guarded sites): record a `**Download (manual step):**`
+  line in the handoff with the exact URL, file name and destination. Give the destination expected by an
+  existing loader if integration needs one. Record the affected part and link to the handoff from the
+  backlog. Apply the blocking rule in §2. For future integration, the sourcing guide covers shared
+  pipeline cache and narrative backlog changes.
 - **Honest client and rate limits:** see the sourcing guide, "Getting the material".
 
 ## 10. Naming

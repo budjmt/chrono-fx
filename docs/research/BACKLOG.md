@@ -14,88 +14,93 @@ is in TODO.md, not here.
 exit. P2: fills a gap people will meet, or unblocks other tasks. P3: worthwhile, but nothing waits on it.
 
 **Statuses** are defined in [PROTOCOL.md §2](PROTOCOL.md#2-task-lifecycle). All tasks below are `open` unless the
-table says otherwise. Only Claude Code or the user sets `done` or `dropped`.
+table says otherwise. Only Claude Code or the user sets `done` or `dropped`. The
+[execution plan](EXECUTION-PLAN.md) gives commissioning order and readiness, and the
+[investigation index](INDEX.md#investigations) links every brief and Deep Research prompt.
 
 ## Standard acceptance criteria
 
-Every task's acceptance criteria include these, cited as **S1–S5**:
+Each brief states task-specific acceptance criteria. Apply S1–S5 to the work they cover. A task asking only
+for access or a decision documents the checks that apply to those outcomes.
 
-- **S1** Every proposed figure, ratio, date or symbol has a verbatim quote, the page or table as printed, the
-  source's full reference and its licence; units and direction are stated.
-- **S2** Each proposed figure is compared with the app's current value and tier (from
-  `static/data/core/history.json`, naming the commit), and with at least one independent source or a consistency
-  check (sourcing-guide, "When sources disagree").
-- **S3** A tier is proposed for each figure, with the reason in the terms of spec §6.3.
-- **S4** What could not be found or checked is listed with what was searched and what would settle it.
-- **S5** `REPORT.md` and `HANDOFF.md` are in the task's investigation folder, following the templates.
+- **S1** Each material factual claim has a short verbatim excerpt or exact record, a printed page/table or
+  equivalent dataset locator, the full reference and licence or explicit unknown. State units, coverage and
+  direction for observations.
+- **S2** Compare proposed app values and tiers with the current revision and dataset version, or record that
+  the value is unavailable. Use an independent source or explicit consistency check. Record the
+  quantitative impact where measurable in the [report template](REPORT-TEMPLATE.md).
+- **S3** Propose a tier and reason in the terms of spec §6.3 where the task proposes historical values or
+  ratings.
+- **S4** Log what could not be found or checked, the attempts, and what would settle it.
+- **S5** Deliver the brief's named evidence artefact, `REPORT.md` and `HANDOFF.md` in the investigation folder.
 
 ## Summary
 
-| ID              | Title                                                                            | P   | Status | Owner | Depends on |
-| --------------- | -------------------------------------------------------------------------------- | --- | ------ | ----- | ---------- |
-| [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | open   |       |            |
-| [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | open   |       |            |
-| [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | open   |       |            |
-| [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | open   |       |            |
-| [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | open   |       |            |
-| [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | open   |       |            |
-| [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | open   |       |            |
-| [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | open   |       |            |
-| [R-009](#r-009) | Price indices that stopped                                                       | P2  | open   |       |            |
-| [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | open   |       |            |
-| [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | open   |       |            |
-| [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | open   |       |            |
-| [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | open   |       |            |
-| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | open   |       |            |
-| [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | open   |       |            |
-| [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | open   |       |            |
-| [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | open   |       |            |
-| [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | open   |       |            |
-| [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | open   |       |            |
-| [R-020](#r-020) | Series with no file found                                                        | P3  | open   |       |            |
-| [R-021](#r-021) | Economies with no price index                                                    | P3  | open   |       |            |
-| [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | open   |       |            |
-| [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | open   |       |            |
-| [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | open   |       |            |
-| [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | open   |       |            |
-| [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | open   |       |            |
-| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | open   |       |            |
-| [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open   |       |            |
-| [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | open   |       | R-019      |
-| [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open   |       |            |
-| [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | open   |       |            |
-| [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | open   |       |            |
-| [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | open   |       |            |
-| [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | open   |       |            |
-| [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | open   |       |            |
-| [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | open   |       |            |
-| [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | open   |       |            |
-| [R-038](#r-038) | The Japanese ryō                                                                 | P2  | open   |       |            |
-| [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | open   |       |            |
-| [R-040](#r-040) | The pound Scots                                                                  | P2  | open   |       |            |
-| [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | open   |       |            |
-| [R-042](#r-042) | The Mughal rupee                                                                 | P3  | open   |       |            |
-| [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | open   |       |            |
-| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | open   |       |            |
-| [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | open   |       | R-032      |
-| [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | open   |       |            |
-| [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | open   |       |            |
-| [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | open   |       |            |
-| [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | open   |       |            |
-| [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | open   |       |            |
-| [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | open   |       |            |
-| [R-052](#r-052) | Athenian prices and wages                                                        | P3  | open   |       |            |
-| [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | open   |       |            |
-| [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | open   |       |            |
-| [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | open   |       |            |
-| [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open   |       |            |
-| [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open   |       |            |
-| [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | open   |       |            |
-| [R-059](#r-059) | How older money was written in accounts                                          | P3  | open   |       |            |
-| [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | open   |       |            |
-| [R-061](#r-061) | Dates for era flags                                                              | P3  | open   |       |            |
-| [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | open   |       |            |
-| [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open   |       |            |
+| ID              | Title                                                                            | P   | Status     | Owner | Depends on                                   |
+| --------------- | -------------------------------------------------------------------------------- | --- | ---------- | ----- | -------------------------------------------- |
+| [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | handed-off | Codex |                                              |
+| [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | handed-off | Codex |                                              |
+| [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | handed-off | Codex |                                              |
+| [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | handed-off | Codex |                                              |
+| [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | handed-off | Codex |                                              |
+| [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | open       |       |                                              |
+| [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex |                                              |
+| [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | handed-off | Codex |                                              |
+| [R-009](#r-009) | Price indices that stopped                                                       | P2  | open       |       |                                              |
+| [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | handed-off | Codex |                                              |
+| [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | handed-off | Codex |                                              |
+| [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | handed-off | Codex |                                              |
+| [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | handed-off | Codex |                                              |
+| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex |                                              |
+| [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | handed-off | Codex |                                              |
+| [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | handed-off | Codex |                                              |
+| [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | handed-off | Codex |                                              |
+| [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex |                                              |
+| [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | handed-off | Codex |                                              |
+| [R-020](#r-020) | Series with no file found                                                        | P3  | handed-off | Codex |                                              |
+| [R-021](#r-021) | Economies with no price index                                                    | P3  | handed-off | Codex |                                              |
+| [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | open       |       |                                              |
+| [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | handed-off | Codex |                                              |
+| [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | handed-off | Codex |                                              |
+| [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | handed-off | Codex |                                              |
+| [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | handed-off | Codex |                                              |
+| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | handed-off | Codex |                                              |
+| [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open       |       |                                              |
+| [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | handed-off | Codex | R-019 files available for Austria and Greece |
+| [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |       |                                              |
+| [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | handed-off | Codex |                                              |
+| [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Codex |                                              |
+| [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | handed-off | Codex |                                              |
+| [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | handed-off | Codex |                                              |
+| [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | open       |       |                                              |
+| [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | handed-off | Codex |                                              |
+| [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex |                                              |
+| [R-038](#r-038) | The Japanese ryō                                                                 | P2  | handed-off | Codex |                                              |
+| [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | handed-off | Codex |                                              |
+| [R-040](#r-040) | The pound Scots                                                                  | P2  | handed-off | Codex |                                              |
+| [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | handed-off | Codex |                                              |
+| [R-042](#r-042) | The Mughal rupee                                                                 | P3  | handed-off | Codex |                                              |
+| [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | handed-off | Codex |                                              |
+| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | handed-off | Codex |                                              |
+| [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | handed-off | Codex | R-032 (cross-metal price calculation only)   |
+| [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | handed-off | Codex |                                              |
+| [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | handed-off | Codex |                                              |
+| [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | handed-off | Codex |                                              |
+| [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | handed-off | Codex |                                              |
+| [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | handed-off | Codex |                                              |
+| [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | handed-off | Codex |                                              |
+| [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex |                                              |
+| [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | handed-off | Codex |                                              |
+| [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | handed-off | Codex |                                              |
+| [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | open       |       |                                              |
+| [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open       |       |                                              |
+| [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open       |       |                                              |
+| [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | open       |       |                                              |
+| [R-059](#r-059) | How older money was written in accounts                                          | P3  | handed-off | Codex |                                              |
+| [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | open       |       |                                              |
+| [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |       |                                              |
+| [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | handed-off | Codex |                                              |
+| [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |       |                                              |
 
 Next free ID: **R-064**.
 
@@ -108,6 +113,8 @@ Next free ID: **R-064**.
 ### R-001 · World Bank CPI against national statistics offices
 
 P1 · Suited to: Codex · Origin: [data-backlog, "UK prices"](data-backlog.md#uk-prices-ons-from-1950-clio-infra-for-17711870-2026-12-07)
+
+Codex filed the [review handoff for the US and Canada CPI comparison](investigations/R-001-national-cpi/HANDOFF.md) on 2026-12-09.
 
 - **Question:** The UK's World Bank CPI ran 0.5–2.5 points a year above the ONS's over 1974–2001, and the app
   now uses the ONS. Do other major economies' World Bank series depart from their national offices' CPI the same
@@ -126,6 +133,8 @@ P1 · Suited to: Codex · Origin: [data-backlog, "UK prices"](data-backlog.md#uk
 
 P1 · Suited to: Deep Research, then Codex · Origin: [data-backlog §5, "Disagreements found on the way"](data-backlog.md#5-coverage-gaps)
 
+Deep Research received 2026-12-07. Codex verified the targeted findings in the current checkout (main, baseline `844ba8c`) and filed a [partial handoff](investigations/R-002-spain-1946-48/HANDOFF.md) for review. The Bank of Spain workbook and the 1949 rate definition remain open.
+
 - **Question:** The app shows the Federal Reserve's 10.95 pesetas a dollar for 1946–48, rated A; Reinhart and
   Rogoff give official rates of 13.47, 16.81 and 17.69 and a parallel market of 22–36, and the series jumps to 30.4
   in 1949. Which rate (or rates) did trade actually pay, and what tier does 10.95 deserve?
@@ -140,6 +149,8 @@ P1 · Suited to: Deep Research, then Codex · Origin: [data-backlog §5, "Disagr
 ### R-003 · Eastern-bloc and controlled official rates still rated A
 
 P1 · Suited to: Codex · Origin: [data-backlog §3 and §5](data-backlog.md#3-curated-lists-needing-a-systematic-source)
+
+Codex filed the [Poland and Hungary pilot handoff](investigations/R-003-controlled-official-rates/HANDOFF.md) on 2026-12-07 (current checkout, main, baseline `844ba8c`). The broader scope is inventoried and awaits follow-up assignments.
 
 - **Question:** These official rates are rated A for want of a quote saying the market rate differed: Poland
   1979–84 (`PLZ`, World Bank) and Hungary 1968–84 (`HUF`). Also not covered by the premium data: the Soviet bloc
@@ -158,6 +169,8 @@ P1 · Suited to: Codex · Origin: [data-backlog §3 and §5](data-backlog.md#3-c
 
 P1 · Suited to: Codex · Origin: [data-backlog §3, "After 1998"](data-backlog.md#3-curated-lists-needing-a-systematic-source)
 
+Codex filed the [partial Nigeria and Argentina handoff](investigations/R-004-exchange-controls-after-1998/HANDOFF.md) on 2026-12-08. Codex filed the [South Sudan and Ethiopia handoff](investigations/R-004-exchange-controls-after-1998/SSP-ETB-HANDOFF.md) on 2026-12-09. The remaining country packets stay open.
+
 - **Question:** After 1998 the premium data ends, and only quoted entries rate an official rate C. Not covered
   for lack of a quote: Argentina 2019–21, Nigeria 2016–23, South Sudan 2018–23, Ethiopia before 2024, and the
   earlier years of Libya, Uzbekistan, Turkmenistan and Eritrea.
@@ -172,6 +185,8 @@ P1 · Suited to: Codex · Origin: [data-backlog §3, "After 1998"](data-backlog.
 ### R-005 · Lineage dates more precise than their sources
 
 P1 · Suited to: Codex · Origin: [data-backlog §4](data-backlog.md#4-citations-to-strengthen)
+
+Claimed and handed off locally by Codex on 2026-12-07 in the current checkout (main, baseline `844ba8c`). [Handoff](investigations/R-005-lineage-date-precision/HANDOFF.md).
 
 - **Question:** About twelve lineage links give an exact day where the cited source gives only a year or month:
   AON→AOR, ALK→ALL, GQE→XAF, BRB→BRC, X-SRP→X-RNP, both cedi links, X-DZF→DZD, MLF→XOF, X-BSP→BSD, ZRZ→ZRN,
@@ -200,6 +215,8 @@ P2 · Suited to: Codex · Origin: [data-backlog §4, §5](data-backlog.md#4-cita
 
 P2 · Suited to: Codex · Origin: [data-backlog §3, "Extreme moves"](data-backlog.md#3-curated-lists-needing-a-systematic-source)
 
+Codex filed the [partial extreme-price handoff](investigations/R-007-extreme-price-moves/HANDOFF.md) on 2026-12-09.
+
 - **Question:** These moves are rated D because no cited event explains them. Likely errors in Clio Infra: CPI
   China 1912, Thailand 1913 and 1920, Colombia 1902. Plausibly real: Cuba 1932, Thailand 1931, Colombia 1921 and
   1930, Venezuela 1921, the Philippines 1946–47, Greece and South Africa 1902. For each, find a second price series
@@ -213,6 +230,8 @@ P2 · Suited to: Codex · Origin: [data-backlog §3, "Extreme moves"](data-backl
 ### R-008 · Market rates for currencies quoted only officially today
 
 P2 · Suited to: Deep Research · Origin: [data-backlog §5, "Today's rates that are only official"](data-backlog.md#5-coverage-gaps)
+
+Codex verified live endpoints from the published app's browser origin and filed a [partial handoff](investigations/R-008-current-market-rate-sources/HANDOFF.md) on 2026-12-08. The [Deep Research report](investigations/R-008-current-market-rate-sources/2026-12-07-R-008-market-rates.md) led to one SDG integration candidate. Other markets remain open for the access, scope and reuse checks in the handoff.
 
 - **Question:** Cuba, North Korea, Sudan, Somalia, Yemen, Eritrea and Turkmenistan (D) and Burma, Burundi and
   Malawi (C) have only official current rates, so conversions through prices to today can be several times too
@@ -240,6 +259,8 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Indexes that stopped"](dat
 
 ### R-010 · Czechoslovakia and North Korea at 1970
 
+Codex filed the [1970 join handoff](investigations/R-010-un-rates-at-1970/HANDOFF.md) on 2026-12-09.
+
 P2 · Suited to: Codex · Origin: [data-backlog §5, "Disagreements"](data-backlog.md#5-coverage-gaps)
 
 - **Question:** The official rates to 1969 (7.20 and 1.20) meet the UN's series from 1970 (27 and 2.57), though the
@@ -259,12 +280,15 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Rates checked against West
   (one of several rates); the French franc 1949 (Clio Infra's 237 against 289); Taiwan 1950–56 (the IMF's 15.65,
   18.78 and 32.28, each for two years: year-end or one of several?).
 - **Acceptance:** S1–S5; a proposed value or tier for each, or a stated reason to leave it.
+- **Handoff:** [Verification and next steps](investigations/R-011-doubtful-midcentury-rates/HANDOFF.md). Partial findings, 2026-12-08. Other currency packets remain open.
 
 <a id="r-012"></a>
 
 ### R-012 · The cause of Brazil's 1.19
 
 P3 · Suited to: Codex · Origin: [data-backlog §5](data-backlog.md#5-coverage-gaps)
+
+Codex filed the [review handoff for the Brazil restatement verification and draft query](investigations/R-012-brazil-imf-factor/HANDOFF.md) on 2026-12-09.
 
 - **Question:** The IMF's (and World Bank's) Brazil rates for 1960–93 were 19% too high; the IMF converted at
   about 2,311 cruzeiros reais to the real, not 2,750. Establish the cause from the IMF's documentation, so it can
@@ -286,6 +310,7 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Still missing"](data-backl
 - **Scope:** Out: currencies not in the catalog (R-024).
 - **Deliverables:** per currency-year, a proposed rate with its nature (official, market, occupation) and tier.
 - **Acceptance:** S1–S5.
+- **Handoff:** [Verification and next steps](investigations/R-013-asian-fx-gaps/HANDOFF.md). Partial findings, 2026-12-08. Other Asian economies remain open.
 
 <a id="r-014"></a>
 
@@ -298,6 +323,7 @@ P2 · Suited to: Codex · Origin: as R-013
   list the other currencies still without a rate in 1946–49 with the most promising source for each.
 - **Deliverables:** as R-013, plus the list of remaining 1946–49 gaps.
 - **Acceptance:** S1–S5.
+- **Handoff:** [Verification and next steps](investigations/R-014-wartime-regional-fx-gaps/HANDOFF.md). Partial findings, 2026-12-08. The regional inventory and other country packets remain open.
 
 <a id="r-015"></a>
 
@@ -309,6 +335,7 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Yugoslavia"](data-backlog.
   1952–54); prices before 1956; black-market rates 1994–2000; an official 1990 average to replace the app's estimated
   1989–90 join; a table from Petrović and Mladenović to replace the black-market mark read from Nielsen's graph.
 - **Acceptance:** S1–S5; transcriptions from page images.
+- **Handoff:** [Verification and next steps](investigations/R-015-yugoslavia-long-series/HANDOFF.md). Partial findings, 2026-12-08. The 1994–2000 market packet remains open.
 
 <a id="r-016"></a>
 
@@ -320,12 +347,15 @@ P2 · Suited to: Codex · Origin: [data-backlog §1](data-backlog.md#1-values-re
   Reinhart and Rogoff's parallel rate (4.95, 4.50) doesn't fit 42 in 1995. Find an annual market-rate series
   (IMF staff reports on Liberia).
 - **Acceptance:** S1–S5; consistency with 1991 and 1995 shown.
+- **Handoff:** [Verification and next steps](investigations/R-016-liberia-market-rates/HANDOFF.md). Partial findings, 2026-12-08. The target annual gaps remain open.
 
 <a id="r-017"></a>
 
 ### R-017 · Prices: Thailand before 1943, Colombia 1931–37
 
 P2 · Suited to: Deep Research · Origin: [data-backlog §2](data-backlog.md#2-price-index-problems-handled-conservatively)
+
+Codex checked original pages, the Clio workbook and the shipped series on 2026-12-08. The [Deep Research report](investigations/R-017-thailand-colombia-prices/R-017-prices-thailand-colombia.md) and [partial handoff](investigations/R-017-thailand-colombia-prices/HANDOFF.md) document the Thailand 1942 gap and Colombia's 1931–32 splice. Integration decisions and further source checks are pending.
 
 - **Question:** Thailand has no index before 1943 (the UN yearbook's Bangkok series is too coarse; the League's
   has none). Colombia 1932–37 is Clio Infra (C), between the League's 16-town index (to 1931) and Bogotá's (from
@@ -343,12 +373,15 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Prices before 1945"](data-
   1931–40, Belgium 1929–39, Bulgaria 1929–43, Burma 1931–41, Saigon 1929–43 and Batavia 1929–41, but the app's
   series start later. Find sources across each gap (the first UN yearbooks, 1948–50) so the runs can be joined.
 - **Acceptance:** S1–S5; the join year and method proposed per the sourcing guide ("Choose how the run joins").
+- **Handoff:** [Verification and next steps](investigations/R-018-pre-1945-price-joins/HANDOFF.md). Partial findings, 2026-12-08. Other economies and integration review remain open.
 
 <a id="r-019"></a>
 
 ### R-019 · Files that couldn't be fetched: access paths
 
 P2 · Suited to: Deep Research · Origin: [data-backlog §5, "Next steps", item 2](data-backlog.md#5-coverage-gaps)
+
+Codex checked the [Deep Research report](investigations/R-019-hard-to-fetch-files/R-019-access-paths.md) on 2026-12-08. Checked and retrieved the Greek scan, Austrian workbook and Soviet article. Two Chinese tables remain on manual routes. See the [partial handoff](investigations/R-019-hard-to-fetch-files/HANDOFF.md).
 
 - **Question:** For each, find a lawful way to get the file, its licence, and what it contains: Soviet consumer
   prices 1913–90 (_Modern History of Russia_, St Petersburg University, 2025); _China Compendium of Statistics
@@ -368,12 +401,15 @@ P3 · Suited to: Deep Research · Origin: as R-019
 - **Question:** Find any source for: Hungary prices 1914–24, Romania 1941–70, Bulgaria 1941–80, Poland 1938–45,
   Italy 1895–1902, and Czechoslovakia's exchange rate 1945–46.
 - **Acceptance:** S1, S4, S5.
+- **Handoff:** [Verification and next steps](investigations/R-020-missing-source-discovery/HANDOFF.md). Partial findings, 2026-12-08.
 
 <a id="r-021"></a>
 
 ### R-021 · Economies with no price index
 
 P3 · Suited to: Codex · Origin: [data-backlog §5, "More prices from the IMF WEO"](data-backlog.md#5-coverage-gaps)
+
+Codex filed the [Gibraltar and East Germany handoff](investigations/R-021-economies-without-prices/HANDOFF.md) on 2026-12-08 and the [Falklands and Saint Helena handoff](investigations/R-021-economies-without-prices/ISLANDS-HANDOFF.md) on 2026-12-09. The [South Yemen handoff](investigations/R-021-economies-without-prices/SOUTH-YEMEN-HANDOFF.md) records 23 pre-unification Aden years and the transition observation. The nationwide South Yemen result and North Korea remain open.
 
 - **Question:** North Korea, East Germany, South Yemen, the Falklands, Gibraltar and Saint Helena have no price
   series. Find one (official, a reconstruction, or a GDP deflator as used for Bermuda, Cuba and Monaco).
@@ -395,6 +431,8 @@ P3 · Suited to: Codex · Origin: as R-021
 
 P3 · Suited to: Codex · Origin: [data-backlog §5, "Taiwan"](data-backlog.md#5-coverage-gaps)
 
+Codex filed the [review handoff for the Taiwan national CPI verification](investigations/R-023-taiwan-dgbas-cpi/HANDOFF.md) on 2026-12-09.
+
 - **Question:** Taiwan's prices 1951–79 are Penn World Table's consumption deflator. Find the statistics office's
   (DGBAS) CPI, kept since 1959, as a file with its licence.
 - **Acceptance:** S1–S5.
@@ -402,6 +440,8 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Taiwan"](data-backlog.md#5
 <a id="r-024"></a>
 
 ### R-024 · Currencies not in the catalog
+
+Codex filed the [South Vietnam and royal Laos handoff](investigations/R-024-missing-historical-currencies/HANDOFF.md) on 2026-12-09. The [Polish złoty handoff](investigations/R-024-missing-historical-currencies/POLAND-HANDOFF.md) records the verified cash reform and the 1950 boundary tests. The pre-1959 North Korean won packet remains open.
 
 P3 · Suited to: Codex · Origin: [data-backlog §5](data-backlog.md#5-coverage-gaps)
 
@@ -417,6 +457,8 @@ P3 · Suited to: Codex · Origin: [data-backlog §5](data-backlog.md#5-coverage-
 
 P2 · Suited to: Codex · Origin: [data-backlog §5](data-backlog.md#5-coverage-gaps); [m6-spec §3.2, §11](../m6-spec.md#11-what-changed-while-building)
 
+Codex checked the [Deep Research report](investigations/R-025-venezuela-zimbabwe-parallel-rates/2026-12-08-R-025-research.md) on 2026-12-08. Verified Venezuela 2012–15 market benchmarks, all seven app baselines and the Zimbabwe 2007 Clio diagnostic. See the [partial handoff](investigations/R-025-venezuela-zimbabwe-parallel-rates/HANDOFF.md).
+
 - **Question:** Venezuela's parallel rate for 2012–18; a second source for Zimbabwe's prices 1980–2007 (IMF country
   reports, which need a manual download); a better source than Wikipedia's press list for Zimbabwe's parallel
   rates 2001–08.
@@ -428,6 +470,8 @@ P2 · Suited to: Codex · Origin: [data-backlog §5](data-backlog.md#5-coverage-
 
 P2 · Suited to: Deep Research · Origin: [m6-spec §10](../m6-spec.md#10-left-to-do); [TODO, "M6 follow-ups"](../../TODO.md#m6-follow-ups)
 
+Codex verified the [Deep Research report](investigations/R-026-zimbabwe-2008-09-join/R-026-zimbabwe-2008-2009-report.md) and filed a [partial handoff](investigations/R-026-zimbabwe-2008-09-join/HANDOFF.md) on 2026-12-07 (main, baseline `844ba8c`). Early USD CPI verified. The old-dollar CPI gap and the estimated join remain open.
+
 - **Question:** There is no price index from mid-November 2008 to January 2009, and cash and bank rates differ a
   thousandfold. Find any price evidence for those months, and a price survey in both currencies around early 2009
   that would join the old dollar to the US-dollar years better than the current estimate (`CPI_JOINS`, rated D).
@@ -438,6 +482,8 @@ P2 · Suited to: Deep Research · Origin: [m6-spec §10](../m6-spec.md#10-left-t
 ### R-027 · Months without prices, and Yugoslavia's days
 
 P3 · Suited to: Codex · Origin: [m6-spec §10](../m6-spec.md#10-left-to-do)
+
+Codex filed the [review handoff for the Yugoslav daily-rate partial handoff](investigations/R-027-episode-months-and-yugoslav-days/HANDOFF.md) on 2026-12-09.
 
 - **Question:** Monthly prices for Hungary January–June 1945, Yugoslavia 1987–89, Romania before October 1990 and
   Japan before August 1946; and a daily black-market rate for Yugoslavia, December 1993 – January 1994.
@@ -458,7 +504,9 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Bosnia and Guinea-Bissau",
 
 ### R-029 · High-inflation episodes of older currencies
 
-P3 · Suited to: Codex · Depends on: R-019 (for Greece) · Origin: [data-backlog §3, "High-inflation episodes"](data-backlog.md#3-curated-lists-needing-a-systematic-source)
+P3 · Suited to: Codex · Acquisition: R-019 (Austria and Greece originals received) · Origin: [data-backlog §3, "High-inflation episodes"](data-backlog.md#3-curated-lists-needing-a-systematic-source)
+
+Codex filed the [Austria tranche](investigations/R-029-earlier-hyperinflations/HANDOFF.md) on 2026-12-08 with 48 monthly prices and 42 Federal Reserve monthly FX observations. The [Greece tranche](investigations/R-029-earlier-hyperinflations/GREECE-HANDOFF.md) verifies 48 ILO price months and supplies a reusable parallel SEEMHN series with 47 price months and nine 1941 USD quotes. The Greek price join and the Hungary, Poland and China tranches remain open.
 
 - **Question:** Monthly prices and rates for Austria, Hungary and Poland 1921–24, Greece 1941–44 and China 1947–49,
   so they can be opened as episodes like Germany 1923 (spec §6.4).
@@ -483,6 +531,8 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
 
 P1 · Suited to: Deep Research, then Codex · Origin: [TODO, "M5"](../../TODO.md#m5-deep-history); [spec, M5](../spec.md#m5-deep-history-deferred); [m5/golden-refs.md](m5/golden-refs.md)
 
+Codex verified the [Deep Research report](investigations/R-031-m5-exit-reference-conversions/2026-12-07-R-031-research.md) and filed a [partial handoff](investigations/R-031-m5-exit-reference-conversions/HANDOFF.md). Proposed test revisions await review.
+
 - **Question:** M5's exit test requires reference conversions, "1700 GBP → today, 1600 Dutch guilder → GBP",
   to match published estimates "within documented tolerances". Which published estimates exist for these and a
   handful more (a florin of 1300, £1 of 1300, a livre tournois of 1700), by which method (prices, wages, silver),
@@ -500,6 +550,8 @@ P1 · Suited to: Deep Research, then Codex · Origin: [TODO, "M5"](../../TODO.md
 
 P2 · Suited to: Deep Research · Origin: [deep-history-backlog §6, item 4](deep-history-backlog.md#6-order-of-work); [m5/gold-silver.md §6](m5/gold-silver.md); [m5/byzantine-gold.md §D](m5/byzantine-gold.md)
 
+Codex verified the [Deep Research report](investigations/R-032-medieval-gold-silver/R-032-gold-silver-651-1146.md) and filed a [partial handoff](investigations/R-032-medieval-gold-silver/HANDOFF.md) on 2026-12-07 (main, baseline `844ba8c`). The West Francia cap and Bukhara valuation are documented. A scoped model or other evidence is needed for app coverage.
+
 - **Question:** No ratio is shipped for 651–1146, so gold money (the solidus) can't meet silver money or wheat
   then. Measuring the Medieval Islamic Economy gives 10.5–13.0 for 698–1065 but its terms forbid re-use (check
   only). Find a ratio for any part of that span from a source whose terms allow shipping: a quotable legal or market
@@ -513,6 +565,8 @@ P2 · Suited to: Deep Research · Origin: [deep-history-backlog §6, item 4](dee
 
 P3 · Suited to: Deep Research · Origin: [deep-history-backlog §6, "And Rome"](deep-history-backlog.md#6-order-of-work)
 
+Codex checked the [Deep Research return](investigations/R-033-ancient-gold-silver/R-033-gold-silver.md), retrieved the Ross and Bettenay workbook and filed a [partial handoff](investigations/R-033-ancient-gold-silver/HANDOFF.md) on 2026-12-08. Market comparability and local scope remain unresolved.
+
 - **Question:** No ratio for 200–47 BCE or 100–300 CE (the aureus's tariff of 25 denarii held while the denarius
   lost its silver, so it is no metal ratio after about 100). Find a market ratio or a well-argued scholarly
   estimate for each span, and for the drachma after 200 BCE.
@@ -523,6 +577,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §6, "And Rome"]
 ### R-034 · English day wages 1351–1914 under an open licence
 
 P2 · Suited to: Deep Research · Origin: [deep-history-backlog §6, last paragraph](deep-history-backlog.md#6-order-of-work); [m5/grain-wages.md §4](m5/grain-wages.md)
+
+Codex checked the [Deep Research report](investigations/R-034-english-day-wages/R-034-english-day-wages-REPORT.md) on 2026-12-08. The [partial handoff](investigations/R-034-english-day-wages/HANDOFF.md) records local Westminster, St Paul's and Surrey comparisons. A reusable annual series and place-specific application handling remain open.
 
 - **Question:** "In days of work" has English wages only for 1342–50; Clark's and Phelps Brown–Hopkins's series have
   no open licence. Find an openly licensed (or public-domain primary) series of unskilled or building labourers'
@@ -551,12 +607,15 @@ P2 · Suited to: Codex · Origin: [deep-history-backlog §2.1](deep-history-back
   Agriculture and Prices in England_ (public domain) and Farmer's chapters in _The Agrarian History of England
   and Wales_ II–III, by decade.
 - **Acceptance:** S1–S5; differences by decade with the items behind them.
+- **Handoff:** [Verification and next steps](investigations/R-036-medieval-english-cpi/HANDOFF.md). Partial findings, 2026-12-08. Remaining decades and non-grain evidence remain open.
 
 <a id="r-037"></a>
 
 ### R-037 · Exchange rates before 1790: Spufford, Denzel, Clio silver contents
 
 P2 · Suited to: Deep Research · Origin: [deep-history-backlog §2.2](deep-history-backlog.md#22-exchange-rates-before-1790-so-other-countries-join-the-spine)
+
+Codex checked the [Deep Research report](investigations/R-037-early-exchange-and-silver-sources/2026-12-08-R-037-research.md) on 2026-12-08. Image-checked both 1600 market directions and matched one Clio GBP record to the comparison. See the [partial handoff](investigations/R-037-early-exchange-and-silver-sources/HANDOFF.md).
 
 - **Question:** Assess the sources that would join other currencies to the spine before 1790: Spufford's
   _Handbook of Medieval Exchange_ (1986) and Denzel's _Handbook of World Exchange Rates, 1590–1914_ (2010): reuse
@@ -569,16 +628,19 @@ P2 · Suited to: Deep Research · Origin: [deep-history-backlog §2.2](deep-hist
 
 ### R-038 · The Japanese ryō
 
-P2 · Suited to: Codex · Origin: [deep-history-backlog §6, item 4](deep-history-backlog.md#6-order-of-work); §3 table
+P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §6, item 4](deep-history-backlog.md#6-order-of-work); §3 table
 
 - **Question:** The ryō links to the yen at 1:1 (New Currency Act, 1871), a legal link worth having. But
   Allen–Unger's "Osaka Ryo" of 12.9 g in 1600 can't be grams of silver a ryō, against Wikipedia's official 50 monme
   (about 187 g). What is Allen–Unger's unit, and what is the ryō's silver (or gold) content by period, 1601–1871?
 - **Acceptance:** S1–S5; Osaka rice prices located for a later price series.
+- **Partial handoff:** [Verification and decisions](investigations/R-038-japanese-ryo/HANDOFF.md).
 
 <a id="r-039"></a>
 
 ### R-039 · The Shanghai tael before 1857
+
+Codex filed the [Shanghai tael handoff](investigations/R-039-shanghai-tael/HANDOFF.md) on 2026-12-09.
 
 P3 · Suited to: Codex · Origin: [deep-history-backlog §6, item 4](deep-history-backlog.md#6-order-of-work)
 
@@ -590,12 +652,13 @@ P3 · Suited to: Codex · Origin: [deep-history-backlog §6, item 4](deep-histor
 
 ### R-040 · The pound Scots
 
-P2 · Suited to: Codex · Origin: [deep-history-backlog §3](deep-history-backlog.md#3-parallel-chains-after-the-spine)
+P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §3](deep-history-backlog.md#3-parallel-chains-after-the-spine)
 
 - **Question:** The pound Scots joins sterling at 12:1 at the Act of Union (1707), an exact legal ratio. Gather what
   a catalog entry needs: the quoted ratio, its silver by period, the years of use, and prices (Gibson and Smout,
   _Prices, Food and Wages in Scotland 1550–1780_: licence and access).
 - **Acceptance:** S1–S5.
+- **Partial handoff:** [Verification and decisions](investigations/R-040-pound-scots/HANDOFF.md).
 
 <a id="r-041"></a>
 
@@ -606,6 +669,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
 - **Question:** The akçe (c. 1326–1688) leads to the kuruş (`X-OTK`), at 120 akçe at first (to be checked). Its
   silver by period and Istanbul prices from 1469 (Pamuk): sources, licences, quotes.
 - **Acceptance:** S1–S5.
+- **Partial handoff:** [Verification and decisions](investigations/R-041-ottoman-akce/HANDOFF.md).
 
 <a id="r-042"></a>
 
@@ -617,6 +681,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   INR back three centuries by silver. Its weight and fineness by period, and prices (the _Ain-i-Akbari_ of 1595;
   Habib): sources and licences.
 - **Acceptance:** S1–S5.
+- **Partial handoff:** [Verification and decisions](investigations/R-042-mughal-rupee/HANDOFF.md).
 
 <a id="r-043"></a>
 
@@ -629,10 +694,13 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Venetian ducat's prices (Lane and Mueller; Malanima): for each, the best open source for metal content, prices
   and the link to a catalog currency, and a verdict (add now, later, or not).
 - **Acceptance:** S1, S4, S5; a one-paragraph verdict per chain.
+- **Handoff:** [Verification and next steps](investigations/R-043-parallel-chain-feasibility/HANDOFF.md). Partial findings, 2026-12-08.
 
 <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices
+
+Codex filed the [Edgar reform handoff](investigations/R-044-english-penny-evidence/HANDOFF.md) on 2026-12-09.
 
 P3 · Suited to: Codex · Origin: [deep-history-backlog §2.3, §6](deep-history-backlog.md#23-english-penny-c-7801209-silver-and-sparse-prices); [m5/english-penny.md](m5/english-penny.md)
 
@@ -645,6 +713,8 @@ P3 · Suited to: Codex · Origin: [deep-history-backlog §2.3, §6](deep-history
 
 ### R-045 · Frankish deniers: what is left
 
+Codex filed the [Frankish denier handoff](investigations/R-045-frankish-denier-evidence/HANDOFF.md) on 2026-12-09. Louis the Pious, Nevers and account-law findings are in review. Broad West Frankish and cross-metal work remain open.
+
 P3 · Suited to: Codex · Depends on: R-032 (for the prices) · Origin: [deep-history-backlog §2.4](deep-history-backlog.md#24-carolingian-and-frankish-deniers-c-670c-900); [m5/frankish.md](m5/frankish.md)
 
 - **Question:** Louis the Pious's possible 1.8 g of 816/8–822; the 10th century's decline after 877; a quotable
@@ -656,28 +726,32 @@ P3 · Suited to: Codex · Depends on: R-032 (for the prices) · Origin: [deep-hi
 
 ### R-046 · Prices for the livre tournois
 
-P2 · Suited to: Codex · Origin: [deep-history-backlog §2.4, §3](deep-history-backlog.md#24-carolingian-and-frankish-deniers-c-670c-900)
+P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §2.4, §3](deep-history-backlog.md#24-carolingian-and-frankish-deniers-c-670c-900)
 
 - **Question:** The livre tournois has its silver 1258–1795 but no price series. Assess Hoffman et al.'s French prices
   (GPIH) and d'Avenel (with care): licence, coverage, units, and agreement with Allen–Unger's Paris rows.
 - **Acceptance:** S1–S5.
+- **Partial handoff:** [Verification and decisions](investigations/R-046-livre-tournois-prices/HANDOFF.md).
 
 <a id="r-047"></a>
 
 ### R-047 · The denarius's silver reign by reign
 
-P2 · Suited to: Codex · Origin: [deep-history-backlog §2.7](deep-history-backlog.md#27-denarius-211-bce215-ce); [m5/golden-refs.md R12](m5/golden-refs.md)
+P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §2.7](deep-history-backlog.md#27-denarius-211-bce215-ce); [m5/golden-refs.md R12](m5/golden-refs.md)
 
 - **Question:** The denarius's weights are Wikipedia's ranges, joined (E) between reigns. Find quotable weights and
   fineness by emperor from Walker's _Metrology of the Roman Silver Coinage_ and Butcher and Ponting's
   _Metallurgy of Roman Silver Coinage_ (2014), or open summaries of them, for 64–300 CE.
 - **Acceptance:** S1–S5; a table by reign to compare with golden-refs R12.
+- **Partial handoff:** [Verification and decisions](investigations/R-047-denarius-metrology/HANDOFF.md).
 
 <a id="r-048"></a>
 
 ### R-048 · Roman prices and wages as points
 
 P2 · Suited to: Deep Research · Origin: [deep-history-backlog §2.7](deep-history-backlog.md#27-denarius-211-bce215-ce); [m5/grain-wages.md §2](m5/grain-wages.md)
+
+Codex checked the [Deep Research report](investigations/R-048-roman-price-wage-anchors/2026-12-08-R-048-research.md) on 2026-12-08. The [partial handoff](investigations/R-048-roman-price-wage-anchors/HANDOFF.md) records local wheat benchmarks and the disputed military pay estimates. Daily wage evidence, local measures and reuse review remain open.
 
 - **Question:** Price and wage points outside Egypt, as anchors with spans: legionary pay (225, 300, 400, 600
   denarii a year), Scheidel's wheat wages (_JESHO_ 2010), prices in Duncan-Jones, Rathbone, Temin and Harl. Also
@@ -690,6 +764,8 @@ P2 · Suited to: Deep Research · Origin: [deep-history-backlog §2.7](deep-hist
 
 P3 · Suited to: Deep Research · Origin: [deep-history-backlog §2.6](deep-history-backlog.md#26-diocletian-and-the-3rd-century-collapse-215309)
 
+Codex checked the [Deep Research return](investigations/R-049-antoninianus-egypt-inflation/2026-12-08-R-049-research.md) and filed a [partial handoff](investigations/R-049-antoninianus-egypt-inflation/HANDOFF.md) on 2026-12-08. The Weklice measurement is verified and the app baseline is replayed. Separate bulk-coin regimes and the Egyptian price transition remain open.
+
 - **Question:** Quotable silver contents for 244–266 (Estiot's chart has no text to quote), and evidence for treating
   Egypt's 3rd–4th-century price rise as a high-inflation episode (Rathbone): where it starts and ends, and stable
   years either side.
@@ -698,6 +774,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §2.6](deep-hist
 <a id="r-050"></a>
 
 ### R-050 · Byzantine and Merovingian gold: what is left
+
+Codex filed the [handoff](investigations/R-050-byzantine-merovingian-evidence/HANDOFF.md) on 2026-12-09. The printed inventory contains 101 records. Merovingian gold, stavraton and Byzantine wage remain open.
 
 P3 · Suited to: Codex · Origin: [deep-history-backlog §2.5, §6](deep-history-backlog.md#25-late-roman-and-early-byzantine-gold-309c-700); [m5/byzantine-gold.md](m5/byzantine-gold.md)
 
@@ -709,6 +787,8 @@ P3 · Suited to: Codex · Origin: [deep-history-backlog §2.5, §6](deep-history
 <a id="r-051"></a>
 
 ### R-051 · Rice for East Asia; barley norms for Mesopotamia
+
+Codex filed the [Suzhou rice handoff](investigations/R-051-east-asian-rice-mesopotamian-barley/HANDOFF.md) on 2026-12-09. Broader Ming coverage, Japan and Mesopotamian barley remain open.
 
 P3 · Suited to: Codex · Origin: [m5/grain-wages.md §7](m5/grain-wages.md); [deep-history-backlog §1, §6 item 7](deep-history-backlog.md#6-order-of-work)
 
@@ -723,6 +803,8 @@ P3 · Suited to: Codex · Origin: [m5/grain-wages.md §7](m5/grain-wages.md); [d
 
 P3 · Suited to: Deep Research · Origin: [deep-history-backlog §4, §6 item 7](deep-history-backlog.md#4-other-ancient-currencies-worth-adding)
 
+Codex checked the [Deep Research return](investigations/R-052-athenian-prices-and-wages/2026-12-08-R-052-research.md) on 2026-12-08. The [partial handoff](investigations/R-052-athenian-prices-and-wages/HANDOFF.md) records licensed auction and carpentry evidence and measures the effect of extrapolating the skilled rate. Basket capacity, the general wage proxy and Eleusis reuse remain open.
+
 - **Question:** The drachma (`X-XAR`) has two points from Wikipedia. Loomis's _Wages, Welfare Costs and Inflation in
   Classical Athens_ is under copyright and in print. Find open or quotable sources for Athenian prices and wages,
   5th–4th century BCE.
@@ -733,6 +815,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §4, §6 item 7]
 ### R-053 · The florin in sterling, c. 1300
 
 P3 · Suited to: Codex · Origin: [m5/golden-refs.md §5](m5/golden-refs.md)
+
+Codex checked the [Deep Research report](investigations/R-053-florin-sterling-1300/2026-12-08-R-053-florin-sterling.md) on 2026-12-08. The [partial handoff](investigations/R-053-florin-sterling-1300/HANDOFF.md) gives a same-year comparison for the 1305 London-to-Curia contract. Primary-page and settlement checks remain open.
 
 - **Question:** No open, page-checked source gives the florin's rate in sterling around 1300, which would test the
   gold:silver bridge between the florin and the pound.
@@ -745,6 +829,8 @@ P3 · Suited to: Codex · Origin: [m5/golden-refs.md §5](m5/golden-refs.md)
 ### R-054 · Decision brief: bullion or market rate before 1800
 
 P2 · Suited to: Codex · Origin: [spec §10 Q2](../spec.md#10-open-questions); [TODO, "Open questions"](../../TODO.md#open-questions)
+
+Codex filed the [first comparison tranche](investigations/R-054-market-versus-bullion/HANDOFF.md) on 2026-12-08. The 1600 market anchor replay demonstrates that the current shared path also changes explicit metal results. French and Spanish market matches remain open.
 
 - **Question:** When both a market rate and a rate derived from silver content exist before 1800, which should
   win? Proposed: the market rate, with the bullion figure as a check. Gather the evidence: where the app has or could
@@ -804,6 +890,8 @@ P3 · Suited to: Codex · Origin: [data-backlog §3](data-backlog.md#3-curated-l
 
 ### R-059 · How older money was written in accounts
 
+Codex filed the [handoff](investigations/R-059-older-account-notation/HANDOFF.md) on 2026-12-09. The Spanish-dollar example is ready for review. The exact early penny and denier marks and the issuer-specific Venetian legend remain open.
+
 P3 · Suited to: Deep Research · Origin: [data-backlog §6, "Abbreviations from accounts"](data-backlog.md#6-imagery-m3)
 
 - **Question:** The penny and denier as "d.", the ducat's Dꝭ and later sign, the Spanish dollar's $ and ps: each
@@ -841,6 +929,8 @@ P3 · Suited to: Codex · Origin: [data-backlog §6, "Era flags without dates"](
 ### R-062 · The audit's uncertain sample values
 
 P2 · Suited to: Codex · Origin: [currency-audit-report.md, "Sample values", "Uncertain (38)"](../currency-audit-report.md#sample-values)
+
+Codex replayed all 38 sample pins on 2026-12-08. Five lack a rate in the current app and the other 33 return a value. See the [first-pass handoff](investigations/R-062-uncertain-sample-values/HANDOFF.md) for source checks on the five and further verification scope.
 
 - **Question:** The audit of 2026-12-06 left 38 sample values uncertain (a parity, peg or partial series might give a
   rate, or the app defers the currency). Data has been rebuilt since. Re-check each against the current

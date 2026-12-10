@@ -1,0 +1,16 @@
+# R-046 research request · Prices for the livre tournois
+
+ChronoFX is a public, non-commercial currency and purchasing-power conversion app. It keeps historical exchange, fine-metal values and changes in domestic prices separate. Its livre tournois series spans 1258–1795 and carries silver content, but has no dedicated early price series. Paris commodity prices describe a locality and basket. The app team will review source compatibility and public reuse separately.
+
+## First assignment
+
+Identify the best evidence for a **Paris price comparison in 1600–1750**, with a common, well-supported sample window of at least ten years when possible. Start with Philip T. Hoffman and co-authors’ French prices in the Global Price and Income History Group resources, the original volumes of d’Avenel’s *Histoire économique de la propriété, des salaires, des denrées et de tous les prix en général* and the Allen–Unger Global Commodity Prices Paris rows. Record native period and coverage before choosing the exact overlap. Focus first on one commodity with a comparable retail or institutional source, then assess whether an existing basket can support a broader price comparison. Early and Revolutionary seams can be catalogued as leads.
+
+The app’s silver comparison at 1700 is about 7.264 g fine silver per livre tournois and £6.5233 per 100 livres by metal. Those figures do not establish the price of wheat or an inflation measure. A separate project task covers commercial FX and bills. Omit that research unless a source is essential for identifying the numeraire of a commodity price.
+
+## Evidence and deliverables
+
+- Give a source and reuse verdict for all three datasets. Include edition, archival or workbook locator, original quotation, table or cell, commodity, quality, locality, transaction basis and dates. Inspect actual page images for printed tables. Identify evidence that shares the same archival observations so it is not counted as independent. Give links and exact document requests for unavailable sources. Separate citation, internal benchmarking and public redistribution rights.
+- Record the original currency and physical measure. Identify livre tournois versus another legal or account unit, sols and deniers, and changing Paris weights or volumes. Document each normalisation and reject comparability where the measure is uncertain. Distinguish purchase prices from tariffs, averages of unlike observations and public provisioning.
+- Return one Markdown report containing the original and normalised observations, matched annual ratios or index levels, an explicit denominator and a spreadsheet-ready table. If the proposed overlap fails, show the specific missing years, unit or licence that prevents it.
+- Quantify the effect on a representative within-Paris conversion, for example 100 livres at a supported starting point to equivalent local commodity buying power at the end. Use `100 × end price / start price` in the same unit. Report discrepancies between matched sources, observations newly covered, any priced basket limitations and the risk of obscuring correct metal results. When a comparison spans unlike products, dates or localities, leave the conversion unresolved.

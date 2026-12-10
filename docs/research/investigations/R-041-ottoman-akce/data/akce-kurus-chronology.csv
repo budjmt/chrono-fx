@@ -1,0 +1,28 @@
+period,basis,priced_locality,ratio_old_per_new,gross_g,fine_ag_g,nominal_value,silver_value,units,precision,source_locator,terms,disposition
+1326–1327,dated Orhan issue,,,,,,,coin,year pair,TDV Akçe; Deep Research report §§3–4,TDV check only,attested by this period; first issue unresolved
+1469,wheat flour purchase,Istanbul,,,,8.29,7.1294,akçe per kile; g Ag per kile,annual source row,"GPIH Prices A9,C9,V9",reuse unverified,nominal/Ag check
+1570,wheat flour purchase,Istanbul,,,,25.61,15.6221,akçe per kile; g Ag per kile,annual source row,"GPIH Prices A32,C32,V32",reuse unverified,nominal/Ag check
+1600,wheat flour purchase,Istanbul,,,,50.2,14.4576,akçe per kile; g Ag per kile,annual source row,"GPIH Prices A58,C58,V58",reuse unverified,nominal/Ag check
+1570–1579,overall CPI and silver-denominated index,Istanbul,,,0.61,1.99,1.41,indices with 1469=1; accounting g Ag/akçe,decadal mean,Pamuk 2004 p.455 Table 1,article check only,candidate local comparison
+1600–1609,overall CPI and silver-denominated index,Istanbul,,,0.29,5.43,1.81,indices with 1469=1; accounting g Ag/akçe,decadal mean,Pamuk 2004 p.455 Table 1,article check only,candidate local comparison
+1688,accession-era catalog boundary,,,,,,,,year,history-eadc6b0213b9 catalog; TDV Kuruş,app baseline; TDV check only,no documented mandatory conversion
+1689,wheat flour purchase,Istanbul,,,0.207,91.8,19.0026,akçe per kile; g Ag per kile; derived g Ag/accounting akçe,annual source row,"GPIH Prices A147,C147,V147",reuse unverified,book ratio check
+1690,wheat flour purchase,Istanbul,,,0.13,73,9.49,akçe equivalents per kile; g Ag per kile; derived g Ag/accounting akçe,annual source row,"GPIH Prices A148,C148,V148",reuse unverified,book ratio check
+1690–1691,mint drafts and zolota predominance,,,20.04,12.024,,,g gross and g Ag per zolota; derived at 60 percent Ag,period,"TDV Esedî, paragraph on 24 February 1690",TDV check only,different coin; no akçe transition
+1697 and 1701; regular 1719,episodic domestic kuruş; then regular minting,Istanbul,120,,,,,accounting akçe per kuruş,minting years; account start unresolved,Coşgel et al. 2026 §II,CC BY 4.0,denomination evidence
+1703–1730,Ahmed III full-sized kuruş chronology per TDV,,120,25.6,~16,,,g per kuruş; accounting akçe per kuruş,reign,"TDV Kuruş, pp.458–459",TDV check only,alternate full-size chronology
+1844,kuruş–lira lineage,,100,,,,,old kuruş per lira,year,history-eadc6b0213b9 lineage,app baseline,existing tier B; distinct event
+1326,account unit silver benchmark,,,,1.0350,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1475,account unit silver benchmark,,,,0.6930,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1491,account unit silver benchmark,,,,0.6570,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1566,account unit silver benchmark,,,,0.6120,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1586,account unit silver benchmark,,,,0.3420,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1596,account unit silver benchmark,,,,0.2250,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1600,account unit silver benchmark,,,,0.2880,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1624,account unit silver benchmark,,,,0.1170,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1625,account unit silver benchmark,,,,0.2790,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1640,account unit silver benchmark,,,,0.1620,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1641,account unit silver benchmark,,,,0.2790,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1669,account unit silver benchmark,,,,0.2070,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1690,account unit silver benchmark,,,,0.1300,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay
+1844,account unit silver benchmark,,,,0.0083,,,g Ag per accounting akçe,source year,"Karaman–Pamuk 2016 p.240 Table 1, year row",check only; separate data grant unconfirmed,candidate reference figure; no spot FX or mint-wide assay

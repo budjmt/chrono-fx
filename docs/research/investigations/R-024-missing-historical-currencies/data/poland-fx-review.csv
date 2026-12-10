@@ -1,0 +1,38 @@
+source_csv_row,date_or_period,rate_category,units_per_usd,evidence_status,review_disposition
+2,1944-08/1944-12,no_evidence,,No evidence identified in this packet,Leave empty
+3,1945-08-23,controlled_date_disputed,100,Secondary lead or interval evidence,"Hold for class, dates and original source; no annual use"
+4,1945-10-10,controlled_special,100,Image checked,Use as dated evidence for the specific transaction class
+5,1945-12 (early),controlled_remittance,100,Image checked,Use as dated evidence for the specific transaction class
+6,1945-12 (early),controlled_remittance,110,Image checked,Use as dated evidence for the specific transaction class
+7,1945-12-28,controlled_diplomatic,100,Image checked,Use as dated evidence for the specific transaction class
+8,1945-10-05,unofficial_banknote,270,Image checked,Use as dated evidence for the specific transaction class
+9,1945-05,unofficial_banknote,217,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+10,1945-06,unofficial_banknote,163,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+11,1945-07,unofficial_banknote,143,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+12,1945-08,unofficial_banknote,212,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+13,1945-09,unofficial_banknote,279,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+14,1945-10,unofficial_banknote,292,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+15,1945-11,unofficial_banknote,400,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+16,1945-12,unofficial_banknote,460,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+17,1946-01,unofficial_banknote,457,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+18,1946-02,unofficial_banknote,477,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+19,1946-03,unofficial_banknote,457,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+20,1946-04,unofficial_banknote,405,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+21,1946-05,unofficial_banknote,430,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+22,1946-06,unofficial_banknote,470,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+23,1946-07,unofficial_banknote,475,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+24,1946-08,unofficial_banknote,575,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+25,1946-09,unofficial_banknote,800,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+26,1946-10,unofficial_banknote,920,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+27,1946-11,unofficial_banknote,1050,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+28,1946-12,unofficial_banknote,950,Image checked,Warsaw banknote evidence; aggregation unspecified; no annual use
+29,1946-01-10,unofficial_banknote,600,Image checked,Use as dated evidence for the specific transaction class
+30,1946-03,unofficial_banknote_range,,Image checked,Use as dated evidence for the specific transaction class
+31,1946-04-20,official_controlled,100,Image checked,Use as dated evidence for the specific transaction class
+32,1947-05-27,controlled_class_unresolved,250,Secondary lead or interval evidence,"Hold for class, dates and original source; no annual use"
+33,1947-09-01,trade_accounting,400,Secondary lead or interval evidence,"Hold for class, dates and original source; no annual use"
+34,1947-09-01,effective_controlled_regime,400,Secondary lead or interval evidence,"Hold for class, dates and original source; no annual use"
+35,1948 (regime),effective_controlled_regime,400,Secondary lead or interval evidence,"Hold for class, dates and original source; no annual use"
+36,1949 (regime),effective_controlled_regime,400,Secondary lead or interval evidence,"Hold for class, dates and original source; no annual use"
+37,1950-10-28 (announcement of replacement),effective_controlled_regime,400,IMF indexed passage; BIS and law corroborate the new rate and date,Dated official regime context; keep current PLZ 1950
+38,1950-10-30,official_parity,4,IMF indexed passage; BIS and law corroborate the new rate and date,Dated official regime context; keep current PLZ 1950

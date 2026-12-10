@@ -1,0 +1,15 @@
+kind,era_or_issue,first_year,cessation_year,old_per_yen,gross_g,reported_au_percent,printed_fine_au_g,derived_fine_au_g,source_locator,tier,disposition
+legal_account,New Currency Act,1871,,1,,,,,NDL 787951 pp.225–227 item 4,A,Nominal equivalence; public implementation needs instrument scope
+reconstructed_standard,Keichō,1601,1738,,17.9,84–87,15.0–15.5,15.036–15.573,Ueda Table A-1 p.122,B,Named one-ryō gold issue
+reconstructed_standard,Genroku,1695,1717,,17.9,57,10.2,10.203,Ueda Table A-1 p.122,B,Named one-ryō gold issue
+reconstructed_standard,Hōei,1710,1719,,9.4,84,7.8,7.896,Ueda Table A-1 p.122,B,Named one-ryō gold issue
+reconstructed_standard,Shōtoku,1714,1738,,17.9,84,15.0,15.036,Ueda Table A-1 p.122,B,Named one-ryō gold issue
+reconstructed_standard,Kyōhō,1715,1738,,17.9,87,15.5,15.573,Ueda Table A-1 p.122,B,Named one-ryō gold issue
+reconstructed_standard,Genbun,1736,1827,,13.1,66,8.6,8.646,Ueda Table A-1 p.122,B,Named one-ryō gold issue
+reconstructed_standard,Bunsei,1819,1842,,13.1,56,7.3,7.336,Ueda Table A-1 p.122,B,Named one-ryō gold issue
+reconstructed_standard,Tenpō,1837,1866,,11.3,57,6.4,6.441,Ueda Table A-1 p.122,B,Named one-ryō gold issue
+reconstructed_standard,Ansei,1859,1866,,9.0,57,5.1,5.130,Ueda Table A-1 p.122,B,Named one-ryō gold issue
+reconstructed_standard,Man’en,1860,1874,,3.3,57,1.9,1.881,Ueda Table A-1 p.122,B,Named one-ryō gold issue
+measured_specimen,Keichō A1,,,,17.70,86.1,,15.2397,Ueda Tables 3 and 4 pp.112 and 116,B,Example; edge assay and small sample
+measured_specimen,Genroku B1,,,,17.80,57.1,,10.1638,Ueda Tables 3 and 4 pp.112 and 116,B,Example; edge assay and small sample
+measured_specimen,Man’en K1,,,,3.30,57.4,,1.8942,Ueda Tables 3 and 4 pp.112 and 116,B,Example; edge assay and small sample

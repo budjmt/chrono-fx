@@ -1,0 +1,17 @@
+economy,period_or_span,basis,source_coordinate,test_or_result,disposition
+FK,1971-1989,January reference and genuine quarterly or year-end labels,hist column C and 2014 committee pp. 8-9,no four-quarter year,exclude early interpolated workbook cells
+FK,1990-2012,annual mean of four linked quarterly levels,hist C85:G176,23 candidate years,rights review
+FK,2013,basket transition,hist G177:N180,hold year and break at 2014,link review
+FK,2014-2025,annual mean of four native quarterly levels,hist C181:N228,12 candidate years,rights review
+FK,2025 Q4,derived quarter growth percent,hist G227:G228 versus N227:N228,2.08094 versus 0.21898,do not use G for modern growth
+FK,2026 Q1-Q3,modern quarter observations and correction,Gazette Nos. 17 and 21 plus hist N229:N230,no full-year mean,quarterly check only
+FK,2004 to 2012,derived 100 FKP in-memory replay,hist G141:G144 and G173:G176,144.112482,local arithmetic at candidate B
+FK,2024 to 2025,derived 100 FKP in-memory replay,hist N221:N224 and N225:N228,101.425960,local arithmetic at candidate B
+SH,1994,partial observation,Quarterly F11,Q4 only,no full-year mean
+SH,1995-2023,annual mean of four RPI quarter levels,Quarterly G11:DR11,29 candidate years,rights review
+SH,2024,RPI to CPI scope transition,About A9 and Quarterly DS11:DV11,hold year and break at 2025,link review
+SH,2025,annual mean of four revised CPI quarters,Quarterly DW11:DZ11,104.365186,standalone candidate pending rights
+SH,2026,partial year,Quarterly EA11:EC11,three quarters and no full-year mean,quarterly check only
+SH,2004 to 2012,derived 100 SHP in-memory replay,Quarterly CPI.ALL relevant year columns,153.718578,local arithmetic at candidate B
+SH,2020 to 2021,derived 100 SHP in-memory replay,Quarterly CPI.ALL relevant year columns,101.321961,local arithmetic at candidate B
+GB,2004 to 2012,derived 100 GBP shipped benchmark,history GB CPI annual,125.620828,benchmark only

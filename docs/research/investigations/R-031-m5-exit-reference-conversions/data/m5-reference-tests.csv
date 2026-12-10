@@ -1,0 +1,12 @@
+case,amount,source_currency,source_year,target_currency,target_year,method,benchmark,reference_or_limitation,shipped_result,shipped_tier,tolerance,decision
+GBP1700-BOE,1,GBP,1700,GBP,2016,itc,129.9393725224,BoE v3.1 A47 D814/D498; validation only,119.3340753482,B,existing 10 percent; broader set 15 percent,retain
+GBP1700-BOE-calculator,1,GBP,1700,GBP,2016,itc,129.4409686663,BoE calculator public embedded 100.65975/0.777649851025718; Clark historical segment with shared modern endpoint,119.3340753482,B,none; supplementary,corroborates existing benchmark
+GBP1700-PBH1913,1,GBP,1700,GBP,2016,itc,123.1551759407,PBH 1021/671 times BoE 2016/1913; separately reconstructed historical leg with shared tail,119.3340753482,B,none; sensitivity,retain as supplementary check
+GBP1700-PBH1949,1,GBP,1700,GBP,2016,itc,113.5337242582,PBH 3145/671 times BoE 2016/1949; different splice of same historical series,119.3340753482,B,none; sensitivity,retain as supplementary check
+NLG1600-silver-forward,1,NLG,1600,GBP,1600,cti,0.0970629128,de Vries 2019 Table 0.1 11.17/115.08; Dutch input genealogy unresolved,0.0992436481,B,provisional 3 percent in forward direction,propose dated validation check
+NLG1600-silver-reverse,1,GBP,1600,NLG,1600,cti,10.302596240,reciprocal of forward silver benchmark; same sources,10.076211617,B,reciprocity; no new independent tolerance,check reciprocal
+NLG1600-London-bills,1,NLG,1600,GBP,1600,market bills,0.09597113,McCusker and Hart table 5.3 from 1041.98 per 100 GBP; separate market measure,0.0992436481,B,none; comparator only,pass to R-054
+NLG1600-Amsterdam-bills,1,NLG,1600,GBP,1600,market bills,0.09818360,McCusker and Hart table 5.2 from 33.95 schellingen per GBP; separate market measure,0.0992436481,B,none; comparator only,pass to R-054
+GBP1300-BOE,1,GBP,1300,GBP,2016,itc,666.4839766524,BoE v3.1 A47 D814/D98; validation only,677.5598060469,D,existing 15 percent,retain
+LT1700-silver,1,X-XLT,1700,GBP,1700,metal,0.0653376437,de Vries 2019 Table 0.1 France livre tourn. 7.276/111.36,0.0652333642,B,none; optional,pass silver-only check to R-054
+FF1300,1,X-XFF,1300,GBP,1300,metal,,published direct same-date comparator outstanding,0.1094985945,C,none,defer to R-053

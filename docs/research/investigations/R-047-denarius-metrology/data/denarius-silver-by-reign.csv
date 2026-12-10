@@ -1,0 +1,22 @@
+period,regime,unit,kind,gross_g,fineness_percent,silver_basis,silver_g,app_check_year,app_g_fine_ag,app_tier,source_locator,disposition
+64–68,Nero first,denarius,reconstructed target,3.45,80,approximate bullion,2.76,66,2.8163,C,BP15 append. 1 p.701,diagnostic
+68,Nero revised,denarius,reconstructed target,3.45,90,approximate bullion,3.11,68,2.8163,C,BP15 append. 1 p.701,issue distinction
+68–69,Galba Rome,denarius,reconstructed target,3.45,90,approximate bullion,3.11,69,2.65524,B,BP15 append. 1 p.701,issue distinction
+69,Otho early Rome,denarius,reconstructed target,3.45,90,approximate bullion,3.11,69,2.65524,B,BP15 append. 1 p.701,issue distinction
+69,Otho later Rome,denarius,reconstructed target,3.4,80,approximate bullion,2.72,69,2.65524,B,BP15 append. 1 p.701,issue distinction
+69,Vitellius Rome,denarius,reconstructed target,3.45,80,approximate bullion,2.76,69,2.65524,B,BP15 append. 1 p.701,diagnostic
+69–79,Vespasian Rome,denarius,reconstructed target,3.4,80,approximate bullion,2.72,75,2.65524,B,BP15 append. 1 p.701,diagnostic
+79–81,Titus Rome,denarius,reconstructed target,3.45,80,approximate bullion,2.76,79,2.65524,B,BP15 append. 1 p.701,diagnostic
+81–82,Domitian pre-reform,denarius,reconstructed target,3.4,80,approximate bullion,2.72,82,3.235,C,BP15 append. 1 p.701,issue distinction
+82–85,Domitian after reform I,denarius,reconstructed target,3.55,100,approximate bullion,3.55,83,3.235,C,BP15 append. 1 p.701,diagnostic
+85–96,Domitian after reform II,denarius,reconstructed target,3.45,90,approximate bullion,3.11,92,2.98713,B,BP15 append. 1 p.701,diagnostic
+96,Nerva early,denarius,reconstructed target,3.45,90,approximate bullion,3.11,96,2.98713,B,BP15 append. 1 p.701,diagnostic
+97–98,Nerva later,denarius,reconstructed target,3.3,90,approximate bullion,2.97,97,2.98713,B,BP15 append. 1 p.701,diagnostic
+98–99,Trajan COS II,denarius,reconstructed target,3.4,90,approximate bullion,3.06,99,2.98713,B,BP15 append. 1 p.701,diagnostic
+100,Trajan COS III,denarius,inferred target from 4 independent specimens,,80,nominal elemental Ag,,100,2.65524,B,"Rodrigues et al., p.986 Table 2 and text",supports existing step; gross target unknown
+101–117,Trajan COS IIII–VI,denarius,assayed issue family,,~80,elemental Ag,,,,,"Rodrigues et al., p.986 Table 2 and text",fineness corroborated; fine mass not estimated
+118–243,Later reigns,coin or account unit varies,scoped packet,,,,,,,,Deep Research report §9 and current history,fine mass by issue unresolved
+244–266,Crisis,antoninianus and account denarius,related task,,,,,,,,R-049 handoff and data,see R-049; no duplicate anchors proposed
+267–273,Late crisis,account denarius,secondary estimates,,,,,268,0.05,D,shipped ancient.ts: Estiot and Mairat,no new account or coin evidence
+274–293,After reform,account denarius,tariff proxy,,,,,274,0.10075,C,shipped ancient.ts: 4.03 × 0.05 ÷ 2,no new account or coin evidence
+294–300,After Diocletian,account denarius,trade proxy,,,,,294,0.050375,C,shipped ancient.ts: 4.03 × 0.05 ÷ 4,no new account or coin evidence

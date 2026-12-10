@@ -1,0 +1,29 @@
+currency,screen_from,screen_to,candidate_from,candidate_to,source,tier,status
+ALK,1946,1965,,,,,no tier A in screen
+ALL,1965,1992,,,,,no tier A in screen
+BGO,1946,1952,,,,,no tier A in screen
+BGM,1952,1962,,,,,no tier A in screen
+BGL,1962,1991,1990,1990,bis-fx,A,verify rate type and controls
+X-CSR,1946,1953,,,,,no tier A in screen
+CSK,1953,1992,,,,,no tier A in screen
+DDM,1948,1990,,,,,no tier A in screen
+HUF,1946,1990,1968,1984,wb-fx,A,pilot
+HUF,1946,1990,1990,1990,wb-fx,A,verify rate type and controls
+PLZ,1950,1990,1950,1950,imf-fx,A,verify rate type and controls
+PLZ,1950,1990,1979,1981,wb-fx,A,pilot
+PLZ,1950,1990,1983,1984,wb-fx,A,pilot
+X-ROE,1946,1947,,,,,no tier A in screen
+X-ROU,1947,1952,,,,,no tier A in screen
+ROL,1952,1990,,,,,no tier A in screen
+X-SUB,1946,1947,,,,,no tier A in screen
+X-SUL,1947,1960,,,,,no tier A in screen
+SUR,1961,1991,,,,,no tier A in screen
+CUP,1972,1991,1972,1974,wb-fx,A,verify rate type and controls
+MNT,1962,1991,1990,1990,bis-fx,A,verify rate type and controls
+MNT,1962,1991,1991,1991,wb-fx,A,verify rate type and controls
+VNN,1978,1985,1983,1983,wb-fx,A,verify rate type and controls
+VNN,1978,1985,1984,1984,bis-fx,A,verify rate type and controls
+VND,1985,1991,1985,1985,bis-fx,A,verify rate type and controls
+VND,1985,1991,1989,1991,wb-fx,A,verify rate type and controls
+IRR,1932,1998,1960,1978,wb-fx,A,verify rate type and controls
+X-DER,1934,1948,,,,,no tier A in screen

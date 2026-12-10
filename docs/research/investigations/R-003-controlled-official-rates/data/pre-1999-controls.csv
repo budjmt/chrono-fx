@@ -1,0 +1,24 @@
+currency,year,app_lcu_per_usd,app_tier,app_source,comparison_lcu_per_usd,comparison_type,evidence,affected_annual_interval,proposed_tier,proposed_note
+PLZ,1979,33.2,A,wb-fx,3.10 / 30.95 / 35.83,official basic / special commercial / export multiplier,Marer 1985 table 3-7 p. 58; World Bank 1987 p. 143 para. 91,1979–1981,C,Controlled commercial rates differed from basic and other rates.
+PLZ,1980,44.2167,A,wb-fx,3.05 / 45 / 30.49,official basic / commercial / tourist,Marer 1985 table 3-7 p. 58; World Bank 1987 p. 143 para. 91,1979–1981,C,Controlled commercial rates differed from basic and other rates.
+PLZ,1981,51.1525,A,wb-fx,3.35 / 50 / 33.50,official basic / commercial / tourist,Marer 1985 table 3-7 p. 58; World Bank 1987 p. 143 para. 91,1979–1981,C,Controlled commercial rates differed from basic and other rates.
+PLZ,1982,84.8242,D,wb-fx,80,official opening rate on 1 January; black-market premium rose,Marer 1985 table 3-7 p. 58; World Bank 1987 p. 143 para. 91,1982–1984,D,Official rate retained under controls; parallel dollars cost several times as much.
+PLZ,1983,91.55,A,wb-fx,,parallel roughly four times official in this period,World Bank 1987 p. 143 para. 91,1982–1984,C,Official rate retained under controls; parallel dollars cost several times as much.
+PLZ,1984,113.24,A,wb-fx,,parallel roughly four times official in this period,World Bank 1987 p. 143 para. 91,1982–1984,C,Official rate retained under controls; parallel dollars cost several times as much.
+HUF,1968,60,A,wb-fx,60 / 30,commercial / tourist end-period,World Bank 1984 table 3.12 p. 23,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1969,60,A,wb-fx,,distinct rates maintained,Marer 1985 pp. 53–55,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1970,60,A,wb-fx,60 / 30,commercial / tourist published average,Marer 1985 table 3-6 p. 52,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1971,59.8216,A,wb-fx,60 / 30,commercial / tourist published average,Marer 1985 table 3-6 p. 52,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1972,55.26,A,wb-fx,55.26 / 27.63,commercial / tourist published average,Marer 1985 table 3-6 p. 52,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1973,48.9662,A,wb-fx,48.71 / 24.35,commercial / tourist published average,Marer 1985 table 3-6 p. 52,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1974,46.7524,A,wb-fx,48.71 / 24.35,commercial / tourist published average,Marer 1985 table 3-6 p. 52; year-end World Bank 1984 table 3.12,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1975,43.9714,A,wb-fx,43.97 / 20.65,commercial / tourist published average,Marer 1985 table 3-6 p. 52,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1976,41.5753,A,wb-fx,41.57 / 20.80,official commercial / tourist published average,Marer 1985 table 3-6 p. 52,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1977,40.9607,A,wb-fx,40.92 / 20.50,official commercial / tourist published average,Marer 1985 table 3-6 p. 52,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1978,37.9113,A,wb-fx,38.01 / 18.94,official commercial / tourist published average,Marer 1985 table 3-6 p. 52,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1979,35.578,A,wb-fx,35.58 / 20.30,official commercial / tourist published average,Marer 1985 table 3-6 p. 52,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1980,32.5323,A,wb-fx,32.43 / 22.14,official commercial / tourist published average,Marer 1985 table 3-6 p. 52,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1981,34.3143,A,wb-fx,34.34 / 31.00,commercial / tourist published average; unified 1 October,Marer 1985 table 3-6 p. 52 and p. 55,1968–1981,C,Commercial and tourist rates differed until the October 1981 unification.
+HUF,1982,36.6305,A,wb-fx,~39 / ~50,official / parallel around late 1982; chart read,Asea and Dueker 1995 figure 2 PDF p. 22,1982–1984,C,Parallel dollars could cost more than at the unified official rate.
+HUF,1983,42.6711,A,wb-fx,~44 / ~52,official / parallel around mid-1983; chart read,Asea and Dueker 1995 figure 2 PDF p. 22,1982–1984,C,Parallel dollars could cost more than at the unified official rate.
+HUF,1984,48.0422,A,wb-fx,~49 / ~57,official / parallel around mid-1984; chart read,Asea and Dueker 1995 figure 2 PDF p. 22,1982–1984,C,Parallel dollars could cost more than at the unified official rate.

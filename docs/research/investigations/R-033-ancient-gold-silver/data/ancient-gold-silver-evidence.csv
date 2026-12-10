@@ -1,0 +1,8 @@
+period,place,ratio_ag_per_au,basis,source_locator,source_url,disposition
+189 BCE,Greek mainland,10,indemnity legal weight ratio,Polybius 21.32.8–9,https://www.demonax.lucianofsamosata.info/doku.php?id=text%3Apolybius_histories_book_21,legal terms context only
+84 BCE,Rome,11.06,coin and tariff reconstruction,Ross and Bettenay Au|Ag_Table!B108,https://doi.org/10.1017/S0959774323000355,original Harl pages needed
+238 CE,Rome,14.4,calculation before silver fineness adjustment,Ross and Bettenay Au|Ag_Table!B190,https://doi.org/10.1017/S0959774323000355,model comparison only
+238 CE,Rome,5.04,corresponding fineness-adjusted calculation,Ross and Bettenay Au|Ag_Table!B191,https://doi.org/10.1017/S0959774323000355,same underlying inputs
+294–295 CE,Rome,12.5,coin tariff estimate,Ross and Bettenay Au|Ag_Table!B199,https://doi.org/10.1017/S0959774323000355,model comparison only
+294–295 CE,Rome,10,corresponding fineness-adjusted calculation,Ross and Bettenay Au|Ag_Table!B200,https://doi.org/10.1017/S0959774323000355,same underlying inputs
+300 CE,Panopolis,12.8,scholarly reconstruction from gold procurement,Ross and Bettenay Au|Ag_Table!B201,https://doi.org/10.1017/S0959774323000355,contemporary market silver unavailable

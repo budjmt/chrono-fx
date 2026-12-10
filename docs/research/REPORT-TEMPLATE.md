@@ -3,7 +3,7 @@
 <!-- Save as docs/research/investigations/<ID>-<slug>/REPORT.md. The shape follows the M5 reports in m5/
      (for example m5/gold-silver.md); they are good models. Delete these comments. -->
 
-For ChronoFX, task R-XXX ([BACKLOG.md](../../BACKLOG.md)). Builds on: <!-- earlier reports or passes, not repeated -->.
+For ChronoFX, task R-XXX from `BACKLOG.md`. Builds on: <!-- earlier reports or passes, not repeated -->.
 Researched by: <!-- agent and model, or person -->.
 
 Conventions: tiers as the app's (A Official, B Secondary, C Uncertain, D Rough, E Order of magnitude). **Derived**
@@ -27,9 +27,9 @@ Downloads: <!-- where they were kept, e.g. `.cache/sources/…` or "local resear
 <!-- One table per kind of figure. Every row: the period, the value, the unit (and direction for rates),
      the proposed tier and why, the source key and page, and the verbatim quote. -->
 
-| Period | Value | Unit | Tier (proposed, why) | Source, page | Quote |
-| ------ | ----- | ---- | -------------------- | ------------ | ----- |
-|        |       |      |                      |              |       |
+| Period | Value | Unit | Tier (proposed, why) | Source and locator | Quote or exact record |
+| ------ | ----- | ---- | -------------------- | ------------------ | --------------------- |
+|        |       |      |                      |                    |                       |
 
 ## Comparison with the app
 
@@ -39,6 +39,21 @@ Downloads: <!-- where they were kept, e.g. `.cache/sources/…` or "local resear
 | Period | App now (value, tier) | Proposed | Difference | Note |
 | ------ | --------------------- | -------- | ---------- | ---- |
 |        |                       |          |            |      |
+
+## Quantitative impact
+
+Where applicable, determine:
+
+- The app's existing value or conversion result.
+- The proposed replacement value or methodology.
+- The absolute and percentage difference.
+- The affected currencies, economies and date ranges.
+- The number of newly covered observations.
+- The effect on representative user-facing conversions.
+- Whether the change improves accuracy, coverage, reliability or only documentation.
+- Any risk of degrading currently correct results.
+
+If the impact cannot be quantified, explain why.
 
 ## Cross-checks done
 

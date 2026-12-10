@@ -1,0 +1,21 @@
+issuer,date,mint_or_region,kind,unit,gross_or_native_value,ag_percent,fine_ag_g,source_locator,tier,disposition
+Sher Shah,1540–1545,Sur issues,gross estimate,troy grains,178–178.25,,,RBI narrative; Wright p.12 reports Thomas,C,Gross range only; no assumed fineness
+Sher Shah,1540–1545,Sur issues,gross alternative,troy grains,180,,,Wright p.12 refers to catalogue nos.615/621/635/644/658/676,C,Catalogue inference; no coin-specific fineness
+Akbar,1569–1570,Agra,EDX/XRF assay,weight % Ag,,99.1,,Haider 2024 p.50 Table 5; British Museum 1996,B,"No paired gross, issued-market rate or continuous annual coverage"
+Akbar,1581,Lahore,EDX/XRF assay,weight % Ag,,99.2,,Haider 2024 p.50 Table 5; British Museum 1996,B,"No paired gross, issued-market rate or continuous annual coverage"
+Akbar,1592–1593,Ahmadabad,EDX/XRF assay,weight % Ag,,98.7,,Haider 2024 p.50 Table 5; British Museum 1996,B,"No paired gross, issued-market rate or continuous annual coverage"
+Jahangir,1617,Agra,EDX/XRF assay,weight % Ag,,98.7,,Haider 2024 p.50 Table 5; British Museum 1996,B,"No paired gross, issued-market rate or continuous annual coverage"
+Jahangir,1623–1624,Agra,EDX/XRF assay,weight % Ag,,97.9,,Haider 2024 p.50 Table 5; British Museum 1996,B,"No paired gross, issued-market rate or continuous annual coverage"
+Jahangir,1625–1626,Surat,EDX/XRF assay,weight % Ag,,98.9,,Haider 2024 p.50 Table 5; British Museum 1996,B,"No paired gross, issued-market rate or continuous annual coverage"
+Shah Jahan,1628–1629,Agra,EDX/XRF assay,weight % Ag,,99.2,,Haider 2024 p.50 Table 5; British Museum 1996,B,"No paired gross, issued-market rate or continuous annual coverage"
+Shah Jahan,1656–1657,Surat,EDX/XRF assay,weight % Ag,,98.6,,Haider 2024 p.50 Table 5; British Museum 1996,B,"No paired gross, issued-market rate or continuous annual coverage"
+Aurangzeb,1660–1661,Surat,EDX/XRF assay,weight % Ag,,98.6,,Haider 2024 p.50 Table 5; British Museum 1996,B,"No paired gross, issued-market rate or continuous annual coverage"
+Aurangzeb,1660–1661,Agra,EDX/XRF assay,weight % Ag,,98.8,,Haider 2024 p.50 Table 5; British Museum 1996,B,"No paired gross, issued-market rate or continuous annual coverage"
+East India Company,1835-09-01,Company mints,legal standard,troy grains gross: troy grains fine,180,91.66666666666667,10.69182,"Act XVII section I, Gazette reprinted in 1858 return p.1",A,Specific legal standard
+East India Company,1835,Specified four prior rupees,legal settlement,old per new,1,,,"Act XVII sections IV and VI, 1858 return pp.1–2",A,"Bombay, Madras, Furruckabad or Sonat"
+East India Company,1835–1838,Calcutta Sicca,legal settlement,old per new,0.9375,,,"Act XVII section IV and 28 May 1836 notice, 1858 return pp.1 and 3",A,Full weight government exchange window; exceptions apply
+Akbar,c.1595,Imperial kitchen; Lahore attribution,wheat,copper dams per Akbari man,12,,,Blochmann Āʾīn 27 p.62,B,Locality from Haider; no national CPI
+Akbar,c.1595,Imperial kitchen; Lahore attribution,"wheat, converted",rupees per 25.11 kg Akbari man,0.30,,,"Haider 2024 p.56 Table 7, depends on Āʾīn",C,Derived historical normalization
+Akbar,c.1595,Court benchmark,"wheat, converted",rupees per Shahjahani man,0.40,,,"Habib 1963 p.83, depends on Āʾīn",C,Different denominator from the 0.30 row
+Aurangzeb,1670,Agra,"wheat, converted",rupees per Shahjahani man,1.14,,,Habib 1963 p.83,C,Dated local benchmark
+Aurangzeb,1702,Lahore,"wheat, converted",rupees per Shahjahani man,1.14,,,Habib 1963 p.83,C,Dated local benchmark; harvest unknown
