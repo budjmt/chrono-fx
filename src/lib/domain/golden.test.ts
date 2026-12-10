@@ -996,8 +996,9 @@ describe('golden: gold and silver by the troy ounce (M5)', () => {
 
 	it('leaves out the years no source covers rather than guess', () => {
 		expect(run(1, 'XAU', 1933, 'USD', 1933, 'cti').ok).toBe(false); // the price was moved
-		expect(run(1, 'XAU', 1810, 'GBP', 1810, 'cti').ok).toBe(false); // sterling inconvertible
-		expect(run(1, 'XAG', 1805, 'USD', 1805, 'cti').ok).toBe(false); // no source yet
+		expect(run(1, 'XAG', 1780, 'USD', 1780, 'cti').ok).toBe(false); // no source yet
+		// Sterling inconvertible, 1797–1820: gold's paper price since R-066.
+		expect(run(1, 'XAU', 1810, 'GBP', 1810, 'cti').ok).toBe(true);
 	});
 });
 
@@ -1546,6 +1547,21 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1000, 'X-XMN', 1850, 'JPY', 1900, 'cti').ok).toBe(false);
 	});
 
+	it('prices gold in paper pounds while sterling was inconvertible, 1797–1820 (R-066)', () => {
+		const pounds = (year: number) => amount(run(1, 'XAU', year, 'GBP', year, 'cti'));
+		// Standard gold (11/12 fine) in shillings an ounce: Tooke's 1797, Cannan's August 1813 peak.
+		near(pounds(1797), (77.5 / 20) * (12 / 11), 1e-3);
+		near(pounds(1813), (110 / 20) * (12 / 11), 1e-3);
+		near(pounds(1820), (77.875 / 20) * (12 / 11), 1e-3);
+		expect(run(1, 'XAU', 1797, 'GBP', 1797, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'XAU', 1813, 'GBP', 1813, 'cti')).toMatchObject({ tier: 'D' });
+		// Silver follows at the year's ratio, so gold against silver is Soetbeer's.
+		near(amount(run(1, 'XAU', 1800, 'XAG', 1800, 'cti')), 15.68, 1e-3);
+		near(amount(run(1, 'XAU', 1815, 'XAG', 1815, 'cti')), 15.26, 1e-3);
+		for (let y = 1797; y <= 1820; y++)
+			expect(run(1, 'X-XRY', y, 'X-XMM', y, 'cti').ok, `${y}`).toBe(true);
+	});
+
 	it('weighs the Spanish dollar at each reform', () => {
 		const grams = (year: number) => amount(run(1, 'X-XSD', year, 'XAG', year, 'cti')) * OZ;
 		near(grams(1600), 25.561, 1e-4);
@@ -1591,9 +1607,9 @@ describe('golden: gold against silver, 1344–1788 (M5)', () => {
 		// The metal method still values a pound of 1790 by gold, like 1789 and 1791.
 		const metal = (y: number) => amount(run(1, 'GBP', y, 'USD', 2020, 'metal'));
 		near(metal(1790), metal(1791), 0.02);
-		// Gaps left on purpose stay gaps: gold 1797–1820, and 1933.
-		expect(run(1, 'XAU', 1800, 'GBP', 1800, 'cti').ok).toBe(false);
+		// 1933 stays a gap; gold in 1797–1820 is its paper price (R-066).
 		expect(run(1, 'XAU', 1933, 'USD', 1933, 'cti').ok).toBe(false);
+		near(amount(run(1, 'XAU', 1800, 'GBP', 1800, 'cti')), (85 / 20) * (12 / 11), 1e-3);
 	});
 
 	it('values the pound by gold from 1717, with a note saying why, and by silver before', () => {
@@ -1663,8 +1679,9 @@ describe('golden: silver 1912–1959 and gold:silver before 1837 (M5)', () => {
 		near(ratio, 15.82, 1e-4);
 		const r = run(1, 'XAG', 1830, 'USD', 1830, 'cti');
 		expect(r.ok && r.tier).toBe('C');
-		// None while sterling was paper (1797–1820), nor before the pound's dollar rate (1789).
-		expect(run(1, 'XAG', 1810, 'USD', 1810, 'cti').ok).toBe(false);
+		// While sterling was paper (1797–1820), from gold's paper price (R-066); none before the
+		// pound's dollar rate (1789).
+		near(amount(run(1, 'XAU', 1810, 'XAG', 1810, 'cti')), 15.77, 1e-4);
 		expect(run(1, 'XAG', 1780, 'USD', 1780, 'cti').ok).toBe(false);
 	});
 });

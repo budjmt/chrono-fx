@@ -101,7 +101,7 @@ export const OVERRIDES: Record<string, Override> = {
 		goldStandard: {
 			from: 1717,
 			to: 1931,
-			note: 'From 1717 to 1931 the pound is valued by gold. Its figures before 1789 are in silver, but Newton’s guinea of 1717 overvalued gold, and Britain was on gold in practice from then (by law from 1816) until it left gold in 1931. Before 1717 it is valued by silver.'
+			note: 'From 1717 to 1931 the pound is valued by gold. Its figures before 1789 are in silver, but Newton’s guinea of 1717 overvalued gold, and Britain was on gold in practice from then (by law from 1816) until it left gold in 1931. From 1797 to 1820 the pound was paper, and its gold is what gold cost in paper pounds. Before 1717 it is valued by silver.'
 		}
 	},
 	USD: { aliases: ['greenback', 'buck'] }

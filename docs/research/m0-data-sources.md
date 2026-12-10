@@ -589,6 +589,23 @@ publisher to the all-territory index (B); Taiwan Province only to 1970 (the tabl
 Table deflator for 1959–79 (it rose 37.65% in 1974 against DGBAS's 47.47%) and the IMF's WEO from 1980 (49.34 in 1980
 against 47.02). The deflator still covers 1951–58, chained at 1959.
 
+### Gold and silver while sterling was paper, 1797–1820 (2026-12-10, R-066)
+
+**Tooke, _A History of Prices_, vol. II (1838)** (https://archive.org/details/historyofpriceso02tookuoft; public
+domain), Tables pp. 384–385: "Price of Standard Gold in Bars per oz.", twice a year. **Cannan (ed.), _The Paper Pound
+of 1797–1821_ (1919)** (https://archive.org/details/paperpoundof179700greauoft; public domain in the US and UK): the
+Bullion Report p. 3 for 1806–1808 ("as high as £4") and early 1810; Cannan's introduction p. xxvii for November 1810,
+August 1813 (110s), October 1814, and 1815. Every figure re-read against the page images. Source `tooke-1838`
+(`sources/bullion.ts` `PAPER_GOLD`).
+
+- **Gold:** the year's mean quotation of standard gold, ×12/11 for fine gold (**derived**), in paper pounds, at the
+  pound's dollar rate that year. B with two plain Tooke quotations; C with one, an "F" quotation (unexplained on the
+  page), or a Cannan or Bullion Report figure; D for 1803 and 1818 (no quotation; the mean of the neighbouring years)
+  and 1813 (the August peak only). From 77s 6d in 1797 to 110s in August 1813, back to the mint's 77s 10½d in 1820.
+- **Silver:** gold at Soetbeer's ratio for the year (US Mint report 1912, p. 291), C; D where gold is D. Tooke's own
+  silver prices are not used: they're sparser than his gold, and the ratio keeps silver consistent with the years
+  either side.
+
 ### Poland and Hungary, 1968–90 (2026-12-10, R-003)
 
 - **Poland 1979–84:** the World Bank's official 33.20 to 113.24, against a black market "about three times the official

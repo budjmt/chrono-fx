@@ -164,11 +164,19 @@ export const CONTEXT: Record<
 		context:
 			'The year’s average price of silver in New York, 1913–1959, as the US Mint compiled it from market quotations: asked prices to 1917, the mean of bid and asked to 1944, “official” prices from 1945. It closes the gap between the Mint’s earlier series and the World Bank’s from 1960.'
 	},
+	'tooke-1838': {
+		group: 'fx',
+		tier: 'C',
+		tierNote:
+			'B in years with two plain quotations; D in 1803 and 1818 (no quotation) and 1813 (its peak only).',
+		context:
+			'Gold’s market price in London while the pound was inconvertible paper (1797–1820), from Tooke’s half-yearly quotations of standard gold, and the Bullion Report and Cannan where Tooke has none. It rose from the mint’s £3 17s 10½d to 110s in August 1813, and fell back by 1820.'
+	},
 	'us-mint-ratio': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'How many ounces of silver an ounce of gold was worth each year since 1687 (Soetbeer’s figures to 1832, then London’s). With the pound’s fixed gold it gives silver in 1789–1796 and 1821–1836, worked out rather than a quoted price of silver.'
+			'How many ounces of silver an ounce of gold was worth each year since 1687 (Soetbeer’s figures to 1832, then London’s). With the pound’s fixed gold it gives silver in 1789–1796 and 1821–1836, and with gold’s paper price in 1797–1820, worked out rather than a quoted price of silver.'
 	},
 	'us-mint-1912': {
 		group: 'fx',

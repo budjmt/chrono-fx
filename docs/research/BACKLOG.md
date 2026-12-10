@@ -103,7 +103,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |             |                                              |
 | [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | done       | Claude Code |                                              |
 | [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
-| [R-066](#r-066) | Gold and silver in 1797–1820                                                     | P2  | open       |             |                                              |
+| [R-066](#r-066) | Gold and silver in 1797–1820                                                     | P2  | done       |             |                                              |
 
 Next free ID: **R-067**.
 
@@ -881,7 +881,7 @@ through (`informational`), citing the old coins' exchange by metal content. Amou
 1837 and 13–14% from 1859, times 3.75 g, tier C. It ends with the government's stop on silver money in May 1868. Check:
 through gold and silver the ryō comes to 63 monme in 1700, against the official 60. The copper mon (`X-XMN`,
 1336–1891) is in the catalog without a conversion, since its rate floated; its 1871 rate to the yen (1 bronze mon = 1
-rin) is shown only. Gold and silver have no rate in 1797–1820, so neither unit converts then (R-066). Still open: a
+rin) is shown only. Since R-066 both units also convert in 1797–1820. Still open: a
 market rate for the mon; the Osaka rice prices and the Kobe silver–gold rates (Kimura's source; Kobe's permission,
 drafted in [OUTREACH.md](OUTREACH.md) item 5).
 
@@ -1294,6 +1294,14 @@ P2 · Suited to: Claude Code (data), Codex (checking the transcriptions) · Orig
 - **Scope:** gold's market price in paper pounds and silver's, 1797–1820, from those transcriptions, re-read
   against the page images; the pound's own rate in those years; tier by what the source supports.
 - **Acceptance:** S2, S3; a golden test that `XAU` → `XAG` converts in 1800 and 1815 near Soetbeer's ratios.
+- **Done 2026-12-10 by Claude Code.** Gold is the year's mean quotation of standard gold from Tooke (pp. 384–385,
+  re-read against the page images; every figure agreed with the transcription), with the Bullion Report (1806–1808,
+  early 1810) and Cannan's introduction p. xxvii (late 1810, 1813, 1814, 1815) where Tooke has none, ×12/11 for fine
+  gold. B with two plain Tooke quotations; C otherwise; D for 1803 and 1818 (no quotation, between neighbours) and
+  1813 (the August peak only). Silver is gold × Soetbeer's ratio, C (D where gold is D); Tooke's silver is not used.
+  The pound has a dollar rate in every year (BIS), so both metals are held per pound as before. The pound's
+  metal-method note now says it was paper in these years. Golden tests pin 1797, 1813 and 1820 gold and the 1800 and
+  1815 ratios, and that the ryō converts to the monme in every year 1797–1820. Commit: see `git log --grep R-066`.
 
 <a id="r-065"></a>
 

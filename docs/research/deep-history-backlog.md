@@ -347,17 +347,16 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
       as money (sold in its year, or bought in its year), so one method of the two works each way. Current rates:
       Frankfurter quotes both. Yearly prices:
   - Gold 1789–1796 and 1821–1878 through sterling (the guinea's gold, 1717), 1879–1932 at $20.67, 1934–1959 at $35
-    (statutes, B); 1960 on, the World Bank's monthly prices (CC BY 4.0, A). Not 1797–1820 (sterling inconvertible)
-    nor 1933 (the price was moved).
+    (statutes, B); 1797–1820 at gold's market price in paper pounds (Tooke, Cannan; B–D, R-066); 1960 on, the World
+    Bank's monthly prices (CC BY 4.0, A). Not 1933 (the price was moved).
   - Silver 1837–1911 from the US Mint's report through sterling (B); 1960 on, the World Bank (A).
   - [x] **Silver 1912–1959** (done 2026-12-06, `bullion.ts` `SILVER_NY`): New York averages from the Mint's
         reports for 1950 (p. 72, 1912–1949; "official" prices from 1945, not the 1947 report's bid–asked mean) and
         1961 (table 25, p. 37), B; every year checked against the page images (research: `m5/gold-silver.md`).
-  - [ ] **Silver before 1837.** Done for 1789–1796 and 1821–1836: the pound's gold × the year's ratio (Soetbeer,
-        Mint report 1912 p. 291), C. Still open: 1797–1820 (Tooke's London prices, vol. II pp. 384–385, public
-        domain, transcribed in `m5/gold-silver.md` §4) and before 1789.
-  - [ ] **Gold before 1789** (the pound's series starts then) and 1797–1820 (market price in paper pounds; Tooke
-        and Cannan, transcribed in `m5/gold-silver.md` §2b, §4).
+  - [ ] **Silver before 1837.** Done for 1789–1836: the pound's gold × the year's ratio (Soetbeer, Mint report 1912
+        p. 291), C; in 1797–1820 gold's paper price × the ratio (R-066, done 2026-12-10). Still open: before 1789.
+  - [ ] **Gold before 1789** (the pound's series starts then). 1797–1820 done 2026-12-10 (R-066): gold's market
+        price in paper pounds, from Tooke and Cannan (`m5/gold-silver.md` §2b, §4), B–D.
   - [ ] **Gold:silver ratio** by period, which also links the gold and silver spines (2.5, 2.4). Have: 301 and
         350–650 CE (anchors), 1789–1836 yearly (Soetbeer). Sourced in `m5/gold-silver.md` and not yet used:
         Soetbeer yearly from 1687 and 20-year means from 1501 (Laughlin 1895, p. 220), English mint ratios of

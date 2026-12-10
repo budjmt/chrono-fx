@@ -240,4 +240,5 @@ see leads).
 - **Gold in £, 1663 back to 1344:** only point values (coin tariffs) via WP; no yearly market series that is free.
 - **Silver in $ before 1792:** none directly; derive via sterling (English mint price 1601–1816) or the ratio.
 - **Gold 1797–1820 annual averages:** Tooke gives two points a year with gaps; no free annual-average table found
-  (Gayer, Rostow and Schwartz 1953 is copyrighted).
+  (Gayer, Rostow and Schwartz 1953 is copyrighted). The app uses the mean of each year's quotations, with Cannan's
+  where Tooke has none (R-066, 2026-12-10).

@@ -410,6 +410,24 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'tooke-1838': {
+		id: 'tooke-1838',
+		name: 'Tooke, A History of Prices (1838), vol. II: gold in London, 1797–1820; with Cannan’s Paper Pound (1919)',
+		url: 'https://archive.org/details/historyofpriceso02tookuoft',
+		license: 'Public domain (1838; 1919 reprint)',
+		ref: {
+			type: 'book',
+			author: 'Tooke, T.',
+			date: '1838',
+			title: 'A history of prices, and of the state of the circulation, from 1793 to 1837',
+			detail:
+				'Vol. II, Tables, pp. 384–385 (price of standard gold in bars); gaps from Cannan (ed.), The paper pound of 1797–1821 (1919), p. xxvii and the Bullion Report p. 3',
+			publisher: 'Longman, Orme, Brown, Green, and Longmans',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/historyofpriceso02tookuoft',
+			retrieved: '2026-12-10'
+		}
+	},
 	'us-mint-ratio': {
 		id: 'us-mint-ratio',
 		name: 'Annual Report of the Director of the Mint, 1912 (commercial ratio of silver to gold since 1687)',

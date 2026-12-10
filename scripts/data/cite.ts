@@ -229,6 +229,30 @@ export const BOOKS = {
 		file: '.cache/books/laughlin-1895.pdf',
 		offset: 70
 	},
+	// Gold in paper pounds, 1797–1820 (R-066).
+	'tooke-1838-2': {
+		citation:
+			'Tooke, T. (1838). A history of prices, and of the state of the circulation, from 1793 to 1837 (Vol. 2). Longman',
+		url: 'https://archive.org/details/historyofpriceso02tookuoft',
+		file: '.cache/books/tooke-1838-2.pdf',
+		offset: 10
+	},
+	'cannan-1919-intro': {
+		citation:
+			'Cannan, E. (Ed.). (1919). The paper pound of 1797–1821: A reprint of the Bullion Report, introduction. P. S. King',
+		url: 'https://archive.org/details/paperpoundof179700greauoft',
+		file: '.cache/books/cannan-1919.pdf',
+		ocrPages: [27],
+		offset: 4
+	},
+	'cannan-1919-report': {
+		citation:
+			'Cannan, E. (Ed.). (1919). The paper pound of 1797–1821: A reprint of the Bullion Report. P. S. King',
+		url: 'https://archive.org/details/paperpoundof179700greauoft',
+		file: '.cache/books/cannan-1919.pdf',
+		ocrPages: [3],
+		offset: 54
+	},
 	'us-mint-ar-1912': {
 		citation:
 			'United States, Director of the Mint, Annual Report for the fiscal year ended June 30, 1912 (1913)',
