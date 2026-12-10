@@ -235,6 +235,38 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://digitallibrary.un.org/record/47183'
 		}
 	},
+	'un-syb-2008': {
+		id: 'un-syb-2008',
+		name: 'United Nations, Statistical Yearbook, 52nd issue, table 33',
+		url: 'https://archive.org/details/micro_IA40706425_0108',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '2008',
+			title: 'Statistical yearbook: Fifty-second issue',
+			detail:
+				'Table 33, consumer price indices, p. 389 (the Falkland Islands). Scan in the Internet Archive (Index to International Statistics microfiche)',
+			publisher: 'United Nations',
+			url: 'https://archive.org/details/micro_IA40706425_0108'
+		}
+	},
+	'un-syb-2011': {
+		id: 'un-syb-2011',
+		name: 'United Nations, Statistical Yearbook 2011, 56th issue, table 28',
+		url: 'https://archive.org/details/micro_IA40706432_0212',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '2013',
+			title: 'Statistical yearbook 2011: Fifty-sixth issue',
+			detail:
+				'Table 28, consumer price indices, p. 283 (Saint Helena). Scan of the wages and prices chapter in the Internet Archive (Index to International Statistics microfiche)',
+			publisher: 'United Nations',
+			url: 'https://archive.org/details/micro_IA40706432_0212'
+		}
+	},
 	'un-syb-1985': {
 		id: 'un-syb-1985',
 		name: 'United Nations, Statistical Yearbook 1985/86, table 26',

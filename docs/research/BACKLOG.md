@@ -521,8 +521,8 @@ the 1974–91 and 2014–26 cells the review couldn't read) with a standard-libr
 match the handoff's CSV. 1973 (two quarters) and 2026 are left out. 100 GIP of 2024 is 102.82 in 2025; of 1974,
 1,013.30.
 
-**Still open:** East Germany (Lund reconstruction and its terms), the Falklands and Saint Helena after the ILO
-yearbooks (check-only until each government gives permission: a decision for the user), and South Yemen (R-055; re-read WB 9172 p. 49).
+**Still open:** East Germany (Lund reconstruction and its terms), the Falklands and Saint Helena after the printed
+yearbooks, from 2004 and 2012 (check-only until each government gives permission: a decision for the user), and South Yemen (R-055; re-read WB 9172 p. 49).
 
 **Other sources searched 2026-12-10 by Claude Code, as the user asked** (commit `R-021: …`), for openly licensed copies
 of the Falklands' and Saint Helena's price indices: none found. ILOSTAT's CPI indicators (`CPI_XCPI_COI_RT`,
@@ -540,8 +540,13 @@ images): the Falklands 1973–88 (without rent) and 1990–2002 (with rent), wit
 prints 1989; Saint Helena 1981–2008. Tier B. From 1990 both match the governments' own annual means within 0.1
 points a year, except the Falklands' 1999 rebase (1998–2000 together agree). The 1999 edition labels both islands'
 figures a year early and isn't used. [Transcription and checks](investigations/R-021-economies-without-prices/ILO-YEARBOOKS.md).
-**Still open for the islands:** the Falklands' 1989, and the years after the yearbooks (from 2003 and 2009), which
-need the governments' permission.
+
+**The years after, 2026-12-10 by Claude Code, as the user asked** (commit `R-021: …`): the UN _Statistical Yearbook_
+adds the Falklands' 2003 (52nd issue, table 33, p. 389) and Saint Helena's 2009–11 (56th issue, table 28, p. 283),
+chained at 2002 and 2008, tier B; Saint Helena's match the government's annual means within 0.1 points. Later
+yearbooks and the _Monthly Bulletin_ (to 2017) carry neither island, and the ILO 1992 edition prints the Falklands'
+1989 as not available. **Still open for the islands:** the Falklands' 1989, and the years from 2004 (Falklands) and
+2012 (Saint Helena), which need the governments' permission.
 
 - **Question:** North Korea, East Germany, South Yemen, the Falklands, Gibraltar and Saint Helena have no price
   series. Find one (official, a reconstruction, or a GDP deflator as used for Bermuda, Cuba and Monaco).

@@ -1,7 +1,8 @@
 /**
  * Consumer prices for the Falkland Islands and Saint Helena from the ILO's printed Year Book of
  * Labour Statistics (R-021, transcribed 2026-12-10 from the Internet Archive's scans of the 1982–2009
- * editions, each row read from the page image). No database carries either index, and the two
+ * editions, each row read from the page image), with the last years from the UN's Statistical
+ * Yearbook (the Falklands' 2003, Saint Helena's 2009–11). No database carries either index, and the two
  * governments' own series may be checked against but not republished. Over every year the two
  * overlap (1990–2008), the yearbooks' changes match the governments' annual means within 0.1%, except
  * the Falklands' 1999 rebase (below).
@@ -13,6 +14,9 @@
 
 /** One edition's run: the figures as printed, on the edition's base. */
 interface Run {
+	/** The publication, when not the ILO yearbook. */
+	source?: 'un-syb-2008' | 'un-syb-2011';
+	/** The ILO edition, as it reads after "Printed in the"; for another publication, its name. */
 	edition: string;
 	/** Table and printed page. */
 	where: string;
@@ -20,9 +24,14 @@ interface Run {
 }
 
 /** Runs chained at the latest year each shares with what comes before. */
-function chain(runs: Run[]): { values: Record<number, number>; edition: Record<number, string> } {
+function chain(runs: Run[]): {
+	values: Record<number, number>;
+	edition: Record<number, string>;
+	source: Record<number, Run['source']>;
+} {
 	const values: Record<number, number> = {};
 	const edition: Record<number, string> = {};
+	const source: Record<number, Run['source']> = {};
 	for (const run of runs) {
 		const years = Object.keys(run.values).map(Number);
 		const shared = years.filter((y) => y in values);
@@ -31,10 +40,12 @@ function chain(runs: Run[]): { values: Record<number, number>; edition: Record<n
 		for (const y of years)
 			if (at === undefined || y > at) {
 				values[y] = run.values[y]! * scale;
-				edition[y] = `the ${run.edition} edition, ${run.where}`;
+				// The note names another publication already: its table and page are enough.
+				edition[y] = run.source ? run.where : `the ${run.edition} edition, ${run.where}`;
+				source[y] = run.source;
 			}
 	}
-	return { values, edition };
+	return { values, edition, source };
 }
 
 /**
@@ -94,6 +105,14 @@ const FALKLANDS_RUNS: Run[] = [
 			2001: 140.8,
 			2002: 141.7
 		}
+	},
+	// The UN's yearbook prints one more year; its 2000–02 changes match the ILO's to rounding. Neither
+	// prints a later year (the 2009 issue, table 27, p. 282, stops at 2003 too).
+	{
+		source: 'un-syb-2008',
+		edition: 'the UN Statistical Yearbook, 52nd issue',
+		where: 'table 33, p. 389 (2000 = 100)',
+		values: { 1999: 96.0, 2000: 100.0, 2001: 101.3, 2002: 102.0, 2003: 103.2 }
 	}
 ];
 
@@ -159,6 +178,14 @@ const SAINT_HELENA_RUNS: Run[] = [
 			2007: 126.4,
 			2008: 136.5
 		}
+	},
+	// The UN's yearbook prints 2006–08 as the ILO does, and three more years, which match the
+	// government's annual means within 0.1%. Later issues and the Monthly Bulletin stop carrying it.
+	{
+		source: 'un-syb-2011',
+		edition: 'the UN Statistical Yearbook, 56th issue',
+		where: 'table 28, p. 283 (2000 = 100)',
+		values: { 2006: 120.8, 2007: 126.4, 2008: 136.5, 2009: 147.3, 2010: 154.6, 2011: 164.1 }
 	}
 ];
 

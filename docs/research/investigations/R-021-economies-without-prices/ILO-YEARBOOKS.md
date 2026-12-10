@@ -68,11 +68,34 @@ series") 1988 100.0, 1989 105.0. 1994 edition: 1984–87 as above, 1988 149.5; 1
 - **Saint Helena 1988–89:** the 1998 edition gives +4.4%, the 1989–90 edition +5.0% (probably provisional). The
   1998 edition is used.
 
+## The years after (2026-12-10)
+
+The UN _Statistical Yearbook_ and _Monthly Bulletin of Statistics_ of 2008–2017, scanned in the same microfiche
+collection, were searched for both islands.
+
+| Publication                                                  | Archive id              | Table, printed page | Base       | Figures                                                                                    |
+| ------------------------------------------------------------ | ----------------------- | ------------------- | ---------- | ------------------------------------------------------------------------------------------ |
+| _Statistical Yearbook_, 52nd issue (2008)                    | `micro_IA40706425_0108` | 33, p. 389          | 2000 = 100 | Falklands (Stanley) 1999 96.0, 2000 100.0, 2001 101.3, 2002 102.0, 2003 103.2; 2004–06 "…" |
+| _Statistical Yearbook 2009_, 54th issue                      | `micro_IA40706430_0519` | 27, p. 282          | 2000 = 100 | Falklands 2002 102.0, 2003 103.2; 2004–09 blank                                            |
+| _Statistical Yearbook 2011_, 56th issue (2013)               | `micro_IA40706432_0212` | 28, p. 283          | 2000 = 100 | Saint Helena 2006 120.8, 2007 126.4, 2008 136.5, 2009 147.3, 2010 154.6, 2011 164.1        |
+| _Monthly Bulletin of Statistics_, Sept. 2010 – Sept. 2011    | `micro_IA40706429_0177` | 6, p. 58 (Sept. 2011) | as printed | Saint Helena 2007 126.4, 2008 136.5, 2009 147.3; June and Sept. 2010 154.6, 156.1          |
+| _Monthly Bulletin_, Oct. 2011 – 2017 (three volumes)         | `_0506`, `_0192`, `_0337`, `_0295` | 6   |            | Neither island                                                                             |
+
+Checks:
+
+- **Falklands 2003:** the yearbook's 2000–02 changes (+1.3%, +0.7%) match the ILO 2003 edition's (+1.4%, +0.6%) to
+  rounding. Chained at 2002. No later year is printed anywhere checked.
+- **Saint Helena 2009–11:** the yearbook prints 2006–08 exactly as the ILO 2009 edition. Its changes against the
+  government's own annual means of the quarterly index (workbook, check only): 2009 +7.91% against +7.97%, 2010
+  +4.96% against +4.91%, 2011 +6.14% against +6.24%. Chained at 2008 (scale 1).
+- **The Falklands' 1989:** the ILO 1992 edition prints it as not available (table 23, the row reads 1988 177.1, then
+  "." and the new index's 1990 = 100.0), like the 1990 and 1994 editions. It stays a gap.
+
 ## Result
 
-- **Falklands:** 1973–88 (without rent) and 1990–2002 (with rent), kept apart by a break at 1990 (`CPI_BREAKS`).
-  Tier B.
-- **Saint Helena:** 1981–2008, one chained run. Tier B. The index covers Saint Helena island; the Saint Helena
+- **Falklands:** 1973–88 (without rent) and 1990–2003 (with rent), kept apart by a break at 1990 (`CPI_BREAKS`).
+  Tier B. 2003 is from the UN yearbook (`un-syb-2008`).
+- **Saint Helena:** 1981–2011, one chained run. Tier B. 2009–11 are from the UN yearbook (`un-syb-2011`). The index covers Saint Helena island; the Saint Helena
   pound is also Ascension's money (catalog `SHP`, issuers SH and AC).
 - **Licence:** an ILO (UN specialised agency) publication, used as the project uses the printed UN and League of
   Nations yearbooks (`license: 'United Nations publication'`). The figures are the governments' official indices
@@ -80,6 +103,6 @@ series") 1988 100.0, 1989 105.0. 1994 edition: 1984–87 as above, 1988 149.5; 1
 
 ## Still open
 
-- The Falklands' 1989, and both islands after the yearbooks (Falklands from 2003, Saint Helena from 2009): only
-  the governments' own series, which need their permission.
+- The Falklands' 1989, and both islands after the printed series (Falklands from 2004, Saint Helena from 2012):
+  only the governments' own series, which need their permission.
 - The UN _Statistical Yearbook_ and _Monthly Bulletin_ of the 1980s–1990s were not checked for either island.

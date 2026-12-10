@@ -25,6 +25,8 @@ export interface YearbookCpi {
 		| 'un-syb-1961'
 		| 'un-syb-1981'
 		| 'un-syb-1985'
+		| 'un-syb-2008'
+		| 'un-syb-2011'
 		| 'imf-cr-96-44'
 		| 'imf-cr-96-104'
 		| 'imf-weo'
@@ -48,6 +50,8 @@ export interface YearbookCpi {
 	chain?: 'end';
 	/** The economy's base series when no database covers it (extended with Clio Infra's rates). */
 	seed?: true;
+	/** With `seed`: a year's source, where a chained run comes from another publication. */
+	sourceOf?: (year: number) => YearbookCpi['source'] | undefined;
 	/**
 	 * A run before the main series, extended with Clio Infra's rates within these years. Kept apart
 	 * from the main series if the economy has a break (CPI_BREAKS); otherwise chained to it, or to an
@@ -89,6 +93,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		where: 'consumer prices, general indices, Stanley',
 		values: FALKLANDS_CPI.values,
 		seed: true,
+		sourceOf: (y) => FALKLANDS_CPI.source[y],
 		tier: () => 'B',
 		scope: (y) =>
 			[
@@ -107,6 +112,7 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		where: 'consumer prices, general indices',
 		values: SAINT_HELENA_CPI.values,
 		seed: true,
+		sourceOf: (y) => SAINT_HELENA_CPI.source[y],
 		tier: () => 'B',
 		scope: (y) =>
 			`Printed in ${SAINT_HELENA_CPI.edition[y]}. Prices on Saint Helena itself, not Ascension or Tristan da Cunha.`

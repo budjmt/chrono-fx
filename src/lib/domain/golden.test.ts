@@ -2477,11 +2477,20 @@ describe('golden: the Falklands and Saint Helena from the ILO yearbooks (R-021, 
 		expect(cpiSource('SH', 1985)).toEqual({ source: 'ilo-ylb', tier: 'B' });
 	});
 
+	it('Saint Helena 2008 → 2011 from the UN yearbook, printed on the same base as the ILO’s', () => {
+		near(amount(run(100, 'SHP', 2008, 'SHP', 2011)), (100 * 164.1) / 136.5, 1e-5);
+		expect(cpiSource('SH', 2011)).toEqual({ source: 'un-syb-2011', tier: 'B' });
+		expect(run(100, 'SHP', 2008, 'SHP', 2012).ok).toBe(false);
+	});
+
 	it('the Falklands within each run, but not across 1989, which no edition prints', () => {
 		near(amount(run(100, 'FKP', 1975, 'FKP', 1985)), (100 * 260.1 * 150.9) / (147.2 * 100), 1e-6);
 		near(amount(run(100, 'FKP', 1992, 'FKP', 2002)), (100 * 141.7) / 111.7, 1e-6);
 		expect(run(100, 'FKP', 1985, 'FKP', 1995).ok).toBe(false);
 		expect(history.cpi.FK!.breaks).toEqual([1990]);
 		expect(cpiSource('FK', 1995)).toEqual({ source: 'ilo-ylb', tier: 'B' });
+		// 2003 from the UN yearbook, chained at 2002.
+		near(amount(run(100, 'FKP', 2002, 'FKP', 2003)), (100 * 103.2) / 102.0, 1e-6);
+		expect(cpiSource('FK', 2003)).toEqual({ source: 'un-syb-2008', tier: 'B' });
 	});
 });

@@ -596,6 +596,18 @@ export const CONTEXT: Record<
 		context:
 			'The official retail price indices of the Falkland Islands (Stanley, 1973–1988 without rent and 1990–2002 with it) and Saint Helena (1981–2008), as the governments reported them to the International Labour Office, from seven printed editions chained where they overlap. From 1990 they match the governments’ own annual means within 0.1% a year.'
 	},
+	'un-syb-2008': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'The Falkland Islands’ retail price index for 2003, the year after the ILO yearbooks stop, chained to them at 2002; its 2000–02 changes match the ILO’s to rounding. No later year is printed.'
+	},
+	'un-syb-2011': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Saint Helena’s retail price index for 2009–2011, the years after the ILO yearbooks stop. It prints 2006–08 exactly as the ILO does, and its changes match the government’s own annual means within 0.1% a year.'
+	},
 	'istat-foi': {
 		group: 'prices',
 		tier: 'C',

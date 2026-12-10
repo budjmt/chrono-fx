@@ -538,6 +538,11 @@ they match the governments' own annual means within 0.1 points a year, apart fro
 1999 edition labels both islands' figures one year early and is not used. Transcription and checks:
 [R-021/ILO-YEARBOOKS.md](investigations/R-021-economies-without-prices/ILO-YEARBOOKS.md).
 
+The last years come from the **United Nations _Statistical Yearbook_** (same microfiche collection; licence: United
+Nations publication): the Falklands' 2003 from the 52nd issue (table 33, p. 389) and Saint Helena's 2009–11 from
+the 56th issue (2011, table 28, p. 283), chained at 2002 and 2008. Tier B; Saint Helena's match the government's
+annual means within 0.1 points. Later issues and the _Monthly Bulletin_ carry neither island.
+
 ### Italy 1895–1901 and the koruna in 1946 (2026-12-10, R-020)
 
 **Istat, _Il valore della moneta in Italia dal 1861 al 2025_** (https://www.istat.it/wp-content/uploads/2026/07/Nota-informativa30luglio2026.pdf),

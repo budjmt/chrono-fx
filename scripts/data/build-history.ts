@@ -214,6 +214,8 @@ const SHORT: Record<string, string> = {
 	'un-syb-1981': 'the UN Statistical Yearbook 1981',
 	'un-syb-1985': 'the UN Statistical Yearbook 1985/86',
 	'ilo-ylb': 'the ILO Year Book of Labour Statistics',
+	'un-syb-2008': 'the UN Statistical Yearbook, 52nd issue',
+	'un-syb-2011': 'the UN Statistical Yearbook, 56th issue',
 	'un-syb-1961': 'the UN Statistical Yearbook 1961',
 	'lon-syb-1931-32': 'the League of Nations Statistical Year-Book 1931/32',
 	'lon-syb-1938-39': 'the League of Nations Statistical Year-Book 1938/39',
@@ -1896,15 +1898,17 @@ async function main() {
 		for (const y of [...base.keys()]) if (noPrices(e, y)) base.delete(y);
 		const seed = YEARBOOK_CPI.find((x) => x.area === e && x.seed);
 		if (seed && !base.size)
-			for (const [y, v] of Object.entries(seed.values))
+			for (const [y, v] of Object.entries(seed.values)) {
+				const source = seed.sourceOf?.(Number(y)) ?? seed.source;
 				base.set(Number(y), {
 					value: v,
-					source: seed.source,
+					source,
 					tier: seed.tier(Number(y)),
-					note: [`Source: ${SHORT[seed.source]}, ${seed.where}.`, seed.scope?.(Number(y))]
+					note: [`Source: ${SHORT[source]}, ${seed.where}.`, seed.scope?.(Number(y))]
 						.filter(Boolean)
 						.join(' ')
 				});
+			}
 		// Places without a consumer price index: the prices of everything the economy produces.
 		if (!base.size && DEFLATOR_ONLY.has(e))
 			for (const [y, value] of deflators.get(e) ?? [])
