@@ -47,7 +47,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex       |                                              |
 | [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | handed-off | Codex       |                                              |
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | open       |             |                                              |
-| [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | handed-off | Codex       |                                              |
+| [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
 | [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | handed-off | Codex       |                                              |
 | [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | handed-off | Codex       |                                              |
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | handed-off | Codex       |                                              |
@@ -269,6 +269,14 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Indexes that stopped"](dat
 Codex filed the [1970 join handoff](investigations/R-010-un-rates-at-1970/HANDOFF.md) on 2026-12-09.
 
 P2 · Suited to: Codex · Origin: [data-backlog §5, "Disagreements"](data-backlog.md#5-coverage-gaps)
+
+**Done 2026-12-09 by Claude Code** (commit `R-010: …`): the UN's CSK figures match the World Bank's commercial rate
+(Czechoslovakia: Transition to a Market Economy, 1991, table 3.5, p. 151) in every year 1970–89, not just 1970, so
+the whole run now has its own note: the commercial rate, used for trade, against an official rate for statistics of
+about 5 to 7 koruny (p. 54). 1990 has the unified rate's note. KPW 1970 says the UN's 2.57 is the noncommercial rate
+for dealings with capitalist countries, against the nominal 1.20 before, citing Nautilus (the CIA table wasn't read
+from an image). Values and tiers unchanged. `UN_FILLS` entries can now carry checked citations. Left as they were:
+the UN's country-level conversion inputs, which would settle which basis it chose.
 
 - **Question:** The official rates to 1969 (7.20 and 1.20) meet the UN's series from 1970 (27 and 2.57), though the
   official ones hadn't changed by January 1970. Which rate did the UN's national accounts file use, and how should

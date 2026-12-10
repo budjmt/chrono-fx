@@ -1494,7 +1494,7 @@ async function main() {
 			tier: o.tier,
 			priority: 4.5,
 			area: 'un-ama',
-			note: o.note
+			note: o.cites ? `${o.note} ${o.cites.map(citeText).join(' ')}` : o.note
 		});
 	}
 	// Brazil's central bank, where the IMF's series is 19% too high (sources/bcb-fx.ts).

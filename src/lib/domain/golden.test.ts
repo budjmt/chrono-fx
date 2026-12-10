@@ -2168,3 +2168,29 @@ describe('golden: the Bahraini dinar in 1965 (R-062, 2026-12-09)', () => {
 		expect(history.notes?.[seg[4]!]).toMatch(/10 rupees to the dinar on 16 October 1965/);
 	});
 });
+
+describe('golden: what kind of rate the UN gives for Czechoslovakia and North Korea (R-010, 2026-12-09)', () => {
+	const noteAt = (id: string, y: number) => {
+		const s = history.fx[id]!;
+		const seg = s.segments.find(([from, to]) => from <= y && y <= to)!;
+		return { value: s.values[y - s.start], tier: seg[3], note: history.notes?.[seg[4]!] ?? '' };
+	};
+	it('calls Czechoslovakia’s 1970–89 figures the commercial rate', () => {
+		for (const [y, v] of [
+			[1970, 27],
+			[1985, 17.14]
+		] as const) {
+			const p = noteAt('CSK', y);
+			expect(p.value).toBeCloseTo(v, 4);
+			expect(p.tier).toBe('C');
+			expect(p.note).toMatch(/^The commercial rate.*World Bank/);
+		}
+		expect(noteAt('CSK', 1990).note).toMatch(/^A single rate from 8 January/);
+	});
+	it('calls North Korea’s 1970 figure the noncommercial rate', () => {
+		const p = noteAt('KPW', 1970);
+		expect(p.value).toBeCloseTo(2.57, 4);
+		expect(p.note).toMatch(/noncommercial rate.*Nautilus/);
+		expect(noteAt('KPW', 1971).note).toMatch(/^The official rate/);
+	});
+});

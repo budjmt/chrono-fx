@@ -77,6 +77,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ric.mom.fr/en/info/sysmon',
 		html: true
 	},
+	// North Korea's rates by kind (R-010).
+	'nautilus-dprk-monetary': {
+		citation: 'Nautilus Institute, DPRK Briefing Book, “Tables of Modern Monetary Systems: Asia”',
+		url: 'https://nautilus.org/publications/books/dprkbb/economy/dprk-briefing-book-tables-of-modern-monetary-systems-asia/',
+		text: 'https://nautilus.org/publications/books/dprkbb/economy/dprk-briefing-book-tables-of-modern-monetary-systems-asia/',
+		html: true
+	},
 	'dewiki-rheinischer-gulden': {
 		citation: 'Wikipedia (Deutsch), „Rheinischer Gulden“',
 		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',
@@ -230,6 +237,14 @@ export const BOOKS = {
 		url: 'https://www.elibrary.imf.org/view/journals/002/1996/104/article-A001-en.xml',
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
+	},
+	// Czechoslovakia's rates by kind, 1970–90 (R-010).
+	'wb-czechoslovakia-1991': {
+		citation:
+			'World Bank, Czechoslovakia: Transition to a Market Economy (A World Bank Country Study, 1991)',
+		url: 'https://documents1.worldbank.org/curated/en/197971468746734285/pdf/multi-page.pdf',
+		file: '.cache/books/wb-czechoslovakia-1991.pdf',
+		offset: 30
 	},
 	// The Bundesbank's notes on each currency in its exchange-rate statistics (R-062, R-024). Revised
 	// from time to time, so pages can move: this copy is of 2025-11-05. Cited by PDF page.

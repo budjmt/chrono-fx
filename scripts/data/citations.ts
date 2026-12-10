@@ -25,6 +25,7 @@ import { ANCIENT_LINK_QUOTES } from './lineage.js';
 import { BULLION_CITES, MINT_SILVER_CITES } from './sources/bullion.js';
 import { SILVER_CITES } from './sources/us-mint.js';
 import { CITED_SUBUNITS } from './subunits.js';
+import { UN_FILLS } from './sources/un-ama.js';
 import {
 	ARTICLES,
 	CITED_SYMBOLS,
@@ -103,6 +104,12 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		})),
 		{ label: 'ALLEN-UNGER florin gold (Florence ratio)', cite: FLORIN_GOLD_CITE },
 		...DINAR_DIRHAM_CITES.map((cite, i) => ({ label: `MMIE dinar and dirham ${i}`, cite })),
+		...UN_FILLS.flatMap((x) =>
+			(x.cites ?? []).map((cite) => ({
+				label: `UN_FILLS ${x.id} ${x.years.join('–')}`,
+				cite
+			}))
+		),
 		...CLIO_POUND.flatMap((x) =>
 			x.cite ? [{ label: `CLIO_POUND ${x.id} ${x.years.join('–')}`, cite: x.cite }] : []
 		),

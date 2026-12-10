@@ -5,6 +5,7 @@
  * Rates are in each country's latest unit, whatever it used at the time.
  */
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
+import { book, doc, type Citation } from '../cite.js';
 import { cached } from './fetch.js';
 import { readSheets } from './xlsx.js';
 
@@ -23,14 +24,42 @@ export const UN_FILLS: {
 	years: [from: number, to: number];
 	tier: Tier;
 	note: string;
+	/** The note's sources, cited after it and checked by `pnpm data:citations`. */
+	cites?: Citation[];
 }[] = [
 	{ country: 'USSR (Former)', id: 'SUR', years: [1970, 1990], tier: 'C', note: CONTROLLED },
+	// R-010: the UN's figures are the commercial rate in every year (World Bank table 3.5).
 	{
 		country: 'Czechoslovakia (Former)',
 		id: 'CSK',
-		years: [1970, 1990],
+		years: [1970, 1989],
 		tier: 'C',
-		note: CONTROLLED
+		note: 'The commercial rate, used for trade; the official rate, used for statistics, was about 5 to 7 koruny to the dollar. The koruna couldn’t be freely exchanged, so it says little about what money was worth.',
+		cites: [
+			book(
+				'wb-czechoslovakia-1991',
+				54,
+				'An official exchange rate was used for statistical purposes; a commercial exchange rate was used for all merchandise and many services transactions'
+			),
+			book('wb-czechoslovakia-1991', 151, [
+				'Official rate 1/ 7.20 7.20 6.61 5.86 5.86 5.58 5.77 5.67 5.43 5.32',
+				'Commercial rate 2/ 7/ 27.00 27.00 24.79 21.98 21.98 20.93 21.64 15.03 14.39 14.10'
+			])
+		]
+	},
+	{
+		country: 'Czechoslovakia (Former)',
+		id: 'CSK',
+		years: [1990, 1990],
+		tier: 'C',
+		note: 'A single rate from 8 January, 17 koruny to the dollar, devalued to 24 in October.',
+		cites: [
+			book(
+				'wb-czechoslovakia-1991',
+				54,
+				'On January 8, 1990, they were unified at the level of US$1 - Kcs 17'
+			)
+		]
 	},
 	{
 		country: 'Czechia',
@@ -58,7 +87,21 @@ export const UN_FILLS: {
 		tier: 'D',
 		note: 'The official rate for companies, 1 peso to the dollar. People paid about 24 pesos, the state exchange offices’ price, for a convertible peso worth about a dollar.'
 	},
-	{ country: 'D.P.R. of Korea', id: 'KPW', years: [1970, 2001], tier: 'C', note: CONTROLLED },
+	// R-010: the UN's first figure is the noncommercial rate, not the nominal one before it.
+	{
+		country: 'D.P.R. of Korea',
+		id: 'KPW',
+		years: [1970, 1970],
+		tier: 'C',
+		note: 'The UN’s figures start here, at the noncommercial rate for dealings with capitalist countries; the nominal rate of the years before was 1.20 won to the dollar. The won couldn’t be freely exchanged, so it says little about what money was worth.',
+		cites: [
+			doc('nautilus-dprk-monetary', [
+				'The nominal cross rate against the US dollar remained 1.20 North Korean won = US$1.',
+				'another noncommercial rate of 2.57 North Korean won = US$1 for transactions with capitalist countries'
+			])
+		]
+	},
+	{ country: 'D.P.R. of Korea', id: 'KPW', years: [1971, 2001], tier: 'C', note: CONTROLLED },
 	{
 		country: 'D.P.R. of Korea',
 		id: 'KPW',
