@@ -125,9 +125,11 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   other in the three years nearest the join (`extendWithWeo`). Years before another index starts are rated C,
   as they can be staff estimates. **Left out** because the two disagree: Armenia, Kazakhstan, Laos, Mongolia,
   Mozambique, Cambodia, São Tomé, South Sudan and Yemen. **Still no prices:** Cuba, North Korea, East Germany,
-  South Yemen, Bermuda, the Falklands, Gibraltar, Saint Helena, Monaco.
+  South Yemen, Bermuda, the Falklands, Saint Helena, Monaco. (Gibraltar's own index from 1974, done 2026-12-10,
+  R-021.)
 - **Taiwan (opened 2026-12-03).** Rates 1957–82 from Penn World Table, and its consumption deflator for prices
-  1951–79. **Better:** the statistics office's consumer price index, kept since 1959 (not found as a file).
+  1951–79. ~~**Better:** the statistics office's consumer price index, kept since 1959~~ (done 2026-12-10, R-023:
+  DGBAS's index from 1959; the deflator now covers 1951–58 only).
 - **Exchange rates filled 2026-12-03.**
   - The UN's national accounts file (`sources/un-ama.ts`): the Soviet Union, Czechoslovakia, Albania, Mongolia,
     Cambodia and South Yemen from 1970, Cuba, North Korea, Somalia 1990–2008, and some countries' latest years.
@@ -185,8 +187,10 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   - **Taiwan 1950–56:** the IMF's 15.65, 18.78 and 32.28, each for two years, could be year-end rates or one of several; no second
     source found. (Nepal's are averages; done in the ninth pass.)
   - ~~The Argentine peso 1940–59~~ (ninth pass): a choice among several rates rather than rounding; left as it is.
-  - **Currencies not in the catalog** that the tables cover: South Vietnam's piastre (35 to 1961, 118 at the end of 1966), Laos's royal kip (80 from October 1958,
-    503 at the end of 1966), Poland's złoty of 1944–50 (400) and North Korea's won before 1959 (120).
+  - **Currencies not in the catalog** that the tables cover: ~~South Vietnam's piastre (35 to 1961, 118 at the end of
+    1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966)~~ (added 2026-12-10, R-024, with their
+    official rates; their lineage links are still to do), Poland's złoty of 1944–50 (400) and North Korea's won
+    before 1959 (120).
   - **The cause of Brazil's 1.19** is unknown (the IMF converted at about 2,311 cruzeiros reais to the real, not 2,750); worth
     reporting to the IMF and the World Bank. Brazil's central bank is now the source for 1960–94.
 - **Prices before 1945 that don't join ours.** The League's 1942/44 yearbook (table 95, pp. 196–199) has cost-of-living
