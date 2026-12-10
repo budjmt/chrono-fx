@@ -249,6 +249,31 @@ export function zwParallelYears(): { id: CurrencyId; year: Year; value: number }
 	];
 }
 
+/**
+ * Austria (R-029): the retail price index in crowns, July 1914 = 1, on the weights of 1926 ("KHPI 26",
+ * from the Statistisches Handbuch of 1950), January 1921 to December 1924 (Hubmann, Jobst and Maier,
+ * replication workbook, sheet "Monatswerte ab 1914", D89:D136).
+ */
+const AT_PRICES = run(1921, 1, [
+	...[80.57, 86.98, 97.68, 97.33, 104, 104, 109, 108, 132, 207, 327, 575],
+	...[723, 853, 863, 950, 1189, 2038, 2890, 6458, 12308, 11283, 10593, 10238],
+	...[10324, 10484, 11085, 11900, 12482, 12572, 11906, 11462, 11838, 12041, 12175, 12284],
+	...[12820, 13038, 13100, 13075, 13332, 13587, 13531, 14351, 14373, 14531, 14823, 14906]
+]);
+
+/**
+ * The krone in New York, US cents per krone, monthly averages: Federal Reserve Bulletin, January
+ * 1928, p. 57. Blank before July 1921; 0.0014 from September 1922 to February 1925.
+ */
+const AT_CENTS = run(1921, 7, [
+	...[0.1417, 0.1193, 0.0936, 0.0561, 0.036, 0.0387],
+	...[0.0325, 0.0281, 0.015, 0.0134, 0.0112, 0.0067, 0.0038, 0.0017],
+	...Array<number>(28).fill(0.0014)
+]);
+const atRates = (from: number, to: number) =>
+	new Map([...AT_CENTS].filter(([m]) => m >= from && m <= to).map(([m, c]) => [m, 100 / c]));
+const AT_DOUBT = [monthNumber(1921, 10), monthNumber(1922, 2)] as const;
+
 export const HYPERINFLATIONS: Hyperinflation[] = [
 	{
 		// Statistisches Reichsamt (1925): IV.1, p. 33, and II.1 a), p. 6. The months average to the
@@ -313,6 +338,47 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 					? 'The parallel market’s rate, as collected from press reports, rounded; months without one are filled in between their neighbours. The official rate was kept far below it.'
 					: 'The parallel market’s rate, as collected from press reports, rounded: cash and bank transfers could differ several-fold. The official rate was often less than a hundredth of it. From June 2008, the rate implied by the prices of shares traded in both Harare and London.'
 		}))
+	},
+	{
+		// R-029. The months are scaled to the central bank's yearly index (oenb-cpi, the same authors),
+		// which they match within 0.03%. 1924 is included so months can be pinned up to the schilling,
+		// not because prices still rose fast. The Fed's rates for October 1921 – February 1922 are D:
+		// Sargent (1982, table A4) is reported to give 5,275 crowns per dollar for December 1921, twice
+		// this, and his source (Young 1925) hasn't been read.
+		economy: 'AT',
+		years: [1921, 1924],
+		prices: {
+			source: 'hjm-vpi-2020',
+			values: AT_PRICES,
+			tier: () => 'C',
+			note: () => 'The statistical office’s retail price index, on the household spending of 1926.'
+		},
+		rates: [
+			{
+				currency: 'X-ATK',
+				source: 'frb-1928-01',
+				values: new Map([
+					...atRates(monthNumber(1921, 7), AT_DOUBT[0] - 1),
+					...atRates(AT_DOUBT[1] + 1, monthNumber(1922, 8))
+				]),
+				tier: 'B',
+				note: 'The month’s average New York rate for cable transfers.'
+			},
+			{
+				currency: 'X-ATK',
+				source: 'frb-1928-01',
+				values: atRates(...AT_DOUBT),
+				tier: 'D',
+				note: 'The month’s average New York rate for cable transfers. Another published series of New York rates is twice this in December 1921, and it hasn’t been settled which is right.'
+			},
+			{
+				currency: 'X-ATK',
+				source: 'frb-1928-01',
+				values: atRates(monthNumber(1922, 9), monthNumber(1924, 12)),
+				tier: 'B',
+				note: 'The month’s average New York rate for cable transfers, printed as 0.0014 US cents a crown: rounded, so anything from about 69,000 to 74,000 crowns to the dollar.'
+			}
+		]
 	},
 	{
 		// Botos (2016), table 5, p. 178: István Varga's price index (26 August 1939 = 1) and the

@@ -55,6 +55,24 @@ describe('golden: months', () => {
 		expect(run(1, 'X-DEP@1923-09', 'X-DEP@1923-10')).toMatchObject({ tier: 'D' });
 	});
 
+	it('Austria 1921–24 (Hubmann, Jobst and Maier; Federal Reserve Bulletin; R-029, 2026-12-10)', () => {
+		// Retail prices, July 1914 = 1: 6,458 in August 1922, 12,308 in September.
+		const p = run(100, 'X-ATK@1922-08', 'X-ATK@1922-09');
+		near(amount(p), 100 * (12308 / 6458), 1e-5);
+		expect(p).toMatchObject({ tier: 'D' });
+		// The New York rate, 0.0017 and 0.0014 US cents a crown; the rounded months are B.
+		near(amount(run(100, 'USD@1922-08', 'X-ATK@1922-08', 'cti')), 100 * (100 / 0.0017), 1e-5);
+		const r = run(100, 'USD@1924-06', 'X-ATK@1924-06', 'cti');
+		near(amount(r), 100 * (100 / 0.0014), 1e-5);
+		expect(r).toMatchObject({ tier: 'B' });
+		// December 1921 is D: another series is twice as high.
+		expect(run(100, 'USD@1921-12', 'X-ATK@1921-12', 'cti')).toMatchObject({ tier: 'D' });
+		// The change of unit to the schilling applies once; whole years are unchanged.
+		near(amount(run(100, 'X-ATK@1922-08', 'X-ATC@1925')), 0.0232934, 1e-4);
+		near(amount(run(100, 'X-ATK@1922', 'X-ATC@1925')), 0.0298935, 1e-4);
+		expect(monthly.cpi.AT).toBeDefined();
+	});
+
 	it('Brazil’s fixed rates of 1986 and 1989, without the World Bank’s 19%', () => {
 		// The Cruzado Plan's 13.80 to the dollar, and the new cruzado's one to one.
 		near(amount(run(1, 'USD@1986-04', 'BRC@1986-04')), 13.805, 1e-3);

@@ -514,6 +514,21 @@ export const CONTEXT: Record<
 		context:
 			'Yugoslavia’s monthly retail price index from 1990 to 1994, through the hyperinflation. It reprints official figures from Bukvić and Ilić (1996); its yearly rises match those in Petrović, Bogetić and Vujošević (1999). Its link to 1989 is our estimate, from monthly changes in the OECD’s 1990 survey.'
 	},
+	'hjm-vpi-2020': {
+		group: 'prices',
+		tier: 'C',
+		tierNote: 'D in months when prices more than doubled within the year.',
+		context:
+			'Austria’s monthly retail prices in crowns, January 1921 to December 1924, through the hyperinflation: the statistical office’s index on 1926 weights, as the central bank’s historians publish it. Each year’s months are scaled to average to the yearly index.'
+	},
+	'frb-1928-01': {
+		group: 'fx',
+		tier: 'B',
+		tierNote:
+			'D for October 1921 – February 1922, where another published series is twice as high.',
+		context:
+			'The Austrian crown in New York, July 1921 to December 1924: the month’s average rate for cable transfers, in US cents. From September 1922 it is printed as 0.0014 cents, so the crown’s rate is known only to within about 4%.'
+	},
 	'reichsamt-1925': {
 		group: 'fx',
 		tier: 'B',

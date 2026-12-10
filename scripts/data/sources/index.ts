@@ -1028,6 +1028,37 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.oenb.at/dam/jcr:ca9a17b8-4fa3-4165-927b-b5e802a2d2e4/06_MOP_Q3_20_A-new-long-run-consumer-price-index.pdf'
 		}
 	},
+	'hjm-vpi-2020': {
+		id: 'hjm-vpi-2020',
+		name: 'Hubmann, Jobst and Maier, Long-Run Consumer Price Index for Austria, 1800–2018 (replication data)',
+		url: 'https://doi.org/10.15456/vswg.2020009.155049',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'dataset',
+			author: 'Hubmann, G., Jobst, C., & Maier, M.',
+			date: '2020',
+			title: 'Long-Run Consumer Price Index for Austria, 1800–2018',
+			detail:
+				'Version 1; VPI Tabellen und Dokumentation.xlsx, sheet “Monatswerte ab 1914”, KHPI 26',
+			container: 'ZBW Journal Data Archive',
+			url: 'https://doi.org/10.15456/vswg.2020009.155049'
+		}
+	},
+	'frb-1928-01': {
+		id: 'frb-1928-01',
+		name: 'Federal Reserve Bulletin, January 1928: foreign exchange rates, 1919–1927, monthly averages',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_011928.pdf#page=61',
+		license: 'US federal government publication (public domain)',
+		ref: {
+			type: 'report',
+			author: 'Federal Reserve Board',
+			date: '1928',
+			title: 'Foreign exchange rates, 1919–1927: monthly averages',
+			detail: 'p. 57',
+			container: 'Federal Reserve Bulletin, January 1928',
+			url: 'https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_011928.pdf#page=61'
+		}
+	},
 	'lon-fx-1929': {
 		id: 'lon-fx-1929',
 		name: 'League of Nations, Statistical Year-Book 1929, table 107',

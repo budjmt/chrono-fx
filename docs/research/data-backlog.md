@@ -66,7 +66,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   of a quote: Belgian Congo, Portuguese Timor; "Korea" and "North Korea" (CLDR has the current names).
 - **High-inflation episodes (spec §6.4, M6).** Years when prices more than double are rated D
   automatically. Episodes, stable years and monthly series are done (m6-spec.md, with what is left). Still
-  to come with M5's older currencies: Austria/Hungary/Poland 1921–24, Greece 1941–44, China 1947–49.
+  to come with M5's older currencies: Hungary/Poland 1921–24, Greece 1941–44, China 1947–49. **Austria 1921–24 done
+  2026-12-10 (R-029)**: monthly prices and New York rates, curated through 1924.
 
 ## 4. Citations to strengthen
 
@@ -248,7 +249,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
      - Greece 1941–44: Agapitidis, "The inflation of the cost of living and wages in Greece during the German occupation"
        (_International Labour Review_, 1945). It would join 1833–1941 to today.
      - Spain: the Bank of Spain's exchange rates 1880–1998, to check Clio Infra's and settle 1946–48.
-     - Austria by month, 1914–25: the replication data of the index above (doi:10.15456/vswg.2020009.155049; the site turns scripts away).
+     - Austria by month, 1914–25: the replication data of the index above (doi:10.15456/vswg.2020009.155049; the site turns scripts away). Received through R-019; 1921–24 used (R-029).
        **No file found:** Hungary 1914–24, Romania 1941–70, Bulgaria 1941–80, Poland 1938–45, Italy 1895–1902, Czechoslovakia's rate 1945–46.
   3. **Gold and silver parities, only where there is no market rate** (partly done, `sources/us-mint.ts`), and only for dated years of real convertibility:
      they match our 1880–1913 rates within about 2% for the pound, mark, franc and guilder, but not for the yen before 1897

@@ -66,7 +66,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | open       |             |                                              |
 | [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | handed-off | Codex       |                                              |
 | [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open       |             |                                              |
-| [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | handed-off | Codex       | R-019 files available for Austria and Greece |
+| [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | open       |             | R-019 files available for Austria and Greece |
 | [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |             |                                              |
 | [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | handed-off | Codex       |                                              |
 | [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Codex       |                                              |
@@ -632,6 +632,11 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Bosnia and Guinea-Bissau",
 P3 · Suited to: Codex · Acquisition: R-019 (Austria and Greece originals received) · Origin: [data-backlog §3, "High-inflation episodes"](data-backlog.md#3-curated-lists-needing-a-systematic-source)
 
 Codex filed the [Austria tranche](investigations/R-029-earlier-hyperinflations/HANDOFF.md) on 2026-12-08 with 48 monthly prices and 42 Federal Reserve monthly FX observations. The [Greece tranche](investigations/R-029-earlier-hyperinflations/GREECE-HANDOFF.md) verifies 48 ILO price months and supplies a reusable parallel SEEMHN series with 47 price months and nine 1941 USD quotes. The Greek price join and the Hungary, Poland and China tranches remain open.
+
+**Austria integrated 2026-12-10 by Claude Code** (commit `R-029: …`), as the user decided: 48 monthly prices
+(re-read from the workbook) and 42 monthly New York rates (re-read from the Fed page image), episode curated through 1924. Rates B, the rounded 0.0014 months with a note; October 1921 – February 1922 D until Sargent's twice-higher
+December 1921 is checked against Young (1925). Greece sent back (no join between the two Athens bases). Open:
+Young's table, the six first-half-1921 rates, Greece, Hungary, Poland, China.
 
 - **Question:** Monthly prices and rates for Austria, Hungary and Poland 1921–24, Greece 1941–44 and China 1947–49,
   so they can be opened as episodes like Germany 1923 (spec §6.4).

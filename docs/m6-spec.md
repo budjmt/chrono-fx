@@ -50,7 +50,7 @@ Settled with the user on 2026-12-03.
   list: Austria, Hungary and Poland 1921–24, Greece 1941–44, China 1947–49. Their annual price series
   start in 1937, 1924, 1945, 1944 and 1962, so a month would have nothing to connect to. They move to
   M5, which adds older currencies. Their monthly data is easy to find then: Sargent (1982) prints
-  Austria, Hungary and Poland.
+  Austria, Hungary and Poland. **Austria 1921–24 added 2026-12-10 (R-029).**
 - Livres, sols and deniers, guilders and stuivers: M5, with the currencies that used them.
 
 ## 3. Data

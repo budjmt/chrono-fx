@@ -539,6 +539,22 @@ edition gives the same figures. Used for 1895–1901 only, where Clio Infra is b
 (Federal Reserve, _Review of Foreign Developments_ 37, June 1946, p. 6, which gives 125 on the black market in
 April 1946). Tier C, as for 1947–53.
 
+### Austria by month, 1921–24 (2026-12-10, R-029)
+
+- **Prices:** Hubmann, Jobst and Maier, _Long-Run Consumer Price Index for Austria, 1800–2018_, replication data, version
+  1 (ZBW Journal Data Archive, doi:10.15456/vswg.2020009.155049; CC BY 4.0; workbook SHA-256 `5f654691…`). Sheet
+  "Monatswerte ab 1914", column D, "KHPI 26": the retail price index in crowns, July 1914 = 1, on the consumption
+  scheme of 1926 (the workbook's notes; from the _Statistisches Handbuch_ of 1950, pp. 145 f.). All 48 months of
+  1921–24 re-read from the cells and match the handoff. Scaled to the central bank's yearly index (`oenb-cpi`, the same
+  authors); they fit within 0.03%. Tier C, as the yearly index for those years; D in fast months.
+- **Rates:** _Federal Reserve Bulletin_, January 1928, p. 57, Austria column, US cents per crown, monthly averages of New
+  York cable rates. Re-read from the page image: blank to June 1921, 0.1417 in July 1921 to 0.0017 in August 1922, then
+  0.0014 to February 1925. Inverted. B, with a note that 0.0014 is rounded (about 69,000–74,000 crowns per dollar);
+  October 1921 – February 1922 D, since Sargent (1982, table A4) is reported at 5,275 for December 1921 against the Fed's
+  2,584. Sargent's chapter is behind a bot check at NBER and Young (1925) wasn't read, so that comparison is unverified.
+- **Episode:** curated 1921–24, as the user decided, so months can be pinned through 1924; the period runs 1919–24.
+  With the monthly prices the detector ends the fast years in 1922, so 1923's yearly price index goes from D to C.
+
 ### Sudan's current rate from the parallel market (2026-12-10, R-008)
 
 **Rate Sudan**, `https://www.ratesudan.com/api/v1/rates` (data page https://www.ratesudan.com/en/data). Licence: CC BY
