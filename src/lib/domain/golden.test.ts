@@ -1291,6 +1291,17 @@ describe('golden: the Frankish denier (M5)', () => {
 		expect(run(1, 'X-XFD', 878, 'XAG', 878, 'cti').ok).toBe(false);
 	});
 
+	it('changes standard in the year its source gives, not the year before (R-064)', () => {
+		near(grams(793), 1.3 * 0.881, 1e-4); // Charlemagne before his reform
+		near(grams(794), 1.7 * 0.928, 1e-4); // the heavy denier, 793/4
+		near(grams(813), 1.7 * 0.928, 1e-4); // still Charlemagne's
+		near(grams(814), 1.7 * 0.923, 1e-4); // Louis the Pious
+		near(grams(863), 1.7 * 0.666, 1e-4); // before Pîtres
+		near(grams(864), 1.7 * 0.942, 1e-4); // after Pîtres
+		expect(run(1, 'X-XFD', 863, 'XAG', 863, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'X-XFD', 864, 'XAG', 864, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+	});
+
 	it('buys 10 to 14 litres of wheat in 794 at Frankfurt’s ceiling (D)', () => {
 		// 4 deniers a modius of 40 to 55 litres (Devroey pp. 205, 207).
 		const r = run(1, 'X-XFD', 794, 'X-XWT', 794, 'cti');

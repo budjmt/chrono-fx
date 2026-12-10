@@ -42,6 +42,8 @@ yet checked**; each one needs its quote before it enters the data.
       `SeriesPoint.low`/`high` but not yet shown with a result). `AnnualSeries` is a dense array with `null` gaps. Two thousand years of mostly empty values
       is wasteful, and ancient data comes as points ("wheat at 8 drachmas an artaba, c. 150 CE") or periods. Add
       anchor points with a span ("c. 150, ±25 years") and a rule for between them: interpolate, or refuse, with a rating.
+      A standard of `[from, to]` is the point `(from + to) / 2 ± (to − from) / 2`, which may fall on a half year, so
+      it covers exactly its years (fixed 2026-12-09, R-064: whole-year centres reached a year before `from`).
 - [x] **A rating below D: `E` (order of magnitude)** (done 2026-12-06, spec §6.3; the range beside the figure waits
       for data that has one). A Roman price converted to today is right to within a factor
       of 2 or 3 at best, and coarse conversions are acceptable (decided 2026-12-05) as long as they say so. Add `E` to

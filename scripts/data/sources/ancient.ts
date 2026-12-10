@@ -1048,9 +1048,10 @@ const anchorsOf = (standards: Standard[]): AncientAnchor[] =>
 	standards.map((s) => {
 		const [from, to] = s.years;
 		return {
-			// The middle of its years, holding for half of them either side.
-			year: Math.floor((from + to) / 2),
-			span: Math.ceil((to - from) / 2),
+			// The middle of its years, holding for half of them either side: 864–877 is 870.5 ± 6.5, so
+			// the point covers exactly its years (R-064), as the other builders' points do.
+			year: (from + to) / 2,
+			span: (to - from) / 2,
 			value: perOunce(s.grams),
 			// More metal in a coin is fewer coins to the ounce.
 			...(s.low !== undefined && s.high !== undefined
@@ -2421,8 +2422,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 			DARIC_ANCHOR,
 			...ROMAN_RATIOS,
 			...GOLD_IN_SILVER.map((g) => ({
-				year: Math.floor((g.years[0] + g.years[1]) / 2),
-				span: Math.ceil((g.years[1] - g.years[0]) / 2),
+				year: (g.years[0] + g.years[1]) / 2,
+				span: (g.years[1] - g.years[0]) / 2,
 				value: 1 / g.ratio,
 				tier: g.tier,
 				source: g.source,

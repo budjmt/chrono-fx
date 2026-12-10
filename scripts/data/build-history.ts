@@ -2269,7 +2269,7 @@ async function main() {
 		const yearly = fx[a.id];
 		fx[a.id] = {
 			...yearly,
-			start: yearly?.start ?? a.anchors[0]!.year,
+			start: yearly?.start ?? Math.floor(a.anchors[0]!.year),
 			values: yearly?.values ?? [],
 			segments: yearly?.segments ?? [],
 			anchors: a.anchors.map(({ source, note, value, low, high, ...p }) => ({

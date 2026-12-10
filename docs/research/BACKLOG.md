@@ -101,7 +101,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |             |                                              |
 | [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | handed-off | Codex       |                                              |
 | [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |             |                                              |
-| [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | open       |             |                                              |
+| [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | done       | Claude Code |                                              |
 | [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
 
 Next free ID: **R-066**.
@@ -960,6 +960,16 @@ P1 · Suited to: Claude Code (code and data model) · Origin: [review of 2026-12
   their range; list every year that changes; golden tests for X-XFD 863 (pre-Pîtres, D) and 813 (Charlemagne).
   R-045's class II split waits on this.
 - **Acceptance:** S2, S3; no anchor covers a year outside its source's range.
+
+**Done 2026-12-09 by Claude Code** (commit `R-064: …`): `anchorsOf` and the gold:silver points in
+`scripts/data/sources/ancient.ts` now centre each standard on `(from + to) / 2` with span `(to − from) / 2`, as
+`mmie.ts` and `allen-unger.ts` already did; no data-model change was needed, since a centre may fall on a half year.
+Years that changed standard: `X-XFD` 750, 793, 813, 863; `X-XEP` 792; `X-XRG` 1398, 1408; `X-XSD` 1727; `X-XRS` 1067;
+`XAU` in silver 1680. The year before each currency's first standard is no longer covered (`X-XRS` 311, `X-XFF` 1251,
+`X-XVD` 1283, `X-XBH` 1091, `X-XBS` 2100 BCE, `X-XTF` 1825), and the last year before a gap between standards
+(`X-XEP` 851, 989, 1129; `X-XRS` 1041; `XAU` 1500) is now joined (E) instead of taking the next standard. The E years
+between points move by under 1%. Golden test in `golden.test.ts` (the Frankish denier). R-045's class II split can
+go ahead.
 
 <a id="r-065"></a>
 
