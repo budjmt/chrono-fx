@@ -50,7 +50,8 @@ export const TIER_INFO: Record<
 			'Currency unions priced with one member’s price index (e.g. the CFA franc with Côte d’Ivoire’s).',
 			'Price indices extended across years Clio Infra leaves blank, taken as 0% inflation.',
 			'A narrower or neighbouring price index standing in for the national one (Aruba 1983, from Curaçao and Bonaire’s; Djibouti 1989–1999, an expatriate index).',
-			'Changeovers where several ratios applied at once (e.g. 1948 and 1990 Germany).'
+			'Changeovers where several ratios applied at once (e.g. 1948 and 1990 Germany).',
+			'Exchange rates between older coins worked out from their weights of silver or gold (B when converting by weight of metal).'
 		]
 	},
 	D: {

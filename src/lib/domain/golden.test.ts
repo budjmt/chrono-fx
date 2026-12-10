@@ -1823,7 +1823,18 @@ describe('golden: M5 exit, the spec’s reference conversions', () => {
 		const perPound = amount(run(1, 'GBP', 1600, 'NLG', 1600, 'cti'));
 		expect(perPound).toBeGreaterThan(111.36 / (25.4 / 2.1));
 		expect(perPound).toBeLessThan(111.36 / 10.16);
-		expect(run(1, 'NLG', 1600, 'GBP', 1600, 'cti')).toMatchObject({ tier: 'B' });
+		// spec §4.2 (R-031, R-054): through silver stands in for a market rate, so C; by weight of
+		// metal it is what was asked for, B.
+		expect(run(1, 'NLG', 1600, 'GBP', 1600, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'NLG', 1600, 'GBP', 1600, 'metal')).toMatchObject({ tier: 'B' });
+	});
+
+	it('gives the guilder of 1600 the published silver ratio, within 3% (R-031)', () => {
+		// 11.17 g of silver in the guilder and 115.08 g in the pound. The app's sources share some
+		// lineage with these, so this guards against regressions rather than proving the figures.
+		const forward = amount(run(1, 'NLG', 1600, 'GBP', 1600, 'cti'));
+		near(forward, 11.17 / 115.08, 0.03);
+		near(amount(run(1, 'GBP', 1600, 'NLG', 1600, 'cti')) * forward, 1, 1e-9);
 	});
 });
 

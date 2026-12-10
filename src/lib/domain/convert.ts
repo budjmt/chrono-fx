@@ -241,6 +241,10 @@ export const BARLEY: CurrencyId = 'X-XBL';
 /** A day's unskilled work: the good method 'labour' keeps. */
 export const WAGE: CurrencyId = 'X-XWG';
 
+/** Why a rate through the metal is C in the methods that want a market rate. */
+export const BULLION_NOTE =
+	'A rate from the two coins’ weights of silver or gold, not one traders quoted, which could differ.';
+
 /** The metals, which are their own (XAU, XAG). */
 const METALS = new Set<CurrencyId>(['XAU', 'XAG']);
 
@@ -417,6 +421,12 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		}
 	}
 
+	// spec §4.2: a rate through two coins' weights of metal stands in for a market rate there, so it is
+	// C at best. By weight of metal (R-031, R-054) it is what was asked for, and keeps its own tier.
+	if (req.method === 'itc' || req.method === 'cti' || req.method === 'ref')
+		for (const [i, s] of steps.entries())
+			if (s.operation === 'fx' && s.via && METALS.has(s.via) && s.tier < 'C')
+				steps[i] = { ...s, tier: 'C', notes: [...(s.notes ?? []), BULLION_NOTE] };
 	const shown = steps.filter((s) => s.operation !== 'identity');
 	const final: Step[] = shown.length ? shown : [{ operation: 'identity', currency: X, tier: 'A' }];
 	const factor = factorOf(final);

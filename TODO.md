@@ -39,7 +39,7 @@ From [docs/m6-spec.md §10](docs/m6-spec.md#10-left-to-do):
 ## Open questions
 
 - [ ] Pre-modern economies: map `EconomyId` to cities/regions with validity ranges? (Proposed: yes)
-- [ ] Before 1800, when both a market rate and a bullion-derived rate exist, which wins? (Proposed: market rate, with bullion as a cross-check)
+- [x] Before 1800, when both a market rate and a bullion-derived rate exist, which wins? Decided 2026-12-10 (R-054): by method; the exchange methods use a market rate once a licensed series exists, metal stands in at C until then (spec §4.2).
 
 ## Ideas (post-v1)
 

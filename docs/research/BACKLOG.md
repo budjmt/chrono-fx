@@ -68,7 +68,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open       |             |                                              |
 | [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | open       |             | R-019 files available for Austria and Greece |
 | [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |             |                                              |
-| [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | handed-off | Codex       |                                              |
+| [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | done       | Claude Code |                                              |
 | [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Codex       |                                              |
 | [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | handed-off | Codex       |                                              |
 | [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | handed-off | Codex       |                                              |
@@ -91,7 +91,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | handed-off | Codex       |                                              |
 | [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex       |                                              |
 | [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | handed-off | Codex       |                                              |
-| [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | handed-off | Codex       |                                              |
+| [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | open       |             |                                              |
 | [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | open       |             |                                              |
 | [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open       |             |                                              |
 | [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open       |             |                                              |
@@ -663,6 +663,12 @@ P1 · Suited to: Deep Research, then Codex · Origin: [TODO, "M5"](../../TODO.md
 
 Codex verified the [Deep Research report](investigations/R-031-m5-exit-reference-conversions/2026-12-07-R-031-research.md) and filed a [partial handoff](investigations/R-031-m5-exit-reference-conversions/HANDOFF.md). Proposed test revisions await review.
 
+**Integrated 2026-12-10 by Claude Code** (commit `R-031, R-054: …`). The M5 exit test now checks NLG→GBP 1600
+within 3% of 11.17/115.08 and the reverse as its exact reciprocal; the spec's 1700 example reads £119.33 in 2016
+pounds. As the user decided, a rate through metal is C in the exchange methods (with a note) and keeps B under "by
+weight of metal" (spec §4.2, `BULLION_NOTE` in convert.ts). The Amsterdam 11.42 against 11.17 is left to R-054's
+market series.
+
 - **Question:** M5's exit test requires reference conversions, "1700 GBP → today, 1600 Dutch guilder → GBP",
   to match published estimates "within documented tolerances". Which published estimates exist for these and a
   handful more (a florin of 1300, £1 of 1300, a livre tournois of 1700), by which method (prices, wages, silver),
@@ -1002,6 +1008,12 @@ Codex checked the [Deep Research report](investigations/R-053-florin-sterling-13
 P2 · Suited to: Codex · Origin: [spec §10 Q2](../spec.md#10-open-questions); [TODO, "Open questions"](../../TODO.md#open-questions)
 
 Codex filed the [first comparison tranche](investigations/R-054-market-versus-bullion/HANDOFF.md) on 2026-12-08. The 1600 market anchor replay demonstrates that the current shared path also changes explicit metal results. French and Spanish market matches remain open.
+
+**Decided 2026-12-10 by the user; recorded by Claude Code** (commit `R-031, R-054: …`): routing by method. The
+exchange methods will use a market rate once a licensed series with a known basis exists; "by weight of metal" keeps
+the metal. Nothing is implemented beyond rating the metal stand-in C (spec §4.2, §10 Q2). Open: a licensed
+London–Amsterdam, London–Paris or Spanish-dollar series for 1600–1800, and the brief's disagreement with R-037 on
+Clio's upstream source.
 
 - **Question:** When both a market rate and a rate derived from silver content exist before 1800, which should
   win? Proposed: the market rate, with the bullion figure as a check. Gather the evidence: where the app has or could
