@@ -99,7 +99,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-059](#r-059) | How older money was written in accounts                                          | P3  | open       |             |                                              |
 | [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | open       |             |                                              |
 | [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |             |                                              |
-| [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | handed-off | Codex       |                                              |
+| [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | open       |             |                                              |
 | [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |             |                                              |
 | [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | done       | Claude Code |                                              |
 | [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
@@ -1088,8 +1088,10 @@ Codex replayed all 38 sample pins on 2026-12-08. Five lack a rate in the current
 
 **Integrated in part 2026-12-09 by Claude Code** (commit `R-062: …`): BHD 1965 = 0.476191 per US dollar at B, a
 tenth of the Gulf rupee's rate, from 16 October 1965 (Bundesbank currency metadata, PDF p. 21, registered as
-`bundesbank-metadata`). Waiting on the user: SUR 1991 (recommended: auction mean 59.01 at D) and DKK 1873–74
-(recommended: 2 × `X-DKR` at C).
+`bundesbank-metadata`). **2026-12-10**, as the user decided: SUR 1991 = 59.0125 at D, the mean of the twelve monthly
+auction rates (World Bank P-5834-RU, p. 72, re-read from the page image: January 25.26, November 106.56, December
+169.73); DKK 1873–74 = 2 × `X-DKR` at C. Open: BAD 1993 goes to R-028; ZWR 2008 stays a gap (R-026); the 32
+replayed results without an independent source check.
 
 - **Question:** The audit of 2026-12-06 left 38 sample values uncertain (a parity, peg or partial series might give a
   rate, or the app defers the currency). Data has been rebuilt since. Re-check each against the current

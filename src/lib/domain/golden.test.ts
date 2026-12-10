@@ -2385,3 +2385,20 @@ describe('golden: South Vietnam’s piastre and the royal Lao kip (R-024, 2026-1
 			expect(run(100, id, y, 'USD', y, 'cti').ok).toBe(false);
 	});
 });
+
+describe('golden: the ruble’s 1991 auction rate and the krone before 1875 (R-062, 2026-12-10)', () => {
+	it('uses the mean of the 1991 auction rates, at D', () => {
+		const r = run(5901.25, 'SUR', 1991, 'USD', 1991, 'cti');
+		near(amount(r), 100, 1e-6);
+		expect(r).toMatchObject({ ok: true, tier: 'D' });
+	});
+
+	it('gives the krone of 1873–74 twice the rigsdaler’s rate, at C', () => {
+		for (const y of [1873, 1874]) {
+			const k = run(200, 'DKK', y, 'X-DKR', y, 'cti');
+			// Six significant figures each way.
+			near(amount(k), 100, 1e-5);
+			expect(k).toMatchObject({ ok: true, tier: 'C' });
+		}
+	});
+});

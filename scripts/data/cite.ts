@@ -319,6 +319,14 @@ export const BOOKS = {
 		offset: 1,
 		ocrPages: [18]
 	},
+	// The Soviet ruble's auction rate in 1991 (R-062). Printed p. 72 is PDF p. 77.
+	'wb-p-5834-ru': {
+		citation:
+			'World Bank, Report and Recommendation of the President … on a Proposed Rehabilitation Loan … to the Russian Federation (Report No. P-5834-RU, 22 July 1992)',
+		url: 'https://documents1.worldbank.org/curated/en/455701468303876760/pdf/multi0page.pdf',
+		file: '.cache/books/wb-p-5834-ru.pdf',
+		offset: 5
+	},
 	'imf-cr-00-52': {
 		citation:
 			'International Monetary Fund, Liberia: Staff Report (IMF Staff Country Report No. 00/52)',

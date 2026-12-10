@@ -1305,6 +1305,31 @@ export const FX_PEGS: {
 		])
 	},
 	{
+		// R-062: the mean of the twelve monthly auction rates, January 25.26 to December 169.73. The same
+		// report's currency equivalents (front matter) give the official rate as 0.5819 and the auction average as 59.0.
+		id: 'SUR',
+		to: 'USD',
+		ratio: 59.0125,
+		years: [1991, 1991],
+		tier: 'D',
+		note: 'The average of the monthly rates at the State Bank’s currency auctions and the Moscow interbank exchange, where a dollar cost 25 rubles in January and 170 in December. The same report gives the official rate as 0.58 rubles to the dollar. This shows what a ruble could buy in dollars on the only open market, not at any one date in the year.',
+		cite: book(
+			'wb-p-5834-ru',
+			72,
+			'When there is more than one auction in a month, the exchange rate shown is an unweighted arithmetic average of rates during that month.'
+		)
+	},
+	{
+		// R-062: the krone coins came before the krone accounts of 1875 (the X-DKR → DKK link).
+		id: 'DKK',
+		to: 'X-DKR',
+		ratio: 2,
+		years: [1873, 1874],
+		tier: 'C',
+		note: 'Derived from the rigsdaler’s rate: the krone replaced it at two kroner to the rigsdaler.',
+		cite: wiki('Danish krone', 'It replaced the rigsdaler at a rate of 2 kroner = 1 rigsdaler')
+	},
+	{
 		// R-014: fixed on 11 July 1947 (BIS); the lek of 1947 is the new unit of that reform.
 		id: 'ALK',
 		to: 'USD',
