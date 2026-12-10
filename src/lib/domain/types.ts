@@ -495,6 +495,21 @@ export interface Details {
 	>;
 	/** Coins and banknotes, current and past, as the infobox of its article lists them. */
 	denominations?: Record<CurrencyId, CurrencyDenominations>;
+	/** Series found and cited but kept out of conversions, with the reason (scripts/data/sources/unused.ts). */
+	unused?: Record<CurrencyId, UnusedSeries[]>;
+}
+
+/** A series found and cited but not used in conversions. */
+export interface UnusedSeries {
+	/** What it is, e.g. "Official rate of the National Bank of Yugoslavia, by day". */
+	title: string;
+	/** Why it isn't used. */
+	why: string;
+	/** What the values count, e.g. "dinars per Deutsche Mark". */
+	unit: string;
+	source: { citation: string; url: string; license: string };
+	/** Dates (YYYY-MM-DD) and values, as published. */
+	points: [date: string, value: number][];
 }
 
 export interface Summary {

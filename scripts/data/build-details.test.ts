@@ -51,3 +51,24 @@ describe('pickSection', () => {
 		expect(headingYears('History')).toBeUndefined();
 	});
 });
+
+describe('unused series (R-027)', () => {
+	it('dates each value in its currency’s years, in order, as ISO dates', async () => {
+		const { unusedByCurrency } = await import('./sources/unused.js');
+		const years: Record<string, number> = { 'X-YUO': 1993, 'X-YUG': 1994 };
+		const all = unusedByCurrency();
+		expect(Object.keys(all).sort()).toEqual(['X-YUG', 'X-YUO']);
+		for (const [id, list] of Object.entries(all))
+			for (const u of list) {
+				const dates = u.points.map(([d]) => d);
+				expect(dates).toEqual([...dates].sort());
+				for (const [d, v] of u.points) {
+					expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+					expect(Number(d.slice(0, 4))).toBe(years[id]);
+					expect(v).toBeGreaterThan(0);
+				}
+			}
+		expect(all['X-YUO']![0]!.points.at(-1)).toEqual(['1993-12-31', 1028727207263]);
+		expect(all['X-YUG']![0]!.points).toHaveLength(15);
+	});
+});

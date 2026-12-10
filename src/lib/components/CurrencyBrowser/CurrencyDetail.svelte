@@ -108,6 +108,17 @@
 	const subunits = $derived(details?.subunits?.[c.id]);
 	const divided = $derived(dividedInto(c, subunits?.units, locale));
 	const denominations = $derived(details?.denominations?.[c.id]);
+	/** Series found but kept out of conversions, with why. */
+	const unused = $derived(details?.unused?.[c.id] ?? []);
+	/** Every digit, as published. */
+	const published = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 6 });
+	const dayOf = (iso: string) =>
+		new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, {
+			day: 'numeric',
+			month: 'short',
+			year: 'numeric',
+			timeZone: 'UTC'
+		});
 	/** A group's heading: none for those in common use. */
 	const groupLabel = (g: DenominationGroup) =>
 		g.note ?? (g.use === 'rare' ? 'Rarely used' : g.use === 'past' ? 'Withdrawn' : undefined);
@@ -446,6 +457,28 @@
 			<h5>Prices{economy ? ` (${economy})` : ''}</h5>
 			{#if cpiRuns.length}{@render runs(cpiRuns)}{:else}<p class="muted">No price index.</p>{/if}
 		{/if}
+		{#if unused.length}
+			<h5>Found but not used</h5>
+			{#each unused as u (u.title)}
+				<p>
+					{u.title}:
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+					<a href={u.source.url} target="_blank" rel="noopener noreferrer">{u.source.citation}</a>,
+					{u.source.license}. {u.why}
+				</p>
+				<details class="unused">
+					<summary>The {u.points.length} published values, in {u.unit}</summary>
+					<table>
+						<thead><tr><th scope="col">Date</th><th scope="col">Rate</th></tr></thead>
+						<tbody>
+							{#each u.points as [date, value] (date)}
+								<tr><td>{dayOf(date)}</td><td class="num">{published(value)}</td></tr>
+							{/each}
+						</tbody>
+					</table>
+				</details>
+			{/each}
+		{/if}
 		{#if unit || subunits}
 			<h5>Sub-units</h5>
 			{#if unit}<p>
@@ -773,6 +806,19 @@
 	}
 	.units span + span {
 		margin-top: 0.25rem;
+	}
+	.unused table {
+		border-collapse: collapse;
+		margin-block: 0.25rem 0.75rem;
+	}
+	.unused th,
+	.unused td {
+		padding: 0.1rem 0.75rem 0.1rem 0;
+		text-align: start;
+	}
+	.unused .num {
+		text-align: end;
+		font-variant-numeric: tabular-nums;
 	}
 	.denominations > span {
 		display: block;

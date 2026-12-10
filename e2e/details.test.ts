@@ -104,3 +104,19 @@ test('no line of the details starts with a comma or a full stop', async ({ page 
 		expect(leading, `at ${width}`).toEqual([]);
 	}
 });
+
+test('a series found but not used is cited, explained and listed, not converted (R-027)', async ({
+	page
+}) => {
+	const dialog = await details(page, 'Yugoslavian 1993', /^Details of Yugoslavian 1993 Dinar/);
+	await expect(dialog.getByRole('heading', { name: 'Found but not used' })).toBeVisible();
+	await expect(dialog.getByText(/black market’s rate for 1991–94/)).toBeVisible();
+	await expect(dialog.getByRole('link', { name: /Kursna Lista/ })).toHaveAttribute(
+		'href',
+		'https://www.kursna-lista.com/en/historical-serbian-dinar-rates'
+	);
+	const table = dialog.locator('details.unused');
+	await table.getByText(/The 30 published values/).click();
+	await expect(table.getByRole('row')).toHaveCount(31);
+	await expect(table.getByRole('row').last()).toContainText('1,028,727,207,263');
+});

@@ -95,6 +95,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	},
 	// North Korea's rates by kind (R-010).
 	// The new cedi of 1967 (R-005).
+	// The National Bank of Yugoslavia's official rates, republished (R-027).
+	'kursna-yu': {
+		citation: 'Kursna Lista, “Yugoslav dinar exchange rates 1967–1999”',
+		url: 'https://www.kursna-lista.com/en/historical-serbian-dinar-rates',
+		text: 'https://www.kursna-lista.com/en/historical-serbian-dinar-rates',
+		html: true
+	},
 	'bog-evolution': {
 		citation: 'Bank of Ghana, “Evolution of Currency in Ghana”',
 		url: 'https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/',

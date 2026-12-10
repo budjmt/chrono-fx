@@ -667,6 +667,11 @@ black-market figures: **a decision for the user.** Other leads, unchanged: Schro
 market, after Dušanić; repository copy unavailable) and Lyon (1996), scattered quotes only. No market-rate daily series
 with open terms was found.
 
+**Decided 2026-12-10 by the user, integrated by Claude Code** (commit `R-027: …`): the official days are kept out of
+conversions but shown, cited, in the 1993 and 1994 dinars' details with the reason (`Details.unused`,
+`scripts/data/sources/unused.ts`): 30 days of December 1993 (X-YUO) and 15 of 1–22 January 1994 (X-YUG), dinars per
+Deutsche Mark as published. Daily black-market rates remain open.
+
 - **Question:** Monthly prices for Hungary January–June 1945, Yugoslavia 1987–89, Romania before October 1990 and
   Japan before August 1946; and a daily black-market rate for Yugoslavia, December 1993 – January 1994.
 - **Acceptance:** S1–S5, with the rules for monthly data in m6-spec §3.3.

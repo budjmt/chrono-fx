@@ -13,6 +13,7 @@ import { scoreDoc } from './doc-score.js';
 import { catalogRetrievalDate, fullText, infoboxes, intros } from './sources/wikimedia.js';
 import { subunitsByCurrency } from './subunits.js';
 import { denominationsByCurrency } from './denominations.js';
+import { unusedByCurrency } from './sources/unused.js';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -176,7 +177,8 @@ export async function buildDetails(
 		retrieved: catalogRetrievalDate() ?? '',
 		articles,
 		subunits,
-		denominations
+		denominations,
+		unused: unusedByCurrency()
 	};
 }
 
