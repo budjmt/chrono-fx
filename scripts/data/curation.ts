@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
-import { book, BOOKS, citeText, factbook, read, wiki, type Citation } from './cite.js';
+import { book, BOOKS, citeText, doc, factbook, read, wiki, type Citation } from './cite.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
 type Point = { value: number; source: string; tier: Tier; note?: string };
@@ -1215,6 +1215,20 @@ export const FX_PEGS: {
 		tier: 'C',
 		note: 'The official rate, 286.50 leva to the dollar at the end of December 1945 and of March 1947 (the Bank for International Settlements’ table of official rates). The currency couldn’t be freely exchanged, so it says little about what money was worth.',
 		cite: book('frb-1947-10', 1238, ['OFFICIAL ALTERATIONS IN EXCHANGE RATES', 'Leva', '286.50'])
+	},
+	{
+		// R-020: the parity of November 1945 (Federal Reserve, Review of Foreign Developments 37, June
+		// 1946, p. 6, which also has 125 on the black market in April 1946); from 1947 the yearbooks'.
+		id: 'X-CSR',
+		to: 'USD',
+		ratio: 50,
+		years: [1946, 1946],
+		tier: 'C',
+		note: 'The official rate, 50 korunas to the dollar, set when the currency was restored in November 1945. On the black market in April 1946 a dollar cost about 125 (Federal Reserve, Review of Foreign Developments, June 1946, p. 6). The currency couldn’t be freely exchanged, so it says little about what money was worth.',
+		cite: doc('psp-1946-11-22', [
+			'zároveň s obnovením československé měny byla stanovena',
+			'nová parita československé koruny, a to 1 americký dolar = 50 Kčs'
+		])
 	},
 	{
 		// R-014: fixed on 11 July 1947 (BIS); the lek of 1947 is the new unit of that reform.
@@ -2789,7 +2803,8 @@ export const CLIO_PRICE_RUNS: {
 	{ economy: 'CU', years: [1937, 1957] },
 	{ economy: 'DZ', years: [1939, 1961] },
 	{ economy: 'GR', years: [1833, 1913], joined: true },
-	{ economy: 'IT', years: [1861, 1895] },
+	// R-020: joined to Istat's index for 1895–1901 (sources/istat.ts), which bridges Clio's gap.
+	{ economy: 'IT', years: [1861, 1894], joined: true },
 	{ economy: 'KR', years: [1910, 1939] },
 	{ economy: 'MU', years: [1946, 1957] },
 	// Warsaw's cost of living (the League's table) runs 169, 184, 189 in March–September 1926, then

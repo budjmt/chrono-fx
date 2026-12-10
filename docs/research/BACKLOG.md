@@ -57,7 +57,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | handed-off | Codex       |                                              |
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
 | [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | handed-off | Codex       |                                              |
-| [R-020](#r-020) | Series with no file found                                                        | P3  | handed-off | Codex       |                                              |
+| [R-020](#r-020) | Series with no file found                                                        | P3  | open       |             |                                              |
 | [R-021](#r-021) | Economies with no price index                                                    | P3  | handed-off | Codex       |                                              |
 | [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | open       |             |                                              |
 | [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | done       | Claude Code |                                              |
@@ -447,6 +447,17 @@ Codex checked the [Deep Research report](investigations/R-019-hard-to-fetch-file
 ### R-020 · Series with no file found
 
 P3 · Suited to: Deep Research · Origin: as R-019
+
+**Integrated in part 2026-12-10 by Claude Code** (commit `R-020: …`):
+
+- **Italy 1895–1901:** Istat's FOI index (Prospetto 1, p. 2; both editions checked, same figures), registered as
+  `istat-foi` (CC BY 4.0) in `sources/istat.ts`, tier C, scaled to Clio Infra's 1902. The 1861–94 Clio run is now
+  joined to it, so the 1902 break is gone; 1893→1895 (98.8885) and 1902→1904 (103.4089) are unchanged.
+- **Czechoslovakia 1946:** `X-CSR` 50 to the dollar at C, through `FX_PEGS`, citing the assembly's record of
+  1946-11-22 (`psp-1946-11-22`); the note gives the Fed's April black-market 125. 1945 left out. `cite.ts` now
+  decodes fetched pages in the charset the server gives (this one is windows-1250).
+- **Still open:** Hungary 1914–24, Romania 1941–70, Bulgaria 1941–80 and Poland 1938–45 have leads in the register
+  but no annual rows yet (see R-029 and R-018 for Hungary and Bulgaria).
 
 - **Question:** Find any source for: Hungary prices 1914–24, Romania 1941–70, Bulgaria 1941–80, Poland 1938–45,
   Italy 1895–1902, and Czechoslovakia's exchange rate 1945–46.

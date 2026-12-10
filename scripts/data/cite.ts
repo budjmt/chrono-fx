@@ -77,6 +77,14 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ric.mom.fr/en/info/sysmon',
 		html: true
 	},
+	// Czechoslovakia's new parity, stated in its assembly on 22 November 1946 (R-020).
+	'psp-1946-11-22': {
+		citation:
+			'Ústavodárné Národní shromáždění Republiky Československé, 23. schůze, 22. listopadu 1946, stenoprotokol, část 4',
+		url: 'https://www.psp.cz/eknih/1946uns/stenprot/023schuz/s023004.htm',
+		text: 'https://www.psp.cz/eknih/1946uns/stenprot/023schuz/s023004.htm',
+		html: true
+	},
 	// North Korea's rates by kind (R-010).
 	'nautilus-dprk-monetary': {
 		citation: 'Nautilus Institute, DPRK Briefing Book, “Tables of Modern Monetary Systems: Asia”',
@@ -803,7 +811,9 @@ export async function fetchMissing(cites: Citation[]): Promise<void> {
 			headers: { 'user-agent': USER_AGENT }
 		});
 		if (!res.ok) throw new Error(`${d}: HTTP ${res.status}`);
-		const body = await res.text();
+		// In the charset the server gives (older pages are windows-1250 and the like), not always UTF-8.
+		const charset = /charset=([\w-]+)/i.exec(res.headers.get('content-type') ?? '')?.[1] ?? 'utf-8';
+		const body = new TextDecoder(charset).decode(await res.arrayBuffer());
 		writeFileSync(docFile(d), source.html ? pageText(body) : body);
 		console.log(`  ↓ ${d}`);
 		await new Promise((r) => setTimeout(r, 2000));

@@ -2307,3 +2307,23 @@ describe('golden: Taiwan’s official consumer prices (R-023, 2026-12-10)', () =
 		expect(t(1951, 1958)).toMatchObject({ ok: true, tier: 'C' });
 	});
 });
+
+describe('golden: Italy 1895–1902 and the koruna in 1946 (R-020, 2026-12-10)', () => {
+	it('bridges Clio Infra’s gap with Istat’s index, keeping the ratios either side', () => {
+		const l = (a: number, b: number) => run(100, 'ITL', a, 'ITL', b);
+		near(amount(l(1893, 1895)), 98.8885, 1e-5);
+		near(amount(l(1902, 1904)), 103.4089, 1e-5);
+		near(amount(l(1895, 1902)), (100 * 0.877) / 0.892, 1e-5);
+		near(amount(l(1902, 1895)), (100 * 0.892) / 0.877, 1e-5);
+		near(amount(l(1896, 1901)), 99.4369, 1e-5);
+		expect(l(1890, 1910)).toMatchObject({ ok: true, tier: 'C' });
+	});
+
+	it('gives the koruna its official 50 to the dollar in 1946, at C', () => {
+		const r = run(1000, 'X-CSR', 1946, 'USD', 1946, 'cti');
+		near(amount(r), 20, 1e-9);
+		expect(r).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1000, 'X-CSR', 1945, 'USD', 1945, 'cti').ok).toBe(false);
+		near(amount(run(1000, 'X-CSR', 1947, 'USD', 1947, 'cti')), 20, 1e-9);
+	});
+});

@@ -108,6 +108,7 @@ import {
 } from './monthly.js';
 import { citeText } from './cite.js';
 import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js';
+import { ISTAT_FILL, ISTAT_FOI, ISTAT_NOTE } from './sources/istat.js';
 import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
 import { TAIWAN_DEFLATOR, TAIWAN_MULTIPLE, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
@@ -169,6 +170,7 @@ const SHORT: Record<string, string> = {
 	'fed-bms-1914-1941': 'The Federal Reserve',
 	'pwt-xr': 'the Penn World Table',
 	'dgbas-cpi': 'Taiwan’s statistics office',
+	'istat-foi': 'Istat',
 	'un-ama': 'The UN',
 	'bcb-fx': 'Brazil’s central bank',
 	'reinhart-parallel': 'Reinhart and Rogoff',
@@ -2165,6 +2167,17 @@ async function main() {
 		doubtCpi(e, base);
 		joinRuns(e, base);
 		const splits = splitCpi(e, base);
+		// Italy 1895–1901, blank in Clio Infra: Istat's index, scaled to Clio's 1902 (R-020).
+		if (e === 'IT') {
+			const scale = base.get(1902)!.value / ISTAT_FOI[1902]!;
+			for (let y = ISTAT_FILL[0]; y <= ISTAT_FILL[1]; y++)
+				base.set(y, {
+					value: ISTAT_FOI[y]! * scale,
+					source: 'istat-foi',
+					tier: 'C',
+					note: ISTAT_NOTE
+				});
+		}
 		// Older runs of Clio's rates, newest first so that each break lands on the run after it.
 		for (const run of CLIO_PRICE_RUNS.filter((r) => r.economy === e).sort(
 			(a, b) => b.years[0] - a.years[0]

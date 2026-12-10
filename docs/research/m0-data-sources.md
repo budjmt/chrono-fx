@@ -500,6 +500,18 @@ Code against the PDFs themselves (imf.org refuses scripted downloads; copies wer
 - **Rule:** grade a year C only where a dated source shows the premium or the restriction in force for most of it; a reform
   inside the year is described in the entry's comment, not the note.
 
+### Italy 1895–1901 and the koruna in 1946 (2026-12-10, R-020)
+
+**Istat, _Il valore della moneta in Italia dal 1861 al 2025_** (https://www.istat.it/wp-content/uploads/2026/07/Nota-informativa30luglio2026.pdf),
+Prospetto 1, p. 2: the FOI index (households of workers and employees), 1913 = 1. Licence: CC BY 4.0. The 1861–2020
+edition gives the same figures. Used for 1895–1901 only, where Clio Infra is blank, scaled to Clio Infra at 1902
+(0.877); Clio's rates carry the series back from 1895, so the two blocks are now one series.
+
+**Czechoslovakia's parity, 1946:** 50 korunas to the dollar, stated in the Constituent National Assembly on
+1946-11-22 (https://www.psp.cz/eknih/1946uns/stenprot/023schuz/s023004.htm) and in force from November 1945
+(Federal Reserve, _Review of Foreign Developments_ 37, June 1946, p. 6, which gives 125 on the black market in
+April 1946). Tier C, as for 1947–53.
+
 ### Taiwan's consumer prices from DGBAS (2026-12-10, R-023)
 
 **DGBAS, _Time Series of Consumer Price Indices_** (https://eng.stat.gov.tw/cp.aspx?n=2327&s=2651; `cpiidx.xls` and

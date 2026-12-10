@@ -557,6 +557,12 @@ export const CONTEXT: Record<
 		context:
 			'What a mark would buy, for 1873–1880 (prices in Nuremberg) and 1914–1919, which the Bundesbank marks as highly uncertain. Printed to one decimal, so levels are rounded by up to 4%.'
 	},
+	'istat-foi': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Italy’s prices 1895–1901, where Clio Infra has none: the national statistics office’s index for the households of workers and employees, scaled to Clio Infra at 1902.'
+	},
 	'dgbas-cpi': {
 		group: 'prices',
 		tier: 'A',

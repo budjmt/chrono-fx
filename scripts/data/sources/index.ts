@@ -1399,6 +1399,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.bundesbank.de/resource/blob/622372/87bb480b1c663920e787ace4585e40f0/mL/purchaising-power-equivalents-data.pdf'
 		}
 	},
+	'istat-foi': {
+		id: 'istat-foi',
+		name: 'Istat, Il valore della moneta in Italia dal 1861 al 2025',
+		url: 'https://www.istat.it/wp-content/uploads/2026/07/Nota-informativa30luglio2026.pdf',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'report',
+			author: 'Istituto Nazionale di Statistica',
+			date: '2026-07',
+			retrieved: '2026-12-08',
+			title: 'Il valore della moneta in Italia dal 1861 al 2025',
+			detail: 'Prospetto 1, p. 2: FOI index, 1913 = 1',
+			url: 'https://www.istat.it/wp-content/uploads/2026/07/Nota-informativa30luglio2026.pdf'
+		}
+	},
 	'dgbas-cpi': {
 		id: 'dgbas-cpi',
 		name: 'DGBAS, Time Series of Consumer Price Indices (Taiwan)',
