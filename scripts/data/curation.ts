@@ -2514,7 +2514,50 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			)
 		},
 		{
-			// The Factbook lists 1985–89; 1979–84 (Poland) and 1968–84 (Hungary) have no quote yet.
+			// R-003: the World Bank's 33.20 to 113.24, the official rate, against a black market at about
+			// three times it to 1981 and four times from 1982 (1982 is already D, a hyperinflation year).
+			ids: ['PLZ'],
+			from: 1979,
+			to: 1981,
+			cite: book(
+				'wb-poland-1987',
+				143,
+				'Until 1981 the black market rate of hard currency was about three times the official rate'
+			)
+		},
+		{
+			ids: ['PLZ'],
+			from: 1982,
+			to: 1984,
+			cite: book(
+				'wb-poland-1987',
+				143,
+				'it settled to about four times the official rate and has retained this relative level'
+			)
+		},
+		{
+			// R-003: from 1968 the World Bank's rate is the commercial one (the foreign-trade multiplier),
+			// with a tourist rate at half it until the two were unified in October 1981.
+			ids: ['HUF'],
+			from: 1968,
+			to: 1981,
+			cite: book('marer-1985', 55, [
+				'so that the 100 percent difference between them was maintained',
+				'By October 1, 1981, however, the commercial and tourist rates were unified'
+			])
+		},
+		{
+			ids: ['HUF'],
+			from: 1982,
+			to: 1984,
+			cite: book(
+				'asea-dueker-1995',
+				3,
+				'restrictions on international trade transactions and currency convertibility in Hungary have lead to over-valuation of the official exchange rate and an active Black market for U.S. dollars'
+			)
+		},
+		{
+			// The Factbook lists 1985–89.
 			ids: ['PLZ'],
 			from: 1985,
 			to: 1989,
@@ -2532,6 +2575,17 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				1990,
 				'Hungary',
 				'conversion of the military budget into US dollars using the official administratively set exchange rate would produce misleading results'
+			)
+		},
+		{
+			// R-003: their black-market series runs to December 1990.
+			ids: ['HUF'],
+			from: 1990,
+			to: 1990,
+			cite: book(
+				'asea-dueker-1995',
+				3,
+				'restrictions on international trade transactions and currency convertibility in Hungary have lead to over-valuation of the official exchange rate and an active Black market for U.S. dollars'
 			)
 		},
 		{

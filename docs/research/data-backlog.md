@@ -179,7 +179,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   pass": Brazil 1960–93 (19% too high), Mali 1962–67 (double), Canada 1945 and 1950 (inverted), and year-end or rounded figures for Bolivia,
   Peru, Korea, Turkey, Uruguay, Venezuela, Lebanon, Mexico 1954, Iceland 1950 and Ecuador 1950. **Still open:**
   - ~~Poland 1970–89 and Hungary 1968–89~~ (2026-12-05, ninth pass): Poland 1970–78 (its gold parity) and 1985–89, Hungary
-    1985–89 are rated C. **Still A for want of a quote:** Poland 1979–84 and Hungary 1968–84.
+    1985–89 are rated C, and since 2026-12-10 (R-003) Poland 1979–84 and Hungary 1968–84 and 1990 too.
   - **Austria 1950** (the IMF's 20.00, against 16.3 by the dates of change), **Israel 1953–55** (one of several rates) and the **French franc 1949**
     (Clio Infra's 237, against 289): rated C, B for France.
   - **Taiwan 1950–56:** the IMF's 15.65, 18.78 and 32.28, each for two years, could be year-end rates or one of several; no second

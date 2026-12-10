@@ -500,6 +500,15 @@ Code against the PDFs themselves (imf.org refuses scripted downloads; copies wer
 - **Rule:** grade a year C only where a dated source shows the premium or the restriction in force for most of it; a reform
   inside the year is described in the entry's comment, not the note.
 
+### Poland and Hungary, 1968–90 (2026-12-10, R-003)
+
+- **Poland 1979–84:** the World Bank's official 33.20 to 113.24, against a black market "about three times the official
+  rate" until 1981 and "about four times" from 1982 (World Bank 1987, vol. I p. 143). C; 1982 stays D.
+- **Hungary 1968–81:** the World Bank's figures are the commercial rate (the foreign-trade multiplier); a tourist rate
+  stood at half it until both were unified on 1 October 1981 (Marer 1985, p. 55). **1982–84 and 1990:** an active
+  black market (Asea and Dueker 1995, p. 3; their series runs to December 1990). 1985–89 were already C (CIA Factbook).
+  All C; values unchanged.
+
 ### Taiwan's multiple rates, 1950–57 (2026-12-09, R-011)
 
 The World Bank's _Economic Report on China (Taiwan)_ (FE-11, 1959) p. 16: separate export and import rates by autumn

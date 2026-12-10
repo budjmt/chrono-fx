@@ -238,6 +238,27 @@ export const BOOKS = {
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
 	},
+	// Poland's and Hungary's controlled rates (R-003).
+	'wb-poland-1987': {
+		citation:
+			'World Bank, Poland: Reform, Adjustment, and Growth, vol. I: The Main Report (A World Bank Country Study, 1987)',
+		url: 'https://documents1.worldbank.org/curated/en/962151468297307753/pdf/PUB6736000Pola0Main0report00010of02.pdf',
+		file: '.cache/books/wb-poland-1987.pdf',
+		offset: 19
+	},
+	'marer-1985': {
+		citation: 'Marer, P. (1985). Dollar GNPs of the U.S.S.R. and Eastern Europe. World Bank',
+		url: 'https://documents1.worldbank.org/curated/en/356581468742460389/pdf/multi-page.pdf',
+		file: '.cache/books/marer-1985.pdf',
+		offset: 18
+	},
+	'asea-dueker-1995': {
+		citation:
+			'Asea, P. K., & Dueker, M. J. (1995). Non-Monotonic Long Memory Dynamics in Black-Market Exchange Rates (Federal Reserve Bank of St. Louis Working Paper 1995-003A)',
+		url: 'https://s3.amazonaws.com/real.stlouisfed.org/wp/1995/1995-003.pdf',
+		file: '.cache/books/asea-dueker-1995.pdf',
+		offset: 3
+	},
 	// Taiwan's multiple rates, 1951–58 (R-011).
 	'wb-fe-11': {
 		citation:

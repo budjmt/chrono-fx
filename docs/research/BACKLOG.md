@@ -40,7 +40,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | --------------- | -------------------------------------------------------------------------------- | --- | ---------- | ----------- | -------------------------------------------- |
 | [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | handed-off | Codex       |                                              |
 | [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | open       |             |                                              |
-| [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | handed-off | Codex       |                                              |
+| [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | done       | Claude Code |                                              |
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | open       |             |                                              |
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | handed-off | Codex       |                                              |
 | [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | open       |             |                                              |
@@ -161,6 +161,13 @@ and the Bank of Spain workbook remain open.
 P1 · Suited to: Codex · Origin: [data-backlog §3 and §5](data-backlog.md#3-curated-lists-needing-a-systematic-source)
 
 Codex filed the [Poland and Hungary pilot handoff](investigations/R-003-controlled-official-rates/HANDOFF.md) on 2026-12-07 (current checkout, main, baseline `844ba8c`). The broader scope is inventoried and awaits follow-up assignments.
+
+**Done 2026-12-10 by Claude Code** (commit `R-003: …`): PLZ 1979–81 and 1982–84 rated C through `EXCHANGE_CONTROLS`,
+quoting World Bank, _Poland: Reform, Adjustment, and Growth_ (1987), vol. I p. 143 ¶91 ("about three times", "about
+four times the official rate"; 1982 stays D, a hyperinflation year). HUF 1968–81 quotes Marer (1985) p. 55 on the
+commercial and tourist rates, unified in October 1981; HUF 1982–84 and 1990 quote Asea and Dueker (1995) p. 3, whose
+black-market series runs to 1990. 23 years A → C, values unchanged. The broader inventory
+(`data/follow-up-inventory.csv`) is for separate tasks.
 
 - **Question:** These official rates are rated A for want of a quote saying the market rate differed: Poland
   1979–84 (`PLZ`, World Bank) and Hungary 1968–84 (`HUF`). Also not covered by the premium data: the Soviet bloc

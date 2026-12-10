@@ -2253,3 +2253,24 @@ describe('golden: Taiwan’s multiple rates, 1950–57 (R-011, 2026-12-09)', () 
 		expect(run(1000, 'TWD', 1958, 'USD', 1958, 'cti')).toMatchObject({ ok: true, tier: 'B' });
 	});
 });
+
+describe('golden: Poland’s and Hungary’s controlled rates (R-003, 2026-12-10)', () => {
+	const at = (id: string, y: number) => {
+		const s = history.fx[id]!;
+		const seg = s.segments.find(([from, to]) => from <= y && y <= to)!;
+		return { value: s.values[y - s.start], tier: seg[3], note: history.notes?.[seg[4]!] ?? '' };
+	};
+	it('rates Poland 1979–84 C (1982 D) with the World Bank’s black-market comparison', () => {
+		expect(at('PLZ', 1979)).toMatchObject({ value: 33.2, tier: 'C' });
+		expect(at('PLZ', 1984)).toMatchObject({ value: 113.24, tier: 'C' });
+		expect(at('PLZ', 1982).tier).toBe('D');
+		expect(at('PLZ', 1983).note).toMatch(/about four times the official rate/);
+	});
+	it('rates Hungary 1968–90 C, and 1991 A', () => {
+		expect(at('HUF', 1968)).toMatchObject({ value: 60, tier: 'C' });
+		expect(at('HUF', 1975).note).toMatch(/commercial and tourist rates were unified/);
+		expect(at('HUF', 1983).note).toMatch(/Black market for U.S. dollars/);
+		expect(at('HUF', 1990).tier).toBe('C');
+		expect(at('HUF', 1991).tier).toBe('A');
+	});
+});
