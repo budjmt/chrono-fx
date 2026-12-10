@@ -1,14 +1,13 @@
 # R-036 · English prices 1209–1498: cross-check
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-036 in BACKLOG.md](../../BACKLOG.md#r-036)                                                                                                            |
-| Priority             | P2                                                                                                                                                       |
-| Suited to            | Codex                                                                                                                                                    |
-| Readiness            | Pilot ready                                                                                                                                              |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-036-medieval-english-cpi`                                                                                                                    |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-036 in BACKLOG.md](../../BACKLOG.md#r-036)                                                                                                            |
+| Priority          | P2                                                                                                                                                       |
+| Suited to         | Codex                                                                                                                                                    |
+| Readiness         | Pilot ready                                                                                                                                              |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

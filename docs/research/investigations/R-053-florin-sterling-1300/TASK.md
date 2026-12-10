@@ -1,14 +1,13 @@
 # R-053 · The florin in sterling, c. 1300
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-053 in BACKLOG.md](../../BACKLOG.md#r-053)                                                                                                            |
-| Priority             | P3                                                                                                                                                       |
-| Suited to            | Codex                                                                                                                                                    |
-| Readiness            | Ready                                                                                                                                                    |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-053-florin-sterling-1300`                                                                                                                    |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-053 in BACKLOG.md](../../BACKLOG.md#r-053)                                                                                                            |
+| Priority          | P3                                                                                                                                                       |
+| Suited to         | Codex                                                                                                                                                    |
+| Readiness         | Ready                                                                                                                                                    |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

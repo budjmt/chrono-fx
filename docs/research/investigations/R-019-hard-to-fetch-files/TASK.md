@@ -1,14 +1,13 @@
 # R-019 · Files that couldn't be fetched: access paths
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-019 in BACKLOG.md](../../BACKLOG.md#r-019)                                                                                                            |
-| Priority             | P2                                                                                                                                                       |
-| Suited to            | Deep Research                                                                                                                                            |
-| Readiness            | Ready                                                                                                                                                    |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-019-hard-to-fetch-files`                                                                                                                     |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-019 in BACKLOG.md](../../BACKLOG.md#r-019)                                                                                                            |
+| Priority          | P2                                                                                                                                                       |
+| Suited to         | Deep Research                                                                                                                                            |
+| Readiness         | Ready                                                                                                                                                    |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

@@ -1,14 +1,13 @@
 # R-002 · Spain 1946–48: which rate trade paid
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-002 in BACKLOG.md](../../BACKLOG.md#r-002)                                                                                                            |
-| Priority             | P1                                                                                                                                                       |
-| Suited to            | Deep Research, then Codex                                                                                                                                |
-| Readiness            | Ready                                                                                                                                                    |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-002-spain-1946-48`                                                                                                                           |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-002 in BACKLOG.md](../../BACKLOG.md#r-002)                                                                                                            |
+| Priority          | P1                                                                                                                                                       |
+| Suited to         | Deep Research, then Codex                                                                                                                                |
+| Readiness         | Ready                                                                                                                                                    |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

@@ -1,14 +1,13 @@
 # R-033 · Gold:silver ratio 200–47 BCE and 100–300 CE
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-033 in BACKLOG.md](../../BACKLOG.md#r-033)                                                                                                            |
-| Priority             | P3                                                                                                                                                       |
-| Suited to            | Deep Research                                                                                                                                            |
-| Readiness            | Pilot ready                                                                                                                                              |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-033-ancient-gold-silver`                                                                                                                     |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-033 in BACKLOG.md](../../BACKLOG.md#r-033)                                                                                                            |
+| Priority          | P3                                                                                                                                                       |
+| Suited to         | Deep Research                                                                                                                                            |
+| Readiness         | Pilot ready                                                                                                                                              |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

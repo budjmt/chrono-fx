@@ -1,14 +1,13 @@
 # R-063 · Second measures: purchasing power parity, share of income
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-063 in BACKLOG.md](../../BACKLOG.md#r-063)                                                                                                            |
-| Priority             | P3                                                                                                                                                       |
-| Suited to            | Deep Research                                                                                                                                            |
-| Readiness            | Deferred                                                                                                                                                 |
-| Dependencies         | Post-v1 commissioning decision.                                                                                                                          |
-| Branch if authorised | `research/R-063-alternative-purchasing-power-measures`                                                                                                   |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-063 in BACKLOG.md](../../BACKLOG.md#r-063)                                                                                                            |
+| Priority          | P3                                                                                                                                                       |
+| Suited to         | Deep Research                                                                                                                                            |
+| Readiness         | Deferred                                                                                                                                                 |
+| Dependencies      | Post-v1 commissioning decision.                                                                                                                          |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

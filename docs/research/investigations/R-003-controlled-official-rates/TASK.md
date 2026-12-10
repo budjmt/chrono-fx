@@ -1,14 +1,13 @@
 # R-003 · Eastern-bloc and controlled official rates still rated A
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-003 in BACKLOG.md](../../BACKLOG.md#r-003)                                                                                                            |
-| Priority             | P1                                                                                                                                                       |
-| Suited to            | Codex                                                                                                                                                    |
-| Readiness            | Pilot ready                                                                                                                                              |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-003-controlled-official-rates`                                                                                                               |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-003 in BACKLOG.md](../../BACKLOG.md#r-003)                                                                                                            |
+| Priority          | P1                                                                                                                                                       |
+| Suited to         | Codex                                                                                                                                                    |
+| Readiness         | Pilot ready                                                                                                                                              |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

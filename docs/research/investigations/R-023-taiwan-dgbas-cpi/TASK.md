@@ -1,14 +1,13 @@
 # R-023 · Taiwan's consumer price index from 1959
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-023 in BACKLOG.md](../../BACKLOG.md#r-023)                                                                                                            |
-| Priority             | P3                                                                                                                                                       |
-| Suited to            | Codex                                                                                                                                                    |
-| Readiness            | Ready                                                                                                                                                    |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-023-taiwan-dgbas-cpi`                                                                                                                        |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-023 in BACKLOG.md](../../BACKLOG.md#r-023)                                                                                                            |
+| Priority          | P3                                                                                                                                                       |
+| Suited to         | Codex                                                                                                                                                    |
+| Readiness         | Ready                                                                                                                                                    |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

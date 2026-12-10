@@ -47,10 +47,10 @@ Every task has an ID and an entry in [BACKLOG.md](BACKLOG.md) with one of these 
 1. **Pick** an `open` task from [BACKLOG.md](BACKLOG.md). Use its brief in [INDEX.md](INDEX.md#investigations)
    and the [execution plan](EXECUTION-PLAN.md) to choose a ready part suited to your role. The backlog owns
    status and ownership. A prepared brief is available for assignment.
-2. **Claim** it in the backlog with your agent name, date and branch or checkout. Keep one owner per task
-   entry and record the scope and owners of independently assigned parts in its brief. Use
-   `research/<ID>-<slug>` for an authorised task branch. If authorised to commit, make the claim its own
-   commit (`R-012: claim`). Resolve conflicting claims using the first shared claim on `main`.
+2. **Claim** it in the backlog with your agent name and date. Keep one owner per task entry and record the
+   scope and owners of independently assigned parts in its brief. Work on `main`; there are no task branches.
+   If authorised to commit, make the claim its own commit (`R-012: claim`). Resolve conflicting claims using
+   the first claim committed to `main`.
    With local access only, record the claim in the checkout and tell the coordinator where it is.
 3. **Use its folder** `docs/research/investigations/<ID>-<slug>/`. For a newly allocated task use
    [TASK-TEMPLATE.md](TASK-TEMPLATE.md) to file its scope, dependencies, outputs and acceptance criteria.
@@ -84,7 +84,7 @@ are ready for review.
 
 Default research writes are the investigator's own folder and its workflow fields above. Use built data
 and app code as read-only evidence. Keep tables, derived scripts and proposed entries in the investigation.
-Use production builders only under the separate authorisation or isolated-worktree rules in
+Use production builders only under the separate authorisation or test-and-restore rules in
 [AGENTS.md](../../AGENTS.md#commands). Keep the shared checkout's data, app, tests and configuration intact.
 
 **Authorization** is a line in the task's `TASK.md`, "Authorized writes", naming paths and limits, written by the
@@ -202,7 +202,6 @@ drops in, another tool's export. Everything there is **unverified** until checke
 | -------------------- | ----------------------------------------------------------------------------- |
 | Task ID              | `R-` and three digits (`R-007`). Never reused or renumbered, even if dropped. |
 | Investigation folder | `docs/research/investigations/<ID>-<slug>/`, slug a few words in kebab case   |
-| Branch               | `research/<ID>-<slug>`                                                        |
 | Commit message       | `<ID>: <what changed>`                                                        |
 | Incoming file        | `docs/research/incoming/YYYY-MM-DD-<ID>-<source>.md`                          |
 

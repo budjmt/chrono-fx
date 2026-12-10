@@ -1,14 +1,13 @@
 # R-024 · Currencies not in the catalog
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-024 in BACKLOG.md](../../BACKLOG.md#r-024)                                                                                                            |
-| Priority             | P3                                                                                                                                                       |
-| Suited to            | Codex                                                                                                                                                    |
-| Readiness            | Pilot ready                                                                                                                                              |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-024-missing-historical-currencies`                                                                                                           |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-024 in BACKLOG.md](../../BACKLOG.md#r-024)                                                                                                            |
+| Priority          | P3                                                                                                                                                       |
+| Suited to         | Codex                                                                                                                                                    |
+| Readiness         | Pilot ready                                                                                                                                              |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

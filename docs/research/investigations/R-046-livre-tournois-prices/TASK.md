@@ -1,14 +1,13 @@
 # R-046 · Prices for the livre tournois
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-046 in BACKLOG.md](../../BACKLOG.md#r-046)                                                                                                            |
-| Priority             | P2                                                                                                                                                       |
-| Suited to            | Deep Research, then Codex                                                                                                                                |
-| Readiness            | Ready                                                                                                                                                    |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-046-livre-tournois-prices`                                                                                                                   |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-046 in BACKLOG.md](../../BACKLOG.md#r-046)                                                                                                            |
+| Priority          | P2                                                                                                                                                       |
+| Suited to         | Deep Research, then Codex                                                                                                                                |
+| Readiness         | Ready                                                                                                                                                    |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

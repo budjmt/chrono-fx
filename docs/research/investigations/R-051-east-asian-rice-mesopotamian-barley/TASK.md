@@ -1,14 +1,13 @@
 # R-051 · Rice for East Asia; barley norms for Mesopotamia
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-051 in BACKLOG.md](../../BACKLOG.md#r-051)                                                                                                            |
-| Priority             | P3                                                                                                                                                       |
-| Suited to            | Codex                                                                                                                                                    |
-| Readiness            | Pilot ready                                                                                                                                              |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-051-east-asian-rice-mesopotamian-barley`                                                                                                     |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-051 in BACKLOG.md](../../BACKLOG.md#r-051)                                                                                                            |
+| Priority          | P3                                                                                                                                                       |
+| Suited to         | Codex                                                                                                                                                    |
+| Readiness         | Pilot ready                                                                                                                                              |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

@@ -1,14 +1,13 @@
 # R-020 · Series with no file found
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-020 in BACKLOG.md](../../BACKLOG.md#r-020)                                                                                                            |
-| Priority             | P3                                                                                                                                                       |
-| Suited to            | Deep Research                                                                                                                                            |
-| Readiness            | Pilot ready                                                                                                                                              |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-020-missing-source-discovery`                                                                                                                |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-020 in BACKLOG.md](../../BACKLOG.md#r-020)                                                                                                            |
+| Priority          | P3                                                                                                                                                       |
+| Suited to         | Deep Research                                                                                                                                            |
+| Readiness         | Pilot ready                                                                                                                                              |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

@@ -1,14 +1,13 @@
 # R-005 · Lineage dates more precise than their sources
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-005 in BACKLOG.md](../../BACKLOG.md#r-005)                                                                                                            |
-| Priority             | P1                                                                                                                                                       |
-| Suited to            | Codex                                                                                                                                                    |
-| Readiness            | Ready                                                                                                                                                    |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-005-lineage-date-precision`                                                                                                                  |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-005 in BACKLOG.md](../../BACKLOG.md#r-005)                                                                                                            |
+| Priority          | P1                                                                                                                                                       |
+| Suited to         | Codex                                                                                                                                                    |
+| Readiness         | Ready                                                                                                                                                    |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

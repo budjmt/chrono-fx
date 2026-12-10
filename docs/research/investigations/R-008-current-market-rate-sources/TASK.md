@@ -1,14 +1,13 @@
 # R-008 · Market rates for currencies quoted only officially today
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-008 in BACKLOG.md](../../BACKLOG.md#r-008)                                                                                                            |
-| Priority             | P2                                                                                                                                                       |
-| Suited to            | Deep Research                                                                                                                                            |
-| Readiness            | Pilot ready                                                                                                                                              |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-008-current-market-rate-sources`                                                                                                             |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-008 in BACKLOG.md](../../BACKLOG.md#r-008)                                                                                                            |
+| Priority          | P2                                                                                                                                                       |
+| Suited to         | Deep Research                                                                                                                                            |
+| Readiness         | Pilot ready                                                                                                                                              |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

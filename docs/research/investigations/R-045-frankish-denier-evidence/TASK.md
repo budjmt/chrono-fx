@@ -1,14 +1,13 @@
 # R-045 · Frankish deniers: what is left
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-045 in BACKLOG.md](../../BACKLOG.md#r-045)                                                                                                            |
-| Priority             | P3                                                                                                                                                       |
-| Suited to            | Codex                                                                                                                                                    |
-| Readiness            | Partly ready                                                                                                                                             |
-| Dependencies         | [R-032](../../investigations/R-032-medieval-gold-silver/TASK.md) (for the prices). See the notes below for the affected part.                            |
-| Branch if authorised | `research/R-045-frankish-denier-evidence`                                                                                                                |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-045 in BACKLOG.md](../../BACKLOG.md#r-045)                                                                                                            |
+| Priority          | P3                                                                                                                                                       |
+| Suited to         | Codex                                                                                                                                                    |
+| Readiness         | Partly ready                                                                                                                                             |
+| Dependencies      | [R-032](../../investigations/R-032-medieval-gold-silver/TASK.md) (for the prices). See the notes below for the affected part.                            |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

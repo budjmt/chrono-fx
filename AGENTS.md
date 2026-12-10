@@ -97,7 +97,7 @@ Requires Node 26+ (`.nvmrc`) and pnpm 10; `pnpm install` first.
 | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm test`, `pnpm check`, `pnpm lint`, `pnpm data:validate`, `pnpm data:citations` (fills the gitignored `.cache/`) | `pnpm data` and every `data:*` builder (`catalog`, `history`, `rates`, `summary`, `details`, `grades`), `pnpm fonts:derived`, `pnpm format` |
 
-To test a proposal, a research agent may run a builder in its own branch or worktree, but must not commit what
+To test a proposal, a research agent may run a builder, but must not commit what
 it writes: restore it (`git checkout -- static/data docs/research/doc-grades.md`) before committing, and report
 the effect in the handoff instead. The data and app read the committed `static/data/`, so the result can also be
 checked by reading `static/data/core/history.json` directly (`node`, `python3`).
@@ -115,5 +115,5 @@ checked by reading `static/data/core/history.json` directly (`node`, `python3`).
   source supports.
 - **Ratios:** lineage ratios are old units per new unit. Exchange rates are units of the currency per US dollar
   unless a series' `hub` says otherwise.
-- **Git:** one task per branch, named `research/<TASK-ID>-<slug>`; commit messages start with the task ID. Don't
-  push to `main` or rewrite anyone else's history.
+- **Git:** work on `main`; there are no task branches. Commit messages start with the task ID. Don't rewrite
+  history that has been shared.

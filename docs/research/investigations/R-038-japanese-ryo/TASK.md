@@ -1,14 +1,13 @@
 # R-038 · The Japanese ryō
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-038 in BACKLOG.md](../../BACKLOG.md#r-038)                                                                                                            |
-| Priority             | P2                                                                                                                                                       |
-| Suited to            | Deep Research, then Codex                                                                                                                                |
-| Readiness            | Ready                                                                                                                                                    |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-038-japanese-ryo`                                                                                                                            |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-038 in BACKLOG.md](../../BACKLOG.md#r-038)                                                                                                            |
+| Priority          | P2                                                                                                                                                       |
+| Suited to         | Deep Research, then Codex                                                                                                                                |
+| Readiness         | Ready                                                                                                                                                    |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

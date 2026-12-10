@@ -1,14 +1,13 @@
 # R-040 · The pound Scots
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-040 in BACKLOG.md](../../BACKLOG.md#r-040)                                                                                                            |
-| Priority             | P2                                                                                                                                                       |
-| Suited to            | Deep Research, then Codex                                                                                                                                |
-| Readiness            | Pilot ready                                                                                                                                              |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-040-pound-scots`                                                                                                                             |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-040 in BACKLOG.md](../../BACKLOG.md#r-040)                                                                                                            |
+| Priority          | P2                                                                                                                                                       |
+| Suited to         | Deep Research, then Codex                                                                                                                                |
+| Readiness         | Pilot ready                                                                                                                                              |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

@@ -1,14 +1,13 @@
 # R-062 · The audit's uncertain sample values
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-062 in BACKLOG.md](../../BACKLOG.md#r-062)                                                                                                            |
-| Priority             | P2                                                                                                                                                       |
-| Suited to            | Codex                                                                                                                                                    |
-| Readiness            | Baseline check first                                                                                                                                     |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-062-uncertain-sample-values`                                                                                                                 |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-062 in BACKLOG.md](../../BACKLOG.md#r-062)                                                                                                            |
+| Priority          | P2                                                                                                                                                       |
+| Suited to         | Codex                                                                                                                                                    |
+| Readiness         | Baseline check first                                                                                                                                     |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

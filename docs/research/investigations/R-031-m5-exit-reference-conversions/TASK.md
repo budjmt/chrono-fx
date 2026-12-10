@@ -1,14 +1,13 @@
 # R-031 · M5 exit: published reference conversions and tolerances
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-031 in BACKLOG.md](../../BACKLOG.md#r-031)                                                                                                            |
-| Priority             | P1                                                                                                                                                       |
-| Suited to            | Deep Research, then Codex                                                                                                                                |
-| Readiness            | Ready                                                                                                                                                    |
-| Dependencies         | No preceding task required for the first part.                                                                                                           |
-| Branch if authorised | `research/R-031-m5-exit-reference-conversions`                                                                                                           |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-031 in BACKLOG.md](../../BACKLOG.md#r-031)                                                                                                            |
+| Priority          | P1                                                                                                                                                       |
+| Suited to         | Deep Research, then Codex                                                                                                                                |
+| Readiness         | Ready                                                                                                                                                    |
+| Dependencies      | No preceding task required for the first part.                                                                                                           |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

@@ -1,14 +1,13 @@
 # R-029 · High-inflation episodes of older currencies
 
-| Field                | Value                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Task record          | [R-029 in BACKLOG.md](../../BACKLOG.md#r-029)                                                                                                            |
-| Priority             | P3                                                                                                                                                       |
-| Suited to            | Codex                                                                                                                                                    |
-| Readiness            | Pilot ready                                                                                                                                              |
-| Dependencies         | [R-019](../R-019-hard-to-fetch-files/HANDOFF.md) supplied originals for Austria and Greece.                                                              |
-| Branch if authorised | `research/R-029-earlier-hyperinflations`                                                                                                                 |
-| Authorized writes    | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
+| Field             | Value                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Task record       | [R-029 in BACKLOG.md](../../BACKLOG.md#r-029)                                                                                                            |
+| Priority          | P3                                                                                                                                                       |
+| Suited to         | Codex                                                                                                                                                    |
+| Readiness         | Pilot ready                                                                                                                                              |
+| Dependencies      | [R-019](../R-019-hard-to-fetch-files/HANDOFF.md) supplied originals for Austria and Greece.                                                              |
+| Authorized writes | Own investigation and workflow fields under [PROTOCOL.md §4](../../PROTOCOL.md#4-who-may-write-what). Production changes require separate authorisation. |
 
 ## Question
 

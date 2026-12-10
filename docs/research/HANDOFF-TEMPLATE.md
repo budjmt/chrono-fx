@@ -4,13 +4,13 @@
      BACKLOG.md with a link here. This is what Claude Code reads to integrate the work; keep it short and exact.
      The evidence is in REPORT.md. Delete these comments. -->
 
-| Field                 | Value                                                                    |
-| --------------------- | ------------------------------------------------------------------------ |
-| Task                  | R-XXX                                                                    |
-| From                  | <!-- agent and model -->                                                 |
-| Date                  | YYYY-MM-DD                                                               |
-| Checkout and baseline | <!-- local checkout or authorised branch, revision and data versions --> |
-| Report                | `REPORT.md` in this task folder                                          |
+| Field                 | Value                                                      |
+| --------------------- | ---------------------------------------------------------- |
+| Task                  | R-XXX                                                      |
+| From                  | <!-- agent and model -->                                   |
+| Date                  | YYYY-MM-DD                                                 |
+| Checkout and baseline | <!-- revision and data versions, and any local changes --> |
+| Report                | `REPORT.md` in this task folder                            |
 
 ## Outcome
 
