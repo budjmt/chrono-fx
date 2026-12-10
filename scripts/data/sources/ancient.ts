@@ -356,6 +356,46 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ryō (Japanese coin)'
 	},
 	{
+		id: 'X-XMM',
+		name: 'Japanese silver monme',
+		aliases: [
+			'monme',
+			'momme',
+			'匁',
+			'chōgin',
+			'chogin',
+			'丁銀',
+			'mameitagin',
+			'silver monme',
+			'Osaka'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Silver money by weight, from the Keichō chōgin of 1601 until the government stopped it in
+		// May 1868 (R-038).
+		validFrom: 1601,
+		validTo: 1868,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Momme (unit)'
+	},
+	{
+		id: 'X-XMN',
+		name: 'Japanese mon',
+		aliases: ['mon', '文', 'kan', '貫', 'Kan’ei Tsūhō', 'Kan-ei Tsuho', 'zeni', 'Japanese cash'],
+		minorUnits: 0,
+		issuers: [],
+		region: 'asia',
+		// Copper and iron coins, "from the Muromachi period in 1336 until the early Meiji period in
+		// 1870", circulating with the sen until 1891 (Wikipedia). Shown, not converted: its rate
+		// against gold and silver floated (R-038).
+		validFrom: 1336,
+		validTo: 1891,
+		kind: 'national',
+		wiki: 'Japanese mon (currency)'
+	},
+	{
 		id: 'X-XSD',
 		name: 'Spanish dollar (piece of eight)',
 		aliases: [
@@ -1904,6 +1944,43 @@ const RYO_STANDARDS: Standard[] = [
 	koban([1859, 1859], 'Ansei', 2.4, 56.8, '（安政6年（1859年）5月、351,000両、2.4匁、56.8%）'),
 	koban([1860, 1871], 'Man’en', 0.88, 56.8, '（万延元年（1860年）2月、666,700両、0.88匁、56.8%）')
 ];
+/**
+ * The silver monme: chōgin and mameita silver paid by weight, so a monme of it held 3.75 g times
+ * its issue's fineness (Japanese Wikipedia's list of chōgin issues, after the Ōkurashō's records).
+ * Each issue holds from its year until the next. C: older silver passed beside newer at a premium,
+ * and the monme of the Edo period was about 3.73 g, not quite the Meiji 3.75 g.
+ */
+const JA_CHOGIN = (quote: string) => doc('jawiki-chogin', quote);
+function chogin(
+	years: [Year, Year],
+	name: string,
+	fine: number | [number, number],
+	quote: string
+): Standard {
+	const [lo, hi] = typeof fine === 'number' ? [fine, fine] : fine;
+	const g = (pct: number) => (MONME * pct) / 100;
+	return {
+		years,
+		grams: (g(lo) + g(hi)) / 2,
+		...(lo === hi ? {} : { low: g(lo), high: g(hi) }),
+		tier: 'C',
+		how: `The ${name} chōgin at ${lo === hi ? lo : `${lo}–${hi}`}% silver: a monme of it (3.75 g) held ${lo === hi ? g(lo).toFixed(2) : `${g(lo).toFixed(2)}–${g(hi).toFixed(2)}`} g of silver.`,
+		cites: [JA_CHOGIN(quote), MONME_CITE],
+		source: 'jawiki-chogin'
+	};
+}
+const MONME_STANDARDS: Standard[] = [
+	chogin([1601, 1694], 'Keichō', 80, '（慶長6年7月（1601年）、1,200,000貫（推定値）、80%）'),
+	chogin([1695, 1705], 'Genroku', 64, '（元禄8年9月（1695年）、405,850貫余、64%）'),
+	chogin([1706, 1709], 'Hōei futatsu-hō', 50, '（宝永3年7月（1706年）、278,130貫余、50%）'),
+	chogin([1710, 1710], 'Hōei mitsu-hō', 32, '（宝永7年4月（1710年）、370,487貫余、32%）'),
+	chogin([1711, 1713], 'Hōei yotsu-hō', 20, '（正徳元年8月（1711年）、401,240貫余、20%）'),
+	chogin([1714, 1735], 'Kyōhō', 80, '（正徳4年8月（1714年）、331,420貫余、80%）'),
+	chogin([1736, 1819], 'Genbun', 46, '（元文元年6月（1736年）、525,465貫900匁、46%）'),
+	chogin([1820, 1836], 'Bunsei', 36, '（文政3年5月（1820年）、224,981貫900匁、36%）'),
+	chogin([1837, 1858], 'Tenpō', 26, '（天保8年11月（1837年）、182,108貫、26%）'),
+	chogin([1859, 1868], 'Ansei', [13, 14], '（安政6年12月（1859年）、102,907貫、13%')
+];
 const SPANISH = (quote: string) => wiki('Spanish dollar', quote);
 const SPDOLLAR_STANDARDS: Standard[] = [
 	{
@@ -2534,6 +2611,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XBS', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
 	{ id: 'X-XVD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
 	{ id: 'X-XRY', hub: 'XAU', reach: REACH, anchors: anchorsOf(RYO_STANDARDS) },
+	{ id: 'X-XMM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MONME_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{
 		id: 'X-XVL',
@@ -2607,6 +2685,7 @@ export const ANCIENT_CITES = [
 		...SHEKEL_STANDARDS,
 		...DUCAT_STANDARDS,
 		...RYO_STANDARDS,
+		...MONME_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,
 		...EARLY_VENLIRA,

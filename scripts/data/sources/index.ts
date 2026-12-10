@@ -846,6 +846,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-10'
 		}
 	},
+	'jawiki-chogin': {
+		id: 'jawiki-chogin',
+		name: 'Wikipedia (Japanese) — Chōgin, 丁銀 (its issues, 1601–1859)',
+		url: 'https://ja.wikipedia.org/wiki/%E4%B8%81%E9%8A%80',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: '丁銀 (Chōgin)',
+			container: 'Wikipedia (Japanese)',
+			url: 'https://ja.wikipedia.org/wiki/%E4%B8%81%E9%8A%80',
+			retrieved: '2026-12-10'
+		}
+	},
 	'dewiki-rhgulden': {
 		id: 'dewiki-rhgulden',
 		name: 'Wikipedia (Deutsch) — Rheinischer Gulden (its standards, 1354–1559)',

@@ -121,6 +121,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ja.wikipedia.org/w/index.php?title=%E5%B0%8F%E5%88%A4&action=render',
 		html: true
 	},
+	// The chōgin's issues and the end of silver money in 1868 (R-038).
+	'jawiki-chogin': {
+		citation: 'Wikipedia (Japanese), “Chōgin” (丁銀)',
+		url: 'https://ja.wikipedia.org/wiki/%E4%B8%81%E9%8A%80',
+		text: 'https://ja.wikipedia.org/w/index.php?title=%E4%B8%81%E9%8A%80&action=render',
+		html: true
+	},
 	'dewiki-rheinischer-gulden': {
 		citation: 'Wikipedia (Deutsch), „Rheinischer Gulden“',
 		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',

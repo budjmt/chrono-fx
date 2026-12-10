@@ -242,6 +242,12 @@ export const CONTEXT: Record<
 		context:
 			'The Japanese ryō by the gold in its koban, from Japanese Wikipedia’s list of issues (legal weights and gold content, agreeing with Ueda’s 1993 table): 15.05–15.49 g from 1601, 10.25 g from 1695, 7.90 g from 1710, 15.49 g from 1714, 8.62 g from 1736, 7.40 g from 1819, 6.39 g from 1837, 5.11 g in 1859 and 1.88 g from 1860. Older coins circulated beside newer ones at their own prices, and the silver in the alloy is left out.'
 	},
+	'jawiki-chogin': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Japanese silver monme by the silver in its chōgin, from Japanese Wikipedia’s list of issues: 80% silver from 1601, 64% from 1695, 50% from 1706, 32% in 1710, 20% from 1711, 80% again from 1714, 46% from 1736, 36% from 1820, 26% from 1837 and 13–14% from 1859, so a monme (3.75 g) held from 3.0 g down to about 0.5 g of silver. Older silver passed beside newer at a premium.'
+	},
 	'dewiki-rhgulden': {
 		group: 'fx',
 		tier: 'C',

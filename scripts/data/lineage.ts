@@ -32,6 +32,11 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	['Spanish dollar', 'it remained legal tender in the United States until the Coinage Act of 1857'],
 	['Coinage Act of 1792', 'the value of a Spanish milled dollar as the same is now current'],
 	[
+		'Japanese mon (currency)',
+		'Official exchange for coins from 1871.6.27: 4 copper mon = 2 rin, 1 bronze mon = 1 rin (1 rin = 1/10 of a sen).'
+	],
+	['Japanese mon (currency)', '4000 mon = 16 shu = 4 bu = 1 ryō'],
+	[
 		'Ryō (Japanese coin)',
 		'On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.'
 	],
@@ -302,6 +307,14 @@ export const LINEAGE_CITES: { label: string; cite: Citation }[] = [
 		cite: doc(
 			'bog-evolution',
 			'was introduced on 17th February, 1967 to replace the 1965 cedi at a rate of ¢ 1.20=N¢ 1.00'
+		)
+	},
+	// The end of the silver monme, May 1868 (R-038; X-XMM's last year in the catalog).
+	{
+		label: 'X-XMM end (1868)',
+		cite: doc(
+			'jawiki-chogin',
+			'明治維新政府は銀目廃止令の布令を出し、丁銀は豆板銀と共に流通停止となった'
 		)
 	},
 	// Quoted in the X-XRY → JPY note (R-038).
@@ -930,6 +943,11 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Ryō (Japanese coin)', '2026-12-10'),
 		informational: true,
 		note: 'The yen replaced the ryō by name, for accounts: “On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.” Old coins were exchanged for the new by the gold and silver in each (Japanese Wikipedia, “Koban” (小判): “それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された”), so the app converts the ryō by the gold in its koban, not through this link.'
+	}),
+	link('X-XMN', 'JPY', '1871-06-27', 1000, 'C', {
+		...WIKI('Japanese mon (currency)', '2026-12-10'),
+		informational: true,
+		note: 'The yen’s rin took over the mon’s place, at rates set by each coin’s metal: “Official exchange for coins from 1871.6.27: 4 copper mon = 2 rin, 1 bronze mon = 1 rin (1 rin = 1/10 of a sen).” Before then the mon was officially 4,000 to the ryō (“4000 mon = 16 shu = 4 bu = 1 ryō”), but its market rate floated, so the app shows the mon without converting it.'
 	}),
 	link('X-XSD', 'USD', '1792', 1, 'B', {
 		...WIKI('Coinage Act of 1792', '2026-12-07'),

@@ -1517,6 +1517,35 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(r) * OZ, (0.88 * 3.75 * 56.8) / 100, 1e-3);
 	});
 
+	it('weighs the silver monme by its chōgin, issue by issue (R-038)', () => {
+		const grams = (year: number) => amount(run(1, 'X-XMM', year, 'XAG', year, 'cti')) * OZ;
+		const silver = (pct: number) => (3.75 * pct) / 100;
+		near(grams(1650), silver(80), 1e-3);
+		near(grams(1700), silver(64), 1e-3);
+		near(grams(1708), silver(50), 1e-3);
+		near(grams(1710), silver(32), 1e-3);
+		near(grams(1712), silver(20), 1e-3);
+		near(grams(1720), silver(80), 1e-3);
+		near(grams(1800), silver(46), 1e-3);
+		near(grams(1830), silver(36), 1e-3);
+		near(grams(1850), silver(26), 1e-3);
+		near(grams(1865), silver(13.5), 1e-3);
+		expect(run(1, 'X-XMM', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-XMM', 1870, 'XAG', 1870, 'cti').ok).toBe(false);
+	});
+
+	it('puts the ryō near its official 60 monme of 1700, through gold and silver (R-038)', () => {
+		const monme = amount(run(1, 'X-XRY', 1700, 'X-XMM', 1700, 'cti'));
+		expect(monme).toBeGreaterThan(50);
+		expect(monme).toBeLessThan(75);
+	});
+
+	it('shows the mon and its 1871 rate to the yen, but converts nothing (R-038)', () => {
+		const l = history.lineage.find((x) => x.from === 'X-XMN' && x.to === 'JPY')!;
+		expect(l).toMatchObject({ ratio: 1000, date: '1871-06-27', informational: true });
+		expect(run(1000, 'X-XMN', 1850, 'JPY', 1900, 'cti').ok).toBe(false);
+	});
+
 	it('weighs the Spanish dollar at each reform', () => {
 		const grams = (year: number) => amount(run(1, 'X-XSD', year, 'XAG', year, 'cti')) * OZ;
 		near(grams(1600), 25.561, 1e-4);

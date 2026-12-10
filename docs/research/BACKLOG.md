@@ -103,8 +103,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |             |                                              |
 | [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | done       | Claude Code |                                              |
 | [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
+| [R-066](#r-066) | Gold and silver in 1797–1820                                                     | P2  | open       |             |                                              |
 
-Next free ID: **R-066**.
+Next free ID: **R-067**.
 
 ---
 
@@ -872,8 +873,17 @@ Japanese Wikipedia's list of issues (CC BY-SA), which agrees with Ueda's Table A
 check-only. A monme is 3.75 g (its Meiji value). Tier C: older koban circulated beside newer ones at their own
 prices, and the silver in the alloy is left out. The 1871 one-for-one link to the yen is shown but not converted
 through (`informational`), citing the old coins' exchange by metal content. Amounts can be entered in bu and shu
-(1 ryō = 4 bu = 16 shu, Wikipedia "Tokugawa coinage"). Still open: the silver monme and copper mon, which floated
-against gold; the Osaka rice prices (Kimura's source, Kobe's rights).
+(1 ryō = 4 bu = 16 shu, Wikipedia "Tokugawa coinage").
+
+**The monme and the mon, 2026-12-10 by Claude Code, as the user asked** (commit `R-038: …`): the silver monme
+(`X-XMM`, 1601–1868) is converted by the silver in its chōgin, from Japanese Wikipedia's list of issues: 80% from
+1601, 64% from 1695, 50% from 1706, 32% in 1710, 20% from 1711, 80% from 1714, 46% from 1736, 36% from 1820, 26% from
+1837 and 13–14% from 1859, times 3.75 g, tier C. It ends with the government's stop on silver money in May 1868. Check:
+through gold and silver the ryō comes to 63 monme in 1700, against the official 60. The copper mon (`X-XMN`,
+1336–1891) is in the catalog without a conversion, since its rate floated; its 1871 rate to the yen (1 bronze mon = 1
+rin) is shown only. Gold and silver have no rate in 1797–1820, so neither unit converts then (R-066). Still open: a
+market rate for the mon; the Osaka rice prices and the Kobe silver–gold rates (Kimura's source; Kobe's permission,
+drafted in [OUTREACH.md](OUTREACH.md) item 5).
 
 - **Question:** The ryō links to the yen at 1:1 (New Currency Act, 1871), a legal link worth having. But
   Allen–Unger's "Osaka Ryo" of 12.9 g in 1600 can't be grams of silver a ryō, against Wikipedia's official 50 monme
@@ -1268,6 +1278,22 @@ Years that changed standard: `X-XFD` 750, 793, 813, 863; `X-XEP` 792; `X-XRG` 13
 (`X-XEP` 851, 989, 1129; `X-XRS` 1041; `XAU` 1500) is now joined (E) instead of taking the next standard. The E years
 between points move by under 1%. Golden test in `golden.test.ts` (the Frankish denier). R-045's class II split can
 go ahead.
+
+<a id="r-066"></a>
+
+### R-066 · Gold and silver in 1797–1820
+
+P2 · Suited to: Claude Code (data), Codex (checking the transcriptions) · Origin: integrating the Japanese monme
+(R-038, 2026-12-10); deep-history-backlog §5.1
+
+- **Question:** Gold (`XAU`) and silver (`XAG`) have no rate for 1797–1820, while sterling was inconvertible
+  (`scripts/data/sources/bullion.ts`), so every conversion through either metal fails in those years by every method:
+  the ryō against the monme, the ducat's and the Spanish dollar's last years, gold against silver. Tooke's London
+  prices (vol. II pp. 384–385, public domain) and Cannan's are transcribed in `docs/research/m5/gold-silver.md`
+  §2b and §4, not yet used.
+- **Scope:** gold's market price in paper pounds and silver's, 1797–1820, from those transcriptions, re-read
+  against the page images; the pound's own rate in those years; tier by what the source supports.
+- **Acceptance:** S2, S3; a golden test that `XAU` → `XAG` converts in 1800 and 1815 near Soetbeer's ratios.
 
 <a id="r-065"></a>
 
