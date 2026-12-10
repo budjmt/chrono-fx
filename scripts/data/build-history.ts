@@ -171,6 +171,7 @@ const SHORT: Record<string, string> = {
 	'pwt-xr': 'the Penn World Table',
 	'dgbas-cpi': 'Taiwan’s statistics office',
 	'istat-foi': 'Istat',
+	'gi-irp': 'Gibraltar’s statistics office',
 	'un-ama': 'The UN',
 	'bcb-fx': 'Brazil’s central bank',
 	'reinhart-parallel': 'Reinhart and Rogoff',

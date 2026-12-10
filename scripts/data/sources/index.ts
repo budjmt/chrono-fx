@@ -1399,6 +1399,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.bundesbank.de/resource/blob/622372/87bb480b1c663920e787ace4585e40f0/mL/purchaising-power-equivalents-data.pdf'
 		}
 	},
+	'gi-irp': {
+		id: 'gi-irp',
+		name: 'HM Government of Gibraltar, Index of Retail Prices calculator (October 2026)',
+		url: 'https://www.gibraltar.gov.gi/statistics/index-retail-prices-calculator',
+		license: 'Crown Copyright; reuse with acknowledgement (gibraltar.gov.gi copyright terms)',
+		ref: {
+			type: 'dataset',
+			author: 'HM Government of Gibraltar, Statistics Office',
+			date: '2026-10',
+			retrieved: '2026-12-08',
+			title: 'Index of Retail Prices: inflation calculator',
+			detail:
+				'October 2026 Inflation Calculator.xls, IRP Calculator!W7:X220 (quarterly, July 1973 = 100)',
+			url: 'https://www.gibraltar.gov.gi/uploads/statistics/2026/Index%20of%20Retail%20Prices/October%202026%20Inflation%20Calculator.xls'
+		}
+	},
 	'istat-foi': {
 		id: 'istat-foi',
 		name: 'Istat, Il valore della moneta in Italia dal 1861 al 2025',

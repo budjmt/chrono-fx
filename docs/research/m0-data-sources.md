@@ -500,6 +500,16 @@ Code against the PDFs themselves (imf.org refuses scripted downloads; copies wer
 - **Rule:** grade a year C only where a dated source shows the premium or the restriction in force for most of it; a reform
   inside the year is described in the entry's comment, not the note.
 
+### Gibraltar's retail prices (2026-12-10, R-021)
+
+**HM Government of Gibraltar, Index of Retail Prices calculator, October 2026**
+(https://www.gibraltar.gov.gi/statistics/index-retail-prices-calculator; workbook `October 2026 Inflation
+Calculator.xls`, sheet `IRP Calculator`, W7:X220). Quarterly observations in January, April, July and October,
+July 1973 = 100. Licence: Crown Copyright, reuse with acknowledgement under the site's copyright terms. The annual
+figure is the mean of the year's four quarters, 1974–2025, tier B, in `sources/gibraltar.ts`; Gibraltar had no price
+index before. The workbook is BIFF8 (`.xls`); no reader is installed, so it was read with a short standard-library
+parser.
+
 ### Changeover dates from laws and central banks (2026-12-10, R-005)
 
 Seven lineage links cite the instrument or central-bank record that dates them, through `OFFICIAL` in `lineage.ts`;

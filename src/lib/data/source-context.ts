@@ -557,6 +557,12 @@ export const CONTEXT: Record<
 		context:
 			'What a mark would buy, for 1873–1880 (prices in Nuremberg) and 1914–1919, which the Bundesbank marks as highly uncertain. Printed to one decimal, so levels are rounded by up to 4%.'
 	},
+	'gi-irp': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Gibraltar’s retail price index from 1974, from its government’s statistics office: the mean of the prices it records each January, April, July and October.'
+	},
 	'istat-foi': {
 		group: 'prices',
 		tier: 'C',

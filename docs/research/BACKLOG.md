@@ -58,7 +58,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
 | [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | handed-off | Codex       |                                              |
 | [R-020](#r-020) | Series with no file found                                                        | P3  | open       |             |                                              |
-| [R-021](#r-021) | Economies with no price index                                                    | P3  | handed-off | Codex       |                                              |
+| [R-021](#r-021) | Economies with no price index                                                    | P3  | open       |             |                                              |
 | [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | open       |             |                                              |
 | [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | done       | Claude Code |                                              |
 | [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | handed-off | Codex       |                                              |
@@ -487,6 +487,16 @@ P3 · Suited to: Deep Research · Origin: as R-019
 P3 · Suited to: Codex · Origin: [data-backlog §5, "More prices from the IMF WEO"](data-backlog.md#5-coverage-gaps)
 
 Codex filed the [Gibraltar and East Germany handoff](investigations/R-021-economies-without-prices/HANDOFF.md) on 2026-12-08 and the [Falklands and Saint Helena handoff](investigations/R-021-economies-without-prices/ISLANDS-HANDOFF.md) on 2026-12-09. The [South Yemen handoff](investigations/R-021-economies-without-prices/SOUTH-YEMEN-HANDOFF.md) records 23 pre-unification Aden years and the transition observation. The nationwide South Yemen result and North Korea remain open.
+
+**Integrated in part 2026-12-10 by Claude Code** (commit `R-021: …`): Gibraltar's Index of Retail Prices, 1974–2025,
+is `cpi.GI` at B, seeded through `YEARBOOK_CPI` from `sources/gibraltar.ts` and registered as `gi-irp` (Crown
+Copyright, reuse with acknowledgement). I re-read the whole quarterly schedule (`IRP Calculator!W7:X220`, including
+the 1974–91 and 2014–26 cells the review couldn't read) with a standard-library `.xls` reader: all 52 annual means
+match the handoff's CSV. 1973 (two quarters) and 2026 are left out. 100 GIP of 2024 is 102.82 in 2025; of 1974,
+1,013.30.
+
+**Still open:** East Germany (Lund reconstruction and its terms), the Falklands and Saint Helena (check-only until
+each government gives permission: a decision for the user), and South Yemen (R-055; re-read WB 9172 p. 49).
 
 - **Question:** North Korea, East Germany, South Yemen, the Falklands, Gibraltar and Saint Helena have no price
   series. Find one (official, a reconstruction, or a GDP deflator as used for Bermuda, Cuba and Monaco).

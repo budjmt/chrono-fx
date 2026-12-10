@@ -6,6 +6,7 @@
  * Each run is chained into the main series where the two overlap (scripts/data/build-history.ts,
  * fillGaps), so only year-on-year movements matter, not the base.
  */
+import { GIBRALTAR_IRP } from './gibraltar.js';
 import { yearMean } from '../monthly.js';
 import { AUSTRIA_CPI } from './oenb-cpi.js';
 import { seemhn } from './seemhn.js';
@@ -32,6 +33,7 @@ export interface YearbookCpi {
 		| 'marton-2012'
 		| 'panic-2023'
 		| 'oenb-cpi'
+		| 'gi-irp'
 		| 'seemhn';
 	/** Years whose database values are dropped in favour of the yearbook's, and why. */
 	replaces?: [number, number];
@@ -78,6 +80,17 @@ function bulgaria(): Record<number, number> {
 }
 
 export const YEARBOOK_CPI: YearbookCpi[] = [
+	// R-021: Gibraltar's own index, which no database carries.
+	{
+		area: 'GI',
+		source: 'gi-irp',
+		where: 'the Index of Retail Prices, the mean of the four quarters',
+		values: GIBRALTAR_IRP,
+		seed: true,
+		tier: () => 'B',
+		scope: () =>
+			'Prices for Gibraltar’s households, measured four times a year (January, April, July and October).'
+	},
 	{
 		area: 'AT',
 		source: 'oenb-cpi',

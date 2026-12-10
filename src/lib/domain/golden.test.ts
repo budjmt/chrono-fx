@@ -2351,3 +2351,15 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 		near(amount(run(100, 'X-DZF', 1964, 'DZD', 1964)), 100, 1e-9);
 	});
 });
+
+describe('golden: Gibraltar’s retail prices (R-021, 2026-12-10)', () => {
+	it('converts Gibraltar pounds over time with the Index of Retail Prices, at B', () => {
+		const g = (a: number, b: number) => run(100, 'GIP', a, 'GIP', b);
+		near(amount(g(2024, 2025)), 102.82, 1e-4);
+		near(amount(g(1974, 2025)), 1013.3, 1e-4);
+		expect(g(1974, 2025)).toMatchObject({ ok: true, tier: 'B' });
+		expect(run(100, 'GIP', 1973, 'GIP', 2025).ok).toBe(false);
+		// The pound's parity with sterling is unchanged.
+		near(amount(run(100, 'GIP', 2025, 'GBP', 2025, 'cti')), 100, 1e-9);
+	});
+});
