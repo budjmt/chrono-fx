@@ -101,8 +101,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |       |                                              |
 | [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | handed-off | Codex |                                              |
 | [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |       |                                              |
+| [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | open       |       |                                              |
+| [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | open       |       |                                              |
 
-Next free ID: **R-064**.
+Next free ID: **R-066**.
 
 ---
 
@@ -942,6 +944,36 @@ Codex replayed all 38 sample pins on 2026-12-08. Five lack a rate in the current
   `history.json` and settle it: a rate exists and is right, a rate exists and is wrong, or a documented rate is
   missing (with the source).
 - **Acceptance:** S1–S5; every one of the 38 settled or listed under S4.
+
+<a id="r-064"></a>
+
+### R-064 · Ancient anchors reach a year before their range
+
+P1 · Suited to: Claude Code (code and data model) · Origin: [review of 2026-12-09](REVIEW-2026-12-09.md#found-in-review)
+
+- **Question:** `anchorsOf` (`scripts/data/sources/ancient.ts`) turns a standard's `[from, to]` into a centre and a
+  symmetric span (`floor((from+to)/2)`, `ceil((to-from)/2)`). When the range covers an even number of years the anchor
+  reaches one year before `from`, and the runtime's nearest-anchor rule can give that year the wrong standard:
+  `X-XFD` 863 takes the post-Pîtres standard (B) though Devroey dates it from 864; 813 takes Louis the Pious in
+  Charlemagne's reign; also `X-XFD` 750 and 793, `X-XEP` 792, `X-XRG` 1398 and 1408, `X-XSD` 1727, `X-XRS` 1067.
+- **Scope:** let anchors carry their exact coverage (a data-model change, spec §6.1), or otherwise keep them inside
+  their range; list every year that changes; golden tests for X-XFD 863 (pre-Pîtres, D) and 813 (Charlemagne).
+  R-045's class II split waits on this.
+- **Acceptance:** S2, S3; no anchor covers a year outside its source's range.
+
+<a id="r-065"></a>
+
+### R-065 · Price breaks at an annual conversion's endpoint
+
+P1 · Suited to: Claude Code (code) · Origin: [review of 2026-12-09](REVIEW-2026-12-09.md#found-in-review) (R-017, R-018)
+
+- **Question:** `priceRatio` in `src/lib/domain/inflation.ts` (about lines 210–213) leaves the endpoint years out of
+  its unbridgeable check, and the later `breakIn` check runs only for monthly endpoints. An annual conversion whose
+  later year is a break year, with no null year before the break, crosses it silently. Latent: every shipped break has
+  a null year before it. It becomes live when R-018 fills Greece 1942–43 or R-017 puts a break in Colombia at 1932.
+- **Scope:** apply the break check to annual endpoints; tests for Greece 1943→1944 and 1944→1943 and a break with no
+  gap year.
+- **Acceptance:** S2, S3.
 
 ## Ideas (post-v1)
 
