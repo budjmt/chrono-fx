@@ -927,6 +927,20 @@ export const OLDER: OlderCurrency[] = [
 		)
 	},
 	{
+		// R-024: issued from 1944 (Lublin), replaced on 30 October 1950 (lineage.ts).
+		id: 'X-PLB',
+		name: 'Polish złoty (1944–1950)',
+		aliases: ['Poland', 'zloty', 'Polish People’s Republic'],
+		issuers: ['PL'],
+		region: 'europe',
+		years: [1944, 1950],
+		economy: 'PL',
+		cite: wiki(
+			'Polish złoty',
+			'In 1950, the third złoty (PLZ) was introduced, replacing all notes issued up to 1948 at a rate of one hundred to one, while all bank assets were re-denominated in the ratio 100:3'
+		)
+	},
+	{
 		id: 'X-LRK',
 		name: 'Royal Lao kip',
 		aliases: ['Kingdom of Laos', 'Laos', 'Vientiane kip'],

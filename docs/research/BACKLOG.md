@@ -581,6 +581,13 @@ and LA indices start in 1980 and 1988).
 **Still open:** South Vietnam 1962–66 (IDA composite) and 1970–75; Laos 1958 and 1972–76; the lineage links to and
 from both; the Polish złoty of 1944–50 (a decision for the user: 100:3 or 100:1); North Korea before 1959.
 
+**Polish złoty integrated 2026-12-10 by Claude Code** (commit `R-024: …`), as the user decided: `X-PLB`, "Polish
+złoty (1944–1950)", linked to PLZ on 1950-10-30 at 100:3, C, like X-DER → DEM. The act (Dz.U. 1950 nr 50 poz. 459,
+re-read) exchanged notes at 100:1 (art. 5) and converted sums in laws at 100:3 (art. 9); the Council of Ministers'
+instructions (Monitor Polski A-117, items 1451–1452) did the same for wages and prices (33 old złoty to 99 groszy).
+The new złoty's rate isn't carried back (it would give 133 to the dollar at the prices' ratio). Open: the old
+złoty's own rates (400 to the dollar from 1947, unverified), the exact day windows, and North Korea.
+
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50
   (400) and North Korea's won before 1959 (120). For each: years of use, lineage links with ratios, and annual rates.

@@ -760,6 +760,19 @@ export const LINEAGE: LineageLink[] = [
 	link('VNN', 'VND', '1985-09-14', 10, 'B', WIKI('Vietnamese đồng')),
 	link('ZRZ', 'ZRN', '1993-10-22', 3_000_000, 'B', WIKI('Zaire (currency)')),
 	link('ZRN', 'CDF', '1998-06-30', 100_000, 'B', WIKI('Congolese franc')),
+	// R-024: the act's art. 5 exchanged notes at 100:1, art. 9 converted sums in laws at 100:3, and the
+	// Council of Ministers' instructions of 28 October 1950 (Monitor Polski A-117, items 1451–1452)
+	// wages and prices at 100:3. As with X-DER → DEM, the prices' ratio is used.
+	link('X-PLB', 'PLZ', '1950-10-30', 100 / 3, 'C', {
+		...OFFICIAL(
+			'X-PLB → PLZ',
+			doc('pl-du-1950-459', [
+				'według stosunku 100 złotych dotychczasowych równe 1 złotemu',
+				'ulegają przeliczeniu z mocy prawa według stosunku 100 złotych dotychczasowych równe 3 złotym'
+			])
+		),
+		note: 'Prices, wages and sums in laws were converted at 100 old złoty to 3 new (used here, so prices run on); banknotes were exchanged at 100 to 1'
+	}),
 	// R-005: prices, wages and accounts in new lek from 16 August.
 	link('ALK', 'ALL', '1965-08-16', 10, 'B', {
 		...OFFICIAL(

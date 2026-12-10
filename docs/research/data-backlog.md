@@ -190,7 +190,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   - ~~The Argentine peso 1940–59~~ (ninth pass): a choice among several rates rather than rounding; left as it is.
   - **Currencies not in the catalog** that the tables cover: ~~South Vietnam's piastre (35 to 1961, 118 at the end of
     1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966)~~ (added 2026-12-10, R-024, with their
-    official rates; their lineage links are still to do), Poland's złoty of 1944–50 (400) and North Korea's won
+    official rates; their lineage links are still to do), ~~Poland's złoty of 1944–50~~ (added 2026-12-10, R-024, as
+    `X-PLB`, linked to PLZ at 100:3; its own rate of 400 is still to do) and North Korea's won
     before 1959 (120).
   - **The cause of Brazil's 1.19** is unknown (the IMF converted at about 2,311 cruzeiros reais to the real, not 2,750); worth
     reporting to the IMF and the World Bank. Brazil's central bank is now the source for 1960–94.

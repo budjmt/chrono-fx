@@ -1718,8 +1718,9 @@ async function main() {
 		// outlived) makes no denomination of the one money in the other.
 		if (l.informational) continue;
 		if (!from || !to || leftOut(from.issuers[0] ?? '', linkYear(l))) continue;
-		// The new money's first rate is for the months after these two had collapsed and ended.
-		if (l.from === 'X-DER' || l.from === 'X-HUP') continue;
+		// The new money's first rate is for the months after these two had collapsed and ended. The
+		// Polish złoty's link is the prices' 100:3, but its notes went at 100:1 (R-024).
+		if (l.from === 'X-DER' || l.from === 'X-HUP' || l.from === 'X-PLB') continue;
 		const pts = fxPoints.get(l.from) ?? new Map();
 		for (let y = linkYear(l); y <= (from.validTo ?? linkYear(l)); y++) {
 			const t = to.get(y);

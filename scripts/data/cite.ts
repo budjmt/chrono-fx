@@ -78,6 +78,14 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		html: true
 	},
 	// Czechoslovakia's new parity, stated in its assembly on 22 November 1946 (R-020).
+	// The Polish złoty's reform of 1950 (R-024).
+	'pl-du-1950-459': {
+		citation:
+			'Ustawa z dnia 28 października 1950 r. o zmianie systemu pieniężnego (Dz.U. 1950 nr 50 poz. 459)',
+		url: 'https://eli.gov.pl/eli/DU/1950/459/ogl',
+		text: 'https://eli.gov.pl/api/acts/DU/1950/459/text.html',
+		html: true
+	},
 	'psp-1946-11-22': {
 		citation:
 			'Ústavodárné Národní shromáždění Republiky Československé, 23. schůze, 22. listopadu 1946, stenoprotokol, část 4',

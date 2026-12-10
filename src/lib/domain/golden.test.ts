@@ -2436,3 +2436,22 @@ describe('golden: Colombia’s prices joined at 1932 (R-017, 2026-12-10)', () =>
 		near(amount(run(100, 'COP', 1932, 'COP', 1933)), 138.405797, 1e-5);
 	});
 });
+
+describe('golden: the Polish złoty of 1944–1950 (R-024, 2026-12-10)', () => {
+	it('becomes the new złoty at 100 to 3, the ratio for prices and wages, at C', () => {
+		const r = run(100, 'X-PLB', 1950, 'PLZ', 1950);
+		near(amount(r), 3, 1e-9);
+		expect(r).toMatchObject({ ok: true, tier: 'C' });
+		expect(history.lineage.find((l) => l.from === 'X-PLB')).toMatchObject({
+			to: 'PLZ',
+			date: '1950-10-30',
+			tier: 'C'
+		});
+	});
+
+	it('carries prices across the reform with Poland’s index', () => {
+		expect(run(100, 'X-PLB', 1947, 'PLZ', 1955).ok).toBe(true);
+		// No exchange rate of its own: the new złoty's 4 to the dollar isn't carried back.
+		expect(history.fx['X-PLB']).toBeUndefined();
+	});
+});
