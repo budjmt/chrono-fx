@@ -60,6 +60,20 @@ describe('priceRatio', () => {
 		expect(priceRatio(withGap(2), 'XX', { year: 2000 }, { year: 2003 }).ok).toBe(true);
 	});
 
+	it('never crosses a break at the later end, with no gap before it (R-065)', () => {
+		const h = withGap(0);
+		h.cpi.XX!.breaks = [2001];
+		for (const [x, y] of [
+			[2000, 2001],
+			[2001, 2000]
+		] as const)
+			expect(priceRatio(h, 'XX', { year: x }, { year: y })).toEqual({ ok: false, missing: [2001] });
+		// The break year itself starts the new base, so it compares with what follows.
+		const later = withGap(0);
+		later.cpi.XX!.breaks = [2000];
+		expect(priceRatio(later, 'XX', { year: 2000 }, { year: 2001 }).ok).toBe(true);
+	});
+
 	it('does not interpolate a year inside a hyperinflation, but compares the years either side', () => {
 		const h = withGap(1);
 		const s = h.cpi.XX!;

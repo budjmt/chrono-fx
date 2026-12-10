@@ -210,7 +210,8 @@ export function priceRatio(
 	const gaps = unbridgeable(s, from.year, to.year).filter((y) => y !== from.year && y !== to.year);
 	const missing = [...(a ? [] : [from.year]), ...(b ? [] : [to.year]), ...gaps];
 	const [lo, hi] = [Math.min(from.year, to.year), Math.max(from.year, to.year)];
-	if (a && b && !gaps.length && (from.month || to.month) && breakIn(s, lo, hi)) missing.push(hi);
+	// A break at the later end isn't among the gaps (the ends are left out above), so check it here.
+	if (a && b && !gaps.length && breakIn(s, lo, hi)) missing.push(hi);
 	if (!a || !b || missing.length)
 		return { ok: false, missing: [...new Set(missing)].sort((x, y) => x - y) };
 

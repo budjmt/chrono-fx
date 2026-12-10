@@ -36,73 +36,73 @@ for access or a decision documents the checks that apply to those outcomes.
 
 ## Summary
 
-| ID              | Title                                                                            | P   | Status     | Owner | Depends on                                   |
-| --------------- | -------------------------------------------------------------------------------- | --- | ---------- | ----- | -------------------------------------------- |
-| [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | handed-off | Codex |                                              |
-| [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | handed-off | Codex |                                              |
-| [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | handed-off | Codex |                                              |
-| [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | open       |       |                                              |
-| [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | handed-off | Codex |                                              |
-| [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | open       |       |                                              |
-| [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex |                                              |
-| [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | handed-off | Codex |                                              |
-| [R-009](#r-009) | Price indices that stopped                                                       | P2  | open       |       |                                              |
-| [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | handed-off | Codex |                                              |
-| [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | handed-off | Codex |                                              |
-| [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | handed-off | Codex |                                              |
-| [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | handed-off | Codex |                                              |
-| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex |                                              |
-| [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | handed-off | Codex |                                              |
-| [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | handed-off | Codex |                                              |
-| [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | handed-off | Codex |                                              |
-| [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex |                                              |
-| [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | handed-off | Codex |                                              |
-| [R-020](#r-020) | Series with no file found                                                        | P3  | handed-off | Codex |                                              |
-| [R-021](#r-021) | Economies with no price index                                                    | P3  | handed-off | Codex |                                              |
-| [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | open       |       |                                              |
-| [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | handed-off | Codex |                                              |
-| [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | handed-off | Codex |                                              |
-| [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | handed-off | Codex |                                              |
-| [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | handed-off | Codex |                                              |
-| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | handed-off | Codex |                                              |
-| [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open       |       |                                              |
-| [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | handed-off | Codex | R-019 files available for Austria and Greece |
-| [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |       |                                              |
-| [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | handed-off | Codex |                                              |
-| [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Codex |                                              |
-| [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | handed-off | Codex |                                              |
-| [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | handed-off | Codex |                                              |
-| [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | open       |       |                                              |
-| [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | handed-off | Codex |                                              |
-| [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex |                                              |
-| [R-038](#r-038) | The Japanese ryō                                                                 | P2  | handed-off | Codex |                                              |
-| [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | handed-off | Codex |                                              |
-| [R-040](#r-040) | The pound Scots                                                                  | P2  | handed-off | Codex |                                              |
-| [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | handed-off | Codex |                                              |
-| [R-042](#r-042) | The Mughal rupee                                                                 | P3  | handed-off | Codex |                                              |
-| [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | handed-off | Codex |                                              |
-| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | handed-off | Codex |                                              |
-| [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | handed-off | Codex | R-032 (cross-metal price calculation only)   |
-| [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | handed-off | Codex |                                              |
-| [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | handed-off | Codex |                                              |
-| [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | handed-off | Codex |                                              |
-| [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | handed-off | Codex |                                              |
-| [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | handed-off | Codex |                                              |
-| [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | handed-off | Codex |                                              |
-| [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex |                                              |
-| [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | handed-off | Codex |                                              |
-| [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | handed-off | Codex |                                              |
-| [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | open       |       |                                              |
-| [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open       |       |                                              |
-| [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open       |       |                                              |
-| [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | open       |       |                                              |
-| [R-059](#r-059) | How older money was written in accounts                                          | P3  | handed-off | Codex |                                              |
-| [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | open       |       |                                              |
-| [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |       |                                              |
-| [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | handed-off | Codex |                                              |
-| [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |       |                                              |
-| [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | open       |       |                                              |
-| [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | open       |       |                                              |
+| ID              | Title                                                                            | P   | Status     | Owner       | Depends on                                   |
+| --------------- | -------------------------------------------------------------------------------- | --- | ---------- | ----------- | -------------------------------------------- |
+| [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | handed-off | Codex       |                                              |
+| [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | handed-off | Codex       |                                              |
+| [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | handed-off | Codex       |                                              |
+| [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | open       |             |                                              |
+| [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | handed-off | Codex       |                                              |
+| [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | open       |             |                                              |
+| [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex       |                                              |
+| [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | handed-off | Codex       |                                              |
+| [R-009](#r-009) | Price indices that stopped                                                       | P2  | open       |             |                                              |
+| [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | handed-off | Codex       |                                              |
+| [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | handed-off | Codex       |                                              |
+| [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | handed-off | Codex       |                                              |
+| [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | handed-off | Codex       |                                              |
+| [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex       |                                              |
+| [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | handed-off | Codex       |                                              |
+| [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | handed-off | Codex       |                                              |
+| [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | handed-off | Codex       |                                              |
+| [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
+| [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | handed-off | Codex       |                                              |
+| [R-020](#r-020) | Series with no file found                                                        | P3  | handed-off | Codex       |                                              |
+| [R-021](#r-021) | Economies with no price index                                                    | P3  | handed-off | Codex       |                                              |
+| [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | open       |             |                                              |
+| [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | handed-off | Codex       |                                              |
+| [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | handed-off | Codex       |                                              |
+| [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | handed-off | Codex       |                                              |
+| [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | handed-off | Codex       |                                              |
+| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | handed-off | Codex       |                                              |
+| [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open       |             |                                              |
+| [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | handed-off | Codex       | R-019 files available for Austria and Greece |
+| [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |             |                                              |
+| [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | handed-off | Codex       |                                              |
+| [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Codex       |                                              |
+| [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | handed-off | Codex       |                                              |
+| [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | handed-off | Codex       |                                              |
+| [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | open       |             |                                              |
+| [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | handed-off | Codex       |                                              |
+| [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex       |                                              |
+| [R-038](#r-038) | The Japanese ryō                                                                 | P2  | handed-off | Codex       |                                              |
+| [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | handed-off | Codex       |                                              |
+| [R-040](#r-040) | The pound Scots                                                                  | P2  | handed-off | Codex       |                                              |
+| [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | handed-off | Codex       |                                              |
+| [R-042](#r-042) | The Mughal rupee                                                                 | P3  | handed-off | Codex       |                                              |
+| [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | handed-off | Codex       |                                              |
+| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | handed-off | Codex       |                                              |
+| [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | handed-off | Codex       | R-032 (cross-metal price calculation only)   |
+| [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | handed-off | Codex       |                                              |
+| [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | handed-off | Codex       |                                              |
+| [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | handed-off | Codex       |                                              |
+| [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | handed-off | Codex       |                                              |
+| [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | handed-off | Codex       |                                              |
+| [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | handed-off | Codex       |                                              |
+| [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex       |                                              |
+| [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | handed-off | Codex       |                                              |
+| [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | handed-off | Codex       |                                              |
+| [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | open       |             |                                              |
+| [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open       |             |                                              |
+| [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open       |             |                                              |
+| [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | open       |             |                                              |
+| [R-059](#r-059) | How older money was written in accounts                                          | P3  | handed-off | Codex       |                                              |
+| [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | open       |             |                                              |
+| [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |             |                                              |
+| [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | handed-off | Codex       |                                              |
+| [R-063](#r-063) | Second measures: purchasing power parity, share of income                        | P3  | open       |             |                                              |
+| [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | open       |             |                                              |
+| [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
 
 Next free ID: **R-066**.
 
@@ -974,6 +974,10 @@ P1 · Suited to: Claude Code (code) · Origin: [review of 2026-12-09](REVIEW-202
 - **Scope:** apply the break check to annual endpoints; tests for Greece 1943→1944 and 1944→1943 and a break with no
   gap year.
 - **Acceptance:** S2, S3.
+
+**Done 2026-12-09 by Claude Code** (commit `R-065: …`): `priceRatio` now checks for a break at the later end of every
+conversion, annual or monthly. Test in `inflation.test.ts`; no shipped result changes, since every shipped break has a
+missing year before it. The Greek case comes with R-018's data.
 
 ## Ideas (post-v1)
 
