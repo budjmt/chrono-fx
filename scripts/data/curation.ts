@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
-import { book, citeText, factbook, read, wiki, type Citation } from './cite.js';
+import { book, BOOKS, citeText, factbook, read, wiki, type Citation } from './cite.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
 type Point = { value: number; source: string; tier: Tier; note?: string };
@@ -2136,6 +2136,127 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			cite: wiki(
 				'South Sudanese pound',
 				'the commercially available exchange rate was SSP 2290.94 for US$1, and the parallel exchange rate was SSP 4850 for US$1.'
+			)
+		},
+		// R-004 (2026-12-09). The official annual averages (WDI PA.NUS.FCRF) are unchanged and agree
+		// with WDI's November 2026 release to the shipped precision; only their rating falls, A → C.
+		// Nigeria: multiple windows and restricted FX access from 2015 until the unification of
+		// 14 June 2023. The 2023 average is mostly before it (NAFEX N465, parallel N763 in May).
+		{
+			ids: ['NGN'],
+			from: 2016,
+			to: 2017,
+			cite: book(
+				'imf-cr-17-80',
+				7,
+				'the parallel-interbank exchange rate premium has averaged about 50 percent'
+			)
+		},
+		{
+			ids: ['NGN'],
+			from: 2018,
+			to: 2019,
+			cite: book('imf-cr-19-92', 18, [
+				'the presence of FX restrictions and the multiplicity of exchange rates at which transactions occur',
+				'Removing these restrictions would help eliminate the parallel market premium'
+			])
+		},
+		{
+			ids: ['NGN'],
+			from: 2020,
+			to: 2020,
+			cite: book(
+				'imf-cr-21-33',
+				8,
+				'purchases in the parallel market, where premiums relative to the official exchange rate have ranged between 13-31 percent since April'
+			)
+		},
+		{
+			ids: ['NGN'],
+			from: 2021,
+			to: 2021,
+			cite: book(
+				'imf-cr-22-33',
+				7,
+				'The premiums in the parallel market and the Bureau de Change (BDCs) exchange rates have stayed elevated and widened further'
+			)
+		},
+		{
+			ids: ['NGN'],
+			from: 2022,
+			to: 2022,
+			cite: book(
+				'imf-cr-23-93',
+				9,
+				'Long-standing administrative FX restrictions, including for imports of necessities, the system of multiple exchange rate windows at the CBN, and limited flexibility in the I&E rate continue.'
+			)
+		},
+		{
+			ids: ['NGN'],
+			from: 2023,
+			to: 2023,
+			cite: {
+				citation: `${BOOKS['wb-nigeria-2023-06'].citation}, p. xii`,
+				url: BOOKS['wb-nigeria-2023-06'].url,
+				quote:
+					'the Nigerian Autonomous FX Rate Fixing (NAFEX) rate stood at N465 per US dollar in May 2023, while the parallel market rate was N763 per US dollar',
+				book: 'wb-nigeria-2023-06',
+				page: 13
+			}
+		},
+		// Argentina: controls from 1 September 2019, tightened in 2020–21. 2019 stays A: eight of its
+		// twelve months were a free float, and no premium for the year is documented.
+		{
+			ids: ['ARS'],
+			from: 2020,
+			to: 2021,
+			cite: book(
+				'imf-cr-22-92',
+				69,
+				'the crisis led to the reestablishment of capital controls in August 2019 and their strengthening during 2020-21'
+			)
+		},
+		// South Sudan: premium about 120% in mid-2018, over 200% in March 2021; the rates converged
+		// from mid-August 2021 and the official rate gave way to a market reference rate. 2022–23,
+		// with the premium below 5% on average (IMF CR 24/160, p. 8), stay A.
+		{
+			ids: ['SSP'],
+			from: 2018,
+			to: 2019,
+			cite: book('imf-cr-19-153', 31, [
+				'The gap between the official (indicative) rate and the parallel market rate remains high',
+				'the premium peaked at about 120 percent in mid-2018'
+			])
+		},
+		{
+			ids: ['SSP'],
+			from: 2020,
+			to: 2021,
+			cite: book('imf-cr-21-246', 5, [
+				'the exchange rate in the parallel market was about 618 SSP/US$, compared to an official exchange rate of about 184 SSP/US$, a premium of over 200 percent',
+				'These reforms have led to convergence of the different exchange rates in the market since mid-August.'
+			])
+		},
+		// Ethiopia: IMF CR 25/189's figure 1 has the monthly premium about 15–40% in 2016–17, under
+		// about 15% before; CR 20/29 (p. 56) gives 10.5% in July 2018 and 36.7% in June 2019. Fiscal-year
+		// averages (July–June) from CR 25/188. 2008–10 are left for a dated comparison (R-004).
+		{
+			ids: ['ETB'],
+			from: 2016,
+			to: 2020,
+			cite: book('imf-cr-25-189', 4, [
+				'the parallel market premium increased steadily from early 2013 to mid-2022',
+				'This widening coincided with acute FX shortages and FX controls.'
+			])
+		},
+		{
+			ids: ['ETB'],
+			from: 2021,
+			to: 2023,
+			cite: book(
+				'imf-cr-25-188',
+				65,
+				'The average parallel market premium rose to 101 percent in 2023/24, up from 78 percent in 2022/23 and 32 percent in 2021/22.'
 			)
 		},
 		{

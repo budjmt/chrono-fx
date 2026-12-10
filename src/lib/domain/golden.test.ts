@@ -2065,3 +2065,61 @@ describe('golden: a labourer’s day in England, 1342–1350 (M5)', () => {
 		expect(litres).toBeLessThan(7);
 	});
 });
+
+describe('golden: exchange controls after 1998 (R-004, 2026-12-09)', () => {
+	type Series = {
+		start: number;
+		values: (number | null)[];
+		segments: [number, number, number, string, number?][];
+	};
+	const fx = (id: string) => history.fx[id] as unknown as Series;
+	const at = (s: Series, y: number) => s.values[y - s.start];
+	const segAt = (s: Series, y: number) => s.segments.find((g) => g[0] <= y && y <= g[1])!;
+	const noteAt = (s: Series, y: number) => {
+		const n = segAt(s, y)[4];
+		return n === undefined ? undefined : history.notes?.[n];
+	};
+
+	it('keeps the official averages (WDI) and rates them C, citing the IMF or World Bank', () => {
+		// WDI PA.NUS.FCRF, release of 2026-11-11, local units per US dollar.
+		const official: [string, number, number][] = [
+			['NGN', 2016, 253.492],
+			['NGN', 2023, 645.194],
+			['ARS', 2020, 70.5392],
+			['ARS', 2021, 94.9907],
+			['SSP', 2018, 141.386],
+			['SSP', 2021, 306.355],
+			['ETB', 2016, 21.7315],
+			['ETB', 2023, 54.6009]
+		];
+		for (const [id, y, v] of official) near(at(fx(id), y)!, v, 1e-6);
+		const spans: [string, number, number][] = [
+			['NGN', 2016, 2023],
+			['ARS', 2020, 2021],
+			['SSP', 2018, 2021],
+			['ETB', 2016, 2023]
+		];
+		for (const [id, from, to] of spans)
+			for (let y = from; y <= to; y++) {
+				expect(segAt(fx(id), y)[3], `${id} ${y}`).toBe('C');
+				expect(noteAt(fx(id), y), `${id} ${y}`).toMatch(
+					/^Official rate under exchange controls.*(International Monetary Fund|World Bank)/
+				);
+			}
+	});
+
+	it('leaves the years either side alone', () => {
+		// Argentina's controls began on 1 September 2019; South Sudan's rates converged in
+		// August 2021 and its premium averaged under 5% to the end of 2023.
+		for (const [id, y] of [
+			['NGN', 2015],
+			['ARS', 2019],
+			['SSP', 2022],
+			['SSP', 2023],
+			['ETB', 2015]
+		] as const) {
+			expect(segAt(fx(id), y)[3], `${id} ${y}`).toBe('A');
+			expect(noteAt(fx(id), y), `${id} ${y}`).toBeUndefined();
+		}
+	});
+});

@@ -231,6 +231,85 @@ export const BOOKS = {
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
 	},
+	// Exchange controls after 1998 (R-004). imf.org refuses scripted downloads: save these by hand
+	// from the URLs into .cache/books/. Each offset is for the staff report, whose pages are cited.
+	'imf-cr-17-80': {
+		citation:
+			'International Monetary Fund, Nigeria: 2017 Article IV Consultation (IMF Country Report No. 17/80)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2017/cr1780.pdf',
+		file: '.cache/books/imf-cr-17-80.pdf',
+		offset: 5
+	},
+	'imf-cr-19-92': {
+		citation:
+			'International Monetary Fund, Nigeria: 2019 Article IV Consultation (IMF Country Report No. 19/92)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2019/1ngaea2019001.pdf',
+		file: '.cache/books/imf-cr-19-92.pdf',
+		offset: 5
+	},
+	'imf-cr-21-33': {
+		citation:
+			'International Monetary Fund, Nigeria: 2020 Article IV Consultation (IMF Country Report No. 21/33)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2021/english/1ngaea2021001.pdf',
+		file: '.cache/books/imf-cr-21-33.pdf',
+		offset: 4
+	},
+	'imf-cr-22-33': {
+		citation:
+			'International Monetary Fund, Nigeria: 2021 Article IV Consultation (IMF Country Report No. 22/33)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2022/english/1ngaea2022001.pdf',
+		file: '.cache/books/imf-cr-22-33.pdf',
+		offset: 4
+	},
+	'imf-cr-23-93': {
+		citation:
+			'International Monetary Fund, Nigeria: 2022 Article IV Consultation (IMF Country Report No. 23/93)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2023/english/1ngaea2023001.pdf',
+		file: '.cache/books/imf-cr-23-93.pdf',
+		offset: 4
+	},
+	// Printed in roman numerals at the front: cited by its PDF page.
+	'wb-nigeria-2023-06': {
+		citation: 'World Bank, Nigeria Development Update, June 2023: Seizing the opportunity',
+		url: 'https://documents1.worldbank.org/curated/en/099062623065078024/pdf/P17990608d087c05f0868f041fca331108b.pdf',
+		file: '.cache/books/wb-nigeria-development-update-2023-06.pdf',
+		offset: 0
+	},
+	'imf-cr-22-92': {
+		citation:
+			'International Monetary Fund, Argentina: Staff Report for the 2022 Article IV Consultation and Request for an Extended Arrangement (IMF Country Report No. 22/92)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2022/english/1argea2022001.pdf',
+		file: '.cache/books/imf-cr-22-92.pdf',
+		offset: 5
+	},
+	'imf-cr-19-153': {
+		citation:
+			'International Monetary Fund, Republic of South Sudan: 2019 Article IV Consultation (IMF Country Report No. 19/153)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2019/1ssdea2019001.pdf',
+		file: '.cache/books/imf-cr-19-153.pdf',
+		offset: 5
+	},
+	'imf-cr-21-246': {
+		citation:
+			'International Monetary Fund, Republic of South Sudan: First Review under the Staff-Monitored Program (IMF Country Report No. 21/246)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2021/english/1ssdea2021002.pdf',
+		file: '.cache/books/imf-cr-21-246.pdf',
+		offset: 3
+	},
+	'imf-cr-25-189': {
+		citation:
+			'International Monetary Fund, The Federal Democratic Republic of Ethiopia: Selected Issues (IMF Country Report No. 25/189)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2025/english/1ethea2025003-source-pdf.pdf',
+		file: '.cache/books/imf-cr-25-189.pdf',
+		offset: 1
+	},
+	'imf-cr-25-188': {
+		citation:
+			'International Monetary Fund, The Federal Democratic Republic of Ethiopia: 2025 Article IV Consultation (IMF Country Report No. 25/188)',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2025/english/1ethea2025002-source-pdf.pdf',
+		file: '.cache/books/imf-cr-25-188.pdf',
+		offset: 5
+	},
 	'fed-bms-1914-1941': {
 		citation:
 			'Board of Governors of the Federal Reserve System, Banking and Monetary Statistics, 1914–1941',

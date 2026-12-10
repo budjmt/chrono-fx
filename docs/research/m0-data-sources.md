@@ -472,6 +472,34 @@ The extreme one-year moves rated D as unexplained (data-backlog.md §3). The bui
     The League's yearbooks have no cost-of-living or wholesale series for Cuba, Siam, Venezuela or the Philippines in these years,
     and its Colombian index starts in 1923.
 
+### Exchange controls after 1998: Nigeria, Argentina, South Sudan, Ethiopia (2026-12-09, R-004)
+
+Official rates for these years were rated A because the parallel-premium data ends in 1998 and no quote covered them
+(data-backlog.md §3). Codex's two handoffs ([R-004](investigations/R-004-exchange-controls-after-1998/HANDOFF.md),
+[South Sudan and Ethiopia](investigations/R-004-exchange-controls-after-1998/SSP-ETB-HANDOFF.md)) were checked by Claude
+Code against the PDFs themselves (imf.org refuses scripted downloads; copies were saved by hand into `.cache/books/`).
+
+- **Values unchanged.** The shipped annual averages are WDI PA.NUS.FCRF and agree with its 2026-11-11 release to the shipped
+  precision (largest difference 0.0003, NGN 2018). Only the rating changes, A → C, through `EXCHANGE_CONTROLS` and its
+  standard note. 22 currency-years; no monthly observations fall in them.
+- **Nigeria 2016–23.** IMF CR 17/80 p. 7 (premium "averaged about 50 percent", early 2017); CR 19/92 p. 18 (FX restrictions
+  and multiple rates, 2018); CR 21/33 p. 8 (premiums of 13–31% from April 2020); CR 22/33 p. 7 (premiums "widened further"
+  after BDC supply stopped in July 2021); CR 23/93 p. 9 (restrictions and multiple windows, 2022); World Bank _Nigeria
+  Development Update_ June 2023, p. xii (NAFEX N465, parallel N763 in May 2023). The 14 June 2023 unification falls inside
+  2023, whose average is mostly before it.
+- **Argentina 2020–21.** IMF CR 22/92 p. 69: "the reestablishment of capital controls in August 2019 and their strengthening
+  during 2020-21". **2019 stays A**, a departure from the handoff: controls began on 1 September (BCRA Communication A 6770),
+  so eight of the year's months were a free float, and no source gives a premium for 2019.
+- **South Sudan 2018–21.** IMF CR 19/153 p. 31 (premium "peaked at about 120 percent in mid-2018"; the gap "remains high",
+  May 2019); CR 21/246 p. 5 (618 against 184 SSP/US$ on 30 March 2021; convergence "since mid-August" 2021). 2022–23 stay
+  A: the premium averaged "below 5 percent during August 2021-December 2023" (CR 24/160 p. 8).
+- **Ethiopia 2016–23.** IMF CR 25/189 p. 4 and fig. 1: the premium "increased steadily from early 2013 to mid-2022", about
+  15–40% in 2016–17 (read from the chart) and under about 15% before; CR 20/29 p. 56: 10.5% in July 2018, 36.7% in June
+  2019; CR 25/188 p. 65: fiscal-year averages of 32%, 78% and 101% in 2021/22–2023/24. 2008–10 (10% by March 2008, CR
+  08/264) are left for a dated comparison.
+- **Rule:** grade a year C only where a dated source shows the premium or the restriction in force for most of it; a reform
+  inside the year is described in the entry's comment, not the note.
+
 ### How each source reports units (found while building M2)
 
 `scripts/data/build-history.ts` stores every exchange rate in the currency actually in use that year. The sources follow different conventions, and each one breaks its own:

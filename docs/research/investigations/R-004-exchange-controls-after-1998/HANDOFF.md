@@ -21,3 +21,16 @@
   handling. Do not infer yearly informal-market bands from a single dated observation.
 
 Remaining countries can proceed independently. [South Sudan and Ethiopia prompt](DEEP-RESEARCH-PROMPT-SOUTH-SUDAN-ETHIOPIA.md)
+
+## Integration status (Claude Code, 2026-12-09)
+
+Integrated with the South Sudan and Ethiopia packet, quotes re-read from the PDFs. Departures from this handoff:
+
+- **ARS 2019 not downgraded.** Controls began on 1 September 2019, eight months of the year were a free float, and
+  no source gives a 2019 premium. Reopen with a dated premium for September–December if one is found.
+- **NGN entries grouped by citing report**: 2016–17 (CR 17/80), 2018–19 (CR 19/92), then one per year. The CBN 2019
+  draft table is not cited; the IMF text covers the years.
+- **No per-entry timing note.** `exchangeControl()` gives every entry the same note; NGN 2023's June reform and
+  ARS's September 2019 start are recorded in the code comments and the research notes instead.
+
+Rejected findings: none.

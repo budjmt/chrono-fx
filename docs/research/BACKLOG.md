@@ -41,7 +41,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | handed-off | Codex |                                              |
 | [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | handed-off | Codex |                                              |
 | [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | handed-off | Codex |                                              |
-| [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | handed-off | Codex |                                              |
+| [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | open       |       |                                              |
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | handed-off | Codex |                                              |
 | [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | open       |       |                                              |
 | [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex |                                              |
@@ -170,6 +170,11 @@ Codex filed the [Poland and Hungary pilot handoff](investigations/R-003-controll
 P1 · Suited to: Codex · Origin: [data-backlog §3, "After 1998"](data-backlog.md#3-curated-lists-needing-a-systematic-source)
 
 Codex filed the [partial Nigeria and Argentina handoff](investigations/R-004-exchange-controls-after-1998/HANDOFF.md) on 2026-12-08. Codex filed the [South Sudan and Ethiopia handoff](investigations/R-004-exchange-controls-after-1998/SSP-ETB-HANDOFF.md) on 2026-12-09. The remaining country packets stay open.
+
+**Integrated 2026-12-09 by Claude Code:** Nigeria 2016–23,
+Argentina 2020–21, South Sudan 2018–21 and Ethiopia 2016–23 rated C from IMF and World Bank reports, values
+unchanged (m0-data-sources.md, "Exchange controls after 1998"). Not taken: Argentina 2019 (controls from September
+only; stays A). Still open: Ethiopia 2008–10, and Libya, Uzbekistan, Turkmenistan and Eritrea.
 
 - **Question:** After 1998 the premium data ends, and only quoted entries rate an official rate C. Not covered
   for lack of a quote: Argentina 2019–21, Nigeria 2016–23, South Sudan 2018–23, Ethiopia before 2024, and the

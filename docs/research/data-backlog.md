@@ -39,8 +39,10 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   - **After 1998:** the premium data ends; only the quoted list covers later episodes. Added 2026-12-04:
     Argentina 2012–15 and 2022–23, Burma 2022–25, Libya 2020, Uzbekistan 2017, Turkmenistan 2021–25, South Sudan
     2024, Burundi, Eritrea and Malawi 2025, and Afghanistan 1955–79. Each covers only the years its quote
-    supports. **Not covered, for lack of a quote:** Argentina 2019–21, Nigeria 2016–23, South Sudan 2018–23,
-    Ethiopia before 2024, and earlier years for Libya, Uzbekistan, Turkmenistan and Eritrea. Iran, Lebanon, Syria, Sudan
+    supports. Added 2026-12-09 from IMF and World Bank reports (R-004; m0-data-sources.md): Nigeria 2016–23,
+    Argentina 2020–21, South Sudan 2018–21, Ethiopia 2016–23. **Not covered:** Argentina 2019 (controls from
+    September only), Ethiopia 2008–10 (a premium in 2008, needs a dated comparison), and earlier years for Libya,
+    Uzbekistan, Turkmenistan and Eritrea, for lack of a quote. Iran, Lebanon, Syria, Sudan
     and Yemen now use the World Bank's alternative factor (`DEC_YEARS`).
   - **Not in the premium data:** the Soviet bloc (beyond the quoted entries), Iran before 1999 (no
     official-rate match), the Reichsmark 1934–48.
