@@ -1206,15 +1206,28 @@ export const FX_PEGS: {
 		)
 	},
 	{
+		// R-014: the BIS's dated official rates, not Wikipedia's list of pegs, which has 143.25 from
+		// March 1947 where the BIS has 286.50 at the end of that month.
 		id: 'BGO',
 		to: 'USD',
 		ratio: 286.5,
-		years: [1946, 1946],
+		years: [1946, 1947],
 		tier: 'C',
-		note: 'Derived from a fixed rate. The lev was 286.50 to the dollar from December 1945.',
-		cite: wiki(
-			'Bulgarian lev',
-			'A series of pegs to the U.S. dollar followed: 120 leva = 1 dollar in October 1945, 286.50 leva in December 1945 and 143.25 leva in March 1947.'
+		note: 'The official rate, 286.50 leva to the dollar at the end of December 1945 and of March 1947 (the Bank for International Settlements’ table of official rates). The currency couldn’t be freely exchanged, so it says little about what money was worth.',
+		cite: book('frb-1947-10', 1238, ['OFFICIAL ALTERATIONS IN EXCHANGE RATES', 'Leva', '286.50'])
+	},
+	{
+		// R-014: fixed on 11 July 1947 (BIS); the lek of 1947 is the new unit of that reform.
+		id: 'ALK',
+		to: 'USD',
+		ratio: 50,
+		years: [1947, 1948],
+		tier: 'C',
+		note: 'The official rate, 50 lekë to the dollar, fixed in the reform of July 1947. The currency couldn’t be freely exchanged, so it says little about what money was worth.',
+		cite: book(
+			'bank-of-albania-history',
+			88,
+			'Kursi i këmbimit të valutave të huaja në lekë u caktua për 1 dollar amerikan 50 lekë'
 		)
 	},
 	{

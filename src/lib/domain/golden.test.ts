@@ -2194,3 +2194,24 @@ describe('golden: what kind of rate the UN gives for Czechoslovakia and North Ko
 		expect(noteAt('KPW', 1971).note).toMatch(/^The official rate/);
 	});
 });
+
+describe('golden: Albania and Bulgaria after the war (R-014, 2026-12-09)', () => {
+	it('gives the lek its July 1947 rate in 1947–48, and none in 1946', () => {
+		for (const y of [1947, 1948, 1949]) {
+			const r = run(1000, 'ALK', y, 'USD', y, 'cti');
+			expect(amount(r)).toBeCloseTo(20, 6);
+			expect(r).toMatchObject({ ok: true, tier: 'C' });
+		}
+		expect(history.fx['ALK']!.values[1946 - history.fx['ALK']!.start] ?? null).toBeNull();
+	});
+	it('cites the BIS for the lev’s 286.50 in 1946–47', () => {
+		const s = history.fx['BGO']!;
+		for (const y of [1946, 1947]) {
+			const seg = s.segments.find(([from, to]) => from <= y && y <= to)!;
+			expect(s.values[y - s.start]).toBe(286.5);
+			expect(history.notes?.[seg[4]!]).toMatch(
+				/end of December 1945 and of March 1947.*Federal Reserve Bulletin/
+			);
+		}
+	});
+});

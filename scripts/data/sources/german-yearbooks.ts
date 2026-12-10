@@ -41,7 +41,7 @@ const RATES: {
 		years: [1949, 1952],
 		perUsd: 286.5,
 		source: 'stjb-ddr-1957',
-		what: 'The official rate, about 286.50 leva to the dollar until the reform of May 1952 (p. 531).'
+		what: 'The official rate, derived: 1.17 marks to 100 leva from March 1949 (p. 531), at 3.33 marks to the dollar (p. 532), is about 285 leva, so the 286.50 of 1946–48 is kept until the reform of May 1952.'
 	},
 	{
 		id: 'BGM',
@@ -175,7 +175,7 @@ const RATES: {
 		years: [1949, 1965],
 		perUsd: 50,
 		source: 'stjb-ddr-1957',
-		what: 'The official rate, 50 lekë to the dollar from March 1949 (p. 531, and the same in the editions of 1959 and 1962).'
+		what: 'The official rate, 50 lekë to the dollar as fixed in July 1947, derived: 6.67 marks to 100 lekë from March 1949 and 4.44 from November 1953 (p. 531), at 3.33 and then 2.22 marks to the dollar (p. 532). The same in the editions of 1959 and 1962.'
 	},
 	{
 		id: 'ALL',

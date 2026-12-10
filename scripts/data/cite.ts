@@ -238,6 +238,20 @@ export const BOOKS = {
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
 	},
+	// Albania and Bulgaria after the war (R-014).
+	'bank-of-albania-history': {
+		citation: 'Bank of Albania, Historia e Bankës Qendrore në Shqipëri (2003)',
+		url: 'https://www.bankofalbania.org/rc/doc/Historia_e_Bankes_Qendrore_ne_Shqiperi_2047_1_6451.pdf',
+		file: '.cache/books/bank-of-albania-history.pdf',
+		offset: 0
+	},
+	'frb-1947-10': {
+		citation:
+			'Federal Reserve Bulletin, October 1947 (the Bank for International Settlements’ annual report)',
+		url: 'https://fraser.stlouisfed.org/files/docs/publications/FRB/1940s/frb_101947.pdf',
+		file: '.cache/books/frb-1947-10.pdf',
+		offset: -1196
+	},
 	// Czechoslovakia's rates by kind, 1970–90 (R-010).
 	'wb-czechoslovakia-1991': {
 		citation:

@@ -500,6 +500,24 @@ Code against the PDFs themselves (imf.org refuses scripted downloads; copies wer
 - **Rule:** grade a year C only where a dated source shows the premium or the restriction in force for most of it; a reform
   inside the year is described in the entry's comment, not the note.
 
+### What kind of rate: Czechoslovakia, North Korea, Albania, Bulgaria (2026-12-09, R-010, R-014)
+
+- **Czechoslovakia 1970–89** (`UN_FILLS`, un-ama.ts): the UN's figures are the commercial rate in every year, matching
+  World Bank, _Czechoslovakia: Transition to a Market Economy_ (1991), table 3.5 (p. 151): 27.00 in 1970–71, 14.10 in
+  1979, 15.05 in 1989, against an official rate of 7.20 to 5.32. The official rate was "used for statistical purposes",
+  the commercial one "for all merchandise and many services transactions" (p. 54). Rates unified at 17 on 8 January 1990. Tier C kept: the parallel rate was 1.5 to 3 times the commercial one (table 3.5).
+- **North Korea 1970:** the UN's 2.57 is the noncommercial rate for dealings with capitalist countries; the nominal
+  rate was 1.20 (Nautilus Institute, DPRK Briefing Book).
+- **Albania 1947–48:** 50 lekë to the dollar from the reform of July 1947 (Bank of Albania, _Historia e Bankës
+  Qendrore_, p. 88; the BIS dates it 11 July), tier C. 1946 stays empty: its unit was the frang of July 1946, and the
+  catalog's start year waits on a decision (R-014 with R-024).
+- **Bulgaria 1946–47:** 286.50 at the end of December 1945 and of March 1947 (the BIS's table of official rates,
+  _Federal Reserve Bulletin_, October 1947, p. 1238), replacing Wikipedia's list of pegs, which has 143.25 from March 1947.
+- **The East German yearbook of 1957** gives parities against its mark and the rouble (p. 531) and the dollar at 3.33
+  marks to October 1953, then 2.22 (p. 532); it prints no dollar rate for other countries. The ALK and BGO notes for
+  1949 on now say their dollar rates are derived that way (about 285 leva for Bulgaria's 1.17 marks per 100 leva, so
+  the 286.50 of 1946–48 is kept).
+
 ### How each source reports units (found while building M2)
 
 `scripts/data/build-history.ts` stores every exchange rate in the currency actually in use that year. The sources follow different conventions, and each one breaks its own:

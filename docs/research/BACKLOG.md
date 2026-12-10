@@ -333,6 +333,13 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Still missing"](data-backl
 
 P2 · Suited to: Codex · Origin: as R-013
 
+**Integrated in part 2026-12-09 by Claude Code** (commit `R-014: …`): ALK 1947–48 = 50 at C (Bank of Albania p. 88);
+BGO 1946–47 cite the BIS table in the October 1947 _Federal Reserve Bulletin_ (p. 1238) instead of Wikipedia; the ALK
+and BGO notes from 1949 now say their dollar rates are derived from the East German yearbook's mark parities (pp.
+531–532), which print no dollar rate for either. ALK 1946 stays empty. Waiting on the user: the catalog's ALK start
+year (1946 or 1947, with R-024). Open: the 1945 SEEMHN label, the 1948 clearing footnote, and dated Bulgarian
+schedules.
+
 - **Question:** Annual rates are missing for Albania 1946–48, Germany 1945–48, Bulgaria 1945, Hungary 1942–46 (the
   pengő), Paraguay 1943–45 and Mauritius 1934–47; and 1946–49 overall covers only 26–62 currencies. Fill these, and
   list the other currencies still without a rate in 1946–49 with the most promising source for each.
