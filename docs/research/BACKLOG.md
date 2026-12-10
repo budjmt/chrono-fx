@@ -77,7 +77,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex       |                                              |
 | [R-038](#r-038) | The Japanese ryō                                                                 | P2  | handed-off | Codex       |                                              |
 | [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | handed-off | Codex       |                                              |
-| [R-040](#r-040) | The pound Scots                                                                  | P2  | handed-off | Codex       |                                              |
+| [R-040](#r-040) | The pound Scots                                                                  | P2  | open       |             |                                              |
 | [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | handed-off | Codex       |                                              |
 | [R-042](#r-042) | The Mughal rupee                                                                 | P3  | handed-off | Codex       |                                              |
 | [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | handed-off | Codex       |                                              |
@@ -640,6 +640,10 @@ Codex checked the [Deep Research report](investigations/R-037-early-exchange-and
 
 P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §6, item 4](deep-history-backlog.md#6-order-of-work); §3 table
 
+**Reviewed 2026-12-09 by Claude Code** ([review](REVIEW-2026-12-09.md#early-modern-currencies)): deep-history-backlog
+§3 now calls 1 yen = 1 ryō a legal ratio for accounts, since old coins were redeemed at their own prices (commit
+`R-040: …`). Whether to add a ryō link waits on the user (recommended: not yet).
+
 - **Question:** The ryō links to the yen at 1:1 (New Currency Act, 1871), a legal link worth having. But
   Allen–Unger's "Osaka Ryo" of 12.9 g in 1600 can't be grams of silver a ryō, against Wikipedia's official 50 monme
   (about 187 g). What is Allen–Unger's unit, and what is the ryō's silver (or gold) content by period, 1601–1871?
@@ -663,6 +667,11 @@ P3 · Suited to: Codex · Origin: [deep-history-backlog §6, item 4](deep-histor
 ### R-040 · The pound Scots
 
 P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §3](deep-history-backlog.md#3-parallel-chains-after-the-spine)
+
+**Integrated in part 2026-12-09 by Claude Code** (commit `R-040: …`): deep-history-backlog §3 no longer calls 12:1
+an exact legal ratio from the Act of Union; it is the convention of 1603 carried on (Murray 2002, BNJ 72 p. 116), tier
+B. Gibson and Smout's fiars are already in sterling, so they are no independent check. The 1706–08 Scottish prices,
+reuse terms and a catalog start date stay open.
 
 - **Question:** The pound Scots joins sterling at 12:1 at the Act of Union (1707), an exact legal ratio. Gather what
   a catalog entry needs: the quoted ratio, its silver by period, the years of use, and prices (Gibson and Smout,
