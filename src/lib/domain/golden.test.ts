@@ -2157,3 +2157,14 @@ describe('golden: the Shanghai tael from 1857 (R-039, 2026-12-09)', () => {
 		expect(history.notes?.[seg[4]!]).toMatch(/reckoned from 1857.*上海通志/);
 	});
 });
+
+describe('golden: the Bahraini dinar in 1965 (R-062, 2026-12-09)', () => {
+	it('is a tenth of the Gulf rupee’s rate, at B', () => {
+		const s = history.fx['BHD']!;
+		expect(s.start).toBe(1965);
+		expect(s.values[0]).toBeCloseTo(0.476191, 5);
+		const seg = s.segments.find(([from, to]) => from <= 1965 && 1965 <= to)!;
+		expect(seg[3]).toBe('B');
+		expect(history.notes?.[seg[4]!]).toMatch(/10 rupees to the dinar on 16 October 1965/);
+	});
+});

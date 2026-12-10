@@ -231,6 +231,14 @@ export const BOOKS = {
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
 	},
+	// The Bundesbank's notes on each currency in its exchange-rate statistics (R-062, R-024). Revised
+	// from time to time, so pages can move: this copy is of 2025-11-05. Cited by PDF page.
+	'bundesbank-metadata': {
+		citation: 'Deutsche Bundesbank, Metadata on the Exchange rate statistics (2025)',
+		url: 'https://www.bundesbank.de/resource/blob/710190/2df8b7d11fede7eb7ec63b1fd9ee86ec/472B63F073F071307366337C94F8C870/metadaten-en-data.pdf',
+		file: '.cache/books/bundesbank-metadata.pdf',
+		offset: 0
+	},
 	// Shanghai's gazetteer (R-039); cited by PDF page.
 	'shanghai-gazetteer': {
 		citation: '上海通志 (Shanghai Gazetteer), Shanghai Municipal People’s Government, chapter 16',

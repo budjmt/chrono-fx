@@ -1963,6 +1963,19 @@ export const FX_PEGS: {
 			url: 'https://liganda.ch/ligmohi/BA_ccyunit.html',
 			quote: '15.07.1994 Fixed German Mark at 1 : 100'
 		}
+	},
+	{
+		// R-062: its first months, after the Gulf rupee's peg above.
+		id: 'BHD',
+		to: 'X-GUR',
+		ratio: 1 / 10,
+		years: [1965, 1965],
+		note: 'Derived from a fixed rate. The dinar replaced the Gulf rupee at 10 rupees to the dinar on 16 October 1965; the rate is the rupee’s, a tenth of it.',
+		cite: book(
+			'bundesbank-metadata',
+			21,
+			'Conversion rate 10 Gulf rupees = 1 Bahraini dinar; with effect from 16 October 1965'
+		)
 	}
 ];
 

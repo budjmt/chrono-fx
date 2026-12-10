@@ -982,6 +982,11 @@ P2 · Suited to: Codex · Origin: [currency-audit-report.md, "Sample values", "U
 
 Codex replayed all 38 sample pins on 2026-12-08. Five lack a rate in the current app and the other 33 return a value. See the [first-pass handoff](investigations/R-062-uncertain-sample-values/HANDOFF.md) for source checks on the five and further verification scope.
 
+**Integrated in part 2026-12-09 by Claude Code** (commit `R-062: …`): BHD 1965 = 0.476191 per US dollar at B, a
+tenth of the Gulf rupee's rate, from 16 October 1965 (Bundesbank currency metadata, PDF p. 21, registered as
+`bundesbank-metadata`). Waiting on the user: SUR 1991 (recommended: auction mean 59.01 at D) and DKK 1873–74
+(recommended: 2 × `X-DKR` at C).
+
 - **Question:** The audit of 2026-12-06 left 38 sample values uncertain (a parity, peg or partial series might give a
   rate, or the app defers the currency). Data has been rebuilt since. Re-check each against the current
   `history.json` and settle it: a rate exists and is right, a rate exists and is wrong, or a documented rate is
