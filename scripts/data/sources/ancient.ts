@@ -2068,8 +2068,8 @@ function byzantine(
 ): AncientAnchor {
 	const [from, to] = years;
 	return {
-		year: Math.floor((from + to) / 2),
-		span: Math.ceil((to - from) / 2),
+		year: (from + to) / 2,
+		span: (to - from) / 2,
 		value,
 		tier,
 		source: 'morrisson-cheynet-2002',
@@ -2083,7 +2083,7 @@ const byzantineWheat = (): AncientAnchor =>
 		[800, 1070],
 		(12 * MODIOS_LITRES) / 100,
 		'C',
-		`Wheat in Constantinople, 800–1070: 12 modioi of ${MODIOS_LITRES} litres to the gold coin, ${((12 * MODIOS_LITRES) / 100).toFixed(2)} hectolitres.`,
+		`Wheat in Constantinople, 800–1070, at its usual price: 12 sea modioi (modios thalassios) of ${MODIOS_LITRES} litres to the gold coin, ${((12 * MODIOS_LITRES) / 100).toFixed(2)} hectolitres. Prices in dearth, and other modioi, differed.`,
 		BYZANTINE_WHEAT_CITES
 	);
 

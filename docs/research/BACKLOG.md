@@ -87,7 +87,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | open       |             |                                              |
 | [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | handed-off | Codex       |                                              |
 | [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | handed-off | Codex       |                                              |
-| [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | handed-off | Codex       |                                              |
+| [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | open       |             |                                              |
 | [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | handed-off | Codex       |                                              |
 | [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex       |                                              |
 | [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | handed-off | Codex       |                                              |
@@ -817,6 +817,12 @@ Codex checked the [Deep Research return](investigations/R-049-antoninianus-egypt
 Codex filed the [handoff](investigations/R-050-byzantine-merovingian-evidence/HANDOFF.md) on 2026-12-09. The printed inventory contains 101 records. Merovingian gold, stavraton and Byzantine wage remain open.
 
 P3 · Suited to: Codex · Origin: [deep-history-backlog §2.5, §6](deep-history-backlog.md#25-late-roman-and-early-byzantine-gold-309c-700); [m5/byzantine-gold.md](m5/byzantine-gold.md)
+
+**Integrated in part 2026-12-09 by Claude Code** (commit `R-050: …`): the 800–1070 wheat note now calls the price
+the usual one and the measure the sea modios (modios thalassios, Morrisson and Cheynet p. 817), and says prices in
+dearth and other modioi differed. Values, tiers and refusals unchanged. Zuckerman's reading (the older grain modios
+was the annonikos, two-thirds of the thalassios) stays a recorded alternative. Open: Merovingian gold, the stavraton
+and Byzantine gold wages.
 
 - **Question:** Merovingian gold (solidus and tremissis, 5th–7th century) by period; Morrisson and Cheynet's ~25
   single-year wheat prices (Table 5): which are usable as points; the stavraton's fineness (1367–1453); a Byzantine
