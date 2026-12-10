@@ -1300,6 +1300,11 @@ describe('golden: the Frankish denier (M5)', () => {
 		near(grams(794), 1.7 * 0.928, 1e-4); // the heavy denier, 793/4
 		near(grams(813), 1.7 * 0.928, 1e-4); // still Charlemagne's
 		near(grams(814), 1.7 * 0.923, 1e-4); // Louis the Pious
+		near(grams(817), 1.7 * 0.923, 1e-4);
+		near(grams(818), 1.8 * 0.933, 1e-4); // his reform of 818–822 (R-045)
+		near(grams(821), 1.8 * 0.933, 1e-4);
+		expect(run(1, 'X-XFD', 819, 'XAG', 819, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		near(grams(822), 1.7 * 0.838, 1e-4); // class III
 		near(grams(863), 1.7 * 0.666, 1e-4); // before Pîtres
 		near(grams(864), 1.7 * 0.942, 1e-4); // after Pîtres
 		expect(run(1, 'X-XFD', 863, 'XAG', 863, 'cti')).toMatchObject({ ok: true, tier: 'D' });

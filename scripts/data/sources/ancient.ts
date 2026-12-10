@@ -1225,9 +1225,16 @@ const DENIER_STANDARDS: Standard[] = [
 		HEAVY,
 		book(DEVROEY, 188, 'cl. 3 793/4-812/4 92,8')
 	]),
-	denier([814, 821], 1.7, 92.3, 'C', 'Louis the Pious', [
+	denier([814, 817], 1.7, 92.3, 'C', 'Louis the Pious', [
 		book(DEVROEY, 198, 'conservèrent le poids et l’aloi des pièces de Charlemagne'),
 		book(DEVROEY, 188, 'Louis le Pieux cl. 1 814-818 92,3')
+	]),
+	// R-045: the reform of 818–822. Devroey's 1.8 g is a nominal weight he hedges ("peut-être"), so C;
+	// 822 stays with class III, which his Table 2 starts in 822.
+	denier([818, 821], 1.8, 93.3, 'C', 'Louis the Pious’s reformed denier (818), perhaps heavier', [
+		book(DEVROEY, 183, '818-822 réforme : denier lourd 1,8 g'),
+		book(DEVROEY, 198, 'la masse du denier a peut-être été portée à 1,8 g'),
+		book(DEVROEY, 188, 'cl. 2 818-822 93,3')
 	]),
 	denier([822, 839], 1.7, 83.8, 'C', 'Louis the Pious after 822', [
 		book(DEVROEY, 188, 'cl. 3 822-840 83,8')

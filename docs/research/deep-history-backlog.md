@@ -182,9 +182,9 @@ denarius_, so the names carry through even where no legal ratio does.
       done 2026-12-06 (`X-XFD`, 675–877, `sources/ancient.ts`; research in `m5/frankish.md`). Each period's
       weight × its assayed fineness from Devroey, _RBN_ 161 (2015; free PDF, no licence stated; Table 2, p. 188):
       Merovingian 1.35 g at 40–100% (D), Pepin 1.24 g at 92.0%, Charlemagne before 793/4 1.3 g at 88.1%, after
-      1.7 g at 92.8% (B), Louis 92.3% then 83.8% after 822, Charles the Bald 66.6% before Pîtres (D), 94.2% after
-      (B). Ends 877, where the assays do. Left: Louis's possible 1.8 g of 816/8–822 ("peut-être"), and the 10th
-      century's decline.
+      1.7 g at 92.8% (B), Louis 92.3%, then his reformed denier of 818–821 at a nominal 1.8 g and 93.3% (C; Devroey's
+      "peut-être", added 2026-12-10, R-045), then 83.8% from 822, Charles the Bald 66.6% before Pîtres (D), 94.2%
+      after (B). Ends 877, where the assays do. Left: the 10th century's decline.
 - [ ] **Prices:** the Capitulary of Frankfurt (794): done, wheat at 4 deniers a modius of 40–55 l, a point quoted in
       the denier itself (D). Not used, because Byzantium's wheat in gold coins holds 800–1070 and a year takes one
       point: the famine maximum of 806 (6 d.), the free price of 829 (12 d.), the Reims wage of 0.44 d. a day. They

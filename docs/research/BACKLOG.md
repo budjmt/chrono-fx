@@ -936,6 +936,13 @@ the later intervals and price evidence the handoff lists.
 
 Codex filed the [Frankish denier handoff](investigations/R-045-frankish-denier-evidence/HANDOFF.md) on 2026-12-09. Louis the Pious, Nevers and account-law findings are in review. Broad West Frankish and cross-metal work remain open.
 
+**Louis the Pious integrated 2026-12-10 by Claude Code**, after the R-064 fix (commit `R-045: …`): the standard
+splits into class I, 814–817 (1.7 g, 92.3%), and class II, 818–821 (a nominal 1.8 g, 93.3%, C; Devroey 2015, Table 1
+p. 183, Table 2 p. 188 and the hedged p. 198, re-read from the text). Class III still starts in 822, as in Devroey's
+Table 2; the review ledger's 823 had no support. 100 deniers of 818–821 are 167.94 g of silver. **Not integrated:**
+the 1647 parisis rule (the data model has no account notes for `X-XLT`), the Nevers assays (a local issue), and the
+806 and 829 prices (they wait on a gold:silver ratio, R-032).
+
 P3 · Suited to: Codex · Depends on: R-032 (for the prices) · Origin: [deep-history-backlog §2.4](deep-history-backlog.md#24-carolingian-and-frankish-deniers-c-670c-900); [m5/frankish.md](m5/frankish.md)
 
 - **Question:** Louis the Pious's possible 1.8 g of 816/8–822; the 10th century's decline after 877; a quotable
