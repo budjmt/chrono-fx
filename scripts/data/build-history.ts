@@ -107,7 +107,7 @@ import {
 } from './monthly.js';
 import { citeText } from './cite.js';
 import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js';
-import { TAIWAN_DEFLATOR, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
+import { TAIWAN_DEFLATOR, TAIWAN_MULTIPLE, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { SILVER_FX } from './sources/us-mint.js';
 import {
@@ -1470,7 +1470,7 @@ async function main() {
 		pwtTaiwanFx(),
 		'pwt-xr',
 		5,
-		() => 'B',
+		(o) => (TAIWAN_MULTIPLE.has(o.year) ? 'C' : 'B'),
 		() => false,
 		{ detect: false, areaUnits: false }
 	);

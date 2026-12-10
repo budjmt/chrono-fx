@@ -48,7 +48,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | handed-off | Codex       |                                              |
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | open       |             |                                              |
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
-| [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | handed-off | Codex       |                                              |
+| [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | open       |             |                                              |
 | [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | handed-off | Codex       |                                              |
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | handed-off | Codex       |                                              |
 | [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex       |                                              |
@@ -298,6 +298,12 @@ the UN's country-level conversion inputs, which would settle which basis it chos
 ### R-011 · Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56
 
 P2 · Suited to: Codex · Origin: [data-backlog §5, "Rates checked against West Germany's tables"](data-backlog.md#5-coverage-gaps)
+
+**Integrated in part 2026-12-09 by Claude Code** (commit `R-011: …`): TWD 1950–56 (IMF) rated C through
+`EXCHANGE_CONTROLS`, and 1957 (Penn World Table, a market source the rule skips) C with its own note, both quoting the
+World Bank's FE-11 (1959) p. 16 on the multiple-rate system of 1951–58. Values unchanged: NT$1,000 is $53.2481 in 1953
+and $40.3551 in 1957. Open: 1958 (still B), the underlying Taiwanese rate schedules, and the Austria, France and
+Israel packets.
 
 - **Question:** Settle each: Austria 1950 (the IMF's 20.00 against 16.3 by the dates of change); Israel 1953–55
   (one of several rates); the French franc 1949 (Clio Infra's 237 against 289); Taiwan 1950–56 (the IMF's 15.65,

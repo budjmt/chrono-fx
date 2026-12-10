@@ -2239,3 +2239,17 @@ describe('golden: Spain under exchange control, 1946–49 (R-002, 2026-12-09)', 
 		);
 	});
 });
+
+describe('golden: Taiwan’s multiple rates, 1950–57 (R-011, 2026-12-09)', () => {
+	it('rates 1950–57 C, values unchanged, and 1958 B', () => {
+		for (const [y, usd] of [
+			[1953, 53.2481],
+			[1957, 40.3551]
+		] as const) {
+			const r = run(1000, 'TWD', y, 'USD', y, 'cti');
+			expect(amount(r)).toBeCloseTo(usd, 3);
+			expect(r).toMatchObject({ ok: true, tier: 'C' });
+		}
+		expect(run(1000, 'TWD', 1958, 'USD', 1958, 'cti')).toMatchObject({ ok: true, tier: 'B' });
+	});
+});

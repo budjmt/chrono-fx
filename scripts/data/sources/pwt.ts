@@ -13,6 +13,8 @@
  * so it doesn't help there.
  */
 import type { Obs } from './index.js';
+import { citeText } from '../cite.js';
+import { TAIWAN_MULTIPLE_RATES } from '../curation.js';
 
 /**
  * Taiwan 1957–1982, which the World Bank and IMF leave out: PWT's yearly `xr`, in New Taiwan dollars.
@@ -112,10 +114,15 @@ export function pwtFx(): Obs[] {
 	);
 }
 
+/** Penn World Table years when Taiwan still had several official rates, rated C (R-011). */
+export const TAIWAN_MULTIPLE = new Set([1957]);
+
 export const pwtTaiwanFx = (): Obs[] =>
 	Object.entries(TAIWAN_XR).map(([y, value]) => ({
 		area: 'TW',
 		year: Number(y),
 		value,
-		note: 'Taiwan’s rate as Penn World Table 11.0 gives it. From 1983 it agrees with the Federal Reserve’s to within 0.5%. Until the early 1960s there were several official rates at once.'
+		note: TAIWAN_MULTIPLE.has(Number(y))
+			? `Taiwan’s rate as Penn World Table 11.0 gives it, one of several official rates in use that year, so treat it as a rough guide. ${citeText(TAIWAN_MULTIPLE_RATES)}.`
+			: 'Taiwan’s rate as Penn World Table 11.0 gives it. From 1983 it agrees with the Federal Reserve’s to within 0.5%. Until the early 1960s there were several official rates at once.'
 	}));

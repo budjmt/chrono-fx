@@ -238,6 +238,14 @@ export const BOOKS = {
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
 	},
+	// Taiwan's multiple rates, 1951–58 (R-011).
+	'wb-fe-11': {
+		citation:
+			'International Bank for Reconstruction and Development, Economic Report on China (Taiwan) (Report No. FE-11, 1959)',
+		url: 'https://documents1.worldbank.org/curated/en/542851468304871069/pdf/FE110Green0Cov0a00Taiwan00Box02664B.pdf',
+		file: '.cache/books/wb-fe-11.pdf',
+		offset: 9
+	},
 	// Spain's rates, 1880–1975 (R-002).
 	'bde-estudios-66': {
 		citation:

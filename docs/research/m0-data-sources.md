@@ -500,6 +500,13 @@ Code against the PDFs themselves (imf.org refuses scripted downloads; copies wer
 - **Rule:** grade a year C only where a dated source shows the premium or the restriction in force for most of it; a reform
   inside the year is described in the entry's comment, not the note.
 
+### Taiwan's multiple rates, 1950–57 (2026-12-09, R-011)
+
+The World Bank's _Economic Report on China (Taiwan)_ (FE-11, 1959) p. 16: separate export and import rates by autumn
+1950, and "a multiple exchange rate system" from 1951 "until 1958". The IMF's 1950–56 figures (10.30 to 32.28) are
+import rates, so rated C through `EXCHANGE_CONTROLS`; the Penn World Table's 1957 (24.78) rated C in `pwt.ts`. Values
+unchanged. 1958 stays B pending the year's schedules.
+
 ### Spain under exchange control, 1946–49 (2026-12-09, R-002)
 
 - **1946–48:** the Fed's 10.95 is the IEME's official dollar buying rate; a black market grew beside it

@@ -2093,6 +2093,13 @@ export const UNIT_RESTATEMENTS: {
  * period is the one its quote supports; periods without a supporting quote were left out (see
  * docs/research/data-backlog.md for a systematic source).
  */
+/** Taiwan's multiple exchange rates, 1951–58 (R-011). */
+export const TAIWAN_MULTIPLE_RATES = book('wb-fe-11', 16, [
+	'By the fall of 1950 the export rate was',
+	'In 1951 a multiple exchange rate system was introduced',
+	'remained in effect until 1958'
+]);
+
 export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; cite: Citation }[] =
 	[
 		{
@@ -2103,6 +2110,14 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				'Afghan afghani',
 				'However, for some periods, a dual exchange rate regime existed in Afghanistan: an official exchange rate which was fixed by the major banks in the country, and a free market exchange rate'
 			)
+		},
+		{
+			// R-011: the IMF's figures are Taiwan's import rates. 1957 is the Penn World Table's, a
+			// market source, rated C in sources/pwt.ts with the same citation.
+			ids: ['TWD'],
+			from: 1950,
+			to: 1956,
+			cite: TAIWAN_MULTIPLE_RATES
 		},
 		{
 			// R-002: the IEME's official dollar rate, 10.95, while a black market grew. 1949 is a
