@@ -513,6 +513,16 @@ match the handoff's CSV. 1973 (two quarters) and 2026 are left out. 100 GIP of 2
 **Still open:** East Germany (Lund reconstruction and its terms), the Falklands and Saint Helena (check-only until
 each government gives permission: a decision for the user), and South Yemen (R-055; re-read WB 9172 p. 49).
 
+**Other sources searched 2026-12-10 by Claude Code, as the user asked** (commit `R-021: …`), for openly licensed copies
+of the Falklands' and Saint Helena's price indices: none found. ILOSTAT's CPI indicators (`CPI_XCPI_COI_RT`,
+`CPI_NCYR_COI_RT`; CC BY 4.0) have no rows for FLK or SHN, though its old metadata describes both (Stanley RPI,
+1 January 1971 = 100; Saint Helena RPI, November 1987 = 100, later Q2 2010 = 100). The UN Statistical Yearbook's CPI
+table (SYB67, SYB68 CSV), the Monthly Bulletin of Statistics' CPI table and FAOSTAT's consumer price indices (CC BY
+4.0) don't list either. The CIA Factbook (1990, 1995, 1999) gives isolated years only. The UN Digital Library's older
+printed yearbooks returned an empty bot-check response and weren't retried. Leads: the ILO _Yearbook of Labour
+Statistics_ and the UN _Statistical Yearbook_ of the 1970s–1990s in print, which may carry both series; otherwise the
+two governments' permission.
+
 - **Question:** North Korea, East Germany, South Yemen, the Falklands, Gibraltar and Saint Helena have no price
   series. Find one (official, a reconstruction, or a GDP deflator as used for Bermuda, Cuba and Monaco).
 - **Acceptance:** S1–S5.
