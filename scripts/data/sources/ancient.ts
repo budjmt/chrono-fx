@@ -1387,6 +1387,26 @@ const PENNY_STANDARDS: Standard[] = [
 		[book('blunt-1974', 59, 'the evidence suggests a standard of at any rate 25 gr')],
 		'blunt-1974'
 	),
+	// R-044: the first issue of Edgar's reform, weighed at Winchester and assayed at Oxford,
+	// Shrewsbury and Wallingford (nos. 418–423: 95.09, 96.06, 95.71, 95.07, 96.09% silver). Not a
+	// paired sample. The pre-reform Circular type (53–67% at Oxford and Wallingford, 85.5% at
+	// Chester) is left out: one region each.
+	penny(
+		[973, 975],
+		1.55,
+		[0.9507, 0.9609],
+		'D',
+		'Edgar’s reformed Small Cross (c. 973)',
+		[
+			book(
+				'lyon-2012',
+				17,
+				'Edgar’s surviving coins of the Small Cross issue instituted by the reform have a median of 1.55g'
+			),
+			book('metcalf-northover-1986', 52, 'BMC type vi (Reformed)')
+		],
+		'metcalf-northover-1986'
+	),
 	penny(
 		[990, 1019],
 		[1.65, 1.74],

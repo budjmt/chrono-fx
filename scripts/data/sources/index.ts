@@ -560,6 +560,16 @@ export const SOURCES: Record<string, Source> = {
 		'227–241',
 		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2006_BNJ_76_9.pdf'
 	),
+	'metcalf-northover-1986': bnj(
+		'metcalf-northover-1986',
+		'Metcalf and Northover, The alloy of the later Anglo-Saxon coinage (assays, c. 973–1066)',
+		'Metcalf, D. M., & Northover, J. P.',
+		'1986',
+		'Interpreting the alloy of the later Anglo-Saxon coinage',
+		'56',
+		'35–63',
+		'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1986_BNJ_56_5.pdf'
+	),
 	'nightingale-2008': bnj(
 		'nightingale-2008',
 		'Nightingale, English medieval weight-standards revisited (penny weights, 1053–1158)',

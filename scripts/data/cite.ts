@@ -574,6 +574,22 @@ export const BOOKS = {
 		file: '.cache/books/blunt-1974.pdf',
 		offset: -34
 	},
+	// Edgar's reform of c. 973 (R-044). Printed p. 52 is PDF p. 18.
+	'metcalf-northover-1986': {
+		citation:
+			'Metcalf, D. M., & Northover, J. P. (1986). Interpreting the alloy of the later Anglo-Saxon coinage. British Numismatic Journal, 56, 35–63',
+		url: 'https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1986_BNJ_56_5.pdf',
+		file: '.cache/books/metcalf-northover-1986.pdf',
+		offset: -34
+	},
+	// Printed p. 17 is PDF p. 59. CC BY-NC-ND 4.0; figures cited as facts.
+	'lyon-2012': {
+		citation:
+			'Lyon, S. (2012). Minting in Winchester: an introduction and statistical analysis. In Y. Harvey, The Winchester Mint and Coins and Related Finds from the Excavations of 1961–71 (Winchester Studies 8, ed. M. Biddle). Oxford University Press; facsimile, Archaeopress, 2023',
+		url: 'https://www.archaeopress.com/Archaeopress/download/9781803270128',
+		file: '.cache/books/lyon-2012.pdf',
+		offset: 42
+	},
 	'lyon-2006': {
 		citation:
 			'Lyon, S. (2006). Silver weight and minted weight in England c. 1000–1320, with a discussion of Domesday terminology, Edwardian farthings, and the origin of English troy. British Numismatic Journal, 76, 227–241',

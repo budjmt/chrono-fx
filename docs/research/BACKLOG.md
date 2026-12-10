@@ -81,7 +81,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | handed-off | Codex       |                                              |
 | [R-042](#r-042) | The Mughal rupee                                                                 | P3  | handed-off | Codex       |                                              |
 | [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | handed-off | Codex       |                                              |
-| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | handed-off | Codex       |                                              |
+| [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | open       |             |                                              |
 | [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | handed-off | Codex       | R-032 (cross-metal price calculation only)   |
 | [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | handed-off | Codex       |                                              |
 | [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | open       |             |                                              |
@@ -851,6 +851,12 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
 Codex filed the [Edgar reform handoff](investigations/R-044-english-penny-evidence/HANDOFF.md) on 2026-12-09.
 
 P3 · Suited to: Codex · Origin: [deep-history-backlog §2.3, §6](deep-history-backlog.md#23-english-penny-c-7801209-silver-and-sparse-prices); [m5/english-penny.md](m5/english-penny.md)
+
+**Integrated 2026-12-10 by Claude Code** (commit `R-044: …`), as the user decided: a `PENNY_STANDARDS` entry for
+Edgar's reform, 973–975, 1.55 g (Lyon 2012 p. 17, re-read) at 95.07–96.09% silver (Metcalf and Northover 1986,
+nos. 418–423, re-read), D: 1.48 g, 2.8% under the interpolated figure it replaces at 973. The pre-reform 57% is held
+(one region; Chester shows 85.5%). Lyon's volume is CC BY-NC-ND 4.0; only figures and short quotes are used. Open:
+the later intervals and price evidence the handoff lists.
 
 - **Question:** The penny's silver is estimated for 797–850, 940–988 and 1088–1128, with no quotable figure in the
   sources read; Edgar's reform (c. 973) has no open source for its standard. Find quotable weights and fineness,

@@ -165,7 +165,10 @@ denarius_, so the names carry through even where no legal ratio does.
       Lunettes (20%), William I (91.4%, one assayed coin, Brooke 1916) and sterling from 1158; elsewhere taken as
       William I's 91.4% with a range from 60% to fine, D. The 9th-century debasement is the big swing: 0.89 g of
       silver in the 850s, 0.22 g in 871–876, 1.46 g from c. 880. Not used: Wikipedia's "22½ grains since the
-      Conquest" (the hoards say 1.37 g), and Biggs 2013 (973–1200 weights, not found).
+      Conquest" (the hoards say 1.37 g), and Biggs 2013 (973–1200 weights, not found). **Edgar's reform, 973–975
+      (R-044, 2026-12-10):** Winchester's median 1.55 g (Lyon 2012, p. 17) and five assays of the first reformed issue
+      at 95.07–96.09% (Metcalf and Northover 1986, pp. 52–53): 1.48 g of silver, D, as the two samples are from
+      different mints. The pre-reform Circular type (53–67% at Oxford and Wallingford, 85.5% at Chester) is left out.
 - [ ] **Prices:** a serjeant's penny a day in the 1160s (Round 1895, Pipe Rolls), D, a point in the penny for "In
       days of work". Not used: Hall's 1173 wheat (garbled scan, "load" size unclear), Domesday, the law codes.
       There is no wheat price before 1260, so "In wheat" has nothing for the penny.

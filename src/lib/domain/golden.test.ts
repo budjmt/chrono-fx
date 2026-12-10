@@ -1341,6 +1341,15 @@ describe('golden: the English penny before 1209 (M5)', () => {
 		expect(run(1, 'X-XEP', 930, 'XAG', 930, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 	});
 
+	it('holds about 1.48 g of silver after Edgar’s reform, at D (R-044, 2026-12-10)', () => {
+		// Winchester's median 1.55 g (Lyon 2012, p. 17); 95.07–96.09% silver (Metcalf and Northover).
+		for (const y of [973, 975]) near(grams(y), 1.55 * ((0.9507 + 0.9609) / 2), 1e-4);
+		expect(run(1, 'X-XEP', 974, 'XAG', 974, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+		// The neighbouring standards are unchanged.
+		near(grams(939), 1.62 * (5264 / 5760), 1e-4); // Æthelstan, 25 grains at William I’s fineness
+		expect(grams(990)).toBeGreaterThan(grams(975));
+	});
+
 	it('meets the pound sterling’s silver at 1209 within a few percent', () => {
 		// Short Cross: 1.42 g of sterling (Allen 2005); the pound's 1209 from Allen–Unger.
 		near(grams(1200), 1.42 * 0.925, 1e-3);

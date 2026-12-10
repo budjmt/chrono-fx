@@ -350,6 +350,12 @@ export const CONTEXT: Record<
 		context:
 			'The weight standard of the English penny under Edward the Elder (up to 26 grains, 1.68 g) and Æthelstan (at least 25 grains, 1.62 g). Silver content taken as an assayed Norman penny’s: rated D.'
 	},
+	'metcalf-northover-1986': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The silver content of pennies after Edgar’s reform of c. 973: five assayed pennies of the first issue at 95.1–96.1%. With the Winchester mint’s median weight, 1.55 g (Lyon), the penny of 973–975 held about 1.48 g of silver. Rated D: the weighed and assayed coins are from different mints.'
+	},
 	'lyon-2006': {
 		group: 'fx',
 		tier: 'C',
