@@ -231,6 +231,13 @@ export const BOOKS = {
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
 	},
+	// Shanghai's gazetteer (R-039); cited by PDF page.
+	'shanghai-gazetteer': {
+		citation: '上海通志 (Shanghai Gazetteer), Shanghai Municipal People’s Government, chapter 16',
+		url: 'https://www.shanghai.gov.cn/shanghai/newshanghai/%E4%B8%8A%E6%B5%B7%E9%80%9A%E5%BF%97.pdf',
+		file: '.cache/books/shanghai-gazetteer.pdf',
+		offset: 0
+	},
 	// Trajan's denarii assayed by synchrotron (R-047). Zenodo record 7997691 gives CC BY 4.0; the PDF
 	// carries the publisher's copyright notice, so it is quoted, not extracted.
 	'rodrigues-2011': {

@@ -2144,3 +2144,16 @@ describe('golden: Trajan’s denarius (R-047, 2026-12-09)', () => {
 		expect(hundred).toMatchObject({ ok: true, tier: 'B' });
 	});
 });
+
+describe('golden: the Shanghai tael from 1857 (R-039, 2026-12-09)', () => {
+	it('starts in 1857, at C, with the date of its unit cited', () => {
+		const s = history.fx['X-CNT']!;
+		const at = (y: number) => s.values[y - s.start];
+		expect(at(1857)).toBeCloseTo(0.605155, 6);
+		expect(at(1858)).toBeCloseTo(0.670773, 6);
+		expect(at(1856) ?? null).toBeNull();
+		const seg = s.segments.find(([from, to]) => from <= 1857 && 1857 <= to)!;
+		expect(seg[3]).toBe('C');
+		expect(history.notes?.[seg[4]!]).toMatch(/reckoned from 1857.*上海通志/);
+	});
+});

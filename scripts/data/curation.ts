@@ -108,6 +108,8 @@ export const CLIO_POUND: {
 	/** Units of `id` per pound, from Clio's figure. */
 	rate?: (v: number) => number;
 	note?: string;
+	/** The note's source, cited after it and checked by `pnpm data:citations`. */
+	cite?: Citation;
 }[] = [
 	{
 		area: 'AR',
@@ -217,7 +219,18 @@ export const CLIO_POUND: {
 	// 1891 (24) is far from the years around it (35 and 36).
 	{ area: 'IR', id: 'X-IRQ', years: [1825, 1890] },
 	{ area: 'IR', id: 'X-IRQ', years: [1892, 1914] },
-	{ area: 'CN', id: 'X-CNT', years: [1857, 1897] },
+	{
+		area: 'CN',
+		id: 'X-CNT',
+		years: [1857, 1897],
+		// R-039: the gazetteer dates the change to Xianfeng 7, 1857.
+		note: 'Shanghai taels of account (guiyuan), in which Shanghai’s foreign trade was reckoned from 1857; before, it was reckoned in Spanish dollars.',
+		cite: book(
+			'shanghai-gazetteer',
+			127,
+			'上海对外贸易原以本洋（西班牙银元）为标准货币，咸丰七年起货币收付一律采用规元'
+		)
+	},
 	{ area: 'CN', id: 'X-CNT', years: [1930, 1932] },
 	{ area: 'SG', id: 'X-SSD', years: [1898, 1938] },
 	{ area: 'SG', id: 'X-MYD', years: [1945, 1952] },

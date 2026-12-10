@@ -1738,7 +1738,7 @@ async function main() {
 				value: gbp.value * (p.rate?.(v) ?? v),
 				source: 'clio-gbp',
 				tier: worstTier([gbp.tier, y >= 1900 ? 'B' : 'C']),
-				note: `From the rate to the pound sterling, and the pound’s to the dollar.${p.note ? ` ${p.note}` : ''}${y >= 1862 && y <= 1878 ? ' These are paper dollars, which weren’t exchanged for gold from 1862 to 1878.' : ''}`
+				note: `From the rate to the pound sterling, and the pound’s to the dollar.${p.note ? ` ${p.note}` : ''}${p.cite ? ` ${citeText(p.cite)}.` : ''}${y >= 1862 && y <= 1878 ? ' These are paper dollars, which weren’t exchanged for gold from 1862 to 1878.' : ''}`
 			});
 		}
 		if (pts.size) fxPoints.set(p.id, pts);

@@ -76,7 +76,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | open       |             |                                              |
 | [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex       |                                              |
 | [R-038](#r-038) | The Japanese ryō                                                                 | P2  | handed-off | Codex       |                                              |
-| [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | handed-off | Codex       |                                              |
+| [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | open       |             |                                              |
 | [R-040](#r-040) | The pound Scots                                                                  | P2  | open       |             |                                              |
 | [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | handed-off | Codex       |                                              |
 | [R-042](#r-042) | The Mughal rupee                                                                 | P3  | handed-off | Codex       |                                              |
@@ -665,6 +665,12 @@ P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §6,
 Codex filed the [Shanghai tael handoff](investigations/R-039-shanghai-tael/HANDOFF.md) on 2026-12-09.
 
 P3 · Suited to: Codex · Origin: [deep-history-backlog §6, item 4](deep-history-backlog.md#6-order-of-work)
+
+**Integrated in part 2026-12-09 by Claude Code** (commit `R-039: …`): the `X-CNT` 1857–97 rates from the pound now
+say they are Shanghai taels of account, used in foreign trade from 1857, citing the Shanghai gazetteer (ch. 16, PDF
+p. 127; "咸丰七年", so 1857, not "1856–57" as the handoff proposed). `CLIO_POUND` entries can now carry a checked
+`cite`. Values and tiers unchanged; golden test pins 1857 (0.605155, C), 1858 and the gap before. Open: paper 287
+p. 79, the bills behind Clio's series, and why the Figshare replication switches units in May 1853.
 
 - **Question:** Allen–Unger's tael is a general one of 37.3 g, 6% off the 1857 dollar rate. What was the Shanghai
   tael's silver before 1857, from a quotable source?

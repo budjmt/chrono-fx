@@ -5,6 +5,7 @@
  */
 import { checkCitations, fetchMissing, wiki, type Citation } from './cite.js';
 import {
+	CLIO_POUND,
 	CLIO_PRICE_RUNS,
 	EXCHANGE_CONTROLS,
 	EXPLAINED_MOVES,
@@ -102,6 +103,9 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		})),
 		{ label: 'ALLEN-UNGER florin gold (Florence ratio)', cite: FLORIN_GOLD_CITE },
 		...DINAR_DIRHAM_CITES.map((cite, i) => ({ label: `MMIE dinar and dirham ${i}`, cite })),
+		...CLIO_POUND.flatMap((x) =>
+			x.cite ? [{ label: `CLIO_POUND ${x.id} ${x.years.join('–')}`, cite: x.cite }] : []
+		),
 		...FX_PEGS.map((x) => ({ label: `FX_PEGS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UNIT_RESTATEMENTS.map((x) => ({
 			label: `UNIT_RESTATEMENTS ${x.area} ${x.years.join('–')}`,
