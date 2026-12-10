@@ -53,7 +53,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | handed-off | Codex       |                                              |
 | [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex       |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | handed-off | Codex       |                                              |
-| [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | handed-off | Codex       |                                              |
+| [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | open       |             |                                              |
 | [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | handed-off | Codex       |                                              |
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
 | [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | handed-off | Codex       |                                              |
@@ -385,6 +385,13 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Yugoslavia"](data-backlog.
 ### R-016 · Liberia 1992–94 market rate
 
 P2 · Suited to: Codex · Origin: [data-backlog §1](data-backlog.md#1-values-removed-for-lack-of-a-sourced-replacement)
+
+**Integrated in part 2026-12-10 by Claude Code** (commit `R-016: …`): the parity years are C from 1985, not 1989, quoting
+IMF 00/52 Box 7 (p. 20, "Beginning in 1985, a parallel market thrived"). 1995–96 (WDI, a market rate) C with their own
+note through the new `FX_BASIS` list, since `EXCHANGE_CONTROLS` describes official rates; 1997 B as the Liberty
+dollar's market rate, averaging L$51 (IMF 00/50 p. 18). The unit-restatement note no longer says why 46.44 appears,
+which no source explains. Values unchanged. Open: 1998's Reinhart band against a market rate, and the 1995 MAE report,
+IFS 668 and National Bank of Liberia records.
 
 - **Question:** The app shows no rate for 1992–94: the 1.00 parity was nominal (market 7 → 50 a dollar), and
   Reinhart and Rogoff's parallel rate (4.95, 4.50) doesn't fit 42 in 1995. Find an annual market-rate series

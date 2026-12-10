@@ -2026,7 +2026,8 @@ export const UNIT_RESTATEMENTS: {
 		years: [1975, 1994],
 		unit: 'LRD',
 		scale: { year: 1985, value: 1 },
-		note: 'The World Bank, BIS and IMF give Liberia’s rates from 1974 to 1994 as a constant 46.44 per dollar: the official parity of 1.00, restated in a later unit. Divided back to the parity.',
+		// R-016: why 46.44 isn't documented; the parity of 1.00 is.
+		note: 'The World Bank, BIS and IMF give Liberia’s rates from 1974 to 1994 as a constant 46.44 per dollar where the official parity was 1.00; why isn’t documented. Divided back to the parity.',
 		cite: factbook(1990, 'Liberia', 'Liberian dollars (L$) per US$1--1.00 (fixed rate since 1940)')
 	},
 	{
@@ -2093,6 +2094,38 @@ export const UNIT_RESTATEMENTS: {
  * period is the one its quote supports; periods without a supporting quote were left out (see
  * docs/research/data-backlog.md for a systematic source).
  */
+/**
+ * Rates whose basis needs saying, rated at worst `tier`: market rates the sources don't describe,
+ * which `EXCHANGE_CONTROLS` (for official rates) doesn't fit.
+ */
+export const FX_BASIS: {
+	id: CurrencyId;
+	years: [number, number];
+	tier: Tier;
+	note: string;
+	cite: Citation;
+}[] = [
+	{
+		// R-016: the World Bank's figures in the civil war; dated quotes in 1996 run 52 to 80.
+		id: 'LRD',
+		years: [1995, 1996],
+		tier: 'C',
+		note: 'The World Bank’s figure, a market rate in a year of civil war; which banknotes and which market it comes from isn’t documented, so treat it as a rough guide.',
+		cite: factbook(
+			1999,
+			'Liberia',
+			'market exchange rate: Liberian dollars (L$) per US$1--40 (December 1998), 50 (October 1995), 7 (January 1992)'
+		)
+	},
+	{
+		id: 'LRD',
+		years: [1997, 1997],
+		tier: 'B',
+		note: 'The Liberty dollar’s market rate: about 60 to the dollar in the first half of the year, 42 from August, 51 on average.',
+		cite: book('imf-cr-00-50', 18, 'for the year as a whole the rate averaged L$51')
+	}
+];
+
 /** Taiwan's multiple exchange rates, 1951–58 (R-011). */
 export const TAIWAN_MULTIPLE_RATES = book('wb-fe-11', 16, [
 	'By the fall of 1950 the export rate was',
@@ -2407,6 +2440,17 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			cite: wiki(
 				'Iraqi dinar',
 				'in late 1989 the black market rate was reported at five to six times higher than the official rate'
+			)
+		},
+		{
+			// R-016: the parallel market from 1985 (IMF Box 7); the Factbook's quote is from 1989.
+			ids: ['LRD'],
+			from: 1985,
+			to: 1988,
+			cite: book(
+				'imf-cr-00-52',
+				20,
+				'Beginning in 1985, a parallel market thrived in Liberia, with the Liberian dollar trading at a substantial discount against the U.S. dollar.'
 			)
 		},
 		{

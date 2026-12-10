@@ -457,8 +457,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(history.fx.INR!, 1975)).toBe('C');
 		// Argentina's convertibility peso: a premium in the data but no dual market, so not C.
 		expect(tierAt(history.fx.ARS!, 1992)).not.toBe('C');
-		// Liberia 1996 is already a market rate (not the official 1.00), so no premium note.
-		expect(tierAt(history.fx.LRD!, 1996)).not.toBe('C');
+		// Liberia 1996 is already a market rate (not the official 1.00), so no premium note; it is C
+		// for its undocumented basis instead (R-016).
+		const lrd = history.fx.LRD!;
+		const seg = lrd.segments.find(([from, to]) => from <= 1996 && 1996 <= to)!;
+		expect(history.notes?.[seg[4]!]).not.toMatch(/parallel market/);
 		// After the premium data ends (1998) and outside quoted control periods: unchanged.
 		expect(tierAt(history.fx.GBP!, 1960)).toBe('A');
 	});
@@ -2272,5 +2275,21 @@ describe('golden: Poland’s and Hungary’s controlled rates (R-003, 2026-12-10
 		expect(at('HUF', 1983).note).toMatch(/Black market for U.S. dollars/);
 		expect(at('HUF', 1990).tier).toBe('C');
 		expect(at('HUF', 1991).tier).toBe('A');
+	});
+});
+
+describe('golden: Liberia’s dollar, 1985–97 (R-016, 2026-12-10)', () => {
+	it('rates the parity C from 1985, the war years’ market rate C and 1997’s B', () => {
+		expect(run(1000, 'LRD', 1985, 'USD', 1985, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1000, 'LRD', 1984, 'USD', 1984, 'cti')).toMatchObject({ ok: true, tier: 'A' });
+		for (const [y, usd, tier] of [
+			[1995, 20.0649, 'C'],
+			[1996, 21.3504, 'C'],
+			[1997, 1000 / 50.57, 'B']
+		] as const) {
+			const r = run(1000, 'LRD', y, 'USD', y, 'cti');
+			expect(amount(r)).toBeCloseTo(usd, 3);
+			expect(r.ok && r.tier).toBe(tier);
+		}
 	});
 });

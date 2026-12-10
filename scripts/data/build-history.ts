@@ -81,6 +81,7 @@ import {
 	FX_MONTH_FIXES,
 	WEO_TAIL,
 	FX_PEGS,
+	FX_BASIS,
 	HIGH_INFLATION_NOTE,
 	repairCpi,
 	CLIO_PRICE_RUNS,
@@ -1688,6 +1689,8 @@ async function main() {
 			if (control) downgrade(point, 'C', control);
 			const collapse = FX_COLLAPSES.find((x) => x.id === id && within(x.years, year));
 			if (collapse) downgrade(point, 'D', collapse.note);
+			const basis = FX_BASIS.find((x) => x.id === id && within(x.years, year));
+			if (basis) downgrade(point, basis.tier, `${basis.note} ${citeText(basis.cite)}.`);
 			points.set(year, point);
 		}
 		fxPoints.set(id, points);

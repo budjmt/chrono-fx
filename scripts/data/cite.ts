@@ -238,6 +238,23 @@ export const BOOKS = {
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
 	},
+	// Liberia's rates, 1985–99 (R-016). Scans without text: read by OCR.
+	'imf-cr-00-50': {
+		citation:
+			'International Monetary Fund, Liberia: Selected Issues and Statistical Appendix (IMF Staff Country Report No. 00/50)',
+		url: 'https://www.imf.org/-/media/websites/imf/imported-full-text-pdf/external/pubs/ft/scr/2000/_cr0050.pdf',
+		file: '.cache/books/imf-cr-00-50.pdf',
+		offset: 1,
+		ocrPages: [18]
+	},
+	'imf-cr-00-52': {
+		citation:
+			'International Monetary Fund, Liberia: Staff Report (IMF Staff Country Report No. 00/52)',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2000/cr0052.pdf',
+		file: '.cache/books/imf-cr-00-52.pdf',
+		offset: 1,
+		ocrPages: [20]
+	},
 	// Poland's and Hungary's controlled rates (R-003).
 	'wb-poland-1987': {
 		citation:
