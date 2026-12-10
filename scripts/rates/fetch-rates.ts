@@ -5,6 +5,7 @@
  *
  * Primary: Frankfurter (central-bank blend, tier A).
  * Fallback: fawazahmed0/exchange-api (CC0, CDN-served, tier B), gap-fill only.
+ * Sudanese pound: Rate Sudan's parallel market (CC BY 4.0, tier C) before either.
  *
  * Writes static/data/rates/latest.json. Exits non-zero (leaving the existing
  * snapshot untouched) if coverage falls below MIN_COVERAGE.
@@ -17,7 +18,11 @@ import { fileURLToPath } from 'node:url';
 import type { Catalog, RateSnapshot } from '../../src/lib/domain/types.js';
 import { mergeRates, type ProviderRates } from '../../src/lib/data/rates/merge.js';
 import { utcStamp } from '../../src/lib/domain/period.js';
-import { fromFawazahmed0, fromFrankfurter } from '../../src/lib/data/rates/providers.js';
+import {
+	fromFawazahmed0,
+	fromFrankfurter,
+	fromRateSudan
+} from '../../src/lib/data/rates/providers.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = resolve(root, 'static/data/rates/latest.json');
@@ -39,7 +44,13 @@ async function main() {
 		? (JSON.parse(readFileSync(OUT, 'utf8')) as RateSnapshot)
 		: undefined;
 
+	const stamp = utcStamp();
 	const providers: ProviderRates[] = [];
+	try {
+		providers.push(await fromRateSudan(fetch, stamp.today, opts));
+	} catch (e) {
+		console.warn(`⚠ Rate Sudan failed: ${(e as Error).message}`);
+	}
 	for (const [name, fetcher] of [
 		['Frankfurter', fromFrankfurter],
 		['fawazahmed0', fromFawazahmed0]
@@ -50,7 +61,7 @@ async function main() {
 			console.warn(`⚠ ${name} failed: ${(e as Error).message}`);
 		}
 	}
-	if (providers.length === 0) {
+	if (!providers.some((p) => !p.market)) {
 		console.error('✗ All providers failed; keeping existing snapshot.');
 		process.exit(1);
 	}
@@ -59,7 +70,7 @@ async function main() {
 		wanted,
 		providers,
 		previous,
-		...utcStamp()
+		...stamp
 	});
 
 	const covered = Object.keys(snapshot.rates).length;

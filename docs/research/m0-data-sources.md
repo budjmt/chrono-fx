@@ -539,6 +539,15 @@ edition gives the same figures. Used for 1895–1901 only, where Clio Infra is b
 (Federal Reserve, _Review of Foreign Developments_ 37, June 1946, p. 6, which gives 125 on the black market in
 April 1946). Tier C, as for 1947–53.
 
+### Sudan's current rate from the parallel market (2026-12-10, R-008)
+
+**Rate Sudan**, `https://www.ratesudan.com/api/v1/rates` (data page https://www.ratesudan.com/en/data). Licence: CC BY
+4.0, stated in the response. JSON, `access-control-allow-origin: *`, `cache-control: no-store`. The `parallel.USD`
+object gives a dated `buy` and `sell` in pounds per dollar, from field informants; the site calls it indicative. The
+app takes the midpoint for SDG only (`fromRateSudan`, `rates/providers.ts`), at C, when dated today or up to three
+days before and the quotes aren't crossed. On 2026-12-10 it was 12,006.2 against the official 601.95; the same
+response lists banks quoting 4,000–9,250. The other currencies in the feed aren't used.
+
 ### Taiwan's consumer prices from DGBAS (2026-12-10, R-023)
 
 **DGBAS, _Time Series of Consumer Price Indices_** (https://eng.stat.gov.tw/cp.aspx?n=2327&s=2651; `cpiidx.xls` and

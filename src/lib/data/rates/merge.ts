@@ -23,6 +23,10 @@ export const OFFICIAL_ONLY_NOTES = {
 export interface ProviderRates {
 	source: Source;
 	tier: Tier;
+	/** A market rate, not an official one: `OFFICIAL_ONLY` doesn't apply. */
+	market?: boolean;
+	/** Shown with each rate taken from this provider. */
+	note?: string;
 	/** Units per 1 USD, with observation date. */
 	rates: Map<CurrencyId, { perUsd: number; date: string }>;
 }
@@ -63,12 +67,14 @@ export function mergeRates(opts: MergeOptions): MergeResult {
 		for (const p of providers) {
 			const r = p.rates.get(code);
 			if (!r || !Number.isFinite(r.perUsd) || r.perUsd <= 0) continue;
-			const official = OFFICIAL_ONLY[code];
+			const official = p.market ? undefined : OFFICIAL_ONLY[code];
 			rates[code] = {
 				perUsd: r.perUsd,
 				date: r.date,
 				source: p.source.id,
-				...(official ? { tier: official, note: OFFICIAL_ONLY_NOTES[official] } : { tier: p.tier })
+				...(official
+					? { tier: official, note: OFFICIAL_ONLY_NOTES[official] }
+					: { tier: p.tier, ...(p.note ? { note: p.note } : {}) })
 			};
 			usedSources.set(p.source.id, p.source);
 			break;

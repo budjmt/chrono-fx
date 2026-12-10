@@ -1,7 +1,9 @@
 /**
- * Current-rate providers (docs/spec.md §6.5). Both send `access-control-allow-origin: *`, so the
+ * Current-rate providers (docs/spec.md §6.5). All send `access-control-allow-origin: *`, so the
  * browser calls them directly. No proxy, key or scheduled job is involved.
  */
+// Relative, not #lib: this module also runs in the Node build scripts.
+import { daysBetween } from '../../domain/period.js';
 import type { Source } from '#lib/domain/types.js';
 import type { ProviderRates } from './merge.js';
 
@@ -100,4 +102,59 @@ export async function fromFawazahmed0(
 		}
 	}
 	throw lastError;
+}
+
+/**
+ * Sudan's parallel market (R-008): the providers above quote only the official rate, which in
+ * December 2026 was a twentieth of what a dollar cost. Only SDG is taken.
+ */
+export const RATE_SUDAN_URL = 'https://www.ratesudan.com/api/v1/rates';
+
+export const RATE_SUDAN: Source = {
+	id: 'rate-sudan-parallel-usd',
+	name: 'Rate Sudan (indicative parallel USD)',
+	url: 'https://www.ratesudan.com/en/data',
+	license: 'CC BY 4.0',
+	ref: {
+		type: 'dataset',
+		author: 'Rate Sudan',
+		title: 'Sudanese pound exchange rates: parallel market',
+		url: 'https://www.ratesudan.com/en/data'
+	}
+};
+
+export const RATE_SUDAN_NOTE =
+	'Indicative parallel-market midpoint, derived from the published buy and sell quotes.';
+
+/** A quote older than this many days, or dated after today, isn't used. */
+export const RATE_SUDAN_MAX_AGE_DAYS = 3;
+
+export async function fromRateSudan(
+	fetch: Fetch,
+	today: string,
+	opts: ProviderOptions = {}
+): Promise<ProviderRates> {
+	const data = await getJson<{
+		rates?: { parallel?: { USD?: { date?: unknown; buy?: unknown; sell?: unknown } } };
+	}>(fetch, RATE_SUDAN_URL, opts);
+	const q = data.rates?.parallel?.USD;
+	const { date, buy, sell } = q ?? {};
+	if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date))
+		throw new Error('Rate Sudan: no valid date');
+	if (typeof buy !== 'number' || typeof sell !== 'number' || !(buy > 0) || !(sell >= buy))
+		throw new Error('Rate Sudan: missing or crossed quotes');
+	let age: number;
+	try {
+		age = daysBetween(date, today);
+	} catch {
+		throw new Error('Rate Sudan: no valid date');
+	}
+	if (age < 0 || age > RATE_SUDAN_MAX_AGE_DAYS) throw new Error(`Rate Sudan: quote of ${date}`);
+	return {
+		source: RATE_SUDAN,
+		tier: 'C',
+		market: true,
+		note: RATE_SUDAN_NOTE,
+		rates: new Map([['SDG', { perUsd: (buy + sell) / 2, date }]])
+	};
 }

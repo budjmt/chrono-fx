@@ -1,12 +1,20 @@
 /**
  * Live current rates, fetched from the browser (docs/spec.md §6.5, D6):
  * Frankfurter → fawazahmed0 (only if Frankfurter fails or lacks a currency) → the snapshot
- * bundled at build time, per currency.
+ * bundled at build time, per currency. The Sudanese pound comes first from Rate Sudan's parallel
+ * market, live or bundled if recent enough, and only then from the official quotes.
  */
-import { utcStamp } from '#lib/domain/period.js';
+import { daysBetween, utcStamp } from '#lib/domain/period.js';
 import type { CurrencyId, RateSnapshot, Source } from '#lib/domain/types.js';
 import { mergeRates, type ProviderRates } from './merge.js';
-import { fromFawazahmed0, fromFrankfurter, type ProviderOptions } from './providers.js';
+import {
+	fromFawazahmed0,
+	fromFrankfurter,
+	fromRateSudan,
+	RATE_SUDAN,
+	RATE_SUDAN_MAX_AGE_DAYS,
+	type ProviderOptions
+} from './providers.js';
 
 type Fetch = typeof fetch;
 
@@ -31,8 +39,13 @@ export async function loadLiveRates(
 	fetch: Fetch,
 	opts: LiveRatesOptions
 ): Promise<LiveRatesResult> {
+	const stamp = utcStamp(opts.now);
 	const providers: ProviderRates[] = [];
 	const errors: unknown[] = [];
+
+	const sudan = opts.wanted.has('SDG')
+		? fromRateSudan(fetch, stamp.today, opts).catch(() => undefined)
+		: Promise.resolve(undefined);
 
 	try {
 		providers.push(await fromFrankfurter(fetch, opts));
@@ -54,16 +67,28 @@ export async function loadLiveRates(
 		throw new AggregateError(errors, 'All live rate providers failed');
 	}
 
-	const { snapshot, missing } = mergeRates({
-		wanted: opts.wanted,
-		providers,
-		...utcStamp(opts.now)
-	});
+	const parallel = await sudan;
+	if (parallel) providers.unshift(parallel);
+
+	const { snapshot, missing } = mergeRates({ wanted: opts.wanted, providers, ...stamp });
 
 	const stale: CurrencyId[] = [];
+	// A recent bundled parallel rate beats a live official one.
+	const bundled = opts.fallback?.rates.SDG;
+	if (
+		opts.wanted.has('SDG') &&
+		!parallel &&
+		bundled?.source === RATE_SUDAN.id &&
+		daysBetween(bundled.date, stamp.today) >= 0 &&
+		daysBetween(bundled.date, stamp.today) <= RATE_SUDAN_MAX_AGE_DAYS
+	) {
+		snapshot.rates.SDG = bundled;
+		if (!snapshot.sources.some((s) => s.id === RATE_SUDAN.id)) snapshot.sources.push(RATE_SUDAN);
+		stale.push('SDG');
+	}
 	const stillMissing: CurrencyId[] = [];
 	const sources = new Map<string, Source>(snapshot.sources.map((s) => [s.id, s]));
-	for (const code of missing) {
+	for (const code of missing.filter((c) => !stale.includes(c))) {
 		const old = opts.fallback?.rates[code];
 		if (!old) {
 			stillMissing.push(code);

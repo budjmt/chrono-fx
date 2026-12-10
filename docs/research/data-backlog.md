@@ -202,7 +202,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **Today's rates that are only official (2026-12-03).** Cuba, North Korea, Sudan, Somalia and Yemen are rated D with
   a note (`OFFICIAL_ONLY` in `rates/merge.ts`). Eritrea and Turkmenistan (D) and Burma, Burundi and Malawi (C) were added 2026-12-04. **Still open:** no free feed has their market rates, so a
   conversion through prices to today comes out several times too high (Sudan: 599 to the dollar, where our 2025 average is 2,213).
-  Ethiopia and Libya: no current quote of a wide gap found.
+  Ethiopia and Libya: no current quote of a wide gap found. **Sudan done 2026-12-10 (R-008):** the parallel-market
+  midpoint from Rate Sudan at C, ahead of the official rate (spec §6.5).
 - **Indexes that stopped (2026-12-03).** Syria, Curaçao, Burma and Eritrea end in 2019, the Cayman Islands and New Caledonia in
   2016, Yemen in 2014. They still stand in for today's prices, but are rated D (`STALE_AFTER`), so "most reliable"
   converts first. **To fix:** newer figures from each statistics office.

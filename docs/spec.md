@@ -452,6 +452,11 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
 **Recommendation (revised after M0): live client-side fetch, with no scheduled job or extra infrastructure.**
 - M0 confirmed that Frankfurter, jsDelivr and the pages.dev mirror all send `access-control-allow-origin: *`, and that both free sources cover all 153 current catalog currencies. Frankfurter allows caching and commercial use, and has no quotas.
 - The client fetches **Frankfurter** directly. On failure it falls back to **fawazahmed0/exchange-api** (mirror fallback as its author asks), then to the **snapshot bundled at build time** with a visible notice (N4). Per-currency source and date are recorded for F8 as before.
+- **Sudanese pound (R-008, 2026-12-10):** before either source, the client takes the parallel-market midpoint from
+  [Rate Sudan](https://www.ratesudan.com/en/data) (CC BY 4.0, CORS open), tier C, if it is dated today or up to three
+  days earlier and its quotes aren't crossed; then a bundled Rate Sudan quote of the same age; then the official
+  rate at tier D. Other currencies are unaffected. The official rate was about 600 pounds to the dollar against a
+  street rate near 11,800.
 - `scripts/rates` still produces the bundled snapshot, but only when the site is built. No daily job.
 - **Trade-off accepted:** visitors' browsers contact frankfurter.dev (and, on failure, jsDelivr/Cloudflare). This is disclosed on the Attributions & Methodology page. It also removes the earlier advantage of no third-party calls.
 - A keyed provider (§10 Q5) is not possible without a proxy under this design, because keys can't ship to the client. That is another reason not to add one in v1.

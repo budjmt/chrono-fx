@@ -49,6 +49,12 @@ export const CONTEXT: Record<
 		context:
 			'Fallback for current rates when Frankfurter is unavailable or lacks a currency. Its upstream sources are undocumented.'
 	},
+	'rate-sudan-parallel-usd': {
+		group: 'rates',
+		tier: 'C',
+		context:
+			'Current rate of the Sudanese pound only: the midpoint of buy and sell quotes on the parallel market, which the site collects from informants and calls indicative. The official rate, which the other sources give, was a twentieth of it in December 2026. Used if no more than three days old.'
+	},
 	definition: {
 		group: 'rates',
 		tier: 'A',

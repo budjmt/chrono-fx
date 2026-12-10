@@ -45,6 +45,7 @@ export const TIER_INFO: Record<
 		caution: 'Estimated: treat with caution',
 		usedFor: [
 			'Data before 1900 from Clio Infra.',
+			'The Sudanese pound’s current rate, an indicative parallel-market quote (Rate Sudan).',
 			'The synthetic euro-area price index before 1990.',
 			'Currency unions priced with one member’s price index (e.g. the CFA franc with Côte d’Ivoire’s).',
 			'Price indices extended across years Clio Infra leaves blank, taken as 0% inflation.',

@@ -45,7 +45,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | open       |             |                                              |
 | [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | open       |             |                                              |
 | [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex       |                                              |
-| [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | handed-off | Codex       |                                              |
+| [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | open       |             |                                              |
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | open       |             |                                              |
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
 | [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | open       |             |                                              |
@@ -270,6 +270,11 @@ Codex filed the [partial extreme-price handoff](investigations/R-007-extreme-pri
 P2 · Suited to: Deep Research · Origin: [data-backlog §5, "Today's rates that are only official"](data-backlog.md#5-coverage-gaps)
 
 Codex verified live endpoints from the published app's browser origin and filed a [partial handoff](investigations/R-008-current-market-rate-sources/HANDOFF.md) on 2026-12-08. The [Deep Research report](investigations/R-008-current-market-rate-sources/2026-12-07-R-008-market-rates.md) led to one SDG integration candidate. Other markets remain open for the access, scope and reuse checks in the handoff.
+
+**Integrated in part 2026-12-10 by Claude Code** (commit `R-008: …`), as the user decided: SDG's current rate is Rate
+Sudan's parallel-market midpoint at C (`fromRateSudan` in `rates/providers.ts`; spec §6.5), live or bundled if no
+more than three days old, then the official rate at D. The feed's field is `buy`/`sell`, not bid/ask. Open: Yemen's
+two note markets, Ethiopia and Libya, and the other currencies in the question.
 
 - **Question:** Cuba, North Korea, Sudan, Somalia, Yemen, Eritrea and Turkmenistan (D) and Burma, Burundi and
   Malawi (C) have only official current rates, so conversions through prices to today can be several times too
