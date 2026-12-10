@@ -39,7 +39,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | ID              | Title                                                                            | P   | Status     | Owner       | Depends on                                   |
 | --------------- | -------------------------------------------------------------------------------- | --- | ---------- | ----------- | -------------------------------------------- |
 | [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | handed-off | Codex       |                                              |
-| [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | handed-off | Codex       |                                              |
+| [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | open       |             |                                              |
 | [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | handed-off | Codex       |                                              |
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | open       |             |                                              |
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | handed-off | Codex       |                                              |
@@ -136,6 +136,14 @@ Codex filed the [review handoff for the US and Canada CPI comparison](investigat
 P1 · Suited to: Deep Research, then Codex · Origin: [data-backlog §5, "Disagreements found on the way"](data-backlog.md#5-coverage-gaps)
 
 Deep Research received 2026-12-07. Codex verified the targeted findings in the current checkout (main, baseline `844ba8c`) and filed a [partial handoff](investigations/R-002-spain-1946-48/HANDOFF.md) for review. The Bank of Spain workbook and the 1949 rate definition remain open.
+
+**Integrated in part 2026-12-09 by Claude Code** (commit `R-002: …`): ESP 1946–48 (10.95, the Fed's figure) rated C
+through `EXCHANGE_CONTROLS`, quoting Banco de España, _Estudios de Historia Económica_ 66, p. 66; Andorra's peseta
+follows. ESP 1949 (30.385, C) now says it isn't the official rate: the same study's appendix A.4 (p. 115) has the
+official rate (series 26a) at 10.95 and the weighted official rate (26b) at 14.89. The Fed-note additions and IEME
+wording were not taken (they would need the BOE notices cited). Found in review, open: the IMF's 1950–58 figures
+(39.65–39.80, C) aren't series 26a either; what they measure needs settling with 1949's. The 1949 trade-rate method
+and the Bank of Spain workbook remain open.
 
 - **Question:** The app shows the Federal Reserve's 10.95 pesetas a dollar for 1946–48, rated A; Reinhart and
   Rogoff give official rates of 13.47, 16.81 and 17.69 and a parallel market of 22–36, and the series jumps to 30.4

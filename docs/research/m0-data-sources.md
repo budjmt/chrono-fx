@@ -500,6 +500,16 @@ Code against the PDFs themselves (imf.org refuses scripted downloads; copies wer
 - **Rule:** grade a year C only where a dated source shows the premium or the restriction in force for most of it; a reform
   inside the year is described in the entry's comment, not the note.
 
+### Spain under exchange control, 1946–49 (2026-12-09, R-002)
+
+- **1946–48:** the Fed's 10.95 is the IEME's official dollar buying rate; a black market grew beside it
+  (Martínez-Ruiz and Nogues-Marco 2014, Banco de España _Estudios de Historia Económica_ 66, p. 66). Rated C through
+  `EXCHANGE_CONTROLS`.
+- **1949:** Reinhart and Rogoff's 30.385 is labelled official, but the same study's appendix A.4 (p. 115) has the
+  official rate (series 26a) at 10.95 from 1945 to 1954 and beyond, the weighted official rate (26b) at 14.89 in 1949,
+  and Tangier's market at 40.27. Kept at C with a note saying so; which rate to use is open.
+- **Open:** the IMF's 1950–58 figures (39.65–39.80) aren't series 26a either.
+
 ### What kind of rate: Czechoslovakia, North Korea, Albania, Bulgaria (2026-12-09, R-010, R-014)
 
 - **Czechoslovakia 1970–89** (`UN_FILLS`, un-ama.ts): the UN's figures are the commercial rate in every year, matching

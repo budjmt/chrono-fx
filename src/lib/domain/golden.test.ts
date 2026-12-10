@@ -2215,3 +2215,27 @@ describe('golden: Albania and Bulgaria after the war (R-014, 2026-12-09)', () =>
 		}
 	});
 });
+
+describe('golden: Spain under exchange control, 1946–49 (R-002, 2026-12-09)', () => {
+	const at = (y: number) => {
+		const s = history.fx['ESP']!;
+		const seg = s.segments.find(([from, to]) => from <= y && y <= to)!;
+		return { value: s.values[y - s.start], tier: seg[3], note: history.notes?.[seg[4]!] ?? '' };
+	};
+	it('rates 1946–48’s official 10.95 C, citing the Banco de España', () => {
+		for (const y of [1946, 1947, 1948]) {
+			const p = at(y);
+			expect(p.value).toBe(10.95);
+			expect(p.tier).toBe('C');
+			expect(p.note).toMatch(/exchange controls.*Banco de España/);
+		}
+		expect(at(1945).tier).toBe('C');
+	});
+	it('says 1949’s figure is not the official rate', () => {
+		const p = at(1949);
+		expect(p.value).toBe(30.385);
+		expect(p.note).toMatch(
+			/^The average of monthly figures that Reinhart and Rogoff’s workbook calls/
+		);
+	});
+});

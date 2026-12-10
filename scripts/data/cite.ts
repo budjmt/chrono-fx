@@ -238,6 +238,14 @@ export const BOOKS = {
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
 	},
+	// Spain's rates, 1880–1975 (R-002).
+	'bde-estudios-66': {
+		citation:
+			'Martínez-Ruiz, E., & Nogues-Marco, P. (2014). Crisis cambiarias y políticas de intervención en España, 1880-1975 (Banco de España, Estudios de Historia Económica 66)',
+		url: 'https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf',
+		file: '.cache/books/bde-estudios-66.pdf',
+		offset: 2
+	},
 	// Albania and Bulgaria after the war (R-014).
 	'bank-of-albania-history': {
 		citation: 'Bank of Albania, Historia e Bankës Qendrore në Shqipëri (2003)',

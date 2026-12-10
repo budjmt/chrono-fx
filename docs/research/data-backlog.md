@@ -162,9 +162,13 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   - **Spain 1946–48:** the Federal Reserve's 10.95, rated A, against Reinhart and Rogoff's official 13.47, 16.81
     and 17.69, and 22 to 36 on the parallel market. West Germany's yearbook also has 10.95 (9.132 US cents, New York)
     for the end of 1948, so the value stands; what is doubtful is the A. 1949 is theirs (30.4), so the series jumps there.
-    **To fix:** what trade paid in those years (Bank of Spain historical series).
+    **Done in part (2026-12-09, R-002):** 1946–48 rated C, quoting the Banco de España; 1949's note says 30.385
+    isn't the official rate (10.95 in the Bank's series 26a; 14.89 weighted). Still open: what to use for 1949 and
+    the IMF's 1950–58 figures, which aren't series 26a either.
   - **Czechoslovakia and North Korea at 1970:** the official rates to 1969 (7.20 and 1.20) meet the UN's from 1970 (27 and
-    2.57), though the official ones hadn't changed by January 1970. The notes say so. **To fix:** which rate the UN used.
+    2.57), though the official ones hadn't changed by January 1970. The notes say so. **Settled (2026-12-09, R-010):**
+    the UN's Czechoslovak figures are the commercial rate in every year 1970–89 (World Bank table 3.5), and North
+    Korea's 2.57 the noncommercial rate for capitalist countries; the notes say so.
   - **Liberia 1992–94:** their parallel rate (4.95, 4.50) doesn't fit 42 in 1995, so §1 stays open.
 - **The Eastern bloc's official rates (done 2026-12-04, 1946–69).** From the two Germanies' statistical yearbooks
   (`sources/german-yearbooks.ts`; m0-data-sources.md, "Data backlog, seventh pass"): Czechoslovakia 1953–69, Romania
