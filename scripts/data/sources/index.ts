@@ -1399,6 +1399,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.bundesbank.de/resource/blob/622372/87bb480b1c663920e787ace4585e40f0/mL/purchaising-power-equivalents-data.pdf'
 		}
 	},
+	'dgbas-cpi': {
+		id: 'dgbas-cpi',
+		name: 'DGBAS, Time Series of Consumer Price Indices (Taiwan)',
+		url: 'https://eng.stat.gov.tw/cp.aspx?n=2327&s=2651',
+		license: 'Open Government Data License, version 1.0 (Taiwan); attribution required',
+		ref: {
+			type: 'dataset',
+			author: 'Directorate-General of Budget, Accounting and Statistics, Executive Yuan',
+			date: '2026',
+			retrieved: '2026-12-09',
+			title: 'Time Series of Consumer Price Indices',
+			detail: 'cpiidx.xls, yearly index, 2021 = 100',
+			url: 'https://ws.dgbas.gov.tw/001/Upload/464/relfile/10320/2701/cpiidx.xls'
+		}
+	},
 	'pwt-na': {
 		id: 'pwt-na',
 		name: 'Penn World Table 11.0, national accounts data',

@@ -60,7 +60,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-020](#r-020) | Series with no file found                                                        | P3  | handed-off | Codex       |                                              |
 | [R-021](#r-021) | Economies with no price index                                                    | P3  | handed-off | Codex       |                                              |
 | [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | open       |             |                                              |
-| [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | handed-off | Codex       |                                              |
+| [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | done       | Claude Code |                                              |
 | [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | handed-off | Codex       |                                              |
 | [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | handed-off | Codex       |                                              |
 | [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | open       |             |                                              |
@@ -482,6 +482,12 @@ P3 · Suited to: Codex · Origin: as R-021
 P3 · Suited to: Codex · Origin: [data-backlog §5, "Taiwan"](data-backlog.md#5-coverage-gaps)
 
 Codex filed the [review handoff for the Taiwan national CPI verification](investigations/R-023-taiwan-dgbas-cpi/HANDOFF.md) on 2026-12-09.
+
+**Done 2026-12-10 by Claude Code** (commit `R-023: …`): `cpi.TW` now takes DGBAS's linked index for 1959–2025
+(`sources/dgbas.ts`, values read from `cpiidx.ods`, identical to the handoff's table), registered as `dgbas-cpi` under
+OGDL-Taiwan-1.0 with attribution: 1959–80 B (urban, linked; Taiwan Province to 1970), 1981–2025 A. 2026 left out. The
+PWT household deflator now chains at 1959 for 1951–58 (C, ratios unchanged). 100 TWD of 1959 is 1,036.90 in 2025
+(was 730.59); 1980→1981 is 116.33. No exchange-rate change.
 
 - **Question:** Taiwan's prices 1951–79 are Penn World Table's consumption deflator. Find the statistics office's
   (DGBAS) CPI, kept since 1959, as a file with its licence.

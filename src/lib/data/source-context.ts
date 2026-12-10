@@ -557,11 +557,17 @@ export const CONTEXT: Record<
 		context:
 			'What a mark would buy, for 1873–1880 (prices in Nuremberg) and 1914–1919, which the Bundesbank marks as highly uncertain. Printed to one decimal, so levels are rounded by up to 4%.'
 	},
+	'dgbas-cpi': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'Taiwan’s consumer price index from 1959, as its statistics office (DGBAS) publishes it. To 1980 it is an urban index, linked by the office to the later one, and to 1970 it covers Taiwan Province only, so those years are rated B.'
+	},
 	'pwt-na': {
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Taiwan’s prices 1951–1979: what households’ purchases cost, from the national accounts. It stands in for a consumer price index, which no database here has before 1980.'
+			'Taiwan’s prices 1951–1958: what households’ purchases cost, from the national accounts. It stands in for a consumer price index, which Taiwan’s statistics office publishes from 1959.'
 	},
 	'pwt-xr': {
 		group: 'fx',

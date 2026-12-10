@@ -500,6 +500,15 @@ Code against the PDFs themselves (imf.org refuses scripted downloads; copies wer
 - **Rule:** grade a year C only where a dated source shows the premium or the restriction in force for most of it; a reform
   inside the year is described in the entry's comment, not the note.
 
+### Taiwan's consumer prices from DGBAS (2026-12-10, R-023)
+
+**DGBAS, _Time Series of Consumer Price Indices_** (https://eng.stat.gov.tw/cp.aspx?n=2327&s=2651; `cpiidx.xls` and
+`.ods`, 2021 = 100). Licence: Open Government Data License – Taiwan 1.0, attribution required. Yearly index 1959–2025
+in `sources/dgbas.ts`; the English and Chinese workbooks agree in all 67 years. Urban index to 1980, linked by the
+publisher to the all-territory index (B); Taiwan Province only to 1970 (the table's note). Replaces the Penn World
+Table deflator for 1959–79 (it rose 37.65% in 1974 against DGBAS's 47.47%) and the IMF's WEO from 1980 (49.34 in 1980
+against 47.02). The deflator still covers 1951–58, chained at 1959.
+
 ### Poland and Hungary, 1968–90 (2026-12-10, R-003)
 
 - **Poland 1979–84:** the World Bank's official 33.20 to 113.24, against a black market "about three times the official

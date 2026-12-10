@@ -727,10 +727,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 
 	it('has prices for Taiwan', () => {
 		const tw = history.cpi.TW!;
-		// The IMF's index from 1980, the national accounts' deflator before.
-		near(at(tw, 1981)! / at(tw, 1980)!, 54.7 / 49.34, 0.001);
-		near(at(tw, 1974)! / at(tw, 1973)!, 0.34679 / 0.25194, 0.001);
-		expect(tierAt(tw, 1974)).toBe('C');
+		// The statistics office's index from 1959 (R-023), the national accounts' deflator before.
+		near(at(tw, 1981)! / at(tw, 1980)!, 54.7 / 47.02, 0.001);
+		near(at(tw, 1974)! / at(tw, 1973)!, 29.48 / 19.99, 0.001);
+		expect(tierAt(tw, 1974)).toBe('B');
+		expect(tierAt(tw, 1958)).toBe('C');
 	});
 
 	it('converts all of Venezuela’s bolívares, in the unit of each', () => {
@@ -2291,5 +2292,18 @@ describe('golden: Liberia’s dollar, 1985–97 (R-016, 2026-12-10)', () => {
 			expect(amount(r)).toBeCloseTo(usd, 3);
 			expect(r.ok && r.tier).toBe(tier);
 		}
+	});
+});
+
+describe('golden: Taiwan’s official consumer prices (R-023, 2026-12-10)', () => {
+	it('uses the statistics office’s index from 1959: B to 1980, A after', () => {
+		const t = (a: number, b: number) => run(100, 'TWD', a, 'TWD', b, 'itc');
+		near(amount(t(1959, 2025)), 1036.9, 1e-4);
+		expect(t(1959, 2025)).toMatchObject({ ok: true, tier: 'B' });
+		near(amount(t(1980, 1981)), 116.33, 1e-4);
+		expect(t(1981, 2025)).toMatchObject({ ok: true, tier: 'A' });
+		// The national-accounts deflator before 1959 keeps its year-on-year changes.
+		near(amount(t(1951, 1958)), 200.23, 1e-4);
+		expect(t(1951, 1958)).toMatchObject({ ok: true, tier: 'C' });
 	});
 });

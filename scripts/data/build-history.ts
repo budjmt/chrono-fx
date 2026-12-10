@@ -108,6 +108,7 @@ import {
 } from './monthly.js';
 import { citeText } from './cite.js';
 import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js';
+import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
 import { TAIWAN_DEFLATOR, TAIWAN_MULTIPLE, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { SILVER_FX } from './sources/us-mint.js';
@@ -167,6 +168,7 @@ const SHORT: Record<string, string> = {
 	'fed-bms-1941-1970': 'The Federal Reserve',
 	'fed-bms-1914-1941': 'The Federal Reserve',
 	'pwt-xr': 'the Penn World Table',
+	'dgbas-cpi': 'Taiwan’s statistics office',
 	'un-ama': 'The UN',
 	'bcb-fx': 'Brazil’s central bank',
 	'reinhart-parallel': 'Reinhart and Rogoff',
@@ -2032,6 +2034,15 @@ async function main() {
 				});
 			}
 		}
+		// Taiwan's own index (R-023), ahead of the IMF's.
+		if (e === 'TW')
+			for (const [y, value] of Object.entries(DGBAS_CPI))
+				base.set(Number(y), {
+					value,
+					source: 'dgbas-cpi',
+					tier: Number(y) <= DGBAS_URBAN_TO ? 'B' : 'A',
+					...(Number(y) <= DGBAS_URBAN_TO ? { note: DGBAS_URBAN_NOTE } : {})
+				});
 		// Gaps no other source fills: the IMF World Economic Outlook (1980 on).
 		const weoE = weoC.get(e) && new Map([...weoC.get(e)!].filter(([y]) => !noPrices(e, y)));
 		if (weoE && !base.size) {

@@ -5,20 +5,20 @@
 			"bytes": 553534
 		},
 		"core/details.json": {
-			"version": "details-f83d3fef6093",
-			"bytes": 289452
+			"version": "details-830a6de173b9",
+			"bytes": 289217
 		},
 		"core/history.json": {
-			"version": "history-399089b4ac8e",
-			"bytes": 1387345
+			"version": "history-11fa794df4c1",
+			"bytes": 1387926
 		},
 		"core/monthly.json": {
 			"version": "monthly-365cbb6172d9",
 			"bytes": 101222
 		},
 		"core/summary.json": {
-			"version": "summary-6da1145dc956",
-			"bytes": 82695
+			"version": "summary-6c1dfc29ffb5",
+			"bytes": 82663
 		}
 	}
 }
