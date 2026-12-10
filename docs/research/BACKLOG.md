@@ -71,7 +71,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | done       | Claude Code |                                              |
 | [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Codex       |                                              |
 | [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | handed-off | Codex       |                                              |
-| [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | handed-off | Codex       |                                              |
+| [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | open       |             |                                              |
 | [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | open       |             |                                              |
 | [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | open       |             |                                              |
 | [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex       |                                              |
@@ -715,6 +715,12 @@ Codex checked the [Deep Research return](investigations/R-033-ancient-gold-silve
 P2 · Suited to: Deep Research · Origin: [deep-history-backlog §6, last paragraph](deep-history-backlog.md#6-order-of-work); [m5/grain-wages.md §4](m5/grain-wages.md)
 
 Codex checked the [Deep Research report](investigations/R-034-english-day-wages/R-034-english-day-wages-REPORT.md) on 2026-12-08. The [partial handoff](investigations/R-034-english-day-wages/HANDOFF.md) records local Westminster, St Paul's and Surrey comparisons. A reusable annual series and place-specific application handling remain open.
+
+**Integrated in part 2026-12-10 by Claude Code** (commit `R-034: …`), as the user decided: the statute point (1½d,
+160 days for a pound, D) stays, and its note now gives Westminster's labourers at 3d or 2½d by season in 1342–43
+and 1347–48 (Ayers 2020, Table 5b p. 78, re-read from the page image). No 1351–52 point was added: it is one site
+and one account, and the handoff keeps place-specific wages apart from `X-XWG`. The report misquotes Paker et al.
+("paid" for "earned"). Open: the St Paul's schedule, Surrey 1780 (Trusler p. 153), and later wages.
 
 - **Question:** "In days of work" has English wages only for 1342–50; Clark's and Phelps Brown–Hopkins's series have
   no open licence. Find an openly licensed (or public-domain primary) series of unskilled or building labourers'

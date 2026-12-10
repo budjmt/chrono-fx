@@ -575,6 +575,15 @@ export const BOOKS = {
 		offset: -34
 	},
 	// Edgar's reform of c. 973 (R-044). Printed p. 52 is PDF p. 18.
+	// What labourers were paid at Westminster, 1342–48 (R-034). Printed p. 78 is PDF p. 89. © 2020,
+	// the publisher's preview; figures cited as facts.
+	'ayers-2020': {
+		citation:
+			'Ayers, T. (ed.), with M. Jurkowski (2020). The Fabric Accounts of St Stephen’s Chapel, Westminster, 1292–1396, vol. I. London Record Society; Boydell Press',
+		url: 'https://api.pageplace.de/preview/DT0400.9781787446151_A43370289/preview-9781787446151_A43370289.pdf',
+		file: '.cache/books/ayers-2020.pdf',
+		offset: 11
+	},
 	'metcalf-northover-1986': {
 		citation:
 			'Metcalf, D. M., & Northover, J. P. (1986). Interpreting the alloy of the later Anglo-Saxon coinage. British Numismatic Journal, 56, 35–63',

@@ -1533,6 +1533,11 @@ const STATUTE_CITES = [
 		'shall take the liveries and wages accustomed in the twentieth year or four years before',
 		'a master mason 4 d and other masons 3 d and their servants 1½ d',
 		'without meat and drink that is from Easter to Michaelmas'
+	]),
+	// R-034: labourers on the king's works at Westminster, accounts 35 (1342–43) and 38 (1347–48).
+	book('ayers-2020', 78, [
+		'Table 5b. Wages, 1331–48',
+		'Seasonal wage ranges are divided by an oblique.'
 	])
 ];
 const statuteWage = (): AncientAnchor => ({
@@ -1542,7 +1547,7 @@ const statuteWage = (): AncientAnchor => ({
 	value: 240 / 1.5,
 	tier: 'D',
 	source: 'wiki-statute-labourers',
-	note: `A labourer’s day in England, 1342–1350: 1½ pence in summer without food, a mason’s servant’s wage as the Statute of Labourers (1351) held it to 1346’s. A legal ceiling, for the summer. ${STATUTE_CITES.map(citeText).join(' ')}`,
+	note: `A labourer’s day in England, 1342–1350: 1½ pence in summer without food, a mason’s servant’s wage as the Statute of Labourers (1351) held it to 1346’s. A legal ceiling, for the summer: labourers on the king’s works at Westminster were paid 3 or 2½ pence a day by season in 1342–43 and 1347–48 (80 to 96 days for a pound). ${STATUTE_CITES.map(citeText).join(' ')}`,
 	hub: 'GBP'
 });
 
