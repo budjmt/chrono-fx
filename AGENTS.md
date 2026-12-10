@@ -88,6 +88,7 @@ Do not commit, push, merge or publish changes unless authorized.
 | [TODO.md](TODO.md)                                                             | Remaining work by milestone                                                                  |
 | [docs/research/BACKLOG.md](docs/research/BACKLOG.md)                           | Research tasks with IDs, owners and status (drawn from the three above)                      |
 | [docs/research/PROTOCOL.md](docs/research/PROTOCOL.md)                         | How agents claim, carry out, hand over and integrate research                                |
+| [docs/research/OUTREACH.md](docs/research/OUTREACH.md)                         | Permissions and documents to request from outside parties (the user sends them)              |
 
 ## Commands
 
