@@ -16,6 +16,7 @@
  * Verification notes: docs/research/m0-data-sources.md §"Lineage and redenominations".
  */
 import type { Currency, LineageLink, Reference, Source } from '../../src/lib/domain/types.js';
+import { book, BOOKS, doc, DOCS, type BookId, type Citation } from './cite.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 
 /** The quotes behind the older money's links (in their notes), for the citation check. */
@@ -284,6 +285,44 @@ const CBN = {
 		url: 'https://www.cbn.gov.ng/Currency/historycur.html',
 		retrieved: '2026-11-30'
 	} satisfies Reference
+};
+
+/**
+ * The instruments and central banks' records behind changeovers, with the quotes that date them
+ * (R-005). Each is checked against the document (LINEAGE_CITES, citations.ts).
+ */
+export const LINEAGE_CITES: { label: string; cite: Citation }[] = [
+	// Quoted in the X-GHD → GHC note.
+	{
+		label: 'X-GHD → GHC (note)',
+		cite: doc(
+			'bog-evolution',
+			'was introduced on 17th February, 1967 to replace the 1965 cedi at a rate of ¢ 1.20=N¢ 1.00'
+		)
+	}
+];
+const OFFICIAL = (label: string, cite: Citation, page?: number) => {
+	LINEAGE_CITES.push({ label, cite });
+	const src = cite.book ? BOOKS[cite.book as BookId] : DOCS[cite.doc!]!;
+	const url =
+		page && cite.book
+			? `${src.url}#page=${page + ((BOOKS[cite.book as BookId] as { offset?: number }).offset ?? 0)}`
+			: src.url;
+	// Each document is a source of its own, so that its listing links to it.
+	const id = `lineage-${cite.book ?? cite.doc}`;
+	if (!LINEAGE_SOURCES.some((s) => s.id === id))
+		LINEAGE_SOURCES.push({
+			id,
+			name: src.citation,
+			url: src.url,
+			ref: { type: 'webpage', title: src.citation, url: src.url, retrieved: '2026-12-10' }
+		});
+	return {
+		source: id,
+		citation: `${src.citation}${page ? `, p. ${page}` : ''}`,
+		url,
+		ref: { type: 'webpage', title: src.citation, url, retrieved: '2026-12-10' } satisfies Reference
+	};
 };
 
 /** `retrieved`: when the article was read, if not with the first batch. */
@@ -612,7 +651,18 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Angolan kwanza'),
 		note: 'At par, but only 5% of old notes could be exchanged; the rest went into government securities'
 	}),
-	link('AON', 'AOR', '1995-07-01', 1000, 'B', WIKI('Angolan kwanza')),
+	// R-005: the law took effect on publication, 1 July 1995 (art. 10).
+	link('AON', 'AOR', '1995-07-01', 1000, 'A', {
+		...OFFICIAL(
+			'AON → AOR',
+			book('angola-lei-4-95', 1, [
+				'O Kwanza Reajustado equivale a 1 000 Novos',
+				'entra em vigor na data da sua'
+			]),
+			1
+		),
+		note: 'The adjusted kwanza became the unit of account when the law was published; old notes circulated while they were exchanged.'
+	}),
 	link('BGO', 'BGM', '1952-05-12', 100, 'B', WIKI('Bulgarian lev')),
 	link('BGM', 'BGL', '1962-01-01', 10, 'B', WIKI('Bulgarian lev')),
 	link('BOL', 'BOP', '1963-01-01', 1000, 'B', WIKI('Bolivian peso')),
@@ -629,7 +679,15 @@ export const LINEAGE: LineageLink[] = [
 	link('CLE', 'CLP', '1975-09-29', 1000, 'B', WIKI('Chilean peso')),
 	link('ECS', 'USD', '2000-03-13', 25_000, 'B', WIKI('Ecuadorian sucre')),
 	link('GEK', 'GEL', '1995-10-02', 1_000_000, 'B', WIKI('Georgian lari')),
-	link('GHC', 'GHS', '2007-07-01', 10_000, 'B', WIKI('Ghanaian cedi')),
+	// R-005: the Annual Report gives 1 July (p. 7) and the cash issue on 3 July (p. 33).
+	link('GHC', 'GHS', '2007-07-01', 10_000, 'B', {
+		...OFFICIAL(
+			'GHC → GHS',
+			book('bog-ar-2007', 7, 'Ghana Cedi and Ghana pesewa was introduced on July 1, 2007'),
+			7
+		),
+		note: 'The new notes and coins were issued on 3 July (Annual Report, p. 33); the old ones stayed in use to the end of 2007.'
+	}),
 	// Wikipedia says the franc returned "in 1985"; ISO withdrew the syli in February 1986.
 	// Liganda: "Presidential decree [No. 4] on the currency reform" of 3 January 1986, new notes from
 	// 6 January, the syli demonetised on 28 January; "Transition 1 : 1". ISO List Three withdraws GNS
@@ -663,7 +721,17 @@ export const LINEAGE: LineageLink[] = [
 	link('MDC', 'MDL', '1993-11-29', 1000, 'B', WIKI('Moldovan leu')),
 	link('MGF', 'MGA', '2005-01-01', 5, 'B', WIKI('Malagasy ariary')),
 	link('MKN', 'MKD', '1993-05-01', 100, 'B', WIKI('Macedonian denar')),
-	link('MLF', 'XOF', '1984-06-01', 2, 'B', WIKI('Malian franc')),
+	link('MLF', 'XOF', '1984-06-01', 2, 'A', {
+		...OFFICIAL(
+			'MLF → XOF',
+			book('bceao-wamu-2', 549, [
+				'as from 1 June 1984, the Malian Franc issued by the Central Bank of Mali stands demonetized',
+				'= 2 Malian Francs was maintained'
+			]),
+			549
+		),
+		note: 'Malian francs could still be changed at banks for a time after 1 June.'
+	}),
 	link('MTP', 'MTL', '1972', 1, 'B', {
 		...WIKI('Maltese lira'),
 		note: 'Same currency; English name changed from pound to lira'
@@ -692,7 +760,19 @@ export const LINEAGE: LineageLink[] = [
 	link('VNN', 'VND', '1985-09-14', 10, 'B', WIKI('Vietnamese đồng')),
 	link('ZRZ', 'ZRN', '1993-10-22', 3_000_000, 'B', WIKI('Zaire (currency)')),
 	link('ZRN', 'CDF', '1998-06-30', 100_000, 'B', WIKI('Congolese franc')),
-	link('ALK', 'ALL', '1965-08-01', 10, 'B', WIKI('Albanian lek')),
+	// R-005: prices, wages and accounts in new lek from 16 August.
+	link('ALK', 'ALL', '1965-08-16', 10, 'B', {
+		...OFFICIAL(
+			'ALK → ALL',
+			book(
+				'bank-of-albania-history',
+				115,
+				'Nga 16 gushti 1965, çmimet e mallrave dhe të shërbimeve, pagat e punës'
+			),
+			115
+		),
+		note: 'Prices, wages, pensions and accounts were reckoned in the new lek from 16 August 1965.'
+	}),
 	link('CSK', 'CZK', '1993-02-08', 1, 'B', { ...WIKI('Czech koruna'), primary: true }),
 	// The Yugoslav dinar's redenominations, the currencies that replaced it as the federation broke
 	// up, and Bosnia's dinars. The line to Serbia's dinar is the one
@@ -1015,11 +1095,34 @@ export const LINEAGE: LineageLink[] = [
 	link('XCD', 'BBD', '1973', 1, 'B', WIKI('Barbadian dollar')),
 	{ ...link('X-XWP', 'X-GHN', '1958', 1, 'B', WIKI('British West African pound')) },
 	link('X-GHN', 'X-GHD', '1965-07-19', 1 / 2.4, 'B', WIKI('Ghanaian cedi')),
-	link('X-GHD', 'GHC', '1967-02-23', 1.2, 'B', WIKI('Ghanaian cedi')),
+	// R-005: kept at Wikipedia's 23 February; the Bank of Ghana says 17 February.
+	link('X-GHD', 'GHC', '1967-02-23', 1.2, 'B', {
+		...WIKI('Ghanaian cedi'),
+		note: 'The Bank of Ghana dates the new cedi to 17 February 1967: “introduced on 17th February, 1967 to replace the 1965 cedi at a rate of ¢ 1.20=N¢ 1.00”. The date used here, 23 February, is Wikipedia’s.'
+	}),
 	link('X-DZR', 'X-DZF', '1960-01-01', 100, 'B', WIKI('Algerian franc')),
-	link('X-DZF', 'DZD', '1964-04-01', 1, 'B', WIKI('Algerian franc')),
+	// R-005: Law 64-111 of 10 April 1964, art. 3; notes were exchanged from 11 April.
+	link('X-DZF', 'DZD', '1964-04-10', 1, 'A', {
+		...OFFICIAL(
+			'X-DZF → DZD',
+			book('jora-1964-30', 443, [
+				'Loi n° 64-111 du 10 avril 1964 instituant',
+				'de plein droit au taux de un dinar pour un nouveau'
+			]),
+			443
+		),
+		note: 'The law instituting the dinar converted earlier obligations at one dinar to one new franc.'
+	}),
 	link('X-BSP', 'BSD', '1966-05-25', 7 / 20, 'B', {
-		...WIKI('Bahamian pound'),
+		...OFFICIAL(
+			'X-BSP → BSD',
+			book(
+				'bundesbank-metadata',
+				20,
+				'7 shillings = 1 Bahamian dollar; with effect from 25 May 1966'
+			),
+			20
+		),
 		note: '7 shillings = $1, so £1 = $2.857'
 	}),
 

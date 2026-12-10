@@ -2327,3 +2327,27 @@ describe('golden: Italy 1895–1902 and the koruna in 1946 (R-020, 2026-12-10)',
 		near(amount(run(1000, 'X-CSR', 1947, 'USD', 1947, 'cti')), 20, 1e-9);
 	});
 });
+
+describe('golden: changeover dates from the laws and central banks (R-005, 2026-12-10)', () => {
+	const link = (from: string, to: string) =>
+		history.lineage.find((l) => l.from === from && l.to === to)!;
+
+	it('dates and rates the seven checked changeovers', () => {
+		for (const [from, to, date, tier] of [
+			['AON', 'AOR', '1995-07-01', 'A'],
+			['ALK', 'ALL', '1965-08-16', 'B'],
+			['X-DZF', 'DZD', '1964-04-10', 'A'],
+			['MLF', 'XOF', '1984-06-01', 'A'],
+			['X-BSP', 'BSD', '1966-05-25', 'B'],
+			['GHC', 'GHS', '2007-07-01', 'B'],
+			['X-GHD', 'GHC', '1967-02-23', 'B']
+		] as const)
+			expect(link(from, to)).toMatchObject({ date, tier });
+		expect(link('X-GHD', 'GHC').note).toMatch(/17 February 1967/);
+	});
+
+	it('keeps the ratios', () => {
+		near(amount(run(100, 'ALK', 1965, 'ALL', 1965)), 10, 1e-9);
+		near(amount(run(100, 'X-DZF', 1964, 'DZD', 1964)), 100, 1e-9);
+	});
+});

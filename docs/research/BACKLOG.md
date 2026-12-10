@@ -42,7 +42,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | open       |             |                                              |
 | [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | done       | Claude Code |                                              |
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | open       |             |                                              |
-| [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | handed-off | Codex       |                                              |
+| [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | open       |             |                                              |
 | [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | open       |             |                                              |
 | [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex       |                                              |
 | [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | handed-off | Codex       |                                              |
@@ -209,6 +209,22 @@ only; stays A). Still open: Ethiopia 2008–10, and Libya, Uzbekistan, Turkmenis
 P1 · Suited to: Codex · Origin: [data-backlog §4](data-backlog.md#4-citations-to-strengthen)
 
 Claimed and handed off locally by Codex on 2026-12-07 in the current checkout (main, baseline `844ba8c`). [Handoff](investigations/R-005-lineage-date-precision/HANDOFF.md).
+
+**Integrated in part 2026-12-10 by Claude Code** (commit `R-005: …`). Seven links now cite the document that dates
+them, each quote checked by `pnpm data:citations` (`LINEAGE_CITES`), and each document is its own lineage source:
+
+- AON→AOR 1995-07-01, now A (Lei 4/95, arts. 1 and 10, read by OCR).
+- ALK→ALL 1965-08-16 (was 08-01), B (Bank of Albania history p. 115).
+- X-DZF→DZD 1964-04-10 (was 04-01), now A (Loi 64-111, JORA of 10 April 1964, p. 443, read by OCR).
+- MLF→XOF 1984-06-01, now A (BCEAO, WAMU history vol. II, p. 549).
+- X-BSP→BSD 1966-05-25, B (Bundesbank metadata p. 20).
+- GHC→GHS kept at 2007-07-01, B (Bank of Ghana Annual Report 2007 p. 7); the 3 July cash issue (p. 33) is in the note.
+- X-GHD→GHC kept at 1967-02-23 (Wikipedia), with the Bank of Ghana's 17 February quoted in the note.
+
+**Still open:** BRB→BRC (planalto.gov.br reset the connection), X-SRP→X-RNP (IMF 20/82: HTTP 403), ZRZ→ZRN (the
+Banque du Zaïre report's URL now returns 404), MTP→MTL (Central Bank of Malta: HTTP 403) and GQE→XAF (the Le Monde
+reproduction wasn't read) are unchanged until their sources are read. The catalog starts MTL in 1968 and the
+lineage in 1972. Ghana's 1967 gazettes are still a manual download.
 
 - **Question:** About twelve lineage links give an exact day where the cited source gives only a year or month:
   AON→AOR, ALK→ALL, GQE→XAF, BRB→BRC, X-SRP→X-RNP, both cedi links, X-DZF→DZD, MLF→XOF, X-BSP→BSD, ZRZ→ZRN,

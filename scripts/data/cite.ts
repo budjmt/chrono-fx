@@ -86,6 +86,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		html: true
 	},
 	// North Korea's rates by kind (R-010).
+	// The new cedi of 1967 (R-005).
+	'bog-evolution': {
+		citation: 'Bank of Ghana, “Evolution of Currency in Ghana”',
+		url: 'https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/',
+		text: 'https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/',
+		html: true
+	},
 	'nautilus-dprk-monetary': {
 		citation: 'Nautilus Institute, DPRK Briefing Book, “Tables of Modern Monetary Systems: Asia”',
 		url: 'https://nautilus.org/publications/books/dprkbb/economy/dprk-briefing-book-tables-of-modern-monetary-systems-asia/',
@@ -245,6 +252,34 @@ export const BOOKS = {
 		url: 'https://www.elibrary.imf.org/view/journals/002/1996/104/article-A001-en.xml',
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
+	},
+	// Currency changeovers (R-005). The two laws are scans: read by OCR.
+	'angola-lei-4-95': {
+		citation: 'Angola, Lei n.º 4/95, de 1 de Julho, Diário da República, I série, n.º 26',
+		url: 'https://files.lex.ao/assembleia-nacional/1995/lei-n-o-4-95-de-01-de-julho/download/lei-n-o-4-95-de-01-de-julho_assembleia-nacional_lex-ao.pdf',
+		file: '.cache/books/angola-lei-4-95.pdf',
+		offset: 0,
+		ocrPages: [1, 2]
+	},
+	'jora-1964-30': {
+		citation:
+			'Journal officiel de la République algérienne, 10 avril 1964, n° 30: Loi n° 64-111 du 10 avril 1964 instituant l’unité monétaire nationale',
+		url: 'https://joradp.dz/FTP/Jo-Francais/1964/F1964030.pdf',
+		file: '.cache/books/jora-1964-30.pdf',
+		offset: -436,
+		ocrPages: [443]
+	},
+	'bceao-wamu-2': {
+		citation: 'BCEAO, History of the West African Monetary Union, vol. II',
+		url: 'https://www.bceao.int/sites/default/files/inline-files/Vol.-II_History-of-WAMU.pdf',
+		file: '.cache/books/bceao-wamu-2.pdf',
+		offset: 0
+	},
+	'bog-ar-2007': {
+		citation: 'Bank of Ghana, Annual Report 2007',
+		url: 'https://www.bog.gov.gh/wp-content/uploads/2019/07/AnnRep-2007.pdf',
+		file: '.cache/books/bog-ar-2007.pdf',
+		offset: 2
 	},
 	// Liberia's rates, 1985–99 (R-016). Scans without text: read by OCR.
 	'imf-cr-00-50': {

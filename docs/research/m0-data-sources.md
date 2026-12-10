@@ -500,6 +500,14 @@ Code against the PDFs themselves (imf.org refuses scripted downloads; copies wer
 - **Rule:** grade a year C only where a dated source shows the premium or the restriction in force for most of it; a reform
   inside the year is described in the entry's comment, not the note.
 
+### Changeover dates from laws and central banks (2026-12-10, R-005)
+
+Seven lineage links cite the instrument or central-bank record that dates them, through `OFFICIAL` in `lineage.ts`;
+each document is registered as a lineage source of its own (`lineage-<book>`), and its quote is checked with the
+others. Angola's Lei 4/95 and Algeria's Loi 64-111 are scans, read by OCR. Laws and central banks' records are
+official sources (A) where they fix the date and the ratio; a bank's own later history or a third party's metadata
+(Albania, the Bahamas, Ghana 2007) stays B. Albania's date moves to 16 August 1965 and Algeria's to 10 April 1964.
+
 ### Italy 1895–1901 and the koruna in 1946 (2026-12-10, R-020)
 
 **Istat, _Il valore della moneta in Italia dal 1861 al 2025_** (https://www.istat.it/wp-content/uploads/2026/07/Nota-informativa30luglio2026.pdf),
