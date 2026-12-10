@@ -553,7 +553,10 @@ figures a year early and isn't used. [Transcription and checks](investigations/R
 adds the Falklands' 2003 (52nd issue, table 33, p. 389) and Saint Helena's 2009–11 (56th issue, table 28, p. 283),
 chained at 2002 and 2008, tier B; Saint Helena's match the government's annual means within 0.1 points. Later
 yearbooks and the _Monthly Bulletin_ (to 2017) carry neither island, and the ILO 1992 edition prints the Falklands'
-1989 as not available. **Still open for the islands:** the Falklands' 1989, and the years from 2004 (Falklands) and
+1989 as not available. A further search for the Falklands (2026-12-10, a Claude Code subagent;
+[report](investigations/R-021-economies-without-prices/FALKLANDS-AFTER-2003.md), checked by Claude Code against the
+2007 edition's page image) found nothing open after 2003: the ILO 2004, 2005 and 2007 editions end at 2003 = 103.2,
+as the UN yearbook does, and print 2004–06 as not available. **Still open for the islands:** the Falklands' 1989, and the years from 2004 (Falklands) and
 2012 (Saint Helena), which need the governments' permission.
 
 - **Question:** North Korea, East Germany, South Yemen, the Falklands, Gibraltar and Saint Helena have no price
