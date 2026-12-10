@@ -96,7 +96,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open       |             |                                              |
 | [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open       |             |                                              |
 | [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | open       |             |                                              |
-| [R-059](#r-059) | How older money was written in accounts                                          | P3  | handed-off | Codex       |                                              |
+| [R-059](#r-059) | How older money was written in accounts                                          | P3  | open       |             |                                              |
 | [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | open       |             |                                              |
 | [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |             |                                              |
 | [R-062](#r-062) | The audit's uncertain sample values                                              | P2  | handed-off | Codex       |                                              |
@@ -903,6 +903,11 @@ P3 · Suited to: Codex · Origin: [data-backlog §3](data-backlog.md#3-curated-l
 Codex filed the [handoff](investigations/R-059-older-account-notation/HANDOFF.md) on 2026-12-09. The Spanish-dollar example is ready for review. The exact early penny and denier marks and the issuer-specific Venetian legend remain open.
 
 P3 · Suited to: Deep Research · Origin: [data-backlog §6, "Abbreviations from accounts"](data-backlog.md#6-imagery-m3)
+
+**Reviewed 2026-12-09 by Claude Code** ([review](REVIEW-2026-12-09.md#catalog-references-and-audits)): sent back.
+No exact entry supports the `X-XSD` note, and the day 1778-09-12 comes from a Commons description, not Cajori. The
+`overrides.ts` comment calling the pillars "the likely origin of the $ sign", which no checked source says, was
+corrected (commit `R-059: …`).
 
 - **Question:** The penny and denier as "d.", the ducat's Dꝭ and later sign, the Spanish dollar's $ and ps: each
   needs a quoted document of its own time (a pipe-roll or Domesday transcription, a merchant's ledger) before it

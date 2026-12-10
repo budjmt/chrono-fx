@@ -1168,7 +1168,7 @@ export const CURRENCY_IMAGES: Record<
 		crop: { x: 0.05, y: 0.05, width: 0.9, height: 0.9 },
 		alt: 'Gros tournois of Louis IX, 1266–1270'
 	},
-	// The pillars side: the pillars of Hercules, the likely origin of the $ sign.
+	// The pillars side: the pillars of Hercules. The origin of the $ sign is unsettled (R-059).
 	'X-XSD': {
 		file: '8 Reales Carlos III 1763 MM.png',
 		shape: 'coin',
