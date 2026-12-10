@@ -193,6 +193,17 @@ Argentina 2020–21, South Sudan 2018–21 and Ethiopia 2016–23 rated C from I
 unchanged (m0-data-sources.md, "Exchange controls after 1998"). Not taken: Argentina 2019 (controls from September
 only; stays A). Still open: Ethiopia 2008–10, and Libya, Uzbekistan, Turkmenistan and Eritrea.
 
+**Uzbekistan, searched 2026-12-10 by Claude Code** (commit `R-004: …`): the app rates the official rate A for 1996–2016.
+The World Bank's _Assessing Uzbekistan's Transition_ (Country Economic Memorandum, 2021;
+[openknowledge download](https://openknowledge.worldbank.org/bitstreams/fcd09997-4603-535f-acc6-36cbb16c19da/download),
+text page 32) says "Prior to September 2017, the Central Bank of Uzbekistan (CBU) administratively set the official
+exchange rate … The system resulted in a dual exchange rate regime where the official rate coexisted with the widely used
+unofficial black-market rate. Differences between the official and unofficial rates were high". It gives no start
+date, so no years were changed. imf.org refused both the 2018 Article IV report (CR 18/117) and its mission
+concluding statement (HTTP 403, not retried); a search summary attributes to that statement a black-market premium
+of more than 100% from 2014 (unverified). Next: CR 18/117 by manual download, for a dated premium. Libya,
+Turkmenistan and Eritrea (A for 1999–2019, 2009–20 and 1997–2024) not yet searched.
+
 - **Question:** After 1998 the premium data ends, and only quoted entries rate an official rate C. Not covered
   for lack of a quote: Argentina 2019–21, Nigeria 2016–23, South Sudan 2018–23, Ethiopia before 2024, and the
   earlier years of Libya, Uzbekistan, Turkmenistan and Eritrea.
