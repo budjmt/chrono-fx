@@ -63,7 +63,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | handed-off | Codex       |                                              |
 | [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | handed-off | Codex       |                                              |
 | [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | handed-off | Codex       |                                              |
-| [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | handed-off | Codex       |                                              |
+| [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | open       |             |                                              |
 | [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | handed-off | Codex       |                                              |
 | [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open       |             |                                              |
 | [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | handed-off | Codex       | R-019 files available for Austria and Greece |
@@ -478,6 +478,9 @@ Codex checked the [Deep Research report](investigations/R-025-venezuela-zimbabwe
 P2 · Suited to: Deep Research · Origin: [m6-spec §10](../m6-spec.md#10-left-to-do); [TODO, "M6 follow-ups"](../../TODO.md#m6-follow-ups)
 
 Codex verified the [Deep Research report](investigations/R-026-zimbabwe-2008-09-join/R-026-zimbabwe-2008-2009-report.md) and filed a [partial handoff](investigations/R-026-zimbabwe-2008-09-join/HANDOFF.md) on 2026-12-07 (main, baseline `844ba8c`). Early USD CPI verified. The old-dollar CPI gap and the estimated join remain open.
+
+**Integrated in part 2026-12-09 by Claude Code** (commit `R-026: …`): m6-spec.md §11 now names the price-level
+estimate (1.39, the median of the three) as the one used. The old-dollar gap and the estimated join stay open.
 
 - **Question:** There is no price index from mid-November 2008 to January 2009, and cash and bank rates differ a
   thousandfold. Find any price evidence for those months, and a price survey in both currencies around early 2009

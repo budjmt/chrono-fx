@@ -416,7 +416,7 @@ annual `until` already implies.
   - In 1996 the market set the exchange rate, and from 2009 prices were in US dollars. So only the rise in
     dollar prices from 1996 to 2011 is needed. World Bank price levels relative to the United States make it
     1.39, GDP in current over constant dollars 2.01, and Penn World Table's consumption deflator 0.77. The
-    middle one is used.
+    price-level estimate (1.39, the median of the three) is used.
   - The index in market dollars follows Penn World Table's deflator within about 10% from 1986 to 2000, then
     falls to a twentieth of it by 2007: official prices and market rates part. That is why an earlier join through the
     2005 price survey was ten times out, and was dropped.
