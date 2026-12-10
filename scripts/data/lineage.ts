@@ -1891,6 +1891,9 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	GHC: { validFrom: 1967 },
 	ETB: { validFrom: 1945 },
 	ZRZ: { validFrom: 1967 },
+	// R-014: the Bank of Albania's history (p. 88) has the frang as the unit of 1946 and the lek from the
+	// reform of July 1947; CLDR has 1946.
+	ALK: { validFrom: 1947 },
 	// Introduced 1 January 1998 (ISO 4217 Amendment 97, the RUR → RUB link); CLDR says 1999.
 	RUB: { validFrom: 1998 },
 	// “In 1949, an independent Djiboutian franc came into being” (Wikipedia, “Djiboutian franc”); CLDR
