@@ -36,6 +36,11 @@ is and what has been done with it is in [m0-data-sources.md](m0-data-sources.md)
 A source lower in the table can still win for a particular year when the higher one is shown to be
 wrong there. That decision is recorded, as described next.
 
+A symbol that is only the ISO code is a last resort. Where the country's documents write the code
+(SRD, MOP), use CLDR's symbol for the home locale (`$`, `MOP$`) or a form cited from another of
+its documents (`FG`, `FC`, `R`). Keep the code only when no source gives anything else (the tolar's
+SIT).
+
 ### When sources disagree
 
 Don't pick the more "official" one by default. Work out which is internally consistent and agrees

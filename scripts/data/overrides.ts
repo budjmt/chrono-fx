@@ -1297,6 +1297,19 @@ export const SYMBOLS_BEFORE: Record<
 			])
 		}
 	],
+	// The old ouguiya (MRO) was written UM. Since 2018 UM still often means old ouguiyas ("le pain
+	// passe de 100 à 120 UM", for 12 MRU), so the new one keeps its code.
+	MRU: [
+		{
+			until: 2017,
+			symbol: 'UM',
+			cite: read(
+				'Mauritania, Finance Law 2011-009 for 2011',
+				'https://www.finances.gov.mr/Recueil_des_textes_relatifs_a_la_mission_du_Ministere/LF/TEXTES/LFI/Loi%202011-009%20LFI%20pour%202011.pdf',
+				'trois cents millions d’ouguiyas (300.000.000 UM)'
+			)
+		}
+	],
 	TRY: [
 		{
 			until: 2008,
@@ -1503,9 +1516,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Guinéenews, 4 July 2026',
-			'https://guineenews.org/2026/07/04/grave-penurie-dessence-a-kindia-le-litre-se-negocie-entre-25-et-30-000-gnf-au-marche-noir/',
-			'le litre se négocie entre 25 et 30 000 GNF au marché noir'
+			'Government of Guinea, on the supply and prices of staple foods',
+			'https://gouvernement.gov.gn/marche-le-gouvernement-garantit-lapprovisionnement-et-la-maitrise-des-prix-en-soutenant-la-production-agricole-locale/',
+			'la moyenne sous-régionale du prix d’un sac de 50 kg du riz est de 468 000 FG'
 		)
 	},
 	DJF: {
@@ -1661,18 +1674,13 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'hóa đơn từ 80.000đ'
 		)
 	},
-	SRD: {
-		position: 'before',
-		space: true,
-		cite: read('Starnieuws (Paramaribo)', 'https://www.starnieuws.com/', 'SRD 13.000 buitgemaakt')
-	},
 	SCR: {
 		position: 'before',
-		space: true,
+		space: false,
 		cite: read(
-			'Seychelles, Licences Act (Act 23 of 2010)',
-			'https://faolex.fao.org/docs/pdf/sey144173.pdf',
-			'the annual gross turnover does not exceed SCR100,000'
+			'Central Bank of Seychelles, Annual Report 2025',
+			'https://www.cbs.sc/Downloads/publications/Annual%20Report%202025.pdf',
+			'The hourly wage rate rose from R38.27 to R40.95'
 		)
 	},
 	GRD: {
@@ -1851,7 +1859,11 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	KMF: {
 		position: 'after',
 		space: true,
-		cite: wiki('Comorian franc', 'Aluminium 1 FC, 2 FC, and 5 FC')
+		cite: read(
+			'Ministry of Finance of the Comoros, citizens’ budget 2024',
+			'https://finances.gouv.km/wp-content/uploads/2024/11/Direction-generale-du-Budjet-2024.pdf',
+			'Montant des Dépenses ordinaires : 63 586 000 000 FC'
+		)
 	},
 	// CLDR gives the escudo's "$" separator for Portugal and Cape Verde; their former colonies'
 	// escudos were written the same way.
@@ -2070,11 +2082,26 @@ export const CITED_SYMBOLS: Record<
 		),
 		note: 'Wikipedia writes S/o, but Peruvian laws and resolutions of the time write S/. before the amount.'
 	},
-	// The tolar had no symbol of its own: written by its code. (Wikipedia's infobox gives "T",
-	// uncited.) The 1995 Factbook prints it "(SlT)" in one place, a scan of SIT.
+	// The tolar had no symbol of its own: written by its code, in shops too. The 1999 rules on
+	// marking consumer prices required "SIT" beside a tolar price shown with another currency, and the
+	// 2006 dual-pricing guidance "SIT" beside the euro's "EUR or €". The Bank of Slovenia's history
+	// names no other form than SLT, in the early notes' microprint. Wikipedia's infobox gives "T",
+	// uncited, and no Slovenian source does.
 	SIT: {
 		symbol: 'SIT',
-		cite: factbook(1995, 'Slovenia', 'tolars (SIT) per US$1')
+		cite: read(
+			'Slovenia, regulation on marking the prices of goods and services (Uradni list RS 63/1999), article 3',
+			'https://pisrs.si/api/uradni-list/objava/u1999063.pdf',
+			[
+				'V primeru, da je poleg cene v tolarjih cena za blago ali za storitve označena tudi v drugih valutah',
+				'tudi oznaka SIT'
+			]
+		),
+		also: read(
+			'Bank of Slovenia, the story of the tolar',
+			'https://www.bsi.si/sl/gotovina/zgodba-o-tolarju',
+			'V denarnem prometu se je uporabljalo skrajšano ime SIT.'
+		)
 	},
 	// The Factbook tags Uruguayan pesos with "Ur" ("$Ur" for the peso uruguayo, written $): the
 	// nuevo peso was N$.
@@ -2147,7 +2174,8 @@ export const CITED_SYMBOLS: Record<
 	// As written in the countries themselves, where CLDR's English data has another form (₤, RF, USh,
 	// ZK, CFPF, ₯) or none. Each was seen in at least two documents
 	// (docs/currency-audit-progress.json lists them); one is quoted here.
-	// SRD, SCR and KMF amounts are written with the code, which the app shows in the currency’s name.
+	// Where documents write only the code (SRD, MOP), CLDR's symbol in the home locale is used
+	// instead ($, MOP$); a symbol that is just the ISO code is a last resort (SIT).
 	DJF: {
 		symbol: 'FDJ',
 		cite: read(
@@ -2244,27 +2272,38 @@ export const CITED_SYMBOLS: Record<
 			'hóa đơn từ 80.000đ'
 		)
 	},
-	SRD: {
-		symbol: 'SRD',
-		cite: read('Starnieuws (Paramaribo)', 'https://www.starnieuws.com/', 'SRD 13.000 buitgemaakt')
-	},
+	// The Central Bank and the government's daily write R; the financial statements, SCR.
 	SCR: {
-		symbol: 'SCR',
+		symbol: 'R',
 		cite: read(
-			'Seychelles, Licences Act (Act 23 of 2010)',
-			'https://faolex.fao.org/docs/pdf/sey144173.pdf',
-			'the annual gross turnover does not exceed SCR100,000'
+			'Central Bank of Seychelles, Annual Report 2025',
+			'https://www.cbs.sc/Downloads/publications/Annual%20Report%202025.pdf',
+			'The hourly wage rate rose from R38.27 to R40.95'
+		),
+		also: read(
+			'Seychelles Nation, 2026',
+			'https://www.nation.sc/articles/33104/seychelles-nation-cover-price-to-increase-to-r15-from-january-2027',
+			'will increase from R10 to R15'
 		)
 	},
+	// The Comoros write FC (franc comorien); CLDR's CF is the narrow form in other languages.
 	KMF: {
-		symbol: 'KMF',
+		symbol: 'FC',
 		cite: read(
 			'Ministry of Finance of the Comoros, citizens’ budget 2024',
 			'https://finances.gouv.km/wp-content/uploads/2024/11/Direction-generale-du-Budjet-2024.pdf',
-			'Subvention de la chambre d’agriculture 115 000 000 KMF'
+			'Montant des Dépenses ordinaires : 63 586 000 000 FC'
 		)
 	},
-	// Guinean francs are written with the code, as SRD is.
+	// The Estonian kroon, kr after the amount, as in CLDR's Estonian data.
+	EEK: {
+		symbol: 'kr',
+		cite: read(
+			'Riigi Teataja, court decision on costs, 2005',
+			'https://www.riigiteataja.ee/public-api/api/v1/kohtuteave/kohtulahendid/99818811/file',
+			'kontolt 4278603395403 10 kr'
+		)
+	},
 	MDL: {
 		symbol: 'lei',
 		cite: read(
@@ -2274,11 +2313,11 @@ export const CITED_SYMBOLS: Record<
 		)
 	},
 	GNF: {
-		symbol: 'GNF',
+		symbol: 'FG',
 		cite: read(
-			'Guinéenews, 4 July 2026',
-			'https://guineenews.org/2026/07/04/grave-penurie-dessence-a-kindia-le-litre-se-negocie-entre-25-et-30-000-gnf-au-marche-noir/',
-			'le litre se négocie entre 25 et 30 000 GNF au marché noir'
+			'Government of Guinea, on the supply and prices of staple foods',
+			'https://gouvernement.gov.gn/marche-le-gouvernement-garantit-lapprovisionnement-et-la-maitrise-des-prix-en-soutenant-la-production-agricole-locale/',
+			'la moyenne sous-régionale du prix d’un sac de 50 kg du riz est de 468 000 FG'
 		)
 	},
 	// Egyptian English-language press has written LE since at least the 1970s; E£ isn't used.
@@ -2411,15 +2450,6 @@ export const CITED_SYMBOLS: Record<
 			'St Kitts and Nevis Information Service, 6 November 2026',
 			'https://www.sknis.gov.kn/2026/11/06/government-subsidies-keep-st-kitts-and-nevis-cooking-gas-prices-lowest-in-the-eccu/',
 			'keep the cost of a 20-pound cylinder at EC$30'
-		)
-	},
-	// Macau's English-language press and government write the code, not MOP$.
-	MOP: {
-		symbol: 'MOP',
-		cite: read(
-			'Macau Daily Times, diesel subsidy scheme, May 2026',
-			'https://macaudailytimes.com.mo/govt-rolls-out-two-month-diesel-subsidy-scheme-with-mop80-million-budget.html',
-			'a diesel price subsidy of MOP3.3 per liter'
 		)
 	},
 	AON: {
