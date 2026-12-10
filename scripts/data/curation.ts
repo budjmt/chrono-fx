@@ -655,6 +655,14 @@ export const FX_EXCLUDE: {
 		why: 'The official average (3,266) mixes two units: the dollar until April 2024 and the ZiG after.'
 	},
 	{
+		// R-024: the reviewed rates are in FX_PEGS. 1958 averages two official rates; from 1972 the
+		// databases' figures mix the basic rate with the free market's, and 1976 spans two currencies.
+		id: 'X-LRK',
+		years: [1955, 1976],
+		source: '*',
+		why: 'The databases’ figures for the royal kip are replaced by the official rates their sources give; for 1958 and 1972–76 they mix rates or currencies, which no source here sorts out.'
+	},
+	{
 		id: 'LRD',
 		years: [1974, 1974],
 		source: '*',
@@ -1215,6 +1223,72 @@ export const FX_PEGS: {
 		tier: 'C',
 		note: 'The official rate, 286.50 leva to the dollar at the end of December 1945 and of March 1947 (the Bank for International Settlements’ table of official rates). The currency couldn’t be freely exchanged, so it says little about what money was worth.',
 		cite: book('frb-1947-10', 1238, ['OFFICIAL ALTERATIONS IN EXCHANGE RATES', 'Leva', '286.50'])
+	},
+	// R-024: the basic official rates of South Vietnam and royal Laos. Other rates applied to many
+	// transactions and both had free or black markets well above them, so C. Years with several
+	// rates in force (South Vietnam 1962–66, 1970–75; Laos 1958, 1972–76) are left out.
+	{
+		id: 'X-SVP',
+		to: 'USD',
+		ratio: 35,
+		years: [1956, 1961],
+		tier: 'C',
+		note: 'The basic official rate, 35 piastres to the dollar. Other rates applied to many transactions, and from July 1956 a limited free market sold dollars at about 71–76.',
+		cite: book(
+			'imf-ar-1957',
+			137,
+			'In Viet-Nam, the official exchange rate is 35 piastres per U.S. dollar'
+		)
+	},
+	{
+		id: 'X-SVP',
+		to: 'USD',
+		ratio: 118,
+		years: [1967, 1969],
+		tier: 'C',
+		note: 'The official rate of 80 plus a surtax of 38 piastres on all financial and commercial transactions, from June 1966 to October 1970. Dollars cost far more on the black market (171 in October 1966).',
+		cite: book('frb-ifdp-9', 5, [
+			'thus establishing an actual exchange rate of VN$118 per U.S.$1',
+			'This rate remained unchanged until October 1970'
+		])
+	},
+	{
+		id: 'X-LRK',
+		to: 'USD',
+		ratio: 35,
+		years: [1957, 1957],
+		tier: 'C',
+		note: 'The official rate, 35 kip to the dollar, until October 1958.',
+		cite: book(
+			'escap-bulletin-1960-2',
+			15,
+			'In October 1958, the official exchange rate was changed from 35 to 80 kips to the United States dollar.'
+		)
+	},
+	{
+		id: 'X-LRK',
+		to: 'USD',
+		ratio: 80,
+		years: [1959, 1963],
+		tier: 'C',
+		note: 'The official rate, 80 kip to the dollar from October 1958; the World Bank gives 80 to 1963.',
+		cite: book(
+			'escap-bulletin-1960-2',
+			15,
+			'In October 1958, the official exchange rate was changed from 35 to 80 kips to the United States dollar.'
+		)
+	},
+	{
+		id: 'X-LRK',
+		to: 'USD',
+		ratio: 240,
+		years: [1964, 1971],
+		tier: 'C',
+		note: 'The basic official rate, 240 kip to the dollar (the World Bank gives it from 1964). Imports not paid for with aid, and other private dealings, went through a free market at about 500–507.',
+		cite: book('area-handbook-laos-1972', 220, [
+			'at the basic official rate of K240 to US$1',
+			'for other free market transactions the rate has been about K507 per US$1 since 1967'
+		])
 	},
 	{
 		// R-020: the parity of November 1945 (Federal Reserve, Review of Foreign Developments 37, June

@@ -61,7 +61,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-021](#r-021) | Economies with no price index                                                    | P3  | open       |             |                                              |
 | [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | open       |             |                                              |
 | [R-023](#r-023) | Taiwan's consumer price index from 1959                                          | P3  | done       | Claude Code |                                              |
-| [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | handed-off | Codex       |                                              |
+| [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | open       |             |                                              |
 | [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | handed-off | Codex       |                                              |
 | [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | open       |             |                                              |
 | [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | handed-off | Codex       |                                              |
@@ -537,6 +537,24 @@ PWT household deflator now chains at 1959 for 1951–58 (C, ratios unchanged). 1
 Codex filed the [South Vietnam and royal Laos handoff](investigations/R-024-missing-historical-currencies/HANDOFF.md) on 2026-12-09. The [Polish złoty handoff](investigations/R-024-missing-historical-currencies/POLAND-HANDOFF.md) records the verified cash reform and the 1950 boundary tests. The pre-1959 North Korean won packet remains open.
 
 P3 · Suited to: Codex · Origin: [data-backlog §5](data-backlog.md#5-coverage-gaps)
+
+**Integrated in part 2026-12-10 by Claude Code** (commit `R-024: …`): `X-SVP` (South Vietnamese piastre, 1955–75)
+and `X-LRK` (royal Lao kip, 1955–76) are in `older-currencies.ts`, dated by the Bundesbank's metadata (pp. 264,
+140). Their dollar rates are the official ones, at C, through `FX_PEGS`, each quote checked:
+
+- X-SVP 35 in 1956–61 (IMF Annual Report 1957 p. 137).
+- X-SVP 118 in 1967–69 (Federal Reserve IFDP 9 p. 5, read by OCR: 80 plus a 38 surtax, unchanged to October 1970).
+- X-LRK 35 in 1957 and 80 in 1959–63 (ECAFE Economic Bulletin vol. 10 no. 2, p. 15: "changed from 35 to 80" in
+  October 1958).
+- X-LRK 240 in 1964–71 (Area Handbook for Laos, 1972, p. 220, which also gives the free market's K507 since 1967).
+
+`FX_EXCLUDE` drops the databases' kip rows for 1955–76: they would otherwise attach through the new currency (BIS
+1957–59 and WDI 1960–76 at A or B), and their 1958 and 1972–76 figures mix rates or currencies. I used round legal
+rates instead of WDI's 80.0002 and 240.0005. No lineage links yet (`X-ICP` → `X-KHL` unchanged), and no prices (VN
+and LA indices start in 1980 and 1988).
+
+**Still open:** South Vietnam 1962–66 (IDA composite) and 1970–75; Laos 1958 and 1972–76; the lineage links to and
+from both; the Polish złoty of 1944–50 (a decision for the user: 100:3 or 100:1); North Korea before 1959.
 
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50

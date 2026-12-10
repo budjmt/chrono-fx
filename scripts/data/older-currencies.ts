@@ -10,7 +10,7 @@
  * China's yuan), there is no link.
  */
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
-import { wiki, type Citation } from './cite.js';
+import { book, wiki, type Citation } from './cite.js';
 
 interface Successor {
 	to: string;
@@ -909,6 +909,36 @@ export const OLDER: OlderCurrency[] = [
 		]),
 		units: { units: [u(100, 'cent')], quote: 'It was subdivided into 100 cents' },
 		successors: [{ to: 'X-KHL', date: '1953', ratio: 1, article: 'Cambodian riel' }]
+	},
+	// R-024: South Vietnam's and the royal government of Laos's own money, which replaced the
+	// Indochinese piastre at par. Not yet linked to it or to their successors (see the task).
+	{
+		id: 'X-SVP',
+		name: 'South Vietnamese piastre',
+		aliases: ['South Vietnamese dong', 'Republic of Vietnam', 'South Vietnam', 'Vietnam'],
+		issuers: ['VN'],
+		region: 'asia',
+		years: [1955, 1975],
+		economy: 'VN',
+		cite: book(
+			'bundesbank-metadata',
+			264,
+			'30 September 1955: Own banknotes denominated in piastre / dong are issued for the first time; conversion rate: 1 Indochinese piastre = 1 Vietnamese piastre'
+		)
+	},
+	{
+		id: 'X-LRK',
+		name: 'Royal Lao kip',
+		aliases: ['Kingdom of Laos', 'Laos', 'Vientiane kip'],
+		issuers: ['LA'],
+		region: 'asia',
+		years: [1955, 1976],
+		economy: 'LA',
+		cite: book(
+			'bundesbank-metadata',
+			140,
+			'5 May 1955: Introduction of the kip; conversion rate: 1 Indochinese piastre = 1 kip'
+		)
 	},
 	{
 		id: 'X-KHL',

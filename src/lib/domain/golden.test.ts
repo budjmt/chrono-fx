@@ -2363,3 +2363,25 @@ describe('golden: Gibraltar’s retail prices (R-021, 2026-12-10)', () => {
 		near(amount(run(100, 'GIP', 2025, 'GBP', 2025, 'cti')), 100, 1e-9);
 	});
 });
+
+describe('golden: South Vietnam’s piastre and the royal Lao kip (R-024, 2026-12-10)', () => {
+	it('converts at the official rates, at C', () => {
+		const p = run(1180, 'X-SVP', 1967, 'USD', 1967, 'cti');
+		near(amount(p), 10, 1e-9);
+		expect(p).toMatchObject({ ok: true, tier: 'C' });
+		const k = run(2400, 'X-LRK', 1966, 'USD', 1966, 'cti');
+		near(amount(k), 10, 1e-9);
+		expect(k).toMatchObject({ ok: true, tier: 'C' });
+		near(amount(run(350, 'X-SVP', 1958, 'USD', 1958, 'cti')), 10, 1e-9);
+	});
+
+	it('leaves out the years with several rates in force', () => {
+		for (const [id, y] of [
+			['X-SVP', 1964],
+			['X-SVP', 1971],
+			['X-LRK', 1958],
+			['X-LRK', 1973]
+		] as const)
+			expect(run(100, id, y, 'USD', y, 'cti').ok).toBe(false);
+	});
+});

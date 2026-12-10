@@ -500,6 +500,15 @@ Code against the PDFs themselves (imf.org refuses scripted downloads; copies wer
 - **Rule:** grade a year C only where a dated source shows the premium or the restriction in force for most of it; a reform
   inside the year is described in the entry's comment, not the note.
 
+### South Vietnam's piastre and the royal Lao kip (2026-12-10, R-024)
+
+Two currencies added (`X-SVP`, `X-LRK`), with official dollar rates at C from four documents: the IMF's Annual
+Report 1957 (p. 137), the Federal Reserve's International Finance Discussion Paper 9 (1972, p. 5; a scan), the UN
+ECAFE _Economic Bulletin for Asia and the Far East_ vol. 10 no. 2 (p. 15) and the _Area Handbook for Laos_ (1972,
+p. 220; a US government work). All are cited for figures and short quotes. Both countries also had free or black
+markets far above these rates, which the notes give. The World Bank and BIS rows for Laos 1957–76 are excluded in
+favour of the documents' round rates.
+
 ### Gibraltar's retail prices (2026-12-10, R-021)
 
 **HM Government of Gibraltar, Index of Retail Prices calculator, October 2026**

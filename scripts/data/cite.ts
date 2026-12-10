@@ -253,6 +253,35 @@ export const BOOKS = {
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
 	},
+	// South Vietnam's piastre and the royal Lao kip (R-024).
+	'imf-ar-1957': {
+		citation: 'International Monetary Fund, Annual Report of the Executive Directors, 1957',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1957.pdf',
+		file: '.cache/books/imf-ar-1957.pdf',
+		offset: 13
+	},
+	'frb-ifdp-9': {
+		citation:
+			'Board of Governors of the Federal Reserve System, International Finance Discussion Papers No. 9 (1972)',
+		url: 'https://www.federalreserve.gov/pubs/ifdp/1972/9/ifdp9.pdf',
+		file: '.cache/books/frb-ifdp-9.pdf',
+		offset: 1,
+		ocrPages: [5]
+	},
+	'escap-bulletin-1960-2': {
+		citation:
+			'United Nations ECAFE, Economic Bulletin for Asia and the Far East, vol. 10, no. 2 (1959)',
+		url: 'https://repository.unescap.org/handle/20.500.12870/8001',
+		file: '.cache/books/escap-bulletin-1960-2.pdf',
+		offset: 2
+	},
+	'area-handbook-laos-1972': {
+		citation: 'Whitaker, D. P., et al., Area Handbook for Laos (DA Pam 550-58, 1972)',
+		url: 'https://files.eric.ed.gov/fulltext/ED086636.pdf',
+		file: '.cache/books/area-handbook-laos-1972.pdf',
+		offset: 11,
+		ocrPages: [220]
+	},
 	// Currency changeovers (R-005). The two laws are scans: read by OCR.
 	'angola-lei-4-95': {
 		citation: 'Angola, Lei n.º 4/95, de 1 de Julho, Diário da República, I série, n.º 26',
