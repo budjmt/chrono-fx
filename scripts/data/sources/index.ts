@@ -310,6 +310,8 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1970/pdf/514402644_0643.pdf'
 		}
 	},
+	// CC0 is the legacy DANS deposit's licence, which the cached files match byte for byte (R-046). The
+	// migrated deposit, doi:10.34894/IPVXMW, says CC BY-SA 4.0: re-check before downloading from it.
 	'allen-unger': {
 		id: 'allen-unger',
 		name: 'Allen–Unger Global Commodity Prices database (DANS edition): the pound sterling in silver',

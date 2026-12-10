@@ -50,9 +50,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-010](#r-010) | Czechoslovakia and North Korea at 1970                                           | P2  | done       | Claude Code |                                              |
 | [R-011](#r-011) | Doubtful single rates: Austria 1950, Israel 1953–55, France 1949, Taiwan 1950–56 | P2  | open       |             |                                              |
 | [R-012](#r-012) | The cause of Brazil's 1.19                                                       | P3  | handed-off | Codex       |                                              |
-| [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | handed-off | Codex       |                                              |
+| [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | open       |             |                                              |
 | [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex       |                                              |
-| [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | handed-off | Codex       |                                              |
+| [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | open       |             |                                              |
 | [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | open       |             |                                              |
 | [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | open       |             |                                              |
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
@@ -64,7 +64,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-024](#r-024) | Currencies not in the catalog                                                    | P3  | open       |             |                                              |
 | [R-025](#r-025) | Venezuela and Zimbabwe: parallel rates and a second price source                 | P2  | handed-off | Codex       |                                              |
 | [R-026](#r-026) | Zimbabwe, November 2008 – early 2009                                             | P2  | open       |             |                                              |
-| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | handed-off | Codex       |                                              |
+| [R-027](#r-027) | Months without prices, and Yugoslavia's days                                     | P3  | open       |             |                                              |
 | [R-028](#r-028) | Bosnia 1992–93, Guinea-Bissau, Hungary 1945–52                                   | P3  | open       |             |                                              |
 | [R-029](#r-029) | High-inflation episodes of older currencies                                      | P3  | open       |             | R-019 files available for Austria and Greece |
 | [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |             |                                              |
@@ -75,20 +75,20 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | open       |             |                                              |
 | [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | open       |             |                                              |
 | [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex       |                                              |
-| [R-038](#r-038) | The Japanese ryō                                                                 | P2  | handed-off | Codex       |                                              |
+| [R-038](#r-038) | The Japanese ryō                                                                 | P2  | done       |             |                                              |
 | [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | open       |             |                                              |
 | [R-040](#r-040) | The pound Scots                                                                  | P2  | open       |             |                                              |
 | [R-041](#r-041) | The Ottoman akçe                                                                 | P3  | handed-off | Codex       |                                              |
-| [R-042](#r-042) | The Mughal rupee                                                                 | P3  | handed-off | Codex       |                                              |
+| [R-042](#r-042) | The Mughal rupee                                                                 | P3  | open       |             |                                              |
 | [R-043](#r-043) | Other parallel chains: feasibility                                               | P3  | handed-off | Codex       |                                              |
 | [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | open       |             |                                              |
 | [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | handed-off | Codex       | R-032 (cross-metal price calculation only)   |
-| [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | handed-off | Codex       |                                              |
+| [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | open       |             |                                              |
 | [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | open       |             |                                              |
 | [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | handed-off | Codex       |                                              |
 | [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | handed-off | Codex       |                                              |
 | [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | open       |             |                                              |
-| [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | handed-off | Codex       |                                              |
+| [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | open       |             |                                              |
 | [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex       |                                              |
 | [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | handed-off | Codex       |                                              |
 | [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | open       |             |                                              |
@@ -361,6 +361,8 @@ Codex filed the [review handoff for the Brazil restatement verification and draf
 
 P2 · Suited to: Codex · Origin: [data-backlog §5, "Still missing"](data-backlog.md#5-coverage-gaps); [TODO, "Data gaps"](../../TODO.md#data-gaps)
 
+**Decided 2026-12-10 by the user** (commit `R-013, …: …`): Thailand 1946–47 stays a gap. The official 9.925 covered priority transactions only, and next to 1948's free-market 19.975 it would show a false doubling.
+
 - **Question:** Annual rates are missing for Mongolia before 1955, China before 1950, Indonesia 1946–49, Cambodia
   before 1954 and 1975–79, Vietnam before 1983, Thailand 1942–47, Japan 1942–45, Afghanistan 1927–54, Nepal
   1933–51 and the pataca 1950–66. Check each against `history.json` first: some may have been filled since.
@@ -394,6 +396,8 @@ schedules.
 ### R-015 · Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000
 
 P2 · Suited to: Codex · Origin: [data-backlog §5, "Yugoslavia"](data-backlog.md#5-coverage-gaps)
+
+**Decided 2026-12-10 by the user** (commit `R-013, …: …`): 1946–54 stays without rates (`FX_EXCLUDE` already removes X-YUF 1950–60); the registered 50 and 300 aren't added. The 2000 note already says "devaluation". The NBS market grids aren't shipped (rights unclear).
 
 - **Question:** Still open: exchange rates 1945–54 (par 50, then 300 from 1952; free rates of 600 to over 2,000 in
   1952–54); prices before 1956; black-market rates 1994–2000; an official 1990 average to replace the app's estimated
@@ -610,6 +614,8 @@ P3 · Suited to: Codex · Origin: [m6-spec §10](../m6-spec.md#10-left-to-do)
 
 Codex filed the [review handoff for the Yugoslav daily-rate partial handoff](investigations/R-027-episode-months-and-yugoslav-days/HANDOFF.md) on 2026-12-09.
 
+**Decided 2026-12-10 by the user** (commit `R-013, …: …`): Yugoslavia's daily rates wait for the National Bank of Serbia's written consent and a settled market basis (Lyon 30 million against NBS 5 million).
+
 - **Question:** Monthly prices for Hungary January–June 1945, Yugoslavia 1987–89, Romania before October 1990 and
   Japan before August 1946; and a daily black-market rate for Yugoslavia, December 1993 – January 1994.
 - **Acceptance:** S1–S5, with the rules for monthly data in m6-spec §3.3.
@@ -784,6 +790,8 @@ P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §6,
 §3 now calls 1 yen = 1 ryō a legal ratio for accounts, since old coins were redeemed at their own prices (commit
 `R-040: …`). Whether to add a ryō link waits on the user (recommended: not yet).
 
+**Closed 2026-12-10 by Claude Code, as the user decided** (commit `R-013, …: …`): no ryō link. The 1871 law, Ueda's tables and the Bank of Japan's redemption prices were verified, but 1:1 holds only for accounts (a Keichō koban redeemed at 10.06 yen), and Ueda's standards are documented, not reconstructed. No production change.
+
 - **Question:** The ryō links to the yen at 1:1 (New Currency Act, 1871), a legal link worth having. But
   Allen–Unger's "Osaka Ryo" of 12.9 g in 1600 can't be grams of silver a ryō, against Wikipedia's official 50 monme
   (about 187 g). What is Allen–Unger's unit, and what is the ryō's silver (or gold) content by period, 1601–1871?
@@ -842,6 +850,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
 
 P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-history-backlog.md#3-parallel-chains-after-the-spine)
 
+**Decided 2026-12-10 by the user** (commit `R-013, …: …`): document only until Act XVII of 1835 is read from an image (bot checks; the cached `coinage-return.pdf` is HTML). Haider p. 56's 178 grains is citable; Habib's 0.40 and Haider's 0.30 are one price in two units.
+
 - **Question:** Sher Shah's rupee (1540s) is about the same weight of silver as the rupee of 1835, so it could carry
   INR back three centuries by silver. Its weight and fineness by period, and prices (the _Ain-i-Akbari_ of 1595;
   Habib): sources and licences.
@@ -898,6 +908,8 @@ P3 · Suited to: Codex · Depends on: R-032 (for the prices) · Origin: [deep-hi
 ### R-046 · Prices for the livre tournois
 
 P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §2.4, §3](deep-history-backlog.md#24-carolingian-and-frankish-deniers-c-670c-900)
+
+**Decided 2026-12-10 by the user** (commit `R-013, …: …`): Allen–Unger stays registered as CC0 1.0, the licence of the legacy DANS deposit (doi:10.17026/dans-zsu-xavf) the cached files match byte for byte; the migrated deposit (doi:10.34894/IPVXMW) says CC BY-SA 4.0, noted in `sources/index.ts`. Sent back: Hoffman et al. Table 4B is in silver, not livres.
 
 - **Question:** The livre tournois has its silver 1258–1795 but no price series. Assess Hoffman et al.'s French prices
   (GPIH) and d'Avenel (with care): licence, coverage, units, and agreement with Allen–Unger's Paris rows.
@@ -974,6 +986,8 @@ and Byzantine gold wages.
 Codex filed the [Suzhou rice handoff](investigations/R-051-east-asian-rice-mesopotamian-barley/HANDOFF.md) on 2026-12-09. Broader Ming coverage, Japan and Mesopotamian barley remain open.
 
 P3 · Suited to: Codex · Origin: [m5/grain-wages.md §7](m5/grain-wages.md); [deep-history-backlog §1, §6 item 7](deep-history-backlog.md#6-order-of-work)
+
+**Decided 2026-12-10 by the user** (commit `R-013, …: …`): research only until the grade conflict, the University of California Press's rights and R-055 are settled. Wang's 13 Suzhou prices were verified.
 
 - **Question:** Rice prices and wages for China (Ming and Qing) and Japan (Bassino–Ma) for an "in rice" measure;
   the Ur III and Eshnunna barley norms and Hammurabi's wages as points; Altaweel and Squitieri's Appendix A:4;
