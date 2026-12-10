@@ -104,8 +104,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | done       | Claude Code |                                              |
 | [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
 | [R-066](#r-066) | Gold and silver in 1797–1820                                                     | P2  | done       |             |                                              |
+| [R-067](#r-067) | A price index for the silver monme, 1741–1871                                    | P2  | open       |             |                                              |
 
-Next free ID: **R-067**.
+Next free ID: **R-068**.
 
 ---
 
@@ -882,8 +883,10 @@ through (`informational`), citing the old coins' exchange by metal content. Amou
 through gold and silver the ryō comes to 63 monme in 1700, against the official 60. The copper mon (`X-XMN`,
 1336–1891) is in the catalog without a conversion, since its rate floated; its 1871 rate to the yen (1 bronze mon = 1
 rin) is shown only. Since R-066 both units also convert in 1797–1820. Still open: a
-market rate for the mon; the Osaka rice prices and the Kobe silver–gold rates (Kimura's source; Kobe's permission,
-drafted in [OUTREACH.md](OUTREACH.md) item 5).
+market rate for the mon; the Osaka rice prices and the Kobe silver–gold and silver–copper rates (Kimura's source;
+Kobe's permission, drafted in [OUTREACH.md](OUTREACH.md) item 5). Alternatives searched 2026-12-10
+([note](investigations/R-038-japanese-ryo/2026-12-10-alternatives-to-kobe.md)): prices are open through Allen–Unger
+(R-067); no open source of either rate was found.
 
 - **Question:** The ryō links to the yen at 1:1 (New Currency Act, 1871), a legal link worth having. But
   Allen–Unger's "Osaka Ryo" of 12.9 g in 1600 can't be grams of silver a ryō, against Wikipedia's official 50 monme
@@ -1278,6 +1281,24 @@ Years that changed standard: `X-XFD` 750, 793, 813, 863; `X-XEP` 792; `X-XRG` 13
 (`X-XEP` 851, 989, 1129; `X-XRS` 1041; `XAU` 1500) is now joined (E) instead of taking the next standard. The E years
 between points move by under 1%. Golden test in `golden.test.ts` (the Frankish denier). R-045's class II split can
 go ahead.
+
+<a id="r-067"></a>
+
+### R-067 · A price index for the silver monme, 1741–1871
+
+P2 · Suited to: Claude Code (data), Codex (checking the series against the GPIH workbook) · Origin: the search for
+alternatives to the Kobe database (R-038, 2026-12-10)
+
+- **Question:** The monme (`X-XMM`) and the ryō have no price index, so they convert across years only by metal.
+  Allen–Unger (CC0, already a source) holds the Mitsui Bunko retail prices in silver monme: Kyoto nine goods in
+  1713, 1741–1762 and 1791–1871; Osaka and Edo 1818–1871, with Osaka white rice
+  ([note](investigations/R-038-japanese-ryo/2026-12-10-alternatives-to-kobe.md)).
+- **Scope:** a fixed-weight basket of the Kyoto goods as an annual index for the monme, with the gap of 1763–1790
+  left a gap; Osaka and Edo as a check from 1818; which goods, and their weights, with the reasons; whether the
+  ryō may use it through the monme (it would then depend on the metal route's ryō–monme rate). Kyoto white rice is
+  in Bassino's GPIH file only (no licence stated): check-only.
+- **Acceptance:** S2, S3; tier by what the basket supports (C or D); a golden test pinning one year's index and its
+  tier.
 
 <a id="r-066"></a>
 
