@@ -428,8 +428,10 @@ const BASKET: Record<string, [market: string, commodity: string, variety: string
 
 /**
  * Each group's weight: ours, leaning on food as households' spending did, and checked against
- * Clark's own index (in the Bank of England's Millennium dataset, used only to check): within 7%
- * of it by decade from 1330, 11–20% below it before (his has meat, ale and rent).
+ * Clark's own index (Bank of England Millennium dataset v3.1, sheet A47 column D, used only to check;
+ * the ratio by decade, set to 1 over 1330–1499): within 8% of it by decade from 1330; before, 11–17%
+ * below in 1250–1329, 2–9% below in 1220–49 and about 25% below in 1209–19 (R-036, 2026-12-09). His has
+ * meat, ale and rent; whether they explain the gap is untested.
  */
 const WEIGHTS: Record<string, number> = {
 	grain: 4,
@@ -441,7 +443,7 @@ const WEIGHTS: Record<string, number> = {
 	other: 0.5
 };
 
-/** The first year the index is within 7% of Clark's by decade; C from here, D before. */
+/** The first year the index is within 8% of Clark's by decade; C from here, D before. */
 export const ENGLISH_PRICES_C_FROM: Year = 1330;
 
 /**

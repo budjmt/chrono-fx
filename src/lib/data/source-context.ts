@@ -150,7 +150,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'English prices from 1209 until Clio Infra’s series begins in 1499: an index we build from Gregory Clark’s yearly prices of grain, dairy, herring, drink, fuel, cloth, salt and iron, as Allen and Unger’s open database gives them, weighted towards food. It has no meat, ale or rent, so before 1330 it runs 11–20% below Clark’s own index; from 1330 it is within 7% of it by decade.'
+			'English prices from 1209 until Clio Infra’s series begins in 1499: an index we build from Gregory Clark’s yearly prices of grain, dairy, herring, drink, fuel, cloth, salt and iron, as Allen and Unger’s open database gives them, weighted towards food. It has no meat, ale or rent. From 1330 it is within 8% of Clark’s own index by decade; before 1330 it runs below it, by 11–17% from 1250 and by 2–27% before.'
 	},
 	'us-mint-silver': {
 		group: 'fx',

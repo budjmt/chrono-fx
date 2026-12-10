@@ -73,7 +73,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | handed-off | Codex       |                                              |
 | [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | handed-off | Codex       |                                              |
 | [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | open       |             |                                              |
-| [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | handed-off | Codex       |                                              |
+| [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | open       |             |                                              |
 | [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex       |                                              |
 | [R-038](#r-038) | The Japanese ryō                                                                 | P2  | handed-off | Codex       |                                              |
 | [R-039](#r-039) | The Shanghai tael before 1857                                                    | P3  | handed-off | Codex       |                                              |
@@ -611,6 +611,14 @@ P3 · Suited to: Codex · Origin: [m5/grain-wages.md §5, §7 item 5](m5/grain-w
 ### R-036 · English prices 1209–1498: cross-check
 
 P2 · Suited to: Codex · Origin: [deep-history-backlog §2.1](deep-history-backlog.md#21-pound-sterling-12091499-prices)
+
+**Integrated in part 2026-12-09 by Claude Code** (commit `R-036: …`): no data change. The report's Clark test
+re-based both series to 1320–29 and so removed the gap it set out to measure. Re-run against Bank of England v3.1 A47
+column D, with the ratio set to 1 over 1330–1499 (**derived**: geometric mean of app/Clark by decade): within 8% from
+1330; 11–17% below in 1250–1329; 2–9% below in 1220–49; about 25% below in 1209–19. The shipped "11–20% below
+before 1330" is corrected in the note, the source context and the code comments. Rogers's wheat matches the shipped
+Allen–Unger values in all 70 years checked. Open: whether meat, ale and rent explain the gap, and Farmer's and
+Rogers's non-grain tables.
 
 - **Question:** The app's English index for 1209–1498 is fitted to 22 of Clark's series and runs 11–20% below
   Clark's own index before 1330 (no meat, ale or rent). Cross-check it against Thorold Rogers, _A History of

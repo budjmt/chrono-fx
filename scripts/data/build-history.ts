@@ -1301,7 +1301,7 @@ function chainMedievalGB(base: Points, medieval: Map<number, number>) {
 	const first = Math.min(...medieval.keys());
 	const how = `Prices of grain, dairy, herring, drink, fuel, cloth, salt and iron in pence (Gregory Clark’s series, in Allen and Unger’s Global Commodity Prices), as an index weighted by group, chained to Clio Infra over ${both[0]}–${both.at(-1)}. Meat, ale and rent aren’t in it`;
 	const note = (y: number, filled: boolean) =>
-		`${how}${y < ENGLISH_PRICES_C_FROM ? `; before ${ENGLISH_PRICES_C_FROM} it runs 11–20% below Gregory Clark’s own index` : ''}.${filled ? ' No prices survive for this year; it lies between its neighbours.' : ''}`;
+		`${how}${y < ENGLISH_PRICES_C_FROM ? `; before ${ENGLISH_PRICES_C_FROM} it runs below Gregory Clark’s own index, by 11–17% a decade from 1250 and by 2–27% before` : ''}.${filled ? ' No prices survive for this year; it lies between its neighbours.' : ''}`;
 	for (let y = first; y < at; y++) {
 		let value = medieval.get(y);
 		const filled = value === undefined;

@@ -140,8 +140,9 @@ denarius_, so the names carry through even where no legal ratio does.
       1500, where no prices reach. Later years are still priced in wheat as the other side.
       **English prices 1209–1498** (`englishPrices`, done 2026-12-06): an index fitted to 22 of Clark's series
       (an item's level plus a year's, groups weighted towards food), chained to Clio Infra over 1499–1520.
-      Checked against Clark's own index (Bank of England A47, validation only): within 7% by decade from 1330
-      (C), 11–20% below before (D; no meat, ale or rent in the file). So a pound of 1300 inflates: ≈ $906 of 2020. Methods that give no result are no longer offered (`ConverterState.gives`).
+      Checked against Clark's own index (Bank of England A47, validation only): within 8% by decade from 1330
+      (C); before, 11–17% below in 1250–1329 and 2–27% below in 1209–49 (D; no meat, ale or rent in the file;
+      corrected 2026-12-09, R-036). So a pound of 1300 inflates: ≈ $906 of 2020. Methods that give no result are no longer offered (`ConverterState.gives`).
 - [ ] Cross-check with Thorold Rogers, _A History of Agriculture and Prices in England_ (1259–1793, public domain)
       and Farmer's chapters in _The Agrarian History of England and Wales_ vols II–III.
 
