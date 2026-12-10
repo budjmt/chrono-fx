@@ -84,7 +84,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-044](#r-044) | The English penny: estimated stretches and prices                                | P3  | handed-off | Codex       |                                              |
 | [R-045](#r-045) | Frankish deniers: what is left                                                   | P3  | handed-off | Codex       | R-032 (cross-metal price calculation only)   |
 | [R-046](#r-046) | Prices for the livre tournois                                                    | P2  | handed-off | Codex       |                                              |
-| [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | handed-off | Codex       |                                              |
+| [R-047](#r-047) | The denarius's silver reign by reign                                             | P2  | open       |             |                                              |
 | [R-048](#r-048) | Roman prices and wages as points                                                 | P2  | handed-off | Codex       |                                              |
 | [R-049](#r-049) | The third century: antoninianus and Egypt's inflation                            | P3  | handed-off | Codex       |                                              |
 | [R-050](#r-050) | Byzantine and Merovingian gold: what is left                                     | P3  | handed-off | Codex       |                                              |
@@ -765,6 +765,12 @@ P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §2.
 ### R-047 · The denarius's silver reign by reign
 
 P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §2.7](deep-history-backlog.md#27-denarius-211-bce215-ce); [m5/golden-refs.md R12](m5/golden-refs.md)
+
+**Integrated in part 2026-12-09 by Claude Code** (commit `R-047: …`): Rodrigues et al. (2011) p. 986, "the Roman
+mint changes in AD 100 to a standard of 80%", is cited at the 100 CE standard (`rodrigues-2011` in `BOOKS`, quoted
+only: the PDF carries the publisher's copyright, though Zenodo gives CC BY 4.0). Values and tiers unchanged; golden
+test pins 99 CE 9.60384 and 100 CE 8.53679 XAG per 100 denarii, tier B. Open: issue weights (Woytek's paired table)
+and the reigns after 117.
 
 - **Question:** The denarius's weights are Wikipedia's ranges, joined (E) between reigns. Find quotable weights and
   fineness by emperor from Walker's _Metrology of the Roman Silver Coinage_ and Butcher and Ponting's

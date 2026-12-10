@@ -250,6 +250,8 @@ denarius_, so the names carry through even where no legal ratio does.
       300 CE (0.15 g). 64–100 CE reign by reign from Butcher and Ponting's assays (2011, page-checked) at Wikipedia's
       3.24–3.4 g: Nero after 64, 80–90% (C); 69–81, 80% (B); Domitian 82–84, pure (C); 85–99, 90% (B); Trajan's
       reform of 100, 80% (B). Years between are joined, E. Walker's metrology (1976) would add the weights.
+      Trajan's 80% of 100 is also cited to Rodrigues et al. (2011, p. 986), who assayed his coins (2026-12-09,
+      R-047); weights by issue for 64–100 and the later reigns are still open.
 - [ ] **Currency:** the denarius (c. 211 BCE, 10 asses, retariffed to 16 c. 141 BCE), the sestertius (¼ denarius,
       the usual unit of account), the as; the aureus (25 denarii under Augustus). Sub-units for F10.
 - [ ] **Sources held as PDFs, quotes page-checked (2026-12-06, `BOOKS` in `scripts/data/cite.ts`):** Butcher and

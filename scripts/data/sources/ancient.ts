@@ -727,7 +727,8 @@ function assayed(
 	fineness: [number, number],
 	tier: Tier,
 	reign: string,
-	quotes: { page: number; quote: string | string[] }[]
+	quotes: { page: number; quote: string | string[] }[],
+	more: Citation[] = []
 ): Standard {
 	const low = WEIGHT[0] * fineness[0];
 	const high = WEIGHT[1] * fineness[1];
@@ -742,7 +743,11 @@ function assayed(
 		high,
 		tier,
 		how: `${reign}: a coin of 3.24 to 3.4 g at ${fine} silver (assayed): ${low.toFixed(2)} to ${high.toFixed(2)} g of silver, taken as ${grams.toFixed(2)} g.`,
-		cites: [NERO_WEIGHT, ...quotes.map((q) => book('butcher-ponting-2011', q.page, q.quote))],
+		cites: [
+			NERO_WEIGHT,
+			...quotes.map((q) => book('butcher-ponting-2011', q.page, q.quote)),
+			...more
+		],
 		source: 'butcher-ponting-2011'
 	};
 }
@@ -803,9 +808,15 @@ const STANDARDS: Standard[] = [
 			]
 		}
 	]),
-	assayed([100, 100], [0.8, 0.8], 'B', 'Trajan’s reform of 100', [
-		{ page: 566, quote: 'but in AD 100 lowered the content back to 80% once again.' }
-	]),
+	assayed(
+		[100, 100],
+		[0.8, 0.8],
+		'B',
+		'Trajan’s reform of 100',
+		[{ page: 566, quote: 'but in AD 100 lowered the content back to 80% once again.' }],
+		// Its date and fineness, from assays of Trajan's own coins (R-047).
+		[book('rodrigues-2011', 986, 'the Roman mint changes in AD 100 to a standard of 80%')]
+	),
 	{
 		// "Under 60%" of 3.24 g: an upper bound only.
 		years: [200, 200],

@@ -2134,3 +2134,13 @@ describe('golden: exchange controls after 1998 (R-004, 2026-12-09)', () => {
 		}
 	});
 });
+
+describe('golden: Trajan’s denarius (R-047, 2026-12-09)', () => {
+	it('falls from 90% to 80% silver in 100 CE, as assayed', () => {
+		const ninetyNine = run(100, 'X-XRD', 99, 'XAG', 99, 'cti');
+		const hundred = run(100, 'X-XRD', 100, 'XAG', 100, 'cti');
+		expect(Math.abs(amount(ninetyNine) - 9.60384)).toBeLessThan(1e-4);
+		expect(Math.abs(amount(hundred) - 8.53679)).toBeLessThan(1e-4);
+		expect(hundred).toMatchObject({ ok: true, tier: 'B' });
+	});
+});

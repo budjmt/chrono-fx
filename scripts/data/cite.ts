@@ -231,6 +231,15 @@ export const BOOKS = {
 		file: '.cache/sources/imf-staff-country-report-bnh-002-article-A001-en.pdf',
 		offset: 3
 	},
+	// Trajan's denarii assayed by synchrotron (R-047). Zenodo record 7997691 gives CC BY 4.0; the PDF
+	// carries the publisher's copyright notice, so it is quoted, not extracted.
+	'rodrigues-2011': {
+		citation:
+			'Rodrigues, M., Cappa, F., Schreiner, M., Ferloni, P., Radtke, M., Reinholz, U., Woytek, B., & Alram, M. (2011). Further metallurgical analyses on silver coins of Trajan (AD 98–117). Journal of Analytical Atomic Spectrometry, 26, 984–991',
+		url: 'https://zenodo.org/records/7997691',
+		file: '.cache/books/rodrigues-2011.pdf',
+		offset: -983
+	},
 	// Exchange controls after 1998 (R-004). imf.org refuses scripted downloads: save these by hand
 	// from the URLs into .cache/books/. Each offset is for the staff report, whose pages are cited.
 	'imf-cr-17-80': {
