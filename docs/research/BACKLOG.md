@@ -642,6 +642,20 @@ Codex filed the [review handoff for the Yugoslav daily-rate partial handoff](inv
 
 **Decided 2026-12-10 by the user** (commit `R-013, …: …`): Yugoslavia's daily rates wait for the National Bank of Serbia's written consent and a settled market basis (Lyon 30 million against NBS 5 million).
 
+**Other sources for the daily rates, searched 2026-12-10 by Claude Code, as the user asked** (commit `R-027: …`):
+[kursna-lista.com](https://www.kursna-lista.com/en/historical-serbian-dinar-rates) republishes the National Bank of
+Yugoslavia's official middle rates, 5,636 lists from 1967-02-23 to 1999-12-31, and states "You may use the data freely
+with attribution (Kursna Lista, kursna-lista.com), under the CC BY 4.0 license". The base page embeds the Deutsche mark
+series; other currencies sit behind query-string views that its robots.txt disallows, so only the base page was read.
+These are **official** rates, not the market rates the app shows: on 31 December 1993 the mark is 1,028,727,207,263
+dinars officially against 5,000,000,000,000 in the NBS market grid, and on 21 January 1994 10,287,272 against 20
+million. Their month means agree with the official rate the app's notes compare against (October 1993: the black
+market's mark cost 24 times the official one, in both). December 1993 has 30 daily lists, January 1994 15 before the
+new dinar (1, 5–8, 11–15 and 18–22 January). Using them would mean showing a different rate from the monthly
+black-market figures: **a decision for the user.** Other leads, unchanged: Schrotenboer's Table 6.3 (Belgrade black
+market, after Dušanić; repository copy unavailable) and Lyon (1996), scattered quotes only. No market-rate daily series
+with open terms was found.
+
 - **Question:** Monthly prices for Hungary January–June 1945, Yugoslavia 1987–89, Romania before October 1990 and
   Japan before August 1946; and a daily black-market rate for Yugoslavia, December 1993 – January 1994.
 - **Acceptance:** S1–S5, with the rules for monthly data in m6-spec §3.3.
