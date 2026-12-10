@@ -527,6 +527,17 @@ others. Angola's Lei 4/95 and Algeria's Loi 64-111 are scans, read by OCR. Laws 
 official sources (A) where they fix the date and the ratio; a bank's own later history or a third party's metadata
 (Albania, the Bahamas, Ghana 2007) stays B. Albania's date moves to 16 August 1965 and Algeria's to 10 April 1964.
 
+### The Falklands and Saint Helena from the ILO yearbooks (2026-12-10, R-021)
+
+**International Labour Office, _Year Book of Labour Statistics_**, consumer prices, general indices: the 1982,
+1989–90, 1994, 1998, 2003, 2006 and 2009 editions, scanned in the Internet Archive (Index to International Statistics
+microfiche; `scripts/data/sources/ilo-yearbooks.ts`). Licence: an ILO publication, used like the printed UN
+yearbooks. The figures are the two governments' official indices as reported to the ILO: Stanley 1973–88 without
+rent and 1990–2002 with it (break at 1990; no edition prints 1989), and Saint Helena 1981–2008. Tier B. From 1990
+they match the governments' own annual means within 0.1 points a year, apart from the Falklands' 1999 rebase. The
+1999 edition labels both islands' figures one year early and is not used. Transcription and checks:
+[R-021/ILO-YEARBOOKS.md](investigations/R-021-economies-without-prices/ILO-YEARBOOKS.md).
+
 ### Italy 1895–1901 and the koruna in 1946 (2026-12-10, R-020)
 
 **Istat, _Il valore della moneta in Italia dal 1861 al 2025_** (https://www.istat.it/wp-content/uploads/2026/07/Nota-informativa30luglio2026.pdf),

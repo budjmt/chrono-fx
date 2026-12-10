@@ -590,6 +590,12 @@ export const CONTEXT: Record<
 		context:
 			'Gibraltar’s retail price index from 1974, from its government’s statistics office: the mean of the prices it records each January, April, July and October.'
 	},
+	'ilo-ylb': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'The official retail price indices of the Falkland Islands (Stanley, 1973–1988 without rent and 1990–2002 with it) and Saint Helena (1981–2008), as the governments reported them to the International Labour Office, from seven printed editions chained where they overlap. From 1990 they match the governments’ own annual means within 0.1% a year.'
+	},
 	'istat-foi': {
 		group: 'prices',
 		tier: 'C',

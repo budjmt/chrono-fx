@@ -2455,3 +2455,28 @@ describe('golden: the Polish złoty of 1944–1950 (R-024, 2026-12-10)', () => {
 		expect(history.fx['X-PLB']).toBeUndefined();
 	});
 });
+
+describe('golden: the Falklands and Saint Helena from the ILO yearbooks (R-021, 2026-12-10)', () => {
+	const cpiSource = (e: string, y: number) => {
+		const s = history.cpi[e]!;
+		const seg = s.segments.find(([a, b]) => y >= a && y <= b)!;
+		return { source: history.sources[seg[2]]!.id, tier: seg[3] };
+	};
+
+	it('Saint Helena 1985 → 2005: 146.3 (1981 = 100) chained to 115.8 (2000 = 100), at B', () => {
+		// 1985 to 1988 (1994 edition), 1988 to 1997 (1998), 1997 to 2001 (2006), 2001 to 2005 (2009).
+		const chained = (149.5 / 146.3) * (137.4 / 92.7) * (103.5 / 95.4) * (115.8 / 103.5);
+		const r = run(100, 'SHP', 1985, 'SHP', 2005);
+		near(amount(r), 100 * chained, 1e-6);
+		expect(r).toMatchObject({ ok: true, tier: 'B' });
+		expect(cpiSource('SH', 1985)).toEqual({ source: 'ilo-ylb', tier: 'B' });
+	});
+
+	it('the Falklands within each run, but not across 1989, which no edition prints', () => {
+		near(amount(run(100, 'FKP', 1975, 'FKP', 1985)), (100 * 260.1 * 150.9) / (147.2 * 100), 1e-6);
+		near(amount(run(100, 'FKP', 1992, 'FKP', 2002)), (100 * 141.7) / 111.7, 1e-6);
+		expect(run(100, 'FKP', 1985, 'FKP', 1995).ok).toBe(false);
+		expect(history.cpi.FK!.breaks).toEqual([1990]);
+		expect(cpiSource('FK', 1995)).toEqual({ source: 'ilo-ylb', tier: 'B' });
+	});
+});

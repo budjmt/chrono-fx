@@ -126,8 +126,9 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   other in the three years nearest the join (`extendWithWeo`). Years before another index starts are rated C,
   as they can be staff estimates. **Left out** because the two disagree: Armenia, Kazakhstan, Laos, Mongolia,
   Mozambique, Cambodia, São Tomé, South Sudan and Yemen. **Still no prices:** Cuba, North Korea, East Germany,
-  South Yemen, Bermuda, the Falklands, Saint Helena, Monaco. (Gibraltar's own index from 1974, done 2026-12-10,
-  R-021.)
+  South Yemen, Bermuda, ~~the Falklands, Saint Helena~~, Monaco. (Gibraltar's own index from 1974, done 2026-12-10,
+  R-021. The Falklands 1973–88 and 1990–2002 and Saint Helena 1981–2008 from the ILO yearbooks, done 2026-12-10,
+  R-021; later years need the governments' permission.)
 - **Taiwan (opened 2026-12-03).** Rates 1957–82 from Penn World Table, and its consumption deflator for prices
   1951–79. ~~**Better:** the statistics office's consumer price index, kept since 1959~~ (done 2026-12-10, R-023:
   DGBAS's index from 1959; the deflator now covers 1951–58 only).

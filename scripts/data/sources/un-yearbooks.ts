@@ -7,6 +7,7 @@
  * fillGaps), so only year-on-year movements matter, not the base.
  */
 import { GIBRALTAR_IRP } from './gibraltar.js';
+import { FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
 import { AUSTRIA_CPI } from './oenb-cpi.js';
 import { seemhn } from './seemhn.js';
@@ -34,6 +35,7 @@ export interface YearbookCpi {
 		| 'panic-2023'
 		| 'oenb-cpi'
 		| 'gi-irp'
+		| 'ilo-ylb'
 		| 'seemhn';
 	/** Years whose database values are dropped in favour of the yearbook's, and why. */
 	replaces?: [number, number];
@@ -80,6 +82,35 @@ function bulgaria(): Record<number, number> {
 }
 
 export const YEARBOOK_CPI: YearbookCpi[] = [
+	// R-021: the Falklands' and Saint Helena's indices, from the ILO's printed yearbooks.
+	{
+		area: 'FK',
+		source: 'ilo-ylb',
+		where: 'consumer prices, general indices, Stanley',
+		values: FALKLANDS_CPI.values,
+		seed: true,
+		tier: () => 'B',
+		scope: (y) =>
+			[
+				`Printed in ${FALKLANDS_CPI.edition[y]}.`,
+				y < 1990 ? 'Prices in Stanley, not counting rent.' : 'Prices in Stanley, rent included.',
+				y === 1999 || y === 2000
+					? 'Around the index’s rebase in mid-1999 the yearbook puts about 1% of the rise a year later than the government’s own annual means; 1998–2000 together agree.'
+					: undefined
+			]
+				.filter(Boolean)
+				.join(' ')
+	},
+	{
+		area: 'SH',
+		source: 'ilo-ylb',
+		where: 'consumer prices, general indices',
+		values: SAINT_HELENA_CPI.values,
+		seed: true,
+		tier: () => 'B',
+		scope: (y) =>
+			`Printed in ${SAINT_HELENA_CPI.edition[y]}. Prices on Saint Helena itself, not Ascension or Tristan da Cunha.`
+	},
 	// R-021: Gibraltar's own index, which no database carries.
 	{
 		area: 'GI',
@@ -691,6 +722,8 @@ export const EXPAT =
  */
 export const CPI_BREAKS: Record<string, number[]> = {
 	AL: [1989],
+	// R-021: the Falklands' index without rent stops in 1988; the one with rent starts in 1990.
+	FK: [1990],
 	BG: [1980],
 	GR: [1944],
 	IQ: [1990],

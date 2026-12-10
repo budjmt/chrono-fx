@@ -1458,6 +1458,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.gibraltar.gov.gi/uploads/statistics/2026/Index%20of%20Retail%20Prices/October%202026%20Inflation%20Calculator.xls'
 		}
 	},
+	'ilo-ylb': {
+		id: 'ilo-ylb',
+		name: 'International Labour Office, Year Book of Labour Statistics, 1982–2009 editions',
+		url: 'https://archive.org/details/micro_IA41948447_0103',
+		license: 'ILO publication',
+		ref: {
+			type: 'book',
+			author: 'International Labour Office',
+			date: '2009',
+			title: 'Year book of labour statistics',
+			detail:
+				'Consumer prices, general indices: 1982 ed., table 22, p. 592; 1989–90 ed., table 23, pp. 901–902; 1994 ed., table 23, pp. 861, 863; 1998 ed., table 7A, p. 1019; 2003 ed., table 7A, p. 1246; 2006 ed., table 7A, p. 1082; 2009 ed., vol. 1, table 7A, p. 1074. Scans in the Internet Archive (Index to International Statistics microfiche)',
+			publisher: 'International Labour Office, Geneva',
+			url: 'https://archive.org/details/micro_IA41948447_0103'
+		}
+	},
 	'istat-foi': {
 		id: 'istat-foi',
 		name: 'Istat, Il valore della moneta in Italia dal 1861 al 2025',

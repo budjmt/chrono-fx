@@ -213,6 +213,7 @@ const SHORT: Record<string, string> = {
 	'escwa-sa-1989': 'the ESCWA Statistical Abstract 1978–1987',
 	'un-syb-1981': 'the UN Statistical Yearbook 1981',
 	'un-syb-1985': 'the UN Statistical Yearbook 1985/86',
+	'ilo-ylb': 'the ILO Year Book of Labour Statistics',
 	'un-syb-1961': 'the UN Statistical Yearbook 1961',
 	'lon-syb-1931-32': 'the League of Nations Statistical Year-Book 1931/32',
 	'lon-syb-1938-39': 'the League of Nations Statistical Year-Book 1938/39',
