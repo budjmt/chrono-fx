@@ -1574,6 +1574,20 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(l).toMatchObject({ ratio: 120, date: '1688', informational: true });
 	});
 
+	it('weighs the Mughal rupee by its silver, 1540–1661, and links it to the Company’s rupee (R-042)', () => {
+		const grams = (year: number) => amount(run(1, 'X-INM', year, 'XAG', year, 'cti')) * OZ;
+		// 178 grains (11.54 g) at 98.8%, the average of ten assays of 1569–1661.
+		near(grams(1600), 11.54 * 0.988, 1e-3);
+		expect(run(1, 'X-INM', 1600, 'XAG', 1600, 'cti')).toMatchObject({ tier: 'C' });
+		// Sher Shah's, before any assay: the same, rated lower.
+		near(grams(1545), 11.54 * 0.988, 1e-3);
+		expect(run(1, 'X-INM', 1545, 'XAG', 1545, 'cti')).toMatchObject({ tier: 'D' });
+		// Its fineness fell in the 18th century by an amount not given: no value.
+		expect(run(1, 'X-INM', 1780, 'XAG', 1780, 'cti').ok).toBe(false);
+		const l = history.lineage.find((x) => x.from === 'X-INM' && x.to === 'INR')!;
+		expect(l).toMatchObject({ date: '1835-09-01', informational: true });
+	});
+
 	it('converts the pound Scots at 12 to sterling from 1603, 5 in 1560, 4 under James III (R-040)', () => {
 		const scots = (year: number) => 1 / amount(run(1, 'X-GBS', year, 'GBP', year, 'cti'));
 		near(scots(1603), 12, 1e-4);

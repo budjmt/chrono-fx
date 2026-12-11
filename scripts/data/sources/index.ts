@@ -1746,6 +1746,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf'
 		}
 	},
+	'haider-2024': {
+		id: 'haider-2024',
+		name: 'Haider, “Money and the Monetary Economy in the Ā’īn-i Akbarī” (2024): the rupee’s weight, p. 56, and ten assays, table 5 p. 50',
+		url: 'https://tufs.repo.nii.ac.jp/record/2000323/files/jaas-supp003003.pdf',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'book',
+			author: 'Haider, N.',
+			date: '2024',
+			title: 'Money and the monetary economy in the Ā’īn-i Akbarī of Abū al-Fażl',
+			detail: 'Table 5, p. 50; p. 56',
+			container: 'Journal of Asian and African Studies, Supplement 3',
+			url: 'https://tufs.repo.nii.ac.jp/record/2000323/files/jaas-supp003003.pdf'
+		}
+	},
 	'michaely-fx': {
 		id: 'michaely-fx',
 		name: 'Michaely, Israel’s Foreign Exchange Rate System (Falk Institute, 1971), table 4-3, with the UN Statistical Yearbook 1955, table 146',

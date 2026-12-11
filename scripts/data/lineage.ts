@@ -22,6 +22,10 @@ import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 /** The quotes behind the older money's links (in their notes), for the citation check. */
 export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	[
+		'Mughal currency',
+		'The company would continue to issue coins in the name of the Mughal emperors until 1835.'
+	],
+	[
 		'Pound Scots',
 		'With the Acts of Union 1707, the pound Scots was replaced by sterling coin at the rate of 12:1 (£1 Scots = twenty pence sterling)'
 	],
@@ -987,6 +991,11 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Ryō (Japanese coin)', '2026-12-10'),
 		informational: true,
 		note: 'The yen replaced the ryō by name, for accounts: “On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.” Old coins were exchanged for the new by the gold and silver in each (Japanese Wikipedia, “Koban” (小判): “それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された”), so the app converts the ryō by the gold in its koban, not through this link.'
+	}),
+	link('X-INM', 'INR', '1835-09-01', 1, 'C', {
+		...WIKI('Mughal currency', '2026-12-11'),
+		informational: true,
+		note: 'The Company’s rupee took the name from 1 September 1835 at 180 grains troy, 165 of them silver (Act XVII of 1835, as quoted in Thurston 1890, p. 66: “the weight of the said rupee shall be 180 grains troy”), a little lighter in silver than the Mughal rupee of 178 grains at about 99% (Haider 2024). “The company would continue to issue coins in the name of the Mughal emperors until 1835.” The app converts the Mughal rupee by its silver, not through this link (R-042).'
 	}),
 	link('X-GBS', 'GBP', '1707', 12, 'B', {
 		...WIKI('Pound Scots', '2026-12-11'),

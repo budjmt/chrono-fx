@@ -813,6 +813,19 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   0.13 g (1700), 0.048 g (1800). Both CC BY-SA. Tier C at the points, E between. Karaman and Pamuk (2016), Table 1, CC BY-NC-ND, used only as a check.
 - **Kuruş** (`X-OTK`), before Clio Infra's rates from 1794: 120 × the akçe's silver in 1700 and 1800, derived, D.
 
+### The Mughal rupee (2026-12-11, R-042)
+
+- **Mughal rupee** (`X-INM`, 1540–1835), source `haider-2024`: Haider, "Money and the Monetary Economy in the
+  Ā'īn-i Akbarī of Abū al-Fażl", _Journal of Asian and African Studies_, Supplement 3 (2024), CC BY 4.0. The rupee
+  of 178 grains (11.54 g), p. 56; the British Museum's EDX/XRF assays of ten rupees of 1569–1661, 97.9–99.2%
+  silver, 98.8% on average, table 5 p. 50. **Derived:** 11.54 × 0.988 = 11.40 g of silver (11.30–11.45 g), tier
+  C for 1569–1661; Sher Shah's rupiya of 1540–68 at the same, tier D (no assay; Wikipedia, "Rupee" and "Mughal
+  currency", for its weight and Akbar's keeping it). No value after 1661: Haider says the fineness fell in the
+  eighteenth century without figures.
+- A link to `INR` on 1 September 1835, for reading only: Act XVII of 1835 as quoted by Thurston, _History of the
+  Coinage of the Territories of the East India Company_ (1890), p. 66 (Internet Archive
+  `india.history.resource.89602`, page image read): 180 grains troy, 165 of them pure silver.
+
 ### The pound Scots (2026-12-11, R-040)
 
 - **Pound Scots** (`X-GBS`, 1124–1707), source `enwiki-pound-scots`: Wikipedia, "Pound Scots". Pounds Scots to the

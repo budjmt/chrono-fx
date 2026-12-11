@@ -1078,6 +1078,13 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Habib): sources and licences.
 - **Acceptance:** S1–S5.
 - **Partial handoff:** [Verification and decisions](investigations/R-042-mughal-rupee/HANDOFF.md).
+- **Integrated in part 2026-12-11 by Claude Code** (commit `R-042: …`). The user's condition, Act XVII of 1835 read
+  from an image, is met through Thurston (1890), p. 66, which quotes the Act; the page image was read (180 grains
+  troy, 165 pure silver, from 1 September 1835). The Mughal rupee (`X-INM`, 1540–1835) converts by its silver
+  from Haider (2024, CC BY 4.0): 178 grains at 98.8%, 11.40 g (derived), C for 1569–1661 and D for Sher Shah's
+  1540–68; nothing after 1661. Its link to `INR` in 1835 is for reading only. Still open:
+  - the eighteenth-century rupee's fineness, and the Company's sicca rupees before 1835;
+  - prices: the Ā'īn's and Habib's are single benchmarks, not a series.
 
 <a id="r-043"></a>
 

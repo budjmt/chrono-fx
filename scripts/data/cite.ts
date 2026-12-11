@@ -538,6 +538,22 @@ export const BOOKS = {
 		offset: 0
 	},
 	// R-011: Israel's formal rates weighted by transactions, and the trade values that combine them.
+	// The Mughal rupee's weight and fineness (R-042), CC BY 4.0.
+	'haider-2024': {
+		citation:
+			'Haider, N. (2024). Money and the Monetary Economy in the Ā’īn-i Akbarī of Abū al-Fażl. Journal of Asian and African Studies, Supplement 3',
+		url: 'https://tufs.repo.nii.ac.jp/record/2000323/files/jaas-supp003003.pdf',
+		file: '.cache/books/haider-2024.pdf',
+		offset: -32
+	},
+	// Act XVII of 1835, quoted (R-042).
+	'thurston-1890': {
+		citation:
+			'Thurston, E. (1890). History of the Coinage of the Territories of the East India Company in the Indian Peninsula. Madras: Government Press',
+		url: 'https://archive.org/details/india.history.resource.89602',
+		file: '.cache/books/thurston-1890.pdf',
+		offset: 6
+	},
 	'michaely-1971': {
 		citation:
 			'Michaely, M. (1971). Israel’s Foreign Exchange Rate System. Maurice Falk Institute for Economic Research in Israel',

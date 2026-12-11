@@ -383,6 +383,30 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Momme (unit)'
 	},
 	{
+		id: 'X-INM',
+		name: 'Mughal rupee',
+		aliases: [
+			'rupee',
+			'rupiya',
+			'rupaya',
+			'Mughal Empire',
+			'Sur Empire',
+			'Sher Shah',
+			'Akbar',
+			'India'
+		],
+		minorUnits: 2,
+		issuers: ['IN'],
+		region: 'asia',
+		// From Sher Shah's rupiya of 1540 until 1835, when the East India Company stopped striking
+		// rupees in the Mughal emperor's name (MUGHAL_RUPEE, R-042).
+		validFrom: 1540,
+		validTo: 1835,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Mughal currency'
+	},
+	{
 		id: 'X-GBS',
 		name: 'Pound Scots',
 		aliases: [
@@ -1077,6 +1101,59 @@ export interface AncientSeries {
 }
 
 const perOunce = (grams: number) => TROY_OUNCE / grams;
+
+/**
+ * The Mughal rupee by its silver: 178 grains, and the British Museum's assays of ten rupees of
+ * 1569–1661, 97.9–99.2% silver (Haider 2024, CC BY 4.0). Sher Shah's rupiya of 1540 had the same
+ * weight and Akbar kept his standards, but it has no assay here (D). Its fineness fell in the
+ * eighteenth century by an amount not given, so there is no value after 1661 (R-042).
+ */
+export const MUGHAL_RUPEE = wiki('Rupee', [
+	'issued a coin of silver, weighing 178 grains, which was also termed the Rupiya.'
+]);
+const MUGHAL_ENDS = wiki('Mughal currency', [
+	'He adopted the standardizations that had been introduced, and they became a part of Mughal coinage henceforth.',
+	'The company would continue to issue coins in the name of the Mughal emperors until 1835.'
+]);
+const HAIDER_WEIGHT = book(
+	'haider-2024',
+	56,
+	'rupees, the Mughal silver coin of 178 grains (11.54 grams)'
+);
+const HAIDER_ASSAYS = book('haider-2024', 50, [
+	'The laboratory results show that all rupee coins have very similar silver content',
+	'(fineness) in the range of 97.9–99.2 percent with an average of 98.8 percent.',
+	'When the fineness of the rupee declined in the eighteenth century, its circulation was localized'
+]);
+/** Act XVII of 1835 as Thurston quotes it: the Company's rupee, for the link to INR (lineage.ts). */
+const ACT_XVII_1835 = book('thurston-1890', 66, [
+	'from the 1st day of September 1835',
+	'shall be 180 grains troy',
+	'or 165 grains of pure silver'
+]);
+const MUGHAL_GRAMS = 11.54;
+const MUGHAL_STANDARDS: Standard[] = [
+	{
+		years: [1540, 1568],
+		grams: MUGHAL_GRAMS * 0.988,
+		low: MUGHAL_GRAMS * 0.979,
+		high: MUGHAL_GRAMS * 0.992,
+		tier: 'D',
+		how: `Sher Shah’s rupiya of 178 grains (11.54 g), kept by Akbar; no assay of these years, so taken at the later rupees’ 97.9–99.2% (98.8% on average): ${(MUGHAL_GRAMS * 0.988).toFixed(2)} g of silver (derived).`,
+		cites: [MUGHAL_RUPEE, MUGHAL_ENDS, HAIDER_WEIGHT, HAIDER_ASSAYS],
+		source: 'haider-2024'
+	},
+	{
+		years: [1569, 1661],
+		grams: MUGHAL_GRAMS * 0.988,
+		low: MUGHAL_GRAMS * 0.979,
+		high: MUGHAL_GRAMS * 0.992,
+		tier: 'C',
+		how: `A rupee of 178 grains (11.54 g) at 98.8% silver, the average of ten assayed rupees of 1569–1661 (97.9–99.2%): ${(MUGHAL_GRAMS * 0.988).toFixed(2)} g of silver (derived), between ${(MUGHAL_GRAMS * 0.979).toFixed(2)} and ${(MUGHAL_GRAMS * 0.992).toFixed(2)} g.`,
+		cites: [HAIDER_WEIGHT, HAIDER_ASSAYS],
+		source: 'haider-2024'
+	}
+];
 
 /**
  * The pound Scots in pounds sterling, by the dated ratios its sources give: 4 under James III
@@ -2846,6 +2923,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-OTA', hub: 'XAG', reach: REACH, anchors: anchorsOf(AKCE_STANDARDS) },
 	{ id: 'X-IEO', hub: 'GBP', reach: REACH, anchors: [IRISH_PAR] },
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
+	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{
@@ -2906,6 +2984,8 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-OTA 1327–1687', cite: AKCE_LIFE },
 	{ label: 'ANCIENT X-IEO 1701–1825', cite: IRISH_POUND },
 	{ label: 'ANCIENT X-GBS 1124–1707', cite: SCOTS_POUND },
+	{ label: 'ANCIENT X-INM 1540–1835', cite: MUGHAL_RUPEE },
+	{ label: 'LINEAGE X-INM → INR, Act XVII of 1835', cite: ACT_XVII_1835 },
 	{ label: 'ANCIENT X-GBS James III', cite: JAMES_III },
 	{ label: 'ANCIENT X-GBS 1560–1707', cite: SCOTS_NRS },
 	...WAILLY_CITES.map((cite) => ({ label: 'ANCIENT X-XLT (Wailly)', cite })),
@@ -2928,6 +3008,7 @@ export const ANCIENT_CITES = [
 		...MONME_STANDARDS,
 		...AKCE_STANDARDS,
 		...KURUS_STANDARDS,
+		...MUGHAL_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,
 		...EARLY_VENLIRA,

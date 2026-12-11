@@ -251,6 +251,12 @@ export const CONTEXT: Record<
 		context:
 			'The guilder’s first figure: the gulden of 1434, 20 stuivers, at 32.6 g of silver, within 0.6% of the 32.4 g Allen and Unger’s data gives from 1450; the years between are estimated.'
 	},
+	'haider-2024': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Mughal rupee by its silver: 178 grains (11.54 g), and the British Museum’s assays of ten rupees of 1569–1661 from Agra, Lahore, Ahmadabad and Surat, 97.9–99.2% silver, 98.8% on average, so 11.40 g of silver (derived). Sher Shah’s rupee of 1540 had the same weight but no assay here (D). The fineness fell in the eighteenth century, by how much the source doesn’t say, so the app gives no value after 1661.'
+	},
 	'enwiki-pound-scots': {
 		group: 'fx',
 		tier: 'B',
