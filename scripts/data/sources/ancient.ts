@@ -383,6 +383,32 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Momme (unit)'
 	},
 	{
+		id: 'X-ATT',
+		name: 'Maria Theresa thaler',
+		aliases: [
+			'MTT',
+			'thaler',
+			'taler',
+			'talari',
+			'Maria Theresia Taler',
+			'Levant dollar',
+			'Ethiopia',
+			'Yemen',
+			'Oman',
+			'Austria'
+		],
+		minorUnits: 2,
+		issuers: ['AT'],
+		region: 'europe',
+		// First struck in 1741; the app's years end where Ethiopia, its last main user, reintroduced
+		// the birr on 23 July 1945. It is still struck, dated 1780, as a trade and bullion coin.
+		validFrom: 1741,
+		validTo: 1945,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Maria Theresa thaler'
+	},
+	{
 		id: 'X-INM',
 		name: 'Mughal rupee',
 		aliases: [
@@ -1101,6 +1127,45 @@ export interface AncientSeries {
 }
 
 const perOunce = (grams: number) => TROY_OUNCE / grams;
+
+/**
+ * The Maria Theresa thaler by its silver: 1/9 of a Cologne mark (25.98 g) in 1741, then from 1750
+ * the Conventionsthaler's 23.39 g, which every restrike, dated 1780, has kept (R-043).
+ */
+const MTT = (quote: string | string[]) => wiki('Maria Theresa thaler', quote);
+const MTT_END = wiki(
+	'Ethiopian birr',
+	'The birr was reintroduced on 23 July 1945 at a rate of 1 birr per 2 shillings.'
+);
+const MTT_STANDARDS: Standard[] = [
+	{
+		years: [1741, 1749],
+		grams: 25.98,
+		tier: 'B',
+		how: 'The first thaler of 1741, on the Reichsthaler standard: a ninth of a Cologne mark of fine silver, 25.98 g.',
+		cites: [
+			MTT([
+				'In 1741, the first MTT was struck according to the Reichsthaler standard with 1⁄9 of a Cologne mark of fine silver, or 25.98 grams.'
+			])
+		],
+		source: 'enwiki-mtt'
+	},
+	{
+		years: [1750, 1945],
+		grams: 23.39,
+		tier: 'B',
+		how: 'The thaler of 1750 on, a tenth of a Cologne mark of fine silver, 23.39 g, unchanged in every restrike dated 1780.',
+		cites: [
+			MTT([
+				'In 1750 a new thaler was struck with a gross weight of 1⁄10 of 1 Vienna mark of silver, 5⁄6 fine (with a fine silver content of 23.39 grams, or 1⁄10 of a Cologne mark).',
+				'This new, post-1751 thaler has continued as a trade coin ever since.',
+				'Since the death of Maria Theresa in 1780, every newly minted MTT has been dated 1780.'
+			]),
+			MTT_END
+		],
+		source: 'enwiki-mtt'
+	}
+];
 
 /**
  * The Mughal rupee by its silver: 178 grains, and the British Museum's assays of ten rupees of
@@ -2924,6 +2989,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-IEO', hub: 'GBP', reach: REACH, anchors: [IRISH_PAR] },
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
+	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{
@@ -2985,6 +3051,7 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-IEO 1701–1825', cite: IRISH_POUND },
 	{ label: 'ANCIENT X-GBS 1124–1707', cite: SCOTS_POUND },
 	{ label: 'ANCIENT X-INM 1540–1835', cite: MUGHAL_RUPEE },
+	{ label: 'ANCIENT X-ATT 1945', cite: MTT_END },
 	{ label: 'LINEAGE X-INM → INR, Act XVII of 1835', cite: ACT_XVII_1835 },
 	{ label: 'ANCIENT X-GBS James III', cite: JAMES_III },
 	{ label: 'ANCIENT X-GBS 1560–1707', cite: SCOTS_NRS },
@@ -3009,6 +3076,7 @@ export const ANCIENT_CITES = [
 		...AKCE_STANDARDS,
 		...KURUS_STANDARDS,
 		...MUGHAL_STANDARDS,
+		...MTT_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,
 		...EARLY_VENLIRA,

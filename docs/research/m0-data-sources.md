@@ -813,6 +813,15 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   0.13 g (1700), 0.048 g (1800). Both CC BY-SA. Tier C at the points, E between. Karaman and Pamuk (2016), Table 1, CC BY-NC-ND, used only as a check.
 - **Kuruş** (`X-OTK`), before Clio Infra's rates from 1794: 120 × the akçe's silver in 1700 and 1800, derived, D.
 
+### The Maria Theresa thaler (2026-12-11, R-043)
+
+- **Maria Theresa thaler** (`X-ATT`, 1741–1945), source `enwiki-mtt`: Wikipedia, "Maria Theresa thaler", CC BY-SA
+  4.0. 25.98 g of fine silver in 1741–49 (a ninth of a Cologne mark) and 23.39 g from 1750 (a tenth), kept by
+  every restrike dated 1780; tier B. The Austrian Mint's specification of the restrike, 28.07 g at 833.3‰, 23.39 g
+  fine, agrees (R-043 report). The app's years end on 23 July 1945, when Ethiopia reintroduced the birr
+  (Wikipedia, "Ethiopian birr"). No link to the birr: Ethiopia's proclamation of 1945 took thalers at par only for
+  sums in its laws and bought the coins as bullion at the bank's price, which hasn't been found.
+
 ### The Mughal rupee (2026-12-11, R-042)
 
 - **Mughal rupee** (`X-INM`, 1540–1835), source `haider-2024`: Haider, "Money and the Monetary Economy in the

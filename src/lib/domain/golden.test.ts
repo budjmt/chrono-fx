@@ -1574,6 +1574,16 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(l).toMatchObject({ ratio: 120, date: '1688', informational: true });
 	});
 
+	it('weighs the Maria Theresa thaler by its silver: 25.98 g in 1741, 23.39 g from 1750 (R-043)', () => {
+		const grams = (year: number) => amount(run(1, 'X-ATT', year, 'XAG', year, 'cti')) * OZ;
+		near(grams(1745), 25.98, 1e-3);
+		near(grams(1780), 23.39, 1e-3);
+		near(grams(1935), 23.39, 1e-3);
+		expect(run(1, 'X-ATT', 1935, 'XAG', 1935, 'cti')).toMatchObject({ tier: 'B' });
+		// Ethiopia took thalers at par only for sums in its laws: no link to the birr.
+		expect(history.lineage.some((x) => x.from === 'X-ATT')).toBe(false);
+	});
+
 	it('weighs the Mughal rupee by its silver, 1540–1661, and links it to the Company’s rupee (R-042)', () => {
 		const grams = (year: number) => amount(run(1, 'X-INM', year, 'XAG', year, 'cti')) * OZ;
 		// 178 grains (11.54 g) at 98.8%, the average of ten assays of 1569–1661.

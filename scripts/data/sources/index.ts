@@ -1746,6 +1746,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf'
 		}
 	},
+	'enwiki-mtt': {
+		id: 'enwiki-mtt',
+		name: 'Wikipedia — Maria Theresa thaler (its silver, 1741 and from 1750)',
+		url: 'https://en.wikipedia.org/wiki/Maria_Theresa_thaler',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Maria Theresa thaler',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Maria_Theresa_thaler',
+			retrieved: '2026-12-11'
+		}
+	},
 	'haider-2024': {
 		id: 'haider-2024',
 		name: 'Haider, “Money and the Monetary Economy in the Ā’īn-i Akbarī” (2024): the rupee’s weight, p. 56, and ten assays, table 5 p. 50',

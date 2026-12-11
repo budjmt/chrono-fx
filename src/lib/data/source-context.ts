@@ -251,6 +251,12 @@ export const CONTEXT: Record<
 		context:
 			'The guilder’s first figure: the gulden of 1434, 20 stuivers, at 32.6 g of silver, within 0.6% of the 32.4 g Allen and Unger’s data gives from 1450; the years between are estimated.'
 	},
+	'enwiki-mtt': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Maria Theresa thaler by its silver: 25.98 g in 1741–49, then 23.39 g from 1750, the standard every later thaler kept, restruck dated 1780 to this day. The app’s years end in 1945, when Ethiopia, its last main user, reintroduced the birr; Ethiopia’s law then took thalers at par only for sums written in laws, and bought the coins as bullion, so there is no link to the birr.'
+	},
 	'haider-2024': {
 		group: 'fx',
 		tier: 'C',

@@ -1098,6 +1098,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   and the link to a catalog currency, and a verdict (add now, later, or not).
 - **Acceptance:** S1, S4, S5; a one-paragraph verdict per chain.
 - **Handoff:** [Verification and next steps](investigations/R-043-parallel-chain-feasibility/HANDOFF.md). Partial findings, 2026-12-08.
+- **Integrated in part 2026-12-11 by Claude Code** (commit `R-043: …`): the Maria Theresa thaler (`X-ATT`,
+  1741–1945) by its silver, from Wikipedia, which gives the dated standards the handoff lacked (25.98 g in 1741,
+  23.39 g from 1750). Without a link to the birr, as the handoff advised. Still open: the State Bank of Ethiopia's
+  bullion price for thalers in 1945, and the other chains.
 
 <a id="r-044"></a>
 
