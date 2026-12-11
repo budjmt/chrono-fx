@@ -251,6 +251,12 @@ export const CONTEXT: Record<
 		context:
 			'The guilder’s first figure: the gulden of 1434, 20 stuivers, at 32.6 g of silver, within 0.6% of the 32.4 g Allen and Unger’s data gives from 1450; the years between are estimated.'
 	},
+	'enwiki-irish-pound': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Irish pound of 1701–1826 at its legal par of 13 to 12 pounds sterling, set for silver by the proclamation of 1701 and for gold by the guinea’s 22s 9d Irish. The market exchange between Dublin and London, which could move off par while the banks’ notes weren’t convertible (1797–1821), isn’t checked.'
+	},
 	'enwiki-akce': {
 		group: 'fx',
 		tier: 'C',

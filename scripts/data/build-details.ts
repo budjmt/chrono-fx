@@ -70,6 +70,13 @@ export function headingYears(heading: string): [number, number] | undefined {
 }
 
 /**
+ * The section to take, by heading, where the article covers several currencies and its lead is
+ * another's: the Irish pound of 1701–1826 is the "First pound" of the modern one's. Added however
+ * full the page is otherwise.
+ */
+export const SECTION_FOR: Partial<Record<string, string>> = { 'X-IEO': 'First pound' };
+
+/**
  * The section to add for a currency whose page is thin: the one naming its code, else one
  * whose years fall in its own, else one about its country, else the history. A section about
  * another period (the Kingdom's dinars for the 1990s dinar) is never chosen.
@@ -145,19 +152,22 @@ export async function buildDetails(
 		};
 		for (const c of catalog.currencies) {
 			if (c.familyOf || !c.wiki || !articles[c.wiki]) continue;
-			if (scoreDoc(c, catalog, base, summary, issuerName).score >= 7) continue;
+			const heading = SECTION_FOR[c.id];
+			if (!heading && scoreDoc(c, catalog, base, summary, issuerName).score >= 7) continue;
 			const text = await fullText(c.wiki);
 			if (!text) continue;
 			const words = [
 				...c.issuers.map((t) => issuerName(t).toLowerCase()),
 				c.name.replace(/\s*\(.*\)$/, '').toLowerCase()
 			];
-			const pick = pickSection(sections(text), {
-				code: c.iso ?? c.id.replace(/^X-/, ''),
-				...(c.validFrom !== undefined ? { from: c.validFrom } : {}),
-				...(c.validTo !== undefined ? { to: c.validTo } : {}),
-				words
-			});
+			const pick = heading
+				? sections(text).find((s) => s.heading === heading)
+				: pickSection(sections(text), {
+						code: c.iso ?? c.id.replace(/^X-/, ''),
+						...(c.validFrom !== undefined ? { from: c.validFrom } : {}),
+						...(c.validTo !== undefined ? { to: c.validTo } : {}),
+						words
+					});
 			if (!pick) continue;
 			const paragraphs = leadParagraphs(pick.body, 1100);
 			const lead = articles[c.wiki]!.lead.join(' ');

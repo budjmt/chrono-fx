@@ -1574,6 +1574,20 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(l).toMatchObject({ ratio: 120, date: '1688', informational: true });
 	});
 
+	it('converts the Irish pound of 1701–1825 at 13 to 12 pounds sterling, and links it in 1826 (R-072)', () => {
+		for (const year of [1701, 1760, 1800, 1825]) {
+			const r = run(13, 'X-IEO', year, 'GBP', year, 'cti');
+			near(amount(r), 12, 1e-4);
+			expect(r).toMatchObject({ tier: 'B' });
+		}
+		expect(run(1, 'X-IEO', 1700, 'GBP', 1700, 'cti').ok).toBe(false);
+		// Across time, through Britain's prices (a stand-in) and the 1826 link.
+		expect(run(100, 'X-IEO', 1800, 'GBP', 1900, 'itc').ok).toBe(true);
+		const l = history.lineage.find((x) => x.from === 'X-IEO' && x.to === 'GBP')!;
+		expect(l.ratio).toBeCloseTo(13 / 12);
+		expect(l.date).toBe('1826');
+	});
+
 	it('shows the mon and its 1871 rate to the yen, but converts nothing (R-038)', () => {
 		const l = history.lineage.find((x) => x.from === 'X-JPC' && x.to === 'JPY')!;
 		expect(l).toMatchObject({ ratio: 1000, date: '1871-06-27', informational: true });

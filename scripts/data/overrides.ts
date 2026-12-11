@@ -936,6 +936,14 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 		)
 	},
 	// Jamaica's pound was sterling's coins until its dollar of 1969, worth ten of its shillings.
+	'X-IEO': {
+		system: SUBUNITS.lsd,
+		subdivision: TWELVE,
+		cite: wiki(
+			'Irish pound',
+			'with an £sd system of one pound divided into twenty shillings, each of twelve silver pence.'
+		)
+	},
 	'X-JMP': {
 		system: SUBUNITS.lsd,
 		subdivision: TWELVE,

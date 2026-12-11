@@ -448,6 +448,26 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 			values: escudos(8, 'the eight-escudo coin', [DOUBLOON_NAMES, ESCUDO_1737])
 		}
 	],
+	// The guinea in Irish money: 22s 9d from 1737, 13 to 12 of its 21s sterling (R-072).
+	'X-IEO': [
+		{
+			name: 'guinea',
+			plural: 'guineas',
+			also: guinea.also,
+			values: [
+				{
+					from: 1737,
+					value: 22 * S + 9 * D,
+					tier: 'B',
+					basis: 'fixed at 22s 9d Irish, as 21s sterling at 13 to 12',
+					cite: wiki(
+						'Irish pound',
+						'In 1737, the gold guinea coin was fixed at 21s. English or 22/9 Irish (i.e. 252 pence and 273 pence respectively).'
+					)
+				}
+			]
+		}
+	],
 	'X-XRD': [
 		{
 			name: 'sestertius',

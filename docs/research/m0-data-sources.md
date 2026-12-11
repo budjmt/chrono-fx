@@ -813,6 +813,15 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   0.13 g (1700), 0.048 g (1800). Both CC BY-SA. Tier C at the points, E between. Karaman and Pamuk (2016), Table 1, CC BY-NC-ND, used only as a check.
 - **Kuruş** (`X-OTK`), before Clio Infra's rates from 1794: 120 × the akçe's silver in 1700 and 1800, derived, D.
 
+### The Irish pound of 1701–1826 (2026-12-11, R-072)
+
+- **Irish pound** (`X-IEO`, 1701–1825), source `enwiki-irish-pound`: Wikipedia, "Irish pound". The proclamation of
+  1701 set the English shilling at 1s 1d Irish, and from 1737 the guinea passed at 21s English or 22s 9d Irish,
+  "effectively" 13 Irish pounds to 12 sterling in gold and silver; merged with sterling in 1826. CC BY-SA. One point
+  at the legal par, 13/12 Irish pounds to the pound sterling, tier B, for 1701–1825, and a lineage link to sterling
+  in 1826 at the same ratio. Britain's prices stand in for Ireland's (`economyProxy`). Not checked: the Dublin
+  exchange on London, which could move off par while the banks' notes weren't convertible (1797–1821).
+
 ### Older currencies, and sources for them (2026-12-04)
 
 56 currencies that the ISO codes and CLDR leave out (`scripts/data/older-currencies.ts`), from the Prussian thaler and the Ottoman lira to

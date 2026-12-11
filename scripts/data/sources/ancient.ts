@@ -383,6 +383,24 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Momme (unit)'
 	},
 	{
+		id: 'X-IEO',
+		name: 'Irish pound (1701–1826)',
+		aliases: ['Irish pound', 'pound Irish', 'Kingdom of Ireland', 'Ireland'],
+		symbol: '£',
+		minorUnits: 2,
+		issuers: ['IE'],
+		region: 'europe',
+		// From the proclamation of 1701 that set the English shilling at 13 Irish pence, until the
+		// Irish pound was merged with sterling in 1826 (IRISH_POUND, R-072).
+		validFrom: 1701,
+		validTo: 1825,
+		kind: 'national',
+		// No Irish price index this early: Britain's stands in.
+		economy: 'GB',
+		economyProxy: true,
+		wiki: 'Irish pound'
+	},
+	{
 		id: 'X-OTA',
 		name: 'Ottoman akçe',
 		aliases: [
@@ -1028,12 +1046,32 @@ export interface AncientAnchor {
 
 export interface AncientSeries {
 	id: string;
-	hub: 'XAG' | 'XAU';
+	hub: 'XAG' | 'XAU' | 'GBP';
 	reach: number;
 	anchors: AncientAnchor[];
 }
 
 const perOunce = (grams: number) => TROY_OUNCE / grams;
+
+/**
+ * The Irish pound of 1701–1826 at 13 to 12 pounds sterling: the proclamation of 1701 set the
+ * English shilling at 13 Irish pence, and the guinea's 22s 9d Irish from 1737 kept gold at the same
+ * ratio. Whether the Dublin exchange on London kept to it while neither bank's notes were
+ * convertible (from 1797) isn't checked (R-072).
+ */
+export const IRISH_POUND = wiki('Irish pound', [
+	'In 1701, a proclamation stated one English shilling was equal to 1s. 1d. in Irish',
+	'This effectively pegged the Irish pound to the English at a ratio of 13:12 in both gold and silver, i.e. an Irish pound was worth 12⁄13 of an English pound.',
+	'in 1826 the Irish pound was merged with the pound sterling.'
+]);
+const IRISH_PAR: AncientAnchor = {
+	year: (1701 + 1825) / 2,
+	span: (1825 - 1701) / 2,
+	value: 13 / 12,
+	tier: 'B',
+	source: 'enwiki-irish-pound',
+	note: `The legal par, 13 Irish pounds to 12 sterling, throughout; the market exchange between Dublin and London isn’t checked. ${citeText(IRISH_POUND)}`
+};
 
 /** The denarius's, wheat's and wages' ancient points (the last two from Harper's sheets). */
 export async function ancientSeries(): Promise<AncientSeries[]> {
@@ -2725,6 +2763,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-JPR', hub: 'XAU', reach: REACH, anchors: anchorsOf(RYO_STANDARDS) },
 	{ id: 'X-JPM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MONME_STANDARDS) },
 	{ id: 'X-OTA', hub: 'XAG', reach: REACH, anchors: anchorsOf(AKCE_STANDARDS) },
+	{ id: 'X-IEO', hub: 'GBP', reach: REACH, anchors: [IRISH_PAR] },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{
@@ -2783,6 +2822,7 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-XWG 301 (the Edict)', cite: EDICT_WAGE_CITE },
 	{ label: 'ANCIENT X-XFD', cite: DEVROEY_SPAN },
 	{ label: 'ANCIENT X-OTA 1327–1687', cite: AKCE_LIFE },
+	{ label: 'ANCIENT X-IEO 1701–1825', cite: IRISH_POUND },
 	...WAILLY_CITES.map((cite) => ({ label: 'ANCIENT X-XLT (Wailly)', cite })),
 	...DENIER_STANDARDS.flatMap((s) =>
 		s.cites.map((cite) => ({ label: `ANCIENT X-XFD ${s.years.join('–')}`, cite }))

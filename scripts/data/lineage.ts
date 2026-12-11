@@ -22,6 +22,11 @@ import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 /** The quotes behind the older money's links (in their notes), for the citation check. */
 export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	[
+		'Irish pound',
+		'This effectively pegged the Irish pound to the English at a ratio of 13:12 in both gold and silver'
+	],
+	['Irish pound', 'in 1826 the Irish pound was merged with the pound sterling.'],
+	[
 		'Penny (English coin)',
 		'Pennies of the same nominal value, 1⁄240 of a pound sterling, were in circulation continuously until the creation of the Kingdom of Great Britain in 1707.'
 	],
@@ -966,6 +971,8 @@ export const LINEAGE: LineageLink[] = [
 	// where the value carried over; a name passed on (denarius → denier) is not a link.
 	link('X-XEP', 'GBP', '1209', 240, 'B', {
 		...WIKI('Penny (English coin)', '2026-12-07'),
+		// The pound's own line, not the Irish pound that joined it in 1826.
+		primary: true,
 		note: 'The pound was 240 pennies throughout: “Pennies of the same nominal value, 1⁄240 of a pound sterling, were in circulation continuously until the creation of the Kingdom of Great Britain in 1707.” The app’s pound starts in 1209, where its figures do.'
 	}),
 	link('X-XSD', 'MXP', '1822', 1, 'B', {
@@ -976,6 +983,10 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Ryō (Japanese coin)', '2026-12-10'),
 		informational: true,
 		note: 'The yen replaced the ryō by name, for accounts: “On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.” Old coins were exchanged for the new by the gold and silver in each (Japanese Wikipedia, “Koban” (小判): “それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された”), so the app converts the ryō by the gold in its koban, not through this link.'
+	}),
+	link('X-IEO', 'GBP', '1826', 13 / 12, 'B', {
+		...WIKI('Irish pound', '2026-12-11'),
+		note: 'Merged with sterling at its par: “This effectively pegged the Irish pound to the English at a ratio of 13:12 in both gold and silver” and “in 1826 the Irish pound was merged with the pound sterling.”'
 	}),
 	link('X-OTA', 'X-OTK', '1688', 120, 'C', {
 		...WIKI('Akçe', '2026-12-11'),

@@ -1595,6 +1595,15 @@ P3 · Suited to: Deep Research or Codex · Origin: R-071
   _The Great Recoinage of 1696 to 1699_ (1963); Horsefield, _British Monetary Experiments 1650–1710_ (1960);
   Pepys's diary for other dated prices.
 - **Acceptance:** S1–S5; each value as a proposed `MULTIPLES` entry with its years, basis and tier.
+- **Integrated in part 2026-12-11 by Claude Code** (commit `R-072: …`): the Irish pound of 1701–1826 (`X-IEO`) at
+  its par of 13 to 12 pounds sterling (tier B), with pounds, shillings and pence, a link to sterling in 1826, and
+  the guinea at 22s 9d Irish from 1737, all from Wikipedia's "Irish pound". The guinea article gives the 22s 9d
+  without a year; the Irish pound article's 1737 is used. Still open:
+  - the guinea in England, 1668–1679 and year by year in 1680–1695: Shaw's _Select Tracts_ (1896, Internet
+    Archive `cu31924030196020`) and Ruding vol. II were searched and give no dated prices for these years;
+  - the Dublin exchange on London, 1797–1821, when it could move off par (the Irish currency report of 1804 is a
+    lead); the app now gives the par throughout;
+  - guineas as a unit of account in New Zealand, South Africa or other colonies.
 
 <a id="r-073"></a>
 

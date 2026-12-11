@@ -214,6 +214,10 @@ describe('named multiples (multiples.ts)', () => {
 		// 3 l. 6 s. from 1689: Shaw's "3 livres b sols" (R-073).
 		expect(at('X-XLT', 'écu', 1690)?.value).toBeCloseTo(3.3);
 		expect(at('X-XLT', 'écu', 1780)?.value).toBe(6);
+		// The guinea in Irish money: 22s 9d from 1737 (R-072).
+		expect(at('X-IEO', 'guinea', 1780)?.value).toBeCloseTo(22.75 / 20);
+		expect(at('X-IEO', 'guinea', 1780)?.tier).toBe('B');
+		expect(at('X-IEO', 'guinea', 1730)).toBeUndefined();
 	});
 	it('give the doubloons in Spanish dollars from 1642, each under its own name', () => {
 		expect(at('X-XSD', 'escudo', 1700)).toMatchObject({ value: 2, tier: 'C' });
