@@ -80,9 +80,14 @@
 	.side {
 		position: relative;
 	}
+	/*
+	 * Pinned on all four sides, so its width is the column's, known before any thumbnail loads.
+	 * Left to shrink to fit, its width hung on the pictures' own sizes, and Safari on iPad laid it
+	 * out before the lazy thumbnails arrived and didn't redo it: they showed cut off until a tap.
+	 */
 	.side > :global(.thumbs) {
 		position: absolute;
-		inset: 0 auto 0 0;
+		inset: 0;
 	}
 	.side {
 		width: calc(4.5rem + 4px);
