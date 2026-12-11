@@ -206,6 +206,8 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XLT', 'louis d’or', 1730)).toMatchObject({ value: 20, tier: 'C' });
 		expect(at('X-XLT', 'louis d’or', 1780)).toMatchObject({ value: 24, tier: 'B' });
 		expect(at('X-XLT', 'écu', 1695)?.value).toBeCloseTo(3.4);
+		// 3 l. 6 s. from 1689: Shaw's "3 livres b sols" (R-073).
+		expect(at('X-XLT', 'écu', 1690)?.value).toBeCloseTo(3.3);
 		expect(at('X-XLT', 'écu', 1780)?.value).toBe(6);
 	});
 	it('give the fixed ones throughout', () => {

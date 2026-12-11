@@ -7,7 +7,7 @@
  * loose, D for a single observation.
  */
 import type { CurrencyId, MultipleValue, Tier, Year } from '../../src/lib/domain/types.js';
-import { book, wiki, type Citation } from './cite.js';
+import { book, doc, wiki, type Citation } from './cite.js';
 import { GUINEA } from './sources/bullion.js';
 
 export interface CuratedMultiple {
@@ -282,6 +282,18 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 					cite: wiki(
 						'Écu',
 						'valued at three livres tournois – the same value in which the écu d’or was stabilized in 1577.'
+					)
+				},
+				// Shaw's p. 168 reads "3 livres b sols" in the scan: 3 l. 6 s., as French Wikipedia has it.
+				{
+					from: 1689,
+					to: 1692,
+					value: lsd(3, 6),
+					tier: 'B',
+					basis: 'its value from 1689',
+					cite: doc(
+						'frwiki-ecu',
+						'En 1689, le cours de l’écu blanc, la pièce en argent pesant 27,45 g, monta à 3 livres et 6 sols.'
 					)
 				},
 				{

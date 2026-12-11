@@ -168,6 +168,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://tr.wikipedia.org/w/index.php?title=Ak%C3%A7e&action=render',
 		html: true
 	},
+	// The écu's value from 1689 (R-073).
+	'frwiki-ecu': {
+		citation: 'Wikipedia (Français), « Écu (monnaie) »',
+		url: 'https://fr.wikipedia.org/wiki/%C3%89cu_(monnaie)',
+		text: 'https://fr.wikipedia.org/w/index.php?title=%C3%89cu_(monnaie)&action=render',
+		html: true
+	},
 	'dewiki-rheinischer-gulden': {
 		citation: 'Wikipedia (Deutsch), „Rheinischer Gulden“',
 		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',

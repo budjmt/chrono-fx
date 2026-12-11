@@ -1615,6 +1615,21 @@ P2 · Suited to: Deep Research · Origin: R-071
   Wailly, _Mémoire sur les variations de la livre tournois_ (1857); Dupré de Saint-Maur, _Essai sur les monnoies_
   (1746).
 - **Acceptance:** S1–S5; each value as a proposed `MULTIPLES.X-XLT` entry.
+- **Integrated in part 2026-12-11 by Claude Code** (commit `R-073: …`): the écu at 3 l. 6 s. for 1689–92, from
+  French Wikipedia, « Écu (monnaie) »: "En 1689, le cours de l'écu blanc, la pièce en argent pesant 27,45 g, monta
+  à 3 livres et 6 sols", which is how Shaw's "3 livres b sols" reads.
+- **Found, for the user's decision (2026-12-11):**
+  - French Wikipedia, « Louis (monnaie) », has a table of the louis d'or's legal value after Antonetti (2001):
+    11½ livres (1640), 19 (1709), 29 (1716, Law), 52 (1718), 26 (1723), 23 (1726), 24 (1785). It disagrees with
+    Shaw's 20 for 1709, with French Wikipedia's « Mirliton (monnaie) » for 1723 ("un cours de 27 livres"), and
+    with English Wikipedia's 20 livres from 1726 to 1740.
+  - French Wikipedia, « Livre tournois », puts the livre at 0.312 g of fine gold from 1726 to 1785. At the 1726
+    louis's 8.16 g of 22 carats, that is **derived** 8.16 × 22/24 ÷ 0.312 = 23.97, about 24 livres from 1726,
+    which fits the écu at 6 livres from 1726 (English Wikipedia, "French livre"). English Wikipedia's 20 until
+    1740 is the outlier.
+  - The same article gives the livre in gold on four dates in 1720 alone (0.249 g on 1 January, 0.199 g on 1
+    July, 0.166 g on 30 July, 0.124 g on 16 September): a yearly value for 1720 would hide a halving.
+  - The louis d'or of 1703–08 (15 livres) still has no clean printed source.
 
 <a id="r-074"></a>
 
