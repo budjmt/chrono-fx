@@ -1401,6 +1401,28 @@ Económica_ 66, appendix A.4 (p. 115), has the official rate (series 26a) at 10.
 - **Scope:** In: ESP and Andorra's peseta, 1939–1959. Out: other years.
 - **Acceptance:** S1–S5; each year's value and tier proposed with a quote; the workbook's licence recorded.
 
+**Researched 2026-12-11 by Claude Code; waiting on the user's choice.**
+
+- **The workbook**, `SH_TC_Peseta.xlsx` (Banco de España, July 2021, 19 series): the repository rejects scripts, so
+  it was taken from the Internet Archive's copy of the record (snapshot 2025-01-18,
+  `https://web.archive.org/web/20250118132804/https://repositorio.bde.es/bitstream/123456789/15657/1/SH_TC_Peseta.xlsx`),
+  kept in `.cache/research/R-002/bde/`. **Licence:** the record's metadata gives "Reconocimiento 4.0 Internacional
+  (CC BY 4.0)" (`DC.rights`, with `https://creativecommons.org/licenses/by/4.0/`). Its 1939–1975 dollar series are
+  the study's series 26a and 26c ("Martínez y Nogues (2014)"); 26b is not in it.
+- **What the rates are** (_Estudios de Historia Económica_ 66, appendix A.1, p. 109; table A.4, p. 115):
+  - 26a, the official rate: 10.95 from 1941 to 1956, then 33.92 (1957), 42.00 (1958), 51.07 (1959).
+  - 26b, "Tipo de cambio spot oficial ponderado", from Martínez-Ruiz (2003), cuadro 1.14, p. 59: the official
+    rates weighted by the basic balance. 11.10, 11.31, 11.28 (1946–48); 14.89 (1949); 19.58, 27.63, 30.48, 32.25,
+    33.35, 34.05, 35.28 (1950–56); 41.75, 44.75 (1957–58); 51.07 (1959).
+  - 26c, the market rate, "mercado de Tánger" to 1961: 25.47, 33.93, 34.02 (1946–48); 40.27 (1949); 52.52 to 43.16
+    (1950–55). The table calls it annual averages; the text (p. 71) calls the chart's points year-end ("al final de
+    cada año").
+- **The app's figures match none of the three:** 1949's 30.385 (Reinhart and Rogoff) and the IMF's 38.95–39.80
+  (1950–56) lie between 26b and 26c. What the IMF measured is still unread.
+- **Recommendation:** 26b for 1939–1958 at B (a reconstruction from the official rates in force, weighted by what
+  passed through each), with 26a and 26c in the note. It is the nearest thing to "the rate trade paid", and it
+  joins 1959 and the World Bank's 1960 without a jump.
+
 <a id="r-069"></a>
 
 ### R-069 · Malta's pound and lira: catalog years against the 1972 changeover
