@@ -1707,8 +1707,11 @@ P2 · Suited to: Codex · Origin: R-071 (the user's question of 2026-12-10)
     banco or riksgälds, had 48 skilling of its own kind; the app reads skilling as 1/48 of whichever riksdaler the
     amount is in. Both articles are cited: a sub-unit period may now have several sources, and the details page
     lists them all.
-  - **Still open:** the Athenian obol's chalkoi (8 or 12 by city), Prussia proper before 1821 (3 Polish gulden of 30
-    groschen), and the Austrian gulden's effective date (the article gives 1857).
+  - **Athenian chalkoi, 2026-12-11:** 8 to the obol, so 48 to the drachma (Wikipedia, "Obol (coin)": "In Classical
+    Athens … Each obol was divisible into eight coppers"; "In some other cities the obol was instead divided into
+    twelve chalci"). The drachma's entry is Athens's, so it takes 8; cited with "Ancient drachma".
+  - **Still open:** Prussia proper before 1821 (3 Polish gulden of 30 groschen), and the Austrian gulden's
+    effective date (the article gives 1857).
 
 <a id="r-075"></a>
 

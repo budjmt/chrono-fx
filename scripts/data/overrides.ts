@@ -882,15 +882,30 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 		system: {
 			main: 'drachmae',
 			units: [
-				{ name: 'obol', plural: 'obols', sign: 'ob', also: ['oboloi', 'obolus', 'oboli'], per: 6 }
+				{ name: 'obol', plural: 'obols', sign: 'ob', also: ['oboloi', 'obolus', 'oboli'], per: 6 },
+				{
+					name: 'chalkous',
+					plural: 'chalkoi',
+					sign: 'ch',
+					also: ['chalkoi', 'chalcus', 'chalci', 'coppers'],
+					per: 8
+				}
 			],
 			prefixes: ['𐅻']
 		},
-		subdivision: '1 drachma = 6 obols',
-		cite: wiki('Ancient drachma', [
-			'the name obol was used to describe a coin that was one-sixth of a drachma.',
-			'6 oboloi = 1 drachma'
-		])
+		// Athens's eight chalkoi; other cities had twelve.
+		subdivision: '1 drachma = 6 obols = 48 chalkoi, at Athens',
+		cite: [
+			wiki('Ancient drachma', [
+				'the name obol was used to describe a coin that was one-sixth of a drachma.',
+				'6 oboloi = 1 drachma'
+			]),
+			wiki('Obol (coin)', [
+				'In Classical Athens, obols were traded as silver coins. Six obols made up the drachma.',
+				'Each obol was divisible into eight coppers ("chalcus", χαλκός, chalkós).',
+				'In some other cities the obol was instead divided into twelve chalci.'
+			])
+		]
 	},
 	// Ten asses, then sixteen from about 141 BCE (astronomical -140), in sestertii of four asses
 	// until the last sestertii, struck by Aurelian (270–275).

@@ -287,6 +287,8 @@ describe('golden: older sub-unit systems (R-074, 2026-12-11)', () => {
 		expect(read('X-AHG', 1800, 'fl. 1 30kr')).toBeCloseTo(1.5, 12);
 		expect(read('NLG', 1700, 'ƒ 2 10st')).toBeCloseTo(2.5, 12);
 		expect(read('X-XAR', -400, '3ob')).toBeCloseTo(0.5, 12);
+		expect(read('X-XAR', -400, '2 3ob 4ch')).toBeCloseTo(2 + 3 / 6 + 4 / 48, 12);
+		expect(write('X-XAR', -400, 1.25)).toBe('1 1ob 4ch');
 		expect(write('X-XLT', 1700, 2.375)).toBe('2 7s 6d');
 		expect(write('X-NOR', 1850, 2.375)).toBe('2 45sk');
 		expect(write('X-SER', 1800, 2.25)).toBe('2 12sk');
