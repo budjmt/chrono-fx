@@ -426,6 +426,23 @@ World Bank's FE-11 (1959) p. 16 on the multiple-rate system of 1951–58. Values
 and $40.3551 in 1957. Open: 1958 (still B), the underlying Taiwanese rate schedules, and the Austria, France and
 Israel packets.
 
+**Researched 2026-12-11 by Claude Code; France and Israel wait on the user's choice.**
+
+- **France 1946–49:** the Federal Reserve's _Banking and Monetary Statistics 1941–1970_, table 15.24, p. 1038
+  (`.cache/sources/BMS41-70_complete.pdf`, PDF p. 1033), in US cents per franc, annual averages. 1946 0.8409, 1947
+  0.8407 (118.9 francs, as Clio Infra). 1948: official 0.4929 ("Based on quotations through Oct. 15"), free 0.3240.
+  1949: official 0.4671 ("Based on quotations through Sept. 16; rate abolished thereafter"), free 0.3017. **Derived:**
+  100 ÷ cents: 1948 official 202.9, free 308.6; 1949 official 214.1, free 331.5. Clio Infra's 199.6 (1948) and 237.0
+  (1949) match neither; the 289 in the question has no recorded source.
+- **Israel 1952–55:** Michaely, _Israel's Foreign Exchange Rate System_ (Falk Institute; `.cache/research/R-011/il/`),
+  table 4-3, p. 90: the formal rate, "Averages of the several formal rates in force in 1952, 1953, and 1954, weighted
+  by the value of transactions carried out at each rate". Exporter's and importer's: 1952 0.702 and 0.694; 1953 1.163
+  and 0.830; 1954 1.663 and 1.506; 1955 1.800 both (0.357 in 1950–51). Table 2-1, p. 12, gives the rates in force
+  and their dates. The app has the IMF's 0.3596, 0.9989 and 1.80 for 1952–54.
+- **Austria 1950:** not in the Fed table (it starts in November 1953). Leads, unread: BIS Annual Report 1951; the
+  OeNB's history page ("special rates for certain goods beside official"); WIFO's monthly reports of 1949–53.
+- NBER's site was down on 2026-12-11, so Michaely's NBER volume wasn't read; the Falk edition was.
+
 - **Question:** Settle each: Austria 1950 (the IMF's 20.00 against 16.3 by the dates of change); Israel 1953–55
   (one of several rates); the French franc 1949 (Clio Infra's 237 against 289); Taiwan 1950–56 (the IMF's 15.65,
   18.78 and 32.28, each for two years: year-end or one of several?).
