@@ -39,7 +39,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | ID              | Title                                                                            | P   | Status     | Owner       | Depends on                                   |
 | --------------- | -------------------------------------------------------------------------------- | --- | ---------- | ----------- | -------------------------------------------- |
 | [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | handed-off | Codex       |                                              |
-| [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | open       |             |                                              |
+| [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | done       | Claude Code |                                              |
 | [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | done       | Claude Code |                                              |
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | open       |             |                                              |
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | done       | Claude Code |                                              |
@@ -107,8 +107,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-067](#r-067) | A price index for the silver monme, 1741–1871                                    | P2  | done       | Claude Code |                                              |
 | [R-068](#r-068) | Japan's prices 1818–1870: rice alone, or a basket                                | P2  | done       | Claude Code |                                              |
 | [R-069](#r-069) | Malta's pound and lira: catalog years against the 1972 changeover                | P3  | open       |             |                                              |
+| [R-070](#r-070) | Spain 1949–58: what the IMF's figures measure; the Bank of Spain workbook        | P2  | open       |             |                                              |
 
-Next free ID: **R-070**.
+Next free ID: **R-071**.
 
 ---
 
@@ -148,6 +149,14 @@ official rate (series 26a) at 10.95 and the weighted official rate (26b) at 14.8
 wording were not taken (they would need the BOE notices cited). Found in review, open: the IMF's 1950–58 figures
 (39.65–39.80, C) aren't series 26a either; what they measure needs settling with 1949's. The 1949 trade-rate method
 and the Bank of Spain workbook remain open.
+
+**Done 2026-12-11 by Claude Code.** The question for 1946–48 was settled on 2026-12-09 (10.95, rated C). The Bank of
+Spain series is located: "Tipos de cambio de la peseta frente al franco francés, la libra esterlina y el dólar
+estadounidense (1880-1998)", linked from the Bank's historical-statistics page
+(`https://www.bde.es/webbe/en/estadisticas/otras-estadisticas/historicas/bloques/tipos-cambio-peseta.html`) to its
+repository (`https://repositorio.bde.es/handle/123456789/15657?locale=en`). The repository rejects scripted requests
+("Request Rejected"), so it is a manual download; its licence is unread. What is left, 1949–58 and the workbook,
+is [R-070](#r-070).
 
 - **Question:** The app shows the Federal Reserve's 10.95 pesetas a dollar for 1946–48, rated A; Reinhart and
   Rogoff give official rates of 13.47, 16.81 and 17.69 and a parallel market of 22–36, and the series jumps to 30.4
@@ -1367,6 +1376,24 @@ alternatives to the Kobe database (R-038, 2026-12-10)
     dollar and pound cases: only those that failed before changed; the yen's and the metal method's are unchanged.
   - **Not done:** the ryō is left without an economy, and the rice-or-basket question for 1818–1870 is R-068.
     Golden tests pin Kyoto 1800–1817 and 1741–1762, the 1820–1850 rice step, and the gap.
+
+<a id="r-070"></a>
+
+### R-070 · Spain 1949–58: what the IMF's figures measure; the Bank of Spain workbook
+
+P2 · Suited to: Codex, after a manual download · Origin: R-002
+
+R-002 rated 1946–48 C. Two things are left. 1949's 30.385 (C) isn't the official rate: _Estudios de Historia
+Económica_ 66, appendix A.4 (p. 115), has the official rate (series 26a) at 10.95 and the weighted official rate
+(26b) at 14.89. The IMF's 1950–58 figures (39.65–39.80, C) aren't series 26a either.
+
+- **Question:** What do 1949's figure and the IMF's 1950–58 figures measure (a free-market rate, a tourist rate, a
+  weighted rate), and which rate should the app show for each year, at what tier? Does the Bank of Spain's
+  1880–1998 workbook give a better annual series for 1939–1958?
+- **Manual download:** `https://repositorio.bde.es/handle/123456789/15657?locale=en` (the repository rejects scripts).
+  Save the file and its licence page to `.cache/sources/`.
+- **Scope:** In: ESP and Andorra's peseta, 1939–1959. Out: other years.
+- **Acceptance:** S1–S5; each year's value and tier proposed with a quote; the workbook's licence recorded.
 
 <a id="r-069"></a>
 
