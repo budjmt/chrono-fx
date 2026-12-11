@@ -236,8 +236,8 @@ is cited from `.cache/books/imf-cr-18-117.pdf` (imf.org refuses scripted downloa
   - The US Commerce Department's 2026 country guide confirms the official 3.5 "since 2015" and an unofficial
     19–19.6 "over the last few years", without dates.
 - **Eritrea:** nothing quotable. No IMF, World Bank or AfDB source with a parallel rate was found. The existing 2025
-  entry cites Wikipedia's "around 100 ERN for US$1", which Wikipedia tags as needing a citation; it should be
-  replaced or dropped (still open).
+  entry cited Wikipedia's "around 100 ERN for US$1", which Wikipedia tags as needing a citation; dropped
+  2026-12-11 as the user decided, so 2025 is A again until a source is found.
 
 - **Question:** After 1998 the premium data ends, and only quoted entries rate an official rate C. Not covered
   for lack of a quote: Argentina 2019–21, Nigeria 2016–23, South Sudan 2018–23, Ethiopia before 2024, and the

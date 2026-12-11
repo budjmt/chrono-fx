@@ -2306,15 +2306,6 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			)
 		},
 		{
-			ids: ['ERN'],
-			from: 2025,
-			to: 2025,
-			cite: wiki(
-				'Eritrean nakfa',
-				'The de facto exchange rate of the currency is around 100 ERN for US$1.'
-			)
-		},
-		{
 			// R-004: the World Bank: the parallel dinar fell about 160% in 2015.
 			ids: ['LYD'],
 			from: 2015,
