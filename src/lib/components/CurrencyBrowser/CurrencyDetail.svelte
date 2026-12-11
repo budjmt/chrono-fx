@@ -104,6 +104,7 @@
 	 * another currency is pictured, but not used as the icon).
 	 */
 	const inlinePictures = $derived(pictures.length > 1 || (pictures.length === 1 && !c.icon));
+	const SOURCE_SEPARATOR = '; ';
 	const older = $derived(subdivisionNotes(c));
 	const subunits = $derived(details?.subunits?.[c.id]);
 	const divided = $derived(dividedInto(c, subunits?.units, locale));
@@ -483,8 +484,15 @@
 			<h5>Sub-units</h5>
 			{#each older as unit (unit.text)}<p>
 					<CurrencyText text={unit.text} near={[c.id]} except={c.id} />
-					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-					<a href={unit.url} target="_blank" rel="noopener noreferrer">({unit.citation})</a>
+					<!-- eslint-disable svelte/no-navigation-without-resolve -->
+					({#each unit.sources as s, i (s.url)}{i ? SOURCE_SEPARATOR : ''}<a
+							href={s.url}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{s.citation}
+						</a>{/each})
+					<!-- eslint-enable svelte/no-navigation-without-resolve -->
 				</p>{/each}
 			{#if subunits}<p>
 					{older.length ? 'Decimal ones' : 'Names, ratios and symbols'}:

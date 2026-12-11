@@ -11,7 +11,7 @@ import type {
 	Year
 } from '../../src/lib/domain/types.js';
 import { SUBUNITS } from '../../src/lib/format/subunits.js';
-import { factbook, read, wiki, type Citation } from './cite.js';
+import { doc, factbook, read, wiki, type Citation } from './cite.js';
 import type { Crop } from './icons.js';
 import { OLDER_ARTICLES, OLDER_LSD } from './older-currencies.js';
 
@@ -634,6 +634,7 @@ export const formerNames = (territory: string): string[] =>
  * Currencies once divided into other than hundredths: the units (format/subunits.ts), the
  * subdivision as the source states it, and the first and last years (undefined: from the
  * currency's first year, or to its last). A currency whose units changed has a period for each.
+ * A period may cite several sources; the first is the one the converter shows.
  * Currencies whose article doesn't state their own subdivision are left out.
  */
 export interface PreDecimalPeriod {
@@ -641,7 +642,8 @@ export interface PreDecimalPeriod {
 	until?: Year;
 	system: SubunitSystem;
 	subdivision: string;
-	cite: Citation;
+	/** The source shown first, then any others that support it. */
+	cite: Citation | Citation[];
 }
 const TWELVE = '£1 = 20 shillings = 240 pence';
 const THALER_SIGNS = ['rthlr.', 'rthlr', 'rtl.', 'rtl', 'thlr.', 'thlr', 'tlr.', 'tlr'];
@@ -774,12 +776,19 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 			],
 			prefixes: ['rdr.', 'rdr', 'rd.', 'rd']
 		},
-		subdivision: '1 riksdaler = 48 skilling = 576 rundstycken',
-		cite: wiki('Swedish riksdaler', [
-			'The new currency was based on the riksdaler subdivided into 48 skilling',
-			'with each skilling further subdivided into 12 rundstycken.',
-			'One riksdaler specie was equal to 4 riksdaler riksmynt, each of which was divided into 100 öre.'
-		])
+		subdivision: '1 riksdaler = 48 skilling = 576 rundstycken, for each kind of riksdaler',
+		cite: [
+			wiki('Swedish riksdaler', [
+				'The new currency was based on the riksdaler subdivided into 48 skilling',
+				'with each skilling further subdivided into 12 rundstycken.',
+				'One riksdaler specie was equal to 4 riksdaler riksmynt, each of which was divided into 100 öre.'
+			]),
+			// The ordinance of 1776 divided every riksdaler, so the Debt Office's riksgälds one too.
+			doc('svwiki-skilling', [
+				'där det stadgades att varje riksdaler skulle fördelas i 48 skillingar och varje skilling i 12 rundstycken.',
+				'Först 1799 slogs riksgäldspolletter med den åsatta valören skilling.'
+			])
+		]
 	},
 	'X-NOR': {
 		system: {

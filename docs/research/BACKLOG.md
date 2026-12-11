@@ -1700,7 +1700,8 @@ P2 · Suited to: Codex · Origin: R-071 (the user's question of 2026-12-10)
     royal ordinance of 27 November 1776 as dividing "varje riksdaler" (every riksdaler) into 48 skilling of 12
     rundstycken, and the Debt Office struck its own skilling tokens from 1799. So each kind of riksdaler, specie,
     banco or riksgälds, had 48 skilling of its own kind; the app reads skilling as 1/48 of whichever riksdaler the
-    amount is in. Only the English article is cited in the data, as an entry takes one citation.
+    amount is in. Both articles are cited: a sub-unit period may now have several sources, and the details page
+    lists them all.
   - **Still open:** the Athenian obol's chalkoi (8 or 12 by city), Prussia proper before 1821 (3 Polish gulden of 30
     groschen), and the Austrian gulden's effective date (the article gives 1857).
 

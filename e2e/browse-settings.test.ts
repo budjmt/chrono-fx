@@ -166,6 +166,21 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(notes).toContainText('Rarely used: £1, £100');
 	});
 
+	test('a sub-unit period lists each of its sources (R-074)', async ({ page }) => {
+		await ready(page, '/?from=X-SER&fromYear=1800&to=USD&amount=1');
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await dialog.getByRole('searchbox').fill('riksdaler');
+		await dialog
+			.getByRole('button', { name: /^Details of Swedish riksdaler/ })
+			.first()
+			.click();
+		await expect(dialog.getByText('48 skilling = 576 rundstycken')).toBeVisible();
+		await expect(
+			dialog.getByRole('link', { name: 'Wikipedia (Swedish), “Skilling”' })
+		).toHaveAttribute('href', 'https://sv.wikipedia.org/wiki/Skilling');
+	});
+
 	test('links reach cards not loaded yet, also after leaving the details', async ({ page }) => {
 		await ready(page);
 		await page.getByRole('button', { name: 'Browse currencies' }).click();

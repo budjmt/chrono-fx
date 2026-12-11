@@ -564,14 +564,18 @@ export function buildCatalog(): Catalog {
 		c.preDecimal = [entry]
 			.flat()
 			.toSorted((a, b) => (a.from ?? -Infinity) - (b.from ?? -Infinity))
-			.map(({ from, until, system, subdivision, cite }) => ({
-				...(from === undefined ? {} : { from }),
-				...(until === undefined ? {} : { until }),
-				...system,
-				subdivision,
-				citation: cite.citation,
-				url: cite.url
-			}));
+			.map(({ from, until, system, subdivision, cite }) => {
+				const [first, ...rest] = [cite].flat();
+				return {
+					...(from === undefined ? {} : { from }),
+					...(until === undefined ? {} : { until }),
+					...system,
+					subdivision,
+					citation: first!.citation,
+					url: first!.url,
+					...(rest.length ? { also: rest.map((c) => ({ citation: c.citation, url: c.url })) } : {})
+				};
+			});
 	}
 	// Guineas, louis d'or and minae, with each value's source and tier (multiples.ts).
 	for (const c of currencies) {

@@ -109,6 +109,8 @@ export interface SubunitPeriod extends SubunitSystem {
 	subdivision: string;
 	citation: string;
 	url: string;
+	/** Further sources for the same subdivision, after the first. */
+	also?: { citation: string; url: string }[];
 }
 
 /**

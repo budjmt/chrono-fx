@@ -311,7 +311,8 @@ where in pounds `7/6` is 7s 6d. The Japanese ryō (1601–1871) is 4 bu = 16 shu
 and the Norwegian speciedaler in 120 skilling, the kuruş in 40 para, the Ottoman lira in 100 kuruş of
 40 para, the Austrian gulden to 1857 in 60 kreuzer of 4 pfennig, the Dutch guilder to 1816 in 20
 stuivers, the Swedish riksdaler to 1854 in 48 skilling of 12 rundstycken (100 öre from 1855), and the
-Athenian drachma in 6 obols.
+Athenian drachma in 6 obols. A period may cite several sources; the converter's note shows the first, and the
+details page lists them all.
 
 **Entry.** One field, no separate boxes. Where the currency and year had sub-units, it accepts:
 

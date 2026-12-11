@@ -141,6 +141,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://nautilus.org/publications/books/dprkbb/economy/dprk-briefing-book-tables-of-modern-monetary-systems-asia/',
 		html: true
 	},
+	// The ordinance of 1776 dividing every riksdaler into 48 skilling (R-074).
+	'svwiki-skilling': {
+		citation: 'Wikipedia (Swedish), “Skilling”',
+		url: 'https://sv.wikipedia.org/wiki/Skilling',
+		text: 'https://sv.wikipedia.org/w/index.php?title=Skilling&action=render',
+		html: true
+	},
 	// The koban's issues (R-038).
 	'jawiki-koban': {
 		citation: 'Wikipedia (Japanese), “Koban” (小判)',

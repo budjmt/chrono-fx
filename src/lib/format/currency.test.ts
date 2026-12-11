@@ -193,4 +193,13 @@ describe('dividedInto', () => {
 			'Since 1971: 100 pence (p)'
 		]);
 	});
+
+	it('leaves out the units the infobox dates as ending with the pre-decimal period', () => {
+		const pre = [{ until: 1854, ...SUBUNITS.lsd, subdivision: '', citation: '', url: '' }];
+		const units = lines(c('X-SER', { preDecimal: pre }), [
+			{ name: 'skilling', per: 48, years: 'to 1855' },
+			{ name: 'öre', per: 100, years: 'from 1855' }
+		]);
+		expect(units.slice(1)).toEqual(['Since 1855: 100 öre']);
+	});
 });

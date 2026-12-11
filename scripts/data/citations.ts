@@ -81,7 +81,12 @@ export function allCitations(): { label: string; cite: Citation }[] {
 			eras.map((e) => ({ label: `FLAG_ERAS.${id} ${e.file}`, cite: e.cite }))
 		),
 		...Object.entries(PRE_DECIMAL).flatMap(([id, p]) =>
-			[p].flat().map((x, i) => ({ label: `PRE_DECIMAL.${id}${i ? `[${i}]` : ''}`, cite: x.cite }))
+			[p].flat().flatMap((x, i) =>
+				[x.cite].flat().map((cite, j) => ({
+					label: `PRE_DECIMAL.${id}${i ? `[${i}]` : ''}${j ? ` source ${j + 1}` : ''}`,
+					cite
+				}))
+			)
 		),
 		{ label: 'MULTIPLES.X-XLT louis d’or 1726 (the coin)', cite: LOUIS_1726_COIN },
 		...Object.entries(MULTIPLES).flatMap(([id, list]) =>

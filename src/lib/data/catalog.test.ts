@@ -4,6 +4,7 @@ import type { Catalog } from '#lib/domain/types.js';
 import { CurrencyIndex, eraAt, firstYear, isValidIn, normalize } from './catalog.js';
 import { multipleValue } from '#lib/format/multiples.js';
 import { formatSubunits, readSubunits, subunitsOf } from '#lib/format/subunits.js';
+import { subdivisionNotes } from '#lib/format/currency.js';
 
 const catalog = JSON.parse(
 	readFileSync(new URL('../../../static/data/core/catalog.json', import.meta.url), 'utf8')
@@ -294,6 +295,12 @@ describe('golden: older sub-unit systems (R-074, 2026-12-11)', () => {
 		expect(read('X-XRD', -200, '5as')).toBeCloseTo(0.5, 12);
 		expect(read('X-XRD', 100, '1 2HS 3as')).toBeCloseTo(1 + 2 / 4 + 3 / 16, 12);
 		expect(write('X-XRD', 100, 1.8125)).toBe('1 3HS 1as');
+	});
+	it('cite every source a period has: the riksdaler, English and Swedish Wikipedia', () => {
+		expect(subdivisionNotes(index.get('X-SER')!)[0]!.sources.map((s) => s.citation)).toEqual([
+			'Wikipedia, “Swedish riksdaler”',
+			'Wikipedia (Swedish), “Skilling”'
+		]);
 	});
 	it('end where the source says they did', () => {
 		expect(subunitsOf(index.get('NLG'), 1817)).toBeUndefined();

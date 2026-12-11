@@ -122,12 +122,13 @@ function periodLabel(p: { from?: Year; until?: Year }, sep: string): string {
 	return from ? `From ${from}${sep}` : '';
 }
 
-/** "Until 1970, £1 = 20 shillings = 240 pence", a line per period, each with its source. */
-export function subdivisionNotes(c: Currency): { text: string; citation: string; url: string }[] {
+/** "Until 1970, £1 = 20 shillings = 240 pence", a line per period, each with its sources. */
+export function subdivisionNotes(
+	c: Currency
+): { text: string; sources: { citation: string; url: string }[] }[] {
 	return (c.preDecimal ?? []).map((p) => ({
 		text: `${periodLabel(p, ', ')}${p.subdivision}.`,
-		citation: p.citation,
-		url: p.url
+		sources: [{ citation: p.citation, url: p.url }, ...(p.also ?? [])]
 	}));
 }
 
@@ -155,12 +156,21 @@ export function dividedInto(
 		lines.push(`${periodLabel(p, ': ')}${each}, written ${example}`);
 	}
 	const p = periods.at(-1);
+	// Units the infobox dates as ending by then ("to 1855") are the pre-decimal ones above.
+	const ended = (u: CurrencySubunit) => {
+		const end = /(?:^to |–)(\d+)$/u.exec(u.years ?? '')?.[1];
+		return p?.until !== undefined && end !== undefined && Number(end) <= p.until + 1;
+	};
 	// One unit under several names (a centime is also a Rappen) is one line.
-	const same = Map.groupBy(units, (u) => `${u.per} ${u.years ?? ''} ${u.use ?? ''}`);
+	const same = Map.groupBy(
+		units.filter((u) => !ended(u)),
+		(u) => `${u.per} ${u.years ?? ''} ${u.use ?? ''}`
+	);
 	for (const group of same.values()) {
 		const { years, use, per } = group[0]!;
 		const note =
-			years ?? (use === 'past' ? 'no longer used' : use === 'never' ? 'only on paper' : undefined);
+			(years === `from ${p?.until === undefined ? '' : p.until + 1}` ? undefined : years) ??
+			(use === 'past' ? 'no longer used' : use === 'never' ? 'only on paper' : undefined);
 		const names = group.map((u, i) =>
 			i ? named(per, u).replace(/^\S+?\u00a0/u, '') : named(per, u)
 		);
