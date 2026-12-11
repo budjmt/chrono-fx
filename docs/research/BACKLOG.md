@@ -1329,6 +1329,9 @@ corrected (commit `R-059: …`).
   needs a quoted document of its own time (a pipe-roll or Domesday transcription, a merchant's ledger) before it
   goes in.
 - **Acceptance:** S1, S4, S5; the era each form was used in.
+- **Meanwhile (2026-12-11, at the user's request):** the Spanish dollar shows `$`, cited to Wikipedia's "Spanish
+  dollar" ("Until 1642: $1 = 8 reales"), which uses the sign without saying it was used at the time. A document of
+  the dollar's own time would replace that citation, or change the sign.
 
 <a id="r-060"></a>
 

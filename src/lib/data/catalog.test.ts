@@ -226,6 +226,8 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XSD', 'doubloon', 1780)).toMatchObject({ value: 4, tier: 'B' });
 		expect(at('X-XSD', 'doubloon of four', 1780)?.value).toBe(8);
 		expect(at('X-XSD', 'doubloon of eight', 1780)).toMatchObject({ value: 16, tier: 'B' });
+		// From Wikipedia for now; R-059 seeks it in a document of the time.
+		expect(index.get('X-XSD')).toMatchObject({ symbol: '$', symbolSource: 'wikipedia' });
 	});
 	it('give the fixed ones throughout', () => {
 		expect(at('GBP', 'mark', 1300)?.value).toBeCloseTo(2 / 3);

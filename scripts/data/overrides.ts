@@ -2322,6 +2322,11 @@ export const CITED_SYMBOLS: Record<
 		])
 	},
 	'X-XLT': { symbol: '₶', cite: wiki('Livre tournois', 'abbreviation: ₶ or £') },
+	// A modern secondary source writes the dollar so; R-059 seeks how it was written at the time.
+	'X-XSD': {
+		symbol: '$',
+		cite: wiki('Spanish dollar', 'Until 1642: $1 = 8 reales, subsequently called reales nacionales')
+	},
 	'X-XAR': {
 		symbol: '𐅻',
 		cite: read(
