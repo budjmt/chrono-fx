@@ -311,6 +311,24 @@ test.describe('settings (U3, U6, U9)', () => {
 		if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
 	});
 
+	test('reads guineas at the year’s value, with its source and tier', async ({ page }) => {
+		await ready(page, '/?from=GBP&fromYear=1700&to=GBP&toYear=1800&amount=1');
+		const pounds = page.getByLabel('Amount in British Pound').first();
+		await pounds.fill('5 guineas');
+		await expect(
+			page.getByText(
+				'In 1700 a guinea was worth £1 1s 6d (the rate the revenue took it at): 5 guineas = £5 7s 6d. Tier B, Secondary.'
+			)
+		).toBeVisible();
+		await expect(page.getByRole('link', { name: /Shaw, W\. A\. \(1895\).*p\. 226/ })).toBeVisible();
+		// No value for the guinea between Pepys's 1667 and the 1680s.
+		await ready(page, '/?from=GBP&fromYear=1675&to=USD&amount=1');
+		await page.getByLabel('Amount in British Pound').fill('5 gns');
+		await expect(
+			page.getByText(/No value for the guinea in 1675: sources give one for 1663–1667, 1680–/)
+		).toBeVisible();
+	});
+
 	test('writes old money its own way or in decimals', async ({ page }) => {
 		await ready(page, '/?from=GBP&fromYear=1950&to=USD&amount=2.375');
 		const pounds = page.getByLabel('Amount in British Pound');

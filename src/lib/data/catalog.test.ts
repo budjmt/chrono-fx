@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Catalog } from '#lib/domain/types.js';
 import { CurrencyIndex, eraAt, firstYear, isValidIn, normalize } from './catalog.js';
+import { multipleValue } from '#lib/format/multiples.js';
 
 const catalog = JSON.parse(
 	readFileSync(new URL('../../../static/data/core/catalog.json', import.meta.url), 'utf8')
@@ -176,5 +177,46 @@ describe('catalog data', () => {
 	it('uses ISO minor units', () => {
 		expect(index.get('JPY')?.minorUnits).toBe(0);
 		expect(index.get('KWD')?.minorUnits).toBe(3);
+	});
+});
+
+describe('named multiples (multiples.ts)', () => {
+	const at = (id: string, name: string, year: number | undefined) => {
+		const m = index.get(id)?.multiples?.find((x) => x.name === name);
+		return m && multipleValue(m, year);
+	};
+	it('give the guinea’s worth in pounds from 1663, with each value’s tier', () => {
+		expect(at('GBP', 'guinea', 1663)).toMatchObject({ value: 1, tier: 'C' });
+		expect(at('GBP', 'guinea', 1667)).toMatchObject({ value: 1.225, tier: 'D' });
+		expect(at('GBP', 'guinea', 1670)).toBeUndefined();
+		expect(at('GBP', 'guinea', 1685)).toMatchObject({ value: 1.1, tier: 'C' });
+		expect(at('GBP', 'guinea', 1695)).toMatchObject({ value: 1.5, tier: 'C' });
+		expect(at('GBP', 'guinea', 1697)).toMatchObject({ value: 1.1, tier: 'B' });
+		expect(at('GBP', 'guinea', 1710)?.value).toBeCloseTo(1.075);
+		expect(at('GBP', 'guinea', 1710)?.tier).toBe('B');
+		expect(at('GBP', 'guinea', 1800)).toMatchObject({ value: 1.05, tier: 'A' });
+		expect(at('GBP', 'guinea', undefined)).toMatchObject({ value: 1.05, tier: 'A' });
+		expect(at('AUD', 'guinea', undefined)?.value).toBe(2.1);
+	});
+	it('give the louis d’or and écu in livres tournois', () => {
+		expect(at('X-XLT', 'louis d’or', 1650)).toMatchObject({ value: 10, tier: 'B' });
+		expect(at('X-XLT', 'louis d’or', 1691)?.value).toBe(12.5);
+		expect(at('X-XLT', 'louis d’or', 1715)).toBeUndefined();
+		expect(at('X-XLT', 'louis d’or', 1730)).toMatchObject({ value: 20, tier: 'C' });
+		expect(at('X-XLT', 'louis d’or', 1780)).toMatchObject({ value: 24, tier: 'B' });
+		expect(at('X-XLT', 'écu', 1695)?.value).toBeCloseTo(3.4);
+		expect(at('X-XLT', 'écu', 1780)?.value).toBe(6);
+	});
+	it('give the fixed ones throughout', () => {
+		expect(at('GBP', 'mark', 1300)?.value).toBeCloseTo(2 / 3);
+		expect(at('X-XRD', 'sestertius', 0)?.value).toBe(0.25);
+		expect(at('X-XAR', 'talent', -400)?.value).toBe(6000);
+		expect(at('X-XBS', 'mina', -1800)?.value).toBe(60);
+		expect(at('X-JPC', 'kan', 1700)).toMatchObject({ value: 1000, tier: 'C' });
+	});
+	it('give the three sterling-area pounds their shillings and pence', () => {
+		for (const id of ['X-JMP', 'SHP', 'X-ZAP'])
+			expect(index.get(id)?.preDecimal?.system, id).toBe('lsd');
+		expect(index.get('SHP')?.preDecimal?.until).toBe(1970);
 	});
 });

@@ -33,7 +33,8 @@ import {
 	decimalsForTier,
 	isAtLeast,
 	keepsPayersPrices,
-	roundForTier
+	roundForTier,
+	worstTier
 } from '#lib/domain/reliability.js';
 import {
 	canonicalAmount,
@@ -53,6 +54,7 @@ import {
 	type SubunitSystem
 } from '#lib/format/subunits.js';
 import type { LinkProblem } from '#lib/format/summary.js';
+import { readMultiple, type MultipleReading } from '#lib/format/multiples.js';
 import { displayCode, eraAt, type CurrencyIndex } from '#lib/data/catalog.js';
 
 export type { LinkProblem };
@@ -531,8 +533,21 @@ export class ConverterState {
 			: undefined;
 	}
 
+	/** The typed amount as a count of a named multiple ("5 guineas"), at its value that year. */
+	get multiple(): MultipleReading | undefined {
+		const side = this.edited;
+		return readMultiple(
+			this.text,
+			this.#index.get(this.era(side)),
+			this.pin(side)?.year,
+			this.locale
+		);
+	}
+
 	/** The typed amount as read, and whether its decimal separator had to be guessed. */
 	get reading(): ParsedAmount {
+		const multiple = this.multiple;
+		if (multiple) return { value: multiple.value, guessed: false };
 		const s = this.#subunits(this.edited);
 		const value = s && readSubunits(this.text, s, this.locale);
 		return value === undefined ? readAmount(this.text, this.locale) : { value, guessed: false };
@@ -633,7 +648,12 @@ export class ConverterState {
 		return this.method === 'accurate' && keepsPayersPrices(itc, cti) ? 'itc' : this.bestMethod;
 	});
 
-	result: ConversionResult = $derived(this.#runs[this.effectiveMethod]!);
+	/** As rated, no surer than the value of a multiple typed (a guinea in 1694, a market price). */
+	result: ConversionResult = $derived.by(() => {
+		const r = this.#runs[this.effectiveMethod]!;
+		const m = this.multiple;
+		return r.ok && m ? { ...r, tier: worstTier([r.tier, m.at.tier]) } : r;
+	});
 
 	/**
 	 * F9: the same conversion under the other method, for the side-by-side comparison. Only

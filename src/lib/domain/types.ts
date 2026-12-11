@@ -77,6 +77,35 @@ export interface Reference {
 export type SubunitSystemId = 'lsd' | 'piastres' | 'annas' | 'ryo';
 
 /**
+ * A named amount of a currency, typed as "5 guineas": a coin or unit of account whose worth in the
+ * currency was fixed by law, or floated with the market, from one period to the next. It may be
+ * less than one unit (the sestertius, a quarter of a denarius).
+ */
+export interface NamedMultiple {
+	/** As written: "guinea", "louis d'or". */
+	name: string;
+	plural: string;
+	/** Other spellings and abbreviations read when typed, in lower case ("gn", "gns"). */
+	also?: string[];
+	/** Its worth by period, in order and not overlapping; a year with none doesn't read it. */
+	values: MultipleValue[];
+}
+
+export interface MultipleValue {
+	/** Years, inclusive; undefined: from the currency's start, or to its end. */
+	from?: Year;
+	to?: Year;
+	/** Units of the currency it was worth (a guinea of 21 shillings: 1.05 pounds). */
+	value: number;
+	/** How sure the value is: a legal rate, or the market's, as its source supports. */
+	tier: Tier;
+	/** What the value was, briefly: "fixed by royal proclamation", "market price". */
+	basis: string;
+	citation: string;
+	url: string;
+}
+
+/**
  * How a currency's amounts are written: as its home country writes them (CLDR's pattern for its
  * main language), with cited exceptions. The number's own digits and separators are the reader's.
  */
@@ -191,6 +220,11 @@ export interface Currency {
 		citation: string;
 		url: string;
 	};
+	/**
+	 * Named amounts of the currency that prices were also given in (format/multiples.ts): the
+	 * guinea of 21 shillings, the louis d'or in livres, the mina of 100 drachmae.
+	 */
+	multiples?: NamedMultiple[];
 	/** Primary icon (I1): a coin, note or flag drawn from the catalog's icon sprite. */
 	icon?: CurrencyIcon;
 	/** Every picture of the currency for the gallery, the primary icon's first (I4). */

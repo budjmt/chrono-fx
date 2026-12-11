@@ -297,7 +297,7 @@ plain digits, so 1 forint in pengő would be a 30-digit field. Amount fields mus
 
 ## 6. Sub-units (phase 6.4)
 
-**Data.** `preDecimal.system` names one of four systems in `format/subunits.ts`. 18 currencies are
+**Data.** `preDecimal.system` names one of four systems in `format/subunits.ts`. 27 currencies are
 £1 = 20s = 240d. The Cypriot pound is £1 = 20s = 180 piastres, so a shilling is 9 piastres. The Indian
 rupee to 1956 and the Pakistani one to 1960 are 16 annas = 192 pies; there `5/8` is 5 rupees 8 annas,
 where in pounds `7/6` is 7s 6d. The Japanese ryō (1601–1871) is 4 bu = 16 shu, written `2 3bu 1shu`; `3/2` is
@@ -337,6 +337,41 @@ least six decimals and reading one back snaps to the nearest farthing (1/960) wh
 
 **Decimalisation.** £1 stayed £1, so there is no lineage step. For 1971 the app shows decimal, as its
 annual `until` already implies.
+
+### 6.1 Named multiples (R-071)
+
+Prices were also given in named amounts whose worth in the currency was set by law or floated with the market:
+guineas for the pound, louis d'or and écus for the livre tournois, minae and talents for the drachma.
+`Currency.multiples` lists them (`scripts/data/multiples.ts`), each with its worth by period, and each value
+with its source, its tier, and a few words on what it was ("fixed by royal proclamation in December 1717",
+"market price in clipped silver"). Values come only from a source; a year with none doesn't read the name.
+
+**Entry.** `5 guineas`, `5 gns`, `2½ guineas`, `a guinea`, `1,000 guineas`, in either field, read at that
+side's year (today's value when no year is set). An amount in sub-units can't be combined with one
+(`5 guineas 6d` is invalid). In a year without a value the error says which years have one ("No value for the
+guinea in 1675: sources give one for 1663–1667, 1680–").
+
+**Explanation.** One line, with its source linked: "In 1700 a guinea was worth £1 1s 6d (the rate the revenue
+took it at): 5 guineas = £5 7s 6d. Tier B, Secondary." The result is rated no better than the multiple's value.
+
+**Values**, with the tier their source supports:
+
+| Currency       | Multiple     | Worth                                                                                                                                                 |
+| -------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pound sterling | guinea       | 20s 1663–66 (C); 24s 6d 1667 (D, Pepys); 22s 1680–93 (C); 30s 1694–95 (C); 22s 1696–98 (B); 21s 6d 1699–1717 (B); 21s from 1718 (A)                   |
+| Pound sterling | mark         | 13s 4d (B)                                                                                                                                            |
+| Australian     | guinea       | 21s to 1966, $2.10 after (B)                                                                                                                          |
+| Livre tournois | louis d'or   | 10 l. 1640–85, 11 l. 10 s. 1686, 11 l. 5 s. 1687–89 (C), 12 l. 10 s. 1690–92, 13 l. 1693–1702, 20 l. 1709 (C), 20 l. 1726–39 (C), 24 l. from 1740 (B) |
+| Livre tournois | écu          | 3 l. 1641–88, 3 l. 8 s. 1693–1702, 4 l. 1703–08, 5 l. 1709 (C), 6 l. from 1726 (B)                                                                    |
+| Denarius       | sestertius   | ¼ denarius (B)                                                                                                                                        |
+| Drachma        | mina, talent | 100 and 6,000 drachmae (B)                                                                                                                            |
+| Shekel         | mina, talent | 60 and 3,600 shekels (B)                                                                                                                              |
+| Mon            | kan          | 1,000 mon (C: "generally")                                                                                                                            |
+
+The guinea's years 1668–79, the louis d'or's 1703–08 and 1710–25, and the écu's 1689–92 and 1710–25 have no
+value yet ([R-072](research/BACKLOG.md#r-072), [R-073](research/BACKLOG.md#r-073)). During the Restriction
+(1797–1821) the guinea is still 21s: that was its legal worth and the unit of account, though the coin sold for
+more in paper pounds.
 
 ## 7. Pipeline
 

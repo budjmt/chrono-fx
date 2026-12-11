@@ -264,6 +264,20 @@ export const BOOKS = {
 		file: '.cache/books/tooke-1838-2.pdf',
 		offset: 10
 	},
+	// The guinea's worth in shillings before 1717, and the louis d'or's in livres (MULTIPLES).
+	'ruding-1840-2': {
+		citation:
+			'Ruding, R. (1840). Annals of the coinage of Great Britain and its dependencies (3rd ed., Vol. 2). John Hearne',
+		url: 'https://archive.org/details/annalsofcoinageo02rudi',
+		file: '.cache/books/ruding-1840-2.pdf',
+		offset: 8
+	},
+	// Plates put the scan's numbering two pages further ahead after p. 169: checked book-wide.
+	'shaw-1895': {
+		citation: 'Shaw, W. A. (1895). The history of currency, 1252 to 1894. Wilsons & Milne',
+		url: 'https://archive.org/details/cu31924032520243',
+		file: '.cache/books/shaw-1895.pdf'
+	},
 	'cannan-1919-intro': {
 		citation:
 			'Cannan, E. (Ed.). (1919). The paper pound of 1797–1821: A reprint of the Bullion Report, introduction. P. S. King',

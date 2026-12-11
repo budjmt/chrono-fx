@@ -28,6 +28,12 @@ From [docs/m6-spec.md §10](docs/m6-spec.md#10-left-to-do):
 - [ ] A better join for Zimbabwe's prices across 2008–09
 - [ ] Daily rates for Yugoslavia, December 1993 – January 1994
 - [ ] Monthly prices for Hungary Jan–Jun 1945, Yugoslavia 1987–89, Romania before Oct 1990, Japan before Aug 1946
+- [ ] Sub-units as data: any chain of named units and ratios with their years, in place of the four systems in
+      `format/subunits.ts`, so that the older systems of [R-074](docs/research/BACKLOG.md#r-074) need only their
+      citations
+- [ ] Named multiples ([m6-spec §6.1](docs/m6-spec.md#61-named-multiples-r-071)): the values still missing
+      ([R-072](docs/research/BACKLOG.md#r-072), [R-073](docs/research/BACKLOG.md#r-073),
+      [R-075](docs/research/BACKLOG.md#r-075))
 
 ## Data gaps
 

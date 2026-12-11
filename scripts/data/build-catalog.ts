@@ -59,6 +59,7 @@ import {
 	HISTORICAL_POLITIES,
 	FILED_UNDER
 } from './overrides.js';
+import { MULTIPLES, multiplesOf } from './multiples.js';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -574,6 +575,13 @@ export function buildCatalog(): Catalog {
 				url: p.cite.url
 			};
 	}
+	// Guineas, louis d'or and minae, with each value's source and tier (multiples.ts).
+	for (const c of currencies) {
+		const m = multiplesOf(c.id);
+		if (m) c.multiples = m;
+	}
+	const missing = Object.keys(MULTIPLES).filter((id) => !currencies.some((c) => c.id === id));
+	if (missing.length) throw new Error(`MULTIPLES for currencies not in the catalog: ${missing}`);
 	currencies.sort((x, y) => x.id.localeCompare(y.id));
 	groupEras(currencies, LINEAGE);
 	assignSubregions(currencies);

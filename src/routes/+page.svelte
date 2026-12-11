@@ -70,6 +70,7 @@
 		subunitNote
 	} from '#lib/format/currency.js';
 	import { describeFailure } from '#lib/format/failure.js';
+	import { multipleNote, multipleYears, unvaluedMultiple } from '#lib/format/multiples.js';
 	import {
 		editableAmount,
 		moneyParts,
@@ -208,6 +209,15 @@
 		const r = conv.reading;
 		if (!r.guessed || Number.isNaN(r.value)) return undefined;
 		return `Read “${conv.text.trim()}” as ${editableAmount(r.value, conv.locale)}.`;
+	});
+
+	/** "5 guineas" typed for a year no source gives the guinea a value in. */
+	const unvaluedNote = $derived.by(() => {
+		const side = conv.edited;
+		const year = side === 'from' ? conv.fromYear : conv.toYear;
+		const m = unvaluedMultiple(conv.text, side === 'from' ? fromEra : toEra, year);
+		if (!m) return undefined;
+		return `No value for the ${m.name} in ${year === undefined ? 'this year' : formatYear(year)}: sources give one for ${multipleYears(m)}.`;
 	});
 
 	// ── History (M2): loaded on demand ─────────────────────────────────────────
@@ -661,6 +671,17 @@
 	/** Amounts in shillings or annas: how they add up, and changes of code. */
 	const unitNotes = $derived(
 		[
+			conv.multiple &&
+				(conv.edited === 'from' ? fromEra : toEra) &&
+				multipleNote(
+					conv.multiple,
+					moneyOf(
+						conv.edited === 'from' ? fromEra! : toEra!,
+						conv.edited === 'from' ? conv.fromYear : conv.toYear
+					),
+					conv.edited === 'from' ? conv.fromYear : conv.toYear,
+					conv.locale
+				),
 			fromEra && subunitNote(fromEra, conv.fromYear, conv.amounts?.from, conv.locale),
 			toEra && subunitNote(toEra, conv.toYear, conv.amounts?.to, conv.locale),
 			...eraNotes
@@ -1405,7 +1426,7 @@
 				{:else if empty}
 					<!-- Nothing to convert yet; no error for an amount being typed. -->
 				{:else if invalid}
-					<p class="summary error">Enter a valid amount.</p>
+					<p class="summary error">{unvaluedNote ?? 'Enter a valid amount.'}</p>
 				{:else if session.blockingError}
 					<p class="summary error">
 						{session.blockingError}

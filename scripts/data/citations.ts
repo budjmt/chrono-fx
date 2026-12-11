@@ -42,6 +42,7 @@ import {
 	WITHDRAWN_TERRITORIES,
 	HISTORICAL_POLITIES
 } from './overrides.js';
+import { MULTIPLES } from './multiples.js';
 
 export function allCitations(): { label: string; cite: Citation }[] {
 	return [
@@ -79,6 +80,14 @@ export function allCitations(): { label: string; cite: Citation }[] {
 			eras.map((e) => ({ label: `FLAG_ERAS.${id} ${e.file}`, cite: e.cite }))
 		),
 		...Object.entries(PRE_DECIMAL).map(([id, p]) => ({ label: `PRE_DECIMAL.${id}`, cite: p.cite })),
+		...Object.entries(MULTIPLES).flatMap(([id, list]) =>
+			list!.flatMap((m) =>
+				m.values.map((v) => ({
+					label: `MULTIPLES.${id} ${m.name} ${v.from ?? ''}–${v.to ?? ''}`,
+					cite: v.cite
+				}))
+			)
+		),
 		...Object.entries(CITED_SUBUNITS).map(([id, s]) => ({
 			label: `CITED_SUBUNITS.${id}`,
 			cite: s.cite

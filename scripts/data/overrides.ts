@@ -697,6 +697,30 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 			'Gibraltar decimalised in 1971 at the same time as the UK, replacing the system of 1 pound = 20 shillings = 240 pence with one of 1 pound = 100 (new) pence.'
 		)
 	},
+	// Jamaica's pound was sterling's coins until its dollar of 1969, worth ten of its shillings.
+	'X-JMP': {
+		subdivision: TWELVE,
+		cite: wiki('Jamaican pound', [
+			'shilling (1/–), florin (2/–), half-crown (2/6), and crown (5/–).',
+			'introducing a new dollar worth 10/–, and divided into 100 cents'
+		])
+	},
+	'X-ZAP': {
+		subdivision: TWELVE,
+		cite: wiki('South African pound', [
+			'At that time sterling followed the Carolingian monetary system of a pound divided into 20 shillings, each of 12 pence.',
+			'replaced by the rand in 1961 when South Africa decimalised.'
+		])
+	},
+	// St Helena used sterling, which decimalised on 15 February 1971 (GBP).
+	SHP: {
+		until: 1970,
+		subdivision: TWELVE,
+		cite: wiki('Saint Helena pound', [
+			'Initially, sterling coins circulated on Saint Helena, in units of a pound divided into 20 shillings, each of 12 pence.',
+			'Until 1976, St. Helena used sterling currency'
+		])
+	},
 	CYP: {
 		until: 1954,
 		subdivision: '£1 = 20 shillings = 180 piastres',

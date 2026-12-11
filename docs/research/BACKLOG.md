@@ -108,8 +108,13 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-068](#r-068) | Japan's prices 1818–1870: rice alone, or a basket                                | P2  | done       | Claude Code |                                              |
 | [R-069](#r-069) | Malta's pound and lira: catalog years against the 1972 changeover                | P3  | open       |             |                                              |
 | [R-070](#r-070) | Spain 1949–58: what the IMF's figures measure; the Bank of Spain workbook        | P2  | done       | Claude Code |                                              |
+| [R-071](#r-071) | Named multiples: guineas, louis d'or, minae                                      | P2  | done       | Claude Code |                                              |
+| [R-072](#r-072) | The guinea's missing years, and the Irish guinea                                 | P3  | open       |             |                                              |
+| [R-073](#r-073) | The louis d'or and écu: 1703–1725, and 1726                                      | P2  | open       |             |                                              |
+| [R-074](#r-074) | Older sub-unit systems                                                           | P2  | open       |             |                                              |
+| [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | open       |             |                                              |
 
-Next free ID: **R-071**.
+Next free ID: **R-076**.
 
 ---
 
@@ -1258,6 +1263,9 @@ P3 · Suited to: Codex · Origin: [data-backlog §3](data-backlog.md#3-curated-l
   Helena pounds, and Saint Helena's decimalisation year; quotes for the former names Belgian Congo and Portuguese
   Timor (search aliases).
 - **Acceptance:** S1, S4, S5; each as a proposed `PRE_DECIMAL` or `FORMER_NAMES` entry.
+- **Pounds done 2026-12-10 by Claude Code (R-071):** `PRE_DECIMAL` entries for `X-ZAP`, `X-JMP` and `SHP`,
+  quoting their Wikipedia articles; Saint Helena's to 1970, as it used sterling ("Until 1976, St. Helena used
+  sterling currency"). The former names remain.
 
 <a id="r-059"></a>
 
@@ -1506,6 +1514,94 @@ P1 · Suited to: Claude Code (code) · Origin: [review of 2026-12-09](REVIEW-202
 **Done 2026-12-09 by Claude Code** (commit `R-065: …`): `priceRatio` now checks for a break at the later end of every
 conversion, annual or monthly. Test in `inflation.test.ts`; no shipped result changes, since every shipped break has a
 missing year before it. The Greek case comes with R-018's data.
+
+<a id="r-071"></a>
+
+### R-071 · Named multiples: guineas, louis d'or, minae
+
+P2 · Suited to: Claude Code (code and data) · Origin: the user's request of 2026-12-10
+
+- **Question:** Read amounts typed in named multiples ("5 guineas") at their worth in the year asked about,
+  as far back as sources give one, including those that floated with the market.
+- **Done 2026-12-10 by Claude Code.** `Currency.multiples` and `scripts/data/multiples.ts`
+  ([m6-spec §6.1](../m6-spec.md#61-named-multiples-r-071)). The guinea from 1663, from Ruding's _Annals_ (1840,
+  vol. 2, pp. 10, 38, 47), Shaw's _History of Currency_ (1895, p. 226), the 1717 proclamation and Wikipedia; the
+  louis d'or and écu in livres tournois from 1640, from Shaw pp. 167–168 and Wikipedia; the mark, the Australian
+  guinea, the sestertius, the Attic and Babylonian mina and talent, and the kan, each from Wikipedia. Each value
+  has its own tier, and a conversion is rated no better than the value it used. Golden tests in `catalog.test.ts`,
+  reading tests in `multiples.test.ts`, an end-to-end test in `browse-settings.test.ts`. Also R-058's three pounds.
+  - Not taken: Wikipedia's "at times up to 30s" for the guinea before 1694, and the guinea in paper pounds during
+    the Restriction (27s in 1813, the coin's price, not the unit of account).
+  - Shaw's figures from p. 405 (the louis d'or at 15 livres after 1703) are left out: the scan's text reads
+    "1 5 livres" and "75 livres" on p. 168, so the figure can't be quoted as printed (R-073).
+
+<a id="r-072"></a>
+
+### R-072 · The guinea's missing years, and the Irish guinea
+
+P3 · Suited to: Deep Research or Codex · Origin: R-071
+
+- **Question:** What was a guinea worth in silver shillings in 1668–1679, which have no value now, and year by
+  year in 1680–1695 (one value covers 1680–93 now, from Wikipedia's "by the 1680s")? The guinea passed at 22s 9d
+  in Ireland from 1717 ("In Ireland the guinea was fixed to a value of 22 (Irish) shillings and ninepence"); the
+  catalog has no Irish pound before 1826, so this needs that currency first. Were guineas a unit of account in New
+  Zealand, South Africa or the colonies, as in Australia?
+- **Leads:** Shaw, _Select Tracts_ (1896), the Lowndes and Locke tracts and Newton's Mint reports; Li Ming-Hsun,
+  _The Great Recoinage of 1696 to 1699_ (1963); Horsefield, _British Monetary Experiments 1650–1710_ (1960);
+  Pepys's diary for other dated prices.
+- **Acceptance:** S1–S5; each value as a proposed `MULTIPLES` entry with its years, basis and tier.
+
+<a id="r-073"></a>
+
+### R-073 · The louis d'or and écu: 1703–1725, and 1726
+
+P2 · Suited to: Deep Research · Origin: R-071
+
+- **Question:**
+  - The louis d'or 1703–08: Shaw (1895, p. 405) gives 15 livres after the 1703 recoinage, but the scan reads
+    "1 5 livres" there and "75 livres" on p. 168. A clean printed source is needed.
+  - 1710–1725, John Law's years: the louis d'or and écu changed by decree many times (Shaw pp. 405–406 give
+    some of 1719–20). Is a yearly value defensible, or should these years stay without one?
+  - The écu 1689–92 (Shaw's "3 livres b sols", read as 3 l. 6 s.?).
+  - 1726: Shaw and Wikipedia give the louis d'or at 20 livres from 1726 and 24 from 1740, but Wikipedia also has
+    the écu at 6 livres from 1726, which at the louis's weight suggests 24 livres from 1726. Which is right, by
+    the edicts themselves?
+- **Leads:** the edicts in Isambert's _Recueil général des anciennes lois françaises_ and Gallica; Natalis de
+  Wailly, _Mémoire sur les variations de la livre tournois_ (1857); Dupré de Saint-Maur, _Essai sur les monnoies_
+  (1746).
+- **Acceptance:** S1–S5; each value as a proposed `MULTIPLES.X-XLT` entry.
+
+<a id="r-074"></a>
+
+### R-074 · Older sub-unit systems
+
+P2 · Suited to: Codex · Origin: R-071 (the user's question of 2026-12-10)
+
+- **Question:** Cited subdivisions, with their dates, for the older currencies that weren't decimal. The app can
+  read only four systems now (£sd, piastres, annas, ryō); these need quotes before the sub-unit code is made
+  general (TODO.md, M6):
+  - the livre tournois and the Venetian and Florentine lire: 20 sous (soldi) of 12 deniers (denari);
+  - the Spanish dollar: 8 reales;
+  - the Prussian thaler: 30 silver groschen of 12 pfennig from 1821;
+  - the Danish rigsdaler (96 skilling), the Swedish riksdaler (48 skilling), the Norwegian speciedaler
+    (120 skilling);
+  - the Ottoman kuruş: 40 para;
+  - the Austro-Hungarian gulden: 60 kreuzer to 1857, then 100;
+  - the Dutch guilder before 1817: 20 stuivers;
+  - the Athenian drachma: 6 obols.
+- **Acceptance:** S1, S4, S5; each as a proposed `PRE_DECIMAL` entry with its years.
+
+<a id="r-075"></a>
+
+### R-075 · Other named multiples, and the réis written `1$000`
+
+P3 · Suited to: Codex · Origin: R-071
+
+- **Question:** Sources for other multiples prices were given in: the Portuguese and Brazilian conto
+  (1,000,000 réis), which needs the réis in the catalog first; the Ottoman kese (purse); the pistole and doubloon
+  in livres and reales; the Venetian ducat of account. And how réis were written: `1$000` for a thousand,
+  `1:000$000` for a conto.
+- **Acceptance:** S1, S4, S5; each as a proposed `MULTIPLES` or `NOTATIONS` entry with its years and tier.
 
 ## Ideas (post-v1)
 
