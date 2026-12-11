@@ -651,6 +651,28 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 		}))
 	],
 	// Réis: the mil-réis and the conto, and the gold escudo's value in réis (R-075).
+	// Mexico kept Spain's coinage, the peso of 8 reales, until 1863 (R-075).
+	MXP: [
+		{
+			name: 'escudo',
+			plural: 'escudos',
+			values: [
+				{
+					from: 1822,
+					to: 1862,
+					value: 2,
+					tier: 'C',
+					basis:
+						'the gold escudo at 15 or 16 reales, 2 pesos of 8 reales at 16; the gold peso was its half',
+					cite: wiki('Mexican peso', [
+						'15 or 16 silver reales were worth a gold escudo',
+						'post-independence Mexico retained the peso of eight reales until 1863',
+						'the gold peso or half escudo'
+					])
+				}
+			]
+		}
+	],
 	'X-PTR': [
 		MIL_REIS,
 		CONTO,

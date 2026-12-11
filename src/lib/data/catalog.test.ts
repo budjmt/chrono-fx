@@ -202,6 +202,10 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('GBP', 'guinea', undefined)).toMatchObject({ value: 1.05, tier: 'A' });
 		expect(at('AUD', 'guinea', undefined)?.value).toBe(2.1);
 	});
+	it('give Mexico’s escudo at 2 pesos until decimalisation (R-075)', () => {
+		expect(at('MXP', 'escudo', 1840)).toMatchObject({ value: 2, tier: 'C' });
+		expect(at('MXP', 'escudo', 1863)).toBeUndefined();
+	});
 	it('give the moidore at 4$800 réis, 1688–1800 (R-075)', () => {
 		expect(at('X-PTR', 'moidore', 1750)).toMatchObject({ value: 4800, tier: 'B' });
 		expect(at('X-PTR', 'moidore', 1687)).toBeUndefined();
