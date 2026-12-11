@@ -186,7 +186,7 @@ export function formatMoney(value: number, c: MoneyCurrency, locale?: string): s
 	const m = moneyParts(value, c, locale);
 	const s =
 		m.fraction !== undefined
-			? `${m.number}${m.symbol}${m.fraction}`
+			? `${m.lead ? `${m.lead}\u00a0` : ''}${m.number}${m.symbol}${m.fraction}`
 			: (m.before ? `${m.symbol}${m.gap}${m.number}` : `${m.number}${m.gap}${m.symbol}`) +
 				(m.suffix ?? '');
 	// Left to right within a right-to-left reader's text (U+2066…U+2069).
@@ -202,6 +202,8 @@ export interface MoneyParts {
 	before: boolean;
 	/** The cents, when the symbol stands in the decimal separator's place (Notation.decimal). */
 	fraction?: string;
+	/** Before such an amount (Notation.lead). */
+	lead?: string;
 	/** After a whole amount (Notation.wholeSuffix). */
 	suffix?: string;
 	/**
@@ -231,12 +233,16 @@ export function moneyParts(value: number, c: MoneyCurrency, locale?: string): Mo
 	if (!number || !c.symbol)
 		return { number, symbol: '', gap: '', before: true, dir: localeDirection(locale) };
 	const n = c.notation;
-	// A sign in the decimal separator's place: whole units, the sign, then the cents ("250$50").
+	// A sign in the decimal separator's place: whole units, the sign, then the cents ("250$50"),
+	// or the thousands, the sign, then the units, for réis ("60$500", Notation.decimalScale).
 	if (n?.decimal && !named && Number.isFinite(value) && Math.abs(value) < 1e15) {
+		// Réis: whole ones, so many thousands with as many digits after the sign as the scale has.
+		const scale = n.decimalScale;
+		const digits = scale ? Math.round(Math.log10(scale)) : c.minorUnits;
 		const parts = new Intl.NumberFormat(locale, {
-			minimumFractionDigits: c.minorUnits,
-			maximumFractionDigits: c.minorUnits
-		}).formatToParts(value);
+			minimumFractionDigits: digits,
+			maximumFractionDigits: digits
+		}).formatToParts(scale ? Math.round(value) / scale : value);
 		const join = (keep: (type: string) => boolean) =>
 			parts
 				.filter((p) => keep(p.type))
@@ -244,10 +250,11 @@ export function moneyParts(value: number, c: MoneyCurrency, locale?: string): Mo
 				.join('');
 		return {
 			number: join((t) => t !== 'decimal' && t !== 'fraction'),
-			symbol: c.symbol,
+			symbol: n.decimal,
 			gap: '',
 			before: false,
 			fraction: join((t) => t === 'fraction'),
+			...(n.lead ? { lead: n.lead } : {}),
 			dir: 'ltr'
 		};
 	}

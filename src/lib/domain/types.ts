@@ -154,6 +154,13 @@ export interface Notation {
 	space?: boolean;
 	/** A sign standing in the decimal separator's place: the escudos' "250$50". */
 	decimal?: string;
+	/**
+	 * The units `decimal` comes after, where not the hundredths: 1000 for réis, whose 60,500 were
+	 * written 60$500 (thousands, the sign, then the réis).
+	 */
+	decimalScale?: number;
+	/** Written before an amount with `decimal`: the "Rs" of Brazil's "Rs 1$712". */
+	lead?: string;
 	/** The symbol for amounts other than one (the kyat's "Ks."). */
 	plural?: string;
 	/** Written after a whole amount ("/-"). */

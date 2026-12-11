@@ -1046,9 +1046,12 @@
 	drawn?: boolean;
 })}
 	<!-- The symbol in the UI's sans face, as on the badge and in the amount fields; the escudos'
-	     cifrão sits in the decimal separator's place (250$50). -->
+	     cifrão sits in the decimal separator's place (250$50), and the réis' after the thousands
+	     (60$500), with Brazil's "Rs" before. -->
 	<bdi dir={m.value.dir}>
-		{#if m.value.fraction !== undefined}{m.value.number}<span
+		{#if m.value.fraction !== undefined}{#if m.value.lead}<span class="sym">
+					{m.value.lead}
+				</span>&nbsp;{/if}{m.value.number}<span
 				class="sym"
 				class:drawn-sign={m.drawn}
 				class:arabic={ARABIC.test(m.value.symbol)}

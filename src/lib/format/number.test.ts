@@ -180,6 +180,19 @@ describe('formatMoney', () => {
 		expect(formatMoney(12345, cve, 'en-US')).toBe('12,345$00');
 	});
 
+	it('writes réis by the thousand, with Brazil’s "Rs" before (R-075)', () => {
+		const notation = { decimal: '$', decimalScale: 1000 };
+		const ptr = { symbol: '$', minorUnits: 2, notation };
+		expect(formatMoney(60500, ptr, 'en-US')).toBe('60$500');
+		expect(formatMoney(1000, ptr, 'en-US')).toBe('1$000');
+		// A conto: a thousand mil-réis.
+		expect(formatMoney(1_000_000, ptr, 'en-US')).toBe('1,000$000');
+		// Whole réis: a conversion's fraction is rounded away.
+		expect(formatMoney(1712.4, ptr, 'en-US')).toBe('1$712');
+		const brs = { symbol: 'Rs$', minorUnits: 2, notation: { ...notation, lead: 'Rs' } };
+		expect(formatMoney(1712, brs, 'en-US')).toBe('Rs 1$712');
+	});
+
 	it('writes the kyat as K or Ks., with /- after a whole amount', () => {
 		const mmk = {
 			symbol: 'K',

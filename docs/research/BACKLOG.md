@@ -1709,6 +1709,17 @@ P3 · Suited to: Codex · Origin: R-071
     reales" doesn't fit them, and Shaw's Spanish tables, pp. 383–386, don't survive the scan's OCR);
   - Mexico's escudos after 1821;
   - the pistole in livres.
+- **Integrated further 2026-12-11 by Claude Code** (commit `R-075: …`), all from English Wikipedia:
+  - réis written by the thousand, `60$500`, and Brazil's `Rs 1$712` ("Portuguese real", "Brazilian real (old)"),
+    as new notation fields (`decimalScale`, `lead`), with the cifrão as the Portuguese real's symbol;
+  - the mil-réis and conto (B), and the gold escudo at 1$600 from 1722 and 2$000 from 1837 in Portugal, and
+    1$760, 2$500 (1834) and 4$000 (1846) in Brazil;
+  - Venice: the ducat of account of 6.2 lire from 1472, the lira di grossi of ten of them (derived, C), the scudo
+    (7 lire in 1578, 12.4 by 1739), and the zecchino, ducatello, ducatone and doppio of the coinage after 1750;
+  - the pistole at about 10 livres (D): its source gives no years, so it is taken for 1641–85, when three écus
+    were 9 livres and the louis d'or of nearly the pistole's weight stood at 10.
+- **Still open:** the Ottoman kese (no source found in English or Turkish Wikipedia); Brazil's gold escudo after
+  1846; the moidore (4$800, undated in its source); the escudo before 1642; Mexico's escudos after 1821.
 
 ## Ideas (post-v1)
 

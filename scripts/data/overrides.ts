@@ -1738,6 +1738,26 @@ export interface CuratedNotation extends Notation {
 	cite: Citation;
 }
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// Réis by the thousand: 60,500 réis written 60$500, and Brazil's with "Rs" before (R-075).
+	'X-PTR': {
+		decimal: '$',
+		decimalScale: 1000,
+		drawn: CIFRAO,
+		cite: wiki(
+			'Portuguese real',
+			'In figures, a mil-réis was written as 1$000, with the cifrão or $ sign functioning as a decimal point for monetary amounts, so that 60,500 réis would be written as 60$500 or 60.5 milréis.'
+		)
+	},
+	'X-BRS': {
+		decimal: '$',
+		decimalScale: 1000,
+		lead: 'Rs',
+		drawn: CIFRAO,
+		cite: wiki('Brazilian real (old)', [
+			'In amounts of 1,000 réis and over, the "Rs" remained as the prefix, but the cifrão',
+			'was inserted just after the thousands digit'
+		])
+	},
 	MDL: {
 		position: 'after',
 		space: true,

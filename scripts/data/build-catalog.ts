@@ -804,8 +804,9 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 				...(sign ? { sign } : {}),
 				...(before ? { symbolsBefore: before } : {}),
 				...(Object.keys(notation).length ? { notation } : {}),
-				// A sign in the separator's place is the currency's symbol too.
-				...(notation.decimal ? { symbol: notation.decimal } : {}),
+				// A sign in the separator's place is the currency's symbol too, unless it has its own
+				// written before (Brazil's "Rs").
+				...(notation.decimal && !notation.lead ? { symbol: notation.decimal } : {}),
 				...(drawn ? { drawn } : {}),
 				...(icon ? { icon } : {}),
 				...(gallery ? { images: gallery } : {}),

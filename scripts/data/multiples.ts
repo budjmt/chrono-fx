@@ -33,6 +33,20 @@ export const LOUIS_1726_COIN = doc('frwiki-louis', [
 	'30 Louis doivent, en vertu de l’ordonnance, être taillés d’un marc d’or du titre de 22 carats'
 ]);
 
+const VENICE_DUCAT = wiki('Venetian lira', [
+	'By 1472 the lira di grossi gave way to the ducat accounting unit, equal to 1⁄10 the lira di grossi or 24 grossi, and fixed at 6.2 lire or 124 soldi piccoli.'
+]);
+const VENICE_SCUDO = wiki(
+	'Venetian lira',
+	'The scudo d’argento of 30.1 g fine silver was introduced in 1578 for 7 lire, rising to 12.4 lire by 1739.'
+);
+const VENICE_COINS =
+	'A huge variety of coins were minted under their post-1750 currency system when the lira piccola contained 2.4 grams fine silver';
+const BRAZIL_ESCUDO = wiki('Portuguese real', [
+	'The old Brazilian real was initially valued at par with the Portuguese real, but from 1740 it was valued lower by a factor of 10⁄11, increasing the value of the gold escudo from 1$600 to 1$760.',
+	'After the Napoleonic Wars the Brazilian unit was devalued further, with the escudo rising to 2$500 in 1834 and 4$000 in 1846.'
+]);
+
 const GUINEA_DECIMAL = wiki(
 	'Guinea (coin)',
 	'the guinea continued in use as a unit of account worth 21 shillings (£1.05 in decimalised currency).'
@@ -189,6 +203,34 @@ const escudos = (n: number, coin: string, cites: [Citation, Citation]) => [
 	}
 ];
 
+const MIL_REIS: CuratedMultiple = {
+	name: 'mil-réis',
+	plural: 'mil-réis',
+	also: ['milreis', 'mil reis', 'milréis'],
+	values: always(
+		1000,
+		'B',
+		'a thousand réis, the usual unit for large sums',
+		wiki(
+			'Portuguese real',
+			'large sums were usually expressed in milréis (or  mil-réis) of 1,000 réis, a term that has been in use since at least the 1760s.'
+		)
+	)
+};
+const CONTO: CuratedMultiple = {
+	name: 'conto',
+	plural: 'contos',
+	also: ['conto de réis', 'contos de réis', 'conto de reis'],
+	values: always(
+		1_000_000,
+		'B',
+		'a million réis',
+		wiki(
+			'Portuguese real',
+			'One million réis (or one thousand mil-réis, written 1.000$000) was known as a conto de réis.'
+		)
+	)
+};
 export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 	GBP: [
 		guinea,
@@ -348,6 +390,26 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 				}
 			]
 		},
+		// Undated in its source; the years when three écus made 9 livres and the louis d'or, a coin of
+		// its weight, stood at 10 (R-075).
+		{
+			name: 'pistole',
+			plural: 'pistoles',
+			values: [
+				{
+					from: 1641,
+					to: 1685,
+					value: 10,
+					tier: 'D',
+					basis:
+						'“approximately ten livres or three écus”, its source says, without years: taken for the years the écu was 3 livres and the louis d’or 10',
+					cite: wiki(
+						'Pistole',
+						'One pistole was worth approximately ten livres or three écus, but higher figures are also seen.'
+					)
+				}
+			]
+		},
 		{
 			name: 'écu',
 			plural: 'écus',
@@ -494,6 +556,160 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 						'Irish pound',
 						'In 1737, the gold guinea coin was fixed at 21s. English or 22/9 Irish (i.e. 252 pence and 273 pence respectively).'
 					)
+				}
+			]
+		}
+	],
+	// Venice: the ducat of account of 124 soldi from 1472, and the silver and gold coins passing in
+	// lire piccole (R-075).
+	'X-XVL': [
+		{
+			name: 'ducat of account',
+			plural: 'ducats of account',
+			also: ['ducato', 'ducati', 'ducat', 'ducats', 'ducato corrente'],
+			values: [
+				{
+					from: 1472,
+					to: 1797,
+					value: 6.2,
+					tier: 'B',
+					basis: 'a unit of account of 6 lire 4 soldi (124 soldi)',
+					cite: VENICE_DUCAT
+				}
+			]
+		},
+		{
+			name: 'lira di grossi',
+			plural: 'lire di grossi',
+			values: [
+				{
+					from: 1472,
+					to: 1797,
+					value: 62,
+					tier: 'C',
+					basis: 'derived: ten ducats of account of 6.2 lire',
+					cite: VENICE_DUCAT
+				}
+			]
+		},
+		{
+			name: 'scudo',
+			plural: 'scudi',
+			also: ['scudo d’argento', "scudo d'argento", 'scudo della croce'],
+			values: [
+				{
+					from: 1578,
+					to: 1578,
+					value: 7,
+					tier: 'B',
+					basis: 'its value when introduced in 1578',
+					cite: VENICE_SCUDO
+				},
+				{
+					from: 1739,
+					to: 1797,
+					value: 12.4,
+					tier: 'B',
+					basis: 'its value by 1739, and in the coinage after 1750',
+					cite: VENICE_SCUDO
+				}
+			]
+		},
+		...(
+			[
+				[
+					'zecchino',
+					'zecchini',
+					['sequin', 'sequins'],
+					22,
+					'Gold Zecchino (or sequin, ducat; also in multiples): 22 lire'
+				],
+				[
+					'ducatello',
+					'ducatelli',
+					['ducato effettivo'],
+					8,
+					'Silver Ducatello or Ducato Effettivo: 8 lire'
+				],
+				['ducatone', 'ducatoni', ['giustiniano'], 11, 'Silver Ducatone or Giustiniano: 11 lire'],
+				['doppio', 'doppi', [], 38, 'Gold Doppio (also called doubloon or pistole): 38 lire.']
+			] as const
+		).map(([name, plural, also, value, quote]) => ({
+			name,
+			plural,
+			also: [...also],
+			values: [
+				{
+					from: 1750,
+					to: 1797,
+					value,
+					tier: 'B' as const,
+					basis: 'its value in the coinage after 1750',
+					cite: wiki('Venetian lira', [VENICE_COINS, quote])
+				}
+			]
+		}))
+	],
+	// Réis: the mil-réis and the conto, and the gold escudo's value in réis (R-075).
+	'X-PTR': [
+		MIL_REIS,
+		CONTO,
+		{
+			name: 'gold escudo',
+			plural: 'gold escudos',
+			values: [
+				{
+					from: 1722,
+					to: 1836,
+					value: 1600,
+					tier: 'B',
+					basis: 'the gold escudo of 1722 at 1$600',
+					cite: wiki('Portuguese escudo', 'Gold escudos worth 1.6 milréis')
+				},
+				{
+					from: 1837,
+					to: 1853,
+					value: 2000,
+					tier: 'B',
+					basis: 'raised to 2$000 by the reform of 1837',
+					cite: wiki(
+						'Portuguese real',
+						'The monetary reform of 1837 recognized the lower value of the milréis by increasing the value of the gold escudo from 1$600 to 2$000.'
+					)
+				}
+			]
+		}
+	],
+	'X-BRS': [
+		MIL_REIS,
+		CONTO,
+		{
+			name: 'gold escudo',
+			plural: 'gold escudos',
+			values: [
+				{
+					from: 1808,
+					to: 1833,
+					value: 1760,
+					tier: 'B',
+					basis: 'the Brazilian real at 10/11 of Portugal’s from 1740, the escudo at 1$760',
+					cite: BRAZIL_ESCUDO
+				},
+				{
+					from: 1834,
+					to: 1845,
+					value: 2500,
+					tier: 'B',
+					basis: 'raised to 2$500 in 1834',
+					cite: BRAZIL_ESCUDO
+				},
+				{
+					from: 1846,
+					to: 1846,
+					value: 4000,
+					tier: 'B',
+					basis: 'raised to 4$000 in 1846; later years aren’t given',
+					cite: BRAZIL_ESCUDO
 				}
 			]
 		}

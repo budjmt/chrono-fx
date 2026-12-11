@@ -337,6 +337,9 @@ replaces the "shown in decimal pounds" note.
 | **Currency-specific** (default) | £2 7s 6d | 250$50                                        | Ks. 100/-    |
 | **Standard**                    | £2.375   | 250.50 with the sign where the locale puts it | 100 likewise |
 
+Réis are written by the thousand, the cifrão after the thousands (60,500 réis as `60$500`, a conto as
+`1,000$000`), with Brazil's `Rs` before (`Rs 1$712`) (`Notation.decimalScale` and `lead`, R-075).
+
 Currency-specific is how the money was written at the time. Standard is a decimal with the sign in the
 locale's usual place. Both keep the reader's digits, decimal and grouping separators, and the number format
 setting (U3). Typing accepts either style whatever the setting.
@@ -365,21 +368,28 @@ took it at): 5 guineas = £5 7s 6d. Tier B, Secondary." The result is rated no b
 
 **Values**, with the tier their source supports:
 
-| Currency       | Multiple                                              | Worth                                                                                                                                                 |
-| -------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pound sterling | guinea                                                | 20s 1663–66 (C); 24s 6d 1667 (D, Pepys); 22s 1680–93 (C); 30s 1694–95 (C); 22s 1696–98 (B); 21s 6d 1699–1717 (B); 21s from 1718 (A)                   |
-| Pound sterling | mark                                                  | 13s 4d (B)                                                                                                                                            |
-| Australian     | guinea                                                | 21s to 1966, $2.10 after (B)                                                                                                                          |
-| Livre tournois | louis d'or                                            | 10 l. 1640–85, 11 l. 10 s. 1686, 11 l. 5 s. 1687–89 (C), 12 l. 10 s. 1690–92, 13 l. 1693–1702, 20 l. 1709 (C), 20 l. 1726–39 (C), 24 l. from 1740 (B) |
-| Livre tournois | écu                                                   | 3 l. 1641–88, 3 l. 8 s. 1693–1702, 4 l. 1703–08, 5 l. 1709 (C), 6 l. from 1726 (B)                                                                    |
-| Spanish dollar | escudo, doubloon, doubloon of four, doubloon of eight | $2, $4, $8, $16 from 1642: C to 1736, B from 1737, when the escudo was 40 reales de vellón                                                            |
-| Denarius       | sestertius                                            | ¼ denarius (B)                                                                                                                                        |
-| Drachma        | mina, talent                                          | 100 and 6,000 drachmae (B)                                                                                                                            |
-| Shekel         | mina, talent                                          | 60 and 3,600 shekels (B)                                                                                                                              |
-| Mon            | kan                                                   | 1,000 mon (C: "generally")                                                                                                                            |
+| Currency                 | Multiple                                                                       | Worth                                                                                                                                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pound sterling           | guinea                                                                         | 20s 1663–66 (C); 24s 6d 1667 (D, Pepys); 22s 1680–93 (C); 30s 1694–95 (C); 22s 1696–98 (B); 21s 6d 1699–1717 (B); 21s from 1718 (A)                                                                         |
+| Pound sterling           | mark                                                                           | 13s 4d (B)                                                                                                                                                                                                  |
+| Australian               | guinea                                                                         | 21s to 1966, $2.10 after (B)                                                                                                                                                                                |
+| Livre tournois           | louis d'or                                                                     | 10 l. 1640–85, 11 l. 10 s. 1686, 11 l. 5 s. 1687–89 (C), 12 l. 10 s. 1690–92, 13 l. 1693–1702, 20 l. 1709 (C), 29 l. 1716–17, 52 l. 1718–22, 26 l. 1723–25 (D), 24 l. from 1726 (C, derived), from 1740 (B) |
+| Livre tournois           | écu                                                                            | 3 l. 1641–88, 3 l. 6 s. 1689–92, 3 l. 8 s. 1693–1702, 4 l. 1703–08, 5 l. 1709 (C), 6 l. from 1726 (B)                                                                                                       |
+| Livre tournois           | pistole                                                                        | about 10 l. 1641–85 (D: undated in its source)                                                                                                                                                              |
+| Irish pound (1701–1826)  | guinea                                                                         | 22s 9d Irish from 1737 (B)                                                                                                                                                                                  |
+| Pound Scots              | merk, bawbee                                                                   | 13s 4d (B); 6d from 1537 (B)                                                                                                                                                                                |
+| Venetian lira            | ducat of account, lira di grossi, scudo, zecchino, ducatello, ducatone, doppio | 6.2 lire 1472–1797 (B); 62 lire (C, derived); 7 lire 1578, 12.4 lire 1739–97; 22, 8, 11 and 38 lire 1750–97 (B)                                                                                             |
+| Portuguese real          | mil-réis, conto, gold escudo                                                   | 1,000 and 1,000,000 réis (B); 1$600 1722–1836, 2$000 1837–53 (B)                                                                                                                                            |
+| Brazilian real (to 1942) | mil-réis, conto, gold escudo                                                   | 1,000 and 1,000,000 réis (B); 1$760 1808–33, 2$500 1834–45, 4$000 1846 (B)                                                                                                                                  |
+| Spanish dollar           | escudo, doubloon, doubloon of four, doubloon of eight                          | $2, $4, $8, $16 from 1642: C to 1736, B from 1737, when the escudo was 40 reales de vellón                                                                                                                  |
+| Denarius                 | sestertius                                                                     | ¼ denarius (B)                                                                                                                                                                                              |
+| Drachma                  | mina, talent                                                                   | 100 and 6,000 drachmae (B)                                                                                                                                                                                  |
+| Shekel                   | mina, talent                                                                   | 60 and 3,600 shekels (B)                                                                                                                                                                                    |
+| Mon                      | kan                                                                            | 1,000 mon (C: "generally")                                                                                                                                                                                  |
 
-The guinea's years 1668–79, the louis d'or's 1703–08 and 1710–25, and the écu's 1689–92 and 1710–25 have no
-value yet ([R-072](research/BACKLOG.md#r-072), [R-073](research/BACKLOG.md#r-073)). During the Restriction
+The guinea's years 1668–79, the louis d'or's 1703–08 and 1710–15, and the écu's 1710–25 have no value yet
+([R-072](research/BACKLOG.md#r-072), [R-073](research/BACKLOG.md#r-073)); nor have the Ottoman kese and Brazil's
+gold escudo after 1846 ([R-075](research/BACKLOG.md#r-075)). During the Restriction
 (1797–1821) the guinea is still 21s: that was its legal worth and the unit of account, though the coin sold for
 more in paper pounds.
 

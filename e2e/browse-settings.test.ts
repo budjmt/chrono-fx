@@ -324,6 +324,15 @@ test.describe('settings (U3, U6, U9)', () => {
 		if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
 	});
 
+	test('reads contos of réis and writes réis by the thousand (R-075)', async ({ page }) => {
+		await ready(page, '/?from=X-PTR&fromYear=1850&to=USD&amount=1');
+		await page.getByLabel('Amount in Portuguese real').fill('2 contos');
+		await page.getByLabel('Amount in Portuguese real').press('Enter');
+		await expect(page.getByText('2 contos = 2,000$000', { exact: false })).toBeVisible();
+		await expect(page.getByLabel('Amount in US Dollar')).not.toHaveValue('');
+		if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+	});
+
 	test('reads guineas at the year’s value, with its source and tier', async ({ page }) => {
 		await ready(page, '/?from=GBP&fromYear=1700&to=GBP&toYear=1800&amount=1');
 		const pounds = page.getByLabel('Amount in British Pound').first();

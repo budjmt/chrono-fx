@@ -214,6 +214,20 @@ describe('named multiples (multiples.ts)', () => {
 		// 3 l. 6 s. from 1689: Shaw's "3 livres b sols" (R-073).
 		expect(at('X-XLT', 'écu', 1690)?.value).toBeCloseTo(3.3);
 		expect(at('X-XLT', 'écu', 1780)?.value).toBe(6);
+		// The pistole, about 10 livres while the louis d'or was (R-075).
+		expect(at('X-XLT', 'pistole', 1660)).toMatchObject({ value: 10, tier: 'D' });
+		expect(at('X-XLT', 'pistole', 1700)).toBeUndefined();
+		// Venice's ducat of account and coins in lire (R-075).
+		expect(at('X-XVL', 'ducat of account', 1500)?.value).toBeCloseTo(6.2);
+		expect(at('X-XVL', 'ducat of account', 1400)).toBeUndefined();
+		expect(at('X-XVL', 'zecchino', 1780)?.value).toBe(22);
+		expect(at('X-XVL', 'scudo', 1760)?.value).toBeCloseTo(12.4);
+		// Réis: the mil-réis, the conto and the gold escudo (R-075).
+		expect(at('X-PTR', 'conto', 1850)?.value).toBe(1_000_000);
+		expect(at('X-PTR', 'mil-réis', 1850)?.value).toBe(1000);
+		expect(at('X-PTR', 'gold escudo', 1800)?.value).toBe(1600);
+		expect(at('X-PTR', 'gold escudo', 1840)?.value).toBe(2000);
+		expect(at('X-BRS', 'gold escudo', 1840)?.value).toBe(2500);
 		// The pound Scots' merk and bawbee (R-040).
 		expect(at('X-GBS', 'merk', 1650)?.value).toBeCloseTo(2 / 3);
 		expect(at('X-GBS', 'bawbee', 1600)?.value).toBeCloseTo(6 / 240);
