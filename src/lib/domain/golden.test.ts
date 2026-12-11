@@ -1541,6 +1541,32 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(monme).toBeLessThan(75);
 	});
 
+	it('weighs the akçe by its silver, after Malanima, 1450–1687 (R-041)', () => {
+		const grams = (year: number) => amount(run(1, 'X-OTA', year, 'XAG', year, 'cti')) * OZ;
+		near(grams(1455), 0.85, 1e-3);
+		near(grams(1500), 0.68, 1e-3);
+		near(grams(1600), 0.29, 1e-3);
+		// Between the points, geometric: 1650 is halfway from 0.29 g to 0.13 g.
+		near(grams(1650), Math.sqrt(0.29 * 0.13), 1e-3);
+		expect(run(1, 'X-OTA', 1455, 'XAG', 1455, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-OTA', 1650, 'XAG', 1650, 'cti')).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-OTA', 1400, 'XAG', 1400, 'cti').ok).toBe(false);
+		expect(run(1000, 'X-OTA', 1500, 'USD', 2020, 'metal').ok).toBe(true);
+	});
+
+	it('gives the kuruş 120 akçe of silver before its rates, and links the two for reading (R-041)', () => {
+		const grams = (year: number) => amount(run(1, 'X-OTK', year, 'XAG', year, 'cti')) * OZ;
+		near(grams(1700), 120 * 0.13, 1e-3);
+		expect(run(1, 'X-OTK', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-OTK', 1750, 'XAG', 1750, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		// 120 akçe of 1687 weigh about a kuruş of 1700: the two lines meet.
+		const akce = amount(run(120, 'X-OTA', 1687, 'XAG', 1687, 'cti')) * OZ;
+		expect(akce / (120 * 0.13)).toBeGreaterThan(1);
+		expect(akce / (120 * 0.13)).toBeLessThan(1.15);
+		const l = history.lineage.find((x) => x.from === 'X-OTA' && x.to === 'X-OTK')!;
+		expect(l).toMatchObject({ ratio: 120, date: '1688', informational: true });
+	});
+
 	it('shows the mon and its 1871 rate to the yen, but converts nothing (R-038)', () => {
 		const l = history.lineage.find((x) => x.from === 'X-JPC' && x.to === 'JPY')!;
 		expect(l).toMatchObject({ ratio: 1000, date: '1871-06-27', informational: true });

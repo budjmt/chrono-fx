@@ -1038,6 +1038,19 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   silver by period and Istanbul prices from 1469 (Pamuk): sources, licences, quotes.
 - **Acceptance:** S1–S5.
 - **Partial handoff:** [Verification and decisions](investigations/R-041-ottoman-akce/HANDOFF.md).
+- **Integrated in part 2026-12-11 by Claude Code** (commit `R-041: …`), from open sources in place of the
+  check-only ones:
+  - The akçe (`X-OTA`, 1327–1687): Turkish Wikipedia gives Orhan's akçe struck at Bursa in 1327 and the end of
+    the akçe as a coin in 1687, when it became a unit of account only.
+  - Its silver from English Wikipedia's table after Malanima (2009, p. 198): 0.85 g in 1450–60, 0.68 g in
+    1490–1500, 0.29 g in 1600, 0.13 g in 1700, tier C, interpolated between (E). Karaman–Pamuk (check only)
+    agrees at the points but swings between them (0.117 g in 1624, 0.279 g in 1625); before 1450 there is nothing.
+  - The kuruş (`X-OTK`) before its rates from 1794: **derived** 120 × the akçe's silver in 1700 (15.6 g) and 1800
+    (5.76 g), tier D, interpolated between (E). 1688–1699 stay without a value.
+  - A link from the akçe to the kuruş at 120, for reading only, as the handoff advised: the 120 was fixed by Kara
+    Mustafa Pasha after the kuruş had passed at 80 akçe (Turkish Wikipedia), so the two convert by silver.
+  - **Still open:** Istanbul prices for the akçe (GPIH's workbook, rights unverified; Pamuk 2004 check only), and
+    an open yearly silver series to replace the interpolation.
 
 <a id="r-042"></a>
 

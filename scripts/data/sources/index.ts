@@ -868,6 +868,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'enwiki-akce': {
+		id: 'enwiki-akce',
+		name: 'Wikipedia — Akçe (its silver by period, after Malanima 2009, p. 198)',
+		url: 'https://en.wikipedia.org/wiki/Ak%C3%A7e',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Akçe',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Ak%C3%A7e',
+			retrieved: '2026-12-11'
+		}
+	},
 	'jawiki-koban': {
 		id: 'jawiki-koban',
 		name: 'Wikipedia (Japanese) — Koban, 小判 (its issues, 1601–1860)',

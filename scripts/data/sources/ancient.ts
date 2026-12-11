@@ -383,6 +383,31 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Momme (unit)'
 	},
 	{
+		id: 'X-OTA',
+		name: 'Ottoman akçe',
+		aliases: [
+			'akçe',
+			'akce',
+			'akche',
+			'akça',
+			'aqcha',
+			'asper',
+			'aspers',
+			'Ottoman Empire',
+			'Turkey'
+		],
+		minorUnits: 2,
+		issuers: ['TR'],
+		region: 'asia',
+		// From Orhan's akçe struck at Bursa in 1327 until 1687, when coins were struck in kuruş and
+		// the akçe became a unit of account only (AKCE_LIFE, R-041).
+		validFrom: 1327,
+		validTo: 1687,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Akçe'
+	},
+	{
 		id: 'X-JPC',
 		name: 'Japanese mon',
 		aliases: ['mon', '文', 'kan', '貫', 'Kan’ei Tsūhō', 'Kan-ei Tsuho', 'zeni', 'Japanese cash'],
@@ -1983,6 +2008,54 @@ const MONME_STANDARDS: Standard[] = [
 	chogin([1837, 1858], 'Tenpō', 26, '（天保8年11月（1837年）、182,108貫、26%）'),
 	chogin([1859, 1868], 'Ansei', [13, 14], '（安政6年12月（1859年）、102,907貫、13%')
 ];
+/**
+ * The Ottoman akçe by its silver, from Wikipedia's table after Malanima (2009, p. 198), each figure
+ * for its years or year; between them the app interpolates (E). Karaman and Pamuk's yearly table
+ * (2016, p. 240) may only be used as a check (R-041): it agrees at the points (0.342 g in 1586,
+ * 0.279 g in 1625, 0.130 g in 1690) but swings between them (0.117 g in 1624). The 1700 figure,
+ * after the akçe's last year, carries the line through to 1687.
+ */
+const AKCE = (quote: string | string[]) => doc('enwiki-akce', quote);
+const AKCE_TABLE = 'Silver content and index in an Ottoman akçe.';
+const akce = (years: [Year, Year], grams: number, row: string): Standard => ({
+	years,
+	grams,
+	tier: 'C',
+	how: `The akçe held ${grams} g of silver in ${years[0] === years[1] ? years[0] : `${years[0]}–${String(years[1]).slice(-2)}`}, after Malanima.`,
+	cites: [AKCE([AKCE_TABLE, row])],
+	source: 'enwiki-akce'
+});
+const AKCE_STANDARDS: Standard[] = [
+	akce([1450, 1460], 0.85, '1450–60 0.85 100'),
+	akce([1490, 1500], 0.68, '1490–1500 0.68 80'),
+	akce([1600, 1600], 0.29, '1600 0.29 34'),
+	akce([1700, 1700], 0.13, '1700 0.13 15')
+];
+/** The akçe's first and last years (Turkish Wikipedia). */
+export const AKCE_LIFE = doc('trwiki-akce', [
+	"Bu akçe 1327 (H. 727) tarihinde Bursa'da bastırılmıştır.",
+	"1687'de Osmanlı para sistemindeki akçe birimi kaldırılıp paralar, kuruş usulüne göre basıldı.",
+	'Bu tarihten sonra akçe adıyla para basılmayıp, sadece hesaplarda kullanılan bir birim haline geldi.',
+	'kuruş 80, altın 160 akçeye indi.',
+	'Sadrâzam Merzifonlu Kara Mustafa Paşa, kuruşu 120 akçe, esedîyi 110, parayı 3 akçe değerlerinde sabit tutup'
+]);
+/**
+ * The kuruş of 120 akçe (X-OTK), before its yearly rates from 1794: 120 times the akçe's silver in
+ * 1700 and 1800 (derived, D), the accounting akçe of the time.
+ */
+const KURUS_STANDARDS: Standard[] = (
+	[
+		[1700, 0.13, '1700 0.13 15'],
+		[1800, 0.048, '1800 0.048 6']
+	] as const
+).map(([year, grams, row]) => ({
+	years: [year, year],
+	grams: 120 * grams,
+	tier: 'D',
+	how: `The kuruş of 120 akçe, at ${grams} g of silver to the akçe in ${year} (after Malanima): derived, 120 × ${grams} = ${+(120 * grams).toFixed(2)} g.`,
+	cites: [AKCE([AKCE_TABLE, row, 'One-Hundred and twenty akçes equalled one kuruş.'])],
+	source: 'enwiki-akce'
+}));
 const SPANISH = (quote: string) => wiki('Spanish dollar', quote);
 const SPDOLLAR_STANDARDS: Standard[] = [
 	{
@@ -2614,6 +2687,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XVD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
 	{ id: 'X-JPR', hub: 'XAU', reach: REACH, anchors: anchorsOf(RYO_STANDARDS) },
 	{ id: 'X-JPM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MONME_STANDARDS) },
+	{ id: 'X-OTA', hub: 'XAG', reach: REACH, anchors: anchorsOf(AKCE_STANDARDS) },
+	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{
 		id: 'X-XVL',
@@ -2670,6 +2745,7 @@ export const ANCIENT_CITES = [
 	...TALENT_CITES.map((cite) => ({ label: 'ANCIENT X-XRD after 301 (a talent)', cite })),
 	{ label: 'ANCIENT X-XWG 301 (the Edict)', cite: EDICT_WAGE_CITE },
 	{ label: 'ANCIENT X-XFD', cite: DEVROEY_SPAN },
+	{ label: 'ANCIENT X-OTA 1327–1687', cite: AKCE_LIFE },
 	...WAILLY_CITES.map((cite) => ({ label: 'ANCIENT X-XLT (Wailly)', cite })),
 	...DENIER_STANDARDS.flatMap((s) =>
 		s.cites.map((cite) => ({ label: `ANCIENT X-XFD ${s.years.join('–')}`, cite }))
@@ -2688,6 +2764,8 @@ export const ANCIENT_CITES = [
 		...DUCAT_STANDARDS,
 		...RYO_STANDARDS,
 		...MONME_STANDARDS,
+		...AKCE_STANDARDS,
+		...KURUS_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,
 		...EARLY_VENLIRA,

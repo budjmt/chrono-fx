@@ -251,6 +251,12 @@ export const CONTEXT: Record<
 		context:
 			'The guilder’s first figure: the gulden of 1434, 20 stuivers, at 32.6 g of silver, within 0.6% of the 32.4 g Allen and Unger’s data gives from 1450; the years between are estimated.'
 	},
+	'enwiki-akce': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Ottoman akçe by its silver, from Wikipedia’s table after Malanima (2009, p. 198): 0.85 g in 1450–60, 0.68 g in 1490–1500, 0.29 g in 1600 and 0.13 g in 1700, with the years between interpolated (E). The kuruş of 120 akçe from 1688 is taken at 120 times the akçe’s silver in 1700 and 1800 (derived, D). Karaman and Pamuk’s yearly table, which may only be used as a check, agrees (0.342 g in 1586, 0.279 g in 1625, 0.130 g in 1690) but shows swings between the points that interpolation smooths away.'
+	},
 	'jawiki-koban': {
 		group: 'fx',
 		tier: 'C',

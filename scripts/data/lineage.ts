@@ -41,6 +41,8 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.'
 	],
 	['Solidus (coin)', 'the solidus was worth 275,000 increasingly debased denarii'],
+	['Akçe', 'One-Hundred and twenty akçes equalled one kuruş.'],
+	['Akçe', 'Later after 1687 the kuruş became the main unit of account, replacing the akçe.'],
 	['Hyperpyron', 'introduced a new gold coin, the hyperpyron'],
 	['Venetian lira', 'Gold Zecchino (or sequin, ducat; also in multiples): 22 lire'],
 	['Venetian lira', 'with the latter valued at 0.5116 Italian lira'],
@@ -974,6 +976,11 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Ryō (Japanese coin)', '2026-12-10'),
 		informational: true,
 		note: 'The yen replaced the ryō by name, for accounts: “On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.” Old coins were exchanged for the new by the gold and silver in each (Japanese Wikipedia, “Koban” (小判): “それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された”), so the app converts the ryō by the gold in its koban, not through this link.'
+	}),
+	link('X-OTA', 'X-OTK', '1688', 120, 'C', {
+		...WIKI('Akçe', '2026-12-11'),
+		informational: true,
+		note: 'The kuruş took over as the unit of account: “Later after 1687 the kuruş became the main unit of account, replacing the akçe.” and “One-Hundred and twenty akçes equalled one kuruş.” The 120 was a reckoning, fixed by the grand vizier Kara Mustafa Pasha after the kuruş had passed at 80 akçe (Turkish Wikipedia, “Akçe”: “Sadrâzam Merzifonlu Kara Mustafa Paşa, kuruşu 120 akçe, esedîyi 110, parayı 3 akçe değerlerinde sabit tutup”), so the app converts both by their silver, not through this link (R-041).'
 	}),
 	link('X-JPC', 'JPY', '1871-06-27', 1000, 'C', {
 		...WIKI('Japanese mon (currency)', '2026-12-10'),

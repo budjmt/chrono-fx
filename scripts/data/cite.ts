@@ -155,6 +155,19 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ja.wikipedia.org/w/index.php?title=%E4%B8%81%E9%8A%80&action=render',
 		html: true
 	},
+	// The akçe's silver by period (after Malanima 2009, p. 198), and its first and last years (R-041).
+	'enwiki-akce': {
+		citation: 'Wikipedia, “Akçe”',
+		url: 'https://en.wikipedia.org/wiki/Ak%C3%A7e',
+		text: 'https://en.wikipedia.org/w/index.php?title=Ak%C3%A7e&action=render',
+		html: true
+	},
+	'trwiki-akce': {
+		citation: 'Wikipedia (Türkçe), “Akçe”',
+		url: 'https://tr.wikipedia.org/wiki/Ak%C3%A7e',
+		text: 'https://tr.wikipedia.org/w/index.php?title=Ak%C3%A7e&action=render',
+		html: true
+	},
 	'dewiki-rheinischer-gulden': {
 		citation: 'Wikipedia (Deutsch), „Rheinischer Gulden“',
 		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',
