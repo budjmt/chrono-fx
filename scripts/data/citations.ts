@@ -28,6 +28,7 @@ import { SILVER_CITES } from './sources/us-mint.js';
 import { CITED_SUBUNITS } from './subunits.js';
 import { UN_FILLS } from './sources/un-ama.js';
 import { REINHART_FX_CITES } from './sources/reinhart-fx.js';
+import { SPAIN_WEIGHTED_CITES } from './sources/spain.js';
 import { UNUSED_CITES } from './sources/unused.js';
 import {
 	ARTICLES,
@@ -114,6 +115,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		{ label: 'ALLEN-UNGER florin gold (Florence ratio)', cite: FLORIN_GOLD_CITE },
 		...DINAR_DIRHAM_CITES.map((cite, i) => ({ label: `MMIE dinar and dirham ${i}`, cite })),
 		...REINHART_FX_CITES(),
+		...SPAIN_WEIGHTED_CITES,
 		...UNUSED_CITES,
 		...FX_BASIS.map((x) => ({ label: `FX_BASIS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UN_FILLS.flatMap((x) =>

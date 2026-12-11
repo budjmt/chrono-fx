@@ -2266,18 +2266,6 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			cite: TAIWAN_MULTIPLE_RATES
 		},
 		{
-			// R-002: the IEME's official dollar rate, 10.95, while a black market grew. 1949 is a
-			// Reinhart fill with its own note (sources/reinhart-fx.ts).
-			ids: ['ESP'],
-			from: 1946,
-			to: 1948,
-			cite: book(
-				'bde-estudios-66',
-				66,
-				'la existencia de un tipo de cambio sobrevalorado, unida al férreo sistema de restricciones cambiarias, dio lugar a la aparición de un mercado negro o paralelo'
-			)
-		},
-		{
 			ids: ['ARS'],
 			from: 2012,
 			to: 2015,

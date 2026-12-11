@@ -519,6 +519,27 @@ figure is the mean of the year's four quarters, 1974–2025, tier B, in `sources
 index before. The workbook is BIFF8 (`.xls`); no reader is installed, so it was read with a short standard-library
 parser.
 
+### Spain's weighted official rate, 1939–58 (2026-12-11, R-070)
+
+Replaces the 2026-12-09 pass below. Spain's peseta per dollar for 1939–1958 is now series 26b of Martínez-Ruiz and
+Nogues-Marco (2014), _Estudios de Historia Económica_ 66, appendix A.4, p. 115: the official rate "ponderado", after
+Martínez-Ruiz (2003), cuadro 1.14, p. 59 (appendix A.1, p. 109). It weights the official rates in force by the basic
+balance of payments, so it is the nearest thing to the rate trade paid. Tier B (a reconstruction), in
+`sources/spain.ts`, source `bde-weighted-fx`, ahead of the Fed, the IMF, the BIS and Clio Infra. Each year's note
+gives the single official rate (26a: 10.95 from 1941 to 1956) and the Tangier black market (26c: up to 52.52 in
+1950). The user chose it on 2026-12-11.
+
+- **What it replaced:** Clio Infra 1939–45 (B and C), the Fed's 10.95 for 1946–48 (C under `EXCHANGE_CONTROLS`, now
+  removed), Reinhart and Rogoff's 30.385 for 1949 (removed), the IMF's 38.95–39.80 for 1950–56 and the BIS for
+  1957–58 (C). What the IMF's figures measured was never settled.
+- **1959 on** is unchanged: the rates were unified (26a = 26b = 51.07), and the BIS's 51.00 and the World Bank's
+  60.00 follow.
+- **The Banco de España's workbook** `SH_TC_Peseta.xlsx` ("Tipos de cambio de la peseta frente al franco francés, la
+  libra esterlina y el dólar estadounidense (1880-1998)", July 2021) carries 26a and 26c, not 26b. Licence: CC BY 4.0
+  (the repository record's `DC.rights`). The repository rejects scripts; the copy read is the Internet Archive's
+  (snapshot 2025-01-18).
+- Andorra's peseta follows at par.
+
 ### Changeover dates from laws and central banks (2026-12-10, R-005)
 
 Seven lineage links cite the instrument or central-bank record that dates them, through `OFFICIAL` in `lineage.ts`;

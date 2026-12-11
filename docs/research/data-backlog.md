@@ -169,7 +169,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
     for the end of 1948, so the value stands; what is doubtful is the A. 1949 is theirs (30.4), so the series jumps there.
     **Done in part (2026-12-09, R-002):** 1946–48 rated C, quoting the Banco de España; 1949's note says 30.385
     isn't the official rate (10.95 in the Bank's series 26a; 14.89 weighted). Still open: what to use for 1949 and
-    the IMF's 1950–58 figures, which aren't series 26a either ([R-070](BACKLOG.md#r-070); R-002 closed 2026-12-11).
+    the IMF's 1950–58 figures, which aren't series 26a either **Settled (2026-12-11, R-070):** 1939–58 now use the Banco de España study's weighted official rate (series 26b), at B.
   - **Czechoslovakia and North Korea at 1970:** the official rates to 1969 (7.20 and 1.20) meet the UN's from 1970 (27 and
     2.57), though the official ones hadn't changed by January 1970. The notes say so. **Settled (2026-12-09, R-010):**
     the UN's Czechoslovak figures are the commercial rate in every year 1970–89 (World Bank table 3.5), and North

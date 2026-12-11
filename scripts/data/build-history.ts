@@ -131,6 +131,7 @@ import { germanYearbookFx } from './sources/german-yearbooks.js';
 import { reinhartFx } from './sources/reinhart-fx.js';
 import { unAmaFx } from './sources/un-ama.js';
 import { bcbFx } from './sources/bcb-fx.js';
+import { spainWeightedFx } from './sources/spain.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
@@ -170,6 +171,7 @@ const SHORT: Record<string, string> = {
 	'clio-fx': 'Clio Infra',
 	'clio-gbp': 'Clio Infra',
 	'fed-bms-1941-1970': 'The Federal Reserve',
+	'bde-weighted-fx': 'Martínez-Ruiz and Nogues-Marco (Banco de España)',
 	'fed-bms-1914-1941': 'The Federal Reserve',
 	'pwt-xr': 'the Penn World Table',
 	'dgbas-cpi': 'Taiwan’s statistics office',
@@ -1536,6 +1538,9 @@ async function main() {
 			note: o.cites ? `${o.note} ${o.cites.map(citeText).join(' ')}` : o.note
 		});
 	}
+	// Spain's weighted official rate under the multiple-rate system, 1939–1958 (sources/spain.ts).
+	for (const { year, ...r } of spainWeightedFx())
+		addFx('ESP', year, { ...r, source: 'bde-weighted-fx', priority: 0.9, area: 'ES' });
 	// Brazil's central bank, where the IMF's series is 19% too high (sources/bcb-fx.ts).
 	for (const { id, year, value } of await bcbFx())
 		addFx(id, year, { value, source: 'bcb-fx', tier: 'A', priority: 0.9, area: 'bcb' });

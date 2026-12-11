@@ -107,7 +107,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-067](#r-067) | A price index for the silver monme, 1741–1871                                    | P2  | done       | Claude Code |                                              |
 | [R-068](#r-068) | Japan's prices 1818–1870: rice alone, or a basket                                | P2  | done       | Claude Code |                                              |
 | [R-069](#r-069) | Malta's pound and lira: catalog years against the 1972 changeover                | P3  | open       |             |                                              |
-| [R-070](#r-070) | Spain 1949–58: what the IMF's figures measure; the Bank of Spain workbook        | P2  | open       |             |                                              |
+| [R-070](#r-070) | Spain 1949–58: what the IMF's figures measure; the Bank of Spain workbook        | P2  | done       | Claude Code |                                              |
 
 Next free ID: **R-071**.
 
@@ -1401,7 +1401,7 @@ Económica_ 66, appendix A.4 (p. 115), has the official rate (series 26a) at 10.
 - **Scope:** In: ESP and Andorra's peseta, 1939–1959. Out: other years.
 - **Acceptance:** S1–S5; each year's value and tier proposed with a quote; the workbook's licence recorded.
 
-**Researched 2026-12-11 by Claude Code; waiting on the user's choice.**
+**Done 2026-12-11 by Claude Code** (commit `R-070: …`): the user chose 26b at B for 1939–1958; see m0-data-sources.md, "Spain's weighted official rate, 1939–58". The research:
 
 - **The workbook**, `SH_TC_Peseta.xlsx` (Banco de España, July 2021, 19 series): the repository rejects scripts, so
   it was taken from the Internet Archive's copy of the record (snapshot 2025-01-18,

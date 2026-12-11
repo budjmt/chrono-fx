@@ -106,14 +106,6 @@ const FILLS: Fill[] = [
 		parallel: true,
 		note: `${FREE} The official one stayed at 5,000 drachmas to the dollar while the market’s rose to three times that.`
 	},
-	// R-002: not Spain's official rate, which the Banco de España has at 10.95 throughout.
-	{
-		area: 'ES',
-		id: 'ESP',
-		years: [1949, 1949],
-		what: 'The average of monthly figures that Reinhart and Rogoff’s workbook calls the official rate. It isn’t: the Banco de España has the official rate at 10.95 all year, and its weighted official rate, for what was paid at the several rates then in use, at 14.89. Treat it as a rough guide.',
-		cite: book('bde-estudios-66', 115, '1949 4,00 1.674,1 59.785 10,9500 14,8863 40,2700')
-	},
 	{ area: 'VE', id: 'VEB', years: [1950, 1959], tier: 'B' },
 	{ area: 'DO', id: 'DOP', years: [1947, 1947], tier: 'B' },
 	{ area: 'NI', id: 'X-NIR', years: [1946, 1987] },

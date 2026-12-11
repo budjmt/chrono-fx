@@ -673,6 +673,12 @@ export const CONTEXT: Record<
 		context:
 			'Confirms a dual, multiple or parallel exchange market in a year before an official rate is rated C for a parallel premium (Reinhart and Rogoff).'
 	},
+	'bde-weighted-fx': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Spain’s peseta per dollar for 1939–1958, when trade went through several official rates: the official rates weighted by the basic balance of payments (series 26b). The single official rate stood at 10.95 from 1941 to 1956, and the black market in Tangier was up to five times higher; each year’s note gives both.'
+	},
 	'fed-bms-1941-1970': {
 		group: 'fx',
 		tier: 'A',

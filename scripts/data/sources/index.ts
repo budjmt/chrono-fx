@@ -1678,6 +1678,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1914-1941-38'
 		}
 	},
+	'bde-weighted-fx': {
+		id: 'bde-weighted-fx',
+		name: 'Martínez-Ruiz and Nogues-Marco, Crisis cambiarias y políticas de intervención en España, 1880-1975 (Banco de España, 2014), appendix A.4, series 26b',
+		url: 'https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf',
+		license:
+			'Banco de España publication; figures cited with attribution (its dataset edition is CC BY 4.0)',
+		ref: {
+			type: 'book',
+			author: 'Martínez-Ruiz, E., & Nogues-Marco, P.',
+			date: '2014',
+			title: 'Crisis cambiarias y políticas de intervención en España, 1880-1975',
+			detail: 'Estudios de Historia Económica 66, appendix A.4, p. 115',
+			container: 'Banco de España',
+			url: 'https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf'
+		}
+	},
 	'fed-bms-1941-1970': {
 		id: 'fed-bms-1941-1970',
 		name: 'Federal Reserve, Banking and Monetary Statistics 1941–1970 (published 1976), table 15.24',

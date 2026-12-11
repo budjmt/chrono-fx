@@ -2352,27 +2352,38 @@ describe('golden: Albania and Bulgaria after the war (R-014, 2026-12-09)', () =>
 	});
 });
 
-describe('golden: Spain under exchange control, 1946–49 (R-002, 2026-12-09)', () => {
+describe('golden: Spain’s weighted official rate, 1939–58 (R-002, R-070, 2026-12-11)', () => {
 	const at = (y: number) => {
 		const s = history.fx['ESP']!;
 		const seg = s.segments.find(([from, to]) => from <= y && y <= to)!;
-		return { value: s.values[y - s.start], tier: seg[3], note: history.notes?.[seg[4]!] ?? '' };
+		return {
+			value: s.values[y - s.start],
+			source: history.sources[seg[2]]!.id,
+			tier: seg[3],
+			note: history.notes?.[seg[4]!] ?? ''
+		};
 	};
-	it('rates 1946–48’s official 10.95 C, citing the Banco de España', () => {
-		for (const y of [1946, 1947, 1948]) {
+	it('takes series 26b, at B, with the official and Tangier rates in the note', () => {
+		for (const [y, v] of [
+			[1939, 11.69],
+			[1946, 11.1048],
+			[1949, 14.8863],
+			[1950, 19.5762],
+			[1956, 35.2795],
+			[1958, 44.7467]
+		] as const) {
 			const p = at(y);
-			expect(p.value).toBe(10.95);
-			expect(p.tier).toBe('C');
-			expect(p.note).toMatch(/exchange controls.*Banco de España/);
+			expect(p.value, `${y}`).toBe(v);
+			expect(p.source).toBe('bde-weighted-fx');
+			expect(p.tier).toBe('B');
 		}
-		expect(at(1945).tier).toBe('C');
+		expect(at(1950).note).toMatch(/official rate was 10\.95; the black market in Tangier, 52\.52/);
+		expect(at(1959).source).toBe('bis-fx');
+		expect(at(1960).value).toBe(60);
 	});
-	it('says 1949’s figure is not the official rate', () => {
-		const p = at(1949);
-		expect(p.value).toBe(30.385);
-		expect(p.note).toMatch(
-			/^The average of monthly figures that Reinhart and Rogoff’s workbook calls/
-		);
+	it('carries Andorra’s peseta with it', () => {
+		const s = history.fx['ADP']!;
+		expect(s.values[1949 - s.start]).toBe(14.8863);
 	});
 });
 
