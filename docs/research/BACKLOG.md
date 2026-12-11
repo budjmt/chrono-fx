@@ -1767,7 +1767,9 @@ P3 · Suited to: Codex · Origin: R-071
   - the pistole at about 10 livres (D): its source gives no years, so it is taken for 1641–85, when three écus
     were 9 livres and the louis d'or of nearly the pistole's weight stood at 10.
 - **Still open:** the Ottoman kese (no source found in English or Turkish Wikipedia); Brazil's gold escudo after
-  1846; the escudo before 1642.
+  1846; the escudo before 1642. Wikipedia's "Spanish escudo" says it "was initially worth 16 reales", but the
+  escudo is usually said to have been introduced at 350 maravedís (about 10 reales) and raised in steps; neither is
+  used until a quotable source with dates is found (2026-12-11).
 - **Mexico's escudo, 2026-12-11:** 2 pesos for 1822–1862, C (Wikipedia, "Mexican peso": "15 or 16 silver reales were
   worth a gold escudo"; Mexico "retained the peso of eight reales until 1863"; "the gold peso or half escudo").
   After 1863 the gold peso rose against the silver one, so later years have no value.
