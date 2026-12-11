@@ -109,6 +109,20 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.libyaherald.com/2016/10/libyan-economy-is-near-collapse-world-bank/',
 		html: true
 	},
+	// R-005: Decree-Law 2,283 of 1986, which created the cruzado, and the Senate's record of its publication.
+	'br-dl-2283-1986': {
+		citation:
+			'Decreto-Lei nº 2.283, de 27 de fevereiro de 1986 (Senado Federal, texto da publicação original)',
+		url: 'https://legis.senado.leg.br/norma/527179/publicacao/15709750',
+		text: 'https://legis.senado.leg.br/norma/527179/publicacao/15709750',
+		html: true
+	},
+	'br-dl-2283-1986-record': {
+		citation: 'Senado Federal, Decreto-Lei nº 2.283 de 27/02/1986 (record of the act)',
+		url: 'https://legis.senado.leg.br/norma/527179',
+		text: 'https://legis.senado.leg.br/norma/527179',
+		html: true
+	},
 	'kursna-yu': {
 		citation: 'Kursna Lista, “Yugoslav dinar exchange rates 1967–1999”',
 		url: 'https://www.kursna-lista.com/en/historical-serbian-dinar-rates',
@@ -510,6 +524,13 @@ export const BOOKS = {
 		citation: 'EBRD, Transition Report 2019–20, country assessment: Turkmenistan',
 		url: 'https://www.ebrd.com/documents/oce/transition-report-201920-turkmenistan.pdf',
 		file: '.cache/books/ebrd-tr-2019-tkm.pdf',
+		offset: 0
+	},
+	// R-005: the new zaïre's start date.
+	'iso-4217-67': {
+		citation: 'ISO 4217 Maintenance Agency, Amendment Number 67 (1993)',
+		url: 'https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_67.pdf',
+		file: '.cache/books/iso-4217-67.pdf',
 		offset: 0
 	},
 	'imf-cr-18-117': {

@@ -16,7 +16,7 @@
  * Verification notes: docs/research/m0-data-sources.md §"Lineage and redenominations".
  */
 import type { Currency, LineageLink, Reference, Source } from '../../src/lib/domain/types.js';
-import { book, BOOKS, doc, DOCS, type BookId, type Citation } from './cite.js';
+import { book, BOOKS, doc, DOCS, wiki, type BookId, type Citation } from './cite.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 
 /** The quotes behind the older money's links (in their notes), for the citation check. */
@@ -301,6 +301,24 @@ const CBN = {
  * (R-005). Each is checked against the document (LINEAGE_CITES, citations.ts).
  */
 export const LINEAGE_CITES: { label: string; cite: Citation }[] = [
+	// The day Decree-Law 2,283 was published, and so took effect (art. 44).
+	{
+		label: 'BRB → BRC (publication)',
+		cite: doc('br-dl-2283-1986-record', '28/02/1986] (p. 3085, col. 1)')
+	},
+	// R-005: ISO's notice of the new zaïre (Wikipedia gives the 3,000,000:1 ratio).
+	{
+		label: 'ZRZ → ZRN (date)',
+		cite: book('iso-4217-67', 1, 'The New Zaire is effective from October 22, 1993')
+	},
+	// R-005: the day and the ratio of Equatorial Guinea's entry into the franc zone.
+	{
+		label: 'GQE → XAF',
+		cite: wiki(
+			'Equatorial Guinean peseta',
+			'Equatorial Guinea entered the Franc Zone on 2 January 1985. The ekwele was replaced by the Central African franc (written Franco on these notes) at a rate of 1 franc = 4 bipkwele.'
+		)
+	},
 	// Quoted in the X-GHD → GHC note.
 	{
 		label: 'X-GHD → GHC (note)',
@@ -693,7 +711,17 @@ export const LINEAGE: LineageLink[] = [
 	link('BOL', 'BOP', '1963-01-01', 1000, 'B', WIKI('Bolivian peso')),
 	link('BOP', 'BOB', '1987-01-01', 1_000_000, 'B', WIKI('Bolivian boliviano')),
 	link('BRZ', 'BRB', '1967', 1000, 'B', WIKI('Brazilian cruzeiro (1967–1986)')),
-	link('BRB', 'BRC', '1986-02-28', 1000, 'B', WIKI('Brazilian cruzado')),
+	// R-005: in force on publication in the Diário Oficial of 28 February 1986 (the Senate's record).
+	link('BRB', 'BRC', '1986-02-28', 1000, 'A', {
+		...OFFICIAL(
+			'BRB → BRC',
+			doc('br-dl-2283-1986', [
+				'O cruzeiro corresponde a um milésimo do cruzado',
+				'Este decreto-lei entra em vigor na data de sua publicação'
+			])
+		),
+		note: 'Decree-Law 2,283 of 27 February 1986, in force on its publication in the Diário Oficial of 28 February'
+	}),
 	link('BRC', 'BRN', '1989-01-15', 1000, 'B', WIKI('Brazilian cruzado novo')),
 	link('BRN', 'BRE', '1990-03-16', 1, 'B', {
 		...WIKI('Brazilian cruzado novo'),
@@ -731,7 +759,7 @@ export const LINEAGE: LineageLink[] = [
 		note: 'At par, by the decree of 3 January 1986; the syli was demonetised on 28 January',
 		seeAlso: [ISO_LIST3('GNS, Syli, withdrawn 1986-02').ref]
 	}),
-	link('GQE', 'XAF', '1985-01-02', 4, 'B', WIKI('Equatorial Guinean ekwele')),
+	link('GQE', 'XAF', '1985-01-02', 4, 'B', WIKI('Equatorial Guinean peseta')),
 	link('GWP', 'XOF', '1997-05-02', 65, 'B', WIKI('Guinea-Bissau peso')),
 	link('GWE', 'GWP', '1975-02-28', 1, 'B', { ...WIKI('Guinea-Bissau peso'), note: 'At par' }),
 	link('HRD', 'HRK', '1994-05-30', 1000, 'B', WIKI('Croatian kuna')),
@@ -783,7 +811,10 @@ export const LINEAGE: LineageLink[] = [
 	link('UGS', 'UGX', '1987-05-18', 100, 'B', WIKI('Ugandan shilling')),
 	link('UYP', 'UYU', '1993-03-01', 1000, 'B', WIKI('Uruguayan peso')),
 	link('VNN', 'VND', '1985-09-14', 10, 'B', WIKI('Vietnamese đồng')),
-	link('ZRZ', 'ZRN', '1993-10-22', 3_000_000, 'B', WIKI('Zaire (currency)')),
+	link('ZRZ', 'ZRN', '1993-10-22', 3_000_000, 'B', {
+		...WIKI('Zaire (currency)'),
+		note: 'ISO 4217 Amendment 67: "The New Zaire is effective from October 22, 1993; the old Zaire will run in parallel for a month."'
+	}),
 	link('ZRN', 'CDF', '1998-06-30', 100_000, 'B', WIKI('Congolese franc')),
 	// R-024: the act's art. 5 exchanged notes at 100:1, art. 9 converted sums in laws at 100:3, and the
 	// Council of Ministers' instructions of 28 October 1950 (Monitor Polski A-117, items 1451–1452)
@@ -1059,7 +1090,8 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	// Central Africa (Wikipedia: Southern Rhodesian, Rhodesia and Nyasaland, Rhodesian, Zambian,
 	// Malawian pounds; Belgian Congo franc; zaire).
-	link('X-SRP', 'X-RNP', '1956-04-03', 1, 'B', WIKI('Rhodesia and Nyasaland pound')),
+	// R-005: the article's text gives only the year (its note table dates the first notes 3 April 1956).
+	link('X-SRP', 'X-RNP', '1956', 1, 'B', WIKI('Rhodesia and Nyasaland pound')),
 	{ ...link('X-RNP', 'X-RHP', '1964', 1, 'B', WIKI('Rhodesian pound')), primary: true },
 	link('X-RNP', 'X-ZMP', '1964-10-24', 1, 'B', WIKI('Zambian pound')),
 	link('X-RNP', 'X-MWP', '1964-07-06', 1, 'B', WIKI('Malawian pound')),

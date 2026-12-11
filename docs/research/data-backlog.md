@@ -71,12 +71,11 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 
 ## 4. Citations to strengthen
 
-| Item                        | Problem                                                                                                                                                                        | Better source                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `CSK→CZK`, `CSK→SKK` (1993) | Par only implied by overstamped notes.                                                                                                                                         | Czech National Bank; Slovak currency act 1993.                     |
-| `MGF→MGA` (2005)            | 5:1 only implied (a "5 francs (1 ariary)" coin).                                                                                                                               | Banque Centrale de Madagascar notice.                              |
-| ~12 lineage dates           | Exact day where the cited source gives only year or month (AON→AOR, ALK→ALL, GQE→XAF, BRB→BRC, X-SRP→X-RNP, both cedi links, X-DZF→DZD, MLF→XOF, X-BSP→BSD, ZRZ→ZRN, MTP→MTL). | A source for the day, or reduce the date to what the source gives. |
-| ISO amendments 106, 107     | The fax PDFs carry no year; 1999/2000 inferred from sequence.                                                                                                                  | ISO 4217 Maintenance Agency archive.                               |
+| Item                        | Problem                                                       | Better source                                  |
+| --------------------------- | ------------------------------------------------------------- | ---------------------------------------------- |
+| `CSK→CZK`, `CSK→SKK` (1993) | Par only implied by overstamped notes.                        | Czech National Bank; Slovak currency act 1993. |
+| `MGF→MGA` (2005)            | 5:1 only implied (a "5 francs (1 ariary)" coin).              | Banque Centrale de Madagascar notice.          |
+| ISO amendments 106, 107     | The fax PDFs carry no year; 1999/2000 inferred from sequence. | ISO 4217 Maintenance Agency archive.           |
 
 ## 5. Coverage gaps
 

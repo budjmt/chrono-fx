@@ -2482,6 +2482,21 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 		near(amount(run(100, 'ALK', 1965, 'ALL', 1965)), 10, 1e-9);
 		near(amount(run(100, 'X-DZF', 1964, 'DZD', 1964)), 100, 1e-9);
 	});
+
+	it('settles the remaining links: the cruzado from its decree, the others as their sources date them', () => {
+		for (const [from, to, date, tier] of [
+			['BRB', 'BRC', '1986-02-28', 'A'],
+			['ZRZ', 'ZRN', '1993-10-22', 'B'],
+			['GQE', 'XAF', '1985-01-02', 'B'],
+			['X-SRP', 'X-RNP', '1956', 'B'],
+			['MTP', 'MTL', '1972', 'B']
+		] as const)
+			expect(link(from, to)).toMatchObject({ date, tier });
+		expect(link('BRB', 'BRC').source).toBe('lineage-br-dl-2283-1986');
+		expect(link('ZRZ', 'ZRN').note).toMatch(/Amendment 67/);
+		expect(link('GQE', 'XAF').citation).toMatch(/Equatorial Guinean peseta/);
+		near(amount(run(1000, 'BRB', 1986, 'BRC', 1986)), 1, 1e-9);
+	});
 });
 
 describe('golden: Gibraltar’s retail prices (R-021, 2026-12-10)', () => {

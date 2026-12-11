@@ -42,7 +42,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | open       |             |                                              |
 | [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | done       | Claude Code |                                              |
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | open       |             |                                              |
-| [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | open       |             |                                              |
+| [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | done       | Claude Code |                                              |
 | [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | open       |             |                                              |
 | [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex       |                                              |
 | [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | open       |             |                                              |
@@ -106,8 +106,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-066](#r-066) | Gold and silver in 1797–1820                                                     | P2  | done       |             |                                              |
 | [R-067](#r-067) | A price index for the silver monme, 1741–1871                                    | P2  | done       | Claude Code |                                              |
 | [R-068](#r-068) | Japan's prices 1818–1870: rice alone, or a basket                                | P2  | done       | Claude Code |                                              |
+| [R-069](#r-069) | Malta's pound and lira: catalog years against the 1972 changeover                | P3  | open       |             |                                              |
 
-Next free ID: **R-069**.
+Next free ID: **R-070**.
 
 ---
 
@@ -267,7 +268,23 @@ them, each quote checked by `pnpm data:citations` (`LINEAGE_CITES`), and each do
 - GHC→GHS kept at 2007-07-01, B (Bank of Ghana Annual Report 2007 p. 7); the 3 July cash issue (p. 33) is in the note.
 - X-GHD→GHC kept at 1967-02-23 (Wikipedia), with the Bank of Ghana's 17 February quoted in the note.
 
-**Still open:** BRB→BRC (planalto.gov.br reset the connection), X-SRP→X-RNP (IMF 20/82: HTTP 403), ZRZ→ZRN (the
+**Done 2026-12-11 by Claude Code** (commit `R-005: …`). The five remaining links:
+
+- BRB→BRC 1986-02-28, now A: Decree-Law 2,283, art. 1 § 1 ("O cruzeiro corresponde a um milésimo do cruzado") and
+  art. 44 (in force "na data de sua publicação"), from the Senate's text of the original publication; the Senate's
+  record of the act gives the Diário Oficial of 28/02/1986, p. 3085.
+- ZRZ→ZRN kept at 1993-10-22, B: ISO 4217 Amendment 67, "The New Zaire is effective from October 22, 1993", is
+  checked and quoted in the note; the ratio stays on Wikipedia.
+- GQE→XAF kept at 1985-01-02, B: now cites Wikipedia's "Equatorial Guinean peseta", which gives the day and the 4:1
+  ratio ("Equatorial Guinea entered the Franc Zone on 2 January 1985").
+- X-SRP→X-RNP reduced from 1956-04-03 to 1956: the article's text gives only the year. The 3 April 1956 is the date
+  printed on the first notes (its banknote table and catalogues), not a sourced changeover day.
+- MTP→MTL kept at 1972, as its source gives it ("the currency of Malta from 1972"; decimalised in May 1972). The
+  catalog's 1968 boundary is moved to [R-069](#r-069). Albania's catalog start was settled on 2026-12-10 (1947).
+- Ghana's 1967 gazettes are not needed: the link cites Wikipedia's 23 February and quotes the Bank of Ghana's 17
+  February in the note.
+
+**Earlier notes:** BRB→BRC (planalto.gov.br reset the connection), X-SRP→X-RNP (IMF 20/82: HTTP 403), ZRZ→ZRN (the
 Banque du Zaïre report's URL now returns 404), MTP→MTL (Central Bank of Malta: HTTP 403) and GQE→XAF (the Le Monde
 reproduction wasn't read) are unchanged until their sources are read. The catalog starts MTL in 1968 and the
 lineage in 1972. Ghana's 1967 gazettes are still a manual download.
@@ -1340,6 +1357,21 @@ alternatives to the Kobe database (R-038, 2026-12-10)
     dollar and pound cases: only those that failed before changed; the yen's and the metal method's are unchanged.
   - **Not done:** the ryō is left without an economy, and the rice-or-basket question for 1818–1870 is R-068.
     Golden tests pin Kyoto 1800–1817 and 1741–1762, the 1820–1850 rice step, and the gap.
+
+<a id="r-069"></a>
+
+### R-069 · Malta's pound and lira: catalog years against the 1972 changeover
+
+P3 · Suited to: Claude Code · Origin: R-005
+
+The catalog ends MTP in 1968 and starts MTL in 1968, because the World Bank's official rate (WDI) starts under MTL in
+1968; the lineage link MTP→MTL is 1972, when Malta decimalised (Wikipedia, "Maltese lira": "from May 1972 it was
+decimalised"). The two were the same unit at par, so no conversion changes.
+
+- **Question:** Should the catalog boundary be 1972, with WDI's 1968–1971 rates moved to MTP, or should the link note
+  that the 1968–1971 rates are the pound's?
+- **Scope:** In: MTP and MTL's catalog years and their 1968–1971 rates. Out: anything else about Malta.
+- **Acceptance:** catalog and lineage agree, or the difference is explained in the note; data:validate passes.
 
 <a id="r-068"></a>
 
