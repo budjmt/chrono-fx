@@ -123,6 +123,12 @@ P1 · Suited to: Codex · Origin: [data-backlog, "UK prices"](data-backlog.md#uk
 
 Codex filed the [review handoff for the US and Canada CPI comparison](investigations/R-001-national-cpi/HANDOFF.md) on 2026-12-09.
 
+**Screened 2026-12-11 by Claude Code** ([note](investigations/R-001-national-cpi/2026-12-11-oecd-screen.md)): the
+World Bank's CPI against the OECD's national all-items CPI for the other 13 economies. Twelve agree to 0.16 points
+a year or less. India departs (a run over 0.5 points in 2017–2020; 3.9 points in 2019, the World Bank lower). Still
+open: India's index definitions (which series each source carries) and, for S1, the national offices' own series.
+No data changed.
+
 - **Question:** The UK's World Bank CPI ran 0.5–2.5 points a year above the ONS's over 1974–2001, and the app
   now uses the ONS. Do other major economies' World Bank series depart from their national offices' CPI the same
   way?
