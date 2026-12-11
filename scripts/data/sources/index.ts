@@ -1694,6 +1694,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf'
 		}
 	},
+	'michaely-fx': {
+		id: 'michaely-fx',
+		name: 'Michaely, Israel’s Foreign Exchange Rate System (Falk Institute, 1971), table 4-3, with the UN Statistical Yearbook 1955, table 146',
+		url: 'https://en.falk.huji.ac.il/sites/default/files/falk/files/foratesystem.pdf',
+		license: 'Falk Institute publication; figures cited with attribution',
+		ref: {
+			type: 'book',
+			author: 'Michaely, M.',
+			date: '1971',
+			title: 'Israel’s foreign exchange rate system',
+			detail: 'Table 4-3, p. 90',
+			container: 'Maurice Falk Institute for Economic Research in Israel',
+			url: 'https://en.falk.huji.ac.il/sites/default/files/falk/files/foratesystem.pdf'
+		}
+	},
 	'fed-bms-1941-1970': {
 		id: 'fed-bms-1941-1970',
 		name: 'Federal Reserve, Banking and Monetary Statistics 1941–1970 (published 1976), table 15.24',

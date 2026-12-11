@@ -679,6 +679,12 @@ export const CONTEXT: Record<
 		context:
 			'Spain’s peseta per dollar for 1939–1958, when trade went through several official rates: the official rates weighted by the basic balance of payments (series 26b). The single official rate stood at 10.95 from 1941 to 1956, and the black market in Tangier was up to five times higher; each year’s note gives both.'
 	},
+	'michaely-fx': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Israel’s pound per dollar for 1952–1955, when several formal rates were in force: Michaely’s exporter’s and importer’s rates, each weighted by the transactions at each rate, combined by the year’s exports and imports in dollars (UN Statistical Yearbook 1955).'
+	},
 	'fed-bms-1941-1970': {
 		group: 'fx',
 		tier: 'A',

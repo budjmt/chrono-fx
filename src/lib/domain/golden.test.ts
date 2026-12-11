@@ -2401,6 +2401,38 @@ describe('golden: Taiwan’s multiple rates, 1950–57 (R-011, 2026-12-09)', () 
 	});
 });
 
+describe('golden: France 1946–49 and Israel 1952–55 (R-011, 2026-12-11)', () => {
+	const at = (id: string, y: number) => {
+		const s = history.fx[id]!;
+		const seg = s.segments.find(([from, to]) => from <= y && y <= to)!;
+		return {
+			value: s.values[y - s.start],
+			source: history.sources[seg[2]]!.id,
+			tier: seg[3],
+			note: history.notes?.[seg[4]!] ?? ''
+		};
+	};
+	it('takes the Fed’s free franc for 1948–49 at B, with the official rate in the note', () => {
+		expect(at('X-FRR', 1947)).toMatchObject({ source: 'fed-bms-1941-1970', tier: 'A' });
+		near(at('X-FRR', 1948).value!, 100 / 0.324, 1e-6);
+		near(at('X-FRR', 1949).value!, 100 / 0.3017, 1e-6);
+		expect(at('X-FRR', 1949)).toMatchObject({ source: 'fed-bms-1941-1970', tier: 'B' });
+		expect(at('X-FRR', 1949).note).toMatch(/official rate averaged 0\.4671 cents/);
+	});
+	it('weights Israel’s exporter’s and importer’s formal rates by trade, at B', () => {
+		for (const [y, v] of [
+			[1952, 0.694972],
+			[1953, 0.888317],
+			[1954, 1.54261],
+			[1955, 1.8]
+		] as const) {
+			expect(at('ILP', y)).toMatchObject({ value: v, source: 'michaely-fx', tier: 'B' });
+		}
+		expect(at('ILP', 1953).note).toMatch(/importer's rate \(0\.83\) and the exporter's \(1\.163\)/);
+		expect(at('ILP', 1956).source).toBe('imf-fx');
+	});
+});
+
 describe('golden: Poland’s and Hungary’s controlled rates (R-003, 2026-12-10)', () => {
 	const at = (id: string, y: number) => {
 		const s = history.fx[id]!;

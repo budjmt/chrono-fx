@@ -426,7 +426,17 @@ World Bank's FE-11 (1959) p. 16 on the multiple-rate system of 1951–58. Values
 and $40.3551 in 1957. Open: 1958 (still B), the underlying Taiwanese rate schedules, and the Austria, France and
 Israel packets.
 
-**Researched 2026-12-11 by Claude Code; France and Israel wait on the user's choice.**
+**France and Israel integrated 2026-12-11 by Claude Code** (commit `R-011: …`), as the user chose:
+
+- **France 1946–49** from the Fed's table, 1948–49 at the free rate (308.6 and 331.5 francs to the dollar), rated
+  B, with the official rate in the note; 1946–47 at A (118.9, as before).
+- **Israel 1952–55** at Michaely's exporter's and importer's rates combined by the year's exports and imports in
+  dollars (UN Statistical Yearbook 1955, table 146, pp. 392–393; 1954 provisional), rated B. **Derived:**
+  (importer's × imports + exporter's × exports) ÷ (imports + exports) = 0.6950 (1952), 0.8883 (1953), 1.5426
+  (1954); 1955 is 1.800 for both. In `sources/israel.ts`.
+- **Still open:** Austria 1950, and Taiwan's 1958 and its rate schedules.
+
+The research behind them:
 
 - **France 1946–49:** the Federal Reserve's _Banking and Monetary Statistics 1941–1970_, table 15.24, p. 1038
   (`.cache/sources/BMS41-70_complete.pdf`, PDF p. 1033), in US cents per franc, annual averages. 1946 0.8409, 1947

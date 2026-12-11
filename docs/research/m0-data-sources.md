@@ -519,6 +519,20 @@ figure is the mean of the year's four quarters, 1974–2025, tier B, in `sources
 index before. The workbook is BIFF8 (`.xls`); no reader is installed, so it was read with a short standard-library
 parser.
 
+### France 1946–49 and Israel 1952–55 (2026-12-11, R-011)
+
+- **France:** the Federal Reserve's _Banking and Monetary Statistics 1941–1970_, table 15.24, p. 1038, added to
+  `sources/fed-bms.ts`. 1946–47 at A (0.8409 and 0.8407 cents, 118.9 francs, as Clio Infra had). For 1948–49 the
+  table gives an official and a free rate; the free rate is used (0.3240 and 0.3017 cents: 308.6 and 331.5 francs),
+  rated B, with the official rate (202.9 to 15 October 1948; 214.1 to 16 September 1949, then abolished) in the note.
+  It replaces Clio Infra's 199.6 and 237.0, which match neither. The user chose the free rate.
+- **Israel:** Michaely, _Israel's Foreign Exchange Rate System_ (Falk Institute, 1971), table 4-3, p. 90: the
+  formal rate for exporters and importers, each "weighted by the value of transactions carried out at each rate"
+  (1952–54), and 1.800 for both in 1955. Combined, as the user chose, by the year's imports and exports in dollars
+  from the UN _Statistical Yearbook 1955_, table 146, pp. 392–393 (Internet Archive copy; 1954 provisional; from
+  1950, excluding pipeline exports of crude petroleum). Rated B, in `sources/israel.ts`, source `michaely-fx`. It
+  replaces the IMF's 0.3596, 0.9989 and 1.80 (C) for 1952–54, and its 1.80 for 1955.
+
 ### Spain's weighted official rate, 1939–58 (2026-12-11, R-070)
 
 Replaces the 2026-12-09 pass below. Spain's peseta per dollar for 1939–1958 is now series 26b of Martínez-Ruiz and

@@ -132,6 +132,7 @@ import { reinhartFx } from './sources/reinhart-fx.js';
 import { unAmaFx } from './sources/un-ama.js';
 import { bcbFx } from './sources/bcb-fx.js';
 import { spainWeightedFx } from './sources/spain.js';
+import { israelFormalFx } from './sources/israel.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
@@ -172,6 +173,7 @@ const SHORT: Record<string, string> = {
 	'clio-gbp': 'Clio Infra',
 	'fed-bms-1941-1970': 'The Federal Reserve',
 	'bde-weighted-fx': 'Martínez-Ruiz and Nogues-Marco (Banco de España)',
+	'michaely-fx': 'Michaely (Falk Institute)',
 	'fed-bms-1914-1941': 'The Federal Reserve',
 	'pwt-xr': 'the Penn World Table',
 	'dgbas-cpi': 'Taiwan’s statistics office',
@@ -1541,6 +1543,9 @@ async function main() {
 	// Spain's weighted official rate under the multiple-rate system, 1939–1958 (sources/spain.ts).
 	for (const { year, ...r } of spainWeightedFx())
 		addFx('ESP', year, { ...r, source: 'bde-weighted-fx', priority: 0.9, area: 'ES' });
+	// Israel's formal rates weighted by transactions, 1952–1955 (sources/israel.ts).
+	for (const { year, ...r } of israelFormalFx())
+		addFx('ILP', year, { ...r, source: 'michaely-fx', priority: 0.9, area: 'IL' });
 	// Brazil's central bank, where the IMF's series is 19% too high (sources/bcb-fx.ts).
 	for (const { id, year, value } of await bcbFx())
 		addFx(id, year, { value, source: 'bcb-fx', tier: 'A', priority: 0.9, area: 'bcb' });

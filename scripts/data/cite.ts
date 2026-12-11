@@ -496,6 +496,20 @@ export const BOOKS = {
 		file: '.cache/books/bundesbank-metadata.pdf',
 		offset: 0
 	},
+	// R-011: Israel's formal rates weighted by transactions, and the trade values that combine them.
+	'michaely-1971': {
+		citation:
+			'Michaely, M. (1971). Israel’s Foreign Exchange Rate System. Maurice Falk Institute for Economic Research in Israel',
+		url: 'https://en.falk.huji.ac.il/sites/default/files/falk/files/foratesystem.pdf',
+		file: '.cache/books/michaely-1971.pdf',
+		offset: 20
+	},
+	'un-syb-1955': {
+		citation: 'United Nations (1955). Statistical Yearbook 1955',
+		url: 'https://archive.org/details/united-nations-statistical-yearbook_1955',
+		file: '.cache/books/un-syb-1955.pdf',
+		offset: 0
+	},
 	// Shanghai's gazetteer (R-039); cited by PDF page.
 	'shanghai-gazetteer': {
 		citation: '上海通志 (Shanghai Gazetteer), Shanghai Municipal People’s Government, chapter 16',

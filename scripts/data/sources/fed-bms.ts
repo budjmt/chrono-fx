@@ -6,7 +6,8 @@
  * Transcribed by hand from the page scans (FRASER), because the OCR layer misreads footnote
  * markers as digits. Mostly 1946–1949 are used: later years are covered by IMF, BIS and World Bank
  * data. Where the table gives official and free rates, the official rate is used, except where a
- * footnote shows the official rate was nominal (Italy 1946–47). LATER has two years the others get wrong.
+ * footnote shows the official rate was nominal (Italy 1946–47), and France 1948–49, where most
+ * trade went through the legal free market (R-011). LATER has two years the others get wrong.
  * Cross-checked against Clio Infra: most values agree within 0.1% (both derive from New York
  * quotations); see docs/research/m0-data-sources.md.
  */
@@ -80,6 +81,17 @@ const ROWS: Row[] = [
 		cents: [4.0501, 4.0273, 4.0183, 3.88],
 		notes: { 1946: 'Based on quotations beginning Feb. 5.' }
 	},
+	// R-011: the free rate for 1948–49, the legal market most trade went through by 1949 (the
+	// user's choice, 2026-12-11); the official rate is in the notes.
+	{
+		area: 'FR',
+		page: 1038,
+		cents: [0.8409, 0.8407, 0.324, 0.3017],
+		notes: {
+			1948: 'The free rate. The official rate averaged 0.4929 cents (202.9 francs to the dollar), “based on quotations through Oct. 15”.',
+			1949: 'The free rate. The official rate averaged 0.4671 cents (214.1 francs to the dollar), “based on quotations through Sept. 16; rate abolished thereafter”.'
+		}
+	},
 	{ area: 'ZA', page: 1044, cents: [400.5, 400.7386, 400.75, 366.6215] },
 	{
 		area: 'ES',
@@ -120,7 +132,7 @@ const LATER: { area: string; page: number; year: number; cents: number; note: st
 ];
 
 /** Years whose figure comes with a caveat strong enough to rate it B rather than A. */
-export const FED_WEAKER = new Set(['MX:1948', 'IT:1946', 'IT:1947']);
+export const FED_WEAKER = new Set(['MX:1948', 'IT:1946', 'IT:1947', 'FR:1948', 'FR:1949']);
 
 export function fedFx(): Obs[] {
 	const out: Obs[] = [];
