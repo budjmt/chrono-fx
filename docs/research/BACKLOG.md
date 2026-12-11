@@ -1767,7 +1767,9 @@ P3 · Suited to: Codex · Origin: R-071
   - the pistole at about 10 livres (D): its source gives no years, so it is taken for 1641–85, when three écus
     were 9 livres and the louis d'or of nearly the pistole's weight stood at 10.
 - **Still open:** the Ottoman kese (no source found in English or Turkish Wikipedia); Brazil's gold escudo after
-  1846; the moidore (4$800, undated in its source); the escudo before 1642; Mexico's escudos after 1821.
+  1846; the escudo before 1642; Mexico's escudos after 1821.
+- **The moidore, 2026-12-11:** 4$800 réis for 1688–1800, B (Wikipedia, "Moidore": "its real value was 20% higher
+  or 4,800 réis from 1688 to 1800"); the dates were found in the article's body.
 
 ## Ideas (post-v1)
 

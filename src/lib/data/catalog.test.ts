@@ -202,6 +202,11 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('GBP', 'guinea', undefined)).toMatchObject({ value: 1.05, tier: 'A' });
 		expect(at('AUD', 'guinea', undefined)?.value).toBe(2.1);
 	});
+	it('give the moidore at 4$800 réis, 1688–1800 (R-075)', () => {
+		expect(at('X-PTR', 'moidore', 1750)).toMatchObject({ value: 4800, tier: 'B' });
+		expect(at('X-PTR', 'moidore', 1687)).toBeUndefined();
+		expect(at('X-PTR', 'moidore', 1801)).toBeUndefined();
+	});
 	it('give the louis d’or and écu in livres tournois', () => {
 		expect(at('X-XLT', 'louis d’or', 1650)).toMatchObject({ value: 10, tier: 'B' });
 		expect(at('X-XLT', 'louis d’or', 1691)?.value).toBe(12.5);

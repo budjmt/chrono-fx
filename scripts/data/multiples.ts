@@ -678,6 +678,25 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 					)
 				}
 			]
+		},
+		{
+			// Struck at 4$000, current at a fifth more (R-075).
+			name: 'moidore',
+			plural: 'moidores',
+			also: ['moeda', 'moedas', 'moeda de ouro', 'lisbonine', 'lisbonines'],
+			values: [
+				{
+					from: 1688,
+					to: 1800,
+					value: 4800,
+					tier: 'B',
+					basis: 'the moidore of 4$000 face value, current at 4$800',
+					cite: wiki(
+						'Moidore',
+						'While the coin shows a face value of 4,000 réis, its real value was 20% higher or 4,800 réis from 1688 to 1800.'
+					)
+				}
+			]
 		}
 	],
 	'X-BRS': [
