@@ -95,7 +95,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | open       |             |                                              |
 | [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open       |             |                                              |
 | [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open       |             |                                              |
-| [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | open       |             |                                              |
+| [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | done       | Claude Code |                                              |
 | [R-059](#r-059) | How older money was written in accounts                                          | P3  | open       |             |                                              |
 | [R-060](#r-060) | Pictures: the drachma of 1944–53, union currencies                               | P3  | open       |             |                                              |
 | [R-061](#r-061) | Dates for era flags                                                              | P3  | open       |             |                                              |
@@ -1330,6 +1330,11 @@ P3 · Suited to: Codex · Origin: [data-backlog §3](data-backlog.md#3-curated-l
 - **Pounds done 2026-12-10 by Claude Code (R-071):** `PRE_DECIMAL` entries for `X-ZAP`, `X-JMP` and `SHP`,
   quoting their Wikipedia articles; Saint Helena's to 1970, as it used sterling ("Until 1976, St. Helena used
   sterling currency"). The former names remain.
+- **Done 2026-12-11 by Claude Code** (commit `R-058: …`): `FORMER_NAMES` gains Belgian Congo and Congo Free State
+  for CD, quoting "Democratic Republic of the Congo" ("known in the past as, in chronological order, the Congo
+  Free State, Belgian Congo"), and Portuguese Timor for TL, quoting "Portuguese Timor" ("a Portuguese colony on the
+  territory of present-day Timor-Leste from 1702 until 1975"). Searching either finds the country's currencies;
+  pinned in `catalog.test.ts`.
 
 <a id="r-059"></a>
 

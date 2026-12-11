@@ -61,6 +61,8 @@ describe('CurrencyIndex.search (S1)', () => {
 		['Persia', 'IRR'],
 		['Swaziland', 'SZL'],
 		['Burma', 'MMK'],
+		['Belgian Congo', 'CDF'], // R-058
+		['Portuguese Timor', 'TPE'],
 		["Cote d'Ivoire", 'XOF'],
 		['₨', 'PKR'],
 		// Signs the app no longer shows: documents write đ, δρχ. and ptas.

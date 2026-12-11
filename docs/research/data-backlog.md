@@ -62,10 +62,11 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   price series, or a quote stating the fall, settles each one.
 - **Pre-decimal money.** Shillings are read and shown for GBP, IEP, FKP, GIP (to 1970), CYP (to 1954, 20 shillings
   of 9 piastres), MTP/MTL (to 1971) and the colonial pounds whose articles state "20 shillings, each of
-  12 pence". **Left out** for lack of a quote stating their own subdivision: South African pound,
-  Jamaican pound, Saint Helena pound (no decimalisation year).
-- **Former country names** (search aliases) are each quoted from the country's article. Dropped for lack
-  of a quote: Belgian Congo, Portuguese Timor; "Korea" and "North Korea" (CLDR has the current names).
+  12 pence". The South African, Jamaican and Saint Helena pounds followed on 2026-12-10 (R-071, R-058), and
+  the older systems (livre, thaler, skilling and others) in R-074.
+- **Former country names** (search aliases) are each quoted from the country's article. Belgian Congo and
+  Portuguese Timor were added on 2026-12-11 (R-058). Still left out: "Korea" and "North Korea" (CLDR has the
+  current names).
 - **High-inflation episodes (spec §6.4, M6).** Years when prices more than double are rated D
   automatically. Episodes, stable years and monthly series are done (m6-spec.md, with what is left). Still
   to come with M5's older currencies: Hungary/Poland 1921–24, Greece 1941–44, China 1947–49. **Austria 1921–24 done

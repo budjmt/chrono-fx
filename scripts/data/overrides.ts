@@ -194,6 +194,13 @@ export const FORMER_NAMES: Record<string, { names: string[]; cite: Citation }[]>
 				'Democratic Republic of the Congo',
 				'The Democratic Republic of the Congo (DRC), also known as the DR Congo, Congo-Kinshasa, or simply the Congo, and formerly named Zaire, is a country in Central Africa.'
 			)
+		},
+		{
+			names: ['Belgian Congo', 'Congo Free State'],
+			cite: wiki(
+				'Democratic Republic of the Congo',
+				'The Democratic Republic of the Congo has been known in the past as, in chronological order, the Congo Free State, Belgian Congo'
+			)
 		}
 	],
 	CG: [
@@ -421,6 +428,13 @@ export const FORMER_NAMES: Record<string, { names: string[]; cite: Citation }[]>
 			cite: wiki(
 				'Timor-Leste',
 				'Timor-Leste, also known as East Timor, officially the Democratic Republic of Timor-Leste, is a country in Southeast Asia.'
+			)
+		},
+		{
+			names: ['Portuguese Timor'],
+			cite: wiki(
+				'Portuguese Timor',
+				'Portuguese Timor (Portuguese: Timor Português) was a Portuguese colony on the territory of present-day Timor-Leste from 1702 until 1975.'
 			)
 		}
 	],
