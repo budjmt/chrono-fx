@@ -240,6 +240,16 @@ is cited from `.cache/books/imf-cr-18-117.pdf` (imf.org refuses scripted downloa
   entry cited Wikipedia's "around 100 ERN for US$1", which Wikipedia tags as needing a citation; dropped
   2026-12-11 as the user decided, so 2025 is A again until a source is found.
 
+**Still open (2026-12-11):** two IMF reports, which imf.org refuses to scripts (HTTP 403); a manual download to
+`.cache/sources/` would settle them.
+
+- **South Sudan 2022–23:** IMF Country Report No. 24/2 (2024 Article IV,
+  `https://www.imf.org/-/media/Files/Publications/CR/2024/English/1ssdea2024002-print-pdf.ashx`). Search summaries
+  (unread) give a premium of 15% at end-January 2024, so 2022–23 may be below the 10–25% band or above it.
+- **Ethiopia before 2016:** the IMF's 2025 Selected Issues paper on the parallel market premium
+  (`https://www.imf.org/-/media/Files/Publications/Selected-Issues-Papers/2025/English/SIPEA2025105.ashx`); a search
+  summary (unread) says the premium "increased steadily from early 2013". Nothing found for 2008–10.
+
 - **Question:** After 1998 the premium data ends, and only quoted entries rate an official rate C. Not covered
   for lack of a quote: Argentina 2019–21, Nigeria 2016–23, South Sudan 2018–23, Ethiopia before 2024, and the
   earlier years of Libya, Uzbekistan, Turkmenistan and Eritrea.
