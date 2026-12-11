@@ -96,6 +96,19 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// North Korea's rates by kind (R-010).
 	// The new cedi of 1967 (R-005).
 	// The National Bank of Yugoslavia's official rates, republished (R-027).
+	// R-004: Libya's parallel market, 2015–2016.
+	'wb-lby-2016-spring': {
+		citation: 'World Bank, “Libya’s Economic Outlook – Spring 2016”',
+		url: 'https://www.worldbank.org/en/country/libya/publication/economic-outlook-spring-2016',
+		text: 'https://www.worldbank.org/en/country/libya/publication/economic-outlook-spring-2016',
+		html: true
+	},
+	'herald-lby-2016-10': {
+		citation: 'Libya Herald, “Libyan economy is near collapse: World Bank” (11 October 2016)',
+		url: 'https://www.libyaherald.com/2016/10/libyan-economy-is-near-collapse-world-bank/',
+		text: 'https://www.libyaherald.com/2016/10/libyan-economy-is-near-collapse-world-bank/',
+		html: true
+	},
 	'kursna-yu': {
 		citation: 'Kursna Lista, “Yugoslav dinar exchange rates 1967–1999”',
 		url: 'https://www.kursna-lista.com/en/historical-serbian-dinar-rates',
@@ -479,6 +492,25 @@ export const BOOKS = {
 		url: 'https://www.imf.org/-/media/files/publications/cr/2017/cr1780.pdf',
 		file: '.cache/books/imf-cr-17-80.pdf',
 		offset: 5
+	},
+	// R-004: Libya 2016–2019 and Turkmenistan 2017–2019.
+	'wb-mpo-lby-2020': {
+		citation: 'World Bank, Libya (Macro Poverty Outlook, October 2020)',
+		url: 'https://thedocs.worldbank.org/en/doc/314751603047345007-0280022020/original/10mpoam20libyalbykcm.pdf',
+		file: '.cache/books/wb-mpo-lby-2020.pdf',
+		offset: -163
+	},
+	'ebrd-tr-2018-tkm': {
+		citation: 'EBRD, Transition Report 2018–19, country assessment: Turkmenistan',
+		url: 'https://www.ebrd.com/documents/oce/transition-report-201819-turkmenistan.pdf',
+		file: '.cache/books/ebrd-tr-2018-tkm.pdf',
+		offset: 0
+	},
+	'ebrd-tr-2019-tkm': {
+		citation: 'EBRD, Transition Report 2019–20, country assessment: Turkmenistan',
+		url: 'https://www.ebrd.com/documents/oce/transition-report-201920-turkmenistan.pdf',
+		file: '.cache/books/ebrd-tr-2019-tkm.pdf',
+		offset: 0
 	},
 	'imf-cr-18-117': {
 		citation:

@@ -2315,6 +2315,36 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 			)
 		},
 		{
+			// R-004: the World Bank: the parallel dinar fell about 160% in 2015.
+			ids: ['LYD'],
+			from: 2015,
+			to: 2015,
+			cite: doc(
+				'wb-lby-2016-spring',
+				'In the parallel market, the LYD depreciated by around 160 %, due to restrictions on foreign exchange transactions that were implemented by the CBL.'
+			)
+		},
+		{
+			ids: ['LYD'],
+			from: 2016,
+			to: 2016,
+			cite: doc(
+				'herald-lby-2016-10',
+				'while the LYD in the parallel market lost 73 percent of its value due to weak macroeconomic fundamentals and foreign exchange restrictions'
+			)
+		},
+		{
+			// 9.2 dinars to the dollar in 2017 and 4.0 in 2019, against an official rate near 1.4.
+			ids: ['LYD'],
+			from: 2017,
+			to: 2019,
+			cite: book(
+				'wb-mpo-lby-2020',
+				164,
+				'parallel market rates from LD/US$9.2 in 2017 to LD/US$4.0 in 2019'
+			)
+		},
+		{
 			ids: ['LYD'],
 			from: 2020,
 			to: 2020,
@@ -2469,6 +2499,27 @@ export const EXCHANGE_CONTROLS: { ids: CurrencyId[]; from: number; to: number; c
 				'imf-cr-25-188',
 				65,
 				'The average parallel market premium rose to 101 percent in 2023/24, up from 78 percent in 2022/23 and 32 percent in 2021/22.'
+			)
+		},
+		{
+			// R-004: the EBRD: 6.6 manats in September 2017, 16–17 in September 2018, against 3.5.
+			ids: ['TMT'],
+			from: 2017,
+			to: 2018,
+			cite: book(
+				'ebrd-tr-2018-tkm',
+				2,
+				'the exchange rate in the parallel market reached 16 to 17 manats per dollar in September 2018, significantly up from 6.6 manats in September 2017'
+			)
+		},
+		{
+			ids: ['TMT'],
+			from: 2019,
+			to: 2019,
+			cite: book(
+				'ebrd-tr-2019-tkm',
+				2,
+				'The parallel market exchange rate stayed around 17 to 19 manats per US dollar in the first three quarters of 2019'
 			)
 		},
 		{

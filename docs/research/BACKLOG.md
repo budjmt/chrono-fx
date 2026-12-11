@@ -215,6 +215,30 @@ and from 2009, and the two nearly meet in 2003–08 (read from the chart; no fig
 now C for 1998–2002 and 2009–2016 (2017 was already C); 1996–97 (before the chart) and 2003–08 stay A. The report
 is cited from `.cache/books/imf-cr-18-117.pdf` (imf.org refuses scripted downloads).
 
+**Libya, Turkmenistan and Eritrea, integrated 2026-12-10 by Claude Code** (commit `R-004: …`):
+
+- **Libya:** C for 2015–2019 (2020 was already C).
+  - 2015: World Bank, "Libya's Economic Outlook – Spring 2016": "In the parallel market, the LYD depreciated by
+    around 160 %".
+  - 2016: the World Bank's Fall 2016 outlook, as the Libya Herald quoted it on 11 October 2016: "the LYD in the
+    parallel market lost 73 percent of its value". The World Bank page's own text isn't in its HTML.
+  - 2017–2019: World Bank Macro Poverty Outlook, October 2020, p. 164: "parallel market rates from LD/US$9.2 in
+    2017 to LD/US$4.0 in 2019", against an official rate near 1.4.
+  - 1999–2001 stay A: the 2002 devaluation and unification is described on Wikipedia without a dual rate, and no
+    quoted source was found for those years. 2014 stays A.
+- **Turkmenistan:** C for 2017–2019 (2021 on was already C), from the EBRD's Transition Report country assessments.
+  - 2018–19, p. 2: the parallel rate "reached 16 to 17 manats per dollar in September 2018, significantly up from
+    6.6 manats in September 2017", against the official 3.5.
+  - 2019–20, p. 2: "around 17 to 19 manats per US dollar in the first three quarters of 2019".
+  - 2020 stays A: the 2020–21 assessment's page is rendered by script and its text couldn't be read. 2016 stays A:
+    a January 2016 report of 4.20 in some cities (EurasiaNet, through a search summary, unread) suggests a gap of
+    about 20%.
+  - The US Commerce Department's 2026 country guide confirms the official 3.5 "since 2015" and an unofficial
+    19–19.6 "over the last few years", without dates.
+- **Eritrea:** nothing quotable. No IMF, World Bank or AfDB source with a parallel rate was found. The existing 2025
+  entry cites Wikipedia's "around 100 ERN for US$1", which Wikipedia tags as needing a citation; it should be
+  replaced or dropped (still open).
+
 - **Question:** After 1998 the premium data ends, and only quoted entries rate an official rate C. Not covered
   for lack of a quote: Argentina 2019–21, Nigeria 2016–23, South Sudan 2018–23, Ethiopia before 2024, and the
   earlier years of Libya, Uzbekistan, Turkmenistan and Eritrea.

@@ -2216,6 +2216,17 @@ describe('golden: exchange controls after 1998 (R-004, 2026-12-09)', () => {
 		expect(noteAt(uz, 2010)).toMatch(/Country Report No\. 18\/117/);
 	});
 
+	it('Libya 2015–19 and Turkmenistan 2017–19: C, citing the World Bank and the EBRD', () => {
+		const ly = fx('LYD');
+		for (const y of [2015, 2016, 2017, 2019, 2020]) expect(segAt(ly, y)[3], `${y}`).toBe('C');
+		for (const y of [2014, 2021]) expect(segAt(ly, y)[3], `${y}`).toBe('A');
+		expect(noteAt(ly, 2018)).toMatch(/LD\/US\$9\.2 in 2017/);
+		const tm = fx('TMT');
+		for (const y of [2017, 2018, 2019]) expect(segAt(tm, y)[3], `${y}`).toBe('C');
+		expect(segAt(tm, 2016)[3]).toBe('A');
+		expect(noteAt(tm, 2017)).toMatch(/6\.6 manats in September 2017/);
+	});
+
 	it('keeps the official averages (WDI) and rates them C, citing the IMF or World Bank', () => {
 		// WDI PA.NUS.FCRF, release of 2026-11-11, local units per US dollar.
 		const official: [string, number, number][] = [
