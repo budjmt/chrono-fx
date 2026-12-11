@@ -446,37 +446,14 @@ const WEIGHTS: Record<string, number> = {
 /** The first year the index is within 8% of Clark's by decade; C from here, D before. */
 export const ENGLISH_PRICES_C_FROM: Year = 1330;
 
-/**
- * English consumer prices 1209–1520, an index (1490–1509 = 1): log prices fitted as an item's
- * own level plus a year's, each item weighted by its group's weight shared among the group's items
- * (so years with fewer goods aren't skewed by which goods they have). Years with no price at all
- * (fourteen before 1245) are left out.
- */
-export async function englishPrices(): Promise<Map<Year, number>> {
-	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
-	const groupOf = new Map<string, string>();
-	for (const [group, items] of Object.entries(BASKET))
-		for (const i of items) groupOf.set(i.join('|'), group);
-	const obs: { item: string; year: Year; log: number }[] = [];
-	for (const r of parseCsv(text)) {
-		const item = [r.Market, r.Commodity, r.Variety].join('|');
-		const year = Number(r.Item_Years);
-		const pence = Number(r.Item_Value_Original);
-		if (!groupOf.has(item) || !r.Source_Raw?.includes('Gregory Clark')) continue;
-		if (!Number.isInteger(year) || year < 1209 || year > 1520 || !(pence > 0)) continue;
-		obs.push({ item, year, log: Math.log(pence) });
-	}
-	const items = [...new Set(obs.map((o) => o.item))];
-	if (items.length !== groupOf.size)
-		throw new Error(
-			`Allen–Unger: English prices lack ${[...groupOf.keys()].filter((i) => !items.includes(i)).join(', ')}`
-		);
-	const inGroup = (g: string) => items.filter((i) => groupOf.get(i) === g).length;
-	const weight = new Map(
-		items.map((i) => [i, WEIGHTS[groupOf.get(i)!]! / inGroup(groupOf.get(i)!)])
-	);
+type Observation = { item: string; year: Year; log: number };
 
-	// Alternate the two fits until they settle.
+/**
+ * Log prices fitted as an item's own level plus a year's, each item weighted: alternate the two
+ * fits until they settle. Returns each year's log level.
+ */
+function fitIndex(obs: Observation[], weight: Map<string, number>): Map<Year, number> {
+	const items = [...weight.keys()];
 	let level = new Map(items.map((i) => [i, 0]));
 	let year = new Map<Year, number>();
 	for (let round = 0; round < 300; round++) {
@@ -496,7 +473,92 @@ export async function englishPrices(): Promise<Map<Year, number>> {
 		}
 		level = new Map(items.map((i) => [i, sum.get(i)! / count.get(i)!]));
 	}
+	return year;
+}
+
+/**
+ * English consumer prices 1209–1520, an index (1490–1509 = 1): log prices fitted as an item's
+ * own level plus a year's, each item weighted by its group's weight shared among the group's items
+ * (so years with fewer goods aren't skewed by which goods they have). Years with no price at all
+ * (fourteen before 1245) are left out.
+ */
+export async function englishPrices(): Promise<Map<Year, number>> {
+	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
+	const groupOf = new Map<string, string>();
+	for (const [group, items] of Object.entries(BASKET))
+		for (const i of items) groupOf.set(i.join('|'), group);
+	const obs: Observation[] = [];
+	for (const r of parseCsv(text)) {
+		const item = [r.Market, r.Commodity, r.Variety].join('|');
+		const year = Number(r.Item_Years);
+		const pence = Number(r.Item_Value_Original);
+		if (!groupOf.has(item) || !r.Source_Raw?.includes('Gregory Clark')) continue;
+		if (!Number.isInteger(year) || year < 1209 || year > 1520 || !(pence > 0)) continue;
+		obs.push({ item, year, log: Math.log(pence) });
+	}
+	const items = [...new Set(obs.map((o) => o.item))];
+	if (items.length !== groupOf.size)
+		throw new Error(
+			`Allen–Unger: English prices lack ${[...groupOf.keys()].filter((i) => !items.includes(i)).join(', ')}`
+		);
+	const inGroup = (g: string) => items.filter((i) => groupOf.get(i) === g).length;
+	const weight = new Map(
+		items.map((i) => [i, WEIGHTS[groupOf.get(i)!]! / inGroup(groupOf.get(i)!)])
+	);
+
+	const year = fitIndex(obs, weight);
 	const base = [...year].filter(([y]) => y >= 1490 && y <= 1509).map(([, v]) => v);
 	const mean = base.reduce((a, b) => a + b, 0) / base.length;
 	return new Map([...year].sort(([a], [b]) => a - b).map(([y, v]) => [y, Math.exp(v - mean)]));
+}
+
+/**
+ * Kyoto's retail goods in silver monme, by group, as the Mitsui house's Kyoto branch recorded them
+ * (Mitsui Bunko, Trends of Major Prices in Early Modern Japan, 1989, table 6; the year's mean of
+ * spring and autumn, by way of Bassino's GPIH file). The table's white rice, wheat and glutinous
+ * rice aren't in Allen–Unger, so the basket has no grain.
+ */
+const KYOTO_BASKET: Record<string, string[]> = {
+	food: ['Miso', 'Salt', 'Soya Sauce', 'Vinegar'],
+	drink: ['Sake', 'Tea'],
+	fuel: ['Firewood', 'Oil', 'Candles'],
+	other: ['Tobacco']
+};
+/** Each group's weight: ours, food first. */
+const KYOTO_WEIGHTS: Record<string, number> = { food: 3, drink: 2, fuel: 2, other: 0.5 };
+
+/** The years the Kyoto index covers: 1741–1762 and 1791–1871 (its 1713 stands alone, unused). */
+export const KYOTO_FROM: Year = 1741;
+
+/**
+ * Prices in Kyoto 1741–1871, in silver monme, an index (1850 = 1), fitted as the English one is.
+ * Within about 15% a decade of the same goods in Osaka and Edo over 1818–1871 (25–28% in the 1860s).
+ */
+export async function kyotoPrices(): Promise<Map<Year, number>> {
+	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
+	const groupOf = new Map<string, string>();
+	for (const [group, items] of Object.entries(KYOTO_BASKET))
+		for (const i of items) groupOf.set(i, group);
+	const obs: Observation[] = [];
+	for (const r of parseCsv(text)) {
+		if (r.Market !== 'Kyoto' || !groupOf.has(r.Commodity!)) continue;
+		if (!r.Source_Raw?.includes('Mitsui Bunko')) continue;
+		const year = Number(r.Item_Years);
+		const monme = Number(r.Item_Value_Original);
+		if (!Number.isInteger(year) || year < KYOTO_FROM || !(monme > 0)) continue;
+		obs.push({ item: r.Commodity!, year, log: Math.log(monme) });
+	}
+	const items = [...new Set(obs.map((o) => o.item))];
+	if (items.length !== groupOf.size)
+		throw new Error(
+			`Allen–Unger: Kyoto prices lack ${[...groupOf.keys()].filter((i) => !items.includes(i)).join(', ')}`
+		);
+	const inGroup = (g: string) => items.filter((i) => groupOf.get(i) === g).length;
+	const weight = new Map(
+		items.map((i) => [i, KYOTO_WEIGHTS[groupOf.get(i)!]! / inGroup(groupOf.get(i)!)])
+	);
+	const year = fitIndex(obs, weight);
+	if (year.size < 100) throw new Error(`Allen–Unger: only ${year.size} years of Kyoto prices`);
+	const base = year.get(1850)!;
+	return new Map([...year].sort(([a], [b]) => a - b).map(([y, v]) => [y, Math.exp(v - base)]));
 }

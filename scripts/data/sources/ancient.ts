@@ -377,6 +377,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 1601,
 		validTo: 1868,
 		kind: 'national',
+		// Prices in silver monme: Japan's index before the yen is the Mitsui house's (R-067).
+		economy: 'JP',
 		metal: 'XAG',
 		wiki: 'Momme (unit)'
 	},

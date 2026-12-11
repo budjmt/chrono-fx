@@ -31,7 +31,7 @@ permission would also let the mon convert. Item 5 and its draft are corrected.
   Allen–Unger.
 
 A basket of the Kyoto goods would give the monme a price index for 1741–1762 and 1791–1871, and Osaka and Edo
-would add a check from 1818. Proposed as R-067.
+would add a check from 1818. Proposed as R-067, and done the same day (see the task).
 
 ## Exchange rates: no open source found
 

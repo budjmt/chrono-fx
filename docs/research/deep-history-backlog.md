@@ -399,7 +399,8 @@ result, and **commodity money** (cowries, cacao), which people ask about and whi
    Done 2026-12-10 (R-038): the ryō (`X-XRY`, 1601–1871) by the gold in its koban, issue by issue (Japanese
    Wikipedia, agreeing with Ueda), C; its 1871 one-for-one link to the yen shown only, as old coins were redeemed by
    their metal; bu and shu as sub-units. Then the silver monme (`X-XMM`, 1601–1868) by its chōgin's silver, C, and the
-   copper mon (`X-XMN`) shown without a conversion, its rate having floated. (Allen–Unger's "Osaka Ryo" of 12.9 g in 1600 can't be grams of silver a
+   copper mon (`X-XMN`) shown without a conversion, its rate having floated. The monme moves through time by Japan's
+   prices (R-067): Kyoto's goods 1741–1762 and 1791–1817 (D), then Clio Infra's Osaka rice (C). (Allen–Unger's "Osaka Ryo" of 12.9 g in 1600 can't be grams of silver a
    ryō, against Wikipedia's official 50 monme, about 187 g, and isn't used.) Not done: the Shanghai tael before 1857 (Allen–Unger's is a general tael
    of 37.3 g, 6% off the 1857 dollar rate).
    Gold against silver, 1344–1788 (done 2026-12-07): England's mint ratios 1344 (the Continent's 11), 1351, 1412

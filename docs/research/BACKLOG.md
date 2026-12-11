@@ -104,9 +104,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-064](#r-064) | Ancient anchors reach a year before their range                                  | P1  | done       | Claude Code |                                              |
 | [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
 | [R-066](#r-066) | Gold and silver in 1797–1820                                                     | P2  | done       |             |                                              |
-| [R-067](#r-067) | A price index for the silver monme, 1741–1871                                    | P2  | open       |             |                                              |
+| [R-067](#r-067) | A price index for the silver monme, 1741–1871                                    | P2  | done       | Claude Code |                                              |
+| [R-068](#r-068) | Japan's prices 1818–1870: rice alone, or a basket                                | P2  | open       |             |                                              |
 
-Next free ID: **R-068**.
+Next free ID: **R-069**.
 
 ---
 
@@ -1299,6 +1300,38 @@ alternatives to the Kobe database (R-038, 2026-12-10)
   in Bassino's GPIH file only (no licence stated): check-only.
 - **Acceptance:** S2, S3; tier by what the basket supports (C or D); a golden test pinning one year's index and its
   tier.
+- **Done 2026-12-10 by Claude Code.** `kyotoPrices()` in `scripts/data/sources/allen-unger.ts`: ten Kyoto goods
+  (miso, salt, soy sauce, vinegar; sake, tea; firewood, lamp oil, candles; tobacco), weighted by group (food 3,
+  drink 2, fuel 2, tobacco 0.5, shared within a group), fitted as the English index is (the fit is now shared,
+  `fitIndex`). 1713 stands alone and is left out. Checks: within about 15% a decade of the same goods in Osaka and
+  Edo over 1818–1871 (25–28% in the 1860s); an independent Python fit agrees to 1e-5.
+  - **Found:** Japan's series already ran from 1818 on Clio Infra, and its figures before 1871 are Osaka's white
+    rice price alone: they match Allen–Unger's year for year (correlation of changes 1.00). Its notes now say so.
+    Rice rose about twice as fast as the Kyoto goods over 1818–1850, so the two measures disagree.
+  - **Chained** onto `JP` before 1818, scaled by the geometric mean of the ratio over 1818–1870 (not one year, since
+    1818 was a cheap rice year): source `allen-unger-kyoto`, tier D. 1763–1790 stays a gap, declared as a break at
+    1791 (`CPI_BREAKS`), since prices really fell 12% across it. The join steps down 22% from 1817 to 1818.
+  - **The monme** now has economy `JP`, so it converts across years within 1741–1762 and 1791–1868 (D before 1818,
+    C on rice after), where before it had no price index. Compared on every method over a grid of monme, ryō, yen,
+    dollar and pound cases: only those that failed before changed; the yen's and the metal method's are unchanged.
+  - **Not done:** the ryō is left without an economy, and the rice-or-basket question for 1818–1870 is R-068.
+    Golden tests pin Kyoto 1800–1817 and 1741–1762, the 1820–1850 rice step, and the gap.
+
+<a id="r-068"></a>
+
+### R-068 · Japan's prices 1818–1870: rice alone, or a basket
+
+P2 · Suited to: the user (decision), then Claude Code (data) · Origin: R-067 (2026-12-10)
+
+- **Question:** Japan's price index before 1871 is Clio Infra's, which is Osaka's white rice alone (R-067). The
+  Mitsui Bunko tables in Allen–Unger (CC0) also have nine or more other goods in Osaka, Edo and Kyoto for
+  1818–1871. Should 1818–1870 become a basket of rice and those goods (rice weighted as the staple), replacing
+  Clio's rice there, so the measure is the same before and after 1818? And should the ryō (`X-XRY`) take economy
+  `JP` too? Its prices would then be in silver, so a ryō's inflation would ignore the ryō's rise against the monme
+  (about 73 to 103 monme between 1750 and 1850 by the metal route).
+- **Recommendation:** the basket, rice weighted 4 against the English index's grain; rice stays the larger part.
+  Leave the ryō without an economy until a market ryō–monme rate exists (OUTREACH item 5).
+- **Acceptance:** the user's decision recorded here; if a basket, S2, S3 and golden tests as for R-067.
 
 <a id="r-066"></a>
 

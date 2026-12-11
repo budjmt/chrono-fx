@@ -589,6 +589,15 @@ publisher to the all-territory index (B); Taiwan Province only to 1970 (the tabl
 Table deflator for 1959–79 (it rose 37.65% in 1974 against DGBAS's 47.47%) and the IMF's WEO from 1980 (49.34 in 1980
 against 47.02). The deflator still covers 1951–58, chained at 1959.
 
+### Japan's prices before 1818, and what Clio Infra's are (2026-12-10, R-067)
+
+**Allen–Unger, Commodities (DANS edition, CC0)**, Kyoto rows from Mitsui Bunko, _Trends of Major Prices in Early
+Modern Japan_ (1989), table 6, by way of Bassino's GPIH file: ten goods in silver monme, the year's mean of spring
+and autumn, 1713, 1741–1762 and 1791–1871. An index weighted by group (`kyotoPrices()`), source `allen-unger-kyoto`,
+chained onto Japan's series before 1818 at the geometric mean of the ratio over 1818–1870; tier D. Clio Infra's Japan
+before 1871 turned out to be Osaka's white rice price alone (it matches Allen–Unger's Osaka rice year for year); its
+notes now say so. The monme takes economy `JP`. Open: rice or a basket for 1818–1870, and the ryō (R-068).
+
 ### Gold and silver while sterling was paper, 1797–1820 (2026-12-10, R-066)
 
 **Tooke, _A History of Prices_, vol. II (1838)** (https://archive.org/details/historyofpriceso02tookuoft; public

@@ -733,6 +733,8 @@ export const CPI_BREAKS: Record<string, number[]> = {
 	BG: [1980],
 	GR: [1944],
 	IQ: [1990],
+	// R-067: Kyoto's prices have nothing for 1763–1790; they really fell about 12% across it.
+	JP: [1791],
 	RO: [1970],
 	DJ: [1989],
 	ZW: [2009]

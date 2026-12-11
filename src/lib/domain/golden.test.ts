@@ -1562,6 +1562,22 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			expect(run(1, 'X-XRY', y, 'X-XMM', y, 'cti').ok, `${y}`).toBe(true);
 	});
 
+	it('moves the monme through time by Kyoto’s prices, then Osaka’s rice (R-067)', () => {
+		// Kyoto's basket (Allen–Unger, Mitsui Bunko): 1817 against 1800, rated D.
+		const kyoto = run(100, 'X-XMM', 1800, 'X-XMM', 1817, 'itc');
+		near(amount(kyoto), 92.98, 1e-3);
+		expect(kyoto).toMatchObject({ tier: 'D' });
+		near(amount(run(100, 'X-XMM', 1741, 'X-XMM', 1762, 'itc')), 89.87, 1e-3);
+		// Clio Infra's Japan before 1871 is Osaka's white rice: 57.85 monme a koku in 1820, 133.75 in 1850.
+		const rice = run(100, 'X-XMM', 1820, 'X-XMM', 1850, 'itc');
+		near(amount(rice), (100 * 133.75) / 57.85, 1e-4);
+		expect(rice).toMatchObject({ tier: 'C' });
+		// No prices for 1763–1790: nothing converts across the gap.
+		expect(run(100, 'X-XMM', 1750, 'X-XMM', 1800, 'itc').ok).toBe(false);
+		// The yen's own conversions are unchanged.
+		near(amount(run(1, 'JPY', 1900, 'JPY', 2020, 'itc')), 3993.9, 1e-4);
+	});
+
 	it('weighs the Spanish dollar at each reform', () => {
 		const grams = (year: number) => amount(run(1, 'X-XSD', year, 'XAG', year, 'cti')) * OZ;
 		near(grams(1600), 25.561, 1e-4);
