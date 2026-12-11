@@ -199,7 +199,8 @@ denarius_, so the names carry through even where no legal ratio does.
       and John Law's 1718–1726, and for 1793–1795, the last standard carried to the franc. 80.3 g in 1258
       (Wikipedia's 80.88 g is at legal fineness), 6.6 g in 1420, 20.6 g in 1500, 7.3 g in 1700, 4.45 g from 1726
       (the écu's 27.03 g ÷ 6 = 4.505 g; the franc's 4.5 g ÷ 1.0125 = 4.444 g). Linked to `X-FRR` in 1795 at
-      1.0125 livres a franc. Not used: Allen–Unger's French rows (wrong, `m5/frankish.md`). Left: a price series.
+      1.0125 livres a franc. Not used: Allen–Unger's French rows (wrong, `m5/frankish.md`). Prices from 1500: Paris's (2026-12-11, R-046),
+      from Allen–Unger's nominal commodity prices, chained to Clio Infra in 1798.
 
 ### 2.5 Late Roman and early Byzantine gold, 309–c. 700
 

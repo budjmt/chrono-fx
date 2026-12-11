@@ -1154,6 +1154,20 @@ P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §2.
   (GPIH) and d'Avenel (with care): licence, coverage, units, and agreement with Allen–Unger's Paris rows.
 - **Acceptance:** S1–S5.
 - **Partial handoff:** [Verification and decisions](investigations/R-046-livre-tournois-prices/HANDOFF.md).
+- **Integrated in part 2026-12-11 by Claude Code** (commit `R-046: …`): France's prices now start in 1500, from
+  Allen–Unger's Paris commodity prices (CC0; source `allen-unger-paris`), built as Japan's and England's indices are:
+  38 series by source and good, in six weighted groups (grain 4, drink 1.5, dairy, meat, fuel 1, other 0.5); livres
+  tournois to 1790, francs (× 1.0125 livres) from 1797; sources that run across the Revolution (Labrousse's wheat,
+  Lachiver's wine, Husson's beef, Chabert's salt and sugar) carry the level. Chained to Clio Infra over 1798–1870,
+  within 13% a decade (12% low in the 1820s, otherwise within 8%). C where at least four groups are priced (80
+  years, mostly from 1727), D otherwise (mostly grain and wine, before 1727). 1791–1796, when prices were paid in
+  assignats, lie between 1790 and 1797, D. The livre tournois now has `economy: 'FR'`, so it converts by prices.
+  - **Left out:** d'Avenel's rows (he restated prices in francs of his day by their silver; the database labels
+    them livres) and every 1791–1796 price. Allen–Unger's French _currency_ rows stay unused (`m5/frankish.md`);
+    this uses only its nominal prices, which Codex matched to Hoffman's to four decimals.
+  - **Paris stands for France,** as southern England stands for England and Kyoto, Osaka and Edo for Japan. R-055's
+    question (cities as economies) is still open; this follows the existing practice.
+  - **Still open:** Hoffman et al.'s own baskets (GPIH) as a check, and d'Avenel's original prices.
 
 <a id="r-047"></a>
 

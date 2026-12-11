@@ -393,6 +393,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'allen-unger-paris': {
+		id: 'allen-unger-paris',
+		name: 'Allen–Unger Global Commodity Prices database (DANS edition): Paris prices 1500–1870, as an index',
+		url: 'https://doi.org/10.17026/dans-zsu-xavf',
+		license: 'CC0 1.0',
+		ref: {
+			type: 'dataset',
+			author: 'Allen, R. C., & Unger, R. W.',
+			date: '2026',
+			title: 'Allen–Unger Global Commodity Prices database',
+			detail:
+				'Commodities: Paris (Hoffman; Baulant and Meuvret; Hauser; Labrousse, Romano and Dreyfus; Lachiver; Husson; Chabert; Singer-Kérel; not d’Avenel), 1500–1870; Version 2',
+			publisher: 'DANS Data Station Social Sciences and Humanities',
+			url: 'https://doi.org/10.17026/dans-zsu-xavf',
+			retrieved: '2026-12-11'
+		}
+	},
 	'allen-unger-japan': {
 		id: 'allen-unger-japan',
 		name: 'Allen–Unger Global Commodity Prices database (DANS edition): Japanese prices 1741–1870, as an index',

@@ -565,3 +565,87 @@ export async function japanPrices(): Promise<Map<Year, number>> {
 	const base = year.get(1850)!;
 	return new Map([...year].sort(([a], [b]) => a - b).map(([y, v]) => [y, Math.exp(v - base)]));
 }
+
+/**
+ * Paris's prices by group (R-046): the database's Paris series, in livres tournois to 1790 and in
+ * francs from 1797 (Hoffman; Baulant and Meuvret; Hauser; Labrousse et al.; Lachiver; Husson; Chabert;
+ * Singer-Kérel). Each source's good is an item, so a source that runs on into francs
+ * (Labrousse's wheat, Lachiver's wine, Husson's beef, Chabert's salt and sugar) carries the level
+ * across 1791–1796, when prices were in falling assignats and are left out. D'Avenel's rows are
+ * left out too: he restated prices in francs of his own day by their silver (his "valeur
+ * intrinsèque"), as his method is usually described; the database labels them livres.
+ */
+const PARIS_BASKET: Record<string, string[]> = {
+	grain: ['Wheat', 'Barley', 'Oats', 'Rye', 'Peas', 'Rice', 'Bread'],
+	dairy: ['Butter'],
+	meat: ['Beef'],
+	drink: ['Wine'],
+	fuel: ['Candles', 'Charcoal', 'Coal'],
+	other: ['Salt', 'Sugar', 'Soap', 'Vinegar', 'Pepper']
+};
+/** Each group's weight, shared among its items: ours, grain as the staple, as for England. */
+const PARIS_WEIGHTS: Record<string, number> = {
+	grain: 4,
+	dairy: 1,
+	meat: 1,
+	drink: 1.5,
+	fuel: 1,
+	other: 0.5
+};
+export const PARIS_FROM: Year = 1500;
+/** The last year in livres before the assignats, and the first in francs. */
+export const PARIS_LIVRES_TO: Year = 1790;
+export const PARIS_FRANCS_FROM: Year = 1797;
+const PARIS_TO: Year = 1870;
+/** A franc was 1 livre 3 deniers: 1.0125 livres. */
+const LIVRES_PER_FRANC = 1.0125;
+/** Years with prices in at least this many groups are C; others (mostly grain and wine) D. */
+export const PARIS_C_GROUPS = 4;
+export const PARIS_GROUP_COUNT = Object.keys(PARIS_BASKET).length;
+
+/**
+ * Prices in Paris 1500–1870 in livres tournois, an index (1789 = 1), fitted as the English one is,
+ * with the number of groups priced each year. Against Clio Infra's France over 1798–1870 it is within
+ * 13% a decade.
+ */
+export async function parisPrices(): Promise<Map<Year, { value: number; groups: number }>> {
+	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
+	const groupOf = new Map<string, string>();
+	for (const [group, items] of Object.entries(PARIS_BASKET))
+		for (const i of items) groupOf.set(i, group);
+	const obs: Observation[] = [];
+	for (const r of parseCsv(text)) {
+		if (r.Market !== 'Paris' || !groupOf.has(r.Commodity!)) continue;
+		// D'Avenel restated prices in silver francs of his own day, not livres of the time.
+		if (/avenel/i.test(r.Source_Raw ?? '')) continue;
+		const year = Number(r.Item_Years);
+		let price = Number(r.Item_Value_Original);
+		if (!Number.isInteger(year) || year < PARIS_FROM || year > PARIS_TO || !(price > 0)) continue;
+		if (r['Original Currency'] === 'Paris Livra') {
+			if (year > PARIS_LIVRES_TO) continue;
+		} else if (r['Original Currency'] === 'French Franc') {
+			if (year < PARIS_FRANCS_FROM) continue;
+			price *= LIVRES_PER_FRANC;
+		} else continue;
+		const item = [r.Commodity, r.Variety, r.Source_Raw?.slice(0, 40)].join('|');
+		obs.push({ item, year, log: Math.log(price) });
+	}
+	const items = [...new Set(obs.map((o) => o.item))];
+	const group = (item: string) => groupOf.get(item.split('|')[0]!)!;
+	for (const g of Object.keys(PARIS_BASKET))
+		if (!items.some((i) => group(i) === g))
+			throw new Error(`Allen–Unger: Paris's prices lack ${g}`);
+	if (items.length < 30) throw new Error(`Allen–Unger: only ${items.length} Paris series`);
+	const inGroup = (g: string) => items.filter((i) => group(i) === g).length;
+	const weight = new Map(items.map((i) => [i, PARIS_WEIGHTS[group(i)]! / inGroup(group(i))]));
+	const year = fitIndex(obs, weight);
+	if (year.size < 300) throw new Error(`Allen–Unger: only ${year.size} years of Paris prices`);
+	const groups = new Map<Year, Set<string>>();
+	for (const o of obs) groups.set(o.year, (groups.get(o.year) ?? new Set()).add(group(o.item)));
+	const base = year.get(1789)!;
+	return new Map(
+		[...year]
+			.sort(([a], [b]) => a - b)
+			.map(([y, v]) => [y, { value: Math.exp(v - base), groups: groups.get(y)!.size }])
+	);
+}

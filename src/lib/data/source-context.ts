@@ -158,6 +158,14 @@ export const CONTEXT: Record<
 		context:
 			'English prices from 1209 until Clio Infra’s series begins in 1499: an index we build from Gregory Clark’s yearly prices of grain, dairy, herring, drink, fuel, cloth, salt and iron, as Allen and Unger’s open database gives them, weighted towards food. It has no meat, ale or rent. From 1330 it is within 8% of Clark’s own index by decade; before 1330 it runs below it, by 11–17% from 1250 and by 2–27% before.'
 	},
+	'allen-unger-paris': {
+		group: 'prices',
+		tier: 'C',
+		tierNote:
+			'D in years with fewer than four groups of goods priced, mostly before 1600, and in 1791–1796.',
+		context:
+			'France’s prices before 1798, from Paris: grain, bread, butter, beef, wine, fuel, salt, sugar and other goods in livres tournois, as an index weighted by group and chained to Clio Infra over 1798–1870, where the two agree within 13% a decade. 1791–1796, when prices were paid in assignats, lie between 1790 and 1797, rated D.'
+	},
 	'allen-unger-japan': {
 		group: 'prices',
 		tier: 'C',

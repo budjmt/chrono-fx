@@ -822,6 +822,20 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   (Wikipedia, "Ethiopian birr"). No link to the birr: Ethiopia's proclamation of 1945 took thalers at par only for
   sums in its laws and bought the coins as bullion at the bank's price, which hasn't been found.
 
+### Paris's prices for the livre tournois, 1500–1797 (2026-12-11, R-046)
+
+- **Source `allen-unger-paris`:** Allen and Unger's Global Commodity Prices (DANS edition, CC0 1.0), Paris
+  commodity rows in "Paris Livra" to 1790 and francs from 1797: Hoffman, Baulant and Meuvret, Hauser, Labrousse,
+  Romano and Dreyfus, Lachiver, Husson, Chabert, Singer-Kérel and the Archives nationales. D'Avenel's rows are left
+  out (prices restated by their silver). Item values are per litre or kilogram on both sides of 1795.
+- **Method:** `parisPrices` in `sources/allen-unger.ts`, the fit used for England and Japan: each source's good is an
+  item; groups weighted grain 4, drink 1.5, dairy 1, meat 1, fuel 1, other 0.5. Francs × 1.0125 livres.
+  `parisBeforeClio` in `build-history.ts` chains it to Clio Infra's France over 1798–1870 by the geometric mean of
+  the ratio; by decade the two agree within 13%. C with four or more groups priced, otherwise D. 1791–1796 lie
+  between 1790 and 1797 (D), as assignat prices aren't comparable.
+- **Check in silver:** against England's index, Paris's prices in grams of silver fall by about half relative to
+  England's from the 1580s to the 1780s, smoothly; the 1580s are high (the wars of religion).
+
 ### The denarius, 107–214 (2026-12-11, R-047)
 
 - **Source `uoregon-denarius`:** University of Oregon, "Fineness of denarius, 64–192" and "Debasement of the

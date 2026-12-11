@@ -2766,3 +2766,26 @@ describe('golden: the Falklands and Saint Helena from the ILO yearbooks (R-021, 
 		expect(cpiSource('FK', 2003)).toEqual({ source: 'un-syb-2008', tier: 'B' });
 	});
 });
+
+describe('golden: prices for the livre tournois, from Paris (R-046, 2026-12-11)', () => {
+	it('moves livres through time by Paris’s prices, joined to Clio Infra’s France in 1798', () => {
+		// Most goods priced from 1727: C. Before, often grain and wine alone: D.
+		const late = run(100, 'X-XLT', 1750, 'X-XLT', 1780, 'itc');
+		near(amount(late), 115.152, 1e-3);
+		expect(late).toMatchObject({ ok: true, tier: 'C' });
+		const early = run(100, 'X-XLT', 1550, 'X-XLT', 1600, 'itc');
+		near(amount(early), 220.764, 1e-3);
+		expect(early).toMatchObject({ ok: true, tier: 'D' });
+		// Across the assignats' years, filled between 1790 and 1797: D.
+		const across = run(100, 'X-XLT', 1700, 'USD', 2020, 'itc');
+		near(amount(across), 978.403, 1e-3);
+		expect(across).toMatchObject({ ok: true, tier: 'D' });
+		// By its silver, as before.
+		near(amount(run(100, 'X-XLT', 1700, 'USD', 2020, 'metal')), 479.753, 1e-3);
+		const s = history.cpi.FR!;
+		expect(s.start).toBe(1500);
+		const seg = s.segments.find(([from, to]) => from <= 1793 && 1793 <= to)!;
+		expect([history.sources[seg[2]]!.id, seg[3]]).toEqual(['allen-unger-paris', 'D']);
+		expect(history.notes?.[seg[4]!]).toMatch(/assignats/);
+	});
+});

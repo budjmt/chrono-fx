@@ -119,6 +119,11 @@ import {
 	JAPAN_RICE_FROM,
 	KYOTO_FROM,
 	japanPrices,
+	PARIS_C_GROUPS,
+	PARIS_FRANCS_FROM,
+	PARIS_GROUP_COUNT,
+	PARIS_LIVRES_TO,
+	parisPrices,
 	guilderSilver,
 	poundSilver
 } from './sources/allen-unger.js';
@@ -1363,6 +1368,45 @@ function japanBeforeYen(base: Points, japan: Map<number, number>) {
 			});
 }
 
+/**
+ * France before Clio Infra's start (R-046): Paris's prices in livres tournois (parisPrices), scaled to
+ * the series by the geometric mean of their ratio over the years both cover (1798–1870, within 13% a
+ * decade). 1791–1796, the assignats' years, lie between 1790 and 1797, rated D.
+ */
+function parisBeforeClio(base: Points, paris: Map<number, { value: number; groups: number }>) {
+	const at = Math.min(...base.keys());
+	const both = [...paris.keys()].filter((y) => y >= at && base.has(y));
+	if (both.length < 30)
+		throw new Error(`Paris's prices: only ${both.length} years overlap at ${at}`);
+	const scale = Math.exp(
+		both.reduce((s, y) => s + Math.log(base.get(y)!.value / paris.get(y)!.value), 0) / both.length
+	);
+	const how = `Prices in Paris of grain, bread, butter, beef, wine, fuel, salt, sugar and other goods, in livres tournois to ${PARIS_LIVRES_TO} and francs from ${PARIS_FRANCS_FROM} (Hoffman, Baulant and Meuvret, Hauser, Labrousse, Lachiver and others, in Allen and Unger’s Global Commodity Prices), as an index weighted by group, grain most, chained to Clio Infra over ${both[0]}–${both.at(-1)}. Paris stands for France`;
+	for (const [y, p] of paris)
+		if (y < at)
+			base.set(y, {
+				value: p.value * scale,
+				source: 'allen-unger-paris',
+				tier: p.groups >= PARIS_C_GROUPS ? 'C' : 'D',
+				note:
+					p.groups >= PARIS_C_GROUPS
+						? `${how}.`
+						: `${how}. Only ${p.groups} of the ${PARIS_GROUP_COUNT} groups of goods have a price this year (mostly grain and wine), so this is rough.`
+			});
+	// The assignats' years: the coin livre's level, between 1790 and 1797, as England's empty years are.
+	const [lo, hi] = [PARIS_LIVRES_TO, PARIS_FRANCS_FROM];
+	const [a, b] = [base.get(lo)!.value, base.get(hi)!.value];
+	for (let y = lo + 1; y < hi; y++) {
+		const t = (y - lo) / (hi - lo);
+		base.set(y, {
+			value: Math.exp((1 - t) * Math.log(a) + t * Math.log(b)),
+			source: 'allen-unger-paris',
+			tier: 'D',
+			note: `${how}. Prices in ${lo + 1}–${hi - 1} were paid in assignats, paper that lost most of its value, and aren’t used; this year lies between ${lo} and ${hi}, in livres of coin.`
+		});
+	}
+}
+
 /** Bridge a break with its estimate (CPI_JOINS): the earlier run moves, the later one's first year says so. */
 function joinRuns(e: EconomyId, base: Points) {
 	const join = CPI_JOINS[e];
@@ -1892,6 +1936,8 @@ async function main() {
 	const medievalGB = await englishPrices();
 	/** Japan's prices before the yen (sources/allen-unger.ts). */
 	const japan = await japanPrices();
+	/** Paris's prices before Clio Infra's France (sources/allen-unger.ts). */
+	const paris = await parisPrices();
 	/** The UK's prices 1770–1870 follow Clio Infra's rates, not BIS's (see below). */
 	const [GB_CLIO_FROM, GB_CLIO_TO] = [1770, 1870];
 	/** The UK from 1950: the ONS's own CPI, not the World Bank's (sources/ons.ts). */
@@ -2116,6 +2162,7 @@ async function main() {
 		// England before 1499: an index of goods' prices in pence, chained over the years both cover.
 		if (e === 'GB') chainMedievalGB(base, medievalGB);
 		if (e === 'JP') japanBeforeYen(base, japan);
+		if (e === 'FR') parisBeforeClio(base, paris);
 		if (weoE && WEO_TAIL.includes(e)) {
 			const end = Math.max(...base.keys());
 			const scale = base.get(end)!.value / weoE.get(end)!;

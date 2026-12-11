@@ -136,6 +136,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 1258,
 		validTo: LAST,
 		kind: 'national',
+		// Prices in livres: France's index before Clio Infra's is Paris's (R-046).
+		economy: 'FR',
 		metal: 'XAG',
 		wiki: 'Livre tournois'
 	},
