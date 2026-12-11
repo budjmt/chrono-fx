@@ -300,7 +300,7 @@ test.describe('settings (U3, U6, U9)', () => {
 	});
 
 	test('writes the ryō in bu and shu, and reads them typed (R-038)', async ({ page }) => {
-		await ready(page, '/?from=X-XRY&fromYear=1850&to=USD&amount=2.8125');
+		await ready(page, '/?from=X-JPR&fromYear=1850&to=USD&amount=2.8125');
 		const ryo = page.getByLabel('Amount in Japanese ryō');
 		await expect(ryo).toHaveValue('2 3bu 1shu');
 		await expect(page.getByText('2 3bu 1shu = 2 + 3/4 + 1/16 = 2.8125 ryō')).toBeVisible();

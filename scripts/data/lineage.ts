@@ -309,17 +309,17 @@ export const LINEAGE_CITES: { label: string; cite: Citation }[] = [
 			'was introduced on 17th February, 1967 to replace the 1965 cedi at a rate of ¢ 1.20=N¢ 1.00'
 		)
 	},
-	// The end of the silver monme, May 1868 (R-038; X-XMM's last year in the catalog).
+	// The end of the silver monme, May 1868 (R-038; X-JPM's last year in the catalog).
 	{
-		label: 'X-XMM end (1868)',
+		label: 'X-JPM end (1868)',
 		cite: doc(
 			'jawiki-chogin',
 			'明治維新政府は銀目廃止令の布令を出し、丁銀は豆板銀と共に流通停止となった'
 		)
 	},
-	// Quoted in the X-XRY → JPY note (R-038).
+	// Quoted in the X-JPR → JPY note (R-038).
 	{
-		label: 'X-XRY → JPY (note)',
+		label: 'X-JPR → JPY (note)',
 		cite: doc(
 			'jawiki-koban',
 			'それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された'
@@ -939,12 +939,12 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Spanish dollar', '2026-12-07'),
 		note: 'Mexico’s peso carried the Spanish dollar on at par: “Following independence in 1821, Mexican coinage of silver reales and gold escudos followed that of Spanish lines”.'
 	}),
-	link('X-XRY', 'JPY', '1871-06-27', 1, 'B', {
+	link('X-JPR', 'JPY', '1871-06-27', 1, 'B', {
 		...WIKI('Ryō (Japanese coin)', '2026-12-10'),
 		informational: true,
 		note: 'The yen replaced the ryō by name, for accounts: “On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.” Old coins were exchanged for the new by the gold and silver in each (Japanese Wikipedia, “Koban” (小判): “それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された”), so the app converts the ryō by the gold in its koban, not through this link.'
 	}),
-	link('X-XMN', 'JPY', '1871-06-27', 1000, 'C', {
+	link('X-JPC', 'JPY', '1871-06-27', 1000, 'C', {
 		...WIKI('Japanese mon (currency)', '2026-12-10'),
 		informational: true,
 		note: 'The yen’s rin took over the mon’s place, at rates set by each coin’s metal: “Official exchange for coins from 1871.6.27: 4 copper mon = 2 rin, 1 bronze mon = 1 rin (1 rin = 1/10 of a sen).” Before then the mon was officially 4,000 to the ryō (“4000 mon = 16 shu = 4 bu = 1 ryō”), but its market rate floated, so the app shows the mon without converting it.'

@@ -596,7 +596,13 @@ Modern Japan_ (1989), table 6, by way of Bassino's GPIH file: ten goods in silve
 and autumn, 1713, 1741–1762 and 1791–1871. An index weighted by group (`kyotoPrices()`), source `allen-unger-kyoto`,
 chained onto Japan's series before 1818 at the geometric mean of the ratio over 1818–1870; tier D. Clio Infra's Japan
 before 1871 turned out to be Osaka's white rice price alone (it matches Allen–Unger's Osaka rice year for year); its
-notes now say so. The monme takes economy `JP`. Open: rice or a basket for 1818–1870, and the ryō (R-068).
+notes now say so. The monme takes economy `JP`.
+
+**Same day (R-068):** the index now uses every Mitsui series Allen–Unger holds, Kyoto, Osaka and Edo, with Osaka's
+white and glutinous rice as a group weighted 4 (`japanPrices()`, source `allen-unger-japan`), fitted over
+1741–1871 at once, so the change of goods at 1818 needs no hand-made join (the step 1817–1818 is −8%, against −22%
+before). It replaces Clio Infra's rice for 1741–1870 and is scaled to the series at 1871. C from 1818, D before.
+Rice alone rose 131% over 1820–1850; the basket, 59%. The ryō is left without an economy.
 
 ### Gold and silver while sterling was paper, 1797–1820 (2026-12-10, R-066)
 

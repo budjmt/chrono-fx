@@ -110,8 +110,10 @@ checked by reading `static/data/core/history.json` directly (`node`, `python3`).
 - **Dates:** `YYYY-MM-DD`. **Years:** BCE and CE, never BC and AD; "CE" only below 1000 or in a range crossing
   zero ("211 BCE – 215 CE"). Internally, years are astronomical (1 BCE = 0).
 - **Currencies:** the catalog's codes: ISO 4217 where one exists, otherwise the app's own three-letter codes
-  with an `X-` prefix (`X-XRD`, the denarius; `X-DER`, the Reichsmark). Check `static/data/core/catalog.json`;
-  codes were renamed on 2026-12-07.
+  with an `X-` prefix: a country's ISO country code and a letter where the country still exists (`X-DER`, the
+  Reichsmark; `X-JPR`, the ryō), `X` and two letters where none does (`X-XRD`, the denarius). Give such currencies
+  their country as issuer, which the country filter uses. Check `static/data/core/catalog.json`; codes were renamed
+  on 2026-12-07.
 - **Tiers:** A Official, B Secondary, C Uncertain, D Rough, E Order of magnitude (spec §6.3). Choose by what the
   source supports.
 - **Ratios:** lineage ratios are old units per new unit. Exchange rates are units of the currency per US dollar

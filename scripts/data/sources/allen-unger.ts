@@ -513,52 +513,55 @@ export async function englishPrices(): Promise<Map<Year, number>> {
 }
 
 /**
- * Kyoto's retail goods in silver monme, by group, as the Mitsui house's Kyoto branch recorded them
- * (Mitsui Bunko, Trends of Major Prices in Early Modern Japan, 1989, table 6; the year's mean of
- * spring and autumn, by way of Bassino's GPIH file). The table's white rice, wheat and glutinous
- * rice aren't in Allen–Unger, so the basket has no grain.
+ * The Mitsui house's retail prices in silver monme, by group: its Kyoto, Osaka and Edo branches
+ * (Mitsui Bunko, Trends of Major Prices in Early Modern Japan, 1989, tables 6–8; the year's mean of
+ * spring and autumn, by way of Bassino's GPIH file). Kyoto's from 1741 (with a gap 1763–1790), Osaka's
+ * and Edo's from 1818. Rice is Osaka's only: Allen–Unger leaves out the other tables' rice.
  */
-const KYOTO_BASKET: Record<string, string[]> = {
-	food: ['Miso', 'Salt', 'Soya Sauce', 'Vinegar'],
+const JAPAN_BASKET: Record<string, string[]> = {
+	rice: ['Rice'],
+	food: ['Miso', 'Salt', 'Soya Sauce', 'Vinegar', 'Wheat'],
 	drink: ['Sake', 'Tea'],
-	fuel: ['Firewood', 'Oil', 'Candles'],
+	fuel: ['Firewood', 'Charcoal', 'Oil', 'Candles'],
 	other: ['Tobacco']
 };
-/** Each group's weight: ours, food first. */
-const KYOTO_WEIGHTS: Record<string, number> = { food: 3, drink: 2, fuel: 2, other: 0.5 };
+/** Each group's weight, shared among its items in every city: ours, rice as the staple (R-068). */
+const JAPAN_WEIGHTS: Record<string, number> = { rice: 4, food: 3, drink: 2, fuel: 2, other: 0.5 };
 
-/** The years the Kyoto index covers: 1741–1762 and 1791–1871 (its 1713 stands alone, unused). */
+/** The index's first year, and the first with rice and three cities. */
 export const KYOTO_FROM: Year = 1741;
+export const JAPAN_RICE_FROM: Year = 1818;
 
 /**
- * Prices in Kyoto 1741–1871, in silver monme, an index (1850 = 1), fitted as the English one is.
- * Within about 15% a decade of the same goods in Osaka and Edo over 1818–1871 (25–28% in the 1860s).
+ * Prices in Japan 1741–1871, in silver monme, an index (1850 = 1), fitted as the English one is:
+ * each city's good is an item, so the fit carries the level across 1818, where rice, Osaka and Edo
+ * join Kyoto's goods. Kyoto's own goods agree with Osaka's and Edo's within about 15% a decade over
+ * 1818–1871 (25–28% in the 1860s). 1713 stands alone and is left out.
  */
-export async function kyotoPrices(): Promise<Map<Year, number>> {
+export async function japanPrices(): Promise<Map<Year, number>> {
 	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
 	const groupOf = new Map<string, string>();
-	for (const [group, items] of Object.entries(KYOTO_BASKET))
+	for (const [group, items] of Object.entries(JAPAN_BASKET))
 		for (const i of items) groupOf.set(i, group);
 	const obs: Observation[] = [];
 	for (const r of parseCsv(text)) {
-		if (r.Market !== 'Kyoto' || !groupOf.has(r.Commodity!)) continue;
+		if (!['Kyoto', 'Osaka', 'Edo'].includes(r.Market!) || !groupOf.has(r.Commodity!)) continue;
 		if (!r.Source_Raw?.includes('Mitsui Bunko')) continue;
 		const year = Number(r.Item_Years);
 		const monme = Number(r.Item_Value_Original);
 		if (!Number.isInteger(year) || year < KYOTO_FROM || !(monme > 0)) continue;
-		obs.push({ item: r.Commodity!, year, log: Math.log(monme) });
+		obs.push({ item: [r.Market, r.Commodity, r.Variety].join('|'), year, log: Math.log(monme) });
 	}
 	const items = [...new Set(obs.map((o) => o.item))];
-	if (items.length !== groupOf.size)
-		throw new Error(
-			`Allen–Unger: Kyoto prices lack ${[...groupOf.keys()].filter((i) => !items.includes(i)).join(', ')}`
-		);
-	const inGroup = (g: string) => items.filter((i) => groupOf.get(i) === g).length;
-	const weight = new Map(
-		items.map((i) => [i, KYOTO_WEIGHTS[groupOf.get(i)!]! / inGroup(groupOf.get(i)!)])
-	);
+	const group = (item: string) => groupOf.get(item.split('|')[1]!)!;
+	for (const g of Object.keys(JAPAN_BASKET))
+		if (!items.some((i) => group(i) === g))
+			throw new Error(`Allen–Unger: Japan's prices lack ${g}`);
+	if (items.length < 30) throw new Error(`Allen–Unger: only ${items.length} Japanese series`);
+	const inGroup = (g: string) => items.filter((i) => group(i) === g).length;
+	const weight = new Map(items.map((i) => [i, JAPAN_WEIGHTS[group(i)]! / inGroup(group(i))]));
 	const year = fitIndex(obs, weight);
-	if (year.size < 100) throw new Error(`Allen–Unger: only ${year.size} years of Kyoto prices`);
+	if (year.size < 100) throw new Error(`Allen–Unger: only ${year.size} years of Japanese prices`);
 	const base = year.get(1850)!;
 	return new Map([...year].sort(([a], [b]) => a - b).map(([y, v]) => [y, Math.exp(v - base)]));
 }

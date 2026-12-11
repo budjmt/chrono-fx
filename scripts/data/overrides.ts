@@ -593,7 +593,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 		Object.entries(OLDER_LSD).map(([id, cite]) => [id, { subdivision: TWELVE, cite }])
 	),
 	// The Tokugawa gold units, throughout the ryō's life (R-038).
-	'X-XRY': {
+	'X-JPR': {
 		subdivision: '1 ryō = 4 bu = 16 shu',
 		cite: wiki(
 			'Tokugawa coinage',

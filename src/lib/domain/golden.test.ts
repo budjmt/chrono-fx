@@ -1494,7 +1494,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 	});
 
 	it('weighs the ryō by its koban, recoinage by recoinage (R-038)', () => {
-		const grams = (year: number) => amount(run(1, 'X-XRY', year, 'XAU', year, 'cti')) * OZ;
+		const grams = (year: number) => amount(run(1, 'X-JPR', year, 'XAU', year, 'cti')) * OZ;
 		const koban = (monme: number, pct: number) => (monme * 3.75 * pct) / 100;
 		near(grams(1650), (koban(4.76, 84.3) + koban(4.76, 86.8)) / 2, 1e-3);
 		near(grams(1700), koban(4.76, 57.4), 1e-3);
@@ -1505,21 +1505,21 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(grams(1850), koban(3, 56.8), 1e-3);
 		near(grams(1859), koban(2.4, 56.8), 1e-3);
 		near(grams(1865), koban(0.88, 56.8), 1e-3);
-		expect(run(1, 'X-XRY', 1700, 'XAU', 1700, 'cti')).toMatchObject({ tier: 'C' });
-		expect(run(1, 'X-XRY', 1600, 'XAU', 1600, 'cti').ok).toBe(false);
-		expect(run(1, 'X-XRY', 1850, 'USD', 2020, 'metal').ok).toBe(true);
+		expect(run(1, 'X-JPR', 1700, 'XAU', 1700, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-JPR', 1600, 'XAU', 1600, 'cti').ok).toBe(false);
+		expect(run(1, 'X-JPR', 1850, 'USD', 2020, 'metal').ok).toBe(true);
 	});
 
 	it('links the ryō to the yen one-for-one for reading only, as the 1871 act did (R-038)', () => {
-		const l = history.lineage.find((x) => x.from === 'X-XRY' && x.to === 'JPY')!;
+		const l = history.lineage.find((x) => x.from === 'X-JPR' && x.to === 'JPY')!;
 		expect(l).toMatchObject({ ratio: 1, date: '1871-06-27', informational: true });
 		// Converted by gold: a Man’en koban's 1.87 g against the yen's 1.5 g.
-		const r = run(1, 'X-XRY', 1870, 'XAU', 1870, 'cti');
+		const r = run(1, 'X-JPR', 1870, 'XAU', 1870, 'cti');
 		near(amount(r) * OZ, (0.88 * 3.75 * 56.8) / 100, 1e-3);
 	});
 
 	it('weighs the silver monme by its chōgin, issue by issue (R-038)', () => {
-		const grams = (year: number) => amount(run(1, 'X-XMM', year, 'XAG', year, 'cti')) * OZ;
+		const grams = (year: number) => amount(run(1, 'X-JPM', year, 'XAG', year, 'cti')) * OZ;
 		const silver = (pct: number) => (3.75 * pct) / 100;
 		near(grams(1650), silver(80), 1e-3);
 		near(grams(1700), silver(64), 1e-3);
@@ -1531,20 +1531,20 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(grams(1830), silver(36), 1e-3);
 		near(grams(1850), silver(26), 1e-3);
 		near(grams(1865), silver(13.5), 1e-3);
-		expect(run(1, 'X-XMM', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'C' });
-		expect(run(1, 'X-XMM', 1870, 'XAG', 1870, 'cti').ok).toBe(false);
+		expect(run(1, 'X-JPM', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-JPM', 1870, 'XAG', 1870, 'cti').ok).toBe(false);
 	});
 
 	it('puts the ryō near its official 60 monme of 1700, through gold and silver (R-038)', () => {
-		const monme = amount(run(1, 'X-XRY', 1700, 'X-XMM', 1700, 'cti'));
+		const monme = amount(run(1, 'X-JPR', 1700, 'X-JPM', 1700, 'cti'));
 		expect(monme).toBeGreaterThan(50);
 		expect(monme).toBeLessThan(75);
 	});
 
 	it('shows the mon and its 1871 rate to the yen, but converts nothing (R-038)', () => {
-		const l = history.lineage.find((x) => x.from === 'X-XMN' && x.to === 'JPY')!;
+		const l = history.lineage.find((x) => x.from === 'X-JPC' && x.to === 'JPY')!;
 		expect(l).toMatchObject({ ratio: 1000, date: '1871-06-27', informational: true });
-		expect(run(1000, 'X-XMN', 1850, 'JPY', 1900, 'cti').ok).toBe(false);
+		expect(run(1000, 'X-JPC', 1850, 'JPY', 1900, 'cti').ok).toBe(false);
 	});
 
 	it('prices gold in paper pounds while sterling was inconvertible, 1797–1820 (R-066)', () => {
@@ -1559,23 +1559,25 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(1, 'XAU', 1800, 'XAG', 1800, 'cti')), 15.68, 1e-3);
 		near(amount(run(1, 'XAU', 1815, 'XAG', 1815, 'cti')), 15.26, 1e-3);
 		for (let y = 1797; y <= 1820; y++)
-			expect(run(1, 'X-XRY', y, 'X-XMM', y, 'cti').ok, `${y}`).toBe(true);
+			expect(run(1, 'X-JPR', y, 'X-JPM', y, 'cti').ok, `${y}`).toBe(true);
 	});
 
-	it('moves the monme through time by Kyoto’s prices, then Osaka’s rice (R-067)', () => {
-		// Kyoto's basket (Allen–Unger, Mitsui Bunko): 1817 against 1800, rated D.
-		const kyoto = run(100, 'X-XMM', 1800, 'X-XMM', 1817, 'itc');
-		near(amount(kyoto), 92.98, 1e-3);
+	it('moves the monme through time by the Mitsui house’s prices (R-067, R-068)', () => {
+		// Kyoto's goods only, without rice, before 1818: rated D.
+		const kyoto = run(100, 'X-JPM', 1800, 'X-JPM', 1817, 'itc');
+		near(amount(kyoto), 91.943, 1e-4);
 		expect(kyoto).toMatchObject({ tier: 'D' });
-		near(amount(run(100, 'X-XMM', 1741, 'X-XMM', 1762, 'itc')), 89.87, 1e-3);
-		// Clio Infra's Japan before 1871 is Osaka's white rice: 57.85 monme a koku in 1820, 133.75 in 1850.
-		const rice = run(100, 'X-XMM', 1820, 'X-XMM', 1850, 'itc');
-		near(amount(rice), (100 * 133.75) / 57.85, 1e-4);
-		expect(rice).toMatchObject({ tier: 'C' });
+		near(amount(run(100, 'X-JPM', 1741, 'X-JPM', 1762, 'itc')), 89.52, 1e-4);
+		// From 1818 rice, Osaka and Edo join: C. Rice alone (Clio Infra's) rose to 231.2.
+		const basket = run(100, 'X-JPM', 1820, 'X-JPM', 1850, 'itc');
+		near(amount(basket), 159.287, 1e-4);
+		expect(basket).toMatchObject({ tier: 'C' });
 		// No prices for 1763–1790: nothing converts across the gap.
-		expect(run(100, 'X-XMM', 1750, 'X-XMM', 1800, 'itc').ok).toBe(false);
+		expect(run(100, 'X-JPM', 1750, 'X-JPM', 1800, 'itc').ok).toBe(false);
 		// The yen's own conversions are unchanged.
-		near(amount(run(1, 'JPY', 1900, 'JPY', 2020, 'itc')), 3993.9, 1e-4);
+		near(amount(run(1, 'JPY', 1900, 'JPY', 2020, 'itc')), 3993.9, 1e-4); // Listed under Japan, so the browse dialog's country filter finds them.
+		for (const id of ['X-JPR', 'X-JPM', 'X-JPC'])
+			expect(catalog.currencies.find((c) => c.id === id)?.issuers).toEqual(['JP']);
 	});
 
 	it('weighs the Spanish dollar at each reform', () => {

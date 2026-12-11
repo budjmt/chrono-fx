@@ -393,9 +393,9 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
-	'allen-unger-kyoto': {
-		id: 'allen-unger-kyoto',
-		name: 'Allen–Unger Global Commodity Prices database (DANS edition): Kyoto prices 1741–1817, as an index',
+	'allen-unger-japan': {
+		id: 'allen-unger-japan',
+		name: 'Allen–Unger Global Commodity Prices database (DANS edition): Japanese prices 1741–1870, as an index',
 		url: 'https://doi.org/10.17026/dans-zsu-xavf',
 		license: 'CC0 1.0',
 		ref: {
@@ -404,7 +404,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '2026',
 			title: 'Allen–Unger Global Commodity Prices database',
 			detail:
-				'Commodities: Kyoto (Mitsui Bunko, Trends of Major Prices in Early Modern Japan, 1989, table 6), 1741–1871; Version 2',
+				'Commodities: Kyoto, Osaka and Edo (Mitsui Bunko, Trends of Major Prices in Early Modern Japan, 1989, tables 6–8), 1741–1871; Version 2',
 			publisher: 'DANS Data Station Social Sciences and Humanities',
 			url: 'https://doi.org/10.17026/dans-zsu-xavf',
 			retrieved: '2026-12-10'

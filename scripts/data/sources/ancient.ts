@@ -331,7 +331,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ducat'
 	},
 	{
-		id: 'X-XRY',
+		id: 'X-JPR',
 		name: 'Japanese ryō',
 		aliases: [
 			'ryō',
@@ -346,7 +346,7 @@ export const ANCIENT: Currency[] = [
 			'Japan'
 		],
 		minorUnits: 2,
-		issuers: [],
+		issuers: ['JP'],
 		region: 'asia',
 		// The Tokugawa gold ryō, from the Keichō koban of 1601 until the yen replaced it in 1871 (R-038).
 		validFrom: 1601,
@@ -356,7 +356,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ryō (Japanese coin)'
 	},
 	{
-		id: 'X-XMM',
+		id: 'X-JPM',
 		name: 'Japanese silver monme',
 		aliases: [
 			'monme',
@@ -370,7 +370,7 @@ export const ANCIENT: Currency[] = [
 			'Osaka'
 		],
 		minorUnits: 2,
-		issuers: [],
+		issuers: ['JP'],
 		region: 'asia',
 		// Silver money by weight, from the Keichō chōgin of 1601 until the government stopped it in
 		// May 1868 (R-038).
@@ -383,11 +383,11 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Momme (unit)'
 	},
 	{
-		id: 'X-XMN',
+		id: 'X-JPC',
 		name: 'Japanese mon',
 		aliases: ['mon', '文', 'kan', '貫', 'Kan’ei Tsūhō', 'Kan-ei Tsuho', 'zeni', 'Japanese cash'],
 		minorUnits: 0,
-		issuers: [],
+		issuers: ['JP'],
 		region: 'asia',
 		// Copper and iron coins, "from the Muromachi period in 1336 until the early Meiji period in
 		// 1870", circulating with the sen until 1891 (Wikipedia). Shown, not converted: its rate
@@ -2612,8 +2612,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XAR', hub: 'XAG', reach: REACH, anchors: anchorsOf(DRACHMA_STANDARDS) },
 	{ id: 'X-XBS', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
 	{ id: 'X-XVD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
-	{ id: 'X-XRY', hub: 'XAU', reach: REACH, anchors: anchorsOf(RYO_STANDARDS) },
-	{ id: 'X-XMM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MONME_STANDARDS) },
+	{ id: 'X-JPR', hub: 'XAU', reach: REACH, anchors: anchorsOf(RYO_STANDARDS) },
+	{ id: 'X-JPM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MONME_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{
 		id: 'X-XVL',

@@ -105,7 +105,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-065](#r-065) | Price breaks at an annual conversion's endpoint                                  | P1  | done       | Claude Code |                                              |
 | [R-066](#r-066) | Gold and silver in 1797–1820                                                     | P2  | done       |             |                                              |
 | [R-067](#r-067) | A price index for the silver monme, 1741–1871                                    | P2  | done       | Claude Code |                                              |
-| [R-068](#r-068) | Japan's prices 1818–1870: rice alone, or a basket                                | P2  | open       |             |                                              |
+| [R-068](#r-068) | Japan's prices 1818–1870: rice alone, or a basket                                | P2  | done       | Claude Code |                                              |
 
 Next free ID: **R-069**.
 
@@ -868,7 +868,7 @@ P2 · Suited to: Deep Research, then Codex · Origin: [deep-history-backlog §6,
 **Closed 2026-12-10 by Claude Code, as the user decided** (commit `R-013, …: …`): no ryō link. The 1871 law, Ueda's tables and the Bank of Japan's redemption prices were verified, but 1:1 holds only for accounts (a Keichō koban redeemed at 10.06 yen), and Ueda's standards are documented, not reconstructed. No production change.
 
 **Reopened and integrated 2026-12-10 by Claude Code, as the user asked** (commit `R-038: …`): the ryō is in the
-catalog (`X-XRY`, 1601–1871), converted by the gold in its koban, recoinage by recoinage: Keichō 1601 (4.76 monme at
+catalog (`X-JPR`, 1601–1871), converted by the gold in its koban, recoinage by recoinage: Keichō 1601 (4.76 monme at
 84.3–86.8%), Genroku 1695 (57.4%), Hōei 1710 (2.5 monme, 84.3%), Kyōhō 1714 (86.8%), Genbun 1736 (3.5 monme,
 65.7%), Bunsei 1819 (56.4%), Tenpō 1837 (3 monme, 56.8%), Ansei 1859 (2.4 monme) and Man'en 1860 (0.88 monme), from
 Japanese Wikipedia's list of issues (CC BY-SA), which agrees with Ueda's Table A-1 issue by issue; Ueda stays
@@ -878,10 +878,10 @@ through (`informational`), citing the old coins' exchange by metal content. Amou
 (1 ryō = 4 bu = 16 shu, Wikipedia "Tokugawa coinage").
 
 **The monme and the mon, 2026-12-10 by Claude Code, as the user asked** (commit `R-038: …`): the silver monme
-(`X-XMM`, 1601–1868) is converted by the silver in its chōgin, from Japanese Wikipedia's list of issues: 80% from
+(`X-JPM`, 1601–1868) is converted by the silver in its chōgin, from Japanese Wikipedia's list of issues: 80% from
 1601, 64% from 1695, 50% from 1706, 32% in 1710, 20% from 1711, 80% from 1714, 46% from 1736, 36% from 1820, 26% from
 1837 and 13–14% from 1859, times 3.75 g, tier C. It ends with the government's stop on silver money in May 1868. Check:
-through gold and silver the ryō comes to 63 monme in 1700, against the official 60. The copper mon (`X-XMN`,
+through gold and silver the ryō comes to 63 monme in 1700, against the official 60. The copper mon (`X-JPC`,
 1336–1891) is in the catalog without a conversion, since its rate floated; its 1871 rate to the yen (1 bronze mon = 1
 rin) is shown only. Since R-066 both units also convert in 1797–1820. Still open: a
 market rate for the mon; the Osaka rice prices and the Kobe silver–gold and silver–copper rates (Kimura's source;
@@ -1290,7 +1290,7 @@ go ahead.
 P2 · Suited to: Claude Code (data), Codex (checking the series against the GPIH workbook) · Origin: the search for
 alternatives to the Kobe database (R-038, 2026-12-10)
 
-- **Question:** The monme (`X-XMM`) and the ryō have no price index, so they convert across years only by metal.
+- **Question:** The monme (`X-JPM`) and the ryō have no price index, so they convert across years only by metal.
   Allen–Unger (CC0, already a source) holds the Mitsui Bunko retail prices in silver monme: Kyoto nine goods in
   1713, 1741–1762 and 1791–1871; Osaka and Edo 1818–1871, with Osaka white rice
   ([note](investigations/R-038-japanese-ryo/2026-12-10-alternatives-to-kobe.md)).
@@ -1326,12 +1326,23 @@ P2 · Suited to: the user (decision), then Claude Code (data) · Origin: R-067 (
 - **Question:** Japan's price index before 1871 is Clio Infra's, which is Osaka's white rice alone (R-067). The
   Mitsui Bunko tables in Allen–Unger (CC0) also have nine or more other goods in Osaka, Edo and Kyoto for
   1818–1871. Should 1818–1870 become a basket of rice and those goods (rice weighted as the staple), replacing
-  Clio's rice there, so the measure is the same before and after 1818? And should the ryō (`X-XRY`) take economy
+  Clio's rice there, so the measure is the same before and after 1818? And should the ryō (`X-JPR`) take economy
   `JP` too? Its prices would then be in silver, so a ryō's inflation would ignore the ryō's rise against the monme
   (about 73 to 103 monme between 1750 and 1850 by the metal route).
 - **Recommendation:** the basket, rice weighted 4 against the English index's grain; rice stays the larger part.
   Leave the ryō without an economy until a market ryō–monme rate exists (OUTREACH item 5).
 - **Acceptance:** the user's decision recorded here; if a basket, S2, S3 and golden tests as for R-067.
+- **Decided by the user 2026-12-10:** the basket, as a price index only (not a commodity unit like wheat or
+  barley); the ryō stays without an economy.
+- **Done 2026-12-10 by Claude Code.** `japanPrices()` replaces `kyotoPrices()`: every Mitsui series in Allen–Unger
+  (Kyoto, Osaka, Edo; 35 city-goods), grouped rice 4 (Osaka's white and glutinous), food 3 (miso, salt, soy
+  sauce, vinegar, wheat), drink 2, fuel 2, tobacco 0.5, fitted over 1741–1871 at once. Source `allen-unger-japan`,
+  C from 1818 and D before; it replaces Clio Infra's rice for 1741–1870 and is scaled to the series at 1871. The
+  1817–1818 step is −8% (−22% with the earlier join). 1866 is no longer a doubling year (+74%, where rice alone
+  doubled). An independent Python fit agrees to 1e-5. Golden tests updated.
+  - Also: the three Japanese units were renamed to the country pattern (`X-XRY` → `X-JPR`, `X-XMM` → `X-JPM`,
+    `X-XMN` → `X-JPC`; none had been published) and given Japan as issuer, so the browse dialog's country filter
+    lists them. AGENTS.md now states the pattern.
 
 <a id="r-066"></a>
 

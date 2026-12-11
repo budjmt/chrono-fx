@@ -116,8 +116,9 @@ import { SILVER_FX } from './sources/us-mint.js';
 import {
 	ENGLISH_PRICES_C_FROM,
 	englishPrices,
+	JAPAN_RICE_FROM,
 	KYOTO_FROM,
-	kyotoPrices,
+	japanPrices,
 	guilderSilver,
 	poundSilver
 } from './sources/allen-unger.js';
@@ -211,7 +212,7 @@ const SHORT: Record<string, string> = {
 	'ons-cpi': 'the ONS',
 	'clio-cpi': 'Clio Infra',
 	'allen-unger-prices': 'Allen–Unger',
-	'allen-unger-kyoto': 'Allen–Unger (Kyoto)',
+	'allen-unger-japan': 'Allen–Unger (Mitsui Bunko)',
 	'imf-weo': 'the IMF World Economic Outlook',
 	'escwa-sa-1989': 'the ESCWA Statistical Abstract 1978–1987',
 	'un-syb-1981': 'the UN Statistical Yearbook 1981',
@@ -1332,29 +1333,30 @@ function chainMedievalGB(base: Points, medieval: Map<number, number>) {
 	}
 }
 
-/** Clio Infra's Japan before the yen: one good, as it turns out (R-067). */
-const JP_RICE_NOTE =
-	'Before 1871 Clio Infra’s figures for Japan are the price of white rice in Osaka, in silver monme (the Mitsui house’s records): they match it year for year. One good, so they swing with the harvest.';
-
 /**
- * Japan's prices before Clio Infra's start (1818), from Kyoto's goods (kyotoPrices), R-067: scaled
- * to the rice series by the geometric mean of their ratio over the years both cover, so no single
- * harvest sets the level. The gap 1763–1790 has no prices and stays a gap.
+ * Japan before the yen (R-067, R-068): the Mitsui house's prices (japanPrices) replace Clio Infra's
+ * there, which before 1871 are Osaka's white rice alone (they match it year for year). Scaled to the
+ * series at 1871, its last year. The gap 1763–1790 has no prices and stays a gap (CPI_BREAKS).
  */
-function chainKyotoJP(base: Points, kyoto: Map<number, number>) {
-	const at = Math.min(...base.keys());
-	const both = [...kyoto.keys()].filter((y) => y >= at && y <= 1870 && base.has(y));
-	if (both.length < 40) throw new Error(`Kyoto prices: only ${both.length} years overlap at ${at}`);
-	const scale = Math.exp(
-		both.reduce((s, y) => s + Math.log(base.get(y)!.value / kyoto.get(y)!), 0) / both.length
-	);
-	for (const [y, p] of base)
-		if (y < 1871 && p.source === 'clio-cpi')
-			base.set(y, { ...p, note: `${JP_RICE_NOTE} ${p.note ?? ''}`.trim() });
-	const note = `Prices of miso, salt, soy sauce, vinegar, sake, tea, firewood, lamp oil, candles and tobacco in Kyoto, in silver monme (the Mitsui house’s Kyoto branch; Mitsui Bunko, by way of Allen and Unger’s Global Commodity Prices), as an index weighted by group. No rice: it is scaled to the Osaka rice series over ${both[0]}–${both.at(-1)}, which rose about twice as fast as these goods over 1818–1850, so the level at the join is rough.`;
-	for (const [y, value] of kyoto)
+function japanBeforeYen(base: Points, japan: Map<number, number>) {
+	const at = 1871;
+	const join = base.get(at);
+	if (!join || !japan.has(at)) throw new Error(`Japan's prices: nothing to join at ${at}`);
+	for (const y of [...base.keys()]) if (y < at) base.delete(y);
+	const scale = join.value / japan.get(at)!;
+	const how =
+		'Prices of rice, wheat, miso, salt, soy sauce, vinegar, sake, tea, fuel, candles and tobacco in silver monme, as the Mitsui house’s branches recorded them (Mitsui Bunko, by way of Allen and Unger’s Global Commodity Prices), as an index weighted by group, rice most';
+	for (const [y, value] of japan)
 		if (y >= KYOTO_FROM && y < at)
-			base.set(y, { value: value * scale, source: 'allen-unger-kyoto', tier: 'D', note });
+			base.set(y, {
+				value: value * scale,
+				source: 'allen-unger-japan',
+				tier: y < JAPAN_RICE_FROM ? 'D' : 'C',
+				note:
+					y < JAPAN_RICE_FROM
+						? `${how}. Before ${JAPAN_RICE_FROM} only Kyoto’s goods survive here, without rice, the main staple, so this is rough.`
+						: `${how}, in Kyoto, Osaka and Edo. Rice is Osaka’s.`
+			});
 }
 
 /** Bridge a break with its estimate (CPI_JOINS): the earlier run moves, the later one's first year says so. */
@@ -1878,8 +1880,8 @@ async function main() {
 		);
 	/** English prices before Clio Infra's start (sources/allen-unger.ts). */
 	const medievalGB = await englishPrices();
-	/** Japan's prices before Clio Infra's start (sources/allen-unger.ts). */
-	const kyoto = await kyotoPrices();
+	/** Japan's prices before the yen (sources/allen-unger.ts). */
+	const japan = await japanPrices();
 	/** The UK's prices 1770–1870 follow Clio Infra's rates, not BIS's (see below). */
 	const [GB_CLIO_FROM, GB_CLIO_TO] = [1770, 1870];
 	/** The UK from 1950: the ONS's own CPI, not the World Bank's (sources/ons.ts). */
@@ -2103,7 +2105,7 @@ async function main() {
 		}
 		// England before 1499: an index of goods' prices in pence, chained over the years both cover.
 		if (e === 'GB') chainMedievalGB(base, medievalGB);
-		if (e === 'JP') chainKyotoJP(base, kyoto);
+		if (e === 'JP') japanBeforeYen(base, japan);
 		if (weoE && WEO_TAIL.includes(e)) {
 			const end = Math.max(...base.keys());
 			const scale = base.get(end)!.value / weoE.get(end)!;

@@ -158,11 +158,12 @@ export const CONTEXT: Record<
 		context:
 			'English prices from 1209 until Clio Infra’s series begins in 1499: an index we build from Gregory Clark’s yearly prices of grain, dairy, herring, drink, fuel, cloth, salt and iron, as Allen and Unger’s open database gives them, weighted towards food. It has no meat, ale or rent. From 1330 it is within 8% of Clark’s own index by decade; before 1330 it runs below it, by 11–17% from 1250 and by 2–27% before.'
 	},
-	'allen-unger-kyoto': {
+	'allen-unger-japan': {
 		group: 'prices',
-		tier: 'D',
+		tier: 'C',
+		tierNote: 'D before 1818, when only Kyoto’s goods survive, without rice.',
 		context:
-			'Japanese prices from 1741 until Clio Infra’s series begins in 1818: an index we build from the Mitsui house’s Kyoto prices of miso, salt, soy sauce, vinegar, sake, tea, firewood, lamp oil, candles and tobacco, in silver monme, as Allen and Unger’s open database gives them. It has no rice, the main staple, and is scaled to Clio’s, which is Osaka’s rice price alone; the two moved differently, so the level is rough. No prices survive for 1763–1790.'
+			'Japanese prices before the yen, 1741–1870: an index we build from the Mitsui house’s prices in silver monme in Kyoto, Osaka and Edo (rice, wheat, miso, salt, soy sauce, vinegar, sake, tea, fuel, candles, tobacco), as Allen and Unger’s open database gives them, weighted towards rice. Before 1818 only Kyoto’s goods survive, without rice. No prices survive for 1763–1790.'
 	},
 	'us-mint-silver': {
 		group: 'fx',
