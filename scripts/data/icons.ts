@@ -33,7 +33,8 @@ import {
 	EXCLUDED_FLAG_FILES,
 	GALLERY_IMAGES,
 	FLAG_ERAS,
-	WITHDRAWN_TERRITORIES
+	WITHDRAWN_TERRITORIES,
+	FILED_UNDER
 } from './overrides.js';
 import {
 	commonsFiles,
@@ -225,9 +226,12 @@ export function choosePictures(
 	for (const s of statements) byCode.set(s.code, [...(byCode.get(s.code) ?? []), s]);
 
 	// The issuer named by the ISO code (JPY → JP), or a pre-ISO currency's only issuer.
+	// None for a currency only filed under a later country (FILED_UNDER): not its flag.
 	const issuerOf = (c: Currency) =>
-		c.issuers.find((t) => t === c.id.slice(0, 2)) ??
-		(c.id.startsWith('X-') && c.issuers.length === 1 ? c.issuers[0] : undefined);
+		FILED_UNDER[c.id]
+			? undefined
+			: (c.issuers.find((t) => t === c.id.slice(0, 2)) ??
+				(c.id.startsWith('X-') && c.issuers.length === 1 ? c.issuers[0] : undefined));
 	const byIssuer = new Map<string, Currency[]>();
 	for (const c of currencies) {
 		const t = issuerOf(c);

@@ -55,7 +55,9 @@ import {
 	PRE_DECIMAL,
 	UNION_CODES,
 	UNION_ECONOMIES,
-	WITHDRAWN_TERRITORIES
+	WITHDRAWN_TERRITORIES,
+	HISTORICAL_POLITIES,
+	FILED_UNDER
 } from './overrides.js';
 
 const require = createRequire(import.meta.url);
@@ -552,6 +554,8 @@ export function buildCatalog(): Catalog {
 	);
 	// Gold and silver, by the troy ounce (sources/bullion.ts).
 	currencies.push(...METALS, ...ANCIENT);
+	// Earlier states' currencies under the countries they lie within, for the filter (FILED_UNDER).
+	for (const c of currencies) if (FILED_UNDER[c.id]) c.issuers = FILED_UNDER[c.id]!;
 	// Pre-decimal sub-units, with the citation the UI shows (overrides.ts).
 	for (const c of currencies) {
 		const p = PRE_DECIMAL[c.id];
@@ -578,7 +582,10 @@ export function buildCatalog(): Catalog {
 		version: `cldr-${cldrVersion}`,
 		generatedAt: utcStamp().now,
 		currencies,
-		territoryNames: withdrawnTerritoryNames(new Set(currencies.flatMap((c) => c.issuers))),
+		territoryNames: {
+			...withdrawnTerritoryNames(new Set(currencies.flatMap((c) => c.issuers))),
+			...polityNames(new Set(currencies.flatMap((c) => c.issuers)))
+		},
 		sources: [
 			{
 				id: 'cldr',
@@ -630,6 +637,19 @@ function withdrawnTerritoryNames(used: Set<string>): Record<string, string> {
 				`${code}: CLDR replaces it with ${alias._replacement}, not ${ours.successor}`
 			);
 		out[code] = ours.name;
+	}
+	return out;
+}
+
+/** Names for the app's own issuer codes (X-ROM), each of which must be in HISTORICAL_POLITIES. */
+function polityNames(used: Set<string>): Record<string, string> {
+	const out: Record<string, string> = {};
+	for (const code of [...used].sort()) {
+		if (!code.startsWith('X-')) continue;
+		const polity = HISTORICAL_POLITIES[code];
+		if (!polity)
+			throw new Error(`Issuer ${code} is the app's own code: name it in HISTORICAL_POLITIES`);
+		out[code] = polity.name;
 	}
 	return out;
 }
@@ -757,7 +777,9 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 			// Its home's way of writing it, with cited exceptions.
 			const { drawn, cite, ...curated } = NOTATIONS[c.id] ?? { cite: undefined };
 			void cite;
-			const notation: Notation = { ...homeNotation(c), ...curated };
+			// Not a later country's way, for a currency only filed under it.
+			const home = FILED_UNDER[c.id] ? undefined : homeNotation(c);
+			const notation: Notation = { ...home, ...curated };
 			const found = signs.get(c.id);
 			const since = SIGNS_SINCE[c.id]?.since;
 			const spacing = SIGNS_SINCE[c.id]?.spacing;

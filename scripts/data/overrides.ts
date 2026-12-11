@@ -576,6 +576,54 @@ export const WITHDRAWN_TERRITORIES: Record<
 	}
 };
 
+/**
+ * Issuers that no modern country stands for, as the country filter lists them. A state that lies
+ * within one of today's countries is filed under it instead (Athens under Greece, Venice under
+ * Italy). The codes are the app's own: ISO 3166 has none for them.
+ */
+export const HISTORICAL_POLITIES: Record<string, { name: string; cite: Citation }> = {
+	'X-BAB': {
+		name: 'Babylonia',
+		cite: wiki(
+			'Babylonia',
+			'was an ancient Akkadian-speaking state and cultural area based on the city of Babylon in central-southern Mesopotamia'
+		)
+	},
+	'X-ROM': {
+		name: 'Ancient Rome',
+		cite: wiki('Ancient Rome', [
+			'In modern historiography, ancient Rome is the Roman civilisation from the founding of the Italian city of Rome',
+			'the Roman Republic'
+		])
+	},
+	'X-BYZ': {
+		name: 'Byzantine Empire',
+		cite: wiki(
+			'Byzantine Empire',
+			'The Byzantine Empire, also known as the Eastern Roman Empire, was the continuation of the Eastern part of the Roman Empire centred on Constantinople'
+		)
+	}
+};
+
+/**
+ * Earlier states' currencies filed under the countries they lie within, for the country filter
+ * and subregions: Athens under Greece, Venice and Florence under Italy. The issuer was the earlier
+ * state, so the country's flag and its way of writing amounts (CLDR) don't apply to them.
+ */
+export const FILED_UNDER: Record<string, string[]> = {
+	'X-XAR': ['GR'], // Athens
+	'X-XEP': ['GB'], // England
+	'X-XFD': ['FR', 'DE'], // Francia, at its heart
+	'X-XFF': ['IT'], // Florence
+	'X-XFL': ['IT'],
+	'X-XLT': ['FR'], // the kingdom of France
+	'X-XRG': ['DE'], // the Rhineland electors
+	'X-XSD': ['ES', 'MX', 'PE', 'BO'], // Spain, and its mints at Mexico City, Lima and Potosí
+	'X-XTF': ['IT'], // Tuscany
+	'X-XVD': ['IT'], // Venice
+	'X-XVL': ['IT']
+};
+
 /** Every former name of `territory`. */
 export const formerNames = (territory: string): string[] =>
 	(FORMER_NAMES[territory] ?? []).flatMap((e) => e.names);

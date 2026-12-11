@@ -38,7 +38,8 @@ import {
 	FLAG_ERAS,
 	FORMER_NAMES,
 	PRE_DECIMAL,
-	WITHDRAWN_TERRITORIES
+	WITHDRAWN_TERRITORIES,
+	HISTORICAL_POLITIES
 } from './overrides.js';
 
 export function allCitations(): { label: string; cite: Citation }[] {
@@ -48,6 +49,10 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		),
 		...Object.entries(WITHDRAWN_TERRITORIES).map(([code, t]) => ({
 			label: `WITHDRAWN_TERRITORIES.${code} (${t.name})`,
+			cite: t.cite
+		})),
+		...Object.entries(HISTORICAL_POLITIES).map(([code, t]) => ({
+			label: `HISTORICAL_POLITIES.${code} (${t.name})`,
 			cite: t.cite
 		})),
 		...Object.entries(ARTICLES).map(([id, cite]) => ({ label: `ARTICLES.${id}`, cite })),

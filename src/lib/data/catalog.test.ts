@@ -106,6 +106,31 @@ describe('CurrencyIndex.search (S1)', () => {
 	});
 });
 
+describe('issuers', () => {
+	it('gives every currency an issuer: only commodities and units of value have none', () => {
+		const none = catalog.currencies.filter((c) => !c.issuers.length && c.kind !== 'other');
+		expect(none.map((c) => c.id)).toEqual([]);
+		expect(index.get('X-XBS')!.issuers).toEqual(['X-BAB']);
+	});
+
+	it('files earlier states under the countries they lie within, without their flags', () => {
+		const venice = index.get('X-XVD')!;
+		expect(venice.issuers).toEqual(['IT']);
+		expect(venice.notation).toBeUndefined();
+		expect(index.get('X-XAR')!.issuers).toEqual(['GR']);
+		expect(index.get('X-XLT')!.icon?.kind).toBe('coin');
+	});
+
+	it('names the polities no country stands for', () => {
+		expect(index.get('X-XRS')!.issuers).toEqual(['X-ROM', 'X-BYZ']);
+		expect(catalog.territoryNames).toMatchObject({
+			'X-BAB': 'Babylonia',
+			'X-ROM': 'Ancient Rome',
+			'X-BYZ': 'Byzantine Empire'
+		});
+	});
+});
+
 describe('currencies known by several codes', () => {
 	it('joins a code change that kept the name, with each code’s first year', () => {
 		const afn = index.get('AFN')!;

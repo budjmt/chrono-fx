@@ -30,7 +30,7 @@ export const ANCIENT: Currency[] = [
 		name: 'Roman denarius',
 		aliases: ['denarius', 'denarii', 'Rome', 'Roman Republic', 'Roman Empire', 'Roman silver'],
 		minorUnits: 2,
-		issuers: [],
+		issuers: ['X-ROM'],
 		region: 'europe',
 		validFrom: -210,
 		// From 301 a unit of account, counted in Egypt's papyri to 388.
@@ -53,7 +53,7 @@ export const ANCIENT: Currency[] = [
 			'Roman gold'
 		],
 		minorUnits: 2,
-		issuers: [],
+		issuers: ['X-ROM', 'X-BYZ'],
 		region: 'europe',
 		validFrom: 312,
 		validTo: 1092,
@@ -185,7 +185,7 @@ export const ANCIENT: Currency[] = [
 			'Sumer'
 		],
 		minorUnits: 2,
-		issuers: [],
+		issuers: ['X-BAB'],
 		region: 'asia',
 		// A weight of silver, not a coin: from the Ur III norms (c. 2100 BCE) to the last
 		// Babylonian prices in silver (61 BCE).
@@ -208,7 +208,7 @@ export const ANCIENT: Currency[] = [
 			'Nicaea'
 		],
 		minorUnits: 2,
-		issuers: [],
+		issuers: ['X-BYZ'],
 		region: 'europe',
 		// Alexios I's gold coin of 1092, to the last struck under John VI (1347–1352).
 		validFrom: 1092,
