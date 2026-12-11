@@ -758,6 +758,29 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 			'Thus, there were 96 skilling rigsmønt to the rigsdaler.'
 		])
 	},
+	'X-SER': {
+		until: 1854,
+		system: {
+			main: 'riksdaler',
+			units: [
+				{
+					name: 'skilling',
+					plural: 'skilling',
+					sign: 'sk',
+					also: ['skillings', 'schilling'],
+					per: 48
+				},
+				{ name: 'rundstycke', plural: 'rundstycken', sign: 'rst', per: 12 }
+			],
+			prefixes: ['rdr.', 'rdr', 'rd.', 'rd']
+		},
+		subdivision: '1 riksdaler = 48 skilling = 576 rundstycken',
+		cite: wiki('Swedish riksdaler', [
+			'The new currency was based on the riksdaler subdivided into 48 skilling',
+			'with each skilling further subdivided into 12 rundstycken.',
+			'One riksdaler specie was equal to 4 riksdaler riksmynt, each of which was divided into 100 öre.'
+		])
+	},
 	'X-NOR': {
 		system: {
 			main: 'speciedaler',

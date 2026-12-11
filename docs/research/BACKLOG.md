@@ -1694,11 +1694,14 @@ P2 · Suited to: Codex · Origin: R-071 (the user's question of 2026-12-10)
   guilder to 1816 (20 stuivers); the Athenian drachma (6 obols); the denarius (10 asses to about 141 BCE, then 4
   sestertii of 4 asses, to 275 CE, the last sestertii). The signs (s, d, sgr, pf, sk, HS) are the usual
   abbreviations; how each was written at the time is R-059's question.
-  - **Still open:** the Swedish riksdaler. The article's 48 skilling of 12 rundstycken is the riksdaler of 1777,
-    but the catalog's prices are in riksdaler riksgälds ("1 riksdaler banco = 1+1⁄2 riksdaler riksgälds"), and from
-    1834 there were 128 skilling banco to the riksdaler specie, at 2⅔ riksdaler banco (**derived:** 128 ÷ 2⅔ = 48
-    skilling banco to the riksdaler banco). Which skilling, at what ratio, divided the riksgälds riksdaler? Also
-    open: the Athenian obol's chalkoi (8 or 12 by city), Prussia proper before 1821 (3 Polish gulden of 30
+  - **Swedish riksdaler, 2026-12-11:** 48 skilling of 12 rundstycken to 1854, then decimal (English Wikipedia,
+    "Swedish riksdaler": "subdivided into 48 skilling", "each of which was divided into 100 öre", of the 1855
+    riksmynt). The riksgälds question is settled by the ordinance itself: Swedish Wikipedia, "Skilling", gives the
+    royal ordinance of 27 November 1776 as dividing "varje riksdaler" (every riksdaler) into 48 skilling of 12
+    rundstycken, and the Debt Office struck its own skilling tokens from 1799. So each kind of riksdaler, specie,
+    banco or riksgälds, had 48 skilling of its own kind; the app reads skilling as 1/48 of whichever riksdaler the
+    amount is in. Only the English article is cited in the data, as an entry takes one citation.
+  - **Still open:** the Athenian obol's chalkoi (8 or 12 by city), Prussia proper before 1821 (3 Polish gulden of 30
     groschen), and the Austrian gulden's effective date (the article gives 1857).
 
 <a id="r-075"></a>
