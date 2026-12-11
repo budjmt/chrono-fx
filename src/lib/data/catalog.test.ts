@@ -215,6 +215,14 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XLT', 'écu', 1690)?.value).toBeCloseTo(3.3);
 		expect(at('X-XLT', 'écu', 1780)?.value).toBe(6);
 	});
+	it('give the doubloons in Spanish dollars from 1642, each under its own name', () => {
+		expect(at('X-XSD', 'escudo', 1700)).toMatchObject({ value: 2, tier: 'C' });
+		expect(at('X-XSD', 'doubloon', 1640)).toBeUndefined();
+		expect(at('X-XSD', 'doubloon', 1700)).toMatchObject({ value: 4, tier: 'C' });
+		expect(at('X-XSD', 'doubloon', 1780)).toMatchObject({ value: 4, tier: 'B' });
+		expect(at('X-XSD', 'doubloon of four', 1780)?.value).toBe(8);
+		expect(at('X-XSD', 'doubloon of eight', 1780)).toMatchObject({ value: 16, tier: 'B' });
+	});
 	it('give the fixed ones throughout', () => {
 		expect(at('GBP', 'mark', 1300)?.value).toBeCloseTo(2 / 3);
 		expect(at('X-XRD', 'sestertius', 0)?.value).toBe(0.25);

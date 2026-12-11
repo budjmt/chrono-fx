@@ -148,6 +148,47 @@ const always = (value: number, tier: Tier, basis: string, cite: Citation) => [
 	{ value, tier, basis, cite }
 ];
 
+/**
+ * Spain's gold in dollars of 8 reales: the escudo of 16 reales de plata from 1642 (the reales of
+ * old silver, 8 to the dollar), and from 1737 of 16 reales de plata fuerte, 40 de vellón, at 20 de
+ * vellón to the dollar. Before 1642 the escudo was reckoned in maravedís (R-075).
+ */
+const ESCUDO_1642 = wiki('Spanish escudo', 'the escudo became worth 16 reales de plata in 1642');
+const ESCUDO_1737 = wiki(
+	'Spanish escudo',
+	'then 16 reales de plata fuerte or 40 reales de vellón from 1737.'
+);
+const DOUBLOON = wiki(
+	'Doubloon',
+	'was a two-escudo gold coin worth approximately four Spanish dollars or 32 reales'
+);
+const DOUBLOON_DISCOUNT = wiki('Doubloon', [
+	'doubloons occasionally traded at a discount to this amount, at 30–32 reales.',
+	'In Spain, doubloons were current for $4 (four duros, or 80 reales de vellón) up to the middle of the 19th century.'
+]);
+const DOUBLOON_NAMES = wiki(
+	'Doubloon',
+	'This was disambiguated in references by calling the $4 the common doubloon or simply doubloon, the $8 the doubloon of four (escudos), and the $16 the doubloon of eight.'
+);
+/** `escudos` escudos, by the two standards; the coin's name, in words, as its basis. */
+const escudos = (n: number, coin: string, cites: [Citation, Citation]) => [
+	{
+		from: 1642,
+		to: 1736,
+		value: 2 * n,
+		tier: 'C' as const,
+		basis: `${coin}, at 16 reales de plata to the escudo; often a little less in silver`,
+		cite: cites[0]
+	},
+	{
+		from: 1737,
+		value: 2 * n,
+		tier: 'B' as const,
+		basis: `${coin}, at 40 reales de vellón to the escudo`,
+		cite: cites[1]
+	}
+];
+
 export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 	GBP: [
 		guinea,
@@ -378,6 +419,33 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 					)
 				}
 			]
+		}
+	],
+	// "Doubloon" meant the two-escudo coin in Spain, the 8-dollar one in English and the 16-dollar one
+	// in America: each has its own name here, and the note says which was read.
+	'X-XSD': [
+		{
+			name: 'escudo',
+			plural: 'escudos',
+			values: escudos(1, 'one gold escudo', [ESCUDO_1642, ESCUDO_1737])
+		},
+		{
+			name: 'doubloon',
+			plural: 'doubloons',
+			also: ['doblon', 'doblones', 'pistole', 'pistoles'],
+			values: escudos(2, 'the two-escudo coin', [DOUBLOON, DOUBLOON_DISCOUNT])
+		},
+		{
+			name: 'doubloon of four',
+			plural: 'doubloons of four',
+			also: ['double pistole', 'double pistoles'],
+			values: escudos(4, 'the four-escudo coin', [DOUBLOON_NAMES, ESCUDO_1737])
+		},
+		{
+			name: 'doubloon of eight',
+			plural: 'doubloons of eight',
+			also: ['onza', 'onzas', 'quadruple pistole', 'quadruple pistoles'],
+			values: escudos(8, 'the eight-escudo coin', [DOUBLOON_NAMES, ESCUDO_1737])
 		}
 	],
 	'X-XRD': [

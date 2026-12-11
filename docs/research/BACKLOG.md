@@ -1681,6 +1681,14 @@ P3 · Suited to: Codex · Origin: R-071
   in livres and reales; the Venetian ducat of account. And how réis were written: `1$000` for a thousand,
   `1:000$000` for a conto.
 - **Acceptance:** S1, S4, S5; each as a proposed `MULTIPLES` or `NOTATIONS` entry with its years and tier.
+- **Doubloons done 2026-12-11 by Claude Code:** `MULTIPLES.X-XSD` has the escudo ($2), doubloon or pistole
+  ($4), doubloon of four ($8) and doubloon of eight or onza ($16) from 1642, from Wikipedia's "Spanish escudo"
+  and "Doubloon" (C to 1736, B from 1737). Each meaning of "doubloon" (two escudos in Spain, the $8 coin in
+  English, the $16 in America) has its own name. Still open:
+  - the escudo before 1642, in maravedís (350 at 1537 and later raises; Wikipedia's "initially worth 16
+    reales" doesn't fit them, and Shaw's Spanish tables, pp. 383–386, don't survive the scan's OCR);
+  - Mexico's escudos after 1821;
+  - the pistole in livres.
 
 ## Ideas (post-v1)
 

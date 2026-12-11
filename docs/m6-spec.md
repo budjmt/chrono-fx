@@ -365,17 +365,18 @@ took it at): 5 guineas = £5 7s 6d. Tier B, Secondary." The result is rated no b
 
 **Values**, with the tier their source supports:
 
-| Currency       | Multiple     | Worth                                                                                                                                                 |
-| -------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pound sterling | guinea       | 20s 1663–66 (C); 24s 6d 1667 (D, Pepys); 22s 1680–93 (C); 30s 1694–95 (C); 22s 1696–98 (B); 21s 6d 1699–1717 (B); 21s from 1718 (A)                   |
-| Pound sterling | mark         | 13s 4d (B)                                                                                                                                            |
-| Australian     | guinea       | 21s to 1966, $2.10 after (B)                                                                                                                          |
-| Livre tournois | louis d'or   | 10 l. 1640–85, 11 l. 10 s. 1686, 11 l. 5 s. 1687–89 (C), 12 l. 10 s. 1690–92, 13 l. 1693–1702, 20 l. 1709 (C), 20 l. 1726–39 (C), 24 l. from 1740 (B) |
-| Livre tournois | écu          | 3 l. 1641–88, 3 l. 8 s. 1693–1702, 4 l. 1703–08, 5 l. 1709 (C), 6 l. from 1726 (B)                                                                    |
-| Denarius       | sestertius   | ¼ denarius (B)                                                                                                                                        |
-| Drachma        | mina, talent | 100 and 6,000 drachmae (B)                                                                                                                            |
-| Shekel         | mina, talent | 60 and 3,600 shekels (B)                                                                                                                              |
-| Mon            | kan          | 1,000 mon (C: "generally")                                                                                                                            |
+| Currency       | Multiple                                              | Worth                                                                                                                                                 |
+| -------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pound sterling | guinea                                                | 20s 1663–66 (C); 24s 6d 1667 (D, Pepys); 22s 1680–93 (C); 30s 1694–95 (C); 22s 1696–98 (B); 21s 6d 1699–1717 (B); 21s from 1718 (A)                   |
+| Pound sterling | mark                                                  | 13s 4d (B)                                                                                                                                            |
+| Australian     | guinea                                                | 21s to 1966, $2.10 after (B)                                                                                                                          |
+| Livre tournois | louis d'or                                            | 10 l. 1640–85, 11 l. 10 s. 1686, 11 l. 5 s. 1687–89 (C), 12 l. 10 s. 1690–92, 13 l. 1693–1702, 20 l. 1709 (C), 20 l. 1726–39 (C), 24 l. from 1740 (B) |
+| Livre tournois | écu                                                   | 3 l. 1641–88, 3 l. 8 s. 1693–1702, 4 l. 1703–08, 5 l. 1709 (C), 6 l. from 1726 (B)                                                                    |
+| Spanish dollar | escudo, doubloon, doubloon of four, doubloon of eight | $2, $4, $8, $16 from 1642: C to 1736, B from 1737, when the escudo was 40 reales de vellón                                                            |
+| Denarius       | sestertius                                            | ¼ denarius (B)                                                                                                                                        |
+| Drachma        | mina, talent                                          | 100 and 6,000 drachmae (B)                                                                                                                            |
+| Shekel         | mina, talent                                          | 60 and 3,600 shekels (B)                                                                                                                              |
+| Mon            | kan                                                   | 1,000 mon (C: "generally")                                                                                                                            |
 
 The guinea's years 1668–79, the louis d'or's 1703–08 and 1710–25, and the écu's 1689–92 and 1710–25 have no
 value yet ([R-072](research/BACKLOG.md#r-072), [R-073](research/BACKLOG.md#r-073)). During the Restriction
