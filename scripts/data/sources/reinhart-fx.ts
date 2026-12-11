@@ -21,7 +21,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
-import { book, citeText, type Citation } from '../cite.js';
+import { citeText, type Citation } from '../cite.js';
 
 const ROWS: Record<
 	string,
