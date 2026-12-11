@@ -255,7 +255,13 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Ottoman akçe by its silver, from Wikipedia’s table after Malanima (2009, p. 198): 0.85 g in 1450–60, 0.68 g in 1490–1500, 0.29 g in 1600 and 0.13 g in 1700, with the years between interpolated (E). The kuruş of 120 akçe from 1688 is taken at 120 times the akçe’s silver in 1700 and 1800 (derived, D). Karaman and Pamuk’s yearly table, which may only be used as a check, agrees (0.342 g in 1586, 0.279 g in 1625, 0.130 g in 1690) but shows swings between the points that interpolation smooths away.'
+			'The Ottoman akçe by its silver from 1490, from Wikipedia’s table after Malanima (2009, p. 198): 0.68 g in 1490–1500, 0.29 g in 1600 and 0.13 g in 1700, with the years between interpolated (E). The kuruş of 120 akçe from 1688 is taken at 120 times the akçe’s silver in 1700 and 1800 (derived, D). Karaman and Pamuk’s yearly table, which may only be used as a check, agrees (0.342 g in 1586, 0.279 g in 1625, 0.130 g in 1690) but shows swings between the points that interpolation smooths away.'
+	},
+	'trwiki-akce': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Ottoman akçe by its weight before 1481, from Turkish Wikipedia: 6 kırat (1.154 g) of 90% silver from the first, 1.039 g of silver; 5.25 kırat under Mehmed II in 1444–45 and from 1451, 4.75 from 1460 and 4.25 from 1470, all at 90%. Karaman and Pamuk’s table (check only) gives 1.035 g for 1326 and 0.693 g for 1475.'
 	},
 	'jawiki-koban': {
 		group: 'fx',

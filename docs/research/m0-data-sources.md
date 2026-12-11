@@ -806,10 +806,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 
 ### The Ottoman akçe (2026-12-11, R-041)
 
-- **Akçe** (`X-OTA`, 1327–1687), source `enwiki-akce`: Wikipedia's table "Silver content and index in an Ottoman
-  akçe", after Malanima, _Pre-Modern European Economy_ (2009), p. 198: 0.85 g (1450–60), 0.68 g (1490–1500),
-  0.29 g (1600), 0.13 g (1700), 0.048 g (1800). CC BY-SA. Tier C at the points, E between. Its years from
-  Turkish Wikipedia (`trwiki-akce`). Karaman and Pamuk (2016), Table 1, CC BY-NC-ND, used only as a check.
+- **Akçe** (`X-OTA`, 1327–1687). To 1480, source `trwiki-akce`: Turkish Wikipedia's weights in kırat at 90%
+  silver (6 kırat, 1.154 g, from the first; 5.25 in 1444–45 and 1451–59; 4.75 in 1460–69; 4.25 in 1470–80), and
+  its first and last years. From 1490, source `enwiki-akce`: Wikipedia's table "Silver content and index in an
+  Ottoman akçe", after Malanima, _Pre-Modern European Economy_ (2009), p. 198: 0.68 g (1490–1500), 0.29 g (1600),
+  0.13 g (1700), 0.048 g (1800). Both CC BY-SA. Tier C at the points, E between. Karaman and Pamuk (2016), Table 1, CC BY-NC-ND, used only as a check.
 - **Kuruş** (`X-OTK`), before Clio Infra's rates from 1794: 120 × the akçe's silver in 1700 and 1800, derived, D.
 
 ### Older currencies, and sources for them (2026-12-04)

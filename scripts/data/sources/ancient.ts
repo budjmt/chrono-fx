@@ -2025,12 +2025,6 @@ const akce = (years: [Year, Year], grams: number, row: string): Standard => ({
 	cites: [AKCE([AKCE_TABLE, row])],
 	source: 'enwiki-akce'
 });
-const AKCE_STANDARDS: Standard[] = [
-	akce([1450, 1460], 0.85, '1450–60 0.85 100'),
-	akce([1490, 1500], 0.68, '1490–1500 0.68 80'),
-	akce([1600, 1600], 0.29, '1600 0.29 34'),
-	akce([1700, 1700], 0.13, '1700 0.13 15')
-];
 /** The akçe's first and last years (Turkish Wikipedia). */
 export const AKCE_LIFE = doc('trwiki-akce', [
 	"Bu akçe 1327 (H. 727) tarihinde Bursa'da bastırılmıştır.",
@@ -2039,6 +2033,49 @@ export const AKCE_LIFE = doc('trwiki-akce', [
 	'kuruş 80, altın 160 akçeye indi.',
 	'Sadrâzam Merzifonlu Kara Mustafa Paşa, kuruşu 120 akçe, esedîyi 110, parayı 3 akçe değerlerinde sabit tutup'
 ]);
+/**
+ * Before 1481, by weight, from Turkish Wikipedia: the first akçe was 6 kırat (1.154 g) of 90% silver,
+ * and Mehmed II cut it to 5.25 kırat in his first reign (August 1444 – September 1446) and again from
+ * 1451, then to 4.75 kırat in 1460 and 4.25 in 1470, all at 90%. A kırat is 1.154 ÷ 6 g (derived).
+ * Murad II's akçe of 1446–1450 (375.5 to 100 dirhem) and the 3.25 kırat the article gives for 1481
+ * (lighter than Bayezid II's 4 or 3.5 kırat, which it calls lighter than his father's) are left out.
+ */
+const TR_AKCE = (quote: string | string[]) => doc('trwiki-akce', quote);
+const KIRAT = 1.154 / 6;
+const FIRST_AKCE = TR_AKCE(
+	'Osmanlılara mahsup olan bu para biriminin ilki, doksan ayar gümüşten olup, altı kırat 1,154 gram ağırlığındaydı.'
+);
+const MEHMED_II = wiki(
+	'Mehmed II',
+	'was the sultan of the Ottoman Empire twice, from August 1444 to September 1446 and again from February 1451 to May 1481.'
+);
+const kirat = (years: [Year, Year], weight: number, cites: Citation[]): Standard => {
+	const grams = weight * KIRAT * 0.9;
+	return {
+		years,
+		grams,
+		tier: 'C',
+		how: `The akçe of ${years[0]}–${years[1]}: ${weight} kırat of 90% silver, ${(weight * KIRAT).toFixed(3)} g, ${grams.toFixed(3)} g of silver (a kırat taken as 1.154 ÷ 6 g, the first akçe's weight in kırat and grams).`,
+		cites: [...cites, FIRST_AKCE],
+		source: 'trwiki-akce'
+	};
+};
+const MEHMED_CUTS = TR_AKCE([
+	'tarafından bastırılan akçenin ölçüsü 6 kırattan 5,25 kırata indirildi.',
+	'5,25 kırat ağırlığında yeni akçeler kestirdi: 1460 (H. 865)’de 4,75 kırat, 1470 (H. 875)’de 4,25 kırat',
+	'Bütün bu akçelerin ayarı % 90 idi.'
+]);
+const AKCE_STANDARDS: Standard[] = [
+	kirat([1327, 1443], 6, [AKCE_LIFE]),
+	kirat([1444, 1445], 5.25, [MEHMED_CUTS, MEHMED_II]),
+	kirat([1451, 1459], 5.25, [MEHMED_CUTS, MEHMED_II]),
+	kirat([1460, 1469], 4.75, [MEHMED_CUTS]),
+	kirat([1470, 1480], 4.25, [MEHMED_CUTS]),
+	akce([1490, 1500], 0.68, '1490–1500 0.68 80'),
+	akce([1600, 1600], 0.29, '1600 0.29 34'),
+	akce([1700, 1700], 0.13, '1700 0.13 15')
+];
+
 /**
  * The kuruş of 120 akçe (X-OTK), before its yearly rates from 1794: 120 times the akçe's silver in
  * 1700 and 1800 (derived, D), the accounting akçe of the time.

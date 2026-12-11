@@ -881,6 +881,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-11'
 		}
 	},
+	'trwiki-akce': {
+		id: 'trwiki-akce',
+		name: 'Wikipedia (Turkish) — Akçe (its weight and fineness by reign, 1327–1470)',
+		url: 'https://tr.wikipedia.org/wiki/Ak%C3%A7e',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Akçe',
+			container: 'Wikipedia (Turkish)',
+			url: 'https://tr.wikipedia.org/wiki/Ak%C3%A7e',
+			retrieved: '2026-12-11'
+		}
+	},
 	'jawiki-koban': {
 		id: 'jawiki-koban',
 		name: 'Wikipedia (Japanese) — Koban, 小判 (its issues, 1601–1860)',

@@ -1541,16 +1541,23 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(monme).toBeLessThan(75);
 	});
 
-	it('weighs the akçe by its silver, after Malanima, 1450–1687 (R-041)', () => {
+	it('weighs the akçe by its silver, 1327–1687, by kırat to 1480, then after Malanima (R-041)', () => {
 		const grams = (year: number) => amount(run(1, 'X-OTA', year, 'XAG', year, 'cti')) * OZ;
-		near(grams(1455), 0.85, 1e-3);
+		const kirat = (k: number) => ((k * 1.154) / 6) * 0.9;
+		near(grams(1327), kirat(6), 1e-3);
+		near(grams(1443), kirat(6), 1e-3);
+		near(grams(1444), kirat(5.25), 1e-3);
+		near(grams(1455), kirat(5.25), 1e-3);
+		near(grams(1465), kirat(4.75), 1e-3);
+		near(grams(1475), kirat(4.25), 1e-3);
+		expect(run(1, 'X-OTA', 1448, 'XAG', 1448, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		near(grams(1500), 0.68, 1e-3);
 		near(grams(1600), 0.29, 1e-3);
 		// Between the points, geometric: 1650 is halfway from 0.29 g to 0.13 g.
 		near(grams(1650), Math.sqrt(0.29 * 0.13), 1e-3);
-		expect(run(1, 'X-OTA', 1455, 'XAG', 1455, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-OTA', 1327, 'XAG', 1327, 'cti')).toMatchObject({ tier: 'C' });
 		expect(run(1, 'X-OTA', 1650, 'XAG', 1650, 'cti')).toMatchObject({ tier: 'E' });
-		expect(run(1, 'X-OTA', 1400, 'XAG', 1400, 'cti').ok).toBe(false);
+		expect(run(1, 'X-OTA', 1326, 'XAG', 1326, 'cti').ok).toBe(false);
 		expect(run(1000, 'X-OTA', 1500, 'USD', 2020, 'metal').ok).toBe(true);
 	});
 
