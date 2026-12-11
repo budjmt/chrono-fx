@@ -22,6 +22,17 @@ const D = 1 / 240;
 /** A louis or écu's worth in livres, sols and deniers (20 sols of 12 deniers to the livre). */
 const lsd = (l: number, s = 0, d = 0) => l + s / 20 + d / 240;
 
+/** The louis d'or's legal value in livres, after Antonetti (2001): French Wikipedia's table. */
+const LOUIS_TABLE = (row: string) => doc('frwiki-louis', ['Cours légal (en livres tournois)', row]);
+/**
+ * The louis of 1726 by its gold: 30 to the marc (8.16 g) at 22 carats, as the 1783 ordinance still
+ * had it, checked with the value derived from the livre's gold (LOUIS_1726).
+ */
+export const LOUIS_1726_COIN = doc('frwiki-louis', [
+	'1726 30 8,16 23',
+	'30 Louis doivent, en vertu de l’ordonnance, être taillés d’un marc d’or du titre de 22 carats'
+]);
+
 const GUINEA_DECIMAL = wiki(
 	'Guinea (coin)',
 	'the guinea continued in use as a unit of account worth 21 shillings (£1.05 in decimalised currency).'
@@ -231,30 +242,58 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 						'The new species of 1693 were issued at 13 livres and 3 livres 8 sols, respectively.'
 					)
 				},
-				// 1710–25, the years of John Law's system, moved too often for a yearly value.
 				{
 					from: 1709,
 					to: 1709,
 					value: 20,
 					tier: 'C',
-					basis: 'its value by the edict of May 1709',
+					basis: 'its value by the edict of May 1709 (French Wikipedia’s table: 19)',
 					cite: book(
 						'shaw-1895',
 						168,
 						'In that same year, however, their issue value was raised to 20 livres and 5 livres.'
 					)
 				},
-				// Wikipedia and Shaw give 20 livres from 1726; R-073 asks whether it was 24 from May 1726.
+				// John Law's years: the table's points, each held to the next (the user's choice,
+				// 2026-12-11), though the louis was cried at other values within these years.
+				{
+					from: 1716,
+					to: 1717,
+					value: 29,
+					tier: 'D',
+					basis: 'its value in 1716 under Law’s system; it changed often within these years',
+					cite: LOUIS_TABLE('1716 40 6,12 29')
+				},
+				{
+					from: 1718,
+					to: 1722,
+					value: 52,
+					tier: 'D',
+					basis:
+						'its value in 1718; in 1720 alone the livre’s gold went from 0.249 g to 0.124 g, so the louis was cried at many values',
+					cite: LOUIS_TABLE('1718 25 9,79 52')
+				},
+				{
+					from: 1723,
+					to: 1725,
+					value: 26,
+					tier: 'D',
+					basis: 'its value at the reformation of 1723 (French Wikipedia’s mirliton article: 27)',
+					cite: LOUIS_TABLE('1723 37 ½ 6,53 26')
+				},
+				// English Wikipedia and Shaw give 20 livres to 1740, French Wikipedia's table 23; the livre's
+				// gold makes the 1726 coin 24, as the écu's 6 livres does (the user's choice, 2026-12-11).
 				{
 					from: 1726,
 					to: 1739,
-					value: 20,
+					value: 24,
 					tier: 'C',
-					basis: 'its value by the edict of 1726',
-					cite: wiki(
-						"Louis d'or",
-						'it was revalued at 20 livres (₶.), and a commitment was made to maintain this valuation.'
-					)
+					basis:
+						'derived: the 1726 louis, 8.16 g of 22-carat gold, at the livre’s 0.312 g of gold (8.16 × 22/24 ÷ 0.312 = 23.97)',
+					cite: doc('frwiki-livre', [
+						'Période de stabilité : 1 lt = 0,312 g d’or pur.',
+						'1726-1785'
+					])
 				},
 				{
 					from: 1740,

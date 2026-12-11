@@ -1618,7 +1618,10 @@ P2 · Suited to: Deep Research · Origin: R-071
 - **Integrated in part 2026-12-11 by Claude Code** (commit `R-073: …`): the écu at 3 l. 6 s. for 1689–92, from
   French Wikipedia, « Écu (monnaie) »: "En 1689, le cours de l'écu blanc, la pièce en argent pesant 27,45 g, monta
   à 3 livres et 6 sols", which is how Shaw's "3 livres b sols" reads.
-- **Found, for the user's decision (2026-12-11):**
+- **Decided by the user 2026-12-11 and integrated** (commit `R-073: …`): the louis d'or at 24 livres for 1726–39,
+  tier C (derived below), and John Law's years at the French table's points, tier D: 29 livres for 1716–17, 52 for
+  1718–22, 26 for 1723–25, each note saying the louis was cried at other values within those years. 1710–15 stay
+  without a value. 1709 stays at Shaw's 20 (the table's 19 in the note). The evidence:
   - French Wikipedia, « Louis (monnaie) », has a table of the louis d'or's legal value after Antonetti (2001):
     11½ livres (1640), 19 (1709), 29 (1716, Law), 52 (1718), 26 (1723), 23 (1726), 24 (1785). It disagrees with
     Shaw's 20 for 1709, with French Wikipedia's « Mirliton (monnaie) » for 1723 ("un cours de 27 livres"), and

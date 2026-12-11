@@ -43,7 +43,7 @@ import {
 	WITHDRAWN_TERRITORIES,
 	HISTORICAL_POLITIES
 } from './overrides.js';
-import { MULTIPLES } from './multiples.js';
+import { LOUIS_1726_COIN, MULTIPLES } from './multiples.js';
 
 export function allCitations(): { label: string; cite: Citation }[] {
 	return [
@@ -83,6 +83,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...Object.entries(PRE_DECIMAL).flatMap(([id, p]) =>
 			[p].flat().map((x, i) => ({ label: `PRE_DECIMAL.${id}${i ? `[${i}]` : ''}`, cite: x.cite }))
 		),
+		{ label: 'MULTIPLES.X-XLT louis d’or 1726 (the coin)', cite: LOUIS_1726_COIN },
 		...Object.entries(MULTIPLES).flatMap(([id, list]) =>
 			list!.flatMap((m) =>
 				m.values.map((v) => ({

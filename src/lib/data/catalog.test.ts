@@ -203,7 +203,12 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XLT', 'louis d’or', 1650)).toMatchObject({ value: 10, tier: 'B' });
 		expect(at('X-XLT', 'louis d’or', 1691)?.value).toBe(12.5);
 		expect(at('X-XLT', 'louis d’or', 1715)).toBeUndefined();
-		expect(at('X-XLT', 'louis d’or', 1730)).toMatchObject({ value: 20, tier: 'C' });
+		// 24 from 1726, by the livre's gold; Law's years at French Wikipedia's points, D (R-073).
+		expect(at('X-XLT', 'louis d’or', 1730)).toMatchObject({ value: 24, tier: 'C' });
+		expect(at('X-XLT', 'louis d’or', 1716)).toMatchObject({ value: 29, tier: 'D' });
+		expect(at('X-XLT', 'louis d’or', 1720)).toMatchObject({ value: 52, tier: 'D' });
+		expect(at('X-XLT', 'louis d’or', 1724)).toMatchObject({ value: 26, tier: 'D' });
+		expect(at('X-XLT', 'louis d’or', 1712)).toBeUndefined();
 		expect(at('X-XLT', 'louis d’or', 1780)).toMatchObject({ value: 24, tier: 'B' });
 		expect(at('X-XLT', 'écu', 1695)?.value).toBeCloseTo(3.4);
 		// 3 l. 6 s. from 1689: Shaw's "3 livres b sols" (R-073).

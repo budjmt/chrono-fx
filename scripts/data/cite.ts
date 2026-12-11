@@ -175,6 +175,20 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://fr.wikipedia.org/w/index.php?title=%C3%89cu_(monnaie)&action=render',
 		html: true
 	},
+	// The louis d'or's legal values after Antonetti (2001), its weight and fineness (R-073).
+	'frwiki-louis': {
+		citation: 'Wikipedia (Français), « Louis (monnaie) »',
+		url: 'https://fr.wikipedia.org/wiki/Louis_(monnaie)',
+		text: 'https://fr.wikipedia.org/w/index.php?title=Louis_(monnaie)&action=render',
+		html: true
+	},
+	// The livre tournois's gold content, period by period (R-073).
+	'frwiki-livre': {
+		citation: 'Wikipedia (Français), « Livre tournois »',
+		url: 'https://fr.wikipedia.org/wiki/Livre_tournois',
+		text: 'https://fr.wikipedia.org/w/index.php?title=Livre_tournois&action=render',
+		html: true
+	},
 	'dewiki-rheinischer-gulden': {
 		citation: 'Wikipedia (Deutsch), „Rheinischer Gulden“',
 		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',
