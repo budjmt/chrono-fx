@@ -77,6 +77,16 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ric.mom.fr/en/info/sysmon',
 		html: true
 	},
+	// The denarius's weight and fineness by reign, 64–241 (R-047): an unsigned University of
+	// Oregon course page, read in the Internet Archive's copy of 2015-07-10 (the site now refuses
+	// every request).
+	'uoregon-denarius': {
+		citation:
+			'University of Oregon, “Fineness of denarius, 64–192” and “Debasement of the denarius, 193–241” (course page, archived 2015-07-10)',
+		url: 'https://web.archive.org/web/20150710002620/http://klio.uoregon.edu/maps/re/debasement2.htm',
+		text: 'https://web.archive.org/web/20150710002620id_/http://klio.uoregon.edu/maps/re/debasement2.htm',
+		html: true
+	},
 	// Czechoslovakia's new parity, stated in its assembly on 22 November 1946 (R-020).
 	// The Polish złoty's reform of 1950 (R-024).
 	'pl-du-1950-459': {

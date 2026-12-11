@@ -23,9 +23,14 @@ describe('curated data citations', () => {
 	});
 
 	// The source texts are cached locally by `pnpm data:citations` (not committed), so CI skips this.
-	it.skipIf(!existsSync(WIKI_CACHE))('every quote appears in its cited source', () => {
-		expect(checkCitations(allCitations())).toEqual([]);
-	});
+	// Reads every cached source: over 1,200 quotes, slower than the default 5 s under a full run.
+	it.skipIf(!existsSync(WIKI_CACHE))(
+		'every quote appears in its cited source',
+		() => {
+			expect(checkCitations(allCitations())).toEqual([]);
+		},
+		60_000
+	);
 });
 
 describe('book citations, checked against the PDF', () => {

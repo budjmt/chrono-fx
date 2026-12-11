@@ -937,6 +937,101 @@ function assayed(
 	};
 }
 
+/**
+ * The denarius from 107 to 214, from an unsigned University of Oregon table of weight and
+ * fineness by reign (apparently Walker's surface analyses, through Harl). Those read high: the
+ * table has 89% for 107–148 where assays give 80% from Trajan's reform of 100. So each period
+ * keeps the table's weight and its change in fineness, scaled by 80/89 (derived), and is rated D.
+ */
+const WALKER_SCALE = 0.8 / 0.89;
+function walkerScaled(
+	years: [Year, Year],
+	weight: number,
+	fineness: number,
+	reign: string,
+	row: string,
+	more: Citation[] = []
+): Standard {
+	const fine = fineness * WALKER_SCALE;
+	const grams = weight * fine;
+	return {
+		years,
+		grams,
+		tier: 'D',
+		how: `${reign}: a coin of ${weight.toFixed(2)} g at ${(fineness * 100).toFixed(1)}% silver in the table, ${(fine * 100).toFixed(1)}% when scaled to the assays (×80/89): about ${grams.toFixed(2)} g of silver.`,
+		cites: [doc('uoregon-denarius', row), ...more],
+		source: 'uoregon-denarius'
+	};
+}
+const WALKER_SCALED: Standard[] = [
+	walkerScaled(
+		[107, 147],
+		3.21,
+		0.89,
+		'Trajan from 107, Hadrian, and Antoninus Pius to 147',
+		'107-148 3.21 grs. 89.0% 2.88 grs.'
+	),
+	walkerScaled(
+		[148, 160],
+		3.23,
+		0.835,
+		'Antoninus Pius from 148',
+		'148-161 3.23 grs. 83.5% 2.68 grs.'
+	),
+	walkerScaled(
+		[161, 167],
+		3.23,
+		0.79,
+		'Marcus Aurelius, 161 to 167',
+		'161-168 3.23 grs. 79.0% 2.57 grs.'
+	),
+	walkerScaled(
+		[168, 169],
+		3.24,
+		0.82,
+		'Marcus Aurelius, 168 and 169',
+		'168-170 3.24 grs. 82.0% 2.67 grs.'
+	),
+	walkerScaled(
+		[170, 179],
+		3.26,
+		0.79,
+		'Marcus Aurelius, 170 to 179',
+		'170-180 3.26 grs. 79.0% 2.57 grs.'
+	),
+	walkerScaled([180, 185], 3.07, 0.76, 'Commodus to 185', '180-185 3.07 grs. 76.0% 2.34 grs.'),
+	walkerScaled([186, 192], 2.98, 0.74, 'Commodus from 186', '186-192 2.98 grs. 74.0% 2.22 grs.'),
+	walkerScaled(
+		[193, 194],
+		3.14,
+		0.785,
+		'Septimius Severus, 193 and 194',
+		'Septimius Severus, 193-194 3.14 grs. 78.5% 2.46 grs.'
+	),
+	walkerScaled(
+		[195, 195],
+		3.07,
+		0.645,
+		'Septimius Severus, 195',
+		'Septimius Severus, 194-196 3.07 grs. 64.5% 1.98 grs.'
+	),
+	walkerScaled(
+		[196, 211],
+		3.22,
+		0.565,
+		'Septimius Severus from 196',
+		'Septimius Severus, 196-211 3.22 grs. 56.5% 1.81 grs.',
+		[wiki(DENARIUS, 'the denarius fell to under 60% purity by 200 AD')]
+	),
+	walkerScaled(
+		[212, 214],
+		3.23,
+		0.515,
+		'Caracalla, to his antoninianus of 215',
+		'Caracalla, 212-217 3.23 grs. 51.5% 1.66 grs.'
+	)
+];
+
 const STANDARDS: Standard[] = [
 	{
 		years: [-210, -200],
@@ -1002,20 +1097,8 @@ const STANDARDS: Standard[] = [
 		// Its date and fineness, from assays of Trajan's own coins (R-047).
 		[book('rodrigues-2011', 986, 'the Roman mint changes in AD 100 to a standard of 80%')]
 	),
-	{
-		// "Under 60%" of 3.24 g: an upper bound only.
-		years: [200, 200],
-		grams: 1.9,
-		tier: 'D',
-		how: 'A 3.24 g coin of under 60% silver: at most 1.9 g of silver.',
-		cites: [
-			wiki(DENARIUS, [
-				'Under the Roman Empire (after Nero) the denarius contained approximately 50 grains, 3.24 grams',
-				'the denarius fell to under 60% purity by 200 AD'
-			])
-		],
-		source: 'wiki-denarius'
-	},
+	// Hadrian to Caracalla, from the Oregon table, scaled to the assays (R-047).
+	...WALKER_SCALED,
 	// From Caracalla the denarius was counted in antoniniani of two denarii, then, as they lost
 	// their silver, it became a unit of account; its worth in silver is then the Edict's.
 	{

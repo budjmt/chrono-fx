@@ -1113,6 +1113,20 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'uoregon-denarius': {
+		id: 'uoregon-denarius',
+		name: 'University of Oregon, the denarius’s weight and fineness by reign, 64–241 (course page, archived)',
+		url: 'https://web.archive.org/web/20150710002620/http://klio.uoregon.edu/maps/re/debasement2.htm',
+		license: 'Unsigned course page; figures cited as facts, with short quotes',
+		ref: {
+			type: 'webpage',
+			author: 'University of Oregon',
+			title: 'Fineness of denarius, 64–192; Debasement of the denarius, 193–241',
+			container: 'klio.uoregon.edu, archived by the Internet Archive on 2015-07-10',
+			url: 'https://web.archive.org/web/20150710002620/http://klio.uoregon.edu/maps/re/debasement2.htm',
+			retrieved: '2026-12-11'
+		}
+	},
 	'us-gold-reserve-1934': {
 		id: 'us-gold-reserve-1934',
 		name: 'Gold Reserve Act of 1934 (gold at $35 an ounce)',

@@ -822,6 +822,20 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   (Wikipedia, "Ethiopian birr"). No link to the birr: Ethiopia's proclamation of 1945 took thalers at par only for
   sums in its laws and bought the coins as bullion at the bank's price, which hasn't been found.
 
+### The denarius, 107–214 (2026-12-11, R-047)
+
+- **Source `uoregon-denarius`:** University of Oregon, "Fineness of denarius, 64–192" and "Debasement of the
+  denarius, 193–241", an unsigned course page (klio.uoregon.edu/maps/re/debasement2.htm), read in the Internet
+  Archive's copy of 2015-07-10; the site refuses every request now. Weight and fineness by reign; the figures look
+  like Walker's (1976–78) surface analyses, as Harl reproduces them. Cited as facts with short quotes.
+- **Use:** they read about 9 points high against Butcher and Ponting's assays (89% for 107–148, where the assays
+  give 80% from Trajan's reform of 100). By the user's decision each period keeps the table's weight and change in
+  fineness, scaled by 80/89 (**derived**), tier D: 107–147 2.57 g of silver; 148–160 2.42 g; 161–167 2.29 g;
+  168–169 2.39 g; 170–179 2.31 g; 180–185 2.10 g; 186–192 1.98 g; 193–194 2.22 g; 195 1.78 g; 196–211 1.64 g;
+  212–214 1.50 g. Then the antoninianus of 215 (Marussi), as before.
+- **Checking the quotes:** the Internet Archive answered 429 to the citation checker, so the saved copy of the same
+  snapshot was put in `.cache/sources/texts/uoregon-denarius.txt` through `pageText`, as the checker would.
+
 ### The Mughal rupee (2026-12-11, R-042)
 
 - **Mughal rupee** (`X-INM`, 1540–1835), source `haider-2024`: Haider, "Money and the Monetary Economy in the

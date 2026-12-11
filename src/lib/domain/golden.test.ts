@@ -2369,6 +2369,23 @@ describe('golden: Trajan’s denarius (R-047, 2026-12-09)', () => {
 		expect(Math.abs(amount(hundred) - 8.53679)).toBeLessThan(1e-4);
 		expect(hundred).toMatchObject({ ok: true, tier: 'B' });
 	});
+
+	it('follows Hadrian to Caracalla from the Oregon table, scaled to the assays (2026-12-11)', () => {
+		const grams = (year: number) => amount(run(1, 'X-XRD', year, 'XAG', year, 'cti')) * 31.1034768;
+		const tier = (year: number) => {
+			const r = run(1, 'X-XRD', year, 'XAG', year, 'cti');
+			return r.ok ? r.tier : undefined;
+		};
+		// The table's fineness × 80/89, at its weight: 89% → 80% for 107–148.
+		near(grams(130), 3.21 * 0.8, 1e-3);
+		near(grams(190), 2.98 * 0.74 * (0.8 / 0.89), 1e-3);
+		near(grams(200), 3.22 * 0.565 * (0.8 / 0.89), 1e-3);
+		near(grams(213), 3.23 * 0.515 * (0.8 / 0.89), 1e-3);
+		expect([tier(130), tier(190), tier(200), tier(213)]).toEqual(['D', 'D', 'D', 'D']);
+		// Under 60% by 200, as Wikipedia says; above the antoninianus's 1.28 g a denarius in 215.
+		expect(grams(200) / 3.22).toBeLessThan(0.6);
+		expect(grams(213)).toBeGreaterThan(grams(215));
+	});
 });
 
 describe('golden: the Shanghai tael from 1857 (R-039, 2026-12-09)', () => {

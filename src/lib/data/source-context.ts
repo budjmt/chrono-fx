@@ -479,6 +479,12 @@ export const CONTEXT: Record<
 		context:
 			'Estiot and Mairat’s account of the Roman coinage from 238 to 301: the antoninianus, worth 2 denarii, fell from about 2.2 g of silver to under 0.1 g by 268; Aurelian’s coin of 274 held 5% of 4.03 g; by 294 it traded at 4 denarii. These give the denarius’s silver through the collapse; years between are estimated.'
 	},
+	'uoregon-denarius': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'An unsigned course table of the denarius’s weight and fineness by reign, 64–241, apparently Walker’s surface analyses. These read about 9 points high against modern assays, so the app keeps each period’s change but scales the fineness so that 107–148 matches the assayed 80% of Trajan’s reform (×80/89, derived).'
+	},
 	'us-gold-reserve-1934': {
 		group: 'fx',
 		tier: 'B',

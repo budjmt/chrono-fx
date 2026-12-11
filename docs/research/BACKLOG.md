@@ -1172,6 +1172,17 @@ and the reigns after 117.
   _Metallurgy of Roman Silver Coinage_ (2014), or open summaries of them, for 64–300 CE.
 - **Acceptance:** S1–S5; a table by reign to compare with golden-refs R12.
 - **Partial handoff:** [Verification and decisions](investigations/R-047-denarius-metrology/HANDOFF.md).
+- **Integrated in part 2026-12-11 by Claude Code** (commit `R-047: …`): 107–214 by reign, from a University of
+  Oregon course table (klio.uoregon.edu/maps/re/debasement2.htm, archived 2015-07-10; the site now answers 403 to
+  every request, robots.txt included). Unsigned; its figures look like Walker's surface analyses: 89% for 107–148,
+  where the assays give 80% from 100. **The user's decision (2026-12-11):** keep each period's weight and change in
+  fineness, scale the fineness by 80/89 (**derived**), tier D, with the table's figures in each note. Eleven periods,
+  2.57 g of silver a denarius in 107–147 down to 1.50 g under Caracalla (212–214); the 200 CE point (at most 1.9 g,
+  Wikipedia) goes, its "under 60% by 200" now cited at 196–211 (50.8% scaled). Golden test in `golden.test.ts`.
+  The table's 193–241 denarius and 238–274 antoninianus rows aren't used: the app follows the antoninianus from
+  215 (Marussi; Estiot and Mairat). **Still open:** Butcher and Ponting, "The beginning of the end? The denarius in
+  the second century" (_NC_ 172, 2012, pp. 63–83; JSTOR 42678930, not free), whose assays would replace the
+  scaled table; and weights by issue for 64–100.
 
 <a id="r-048"></a>
 
