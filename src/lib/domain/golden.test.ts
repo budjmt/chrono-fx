@@ -1574,6 +1574,25 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(l).toMatchObject({ ratio: 120, date: '1688', informational: true });
 	});
 
+	it('converts the pound Scots at 12 to sterling from 1603, 5 in 1560, 4 under James III (R-040)', () => {
+		const scots = (year: number) => 1 / amount(run(1, 'X-GBS', year, 'GBP', year, 'cti'));
+		near(scots(1603), 12, 1e-4);
+		near(scots(1707), 12, 1e-4);
+		near(scots(1560), 5, 1e-4);
+		near(scots(1470), 4, 1e-4);
+		expect(run(1, 'X-GBS', 1650, 'GBP', 1650, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-GBS', 1470, 'GBP', 1470, 'cti')).toMatchObject({ tier: 'D' });
+		// Between the points, interpolated (E): 1580 lies between 5 and 12.
+		expect(run(1, 'X-GBS', 1580, 'GBP', 1580, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		expect(scots(1580)).toBeGreaterThan(5);
+		expect(scots(1580)).toBeLessThan(12);
+		expect(run(1, 'X-GBS', 1400, 'GBP', 1400, 'cti').ok).toBe(false);
+		// A pound Scots of 1720 is 1s 8d sterling, through the Union's link.
+		near(amount(run(12, 'X-GBS', 1720, 'GBP', 1720, 'cti')), 1, 1e-4);
+		// The pound's own line is still the penny's (the primary link).
+		near(amount(run(1, 'GBP', 1100, 'X-XEP', 1100, 'cti')), 240, 1e-4);
+	});
+
 	it('converts the Irish pound of 1701–1825 at 13 to 12 pounds sterling, and links it in 1826 (R-072)', () => {
 		for (const year of [1701, 1760, 1800, 1825]) {
 			const r = run(13, 'X-IEO', year, 'GBP', year, 'cti');

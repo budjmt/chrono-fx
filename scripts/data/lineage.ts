@@ -22,6 +22,10 @@ import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 /** The quotes behind the older money's links (in their notes), for the citation check. */
 export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	[
+		'Pound Scots',
+		'With the Acts of Union 1707, the pound Scots was replaced by sterling coin at the rate of 12:1 (£1 Scots = twenty pence sterling)'
+	],
+	[
 		'Irish pound',
 		'This effectively pegged the Irish pound to the English at a ratio of 13:12 in both gold and silver'
 	],
@@ -983,6 +987,10 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Ryō (Japanese coin)', '2026-12-10'),
 		informational: true,
 		note: 'The yen replaced the ryō by name, for accounts: “On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.” Old coins were exchanged for the new by the gold and silver in each (Japanese Wikipedia, “Koban” (小判): “それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された”), so the app converts the ryō by the gold in its koban, not through this link.'
+	}),
+	link('X-GBS', 'GBP', '1707', 12, 'B', {
+		...WIKI('Pound Scots', '2026-12-11'),
+		note: 'Replaced by sterling coin at the Union: “With the Acts of Union 1707, the pound Scots was replaced by sterling coin at the rate of 12:1 (£1 Scots = twenty pence sterling)”. The 12 was the reckoning of 1603 carried on, not a ratio the Act itself sets (Murray 2002, BNJ 72 p. 116; R-040), and rents and wages went on being written in pounds Scots for decades.'
 	}),
 	link('X-IEO', 'GBP', '1826', 13 / 12, 'B', {
 		...WIKI('Irish pound', '2026-12-11'),

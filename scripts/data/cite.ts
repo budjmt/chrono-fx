@@ -168,6 +168,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://tr.wikipedia.org/w/index.php?title=Ak%C3%A7e&action=render',
 		html: true
 	},
+	// The pound Scots against sterling in 1560 and from 1603 (R-040).
+	'nrs-money': {
+		citation: 'National Records of Scotland, ScotlandsPeople, “Dates, numbers and sums of money”',
+		url: 'https://www.scotlandspeople.gov.uk/help-and-support/guides/dates-numbers-and-sums-money',
+		text: 'https://api.scotlandspeople.gov.uk/help-and-support/guides/dates-numbers-and-sums-money',
+		html: true
+	},
 	// The écu's value from 1689 (R-073).
 	'frwiki-ecu': {
 		citation: 'Wikipedia (Français), « Écu (monnaie) »',

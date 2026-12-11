@@ -383,6 +383,31 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Momme (unit)'
 	},
 	{
+		id: 'X-GBS',
+		name: 'Pound Scots',
+		aliases: [
+			'pound Scots',
+			'Scots pound',
+			'Scottish pound',
+			'pund',
+			'Kingdom of Scotland',
+			'Scotland'
+		],
+		symbol: '£',
+		minorUnits: 2,
+		issuers: ['GB'],
+		region: 'europe',
+		// From David I (king 1124–1153), who introduced it, to its replacement by sterling coin at
+		// the Union of 1707 (SCOTS_POUND, R-040). It stayed a unit of account for decades after.
+		validFrom: 1124,
+		validTo: 1707,
+		kind: 'national',
+		// No Scottish price index: Britain's stands in.
+		economy: 'GB',
+		economyProxy: true,
+		wiki: 'Pound Scots'
+	},
+	{
 		id: 'X-IEO',
 		name: 'Irish pound (1701–1826)',
 		aliases: ['Irish pound', 'pound Irish', 'Kingdom of Ireland', 'Ireland'],
@@ -1052,6 +1077,62 @@ export interface AncientSeries {
 }
 
 const perOunce = (grams: number) => TROY_OUNCE / grams;
+
+/**
+ * The pound Scots in pounds sterling, by the dated ratios its sources give: 4 under James III
+ * (1460–1488), 5 by 1560, and 12 from the Union of the Crowns in 1603 to the Union of 1707, a
+ * convention for accounts (Murray 2002, BNJ 72 p. 116), not a coin's weight (R-040). The years
+ * between are interpolated (E); before James III there is no value.
+ */
+export const SCOTS_POUND = wiki('Pound Scots', [
+	'It was introduced by David I, in the 12th century, on the Carolingian monetary system of a pound divided into 20 shillings, each of 12 pence.',
+	'By the time of James III, one pound Scots was valued at five shillings sterling.',
+	'By 1560, £5 Scots was equivalent to £1 sterling, while after the Union of the Crowns in 1603 the relationship was fixed at £12 Scots to £1 sterling.',
+	'With the Acts of Union 1707, the pound Scots was replaced by sterling coin at the rate of 12:1 (£1 Scots = twenty pence sterling), although the pound Scots continued to be used in Scotland as a unit of account for most of the 18th century.'
+]);
+const JAMES_III = wiki(
+	'James III of Scotland',
+	'was King of Scots from 1460 until his death at the Battle of Sauchieburn in 1488.'
+);
+/** The same two ratios from National Records of Scotland, whose terms allow private study only: a check. */
+const SCOTS_NRS = doc('nrs-money', [
+	'In 1560, 5 pounds Scots equalled 1 pound sterling.',
+	'When James VI succeeded to the throne of England (in 1603) the exchange rate for Scots pounds to sterling was fixed at 12 to 1.'
+]);
+const scots = (
+	years: [Year, Year],
+	value: number,
+	tier: Tier,
+	how: string,
+	cites: Citation[]
+): AncientAnchor => ({
+	year: (years[0] + years[1]) / 2,
+	span: (years[1] - years[0]) / 2,
+	value,
+	tier,
+	source: 'enwiki-pound-scots',
+	note: `${how} ${cites.map(citeText).join(' ')}`
+});
+const SCOTS_POUNDS: AncientAnchor[] = [
+	scots(
+		[1460, 1488],
+		4,
+		'D',
+		'4 pounds Scots to the pound sterling (5 shillings sterling each) at some time in James III’s reign, 1460–1488; when in it, the source doesn’t say.',
+		[SCOTS_POUND, JAMES_III]
+	),
+	scots([1560, 1560], 5, 'B', '5 pounds Scots to the pound sterling in 1560.', [
+		SCOTS_POUND,
+		SCOTS_NRS
+	]),
+	scots(
+		[1603, 1707],
+		12,
+		'B',
+		'12 pounds Scots to the pound sterling from 1603, a reckoning for accounts kept until the Union replaced Scots coin with sterling at the same rate; Scots coins could pass at other rates.',
+		[SCOTS_POUND, SCOTS_NRS]
+	)
+];
 
 /**
  * The Irish pound of 1701–1826 at 13 to 12 pounds sterling: the proclamation of 1701 set the
@@ -2764,6 +2845,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-JPM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MONME_STANDARDS) },
 	{ id: 'X-OTA', hub: 'XAG', reach: REACH, anchors: anchorsOf(AKCE_STANDARDS) },
 	{ id: 'X-IEO', hub: 'GBP', reach: REACH, anchors: [IRISH_PAR] },
+	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{
@@ -2823,6 +2905,9 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-XFD', cite: DEVROEY_SPAN },
 	{ label: 'ANCIENT X-OTA 1327–1687', cite: AKCE_LIFE },
 	{ label: 'ANCIENT X-IEO 1701–1825', cite: IRISH_POUND },
+	{ label: 'ANCIENT X-GBS 1124–1707', cite: SCOTS_POUND },
+	{ label: 'ANCIENT X-GBS James III', cite: JAMES_III },
+	{ label: 'ANCIENT X-GBS 1560–1707', cite: SCOTS_NRS },
 	...WAILLY_CITES.map((cite) => ({ label: 'ANCIENT X-XLT (Wailly)', cite })),
 	...DENIER_STANDARDS.flatMap((s) =>
 		s.cites.map((cite) => ({ label: `ANCIENT X-XFD ${s.years.join('–')}`, cite }))

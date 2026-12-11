@@ -251,6 +251,12 @@ export const CONTEXT: Record<
 		context:
 			'The guilder’s first figure: the gulden of 1434, 20 stuivers, at 32.6 g of silver, within 0.6% of the 32.4 g Allen and Unger’s data gives from 1450; the years between are estimated.'
 	},
+	'enwiki-pound-scots': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The pound Scots in pounds sterling: 4 at some time under James III (1460–1488, D), 5 in 1560 and 12 from 1603 to the Union of 1707, with the years between interpolated (E). The 12 was a reckoning for accounts, kept on after 1707, not the worth of every Scots coin. National Records of Scotland gives the same 1560 and 1603 ratios, under terms that allow private study only, so it is a check.'
+	},
 	'enwiki-irish-pound': {
 		group: 'fx',
 		tier: 'B',

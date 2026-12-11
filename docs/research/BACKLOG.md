@@ -1027,6 +1027,14 @@ reuse terms and a catalog start date stay open.
   _Prices, Food and Wages in Scotland 1550–1780_: licence and access).
 - **Acceptance:** S1–S5.
 - **Partial handoff:** [Verification and decisions](investigations/R-040-pound-scots/HANDOFF.md).
+- **Integrated in part 2026-12-11 by Claude Code** (commit `R-040: …`): the pound Scots (`X-GBS`, 1124–1707), from
+  Wikipedia's "Pound Scots" (CC BY-SA): 4 pounds Scots to sterling under James III (1460–88, D), 5 in 1560 and 12
+  from 1603 (B), interpolated between (E), and a link to sterling at 12:1 in 1707; pounds, shillings and pence; the
+  merk and the bawbee as multiples; Scotland's saltire as its flag. National Records of Scotland's guide gives the
+  same ratios but allows private study only, so it is a check. The 12 is applied as a reckoning for accounts, as the
+  handoff advises; the 1697 crown comparisons (£9.23 and £9.09 per 120 pounds Scots) aren't used. Still open:
+  - the steps between 1560 and 1603 (Wikipedia gives none; the app interpolates) and anything before 1460;
+  - Scottish prices (Gibson and Smout: licence and access), so that Britain's needn't stand in.
 
 <a id="r-041"></a>
 

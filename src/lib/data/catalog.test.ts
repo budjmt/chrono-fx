@@ -214,6 +214,10 @@ describe('named multiples (multiples.ts)', () => {
 		// 3 l. 6 s. from 1689: Shaw's "3 livres b sols" (R-073).
 		expect(at('X-XLT', 'écu', 1690)?.value).toBeCloseTo(3.3);
 		expect(at('X-XLT', 'écu', 1780)?.value).toBe(6);
+		// The pound Scots' merk and bawbee (R-040).
+		expect(at('X-GBS', 'merk', 1650)?.value).toBeCloseTo(2 / 3);
+		expect(at('X-GBS', 'bawbee', 1600)?.value).toBeCloseTo(6 / 240);
+		expect(at('X-GBS', 'bawbee', 1500)).toBeUndefined();
 		// The guinea in Irish money: 22s 9d from 1737 (R-072).
 		expect(at('X-IEO', 'guinea', 1780)?.value).toBeCloseTo(22.75 / 20);
 		expect(at('X-IEO', 'guinea', 1780)?.tier).toBe('B');

@@ -936,6 +936,14 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 		)
 	},
 	// Jamaica's pound was sterling's coins until its dollar of 1969, worth ten of its shillings.
+	'X-GBS': {
+		system: SUBUNITS.lsd,
+		subdivision: TWELVE,
+		cite: wiki(
+			'Pound Scots',
+			'on the Carolingian monetary system of a pound divided into 20 shillings, each of 12 pence.'
+		)
+	},
 	'X-IEO': {
 		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
@@ -3028,6 +3036,19 @@ const RHODESIA_1968: FlagEra = {
 	])
 };
 export const FLAG_ERAS: Record<string, FlagEra[]> = {
+	// The Kingdom of Scotland's saltire, not the United Kingdom's flag of 1707 that the code GB finds.
+	'X-GBS': [
+		{
+			file: 'Flag of Scotland.svg',
+			of: 'Scotland',
+			from: 1542,
+			to: 1707,
+			cite: wiki(
+				'Flag of Scotland',
+				'Use of the flag is first recorded with the illustration of a heraldic flag in Sir David Lyndsay of the Mount’s Register of Scottish Arms, c. 1542.'
+			)
+		}
+	],
 	// Not the Weimar tricolour, which is today's flag (the Deutsche Mark's), nor the swastika flag
 	// (EXCLUDED_FLAG_FILES): the black-white-red tricolour, a national flag again from 1933.
 	'X-DER': [

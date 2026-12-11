@@ -868,6 +868,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'enwiki-pound-scots': {
+		id: 'enwiki-pound-scots',
+		name: 'Wikipedia — Pound Scots (its ratio to sterling, 1460–1707)',
+		url: 'https://en.wikipedia.org/wiki/Pound_Scots',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Pound Scots',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Pound_Scots',
+			retrieved: '2026-12-11'
+		}
+	},
 	'enwiki-irish-pound': {
 		id: 'enwiki-irish-pound',
 		name: 'Wikipedia — Irish pound (its par with sterling, 1701–1826)',

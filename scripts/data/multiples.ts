@@ -448,6 +448,36 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 			values: escudos(8, 'the eight-escudo coin', [DOUBLOON_NAMES, ESCUDO_1737])
 		}
 	],
+	// The pound Scots' merk, mostly a unit of account, and the bawbee of 6d Scots (R-040).
+	'X-GBS': [
+		{
+			name: 'merk',
+			plural: 'merks',
+			also: ['mark', 'marks', 'merk Scots'],
+			values: always(
+				2 / 3,
+				'B',
+				'13s 4d Scots, two-thirds of a pound',
+				wiki(
+					'Pound Scots',
+					'Silver coins were issued denominated in merk, worth 13s. 4d. Scots (2⁄3 pound Scots).'
+				)
+			)
+		},
+		{
+			name: 'bawbee',
+			plural: 'bawbees',
+			values: [
+				{
+					from: 1537,
+					value: 6 * D,
+					tier: 'B',
+					basis: 'a billon coin of 6d Scots',
+					cite: wiki('Pound Scots', 'Bawbee – Billon, six pence from 1537')
+				}
+			]
+		}
+	],
 	// The guinea in Irish money: 22s 9d from 1737, 13 to 12 of its 21s sterling (R-072).
 	'X-IEO': [
 		{

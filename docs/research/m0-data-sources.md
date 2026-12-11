@@ -813,6 +813,17 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   0.13 g (1700), 0.048 g (1800). Both CC BY-SA. Tier C at the points, E between. Karaman and Pamuk (2016), Table 1, CC BY-NC-ND, used only as a check.
 - **Kuruş** (`X-OTK`), before Clio Infra's rates from 1794: 120 × the akçe's silver in 1700 and 1800, derived, D.
 
+### The pound Scots (2026-12-11, R-040)
+
+- **Pound Scots** (`X-GBS`, 1124–1707), source `enwiki-pound-scots`: Wikipedia, "Pound Scots". Pounds Scots to the
+  pound sterling: 4 "by the time of James III" (his reign, 1460–1488, tier D), 5 by 1560 and 12 from 1603 (tier B),
+  interpolated between (E); no value before 1460. CC BY-SA. A link to sterling at 12:1 in 1707. The merk (13s 4d)
+  and the bawbee (6d from 1537) are named multiples. Britain's prices stand in for Scotland's (`economyProxy`).
+- National Records of Scotland, ScotlandsPeople, "Dates, numbers and sums of money" (`nrs-money`), gives the same
+  1560 and 1603 ratios. Its terms allow non-commercial private study only, so it is quoted as a check, not used as
+  the source.
+- The flag is Scotland's saltire (public domain), first recorded c. 1542, not the United Kingdom's flag of 1707.
+
 ### The Irish pound of 1701–1826 (2026-12-11, R-072)
 
 - **Irish pound** (`X-IEO`, 1701–1825), source `enwiki-irish-pound`: Wikipedia, "Irish pound". The proclamation of

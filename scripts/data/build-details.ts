@@ -74,7 +74,11 @@ export function headingYears(heading: string): [number, number] | undefined {
  * another's: the Irish pound of 1701–1826 is the "First pound" of the modern one's. Added however
  * full the page is otherwise.
  */
-export const SECTION_FOR: Partial<Record<string, string>> = { 'X-IEO': 'First pound' };
+export const SECTION_FOR: Partial<Record<string, string>> = {
+	'X-IEO': 'First pound',
+	// Not its list of coins.
+	'X-GBS': 'Medieval development'
+};
 
 /**
  * The section to add for a currency whose page is thin: the one naming its code, else one
