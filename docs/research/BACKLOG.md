@@ -41,7 +41,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-001](#r-001) | World Bank CPI against national statistics offices                               | P1  | handed-off | Codex       |                                              |
 | [R-002](#r-002) | Spain 1946–48: which rate trade paid                                             | P1  | done       | Claude Code |                                              |
 | [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | done       | Claude Code |                                              |
-| [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | open       |             |                                              |
+| [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | done       | Claude Code |                                              |
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | done       | Claude Code |                                              |
 | [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | open       |             |                                              |
 | [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex       |                                              |
@@ -255,15 +255,15 @@ is cited from `.cache/books/imf-cr-18-117.pdf` (imf.org refuses scripted downloa
   entry cited Wikipedia's "around 100 ERN for US$1", which Wikipedia tags as needing a citation; dropped
   2026-12-11 as the user decided, so 2025 is A again until a source is found.
 
-**Still open (2026-12-11):** two IMF reports, which imf.org refuses to scripts (HTTP 403); a manual download to
-`.cache/sources/` would settle them.
+**Done 2026-12-11 by Claude Code.** The user downloaded the two IMF reports to `.cache/sources/`.
 
-- **South Sudan 2022–23:** IMF Country Report No. 24/2 (2024 Article IV,
-  `https://www.imf.org/-/media/Files/Publications/CR/2024/English/1ssdea2024002-print-pdf.ashx`). Search summaries
-  (unread) give a premium of 15% at end-January 2024, so 2022–23 may be below the 10–25% band or above it.
-- **Ethiopia before 2016:** the IMF's 2025 Selected Issues paper on the parallel market premium
-  (`https://www.imf.org/-/media/Files/Publications/Selected-Issues-Papers/2025/English/SIPEA2025105.ashx`); a search
-  summary (unread) says the premium "increased steadily from early 2013". Nothing found for 2008–10.
+- **South Sudan 2022–23 stay A.** IMF Country Report No. 24/2 (2024) covers 2024: the premium "peaked at 179 percent
+  in July 2024 (from 15 percent at end-January, before the shock)" (p. 11). That agrees with CR 24/160's premium
+  below 5% on average in 2022–23, already in the curation note.
+- **Ethiopia before 2016 stays A.** The 2025 Selected Issues paper (SIPEA2025105) has the same text and Figure 1 as
+  CR 25/189, already cited for 2016–20. Read from the figure (approximate, not quotable): the monthly premium is
+  under about 10% in 2010–14 and about 10–15% in 2015, at the 10% threshold. The figure starts in January 2010, so
+  2008–09 have no source.
 
 - **Question:** After 1998 the premium data ends, and only quoted entries rate an official rate C. Not covered
   for lack of a quote: Argentina 2019–21, Nigeria 2016–23, South Sudan 2018–23, Ethiopia before 2024, and the
