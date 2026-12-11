@@ -297,11 +297,20 @@ plain digits, so 1 forint in pengő would be a 30-digit field. Amount fields mus
 
 ## 6. Sub-units (phase 6.4)
 
-**Data.** `preDecimal.system` names one of four systems in `format/subunits.ts`. 27 currencies are
-£1 = 20s = 240d. The Cypriot pound is £1 = 20s = 180 piastres, so a shilling is 9 piastres. The Indian
+**Data.** `preDecimal` is a list of periods, each with its own units (name, plural, sign, how many
+make the unit before), optional `from` and `until` years, the prefixes skipped when typed, and its
+subdivision and source. The build fills it from `PRE_DECIMAL` in `scripts/data/overrides.ts`, where
+shared systems come from the presets in `format/subunits.ts`; a new system needs only a cited entry.
+The year asked about picks the period (the Prussian thaler is 24 groschen to 1820 and 30 silver
+groschen from 1821; the denarius 10 asses, then 4 sestertii of 4 asses from about 141 BCE to 275 CE).
+27 currencies are £1 = 20s = 240d. The Cypriot pound is £1 = 20s = 180 piastres, so a shilling is 9 piastres. The Indian
 rupee to 1956 and the Pakistani one to 1960 are 16 annas = 192 pies; there `5/8` is 5 rupees 8 annas,
 where in pounds `7/6` is 7s 6d. The Japanese ryō (1601–1871) is 4 bu = 16 shu, written `2 3bu 1shu`; `3/2` is
-3 ryō 2 bu. The date a system ended stays in `preDecimal.until`.
+3 ryō 2 bu. Since R-074 (2026-12-11) also: the livre tournois and the Venetian and Tuscan lire in
+20 sous (soldi) of 12 deniers (denari), the Spanish dollar in 8 reales, the Danish rigsdaler in 96
+and the Norwegian speciedaler in 120 skilling, the kuruş in 40 para, the Ottoman lira in 100 kuruş of
+40 para, the Austrian gulden to 1857 in 60 kreuzer of 4 pfennig, the Dutch guilder to 1816 in 20
+stuivers, and the Athenian drachma in 6 obols.
 
 **Entry.** One field, no separate boxes. Where the currency and year had sub-units, it accepts:
 

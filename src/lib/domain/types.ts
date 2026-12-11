@@ -73,8 +73,43 @@ export interface Reference {
 	legal?: string;
 }
 
-/** How a currency was divided before it was decimal (format/subunits.ts). */
-export type SubunitSystemId = 'lsd' | 'piastres' | 'annas' | 'ryo';
+/** A unit a currency was divided into before it was decimal: the shilling, the anna, the sou. */
+export interface Subunit {
+	/** In lower case, as typed: "shilling". */
+	name: string;
+	plural: string;
+	/** After the number, without a space: "7s". */
+	sign: string;
+	/** Also accepted when typed. */
+	also?: readonly string[];
+	/** How many make up the unit before it. */
+	per: number;
+}
+
+/** How a currency was divided before it was decimal: its units, largest first (format/subunits.ts). */
+export interface SubunitSystem {
+	/** The main unit, in words. */
+	main: string;
+	units: readonly Subunit[];
+	/** The smallest unit also came in halves and quarters (farthings). */
+	quarters?: boolean;
+	/** "7/6" is the last two units (7s 6d), not the main one and the first (Rs 5/4). */
+	pairIsMinor?: boolean;
+	/** Written before an amount, and skipped when typed (in lower case): "l.", "rs". */
+	prefixes?: readonly string[];
+}
+
+/**
+ * A currency's sub-units from `from` to `until`, inclusive (undefined: from its first year, or to
+ * its last), with the subdivision as its source states it.
+ */
+export interface SubunitPeriod extends SubunitSystem {
+	from?: Year;
+	until?: Year;
+	subdivision: string;
+	citation: string;
+	url: string;
+}
 
 /**
  * A named amount of a currency, typed as "5 guineas": a coin or unit of account whose worth in the
@@ -210,16 +245,10 @@ export interface Currency {
 	/** The economy is a stand-in (e.g. the largest member of a currency union). */
 	economyProxy?: boolean;
 	/**
-	 * The currency was divided into other than hundredths (`subdivision`, as its source states it)
-	 * up to and including `until` (undefined: throughout its life).
+	 * How the currency was divided into other than hundredths, period by period, earliest first
+	 * (format/subunits.ts): "£1 = 20 shillings = 240 pence" until 1970.
 	 */
-	preDecimal?: {
-		until?: Year;
-		system: SubunitSystemId;
-		subdivision: string;
-		citation: string;
-		url: string;
-	};
+	preDecimal?: SubunitPeriod[];
 	/**
 	 * Named amounts of the currency that prices were also given in (format/multiples.ts): the
 	 * guinea of 21 shillings, the louis d'or in livres, the mina of 100 drachmae.

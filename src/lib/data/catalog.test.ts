@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Catalog } from '#lib/domain/types.js';
 import { CurrencyIndex, eraAt, firstYear, isValidIn, normalize } from './catalog.js';
 import { multipleValue } from '#lib/format/multiples.js';
+import { formatSubunits, readSubunits, subunitsOf } from '#lib/format/subunits.js';
 
 const catalog = JSON.parse(
 	readFileSync(new URL('../../../static/data/core/catalog.json', import.meta.url), 'utf8')
@@ -216,7 +217,48 @@ describe('named multiples (multiples.ts)', () => {
 	});
 	it('give the three sterling-area pounds their shillings and pence', () => {
 		for (const id of ['X-JMP', 'SHP', 'X-ZAP'])
-			expect(index.get(id)?.preDecimal?.system, id).toBe('lsd');
-		expect(index.get('SHP')?.preDecimal?.until).toBe(1970);
+			expect(
+				index.get(id)?.preDecimal?.[0]?.units.map((u) => u.sign),
+				id
+			).toEqual(['s', 'd']);
+		expect(index.get('SHP')?.preDecimal?.[0]?.until).toBe(1970);
+	});
+});
+
+describe('golden: older sub-unit systems (R-074, 2026-12-11)', () => {
+	const read = (id: string, year: number, text: string) => {
+		const s = subunitsOf(index.get(id), year);
+		return s && readSubunits(text, s, 'en');
+	};
+	const write = (id: string, year: number, v: number) => {
+		const s = subunitsOf(index.get(id), year);
+		return s && formatSubunits(v, s, 'en')?.text;
+	};
+	it('read and write amounts in each system', () => {
+		expect(read('X-XLT', 1700, '₶3 6s 8d')).toBeCloseTo(3 + 6 / 20 + 8 / 240, 12);
+		expect(read('X-XVL', 1500, '2 10 soldi')).toBeCloseTo(2.5, 12);
+		expect(read('X-XSD', 1780, '2 3r')).toBeCloseTo(2.375, 12);
+		expect(read('X-DKR', 1850, '1 48sk')).toBeCloseTo(1.5, 12);
+		expect(read('X-NOR', 1850, '60 skilling')).toBeCloseTo(0.5, 12);
+		expect(read('X-OTL', 1900, '1 50kr 20pa')).toBeCloseTo(1 + 50 / 100 + 20 / 4000, 12);
+		expect(read('X-AHG', 1800, 'fl. 1 30kr')).toBeCloseTo(1.5, 12);
+		expect(read('NLG', 1700, 'ƒ 2 10st')).toBeCloseTo(2.5, 12);
+		expect(read('X-XAR', -400, '3ob')).toBeCloseTo(0.5, 12);
+		expect(write('X-XLT', 1700, 2.375)).toBe('2 7s 6d');
+		expect(write('X-NOR', 1850, 2.375)).toBe('2 45sk');
+	});
+	it('change with the period: the thaler in 1821, the denarius about 141 BCE', () => {
+		expect(read('X-DET', 1800, '1 12gr')).toBeCloseTo(1.5, 12);
+		expect(read('X-DET', 1850, '1 15sgr 6pf')).toBeCloseTo(1 + 15 / 30 + 6 / 360, 12);
+		expect(read('X-XRD', -200, '5as')).toBeCloseTo(0.5, 12);
+		expect(read('X-XRD', 100, '1 2HS 3as')).toBeCloseTo(1 + 2 / 4 + 3 / 16, 12);
+		expect(write('X-XRD', 100, 1.8125)).toBe('1 3HS 1as');
+	});
+	it('end where the source says they did', () => {
+		expect(subunitsOf(index.get('NLG'), 1817)).toBeUndefined();
+		expect(subunitsOf(index.get('X-AHG'), 1858)).toBeUndefined();
+		expect(subunitsOf(index.get('X-XVL'), 1806)).toBeUndefined();
+		expect(subunitsOf(index.get('X-XRD'), 276)).toBeUndefined();
+		expect(subunitsOf(index.get('X-SER'), 1800)).toBeUndefined();
 	});
 });

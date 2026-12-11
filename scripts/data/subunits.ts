@@ -302,7 +302,7 @@ export function subunitsByCurrency(
 			continue;
 		}
 		// Never decimal: its units are the catalog's.
-		if (!c.wiki || (c.preDecimal && c.preDecimal.until === undefined)) continue;
+		if (!c.wiki || (c.preDecimal?.length && c.preDecimal.at(-1)!.until === undefined)) continue;
 		if (readers.get(c.wiki)!.length > 1 && !INFOBOX_IS_ABOUT.has(c.id)) continue;
 		const units = READINGS[c.id] ?? infoboxSubunits(boxes.get(c.wiki));
 		if (units) out[c.id] = { units };

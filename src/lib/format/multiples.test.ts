@@ -8,6 +8,7 @@ import {
 	readMultiple,
 	unvaluedMultiple
 } from './multiples.js';
+import { SUBUNITS } from './subunits.js';
 
 const cite = { citation: 'test', url: 'https://example.org' };
 const pound = {
@@ -15,7 +16,7 @@ const pound = {
 	name: 'British Pound',
 	symbol: '£',
 	minorUnits: 2,
-	preDecimal: { until: 1970, system: 'lsd', subdivision: '£1 = 20s = 240d', ...cite },
+	preDecimal: [{ until: 1970, ...SUBUNITS.lsd, subdivision: '£1 = 20s = 240d', ...cite }],
 	multiples: [
 		{
 			name: 'guinea',

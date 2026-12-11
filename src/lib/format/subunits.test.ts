@@ -142,12 +142,30 @@ describe('other systems', () => {
 		const c = (validTo?: number, until?: number) =>
 			({
 				validTo,
-				preDecimal: { system: 'lsd', until, subdivision: '', citation: '', url: '' }
+				preDecimal: [{ ...lsd, until, subdivision: '', citation: '', url: '' }]
 			}) as Currency;
-		expect(subunitsOf(c(undefined, 1970), 1970)).toBe(lsd);
+		expect(subunitsOf(c(undefined, 1970), 1970)?.units).toBe(lsd.units);
 		expect(subunitsOf(c(undefined, 1970), 1971)).toBeUndefined();
 		expect(subunitsOf(c(undefined, 1970), undefined)).toBeUndefined();
-		expect(subunitsOf(c(1966), undefined)).toBe(lsd);
+		expect(subunitsOf(c(1966), undefined)?.units).toBe(lsd.units);
 		expect(subunitsOf({} as Currency, 1900)).toBeUndefined();
+	});
+
+	it('change with the period the year falls in', () => {
+		const old = { main: 'thalers', units: [{ name: 'g', plural: 'g', sign: 'g', per: 24 }] };
+		const later = { main: 'thalers', units: [{ name: 's', plural: 's', sign: 's', per: 30 }] };
+		const cite = { citation: '', url: '' };
+		const thaler: Pick<Currency, 'validTo' | 'preDecimal'> = {
+			validTo: 1873,
+			preDecimal: [
+				{ ...old, until: 1820, subdivision: '24', ...cite },
+				{ ...later, from: 1821, subdivision: '30', ...cite }
+			]
+		};
+		const of = (c: typeof thaler, y?: number) => subunitsOf(c as Currency, y)?.units;
+		expect(of(thaler, 1820)).toBe(old.units);
+		expect(of(thaler, 1821)).toBe(later.units);
+		expect(of(thaler, undefined)).toBe(later.units);
+		expect(of({ ...thaler, preDecimal: [thaler.preDecimal![1]!] }, 1800)).toBeUndefined();
 	});
 });

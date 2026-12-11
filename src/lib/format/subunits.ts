@@ -1,33 +1,13 @@
 /**
- * Money divided into other than hundredths (F10): pounds, shillings and pence, Cyprus's piastres,
- * and rupees of 16 annas. Conversions work in decimal units throughout; this writes and reads them
- * the way they were written at the time, when a currency and year had such units.
+ * Money divided into other than hundredths (F10): pounds, shillings and pence, livres of 20 sous,
+ * rupees of 16 annas, thalers of 30 silver groschen. Conversions work in decimal units throughout;
+ * this writes and reads them the way they were written at the time, when a currency and year had
+ * such units. Each currency's units are data, in its catalog entry (`Currency.preDecimal`).
  */
-import type { Currency, SubunitSystemId, Year } from '#lib/domain/types.js';
+import type { Currency, Subunit, SubunitSystem, Year } from '#lib/domain/types.js';
 import { foldDigits, parseAmount } from './number.js';
 
-export interface Subunit {
-	name: string;
-	plural: string;
-	/** After the number, without a space: "7s". */
-	sign: string;
-	/** Also accepted when typed. */
-	also?: readonly string[];
-	/** How many make up the unit before it. */
-	per: number;
-}
-
-export interface SubunitSystem {
-	id: SubunitSystemId;
-	/** The main unit, in words. */
-	main: string;
-	/** Largest first. */
-	units: readonly Subunit[];
-	/** The smallest unit also came in halves and quarters (farthings). */
-	quarters: boolean;
-	/** "7/6" is the last two units (7s 6d), not the main one and the first (Rs 5/4). */
-	pairIsMinor: boolean;
-}
+export type { Subunit, SubunitSystem };
 
 const SHILLING: Subunit = {
 	name: 'shilling',
@@ -36,42 +16,59 @@ const SHILLING: Subunit = {
 	also: ['sh'],
 	per: 20
 };
+const POUND_SIGNS = ['£', '₤', 'l.', 'l'];
 
-export const SUBUNITS: Record<SubunitSystemId, SubunitSystem> = {
+/** Systems several currencies shared, for the catalog's data (scripts/data/overrides.ts). */
+export const SUBUNITS: Record<
+	'lsd' | 'piastres' | 'annas' | 'ryo' | 'sous' | 'soldi',
+	SubunitSystem
+> = {
 	lsd: {
-		id: 'lsd',
 		main: 'pounds',
 		units: [SHILLING, { name: 'penny', plural: 'pence', sign: 'd', also: ['p'], per: 12 }],
 		quarters: true,
-		pairIsMinor: true
+		pairIsMinor: true,
+		prefixes: POUND_SIGNS
 	},
 	piastres: {
-		id: 'piastres',
 		main: 'pounds',
 		units: [SHILLING, { name: 'piastre', plural: 'piastres', sign: 'p', per: 9 }],
 		quarters: true,
-		pairIsMinor: true
+		pairIsMinor: true,
+		prefixes: POUND_SIGNS
 	},
 	annas: {
-		id: 'annas',
 		main: 'rupees',
 		units: [
 			{ name: 'anna', plural: 'annas', sign: 'a', also: ['as'], per: 16 },
 			{ name: 'pie', plural: 'pies', sign: 'p', also: ['ps'], per: 12 }
 		],
-		quarters: false,
-		pairIsMinor: false
+		prefixes: ['₹', '₨', 'rs.', 'rs']
 	},
 	// The Tokugawa gold units: 1 ryō = 4 bu = 16 shu (R-038).
 	ryo: {
-		id: 'ryo',
 		main: 'ryō',
 		units: [
 			{ name: 'bu', plural: 'bu', sign: 'bu', per: 4 },
 			{ name: 'shu', plural: 'shu', sign: 'shu', per: 4 }
+		]
+	},
+	// The Carolingian pound of 20 shillings of 12 pence, under its French and Italian names.
+	sous: {
+		main: 'livres',
+		units: [
+			{ name: 'sou', plural: 'sous', sign: 's', also: ['sol', 'sols'], per: 20 },
+			{ name: 'denier', plural: 'deniers', sign: 'd', per: 12 }
 		],
-		quarters: false,
-		pairIsMinor: false
+		prefixes: ['l.', 'l', 'lt', 'lt.']
+	},
+	soldi: {
+		main: 'lire',
+		units: [
+			{ name: 'soldo', plural: 'soldi', sign: 's', per: 20 },
+			{ name: 'denaro', plural: 'denari', sign: 'd', per: 12 }
+		],
+		prefixes: ['l.', 'l', '£', '₤']
 	}
 };
 
@@ -80,9 +77,8 @@ export function subunitsOf(
 	c: Currency | undefined,
 	year: Year | undefined
 ): SubunitSystem | undefined {
-	const p = c?.preDecimal;
-	if (!p) return undefined;
-	return (year ?? c.validTo ?? Infinity) > (p.until ?? Infinity) ? undefined : SUBUNITS[p.system];
+	const y = year ?? c?.validTo ?? Infinity;
+	return c?.preDecimal?.find((p) => (p.from ?? -Infinity) <= y && y <= (p.until ?? Infinity));
 }
 
 /** How many of the smallest unit make up the main one (240 pence). */
@@ -175,6 +171,21 @@ export function arithmetic(x: Split, s: SubunitSystem, locale?: string): string 
 
 const VULGAR: Record<string, number> = { '¼': 0.25, '½': 0.5, '¾': 0.75 };
 
+const prefixCache = new WeakMap<SubunitSystem, RegExp>();
+/** A currency sign, or one of the system's own prefixes, at the start ("£", "l.", "rs"). */
+function prefixPattern(s: SubunitSystem): RegExp {
+	let re = prefixCache.get(s);
+	if (!re) {
+		// Longest first, so that "rs." goes before "rs" and "lt" before "l".
+		const own = (s.prefixes ?? [])
+			.toSorted((a, b) => b.length - a.length)
+			.map((p) => p.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&'));
+		re = new RegExp(`^(?:${[...own, '\\p{Sc}'].join('|')})\\s*`, 'u');
+		prefixCache.set(s, re);
+	}
+	return re;
+}
+
 /** "6", "6½", "½", "-" (none): a count of one sub-unit. */
 function count(text: string, fraction: boolean): number {
 	if (/^[-–—]$/.test(text)) return 0;
@@ -193,7 +204,7 @@ export function readSubunits(input: string, s: SubunitSystem, locale?: string): 
 	let t = foldDigits(input)
 		.trim()
 		.toLowerCase()
-		.replace(/^(?:£|₤|l\.?|₹|₨|rs\.?)\s*/u, '')
+		.replace(prefixPattern(s), '')
 		.replace(/(\d)\s+([¼½¾])/gu, '$1$2')
 		.replace(/\s+/gu, ' ');
 	// "6 1/2d" and "1/2d", but not the "7 1/2" of 7s 1/2d.
@@ -237,7 +248,7 @@ export function readSubunits(input: string, s: SubunitSystem, locale?: string): 
 			);
 			if (i <= next) return NaN;
 			next = i;
-			counts[i] = count(m === first ? firstCount : m[1]!.trim(), s.quarters && i === last);
+			counts[i] = count(m === first ? firstCount : m[1]!.trim(), !!s.quarters && i === last);
 		}
 		if (t.slice(at).trim()) return NaN;
 		return total(whole, counts);
@@ -256,6 +267,6 @@ export function readSubunits(input: string, s: SubunitSystem, locale?: string): 
 	const rest = minorOnly ? bits : bits.slice(1);
 	return total(
 		whole,
-		s.units.map((_, i) => (i < rest.length ? count(rest[i]!, s.quarters && i === last) : 0))
+		s.units.map((_, i) => (i < rest.length ? count(rest[i]!, !!s.quarters && i === last) : 0))
 	);
 }

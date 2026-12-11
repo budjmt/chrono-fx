@@ -311,6 +311,19 @@ test.describe('settings (U3, U6, U9)', () => {
 		if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
 	});
 
+	test('reads a thaler in the groschen of its year (R-074)', async ({ page }) => {
+		await ready(page, '/?from=X-DET&fromYear=1850&to=USD&amount=1.5');
+		const thaler = page.getByLabel('Amount in Prussian thaler and Vereinsthaler');
+		await expect(thaler).toHaveValue('1 15sgr');
+		await thaler.fill('2 10sgr 6pf');
+		await thaler.press('Enter');
+		await expect(
+			page.getByText('2 10sgr 6pf = 2 + 10/30 + 6/360 = 2.35 thalers', { exact: false })
+		).toBeVisible();
+		await expect(page.getByLabel('Amount in US Dollar')).not.toHaveValue('');
+		if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+	});
+
 	test('reads guineas at the year’s value, with its source and tier', async ({ page }) => {
 		await ready(page, '/?from=GBP&fromYear=1700&to=GBP&toYear=1800&amount=1');
 		const pounds = page.getByLabel('Amount in British Pound').first();

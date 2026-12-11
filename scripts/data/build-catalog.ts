@@ -557,23 +557,21 @@ export function buildCatalog(): Catalog {
 	currencies.push(...METALS, ...ANCIENT);
 	// Earlier states' currencies under the countries they lie within, for the filter (FILED_UNDER).
 	for (const c of currencies) if (FILED_UNDER[c.id]) c.issuers = FILED_UNDER[c.id]!;
-	// Pre-decimal sub-units, with the citation the UI shows (overrides.ts).
+	// Pre-decimal sub-units, period by period, with the citation the UI shows (overrides.ts).
 	for (const c of currencies) {
-		const p = PRE_DECIMAL[c.id];
-		if (p)
-			c.preDecimal = {
-				...(p.until === undefined ? {} : { until: p.until }),
-				system: p.subdivision.endsWith('pence')
-					? 'lsd'
-					: p.subdivision.endsWith('piastres')
-						? 'piastres'
-						: p.subdivision.endsWith('shu')
-							? 'ryo'
-							: 'annas',
-				subdivision: p.subdivision,
-				citation: p.cite.citation,
-				url: p.cite.url
-			};
+		const entry = PRE_DECIMAL[c.id];
+		if (!entry) continue;
+		c.preDecimal = [entry]
+			.flat()
+			.toSorted((a, b) => (a.from ?? -Infinity) - (b.from ?? -Infinity))
+			.map(({ from, until, system, subdivision, cite }) => ({
+				...(from === undefined ? {} : { from }),
+				...(until === undefined ? {} : { until }),
+				...system,
+				subdivision,
+				citation: cite.citation,
+				url: cite.url
+			}));
 	}
 	// Guineas, louis d'or and minae, with each value's source and tier (multiples.ts).
 	for (const c of currencies) {

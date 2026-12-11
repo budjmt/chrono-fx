@@ -5,7 +5,7 @@ import { displayCode } from '#lib/data/catalog.js';
 import { formatYear } from '#lib/domain/period.js';
 import type { Currency, CurrencySubunit, Year } from '#lib/domain/types.js';
 import { formatMoney, type MoneyCurrency } from './number.js';
-import { arithmetic, split, SUBUNITS, subunitsOf } from './subunits.js';
+import { arithmetic, split, subunitsOf } from './subunits.js';
 
 /**
  * A symbol short enough for a badge or an amount: up to three characters once a closing full
@@ -82,7 +82,7 @@ export const EXTREMES = [
 
 /** Whether the amount style can change how `c` is written, in some year. */
 export function hasOwnStyle(c: Currency, locale?: string): boolean {
-	if (c.preDecimal) return true;
+	if (c.preDecimal?.length) return true;
 	const sample = (style: AmountStyle) => formatMoney(1234.5, moneyOf(c, undefined, style), locale);
 	return sample('currency') !== sample('standard');
 }
@@ -113,14 +113,22 @@ export function isIsoCode(c: Currency): boolean {
 
 export const NON_ISO_NOTE = 'Not an ISO 4217 code: this converter’s own label for the currency.';
 
-/** "Until 1970, £1 = 20 shillings = 240 pence", with its source. */
-export function subdivisionNote(
-	c: Currency
-): { text: string; citation: string; url: string } | undefined {
-	const p = c.preDecimal;
-	if (!p) return undefined;
-	const when = p.until === undefined ? '' : `Until ${p.until}, `;
-	return { text: `${when}${p.subdivision}.`, citation: p.citation, url: p.url };
+/** "Until 1970: ", "1821–1873: ", "From 1821: " or nothing, for a period of sub-units. */
+function periodLabel(p: { from?: Year; until?: Year }, sep: string): string {
+	const from = p.from === undefined ? undefined : formatYear(p.from);
+	const until = p.until === undefined ? undefined : formatYear(p.until);
+	if (from && until) return `${from}–${until}${sep}`;
+	if (until) return `Until ${until}${sep}`;
+	return from ? `From ${from}${sep}` : '';
+}
+
+/** "Until 1970, £1 = 20 shillings = 240 pence", a line per period, each with its source. */
+export function subdivisionNotes(c: Currency): { text: string; citation: string; url: string }[] {
+	return (c.preDecimal ?? []).map((p) => ({
+		text: `${periodLabel(p, ', ')}${p.subdivision}.`,
+		citation: p.citation,
+		url: p.url
+	}));
 }
 
 /**
@@ -136,16 +144,17 @@ export function dividedInto(
 	const named = (n: number, u: { name: string; plural?: string; symbol?: string }) =>
 		`${number.format(n)}\u00a0${u.plural ?? u.name}${u.symbol ? ` (${u.symbol})` : ''}`;
 	const lines: string[] = [];
-	const p = c.preDecimal;
-	if (p) {
-		const system = SUBUNITS[p.system];
-		const each = system.units.map((u) => named(u.per, { ...u, symbol: u.sign })).join(', each of ');
-		const example = formatMoney(2.375, moneyOf(c, p.until ?? c.validTo), locale).replaceAll(
-			' ',
-			'\u00a0'
-		);
-		lines.push(`${p.until === undefined ? '' : `Until ${p.until}: `}${each}, written ${example}`);
+	const periods = c.preDecimal ?? [];
+	for (const p of periods) {
+		const each = p.units.map((u) => named(u.per, { ...u, symbol: u.sign })).join(', each of ');
+		const example = formatMoney(
+			2.375,
+			moneyOf(c, p.until ?? p.from ?? c.validTo),
+			locale
+		).replaceAll(' ', '\u00a0');
+		lines.push(`${periodLabel(p, ': ')}${each}, written ${example}`);
 	}
+	const p = periods.at(-1);
 	// One unit under several names (a centime is also a Rappen) is one line.
 	const same = Map.groupBy(units, (u) => `${u.per} ${u.years ?? ''} ${u.use ?? ''}`);
 	for (const group of same.values()) {
@@ -172,7 +181,7 @@ export function subunitNote(
 	locale?: string
 ): { text: string; citation: string; url: string } | undefined {
 	const s = subunitsOf(c, year);
-	const p = c.preDecimal;
+	const p = c.preDecimal?.find((x) => x === s);
 	if (!s || !p) return undefined;
 	const source = { citation: p.citation, url: p.url };
 	const units = `${year === undefined ? 'Then' : `In ${formatYear(year)}`} ${p.subdivision}`;

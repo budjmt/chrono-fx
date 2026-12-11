@@ -591,7 +591,7 @@ Spec, data and what is left: [docs/m6-spec.md](m6-spec.md).
   - **Months:** a year pinned inside an episode offers its months, each shaded by its rating, and the last steady year before. `core/monthly.json` (45 economies, 74 currencies, 29 KB compressed) loads only then. Links take `fromYear=1923-06`.
   - **Days:** a calendar under the months, for Germany July 1922–November 1923 and Hungary March 1945–July 1946, on the days the dollar was quoted. Links take `fromYear=1923-11-15`.
   - **Opened:** Germany 1923, Hungary 1945–46, Yugoslavia 1992–93, Zimbabwe 2008 (to mid-November). Nothing is deferred any more.
-  - **Sub-units** (`lib/format/subunits.ts`): £2 7s 6d, 7/6, 6½d, Rs 5/4/6 are read and written in the years that had them, and the note under the result shows the sum. Links keep decimals. The amount style setting switches to plain decimals, and is also beside the conversion when either currency has a style of its own.
+  - **Sub-units** (`lib/format/subunits.ts`, units as data in each currency's `preDecimal` periods): £2 7s 6d, 7/6, 6½d, Rs 5/4/6, ₶3 6s 8d, 1 15sgr 6pf are read and written in the years that had them, and the note under the result shows the sum. Links keep decimals. The amount style setting switches to plain decimals, and is also beside the conversion when either currency has a style of its own.
 
 ### Post-v1 ideas
 - Alternative deflators (wages, GDP per capita) as in MeasuringWorth's "relative worth" measures.

@@ -80,7 +80,9 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...Object.entries(FLAG_ERAS).flatMap(([id, eras]) =>
 			eras.map((e) => ({ label: `FLAG_ERAS.${id} ${e.file}`, cite: e.cite }))
 		),
-		...Object.entries(PRE_DECIMAL).map(([id, p]) => ({ label: `PRE_DECIMAL.${id}`, cite: p.cite })),
+		...Object.entries(PRE_DECIMAL).flatMap(([id, p]) =>
+			[p].flat().map((x, i) => ({ label: `PRE_DECIMAL.${id}${i ? `[${i}]` : ''}`, cite: x.cite }))
+		),
 		...Object.entries(MULTIPLES).flatMap(([id, list]) =>
 			list!.flatMap((m) =>
 				m.values.map((v) => ({

@@ -7,8 +7,10 @@ import type {
 	EconomyId,
 	Notation,
 	Region,
+	SubunitSystem,
 	Year
 } from '../../src/lib/domain/types.js';
+import { SUBUNITS } from '../../src/lib/format/subunits.js';
 import { factbook, read, wiki, type Citation } from './cite.js';
 import type { Crop } from './icons.js';
 import { OLDER_ARTICLES, OLDER_LSD } from './older-currencies.js';
@@ -629,28 +631,259 @@ export const formerNames = (territory: string): string[] =>
 	(FORMER_NAMES[territory] ?? []).flatMap((e) => e.names);
 
 /**
- * Currencies once divided into shillings or annas: the subdivision as the source states it, and
- * the last pre-decimal year (undefined: throughout the currency's life). Currencies
- * whose article doesn't state their own subdivision are left out (the South African pound's only
- * describes sterling's; the Jamaican pound's only implies it; Saint Helena's gives no year).
+ * Currencies once divided into other than hundredths: the units (format/subunits.ts), the
+ * subdivision as the source states it, and the first and last years (undefined: from the
+ * currency's first year, or to its last). A currency whose units changed has a period for each.
+ * Currencies whose article doesn't state their own subdivision are left out.
  */
+export interface PreDecimalPeriod {
+	from?: Year;
+	until?: Year;
+	system: SubunitSystem;
+	subdivision: string;
+	cite: Citation;
+}
 const TWELVE = '£1 = 20 shillings = 240 pence';
+const THALER_SIGNS = ['rthlr.', 'rthlr', 'rtl.', 'rtl', 'thlr.', 'thlr', 'tlr.', 'tlr'];
 const ANNAS = '1 rupee = 16 annas = 192 pies';
-export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; cite: Citation }> = {
+export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> = {
 	...Object.fromEntries(
-		Object.entries(OLDER_LSD).map(([id, cite]) => [id, { subdivision: TWELVE, cite }])
+		Object.entries(OLDER_LSD).map(([id, cite]) => [
+			id,
+			{ system: SUBUNITS.lsd, subdivision: TWELVE, cite }
+		])
 	),
 	// The Tokugawa gold units, throughout the ryō's life (R-038).
 	'X-JPR': {
+		system: SUBUNITS.ryo,
 		subdivision: '1 ryō = 4 bu = 16 shu',
 		cite: wiki(
 			'Tokugawa coinage',
 			'One Ryō was worth 4 Bu, 16 Shu, or 4,000 Mon (a cheap copper coin).'
 		)
 	},
+	// ── Older systems (R-074). The signs (s, d, sgr, pf, sk) are the usual abbreviations, for
+	// display and typing; how each was written in its own time is R-059's question. ──
+	'X-XLT': {
+		system: SUBUNITS.sous,
+		subdivision: '1 livre = 20 sous = 240 deniers',
+		cite: wiki(
+			'Livre tournois',
+			'The livre tournois was, in common with the original livre of Charlemagne, divided into 20 sols (sous after 1715), each of which was divided into 12 deniers.'
+		)
+	},
+	// To 1805: "supplanted … by the Italian lira of the Napoleonic Kingdom of Italy in 1806".
+	'X-XVL': {
+		until: 1805,
+		system: SUBUNITS.soldi,
+		subdivision: '1 lira = 20 soldi = 240 denari',
+		cite: wiki('Venetian lira', [
+			'with the lira subdivided into 20 soldi, each of 12 denari.',
+			'The Venetian lira piccola was supplanted in the 19th century by the Italian lira of the Napoleonic Kingdom of Italy in 1806'
+		])
+	},
+	'X-XFL': {
+		system: SUBUNITS.soldi,
+		subdivision: '1 lira = 20 soldi = 240 denari',
+		cite: wiki(
+			'Tuscan lira',
+			'It was subdivided into 20 soldi, each of 3 quattrini or 12 denari (singular: soldo, quattrino, denaro).'
+		)
+	},
+	// The real de plata. Spain itself also counted in reales of other kinds from 1642.
+	'X-XSD': {
+		system: {
+			main: 'dollars',
+			units: [{ name: 'real', plural: 'reales', sign: 'r', also: ['rs', 'rl', 'rls'], per: 8 }],
+			prefixes: ['ps.', 'ps', 'p.']
+		},
+		subdivision:
+			'1 dollar = 8 reales (in Spain from 1642 also 10 reales provinciales, later 20 reales de vellón)',
+		cite: wiki('Spanish dollar', [
+			'The dollar or peso was divided into eight reales in Spanish Latin America until the 19th century',
+			'Until 1642: $1 = 8 reales, subsequently called reales nacionales',
+			'From 1642: $1 = 10 reales provinciales',
+			'From 1737: $1 = 20 reales de vellón'
+		])
+	},
+	'X-DET': [
+		{
+			until: 1820,
+			system: {
+				main: 'thalers',
+				units: [
+					{ name: 'groschen', plural: 'groschen', sign: 'gr', also: ['ggr'], per: 24 },
+					{ name: 'pfennig', plural: 'pfennige', sign: 'pf', also: ['pfennigs'], per: 12 }
+				],
+				prefixes: THALER_SIGNS
+			},
+			subdivision: '1 thaler = 24 groschen = 288 pfennige, in Brandenburg',
+			cite: wiki(
+				'Prussian thaler',
+				'Until 1821, the thaler was subdivided in Brandenburg into 24 Groschen, each of 12 Pfennige.'
+			)
+		},
+		{
+			from: 1821,
+			system: {
+				main: 'thalers',
+				units: [
+					{
+						name: 'silbergroschen',
+						plural: 'silbergroschen',
+						sign: 'sgr',
+						also: ['gr', 'groschen'],
+						per: 30
+					},
+					{ name: 'pfennig', plural: 'pfennige', sign: 'pf', also: ['pfennigs'], per: 12 }
+				],
+				prefixes: THALER_SIGNS
+			},
+			subdivision: '1 thaler = 30 silver groschen = 360 pfennige',
+			cite: wiki(
+				'Prussian thaler',
+				"Prussia's currency was unified in 1821, with the Thaler subdivided into 30 Silbergroschen, each of 12 Pfennige."
+			)
+		}
+	],
+	'X-DKR': {
+		system: {
+			main: 'rigsdaler',
+			units: [{ name: 'skilling', plural: 'skilling', sign: 'sk', also: ['skillings'], per: 96 }],
+			prefixes: ['rd.', 'rd', 'rbd.', 'rbd', 'rdl.', 'rdl']
+		},
+		subdivision: '1 rigsdaler = 96 skilling',
+		cite: wiki('Danish rigsdaler', [
+			'96 skilling made one rigsbankdaler',
+			'Thus, there were 96 skilling rigsmønt to the rigsdaler.'
+		])
+	},
+	'X-NOR': {
+		system: {
+			main: 'speciedaler',
+			units: [{ name: 'skilling', plural: 'skilling', sign: 'sk', also: ['skillings'], per: 120 }],
+			prefixes: ['spd.', 'spd', 'sp.']
+		},
+		subdivision: '1 speciedaler = 120 skilling',
+		cite: wiki(
+			'Norwegian rigsdaler',
+			'However Norway retained the system even after its union with Sweden, renaming the specie coin as the Speciedaler but still divided into 120 skillings.'
+		)
+	},
+	'X-OTK': {
+		system: {
+			main: 'kuruş',
+			units: [{ name: 'para', plural: 'para', sign: 'pa', also: ['paras'], per: 40 }]
+		},
+		subdivision: '1 kuruş = 40 para (or 120 akçe)',
+		cite: wiki(
+			'Kuruş',
+			'the kuruş was the standard unit of currency within the Ottoman Empire, and was subdivided into 40 para or 120 akçe.'
+		)
+	},
+	'X-OTL': {
+		system: {
+			main: 'lira',
+			units: [
+				{
+					name: 'kuruş',
+					plural: 'kuruş',
+					sign: 'kr',
+					also: ['kurus', 'piastre', 'piastres', 'pt'],
+					per: 100
+				},
+				{ name: 'para', plural: 'para', sign: 'pa', also: ['paras'], per: 40 }
+			],
+			prefixes: ['l.t.', 'lt']
+		},
+		subdivision: '1 lira = 100 kuruş (piastres) = 4,000 para',
+		cite: wiki('Ottoman lira', [
+			'with the piastre continuing to circulate as a subdivision of the lira, with 100 piastres = 1 lira.',
+			'The para also continued to be used, with 40 para = 1 piastre.'
+		])
+	},
+	'X-AHG': {
+		until: 1857,
+		system: {
+			main: 'gulden',
+			units: [
+				{ name: 'kreuzer', plural: 'kreuzer', sign: 'kr', also: ['xr', 'kreuzers'], per: 60 },
+				{ name: 'pfennig', plural: 'pfennig', sign: 'pf', also: ['pfennige'], per: 4 }
+			],
+			prefixes: ['fl.', 'fl', 'f.']
+		},
+		subdivision: '1 gulden = 60 kreuzer = 240 pfennig',
+		cite: wiki('Austro-Hungarian gulden', [
+			'The gulden was subdivided in 60 kreuzer, each of 4 pfennig or 8 heller.',
+			'The currency was decimalized in 1857, using the same names for the unit and subunit.'
+		])
+	},
+	NLG: {
+		until: 1816,
+		system: {
+			main: 'guilders',
+			units: [{ name: 'stuiver', plural: 'stuivers', sign: 'st', also: ['stuiver'], per: 20 }],
+			prefixes: ['ƒ', 'fl.', 'fl', 'f']
+		},
+		subdivision: '1 guilder = 20 stuivers',
+		cite: wiki('Dutch guilder', [
+			'The gulden, equal to 20 stuiver or 32.6 g fine silver',
+			'the stuiver had not been an official subunit of the guilder since decimalisation in 1817'
+		])
+	},
+	// Athens's obol; the chalkoi it was divided into were 8 or 12, by city and source, so are left out.
+	'X-XAR': {
+		system: {
+			main: 'drachmae',
+			units: [
+				{ name: 'obol', plural: 'obols', sign: 'ob', also: ['oboloi', 'obolus', 'oboli'], per: 6 }
+			],
+			prefixes: ['𐅻']
+		},
+		subdivision: '1 drachma = 6 obols',
+		cite: wiki('Ancient drachma', [
+			'the name obol was used to describe a coin that was one-sixth of a drachma.',
+			'6 oboloi = 1 drachma'
+		])
+	},
+	// Ten asses, then sixteen from about 141 BCE (astronomical -140), in sestertii of four asses
+	// until the last sestertii, struck by Aurelian (270–275).
+	'X-XRD': [
+		{
+			until: -141,
+			system: {
+				main: 'denarii',
+				units: [{ name: 'as', plural: 'asses', sign: 'as', also: ['asses'], per: 10 }],
+				prefixes: ['𐆖']
+			},
+			subdivision: '1 denarius = 10 asses',
+			cite: wiki('Denarius', [
+				'was at first tariffed at ten asses, hence its name',
+				'In about 141 BC, it was re-tariffed at 16 asses'
+			])
+		},
+		{
+			from: -140,
+			until: 275,
+			system: {
+				main: 'denarii',
+				units: [
+					{ name: 'sestertius', plural: 'sestertii', sign: 'HS', also: ['hs'], per: 4 },
+					{ name: 'as', plural: 'asses', sign: 'as', also: ['asses'], per: 4 }
+				],
+				prefixes: ['𐆖']
+			},
+			subdivision: '1 denarius = 4 sestertii = 16 asses',
+			cite: wiki('Sestertius', [
+				'When the denarius was retariffed to sixteen asses (due to the gradual reduction in the size of bronze denominations), the sestertius was accordingly revalued to four asses, still equal to one quarter of a denarius.',
+				'Some of the last sestertii were struck by Aurelian (270–275 AD).'
+			])
+		}
+	],
 	// The first decimal coins came on 1 April 1957 and in January 1961.
 	INR: {
 		until: 1956,
+		system: SUBUNITS.annas,
 		subdivision: ANNAS,
 		cite: wiki('Anna (coin)', [
 			'It was subdivided into four pices or twelve pies (thus there were 192 pies in a rupee).',
@@ -659,6 +892,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	},
 	PKR: {
 		until: 1960,
+		system: SUBUNITS.annas,
 		subdivision: ANNAS,
 		cite: wiki('Pakistani rupee', [
 			'Like the Indian rupee, it was originally divided into 16 annas, each of 4 pice or 12 pie.',
@@ -667,6 +901,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	},
 	GBP: {
 		until: 1970,
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('Decimal Day', [
 			'Decimal Day (Irish: Lá Deachúil) was Monday 15 February 1971, when the United Kingdom and Ireland decimalised their £sd currencies of pounds, shillings, and pence.',
@@ -675,6 +910,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	},
 	IEP: {
 		until: 1970,
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('Decimal Day', [
 			'Decimal Day (Irish: Lá Deachúil) was Monday 15 February 1971, when the United Kingdom and Ireland decimalised their £sd currencies of pounds, shillings, and pence.',
@@ -683,6 +919,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	},
 	FKP: {
 		until: 1970,
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('Falkland Islands pound', [
 			'Initially, sterling coins circulated, in units of a pound subdivided into 20 shillings, each of 12 pence.',
@@ -691,6 +928,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	},
 	GIP: {
 		until: 1970,
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki(
 			'Gibraltar pound',
@@ -699,6 +937,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	},
 	// Jamaica's pound was sterling's coins until its dollar of 1969, worth ten of its shillings.
 	'X-JMP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('Jamaican pound', [
 			'shilling (1/–), florin (2/–), half-crown (2/6), and crown (5/–).',
@@ -706,6 +945,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 		])
 	},
 	'X-ZAP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('South African pound', [
 			'At that time sterling followed the Carolingian monetary system of a pound divided into 20 shillings, each of 12 pence.',
@@ -715,6 +955,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	// St Helena used sterling, which decimalised on 15 February 1971 (GBP).
 	SHP: {
 		until: 1970,
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('Saint Helena pound', [
 			'Initially, sterling coins circulated on Saint Helena, in units of a pound divided into 20 shillings, each of 12 pence.',
@@ -723,6 +964,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	},
 	CYP: {
 		until: 1954,
+		system: SUBUNITS.piastres,
 		subdivision: '£1 = 20 shillings = 180 piastres',
 		cite: wiki('Cypriot pound', [
 			'The Cypriot pound was initially divided into 20 shillings',
@@ -732,6 +974,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	},
 	MTP: {
 		until: 1971,
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki(
 			'Maltese pound',
@@ -740,6 +983,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 	},
 	MTL: {
 		until: 1971,
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki(
 			'Maltese pound',
@@ -747,6 +991,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 		)
 	},
 	'X-AUP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki(
 			'Australian pound',
@@ -754,6 +999,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 		)
 	},
 	'X-NZP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki(
 			'New Zealand pound',
@@ -761,10 +1007,12 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 		)
 	},
 	'X-NGP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('Nigerian pound', 'The pound was subdivided into 20 shillings, each of 12 pence')
 	},
 	'X-XWP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki(
 			'British West African pound',
@@ -772,10 +1020,12 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 		)
 	},
 	'X-GHN': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('Ghanaian pound', 'It was subdivided into 20 shillings, each of 12 pence.')
 	},
 	'X-GMP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki(
 			'Gambian pound',
@@ -783,14 +1033,17 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 		)
 	},
 	'X-MWP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('Malawian pound', 'The pound was subdivided into 20 shillings, each of 12 pence.')
 	},
 	'X-RHP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('Rhodesian pound', 'It was subdivided into 20 shillings, each of 12 pence.')
 	},
 	'X-RNP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki(
 			'Rhodesia and Nyasaland pound',
@@ -798,6 +1051,7 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 		)
 	},
 	'X-SRP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki(
 			'Southern Rhodesian pound',
@@ -805,10 +1059,12 @@ export const PRE_DECIMAL: Record<string, { until?: Year; subdivision: string; ci
 		)
 	},
 	'X-ZMP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki('Zambian pound', 'It was subdivided into 20 shillings, each of 12 pence.')
 	},
 	'X-BSP': {
+		system: SUBUNITS.lsd,
 		subdivision: TWELVE,
 		cite: wiki(
 			'Bahamian pound',

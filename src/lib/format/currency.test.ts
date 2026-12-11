@@ -7,11 +7,12 @@ import {
 	isIsoCode,
 	moneyOf,
 	shortSymbol,
-	subdivisionNote,
+	subdivisionNotes,
 	subunitNote,
 	type AmountStyle
 } from './currency.js';
 import { formatMoney } from './number.js';
+import { SUBUNITS } from './subunits.js';
 
 const c = (id: string, extra: Partial<Currency> = {}): Currency => ({
 	id,
@@ -27,7 +28,7 @@ const c = (id: string, extra: Partial<Currency> = {}): Currency => ({
 
 describe('amount style', () => {
 	it('is offered only where it changes how amounts are written', () => {
-		expect(hasOwnStyle(c('GBP', { preDecimal: { until: 1971 } as Currency['preDecimal'] }))).toBe(
+		expect(hasOwnStyle(c('GBP', { preDecimal: [{ until: 1971 }] as Currency['preDecimal'] }))).toBe(
 			true
 		);
 		expect(hasOwnStyle(c('USD', { symbol: '$' }), 'en-US')).toBe(false);
@@ -54,12 +55,14 @@ describe('old sub-units', () => {
 		name: 'British Pound',
 		symbol: '£',
 		notation: { position: 'before' },
-		preDecimal: {
-			until: 1970,
-			system: 'lsd',
-			subdivision: '£1 = 20 shillings = 240 pence',
-			...src
-		}
+		preDecimal: [
+			{
+				until: 1970,
+				...SUBUNITS.lsd,
+				subdivision: '£1 = 20 shillings = 240 pence',
+				...src
+			}
+		]
 	});
 	const note = (year: number | undefined, v?: number) => subunitNote(gbp, year, v, 'en-GB')?.text;
 
@@ -74,7 +77,9 @@ describe('old sub-units', () => {
 		expect(note(1971, 2.375)).toBeUndefined();
 		expect(note(undefined, 2.375)).toBeUndefined();
 		expect(subunitNote(c('USD'), 1950, 1)).toBeUndefined();
-		expect(subdivisionNote(gbp)?.text).toBe('Until 1970, £1 = 20 shillings = 240 pence.');
+		expect(subdivisionNotes(gbp).map((n) => n.text)).toEqual([
+			'Until 1970, £1 = 20 shillings = 240 pence.'
+		]);
 	});
 
 	it('are written by default, and not in the standard style', () => {
@@ -178,7 +183,7 @@ describe('dividedInto', () => {
 	});
 
 	it('tells how money was divided and written before it was decimal', () => {
-		const pre = { until: 1970, system: 'lsd', subdivision: '', citation: '', url: '' } as const;
+		const pre = [{ until: 1970, ...SUBUNITS.lsd, subdivision: '', citation: '', url: '' }];
 		expect(
 			lines(c('GBP', { symbol: '£', preDecimal: pre }), [
 				{ name: 'penny', plural: 'pence', symbol: 'p', per: 100 }

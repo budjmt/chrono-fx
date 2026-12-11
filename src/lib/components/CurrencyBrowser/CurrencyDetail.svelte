@@ -14,7 +14,7 @@
 	} from '#lib/domain/types.js';
 	import { refFor, reference, workKey } from '#lib/format/citation.js';
 	import { describeCoverage, territoryName } from '#lib/format/coverage.js';
-	import { dividedInto, isIsoCode, NON_ISO_NOTE, subdivisionNote } from '#lib/format/currency.js';
+	import { dividedInto, isIsoCode, NON_ISO_NOTE, subdivisionNotes } from '#lib/format/currency.js';
 	import { lineageOf, sourceRuns, type SourceRun } from '#lib/format/details.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
 	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
@@ -104,7 +104,7 @@
 	 * another currency is pictured, but not used as the icon).
 	 */
 	const inlinePictures = $derived(pictures.length > 1 || (pictures.length === 1 && !c.icon));
-	const unit = $derived(subdivisionNote(c));
+	const older = $derived(subdivisionNotes(c));
 	const subunits = $derived(details?.subunits?.[c.id]);
 	const divided = $derived(dividedInto(c, subunits?.units, locale));
 	const denominations = $derived(details?.denominations?.[c.id]);
@@ -479,15 +479,15 @@
 				</details>
 			{/each}
 		{/if}
-		{#if unit || subunits}
+		{#if older.length || subunits}
 			<h5>Sub-units</h5>
-			{#if unit}<p>
+			{#each older as unit (unit.text)}<p>
 					<CurrencyText text={unit.text} near={[c.id]} except={c.id} />
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 					<a href={unit.url} target="_blank" rel="noopener noreferrer">({unit.citation})</a>
-				</p>{/if}
+				</p>{/each}
 			{#if subunits}<p>
-					{unit ? 'Decimal ones' : 'Names, ratios and symbols'}:
+					{older.length ? 'Decimal ones' : 'Names, ratios and symbols'}:
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 					<a href={subunits.source?.url ?? wikiUrl} target="_blank" rel="noopener noreferrer">
 						{subunits.source?.citation ?? `Wikipedia, “${c.wiki}”`}

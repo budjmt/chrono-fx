@@ -1617,6 +1617,22 @@ P2 · Suited to: Codex · Origin: R-071 (the user's question of 2026-12-10)
   - the Dutch guilder before 1817: 20 stuivers;
   - the Athenian drachma: 6 obols.
 - **Acceptance:** S1, S4, S5; each as a proposed `PRE_DECIMAL` entry with its years.
+- **Integrated in part 2026-12-11 by Claude Code** (commit `R-074: …`). Sub-units are now data
+  ([m6-spec §6](../m6-spec.md#6-sub-units-phase-64)): periods with their own units and years. Added, each quoting
+  the currency's Wikipedia article: the livre tournois (20 sous of 12 deniers); the Venetian lira to 1805 ("supplanted
+  … in 1806") and the Tuscan lira (20 soldi of 12 denari); the Spanish dollar (8 reales); the Prussian thaler (24
+  groschen of 12 pfennige to 1820, in Brandenburg; 30 silver groschen of 12 from 1821); the Danish rigsdaler (96
+  skilling); the Norwegian speciedaler (120 skilling); the kuruş (40 para); the Ottoman lira (100 kuruş of 40 para);
+  the Austrian gulden to 1857, the year the article gives for decimalisation (60 kreuzer of 4 pfennig); the Dutch
+  guilder to 1816 (20 stuivers); the Athenian drachma (6 obols); the denarius (10 asses to about 141 BCE, then 4
+  sestertii of 4 asses, to 275 CE, the last sestertii). The signs (s, d, sgr, pf, sk, HS) are the usual
+  abbreviations; how each was written at the time is R-059's question.
+  - **Still open:** the Swedish riksdaler. The article's 48 skilling of 12 rundstycken is the riksdaler of 1777,
+    but the catalog's prices are in riksdaler riksgälds ("1 riksdaler banco = 1+1⁄2 riksdaler riksgälds"), and from
+    1834 there were 128 skilling banco to the riksdaler specie, at 2⅔ riksdaler banco (**derived:** 128 ÷ 2⅔ = 48
+    skilling banco to the riksdaler banco). Which skilling, at what ratio, divided the riksgälds riksdaler? Also
+    open: the Athenian obol's chalkoi (8 or 12 by city), Prussia proper before 1821 (3 Polish gulden of 30
+    groschen), and the Austrian gulden's effective date (the article gives 1857).
 
 <a id="r-075"></a>
 
