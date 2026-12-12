@@ -674,6 +674,24 @@ export const OLDER: OlderCurrency[] = [
 		]
 	},
 	{
+		// The piastre was Egypt's unit from 1834; the pound of 100 piastres became the official unit
+		// in 1885 (R-024).
+		id: 'X-EGQ',
+		name: 'Egyptian piastre (1834–1885)',
+		aliases: ['qirsh', 'girsh', 'piastre', 'Egypt'],
+		issuers: ['EG'],
+		region: 'africa',
+		years: [1834, 1884],
+		economy: 'EG',
+		cite: wiki('Egyptian pound', [
+			'a decree was issued, adopting an exclusively Egyptian monetary system',
+			'While 100 Egyptian piastres and the bedidlik coin were referred to as a pound in the English-speaking world, this was not the principal unit in the new Egyptian monetary system of 1834.',
+			"but it wasn't until the next year in 1885 that this unit of account would become the official unit",
+			'In 1839, a piastre contained 1.146 grams of silver, and meanwhile the British gold sovereign was rated at 97.5 piastres.'
+		]),
+		successors: [{ to: 'EGP', date: '1885', ratio: 100, article: 'Egyptian pound' }]
+	},
+	{
 		id: 'X-TNF',
 		name: 'Tunisian franc',
 		aliases: ['Tunisia'],

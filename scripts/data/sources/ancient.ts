@@ -18,6 +18,7 @@ import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, wiki, type Citation } from '../cite.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
+import { clioPoundFx } from './index.js';
 import { LAST, livreAnchors, WAILLY_CITES } from './wailly.js';
 import { readSheets } from './xlsx.js';
 
@@ -1362,30 +1363,45 @@ const SCOTS_POUNDS: AncientAnchor[] = [
 ];
 
 /**
- * The Irish pound of 1701–1826 at 13 to 12 pounds sterling: the proclamation of 1701 set the
- * English shilling at 13 Irish pence, and the guinea's 22s 9d Irish from 1737 kept gold at the same
- * ratio. Whether the Dublin exchange on London kept to it while neither bank's notes were
- * convertible (from 1797) isn't checked (R-072).
+ * The Irish pound of 1701–1826: its legal par was 13 to 12 pounds sterling (the proclamation of 1701
+ * set the English shilling at 13 Irish pence, and the guinea's 22s 9d Irish from 1737 kept gold at
+ * the same ratio). The rate used is the exchange between Dublin and London, year by year, from
+ * Clio Infra's rates to the pound (`irishExchange`); it rose to 1.15 while neither bank's notes were
+ * convertible, from 1797 (R-072).
  */
 export const IRISH_POUND = wiki('Irish pound', [
 	'In 1701, a proclamation stated one English shilling was equal to 1s. 1d. in Irish',
 	'This effectively pegged the Irish pound to the English at a ratio of 13:12 in both gold and silver, i.e. an Irish pound was worth 12⁄13 of an English pound.',
 	'in 1826 the Irish pound was merged with the pound sterling.'
 ]);
-const IRISH_PAR: AncientAnchor = {
-	year: (1701 + 1825) / 2,
-	span: (1825 - 1701) / 2,
-	value: 13 / 12,
-	tier: 'B',
-	source: 'enwiki-irish-pound',
-	note: `The legal par, 13 Irish pounds to 12 sterling, throughout; the market exchange between Dublin and London isn’t checked. ${citeText(IRISH_POUND)}`
-};
+const IRISH_PAR = 13 / 12;
+/** Clio Infra's Irish pounds per pound sterling, each year of the Irish pound (R-072). */
+async function irishExchange(): Promise<AncientAnchor[]> {
+	const ie = (await clioPoundFx()).get('IE');
+	const anchors: AncientAnchor[] = [];
+	for (let year = 1701; year <= 1825; year++) {
+		const value = ie?.get(year);
+		if (!value) throw new Error(`Clio Infra: no Irish exchange for ${year}`);
+		// The Irish pound's own value against its par: fewer Irish pounds to sterling is stronger.
+		const off = (IRISH_PAR / value - 1) * 100;
+		anchors.push({
+			year,
+			span: 0,
+			value,
+			tier: 'C',
+			source: 'clio-gbp',
+			note: `The exchange between Dublin and London: ${value.toFixed(3)} Irish pounds to the pound sterling, so the Irish pound stood ${Math.abs(off).toFixed(1)}% ${off < 0 ? 'below' : 'above'} its legal par of 13 to 12, 1.083 (Clio Infra’s rates to the pound). ${citeText(IRISH_POUND)}`
+		});
+	}
+	return anchors;
+}
 
 /** The denarius's, wheat's and wages' ancient points (the last two from Harper's sheets). */
 export async function ancientSeries(): Promise<AncientSeries[]> {
 	const late = await harperGoldDenarius();
 	const florence = await florenceGoldRatios();
 	const venice = await venetianLiraSilver();
+	const irish = await irishExchange();
 	const byYear = (a: AncientAnchor, b: AncientAnchor) => a.year - b.year;
 	return [
 		...ANCIENT_FX.map((s) =>
@@ -1395,7 +1411,9 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 					? { ...s, anchors: [...s.anchors, ...florence].sort(byYear) }
 					: s.id === 'X-XVL'
 						? { ...s, anchors: [...s.anchors, ...venice].sort(byYear) }
-						: s
+						: s.id === 'X-IEO'
+							? { ...s, anchors: irish }
+							: s
 		),
 		await florentineLiraSilver(),
 		{
@@ -3071,7 +3089,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-JPR', hub: 'XAU', reach: REACH, anchors: anchorsOf(RYO_STANDARDS) },
 	{ id: 'X-JPM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MONME_STANDARDS) },
 	{ id: 'X-OTA', hub: 'XAG', reach: REACH, anchors: anchorsOf(AKCE_STANDARDS) },
-	{ id: 'X-IEO', hub: 'GBP', reach: REACH, anchors: [IRISH_PAR] },
+	// Clio Infra's yearly exchange replaces this in ancientSeries.
+	{ id: 'X-IEO', hub: 'GBP', reach: REACH, anchors: [] },
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },

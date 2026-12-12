@@ -277,12 +277,6 @@ export const CONTEXT: Record<
 		context:
 			'The pound Scots in pounds sterling: 4 at some time under James III (1460–1488, D), 5 in 1560 and 12 from 1603 to the Union of 1707, with the years between interpolated (E). The 12 was a reckoning for accounts, kept on after 1707, not the worth of every Scots coin. National Records of Scotland gives the same 1560 and 1603 ratios, under terms that allow private study only, so it is a check.'
 	},
-	'enwiki-irish-pound': {
-		group: 'fx',
-		tier: 'B',
-		context:
-			'The Irish pound of 1701–1826 at its legal par of 13 to 12 pounds sterling, set for silver by the proclamation of 1701 and for gold by the guinea’s 22s 9d Irish. The market exchange between Dublin and London, which could move off par while the banks’ notes weren’t convertible (1797–1821), isn’t checked.'
-	},
 	'enwiki-akce': {
 		group: 'fx',
 		tier: 'C',
@@ -761,7 +755,7 @@ export const CONTEXT: Record<
 		tier: 'B',
 		tierNote: 'C before 1900.',
 		context:
-			'Rates to the pound sterling (Denzel; Währungen der Welt) for 1790–1948, where no source has one to the dollar, and for 1862–78, when Clio Infra’s own dollar rates are in gold rather than paper dollars.'
+			'Rates to the pound sterling (Denzel; Währungen der Welt) for 1790–1948, where no source has one to the dollar, and for 1862–78, when Clio Infra’s own dollar rates are in gold rather than paper dollars. Also the Irish pound against sterling each year from 1701 to 1825: the exchange between Dublin and London.'
 	},
 	'eurostat-ecu': {
 		group: 'fx',

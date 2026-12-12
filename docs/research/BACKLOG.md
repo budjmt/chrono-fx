@@ -725,6 +725,11 @@ instructions (Monitor Polski A-117, items 1451–1452) did the same for wages an
 The new złoty's rate isn't carried back (it would give 133 to the dollar at the prices' ratio). Open: the old
 złoty's own rates (400 to the dollar from 1947, unverified), the exact day windows, and North Korea.
 
+**Egyptian piastre added 2026-12-11 by Claude Code** (commit `R-024: …`): `X-EGQ`, "Egyptian piastre (1834–1885)",
+1834–1884, from Wikipedia's "Egyptian pound" (the decree of 1834; the pound of 100 piastres "wasn't the principal
+unit" until it became the official one in 1885). Joined to EGP in 1885 at 100, B. Rates 1869–84 from Clio Infra's
+rates to the pound (pounds of 100 piastres, ×100), C. Open: rates for 1834–68 and 1882–83.
+
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50
   (400) and North Korea's won before 1959 (120). For each: years of use, lineage links with ratios, and annual rates.
@@ -1662,8 +1667,9 @@ P3 · Suited to: Deep Research or Codex · Origin: R-071
   without a year; the Irish pound article's 1737 is used. Still open:
   - the guinea in England, 1668–1679 and year by year in 1680–1695: Shaw's _Select Tracts_ (1896, Internet
     Archive `cu31924030196020`) and Ruding vol. II were searched and give no dated prices for these years;
-  - the Dublin exchange on London, 1797–1821, when it could move off par (the Irish currency report of 1804 is a
-    lead); the app now gives the par throughout;
+  - ~~the Dublin exchange on London, 1797–1821~~: done 2026-12-11 (commit `R-072: …`) from Clio Infra's rates to
+    the pound, which has Ireland each year 1698–1826 (1.152 Irish pounds to sterling in 1803–04, against the par's
+    1.083). They replace the par for 1701–1825, at C;
   - guineas as a unit of account in New Zealand, South Africa or other colonies.
 
 <a id="r-073"></a>

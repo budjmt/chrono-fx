@@ -790,6 +790,18 @@ those left out. They are taken to the dollar with the pound's own rate, so a con
 - **Argentina 1906–14:** gold pesos, divided by 0.44 as in `CLIO_UNITS`.
 - **Mexico 1822–53, left out:** 4.00–4.21 per pound makes the peso worth 17% more than the dollar, with about as much silver. It may be
   pence per ounce of coined pesos; no source found says so.
+- **Ireland 1701–1825 (2026-12-11, R-072):** Clio Infra's yearly rate for Ireland is Irish pounds per pound sterling: 1.07–1.13
+  to 1796, around the legal par of 13 to 12 (1.083), then up to 1.152 in 1803–04, when neither bank's notes were convertible,
+  and back to 1.095 by 1822. It replaces the par as the Irish pound's (`X-IEO`) rate, at C, through anchors against the pound
+  (`ancient.ts`, `irishExchange`), since the pound's dollar rate starts in 1789.
+- **Egypt 1869–84 (2026-12-11, R-024):** pounds of 100 piastres, 0.954–0.973 per pound (the sovereign was rated at 97.5
+  piastres in 1839). Used for the new Egyptian piastre (`X-EGQ`, 1834–1884), multiplied by 100, at C; the piastre is joined
+  to the Egyptian pound, the official unit from 1885, at 100. Clio has nothing for 1882–83 or before 1869.
+- **Not used yet, with reasons:** Denmark 1814–18 (19.7 to 30.7 rigsbankdaler a pound, against 10.0 in 1819: the notes'
+  depreciation after the bankruptcy of 1813, unchecked); Switzerland 1842–51 (10.9 a pound, a cantonal unit of about
+  2.3 French francs, not named); Spain 1801–67 (6.1–7.3 pesos to 1846, 4.8–5.2 after: the unit changes in 1847); Russia
+  1763–1838 (assignats from 1769, which the catalog doesn't separate from silver roubles); India 1819–34 (sicca or Company
+  rupees, not said); and the Netherlands, Germany, Spain, France, Italy, Portugal and Sweden before 1800 (R-054).
 
 ### Old money of Austria-Hungary, Portugal, Russia and Norway (2026-12-04)
 

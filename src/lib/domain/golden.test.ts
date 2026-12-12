@@ -1617,11 +1617,17 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(1, 'GBP', 1100, 'X-XEP', 1100, 'cti')), 240, 1e-4);
 	});
 
-	it('converts the Irish pound of 1701–1825 at 13 to 12 pounds sterling, and links it in 1826 (R-072)', () => {
-		for (const year of [1701, 1760, 1800, 1825]) {
-			const r = run(13, 'X-IEO', year, 'GBP', year, 'cti');
-			near(amount(r), 12, 1e-4);
-			expect(r).toMatchObject({ tier: 'B' });
+	it('converts the Irish pound of 1701–1825 at Clio Infra’s Dublin exchange on London, and links it in 1826 (R-072)', () => {
+		// Near the legal par of 13 to 12 until 1797, then up to 1.152 while notes were inconvertible.
+		for (const [year, perPound] of [
+			[1701, 1.14877],
+			[1760, 1.08213],
+			[1804, 1.15207],
+			[1825, 1.09493]
+		] as const) {
+			const r = run(perPound, 'X-IEO', year, 'GBP', year, 'cti');
+			near(amount(r), 1, 1e-3);
+			expect(r).toMatchObject({ tier: 'C' });
 		}
 		expect(run(1, 'X-IEO', 1700, 'GBP', 1700, 'cti').ok).toBe(false);
 		// Across time, through Britain's prices (a stand-in) and the 1826 link.
@@ -2803,5 +2809,17 @@ describe('golden: the yen before 1897 (R-030, 2026-12-11)', () => {
 		// Clio Infra on either side, as before.
 		expect(seg(1871)).toEqual(['clio-gbp', 'C']);
 		expect(seg(1873)).toEqual(['clio-gbp', 'C']);
+	});
+});
+
+describe('golden: the Egyptian piastre before the pound (R-024, 2026-12-11)', () => {
+	it('converts at Clio Infra’s rate to the pound, times 100, and links to the pound in 1885', () => {
+		// 1880: 0.965 pounds of 100 piastres to the pound sterling.
+		const r = run(96.5, 'X-EGQ', 1880, 'GBP', 1880, 'cti');
+		near(amount(r), 1, 1e-3);
+		expect(r).toMatchObject({ ok: true, tier: 'C' });
+		const l = history.lineage.find((x) => x.from === 'X-EGQ' && x.to === 'EGP')!;
+		expect(l).toMatchObject({ ratio: 100, date: '1885' });
+		expect(run(1, 'X-EGQ', 1860, 'GBP', 1860, 'cti').ok).toBe(false);
 	});
 });

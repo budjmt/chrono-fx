@@ -125,6 +125,13 @@ export const CLIO_POUND: {
 	{ area: 'CH', id: 'CHF', years: [1852, 1914] },
 	{ area: 'DE', id: 'X-DEG', years: [1873, 1878] },
 	{ area: 'DK', id: 'DKK', years: [1875, 1898] },
+	{
+		area: 'EG',
+		id: 'X-EGQ',
+		years: [1869, 1884],
+		rate: (v) => v * 100,
+		note: 'Clio Infra gives pounds of 100 piastres: multiplied by 100. In 1839 the sovereign was rated at 97.5 piastres (Wikipedia, “Egyptian pound”).'
+	},
 	{ area: 'EG', id: 'EGP', years: [1885, 1914] },
 	{
 		area: 'ES',

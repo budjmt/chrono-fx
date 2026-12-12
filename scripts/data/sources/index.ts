@@ -898,19 +898,6 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-11'
 		}
 	},
-	'enwiki-irish-pound': {
-		id: 'enwiki-irish-pound',
-		name: 'Wikipedia — Irish pound (its par with sterling, 1701–1826)',
-		url: 'https://en.wikipedia.org/wiki/Irish_pound',
-		license: 'CC BY-SA 4.0',
-		ref: {
-			type: 'webpage',
-			title: 'Irish pound',
-			container: 'Wikipedia',
-			url: 'https://en.wikipedia.org/wiki/Irish_pound',
-			retrieved: '2026-12-11'
-		}
-	},
 	'enwiki-akce': {
 		id: 'enwiki-akce',
 		name: 'Wikipedia — Akçe (its silver by period, after Malanima 2009, p. 198)',
