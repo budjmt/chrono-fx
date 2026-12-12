@@ -1652,6 +1652,35 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.istat.it/wp-content/uploads/2026/07/Nota-informativa30luglio2026.pdf'
 		}
 	},
+	'enwiki-tael': {
+		id: 'enwiki-tael',
+		name: 'Wikipedia — Tael (the Qing treasury tael, 37.301 g)',
+		url: 'https://en.wikipedia.org/wiki/Tael',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Tael',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Tael',
+			retrieved: '2026-12-12'
+		}
+	},
+	'cheung-2008': {
+		id: 'cheung-2008',
+		name: 'Cheung, The Price of Rice (2008): first-grade rice in Hanyang, 1739–1798, table 4.1, p. 156',
+		url: 'https://mabel.wwu.edu/do/95cab2cf-37dd-4763-be6d-40db0734a9ee',
+		license:
+			'© Center for East Asian Studies, Western Washington University, free PDF from its repository; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Cheung, S.',
+			date: '2008',
+			title: 'The Price of Rice: Market Integration in Eighteenth-Century China',
+			detail: 'Table 4.1, p. 156',
+			publisher: 'Center for East Asian Studies, Western Washington University',
+			url: 'https://mabel.wwu.edu/do/95cab2cf-37dd-4763-be6d-40db0734a9ee'
+		}
+	},
 	'tgy-1960': {
 		id: 'tgy-1960',
 		name: 'State Statistical Bureau, Ten Great Years (1960): commodity price index numbers, pp. 122–123',

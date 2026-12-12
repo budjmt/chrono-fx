@@ -855,6 +855,37 @@ export const OLDER: OlderCurrency[] = [
 
 	// ── Asia ──────────────────────────────────────────────────────────────────
 	{
+		// The Qing's tael of silver (Kuping, the treasury standard), in which taxes and large sums were
+		// reckoned, valued by its silver (ancient.ts); to 1856, the year before Shanghai's tael of
+		// account took over foreign trade (R-024).
+		id: 'X-CNL',
+		name: 'Chinese silver tael (Qing)',
+		aliases: [
+			'tael',
+			'liang',
+			'兩',
+			'两',
+			'sycee',
+			'Kuping tael',
+			'庫平兩',
+			'silver tael',
+			'Qing dynasty',
+			'China'
+		],
+		issuers: ['CN'],
+		region: 'asia',
+		years: [1644, 1856],
+		economy: 'CN',
+		cite: wiki('History of Chinese currency', [
+			'The liang was often referred to by Europeans by the Malay term tael.',
+			'The silver system had several units which by the Qing dynasty were: 1 tael = 10 mace = 100 candareens = 1000 lí (silver cash).'
+		]),
+		units: {
+			units: [u(10, 'mace', 'mace'), u(100, 'candareen'), u(1000, 'li', 'li')],
+			quote: '1 tael = 10 mace = 100 candareens = 1000 lí (silver cash)'
+		}
+	},
+	{
 		// The tael of Shanghai, the one foreign exchange was quoted in.
 		id: 'X-CNT',
 		name: 'Chinese tael (Shanghai)',

@@ -1679,6 +1679,18 @@ const QING_CASH: Standard[] = [
 ];
 const CASH_STANDARDS: Standard[] = [...SONG_CASH, ...MING_CASH, ...QING_CASH];
 
+/** The Qing silver tael by its weight, 37.301 g; sycee's fineness varied, so C (R-024). */
+const TAEL_STANDARDS: Standard[] = [
+	{
+		years: [1644, 1856],
+		grams: QING_TAEL_GRAMS,
+		tier: 'C',
+		how: `The Qing treasury tael of ${QING_TAEL_GRAMS} g, taken as pure silver; the ingots (sycee) it was paid in varied in fineness.`,
+		cites: [QING_TAEL],
+		source: 'enwiki-tael'
+	}
+];
+
 /**
  * The Mughal rupee by its silver: 178 grains, and the British Museum's assays of ten rupees of
  * 1569–1661, 97.9–99.2% silver (Haider 2024, CC BY 4.0). Sher Shah's rupiya of 1540 had the same
@@ -3592,6 +3604,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
 	{ id: 'X-CNW', hub: 'XAG', reach: REACH, anchors: anchorsOf(CASH_STANDARDS) },
+	{ id: 'X-CNL', hub: 'XAG', reach: REACH, anchors: anchorsOf(TAEL_STANDARDS) },
 	{ id: 'X-PLO', hub: 'XAG', reach: REACH, anchors: anchorsOf(ZLOTY_STANDARDS) },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
@@ -3684,6 +3697,7 @@ export const ANCIENT_CITES = [
 		...MUGHAL_STANDARDS,
 		...MTT_STANDARDS,
 		...CASH_STANDARDS,
+		...TAEL_STANDARDS,
 		...ZLOTY_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,

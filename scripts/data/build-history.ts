@@ -110,6 +110,7 @@ import { citeText } from './cite.js';
 import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js';
 import { ISTAT_FILL, ISTAT_FOI, ISTAT_NOTE } from './sources/istat.js';
 import { TGY_NOTE, TGY_RETAIL } from './sources/ten-great-years.js';
+import { hanyangRice, riceNote } from './sources/price-of-rice.js';
 import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
 import { TAIWAN_DEFLATOR, TAIWAN_MULTIPLE, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
@@ -186,6 +187,7 @@ const SHORT: Record<string, string> = {
 	'dgbas-cpi': 'Taiwan’s statistics office',
 	'istat-foi': 'Istat',
 	'tgy-1960': 'Ten Great Years',
+	'cheung-2008': 'Cheung',
 	'gi-irp': 'Gibraltar’s statistics office',
 	'un-ama': 'The UN',
 	'bcb-fx': 'Brazil’s central bank',
@@ -2284,6 +2286,15 @@ async function main() {
 			for (const [y, value] of Object.entries(TGY_RETAIL))
 				base.set(Number(y), { value, source: 'tgy-1960', tier: 'B', note: TGY_NOTE });
 			splits.push(Math.min(...[...base.keys()].filter((y) => y > 1958)));
+			// 1739–98, rice in Hanyang in silver, for the Qing tael: a run of its own (R-024).
+			for (const { year, value, filled } of hanyangRice())
+				base.set(year, {
+					value,
+					source: 'cheung-2008',
+					tier: 'D',
+					note: riceNote(filled)
+				});
+			splits.push(1857);
 		}
 		// Older runs of Clio's rates, newest first so that each break lands on the run after it.
 		for (const run of CLIO_PRICE_RUNS.filter((r) => r.economy === e).sort(

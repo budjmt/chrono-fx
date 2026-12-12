@@ -1584,6 +1584,19 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(history.lineage.some((x) => x.from === 'X-ATT')).toBe(false);
 	});
 
+	it('values the Qing silver tael by its 37.301 g, with rice in Hanyang for its prices (R-024)', () => {
+		near(amount(run(1, 'X-CNL', 1800, 'XAG', 1800, 'cti')) * OZ, 37.301, 1e-6);
+		expect(run(1, 'X-CNL', 1800, 'XAG', 1800, 'cti')).toMatchObject({ tier: 'C' });
+		// Rice 1.1 taels a shi in 1740, 1.67 in 1788.
+		const r = run(100, 'X-CNL', 1740, 'X-CNL', 1788);
+		near(amount(r), (100 * 1.67) / 1.1, 1e-6);
+		expect(r).toMatchObject({ tier: 'D' });
+		// To 1798, through the blank years 1789–91, filled between their neighbours.
+		near(amount(run(100, 'X-CNL', 1740, 'X-CNL', 1798)), (100 * 1.56) / 1.1, 1e-6);
+		// Nothing links 1798 to 1857.
+		expect(run(100, 'X-CNL', 1798, 'X-CNT', 1860).ok).toBe(false);
+	});
+
 	it('moves China’s prices through 1951–58 by Ten Great Years, and not across its gaps (R-019)', () => {
 		// Retail prices 106.3 in 1956 and 108.3 in 1958, 1952 = 100.
 		const r = run(100, 'CNY', 1956, 'CNY', 1958);

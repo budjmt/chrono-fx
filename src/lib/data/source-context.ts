@@ -702,6 +702,18 @@ export const CONTEXT: Record<
 		context:
 			'Italy’s prices 1895–1901, where Clio Infra has none: the national statistics office’s index for the households of workers and employees, scaled to Clio Infra at 1902.'
 	},
+	'enwiki-tael': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Qing silver tael by its weight: the treasury (Kuping) tael of 37.301 g, the definition the Republic’s law of 1915 kept, taken as pure silver. Taxes and large sums were paid in silver ingots (sycee) whose fineness varied, so C.'
+	},
+	'cheung-2008': {
+		group: 'prices',
+		tier: 'D',
+		context:
+			'China’s prices 1739–1798: the price of first-grade rice in Hanyang, in taels of silver a shi, a figure a year (1789–91 blank, filled between their neighbours). One good in one city stands in for all prices, so D. A run of its own: nothing links it to China’s prices from 1857.'
+	},
 	'tgy-1960': {
 		group: 'prices',
 		tier: 'B',

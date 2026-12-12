@@ -860,6 +860,22 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Check in silver:** against England's index, Paris's prices in grams of silver fall by about half relative to
   England's from the 1580s to the 1780s, smoothly; the 1580s are high (the wars of religion).
 
+### The Qing silver tael, and rice in Hanyang, 1739–98 (2026-12-12, R-024)
+
+- **Silver tael** (`X-CNL`, 1644–1856), source `enwiki-tael`: the treasury tael of 37.301 g (Wikipedia, "Tael", the
+  Qing definition the 1915 law kept), taken as pure silver, C (sycee's fineness varied). Sub-units from "History of
+  Chinese currency": 10 mace, 100 candareens, 1,000 li.
+- **Source `cheung-2008`:** Cheung, _The Price of Rice: Market Integration in Eighteenth-Century China_ (Center for
+  East Asian Studies, Western Washington University, 2008), a free PDF on its repository; copyright the Center; figures
+  cited as facts. Table 4.1, p. 156 (PDF page + 15), "Prices of First-Grade Rice in Hanyang, 1739-1798", taels a
+  shi; every row is checked against the text layer. 1789–91 are NIL: filled geometrically between 1788 (1.67) and
+  1792 (1.56) (**derived**), D like the rest (one good, one city), with a note. China's index (`CN`) 1739–98, a run of its own,
+  broken at 1857. Not used: table 3.1 (Suzhou, 1706–19 and three later years, after Chuan Han-sheng) and 3.2
+  (Suzhou 1781–1800 after Wang Yeh-chien, and Xiaoshan), from other studies that disagree with 3.1 where they meet
+  (1786: 4.30 against 2.63 taels).
+- **Checked, nothing to use:** Chou Chin-sheng, _An Economic History of China_ (Kaplan's précis translation, Western
+  Washington State College, 1974), on the same repository: a narrative abridgement without price or rate tables.
+
 ### China's retail prices, 1951–58 (2026-12-12, R-019)
 
 - **Source `tgy-1960`:** State Statistical Bureau, _Ten Great Years: Statistics of the Economic and Cultural

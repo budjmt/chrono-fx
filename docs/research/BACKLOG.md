@@ -803,6 +803,11 @@ rate statistics_, 2025, each country's "Currency history"):
 - Still without a successor: the Cambodian riel of 1953–1975 (money was abolished in 1975; the riel of 1980 had
   no exchange), the Shanghai tael (abolished in 1933 for the yuan: a source with the rate is needed), the Albanian
   gold franc, the Timorese escudo and the pre-modern units.
+- 2026-12-12: the Qing silver tael (`X-CNL`, 1644–1856), valued by the treasury tael's 37.301 g (`Tael`), C, with
+  mace, candareen and li as sub-units; economy `CN`, whose prices now start in 1739 with first-grade rice in Hanyang,
+  1739–1798 (Cheung, _The Price of Rice_, 2008, table 4.1, p. 156; WWU's free PDF), D, 1789–91 filled between their
+  neighbours (D, noted); a run of its own, broken at 1857 (commit `R-024: the Qing silver tael …`). Not linked to the
+  Shanghai tael, a different unit of account; both convert through silver.
 
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50

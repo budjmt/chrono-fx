@@ -631,6 +631,14 @@ export const BOOKS = {
 		file: '.cache/books/ten-great-years-1960.pdf',
 		offset: 17
 	},
+	// On Western Washington University's repository. Printed page p is PDF page p + 15.
+	'price-of-rice': {
+		citation:
+			'Cheung, S. (2008). The Price of Rice: Market Integration in Eighteenth-Century China. Center for East Asian Studies, Western Washington University',
+		url: 'https://mabel.wwu.edu/do/95cab2cf-37dd-4763-be6d-40db0734a9ee',
+		file: '.cache/books/price-of-rice-2008.pdf',
+		offset: 15
+	},
 	// Shanghai's gazetteer (R-039); cited by PDF page.
 	'shanghai-gazetteer': {
 		citation: '上海通志 (Shanghai Gazetteer), Shanghai Municipal People’s Government, chapter 16',
