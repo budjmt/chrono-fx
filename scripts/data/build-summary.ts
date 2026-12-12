@@ -43,14 +43,17 @@ export function spans(tiers: (Tier | null)[], start: Year): CoverageSpan[] {
 }
 
 /**
- * Most relevant first: the primary link (the euro's ECU, which it replaced at 1:1, before the
- * eleven national currencies), then the earliest, then by code.
+ * Most relevant first: the main link (as a predecessor, the euro's ECU, which it replaced at 1:1,
+ * before the eleven national currencies; as a successor, the peseta's euro before Equatorial
+ * Guinea's ekwele), then the earliest, then by code.
  */
-export const byRelevance = (a: LineageLink, b: LineageLink) =>
-	Number(!!b.primary) - Number(!!a.primary) ||
-	a.date.localeCompare(b.date) ||
-	a.from.localeCompare(b.from) ||
-	a.to.localeCompare(b.to);
+export const byRelevance =
+	(main: 'primary' | 'primarySuccessor' = 'primary') =>
+	(a: LineageLink, b: LineageLink) =>
+		Number(!!b[main]) - Number(!!a[main]) ||
+		a.date.localeCompare(b.date) ||
+		a.from.localeCompare(b.from) ||
+		a.to.localeCompare(b.to);
 
 export function buildSummary(
 	catalog: Catalog,
@@ -106,20 +109,27 @@ export function buildSummary(
 	const entryOf = (id: string) => byId.get(id)?.familyOf ?? id;
 	for (const c of catalog.currencies) {
 		const own = codesOf(c);
-		const links = (f: (id: string) => Iterable<LineageLink>) =>
-			[...own].flatMap((id) => [...f(id)]).sort(byRelevance);
+		const links = (
+			f: (id: string) => Iterable<LineageLink>,
+			main: 'primary' | 'primarySuccessor'
+		) => [...own].flatMap((id) => [...f(id)]).sort(byRelevance(main));
 		// Every link, informational ones included (Venezuela's): what a card lists, not what
 		// conversions follow.
 		const predecessors = [
 			...new Set(
-				links((id) => history.lineage.filter((l) => l.to === id))
+				links((id) => history.lineage.filter((l) => l.to === id), 'primary')
 					.filter((l) => !own.has(l.from))
 					.map((l) => entryOf(l.from))
 			)
 		];
+		// None for a currency still in use: the ones that split from it (the rand's Namibian dollar,
+		// sterling's Ceylon rupee) list it as what they replaced, and its changeovers show them.
 		const successors = [
 			...new Set(
-				links((id) => history.lineage.filter((l) => l.from === id))
+				links(
+					(id) => history.lineage.filter((l) => l.from === id && c.validTo !== undefined),
+					'primarySuccessor'
+				)
 					.filter((l) => !own.has(l.to))
 					.map((l) => entryOf(l.to))
 			)

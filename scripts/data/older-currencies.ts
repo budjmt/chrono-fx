@@ -21,7 +21,8 @@ interface Successor {
 	article: string;
 	tier?: Tier;
 	note?: string;
-	primary?: true;
+	/** The main line, where the currency has several successors. */
+	primarySuccessor?: true;
 }
 
 interface OlderCurrency {
@@ -659,7 +660,7 @@ export const OLDER: OlderCurrency[] = [
 			quote: 'The pound is nominally divided into 100 piastres'
 		},
 		successors: [
-			{ to: 'X-SYL', date: '1948', ratio: 1, article: 'Syrian pound', primary: true },
+			{ to: 'X-SYL', date: '1948', ratio: 1, article: 'Syrian pound', primarySuccessor: true },
 			{ to: 'LBP', date: '1948', ratio: 1, article: 'Lebanese pound' }
 		]
 	},
@@ -690,7 +691,7 @@ export const OLDER: OlderCurrency[] = [
 				date: '1948',
 				ratio: 1,
 				article: 'Israeli pound',
-				primary: true,
+				primarySuccessor: true,
 				note: 'Both were at par with sterling'
 			},
 			{
@@ -770,7 +771,7 @@ export const OLDER: OlderCurrency[] = [
 			'was the official currency used in the British protectorates of the Arabian Peninsula that are around the Persian Gulf between 1959 and 1966 (1970 Oman)'
 		),
 		successors: [
-			{ to: 'BHD', date: '1965', ratio: 10, article: 'Gulf rupee', primary: true },
+			{ to: 'BHD', date: '1965', ratio: 10, article: 'Gulf rupee', primarySuccessor: true },
 			{ to: 'X-QDR', date: '1966', ratio: 1, article: 'Gulf rupee' }
 		]
 	},
@@ -792,7 +793,7 @@ export const OLDER: OlderCurrency[] = [
 				'In 1966, coins were introduced in the name of Qatar and Dubai for 1, 5, 10, 25, and 50 dirhams.'
 		},
 		successors: [
-			{ to: 'QAR', date: '1973-05-19', ratio: 1, article: 'Qatari riyal', primary: true },
+			{ to: 'QAR', date: '1973-05-19', ratio: 1, article: 'Qatari riyal', primarySuccessor: true },
 			{ to: 'AED', date: '1973-05-19', ratio: 1, article: 'United Arab Emirates dirham' }
 		]
 	},

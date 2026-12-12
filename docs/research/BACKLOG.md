@@ -786,6 +786,15 @@ rate statistics_, 2025, each country's "Currency history"):
   CFA franc in 1984, so XOF → MLF → XOF is a loop: the history build's chains now stop at a currency still in use
   and at one already passed (`chainFactors`), which changed no series.
 - X-LUR → X-DER, 20 January 1941, at 10 francs to the Reichsmark, informational (Wikipedia, "Luxembourg franc").
+- From Wikipedia (each currency's article), 2026-12-12: X-CNT → X-CNU 1933 at 0.715 Shanghai taels to the yuan
+  (Chinese Wikipedia, "废两改元"; the tael gains 1933, derived); X-DER → DDM 1948 at 1:1 for prices and wages (X-DER
+  → DEM made primary); X-AHK → X-CSO 1919 at par; X-GUR → KWD 1961 at 13⅓ (the Gulf rupee's 1959–1960 now come
+  from Kuwait's data, 4.762 a dollar); X-EAS → YDD 1965 at 20; and, from currencies still in use, GBP → LKR 1872
+  (2s 3d), ITL → X-LYP 1951 (480 lire), MOP → TPE 1959 (5.6 escudos to the pataca), USD → LRD 1943 at par.
+- Lineage links now carry two flags (spec §4.2): `primary`, the main predecessor of `to`, and `primarySuccessor`,
+  the main successor of `from`, so the peseta's euro link can be its main line while the euro's own is the ECU. The
+  data check fails for an ended currency with several successors and none marked; cards no longer list splits
+  from a currency still in use (sterling's Ceylon rupee) as its successors.
 - Still without a successor: the Cambodian riel of 1953–1975 (money was abolished in 1975; the riel of 1980 had
   no exchange), the Shanghai tael (abolished in 1933 for the yuan: a source with the rate is needed), the Albanian
   gold franc, the Timorese escudo and the pre-modern units.

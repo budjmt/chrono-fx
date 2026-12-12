@@ -33,6 +33,15 @@ describe('byRelevance', () => {
 			l('XEU', '1999-01-01', true),
 			l('ATS', '1999-01-01')
 		];
-		expect(links.sort(byRelevance).map((x) => x.from)).toEqual(['XEU', 'ATS', 'DEM', 'GRD']);
+		expect(links.sort(byRelevance()).map((x) => x.from)).toEqual(['XEU', 'ATS', 'DEM', 'GRD']);
+	});
+	it('ranks successors by their own flag, apart from the predecessor one', () => {
+		const s = (to: string, date: string, flags: Partial<LineageLink> = {}) =>
+			({ ...l('ESP', date), to, ...flags }) as LineageLink;
+		const links = [
+			s('GQE', '1975-09-29', { primary: true }),
+			s('EUR', '1999-01-01', { primarySuccessor: true })
+		];
+		expect(links.sort(byRelevance('primarySuccessor')).map((x) => x.to)).toEqual(['EUR', 'GQE']);
 	});
 });

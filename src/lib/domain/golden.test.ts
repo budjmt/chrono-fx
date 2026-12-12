@@ -2958,8 +2958,8 @@ describe('golden: changeovers from the Bundesbank’s metadata (R-024, 2026-12-1
 		expect(link('X-CNU', 'X-CNG')).toMatchObject({ ratio: 3e6 });
 		expect(link('X-CNG', 'X-CNR')).toMatchObject({ ratio: 100_000 });
 		expect(link('X-ROU', 'ROL')).toMatchObject({ ratio: 20, tier: 'C' });
-		expect(link('X-ICP', 'X-SVP')).toMatchObject({ ratio: 1, primary: true });
-		expect(link('X-BCF', 'ZRZ')).toMatchObject({ primary: true });
+		expect(link('X-ICP', 'X-SVP')).toMatchObject({ ratio: 1, primarySuccessor: true });
+		expect(link('X-BCF', 'ZRZ')).toMatchObject({ primarySuccessor: true });
 	});
 	it('marks new currencies taken at par or a round ratio from one still in use', () => {
 		for (const [from, to, ratio] of [
@@ -2991,5 +2991,47 @@ describe('golden: the abolition of the tael (R-024, 2026-12-12)', () => {
 			date: '1933-04-06',
 			tier: 'B'
 		});
+	});
+});
+
+describe('golden: changeovers from Wikipedia (R-024, 2026-12-12)', () => {
+	const link = (from: string, to: string) =>
+		history.lineage.find((x) => x.from === from && x.to === to)!;
+	it('links the Reichsmark to both German marks, West Germany’s as the main line', () => {
+		expect(link('X-DER', 'DEM')).toMatchObject({ ratio: 1, primary: true });
+		expect(link('X-DER', 'DDM')).toMatchObject({ ratio: 1, date: '1948-06-24' });
+		expect(run(100, 'X-DER', 1938, 'DEM', 1960).ok).toBe(true);
+	});
+	it('adds Czechoslovakia 1919, Kuwait 1961, South Arabia 1965, Ceylon 1872 and others', () => {
+		expect(link('X-AHK', 'X-CSO')).toMatchObject({ ratio: 1, date: '1919-04-10' });
+		expect(link('X-GUR', 'KWD').ratio).toBeCloseTo(13.3333, 4);
+		expect(link('X-EAS', 'YDD')).toMatchObject({ ratio: 20 });
+		expect(link('GBP', 'LKR')).toMatchObject({ ratio: 0.1125 });
+		expect(link('ITL', 'X-LYP')).toMatchObject({ ratio: 480 });
+		expect(link('MOP', 'TPE').ratio).toBeCloseTo(1 / 5.6, 9);
+		expect(link('USD', 'LRD')).toMatchObject({ ratio: 1, date: '1943' });
+	});
+});
+
+describe('golden: main successor and main predecessor are set apart (2026-12-12)', () => {
+	const link = (from: string, to: string) =>
+		history.lineage.find((x) => x.from === from && x.to === to)!;
+	it('takes the peseta and the lira forward to the euro, not to the currencies that split from them', () => {
+		expect(link('ESP', 'EUR')).toMatchObject({ primarySuccessor: true });
+		expect(link('ESP', 'EUR').primary).toBeUndefined();
+		expect(link('ESP', 'GQE').informational).toBeUndefined();
+		const r = run(100, 'ESP', 1980, 'EUR', 2020);
+		expect(r.ok && r.steps.some((s) => s.operation === 'redenominate' && s.to === 'EUR')).toBe(
+			true
+		);
+		expect(run(100, 'ITL', 1950, 'EUR', 2020).ok).toBe(true);
+	});
+	it('still takes the euro back through the ECU', () => {
+		expect(link('XEU', 'EUR')).toMatchObject({ primary: true });
+		const r = run(100, 'EUR', 1985, 'EUR', 2020);
+		expect(r.ok && r.steps[0]).toMatchObject({ operation: 'redenominate', from: 'EUR', to: 'XEU' });
+	});
+	it('marks the Reichsmark → Deutsche Mark link as the main line both ways', () => {
+		expect(link('X-DER', 'DEM')).toMatchObject({ primary: true, primarySuccessor: true });
 	});
 });

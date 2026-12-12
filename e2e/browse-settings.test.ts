@@ -58,7 +58,8 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(card).toContainText('1948–2002');
 		await expect(card).toContainText(/Became\s*EUR/);
 		// Coverage comes from the summary file, with its reliability.
-		await expect(card).toContainText(/Prices\s*1948–\d{4}/);
+		// Its prices run back through the Reichsmark it replaced, its main line.
+		await expect(card).toContainText(/Prices\s*1800–\d{4}/);
 
 		// Filters sit on one line; the reliability filter uses the legend's swatches.
 		await dialog.getByRole('radio', { name: 'Secondary or better' }).check();

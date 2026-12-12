@@ -331,8 +331,14 @@ export interface LineageLink {
 	date: string;
 	/** Units of `from` per 1 unit of `to` (DEM → EUR = 1.95583). */
 	ratio: number;
-	/** Default predecessor when `to` has several (§4.2 "merge predecessors"). */
+	/** Default predecessor when `to` has several (§4.2 "merge predecessors"): EUR's is XEU. */
 	primary?: boolean;
+	/**
+	 * Default successor when `from` has several: the line a conversion forward follows (ESP's is
+	 * EUR, not Equatorial Guinea's GQE, which split from it in 1975). Set apart from `primary`, so a
+	 * link can be one without the other.
+	 */
+	primarySuccessor?: boolean;
 	/**
 	 * Shown (cards, details, slider) but not used to convert: a changeover inside a period the
 	 * data doesn't cover yet (Venezuela's redenominations in hyperinflation).

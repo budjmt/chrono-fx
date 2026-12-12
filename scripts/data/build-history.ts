@@ -329,7 +329,7 @@ function chainFactors(id: CurrencyId): number[] {
 	for (let cur = id, F = 1; ;) {
 		if (byId.get(cur)?.validTo === undefined) break;
 		const links = successors.get(cur) ?? [];
-		const l = links.length > 1 ? (links.find((x) => x.primary) ?? links[0]) : links[0];
+		const l = links.length > 1 ? (links.find((x) => x.primarySuccessor) ?? links[0]) : links[0];
 		if (!l || seen.has(l.to)) break;
 		seen.add(l.to);
 		F *= l.ratio;

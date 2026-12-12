@@ -235,6 +235,20 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 			problems.push(`${name}: source ${l.source} not in history.sources`);
 		next.set(l.from, [...(next.get(l.from) ?? []), l]);
 	}
+	// A currency that ended and has several successors needs a primarySuccessor, or conversions
+	// from it stop where it ended (ESP has EUR and, from 1975, Equatorial Guinea's GQE).
+	const byIdForLineage = new Map(catalog.currencies.map((c) => [c.id, c]));
+	for (const [from, links] of next) {
+		const used = links.filter((l) => !l.informational);
+		if (
+			byIdForLineage.get(from)?.validTo !== undefined &&
+			used.length > 1 &&
+			!used.some((l) => l.primarySuccessor)
+		)
+			problems.push(
+				`lineage ${from}: ${used.length} successors (${used.map((l) => l.to).join(', ')}) and no primarySuccessor`
+			);
+	}
 	// A cycle is an error unless its changeovers run forward in time: a country that left a
 	// currency and came back to it (Mali left the CFA franc in 1962 and returned in 1984).
 	const visiting = new Set<string>();

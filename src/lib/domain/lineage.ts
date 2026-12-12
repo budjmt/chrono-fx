@@ -116,7 +116,8 @@ export class Lineage {
 	/**
 	 * The link to follow from `id` in a direction. Several candidates (EUR's predecessors, or
 	 * Czechoslovakia's successors) are disambiguated by `prefer` (the other side's own lineage,
-	 * D9), then by the `primary` flag. Returns undefined when the choice is ambiguous.
+	 * D9), then by the `primarySuccessor` flag going forward, the `primary` flag going back. Returns
+	 * undefined when the choice is ambiguous.
 	 */
 	next(id: CurrencyId, direction: 'forward' | 'back', prefer?: ReadonlySet<CurrencyId>) {
 		const links = direction === 'forward' ? this.successors(id) : this.predecessors(id);
@@ -128,7 +129,7 @@ export class Lineage {
 			const hits = links.filter((l) => this.#reaches(end(l), prefer, direction));
 			if (hits.length === 1) return hits[0];
 		}
-		return links.find((l) => l.primary);
+		return links.find((l) => (direction === 'forward' ? l.primarySuccessor : l.primary));
 	}
 
 	/**

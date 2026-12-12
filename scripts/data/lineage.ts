@@ -516,20 +516,25 @@ const euro = (
 ) => {
 	const [eli, adopted, oj, name] = EURO_REGS[reg]!;
 	const url = `https://eur-lex.europa.eu/eli/reg/${eli}/oj`;
-	return link(from, 'EUR', date, ratio, 'A', {
-		source: 'eu-2866-98',
-		citation:
-			reg === '2866/98' ? `${name}, art. 1` : `${name}, amending Regulation (EC) No 2866/98`,
-		url,
-		ref: {
-			type: 'legislation',
-			title: name,
-			date: adopted,
-			legal: `${name} of ${legalDate(adopted)}${reg === '2866/98' ? ', art. 1' : ''}, ${oj}`,
-			url
-		},
-		seeAlso: [ECB.ref]
-	});
+	// The main successor, for the peseta and the lira, which also have links to currencies that
+	// split from them earlier (ESP → GQE, ITL → X-LYP). The euro's main predecessor is the ECU.
+	return {
+		...link(from, 'EUR', date, ratio, 'A', {
+			source: 'eu-2866-98',
+			citation:
+				reg === '2866/98' ? `${name}, art. 1` : `${name}, amending Regulation (EC) No 2866/98`,
+			url,
+			ref: {
+				type: 'legislation',
+				title: name,
+				date: adopted,
+				legal: `${name} of ${legalDate(adopted)}${reg === '2866/98' ? ', art. 1' : ''}, ${oj}`,
+				url
+			},
+			seeAlso: [ECB.ref]
+		}),
+		primarySuccessor: true as const
+	};
 };
 
 export const LINEAGE: LineageLink[] = [
@@ -614,7 +619,7 @@ export const LINEAGE: LineageLink[] = [
 	// ── ISO 4217 amendments that state the ratio ─────────────────────────────────
 	// Primary: the 1993 som, tenge and dram also descend from RUR, but Russia's own successor is the
 	// one a withdrawn RUR amount follows to today.
-	{ ...link('RUR', 'RUB', '1998-01-01', 1000, 'A', ISO(97, '1997-12-19')), primary: true },
+	{ ...link('RUR', 'RUB', '1998-01-01', 1000, 'A', ISO(97, '1997-12-19')), primarySuccessor: true },
 	link('BGL', 'BGN', '1999-07-05', 1000, 'A', ISO(103, '1999-06-24')),
 	link('BYB', 'BYR', '2000-01-01', 1000, 'A', ISO(106, '1999-12-10')),
 	// Amendment 107: "The effective date is 13th December 1999."
@@ -631,7 +636,7 @@ export const LINEAGE: LineageLink[] = [
 	// Amendment 171: "Effective from 1 April 2022" for the code; the new notes circulated from
 	// 1 July (CLDR currencyData: SLE from 2022-07-01), so amounts for 2022 are in old leones.
 	link('SLL', 'SLE', '2022-07-01', 1000, 'A', ISO(171, '2022')),
-	link('ANG', 'XCG', '2025-03-31', 1, 'A', ISO(176, '2023-12-06')),
+	{ ...link('ANG', 'XCG', '2025-03-31', 1, 'A', ISO(176, '2023-12-06')), primarySuccessor: true },
 
 	// ── Ratios checked against Wikipedia article text ────────────────────────────
 	link('ARM', 'ARL', '1970-01-01', 100, 'B', WIKI('Argentine peso ley')),
@@ -889,7 +894,7 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Prices, wages, pensions and accounts were reckoned in the new lek from 16 August 1965.'
 	}),
-	link('CSK', 'CZK', '1993-02-08', 1, 'B', { ...WIKI('Czech koruna'), primary: true }),
+	link('CSK', 'CZK', '1993-02-08', 1, 'B', { ...WIKI('Czech koruna'), primarySuccessor: true }),
 	// The Yugoslav dinar's redenominations, the currencies that replaced it as the federation broke
 	// up, and Bosnia's dinars. The line to Serbia's dinar is the one
 	// used to convert; the others from YUN are shown only.
@@ -1115,20 +1120,26 @@ export const LINEAGE: LineageLink[] = [
 	// Mid-century currencies, so the IMF's 1950s data has somewhere to go (docs/spec.md M2 gaps).
 	// Each successor's own article states the date and the par ratio ("replaced the East African
 	// shilling at par"); Uganda's gives only the year.
-	{ ...link('X-EAS', 'KES', '1966-09-14', 1, 'B', WIKI('Kenyan shilling')), primary: true },
+	{
+		...link('X-EAS', 'KES', '1966-09-14', 1, 'B', WIKI('Kenyan shilling')),
+		primarySuccessor: true
+	},
 	link('X-EAS', 'UGS', '1966', 1, 'B', WIKI('Ugandan shilling')),
 	link('X-EAS', 'TZS', '1966-06-14', 1, 'B', WIKI('Tanzanian shilling')),
 	{
 		// "Notes were issued on 1 July 1959" (Central Bank of Nigeria); Wikipedia's British West
 		// African pound article only says "beginning in 1958".
 		...link('X-XWP', 'X-NGP', '1959-07-01', 1, 'A', CBN),
-		primary: true
+		primarySuccessor: true
 	},
 	link('X-XWP', 'SLL', '1964-08-04', 0.5, 'B', WIKI('Sierra Leonean leone')),
 	link('X-XWP', 'X-GMP', '1964-10-01', 1, 'B', WIKI('British West African pound')),
 	link('X-NGP', 'NGN', '1973-01-01', 0.5, 'B', WIKI('Nigerian pound')),
 	link('X-GMP', 'GMD', '1971-07-01', 0.2, 'B', WIKI('Gambian pound')),
-	{ ...link('X-XWD', 'XCD', '1965', 1, 'B', WIKI('British West Indies dollar')), primary: true },
+	{
+		...link('X-XWD', 'XCD', '1965', 1, 'B', WIKI('British West Indies dollar')),
+		primarySuccessor: true
+	},
 	link('X-JMP', 'JMD', '1969-09-08', 0.5, 'B', {
 		...WIKI('Jamaican pound'),
 		note: 'The dollar was worth 10 shillings, half a pound'
@@ -1163,13 +1174,16 @@ export const LINEAGE: LineageLink[] = [
 	// Malawian pounds; Belgian Congo franc; zaire).
 	// R-005: the article's text gives only the year (its note table dates the first notes 3 April 1956).
 	link('X-SRP', 'X-RNP', '1956', 1, 'B', WIKI('Rhodesia and Nyasaland pound')),
-	{ ...link('X-RNP', 'X-RHP', '1964', 1, 'B', WIKI('Rhodesian pound')), primary: true },
+	{ ...link('X-RNP', 'X-RHP', '1964', 1, 'B', WIKI('Rhodesian pound')), primarySuccessor: true },
 	link('X-RNP', 'X-ZMP', '1964-10-24', 1, 'B', WIKI('Zambian pound')),
 	link('X-RNP', 'X-MWP', '1964-07-06', 1, 'B', WIKI('Malawian pound')),
 	link('X-RHP', 'RHD', '1970-02-17', 0.5, 'B', WIKI('Rhodesian pound')),
 	link('X-ZMP', 'ZMK', '1968-01-16', 0.5, 'B', WIKI('Zambian pound')),
 	link('X-MWP', 'MWK', '1971', 0.5, 'B', WIKI('Malawian pound')),
-	{ ...link('X-BCF', 'ZRZ', '1967-06-23', 1000, 'B', WIKI('Zaire (currency)')), primary: true },
+	{
+		...link('X-BCF', 'ZRZ', '1967-06-23', 1000, 'B', WIKI('Zaire (currency)')),
+		primarySuccessor: true
+	},
 	// Germany (Wikipedia): the mark left gold in August 1914 (the same unit, now the Papiermark);
 	// the Reichsmark (1924) replaced it at 10¹² by way of the Rentenmark of 15 November 1923.
 	link('X-DEG', 'X-DEP', '1914-08', 1, 'B', {
@@ -1181,7 +1195,7 @@ export const LINEAGE: LineageLink[] = [
 		note: '10¹² marks per Reichsmark, by way of the Rentenmark (15 November 1923), which the Reichsmark replaced at par'
 	}),
 	// Portugal and Austria-Hungary (Wikipedia): "1 escudo = 1000 réis"; "1 gulden = 2 kronen"; the krone
-	// split in 1919, Austria's and Hungary's replacing it at par (Austria's is primary: the bank was in
+	// split in 1919, Austria's and Hungary's replacing it at par (Austria's is the main successor: the bank was in
 	// Vienna); "one schilling to 10,000 paper kronen"; "12,500 korona = 1 pengő". The schilling of 1925
 	// ended in the Reichsmark, “at a rate of 1.50 schilling for one Reichsmark”, and that of 1945
 	// replaced the Reichsmark: “The exchange rate to the Reichsmark was 1:1, limited to 150 schilling
@@ -1193,7 +1207,7 @@ export const LINEAGE: LineageLink[] = [
 			...WIKI('Austro-Hungarian krone'),
 			note: 'The same notes, stamped by the new republic'
 		}),
-		primary: true
+		primarySuccessor: true
 	},
 	link('X-AHK', 'X-HUK', '1919', 1, 'B', WIKI('Hungarian korona')),
 	link('X-ATK', 'X-ATC', '1925-03-01', 10_000, 'B', WIKI('Austrian schilling')),
@@ -1205,7 +1219,7 @@ export const LINEAGE: LineageLink[] = [
 	// Asian predecessors (Wikipedia): "40,000 old dollars per one new dollar" (15 June 1949);
 	// "1 new yuan = 10,000 old yuan" (1955); "one new rupiah to 1,000 old rupiah" (13 December
 	// 1965); the Malaysian, Singapore and Brunei dollars replaced the Malaya and British Borneo
-	// dollar at par on 12 June 1967 (Malaysia's is primary: the union's price proxy is Malaysia).
+	// dollar at par on 12 June 1967 (Malaysia's is the main successor: the union's price proxy is Malaysia).
 	link('X-TWL', 'TWD', '1949-06-15', 40000, 'B', WIKI('New Taiwan dollar')),
 	link('X-CNR', 'CNY', '1955', 10000, 'B', WIKI('Renminbi')),
 	// R-024: more changeovers from the Bundesbank's metadata. Links from a currency still in use mark
@@ -1219,7 +1233,7 @@ export const LINEAGE: LineageLink[] = [
 			),
 			note: 'South Vietnam’s own notes from 30 September 1955. Vietnam was the piastre’s main economy, so this is the line a piastre follows.'
 		}),
-		primary: true
+		primarySuccessor: true
 	},
 	link('X-ICP', 'X-LRK', '1955-05-05', 1, 'B', {
 		...OFFICIAL(
@@ -1397,7 +1411,10 @@ export const LINEAGE: LineageLink[] = [
 		note: 'Under German occupation the franc was set at 10 to the Reichsmark in July 1940; on 20 January 1941 the Reichsmark became the only legal tender and the franc was abolished. It returned in 1944 at par with the Belgian franc.'
 	}),
 	link('X-IDP', 'IDR', '1965-12-13', 1000, 'B', WIKI('Indonesian rupiah')),
-	{ ...link('X-XMB', 'MYR', '1967-06-12', 1, 'B', WIKI('Malaysian ringgit')), primary: true },
+	{
+		...link('X-XMB', 'MYR', '1967-06-12', 1, 'B', WIKI('Malaysian ringgit')),
+		primarySuccessor: true
+	},
 	link('X-XMB', 'SGD', '1967-06-12', 1, 'B', WIKI('Singapore dollar')),
 	link('X-XMB', 'BND', '1967', 1, 'B', WIKI('Brunei dollar')),
 	// Post-Soviet currencies that replaced the rouble in 1993 (Wikipedia: "1 som = RUR 200",
@@ -1552,9 +1569,49 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Hungarian pengő'),
 		note: '400 octillion (4×10²⁹) pengő per forint, ending the 1945–46 hyperinflation'
 	}),
-	link('X-DER', 'DEM', '1948-06-21', 1, 'C', {
-		...WIKI('German reichsmark'),
-		note: 'Prices, wages and current accounts converted 1:1 (used here, so price indices stay continuous); most other money balances 10:1'
+	// West Germany's mark is the Reichsmark's main successor (East Germany's took it a few days
+	// later), and the Reichsmark the Deutsche Mark's main predecessor (East Germany's joined it in 1990).
+	{
+		...link('X-DER', 'DEM', '1948-06-21', 1, 'C', {
+			...WIKI('German reichsmark'),
+			note: 'Prices, wages and current accounts converted 1:1 (used here, so price indices stay continuous); most other money balances 10:1'
+		}),
+		primary: true,
+		primarySuccessor: true
+	},
+	link('X-DER', 'DDM', '1948-06-24', 1, 'C', {
+		...WIKI('East German mark'),
+		note: 'In the Soviet zone “prices, wages, salaries, pensions, and taxes were converted at 1:1” (used here); each person received up to 70 Reichsmarks in couponed notes at par, and further cash went into accounts at 10:1'
+	}),
+	// R-024: more changeovers from Wikipedia, each currency's article.
+	link('X-AHK', 'X-CSO', '1919-04-10', 1, 'B', {
+		...WIKI('Czechoslovak koruna'),
+		note: 'The reform of 10 April 1919 defined the new koruna “as equal in value to the Austro-Hungarian krone”'
+	}),
+	link('X-GUR', 'KWD', '1961', 40 / 3, 'B', {
+		...WIKI('Kuwaiti dinar'),
+		note: 'The dinar was equal to £1 and the Gulf rupee to 1s 6d, “a conversion rate of Rs. 13⅓ to KD 1”'
+	}),
+	link('X-EAS', 'YDD', '1965', 20, 'B', {
+		...WIKI('Yemeni dinar'),
+		note: 'The South Arabian dinar replaced the East African shilling at 20 shillings to the dinar, equal to £1'
+	}),
+	// From currencies still in use, so they mark the changeover only.
+	link('GBP', 'LKR', '1872-01-01', 0.1125, 'B', {
+		...WIKI('Sri Lankan rupee'),
+		note: 'The rupee became Ceylon’s sole legal tender on 1 January 1872, “replacing sterling at a rate of Re. 1/- equalling two shillings and three pence sterling”'
+	}),
+	link('ITL', 'X-LYP', '1951', 480, 'B', {
+		...WIKI('Libyan pound'),
+		note: 'The pound replaced the lira at 480 lire and the franc used in the Fezzan at 980 francs, and was equal to £1'
+	}),
+	link('MOP', 'TPE', '1959', 1 / 5.6, 'B', {
+		...WIKI('Portuguese Timorese escudo'),
+		note: 'The escudo replaced the pataca in Timor “at a rate of 5.6 escudos = 1 pataca”'
+	}),
+	link('USD', 'LRD', '1943', 1, 'B', {
+		...WIKI('Liberian dollar'),
+		note: 'The Liberian dollar of 1943 was pegged to the US dollar at par, which had been Liberia’s money since 1935'
 	}),
 	link('CSK', 'SKK', '1993-02-08', 1, 'C', {
 		...WIKI('Czech koruna'),
@@ -1604,7 +1661,7 @@ export const LINEAGE: LineageLink[] = [
 				...WIKI(x.article, '2026-12-04'),
 				...(x.note ? { note: x.note } : {})
 			}),
-			...(x.primary ? { primary: true } : {})
+			...(x.primarySuccessor ? { primarySuccessor: true } : {})
 		}))
 	)
 ];
