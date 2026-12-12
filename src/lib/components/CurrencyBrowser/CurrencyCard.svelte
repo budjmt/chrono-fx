@@ -231,11 +231,11 @@
 		{/if}
 		{#if summary?.predecessors}
 			<dt>Replaced</dt>
-			<dd>{@render codes(summary.predecessors)}</dd>
+			<dd class="links">{@render codes(summary.predecessors)}</dd>
 		{/if}
 		{#if summary?.successors}
 			<dt>Became</dt>
-			<dd>{@render codes(summary.successors)}</dd>
+			<dd class="links">{@render codes(summary.successors)}</dd>
 		{/if}
 		{@render coverage('Prices', prices)}
 		{#if c.id !== 'USD'}{@render coverage('Rate to USD', fx)}{/if}
@@ -384,6 +384,11 @@
 		margin: 0;
 		min-width: 0;
 		overflow-wrap: break-word;
+	}
+	/* Links in running text are shorter than 24 px; lines at least that far apart keep a wrapped
+	   list's targets clear of each other (WCAG 2.5.8, target size). */
+	.links {
+		line-height: max(1.5em, 24px);
 	}
 	.nowrap {
 		white-space: nowrap;

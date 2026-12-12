@@ -509,7 +509,13 @@ export interface CurrencySummary {
 	/** Years with an exchange rate against the US dollar, and how reliably. */
 	fx: CoverageSpan[];
 	predecessors?: CurrencyId[];
+	/** What it became; none for a currency still in use. */
 	successors?: CurrencyId[];
+	/**
+	 * For a currency still in use, the ones that took its place in part of where it was used:
+	 * sterling's Ceylon rupee (1872), the Australian dollar's kina (1975).
+	 */
+	splits?: CurrencyId[];
 }
 
 /** What a currency is divided into: 100 cents (¢). */

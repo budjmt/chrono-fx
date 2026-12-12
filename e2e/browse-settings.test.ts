@@ -505,3 +505,20 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 		});
 	}
 });
+
+test('a currency still in use lists the ones that split off from it in its details, not on its card', async ({
+	page
+}) => {
+	await ready(page);
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	await dialog.getByRole('searchbox').fill('GBP');
+	const card = dialog
+		.getByRole('article')
+		.filter({ has: page.getByRole('heading', { name: 'British Pound', exact: true }) });
+	await expect(card).not.toContainText('Became');
+	await card.getByRole('button', { name: 'Details of British Pound' }).click();
+	await expect(dialog.getByText('Split off', { exact: true })).toBeVisible();
+	await dialog.getByRole('button', { name: /^Sri Lankan Rupee \(LKR, since 1872\)/ }).click();
+	await expect(dialog.getByRole('heading', { name: 'Sri Lankan Rupee', level: 3 })).toBeFocused();
+});

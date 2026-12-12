@@ -122,8 +122,19 @@ export function buildSummary(
 					.map((l) => entryOf(l.from))
 			)
 		];
-		// None for a currency still in use: the ones that split from it (the rand's Namibian dollar,
-		// sterling's Ceylon rupee) list it as what they replaced, and its changeovers show them.
+		// For a currency still in use, the ones that took its place in part of where it was used
+		// (the rand's Namibian dollar, sterling's Ceylon rupee): its splits, apart from what it
+		// became, which it has none of. The cards list only what it became; the details, both.
+		const splits =
+			c.validTo !== undefined
+				? []
+				: [
+						...new Set(
+							links((id) => history.lineage.filter((l) => l.from === id), 'primarySuccessor')
+								.filter((l) => !own.has(l.to))
+								.map((l) => entryOf(l.to))
+						)
+					];
 		const successors = [
 			...new Set(
 				links(
@@ -147,7 +158,8 @@ export function buildSummary(
 			// Its exchange rate that year, against the US dollar.
 			fx: c.id === 'USD' ? [] : sweep(c.id, (y) => [{ currency: 'USD', pin: { year: y } }]),
 			...(predecessors.length ? { predecessors } : {}),
-			...(successors.length ? { successors } : {})
+			...(successors.length ? { successors } : {}),
+			...(splits.length ? { splits } : {})
 		};
 	}
 	return { currencies };

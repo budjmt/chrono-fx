@@ -338,7 +338,7 @@
 				{/each}
 				{#if summary?.predecessors}
 					<dt>Replaced</dt>
-					<dd>
+					<dd class="links">
 						{#each summary.predecessors as id, i (id)}<TextButton onclick={() => onjump(id)}>
 								{relative(id)}
 							</TextButton>{i < summary.predecessors.length - 1 ? ', ' : ''}{/each}
@@ -346,10 +346,20 @@
 				{/if}
 				{#if summary?.successors}
 					<dt>Became</dt>
-					<dd>
+					<dd class="links">
 						{#each summary.successors as id, i (id)}<TextButton onclick={() => onjump(id)}>
 								{relative(id)}
 							</TextButton>{i < summary.successors.length - 1 ? ', ' : ''}{/each}
+					</dd>
+				{/if}
+				<!-- Currencies that took its place in part of where it was used, while it stayed in use:
+				     sterling's Ceylon rupee. Not on the card, which lists only what it became. -->
+				{#if summary?.splits}
+					<dt>Split off</dt>
+					<dd class="links">
+						{#each summary.splits as id, i (id)}<TextButton onclick={() => onjump(id)}>
+								{relative(id)}
+							</TextButton>{i < summary.splits.length - 1 ? ', ' : ''}{/each}
 					</dd>
 				{/if}
 				<dt>Prices</dt>
@@ -743,6 +753,11 @@
 		margin: 0;
 		min-width: 0;
 		overflow-wrap: break-word;
+	}
+	/* Links in running text are shorter than 24 px; lines at least that far apart keep a wrapped
+	   list's targets clear of each other (WCAG 2.5.8, target size). */
+	.links {
+		line-height: max(1.5em, 24px);
 	}
 	.mono {
 		font-family: var(--mono);
