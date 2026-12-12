@@ -1584,6 +1584,21 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(history.lineage.some((x) => x.from === 'X-ATT')).toBe(false);
 	});
 
+	it('values Qing cash by the silver a tael of it fetched: 1,000 to the tael, 2,000–2,200 by 1845 (R-043)', () => {
+		// Cash to the tael of 37.301 g, from the silver in 1,000 cash.
+		const perTael = (year: number) =>
+			(37.301 / (amount(run(1000, 'X-CNW', year, 'XAG', year, 'cti')) * OZ)) * 1000;
+		near(perTael(1700), 1000, 1e-3);
+		near(perTael(1808), 1050, 1e-3);
+		near(perTael(1847), 2100, 1e-3);
+		near(perTael(1896), 1650, 1e-3);
+		expect(run(1, 'X-CNW', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'D' });
+		// Between the points, joined: 1870 lies between 1850's and 1896's.
+		expect(perTael(1870)).toBeGreaterThan(1650);
+		expect(perTael(1870)).toBeLessThan(2100);
+		expect(run(1, 'X-CNW', 1870, 'XAG', 1870, 'cti')).toMatchObject({ tier: 'E' });
+	});
+
 	it('weighs the Mughal rupee by its silver, 1540–1661, and links it to the Company’s rupee (R-042)', () => {
 		const grams = (year: number) => amount(run(1, 'X-INM', year, 'XAG', year, 'cti')) * OZ;
 		// 178 grains (11.54 g) at 98.8%, the average of ten assays of 1569–1661.

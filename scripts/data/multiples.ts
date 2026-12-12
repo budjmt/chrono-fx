@@ -790,6 +790,23 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 		},
 		{ name: 'talent', plural: 'talents', values: always(3600, 'B', '3,600 shekels', MINA_TALENT) }
 	],
+	// A string of 1,000 cash, though a string usually held about 980 (R-043).
+	'X-CNW': [
+		{
+			name: 'string',
+			plural: 'strings',
+			also: ['chuàn', 'chuan', '串', 'diào', 'diao', '吊'],
+			values: always(
+				1000,
+				'C',
+				'a string of 1,000 cash',
+				wiki(
+					'Cash (Chinese coin)',
+					'1000 coins strung together were referred to as a chuàn (串) or diào (吊)'
+				)
+			)
+		}
+	],
 	// A string of coins: "generally" 1,000, though strings of fewer passed for it.
 	'X-JPC': [
 		{

@@ -1185,6 +1185,15 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1741–1945) by its silver, from Wikipedia, which gives the dated standards the handoff lacked (25.98 g in 1741,
   23.39 g from 1750). Without a link to the birr, as the handoff advised. Still open: the State Bank of Ethiopia's
   bullion price for thalers in 1945, and the other chains.
+- **Integrated in part 2026-12-12 by Claude Code** (commit `R-043: Qing cash …`): Chinese cash (`X-CNW`,
+  1644–1912) by the silver a tael of it fetched, from Wikipedia's Qing coinage and cash articles: the official 1,000
+  cash to the tael (1644–1795), 900–1,200 under the Jiaqing Emperor (1796–1820; 1814's dollar at 723–800 cash and
+  0.73 tael agrees, derived), 2,000–2,200 from 1845, 1,600–1,700 on the market in 1896; the tael at 37.301 g
+  (`Tael`, the Qing definition the 1915 law kept), taken as pure. All D, the years between joined (E). A string
+  (串, 吊) of 1,000 cash is a multiple (C). Not linked to the tael (`X-CNT`, a Shanghai unit of account) or the yuan:
+  both convert through silver. Still open for China: a yearly series of cash to silver (Yan Zhongping's Ningjin
+  county series, 1798–1850, is the usual one), the Xianfeng inflation of the 1850s, 1897–1912, and the dynasties
+  before the Qing (Ming, Song, Tang, Han; Peng Xinwei, von Glahn).
 
 <a id="r-044"></a>
 

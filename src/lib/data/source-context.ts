@@ -276,6 +276,12 @@ export const CONTEXT: Record<
 		context:
 			'The Maria Theresa thaler by its silver: 25.98 g in 1741–49, then 23.39 g from 1750, the standard every later thaler kept, restruck dated 1780 to this day. The app’s years end in 1945, when Ethiopia, its last main user, reintroduced the birr; Ethiopia’s law then took thalers at par only for sums written in laws, and bought the coins as bullion, so there is no link to the birr.'
 	},
+	'enwiki-qing-cash': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Qing cash by the silver a string of it fetched: the official 1,000 cash to the tael for 1644–1795, 900–1,200 under the Jiaqing Emperor (1796–1820), 2,000–2,200 from 1845 and 1,600–1,700 on the market in 1896, with the tael at its Qing weight of 37.301 g, taken as pure. The rates are a few dated points for the whole empire, where the rate differed by province and by the quality of the coins, so each is rough (D) and the years between are joined (E). The 1850s, when the Xianfeng Emperor’s large-value and iron coins inflated prices, have no point of their own.'
+	},
 	'haider-2024': {
 		group: 'fx',
 		tier: 'C',

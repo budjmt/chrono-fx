@@ -535,6 +535,34 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Japanese mon (currency)'
 	},
 	{
+		id: 'X-CNW',
+		name: 'Chinese cash (wén)',
+		aliases: [
+			'cash',
+			'wen',
+			'wén',
+			'文',
+			'qian',
+			'錢',
+			'tongbao',
+			'通寶',
+			'string of cash',
+			'Chinese cash',
+			'Qing',
+			'China'
+		],
+		minorUnits: 0,
+		issuers: ['CN'],
+		region: 'asia',
+		// Bronze coins of the Qing, from its rule over China proper in 1644 to its fall in 1912
+		// (R-043). Valued by the silver a tael of it fetched; the coins themselves weren't silver,
+		// so no `metal`.
+		validFrom: 1644,
+		validTo: 1912,
+		kind: 'national',
+		wiki: 'Cash (Chinese coin)'
+	},
+	{
 		id: 'X-XSD',
 		name: 'Spanish dollar (piece of eight)',
 		aliases: [
@@ -1302,6 +1330,92 @@ const MTT_STANDARDS: Standard[] = [
 		],
 		source: 'enwiki-mtt'
 	}
+];
+
+/**
+ * Qing cash by the silver it fetched: cash to the tael of silver, the tael at its Qing weight of
+ * 37.301 g (the Kuping standard, kept by the Republic's law of 1915) and taken as pure. Rates
+ * from Wikipedia's Qing coinage and cash articles: the official 1,000 for most of the dynasty,
+ * 900–1,200 under the Jiaqing Emperor (1796–1820), 2,000–2,200 from 1845, 1,600–1,700 on the
+ * market in 1896. The years between are joined (E) (R-043).
+ */
+const QING = (quote: string | string[]) => wiki('Qing dynasty coinage', quote);
+const QING_TAEL_GRAMS = 37.301;
+const QING_TAEL = wiki('Tael', [
+	'On 7 January 1915, the Beiyang government promulgated a measurement law to use not only metric system as the standard but also a set of Chinese-style measures based directly on the Qing dynasty definitions (营造尺库平制).',
+	'where liang is the base unit, equal to 37.301 grams.'
+]);
+const QING_SPAN = QING(
+	'The Manchu-led Qing dynasty was proclaimed in 1636 and ruled over China proper from 1644 until its overthrow in 1912 as a result of the Xinhai Revolution.'
+);
+/** Cash to the tael, as silver in a cash: low and high are cash, so the silver runs the other way. */
+function qingCash(
+	years: [Year, Year],
+	cash: number,
+	how: string,
+	cites: Citation[],
+	range?: [number, number]
+): Standard {
+	return {
+		years,
+		grams: QING_TAEL_GRAMS / cash,
+		...(range ? { low: QING_TAEL_GRAMS / range[1], high: QING_TAEL_GRAMS / range[0] } : {}),
+		tier: 'D',
+		how: `${how} At ${QING_TAEL_GRAMS} g of silver to the tael, ${((QING_TAEL_GRAMS / cash) * 1000).toFixed(1)} mg of silver a cash (derived).`,
+		cites: [...cites, QING_TAEL],
+		source: 'enwiki-qing-cash'
+	};
+}
+const QING_STANDARDS: Standard[] = [
+	qingCash(
+		[1644, 1795],
+		1000,
+		'The official rate, 1,000 cash to the tael of silver, kept for most of the dynasty; the market rate isn’t given for these years.',
+		[
+			QING_SPAN,
+			QING(
+				'During the majority of the Qing dynasty period, the official ratio between silver (in taels) and copper-alloy cash coins (in wén) was maintained at 1:1,000.'
+			)
+		]
+	),
+	qingCash(
+		[1796, 1820],
+		1050,
+		'Under the Jiaqing Emperor (1796–1820) the rate rose from 900 to 1,200 cash to the tael: 1,050, the middle (derived). In 1814 a foreign silver dollar of 0.73 tael fetched 723 cash in Guangzhou and over 800 in Jiangsu and Zhejiang: 990–1,096 to the tael (derived), within that range.',
+		[
+			QING([
+				'beginning with 60% copper, and 40% zinc in 1796',
+				'the exchange rate between cash and taels rose from 900 wén for 1 tael of silver to 1200 wén for a single tael',
+				'The year 1814 the market value of 1 silver foreign coin in Guangzhou was never less than 723 Chinese cash coins, while in other provinces like Jiangsu and Zhejiang they were even worth more eight hundred cash coins, or foreign silver coins could be traded for 0.73 tael of silver each.'
+			]),
+			wiki('Jiaqing Emperor', 'The Jiaqing Emperor (13 November 1760 – 2 September 1820)')
+		],
+		[900, 1200]
+	),
+	qingCash(
+		[1845, 1850],
+		2100,
+		'By 1845, 2,000 cash to the tael, and 2,200 or more after: 2,100, the middle (derived).',
+		[
+			QING('by 1845 2,000 wén was needed for a single tael of silver.'),
+			wiki(
+				'Cash (Chinese coin)',
+				'before 1820, a foreign merchant could buy 1000 cash coins in China for one tael (36 grams) of silver; after 1845, this amount of silver could purchase 2200 or more cash coins.'
+			)
+		],
+		[2000, 2200]
+	),
+	qingCash(
+		[1896, 1896],
+		1650,
+		'In 1896, 1,600 to 1,700 cash to the tael on the market, against the official 2,200, by provincial governors’ reports: 1,650, the middle (derived).',
+		[
+			QING(
+				'According to reports published by provincial governors in the year 1896, the official exchange rate between copper-alloy cash coins and silver was 2200 wén for only 1 tael of silver; while at the time a tael of silver traded on the private market for 1600 wén to 1700 wén.'
+			)
+		],
+		[1600, 1700]
+	)
 ];
 
 /**
@@ -3216,6 +3330,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
+	{ id: 'X-CNW', hub: 'XAG', reach: REACH, anchors: anchorsOf(QING_STANDARDS) },
 	{ id: 'X-PLO', hub: 'XAG', reach: REACH, anchors: anchorsOf(ZLOTY_STANDARDS) },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
@@ -3307,6 +3422,7 @@ export const ANCIENT_CITES = [
 		...KURUS_STANDARDS,
 		...MUGHAL_STANDARDS,
 		...MTT_STANDARDS,
+		...QING_STANDARDS,
 		...ZLOTY_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,

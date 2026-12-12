@@ -1790,6 +1790,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-11'
 		}
 	},
+	'enwiki-qing-cash': {
+		id: 'enwiki-qing-cash',
+		name: 'Wikipedia — Qing dynasty coinage (cash to the tael of silver, 1644–1896)',
+		url: 'https://en.wikipedia.org/wiki/Qing_dynasty_coinage',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Qing dynasty coinage',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Qing_dynasty_coinage',
+			retrieved: '2026-12-12'
+		}
+	},
 	'haider-2024': {
 		id: 'haider-2024',
 		name: 'Haider, “Money and the Monetary Economy in the Ā’īn-i Akbarī” (2024): the rupee’s weight, p. 56, and ten assays, table 5 p. 50',
