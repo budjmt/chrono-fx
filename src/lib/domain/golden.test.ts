@@ -2946,3 +2946,31 @@ describe('golden: the rouble’s successors and Poland’s official złoty (R-02
 		expect(r).toMatchObject({ ok: true, tier: 'C' });
 	});
 });
+
+describe('golden: changeovers from the Bundesbank’s metadata (R-024, 2026-12-12)', () => {
+	const link = (from: string, to: string) =>
+		history.lineage.find((x) => x.from === from && x.to === to)!;
+	it('carries South Vietnam’s piastre, the royal kip and the fabi to their successors', () => {
+		expect(link('X-SVP', 'X-VNL')).toMatchObject({ ratio: 500, date: '1975-09-22' });
+		expect(link('X-VNL', 'VNN')).toMatchObject({ ratio: 0.8, date: '1978-05-03' });
+		expect(link('X-LRK', 'X-LAL')).toMatchObject({ ratio: 20, informational: true });
+		expect(link('X-LAL', 'LAK')).toMatchObject({ ratio: 100, date: '1979-12-10' });
+		expect(link('X-CNU', 'X-CNG')).toMatchObject({ ratio: 3e6 });
+		expect(link('X-CNG', 'X-CNR')).toMatchObject({ ratio: 100_000 });
+		expect(link('X-ROU', 'ROL')).toMatchObject({ ratio: 20, tier: 'C' });
+		expect(link('X-ICP', 'X-SVP')).toMatchObject({ ratio: 1, primary: true });
+		expect(link('X-BCF', 'ZRZ')).toMatchObject({ primary: true });
+	});
+	it('marks new currencies taken at par or a round ratio from one still in use', () => {
+		for (const [from, to, ratio] of [
+			['AUD', 'PGK', 1],
+			['INR', 'BTN', 1],
+			['EGP', 'SDP', 1],
+			['XOF', 'MRO', 5],
+			['X-EAS', 'SOS', 1]
+		] as const)
+			expect(link(from, to), to).toMatchObject({ ratio, tier: 'B' });
+		// Mali left the CFA franc in 1962 and came back in 1984: no link back, or the chain loops.
+		expect(history.lineage.some((x) => x.from === 'XOF' && x.to === 'MLF')).toBe(false);
+	});
+});

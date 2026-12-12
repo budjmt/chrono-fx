@@ -771,6 +771,24 @@ Deep Research report advised for restricted exchanges.
 - Still open: the rouble's and krone's rates into the marka in 1917 (neither Wikipedia nor the Polish article has
   them); the IBRD/NBP Warsaw banknote series for 1945–46 (rights unsettled, see the Poland report).
 
+**Lineage from the Bundesbank's metadata, 2026-12-12, Claude Code** (Deutsche Bundesbank, _Metadata on the Exchange
+rate statistics_, 2025, each country's "Currency history"):
+
+- Three short-lived currencies, without rates of their own, join older ones to today's: the liberation đồng
+  `X-VNL` (1975–1978; X-SVP → at 500, → VNN at 0.8), the liberation kip `X-LAL` (1976–1979; X-LRK → at 20,
+  informational because each person's exchange was capped, → LAK at 100) and the gold yuan `X-CNG` (1948–1949;
+  X-CNU → at 3 million, → X-CNR at 100,000). The World Bank's Lao rates for 1976–1979 now fall to X-LAL (C).
+- X-ROU → ROL 1952 at 20, the rate for debts, C (cash was converted at 20 to 400). X-NIG → X-IDP 1951 at par, by
+  way of the Indonesian guilder. X-ICP → X-SVP (primary) and X-LRK at par, 1955. X-BCF → RWF and BIF at par in
+  1964, by way of the Rwanda and Burundi franc (X-BCF → ZRZ made primary). X-EAS → SOS 1961 at par.
+- New currencies taken from one still in use, which mark the changeover only: EGP → SDP, ESP → GQE, ANG → AWG,
+  AUD → PGK and SBD, INR → BTN, JMD → KYD, XOF → MRO (5 CFA francs to the ouguiya). Not XOF → MLF: Mali returned to
+  the CFA franc in 1984 and the link back would make a loop, which hangs the history build.
+- X-LUR → X-DER, 20 January 1941, at 10 francs to the Reichsmark, informational (Wikipedia, "Luxembourg franc").
+- Still without a successor: the Cambodian riel of 1953–1975 (money was abolished in 1975; the riel of 1980 had
+  no exchange), the Shanghai tael (abolished in 1933 for the yuan: a source with the rate is needed), the Albanian
+  gold franc, the Timorese escudo and the pre-modern units.
+
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50
   (400) and North Korea's won before 1959 (120). For each: years of use, lineage links with ratios, and annual rates.

@@ -958,7 +958,7 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-KHL', date: '1953', ratio: 1, article: 'Cambodian riel' }]
 	},
 	// R-024: South Vietnam's and the royal government of Laos's own money, which replaced the
-	// Indochinese piastre at par. Not yet linked to it or to their successors (see the task).
+	// Indochinese piastre at par. Linked to it and to their successors in lineage.ts.
 	{
 		id: 'X-SVP',
 		name: 'South Vietnamese piastre',
@@ -1022,6 +1022,56 @@ export const OLDER: OlderCurrency[] = [
 			'bundesbank-metadata',
 			140,
 			'5 May 1955: Introduction of the kip; conversion rate: 1 Indochinese piastre = 1 kip'
+		)
+	},
+	{
+		// Short-lived successors that join older currencies to today's (R-024, lineage.ts). They
+		// have no rates of their own.
+		id: 'X-LAL',
+		name: 'Lao kip (1976–1979)',
+		aliases: ['liberation kip', 'kip de libération', 'Pathet Lao kip', 'Laos'],
+		issuers: ['LA'],
+		region: 'asia',
+		years: [1976, 1979],
+		economy: 'LA',
+		cite: book(
+			'bundesbank-metadata',
+			140,
+			'15 June 1976: Introduction of the kip de libération (LAK); conversion rate: 20 kip = 1 kip de libération'
+		)
+	},
+	{
+		id: 'X-VNL',
+		name: 'Vietnamese đồng (1975–1978)',
+		aliases: [
+			'liberation đồng',
+			'liberation dong',
+			'South Vietnamese dong',
+			'South Vietnam',
+			'Vietnam'
+		],
+		issuers: ['VN'],
+		region: 'asia',
+		years: [1975, 1978],
+		economy: 'VN',
+		cite: book(
+			'bundesbank-metadata',
+			264,
+			'22 September 1975: Introduction of the South Vietnamese dong; conversion rate: 500 Vietnamese piastre = 1 South Vietnamese dong'
+		)
+	},
+	{
+		id: 'X-CNG',
+		name: 'Chinese gold yuan (1948–1949)',
+		aliases: ['gold yuan', 'jinyuan', 'Republic of China', 'China'],
+		issuers: ['CN'],
+		region: 'asia',
+		years: [1948, 1949],
+		economy: 'CN',
+		cite: book(
+			'bundesbank-metadata',
+			53,
+			'19 August 1948: Introduction of the gold yuan; conversion rate: 3 million Chinese dollar / yuan = 1 gold yuan'
 		)
 	},
 	{

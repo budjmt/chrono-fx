@@ -1169,7 +1169,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-RHP', 'RHD', '1970-02-17', 0.5, 'B', WIKI('Rhodesian pound')),
 	link('X-ZMP', 'ZMK', '1968-01-16', 0.5, 'B', WIKI('Zambian pound')),
 	link('X-MWP', 'MWK', '1971', 0.5, 'B', WIKI('Malawian pound')),
-	link('X-BCF', 'ZRZ', '1967-06-23', 1000, 'B', WIKI('Zaire (currency)')),
+	{ ...link('X-BCF', 'ZRZ', '1967-06-23', 1000, 'B', WIKI('Zaire (currency)')), primary: true },
 	// Germany (Wikipedia): the mark left gold in August 1914 (the same unit, now the Papiermark);
 	// the Reichsmark (1924) replaced it at 10¹² by way of the Rentenmark of 15 November 1923.
 	link('X-DEG', 'X-DEP', '1914-08', 1, 'B', {
@@ -1208,6 +1208,177 @@ export const LINEAGE: LineageLink[] = [
 	// dollar at par on 12 June 1967 (Malaysia's is primary: the union's price proxy is Malaysia).
 	link('X-TWL', 'TWD', '1949-06-15', 40000, 'B', WIKI('New Taiwan dollar')),
 	link('X-CNR', 'CNY', '1955', 10000, 'B', WIKI('Renminbi')),
+	// R-024: more changeovers from the Bundesbank's metadata. Links from a currency still in use mark
+	// the changeover; Lineage.fixedPath ignores them.
+	{
+		...link('X-ICP', 'X-SVP', '1955-09-30', 1, 'B', {
+			...OFFICIAL(
+				'X-ICP → X-SVP',
+				book('bundesbank-metadata', 264, '1 Indochinese piastre = 1 Vietnamese piastre'),
+				264
+			),
+			note: 'South Vietnam’s own notes from 30 September 1955. Vietnam was the piastre’s main economy, so this is the line a piastre follows.'
+		}),
+		primary: true
+	},
+	link('X-ICP', 'X-LRK', '1955-05-05', 1, 'B', {
+		...OFFICIAL(
+			'X-ICP → X-LRK',
+			book('bundesbank-metadata', 140, '1 Indochinese piastre = 1 kip'),
+			140
+		)
+	}),
+	link('X-BCF', 'RWF', '1964-04-24', 1, 'B', {
+		...OFFICIAL(
+			'X-BCF → RWF',
+			book('bundesbank-metadata', 203, '1 Congo franc = 1 Rwanda and Burundi franc'),
+			203
+		),
+		note: 'By way of the Rwanda and Burundi franc of 1960–1964, which replaced the Congo franc at par; the Rwanda franc took it at par in 1964'
+	}),
+	link('X-BCF', 'BIF', '1964-05-19', 1, 'B', {
+		...OFFICIAL(
+			'X-BCF → BIF',
+			book('bundesbank-metadata', 41, '1 Rwanda and Burundi franc = 1 Burundi franc'),
+			41
+		),
+		note: 'By way of the Rwanda and Burundi franc of 1960–1964, which replaced the Congo franc at par; the Burundi franc took it at par in 1964'
+	}),
+	link('X-EAS', 'SOS', '1961-03-06', 1, 'B', {
+		...OFFICIAL(
+			'X-EAS → SOS',
+			book('bundesbank-metadata', 223, '1 East African shilling or 1 somalo = 1 Somali shilling'),
+			223
+		),
+		note: 'The Somali shilling replaced the East African shilling in the north and the somalo in the south, both at par'
+	}),
+	link('EGP', 'SDP', '1957-04-08', 1, 'B', {
+		...OFFICIAL(
+			'EGP → SDP',
+			book('bundesbank-metadata', 229, '1 Egyptian pound = 1 Sudanese pound'),
+			229
+		)
+	}),
+	link('ESP', 'GQE', '1975-09-29', 1, 'B', {
+		...OFFICIAL(
+			'ESP → GQE',
+			book('bundesbank-metadata', 79, '1 Equatorial Guinean peseta = 1 ekuele'),
+			79
+		),
+		note: 'By way of the Equatorial Guinean peseta of 1969, issued at par with the Spanish peseta'
+	}),
+	link('ANG', 'AWG', '1986-01-01', 1, 'B', {
+		...OFFICIAL(
+			'ANG → AWG',
+			book('bundesbank-metadata', 15, '1 Netherlands Antillean guilder = 1 Aruban florin'),
+			15
+		)
+	}),
+	link('AUD', 'PGK', '1975-04-19', 1, 'B', {
+		...OFFICIAL('AUD → PGK', book('bundesbank-metadata', 189, '1 Australian dollar = 1 kina'), 189)
+	}),
+	link('AUD', 'SBD', '1977-10-24', 1, 'B', {
+		...OFFICIAL(
+			'AUD → SBD',
+			book('bundesbank-metadata', 222, '1 Australian dollar = 1 Solomon Islands dollar'),
+			222
+		)
+	}),
+	link('INR', 'BTN', '1974-06-01', 1, 'B', {
+		...OFFICIAL('INR → BTN', book('bundesbank-metadata', 31, '1 Indian rupee = 1 ngultrum'), 31)
+	}),
+	link('JMD', 'KYD', '1972-05-01', 1, 'B', {
+		...OFFICIAL(
+			'JMD → KYD',
+			book('bundesbank-metadata', 47, '1 Jamaican dollar = 1 Cayman Islands dollar'),
+			47
+		)
+	}),
+	link('XOF', 'MRO', '1973-06-29', 5, 'B', {
+		...OFFICIAL('XOF → MRO', book('bundesbank-metadata', 160, '5 CFA francs = 1 ouguiya'), 160)
+	}),
+	// R-024: changeovers the Bundesbank's metadata on its exchange-rate statistics records.
+	link('X-CNU', 'X-CNG', '1948-08-19', 3e6, 'B', {
+		...OFFICIAL(
+			'X-CNU → X-CNG',
+			book('bundesbank-metadata', 53, '3 million Chinese dollar / yuan = 1 gold yuan'),
+			53
+		),
+		note: 'The gold yuan replaced the fabi at 3 million to one; it was itself worthless within a year'
+	}),
+	link('X-CNG', 'X-CNR', '1949-06-05', 100_000, 'B', {
+		...OFFICIAL(
+			'X-CNG → X-CNR',
+			book(
+				'bundesbank-metadata',
+				53,
+				'5 June 1949: Introduction of the jen min pi; conversion rate: 100,000 gold yuan = 1 jen min pi'
+			),
+			53
+		),
+		note: 'The People’s Government redeemed gold yuan at 100,000 to the renminbi'
+	}),
+	link('X-NIG', 'X-IDP', '1951-10-03', 1, 'B', {
+		...OFFICIAL(
+			'X-NIG → X-IDP',
+			book(
+				'bundesbank-metadata',
+				115,
+				'3 October 1951: Introduction of the Indonesian rupiah; conversion rate: 1 Indonesian guilder = 1 Indonesian rupiah'
+			),
+			115
+		),
+		note: 'By way of the Indonesian guilder of 1949–1951, which carried on the Netherlands Indies guilder'
+	}),
+	link('X-SVP', 'X-VNL', '1975-09-22', 500, 'B', {
+		...OFFICIAL(
+			'X-SVP → X-VNL',
+			book('bundesbank-metadata', 264, '500 Vietnamese piastre = 1 South Vietnamese dong'),
+			264
+		),
+		note: 'The liberation đồng replaced South Vietnam’s piastre at 500 to one'
+	}),
+	link('X-VNL', 'VNN', '1978-05-03', 0.8, 'B', {
+		...OFFICIAL(
+			'X-VNL → VNN',
+			book('bundesbank-metadata', 264, '0.80 South Vietnamese dong = 1 dong (new)'),
+			264
+		),
+		note: 'The unified đồng took 0.80 liberation đồng, or one North Vietnamese đồng'
+	}),
+	link('X-LRK', 'X-LAL', '1976-06-15', 20, 'B', {
+		...OFFICIAL(
+			'X-LRK → X-LAL',
+			book('bundesbank-metadata', 140, '20 kip = 1 kip de libération'),
+			140
+		),
+		informational: true,
+		note: 'Each person could exchange at most 100,000 royal kip and each business a million; the rest went on deposit in state banks (Wikipedia, “Lao kip”)'
+	}),
+	link('X-LAL', 'LAK', '1979-12-10', 100, 'B', {
+		...OFFICIAL(
+			'X-LAL → LAK',
+			book('bundesbank-metadata', 140, '100 kip de libération = 1 kip'),
+			140
+		)
+	}),
+	link('X-ROU', 'ROL', '1952-01-28', 20, 'C', {
+		...OFFICIAL(
+			'X-ROU → ROL',
+			book(
+				'bundesbank-metadata',
+				199,
+				'conversion rate for debt relationships: generally 20 lei (old) = 1 leu (new)'
+			),
+			199
+		),
+		note: 'Debts were converted at 20 old lei to 1 new (used here); cash and deposits on a graduated scale from 20 to 400 old lei to 1 new'
+	}),
+	link('X-LUR', 'X-DER', '1941-01-20', 10, 'B', {
+		...WIKI('Luxembourg franc'),
+		informational: true,
+		note: 'Under German occupation the franc was set at 10 to the Reichsmark in July 1940; on 20 January 1941 the Reichsmark became the only legal tender and the franc was abolished. It returned in 1944 at par with the Belgian franc.'
+	}),
 	link('X-IDP', 'IDR', '1965-12-13', 1000, 'B', WIKI('Indonesian rupiah')),
 	{ ...link('X-XMB', 'MYR', '1967-06-12', 1, 'B', WIKI('Malaysian ringgit')), primary: true },
 	link('X-XMB', 'SGD', '1967-06-12', 1, 'B', WIKI('Singapore dollar')),
