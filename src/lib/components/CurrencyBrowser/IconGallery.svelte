@@ -20,6 +20,8 @@
 	/** The primary icon is the first picture; the sprite holds a small copy of it. */
 	const inSprite = $derived(index === 0 && !!c.icon);
 	const src = $derived(shown && pictureSrc(shown, credits, 900));
+	/** A sharper copy, fetched once the picture is zoomed. */
+	const big = $derived(shown && pictureSrc(shown, credits, 2000));
 	/** "Swiss Franc, 2 of 5". */
 	const caption = $derived(
 		images.length > 1
@@ -36,14 +38,259 @@
 		index = Math.min(images.length - 1, Math.max(0, at + by));
 	}
 	function onkeydown(e: KeyboardEvent) {
-		if (images.length < 2 || e.altKey || e.ctrlKey || e.metaKey) return;
-		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-		step(e.key === 'ArrowLeft' ? -1 : 1);
+		if (e.altKey || e.ctrlKey || e.metaKey) return;
+		if (e.key === '+' || e.key === '=') zoomBy(1.5);
+		else if (e.key === '-') zoomBy(1 / 1.5);
+		else if (e.key === '0') reset();
+		else if (images.length > 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight'))
+			step(e.key === 'ArrowLeft' ? -1 : 1);
+		else return;
 		e.preventDefault();
 	}
 	$effect(() => {
 		void src;
 		failed = false;
+		bigFailed = false;
+		sharp = false;
+	});
+
+	/*
+	 * Zoom and swipe, on the picture only, never the page (the stage takes every touch itself):
+	 * pinch, Ctrl and the wheel (a touchpad's pinch), a double tap or click, or + and −; zoomed,
+	 * a drag moves it. Unzoomed, a drag or a touchpad's sideways swipe brings the next or the
+	 * previous picture.
+	 */
+	const MAX_ZOOM = 8;
+	let stage: HTMLElement | undefined = $state();
+	let pic: HTMLImageElement | undefined = $state();
+	let zoom = $state(1);
+	/** The picture's offset from the middle of the stage, in pixels. */
+	let x = $state(0);
+	let y = $state(0);
+	/** How far the picture has been dragged sideways toward another. */
+	let slide = $state(0);
+	/** Eased into place, after a gesture rather than during one. */
+	let easing = $state(false);
+	let sharp = $state(false);
+	let bigFailed = $state(false);
+	const shownSrc = $derived(sharp && big && !bigFailed ? big : src);
+	const zoomable = $derived(!!src && !failed);
+
+	$effect(() => {
+		if (zoom > 1.3) sharp = true;
+	});
+	// Another picture starts whole.
+	$effect.pre(() => {
+		void at;
+		zoom = 1;
+		x = y = slide = 0;
+	});
+
+	function reset() {
+		easing = true;
+		zoom = 1;
+		x = y = 0;
+	}
+	/** The picture's size unzoomed, fitted in the stage. */
+	function fitted() {
+		const w = pic?.clientWidth ?? 0;
+		const h = pic?.clientHeight ?? 0;
+		const nw = pic?.naturalWidth || w;
+		const nh = pic?.naturalHeight || h;
+		const r = nw && nh ? Math.min(w / nw, h / nh) : 1;
+		return { w: nw * r, h: nh * r };
+	}
+	/** Never zoomed out past whole, nor moved further than the picture's edges reach. */
+	function clamp() {
+		if (zoom <= 1) {
+			zoom = 1;
+			x = y = 0;
+			return;
+		}
+		const f = fitted();
+		const mx = Math.max(0, (zoom * f.w - (stage?.clientWidth ?? 0)) / 2);
+		const my = Math.max(0, (zoom * f.h - (stage?.clientHeight ?? 0)) / 2);
+		x = Math.min(mx, Math.max(-mx, x));
+		y = Math.min(my, Math.max(-my, y));
+	}
+	/** Relative to the stage's middle. */
+	function local(cx: number, cy: number) {
+		const r = stage!.getBoundingClientRect();
+		return { px: cx - r.left - r.width / 2, py: cy - r.top - r.height / 2 };
+	}
+	/** To `z`, keeping the point under (cx, cy) where it is. */
+	function zoomAt(z: number, cx: number, cy: number) {
+		if (!stage || !zoomable) return;
+		z = Math.min(MAX_ZOOM, Math.max(1, z));
+		const { px, py } = local(cx, cy);
+		x = px - ((px - x) * z) / zoom;
+		y = py - ((py - y) * z) / zoom;
+		zoom = z;
+		clamp();
+	}
+	function zoomBy(f: number) {
+		if (!stage) return;
+		const r = stage.getBoundingClientRect();
+		easing = true;
+		zoomAt(zoom * f, r.left + r.width / 2, r.top + r.height / 2);
+	}
+
+	type Point = { x: number; y: number };
+	// The fingers down on the stage; nothing shown depends on them.
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
+	const pointers = new Map<number, Point>();
+	type Start = { x: number; y: number; zoom: number; tx: number; ty: number; d: number };
+	let start: Start | undefined;
+	let mode: 'none' | 'swipe' | 'pan' | 'pinch' = 'none';
+	let moved = false;
+	let lastTap = { t: 0, x: 0, y: 0 };
+	let downAt = 0;
+
+	const spread = ([a, b]: Point[]) => (a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0);
+	function begin() {
+		const ps = [...pointers.values()];
+		const mx = ps.reduce((a, p) => a + p.x, 0) / ps.length;
+		const my = ps.reduce((a, p) => a + p.y, 0) / ps.length;
+		const d = spread(ps);
+		start = { x: mx, y: my, zoom, tx: x, ty: y, d };
+	}
+	function onpointerdown(e: PointerEvent) {
+		if (e.pointerType === 'mouse' && e.button !== 0) return;
+		stage?.setPointerCapture(e.pointerId);
+		pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+		easing = false;
+		if (pointers.size === 1) {
+			moved = false;
+			downAt = e.timeStamp;
+			mode = zoom > 1 ? 'pan' : 'swipe';
+		} else {
+			mode = zoomable ? 'pinch' : 'none';
+			slide = 0;
+		}
+		begin();
+	}
+	function onpointermove(e: PointerEvent) {
+		if (!pointers.has(e.pointerId) || !start) return;
+		pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+		const ps = [...pointers.values()];
+		const mx = ps.reduce((a, p) => a + p.x, 0) / ps.length;
+		const my = ps.reduce((a, p) => a + p.y, 0) / ps.length;
+		const dx = mx - start.x;
+		const dy = my - start.y;
+		if (Math.hypot(dx, dy) > 6) moved = true;
+		if (mode === 'pinch' && ps.length > 1 && start.d > 0) {
+			const d = spread(ps);
+			const z = Math.min(MAX_ZOOM, Math.max(1, (start.zoom * d) / start.d));
+			// The point that was under the fingers' middle stays under it.
+			const a = local(start.x, start.y);
+			const b = local(mx, my);
+			x = b.px - ((a.px - start.tx) * z) / start.zoom;
+			y = b.py - ((a.py - start.ty) * z) / start.zoom;
+			zoom = z;
+			clamp();
+		} else if (mode === 'pan') {
+			x = start.tx + dx;
+			y = start.ty + dy;
+			clamp();
+		} else if (mode === 'swipe') {
+			// Resisting past the first and the last.
+			const end = (dx > 0 && at === 0) || (dx < 0 && at === images.length - 1);
+			slide = end ? dx / 3 : dx;
+		}
+	}
+	function onpointerup(e: PointerEvent) {
+		if (!pointers.delete(e.pointerId)) return;
+		if (pointers.size > 0) {
+			// One finger left after a pinch: it moves the picture, if zoomed.
+			mode = zoom > 1 ? 'pan' : 'none';
+			begin();
+			return;
+		}
+		easing = true;
+		if (mode === 'swipe' && moved) {
+			const w = stage?.clientWidth ?? 0;
+			if (Math.abs(slide) > Math.min(80, w / 6)) {
+				const before = at;
+				step(slide < 0 ? 1 : -1);
+				if (at !== before) easing = false;
+			}
+		}
+		slide = 0;
+		if (!moved && e.type === 'pointerup' && e.timeStamp - downAt < 350) tap(e);
+		mode = 'none';
+		start = undefined;
+	}
+	/** Two taps or clicks in quick succession: zoom in there, or back out. */
+	function tap(e: PointerEvent) {
+		const near = Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30;
+		if (near && e.timeStamp - lastTap.t < 350) {
+			lastTap = { t: 0, x: 0, y: 0 };
+			easing = true;
+			if (zoom > 1) reset();
+			else zoomAt(2.5, e.clientX, e.clientY);
+		} else lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
+	}
+
+	/** A touchpad's sideways swipe, added up until it is far enough to change the picture. */
+	let swept = 0;
+	let sweepDone = false;
+	let sweepTimer: ReturnType<typeof setTimeout> | undefined;
+	function onwheel(e: WheelEvent) {
+		const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+		const dx = e.deltaX * unit;
+		const dy = e.deltaY * unit;
+		if (e.ctrlKey || e.metaKey) {
+			// Ctrl and the wheel, and a touchpad's pinch, which browsers report as such.
+			e.preventDefault();
+			easing = false;
+			zoomAt(zoom * Math.exp(-Math.max(-0.5, Math.min(0.5, dy * 0.01))), e.clientX, e.clientY);
+		} else if (zoom > 1) {
+			e.preventDefault();
+			easing = false;
+			x -= dx;
+			y -= dy;
+			clamp();
+		} else if (images.length > 1 && Math.abs(dx) > Math.abs(dy)) {
+			// Also keeps the browser from taking it as Back or Forward.
+			e.preventDefault();
+			clearTimeout(sweepTimer);
+			sweepTimer = setTimeout(() => {
+				swept = 0;
+				sweepDone = false;
+			}, 200);
+			if (sweepDone) return;
+			swept += dx;
+			if (Math.abs(swept) > 60) {
+				step(swept > 0 ? 1 : -1);
+				sweepDone = true;
+			}
+		}
+	}
+	// Safari's own pinch events, on a Mac's touchpad: the page's zoom is held off, and the
+	// picture zooms instead. On a touch screen, the pointers do it.
+	let gestureFrom = 1;
+	function ongesture(e: Event) {
+		e.preventDefault();
+		const g = e as Event & { scale: number; clientX: number; clientY: number };
+		if (e.type === 'gesturestart') gestureFrom = zoom;
+		else if (pointers.size < 2) zoomAt(gestureFrom * g.scale, g.clientX, g.clientY);
+	}
+	$effect(() => {
+		const s = stage;
+		if (!s) return;
+		// Not passive, to stop the page zooming or going back.
+		s.addEventListener('wheel', onwheel, { passive: false });
+		s.addEventListener('gesturestart', ongesture);
+		s.addEventListener('gesturechange', ongesture);
+		const fit = new ResizeObserver(() => clamp());
+		fit.observe(s);
+		return () => {
+			s.removeEventListener('wheel', onwheel);
+			s.removeEventListener('gesturestart', ongesture);
+			s.removeEventListener('gesturechange', ongesture);
+			fit.disconnect();
+			clearTimeout(sweepTimer);
+		};
 	});
 </script>
 
@@ -53,25 +300,61 @@
 		     that never moves when one is chosen; then the credit, in a space of its own. -->
 		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<figure {onkeydown}>
+			<!-- svelte-ignore a11y_no_static_element_interactions (the keys and buttons do the same) -->
 			<div
+				bind:this={stage}
 				class="stage"
 				class:flag={shown.kind === 'flag' || shown.kind === 'era-flag'}
+				class:zoomed={zoom > 1}
+				class:swipes={images.length > 1}
+				data-zoom={zoom}
 				aria-live="polite"
+				{onpointerdown}
+				{onpointermove}
+				{onpointerup}
+				onpointercancel={onpointerup}
 			>
-				{#if src && !failed}
-					<img {src} alt={shown.alt} onerror={() => (failed = true)} />
-				{:else if inSprite && c.icon}
-					<!-- Offline, or the single-file build: the sprite's small picture, enlarged. -->
-					<span
-						class="cell"
-						role="img"
-						aria-label={shown.alt}
-						style:background-image="url({SPRITE_URL})"
-						style:background-size={cellBackground(c.icon.cell).size}
-						style:background-position={cellBackground(c.icon.cell).position}
-					></span>
-				{:else}
-					<p class="missing">{shown.alt}</p>
+				<div
+					class="pane"
+					class:easing
+					style:transform="translate({x + slide}px, {y}px) scale({zoom})"
+				>
+					{#if src && !failed}
+						<img
+							bind:this={pic}
+							src={shownSrc}
+							alt={shown.alt}
+							draggable="false"
+							onload={() => clamp()}
+							onerror={() => (shownSrc === src ? (failed = true) : (bigFailed = true))}
+						/>
+					{:else if inSprite && c.icon}
+						<!-- Offline, or the single-file build: the sprite's small picture, enlarged. -->
+						<span
+							class="cell"
+							role="img"
+							aria-label={shown.alt}
+							style:background-image="url({SPRITE_URL})"
+							style:background-size={cellBackground(c.icon.cell).size}
+							style:background-position={cellBackground(c.icon.cell).position}
+						></span>
+					{:else}
+						<p class="missing">{shown.alt}</p>
+					{/if}
+				</div>
+				{#if zoom > 1}
+					<button
+						type="button"
+						class="unzoom"
+						aria-label="Reset zoom"
+						title="Reset zoom (0)"
+						onpointerdown={(e) => e.stopPropagation()}
+						onclick={reset}
+					>
+						<svg viewBox="0 0 16 16" aria-hidden="true">
+							<circle cx="7" cy="7" r="4.2" /><path d="M10.2 10.2 13.5 13.5M5 7h4" />
+						</svg>
+					</button>
 				{/if}
 			</div>
 			{#if images.length > 1}
@@ -158,7 +441,68 @@
 		padding: 1rem;
 		background: var(--surface-2);
 	}
+	.stage {
+		position: relative;
+		overflow: hidden;
+		/* Every touch is the picture's: no scrolling, and no zooming the page. */
+		touch-action: none;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.swipes,
+	.zoomed {
+		cursor: grab;
+	}
+	.swipes:active,
+	.zoomed:active {
+		cursor: grabbing;
+	}
+	.pane {
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		place-items: center;
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		transform-origin: center;
+		will-change: transform;
+	}
+	.easing {
+		transition: transform 0.2s ease-out;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.easing {
+			transition: none;
+		}
+	}
+	.unzoom {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.5rem;
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		border: 1.5px solid var(--border);
+		border-radius: 50%;
+		background: var(--surface);
+		color: var(--text);
+		cursor: pointer;
+	}
+	.unzoom:hover {
+		border-color: var(--accent);
+	}
+	.unzoom svg {
+		width: 1.2rem;
+		height: 1.2rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+	}
 	.stage img {
+		-webkit-user-drag: none;
 		display: block;
 		width: 100%;
 		height: 100%;

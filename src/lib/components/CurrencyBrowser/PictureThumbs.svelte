@@ -25,14 +25,10 @@
 
 	$effect(() => loadFlags(images, credits));
 
-	// Chosen otherwise (arrows, keys): brought into view if it isn't. By hand, not
-	// scrollIntoView, which would also scroll whatever holds the list.
-	$effect(() => {
+	// Chosen otherwise (arrows, keys, or before the list was shown): brought into view if it
+	// isn't. By hand, not scrollIntoView, which would also scroll whatever holds the list.
+	function reveal() {
 		const b = list?.children[index] as HTMLElement | undefined;
-		if (tapped) {
-			tapped = false;
-			return;
-		}
 		if (!list || !b) return;
 		const pad = 4;
 		if (layout === 'row') {
@@ -44,6 +40,19 @@
 			else if (b.offsetTop + b.offsetHeight > list.scrollTop + list.clientHeight)
 				list.scrollTop = b.offsetTop + b.offsetHeight - list.clientHeight + pad;
 		}
+	}
+	$effect(() => {
+		void index;
+		if (tapped) tapped = false;
+		else reveal();
+	});
+	// In a dialog just opening, the list has no size yet when the effect runs: measured then,
+	// every thumbnail looks in view. Again once it is laid out, and whenever it changes size.
+	$effect(() => {
+		if (!list) return;
+		const o = new ResizeObserver(() => reveal());
+		o.observe(list);
+		return () => o.disconnect();
 	});
 </script>
 

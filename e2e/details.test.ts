@@ -69,6 +69,78 @@ test('the lightbox keeps its pictures in a row under the one shown, which stays 
 	expect(await at()).toEqual(before);
 });
 
+test('the lightbox opens with the picture chosen inline in view in its row', async ({ page }) => {
+	const dialog = await details(page, 'RUB', /^Details of Russian Ruble/);
+	const column = dialog.locator('.viewer .thumbs').getByRole('button');
+	const last = (await column.count()) - 1;
+	await column.nth(last).evaluate((b: HTMLElement) => b.click());
+	await dialog.locator('.viewer .large').click();
+	const strip = page.getByRole('dialog', { name: 'Pictures' }).getByRole('group', {
+		name: 'Pictures'
+	});
+	const thumb = strip.getByRole('button').nth(last);
+	await expect(thumb).toHaveAttribute('aria-pressed', 'true');
+	await expect
+		.poll(async () => {
+			const [s, t] = [(await strip.boundingBox())!, (await thumb.boundingBox())!];
+			return t.x >= s.x - 0.5 && t.x + t.width <= s.x + s.width + 0.5;
+		})
+		.toBe(true);
+});
+
+test('the lightbox swipes between pictures, and zooms by pinch, wheel and double tap', async ({
+	page
+}) => {
+	const dialog = await details(page, 'RUB', /^Details of Russian Ruble/);
+	await dialog.locator('.viewer .large').click();
+	const gallery = page.getByRole('dialog', { name: 'Pictures' });
+	const stage = gallery.locator('.stage');
+	const note = page.locator('#gallery-note');
+	await expect(note).toHaveText(/1 of \d+/);
+	await expect(stage.locator('img')).toHaveJSProperty('complete', true);
+	const box = (await stage.boundingBox())!;
+	const [cx, cy] = [box.x + box.width / 2, box.y + box.height / 2];
+	const drag = async (dx: number) => {
+		await page.mouse.move(cx, cy);
+		await page.mouse.down();
+		await page.mouse.move(cx + dx / 2, cy, { steps: 4 });
+		await page.mouse.move(cx + dx, cy, { steps: 4 });
+		await page.mouse.up();
+	};
+	// A drag to the left brings the next; a short one, nothing.
+	await drag(-box.width / 3);
+	await expect(note).toHaveText(/2 of \d+/);
+	await drag(box.width / 3);
+	await expect(note).toHaveText(/1 of \d+/);
+	await drag(-10);
+	await expect(note).toHaveText(/1 of \d+/);
+
+	const zoom = () => stage.evaluate((e) => Number((e as HTMLElement).dataset.zoom));
+	// Ctrl and the wheel (a touchpad's pinch) zooms the picture, not the page.
+	await page.mouse.move(cx, cy);
+	await page.keyboard.down('Control');
+	await page.mouse.wheel(0, -100);
+	await page.keyboard.up('Control');
+	await expect.poll(zoom).toBeGreaterThan(1);
+	expect(await page.evaluate(() => visualViewport?.scale ?? 1)).toBe(1);
+	// Zoomed, a drag moves the picture instead of changing it.
+	await drag(-box.width / 3);
+	await expect(note).toHaveText(/1 of \d+/);
+	await gallery.getByRole('button', { name: 'Reset zoom' }).click();
+	await expect.poll(zoom).toBe(1);
+	// A double click zooms in, and another back out.
+	await page.mouse.dblclick(cx, cy);
+	await expect.poll(zoom).toBeGreaterThan(1);
+	await page.mouse.dblclick(cx, cy);
+	await expect.poll(zoom).toBe(1);
+	// The keys zoom too; another picture starts unzoomed.
+	await gallery.getByRole('button', { name: 'Next picture' }).focus();
+	await page.keyboard.press('+');
+	await expect.poll(zoom).toBeGreaterThan(1);
+	await page.keyboard.press('ArrowRight');
+	await expect.poll(zoom).toBe(1);
+});
+
 test('fractions are drawn as fractions, a run-together mixed number apart', async ({ page }) => {
 	const dialog = await details(page, 'KHR', /^Details of Cambodian Riel/);
 	const frac = dialog.locator('.frac').filter({ hasText: '10' }).first();
