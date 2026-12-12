@@ -2823,3 +2823,22 @@ describe('golden: the Egyptian piastre before the pound (R-024, 2026-12-11)', ()
 		expect(run(1, 'X-EGQ', 1860, 'GBP', 1860, 'cti').ok).toBe(false);
 	});
 });
+
+describe('golden: the Canadian pound, Halifax currency (R-024, 2026-12-11)', () => {
+	it('converts at Clio Infra’s yearly rate to sterling and links to the dollar in 1858 at $4', () => {
+		for (const [year, perPound] of [
+			[1770, 1.0776],
+			[1812, 0.8682],
+			[1850, 1.2377]
+		] as const) {
+			const r = run(perPound, 'X-CAP', year, 'GBP', year, 'cti');
+			near(amount(r), 1, 1e-3);
+			expect(r).toMatchObject({ ok: true, tier: 'C' });
+		}
+		// 1794 is missing in Clio Infra: interpolated, E.
+		expect(run(1, 'X-CAP', 1794, 'GBP', 1794, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		const l = history.lineage.find((x) => x.from === 'X-CAP' && x.to === 'CAD')!;
+		expect(l).toMatchObject({ ratio: 0.25, date: '1858' });
+		expect(run(1, 'X-CAP', 1761, 'GBP', 1761, 'cti').ok).toBe(false);
+	});
+});

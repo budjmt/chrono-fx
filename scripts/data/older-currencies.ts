@@ -1113,6 +1113,39 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'VUV', date: '1981', ratio: 1, article: 'New Hebrides franc' }]
 	},
 	{
+		// Halifax currency, a unit of account for foreign coins at fixed ratings; its rates to sterling
+		// are Clio Infra's, as anchors (sources/ancient.ts, R-024).
+		id: 'X-CAP',
+		name: 'Canadian pound',
+		aliases: [
+			'Halifax currency',
+			'pound currency',
+			'Lower Canada',
+			'Upper Canada',
+			'Quebec',
+			'Canada'
+		],
+		symbol: '£',
+		issuers: ['CA'],
+		region: 'americas',
+		years: [1760, 1857],
+		economy: 'CA',
+		cite: wiki(
+			'Canadian pound',
+			'from the British conquest of New France until its replacement by the Canadian dollar in 1858'
+		),
+		lsd: 'It was subdivided into 20 shillings (s), each of 12 pence (d).',
+		successors: [
+			{
+				to: 'CAD',
+				date: '1858',
+				ratio: 0.25,
+				article: 'Canadian pound',
+				note: 'At five shillings Halifax currency to the dollar, as the act of 1851 set it'
+			}
+		]
+	},
+	{
 		id: 'X-NFD',
 		name: 'Newfoundland dollar',
 		aliases: ['Newfoundland', 'Canada'],

@@ -730,6 +730,13 @@ złoty's own rates (400 to the dollar from 1947, unverified), the exact day wind
 unit" until it became the official one in 1885). Joined to EGP in 1885 at 100, B. Rates 1869–84 from Clio Infra's
 rates to the pound (pounds of 100 piastres, ×100), C. Open: rates for 1834–68 and 1882–83.
 
+**Canadian pound added 2026-12-11 by Claude Code** (commit `R-024: …`): `X-CAP`, Halifax currency, 1760–1857, from
+Wikipedia's "Canadian pound" (from the conquest of New France "until its replacement by the Canadian dollar in
+1858"; 20 shillings of 12 pence). Rates 1762–1857 from Clio Infra's rates to the pound, as anchors against sterling,
+C (1.111 at the Halifax rating; 1.217 from the sovereign's rating of 1842). Joined to CAD in 1858 at $4, B. Open:
+1760–61; the York and Quebec ratings used alongside the Halifax one until 1777; Jamaica's currency pound before
+1840, which Clio also has (1675–1840) but which needs a source for its dates.
+
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50
   (400) and North Korea's won before 1959 (120). For each: years of use, lineage links with ratios, and annual rates.

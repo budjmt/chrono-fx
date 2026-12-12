@@ -797,7 +797,13 @@ those left out. They are taken to the dollar with the pound's own rate, so a con
 - **Egypt 1869–84 (2026-12-11, R-024):** pounds of 100 piastres, 0.954–0.973 per pound (the sovereign was rated at 97.5
   piastres in 1839). Used for the new Egyptian piastre (`X-EGQ`, 1834–1884), multiplied by 100, at C; the piastre is joined
   to the Egyptian pound, the official unit from 1885, at 100. Clio has nothing for 1882–83 or before 1869.
-- **Not used yet, with reasons:** Denmark 1814–18 (19.7 to 30.7 rigsbankdaler a pound, against 10.0 in 1819: the notes'
+- **Canada 1762–1857 (2026-12-11, R-024):** Canadian pounds (Halifax currency) per pound sterling: about 1.11 at the Halifax
+  rating (5 shillings currency to the Spanish dollar, 1.111), 0.87–0.95 in 1811–14, during the War of 1812, then about 1.22
+  from 1821 (the sovereign rated at £1 4s 4d currency, 1.217, in 1842). Used for the new Canadian pound (`X-CAP`,
+  1760–1857) as anchors against the pound, like Ireland's, at C; 1764–65 and 1794, which Clio lacks, are interpolated (E).
+  Joined to the Canadian dollar in 1858 at $4 (a dollar was 5 shillings currency).
+- **Not used yet, with reasons:** Jamaica 1675–1840 (1.07–1.4, then 1.63–1.71 currency pounds a pound sterling: Wikipedia's
+  "Jamaican pound" covers only the pound of 1840, equal to sterling, so the older unit has no quotable dates); Denmark 1814–18 (19.7 to 30.7 rigsbankdaler a pound, against 10.0 in 1819: the notes'
   depreciation after the bankruptcy of 1813, unchecked); Switzerland 1842–51 (10.9 a pound, a cantonal unit of about
   2.3 French francs, not named); Spain 1801–67 (6.1–7.3 pesos to 1846, 4.8–5.2 after: the unit changes in 1847); Russia
   1763–1838 (assignats from 1769, which the catalog doesn't separate from silver roubles); India 1819–34 (sicca or Company

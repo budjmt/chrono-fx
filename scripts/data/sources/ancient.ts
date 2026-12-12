@@ -1375,26 +1375,50 @@ export const IRISH_POUND = wiki('Irish pound', [
 	'in 1826 the Irish pound was merged with the pound sterling.'
 ]);
 const IRISH_PAR = 13 / 12;
-/** Clio Infra's Irish pounds per pound sterling, each year of the Irish pound (R-072). */
-async function irishExchange(): Promise<AncientAnchor[]> {
-	const ie = (await clioPoundFx()).get('IE');
+/**
+ * Clio Infra's units per pound sterling for an area, each year it has from `from` to `to`, as
+ * anchors against the pound (whose dollar rate starts in 1789). Years it lacks are interpolated (E).
+ */
+async function poundExchange(
+	area: string,
+	[from, to]: [number, number],
+	note: (value: number) => string
+): Promise<AncientAnchor[]> {
+	const rates = (await clioPoundFx()).get(area);
 	const anchors: AncientAnchor[] = [];
-	for (let year = 1701; year <= 1825; year++) {
-		const value = ie?.get(year);
-		if (!value) throw new Error(`Clio Infra: no Irish exchange for ${year}`);
-		// The Irish pound's own value against its par: fewer Irish pounds to sterling is stronger.
-		const off = (IRISH_PAR / value - 1) * 100;
-		anchors.push({
-			year,
-			span: 0,
-			value,
-			tier: 'C',
-			source: 'clio-gbp',
-			note: `The exchange between Dublin and London: ${value.toFixed(3)} Irish pounds to the pound sterling, so the Irish pound stood ${Math.abs(off).toFixed(1)}% ${off < 0 ? 'below' : 'above'} its legal par of 13 to 12, 1.083 (Clio Infra’s rates to the pound). ${citeText(IRISH_POUND)}`
-		});
+	for (let year = from; year <= to; year++) {
+		const value = rates?.get(year);
+		if (!value) continue;
+		anchors.push({ year, span: 0, value, tier: 'C', source: 'clio-gbp', note: note(value) });
 	}
+	if (anchors[0]?.year !== from || anchors.at(-1)?.year !== to)
+		throw new Error(`Clio Infra: ${area} doesn't cover ${from}–${to}`);
 	return anchors;
 }
+/** The Irish pound's exchange on London, every year of it (R-072). */
+const irishExchange = () =>
+	poundExchange('IE', [1701, 1825], (value) => {
+		// The Irish pound's own value against its par: fewer Irish pounds to sterling is stronger.
+		const off = (IRISH_PAR / value - 1) * 100;
+		return `The exchange between Dublin and London: ${value.toFixed(3)} Irish pounds to the pound sterling, so the Irish pound stood ${Math.abs(off).toFixed(1)}% ${off < 0 ? 'below' : 'above'} its legal par of 13 to 12, 1.083 (Clio Infra’s rates to the pound). ${citeText(IRISH_POUND)}`;
+	});
+
+export const CANADIAN_POUND = wiki('Canadian pound', [
+	'which set the value of one Spanish dollar equal to five shillings "Halifax currency"',
+	'The Halifax rating set an effective exchange rate between the British pound sterling and Canadian pound currency at 9:10 (£100 GBP = £111.11 Canadian)',
+	'The only gold coins specifically given a rating were British sovereigns (1/4/4)'
+]);
+/**
+ * The Canadian pound (Halifax currency) against sterling, 1762–1857: about 1.111 at the Halifax
+ * rating, about 1.22 once the sovereign was rated at £1 4s 4d currency in 1842 (R-024).
+ */
+const canadianExchange = () =>
+	poundExchange(
+		'CA',
+		[1762, 1857],
+		(value) =>
+			`${value.toFixed(3)} Canadian pounds (currency) to the pound sterling (Clio Infra’s rates to the pound). The Halifax rating, 5 shillings currency to the Spanish dollar, made it 1.111; the rating of 1842, the sovereign at £1 4s 4d currency, 1.217. ${citeText(CANADIAN_POUND)}`
+	);
 
 /** The denarius's, wheat's and wages' ancient points (the last two from Harper's sheets). */
 export async function ancientSeries(): Promise<AncientSeries[]> {
@@ -1402,6 +1426,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 	const florence = await florenceGoldRatios();
 	const venice = await venetianLiraSilver();
 	const irish = await irishExchange();
+	const canadian = await canadianExchange();
 	const byYear = (a: AncientAnchor, b: AncientAnchor) => a.year - b.year;
 	return [
 		...ANCIENT_FX.map((s) =>
@@ -1413,7 +1438,9 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 						? { ...s, anchors: [...s.anchors, ...venice].sort(byYear) }
 						: s.id === 'X-IEO'
 							? { ...s, anchors: irish }
-							: s
+							: s.id === 'X-CAP'
+								? { ...s, anchors: canadian }
+								: s
 		),
 		await florentineLiraSilver(),
 		{
@@ -3091,6 +3118,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-OTA', hub: 'XAG', reach: REACH, anchors: anchorsOf(AKCE_STANDARDS) },
 	// Clio Infra's yearly exchange replaces this in ancientSeries.
 	{ id: 'X-IEO', hub: 'GBP', reach: REACH, anchors: [] },
+	// The same for the Canadian pound.
+	{ id: 'X-CAP', hub: 'GBP', reach: REACH, anchors: [] },
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
@@ -3153,6 +3182,7 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-XFD', cite: DEVROEY_SPAN },
 	{ label: 'ANCIENT X-OTA 1327–1687', cite: AKCE_LIFE },
 	{ label: 'ANCIENT X-IEO 1701–1825', cite: IRISH_POUND },
+	{ label: 'ANCIENT X-CAP 1762–1857', cite: CANADIAN_POUND },
 	{ label: 'ANCIENT X-GBS 1124–1707', cite: SCOTS_POUND },
 	{ label: 'ANCIENT X-INM 1540–1835', cite: MUGHAL_RUPEE },
 	{ label: 'ANCIENT X-ATT 1945', cite: MTT_END },
