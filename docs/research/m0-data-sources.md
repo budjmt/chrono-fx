@@ -897,7 +897,8 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   1925 is now joined to that of 1945 at 1.5, through the Reichsmark (C: only the first 150 per person were exchanged at par).
 - **Argentina 1885–98** (`sources/williams.ts`): the average gold premium, Williams (1920), pp. 62, 139 and 156.
 - **Silver coins** (`sources/us-mint.ts`): the US Mint's yearly value of silver, 1837–1911 (read from the page image), for Mexico 1858–98, Ecuador
-  1884–98 and Hong Kong 1895–1911. Within about 5% of the market where both are known. Rated C.
+  1884–98, Hong Kong 1895–1911 and Japan 1872 (R-030, 2026-12-11). Within about 5% of the market where both are known. Rated C.
+  Applied through the pound, so in 1862–78 the dollar is the paper greenback, as in Clio Infra's rates to the pound.
 - **Nicaragua 1946–87:** the IMF, and everyone who uses it, has 1.46 times the official rate (10.30 in the 1960s instead of 7.05). Reinhart and Rogoff have it right.
 - **Clio Infra, 1952–56:** Chile's and Uruguay's rates are divided by a million and a thousand million. Undone in `CLIO_UNITS`.
 - **Older runs of prices** (`CLIO_PRICE_RUNS`): China, Russia, Siam, Korea, Italy, Poland, Algeria, Cuba, Mauritius and Greece before 1914. A break keeps them apart

@@ -42,6 +42,17 @@ const COINS: {
 		)
 	},
 	{
+		// Clio Infra's yen, to the pound, is 2–6% stronger than this silver parity in 1871–1896; it has
+		// no 1872, which this fills (R-030).
+		id: 'JPY',
+		years: [[1872, 1872]],
+		grams: 24.26,
+		cite: wiki(
+			'Japanese yen',
+			'with the yen defined as 1.5 g (0.048 troy ounces) of gold, or 24.26 g (0.780 troy ounces) of silver'
+		)
+	},
+	{
 		id: 'ECS',
 		years: [[1884, 1898]],
 		grams: 22.5,
@@ -71,7 +82,7 @@ export const SILVER_FX = COINS.flatMap(({ id, years, grams, cite }) =>
 				ratio: GOLD_DOLLARS_PER_POUND / ((dollar * grams) / DOLLAR_GRAMS),
 				source: 'us-mint-1912' as const,
 				tier: 'C' as Tier,
-				note: `Worked out from the silver in it, ${grams} g, at the year’s average price of silver (US Mint), and the pound’s rate to the dollar. ${citeText(cite)}`
+				note: `Worked out from the silver in it, ${grams} g, at the year’s average price of silver (US Mint), and the pound’s rate to the dollar.${year >= 1862 && year <= 1878 ? ' These are paper dollars, which weren’t exchanged for gold from 1862 to 1878.' : ''} ${citeText(cite)}`
 			};
 		})
 	)

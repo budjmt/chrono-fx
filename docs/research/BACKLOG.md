@@ -831,6 +831,15 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
   guilder, but not the yen before 1897 or Argentina's paper peso. Explain each mismatch and find market rates. Also:
   which peso is Clio Infra's Cuba 1859–83?
 - **Acceptance:** S1–S5.
+- **The yen, answered 2026-12-11 by Claude Code** (commit `R-030: …`): the yen was a silver currency until
+  1897, so it isn't expected to match its gold parity. The 1871 Act defined it as "1.5 g (0.048 troy ounces) of
+  gold, or 24.26 g (0.780 troy ounces) of silver" (Wikipedia, "Japanese yen"). Against the pound (the app's
+  dollar is paper in 1862–78), Clio Infra's yen is 2–6% stronger than that silver at the US Mint's yearly price in
+  1871–1880 and within about 3% in 1881–1896 (**derived**: yen per pound = 4.8665 ÷ (silver dollar's value ×
+  24.26 ÷ 24.0566)). From 1897 it matches the gold yen of 0.75 g (2.006 per gold dollar) within 1.5%. Clio's
+  figures are kept. Its missing 1872 is filled from the silver parity (0.869 yen per paper dollar, C; `us-mint.ts`).
+  Not settled: why Clio's yen is a few per cent stronger than silver (a premium on the Japanese coin, or quotes in
+  Mexican dollars). Still open: Argentina's paper peso and Cuba 1859–83.
 
 ## Deep history (M5)
 

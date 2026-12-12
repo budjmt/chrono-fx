@@ -2789,3 +2789,19 @@ describe('golden: prices for the livre tournois, from Paris (R-046, 2026-12-11)'
 		expect(history.notes?.[seg[4]!]).toMatch(/assignats/);
 	});
 });
+
+describe('golden: the yen before 1897 (R-030, 2026-12-11)', () => {
+	const at = (s: { start: number; values: (number | null)[] }, y: number) => s.values[y - s.start];
+	const seg = (y: number) => {
+		const s = history.fx.JPY!;
+		const g = s.segments.find(([from, to]) => from <= y && y <= to)!;
+		return [history.sources[g[2]]!.id, g[3]];
+	};
+	it('fills 1872, which Clio Infra lacks, from the silver yen of 24.26 g, in paper dollars', () => {
+		near(at(history.fx.JPY!, 1872)!, 0.869164, 1e-5);
+		expect(seg(1872)).toEqual(['us-mint-1912', 'C']);
+		// Clio Infra on either side, as before.
+		expect(seg(1871)).toEqual(['clio-gbp', 'C']);
+		expect(seg(1873)).toEqual(['clio-gbp', 'C']);
+	});
+});
