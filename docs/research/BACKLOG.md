@@ -751,8 +751,25 @@ złoty"). Three informational links: X-DEP → X-PLM in 1917 at par (the marka w
 X-PLL → X-PLG on 1940-04-08 at par (the 1924–39 notes overstamped, exchange limited per person); X-PLG → X-PLB on
 1945-01-10 at one to one, A (decree of 6 January 1945, Dz.U. 1945 nr 1 poz. 2, art. 3: "po kursie jeden do
 jednego", read from the page image and by OCR; at most 500 zł for most people). Shown, not used to convert, as the
-Deep Research report advised for restricted exchanges. Open: the rouble's and krone's rates into the marka in 1917;
-the złoty's own rates in 1945–49 (R-024's Poland handoff has the 100-per-dollar remittance rate).
+Deep Research report advised for restricted exchanges.
+
+**Rouble lineage and Poland's official rates, 2026-12-11, Claude Code**, at the user's request:
+
+- The old złoty (X-PLB) has the official rate, C: 100 to the dollar in 1946 (set 20 April; Federal Reserve, _Review of
+  Foreign Developments_ no. 37, pp. 15–16), 400 from 1 September 1947 to the 1950 reform (NBP, _Obserwator
+  Finansowy_, March 2022, p. 22), 1947 the year's mean, 200 (derived). Warsaw's open market paid 270–600 in
+  1945–46, hence C. 1944–45 stay empty: no official rate (Fed). Module `scripts/data/sources/poland.ts`.
+- Links: X-SUB → X-PLB 1945 at par, informational (Fed: roubles "introduced at par with the zloty" and withdrawn at
+  that rate); the ostrubel's 2 marks and its replacement on 14 April 1917 noted on X-DEP → X-PLM (archived
+  Wikipedia "German ostruble", 2022).
+- Rouble successors (Wikipedia, each article): RUR → UAK, LVR, LTT, MDC, GEK at par; EEK, AZM, BYB at 10; TMM at
+  500; TJR at 100; UZS at 1,000 by way of the first sum. X-RUE → X-FIR 1860 at 4 markkaa to the rouble; X-RUE →
+  X-SUB 1924 at 50 billion paper roubles, informational, because the imperial series' Clio Infra rates after
+  1917 are not the paper rouble's. The Baltic currencies' 1940–41 legal rates to the Soviet rouble (lats at par,
+  litas 0.9, kroon 1.25), informational: each article says they were far from value.
+- Issuers: the imperial rouble adds FI and PL; the Soviet roubles of 1924–61 add EE, LV, LT.
+- Still open: the rouble's and krone's rates into the marka in 1917 (neither Wikipedia nor the Polish article has
+  them); the IBRD/NBP Warsaw banknote series for 1945–46 (rights unsettled, see the Poland report).
 
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50

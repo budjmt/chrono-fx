@@ -436,6 +436,20 @@ export const BOOKS = {
 	},
 	// Currency changeovers (R-005). The two laws are scans: read by OCR.
 	// The new złoty's exchange of occupation notes, January 1945 (R-024). Printed page 2 is the PDF's first.
+	// Poland's official rate of 1946 (R-024). Typescript scan with no text layer.
+	'fed-rfd-37-1946': {
+		citation:
+			'Board of Governors of the Federal Reserve System, Review of Foreign Developments no. 37 (1946), “Poland establishes official exchange rate”',
+		url: 'https://www.federalreserve.gov/pubs/rfd/1946/37/rfd37.pdf',
+		file: '.cache/books/fed-rfd-37-1946.pdf',
+		ocrPages: [15, 16]
+	},
+	// The NBP's rate from September 1947 (R-024), in its supplement to Dziennik Gazeta Prawna.
+	'nbp-of-2022-4': {
+		citation: 'Narodowy Bank Polski, Obserwator Finansowy no. 4 (March 2022), p. 22',
+		url: 'https://g.infor.pl/p/_files/37412000/1-obserwator-finansowy-25-03-2022-nbp-v1-37411805.pdf',
+		file: '.cache/books/nbp-of-2022-4.pdf'
+	},
 	'pl-du-1945-2': {
 		citation:
 			'Dekret z dnia 6 stycznia 1945 r. o deponowaniu i wymianie banknotów Banku Emisyjnego w Polsce (Dz.U. 1945 nr 1 poz. 2)',

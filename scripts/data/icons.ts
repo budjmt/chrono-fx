@@ -225,12 +225,17 @@ export function choosePictures(
 	const byCode = new Map<string, FlagStatement[]>();
 	for (const s of statements) byCode.set(s.code, [...(byCode.get(s.code) ?? []), s]);
 
+	const CODE_NAMES_ISSUER = new Set(['X-RUE', 'X-SUB', 'X-SUL']);
 	// The issuer named by the ISO code (JPY → JP), or a pre-ISO currency's only issuer.
 	// None for a currency only filed under a later country (FILED_UNDER): not its flag.
 	const issuerOf = (c: Currency) =>
 		FILED_UNDER[c.id]
 			? undefined
 			: (c.issuers.find((t) => t === c.id.slice(0, 2)) ??
+				// Currencies whose code names their country, listed with the other countries that used
+				// them for the country filter (Finland and Poland used the rouble; the Baltic states the
+				// Soviet one): the country in the code keeps them their flags.
+				(CODE_NAMES_ISSUER.has(c.id) ? c.issuers.find((t) => t === c.id.slice(2, 4)) : undefined) ??
 				(c.id.startsWith('X-') && c.issuers.length === 1 ? c.issuers[0] : undefined));
 	const byIssuer = new Map<string, Currency[]>();
 	for (const c of currencies) {

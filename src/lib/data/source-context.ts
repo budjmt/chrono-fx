@@ -729,6 +729,12 @@ export const CONTEXT: Record<
 		context:
 			'Spain’s peseta per dollar for 1939–1958, when trade went through several official rates: the official rates weighted by the basic balance of payments (series 26b). The single official rate stood at 10.95 from 1941 to 1956, and the black market in Tangier was up to five times higher; each year’s note gives both.'
 	},
+	'pl-official-fx': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The old złoty’s official rate: 100 to the dollar from April 1946, 400 from September 1947 until the reform of 1950. Black-market rates were several times higher.'
+	},
 	'michaely-fx': {
 		group: 'fx',
 		tier: 'B',

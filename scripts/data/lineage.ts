@@ -837,7 +837,17 @@ export const LINEAGE: LineageLink[] = [
 	link('X-DEP', 'X-PLM', '1917', 1, 'B', {
 		...WIKI('Polish marka', '2026-11-30'),
 		informational: true,
-		note: 'The Polish marka was created “equivalent to the German mark” in December 1916 and from 1917 replaced the four currencies used in occupied Poland: the rouble, the Papiermark, the ostrubel and the krone. The Papiermark went on in Germany.'
+		note: 'The Polish marka was created “equivalent to the German mark” in December 1916 and from 1917 replaced the four currencies used in occupied Poland: the rouble, the Papiermark, the ostrubel and the krone. The Papiermark went on in Germany. The ostrubel, worth 2 marks, gave way to the marka on 14 April 1917 (Wikipedia, “German ostruble”, as archived in July 2022); the rouble’s and the krone’s rates are not known.'
+	}),
+	// Soviet roubles circulated in liberated Poland at par with the złoty, the pre-war parity.
+	link('X-SUB', 'X-PLB', '1945', 1, 'B', {
+		...OFFICIAL(
+			'X-SUB → X-PLB',
+			book('fed-rfd-37-1946', 15, ['and was again withdrawn from circulation']),
+			15
+		),
+		informational: true,
+		note: 'Both stood at 5.30 to the dollar before the war. Soviet roubles “introduced at par with the zloty” after liberation were withdrawn at that rate in 1945 (Federal Reserve, Review of Foreign Developments no. 37).'
 	}),
 	link('X-PLL', 'X-PLG', '1940-04-08', 1, 'B', {
 		...WIKI('Polish złoty', '2026-11-30'),
@@ -1217,6 +1227,83 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Armenian dram'),
 		note: '200 roubles per dram'
 	}),
+	// The other republics' first currencies (Wikipedia, each article). Most were temporary notes at
+	// par with the rouble; Estonia's and Azerbaijan's took 10 roubles, Belarus's too.
+	link('RUR', 'UAK', '1992-01-10', 1, 'B', {
+		...WIKI('Ukrainian karbovanets'),
+		note: '“On 10 January 1992, the karbovanets replaced the ruble at par”'
+	}),
+	link('RUR', 'LVR', '1992', 1, 'B', {
+		...WIKI('Latvian ruble'),
+		note: 'In circulation from 7 May 1992 alongside rouble notes, “declared equal in value to the Soviet ruble”'
+	}),
+	link('RUR', 'EEK', '1992-06', 10, 'B', {
+		...WIKI('Estonian kroon'),
+		note: '“replacing the Soviet rouble at a rate of 1 KR = 10 Rbls”; each person could change at most 1,500 roubles'
+	}),
+	link('RUR', 'AZM', '1992-08-15', 10, 'B', {
+		...WIKI('Azerbaijani manat'),
+		note: 'Introduced on 15 August 1992 at 10 roubles to the manat'
+	}),
+	link('RUR', 'LTT', '1992-10-01', 1, 'B', {
+		...WIKI('Lithuanian talonas'),
+		note: '“It replaced the Soviet ruble at par”; on 1 October 1992 the rouble was abandoned'
+	}),
+	link('RUR', 'MDC', '1992', 1, 'B', {
+		...WIKI('Moldovan cupon'),
+		note: '“It replaced the Soviet rouble at par”'
+	}),
+	link('RUR', 'GEK', '1993-04-05', 1, 'B', {
+		...WIKI('Georgian kuponi', '2026-12-11'),
+		note: '“introduced on 5 April 1993, replacing the Russian ruble at par”'
+	}),
+	link('RUR', 'TMM', '1993-11-01', 500, 'B', {
+		...WIKI('Turkmenistan manat'),
+		note: '“replacing the ruble at a rate of 1 manat = Rbls 500”'
+	}),
+	link('RUR', 'BYB', '1994', 10, 'B', {
+		...WIKI('Belarusian ruble'),
+		note: 'Issued from May 1992 at 10 roubles to the Belarusian ruble; the official currency from 1994'
+	}),
+	link('RUR', 'UZS', '1994-07-01', 1000, 'B', {
+		...WIKI('Uzbekistani som', '2026-12-11'),
+		note: 'By way of the first sum, which replaced the rouble at par on 15 November 1993; the sum of 1 July 1994 was 1,000 of those'
+	}),
+	link('RUR', 'TJR', '1995-05-10', 100, 'B', {
+		...WIKI('Tajikistani ruble', '2026-12-11'),
+		note: '“On 10 May 1995, the Russian ruble was replaced by the Tajikistani ruble at a rate of 100:1”'
+	}),
+	// R-024: the imperial rouble's end, and Finland's markka. From a currency still in use, so
+	// these mark the changeover, as above.
+	link('X-RUE', 'X-FIR', '1860', 0.25, 'B', {
+		...WIKI('Finnish markka'),
+		informational: true,
+		note: '“replacing the Russian ruble at a rate of four markkaa to one ruble”'
+	}),
+	// Shown, not used: the imperial series' rates after 1917 (Clio Infra, 2–13 to the dollar) are not
+	// the paper rouble's, so converting through this ratio would contradict them.
+	link('X-RUE', 'X-SUB', '1924-03-07', 5e10, 'B', {
+		...WIKI('Soviet ruble', '2026-12-11'),
+		informational: true,
+		note: 'Through the Soviet paper roubles of 1917–22, which carried on the imperial ones, and two redenominations: the rouble of 1923 was 1,000,000 paper roubles, and that of 7 March 1924 “equal to 50,000 rubles of the third issue, or 50 billion paper rubles of the first issue”'
+	}),
+	// The Baltic currencies' legal rates to the Soviet rouble, 1940–41, far from their value: shown,
+	// not used to convert.
+	link('X-LVT', 'X-SUB', '1940-11-25', 1, 'B', {
+		...WIKI('Latvian lats'),
+		informational: true,
+		note: 'The Soviet rouble was introduced alongside the lats on 25 November 1940 “at par, although the real monetary value of the ruble was about a third of the lats”'
+	}),
+	link('X-LTS', 'X-SUB', '1941-04', 1 / 0.9, 'B', {
+		...WIKI('Lithuanian litas'),
+		informational: true,
+		note: 'Replaced in April 1941 “with 1 litas equal to 0.9 rubles, although the actual value of the litas was about 3 to 5 rubles”'
+	}),
+	link('X-EER', 'X-SUB', '1940', 0.8, 'B', {
+		...WIKI('Estonian kroon'),
+		informational: true,
+		note: '“The kroon was exchanged for the Soviet ruble at a rate of 1 Rbl = 0.8 KR”, after the Soviet occupation of 1940'
+	}),
 	// New national currencies introduced at par with the one they replaced, which stayed in use
 	// elsewhere (Wikipedia: Eritrean nakfa, South Sudanese pound, Bangladeshi taka, Namibian
 	// dollar, Swazi lilangeni, Botswana pula).
@@ -1454,7 +1541,8 @@ export const PRE_ISO: Currency[] = [
 		name: 'Imperial Russian ruble',
 		aliases: ['rouble', 'tsarist ruble', 'Russian Empire', 'Russia'],
 		minorUnits: 2,
-		issuers: ['RU'],
+		// Also Finland's money until the markka of 1860, and Congress Poland's from 1842 (links below).
+		issuers: ['RU', 'FI', 'PL'],
 		region: 'europe',
 		validFrom: 1704,
 		validTo: 1922,

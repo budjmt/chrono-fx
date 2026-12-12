@@ -2734,8 +2734,8 @@ describe('golden: the Polish złoty of 1944–1950 (R-024, 2026-12-10)', () => {
 
 	it('carries prices across the reform with Poland’s index', () => {
 		expect(run(100, 'X-PLB', 1947, 'PLZ', 1955).ok).toBe(true);
-		// No exchange rate of its own: the new złoty's 4 to the dollar isn't carried back.
-		expect(history.fx['X-PLB']).toBeUndefined();
+		// Its own official rates from 1946 (sources/poland.ts), not the new złoty's 4 carried back.
+		expect(history.fx['X-PLB']!.start).toBe(1946);
 	});
 });
 
@@ -2899,5 +2899,50 @@ describe('golden: Poland’s chain through the wars (R-024, 2026-12-11)', () => 
 		const r = run(2, 'X-PLG', 1942, 'X-DER', 1942, 'cti');
 		near(amount(r), 1, 1e-6);
 		expect(r).toMatchObject({ ok: true });
+	});
+});
+
+describe('golden: the rouble’s successors and Poland’s official złoty (R-024, 2026-12-11)', () => {
+	const link = (from: string, to: string) =>
+		history.lineage.find((x) => x.from === from && x.to === to)!;
+	it('links each republic’s first currency to the rouble', () => {
+		for (const [to, ratio] of [
+			['UAK', 1],
+			['LVR', 1],
+			['EEK', 10],
+			['AZM', 10],
+			['LTT', 1],
+			['MDC', 1],
+			['GEK', 1],
+			['TMM', 500],
+			['BYB', 10],
+			['UZS', 1000],
+			['TJR', 100]
+		] as const)
+			expect(link('RUR', to), to).toMatchObject({ ratio, tier: 'B' });
+	});
+	it('ends the imperial rouble in the markka and the Soviet rouble of 1924', () => {
+		expect(link('X-RUE', 'X-FIR')).toMatchObject({
+			ratio: 0.25,
+			date: '1860',
+			informational: true
+		});
+		expect(link('X-RUE', 'X-SUB')).toMatchObject({
+			ratio: 5e10,
+			date: '1924-03-07',
+			informational: true
+		});
+		expect(link('X-LVT', 'X-SUB')).toMatchObject({ ratio: 1, informational: true });
+		expect(link('X-SUB', 'X-PLB')).toMatchObject({ ratio: 1, informational: true });
+	});
+	it('gives the old złoty its official rate: 100 in 1946, 400 from September 1947', () => {
+		const at = (y: number) => {
+			const s = history.fx['X-PLB']!;
+			return s.values[y - s.start];
+		};
+		expect([at(1946), at(1947), at(1948), at(1950)]).toEqual([100, 200, 400, 400]);
+		const r = run(400, 'X-PLB', 1949, 'USD', 1949, 'cti');
+		near(amount(r), 1, 1e-9);
+		expect(r).toMatchObject({ ok: true, tier: 'C' });
 	});
 });

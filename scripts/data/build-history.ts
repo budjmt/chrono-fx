@@ -138,6 +138,7 @@ import { unAmaFx } from './sources/un-ama.js';
 import { bcbFx } from './sources/bcb-fx.js';
 import { spainWeightedFx } from './sources/spain.js';
 import { israelFormalFx } from './sources/israel.js';
+import { polandOfficialFx } from './sources/poland.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
@@ -1590,6 +1591,9 @@ async function main() {
 	// Israel's formal rates weighted by transactions, 1952–1955 (sources/israel.ts).
 	for (const { year, ...r } of israelFormalFx())
 		addFx('ILP', year, { ...r, source: 'michaely-fx', priority: 0.9, area: 'IL' });
+	// Poland's official rates of 1946–1950, for the old złoty (sources/poland.ts).
+	for (const { year, ...r } of polandOfficialFx())
+		addFx('X-PLB', year, { ...r, source: 'pl-official-fx', priority: 0.9, area: 'PL' });
 	// Brazil's central bank, where the IMF's series is 19% too high (sources/bcb-fx.ts).
 	for (const { id, year, value } of await bcbFx())
 		addFx(id, year, { value, source: 'bcb-fx', tier: 'A', priority: 0.9, area: 'bcb' });

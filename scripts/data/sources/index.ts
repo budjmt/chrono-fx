@@ -1820,6 +1820,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://en.falk.huji.ac.il/sites/default/files/falk/files/foratesystem.pdf'
 		}
 	},
+	'pl-official-fx': {
+		id: 'pl-official-fx',
+		name: 'Poland’s official złoty rate, 1946–1950: Federal Reserve, Review of Foreign Developments no. 37 (1946), and Narodowy Bank Polski, Obserwator Finansowy (March 2022)',
+		url: 'https://www.federalreserve.gov/pubs/rfd/1946/37/rfd37.pdf',
+		license:
+			'US government work (Federal Reserve); NBP publication, figures cited with attribution',
+		ref: {
+			type: 'report',
+			author: 'Board of Governors of the Federal Reserve System',
+			date: '1946',
+			title: 'Review of Foreign Developments no. 37',
+			detail: 'pp. 15–16; with Obserwator Finansowy no. 4 (March 2022), p. 22',
+			url: 'https://www.federalreserve.gov/pubs/rfd/1946/37/rfd37.pdf'
+		}
+	},
 	'fed-bms-1941-1970': {
 		id: 'fed-bms-1941-1970',
 		name: 'Federal Reserve, Banking and Monetary Statistics 1941–1970 (published 1976), table 15.24',
