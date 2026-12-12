@@ -1439,8 +1439,355 @@ export interface CuratedPicture {
 	shape: 'coin' | 'note' | 'object';
 	crop?: Crop;
 	round?: boolean;
+	/** false: keep the crop as given; the build otherwise keeps only the first object it finds in it. */
+	trim?: boolean;
 	alt: string;
 }
+
+/**
+ * A picture from outside Wikimedia Commons (I4): a museum's or photographer's photo, under a license
+ * that allows non-commercial use (D13), for a currency that Commons has nothing usable for. A `CURRENCY_IMAGES` or `GALLERY_IMAGES` entry
+ * names it by its key here as `file`. The build downloads `image`, checks `license` as it checks a
+ * Commons file's, renders the icon from it (whole, for a no-derivatives license) and writes a copy
+ * for the gallery to src/lib/assets/pictures. Each is listed, its licence too, in
+ * scripts/pictures/README.md.
+ */
+export interface OutsideFile {
+	/** The image, as the collection serves it. */
+	image: string;
+	/** The object's page in the collection. */
+	page: string;
+	license: string;
+	licenseUrl: string;
+	/** Who made the photo, as the collection credits it. */
+	author: string;
+	/** The collection, shown as "via …". */
+	via: string;
+}
+
+export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// The prewar Estonian kroon, and the ECU's official and private pieces (2026-12-12).
+	'Estonia 100 krooni, 1935 (Flickr, tm-tm)': {
+		image: 'https://live.staticflickr.com/3624/3542180732_d18ba55cdc_b.jpg',
+		page: 'https://www.flickr.com/photos/52942259@N00/3542180732',
+		license: 'CC BY-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+		author: 'tm-tm',
+		via: 'Flickr'
+	},
+	'Estonia 5 krooni, 1929 (Flickr, tm-tm)': {
+		image: 'https://live.staticflickr.com/3365/3215609036_8e9e8bebfc_b.jpg',
+		page: 'https://www.flickr.com/photos/52942259@N00/3215609036',
+		license: 'CC BY-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+		author: 'tm-tm',
+		via: 'Flickr'
+	},
+	'France 100 francs / 15 écus, 1990 (Flickr, Numismatic Coins & History)': {
+		image: 'https://live.staticflickr.com/282/19575564072_5d28bd7a74_b.jpg',
+		page: 'https://www.flickr.com/photos/125701391@N05/19575564072',
+		license: 'CC BY-NC-ND 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/2.0/',
+		author: 'Numismatic Coins & History',
+		via: 'Flickr'
+	},
+	'Gibraltar 35 ecus / 25 pounds, 1992 (Flickr, Numismatic Coins & History)': {
+		image: 'https://live.staticflickr.com/3851/15265412885_a167b1e43d_b.jpg',
+		page: 'https://www.flickr.com/photos/125701391@N05/15265412885',
+		license: 'CC BY-NC-ND 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/2.0/',
+		author: 'Numismatic Coins & History',
+		via: 'Flickr'
+	},
+	'Netherlands 10 ecu, 1995 (Flickr, Numismatic Coins & History)': {
+		image: 'https://live.staticflickr.com/553/18524637368_a2ddd0d19c_b.jpg',
+		page: 'https://www.flickr.com/photos/125701391@N05/18524637368',
+		license: 'CC BY-NC-ND 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/2.0/',
+		author: 'Numismatic Coins & History',
+		via: 'Flickr'
+	},
+	'Ireland 10 ECU, 1990 (Flickr, arseni.mourzenko)': {
+		image: 'https://live.staticflickr.com/65535/49822775617_cc6876ca63_b.jpg',
+		page: 'https://www.flickr.com/photos/129494664@N04/49822775617',
+		license: 'CC BY-NC 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/2.0/',
+		author: 'arseni.mourzenko',
+		via: 'Flickr'
+	},
+	'ECU 1993 token (Flickr, Leo Reynolds)': {
+		image: 'https://live.staticflickr.com/6/5545694_4b9a798dc6_b.jpg',
+		page: 'https://www.flickr.com/photos/49968232@N00/5545694',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Leo Reynolds',
+		via: 'Flickr'
+	},
+	'ECU Europa III token (Flickr, Leo Reynolds)': {
+		image: 'https://live.staticflickr.com/130/369780445_80d907af25_b.jpg',
+		page: 'https://www.flickr.com/photos/49968232@N00/369780445',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Leo Reynolds',
+		via: 'Flickr'
+	},
+	'10 ECU specimen note, 1992 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/1508/25576026651_d6b3361ab3_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/25576026651',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	// Current currencies, for their galleries (2026-12-12).
+	'Egypt 5 piastres coin (Flickr, Andersannipal)': {
+		image: 'https://live.staticflickr.com/4767/25080987697_d3c4ce3294_b.jpg',
+		page: 'https://www.flickr.com/photos/85384040@N05/25080987697',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'Andersannipal',
+		via: 'Flickr'
+	},
+	'Iceland 1000 krónur (Flickr, James Cridland)': {
+		image: 'https://live.staticflickr.com/2350/2324872085_9d5428d266_b.jpg',
+		page: 'https://www.flickr.com/photos/18378655@N00/2324872085',
+		license: 'CC BY 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+		author: 'James Cridland',
+		via: 'Flickr'
+	},
+	'Poland 50 and 100 złotych (Flickr, Olgierd Pstrykotwórca)': {
+		image: 'https://live.staticflickr.com/4667/25667055967_e622e13a79_b.jpg',
+		page: 'https://www.flickr.com/photos/12896810@N00/25667055967',
+		license: 'CC BY 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+		author: 'Olgierd Pstrykotwórca',
+		via: 'Flickr'
+	},
+	'Vanuatu 1000 vatu (Flickr, meccanohig)': {
+		image: 'https://live.staticflickr.com/4064/4485492363_3976b301e7_b.jpg',
+		page: 'https://www.flickr.com/photos/9593528@N08/4485492363',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'meccanohig',
+		via: 'Flickr'
+	},
+	'China 1 yuan (Flickr, nayukim)': {
+		image: 'https://live.staticflickr.com/3452/3827179640_19606d61d8_b.jpg',
+		page: 'https://www.flickr.com/photos/41506934@N03/3827179640',
+		license: 'CC BY 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+		author: 'nayukim',
+		via: 'Flickr'
+	},
+	'Iraq 25 dinars (Flickr, D-Stanley)': {
+		image: 'https://live.staticflickr.com/2944/33979328161_60965d0905_b.jpg',
+		page: 'https://www.flickr.com/photos/79721788@N00/33979328161',
+		license: 'CC BY 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+		author: 'D-Stanley',
+		via: 'Flickr'
+	},
+	'Nigeria 5 naira (Flickr, Shardayyy)': {
+		image: 'https://live.staticflickr.com/4071/4711018977_622fe4dee0_b.jpg',
+		page: 'https://www.flickr.com/photos/13983135@N08/4711018977',
+		license: 'CC BY 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+		author: 'Shardayyy',
+		via: 'Flickr'
+	},
+	'Pakistan 2 rupees coin (Flickr, rchughtai)': {
+		image: 'https://live.staticflickr.com/2379/2362134140_d688a1781d_b.jpg',
+		page: 'https://www.flickr.com/photos/19769914@N00/2362134140',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: "rchughtai -- 'not very active'",
+		via: 'Flickr'
+	},
+	'Coin, 1 shilling, Zambia, 1964 (Museums Victoria 79479)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/25/540975-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/79479',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Heath Warwick, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Laos 1 kip, 1976 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/65535/49820105653_d88db93c91_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/49820105653',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	'Portuguese Guinea 1 escudo, 1946 (Flickr, Numismatic Coins & History)': {
+		image: 'https://live.staticflickr.com/3896/15165867491_4697dcd960_b.jpg',
+		page: 'https://www.flickr.com/photos/125701391@N05/15165867491',
+		license: 'CC BY-NC-ND 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/2.0/',
+		author: 'Numismatic Coins & History',
+		via: 'Flickr'
+	},
+	'Zaire 100 nouveaux zaïres, 1993 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/65535/54372809470_787bb7787f_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/54372809470',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	'Zaire 50 nouveaux zaïres, 1994 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/65535/49783050488_f70138ef59_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/49783050488',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	// The American Numismatic Society: each record states its images' licence (CC BY-NC 4.0, NC:
+	// non-commercial use only); its credit line names the accession number.
+	'Banco de Angola 10 angolares, 1947 (ANS 1992.117.31)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1992/1992.117.31.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1992.117.31',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1992.117.31. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Banco de Angola 5 angolares, 1947 (ANS 1992.117.30)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1992/1992.117.30.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1992.117.30',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1992.117.30. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Bahamas Government 1 pound (ANS 1992.117.460)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1992/1992.117.460.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1992.117.460',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1992.117.460. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Bahamas Government 10 shillings (ANS 1992.117.457)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1992/1992.117.457.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1992.117.457',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1992.117.457. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Banco Central de la República Argentina 1000 pesos argentinos, 1984 (ANS 1992.117.261)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1992/1992.117.261.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1992.117.261',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1992.117.261. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Banco Central de la República Argentina 500 pesos argentinos, 1984 (ANS 1992.117.260)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1992/1992.117.260.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1992.117.260',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1992.117.260. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	// Photos on Flickr; licence read on each photo's page (2026-12-12). NC: non-commercial use only (D13).
+	'Tres Pesos Convertibles, 1994 (Flickr, mlcastle)': {
+		image: 'https://live.staticflickr.com/47/145896126_3e6d9522b0_b.jpg',
+		page: 'https://www.flickr.com/photos/66458073@N00/145896126',
+		license: 'CC BY-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+		author: 'mike (mlcastle)',
+		via: 'Flickr'
+	},
+	'Guinea 500 francs, 1960 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/65535/53616153651_4b4cfb8bfa_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/53616153651',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	// ND: shown whole.
+	'Qatar and Dubai 50 dirhems, 1966, reverse (Flickr, Icarus Kuwait)': {
+		image: 'https://live.staticflickr.com/2269/2184482239_b2c2431801_b.jpg',
+		page: 'https://www.flickr.com/photos/36327859@N00/2184482239',
+		license: 'CC BY-NC-ND 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/2.0/',
+		author: 'Icarus Kuwait',
+		via: 'Flickr'
+	},
+	'Qatar and Dubai 50 dirhems, 1966, obverse (Flickr, Icarus Kuwait)': {
+		image: 'https://live.staticflickr.com/2240/2184481899_6b66ca7073_b.jpg',
+		page: 'https://www.flickr.com/photos/36327859@N00/2184481899',
+		license: 'CC BY-NC-ND 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/2.0/',
+		author: 'Icarus Kuwait',
+		via: 'Flickr'
+	},
+	'Macedonia 5000 denari, 1992 (Flickr, kradeki)': {
+		image: 'https://live.staticflickr.com/6196/6133519591_6a2eddd0e7_b.jpg',
+		page: 'https://www.flickr.com/photos/22521203@N06/6133519591',
+		license: 'CC BY-NC 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/2.0/',
+		author: 'kradeki',
+		via: 'Flickr'
+	},
+	'Angola 500 kwanzas, 1979 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/4492/37348178541_e1a8c05eaa_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/37348178541',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	'Angola 500 novos kwanzas, 1991 issue (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/65535/53412012304_aaacb77e4a_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/53412012304',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	'Angola 50,000 kwanzas reajustados, 1995 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/313/19371814903_001c1ea96e_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/19371814903',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	'Uruguay 500 nuevos pesos, 1991 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/65535/54074039332_622630d1b4_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/54074039332',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
+	// Licence and photographer as Openverse records them; the museum's site refuses automated requests.
+	'Proof coin, 1 cent, British Caribbean Territories, 1955 (Museums Victoria 74391)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/7/496007-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/74391',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	// MuIS, the Estonian museums' catalogue (licence shown on the object's page), through Europeana.
+	'Paberraha Divdesmit Latvijas Rublu 1992 (Võrumaa Muuseum, VK 5328:8 N 68:2)': {
+		image:
+			'https://www.muis.ee/digitaalhoidla/api/meedia/originaal?id=cc0cd2e7-3a7f-453c-9f64-f43e3804b124',
+		page: 'https://www.muis.ee/museaalView/1291358',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Võrumaa Muuseum',
+		via: 'MuIS (Estonian museums)'
+	}
+};
 
 /**
  * Bespoke images (docs/spec.md D7, I1): a coin or note for notable legacy currencies, from Wikimedia
@@ -1837,6 +2184,151 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.06, y: 0.03, width: 0.78, height: 0.69 },
 		alt: '20 qirsh silver coin, Egypt, 1838'
 	},
+	// Allowed since D13 (2026-12-12): the design's copyright is no longer a test.
+	BGM: {
+		file: 'MUS B.14.1. Uang Bulgaria 1 Leva, 1952; 1.jpg',
+		shape: 'note',
+		crop: { x: 0.27, y: 0.08, width: 0.48, height: 0.36 },
+		alt: '1 lev note, 1951 issue, of the Bulgarian National Bank'
+	},
+	BGL: { file: '1962-Bulgaria-5-stotinka-r.jpg', shape: 'coin', alt: '5 stotinki coin, 1962' },
+	CLE: {
+		file: 'Billete chileno de quinientos escudos.jpg',
+		shape: 'note',
+		alt: '500 escudos note of the Central Bank of Chile'
+	},
+	MZM: {
+		file: '5000 Mozambican meticals (meticais) 1991.jpg',
+		shape: 'note',
+		alt: '5,000 meticais note, 1991'
+	},
+	STD: {
+		file: 'Coins Dobra Sao Tome.png',
+		shape: 'coin',
+		crop: { x: 0.38, y: 0.36, width: 0.25, height: 0.25 },
+		alt: 'Dobra coins of São Tomé and Príncipe'
+	},
+	NIC: {
+		file: '1millionCordobas.png',
+		shape: 'note',
+		crop: 'top',
+		alt: '1,000,000 córdobas, overprinted in 1990 on a 1,000 córdobas note'
+	},
+	GQE: {
+		file: 'Coins of the Equatorial Guinean Ekwele.jpg',
+		shape: 'coin',
+		crop: { x: 0, y: 0, width: 0.34, height: 0.5 },
+		alt: 'Ekwele coin of Equatorial Guinea, 1975'
+	},
+	// No notes or circulating coins: a commemorative coin in ECU (the gallery has more, private ones too).
+	XEU: {
+		file: '25 Ecu of Luxembourg - Henri Prince 1998.png',
+		shape: 'coin',
+		crop: { x: 0.5, y: 0, width: 0.5, height: 1 },
+		alt: '25 ECU silver coin of Luxembourg, 1998'
+	},
+	// From outside Commons (OUTSIDE_FILES).
+	'X-CNG': {
+		file: '100.000 Gold Yuan, Central Bank of China (1949) 01.jpg',
+		shape: 'note',
+		alt: '100,000 gold yuan note of the Central Bank of China, 1949'
+	},
+	'X-ZMP': {
+		file: 'Coin, 1 shilling, Zambia, 1964 (Museums Victoria 79479)',
+		shape: 'coin',
+		alt: '1 shilling coin of Zambia, 1964'
+	},
+	'X-LAL': {
+		file: 'Laos 1 kip, 1976 (Flickr, Vintage Printery)',
+		shape: 'note',
+		crop: 'top',
+		alt: "1 kip note of the Lao People's Democratic Republic, 1976"
+	},
+	GWE: {
+		file: 'Portuguese Guinea 1 escudo, 1946 (Flickr, Numismatic Coins & History)',
+		shape: 'coin',
+		alt: '1 escudo coin of Portuguese Guinea, 1946 (fifth centenary of its discovery)'
+	},
+	ZRN: {
+		file: 'Zaire 100 nouveaux zaïres, 1993 (Flickr, Vintage Printery)',
+		shape: 'note',
+		crop: 'top',
+		alt: '100 nouveaux zaïres note of the Banque du Zaïre, 1993 (Mobutu)'
+	},
+	'X-AOG': {
+		file: 'Banco de Angola 10 angolares, 1947 (ANS 1992.117.31)',
+		shape: 'note',
+		alt: '10 angolares note of the Banco de Angola, 1947'
+	},
+	'X-BSP': {
+		file: 'Bahamas Government 1 pound (ANS 1992.117.460)',
+		shape: 'note',
+		alt: '£1 note of the Bahamas Government (Currency Note Act 1936), with Elizabeth II'
+	},
+	ARP: {
+		file: 'Banco Central de la República Argentina 1000 pesos argentinos, 1984 (ANS 1992.117.261)',
+		shape: 'note',
+		trim: false,
+		alt: '1,000 pesos argentinos note, 1984 (José de San Martín)'
+	},
+	CUC: {
+		file: 'Tres Pesos Convertibles, 1994 (Flickr, mlcastle)',
+		shape: 'note',
+		alt: '3 pesos convertibles note of the Banco Central de Cuba, 1994 (Che Guevara monument)'
+	},
+	'X-GNR': {
+		file: 'Guinea 500 francs, 1960 (Flickr, Vintage Printery)',
+		shape: 'note',
+		crop: 'top',
+		alt: '500 francs note of the Banque Centrale de la République de Guinée, 1960'
+	},
+	'X-QDR': {
+		file: 'Qatar and Dubai 50 dirhems, 1966, reverse (Flickr, Icarus Kuwait)',
+		shape: 'coin',
+		alt: '50 dirhems coin of Qatar and Dubai, 1966'
+	},
+	MKN: {
+		file: 'Macedonia 5000 denari, 1992 (Flickr, kradeki)',
+		shape: 'note',
+		crop: { x: 0.03, y: 0.1, width: 0.93, height: 0.78 },
+		alt: '5,000 denari note of the National Bank of Macedonia, 1992'
+	},
+	AOK: {
+		file: 'Angola 500 kwanzas, 1979 (Flickr, Vintage Printery)',
+		shape: 'note',
+		crop: { x: 0.06, y: 0.02, width: 0.88, height: 0.44 },
+		trim: false,
+		alt: '500 kwanzas note of the Banco Nacional de Angola, 1979'
+	},
+	AON: {
+		file: 'Angola 500 novos kwanzas, 1991 issue (Flickr, Vintage Printery)',
+		shape: 'note',
+		crop: 'top',
+		alt: '500 novos kwanzas note, overprinted NOVO KWANZA on the 1987 design, issued 1991'
+	},
+	AOR: {
+		file: 'Angola 50,000 kwanzas reajustados, 1995 (Flickr, Vintage Printery)',
+		shape: 'note',
+		crop: 'top',
+		alt: '50,000 kwanzas reajustados note, 1995'
+	},
+	UYP: {
+		file: 'Uruguay 500 nuevos pesos, 1991 (Flickr, Vintage Printery)',
+		shape: 'note',
+		crop: 'top',
+		alt: '500 nuevos pesos note of the Banco Central del Uruguay, 1991'
+	},
+	'X-XWD': {
+		file: 'Proof coin, 1 cent, British Caribbean Territories, 1955 (Museums Victoria 74391)',
+		shape: 'coin',
+		alt: '1 cent proof coin of the British Caribbean Territories, Eastern Group, 1955'
+	},
+	LVR: {
+		file: 'Paberraha Divdesmit Latvijas Rublu 1992 (Võrumaa Muuseum, VK 5328:8 N 68:2)',
+		shape: 'note',
+		crop: 'top',
+		alt: '20 rubļu note of the Bank of Latvia, 1992'
+	},
 	// Struck in Halifax currency, the pound of the Canadas.
 	'X-CAP': {
 		file: '1857 Bank of Upper Canada Half-Penny Token obv.jpg',
@@ -1900,6 +2392,182 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	'X-EER': [
+		{
+			file: 'Estonia 100 krooni, 1935 (Flickr, tm-tm)',
+			shape: 'note',
+			alt: '100 krooni note of the Eesti Pank, 1935 (smith)'
+		},
+		{
+			file: 'Estonia 5 krooni, 1929 (Flickr, tm-tm)',
+			shape: 'note',
+			alt: '5 krooni note of the Eesti Pank, 1929 (fisherman)'
+		}
+	],
+	// The ECU had no notes or circulating coins: these are commemorative coins that some states issued
+	// in ECU, and private pieces. Each alt says which. See scripts/pictures/README.md.
+	XEU: [
+		{
+			file: 'France 100 francs / 15 écus, 1990 (Flickr, Numismatic Coins & History)',
+			shape: 'coin',
+			alt: '100 francs / 15 écus silver coin of the French Republic, 1990 (Charlemagne), official commemorative'
+		},
+		{
+			file: 'Gibraltar 35 ecus / 25 pounds, 1992 (Flickr, Numismatic Coins & History)',
+			shape: 'coin',
+			alt: '35 ecus / 25 pounds silver coin of Gibraltar, 1992, in its case'
+		},
+		{
+			file: 'Netherlands 10 ecu, 1995 (Flickr, Numismatic Coins & History)',
+			shape: 'coin',
+			alt: '10 ecu silver proof of the Netherlands, 1995 (Grotius)'
+		},
+		{
+			file: 'Ireland 10 ECU, 1990 (Flickr, arseni.mourzenko)',
+			shape: 'coin',
+			alt: "10 ECU proof struck in 1990 for Ireland's presidency of the European Community (National Museum of Ireland)"
+		},
+		{
+			file: 'Ecu der Nederlanden. Geslagen ter gelegenheid van het honderdjarig bestaan van het Kon. Ned. Genootschap voor Munt- en Penningkunde, NG-1992-5-A.jpg',
+			shape: 'coin',
+			alt: '“Ecu der Nederlanden”, a private medal of 1992 for the centenary of the Royal Dutch Numismatic Society (Rijksmuseum)'
+		},
+		{
+			file: 'ECU 1993 token (Flickr, Leo Reynolds)',
+			shape: 'coin',
+			alt: 'ECU 1993 brass token, a private piece'
+		},
+		{
+			file: 'ECU Europa III token (Flickr, Leo Reynolds)',
+			shape: 'coin',
+			alt: '“Europa III” ECU brass token, a private piece'
+		},
+		{
+			file: '10 ECU specimen note, 1992 (Flickr, Vintage Printery)',
+			shape: 'note',
+			alt: '10 ECU specimen note, 1992, a private specimen sponsored by Euroserv, both sides'
+		}
+	],
+	// Current currencies with no coin or note picture before (flag icons; 2026-12-12).
+	EGP: [
+		{
+			file: 'Egypt 5 piastres coin (Flickr, Andersannipal)',
+			shape: 'coin',
+			alt: '5 piastres coin of Egypt (Sphinx), both sides'
+		}
+	],
+	ISK: [
+		{
+			file: 'Iceland 1000 krónur (Flickr, James Cridland)',
+			shape: 'note',
+			alt: '1,000 krónur note of Iceland (Brynjólfur Sveinsson)'
+		}
+	],
+	PLN: [
+		{
+			file: 'Poland 50 and 100 złotych (Flickr, Olgierd Pstrykotwórca)',
+			shape: 'note',
+			alt: '50 and 100 złotych notes of the National Bank of Poland'
+		}
+	],
+	VUV: [
+		{
+			file: 'Vanuatu 1000 vatu (Flickr, meccanohig)',
+			shape: 'note',
+			alt: '1,000 vatu note of the Reserve Bank of Vanuatu'
+		}
+	],
+	CNY: [
+		{
+			file: 'China 1 yuan (Flickr, nayukim)',
+			shape: 'note',
+			alt: "1 yuan note of the People's Bank of China (detail)"
+		}
+	],
+	IQD: [
+		{
+			file: 'Iraq 25 dinars (Flickr, D-Stanley)',
+			shape: 'note',
+			alt: '25 dinars note of the Central Bank of Iraq, 1986, both sides'
+		}
+	],
+	NGN: [
+		{
+			file: 'Nigeria 5 naira (Flickr, Shardayyy)',
+			shape: 'note',
+			alt: '5 naira note of the Central Bank of Nigeria, 2009'
+		}
+	],
+	PKR: [
+		{
+			file: 'Pakistan 2 rupees coin (Flickr, rchughtai)',
+			shape: 'coin',
+			alt: '2 rupee coin of Pakistan (Badshahi Mosque)'
+		}
+	],
+	BYN: [
+		{
+			file: 'Belarusian 10 ruble banknote (52190334468).jpg',
+			shape: 'note',
+			alt: '10 rubles note of the National Bank of Belarus (2009 design, issued 2016)'
+		}
+	],
+	CLP: [
+		{
+			file: '20000-chilean-pesos-banknote-andres-bello-obverse-1.jpg',
+			shape: 'note',
+			alt: '20,000 pesos note of the Central Bank of Chile (Andrés Bello)'
+		}
+	],
+	MMK: [
+		{
+			file: '2020MyanmarKyat.png',
+			shape: 'note',
+			alt: '1,000 kyats note of the Central Bank of Myanmar, 2020'
+		}
+	],
+	'X-CNG': [
+		{
+			file: '1000 Gold Yuan, Central Bank of China (1949) 03.jpg',
+			shape: 'note',
+			alt: '1,000 gold yuan note of the Central Bank of China, 1949'
+		}
+	],
+	ZRN: [
+		{
+			file: 'Zaire 50 nouveaux zaïres, 1994 (Flickr, Vintage Printery)',
+			shape: 'note',
+			alt: '50 nouveaux zaïres note of the Banque du Zaïre, 1994'
+		}
+	],
+	'X-AOG': [
+		{
+			file: 'Banco de Angola 5 angolares, 1947 (ANS 1992.117.30)',
+			shape: 'note',
+			alt: '5 angolares note of the Banco de Angola, 1947'
+		}
+	],
+	'X-BSP': [
+		{
+			file: 'Bahamas Government 10 shillings (ANS 1992.117.457)',
+			shape: 'note',
+			alt: '10 shillings note of the Bahamas Government, with Elizabeth II'
+		}
+	],
+	ARP: [
+		{
+			file: 'Banco Central de la República Argentina 500 pesos argentinos, 1984 (ANS 1992.117.260)',
+			shape: 'note',
+			alt: '500 pesos argentinos note, 1984 (José de San Martín)'
+		}
+	],
+	'X-QDR': [
+		{
+			file: 'Qatar and Dubai 50 dirhems, 1966, obverse (Flickr, Icarus Kuwait)',
+			shape: 'coin',
+			alt: '50 dirhems coin of Qatar and Dubai, 1966 (gazelle side)'
+		}
+	],
 	// Babylon weighed its silver; coins came only with the Persians, and stayed rare there. The
 	// Persian siglos (Greek for shekel) and the silver struck at Babylon itself after 331 BCE.
 	'X-XBS': [

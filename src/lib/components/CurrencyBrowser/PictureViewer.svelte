@@ -25,7 +25,7 @@
 	const src = $derived(shown && pictureSrc(shown, credits, 640));
 	let failed = $state(false);
 
-	$effect(() => loadFlags(images));
+	$effect(() => loadFlags(images, credits));
 	$effect(() => {
 		void src;
 		failed = false;

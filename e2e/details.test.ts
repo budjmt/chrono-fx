@@ -120,3 +120,20 @@ test('a series found but not used is cited, explained and listed, not converted 
 	await expect(table.getByRole('row')).toHaveCount(31);
 	await expect(table.getByRole('row').last()).toContainText('1,028,727,207,263');
 });
+
+test('a picture from outside Commons shows its stored copy, credited to its collection', async ({
+	page
+}) => {
+	const dialog = await details(page, 'British West Indies', /^Details of British West Indies/);
+	await expect(dialog.locator('.viewer .large img')).toHaveAttribute(
+		'src',
+		/proof-coin-1-cent-british-caribbean-territories-1955[^/]*\.webp$/
+	);
+	await expect(dialog.locator('.viewer .large img')).toHaveJSProperty('complete', true);
+	expect(
+		await dialog.locator('.viewer .large img').evaluate((i: HTMLImageElement) => i.naturalWidth)
+	).toBeGreaterThan(0);
+	await expect(dialog.locator('.credits')).toContainText(
+		'Jennifer McNair, Museums Victoria, CC BY 4.0, via Museums Victoria'
+	);
+});

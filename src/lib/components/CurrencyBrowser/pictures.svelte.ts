@@ -2,7 +2,8 @@ import type { Currency, CurrencyImage, ImageCredit } from '#lib/domain/types.js'
 
 /**
  * Where a currency's pictures (I4) come from at full size: current flags are flag-icons SVGs,
- * each loaded only when shown; the rest are Wikimedia Commons files. The single-file build can't
+ * each loaded only when shown; pictures from outside Commons are stored copies; the rest are
+ * Wikimedia Commons files. The single-file build can't
  * load sibling files, so there a flag is the same flag on Commons (`fallback`), or where Commons
  * has none it may show, flag-icons' own inlined (src/lib/assets/flags, written by build-catalog).
  */
@@ -24,6 +25,18 @@ const FLAGS: Record<string, () => Promise<string>> =
 				import: 'default'
 			});
 
+/**
+ * Stored copies of pictures from outside Commons (src/lib/assets/pictures, written by
+ * build-catalog), each loaded only when shown; the single-file build inlines them.
+ */
+const LOCAL: Record<string, () => Promise<string>> = import.meta.glob<string>(
+	'/src/lib/assets/pictures/*.webp',
+	{ query: '?url', import: 'default' }
+);
+
+/** Loaded URLs of those copies, by file name. */
+const localUrls = $state<Record<string, string>>({});
+
 /** A Wikimedia Commons file at `width` pixels (Commons scales and caches it). */
 export const commonsImage = (file: string, width: number) =>
 	`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replaceAll(' ', '_'))}?width=${width}`;
@@ -31,9 +44,12 @@ export const commonsImage = (file: string, width: number) =>
 /** Loaded flag-icons URLs, by flag code. */
 const flagUrls = $state<Record<string, string>>({});
 
-/** Start loading the flags among `images`. */
-export function loadFlags(images: CurrencyImage[]) {
+/** Start loading the flags among `images`, and the stored copies of pictures from outside Commons. */
+export function loadFlags(images: CurrencyImage[], credits: ImageCredit[] = []) {
 	for (const i of images) {
+		const local = i.credit !== undefined ? credits[i.credit]?.local : undefined;
+		if (local && !localUrls[local])
+			void LOCAL[`/src/lib/assets/pictures/${local}`]?.().then((u) => (localUrls[local] = u));
 		const code = i.flag;
 		if (!code || flagUrls[code]) continue;
 		void loaderFor(code)?.().then((u) => (flagUrls[code] = u));
@@ -63,6 +79,7 @@ export function pictureSrc(
 	width: number
 ): string | undefined {
 	const credit = pictureCredit(i, credits);
+	if (credit?.local) return localUrls[credit.local];
 	return credit ? commonsImage(credit.file, width) : i.flag ? flagUrls[i.flag] : undefined;
 }
 

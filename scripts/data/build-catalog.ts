@@ -858,6 +858,19 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 					title: 'Wikimedia Commons',
 					url: 'https://commons.wikimedia.org/'
 				}
+			},
+			{
+				id: 'museum-collections',
+				name: 'Collections outside Commons (coin and note pictures that Commons lacks)',
+				url: 'https://collections.museumsvictoria.com.au/',
+				license: 'Per picture, some for non-commercial use only; credited with each image',
+				ref: {
+					type: 'webpage',
+					author:
+						'Museums Victoria; the American Numismatic Society (MANTIS); Estonian museums (MuIS); Flickr photographers',
+					title: 'Coin and banknote photos',
+					url: 'https://collections.museumsvictoria.com.au/'
+				}
 			}
 		]
 	};

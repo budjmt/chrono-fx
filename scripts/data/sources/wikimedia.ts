@@ -443,6 +443,18 @@ export const commonsThumb = (file: string, width: number) =>
 		`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replaceAll(' ', '_'))}?width=${width}`
 	);
 
-/** Free licenses an image may carry to be shown (D11: non-commercial, attribution given). */
+/** An image from outside Commons (OUTSIDE_FILES), as its collection serves it, cached. */
+export const outsideImage = (url: string) => cachedGet('outside-image', url);
+
+/**
+ * Licenses an image may carry to be shown (D11, D13: the app is non-commercial, attribution given):
+ * public domain, CC0 and every CC BY license, the non-commercial and no-derivatives ones included.
+ */
 export const isFreeLicense = (license: string) =>
-	/^(public domain|pd\b|cc0|cc by(-sa)? \d|cc-by(-sa)?-\d)/i.test(license.trim());
+	/^(public domain|pd\b|cc0|cc[ -]by(-nc)?(-sa|-nd)?[ -]\d)/i.test(license.trim());
+
+/** A license that allows no derivatives (ND): the picture is shown whole, never cropped or masked (D13). */
+export const isNoDerivatives = (license: string) => /^cc[ -]by(-nc)?-nd\b/i.test(license.trim());
+
+/** A license for non-commercial use only (NC), named as such in the credit (D13). */
+export const isNonCommercial = (license: string) => /^cc[ -]by-nc\b/i.test(license.trim());

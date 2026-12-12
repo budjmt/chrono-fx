@@ -102,20 +102,20 @@ describe('choosePictures', () => {
 	it('shows a period flag only when no other currency shows the same flag', () => {
 		const ao = [{ ...s('Flag of Angola.svg', 1975), code: 'AO', item: 'Q916' }];
 		const p = choosePictures(
-			[cur('AOA', 'AO'), cur('AON', 'AO', 1999), cur('AOR', 'AO', 1999)],
+			[cur('AOA', 'AO'), cur('X-AO-1', 'AO', 1999), cur('X-AO-2', 'AO', 1999)],
 			names,
 			ao,
 			new Map([
-				['AON', { image_1: 'Note.jpg', image_title_1: '100 kwanza banknote' }],
-				['AOR', { image_1: 'Coin.jpg', image_title_1: '1 kwanza coin' }]
+				['X-AO-1', { image_1: 'Note.jpg', image_title_1: '100 kwanza banknote' }],
+				['X-AO-2', { image_1: 'Coin.jpg', image_title_1: '1 kwanza coin' }]
 			])
 		);
 		expect(p.get('AOA')?.primary?.kind).toBe('flag');
 		// Angola's flag since 1975 is shared, so the notes, then coins, come first.
-		expect(p.get('AON')?.primary).toMatchObject({ kind: 'note', file: 'Note.jpg' });
-		expect(p.get('AOR')?.primary).toMatchObject({ kind: 'coin', file: 'Coin.jpg' });
+		expect(p.get('X-AO-1')?.primary).toMatchObject({ kind: 'note', file: 'Note.jpg' });
+		expect(p.get('X-AO-2')?.primary).toMatchObject({ kind: 'coin', file: 'Coin.jpg' });
 		// The gallery still has the flag of the time.
-		expect(p.get('AON')?.all.map((x) => x.kind)).toEqual(['note', 'era-flag']);
+		expect(p.get('X-AO-1')?.all.map((x) => x.kind)).toEqual(['note', 'era-flag']);
 	});
 
 	it('uses a unique period flag before a banknote', () => {

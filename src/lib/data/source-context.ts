@@ -81,6 +81,11 @@ export const CONTEXT: Record<
 		context:
 			'Banknote and coin pictures, and historical flags. Only freely licensed files are used; each is credited in the currency’s details.'
 	},
+	'museum-collections': {
+		group: 'catalog',
+		context:
+			'Banknote and coin pictures that Commons lacks, mostly for retired currencies: museums’ own photos (Museums Victoria; the American Numismatic Society; the Võrumaa Museum through MuIS) and photographers’ photos on Flickr. Some are licensed for non-commercial use only (NC), which the app is; each is credited in the currency’s details, with its licence and collection.'
+	},
 	'wikipedia-infobox': {
 		group: 'catalog',
 		context:

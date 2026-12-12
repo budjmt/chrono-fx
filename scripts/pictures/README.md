@@ -27,29 +27,116 @@ response cache live in `.cache/pictures/` (gitignored).
 ## Curated pictures
 
 `CURRENCY_IMAGES` and `GALLERY_IMAGES` in `scripts/data/overrides.ts` hold pictures chosen by hand,
-mostly for retired currencies that the harvest found nothing for. Besides the file's own licence
-tag, which the build checks, a curated picture must pass the currency section of the country's page
-in [Commons:Copyright rules by territory](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory):
-a photographer's own licence covers the photo, not a note or coin design that is still in
-copyright. So a file is used when its tag rests on the design (a currency or government template,
-or age), or the country's rule allows its currency; and not when it is someone's own photo of a
-recent design from a country whose rule doesn't, or that has no rule. Photos copied from dealers'
-and catalogue sites are not used either.
+mostly for retired currencies that the harvest found nothing for.
+
+Licensing follows spec D13 (decided 2026-12-12). The photo's own licence must allow non-commercial
+use, which the build checks: public domain, CC0, or any CC BY licence, the non-commercial (NC) and
+no-derivatives (ND) ones included. The copyright in the note's or coin's design is not a test. An ND
+picture is shown whole: the build refuses a crop for one and draws its icon without a circle mask.
+A collection's own terms are kept as well. Photos copied from dealers' and catalogue sites are not
+used, since their makers gave no licence. A picture is removed on request.
+
+Before 2026-12-12 a curated picture also had to pass the currency section of the country's page in
+[Commons:Copyright rules by territory](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory).
+The pictures that test kept out are now used: the Bulgarian levs of 1952 and 1962, the Chilean
+escudo, the Mozambican metical of 1980–2006, the São Tomé dobra, the Nicaraguan córdoba of 1988–1991
+and the Equatorial Guinean ekwele.
 
 Searched for on 2026-12-11 and 2026-12-12, by text in several languages, by category, and through
-every language's article on the currency, without a usable result:
+every language's article on the currency. Still no picture of the currency on Commons: the Western
+Samoan pound, Tongan pound, Algerian new franc of 1960–1964, Malawian and Zambian pounds, Portuguese Guinean and
+Mozambican escudos, Maldivian rupee, Croatian dinar, both Bosnian dinars,
+new zaïre,
+Vietnamese đồng of 1978–1985, the Maltese pound (the files are a stamp,
+a specimen of 1886 and euro notes) and the Gambian pound (the only coin photo is copied from a
+dealer's site). The British West Indies dollar, Latvian ruble of 1992, Guinean franc, Qatar and
+Dubai riyal, Macedonian denar, Cuban convertible peso, the three Angolan kwanzas, Uruguayan peso,
+Angolan angolar, Bahamian pound and Argentine peso of 1983–1985 come from outside Commons (below).
 
-- No picture of the currency on Commons at all: the Western Samoan pound, Tongan pound, Angolan
-  angolar, Guinean franc of 1960–1971, Qatar and Dubai riyal, Bahamian pound, British West Indies
-  dollar, Algerian new franc of 1960–1964, Malawian and Zambian pounds, Portuguese Guinean and
-  Mozambican escudos, Maldivian rupee, Argentine peso of 1983–1985, Croatian dinar, both Bosnian
-  dinars, Macedonian denar of 1992, Latvian ruble of 1992 (the files are of the 1919 ruble), new
-  zaïre, Cuban convertible peso, Angolan kwanzas of 1977–1999, Vietnamese đồng of 1978–1985 and
-  Uruguayan peso of 1975–1993.
-- Pictures exist, but not under that test: the Maltese pound (the Bank of Malta forbids
-  derivatives), the Bulgarian levs of 1952 and 1962 (the National Bank requires permission for
-  every issue), Chilean escudo (the museum's photos are of designs the Central Bank holds),
-  Mozambican metical of 1980–2006 (70 years), Gambian pound (the only coin photo comes from a
-  dealer's site), the São Tomé dobra, Nicaraguan córdoba of 1988–1991 and Equatorial Guinean ekwele
-  (own photos, with no rule that allows the design), and the Egyptian piastre's catalogue scans
-  (copied from a coin catalogue site; a museum photo is used instead).
+The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
+pieces made in it, each captioned with what it is:
+
+- Commemorative coins issued in ECU: France's 100 francs / 15 écus of 1990, Luxembourg's
+  25 ECU of 1998 (the icon, cropped to the reverse; Commons, CC0), Gibraltar's 35 ecus / 25 pounds of 1992, a Dutch 10 ecu
+  proof of 1995, and an Irish 10 ECU proof of 1990 (photographed in the National Museum of
+  Ireland). Whether the Dutch, Irish and Luxembourg pieces were legal tender has not been checked.
+- Private pieces: the Rijksmuseum's "Ecu der Nederlanden", a medal of 1992 for the Royal Dutch
+  Numismatic Society's centenary (Commons, CC0); two brass tokens, "ECU 1993" and "Europa III",
+  which the photographs alone identify as private (their Flickr pages carry no description); and a
+  10 ECU specimen note of 1992 sponsored by Euroserv.
+
+Nothing was found for the European Unit of Account (1975–1978), on Openverse or Commons. The
+"Europa" pieces of 1928 on Commons (Category:Europa (coinage)) are an interwar private issue,
+unrelated to either unit. Gibraltar's Eurotunnel ECUs are in the Science Museum Group's collection,
+whose site refuses automated requests, so that picture's licence could not be checked.
+
+## Pictures from outside Commons
+
+`OUTSIDE_FILES` in `scripts/data/overrides.ts` holds museums' own photos, for
+currencies that Commons has nothing usable for. A curated entry names one by its key. The build
+checks the licence as it checks a Commons file's, renders the icon from the collection's image, and
+writes a copy at most 2000 pixels on its longer side to `src/lib/assets/pictures/` (removing copies
+no longer used), which the gallery shows in place of a Commons thumbnail. The credit names the
+photographer, the collection and the licence. Note in the table below when a licence is for
+non-commercial use only (NC). Record where the licence
+was read, since a collection's own site may refuse automated requests.
+
+| Currency | Picture | Licence | Licence read at |
+| --- | --- | --- | --- |
+| British West Indies dollar | Museums Victoria 74391, a 1 cent proof coin of 1955 (photo: Jennifer McNair) | CC BY 4.0 | Openverse's record; the museum's site refuses automated requests. Crown copyright in the design (50 years) has expired. |
+| Latvian ruble of 1992 | Võrumaa Muuseum VK 5328:8 N 68:2, a 20 rubļu note | CC BY 4.0 | The object's page in MuIS (CC BY 4.0), found through Europeana. Latvia's rule on Commons allows its currency. |
+| Cuban convertible peso | 3 pesos convertibles, 1994 (Flickr: mike, mlcastle) | CC BY-SA 2.0 | The photo's page on Flickr, as for every Flickr picture here. |
+| Guinean franc of 1960–1971 | 500 francs, 1960 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
+| Qatar and Dubai riyal | 50 dirhems, 1966, both sides (Flickr: Icarus Kuwait) | CC BY-NC-ND 2.0 (**NC**, ND: shown whole) | Flickr. |
+| Macedonian denar of 1992 | 5,000 denari, 1992 (Flickr: kradeki) | CC BY-NC 2.0 (**NC**) | Flickr. |
+| Angolan kwanza of 1977–1991 | 500 kwanzas, 1979 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
+| Angolan new kwanza | 500 novos kwanzas, issued 1991 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
+| Angolan readjusted kwanza | 50,000 kwanzas reajustados, 1995 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
+| Uruguayan peso of 1975–1993 | 500 nuevos pesos, 1991 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
+| Angolan angolar | 10 and 5 angolares, 1947 (ANS 1992.117.31 and .30) | CC BY-NC 4.0 (**NC**) | The record's NUDS/XML (`<license for="images">`), as for every ANS picture here. |
+| Bahamian pound | £1 and 10 shillings of the Bahamas Government (ANS 1992.117.460 and .457) | CC BY-NC 4.0 (**NC**) | ANS. |
+| Argentine peso of 1983–1985 | 1,000 and 500 pesos argentinos, 1984 (ANS 1992.117.261 and .260) | CC BY-NC 4.0 (**NC**) | ANS. |
+| Chinese gold yuan | (Commons) 100,000 and 1,000 gold yuan, 1949 | Public domain | Commons. |
+| Zambian pound | 1 shilling, 1964 (Museums Victoria 79479, photo: Heath Warwick) | CC BY 4.0 | Openverse's record. |
+| Lao kip of 1976–1979 | 1 kip, 1976 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
+| Portuguese Guinea escudo | 1 escudo, 1946 (Flickr: Numismatic Coins & History) | CC BY-NC-ND 2.0 (**NC**, ND: shown whole) | Flickr. |
+| New zaïre | 100 nouveaux zaïres, 1993, and 50, 1994 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
+| Current currencies, gallery only | Egypt 5 piastres (Andersannipal, public domain mark); Iceland 1,000 krónur (James Cridland); Poland 50 and 100 złotych (Olgierd Pstrykotwórca); China 1 yuan (nayukim); Iraq 25 dinars (D-Stanley); Nigeria 5 naira (Shardayyy), all CC BY 2.0; Vanuatu 1,000 vatu (meccanohig) and Pakistan 2 rupees (rchughtai), CC BY-NC-SA 2.0 (**NC**) | as listed | Flickr. Belarus 10 rubles, Chile 20,000 pesos and Myanmar 1,000 kyats are Commons files. |
+| Estonian kroon of 1928–1940 | 100 krooni, 1935, and 5 krooni, 1929 (Flickr: tm-tm) | CC BY-SA 2.0 | Flickr. |
+| European Currency Unit | France 100 francs / 15 écus, 1990; Gibraltar 35 ecus, 1992; Netherlands 10 ecu, 1995 (Flickr: Numismatic Coins & History, a dealer that licenses its own photos) | CC BY-NC-ND 2.0 (**NC**, ND: shown whole) | Flickr. |
+| European Currency Unit | Ireland 10 ECU, 1990 (Flickr: arseni.mourzenko) | CC BY-NC 2.0 (**NC**) | Flickr. |
+| European Currency Unit | Private tokens "ECU 1993" and "Europa III" (Flickr: Leo Reynolds); 10 ECU specimen note, 1992 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
+
+Searched on 2026-12-12, outside Commons, for the currencies still without a picture:
+
+- **Openverse** (anonymous: 100 requests a minute, 1,000 a day): the Museums Victoria photos, and on
+  Flickr the Cuban, Guinean, Qatar and Dubai, Macedonian, Angolan and Uruguayan pictures, most of
+  them NC. Search NC and ND licences as well (`license=by-nc,by-nc-sa,by-nc-nd,by-nd`); the first
+  sweep left them out. A registered client (`scripts/pictures/openverse-auth.py`, credentials in the file `OPENVERSE_CREDENTIALS` names) gets 100 a minute and 10,000 a day once its e-mail is verified, though `/v1/rate_limit/` goes on reporting `"verified": false` (Openverse issue #5603); the `x-ratelimit-limit-oauth2_client_credentials_*` headers on a search show the real limits.
+  Flickr serves a larger size of a photo than Openverse's link with `_b` before `.jpg`.
+- **American Numismatic Society** (MANTIS, no key; its Atom feed takes Solr queries such as
+  `angola AND year_num:[1926 TO 1958] AND imagesavailable:true`, and answers in 10 to 100
+  seconds): the angolar, Bahamian pound and Argentine peso. Images of objects made after 1925 are
+  CC BY-NC 4.0; the record's NUDS/XML states it. It also holds Western Samoan tala notes of 1967 and
+  later, Tongan items and Gambian, Maltese, Chilean and Bulgarian money of these years, without
+  images.
+- **Openverse, wider sweep** (registered, 2026-12-12; several terms and languages a currency): the
+  gold yuan, Zambian pound, Lao kip, Portuguese Guinea escudo and new zaïre, and pictures for
+  current currencies that showed only a flag. Openverse's index of Commons is out of date: many of
+  the Commons files it lists for current notes (Algeria, Iraq, Nigeria, Pakistan, Sudan, Taiwan,
+  Uganda, Uruguay, Zambia, Zaïre 1993) have been deleted; look each up by page id first. Nothing
+  for the Samoan, Tongan, Maltese, Malawian and Gambian pounds, the Algerian new franc, the
+  Maldivian rupee, the Croatian and Bosnian dinars, the đồngs of 1975–1985, or the Malian and
+  Monégasque francs.
+- **Europeana** (demonstration key): the Latvian ruble.
+- **Smithsonian Open Access** (api.data.gov key): the National Numismatic Collection has records for
+  most of these (a Gambian pound note of about 1965, Gambian coins of 1966, Tongan pa'anga), but none
+  has a picture online. Filter with `online_visual_material:true`; `online_media_type:Images` does
+  not exclude records without one.
+- **Te Papa** (API key; numismatic records have identifiers starting `NU`, as in
+  `identifier:NU* AND Samoa`): nothing for these currencies in their years. Its Samoan coins of
+  1967 (sene) have no images; its CC BY-NC-ND money is mostly of the 19th century. Its terms allow
+  CC BY-NC-ND images to be stored but not cropped, and "All Rights Reserved" ones only through its
+  link, at most 1,000 pixels.
+- **Not used**: the Rijksmuseum (almost nothing in these years); Auckland Museum, Museums Victoria's
+  own site and Finna (bot checks, not got round).

@@ -18,7 +18,7 @@
  * show meanwhile.
  */
 import { createRequire } from 'node:module';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -32,6 +32,7 @@ import {
 	CURRENCY_IMAGES,
 	EXCLUDED_FLAG_FILES,
 	GALLERY_IMAGES,
+	OUTSIDE_FILES,
 	FLAG_ERAS,
 	WITHDRAWN_TERRITORIES,
 	FILED_UNDER
@@ -41,6 +42,8 @@ import {
 	commonsThumb,
 	flagStatements,
 	isFreeLicense,
+	isNoDerivatives,
+	outsideImage,
 	plainWikitext,
 	type FlagStatement,
 	type Infobox
@@ -50,6 +53,35 @@ const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const FLAG_ICONS = resolve(dirname(require.resolve('flag-icons/package.json')), 'flags/4x3');
 export const SPRITE_PATH = resolve(root, 'src/lib/assets/icons.webp');
+/** Copies of pictures from outside Commons, shown in the gallery in their place (OUTSIDE_FILES). */
+export const PICTURES_DIR = resolve(root, 'src/lib/assets/pictures');
+/** Longest side of those copies (D13). */
+const PICTURE_SIZE = 2000;
+
+/** A picture `width` pixels wide: a Commons file, or one from outside Commons (OUTSIDE_FILES). */
+async function pictureAt(file: string, width: number): Promise<Buffer> {
+	const outside = OUTSIDE_FILES[file];
+	if (!outside) return commonsThumb(file, width);
+	return sharp(await outsideImage(outside.image))
+		.resize({ width, withoutEnlargement: true })
+		.png()
+		.toBuffer();
+}
+
+/** A picture whose license allows no derivatives: shown whole, never cropped or masked (D13). */
+const mustStayWhole = (file: string) => {
+	const outside = OUTSIDE_FILES[file];
+	return outside !== undefined && isNoDerivatives(outside.license);
+};
+
+/** The name of the stored copy of an outside picture: its key, in plain letters and digits. */
+export const localName = (file: string) =>
+	`${file
+		.normalize('NFKD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '')}.webp`;
 
 /** Cell size: 2× the largest icon drawn (40 × 30 CSS px on a card). */
 export const CELL: [number, number] = [80, 60];
@@ -84,6 +116,8 @@ export type Plan =
 			crop?: Crop;
 			/** A single coin photographed on its own: masked to a circle. */
 			round?: boolean;
+			/** false: the crop as given, without looking for the first object in it. */
+			trim?: boolean;
 			alt: string;
 			infobox?: boolean;
 			/** Face value in the currency's main unit (0.5 for 50 cents), when known. */
@@ -310,6 +344,7 @@ export function choosePictures(
 							file: curated.file,
 							crop: curated.crop,
 							round: curated.round ?? curated.shape === 'coin',
+							trim: curated.trim,
 							alt: curated.alt
 						}
 					]
@@ -319,6 +354,7 @@ export function choosePictures(
 				file: g.file,
 				crop: g.crop,
 				round: g.round ?? g.shape === 'coin',
+				trim: g.trim,
 				alt: g.alt
 			})),
 			...infoboxImages(boxes.get(c.id) ?? {}, c.name).map((i) => ({ ...i, infobox: true })),
@@ -463,13 +499,19 @@ async function render(p: Plan): Promise<Buffer> {
 	if (p.kind === 'era-flag' && p.current && hasCurrentFlag(p.current))
 		return render({ kind: 'flag', territory: p.current, alt: p.alt });
 	if (p.kind === 'era-flag') {
-		return sharp(await commonsThumb(p.file, 240))
+		return sharp(await pictureAt(p.file, 240))
 			.resize(W, H, { fit: 'cover' })
 			.ensureAlpha()
 			.raw()
 			.toBuffer();
 	}
-	let img = sharp(await commonsThumb(p.file, 480));
+	let img = sharp(await pictureAt(p.file, 480));
+	if (mustStayWhole(p.file))
+		return img
+			.resize(W, H, { fit: 'contain', background: transparent })
+			.ensureAlpha()
+			.raw()
+			.toBuffer();
 	const { width = 0, height = 0 } = await img.metadata();
 	if (p.crop === 'left')
 		img = sharp(
@@ -492,7 +534,10 @@ async function render(p: Plan): Promise<Buffer> {
 		);
 	// The first object alone (one side of a coin or note), without the background around it.
 	const flat = await img.clone().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-	let box = objectBox(flat.data, flat.info.width, flat.info.height, 4);
+	let box =
+		p.trim === false
+			? { left: 0, top: 0, width: flat.info.width, height: flat.info.height }
+			: objectBox(flat.data, flat.info.width, flat.info.height, 4);
 	// Two coins touching, with no background between them: one half.
 	if (p.round && box.width > box.height * 1.7) box = { ...box, width: Math.round(box.width / 2) };
 	if (p.round && box.height > box.width * 1.7) box = { ...box, height: Math.round(box.height / 2) };
@@ -564,7 +609,9 @@ export async function buildIcons(
 	const files = [...pictures.values()].flatMap((p) =>
 		p.all.flatMap((x) => ('file' in x ? [x.file] : []))
 	);
-	const info = await commonsFiles(files);
+	const info = await commonsFiles(files.filter((f) => !OUTSIDE_FILES[f]));
+	for (const [file, o] of Object.entries(OUTSIDE_FILES))
+		info.set(file, { file, url: o.page, license: o.license, licenseUrl: o.licenseUrl });
 	const credits: ImageCredit[] = [];
 	const creditOf = new Map<string, number>();
 	const usable = (id: string, p: Plan) => {
@@ -575,13 +622,17 @@ export async function buildIcons(
 				throw new Error(`${id}: ${p.file} is ${f ? `licensed ${f.license}` : 'not on Commons'}`);
 			return false;
 		}
+		if (mustStayWhole(p.file) && 'crop' in p && p.crop)
+			throw new Error(`${id}: ${p.file} is licensed ${f.license}, so it can't be cropped`);
 		if (!creditOf.has(p.file)) {
 			creditOf.set(p.file, credits.length);
+			const outside = OUTSIDE_FILES[p.file];
 			credits.push({
 				file: f.file,
 				url: f.url,
 				license: f.license,
-				...(f.licenseUrl ? { licenseUrl: f.licenseUrl } : {})
+				...(f.licenseUrl ? { licenseUrl: f.licenseUrl } : {}),
+				...(outside ? { author: outside.author, via: outside.via, local: localName(p.file) } : {})
 			});
 		}
 		return true;
@@ -668,6 +719,23 @@ export async function buildIcons(
 	mkdirSync(dirname(SPRITE_PATH), { recursive: true });
 	const old = existsSync(SPRITE_PATH) ? readFileSync(SPRITE_PATH) : undefined;
 	if (!old?.equals(sprite)) writeFileSync(SPRITE_PATH, sprite);
+
+	// The gallery's copies of pictures from outside Commons; any no longer used are removed.
+	mkdirSync(PICTURES_DIR, { recursive: true });
+	const kept = new Set<string>();
+	for (const c of credits) {
+		const outside = OUTSIDE_FILES[c.file];
+		if (!c.local || !outside) continue;
+		kept.add(c.local);
+		const copy = await sharp(await outsideImage(outside.image))
+			.resize(PICTURE_SIZE, PICTURE_SIZE, { fit: 'inside', withoutEnlargement: true })
+			.webp({ quality: 82, effort: 6 })
+			.toBuffer();
+		const path = resolve(PICTURES_DIR, c.local);
+		if (!(existsSync(path) && readFileSync(path).equals(copy))) writeFileSync(path, copy);
+	}
+	for (const f of readdirSync(PICTURES_DIR))
+		if (f.endsWith('.webp') && !kept.has(f)) rmSync(resolve(PICTURES_DIR, f));
 	console.log(
 		`Icons: ${icons.size} currencies, ${count} pictures (${[...icons.values()].filter((i) => i.kind === 'flag').length} flags, ` +
 			`${[...icons.values()].filter((i) => i.kind === 'era-flag').length} era flags, ` +

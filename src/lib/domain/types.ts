@@ -317,10 +317,16 @@ export interface CurrencyImage {
 /** Author and license of a Wikimedia Commons file shown as an icon (I4). */
 export interface ImageCredit {
 	file: string;
-	/** The file's description page. */
+	/** The file's description page (on Commons, or in the collection it comes from). */
 	url: string;
 	license: string;
 	licenseUrl?: string;
+	/** Who made it, for a picture from outside Commons (Commons credits link to the file's page). */
+	author?: string;
+	/** The collection it comes from, when that isn't Wikimedia Commons. */
+	via?: string;
+	/** The stored copy shown in its place (src/lib/assets/pictures), for a picture from outside Commons. */
+	local?: string;
 }
 
 /** Predecessor → successor (docs/spec.md §6.1). Cited per link (§6.3). */

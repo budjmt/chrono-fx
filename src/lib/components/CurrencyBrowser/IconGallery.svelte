@@ -29,7 +29,7 @@
 	let failed = $state(false);
 
 	$effect(() => {
-		if (open) loadFlags(images);
+		if (open) loadFlags(images, credits);
 	});
 	const at = $derived(Math.min(index, images.length - 1));
 	function step(by: number) {
@@ -106,13 +106,15 @@
 					<a href={credit.url} target="_blank" rel="noopener noreferrer">
 						{credit.file}
 					</a>.
+					{#if credit.author}{credit.author},{/if}
 					{#if credit.licenseUrl}<a
 							href={credit.licenseUrl}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
 							{credit.license}
-						</a>{:else}{credit.license}{/if}, via Wikimedia Commons{#if shown.dated}; dated by
+						</a>{:else}{credit.license}{/if}, via {credit.via ??
+						'Wikimedia Commons'}{#if shown.dated}; dated by
 						<a href={shown.dated.url} target="_blank" rel="noopener noreferrer">
 							{shown.dated.citation}
 						</a>{:else}{shown.infobox

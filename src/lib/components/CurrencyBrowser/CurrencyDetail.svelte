@@ -541,11 +541,13 @@
 						<a href={credit.url} target="_blank" rel="noopener noreferrer">
 							{credit.file}
 						</a>,
+						{#if credit.author}{credit.author},{/if}
 						{#if credit.licenseUrl}
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 							<a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">
 								{credit.license}
-							</a>{:else}{credit.license}{/if}, via Wikimedia Commons{#if img.dated}; dated by
+							</a>{:else}{credit.license}{/if}, via {credit.via ??
+							'Wikimedia Commons'}{#if img.dated}; dated by
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 							<a href={img.dated.url} target="_blank" rel="noopener noreferrer">
 								{img.dated.citation}
