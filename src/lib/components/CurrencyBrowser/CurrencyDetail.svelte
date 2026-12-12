@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { displayCode, listName } from '#lib/data/catalog.js';
-	import { formatYears } from '#lib/domain/period.js';
+	import { formatYear, formatYears } from '#lib/domain/period.js';
 	import type {
 		Currency,
 		CurrencyId,
@@ -39,7 +39,6 @@
 		imageCredits = [],
 		locale,
 		nameOf,
-		currencyOf,
 		favorite,
 		selected,
 		side,
@@ -63,8 +62,6 @@
 		/** For numbers: the reader's locale, as in the converter. */
 		locale?: string;
 		nameOf: (id: CurrencyId) => string;
-		/** For the years of the currencies it replaced or became. */
-		currencyOf?: (id: CurrencyId) => Currency | undefined;
 		favorite: boolean;
 		selected: Record<Side, CurrencyId>;
 		side: Side;
@@ -89,12 +86,14 @@
 	const codes = $derived(c.eras ? c.eras.map((e) => e.id) : [c.id]);
 	const links = $derived(history ? lineageOf(history, codes) : []);
 
-	/** A currency it replaced or became, with its code and years: "Polish marka (X-PLM, 1917–1924)". */
+	/** A currency it replaced, became or split into, with its code and the year of the changeover
+	 * between them: "Euro (EUR, 1999)". */
 	function relative(id: CurrencyId): string {
-		const other = currencyOf?.(id);
-		const years = other ? yearsInUse(other) : 'Current';
-		const span = years === 'Current' ? '' : `, ${years.replace(/^Since /, 'since ')}`;
-		return `${nameOf(id)} (${displayCode(id)}${span})`;
+		const link = links.find(
+			(l) => (l.to === id && codes.includes(l.from)) || (l.from === id && codes.includes(l.to))
+		);
+		const year = link ? `, ${formatYear(parseInt(link.date, 10))}` : '';
+		return `${nameOf(id)} (${displayCode(id)}${year})`;
 	}
 	const fxRuns = $derived(
 		history ? codes.flatMap((id) => sourceRuns(history, history.fx[id])) : []

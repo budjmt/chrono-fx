@@ -139,12 +139,12 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(gallery).toBeHidden();
 		await expect(dialog).toBeVisible();
 		// A linked currency opens its own details.
-		// Each with its years: the euro has been in use since 1999.
-		await dialog.getByRole('button', { name: 'Euro (EUR, since 1999)' }).click();
+		// Each with the year of the changeover: the mark became the euro in 1999.
+		await dialog.getByRole('button', { name: 'Euro (EUR, 1999)' }).click();
 		await expect(dialog.getByRole('heading', { name: 'Euro', level: 3 })).toBeFocused();
 		// Its predecessors lead with the most relevant one: the ECU, replaced at 1:1.
 		await expect(dialog.locator('dd').filter({ hasText: '(XEU,' }).first()).toHaveText(
-			/^European Currency Unit \(XEU, \d{4}–1998\)/
+			/^European Currency Unit \(XEU, 1999\), Andorran Peseta \(ADP, 1999\)/
 		);
 		await dialog.getByRole('button', { name: 'All currencies' }).click();
 		await expect(dialog.getByRole('button', { name: 'Details of Deutsche Mark' })).toBeFocused();
@@ -519,6 +519,6 @@ test('a currency still in use lists the ones that split off from it in its detai
 	await expect(card).not.toContainText('Became');
 	await card.getByRole('button', { name: 'Details of British Pound' }).click();
 	await expect(dialog.getByText('Split off', { exact: true })).toBeVisible();
-	await dialog.getByRole('button', { name: /^Sri Lankan Rupee \(LKR, since 1872\)/ }).click();
+	await dialog.getByRole('button', { name: /^Sri Lankan Rupee \(LKR, 1872\)/ }).click();
 	await expect(dialog.getByRole('heading', { name: 'Sri Lankan Rupee', level: 3 })).toBeFocused();
 });
