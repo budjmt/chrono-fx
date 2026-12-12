@@ -2983,3 +2983,13 @@ describe('golden: changeovers from the Bundesbank’s metadata (R-024, 2026-12-1
 		expect(run(100, 'XOF', 1960, 'XOF', 2000).ok).toBe(true);
 	});
 });
+
+describe('golden: the abolition of the tael (R-024, 2026-12-12)', () => {
+	it('turns 0.715 Shanghai taels into a yuan from 6 April 1933', () => {
+		expect(history.lineage.find((x) => x.from === 'X-CNT' && x.to === 'X-CNU')).toMatchObject({
+			ratio: 0.715,
+			date: '1933-04-06',
+			tier: 'B'
+		});
+	});
+});

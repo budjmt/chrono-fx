@@ -1302,6 +1302,18 @@ export const LINEAGE: LineageLink[] = [
 	link('XOF', 'MRO', '1973-06-29', 5, 'B', {
 		...OFFICIAL('XOF → MRO', book('bundesbank-metadata', 160, '5 CFA francs = 1 ouguiya'), 160)
 	}),
+	// R-024: the end of the tael. The yuan was fixed at 0.715 Shanghai taels on 8 March 1933 and
+	// the tael abolished everywhere from 6 April.
+	link('X-CNT', 'X-CNU', '1933-04-06', 0.715, 'B', {
+		...OFFICIAL(
+			'X-CNT → X-CNU',
+			doc('zhwiki-feiliang', [
+				'将国币厘价定位0.715两（上海规元）/元',
+				'在上海应以规元银七钱一分五厘折合银币一元为标准'
+			])
+		),
+		note: 'The yuan was fixed at 0.715 Shanghai taels on 8 March 1933, and from 6 April sums in taels were paid in yuan at that rate (elsewhere, first into Shanghai taels at the day’s rate)'
+	}),
 	// R-024: changeovers the Bundesbank's metadata on its exchange-rate statistics records.
 	link('X-CNU', 'X-CNG', '1948-08-19', 3e6, 'B', {
 		...OFFICIAL(

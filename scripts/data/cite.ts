@@ -158,6 +158,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://sv.wikipedia.org/w/index.php?title=Skilling&action=render',
 		html: true
 	},
+	// The abolition of the tael in 1933, at 0.715 Shanghai taels to the yuan (R-024).
+	'zhwiki-feiliang': {
+		citation: 'Wikipedia (Chinese), “Abolition of the tael” (废两改元)',
+		url: 'https://zh.wikipedia.org/wiki/%E5%BA%9F%E4%B8%A4%E6%94%B9%E5%85%83',
+		text: 'https://zh.wikipedia.org/w/index.php?title=%E5%BA%9F%E4%B8%A4%E6%94%B9%E5%85%83&action=render',
+		html: true
+	},
 	// The koban's issues (R-038).
 	'jawiki-koban': {
 		citation: 'Wikipedia (Japanese), “Koban” (小判)',
