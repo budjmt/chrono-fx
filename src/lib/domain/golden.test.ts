@@ -2877,3 +2877,27 @@ describe('golden: the old Polish złoty by its silver (R-024, 2026-12-11)', () =
 		expect(l.date).toBe('1842');
 	});
 });
+
+describe('golden: Poland’s chain through the wars (R-024, 2026-12-11)', () => {
+	it('links the marka to the Papiermark and the occupation złoty on both sides, without converting through them', () => {
+		const link = (from: string, to: string) =>
+			history.lineage.find((x) => x.from === from && x.to === to)!;
+		expect(link('X-DEP', 'X-PLM')).toMatchObject({ ratio: 1, date: '1917', informational: true });
+		expect(link('X-PLL', 'X-PLG')).toMatchObject({
+			ratio: 1,
+			date: '1940-04-08',
+			informational: true
+		});
+		expect(link('X-PLG', 'X-PLB')).toMatchObject({
+			ratio: 1,
+			date: '1945-01-10',
+			tier: 'A',
+			informational: true
+		});
+	});
+	it('gives the occupation złoty 2 to the Reichsmark, 1940–1944', () => {
+		const r = run(2, 'X-PLG', 1942, 'X-DER', 1942, 'cti');
+		near(amount(r), 1, 1e-6);
+		expect(r).toMatchObject({ ok: true });
+	});
+});

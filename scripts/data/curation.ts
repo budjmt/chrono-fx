@@ -734,6 +734,16 @@ export const FX_PEGS: {
 	note: string;
 	cite: Citation;
 }[] = [
+	// R-024: the occupation złoty's official rate.
+	{
+		id: 'X-PLG',
+		to: 'X-DER',
+		ratio: 2,
+		years: [1940, 1944],
+		tier: 'C',
+		note: 'The official rate fixed by the occupation, 2 złoty to the Reichsmark.',
+		cite: wiki('Polish złoty', 'The fixed exchange rate was 2 złoty per 1 Reichsmark.')
+	},
 	// Older currencies (older-currencies.ts).
 	...(
 		[

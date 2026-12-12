@@ -831,6 +831,28 @@ export const LINEAGE: LineageLink[] = [
 		note: 'ISO 4217 Amendment 67: "The New Zaire is effective from October 22, 1993; the old Zaire will run in parallel for a month."'
 	}),
 	link('ZRN', 'CDF', '1998-06-30', 100_000, 'B', WIKI('Congolese franc')),
+	// R-024: Poland's chain through two wars. Each exchange was limited, so these are shown but not
+	// used to convert (as the Deep Research report of 2026-12-09 advised for restricted exchanges);
+	// conversions go through each currency's own rates.
+	link('X-DEP', 'X-PLM', '1917', 1, 'B', {
+		...WIKI('Polish marka', '2026-11-30'),
+		informational: true,
+		note: 'The Polish marka was created “equivalent to the German mark” in December 1916 and from 1917 replaced the four currencies used in occupied Poland: the rouble, the Papiermark, the ostrubel and the krone. The Papiermark went on in Germany.'
+	}),
+	link('X-PLL', 'X-PLG', '1940-04-08', 1, 'B', {
+		...WIKI('Polish złoty', '2026-11-30'),
+		informational: true,
+		note: 'Under the occupation the Emissary Bank in Kraków overstamped the 1924–39 notes from May 1940 and issued its own, at 2 złoty to the Reichsmark; how much each person could exchange was limited.'
+	}),
+	link('X-PLG', 'X-PLB', '1945-01-10', 1, 'A', {
+		...OFFICIAL(
+			'X-PLG → X-PLB',
+			book('pl-du-1945-2', 2, ['po kursie jeden', 'do jednego na rzecz']),
+			2
+		),
+		informational: true,
+		note: 'The occupation notes stopped being legal tender on 10 January 1945 and were exchanged one to one for National Bank of Poland notes, but only up to set amounts (500 złoty for most individuals); the rest stayed on deposit.'
+	}),
 	// R-024: the act's art. 5 exchanged notes at 100:1, art. 9 converted sums in laws at 100:3, and the
 	// Council of Ministers' instructions of 28 October 1950 (Monitor Polski A-117, items 1451–1452)
 	// wages and prices at 100:3. As with X-DER → DEM, the prices' ratio is used.

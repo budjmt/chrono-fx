@@ -435,6 +435,15 @@ export const BOOKS = {
 		ocrPages: [220]
 	},
 	// Currency changeovers (R-005). The two laws are scans: read by OCR.
+	// The new złoty's exchange of occupation notes, January 1945 (R-024). Printed page 2 is the PDF's first.
+	'pl-du-1945-2': {
+		citation:
+			'Dekret z dnia 6 stycznia 1945 r. o deponowaniu i wymianie banknotów Banku Emisyjnego w Polsce (Dz.U. 1945 nr 1 poz. 2)',
+		url: 'https://eli.gov.pl/eli/DU/1945/2/ogl',
+		file: '.cache/books/pl-du-1945-2.pdf',
+		offset: -1,
+		ocrPages: [2]
+	},
 	'angola-lei-4-95': {
 		citation: 'Angola, Lei n.º 4/95, de 1 de Julho, Diário da República, I série, n.º 26',
 		url: 'https://files.lex.ao/assembleia-nacional/1995/lei-n-o-4-95-de-01-de-julho/download/lei-n-o-4-95-de-01-de-julho_assembleia-nacional_lex-ao.pdf',

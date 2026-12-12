@@ -745,6 +745,15 @@ also has Clio's 1777–88 now. Open: Denmark 1808–18 (Clio's 1814–17 are 20�
 Sweden 1789–1802 (banco or riksgälds?); the old Polish złoty, whose silver Wikipedia gives (2.9232 g after Stanisław
 August's reform, 2.784 g in the Duchy of Warsaw, about 2.7 g in Congress Poland from 1815) without the reform's year.
 
+**Poland's chain filled 2026-12-11 by Claude Code** (commit `R-024: …`), at the user's request: the occupation złoty
+`X-PLG` (1940–1945, the Emissary Bank's "złoty krakowski") at its fixed 2 to the Reichsmark, C (Wikipedia, "Polish
+złoty"). Three informational links: X-DEP → X-PLM in 1917 at par (the marka was "equivalent to the German mark");
+X-PLL → X-PLG on 1940-04-08 at par (the 1924–39 notes overstamped, exchange limited per person); X-PLG → X-PLB on
+1945-01-10 at one to one, A (decree of 6 January 1945, Dz.U. 1945 nr 1 poz. 2, art. 3: "po kursie jeden do
+jednego", read from the page image and by OCR; at most 500 zł for most people). Shown, not used to convert, as the
+Deep Research report advised for restricted exchanges. Open: the rouble's and krone's rates into the marka in 1917;
+the złoty's own rates in 1945–49 (R-024's Poland handoff has the 100-per-dollar remittance rate).
+
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50
   (400) and North Korea's won before 1959 (120). For each: years of use, lineage links with ratios, and annual rates.

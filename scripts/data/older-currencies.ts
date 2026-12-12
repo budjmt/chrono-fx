@@ -974,6 +974,29 @@ export const OLDER: OlderCurrency[] = [
 		)
 	},
 	{
+		// The occupation's złoty in the General Government, from the Emissary Bank in Kraków: the
+		// 1924–39 notes overstamped, then its own; withdrawn on 10 January 1945 (R-024).
+		id: 'X-PLG',
+		name: 'Polish złoty (1940–1945)',
+		aliases: [
+			'occupation złoty',
+			'złoty krakowski',
+			'młynarki',
+			'Bank Emisyjny',
+			'General Government',
+			'Generalgouvernement',
+			'Poland'
+		],
+		issuers: ['PL'],
+		region: 'europe',
+		years: [1940, 1945],
+		economy: 'PL',
+		cite: wiki('Polish złoty', [
+			'It started operating on 8 April 1940, and in May, old banknotes from 1924 to 1939 were overstamped by the new entity.',
+			'Money exchange was limited per individual; the limits varied according to the status of the person.'
+		])
+	},
+	{
 		// R-024: issued from 1944 (Lublin), replaced on 30 October 1950 (lineage.ts).
 		id: 'X-PLB',
 		name: 'Polish złoty (1944–1950)',
