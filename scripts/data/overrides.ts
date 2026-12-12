@@ -1764,7 +1764,6 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	},
 	'X-SUL': { file: 'SUR 50 1947 F.jpg', shape: 'note', alt: '50 rubles note, 1947' },
 	TJR: { file: 'Tajikistan-1994-Bill-5-Obverse.jpg', shape: 'note', alt: '5 rubles note, 1994' },
-	BGL: { file: '1962-Bulgaria-5-stotinka-r.jpg', shape: 'coin', alt: '5 stotinki coin, 1962' },
 	'X-TWL': {
 		file: 'Taiwan (Republic of China) 1946 bank note - 5 old Taiwan dollars (front).jpg',
 		shape: 'note',
@@ -1773,11 +1772,6 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	'X-ZWN': { file: 'Zimbabwe $1 2007 Obverse.jpg', shape: 'note', alt: '1 dollar note, 2007' },
 	ZRZ: { file: 'Banknote Zaire 5 1972 front.jpg', shape: 'note', alt: '5 zaïres note, 1972' },
 	SDP: { file: 'Sudan 1 pound 1987 obverse.jpg', shape: 'note', alt: '1 pound note, 1987' },
-	MZM: {
-		file: '5000 Mozambican meticals (meticais) 1991.jpg',
-		shape: 'note',
-		alt: '5,000 meticais note, 1991'
-	},
 	UGS: { file: '10CentsUganda.PNG', shape: 'coin', alt: '10 cents coin of the Bank of Uganda' },
 	'X-NGP': {
 		file: '1 Nigerian Shilling (Reverse).png',
@@ -1803,6 +1797,46 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: '2½ guilders note of De Surinaamsche Bank, 1940–1942'
 	},
 	'X-VEL': { file: 'Billete de 2brs S.jpg', shape: 'note', alt: '2 bolívares note, 2018 (back)' },
+	'X-PLG': {
+		file: '1 zł 1940 awers v2.JPG',
+		shape: 'note',
+		alt: '1 złoty note of the Bank Emisyjny w Polsce, 1940'
+	},
+	'X-PLO': {
+		file: 'POL-A1a-Bilet Skarbowy-5 Zlotych (1794 First Issue).jpg',
+		shape: 'note',
+		alt: '5 złotych treasury note (bilet skarbowy) of the Kościuszko Uprising, 1794'
+	},
+	// Of the first series, from the People's Bank of China.
+	'X-CNR': {
+		file: 'RMB1-1-1A.gif',
+		shape: 'note',
+		alt: '1 yuan note of the People’s Bank of China, 1949'
+	},
+	// Bond notes, issued at par with the US dollar from 2016.
+	'X-USD-ZW': {
+		file: 'Zimbabwe $2 Bond Note 2016.png',
+		shape: 'note',
+		alt: '2 dollars bond note of the Reserve Bank of Zimbabwe, 2016'
+	},
+	ECS: {
+		file: 'ECU-S126b-Banco Comercial Y Agricola-1 Sucre (1910).jpg',
+		shape: 'note',
+		crop: 'top',
+		alt: '1 sucre note of the Banco Comercial y Agrícola, Guayaquil, 1910'
+	},
+	'X-DKC': {
+		file: 'Kurantbanken Rigsdaler Banknote 1794.jpg',
+		shape: 'note',
+		alt: '1 rigsdaler note of the Kurantbank, Copenhagen, 1784'
+	},
+	// In the Numismatic Museum, Athens; the photo shows its label too.
+	'X-EGQ': {
+		file: '20 kurus, Egypt, 1838 (3542891075).jpg',
+		shape: 'coin',
+		crop: { x: 0.06, y: 0.03, width: 0.78, height: 0.69 },
+		alt: '20 qirsh silver coin, Egypt, 1838'
+	},
 	// Struck in Halifax currency, the pound of the Canadas.
 	'X-CAP': {
 		file: '1857 Bank of Upper Canada Half-Penny Token obv.jpg',
@@ -1880,6 +1914,14 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			crop: 'left',
 			alt: 'Persian silver siglos (shekel), 5.43 g, struck at Sardis, about 420–375 BCE'
+		}
+	],
+	// The first Danish paper money, in courant.
+	'X-DKC': [
+		{
+			file: 'DEN-A14-Kingdom of Denmark-1 Mark (1713).jpg',
+			shape: 'note',
+			alt: '1 mark note of the Kingdom of Denmark, 1713'
 		}
 	],
 	// Most notes of the pound on Commons are under the Bank of Israel's terms, which aren't a free
