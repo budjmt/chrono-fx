@@ -1584,19 +1584,30 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(history.lineage.some((x) => x.from === 'X-ATT')).toBe(false);
 	});
 
-	it('values Qing cash by the silver a tael of it fetched: 1,000 to the tael, 2,000–2,200 by 1845 (R-043)', () => {
+	it('values Chinese cash by the silver it fetched, Song to Qing, from Peng (R-043)', () => {
 		// Cash to the tael of 37.301 g, from the silver in 1,000 cash.
 		const perTael = (year: number) =>
 			(37.301 / (amount(run(1000, 'X-CNW', year, 'XAG', year, 'cti')) * OZ)) * 1000;
-		near(perTael(1700), 1000, 1e-3);
-		near(perTael(1808), 1050, 1e-3);
-		near(perTael(1847), 2100, 1e-3);
-		near(perTael(1896), 1650, 1e-3);
-		expect(run(1, 'X-CNW', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'D' });
-		// Between the points, joined: 1870 lies between 1850's and 1896's.
-		expect(perTael(1870)).toBeGreaterThan(1650);
-		expect(perTael(1870)).toBeLessThan(2100);
-		expect(run(1, 'X-CNW', 1870, 'XAG', 1870, 'cti')).toMatchObject({ tier: 'E' });
+		const tier = (year: number) => run(1, 'X-CNW', year, 'XAG', year, 'cti');
+		// Song, by Peng's half-centuries: 3,000–3,300 in the late twelfth century.
+		near(perTael(1170), 3150, 1e-3);
+		expect(tier(1170)).toMatchObject({ tier: 'D' });
+		// The Yuan used paper: no value.
+		expect(tier(1300).ok).toBe(false);
+		// Ming: a string of standard coins fetched 1 ounce in 1368, 2 in 1589.
+		near(perTael(1368), 1000, 1e-3);
+		near(perTael(1589), 500, 1e-3);
+		// Qing, by place: 800 in the provinces and 700 in Jiangsu in 1740, so 750.
+		near(perTael(1740), 750, 1e-3);
+		// Capital coins count two to a standard coin: 1828's 2,600 and 2,550 are 1,300 and 1,275.
+		near(perTael(1828), 1300, 1e-3);
+		// Yunnan's alone, 1766, is left out; the year is joined from 1760's and 1775's.
+		expect(perTael(1766)).toBeGreaterThan(880);
+		expect(perTael(1766)).toBeLessThan(955);
+		expect(tier(1766)).toMatchObject({ tier: 'E' });
+		// The yearly table from 1870.
+		near(perTael(1896), 1364, 1e-3);
+		expect(tier(1896)).toMatchObject({ tier: 'C' });
 	});
 
 	it('weighs the Mughal rupee by its silver, 1540–1661, and links it to the Company’s rupee (R-042)', () => {

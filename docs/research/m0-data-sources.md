@@ -860,6 +860,33 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Check in silver:** against England's index, Paris's prices in grams of silver fall by about half relative to
   England's from the 1580s to the 1780s, smoothly; the 1580s are high (the wars of religion).
 
+### Chinese cash, 960–1912 (2026-12-12, R-043)
+
+- **Source `peng-1994`:** Peng Xinwei, _A Monetary History of China_ (_Zhongguo huobi shi_), translated by Edward
+  H. Kaplan (Center for East Asian Studies, Western Washington University, 1994), both volumes in one PDF, the
+  publisher's own scan on WWU's repository (mabel.wwu.edu). Copyright the Center; figures cited as facts, with short
+  quotes; the PDF stays in `.cache/books/`. Printed page p is PDF page p + 52. Its tables were read from the page
+  images, the text layer jumbling two-column tables.
+- **Use:** cash (`X-CNW`) to the ounce (liang, tael) of silver, the tael at 37.301 g (Wikipedia, "Tael", the Qing
+  definition the 1915 law kept; Peng's table of weights gives 37.3 g for the Tang to Yuan), taken as pure.
+  - Song (960–1249), pp. 427–428: Peng's own summary by half-century, 700–800 (late tenth century), rising to over
+    1,000 (early eleventh), about 1,000 (late eleventh), 1,200–1,300 to 2,500 (early twelfth), 3,000–3,300 (late
+    twelfth), about 3,300 (early thirteenth); each the middle of its range (**derived**), tier D. In cash as Song
+    prices were written, in "reduced hundreds" (probably 77 coins to the 100).
+  - Ming, p. 581, "Ming dynasty standard coin exchange prices", ounces of silver to a string of 1,000: 1.00 (1368),
+    1.25 (1466), 1.42857 (1488), 3.33 market and 1.42857 official (1529; the market price used), 1.25 (1570, 1576),
+    1.25–2.00 (1585), 2.00 (1589), 1.515 (1611); 1,000 ÷ ounces (**derived**), tier D. P. 594: 800 cash to the
+    ounce in Beijing in 1638, 1,500–1,600 in parts of Henan and Shandong, D.
+  - Qing, "Qing dynasty standard coin market price table" (1), p. 736, 1644–1795, and (2), p. 740, 1799–1867:
+    figures by year and place; each year the middle of its places (**derived**), its range their extremes, tier D.
+    Capital coins at two to a standard coin (Peng's note, p. 740). Yunnan's figures, where the copper was mined, are
+    left out of the middle (an inference: they run far above the rest), so 1766 and 1770 have no value. Table (3),
+    p. 748: a figure a year, 1870–1907, tier C.
+  - None for the Yuan (1250–1367), which used paper money; the gap is too long to join.
+- **Checked against Wikipedia** ("Qing dynasty coinage", "Cash (Chinese coin)"), the first pass's source: the
+  official 1,000 cash to the tael, 2,000 by 1845 (Peng's figures for the 1840s are 1,500–2,000), and 1,600–1,700 on
+  the market in 1896 (Peng's table: 1,364).
+
 ### The denarius, 107–214 (2026-12-11, R-047)
 
 - **Source `uoregon-denarius`:** University of Oregon, "Fineness of denarius, 64–192" and "Debasement of the

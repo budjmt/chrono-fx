@@ -1185,15 +1185,18 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1741–1945) by its silver, from Wikipedia, which gives the dated standards the handoff lacked (25.98 g in 1741,
   23.39 g from 1750). Without a link to the birr, as the handoff advised. Still open: the State Bank of Ethiopia's
   bullion price for thalers in 1945, and the other chains.
-- **Integrated in part 2026-12-12 by Claude Code** (commit `R-043: Qing cash …`): Chinese cash (`X-CNW`,
-  1644–1912) by the silver a tael of it fetched, from Wikipedia's Qing coinage and cash articles: the official 1,000
-  cash to the tael (1644–1795), 900–1,200 under the Jiaqing Emperor (1796–1820; 1814's dollar at 723–800 cash and
-  0.73 tael agrees, derived), 2,000–2,200 from 1845, 1,600–1,700 on the market in 1896; the tael at 37.301 g
-  (`Tael`, the Qing definition the 1915 law kept), taken as pure. All D, the years between joined (E). A string
-  (串, 吊) of 1,000 cash is a multiple (C). Not linked to the tael (`X-CNT`, a Shanghai unit of account) or the yuan:
-  both convert through silver. Still open for China: a yearly series of cash to silver (Yan Zhongping's Ningjin
-  county series, 1798–1850, is the usual one), the Xianfeng inflation of the 1850s, 1897–1912, and the dynasties
-  before the Qing (Ming, Song, Tang, Han; Peng Xinwei, von Glahn).
+- **Integrated in part 2026-12-12 by Claude Code** (commits `R-043: Qing cash …` and `R-043: Chinese cash …`):
+  Chinese cash (`X-CNW`, 960–1912) by the silver it fetched, from Peng Xinwei, _A Monetary History of China_
+  (Kaplan's translation, 1994; the publisher's scan on Western Washington University's repository). Song: Peng's
+  summary of silver prices by half-century (pp. 427–428), in cash as written ("reduced hundreds", probably 77 coins
+  to the 100), D. Ming: his table of the silver a string of standard coins fetched, 1368–1611 (p. 581), and 1638 in
+  Beijing (p. 594), D. Qing: his three tables of standard coins' market prices, by year and place 1644–1867 (pp. 736,
+  740; each year the middle of its places, capital coins at two to one, Yunnan's left out of the middle), D, and a
+  figure a year 1870–1907 (p. 748), C. The tael at 37.301 g (`Tael`), taken as pure. The Yuan, which used paper,
+  has none. A string of 1,000 cash is a multiple (C). These replaced the first pass's four points from Wikipedia.
+  Still open for China: cash before the Song (Tang, Han: Peng gives rice prices in cash, not silver prices, so they
+  would join by prices), the Yuan's paper money, and Peng's other tables (rice prices by dynasty, gold–silver
+  ratios) as checks.
 
 <a id="r-044"></a>
 

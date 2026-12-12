@@ -614,6 +614,15 @@ export const BOOKS = {
 		file: '.cache/books/un-syb-1955.pdf',
 		offset: 0
 	},
+	// The publisher's own scan, on Western Washington University's repository (R-043). Printed page
+	// p is PDF page p + 52.
+	'peng-1994': {
+		citation:
+			'Peng Xinwei (1994). A Monetary History of China (E. H. Kaplan, Trans.). Center for East Asian Studies, Western Washington University',
+		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703',
+		file: '.cache/books/PengXinwei_A_MonetaryHistoryofChinacomplete.pdf',
+		offset: 52
+	},
 	// Shanghai's gazetteer (R-039); cited by PDF page.
 	'shanghai-gazetteer': {
 		citation: '上海通志 (Shanghai Gazetteer), Shanghai Municipal People’s Government, chapter 16',

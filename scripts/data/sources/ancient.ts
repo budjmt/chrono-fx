@@ -554,10 +554,10 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 0,
 		issuers: ['CN'],
 		region: 'asia',
-		// Bronze coins of the Qing, from its rule over China proper in 1644 to its fall in 1912
-		// (R-043). Valued by the silver a tael of it fetched; the coins themselves weren't silver,
-		// so no `metal`.
-		validFrom: 1644,
+		// Bronze coins from the Song (960) to the fall of the Qing (1912), valued by the silver they
+		// fetched (CASH_STANDARDS; none for the Yuan, which used paper). The coins themselves weren't
+		// silver, so no `metal` (R-043).
+		validFrom: 960,
 		validTo: 1912,
 		kind: 'national',
 		wiki: 'Cash (Chinese coin)'
@@ -1333,90 +1333,351 @@ const MTT_STANDARDS: Standard[] = [
 ];
 
 /**
- * Qing cash by the silver it fetched: cash to the tael of silver, the tael at its Qing weight of
- * 37.301 g (the Kuping standard, kept by the Republic's law of 1915) and taken as pure. Rates
- * from Wikipedia's Qing coinage and cash articles: the official 1,000 for most of the dynasty,
- * 900–1,200 under the Jiaqing Emperor (1796–1820), 2,000–2,200 from 1845, 1,600–1,700 on the
- * market in 1896. The years between are joined (E) (R-043).
+ * Chinese cash by the silver it fetched: cash to the ounce (liang, tael) of silver, the tael at
+ * 37.301 g, the Qing definition the Republic's law of 1915 kept (Wikipedia), taken as pure; Peng's
+ * table of weights gives 37.3 g for the Tang, Song and Yuan too. Rates from Peng Xinwei's
+ * _A Monetary History of China_ (Kaplan's translation, 1994): his summary of Song silver prices by
+ * half-century (pp. 427–428), his table of Ming standard coins' prices in silver (p. 581) and 1638
+ * (p. 594), and his three tables of Qing standard coins' market prices (pp. 736, 740, 748). The
+ * Yuan, which used paper money, has none, and its 119 years are too long to join (R-043).
  */
-const QING = (quote: string | string[]) => wiki('Qing dynasty coinage', quote);
 const QING_TAEL_GRAMS = 37.301;
 const QING_TAEL = wiki('Tael', [
 	'On 7 January 1915, the Beiyang government promulgated a measurement law to use not only metric system as the standard but also a set of Chinese-style measures based directly on the Qing dynasty definitions (营造尺库平制).',
 	'where liang is the base unit, equal to 37.301 grams.'
 ]);
-const QING_SPAN = QING(
-	'The Manchu-led Qing dynasty was proclaimed in 1636 and ruled over China proper from 1644 until its overthrow in 1912 as a result of the Xinhai Revolution.'
+const peng = (page: number, quote: string | string[]) => book('peng-1994', page, quote);
+const PENG_SONG = [
+	peng(427, [
+		'By and large, during the latter half of the tenth century, an ounce was equal to 700-800 cash.',
+		'During the first half of the eleventh century, the price of silver began to rise.',
+		'During the last half of the century, the figures',
+		'from Sichuan are also only around 1,000 cash per'
+	]),
+	peng(428, [
+		'During the first half of the twelfth century, an ounce ranged from 1,200-1,300 to 2,500, and during the latter half from 3,000 to 3,300.',
+		'An ounce was also around 3,300 during the first half of the thirteenth century.',
+		'All of these were calculated in Reduced-hundreds, probably with 77 cash to the 100, but this could have varied by locality.'
+	])
+];
+const PENG_MING = peng(581, [
+	'Therefore a string of standard coins could exchange for ever larger amounts of silver.',
+	'The above exchange prices are all based on Investigation of Literary Remains Continued'
+]);
+const PENG_1638 = peng(
+	594,
+	'For example, during chongzhen 11 [1638], an ounce of silver was still 800 cash in Beijing, but in Henan and Shandong there were places where it reached 1,500 to 1,600 cash, probably including some private coins.'
 );
-/** Cash to the tael, as silver in a cash: low and high are cash, so the silver runs the other way. */
-function qingCash(
+const PENG_QING_1 = peng(736, [
+	'Of these, all except the shunzhi 1 figure are market prices.',
+	'Later, the authorities generally desired to maintain the exchange price of 1,000 cash to the ounce of silver.'
+]);
+const PENG_QING_2 = peng(740, [
+	'Except where indication is given that capital coins are involved, all figures in column two of the following table are in',
+	'ordinary standard coins would be used at the rate of 1 standard coin for each 2 capital coins.'
+]);
+const PENG_QING_3 = peng(
+	748,
+	'As a consequence, during the 30 years from tongzhi through the first half of guangxu, prices calculated in terms of copper cash had a tendency to fall.'
+);
+
+/** Silver in a cash at `cash` to the tael; low and high are cash, so the silver runs the other way. */
+function cashStandard(
 	years: [Year, Year],
 	cash: number,
+	tier: Tier,
 	how: string,
 	cites: Citation[],
 	range?: [number, number]
 ): Standard {
+	const spread = range && range[0] !== range[1];
 	return {
 		years,
 		grams: QING_TAEL_GRAMS / cash,
-		...(range ? { low: QING_TAEL_GRAMS / range[1], high: QING_TAEL_GRAMS / range[0] } : {}),
-		tier: 'D',
+		...(spread ? { low: QING_TAEL_GRAMS / range[1], high: QING_TAEL_GRAMS / range[0] } : {}),
+		tier,
 		how: `${how} At ${QING_TAEL_GRAMS} g of silver to the tael, ${((QING_TAEL_GRAMS / cash) * 1000).toFixed(1)} mg of silver a cash (derived).`,
 		cites: [...cites, QING_TAEL],
-		source: 'enwiki-qing-cash'
+		source: 'peng-1994'
 	};
 }
-const QING_STANDARDS: Standard[] = [
-	qingCash(
-		[1644, 1795],
-		1000,
-		'The official rate, 1,000 cash to the tael of silver, kept for most of the dynasty; the market rate isn’t given for these years.',
-		[
-			QING_SPAN,
-			QING(
-				'During the majority of the Qing dynasty period, the official ratio between silver (in taels) and copper-alloy cash coins (in wén) was maintained at 1:1,000.'
-			)
-		]
-	),
-	qingCash(
-		[1796, 1820],
-		1050,
-		'Under the Jiaqing Emperor (1796–1820) the rate rose from 900 to 1,200 cash to the tael: 1,050, the middle (derived). In 1814 a foreign silver dollar of 0.73 tael fetched 723 cash in Guangzhou and over 800 in Jiangsu and Zhejiang: 990–1,096 to the tael (derived), within that range.',
-		[
-			QING([
-				'beginning with 60% copper, and 40% zinc in 1796',
-				'the exchange rate between cash and taels rose from 900 wén for 1 tael of silver to 1200 wén for a single tael',
-				'The year 1814 the market value of 1 silver foreign coin in Guangzhou was never less than 723 Chinese cash coins, while in other provinces like Jiangsu and Zhejiang they were even worth more eight hundred cash coins, or foreign silver coins could be traded for 0.73 tael of silver each.'
-			]),
-			wiki('Jiaqing Emperor', 'The Jiaqing Emperor (13 November 1760 – 2 September 1820)')
-		],
-		[900, 1200]
-	),
-	qingCash(
-		[1845, 1850],
-		2100,
-		'By 1845, 2,000 cash to the tael, and 2,200 or more after: 2,100, the middle (derived).',
-		[
-			QING('by 1845 2,000 wén was needed for a single tael of silver.'),
-			wiki(
-				'Cash (Chinese coin)',
-				'before 1820, a foreign merchant could buy 1000 cash coins in China for one tael (36 grams) of silver; after 1845, this amount of silver could purchase 2200 or more cash coins.'
-			)
-		],
-		[2000, 2200]
-	),
-	qingCash(
-		[1896, 1896],
-		1650,
-		'In 1896, 1,600 to 1,700 cash to the tael on the market, against the official 2,200, by provincial governors’ reports: 1,650, the middle (derived).',
-		[
-			QING(
-				'According to reports published by provincial governors in the year 1896, the official exchange rate between copper-alloy cash coins and silver was 2200 wén for only 1 tael of silver; while at the time a tael of silver traded on the private market for 1600 wén to 1700 wén.'
-			)
-		],
-		[1600, 1700]
+const cashFmt = (n: number) => Math.round(n).toLocaleString('en-GB');
+const cashMedian = (xs: number[]) => {
+	const s = [...xs].sort((a, b) => a - b);
+	const at = (i: number) => s[i] ?? 0;
+	return s.length % 2 ? at((s.length - 1) / 2) : (at(s.length / 2 - 1) + at(s.length / 2)) / 2;
+};
+
+/** Song: Peng's summary by half-century, in cash as prices were written (Reduced-hundreds). */
+const SONG_HALVES: { years: [Year, Year]; range: [number, number]; what: string }[] = [
+	{ years: [960, 999], range: [700, 800], what: 'the latter half of the tenth century, 700–800' },
+	{
+		years: [1000, 1049],
+		range: [750, 1000],
+		what: 'the first half of the eleventh, rising from 700 or 800 to over 1,000'
+	},
+	{ years: [1050, 1099], range: [1000, 1000], what: 'the latter half, around 1,000' },
+	{
+		years: [1100, 1149],
+		range: [1250, 2500],
+		what: 'the first half of the twelfth, from 1,200–1,300 to 2,500'
+	},
+	{ years: [1150, 1199], range: [3000, 3300], what: 'the latter half, 3,000 to 3,300' },
+	{
+		years: [1200, 1249],
+		range: [3300, 3300],
+		what: 'the first half of the thirteenth, around 3,300'
+	}
+];
+const SONG_CASH: Standard[] = SONG_HALVES.map(({ years, range, what }) =>
+	cashStandard(
+		years,
+		(range[0] + range[1]) / 2,
+		'D',
+		`Song cash to the ounce of silver, by Peng’s summary of the prices recorded: ${what}${range[0] === range[1] ? '' : `; ${cashFmt((range[0] + range[1]) / 2)}, the middle (derived)`}. In cash as Song prices were written, in strings of “reduced hundreds”, probably 77 coins to the 100.`,
+		PENG_SONG,
+		range
+	)
+);
+
+/** Ming: Peng's table of the silver a string of standard coins fetched, and 1638 in Beijing. */
+const MING_STRINGS: { year: Year; ounces: number | [number, number]; note?: string }[] = [
+	{ year: 1368, ounces: 1 },
+	{ year: 1466, ounces: 1.25 },
+	{ year: 1488, ounces: 1.42857 },
+	{ year: 1529, ounces: 3.33, note: 'the market price (the official, 1.42857 ounces)' },
+	{ year: 1570, ounces: 1.25 },
+	{ year: 1576, ounces: 1.25 },
+	{ year: 1585, ounces: [1.25, 2] },
+	{ year: 1589, ounces: 2 },
+	{ year: 1611, ounces: 1.515 }
+];
+const MING_CASH: Standard[] = [
+	...MING_STRINGS.map(({ year, ounces, note }) => {
+		const [lo, hi] = typeof ounces === 'number' ? [ounces, ounces] : ounces;
+		// More silver to the string is fewer cash to the ounce.
+		const range: [number, number] = [1000 / hi, 1000 / lo];
+		const cash = 1000 / ((lo + hi) / 2);
+		const each = lo === hi ? `${lo}` : `${lo}–${hi}`;
+		return cashStandard(
+			[year, year],
+			cash,
+			'D',
+			`A string of 1,000 Ming standard coins fetched ${each} ounces of silver in ${year}${note ? `, ${note}` : ''}: ${cashFmt(cash)} cash to the ounce (derived). Standard coins were the dynasty’s own; old and private coins passed for less.`,
+			[PENG_MING],
+			range
+		);
+	}),
+	cashStandard(
+		[1638, 1638],
+		800,
+		'D',
+		'In 1638, 800 cash to the ounce of silver in Beijing, and 1,500 to 1,600 in parts of Henan and Shandong, where private coins were probably counted in.',
+		[PENG_1638],
+		[800, 1600]
 	)
 ];
+
+/**
+ * Qing: Peng's market prices of standard coins, by year and place. Each year is the middle of the
+ * places given (a range at its middle), and its range their extremes. Capital coins are counted
+ * at two to a standard coin, as Peng says. Yunnan's, where the copper was mined, are left out of
+ * the middle (inference: they run far above the rest), so 1766 and 1770, Yunnan's alone, have no
+ * value; they still count in the range.
+ */
+type Quote = number | [number, number];
+interface QingYear {
+	year: Year;
+	at: [Quote, string?][];
+}
+const QING_1: QingYear[] = [
+	{ year: 1644, at: [[700, 'the official price']] },
+	{ year: 1670, at: [[1250, 'Beijing']] },
+	{ year: 1684, at: [[[800, 900], 'Beijing']] },
+	{ year: 1722, at: [[780, 'Beijing']] },
+	{ year: 1726, at: [[845]] },
+	{ year: 1737, at: [[900], [800, 'the capital region']] },
+	{ year: 1739, at: [[830, 'Beijing']] },
+	{
+		year: 1740,
+		at: [
+			[800, 'various provinces'],
+			[700, 'Jiangsu']
+		]
+	},
+	{
+		year: 1741,
+		at: [
+			[800, 'bad coins'],
+			[800, 'Jiangsu green coin']
+		]
+	},
+	{ year: 1743, at: [[[700, 815], 'Guangdong']] },
+	{ year: 1745, at: [[[720, 740], 'Shaanxi']] },
+	{ year: 1748, at: [[750, 'Shandong']] },
+	{ year: 1749, at: [[800, 'Zhili']] },
+	{
+		year: 1751,
+		at: [
+			[781, 'Shanxi'],
+			[820, 'the capital region']
+		]
+	},
+	{ year: 1753, at: [[[830, 870]]] },
+	{ year: 1759, at: [[885, 'Gansu']] },
+	{ year: 1760, at: [[880]] },
+	{ year: 1766, at: [[1100, 'Yunnan']] },
+	{ year: 1770, at: [[1150, 'Yunnan']] },
+	{ year: 1775, at: [[955, 'the capital region']] },
+	{
+		year: 1776,
+		at: [
+			[955, 'the capital region, large coins'],
+			[885, 'the same, a month later']
+		]
+	},
+	{
+		year: 1778,
+		at: [
+			[890, 'Shaanxi'],
+			[1200, 'Yunnan']
+		]
+	},
+	{ year: 1779, at: [[880, 'the capital region']] },
+	{ year: 1780, at: [[910, 'Zhili and nearby provinces']] },
+	{ year: 1791, at: [[1550, 'Sichuan']] },
+	{
+		year: 1794,
+		at: [
+			[2450, 'Yunnan'],
+			[1400, 'Min and Zhe']
+		]
+	},
+	{ year: 1795, at: [[1000, 'Shanxi']] }
+];
+/** Capital-coin figures are halved here; the place says so. */
+const QING_2: QingYear[] = [
+	{ year: 1799, at: [[1450, 'Jiangsu']] },
+	{ year: 1802, at: [[[1450, 1650], 'Shandong']] },
+	{ year: 1818, at: [[1300, 'Min and Zhe, “1,300 plus”']] },
+	{
+		year: 1822,
+		at: [
+			[1000, 'Zhili, “2,000 plus” capital coins'],
+			[1500, 'Zhili, “3,000 plus” capital coins']
+		]
+	},
+	{
+		year: 1828,
+		at: [
+			[1300, 'Shandong, 2,600 capital coins'],
+			[1300, 'Soo and Song'],
+			[1275, '2,550 capital coins']
+		]
+	},
+	{ year: 1829, at: [[1400, 'Henan']] },
+	{ year: 1830, at: [[1350, 'Shandong, 2,700 capital coins']] },
+	{ year: 1832, at: [[1250, 'Huzhou']] },
+	{ year: 1838, at: [[1650]] },
+	{ year: 1842, at: [[1650, 'Zhejiang']] },
+	{
+		year: 1846,
+		at: [
+			[1500, 'Jiangnan'],
+			[1500, 'Hedong']
+		]
+	},
+	{ year: 1847, at: [[2000, 'Hu-Guang']] },
+	{ year: 1851, at: [[2000]] },
+	{ year: 1852, at: [[1500, 'the capital region']] },
+	{ year: 1853, at: [[1600], [1850]] },
+	{ year: 1854, at: [[2000]] },
+	{ year: 1855, at: [[1600]] },
+	{ year: 1857, at: [[1190, 'Shanghai, where Englishmen were buying coins']] },
+	{ year: 1861, at: [[1650]] },
+	{ year: 1862, at: [[[1550, 1650]]] },
+	{ year: 1867, at: [[[1500, 1600], 'various provinces']] }
+];
+/** Peng's table (3): a figure a year, 1870 (tongzhi 9) to 1907 (guangxu 33). */
+const QING_3_FROM = 1870;
+const QING_3: Quote[] = [
+	1856,
+	1856,
+	1856,
+	1782,
+	1787,
+	1760,
+	1705,
+	1660,
+	1582,
+	1604,
+	1636,
+	1673,
+	1668,
+	1668,
+	1664,
+	1633,
+	1631,
+	1530,
+	1564,
+	1569,
+	1473,
+	1481,
+	1536,
+	1536,
+	1493,
+	1648,
+	1364,
+	1364,
+	1292,
+	1312,
+	1315,
+	1336,
+	1331,
+	1265,
+	1213,
+	1089,
+	1386,
+	[1485, 1683]
+];
+const cashMid = (q: Quote) => (typeof q === 'number' ? q : (q[0] + q[1]) / 2);
+const cashEnds = (q: Quote): [number, number] => (typeof q === 'number' ? [q, q] : q);
+const cashSaid = (q: Quote) =>
+	typeof q === 'number' ? cashFmt(q) : `${cashFmt(q[0])}–${cashFmt(q[1])}`;
+function qingYear({ year, at }: QingYear, table: 1 | 2): Standard | undefined {
+	const kept = at.filter(([, where]) => where !== 'Yunnan');
+	if (!kept.length) return undefined;
+	const cash = cashMedian(kept.map(([q]) => cashMid(q)));
+	const all: number[] = at.flatMap(([q]) => cashEnds(q));
+	const listed = at
+		.map(([q, where]) => (where ? `${cashSaid(q)} (${where})` : cashSaid(q)))
+		.join(', ');
+	const several = at.length > 1 || typeof at[0]?.[0] !== 'number';
+	return cashStandard(
+		[year, year],
+		cash,
+		'D',
+		`Standard coins to the ounce of silver in ${year}, Peng’s table (${table}): ${listed}${several ? `; ${cashFmt(cash)}, the middle${at.some(([, w]) => w === 'Yunnan') ? ' of those outside Yunnan' : ''} (derived)` : ''}.`,
+		[table === 1 ? PENG_QING_1 : PENG_QING_2],
+		[Math.min(...all), Math.max(...all)]
+	);
+}
+const QING_CASH: Standard[] = [
+	...[...QING_1.map((y) => qingYear(y, 1)), ...QING_2.map((y) => qingYear(y, 2))].filter(
+		(s): s is Standard => s !== undefined
+	),
+	...QING_3.map((q, i) =>
+		cashStandard(
+			[QING_3_FROM + i, QING_3_FROM + i],
+			cashMid(q),
+			'C',
+			`Standard coins to the ounce of silver in ${QING_3_FROM + i}, Peng’s yearly table (3): ${cashSaid(q)}${typeof q === 'number' ? '' : `; ${cashFmt(cashMid(q))}, the middle (derived)`}.`,
+			[PENG_QING_3],
+			cashEnds(q)
+		)
+	)
+];
+const CASH_STANDARDS: Standard[] = [...SONG_CASH, ...MING_CASH, ...QING_CASH];
 
 /**
  * The Mughal rupee by its silver: 178 grains, and the British Museum's assays of ten rupees of
@@ -3330,7 +3591,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
-	{ id: 'X-CNW', hub: 'XAG', reach: REACH, anchors: anchorsOf(QING_STANDARDS) },
+	{ id: 'X-CNW', hub: 'XAG', reach: REACH, anchors: anchorsOf(CASH_STANDARDS) },
 	{ id: 'X-PLO', hub: 'XAG', reach: REACH, anchors: anchorsOf(ZLOTY_STANDARDS) },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
@@ -3422,7 +3683,7 @@ export const ANCIENT_CITES = [
 		...KURUS_STANDARDS,
 		...MUGHAL_STANDARDS,
 		...MTT_STANDARDS,
-		...QING_STANDARDS,
+		...CASH_STANDARDS,
 		...ZLOTY_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,

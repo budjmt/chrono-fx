@@ -68,10 +68,11 @@ describe('checkContinuity', () => {
 		expect(checkContinuity(without('X-XRS'), history)).toEqual([
 			'continuity: no currency converts to today in 389–674'
 		]);
-		// The hyperpyron covers 1093–1208 too, and the Venetian lira from 1200: only without the
-		// penny and the hyperpyron is there a gap.
+		// The hyperpyron covers 1093–1208 too, Chinese cash the Song (960–1249), and the Venetian
+		// lira from 1200: only without the penny, the hyperpyron and cash is there a gap.
 		expect(checkContinuity(without('X-XEP'), history)).toEqual([]);
-		expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([
+		expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([]);
+		expect(checkContinuity(without('X-XEP', 'X-XBH', 'X-CNW'), history)).toEqual([
 			'continuity: no currency converts to today in 1093–1199'
 		]);
 	});

@@ -1790,17 +1790,20 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-11'
 		}
 	},
-	'enwiki-qing-cash': {
-		id: 'enwiki-qing-cash',
-		name: 'Wikipedia — Qing dynasty coinage (cash to the tael of silver, 1644–1896)',
-		url: 'https://en.wikipedia.org/wiki/Qing_dynasty_coinage',
-		license: 'CC BY-SA 4.0',
+	'peng-1994': {
+		id: 'peng-1994',
+		name: 'Peng Xinwei, A Monetary History of China (1994): cash to the ounce of silver, Song, Ming and Qing (pp. 427–428, 581, 594, 736, 740, 748)',
+		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703',
+		license:
+			'© Center for East Asian Studies, Western Washington University, free PDF from its repository; figures cited as facts, with short quotes',
 		ref: {
-			type: 'webpage',
-			title: 'Qing dynasty coinage',
-			container: 'Wikipedia',
-			url: 'https://en.wikipedia.org/wiki/Qing_dynasty_coinage',
-			retrieved: '2026-12-12'
+			type: 'book',
+			author: 'Peng Xinwei',
+			date: '1994',
+			title: 'A Monetary History of China',
+			detail: 'E. H. Kaplan, Trans.',
+			publisher: 'Center for East Asian Studies, Western Washington University',
+			url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
 		}
 	},
 	'haider-2024': {

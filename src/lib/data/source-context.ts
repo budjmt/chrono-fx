@@ -276,11 +276,11 @@ export const CONTEXT: Record<
 		context:
 			'The Maria Theresa thaler by its silver: 25.98 g in 1741–49, then 23.39 g from 1750, the standard every later thaler kept, restruck dated 1780 to this day. The app’s years end in 1945, when Ethiopia, its last main user, reintroduced the birr; Ethiopia’s law then took thalers at par only for sums written in laws, and bought the coins as bullion, so there is no link to the birr.'
 	},
-	'enwiki-qing-cash': {
+	'peng-1994': {
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Qing cash by the silver a string of it fetched: the official 1,000 cash to the tael for 1644–1795, 900–1,200 under the Jiaqing Emperor (1796–1820), 2,000–2,200 from 1845 and 1,600–1,700 on the market in 1896, with the tael at its Qing weight of 37.301 g, taken as pure. The rates are a few dated points for the whole empire, where the rate differed by province and by the quality of the coins, so each is rough (D) and the years between are joined (E). The 1850s, when the Xianfeng Emperor’s large-value and iron coins inflated prices, have no point of their own.'
+			'Chinese cash by the silver it fetched, in cash to the ounce (tael) of silver, at 37.301 g to the tael, taken as pure. Song (960–1249): Peng’s summary by half-century of the prices he collected, 700–800 at first and 3,000–3,300 by the late twelfth century, in cash as Song prices were written (“reduced hundreds”, probably 77 coins to the 100). Ming (1368–1638): the silver a string of standard coins fetched, from 1 ounce in 1368 to 2 in 1589, and 800 cash in Beijing in 1638. Qing: market prices by year and place, 1644–1867 (rough, D: one place or a few, each year the middle), then a figure a year for 1870–1907 (C). The Yuan, which used paper money, has none.'
 	},
 	'haider-2024': {
 		group: 'fx',
