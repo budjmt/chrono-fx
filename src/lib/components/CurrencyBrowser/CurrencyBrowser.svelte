@@ -659,6 +659,7 @@
 			{imageCredits}
 			{locale}
 			{nameOf}
+			currencyOf={(id) => index.get(id)}
 			favorite={favorites.has(viewed.id)}
 			{selected}
 			{side}

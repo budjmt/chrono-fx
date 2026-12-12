@@ -50,7 +50,7 @@ test('Back goes through the currencies viewed, then the grid, then closes', asyn
 	await dialog.getByRole('button', { name: 'Details of Deutsche Mark' }).click();
 	const mark = dialog.getByRole('heading', { name: 'Deutsche Mark', level: 3 });
 	await expect(mark).toBeVisible();
-	await dialog.getByRole('button', { name: 'Euro (EUR)' }).click();
+	await dialog.getByRole('button', { name: 'Euro (EUR, since 1999)' }).click();
 	const euro = dialog.getByRole('heading', { name: 'Euro', level: 3 });
 	await expect(euro).toBeVisible();
 	// Its own button back, named for where it goes.
@@ -72,7 +72,7 @@ test('the details’ own Back button goes to the currency before', async ({ page
 	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
 	await dialog.getByRole('searchbox').fill('DEM');
 	await dialog.getByRole('button', { name: 'Details of Deutsche Mark' }).click();
-	await dialog.getByRole('button', { name: 'Euro (EUR)' }).click();
+	await dialog.getByRole('button', { name: 'Euro (EUR, since 1999)' }).click();
 	await dialog.getByRole('button', { name: 'Back to Deutsche Mark' }).click();
 	await expect(dialog.getByRole('heading', { name: 'Deutsche Mark', level: 3 })).toBeFocused();
 	// Then the browser's Back: the grid, not the Euro again.

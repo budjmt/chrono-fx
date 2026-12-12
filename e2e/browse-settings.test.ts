@@ -138,11 +138,12 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(gallery).toBeHidden();
 		await expect(dialog).toBeVisible();
 		// A linked currency opens its own details.
-		await dialog.getByRole('button', { name: 'Euro (EUR)' }).click();
+		// Each with its years: the euro has been in use since 1999.
+		await dialog.getByRole('button', { name: 'Euro (EUR, since 1999)' }).click();
 		await expect(dialog.getByRole('heading', { name: 'Euro', level: 3 })).toBeFocused();
 		// Its predecessors lead with the most relevant one: the ECU, replaced at 1:1.
-		await expect(dialog.locator('dd').filter({ hasText: '(XEU)' }).first()).toHaveText(
-			/^European Currency Unit \(XEU\)/
+		await expect(dialog.locator('dd').filter({ hasText: '(XEU,' }).first()).toHaveText(
+			/^European Currency Unit \(XEU, \d{4}–1998\)/
 		);
 		await dialog.getByRole('button', { name: 'All currencies' }).click();
 		await expect(dialog.getByRole('button', { name: 'Details of Deutsche Mark' })).toBeFocused();

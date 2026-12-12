@@ -317,6 +317,28 @@ function currencyOf(area: string, year: number): Currency | undefined {
 }
 
 /** Units of `from` per unit of `to`, if `to` is reachable by following successors. */
+/**
+ * The factors from a currency to each later unit of its own chain of redenominations: old units
+ * per unit of each successor in turn, the links' ratios multiplied along the chain. The chain
+ * stops at a currency still in use, whose links only mark where others began (AUD → PGK), and at
+ * one already passed, since a country may come back to a currency (Mali to the CFA franc).
+ */
+function chainFactors(id: CurrencyId): number[] {
+	const out: number[] = [];
+	const seen = new Set<CurrencyId>([id]);
+	for (let cur = id, F = 1; ;) {
+		if (byId.get(cur)?.validTo === undefined) break;
+		const links = successors.get(cur) ?? [];
+		const l = links.length > 1 ? (links.find((x) => x.primary) ?? links[0]) : links[0];
+		if (!l || seen.has(l.to)) break;
+		seen.add(l.to);
+		F *= l.ratio;
+		out.push(F);
+		cur = l.to;
+	}
+	return out;
+}
+
 function factorTo(from: CurrencyId, to: CurrencyId): number | undefined {
 	if (from === to) return 1;
 	const stack: [CurrencyId, number][] = [[from, 1]];
@@ -646,14 +668,7 @@ function imfToUnitsOfTheTime(obs: Obs[], rule: Rebases): Obs[] {
 			const v = raw.get(y);
 			if (!cur || !ref || !v) continue;
 			const c = ref.value / v;
-			const candidates = [1];
-			for (let id: CurrencyId | undefined = cur.id, F = 1; id;) {
-				const l: LineageLink | undefined = (successors.get(id) ?? [])[0];
-				if (!l) break;
-				F *= l.ratio;
-				candidates.push(F);
-				id = l.to;
-			}
+			const candidates = [1, ...chainFactors(cur.id)];
 			if (candidates.some((F) => Math.abs(Math.log(c / F)) < Math.log(1.05)))
 				calibration = { year: y, id: cur.id, c };
 		}
@@ -851,17 +866,7 @@ function clioUnitBreaks(obs: Obs[]): Obs[] {
 				const sourceSwitch = prev.year < 1952 || (prev.year < 1957 && o.year >= 1957);
 				const tolerance = Math.log(1.05);
 				const bigTolerance = Math.log(1.3) * gapYears;
-				const factorsFrom = (id: CurrencyId | undefined) => {
-					const out: number[] = [];
-					for (let cur = id, F = 1; cur;) {
-						const l = (successors.get(cur) ?? [])[0];
-						if (!l) break;
-						F *= l.ratio;
-						out.push(F);
-						cur = l.to;
-					}
-					return out;
-				};
+				const factorsFrom = (id: CurrencyId | undefined) => (id ? chainFactors(id) : []);
 				const small = sourceSwitch
 					? factorsFrom(currencyOf(area, o.year)?.id).find(
 							(F) => F !== f && Math.abs(Math.log(r) - Math.log(F / f)) < tolerance
@@ -1150,14 +1155,7 @@ function buildMonthly(
 			const yearly = main && fxPoints.get(main.id)?.get(y);
 			if (!main || main.economy !== e || !yearly) continue;
 			if (curated.some((r) => r.currency === main.id)) continue;
-			const chain = [1];
-			for (let id: CurrencyId | undefined = main.id, f = 1; id;) {
-				const l: LineageLink | undefined = (successors.get(id) ?? [])[0];
-				if (!l) break;
-				f *= l.ratio;
-				chain.push(f);
-				id = l.to;
-			}
+			const chain = [1, ...chainFactors(main.id)];
 			const hit = rates
 				.map((r) => {
 					const values = r.areas.get(e);

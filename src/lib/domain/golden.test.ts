@@ -2970,7 +2970,16 @@ describe('golden: changeovers from the Bundesbank’s metadata (R-024, 2026-12-1
 			['X-EAS', 'SOS', 1]
 		] as const)
 			expect(link(from, to), to).toMatchObject({ ratio, tier: 'B' });
-		// Mali left the CFA franc in 1962 and came back in 1984: no link back, or the chain loops.
-		expect(history.lineage.some((x) => x.from === 'XOF' && x.to === 'MLF')).toBe(false);
+		// Mali left the CFA franc in 1962 and came back in 1984: a loop, which the build and the
+		// engine both stop at.
+		expect(link('XOF', 'MLF')).toMatchObject({ ratio: 1, date: '1962-07-01' });
+		expect(link('MLF', 'XOF')).toMatchObject({ date: '1984-06-01' });
+		// Mali has no price index before 1984, so this stops there rather than going round.
+		expect(run(100, 'MLF', 1970, 'XOF', 2000)).toMatchObject({
+			ok: false,
+			reason: 'no-price-index',
+			economy: 'ML'
+		});
+		expect(run(100, 'XOF', 1960, 'XOF', 2000).ok).toBe(true);
 	});
 });

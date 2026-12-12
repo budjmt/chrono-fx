@@ -221,7 +221,7 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 			}
 		}
 	}
-	const next = new Map<string, string[]>();
+	const next = new Map<string, (typeof history.lineage)[number][]>();
 	for (const l of history.lineage) {
 		const name = `lineage ${l.from}→${l.to}`;
 		if (!ids.has(l.from) || !ids.has(l.to)) problems.push(`${name}: endpoint not in the catalog`);
@@ -233,18 +233,23 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 		}
 		if (!sourceIds.has(l.source))
 			problems.push(`${name}: source ${l.source} not in history.sources`);
-		next.set(l.from, [...(next.get(l.from) ?? []), l.to]);
+		next.set(l.from, [...(next.get(l.from) ?? []), l]);
 	}
+	// A cycle is an error unless its changeovers run forward in time: a country that left a
+	// currency and came back to it (Mali left the CFA franc in 1962 and returned in 1984).
 	const visiting = new Set<string>();
 	const done = new Set<string>();
-	const visit = (id: string, path: string[]): void => {
+	const visit = (id: string, path: (typeof history.lineage)[number][]): void => {
 		if (done.has(id)) return;
 		if (visiting.has(id)) {
-			problems.push(`lineage cycle: ${[...path, id].join(' → ')}`);
+			const loop = path.slice(path.findIndex((l) => l.from === id));
+			const years = loop.map((l) => yearOf(l.date));
+			if (!years.every((y, i) => i === 0 || y > years[i - 1]!))
+				problems.push(`lineage cycle: ${[...loop.map((l) => l.from), id].join(' → ')}`);
 			return;
 		}
 		visiting.add(id);
-		for (const n of next.get(id) ?? []) visit(n, [...path, id]);
+		for (const l of next.get(id) ?? []) visit(l.to, [...path, l]);
 		visiting.delete(id);
 		done.add(id);
 	};

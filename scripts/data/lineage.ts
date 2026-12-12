@@ -1294,6 +1294,11 @@ export const LINEAGE: LineageLink[] = [
 			47
 		)
 	}),
+	// Mali left the CFA franc in 1962 and returned in 1984 (MLF → XOF, below): a loop the build
+	// stops at (chainFactors).
+	link('XOF', 'MLF', '1962-07-01', 1, 'B', {
+		...OFFICIAL('XOF → MLF', book('bundesbank-metadata', 157, '1 CFA franc = 1 Malian franc'), 157)
+	}),
 	link('XOF', 'MRO', '1973-06-29', 5, 'B', {
 		...OFFICIAL('XOF → MRO', book('bundesbank-metadata', 160, '5 CFA francs = 1 ouguiya'), 160)
 	}),

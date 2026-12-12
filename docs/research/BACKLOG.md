@@ -782,8 +782,9 @@ rate statistics_, 2025, each country's "Currency history"):
   way of the Indonesian guilder. X-ICP → X-SVP (primary) and X-LRK at par, 1955. X-BCF → RWF and BIF at par in
   1964, by way of the Rwanda and Burundi franc (X-BCF → ZRZ made primary). X-EAS → SOS 1961 at par.
 - New currencies taken from one still in use, which mark the changeover only: EGP → SDP, ESP → GQE, ANG → AWG,
-  AUD → PGK and SBD, INR → BTN, JMD → KYD, XOF → MRO (5 CFA francs to the ouguiya). Not XOF → MLF: Mali returned to
-  the CFA franc in 1984 and the link back would make a loop, which hangs the history build.
+  AUD → PGK and SBD, INR → BTN, JMD → KYD, XOF → MRO (5 CFA francs to the ouguiya), XOF → MLF. Mali returned to the
+  CFA franc in 1984, so XOF → MLF → XOF is a loop: the history build's chains now stop at a currency still in use
+  and at one already passed (`chainFactors`), which changed no series.
 - X-LUR → X-DER, 20 January 1941, at 10 francs to the Reichsmark, informational (Wikipedia, "Luxembourg franc").
 - Still without a successor: the Cambodian riel of 1953–1975 (money was abolished in 1975; the riel of 1980 had
   no exchange), the Shanghai tael (abolished in 1933 for the yuan: a source with the rate is needed), the Albanian

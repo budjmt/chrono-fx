@@ -39,6 +39,7 @@
 		imageCredits = [],
 		locale,
 		nameOf,
+		currencyOf,
 		favorite,
 		selected,
 		side,
@@ -62,6 +63,8 @@
 		/** For numbers: the reader's locale, as in the converter. */
 		locale?: string;
 		nameOf: (id: CurrencyId) => string;
+		/** For the years of the currencies it replaced or became. */
+		currencyOf?: (id: CurrencyId) => Currency | undefined;
 		favorite: boolean;
 		selected: Record<Side, CurrencyId>;
 		side: Side;
@@ -85,6 +88,14 @@
 	/** Its codes: several, for a currency whose code changed (Currency.eras). */
 	const codes = $derived(c.eras ? c.eras.map((e) => e.id) : [c.id]);
 	const links = $derived(history ? lineageOf(history, codes) : []);
+
+	/** A currency it replaced or became, with its code and years: "Polish marka (X-PLM, 1917–1924)". */
+	function relative(id: CurrencyId): string {
+		const other = currencyOf?.(id);
+		const years = other ? yearsInUse(other) : 'Current';
+		const span = years === 'Current' ? '' : `, ${years.replace(/^Since /, 'since ')}`;
+		return `${nameOf(id)} (${displayCode(id)}${span})`;
+	}
 	const fxRuns = $derived(
 		history ? codes.flatMap((id) => sourceRuns(history, history.fx[id])) : []
 	);
@@ -329,7 +340,7 @@
 					<dt>Replaced</dt>
 					<dd>
 						{#each summary.predecessors as id, i (id)}<TextButton onclick={() => onjump(id)}>
-								{`${nameOf(id)} (${displayCode(id)})`}
+								{relative(id)}
 							</TextButton>{i < summary.predecessors.length - 1 ? ', ' : ''}{/each}
 					</dd>
 				{/if}
@@ -337,7 +348,7 @@
 					<dt>Became</dt>
 					<dd>
 						{#each summary.successors as id, i (id)}<TextButton onclick={() => onjump(id)}>
-								{`${nameOf(id)} (${displayCode(id)})`}
+								{relative(id)}
 							</TextButton>{i < summary.successors.length - 1 ? ', ' : ''}{/each}
 					</dd>
 				{/if}
