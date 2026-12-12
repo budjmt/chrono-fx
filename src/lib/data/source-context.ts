@@ -702,6 +702,12 @@ export const CONTEXT: Record<
 		context:
 			'Italy’s prices 1895–1901, where Clio Infra has none: the national statistics office’s index for the households of workers and employees, scaled to Clio Infra at 1902.'
 	},
+	'tgy-1960': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'China’s retail prices 1951–1958, where Clio Infra has none (1942–1961): the State Statistical Bureau’s nation-wide index, 1952 = 100. Official figures, of prices the state set, so they say what the state charged more than what goods fetched. A run of its own: nothing links it to China’s prices before 1942 or after 1961.'
+	},
 	'dgbas-cpi': {
 		group: 'prices',
 		tier: 'A',

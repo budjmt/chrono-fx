@@ -592,6 +592,11 @@ Codex checked the [Deep Research report](investigations/R-019-hard-to-fetch-file
 - **Deliverables:** per item, the access path (URL, library, purchase), licence, and a
   `**Download (manual step):**` line where a person must fetch it.
 - **Acceptance:** S1 (for the licence), S4, S5. This task delivers access, not data; the data are follow-up tasks.
+- **Another source, 2026-12-12 (Claude Code):** the State Statistical Bureau's _Ten Great Years_ (1960; the 1974
+  reprint is a free PDF on Western Washington University's repository) gives China's nation-wide retail prices for
+  1951–58, p. 122. They are in the index now as a run of their own (commit `R-019: China's retail prices …`), so the
+  _Compendium_ is still wanted for 1950 and 1959–61, which would join the run to 1962 on, and "Prices in Communist
+  China" for 1942–50.
 
 <a id="r-020"></a>
 

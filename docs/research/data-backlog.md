@@ -251,7 +251,9 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
      - Soviet prices 1913–90: the article on consumer price indices and real wages in the USSR (_Modern History of Russia_, St Petersburg
        University, 2025). It would join Russia's 1853–1910 run to 1989 and cover every Soviet ruble.
      - China 1950–62: _China Compendium of Statistics 1949–2008_, consumer prices (the online yearbook starts in 1978). For 1937–57,
-       "Prices in Communist China" (_Journal of Asian Studies_) has Shanghai's cost of living on both sides of 1949.
+       "Prices in Communist China" (_Journal of Asian Studies_) has Shanghai's cost of living on both sides of 1949. **In part
+       (2026-12-12):** _Ten Great Years_ (1960) gives retail prices for 1951–58, now a run of its own; 1942–50 and 1959–61 still
+       break China's index in three.
      - Greece 1941–44: Agapitidis, "The inflation of the cost of living and wages in Greece during the German occupation"
        (_International Labour Review_, 1945). It would join 1833–1941 to today.
      - Spain: the Bank of Spain's exchange rates 1880–1998, to check Clio Infra's and settle 1946–48.

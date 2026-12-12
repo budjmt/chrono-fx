@@ -1652,6 +1652,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.istat.it/wp-content/uploads/2026/07/Nota-informativa30luglio2026.pdf'
 		}
 	},
+	'tgy-1960': {
+		id: 'tgy-1960',
+		name: 'State Statistical Bureau, Ten Great Years (1960): commodity price index numbers, pp. 122–123',
+		url: 'https://mabel.wwu.edu/do/3a80e827-09b3-4306-9db9-a639492269c6',
+		license:
+			'© Center for East Asian Studies, Western Washington University (1974 reprint), free PDF from its repository; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'State Statistical Bureau',
+			date: '1960',
+			title:
+				'Ten Great Years: Statistics of the Economic and Cultural Achievements of the People’s Republic of China',
+			detail: 'Commodity price index numbers (I) and (II), p. 122; reprinted 1974',
+			publisher: 'Foreign Languages Press',
+			url: 'https://mabel.wwu.edu/do/3a80e827-09b3-4306-9db9-a639492269c6'
+		}
+	},
 	'dgbas-cpi': {
 		id: 'dgbas-cpi',
 		name: 'DGBAS, Time Series of Consumer Price Indices (Taiwan)',

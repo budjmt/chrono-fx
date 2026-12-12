@@ -623,6 +623,14 @@ export const BOOKS = {
 		file: '.cache/books/PengXinwei_A_MonetaryHistoryofChinacomplete.pdf',
 		offset: 52
 	},
+	// The 1974 reprint, on Western Washington University's repository. Printed page p is PDF page p + 17.
+	'ten-great-years': {
+		citation:
+			'State Statistical Bureau (1960). Ten Great Years: Statistics of the Economic and Cultural Achievements of the People’s Republic of China. Foreign Languages Press (reprinted 1974, Center for East Asian Studies, Western Washington University)',
+		url: 'https://mabel.wwu.edu/do/3a80e827-09b3-4306-9db9-a639492269c6',
+		file: '.cache/books/ten-great-years-1960.pdf',
+		offset: 17
+	},
 	// Shanghai's gazetteer (R-039); cited by PDF page.
 	'shanghai-gazetteer': {
 		citation: '上海通志 (Shanghai Gazetteer), Shanghai Municipal People’s Government, chapter 16',

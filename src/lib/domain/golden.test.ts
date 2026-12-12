@@ -1584,6 +1584,15 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(history.lineage.some((x) => x.from === 'X-ATT')).toBe(false);
 	});
 
+	it('moves China’s prices through 1951–58 by Ten Great Years, and not across its gaps (R-019)', () => {
+		// Retail prices 106.3 in 1956 and 108.3 in 1958, 1952 = 100.
+		const r = run(100, 'CNY', 1956, 'CNY', 1958);
+		near(amount(r), (100 * 108.3) / 106.3, 1e-6);
+		expect(r).toMatchObject({ tier: 'B' });
+		// Nothing for 1942–50 or 1959–61 links the run to the years either side.
+		expect(run(100, 'CNY', 1958, 'CNY', 1965).ok).toBe(false);
+	});
+
 	it('values Chinese cash by the silver it fetched, Song to Qing, from Peng (R-043)', () => {
 		// Cash to the tael of 37.301 g, from the silver in 1,000 cash.
 		const perTael = (year: number) =>

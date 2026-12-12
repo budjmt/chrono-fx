@@ -860,6 +860,18 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Check in silver:** against England's index, Paris's prices in grams of silver fall by about half relative to
   England's from the 1580s to the 1780s, smoothly; the 1580s are high (the wars of religion).
 
+### China's retail prices, 1951–58 (2026-12-12, R-019)
+
+- **Source `tgy-1960`:** State Statistical Bureau, _Ten Great Years: Statistics of the Economic and Cultural
+  Achievements of the People's Republic of China_ (Foreign Languages Press, 1960), the 1974 reprint by the Center for
+  East Asian Studies, Western Washington University, a free PDF on its repository (mabel.wwu.edu); copyright the
+  Center; figures cited as facts. "Commodity price index numbers" (I) and (II), p. 122 (PDF page + 17): nation-wide
+  retail prices on the year before (1952: 99.9) and on 1952 = 100 (1953 103.2, 1954 105.5, 1955 106.3, 1956 106.3,
+  1957 108.6, 1958 108.3), read against the page image. 1951 = 100 ÷ 0.999 (**derived**). Tier B: official, of
+  prices the state set. (III), p. 123, has wholesale prices and retail prices in eight cities on March 1950, not used.
+- **Use:** China's index (`CN`) for 1951–58, a run of its own between Clio Infra's 1857–1941 and 1962 on, with breaks
+  at 1951 and 1962 (`build-history.ts`); nothing yet covers 1942–50 or 1959–61.
+
 ### Chinese cash, 960–1912 (2026-12-12, R-043)
 
 - **Source `peng-1994`:** Peng Xinwei, _A Monetary History of China_ (_Zhongguo huobi shi_), translated by Edward
