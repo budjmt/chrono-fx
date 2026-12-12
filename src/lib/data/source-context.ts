@@ -259,6 +259,12 @@ export const CONTEXT: Record<
 		context:
 			'The guilder’s first figure: the gulden of 1434, 20 stuivers, at 32.6 g of silver, within 0.6% of the 32.4 g Allen and Unger’s data gives from 1450; the years between are estimated.'
 	},
+	'enwiki-zloty': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The old Polish złoty by its silver: 2.784 g in the Duchy of Warsaw (a sixth of the Prussian thaler’s 16.704 g, 1807–1815) and almost 2.7 g in Congress Poland (15 kopecks, from the law of 1 December 1815 to 1841). Stanisław August’s złoty of 2.9232 g (a sixth of the North German thaler) is in the same article, but without the reform’s year, so the app has no value before 1807.'
+	},
 	'enwiki-mtt': {
 		group: 'fx',
 		tier: 'B',

@@ -802,6 +802,12 @@ those left out. They are taken to the dollar with the pound's own rate, so a con
   from 1821 (the sovereign rated at £1 4s 4d currency, 1.217, in 1842). Used for the new Canadian pound (`X-CAP`,
   1760–1857) as anchors against the pound, like Ireland's, at C; 1764–65 and 1794, which Clio lacks, are interpolated (E).
   Joined to the Canadian dollar in 1858 at $4 (a dollar was 5 shillings currency).
+- **Denmark 1714–1807 (2026-12-11, R-024):** 4.75–6.76 per pound: rigsdaler courant, near its silver par of about 5.5 (4/5 of the
+  specie's 25.28 g, derived; the specie's par is 4.4). Used for the new rigsdaler courant (`X-DKC`, 1713–1812) as anchors against
+  the pound, at C. Joined to the rigsbankdaler of 1813 at 6, as the notes were exchanged. Nothing for 1808–12.
+- **Sweden 1777–88 (2026-12-11, R-024):** 3.7–4.5 per pound, the riksdaler specie of 1777, before the riksgälds notes of 1789. Added
+  to the Swedish riksdaler (`X-SER`) as anchors before its yearly rates, at C. 1789–1802 (4.0–6.4) are left out: whether
+  they are banco or riksgälds isn't known (from 1803 Clio gives banco).
 - **Not used yet, with reasons:** Jamaica 1675–1840 (1.07–1.4, then 1.63–1.71 currency pounds a pound sterling: Wikipedia's
   "Jamaican pound" covers only the pound of 1840, equal to sterling, so the older unit has no quotable dates); Denmark 1814–18 (19.7 to 30.7 rigsbankdaler a pound, against 10.0 in 1819: the notes'
   depreciation after the bankruptcy of 1813, unchecked); Switzerland 1842–51 (10.9 a pound, a cantonal unit of about

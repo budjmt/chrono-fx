@@ -177,6 +177,35 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-DEG', date: '1873-07-09', ratio: 1 / 3, article: 'Vereinsthaler' }]
 	},
 	{
+		// The unit is older; the catalog starts it with the first notes in rigsdaler, 1713. Its rates
+		// to sterling are Clio Infra's, as anchors (sources/ancient.ts, R-024).
+		id: 'X-DKC',
+		name: 'Danish rigsdaler courant (to 1813)',
+		aliases: ['rigsdaler courant', 'rixdollar', 'Denmark'],
+		issuers: ['DK'],
+		region: 'europe',
+		years: [1713, 1812],
+		economy: 'DK',
+		cite: wiki('Danish rigsdaler', [
+			'In 1713, the government introduced notes for 1, 2 and 3 mark, 1, 5, 10, 25, 50 and 100 rigsdaler.',
+			'The more generally used currency system until 1813, however, was the Danish rigsdaler worth 11⁄2 krone (or schlecht daler), 6 marks, or 96 skilling.',
+			'The new rigsbankdaler was exchanged for 6 rigsdaler courant in banknotes which were severely devalued during the Napoleonic Wars.'
+		]),
+		units: {
+			units: [u(96, 'skilling', 'skilling')],
+			quote: 'the lower-valued Rigsdaler courant worth 4⁄5th of specie or 96 skillings'
+		},
+		successors: [
+			{
+				to: 'X-DKR',
+				date: '1813',
+				ratio: 6,
+				article: 'Danish rigsdaler',
+				note: 'In banknotes, which had lost much of their value'
+			}
+		]
+	},
+	{
 		id: 'X-DKR',
 		name: 'Danish rigsdaler (1813–1874)',
 		aliases: ['rigsbankdaler', 'rixdollar', 'Denmark'],

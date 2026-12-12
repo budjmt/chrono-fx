@@ -737,6 +737,14 @@ C (1.111 at the Halifax rating; 1.217 from the sovereign's rating of 1842). Join
 1760–61; the York and Quebec ratings used alongside the Halifax one until 1777; Jamaica's currency pound before
 1840, which Clio also has (1675–1840) but which needs a source for its dates.
 
+**Danish rigsdaler courant added 2026-12-11 by Claude Code** (commit `R-024: …`): `X-DKC`, 1713–1812, from Wikipedia's
+"Danish rigsdaler" (the system "until 1813", 96 skilling; the catalog starts with the first notes in rigsdaler, 1713,
+though the unit is older). Rates 1714–1807 from Clio Infra's rates to the pound, C, near the courant's silver par.
+Joined to the rigsbankdaler in 1813 at 6, B ("exchanged for 6 rigsdaler courant in banknotes"). The Swedish riksdaler
+also has Clio's 1777–88 now. Open: Denmark 1808–18 (Clio's 1814–17 are 20–31 rigsbankdaler a pound, unexplained);
+Sweden 1789–1802 (banco or riksgälds?); the old Polish złoty, whose silver Wikipedia gives (2.9232 g after Stanisław
+August's reform, 2.784 g in the Duchy of Warsaw, about 2.7 g in Congress Poland from 1815) without the reform's year.
+
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50
   (400) and North Korea's won before 1959 (120). For each: years of use, lineage links with ratios, and annual rates.

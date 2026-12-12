@@ -997,6 +997,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Company’s rupee took the name from 1 September 1835 at 180 grains troy, 165 of them silver (Act XVII of 1835, as quoted in Thurston 1890, p. 66: “the weight of the said rupee shall be 180 grains troy”), a little lighter in silver than the Mughal rupee of 178 grains at about 99% (Haider 2024). “The company would continue to issue coins in the name of the Mughal emperors until 1835.” The app converts the Mughal rupee by its silver, not through this link (R-042).'
 	}),
+	link('X-PLO', 'X-RUE', '1842', 1 / 0.15, 'B', {
+		...WIKI('Polish złoty', '2026-11-30'),
+		note: 'The rouble became Congress Poland’s only legal tender in 1842, at the złoty’s value since 1815: “pegged the złoty at 15 kopecks (0.15 Imperial roubles, or almost 2.7 g fine silver)”. Złoty coins stayed legal until 1890.'
+	}),
 	link('X-GBS', 'GBP', '1707', 12, 'B', {
 		...WIKI('Pound Scots', '2026-12-11'),
 		note: 'Replaced by sterling coin at the Union: “With the Acts of Union 1707, the pound Scots was replaced by sterling coin at the rate of 12:1 (£1 Scots = twenty pence sterling)”. The 12 was the reckoning of 1603 carried on, not a ratio the Act itself sets (Murray 2002, BNJ 72 p. 116; R-040), and rents and wages went on being written in pounds Scots for decades.'

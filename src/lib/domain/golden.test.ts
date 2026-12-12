@@ -2842,3 +2842,38 @@ describe('golden: the Canadian pound, Halifax currency (R-024, 2026-12-11)', () 
 		expect(run(1, 'X-CAP', 1761, 'GBP', 1761, 'cti').ok).toBe(false);
 	});
 });
+
+describe('golden: Denmark’s rigsdaler courant and Sweden’s riksdaler before 1789 (R-024, 2026-12-11)', () => {
+	it('converts the rigsdaler courant at Clio Infra’s yearly rate to sterling, and links it in 1813 at 6', () => {
+		for (const [year, perPound] of [
+			[1750, 4.841],
+			[1789, 6.76]
+		] as const) {
+			const r = run(perPound, 'X-DKC', year, 'GBP', year, 'cti');
+			near(amount(r), 1, 1e-3);
+			expect(r).toMatchObject({ ok: true, tier: 'C' });
+		}
+		const l = history.lineage.find((x) => x.from === 'X-DKC' && x.to === 'X-DKR')!;
+		expect(l).toMatchObject({ ratio: 6, date: '1813' });
+	});
+	it('gives the Swedish riksdaler a rate in 1777–1788, but none in 1789–1802', () => {
+		const r = run(4.09, 'X-SER', 1780, 'GBP', 1780, 'cti');
+		near(amount(r), 1, 1e-3);
+		expect(r).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'X-SER', 1795, 'GBP', 1795, 'cti').ok).toBe(false);
+	});
+});
+
+describe('golden: the old Polish złoty by its silver (R-024, 2026-12-11)', () => {
+	it('has 2.784 g in the Duchy of Warsaw and about 2.7 g in Congress Poland, nothing before 1807', () => {
+		const s = history.fx['X-PLO']!;
+		const per = (y: number) => s.anchors!.find((a) => Math.abs(y - a.year) <= a.span)!.value;
+		near(per(1810), 31.1035 / 2.784, 1e-3);
+		near(per(1830), 31.1035 / 2.7, 1e-3);
+		expect(run(100, 'X-PLO', 1830, 'GBP', 1830, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(100, 'X-PLO', 1800, 'GBP', 1800, 'cti').ok).toBe(false);
+		const l = history.lineage.find((x) => x.from === 'X-PLO' && x.to === 'X-RUE')!;
+		expect(l.ratio).toBeCloseTo(1 / 0.15);
+		expect(l.date).toBe('1842');
+	});
+});

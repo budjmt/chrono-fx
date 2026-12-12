@@ -1764,6 +1764,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf'
 		}
 	},
+	'enwiki-zloty': {
+		id: 'enwiki-zloty',
+		name: 'Wikipedia — Polish złoty (its silver, 1807–1841)',
+		url: 'https://en.wikipedia.org/wiki/Polish_z%C5%82oty',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Polish złoty',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Polish_z%C5%82oty',
+			retrieved: '2026-11-30'
+		}
+	},
 	'enwiki-mtt': {
 		id: 'enwiki-mtt',
 		name: 'Wikipedia — Maria Theresa thaler (its silver, 1741 and from 1750)',

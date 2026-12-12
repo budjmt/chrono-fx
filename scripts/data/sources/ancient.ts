@@ -436,6 +436,22 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Mughal currency'
 	},
 	{
+		id: 'X-PLO',
+		name: 'Polish złoty (to 1842)',
+		aliases: ['złoty', 'zloty', 'złoty polski', 'Duchy of Warsaw', 'Congress Poland', 'Poland'],
+		minorUnits: 2,
+		issuers: ['PL'],
+		region: 'europe',
+		// From Sigismund I's minting ordinance of 16 February 1528 to 1842, when the rouble became
+		// Congress Poland's only legal tender. Rates only from 1807 (ZLOTY_STANDARDS).
+		validFrom: 1528,
+		validTo: 1841,
+		kind: 'national',
+		metal: 'XAG',
+		economy: 'PL',
+		wiki: 'Polish złoty'
+	},
+	{
 		id: 'X-GBS',
 		name: 'Pound Scots',
 		aliases: [
@@ -1218,6 +1234,41 @@ const perOunce = (grams: number) => TROY_OUNCE / grams;
  * The Maria Theresa thaler by its silver: 1/9 of a Cologne mark (25.98 g) in 1741, then from 1750
  * the Conventionsthaler's 23.39 g, which every restrike, dated 1780, has kept (R-043).
  */
+/**
+ * The old Polish złoty by its silver where Wikipedia dates it: the Duchy of Warsaw's thaler of 6
+ * złoty at the Prussian thaler's 16.704 g (1807–1815), then Congress Poland's złoty of 15 kopecks,
+ * "almost 2.7 g", from the law of 1 December 1815 to 1841. Stanisław August's 2.9232 g isn't used:
+ * the article doesn't give the reform's year (R-024).
+ */
+const ZLOTY = (quote: string | string[]) => wiki('Polish złoty', quote);
+const ZLOTY_STANDARDS: Standard[] = [
+	{
+		years: [1807, 1815],
+		grams: 16.704 / 6,
+		tier: 'C',
+		how: 'The Duchy of Warsaw’s thaler of 6 złoty at the Prussian thaler’s 16.704 g of silver: 2.784 g in a złoty. The Duchy’s years, 1807–1815, aren’t in the passage.',
+		cites: [
+			ZLOTY(
+				'with the talar (thaler) of 6 złoty slightly reduced in value to the Prussian thaler of 16.704 g fine silver (hence 2.784 g silver in a złoty)'
+			)
+		],
+		source: 'enwiki-zloty'
+	},
+	{
+		years: [1816, 1841],
+		grams: 2.7,
+		tier: 'C',
+		how: 'Congress Poland’s złoty of 15 kopecks, “almost 2.7 g” of silver, from the law of 1 December 1815 until the rouble became the only legal tender in 1842.',
+		cites: [
+			ZLOTY([
+				'which pegged the złoty at 15 kopecks (0.15 Imperial roubles, or almost 2.7 g fine silver)',
+				'the rubel became the sole legal tender of Congress Poland from 1842'
+			])
+		],
+		source: 'enwiki-zloty'
+	}
+];
+
 const MTT = (quote: string | string[]) => wiki('Maria Theresa thaler', quote);
 const MTT_END = wiki(
 	'Ethiopian birr',
@@ -1403,6 +1454,39 @@ const irishExchange = () =>
 		return `The exchange between Dublin and London: ${value.toFixed(3)} Irish pounds to the pound sterling, so the Irish pound stood ${Math.abs(off).toFixed(1)}% ${off < 0 ? 'below' : 'above'} its legal par of 13 to 12, 1.083 (Clio Infra’s rates to the pound). ${citeText(IRISH_POUND)}`;
 	});
 
+export const DANISH_COURANT = wiki('Danish rigsdaler', [
+	'the lower-valued Rigsdaler courant worth 4⁄5th of specie or 96 skillings',
+	'In 1770 the Hamburg Bank equated 91⁄4 reichsthalers specie to a Cologne Mark of fine silver, hence 25.28 g silver in a rigsdaler specie.'
+]);
+/**
+ * The Danish rigsdaler courant against sterling, 1714–1807: 4.75–6.76, near its silver par of about
+ * 5.5 (4/5 of the specie's 25.28 g, derived), not the specie's 4.4 (R-024).
+ */
+const danishExchange = () =>
+	poundExchange(
+		'DK',
+		[1714, 1807],
+		(value) =>
+			`${value.toFixed(3)} rigsdaler courant to the pound sterling (Clio Infra’s rates to the pound). A rigsdaler courant was 4/5 of the specie’s 25.28 g of silver, about 5.5 to the pound sterling by silver (derived). ${citeText(DANISH_COURANT)}`
+	);
+
+const SWEDISH_RIKSDALER = wiki(
+	'Swedish riksdaler',
+	'Between 1777 and 1873, it was the currency of Sweden.'
+);
+/**
+ * The Swedish riksdaler against sterling, 1777–1788: 3.7–4.5 riksdaler specie, before the Debt
+ * Office's riksgälds notes of 1789 made two riksdaler; Clio Infra's yearly rates from 1803 are in
+ * riksdaler banco (CLIO_POUND). 1789–1802 are left out: which of the two Clio gives isn't known.
+ */
+const swedishExchange = () =>
+	poundExchange(
+		'SE',
+		[1777, 1788],
+		(value) =>
+			`${value.toFixed(3)} riksdaler to the pound sterling (Clio Infra’s rates to the pound), before the riksgälds notes of 1789. ${citeText(SWEDISH_RIKSDALER)}`
+	);
+
 export const CANADIAN_POUND = wiki('Canadian pound', [
 	'which set the value of one Spanish dollar equal to five shillings "Halifax currency"',
 	'The Halifax rating set an effective exchange rate between the British pound sterling and Canadian pound currency at 9:10 (£100 GBP = £111.11 Canadian)',
@@ -1427,6 +1511,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 	const venice = await venetianLiraSilver();
 	const irish = await irishExchange();
 	const canadian = await canadianExchange();
+	const danish = await danishExchange();
+	const swedish = await swedishExchange();
 	const byYear = (a: AncientAnchor, b: AncientAnchor) => a.year - b.year;
 	return [
 		...ANCIENT_FX.map((s) =>
@@ -1440,7 +1526,11 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 							? { ...s, anchors: irish }
 							: s.id === 'X-CAP'
 								? { ...s, anchors: canadian }
-								: s
+								: s.id === 'X-DKC'
+									? { ...s, anchors: danish }
+									: s.id === 'X-SER'
+										? { ...s, anchors: swedish }
+										: s
 		),
 		await florentineLiraSilver(),
 		{
@@ -3120,9 +3210,13 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-IEO', hub: 'GBP', reach: REACH, anchors: [] },
 	// The same for the Canadian pound.
 	{ id: 'X-CAP', hub: 'GBP', reach: REACH, anchors: [] },
+	{ id: 'X-DKC', hub: 'GBP', reach: REACH, anchors: [] },
+	// Before its yearly rates, which start in 1803.
+	{ id: 'X-SER', hub: 'GBP', reach: REACH, anchors: [] },
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
+	{ id: 'X-PLO', hub: 'XAG', reach: REACH, anchors: anchorsOf(ZLOTY_STANDARDS) },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{
@@ -3183,6 +3277,8 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-OTA 1327–1687', cite: AKCE_LIFE },
 	{ label: 'ANCIENT X-IEO 1701–1825', cite: IRISH_POUND },
 	{ label: 'ANCIENT X-CAP 1762–1857', cite: CANADIAN_POUND },
+	{ label: 'ANCIENT X-DKC 1714–1807', cite: DANISH_COURANT },
+	{ label: 'ANCIENT X-SER 1777–1788', cite: SWEDISH_RIKSDALER },
 	{ label: 'ANCIENT X-GBS 1124–1707', cite: SCOTS_POUND },
 	{ label: 'ANCIENT X-INM 1540–1835', cite: MUGHAL_RUPEE },
 	{ label: 'ANCIENT X-ATT 1945', cite: MTT_END },
@@ -3211,6 +3307,7 @@ export const ANCIENT_CITES = [
 		...KURUS_STANDARDS,
 		...MUGHAL_STANDARDS,
 		...MTT_STANDARDS,
+		...ZLOTY_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,
 		...EARLY_VENLIRA,
