@@ -304,7 +304,7 @@ export function choosePictures(
 							kind: curated.shape,
 							file: curated.file,
 							crop: curated.crop,
-							round: curated.shape === 'coin',
+							round: curated.round ?? curated.shape === 'coin',
 							alt: curated.alt
 						}
 					]
@@ -313,7 +313,7 @@ export function choosePictures(
 				kind: g.shape,
 				file: g.file,
 				crop: g.crop,
-				round: g.shape === 'coin',
+				round: g.round ?? g.shape === 'coin',
 				alt: g.alt
 			})),
 			...infoboxImages(boxes.get(c.id) ?? {}, c.name).map((i) => ({ ...i, infobox: true })),

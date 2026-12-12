@@ -1431,6 +1431,18 @@ export const ARTICLES: Record<string, Citation> = {
 };
 
 /**
+ * A picture chosen for a currency. A coin is masked to a circle unless `round` is false (an oval
+ * koban).
+ */
+export interface CuratedPicture {
+	file: string;
+	shape: 'coin' | 'note' | 'object';
+	crop?: Crop;
+	round?: boolean;
+	alt: string;
+}
+
+/**
  * Bespoke images (docs/spec.md D7, I1): a coin or note for notable legacy currencies, from Wikimedia
  * Commons. The build fetches each file's license and author from Commons and refuses one that
  * isn't free (I4). `crop` and `shape` only say how to render it: a coin is trimmed and masked to
@@ -1438,10 +1450,7 @@ export const ARTICLES: Record<string, Citation> = {
  * group (a box, in fractions of the picture). An `object` (for a unit that was never a coin or a
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
-export const CURRENCY_IMAGES: Record<
-	string,
-	{ file: string; shape: 'coin' | 'note' | 'object'; crop?: Crop; alt: string }
-> = {
+export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	ATS: { file: '1959-Austria-1-schilling-d.jpg', shape: 'coin', alt: '1 schilling coin, 1959' },
 	BEF: {
 		file: 'Belgium 1835 40 Francs.jpg',
@@ -1599,6 +1608,228 @@ export const CURRENCY_IMAGES: Record<
 		shape: 'coin',
 		alt: '1 qiran coin of Fath Ali Shah, 1830'
 	},
+	'X-XBH': {
+		file: 'Hyperpyron of John II Komnenos.png',
+		shape: 'coin',
+		alt: 'Gold hyperpyron of John II Komnenos, Constantinople, about 1118–1122'
+	},
+	// The first coin worth a lira (20 soldi), struck under Doge Nicolò Tron.
+	'X-XVL': {
+		file: 'Lira Tron dritto.jpg',
+		shape: 'coin',
+		alt: 'Silver lira (trono) of Doge Nicolò Tron, 1472–1473'
+	},
+	'X-XFF': {
+		file: "Fiorino d'oro dritto.jpg",
+		shape: 'coin',
+		alt: 'Gold florin of Florence with the lily, 1252–1303'
+	},
+	// A unit of account (20 soldi) for three centuries before Cosimo I struck a coin worth one.
+	'X-XFL': {
+		file: "Firenze, lira da 20 soldi con giudizio universale di cosimo I de' medici (di pietro paolo galeotti), 1544, argento.JPG",
+		shape: 'coin',
+		// Inside the red cloth it lies on.
+		crop: { x: 0.07, y: 0.06, width: 0.86, height: 0.86 },
+		alt: "Silver lira of 20 soldi of Cosimo I de' Medici, Florence, 1544"
+	},
+	'X-OTA': {
+		file: 'Akçe of Murad II Obverse.JPG',
+		shape: 'coin',
+		crop: { x: 0.09, y: 0.07, width: 0.83, height: 0.85 },
+		alt: 'Silver akçe of Murad II, 1430–1431'
+	},
+	// The reverse: the arms of the four electors of the Rhenish monetary union (Mainz, Cologne, Trier,
+	// the Palatinate) around Nassau's.
+	'X-XRG': {
+		file: 'Fr 1617-Schlegel 19var.jpg',
+		shape: 'coin',
+		crop: { x: 0.5, y: 0, width: 0.5, height: 1 },
+		alt: 'Gold gulden of Johann II of Nassau, Archbishop of Mainz, struck at Höchst, 1399–1402'
+	},
+	// Held between two fingers: the box is the coin alone.
+	'X-INM': {
+		file: 'Silver Rupee struck in the name of Mughal emperor Farrukhsiyar, minted in Itawa, AD 1714.jpg',
+		shape: 'coin',
+		crop: { x: 0.25, y: 0.18, width: 0.53, height: 0.64 },
+		alt: 'Silver rupee of Farrukhsiyar, Itawa mint, 1714'
+	},
+	// The monme was a weight: silver passed in cast pieces like this one, weighed at each payment.
+	'X-JPM': {
+		file: 'Keicho-chogin2.jpg',
+		shape: 'object',
+		alt: 'Keichō chōgin, a cast piece of silver passed by weight, from 1601'
+	},
+	// The harp side.
+	'X-IEO': {
+		file: 'IRELAND, GEORGE III 1805 -ONE PENNY a - Flickr - woody1778a.jpg',
+		shape: 'coin',
+		alt: 'Irish penny of George III, 1805'
+	},
+	// Colonial pounds, dollars and piastres, and others without a flag of their own: a note or coin
+	// of the currency, from its own years. Notes in a grading holder are cut out of it.
+	'X-GBP-ZA': {
+		file: '5 Pounds - Montagu Bank (circa 1860) Bisco5 01.jpg',
+		shape: 'note',
+		crop: { x: 0.07, y: 0.22, width: 0.86, height: 0.76 },
+		alt: '5 pounds note of the Montagu Bank, Cape of Good Hope, about 1860 (unissued)'
+	},
+	'X-XTF': {
+		file: 'Toscana Fiorino 1856.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: '1 fiorino coin of Leopold II of Tuscany, 1856'
+	},
+	'X-GBP-NZ': {
+		file: '1 Pound - Bank of Australasia, New Zealand (1889) Confucians 01.jpg',
+		shape: 'note',
+		crop: { x: 0.05, y: 0.2, width: 0.93, height: 0.72 },
+		alt: '1 pound note of the Bank of Australasia, Dunedin, 1889 (proof)'
+	},
+	'X-FJP': {
+		file: 'FIJI 10 Shillings 1940 A.jpg',
+		shape: 'note',
+		alt: '10 shillings note of the Government of Fiji, 1940'
+	},
+	'X-ICP': {
+		file: '1 piastre Indochine 1896.png',
+		shape: 'coin',
+		crop: 'left',
+		alt: '1 piastre de commerce coin, 1896'
+	},
+	'X-XWP': {
+		file: 'West Africa Currency Board 20s 1953.JPG',
+		shape: 'note',
+		alt: '20 shillings note of the West African Currency Board, 1953'
+	},
+	'X-MYD': {
+		file: 'Malayan dollar note, $1, Obverse.jpg',
+		shape: 'note',
+		alt: '1 dollar note of the Board of Commissioners of Currency, Malaya, 1941'
+	},
+	'X-CSR': {
+		file: '1000 Czechoslovak korun (Kčs) from 1945.jpg',
+		shape: 'note',
+		crop: 'top',
+		alt: '1,000 korun note, 1945'
+	},
+	'X-XMB': {
+		file: 'Banknote (AM 786991-1).jpg',
+		shape: 'note',
+		crop: { x: 0.11, y: 0.21, width: 0.76, height: 0.6 },
+		alt: '1 dollar note, Malaya and British Borneo, 1959'
+	},
+	'X-LRK': { file: 'Laos-1kip-1957-a.png', shape: 'note', alt: '1 kip note, 1957' },
+	'X-SVP': {
+		file: '1 Đồng - South Vietnam (1955) 01.png',
+		shape: 'note',
+		alt: '1 đồng note, 1955'
+	},
+	// Dated 1956, issued in 1958 with the escudo itself.
+	'X-AOE': {
+		file: 'Nota angola 20 escudos.jpg',
+		shape: 'note',
+		crop: 'top',
+		alt: '20 escudos note of the Banco de Angola, dated 1956'
+	},
+	// Short-lived and transitional currencies, between redenominations and reforms: a note or coin
+	// of the currency itself, not of the one before or after it. Where an era flag is the icon,
+	// this goes to the gallery.
+	ILR: { file: '1 שקל ישן.jpg', shape: 'coin', crop: 'left', alt: '1 shekel coin' },
+	YUN: { file: '100-dinar-Yugoslav-1990 01.jpg', shape: 'note', alt: '100 dinara note, 1990' },
+	YUR: { file: '500-Dinara-1992b.jpg', shape: 'note', alt: '500 dinara note, 1992' },
+	'X-YUO': {
+		file: '5000-dinar-Yugoslav-1993 05.jpg',
+		shape: 'note',
+		alt: '5,000 dinara note with Nikola Tesla, 1993'
+	},
+	'X-YUG': { file: '10 динара 1994.jpg', shape: 'note', alt: '10 dinara note, 1994' },
+	YUM: {
+		file: '5NovihDinara-1994.jpg',
+		shape: 'note',
+		alt: '5 novih dinara note with Nikola Tesla, 1994'
+	},
+	'X-YUF': {
+		file: '100 Yugoslav dinar banknote of 1949 - obverse.jpg',
+		shape: 'note',
+		alt: '100 dinara note, 1949'
+	},
+	'X-YUA': { file: '100-Dinara-1934.jpg', shape: 'note', alt: '100 dinara note, 1934' },
+	'X-HUK': { file: 'HUK 1000 1920 obverse.jpg', shape: 'note', alt: '1,000 korona note, 1920' },
+	'X-HUP': { file: 'HUP 10 1929 obverse.jpg', shape: 'note', alt: '10 pengő note, 1929' },
+	'X-PLB': { file: '1 złoty 1944 awers.jpg', shape: 'note', alt: '1 złoty note, 1944' },
+	'X-SUB': {
+		file: 'Soviet Union-1938-Banknote-3-Reverse.png',
+		shape: 'note',
+		alt: '3 rubles note, 1938 (back)'
+	},
+	'X-SUL': { file: 'SUR 50 1947 F.jpg', shape: 'note', alt: '50 rubles note, 1947' },
+	TJR: { file: 'Tajikistan-1994-Bill-5-Obverse.jpg', shape: 'note', alt: '5 rubles note, 1994' },
+	BGL: { file: '1962-Bulgaria-5-stotinka-r.jpg', shape: 'coin', alt: '5 stotinki coin, 1962' },
+	'X-TWL': {
+		file: 'Taiwan (Republic of China) 1946 bank note - 5 old Taiwan dollars (front).jpg',
+		shape: 'note',
+		alt: '5 dollars note of the Bank of Taiwan, 1946'
+	},
+	'X-ZWN': { file: 'Zimbabwe $1 2007 Obverse.jpg', shape: 'note', alt: '1 dollar note, 2007' },
+	ZRZ: { file: 'Banknote Zaire 5 1972 front.jpg', shape: 'note', alt: '5 zaïres note, 1972' },
+	SDP: { file: 'Sudan 1 pound 1987 obverse.jpg', shape: 'note', alt: '1 pound note, 1987' },
+	MZM: {
+		file: '5000 Mozambican meticals (meticais) 1991.jpg',
+		shape: 'note',
+		alt: '5,000 meticais note, 1991'
+	},
+	UGS: { file: '10CentsUganda.PNG', shape: 'coin', alt: '10 cents coin of the Bank of Uganda' },
+	'X-NGP': {
+		file: '1 Nigerian Shilling (Reverse).png',
+		shape: 'coin',
+		alt: '1 shilling coin of the Federation of Nigeria, 1959'
+	},
+	SLL: {
+		file: '20 Sierra Leone Cents (1964).jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: '20 cents coin, 1964'
+	},
+	'X-BCF': {
+		file: '1 franc du Congo Belge 1924.png',
+		shape: 'coin',
+		crop: 'left',
+		alt: '1 franc coin, Belgian Congo, 1924'
+	},
+	'X-SYL': { file: '10-Livres-syria-1949.jpg', shape: 'note', alt: '10 livres note, 1949' },
+	SRG: {
+		file: '2½ Guilders - De Surinaamsche Bank (1940-1942) 01.jpg',
+		shape: 'note',
+		alt: '2½ guilders note of De Surinaamsche Bank, 1940–1942'
+	},
+	'X-VEL': { file: 'Billete de 2brs S.jpg', shape: 'note', alt: '2 bolívares note, 2018 (back)' },
+	// Struck in Halifax currency, the pound of the Canadas.
+	'X-CAP': {
+		file: '1857 Bank of Upper Canada Half-Penny Token obv.jpg',
+		shape: 'coin',
+		alt: 'Halfpenny token of the Bank of Upper Canada, 1857'
+	},
+	'X-ATT': { file: 'Maria-Theresien-Taler-A hg.jpg', shape: 'coin', alt: 'Maria Theresa thaler' },
+	// An engraving: Burns, The Coinage of Scotland (1887), no. 947.
+	'X-GBS': {
+		file: 'James VI of Scotland 20-pound coin 1576 Burns no 947 pl 69.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: '20 pounds gold piece of James VI, 1576 (engraving, 1887)'
+	},
+	'X-JPC': {
+		file: 'B-1668-1-Kaneitsuho-Bunsen.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Kan’ei Tsūhō, a 1 mon copper coin (bunsen), from 1668'
+	},
+	// Oval: not masked to a circle.
+	'X-JPR': {
+		file: 'Keichokin 1ryo.png',
+		shape: 'coin',
+		round: false,
+		alt: 'Keichō koban, a gold piece of 1 ryō, from 1601'
+	},
 	// Units that were never coins or notes. Babylon weighed its silver: a shekel was a weight.
 	// The Met's 1980.324.2: Mesopotamia, late 3rd–early 2nd millennium BCE, 2,470 g (about five
 	// minas). In profile on a plain ground, it reads as a duck even at icon size.
@@ -1634,10 +1865,7 @@ export const CURRENCY_IMAGES: Record<
  * these can become the icon, like any banknote or coin): chosen by eye, checked for a free licence
  * like the rest.
  */
-export const GALLERY_IMAGES: Record<
-	string,
-	{ file: string; shape: 'coin' | 'note' | 'object'; crop?: Crop; alt: string }[]
-> = {
+export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	// Babylon weighed its silver; coins came only with the Persians, and stayed rare there. The
 	// Persian siglos (Greek for shekel) and the silver struck at Babylon itself after 331 BCE.
 	'X-XBS': [
@@ -1652,6 +1880,15 @@ export const GALLERY_IMAGES: Record<
 			shape: 'coin',
 			crop: 'left',
 			alt: 'Persian silver siglos (shekel), 5.43 g, struck at Sardis, about 420–375 BCE'
+		}
+	],
+	// Most notes of the pound on Commons are under the Bank of Israel's terms, which aren't a free
+	// licence; this one isn't.
+	ILP: [
+		{
+			file: 'Israel 5 Sheqalim 1968 Obverse & Reverse Cut.jpg',
+			shape: 'note',
+			alt: '5 lirot note with Albert Einstein, 1968'
 		}
 	]
 };
