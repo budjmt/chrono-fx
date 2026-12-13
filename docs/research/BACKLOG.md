@@ -106,7 +106,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-066](#r-066) | Gold and silver in 1797–1820                                                     | P2  | done       |             |                                              |
 | [R-067](#r-067) | A price index for the silver monme, 1741–1871                                    | P2  | done       | Claude Code |                                              |
 | [R-068](#r-068) | Japan's prices 1818–1870: rice alone, or a basket                                | P2  | done       | Claude Code |                                              |
-| [R-069](#r-069) | Malta's pound and lira: catalog years against the 1972 changeover                | P3  | open       |             |                                              |
+| [R-069](#r-069) | Malta's pound and lira: catalog years against the 1972 changeover                | P3  | done       | Claude Code |                                              |
 | [R-070](#r-070) | Spain 1949–58: what the IMF's figures measure; the Bank of Spain workbook        | P2  | done       | Claude Code |                                              |
 | [R-071](#r-071) | Named multiples: guineas, louis d'or, minae                                      | P2  | done       | Claude Code |                                              |
 | [R-072](#r-072) | The guinea's missing years, and the Irish guinea                                 | P3  | open       |             |                                              |
@@ -1661,6 +1661,10 @@ decimalised"). The two were the same unit at par, so no conversion changes.
   that the 1968–1971 rates are the pound's?
 - **Scope:** In: MTP and MTL's catalog years and their 1968–1971 rates. Out: anything else about Malta.
 - **Acceptance:** catalog and lineage agree, or the difference is explained in the note; data:validate passes.
+- **Done 2026-12-13 by Claude Code** (commit `R-069: …`): the link's note now explains the difference. The 1968
+  boundary is kept, where WDI's MTL rates start (the Central Bank of Malta opened on 17 April 1968); the note says
+  1968–1971 are the pound's rates under the lira's code, quoting the article on the 1972 decimalisation. The two
+  are one unit at par, so no conversion changes, and moving four years of rates between codes would gain nothing.
 
 <a id="r-068"></a>
 

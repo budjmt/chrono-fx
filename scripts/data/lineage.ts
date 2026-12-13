@@ -807,7 +807,9 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	link('MTP', 'MTL', '1972', 1, 'B', {
 		...WIKI('Maltese lira'),
-		note: 'Same currency; English name changed from pound to lira'
+		// R-069: the catalog's MTP ends and MTL starts in 1968, where the World Bank's rates under MTL
+		// begin (the Central Bank of Malta opened on 17 April 1968); this link is the decimalisation.
+		note: 'The same currency at par. Malta decimalised in May 1972: “Until 1972, the pound was divided into 20 shillings, each of 12 pence … from May 1972 it was decimalised into 100 cents”, and the notes were named the lira in Maltese from 1973. The catalog starts the lira in 1968, where the World Bank’s rates for it begin, so the rates for 1968–1971 are the pound’s, under the lira’s code; nothing converts differently.'
 	}),
 	// CLDR's MVP is the Maldivian rupee, which ISO listed as MVQ until December 1989
 	// (Wikipedia: "In 1990, the ISO 4217 code was changed from MVQ … into MVR").
