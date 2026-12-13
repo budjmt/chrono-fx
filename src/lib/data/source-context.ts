@@ -84,7 +84,7 @@ export const CONTEXT: Record<
 	'museum-collections': {
 		group: 'catalog',
 		context:
-			'Banknote and coin pictures that Commons lacks, mostly for retired currencies: museums’ own photos (Museums Victoria; the American Numismatic Society; the Võrumaa Museum through MuIS) and photographers’ and collectors’ photos on Flickr and the Internet Archive. Some are licensed for non-commercial use only (NC), which the app is; each is credited in the currency’s details, with its licence and collection.'
+			'Banknote and coin pictures that Commons lacks, mostly for retired currencies: museums’ own photos (Museums Victoria; Auckland Museum; the American Numismatic Society; the Võrumaa Museum through MuIS) and photographers’ and collectors’ photos on Flickr and the Internet Archive. Some are licensed for non-commercial use only (NC), which the app is; each is credited in the currency’s details, with its licence and collection.'
 	},
 	'wikipedia-infobox': {
 		group: 'catalog',

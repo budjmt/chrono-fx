@@ -1494,6 +1494,16 @@ export interface OutsideFile {
 }
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// Through DigitalNZ (no key; 2026-12-13). Auckland Museum serves only this 400 px copy openly.
+	'Malta 1 shilling note, Government of Malta (Auckland Museum 2019.62.497)': {
+		image:
+			'https://collection-api.aucklandmuseum.com/records/images/medium/460211/960686234be953b7b5406a34f8a51412e1be749e.jpg',
+		page: 'https://www.aucklandmuseum.com/discover/collections/record/915963',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Auckland War Memorial Museum Tāmaki Paenga Hira',
+		via: 'Auckland Museum'
+	},
 	// A collector's own photos on the Internet Archive (2026-12-13).
 	'Rhodesia and Nyasaland half crown, 1955 (Internet Archive, Valley of Coins)': {
 		image:
@@ -2455,6 +2465,13 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	MTP: [
+		{
+			file: 'Malta 1 shilling note, Government of Malta (Auckland Museum 2019.62.497)',
+			shape: 'note',
+			alt: '1 shilling note of the Government of Malta, Second World War (George VI)'
+		}
+	],
 	'X-RNP': [
 		{
 			file: 'Rhodesia and Nyasaland half crown, 1955 (Internet Archive, Valley of Coins)',

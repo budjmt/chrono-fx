@@ -51,7 +51,7 @@ Vietnamese đồng of 1978–1985, the Maltese pound (the files are a stamp,
 a specimen of 1886 and euro notes) and the Gambian pound (the only coin photo is copied from a
 dealer's site). The British West Indies dollar, Latvian ruble of 1992, Guinean franc, Qatar and
 Dubai riyal, Macedonian denar, Cuban convertible peso, the three Angolan kwanzas, Uruguayan peso,
-Angolan angolar, Bahamian pound, Argentine peso of 1983–1985 and Malawian pound come from outside Commons (below).
+Angolan angolar, Bahamian pound, Argentine peso of 1983–1985, Malawian pound and Maltese pound come from outside Commons (below).
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
@@ -105,6 +105,7 @@ was read, since a collection's own site may refuse automated requests.
 | Estonian kroon of 1928–1940 | 100 krooni, 1935, and 5 krooni, 1929 (Flickr: tm-tm) | CC BY-SA 2.0 | Flickr. |
 | Malawian pound | Florin, 1964, both sides (Internet Archive: Valley of Coins, a collector's own photos) | CC BY-NC 4.0 (**NC**) | The item's page on the Internet Archive. |
 | Rhodesia and Nyasaland pound | Half crown, 1955, and penny, 1956 (Internet Archive: Valley of Coins) | CC BY-NC 4.0 (**NC**) | The item's page on the Internet Archive. |
+| Maltese pound | 1 shilling note of the Government of Malta, Second World War (Auckland Museum 2019.62.497); only the 400 px copy is served openly, larger sizes are refused | CC BY 4.0 | The record's rights field on DigitalNZ ("© Auckland Museum CC BY 4.0"). |
 | European Currency Unit | France 100 francs / 15 écus, 1990; Gibraltar 35 ecus, 1992; Netherlands 10 ecu, 1995 (Flickr: Numismatic Coins & History, a dealer that licenses its own photos) | CC BY-NC-ND 2.0 (**NC**, ND: shown whole) | Flickr. |
 | European Currency Unit | Ireland 10 ECU, 1990 (Flickr: arseni.mourzenko) | CC BY-NC 2.0 (**NC**) | Flickr. |
 | European Currency Unit | Private tokens "ECU 1993" and "Europa III" (Flickr: Leo Reynolds); 10 ECU specimen note, 1992 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
@@ -144,6 +145,16 @@ Searched on 2026-12-12, outside Commons, for the currencies still without a pict
   - **Europeana API**: mostly stamps. Technoseum (Mannheim) has CC0 banknotes and coins, but only
     Vietnamese notes of 1964 and 1971 and Algerian coins of before 1960 or after 1964.
   - **Commons**, the Berlin Münzkabinett upload: only coins of 2009 and later for these countries.
+  - **DigitalNZ** (2026-12-13; no key, which its terms allow, from a pool of 10,000 calls a day
+    shared by all keyless users, so searched sparingly; its website, terms included, answers
+    automated requests with an empty page, so the terms were read as quoted in search results):
+    it aggregates New Zealand collections, Auckland Museum's among them, whose own API is blocked.
+    Filter with `and[category][]=Images` and `and[usage][]=Share`; the record's `rights` field
+    names the licence. Found the Malta 1 shilling note. Auckland's Western Samoa £1 treasury note,
+    MOTAT's Gambian coins of 1966 and Te Papa's Tongan and Samoan decimal coins are "All rights
+    reserved"; Canterbury Museum's coins have unknown rights. Auckland also holds wartime Croatian
+    kuna notes and Algerian francs of 1933 and 1942 (open licence), which no catalogue entry here
+    lacks.
   - **Not reachable**: the British Museum's collection (CC BY-NC-SA images), Museums Victoria's API
     and Auckland Museum's API sit behind bot checks, which were not got round. DigitaltMuseum's
     "demo" key no longer works; a key of its own would be needed.
