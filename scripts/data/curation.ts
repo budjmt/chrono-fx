@@ -95,9 +95,12 @@ export const CLIO_UNITS: {
  *   - Mexico 1822–53 (4.00–4.21 per pound): makes the peso worth 17% more than the US dollar, a coin
  *     with about as much silver. It follows the price of silver, so perhaps pence per ounce of pesos.
  *     FX_PEGS and sources/us-mint.ts have it instead.
- *   - Argentina 1881–98: gold pesos, when the paper peso people used floated against gold
- *     (sources/williams.ts has that).
- *   - Cuba 1859–83: which peso isn't said, and it swings from 4.4 to 9.7 in wartime.
+ *   - Argentina: 1846–63 an unidentified unit (not pesos per pound); 1864–83 pesos oro per pound
+ *     (Agote's 1883 London quotes agree within 0.5%); 1884 (4.511) fits nothing; 1885–98 gold
+ *     pesos, when the paper peso people used floated against gold (sources/williams.ts has that).
+ *   - Cuba 1849–83: mixed units. 1849–72 is 12–25% stronger than the gold peso (5.35 per pound,
+ *     Roldán de Montaud 2004, p. 24); 1869–74 follows the bank notes' premium; 1875–83 neither
+ *     (R-030). FX_PEGS gives 1859–71 by gold instead.
  *   - Belgium before 1844 (about 12), Switzerland before 1852 (about 10.9) and Jamaica in 1840 (1.71): an older money.
  *   - France 1796–97: the years when paper money collapsed.
  */
@@ -777,6 +780,23 @@ export const FX_PEGS: {
 		note: 'The same pound as Britain’s. Banks charged a few percent to send money there or back.',
 		cite: wiki(article, quote)
 	})),
+	// R-030 (the user's choice, 2026-12-13): Cuba's peso by its gold, 1.369 g fine, while its notes
+	// held their value. Footnote 32 gives the peso as 1.52160681 g at 900 (though it calls the coin
+	// silver); footnote 31's centén, 25 pesetas (7.258 g fine) and 5.30 pesos, gives the same.
+	// Derived: the sovereign's 7.32238 g ÷ 1.36945 g. Clio's Cuba of 1849–83 mixes units (R-030).
+	{
+		id: 'CUP',
+		to: 'GBP',
+		ratio: (7.988052 * 11) / 12 / (1.52160681 * 0.9),
+		years: [1859, 1871],
+		tier: 'C',
+		note: 'The peso by its gold, 1.369 g, against the pound’s 7.322 g: about 5.35 pesos to the pound. The Banco Español de La Habana’s notes held their value until 1872.',
+		cite: book(
+			'roldan-2004',
+			24,
+			'El peso fuerte, con 1.52160681 gramos de peso y ley de 900 milésimas, era la unidad monetaria.'
+		)
+	},
 	{
 		id: 'X-PAP',
 		to: 'GBP',

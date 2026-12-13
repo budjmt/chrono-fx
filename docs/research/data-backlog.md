@@ -245,7 +245,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 
 - **Next steps for coverage (surveyed 2026-12-04).** Conversions through US prices are done (spec §4.2). Then, in order:
   1. ~~Clio Infra's rates to the pound~~: done 2026-12-04, see `m0-data-sources.md`, "Clio Infra's rates to the pound".
-     Mexico and Argentina, left out there, are done from other sources. Still open: Cuba 1859–83 (which peso?).
+     Mexico and Argentina, left out there, are done from other sources. Cuba 1859–71 by the gold peso, 2026-12-13 (R-030); Clio's Cuba mixes units. Still open: Cuba 1872–1914 (depreciated notes, then US money).
   2. ~~Currencies before 1914 and between the wars~~: done 2026-12-04, see `m0-data-sources.md`, "Older currencies, and sources for them".
      **Needs files that couldn't be fetched from here:**
      - Soviet prices 1913–90: the article on consumer price indices and real wages in the USSR (_Modern History of Russia_, St Petersburg

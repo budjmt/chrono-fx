@@ -12,12 +12,44 @@ const PREMIUM: Record<number, number> = {
 /** Gold pesos (1.451613 g fine) per US dollar (1.504632 g). */
 const GOLD_PESOS_PER_DOLLAR = 1.504632 / 1.451613;
 
-export const ARGENTINA_FX = Object.entries(PREMIUM).map(([year, premium]) => ({
+/**
+ * 1881–84, before the premium series (R-030, the user's choice, 2026-12-13): the gold peso's mint
+ * parity. The paper was convertible into gold at par from mid-1883 to January 1885 (Williams
+ * pp. 35 and 49), so B; in 1881–82 the old notes, 25 to a gold peso, were still in use, so C.
+ */
+const PARITY_YEARS = [
+	{
+		year: 1881,
+		tier: 'C' as const,
+		note: 'The peso was defined in gold in 1881, but the notes in use until mid-1883 were the old ones, 25 to a gold peso (Williams 1920, p. 34): the gold peso’s mint parity, 1.0365 to the dollar.'
+	},
+	{
+		year: 1882,
+		tier: 'C' as const,
+		note: 'The notes in use until mid-1883 were the old ones, 25 to a gold peso (Williams 1920, p. 34): the gold peso’s mint parity, 1.0365 to the dollar.'
+	},
+	...[1883, 1884].map((year) => ({
+		year,
+		tier: 'B' as const,
+		note: 'The paper peso was convertible into gold at par from mid-1883 to January 1885 (Williams 1920, pp. 35 and 49): the gold peso’s mint parity, 1.0365 to the dollar.'
+	}))
+].map((p) => ({
 	id: 'ARM',
 	to: 'USD',
-	year: Number(year),
-	ratio: GOLD_PESOS_PER_DOLLAR * (1 + premium / 100),
+	ratio: GOLD_PESOS_PER_DOLLAR,
 	source: 'williams-1920' as const,
-	tier: 'B' as const,
-	note: `Worked out from the average premium on gold that year, ${premium}%: so many more paper pesos than gold ones, of which 1.0365 were a dollar (Williams 1920).`
+	...p
 }));
+
+export const ARGENTINA_FX = [
+	...PARITY_YEARS,
+	...Object.entries(PREMIUM).map(([year, premium]) => ({
+		id: 'ARM',
+		to: 'USD',
+		year: Number(year),
+		ratio: GOLD_PESOS_PER_DOLLAR * (1 + premium / 100),
+		source: 'williams-1920' as const,
+		tier: 'B' as const,
+		note: `Worked out from the average premium on gold that year, ${premium}%: so many more paper pesos than gold ones, of which 1.0365 were a dollar (Williams 1920).`
+	}))
+];

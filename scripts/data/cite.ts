@@ -601,6 +601,13 @@ export const BOOKS = {
 		file: '.cache/books/morse-1910-1.pdf',
 		offset: 66
 	},
+	'roldan-2004': {
+		citation:
+			'Roldán de Montaud, I. (2004). La banca de emisión en Cuba (1856–1898). Estudios de Historia Económica 44. Madrid: Banco de España',
+		url: 'https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja44.pdf',
+		file: '.cache/books/roldan-2004.pdf',
+		offset: -2
+	},
 	'thurston-1890': {
 		citation:
 			'Thurston, E. (1890). History of the Coinage of the Territories of the East India Company in the Indian Peninsula. Madras: Government Press',

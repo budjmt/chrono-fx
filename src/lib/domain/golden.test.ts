@@ -866,6 +866,19 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(at(history.fx[id]!, year)!, perDollar, 0.02);
 	});
 
+	it('gives Argentina 1881–84 and Cuba 1859–71 their gold parities (R-030)', () => {
+		// The gold peso of 1881, 1.451613 g, against the dollar's 1.504632 g: B once the paper was
+		// convertible at par (mid-1883 to January 1885), C before.
+		near(at(history.fx.ARM!, 1883)!, 1.504632 / 1.451613, 1e-5);
+		const tier = (y: number) => history.fx.ARM!.segments.find((g) => g[0] <= y && y <= g[1])?.[3];
+		expect(tier(1883)).toBe('B');
+		expect(tier(1881)).toBe('C');
+		// Cuba's peso of 1.369 g of gold (Roldán de Montaud 2004, p. 24): 5.35 to the pound, C.
+		near(amount(run(1, 'GBP', 1860, 'CUP', 1860)), 5.347, 0.001);
+		expect(run(1, 'GBP', 1860, 'CUP', 1860)).toMatchObject({ tier: 'C' });
+		expect(at(history.fx.CUP!, 1872) ?? null).toBeNull();
+	});
+
 	it('meets the market where a silver rate takes over', () => {
 		// Two sources, a year apart: the coin's silver, then the rate in London.
 		near(at(history.fx.MXP!, 1898)! / at(history.fx.MXP!, 1899)!, 1, 0.06);

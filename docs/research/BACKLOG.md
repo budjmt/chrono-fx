@@ -932,6 +932,18 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
   figures are kept. Its missing 1872 is filled from the silver parity (0.869 yen per paper dollar, C; `us-mint.ts`).
   Not settled: why Clio's yen is a few per cent stronger than silver (a premium on the Japanese coin, or quotes in
   Mexican dollars). Still open: Argentina's paper peso and Cuba 1859–83.
+- **Second pass 2026-12-13** ([REPORT.md](investigations/R-030-metal-parity-exceptions/REPORT.md),
+  [HANDOFF.md](investigations/R-030-metal-parity-exceptions/HANDOFF.md)): Argentina from 1885 needs no change (the
+  premium is Williams's; 1899–1913 is within 1.3% of the 0.44 parity). Clio's Argentina is in three units and its
+  Cuba mixes units. Cuba's peso was 1.369 g of gold (Roldán de Montaud 2004, p. 24 n. 32; the centén of n. 31, 25
+  pesetas for 5.30 pesos, gives the same), its notes holding their value until 1872. Claude Code read n. 31–32 on
+  the page image.
+- **Decided by the user 2026-12-13 and integrated** (commit `R-030: …`): the paper peso (`ARM`) at the gold peso's
+  mint parity, 1.0365 to the dollar, for 1883–84 (B: convertible at par, Williams pp. 35, 49) and 1881–82 (C: the old
+  notes, 25 to a gold peso, still in use); `CUP` 1859–71 by its gold against the pound's, about 5.35 to the pound,
+  C (`FX_PEGS`, `roldan-2004` registered). Golden test added. Still open: Cuba 1872–1914 (the depreciated notes,
+  whose premium Roldán's Cuadro IV.2 gives for 1869–81, then US money 1898–1914); why Agote's 1883 London quotes sit
+  3.8% above parity; the peso moneda corriente and peso fuerte as currencies (1826–81).
 
 ## Deep history (M5)
 
