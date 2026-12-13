@@ -1,0 +1,29 @@
+# Roldán de Montaud (2004), La banca de emisión en Cuba (1856-1898), Banco de España, Estudios de Historia Económica 44, Cuadro IV.2, p. 74 (PDF p. 72). Column "Premio oro": premium of gold over Banco Español de La Habana notes, percent. Read from the page image (born-digital PDF; text layer agrees). Source of the gold/note ratio per the table: The Banker's Magazine (1881), July, p. 17, and the bank's profit-and-loss accounts.
+date,gold_premium_pct,billete_pesos_per_gold_peso_derived
+1869-06-30,2.125,1.02125
+1869-12-31,2.625,1.02625
+1870-06-30,1.875,1.01875
+1870-12-31,3.875,1.03875
+1871-06-30,5.375,1.05375
+1871-12-31,5.75,1.0575
+1872-06-30,10.375,1.10375
+1872-12-31,17.75,1.1775
+1873-06-30,35.75,1.3575
+1873-12-31,87.5,1.875
+1874-06-30,161.5,2.615
+1874-12-31,109.5,2.095
+1875-06-30,111.5,2.115
+1875-12-31,112.75,2.1275
+1876-06-30,117.25,2.1725
+1876-12-31,119.5,2.195
+1877-06-30,125.5,2.255
+1877-12-31,123.75,2.2375
+1878-06-30,113.875,2.13875
+1878-12-31,100.25,2.0025
+1879-06-30,111.5,2.115
+1879-12-31,136.25,2.3625
+1880-06-30,126.125,2.26125
+1880-12-31,106.25,2.0625
+1881-06-30,93.5,1.935
+1881-12-31,73,1.73
+# Derived column: 1 + premium/100 (paper pesos per gold peso).

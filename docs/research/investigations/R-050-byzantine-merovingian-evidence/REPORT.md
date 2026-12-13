@@ -37,3 +37,11 @@ The proposed documentation clarification changes each successful conversion by 0
 ## Rights and remaining evidence
 
 The linked Archive.org record describes a publisher-contributed edition with CC BY-NC-ND 4.0 metadata. Treat the rendered publication as research evidence. Verify permissions for any extracted dataset separately. Wright's 1882 translation predates US copyright restrictions on that original edition. Do not bundle the scans. The cached Nessana preview also did not supply the primary documents needed to settle dates and fiscal context. Direct Symeon, Patmos and Scardon witnesses still need checking. The remaining R-050 gold and wage packets are independent of this verification.
+
+## Second packet, 2026-12-13: gold coins, the stavraton and a later wage
+
+[Full report](2026-12-13-gold-report.md). Measured finenesses (Morrisson's Table 5; Grierson's DOC 3 Table 3, p. 40)
+close the solidus's gaps of 1034–1041 and 1056–1058 and show the coin at 4.20 g of gold from the 680s, not 4.48 g.
+DOC 5's weights and Morrisson and Cheynet's Table 2 lower the hyperpyron after 1092, by 24% for 1304–1352. DOC 5
+gives the stavraton's weight and fineness (ca. 8.5 g, later ca. 7.2 g; 90–95.5% silver). Merovingian gold remains
+open: the 2010 assay paper is on Persée, which disallows automated access.

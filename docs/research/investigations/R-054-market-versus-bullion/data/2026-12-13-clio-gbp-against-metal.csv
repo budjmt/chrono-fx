@@ -1,0 +1,616 @@
+currency,year,clio_cell,clio_units_per_gbp,clio_market_per_working_paper,clio_unit,app_units_per_gbp,app_route,app_tier_raw,app_sources,app_over_clio_pct_derived,app_gold_pound_units_per_gbp_derived,gold_pound_over_clio_pct_derived
+NLG,1590,Data!CS1287,10.17915309,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-1.011,,
+NLG,1591,Data!CT1287,10.29866117,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-2.160,,
+NLG,1592,Data!CU1287,10.49979,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-4.034,,
+NLG,1593,Data!CV1287,10.93493712,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-7.853,,
+NLG,1594,Data!CW1287,10.85304971,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-7.158,,
+NLG,1595,Data!CX1287,10.12760786,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-0.507,,
+NLG,1596,Data!CY1287,10.42318115,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-3.329,,
+NLG,1597,Data!CZ1287,10.29336078,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-2.110,,
+NLG,1598,Data!DA1287,10.08572869,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-0.094,,
+NLG,1599,Data!DB1287,10.2406554,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-1.606,,
+NLG,1600,Data!DC1287,10.40257984,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.076212,metal (XAG),B,allen-unger,-3.137,,
+NLG,1601,Data!DD1287,10.6974754,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),9.7511376,metal (XAG),B,allen-unger,-8.846,,
+NLG,1602,Data!DE1287,10.97935881,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),9.7511376,metal (XAG),B,allen-unger,-11.187,,
+NLG,1603,Data!DF1287,11.08770374,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.178976,metal (XAG),B,allen-unger,-8.196,,
+NLG,1604,Data!DG1287,11.11234582,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.178976,metal (XAG),B,allen-unger,-8.399,,
+NLG,1605,Data!DH1287,10.6974754,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.178976,metal (XAG),B,allen-unger,-4.847,,
+NLG,1606,Data!DI1287,10.58201058,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.178976,metal (XAG),B,allen-unger,-3.809,,
+NLG,1607,Data!DJ1287,10.91107474,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.178976,metal (XAG),B,allen-unger,-6.710,,
+NLG,1608,Data!DK1287,10.70320026,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.397550,metal (XAG),B,allen-unger,-2.856,,
+NLG,1609,Data!DL1287,10.47339757,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.397550,metal (XAG),B,allen-unger,-0.724,,
+NLG,1610,Data!DM1287,10.44713748,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.397550,metal (XAG),B,allen-unger,-0.475,,
+NLG,1611,Data!DN1287,10.6643916,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),10.397550,metal (XAG),B,allen-unger,-2.502,,
+NLG,1612,Data!DO1287,10.7342207,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.248286,metal (XAG),B,allen-unger,4.789,,
+NLG,1613,Data!DP1287,10.59771089,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.248286,metal (XAG),B,allen-unger,6.139,,
+NLG,1614,Data!DQ1287,10.50089258,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.248286,metal (XAG),B,allen-unger,7.117,,
+NLG,1615,Data!DR1287,10.50751287,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.248286,metal (XAG),B,allen-unger,7.050,,
+NLG,1616,Data!DS1287,10.50530518,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.248286,metal (XAG),B,allen-unger,7.072,,
+NLG,1617,Data!DT1287,10.59097649,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.248286,metal (XAG),B,allen-unger,6.206,,
+NLG,1618,Data!DU1287,10.66325443,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.248286,metal (XAG),B,allen-unger,5.486,,
+NLG,1619,Data!DV1287,10.60670344,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,7.131,,
+NLG,1620,Data!DW1287,10.31246777,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,10.187,,
+NLG,1621,Data!DX1287,10.29654036,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,10.358,,
+NLG,1622,Data!DY1287,10.45915699,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,8.642,,
+NLG,1623,Data!DZ1287,10.91703057,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,4.085,,
+NLG,1624,Data!EA1287,10.97574361,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,3.529,,
+NLG,1625,Data!EB1287,10.99384345,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,3.358,,
+NLG,1626,Data!EC1287,11.00594321,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,3.245,,
+NLG,1627,Data!ED1287,10.95410231,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,3.733,,
+NLG,1628,Data!EE1287,10.91345629,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,4.119,,
+NLG,1629,Data!EF1287,10.97694841,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,3.517,,
+NLG,1630,Data!EG1287,11.20950566,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,1.370,,
+NLG,1631,Data!EH1287,11.1135808,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,2.245,,
+NLG,1632,Data!EI1287,11.22082585,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,1.267,,
+NLG,1633,Data!EJ1287,11.31990038,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,0.381,,
+NLG,1634,Data!EK1287,11.34558657,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,0.154,,
+NLG,1635,Data!EL1287,11.03752759,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,2.949,,
+NLG,1636,Data!EM1287,10.95890411,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,3.688,,
+NLG,1637,Data!EN1287,11.21327652,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,1.336,,
+NLG,1638,Data!EO1287,10.99747058,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,3.324,,
+NLG,1639,Data!EP1287,11.10617503,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,2.313,,
+NLG,1640,Data!EQ1287,11.36234519,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,0.006,,
+NLG,1641,Data!ER1287,11.79941003,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,-3.698,,
+NLG,1642,Data!ES1287,11.58211721,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,-1.892,,
+NLG,1643,Data!ET1287,11.87648456,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,-4.323,,
+NLG,1644,Data!EU1287,12.05836247,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,-5.766,,
+NLG,1645,Data!EV1287,11.69043722,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,-2.801,,
+NLG,1646,Data!EW1287,11.18568233,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,1.586,,
+NLG,1647,Data!EX1287,10.58985492,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,7.301,,
+NLG,1648,Data!EY1287,10.17397497,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,11.687,,
+NLG,1649,Data!EZ1287,10.03411599,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,13.244,,
+NLG,1650,Data!FA1287,10.71926251,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,6.006,,
+NLG,1651,Data!FB1287,11.19319454,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,1.517,,
+NLG,1652,Data!FC1287,11.04972376,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,2.835,,
+NLG,1653,Data!FD1287,10.79563856,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,5.256,,
+NLG,1654,Data!FE1287,11.0619469,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,2.722,,
+NLG,1655,Data!FF1287,11.11481605,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,2.233,,
+NLG,1656,Data!FG1287,10.73998496,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,5.801,,
+NLG,1657,Data!FH1287,10.4427736,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,8.812,,
+NLG,1658,Data!FI1287,10.42861612,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,8.960,,
+NLG,1659,Data!FJ1287,10.66325443,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,6.563,,
+NLG,1660,Data!FK1287,11.43641354,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,-0.642,,
+NLG,1661,Data!FL1287,10.96,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,3.677,,
+NLG,1662,Data!FM1287,10.51303616,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,8.085,,
+NLG,1663,Data!FN1287,10.79447323,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,5.267,,
+NLG,1664,Data!FO1287,10.513,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,8.086,,
+NLG,1665,Data!FP1287,10.063,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,12.919,,
+NLG,1667,Data!FR1287,10.47668937,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,8.460,,
+NLG,1668,Data!FS1287,10.74575543,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,5.744,,
+NLG,1669,Data!FT1287,10.76426265,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,5.563,,
+NLG,1670,Data!FU1287,10.369,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,9.587,,
+NLG,1671,Data!FV1287,10.88731628,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,4.369,,
+NLG,1672,Data!FW1287,10.59322034,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,7.267,,
+NLG,1673,Data!FX1287,10.22285831,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,11.153,,
+NLG,1674,Data!FY1287,10.32951141,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,10.006,,
+NLG,1675,Data!FZ1287,10.72731174,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,5.926,,
+NLG,1676,Data!GA1287,10.857,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,4.661,,
+NLG,1677,Data!GB1287,10.8577633,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,4.654,,
+NLG,1678,Data!GC1287,10.419,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,9.061,,
+NLG,1679,Data!GD1287,10.72616111,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,5.938,,
+NLG,1680,Data!GE1287,10.81899816,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.363033,metal (XAG),B,allen-unger,5.029,,
+NLG,1681,Data!GF1287,10.87192868,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,6.584,,
+NLG,1682,Data!GG1287,10.69861988,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.310,,
+NLG,1683,Data!GH1287,10.93972213,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,5.923,,
+NLG,1684,Data!GI1287,10.81197967,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,7.175,,
+NLG,1685,Data!GJ1287,10.91345629,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,6.178,,
+NLG,1686,Data!GK1287,10.80030241,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,7.290,,
+NLG,1687,Data!GL1287,10.72616111,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.032,,
+NLG,1688,Data!GM1287,10.45478306,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.836,,
+NLG,1689,Data!GN1287,10.58649164,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.457,,
+NLG,1690,Data!GO1287,10.138,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,14.300,,
+NLG,1691,Data!GP1287,10.35303862,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.926,,
+NLG,1692,Data!GQ1287,10.48987727,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.465,,
+NLG,1693,Data!GR1287,10.38421599,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.589,,
+NLG,1694,Data!GS1287,9.837678308,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,17.789,,
+NLG,1695,Data!GT1287,8.910273545,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,30.049,,
+NLG,1696,Data!GU1287,9.607993851,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,20.605,,
+NLG,1697,Data!GV1287,10.77005924,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,7.592,,
+NLG,1698,Data!GW1287,10.65303079,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.774,,
+NLG,1699,Data!GX1287,10.59771089,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.341,,
+NLG,1700,Data!GY1287,10.66666667,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.635,,
+NLG,1701,Data!GZ1287,10.91583888,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,6.155,,
+NLG,1702,Data!HA1287,10.64169416,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.890,,
+NLG,1703,Data!HB1287,10.29336078,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,12.574,,
+NLG,1704,Data!HC1287,10.28700751,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,12.644,,
+NLG,1705,Data!HD1287,10.3799045,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.636,,
+NLG,1706,Data!HE1287,10.37344398,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.705,,
+NLG,1707,Data!HF1287,10.40799334,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.335,,
+NLG,1708,Data!HG1287,10.35089535,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.949,,
+NLG,1709,Data!HH1287,10.16570093,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,13.988,,
+NLG,1710,Data!HI1287,10.18433649,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,13.780,,
+NLG,1711,Data!HJ1287,10.32204789,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,12.262,,
+NLG,1712,Data!HK1287,10.18329939,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,13.791,,
+NLG,1713,Data!HL1287,10.71007818,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.194,,
+NLG,1714,Data!HM1287,10.86956522,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,6.607,,
+NLG,1715,Data!HN1287,10.89087345,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,6.398,,
+NLG,1716,Data!HO1287,10.63716626,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.936,,
+NLG,1717,Data!HP1287,10.41558171,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.253,11.5283,10.684
+NLG,1718,Data!HQ1287,10.35625518,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.891,11.5131,11.171
+NLG,1719,Data!HR1287,10.61683831,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.144,11.4979,8.298
+NLG,1720,Data!HS1287,10.46025105,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.778,11.4598,9.555
+NLG,1721,Data!HT1287,10.26694045,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,12.864,11.4674,11.692
+NLG,1722,Data!HU1287,10.60108131,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.307,11.5588,9.034
+NLG,1723,Data!HV1287,10.50420168,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.315,11.5817,10.258
+NLG,1724,Data!HW1287,10.48327917,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.535,11.5131,9.824
+NLG,1725,Data!HX1287,10.45478306,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.836,11.5131,10.123
+NLG,1726,Data!HY1287,10.56524036,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.678,11.5436,9.260
+NLG,1727,Data!HZ1287,10.41992289,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.207,11.6122,11.442
+NLG,1728,Data!IA1287,10.25851457,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,12.957,11.5131,12.230
+NLG,1729,Data!IB1287,10.23541453,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,13.212,11.3683,11.069
+NLG,1730,Data!IC1287,10.29018317,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,12.609,11.2845,9.663
+NLG,1731,Data!ID1287,10.41341248,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.277,11.3836,9.317
+NLG,1732,Data!IE1287,10.47339757,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.639,11.4979,9.782
+NLG,1733,Data!IF1287,10.48437828,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.523,11.5664,10.321
+NLG,1734,Data!IG1287,10.70320026,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.264,11.7265,9.560
+NLG,1735,Data!IH1287,10.70663812,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.229,11.7417,9.668
+NLG,1736,Data!II1287,10.56635672,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.666,11.5664,9.465
+NLG,1737,Data!IJ1287,10.44713748,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.917,11.4445,9.547
+NLG,1738,Data!IK1287,10.49979,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.361,11.3607,8.200
+NLG,1739,Data!IL1287,10.60557853,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.260,11.3607,7.120
+NLG,1740,Data!IM1287,10.49868766,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.373,11.3836,8.429
+NLG,1741,Data!IN1287,10.35411058,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.914,11.3683,9.796
+NLG,1742,Data!IO1287,10.43187982,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.080,11.315,8.466
+NLG,1743,Data!IP1287,10.36591687,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.786,11.315,9.156
+NLG,1744,Data!IQ1287,10.34661148,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.995,11.3302,9.507
+NLG,1745,Data!IR1287,10.46353458,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.744,11.4141,9.084
+NLG,1746,Data!IS1287,10.75153209,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,7.777,11.5283,7.225
+NLG,1747,Data!IT1287,10.55408971,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.793,11.6274,10.170
+NLG,1748,Data!IU1287,10.65076153,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.797,11.5131,8.097
+NLG,1749,Data!IV1287,10.65530101,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.750,11.2769,5.834
+NLG,1750,Data!IW1287,10.4558762,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.825,11.0864,6.031
+NLG,1751,Data!IX1287,10.58649164,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.457,10.9645,3.571
+NLG,1752,Data!IY1287,10.52410019,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.106,11.0788,5.271
+NLG,1753,Data!IZ1287,10.47668937,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.605,11.0788,5.747
+NLG,1754,Data!JA1287,10.66325443,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.669,11.0331,3.468
+NLG,1755,Data!JB1287,10.84128361,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,6.885,11.1855,3.175
+NLG,1756,Data!JC1287,10.801469,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,7.279,11.3836,5.389
+NLG,1757,Data!JD1287,10.63942973,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.913,11.3302,6.493
+NLG,1758,Data!JE1287,10.39176972,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.508,11.315,8.884
+NLG,1759,Data!JF1287,10.61120543,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.202,10.7816,1.606
+NLG,1760,Data!JG1287,10.49317943,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.431,10.774,2.676
+NLG,1761,Data!JH1287,10.16673444,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,13.977,11.0788,8.971
+NLG,1762,Data!JI1287,10.48767698,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,10.489,11.635,10.940
+NLG,1763,Data!JJ1287,10.41124414,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.300,11.4217,9.705
+NLG,1764,Data!JK1287,10.90631476,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,6.248,11.2007,2.699
+NLG,1765,Data!JL1287,10.77237962,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,7.569,11.2998,4.896
+NLG,1766,Data!JM1287,10.39068994,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.520,11.2769,8.529
+NLG,1767,Data!JN1287,10.36484245,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.798,11.315,9.167
+NLG,1768,Data!JO1287,10.39825309,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.439,11.2769,8.450
+NLG,1769,Data!JP1287,10.25641026,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,12.980,11.216,9.356
+NLG,1770,Data!JQ1287,10.21763564,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,13.409,11.1398,9.025
+NLG,1771,Data!JR1287,10.29124215,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,12.598,11.1702,8.541
+NLG,1772,Data!JS1287,10.41449698,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.265,11.0636,6.232
+NLG,1773,Data!JT1287,10.67121972,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.588,11.1398,4.391
+NLG,1774,Data!JU1287,10.78167116,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,7.476,11.1398,3.321
+NLG,1775,Data!JV1287,10.61571125,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,9.156,11.216,5.654
+NLG,1776,Data!JW1287,10.41666667,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.242,11.0864,6.430
+NLG,1777,Data!JX1287,10.24275325,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,13.131,11.0788,8.162
+NLG,1778,Data!JY1287,10.63264221,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.982,11.1855,5.199
+NLG,1779,Data!JZ1287,10.82837033,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,7.012,11.2769,4.142
+NLG,1780,Data!KA1287,10.71696496,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,8.125,11.216,4.656
+NLG,1781,Data!KB1287,10.13890297,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,14.289,11.2617,11.074
+NLG,1782,Data!KC1287,10.24170422,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,13.142,10.9874,7.281
+NLG,1783,Data!KD1287,10.37129226,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,11.729,11.0331,6.381
+NLG,1784,Data!KE1287,10.88257699,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,6.479,11.2007,2.923
+NLG,1785,Data!KF1287,11.22334456,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,3.246,11.3683,1.292
+NLG,1786,Data!KG1287,10.96130659,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,5.715,11.3988,3.991
+NLG,1787,Data!KH1287,11.00473203,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,5.297,11.3683,3.304
+NLG,1788,Data!KI1287,11.26760563,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,2.841,11.1626,-0.932
+NLG,1789,Data!KJ1287,11.37138958,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.238820,via USD (market GBP leg),C,clio-fx|allen-unger|us-mint-ratio,-1.166,,
+NLG,1790,Data!KK1287,11.58077591,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.587693,metal (XAG),B,allen-unger,0.060,,
+NLG,1791,Data!KL1287,11.5406809,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.467392,via USD (market GBP leg),C,bis-fx|allen-unger|us-mint-ratio,-0.635,,
+NLG,1792,Data!KM1287,11.00231049,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.502863,via USD (market GBP leg),C,bis-fx|clio-fx,4.550,,
+NLG,1793,Data!KN1287,11.68633867,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.379074,via USD (market GBP leg),C,bis-fx|clio-fx,-2.629,,
+NLG,1794,Data!KO1287,11.82872013,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.366520,via USD (market GBP leg),C,bis-fx|clio-fx,-3.907,,
+NLG,1795,Data!KP1287,12.15,"London on Amsterdam (Amsterdam on London in 1661, 1664–65, 1670, 1676, 1678, 1690, 1795)",guilders banco per GBP (inferred: bank money; see REPORT),11.030370,via USD (market GBP leg),C,bis-fx|clio-fx,-9.215,,
+X-XLT,1663,Data!FN1284,14.44251878,London on Paris,livres tournois per GBP (inferred),14.639380,metal (XAG),B,allen-unger|wailly-1857,1.363,,
+X-XLT,1667,Data!FR1284,13.97038279,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-4.236,,
+X-XLT,1668,Data!FS1284,14.12429379,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-5.280,,
+X-XLT,1669,Data!FT1284,14.25110446,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-6.123,,
+X-XLT,1671,Data!FV1284,15.26950679,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-12.384,,
+X-XLT,1672,Data!FW1284,14.73622163,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-9.213,,
+X-XLT,1673,Data!FX1284,14.46131598,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-7.487,,
+X-XLT,1674,Data!FY1284,14.17836382,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-5.641,,
+X-XLT,1675,Data!FZ1284,13.97624039,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-4.277,,
+X-XLT,1676,Data!GA1284,14.55604076,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-8.090,,
+X-XLT,1677,Data!GB1284,14.58789205,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-8.290,,
+X-XLT,1679,Data!GD1284,14.9142431,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-10.297,,
+X-XLT,1680,Data!GE1284,14.69075951,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-8.932,,
+X-XLT,1681,Data!GF1284,14.54333915,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-8.009,,
+X-XLT,1682,Data!GG1284,14.50536699,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-7.768,,
+X-XLT,1683,Data!GH1284,14.70372004,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-9.013,,
+X-XLT,1684,Data!GI1284,14.58151064,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-8.250,,
+X-XLT,1685,Data!GJ1284,14.69075951,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-8.932,,
+X-XLT,1686,Data!GK1284,14.71670346,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-9.093,,
+X-XLT,1687,Data!GL1284,14.87431206,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-10.056,,
+X-XLT,1688,Data!GM1284,15.00825454,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-10.859,,
+X-XLT,1689,Data!GN1284,14.3000143,London on Paris,livres tournois per GBP (inferred),13.378528,metal (XAG),B,allen-unger|wailly-1857,-6.444,,
+X-XLT,1695,Data!GT1284,13.36005344,London on Paris,livres tournois per GBP (inferred),16.054219,metal (XAG),B,allen-unger|wailly-1857,20.166,,
+X-XLT,1696,Data!GU1284,14.01148942,London on Paris,livres tournois per GBP (inferred),16.054219,metal (XAG),B,allen-unger|wailly-1857,14.579,,
+X-XLT,1698,Data!GW1284,15.76789656,London on Paris,livres tournois per GBP (inferred),16.054219,metal (XAG),B,allen-unger|wailly-1857,1.816,,
+X-XLT,1699,Data!GX1284,15.53277415,London on Paris,livres tournois per GBP (inferred),16.054219,metal (XAG),B,allen-unger|wailly-1857,3.357,,
+X-XLT,1700,Data!GY1284,15.55693839,London on Paris,livres tournois per GBP (inferred),15.329579,metal (XAG),B,allen-unger|wailly-1857,-1.461,,
+X-XLT,1701,Data!GZ1284,16.08492842,London on Paris,livres tournois per GBP (inferred),15.288442,metal (XAG),B,allen-unger|wailly-1857,-4.952,,
+X-XLT,1702,Data!HA1284,16.47989453,London on Paris,livres tournois per GBP (inferred),16.797512,metal (XAG),B,allen-unger|wailly-1857,1.927,,
+X-XLT,1713,Data!HL1284,19.4024059,London on Paris,livres tournois per GBP (inferred),20.040099,metal (XAG),B,allen-unger|wailly-1857,3.287,,
+X-XLT,1714,Data!HM1284,18.29491401,London on Paris,livres tournois per GBP (inferred),17.967606,metal (XAG),B,allen-unger|wailly-1857,-1.789,,
+X-XLT,1715,Data!HN1284,15.22765342,London on Paris,livres tournois per GBP (inferred),15.270219,metal (XAG),B,allen-unger|wailly-1857,0.280,,
+X-XLT,1716,Data!HO1284,15.88814744,London on Paris,livres tournois per GBP (inferred),20.081916,metal (XAG),B,allen-unger|wailly-1857,26.396,,
+X-XLT,1717,Data!HP1284,15.18141794,London on Paris,livres tournois per GBP (inferred),20.081916,metal (XAG),B,allen-unger|wailly-1857,32.280,19.9791,31.602
+X-XLT,1718,Data!HQ1284,19.29756851,London on Paris,livres tournois per GBP (inferred),26.196856,metal (XAG),C,allen-unger|wailly-1857,35.752,26.0283,34.878
+X-XLT,1719,Data!HR1284,25.31004809,London on Paris,livres tournois per GBP (inferred),29.761377,metal (XAG),C,allen-unger|wailly-1857,17.587,29.5307,16.676
+X-XLT,1720,Data!HS1284,44.68275246,London on Paris,livres tournois per GBP (inferred),40.106906,metal (XAG),C,allen-unger|wailly-1857,-10.241,39.6642,-11.232
+X-XLT,1721,Data!HT1284,29.80625931,London on Paris,livres tournois per GBP (inferred),33.962035,metal (XAG),C,allen-unger|wailly-1857,13.943,33.6095,12.760
+X-XLT,1722,Data!HU1284,31.05590062,London on Paris,livres tournois per GBP (inferred),33.962035,metal (XAG),C,allen-unger|wailly-1857,9.358,33.8774,9.085
+X-XLT,1723,Data!HV1284,32,London on Paris,livres tournois per GBP (inferred),34.291345,metal (XAG),C,allen-unger|wailly-1857,7.160,34.2736,7.105
+X-XLT,1724,Data!HW1284,23.86065378,London on Paris,livres tournois per GBP (inferred),25.535980,metal (XAG),C,allen-unger|wailly-1857,7.021,25.3716,6.333
+X-XLT,1725,Data!HX1284,18.98974554,London on Paris,livres tournois per GBP (inferred),20.755466,metal (XAG),C,allen-unger|wailly-1857,9.298,20.6219,8.595
+X-XLT,1726,Data!HY1284,19.73164957,London on Paris,livres tournois per GBP (inferred),23.612854,metal (XAG),C,allen-unger|wailly-1857,19.670,23.523,19.215
+X-XLT,1727,Data!HZ1284,21.78649237,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,14.759,25.0548,15.002
+X-XLT,1728,Data!IA1284,21.94426158,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,13.934,24.8411,13.201
+X-XLT,1729,Data!IB1284,22.03128442,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,13.484,24.5287,11.336
+X-XLT,1730,Data!IC1284,22.1141088,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,13.059,24.3479,10.101
+X-XLT,1731,Data!ID1284,22.7014756,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,10.134,24.5616,8.194
+X-XLT,1732,Data!IE1284,22.33139795,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,11.959,24.8082,11.091
+X-XLT,1733,Data!IF1284,22.6963232,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,10.159,24.9561,9.957
+X-XLT,1734,Data!IG1284,23.04678497,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.484,25.3014,9.783
+X-XLT,1735,Data!IH1284,23.03616678,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.534,25.3343,9.976
+X-XLT,1736,Data!II1284,23.00437083,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.684,24.9561,8.484
+X-XLT,1737,Data!IJ1284,22.29654404,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,12.134,24.6931,10.749
+X-XLT,1738,Data!IK1284,22.51745102,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,11.034,24.5123,8.859
+X-XLT,1739,Data!IL1284,23.06805075,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.384,24.5123,6.261
+X-XLT,1740,Data!IM1284,22.36135957,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,11.809,24.5616,9.839
+X-XLT,1741,Data!IN1284,22.23210316,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,12.459,24.5287,10.330
+X-XLT,1742,Data!IO1284,22.81542323,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.584,24.4136,7.005
+X-XLT,1743,Data!IP1284,22.34137623,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,11.909,24.4136,9.275
+X-XLT,1744,Data!IQ1284,22.03613927,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,13.459,24.4465,10.938
+X-XLT,1745,Data!IR1284,22.63980077,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,10.434,24.6273,8.779
+X-XLT,1746,Data!IS1284,23.38634238,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,6.908,24.8739,6.361
+X-XLT,1747,Data!IT1284,22.78423331,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.734,25.0877,10.110
+X-XLT,1748,Data!IU1284,23.40276153,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,6.833,24.8411,6.146
+X-XLT,1749,Data!IV1284,23.02025783,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.609,24.3314,5.696
+X-XLT,1750,Data!IW1284,22.82062985,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.559,23.9204,4.819
+X-XLT,1751,Data!IX1284,23.12673451,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.109,23.6574,2.295
+X-XLT,1752,Data!IY1284,22.75312856,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.884,23.904,5.058
+X-XLT,1753,Data!IZ1284,22.38137869,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,11.709,23.904,6.803
+X-XLT,1754,Data!JA1284,22.88853285,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.234,23.8053,4.006
+X-XLT,1755,Data!JB1284,23.27205027,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,7.434,24.1341,3.704
+X-XLT,1756,Data!JC1284,23.65744027,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,5.683,24.5616,3.822
+X-XLT,1757,Data!JD1284,23.72479241,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,5.383,24.4465,3.042
+X-XLT,1758,Data!JE1284,23.08935581,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.284,24.4136,5.735
+X-XLT,1759,Data!JF1284,23.54603249,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,6.183,23.2628,-1.203
+X-XLT,1760,Data!JG1284,23.50176263,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,6.383,23.2464,-1.087
+X-XLT,1761,Data!JH1284,23.05209774,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.459,23.904,3.695
+X-XLT,1762,Data!JI1284,23.3535731,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,7.059,25.1041,7.496
+X-XLT,1763,Data!JJ1284,22.73243919,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.984,24.6438,8.408
+X-XLT,1764,Data!JK1284,23.57378595,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,6.058,24.167,2.517
+X-XLT,1765,Data!JL1284,23.18034307,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,7.859,24.3807,5.179
+X-XLT,1766,Data!JM1284,22.66545784,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,10.309,24.3314,7.350
+X-XLT,1767,Data!JN1284,22.76867031,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.809,24.4136,7.225
+X-XLT,1768,Data!JO1284,22.94104152,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.984,24.3314,6.061
+X-XLT,1769,Data!JP1284,22.72727273,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,10.009,24.1999,6.480
+X-XLT,1770,Data!JQ1284,22.75830678,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.859,24.0355,5.612
+X-XLT,1771,Data!JR1284,22.75830678,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.859,24.1013,5.901
+X-XLT,1772,Data!JS1284,22.77904328,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.759,23.8711,4.794
+X-XLT,1773,Data!JT1284,24.06738869,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,3.883,24.0355,-0.133
+X-XLT,1774,Data!JU1284,23.83222116,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,4.908,24.0355,0.853
+X-XLT,1775,Data!JV1284,23.42468962,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,6.733,24.1999,3.309
+X-XLT,1776,Data!JW1284,23.52387673,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,6.283,23.9204,1.686
+X-XLT,1777,Data!JX1284,23.07869836,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.334,23.904,3.576
+X-XLT,1778,Data!JY1284,24.1021933,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,3.733,24.1341,0.133
+X-XLT,1779,Data!JZ1284,24.70355731,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,1.208,24.3314,-1.506
+X-XLT,1780,Data!KA1284,24.27184466,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,3.008,24.1999,-0.296
+X-XLT,1781,Data!KB1284,23.45765893,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,6.583,24.2986,3.585
+X-XLT,1782,Data!KC1284,22.89377289,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,9.209,23.7067,3.551
+X-XLT,1783,Data!KD1284,23.06805075,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,8.384,23.8053,3.196
+X-XLT,1784,Data!KE1284,24.26006793,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,3.058,24.167,-0.383
+X-XLT,1785,Data!KF1284,25.21432173,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,-0.842,24.5287,-2.719
+X-XLT,1786,Data!KG1284,24.79543764,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,0.833,24.5945,-0.810
+X-XLT,1787,Data!KH1284,24.73410834,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,1.083,24.5287,-0.830
+X-XLT,1788,Data!KI1284,25,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,0.008,24.0848,-3.661
+X-XLT,1789,Data!KJ1284,25.84647196,London on Paris,livres tournois per GBP (inferred),24.249247,via USD (market GBP leg),C,clio-fx|wailly-1857|us-mint-ratio,-6.180,,
+X-XLT,1790,Data!KK1284,27.38975623,London on Paris,livres tournois per GBP (inferred),25.001987,metal (XAG),B,allen-unger|wailly-1857,-8.718,,
+X-XLT,1791,Data!KL1284,30.38590094,London on Paris,livres tournois per GBP (inferred),24.742422,via USD (market GBP leg),C,bis-fx|wailly-1857|us-mint-ratio,-18.573,,
+X-XLT,1792,Data!KM1284,39.96802558,London on Paris,livres tournois per GBP (inferred),24.939725,via USD (market GBP leg),C,bis-fx|wailly-1857|us-mint-ratio,-37.601,,
+X-XLT,1793,Data!KN1284,65.53079948,London on Paris,livres tournois per GBP (inferred),24.660229,via USD (market GBP leg),C,bis-fx|wailly-1857|us-mint-ratio,-62.368,,
+X-XSD,1680,Data!GE1221,4.873294347,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-10.604,,
+X-XSD,1681,Data!GF1221,4.873294347,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-10.604,,
+X-XSD,1682,Data!GG1221,4.732607667,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-7.946,,
+X-XSD,1683,Data!GH1221,4.692632567,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-7.162,,
+X-XSD,1684,Data!GI1221,4.789272031,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-9.035,,
+X-XSD,1685,Data!GJ1221,4.784688995,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-8.948,,
+X-XSD,1686,Data!GK1221,4.823926676,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-9.689,,
+X-XSD,1689,Data!GN1221,4.847309743,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-10.125,,
+X-XSD,1691,Data!GP1221,4.892367906,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-10.952,,
+X-XSD,1692,Data!GQ1221,4.972650423,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-12.390,,
+X-XSD,1694,Data!GS1221,5.530973451,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-21.234,,
+X-XSD,1695,Data!GT1221,5.030181087,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-13.392,,
+X-XSD,1696,Data!GU1221,4.995004995,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-12.782,,
+X-XSD,1697,Data!GV1221,4.952947003,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-12.041,,
+X-XSD,1698,Data!GW1221,4.649000465,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-6.291,,
+X-XSD,1699,Data!GX1221,4.472271914,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-2.588,,
+X-XSD,1700,Data!GY1221,4.562043796,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-4.505,,
+X-XSD,1701,Data!GZ1221,4.743833017,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-8.164,,
+X-XSD,1702,Data!HA1221,4.770992366,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-8.687,,
+X-XSD,1713,Data!HL1221,4.901960784,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-11.127,,
+X-XSD,1714,Data!HM1221,4.805382028,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-9.340,,
+X-XSD,1715,Data!HN1221,4.901960784,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-11.127,,
+X-XSD,1716,Data!HO1221,4.87804878,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-10.691,,
+X-XSD,1717,Data!HP1221,4.69924812,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-7.293,4.33423,-7.768
+X-XSD,1718,Data!HQ1221,4.819277108,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-9.602,4.32851,-10.184
+X-XSD,1719,Data!HR1221,4.995004995,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-12.782,4.32277,-13.458
+X-XSD,1720,Data!HS1221,5.0530571,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-13.784,4.30845,-14.736
+X-XSD,1721,Data!HT1221,5.083884087,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-14.307,4.31131,-15.196
+X-XSD,1722,Data!HU1221,5.030181087,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-13.392,4.34569,-13.608
+X-XSD,1723,Data!HV1221,4.901960784,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-11.127,4.35428,-11.173
+X-XSD,1724,Data!HW1221,4.784688995,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-8.948,4.32851,-9.534
+X-XSD,1725,Data!HX1221,4.892367906,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-10.952,4.32851,-11.525
+X-XSD,1726,Data!HY1221,5.449591281,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-20.057,4.33996,-20.362
+X-XSD,1727,Data!HZ1221,5.53709856,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.3565416,metal (XAG),B,allen-unger|wiki-spdollar,-21.321,4.36574,-21.155
+X-XSD,1728,Data!IA1221,5.46149645,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-17.813,4.45973,-18.342
+X-XSD,1729,Data!IB1221,5.512679162,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-18.576,4.40365,-20.118
+X-XSD,1730,Data!IC1221,5.621135469,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-20.148,4.37119,-22.237
+X-XSD,1731,Data!ID1221,5.743825388,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-21.853,4.40955,-23.230
+X-XSD,1732,Data!IE1221,5.66893424,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-20.821,4.45382,-21.435
+X-XSD,1733,Data!IF1221,5.711022273,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-21.404,4.48039,-21.548
+X-XSD,1734,Data!IG1221,5.984440455,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-24.995,4.54237,-24.097
+X-XSD,1735,Data!IH1221,5.966587112,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-24.771,4.54828,-23.771
+X-XSD,1736,Data!II1221,5.854800937,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-23.334,4.48039,-23.475
+X-XSD,1737,Data!IJ1221,5.851375073,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-23.290,4.43316,-24.237
+X-XSD,1738,Data!IK1221,6.024096386,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.489,4.4007,-26.948
+X-XSD,1739,Data!IL1221,6.045949214,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.758,4.4007,-27.212
+X-XSD,1740,Data!IM1221,5.790387956,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-22.482,4.40955,-23.847
+X-XSD,1741,Data!IN1221,5.797101449,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-22.571,4.40365,-24.037
+X-XSD,1742,Data!IO1221,6.150061501,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-27.015,4.38299,-28.733
+X-XSD,1743,Data!IP1221,5.913660556,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-24.097,4.38299,-25.884
+X-XSD,1744,Data!IQ1221,5.743825388,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-21.853,4.38889,-23.589
+X-XSD,1745,Data!IR1221,5.988023952,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.040,4.42136,-26.163
+X-XSD,1746,Data!IS1221,6.321112516,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-28.990,4.46563,-29.354
+X-XSD,1747,Data!IT1221,5.980861244,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-24.950,4.504,-24.693
+X-XSD,1748,Data!IU1221,6.093845216,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-26.342,4.45973,-26.816
+X-XSD,1749,Data!IV1221,6.11995104,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-26.656,4.36823,-28.623
+X-XSD,1750,Data!IW1221,6.116207951,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-26.611,4.29445,-29.786
+X-XSD,1751,Data!IX1221,6.101281269,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-26.432,4.24722,-30.388
+X-XSD,1752,Data!IY1221,5.988023952,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.040,4.29149,-28.332
+X-XSD,1753,Data!IZ1221,5.955926147,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-24.636,4.29149,-27.946
+X-XSD,1754,Data!JA1221,6.067961165,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-26.028,4.27378,-29.568
+X-XSD,1755,Data!JB1221,6.176652254,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-27.329,4.33281,-29.852
+X-XSD,1756,Data!JC1221,6.329113924,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-29.080,4.40955,-30.329
+X-XSD,1757,Data!JD1221,6.269592476,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-28.407,4.38889,-29.997
+X-XSD,1758,Data!JE1221,6.075334143,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-26.117,4.38299,-27.856
+X-XSD,1759,Data!JF1221,6.067961165,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-26.028,4.17638,-31.173
+X-XSD,1760,Data!JG1221,6.131207848,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-26.791,4.17343,-31.931
+X-XSD,1761,Data!JH1221,6.060606061,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.938,4.29149,-29.190
+X-XSD,1762,Data!JI1221,6.042296073,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.713,4.50695,-25.410
+X-XSD,1763,Data!JJ1221,6.064281383,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.983,4.42431,-27.043
+X-XSD,1764,Data!JK1221,6.273525721,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-28.451,4.33872,-30.841
+X-XSD,1765,Data!JL1221,6.112469438,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-26.566,4.37708,-28.391
+X-XSD,1766,Data!JM1221,6.006006006,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.265,4.36823,-27.269
+X-XSD,1767,Data!JN1221,6.035003018,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.624,4.38299,-27.374
+X-XSD,1768,Data!JO1221,6.097560976,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-26.387,4.36823,-28.361
+X-XSD,1769,Data!JP1221,6.056935191,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.893,4.34462,-28.270
+X-XSD,1770,Data!JQ1221,6.053268765,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.848,4.3151,-28.715
+X-XSD,1771,Data!JR1221,6.035003018,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4886166,metal (XAG),B,allen-unger|wiki-spdollar,-25.624,4.32691,-28.303
+X-XSD,1772,Data!JS1221,6.064281383,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-24.875,4.34975,-28.273
+X-XSD,1773,Data!JT1221,6.345177665,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-28.200,4.3797,-30.976
+X-XSD,1774,Data!JU1221,6.37755102,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-28.565,4.3797,-31.326
+X-XSD,1775,Data!JV1221,6.242197253,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-27.016,4.40966,-29.357
+X-XSD,1776,Data!JW1221,6.226650062,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-26.834,4.35874,-29.999
+X-XSD,1777,Data!JX1221,6.12745098,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-25.649,4.35574,-28.914
+X-XSD,1778,Data!JY1221,6.397952655,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-28.793,4.39768,-31.264
+X-XSD,1779,Data!JZ1221,6.613756614,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-31.116,4.43363,-32.964
+X-XSD,1780,Data!KA1221,6.447453256,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-29.339,4.40966,-31.606
+X-XSD,1781,Data!KB1221,6.640106242,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-31.389,4.42764,-33.320
+X-XSD,1782,Data!KC1221,6.373486297,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-28.519,4.3198,-32.222
+X-XSD,1783,Data!KD1221,6.76132522,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-32.619,4.33777,-35.844
+X-XSD,1784,Data!KE1221,6.83994528,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-33.394,4.40367,-35.618
+X-XSD,1785,Data!KF1221,6.973500697,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-34.670,4.46958,-35.906
+X-XSD,1786,Data!KG1221,6.821282401,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-33.212,4.48156,-34.300
+X-XSD,1787,Data!KH1221,6.635700066,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-31.344,4.46958,-32.643
+X-XSD,1788,Data!KI1221,6.738544474,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-32.392,4.38869,-34.872
+X-XSD,1789,Data!KJ1221,6.854009596,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4186548,via USD (market GBP leg),C,clio-fx|wiki-spdollar|us-mint-ratio,-35.532,,
+X-XSD,1790,Data!KK1221,6.906077348,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5558177,metal (XAG),B,allen-unger|wiki-spdollar,-34.032,,
+X-XSD,1791,Data!KL1221,6.702412869,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5085203,via USD (market GBP leg),C,bis-fx|wiki-spdollar|us-mint-ratio,-32.733,,
+X-XSD,1792,Data!KM1221,6.4808814,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.5444725,via USD (market GBP leg),C,bis-fx|wiki-spdollar|us-mint-ratio,-29.879,,
+X-XSD,1793,Data!KN1221,7.01754386,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.4935432,via USD (market GBP leg),C,bis-fx|wiki-spdollar|us-mint-ratio,-35.967,,
+X-XSD,1794,Data!KO1221,7.892659826,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.6043878,via USD (market GBP leg),C,bis-fx|wiki-spdollar|us-mint-ratio,-41.662,,
+X-XSD,1795,Data!KP1221,8.14995925,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.6583077,via USD (market GBP leg),C,bis-fx|wiki-spdollar|us-mint-ratio,-42.843,,
+X-XSD,1796,Data!KQ1221,8.298755187,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.6882649,via USD (market GBP leg),C,bis-fx|wiki-spdollar|us-mint-ratio,-43.506,,
+X-XSD,1797,Data!KR1221,9.596928983,"London on Cadiz to 1697, London on Madrid from 1697",unknown peso per GBP; not the Spanish dollar (see REPORT),4.6387047,via USD (market GBP leg),C,bis-fx|wiki-spdollar|us-mint-ratio,-51.665,,
+X-XFL,1698,Data!GW1262,4.627487274,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,434.765,,
+X-XFL,1699,Data!GX1262,4.368719965,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,466.440,,
+X-XFL,1700,Data!GY1262,4.486316734,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,451.592,,
+X-XFL,1701,Data!GZ1262,4.555808656,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,443.179,,
+X-XFL,1702,Data!HA1262,4.282655246,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,477.823,,
+X-XFL,1703,Data!HB1262,4.403346543,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,461.986,,
+X-XFL,1704,Data!HC1262,4.212299916,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,487.474,,
+X-XFL,1705,Data!HD1262,4.224757076,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,485.742,,
+X-XFL,1706,Data!HE1262,4.194630872,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,489.949,,
+X-XFL,1707,Data!HF1262,4.27167877,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,479.308,,
+X-XFL,1708,Data!HG1262,4.194630872,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,489.949,,
+X-XFL,1709,Data!HH1262,4.18760469,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,490.939,,
+X-XFL,1710,Data!HI1262,4.239084358,London on Genoa,unknown Genoese unit per GBP,24.746179,metal (XAG),C,allen-unger,483.762,,
+X-XFL,1711,Data!HJ1262,4.291845494,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,504.811,,
+X-XFL,1712,Data!HK1262,4.284490146,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,505.849,,
+X-XFL,1713,Data!HL1262,4.551661356,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,470.287,,
+X-XFL,1714,Data!HM1262,4.580852038,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,466.653,,
+X-XFL,1715,Data!HN1262,4.627487274,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,460.943,,
+X-XFL,1716,Data!HO1262,4.55996352,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,469.249,,
+X-XFL,1717,Data!HP1262,4.378283713,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,492.871,25.8246,489.834
+X-XFL,1718,Data!HQ1262,4.413062665,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,488.198,25.7905,484.413
+X-XFL,1719,Data!HR1262,4.480286738,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,479.373,25.7563,474.881
+X-XFL,1720,Data!HS1262,4.524886878,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,473.662,25.671,467.329
+X-XFL,1721,Data!HT1262,4.494382022,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,477.556,25.6881,471.560
+X-XFL,1722,Data!HU1262,4.599816007,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,464.317,25.8929,462.912
+X-XFL,1723,Data!HV1262,4.524886878,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,473.662,25.9441,473.365
+X-XFL,1724,Data!HW1262,4.403346543,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,489.496,25.7905,485.702
+X-XFL,1725,Data!HX1262,4.446420631,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,483.785,25.7905,480.028
+X-XFL,1726,Data!HY1262,4.580852038,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,466.653,25.8588,464.497
+X-XFL,1727,Data!HZ1262,4.490345757,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,478.075,26.0124,479.296
+X-XFL,1728,Data!IA1262,4.376367615,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,493.130,25.7905,489.313
+X-XFL,1729,Data!IB1262,4.389815628,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,491.313,25.4662,480.120
+X-XFL,1730,Data!IC1262,4.405286344,London on Genoa,unknown Genoese unit per GBP,25.957553,metal (XAG),C,allen-unger,489.236,25.2785,473.821
+X-XFL,1731,Data!ID1262,4.484304933,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,492.668,26.1089,482.229
+X-XFL,1732,Data!IE1262,4.480286738,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,493.200,26.371,488.601
+X-XFL,1733,Data!IF1262,4.440497336,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,498.515,26.5283,497.417
+X-XFL,1734,Data!IG1262,4.578754579,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,480.443,26.8953,487.393
+X-XFL,1735,Data!IH1262,4.504504504,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,490.010,26.9303,497.852
+X-XFL,1736,Data!II1262,4.574565416,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,480.974,26.5283,479.909
+X-XFL,1737,Data!IJ1262,4.547521601,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,484.429,26.2487,477.209
+X-XFL,1738,Data!IK1262,4.570383912,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,481.506,26.0565,470.116
+X-XFL,1739,Data!IL1262,4.591368228,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,478.848,26.0565,467.510
+X-XFL,1740,Data!IM1262,4.470272687,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,494.528,26.1089,484.056
+X-XFL,1741,Data!IN1262,4.438526409,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,498.781,26.074,487.446
+X-XFL,1742,Data!IO1262,4.476275739,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,493.731,25.9516,479.759
+X-XFL,1743,Data!IP1262,4.407227854,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,503.033,25.9516,488.842
+X-XFL,1744,Data!IQ1262,4.382120947,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,506.488,25.9866,493.014
+X-XFL,1745,Data!IR1262,4.522840344,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,487.618,26.1788,478.813
+X-XFL,1746,Data!IS1262,4.739336493,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,460.776,26.4409,457.904
+X-XFL,1751,Data!IX1262,4.997501249,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,431.807,25.1477,403.206
+X-XFL,1752,Data!IY1262,4.789272031,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,454.929,25.4099,430.558
+X-XFL,1753,Data!IZ1262,4.852013586,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,447.753,25.4099,423.697
+X-XFL,1754,Data!JA1262,5.035246727,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,427.820,25.305,402.557
+X-XFL,1755,Data!JB1262,5.08646999,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,422.505,25.6545,404.368
+X-XFL,1756,Data!JC1262,5.173305742,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,413.734,26.1089,404.685
+X-XFL,1757,Data!JD1262,5.109862034,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,420.113,25.9866,408.557
+X-XFL,1758,Data!JE1262,4.943153732,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,437.654,25.9516,425.001
+X-XFL,1759,Data!JF1262,4.982561036,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,433.401,24.7283,396.297
+X-XFL,1760,Data!JG1262,4.997501249,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,431.807,24.7108,394.464
+X-XFL,1761,Data!JH1262,4.791566842,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,454.663,25.4099,430.304
+X-XFL,1762,Data!JI1262,4.892367906,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,443.235,26.6856,445.454
+X-XFL,1763,Data!JJ1262,4.761904762,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,458.118,26.1963,450.122
+X-XFL,1764,Data!JK1262,5.058168943,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,425.428,25.6895,407.881
+X-XFL,1765,Data!JL1262,4.918839154,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,440.311,25.9167,426.886
+X-XFL,1766,Data!JM1262,4.880429478,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,444.564,25.8642,429.958
+X-XFL,1767,Data!JN1262,4.926108374,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,439.514,25.9516,426.818
+X-XFL,1768,Data!JO1262,4.933399112,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,438.717,25.8642,424.268
+X-XFL,1769,Data!JP1262,4.852013586,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,447.753,25.7244,430.180
+X-XFL,1770,Data!JQ1262,4.852013586,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,447.753,25.5497,426.578
+X-XFL,1771,Data!JR1262,4.854368932,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,447.487,25.6196,427.764
+X-XFL,1772,Data!JS1262,4.88997555,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,443.500,25.3749,418.917
+X-XFL,1773,Data!JT1262,5.130836326,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,417.987,25.5497,397.963
+X-XFL,1774,Data!JU1262,5.130836326,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,417.987,25.5497,397.963
+X-XFL,1775,Data!JV1262,5.007511267,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,430.744,25.7244,413.717
+X-XFL,1776,Data!JW1262,4.930966469,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,438.982,25.4274,415.667
+X-XFL,1777,Data!JX1262,4.901960784,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,442.172,25.4099,418.361
+X-XFL,1778,Data!JY1262,5.12295082,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,418.784,25.6545,400.776
+X-XFL,1779,Data!JZ1262,5.316321106,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,399.914,25.8642,386.506
+X-XFL,1780,Data!KA1262,5.221932115,London on Genoa,unknown Genoese unit per GBP,26.577041,metal (XAG),C,allen-unger,408.950,25.7244,392.623
+X-XFL,1781,Data!KB1262,5.08646999,London on Genoa,unknown Genoese unit per GBP,28.999431,metal (XAG),C,allen-unger,470.129,28.1835,454.088
+X-XFL,1782,Data!KC1262,4.933399112,London on Genoa,unknown Genoese unit per GBP,28.999431,metal (XAG),C,allen-unger,487.818,27.4971,457.365
+X-XFL,1783,Data!KD1262,5.015045135,London on Genoa,unknown Genoese unit per GBP,28.999431,metal (XAG),C,allen-unger,478.249,27.6115,450.572
+X-XFL,1784,Data!KE1262,5.224660397,London on Genoa,unknown Genoese unit per GBP,28.999431,metal (XAG),C,allen-unger,455.049,28.031,436.513
+X-XFL,1785,Data!KF1262,5.364806867,London on Genoa,unknown Genoese unit per GBP,28.999431,metal (XAG),C,allen-unger,440.549,28.4505,430.317
+X-XFL,1786,Data!KG1262,5.246589717,London on Genoa,unknown Genoese unit per GBP,28.999431,metal (XAG),C,allen-unger,452.729,28.5268,443.720
+X-XFL,1787,Data!KH1262,5.241090147,London on Genoa,unknown Genoese unit per GBP,28.999431,metal (XAG),C,allen-unger,453.309,28.4505,442.836
+X-XFL,1788,Data!KI1262,5.310674456,London on Genoa,unknown Genoese unit per GBP,28.999431,metal (XAG),C,allen-unger,446.059,27.9356,426.028
+X-XFL,1789,Data!KJ1262,5.411255411,London on Genoa,unknown Genoese unit per GBP,28.126339,via USD (market GBP leg),C,clio-fx|allen-unger|us-mint-ratio,419.775,,
+X-XFL,1790,Data!KK1262,5.443658138,London on Genoa,unknown Genoese unit per GBP,28.999431,metal (XAG),C,allen-unger,432.720,,
+X-XFL,1791,Data!KL1262,5.437737901,London on Genoa,unknown Genoese unit per GBP,29.000483,via USD (market GBP leg),C,bis-fx|allen-unger|us-mint-ratio,433.319,,
+X-XFL,1792,Data!KM1262,5.178663905,London on Genoa,unknown Genoese unit per GBP,29.231741,via USD (market GBP leg),C,bis-fx|allen-unger|us-mint-ratio,464.465,,
+X-XFL,1793,Data!KN1262,5.530973451,London on Genoa,unknown Genoese unit per GBP,28.904145,via USD (market GBP leg),C,bis-fx|allen-unger|us-mint-ratio,422.587,,
+X-XFL,1794,Data!KO1262,5.580357143,London on Genoa,unknown Genoese unit per GBP,29.617139,via USD (market GBP leg),C,bis-fx|allen-unger|us-mint-ratio,430.739,,
+X-XFL,1795,Data!KP1262,5.211047421,London on Genoa,unknown Genoese unit per GBP,29.963971,via USD (market GBP leg),C,bis-fx|allen-unger|us-mint-ratio,475.009,,
+X-XFL,1796,Data!KQ1262,5.154639175,London on Genoa,unknown Genoese unit per GBP,30.156667,via USD (market GBP leg),C,bis-fx|allen-unger|us-mint-ratio,485.039,,
+X-XFL,1797,Data!KR1262,5.681818182,London on Genoa,unknown Genoese unit per GBP,29.837878,via USD (market GBP leg),C,bis-fx|allen-unger|us-mint-ratio,425.147,,
+X-XFL,1798,Data!KS1262,5.69476082,London on Genoa,unknown Genoese unit per GBP,30.041048,via USD (market GBP leg),C,bis-fx|allen-unger|us-mint-ratio,427.521,,
+X-XFL,1799,Data!KT1262,5.443658138,London on Genoa,unknown Genoese unit per GBP,30.378858,via USD (market GBP leg),C,bis-fx|allen-unger|us-mint-ratio,458.060,,
+X-XVL,1698,Data!GW1262,4.627487274,London on Genoa,unknown Genoese unit per GBP,49.056428,metal (XAG),C,allen-unger,960.109,,
+X-XVL,1699,Data!GX1262,4.368719965,London on Genoa,unknown Genoese unit per GBP,49.056428,metal (XAG),C,allen-unger,1022.902,,
+X-XVL,1700,Data!GY1262,4.486316734,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,744.273,,
+X-XVL,1701,Data!GZ1262,4.555808656,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,731.395,,
+X-XVL,1702,Data!HA1262,4.282655246,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,784.423,,
+X-XVL,1703,Data!HB1262,4.403346543,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,760.182,,
+X-XVL,1704,Data!HC1262,4.212299916,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,799.195,,
+X-XVL,1705,Data!HD1262,4.224757076,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,796.543,,
+X-XVL,1706,Data!HE1262,4.194630872,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,802.982,,
+X-XVL,1707,Data!HF1262,4.27167877,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,786.695,,
+X-XVL,1708,Data!HG1262,4.194630872,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,802.982,,
+X-XVL,1709,Data!HH1262,4.18760469,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,804.497,,
+X-XVL,1710,Data!HI1262,4.239084358,London on Genoa,unknown Genoese unit per GBP,37.876775,metal (XAG),C,allen-unger,793.513,,
+X-XVL,1711,Data!HJ1262,4.291845494,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,959.036,,
+X-XVL,1712,Data!HK1262,4.284490146,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,960.854,,
+X-XVL,1713,Data!HL1262,4.551661356,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,898.585,,
+X-XVL,1714,Data!HM1262,4.580852038,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,892.222,,
+X-XVL,1715,Data!HN1262,4.627487274,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,882.222,,
+X-XVL,1716,Data!HO1262,4.55996352,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,896.767,,
+X-XVL,1717,Data!HP1262,4.378283713,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,938.128,45.2194,932.812
+X-XVL,1718,Data!HQ1262,4.413062665,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,929.947,45.1597,923.319
+X-XVL,1719,Data!HR1262,4.480286738,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,914.493,45.0999,906.629
+X-XVL,1720,Data!HS1262,4.524886878,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,904.494,44.9504,893.405
+X-XVL,1721,Data!HT1262,4.494382022,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,911.311,44.9803,900.813
+X-XVL,1722,Data!HU1262,4.599816007,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,888.131,45.339,885.670
+X-XVL,1723,Data!HV1262,4.524886878,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,904.494,45.4286,903.973
+X-XVL,1724,Data!HW1262,4.403346543,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,932.220,45.1597,925.577
+X-XVL,1725,Data!HX1262,4.446420631,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,922.220,45.1597,915.642
+X-XVL,1726,Data!HY1262,4.580852038,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,892.222,45.2792,888.445
+X-XVL,1727,Data!HZ1262,4.490345757,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,912.221,45.5482,914.359
+X-XVL,1728,Data!IA1262,4.376367615,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,938.583,45.1597,931.899
+X-XVL,1729,Data!IB1262,4.389815628,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,935.401,44.5918,915.802
+X-XVL,1730,Data!IC1262,4.405286344,London on Genoa,unknown Genoese unit per GBP,45.452202,metal (XAG),C,allen-unger,931.765,44.2631,904.772
+X-XVL,1731,Data!ID1262,4.484304933,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,943.396,45.9649,925.017
+X-XVL,1732,Data!IE1262,4.480286738,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,944.332,46.4264,936.237
+X-XVL,1733,Data!IF1262,4.440497336,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,953.690,46.7033,951.757
+X-XVL,1734,Data!IG1262,4.578754579,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,921.873,47.3494,934.110
+X-XVL,1735,Data!IH1262,4.504504504,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,938.717,47.4109,952.523
+X-XVL,1736,Data!II1262,4.574565416,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,922.809,46.7033,920.933
+X-XVL,1737,Data!IJ1262,4.547521601,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,928.891,46.211,916.181
+X-XVL,1738,Data!IK1262,4.570383912,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,923.745,45.8726,903.692
+X-XVL,1739,Data!IL1262,4.591368228,London on Genoa,unknown Genoese unit per GBP,45.875028,metal (XAG),C,allen-unger|wiki-venlira,899.158,44.9765,879.587
+X-XVL,1740,Data!IM1262,4.470272687,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,946.671,45.9649,928.235
+X-XVL,1741,Data!IN1262,4.438526409,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,954.158,45.9034,934.203
+X-XVL,1742,Data!IO1262,4.476275739,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,945.268,45.688,920.670
+X-XVL,1743,Data!IP1262,4.407227854,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,961.644,45.688,936.660
+X-XVL,1744,Data!IQ1262,4.382120947,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,967.726,45.7495,944.004
+X-XVL,1745,Data!IR1262,4.522840344,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,934.506,46.088,919.005
+X-XVL,1746,Data!IS1262,4.739336493,London on Genoa,unknown Genoese unit per GBP,46.789063,metal (XAG),C,allen-unger,887.249,46.5494,882.193
+X-XVL,1751,Data!IX1262,4.997501249,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,828.447,43.9038,778.516
+X-XVL,1752,Data!IY1262,4.789272031,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,868.815,44.3615,826.268
+X-XVL,1753,Data!IZ1262,4.852013586,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,856.287,44.3615,814.290
+X-XVL,1754,Data!JA1262,5.035246727,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,821.488,44.1784,777.383
+X-XVL,1755,Data!JB1262,5.08646999,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,812.208,44.7886,780.544
+X-XVL,1756,Data!JC1262,5.173305742,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,796.896,45.5819,781.098
+X-XVL,1757,Data!JD1262,5.109862034,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,808.032,45.3683,787.858
+X-XVL,1758,Data!JE1262,4.943153732,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,838.655,45.3073,816.566
+X-XVL,1759,Data!JF1262,4.982561036,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,831.231,43.1716,766.454
+X-XVL,1760,Data!JG1262,4.997501249,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,828.447,43.1411,763.253
+X-XVL,1761,Data!JH1262,4.791566842,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,868.351,44.3615,825.824
+X-XVL,1762,Data!JI1262,4.892367906,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,848.399,46.5887,852.273
+X-XVL,1763,Data!JJ1262,4.761904762,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,874.383,45.7345,860.424
+X-XVL,1764,Data!JK1262,5.058168943,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,817.312,44.8497,786.678
+X-XVL,1765,Data!JL1262,4.918839154,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,843.295,45.2463,819.857
+X-XVL,1766,Data!JM1262,4.880429478,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,850.719,45.1547,825.220
+X-XVL,1767,Data!JN1262,4.926108374,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,841.903,45.3073,819.738
+X-XVL,1768,Data!JO1262,4.933399112,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,840.511,45.1547,815.286
+X-XVL,1769,Data!JP1262,4.852013586,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,856.287,44.9107,825.609
+X-XVL,1770,Data!JQ1262,4.852013586,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,856.287,44.6055,819.320
+X-XVL,1771,Data!JR1262,4.854368932,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,855.823,44.7276,821.389
+X-XVL,1772,Data!JS1262,4.88997555,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,848.863,44.3005,805.945
+X-XVL,1773,Data!JT1262,5.130836326,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,804.320,44.6055,769.362
+X-XVL,1774,Data!JU1262,5.130836326,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,804.320,44.6055,769.362
+X-XVL,1775,Data!JV1262,5.007511267,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,826.592,44.9107,796.866
+X-XVL,1776,Data!JW1262,4.930966469,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,840.975,44.392,800.270
+X-XVL,1777,Data!JX1262,4.901960784,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,846.543,44.3615,804.974
+X-XVL,1778,Data!JY1262,5.12295082,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,805.712,44.7886,774.274
+X-XVL,1779,Data!JZ1262,5.316321106,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,772.768,45.1547,749.360
+X-XVL,1780,Data!KA1262,5.221932115,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,788.544,44.9107,760.039
+X-XVL,1781,Data!KB1262,5.08646999,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,812.208,45.0937,786.543
+X-XVL,1782,Data!KC1262,4.933399112,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,840.511,43.9954,791.786
+X-XVL,1783,Data!KD1262,5.015045135,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,825.200,44.1784,780.917
+X-XVL,1784,Data!KE1262,5.224660397,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,788.080,44.8497,758.422
+X-XVL,1785,Data!KF1262,5.364806867,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,764.881,45.5209,748.509
+X-XVL,1786,Data!KG1262,5.246589717,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,784.368,45.6429,769.954
+X-XVL,1787,Data!KH1262,5.241090147,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,785.296,45.5209,768.538
+X-XVL,1788,Data!KI1262,5.310674456,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,773.696,44.6971,741.646
+X-XVL,1789,Data!KJ1262,5.411255411,London on Genoa,unknown Genoese unit per GBP,45.002226,via USD (market GBP leg),C,clio-fx|wiki-venlira|us-mint-ratio,731.641,,
+X-XVL,1790,Data!KK1262,5.443658138,London on Genoa,unknown Genoese unit per GBP,46.399175,metal (XAG),B,allen-unger|wiki-venlira,752.353,,
+X-XVL,1791,Data!KL1262,5.437737901,London on Genoa,unknown Genoese unit per GBP,45.917470,via USD (market GBP leg),C,bis-fx|wiki-venlira|us-mint-ratio,744.422,,
+X-XVL,1792,Data!KM1262,5.178663905,London on Genoa,unknown Genoese unit per GBP,46.283628,via USD (market GBP leg),C,bis-fx|wiki-venlira|us-mint-ratio,793.737,,
+X-XVL,1793,Data!KN1262,5.530973451,London on Genoa,unknown Genoese unit per GBP,45.764934,via USD (market GBP leg),C,bis-fx|wiki-venlira|us-mint-ratio,727.430,,
+X-XVL,1794,Data!KO1262,5.580357143,London on Genoa,unknown Genoese unit per GBP,46.893842,via USD (market GBP leg),C,bis-fx|wiki-venlira|us-mint-ratio,740.338,,
+X-XVL,1795,Data!KP1262,5.211047421,London on Genoa,unknown Genoese unit per GBP,47.442995,via USD (market GBP leg),C,bis-fx|wiki-venlira|us-mint-ratio,810.431,,
+X-XVL,1796,Data!KQ1262,5.154639175,London on Genoa,unknown Genoese unit per GBP,47.748097,via USD (market GBP leg),C,bis-fx|wiki-venlira|us-mint-ratio,826.313,,
+X-XVL,1797,Data!KR1262,5.681818182,London on Genoa,unknown Genoese unit per GBP,47.243346,via USD (market GBP leg),C,bis-fx|wiki-venlira|us-mint-ratio,731.483,,
+X-XVL,1798,Data!KS1262,5.69476082,London on Genoa,unknown Genoese unit per GBP,47.565032,via USD (market GBP leg),C,bis-fx|wiki-venlira|us-mint-ratio,735.242,,
+X-XVL,1799,Data!KT1262,5.443658138,London on Genoa,unknown Genoese unit per GBP,48.099898,via USD (market GBP leg),C,bis-fx|wiki-venlira|us-mint-ratio,783.595,,

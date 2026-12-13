@@ -1,0 +1,204 @@
+id,name,valid_from,valid_to,year,route_to_GBP,via,tier,sources
+CHF,"Swiss Franc",1799,,1799,none,,,
+GBP,"British Pound",1209,,1500,fixed/legal ratio or identity,,A,
+GBP,"British Pound",1209,,1600,fixed/legal ratio or identity,,A,
+GBP,"British Pound",1209,,1650,fixed/legal ratio or identity,,A,
+GBP,"British Pound",1209,,1700,fixed/legal ratio or identity,,A,
+GBP,"British Pound",1209,,1750,fixed/legal ratio or identity,,A,
+GBP,"British Pound",1209,,1775,fixed/legal ratio or identity,,A,
+GBP,"British Pound",1209,,1790,fixed/legal ratio or identity,,A,
+GBP,"British Pound",1209,,1795,fixed/legal ratio or identity,,A,
+GBP,"British Pound",1209,,1799,fixed/legal ratio or identity,,A,
+GIP,"Gibraltar Pound",1713,,1750,none,,,
+GIP,"Gibraltar Pound",1713,,1775,none,,,
+GIP,"Gibraltar Pound",1713,,1790,none,,,
+GIP,"Gibraltar Pound",1713,,1795,none,,,
+GIP,"Gibraltar Pound",1713,,1799,none,,,
+NLG,"Dutch Guilder",1434,2002,1500,metal,XAG,C,allen-unger
+NLG,"Dutch Guilder",1434,2002,1600,metal,XAG,B,allen-unger
+NLG,"Dutch Guilder",1434,2002,1650,metal,XAG,B,allen-unger
+NLG,"Dutch Guilder",1434,2002,1700,metal,XAG,B,allen-unger
+NLG,"Dutch Guilder",1434,2002,1750,metal,XAG,B,allen-unger
+NLG,"Dutch Guilder",1434,2002,1775,metal,XAG,B,allen-unger
+NLG,"Dutch Guilder",1434,2002,1790,metal,XAG,B,allen-unger
+NLG,"Dutch Guilder",1434,2002,1795,market via USD,USD,C,clio-fx|bis-fx
+NLG,"Dutch Guilder",1434,2002,1799,market via USD,USD,C,clio-fx|bis-fx
+USD,"US Dollar",1792,,1795,market direct,,B,bis-fx
+USD,"US Dollar",1792,,1799,market direct,,B,bis-fx
+X-AHG,"Austro-Hungarian gulden",1754,1892,1775,none,,,
+X-AHG,"Austro-Hungarian gulden",1754,1892,1790,none,,,
+X-AHG,"Austro-Hungarian gulden",1754,1892,1795,none,,,
+X-AHG,"Austro-Hungarian gulden",1754,1892,1799,none,,,
+X-ATT,"Maria Theresa thaler",1741,1945,1750,metal,XAG,B,enwiki-mtt|allen-unger
+X-ATT,"Maria Theresa thaler",1741,1945,1775,metal,XAG,B,enwiki-mtt|allen-unger
+X-ATT,"Maria Theresa thaler",1741,1945,1790,metal,XAG,B,enwiki-mtt|allen-unger
+X-ATT,"Maria Theresa thaler",1741,1945,1795,market via USD,USD,C,enwiki-mtt|us-mint-ratio|bis-fx
+X-ATT,"Maria Theresa thaler",1741,1945,1799,market via USD,USD,C,enwiki-mtt|us-mint-ratio|bis-fx
+X-CAP,"Canadian pound",1760,1857,1775,market direct,,C,clio-gbp
+X-CAP,"Canadian pound",1760,1857,1790,market direct,,C,clio-gbp
+X-CAP,"Canadian pound",1760,1857,1795,market direct,,C,clio-gbp
+X-CAP,"Canadian pound",1760,1857,1799,market direct,,C,clio-gbp
+X-CNL,"Chinese silver tael (Qing)",1644,1856,1650,metal,XAG,C,enwiki-tael|allen-unger
+X-CNL,"Chinese silver tael (Qing)",1644,1856,1700,metal,XAG,C,enwiki-tael|allen-unger
+X-CNL,"Chinese silver tael (Qing)",1644,1856,1750,metal,XAG,C,enwiki-tael|allen-unger
+X-CNL,"Chinese silver tael (Qing)",1644,1856,1775,metal,XAG,C,enwiki-tael|allen-unger
+X-CNL,"Chinese silver tael (Qing)",1644,1856,1790,metal,XAG,C,enwiki-tael|allen-unger
+X-CNL,"Chinese silver tael (Qing)",1644,1856,1795,market via USD,USD,C,enwiki-tael|us-mint-ratio|bis-fx
+X-CNL,"Chinese silver tael (Qing)",1644,1856,1799,market via USD,USD,C,enwiki-tael|us-mint-ratio|bis-fx
+X-CNW,"Chinese cash (wén)",-117,1912,1500,metal,XAG,E,peng-1994|allen-unger
+X-CNW,"Chinese cash (wén)",-117,1912,1600,metal,XAG,E,peng-1994|allen-unger
+X-CNW,"Chinese cash (wén)",-117,1912,1650,metal,XAG,E,peng-1994|allen-unger
+X-CNW,"Chinese cash (wén)",-117,1912,1700,metal,XAG,E,peng-1994|allen-unger
+X-CNW,"Chinese cash (wén)",-117,1912,1750,metal,XAG,E,peng-1994|allen-unger
+X-CNW,"Chinese cash (wén)",-117,1912,1775,metal,XAG,D,peng-1994|allen-unger
+X-CNW,"Chinese cash (wén)",-117,1912,1790,metal,XAG,E,peng-1994|allen-unger
+X-CNW,"Chinese cash (wén)",-117,1912,1795,market via USD,USD,D,peng-1994|us-mint-ratio|bis-fx
+X-CNW,"Chinese cash (wén)",-117,1912,1799,market via USD,USD,D,peng-1994|us-mint-ratio|bis-fx
+X-DEH,"Hamburg mark banco",1619,1875,1650,metal,XAG,C,enwiki-hamburg-mark|allen-unger
+X-DEH,"Hamburg mark banco",1619,1875,1700,metal,XAG,C,enwiki-hamburg-mark|allen-unger
+X-DEH,"Hamburg mark banco",1619,1875,1750,metal,XAG,C,enwiki-hamburg-mark|allen-unger
+X-DEH,"Hamburg mark banco",1619,1875,1775,metal,XAG,B,enwiki-hamburg-mark|allen-unger
+X-DEH,"Hamburg mark banco",1619,1875,1790,metal,XAG,B,enwiki-hamburg-mark|allen-unger
+X-DEH,"Hamburg mark banco",1619,1875,1795,market via USD,USD,C,enwiki-hamburg-mark|us-mint-ratio|bis-fx
+X-DEH,"Hamburg mark banco",1619,1875,1799,market via USD,USD,C,enwiki-hamburg-mark|us-mint-ratio|bis-fx
+X-DET,"Prussian thaler and Vereinsthaler",1750,1873,1750,none,,,
+X-DET,"Prussian thaler and Vereinsthaler",1750,1873,1775,none,,,
+X-DET,"Prussian thaler and Vereinsthaler",1750,1873,1790,none,,,
+X-DET,"Prussian thaler and Vereinsthaler",1750,1873,1795,none,,,
+X-DET,"Prussian thaler and Vereinsthaler",1750,1873,1799,none,,,
+X-DKC,"Danish rigsdaler courant (to 1813)",1713,1812,1750,market direct,,C,clio-gbp
+X-DKC,"Danish rigsdaler courant (to 1813)",1713,1812,1775,market direct,,C,clio-gbp
+X-DKC,"Danish rigsdaler courant (to 1813)",1713,1812,1790,market direct,,C,clio-gbp
+X-DKC,"Danish rigsdaler courant (to 1813)",1713,1812,1795,market direct,,C,clio-gbp
+X-DKC,"Danish rigsdaler courant (to 1813)",1713,1812,1799,market direct,,C,clio-gbp
+X-FRR,"French franc (1795–1959)",1795,1959,1795,none,,,
+X-FRR,"French franc (1795–1959)",1795,1959,1799,none,,,
+X-GBS,"Pound Scots",1124,1707,1500,fixed/legal ratio or identity,,E,enwiki-pound-scots
+X-GBS,"Pound Scots",1124,1707,1600,fixed/legal ratio or identity,,E,enwiki-pound-scots
+X-GBS,"Pound Scots",1124,1707,1650,fixed/legal ratio or identity,,B,enwiki-pound-scots
+X-GBS,"Pound Scots",1124,1707,1700,fixed/legal ratio or identity,,B,enwiki-pound-scots
+X-IEO,"Irish pound (1701–1826)",1701,1825,1750,market direct,,C,clio-gbp
+X-IEO,"Irish pound (1701–1826)",1701,1825,1775,market direct,,C,clio-gbp
+X-IEO,"Irish pound (1701–1826)",1701,1825,1790,market direct,,C,clio-gbp
+X-IEO,"Irish pound (1701–1826)",1701,1825,1795,market direct,,C,clio-gbp
+X-IEO,"Irish pound (1701–1826)",1701,1825,1799,market direct,,C,clio-gbp
+X-INM,"Mughal rupee",1540,1835,1600,metal,XAG,C,haider-2024|allen-unger
+X-INM,"Mughal rupee",1540,1835,1650,metal,XAG,C,haider-2024|allen-unger
+X-INM,"Mughal rupee",1540,1835,1700,none,,,
+X-INM,"Mughal rupee",1540,1835,1750,none,,,
+X-INM,"Mughal rupee",1540,1835,1775,none,,,
+X-INM,"Mughal rupee",1540,1835,1790,none,,,
+X-INM,"Mughal rupee",1540,1835,1795,none,,,
+X-INM,"Mughal rupee",1540,1835,1799,none,,,
+X-JPC,"Japanese mon",1336,1891,1500,none,,,
+X-JPC,"Japanese mon",1336,1891,1600,none,,,
+X-JPC,"Japanese mon",1336,1891,1650,none,,,
+X-JPC,"Japanese mon",1336,1891,1700,none,,,
+X-JPC,"Japanese mon",1336,1891,1750,none,,,
+X-JPC,"Japanese mon",1336,1891,1775,none,,,
+X-JPC,"Japanese mon",1336,1891,1790,none,,,
+X-JPC,"Japanese mon",1336,1891,1795,none,,,
+X-JPC,"Japanese mon",1336,1891,1799,none,,,
+X-JPM,"Japanese silver monme",1601,1868,1650,metal,XAG,C,jawiki-chogin|allen-unger
+X-JPM,"Japanese silver monme",1601,1868,1700,metal,XAG,C,jawiki-chogin|allen-unger
+X-JPM,"Japanese silver monme",1601,1868,1750,metal,XAG,C,jawiki-chogin|allen-unger
+X-JPM,"Japanese silver monme",1601,1868,1775,metal,XAG,C,jawiki-chogin|allen-unger
+X-JPM,"Japanese silver monme",1601,1868,1790,metal,XAG,C,jawiki-chogin|allen-unger
+X-JPM,"Japanese silver monme",1601,1868,1795,market via USD,USD,C,jawiki-chogin|us-mint-ratio|bis-fx
+X-JPM,"Japanese silver monme",1601,1868,1799,market via USD,USD,C,jawiki-chogin|us-mint-ratio|bis-fx
+X-JPR,"Japanese ryō",1601,1871,1650,metal,XAG,C,jawiki-koban|laughlin-1895|allen-unger
+X-JPR,"Japanese ryō",1601,1871,1700,metal,XAG,C,jawiki-koban|us-mint-1912|allen-unger
+X-JPR,"Japanese ryō",1601,1871,1750,metal,XAG,C,jawiki-koban|us-mint-1912|allen-unger
+X-JPR,"Japanese ryō",1601,1871,1775,metal,XAG,C,jawiki-koban|us-mint-1912|allen-unger
+X-JPR,"Japanese ryō",1601,1871,1790,metal,XAG,C,jawiki-koban|us-mint-1912|allen-unger
+X-JPR,"Japanese ryō",1601,1871,1795,market via USD,USD,C,jawiki-koban|uk-guinea-1717|bis-fx
+X-JPR,"Japanese ryō",1601,1871,1799,market via USD,USD,C,jawiki-koban|tooke-1838|bis-fx
+X-OTA,"Ottoman akçe",1327,1687,1500,metal,XAG,C,enwiki-akce|allen-unger
+X-OTA,"Ottoman akçe",1327,1687,1600,metal,XAG,C,enwiki-akce|allen-unger
+X-OTA,"Ottoman akçe",1327,1687,1650,metal,XAG,E,enwiki-akce|allen-unger
+X-OTK,"Ottoman kuruş (1688–1844)",1688,1843,1700,metal,XAG,D,enwiki-akce|allen-unger
+X-OTK,"Ottoman kuruş (1688–1844)",1688,1843,1750,metal,XAG,E,enwiki-akce|allen-unger
+X-OTK,"Ottoman kuruş (1688–1844)",1688,1843,1775,metal,XAG,E,enwiki-akce|allen-unger
+X-OTK,"Ottoman kuruş (1688–1844)",1688,1843,1790,metal,XAG,E,enwiki-akce|allen-unger
+X-OTK,"Ottoman kuruş (1688–1844)",1688,1843,1795,market via USD,USD,C,clio-gbp|bis-fx
+X-OTK,"Ottoman kuruş (1688–1844)",1688,1843,1799,market via USD,USD,C,clio-gbp|bis-fx
+X-PLO,"Polish złoty (to 1842)",1528,1841,1600,none,,,
+X-PLO,"Polish złoty (to 1842)",1528,1841,1650,none,,,
+X-PLO,"Polish złoty (to 1842)",1528,1841,1700,none,,,
+X-PLO,"Polish złoty (to 1842)",1528,1841,1750,none,,,
+X-PLO,"Polish złoty (to 1842)",1528,1841,1775,none,,,
+X-PLO,"Polish złoty (to 1842)",1528,1841,1790,none,,,
+X-PLO,"Polish złoty (to 1842)",1528,1841,1795,none,,,
+X-PLO,"Polish złoty (to 1842)",1528,1841,1799,none,,,
+X-PTR,"Portuguese real",1430,1911,1500,none,,,
+X-PTR,"Portuguese real",1430,1911,1600,none,,,
+X-PTR,"Portuguese real",1430,1911,1650,none,,,
+X-PTR,"Portuguese real",1430,1911,1700,none,,,
+X-PTR,"Portuguese real",1430,1911,1750,none,,,
+X-PTR,"Portuguese real",1430,1911,1775,none,,,
+X-PTR,"Portuguese real",1430,1911,1790,none,,,
+X-PTR,"Portuguese real",1430,1911,1795,none,,,
+X-PTR,"Portuguese real",1430,1911,1799,none,,,
+X-RUE,"Imperial Russian ruble",1704,1922,1750,none,,,
+X-RUE,"Imperial Russian ruble",1704,1922,1775,none,,,
+X-RUE,"Imperial Russian ruble",1704,1922,1790,none,,,
+X-RUE,"Imperial Russian ruble",1704,1922,1795,none,,,
+X-RUE,"Imperial Russian ruble",1704,1922,1799,none,,,
+X-SER,"Swedish riksdaler (1777–1873)",1777,1873,1790,none,,,
+X-SER,"Swedish riksdaler (1777–1873)",1777,1873,1795,none,,,
+X-SER,"Swedish riksdaler (1777–1873)",1777,1873,1799,none,,,
+X-THS,"Siamese tical (silver baht)",1238,1902,1500,none,,,
+X-THS,"Siamese tical (silver baht)",1238,1902,1600,none,,,
+X-THS,"Siamese tical (silver baht)",1238,1902,1650,none,,,
+X-THS,"Siamese tical (silver baht)",1238,1902,1700,none,,,
+X-THS,"Siamese tical (silver baht)",1238,1902,1750,none,,,
+X-THS,"Siamese tical (silver baht)",1238,1902,1775,none,,,
+X-THS,"Siamese tical (silver baht)",1238,1902,1790,none,,,
+X-THS,"Siamese tical (silver baht)",1238,1902,1795,none,,,
+X-THS,"Siamese tical (silver baht)",1238,1902,1799,none,,,
+X-XFF,"Florentine florin",1252,1533,1500,metal,XAG,E,wiki-florin|allen-unger
+X-XFL,"Florentine lira",1252,1826,1500,metal,XAG,C,allen-unger
+X-XFL,"Florentine lira",1252,1826,1600,metal,XAG,C,allen-unger
+X-XFL,"Florentine lira",1252,1826,1650,metal,XAG,C,allen-unger
+X-XFL,"Florentine lira",1252,1826,1700,metal,XAG,C,allen-unger
+X-XFL,"Florentine lira",1252,1826,1750,metal,XAG,C,allen-unger
+X-XFL,"Florentine lira",1252,1826,1775,metal,XAG,C,allen-unger
+X-XFL,"Florentine lira",1252,1826,1790,metal,XAG,C,allen-unger
+X-XFL,"Florentine lira",1252,1826,1795,market via USD,USD,C,allen-unger|us-mint-ratio|bis-fx
+X-XFL,"Florentine lira",1252,1826,1799,market via USD,USD,C,allen-unger|us-mint-ratio|bis-fx
+X-XLT,"French livre tournois",1258,1795,1500,metal,XAG,B,wailly-1857|allen-unger
+X-XLT,"French livre tournois",1258,1795,1600,metal,XAG,B,wailly-1857|allen-unger
+X-XLT,"French livre tournois",1258,1795,1650,metal,XAG,B,wailly-1857|allen-unger
+X-XLT,"French livre tournois",1258,1795,1700,metal,XAG,B,wailly-1857|allen-unger
+X-XLT,"French livre tournois",1258,1795,1750,metal,XAG,B,wailly-1857|allen-unger
+X-XLT,"French livre tournois",1258,1795,1775,metal,XAG,B,wailly-1857|allen-unger
+X-XLT,"French livre tournois",1258,1795,1790,metal,XAG,B,wailly-1857|allen-unger
+X-XLT,"French livre tournois",1258,1795,1795,market via USD,USD,C,wailly-1857|us-mint-ratio|bis-fx
+X-XRG,"Rhenish gulden",1354,1626,1500,metal,XAG,E,dewiki-rhgulden|allen-unger
+X-XRG,"Rhenish gulden",1354,1626,1600,metal,XAG,C,wiki-florin|laughlin-1895|allen-unger
+X-XSD,"Spanish dollar (piece of eight)",1497,1821,1500,metal,XAG,B,wiki-spdollar|allen-unger
+X-XSD,"Spanish dollar (piece of eight)",1497,1821,1600,metal,XAG,B,wiki-spdollar|allen-unger
+X-XSD,"Spanish dollar (piece of eight)",1497,1821,1650,metal,XAG,B,wiki-spdollar|allen-unger
+X-XSD,"Spanish dollar (piece of eight)",1497,1821,1700,metal,XAG,B,wiki-spdollar|allen-unger
+X-XSD,"Spanish dollar (piece of eight)",1497,1821,1750,metal,XAG,B,wiki-spdollar|allen-unger
+X-XSD,"Spanish dollar (piece of eight)",1497,1821,1775,metal,XAG,B,wiki-spdollar|allen-unger
+X-XSD,"Spanish dollar (piece of eight)",1497,1821,1790,metal,XAG,B,wiki-spdollar|allen-unger
+X-XSD,"Spanish dollar (piece of eight)",1497,1821,1795,market via USD,USD,C,wiki-spdollar|us-mint-ratio|bis-fx
+X-XSD,"Spanish dollar (piece of eight)",1497,1821,1799,market via USD,USD,C,wiki-spdollar|us-mint-ratio|bis-fx
+X-XVD,"Venetian ducat",1284,1797,1500,metal,XAG,E,wiki-ducat|allen-unger
+X-XVD,"Venetian ducat",1284,1797,1600,metal,XAG,C,wiki-ducat|laughlin-1895|allen-unger
+X-XVD,"Venetian ducat",1284,1797,1650,metal,XAG,C,wiki-ducat|laughlin-1895|allen-unger
+X-XVD,"Venetian ducat",1284,1797,1700,metal,XAG,C,wiki-ducat|us-mint-1912|allen-unger
+X-XVD,"Venetian ducat",1284,1797,1750,metal,XAG,C,wiki-ducat|us-mint-1912|allen-unger
+X-XVD,"Venetian ducat",1284,1797,1775,metal,XAG,C,wiki-ducat|us-mint-1912|allen-unger
+X-XVD,"Venetian ducat",1284,1797,1790,metal,XAG,C,wiki-ducat|us-mint-1912|allen-unger
+X-XVD,"Venetian ducat",1284,1797,1795,market via USD,USD,B,wiki-ducat|uk-guinea-1717|bis-fx
+X-XVL,"Venetian lira",1200,1848,1500,metal,XAG,C,allen-unger
+X-XVL,"Venetian lira",1200,1848,1600,metal,XAG,E,wiki-venlira|allen-unger
+X-XVL,"Venetian lira",1200,1848,1650,metal,XAG,C,allen-unger
+X-XVL,"Venetian lira",1200,1848,1700,metal,XAG,C,allen-unger
+X-XVL,"Venetian lira",1200,1848,1750,metal,XAG,B,wiki-venlira|allen-unger
+X-XVL,"Venetian lira",1200,1848,1775,metal,XAG,B,wiki-venlira|allen-unger
+X-XVL,"Venetian lira",1200,1848,1790,metal,XAG,B,wiki-venlira|allen-unger
+X-XVL,"Venetian lira",1200,1848,1795,market via USD,USD,C,wiki-venlira|us-mint-ratio|bis-fx
+X-XVL,"Venetian lira",1200,1848,1799,market via USD,USD,C,wiki-venlira|us-mint-ratio|bis-fx

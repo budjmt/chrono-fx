@@ -1,0 +1,15 @@
+record,year_or_span,local_unit,value,unit,basis,source,page_checked,tier_proposed,disposition
+account_unit,to Feb 1857,Carolus (Spanish) dollar,374.5,grains fine silver,Morse's figure for the coin of account,"Morse 1910 International Relations vol. 1, chart facing p. 470",image PDF p. 535,B,no X-CNT value; different unit
+account_unit,to Feb 1857,Carolus (Spanish) dollar,362,grains fine silver,Morse's later figure (worn coin of 402.5 grains),"Morse 1908 Trade and Administration p. 164",image PDF p. 202,check only,conflicts with 374.5
+changeover,1856 decided; March 1857 effective,Shanghai tael of account,1,Carolus dollar per tael at change (unit for unit),accounts transferred unit for unit,"Morse 1910 p. 471; Kann 1927 p. 129",images PDF pp. 537 and 179,B,dates X-CNT start
+shanghai_tael,from March 1857,Shanghai tael (guiyuan),525,grains silver of Kuping touch,Chinese 'pure' silver (987 Western fine per Morse),"Morse 1908 p. 149 and p. 152; Morse 1910 p. 471",images PDF pp. 187 190 537,B,definition
+shanghai_tael,from March 1857,Shanghai tael (guiyuan),518.25,grains fine silver (Western 1000),Morse 'about 518¼'; derived 525 x 0.987 = 518.18,"Morse 1908 p. 149",image PDF p. 187,B,agrees with Kann within 0.05%
+shanghai_tael,from March 1857,Shanghai tael (guiyuan),518.512,grains fine silver,derived 565.65 x 0.916667 (Chauping ounce x 11/12),"Kann 1927 p. 75",image PDF p. 125,B,proposed anchor basis
+shanghai_tael,from March 1857,Shanghai tael (guiyuan),33.599,g fine silver,derived 518.512 x 0.06479891,"Kann 1927 p. 75; Morse 1908 p. 149",derived,B,proposed X-CNT XAG anchor
+shanghai_tael,undated (20th c.),Shanghai tael,1.08322,troy oz fine,US Treasury commission via F. E. Lee 1926,"Kann 1927 p. 82",image PDF p. 132,check only,derived 33.692 g (+0.28%)
+shanghai_tael,undated,Shanghai standard dollar silver ounce,518.555,"'English thousandths' (grains, inferred) pure",Peng's note 8,"Peng 1994 p. 669 n. 8",image PDF p. 721,check only,agrees
+haikwan_ratio,from opening of the Customs (1854-58),Haikwan tael,111.40,Shanghai taels per 100 Haikwan,weight + touch + melting / 0.98,"Morse 1908 p. 152; Kann 1927 p. 78; Peng p. 669 n. 5",image PDF p. 190,B,for R-043 or a customs task
+haikwan_ratio,1858-01-06,Haikwan tael,111.5,Shanghai taels per 100 Haikwan,consul Robertson,"Paper 287 (1857-58) encl. 34 p. 79, as quoted by LSE WP 357 p. 15",text only (original not seen),C,check only
+fx_bill,1853-08,Carolus dollar at premium,2.580645,units per GBP (Figshare AF3-7 row 42),= 240/93 i.e. 7s 9d per Carolus dollar,"Figshare 28636340 v1; Morse 1910 p. 468",images PDF p. 533,check only,shows post-May-1853 unit is the dollar
+fx_bill,1853-12,Carolus dollar at premium,3.2,units per GBP,= 240/75 i.e. 6s 3d,"Figshare 28636340 v1; Morse 1910 pp. 468-469",images PDF p. 533,check only,shows post-May-1853 unit is the dollar
+parity,1856-09-15,Shanghai tael,88.20,Carolus dollars per 100 taels (market),nominal parity 140.23; derived 525/374.5 x 100 = 140.19,"Morse 1910 p. 469",image PDF p. 533,check only,dollar above tael before the change

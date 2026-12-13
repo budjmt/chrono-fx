@@ -1,0 +1,21 @@
+proposal,series,years,metal,weight_g,fineness_pct,fine_g_derived,coins_per_ozt_derived,low_fine_g,high_fine_g,current_fine_g,current_tier,proposed_tier,change_pct_derived,weight_source,fineness_source
+G1,X-XRS,312-490,XAU,,,4.4800,6.94274,4.45,4.51,4.4800,B,B,0.00,app (Wikipedia; Harper p. 814),"Morrisson 2002 p. 919: purity higher than 99% from 367/8 (supports keeping)"
+G2,X-XRS,491-679,XAU,4.41,98,4.4800,6.94274,4.32,4.51,4.4800,B,B,0.00 (value kept; low bound 4.32),Morrisson 2002 p. 928,Morrisson 2002 p. 928 (4.32 g fine; kept at 4.48 for Harper consistency)
+G3,X-XRS,680-912,XAU,4.36,96,4.2000,7.40559,,,4.4800,B,B,-6.25,Morrisson 2002 p. 928,Morrisson 2002 p. 928 (4.20 g fine); Table 5 p. 931 695-912 97.3%
+G4,X-XRS,913-1033,XAU,4.5,94.4,4.2480,7.32191,4.185,4.275,4.4800,B,C,-5.18,Morrisson 2002 Table 4 p. 923 (~4.50 g),"Table 5 p. 931 Constantine VII 94.4%; range 93-95% (DOC 3 p. 40, EHB Table 2 p. 816 late 10th c. 95%)"
+G5,X-XRS,1034-1041,XAU,4.5,90.0,4.0500,7.67987,,,none (E interpolation),E,C,n/a (new coverage),app SOLIDUS_GRAMS 4.5,Table 5 p. 931 Michael IV 90.0% (DOC 3 Table 3 mean 90.17%)
+G6,X-XRS,1042-1055,XAU,4.5,87.0,3.9150,7.94469,,,3.9375,C,C,-0.57,app,Table 5 p. 931 Constantine IX 87.0%
+G7,X-XRS,1056-1058,XAU,4.5,74,3.3300,9.34038,3.24,3.42,none (E interpolation),E,C,n/a (new coverage),app,DOC 3 Table 3 p. 40: Theodora and Isaac I histamena (derived mean of 5 = 74.0%; range 72-76)
+G8,X-XRS,1059-1067,XAU,4.5,75,3.3750,9.21584,,,3.3750,C,C,0.00 (add DOC 3 cite),app,Wikipedia 18 ct; DOC 3 Table 3 Class I mean 74.93%
+G9,X-XRS,1068-1071,XAU,4.5,70.0,3.1500,9.87412,,,3.0000,C,C,+5.00,app,Table 5 p. 931 Romanos IV 70.0%
+G10,X-XRS,1072-1078,XAU,4.5,58.1,2.6145,11.89653,,,2.6250,C,C,-0.40,app,Table 5 p. 931 Michael VII 58.1%
+G11,X-XRS,1079-1081,XAU,4.5,35.8,1.6110,19.30694,,,1.5000,C,C,+7.40,app,Table 5 p. 931 Nikephoros III 35.8%
+H1,X-XBH,1092-1203,XAU,4.35,82,3.5670,8.71979,3.4365,3.7410,3.8010,C,C,-6.16,DOC 5 p. 42 (12th-c. average ~4.35 g),EHB Table 2 p. 816 12th c. 82%; p. 933 initial 86% and not below 19 carats
+H2,X-XBH,1204-1258,XAU,4.35,73,3.1755,9.79483,3.0450,3.1755,3.5693,D,C,-11.03,DOC 5 p. 42 (weight maintained through John III),EHB Table 2 mid-13th c. 73%; p. 933 about 17 carats (70%) 1230-60
+H3,X-XBH,1259-1281,XAU,4.10,65,2.6650,11.67110,,,2.7812,C,C,-4.18,DOC 5 p. 43 (Michael VIII about 4.10 g),EHB Table 2 1261-82 65%
+H4,X-XBH,1282-1294,XAU,3.6,59,2.1240,14.64382,,,2.2250,D,C,-4.54,DOC 5 p. 43 (Andronikos II about 3.6 g),EHB Table 2 1282-94 59%
+H5,X-XBH,1295-1303,XAU,3.6,56,2.0160,15.42831,,,2.2250,D,C,-9.39,DOC 5 p. 43,EHB Table 2 1294-1303 56%
+H6,X-XBH,1304-1352,XAU,3.6,47,1.6920,18.38267,,,2.2250,D,D,-23.96,DOC 5 p. 43 (weight after 1328 not stated; assumed),EHB Table 2 1303-53 47%
+S1,X-XBT (new),1367-1394,XAG,8.5,91-95.5,7.9262,3.92411,7.7350,8.1175,none,-,C,n/a (new currency),DOC 5 pp. 42 and 50 (initially ca. 8.5 g),DOC 5 p. 46 (majority 910-955/1000)
+S2,X-XBT (new),1395-1424,XAG,7.2,92.8,6.6816,4.65509,,,none,-,C,n/a,DOC 5 p. 214 (Manuel II's reform of 1394/5: ca. 7.2 g),DOC 5 p. 230 (Manuel 92.8%; 6 specimens)
+S3,X-XBT (new),1425-1448,XAG,7.09,90.4,6.4094,4.85282,,,none,-,C,n/a,DOC 5 p. 230 (John VIII modal 7.09 g; 149 specimens),DOC 5 p. 230 (90.4%; 8 specimens)
