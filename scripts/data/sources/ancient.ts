@@ -15,7 +15,7 @@ import {
 	venetianLiraSilver
 } from './allen-unger.js';
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, doc, wiki, type Citation } from '../cite.js';
+import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
 import { clioPoundFx } from './index.js';
@@ -548,16 +548,26 @@ export const ANCIENT: Currency[] = [
 			'通寶',
 			'string of cash',
 			'Chinese cash',
+			'wu zhu',
+			'wuzhu',
+			'五銖',
+			'kaiyuan tongbao',
+			'開元通寶',
+			'Han',
+			'Tang',
+			'Song',
+			'Ming',
 			'Qing',
 			'China'
 		],
 		minorUnits: 0,
 		issuers: ['CN'],
 		region: 'asia',
-		// Bronze coins from the Song (960) to the fall of the Qing (1912), valued by the silver they
-		// fetched (CASH_STANDARDS; none for the Yuan, which used paper). The coins themselves weren't
-		// silver, so no `metal` (R-043).
-		validFrom: 960,
+		// Bronze coins from the Han's wu zhu (118 BCE) to the fall of the Qing (1912): valued by the
+		// gold they fetched under the Western Han and the high Tang (CASH_GOLD), and by the silver
+		// from the Song on (CASH_STANDARDS; none for the Yuan, which used paper). The coins themselves
+		// weren't gold or silver, so no `metal` (R-043).
+		validFrom: -117,
 		validTo: 1912,
 		kind: 'national',
 		wiki: 'Cash (Chinese coin)'
@@ -1678,6 +1688,81 @@ const QING_CASH: Standard[] = [
 	)
 ];
 const CASH_STANDARDS: Standard[] = [...SONG_CASH, ...MING_CASH, ...QING_CASH];
+
+/** Peng's pages before the illustrated plates: printed page p is PDF page p + 51. */
+const pengEarly = (page: number, quote: string | string[]) => book('peng-1994-early', page, quote);
+const WU_ZHU = wiki('Cash (Chinese coin)', [
+	'which in the year 118 BC were replaced by the Wu Zhu cash coins',
+	'The production of Wu Zhu cash coins was briefly suspended by Wang Mang during the Xin dynasty'
+]);
+/** Peng's table of weights, p. xl (front matter, so read by hand; its text layer garbles it). */
+const PENG_WEIGHTS = read(
+	'Peng Xinwei (1994). A Monetary History of China (E. H. Kaplan, Trans.), Historical Table of Weights and Measures, p. xl',
+	'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703',
+	[
+		'1 jin = 16 liang = 245 grams (Han Dynasty)',
+		'1 liang (ounce) = 37.3 grams (Tang, Song, Yuan Dynasties)'
+	]
+);
+const HAN_CATTY = 245;
+const TANG_CATTY = 16 * 37.3;
+
+/**
+ * Cash by the gold a catty of it fetched, before silver was money (R-043): Peng's Western Han price
+ * of 10,000 cash a catty (245 g), which he dates from 80 BCE to Wang Mang's reforms, and the high
+ * Tang's 100,000 a catty (16 ounces of 37.3 g) in kaiyuan and tianbao (713–755). Points in gold,
+ * never joined to the silver ones (SeriesAnchor.hub).
+ */
+const cashGold = (
+	years: [Year, Year],
+	cash: number,
+	grams: number,
+	tier: Tier,
+	how: string,
+	cites: Citation[]
+): AncientAnchor => ({
+	year: (years[0] + years[1]) / 2,
+	span: (years[1] - years[0]) / 2,
+	value: (cash * TROY_OUNCE) / grams,
+	tier,
+	source: 'peng-1994',
+	note: `${how} ${cites.map(citeText).join(' ')}`,
+	hub: 'XAU'
+});
+const CASH_GOLD_CITES: Citation[] = [];
+const cited = (cites: Citation[]) => (CASH_GOLD_CITES.push(...cites), cites);
+const CASH_GOLD: AncientAnchor[] = [
+	cashGold(
+		[-79, 8],
+		10_000,
+		HAN_CATTY,
+		'D',
+		'Western Han wu zhu cash: 10,000 to the catty of gold (245 g), the price Peng dates from 80 BCE to Wang Mang, who suspended the wu zhu in 9 CE; scholars have long taken it for the whole Han, and Peng doubts that it held so long.',
+		cited([
+			pengEarly(143, [
+				'Its market price could have jumped to 10,000 cash per catty,',
+				'but this might not have been recognized in official circles until 80 B.C.',
+				'That the price of gold in Wang Mang’s time was 10,000 cash per catty is very clearly recorded in the history books'
+			]),
+			PENG_WEIGHTS,
+			WU_ZHU
+		])
+	),
+	cashGold(
+		[713, 755],
+		100_000,
+		TANG_CATTY,
+		'D',
+		'High Tang kaiyuan tongbao cash, kaiyuan and tianbao (713–755): 100,000 to the catty of gold, 16 ounces of 37.3 g (derived: 596.8 g).',
+		cited([
+			peng(285, [
+				'The price of gold then was 100,000 cash per catty',
+				'During Tang, 1 picul was equal to 0.5944 hectoliters; and 1 ounce was equal to 37.30 grams.'
+			]),
+			PENG_WEIGHTS
+		])
+	)
+];
 
 /** The Qing silver tael by its weight, 37.301 g; sycee's fineness varied, so C (R-024). */
 const TAEL_STANDARDS: Standard[] = [
@@ -3603,7 +3688,12 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
-	{ id: 'X-CNW', hub: 'XAG', reach: REACH, anchors: anchorsOf(CASH_STANDARDS) },
+	{
+		id: 'X-CNW',
+		hub: 'XAG',
+		reach: REACH,
+		anchors: [...CASH_GOLD, ...anchorsOf(CASH_STANDARDS)].sort((a, b) => a.year - b.year)
+	},
 	{ id: 'X-CNL', hub: 'XAG', reach: REACH, anchors: anchorsOf(TAEL_STANDARDS) },
 	{ id: 'X-PLO', hub: 'XAG', reach: REACH, anchors: anchorsOf(ZLOTY_STANDARDS) },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
@@ -3711,5 +3801,6 @@ export const ANCIENT_CITES = [
 	),
 	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT c. 404 BCE (Athens)', cite })),
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
-	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite }))
+	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite })),
+	...CASH_GOLD_CITES.map((cite) => ({ label: 'ANCIENT X-CNW in gold (Han, Tang)', cite }))
 ];

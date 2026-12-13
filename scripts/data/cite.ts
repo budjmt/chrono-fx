@@ -623,6 +623,14 @@ export const BOOKS = {
 		file: '.cache/books/PengXinwei_A_MonetaryHistoryofChinacomplete.pdf',
 		offset: 52
 	},
+	// The same book, whose numbering runs one page behind before the plates of Tang coins.
+	'peng-1994-early': {
+		citation:
+			'Peng Xinwei (1994). A Monetary History of China (E. H. Kaplan, Trans.). Center for East Asian Studies, Western Washington University',
+		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703',
+		file: '.cache/books/PengXinwei_A_MonetaryHistoryofChinacomplete.pdf',
+		offset: 51
+	},
 	// The 1974 reprint, on Western Washington University's repository. Printed page p is PDF page p + 17.
 	'ten-great-years': {
 		citation:

@@ -62,7 +62,11 @@ describe('checkContinuity', () => {
 	});
 
 	it('names the years a missing link in the chain leaves uncovered', () => {
+		// Western Han cash covers 80 BCE–8 CE.
 		expect(checkContinuity(without('X-XRD'), history)).toEqual([
+			'continuity: no currency converts to today in 9–311'
+		]);
+		expect(checkContinuity(without('X-XRD', 'X-CNW'), history)).toEqual([
 			'continuity: no currency converts to today in 60 BCE–311'
 		]);
 		expect(checkContinuity(without('X-XRS'), history)).toEqual([

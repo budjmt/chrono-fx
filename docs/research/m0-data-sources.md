@@ -914,6 +914,13 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Checked against Wikipedia** ("Qing dynasty coinage", "Cash (Chinese coin)"), the first pass's source: the
   official 1,000 cash to the tael, 2,000 by 1845 (Peng's figures for the 1840s are 1,500–2,000), and 1,600–1,700 on
   the market in 1896 (Peng's table: 1,364).
+- **Han and Tang, by gold (2026-12-13):** two points in gold, never joined to the silver ones. Western Han wu zhu,
+  80 BCE–8 CE: 10,000 cash a catty (p. 143, which Peng dates from 80 BCE to Wang Mang; he gives 6,250 from the _Nine
+  Chapters_ for earlier) of 245 g (his table of weights, p. xl, read by hand: its text layer garbles it), D. High
+  Tang, 713–755: 100,000 a catty (p. 285) of 16 ounces of 37.3 g (p. 285, note 18; derived 596.8 g), D. Printed page
+  p is PDF page p + 51 before the Tang plates (`peng-1994-early`). Not used: Peng's rice prices in cash for the Han,
+  Tang and Song (pp. 167, 304, 420), which would need a price index in cash, and his silver equivalents for the
+  Tang, which rest on an assumed gold-to-silver ratio of 1:5.
 
 ### The denarius, 107–214 (2026-12-11, R-047)
 

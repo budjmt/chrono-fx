@@ -1606,6 +1606,20 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(100, 'CNY', 1958, 'CNY', 1965).ok).toBe(false);
 	});
 
+	it('values Han and Tang cash by the gold a catty of it fetched, from Peng (R-043)', () => {
+		const OZ = 31.1034768;
+		const gold = (cash: number, year: number) =>
+			amount(run(cash, 'X-CNW', year, 'XAU', year, 'cti')) * OZ;
+		// Western Han: 10,000 cash to the catty of 245 g.
+		near(gold(10_000, -49), 245, 1e-6);
+		expect(run(1, 'X-CNW', -49, 'XAU', -49, 'cti')).toMatchObject({ tier: 'D' });
+		// High Tang: 100,000 to the catty of 16 × 37.3 g.
+		near(gold(100_000, 734), 596.8, 1e-6);
+		// Nothing between: the gold points are centuries apart, and never join the Song's silver.
+		expect(run(1, 'X-CNW', 400, 'XAU', 400, 'cti').ok).toBe(false);
+		expect(run(1, 'X-CNW', 850, 'XAG', 850, 'cti').ok).toBe(false);
+	});
+
 	it('values Chinese cash by the silver it fetched, Song to Qing, from Peng (R-043)', () => {
 		// Cash to the tael of 37.301 g, from the silver in 1,000 cash.
 		const perTael = (year: number) =>

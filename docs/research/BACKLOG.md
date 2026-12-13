@@ -1204,6 +1204,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   740; each year the middle of its places, capital coins at two to one, Yunnan's left out of the middle), D, and a
   figure a year 1870–1907 (p. 748), C. The tael at 37.301 g (`Tael`), taken as pure. The Yuan, which used paper,
   has none. A string of 1,000 cash is a multiple (C). These replaced the first pass's four points from Wikipedia.
+- **Han and Tang, 2026-12-13 (Claude Code):** cash now starts with the wu zhu (118 BCE), valued by the gold a catty
+  fetched, from Peng: 10,000 to the Western Han catty of 245 g, 80 BCE–8 CE (p. 143; Peng doubts that it held for
+  the whole Han), and 100,000 to the Tang catty of 16 ounces of 37.3 g in kaiyuan and tianbao, 713–755 (p. 285), D,
+  both points in gold, so never joined to the Song's silver. Nothing for 9–712 or 756–959: Peng's prices for those
+  years are of rice, in cash, and the app has no rice index in cash to carry them.
   Still open for China: cash before the Song (Tang, Han: Peng gives rice prices in cash, not silver prices, so they
   would join by prices), the Yuan's paper money, and Peng's other tables (rice prices by dynasty, gold–silver
   ratios) as checks.
