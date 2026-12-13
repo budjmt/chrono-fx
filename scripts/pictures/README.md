@@ -53,6 +53,17 @@ dealer's site). The British West Indies dollar, Latvian ruble of 1992, Guinean f
 Dubai riyal, Macedonian denar, Cuban convertible peso, the three Angolan kwanzas, Uruguayan peso,
 Angolan angolar, Bahamian pound, Argentine peso of 1983–1985, Malawian pound and Maltese pound come from outside Commons (below).
 
+Four older currencies added on 2026-12-13 have pictures from Commons: the Chinese cash (a Kaiyuan
+Tongbao; a Han Wu Zhu, a string of Northern Song cash and a Qianlong Tongbao in the gallery), the
+Qing silver tael (sycee ingots, photographed in museums by Gary Todd, CC0, and a Sichuan ten-tael
+ingot), the Siamese tical (Bank of Thailand photos of 1-baht pod duang of Narai's and Rama II's
+reigns, Sukhothai's museum display, and an engraving of 1751) and the Hamburg mark banco. The mark
+banco was the Hamburger Bank's unit of account, not a coin: its pictures are the Rijksmuseum's
+Bank-portugaleser medal of 1665 (Hamburg's harbour, and the arms of the banks of Hamburg, Amsterdam,
+Nuremberg and Venice; CC0) and a 32 schilling piece of 1809 in Hamburger Courant, the coin money,
+captioned as such. Photos of the 1665 Portugaleser whose licence rests on an e-mail to the uploader,
+not a recorded permission, are not used.
+
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
 

@@ -2300,6 +2300,24 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.5, y: 0, width: 0.5, height: 1 },
 		alt: '25 ECU silver coin of Luxembourg, 1998'
 	},
+	// Older currencies added on 2026-12-13 (R-024).
+	'X-CNW': {
+		file: 'KaiyuanTongbao.png',
+		shape: 'coin',
+		alt: 'Kaiyuan Tongbao cash coin of the Tang dynasty, from 621'
+	},
+	'X-CNL': {
+		file: 'Qing Silver Sycee (10129470344).jpg',
+		shape: 'object',
+		crop: { x: 0.32, y: 0.05, width: 0.56, height: 0.9 },
+		alt: 'Silver sycee ingot of the Qing dynasty'
+	},
+	'X-THS': {
+		file: 'Rama II era Pod Duang.jpg',
+		shape: 'object',
+		crop: { x: 0.44, y: 0.04, width: 0.13, height: 0.22 },
+		alt: 'Pod duang (bullet money), 1 baht, reign of Rama II (1809–1824)'
+	},
 	// From outside Commons (OUTSIDE_FILES).
 	'X-CNG': {
 		file: '100.000 Gold Yuan, Central Bank of China (1949) 01.jpg',
@@ -2465,6 +2483,65 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	'X-CNW': [
+		{
+			file: 'Wǔ Zhū (五銖) or 5 Zhu coin (Obverse).jpg',
+			shape: 'coin',
+			alt: 'Wu Zhu cash coin of the Han dynasty, the type first cast in 118 BCE'
+		},
+		{
+			file: 'String of 200 Cash Coins - Northern Song Dynasty - Scott Semans.jpg',
+			shape: 'object',
+			alt: 'A string of 200 cash coins of the Northern Song dynasty'
+		},
+		{
+			file: 'Coin. Qing Dynasty. Qianlong Tongbao. 1 cash. Bao Quan.jpg',
+			shape: 'coin',
+			alt: 'Qianlong Tongbao 1 cash coin of the Qing dynasty (1736–1795), Board of Revenue mint'
+		}
+	],
+	'X-CNL': [
+		{
+			file: 'Silver Ingots of the Qing Dynasty.jpg',
+			shape: 'object',
+			alt: 'Silver ingots of the Qing dynasty, in a museum display'
+		},
+		{
+			file: '清四川“荣兴楼”十两银锭.jpg',
+			shape: 'object',
+			alt: 'Ten-tael silver ingot of Sichuan, Qing dynasty'
+		}
+	],
+	'X-THS': [
+		{
+			file: 'Narai era Pod Duang.jpg',
+			shape: 'object',
+			alt: 'Pod duang, 1 baht, reign of King Narai (1656–1688)'
+		},
+		{
+			file: 'Silver Bullet Money, Ramkhamhaeng Museum, Sukhothai (47648387221).jpg',
+			shape: 'object',
+			alt: 'Silver bullet money in the Ramkhamhaeng National Museum, Sukhothai'
+		},
+		{
+			file: 'Cowrie and Tical Phot Duang Money of Siam 1751.png',
+			shape: 'object',
+			alt: 'Cowries and tical bullet coins of Siam, an engraving of 1751'
+		}
+	],
+	// The mark banco was the Hamburger Bank's unit of account, not a coin.
+	'X-DEH': [
+		{
+			file: 'Vier banken in Europa te Hamburg, Amsterdam, Neurenberg en Venetië, NG-VG-1-966.jpg',
+			shape: 'coin',
+			alt: 'Bank-portugaleser medal of 1665 by Johann Christoph Reteke: Hamburg, and the arms of the banks of Hamburg, Amsterdam, Nuremberg and Venice (Rijksmuseum)'
+		},
+		{
+			file: 'Hamburg 32 Schilling 70177.jpg',
+			shape: 'coin',
+			alt: "32 schilling coin of Hamburg, 1809, in Hamburger Courant, the city's coin money, which ran at a discount to the mark banco"
+		}
+	],
 	MTP: [
 		{
 			file: 'Malta 1 shilling note, Government of Malta (Auckland Museum 2019.62.497)',
