@@ -1029,6 +1029,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The yen replaced the ryō by name, for accounts: “On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.” Old coins were exchanged for the new by the gold and silver in each (Japanese Wikipedia, “Koban” (小判): “それぞれの含有金銀量に基づいて定められた交換比率で新貨幣と交換された”), so the app converts the ryō by the gold in its koban, not through this link.'
 	}),
+	link('X-THS', 'THB', '1902-11-27', 1, 'B', {
+		...WIKI('Thai baht', '2026-12-13'),
+		note: 'The same baht, which left pure silver: “Until 27 November 1902, the baht was fixed on a purely silver basis, with 15 grams of silver to the baht.” From then the government raised the baht with silver but not when silver fell, and put it on gold in 1908.'
+	}),
 	link('X-DEH', 'X-DEG', '1875', 1 / 1.5, 'B', {
 		...WIKI('Hamburg mark', '2026-12-13'),
 		note: 'The Hamburger Bank closed in 1875 and its accounts passed into the imperial currency: “The bank was closed in 1875 with the Reichsthaler Banco or 3 Marks Banco converted to 4.5 gold marks”, so 1½ gold marks to the mark banco.'

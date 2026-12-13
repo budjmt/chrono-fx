@@ -199,7 +199,7 @@ test.describe('time dimension (M2)', () => {
 		await trigger.click();
 		await expect(list.getByRole('option', { selected: true })).toContainText('ZMW');
 		await expect(list.getByRole('option', { selected: true })).toBeInViewport();
-		await page.getByRole('combobox', { name: 'Search currencies' }).fill('baht');
+		await page.getByRole('combobox', { name: 'Search currencies' }).fill('THB');
 		await expect(rows).toHaveCount(1);
 		await page.keyboard.press('Escape');
 		await expect(list).toHaveCount(0);

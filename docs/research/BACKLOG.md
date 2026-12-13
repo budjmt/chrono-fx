@@ -814,6 +814,8 @@ rate statistics_, 2025, each country's "Currency history"):
   pfennig; linked to the gold mark in 1875 at 1½ gold marks to the mark banco, with the Prussian thaler marked as
   the gold mark's main predecessor (commit `R-024: the Hamburg mark banco …`). The mark courant (6.88 g from 1690)
   isn't added.
+- 2026-12-13: the Siamese tical, the silver Thai baht (`X-THS`, 1238–1902; values from 1856), by its silver (Wikipedia, "Thai baht"):
+  15.16 g, or gold at 16:1, to 1873; 15 g on silver alone from 1874 to 27 November 1902 (C). 8 fueang of 8 at to 1896. Linked to `THB` at par on 27 November 1902 (commit `R-024: the silver Thai baht …`). Nothing before 1856.
 
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50

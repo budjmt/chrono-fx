@@ -282,6 +282,12 @@ export const CONTEXT: Record<
 		context:
 			'Chinese cash by the silver it fetched, in cash to the ounce (tael) of silver, at 37.301 g to the tael, taken as pure. Song (960–1249): Peng’s summary by half-century of the prices he collected, 700–800 at first and 3,000–3,300 by the late twelfth century, in cash as Song prices were written (“reduced hundreds”, probably 77 coins to the 100). Ming (1368–1638): the silver a string of standard coins fetched, from 1 ounce in 1368 to 2 in 1589, and 800 cash in Beijing in 1638. Qing: market prices by year and place, 1644–1867 (rough, D: one place or a few, each year the middle), then a figure a year for 1870–1907 (C). The Yuan, which used paper money, has none.'
 	},
+	'enwiki-thai-baht': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Thai baht by its silver before 27 November 1902: 15.16 g of silver, or of gold at 16 to 1, until the decree of 29 June 1874 put it on silver alone, then 15 g. The article dates nothing before 1856, the year of the peg to the Spanish dollar, so the app’s values start there.'
+	},
 	'enwiki-hamburg-mark': {
 		group: 'fx',
 		tier: 'B',

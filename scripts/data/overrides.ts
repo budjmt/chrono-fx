@@ -762,6 +762,22 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 			)
 		}
 	],
+	'X-THS': {
+		until: 1896,
+		system: {
+			main: 'baht',
+			units: [
+				{ name: 'fueang', plural: 'fueang', sign: 'fueang', also: ['เฟื้อง'], per: 8 },
+				{ name: 'at', plural: 'at', sign: 'at', also: ['อัฐ', 'att'], per: 8 }
+			],
+			prefixes: ['฿']
+		},
+		subdivision: '1 baht = 8 fueang = 64 at',
+		cite: wiki(
+			'Thai baht',
+			'The baht was then decimalised in 1897, before which the baht was divided into 8 fueang'
+		)
+	},
 	'X-DEH': {
 		system: {
 			main: 'marks',

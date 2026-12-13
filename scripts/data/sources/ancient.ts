@@ -436,6 +436,22 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Hamburg mark'
 	},
 	{
+		id: 'X-THS',
+		name: 'Siamese tical (silver baht)',
+		aliases: ['baht', 'tical', 'ticals', 'บาท', 'Siam', 'Siamese tical', 'fueang', 'Thailand'],
+		minorUnits: 2,
+		issuers: ['TH'],
+		region: 'asia',
+		// "Officially adopted during the Sukhothai period (1238–1438 CE)"; valued by its silver from
+		// 1856, the article's first dated standard, until it left pure silver on 27 November 1902
+		// (THAI_STANDARDS, R-024). Before 1856 the app has no value for it.
+		validFrom: 1238,
+		validTo: 1902,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Thai baht'
+	},
+	{
 		id: 'X-INM',
 		name: 'Mughal rupee',
 		aliases: [
@@ -1864,6 +1880,37 @@ const BANCO_STANDARDS: Standard[] = [
 		how: `The Hamburger Bank bought a Cologne mark of fine silver (233.856 g) for 27⅝ marks banco and sold it for 27¾: ${(COLOGNE_MARK / 27.75).toFixed(3)}–${(COLOGNE_MARK / 27.625).toFixed(3)} g of silver to the mark (derived).`,
 		cites: [BANCO_1770],
 		source: 'enwiki-hamburg-mark'
+	}
+];
+
+/** The Thai baht by its silver, 1856–1902 (R-024): 15.16 g, or gold at 16:1, to 1874; then 15 g. */
+const THAI_1856 = wiki('Thai baht', [
+	'The baht was defined as 15.16 grams (0.4874 troy oz) of silver or gold, which was exchanged at 16:1 ratio.',
+	'This was the case until the decree of June 29, 1874 which switched the Thai baht to the silver standard',
+	'The baht was pegged to the Spanish dollar from 1856 at a ฿5 to $3 ratio.'
+]);
+const THAI_1902 = wiki(
+	'Thai baht',
+	'Until 27 November 1902, the baht was fixed on a purely silver basis, with 15 grams of silver to the baht.'
+);
+const THAI_STANDARDS: Standard[] = [
+	{
+		years: [1856, 1873],
+		grams: 15.16,
+		tier: 'C',
+		how: 'The baht of 15.16 g of silver, or of gold at 16 to 1; from 1856, the first year the article dates.',
+		cites: [THAI_1856],
+		source: 'enwiki-thai-baht'
+	},
+	{
+		years: [1874, 1902],
+		grams: 15,
+		low: 15,
+		high: 15.16,
+		tier: 'C',
+		how: 'On silver alone from the decree of 29 June 1874 until 27 November 1902: 15 g of silver to the baht (15.16 g in the article’s older definition).',
+		cites: [THAI_1856, THAI_1902],
+		source: 'enwiki-thai-baht'
 	}
 ];
 
@@ -3781,6 +3828,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-DEH', hub: 'XAG', reach: REACH, anchors: anchorsOf(BANCO_STANDARDS) },
+	{ id: 'X-THS', hub: 'XAG', reach: REACH, anchors: anchorsOf(THAI_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
 	{
 		id: 'X-CNW',
@@ -3880,6 +3928,7 @@ export const ANCIENT_CITES = [
 		...KURUS_STANDARDS,
 		...MUGHAL_STANDARDS,
 		...BANCO_STANDARDS,
+		...THAI_STANDARDS,
 		...MTT_STANDARDS,
 		...CASH_STANDARDS,
 		...TAEL_STANDARDS,

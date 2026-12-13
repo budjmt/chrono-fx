@@ -936,6 +936,15 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Checking the quotes:** the Internet Archive answered 429 to the citation checker, so the saved copy of the same
   snapshot was put in `.cache/sources/texts/uoregon-denarius.txt` through `pageText`, as the checker would.
 
+### The silver Thai baht (2026-12-13, R-024)
+
+- **Siamese tical (silver baht)** (`X-THS`, 1238–1902), source `enwiki-thai-baht`: Wikipedia, "Thai baht", CC BY-SA. "The baht was
+  defined as 15.16 grams … of silver or gold, which was exchanged at 16:1 ratio" until the decree of 29 June 1874
+  put it on silver; "Until 27 November 1902 … 15 grams of silver to the baht". Values from 1856 (the article's
+  first dated standard, the peg to the Spanish dollar): 15.16 g for 1856–1873; 15 g (15–15.16) for 1874–1902;
+  tier C. The catalog's years start in the Sukhothai period, which the article gives for its adoption. 8 fueang of
+  8 at until decimalisation in 1897. Link to `THB` at par on 27 November 1902.
+
 ### The Hamburg mark banco (2026-12-13, R-024)
 
 - **Hamburg mark banco** (`X-DEH`, 1619–1875), source `enwiki-hamburg-mark`: Wikipedia, "Hamburg mark", CC BY-SA.

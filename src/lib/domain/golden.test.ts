@@ -1664,6 +1664,19 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(l).toMatchObject({ date: '1835-09-01', informational: true });
 	});
 
+	it('weighs the Thai baht by its silver to 1902, and joins it to THB (R-024)', () => {
+		const grams = (year: number) => amount(run(1, 'X-THS', year, 'XAG', year, 'cti')) * OZ;
+		near(grams(1860), 15.16, 1e-5);
+		near(grams(1890), 15, 1e-5);
+		expect(run(1, 'X-THS', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'C' });
+		// Nothing before 1856, the article's first dated standard.
+		expect(run(1, 'X-THS', 1800, 'XAG', 1800, 'cti').ok).toBe(false);
+		expect(history.lineage.find((x) => x.from === 'X-THS' && x.to === 'THB')).toMatchObject({
+			date: '1902-11-27',
+			ratio: 1
+		});
+	});
+
 	it('weighs the Hamburg mark banco by the bank’s silver, and joins it to the gold mark at 1½ (R-024)', () => {
 		const grams = (year: number) => amount(run(1, 'X-DEH', year, 'XAG', year, 'cti')) * OZ;
 		// From 1770: a Cologne mark of 233.856 g bought at 27⅝ marks banco, sold at 27¾.
