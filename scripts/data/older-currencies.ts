@@ -23,6 +23,8 @@ interface Successor {
 	note?: string;
 	/** The main line, where the currency has several successors. */
 	primarySuccessor?: true;
+	/** The successor's main predecessor, where it has several. */
+	primary?: true;
 }
 
 interface OlderCurrency {
@@ -175,7 +177,10 @@ export const OLDER: OlderCurrency[] = [
 			quote:
 				'the Vereinsthaler was the standard unit of account, divided into 30 Silbergroschen, each of 12 Pfennig'
 		},
-		successors: [{ to: 'X-DEG', date: '1873-07-09', ratio: 1 / 3, article: 'Vereinsthaler' }]
+		successors: [
+			// The gold mark's main predecessor; Hamburg's mark banco joined it in 1875.
+			{ to: 'X-DEG', date: '1873-07-09', ratio: 1 / 3, article: 'Vereinsthaler', primary: true }
+		]
 	},
 	{
 		// The unit is older; the catalog starts it with the first notes in rigsdaler, 1713. Its rates

@@ -282,6 +282,12 @@ export const CONTEXT: Record<
 		context:
 			'Chinese cash by the silver it fetched, in cash to the ounce (tael) of silver, at 37.301 g to the tael, taken as pure. Song (960–1249): Peng’s summary by half-century of the prices he collected, 700–800 at first and 3,000–3,300 by the late twelfth century, in cash as Song prices were written (“reduced hundreds”, probably 77 coins to the 100). Ming (1368–1638): the silver a string of standard coins fetched, from 1 ounce in 1368 to 2 in 1589, and 800 cash in Beijing in 1638. Qing: market prices by year and place, 1644–1867 (rough, D: one place or a few, each year the middle), then a figure a year for 1870–1907 (C). The Yuan, which used paper money, has none.'
 	},
+	'enwiki-hamburg-mark': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Hamburg mark banco by its silver: from 1770 the Hamburger Bank’s own prices for fine silver, 27⅝ marks banco to the Cologne mark (233.856 g) when buying and 27¾ when selling, so 8.43–8.47 g to the mark (B). Before 1770, a third of the Amsterdam rijksdaalder of 25.4 g that the article says prevailed (C).'
+	},
 	'thurston-1890': {
 		group: 'fx',
 		tier: 'C',

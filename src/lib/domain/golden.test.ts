@@ -1664,6 +1664,22 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(l).toMatchObject({ date: '1835-09-01', informational: true });
 	});
 
+	it('weighs the Hamburg mark banco by the bank’s silver, and joins it to the gold mark at 1½ (R-024)', () => {
+		const grams = (year: number) => amount(run(1, 'X-DEH', year, 'XAG', year, 'cti')) * OZ;
+		// From 1770: a Cologne mark of 233.856 g bought at 27⅝ marks banco, sold at 27¾.
+		near(grams(1800), (233.856 / 27.625 + 233.856 / 27.75) / 2, 1e-6);
+		expect(run(1, 'X-DEH', 1800, 'XAG', 1800, 'cti')).toMatchObject({ tier: 'B' });
+		// Before: a third of the 25.4 g rijksdaalder.
+		near(grams(1700), 25.4 / 3, 1e-6);
+		expect(run(1, 'X-DEH', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'C' });
+		const l = history.lineage.find((x) => x.from === 'X-DEH' && x.to === 'X-DEG')!;
+		expect(l).toMatchObject({ date: '1875' });
+		near(l.ratio, 2 / 3, 1e-9);
+		expect(history.lineage.find((x) => x.from === 'X-DET' && x.to === 'X-DEG')).toMatchObject({
+			primary: true
+		});
+	});
+
 	it('converts the pound Scots at 12 to sterling from 1603, 5 in 1560, 4 under James III (R-040)', () => {
 		const scots = (year: number) => 1 / amount(run(1, 'X-GBS', year, 'GBP', year, 'cti'));
 		near(scots(1603), 12, 1e-4);

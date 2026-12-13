@@ -808,6 +808,12 @@ rate statistics_, 2025, each country's "Currency history"):
   1739–1798 (Cheung, _The Price of Rice_, 2008, table 4.1, p. 156; WWU's free PDF), D, 1789–91 filled between their
   neighbours (D, noted); a run of its own, broken at 1857 (commit `R-024: the Qing silver tael …`). Not linked to the
   Shanghai tael, a different unit of account; both convert through silver.
+- 2026-12-13: the Hamburg mark banco (`X-DEH`, 1619–1875), the Hamburger Bank's money of account, by its silver
+  (Wikipedia, "Hamburg mark"): from 1770 the bank's buying and selling prices for the Cologne mark of fine silver,
+  27⅝ and 27¾ marks banco, 8.43–8.47 g (B); before, a third of the 25.4 g rijksdaalder (C). 16 schilling of 12
+  pfennig; linked to the gold mark in 1875 at 1½ gold marks to the mark banco, with the Prussian thaler marked as
+  the gold mark's main predecessor (commit `R-024: the Hamburg mark banco …`). The mark courant (6.88 g from 1690)
+  isn't added.
 
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50

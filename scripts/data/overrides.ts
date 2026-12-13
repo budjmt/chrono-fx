@@ -762,6 +762,18 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 			)
 		}
 	],
+	'X-DEH': {
+		system: {
+			main: 'marks',
+			units: [
+				{ name: 'schilling', plural: 'schilling', sign: 'ß', also: ['schillings', 's'], per: 16 },
+				{ name: 'pfennig', plural: 'pfennig', sign: 'pf', also: ['pfennige', 'pfennigs'], per: 12 }
+			],
+			prefixes: ['M. Bco.', 'Mk Bco', 'mk bco', 'M.B.', 'mk']
+		},
+		subdivision: '1 mark banco = 16 schilling = 192 pfennig',
+		cite: wiki('Hamburg mark', 'Each mark was divided into 16 schilling, each of 12 pfennig.')
+	},
 	'X-DKR': {
 		system: {
 			main: 'rigsdaler',

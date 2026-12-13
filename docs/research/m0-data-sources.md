@@ -936,6 +936,15 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Checking the quotes:** the Internet Archive answered 429 to the citation checker, so the saved copy of the same
   snapshot was put in `.cache/sources/texts/uoregon-denarius.txt` through `pageText`, as the checker would.
 
+### The Hamburg mark banco (2026-12-13, R-024)
+
+- **Hamburg mark banco** (`X-DEH`, 1619–1875), source `enwiki-hamburg-mark`: Wikipedia, "Hamburg mark", CC BY-SA.
+  From 1770 the Hamburger Bank bought a Cologne mark of fine silver (233.856 g) for 27⅝ marks banco and sold it
+  for 27¾: **derived** 8.427–8.465 g to the mark, the middle used, tier B. 1619–1769: a third of the Reichsthaler
+  banco, held to the Bank of Amsterdam's rijksdaalder of 25.4 g, which the article says "prevailed for the next two
+  centuries": 8.47 g (**derived**), tier C. Sub-units from the same article: 16 schilling of 12 pfennig. Link to the
+  gold mark (`X-DEG`) in 1875: 3 marks banco to 4.5 gold marks.
+
 ### The Mughal rupee (2026-12-11, R-042)
 
 - **Mughal rupee** (`X-INM`, 1540–1835), source `haider-2024`: Haider, "Money and the Monetary Economy in the

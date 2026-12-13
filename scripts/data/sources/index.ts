@@ -1852,6 +1852,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
 		}
 	},
+	'enwiki-hamburg-mark': {
+		id: 'enwiki-hamburg-mark',
+		name: 'Wikipedia — Hamburg mark (the mark banco’s silver, 1619–1875)',
+		url: 'https://en.wikipedia.org/wiki/Hamburg_mark',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Hamburg mark',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Hamburg_mark',
+			retrieved: '2026-12-13'
+		}
+	},
 	'thurston-1890': {
 		id: 'thurston-1890',
 		name: 'Thurston, History of the Coinage of the Territories of the East India Company (1890): the Bombay and Madras rupees, pp. 43, 45',

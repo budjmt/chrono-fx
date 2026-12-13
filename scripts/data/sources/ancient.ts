@@ -412,6 +412,30 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Maria Theresa thaler'
 	},
 	{
+		id: 'X-DEH',
+		name: 'Hamburg mark banco',
+		aliases: [
+			'mark banco',
+			'Mark Banco',
+			'Hamburg mark',
+			'Reichsthaler banco',
+			'Hamburger Bank',
+			'Hamburg',
+			'Lübeck',
+			'Germany'
+		],
+		minorUnits: 2,
+		issuers: ['DE'],
+		region: 'europe',
+		// The Hamburger Bank's money of account, from its founding in 1619 to its closing in 1875, by
+		// the silver the bank gave and took for it (BANCO_STANDARDS, R-024).
+		validFrom: 1619,
+		validTo: 1875,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Hamburg mark'
+	},
+	{
 		id: 'X-INM',
 		name: 'Mughal rupee',
 		aliases: [
@@ -1805,6 +1829,44 @@ const ACT_XVII_1835 = book('thurston-1890', 66, [
 	'shall be 180 grains troy',
 	'or 165 grains of pure silver'
 ]);
+/**
+ * The Hamburg mark banco by its silver (R-024): a third of a Reichsthaler banco, held to the Bank
+ * of Amsterdam's rijksdaalder of 25.4 g until 1770, and from 1770 by the Hamburger Bank's own
+ * prices for the Cologne mark of fine silver (233.856 g): bought at 27⅝ marks banco, sold at 27¾.
+ */
+const HAMBURG = 'Hamburg mark';
+const BANCO_1619 = wiki(HAMBURG, [
+	'The Hamburg Mark Banco was a form of bank money created by the Hamburger Bank in 1619',
+	'which was equal to 3 Hamburg Marks Banco',
+	"the Bank of Amsterdam's lower standard  for the Dutch rijksdaalder of 25.4 g prevailed for the next two centuries"
+]);
+const BANCO_1770 = wiki(HAMBURG, [
+	'From 1770 the Hamburger Bank accepted bullion and coin, buying one Cologne mark of fine silver for 275⁄8 marks banco',
+	'and selling it for 273⁄4 marks',
+	'1⁄9th a Cologne mark, or 233.856 g'
+]);
+const COLOGNE_MARK = 233.856;
+const BANCO_STANDARDS: Standard[] = [
+	{
+		years: [1619, 1769],
+		grams: 25.4 / 3,
+		tier: 'C',
+		how: `A third of the Reichsthaler banco, held to the Bank of Amsterdam’s rijksdaalder of 25.4 g: ${(25.4 / 3).toFixed(2)} g of silver (derived).`,
+		cites: [BANCO_1619],
+		source: 'enwiki-hamburg-mark'
+	},
+	{
+		years: [1770, 1875],
+		grams: (COLOGNE_MARK / 27.625 + COLOGNE_MARK / 27.75) / 2,
+		low: COLOGNE_MARK / 27.75,
+		high: COLOGNE_MARK / 27.625,
+		tier: 'B',
+		how: `The Hamburger Bank bought a Cologne mark of fine silver (233.856 g) for 27⅝ marks banco and sold it for 27¾: ${(COLOGNE_MARK / 27.75).toFixed(3)}–${(COLOGNE_MARK / 27.625).toFixed(3)} g of silver to the mark (derived).`,
+		cites: [BANCO_1770],
+		source: 'enwiki-hamburg-mark'
+	}
+];
+
 const MUGHAL_GRAMS = 11.54;
 /** The Company's rupees struck in the emperor's name before 1835, by Thurston (R-042). */
 const GRAIN_G = 0.06479891;
@@ -3718,6 +3780,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-SER', hub: 'GBP', reach: REACH, anchors: [] },
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
+	{ id: 'X-DEH', hub: 'XAG', reach: REACH, anchors: anchorsOf(BANCO_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
 	{
 		id: 'X-CNW',
@@ -3816,6 +3879,7 @@ export const ANCIENT_CITES = [
 		...AKCE_STANDARDS,
 		...KURUS_STANDARDS,
 		...MUGHAL_STANDARDS,
+		...BANCO_STANDARDS,
 		...MTT_STANDARDS,
 		...CASH_STANDARDS,
 		...TAEL_STANDARDS,
