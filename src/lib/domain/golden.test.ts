@@ -1646,7 +1646,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(tier(1896)).toMatchObject({ tier: 'C' });
 	});
 
-	it('weighs the Mughal rupee by its silver, 1540–1661, and links it to the Company’s rupee (R-042)', () => {
+	it('weighs the Mughal rupee by its silver, 1540–1661 and 1800–1835, and links it to the Company’s rupee (R-042)', () => {
 		const grams = (year: number) => amount(run(1, 'X-INM', year, 'XAG', year, 'cti')) * OZ;
 		// 178 grains (11.54 g) at 98.8%, the average of ten assays of 1569–1661.
 		near(grams(1600), 11.54 * 0.988, 1e-3);
@@ -1656,6 +1656,10 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-INM', 1545, 'XAG', 1545, 'cti')).toMatchObject({ tier: 'D' });
 		// Its fineness fell in the 18th century by an amount not given: no value.
 		expect(run(1, 'X-INM', 1780, 'XAG', 1780, 'cti').ok).toBe(false);
+		// The Company's rupees from 1800 (Thurston): Bombay's 164.74 grains pure, then Madras's 166½ too.
+		near(grams(1805), 164.74 * 0.06479891, 1e-6);
+		near(grams(1820), ((164.74 + 166.5) / 2) * 0.06479891, 1e-6);
+		expect(run(1, 'X-INM', 1820, 'XAG', 1820, 'cti')).toMatchObject({ tier: 'C' });
 		const l = history.lineage.find((x) => x.from === 'X-INM' && x.to === 'INR')!;
 		expect(l).toMatchObject({ date: '1835-09-01', informational: true });
 	});

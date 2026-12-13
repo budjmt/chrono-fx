@@ -1806,6 +1806,19 @@ const ACT_XVII_1835 = book('thurston-1890', 66, [
 	'or 165 grains of pure silver'
 ]);
 const MUGHAL_GRAMS = 11.54;
+/** The Company's rupees struck in the emperor's name before 1835, by Thurston (R-042). */
+const GRAIN_G = 0.06479891;
+const BOMBAY_1800 = book('thurston-1890', 43, [
+	'Surat rupee of the Moghul Emperor was adopted as the currency of the Bombay Presidency',
+	'it became fixed at 179 grains’ weight'
+]);
+const MADRAS_1812 = book(
+	'thurston-1890',
+	45,
+	'The rupee shall weigh 180 grains English troy weight'
+);
+const BOMBAY_G = 164.74 * GRAIN_G;
+const MADRAS_G = 166.5 * GRAIN_G;
 const MUGHAL_STANDARDS: Standard[] = [
 	{
 		years: [1540, 1568],
@@ -1826,6 +1839,24 @@ const MUGHAL_STANDARDS: Standard[] = [
 		how: `A rupee of 178 grains (11.54 g) at 98.8% silver, the average of ten assayed rupees of 1569–1661 (97.9–99.2%): ${(MUGHAL_GRAMS * 0.988).toFixed(2)} g of silver (derived), between ${(MUGHAL_GRAMS * 0.979).toFixed(2)} and ${(MUGHAL_GRAMS * 0.992).toFixed(2)} g.`,
 		cites: [HAIDER_WEIGHT, HAIDER_ASSAYS],
 		source: 'haider-2024'
+	},
+	{
+		years: [1800, 1811],
+		grams: BOMBAY_G,
+		tier: 'C',
+		how: `The Surat rupee, struck at Bombay from 1800 at 179 grains, 164.74 of them pure (read from the page image; the text layer drops the point): ${BOMBAY_G.toFixed(2)} g of silver (derived). Bengal’s sicca and the other presidencies’ rupees differed by a few per cent.`,
+		cites: [BOMBAY_1800],
+		source: 'thurston-1890'
+	},
+	{
+		years: [1812, 1835],
+		grams: (BOMBAY_G + MADRAS_G) / 2,
+		low: BOMBAY_G,
+		high: MADRAS_G,
+		tier: 'C',
+		how: `Between Bombay’s rupee of 164.74 grains of pure silver (from 1800) and Madras’s of 166½ (from 1812; both read from the page images): ${BOMBAY_G.toFixed(2)}–${MADRAS_G.toFixed(2)} g of silver (derived). The Company’s rupee of 1835 has 165.`,
+		cites: [BOMBAY_1800, MADRAS_1812, ACT_XVII_1835],
+		source: 'thurston-1890'
 	}
 ];
 

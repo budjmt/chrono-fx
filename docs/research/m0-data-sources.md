@@ -948,6 +948,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - A link to `INR` on 1 September 1835, for reading only: Act XVII of 1835 as quoted by Thurston, _History of the
   Coinage of the Territories of the East India Company_ (1890), p. 66 (Internet Archive
   `india.history.resource.89602`, page image read): 180 grains troy, 165 of them pure silver.
+- **The Company's rupees, 1800–1835 (2026-12-13)**, source `thurston-1890`: Thurston p. 43, the Surat rupee struck at
+  Bombay from 1800, "179 grains' weight, 164·74 pure"; p. 45, Madras's rupee of 1812, 180 grains with 166½ pure
+  (both read from the page images; the text layer drops the point and the half). **Derived:** 10.67 g of silver
+  for 1800–1811; for 1812–1835 the middle of the two, 10.73 g (10.67–10.79), both tier C. Bengal's sicca rupee
+  isn't given in Thurston by weight. 1662–1799 stay without a value.
 
 ### The pound Scots (2026-12-11, R-040)
 

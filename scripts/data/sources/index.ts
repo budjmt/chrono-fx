@@ -1852,6 +1852,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
 		}
 	},
+	'thurston-1890': {
+		id: 'thurston-1890',
+		name: 'Thurston, History of the Coinage of the Territories of the East India Company (1890): the Bombay and Madras rupees, pp. 43, 45',
+		url: 'https://archive.org/details/india.history.resource.89602',
+		license: 'Public domain (1890)',
+		ref: {
+			type: 'book',
+			author: 'Thurston, E.',
+			date: '1890',
+			title:
+				'History of the Coinage of the Territories of the East India Company in the Indian Peninsula',
+			detail: 'pp. 43, 45, 66',
+			publisher: 'Government Press, Madras',
+			url: 'https://archive.org/details/india.history.resource.89602'
+		}
+	},
 	'haider-2024': {
 		id: 'haider-2024',
 		name: 'Haider, “Money and the Monetary Economy in the Ā’īn-i Akbarī” (2024): the rupee’s weight, p. 56, and ten assays, table 5 p. 50',

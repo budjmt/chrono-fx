@@ -282,11 +282,17 @@ export const CONTEXT: Record<
 		context:
 			'Chinese cash by the silver it fetched, in cash to the ounce (tael) of silver, at 37.301 g to the tael, taken as pure. Song (960–1249): Peng’s summary by half-century of the prices he collected, 700–800 at first and 3,000–3,300 by the late twelfth century, in cash as Song prices were written (“reduced hundreds”, probably 77 coins to the 100). Ming (1368–1638): the silver a string of standard coins fetched, from 1 ounce in 1368 to 2 in 1589, and 800 cash in Beijing in 1638. Qing: market prices by year and place, 1644–1867 (rough, D: one place or a few, each year the middle), then a figure a year for 1870–1907 (C). The Yuan, which used paper money, has none.'
 	},
+	'thurston-1890': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The rupee in the East India Company’s territories before 1835, by its silver: Bombay’s, the Surat rupee struck from 1800 at 164.74 grains pure, and Madras’s from 1812 at 166½, against 165 in the Company’s rupee of 1835. Bengal’s sicca and the native mints’ rupees differed, so C.'
+	},
 	'haider-2024': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Mughal rupee by its silver: 178 grains (11.54 g), and the British Museum’s assays of ten rupees of 1569–1661 from Agra, Lahore, Ahmadabad and Surat, 97.9–99.2% silver, 98.8% on average, so 11.40 g of silver (derived). Sher Shah’s rupee of 1540 had the same weight but no assay here (D). The fineness fell in the eighteenth century, by how much the source doesn’t say, so the app gives no value after 1661.'
+			'The Mughal rupee by its silver: 178 grains (11.54 g), and the British Museum’s assays of ten rupees of 1569–1661 from Agra, Lahore, Ahmadabad and Surat, 97.9–99.2% silver, 98.8% on average, so 11.40 g of silver (derived). Sher Shah’s rupee of 1540 had the same weight but no assay here (D). The fineness fell in the eighteenth century, by how much the source doesn’t say, so the app gives no value from 1662 until the Company’s rupees of 1800 (Thurston).'
 	},
 	'enwiki-pound-scots': {
 		group: 'fx',
