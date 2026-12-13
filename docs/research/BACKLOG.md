@@ -1818,6 +1818,17 @@ P2 · Suited to: Deep Research · Origin: R-071
   - The same article gives the livre in gold on four dates in 1720 alone (0.249 g on 1 January, 0.199 g on 1
     July, 0.166 g on 30 July, 0.124 g on 16 September): a yearly value for 1720 would hide a halving.
   - The louis d'or of 1703–08 (15 livres) still has no clean printed source.
+- **Decided by the user 2026-12-13 and integrated** (commit `R-073: …`): the louis d'or for 1700–1739 from Wailly
+  (1857), whose gold table (pp. 82–90, PDF pp. 90–98; the book is already cited for the livre's silver) gives the
+  louis's legal value at every decree from 1693 to 1793. The app takes the value in force on 1 July for the newest
+  louis then current: tier B where it held all year, C where it changed within the year (1701, 1714, 1715, 1719,
+  1723, 1724), D for 1720 (31 to 72 livres within the year). This replaces the French table's Law-year points and
+  fills 1703–15; 1709 moves to B. 1726: the louis aux deux écussons was 20 livres in January and 24 from 26 May 1726,
+  so the 24 from 1726 now rests on Wailly at B. The rows were read from the page images (the text layer garbles the
+  figures, so each cite pins its page by a coin's name) and are transcribed in
+  [R-073-louis-ecu/data/wailly-louis-1693-1793.csv](investigations/R-073-louis-ecu/data/wailly-louis-1693-1793.csv).
+  1693–99 stay at Shaw's 13; Wailly has 14 from 1 October 1693 (in the basis).
+- **Still open:** the écu for 1703–1725, from Wailly's silver tables.
 
 <a id="r-074"></a>
 

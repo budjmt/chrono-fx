@@ -23,7 +23,8 @@ const D = 1 / 240;
 const lsd = (l: number, s = 0, d = 0) => l + s / 20 + d / 240;
 
 /** The louis d'or's legal value in livres, after Antonetti (2001): French Wikipedia's table. */
-const LOUIS_TABLE = (row: string) => doc('frwiki-louis', ['Cours légal (en livres tournois)', row]);
+/** Wailly's table of the gold coins' legal values, decree by decree (1857, pp. 82–90). */
+const WAILLY_LOUIS = (page: number, coin: string) => book('wailly-1857', page, coin);
 /**
  * The louis of 1726 by its gold: 30 to the marc (8.16 g) at 22 carats, as the 1783 ordinance still
  * had it, checked with the value derived from the livre's gold (LOUIS_1726).
@@ -315,68 +316,204 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 				},
 				{
 					from: 1693,
-					to: 1702,
+					to: 1699,
 					value: 13,
 					tier: 'B',
-					basis: 'its value at the recoinage of 1693',
+					basis: 'its value at the recoinage of 1693 (Wailly’s table has 14 from 1 October 1693)',
 					cite: book(
 						'shaw-1895',
 						168,
 						'The new species of 1693 were issued at 13 livres and 3 livres 8 sols, respectively.'
 					)
 				},
+				// 1700–1739: Wailly's table of the decrees (pp. 82–90), the value in force on 1 July for the
+				// newest louis then current (the user's choice, 2026-12-13). Tier C where it changed within the
+				// year, D for 1720. The cite pins the page by a coin's name; the figures were read from the page
+				// images (docs/research/investigations/R-073-louis-ecu/data/).
+				{
+					from: 1700,
+					to: 1700,
+					value: 13,
+					tier: 'B',
+					basis: 'its value from 1 June 1700 (13 l. 15 s. in January)',
+					cite: WAILLY_LOUIS(82, 'Louis de 1701 et de 1693.')
+				},
+				{
+					from: 1701,
+					to: 1701,
+					value: 12,
+					tier: 'C',
+					basis:
+						'its value from 1 July 1701; 12 l. 15 s. in January, and the new louis of October 1701 at 14',
+					cite: WAILLY_LOUIS(82, 'Louis de 1701 et de 1693.')
+				},
+				{
+					from: 1702,
+					to: 1702,
+					value: 14,
+					tier: 'B',
+					basis:
+						'the louis of 1701 at its issue in October 1701 (13 l. 15 s. from 1 September 1702)',
+					cite: WAILLY_LOUIS(82, 'Louis de 1701 et de 1693.')
+				},
+				{
+					from: 1703,
+					to: 1703,
+					value: lsd(13, 10),
+					tier: 'B',
+					basis: 'its value from 1 January 1703 (13 l. 5 s. from August, 13 from October)',
+					cite: WAILLY_LOUIS(82, 'Louis de 1701 et de 1693.')
+				},
+				{
+					from: 1704,
+					to: 1704,
+					value: 15,
+					tier: 'B',
+					basis: 'the new louis of May 1704 (the old louis of 1701 and 1693 at 12 l. 10 s. to 13)',
+					cite: WAILLY_LOUIS(82, 'Louis de 1701 et de 1693.')
+				},
+				{
+					from: 1705,
+					to: 1705,
+					value: lsd(14, 10),
+					tier: 'B',
+					basis:
+						'its value from 1 July 1705 (14 l. 15 s. from February, 14 l. 5 s. from September)',
+					cite: WAILLY_LOUIS(84, 'Louis de 1704. 1701, 1693')
+				},
+				{
+					from: 1706,
+					to: 1706,
+					value: lsd(13, 10),
+					tier: 'B',
+					basis: 'its value from 1 July 1706 (14 in January, 13 l. 15 s. from March)',
+					cite: WAILLY_LOUIS(84, 'Louis de 1704. 1701, 1693')
+				},
+				{
+					from: 1707,
+					to: 1707,
+					value: lsd(13, 5),
+					tier: 'B',
+					basis: 'its value from 1 January 1707',
+					cite: WAILLY_LOUIS(84, 'Louis de 1704. 1701, 1693')
+				},
+				{
+					from: 1708,
+					to: 1708,
+					value: 13,
+					tier: 'B',
+					basis: 'its value from 1 March 1708',
+					cite: WAILLY_LOUIS(84, 'Louis de 1704. 1701, 1693')
+				},
 				{
 					from: 1709,
-					to: 1709,
+					to: 1713,
 					value: 20,
-					tier: 'C',
-					basis: 'its value by the edict of May 1709 (French Wikipedia’s table: 19)',
-					cite: book(
-						'shaw-1895',
-						168,
-						'In that same year, however, their issue value was raised to 20 livres and 5 livres.'
-					)
+					tier: 'B',
+					basis: 'the louis aux huit L at its issue in May 1709 (19 l. 10 s. from 1 December 1713)',
+					cite: WAILLY_LOUIS(84, 'Louis aux huit L.')
 				},
-				// John Law's years: the table's points, each held to the next (the user's choice,
-				// 2026-12-11), though the louis was cried at other values within these years.
+				{
+					from: 1714,
+					to: 1714,
+					value: 18,
+					tier: 'C',
+					basis:
+						'its value from 1 June 1714; lowered step by step from 19 l. 10 s. in February to 16 in December',
+					cite: WAILLY_LOUIS(84, 'Louis aux huit L.')
+				},
+				{
+					from: 1715,
+					to: 1715,
+					value: lsd(14, 10),
+					tier: 'C',
+					basis:
+						'its value from 1 June 1715; lowered from 15 l. 10 s. in February to 14 in September, and a new louis at 20 in December',
+					cite: WAILLY_LOUIS(84, 'Louis aux huit L.')
+				},
 				{
 					from: 1716,
+					to: 1716,
+					value: 20,
+					tier: 'B',
+					basis:
+						'the louis aux deux bâtons royaux, issued in December 1715 (the louis de Noailles at 30 from November 1716)',
+					cite: WAILLY_LOUIS(84, 'Louis aux huit L.')
+				},
+				{
+					from: 1717,
 					to: 1717,
-					value: 29,
-					tier: 'D',
-					basis: 'its value in 1716 under Law’s system; it changed often within these years',
-					cite: LOUIS_TABLE('1716 40 6,12 29')
+					value: 30,
+					tier: 'B',
+					basis: 'the louis de Noailles, issued in November 1716',
+					cite: WAILLY_LOUIS(84, 'Louis aux huit L.')
 				},
 				{
 					from: 1718,
-					to: 1722,
-					value: 52,
+					to: 1718,
+					value: 36,
+					tier: 'B',
+					basis: 'the louis à la croix de Malte, issued in May 1718',
+					cite: WAILLY_LOUIS(86, 'Louis à la croix de Malte')
+				},
+				{
+					from: 1719,
+					to: 1719,
+					value: 35,
+					tier: 'C',
+					basis: 'its value from 7 May 1719; 36 at the start of the year, 32 from 8 December',
+					cite: WAILLY_LOUIS(86, 'Louis à la croix de Malte')
+				},
+				{
+					from: 1720,
+					to: 1720,
+					value: 45,
 					tier: 'D',
 					basis:
-						'its value in 1718; in 1720 alone the livre’s gold went from 0.249 g to 0.124 g, so the louis was cried at many values',
-					cite: LOUIS_TABLE('1718 25 9,79 52')
+						'its value from 1 July 1720; under Law’s system it was cried at between 31 and 72 livres within the year',
+					cite: WAILLY_LOUIS(86, 'Louis à la croix de Malte')
+				},
+				{
+					from: 1721,
+					to: 1722,
+					value: 45,
+					tier: 'B',
+					basis: 'the louis aux deux L, from 1 December 1720',
+					cite: WAILLY_LOUIS(88, "Louis d'or aux deux L")
 				},
 				{
 					from: 1723,
-					to: 1725,
-					value: 26,
-					tier: 'D',
-					basis: 'its value at the reformation of 1723 (French Wikipedia’s mirliton article: 27)',
-					cite: LOUIS_TABLE('1723 37 ½ 6,53 26')
+					to: 1723,
+					value: 45,
+					tier: 'C',
+					basis:
+						'the louis aux deux L until July 1723 (44 from 21 July); the new louis mirliton at 27 from August',
+					cite: WAILLY_LOUIS(88, "Louis d'or aux deux L")
 				},
-				// English Wikipedia and Shaw give 20 livres to 1740, French Wikipedia's table 23; the livre's
-				// gold makes the 1726 coin 24, as the écu's 6 livres does (the user's choice, 2026-12-11).
+				{
+					from: 1724,
+					to: 1724,
+					value: 20,
+					tier: 'C',
+					basis: 'the louis mirliton from 27 March 1724; 24 from February, 16 from 22 September',
+					cite: WAILLY_LOUIS(88, 'Louis dits Mirlitons')
+				},
+				{
+					from: 1725,
+					to: 1725,
+					value: 16,
+					tier: 'B',
+					basis: 'the louis mirliton from 22 September 1724',
+					cite: WAILLY_LOUIS(88, 'Louis dits Mirlitons')
+				},
 				{
 					from: 1726,
 					to: 1739,
 					value: 24,
-					tier: 'C',
+					tier: 'B',
 					basis:
-						'derived: the 1726 louis, 8.16 g of 22-carat gold, at the livre’s 0.312 g of gold (8.16 × 22/24 ÷ 0.312 = 23.97)',
-					cite: doc('frwiki-livre', [
-						'Période de stabilité : 1 lt = 0,312 g d’or pur.',
-						'1726-1785'
-					])
+						'the louis aux deux écussons from 26 May 1726 (20 at its issue in January); still 24 in 1741, 1774 and 1785',
+					cite: WAILLY_LOUIS(90, 'Louis aux deux écussons')
 				},
 				{
 					from: 1740,
