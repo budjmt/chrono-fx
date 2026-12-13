@@ -51,7 +51,7 @@ Vietnamese đồng of 1978–1985, the Maltese pound (the files are a stamp,
 a specimen of 1886 and euro notes) and the Gambian pound (the only coin photo is copied from a
 dealer's site). The British West Indies dollar, Latvian ruble of 1992, Guinean franc, Qatar and
 Dubai riyal, Macedonian denar, Cuban convertible peso, the three Angolan kwanzas, Uruguayan peso,
-Angolan angolar, Bahamian pound and Argentine peso of 1983–1985 come from outside Commons (below).
+Angolan angolar, Bahamian pound, Argentine peso of 1983–1985 and Malawian pound come from outside Commons (below).
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
@@ -103,6 +103,8 @@ was read, since a collection's own site may refuse automated requests.
 | New zaïre | 100 nouveaux zaïres, 1993, and 50, 1994 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
 | Current currencies, gallery only | Egypt 5 piastres (Andersannipal, public domain mark); Iceland 1,000 krónur (James Cridland); Poland 50 and 100 złotych (Olgierd Pstrykotwórca); China 1 yuan (nayukim); Iraq 25 dinars (D-Stanley); Nigeria 5 naira (Shardayyy), all CC BY 2.0; Vanuatu 1,000 vatu (meccanohig) and Pakistan 2 rupees (rchughtai), CC BY-NC-SA 2.0 (**NC**) | as listed | Flickr. Belarus 10 rubles, Chile 20,000 pesos and Myanmar 1,000 kyats are Commons files. |
 | Estonian kroon of 1928–1940 | 100 krooni, 1935, and 5 krooni, 1929 (Flickr: tm-tm) | CC BY-SA 2.0 | Flickr. |
+| Malawian pound | Florin, 1964, both sides (Internet Archive: Valley of Coins, a collector's own photos) | CC BY-NC 4.0 (**NC**) | The item's page on the Internet Archive. |
+| Rhodesia and Nyasaland pound | Half crown, 1955, and penny, 1956 (Internet Archive: Valley of Coins) | CC BY-NC 4.0 (**NC**) | The item's page on the Internet Archive. |
 | European Currency Unit | France 100 francs / 15 écus, 1990; Gibraltar 35 ecus, 1992; Netherlands 10 ecu, 1995 (Flickr: Numismatic Coins & History, a dealer that licenses its own photos) | CC BY-NC-ND 2.0 (**NC**, ND: shown whole) | Flickr. |
 | European Currency Unit | Ireland 10 ECU, 1990 (Flickr: arseni.mourzenko) | CC BY-NC 2.0 (**NC**) | Flickr. |
 | European Currency Unit | Private tokens "ECU 1993" and "Europa III" (Flickr: Leo Reynolds); 10 ECU specimen note, 1992 (Flickr: Vintage Printery) | CC BY-NC-SA 2.0 (**NC**) | Flickr. |
@@ -129,6 +131,22 @@ Searched on 2026-12-12, outside Commons, for the currencies still without a pict
   Maldivian rupee, the Croatian and Bosnian dinars, the đồngs of 1975–1985, or the Malian and
   Monégasque francs.
 - **Europeana** (demonstration key): the Latvian ruble.
+- **Second outside sweep** (2026-12-13), for the Samoan, Tongan, Maltese, Malawian and Gambian
+  pounds, the Algerian new franc, the Maldivian rupee, the Croatian and Bosnian dinars, the đồngs
+  of 1975–1985, and the Malian and Monégasque francs, the Andorran peseta and the Mozambican escudo:
+  - **Internet Archive** (advanced search, no key; `licenseurl` gives the licence): the Malawi
+    florin of 1964 and Rhodesia and Nyasaland coins, from Valley of Coins (collection
+    `valley-of-coins`, about 2,260 coins, CC BY-NC 4.0). It has nothing else for these currencies.
+    Its Vietnamese notes of 1985 are of the new đồng and carry no licence. "The Endlos Museum" is a
+    mass re-upload of other people's pictures under one licence, so not used.
+  - **Openverse by source** (Museums Victoria, Europeana, DigitaltMuseum, the Finnish Heritage
+    Agency): nothing for these years. Openverse holds only part of Museums Victoria.
+  - **Europeana API**: mostly stamps. Technoseum (Mannheim) has CC0 banknotes and coins, but only
+    Vietnamese notes of 1964 and 1971 and Algerian coins of before 1960 or after 1964.
+  - **Commons**, the Berlin Münzkabinett upload: only coins of 2009 and later for these countries.
+  - **Not reachable**: the British Museum's collection (CC BY-NC-SA images), Museums Victoria's API
+    and Auckland Museum's API sit behind bot checks, which were not got round. DigitaltMuseum's
+    "demo" key no longer works; a key of its own would be needed.
 - **Smithsonian Open Access** (api.data.gov key): the National Numismatic Collection has records for
   most of these (a Gambian pound note of about 1965, Gambian coins of 1966, Tongan pa'anga), but none
   has a picture online. Filter with `online_visual_material:true`; `online_media_type:Images` does

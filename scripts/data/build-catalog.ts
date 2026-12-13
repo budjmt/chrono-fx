@@ -867,7 +867,7 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 				ref: {
 					type: 'webpage',
 					author:
-						'Museums Victoria; the American Numismatic Society (MANTIS); Estonian museums (MuIS); Flickr photographers',
+						'Museums Victoria; the American Numismatic Society (MANTIS); Estonian museums (MuIS); Flickr photographers; collectors on the Internet Archive',
 					title: 'Coin and banknote photos',
 					url: 'https://collections.museumsvictoria.com.au/'
 				}

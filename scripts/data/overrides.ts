@@ -1494,6 +1494,41 @@ export interface OutsideFile {
 }
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// A collector's own photos on the Internet Archive (2026-12-13).
+	'Rhodesia and Nyasaland half crown, 1955 (Internet Archive, Valley of Coins)': {
+		image:
+			'https://archive.org/download/rhodesia-and-nyasaland-km-7-half-crown-1955/RhodesiaAndNyasaland_km_7_Half_Crown_1955_rev.JPG',
+		page: 'https://archive.org/details/rhodesia-and-nyasaland-km-7-half-crown-1955',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Valley of Coins',
+		via: 'the Internet Archive'
+	},
+	'Rhodesia and Nyasaland penny, 1956 (Internet Archive, Valley of Coins)': {
+		image:
+			'https://archive.org/download/rhodesia-and-nyasaland-km-2-penny-1956/RhodesiaAndNyasaland_km_2_Penny_1956_rev.JPG',
+		page: 'https://archive.org/details/rhodesia-and-nyasaland-km-2-penny-1956',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Valley of Coins',
+		via: 'the Internet Archive'
+	},
+	'Malawi florin, 1964, reverse (Internet Archive, Valley of Coins)': {
+		image: 'https://archive.org/download/malawi-km-3-florin-1964/Malawi_km_3_Florin_1964_rev.JPG',
+		page: 'https://archive.org/details/malawi-km-3-florin-1964',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Valley of Coins',
+		via: 'the Internet Archive'
+	},
+	'Malawi florin, 1964, obverse (Internet Archive, Valley of Coins)': {
+		image: 'https://archive.org/download/malawi-km-3-florin-1964/Malawi_km_3_Florin_1964_obv.JPG',
+		page: 'https://archive.org/details/malawi-km-3-florin-1964',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Valley of Coins',
+		via: 'the Internet Archive'
+	},
 	// The prewar Estonian kroon, and the ECU's official and private pieces (2026-12-12).
 	'Estonia 100 krooni, 1935 (Flickr, tm-tm)': {
 		image: 'https://live.staticflickr.com/3624/3542180732_d18ba55cdc_b.jpg',
@@ -2420,6 +2455,30 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	'X-RNP': [
+		{
+			file: 'Rhodesia and Nyasaland half crown, 1955 (Internet Archive, Valley of Coins)',
+			shape: 'coin',
+			alt: 'Half crown coin of Rhodesia and Nyasaland, 1955'
+		},
+		{
+			file: 'Rhodesia and Nyasaland penny, 1956 (Internet Archive, Valley of Coins)',
+			shape: 'coin',
+			alt: 'Penny coin of Rhodesia and Nyasaland, 1956'
+		}
+	],
+	'X-MWP': [
+		{
+			file: 'Malawi florin, 1964, reverse (Internet Archive, Valley of Coins)',
+			shape: 'coin',
+			alt: 'Florin coin of Malawi, 1964 (elephants)'
+		},
+		{
+			file: 'Malawi florin, 1964, obverse (Internet Archive, Valley of Coins)',
+			shape: 'coin',
+			alt: 'Florin coin of Malawi, 1964 (Hastings Banda)'
+		}
+	],
 	'X-EER': [
 		{
 			file: 'Estonia 100 krooni, 1935 (Flickr, tm-tm)',
