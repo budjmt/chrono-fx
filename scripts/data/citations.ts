@@ -33,6 +33,7 @@ import { ISRAEL_FORMAL_CITES } from './sources/israel.js';
 import { TGY_CITES } from './sources/ten-great-years.js';
 import { RICE_CITES } from './sources/price-of-rice.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
+import { NOTE_CITES } from './sources/notes.js';
 import { UNUSED_CITES } from './sources/unused.js';
 import {
 	ARTICLES,
@@ -142,6 +143,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...RICE_CITES,
 		...POLAND_FX_CITES,
 		...UNUSED_CITES,
+		...NOTE_CITES,
 		...FX_BASIS.map((x) => ({ label: `FX_BASIS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UN_FILLS.flatMap((x) =>
 			(x.cites ?? []).map((cite) => ({

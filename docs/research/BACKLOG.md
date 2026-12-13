@@ -1111,6 +1111,18 @@ p. 79, the bills behind Clio's series, and why the Figshare replication switches
 - **Question:** Allen–Unger's tael is a general one of 37.3 g, 6% off the 1857 dollar rate. What was the Shanghai
   tael's silver before 1857, from a quotable source?
 - **Acceptance:** S1–S5.
+- **Second pass 2026-12-13** ([HANDOFF-2026-12-13.md](investigations/R-039-shanghai-tael/HANDOFF-2026-12-13.md)):
+  there was no Shanghai tael of foreign trade before 1857. The banks and merchants kept accounts and quoted exchange
+  in Carolus dollars until February 1857, and moved the accounts to taels, unit for unit, in March (Morse 1910,
+  chart facing p. 470 and p. 471; Kann 1927, p. 81). The Figshare series' "tael" of June 1853 – February 1857 is the
+  Carolus dollar at a premium. The tael of 1857 held 518½ grains, 33.60 g, of fine silver (**derived** from Kann
+  p. 75, 565.65 grains at 11/12 fine; Morse 1908 p. 149 gives "about 518¼"), not the 37.3 g of the treasury tael.
+  Claude Code checked the Kann and Morse quotes in the PDFs.
+- **Decided by the user 2026-12-13 and integrated** (commit `R-039: …`): `X-CNT` keeps its start in 1843 with no
+  rate before 1857, and its details now carry a cited note saying why (a new `Details.notes`, from
+  `scripts/data/sources/notes.ts`; Morse 1910 registered as `morse-1910-1`). "Shanghai tael" added as an alias. No
+  silver anchor: the 33.60 g stays in the research notes. Still open: paper 287 p. 79 (needs a Parliamentary
+  Papers copy).
 
 <a id="r-040"></a>
 

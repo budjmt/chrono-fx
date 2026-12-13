@@ -894,7 +894,7 @@ export const OLDER: OlderCurrency[] = [
 		// The tael of Shanghai, the one foreign exchange was quoted in.
 		id: 'X-CNT',
 		name: 'Chinese tael (Shanghai)',
-		aliases: ['liang', 'sycee', 'Qing dynasty', 'China'],
+		aliases: ['Shanghai tael', 'liang', 'sycee', 'Qing dynasty', 'China'],
 		issuers: ['CN'],
 		region: 'asia',
 		years: [1843, 1933],

@@ -587,6 +587,14 @@ export interface Details {
 	denominations?: Record<CurrencyId, CurrencyDenominations>;
 	/** Series found and cited but kept out of conversions, with the reason (scripts/data/sources/unused.ts). */
 	unused?: Record<CurrencyId, UnusedSeries[]>;
+	/** Notes on a currency's data that no single rate carries, such as why years have none (scripts/data/sources/notes.ts). */
+	notes?: Record<CurrencyId, CurrencyNote[]>;
+}
+
+/** A cited note on a currency's data. */
+export interface CurrencyNote {
+	text: string;
+	sources: { citation: string; url: string }[];
 }
 
 /** A series found and cited but not used in conversions. */

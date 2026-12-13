@@ -121,6 +121,7 @@
 	const denominations = $derived(details?.denominations?.[c.id]);
 	/** Series found but kept out of conversions, with why. */
 	const unused = $derived(details?.unused?.[c.id] ?? []);
+	const notes = $derived(details?.notes?.[c.id] ?? []);
 	/** Every digit, as published. */
 	const published = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 6 });
 	const dayOf = (iso: string) =>
@@ -477,6 +478,21 @@
 				</p>{/if}
 			<h5>Prices{economy ? ` (${economy})` : ''}</h5>
 			{#if cpiRuns.length}{@render runs(cpiRuns)}{:else}<p class="muted">No price index.</p>{/if}
+		{/if}
+		{#if notes.length}
+			<h5>Notes</h5>
+			{#each notes as n (n.text)}<p>
+					<CurrencyText text={n.text} near={[c.id]} except={c.id} />
+					<!-- eslint-disable svelte/no-navigation-without-resolve -->
+					({#each n.sources as s, i (s.url)}{i ? SOURCE_SEPARATOR : ''}<a
+							href={s.url}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{s.citation}
+						</a>{/each})
+					<!-- eslint-enable svelte/no-navigation-without-resolve -->
+				</p>{/each}
 		{/if}
 		{#if unused.length}
 			<h5>Found but not used</h5>

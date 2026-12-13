@@ -2073,11 +2073,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.25, y: 0.18, width: 0.53, height: 0.64 },
 		alt: 'Silver rupee of Farrukhsiyar, Itawa mint, 1714'
 	},
-	// The monme was a weight: silver passed in cast pieces like this one, weighed at each payment.
+	// The monme was a weight: silver passed in cast pieces, weighed at each payment. This small
+	// bean-shaped piece (mameitagin) weighs one monme.
 	'X-JPM': {
-		file: 'Keicho-chogin2.jpg',
+		file: 'Keichogin 1monme.png',
 		shape: 'object',
-		alt: 'Keichō chōgin, a cast piece of silver passed by weight, from 1601'
+		alt: 'Keichō mameitagin weighing one monme of silver (3.77 g), from 1601'
 	},
 	// The harp side.
 	'X-IEO': {
@@ -2483,6 +2484,23 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	'X-JPM': [
+		{
+			file: 'Keicho-chogin2.jpg',
+			shape: 'object',
+			alt: 'Keichō chōgin, a larger cast piece of silver passed by weight, from 1601'
+		},
+		{
+			file: '1monme-gin&zeni.jpg',
+			shape: 'object',
+			alt: "A one-monme Keichō mameitagin (3.77 g) beside a Kan'ei Tsūhō copper coin of nearly the same weight (3.74 g)"
+		},
+		{
+			file: 'Genbun-mameitagin.jpg',
+			shape: 'object',
+			alt: 'Genbun mameitagin, small silver pieces of 1736 on, used to make up a weight'
+		}
+	],
 	'X-CNW': [
 		{
 			file: 'Wǔ Zhū (五銖) or 5 Zhu coin (Obverse).jpg',

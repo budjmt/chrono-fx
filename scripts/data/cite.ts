@@ -594,6 +594,13 @@ export const BOOKS = {
 		offset: -32
 	},
 	// Act XVII of 1835, quoted (R-042).
+	'morse-1910-1': {
+		citation:
+			'Morse, H. B. (1910). The International Relations of the Chinese Empire, vol. 1: The Period of Conflict, 1834–1860. London: Longmans, Green',
+		url: 'https://archive.org/details/internationalrel01mors',
+		file: '.cache/books/morse-1910-1.pdf',
+		offset: 66
+	},
 	'thurston-1890': {
 		citation:
 			'Thurston, E. (1890). History of the Coinage of the Territories of the East India Company in the Indian Peninsula. Madras: Government Press',

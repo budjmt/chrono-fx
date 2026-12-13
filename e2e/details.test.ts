@@ -209,3 +209,15 @@ test('a picture from outside Commons shows its stored copy, credited to its coll
 		'Jennifer McNair, Museums Victoria, CC BY 4.0, via Museums Victoria'
 	);
 });
+
+test('a note on the data explains years without a rate, with its source (R-039)', async ({
+	page
+}) => {
+	const dialog = await details(page, 'Shanghai tael', /^Details of Chinese tael \(Shanghai\)/);
+	await expect(dialog.getByRole('heading', { name: 'Notes' })).toBeVisible();
+	await expect(dialog.getByText(/amounts of 1843–56 were Spanish dollars/)).toBeVisible();
+	await expect(dialog.getByRole('link', { name: /Morse, H\. B\. \(1910\)/ })).toHaveAttribute(
+		'href',
+		'https://archive.org/details/internationalrel01mors'
+	);
+});
