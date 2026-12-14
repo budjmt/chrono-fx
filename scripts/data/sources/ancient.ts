@@ -2802,6 +2802,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			anchors: [
 				hammurabiWage(),
 				assurWage(),
+				daricWage(),
 				athensWage(),
 				romeWage(),
 				athensStateWage(),
@@ -5176,6 +5177,25 @@ const ASSUR_WAGE_CITES = [
 	),
 	book('radner-2007', 195, 'at least twice as high as the going rate for harvesting work')
 ];
+/**
+ * The Persian empire about 500 BCE: Darius's gold daric "represented initially about 1 month of a
+ * soldier's wage" (Wikipedia, "Achaemenid coinage"): about 30 days a daric, as Athens' drachma a
+ * day gives (a daric was 25 Attic drachmas). A soldier's pay for a labourer's, as for Rome in
+ * Polybius' day: D. 475 BCE ± 25, from the daric's first year.
+ */
+const DARIC_WAGE_CITES = [
+	wiki('Achaemenid coinage', "It represented initially about 1 month of a soldier's wage."),
+	wiki('Achaemenid coinage', 'Darius introduced the reformed currency system from about 510–500')
+];
+const daricWage = (): AncientAnchor => ({
+	year: -474,
+	span: 25,
+	value: 30,
+	tier: 'D',
+	source: 'wiki-achaemenid',
+	note: `A soldier’s month in the Persian empire about 500 BCE: a gold daric, so about 30 days a daric. ${DARIC_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XPD'
+});
 const assurWage = (): AncientAnchor => ({
 	year: -620,
 	span: 10,
@@ -6546,6 +6566,7 @@ export const ANCIENT_CITES = [
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
+	...DARIC_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 500 BCE (Persia)', cite })),
 	...DELOS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 250 BCE (Delos)', cite })),
 	...ATHENS_330_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 330 BCE (Athens)', cite })),
 	...EGYPT_237_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 215–259 (Egypt)', cite })),

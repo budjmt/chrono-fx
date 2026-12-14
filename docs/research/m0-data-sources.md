@@ -1178,6 +1178,9 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   Anastasius (wages at the building of Dara, "said to be extremely high") were not used; nor was a thesis's "around 1
   solidus per year" for 5th–6th-century Egypt (Borek, Queen's, citing Johnston and West 1949), a tenth of Morrisson and
   Cheynet's 10 nomismata a year. Late Rome, 302–549 CE, has no point.
+- **The Persian empire about 500 BCE:** Wikipedia, "Achaemenid coinage" (CC BY-SA 4.0): the daric "represented
+  initially about 1 month of a soldier's wage". 30 days a daric, 475 BCE ± 25, D, hub `X-XPD`; a daric was 25 Attic
+  drachmas, so near Athens' drachma a day.
 - **Looked at, not used:** a legionary's pay (Caracalla's article: 500 denarii a year before about 212 CE, 675–750
   after) is about four times Harper's Egyptian labourer, so it can't stand for unskilled work as Polybius' soldier does;
   Morrisson and Cheynet's wage tables (2002) begin in the 6th century; Farber's dissertation on Old Babylonian prices

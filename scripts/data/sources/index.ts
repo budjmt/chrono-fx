@@ -970,6 +970,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'wiki-achaemenid': {
+		id: 'wiki-achaemenid',
+		name: 'Wikipedia — Achaemenid coinage (a soldier’s month at a daric)',
+		url: 'https://en.wikipedia.org/wiki/Achaemenid_coinage',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Achaemenid coinage',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Achaemenid_coinage',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-attic': {
 		id: 'wiki-attic',
 		name: 'Wikipedia — Attic weight, Tetradrachm, Medimnos, Ancient drachma and Economy of ancient Greece (silver, wheat and wages)',
