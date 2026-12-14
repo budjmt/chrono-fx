@@ -2701,6 +2701,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				hammurabiWage(),
 				athensWage(),
 				romeWage(),
+				athensStateWage(),
+				polybiusWage(),
 				...(await harperWages()),
 				edictWage(),
 				byzantineWage(),
@@ -3967,6 +3969,47 @@ const ROME_WAGE_CITES = [
 	wiki('Denarius', 'a common soldier or unskilled laborer would be paid 1 denarius/day'),
 	wiki('Denarius', "the gospels refer to the denarius as a day's wage for a common laborer")
 ];
+/**
+ * Athens after 429 BCE: workers on state projects had a drachma a day, whatever their craft
+ * (Wikipedia, "Economy of ancient Greece"; Thucydides' trireme crews had the same at the end of
+ * the 5th century, "Tetradrachm"). D. 400 BCE ± 30: 430 to 370 BCE, meeting the earlier point.
+ */
+const ATHENS_STATE_WAGE_CITES = [
+	wiki(
+		'Economy of ancient Greece',
+		'In Athens, those who worked on state projects were paid one drachma per day, no matter what craft they practised.'
+	),
+	wiki('Tetradrachm', 'Thucydides records pay of one drachm per man per day for a trireme crew')
+];
+const athensStateWage = (): AncientAnchor => ({
+	year: -399,
+	span: 30,
+	value: 1,
+	tier: 'D',
+	source: 'wiki-attic',
+	note: `A day’s work in Athens after 429 BCE: a drachma, paid to those on state projects whatever their craft, and to a trireme’s crew at the end of the 5th century. ${ATHENS_STATE_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XAR'
+});
+/**
+ * Rome in Polybius' time (about 150 BCE): a foot soldier's pay, two obols, a third of a denarius a
+ * day, food and clothing deducted (Wikipedia, "Roman army of the mid-Republic"). A soldier's pay
+ * stands for unskilled work, as the serjeant's does in 1164. D. 150 BCE ± 25.
+ */
+const POLYBIUS_WAGE_CITES = [
+	wiki(
+		'Roman army of the mid-Republic',
+		'At the time of Polybius, pay was set at two obols, or a third of a drachma (denarius after 211 BC) per day'
+	)
+];
+const polybiusWage = (): AncientAnchor => ({
+	year: -149,
+	span: 25,
+	value: 3,
+	tier: 'D',
+	source: 'wiki-denarius',
+	note: `A foot soldier’s day in Rome about 150 BCE: two obols, a third of a denarius, while under arms, with food and clothing deducted. A soldier’s pay stands for unskilled work. ${POLYBIUS_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XRD'
+});
 const romeWage = (): AncientAnchor => ({
 	year: -26,
 	span: 100,
@@ -6164,6 +6207,8 @@ export const ANCIENT_CITES = [
 	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT c. 404 BCE (Athens)', cite })),
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
+	...ATHENS_STATE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 400 BCE (Athens)', cite })),
+	...POLYBIUS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 150 BCE (Rome)', cite })),
 	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite })),
 	...CASH_GOLD_CITES.map((cite) => ({ label: 'ANCIENT X-CNW in gold (Han, Tang)', cite }))
 ];

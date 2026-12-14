@@ -1151,9 +1151,14 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   20:2). One point, 27 BCE ± 100 years (126 BCE – 74 CE, where Harper's papyri begin), D, hub `X-XRD`.
 - **Looked at, not used:** Harper's later wages (175 CE on) are in wheat, not silver, and stay out; Wikipedia's
   "Ancient drachma" gives a skilled worker's or hoplite's drachma (5th–4th centuries) and a subsistence figure, not a
-  labourer's wage. Altaweel and Squitieri (2025, CC BY-SA) give wages in litres of wheat (m5/grain-wages.md §1c),
+  labourer's wage (but see below). Altaweel and Squitieri (2025, CC BY-SA) give wages in litres of wheat (m5/grain-wages.md §1c),
   which would need a wheat price to become money. Still interpolated: 1748–452 BCE, 428–127 BCE, 175–300 and
   302–549 CE.
+
+- **Added the same day:** Athens after 429 BCE, a drachma a day on state projects whatever the craft (Wikipedia,
+  "Economy of ancient Greece"; Thucydides' trireme crews, "Tetradrachm"), 400 BCE ± 30, D; Rome about 150 BCE, a foot
+  soldier's two obols, a third of a denarius a day (Wikipedia, "Roman army of the mid-Republic", from Polybius VI.39),
+  150 BCE ± 25, D. Money wages only: wheat wages turned into silver through wheat prices would repeat "in wheat".
 
 ### English day wages, 1962–2008: the Wages Board's own tables (2026-12-14, R-084)
 

@@ -538,7 +538,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Athenian drachma on the Attic standard, about 4.31 g of silver, c. 510–100 BCE; with one wheat price (3 drachmas a medimnos, c. 400 BCE) and one labourer’s wage (a third of a drachma a day, before 431 BCE), each a single figure from a survey, so rated D.'
+			'The Athenian drachma on the Attic standard, about 4.31 g of silver, c. 510–100 BCE; with one wheat price (3 drachmas a medimnos, c. 400 BCE) and two day wages (a labourer’s third of a drachma before 431 BCE; a drachma on state projects after 429 BCE), each a single figure from a survey, so rated D.'
 	},
 	'wiki-shekel': {
 		group: 'fx',
@@ -574,7 +574,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The silver in a Roman denarius from its introduction (211 BCE) to 200 CE, from its weight and purity. Converted by weight of silver, at a later year’s price of silver: what the metal is worth, not what the coin would buy. Also a labourer’s day in Rome about 27 BCE, a denarius (rated D).'
+			'The silver in a Roman denarius from its introduction (211 BCE) to 200 CE, from its weight and purity. Converted by weight of silver, at a later year’s price of silver: what the metal is worth, not what the coin would buy. Also a day’s pay in Rome: a foot soldier’s third of a denarius about 150 BCE and a labourer’s denarius about 27 BCE (rated D).'
 	},
 	'marussi-2022': {
 		group: 'fx',

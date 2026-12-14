@@ -972,7 +972,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'wiki-attic': {
 		id: 'wiki-attic',
-		name: 'Wikipedia — Attic weight, Tetradrachm, Medimnos and Ancient drachma (silver, wheat and wages)',
+		name: 'Wikipedia — Attic weight, Tetradrachm, Medimnos, Ancient drachma and Economy of ancient Greece (silver, wheat and wages)',
 		url: 'https://en.wikipedia.org/wiki/Attic_weight',
 		license: 'CC BY-SA 4.0',
 		ref: {
@@ -1384,7 +1384,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'wiki-denarius': {
 		id: 'wiki-denarius',
-		name: 'Wikipedia — Denarius (weight and silver content; a day’s wage)',
+		name: 'Wikipedia — Denarius and Roman army of the mid-Republic (weight and silver content; a day’s wage)',
 		url: 'https://en.wikipedia.org/wiki/Denarius',
 		license: 'CC BY-SA 4.0',
 		ref: {

@@ -2782,6 +2782,8 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		near(days(1341), 120, 1e-5);
 		expect(run(1, 'GBP', 1320, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 		expect(run(1, 'X-XRD', -26, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
+		near(amount(run(1, 'X-XAR', -399, 'X-XWG', -399, 'cti')), 1, 1e-5); // a drachma a day
+		near(amount(run(1, 'X-XRD', -149, 'X-XWG', -149, 'cti')), 3, 1e-5); // Polybius' two obols
 	});
 
 	it('takes Curtler’s labourer, 3 pence, for 1351–1400 (D; R-085)', () => {
