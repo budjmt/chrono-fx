@@ -1508,8 +1508,13 @@ export interface CuratedPicture {
  * scripts/pictures/README.md.
  */
 export interface OutsideFile {
-	/** The image, as the collection serves it. */
+	/** The image, as the collection serves it; or the PDF that holds it, with `pdfImage`. */
 	image: string;
+	/**
+	 * Set when `image` is a PDF: the size of the JPEG in it to show, which the build takes out
+	 * whole (`jpegInPdf`).
+	 */
+	pdfImage?: { width: number; height: number };
 	/** The object's page in the collection. */
 	page: string;
 	license: string;
@@ -2721,6 +2726,81 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 			basis: 'fair-use',
 			rationale:
 				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	// Used as fair use (D15), from the issuer's successor's own site: notes of the Banco Nacional
+	// Ultramarino in the Caixa Geral de Depósitos' study of its printers, taken out of the PDF (2026-12-14).
+	'São Tomé 5,000 réis note of the Banco Nacional Ultramarino (Caixa Geral de Depósitos)': {
+		image:
+			'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Documents/Casa-fabricantes-papel-moeda-BNU.pdf',
+		pdfImage: { width: 926, height: 544 },
+		page: 'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Pages/Estudos.aspx',
+		license: 'Fair use',
+		author: 'Banco Nacional Ultramarino',
+		via: 'the Caixa Geral de Depósitos',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes, now withdrawn; Commons has none. From the Caixa Geral de Depósitos, which took over the Banco Nacional Ultramarino and keeps its archive.",
+			specimen: true
+		}
+	},
+	'Portuguese Guinea 5,000 réis specimen note of 1909 (Caixa Geral de Depósitos)': {
+		image:
+			'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Documents/Casa-fabricantes-papel-moeda-BNU.pdf',
+		pdfImage: { width: 943, height: 589 },
+		page: 'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Pages/Estudos.aspx',
+		license: 'Fair use',
+		author: 'Banco Nacional Ultramarino',
+		via: 'the Caixa Geral de Depósitos',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes, now withdrawn; Commons has none. From the Caixa Geral de Depósitos, which took over the Banco Nacional Ultramarino and keeps its archive."
+		}
+	},
+	'Mozambique 2,500 réis note of 1906 (Caixa Geral de Depósitos)': {
+		image:
+			'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Documents/Casa-fabricantes-papel-moeda-BNU.pdf',
+		pdfImage: { width: 784, height: 595 },
+		page: 'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Pages/Estudos.aspx',
+		license: 'Fair use',
+		author: 'Banco Nacional Ultramarino',
+		via: 'the Caixa Geral de Depósitos',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes, now withdrawn; Commons has none. From the Caixa Geral de Depósitos, which took over the Banco Nacional Ultramarino and keeps its archive.",
+			specimen: true
+		}
+	},
+	// Used as fair use (D15), from the National Reserve Bank of Tonga's history of the currency (2026-12-14).
+	'Tongan pound £1 note of 1921–1935, both sides (National Reserve Bank of Tonga)': {
+		image:
+			'https://www.reservebank.to/data/imgs/corps/Tongan%20Currency/1921%20-%201935/1%20Pound.png',
+		page: 'https://www.reservebank.to/index.php/banknotes/history-of-the-tongan-paanga',
+		license: 'Fair use',
+		author: 'Government of Tonga',
+		via: 'the National Reserve Bank of Tonga',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Tongan pound 4 shillings note of 1936–1941, both sides (National Reserve Bank of Tonga)': {
+		image:
+			'https://www.reservebank.to/data/imgs/corps/Tongan%20Currency/1936%20-%201941/4%20Shillings.png',
+		page: 'https://www.reservebank.to/index.php/banknotes/history-of-the-tongan-paanga',
+		license: 'Fair use',
+		author: 'Government of Tonga',
+		via: 'the National Reserve Bank of Tonga',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes, now withdrawn; Commons has none, their design being under copyright.",
 			specimen: true
 		}
 	}
@@ -5544,6 +5624,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Mozambi.jpg',
 			shape: 'coin',
 			alt: 'Spanish 8 reales of 1740, countermarked for Mozambique'
+		},
+		{
+			file: 'Mozambique 2,500 réis note of 1906 (Caixa Geral de Depósitos)',
+			shape: 'note',
+			alt: '2,500 réis note of the Banco Nacional Ultramarino, payable at Lourenço Marques, 1906 (cancelled)'
 		}
 	],
 	'X-MLC': [
@@ -5642,6 +5727,32 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Angolan escudo 10 escudos coin of 1952 (German Wikipedia)',
 			shape: 'coin',
 			alt: '10 escudos coin of Angola, 1952'
+		}
+	],
+	'X-STR': [
+		{
+			file: 'São Tomé 5,000 réis note of the Banco Nacional Ultramarino (Caixa Geral de Depósitos)',
+			shape: 'note',
+			alt: "5,000 réis note of the Banco Nacional Ultramarino's Luanda branch, stamped payable at its São Tomé agency, printed in 1868"
+		}
+	],
+	'X-GWR': [
+		{
+			file: 'Portuguese Guinea 5,000 réis specimen note of 1909 (Caixa Geral de Depósitos)',
+			shape: 'note',
+			alt: "5,000 réis specimen note of the Banco Nacional Ultramarino's Bolama agency, 1909"
+		}
+	],
+	'X-TON': [
+		{
+			file: 'Tongan pound £1 note of 1921–1935, both sides (National Reserve Bank of Tonga)',
+			shape: 'note',
+			alt: '£1 treasury note of the Government of Tonga, both sides, 1921–1935 series'
+		},
+		{
+			file: 'Tongan pound 4 shillings note of 1936–1941, both sides (National Reserve Bank of Tonga)',
+			shape: 'note',
+			alt: '4 shillings treasury note of the Government of Tonga, both sides, 1936–1941 series'
 		}
 	]
 };

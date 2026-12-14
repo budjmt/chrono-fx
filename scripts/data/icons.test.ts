@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { choosePictures, flagIn, flagOver, infoboxImages, objectBox } from './icons.js';
+import sharp from 'sharp';
+import { choosePictures, flagIn, flagOver, infoboxImages, jpegInPdf, objectBox } from './icons.js';
 import type { Currency } from '../../src/lib/domain/types.js';
 import type { FlagStatement } from './sources/wikimedia.js';
 
@@ -173,5 +174,41 @@ describe('objectBox', () => {
 		for (let j = 20; j < 70; j++)
 			for (let i = 30; i < 80; i++) px.set([200, 150, 50, 255], (j * 100 + i) * 4);
 		expect(objectBox(px, 100, 100, 4)).toEqual({ left: 30, top: 20, width: 50, height: 50 });
+	});
+});
+
+describe('jpegInPdf', () => {
+	const jpeg = (width: number, height: number) =>
+		sharp({ create: { width, height, channels: 3, background: '#808080' } })
+			.jpeg()
+			.toBuffer();
+	const object = (n: number, width: number, height: number, data: Buffer) =>
+		Buffer.concat([
+			Buffer.from(
+				`${n} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} ` +
+					`/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${data.length} >>\nstream\n`,
+				'latin1'
+			),
+			data,
+			Buffer.from('\nendstream\nendobj\n', 'latin1')
+		]);
+
+	it('takes out the JPEG of the given size, whole', async () => {
+		const small = await jpeg(3, 2);
+		const large = await jpeg(5, 4);
+		const pdf = Buffer.concat([
+			Buffer.from('%PDF-1.5\n', 'latin1'),
+			object(1, 3, 2, small),
+			object(2, 5, 4, large),
+			Buffer.from('%%EOF\n', 'latin1')
+		]);
+		const got = jpegInPdf(pdf, 5, 4);
+		expect(got.subarray(0, 2)).toEqual(Buffer.from([0xff, 0xd8]));
+		expect(await sharp(got).metadata()).toMatchObject({ width: 5, height: 4 });
+	});
+
+	it('refuses a size it does not hold', async () => {
+		const pdf = Buffer.concat([Buffer.from('%PDF-1.5\n'), object(1, 3, 2, await jpeg(3, 2))]);
+		expect(() => jpegInPdf(pdf, 4, 4)).toThrow(/0 JPEGs of 4×4/);
 	});
 });

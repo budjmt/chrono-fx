@@ -37,7 +37,8 @@ import {
 	OUTSIDE_FILES,
 	FLAG_ERAS,
 	WITHDRAWN_TERRITORIES,
-	FILED_UNDER
+	FILED_UNDER,
+	type OutsideFile
 } from './overrides.js';
 import {
 	commonsFiles,
@@ -81,11 +82,38 @@ export async function overprintSpecimen(image: Buffer): Promise<Buffer> {
 		.toBuffer();
 }
 
+/**
+ * The JPEG of the given size in a PDF, as stored there (a stream with the DCTDecode filter is a
+ * whole JPEG file). For a picture an issuer publishes only inside a document.
+ */
+export function jpegInPdf(pdf: Buffer, width: number, height: number): Buffer {
+	const text = pdf.toString('latin1');
+	const head = /<<((?:(?!>>\s*stream)[\s\S])*?\/DCTDecode[\s\S]*?)>>\s*stream\r?\n/g;
+	const found: Buffer[] = [];
+	for (let m; (m = head.exec(text));) {
+		const dict = m[1] ?? '';
+		if (!/\/Subtype\s*\/Image/.test(dict)) continue;
+		if (Number(/\/Width\s+(\d+)/.exec(dict)?.[1]) !== width) continue;
+		if (Number(/\/Height\s+(\d+)/.exec(dict)?.[1]) !== height) continue;
+		const start = m.index + m[0].length;
+		found.push(pdf.subarray(start, text.indexOf('endstream', start)));
+	}
+	if (found.length !== 1)
+		throw new Error(`${found.length} JPEGs of ${width}×${height} in the PDF; expected one`);
+	return found[0]!;
+}
+
+/** An outside picture's image, taken out of its PDF where it is in one. */
+async function outsideBytes(outside: OutsideFile): Promise<Buffer> {
+	const got = await outsideImage(outside.image);
+	return outside.pdfImage ? jpegInPdf(got, outside.pdfImage.width, outside.pdfImage.height) : got;
+}
+
 /** A picture `width` pixels wide: a Commons file, or one from outside Commons (OUTSIDE_FILES). */
 async function pictureAt(file: string, width: number): Promise<Buffer> {
 	const outside = OUTSIDE_FILES[file];
 	if (!outside) return commonsThumb(file, width);
-	return sharp(await outsideImage(outside.image))
+	return sharp(await outsideBytes(outside))
 		.resize({ width, withoutEnlargement: true })
 		.png()
 		.toBuffer();
@@ -786,7 +814,7 @@ export async function buildIcons(
 		if (!c.local || !outside) continue;
 		kept.add(c.local);
 		const size = outside.use ? RESTRICTED_SIZE : PICTURE_SIZE;
-		const resized = await sharp(await outsideImage(outside.image))
+		const resized = await sharp(await outsideBytes(outside))
 			.resize(size, size, { fit: 'inside', withoutEnlargement: true })
 			.png()
 			.toBuffer();

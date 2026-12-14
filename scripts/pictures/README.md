@@ -195,10 +195,19 @@ to withdrawn currencies, and other Wikipedias' non-free copies were used as fair
 that Commons lacks: the Bosnian dinars of 1992 and 1994 and the Croatian dinar (Bosnian Wikipedia),
 the Malian franc, the Gulf rupee, the New Hebrides franc and the Angolan and Mozambican escudos'
 coins (German Wikipedia), the Mozambican escudo's 1,000 escudos of 1972 (Russian), the đồng of
-1976 (Italian) and the Malaya and British Borneo dollar's 5 dollars of 1953 (English). Still
-without a picture of coins or notes: the Cape Verdean, Portuguese Guinean and São Tomé réis, the
-Tongan and Western Samoan pounds, the Gambian pound and the European Unit of Account (a unit of
-account only). No Wikipedia's article on these has a picture of them.
+1976 (Italian) and the Malaya and British Borneo dollar's 5 dollars of 1953 (English). The
+Gambian pound got the 4 shillings coin of 1966 from Commons. The Banco Nacional Ultramarino's notes
+in réis came from the Caixa Geral de Depósitos, which took over the bank and keeps its archive: its
+study of the bank's note printers (`Casa-fabricantes-papel-moeda-BNU.pdf`) shows a Luanda 5,000 réis
+note stamped payable at the São Tomé agency (printed 1868), the Bolama agency's 5,000 réis specimen
+of 1909 (Portuguese Guinea) and a Lourenço Marques 2,500 réis of 1906. The build takes each out of
+the PDF (`pdfImage` in `OUTSIDE_FILES`: the JPEG of that size, stored whole in it). They are used as
+fair use, though notes of 1868 to 1909 are probably out of copyright. The National Reserve Bank of
+Tonga's history of the currency gave the Government of Tonga's £1 of 1921–1935 and 4 shillings of
+1936–1941, as fair use. Still without a picture of coins or notes: the Cape Verdean real (the
+Caixa's studies and collection page show none), the Western Samoan pound (the Central Bank of
+Samoa's site shows only the tālā) and the European Unit of Account (a unit of account only). Greek
+Wikipedia's Gambian pound note was not used: it was taken from a collector's site.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
