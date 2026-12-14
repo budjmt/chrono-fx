@@ -1178,6 +1178,14 @@ export const BOOKS = {
 			["''", '”']
 		]
 	},
+	/** Vol. 2 of the thesis (ORA, DOI 10.5287/ora-447rv5zwe): printed p. 440 is PDF p. 169. */
+	'jonson-2014-2': {
+		citation:
+			'Jonson, T. (2014). A Numismatic History of the Early Islamic Precious Metal Coinage of North Africa and the Iberian Peninsula, vol. 2. DPhil thesis, University of Oxford',
+		url: 'https://ora.ox.ac.uk/objects/uuid:0106e465-930c-43f4-9174-28ae143c9609',
+		file: '.cache/books/jonson-2014-2.pdf',
+		offset: -271
+	},
 	'blet-lemarquand-2010': {
 		citation:
 			'Blet-Lemarquand, M., Bompaire, M., & Morrisson, C. (2010). Platine et plomb dans les monnaies d’or mérovingiennes : nouvelles perspectives analytiques. Revue numismatique, 166, 175–198',

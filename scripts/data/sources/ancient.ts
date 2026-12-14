@@ -87,6 +87,28 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Tremissis'
 	},
 	{
+		id: 'X-XUD',
+		name: 'Umayyad dinar',
+		aliases: [
+			'gold dinar',
+			'dinar',
+			'mithqal',
+			'Umayyad',
+			'Abd al-Malik',
+			'caliphate',
+			'Islamic dinar'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Abd al-Malik's reformed dinar, AH 77 (696–697), to the end of the Umayyad caliphate (750).
+		validFrom: 697,
+		validTo: 750,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Gold dinar'
+	},
+	{
 		id: 'X-XFD',
 		name: 'Frankish denier',
 		aliases: [
@@ -4073,6 +4095,31 @@ const merovingian = (
 	cites: [...cites, MERO_TABLE],
 	source: 'blet-lemarquand-2010'
 });
+/**
+ * The Umayyad dinar (R-024, 2026-12-14): Abd al-Malik's reformed coin of AH 77 (696–697), struck
+ * to 4.25 g "without appreciable change for the whole of the Umayyad period" (Wikipedia), at the
+ * 98% gold of the caliphate's post-reform dinars (Jonson 2014). The dirham isn't added: no source
+ * read gives its fineness, and its value against the dinar was a market's, not the 7:10 of weight.
+ */
+const DINAR_WEIGHT = wiki('Gold dinar', [
+	'first issued in AH 77 (696–697 CE) by Caliph Abd al-Malik ibn Marwan',
+	'This type was used without appreciable change for the whole of the Umayyad period, the coins being struck to a new and carefully controlled standard of 4.25 grams.'
+]);
+const DINAR_GOLD = book(
+	'jonson-2014-2',
+	440,
+	'The gold content of the Post-Reform dinars also came into alignment with the high gold content (98% Au) in the rest of the Umayyad Caliphate'
+);
+const UMAYYAD_STANDARDS: Standard[] = [
+	{
+		years: [697, 750],
+		grams: 4.25 * 0.98,
+		tier: 'C',
+		how: `Abd al-Malik’s dinar of 4.25 g at about 98% gold: ${(4.25 * 0.98).toFixed(2)} g of gold (derived).`,
+		cites: [DINAR_WEIGHT, DINAR_GOLD],
+		source: 'jonson-2014'
+	}
+];
 const MEROVINGIAN_STANDARDS: Standard[] = [
 	merovingian(
 		[575, 612],
@@ -4827,6 +4874,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
 	{ id: 'X-XMS', hub: 'XAU', reach: REACH, anchors: anchorsOf(MEROVINGIAN_STANDARDS) },
+	{ id: 'X-XUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(UMAYYAD_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
 	{ id: 'X-XEP', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
 	{ id: 'X-XLT', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
@@ -4991,6 +5039,7 @@ export const ANCIENT_CITES = [
 		...HYPERPYRON_STANDARDS,
 		...STAVRATON_STANDARDS,
 		...MEROVINGIAN_STANDARDS,
+		...UMAYYAD_STANDARDS,
 		...EARLY_VENLIRA,
 		...VENLIRA_STANDARDS,
 		...FLORIN_STANDARDS,

@@ -631,6 +631,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XEP': ['GB'], // England
 	'X-XFD': ['FR', 'DE'], // Francia, at its heart
 	'X-XMS': ['FR', 'DE'], // Merovingian Francia
+	'X-XUD': ['SY', 'IQ', 'EG', 'IR', 'SA', 'ES', 'TN', 'MA'], // the Umayyad caliphate, Damascus at its head
 	'X-XFF': ['IT'], // Florence
 	'X-XFL': ['IT'],
 	'X-XLT': ['FR'], // the kingdom of France

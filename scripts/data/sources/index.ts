@@ -743,6 +743,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.persee.fr/doc/numi_0484-8942_2010_num_6_166_2934'
 		}
 	},
+	'jonson-2014': {
+		id: 'jonson-2014',
+		name: 'Jonson, A Numismatic History of the Early Islamic Precious Metal Coinage of North Africa and the Iberian Peninsula (2014): the Umayyad dinar’s gold',
+		url: 'https://ora.ox.ac.uk/objects/uuid:0106e465-930c-43f4-9174-28ae143c9609',
+		license:
+			'Oxford University Research Archive, terms of use; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Jonson, T.',
+			date: '2014',
+			title:
+				'A Numismatic History of the Early Islamic Precious Metal Coinage of North Africa and the Iberian Peninsula',
+			detail: 'DPhil thesis, University of Oxford, vol. 2, p. 440',
+			url: 'https://doi.org/10.5287/ora-447rv5zwe'
+		}
+	},
 	'grierson-doc3-1973': {
 		id: 'grierson-doc3-1973',
 		name: 'Grierson, Dumbarton Oaks Catalogue of Byzantine Coins, vol. 3 (1973): the histamenon’s fineness, 913–1081',

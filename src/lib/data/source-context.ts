@@ -540,6 +540,12 @@ export const CONTEXT: Record<
 		context:
 			'The Frankish silver denier from the 670s to 877: each period’s weight (1.35 g for the Merovingian denier, 1.24 g under Pepin, 1.7 g from Charlemagne’s reform of 793/4) times its silver content as assayed in the Bibliothèque nationale’s coins. Rated B for the two reformed coinages, C between, D for the Merovingian deniers (40% to 100% silver) and Charles the Bald’s irregular coins before 864. Also the Capitulary of Frankfurt’s ceiling for wheat in 794, 4 deniers a modius of 40 to 55 litres (no size is agreed), rated D.'
 	},
+	'jonson-2014': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Umayyad dinar’s gold, 697–750: Abd al-Malik’s standard of 4.25 g (Wikipedia, “Gold dinar”) at the 98% gold this Oxford thesis gives for the caliphate’s post-reform dinars. The legal weight and an average fineness, not a coin-by-coin series, so C.'
+	},
 	'blet-lemarquand-2010': {
 		group: 'fx',
 		tier: 'C',

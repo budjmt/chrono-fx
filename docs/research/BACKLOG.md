@@ -830,6 +830,12 @@ rate statistics_, 2025, each country's "Currency history"):
 - 2026-12-13: the Siamese tical, the silver Thai baht (`X-THS`, 1238–1902; values from 1856), by its silver (Wikipedia, "Thai baht"):
   15.16 g, or gold at 16:1, to 1873; 15 g on silver alone from 1874 to 27 November 1902 (C). 8 fueang of 8 at to 1896. Linked to `THB` at par on 27 November 1902 (commit `R-024: the silver Thai baht …`). Nothing before 1856.
 
+- 2026-12-14: the Umayyad dinar (`X-XUD`, 697–750), Abd al-Malik's reformed gold coin, by its gold: 4.25 g ("without
+  appreciable change for the whole of the Umayyad period", Wikipedia, "Gold dinar") at 98% (Jonson, _A Numismatic
+  History of the Early Islamic Precious Metal Coinage of North Africa and the Iberian Peninsula_, Oxford DPhil, 2014,
+  vol. 2, p. 440), C; filed under the caliphate's lands. Not added: the dirham (2.97 g nominal, 2.71 g on average in
+  698–704) for want of a fineness, and the Abbasid dinar after 750. No link to anything: R-043 found the dinar–dirham
+  relation a market one, not the 7:10 of weight. The details text waits on a rebuild (Wikipedia returned 429).
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50
   (400) and North Korea's won before 1959 (120). For each: years of use, lineage links with ratios, and annual rates.
