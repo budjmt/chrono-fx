@@ -4642,6 +4642,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Silver dirham of Sulayman ibn Abd al-Malik obverse.jpg',
 			shape: 'coin',
 			alt: 'Silver dirham of Sulayman ibn Abd al-Malik, 716–17 CE'
+		},
+		{
+			file: 'Dirham of Marwan II ibn Muhammad, AH 127-132.jpg',
+			shape: 'coin',
+			alt: 'Silver dirham of Marwan II, 744–750'
+		},
+		{
+			file: 'Dirham of Umar II, 718-719.jpg',
+			shape: 'coin',
+			alt: 'Silver dirham of Umar II, 718–719'
 		}
 	],
 	AUD: [
@@ -5061,6 +5071,268 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Grivna.jpg',
 			shape: 'object',
 			alt: 'Novgorod silver grivnas, found near Koporye'
+		}
+	],
+	'X-AOM': [
+		{
+			file: 'Portuguese Angola, 1 makuta 1814.jpg',
+			shape: 'coin',
+			alt: 'Copper makuta of Portuguese Angola, 1814'
+		}
+	],
+	'X-ESM': [
+		{
+			file: 'Maravedís de los Reyes Católicos acuñada en Cuenca.jpg',
+			shape: 'coin',
+			alt: '4 maravedís of the Catholic Monarchs, Cuenca mint, about 1474–1504'
+		}
+	],
+	'X-AOP': [
+		{
+			file: 'Banco Nacional Ultramarino, Angola (1921) - 2.50 Escudos, Front (Proof).jpg',
+			shape: 'note',
+			alt: '2.50 escudos specimen note of the Banco Nacional Ultramarino for Angola, 1921'
+		}
+	],
+	'X-INE': [
+		{
+			file: '1 Escudo (1959).jpg',
+			shape: 'coin',
+			alt: '1 escudo coin of Portuguese India, 1959'
+		}
+	],
+	'X-INP': [
+		{
+			file: 'IPT001.JPG',
+			shape: 'coin',
+			alt: '1 rupia coin of Portuguese India with King Carlos I, about 1900'
+		}
+	],
+	'X-STE': [
+		{
+			file: '50 escudo São Tome - 1970.png',
+			shape: 'coin',
+			alt: '50 escudos coin of São Tomé and Príncipe, 1970'
+		}
+	],
+	'X-DZF': [
+		{
+			file: 'F ALG 10 NF E.jpg',
+			shape: 'note',
+			alt: "10 nouveaux francs note of the Banque de l'Algérie, 1961"
+		}
+	],
+	TPE: [
+		{
+			file: 'Escudo Timor vorn 1970.tif',
+			shape: 'object',
+			alt: 'Escudo coins of Portuguese Timor, 1970'
+		}
+	],
+	'X-AHK': [
+		{
+			file: '20 kronen 1900 obverse.jpg',
+			shape: 'note',
+			alt: '20 kronen note of the Austro-Hungarian Bank, 1900'
+		},
+		{
+			file: 'AHK 10000 1918 obverse.jpg',
+			shape: 'note',
+			alt: '10,000 kronen note of the Austro-Hungarian Bank, 1918'
+		}
+	],
+	'X-CSO': [
+		{
+			file: 'One Czechoslovak Crown.png',
+			shape: 'coin',
+			alt: '1 koruna coin, 1929'
+		},
+		{
+			file: 'CZE-1-Republika Ceskoslovenska-10 Korun (1919, Provisional issue).jpg',
+			shape: 'note',
+			alt: '10 korun provisional note: an Austro-Hungarian note of 1915 stamped for Czechoslovakia, 1919'
+		}
+	],
+	'X-CSR': [
+		{
+			file: 'Czechoslovak Republic 5 korun 1944 liberation banknote reverse - Klichau Museum.jpg',
+			shape: 'note',
+			alt: '5 korun liberation note, 1944'
+		}
+	],
+	'X-DKR': [
+		{
+			file: '1868 Danish 2 rigsdaler obverse.png',
+			shape: 'coin',
+			alt: 'Silver 2 rigsdaler with Christian IX, 1868'
+		}
+	],
+	'X-FJP': [
+		{
+			file: 'FIJI 10 Shillings 1940 B.jpg',
+			shape: 'note',
+			alt: '10 shillings note of the Government of Fiji, 1940 (back)'
+		}
+	],
+	'X-GTP': [
+		{
+			file: '1 peso Rafael Carrera - 1864 R.png',
+			shape: 'coin',
+			alt: 'Silver peso with Rafael Carrera, 1864'
+		}
+	],
+	'X-ICP': [
+		{
+			file: '20 Piastres 1898 face.jpg',
+			shape: 'note',
+			alt: "20 piastres note of the Banque de l'Indo-Chine, Saigon, 1898"
+		},
+		{
+			file: 'French Indochina Piastre 1885 without background.png',
+			shape: 'coin',
+			alt: 'Silver trade piastre of French Indochina, 1885'
+		}
+	],
+	'X-KRY': [
+		{
+			file: '1 Yen in Gold - Bank of Chosen (1911) 01.jpg',
+			shape: 'note',
+			alt: '1 yen note of the Bank of Chosen, 1911'
+		},
+		{
+			file: '100 Yen - Bank of Chosen (1938) 01.jpg',
+			shape: 'note',
+			alt: '100 yen note of the Bank of Chosen, 1938'
+		}
+	],
+	'X-LRK': [
+		{
+			file: '100 Kip (Laos, 1957).jpg',
+			shape: 'note',
+			alt: '100 kip note of the Kingdom of Laos, 1957'
+		}
+	],
+	'X-MYD': [
+		{
+			file: 'Malayan Dollar note, 50 cent, Obverse.jpg',
+			shape: 'note',
+			alt: '50 cents note of the Board of Commissioners of Currency, Malaya, 1941'
+		},
+		{
+			file: 'One Cent Straits Settlements Malay States 1st July 1941.png',
+			shape: 'note',
+			alt: '1 cent note of the Board of Commissioners of Currency, Malaya, 1941'
+		}
+	],
+	'X-PAP': [
+		{
+			file: 'Pound 10 1939.jpg',
+			shape: 'note',
+			alt: '10 pounds note of the Palestine Currency Board, 1939'
+		}
+	],
+	'X-SSD': [
+		{
+			file: 'Straits Settlements - 1935 - $1 banknote (obverse).jpg',
+			shape: 'note',
+			alt: '1 dollar note of the Straits Settlements with George V, 1935'
+		},
+		{
+			file: '1 dollar Eo Biển Edward VII 1903.png',
+			shape: 'coin',
+			alt: 'Silver dollar of the Straits Settlements with Edward VII, 1903'
+		}
+	],
+	'X-SVP': [
+		{
+			file: '100 Đồng - South Vietnam (1966) 03.png',
+			shape: 'note',
+			alt: '100 đồng note of the National Bank of Vietnam, 1966'
+		},
+		{
+			file: 'South Vietnam 1 Dong Coin 1964 (correction).jpg',
+			shape: 'coin',
+			alt: '1 đồng coin, 1964'
+		}
+	],
+	'X-XTF': [
+		{
+			file: 'Fiorino 1856.jpg',
+			shape: 'coin',
+			alt: 'Silver fiorino of Leopold II of Tuscany, 1856'
+		}
+	],
+	'X-XWP': [
+		{
+			file: 'Two shilling coin from British West Africa.jpg',
+			shape: 'coin',
+			alt: '2 shillings coin of British West Africa, 1949'
+		}
+	],
+	'X-EGF': [
+		{
+			file: 'Egitto, califfo al mustansir, dinar fatimide, 1035-1094.JPG',
+			shape: 'coin',
+			alt: 'Gold dinar of al-Mustansir, 1036–1094'
+		},
+		{
+			file: "Dinar of al-Mu'izz li-Din Allah, AH 343.jpg",
+			shape: 'coin',
+			alt: "Gold dinar of al-Mu'izz, al-Mansuriya, 954–955 (AH 343)"
+		}
+	],
+	'X-USW': [
+		{
+			file: 'Wampum peek bead girdle (detail).jpg',
+			shape: 'object',
+			alt: 'Girdle of dark and white wampum beads, 1656 (detail)'
+		},
+		{
+			file: 'Wampum at Seneca Iroquois National Museum.jpg',
+			shape: 'object',
+			alt: 'Strands of white wampum said to have belonged to Red Jacket, Seneca Iroquois National Museum'
+		}
+	],
+	'X-RUM': [
+		{
+			file: 'Denga moskovskaya coins (1480s, Kremlin museums) by shakko.jpg',
+			shape: 'object',
+			alt: 'Silver dengas of Moscow, 1480s, Kremlin Museums'
+		}
+	],
+	'X-GUR': [
+		{
+			file: 'India Gulf Rupee 1957.jpg',
+			shape: 'note',
+			alt: '1 rupee Gulf note of the Government of India, 1957 series'
+		}
+	],
+	'X-NHF': [
+		{
+			file: '100 Francs of New Hebrides 1966.png',
+			shape: 'coin',
+			alt: 'Silver 100 francs coin of the New Hebrides, 1966'
+		}
+	],
+	'X-XMB': [
+		{
+			file: 'Banknote (AM 786991-1).jpg',
+			shape: 'note',
+			alt: '1 dollar note of the Board of Commissioners of Currency, Malaya and British Borneo, 1959'
+		}
+	],
+	MVP: [
+		{
+			file: "Male' National Museum Innen Geld 3.jpg",
+			shape: 'object',
+			alt: 'Maldivian rupee notes in the National Museum, Malé'
+		}
+	],
+	'X-MZR': [
+		{
+			file: 'Mozambi.jpg',
+			shape: 'coin',
+			alt: 'Spanish 8 reales of 1740, countermarked for Mozambique'
 		}
 	]
 };
