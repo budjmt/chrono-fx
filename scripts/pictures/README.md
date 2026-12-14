@@ -145,6 +145,16 @@ the đồng, the yuan and others whose Wikipedia article holds none, among them 
 Burundian franc, Eritrean nakfa, Icelandic króna, Libyan dinar, São Tomé dobra, South Sudanese
 pound, Samoan tālā, Tongan paʻanga and the Zambian kwacha.
 
+A third pass looked at the remaining issuers' own sites. The National Reserve Bank of Tonga and the
+Central Bank of Samoa publish their current notes, with no terms for reproduction: their 10 paʻanga
+note of 2023 and 10 tala polymer note of 2023 are used as fair use, the Tongan with a SPECIMEN
+overprint. Commons gave the Libyan dinar's 5 and 10 dinars notes and the Angolan kwanza's 50 kwanzas
+of 1999. Still without a picture: the Hong Kong dollar's notes, the Qatari riyal, New Taiwan dollar,
+đồng, yuan, Burundian franc, Eritrean nakfa, Icelandic króna, São Tomé dobra, South Sudanese pound
+and Zambian kwacha. The Hong Kong Monetary Authority's and Iceland's pages were not found, Qatar's
+would not open (a certificate error), São Tomé's bank site did not resolve, and Zambia's renders
+only with JavaScript (all 2026-12-14).
+
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
 

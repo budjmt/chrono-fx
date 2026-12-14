@@ -1532,6 +1532,32 @@ export interface RestrictedUse {
 }
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// Used as fair use (D15), from the issuing bank's own site (2026-12-14), which states no terms.
+	'Tonga 10 paʻanga note of the 2023 series (National Reserve Bank of Tonga)': {
+		image: 'https://www.reservebank.to/data/imgs/corps/currency/series/2023/10Paanga_OBV.jpg',
+		page: 'https://www.reservebank.to/index.php/banknotes/currency/the-2023-banknote-series',
+		license: 'Fair use',
+		author: 'National Reserve Bank of Tonga',
+		via: 'the National Reserve Bank of Tonga',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Samoa 10 tala polymer note, 2023 (Central Bank of Samoa)': {
+		image: 'https://www.cbs.gov.ws/media/10-tala-polymer-A.jpg',
+		page: 'https://www.cbs.gov.ws/samoan-polymer-bank-note',
+		license: 'Fair use',
+		author: 'Central Bank of Samoa',
+		via: 'the Central Bank of Samoa',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright."
+		}
+	},
 	// Used as fair use (D15), through English Wikipedia's copies (2026-12-14, second pass).
 	'2019 Obverse 10 Florin.jpg': {
 		image:
@@ -3082,6 +3108,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Angolan kwanza.jpg',
 			shape: 'object',
 			alt: 'Kwanza coins: 10 and 50 cêntimos, 1, 2 and 5 kwanzas'
+		},
+		{
+			file: 'Bank note of 50 Angolan kwanzas.jpg',
+			shape: 'note',
+			alt: '50 kwanzas note, 1999'
 		}
 	],
 	AWG: [
@@ -4681,6 +4712,56 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'India, Chandragupta II, Gupta Period - Coin with Figure of an Archer - 1977.62 - Cleveland Museum of Art.jpg',
 			shape: 'coin',
 			alt: 'Gold dinar of Chandragupta II, archer type, 375–415 CE'
+		}
+	],
+	TOP: [
+		{
+			file: 'Tonga 10 paʻanga note of the 2023 series (National Reserve Bank of Tonga)',
+			shape: 'note',
+			alt: '10 paʻanga note of the 2023 series'
+		}
+	],
+	WST: [
+		{
+			file: 'Samoa 10 tala polymer note, 2023 (Central Bank of Samoa)',
+			shape: 'note',
+			alt: '10 tala polymer note, 2023'
+		}
+	],
+	LYD: [
+		{
+			file: 'Банкнота номиналом 10 динаров-cropped.jpg',
+			shape: 'note',
+			alt: '10 dinars note with Omar Mukhtar'
+		},
+		{
+			file: 'Libya - 5 dinars 2.jpg',
+			shape: 'note',
+			alt: '5 dinars note, reverse'
+		}
+	],
+	'X-EGD': [
+		{
+			file: 'Silver tetradrachm, Ptolemy IV Philopator, 221-205 BC.jpg',
+			shape: 'coin',
+			alt: 'Silver tetradrachm of Ptolemy IV with the eagle on a thunderbolt, 221–205 BCE'
+		},
+		{
+			file: 'Tetradrachm from Alexandria 285-246 BC depicting Ptolemy II now in Palais de Rumine.jpg',
+			shape: 'coin',
+			alt: 'Tetradrachm of Ptolemy II struck at Alexandria, 285–246 BCE'
+		}
+	],
+	'X-INK': [
+		{
+			file: 'Gold coin of Kanishka I.jpg',
+			shape: 'coin',
+			alt: 'Gold dinara of Kanishka I, about 127–150 CE'
+		},
+		{
+			file: 'Double stater Vima Kadphises Guimet MG24356 (cropped).jpg',
+			shape: 'coin',
+			alt: 'Gold double dinara of Vima Kadphises, about 113–127 CE'
 		}
 	]
 };
