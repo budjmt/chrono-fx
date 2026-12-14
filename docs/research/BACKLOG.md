@@ -2039,8 +2039,8 @@ P3 · Suited to: Codex · Origin: R-071
     from the page images, as the text layer is unreadable): 350 maravedís from 1537, 400 from 23 November 1586,
     440 from 1609, in dollars at 272 maravedís (8 reales of 34, derived), C. Shaw goes on to 550 (December 1642)
     and 612 (January 1643) in maravedís of vellón, which the 16 reales de plata of 1642 already cover;
-  - Mexico's escudos after 1821;
-  - the pistole in livres.
+  - ~~Mexico's escudos after 1821~~: done 2026-12-11 (below);
+  - ~~the pistole in livres~~: done 2026-12-11 at about 10 livres for 1641–85, D (below).
 - **Integrated further 2026-12-11 by Claude Code** (commit `R-075: …`), all from English Wikipedia:
   - réis written by the thousand, `60$500`, and Brazil's `Rs 1$712` ("Portuguese real", "Brazilian real (old)"),
     as new notation fields (`decimalScale`, `lead`), with the cifrão as the Portuguese real's symbol;
@@ -2058,9 +2058,9 @@ P3 · Suited to: Codex · Origin: R-071
   ("Brazilian real (old)": the mil réis "set at 822.076 mg gold", the peça "16,000 Brazilian réis in 1846"; a quarter
   of the peça's 13.145 g over 0.822 g, **derived**). Not struck after the reform of 1848–54; no value after the
   Republic of 1889.
-- **Still open:** the kese in kuruş after 1688; the escudo before 1642. Wikipedia's "Spanish escudo" says it "was initially worth 16 reales", but the
-  escudo is usually said to have been introduced at 350 maravedís (about 10 reales) and raised in steps; neither is
-  used until a quotable source with dates is found (2026-12-11).
+- **Still open:** the kese in kuruş after 1688. Pamuk (2000, p. 97) gives only the kese-i Rumi (50,000 akçe) and the
+  Egyptian kese-i Mısri (25,000 paras); Turkish Wikipedia has no article on the kese (searched 2026-12-14). The escudo
+  before 1642 is done from Shaw (above).
 - **Mexico's escudo, 2026-12-11:** 2 pesos for 1822–1862, C (Wikipedia, "Mexican peso": "15 or 16 silver reales were
   worth a gold escudo"; Mexico "retained the peso of eight reales until 1863"; "the gold peso or half escudo").
   After 1863 the gold peso rose against the silver one, so later years have no value.
