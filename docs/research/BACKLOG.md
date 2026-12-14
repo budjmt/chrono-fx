@@ -109,7 +109,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-069](#r-069) | Malta's pound and lira: catalog years against the 1972 changeover                | P3  | done       | Claude Code |                                              |
 | [R-070](#r-070) | Spain 1949–58: what the IMF's figures measure; the Bank of Spain workbook        | P2  | done       | Claude Code |                                              |
 | [R-071](#r-071) | Named multiples: guineas, louis d'or, minae                                      | P2  | done       | Claude Code |                                              |
-| [R-072](#r-072) | The guinea's missing years, and the Irish guinea                                 | P3  | open       |             |                                              |
+| [R-072](#r-072) | The guinea's missing years, and the Irish guinea                                 | P3  | done       |             |                                              |
 | [R-073](#r-073) | The louis d'or and écu: 1703–1725, and 1726                                      | P2  | done       |             |                                              |
 | [R-074](#r-074) | Older sub-unit systems                                                           | P2  | done       |             |                                              |
 | [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | open       |             |                                              |
@@ -1879,7 +1879,12 @@ P3 · Suited to: Deep Research or Codex · Origin: R-071
   - ~~the Dublin exchange on London, 1797–1821~~: done 2026-12-11 (commit `R-072: …`) from Clio Infra's rates to
     the pound, which has Ireland each year 1698–1826 (1.152 Irish pounds to sterling in 1803–04, against the par's
     1.083). They replace the par for 1701–1825, at C;
-  - guineas as a unit of account in New Zealand, South Africa or other colonies.
+  - guineas as a unit of account in New Zealand, South Africa or other colonies: **not found 2026-12-14.**
+    English Wikipedia's "Guinea (coin)" names only Britain and Australia ("used in a similar way in Australia until
+    that country converted to decimal currency in 1966"; the app has Australia's); "New Zealand pound", "South
+    African pound", "Rhodesian pound" and "Fijian pound" don't mention the guinea. A source naming another colony
+    would be a new task.
+- **Done 2026-12-14 by Claude Code:** closed with the colonial question unanswered, as above.
 
 <a id="r-073"></a>
 
