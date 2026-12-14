@@ -1533,6 +1533,48 @@ export interface RestrictedUse {
 }
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// From the issuers' own sites, read through a browser (2026-12-14). The Taiwanese central bank's site lets
+	// works published under its name be reproduced within reasonable scope, with the source credited.
+	'New Taiwan dollar 100 note of 2001, front (Central Bank of the Republic of China (Taiwan) currency museum)':
+		{
+			image: 'https://museum.cbc.gov.tw/ExhibitsImg/Search/511010084_1.png',
+			page: 'https://museum.cbc.gov.tw/web/zh-tw/circulation/banknote/43',
+			license: "Central Bank's terms: reuse within reasonable scope, with credit",
+			licenseUrl: 'https://museum.cbc.gov.tw/web/zh-tw/announcement/copyright',
+			author: 'Central Bank of the Republic of China (Taiwan)',
+			via: "the Central Bank's currency museum",
+			use: {
+				basis: 'terms',
+				rationale:
+					"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright.",
+				specimen: true
+			}
+		},
+	'Zambian kwacha K200 note of the Heritage series, front (Bank of Zambia)': {
+		image: 'https://www.boz.zm/sites/default/files/2026-03/Specimen%20K200%20Front%20%281%29.jpg',
+		page: 'https://www.boz.zm/currency/all-denominations',
+		license: 'Fair use',
+		author: 'Bank of Zambia',
+		via: 'the Bank of Zambia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright."
+		}
+	},
+	'South Sudanese pound 1,000 note, front (Bank of South Sudan)': {
+		image: 'https://boss.gov.ss/wp-content/uploads/2026/06/1000SSP-1.jpg',
+		page: 'https://boss.gov.ss/bank-notes/',
+		license: 'Fair use',
+		author: 'Bank of South Sudan',
+		via: 'the Bank of South Sudan',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright.",
+			specimen: true
+		}
+	},
 	// Used as fair use (D15), from the issuers' own sites (2026-12-14). The HKMA's notice requires its written
 	// consent for reproductions of notes, but not for images viewed on screens; both images carry a specimen mark.
 	'Hong Kong 1,000 dollars note of the 2018 series, HSBC (Hong Kong Monetary Authority)': {
@@ -3216,7 +3258,14 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{ file: 'Monaco 100fr 1997 av.jpg', shape: 'coin', alt: 'Monaco 100 francs, 1997' }
 	],
 	MRU: [{ file: 'Ouguiya 2018 Bildseiten.jpg', shape: 'object', alt: 'Ouguiya coins of 2018' }],
-	QAR: [{ file: 'QAT001.JPG', shape: 'coin', alt: '50 dirhams coin of the State of Qatar, 1973' }],
+	QAR: [
+		{ file: 'QAT001.JPG', shape: 'coin', alt: '50 dirhams coin of the State of Qatar, 1973' },
+		{
+			file: 'خطوط العملة القطرية بريشة عبيدة البنكي.jpg',
+			shape: 'object',
+			alt: 'Calligraphy by Obaida Al-Banki for the fifth issue of notes, 2020: “Qatar Central Bank”, “five riyals”'
+		}
+	],
 	RWF: [
 		{ file: '100frw.png', shape: 'coin', alt: 'Rwandan 100 francs coin, 2007' },
 		{ file: 'العمله 583.jpg', shape: 'note', alt: '500 francs note of the National Bank of Rwanda' }
@@ -3249,7 +3298,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'note',
 			alt: '1 new Taiwan dollar note, 1954'
 		},
-		{ file: 'Taiwan-1Yuan-1973.jpg', shape: 'coin', alt: 'New Taiwan 1 dollar coin, 1973' }
+		{ file: 'Taiwan-1Yuan-1973.jpg', shape: 'coin', alt: 'New Taiwan 1 dollar coin, 1973' },
+		{
+			file: 'New Taiwan dollar 100 note of 2001, front (Central Bank of the Republic of China (Taiwan) currency museum)',
+			shape: 'note',
+			alt: '100 dollars note, 2001'
+		}
 	],
 	UYU: [
 		{
@@ -4821,6 +4875,32 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '10 nakfa.jpg',
 			shape: 'note',
 			alt: '10 nakfa note of the 1997 series'
+		}
+	],
+	'X-MXC': [
+		{
+			file: 'Cacao-moneda.jpg',
+			shape: 'object',
+			alt: 'Cacao beans shown as money, beside Spanish silver cob coins'
+		},
+		{
+			file: 'Cacao en mercado.jpg',
+			shape: 'object',
+			alt: 'Cacao beans in a market in Mexico City'
+		}
+	],
+	ZMW: [
+		{
+			file: 'Zambian kwacha K200 note of the Heritage series, front (Bank of Zambia)',
+			shape: 'note',
+			alt: 'K200 note of the Heritage series'
+		}
+	],
+	SSP: [
+		{
+			file: 'South Sudanese pound 1,000 note, front (Bank of South Sudan)',
+			shape: 'note',
+			alt: '1,000 pounds note, 2023'
 		}
 	]
 };

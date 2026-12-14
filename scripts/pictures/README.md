@@ -165,6 +165,16 @@ The State Bank of Vietnam's, the Central Bank of Iceland's and the Banco Central
 Príncipe's pages show no images of notes; Qatar's, Burundi's and South Sudan's central banks' sites
 did not answer.
 
+A fifth pass found, for the Qatari riyal, a photo of Obaida Al-Banki's calligraphy for the fifth
+issue of 2020, shown as an object. The pages built by JavaScript were then read through a browser:
+the Central Bank of the Republic of China (Taiwan)'s currency museum gave the 100 dollars note of
+2001, used under the site's terms (works published under the bank's name may be reproduced within
+reasonable scope, with the source credited); the Bank of Zambia's site gave the K200 note of the
+Heritage series and the Bank of South Sudan's the 1,000 pounds note of 2023, both as fair use. The
+Central Bank of Iceland's pages show only close-ups of security features, and the Banco Central de
+São Tomé e Príncipe's only notes from before the 2018 reform. Still without a picture of current
+designs: the Icelandic króna and the São Tomé dobra.
+
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
 
