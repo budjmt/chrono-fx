@@ -1814,7 +1814,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		});
 	});
 
-	it('converts the pound Scots at 12 to sterling from 1603, by proclamations 1561–98, 4 under James III (R-040)', () => {
+	it('converts the pound Scots at 12 to sterling from 1603, by proclamations 1357–1598, 4 under James III (R-040)', () => {
 		const scots = (year: number) => 1 / amount(run(1, 'X-GBS', year, 'GBP', year, 'cti'));
 		near(scots(1603), 12, 1e-4);
 		near(scots(1707), 12, 1e-4);
@@ -1832,7 +1832,16 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-GBS', 1586, 'GBP', 1586, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		expect(scots(1586)).toBeGreaterThan(22 / 3);
 		expect(scots(1586)).toBeLessThan(8.8);
-		expect(run(1, 'X-GBS', 1400, 'GBP', 1400, 'cti').ok).toBe(false);
+		// Before James III, from the acts and English proclamations: par 1357–66, 4/3 in 1373–92,
+		// 2 in 1398–1423 and 1451, about 3.3 in 1456 (R-040).
+		near(scots(1360), 1, 1e-4);
+		near(scots(1380), 4 / 3, 1e-4);
+		near(scots(1400), 2, 1e-4);
+		near(scots(1451), 2, 1e-4);
+		near(scots(1456), 3.3, 1e-4);
+		expect(run(1, 'X-GBS', 1400, 'GBP', 1400, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-GBS', 1456, 'GBP', 1456, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-GBS', 1350, 'GBP', 1350, 'cti').ok).toBe(false);
 		// A pound Scots of 1720 is 1s 8d sterling, through the Union's link.
 		near(amount(run(12, 'X-GBS', 1720, 'GBP', 1720, 'cti')), 1, 1e-4);
 		// The pound's own line is still the penny's (the primary link).

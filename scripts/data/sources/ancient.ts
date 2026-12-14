@@ -2054,7 +2054,8 @@ const MUGHAL_STANDARDS: Standard[] = [
  * The pound Scots in pounds sterling, by the dated ratios its sources give: 4 under James III
  * (1460–1488), 5 by 1560, and 12 from the Union of the Crowns in 1603 to the Union of 1707, a
  * convention for accounts (Murray 2002, BNJ 72 p. 116), not a coin's weight (R-040). The years
- * between are interpolated (E); before James III there is no value.
+ * between are interpolated (E). Before James III, Cochran-Patrick's acts and proclamations of 1357–1456;
+ * before 1357 there is no value.
  */
 export const SCOTS_POUND = wiki('Pound Scots', [
 	'It was introduced by David I, in the 12th century, on the Carolingian monetary system of a pound divided into 20 shillings, each of 12 pence.',
@@ -2106,7 +2107,72 @@ const COCHRAN_1598_DEC = book(
 	194,
 	'twa graines, fiue pund fiue shillings'
 );
+// Before James III, from the acts and English proclamations Cochran-Patrick prints (R-040, 2026-12-14).
+const COCHRAN_1357 = book('cochran-patrick-1876-1', 1, [
+	'recipiatur per regnum Scocie ad verum valorem',
+	'equipolleat monete currenti in'
+]);
+const COCHRAN_1373 = book(
+	'cochran-patrick-1876-1',
+	10,
+	'Le Eoi voet qe la moneye de quatre deniers Descoce soit mys et courge en value de trois deniers'
+);
+const COCHRAN_1387 = book('cochran-patrick-1876-1', 11, 'sterlingum pro obolo et quadrante');
+const COCHRAN_1398 = book(
+	'cochran-patrick-1876-1',
+	15,
+	'quod grossus de moneta Scocie in valorem duorum denariorum de moneta Anglicana'
+);
+const COCHRAN_1451 = book('cochran-patrick-1876-1', 19, [
+	'Item at the Inglis grote of the quhilk viij grottis haldis ane vnce haf course richt',
+	'swa for viij d the pece'
+]);
+const COCHRAN_1456 = book(
+	'cochran-patrick-1876-1',
+	21,
+	'the Henry Inglis noble of pais to be criyt to xxij'
+);
 const SCOTS_POUNDS: AncientAnchor[] = [
+	scots(
+		[1357, 1366],
+		1,
+		'C',
+		'At par with sterling: in 1357 English money was to be taken in Scotland at its true value, and in 1366 the new coin was to equal England’s in weight and metal.',
+		[COCHRAN_1357],
+		'cochran-patrick-1876'
+	),
+	scots(
+		[1373, 1392],
+		4 / 3,
+		'C',
+		'4 pounds Scots to 3 sterling (derived): England took the Scottish groat of 4d at 3d in 1373, and its penny at three farthings in 1387.',
+		[COCHRAN_1373, COCHRAN_1387],
+		'cochran-patrick-1876'
+	),
+	scots(
+		[1398, 1423],
+		2,
+		'C',
+		'2 pounds Scots to the pound sterling (derived): England took Scottish money at half its face from 1398 (Cochran-Patrick’s date; the ordinance is of Richard II’s fourteenth year), until it was banned in 1423.',
+		[COCHRAN_1398],
+		'cochran-patrick-1876'
+	),
+	scots(
+		[1451, 1451],
+		2,
+		'C',
+		'2 pounds Scots to the pound sterling (derived): Scotland’s parliament had the English groat of 4d pass for 8d in 1451.',
+		[COCHRAN_1451],
+		'cochran-patrick-1876'
+	),
+	scots(
+		[1456, 1456],
+		3.3,
+		'D',
+		'About 3.3 pounds Scots to the pound sterling (derived): in 1456 the English noble, 6s 8d sterling, was cried at 22s Scots. A gold coin’s rating, so rougher than the silver ones.',
+		[COCHRAN_1456],
+		'cochran-patrick-1876'
+	),
 	scots(
 		[1460, 1488],
 		4,
@@ -4635,6 +4701,12 @@ export const ANCIENT_CITES = [
 	{ label: 'LINEAGE X-INM → INR, Act XVII of 1835', cite: ACT_XVII_1835 },
 	{ label: 'ANCIENT X-GBS James III', cite: JAMES_III },
 	{ label: 'ANCIENT X-GBS 1560–1707', cite: SCOTS_NRS },
+	{ label: 'ANCIENT X-GBS 1357 (Cochran-Patrick)', cite: COCHRAN_1357 },
+	{ label: 'ANCIENT X-GBS 1373 (Cochran-Patrick)', cite: COCHRAN_1373 },
+	{ label: 'ANCIENT X-GBS 1387 (Cochran-Patrick)', cite: COCHRAN_1387 },
+	{ label: 'ANCIENT X-GBS 1398 (Cochran-Patrick)', cite: COCHRAN_1398 },
+	{ label: 'ANCIENT X-GBS 1451 (Cochran-Patrick)', cite: COCHRAN_1451 },
+	{ label: 'ANCIENT X-GBS 1456 (Cochran-Patrick)', cite: COCHRAN_1456 },
 	{ label: 'ANCIENT X-GBS 1561 (Cochran-Patrick)', cite: COCHRAN_1561 },
 	{ label: 'ANCIENT X-GBS 1582 (Cochran-Patrick)', cite: COCHRAN_1582 },
 	{ label: 'ANCIENT X-GBS 1591 (Cochran-Patrick)', cite: COCHRAN_1591 },

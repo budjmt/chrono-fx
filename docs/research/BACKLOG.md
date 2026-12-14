@@ -1191,7 +1191,12 @@ reuse terms and a catalog start date stay open.
     (p. 101; 4 to 1, which replaces Wikipedia's 5 for 1560–61), £4 8s by the Act of 6 August 1591 (p. 119; 8.8),
     £5 3s 4d on 30 October 1598 (p. 134) and £5 5s on 18 December 1598 (p. 194; 10.42 on average), all
     **derived**; and a mint chronicle's "punde sterling gaif bot of auld iiij li giffis now vij li vj s viij d"
-    of about 1582 (p. 105; 7.33), C. Years between are interpolated (E). Still open: anything before 1460;
+    of about 1582 (p. 105; 7.33), C. Years between are interpolated (E). Before 1460, 2026-12-14, from the acts and English
+    proclamations in Cochran-Patrick vol. 1 (pp. 1–21): par in 1357–66 (English money "ad verum valorem"; the 1366
+    coin to equal England's), C; 4/3 in 1373–92 (England took the Scots groat of 4d at 3d, the penny at three
+    farthings), C; 2 in 1398–1423 (at half its face) and 1451 (the English groat at 8d), C; about 3.3 in 1456 (the
+    English noble cried at 22s), D. Edward IV's new penny at 3d in 1467 (p. 34) isn't used, as it falls inside the
+    James III anchor. Still open: anything before 1357;
   - Scottish prices (Gibson and Smout: licence and access), so that Britain's needn't stand in. **Done
     2026-12-13** (commit `R-040: …`), by the user's decision: Fife's bear fiars, 1556–86 and 1619–1707, from
     Gibson and Smout's database (archived 1997; free with a reference to its URL), as economy `GB-SCT`, with
