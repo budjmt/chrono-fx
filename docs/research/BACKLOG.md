@@ -1396,6 +1396,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   wampum equalling one stuiver"; 160 white beads to the guilder (20 stuivers, Wikipedia "Dutch guilder"), valued by
   the guilder's 9.8 g of silver in 1637–1673 (Allen–Unger), 0.0613 g a bead, C; the black bead as two white. New England's own legal rates (beads to the penny), and New Jersey's six
   white to the penny (undated), are not used. Still open: the Massachusetts General Court's rates of 1637–1661.
+- 2026-12-14: the Fatimid dinar (`X-EGF`, 910–1171) added from Wikipedia ("Fatimid coinage", Internet Archive copy of
+  2025-10-01, and "Gold dinar"): a mithqal of 4.25 g taken as fine gold, D. Still open: assays by period (Oddy's and
+  Ehrenkreutz's), and the dinar's weight in Egypt and the Levant; the dirham's falling silver (50% under al-Zahir,
+  25–30% under al-Adid) is not used.
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
   0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the

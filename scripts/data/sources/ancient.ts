@@ -304,6 +304,32 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Carthaginian currency'
 	},
 	{
+		id: 'X-EGF',
+		name: 'Fatimid dinar',
+		aliases: [
+			'Fatimid',
+			'Fatimids',
+			'dinar',
+			'gold dinar',
+			'red dinar',
+			"al-Mu'izz",
+			'Ifriqiya',
+			'Kairouan',
+			'Cairo',
+			'Egypt',
+			'mithqal'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// From al-Mahdi's first dinars at Kairouan (910 or 911) to the end of the dynasty (1171).
+		validFrom: 910,
+		validTo: 1171,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Fatimid coinage'
+	},
+	{
 		id: 'X-ETA',
 		name: 'Aksumite gold coin',
 		aliases: ['Aksum', 'Axum', 'Aksumite', 'Endybis', 'Ezana', 'Ethiopia', 'Eritrea', 'AU unit'],
@@ -5550,6 +5576,33 @@ const aksum = (
 	cites: [AKSUM(quote), AKSUM_GOLD],
 	source: 'wiki-aksumite-currency'
 });
+/**
+ * The Fatimid dinar (R-024, 2026-12-14): the mithqal of 4.25 g (Wikipedia, "Gold dinar"), of a
+ * fineness Wikipedia's "Fatimid coinage" calls exceptionally high for most of the dynasty and often
+ * 100% after al-Amir's reform, though some studies dispute it. Taken as fine, D: no Fatimid weight
+ * standard is given, and dinars struck in the Levant were often lighter.
+ */
+const FATIMID = (quote: string | string[]) => doc('enwiki-fatimid-coinage', quote);
+const FATIMID_STANDARDS: Standard[] = [
+	{
+		years: [910, 1171],
+		grams: 4.25,
+		tier: 'D',
+		how: 'A dinar of one mithqal, 4.25 g, taken as fine gold: the Fatimids’ dinars were known for their purity, often 100% after al-Amir’s reform, though some studies dispute it and the Levant’s dinars were often lighter.',
+		cites: [
+			wiki('Gold dinar', 'The weight of the dinar is 1 mithqal (4.25 grams'),
+			FATIMID([
+				'Early Fatimid gold dinar of al-Mahdi, struck at Kairouan in 910 or 911.',
+				'the fineness of Fatimid gold coinage is generally reported to have remained exceptionally high throughout most of their history.',
+				'This high standard of fineness is corroborated by some modern studies',
+				'which often reached 100% purity.',
+				'the full dinar was often of less weight than its Egyptian counterpart.',
+				'By the time of the last Fatimid caliph, al-Adid (r. 1160–1171)'
+			])
+		],
+		source: 'wiki-fatimid-coinage'
+	}
+];
 const AKSUM_STANDARDS: Standard[] = [
 	aksum(
 		[270, 329],
@@ -6091,6 +6144,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-EGD', hub: 'XAG', reach: REACH, anchors: anchorsOf(PTOLEMAIC_STANDARDS) },
 	{ id: 'X-INK', hub: 'XAU', reach: REACH, anchors: anchorsOf(KUSHAN_STANDARDS) },
 	{ id: 'X-ETA', hub: 'XAU', reach: REACH, anchors: anchorsOf(AKSUM_STANDARDS) },
+	{ id: 'X-EGF', hub: 'XAU', reach: REACH, anchors: anchorsOf(FATIMID_STANDARDS) },
 	{ id: 'X-TNC', hub: 'XAU', reach: REACH, anchors: anchorsOf(CARTHAGE_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },
@@ -6272,6 +6326,7 @@ export const ANCIENT_CITES = [
 		...PTOLEMAIC_STANDARDS,
 		...KUSHAN_STANDARDS,
 		...AKSUM_STANDARDS,
+		...FATIMID_STANDARDS,
 		...CARTHAGE_STANDARDS,
 		...GRIVNA_STANDARDS,
 		...MUSCOVY_EARLY,

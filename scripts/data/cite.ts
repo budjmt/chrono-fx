@@ -344,6 +344,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251222094036id_/https://en.wikipedia.org/wiki/Grivna',
 		html: true
 	},
+	'enwiki-fatimid-coinage': {
+		citation: 'Wikipedia, “Fatimid coinage” (Internet Archive copy, 2025-10-01)',
+		url: 'https://en.wikipedia.org/wiki/Fatimid_coinage',
+		text: 'https://web.archive.org/web/20251001132421id_/https://en.wikipedia.org/wiki/Fatimid_coinage',
+		html: true
+	},
 	'enwiki-aksumite-currency': {
 		citation: 'Wikipedia, “Aksumite currency” (Internet Archive copy, 2025-12-19)',
 		url: 'https://en.wikipedia.org/wiki/Aksumite_currency',

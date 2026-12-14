@@ -408,6 +408,12 @@ export const CONTEXT: Record<
 		context:
 			'Rus’ before the kopek: the grivna of silver, a Novgorod ingot of 204 g (11th–14th centuries); then the ruble of account, 216 dengas of 0.8 g (c. 1400), falling to 200 Moscow dengas of 0.4 g (late 15th – early 16th centuries). No fineness given.'
 	},
+	'wiki-fatimid-coinage': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Fatimid dinar, 910–1171: a mithqal of 4.25 g, taken as fine gold, as the dynasty’s dinars were known for their purity (disputed by some studies; the Levant’s were often lighter).'
+	},
 	'wiki-aksumite-currency': {
 		group: 'fx',
 		tier: 'D',

@@ -2261,6 +2261,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'wiki-fatimid-coinage': {
+		id: 'wiki-fatimid-coinage',
+		name: 'Wikipedia — Fatimid coinage (the gold dinar, 910–1171)',
+		url: 'https://en.wikipedia.org/wiki/Fatimid_coinage',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Fatimid coinage',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Fatimid_coinage',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-aksumite-currency': {
 		id: 'wiki-aksumite-currency',
 		name: 'Wikipedia — Aksumite currency (the gold coin, 270–600)',
