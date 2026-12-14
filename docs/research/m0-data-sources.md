@@ -1093,6 +1093,23 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Recall:** entries were found by the word "labour" in the OCR. Some lines it misread were missed; the Brandsby
   wage book has more than were read. The medians rest on what was found.
 
+### English day wages, 1795–1893 (2026-12-14, R-034)
+
+- **Used:** A. L. Bowley, _Wages in the United Kingdom in the Nineteenth Century_ (Cambridge, 1900), source
+  `bowley-agricultural-wages` (© Cambridge University Press; figures cited as facts, with short quotes). The fold-out
+  table "Nominal weekly wages of agricultural labourers" at the end (PDF p. 167, no printed page), row "General
+  Average": Bowley's average over England's counties of the ordinary weekly cash wage at each general inquiry, read
+  from the page image. Section IV (pp. 25–35) explains it: drink and perquisites left out, earnings in separate
+  columns.
+- **Figures:** 7s 3d (1767–70, Young), 9s 0d (1795), 9s 6d (1824), 10s 3d (1832–33; the 1834 commissioners' 10s
+  8d not used), 10s 3d (1837), 9s 7d (1851), 11s 7d (1860–61), 12s 5d (1867–71), 13s 9d (1879–81), 13s 4d
+  (1892–93). The earnings columns (14s 6d in 1867–70, 15s 9d in 1892) are left out.
+- **Rule:** one `X-XWG` point per inquiry, hub GBP, a sixth of the week a day (as Rogers vol. V), C, its span the
+  inquiry's years; interpolated (E) between, and from Rogers' 1793 to 1795. 1767–70 is not added: its 14½d agrees
+  with Rogers vol. VII's 14d (R-083), which covers those years. "In days of work" is offered before 1894 (spec D14).
+  Farm wages stand for unskilled work, as building labourers' wages are known only for towns in this book (London 2s
+  2d a day about 1778, p. 82).
+
 ### Older currencies, and sources for them (2026-12-04)
 
 56 currencies that the ISO codes and CLDR leave out (`scripts/data/older-currencies.ts`), from the Prussian thaler and the Ottoman lira to

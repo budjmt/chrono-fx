@@ -1057,6 +1057,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/historyofagricul04rogeuoft'
 		}
 	},
+	'bowley-agricultural-wages': {
+		id: 'bowley-agricultural-wages',
+		name: 'Bowley, Wages in the United Kingdom in the Nineteenth Century (agricultural labourers’ weekly wages, England, 1795–1893)',
+		url: 'https://archive.org/details/wagesinunitedkin00bowl',
+		license:
+			'Copyright Cambridge University Press (1900); figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Bowley, A. L.',
+			date: '1900',
+			title: 'Wages in the United Kingdom in the Nineteenth Century',
+			detail:
+				'Table "Nominal weekly wages of agricultural labourers", at the end of the book, row "General Average"; pp. 25–35',
+			publisher: 'Cambridge University Press',
+			url: 'https://archive.org/details/wagesinunitedkin00bowl'
+		}
+	},
 	'wiki-aureus': {
 		id: 'wiki-aureus',
 		name: 'Wikipedia — Aureus (Rome’s gold for silver at 1:12; the aureus at 25 denarii)',

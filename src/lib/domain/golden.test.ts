@@ -2511,7 +2511,7 @@ describe('golden: a labourer’s day in England, 1342–1350 (M5)', () => {
 	});
 });
 
-describe('golden: a labourer’s day in England, 1401–1793 (R-034, R-083, Rogers)', () => {
+describe('golden: a labourer’s day in England, 1401–1893 (R-034, R-083, Rogers, Bowley)', () => {
 	const days = (year: number) => amount(run(1, 'GBP', year, 'X-XWG', year, 'cti'));
 
 	it('is a mason’s labourer’s 3¾ to 4¼ pence in the fifteenth century (C)', () => {
@@ -2549,7 +2549,19 @@ describe('golden: a labourer’s day in England, 1401–1793 (R-034, R-083, Roge
 		expect(run(1, 'GBP', 1750, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 		// 1723–1732 has too few entries: between 12d and 14d, rated E.
 		expect(run(1, 'GBP', 1727, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
-		expect(run(1, 'GBP', 1794, 'X-XWG', 1794, 'cti').ok).toBe(false);
+	});
+
+	it('is a farm labourer’s week ÷ 6 from 1795 to 1893, Bowley’s general average (C)', () => {
+		// 9s 0d in 1795: 18 pence a day; 9s 7d in 1851; 13s 9d in 1879–81; 13s 4d in 1892–93.
+		near(days(1795), 1440 / 108, 1e-5);
+		near(days(1851), 1440 / 115, 1e-5);
+		near(days(1881), 1440 / 165, 1e-5);
+		near(days(1893), 1440 / 160, 1e-5);
+		expect(run(1, 'GBP', 1851, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
+		// Between the inquiries, and from Rogers' 1793 to 1795: interpolated, E.
+		expect(run(1, 'GBP', 1794, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'GBP', 1845, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'GBP', 1894, 'X-XWG', 1894, 'cti').ok).toBe(false);
 	});
 
 	it('is joined to the statute’s 1½ pence only by interpolation, rated E', () => {

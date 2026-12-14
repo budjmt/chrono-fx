@@ -960,6 +960,16 @@ export const BOOKS = {
 	},
 	// Vol. VII (1902), edited by Rogers' son after his death: the entries for 1703–1793 with no
 	// averages (R-083). Printed p. 493 is PDF p. 513.
+	// Bowley (1900): the table of agricultural wages is a fold-out at the end (PDF p. 167, no
+	// printed page), so its figures are read from the page image and the prose is quoted.
+	// Printed p. 25 is PDF p. 39.
+	'bowley-1900': {
+		citation:
+			'Bowley, A. L. (1900). Wages in the United Kingdom in the Nineteenth Century. Cambridge: Cambridge University Press',
+		url: 'https://archive.org/details/wagesinunitedkin00bowl',
+		file: '.cache/books/bowley-1900.pdf',
+		offset: 14
+	},
 	'rogers-1902': {
 		citation:
 			'Rogers, J. E. T. (1902). A History of Agriculture and Prices in England, vol. VII, 1703–1793, part I. Oxford: Clarendon Press',

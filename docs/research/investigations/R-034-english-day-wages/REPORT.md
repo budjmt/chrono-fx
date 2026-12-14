@@ -108,3 +108,30 @@ region's. The result: 13d in 1703–1712 (18.5 days for a pound) to 16d from 177
 
 **Not done.** Arthur Young's tours (part II, document XI), a check about 1770: part II's scan was not read. Bowley and
 the Board of Trade for 1794–1914.
+
+## 2026-12-14 · Bowley's farm wages, 1795–1893 (Claude Code)
+
+A. L. Bowley, _Wages in the United Kingdom in the Nineteenth Century_ (Cambridge, 1900;
+[Internet Archive](https://archive.org/details/wagesinunitedkin00bowl)), ends with a fold-out table of agricultural
+labourers' nominal weekly wages by county and inquiry, with a "General Average" for England (read from the page
+image, PDF p. 167). Section IV (pp. 25–35) says the tables "summarize the information as to the ordinary weekly
+wages" (p. 25), that local differences "tend to be eliminated in the general average" (p. 30), and that drink and
+perquisites are left out (p. 27).
+
+| Inquiry  | General average | Pence a day (÷ 6) | Used        |
+| -------- | --------------- | ----------------- | ----------- |
+| 1767–70  | 7s 3d           | 14.5              | no (Rogers) |
+| 1795     | 9s 0d           | 18                | yes         |
+| 1824     | 9s 6d           | 19                | yes         |
+| 1832–33  | 10s 3d          | 20.5              | yes         |
+| 1833     | 10s 8d          | 21.3              | no          |
+| 1837     | 10s 3d          | 20.5              | yes         |
+| 1851     | 9s 7d           | 19.2              | yes         |
+| 1860–61  | 11s 7d          | 23.2              | yes         |
+| 1867–71  | 12s 5d          | 24.8              | yes         |
+| 1879–81  | 13s 9d          | 27.5              | yes         |
+| 1892–93  | 13s 4d          | 26.7              | yes         |
+
+Young's 1767–70 average, 14½d a day, matches the 14d derived from Rogers vol. VII for 1763–1772, a check on R-083.
+Integrated as `X-XWG` points, C, interpolated between (E); "in days of work" offered before 1894. Still open: 1894–2009
+(Bowley's later work and the Board of Trade's), and 1351–1400.

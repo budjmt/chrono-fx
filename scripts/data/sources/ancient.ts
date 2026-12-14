@@ -2321,7 +2321,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				hyperpyronWage(),
 				serjeantWage(),
 				statuteWage(),
-				...rogersWages()
+				...rogersWages(),
+				...bowleyWages()
 			]
 		},
 		{ id: 'X-XBL', hub: 'XAG', reach: REACH, anchors: await babylonBarley() }
@@ -2986,6 +2987,43 @@ const ROGERS_V_CITES = [
 	book('rogers-1887', 672, 'WEEKLY AVERAGES, EXCEPT'),
 	book('rogers-1887', 673, "WEEK'S WORK")
 ];
+const BOWLEY_CITES = [
+	book('bowley-1900', 25, 'summarize the information as to the ordinary weekly wages'),
+	book('bowley-1900', 30, 'tend to be eliminated in the general average')
+];
+/**
+ * [year, span, shillings, pence, years as printed]: the "General Average" row of Bowley's table
+ * of agricultural labourers' nominal weekly wages in England (1900, at the end of the book; read
+ * from the page image). Weekly wages, not earnings: the 1867–70 and 1892 columns of earnings
+ * (14s 6d, 15s 9d) are left out. 1832–33 is the two inquiries of 1832 and 1833 together (the
+ * 1834 commissioners' 10s 8d is a third, not used). 1767–70's 7s 3d (Young) agrees with Rogers
+ * vol. VII's 14d a day and is not added.
+ */
+const BOWLEY_AGRICULTURE: [number, number, number, number, string][] = [
+	[1795, 0, 9, 0, '1795'],
+	[1824, 0, 9, 6, '1824'],
+	[1832, 1, 10, 3, '1832–33'],
+	[1837, 0, 10, 3, '1837'],
+	[1851, 0, 9, 7, '1851'],
+	[1860, 1, 11, 7, '1860–61'],
+	[1869, 2, 12, 5, '1867–71'],
+	[1880, 1, 13, 9, '1879–81'],
+	[1892, 1, 13, 4, '1892–93']
+];
+const bowleyWages = (): AncientAnchor[] =>
+	BOWLEY_AGRICULTURE.map(([year, span, s, d, when]): AncientAnchor => {
+		const week = s * 12 + d;
+		return {
+			year,
+			span,
+			// Days per pound: 240 pence over a sixth of the week.
+			value: 1440 / week,
+			tier: 'C',
+			source: 'bowley-agricultural-wages',
+			note: `A labourer’s day in England, ${when}: ${s}s ${d}d a week, Bowley’s general average of farm labourers’ weekly wages across the counties; a sixth of it, ${(week / 6).toFixed(2)} pence, is a day (${(1440 / week).toFixed(1)} days for a pound). ${BOWLEY_CITES.map(citeText).join(' ')}`,
+			hub: 'GBP'
+		};
+	});
 const ROGERS_VII_CITES = [
 	book('rogers-1902', 493, 'PRICES OF LABOUR'),
 	book('rogers-1902', 493, 'chiefly from the North and East Ridings of Yorkshire')
@@ -4476,6 +4514,7 @@ export const ANCIENT_CITES = [
 	...ROGERS_IV_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1401–1582 (Rogers)', cite })),
 	...ROGERS_V_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1583–1702 (Rogers)', cite })),
 	...ROGERS_VII_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1703–1793 (Rogers)', cite })),
+	...BOWLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1795–1893 (Bowley)', cite })),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 800–1070 (Byzantium)', cite })),
 	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 550–1092 (Byzantium)', cite })),
