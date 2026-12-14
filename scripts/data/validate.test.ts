@@ -62,15 +62,20 @@ describe('checkContinuity', () => {
 	});
 
 	it('names the years a missing link in the chain leaves uncovered', () => {
-		// Western Han cash covers 80 BCE–8 CE.
+		// Western Han cash covers 80 BCE–8 CE, and the Sasanian drachm 224–651.
 		expect(checkContinuity(without('X-XRD'), history)).toEqual([
+			'continuity: no currency converts to today in 9–223'
+		]);
+		expect(checkContinuity(without('X-XRD', 'X-XSN'), history)).toEqual([
 			'continuity: no currency converts to today in 9–311'
 		]);
-		expect(checkContinuity(without('X-XRD', 'X-CNW'), history)).toEqual([
+		expect(checkContinuity(without('X-XRD', 'X-CNW', 'X-XSN'), history)).toEqual([
 			'continuity: no currency converts to today in 60 BCE–311'
 		]);
-		// Merovingian gold covers 575–674 (R-050).
-		expect(checkContinuity(without('X-XRS'), history)).toEqual([
+		// The Sasanian drachm covers the solidus's years too; without both, Merovingian gold
+		// (575–674, R-050) still leaves 389–574.
+		expect(checkContinuity(without('X-XRS'), history)).toEqual([]);
+		expect(checkContinuity(without('X-XRS', 'X-XSN'), history)).toEqual([
 			'continuity: no currency converts to today in 389–574'
 		]);
 		// The hyperpyron covers 1093–1208 too, Chinese cash the Song (960–1249), and the Venetian

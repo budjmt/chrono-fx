@@ -1074,6 +1074,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'wiki-sasanian-coinage': {
+		id: 'wiki-sasanian-coinage',
+		name: 'Wikipedia — Sasanian coinage (the silver drachm of about 4 g)',
+		url: 'https://en.wikipedia.org/wiki/Sasanian_coinage',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Sasanian coinage',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Sasanian_coinage',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-statute-labourers': {
 		id: 'wiki-statute-labourers',
 		name: 'Wikipedia — Statute of Labourers 1351 (its wage schedule)',

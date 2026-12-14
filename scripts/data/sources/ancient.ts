@@ -241,6 +241,42 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
+		id: 'X-XPD',
+		name: 'Persian daric',
+		aliases: [
+			'daric',
+			'darics',
+			'Achaemenid',
+			'Achaemenid Empire',
+			'Persian Empire',
+			'Darius',
+			'ancient Persia'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Darius I's gold coin, issued by about 500 BCE, until Alexander's conquest (330 BCE).
+		validFrom: -499,
+		validTo: -329,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Daric'
+	},
+	{
+		id: 'X-XSN',
+		name: 'Sasanian drachm',
+		aliases: ['drachm', 'Sasanian', 'Sassanid', 'Sasanian Empire', 'Persian drachm', 'dirham'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// From Ardashir I (224) to the fall of the empire (651).
+		validFrom: 224,
+		validTo: 651,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Sasanian coinage'
+	},
+	{
 		id: 'X-XBS',
 		name: 'Babylonian shekel (of silver)',
 		aliases: [
@@ -4843,6 +4879,47 @@ const DARIC_CITES = [
 	)
 ];
 const DARIC_RATIO = (20 * 5.5) / 8.4;
+/** The daric itself (R-024, 2026-12-14): 8.4 g at 95.83% gold, from about 500 BCE to 330 BCE. */
+const DARIC_GOLD = wiki('Daric', [
+	'Darius I (521–486 BC) introduced a new thick gold coin which had a standard weight of 8.4 grams',
+	'The gold used in the coins was of very high quality with a purity of 95.83%'
+]);
+const DARIC_DATED = wiki(
+	'Siglos',
+	'by around 500 BCE, a clay tablet, issued in year 22 of the reign of Darius I, contained the impression on clay of two Type II Sigloi'
+);
+const DARIC_STANDARDS: Standard[] = [
+	{
+		years: [-499, -329],
+		grams: 8.4 * 0.9583,
+		low: 8.1 * 0.9583,
+		high: 8.5 * 0.9583,
+		tier: 'C',
+		how: `Darius’s daric of 8.4 g (8.10–8.50 g) at 95.83% gold: ${(8.4 * 0.9583).toFixed(2)} g of gold (derived). From about 500 BCE, when a tablet of Darius’s 22nd year bears the new coins’ impression, to Alexander’s conquest in 330 BCE.`,
+		cites: [DARIC_GOLD, DARIC_CITES[2]!, DARIC_DATED, DARIC_CITES[3]!],
+		source: 'wiki-daric'
+	}
+];
+/**
+ * The Sasanian drachm (R-024, 2026-12-14): "about 4 grams" of "rather pure silver" (Wikipedia,
+ * "Sasanian coinage"), taken as fine: D, the weight being approximate and the fineness unstated.
+ */
+const SASANIAN = (quote: string | string[]) => wiki('Sasanian coinage', quote);
+const SASANIAN_STANDARDS: Standard[] = [
+	{
+		years: [224, 651],
+		grams: 4,
+		tier: 'D',
+		how: 'A thin silver coin of about 4 g, of “rather pure silver”, taken as fine (derived).',
+		cites: [
+			SASANIAN([
+				'It is a large thin coin (a novelty at the time) that weighs about 4 grams',
+				'It was made of rather pure silver and produced in large quantities by all Sasanian kings.'
+			])
+		],
+		source: 'wiki-sasanian-coinage'
+	}
+];
 const DARIC_ANCHOR: AncientAnchor = {
 	// 500–330 BCE, astronomically −499 to −329.
 	year: -414,
@@ -5011,6 +5088,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
 	{ id: 'X-XMS', hub: 'XAU', reach: REACH, anchors: anchorsOf(MEROVINGIAN_STANDARDS) },
 	{ id: 'X-XUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(UMAYYAD_STANDARDS) },
+	{ id: 'X-XPD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DARIC_STANDARDS) },
+	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
 	{ id: 'X-XEP', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
@@ -5179,6 +5258,8 @@ export const ANCIENT_CITES = [
 		...STAVRATON_STANDARDS,
 		...MEROVINGIAN_STANDARDS,
 		...UMAYYAD_STANDARDS,
+		...DARIC_STANDARDS,
+		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,
 		...VENLIRA_STANDARDS,

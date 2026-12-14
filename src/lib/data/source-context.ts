@@ -366,6 +366,12 @@ export const CONTEXT: Record<
 		context:
 			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
 	},
+	'wiki-sasanian-coinage': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Sasanian silver drachm, 224–651, by its silver: a thin coin of about 4 g, of rather pure silver (taken as fine). An approximate weight and no assay, so D.'
+	},
 	'wiki-statute-labourers': {
 		group: 'fx',
 		tier: 'D',

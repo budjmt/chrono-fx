@@ -837,7 +837,11 @@ rate statistics_, 2025, each country's "Currency history"):
   History of the Early Islamic Precious Metal Coinage of North Africa and the Iberian Peninsula_, Oxford DPhil, 2014,
   vol. 2, p. 440), C; filed under the caliphate's lands. And the Umayyad dirham (`X-XDH`, 698–750): 2.97 g nominal
   (2.71 g on average in 698–704, Wikipedia) with about 6% copper at Wasit until 717–721, then "fine, unalloyed
-  silver" (Merkel, Oravisjärvi and Kershaw, _Antiquity_ 97, 2023, p. 1570), D. Not added: the Abbasid coins after 750. No link to anything: R-043 found the dinar–dirham
+  silver" (Merkel, Oravisjärvi and Kershaw, _Antiquity_ 97, 2023, p. 1570), D. Not added: the Abbasid coins after 750.
+- 2026-12-14: the Persian daric (`X-XPD`, 500–330 BCE), 8.4 g (8.10–8.50 g) at 95.83% gold (Wikipedia, "Daric"), C; and
+  the Sasanian drachm (`X-XSN`, 224–651), "about 4 grams" of "rather pure silver" (Wikipedia, "Sasanian coinage"), taken as fine, D. Not linked to each other or to the dirham. Not added: the siglos (as a
+  twentieth of the daric it is a tariff, not a coin of its own here) and the Fatimid dinar (Wikipedia gives its
+  fineness only in words, and no weight). No link to anything: R-043 found the dinar–dirham
   relation a market one, not the 7:10 of weight. The details text waits on a rebuild (Wikipedia returned 429).
 - **Question:** West Germany's tables cover currencies the catalog lacks: South Vietnam's piastre (35 to 1961, 118
   at the end of 1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966), Poland's złoty of 1944–50
@@ -1331,7 +1335,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
 - **The Muscovite denga and kopek, 2026-12-14 (Claude Code):** Wikipedia ("Russian ruble", "Denga", "Kopek") gives
   the 1534 structure (the accounting ruble of 100 Novgorod dengas, the kopeks, or 200 Moscow dengas) and dengas of about
   0.14 g by the end, but no kopek weights for 1534–1704. Needs a numismatic source (Spasski, or Mel'nikova) before the
-  ruble can be carried back from 1704.
+  ruble can be carried back from 1704. Lead, unread: the Moscow Kremlin Museums' "Russian coins from the 16th–17th
+  centuries" (treasures.kreml.ru, showcase 4), which a search summary says gives the kopek's weight standards from
+  1535–38 (0.64 g in 1606–10, 0.60, 0.51 in 1611, down to 0.28 g by 1698–1704); the site returned 504 on
+  2026-12-14.
   <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices
