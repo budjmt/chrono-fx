@@ -1174,9 +1174,7 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Roman Egypt, 215–259 CE:** West, "The cost of living in Roman Egypt", _Classical Philology_ 11 (1916), p. 297,
   public domain (JSTOR Early Journal Content, Internet Archive `jstor-261854`): a bricklayer's assistant earning 2
   drachmae a day in 215, "an amount that is paid to an ordinary laborer in 258/59". Half a denarius at Harper's four
-  drachmai to the tetradrachm and a tetradrachm to the denarius: 2 days a denarius, 237 CE ± 25, D, hub `X-XRD`. The
-  years either side (175–211, 263–300) stay without a result: anchors are joined only within a hub, and Harper's wages
-  and the Edict's are in silver. West's 4th-century wages (200 talents a month) and his 4 keratia a day under
+  drachmai to the tetradrachm and a tetradrachm to the denarius: 2 days a denarius, 237 CE ± 25, D, hub `X-XRD`. West's table (p. 304) adds "178/9 A.D. laborers per day 8 ob." (B.G.U. 359), after Harper's wages end in 174: 3.5 days a denarius at 28 obols to the denarius, 179 CE ± 12, D. The Edict's 25 denarii (301) now stand in denarii too, the same in silver, so 192–211 and 263–300 are joined (E). Anchors are joined only within a hub, and `build-history` now sorts each series' anchors by year (`anchorAt` relies on it; X-XWG's were out of order), with a check in `data:validate`. In silver these wages run 0.66 g a day in 179, 0.55 g in 237 and 0.07 g in 258, where the denarius's silver (Estiot and Mairat) had collapsed while Egypt's wages in drachmas had not; against wheat (16–20 drachmae an artaba, West p. 297) 2 drachmae is an ordinary day. West's 4th-century wages (200 talents a month) and his 4 keratia a day under
   Anastasius (wages at the building of Dara, "said to be extremely high") were not used; nor was a thesis's "around 1
   solidus per year" for 5th–6th-century Egypt (Borek, Queen's, citing Johnston and West 1949), a tenth of Morrisson and
   Cheynet's 10 nomismata a year. Late Rome, 302–549 CE, has no point.

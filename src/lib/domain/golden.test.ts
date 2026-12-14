@@ -1272,9 +1272,11 @@ describe('golden: in days of work (M5)', () => {
 		const d = run(1, 'X-XRD', 250, 'USD', 2020, 'labour');
 		expect(d.ok && d.tier).toBe('D');
 		near(amount(run(1, 'X-XRD', 250, 'X-XWG', 250, 'cti')), 2, 1e-5);
-		// Not joined to Harper's wages (to 174) or the Edict (301), which are in silver.
-		expect(run(1, 'X-XRD', 190, 'USD', 2020, 'labour').ok).toBe(false);
-		expect(run(1, 'X-XRD', 280, 'USD', 2020, 'labour').ok).toBe(false);
+		// West p. 304: 8 obols in 178/79, 3.5 days a denarius.
+		near(amount(run(1, 'X-XRD', 179, 'X-XWG', 179, 'cti')), 3.5, 1e-5);
+		// Joined to it and to the Edict (in denarii), E.
+		expect(((r) => r.ok && r.tier)(run(1, 'X-XRD', 200, 'USD', 2020, 'labour'))).toBe('E');
+		expect(((r) => r.ok && r.tier)(run(1, 'X-XRD', 280, 'USD', 2020, 'labour'))).toBe('E');
 	});
 
 	it('pays a farm labourer 25 denarii a day in 301, with his keep (the Edict, D)', () => {

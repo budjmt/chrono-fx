@@ -60,6 +60,11 @@ function checkSeries(
 	const at = (y: Year) => `${kind}.${key}[${y}]`;
 	const end = s.start + s.values.length - 1;
 	const tierOf = new Map<Year, string>();
+	// anchorAt finds the points either side of a year by their order.
+	const anchors = s.anchors ?? [];
+	for (let i = 1; i < anchors.length; i++)
+		if (anchors[i]!.year < anchors[i - 1]!.year)
+			problems.push(`${kind}.${key}: anchor ${anchors[i]!.year} after ${anchors[i - 1]!.year}`);
 	for (const seg of s.segments) {
 		const [from, to, src, tier, note] = seg;
 		if (from > to || from < s.start || to > end)

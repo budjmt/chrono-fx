@@ -1355,9 +1355,11 @@ function edictWage(): AncientAnchor {
 	return {
 		year: 301,
 		span: 0,
-		value: TROY_OUNCE / grams,
+		// In denarii, as the Edict has it, so that it joins West's denarius wages of 215–259.
+		value: 1 / 25,
 		tier: 'D',
 		source: 'kropff-2016',
+		hub: 'X-XRD',
 		note: `A farm labourer’s day in Diocletian’s Edict on Maximum Prices (301): 25 denarii with his keep, the most he could be paid. At 6,000 denarii a pound (328.9 g) of silver, ${grams.toFixed(2)} g of silver, besides his meals. ${citeText(EDICT_WAGE_CITE)} ${citeText(EDICT_SILVER_CITE)}`
 	};
 }
@@ -2807,6 +2809,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				delosWage(),
 				athens330Wage(),
 				egypt237Wage(),
+				egypt179Wage(),
 				...(await harperWages()),
 				edictWage(),
 				byzantineWage(),
@@ -4138,6 +4141,22 @@ const EGYPT_237_WAGE_CITES = [
 		"In 215 A.D. we find a bricklayer's assistant earning 2 drachmae per day; an amount that is paid to an ordinary laborer in 258/59 A.D."
 	)
 ];
+/**
+ * Roman Egypt, 178/79 CE: labourers at 8 obols a day (West 1916, p. 304, from B.G.U. 359), after
+ * Harper's wages end in 174. In denarii at 28 obols a denarius (Harper's Table 2): 3.5 days a
+ * denarius, converted at the coin's own silver of the day, not Harper's nominal 3.36 g. D. 179 CE
+ * ± 12.
+ */
+const EGYPT_179_WAGE_CITES = [book('west-1916', 304, '178/9 A.D. laborers per day 8 ob.')];
+const egypt179Wage = (): AncientAnchor => ({
+	year: 179,
+	span: 12,
+	value: 28 / 8,
+	tier: 'D',
+	source: 'west-1916',
+	note: `A labourer’s day in Roman Egypt, 178/79 CE: 8 obols, at 28 obols to the denarius. ${[...EGYPT_179_WAGE_CITES, OBOL_CITE].map(citeText).join(' ')} Egypt’s wages stand for the empire’s.`,
+	hub: 'X-XRD'
+});
 const egypt237Wage = (): AncientAnchor => ({
 	year: 237,
 	span: 25,
@@ -6530,6 +6549,7 @@ export const ANCIENT_CITES = [
 	...DELOS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 250 BCE (Delos)', cite })),
 	...ATHENS_330_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 330 BCE (Athens)', cite })),
 	...EGYPT_237_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 215–259 (Egypt)', cite })),
+	...EGYPT_179_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 178/79 (Egypt)', cite })),
 	...ATHENS_STATE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 400 BCE (Athens)', cite })),
 	...POLYBIUS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 150 BCE (Rome)', cite })),
 	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite })),

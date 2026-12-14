@@ -2553,12 +2553,14 @@ async function main() {
 	// pound: its silver to 1788 (sources/allen-unger.ts), its dollar rate from 1789.
 	for (const a of [...(await ancientSeries()), await poundSilver(), await guilderSilver()]) {
 		const yearly = fx[a.id];
+		// In year order: anchorAt finds the points either side of a year by it.
+		const anchors = [...a.anchors].sort((x, y) => x.year - y.year);
 		fx[a.id] = {
 			...yearly,
-			start: yearly?.start ?? Math.floor(a.anchors[0]!.year),
+			start: yearly?.start ?? Math.floor(anchors[0]!.year),
 			values: yearly?.values ?? [],
 			segments: yearly?.segments ?? [],
-			anchors: a.anchors.map(({ source, note, value, low, high, ...p }) => ({
+			anchors: anchors.map(({ source, note, value, low, high, ...p }) => ({
 				...p,
 				value: sig(value),
 				...(low !== undefined && high !== undefined ? { low: sig(low), high: sig(high) } : {}),
