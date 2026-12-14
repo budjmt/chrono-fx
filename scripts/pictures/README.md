@@ -155,6 +155,16 @@ and Zambian kwacha. The Hong Kong Monetary Authority's and Iceland's pages were 
 would not open (a certificate error), São Tomé's bank site did not resolve, and Zambia's renders
 only with JavaScript (all 2026-12-14).
 
+A fourth pass used the Hong Kong Monetary Authority's 1,000 dollars note of the 2018 series (its
+notice requires written consent for reproductions of notes, but not for images viewed on screens)
+and the People's Bank of China's 50 yuan of the 2019 edition, both already marked as specimens, as
+fair use; and, from Commons' categories, 500,000 đồng polymer notes, the Burundian 100 francs of
+2011 and the Eritrean 10 nakfa of 1997. Still without a picture of current designs: the Qatari
+riyal, New Taiwan dollar, Icelandic króna, São Tomé dobra, South Sudanese pound and Zambian kwacha.
+The State Bank of Vietnam's, the Central Bank of Iceland's and the Banco Central de São Tomé e
+Príncipe's pages show no images of notes; Qatar's, Burundi's and South Sudan's central banks' sites
+did not answer.
+
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
 

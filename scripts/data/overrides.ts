@@ -1532,6 +1532,33 @@ export interface RestrictedUse {
 }
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// Used as fair use (D15), from the issuers' own sites (2026-12-14). The HKMA's notice requires its written
+	// consent for reproductions of notes, but not for images viewed on screens; both images carry a specimen mark.
+	'Hong Kong 1,000 dollars note of the 2018 series, HSBC (Hong Kong Monetary Authority)': {
+		image:
+			'https://www.hkma.gov.hk/media/eng/img/key-functions/money/notes-and-coins/notes/design-security-features-of-currency-notes/2018/HSBC/1000/banknotes_hsbc_1000_front_mark.jpg',
+		page: 'https://www.hkma.gov.hk/eng/key-functions/money/hong-kong-currency/notes/design-and-security-features-of-currency-notes/',
+		license: 'Fair use',
+		author: 'Hong Kong Monetary Authority',
+		via: 'the Hong Kong Monetary Authority',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright."
+		}
+	},
+	"Renminbi 50 yuan note of the 2019 edition (People's Bank of China)": {
+		image: 'http://www.pbc.gov.cn/rmyh/2019rmb/img/fangda-50-zheng_big.jpg',
+		page: 'http://www.pbc.gov.cn/rmyh/2019rmb/index.html',
+		license: 'Fair use',
+		author: "People's Bank of China",
+		via: "the People's Bank of China",
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright."
+		}
+	},
 	// Used as fair use (D15), from the issuing bank's own site (2026-12-14), which states no terms.
 	'Tonga 10 paʻanga note of the 2023 series (National Reserve Bank of Tonga)': {
 		image: 'https://www.reservebank.to/data/imgs/corps/currency/series/2023/10Paanga_OBV.jpg',
@@ -3635,6 +3662,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'China 1 yuan (Flickr, nayukim)',
 			shape: 'note',
 			alt: "1 yuan note of the People's Bank of China (detail)"
+		},
+		{
+			file: "Renminbi 50 yuan note of the 2019 edition (People's Bank of China)",
+			shape: 'note',
+			alt: '50 yuan note of the 2019 edition'
 		}
 	],
 	IQD: [
@@ -4665,6 +4697,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'HKD coins both side.png',
 			shape: 'coin',
 			alt: 'Coins of the Hong Kong dollar'
+		},
+		{
+			file: 'Hong Kong 1,000 dollars note of the 2018 series, HSBC (Hong Kong Monetary Authority)',
+			shape: 'note',
+			alt: '1,000 dollars note of the 2018 series, issued by HSBC'
 		}
 	],
 	AED: [
@@ -4762,6 +4799,27 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Double stater Vima Kadphises Guimet MG24356 (cropped).jpg',
 			shape: 'coin',
 			alt: 'Gold double dinara of Vima Kadphises, about 113–127 CE'
+		}
+	],
+	VND: [
+		{
+			file: 'Several 500,000-dong banknotes fanned out on the reverse sides and stacked to form a circle-like shape.jpg',
+			shape: 'note',
+			alt: '500,000 đồng polymer notes, fanned out (photo 2025)'
+		}
+	],
+	BIF: [
+		{
+			file: 'Burundi Franc 100 front.jpg',
+			shape: 'note',
+			alt: '100 francs note, 2011'
+		}
+	],
+	ERN: [
+		{
+			file: '10 nakfa.jpg',
+			shape: 'note',
+			alt: '10 nakfa note of the 1997 series'
 		}
 	]
 };
