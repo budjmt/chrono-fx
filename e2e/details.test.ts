@@ -243,8 +243,8 @@ test('quoted sources come before a neighbour’s article, each excerpt with its 
 	const first = history.locator('blockquote').first();
 	await expect(first.locator('p')).toHaveCount(3);
 	await expect(first.locator('p').first()).toHaveAttribute('lang', 'fr');
-	await expect(first.getByRole('link')).toHaveCount(1); // its source alone
-	await expect(first.getByRole('button', { name: 'Translate from French' })).toBeVisible();
+	await expect(first.locator('p').nth(1)).toHaveText(/^\[…\] Les deux frères/);
+	await expect(first.getByRole('link')).toHaveCount(2); // its source, and Translate
 	await expect(first).toContainText('Les Mérovingiens continuèrent à frapper en Provence');
 	await expect(first.getByRole('link', { name: /^Blet-Lemarquand/ })).toHaveText(/p\. 179$/);
 	await expect(history.getByRole('heading', { level: 5, name: 'Tremissis' })).toBeVisible();
@@ -279,21 +279,39 @@ test('a browser that must download its model translates when asked', async ({ pa
 	await expect(first.locator('p.translation').first()).toHaveText('EN: Les Mérovingiens con');
 });
 
-test('without a translator, a quotation opens alone on a page in its language, made in the browser', async ({
+test('without a translator, a quotation opens alone on a page in its language', async ({
 	page
 }) => {
 	await page.addInitScript(() => delete (globalThis as Record<string, unknown>).Translator);
 	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
-	await dialog
+	const link = dialog
 		.locator('section.history blockquote')
 		.first()
-		.getByRole('button', { name: 'Translate from French' })
-		.click();
-	// In the same tab (browsers inside apps often ignore a new one), and not from the server.
-	await expect(page).toHaveURL(/^blob:/);
+		.getByRole('link', { name: 'Translate from French' });
+	// In the same tab: browsers inside apps often ignore a link to a new one.
+	await expect(link).not.toHaveAttribute('target', /./);
+	await link.click();
+	// One page for every quotation, given it in the address after "#".
+	await expect(page).toHaveURL(/\/quote\.html#lang=fr&p=/);
 	await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
 	await expect(page.locator('blockquote p')).toHaveCount(3);
+	await expect(page.locator('blockquote p').nth(2)).toHaveText(/^\[…\] La fabrication/);
 	await expect(page.locator('footer')).toHaveAttribute('lang', 'en');
+	await expect(page.locator('#source a')).toHaveText(/Blet-Lemarquand.*p\. 179$/);
 	await page.getByRole('link', { name: 'Back to ChronoFX' }).click();
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('the quotation page shows what it is given as text, and links only to the web', async ({
+	page
+}) => {
+	const q = new URLSearchParams({ lang: 'fr"><b', p: '<img src=x onerror=alert(1)>' });
+	q.set('cite', 'Evil');
+	q.set('url', 'javascript:alert(1)');
+	await page.goto(`/quote.html#${q}`);
+	await expect(page.locator('html')).toHaveAttribute('lang', 'und');
+	await expect(page.locator('blockquote p')).toHaveText('<img src=x onerror=alert(1)>');
+	await expect(page.locator('blockquote img')).toHaveCount(0);
+	await expect(page.locator('#source')).toHaveText('Evil');
+	await expect(page.locator('#source a')).toHaveCount(0);
 });

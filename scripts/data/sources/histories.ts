@@ -12,6 +12,11 @@ interface Excerpt {
 	cite: Citation;
 	/** BCP 47 language of the passage, when not English. */
 	lang?: string;
+	/**
+	 * The passage follows straight on from the one before in the source (a footnote mark aside),
+	 * so nothing between them is left out. Without it, "[…]" marks the gap.
+	 */
+	follows?: true;
 }
 
 interface History {
@@ -101,12 +106,15 @@ export const HISTORIES: History[] = [
 					'Als Vorläufer dieses Rheinischen Guldens mögen die Einzelprägungen der vier Kurfürsten gelten, die spätestens ab 1354 begannen. Diese waren nach Gewicht und Gepräge noch echte Florine: 66 von ihnen gingen auf die Kölner Mark von 233,856 g, das Raugewicht betrug also 3,543 g, der Feingehalt von 23½ Karat bedeutete ein Feingewicht von 3,469 g.'
 				)
 			),
-			de(
-				doc(
+			{
+				// After the last, with only the footnote mark "a" between.
+				follows: true,
+				lang: 'de',
+				cite: doc(
 					'dewiki-rheinischer-gulden',
 					'Aber schon mit Gründung des Münzvereines wurde der Feingehalt auf 23 Karat reduziert (= 3,396 g Gold); bis 1417 blieb zumindest das Raugewicht konstant, der Goldanteil wurde jedoch über 22½ Karat 1399 (= 3,322 g), 22 Karat 1409 (= 3,248 g) bis auf 20 Karat (= 2,952 g) abgesenkt.'
 				)
-			),
+			},
 			de(
 				doc(
 					'dewiki-rheinischer-gulden',
@@ -314,6 +322,29 @@ function withPages(cites: Citation[]): string {
 	return `${work}, ${pages.length > 1 ? 'pp.' : 'p.'} ${pages.join(', ')}`;
 }
 
+/** A sentence's end, with any closing quotation mark. */
+const ENDS = /[.!?。]["”’」』]?$/u;
+
+/**
+ * One quotation's paragraphs, with "[…]" wherever the source's words are left out: between two
+ * passages unless the second `follows` (then they are one paragraph), and where a passage starts
+ * or stops mid-sentence.
+ */
+export function marked(excerpts: Excerpt[]): string[] {
+	const paragraphs: string[] = [];
+	for (const e of excerpts) {
+		const text = excerptText(e.cite);
+		if (e.follows && paragraphs.length) paragraphs[paragraphs.length - 1] += ` ${text}`;
+		else paragraphs.push(text);
+	}
+	return paragraphs.map((p, i) => {
+		const cutBefore = i > 0 || /^\p{Ll}/u.test(p);
+		// A gap already marked at the end of the paragraph before needs no second mark.
+		const before = cutBefore && !(i > 0 && !ENDS.test(paragraphs[i - 1]!)) ? '[…] ' : '';
+		return `${before}${p}${ENDS.test(p) ? '' : ' […]'}`;
+	});
+}
+
 /** A currency's passages as quotations: those next to each other from one work together. */
 export function quotations(h: History): CurrencyHistory['quotes'] {
 	const groups: Excerpt[][] = [];
@@ -326,7 +357,7 @@ export function quotations(h: History): CurrencyHistory['quotes'] {
 	return groups.map((g) => {
 		const lang = g[0]!.lang;
 		return {
-			paragraphs: g.map((e) => excerptText(e.cite)),
+			paragraphs: marked(g),
 			...(lang ? { lang } : {}),
 			source: { citation: withPages(g.map((e) => e.cite)), url: g[0]!.cite.url }
 		};

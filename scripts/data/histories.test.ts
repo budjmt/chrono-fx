@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { book } from './cite.js';
-import { excerptText, HISTORIES, quotations } from './sources/histories.js';
+import { excerptText, HISTORIES, marked, quotations } from './sources/histories.js';
 
 describe('histories', () => {
 	it('show the source’s words alone, parts joined where some are left out', () => {
@@ -22,5 +22,21 @@ describe('quotations', () => {
 		const ota = quotations(HISTORIES.find((h) => h.id === 'X-OTA')!);
 		expect(ota.map((q) => q.lang)).toEqual([undefined, 'tr']);
 		expect(ota[0]!.source.citation).toMatch(/pp\. 34, 58, 135, 19$/);
+	});
+});
+
+describe('marked', () => {
+	const at = (quote: string | string[], follows?: true) => ({
+		cite: book('blet-lemarquand-2010', 179, quote),
+		...(follows ? { follows } : {})
+	});
+	it('marks a gap between passages, and where one starts or stops mid-sentence', () => {
+		expect(marked([at('A b.'), at('C d.')])).toEqual(['A b.', '[…] C d.']);
+		expect(marked([at('the end.')])).toEqual(['[…] the end.']);
+		expect(marked([at('A b'), at('C d.')])).toEqual(['A b […]', 'C d.']);
+		expect(marked([at(['A b.', 'C d.'])])).toEqual(['A b. […] C d.']);
+	});
+	it('joins a passage that follows straight on, with no mark', () => {
+		expect(marked([at('A b.'), at('C d.', true)])).toEqual(['A b. C d.']);
 	});
 });

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { quotePage, quotePageUrl } from '#lib/format/quote-page.js';
+	import { asset } from '$app/paths';
+	import { quoteHash } from '#lib/format/quote-page.js';
 	import {
 		browserCan,
 		languageName,
@@ -14,8 +15,8 @@
 	 * citation. One in another language can be
 	 * translated for the reader on the spot (src/lib/format/translate.ts): by the browser on
 	 * load when it can do so without a download, else when asked, else (and until the browser
-	 * has answered) on a page of the quotation alone in its language, made here and kept in
-	 * memory (quote-page.ts), which the browser offers to translate as it would any page. It
+	 * has answered) on a page of the quotation alone in its language (static/quote.html, given
+	 * the quotation in its address), which the browser offers to translate as it would any page. It
 	 * opens in the same tab: browsers inside apps often ignore a link to a new one. The
 	 * translation is shown as the machine's, under the original, and never kept.
 	 */
@@ -29,13 +30,10 @@
 		source: { citation: string; url: string };
 	} = $props();
 
-	/** The quotation's own page, made when first asked for. */
-	let pageUrl: string | undefined;
-	function openPage() {
-		if (!lang) return;
-		pageUrl ??= quotePageUrl(quotePage(paragraphs, lang, source, location.href));
-		location.href = pageUrl;
-	}
+	/** The template page; the single-file build can't open files beside it, so the live site's. */
+	const page =
+		import.meta.env.MODE === 'file' ? `${__LIVE_SITE__}/quote.html` : asset('quote.html');
+	const pageUrl = $derived(lang ? `${page}${quoteHash(paragraphs, lang, source)}` : undefined);
 
 	let reader = $state('en');
 	let can = $state<'ready' | 'download' | 'none' | undefined>();
@@ -82,9 +80,9 @@
 					{#if failed}Your browser could not translate it.{/if}
 				{:else}
 					<!-- Until the browser says it can translate here, and when it can't. -->
-					<button type="button" onclick={openPage}>
+					<a href={pageUrl} data-sveltekit-reload>
 						Translate from {languageName(lang, reader)}
-					</button>
+					</a>
 				{/if}
 			</span>
 		{/if}

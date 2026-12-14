@@ -45,8 +45,9 @@ Where no article covers the currency itself (the Merovingian solidus has only th
 its details quote its sources instead (`sources/histories.ts`), before the article: passages
 in the source's own words and language, each with its source and page, checked against the
 source by `pnpm data:citations`. No text is written for the app. Where the browser can't translate a
-quotation not in English in the page, it can open it alone on a page in its language, made in the
-browser (`src/lib/format/quote-page.ts`), which it offers to translate. The passages count as an
+quotation not in English in the page, it opens it alone on a page in its language
+(`static/quote.html`, given the quotation in its address), which it offers to translate. "[…]"
+marks where a quotation leaves out the source's words. The passages count as an
 article about the currency. Points that need other data (a symbol, a picture, a lineage link, price data) are
 improved where the data is gathered; the report lists what each page still lacks.
 
