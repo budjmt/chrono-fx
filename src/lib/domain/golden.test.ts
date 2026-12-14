@@ -2722,7 +2722,8 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 	it('takes the farm minimum from ministers’ tables, the Commons Library and members, 1982–2007 (C, D)', () => {
 		near(days(1983), 1 / ((75.4 * 8) / 40), 1e-5); // £75.40 for 40 hours, June 1983
 		expect(run(1, 'GBP', 1984, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
-		near(days(1998), 1 / (4.12 * 8), 1e-5);
+		near(days(1998), 1 / ((166.08 * 8) / 39), 1e-5); // the Board's report, from 7 June 1998
+		expect(run(1, 'GBP', 1998, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 		near(days(2007), 1 / (5.74 * 8), 1e-5);
 		expect(run(1, 'GBP', 2000, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 		expect(run(1, 'GBP', 2007, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });

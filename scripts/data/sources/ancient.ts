@@ -3495,10 +3495,18 @@ const HANSARD_CITES = {
 		'https://researchbriefings.files.parliament.uk/documents/RP97-133/RP97-133.pdf',
 		'the basic hourly rate it now sets for full time standard workers aged 19 or over is £4.12 an hour'
 	),
-	1998: doc('twfy-1998-03-09', [
-		'the permanent full-time rate currently set by that legislation, which is £4.12 per hour',
-		'It is £4.12; I checked the order.'
-	]),
+	// The Board's report for 1998, a lending copy in the Internet Archive, read in the borrower's
+	// browser (R-084). Its hours aren't given: 39, as in 1995 (RP 95/7); £160.85 for 39 hours is the
+	// £4.12 an hour a member gave on 9 March 1998 (HC Deb c149).
+	1998: read(
+		'Ministry of Agriculture, Fisheries and Food and Welsh Office (1999). Report on Wages in Agriculture, 1 January to 31 December 1998. London: The Stationery Office, Appendix II, p. 25',
+		'https://archive.org/details/reportonwagesina0000fish',
+		[
+			'MINIMUM RATES OF PAY IN FORCE IN 1998 FOR FULL TIME AND PART TIME STANDARD WORKERS',
+			'7 June 1998 to 31 December 1998',
+			'Basic Pay'
+		]
+	),
 	2000: doc(
 		'twfy-2000-06-28',
 		'The standard agricultural adult hourly rate is £4.57 in England and Wales'
@@ -3514,9 +3522,9 @@ const HANSARD_CITES = {
  * County committees' rates averaged to 1939, one national rate from 1940 (1945 on here). With no
  * hours given, a day is a sixth of the week, as before 1914; with them, eight hours at the week's
  * hourly rate, as for today's minimum wage: derived. 1982–84 from a minister's table (June each
- * year, 40 hours). 1995 and 1997 from House of Commons Library research papers (R-084). An
- * hourly rate is given as 8 hours' pay for 8 hours: from 1997, from the Library, members' speeches
- * (1998, 2000, D) and a minister's table of the Agricultural Wages Order's grade 2, the standard worker
+ * year, 40 hours). 1995 and 1997 from House of Commons Library research papers, 1998 from the
+ * Board's report (R-084). An hourly rate is given as 8 hours' pay for 8 hours: 1997, a member's
+ * speech (2000, D) and a minister's table of the Agricultural Wages Order's grade 2, the standard worker
  * (2007).
  */
 const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSARD_CITES][] = [
@@ -3546,11 +3554,17 @@ const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSAR
 	[1984, 82.8 * 240, 40, 'from 3 June 1984', 1982],
 	[1995, 145.09 * 240, 39, 'in force in January 1995', 1995],
 	[1997, 4.12 * 240 * 8, 8, 'full-time standard workers aged 19 or over, from 1 June 1997', 1997],
-	[1998, 4.12 * 240 * 8, 8, 'the full-time rate in force in March 1998', 1998],
+	[
+		1998,
+		166.08 * 240,
+		39,
+		'basic pay of standard workers aged 19 and over from 7 June 1998; a 39-hour week, as in 1995',
+		1998
+	],
 	[2000, 4.57 * 240 * 8, 8, 'the standard adult rate, June 2000', 2000],
 	[2007, 5.74 * 240 * 8, 8, 'grade 2, the Order’s year from October 2006', 2007]
 ];
-const SPEECHES = new Set([1998, 2000]);
+const SPEECHES = new Set([2000]);
 const money = (pence: number): string => {
 	const p = Math.round(pence * 2) / 2;
 	const s = Math.floor(p / 12);

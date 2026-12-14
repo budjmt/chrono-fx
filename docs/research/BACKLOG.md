@@ -2384,6 +2384,9 @@ P3 · Suited to: Codex or Deep Research (sources may need a library) · Origin: 
   (HC Deb 29 November 1967 vol 755 c424), amount not given; skilled workers' minimum £106.16 (Order of 2 June 1985,
   HC Deb 22 July 1985); Scotland's general farm worker £150.55 a week (HC Deb 1 July 1996 vol 280 cc271–2W; a
   separate board). The remaining years need the Board's printed reports or orders.
+- **1998 from the Board's report (2026-12-14, Claude Code):** the 1999 report (a lending copy the user borrowed)
+  gives 1998's basic pay, £166.08 from 7 June 1998 (Appendix II, p. 25), C, in place of a member's speech; it has no
+  table of earlier years.
 - **Blocked 2026-12-14 (Claude Code):** on copies of the Agricultural Wages Board's yearly reports or Wages Orders
   for 1962–68 and 1985–94 (and 1996), from a library; [OUTREACH.md](OUTREACH.md) item 12.
 - **Acceptance:** S1, S2, S3; each rate quoted with its page or column, and the week's hours.

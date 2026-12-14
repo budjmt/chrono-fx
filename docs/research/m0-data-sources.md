@@ -1140,6 +1140,17 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   timing of changes within each year.
 - **Not used:** the 1999 report (Internet Archive lending copy only).
 
+### English day wages, 1998: the Wages Board's report (2026-12-14, R-084)
+
+- **Used:** MAFF and Welsh Office, _Report on Wages in Agriculture, 1 January to 31 December 1998_ (The Stationery
+  Office, 1999), Appendix II, p. 25, "Minimum rates of pay in force in 1998 for full time and part time standard
+  workers", column "Basic Pay": £160.85 a week (20 and over) to 6 June 1998, £166.08 (19 and over) from 7 June 1998
+  (Order 1998 AWB No. 1, Appendix III, p. 27). A lending copy in the Internet Archive (`reportonwagesina0000fish`),
+  borrowed by the user and read in their browser by the windows-chrome worker; cited with `read()`.
+- **Hours:** the report gives none. 39, as in Research Paper 95/7 (1995); £160.85 ÷ 39 = £4.124, the £4.12 an hour a
+  member gave on 9 March 1998, which this replaces (D → C). 1998 is eight hours at £166.08 for 39 hours.
+- **Not there:** no table of earlier years' rates. The 2012 report (in `.cache/books/`) has none either.
+
 ### English day wages, 1995 and 1997: House of Commons Library (2026-12-14, R-084)
 
 - **Used:** Research Paper 95/7, _A Minimum Wage_ (17 January 1995): "This sets a minimum wage (currently £145.09

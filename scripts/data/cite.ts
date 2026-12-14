@@ -134,18 +134,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://api.parliament.uk/historic-hansard/written_answers/1981/dec/07/agricultural-wages-board',
 		html: true
 	},
-	// Farm workers' minimum wages, 1998–2007, in TheyWorkForYou's copy of Hansard (R-034; Open
+	// Farm workers' minimum wages, 2000–2007, in TheyWorkForYou's copy of Hansard (R-034; Open
 	// Parliament Licence v3.0; hansard.parliament.uk refuses scripts).
 	'hansard-1985-03-04': {
 		citation: 'Hansard, HC Deb 4 March 1985 vol 74 cc388–9W',
 		url: 'https://api.parliament.uk/historic-hansard/written_answers/1985/mar/04/agriculture-wages-and-employment',
 		text: 'https://api.parliament.uk/historic-hansard/written_answers/1985/mar/04/agriculture-wages-and-employment',
-		html: true
-	},
-	'twfy-1998-03-09': {
-		citation: 'Hansard, HC Deb 9 March 1998 c149 (TheyWorkForYou)',
-		url: 'https://www.theyworkforyou.com/debates/?id=1998-03-09a.149.2',
-		text: 'https://www.theyworkforyou.com/debates/?id=1998-03-09a.149.2',
 		html: true
 	},
 	'twfy-2000-06-28': {

@@ -472,7 +472,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A labourer’s day in England, 1921–2007: the minimum wage of an ordinary adult farm worker in England and Wales, as stated in the Commons. Until 1939 an average of county committees’ rates; from 1940 one national rate. A sixth of the week is a day, or eight hours once the hours are given (1969 on). 1995 and 1997 come from House of Commons Library research papers; 1998 and 2000 from members’ speeches, not ministers’ answers, rated D. Many earned more than the minimum. Years between statements are interpolated; 1953–1961 and 2009 come from the Board’s reports.'
+			'A labourer’s day in England, 1921–2007: the minimum wage of an ordinary adult farm worker in England and Wales, as stated in the Commons. Until 1939 an average of county committees’ rates; from 1940 one national rate. A sixth of the week is a day, or eight hours once the hours are given (1969 on). 1995 and 1997 come from House of Commons Library research papers and 1998 from the Wages Board’s report; 2000 from a member’s speech, not a minister’s answer, rated D. Many earned more than the minimum. Years between statements are interpolated; 1953–1961 and 2009 come from the Board’s reports.'
 	},
 	'wiki-aureus': {
 		group: 'fx',

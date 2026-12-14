@@ -222,3 +222,9 @@ over Rogers' thatcher. One point, 1375 ± 25, D; 1350 stays with the statute's p
 Research Papers 95/7 (17 January 1995: "currently £145.09 for a 39 hour week") and 97/133 (4 December 1997, p. 23:
 £4.12 an hour for full-time standard workers aged 19 or over, Order of 1 June 1997) give two points in the 1985–97
 gap, C. Read in a browser, as the Library's file server refuses scripts. 1985–94 and 1996 stay interpolated.
+
+## 2026-12-14 · 1998 from the Wages Board's report (R-084, Claude Code)
+
+The _Report on Wages in Agriculture_ for 1998 (1999), Appendix II, p. 25: basic pay of standard workers £160.85 a week
+to 6 June 1998 and £166.08 from 7 June. With 39 hours (RP 95/7), £160.85 is £4.12 an hour, as a member said in March
+1998. 1998 now rests on the report (C), not the speech (D).
