@@ -31,6 +31,11 @@ on exact counts.
   - Inflation: doi:10.34894/MMUGQL.
   - Gold Standard: doi:10.34894/0PLMSY.
 
+  Licence history of Exchange Rates to UK Pound (checked in a browser 2026-12-13, R-054): versions 1.0 to 3.1
+  (2026-01-08) are CC0 1.0; version 3.2 (2026-12-14 CET) changed only the licence, to CC BY-SA 4.0. The cached
+  file was fetched under CC0, and the user decided (2026-12-13) to keep using it under those terms, credited as
+  before. A newer download would be CC BY-SA.
+
   The clio-infra.eu site itself states no license. Its disclaimer asks users to consult the underlying sources named in each dataset's working paper (for FX: Denzel 2010, Schneider/Schwarzer/Denzel 1994–97, IMF IFS), so we cite those alongside Clio Infra. **Used.**
 
 - **IMF (IFS / IMF Data):** free reuse with attribution ("Source: International Monetary Fund, <database>" + link); only commercial use needs permission. **Usable** as a fill, but WB and BIS already redistribute the same IFS series, so it's only needed for gaps.

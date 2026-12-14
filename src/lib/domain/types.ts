@@ -458,6 +458,12 @@ export interface History {
 	 * (R-055): Paris for France, 1500–1797. Absent years are the country's own.
 	 */
 	places?: Record<EconomyId, PricePlace[]>;
+	/**
+	 * Market exchange rates for years whose `fx` values come from the coins' metal (the guilder
+	 * before 1776), as anchors in their hub (units per pound sterling), read only by the methods
+	 * that follow exchange rates (R-054). "By weight of metal" keeps the metal.
+	 */
+	market?: Record<CurrencyId, AnnualSeries>;
 }
 
 /** One place standing in for an economy's prices over some years (History.places). */

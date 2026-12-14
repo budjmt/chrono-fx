@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
 import { book, BOOKS, citeText, doc, factbook, read, wiki, type Citation } from './cite.js';
+import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
 type Point = { value: number; source: string; tier: Tier; note?: string };
@@ -104,6 +105,41 @@ export const CLIO_UNITS: {
  *   - Belgium before 1844 (about 12), Switzerland before 1852 (about 10.9) and Jamaica in 1840 (1.71): an older money.
  *   - France 1796–97: the years when paper money collapsed.
  */
+/**
+ * Market rates to the pound before 1800, used only by the methods that follow exchange rates
+ * (itc, cti, ref): "by weight of metal" keeps the coins' metal (R-054, the user's decision of
+ * 2026-12-13, option B). Clio Infra's file as fetched under CC0 (version 3.1).
+ */
+export const MARKET_POUND: {
+	area: string;
+	id: CurrencyId;
+	years: [from: number, to: number][];
+	/** Units of `id` per pound in `year`, from Clio's figure; undefined leaves the year out. */
+	rate: (v: number, year: number) => number | undefined;
+	note: (year: number) => string;
+}[] = [
+	{
+		area: 'NL',
+		id: 'NLG',
+		years: [[1638, 1775]],
+		rate: (v, y) =>
+			AMSTERDAM_AGIO[y] === undefined ? undefined : v * (1 + AMSTERDAM_AGIO[y] / 100),
+		note: (y) =>
+			`London’s rate on Amsterdam (Denzel, via Clio Infra), in the Bank of Amsterdam’s money, turned into current guilders by that year’s agio of ${AMSTERDAM_AGIO[y]}%. ${citeText(MCCUSKER_AGIO_CITE)}.`
+	},
+	{
+		area: 'FR',
+		id: 'X-XLT',
+		// Not John Law's years, when the livre's metal changed within months, nor after 1788.
+		years: [
+			[1663, 1715],
+			[1727, 1788]
+		],
+		rate: (v) => v,
+		note: () => 'London’s rate on Paris, in livres tournois (Denzel, via Clio Infra).'
+	}
+];
+
 export const CLIO_POUND: {
 	area: string;
 	id: CurrencyId;

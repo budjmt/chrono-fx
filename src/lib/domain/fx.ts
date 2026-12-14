@@ -69,8 +69,39 @@ export function currentCrossRate(
 	};
 }
 
-/** A currency's rate for a period: that day's, else that month's, else that year's average. */
-function rateAt(history: History, monthly: Monthly | undefined, id: CurrencyId, when: Period) {
+/**
+ * A currency's rate for a period: that day's, else that month's, else that year's average. With
+ * `market`, a market rate first where the year's value is the coins' metal (History.market),
+ * in the currency it is quoted in (the pound).
+ */
+function rateAt(
+	history: History,
+	monthly: Monthly | undefined,
+	id: CurrencyId,
+	when: Period,
+	market = false
+) {
+	const mk = market ? pointAt(history.market?.[id], when.year) : undefined;
+	if (mk) {
+		const note = mk.note !== undefined ? history.notes?.[mk.note] : undefined;
+		const basis: StepBasis = {
+			series: 'fx',
+			key: id,
+			from: when.year,
+			to: when.year,
+			source: history.sources[mk.source]!.id,
+			tier: mk.tier,
+			...(note ? { note } : {})
+		};
+		return {
+			value: mk.value,
+			basis,
+			onDay: false,
+			yearly: !!when.month,
+			wholeMonth: false,
+			hub: hubAt(history.market![id], when.year)
+		};
+	}
 	// The dollar is the unit rates are quoted in, so its yearly value is any month's too.
 	const d = id === 'USD' ? undefined : dayPointAt(monthly?.days?.[id], when);
 	const m = d ?? (id === 'USD' ? undefined : monthPointAt(monthly?.fx[id], when));
@@ -117,17 +148,18 @@ function chainOf(
 	history: History,
 	monthly: Monthly | undefined,
 	id: CurrencyId,
-	when: Period
+	when: Period,
+	market = false
 ): Link[] {
 	const out: Link[] = [
 		{ node: id, value: 1, basis: [], yearly: false, onDay: false, wholeMonth: false }
 	];
 	for (let node = id; node !== 'USD' && out.length < 6;) {
-		const r = rateAt(history, monthly, node, when);
+		const r = rateAt(history, monthly, node, when, market);
 		if (!r) break;
 		const prev = out.at(-1)!;
 		// A hub is what a series' anchors are quoted in; its yearly values are always per dollar.
-		node = hubAt(history.fx[node], when.year);
+		node = r.hub ?? hubAt(history.fx[node], when.year);
 		out.push({
 			node,
 			value: prev.value * r.value,
@@ -151,13 +183,17 @@ export function pastCrossRate(
 	from: CurrencyId,
 	to: CurrencyId,
 	when: Period,
-	monthly?: Monthly
+	monthly?: Monthly,
+	/** Prefer market rates to the metal where both exist (History.market). */
+	market = false
 ): CrossRate {
 	if (from === to) {
 		return { ok: true, rate: 1, step: { operation: 'identity', currency: from, tier: 'A' } };
 	}
-	const as = chainOf(history, monthly, from, when);
-	const bs = chainOf(history, monthly, to, when);
+	// A coin's worth in silver or gold is its metal, whatever the market paid for it.
+	const mk = market && ![from, to].some((x) => x === 'XAU' || x === 'XAG');
+	const as = chainOf(history, monthly, from, when, mk);
+	const bs = chainOf(history, monthly, to, when, mk);
 	const a = as.find((x) => bs.some((y) => y.node === x.node));
 	if (!a) return { ok: false, missing: as.length === 1 ? from : to };
 	const b = bs.find((y) => y.node === a.node)!;

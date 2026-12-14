@@ -33,6 +33,7 @@ import type {
 	LineageLink,
 	Monthly,
 	PricePlace,
+	SeriesAnchor,
 	SeriesSegment,
 	Source,
 	SourceId,
@@ -74,6 +75,7 @@ import {
 	exchangeControl,
 	parallelPremium,
 	CLIO_POUND,
+	MARKET_POUND,
 	FX_COLLAPSES,
 	CLIO_UNITS,
 	DEC_NOT_RECENT,
@@ -1886,6 +1888,29 @@ async function main() {
 		if (pts.size) fxPoints.set(p.id, pts);
 	}
 
+	// Market rates before 1800, beside the metal (R-054): read only by the exchange-rate methods.
+	const market: NonNullable<History['market']> = {};
+	// Units per pound, as anchors in the pound: before 1789 the pound has no rate to the dollar.
+	for (const p of MARKET_POUND) {
+		const anchors: SeriesAnchor[] = [];
+		for (const [from, to] of p.years)
+			for (let y = from; y <= to; y++) {
+				const v = clioPound.get(p.area)?.get(y);
+				const r = v === undefined ? undefined : p.rate(v, y);
+				if (r === undefined) continue;
+				anchors.push({
+					year: y,
+					span: 0,
+					value: sig(r),
+					tier: 'C',
+					source: srcIdx('clio-gbp'),
+					note: noteIdx(`A market rate, to the pound sterling: ${p.note(y)}`)
+				});
+			}
+		if (anchors.length)
+			market[p.id] = { start: anchors[0]!.year, values: [], segments: [], anchors, hub: 'GBP' };
+	}
+
 	const wheat = await wheatRatios();
 	// Today's day of work, through the same last year as wheat's prices.
 	const wages = wageRatios(Math.max(...wheat.map((w) => w.year)));
@@ -2496,7 +2521,8 @@ async function main() {
 		cpi,
 		notes,
 		episodes,
-		places: placesOf(cpi, usedSources)
+		places: placesOf(cpi, usedSources),
+		market
 	};
 
 	const { changed, json } = writeDataFile<History>(OUT, 'history', history);

@@ -91,7 +91,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-051](#r-051) | Rice for East Asia; barley norms for Mesopotamia                                 | P3  | open       |             |                                              |
 | [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex       |                                              |
 | [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | handed-off | Codex       |                                              |
-| [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | open       |             |                                              |
+| [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | done       |             |                                              |
 | [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | done       |             |                                              |
 | [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open       |             |                                              |
 | [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open       |             |                                              |
@@ -113,8 +113,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-073](#r-073) | The louis d'or and écu: 1703–1725, and 1726                                      | P2  | open       |             |                                              |
 | [R-074](#r-074) | Older sub-unit systems                                                           | P2  | open       |             |                                              |
 | [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | open       |             |                                              |
+| [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | open       |             |                                              |
 
-Next free ID: **R-076**.
+Next free ID: **R-077**.
 
 ---
 
@@ -1473,6 +1474,13 @@ Clio's upstream source.
   exchange-rate dataset (doi:10.34894/5NLBWR) was CC0 to version 3.1 (2026-01-08), which the cached file was
   fetched under; version 3.2 (2026-12-14 CET) changed only the licence, to CC BY-SA 4.0. Open: the market rates
   for the guilder and the livre (option B), which wait on the user's decision on that licence.
+- **Decided by the user 2026-12-13 and integrated** (commit `R-054: …`): keep the CC0 copy (version 3.1), and use
+  McCusker's agio (1978, table 2.6, transcribed from the user's borrowed copy by the Chrome worker; data in
+  [the folder](investigations/R-054-market-versus-bullion/data/2026-12-13-mccusker-table-2.6-agio.csv)) to turn
+  Clio's bank guilders into current ones. `History.market` holds market rates to the pound for the guilder
+  (1638–1775, the years with an agio) and the livre tournois (1663–1715, 1727–1788), C, read only by `itc`, `cti`
+  and `ref`; a conversion into silver or gold keeps the metal. 100 guilders in 1750: £9.15 by exchange, £8.63 by
+  metal. Not done: Spain and Italy (Clio's units unknown; the follow-up in the handoff), the agio after 1775.
 
 <a id="r-055"></a>
 
@@ -1966,6 +1974,23 @@ P3 · Suited to: Codex · Origin: R-071
   After 1863 the gold peso rose against the silver one, so later years have no value.
 - **The moidore, 2026-12-11:** 4$800 réis for 1688–1800, B (Wikipedia, "Moidore": "its real value was 20% higher
   or 4,800 réis from 1688 to 1800"); the dates were found in the article's body.
+
+<a id="r-076"></a>
+
+### R-076 · West Indies currencies before 1840: McCusker's tables
+
+P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (2026-12-13)
+
+- **Question:** McCusker (1978), chapter 4, gives each British Caribbean colony's currency against sterling:
+  Barbados (table 4.1, 1687–1775), Jamaica (table 4.2, 1675–1775), the Leeward Islands and others. The app has no
+  West Indian currency before the Jamaican pound of 1840. Which to add, with what years, and what fills
+  1776–1839?
+- **Found 2026-12-13:** table 4.2 transcribed (yearly averages in
+  [the folder](investigations/R-054-market-versus-bullion/data/2026-12-13-mccusker-table-4.2-jamaica.csv)): about
+  106–125 Jamaica pounds per £100 sterling before 1705, 125–135 to 1733, 140 from 1734 to 1775. The user chose to
+  keep it in the notes for now and add the colonies together.
+- **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
+  years after 1775.
 
 ## Ideas (post-v1)
 

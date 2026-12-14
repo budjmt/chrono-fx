@@ -2023,7 +2023,7 @@ export const SOURCES: Record<string, Source> = {
 		id: 'clio-gbp',
 		name: 'Clio Infra, Exchange Rates to UK Pound (Denzel; Schneider et al.)',
 		url: 'https://doi.org/10.34894/5NLBWR',
-		license: 'CC0 1.0',
+		license: 'CC0 1.0 (version 3.1, the copy used; version 3.2 of 2026-12-14 is CC BY-SA 4.0)',
 		ref: ds(
 			{
 				author: 'Bosch, R., & van den Bos, K.',

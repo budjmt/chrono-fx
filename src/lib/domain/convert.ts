@@ -76,7 +76,13 @@ function resolveAt(
 }
 
 /** Exchange rate step between two currencies in use at `when`. */
-function fxAt(ctx: ConversionContext, a: CurrencyId, b: CurrencyId, when: When): Leg {
+function fxAt(
+	ctx: ConversionContext,
+	a: CurrencyId,
+	b: CurrencyId,
+	when: When,
+	market = false
+): Leg {
 	// Currencies joined by fixed ratios (DEM and FRF after 1999) convert exactly.
 	const fixed = a !== b ? ctx.lineage?.fixedPath(a, b, when) : undefined;
 	if (fixed?.length) return { ok: true, id: b, steps: fixed };
@@ -86,7 +92,7 @@ function fxAt(ctx: ConversionContext, a: CurrencyId, b: CurrencyId, when: When):
 		return { ok: true, id: b, steps: [cross.step] };
 	}
 	if (!ctx.history) return { ok: false, reason: 'history-loading' };
-	const cross = pastCrossRate(ctx.history, a, b, when, ctx.monthly);
+	const cross = pastCrossRate(ctx.history, a, b, when, ctx.monthly, market);
 	if (!cross.ok)
 		return { ok: false, reason: 'no-history-rate', currency: cross.missing, ...at(when, ctx) };
 	return { ok: true, id: b, steps: [cross.step] };
@@ -350,7 +356,7 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		// lineage (DEM for EUR), else the primary one (ECU).
 		const tgt = resolveAt(ctx, Z, w2, family(moved.id));
 		if (!tgt.ok) return tgt;
-		const f = take(fxAt(ctx, moved.id, tgt.id, w2));
+		const f = take(fxAt(ctx, moved.id, tgt.id, w2, true));
 		if (f) return f;
 		steps.push(...invertSteps(tgt.steps));
 	} else if (
@@ -398,7 +404,7 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		if (sold) return sold;
 		steps.push(...invertSteps(tgt.steps));
 	} else if (req.method === 'ref') {
-		const there = take(fxAt(ctx, src.id, REFERENCE, w1));
+		const there = take(fxAt(ctx, src.id, REFERENCE, w1, true));
 		if (there) return there;
 		const moved = travel(ctx, REFERENCE, w1, w2);
 		if (!moved.ok) return moved;
@@ -410,13 +416,13 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 		);
 		const tgt = resolveAt(ctx, Z, w2, family(src.id));
 		if (!tgt.ok) return tgt;
-		const back = take(fxAt(ctx, REFERENCE, tgt.id, w2));
+		const back = take(fxAt(ctx, REFERENCE, tgt.id, w2, true));
 		if (back) return back;
 		steps.push(...invertSteps(tgt.steps));
 	} else {
 		const tgt = resolveAt(ctx, Z, w1, family(src.id));
 		if (!tgt.ok) return tgt;
-		const f = take(fxAt(ctx, src.id, tgt.id, w1));
+		const f = take(fxAt(ctx, src.id, tgt.id, w1, true));
 		if (f) return f;
 		const moved = travel(ctx, tgt.id, w1, w2, family(Z));
 		if (!moved.ok) return moved;
@@ -425,7 +431,7 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 			const back = resolveAt(ctx, Z, w2, family(moved.id));
 			if (!back.ok) return back;
 			// Both can be in use in the year of a changeover (the dinars of 1989 and 1990).
-			const f = take(fxAt(ctx, moved.id, back.id, w2));
+			const f = take(fxAt(ctx, moved.id, back.id, w2, true));
 			if (f) return f;
 			steps.push(...invertSteps(back.steps));
 		}

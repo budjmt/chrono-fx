@@ -880,6 +880,21 @@ describe('golden: data backlog (2026-11-30)', () => {
 		]);
 	});
 
+	it('uses market rates before 1800 in the exchange-rate methods, the metal by weight (R-054)', () => {
+		// 1750: London on Amsterdam 10.4559 bank guilders, plus McCusker's agio of 4.53%.
+		const itc = run(100, 'NLG', 1750, 'GBP', 1750, 'itc');
+		near(amount(itc), 100 / (10.4558762024 * 1.0453), 1e-3);
+		expect(itc.ok && itc.tier).toBe('C');
+		near(amount(run(100, 'NLG', 1750, 'GBP', 1750, 'metal')), 8.62985, 1e-4);
+		// No agio for 1600: the metal stands in, at C.
+		near(amount(run(100, 'NLG', 1600, 'GBP', 1600, 'itc')), 9.92436, 1e-4);
+		// The livre: London on Paris, 22.82 livres to the pound; John Law's years keep the metal.
+		near(amount(run(100, 'X-XLT', 1750, 'GBP', 1750, 'cti')), 100 / 22.8206298494, 1e-3);
+		const law = run(100, 'X-XLT', 1720, 'GBP', 1720, 'itc');
+		const metal = run(100, 'X-XLT', 1720, 'GBP', 1720, 'metal');
+		near(amount(law), amount(metal), 1e-6);
+	});
+
 	it('rates a metal parity C in the market methods, even through the dollar (R-054)', () => {
 		// The ducat reaches the dollar through gold's price in 1795, the pound directly.
 		const r = run(100, 'X-XVD', 1795, 'GBP', 1795, 'itc');
