@@ -1267,8 +1267,14 @@ describe('golden: in days of work (M5)', () => {
 		}
 	});
 
-	it('has no wage between Harper’s silver wages (to 174 CE) and the Edict (301)', () => {
-		expect(run(1, 'X-XRD', 250, 'USD', 2020, 'labour').ok).toBe(false);
+	it('pays a labourer 2 drachmas, half a denarius, a day in Egypt in 215–259 (West, D)', () => {
+		// West p. 297: a bricklayer's assistant in 215 and labourers in 258/59, 2 drachmae a day.
+		const d = run(1, 'X-XRD', 250, 'USD', 2020, 'labour');
+		expect(d.ok && d.tier).toBe('D');
+		near(amount(run(1, 'X-XRD', 250, 'X-XWG', 250, 'cti')), 2, 1e-5);
+		// Not joined to Harper's wages (to 174) or the Edict (301), which are in silver.
+		expect(run(1, 'X-XRD', 190, 'USD', 2020, 'labour').ok).toBe(false);
+		expect(run(1, 'X-XRD', 280, 'USD', 2020, 'labour').ok).toBe(false);
 	});
 
 	it('pays a farm labourer 25 denarii a day in 301, with his keep (the Edict, D)', () => {
@@ -2818,6 +2824,7 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		near(amount(run(1, 'X-XBS', -620, 'X-XWG', -620, 'cti')), 30, 1e-5); // a shekel a month, Assur
 		near(amount(run(1, 'X-XAR', -249, 'X-XWG', -249, 'cti')), 1, 1e-5); // Delos, Pakkanen's estimate
 		near(amount(run(1, 'X-XAR', -332, 'X-XWG', -332, 'cti')), 1 / 1.5, 1e-5); // Athens, 1½ drachmas
+		near(amount(run(1, 'X-XRD', 237, 'X-XWG', 237, 'cti')), 2, 1e-5); // Egypt, 2 drachmas a day
 		near(amount(run(1, 'X-XRD', -149, 'X-XWG', -149, 'cti')), 3, 1e-5); // Polybius' two obols
 	});
 

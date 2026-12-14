@@ -1171,6 +1171,15 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   `X-XAR`. **Athens about 330 BCE:** Rasmussen, "The economy of priestly perquisites in ancient Greek cult", _C&M_ Suppl. 2
   (2024), p. 34, CC BY 3.0: "unskilled labourers were around 1½ drachmas per
   day", at the time of the dermatikon accounts (334–331 BCE). 333 BCE ± 37, D.
+- **Roman Egypt, 215–259 CE:** West, "The cost of living in Roman Egypt", _Classical Philology_ 11 (1916), p. 297,
+  public domain (JSTOR Early Journal Content, Internet Archive `jstor-261854`): a bricklayer's assistant earning 2
+  drachmae a day in 215, "an amount that is paid to an ordinary laborer in 258/59". Half a denarius at Harper's four
+  drachmai to the tetradrachm and a tetradrachm to the denarius: 2 days a denarius, 237 CE ± 25, D, hub `X-XRD`. The
+  years either side (175–211, 263–300) stay without a result: anchors are joined only within a hub, and Harper's wages
+  and the Edict's are in silver. West's 4th-century wages (200 talents a month) and his 4 keratia a day under
+  Anastasius (wages at the building of Dara, "said to be extremely high") were not used; nor was a thesis's "around 1
+  solidus per year" for 5th–6th-century Egypt (Borek, Queen's, citing Johnston and West 1949), a tenth of Morrisson and
+  Cheynet's 10 nomismata a year. Late Rome, 302–549 CE, has no point.
 - **Looked at, not used:** a legionary's pay (Caracalla's article: 500 denarii a year before about 212 CE, 675–750
   after) is about four times Harper's Egyptian labourer, so it can't stand for unskilled work as Polybius' soldier does;
   Morrisson and Cheynet's wage tables (2002) begin in the 6th century; Farber's dissertation on Old Babylonian prices

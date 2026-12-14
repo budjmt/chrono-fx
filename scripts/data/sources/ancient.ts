@@ -2806,6 +2806,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				polybiusWage(),
 				delosWage(),
 				athens330Wage(),
+				egypt237Wage(),
 				...(await harperWages()),
 				edictWage(),
 				byzantineWage(),
@@ -4125,6 +4126,27 @@ const DELOS_WAGE_CITES = [
 const ATHENS_330_WAGE_CITES = [
 	book('rasmussen-2024', 34, 'unskilled labourers were around 1½ drachmas per day')
 ];
+/**
+ * Roman Egypt, 215–259 CE: a bricklayer's assistant had 2 drachmas a day in 215, and labourers
+ * the same in 258/59 (West 1916, p. 297). At Harper's 4 drachmas a tetradrachm and a tetradrachm a
+ * denarius, half a denarius: 2 days a denarius. D (two papyri). 237 CE ± 25.
+ */
+const EGYPT_237_WAGE_CITES = [
+	book(
+		'west-1916',
+		297,
+		"In 215 A.D. we find a bricklayer's assistant earning 2 drachmae per day; an amount that is paid to an ordinary laborer in 258/59 A.D."
+	)
+];
+const egypt237Wage = (): AncientAnchor => ({
+	year: 237,
+	span: 25,
+	value: 2,
+	tier: 'D',
+	source: 'west-1916',
+	note: `A labourer’s day in Roman Egypt, 215–259 CE: 2 drachmas, half a denarius at four Egyptian drachmas to the denarius. ${[...EGYPT_237_WAGE_CITES, OBOL_CITE].map(citeText).join(' ')} Egypt’s wages stand for the empire’s.`,
+	hub: 'X-XRD'
+});
 const athens330Wage = (): AncientAnchor => ({
 	year: -332,
 	span: 37,
@@ -6507,6 +6529,7 @@ export const ANCIENT_CITES = [
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
 	...DELOS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 250 BCE (Delos)', cite })),
 	...ATHENS_330_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 330 BCE (Athens)', cite })),
+	...EGYPT_237_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 215–259 (Egypt)', cite })),
 	...ATHENS_STATE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 400 BCE (Athens)', cite })),
 	...POLYBIUS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 150 BCE (Rome)', cite })),
 	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite })),

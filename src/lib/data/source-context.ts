@@ -493,6 +493,12 @@ export const CONTEXT: Record<
 		context:
 			'A labourer’s day in England, 1962–2008, between the years stated elsewhere: the Agricultural Wages Board’s own tables of the minimum weekly wage of an ordinary, later standard, adult farm worker, for every award from 1961 to 2009, released under the Freedom of Information Act. The rate in force in July; a day is eight hours at the week’s hourly rate, the week’s hours taken from the tables’ notes or worked out from the overtime rate. A minimum, below what many earned.'
 	},
+	'west-1916': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A labourer’s day in Roman Egypt, 215–259 CE: 2 drachmas, from two papyri, so half a denarius at four Egyptian drachmas to the denarius; rated D.'
+	},
 	'rasmussen-2024': {
 		group: 'fx',
 		tier: 'D',

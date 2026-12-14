@@ -41,9 +41,9 @@ describe('which methods give a result before 1500', () => {
 		expect(s.gives('metal')).toBe(true);
 	});
 
-	it('a denarius of 250 CE: no wages recorded then', () => {
+	it('a denarius of 250 CE: wages (Egypt, West) and wheat', () => {
 		const s = make('from=XRD&fromYear=250&to=USD');
-		expect(s.gives('labour')).toBe(false);
+		expect(s.gives('labour')).toBe(true);
 		expect(s.gives('wheat')).toBe(true);
 	});
 

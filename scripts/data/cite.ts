@@ -1230,6 +1230,15 @@ export const BOOKS = {
 	// Holloway's repository, numbered from 1 like its PDF pages.
 	// Rasmussen, "The economy of priestly perquisites in ancient Greek cult", C&M Supplementum 2
 	// (2024), CC BY 3.0. Printed p. 34 is PDF p. 18.
+	// West, "The cost of living in Roman Egypt", Classical Philology 11 (1916): JSTOR's Early
+	// Journal Content on the Internet Archive. Printed p. 297 is PDF p. 6 (a JSTOR cover leads).
+	'west-1916': {
+		citation:
+			'West, L. C. (1916). The cost of living in Roman Egypt. Classical Philology, 11(3), 293–314',
+		url: 'https://archive.org/details/jstor-261854',
+		file: '.cache/books/west-1916.pdf',
+		offset: -291
+	},
 	'rasmussen-2024': {
 		citation:
 			'Rasmussen, A. H. (2024). The economy of priestly perquisites in ancient Greek cult. Classica et Mediaevalia, Supplementum 2, 17–53',

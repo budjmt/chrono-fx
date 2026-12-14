@@ -1236,6 +1236,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.whatdotheyknow.com/request/history_of_agricultural_wages'
 		}
 	},
+	'west-1916': {
+		id: 'west-1916',
+		name: 'West (1916), the cost of living in Roman Egypt (day wages from the papyri)',
+		url: 'https://archive.org/details/jstor-261854',
+		license: 'Public domain (1916; JSTOR Early Journal Content)',
+		ref: {
+			type: 'article',
+			author: 'West, L. C.',
+			date: '1916',
+			title: 'The cost of living in Roman Egypt',
+			container: 'Classical Philology',
+			volume: '11',
+			pages: '293–314',
+			url: 'https://archive.org/details/jstor-261854'
+		}
+	},
 	'rasmussen-2024': {
 		id: 'rasmussen-2024',
 		name: 'Rasmussen (2024), the economy of priestly perquisites in ancient Greek cult (wages in Athens about 330 BCE)',
