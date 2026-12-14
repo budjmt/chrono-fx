@@ -1236,6 +1236,24 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.whatdotheyknow.com/request/history_of_agricultural_wages'
 		}
 	},
+	'pakkanen-2023': {
+		id: 'pakkanen-2023',
+		name: 'Pakkanen (2023), building accounts and labour rates in the Classical and Hellenistic periods (day wages on Delos)',
+		url: 'https://pure.royalholloway.ac.uk/ws/portalfiles/portal/56341214/Pakkanen-2023-author-final-version.pdf',
+		license:
+			'Author’s final version in Royal Holloway’s repository; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Pakkanen, J.',
+			date: '2023',
+			title:
+				'Building accounts, monumental construction projects and labour rates in the Classical and Hellenistic periods',
+			detail:
+				'In S. Barker, C. Courault, J. Á. Domingo and D. Maschek (eds.), From Concept to Monument, p. 7 (author’s final version)',
+			publisher: 'Archaeopress',
+			url: 'https://pure.royalholloway.ac.uk/ws/portalfiles/portal/56341214/Pakkanen-2023-author-final-version.pdf'
+		}
+	},
 	'radner-2007': {
 		id: 'radner-2007',
 		name: 'Radner (2007), hired labour in the Neo-Assyrian Empire (wages in silver at Assur)',

@@ -2799,6 +2799,7 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		expect(run(1, 'X-XRD', -26, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 		near(amount(run(1, 'X-XAR', -399, 'X-XWG', -399, 'cti')), 1, 1e-5); // a drachma a day
 		near(amount(run(1, 'X-XBS', -620, 'X-XWG', -620, 'cti')), 30, 1e-5); // a shekel a month, Assur
+		near(amount(run(1, 'X-XAR', -249, 'X-XWG', -249, 'cti')), 1, 1e-5); // Delos, Pakkanen's estimate
 		near(amount(run(1, 'X-XRD', -149, 'X-XWG', -149, 'cti')), 3, 1e-5); // Polybius' two obols
 	});
 

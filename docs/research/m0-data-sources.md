@@ -1165,6 +1165,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   work, a month's harvesting, pays a shekel of silver, "the bottom scale of the wages attested in the Assur material";
   caravan staff had 2–3½ shekels, "at least twice as high as the going rate for harvesting work". 30 days a shekel,
   621 BCE ± 10, D, hub `X-XBS`. Agrees with Hammurabi's law 273 (30 days a shekel).
+- **The Hellenistic Aegean, 3rd century BCE:** Pakkanen (2023), author's final version (Royal Holloway repository;
+  figures as facts, short quotes), p. 7: craftsmen's day wages on Delos stabilise "to 1.5–2 Attic drachmas", and he
+  will "use … 1 drachma for a manual labourer" at Didyma. An estimate, not a recorded wage: 250 BCE ± 75, D, hub
+  `X-XAR`. Rasmussen (Classica et Mediaevalia) gives 1½ drachmas for an unskilled man in 4th-century Athens, but the
+  journal's download refused the script; not used. Still interpolated: 369–325 BCE.
 - **Looked at, not used:** a legionary's pay (Caracalla's article: 500 denarii a year before about 212 CE, 675–750
   after) is about four times Harper's Egyptian labourer, so it can't stand for unskilled work as Polybius' soldier does;
   Morrisson and Cheynet's wage tables (2002) begin in the 6th century; Farber's dissertation on Old Babylonian prices

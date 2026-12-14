@@ -1207,6 +1207,16 @@ export const BOOKS = {
 	// Toronto's scan). Printed p. 348 is PDF p. 360.
 	// Radner, "Hired labour in the Neo-Assyrian Empire" (SAAB 16, 2007), LMU Munich's open-access
 	// copy. Printed p. 194 is PDF p. 10.
+	// Pakkanen, "Building accounts, monumental construction projects and labour rates in the
+	// Classical and Hellenistic periods" (Archaeopress, 2023): the author's final version in Royal
+	// Holloway's repository, numbered from 1 like its PDF pages.
+	'pakkanen-2023': {
+		citation:
+			'Pakkanen, J. (2023). Building accounts, monumental construction projects and labour rates in the Classical and Hellenistic periods. In S. Barker et al. (Eds.), From Concept to Monument. Oxford: Archaeopress (author’s final version)',
+		url: 'https://pure.royalholloway.ac.uk/ws/portalfiles/portal/56341214/Pakkanen-2023-author-final-version.pdf',
+		file: '.cache/books/pakkanen-2023.pdf',
+		offset: 0
+	},
 	'radner-2007': {
 		citation:
 			'Radner, K. (2007). Hired labour in the Neo-Assyrian Empire. State Archives of Assyria Bulletin, 16, 185–226',

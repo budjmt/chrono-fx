@@ -2754,6 +2754,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				romeWage(),
 				athensStateWage(),
 				polybiusWage(),
+				delosWage(),
 				...(await harperWages()),
 				edictWage(),
 				byzantineWage(),
@@ -4052,6 +4053,28 @@ const POLYBIUS_WAGE_CITES = [
 		'At the time of Polybius, pay was set at two obols, or a third of a drachma (denarius after 211 BC) per day'
 	)
 ];
+/**
+ * The Hellenistic Aegean, 3rd century BCE: craftsmen on Delos had 1.5–2 Attic drachmas a day, and
+ * Pakkanen (2023, p. 7) takes a drachma for a manual labourer at Didyma on that ground. An
+ * estimate, not a recorded wage: D. 250 BCE ± 75 (324 to 174 BCE).
+ */
+const DELOS_WAGE_CITES = [
+	book('pakkanen-2023', 7, 'before stabilising to 1.5–2 Attic drachmas on Delos'),
+	book(
+		'pakkanen-2023',
+		7,
+		'I will in the following use 2 Attic drachmas as day wage for a skilled worker and 1 drachma for a manual labourer'
+	)
+];
+const delosWage = (): AncientAnchor => ({
+	year: -249,
+	span: 75,
+	value: 1,
+	tier: 'D',
+	source: 'pakkanen-2023',
+	note: `A labourer’s day in the Hellenistic Aegean, 3rd century BCE: about a drachma, a scholar’s estimate from the building accounts of Delos, where craftsmen had one and a half to two Attic drachmas. ${DELOS_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XAR'
+});
 const polybiusWage = (): AncientAnchor => ({
 	year: -149,
 	span: 25,
@@ -6346,6 +6369,7 @@ export const ANCIENT_CITES = [
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
+	...DELOS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 250 BCE (Delos)', cite })),
 	...ATHENS_STATE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 400 BCE (Athens)', cite })),
 	...POLYBIUS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 150 BCE (Rome)', cite })),
 	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite })),
