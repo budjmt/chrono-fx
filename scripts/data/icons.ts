@@ -59,6 +59,27 @@ export const SPRITE_PATH = resolve(root, 'src/lib/assets/icons.webp');
 export const PICTURES_DIR = resolve(root, 'static/pictures');
 /** Longest side of those copies (D13). */
 const PICTURE_SIZE = 2000;
+/** Longest side of a copy of a picture used without a free license (D15). */
+const RESTRICTED_SIZE = 500;
+
+/** A picture used without a free license (D15): never an icon, stored small. */
+export const isRestricted = (file: string) => OUTSIDE_FILES[file]?.use !== undefined;
+
+/**
+ * "SPECIMEN" across a picture, as the Bank of England asks of a whole note shown flat: bold grey, at
+ * 45 degrees through the centre, at least a third of the note's length and a tenth of its height.
+ */
+export async function overprintSpecimen(image: Buffer): Promise<Buffer> {
+	const { width = 0, height = 0 } = await sharp(image).metadata();
+	const size = Math.max(Math.round(height * 0.2), Math.round(width * 0.09));
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+		<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-family="DejaVu Sans, Arial, sans-serif"
+			font-weight="bold" font-size="${size}" fill="#6e6e6e" fill-opacity="0.9" letter-spacing="${size * 0.08}"
+			transform="rotate(-45 ${width / 2} ${height / 2})">SPECIMEN</text></svg>`;
+	return sharp(image)
+		.composite([{ input: Buffer.from(svg) }])
+		.toBuffer();
+}
 
 /** A picture `width` pixels wide: a Commons file, or one from outside Commons (OUTSIDE_FILES). */
 async function pictureAt(file: string, width: number): Promise<Buffer> {
@@ -644,7 +665,7 @@ export async function buildIcons(
 	const usable = (id: string, p: Plan) => {
 		if (!('file' in p)) return true;
 		const f = info.get(p.file);
-		if (!f || !isFreeLicense(f.license)) {
+		if (!f || (!isFreeLicense(f.license) && !isRestricted(p.file))) {
 			if (p.kind !== 'era-flag' && !('infobox' in p && p.infobox) && !('found' in p && p.found))
 				throw new Error(`${id}: ${p.file} is ${f ? `licensed ${f.license}` : 'not on Commons'}`);
 			return false;
@@ -680,12 +701,14 @@ export async function buildIcons(
 	const THIS_YEAR = new Date().getUTCFullYear();
 	for (const [id, p] of pictures) {
 		const ok = p.all.filter((x) => usable(id, x));
+		// A picture used without a free license is never the icon (D15).
+		const iconable = ok.filter((x) => !('file' in x && isRestricted(x.file)));
 		const primary =
-			p.primary && ok.includes(p.primary)
+			p.primary && iconable.includes(p.primary)
 				? p.primary
-				: (typical(ok.filter((x) => x.kind === 'note')) ??
-					typical(ok.filter((x) => x.kind === 'coin')) ??
-					ok.find((x) => x.kind === 'object'));
+				: (typical(iconable.filter((x) => x.kind === 'note')) ??
+					typical(iconable.filter((x) => x.kind === 'coin')) ??
+					iconable.find((x) => x.kind === 'object'));
 		if (primary) primaries.set(id, primary);
 		const ordered = primary ? [primary, ...ok.filter((x) => x !== primary)] : ok;
 		const c = byId.get(id)!;
@@ -762,8 +785,12 @@ export async function buildIcons(
 		const outside = OUTSIDE_FILES[c.file];
 		if (!c.local || !outside) continue;
 		kept.add(c.local);
-		const copy = await sharp(await outsideImage(outside.image))
-			.resize(PICTURE_SIZE, PICTURE_SIZE, { fit: 'inside', withoutEnlargement: true })
+		const size = outside.use ? RESTRICTED_SIZE : PICTURE_SIZE;
+		const resized = await sharp(await outsideImage(outside.image))
+			.resize(size, size, { fit: 'inside', withoutEnlargement: true })
+			.png()
+			.toBuffer();
+		const copy = await sharp(outside.use?.specimen ? await overprintSpecimen(resized) : resized)
 			.webp({ quality: 82, effort: 6 })
 			.toBuffer();
 		const path = resolve(PICTURES_DIR, c.local);

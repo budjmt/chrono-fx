@@ -124,7 +124,16 @@ Leonean leone, Congolese franc and Sudanese pound; and Umayyad dinars and a dirh
 gaps are copyright: Commons keeps current notes and coins only from countries whose currency
 designs are free (the United States, for one), and deletes the rest, so the current pound sterling,
 Australian, New Zealand, Hong Kong and Singapore notes, and those of most of the Gulf, are not
-there. Files claiming a free licence for a current design of such a country were not used.
+there. Files claiming a free licence for a current design of such a country were not used. Following
+D15 (spec §9), 19 of those gaps were filled with English Wikipedia's non-free copies, used as fair
+use or, for the pound sterling, within the Bank of England's conditions: notes of the pound
+sterling, Australian, New Zealand, Singapore and Canadian dollars, Swedish krona, rand, Iraqi dinar,
+Trinidad and Tobago dollar, Dominican peso, ringgit, Kenyan shilling, Nepalese rupee, pula, Comorian
+franc and Ugandan shilling, and coins of the Gibraltar and Falkland Islands pounds and the Zimbabwe
+Gold. They are stored at most 500 pixels across, never used as icons, and those showing a note flat
+and whole carry a SPECIMEN overprint. The Ghana cedi's notes come from English Wikipedia too, as
+public domain under Ghana's law. Still without a picture of current designs: the Hong Kong dollar,
+the Gulf currencies, the yen, New Taiwan dollar, đồng and others whose Wikipedia article holds none.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:

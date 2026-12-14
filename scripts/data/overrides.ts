@@ -1500,14 +1500,300 @@ export interface OutsideFile {
 	/** The object's page in the collection. */
 	page: string;
 	license: string;
-	licenseUrl: string;
-	/** Who made the photo, as the collection credits it. */
+	licenseUrl?: string;
+	/** Who made the photo, as the collection credits it (for a picture used under `use`, its issuer). */
 	author: string;
 	/** The collection, shown as "via …". */
 	via: string;
+	/** Set for a picture used without a free license (D15). */
+	use?: RestrictedUse;
+}
+
+/**
+ * A picture of a note or coin used without a free license (D15): within the issuer's published
+ * conditions for reproductions where it has them (the credit links to them), otherwise as fair use.
+ * The build keeps such a picture out of the icons, stores it at most 500 pixels on the longer side,
+ * and overprints "SPECIMEN" where asked.
+ */
+export interface RestrictedUse {
+	basis: 'terms' | 'fair-use';
+	/** What the picture shows that no free picture does. */
+	rationale: string;
+	/**
+	 * Overprint "SPECIMEN" (bold grey, at 45 degrees through the centre, a third of the length): for
+	 * a note shown flat and whole that doesn't already carry it, as the Bank of England asks.
+	 */
+	specimen?: boolean;
 }
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// Used without a free license (D15), through English Wikipedia's copies (2026-12-14).
+	'Bank of England £50 Series G II obverse.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/8/8b/Bank_of_England_%C2%A350_Series_G_II_obverse.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Bank_of_England_£50_Series_G_II_obverse.jpg',
+		license: "Bank of England's reproduction conditions",
+		licenseUrl: 'https://www.bankofengland.co.uk/banknotes/using-images-of-banknotes',
+		author: 'Bank of England',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'terms',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'2016 Australian five dollar note obverse.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/9/98/2016_Australian_five_dollar_note_obverse.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:2016_Australian_five_dollar_note_obverse.jpg',
+		license: 'Fair use',
+		author: 'Reserve Bank of Australia',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'New Zealand twenty-dollar banknote, Series 7.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/3/37/New_Zealand_twenty-dollar_banknote%2C_Series_7.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:New_Zealand_twenty-dollar_banknote,_Series_7.jpg',
+		license: 'Fair use',
+		author: 'Reserve Bank of New Zealand',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'2 Singapore dollar front - Portrait Series.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/4/42/2_Singapore_dollar_front_-_Portrait_Series.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:2_Singapore_dollar_front_-_Portrait_Series.jpg',
+		license: 'Fair use',
+		author: 'Monetary Authority of Singapore',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'Canadian Frontier Banknotes faces.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/9/92/Canadian_Frontier_Banknotes_faces.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Canadian_Frontier_Banknotes_faces.png',
+		license: 'Fair use',
+		author: 'Bank of Canada',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'Collage SEK.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/d/d5/Collage_SEK.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Collage_SEK.png',
+		license: 'Fair use',
+		author: 'Sveriges Riksbank',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'South African rand - 2023 banknotes.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/5/5d/South_African_rand_-_2023_banknotes.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:South_African_rand_-_2023_banknotes.jpg',
+		license: 'Fair use',
+		author: 'South African Reserve Bank',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'50dinarsfront (Small).jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/9/95/50dinarsfront_%28Small%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:50dinarsfront_(Small).jpg',
+		license: 'Fair use',
+		author: 'Central Bank of Iraq',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Series 2020 TTD Polymer Design.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/4/4f/Series_2020_TTD_Polymer_Design.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Series_2020_TTD_Polymer_Design.png',
+		license: 'Fair use',
+		author: 'Central Bank of Trinidad and Tobago',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'Dop2014notes 100 front.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/f/fc/Dop2014notes_100_front.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Dop2014notes_100_front.png',
+		license: 'Fair use',
+		author: 'Banco Central de la República Dominicana',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'One pound coin (Gibraltar) reverse.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/9/93/One_pound_coin_%28Gibraltar%29_reverse.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:One_pound_coin_(Gibraltar)_reverse.png',
+		license: 'Fair use',
+		author: 'Government of Gibraltar',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'Falklands one pound coin.JPG': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/8/87/Falklands_one_pound_coin.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Falklands_one_pound_coin.JPG',
+		license: 'Fair use',
+		author: 'Falkland Islands Government',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'New Malaysian Currency Design.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/5/5c/New_Malaysian_Currency_Design.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:New_Malaysian_Currency_Design.jpg',
+		license: 'Fair use',
+		author: 'Bank Negara Malaysia',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'New-Generation-100-Shillings-Observe.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/6/6b/New-Generation-100-Shillings-Observe.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:New-Generation-100-Shillings-Observe.png',
+		license: 'Fair use',
+		author: 'Central Bank of Kenya',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'NPR 1000 (obverse).jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/c/c5/NPR_1000_%28obverse%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:NPR_1000_(obverse).jpg',
+		license: 'Fair use',
+		author: 'Nepal Rastra Bank',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Botswana 2-pula banknote (1980s).png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/5/57/Botswana_2-pula_banknote_%281980s%29.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Botswana_2-pula_banknote_(1980s).png',
+		license: 'Fair use',
+		author: 'Bank of Botswana',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'500KMF obverse.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/d/d7/500KMF_obverse.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:500KMF_obverse.jpg',
+		license: 'Fair use',
+		author: 'Banque Centrale des Comores',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'UgandanShillings1000.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/c/ce/UgandanShillings1000.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:UgandanShillings1000.jpg',
+		license: 'Fair use',
+		author: 'Bank of Uganda',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Zimbabwe Gold coins.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/f/fe/Zimbabwe_Gold_coins.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Zimbabwe_Gold_coins.jpg',
+		license: 'Fair use',
+		author: 'Reserve Bank of Zimbabwe (coins); Kerngesund1985 (photograph)',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	// Public domain as a work of Ghana's government; on English Wikipedia only (2026-12-14).
+	'Ghana Cedi banknotes.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/7/7a/Ghana_Cedi_banknotes.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Ghana_Cedi_banknotes.jpg',
+		license: 'Public domain (Ghana)',
+		author: 'Yaw Owusu',
+		via: 'English Wikipedia'
+	},
 	// Through DigitalNZ (no key; 2026-12-13). Auckland Museum serves only this 400 px copy openly.
 	'Malta 1 shilling note, Government of Malta (Auckland Museum 2019.62.497)': {
 		image:
@@ -2644,7 +2930,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	GHS: [
 		{ file: '1 Cedi Münze 2007 B001.png', shape: 'coin', alt: '1 cedi coin, 2007' },
-		{ file: '50 Cedi 2012 001.png', shape: 'note', alt: '50 cedis note, 2012' }
+		{ file: '50 Cedi 2012 001.png', shape: 'note', alt: '50 cedis note, 2012' },
+		{
+			file: 'Ghana Cedi banknotes.jpg',
+			shape: 'note',
+			alt: 'Notes of the Ghana cedi of 2007'
+		}
 	],
 	KYD: [
 		{ file: '2 dollar Cayman 1975.png', shape: 'coin', alt: 'Cayman Islands 2 dollar coin, 1975' },
@@ -3112,6 +3403,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Iraq 25 dinars (Flickr, D-Stanley)',
 			shape: 'note',
 			alt: '25 dinars note of the Central Bank of Iraq, 1986, both sides'
+		},
+		{
+			file: '50dinarsfront (Small).jpg',
+			shape: 'note',
+			alt: '50 dinars note, 2003'
 		}
 	],
 	NGN: [
@@ -3289,7 +3585,14 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '5 lire coin of Victor Emmanuel II, Milan, 1873'
 		}
 	],
-	SEK: [{ file: '2 kr 1876.jpg', shape: 'coin', alt: '2 kronor coin of Oscar II, 1876' }],
+	SEK: [
+		{ file: '2 kr 1876.jpg', shape: 'coin', alt: '2 kronor coin of Oscar II, 1876' },
+		{
+			file: 'Collage SEK.png',
+			shape: 'note',
+			alt: 'Notes of the 2015 series'
+		}
+	],
 	LKR: [
 		{
 			file: 'British Ceylon, 5 cents 1892, Victoria.jpg',
@@ -3312,6 +3615,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '1 Crown Elizabeth II of Gibraltar 2002 - Christening of William.png',
 			shape: 'coin',
 			alt: '1 crown of Gibraltar, 1982, for the christening of Prince William'
+		},
+		{
+			file: 'One pound coin (Gibraltar) reverse.png',
+			shape: 'coin',
+			alt: '£1 coin'
 		}
 	],
 	PES: [{ file: 'Un Sol of Peru 1934.png', shape: 'coin', alt: '1 sol coin, 1934' }],
@@ -3591,6 +3899,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'GREAT BRITAIN, GEORGE II 1757 -SIXPENCE a - Flickr - woody1778a.jpg',
 			shape: 'coin',
 			alt: 'Sixpence of George II, 1757'
+		},
+		{
+			file: 'Bank of England £50 Series G II obverse.jpg',
+			shape: 'note',
+			alt: '£50 note of the Bank of England with King Charles III, 2024'
 		}
 	],
 	'X-GBS': [
@@ -3776,7 +4089,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	CAD: [
-		{ file: '2006 Canada 25 cents (5203940648).jpg', shape: 'coin', alt: '25 cents coin, 2006' }
+		{ file: '2006 Canada 25 cents (5203940648).jpg', shape: 'coin', alt: '25 cents coin, 2006' },
+		{
+			file: 'Canadian Frontier Banknotes faces.png',
+			shape: 'note',
+			alt: 'Notes of the Frontier series, from 2011'
+		}
 	],
 	THB: [{ file: '20 that baht averse (2013).jpg', shape: 'note', alt: '20 baht note, 2013' }],
 	CRC: [
@@ -3894,6 +4212,128 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Silver dirham of Sulayman ibn Abd al-Malik obverse.jpg',
 			shape: 'coin',
 			alt: 'Silver dirham of Sulayman ibn Abd al-Malik, 716–17 CE'
+		}
+	],
+	AUD: [
+		{
+			file: '2016 Australian five dollar note obverse.jpg',
+			shape: 'note',
+			alt: '$5 note of the 2016 series'
+		}
+	],
+	NZD: [
+		{
+			file: 'New Zealand twenty-dollar banknote, Series 7.jpg',
+			shape: 'note',
+			alt: '$20 note of Series 7, 2016'
+		}
+	],
+	SGD: [
+		{
+			file: '2 Singapore dollar front - Portrait Series.jpg',
+			shape: 'note',
+			alt: '$2 note of the Portrait Series, from 1999'
+		}
+	],
+	ZAR: [
+		{
+			file: 'South African rand - 2023 banknotes.jpg',
+			shape: 'note',
+			alt: 'Notes of the 2023 series'
+		}
+	],
+	TTD: [
+		{
+			file: 'Series 2020 TTD Polymer Design.png',
+			shape: 'note',
+			alt: 'Notes of the 2020 polymer series'
+		}
+	],
+	DOP: [
+		{
+			file: 'Dop2014notes 100 front.png',
+			shape: 'note',
+			alt: '100 pesos note of the 2014 series, its security features numbered'
+		}
+	],
+	FKP: [
+		{
+			file: 'Falklands one pound coin.JPG',
+			shape: 'coin',
+			alt: '£1 coin, 1999'
+		}
+	],
+	MYR: [
+		{
+			file: 'New Malaysian Currency Design.jpg',
+			shape: 'note',
+			alt: 'Notes and coins of the 2012 series'
+		}
+	],
+	KES: [
+		{
+			file: 'New-Generation-100-Shillings-Observe.png',
+			shape: 'note',
+			alt: '100 shillings note of the 2019 series'
+		}
+	],
+	NPR: [
+		{
+			file: 'NPR 1000 (obverse).jpg',
+			shape: 'note',
+			alt: '1,000 rupees note of the Everest series, from 2007'
+		}
+	],
+	BWP: [
+		{
+			file: 'Botswana 2-pula banknote (1980s).png',
+			shape: 'note',
+			alt: '2 pula note, 1980s'
+		}
+	],
+	KMF: [
+		{
+			file: '500KMF obverse.jpg',
+			shape: 'note',
+			alt: '500 francs note'
+		}
+	],
+	UGX: [
+		{
+			file: 'UgandanShillings1000.jpg',
+			shape: 'note',
+			alt: '1,000 shillings note'
+		}
+	],
+	ZWG: [
+		{
+			file: 'Zimbabwe Gold coins.jpg',
+			shape: 'coin',
+			alt: 'Coins of the Zimbabwe Gold, 2024'
+		}
+	],
+	'X-XPD': [
+		{
+			file: 'Achaemenid coin daric 420BC front.jpg',
+			shape: 'coin',
+			alt: 'Gold daric with the king as an archer, about 420 BCE'
+		},
+		{
+			file: 'PERSIA, Achaemenid Empire. temp. Darios I to Xerxes I. Circa 505-480 BC. AV Daric (14mm, 8.32 g).jpg',
+			shape: 'coin',
+			alt: 'Gold daric of Darius I to Xerxes I, about 505–480 BCE'
+		}
+	],
+	'X-XSN': [
+		{
+			file: 'Drachm of Shapur I wearing diadem and mural crown with korymbos.jpg',
+			shape: 'coin',
+			alt: 'Silver drachm of Shapur I, 240–270 CE'
+		},
+		{
+			file: 'Coin of Khosrow II, minted in Bishapur.jpg',
+			shape: 'coin',
+			alt: 'Silver drachm of Khosrow II, struck at Bishapur, 590–628 CE'
 		}
 	]
 };
