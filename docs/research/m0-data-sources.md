@@ -806,6 +806,13 @@ those left out. They are taken to the dollar with the pound's own rate, so a con
 - **Egypt 1869–84 (2026-12-11, R-024):** pounds of 100 piastres, 0.954–0.973 per pound (the sovereign was rated at 97.5
   piastres in 1839). Used for the new Egyptian piastre (`X-EGQ`, 1834–1884), multiplied by 100, at C; the piastre is joined
   to the Egyptian pound, the official unit from 1885, at 100. Clio has nothing for 1882–83 or before 1869.
+- **Portugal 1801–1831, checked (2026-12-13):** Moreira, Afonso and Martins de Sousa, "Exchange Rates During and
+  After the Napoleonic Wars: the Portuguese Case", _Journal of European Economic History_ 3/2025, Table 1 (p. 167),
+  give pence sterling per 1,000 réis from Denzel (2010) and from Portugal's _Balance of Trade_. Clio Infra's figures are
+  0.984 of Denzel's in every year (62.09 against 63.10 in 1801; 46.58 against 47.34 in 1831, **derived**), and the
+  _Balance of Trade_ runs 0–2% above Denzel. The constant factor isn't explained; the app's rate (C) is about 1.6% low
+  against both. No change made. The paper's monthly London, Amsterdam, Hamburg, Paris and Madrid rates are only in
+  its charts.
 - **Canada 1762–1857 (2026-12-11, R-024):** Canadian pounds (Halifax currency) per pound sterling: about 1.11 at the Halifax
   rating (5 shillings currency to the Spanish dollar, 1.111), 0.87–0.95 in 1811–14, during the War of 1812, then about 1.22
   from 1821 (the sovereign rated at £1 4s 4d currency, 1.217, in 1842). Used for the new Canadian pound (`X-CAP`,
