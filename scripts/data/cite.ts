@@ -314,6 +314,18 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// The decimal Austrian gulden's first year, 1858 (R-074); read from the Internet Archive's copy.
 	// The API refused the article (HTTP 429) on 2026-12-14; its archived copy of 2026-01-15 (R-082).
 	// The API returned no text on 2026-12-14; its archived copy of 2025-12-27 (R-082). Unsourced.
+	'humboldt-1811-3': {
+		citation:
+			'Humboldt, A. de (1811). Political essay on the kingdom of New Spain, trans. J. Black, vol. 3 (London), p. 26',
+		url: 'https://archive.org/details/10912704bsb',
+		text: 'https://archive.org/download/10912704bsb/10912704bsb_djvu.txt'
+	},
+	'enwiki-history-of-chocolate': {
+		citation: 'Wikipedia, “History of chocolate” (Internet Archive copy, 2025-12-31)',
+		url: 'https://en.wikipedia.org/wiki/History_of_chocolate',
+		text: 'https://web.archive.org/web/20251231210018id_/https://en.wikipedia.org/wiki/History_of_chocolate',
+		html: true
+	},
 	'enwiki-kushan-empire': {
 		citation: 'Wikipedia, “Kushan Empire” (Internet Archive copy, 2025-12-28)',
 		url: 'https://en.wikipedia.org/wiki/Kushan_Empire',
@@ -1258,6 +1270,13 @@ export const BOOKS = {
 		offset: -271
 	},
 	/** Antiquity 97 (396), pp. 1564–1580: printed p. 1564 is PDF p. 1. */
+	'seeger-1978': {
+		citation:
+			'Seeger, M. L. (1978). Media of exchange in 16th century New Spain and the Spanish response. The Americas, 35(2), 168–184',
+		url: 'https://doi.org/10.2307/980902',
+		file: '.cache/books/media-of-exchange-new-spain.pdf',
+		offset: -167
+	},
 	'merkel-2023': {
 		citation:
 			'Merkel, S. W., Oravisjärvi, T., & Kershaw, J. (2023). Sources of early Islamic silver: lead isotope analysis of dirhams. Antiquity, 97(396), 1564–1580',

@@ -1775,6 +1775,16 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XUD', 690, 'XAU', 690, 'cti').ok).toBe(false);
 	});
 
+	it('values Mesoamerican cacao at the 1555 official rate (R-024)', () => {
+		const OZ = 31.1034768;
+		const silver = (y: number) => run(1, 'X-MXC', y, 'XAG', y, 'cti');
+		near(amount(silver(1557)) * OZ, 25.561 / 8 / 140, 1e-5);
+		expect(silver(1557)).toMatchObject({ tier: 'C' });
+		expect(silver(1500).ok).toBe(false);
+		near(amount(silver(1803)) * OZ, 24.443 / 8 / 144, 1e-5);
+		expect(silver(1803)).toMatchObject({ tier: 'C' });
+	});
+
 	it('weighs the Kushan dinara by its gold (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-INK', y, 'XAU', y, 'cti');

@@ -366,6 +366,18 @@ export const CONTEXT: Record<
 		context:
 			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
 	},
+	'humboldt-1811-3': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Mesoamerican cacao in 1803–04: Humboldt’s six beans to the sou and twelve sous to the half real, so 144 beans to the real, each real an eighth of the 1772 dollar’s 24.443 g of silver.'
+	},
+	'seeger-1978': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Mesoamerican cacao, 1555–1559: Viceroy Velasco’s official rate of 140 beans to the Spanish real, each real an eighth of the 25.561 g silver dollar. The only dated official rate found; other figures (80–100 to the real, undated; 40 in 1560) are not used.'
+	},
 	'wiki-kushan-empire': {
 		group: 'fx',
 		tier: 'D',

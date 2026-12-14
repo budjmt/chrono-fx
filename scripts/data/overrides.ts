@@ -639,6 +639,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-ING': ['IN'], // the Gupta empire
 	'X-EGD': ['EG', 'CY', 'LY'], // the Ptolemaic kingdom
 	'X-INK': ['AF', 'PK', 'IN', 'TJ', 'UZ'], // the Kushan empire
+	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica
 	'X-XPD': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, Persia at its heart
 	'X-XSN': ['IR', 'IQ'], // the Sasanian empire
 	'X-XFF': ['IT'], // Florence

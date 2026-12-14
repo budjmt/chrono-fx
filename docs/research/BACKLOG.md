@@ -1371,6 +1371,16 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   2025-12-28): first gold under Vima Kadphises (c. 95 – c. 127), on the Kushan standard of "8 gms/120 grains" (a note
   quoting Vanaja, _Indian Coinage_, 1983), fineness not given, taken as fine: D, 95–269. The Little Kushans' debased
   gold (270–350) has no figure, so no value then. Still open: an assay of Kushan gold.
+- 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
+  official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
+  0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the
+  real (p. 171), Herrera's 200 "among the Indians", and 40 to the real in 1560 (p. 182). No metal value before 1555.
+  Then Humboldt's rate for 1803–04 (_Political Essay_, 1811, vol. 3, p. 26: six beans to the sou, twelve sous to the
+  half real, so 144 to the real, derived), C; and the counting units (Seeger pp. 171–172): the zontle of 400, the
+  xiquipilli of 8,000 (Riva Palacio's 24,000 noted) and the carga of 24,000. Seeger's 1560 rate of 40 is from a Mixtec
+  codex (Berlin, on Yanhuitlán), regional, so not used. Still open: Gibson, _The Aztecs Under Spanish Rule_ (1964),
+  borrow-only on the Internet Archive, for rates between 1560 and 1800; and Pradeau's _Numismatic History of Mexico_,
+  Seeger's source for 1555.
   <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices

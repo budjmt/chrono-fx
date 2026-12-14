@@ -759,6 +759,35 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.5287/ora-447rv5zwe'
 		}
 	},
+	'humboldt-1811-3': {
+		id: 'humboldt-1811-3',
+		name: 'Humboldt, Political Essay on the Kingdom of New Spain, vol. 3 (1811): cacao at six beans to the sou',
+		url: 'https://archive.org/details/10912704bsb',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Humboldt, A. de',
+			date: '1811',
+			title: 'Political Essay on the Kingdom of New Spain',
+			detail: 'trans. J. Black, vol. 3, p. 26',
+			url: 'https://archive.org/details/10912704bsb'
+		}
+	},
+	'seeger-1978': {
+		id: 'seeger-1978',
+		name: 'Seeger, “Media of Exchange in 16th Century New Spain and the Spanish Response” (1978): cacao at 140 beans to the real, 1555',
+		url: 'https://doi.org/10.2307/980902',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Seeger, M. L.',
+			date: '1978',
+			title: 'Media of Exchange in 16th Century New Spain and the Spanish Response',
+			container: 'The Americas',
+			detail: '35(2), pp. 168–184',
+			url: 'https://doi.org/10.2307/980902'
+		}
+	},
 	'merkel-2023': {
 		id: 'merkel-2023',
 		name: 'Merkel, Oravisjärvi and Kershaw, “Sources of early Islamic silver” (2023): the Umayyad dirham’s fineness',

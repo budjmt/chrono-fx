@@ -241,6 +241,31 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
+		id: 'X-MXC',
+		name: 'Mesoamerican cacao bean',
+		aliases: [
+			'cacao',
+			'cocoa bean',
+			'cacao bean',
+			'Aztec',
+			'Aztec Empire',
+			'Mexica',
+			'Maya',
+			'Mesoamerica',
+			'New Spain',
+			'Mexico'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// Money "by at least 400 BC"; still in use at the end of the colonial period.
+		validFrom: -399,
+		validTo: 1821,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Cocoa bean'
+	},
+	{
 		id: 'X-INK',
 		name: 'Kushan dinara',
 		aliases: [
@@ -5019,6 +5044,73 @@ const DARIC_CITES = [
 ];
 const DARIC_RATIO = (20 * 5.5) / 8.4;
 /**
+ * Mesoamerican cacao as money (R-024, 2026-12-14): valued only at Viceroy Velasco's official rate of
+ * 17 June 1555, 140 beans to the Spanish real (Seeger 1978, p. 172), held to 1559, C. A real is an
+ * eighth of the 1497 dollar's 25.561 g of silver: 3.195 g, so 0.0228 g a bean (derived). Seeger's
+ * other figures (Simpson's undated 80–100 to the real; 40 to the real in 1560, p. 182) are left to
+ * the note, as the user chose. Before the conquest the bean has no metal value.
+ */
+const CACAO_RATE = book('seeger-1978', 172, [
+	'Viceroy Velasco, on June 17, 1555, ordered that one hundred forty cacao beans were to be valued at one Spanish real'
+]);
+const CACAO_OTHERS = book(
+	'seeger-1978',
+	171,
+	'Simpson gives its value in Spanish money as 80 to 100 to the real'
+);
+const CACAO_1560 = book(
+	'seeger-1978',
+	182,
+	'The cacao bean was still important in exchange in 1560, at a rate of 40 to a real.'
+);
+const CACAO_MONEY = doc(
+	'enwiki-history-of-chocolate',
+	'Cocoa beans were also used as a currency by at least 400 BC.'
+);
+const REAL_SILVER = 25.561 / 8;
+/** The real of the 1772 dollar (24.443 g of silver, perhaps 0.89 fine in fact rather than 0.9028). */
+const REAL_1772 = 24.443 / 8;
+const REAL_1772_LOW = (24.443 * 0.89) / 0.9028 / 8;
+const HUMBOLDT = (quote: string | string[]) => doc('humboldt-1811-3', quote);
+const CACAO_STANDARDS: Standard[] = [
+	{
+		years: [1555, 1559],
+		grams: REAL_SILVER / 140,
+		tier: 'C',
+		how: `Viceroy Velasco’s official rate of 17 June 1555, 140 beans to the real; a real an eighth of the Spanish dollar’s 25.561 g of silver, so ${(REAL_SILVER / 140).toFixed(4)} g a bean (derived). Seeger also gives Simpson’s undated 80–100 to the real and 40 to the real in 1560, not used.`,
+		cites: [
+			CACAO_RATE,
+			SPANISH(
+				'In 1497: 8+3⁄8 dollars to a Castilian mark of silver (230.0465 grams), 134⁄144 or 0.9306 fine (25.561 g fine silver'
+			),
+			wiki('Spanish dollar', 'The dollar or peso was divided into eight reales'),
+			CACAO_OTHERS,
+			CACAO_1560,
+			CACAO_MONEY
+		],
+		source: 'seeger-1978'
+	},
+	{
+		years: [1803, 1804],
+		grams: REAL_1772 / 144,
+		low: REAL_1772_LOW / 144,
+		high: REAL_1772 / 144,
+		tier: 'C',
+		how: `Humboldt, in Mexico in 1803–04: a half real was twelve sous and a sou six beans, so 72 beans to the half real and 144 to the real (derived); a real an eighth of the 1772 dollar’s 24.443 g of silver, so ${(REAL_1772 / 144).toFixed(4)} g a bean (derived).`,
+		cites: [
+			HUMBOLDT([
+				'The cocoa is still made use of as a sort of inferior coin in Mexico',
+				'A sou is represented by six grains.'
+			]),
+			HUMBOLDT('equal to twelve sous'),
+			SPANISH(
+				'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
+			)
+		],
+		source: 'humboldt-1811-3'
+	}
+];
+/**
  * The Kushan gold dinara (R-024, 2026-12-14), from Wikipedia ("Kushan Empire", an Internet Archive
  * copy): first struck by Vima Kadphises (c. 95 – c. 127), on a standard of "8 gms/120 grains" (a
  * note quoting Vanaja, Indian Coinage, 1983), its fineness not given: taken as fine, D. The Eastern
@@ -5491,6 +5583,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-ING', hub: 'XAU', reach: 150, anchors: anchorsOf(GUPTA_STANDARDS) },
 	{ id: 'X-EGD', hub: 'XAG', reach: REACH, anchors: anchorsOf(PTOLEMAIC_STANDARDS) },
 	{ id: 'X-INK', hub: 'XAU', reach: REACH, anchors: anchorsOf(KUSHAN_STANDARDS) },
+	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
@@ -5668,6 +5761,7 @@ export const ANCIENT_CITES = [
 		...GUPTA_STANDARDS,
 		...PTOLEMAIC_STANDARDS,
 		...KUSHAN_STANDARDS,
+		...CACAO_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,

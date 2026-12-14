@@ -427,6 +427,61 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 			]
 		}
 	],
+	'X-MXC': [
+		{
+			name: 'zontle',
+			plural: 'zontles',
+			also: ['tzontli', 'zontli'],
+			values: [
+				{
+					from: 1521,
+					to: 1821,
+					value: 400,
+					tier: 'C',
+					basis: 'four hundred beans (twenty times twenty), counted in the Aztec base of twenty',
+					cite: book(
+						'seeger-1978',
+						172,
+						'Four hundred cacaos (20 times 20) made up a zontle, and 20 zontles or 8000 beans, was a xiquipilli.'
+					)
+				}
+			]
+		},
+		{
+			name: 'xiquipilli',
+			plural: 'xiquipillis',
+			also: ['xiquipil', 'xiquipiles'],
+			values: [
+				{
+					from: 1521,
+					to: 1821,
+					value: 8000,
+					tier: 'C',
+					basis: 'twenty zontles, 8,000 beans (Riva Palacio gives 24,000, the carga’s count)',
+					cite: book(
+						'seeger-1978',
+						172,
+						'Four hundred cacaos (20 times 20) made up a zontle, and 20 zontles or 8000 beans, was a xiquipilli.'
+					)
+				}
+			]
+		},
+		{
+			name: 'carga',
+			plural: 'cargas',
+			also: ['load', 'loads', 'carga of cacao'],
+			values: [
+				{
+					from: 1521,
+					to: 1821,
+					value: 24_000,
+					tier: 'C',
+					basis: 'a load of 24,000 beans, three xiquipillis',
+					cite: book('seeger-1978', 171, '30 to 38 pesos to the carga of 24,000 cacaos')
+				}
+			]
+		}
+	],
 	'X-OTA': [
 		{
 			name: 'kese',
