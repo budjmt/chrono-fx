@@ -1800,6 +1800,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(gold(-270)) * OZ, 7.2 * 0.45, 1e-5);
 	});
 
+	it('values wampum at eight white beads to the stuiver (R-024)', () => {
+		const OZ = 31.1034768;
+		near(amount(run(1, 'X-USW', 1650, 'XAG', 1650, 'cti')) * OZ, 9.8 / 160, 1e-5);
+		expect(run(1, 'X-USW', 1650, 'XAG', 1650, 'cti')).toMatchObject({ tier: 'C' });
+		// The guilder converts by its market rate to sterling in 1650, 3.5% from its silver.
+		near(amount(run(160, 'X-USW', 1650, 'NLG', 1650, 'cti')), 1, 0.05);
+	});
+
 	it('weighs the Aksumite gold coin (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-ETA', y, 'XAU', y, 'cti');

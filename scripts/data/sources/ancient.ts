@@ -241,6 +241,30 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
+		id: 'X-USW',
+		name: 'Wampum (white bead)',
+		aliases: [
+			'wampum',
+			'peag',
+			'peak',
+			'sewant',
+			'seawant',
+			'shell beads',
+			'New Netherland',
+			'New Amsterdam',
+			'New England'
+		],
+		minorUnits: 0,
+		issuers: [],
+		region: 'americas',
+		// Legal tender in New England from 1637; briefly in North Carolina in 1710.
+		validFrom: 1637,
+		validTo: 1710,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Wampum'
+	},
+	{
 		id: 'X-MXC',
 		name: 'Mesoamerican cacao bean',
 		aliases: [
@@ -5249,6 +5273,38 @@ const DARIC_RATIO = (20 * 5.5) / 8.4;
  * other figures (Simpson's undated 80–100 to the real; 40 to the real in 1560, p. 182) are left to
  * the note, as the user chose. Before the conquest the bean has no metal value.
  */
+/**
+ * Wampum (R-024, 2026-12-14), from Wikipedia ("Wampum", an Internet Archive copy): legal tender in
+ * New England 1637–1661, and in New York "until 1673 at the rate of eight white or four black wampum
+ * equalling one stuiver". A guilder was 20 stuivers, so 160 white beads; the guilder held 9.8 g of
+ * silver throughout 1637–1673 (Allen–Unger, van Zanden's Amsterdam series), so a white bead 0.06125 g
+ * (derived), C.
+ */
+const WAMPUM_DOC = (quote: string | string[]) => doc('enwiki-wampum', quote);
+const WAMPUM_STANDARDS: Standard[] = [
+	{
+		years: [1637, 1673],
+		grams: 9.8 / 160,
+		tier: 'C',
+		how: 'Eight white beads to the stuiver (New Netherland and New York, to 1673) and twenty stuivers to the guilder: 160 white beads to a guilder of 9.8 g of silver, 0.0613 g a bead (derived).',
+		cites: [
+			WAMPUM_DOC([
+				'Wampum was legal tender in New England from 1637 to 1661.',
+				'It continued as currency in New York until 1673 at the rate of eight white or four black wampum equalling one stuiver'
+			]),
+			wiki('Dutch guilder', 'The gulden, equal to 20 stuiver'),
+			read(
+				'Allen, R. C., & Unger, R. W., Global Commodity Prices database, Currencies table (van Zanden’s Amsterdam series)',
+				'https://ssh.datastations.nl/api/access/datafile/183975?format=original',
+				[
+					'"Amsterdam","Guilder","Dutch","Dutch Guilder","1637",9.8,"gram","Silver"',
+					'"Amsterdam","Guilder","Dutch","Dutch Guilder","1673",9.8,"gram","Silver"'
+				]
+			)
+		],
+		source: 'allen-unger'
+	}
+];
 const CACAO_RATE = book('seeger-1978', 172, [
 	'Viceroy Velasco, on June 17, 1555, ordered that one hundred forty cacao beans were to be valued at one Spanish real'
 ]);
@@ -6012,6 +6068,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-ETA', hub: 'XAU', reach: REACH, anchors: anchorsOf(AKSUM_STANDARDS) },
 	{ id: 'X-TNC', hub: 'XAU', reach: REACH, anchors: anchorsOf(CARTHAGE_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
+	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
@@ -6194,6 +6251,7 @@ export const ANCIENT_CITES = [
 		...GRIVNA_STANDARDS,
 		...MUSCOVY_EARLY,
 		...CACAO_STANDARDS,
+		...WAMPUM_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,

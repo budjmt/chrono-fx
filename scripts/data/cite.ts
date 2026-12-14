@@ -332,6 +332,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251227182233id_/https://en.wikipedia.org/wiki/Carthaginian_currency',
 		html: true
 	},
+	'enwiki-wampum': {
+		citation: 'Wikipedia, “Wampum” (Internet Archive copy, 2026-01-06)',
+		url: 'https://en.wikipedia.org/wiki/Wampum',
+		text: 'https://web.archive.org/web/20260106141710id_/https://en.wikipedia.org/wiki/Wampum',
+		html: true
+	},
 	'enwiki-grivna': {
 		citation: 'Wikipedia, “Grivna” (Internet Archive copy, 2025-12-22)',
 		url: 'https://en.wikipedia.org/wiki/Grivna',

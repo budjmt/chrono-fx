@@ -408,6 +408,26 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 	// The kese ("purse"), a unit of account for large sums in the financial registers: 50,000 akçe
 	// for the kese-i Rumi from the seventeenth century (Pamuk), so C. Its value in kuruş after 1688
 	// has no source here (R-075).
+	'X-USW': [
+		{
+			name: 'black bead',
+			plural: 'black beads',
+			also: ['black wampum', 'purple bead', 'purple wampum', 'suckauhock'],
+			values: [
+				{
+					from: 1637,
+					to: 1710,
+					value: 2,
+					tier: 'C',
+					basis: 'eight white or four black to the stuiver: a black bead was two white',
+					cite: doc(
+						'enwiki-wampum',
+						'at the rate of eight white or four black wampum equalling one stuiver'
+					)
+				}
+			]
+		}
+	],
 	'X-AOM': [
 		{
 			name: 'macuta',
