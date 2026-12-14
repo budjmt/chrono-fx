@@ -2875,6 +2875,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			hub: 'XAG',
 			reach: REACH,
 			anchors: [
+				ur3Wage(),
+				eshnunnaWage(),
 				hammurabiWage(),
 				assurWage(),
 				...jursaWages(),
@@ -5500,6 +5502,50 @@ const assurWage = (): AncientAnchor => ({
 	note: `Hired work in Assur, about 631–612 BCE: a shekel of silver for a month’s harvesting, the lowest wage in the city’s contracts (caravan staff had two to three and a half shekels), so about 30 days a shekel. ${ASSUR_WAGE_CITES.map(citeText).join(' ')}`,
 	hub: 'X-XBS'
 });
+/**
+ * Ur III, 2100–2004 BCE: "One third of a shekel would hire one guruš for 20-30 workdays" (Cripps
+ * 2017, §8.3.6, citing Englund), 60 to 90 days a shekel. D (a secondary statement). From the
+ * shekel's first year in the catalog, 2100 BCE.
+ */
+const UR3_WAGE_CITES = [
+	doc('cripps-2017', [
+		'One third of a shekel would hire one',
+		'for 20-30 workdays (Englund 2012b: 129).'
+	])
+];
+const ur3Wage = (): AncientAnchor => ({
+	year: (-2099 + -2003) / 2,
+	span: (-2003 - -2099) / 2,
+	value: Math.sqrt(60 * 90),
+	low: 60,
+	high: 90,
+	tier: 'D',
+	source: 'cripps-2017',
+	note: `A hired labourer (guruš) under the Third Dynasty of Ur, 2100–2004 BCE: a third of a shekel for 20 to 30 workdays, so 60 to 90 days a shekel. ${UR3_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XBS'
+});
+/**
+ * 2003–1850 BCE: the Laws of Eshnunna (about 1792 BCE) set a hired man's wage at a shekel a month
+ * (Farber 2021, p. 18): 30 days a shekel, as in Hammurabi's. Later than the years it stands for, so
+ * E.
+ */
+const ESHNUNNA_WAGE_CITES = [
+	book(
+		'farber-2021',
+		18,
+		'Law 11 specifies wages of a hired man at 1 shekel silver per month (plus 60 sila per month, or 2 sila per day as provender).'
+	),
+	book('farber-2021', 18, 'who ruled Ešnunna around 1792')
+];
+const eshnunnaWage = (): AncientAnchor => ({
+	year: (-2002 + -1849) / 2,
+	span: (-1849 - -2002) / 2,
+	value: 30,
+	tier: 'E',
+	source: 'farber-2021',
+	note: `2003–1850 BCE, from the Laws of Eshnunna of about 1792 BCE: a hired man at a shekel of silver a month, besides his provender, so about 30 days a shekel. Later than the years it stands for. ${ESHNUNNA_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XBS'
+});
 const hammurabiWage = (): AncientAnchor => ({
 	year: -1799,
 	span: 50,
@@ -6964,6 +7010,8 @@ export const ANCIENT_CITES = [
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
+	...UR3_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2100–2004 BCE (Ur III)', cite })),
+	...ESHNUNNA_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2003–1850 BCE (Eshnunna)', cite })),
 	...CONVENTION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1625–632 BCE (convention)', cite })),
 	...PERSEPOLIS_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 538–501 BCE (Persepolis)', cite })),
 	...JURSA_LIGHT.map((cite) => ({

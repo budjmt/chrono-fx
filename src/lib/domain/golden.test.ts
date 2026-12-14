@@ -2856,6 +2856,9 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		near(amount(run(1, 'X-XRD', 314, 'X-XWG', 314, 'cti')), 4 / Math.sqrt(400 * 650), 1e-6); // 314
 		near(amount(run(1, 'X-XBS', -1664, 'X-XWG', -1664, 'cti')), 360 / 10.67, 1e-3); // Ammi-ditana, Farber
 		near(amount(run(1, 'X-XBS', -520, 'X-XWG', -520, 'cti')), 24, 1e-5); // Persepolis, E
+		near(amount(run(1, 'X-XBS', -2050, 'X-XWG', -2050, 'cti')), Math.sqrt(60 * 90), 1e-3); // Ur III
+		near(amount(run(1, 'X-XBS', -1950, 'X-XWG', -1950, 'cti')), 30, 1e-5); // Eshnunna, E
+		expect(run(1, 'X-XBS', -2099, 'USD', 2020, 'labour').ok).toBe(true);
 		near(amount(run(1, 'X-XPD', -474, 'X-XWG', -474, 'cti')), 30, 1e-5); // a daric a month, Persia
 		near(amount(run(1, 'X-XAR', -249, 'X-XWG', -249, 'cti')), 1, 1e-5); // Delos, Pakkanen's estimate
 		near(amount(run(1, 'X-XAR', -332, 'X-XWG', -332, 'cti')), 1 / 1.5, 1e-5); // Athens, 1½ drachmas

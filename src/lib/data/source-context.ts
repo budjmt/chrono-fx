@@ -533,7 +533,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Hired work in Babylon, 1749–1626 BCE: the mean silver wage of independent workers hired by the month, reign by reign, from one to five contracts each; about 22 to 70 days a shekel, rated D.'
+			'Hired work in Babylon, 1749–1626 BCE: the mean silver wage of independent workers hired by the month, reign by reign, from one to five contracts each; about 22 to 70 days a shekel, rated D. For 2003–1850 BCE, the Laws of Eshnunna’s shekel a month for a hired man (about 1792 BCE), 30 days a shekel, rated E as it is later than those years.'
 	},
 	'radner-2007': {
 		group: 'fx',
@@ -630,6 +630,12 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'Gold at about twelve times its weight in silver in Diocletian’s Edict on Maximum Prices (301 CE), for converting gold coins into silver prices before the 1:14.4 of late antiquity.'
+	},
+	'cripps-2017': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A hired labourer under the Third Dynasty of Ur, 2100–2004 BCE: a third of a shekel of silver for 20 to 30 workdays, so 60 to 90 days a shekel; a secondary statement, rated D.'
 	},
 	'gov-nmw': {
 		group: 'fx',

@@ -1216,6 +1216,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   adults in force on 1 July (£5.80 in 2010, £8.72 in 2020, £12.21 in 2025; £12.71 from April 2026), GOV.UK's rates
   page (OGL v3.0) and its Internet Archive copies of December 2014 and January 2019, B, in pounds; in place of the US
   federal minimum ($7.25).
+- **2100–1850 BCE:** Ur III, 2100–2004 BCE: Cripps, "The Structure of Prices in the Neo-Sumerian Economy (I)",
+  _CDLJ_ 2017:2, §8.3.6 (CC BY 4.0): "One third of a shekel would hire one guruš for 20-30 workdays (Englund 2012b:
+  129)": 60 to 90 days a shekel, D, hub `X-XBS`. 2003–1850 BCE: the Laws of Eshnunna (about 1792 BCE), law 11, "wages
+  of a hired man at 1 shekel silver per month" (Farber 2021, p. 18): 30 days a shekel, E (later than the years it
+  stands for). Wages now reach 2100 BCE, the shekel's first year in the catalog.
 - **Looked at, not used:** a legionary's pay (Caracalla's article: 500 denarii a year before about 212 CE, 675–750
   after) is about four times Harper's Egyptian labourer, so it can't stand for unskilled work as Polybius' soldier does;
   Morrisson and Cheynet's wage tables (2002) begin in the 6th century.

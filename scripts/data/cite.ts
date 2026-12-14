@@ -83,6 +83,14 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// The UK's national minimum wage, adult rates (Crown copyright, Open Government Licence v3.0):
 	// GOV.UK's page now (2019 on) and the Internet Archive's copies of it from 2014 (2005–2014) and
 	// January 2019 (2012–2019).
+	// Cripps, "The Structure of Prices in the Neo-Sumerian Economy (I)", CDLJ 2017:2 (CC BY 4.0).
+	'cripps-2017': {
+		citation:
+			'Cripps, E. L. (2017). The structure of prices in the Neo-Sumerian economy (I): barley:silver price ratios. Cuneiform Digital Library Journal 2017:2',
+		url: 'https://cdli.earth/articles/cdlj/2017-2',
+		text: 'https://cdli.earth/articles/cdlj/2017-2',
+		html: true
+	},
 	'gov-nmw': {
 		citation: 'GOV.UK, National Minimum Wage and National Living Wage rates (retrieved 2026-12-14)',
 		url: 'https://www.gov.uk/national-minimum-wage-rates',

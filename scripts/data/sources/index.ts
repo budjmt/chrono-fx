@@ -957,6 +957,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'cripps-2017': {
+		id: 'cripps-2017',
+		name: 'Cripps (2017), the structure of prices in the Neo-Sumerian economy (a hired worker’s pay in silver)',
+		url: 'https://cdli.earth/articles/cdlj/2017-2',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'article',
+			author: 'Cripps, E. L.',
+			date: '2017',
+			title: 'The structure of prices in the Neo-Sumerian economy (I): barley:silver price ratios',
+			container: 'Cuneiform Digital Library Journal',
+			volume: '2017:2',
+			url: 'https://cdli.earth/articles/cdlj/2017-2'
+		}
+	},
 	'gov-nmw': {
 		id: 'gov-nmw',
 		name: 'GOV.UK, National Minimum Wage and National Living Wage rates (adult rates, 2009–2026)',
