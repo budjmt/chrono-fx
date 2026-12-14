@@ -1041,6 +1041,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'rogers-wages': {
+		id: 'rogers-wages',
+		name: 'Rogers, A History of Agriculture and Prices in England, vols. IV–V (labourers’ day wages, 1401–1702)',
+		url: 'https://archive.org/details/historyofagricul04rogeuoft',
+		license: 'Public domain (1882, 1887)',
+		ref: {
+			type: 'book',
+			author: 'Rogers, J. E. T.',
+			date: '1882',
+			title: 'A History of Agriculture and Prices in England',
+			detail:
+				'Vol. IV (1401–1582), 1882, Table II, p. 524; vol. V (1583–1702), 1887, weekly averages, p. 673',
+			publisher: 'Clarendon Press',
+			url: 'https://archive.org/details/historyofagricul04rogeuoft'
+		}
+	},
 	'wiki-aureus': {
 		id: 'wiki-aureus',
 		name: 'Wikipedia — Aureus (Rome’s gold for silver at 1:12; the aureus at 25 denarii)',

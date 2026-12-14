@@ -21,13 +21,18 @@ const make = (link: string) => {
 
 describe('which methods give a result before 1500', () => {
 	it('a medieval pound: English prices, silver and wheat, no wages', () => {
-		// 1400: after the Byzantine wage in hyperpyra (to 1300), which gold carries to the pound.
-		const s = make('from=GBP&fromYear=1400&to=USD');
+		// 1330: after the Byzantine wage in hyperpyra (to 1300), which gold carries to the pound,
+		// and before the Statute of Labourers' 1342–50.
+		const s = make('from=GBP&fromYear=1330&to=USD');
 		expect(s.metalSide).toBe('XAG');
 		expect(s.gives('metal')).toBe(true);
 		expect(s.gives('wheat')).toBe(true);
 		expect(s.gives('labour')).toBe(false);
 		expect(s.pricesReach).toBe(true);
+	});
+
+	it('a pound of 1450: English wages too (Rogers)', () => {
+		expect(make('from=GBP&fromYear=1450&to=USD').gives('labour')).toBe(true);
 	});
 
 	it('a denarius of 92 CE: wheat, wages and silver', () => {
@@ -48,6 +53,24 @@ describe('which methods give a result before 1500', () => {
 	});
 });
 
+describe('"In days of work" after 1500, for years before 1703 (R-034)', () => {
+	it('is offered for a pound of 1650, with a result', () => {
+		const s = make('from=GBP&fromYear=1650&to=USD');
+		expect(s.deep).toBe(false);
+		expect(s.labourEra).toBe(true);
+		expect(s.gives('labour')).toBe(true);
+		expect(s.effectiveMethod).not.toBe('labour'); // never picked by itself
+	});
+
+	it('reaches a guilder of 1650 through its rate to the pound', () => {
+		expect(make('from=NLG&fromYear=1650&to=USD').gives('labour')).toBe(true);
+	});
+
+	it('is not offered from 1703', () => {
+		expect(make('from=GBP&fromYear=1703&to=USD').labourEra).toBe(false);
+	});
+});
+
 describe('"In wheat" after 1500, for years before 1915', () => {
 	it('is offered for 1900, but not picked over prices', () => {
 		const s = make('from=USD&fromYear=1900&to=USD');
@@ -55,6 +78,7 @@ describe('"In wheat" after 1500, for years before 1915', () => {
 		expect(s.deep).toBe(false);
 		expect(s.gives('wheat')).toBe(true);
 		expect(s.effectiveMethod).not.toBe('wheat');
+		expect(s.labourEra).toBe(false);
 		expect(s.gives('labour')).toBe(true); // not worked out: days of work isn't offered
 	});
 

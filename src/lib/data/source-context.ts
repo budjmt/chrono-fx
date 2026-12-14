@@ -354,6 +354,12 @@ export const CONTEXT: Record<
 		context:
 			'A labourer’s day in England before the Black Death: the Statute of Labourers (1351) held a mason’s servant to 1½ pence a day in summer, without food, the wage of 1346. A legal ceiling for the summer months, so it may overstate a year’s average day.'
 	},
+	'rogers-wages': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A labourer’s day in England, 1401–1702: Thorold Rogers’ ten-year averages of what masons’ labourers (to 1582) and labourers to artisans (from 1583) were paid in cash, from many college, manor and building accounts, leaving out men who were fed. About 4 pence a day until the 1540s, 8 pence by the 1570s, 12 pence by the 1650s. Rated C; the 1690s D, as London entries raise their average.'
+	},
 	'wiki-aureus': {
 		group: 'fx',
 		tier: 'D',
@@ -412,7 +418,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money older than any price index.'
+			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money of 1702 or earlier.'
 	},
 	'wiki-denarius': {
 		group: 'fx',

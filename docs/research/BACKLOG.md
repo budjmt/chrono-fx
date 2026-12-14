@@ -1024,6 +1024,13 @@ and 1347–48 (Ayers 2020, Table 5b p. 78, re-read from the page image). No 1351
 and one account, and the handoff keeps place-specific wages apart from `X-XWG`. The report misquotes Paker et al.
 ("paid" for "earned"). Open: the St Paul's schedule, Surrey 1780 (Trusler p. 153), and later wages.
 
+**Integrated in part 2026-12-14 by Claude Code** (commit `R-034: …`): Rogers' ten-year averages (public domain,
+vols. IV–V) give `X-XWG` for 1401–1702, C (1693–1702 D, London-weighted), and the user decided to offer "in days
+of work" before 1703 (spec D14). See the [verification, 2026-12-14](investigations/R-034-english-day-wages/REPORT.md).
+Still open: **1351–1400** (only interpolated, E: a decade series for labourers, e.g. from Rogers vol. II's entries
+or Westminster's accounts 40–46, would close it); **1703–1914** (Rogers vol. VII has dated entries, no averages;
+Bowley's and the Board of Trade's nineteenth-century wages, weekly, need a stated week).
+
 - **Question:** "In days of work" has English wages only for 1342–50; Clark's and Phelps Brown–Hopkins's series have
   no open licence. Find an openly licensed (or public-domain primary) series of unskilled or building labourers'
   day wages in England for 1351–1914, or enough quotable points.

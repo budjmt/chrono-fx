@@ -916,6 +916,24 @@ export const BOOKS = {
 		file: '.cache/books/ayers-2020.pdf',
 		offset: 11
 	},
+	// Rogers' decennial averages of labourers' day wages (R-034). Public domain; the University of
+	// Toronto scans. Printed p. 524 is PDF p. 550 in vol. IV, p. 673 PDF p. 699 in vol. V. The
+	// text layer garbles the tables' fractions, so their figures are read from the page images and
+	// only the headings and prose are quoted.
+	'rogers-1882': {
+		citation:
+			'Rogers, J. E. T. (1882). A History of Agriculture and Prices in England, vol. IV, 1401–1582. Oxford: Clarendon Press',
+		url: 'https://archive.org/details/historyofagricul04rogeuoft',
+		file: '.cache/books/rogers-1882.pdf',
+		offset: 26
+	},
+	'rogers-1887': {
+		citation:
+			'Rogers, J. E. T. (1887). A History of Agriculture and Prices in England, vol. V, 1583–1702. Oxford: Clarendon Press',
+		url: 'https://archive.org/details/historyofagricul05rogeuoft',
+		file: '.cache/books/rogers-1887.pdf',
+		offset: 26
+	},
 	'metcalf-northover-1986': {
 		citation:
 			'Metcalf, D. M., & Northover, J. P. (1986). Interpreting the alloy of the later Anglo-Saxon coinage. British Numismatic Journal, 56, 35–63',

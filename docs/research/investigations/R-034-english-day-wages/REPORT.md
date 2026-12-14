@@ -28,3 +28,41 @@ The shipped `X-XWG` GBP anchor gives £1 → **160 workdays (D)** in 1342–50, 
 | Surrey, 1780, winter or summer | 15 or 13⅓ | No app rate |
 
 The Westminster pilot supplies **one account-period benchmark** beyond the shipped English interval. The Surrey comparison supplies **one dated locality with two seasonal rates**. The St Paul’s paper adds one published site schedule. Neither annual coverage nor an annual national accuracy improvement is measurable from these materials. The present gain is coverage of cited comparisons and greater clarity about what the 1342–50 figure measures. Using a site rate as a generic day of work could override a valid statutory comparison or extend an English rate to unrelated places. Preserve both locality and work category in any proposed display or calculation.
+
+## 2026-12-14 · Rogers' decennial averages (Claude Code)
+
+Thorold Rogers, _A History of Agriculture and Prices in England_ (Oxford, 1866–1902), averages money wages from many
+college, manor and building accounts. The scans are in the public domain (Internet Archive, University of Toronto
+copies, `possible-copyright-status` "NOT_IN_COPYRIGHT"). Every figure below was read from the page image. The OCR
+text layer garbles the fractions. Rows are in [the evidence register](data/english-day-wages.csv), ids `rogers-*`.
+
+- **1401–1582: vol. IV (1882), Table II, "Decennial Average Prices of Labour", p. 524, column "Mason's labourer"**
+  ([PDF p. 550](https://archive.org/download/historyofagricul04rogeuoft/historyofagricul04rogeuoft.pdf#page=550)).
+  In pence a day: 3¾, 4, 4¼, 3¾, 4¼, 4¼, 4, 4¼, 4¼, 3¾ (1401–1500); 4, 4, 4¼, 4¼, 4¾, 6¾, 7½, 8 (1501–1582).
+  Terms (p. 501): "it is occasionally difficult to determine whether the labourer was not fed as well as paid";
+  boarded workers' wages are "a penny or twopence a day less than the ordinary rate"; and "I have therefore been
+  constrained to omit all the Hickling entries from my averages". So the averages are cash wages, with board
+  excluded where Rogers could tell. London entries are marked in the yearly table and are higher before the
+  sixteenth-century rise (p. 500).
+- **1583–1702: vol. V (1887), weekly averages, p. 673, column "Labourer to artisan"**
+  ([PDF p. 699](https://archive.org/download/historyofagricul05rogeuoft/historyofagricul05rogeuoft.pdf#page=699)).
+  In s. d. a week: 4 0, 4 0, 4 0, 4 0¼, 4 4¼, 5 0, 5 10½, 6 0, 6 1¼, 6 3, 6 1¼, 9 2¼. **Derived:** a day is the week
+  ÷ 6. The yearly table (pp. 665–671) gives 8d a day for 1583–1615, which is 4s 0d ÷ 6. The last decade is
+  London-weighted: pp. 670–671 mark 1697–1703's 1s 8d "London in average".
+- **1259–1400: vol. I (1866), Table IV, pp. 321–322.** It has no column for a labourer on his own, only "Tiler and
+  Man", "Slater and Man" and the thatcher's "Help": 1⅛d in 1341–50, 2d or more from 1361 (p. 321; the raw scan,
+  not the cropped PDF, shows the full width). That column is a helper's wage, often a boy's or a woman's, so it
+  doesn't join to the mason's labourer. The 1350/1400 join still rests on Westminster (3d, 1351–52) and Curtler.
+- **1703–1793: vol. VII (1902)** gives individual entries and Arthur Young's tours (part II, document XI), with no
+  computed averages. An average would have to be derived from the entries. Not done.
+
+**Comparison.** The decade figures agree with Curtler's period summaries (4d for 1401–1540, p. 348; Curtler draws on
+Rogers, so this is a consistency check, not corroboration). The 1690s London-weighted 20d (1697–1703) sits a little
+above St Paul's 16–18d schedule. The 1401–10 mason's labourer at 3¾d is 2½ times the 1342–50 statute ceiling (1½d,
+the app's anchor), and close to Westminster's 3d of 1351–52. The statute figure is a summer ceiling, not a wage paid,
+and the post-plague rise is in every series.
+
+**Proposed for `X-XWG` (hub GBP, days per pound = 240 ÷ pence a day):** the ten 1401–1500 decades as anchors
+(year = decade's middle, span 5, tier C), 54⅔ to 64 days for a pound. Those fall within spec F9's "before 1500". The
+1501–1702 decades (C; the 1693–1702 decade D, London-weighted) would only be used if F9 offers "in days of work"
+after 1500. That is the user's decision.

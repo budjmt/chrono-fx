@@ -756,8 +756,9 @@
 	/** "gold" or "silver": the metal of a side that is metal money (conv.metalSide). */
 	const metalName = $derived(conv.metalSide === 'XAG' ? 'silver' : 'gold');
 	/**
-	 * The methods, with "in wheat" before 1915, "in barley" and "in days of work" before 1500 and "by weight of metal" where
-	 * a side is metal money; each of those three only where it gives a result, and the two price
+	 * The methods, with "in wheat" before 1915, "in barley" before 1500, "in days of work" before
+	 * 1703 and "by weight of metal" where a side is metal money; each of those four only where it
+	 * gives a result, and the two price
 	 * methods, before 1500, only where either does (ancient money has no prices to follow). The
 	 * chosen method always stays, so a link that names one keeps it.
 	 */
@@ -782,7 +783,11 @@
 						id: 'barley' as const,
 						label: 'In barley',
 						hint: 'What the money bought in barley then, priced in barley later: Babylon’s staple, where its prices are barley’s'
-					},
+					}
+				]
+			: []),
+		...(conv.labourEra
+			? [
 					{
 						id: 'labour' as const,
 						label: 'In days of work',

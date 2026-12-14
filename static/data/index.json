@@ -1,7 +1,7 @@
 {
 	"files": {
 		"core/catalog.json": {
-			"version": "cldr-49.0.0-9ff5b4997259",
+			"version": "cldr-49.0.0-23386fcda540",
 			"bytes": 695629
 		},
 		"core/details.json": {
@@ -9,8 +9,8 @@
 			"bytes": 312489
 		},
 		"core/history.json": {
-			"version": "history-fe935a5a59a2",
-			"bytes": 1887939
+			"version": "history-7b42bbb08b8c",
+			"bytes": 1907771
 		},
 		"core/monthly.json": {
 			"version": "monthly-2e4fed4a36b8",

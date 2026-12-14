@@ -87,8 +87,10 @@ yet checked**; each one needs its quote before it enters the data.
         rather than turned back into silver). Today: eight hours at the US federal minimum wage, $7.25 since July 2009
         (Wikipedia), 2010 to wheat's last year. The hold step is C (one wage for all incomes). Offered before 1500
         beside wheat, never picked automatically (far fewer data), compared against wheat. Before 1500 the two price
-        methods are offered only where they give a result. Next: more wages (Scheidel's wheat wages; Allen's welfare
-        ratios), and a fuller "today" than the US minimum wage.
+        methods are offered only where they give a result. **2026-12-14 (R-034):** England 1401–1702 from Rogers'
+        ten-year averages (public domain), C (the 1690s D), and the method offered before 1703 (spec D14); 1351–1400
+        is only interpolated (E) from the statute's 1½d. Next: more wages (1703–1914 for England; Scheidel's wheat
+        wages; Allen's welfare ratios), and a fuller "today" than the US minimum wage.
 - [ ] **Units of account vs coins.** Medieval money was a unit (the pound of 240 pence) whose silver changed with each
       coinage. Model the unit as the currency, with a silver-content series (grams per unit, per year or per coinage)
       as its own series beside `fx` and `cpi`.

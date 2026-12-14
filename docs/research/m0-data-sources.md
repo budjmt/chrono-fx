@@ -1053,6 +1053,24 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   in 1826 at the same ratio. Britain's prices stand in for Ireland's (`economyProxy`). Not checked: the Dublin
   exchange on London, which could move off par while the banks' notes weren't convertible (1797–1821).
 
+### English day wages, 1401–1702 (2026-12-14, R-034)
+
+- **What was missing:** "In days of work" had English wages only for 1342–50 (the Statute of Labourers' 1½d, D), and
+  the method stopped at 1500. Clark's and Phelps Brown–Hopkins's series have no open licence.
+- **Used:** Thorold Rogers, _A History of Agriculture and Prices in England_, source `rogers-wages`, public domain
+  (Internet Archive, University of Toronto scans, "NOT_IN_COPYRIGHT"). Vol. IV (1882), Table II, p. 524, "Mason's
+  labourer", 1401–1582, in pence a day; vol. V (1887), weekly averages, p. 673, "Labourer to artisan", 1583–1702, a
+  week of six days (derived: ÷ 6; the yearly table's 8d for 1583–1615 is 4s 0d ÷ 6). Cash wages: Rogers leaves out
+  men who were boarded (vol. IV p. 501). Figures read from the page images; the text layer garbles the fractions.
+- **Figures:** 3¾–4¼d a day in 1401–1540 (54–64 days for a pound), 4¾d in the 1540s, 6¾d, 7½d, 8d to 1582 (30 days),
+  8d to 1622, then 8.7d, 10d, 11¾d, 12d, 12.2d, 12½d, 12.2d, and 18⅜d in 1693–1702 (13 days).
+- **Rule:** one `X-XWG` point a decade, hub GBP, at the decade's fifth year with a span of 5 (on a boundary year the
+  earlier decade wins the tie), tier C; 1693–1702 D, as London's wages enter Rogers' averages from 1697. "In days of
+  work" is offered before 1703 (spec F9, D14). 1351–1400 is interpolated (E) between the statute's 1½d and Rogers'
+  3¾d; Westminster's 3d of 1351–52 suggests the jump came at once. Not used: vol. I has no labourer's column
+  (only the thatcher's helper), and vol. VII (1703–1793) has entries but no averages. Evidence register:
+  [R-034](investigations/R-034-english-day-wages/REPORT.md).
+
 ### Older currencies, and sources for them (2026-12-04)
 
 56 currencies that the ISO codes and CLDR leave out (`scripts/data/older-currencies.ts`), from the Prussian thaler and the Ottoman lira to

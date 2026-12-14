@@ -2268,7 +2268,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				byzantineWage(),
 				hyperpyronWage(),
 				serjeantWage(),
-				statuteWage()
+				statuteWage(),
+				...rogersWages()
 			]
 		},
 		{ id: 'X-XBL', hub: 'XAG', reach: REACH, anchors: await babylonBarley() }
@@ -2910,6 +2911,97 @@ const statuteWage = (): AncientAnchor => ({
 	note: `A labourer’s day in England, 1342–1350: 1½ pence in summer without food, a mason’s servant’s wage as the Statute of Labourers (1351) held it to 1346’s. A legal ceiling, for the summer: labourers on the king’s works at Westminster were paid 3 or 2½ pence a day by season in 1342–43 and 1347–48 (80 to 96 days for a pound). ${STATUTE_CITES.map(citeText).join(' ')}`,
 	hub: 'GBP'
 });
+
+/**
+ * A labourer's day in England, 1401–1702 (R-034): Thorold Rogers' ten-year averages of cash day
+ * wages from many accounts, leaving out men who were boarded (vol. IV p. 501). Vol. IV's Table II
+ * (p. 524) gives the mason's labourer, 1401–1582; vol. V (p. 673) the labourer to an artisan,
+ * 1583–1702, by the week of six days, divided here by six (its yearly table, pp. 665–671, gives
+ * 8d a day for 1583–1615, which is 4s 0d ÷ 6). Read from the page images: the text layer garbles
+ * the fractions. Pence a day; the last decade is D, its later years "London in average".
+ * Each point sits at its decade's fifth year with a span of 5: on a boundary year the earlier
+ * decade, which holds it, wins the tie (history.ts coveringAnchor).
+ */
+const ROGERS_IV_CITES = [
+	book('rogers-1882', 524, 'DECENNIAL AVERAGE PRICES OF LABOUR'),
+	book(
+		'rogers-1882',
+		501,
+		'I have therefore been constrained to omit all the Hickling entries from my averages'
+	)
+];
+const ROGERS_V_CITES = [
+	book('rogers-1887', 672, 'WEEKLY AVERAGES, EXCEPT'),
+	book('rogers-1887', 673, "WEEK'S WORK")
+];
+/** [first year, last year, pence a day], from Rogers vol. IV Table II, "Mason's labourer". */
+const MASONS_LABOURER: [number, number, number][] = [
+	[1401, 1410, 3.75],
+	[1411, 1420, 4],
+	[1421, 1430, 4.25],
+	[1431, 1440, 3.75],
+	[1441, 1450, 4.25],
+	[1451, 1460, 4.25],
+	[1461, 1470, 4],
+	[1471, 1480, 4.25],
+	[1481, 1490, 4.25],
+	[1491, 1500, 3.75],
+	[1501, 1510, 4],
+	[1511, 1520, 4],
+	[1521, 1530, 4.25],
+	[1531, 1540, 4.25],
+	[1541, 1550, 4.75],
+	[1551, 1560, 6.75],
+	[1561, 1570, 7.5],
+	[1571, 1582, 8]
+];
+/** [first year, last year, pence a week of six days], from Rogers vol. V, "Labourer to artisan". */
+const LABOURER_TO_ARTISAN: [number, number, number][] = [
+	[1583, 1592, 48],
+	[1593, 1602, 48],
+	[1603, 1612, 48],
+	[1613, 1622, 48.25],
+	[1623, 1632, 52.25],
+	[1633, 1642, 60],
+	[1643, 1652, 70.5],
+	[1653, 1662, 72],
+	[1663, 1672, 73.25],
+	[1673, 1682, 75],
+	[1683, 1692, 73.25],
+	[1693, 1702, 110.25]
+];
+const pence = (d: number) => {
+	const whole = Math.floor(d);
+	const frac = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[d - whole] ?? '';
+	return `${whole}${frac}`;
+};
+const shillingsPence = (d: number) => `${Math.floor(d / 12)}s ${pence(d % 12)}d`;
+const rogersWages = (): AncientAnchor[] => [
+	...MASONS_LABOURER.map(([from, to, d]): AncientAnchor => ({
+		// 1571–1582 is twelve years: 1577 ± 6 holds 1571 (the 1560s' point is nearer 1570), and
+		// on 1582 it ties with the 1580s' and, being earlier, wins.
+		...(to - from === 11 ? { year: from + 6, span: 6 } : { year: from + 4, span: 5 }),
+		// Days per pound: 240 pence.
+		value: 240 / d,
+		tier: 'C',
+		source: 'rogers-wages',
+		note: `A labourer’s day in England, ${from}–${to}: ${pence(d)} pence, the average cash wage of a mason’s labourer in Rogers’ accounts (${(240 / d).toFixed(1)} days for a pound). Men who were fed are left out. ${ROGERS_IV_CITES.map(citeText).join(' ')}`,
+		hub: 'GBP'
+	})),
+	...LABOURER_TO_ARTISAN.map(([from, to, w]): AncientAnchor => {
+		const london = from === 1693;
+		return {
+			year: from + 4,
+			span: 5,
+			// Days per pound: 240 pence over a sixth of the week.
+			value: 240 / (w / 6),
+			tier: london ? 'D' : 'C',
+			source: 'rogers-wages',
+			note: `A labourer’s day in England, ${from}–${to}: ${shillingsPence(w)} a week, the average cash wage of a labourer to an artisan in Rogers’ accounts; a sixth of it, ${(w / 6).toFixed(2)} pence, is a day (${(1440 / w).toFixed(1)} days for a pound).${london ? ' London’s higher wages enter the average from 1697, so rated D.' : ''} ${ROGERS_V_CITES.map(citeText).join(' ')}`,
+			hub: 'GBP'
+		};
+	})
+];
 
 /**
  * The Athenian drachma: 4.31 g of silver on the Attic standard (its tetradrachm 17.2–17.28 g,
@@ -4293,6 +4385,8 @@ export const ANCIENT_CITES = [
 	),
 	...SERJEANT_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1161–1167 (England)', cite })),
 	...STATUTE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1342–1350 (England)', cite })),
+	...ROGERS_IV_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1401–1582 (Rogers)', cite })),
+	...ROGERS_V_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1583–1702 (Rogers)', cite })),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 800–1070 (Byzantium)', cite })),
 	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 550–1092 (Byzantium)', cite })),

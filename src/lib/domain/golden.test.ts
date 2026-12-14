@@ -2498,6 +2498,39 @@ describe('golden: a labourer’s day in England, 1342–1350 (M5)', () => {
 	});
 });
 
+describe('golden: a labourer’s day in England, 1401–1702 (R-034, Rogers)', () => {
+	const days = (year: number) => amount(run(1, 'GBP', year, 'X-XWG', year, 'cti'));
+
+	it('is a mason’s labourer’s 3¾ to 4¼ pence in the fifteenth century (C)', () => {
+		// Vol. IV Table II p. 524: 3¾d in 1401–10 and 1491–1500, 4¼d in 1441–50.
+		near(days(1401), 64, 1e-9);
+		near(days(1410), 64, 1e-9); // the decade's last year stays in it
+		near(days(1445), 240 / 4.25, 1e-5); // stored to six figures
+		near(days(1500), 64, 1e-9);
+		expect(run(1, 'GBP', 1450, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
+	});
+
+	it('doubles in the price revolution: 8 pence by 1571–1582, the 1580s’ 4s a week', () => {
+		near(days(1571), 30, 1e-9);
+		near(days(1582), 30, 1e-9);
+		near(days(1583), 30, 1e-9);
+		// 1653–62: 6s 0d a week, 12 pence a day.
+		near(days(1660), 20, 1e-9);
+	});
+
+	it('is D in the 1690s, London-weighted, and ends with 1702', () => {
+		// 9s 2¼d a week: 110.25 pence, 18.375 a day.
+		near(days(1700), 240 / 18.375, 1e-5);
+		expect(run(1, 'GBP', 1700, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'GBP', 1703, 'X-XWG', 1703, 'cti').ok).toBe(false);
+	});
+
+	it('is joined to the statute’s 1½ pence only by interpolation, rated E', () => {
+		const r = run(1, 'GBP', 1375, 'USD', 2025, 'labour');
+		expect(r).toMatchObject({ ok: true, tier: 'E' });
+	});
+});
+
 describe('golden: exchange controls after 1998 (R-004, 2026-12-09)', () => {
 	type Series = {
 		start: number;
