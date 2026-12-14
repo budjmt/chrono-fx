@@ -222,17 +222,15 @@ test('a note on the data explains years without a rate, with its source (R-039)'
 	);
 });
 
-test('a cited history comes before a neighbour’s article, each paragraph with its source', async ({
+test('quoted sources come before a neighbour’s article, each excerpt with its source', async ({
 	page
 }) => {
 	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
 	const history = dialog.locator('section.history');
-	await expect(history.locator('p').first()).toContainText(
-		'in the names of the Byzantine emperors'
-	);
-	await expect(history.locator('p').first().getByRole('link')).toHaveText(
-		/Blet-Lemarquand.*p\. 179$/
-	);
+	const first = history.locator('blockquote').first();
+	await expect(first.locator('p')).toHaveAttribute('lang', 'fr');
+	await expect(first).toContainText('Les Mérovingiens continuèrent à frapper en Provence');
+	await expect(first.getByRole('link')).toHaveText(/Blet-Lemarquand.*p\. 179$/);
 	await expect(history.getByRole('heading', { level: 5, name: 'Tremissis' })).toBeVisible();
 	await expect(history).toContainText('From Wikipedia');
 });

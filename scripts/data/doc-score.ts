@@ -47,8 +47,8 @@ export function scoreDoc(
 	};
 	const lead = c.wiki ? (details.articles[c.wiki]?.lead ?? []) : [];
 	const extra = details.extra?.[c.id]?.paragraphs ?? [];
-	// A cited history (sources/histories.ts) is about this currency by construction.
-	const history = details.histories?.[c.id]?.paragraphs.map((p) => p.text) ?? [];
+	// Passages quoted about this currency (sources/histories.ts) are about it by construction.
+	const history = details.histories?.[c.id]?.excerpts.map((e) => e.text) ?? [];
 	const text = [...history, ...lead, ...extra].join(' ');
 	const lower = text.toLowerCase();
 	const name = baseName(c.name);

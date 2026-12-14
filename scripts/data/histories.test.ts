@@ -1,17 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { book, wiki } from './cite.js';
-import { merged } from './sources/histories.js';
+import { book } from './cite.js';
+import { excerptText, HISTORIES } from './sources/histories.js';
 
-describe('merged', () => {
-	it('gives one reference per work, with a book’s pages together', () => {
-		const out = merged([
-			book('blet-lemarquand-2010', 177, 'a'),
-			book('blet-lemarquand-2010', 179, 'b'),
-			book('blet-lemarquand-2010', 177, 'c'),
-			wiki('Tremissis', 'd')
-		]);
-		expect(out).toHaveLength(2);
-		expect(out[0]!.citation).toMatch(/Revue numismatique, 166, 175–198, pp\. 177, 179$/);
-		expect(out[1]!.citation).toBe('Wikipedia, “Tremissis”');
+describe('histories', () => {
+	it('show the source’s words alone, parts joined where some are left out', () => {
+		expect(excerptText(book('blet-lemarquand-2010', 179, 'a'))).toBe('a');
+		expect(excerptText(book('blet-lemarquand-2010', 179, ['a', 'b']))).toBe('a […] b');
+	});
+	it('quote a source for every excerpt', () => {
+		for (const h of HISTORIES)
+			for (const e of h.excerpts) expect(e.cite.quote, `${h.id}`).toBeTruthy();
 	});
 });

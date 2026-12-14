@@ -393,21 +393,17 @@
 		<section class="history" aria-labelledby="detail-history">
 			<h4 id="detail-history">History</h4>
 			{#if story}
-				<!-- Written for the app where the article is missing or a neighbour's: each paragraph cited. -->
-				{#each story.paragraphs as p, i (i)}<p>
-						<CurrencyText text={p.text} near={[c.id]} except={c.id} />
+				<!-- Its sources' own words, where the article is missing or a neighbour's. -->
+				{#each story.excerpts as e, i (i)}<blockquote class="excerpt">
+						<p lang={e.lang}>{e.text}</p>
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->
-						<span class="ref">
-							({#each p.sources as s, j (j)}{j ? SOURCE_SEPARATOR : ''}<a
-									href={s.url}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{s.citation}
-								</a>{/each})
-						</span>
+						<footer class="ref">
+							<a href={e.source.url} target="_blank" rel="noopener noreferrer">
+								{e.source.citation}
+							</a>
+						</footer>
 						<!-- eslint-enable svelte/no-navigation-without-resolve -->
-					</p>{/each}
+					</blockquote>{/each}
 				{#if article}<h5 class="section-name">{c.wiki}</h5>{/if}
 			{/if}
 			{#if article}
@@ -865,6 +861,17 @@
 		font-family: var(--serif);
 		font-size: 1.02rem;
 		line-height: 1.5;
+	}
+	.history .excerpt {
+		margin: 0 0 0.75rem;
+		padding-left: 0.8rem;
+		border-left: 3px solid var(--border);
+	}
+	.history .excerpt p {
+		margin-bottom: 0.2rem;
+	}
+	.history .excerpt .ref {
+		display: block;
 	}
 	.history .attribution {
 		font-family: var(--font);

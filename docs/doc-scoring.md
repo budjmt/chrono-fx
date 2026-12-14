@@ -42,10 +42,10 @@ Everything shown is from the cited sources: the added text is Wikipedia's own, n
 the app.
 
 Where no article covers the currency itself (the Merovingian solidus has only the tremissis's),
-a short history is written for the app from scholarly sources (`sources/histories.ts`), shown
-before the article. Each statement is in the quoted passages of its paragraph's sources, which
-`pnpm data:citations` checks, and each paragraph names them. Such a history counts as an article
-about the currency. Points that need other data (a symbol, a picture, a lineage link, price data) are
+its details quote its sources instead (`sources/histories.ts`), before the article: passages
+in the source's own words and language, each with its source and page, checked against the
+source by `pnpm data:citations`. No text is written for the app. The passages count as an
+article about the currency. Points that need other data (a symbol, a picture, a lineage link, price data) are
 improved where the data is gathered; the report lists what each page still lacks.
 
 A currency's name is looked for without its years or the app's qualifier ("Uruguayan peso" for

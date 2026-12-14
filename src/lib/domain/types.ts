@@ -616,15 +616,21 @@ export interface Details {
 	/** Notes on a currency's data that no single rate carries, such as why years have none (scripts/data/sources/notes.ts). */
 	notes?: Record<CurrencyId, CurrencyNote[]>;
 	/**
-	 * A short cited history, for a currency whose Wikipedia article is missing or about something
-	 * else (scripts/data/sources/histories.ts). Shown before the article.
+	 * Passages quoted from sources, for a currency whose Wikipedia article is missing or about
+	 * something else (scripts/data/sources/histories.ts). Shown before the article.
 	 */
 	histories?: Record<CurrencyId, CurrencyHistory>;
 }
 
-/** A currency's history, written for the app, each paragraph with the sources it rests on. */
+/** A currency's history in its sources' own words: verbatim excerpts, each with its source. */
 export interface CurrencyHistory {
-	paragraphs: { text: string; sources: { citation: string; url: string }[] }[];
+	excerpts: {
+		/** The source's words; parts of one passage are joined by "[…]". */
+		text: string;
+		/** BCP 47 language, when not English. */
+		lang?: string;
+		source: { citation: string; url: string };
+	}[];
 }
 
 /** A cited note on a currency's data. */

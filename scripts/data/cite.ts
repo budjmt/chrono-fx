@@ -304,6 +304,11 @@ interface Book {
 	 * ("Sootbcor" for Soetbeer) though it isn't garbled enough to be caught (pdf_text.py).
 	 */
 	ocrPages?: number[];
+	/**
+	 * Exact corrections to the text layer, made before quotes are looked for, where it misreads
+	 * the printed page: a font's characters mapped wrongly ("akcËe" for akçe), or OCR's slips.
+	 */
+	fixes?: [wrong: string, printed: string][];
 }
 
 /** A League of Nations Statistical Year-Book, as the National Library of Scotland scanned it. */
@@ -970,7 +975,18 @@ export const BOOKS = {
 			'Pamuk, Ş. (2000). A monetary history of the Ottoman Empire. Cambridge University Press',
 		url: 'https://openlibrary.org/books/OL381540M',
 		file: '.cache/books/pamuk-2000.pdf',
-		offset: 26
+		offset: 26,
+		// Its fonts map ç, ı, fi, fl and the en dash to other characters.
+		fixes: [
+			['cË', 'ç'],
+			['CË', 'Ç'],
+			['õ', 'ı'],
+			['®', 'fi'],
+			['¯', 'fl'],
+			['±', '–'],
+			['``', '“'],
+			["''", '”']
+		]
 	},
 	'blet-lemarquand-2010': {
 		citation:
@@ -991,7 +1007,8 @@ export const BOOKS = {
 			'Grierson, P. (1999). Catalogue of the Byzantine Coins in the Dumbarton Oaks Collection and in the Whittemore Collection, vol. 5: Michael VIII to Constantine XI, 1258–1453, part 1. Washington: Dumbarton Oaks',
 		url: 'https://archive.org/details/docoins-5',
 		file: '.cache/books/grierson-doc5-1999.pdf',
-		offset: 16
+		offset: 16,
+		fixes: [['fractions ofa half', 'fractions of a half']]
 	},
 	// Open on the Internet Archive (CC BY-NC-ND 4.0). Printed page p is PDF page p + 14.
 	'hendy-doc4-1999': {
@@ -1121,9 +1138,10 @@ const bookFile = (id: BookId) => resolve(BOOK_CACHE, `${id}.json`);
 /** A book's pages, or undefined when its PDF hasn't been read (`readBooks`). */
 function bookPages(id: BookId): string[] | undefined {
 	const f = bookFile(id);
-	return existsSync(f)
-		? (JSON.parse(readFileSync(f, 'utf8')) as { pages: string[] }).pages
-		: undefined;
+	if (!existsSync(f)) return undefined;
+	const pages = (JSON.parse(readFileSync(f, 'utf8')) as { pages: string[] }).pages;
+	const fixes = (BOOKS[id] as Book).fixes ?? [];
+	return pages.map((p) => fixes.reduce((t, [wrong, printed]) => t.replaceAll(wrong, printed), p));
 }
 
 /**
