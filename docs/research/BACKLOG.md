@@ -2364,6 +2364,15 @@ P3 · Suited to: Codex or Deep Research (sources may need a library) · Origin: 
 - **Found 2026-12-14 (Claude Code, integrated):** House of Commons Library Research Papers 95/7 (£145.09 for a 39-hour
   week, January 1995) and 97/133 (£4.12 an hour from 1 June 1997), C. Still open: 1985–1994, 1996, 1962–63 and
   1966–68. The Library's other papers searched (SN06897, RP99/18, SN03339) give no rate.
+- **Hansard read in full, 2026-12-14 (Claude Code):** every sitting day's index on api.parliament.uk for 1962–63,
+  1966–68 and 1985–96, both Houses and written answers (3,068 pages), matched on titles naming agricultural or farm
+  wages, workers, earnings or the Wages Board: 153 items, each read for rates. No new England and Wales minimum.
+  Ministers gave average earnings instead (e.g. £129.92 for 46.6 hours, year to September 1985). Leads only: the
+  adult male minimum rose by 6s a week from 6 February 1967 (HC Deb 2 February 1967 vol 740 cc165–7W), but whether
+  an award came between it and £10 2s of 4 January 1965 is unknown; another award took effect in February 1968
+  (HC Deb 29 November 1967 vol 755 c424), amount not given; skilled workers' minimum £106.16 (Order of 2 June 1985,
+  HC Deb 22 July 1985); Scotland's general farm worker £150.55 a week (HC Deb 1 July 1996 vol 280 cc271–2W; a
+  separate board). The remaining years need the Board's printed reports or orders.
 - **Acceptance:** S1, S2, S3; each rate quoted with its page or column, and the week's hours.
 
 <a id="r-085"></a>
