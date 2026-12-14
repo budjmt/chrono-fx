@@ -423,9 +423,17 @@ export function convert(req: ConversionRequest, ctx: ConversionContext): Convers
 
 	// spec §4.2: a rate through two coins' weights of metal stands in for a market rate there, so it is
 	// C at best. By weight of metal (R-031, R-054) it is what was asked for, and keeps its own tier.
+	// Also where one side only reaches the dollar through its metal (a ducat of 1795, through gold's
+	// price): a metal parity all the same (R-054). Not the metal itself, whose price is a market one.
+	const throughMetal = (s: Step) =>
+		s.operation === 'fx' &&
+		((s.via && METALS.has(s.via)) ||
+			(s.basis ?? []).some(
+				(b) => b.series === 'fx' && METALS.has(b.key) && b.key !== s.from && b.key !== s.to
+			));
 	if (req.method === 'itc' || req.method === 'cti' || req.method === 'ref')
 		for (const [i, s] of steps.entries())
-			if (s.operation === 'fx' && s.via && METALS.has(s.via) && s.tier < 'C')
+			if (s.operation === 'fx' && throughMetal(s) && s.tier < 'C')
 				steps[i] = { ...s, tier: 'C', notes: [...(s.notes ?? []), BULLION_NOTE] };
 	const shown = steps.filter((s) => s.operation !== 'identity');
 	const final: Step[] = shown.length ? shown : [{ operation: 'identity', currency: X, tier: 'A' }];

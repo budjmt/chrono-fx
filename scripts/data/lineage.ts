@@ -316,6 +316,23 @@ const CBN = {
  * (R-005). Each is checked against the document (LINEAGE_CITES, citations.ts).
  */
 export const LINEAGE_CITES: { label: string; cite: Citation }[] = [
+	// R-050: the stavraton's value in hyperpyra.
+	{
+		label: 'X-XBH → X-XBT',
+		cite: book(
+			'grierson-doc5-1999',
+			42,
+			'with a value of half the debased hyperpyron of the mid-century'
+		)
+	},
+	{
+		label: 'X-XBH → X-XBT (Morrisson and Cheynet)',
+		cite: book(
+			'morrisson-cheynet-2002',
+			817,
+			'2 stavrata of ca. 8.5 g silver represented the value of a gold hyperpyron of 1353'
+		)
+	},
 	// The day Decree-Law 2,283 was published, and so took effect (art. 44).
 	{
 		label: 'BRB → BRC (publication)',
@@ -1085,6 +1102,16 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Hyperpyron', '2026-12-07'),
 		informational: true,
 		note: 'Alexios I replaced the debased solidus (nomisma) with the hyperpyron in 1092: “in 1092, Emperor Alexios I Komnenos … introduced a new gold coin, the hyperpyron”. About 8 to one is worked out from their gold (3.80 g against 0.48 g), not a legal rate.'
+	}),
+	// R-050 (2026-12-13): the silver stavraton, half the debased hyperpyron, from about 1367. Shown,
+	// not converted through: the gold hyperpyron had ended in 1352.
+	link('X-XBH', 'X-XBT', '1367', 0.5, 'C', {
+		source: 'grierson-doc5-1999',
+		citation:
+			'Grierson, P. (1999). Catalogue of the Byzantine Coins in the Dumbarton Oaks Collection and in the Whittemore Collection, vol. 5: Michael VIII to Constantine XI, 1258–1453, part 1. Washington: Dumbarton Oaks, p. 42',
+		url: 'https://archive.org/details/docoins-5',
+		informational: true,
+		note: 'The stavraton, a silver coin of about 8.5 g, was struck from about 1367 “with a value of half the debased hyperpyron of the mid-century”; the last gold hyperpyra had been struck under John VI.'
 	}),
 	link('X-XFF', 'X-XVD', '1284', 1, 'B', {
 		...WIKI('Venetian lira', '2026-12-07'),

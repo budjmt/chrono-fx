@@ -14,7 +14,7 @@ import {
 	florentineLiraSilver,
 	venetianLiraSilver
 } from './allen-unger.js';
-import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
+import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
@@ -219,6 +219,20 @@ export const ANCIENT: Currency[] = [
 		kind: 'national',
 		metal: 'XAU',
 		wiki: 'Hyperpyron'
+	},
+	{
+		id: 'X-XBT',
+		name: 'Byzantine stavraton',
+		aliases: ['stavraton', 'stavrata', 'silver hyperpyron', 'Byzantine Empire', 'Byzantium'],
+		minorUnits: 2,
+		issuers: ['X-BYZ'],
+		region: 'europe',
+		// The silver coin of about 1367 (DOC 5, p. 42), to the fall of Constantinople.
+		validFrom: 1367,
+		validTo: 1453,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Stavraton'
 	},
 	{
 		id: 'X-XVL',
@@ -2167,6 +2181,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				...(await harperWages()),
 				edictWage(),
 				byzantineWage(),
+				hyperpyronWage(),
 				serjeantWage(),
 				statuteWage()
 			]
@@ -2269,7 +2284,13 @@ export const SOLIDUS_CITE = wiki(SOLIDUS, [
 
 /** The solidus's weight, and a fineness in carats (of 24) from the 11th century's debasement. */
 const SOLIDUS_GRAMS = 4.5;
-function debased(years: [Year, Year], carats: number, reign: string, quote: string): Standard {
+function debased(
+	years: [Year, Year],
+	carats: number,
+	reign: string,
+	quote: string,
+	more: Citation[] = []
+): Standard {
 	const grams = (SOLIDUS_GRAMS * carats) / 24;
 	return {
 		years,
@@ -2280,9 +2301,27 @@ function debased(years: [Year, Year], carats: number, reign: string, quote: stri
 			wiki(SOLIDUS, [
 				'the histamenon nomisma maintained the traditional weight of 4.5 grams',
 				quote
-			])
+			]),
+			...more
 		],
 		source: 'wiki-solidus'
+	};
+}
+
+/** A reign's average fineness by assay (Morrisson's Table 5, p. 931), in a coin of 4.5 g. */
+function histamenon(years: [Year, Year], percent: number, reign: string, row: string): Standard {
+	const grams = (SOLIDUS_GRAMS * percent) / 100;
+	return {
+		years,
+		grams,
+		tier: 'C',
+		how: `${reign}: a coin of 4.5 g at ${percent}% gold by assay: ${grams.toFixed(2)} g of gold.`,
+		cites: [
+			book('morrisson-2002', 931, row),
+			book('morrisson-2002', 931, '*Average rates for the histamenon nomisma.'),
+			wiki(SOLIDUS, 'the histamenon nomisma maintained the traditional weight of 4.5 grams')
+		],
+		source: 'morrisson-2002'
 	};
 }
 
@@ -2293,7 +2332,7 @@ function debased(years: [Year, Year], carats: number, reign: string, quote: stri
  */
 const SOLIDUS_STANDARDS: Standard[] = [
 	{
-		years: [312, 1033],
+		years: [312, 490],
 		grams: 4.48,
 		low: 4.45,
 		high: 4.51,
@@ -2302,47 +2341,91 @@ const SOLIDUS_STANDARDS: Standard[] = [
 		cites: [
 			wiki(SOLIDUS, [
 				'its weight of about 4.45 grams remained relatively constant for seven centuries',
-				"Constantine's solidus was struck at a rate of 72 to a Roman pound (of about 326.6 g) of gold",
-				'he began the slow process of debasing both the tetarteron nomisma and the histamenon nomisma'
+				"Constantine's solidus was struck at a rate of 72 to a Roman pound (of about 326.6 g) of gold"
 			]),
 			book(
 				'harper-2016',
 				814,
 				'From Constantine onward, the solidus weighed 1/72 of a Roman pound = 24 carats = 1 solidus ~4.51g of gold'
+			),
+			book(
+				'morrisson-2002',
+				919,
+				'restored by the reforms of Valentinian (367/8) to a level higher than 99%'
 			)
 		],
 		source: 'wiki-solidus'
 	},
-	debased(
-		[1042, 1055],
-		21,
-		'Constantine IX',
-		'about 21 carats (87.5% pure) during the reign of Constantine IX Monomachos (1042–1055)'
-	),
+	// R-050 (2026-12-13): Morrisson's assays from Anastasios on, so the coin is no longer taken as
+	// pure gold to 1033; 500 stays 4.48 g, which Harper's prices in gold are reckoned at.
+	{
+		years: [491, 679],
+		grams: 4.48,
+		low: 4.32,
+		high: 4.51,
+		tier: 'B',
+		how: 'From Anastasios, about 98% gold: 4.32 g fine by Morrisson’s averages, up to 4.51 g; taken as 4.48 g, as Harper’s prices in gold are.',
+		cites: [
+			book('morrisson-2002', 928, 'instead of 98% and 4.41 g for the period 491–668'),
+			book('morrisson-2002', 928, '(4.20 g instead of 4.32 g)')
+		],
+		source: 'morrisson-2002'
+	},
+	{
+		years: [680, 912],
+		grams: 4.2,
+		tier: 'B',
+		how: 'From the 680s, 96% gold in a coin of 4.36 g on average: 4.20 g of gold.',
+		cites: [
+			book(
+				'morrisson-2002',
+				928,
+				'Starting in the 680s, however, both the gold content and the weight were reduced (to 96% and 4.36 g on average'
+			),
+			book('morrisson-2002', 931, 'Justinian II–Leo VI 695–912 97.3')
+		],
+		source: 'morrisson-2002'
+	},
+	{
+		years: [913, 1033],
+		grams: SOLIDUS_GRAMS * 0.944,
+		low: SOLIDUS_GRAMS * 0.93,
+		high: SOLIDUS_GRAMS * 0.95,
+		tier: 'C',
+		how: 'From Constantine VII, a coin of 4.5 g at about 94% gold by assay (93% to 95%): 4.25 g of gold.',
+		cites: [
+			book('morrisson-2002', 931, 'Constantine VII 914–959 94.4'),
+			book(
+				'grierson-doc3-1973',
+				39,
+				'Gravimetric analyses show them fluctuating between 920/1000 and 975/1000 fine'
+			),
+			wiki(SOLIDUS, 'the histamenon nomisma maintained the traditional weight of 4.5 grams')
+		],
+		source: 'morrisson-2002'
+	},
+	histamenon([1034, 1041], 90, 'Michael IV', 'Michael IV 1034–41 90.0'),
+	histamenon([1042, 1055], 87, 'Constantine IX', 'Constantine IX Monomachos 1041–55 87.0'),
+	{
+		years: [1056, 1058],
+		grams: SOLIDUS_GRAMS * 0.74,
+		low: SOLIDUS_GRAMS * 0.72,
+		high: SOLIDUS_GRAMS * 0.76,
+		tier: 'C',
+		how: 'Theodora to Isaac I: a coin of 4.5 g at about 74% gold (72% to 76%), the mean of five histamena assayed by specific gravity: 3.33 g of gold.',
+		cites: [book('grierson-doc3-1973', 41, "in the 1050's it dropped to about 18 carats")],
+		source: 'grierson-doc3-1973'
+	},
 	debased(
 		[1059, 1067],
 		18,
 		'Constantine X',
-		'18 carats (75%) under Constantine X Doukas (1059–1067)'
+		'18 carats (75%) under Constantine X Doukas (1059–1067)',
+		[book('grierson-doc3-1973', 41, "in the 1050's it dropped to about 18 carats")]
 	),
-	debased(
-		[1068, 1071],
-		16,
-		'Romanos IV',
-		'16 carats (66.7%) under Romanos IV Diogenes (1068–1071)'
-	),
-	debased(
-		[1072, 1078],
-		14,
-		'Michael VII',
-		"The coin's purity reached 14 carats (58%) under Michael VII Doukas (1071–1078)"
-	),
-	debased(
-		[1079, 1081],
-		8,
-		'Nikephoros III',
-		'8 carats (33%) under Nikephoros III Botaneiates (1078–1081)'
-	),
+	histamenon([1068, 1071], 70, 'Romanos IV', 'Romanos IV Diogenes 1068–71 70.0'),
+	histamenon([1072, 1078], 58.1, 'Michael VII', 'Michael VII Doukas 1071–78 58.1'),
+	histamenon([1079, 1081], 35.8, 'Nikephoros III', 'Nikephoros III Botaneiates 1078–81 35.8'),
 	{
 		years: [1082, 1092],
 		grams: SOLIDUS_GRAMS * 0.106,
@@ -3225,62 +3308,129 @@ const SPDOLLAR_STANDARDS: Standard[] = [
 ];
 
 /**
- * The hyperpyron: 4.45 g at 20.5 carats from 1092, debased to 18 carats under Nicaea
- * (1204–1261), 15 under Michael VIII and 12 under Andronikos II, the last struck in 1352.
+ * The hyperpyron by its gold (R-050, 2026-12-13): DOC 5's average weights (4.35 g in the twelfth
+ * century, 4.10 g under Michael VIII, 3.6 g under Andronikos II) times Morrisson and Cheynet's
+ * finenesses (their Table 2, p. 816), to the last struck under John VI in 1352.
  */
 const HYPERPYRON = (quote: string) => wiki('Hyperpyron', quote);
-const HYPER_WEIGHT = 4.45;
-const carats = (k: number) => (HYPER_WEIGHT * k) / 24;
+const MC_TABLE2 = (row: string) => book('morrisson-cheynet-2002', 816, row);
+const DOC5 = (page: number, quote: string) => book('grierson-doc5-1999', page, quote);
 const HYPERPYRON_STANDARDS: Standard[] = [
 	{
 		years: [1092, 1203],
-		grams: carats(20.5),
+		grams: 4.35 * 0.82,
+		low: 4.35 * 0.79,
+		high: 4.35 * 0.86,
 		tier: 'C',
-		how: 'Alexios I’s hyperpyron: 4.45 g at 20.5 carats.',
+		how: 'Alexios I’s hyperpyron: about 4.35 g at 82% gold (79% to 86%).',
 		cites: [
-			HYPERPYRON(
-				'This was of the same standard weight (4.45 grams) as the solidus, but only 20.5 carat purity (0.854 fineness) instead of the standard 24 carat'
-			)
+			MC_TABLE2('12th century 82 20 86'),
+			book('morrisson-2002', 933, 'the initial rate of 86% (20½ carats)'),
+			book('morrisson-2002', 933, 'the hyperpyron did not fall below 19 carats'),
+			DOC5(42, 'The average weight of twelfth-century Byzantine hyperpyra is about 4.35 g')
 		],
-		source: 'wiki-hyperpyron'
+		source: 'morrisson-cheynet-2002'
 	},
 	{
 		years: [1204, 1258],
-		grams: carats(19.25),
-		low: carats(18),
-		high: carats(20.5),
-		tier: 'D',
-		how: 'Under the Empire of Nicaea, falling gradually from 20.5 to 18 carats.',
+		grams: 4.35 * 0.73,
+		low: 4.35 * 0.7,
+		high: 4.35 * 0.73,
+		tier: 'C',
+		how: 'Under the Empire of Nicaea, about 4.35 g at 73% gold, down to 70% in 1230–60.',
 		cites: [
-			HYPERPYRON(
-				'under the Empire of Nicaea (1204–1261), its gold content fell gradually to 18 carats'
-			)
+			MC_TABLE2('mid-13th century 73'),
+			book('morrisson-2002', 933, 'from around 17 carats (70%) during the period 1230–60'),
+			DOC5(42, 'The average weight of twelfth-century Byzantine hyperpyra is about 4.35 g')
 		],
-		source: 'wiki-hyperpyron'
+		source: 'morrisson-cheynet-2002'
 	},
 	{
 		years: [1259, 1281],
-		grams: carats(15),
+		grams: 4.1 * 0.65,
 		tier: 'C',
-		how: 'Under Michael VIII Palaiologos, 15 carats.',
-		cites: [HYPERPYRON('under Michael VIII Palaiologos (r. 1259–1282) to 15')],
-		source: 'wiki-hyperpyron'
+		how: 'Under Michael VIII Palaiologos, about 4.10 g at 65% gold.',
+		cites: [
+			MC_TABLE2('1261–82 65'),
+			DOC5(43, 'under Michael VIII the average falls to about 4.10 g')
+		],
+		source: 'morrisson-cheynet-2002'
 	},
 	{
-		years: [1282, 1352],
-		grams: carats(12),
-		tier: 'D',
-		how: 'From Andronikos II, 12 carats, in coins “far from uniform” in weight, to the last struck under John VI.',
+		years: [1282, 1294],
+		grams: 3.6 * 0.59,
+		tier: 'C',
+		how: 'Under Andronikos II, about 3.6 g at 59% gold.',
+		cites: [MC_TABLE2('1282–94 59'), DOC5(43, 'under Andronicus II the average is down to 3.6 g')],
+		source: 'morrisson-cheynet-2002'
+	},
+	{
+		years: [1295, 1303],
+		grams: 3.6 * 0.56,
+		tier: 'C',
+		how: 'Under Andronikos II, about 3.6 g at 56% gold.',
 		cites: [
-			HYPERPYRON(
-				'under his son and successor Andronikos II Palaiologos (r. 1282–1328) to 12 carats'
-			),
+			MC_TABLE2('1294–1303 56'),
+			DOC5(43, 'under Andronicus II the average is down to 3.6 g')
+		],
+		source: 'morrisson-cheynet-2002'
+	},
+	{
+		years: [1304, 1352],
+		grams: 3.6 * 0.47,
+		tier: 'D',
+		how: 'From 1304, 47% gold; the weight after Andronikos II (1328) is not known, and his 3.6 g is kept, to the last struck under John VI.',
+		cites: [
+			MC_TABLE2('1303–53 47'),
+			DOC5(43, 'under Andronicus II the average is down to 3.6 g'),
 			HYPERPYRON('in the 14th century, their weight was far from uniform'),
 			HYPERPYRON(
 				'The last hyperpyra, and thus the last Byzantine gold coins, were struck by Emperor John VI Kantakouzenos (r. 1347–1352).'
 			)
 		],
-		source: 'wiki-hyperpyron'
+		source: 'morrisson-cheynet-2002'
+	}
+];
+
+/**
+ * The stavraton (R-050, 2026-12-13): Byzantium's silver coin from about 1367, worth half the
+ * debased hyperpyron, by DOC 5's weights and assays. None for 1449–53 (a fineness, no weight).
+ */
+const STAVRATON_STANDARDS: Standard[] = [
+	{
+		years: [1367, 1394],
+		grams: 8.5 * 0.933,
+		low: 8.5 * 0.91,
+		high: 8.5 * 0.955,
+		tier: 'C',
+		how: 'A coin of about 8.5 g, most of them 91% to 95.5% silver: 7.93 g of silver.',
+		cites: [
+			DOC5(
+				42,
+				'the stavraton of ca. 8.5 g, falling in due course to ca. 7.4 g, created probably in 1367'
+			),
+			DOC5(46, 'The majority of them fall between 910/1,000 and 955/1,000')
+		],
+		source: 'grierson-doc5-1999'
+	},
+	{
+		years: [1395, 1424],
+		grams: 7.2 * 0.928,
+		tier: 'C',
+		how: 'Manuel II’s stavraton of about 7.2 g at 92.8% silver: 6.68 g of silver.',
+		cites: [
+			DOC5(214, 'The weight of the stavraton was reduced to ca. 7.2 g'),
+			DOC5(230, 'as against 92.8% (6 specimens)')
+		],
+		source: 'grierson-doc5-1999'
+	},
+	{
+		years: [1425, 1448],
+		grams: 7.09 * 0.904,
+		tier: 'C',
+		how: 'John VIII’s stavraton of about 7.09 g at 90.4% silver: 6.41 g of silver.',
+		cites: [DOC5(230, 'indicating a mode of 7.09 g'), DOC5(230, '90.4% Ag (8 specimens)')],
+		source: 'grierson-doc5-1999'
 	}
 ];
 
@@ -3465,7 +3615,8 @@ function byzantine(
 	value: number,
 	tier: Tier,
 	how: string,
-	cites: Citation[]
+	cites: Citation[],
+	hub: CurrencyId = 'X-XRS'
 ): AncientAnchor {
 	const [from, to] = years;
 	return {
@@ -3475,7 +3626,7 @@ function byzantine(
 		tier,
 		source: 'morrisson-cheynet-2002',
 		note: `${how} ${cites.map(citeText).join(' ')}`,
-		hub: 'X-XRS'
+		hub
 	};
 }
 
@@ -3495,6 +3646,24 @@ const byzantineWage = (): AncientAnchor =>
 		'D',
 		`A modest Byzantine wage, 550–1092: about 10 gold coins a year, over ${WORKING_DAYS} working days: ${WORKING_DAYS / 10} days of work to the coin.`,
 		BYZANTINE_WAGE_CITES
+	);
+
+/**
+ * The same wage in the hyperpyron, 1092–1300 (R-050, the user's choice, 2026-12-13): the authors'
+ * "to the thirteenth century", and a cook and a servant of the late 13th century at 10 a year.
+ */
+const HYPERPYRON_WAGE_CITES = [
+	...BYZANTINE_WAGE_CITES,
+	book('morrisson-cheynet-2002', 866, 'Delehaye, Typika, 134')
+];
+const hyperpyronWage = (): AncientAnchor =>
+	byzantine(
+		[1092, 1300],
+		WORKING_DAYS / 10,
+		'D',
+		`A modest Byzantine wage, 1092–1300: about 10 gold coins a year, now the hyperpyron, over ${WORKING_DAYS} working days: ${WORKING_DAYS / 10} days of work to the coin. A cook and a servant in late 13th-century Constantinople had 10 hyperpyra a year, probably with board.`,
+		HYPERPYRON_WAGE_CITES,
+		'X-XBH'
 	);
 
 /**
@@ -3840,6 +4009,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-PLO', hub: 'XAG', reach: REACH, anchors: anchorsOf(ZLOTY_STANDARDS) },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
+	{ id: 'X-XBT', hub: 'XAG', reach: REACH, anchors: anchorsOf(STAVRATON_STANDARDS) },
 	{
 		id: 'X-XVL',
 		hub: 'XAG',
@@ -3918,6 +4088,7 @@ export const ANCIENT_CITES = [
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 800–1070 (Byzantium)', cite })),
 	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 550–1092 (Byzantium)', cite })),
+	...HYPERPYRON_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1092–1300 (hyperpyron)', cite })),
 	...[
 		...DRACHMA_STANDARDS,
 		...SHEKEL_STANDARDS,
@@ -3935,6 +4106,7 @@ export const ANCIENT_CITES = [
 		...ZLOTY_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,
+		...STAVRATON_STANDARDS,
 		...EARLY_VENLIRA,
 		...VENLIRA_STANDARDS,
 		...FLORIN_STANDARDS,

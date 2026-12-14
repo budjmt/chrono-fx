@@ -240,12 +240,6 @@ export const CONTEXT: Record<
 		context:
 			'Prices of barley in Babylon, 582–61 BCE, in grams of silver a hectolitre, mostly from the astronomical diaries, which recorded the market each month from the 4th century BCE. Each year’s median prices the "in barley" method; from 385 BCE they’re rated B, before that, with only a few prices, C.'
 	},
-	'wiki-hyperpyron': {
-		group: 'fx',
-		tier: 'C',
-		context:
-			'The Byzantine hyperpyron’s gold: 4.45 g at 20.5 carats from Alexios I’s reform of 1092, falling to 18 carats under Nicaea, 15 under Michael VIII and 12 under Andronikos II; the last were struck about 1352. Converted by weight of gold.'
-	},
 	'wiki-venlira': {
 		group: 'fx',
 		tier: 'B',
@@ -491,6 +485,18 @@ export const CONTEXT: Record<
 		tier: 'C',
 		context:
 			'The Frankish silver denier from the 670s to 877: each period’s weight (1.35 g for the Merovingian denier, 1.24 g under Pepin, 1.7 g from Charlemagne’s reform of 793/4) times its silver content as assayed in the Bibliothèque nationale’s coins. Rated B for the two reformed coinages, C between, D for the Merovingian deniers (40% to 100% silver) and Charles the Bald’s irregular coins before 864. Also the Capitulary of Frankfurt’s ceiling for wheat in 794, 4 deniers a modius of 40 to 55 litres (no size is agreed), rated D.'
+	},
+	'grierson-doc3-1973': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Byzantine gold coin’s fineness in the 1050s, when it “dropped to about 18 carats”: five histamena of Theodora to Isaac I (1056–58) assayed by specific gravity, 72% to 76% gold, rated C. Also the range of 920 to 975 thousandths for the tenth-century coin, beside Morrisson’s averages.'
+	},
+	'grierson-doc5-1999': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The late Byzantine coins’ weights: the hyperpyron of about 4.35 g in the twelfth century, 4.10 g under Michael VIII and 3.6 g under Andronikos II, times Morrisson and Cheynet’s finenesses. And the silver stavraton from about 1367, worth half a hyperpyron: about 8.5 g at 91% to 95.5% silver, 7.2 g at 92.8% after Manuel II’s reform, and 7.09 g at 90.4% under John VIII, all rated C.'
 	},
 	'morrisson-cheynet-2002': {
 		group: 'fx',

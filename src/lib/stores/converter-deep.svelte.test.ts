@@ -21,7 +21,8 @@ const make = (link: string) => {
 
 describe('which methods give a result before 1500', () => {
 	it('a medieval pound: English prices, silver and wheat, no wages', () => {
-		const s = make('from=GBP&fromYear=1300&to=USD');
+		// 1400: after the Byzantine wage in hyperpyra (to 1300), which gold carries to the pound.
+		const s = make('from=GBP&fromYear=1400&to=USD');
 		expect(s.metalSide).toBe('XAG');
 		expect(s.gives('metal')).toBe(true);
 		expect(s.gives('wheat')).toBe(true);

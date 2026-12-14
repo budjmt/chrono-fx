@@ -727,6 +727,36 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://dipot.ulb.ac.be/dspace/bitstream/2013/220435/4/RBN2015.pdf'
 		}
 	},
+	'grierson-doc3-1973': {
+		id: 'grierson-doc3-1973',
+		name: 'Grierson, Dumbarton Oaks Catalogue of Byzantine Coins, vol. 3 (1973): the histamenon’s fineness, 913–1081',
+		url: 'https://archive.org/details/docoins-3',
+		license: 'CC BY-NC-ND 4.0 (Dumbarton Oaks); figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Grierson, P.',
+			date: '1973',
+			title:
+				'Catalogue of the Byzantine Coins in the Dumbarton Oaks Collection and in the Whittemore Collection, vol. 3: Leo III to Nicephorus III, 717–1081',
+			detail: 'Part 1, pp. 39–41',
+			publisher: 'Dumbarton Oaks'
+		}
+	},
+	'grierson-doc5-1999': {
+		id: 'grierson-doc5-1999',
+		name: 'Grierson, Dumbarton Oaks Catalogue of Byzantine Coins, vol. 5 (1999): the hyperpyron’s weights and the stavraton',
+		url: 'https://archive.org/details/docoins-5',
+		license: 'CC BY-NC-ND 4.0 (Dumbarton Oaks); figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Grierson, P.',
+			date: '1999',
+			title:
+				'Catalogue of the Byzantine Coins in the Dumbarton Oaks Collection and in the Whittemore Collection, vol. 5: Michael VIII to Constantine XI, 1258–1453',
+			detail: 'Part 1, pp. 42–46, 214, 230',
+			publisher: 'Dumbarton Oaks'
+		}
+	},
 	'morrisson-cheynet-2002': {
 		id: 'morrisson-cheynet-2002',
 		name: 'Morrisson and Cheynet, Prices and wages in the Byzantine world (wheat and wages in nomismata)',
@@ -830,19 +860,6 @@ export const SOURCES: Record<string, Source> = {
 			title: 'Attic weight',
 			container: 'Wikipedia',
 			url: 'https://en.wikipedia.org/wiki/Attic_weight',
-			retrieved: '2026-12-07'
-		}
-	},
-	'wiki-hyperpyron': {
-		id: 'wiki-hyperpyron',
-		name: 'Wikipedia — Hyperpyron (its gold by reign)',
-		url: 'https://en.wikipedia.org/wiki/Hyperpyron',
-		license: 'CC BY-SA 4.0',
-		ref: {
-			type: 'webpage',
-			title: 'Hyperpyron',
-			container: 'Wikipedia',
-			url: 'https://en.wikipedia.org/wiki/Hyperpyron',
 			retrieved: '2026-12-07'
 		}
 	},

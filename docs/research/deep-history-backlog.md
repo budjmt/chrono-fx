@@ -208,7 +208,10 @@ denarius_, so the names carry through even where no legal ratio does.
       steadiest coin of the whole span, so the gold bridge is strong here. Hendy, _Studies in the Byzantine
       Monetary Economy c. 300–1450_ (1985). Done 2026-12-06 (`X-XRS`, 312–1092, `sources/ancient.ts`):
       4.45–4.51 g of gold to 1033 (Wikipedia; Harper p. 814), B; then each reign's carats from Wikipedia,
-      1042–1081, C; Alexios I before 1092 at 10.6% gold by assay (Morrisson 2002, p. 931), C. Through gold's price in silver it
+      1042–1081, C; Alexios I before 1092 at 10.6% gold by assay (Morrisson 2002, p. 931), C. Revised 2026-12-13
+      (R-050) by the assays: 4.48 g to 679 (B; Morrisson 98% from 491), 4.20 g from the 680s (B), 94.4% of 4.5 g
+      for 913–1033 (C), and each reign's assay average from 1034 (Morrisson's Table 5; DOC 3 for 1056–58), so the
+      gaps 1034–41 and 1056–58 are points now. Through gold's price in silver it
       buys wheat as Harper's prices in gold say (3–5 hl, about 10–12 artabai, 350–600).
 - [ ] **Merovingian gold** (solidus and tremissis, 5th–7th century), which leads to the silver denier.
 - [x] **Prices:** done 2026-12-06 from Morrisson and Cheynet, "Prices and wages in the Byzantine world"
@@ -450,8 +453,9 @@ Nicaea, 15 under Michael VIII, 12 from Andronikos II; C/D) and `X-XVL` (silver: 
 1739 from the scudo of 30.1 g at 7 and 12.4 lire, 2.4 g from 1750 to 1848; C/B), all from Wikipedia. Links, shown
 only: solidus → hyperpyron (1092, about 8 to one, worked out from their gold, D), ducat → Venetian lira (22 lire to
 the zecchino after 1750, B), Venetian lira → Italian lira (0.5116, 1848, B). Checks: a ducat of 1780 is 21.6 lire;
-a lira of 1840 is 0.529 francs. Not added: the stavraton (1367–1453, half a hyperpyron), since Wikipedia gives its
-weight but not its fineness; the Venetian lira before 1578 (its figures before then are in gold ducats).
+a lira of 1840 is 0.529 francs. The stavraton was not added then, since Wikipedia gives its weight but not its
+fineness; it was added 2026-12-13 (R-050, `X-XBT`, 1367–1453) from DOC 5's weights and assays, and the hyperpyron
+re-based on DOC 5's weights and Morrisson and Cheynet's Table 2. Not added: the Venetian lira before 1578 (its figures before then are in gold ducats).
 Then, the same day: the Venetian lira back to 1200 from the grosso of 2.1 g (26 piccoli in 1200, 32 in 1284, 48 in
 1350; C) and the ducat at 6.2 lire in 1472 (a point in ducats); `X-XFF` (3.499 g of gold, 1252–1533, B) and
 `X-XRG` (3.54 g at 98% in 1354, 3.51 g at 79% by 1419, 3.240 g at 77% by 1626; C), from Wikipedia ("Florin");

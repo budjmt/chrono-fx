@@ -1385,6 +1385,21 @@ and Byzantine gold wages.
   single-year wheat prices (Table 5): which are usable as points; the stavraton's fineness (1367–1453); a Byzantine
   wage in gold.
 - **Acceptance:** S1–S5.
+- **Second packet 2026-12-13** ([2026-12-13-gold-handoff.md](investigations/R-050-byzantine-merovingian-evidence/2026-12-13-gold-handoff.md)).
+- **Decided by the user 2026-12-13 and integrated** (commit `R-050: …`), every quote checked by
+  `pnpm data:citations` against DOC 3, DOC 5 (registered as `grierson-doc3-1973`, `grierson-doc5-1999`) and the
+  _Economic History of Byzantium_:
+  - The solidus by assay: 4.48 g to 679 (B), 4.20 g from the 680s (B, was 4.48), 94.4% of 4.5 g for 913–1033
+    (C, was pure), new points for 1034–41 (90.0%) and 1056–58 (about 74%, DOC 3 Table 3), and Morrisson's averages
+    for 1042–55, 1068–71, 1072–78 and 1079–81 in place of Wikipedia's carats. 1059–67 keeps 18 carats.
+  - The hyperpyron by DOC 5's weights (4.35, 4.10, 3.6 g) and Morrisson and Cheynet's Table 2: 4% to 24% less
+    gold after 1092, most in 1304–52 (D). `wiki-hyperpyron` is no longer a source.
+  - The stavraton, a new currency `X-XBT` (silver, 1367–1453, C), and a link hyperpyron → stavraton (1367, half,
+    shown only).
+  - The wage of 10 coins a year carried into the hyperpyron, 1092–1300, D. Through gold it also reaches other
+    money of those years: a pound of 1300 now has a wage (the Byzantine one), D.
+  - Still open: Merovingian gold, waiting for Blet-Lemarquand, Bompaire and Morrisson (2010), whose Persée PDF
+    sits behind a captcha (the user is to download it); stavraton weights for 1449–53; DOC 4 for Nicaea.
 
 <a id="r-051"></a>
 
@@ -1447,6 +1462,13 @@ Clio's upstream source.
   have both (sterling, guilder, livre tournois, Spanish dollar, 1600–1800), how far apart they are, and why.
 - **Deliverables:** a brief for the user with the comparison and a recommendation. No data change.
 - **Acceptance:** S1, S2, S4, S5.
+- **Tranche 2, 2026-12-13** ([HANDOFF-2026-12-13.md](investigations/R-054-market-versus-bullion/HANDOFF-2026-12-13.md)).
+  Fixed by Claude Code the same day: a rate that reaches the dollar through gold's or silver's price on one side
+  only (a ducat of 1795 to the pound) was rated as its sources, B; it is now capped at C in the market methods,
+  like a rate through the metal (`convert.ts`, golden test). Licence check in Chrome, 2026-12-13: Clio Infra's
+  exchange-rate dataset (doi:10.34894/5NLBWR) was CC0 to version 3.1 (2026-01-08), which the cached file was
+  fetched under; version 3.2 (2026-12-14 CET) changed only the licence, to CC BY-SA 4.0. Open: the market rates
+  for the guilder and the livre (option B), which wait on the user's decision on that licence.
 
 <a id="r-055"></a>
 

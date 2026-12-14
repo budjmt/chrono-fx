@@ -866,6 +866,16 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(at(history.fx[id]!, year)!, perDollar, 0.02);
 	});
 
+	it('rates a metal parity C in the market methods, even through the dollar (R-054)', () => {
+		// The ducat reaches the dollar through gold's price in 1795, the pound directly.
+		const r = run(100, 'X-XVD', 1795, 'GBP', 1795, 'itc');
+		expect(r.ok && r.tier).toBe('C');
+		// By weight of metal it stays as its sources rate it; an ounce of gold's price is a market one.
+		expect(run(100, 'X-XVD', 1795, 'GBP', 1795, 'metal')).toMatchObject({ ok: true });
+		const gold = run(1, 'XAU', 1795, 'USD', 1795, 'itc');
+		expect(gold.ok && gold.tier).not.toBe('C');
+	});
+
 	it('gives Argentina 1881–84 and Cuba 1859–71 their gold parities (R-030)', () => {
 		// The gold peso of 1881, 1.451613 g, against the dollar's 1.504632 g: B once the paper was
 		// convertible at par (mid-1883 to January 1885), C before.
@@ -1233,11 +1243,32 @@ describe('golden: the solidus (M5)', () => {
 
 	it('is about 4.48 g of gold for seven centuries, then debased by the carat', () => {
 		near(amount(run(1, 'X-XRS', 500, 'XAU', 500, 'cti')) * OZ, 4.48, 1e-4);
-		// Nikephoros III: 8 carats of a 4.5 g coin.
-		near(amount(run(1, 'X-XRS', 1080, 'XAU', 1080, 'cti')) * OZ, 1.5, 1e-4);
+		// R-050: Morrisson's assays. 4.20 g of gold from the 680s (p. 928).
+		near(amount(run(1, 'X-XRS', 800, 'XAU', 800, 'cti')) * OZ, 4.2, 1e-4);
+		// Michael IV, 90.0% (p. 931): a point now, not filled between others.
+		const m4 = run(1, 'X-XRS', 1037, 'XAU', 1037, 'cti');
+		near(amount(m4) * OZ, 4.05, 1e-4);
+		expect(m4.ok && m4.tier).toBe('C');
+		// Theodora to Isaac I, about 74% (DOC 3, Table 3).
+		near(amount(run(1, 'X-XRS', 1057, 'XAU', 1057, 'cti')) * OZ, 3.33, 1e-4);
+		// Nikephoros III: 35.8% of a 4.5 g coin.
+		near(amount(run(1, 'X-XRS', 1080, 'XAU', 1080, 'cti')) * OZ, 4.5 * 0.358, 1e-4);
 		// Alexios I before his reform: 10.6% gold by assay (Morrisson p. 931). None after 1092.
 		near(amount(run(1, 'X-XRS', 1090, 'XAU', 1090, 'cti')) * OZ, 4.5 * 0.106, 1e-4);
 		expect(run(1, 'X-XRS', 1093, 'XAU', 1093, 'cti').ok).toBe(false);
+	});
+
+	it('gives the hyperpyron by its weight and assays, and the stavraton by its silver (R-050)', () => {
+		// After Andronikos II: 3.6 g at 47% (DOC 5, p. 43; Morrisson and Cheynet, Table 2).
+		near(amount(run(1, 'X-XBH', 1320, 'XAU', 1320, 'cti')) * OZ, 3.6 * 0.47, 1e-4);
+		// Manuel II's stavraton: 7.2 g at 92.8% silver (DOC 5, pp. 214, 230).
+		const st = run(1, 'X-XBT', 1400, 'XAG', 1400, 'cti');
+		near(amount(st) * OZ, 7.2 * 0.928, 1e-4);
+		expect(st.ok && st.tier).toBe('C');
+		// The wage in hyperpyra, 1092–1300: 25 days to the coin, D.
+		const w = run(1, 'X-XBH', 1200, 'X-XWG', 1200, 'cti');
+		near(amount(w), 25, 1e-6);
+		expect(w.ok && w.tier).toBe('D');
 	});
 
 	it('buys about 2 hectolitres of wheat in Constantinople, 800–1070 (Morrisson–Cheynet, C)', () => {
@@ -2189,11 +2220,11 @@ describe('golden: older money’s lineage (M5)', () => {
 describe('golden: the hyperpyron and the Venetian lira (M5)', () => {
 	const OZ = 31.1034768;
 
-	it('weighs the hyperpyron’s gold by its carats, reign by reign', () => {
+	it('weighs the hyperpyron’s gold by its weight and assays, reign by reign (R-050)', () => {
 		const grams = (y: number) => amount(run(1, 'X-XBH', y, 'XAU', y, 'cti')) * OZ;
-		near(grams(1100), (4.45 * 20.5) / 24, 1e-4);
-		near(grams(1270), (4.45 * 15) / 24, 1e-4);
-		near(grams(1300), (4.45 * 12) / 24, 1e-4);
+		near(grams(1100), 4.35 * 0.82, 1e-4);
+		near(grams(1270), 4.1 * 0.65, 1e-4);
+		near(grams(1300), 3.6 * 0.56, 1e-4);
 		expect(run(1, 'X-XBH', 1360, 'XAU', 1360, 'cti').ok).toBe(false);
 	});
 

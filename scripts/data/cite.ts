@@ -929,6 +929,20 @@ export const BOOKS = {
 	},
 	// One PDF of Laiou (ed.), The Economic History of Byzantium (archive.org, CC BY-NC-ND): plates
 	// between the chapters shift its page numbers, so a key per chapter.
+	'grierson-doc3-1973': {
+		citation:
+			'Grierson, P. (1973). Catalogue of the Byzantine Coins in the Dumbarton Oaks Collection and in the Whittemore Collection, vol. 3: Leo III to Nicephorus III, 717–1081, part 1. Washington: Dumbarton Oaks',
+		url: 'https://archive.org/details/docoins-3',
+		file: '.cache/books/grierson-doc3-1973.pdf',
+		offset: 12
+	},
+	'grierson-doc5-1999': {
+		citation:
+			'Grierson, P. (1999). Catalogue of the Byzantine Coins in the Dumbarton Oaks Collection and in the Whittemore Collection, vol. 5: Michael VIII to Constantine XI, 1258–1453, part 1. Washington: Dumbarton Oaks',
+		url: 'https://archive.org/details/docoins-5',
+		file: '.cache/books/grierson-doc5-1999.pdf',
+		offset: 16
+	},
 	'morrisson-cheynet-2002': {
 		citation:
 			'Morrisson, C., & Cheynet, J.-C. (2002). Prices and wages in the Byzantine world. In A. E. Laiou (Ed.), The economic history of Byzantium (Vol. 2, pp. 815–878). Dumbarton Oaks',
