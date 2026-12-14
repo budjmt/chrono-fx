@@ -72,7 +72,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Codex       |                                              |
 | [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | handed-off | Codex       |                                              |
 | [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | done       | Claude Code |                                              |
-| [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | open       |             |                                              |
+| [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | done       | Claude Code |                                              |
 | [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | open       |             |                                              |
 | [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex       |                                              |
 | [R-038](#r-038) | The Japanese ryō                                                                 | P2  | done       |             |                                              |
@@ -1080,7 +1080,9 @@ P3 · Suited to: Codex · Origin: [m5/grain-wages.md §5, §7 item 5](m5/grain-w
 - **Evaluated 2026-12-14 by Claude Code** ([report](investigations/R-035-modern-day-wage/REPORT.md)): 125 countries
   in PPP (no China or Japan), each year at its own PPP rate; worked figures for the UK, India, Nigeria and the US; a
   median of 4.746 PPP $ an hour (111 countries). The US figure is 3.4 times the federal minimum the app uses. Open:
-  the PPP benchmark (World Bank API down), and the user's choice of what "today" should be.
+  the PPP benchmark (World Bank API down).
+- **Done 2026-12-14:** the user decided to keep eight hours at the US federal minimum as "today". ILOSTAT
+  stays a recorded alternative; the PPP benchmark check was not needed for that decision.
 
 <a id="r-036"></a>
 

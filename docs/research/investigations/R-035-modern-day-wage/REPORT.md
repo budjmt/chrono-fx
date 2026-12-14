@@ -67,3 +67,8 @@ for US elementary occupations is 3.4 times that.
   about $198, so every modern "days of work" result would fall to about 0.29 of today's.
 - **For the user to decide:** keep the US federal minimum (official, A, a minimum, US only); use ILOSTAT per country
   (B, an average, about 130 countries); or offer ILOSTAT as a second, labelled figure.
+
+## Decision (2026-12-14)
+
+The user chose to keep eight hours at the US federal minimum wage as "today". A minimum is closer to the unskilled
+and farm minimum wages of the historical series than an average of earnings is.
