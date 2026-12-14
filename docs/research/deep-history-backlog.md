@@ -90,8 +90,13 @@ yet checked**; each one needs its quote before it enters the data.
         methods are offered only where they give a result. **2026-12-14 (R-034, R-084 and R-085, done; 1351–1400 is Curtler's labourer, 3d, D; 1261–1341 Curtler's 2d, D; Rome about 27 BCE a denarius, D):** England 1401–1702 from Rogers'
         ten-year averages (public domain), C (the 1690s D), and the method offered before 1703 (spec D14); 1351–1400
         from Rogers vol. I's thatcher, standing in for a labourer (D). **2026-12-14 (R-083):** 1703–1793 from decade medians of
-        Rogers vol. VII's entries (D), and the method offered before 1794 (from 2026-12-14 before 1915, as "in wheat" is, though the wages run to 2009). 1795–1893 from Bowley's average farm wages (C), 1894–1913 from the Board of Trade's index chained to them (C), 1915–1920 from Bowley's wartime estimates (C), 1921–2009 from farm workers' minimum wages in Hansard and the Wages Board's reports (C; 1998 and 2000 from members' speeches, D). Next: more wages ( Scheidel's wheat
-        wages; Allen's welfare ratios), and a fuller "today" than the US minimum wage.
+        Rogers vol. VII's entries (D), and the method offered before 1794 (from 2026-12-14 before 1915, as "in wheat" is, though the wages run to 2009). 1795–1893 from Bowley's average farm wages (C), 1894–1913 from the Board of Trade's index chained to them (C), 1915–1920 from Bowley's wartime estimates (C), 1921–2009 from farm workers' minimum wages in Hansard and the Wages Board's reports (C; 1998 and 2000 from members' speeches, D). **2026-12-14, before 1342 (R-034):** money wages, D, from Farber (Babylon by reign,
+        1749–1626 BCE), Radner (Assur, about 620 BCE), the daric (Persia, about 500 BCE), Athens (5th–4th century),
+        Pakkanen (Delos, 3rd century), Polybius and the denarius (Rome), Harper (Egypt to 174 CE), West 1916 (Egypt,
+        178/79 and 215–259) and the Edict (301), then Morrisson and Cheynet from 550. Anchors are now kept in year order.
+        No result for 1625–632 and 609–501 BCE (Mesopotamia: wages in barley, or in Jursa 2010, not open) or 302–549 CE
+        (late Rome: wages in inflated denarii or rare in solidi; Johnston and West 1949, copyright unclear). Next:
+        those gaps if an open source turns up; Allen's welfare ratios; a fuller "today" than the US minimum wage.
 - [ ] **Units of account vs coins.** Medieval money was a unit (the pound of 240 pence) whose silver changed with each
       coinage. Model the unit as the currency, with a silver-content series (grams per unit, per year or per coinage)
       as its own series beside `fx` and `cpi`.
