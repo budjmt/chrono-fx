@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Currency } from '#lib/domain/types.js';
 	import GlyphBadge from './GlyphBadge.svelte';
-	import { cellBackground, sprite, SPRITE_URL } from './icons.svelte.js';
+	import { cellBackground, sprite } from './icons.svelte.js';
 
 	/**
 	 * I1 / D10: the primary icon (a coin, note or flag) leads, with the glyph badge tucked into
@@ -22,10 +22,9 @@
 <span class="icon" style:--h={size}>
 	{#if icon}
 		<span
-			class="art {icon.kind}"
+			class="art sprite-art {icon.kind}"
 			class:ready={sprite.ready}
 			style:--ph={icon.color}
-			style:--sprite="url({SPRITE_URL})"
 			style:--bg-size={bg?.size}
 			style:--bg-pos={bg?.position}
 			title={icon.alt}
@@ -76,7 +75,6 @@
 		position: absolute;
 		inset: 0;
 		border-radius: 2px;
-		background-image: var(--sprite);
 		background-size: var(--bg-size);
 		background-position: var(--bg-pos);
 		background-repeat: no-repeat;

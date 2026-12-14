@@ -522,3 +522,46 @@ test('a currency still in use lists the ones that split off from it in its detai
 	await dialog.getByRole('button', { name: /^Sri Lankan Rupee \(LKR, 1872\)/ }).click();
 	await expect(dialog.getByRole('heading', { name: 'Sri Lankan Rupee', level: 3 })).toBeFocused();
 });
+
+test('the grid has cards only near the view, and none of them missing in it', async ({ page }) => {
+	test.slow(); // A scroll through some 370 cards, a screen at a time.
+	await ready(page);
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	const cards = dialog.locator('.grid article[data-id]');
+	await expect(cards.first()).toBeVisible();
+	const all = await dialog.locator('.grid > li').count();
+	expect(all).toBeGreaterThan(200);
+	// Left idle, it doesn't make the rest.
+	await page.waitForTimeout(3000);
+	expect(await cards.count()).toBeLessThan(all / 4);
+	// Scrolled through to the end: what is in view is cards, the grid never moves by itself, and
+	// those gone far off are placeholders again.
+	const seen = await dialog.evaluate(async (d) => {
+		const box = [...d.querySelectorAll<HTMLElement>('*')].find((e) =>
+			/auto|scroll/.test(getComputedStyle(e).overflowY)
+		)!;
+		const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+		let moved = 0;
+		let missing = 0;
+		for (let y = 0; y < box.scrollHeight; y += box.clientHeight * 0.8) {
+			box.scrollTop = y;
+			await frame();
+			await new Promise((r) => setTimeout(r, 100));
+			moved = Math.max(
+				moved,
+				Math.abs(box.scrollTop - Math.min(y, box.scrollHeight - box.clientHeight))
+			);
+			const v = box.getBoundingClientRect();
+			missing += [...box.querySelectorAll('.grid > li.slot')].filter((li) => {
+				const r = li.getBoundingClientRect();
+				return r.bottom > v.top && r.top < v.bottom;
+			}).length;
+		}
+		return { moved, missing };
+	});
+	expect(seen.missing).toBe(0);
+	// Less than a pixel: a scroll position can be a fraction of one.
+	expect(seen.moved).toBeLessThan(1);
+	expect(await cards.count()).toBeLessThan(all / 4);
+});

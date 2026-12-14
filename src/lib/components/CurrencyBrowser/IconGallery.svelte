@@ -2,7 +2,7 @@
 	import type { Currency, ImageCredit } from '#lib/domain/types.js';
 	import { listName } from '#lib/data/catalog.js';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
-	import { cellBackground, SPRITE_URL } from '#lib/components/primitives/icons.svelte.js';
+	import { cellBackground } from '#lib/components/primitives/icons.svelte.js';
 	import PictureThumbs from './PictureThumbs.svelte';
 	import { loadFlags, pictureCredit, pictureSrc, picturesOf } from './pictures.svelte.js';
 
@@ -79,9 +79,10 @@
 	$effect(() => {
 		if (zoom > 1.3) sharp = true;
 	});
-	// Another picture starts whole.
+	// Another picture starts whole, and so does the lightbox opened again.
 	$effect.pre(() => {
 		void at;
+		void open;
 		zoom = 1;
 		x = y = slide = 0;
 	});
@@ -331,10 +332,9 @@
 					{:else if inSprite && c.icon}
 						<!-- Offline, or the single-file build: the sprite's small picture, enlarged. -->
 						<span
-							class="cell"
+							class="cell sprite-cell"
 							role="img"
 							aria-label={shown.alt}
-							style:background-image="url({SPRITE_URL})"
 							style:background-size={cellBackground(c.icon.cell).size}
 							style:background-position={cellBackground(c.icon.cell).position}
 						></span>

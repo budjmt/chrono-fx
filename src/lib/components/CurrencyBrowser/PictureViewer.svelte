@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Currency, ImageCredit } from '#lib/domain/types.js';
-	import { cellBackground, SPRITE_URL } from '#lib/components/primitives/icons.svelte.js';
+	import { cellBackground } from '#lib/components/primitives/icons.svelte.js';
 	import PictureThumbs from './PictureThumbs.svelte';
 	import { loadFlags, PICTURE_KIND, pictureSrc, picturesOf } from './pictures.svelte.js';
 
@@ -47,8 +47,7 @@
 			{:else if index === 0 && c.icon}
 				<!-- Offline, or the single-file build (no flag files): the sprite's copy, enlarged. -->
 				<span
-					class="cell"
-					style:background-image="url({SPRITE_URL})"
+					class="cell sprite-cell"
 					style:background-size={cellBackground(c.icon.cell).size}
 					style:background-position={cellBackground(c.icon.cell).position}
 				></span>

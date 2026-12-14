@@ -294,6 +294,17 @@ details.disclosure[open] > summary > .disclosure-chevron {
  * Selected whole: a ligature of several characters ("IS" as the old shekel's sign) would
  * otherwise highlight in parts, as if the one sign were two.
  */
+/*
+ * The icon sprite (icons.svelte.ts), for every icon: in one rule, so the browser reads the URL
+ * once. In the single-file build it is the whole image inline, 1.3 MB; set on each icon, or in a
+ * custom property each icon substitutes, it was read again for every icon styled, about half a
+ * millisecond each.
+ */
+.sprite-art::after,
+.sprite-cell {
+	background-image: url('./lib/assets/icons.webp');
+}
+
 .drawn-sign {
 	--font: 'Drawn Signs', 'IBM Plex Sans', system-ui, sans-serif;
 	font-family: var(--font);

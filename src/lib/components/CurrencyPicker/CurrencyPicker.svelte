@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { flushSync, onMount, tick } from 'svelte';
 	import { displayCode, firstYear, listName, type CurrencyIndex } from '#lib/data/catalog.js';
 	import { formatYear, formatYears } from '#lib/domain/period.js';
 	import type { Currency, CurrencyId, Year } from '#lib/domain/types.js';
@@ -117,9 +117,13 @@
 	let rows = $state(0);
 	const count = (gs: Group[]) => gs.reduce((n, g) => n + g.items.length, 0);
 
-	const whenIdle = (f: () => void) => {
+	/** Safari has no idle callbacks: a pause, then a few milliseconds' work. */
+	const whenIdle = (f: (deadline: IdleDeadline) => void) => {
 		if (!window.requestIdleCallback) {
-			const t = setTimeout(f, 200);
+			const t = setTimeout(() => {
+				const end = performance.now() + 8;
+				f({ didTimeout: false, timeRemaining: () => Math.max(0, end - performance.now()) });
+			}, 200);
 			return () => clearTimeout(t);
 		}
 		const id = requestIdleCallback(f);
@@ -166,7 +170,22 @@
 	});
 	$effect(() => {
 		if (rows >= count(shown)) return;
-		if (!open) return whenIdle(() => (rows += FIRST_ROWS / 2));
+		// A row at a time, a few each time the browser is idle: a row takes several milliseconds,
+		// and a dozen at once held up a click for a tenth of a second (more on a phone) for the
+		// first seconds after the page loaded. (Each row made runs this again, which only moves
+		// the next call along.)
+		if (!open)
+			return whenIdle((deadline) => {
+				// No more than about 10 ms in all, though the browser may offer 50.
+				const end = performance.now() + 10;
+				do flushSync(() => rows++);
+				while (
+					!open &&
+					rows < count(shown) &&
+					performance.now() < end &&
+					deadline.timeRemaining() > 4
+				);
+			});
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		// After the frame is drawn, not before it.
 		const frame = requestAnimationFrame(() => {

@@ -122,11 +122,14 @@
 	/** On a phone the filters fold away under the search; elsewhere they always show. */
 	let filtersOpen = $state(false);
 
-	// ── Cards made as they come near. A card costs ~1 ms to make (several on a phone), so each
-	// currency has a light placeholder in the grid, and its card is made only within three
-	// screens of view, so it's there before it's scrolled to. Every card's place is there from
-	// the start: going to one far down (a lineage link, back from details) makes only the cards
-	// around it.
+	// ── Cards made as they come near, and taken down as they go. A card costs ~1 ms to make
+	// (several on a phone) and is some 70 elements, so each currency has a light placeholder in
+	// the grid, one element, and its card is there only within three screens of view: made
+	// before it's scrolled to, and taken down again once it's further off, back to a placeholder
+	// of the card's own height, so nothing moves. Every card's place is there from the start:
+	// going to one far down (a lineage link, back from details) makes only the cards around it.
+	// All of them at once (25,000 elements) made Firefox take seconds to open or close a dialog
+	// over the details, which it restyles the whole page for.
 	/**
 	 * Made on opening, before the placeholders can be seen: about a screenful, as the dialog fits
 	 * them (cards are at least 17rem wide and about 19rem tall), from 4 on a phone to 9 or so.
@@ -166,6 +169,7 @@
 			const keep = new Set(next.slice(0, screenful()).map((c) => c.id));
 			[...made].forEach((id) => keep.has(id) || made.delete(id));
 			keep.forEach((id) => made.add(id));
+			heights.clear();
 			queueMicrotask(() => (listed = results));
 		});
 	});
@@ -193,6 +197,15 @@
 	// Bookkeeping only, never shown: no reactive set needed.
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity
 	const due = new Set<CurrencyId>();
+	/** Gone further off: taken down a few a frame. */
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
+	const away = new Set<CurrencyId>();
+	/**
+	 * The height of each card taken down, for its placeholder: read when `made` changes, so not
+	 * reactive itself. A card not made yet has the placeholder's estimate (.slot).
+	 */
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
+	const heights = new Map<CurrencyId, number>();
 	let observers: IntersectionObserver[] = [];
 	$effect(() => {
 		if (!grid) return;
@@ -204,10 +217,15 @@
 					const id = (e.target as HTMLElement).dataset.slot as CurrencyId;
 					// Drawn while near; further off, skipped (see .grid > li).
 					e.target.classList.toggle('near', e.isIntersecting);
-					if (e.isIntersecting && !made.has(id)) due.add(id);
-					else due.delete(id);
+					if (e.isIntersecting) {
+						away.delete(id);
+						if (!made.has(id)) due.add(id);
+					} else {
+						due.delete(id);
+						if (made.has(id)) away.add(id);
+					}
 				}
-				if (due.size) makeSoon();
+				if (due.size || away.size) makeSoon();
 			},
 			{ root, rootMargin: '300% 0px' }
 		);
@@ -231,37 +249,23 @@
 		observers.forEach((o) => o.observe(li));
 		return () => observers.forEach((o) => o.unobserve(li));
 	};
+	/** A placeholder as tall as its card was. */
+	const slotHeight = (id: CurrencyId) => {
+		const h = made.has(id) ? undefined : heights.get(id);
+		return h ? `${h}px` : undefined;
+	};
 
 	/** Work for when the browser has nothing else to do (Safari has no idle callbacks: a pause). */
 	const idle = (f: IdleRequestCallback): number =>
 		typeof requestIdleCallback === 'function'
 			? requestIdleCallback(f)
 			: window.setTimeout(() => f({ didTimeout: false, timeRemaining: () => 8 }), 100);
-	const stop = (handle: number) =>
-		typeof cancelIdleCallback === 'function' ? cancelIdleCallback(handle) : clearTimeout(handle);
 
-	/**
-	 * Then, while nothing else is happening, the rest in order: a scroll soon meets only cards
-	 * already made, never their skeletons.
-	 */
-	$effect(() => {
-		void results;
-		const list = grid;
-		if (!list || !open) return;
-		let handle = 0;
-		const fill = (deadline: IdleDeadline) => {
-			for (const li of list.querySelectorAll<HTMLElement>(':scope > li.slot')) {
-				if (deadline.timeRemaining() < 3) return void (handle = idle(fill));
-				flushSync(() => made.add(li.dataset.slot as CurrencyId));
-			}
-		};
-		handle = idle(fill);
-		return () => stop(handle);
-	});
 	let frameId = 0;
 	function makeSoon() {
 		frameId ||= requestAnimationFrame(() => {
 			frameId = 0;
+			takeDown();
 			// Within a few milliseconds a frame; the rest wait for the next.
 			const end = performance.now() + 6;
 			for (const id of due) {
@@ -269,8 +273,27 @@
 				if (!made.has(id)) flushSync(() => made.add(id));
 				if (performance.now() > end) break;
 			}
-			if (due.size) makeSoon();
+			if (due.size || away.size) makeSoon();
 		});
+	}
+	/**
+	 * The cards gone far off, each back to a placeholder of its height: all measured first, then
+	 * all taken down, so the page is laid out once. Not while the details cover the grid (it's
+	 * out of view, so nothing seems near), nor the card with the focus.
+	 */
+	function takeDown() {
+		if (viewed || !away.size) return;
+		const gone: CurrencyId[] = [];
+		for (const id of away) {
+			const li = slot(id);
+			if (li && made.has(id) && !li.contains(document.activeElement)) {
+				// Exactly: rounded to a pixel, a page of them shifted what was in view.
+				heights.set(id, li.getBoundingClientRect().height);
+				gone.push(id);
+			}
+		}
+		away.clear();
+		if (gone.length) flushSync(() => gone.forEach((id) => made.delete(id)));
 	}
 
 	/** A year box: blank or an integer; anything else is ignored. */
@@ -388,6 +411,7 @@
 		layer.pop();
 		trail = [];
 		savedScroll = 0;
+		heights.clear();
 		tearDown();
 	}
 
@@ -699,6 +723,7 @@
 					<li
 						data-slot={c.id}
 						class:slot={!made.has(c.id)}
+						style:height={slotHeight(c.id)}
 						aria-hidden={made.has(c.id) ? undefined : 'true'}
 						{@attach watch}
 					>
@@ -984,9 +1009,8 @@
 		padding: 0;
 		list-style: none;
 	}
-	/* Cards far from view skip layout and paint, so showing and hiding the grid with all its
-	   cards made stays quick; those within three screens (near) are drawn, so a quick scroll
-	   meets them ready. */
+	/* Cards out of view skip layout and paint until they come within three screens (near):
+	   drawn then, so a quick scroll meets them ready. */
 	.grid > li {
 		content-visibility: auto;
 		contain-intrinsic-size: auto 19rem;

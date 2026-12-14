@@ -1080,8 +1080,11 @@
 
 <svelte:head>
 	<title>ChronoFX</title>
-	<!-- One small image holds every currency icon; fetch it with the page, not after. -->
-	<link rel="preload" as="image" type="image/webp" href={SPRITE_URL} />
+	<!-- One small image holds every currency icon; fetch it with the page, not after. (Not in
+	     the single-file build, where it is already in the page.) -->
+	{#if !SPRITE_URL.startsWith('data:')}
+		<link rel="preload" as="image" type="image/webp" href={SPRITE_URL} />
+	{/if}
 </svelte:head>
 
 <main>
