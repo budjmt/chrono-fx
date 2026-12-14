@@ -390,3 +390,24 @@ test('every currency icon opens its pictures large', async ({ page }) => {
 	await close();
 	await expect(dialog).toBeVisible();
 });
+
+test('a currency with no prices or rates shows what it can be valued by instead', async ({
+	page
+}) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	await dialog.getByRole('searchbox').fill('X-XBS');
+	const card = dialog.getByRole('article').filter({ hasText: 'Babylonian shekel' });
+	await expect(card.locator('dt', { hasText: /^In silver$/ })).toBeVisible();
+	await expect(card.locator('dt', { hasText: /^In barley$/ })).toBeVisible();
+	await expect(card.locator('dt', { hasText: /^Prices$/ })).toHaveCount(0);
+	await expect(card).not.toContainText('None');
+	// Its lowest tier, E, is drawn in its colour like the others.
+	const e = card.locator('.tier-chip[data-tier="E"]').first();
+	await expect(e).toBeVisible();
+	expect(await e.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(
+		'rgba(0, 0, 0, 0)'
+	);
+});

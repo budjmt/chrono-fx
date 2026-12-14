@@ -540,6 +540,12 @@ export interface CurrencySummary {
 	prices: CoverageSpan[];
 	/** Years with an exchange rate against the US dollar, and how reliably. */
 	fx: CoverageSpan[];
+	/**
+	 * For a currency with neither (one of before 1500): the years of its own an amount can be
+	 * valued today by each method that does it, by weight of metal, in wheat, in barley or in
+	 * days of work, and how reliably.
+	 */
+	goods?: Partial<Record<GoodsMethod, CoverageSpan[]>>;
 	predecessors?: CurrencyId[];
 	/** What it became; none for a currency still in use. */
 	successors?: CurrencyId[];
@@ -815,6 +821,9 @@ export type Step =
  * Or in wheat, or in days of unskilled work, the same way (M5).
  */
 export type ConversionMethod = 'itc' | 'cti' | 'ref' | 'metal' | 'wheat' | 'barley' | 'labour';
+
+/** The methods that value an amount by a good rather than by prices or exchange rates. */
+export type GoodsMethod = Extract<ConversionMethod, 'metal' | 'wheat' | 'barley' | 'labour'>;
 
 export interface ConversionSideInput {
 	currency: CurrencyId;

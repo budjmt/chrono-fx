@@ -335,3 +335,6 @@ details.disclosure[open] > summary > .disclosure-chevron {
 .tier-chip[data-tier='D'] {
 	background: var(--tier-d);
 }
+.tier-chip[data-tier='E'] {
+	background: var(--tier-e);
+}

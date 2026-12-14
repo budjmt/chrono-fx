@@ -16,6 +16,7 @@ import type {
 	Catalog,
 	CoverageSpan,
 	CurrencySummary,
+	GoodsMethod,
 	History,
 	LineageLink,
 	RateSnapshot,
@@ -23,7 +24,7 @@ import type {
 	Tier,
 	Year
 } from '../../src/lib/domain/types.js';
-import { eraAt } from '../../src/lib/data/catalog.js';
+import { eraAt, firstYear } from '../../src/lib/data/catalog.js';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -93,6 +94,35 @@ export function buildSummary(
 		return spans(tiers, SLIDER_FIRST_YEAR);
 	};
 
+	/**
+	 * Each of a currency's own years by `method`, valued today in US dollars: the methods of the
+	 * years before price indices (convert.ts), for a card that would otherwise show none.
+	 */
+	const byGoods = (c: (typeof catalog.currencies)[number]) => {
+		const from = firstYear(c);
+		if (from === undefined) return undefined;
+		const to = Math.min(c.validTo ?? now - 1, now - 1);
+		const out: Partial<Record<GoodsMethod, CoverageSpan[]>> = {};
+		for (const method of ['metal', 'wheat', 'barley', 'labour'] as const) {
+			const tiers: (Tier | null)[] = [];
+			for (let y = from; y <= to; y++) {
+				const r = convert(
+					{
+						amount: 1,
+						from: { currency: eraAt(c, y), pin: { year: y } },
+						to: { currency: 'USD' },
+						method
+					},
+					ctx
+				);
+				tiers.push(r.ok ? r.tier : null);
+			}
+			const s = spans(tiers, from);
+			if (s.length) out[method] = s;
+		}
+		return Object.keys(out).length ? out : undefined;
+	};
+
 	const lastYears = (c: (typeof catalog.currencies)[number]): Year[] => {
 		if (c.validTo === undefined) return [];
 		const cpi = c.economy ? history.cpi[c.economy] : undefined;
@@ -145,18 +175,23 @@ export function buildSummary(
 					.map((l) => entryOf(l.to))
 			)
 		];
+		// An amount of that year, valued today (in the currency's successor if it has ended);
+		// failing that, for a currency that has ended, in its own last year: the Rhodesian
+		// pound's prices are known though Zimbabwe's after 1980 aren't yet.
+		const prices = sweep(c.id, () => [
+			{ currency: c.id },
+			// Its last year, the one before, or the last with prices (a last year can fall in a
+			// gap: Zimbabwe's dollars ended in 2009, their prices in 2007).
+			...lastYears(c).map((y) => ({ currency: eraAt(c, y), pin: { year: y } }))
+		]);
+		// Its exchange rate that year, against the US dollar.
+		const fx = c.id === 'USD' ? [] : sweep(c.id, (y) => [{ currency: 'USD', pin: { year: y } }]);
+		// With neither, what it can be valued by instead (the ancient currencies).
+		const goods = !prices.length && !fx.length ? byGoods(c) : undefined;
 		currencies[c.id] = {
-			// An amount of that year, valued today (in the currency's successor if it has ended);
-			// failing that, for a currency that has ended, in its own last year: the Rhodesian
-			// pound's prices are known though Zimbabwe's after 1980 aren't yet.
-			prices: sweep(c.id, () => [
-				{ currency: c.id },
-				// Its last year, the one before, or the last with prices (a last year can fall in a
-				// gap: Zimbabwe's dollars ended in 2009, their prices in 2007).
-				...lastYears(c).map((y) => ({ currency: eraAt(c, y), pin: { year: y } }))
-			]),
-			// Its exchange rate that year, against the US dollar.
-			fx: c.id === 'USD' ? [] : sweep(c.id, (y) => [{ currency: 'USD', pin: { year: y } }]),
+			prices,
+			fx,
+			...(goods ? { goods } : {}),
 			...(predecessors.length ? { predecessors } : {}),
 			...(successors.length ? { successors } : {}),
 			...(splits.length ? { splits } : {})

@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { LineageLink } from '../../src/lib/domain/types.js';
+import type { LineageLink, Summary } from '../../src/lib/domain/types.js';
 import { byRelevance, spans } from './build-summary.js';
 
 describe('spans', () => {
@@ -43,5 +44,20 @@ describe('byRelevance', () => {
 			s('EUR', '1999-01-01', { primarySuccessor: true })
 		];
 		expect(links.sort(byRelevance('primarySuccessor')).map((x) => x.to)).toEqual(['EUR', 'GQE']);
+	});
+});
+
+describe('the committed summary', () => {
+	const { currencies } = JSON.parse(
+		readFileSync(new URL('../../static/data/core/summary.json', import.meta.url), 'utf8')
+	) as Summary;
+	it('gives every currency something it can be valued by', () => {
+		for (const [id, s] of Object.entries(currencies))
+			expect(s.prices.length || s.fx.length || Object.keys(s.goods ?? {}).length, id).toBeTruthy();
+	});
+	it('values an ancient currency by its goods, only one without prices or rates', () => {
+		expect(currencies['X-XBS']!.goods?.metal?.[0]).toEqual([-2099, -60, 'C']);
+		expect(currencies['X-XRD']!.goods?.wheat).toBeDefined();
+		expect(currencies['GBP']!.goods).toBeUndefined();
 	});
 });

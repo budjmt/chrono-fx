@@ -1004,6 +1004,9 @@
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+		/* Each card its own height: stretched to a row's tallest, a short one had a gap above its
+		   buttons. */
+		align-items: start;
 		gap: 0.75rem;
 		margin: 0;
 		padding: 0;

@@ -53,7 +53,7 @@
 
 <script lang="ts">
 	import { displayCode, listName } from '#lib/data/catalog.js';
-	import type { CurrencyId, CurrencySummary } from '#lib/domain/types.js';
+	import type { CurrencyId, CurrencySummary, GoodsMethod } from '#lib/domain/types.js';
 	import { isIsoCode, NON_ISO_NOTE } from '#lib/format/currency.js';
 	import { describeCoverage, territoryName } from '#lib/format/coverage.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
@@ -105,6 +105,19 @@
 	const shownIssuers = $derived(issuers.slice(0, MAX_ISSUERS));
 	const prices = $derived(summary && describeCoverage(summary.prices));
 	const fx = $derived(summary && describeCoverage(summary.fx));
+	/** What a currency without prices or rates (one before 1500) can be valued by instead. */
+	const GOODS: { method: GoodsMethod; label: (c: Currency) => string }[] = [
+		{ method: 'metal', label: (c) => (c.metal === 'XAU' ? 'In gold' : 'In silver') },
+		{ method: 'wheat', label: () => 'In wheat' },
+		{ method: 'barley', label: () => 'In barley' },
+		{ method: 'labour', label: () => 'In days of work' }
+	];
+	const goods = $derived(
+		GOODS.flatMap(({ method, label }) => {
+			const cov = summary?.goods?.[method] && describeCoverage(summary.goods[method]);
+			return cov ? [{ label: label(c), cov }] : [];
+		})
+	);
 	const code = $derived(displayCode(c.id));
 	const name = $derived(listName(c));
 	const headingId = $derived(`card-${c.id}`);
@@ -237,8 +250,13 @@
 			<dt>Became</dt>
 			<dd class="links">{@render codes(summary.successors)}</dd>
 		{/if}
-		{@render coverage('Prices', prices)}
-		{#if c.id !== 'USD'}{@render coverage('Rate to USD', fx)}{/if}
+		{#if goods.length}
+			<!-- In place of prices and rates, which it has none of. -->
+			{#each goods as g (g.label)}{@render coverage(g.label, g.cov)}{/each}
+		{:else}
+			{@render coverage('Prices', prices)}
+			{#if c.id !== 'USD'}{@render coverage('Rate to USD', fx)}{/if}
+		{/if}
 	</dl>
 	<div class="actions">
 		<UseButtons id={c.id} {name} {selected} {side} {onchoose} />
