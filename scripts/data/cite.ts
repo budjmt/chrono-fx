@@ -641,6 +641,14 @@ export const BOOKS = {
 	// 17 from Table IX on (11 for the opening pages).
 	// The pound Scots against sterling, 1561–1598, from the prices proclamations gave English
 	// coins (R-040). Out of copyright; printed page p is PDF page p + 224.
+	// How the Spanish dollar was written: ps and p in Spanish America, $ among English speakers from
+	// the 1770s (R-059). Public domain in the US (1929); printed page p is PDF page p + 24.
+	'cajori-1929-2': {
+		citation: 'Cajori, F. (1929). A History of Mathematical Notations, vol. 2. Chicago: Open Court',
+		url: 'https://archive.org/details/historyofmathema027671mbp',
+		file: '.cache/books/cajori-1929-2.pdf',
+		offset: 24
+	},
 	'cochran-patrick-1876-1': {
 		citation:
 			'Cochran-Patrick, R. W. (1876). Records of the Coinage of Scotland, from the Earliest Period to the Union, vol. 1. Edinburgh: Edmonston and Douglas',

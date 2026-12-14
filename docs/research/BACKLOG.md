@@ -1612,6 +1612,12 @@ corrected (commit `R-059: …`).
 - **Meanwhile (2026-12-11, at the user's request):** the Spanish dollar shows `$`, cited to Wikipedia's "Spanish
   dollar" ("Until 1642: $1 = 8 reales"), which uses the sign without saying it was used at the time. A document of
   the dollar's own time would replace that citation, or change the sign.
+- **The Spanish dollar, 2026-12-14 (Claude Code):** Cajori, _A History of Mathematical Notations_, vol. 2 (1929,
+  §403, p. 23; public domain in the US) read the manuscripts of the time: "These were the abbreviations used by the
+  Spanish-Americans from the sixteenth century down to about 1820 or 1830" (ps, p, pss, pos), and the $ in both copies
+  of Oliver Pollock's letter of 1778 from New Orleans, made by English speakers out of the ps. The `$` stays, now cited
+  to Cajori with that note; `ps.`, `ps` and `p.` were already accepted when amounts are typed. Still open: the penny
+  and denier marks and the Venetian legend.
 
 <a id="r-060"></a>
 

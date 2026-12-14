@@ -11,7 +11,7 @@ import type {
 	Year
 } from '../../src/lib/domain/types.js';
 import { SUBUNITS } from '../../src/lib/format/subunits.js';
-import { doc, factbook, read, wiki, type Citation } from './cite.js';
+import { book, doc, factbook, read, wiki, type Citation } from './cite.js';
 import type { Crop } from './icons.js';
 import { OLDER_ARTICLES, OLDER_LSD } from './older-currencies.js';
 
@@ -3803,10 +3803,15 @@ export const CITED_SYMBOLS: Record<
 		])
 	},
 	'X-XLT': { symbol: '₶', cite: wiki('Livre tournois', 'abbreviation: ₶ or £') },
-	// A modern secondary source writes the dollar so; R-059 seeks how it was written at the time.
+	// Cajori read the account books and letters themselves (R-059): ps or p in Spanish America to
+	// about 1820, $ in English-speaking hands from the 1770s. The pillars aren't its origin there.
 	'X-XSD': {
 		symbol: '$',
-		cite: wiki('Spanish dollar', 'Until 1642: $1 = 8 reales, subsequently called reales nacionales')
+		cite: book('cajori-1929-2', 23, [
+			'These were the abbreviations used by the Spanish- Americans from the sixteenth century down to about 1820 or 1830.',
+			'Both copies of that letter show the $ in the body of the'
+		]),
+		note: 'Written ps or p (pesos) in Spanish America from the sixteenth century to about 1820; the $ grew out of ps in English-speaking hands, and is in a letter of 1778 from New Orleans.'
 	},
 	'X-XAR': {
 		symbol: '𐅻',
