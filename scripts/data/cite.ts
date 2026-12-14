@@ -314,6 +314,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// The decimal Austrian gulden's first year, 1858 (R-074); read from the Internet Archive's copy.
 	// The API refused the article (HTTP 429) on 2026-12-14; its archived copy of 2026-01-15 (R-082).
 	// The API returned no text on 2026-12-14; its archived copy of 2025-12-27 (R-082). Unsourced.
+	'enwiki-ptolemaic-coinage': {
+		citation: 'Wikipedia, “Ptolemaic coinage” (Internet Archive copy, 2025-12-25)',
+		url: 'https://en.wikipedia.org/wiki/Ptolemaic_coinage',
+		text: 'https://web.archive.org/web/20251225065930id_/https://en.wikipedia.org/wiki/Ptolemaic_coinage',
+		html: true
+	},
 	'enwiki-mz-real': {
 		citation: 'Wikipedia, “Mozambican real” (Internet Archive copy, 2025-12-27)',
 		url: 'https://en.wikipedia.org/wiki/Mozambican_real',

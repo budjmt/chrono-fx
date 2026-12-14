@@ -366,6 +366,12 @@ export const CONTEXT: Record<
 		context:
 			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
 	},
+	'wiki-ptolemaic-coinage': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Ptolemaic silver drachm, 323–30 BCE: a quarter of the 14.2 g tetradrachm, of pure silver until 137 BCE (C); a third silver after Cleopatra VII’s reform of 51 BCE (D, its weight assumed). The years of debasement between are interpolated.'
+	},
 	'wiki-coinage-india': {
 		group: 'fx',
 		tier: 'C',

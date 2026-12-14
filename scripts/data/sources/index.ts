@@ -2129,6 +2129,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/recordsofcoinage01cochuoft'
 		}
 	},
+	'wiki-ptolemaic-coinage': {
+		id: 'wiki-ptolemaic-coinage',
+		name: 'Wikipedia — Ptolemaic coinage (the tetradrachm of 14.2 g and its debasement)',
+		url: 'https://en.wikipedia.org/wiki/Ptolemaic_coinage',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Ptolemaic coinage',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Ptolemaic_coinage',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-coinage-india': {
 		id: 'wiki-coinage-india',
 		name: 'Wikipedia — Coinage of India (the Gupta dīnāra and suvarṇa)',

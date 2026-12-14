@@ -1363,6 +1363,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
 - 2026-12-14: the Gupta dinar (`X-ING`, 320–550) added from Wikipedia ("Coinage of India"): the 8 g dīnāra at 90% gold
   under Chandragupta I (319–335), C, and Skandagupta's 9.2 g suvarṇa at 75–80% (455–467), C, interpolated between (E,
   reach 150 years). No value after 467. Still open: the later Guptas, and Indian money between 550 and 1210.
+- 2026-12-14: the Ptolemaic drachm (`X-EGD`, 323–30 BCE) added from Wikipedia ("Ptolemaic coinage", Internet Archive copy
+  of 2025-12-25): a quarter of the 14.2 g tetradrachm, pure silver until debasement began in 136 BCE (C); a third
+  silver after Cleopatra VII's reform of 51 BCE, its weight assumed (D); interpolated between. The start date rests
+  only on the article's link "Ptolemaic Dynasty: 323 to 30 BC". Still open: assays of the debasement (136–51 BCE).
   <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices

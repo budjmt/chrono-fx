@@ -241,6 +241,29 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
+		id: 'X-EGD',
+		name: 'Ptolemaic drachm',
+		aliases: [
+			'drachm',
+			'drachma',
+			'tetradrachm',
+			'Ptolemaic',
+			'Ptolemaic Kingdom',
+			'Ptolemies',
+			'ancient Egypt',
+			'Egypt'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// The Ptolemaic dynasty, 323–30 BCE.
+		validFrom: -322,
+		validTo: -29,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Ptolemaic coinage'
+	},
+	{
 		id: 'X-ING',
 		name: 'Gupta dinar',
 		aliases: ['dinara', 'dīnāra', 'suvarna', 'suvarṇa', 'Gupta', 'Gupta Empire', 'India'],
@@ -4974,6 +4997,44 @@ const DARIC_CITES = [
 ];
 const DARIC_RATIO = (20 * 5.5) / 8.4;
 /**
+ * The Ptolemaic silver drachm (R-024, 2026-12-14), from Wikipedia ("Ptolemaic coinage", an Internet
+ * Archive copy): a tetradrachm of about 14.2 g, so 3.55 g a drachm (derived), of pure silver at
+ * first; debasement from 136 BCE; a third silver after Cleopatra VII's reform of 51 BCE, its weight
+ * assumed unchanged (D). 136–51 BCE are interpolated.
+ */
+const PTOLEMAIC = (quote: string | string[]) => doc('enwiki-ptolemaic-coinage', quote);
+const PTOLEMAIC_WEIGHT = PTOLEMAIC(
+	'Phoenician weight, also known as Ptolemaic weight, was about 14.20 grams which was the weight of a Ptolemaic tetradrachm.'
+);
+const PTOLEMAIC_STANDARDS: Standard[] = [
+	{
+		years: [-322, -137],
+		grams: 14.2 / 4,
+		tier: 'C',
+		how: 'A tetradrachm of about 14.2 g of pure silver: 3.55 g a drachm (derived), from the dynasty’s start (323 BCE) until debasement began in 136 BCE.',
+		cites: [
+			PTOLEMAIC_WEIGHT,
+			PTOLEMAIC([
+				'Early Ptolemaic silver coinage was struck from pure silver',
+				'economically notable debasement began in 136 BC.',
+				'Ptolemaic Dynasty: 323 to 30 BC'
+			])
+		],
+		source: 'wiki-ptolemaic-coinage'
+	},
+	{
+		years: [-50, -29],
+		grams: 14.2 / 4 / 3,
+		tier: 'D',
+		how: 'After Cleopatra VII’s reform of 51 BCE a stater (tetradrachm) one third silver: 1.18 g a drachm, assuming the 14.2 g weight held (derived).',
+		cites: [
+			PTOLEMAIC_WEIGHT,
+			PTOLEMAIC('reform in 51 BC a type of stater that was only one third silver was issued.')
+		],
+		source: 'wiki-ptolemaic-coinage'
+	}
+];
+/**
  * The Gupta gold coin (R-024, 2026-12-14), from Wikipedia ("Coinage of India"): the 8 g dīnāra at
  * 90% gold under Chandragupta I (319–335), and Skandagupta's 9.2 g suvarṇa at 75–80% (467). The
  * years between are interpolated; none are given after 467.
@@ -5381,6 +5442,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-ING', hub: 'XAU', reach: 150, anchors: anchorsOf(GUPTA_STANDARDS) },
+	{ id: 'X-EGD', hub: 'XAG', reach: REACH, anchors: anchorsOf(PTOLEMAIC_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
@@ -5556,6 +5618,7 @@ export const ANCIENT_CITES = [
 		...MARAVEDI_STANDARDS,
 		...TANKA_STANDARDS,
 		...GUPTA_STANDARDS,
+		...PTOLEMAIC_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,
