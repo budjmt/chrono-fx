@@ -999,7 +999,20 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **Pound Scots** (`X-GBS`, 1124–1707), source `enwiki-pound-scots`: Wikipedia, "Pound Scots". Pounds Scots to the
   pound sterling: 4 "by the time of James III" (his reign, 1460–1488, tier D), 5 by 1560 and 12 from 1603 (tier B),
   interpolated between (E); no value before 1460. CC BY-SA. A link to sterling at 12:1 in 1707. The merk (13s 4d)
-  and the bawbee (6d from 1537) are named multiples. Britain's prices stand in for Scotland's (`economyProxy`).
+  and the bawbee (6d from 1537) are named multiples.
+- **Scotland's prices (2026-12-13), economy `GB-SCT`**, source `gibson-smout-fiars`: the Fife fiars for bear,
+  pounds Scots a boll, 1556–1586 and 1619–1707, from Gibson and Smout's Scottish Economic History Database
+  (University of Exeter, 1994), file "Fife Fiars, 1556 - 1814 (pt. 1)", read from the Internet Archive's copy of
+  1997-05-02. The database's notes: "This online database is made freely available, with the condition that its
+  use in any published work is accompanied by a reference to its URL"; the citation and the source page give it.
+  The full deposit (UK Data Service SN 3302) is safeguarded, for registered users under its End User Licence, and
+  wasn't used; the archived zip wasn't captured. One grain in one county stands in for Scotland's prices: C, with
+  the blank years (1635–39, 1666–67, 1670–71) filled geometrically at D. Elsewhere Britain's index in Scots money
+  (times the pounds Scots to sterling from `X-GBS`'s anchors) stands in: before 1556 scaled to the fiars' mean
+  over 1556–60, and across 1587–1618 by a factor running geometrically from their ratio over 1582–86 to that over
+  1619–23 (derived). Bear rose about 7½-fold over 1556–86 against about 1¾-fold for Britain's index in Scots
+  money; the joins are no larger than a harvest's swing. A bad harvest doubles the price, so the high-inflation
+  rule isn't applied to this economy. Replaces Britain's prices as a stand-in (`economyProxy`).
 - National Records of Scotland, ScotlandsPeople, "Dates, numbers and sums of money" (`nrs-money`), gives the same
   1560 and 1603 ratios. Its terms allow non-commercial private study only, so it is quoted as a check, not used as
   the source.

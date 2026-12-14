@@ -931,6 +931,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-11'
 		}
 	},
+	'gibson-smout-fiars': {
+		id: 'gibson-smout-fiars',
+		name: 'Gibson and Smout, Scottish Economic History Database (1994): the Fife fiars for bear, 1556–1707',
+		url: 'https://web.archive.org/web/19970502210822/http://www.ex.ac.uk:80/~ajgibson/scotdata/prices/fi/fife1.html',
+		license:
+			'Free to use with a reference to its URL (http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html), as the database’s notes ask',
+		ref: {
+			type: 'dataset',
+			author: 'Gibson, A. J. S., & Smout, T. C.',
+			date: '1994',
+			title: 'Scottish Economic History Database, 1550–1780: Fife Fiars, 1556–1814',
+			container: 'University of Exeter (archived by the Internet Archive, 1997)',
+			url: 'https://web.archive.org/web/19970502210822/http://www.ex.ac.uk:80/~ajgibson/scotdata/prices/fi/fife1.html'
+		}
+	},
 	'pamuk-2000': {
 		id: 'pamuk-2000',
 		name: 'Pamuk, A Monetary History of the Ottoman Empire (2000): the akçe’s and the kuruş’s silver',

@@ -186,6 +186,14 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://tr.wikipedia.org/w/index.php?title=Ak%C3%A7e&action=render',
 		html: true
 	},
+	// Scotland's prices: the Fife fiars for bear, 1556–1707 (R-040). The database's terms ask for its URL.
+	'gibson-smout-fife': {
+		citation:
+			'Gibson, A. J. S., & Smout, T. C. Scottish Economic History Database, 1550–1780, “Fife Fiars, 1556 - 1814 (pt. 1)” (University of Exeter; http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html), archived 1997',
+		url: 'https://web.archive.org/web/19970502210822/http://www.ex.ac.uk:80/~ajgibson/scotdata/prices/fi/fife1.html',
+		text: 'https://web.archive.org/web/19970502210822id_/http://www.ex.ac.uk:80/~ajgibson/scotdata/prices/fi/fife1.html',
+		html: true
+	},
 	// The pound Scots against sterling in 1560 and from 1603 (R-040).
 	'nrs-money': {
 		citation: 'National Records of Scotland, ScotlandsPeople, “Dates, numbers and sums of money”',

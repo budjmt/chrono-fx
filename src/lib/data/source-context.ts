@@ -306,6 +306,12 @@ export const CONTEXT: Record<
 		context:
 			'The pound Scots in pounds sterling: 4 at some time under James III (1460–1488, D), 5 in 1560 and 12 from 1603 to the Union of 1707, with the years between interpolated (E). The 12 was a reckoning for accounts, kept on after 1707, not the worth of every Scots coin. National Records of Scotland gives the same 1560 and 1603 ratios, under terms that allow private study only, so it is a check.'
 	},
+	'gibson-smout-fiars': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Scotland’s prices for the pound Scots: the yearly price of bear (a barley) a boll in Fife, as the county’s fiars set it, 1556–1586 and 1619–1707, standing in for a basket. One grain swings with each harvest (£1 6s 8d a boll in 1556, £10 13s 4d in the dearth of 1585), so short spans can mislead. Blank years are filled between their neighbours (D). Britain’s index, in Scots money (times the pounds Scots to the pound sterling), stands in before 1556 and for 1587–1618, fitted to the fiars’ level at each end of the gap. From Gibson and Smout’s database, whose notes ask for its URL: http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html.'
+	},
 	'pamuk-2000': {
 		group: 'fx',
 		tier: 'C',

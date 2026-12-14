@@ -547,9 +547,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 1124,
 		validTo: 1707,
 		kind: 'national',
-		// No Scottish price index: Britain's stands in.
-		economy: 'GB',
-		economyProxy: true,
+		// Scotland's own prices: Fife's bear fiars, with Britain's index where they're blank (R-040).
+		economy: 'GB-SCT',
 		wiki: 'Pound Scots'
 	},
 	{
@@ -2060,6 +2059,24 @@ const SCOTS_POUNDS: AncientAnchor[] = [
 		[SCOTS_POUND, SCOTS_NRS]
 	)
 ];
+
+/**
+ * Pounds Scots to the pound sterling in a year, from the anchors above: flat before the first and
+ * after the last, geometric between their edges, as the app reads them (R-040).
+ */
+export function scotsPerSterling(year: Year): number {
+	const edges = SCOTS_POUNDS.flatMap((a) => [
+		[a.year - a.span, a.value],
+		[a.year + a.span, a.value]
+	]);
+	if (year <= edges[0]![0]!) return edges[0]![1]!;
+	for (let i = 1; i < edges.length; i++) {
+		const [y1, v1] = edges[i]!;
+		const [y0, v0] = edges[i - 1]!;
+		if (year <= y1!) return y1 === y0 ? v1! : v0! * (v1! / v0!) ** ((year - y0!) / (y1! - y0!));
+	}
+	return edges.at(-1)![1]!;
+}
 
 /**
  * The Irish pound of 1701–1826: its legal par was 13 to 12 pounds sterling (the proclamation of 1701

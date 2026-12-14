@@ -1161,7 +1161,12 @@ reuse terms and a catalog start date stay open.
   same ratios but allows private study only, so it is a check. The 12 is applied as a reckoning for accounts, as the
   handoff advises; the 1697 crown comparisons (£9.23 and £9.09 per 120 pounds Scots) aren't used. Still open:
   - the steps between 1560 and 1603 (Wikipedia gives none; the app interpolates) and anything before 1460;
-  - Scottish prices (Gibson and Smout: licence and access), so that Britain's needn't stand in.
+  - Scottish prices (Gibson and Smout: licence and access), so that Britain's needn't stand in. **Done
+    2026-12-13** (commit `R-040: …`), by the user's decision: Fife's bear fiars, 1556–86 and 1619–1707, from
+    Gibson and Smout's database (archived 1997; free with a reference to its URL), as economy `GB-SCT`, with
+    Britain's index in Scots money fitted between; see m0-data-sources. Gibson and Smout's book gives no steps for
+    the pound Scots between 1560 and 1603 ("The exchange rate … fluctuated before the Union of Crowns"), so that
+    item stays open.
 
 <a id="r-041"></a>
 

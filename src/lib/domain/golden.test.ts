@@ -880,6 +880,27 @@ describe('golden: data backlog (2026-11-30)', () => {
 		]);
 	});
 
+	it('gives the pound Scots Scotland’s prices: Fife’s bear fiars, Britain’s between (R-040)', () => {
+		const sct = history.cpi['GB-SCT']!;
+		const at = (y: number) => sct.values[y - sct.start]!;
+		// Fife's bear a boll: £4 6s 8d Scots in 1672, £7 10s in 1700.
+		near(at(1700) / at(1672), 7.5 / (4 + 6 / 20 + 8 / 240), 1e-5);
+		expect(history.economies['GB-SCT']).toEqual({ name: 'Scotland' });
+		const r = run(100, 'X-GBS', 1672, 'X-GBS', 1700, 'itc');
+		near(amount(r), (100 * 7.5) / (4 + 6 / 20 + 8 / 240), 1e-5);
+		expect(r.ok && r.tier).toBe('C');
+		const step = r.ok ? r.steps.find((s) => s.operation === 'inflate') : undefined;
+		expect(step && step.operation === 'inflate' && step.places).toEqual([
+			{ from: 1672, to: 1700, place: 'Fife', kind: 'region', measure: 'one-good', good: 'bear' }
+		]);
+		expect(history.places?.['GB-SCT']?.find((p) => p.from === 1587)).toMatchObject({
+			to: 1618,
+			place: 'Britain'
+		});
+		// Into sterling at the Union and on: still works.
+		expect(run(100, 'X-GBS', 1600, 'GBP', 2020, 'itc').ok).toBe(true);
+	});
+
 	it('uses market rates before 1800 in the exchange-rate methods, the metal by weight (R-054)', () => {
 		// 1750: London on Amsterdam 10.4559 bank guilders, plus McCusker's agio of 4.53%.
 		const itc = run(100, 'NLG', 1750, 'GBP', 1750, 'itc');

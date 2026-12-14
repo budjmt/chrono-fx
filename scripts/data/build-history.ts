@@ -116,6 +116,7 @@ import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js'
 import { ISTAT_FILL, ISTAT_FOI, ISTAT_NOTE } from './sources/istat.js';
 import { TGY_NOTE, TGY_RETAIL } from './sources/ten-great-years.js';
 import { hanyangRice, riceNote } from './sources/price-of-rice.js';
+import { BRITAIN_FOR_SCOTLAND, fifeBear, fifeNote, FIFE_RUNS } from './sources/scots-fiars.js';
 import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
 import { TAIWAN_DEFLATOR, TAIWAN_MULTIPLE, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
@@ -135,7 +136,13 @@ import {
 	poundSilver
 } from './sources/allen-unger.js';
 import { ONS_FROM, onsCpi } from './sources/ons.js';
-import { ancientSeries, barleyRatios, wageRatios, wheatRatios } from './sources/ancient.js';
+import {
+	ancientSeries,
+	barleyRatios,
+	scotsPerSterling,
+	wageRatios,
+	wheatRatios
+} from './sources/ancient.js';
 import { bullionRatios } from './sources/bullion.js';
 import { ARGENTINA_FX } from './sources/williams.js';
 import { SEEMHN_FX } from './sources/seemhn.js';
@@ -193,6 +200,7 @@ const SHORT: Record<string, string> = {
 	'istat-foi': 'Istat',
 	'tgy-1960': 'Ten Great Years',
 	'cheung-2008': 'Cheung',
+	'gibson-smout-fiars': 'Gibson and Smout',
 	'gi-irp': 'Gibraltar’s statistics office',
 	'un-ama': 'The UN',
 	'bcb-fx': 'Brazil’s central bank',
@@ -1433,7 +1441,10 @@ function joinRuns(e: EconomyId, base: Points) {
  * Where the price series measured only one city or region (R-055, the user's choice of
  * 2026-12-13), by source and year: read from the segments, so the places follow the data.
  */
-const PLACE_OF: Record<SourceId, (year: Year) => Omit<PricePlace, 'from' | 'to'>> = {
+const PLACE_OF: Record<
+	SourceId,
+	(year: Year, economy: EconomyId) => Omit<PricePlace, 'from' | 'to'> | undefined
+> = {
 	'allen-unger-prices': () => ({ place: 'England', kind: 'region', measure: 'basket' }),
 	'allen-unger-paris': () => ({ place: 'Paris', kind: 'city', measure: 'basket' }),
 	// The Mitsui index is Kyoto's to 1817, then the mean of Kyoto, Osaka and Edo (R-067).
@@ -1442,7 +1453,16 @@ const PLACE_OF: Record<SourceId, (year: Year) => Omit<PricePlace, 'from' | 'to'>
 		kind: 'city',
 		measure: 'basket'
 	}),
-	'cheung-2008': () => ({ place: 'Hanyang', kind: 'city', measure: 'one-good', good: 'rice' })
+	'cheung-2008': () => ({ place: 'Hanyang', kind: 'city', measure: 'one-good', good: 'rice' }),
+	'gibson-smout-fiars': () => ({
+		place: 'Fife',
+		kind: 'region',
+		measure: 'one-good',
+		good: 'bear'
+	}),
+	// Britain's index inside Scotland's series (R-040).
+	'clio-cpi': (_y, e) =>
+		e === 'GB-SCT' ? { place: 'Britain', kind: 'region', measure: 'basket' } : undefined
 };
 
 function placesOf(cpi: History['cpi'], sources: Source[]): History['places'] {
@@ -1454,7 +1474,8 @@ function placesOf(cpi: History['cpi'], sources: Source[]): History['places'] {
 			if (!of) continue;
 			for (let y = from; y <= to; y++) {
 				if (s.values[y - s.start] == null) continue;
-				const p = of(y);
+				const p = of(y, economy);
+				if (!p) continue;
 				const last = runs.at(-1);
 				if (last && last.place === p.place && last.measure === p.measure && last.to === y - 1)
 					last.to = y;
@@ -2409,6 +2430,50 @@ async function main() {
 			p.note = `No official euro-area price index exists before 1990, so this year uses a synthetic one: each year's inflation is the GDP-weighted average of the 11 founding members' consumer-price inflation (Germany, France, Italy, Spain, the Netherlands, Belgium, Austria, Portugal, Finland, Ireland and Luxembourg; World Bank CPI and GDP), chained onto the BIS euro-area index at ${firstEa}.`;
 	cpiPoints.set('EA', ea);
 
+	// Scotland, for the pound Scots (R-040): Fife's bear fiars as they are, pounds Scots a boll, for
+	// 1556–86 and 1619–1707. Elsewhere Britain's index in Scots money (times the pounds Scots to
+	// sterling), fitted to the fiars: before 1556 scaled to their mean over 1556–60; across 1587–1618
+	// scaled by a factor running geometrically from the ratio of the two over 1582–86 to that over
+	// 1619–23, so that both ends meet the fiars.
+	{
+		const gb = cpiPoints.get('GB')!;
+		const fife = new Map(fifeBear().map((p) => [p.year, p]));
+		const inScots = (y: number) => gb.get(y)!.value * scotsPerSterling(y);
+		const ratio = (from: number) => {
+			let [f, b] = [0, 0];
+			for (let y = from; y < from + 5; y++) {
+				f += Math.log(fife.get(y)!.value);
+				b += Math.log(inScots(y));
+			}
+			return Math.exp((f - b) / 5);
+		};
+		const [first, gapFrom, gapTo] = [FIFE_RUNS[0]![0], FIFE_RUNS[0]![1], FIFE_RUNS[1]![0]];
+		const before = ratio(first);
+		const [k1, k2] = [ratio(gapFrom - 4), ratio(gapTo)];
+		const fit = (y: number) =>
+			y < first ? before : k1 * (k2 / k1) ** ((y - gapFrom) / (gapTo - gapFrom));
+		const scot: Points = new Map();
+		for (const [y, p] of gb) {
+			if (y > 1707) continue;
+			const f = fife.get(y);
+			if (f)
+				scot.set(y, {
+					value: f.value,
+					source: 'gibson-smout-fiars',
+					tier: f.filled ? 'D' : 'C',
+					note: fifeNote(f.filled)
+				});
+			else
+				scot.set(y, {
+					...p,
+					value: inScots(y) * fit(y),
+					tier: worstTier([p.tier, 'C']),
+					note: [p.note, BRITAIN_FOR_SCOTLAND].filter(Boolean).join(' ')
+				});
+		}
+		cpiPoints.set('GB-SCT', scot);
+	}
+
 	// docs/spec.md §6.4: inside a high-inflation year an annual figure says little about any date, so
 	// that year's price index and the economy's exchange rates are rated D until monthly data
 	// arrives (M6).
@@ -2416,6 +2481,8 @@ async function main() {
 	const episodes: InflationEpisode[] = [];
 	const monthlyPrices = monthlyPriceSources(bCpiM, iCpiM);
 	for (const [e, pts] of cpiPoints) {
+		// One grain's price doubles in a bad harvest: that isn't high inflation in the pound Scots.
+		if (e === 'GB-SCT') continue;
 		const years = highYears(pts, monthlyPrices.get(e) ?? []);
 		const curated = HYPERINFLATIONS.filter((h) => h.economy === e).flatMap(({ years: [a, b] }) =>
 			Array.from({ length: b - a + 1 }, (_, i) => a + i)
@@ -2504,9 +2571,9 @@ async function main() {
 	const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 	const economyNames: History['economies'] = {};
 	for (const e of new Set([...Object.keys(cpi), ...economies])) {
-		let name = e === 'EA' ? 'Euro area' : e;
+		let name = e === 'EA' ? 'Euro area' : e === 'GB-SCT' ? 'Scotland' : e;
 		try {
-			if (e !== 'EA') name = regionNames.of(e) ?? e;
+			if (e !== 'EA' && e !== 'GB-SCT') name = regionNames.of(e) ?? e;
 		} catch {
 			/* keep code */
 		}

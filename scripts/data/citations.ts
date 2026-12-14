@@ -32,6 +32,7 @@ import { SPAIN_WEIGHTED_CITES } from './sources/spain.js';
 import { ISRAEL_FORMAL_CITES } from './sources/israel.js';
 import { TGY_CITES } from './sources/ten-great-years.js';
 import { RICE_CITES } from './sources/price-of-rice.js';
+import { FIFE_CITES } from './sources/scots-fiars.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
 import { NOTE_CITES } from './sources/notes.js';
 import { UNUSED_CITES } from './sources/unused.js';
@@ -141,6 +142,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...ISRAEL_FORMAL_CITES,
 		...TGY_CITES,
 		...RICE_CITES,
+		...FIFE_CITES,
 		...POLAND_FX_CITES,
 		...UNUSED_CITES,
 		...NOTE_CITES,
