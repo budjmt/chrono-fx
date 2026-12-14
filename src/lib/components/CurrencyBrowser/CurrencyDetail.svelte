@@ -27,6 +27,7 @@
 	import IconGallery from './IconGallery.svelte';
 	import PictureViewer from './PictureViewer.svelte';
 	import UseButtons from './UseButtons.svelte';
+	import QuotedPassage from './QuotedPassage.svelte';
 
 	/** S5's longer view: history from Wikipedia, every changeover cited, every data source. */
 	let {
@@ -394,16 +395,7 @@
 			<h4 id="detail-history">History</h4>
 			{#if story}
 				<!-- Its sources' own words, where the article is missing or a neighbour's. -->
-				{#each story.excerpts as e, i (i)}<blockquote class="excerpt">
-						<p lang={e.lang}>{e.text}</p>
-						<!-- eslint-disable svelte/no-navigation-without-resolve -->
-						<footer class="ref">
-							<a href={e.source.url} target="_blank" rel="noopener noreferrer">
-								{e.source.citation}
-							</a>
-						</footer>
-						<!-- eslint-enable svelte/no-navigation-without-resolve -->
-					</blockquote>{/each}
+				{#each story.excerpts as e, i (i)}<QuotedPassage {...e} />{/each}
 				{#if article}<h5 class="section-name">{c.wiki}</h5>{/if}
 			{/if}
 			{#if article}
@@ -861,17 +853,6 @@
 		font-family: var(--serif);
 		font-size: 1.02rem;
 		line-height: 1.5;
-	}
-	.history .excerpt {
-		margin: 0 0 0.75rem;
-		padding-left: 0.8rem;
-		border-left: 3px solid var(--border);
-	}
-	.history .excerpt p {
-		margin-bottom: 0.2rem;
-	}
-	.history .excerpt .ref {
-		display: block;
 	}
 	.history .attribution {
 		font-family: var(--font);

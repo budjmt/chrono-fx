@@ -230,7 +230,48 @@ test('quoted sources come before a neighbour’s article, each excerpt with its 
 	const first = history.locator('blockquote').first();
 	await expect(first.locator('p')).toHaveAttribute('lang', 'fr');
 	await expect(first).toContainText('Les Mérovingiens continuèrent à frapper en Provence');
-	await expect(first.getByRole('link')).toHaveText(/Blet-Lemarquand.*p\. 179$/);
+	await expect(first.getByRole('link', { name: /^Blet-Lemarquand/ })).toHaveText(/p\. 179$/);
 	await expect(history.getByRole('heading', { level: 5, name: 'Tremissis' })).toBeVisible();
 	await expect(history).toContainText('From Wikipedia');
+});
+
+/** A stand-in for the browser's Translator API, `state` being what `availability` answers. */
+const fakeTranslator = (page: Page, state: string) =>
+	page.addInitScript((state) => {
+		(globalThis as Record<string, unknown>).Translator = {
+			availability: async () => state,
+			create: async () => ({ translate: async (t: string) => `EN: ${t.slice(0, 20)}` })
+		};
+	}, state);
+
+test('a passage in another language is translated on load by a browser ready to', async ({
+	page
+}) => {
+	await fakeTranslator(page, 'available');
+	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
+	const first = dialog.locator('section.history blockquote').first();
+	await expect(first.locator('p.translation')).toHaveText('EN: Les Mérovingiens con');
+	await expect(first).toContainText('Machine translation from French by your browser');
+});
+
+test('a browser that must download its model translates when asked', async ({ page }) => {
+	await fakeTranslator(page, 'downloadable');
+	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
+	const first = dialog.locator('section.history blockquote').first();
+	await expect(first.locator('p.translation')).toHaveCount(0);
+	await first.getByRole('button', { name: 'Translate from French' }).click();
+	await expect(first.locator('p.translation')).toHaveText('EN: Les Mérovingiens con');
+});
+
+test('without a translator, a passage links to Google Translate', async ({ page }) => {
+	await page.addInitScript(() => delete (globalThis as Record<string, unknown>).Translator);
+	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
+	const link = dialog
+		.locator('section.history blockquote')
+		.first()
+		.getByRole('link', { name: 'Translate from French in Google Translate' });
+	await expect(link).toHaveAttribute(
+		'href',
+		/^https:\/\/translate\.google\.com\/\?sl=fr&tl=en&text=Les%20M/
+	);
 });
