@@ -201,8 +201,8 @@ in réis came from the Caixa Geral de Depósitos, which took over the bank and k
 study of the bank's note printers (`Casa-fabricantes-papel-moeda-BNU.pdf`) shows a Luanda 5,000 réis
 note stamped payable at the São Tomé agency (printed 1868), the Bolama agency's 5,000 réis specimen
 of 1909 (Portuguese Guinea) and a Lourenço Marques 2,500 réis of 1906. The build takes each out of
-the PDF (`pdfImage` in `OUTSIDE_FILES`: the JPEG of that size, stored whole in it). They are used as
-fair use, though notes of 1868 to 1909 are probably out of copyright. The National Reserve Bank of
+the PDF (`pdfImage` in `OUTSIDE_FILES`: the JPEG of that size, stored whole in it). Printed from 1868
+to 1909, they are out of copyright and used as public domain (decided 2026-12-14). The National Reserve Bank of
 Tonga's history of the currency gave the Government of Tonga's £1 of 1921–1935 and 4 shillings of
 1936–1941, as fair use. Still without a picture of coins or notes: the Cape Verdean real (the
 Caixa's studies and collection page show none), the Western Samoan pound (the Central Bank of

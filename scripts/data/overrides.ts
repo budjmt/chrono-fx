@@ -2729,51 +2729,34 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 			specimen: true
 		}
 	},
-	// Used as fair use (D15), from the issuer's successor's own site: notes of the Banco Nacional
-	// Ultramarino in the Caixa Geral de Depósitos' study of its printers, taken out of the PDF (2026-12-14).
+	// Notes of the Banco Nacional Ultramarino, printed 1868 to 1909 and out of copyright (public domain),
+	// from the Caixa Geral de Depósitos' study of the bank's printers, taken out of the PDF (2026-12-14).
 	'São Tomé 5,000 réis note of the Banco Nacional Ultramarino (Caixa Geral de Depósitos)': {
 		image:
 			'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Documents/Casa-fabricantes-papel-moeda-BNU.pdf',
 		pdfImage: { width: 926, height: 544 },
 		page: 'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Pages/Estudos.aspx',
-		license: 'Fair use',
+		license: 'Public domain',
 		author: 'Banco Nacional Ultramarino',
-		via: 'the Caixa Geral de Depósitos',
-		use: {
-			basis: 'fair-use',
-			rationale:
-				"Shows this currency's notes, now withdrawn; Commons has none. From the Caixa Geral de Depósitos, which took over the Banco Nacional Ultramarino and keeps its archive.",
-			specimen: true
-		}
+		via: 'the Caixa Geral de Depósitos'
 	},
 	'Portuguese Guinea 5,000 réis specimen note of 1909 (Caixa Geral de Depósitos)': {
 		image:
 			'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Documents/Casa-fabricantes-papel-moeda-BNU.pdf',
 		pdfImage: { width: 943, height: 589 },
 		page: 'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Pages/Estudos.aspx',
-		license: 'Fair use',
+		license: 'Public domain',
 		author: 'Banco Nacional Ultramarino',
-		via: 'the Caixa Geral de Depósitos',
-		use: {
-			basis: 'fair-use',
-			rationale:
-				"Shows this currency's notes, now withdrawn; Commons has none. From the Caixa Geral de Depósitos, which took over the Banco Nacional Ultramarino and keeps its archive."
-		}
+		via: 'the Caixa Geral de Depósitos'
 	},
 	'Mozambique 2,500 réis note of 1906 (Caixa Geral de Depósitos)': {
 		image:
 			'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Documents/Casa-fabricantes-papel-moeda-BNU.pdf',
 		pdfImage: { width: 784, height: 595 },
 		page: 'https://www.cgd.pt/Institucional/Patrimonio-Historico-CGD/Estudos/Pages/Estudos.aspx',
-		license: 'Fair use',
+		license: 'Public domain',
 		author: 'Banco Nacional Ultramarino',
-		via: 'the Caixa Geral de Depósitos',
-		use: {
-			basis: 'fair-use',
-			rationale:
-				"Shows this currency's notes, now withdrawn; Commons has none. From the Caixa Geral de Depósitos, which took over the Banco Nacional Ultramarino and keeps its archive.",
-			specimen: true
-		}
+		via: 'the Caixa Geral de Depósitos'
 	},
 	// Used as fair use (D15), from the National Reserve Bank of Tonga's history of the currency (2026-12-14).
 	'Tongan pound £1 note of 1921–1935, both sides (National Reserve Bank of Tonga)': {
