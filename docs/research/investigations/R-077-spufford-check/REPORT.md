@@ -46,3 +46,12 @@ exchange rate). Difference = app ÷ Spufford − 1 (**derived**).
 ## Not checked
 
 Pairs with few quotations; the types of exchange separately; Spufford's notes and sources for the outliers.
+
+## Follow-up, 2026-12-14: the ducat in lire from Papadopoli
+
+Papadopoli's _Le monete di Venezia_, vol. 1 (1893), appendix, gives the gold ducat's value in lire at each dated
+change. The app matched it within 1.3% where it had values of its own (1284, 1350, 1399, 1408, 1472) and missed it
+where Spufford's quotations did: 1328 and 1335 by +32% and +38% (interpolated), 1417 and 1429 by −14% and −13%,
+1444 by −10% (Malanima's silver). By the user's choice, Papadopoli's points now carry 1284–1471, each held to the
+next; afterwards the app gives his values exactly. Finding 3 is resolved; finding 1 (the florin in sterling) is
+not.

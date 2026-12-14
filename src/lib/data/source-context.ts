@@ -143,7 +143,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Silver in old money of account, year by year, in Allen and Unger’s open database: the pound sterling of 240 pence, 1209–1791 (Robert Allen’s London series, carried back from 1259 along Gregory Clark’s); the Dutch guilder, 1450–1791 (van Zanden); the Florentine lira, 1252–1826, and the Venetian lira, 1390–1577 (Malanima); and the florin’s price in silver in Florence, 1252–1499 (Cipolla), which gives gold’s worth in silver. They let this money convert by weight of silver before a yearly rate to the dollar begins; each agrees with figures recorded elsewhere.'
+			'Silver in old money of account, year by year, in Allen and Unger’s open database: the pound sterling of 240 pence, 1209–1791 (Robert Allen’s London series, carried back from 1259 along Gregory Clark’s); the Dutch guilder, 1450–1791 (van Zanden); the Florentine lira, 1252–1826, and the Venetian lira, 1473–1749 (Malanima; before 1473, Papadopoli’s values of the ducat); and the florin’s price in silver in Florence, 1252–1499 (Cipolla), which gives gold’s worth in silver. They let this money convert by weight of silver before a yearly rate to the dollar begins; each agrees with figures recorded elsewhere.'
 	},
 	'allen-unger-wheat': {
 		group: 'prices',
@@ -239,6 +239,12 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'Prices of barley in Babylon, 582–61 BCE, in grams of silver a hectolitre, mostly from the astronomical diaries, which recorded the market each month from the 4th century BCE. Each year’s median prices the "in barley" method; from 385 BCE they’re rated B, before that, with only a few prices, C.'
+	},
+	'papadopoli-1893': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The gold ducat’s value in Venetian lire at each dated change, 1328–1444, from the appendix of Papadopoli’s Le monete di Venezia: 3 lire 4 soldi from 1328, 4 lire 5 soldi or so in the War of Chioggia, 5 lire by 1417 and 5 lire 14 soldi by 1444. Each value is held until the next. Rated B where it is a decree, C where it is a reported price.'
 	},
 	'wiki-venlira': {
 		group: 'fx',

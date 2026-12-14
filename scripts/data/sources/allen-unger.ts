@@ -285,8 +285,10 @@ export async function venetianLiraSilver(): Promise<AncientAnchor[]> {
 	const describe = (run: Run) =>
 		`The Venetian lira held ${run.grams.toFixed(2)} g of silver, ${span(run)}: Malanima’s Venice series (Allen–Unger, Global Commodity Prices).`;
 	const out: AncientAnchor[] = [];
+	// 1328–1471 are Papadopoli's dated values of the ducat in lire instead (R-077, the user's choice
+	// 2026-12-14): Malanima's 8.60 g and 8.30 g put the ducat 10–14% low in 1417–1446 against them and
+	// Spufford's quotations.
 	for (const [from, until] of [
-		[1390, 1471],
 		[1473, 1577],
 		[1601, 1738],
 		[1740, 1749]

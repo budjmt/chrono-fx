@@ -2328,6 +2328,20 @@ describe('golden: the hyperpyron and the Venetian lira (M5)', () => {
 		near(amount(run(1, 'X-XVL', 1578, 'XAG', 1578, 'cti')) * OZ, 30.1 / 7, 1e-4);
 	});
 
+	it('gives the ducat in Venetian lire by Papadopoli’s dated values, 1328–1471 (R-077)', () => {
+		const lire = (year: number) => amount(run(1, 'X-XVD', year, 'X-XVL', year, 'cti'));
+		near(lire(1335), 3.2, 1e-4);
+		expect(run(1, 'X-XVD', 1335, 'X-XVL', 1335, 'cti')).toMatchObject({ tier: 'B' });
+		near(lire(1390), 3.975, 1e-4);
+		near(lire(1420), 5, 1e-4);
+		near(lire(1435), 5.2, 1e-4);
+		near(lire(1460), 5.7, 1e-4);
+		// 1285–1327 between the ducat's 2.4 of 1284 and 3.2 of 1328 (E).
+		expect(run(1, 'X-XVD', 1300, 'X-XVL', 1300, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		expect(lire(1300)).toBeGreaterThan(2.4);
+		expect(lire(1300)).toBeLessThan(3.2);
+	});
+
 	it('links them to what came before and after, shown only', () => {
 		for (const [from, to] of [
 			['X-XRS', 'X-XBH'],
@@ -2419,13 +2433,15 @@ describe('golden: Florence’s gold:silver ratio, its lira and the Tuscan fiorin
 			).toMatchObject({ informational: true });
 	});
 
-	it('fills the Venetian lira 1390–1577 from Malanima, near the checked points', () => {
+	it('fills the Venetian lira 1473–1577 from Malanima, near the checked points', () => {
 		const silver = (y: number) => amount(run(1, 'X-XVL', y, 'XAG', y, 'cti')) * OZ;
-		near(silver(1400), 8.6, 0.001);
+		near(silver(1480), 6.6, 0.001);
 		// The ducat at 6.2 lire by 1472 (Wikipedia), and still about that in 1500.
 		near(amount(run(1, 'X-XVD', 1500, 'X-XVL', 1500, 'cti')), 6.2, 0.03);
-		// 1351–1389, between 1350's grosso figure and Malanima's from 1390, is estimated.
-		expect(run(1, 'X-XVL', 1370, 'XAG', 1370, 'cti')).toMatchObject({ tier: 'E' });
+		// 1328–1471 are Papadopoli's ducat values instead (R-077): 1370 is the rating of 1328, so
+		// no longer estimated (its silver now goes through the ducat and the gold:silver ratio).
+		const r = run(1, 'X-XVL', 1370, 'XAG', 1370, 'cti');
+		expect(r.ok && r.tier).not.toBe('E');
 	});
 });
 

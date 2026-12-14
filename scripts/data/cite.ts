@@ -43,6 +43,14 @@ export interface Citation {
  * kept as its text without markup (`pageText`), for short quotes of pages under copyright.
  */
 export const DOCS: Record<string, { citation: string; url: string; text: string; html?: true }> = {
+	// Papadopoli, Le monete di Venezia, vol. 1 (1893), Project Gutenberg #30164: the appendix's table of the
+	// ducat's value in lire (R-077).
+	'papadopoli-1893': {
+		citation:
+			'Papadopoli Aldobrandini, N. (1893). Le monete di Venezia, vol. 1, appendix: the gold ducat’s value',
+		url: 'https://www.gutenberg.org/ebooks/30164',
+		text: 'https://mirrors.xmission.com/gutenberg/3/0/1/6/30164/30164-0.txt'
+	},
 	'cia-factbook-1990': {
 		citation: 'Central Intelligence Agency, The World Factbook 1990',
 		url: 'https://www.gutenberg.org/ebooks/14',

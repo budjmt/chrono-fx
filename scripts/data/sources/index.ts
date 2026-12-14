@@ -892,6 +892,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'papadopoli-1893': {
+		id: 'papadopoli-1893',
+		name: 'Papadopoli, Le monete di Venezia (1893), vol. 1: the gold ducat’s value in lire, 1284–1472',
+		url: 'https://www.gutenberg.org/ebooks/30164',
+		license: 'Public domain (1893; Project Gutenberg)',
+		ref: {
+			type: 'book',
+			author: 'Papadopoli Aldobrandini, N.',
+			date: '1893',
+			title: 'Le monete di Venezia descritte ed illustrate',
+			detail: 'vol. 1, appendix: the gold ducat’s value in lire',
+			publisher: 'F. Ongania, Venice',
+			url: 'https://www.gutenberg.org/ebooks/30164'
+		}
+	},
 	'wiki-tuscany': {
 		id: 'wiki-tuscany',
 		name: 'Wikipedia — Tuscan fiorino and Tuscan lira',
@@ -1996,7 +2011,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'cochran-patrick-1876': {
 		id: 'cochran-patrick-1876',
-		name: 'Cochran-Patrick, Records of the Coinage of Scotland (1876), vol. 1: English coins cried in Scots money, 1561–1598',
+		name: 'Cochran-Patrick, Records of the Coinage of Scotland (1876), vol. 1: Scots money against English, 1357–1598',
 		url: 'https://archive.org/details/recordsofcoinage01cochuoft',
 		license: 'Public domain (1876)',
 		ref: {
@@ -2004,7 +2019,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Cochran-Patrick, R. W.',
 			date: '1876',
 			title: 'Records of the Coinage of Scotland, from the Earliest Period to the Union',
-			detail: 'vol. 1, pp. 101, 105, 119, 134, 194',
+			detail: 'vol. 1, pp. 1, 10, 11, 15, 19, 21, 101, 105, 119, 134, 194',
 			publisher: 'Edmonston and Douglas, Edinburgh',
 			url: 'https://archive.org/details/recordsofcoinage01cochuoft'
 		}

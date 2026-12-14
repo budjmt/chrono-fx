@@ -2105,6 +2105,14 @@ P2 · Suited to: Codex or Deep Research · Origin: Claude Code's check, 2026-12-
   its silver coin c. 1300–1350; the Venetian lira's silver in 1324–1338 and 1418–1442 (Lane and Mueller, _Money
   and Banking in Medieval and Renaissance Venice_, vol. 1).
 - **Acceptance:** S1–S5; proposed standards or ratios with their tiers.
+- **The ducat in lire, 2026-12-14 (Claude Code; the user's choice):** from the appendix of Papadopoli's _Le monete
+  di Venezia_, vol. 1 (1893, public domain, Project Gutenberg #30164), the ducat's value in lire at each dated change,
+  held to the next: 2.4 (1284), 3.2 (1328–78), 3.85 (1379), 4.275 and 4.125 (1380–81, the War of Chioggia), 3.975
+  (1382–98), 4.65 (1399–1407), 4.8 (1408–16), 5.0 (1417–28), 5.2 (1429–43), 5.7 (1444–71); B for decrees (1284,
+  1328, 1408, 1429), C for reported prices. They replace Malanima's lira silver for 1390–1471 and the interpolation of
+  1285–1349. Where the app already had a value (1284, 1350, 1399, 1408, 1472) it was within 1.3% of them. Still
+  open: the florin in sterling, about 15% low (England's gold:silver ratio and its coin c. 1300–1350); Lane and
+  Mueller vol. 1 is borrow-only on the Internet Archive.
 
 <a id="r-078"></a>
 

@@ -4111,6 +4111,109 @@ const VENLIRA_1472: AncientAnchor = {
 	hub: 'X-XVD',
 	note: `The gold ducat at 6.2 lire piccole in 1472. ${citeText(VENLIRA_1472_CITE)}`
 };
+/**
+ * 1328–1471: the gold ducat's value in lire at each dated change, from Papadopoli's appendix (R-077, the
+ * user's choice 2026-12-14), each held until the next. B for decrees, C for reported prices. Venetian-style
+ * dates moved to ours (January 1443 is 1444).
+ */
+const PAPADOPOLI = (quote: string) => doc('papadopoli-1893', quote);
+const PAPADOPOLI_DUCAT: [Year, Year, number, Tier, string, string][] = [
+	// 1284 as well as the grosso's silver point (which answers for 1284 itself), so that 1285–1327
+	// interpolate between two points in ducats.
+	[
+		1284,
+		1284,
+		2.4,
+		'B',
+		'2 lire 8 soldi: issued on 31 October 1284 at 18 grossi of 32 piccoli.',
+		'Il ducato è valutato 18 grossi di 32 piccoli e cioè 48 soldi.'
+	],
+	[
+		1328,
+		1349,
+		3.2,
+		'B',
+		'3 lire 4 soldi: on 12 September 1328 the Quarantìa ordered the ducat to pass for 24 grossi, 64 soldi.',
+		'La Quarantìa ordina che il ducato debba correre per 24 grossi, ossia 64 soldi.'
+	],
+	[
+		1351,
+		1378,
+		3.2,
+		'B',
+		'3 lire 4 soldi, the rating of 1328 (1350 is the grosso’s own point).',
+		'La Quarantìa ordina che il ducato debba correre per 24 grossi, ossia 64 soldi.'
+	],
+	[
+		1379,
+		1379,
+		3.85,
+		'C',
+		'77 soldi: in July 1379 ducats were borrowed at a premium of 13 soldi.',
+		"con l'aggio di 13 soldi per ducato, e cioè 77 soldi."
+	],
+	[
+		1380,
+		1380,
+		4.275,
+		'C',
+		'4 lire 5 soldi early in the War of Chioggia and 4 lire 6 soldi in October 1380 (the mean).',
+		'Durante la guerra di Chioggia il ducato valeva Lire 4 soldi 5.'
+	],
+	[
+		1381,
+		1381,
+		4.125,
+		'C',
+		'4 lire 2 soldi 6 piccoli in July 1381.',
+		'valeva Lire 4 soldi 2 piccoli 6.'
+	],
+	[
+		1382,
+		1398,
+		3.975,
+		'C',
+		'3 lire 19 soldi 6 piccoli from July 1382.',
+		'Il ducato valeva Lire 3 soldi 19 piccoli 6.'
+	],
+	[1399, 1407, 4.65, 'C', '93 soldi from October 1399.', 'Il ducato valeva 93 soldi.'],
+	[
+		1408,
+		1416,
+		4.8,
+		'B',
+		'96 soldi from 1408: the lira di grossi a oro of 10 ducats was 48 lire.',
+		'ed a oro Lire 48, cioè il ducato 96 soldi.'
+	],
+	[1417, 1428, 5, 'C', '100 soldi from November 1417.', "Il ducato d'oro valeva soldi 100."],
+	[
+		1429,
+		1443,
+		5.2,
+		'B',
+		'104 soldi, rated so in July 1429.',
+		"Il ducato d'oro è ragguagliato a 104 soldi."
+	],
+	[
+		1444,
+		1471,
+		5.7,
+		'C',
+		'114 soldi from January 1444 (1443 Venetian style).',
+		"Il ducato d'oro era salito a 114 soldi."
+	]
+];
+const PAPADOPOLI_ANCHORS: AncientAnchor[] = PAPADOPOLI_DUCAT.map(
+	([from, to, value, tier, how, quote]) => ({
+		year: (from + to) / 2,
+		span: (to - from) / 2,
+		value,
+		tier,
+		source: 'papadopoli-1893',
+		hub: 'X-XVD',
+		note: `The gold ducat at ${how} ${citeText(PAPADOPOLI(quote))}`
+	})
+);
 const VENLIRA_STANDARDS: Standard[] = [
 	{
 		years: [1578, 1578],
@@ -4639,7 +4742,12 @@ export const ANCIENT_FX: AncientSeries[] = [
 		id: 'X-XVL',
 		hub: 'XAG',
 		reach: REACH,
-		anchors: [...anchorsOf(EARLY_VENLIRA), VENLIRA_1472, ...anchorsOf(VENLIRA_STANDARDS)]
+		anchors: [
+			...anchorsOf(EARLY_VENLIRA),
+			...PAPADOPOLI_ANCHORS,
+			VENLIRA_1472,
+			...anchorsOf(VENLIRA_STANDARDS)
+		].sort((a, b) => a.year - b.year)
 	},
 	{ id: 'X-XFF', hub: 'XAU', reach: REACH, anchors: anchorsOf(FLORIN_STANDARDS) },
 	{ id: 'X-XTF', hub: 'XAG', reach: REACH, anchors: anchorsOf(TUSFIORINO_STANDARDS) },
@@ -4668,6 +4776,10 @@ export const ANCIENT_CITES = [
 	...DARIC_CITES.map((cite, i) => ({ label: `ANCIENT XAU in XAG (daric) ${i}`, cite })),
 	...AUREUS_CITES.map((cite, i) => ({ label: `ANCIENT XAU in XAG (aureus) ${i}`, cite })),
 	{ label: 'ANCIENT X-XVL 1472 (in ducats)', cite: VENLIRA_1472_CITE },
+	...PAPADOPOLI_DUCAT.map(([from, , , , , quote]) => ({
+		label: `ANCIENT X-XVL ${from} (Papadopoli)`,
+		cite: PAPADOPOLI(quote)
+	})),
 	{ label: 'ANCIENT X-XRD', cite: DENARIUS_CITE },
 	{ label: 'ANCIENT X-XRS', cite: SOLIDUS_CITE },
 	{ label: 'ANCIENT X-XWT (kg a hectolitre)', cite: BUSHEL_CITE },
