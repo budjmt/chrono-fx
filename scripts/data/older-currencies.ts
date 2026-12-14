@@ -948,6 +948,31 @@ export const OLDER: OlderCurrency[] = [
 		]
 	},
 	{
+		// Mozambique's réis likewise, from an unsourced article (R-082).
+		id: 'X-MZR',
+		name: 'Mozambican real',
+		aliases: ['réis', 'Mozambique', 'Portuguese Mozambique'],
+		issuers: ['MZ'],
+		region: 'africa',
+		years: [1801, 1914],
+		economy: 'MZ',
+		cite: doc('enwiki-mz-real', [
+			'was the currency of Portuguese Mozambique until 1914.',
+			'It was equivalent to and circulated alongside the Portuguese real'
+		]),
+		minorUnits: 0,
+		successors: [
+			{
+				to: 'MZE',
+				date: '1914',
+				ratio: 1000,
+				tier: 'C',
+				article: 'Mozambican escudo',
+				note: 'The real was replaced by the escudo at 1,000 réis to the escudo.'
+			}
+		]
+	},
+	{
 		// São Tomé's réis, equal to Portugal's, to 1914. The article gives no start (its coins run
 		// "until 1825"), so the app starts it with the Portuguese real's rates, in 1801 (R-082).
 		id: 'X-STR',

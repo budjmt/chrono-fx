@@ -1180,6 +1180,24 @@ export const FX_PEGS: {
 		cite: wiki('Portuguese Guinean real', 'It was equal to the Portuguese real.')
 	},
 	{
+		id: 'X-MZR',
+		to: 'X-PTR',
+		ratio: 1,
+		years: [1801, 1910],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One Mozambican real was one Portuguese real (an unsourced article).',
+		cite: doc('enwiki-mz-real', 'It was equivalent to and circulated alongside the Portuguese real')
+	},
+	{
+		id: 'X-MZR',
+		to: 'PTE',
+		ratio: 1000,
+		years: [1911, 1913],
+		tier: 'C',
+		note: 'Derived: one Mozambican real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
+		cite: doc('enwiki-mz-real', 'It was equivalent to and circulated alongside the Portuguese real')
+	},
+	{
 		id: 'X-STR',
 		to: 'X-PTR',
 		ratio: 1,

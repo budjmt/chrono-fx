@@ -204,6 +204,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// The écu's value from 1689 (R-073).
 	// The decimal Austrian gulden's first year, 1858 (R-074); read from the Internet Archive's copy.
 	// The API refused the article (HTTP 429) on 2026-12-14; its archived copy of 2026-01-15 (R-082).
+	// The API returned no text on 2026-12-14; its archived copy of 2025-12-27 (R-082). Unsourced.
+	'enwiki-mz-real': {
+		citation: 'Wikipedia, “Mozambican real” (Internet Archive copy, 2025-12-27)',
+		url: 'https://en.wikipedia.org/wiki/Mozambican_real',
+		text: 'https://web.archive.org/web/20251227105037id_/https://en.wikipedia.org/wiki/Mozambican_real',
+		html: true
+	},
 	'enwiki-st-real': {
 		citation: 'Wikipedia, “São Tomé and Príncipe real” (Internet Archive copy, 2026-01-15)',
 		url: 'https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe_real',
