@@ -1,7 +1,8 @@
 /**
- * Translating a quoted passage for the reader, at the moment it is read: by the browser's own
- * Translator API where it has one (on the device), else by a link to Google Translate. Nothing
- * is stored, and the translation is shown as the machine's, under the source's own words.
+ * Translating a quoted passage for the reader, at the moment it is read, by the browser's own
+ * Translator API where it has one (on the device); browsers without it are offered a page of
+ * the passage alone, in its language (QuotedPassage). Nothing is stored, and the translation
+ * is shown as the machine's, under the source's own words.
  */
 
 /** The part of the Translator API used here (Chrome 138 on). */
@@ -67,10 +68,6 @@ export async function translateInBrowser(
 		return undefined;
 	}
 }
-
-/** The passage in Google Translate, for browsers without their own translator. */
-export const googleTranslateUrl = (text: string, from: string, to: string): string =>
-	`https://translate.google.com/?sl=${encodeURIComponent(base(from))}&tl=${encodeURIComponent(to)}&text=${encodeURIComponent(text)}&op=translate`;
 
 /** A language's name in the reader's language ("French"). */
 export function languageName(lang: string, reader: string): string {

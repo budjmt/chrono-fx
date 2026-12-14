@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
 	browserCan,
-	googleTranslateUrl,
 	languageName,
 	needsTranslation,
 	readerLanguage,
@@ -24,11 +23,6 @@ describe('translate', () => {
 	it('names the language in the reader’s', () => {
 		expect(languageName('fr', 'en')).toBe('French');
 		expect(languageName('ja', 'en')).toBe('Japanese');
-	});
-	it('sends the passage to Google Translate in the link', () => {
-		expect(googleTranslateUrl('1 両 = 1 圓', 'ja', 'en')).toBe(
-			'https://translate.google.com/?sl=ja&tl=en&text=1%20%E4%B8%A1%20%3D%201%20%E5%9C%93&op=translate'
-		);
 	});
 	it('says the browser can’t when it has no Translator', async () => {
 		expect(await browserCan('fr', 'en')).toBe('none');

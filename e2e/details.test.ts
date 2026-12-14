@@ -263,15 +263,16 @@ test('a browser that must download its model translates when asked', async ({ pa
 	await expect(first.locator('p.translation')).toHaveText('EN: Les Mérovingiens con');
 });
 
-test('without a translator, a passage links to Google Translate', async ({ page }) => {
+test('without a translator, a passage opens alone on a page in its language', async ({ page }) => {
 	await page.addInitScript(() => delete (globalThis as Record<string, unknown>).Translator);
 	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
 	const link = dialog
 		.locator('section.history blockquote')
 		.first()
-		.getByRole('link', { name: 'Translate from French in Google Translate' });
-	await expect(link).toHaveAttribute(
-		'href',
-		/^https:\/\/translate\.google\.com\/\?sl=fr&tl=en&text=Les%20M/
-	);
+		.getByRole('link', { name: 'Translate from French' });
+	await expect(link).toHaveAttribute('href', /quotes\/X-XMS-1\.html$/);
+	const [quote] = await Promise.all([page.waitForEvent('popup'), link.click()]);
+	await expect(quote.locator('html')).toHaveAttribute('lang', 'fr');
+	await expect(quote.locator('blockquote')).toContainText('Les Mérovingiens continuèrent');
+	await expect(quote.locator('footer')).toHaveAttribute('lang', 'en');
 });

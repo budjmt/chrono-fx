@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { asset } from '$app/paths';
 	import {
 		browserCan,
-		googleTranslateUrl,
 		languageName,
 		needsTranslation,
 		readerLanguage,
@@ -13,14 +13,27 @@
 	 * A passage in its source's own words, with its source. One in another language can be
 	 * translated for the reader on the spot (src/lib/format/translate.ts): by the browser on
 	 * load when it can do so without a download, else when asked, else (and until the browser
-	 * has answered) in Google Translate. The translation is shown as
+	 * has answered) on a page of the passage alone in its language, which the browser offers to
+	 * translate as it would any page (histories.ts, quotePage). The translation is shown as
 	 * the machine's, under the original, and never kept.
 	 */
 	let {
 		text,
 		lang,
+		page,
 		source
-	}: { text: string; lang?: string; source: { citation: string; url: string } } = $props();
+	}: {
+		text: string;
+		lang?: string;
+		page?: string;
+		source: { citation: string; url: string };
+	} = $props();
+
+	/** The single-file build can't open files beside it: it opens the live site's. */
+	const pageUrl = (path: string) =>
+		import.meta.env.MODE === 'file'
+			? `${__LIVE_SITE__}/${path}`
+			: asset(path as Parameters<typeof asset>[0]);
 
 	let reader = $state('en');
 	let can = $state<'ready' | 'download' | 'none' | undefined>();
@@ -64,14 +77,10 @@
 						{working ? 'Translating…' : `Translate from ${languageName(lang, reader)}`}
 					</button>
 					{#if failed}Your browser could not translate it.{/if}
-				{:else}
-					<!-- Until the browser says it can translate, and when it can't. -->
-					<a
-						href={googleTranslateUrl(text, lang, reader)}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Translate from {languageName(lang, reader)} in Google Translate
+				{:else if page}
+					<!-- Until the browser says it can translate here, and when it can't. -->
+					<a href={pageUrl(page)} target="_blank" rel="noopener">
+						Translate from {languageName(lang, reader)}
 					</a>
 				{/if}
 			</span>

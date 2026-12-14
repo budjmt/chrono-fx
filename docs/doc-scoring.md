@@ -44,7 +44,9 @@ the app.
 Where no article covers the currency itself (the Merovingian solidus has only the tremissis's),
 its details quote its sources instead (`sources/histories.ts`), before the article: passages
 in the source's own words and language, each with its source and page, checked against the
-source by `pnpm data:citations`. No text is written for the app. The passages count as an
+source by `pnpm data:citations`. No text is written for the app. A passage not in English is also
+written alone to a page in its language (`static/quotes/`), which the reader's browser offers to
+translate. The passages count as an
 article about the currency. Points that need other data (a symbol, a picture, a lineage link, price data) are
 improved where the data is gathered; the report lists what each page still lacks.
 

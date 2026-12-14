@@ -5,7 +5,7 @@
  *
  * Run after build-catalog: `pnpm data:details`.
  */
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Catalog, Details, Summary } from '../../src/lib/domain/types.js';
@@ -20,7 +20,7 @@ import {
 import { subunitsByCurrency } from './subunits.js';
 import { denominationsByCurrency } from './denominations.js';
 import { notesByCurrency } from './sources/notes.js';
-import { historiesByCurrency } from './sources/histories.js';
+import { historiesByCurrency, QUOTE_DIR, quotePages } from './sources/histories.js';
 import { unusedByCurrency } from './sources/unused.js';
 import { writeDataFile } from './write.js';
 
@@ -243,4 +243,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 		`${changed ? 'Wrote' : 'Unchanged:'} ${Object.keys(details.articles).length} articles ` +
 			`(${(json.length / 1024).toFixed(0)} KB) → static/data/core/details.json`
 	);
+	// The passages not in English, each on a page in its language (histories.ts), and no others.
+	const pages = quotePages();
+	const dir = resolve(root, 'static', QUOTE_DIR);
+	mkdirSync(dir, { recursive: true });
+	for (const f of readdirSync(dir)) if (!pages.has(`${QUOTE_DIR}/${f}`)) rmSync(resolve(dir, f));
+	for (const [path, html] of pages) writeFileSync(resolve(root, 'static', path), html);
+	console.log(`Wrote ${pages.size} passage pages → static/${QUOTE_DIR}/`);
 }
