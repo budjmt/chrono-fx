@@ -635,6 +635,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XDH': ['SY', 'IQ', 'EG', 'IR', 'SA', 'ES', 'TN', 'MA'],
 	'X-RUM': ['RU'],
 	'X-ESM': ['ES'],
+	'X-INT': ['IN', 'PK', 'BD'], // the Delhi Sultanate
 	'X-XPD': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, Persia at its heart
 	'X-XSN': ['IR', 'IQ'], // the Sasanian empire
 	'X-XFF': ['IT'], // Florence

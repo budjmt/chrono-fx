@@ -2129,6 +2129,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/recordsofcoinage01cochuoft'
 		}
 	},
+	'wiki-tanka': {
+		id: 'wiki-tanka',
+		name: 'Wikipedia — History of the taka (the Delhi Sultanate’s silver tanka of 11.2 g)',
+		url: 'https://en.wikipedia.org/wiki/History_of_the_taka',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'History of the taka',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/History_of_the_taka',
+			retrieved: '2026-12-14'
+		}
+	},
 	'shaw-1895': {
 		id: 'shaw-1895',
 		name: 'Shaw, The History of Currency, 1252 to 1894 (1895): the Castilian maravedí’s silver, p. 321',

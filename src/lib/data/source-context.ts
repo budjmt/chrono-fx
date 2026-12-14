@@ -366,6 +366,12 @@ export const CONTEXT: Record<
 		context:
 			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
 	},
+	'wiki-tanka': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Delhi Sultanate’s silver tanka, 1210–1539: one tola of 96 rattis (11.2 g), all silver, from Iltutmish’s reform (C). After Muhammad bin Tughluq’s token coinage of about 1330–1332 the same weight is assumed (D).'
+	},
 	'shaw-1895': {
 		group: 'fx',
 		tier: 'C',

@@ -241,6 +241,20 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
+		id: 'X-INT',
+		name: 'Delhi Sultanate tanka',
+		aliases: ['tanka', 'taka', 'tangka', 'Delhi Sultanate', 'Sultanate of Delhi', 'jital', 'India'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// From Iltutmish (r. 1210–1235) to Sher Shah's rupee (1540).
+		validFrom: 1210,
+		validTo: 1539,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'History of the taka'
+	},
+	{
 		id: 'X-ESM',
 		name: 'Castilian maravedí',
 		aliases: [
@@ -4946,6 +4960,39 @@ const DARIC_CITES = [
 ];
 const DARIC_RATIO = (20 * 5.5) / 8.4;
 /**
+ * The Delhi Sultanate's silver tanka (R-024, 2026-12-14): one tola of 96 rattis, 11.2 g, made up of
+ * 48 jitals each holding 2 rattis of silver, so 96 rattis of silver in all: taken as fine (derived).
+ * Iltutmish's standard (C); held after Muhammad bin Tughluq's token coinage at D, the article giving
+ * no later weights. 1330–1332, the copper and brass token tankas, are left out.
+ */
+const TANKA = wiki('History of the taka', [
+	'Sultan Shams al-Din Iltutmish (r. 1210–1235) established the currency of the Delhi Sultanate',
+	'The basic units were the silver tanka having the weight of one tola of 96 rattis (11.2 grams).',
+	'The tanka was made up of 48 billon jitals containing 2 rattis of silver'
+]);
+const TANKA_TOKEN = wiki('History of the taka', [
+	"Tughluq's tanka was minted in copper and brass.",
+	'Over time, the tanka was minted in silver.'
+]);
+const TANKA_STANDARDS: Standard[] = [
+	{
+		years: [1210, 1329],
+		grams: 11.2,
+		tier: 'C',
+		how: 'Iltutmish’s silver tanka of one tola (96 rattis, 11.2 g), worth 48 jitals of 2 rattis of silver each: 96 rattis of silver, so fine (derived).',
+		cites: [TANKA],
+		source: 'wiki-tanka'
+	},
+	{
+		years: [1333, 1539],
+		grams: 11.2,
+		tier: 'D',
+		how: 'After Muhammad bin Tughluq’s copper and brass token tankas (about 1330–1332), the tanka was minted in silver again; its tola weight is assumed to have held, no later figure being given.',
+		cites: [TANKA, TANKA_TOKEN],
+		source: 'wiki-tanka'
+	}
+];
+/**
  * The Castilian maravedí, 1312–1496 (R-024, 2026-12-14), from Shaw's table of its silver (1895,
  * p. 321, read from the page image): maravedís to the Cologne mark of fine silver, and the grains
  * of fine silver in each. The two columns imply a mark of about 217.7 g, against the Cologne mark's
@@ -5282,6 +5329,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XPD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DARIC_STANDARDS) },
 	{ id: 'X-RUM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUSCOVY_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
+	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
@@ -5455,6 +5503,7 @@ export const ANCIENT_CITES = [
 		...DARIC_STANDARDS,
 		...MUSCOVY_STANDARDS,
 		...MARAVEDI_STANDARDS,
+		...TANKA_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,

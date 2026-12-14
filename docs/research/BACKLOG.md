@@ -1354,7 +1354,12 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   2025-12-20) gives only the first standard, "between 3.5 and 3.7 g with a fineness of 933/1000", and shows the
   later debasement in a chart without figures. Shaw's table "Movements of silver in Germany, 1300–1500, as illustrated
   by the groschen" (1895, p. 30) mixes Bohemian (1296, 1309), Meissen and unnamed mints, so it can't stand for Prague's
-  coin alone. Needs a Czech numismatic source (the Czech article "Pražský groš" was rate-limited on 2026-12-14).
+  coin alone. Needs a Czech numismatic source. Czech Wikipedia gives only the two ends (3.5–3.7 g at 933, falling to
+  2.4 g at 562), undated; German Wikipedia gives no weights.
+- 2026-12-14: the Delhi Sultanate tanka (`X-INT`, 1210–1539) added: one tola of 96 rattis (11.2 g) of silver, from
+  Iltutmish (Wikipedia, "History of the taka"), C to 1329; Muhammad bin Tughluq's copper token tankas (about 1330–32)
+  left out; the same weight assumed after, D. Still open: later sultans' weights and fineness, and a link to Sher
+  Shah's rupee of 1540.
   <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices
