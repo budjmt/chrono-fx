@@ -151,7 +151,7 @@
 	tabindex="-1"
 >
 	<div class="head">
-		<CurrencyIcon currency={c} size="2rem" labelled />
+		<CurrencyIcon currency={c} size="2rem" labelled view="button" />
 		<div class="ids">
 			<span
 				class="code"

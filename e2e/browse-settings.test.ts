@@ -109,7 +109,7 @@ test.describe('browse dialog (S4–S5)', () => {
 
 		// An issuer filters to that country's currencies.
 		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('mark');
-		await dem.getByRole('button', { name: 'Germany' }).click();
+		await dem.getByRole('button', { name: 'Germany', exact: true }).click();
 		await expect(dialog.getByLabel('Country')).toHaveValue('DE');
 		await expect(dialog.getByRole('article', { name: 'Japanese Yen' })).toHaveCount(0);
 

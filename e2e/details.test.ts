@@ -350,3 +350,41 @@ test('a quotation’s lines, its source’s too, end where the article’s below
 		if (box) expect(box.x + box.width).toBeLessThanOrEqual(right + 1);
 	}
 });
+
+test('every currency icon opens its pictures large', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	const gallery = page.getByRole('dialog', { name: 'Pictures' });
+	const close = () => gallery.getByRole('button', { name: /^Close/ }).click();
+
+	// The converter's chosen currency: its icon, not its picker.
+	const trigger = page.getByRole('button', { name: /Target currency/ });
+	const before = await trigger.textContent();
+	await trigger.locator('.icon.view').click();
+	await expect(gallery).toBeVisible();
+	await expect(page.getByRole('listbox', { name: 'Target currency' })).toHaveCount(0);
+	await close();
+	await expect(gallery).toBeHidden();
+
+	// A currency in the picker's list: shown, not chosen.
+	await trigger.click();
+	await page.getByRole('combobox', { name: 'Search currencies' }).fill('RUB');
+	const row = page.getByRole('option', { name: /Russian Ruble/ }).first();
+	await row.locator('.icon.view').click();
+	await expect(gallery).toHaveAccessibleName(/Russian Ruble/);
+	await close();
+	await expect(trigger).toHaveText(before!);
+
+	// A card in the browser.
+	await page.keyboard.press('Escape');
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	await dialog.getByRole('searchbox').fill('RUB');
+	await dialog
+		.getByRole('button', { name: /^View larger: / })
+		.first()
+		.click();
+	await expect(gallery).toHaveAccessibleName(/Russian Ruble/);
+	await close();
+	await expect(dialog).toBeVisible();
+});

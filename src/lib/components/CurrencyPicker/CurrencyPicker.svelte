@@ -351,6 +351,7 @@
 				currency={shownCode === selected && year === undefined
 					? selected
 					: { ...selected, symbol: currencySymbol(shownCode, year), sign: undefined }}
+				view="inside"
 			/>
 			<span class="trigger-text" id="{id}-value">
 				<span
@@ -441,7 +442,7 @@
 							onclick={() => choose(c)}
 							onmousemove={() => (active = n)}
 						>
-							<CurrencyIcon currency={c} size="1.75rem" />
+							<CurrencyIcon currency={c} size="1.75rem" view="inside" />
 							<span
 								class="code"
 								class:non-iso={!isIsoCode(c)}

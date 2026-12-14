@@ -92,6 +92,7 @@
 	import CurrencyLink from '#lib/components/primitives/CurrencyLink.svelte';
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
 	import { CurrencyNames } from '#lib/format/currency-links.js';
+	import { lightbox } from '#lib/stores/lightbox.svelte.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -518,20 +519,26 @@
 	let dialogs = $state<{
 		Browser: typeof import('#lib/components/CurrencyBrowser/CurrencyBrowser.svelte').default;
 		Settings: typeof import('#lib/components/Settings/Settings.svelte').default;
+		Gallery: typeof import('#lib/components/CurrencyBrowser/IconGallery.svelte').default;
 	}>();
 	let dialogsLoading: Promise<void> | undefined;
 	function loadDialogs(): Promise<void> {
 		dialogsLoading ??= Promise.all([
 			import('#lib/components/CurrencyBrowser/CurrencyBrowser.svelte'),
-			import('#lib/components/Settings/Settings.svelte')
-		]).then(([b, st]) => {
-			dialogs = { Browser: b.default, Settings: st.default };
+			import('#lib/components/Settings/Settings.svelte'),
+			import('#lib/components/CurrencyBrowser/IconGallery.svelte')
+		]).then(([b, st, g]) => {
+			dialogs = { Browser: b.default, Settings: st.default, Gallery: g.default };
 		});
 		return dialogsLoading;
 	}
 	onMount(() => {
 		const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
 		idle(() => void loadDialogs());
+	});
+	// Any currency's icon opens its pictures large, maybe before the dialogs have loaded.
+	$effect(() => {
+		if (lightbox.open) void loadDialogs();
 	});
 
 	let browseOpen = $state(false);
@@ -1186,6 +1193,12 @@
 				session.wantHistory = true;
 			}}
 			onretrydetails={() => session.loadDetails()}
+		/>{/if}
+	{#if dialogs && lightbox.currency}<dialogs.Gallery
+			bind:open={lightbox.open}
+			bind:index={lightbox.index}
+			currency={lightbox.currency}
+			credits={data.catalog.imageCredits ?? []}
 		/>{/if}
 	{#if dialogs}<dialogs.Settings
 			bind:open={settingsOpen}

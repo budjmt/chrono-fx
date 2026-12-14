@@ -24,7 +24,7 @@
 	import { CONTEXT } from '#lib/data/source-context.js';
 	import type { Side } from '#lib/stores/converter.svelte.js';
 	import { codesOverTime, KIND_LABELS, REGION_LABELS, yearsInUse } from './CurrencyCard.svelte';
-	import IconGallery from './IconGallery.svelte';
+	import { showPictures } from '#lib/stores/lightbox.svelte.js';
 	import PictureViewer from './PictureViewer.svelte';
 	import UseButtons from './UseButtons.svelte';
 	import QuotedPassage from './QuotedPassage.svelte';
@@ -146,20 +146,13 @@
 		c.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(c.wiki.replaceAll(' ', '_'))}` : ''
 	);
 	const ratio = (n: number) => n.toLocaleString(locale, { maximumSignificantDigits: 12 });
-	let gallery = $state(false);
-	let galleryIndex = $state(0);
 	/** The picture shown large inline, when there are several. */
 	let inlineIndex = $state(0);
 	// Another currency's details start at its primary picture.
 	$effect.pre(() => {
 		void c.id;
 		inlineIndex = 0;
-		galleryIndex = 0;
 	});
-	function openGallery(i: number) {
-		galleryIndex = i;
-		gallery = true;
-	}
 	const COVERS_OTHERS = ' The article covers this currency among others.';
 	const linkRef = (l: LineageLink): Reference | undefined =>
 		refFor({ name: l.citation, url: l.url ?? '', ref: l.ref });
@@ -220,13 +213,13 @@
 		</div>
 
 		<header>
-			{#if c.icon && pictures.length === 1}
+			{#if c.icon}
 				<button
 					type="button"
 					class="picture"
 					aria-label="View larger: {c.icon.alt}"
 					title="View larger"
-					onclick={() => openGallery(0)}
+					onclick={() => showPictures(c)}
 				>
 					<CurrencyIcon currency={c} size="3rem" />
 					<svg class="zoom" viewBox="0 0 16 16" aria-hidden="true">
@@ -234,16 +227,7 @@
 					</svg>
 				</button>
 			{:else}
-				<!-- Several pictures: shown large below, with the rest of the gallery. -->
 				<CurrencyIcon currency={c} size="3rem" labelled />
-			{/if}
-			{#if pictures.length}
-				<IconGallery
-					bind:open={gallery}
-					bind:index={galleryIndex}
-					currency={c}
-					credits={imageCredits}
-				/>
 			{/if}
 			<div class="title">
 				<p class="ids">
@@ -290,7 +274,7 @@
 					currency={c}
 					credits={imageCredits}
 					bind:index={inlineIndex}
-					onopen={() => openGallery(inlineIndex)}
+					onopen={() => showPictures(c, inlineIndex)}
 				/>
 			</section>
 		{/if}
