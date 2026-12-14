@@ -111,7 +111,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-071](#r-071) | Named multiples: guineas, louis d'or, minae                                      | P2  | done       | Claude Code |                                              |
 | [R-072](#r-072) | The guinea's missing years, and the Irish guinea                                 | P3  | open       |             |                                              |
 | [R-073](#r-073) | The louis d'or and écu: 1703–1725, and 1726                                      | P2  | done       |             |                                              |
-| [R-074](#r-074) | Older sub-unit systems                                                           | P2  | open       |             |                                              |
+| [R-074](#r-074) | Older sub-unit systems                                                           | P2  | done       |             |                                              |
 | [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | open       |             |                                              |
 | [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | open       |             |                                              |
 | [R-077](#r-077) | Medieval rates against Spufford's quotations: florin, ducat and lira gaps        | P2  | open       |             |                                              |
@@ -1943,6 +1943,9 @@ P2 · Suited to: Deep Research · Origin: R-071
 ### R-074 · Older sub-unit systems
 
 P2 · Suited to: Codex · Origin: R-071 (the user's question of 2026-12-10)
+
+**Done 2026-12-14 by Claude Code** (commits `R-074: …`, last 0346810): every system the question named is in
+`PRE_DECIMAL` or, where a currency had two reckonings at once, in its named multiples.
 
 - **Question:** Cited subdivisions, with their dates, for the older currencies that weren't decimal. The app can
   read only four systems now (£sd, piastres, annas, ryō); these need quotes before the sub-unit code is made
