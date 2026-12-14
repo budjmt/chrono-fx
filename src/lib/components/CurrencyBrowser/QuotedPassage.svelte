@@ -91,7 +91,10 @@
 </blockquote>
 
 <style>
+	/* In the article's font, so a measure in ch (CurrencyDetail) is the article's. */
 	.excerpt {
+		font-family: var(--serif);
+		font-size: 1.02rem;
 		margin: 0 0 0.75rem;
 		padding-left: 0.8rem;
 		border-left: 3px solid var(--border);
@@ -111,6 +114,7 @@
 		flex-wrap: wrap;
 		gap: 0.2rem 0.8rem;
 		overflow-wrap: anywhere;
+		font-family: var(--font);
 		font-size: 0.78rem;
 		color: var(--text-muted);
 	}

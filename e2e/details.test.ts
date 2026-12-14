@@ -329,10 +329,19 @@ test('the quotation page shows what it is given as text, and links only to the w
 	await expect(page.locator('#source a')).toHaveCount(0);
 });
 
-test('a quotation’s lines end where the article’s below it do', async ({ page }) => {
+test('a quotation’s lines, its source’s too, end where the article’s below it do', async ({
+	page
+}) => {
 	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
 	const history = dialog.locator('section.history');
-	const quote = (await history.locator('blockquote p').first().boundingBox())!;
 	const article = (await history.locator(':scope > p').first().boundingBox())!;
-	expect(Math.abs(quote.x + quote.width - (article.x + article.width))).toBeLessThan(2);
+	const right = article.x + article.width;
+	const quote = history.locator('blockquote').first();
+	const text = (await quote.locator('p').first().boundingBox())!;
+	expect(Math.abs(text.x + text.width - right)).toBeLessThan(2);
+	// Its source and translate line wraps inside the same edge.
+	for (const link of await quote.locator('footer a').all()) {
+		const box = await link.boundingBox();
+		if (box) expect(box.x + box.width).toBeLessThanOrEqual(right + 1);
+	}
 });
