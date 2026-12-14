@@ -929,6 +929,13 @@ export const BOOKS = {
 	},
 	// One PDF of Laiou (ed.), The Economic History of Byzantium (archive.org, CC BY-NC-ND): plates
 	// between the chapters shift its page numbers, so a key per chapter.
+	'blet-lemarquand-2010': {
+		citation:
+			'Blet-Lemarquand, M., Bompaire, M., & Morrisson, C. (2010). Platine et plomb dans les monnaies d’or mérovingiennes : nouvelles perspectives analytiques. Revue numismatique, 166, 175–198',
+		url: 'https://www.persee.fr/doc/numi_0484-8942_2010_num_6_166_2934',
+		file: '.cache/books/blet-lemarquand-2010.pdf',
+		offset: -172
+	},
 	'grierson-doc3-1973': {
 		citation:
 			'Grierson, P. (1973). Catalogue of the Byzantine Coins in the Dumbarton Oaks Collection and in the Whittemore Collection, vol. 3: Leo III to Nicephorus III, 717–1081, part 1. Washington: Dumbarton Oaks',

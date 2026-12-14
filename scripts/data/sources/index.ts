@@ -727,6 +727,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://dipot.ulb.ac.be/dspace/bitstream/2013/220435/4/RBN2015.pdf'
 		}
 	},
+	'blet-lemarquand-2010': {
+		id: 'blet-lemarquand-2010',
+		name: 'Blet-Lemarquand, Bompaire and Morrisson, “Platine et plomb dans les monnaies d’or mérovingiennes” (2010): Merovingian gold by reign',
+		url: 'https://www.persee.fr/doc/numi_0484-8942_2010_num_6_166_2934',
+		license: 'Persée, free access; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Blet-Lemarquand, M., Bompaire, M., & Morrisson, C.',
+			date: '2010',
+			title:
+				'Platine et plomb dans les monnaies d’or mérovingiennes : nouvelles perspectives analytiques',
+			container: 'Revue numismatique',
+			detail: '166, pp. 175–198',
+			url: 'https://www.persee.fr/doc/numi_0484-8942_2010_num_6_166_2934'
+		}
+	},
 	'grierson-doc3-1973': {
 		id: 'grierson-doc3-1973',
 		name: 'Grierson, Dumbarton Oaks Catalogue of Byzantine Coins, vol. 3 (1973): the histamenon’s fineness, 913–1081',

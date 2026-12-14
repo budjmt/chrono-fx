@@ -630,6 +630,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XAR': ['GR'], // Athens
 	'X-XEP': ['GB'], // England
 	'X-XFD': ['FR', 'DE'], // Francia, at its heart
+	'X-XMS': ['FR', 'DE'], // Merovingian Francia
 	'X-XFF': ['IT'], // Florence
 	'X-XFL': ['IT'],
 	'X-XLT': ['FR'], // the kingdom of France

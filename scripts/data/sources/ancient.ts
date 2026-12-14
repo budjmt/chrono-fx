@@ -63,6 +63,28 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Solidus (coin)'
 	},
 	{
+		id: 'X-XMS',
+		name: 'Merovingian solidus',
+		aliases: [
+			'Merovingian gold',
+			'Frankish solidus',
+			'sou',
+			'Merovingian tremissis',
+			'triens',
+			'Francia',
+			'Merovingian'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Gold struck in Francia from the coins in the emperors' names to the end of gold striking,
+		// about 675 (Blet-Lemarquand, Bompaire and Morrisson 2010, p. 179); the tremissis, a third.
+		validFrom: 575,
+		validTo: 675,
+		kind: 'national',
+		metal: 'XAU'
+	},
+	{
 		id: 'X-XFD',
 		name: 'Frankish denier',
 		aliases: [
@@ -3393,6 +3415,96 @@ const HYPERPYRON_STANDARDS: Standard[] = [
 ];
 
 /**
+ * Merovingian gold (R-050, the user's choice of 2026-12-13): the solidus at the mean weight of the
+ * royal solidi in Blet-Lemarquand, Bompaire and Morrisson's Table 1 (3.67 g, 3.14 to 3.96 g,
+ * derived), times the gold of each reign's coins from Provence (Kent's figures, which their own
+ * assays confirm), cross-checked against the hoards' medians.
+ */
+const MERO = (page: number, quote: string | string[]) => book('blet-lemarquand-2010', page, quote);
+const MERO_GRAMS = 3.67;
+const MERO_TABLE = MERO(182, 'Tableau 1 - Résultats d’analyse par activation protonique (AP)');
+const merovingian = (
+	years: [Year, Year],
+	gold: number,
+	range: [number, number],
+	tier: Tier,
+	how: string,
+	cites: Citation[]
+): Standard => ({
+	years,
+	grams: MERO_GRAMS * gold,
+	low: 3.14 * range[0],
+	high: 3.96 * range[1],
+	tier,
+	how: `${how} In a solidus of about 3.67 g (3.14 to 3.96 g, the mean of the royal solidi assayed, derived): ${(MERO_GRAMS * gold).toFixed(2)} g of gold.`,
+	cites: [...cites, MERO_TABLE],
+	source: 'blet-lemarquand-2010'
+});
+const MEROVINGIAN_STANDARDS: Standard[] = [
+	merovingian(
+		[575, 612],
+		0.95,
+		[0.9, 0.99],
+		'C',
+		'Struck in the emperors’ names: about 95% gold.',
+		[
+			MERO(
+				179,
+				'La fabrication au nom des empereurs byzantins se maintient à un titre élevé, autour de 95 %'
+			)
+		]
+	),
+	merovingian(
+		[613, 628],
+		0.91,
+		[0.9, 0.95],
+		'C',
+		'Clotaire II, in his own name: about 4 points less, 91% gold.',
+		[
+			MERO(179, 'Après 613, au moment où le roi Clotaire II réunifie'),
+			MERO(179, 'On observe un léger décrochage pour Clotaire II (615-629) d’environ 4 %')
+		]
+	),
+	merovingian(
+		[629, 639],
+		0.87,
+		[0.86, 0.9],
+		'C',
+		'Dagobert: 4 points less again, 87% gold (85% in the Sutton Hoo hoard, about 625; 80% at Nietap, about 630–635).',
+		[
+			MERO(
+				179,
+				'à nouveau une légère baisse (encore 4 %) pour les émissions de Dagobert (629-639)'
+			),
+			MERO(177, 'Elles sont autour de 85 % à Sutton Hoo'),
+			MERO(179, 'de 80 % à Nietap, vers 630-635')
+		]
+	),
+	merovingian(
+		[640, 656],
+		0.47,
+		[0.32, 0.62],
+		'D',
+		'After about 640 the gold fell fast and varied from coin to coin: Sigebert III’s eight solidi assayed average 47% (32% to 57%, derived); the Crondall hoard, about 650, 62%.',
+		[
+			MERO(181, 'Autour de 640, le monnayage ferait le grand écart'),
+			MERO(179, 'de 62 % à Crondall, daté vers 650')
+		]
+	),
+	merovingian(
+		[657, 675],
+		0.385,
+		[0.31, 0.63],
+		'D',
+		'To the end of gold striking, about 675: 38% to 39% in the Séviac hoard of shortly before 670 (13% to 80%); the royal solidi assayed, 31% to 63%.',
+		[
+			MERO(179, 'moyenne et médiane se situent autour de 38-39%'),
+			MERO(179, 'jusqu’à l’arrêt des frappes d’or vers 675')
+		]
+	)
+];
+
+/**
  * The stavraton (R-050, 2026-12-13): Byzantium's silver coin from about 1367, worth half the
  * debased hyperpyron, by DOC 5's weights and assays. None for 1449–53 (a fineness, no weight).
  */
@@ -3978,6 +4090,7 @@ const GOLD_IN_SILVER: {
 export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
+	{ id: 'X-XMS', hub: 'XAU', reach: REACH, anchors: anchorsOf(MEROVINGIAN_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
 	{ id: 'X-XEP', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
 	{ id: 'X-XLT', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
@@ -4107,6 +4220,7 @@ export const ANCIENT_CITES = [
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,
 		...STAVRATON_STANDARDS,
+		...MEROVINGIAN_STANDARDS,
 		...EARLY_VENLIRA,
 		...VENLIRA_STANDARDS,
 		...FLORIN_STANDARDS,

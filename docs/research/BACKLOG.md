@@ -1398,8 +1398,12 @@ and Byzantine gold wages.
     shown only).
   - The wage of 10 coins a year carried into the hyperpyron, 1092–1300, D. Through gold it also reaches other
     money of those years: a pound of 1300 now has a wage (the Byzantine one), D.
-  - Still open: Merovingian gold, waiting for Blet-Lemarquand, Bompaire and Morrisson (2010), whose Persée PDF
-    sits behind a captcha (the user is to download it); stavraton weights for 1449–53; DOC 4 for Nicaea.
+  - Merovingian gold, from Blet-Lemarquand, Bompaire and Morrisson (2010; the user downloaded the PDF): a new
+    currency `X-XMS`, the Merovingian solidus (575–675), with the tremissis as a third (the user's choice, "solidus
+    too"). 3.67 g (Table 1's royal solidi, derived) at 95%, 91% and 87% gold by reign to 639 (C), then 47% and
+    38.5% (D). No link to the Frankish denier: no source found for the solidus in deniers at 675.
+  - Still open: stavraton weights for 1449–53; DOC 4 for Nicaea (open on the Internet Archive); Grierson and
+    Blackburn, _Medieval European Coinage_ 1, for a legal weight of the Merovingian coins.
 
 <a id="r-051"></a>
 

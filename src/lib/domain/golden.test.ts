@@ -1272,6 +1272,18 @@ describe('golden: the solidus (M5)', () => {
 		expect(run(1, 'X-XRS', 1093, 'XAU', 1093, 'cti').ok).toBe(false);
 	});
 
+	it('weighs Merovingian gold by reign, falling after 640 (R-050)', () => {
+		// 3.67 g at 95% in the emperors' names (Blet-Lemarquand et al. 2010, p. 179; Table 1).
+		const early = run(1, 'X-XMS', 600, 'XAU', 600, 'cti');
+		near(amount(early) * OZ, 3.67 * 0.95, 1e-4);
+		expect(early.ok && early.tier).toBe('C');
+		// About 38.5% by the Séviac hoard, D.
+		const late = run(1, 'X-XMS', 670, 'XAU', 670, 'cti');
+		near(amount(late) * OZ, 3.67 * 0.385, 1e-4);
+		expect(late.ok && late.tier).toBe('D');
+		expect(run(1, 'X-XMS', 700, 'XAU', 700, 'cti').ok).toBe(false);
+	});
+
 	it('gives the hyperpyron by its weight and assays, and the stavraton by its silver (R-050)', () => {
 		// After Andronikos II: 3.6 g at 47% (DOC 5, p. 43; Morrisson and Cheynet, Table 2).
 		near(amount(run(1, 'X-XBH', 1320, 'XAU', 1320, 'cti')) * OZ, 3.6 * 0.47, 1e-4);

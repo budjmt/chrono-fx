@@ -486,6 +486,12 @@ export const CONTEXT: Record<
 		context:
 			'The Frankish silver denier from the 670s to 877: each period’s weight (1.35 g for the Merovingian denier, 1.24 g under Pepin, 1.7 g from Charlemagne’s reform of 793/4) times its silver content as assayed in the Bibliothèque nationale’s coins. Rated B for the two reformed coinages, C between, D for the Merovingian deniers (40% to 100% silver) and Charles the Bald’s irregular coins before 864. Also the Capitulary of Frankfurt’s ceiling for wheat in 794, 4 deniers a modius of 40 to 55 litres (no size is agreed), rated D.'
 	},
+	'blet-lemarquand-2010': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Merovingian gold coins’ fineness by reign, from coins struck in Provence in the names of the emperors and then of the kings: about 95% gold to 613, 4 points less under Clotaire II and again under Dagobert, then a fall after about 640 to under half (rated D), with the hoards’ medians as a check. The solidus’s weight is the mean of the royal solidi the authors assayed, 3.67 g.'
+	},
 	'grierson-doc3-1973': {
 		group: 'fx',
 		tier: 'C',

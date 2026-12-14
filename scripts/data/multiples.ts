@@ -892,6 +892,24 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 			]
 		}
 	],
+	// R-050: the Merovingian tremissis (triens), a third of the solidus. The coins themselves
+	// weighed a little less than a third (Blet-Lemarquand et al., Table 1).
+	'X-XMS': [
+		{
+			name: 'tremissis',
+			plural: 'tremisses',
+			also: ['triens', 'trientes', 'tiers de sou'],
+			values: always(
+				1 / 3,
+				'B',
+				'a third of a solidus',
+				wiki('Tremissis', [
+					'Its name, meaning "a third of a unit", formed by analogy with semissis (half of a unit), indicated its value relative to the solidus.',
+					'In French historiography the term tiers (third) or tiers de sou (third of a solidus) is often used.'
+				])
+			)
+		}
+	],
 	'X-XRD': [
 		{
 			name: 'sestertius',

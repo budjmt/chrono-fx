@@ -215,7 +215,11 @@ denarius_, so the names carry through even where no legal ratio does.
       for 913–1033 (C), and each reign's assay average from 1034 (Morrisson's Table 5; DOC 3 for 1056–58), so the
       gaps 1034–41 and 1056–58 are points now. Through gold's price in silver it
       buys wheat as Harper's prices in gold say (3–5 hl, about 10–12 artabai, 350–600).
-- [ ] **Merovingian gold** (solidus and tremissis, 5th–7th century), which leads to the silver denier.
+- [x] **Merovingian gold** (solidus and tremissis, 5th–7th century), which leads to the silver denier. Done
+      2026-12-13 (R-050, `X-XMS`, 575–675): a solidus of 3.67 g (the mean of the royal solidi in Blet-Lemarquand,
+      Bompaire and Morrisson 2010, Table 1, derived) at each reign's gold: 95% in the emperors' names, 91% under
+      Clotaire II, 87% under Dagobert (C), then 47% for 640–656 and 38.5% to 675 (D). The tremissis is a third
+      (Wikipedia). No link to the denier: no source gives the solidus in deniers at 675.
 - [x] **Prices:** done 2026-12-06 from Morrisson and Cheynet, "Prices and wages in the Byzantine world"
       (_Economic History of Byzantium_, 2002, CC BY-NC-ND; `m5/byzantine-gold.md`). Wheat at 1⁄12 nomisma a modios of
       17.084 l, 800–1070, C; a modest wage of 10 nomismata a year over their 250 working days, 550–1092, D. Both are
