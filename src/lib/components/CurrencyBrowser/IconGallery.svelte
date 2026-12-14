@@ -31,7 +31,7 @@
 	let failed = $state(false);
 
 	$effect(() => {
-		if (open) loadFlags(images, credits);
+		if (open) loadFlags(images);
 	});
 	const at = $derived(Math.min(index, images.length - 1));
 	function step(by: number) {

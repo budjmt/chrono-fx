@@ -36,7 +36,12 @@ const dataVersions = Object.fromEntries(
 export default defineConfig(({ mode }) => {
 	const file = mode === 'file';
 	return {
-		define: { __DATA_VERSIONS__: JSON.stringify(dataVersions) },
+		define: {
+			__DATA_VERSIONS__: JSON.stringify(dataVersions),
+			// The deployed site (README), from which the single-file build shows the stored copies
+			// of pictures from outside Commons: inlined, their 12 MB would triple the file.
+			__LIVE_SITE__: JSON.stringify(process.env.LIVE_SITE ?? 'https://budjmt.github.io/chrono-fx')
+		},
 		plugins: [
 			sveltekit({
 				adapter: adapter({

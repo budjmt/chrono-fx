@@ -96,7 +96,7 @@ whose site refuses automated requests, so that picture's licence could not be ch
 `OUTSIDE_FILES` in `scripts/data/overrides.ts` holds museums' own photos, for
 currencies that Commons has nothing usable for. A curated entry names one by its key. The build
 checks the licence as it checks a Commons file's, renders the icon from the collection's image, and
-writes a copy at most 2000 pixels on its longer side to `src/lib/assets/pictures/` (removing copies
+writes a copy at most 2000 pixels on its longer side to `static/pictures/` (removing copies
 no longer used), which the gallery shows in place of a Commons thumbnail. The credit names the
 photographer, the collection and the licence. Note in the table below when a licence is for
 non-commercial use only (NC). Record where the licence

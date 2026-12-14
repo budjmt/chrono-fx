@@ -2,6 +2,8 @@
 declare global {
 	/** Content hash of each lazily loaded file under static/data/ (see vite.config.ts). */
 	const __DATA_VERSIONS__: Record<string, string>;
+	/** The deployed site's address, for the single-file build (see vite.config.ts). */
+	const __LIVE_SITE__: string;
 	namespace App {
 		// interface Error {}
 		// interface Locals {}

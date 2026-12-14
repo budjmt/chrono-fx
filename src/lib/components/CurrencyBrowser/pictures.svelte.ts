@@ -1,10 +1,10 @@
+import { asset } from '$app/paths';
 import type { Currency, CurrencyImage, ImageCredit } from '#lib/domain/types.js';
 
 /**
  * Where a currency's pictures (I4) come from at full size: current flags are flag-icons SVGs,
- * each loaded only when shown; pictures from outside Commons are stored copies; the rest are
- * Wikimedia Commons files. The single-file build can't
- * load sibling files, so there a flag is the same flag on Commons (`fallback`), or where Commons
+ * each loaded only when shown; pictures from outside Commons are stored copies (static/pictures);
+ * the rest are Wikimedia Commons files. The single-file build can't load sibling files, so there a flag is the same flag on Commons (`fallback`), or where Commons
  * has none it may show, flag-icons' own inlined (src/lib/assets/flags, written by build-catalog).
  */
 const FLAGS: Record<string, () => Promise<string>> =
@@ -26,16 +26,14 @@ const FLAGS: Record<string, () => Promise<string>> =
 			});
 
 /**
- * Stored copies of pictures from outside Commons (src/lib/assets/pictures, written by
- * build-catalog), each loaded only when shown; the single-file build inlines them.
+ * Where the stored copies of pictures from outside Commons are served (static/pictures, written
+ * by build-catalog). The single-file build can't load files beside it, and inlined they would
+ * triple its size, so it shows them from the live site, as it shows the rest from Commons.
  */
-const LOCAL: Record<string, () => Promise<string>> = import.meta.glob<string>(
-	'/src/lib/assets/pictures/*.webp',
-	{ query: '?url', import: 'default' }
-);
-
-/** Loaded URLs of those copies, by file name. */
-const localUrls = $state<Record<string, string>>({});
+const pictureUrl = (file: string) =>
+	import.meta.env.MODE === 'file'
+		? `${__LIVE_SITE__}/pictures/${file}`
+		: asset(`pictures/${file}` as Parameters<typeof asset>[0]);
 
 /** A Wikimedia Commons file at `width` pixels (Commons scales and caches it). */
 export const commonsImage = (file: string, width: number) =>
@@ -44,12 +42,9 @@ export const commonsImage = (file: string, width: number) =>
 /** Loaded flag-icons URLs, by flag code. */
 const flagUrls = $state<Record<string, string>>({});
 
-/** Start loading the flags among `images`, and the stored copies of pictures from outside Commons. */
-export function loadFlags(images: CurrencyImage[], credits: ImageCredit[] = []) {
+/** Start loading the flags among `images`. */
+export function loadFlags(images: CurrencyImage[]) {
 	for (const i of images) {
-		const local = i.credit !== undefined ? credits[i.credit]?.local : undefined;
-		if (local && !localUrls[local])
-			void LOCAL[`/src/lib/assets/pictures/${local}`]?.().then((u) => (localUrls[local] = u));
 		const code = i.flag;
 		if (!code || flagUrls[code]) continue;
 		void loaderFor(code)?.().then((u) => (flagUrls[code] = u));
@@ -79,7 +74,7 @@ export function pictureSrc(
 	width: number
 ): string | undefined {
 	const credit = pictureCredit(i, credits);
-	if (credit?.local) return localUrls[credit.local];
+	if (credit?.local) return pictureUrl(credit.local);
 	return credit ? commonsImage(credit.file, width) : i.flag ? flagUrls[i.flag] : undefined;
 }
 

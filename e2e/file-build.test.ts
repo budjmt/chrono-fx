@@ -30,6 +30,29 @@ test.describe('single-file build (file://)', () => {
 		expect(errors).toEqual([]);
 	});
 
+	test('shows a stored copy of a picture from outside Commons from the live site', async ({
+		page
+	}) => {
+		await page.goto(pathToFileURL(FILE).href);
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await dialog.getByRole('searchbox').fill('British West Indies');
+		await dialog
+			.getByRole('button', { name: /^Details of British West Indies/ })
+			.first()
+			.click();
+		// Not inlined (it would triple the file): the live site serves the same copy at
+		// /pictures/, as the split build does.
+		const img = dialog.locator('.viewer .large img');
+		await expect(img).toHaveAttribute(
+			'src',
+			/^https:\/\/[^/]+\/chrono-fx\/pictures\/proof-coin-1-cent-british-caribbean-territories-1955[^/]*\.webp$/
+		);
+		const file = decodeURIComponent((await img.getAttribute('src'))!.split('/').pop()!);
+		expect(existsSync(resolve('static/pictures', file))).toBe(true);
+	});
+
 	for (const how of ['a link', 'the last visit'] as const)
 		test(`shows nothing but the conversion of ${how} while it loads`, async ({ page }) => {
 			const url = pathToFileURL(FILE).href;

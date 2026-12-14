@@ -328,7 +328,7 @@ export interface ImageCredit {
 	author?: string;
 	/** The collection it comes from, when that isn't Wikimedia Commons. */
 	via?: string;
-	/** The stored copy shown in its place (src/lib/assets/pictures), for a picture from outside Commons. */
+	/** The stored copy shown in its place (static/pictures), for a picture from outside Commons. */
 	local?: string;
 }
 

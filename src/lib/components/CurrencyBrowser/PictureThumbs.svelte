@@ -23,7 +23,7 @@
 	/** Chosen here, so in view already: the list stays exactly where it is. */
 	let tapped = false;
 
-	$effect(() => loadFlags(images, credits));
+	$effect(() => loadFlags(images));
 
 	// Chosen otherwise (arrows, keys, or before the list was shown): brought into view if it
 	// isn't. By hand, not scrollIntoView, which would also scroll whatever holds the list.

@@ -54,7 +54,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const FLAG_ICONS = resolve(dirname(require.resolve('flag-icons/package.json')), 'flags/4x3');
 export const SPRITE_PATH = resolve(root, 'src/lib/assets/icons.webp');
 /** Copies of pictures from outside Commons, shown in the gallery in their place (OUTSIDE_FILES). */
-export const PICTURES_DIR = resolve(root, 'src/lib/assets/pictures');
+export const PICTURES_DIR = resolve(root, 'static/pictures');
 /** Longest side of those copies (D13). */
 const PICTURE_SIZE = 2000;
 
