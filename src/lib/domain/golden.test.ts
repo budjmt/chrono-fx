@@ -2624,10 +2624,11 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 	it('takes farm workers’ minimum wages from Hansard, 1921–1981 (C)', () => {
 		near(days(1921), 1440 / 559, 1e-5); // 46s 7d a week
 		near(days(1937), 1440 / 397, 1e-5);
+		near(days(1965), 240 / ((202 * 12 * 8) / 45), 1e-5); // £10 2s for 45 hours
 		near(days(1969), 240 / 504, 1e-5); // £11 11s for 44 hours: eight hours, 42s
 		near(days(1981), 240 / 3072, 1e-5); // £64.00 for 40 hours: £12.80 a day
 		expect(run(1, 'GBP', 1937, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'GBP', 1965, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'GBP', 1967, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('takes the farm minimum from ministers’ tables and members, 1982–2007 (C, D)', () => {

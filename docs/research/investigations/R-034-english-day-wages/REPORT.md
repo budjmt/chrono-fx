@@ -188,3 +188,9 @@ the members' £4.12 an hour (1998).
 Register fixes in the same pass: `english-day-wages.csv` rows added on 2026-12-14 had Windows line endings (now
 `\n`, as the rest), and `cash_pence_per_day` is in new pence from 1971 (the 1974, 1981 and 2009 rows had been given
 in old-pence equivalents).
+
+## 2026-12-14 · 1964–65 from a minister's answer (Claude Code)
+
+The same scan for 1961–68 and 1914–20 found one rate: £9 10s for 45 hours to 3 January 1965 and £10 2s from 4
+January 1965 (8 February 1966). Integrated, C. Nothing for 1914–20 but Prothero's proposed 25s floor of 1917, left
+out (m0-data-sources.md, "English day wages, 1964–1965").

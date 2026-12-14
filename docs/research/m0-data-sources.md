@@ -1124,6 +1124,17 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   timing of changes within each year.
 - **Not used:** the 1999 report (Internet Archive lending copy only).
 
+### English day wages, 1964–1965; the 1914–20 and 1962–68 gaps (2026-12-14, R-034)
+
+- **Used:** a minister's written answer (Hansard, 8 February 1966, cc49–50W): "£9 10s. for a standard week of 45
+  hours until 3rd January, 1965, and £10 2s. from 4th January, 1965". Eight hours at the hourly rate, C: 33s 9½d
+  (1964), 35s 11d (1965).
+- **Searched, nothing more:** the agriculture ministers' yearly pages on api.parliament.uk for 1961–68 (Soames,
+  Vane, Scott-Hopkins, Peart, Mackie, Hoy, Cledwyn Hughes) and 1914–20 (Prothero, Griffith-Boscawen, Roberts):
+  answers on earnings and payments in kind, and the 6s rise of February 1967 without the rate. Prothero's 25s of
+  1917 (5 March 1917) is the floor the Corn Production Act was to set, not a rate paid, and is left out.
+  1914–1920, 1962–63 and 1966–68 stay interpolated.
+
 ### English day wages, 1982–1984 (2026-12-14, R-034)
 
 - **Used:** a minister's written answer (Hansard, 4 March 1985, cc388–9W, api.parliament.uk), Table 2: "Statutory

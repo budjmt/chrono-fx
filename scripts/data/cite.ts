@@ -110,6 +110,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://api.parliament.uk/historic-hansard/written-answers/1952/dec/12/workers-wages-and-numbers',
 		html: true
 	},
+	'hansard-1966-02-08': {
+		citation: 'Hansard, HC Deb 8 February 1966 vol 724 cc49–50W',
+		url: 'https://api.parliament.uk/historic-hansard/written_answers/1966/feb/08/agricultural-workers-earnings',
+		text: 'https://api.parliament.uk/historic-hansard/written_answers/1966/feb/08/agricultural-workers-earnings',
+		html: true
+	},
 	'hansard-1969-01-22': {
 		citation: 'Hansard, HC Deb 22 January 1969 vol 776 cc479–81',
 		url: 'https://api.parliament.uk/historic-hansard/commons/1969/jan/22/agricultural-workers-wages',

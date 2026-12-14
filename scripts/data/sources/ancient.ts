@@ -3252,6 +3252,10 @@ const HANSARD_CITES = {
 		'hansard-1952-12-12',
 		'Average minimum wage rate per week for ordinary adult male agricultural workers'
 	),
+	1965: doc(
+		'hansard-1966-02-08',
+		'The statutory minimum wage for this class of worker was £9 10s. for a standard week of 45 hours until 3rd January, 1965, and £10 2s. from 4th January, 1965'
+	),
 	1969: doc(
 		'hansard-1969-01-22',
 		'The current national statutory minimum wage for adult male agricultural workers in England and Wales is £11 11s. for a standard week of 44 hours'
@@ -3308,6 +3312,8 @@ const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSAR
 	[1949, 1116, 0, '1949 (94s from 13 March)', 1935],
 	[1950, 1167, 0, 'June 1950 to May 1951', 1950],
 	[1951, 1260, 0, 'June 1951 to May 1952, provisional', 1950],
+	[1964, 190 * 12, 45, 'until 3 January 1965', 1965],
+	[1965, 202 * 12, 45, 'from 4 January 1965', 1965],
 	[1969, 2772, 44, 'January 1969', 1969],
 	[1974, 5232, 40, 'from 22 January 1974', 1974],
 	[1981, 15360, 40, 'December 1981', 1981],
