@@ -71,7 +71,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | done       | Claude Code |                                              |
 | [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Codex       |                                              |
 | [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | handed-off | Codex       |                                              |
-| [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | open       |             |                                              |
+| [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | done       | Claude Code |                                              |
 | [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | open       |             |                                              |
 | [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | open       |             |                                              |
 | [R-037](#r-037) | Exchange rates before 1790: Spufford, Denzel, Clio silver contents               | P2  | handed-off | Codex       |                                              |
@@ -122,6 +122,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | done       |             |                                              |
 | [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | done       | Claude Code |                                              |
 | [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | open       |             |                                              |
+| [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | open       |             |                                              |
 
 Next free ID: **R-084**.
 
@@ -1046,13 +1047,21 @@ and one account, and the handoff keeps place-specific wages apart from `X-XWG`. 
 vols. IV–V) give `X-XWG` for 1401–1702, C (1693–1702 D, London-weighted), and the user decided to offer "in days
 of work" before 1703 (spec D14). See the [verification, 2026-12-14](investigations/R-034-english-day-wages/REPORT.md).
 **1351–1400** from Rogers vol. I's thatcher, standing in for a labourer (D, integrated 2026-12-14; a labourer's own
-series, e.g. Westminster's accounts 40–46, would replace it: Rogers vols. I–II price no unskilled man by the day). Still open: **1703–1914** (Rogers vol. VII's entries give decade medians to 1793, D: R-083, done;
+series, e.g. Westminster's accounts 40–46, would replace it: Rogers vols. I–II price no unskilled man by the day). Then **1703–1914** (Rogers vol. VII's entries give decade medians to 1793, D: R-083, done;
 Bowley's 1900 farm-wage averages give 1795–1893, C, a sixth of a week, the Board of Trade's index (17th Abstract, 1916) 1894–1913, Bowley's wartime estimates (1921) 1915–1920, statements in Hansard of farm workers' minimum wages 1921–2007 and the Wages Board's reports for 1953–61 and 2009, integrated 2026-12-14; England is covered to 2010. Open: 1985–1997 has no point (interpolated, E; R-084) and 1998–2000 rests on members' speeches; the Board's yearly reports of the 1980s–90s would fill it (the 1999 one is a lending copy), and a scan of ministers' written answers 1982–99 on api.parliament.uk found the rate only for 1982–84).
 
 - **Question:** "In days of work" has English wages only for 1342–50; Clark's and Phelps Brown–Hopkins's series have
   no open licence. Find an openly licensed (or public-domain primary) series of unskilled or building labourers'
   day wages in England for 1351–1914, or enough quotable points.
 - **Acceptance:** S1–S5; the licence of each dataset quoted.
+- **Done 2026-12-14 by Claude Code** (commits `R-034: …` and `R-083: …` of 2026-12-10 to 2026-12-14): every year
+  1351–1914 has a sourced point or lies between two, from public-domain or openly licensed sources with their
+  licences recorded in `scripts/data/sources/index.ts`: Rogers vols. I, IV–V and VII (1351–1793), Bowley 1900
+  (1795–1893), the Board of Trade's 17th Abstract (1894–1913), and beyond the task, Bowley 1921 (1915–20), Hansard
+  and the Wages Board's reports (1921–2009). "In days of work" is offered before 1915 (spec D14). Carried on in
+  [R-084](#r-084) (1962–68 and 1985–97, no rate found in open sources) and [R-085](#r-085) (a labourer's own
+  series for 1351–1400 in place of the thatcher). Not taken up: the St Paul's schedule and Surrey 1780 (Trusler),
+  place-specific wages the handoff keeps apart from `X-XWG`.
 
 <a id="r-035"></a>
 
@@ -2304,6 +2313,21 @@ P3 · Suited to: Codex or Deep Research (sources may need a library) · Origin: 
   2009 one; the 1999 report is a lending copy only); GOV.UK (reports for 2009–13 only); the 2013 impact assessment
   (current rates only). Peers' answers were not searched.
 - **Acceptance:** S1, S2, S3; each rate quoted with its page or column, and the week's hours.
+
+<a id="r-085"></a>
+
+### R-085 · English labourers' own day wages, 1351–1400
+
+P3 · Suited to: Deep Research (licence question for the user) · Origin: R-034, 2026-12-14
+
+- **Gap:** `X-XWG` for 1351–1400 is Rogers' decade average for a thatcher (3½d to 4⅛d, D), standing in for a
+  labourer, as Rogers' vols. I–II price no unskilled man by the day. A thatcher was paid above a labourer (2⅞d
+  against the statute's 1½d in 1341–50).
+- **Question:** an openly licensed or public-domain series, or quotable points, of an unskilled or building
+  labourer's day wage in England for 1351–1400. Leads: Westminster's accounts (Ayers 2020, Table 5b and the
+  accounts 40–46; its licence is unresolved, see the R-034 handoff), Curtler's 3d for 1351–1400, and published
+  fabric rolls in public-domain editions.
+- **Acceptance:** S1–S5; the licence of each source quoted; the figures compared with the thatcher's.
 
 ## Ideas (post-v1)
 
