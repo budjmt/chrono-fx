@@ -5072,7 +5072,39 @@ const REAL_SILVER = 25.561 / 8;
 const REAL_1772 = 24.443 / 8;
 const REAL_1772_LOW = (24.443 * 0.89) / 0.9028 / 8;
 const HUMBOLDT = (quote: string | string[]) => doc('humboldt-1811-3', quote);
+/**
+ * Gibson, The Aztecs Under Spanish Rule (1964), read on the Internet Archive (borrow-only) and
+ * transcribed by hand, 2026-12-14, the passages checked against the page images.
+ */
+const GIBSON_URL = 'https://archive.org/details/aztecsunderspani00gibs';
+const GIBSON = (page: number, quote: string | string[]) =>
+	read(
+		`Gibson, C. (1964). The Aztecs under Spanish rule (Stanford University Press), p. ${page}`,
+		GIBSON_URL,
+		quote
+	);
+const GIBSON_358 = GIBSON(
+	358,
+	'The ratios of cacao beans to reales declined from 200 to 1 and 180 to 1 in the middle sixteenth century to 150 to 1, 100 to 1, and 80 to 1 in the late sixteenth century. Rates of 140 to 1, 120 to 1, 80 to 1, 60 to 1, and 50 to 1 were reported in the seventeenth century and of 80 to 1 at the end of the colonial period.'
+);
+/** A period's range of beans to the real, valued at its geometric middle, D. */
+const cacaoRange = (
+	years: [number, number],
+	most: number,
+	fewest: number,
+	when: string
+): Standard => ({
+	years,
+	grams: REAL_SILVER / Math.sqrt(most * fewest),
+	low: REAL_SILVER / most,
+	high: REAL_SILVER / fewest,
+	tier: 'D',
+	how: `Gibson’s ratios for ${when}: ${fewest} to ${most} beans to the real, valued at their geometric middle, ${Math.sqrt(most * fewest).toFixed(0)} (derived); a real an eighth of the Spanish dollar’s 25.561 g of silver.`,
+	cites: [GIBSON_358],
+	source: 'gibson-1964'
+});
 const CACAO_STANDARDS: Standard[] = [
+	cacaoRange([1540, 1554], 200, 180, 'the middle sixteenth century'),
 	{
 		years: [1555, 1559],
 		grams: REAL_SILVER / 140,
@@ -5090,13 +5122,29 @@ const CACAO_STANDARDS: Standard[] = [
 		],
 		source: 'seeger-1978'
 	},
+	cacaoRange([1575, 1600], 150, 80, 'the late sixteenth century'),
+	cacaoRange([1601, 1609], 140, 50, 'the seventeenth century'),
+	{
+		years: [1610, 1610],
+		grams: REAL_SILVER / 50,
+		tier: 'C',
+		how: 'The Franciscans of Xochimilco took the cofradía’s cacao in 1610 at about 400 beans to the peso of eight reales: 50 to the real (derived).',
+		cites: [
+			GIBSON(
+				128,
+				'In 1610, in an average month, the cofradía received 680 cacao beans and eight and one-half reales in money. This income was paid to the Franciscans of Xochimilco, who accepted cacao beans at a ratio of approximately 400 per peso, with slightly changing rates of exchange from time to time.'
+			)
+		],
+		source: 'gibson-1964'
+	},
+	cacaoRange([1611, 1700], 140, 50, 'the seventeenth century'),
 	{
 		years: [1803, 1804],
 		grams: REAL_1772 / 144,
 		low: REAL_1772_LOW / 144,
 		high: REAL_1772 / 144,
 		tier: 'C',
-		how: `Humboldt, in Mexico in 1803–04: a half real was twelve sous and a sou six beans, so 72 beans to the half real and 144 to the real (derived); a real an eighth of the 1772 dollar’s 24.443 g of silver, so ${(REAL_1772 / 144).toFixed(4)} g a bean (derived).`,
+		how: `Humboldt, in Mexico in 1803–04: a half real was twelve sous and a sou six beans, so 72 beans to the half real and 144 to the real (derived); a real an eighth of the 1772 dollar’s 24.443 g of silver, so ${(REAL_1772 / 144).toFixed(4)} g a bean (derived). Gibson gives 80 to the real at the end of the colonial period.`,
 		cites: [
 			HUMBOLDT([
 				'The cocoa is still made use of as a sort of inferior coin in Mexico',
@@ -5105,7 +5153,8 @@ const CACAO_STANDARDS: Standard[] = [
 			HUMBOLDT('equal to twelve sous'),
 			SPANISH(
 				'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
-			)
+			),
+			GIBSON_358
 		],
 		source: 'humboldt-1811-3'
 	}

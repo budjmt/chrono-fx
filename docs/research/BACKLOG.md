@@ -1384,9 +1384,14 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Then Humboldt's rate for 1803–04 (_Political Essay_, 1811, vol. 3, p. 26: six beans to the sou, twelve sous to the
   half real, so 144 to the real, derived), C; and the counting units (Seeger pp. 171–172): the zontle of 400, the
   xiquipilli of 8,000 (Riva Palacio's 24,000 noted) and the carga of 24,000. Seeger's 1560 rate of 40 is from a Mixtec
-  codex (Berlin, on Yanhuitlán), regional, so not used. Still open: Gibson, _The Aztecs Under Spanish Rule_ (1964),
-  borrow-only on the Internet Archive, for rates between 1560 and 1800; and Pradeau's _Numismatic History of Mexico_,
-  Seeger's source for 1555.
+  codex (Berlin, on Yanhuitlán), regional, so not used. Then Gibson, _The Aztecs Under Spanish Rule_ (1964), borrowed
+  on the Internet Archive and transcribed by the Chrome worker, checked against the page images: p. 358's ratios by
+  period (200 and 180 to the real in the middle sixteenth century; 150, 100, 80 late; 140, 120, 80, 60, 50 in the
+  seventeenth; 80 at the end of the colonial period) as ranges at D, 1540–54, 1575–1600 and 1601–1700, each valued
+  at its geometric middle (the user's choice); and p. 128's 1610 rate at Xochimilco, about 400 to the peso, so 50 to
+  the real, C. Gibson's 80 at the end disagrees with Humboldt's 144, which stays; both are in the note. Still open:
+  Thompson, "Notes on the Use of Cacao in Middle America" (1956), Gibson's source for eighteenth-century prices
+  (pp. 97 ff.), for 1701–1802; and Pradeau's _Numismatic History of Mexico_, Seeger's source for 1555.
   <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices

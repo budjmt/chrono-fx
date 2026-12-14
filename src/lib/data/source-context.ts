@@ -366,6 +366,12 @@ export const CONTEXT: Record<
 		context:
 			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
 	},
+	'gibson-1964': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Mesoamerican cacao, 1540–1700: Gibson’s ratios of beans to the real by period (180–200 in the middle sixteenth century, 80–150 in the late sixteenth, 50–140 in the seventeenth), each valued at its geometric middle; and 50 to the real at Xochimilco in 1610 (400 to the peso).'
+	},
 	'humboldt-1811-3': {
 		group: 'fx',
 		tier: 'C',

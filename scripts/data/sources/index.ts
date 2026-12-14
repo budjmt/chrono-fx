@@ -759,6 +759,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.5287/ora-447rv5zwe'
 		}
 	},
+	'gibson-1964': {
+		id: 'gibson-1964',
+		name: 'Gibson, The Aztecs Under Spanish Rule (1964): cacao beans to the real, 1540–1700',
+		url: 'https://archive.org/details/aztecsunderspani00gibs',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Gibson, C.',
+			date: '1964',
+			title:
+				'The Aztecs Under Spanish Rule: A History of the Indians of the Valley of Mexico, 1519–1810',
+			detail: 'Stanford University Press, pp. 128, 358',
+			url: 'https://archive.org/details/aztecsunderspani00gibs'
+		}
+	},
 	'humboldt-1811-3': {
 		id: 'humboldt-1811-3',
 		name: 'Humboldt, Political Essay on the Kingdom of New Spain, vol. 3 (1811): cacao at six beans to the sou',
