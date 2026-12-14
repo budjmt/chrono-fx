@@ -1128,6 +1128,30 @@ export const FX_PEGS: {
 		cite: wiki('Angolan escudo', 'The angolar was pegged at parity with the Portuguese escudo')
 	},
 	{
+		id: 'X-AOP',
+		to: 'PTE',
+		ratio: 1,
+		years: [1914, 1927],
+		note: 'Derived from a fixed rate. One Angolan escudo was one Portuguese escudo.',
+		cite: wiki('Angolan escudo', 'was equivalent to the Portuguese escudo')
+	},
+	{
+		id: 'X-STE',
+		to: 'PTE',
+		ratio: 1,
+		years: [1914, 1976],
+		note: 'Derived from a fixed rate. One São Tomé escudo was one Portuguese escudo.',
+		cite: wiki('São Tomé and Príncipe escudo', 'It was equivalent to the Portuguese escudo')
+	},
+	{
+		id: 'X-INE',
+		to: 'PTE',
+		ratio: 1,
+		years: [1959, 1960],
+		note: 'Derived from a fixed rate. One Portuguese Indian escudo was one Portuguese escudo.',
+		cite: wiki('Portuguese Indian escudo', 'was equal in value to the Portuguese escudo')
+	},
+	{
 		id: 'X-AOE',
 		to: 'PTE',
 		ratio: 1,

@@ -119,7 +119,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-079](#r-079) | Articles for four currencies without one                                         | P3  | done       |             |                                              |
 | [R-080](#r-080) | When the royal kip and the South Vietnamese piastre began: 1953 or 1955          | P3  | done       |             |                                              |
 | [R-081](#r-081) | The escudos' $: cifrão or one stroke, by currency and era                        | P3  | open       |             |                                              |
-| [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | open       |             |                                              |
+| [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | done       |             |                                              |
 
 Next free ID: **R-083**.
 
@@ -2192,6 +2192,13 @@ P3 · Suited to: Codex · Origin: R-081, 2026-12-14
 - **Question:** each one's dates, the currency it replaced and its successor with the ratios (official texts where
   possible), its sub-units, and exchange rates or a par with the Portuguese escudo for its years.
 - **Acceptance:** S1, S3, S4.
+- **Done 2026-12-14 by Claude Code** (commit `R-082: …`), from each currency's Wikipedia article: `X-AOP`, Angola's
+  escudo of 1914–1928, to the angolar at 1.25 ("Banknotes were exchanged at a rate of 1.25 escudos = 1 angolar");
+  `X-STE`, São Tomé and Príncipe's of 1914–1977, to the dobra at par; `X-INE`, Portuguese India's of 1959–1961 ("The
+  escudo was introduced for accounting purposes on 1 January 1959"; an archived copy of 2025 said 1958), to the
+  Indian rupee at 6 (the rupia was 6 escudos and at par with the rupee: **derived**, C). All at par with the
+  Portuguese escudo (C), in centavos, with the cifrão. Still open: the currencies they replaced (Angola's and São
+  Tomé's réis, the rupia), which the catalog lacks, so none has a predecessor link.
 
 ## Ideas (post-v1)
 

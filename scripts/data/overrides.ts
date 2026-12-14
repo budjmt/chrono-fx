@@ -3701,6 +3701,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		'Angola (1914–1928 and 1958–1977)',
 		'all using the cifrão as decimals separator'
 	]),
+	// R-082.
+	'X-AOP': escudo([
+		'Angola (1914–1928 and 1958–1977)',
+		'all using the cifrão as decimals separator'
+	]),
+	'X-STE': escudo([
+		'São Tomé and Príncipe (1914–1977)',
+		'all using the cifrão as decimals separator'
+	]),
+	'X-INE': escudo(['Portuguese India (1958–1961)', 'all using the cifrão as decimals separator']),
 	ILR: {
 		drawn:
 			'the old shekel’s sign, which was never encoded, for the usual “IS” (after the public-domain reconstruction “Old Sheqel sign.svg” on Wikimedia Commons)',

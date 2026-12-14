@@ -3214,6 +3214,15 @@ describe('golden: changeovers from the Bundesbank’s metadata (R-024, 2026-12-1
 		expect(link('X-ICP', 'X-SVP')).toMatchObject({ ratio: 1, primarySuccessor: true });
 		expect(link('X-BCF', 'ZRZ')).toMatchObject({ primarySuccessor: true });
 	});
+	it('gives the colonial escudos at par with Portugal’s, and six to the rupee in Goa (R-082)', () => {
+		near(amount(run(100, 'X-STE', 1950, 'PTE', 1950, 'cti')), 100, 1e-4);
+		near(amount(run(100, 'X-AOP', 1920, 'PTE', 1920, 'cti')), 100, 1e-4);
+		// The angolar's link: 1.25 escudos of 1914–28 to it.
+		expect(history.lineage.find((l) => l.from === 'X-AOP' && l.to === 'X-AOG')?.ratio).toBe(1.25);
+		expect(run(1, 'X-INE', 1958, 'PTE', 1958, 'cti').ok).toBe(false);
+		near(amount(run(600, 'X-INE', 1960, 'INR', 1960, 'cti')), 100, 1);
+	});
+
 	it('keeps one Indochinese piastre to 1954, and its three successors from 1955 (R-080)', () => {
 		expect(link('X-ICP', 'X-KHL')).toMatchObject({ ratio: 1, date: '1955-01-01' });
 		const rate = (id: string, y: number) => {

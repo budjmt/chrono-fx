@@ -844,6 +844,54 @@ export const OLDER: OlderCurrency[] = [
 			}
 		]
 	},
+	// R-082: the escudos of Portugal's colonies missing from the catalog, all at par with the
+	// Portuguese escudo (curation.ts) and written with the cifrão (NOTATIONS).
+	{
+		id: 'X-AOP',
+		name: 'Angolan escudo (1914–1928)',
+		aliases: ['Portuguese Angola', 'Angola'],
+		issuers: ['AO'],
+		region: 'africa',
+		symbol: '$',
+		years: [1914, 1928],
+		economy: 'AO',
+		cite: wiki(
+			'Angolan escudo',
+			'The escudo was the currency of Angola between 1914 and 1928 and again between 1958 and 1977.'
+		),
+		units: {
+			units: [u(100, 'centavo')],
+			quote: 'It was subdivided into 100 centavos with the macuta worth 5 centavos'
+		},
+		successors: [
+			{
+				to: 'X-AOG',
+				date: '1928',
+				ratio: 1.25,
+				article: 'Angolan escudo',
+				note: 'Banknotes were exchanged at 1.25 escudos to the angolar; centavo coins kept their value.'
+			}
+		]
+	},
+	{
+		id: 'X-STE',
+		name: 'São Tomé and Príncipe escudo',
+		aliases: ['São Tomé', 'Sao Tome', 'Príncipe'],
+		issuers: ['ST'],
+		region: 'africa',
+		symbol: '$',
+		years: [1914, 1977],
+		economy: 'ST',
+		cite: wiki(
+			'São Tomé and Príncipe escudo',
+			'The escudo was the currency of São Tomé and Príncipe between 1914 and 1977.'
+		),
+		units: {
+			units: [u(100, 'centavo')],
+			quote: 'It was equivalent to the Portuguese escudo and subdivided into 100 centavos.'
+		},
+		successors: [{ to: 'STD', date: '1977', ratio: 1, article: 'São Tomé and Príncipe escudo' }]
+	},
 	{
 		id: 'X-AOE',
 		name: 'Angolan escudo (1958–1977)',
@@ -866,6 +914,36 @@ export const OLDER: OlderCurrency[] = [
 	},
 
 	// ── Asia ──────────────────────────────────────────────────────────────────
+	{
+		// R-082. Six escudos to the rupia, which was at par with the Indian rupee; so six to the
+		// rupee that replaced it in 1961 (derived).
+		id: 'X-INE',
+		name: 'Portuguese Indian escudo',
+		aliases: ['Escudo da Índia Portuguesa', 'Portuguese India', 'Goa', 'Daman', 'Diu'],
+		issuers: ['IN'],
+		region: 'asia',
+		symbol: '$',
+		years: [1959, 1961],
+		economy: 'IN',
+		cite: wiki('Portuguese Indian escudo', [
+			'The escudo was the currency of Portuguese India between 1959 and 1961.',
+			'The escudo was introduced for accounting purposes on 1 January 1959.'
+		]),
+		units: {
+			units: [u(100, 'centavo')],
+			quote: 'It was subdivided into 100 centavos and was equal in value to the Portuguese escudo.'
+		},
+		successors: [
+			{
+				to: 'INR',
+				date: '1961',
+				ratio: 6,
+				tier: 'C',
+				article: 'Portuguese Indian escudo',
+				note: 'Six escudos to the rupee: the escudo replaced the rupia at 6 to 1, and the rupia was pegged to the Indian rupee (derived).'
+			}
+		]
+	},
 	{
 		// The Qing's tael of silver (Kuping, the treasury standard), in which taxes and large sums were
 		// reckoned, valued by its silver (ancient.ts); to 1856, the year before Shanghai's tael of
