@@ -2035,8 +2035,10 @@ P3 · Suited to: Codex · Origin: R-071
   ($4), doubloon of four ($8) and doubloon of eight or onza ($16) from 1642, from Wikipedia's "Spanish escudo"
   and "Doubloon" (C to 1736, B from 1737). Each meaning of "doubloon" (two escudos in Spain, the $8 coin in
   English, the $16 in America) has its own name. Still open:
-  - the escudo before 1642, in maravedís (350 at 1537 and later raises; Wikipedia's "initially worth 16
-    reales" doesn't fit them, and Shaw's Spanish tables, pp. 383–386, don't survive the scan's OCR);
+  - ~~the escudo before 1642~~: done 2026-12-14 from Shaw's table of Spain's gold coins (pp. 334–335, read
+    from the page images, as the text layer is unreadable): 350 maravedís from 1537, 400 from 23 November 1586,
+    440 from 1609, in dollars at 272 maravedís (8 reales of 34, derived), C. Shaw goes on to 550 (December 1642)
+    and 612 (January 1643) in maravedís of vellón, which the 16 reales de plata of 1642 already cover;
   - Mexico's escudos after 1821;
   - the pistole in livres.
 - **Integrated further 2026-12-11 by Claude Code** (commit `R-075: …`), all from English Wikipedia:

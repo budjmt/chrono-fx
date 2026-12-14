@@ -216,8 +216,37 @@ const DOUBLOON_NAMES = wiki(
 	'Doubloon',
 	'This was disambiguated in references by calling the $4 the common doubloon or simply doubloon, the $8 the doubloon of four (escudos), and the $16 the doubloon of eight.'
 );
+/**
+ * The escudo before 1642, in maravedís, from Shaw's table of Spain's gold coins (pp. 334–335, after
+ * the Breve Reseña, p. 93; read from the page images, as the scan's text layer is unreadable):
+ * 350 from 1537 ("10 reals 10 maravedís"), raised to 400 on 23 November 1586 and to 440 in 1609.
+ * In dollars at 34 maravedís to the real of silver, 272 to the dollar of 8 reales (derived, R-075).
+ */
+const SHAW_ESCUDO = read(
+	'Shaw, W. A. (1895). The history of currency, 1252 to 1894, Appendix III, “Table of the gold coins of Spain from the reformation of the coinage in 1476”, pp. 334–335 (read from the page images)',
+	'https://archive.org/details/cu31924032520243',
+	[
+		'1537— New coining of escudos … 10 10',
+		'Nov. 23, 1586— The escudo increased to 400 maravedis',
+		'1609— The escudo increased to 440 maravedis'
+	]
+);
+const MARAVEDIS_PER_DOLLAR = 8 * 34;
+const ESCUDO_MARAVEDIS: [from: number, to: number, maravedis: number][] = [
+	[1537, 1585, 350],
+	[1586, 1608, 400],
+	[1609, 1641, 440]
+];
 /** `escudos` escudos, by the two standards; the coin's name, in words, as its basis. */
 const escudos = (n: number, coin: string, cites: [Citation, Citation]) => [
+	...ESCUDO_MARAVEDIS.map(([from, to, maravedis]) => ({
+		from,
+		to,
+		value: (n * maravedis) / MARAVEDIS_PER_DOLLAR,
+		tier: 'C' as const,
+		basis: `${coin}, at ${maravedis} maravedís to the escudo and 272 (8 reales of 34) to the dollar`,
+		cite: SHAW_ESCUDO
+	})),
 	{
 		from: 1642,
 		to: 1736,

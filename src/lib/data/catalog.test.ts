@@ -279,7 +279,12 @@ describe('named multiples (multiples.ts)', () => {
 	});
 	it('give the doubloons in Spanish dollars from 1642, each under its own name', () => {
 		expect(at('X-XSD', 'escudo', 1700)).toMatchObject({ value: 2, tier: 'C' });
-		expect(at('X-XSD', 'doubloon', 1640)).toBeUndefined();
+		// Before 1642 in maravedís, from Shaw's table: 350, 400 from 1586, 440 from 1609 (R-075).
+		expect(at('X-XSD', 'escudo', 1550)?.value).toBeCloseTo(350 / 272, 6);
+		expect(at('X-XSD', 'escudo', 1600)?.value).toBeCloseTo(400 / 272, 6);
+		expect(at('X-XSD', 'doubloon', 1640)).toMatchObject({ tier: 'C' });
+		expect(at('X-XSD', 'doubloon', 1640)?.value).toBeCloseTo(880 / 272, 6);
+		expect(at('X-XSD', 'escudo', 1530)).toBeUndefined();
 		expect(at('X-XSD', 'doubloon', 1700)).toMatchObject({ value: 4, tier: 'C' });
 		expect(at('X-XSD', 'doubloon', 1780)).toMatchObject({ value: 4, tier: 'B' });
 		expect(at('X-XSD', 'doubloon of four', 1780)?.value).toBe(8);
