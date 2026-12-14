@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { asset } from '$app/paths';
+	import { quotePage, quotePageUrl } from '#lib/format/quote-page.js';
 	import {
 		browserCan,
 		languageName,
@@ -14,28 +14,28 @@
 	 * citation. One in another language can be
 	 * translated for the reader on the spot (src/lib/format/translate.ts): by the browser on
 	 * load when it can do so without a download, else when asked, else (and until the browser
-	 * has answered) on a page of the passage alone in its language, which the browser offers to
-	 * translate as it would any page (histories.ts, quotePage). That page opens in the same tab:
-	 * browsers inside apps often ignore a link to a new one. The translation is shown as the
-	 * machine's, under the original, and never kept.
+	 * has answered) on a page of the quotation alone in its language, made here and kept in
+	 * memory (quote-page.ts), which the browser offers to translate as it would any page. It
+	 * opens in the same tab: browsers inside apps often ignore a link to a new one. The
+	 * translation is shown as the machine's, under the original, and never kept.
 	 */
 	let {
 		paragraphs,
 		lang,
-		page,
 		source
 	}: {
 		paragraphs: string[];
 		lang?: string;
-		page?: string;
 		source: { citation: string; url: string };
 	} = $props();
 
-	/** The single-file build can't open files beside it: it opens the live site's. */
-	const pageUrl = (path: string) =>
-		import.meta.env.MODE === 'file'
-			? `${__LIVE_SITE__}/${path}`
-			: asset(path as Parameters<typeof asset>[0]);
+	/** The quotation's own page, made when first asked for. */
+	let pageUrl: string | undefined;
+	function openPage() {
+		if (!lang) return;
+		pageUrl ??= quotePageUrl(quotePage(paragraphs, lang, source, location.href));
+		location.href = pageUrl;
+	}
 
 	let reader = $state('en');
 	let can = $state<'ready' | 'download' | 'none' | undefined>();
@@ -80,11 +80,11 @@
 						{working ? 'Translating…' : `Translate from ${languageName(lang, reader)}`}
 					</button>
 					{#if failed}Your browser could not translate it.{/if}
-				{:else if page}
+				{:else}
 					<!-- Until the browser says it can translate here, and when it can't. -->
-					<a href={pageUrl(page)}>
+					<button type="button" onclick={openPage}>
 						Translate from {languageName(lang, reader)}
-					</a>
+					</button>
 				{/if}
 			</span>
 		{/if}

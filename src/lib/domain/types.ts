@@ -632,11 +632,6 @@ export interface CurrencyHistory {
 		paragraphs: string[];
 		/** BCP 47 language, when not English. */
 		lang?: string;
-		/**
-		 * For a quotation not in English: a page of it alone, in its language (under static/), which
-		 * a browser offers to translate as it would any page in that language.
-		 */
-		page?: string;
 		source: { citation: string; url: string };
 	}[];
 }

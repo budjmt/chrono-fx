@@ -302,9 +302,6 @@ export const HISTORY_CITES = HISTORIES.flatMap((h) =>
 	h.excerpts.map((e, i) => ({ label: `HISTORIES.${h.id} excerpt ${i + 1}`, cite: e.cite }))
 );
 
-/** Where a quotation not in English has a page of its own, under static/. */
-export const QUOTE_DIR = 'quotes';
-
 /** A work's key: passages from one work, next to each other, are shown as one quotation. */
 const workOf = (c: Citation) => c.book ?? c.doc ?? c.article ?? c.url;
 
@@ -326,11 +323,11 @@ export function quotations(h: History): CurrencyHistory['quotes'] {
 			groups.at(-1)!.push(e);
 		else groups.push([e]);
 	}
-	return groups.map((g, i) => {
+	return groups.map((g) => {
 		const lang = g[0]!.lang;
 		return {
 			paragraphs: g.map((e) => excerptText(e.cite)),
-			...(lang ? { lang, page: `${QUOTE_DIR}/${h.id}-${i + 1}.html` } : {}),
+			...(lang ? { lang } : {}),
 			source: { citation: withPages(g.map((e) => e.cite)), url: g[0]!.cite.url }
 		};
 	});
@@ -339,60 +336,4 @@ export function quotations(h: History): CurrencyHistory['quotes'] {
 /** For the details file. */
 export function historiesByCurrency(): Record<CurrencyId, CurrencyHistory> {
 	return Object.fromEntries(HISTORIES.map((h) => [h.id, { quotes: quotations(h) }]));
-}
-
-const escape = (s: string) =>
-	s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-
-/**
- * A passage alone on a page in its own language, so that any browser offers to translate it
- * (Firefox and Safari offer only a whole page, by its language). Only the passage is in that
- * language; the line naming its source is marked as English.
- */
-export function quotePage(
-	paragraphs: string[],
-	lang: string,
-	source: { citation: string; url: string }
-) {
-	const text = paragraphs.join(' ');
-	const title = text.length > 60 ? `${text.slice(0, 60).trimEnd()}…` : text;
-	const google = `https://translate.google.com/?sl=${lang}&text=${encodeURIComponent(paragraphs.join('\n\n'))}&op=translate`;
-	return `<!doctype html>
-<html lang="${lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>${escape(title)}</title>
-<style>
-body{max-width:40rem;margin:3rem auto;padding:0 1.2rem;font:1.15rem/1.6 Georgia,serif;color:#222;background:#fbfaf6}
-blockquote{margin:0 0 1.5rem;padding-left:1rem;border-left:3px solid #cfcabb}
-blockquote p{margin:0 0 1rem}
-footer{font:0.85rem/1.5 system-ui,sans-serif;color:#666}
-footer p{margin:0 0 0.5rem}
-a{color:#3a55c8;overflow-wrap:anywhere}
-@media (prefers-color-scheme:dark){body{color:#e8e4d8;background:#171613}blockquote{border-color:#4a463b}footer{color:#aaa}a{color:#8fa4ff}}
-</style>
-</head>
-<body>
-<blockquote>${paragraphs.map((p) => `<p>${escape(p)}</p>`).join('')}</blockquote>
-<footer lang="en">
-<p><a href="${escape(source.url)}">${escape(source.citation)}</a></p>
-<p>Quoted in ChronoFX. Your browser can translate this page: look for its translate button in the address bar or menu. If it has none, <a href="${escape(google)}">open the passage in Google Translate</a>.</p>
-<p><a href="../" onclick="if (history.length > 1) { history.back(); return false; }">Back to ChronoFX</a></p>
-</footer>
-</body>
-</html>
-`;
-}
-
-/** Every page of a quotation not in English, by its path under static/. */
-export function quotePages(): Map<string, string> {
-	return new Map(
-		HISTORIES.flatMap((h) =>
-			quotations(h).flatMap((q) =>
-				q.lang && q.page ? [[q.page, quotePage(q.paragraphs, q.lang, q.source)] as const] : []
-			)
-		)
-	);
 }

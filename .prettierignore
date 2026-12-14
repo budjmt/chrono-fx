@@ -2,7 +2,6 @@ pnpm-lock.yaml
 build
 .svelte-kit
 static/data
-static/quotes
 test-results
 playwright-report
 README.md

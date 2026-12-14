@@ -243,7 +243,8 @@ test('quoted sources come before a neighbour’s article, each excerpt with its 
 	const first = history.locator('blockquote').first();
 	await expect(first.locator('p')).toHaveCount(3);
 	await expect(first.locator('p').first()).toHaveAttribute('lang', 'fr');
-	await expect(first.getByRole('link')).toHaveCount(2); // its source, and Translate
+	await expect(first.getByRole('link')).toHaveCount(1); // its source alone
+	await expect(first.getByRole('button', { name: 'Translate from French' })).toBeVisible();
 	await expect(first).toContainText('Les Mérovingiens continuèrent à frapper en Provence');
 	await expect(first.getByRole('link', { name: /^Blet-Lemarquand/ })).toHaveText(/p\. 179$/);
 	await expect(history.getByRole('heading', { level: 5, name: 'Tremissis' })).toBeVisible();
@@ -278,17 +279,18 @@ test('a browser that must download its model translates when asked', async ({ pa
 	await expect(first.locator('p.translation').first()).toHaveText('EN: Les Mérovingiens con');
 });
 
-test('without a translator, a passage opens alone on a page in its language', async ({ page }) => {
+test('without a translator, a quotation opens alone on a page in its language, made in the browser', async ({
+	page
+}) => {
 	await page.addInitScript(() => delete (globalThis as Record<string, unknown>).Translator);
 	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
-	const link = dialog
+	await dialog
 		.locator('section.history blockquote')
 		.first()
-		.getByRole('link', { name: 'Translate from French' });
-	await expect(link).toHaveAttribute('href', /quotes\/X-XMS-1\.html$/);
-	// In the same tab: browsers inside apps often ignore a link to a new one.
-	await expect(link).not.toHaveAttribute('target', /./);
-	await link.click();
+		.getByRole('button', { name: 'Translate from French' })
+		.click();
+	// In the same tab (browsers inside apps often ignore a new one), and not from the server.
+	await expect(page).toHaveURL(/^blob:/);
 	await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
 	await expect(page.locator('blockquote p')).toHaveCount(3);
 	await expect(page.locator('footer')).toHaveAttribute('lang', 'en');
