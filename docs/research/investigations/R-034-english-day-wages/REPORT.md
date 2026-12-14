@@ -202,3 +202,12 @@ average weekly wages in England and Wales, allowances included, at seven dates f
 Points for 1915, 1917, 1918, 1919 and 1920 (May), a sixth of the week, C. July 1914 (16s 10d) is left out as it
 counts allowances, unlike the Board of Trade's cash series to 1913. 1914 and 1916 are interpolated. Details in
 m0-data-sources.md, "English day wages, 1915–1920".
+
+## 2026-12-14 · 1351–1400 from Rogers' thatcher (Claude Code)
+
+Rogers vols. I–II (1866) price no unskilled man by the day: their labour tables have threshing, reaping and mowing
+by the piece, the thatcher by the day, and artisans (vol. II, p. 273). The thatcher's own day wage, which Rogers
+counts "practically an agricultural labourer", is taken from vol. I Table IV (p. 321, page image): 3½, 3½, 4⅛, 3⅞
+and 4⅛ pence for the decades 1351–1400. Integrated as D, the method of vol. IV's decades. The thatcher's help is
+"generally a woman" (vol. I, p. 273) and is not used. The level sits a little above Westminster's 3d (1351–52) and
+Curtler's 3d, and joins the mason's labourer's 3¾d of 1401–10. A labourer's own series would replace it.

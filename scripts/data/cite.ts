@@ -1052,6 +1052,22 @@ export const BOOKS = {
 	// Toronto scans. Printed p. 524 is PDF p. 550 in vol. IV, p. 673 PDF p. 699 in vol. V. The
 	// text layer garbles the tables' fractions, so their figures are read from the page images and
 	// only the headings and prose are quoted.
+	// Rogers vols. I and II (1866): printed p. 321 of vol. I is PDF p. 343 (Toronto's scan); printed
+	// p. 273 of vol. II is PDF p. 295 (Cornell's scan).
+	'rogers-1866': {
+		citation:
+			'Rogers, J. E. T. (1866). A History of Agriculture and Prices in England, vol. I, 1259–1400. Oxford: Clarendon Press',
+		url: 'https://archive.org/details/historyofagricul01rogeuoft',
+		file: '.cache/books/rogers-1866.pdf',
+		offset: 22
+	},
+	'rogers-1866-2': {
+		citation:
+			'Rogers, J. E. T. (1866). A History of Agriculture and Prices in England, vol. II, 1259–1400. Oxford: Clarendon Press',
+		url: 'https://archive.org/details/cu31924052143736',
+		file: '.cache/books/rogers-1866-2.pdf',
+		offset: 22
+	},
 	'rogers-1882': {
 		citation:
 			'Rogers, J. E. T. (1882). A History of Agriculture and Prices in England, vol. IV, 1401–1582. Oxford: Clarendon Press',

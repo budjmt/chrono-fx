@@ -2473,6 +2473,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				hyperpyronWage(),
 				serjeantWage(),
 				statuteWage(),
+				...rogersThatcherWages(),
 				...rogersWages(),
 				...bowleyWages(),
 				...boardOfTradeWages(),
@@ -3501,6 +3502,39 @@ const pence = (d: number) => {
 	return `${whole}${frac}`;
 };
 const shillingsPence = (d: number) => `${Math.floor(d / 12)}s ${pence(d % 12)}d`;
+/**
+ * A labourer's day in England, 1351–1400 (R-034): Rogers' vols. I–II price no unskilled man by the
+ * day, only the thatcher, his help (generally a woman, vol. I p. 273) and artisans. The thatcher
+ * "should have been practically an agricultural labourer" (vol. II p. 273), so his ten-year
+ * averages (vol. I Table IV, p. 321, read from the page image) stand in for a labourer's day: D,
+ * as a thatcher was paid somewhat above a labourer (2⅞d in 1341–50 against the statute's 1½d for
+ * a mason's servant; 4⅛d in 1391–1400 against the mason's labourer's 3¾d in 1401–10).
+ * Placed like vol. IV's decades: the fifth year, span 5, the earlier decade winning a tie.
+ */
+const ROGERS_I_CITES = [
+	book('rogers-1866', 321, 'DECENNIAL AVERAGES. REAPING'),
+	book('rogers-1866-2', 273, 'the thatcher should have been practically an agricultural labourer')
+];
+/** [first year, last year, pence a day]: vol. I Table IV, column "Thatcher". */
+const ROGERS_I_THATCHER: [number, number, number][] = [
+	[1351, 1360, 3.5],
+	[1361, 1370, 3.5],
+	[1371, 1380, 4.125],
+	[1381, 1390, 3.875],
+	[1391, 1400, 4.125]
+];
+const eighths = (d: number) =>
+	`${Math.floor(d)}${['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'][Math.round((d % 1) * 8)]}`;
+const rogersThatcherWages = (): AncientAnchor[] =>
+	ROGERS_I_THATCHER.map(([from, to, d]): AncientAnchor => ({
+		year: from + 4,
+		span: 5,
+		value: 240 / d,
+		tier: 'D',
+		source: 'rogers-wages',
+		note: `A labourer’s day in England, ${from}–${to}: ${eighths(d)} pence, the average day wage of a thatcher in Rogers’ accounts (${(240 / d).toFixed(1)} days for a pound), standing in for a labourer’s: Rogers gives no unskilled man’s day wage before 1401, and counts the thatcher practically an agricultural labourer. A little above a labourer’s pay, so rated D. ${ROGERS_I_CITES.map(citeText).join(' ')}`,
+		hub: 'GBP'
+	}));
 const rogersWages = (): AncientAnchor[] => [
 	...MASONS_LABOURER.map(([from, to, d]): AncientAnchor => ({
 		// 1571–1582 is twelve years: 1577 ± 6 holds 1571 (the 1560s' point is nearer 1570), and
@@ -5109,6 +5143,7 @@ export const ANCIENT_CITES = [
 	),
 	...SERJEANT_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1161–1167 (England)', cite })),
 	...STATUTE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1342–1350 (England)', cite })),
+	...ROGERS_I_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1351–1400 (Rogers)', cite })),
 	...ROGERS_IV_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1401–1582 (Rogers)', cite })),
 	...ROGERS_V_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1583–1702 (Rogers)', cite })),
 	...ROGERS_VII_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1703–1793 (Rogers)', cite })),

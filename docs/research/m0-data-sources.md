@@ -1053,6 +1053,22 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   in 1826 at the same ratio. Britain's prices stand in for Ireland's (`economyProxy`). Not checked: the Dublin
   exchange on London, which could move off par while the banks' notes weren't convertible (1797–1821).
 
+### English day wages, 1351–1400 (2026-12-14, R-034)
+
+- **Used:** Rogers, _A History of Agriculture and Prices in England_, vol. I (1866), Table IV, "Decennial Averages.
+  Reaping, Mowing, Thatching", p. 321, column "Thatcher", read from the page image (the raw scan; the text layer
+  garbles the fractions): 3½d (1351–60), 3½ (1361–70), 4⅛ (1371–80), 3⅞ (1381–90), 4⅛ (1391–1400); general average
+  1351–1400 3⅞, 1261–1350 2⅝. Source `rogers-wages`; public domain (Toronto's scan of vol. I, Cornell's of vol. II).
+- **Why the thatcher:** vols. I–II price only four kinds of labour, threshing, reaping and mowing by the piece, the
+  thatcher by the day, and artisans by the day (vol. II, p. 273). No unskilled man is paid by the day. Rogers writes
+  that "the thatcher should have been practically an agricultural labourer" (vol. II, p. 273). His "Help" column
+  (2d to 2⅝d) is "generally a woman" (vol. I, p. 273), so it is not used; "Tiler and Man" less "Tiler" (3⅜, —, 4,
+  6½, 5⅜) mixes two samples and is too erratic.
+- **Rule:** the thatcher's day stands in for a labourer's, decade averages placed at the fifth year with span 5,
+  as for vol. IV. **D:** a thatcher was paid above a labourer (2⅞d in 1341–50 against the statute's 1½d for a
+  mason's servant), though 1391–1400's 4⅛d joins the mason's labourer's 3¾d of 1401–10 closely. Westminster's
+  labourers had 3d in 1351–52 and Curtler gives 3d for 1351–1400 (REPORT.md), a little below.
+
 ### English day wages, 1401–1702 (2026-12-14, R-034)
 
 - **What was missing:** "In days of work" had English wages only for 1342–50 (the Statute of Labourers' 1½d, D), and

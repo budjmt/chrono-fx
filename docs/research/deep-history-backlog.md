@@ -89,7 +89,7 @@ yet checked**; each one needs its quote before it enters the data.
         beside wheat, never picked automatically (far fewer data), compared against wheat. Before 1500 the two price
         methods are offered only where they give a result. **2026-12-14 (R-034):** England 1401–1702 from Rogers'
         ten-year averages (public domain), C (the 1690s D), and the method offered before 1703 (spec D14); 1351–1400
-        is only interpolated (E) from the statute's 1½d. **2026-12-14 (R-083):** 1703–1793 from decade medians of
+        from Rogers vol. I's thatcher, standing in for a labourer (D). **2026-12-14 (R-083):** 1703–1793 from decade medians of
         Rogers vol. VII's entries (D), and the method offered before 1794. 1795–1893 from Bowley's average farm wages (C), 1894–1913 from the Board of Trade's index chained to them (C), 1915–1920 from Bowley's wartime estimates (C), 1921–2009 from farm workers' minimum wages in Hansard and the Wages Board's reports (C; 1998 and 2000 from members' speeches, D). Next: more wages ( Scheidel's wheat
         wages; Allen's welfare ratios), and a fuller "today" than the US minimum wage.
 - [ ] **Units of account vs coins.** Medieval money was a unit (the pound of 240 pence) whose silver changed with each
