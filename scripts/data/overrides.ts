@@ -5048,6 +5048,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: 'Gold half shekel of the Libyan revolt, 241–238 BCE'
 		}
+	],
+	'X-RUG': [
+		{
+			file: 'Various grivnas (GIM) 01 by shakko.jpg',
+			shape: 'object',
+			alt: 'Silver grivnas of Novgorod, Chernigov and Kyiv, State Historical Museum, Moscow'
+		},
+		{
+			file: 'Grivna.jpg',
+			shape: 'object',
+			alt: 'Novgorod silver grivnas, found near Koporye'
+		}
 	]
 };
 
