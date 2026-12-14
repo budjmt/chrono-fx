@@ -285,6 +285,10 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XSD', 'doubloon of four', 1780)?.value).toBe(8);
 		expect(at('X-XSD', 'doubloon of eight', 1780)).toMatchObject({ value: 16, tier: 'B' });
 		// From Wikipedia for now; R-059 seeks it in a document of the time.
+		// Every Portuguese escudo writes the cifrão in the decimal's place, Angola's of 1958–1977 too.
+		for (const id of ['PTE', 'CVE', 'MZE', 'GWE', 'TPE', 'X-AOE'])
+			expect(index.get(id), id).toMatchObject({ symbol: '$', notation: { decimal: '$' } });
+		expect(index.get('X-AOE')?.drawn).toMatch(/cifrão/);
 		// The $ cited to Cajori's reading of the manuscripts, with the ps it grew from (R-059).
 		expect(index.get('X-XSD')).toMatchObject({ symbol: '$', symbolSource: 'document' });
 		expect(index.get('X-XSD')?.symbolNote).toMatch(/ps or p/);

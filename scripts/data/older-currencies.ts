@@ -848,6 +848,8 @@ export const OLDER: OlderCurrency[] = [
 		id: 'X-AOE',
 		name: 'Angolan escudo (1958–1977)',
 		aliases: ['Portuguese Angola', 'Angola'],
+		// Written with the cifrão as the other escudos (NOTATIONS).
+		symbol: '$',
 		issuers: ['AO'],
 		region: 'africa',
 		years: [1958, 1977],

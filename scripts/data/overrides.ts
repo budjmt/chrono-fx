@@ -3697,6 +3697,10 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 	TPE: escudo(['East Timor (1958–1975)', 'all using the cifrão as decimals separator']),
 	MZE: escudo(['Mozambique (1914–1980)', 'all using the cifrão as decimals separator']),
 	GWE: escudo(['Portuguese Guinea (1914–1975)', 'all using the cifrão as decimals separator']),
+	'X-AOE': escudo([
+		'Angola (1914–1928 and 1958–1977)',
+		'all using the cifrão as decimals separator'
+	]),
 	ILR: {
 		drawn:
 			'the old shekel’s sign, which was never encoded, for the usual “IS” (after the public-domain reconstruction “Old Sheqel sign.svg” on Wikimedia Commons)',
