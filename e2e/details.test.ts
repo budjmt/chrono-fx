@@ -315,3 +315,11 @@ test('the quotation page shows what it is given as text, and links only to the w
 	await expect(page.locator('#source')).toHaveText('Evil');
 	await expect(page.locator('#source a')).toHaveCount(0);
 });
+
+test('a quotation’s lines end where the article’s below it do', async ({ page }) => {
+	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
+	const history = dialog.locator('section.history');
+	const quote = (await history.locator('blockquote p').first().boundingBox())!;
+	const article = (await history.locator(':scope > p').first().boundingBox())!;
+	expect(Math.abs(quote.x + quote.width - (article.x + article.width))).toBeLessThan(2);
+});

@@ -823,6 +823,10 @@
 	.with-pictures .history p {
 		max-width: 72ch;
 	}
+	/* A quotation's paragraphs (QuotedPassage) end where the article's do, inside its indent. */
+	.with-pictures .history :global(.excerpt p) {
+		max-width: calc(72ch - 0.8rem - 3px);
+	}
 	@media (max-width: 44rem) {
 		.cols.with-pictures {
 			grid-template-columns: 1fr;
