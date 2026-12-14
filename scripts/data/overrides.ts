@@ -5738,6 +5738,65 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'note',
 			alt: '4 shillings treasury note of the Government of Tonga, both sides, 1936–1941 series'
 		}
+	],
+	// A unit of account only: the Official Journal's pages that defined and used it (legislation.gov.uk's
+	// scans, OGL 3.0). The icon is the basket of nine currencies in Article 1 of the first.
+	'X-EUA': [
+		{
+			file: '75-250-EEC- Council Decision of 21 April 1975 on the definition and conversion of the European unit of account used for expressing the amounts of aid mentioned in Article 42 of the ACP-EEC convention of Lomé (repealed) (EUD 1975-250).pdf',
+			shape: 'object',
+			crop: { x: 0.505, y: 0.435, width: 0.32, height: 0.125 },
+			trim: false,
+			alt: 'Council Decision 75/250/EEC of 21 April 1975, defining the European unit of account as 0.828 German marks, 0.0885 pounds sterling and seven other amounts (Official Journal L 104)'
+		},
+		{
+			file: '77-250-EEC- Council Decision of 22 March 1977 on the allocation of 7 438 500 European units of account to the European Development Fund (1975) (EUD 1977-250).pdf',
+			shape: 'object',
+			alt: 'Council Decision 77/250/EEC of 22 March 1977, allocating 7,438,500 European units of account to the European Development Fund'
+		}
+	],
+	// Portuguese coins, as Cape Verde used them: it had notes of its own but no coins (Wikipedia, Cape Verdean real).
+	'X-CVR': [
+		{
+			file: 'Portugal 40 Reis 1847 - Obverse.JPG',
+			shape: 'coin',
+			alt: "Portuguese 40 réis coin, 1847: Cape Verde used Portugal's coins"
+		}
+	],
+	// New Zealand's coins, as Western Samoa used them from 1934 (before then, the United Kingdom's); it had no coins of its own.
+	'X-WSP': [
+		{
+			file: '1940 New Zealand Penny, Reverse, Proof (edit1).png',
+			shape: 'coin',
+			alt: "New Zealand penny, 1940: Western Samoa used New Zealand's coins from 1934"
+		},
+		{
+			file: '1933 New Zealand Florin, Reverse, Proof.png',
+			shape: 'coin',
+			alt: "New Zealand florin, 1933: Western Samoa used New Zealand's coins from 1934"
+		}
+	],
+	'X-IRT': [
+		{
+			file: 'Gold coin of Fath-Ali Shah Qajar, struck at the Shiraz mint.jpg',
+			shape: 'coin',
+			alt: 'Gold tūmān of Fath-Ali Shah, Shiraz, 1818/19 (AH 1234)'
+		},
+		{
+			file: 'Gold coin of Karim Khan Zand, minted in Shiraz.jpg',
+			shape: 'coin',
+			alt: 'Gold quarter mohur of Karim Khan Zand, Shiraz, 1768/69 (AH 1182)'
+		},
+		{
+			file: 'Coin of Shah Abbas the Great, minted in Mashhad.jpg',
+			shape: 'coin',
+			alt: 'Gold heavy ašrafī of Abbas I, Mashhad, 1605/06 (AH 1014)'
+		},
+		{
+			file: 'Coin of Shah Ismail I, minted in Tabriz.jpg',
+			shape: 'coin',
+			alt: 'Gold ašrafī of Ismail I, Tabriz, 1519/20 (AH 926)'
+		}
 	]
 };
 
