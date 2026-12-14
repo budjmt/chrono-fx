@@ -1228,6 +1228,15 @@ export const BOOKS = {
 	// Pakkanen, "Building accounts, monumental construction projects and labour rates in the
 	// Classical and Hellenistic periods" (Archaeopress, 2023): the author's final version in Royal
 	// Holloway's repository, numbered from 1 like its PDF pages.
+	// Rasmussen, "The economy of priestly perquisites in ancient Greek cult", C&M Supplementum 2
+	// (2024), CC BY 3.0. Printed p. 34 is PDF p. 18.
+	'rasmussen-2024': {
+		citation:
+			'Rasmussen, A. H. (2024). The economy of priestly perquisites in ancient Greek cult. Classica et Mediaevalia, Supplementum 2, 17–53',
+		url: 'https://tidsskrift.dk/classicaetmediaevalia/en/article/view/152429/195060',
+		file: '.cache/books/rasmussen-2024.pdf',
+		offset: -16
+	},
 	'pakkanen-2023': {
 		citation:
 			'Pakkanen, J. (2023). Building accounts, monumental construction projects and labour rates in the Classical and Hellenistic periods. In S. Barker et al. (Eds.), From Concept to Monument. Oxford: Archaeopress (author’s final version)',

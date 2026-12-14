@@ -1236,6 +1236,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.whatdotheyknow.com/request/history_of_agricultural_wages'
 		}
 	},
+	'rasmussen-2024': {
+		id: 'rasmussen-2024',
+		name: 'Rasmussen (2024), the economy of priestly perquisites in ancient Greek cult (wages in Athens about 330 BCE)',
+		url: 'https://tidsskrift.dk/classicaetmediaevalia/en/article/view/152429/195060',
+		license: 'CC BY 3.0',
+		ref: {
+			type: 'article',
+			author: 'Rasmussen, A. H.',
+			date: '2024',
+			title: 'The economy of priestly perquisites in ancient Greek cult',
+			container: 'Classica et Mediaevalia, Supplementum',
+			volume: '2',
+			pages: '17–53',
+			url: 'https://tidsskrift.dk/classicaetmediaevalia/en/article/view/152429/195060'
+		}
+	},
 	'pakkanen-2023': {
 		id: 'pakkanen-2023',
 		name: 'Pakkanen (2023), building accounts and labour rates in the Classical and Hellenistic periods (day wages on Delos)',

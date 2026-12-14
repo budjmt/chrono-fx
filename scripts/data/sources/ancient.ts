@@ -2805,6 +2805,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				athensStateWage(),
 				polybiusWage(),
 				delosWage(),
+				athens330Wage(),
 				...(await harperWages()),
 				edictWage(),
 				byzantineWage(),
@@ -4116,6 +4117,23 @@ const DELOS_WAGE_CITES = [
 		'I will in the following use 2 Attic drachmas as day wage for a skilled worker and 1 drachma for a manual labourer'
 	)
 ];
+/**
+ * Athens about 330 BCE, the years of the dermatikon accounts: unskilled labourers had about 1½
+ * drachmas a day (Rasmussen 2024, p. 34, CC BY 3.0). D (a round figure from a survey). 333 BCE ±
+ * 37: 370 to 296 BCE, between the drachma of the late 5th century and the Delos estimate.
+ */
+const ATHENS_330_WAGE_CITES = [
+	book('rasmussen-2024', 34, 'unskilled labourers were around 1½ drachmas per day')
+];
+const athens330Wage = (): AncientAnchor => ({
+	year: -332,
+	span: 37,
+	value: 1 / 1.5,
+	tier: 'D',
+	source: 'rasmussen-2024',
+	note: `A labourer’s day in Athens about 330 BCE: about one and a half drachmas. ${ATHENS_330_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XAR'
+});
 const delosWage = (): AncientAnchor => ({
 	year: -249,
 	span: 75,
@@ -6488,6 +6506,7 @@ export const ANCIENT_CITES = [
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
 	...DELOS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 250 BCE (Delos)', cite })),
+	...ATHENS_330_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 330 BCE (Athens)', cite })),
 	...ATHENS_STATE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 400 BCE (Athens)', cite })),
 	...POLYBIUS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 150 BCE (Rome)', cite })),
 	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite })),
