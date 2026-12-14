@@ -954,8 +954,10 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
   C (`FX_PEGS`, `roldan-2004` registered). Golden test added.
 - **Decided by the user 2026-12-14 and integrated** (commit `R-030: …`): Cuba 1872–81 is the Banco Español's notes,
   legal tender from 1872: the gold parity times (1 + the premium of gold), the mean of Roldán's June and December
-  figures (Cuadro IV.2, p. 74; **derived**), C: 6.1 pesos to the pound in 1872, 12.6 in 1874, 9.8 in 1881. Still
-  open: Cuba 1882–1914 (the notes after 1881, then US money 1898–1914); why Agote's 1883 London quotes sit
+  figures (Cuadro IV.2, p. 74; **derived**), C: 6.1 pesos to the pound in 1872, 12.6 in 1874, 9.8 in 1881. The
+  same for 1882 and 1884–92 from Cuadro VI.1 (p. 118): 18.3 to the pound in 1890; 1883 has no figure ("s.d."), and
+  the war notes were all withdrawn at the end of 1892. Still open: Cuba 1883 and 1893–1914 (gold and silver coin,
+  the war's silver notes of 1896, then US money 1898–1914); why Agote's 1883 London quotes sit
   3.8% above parity; the peso moneda corriente and peso fuerte as currencies (1826–81).
 
 ## Deep history (M5)

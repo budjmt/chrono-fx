@@ -940,7 +940,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Cuadro IV.2; R-030, 2026-12-14).
 		near(amount(run(1, 'GBP', 1874, 'CUP', 1874)), 5.347 * 2.355, 0.01);
 		expect(run(1, 'GBP', 1874, 'CUP', 1874)).toMatchObject({ tier: 'C' });
-		expect(at(history.fx.CUP!, 1882) ?? null).toBeNull();
+		// To 1892 by Cuadro VI.1 (p. 118); 1883 has no figure, and 1893 on is open.
+		near(amount(run(1, 'GBP', 1890, 'CUP', 1890)), 5.347 * 3.425, 0.01);
+		expect(at(history.fx.CUP!, 1883) ?? null).toBeNull();
+		expect(at(history.fx.CUP!, 1893) ?? null).toBeNull();
 	});
 
 	it('meets the market where a silver rate takes over', () => {

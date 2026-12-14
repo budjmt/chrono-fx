@@ -833,8 +833,8 @@ export const FX_PEGS: {
 			'El peso fuerte, con 1.52160681 gramos de peso y ley de 900 milésimas, era la unidad monetaria.'
 		)
 	},
-	// R-030 (the user's choice, 2026-12-14): from 1872 the peso is the Banco Español's notes, legal
-	// tender from that year, at the gold parity above times (1 + the premium of gold), the mean of
+	// R-030 (the user's choice, 2026-12-14): from 1872 to 1892 the peso is the Banco Español's
+	// notes, legal tender from 1872, at the gold parity above times (1 + the premium of gold), the mean of
 	// Roldán's June and December figures for each year (Cuadro IV.2; derived).
 	...(
 		[
@@ -847,7 +847,19 @@ export const FX_PEGS: {
 			[1878, 113.875, 100.25],
 			[1879, 111.5, 136.25],
 			[1880, 126.125, 106.25],
-			[1881, 93.5, 73]
+			[1881, 93.5, 73],
+			// Cuadro VI.1 (p. 118) from 1882; 1883 has no figure ("s.d."). The war notes were all
+			// withdrawn at the end of 1892.
+			[1882, 69.5, 88.75],
+			[1884, 122.5, 137],
+			[1885, 233, 239.5],
+			[1886, 223, 230],
+			[1887, 234, 240],
+			[1888, 234, 236],
+			[1889, 236.5, 240],
+			[1890, 243, 242],
+			[1891, 237, 237],
+			[1892, 247, 255]
 		] as const
 	).map(([year, june, december]) => ({
 		id: 'CUP',
@@ -856,7 +868,14 @@ export const FX_PEGS: {
 		years: [year, year] as [number, number],
 		tier: 'C' as const,
 		note: `The Banco Español de La Habana’s notes: gold stood at a premium of ${june}% in June and ${december}% in December, so a gold peso (about 5.35 to the pound) cost ${(1 + (june + december) / 200).toFixed(2)} pesos in notes (the mean; derived).`,
-		cite: book('roldan-2004', 74, ['CUADRO IV.2', 'Premio oro', '161 1/2'])
+		cite:
+			year <= 1881
+				? book('roldan-2004', 74, ['CUADRO IV.2', 'Premio oro', '161 1/2'])
+				: book('roldan-2004', 118, [
+						'CUADRO VI.1',
+						'CIRCULACIÓN FIDUCIARIA EN CUBA (1881-1900)',
+						'122 1/2'
+					])
 	})),
 	{
 		id: 'X-PAP',
