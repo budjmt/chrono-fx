@@ -1124,6 +1124,18 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   timing of changes within each year.
 - **Not used:** the 1999 report (Internet Archive lending copy only).
 
+### English day wages, 1982–1984 (2026-12-14, R-034)
+
+- **Used:** a minister's written answer (Hansard, 4 March 1985, cc388–9W, api.parliament.uk), Table 2: "Statutory
+  minimum wage at June" for "ordinary" hired regular whole-time men in England and Wales, £58.00 (1980), £64.00
+  (1981), £70.40 (1982), £75.40 (1983; £79.20 from 1 September), £82.80 (1984, from 3 June); Table 1: standard
+  weekly hours 40. Eight hours at the hourly rate, C. It replaces the 1983 speech below (£1·89, which agrees:
+  £75.40 ÷ 40 = £1.885).
+- **Searched, nothing more:** every written answer on farm wages, farm workers or the Wages Board in 1982–99 listed
+  on the yearly pages of 13 agriculture ministers and 6 members who asked about farm pay (about 100 answers,
+  api.parliament.uk/historic-hansard/people/…). No other gives the minimum; a request of 28 July 1989 to update the
+  1985 table was refused "at disproportionate cost".
+
 ### English day wages, 1983–2007 (2026-12-14, R-034)
 
 - **Used:** Hansard as TheyWorkForYou republishes it (hansard.parliament.uk answers scripts with HTTP 403; a

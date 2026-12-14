@@ -3242,7 +3242,11 @@ const HANSARD_CITES = {
 		'hansard-1981-12-07',
 		'Current agricultural wages board minimum rates for adult agricultural workers in England and Wales are £64.00 (ordinary rate)'
 	),
-	1983: doc('twfy-1983-02-18', 'For full-time workers the rate is £1·89 per hour'),
+	1982: doc('hansard-1985-03-04', [
+		'Statutory minimum wage at June 58.00 64.00 70.40',
+		'This series relates to the Statutory Minimum for "ordinary" hired regular whole-time men',
+		'Standard weekly hours'
+	]),
 	1998: doc('twfy-1998-03-09', [
 		'the permanent full-time rate currently set by that legislation, which is £4.12 per hour',
 		'It is £4.12; I checked the order.'
@@ -3261,9 +3265,10 @@ const HANSARD_CITES = {
  * in the Commons: [year, pence a week, hours in the week or 0, what the year is, which answer].
  * County committees' rates averaged to 1939, one national rate from 1940 (1945 on here). With no
  * hours given, a day is a sixth of the week, as before 1914; with them, eight hours at the week's
- * hourly rate, as for today's minimum wage: derived. From 1983 the rate is hourly, eight hours a
- * day, and comes from members' speeches (D, checked against one another) except 2007, a minister's
- * table of the Agricultural Wages Order's grade 2 (the standard worker) minimum (C).
+ * hourly rate, as for today's minimum wage: derived. 1982–84 from a minister's table (June each
+ * year, 40 hours). From 1998 the rate is hourly, eight hours a day, from members' speeches (D,
+ * checked against one another) except 2007, a minister's table of the Agricultural Wages Order's
+ * grade 2 (the standard worker) minimum (C).
  */
 const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSARD_CITES][] = [
 	[1921, 559, 0, 'June 1921', 1921],
@@ -3285,13 +3290,15 @@ const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSAR
 	[1974, 5232, 40, 'from 22 January 1974', 1974],
 	[1981, 15360, 40, 'December 1981', 1981],
 	// Hourly: pence an hour × 8, for 8 hours.
-	[1983, 1.89 * 240 * 8, 8, 'full-time workers, February 1983', 1983],
+	[1982, 70.4 * 240, 40, 'June 1982', 1982],
+	[1983, 75.4 * 240, 40, 'June 1983; £79.20 from 1 September', 1982],
+	[1984, 82.8 * 240, 40, 'from 3 June 1984', 1982],
 	[1998, 4.12 * 240 * 8, 8, 'the full-time rate in force in March 1998', 1998],
 	[2000, 4.57 * 240 * 8, 8, 'the standard adult rate, June 2000', 2000],
 	[2007, 5.74 * 240 * 8, 8, 'grade 2, the Order’s year from October 2006', 2007]
 ];
-const HOURLY_FROM = 1983;
-const SPEECHES = new Set([1983, 1998, 2000]);
+const HOURLY_FROM = 1985;
+const SPEECHES = new Set([1998, 2000]);
 const money = (pence: number): string => {
 	const p = Math.round(pence * 2) / 2;
 	const s = Math.floor(p / 12);

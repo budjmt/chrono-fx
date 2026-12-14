@@ -175,4 +175,16 @@ MAFF's report of 1962 (Appendix VI, p. 37) lists every national minimum for adul
 1945 to January 1961 with the week's hours; Defra's report for 2009 gives the grade 2 standard worker's £6.26 an
 hour (to 30 September 2009). Points for 1953–1961 (the rate on 1 July, eight hours at the hourly rate) and 2009, C.
 England's series now runs unbroken, with interpolation between points, from 1401 to 2009, and the US minimum wage
-takes over in 2010. Weakest stretch: 1983–1997, members' speeches (D) with 1984–97 interpolated.
+takes over in 2010. Weakest stretch: 1983–1997, members' speeches (D) with 1984–97 interpolated (since narrowed, below).
+
+## 2026-12-14 · 1982–84 from a minister's table (Claude Code)
+
+A scan of the written answers listed on the yearly pages of the agriculture ministers of 1982–99, and of the members
+who asked about farm pay, on api.parliament.uk (about 100 answers) found one table of the statutory minimum: 4 March
+1985, £70.40 (1982), £75.40 (1983) and £82.80 (1984) for a 40-hour week, in June of each year. Integrated (C); the
+1983 speech (D) is dropped, as it agrees. 1985–1997 now has no point and is interpolated between £82.80 (1984) and
+the members' £4.12 an hour (1998).
+
+Register fixes in the same pass: `english-day-wages.csv` rows added on 2026-12-14 had Windows line endings (now
+`\n`, as the rest), and `cash_pence_per_day` is in new pence from 1971 (the 1974, 1981 and 2009 rows had been given
+in old-pence equivalents).

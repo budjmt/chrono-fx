@@ -9,16 +9,16 @@
 			"bytes": 309628
 		},
 		"core/history.json": {
-			"version": "history-67f9d74c8b8a",
-			"bytes": 1994855
+			"version": "history-b4dc6a45abe7",
+			"bytes": 1996007
 		},
 		"core/monthly.json": {
 			"version": "monthly-2e4fed4a36b8",
 			"bytes": 105208
 		},
 		"core/summary.json": {
-			"version": "summary-ea3cc40a913c",
-			"bytes": 107019
+			"version": "summary-fcaff6f2f9ea",
+			"bytes": 106987
 		}
 	}
 }
