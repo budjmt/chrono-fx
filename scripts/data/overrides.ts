@@ -2517,6 +2517,121 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// Currencies whose only picture was a flag: their notes and coins, found by hand on Commons.
+	ADP: [
+		{
+			file: 'PessetaAndorrana.JPG',
+			shape: 'note',
+			alt: '2 pessetes note of the General Council of the Valleys of Andorra, 1936'
+		}
+	],
+	AOA: [
+		{
+			file: 'Angolan kwanza.jpg',
+			shape: 'object',
+			alt: 'Kwanza coins: 10 and 50 cêntimos, 1, 2 and 5 kwanzas'
+		}
+	],
+	AWG: [
+		{ file: 'Aruba Florin munt.jpg', shape: 'coin', alt: 'Aruban 1 florin coin, 1998' },
+		{ file: 'Aruba Florin kop.jpg', shape: 'coin', alt: 'Aruban 1 florin coin: Queen Beatrix' }
+	],
+	BAM: [
+		{
+			file: '10 KM lice 1998 FBiH (BiH).jpg',
+			shape: 'note',
+			alt: '10 convertible marks note of the Central Bank of Bosnia and Herzegovina, 1998 (specimen)'
+		},
+		{
+			file: '100 KM lice 1998 FBiH (BiH).jpg',
+			shape: 'note',
+			alt: '100 convertible marks note, 1998 (specimen)'
+		}
+	],
+	EEK: [
+		{
+			file: '100EstonianKrooni 01.JPG',
+			shape: 'note',
+			alt: '100 krooni note of the Bank of Estonia, with Lydia Koidula'
+		},
+		{ file: 'Eesti kroonid..jpg', shape: 'note', alt: '2, 10 and 25 krooni notes' }
+	],
+	ETB: [
+		{
+			file: 'ETHW2020-010o.jpg',
+			shape: 'note',
+			alt: '10 birr note of the National Bank of Ethiopia, 2020'
+		},
+		{ file: 'ETHW2020-200o.jpg', shape: 'note', alt: '200 birr note, 2020' },
+		{
+			file: '1966EthiopianBIrrKokaDam.JPG',
+			shape: 'note',
+			alt: '50 Ethiopian dollars note of the National Bank of Ethiopia, 1966: Haile Selassie and the Koka Dam'
+		}
+	],
+	GHS: [
+		{ file: '1 Cedi Münze 2007 B001.png', shape: 'coin', alt: '1 cedi coin, 2007' },
+		{ file: '50 Cedi 2012 001.png', shape: 'note', alt: '50 cedis note, 2012' }
+	],
+	KYD: [
+		{ file: '2 dollar Cayman 1975.png', shape: 'coin', alt: 'Cayman Islands 2 dollar coin, 1975' },
+		{
+			file: '5 Dollars - Elizabeth II Christopher Columbus 1988.png',
+			shape: 'coin',
+			alt: "Cayman Islands 5 dollar coin, 1988, for Columbus's voyage"
+		}
+	],
+	MCF: [
+		{
+			file: 'Monnaie - Monaco, Rainier III & Grace Kelly, 10 francs, 1966 - btv1b11333433s (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Monaco 10 francs, 1966: Rainier III and Grace (Bibliothèque nationale de France)'
+		},
+		{ file: 'Monaco 100fr 1997 av.jpg', shape: 'coin', alt: 'Monaco 100 francs, 1997' }
+	],
+	MRU: [{ file: 'Ouguiya 2018 Bildseiten.jpg', shape: 'object', alt: 'Ouguiya coins of 2018' }],
+	QAR: [{ file: 'QAT001.JPG', shape: 'coin', alt: '50 dirhams coin of the State of Qatar, 1973' }],
+	RWF: [
+		{ file: '100frw.png', shape: 'coin', alt: 'Rwandan 100 francs coin, 2007' },
+		{ file: 'العمله 583.jpg', shape: 'note', alt: '500 francs note of the National Bank of Rwanda' }
+	],
+	SHP: [
+		{
+			file: 'Saint Helena - 1984 £1 - Sooty Tern - Reverse.jpg',
+			shape: 'coin',
+			alt: 'St Helena £1 coin, 1984: sooty terns'
+		},
+		{
+			file: 'Saint Helena - 25p - 1973 Tercentenary.jpg',
+			shape: 'coin',
+			alt: 'St Helena 25 pence, 1973, for the tercentenary'
+		}
+	],
+	TWD: [
+		{
+			file: 'Taiwan (Republic of China) 1949 bank note - 10 new Taiwan dollars (front).jpg',
+			shape: 'note',
+			alt: '10 new Taiwan dollars note of the Bank of Taiwan, 1949'
+		},
+		{
+			file: 'Taiwan 1954 bank note - 1 new Taiwan dollar (front).jpg',
+			shape: 'note',
+			alt: '1 new Taiwan dollar note, 1954'
+		},
+		{ file: 'Taiwan-1Yuan-1973.jpg', shape: 'coin', alt: 'New Taiwan 1 dollar coin, 1973' }
+	],
+	UYU: [
+		{
+			file: 'Carpincho – Anverso.png',
+			shape: 'coin',
+			alt: 'Uruguayan 1 peso coin, 2019 (the capybara series): the arms'
+		},
+		{
+			file: 'Puma – Anverso.png',
+			shape: 'coin',
+			alt: 'Uruguayan 10 pesos coin, 2014 (the puma series): the arms'
+		}
+	],
 	XCD: [
 		{
 			file: '2000 Eastern Caribbean dollar (5106285076).jpg',

@@ -74,6 +74,24 @@ public domain). The monme's icon is a one-monme mameitagin; the tael's, a Ruzhou
 ingots of 1879 on Commons are later than the tael's years). Still without a picture: the Western
 Samoan and Tongan pounds and the European Unit of Account (searched again 2026-12-13).
 
+Currencies whose only picture was a flag were searched by hand on 2026-12-14, through Commons'
+"Banknotes of" and "Coins of" categories for the issuer, two levels deep, keeping only pieces of the
+currency's own years. Fifteen gained gallery pictures (the flag stays the icon): the Andorran peseta,
+Angolan kwanza, Aruban florin, Bosnian convertible mark, Estonian kroon, Ethiopian birr, Ghanaian
+cedi, Cayman Islands dollar, Monégasque franc, Mauritanian ouguiya of 2018, Qatari riyal, Rwandan
+franc, St Helena pound, New Taiwan dollar and Uruguayan peso. Not used: files whose licence is the
+Bank of Estonia's conditional permission (`{{EEK banknote}}`: scaled reproductions with SPECIMEN
+across them, which an icon crop would break); Comorian and Mauritanian coin photos copied from
+ucoin.net; an Angolan note whose CC0 rests on a commercial picture library; a fantasy Malian note and
+a medal filed under Uganda. Nothing of their own years on Commons for the Algerian dinar, Macedonian
+denar, Sudanese pound of 2007, Venezuelan bolívar of 2021, Zimbabwe Gold, Syrian pound of 2026,
+Congolese franc, Comorian franc, Gibraltar pound (only quarts of the 1800s), Malian franc, Mozambican
+metical, São Tomé dobra of 2018, Ugandan shilling, Sierra Leonean leone of 2022, Zambian kwacha of
+2013 and Botswana pula (no categories at all). Commons deletes photos of banknotes whose designs are
+under copyright, which is likely why several of these have none. Commons answers full-size
+downloads made in bulk with "Too many requests"; ask for its standard thumbnail widths (such as
+330 or 500 px) instead.
+
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
 
