@@ -121,7 +121,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-081](#r-081) | The escudos' $: cifrão or one stroke, by currency and era                        | P3  | open       |             |                                              |
 | [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | done       |             |                                              |
 | [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | done       | Claude Code |                                              |
-| [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | open       |             |                                              |
+| [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | blocked    |             |                                              |
 | [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | done       | Claude Code |                                              |
 
 Next free ID: **R-084**.
@@ -2373,6 +2373,8 @@ P3 · Suited to: Codex or Deep Research (sources may need a library) · Origin: 
   (HC Deb 29 November 1967 vol 755 c424), amount not given; skilled workers' minimum £106.16 (Order of 2 June 1985,
   HC Deb 22 July 1985); Scotland's general farm worker £150.55 a week (HC Deb 1 July 1996 vol 280 cc271–2W; a
   separate board). The remaining years need the Board's printed reports or orders.
+- **Blocked 2026-12-14 (Claude Code):** on copies of the Agricultural Wages Board's yearly reports or Wages Orders
+  for 1962–68 and 1985–94 (and 1996), from a library; [OUTREACH.md](OUTREACH.md) item 12.
 - **Acceptance:** S1, S2, S3; each rate quoted with its page or column, and the week's hours.
 
 <a id="r-085"></a>
