@@ -2033,7 +2033,11 @@ P3 · Suited to: Codex · Origin: R-071
     (7 lire in 1578, 12.4 by 1739), and the zecchino, ducatello, ducatone and doppio of the coinage after 1750;
   - the pistole at about 10 livres (D): its source gives no years, so it is taken for 1641–85, when three écus
     were 9 livres and the louis d'or of nearly the pistole's weight stood at 10.
-- **Still open:** the Ottoman kese (no source found in English or Turkish Wikipedia); Brazil's gold escudo after
+- **The kese, 2026-12-14 (Claude Code):** 50,000 akçe for 1601–1687, C, from Pamuk (2000) p. 97, note 21: "the
+  kese-i Rumi equalling 50,000 akçes", for large sums in the financial registers from "the seventeenth century"
+  (the Egyptian purse, kese-i Mısri, 25,000 paras or 60,000 akçe). Not on the kuruş: no source here gives its value
+  in kuruş after 1688.
+- **Still open:** the kese in kuruş after 1688; Brazil's gold escudo after
   1846; the escudo before 1642. Wikipedia's "Spanish escudo" says it "was initially worth 16 reales", but the
   escudo is usually said to have been introduced at 350 maravedís (about 10 reales) and raised in steps; neither is
   used until a quotable source with dates is found (2026-12-11).

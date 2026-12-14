@@ -240,6 +240,9 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XLT', 'écu', 1715)?.value).toBeCloseTo(3.625);
 		expect(at('X-XLT', 'écu', 1720)).toMatchObject({ value: 7.5, tier: 'D' });
 		expect(at('X-XLT', 'écu', 1722)).toMatchObject({ value: 7.5, tier: 'B' });
+		// The Ottoman kese of 50,000 akçe in the seventeenth century (R-075).
+		expect(at('X-OTA', 'kese', 1650)).toMatchObject({ value: 50_000, tier: 'C' });
+		expect(at('X-OTA', 'kese', 1550)).toBeUndefined();
 		// Bengal's sicca rupee, about 6% more silver than the Bombay and Madras rupees (R-042).
 		expect(at('X-INM', 'sicca rupee', 1820)?.value).toBeCloseTo(175.923 / 165.62, 6);
 		expect(at('X-INM', 'sicca rupee', 1834)?.tier).toBe('C');

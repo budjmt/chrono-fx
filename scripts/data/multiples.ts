@@ -376,6 +376,26 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 			]
 		}
 	],
+	// The kese ("purse"), a unit of account for large sums in the financial registers: 50,000 akçe
+	// for the kese-i Rumi from the seventeenth century (Pamuk), so C. Its value in kuruş after 1688
+	// has no source here (R-075).
+	'X-OTA': [
+		{
+			name: 'kese',
+			plural: 'kese',
+			also: ['purse', 'purses', 'kese-i Rumi', 'kise', 'kesé'],
+			values: [
+				{
+					from: 1601,
+					to: 1687,
+					value: 50_000,
+					tier: 'C',
+					basis: 'the kese-i Rumi of 50,000 akçe, from the seventeenth century',
+					cite: book('pamuk-2000', 97, 'with the kese-i Rumi equalling 50,000 ak')
+				}
+			]
+		}
+	],
 	'X-XLT': [
 		{
 			name: 'louis d’or',
