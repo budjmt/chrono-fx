@@ -408,6 +408,7 @@ export const CONTEXT: Record<
 		context:
 			'Rus’ before the kopek: the grivna of silver, a Novgorod ingot of 204 g (11th–14th centuries); then the ruble of account, 216 dengas of 0.8 g (c. 1400), falling to 200 Moscow dengas of 0.4 g (late 15th – early 16th centuries). No fineness given.'
 	},
+
 	'gibb-1929': {
 		group: 'fx',
 		tier: 'D',
@@ -550,7 +551,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'The Venetian ducat’s gold: 3.545 g at 99.47%, on the same standard from 1284 until Napoleon ended the Republic in 1797. Converted by weight of gold.'
+			'The Venetian ducat’s gold: 3.545 g at 99.47%, on the same standard from 1284 until Napoleon ended the Republic in 1797. Converted by weight of gold. Also Hungary’s gold florin from 1325, taken at Florence’s 3.5 g at 98.6% (D), and its ducat of 3.53133 g at 98.6% from 1526 (C).'
 	},
 	'wiki-spdollar': {
 		group: 'fx',

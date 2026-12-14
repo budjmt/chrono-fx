@@ -1406,6 +1406,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (400,000 to 1,200,000 to the dinar) is not used. Still open: later West African rates and the currency's span
   (Hogendorn and Johnson, _The Shell Money of the Slave Trade_, 1986). The Abbasid dinar and dirham (750–1258) wait on
   Ehrenkreutz's fineness studies (JESHO 2, 1959, and 6, 1963, on JSTOR).
+- 2026-12-14: the Hungarian gold florin and ducat (`X-HUD`, 1325–1753) added from Wikipedia ("Ducat" and "Hungarian
+  forint", Internet Archive copies): Florence's standard of 3.5 g at 98.6% for 1325–1525 (the weight assumed, D), the
+  ducat of 3.53133 g at 98.6% from 1526 (C). Not linked to the Austrian gulden of 1754, which was silver. Still open: the
+  florin's own weight under Charles Robert and Louis I (Pohl's or Huszár's tables).
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
   0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the

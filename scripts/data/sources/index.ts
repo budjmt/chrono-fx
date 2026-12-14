@@ -1379,7 +1379,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'wiki-ducat': {
 		id: 'wiki-ducat',
-		name: 'Wikipedia — Ducat (the Venetian ducat’s gold)',
+		name: 'Wikipedia — Ducat (the Venetian ducat’s gold, and the Hungarian florin and ducat)',
 		url: 'https://en.wikipedia.org/wiki/Ducat',
 		license: 'CC BY-SA 4.0',
 		ref: {
@@ -2279,6 +2279,7 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+
 	'gibb-1929': {
 		id: 'gibb-1929',
 		name: 'Ibn Battuta, Travels in Asia and Africa 1325–1354 (Gibb’s translation, 1929)',

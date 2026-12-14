@@ -1808,6 +1808,15 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(160, 'X-USW', 1650, 'NLG', 1650, 'cti')), 1, 0.05);
 	});
 
+	it('weighs the Hungarian gold florin and ducat (R-024)', () => {
+		const OZ = 31.1034768;
+		const gold = (y: number) => run(1, 'X-HUD', y, 'XAU', y, 'cti');
+		near(amount(gold(1400)) * OZ, 3.5 * 0.986, 1e-4);
+		expect(gold(1400)).toMatchObject({ tier: 'D' });
+		near(amount(gold(1600)) * OZ, 3.53133 * 0.986, 1e-4);
+		expect(gold(1600)).toMatchObject({ tier: 'C' });
+	});
+
 	it('values cowries at Mali by Ibn Battuta’s rate (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = run(1150, 'X-MLC', 1352, 'XAU', 1352, 'cti');

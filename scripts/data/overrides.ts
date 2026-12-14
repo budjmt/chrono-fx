@@ -642,6 +642,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-INK': ['AF', 'PK', 'IN', 'TJ', 'UZ'], // the Kushan empire
 	'X-ETA': ['ET', 'ER', 'SD', 'YE'], // the kingdom of Aksum
 	'X-MLC': ['ML', 'NE'], // the Mali and Songhay empires
+	'X-HUD': ['HU', 'SK', 'RO', 'HR'], // the kingdom of Hungary
 	'X-EGF': ['EG', 'TN', 'LY', 'DZ', 'SY', 'LB', 'PS', 'IL', 'JO', 'SA'], // the Fatimid caliphate
 	'X-TNC': ['TN', 'LY', 'DZ', 'ES', 'IT'], // Carthage, with its Spanish, Sicilian and Sardinian mints
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica

@@ -304,6 +304,31 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Carthaginian currency'
 	},
 	{
+		id: 'X-HUD',
+		name: 'Hungarian gold florin (ducat)',
+		aliases: [
+			'forint',
+			'florin',
+			'florentinus',
+			'ducat',
+			'Hungarian ducat',
+			'gold forint',
+			'Charles Robert',
+			'Kingdom of Hungary',
+			'Hungary'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// From Charles Robert's florentinus of 1325 until the Austrian gulden (1754); ducats were struck
+		// as trade coins until 1915.
+		validFrom: 1325,
+		validTo: 1753,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Ducat'
+	},
+	{
 		id: 'X-MLC',
 		name: 'Cowrie (Mali and Songhay)',
 		aliases: [
@@ -5654,6 +5679,46 @@ const COWRIE_STANDARDS: Standard[] = [
 		source: 'gibb-1929'
 	}
 ];
+/**
+ * The Hungarian gold florin (R-024, 2026-12-14), from Wikipedia ("Ducat", "Hungarian forint",
+ * Internet Archive copies): Charles Robert's florentinus of 1325, on Florence's standard of 3.5 g
+ * at 98.6% (its weight assumed, D), its purity kept by Louis I; from 1526 the ducat of 3.53133 g at
+ * 98.6%, C.
+ */
+const DUCAT = (quote: string | string[]) => doc('enwiki-ducat', quote);
+const HUNGARY_GOLD_STANDARDS: Standard[] = [
+	{
+		years: [1325, 1525],
+		grams: 3.5 * 0.986,
+		tier: 'D',
+		how: 'Florence’s florin of 3.5 g at 98.6% gold, 3.45 g of gold (derived): the Hungarian coin was named after it and Louis I kept its purity; its weight is taken as Florence’s.',
+		cites: [
+			doc(
+				'enwiki-hungarian-forint',
+				'In Hungary, the florentinus (later forint), also a gold-based currency, was used from 1325 under Charles Robert'
+			),
+			DUCAT([
+				'both of 3.5 grams of 98.6% fine gold',
+				"Charles I of Hungary began a gold coinage exploiting ores of Aba's ancient gold mines.",
+				'but he maintained the purity of the gold.'
+			])
+		],
+		source: 'wiki-ducat'
+	},
+	{
+		years: [1526, 1753],
+		grams: 3.53133 * 0.986,
+		tier: 'C',
+		how: 'The Hungarian ducat of 3.53133 g at 98.6% gold, 3.48 g of gold (derived), struck from 1526.',
+		cites: [
+			DUCAT([
+				'brought this system to Hungary in 1526, when he inherited its throne.',
+				'Hungary continued to strike ducats with 3.53133 grams of 98.6% fine gold.'
+			])
+		],
+		source: 'wiki-ducat'
+	}
+];
 const FATIMID = (quote: string | string[]) => doc('enwiki-fatimid-coinage', quote);
 const FATIMID_STANDARDS: Standard[] = [
 	{
@@ -6218,6 +6283,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-ETA', hub: 'XAU', reach: REACH, anchors: anchorsOf(AKSUM_STANDARDS) },
 	{ id: 'X-EGF', hub: 'XAU', reach: REACH, anchors: anchorsOf(FATIMID_STANDARDS) },
 	{ id: 'X-MLC', hub: 'XAU', reach: REACH, anchors: anchorsOf(COWRIE_STANDARDS) },
+	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
 	{ id: 'X-TNC', hub: 'XAU', reach: REACH, anchors: anchorsOf(CARTHAGE_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },
@@ -6401,6 +6467,7 @@ export const ANCIENT_CITES = [
 		...AKSUM_STANDARDS,
 		...FATIMID_STANDARDS,
 		...COWRIE_STANDARDS,
+		...HUNGARY_GOLD_STANDARDS,
 		...CARTHAGE_STANDARDS,
 		...GRIVNA_STANDARDS,
 		...MUSCOVY_EARLY,
