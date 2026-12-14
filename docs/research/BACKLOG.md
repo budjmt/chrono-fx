@@ -121,6 +121,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-081](#r-081) | The escudos' $: cifrão or one stroke, by currency and era                        | P3  | open       |             |                                              |
 | [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | done       |             |                                              |
 | [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | done       | Claude Code |                                              |
+| [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | open       |             |                                              |
 
 Next free ID: **R-084**.
 
@@ -1046,7 +1047,7 @@ vols. IV–V) give `X-XWG` for 1401–1702, C (1693–1702 D, London-weighted), 
 of work" before 1703 (spec D14). See the [verification, 2026-12-14](investigations/R-034-english-day-wages/REPORT.md).
 Still open: **1351–1400** (only interpolated, E: a decade series for labourers, e.g. from Rogers vol. II's entries
 or Westminster's accounts 40–46, would close it); **1703–1914** (Rogers vol. VII's entries give decade medians to 1793, D: R-083, done;
-Bowley's 1900 farm-wage averages give 1795–1893, C, a sixth of a week, the Board of Trade's index (17th Abstract, 1916) 1894–1913, Bowley's wartime estimates (1921) 1915–1920, statements in Hansard of farm workers' minimum wages 1921–2007 and the Wages Board's reports for 1953–61 and 2009, integrated 2026-12-14; England is covered to 2010. Open: 1985–1997 has no point (interpolated, E) and 1998–2000 rests on members' speeches; the Board's yearly reports of the 1980s–90s would fill it (the 1999 one is a lending copy), and a scan of ministers' written answers 1982–99 on api.parliament.uk found the rate only for 1982–84, and 1351–1400).
+Bowley's 1900 farm-wage averages give 1795–1893, C, a sixth of a week, the Board of Trade's index (17th Abstract, 1916) 1894–1913, Bowley's wartime estimates (1921) 1915–1920, statements in Hansard of farm workers' minimum wages 1921–2007 and the Wages Board's reports for 1953–61 and 2009, integrated 2026-12-14; England is covered to 2010. Open: 1985–1997 has no point (interpolated, E; R-084) and 1998–2000 rests on members' speeches; the Board's yearly reports of the 1980s–90s would fill it (the 1999 one is a lending copy), and a scan of ministers' written answers 1982–99 on api.parliament.uk found the rate only for 1982–84, and 1351–1400).
 
 - **Question:** "In days of work" has English wages only for 1342–50; Clark's and Phelps Brown–Hopkins's series have
   no open licence. Find an openly licensed (or public-domain primary) series of unskilled or building labourers'
@@ -2280,6 +2281,29 @@ P2 · Suited to: Codex · Origin: R-034, 2026-12-14
   entries rarely say which: outside London and Yorkshire 13, 12, —, 14, 14, 14, 14, 16d; London 20d to 1713; Yorkshire
   8–10d in the 1740s, 16d from the 1770s. `X-XWG` takes the first, D, with 1783–1793 from Yorkshire; "in days of work"
   is offered before 1794 (spec D14). Not done: Arthur Young's tours as a check.
+
+<a id="r-084"></a>
+
+### R-084 · England's farm minimum wage, 1962–68 and 1985–97
+
+P3 · Suited to: Codex or Deep Research (sources may need a library) · Origin: R-034, 2026-12-14
+
+- **Gap:** `X-XWG` (a day's wage) follows the Agricultural Wages Board's minimum for an ordinary adult farm worker
+  in England and Wales, but has no point for 1985–1997 (£82.80 for 40 hours in June 1984, then members' £4.12 an
+  hour in 1998) or for 1962–63 and 1966–68 (169s for 46 hours in 1961, £9 10s for 45 hours in 1964, £11 11s for 44
+  hours in 1969). Those years are interpolated (E).
+- **Question:** the minimum weekly (or hourly) rate for the ordinary / standard adult worker, with the standard
+  week's hours and the date each rate took effect, for every award 1962–1968 and 1985–1997. Likely sources: the
+  Board's or MAFF's yearly reports (_Safety, Health, Welfare and Wages in Agriculture_ to the 1960s; _Report on Wages
+  in Agriculture_ later), the Agricultural Wages Orders themselves, MAFF's _Wages and Employment Enquiry_ or
+  _Earnings and Hours of Agricultural and Horticultural Workers_, or Hansard (Commons and Lords).
+- **Already searched (2026-12-14, Claude Code):** Hansard written answers listed on the yearly pages of 13 MAFF
+  ministers and 6 questioners, 1982–99, and 7 ministers 1961–68, on api.parliament.uk (rates found only for
+  1982–84 and 1964–65); TheyWorkForYou (indexes written answers from about 2000 only); hansard.parliament.uk
+  (refuses scripts; a browser search found members' figures only); the Internet Archive (the 1962 report and the
+  2009 one; the 1999 report is a lending copy only); GOV.UK (reports for 2009–13 only); the 2013 impact assessment
+  (current rates only). Peers' answers were not searched.
+- **Acceptance:** S1, S2, S3; each rate quoted with its page or column, and the week's hours.
 
 ## Ideas (post-v1)
 
