@@ -521,7 +521,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Heavy full-time hired work in Babylonia, 610–501 BCE: 2 to 10 shekels of silver a month by period, from a survey of the contracts, so about 3 to 15 days a shekel; rated D.'
+			'Paid work in Babylonia, 610–501 BCE: a shekel of silver a month for light work (guards, shepherds) and unskilled temple labourers’ silver rations of 0.75 to 1.5 shekels to 539 BCE, about 30 days a shekel; heavy hired work under Darius at 5 shekels, about 6 days; rated D.'
 	},
 	'banaji-2001': {
 		group: 'fx',

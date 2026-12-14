@@ -1301,7 +1301,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'jursa-2015': {
 		id: 'jursa-2015',
-		name: 'Jursa (2015), labor in Babylonia in the first millennium BC (hired wages in silver)',
+		name: 'Jursa (2015), labor in Babylonia in the first millennium BC (wages and rations in silver)',
 		url: 'https://www.academia.edu/12080742/Labor_in_Babylonia_in_the_First_Millennium_BC',
 		license: '© the author; figures cited as facts, with short quotes',
 		ref: {

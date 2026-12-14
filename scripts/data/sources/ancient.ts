@@ -5352,40 +5352,28 @@ const farberWages = (): AncientAnchor[] =>
 		hub: 'X-XBS'
 	}));
 /**
- * Babylonia, 610–501 BCE (Jursa 2015, pp. 349–360): silver wages a month for heavy full-time hired
- * work. 3 to 5 shekels before Nebuchadnezzar's late years; from then to the middle of Nabonidus' reign
- * 2 shekels the common least, with Sippar's hirelings at 3 to 4 (Nabonidus' 13th and 14th years);
- * under Darius 5 for private building, 7 to 10 for corvée abroad and soldiers. Days a shekel at 30
- * days a month: 30 / shekels (derived). D. Far above the "iconic" shekel a month of the law codes
- * and Assur's harvest hand, which Jursa says "has little economic reality" for such work.
+ * Babylonia, 610–539 BCE (Jursa 2015, pp. 359–360): a shekel a month is paid for light or
+ * intermittent work, guards and shepherds, never for heavy or continuous work; Uruk's silver
+ * "rations" for its unskilled temple labourers were 1.5 shekels a month in Nebuchadnezzar's 12th
+ * to 24th years (593–581 BCE), then 0.75 to 1 to the end of Nabonidus' reign. 30 days a shekel (20
+ * to 40), as at Assur and in Hammurabi's law. D.
+ *
+ * 538–501 BCE: no such figure; heavy hired work under Darius, 5 shekels a month for private
+ * building (7 to 10 for corvée abroad and soldiers), 6 days a shekel (3 to 6). D, and heavier work
+ * than the points either side.
  */
-const JURSA_ICONIC = book(
-	'jursa-2015',
-	360,
-	'the often invoked “standard” (or “iconic”) wage of one shekel per month'
-);
-const JURSA_BEFORE = book(
-	'jursa-2015',
-	360,
-	'Before and after this period, monthly wages paid for heavy labor were higher: three to five shekels'
-);
-const JURSA_LEAST = [
+const JURSA_LIGHT = [
 	book(
 		'jursa-2015',
 		360,
-		'two shekels per month is the lower limit of what can be considered common'
+		'Even the wage of one shekel per month is never paid for a full-time occupation involving heavy, or even just continuous labor (in contrast to guard or shepherding duties, for example).'
 	),
+	book('jursa-2015', 359, 'Between 12 and 24 Nbk, the standard was 1.5 shekels'),
 	book(
 		'jursa-2015',
-		360,
-		'even this is probably only true from the late years of Nebuchadnezzar to the middle of the reign of Nabonidus'
-	),
-	book(
-		'jursa-2015',
-		353,
-		'these hirelings were paid silver wages of around three to four shekels per month'
-	),
-	book('jursa-2015', 349, 'a hireling only works for three shekels (per month)')
+		359,
+		'thereafter, monthly payments fell to between 0.75 and 1 shekel and remained roughly on this level until the end of the reign of Nabonidus'
+	)
 ];
 const JURSA_DARIUS = [
 	book(
@@ -5399,48 +5387,30 @@ const JURSA_DARIUS = [
 		'the single wage we have from the second decade, five shekels for private building work'
 	)
 ];
-const jursaWages = (): AncientAnchor[] =>
-	(
-		[
-			[
-				-609,
-				-575,
-				4,
-				3,
-				5,
-				'before Nebuchadnezzar’s late years, 610–576 BCE: 3 to 5 shekels a month',
-				[JURSA_ICONIC, JURSA_BEFORE]
-			],
-			[
-				-574,
-				-538,
-				3,
-				2,
-				4,
-				'from Nebuchadnezzar’s late years to Nabonidus, 575–539 BCE: 2 shekels a month the common least, hirelings at Sippar 3 to 4',
-				JURSA_LEAST
-			],
-			[
-				-537,
-				-500,
-				5,
-				5,
-				10,
-				'under Cyrus, Cambyses and Darius, 538–501 BCE: 5 shekels a month for private building under Darius, 7 to 10 for corvée abroad and soldiers',
-				JURSA_DARIUS
-			]
-		] as [Year, Year, number, number, number, string, Citation[]][]
-	).map(([from, to, mid, lo, hi, how, cites]) => ({
-		year: (from + to) / 2,
-		span: (to - from) / 2,
-		value: 30 / mid,
-		low: 30 / hi,
-		high: 30 / lo,
-		tier: 'D' as Tier,
+const jursaWages = (): AncientAnchor[] => [
+	{
+		year: (-609 + -538) / 2,
+		span: (-538 - -609) / 2,
+		value: 30,
+		low: 20,
+		high: 40,
+		tier: 'D',
 		source: 'jursa-2015',
-		note: `Heavy full-time hired work in Babylonia ${how}, so about ${(30 / mid).toFixed(1)} days a shekel at 30-day months (derived). ${cites.map(citeText).join(' ')}`,
+		note: `Light or intermittent paid work in Babylonia, 610–539 BCE: a shekel a month, for guards and shepherds; Uruk’s unskilled temple labourers had 1.5 shekels a month in silver in 593–581 BCE, then 0.75 to 1. About 30 days a shekel (20 to 40) at 30-day months (derived). ${JURSA_LIGHT.map(citeText).join(' ')}`,
 		hub: 'X-XBS'
-	}));
+	},
+	{
+		year: (-537 + -500) / 2,
+		span: (-500 - -537) / 2,
+		value: 6,
+		low: 3,
+		high: 6,
+		tier: 'D',
+		source: 'jursa-2015',
+		note: `Heavy hired work in Babylonia under Darius, about 520–501 BCE: 5 shekels a month for private building, 7 to 10 for corvée abroad and soldiers, so about 6 days a shekel (3 to 6) at 30-day months (derived); heavier work than the points either side. ${JURSA_DARIUS.map(citeText).join(' ')}`,
+		hub: 'X-XBS'
+	}
+];
 const assurWage = (): AncientAnchor => ({
 	year: -620,
 	span: 10,
@@ -6872,7 +6842,7 @@ export const ANCIENT_CITES = [
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
-	...[JURSA_ICONIC, JURSA_BEFORE, ...JURSA_LEAST, ...JURSA_DARIUS].map((cite) => ({
+	...[...JURSA_LIGHT, ...JURSA_DARIUS].map((cite) => ({
 		label: 'ANCIENT X-XWG 610–501 BCE (Babylonia)',
 		cite
 	})),

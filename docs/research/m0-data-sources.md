@@ -1188,14 +1188,15 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   = 360 / wage (derived, 30-day months): about 70, 22, 34 and 39. D, hub `X-XBS`. Before Hammurabi he has only seven
   texts, and the law codes' baseline is already the Hammurabi point.
 - **Babylonia, 610–501 BCE:** Jursa, "Labor in Babylonia in the first millennium BC", in _Labor in the Ancient World_
-  (2015), pp. 349–360, from a copy the user supplied (© the author; figures as facts, short quotes): heavy full-time
-  hired work paid 3 to 5 shekels a month before Nebuchadnezzar's late years; from then to the middle of Nabonidus' reign
-  "two shekels per month is the lower limit of what can be considered common", with Sippar's hirelings at "around three
-  to four"; under Darius 5 for private building (7 to 10 for corvée abroad and soldiers). Days a shekel = 30 / shekels
-  (derived): 7.5, 10 and 6, D, hub `X-XBS`. Jursa says the "iconic" shekel a month of the law codes has little economic
-  reality for heavy work, so these sit three to four times above Assur's harvest hand and Hammurabi's law.
-- **Late Rome, 302–549 CE:** Banaji, _Agrarian Change in Late Antiquity_ (OUP, 2001), p. 66, read from a copy the user
-  approved (figures as facts, short quotes): casual labour at 400 to 650 drachmas a day in 314 (CPR VIII 22): 100 to
+  (2015), pp. 349–360, read from a copy in the user's cache (© the author; figures as facts, short quotes). Heavy
+  full-time hired work paid 2 to 5 shekels a month before Darius, far above the "iconic" shekel a month, which "is
+  never paid for a full-time occupation involving heavy, or even just continuous labor (in contrast to guard or
+  shepherding duties, for example)". For lighter work, as the other points measure: 610–539 BCE at a shekel a month,
+  with Uruk's silver "rations" for unskilled temple labourers (1.5 shekels in 593–581 BCE, then 0.75 to 1 to the end
+  of Nabonidus): 30 days a shekel (20 to 40), D, hub `X-XBS`. 538–501 BCE has no such figure: Darius' heavy hired
+  work, 5 shekels for private building (7 to 10 for corvée abroad and soldiers), 6 days a shekel (3 to 6), D.
+- **Late Rome, 302–549 CE:** Banaji, _Agrarian Change in Late Antiquity_ (OUP, 2001), p. 66, read from a copy in the user's
+  cache (figures as facts, short quotes): casual labour at 400 to 650 drachmas a day in 314 (CPR VIII 22): 100 to
   162.5 denarii, 314 ± 4, D, hub `X-XRD`; and casual urban workers "in the Byzantine period" usually at "1 keration per
   day": 24 days a solidus, 315–549, D, hub `X-XRS`, near Morrisson and Cheynet's 25 from 550 (his sources are of the 6th
   and 7th centuries). 302–309 is joined to the Edict (E). Not used: his 3 solidi a year for a goldsmith's helper (588)
