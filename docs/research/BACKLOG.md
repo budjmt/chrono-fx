@@ -2109,6 +2109,13 @@ P3 · Suited to: the user's decision, or Deep Research · Origin: R-079, 2026-12
 - **Inference:** both articles say the Institut d'Émission's notes of 1953 were "dual denominated" in piastre and
   kip or đồng, so 1953 is when the names first appeared on notes still of the Indochinese piastre, and 1955 when
   each became a currency of its own. Unverified against a primary source.
+- **Found 2026-12-14 (Claude Code):** the UN _Statistical Yearbook 1955_ (table 159, p. 462 of the scan, read
+  from the page image) still gives one currency, "Cambodia, Laos and Vietnam (Piastre)", for every year to 1954:
+  4.869, 4.858 and 4.857 US cents in 1950–52, 2.857 in 1953 ("Beginning 11 May", note 37) and 2.857 in 1954. It
+  supports the Bundesbank's 1955 for the kip and the South Vietnamese piastre as currencies of their own, and the
+  inference above for 1953. Not a decree; the issuing bank's reports and the Paris agreements of December 1954 are
+  still unread. Searches of the Internet Archive for the Institut d'Émission's and the Banque Nationale du Laos's
+  reports found nothing.
 - **Question:** which date is each currency's own, from the decrees or the issuing banks' reports; if 1953, the
   French Indochinese piastre (`X-ICP`) and its successor links change too.
 - **Acceptance:** S1, S3, S4.
