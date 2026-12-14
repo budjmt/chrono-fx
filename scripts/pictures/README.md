@@ -132,8 +132,18 @@ Trinidad and Tobago dollar, Dominican peso, ringgit, Kenyan shilling, Nepalese r
 franc and Ugandan shilling, and coins of the Gibraltar and Falkland Islands pounds and the Zimbabwe
 Gold. They are stored at most 500 pixels across, never used as icons, and those showing a note flat
 and whole carry a SPECIMEN overprint. The Ghana cedi's notes come from English Wikipedia too, as
-public domain under Ghana's law. Still without a picture of current designs: the Hong Kong dollar,
+public domain under Ghana's law. Still without a picture of current designs after the first pass: the Hong Kong dollar,
 the Gulf currencies, the yen, New Taiwan dollar, đồng and others whose Wikipedia article holds none.
+
+A second pass the same day added English Wikipedia's fair-use copies for the Aruban florin, Brunei,
+Fijian and Guyanese dollars, Chilean peso and Peruvian sol, lempira, Jordanian dinar, rufiyaa, kina,
+Central African CFA franc, Algerian dinar, St Helena pound and the Hong Kong dollar's coins, and
+found free Commons photos of current pieces of the yen (the 500 yen coin of 2021 and the 1,000 yen
+note of 2024), dirham, Bahraini dinar, new shekel, forint and convertible mark. Still without a
+picture of current designs: the Hong Kong dollar's notes, the Qatari riyal, the New Taiwan dollar,
+the đồng, the yuan and others whose Wikipedia article holds none, among them the Angolan kwanza,
+Burundian franc, Eritrean nakfa, Icelandic króna, Libyan dinar, São Tomé dobra, South Sudanese
+pound, Samoan tālā, Tongan paʻanga and the Zambian kwacha.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:

@@ -1530,6 +1530,194 @@ export interface RestrictedUse {
 }
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// Used as fair use (D15), through English Wikipedia's copies (2026-12-14, second pass).
+	'2019 Obverse 10 Florin.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/6/67/2019_Obverse_10_Florin.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:2019_Obverse_10_Florin.jpg',
+		license: 'Fair use',
+		author: 'Centrale Bank van Aruba',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'Brunei 5 dollar 2011 polymer note.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/c/c7/Brunei_5_dollar_2011_polymer_note.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Brunei_5_dollar_2011_polymer_note.jpg',
+		license: 'Fair use',
+		author: 'Autoriti Monetari Brunei Darussalam',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Billetes de Chile.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/f/f9/Billetes_de_Chile.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Billetes_de_Chile.png',
+		license: 'Fair use',
+		author: 'Banco Central de Chile',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'New5fijidollar.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/0/09/New5fijidollar.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:New5fijidollar.png',
+		license: 'Fair use',
+		author: 'Reserve Bank of Fiji',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'GYDnotes.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/b/b1/GYDnotes.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:GYDnotes.png',
+		license: 'Fair use',
+		author: 'Bank of Guyana',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'20Lempira.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/a/a5/20Lempira.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:20Lempira.jpg',
+		license: 'Fair use',
+		author: 'Banco Central de Honduras',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'10 JOD Obverse1.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/5/5e/10_JOD_Obverse1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:10_JOD_Obverse1.jpg',
+		license: 'Fair use',
+		author: 'Central Bank of Jordan',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'1 Maldivian rufiyaa coin.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/c/c0/1_Maldivian_rufiyaa_coin.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:1_Maldivian_rufiyaa_coin.jpg',
+		license: 'Fair use',
+		author: 'Maldives Monetary Authority',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'Peru Currency.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/d/d3/Peru_Currency.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Peru_Currency.png',
+		license: 'Fair use',
+		author: 'Banco Central de Reserva del Perú',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'K50back.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/e/ec/K50back.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:K50back.jpg',
+		license: 'Fair use',
+		author: 'Bank of Papua New Guinea',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'Central African CFA franc (1000-franc bill).jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/1/1d/Central_African_CFA_franc_%281000-franc_bill%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Central_African_CFA_franc_(1000-franc_bill).jpg',
+		license: 'Fair use',
+		author: 'Bank of Central African States',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Scan of 4 Algerian coins.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/9/9d/Scan_of_4_Algerian_coins.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Scan_of_4_Algerian_coins.jpg',
+		license: 'Fair use',
+		author: 'Bank of Algeria',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'St helena£1.JPG': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/7/7c/St_helena%C2%A31.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:St_helena£1.JPG',
+		license: 'Fair use',
+		author: 'Government of St Helena',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'HKD coins both side.png': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/0/09/HKD_coins_both_side.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:HKD_coins_both_side.png',
+		license: 'Fair use',
+		author: 'Hong Kong Monetary Authority',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
 	// Used without a free license (D15), through English Wikipedia's copies (2026-12-14).
 	'Bank of England £50 Series G II obverse.jpg': {
 		image:
@@ -2896,7 +3084,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	AWG: [
 		{ file: 'Aruba Florin munt.jpg', shape: 'coin', alt: 'Aruban 1 florin coin, 1998' },
-		{ file: 'Aruba Florin kop.jpg', shape: 'coin', alt: 'Aruban 1 florin coin: Queen Beatrix' }
+		{ file: 'Aruba Florin kop.jpg', shape: 'coin', alt: 'Aruban 1 florin coin: Queen Beatrix' },
+		{
+			file: '2019 Obverse 10 Florin.jpg',
+			shape: 'note',
+			alt: '10 florin note of the 2019 series'
+		}
 	],
 	BAM: [
 		{
@@ -2908,6 +3101,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '100 KM lice 1998 FBiH (BiH).jpg',
 			shape: 'note',
 			alt: '100 convertible marks note, 1998 (specimen)'
+		},
+		{
+			file: '5 Feninga avers (BiH).png',
+			shape: 'coin',
+			alt: '5 fening coin, 2006'
 		}
 	],
 	EEK: [
@@ -2972,6 +3170,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Saint Helena - 25p - 1973 Tercentenary.jpg',
 			shape: 'coin',
 			alt: 'St Helena 25 pence, 1973, for the tercentenary'
+		},
+		{
+			file: 'St helena£1.JPG',
+			shape: 'coin',
+			alt: '£1 coin'
 		}
 	],
 	TWD: [
@@ -3439,6 +3642,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '20000-chilean-pesos-banknote-andres-bello-obverse-1.jpg',
 			shape: 'note',
 			alt: '20,000 pesos note of the Central Bank of Chile (Andrés Bello)'
+		},
+		{
+			file: 'Billetes de Chile.png',
+			shape: 'note',
+			alt: 'Notes of the 2009 series'
 		}
 	],
 	MMK: [
@@ -3552,6 +3760,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Gold standard one yen banknote 1916 Japan.jpg',
 			shape: 'note',
 			alt: '1 yen note, 1916'
+		},
+		{
+			file: '500 yen bicolor clad coin reverse.jpg',
+			shape: 'coin',
+			alt: '500 yen coin, 2021'
+		},
+		{
+			file: 'Series F 1K Yen Bank of Japan note - obverse.jpg',
+			shape: 'note',
+			alt: '1,000 yen note of Series F, 2024'
 		}
 	],
 	USD: [
@@ -4337,6 +4555,130 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Coin of Khosrow II, minted in Bishapur.jpg',
 			shape: 'coin',
 			alt: 'Silver drachm of Khosrow II, struck at Bishapur, 590–628 CE'
+		}
+	],
+	BND: [
+		{
+			file: 'Brunei 5 dollar 2011 polymer note.jpg',
+			shape: 'note',
+			alt: '$5 polymer note, 2011'
+		}
+	],
+	FJD: [
+		{
+			file: 'New5fijidollar.png',
+			shape: 'note',
+			alt: '$5 note, 2013'
+		}
+	],
+	GYD: [
+		{
+			file: 'GYDnotes.png',
+			shape: 'note',
+			alt: 'Notes of the Guyanese dollar'
+		}
+	],
+	HNL: [
+		{
+			file: '20Lempira.jpg',
+			shape: 'note',
+			alt: '20 lempiras note, both sides'
+		}
+	],
+	JOD: [
+		{
+			file: '10 JOD Obverse1.jpg',
+			shape: 'note',
+			alt: '10 dinars note'
+		}
+	],
+	MVR: [
+		{
+			file: '1 Maldivian rufiyaa coin.jpg',
+			shape: 'coin',
+			alt: '1 rufiyaa coin'
+		}
+	],
+	PEN: [
+		{
+			file: 'Peru Currency.png',
+			shape: 'note',
+			alt: 'Notes of the 2021 series'
+		}
+	],
+	PGK: [
+		{
+			file: 'K50back.jpg',
+			shape: 'note',
+			alt: '50 kina commemorative note, 2008'
+		}
+	],
+	XAF: [
+		{
+			file: 'Central African CFA franc (1000-franc bill).jpg',
+			shape: 'note',
+			alt: '1,000 francs note, 2022'
+		}
+	],
+	DZD: [
+		{
+			file: 'Scan of 4 Algerian coins.jpg',
+			shape: 'coin',
+			alt: 'Coins of the Algerian dinar, 1998'
+		}
+	],
+	HKD: [
+		{
+			file: 'HKD coins both side.png',
+			shape: 'coin',
+			alt: 'Coins of the Hong Kong dollar'
+		}
+	],
+	AED: [
+		{
+			file: 'UAE 1 dirham coin, reverse.jpg',
+			shape: 'coin',
+			alt: '1 dirham coin, 2014'
+		}
+	],
+	BHD: [
+		{
+			file: 'Bahrain 100 fils 1992.jpg',
+			shape: 'coin',
+			alt: '100 fils coin, 1992'
+		}
+	],
+	ILS: [
+		{
+			file: 'Israeli 2 New-Shekel coins.jpg',
+			shape: 'coin',
+			alt: '2 new shekels coins, 2017'
+		}
+	],
+	HUF: [
+		{
+			file: 'Hungarian money 2000 (cropped).jpg',
+			shape: 'note',
+			alt: '2,000 forints note, 2016 series'
+		}
+	],
+	'X-INT': [
+		{
+			file: 'Islamic Sultanates. Delhi. Shams al-Dīn Iltutmish. AH 607-633 AD 1210-1235. AR Tanka (25mm, 11.07 g, 6h). Sind type.jpg',
+			shape: 'coin',
+			alt: 'Silver tanka of Iltutmish, 1210–1235'
+		}
+	],
+	'X-ING': [
+		{
+			file: 'Gupta Empire, Samudragupta, 335-380 AD, Gold Dinar, 7.9g, Javelin Type.jpg',
+			shape: 'coin',
+			alt: 'Gold dinar of Samudragupta, javelin type, 335–380 CE'
+		},
+		{
+			file: 'India, Chandragupta II, Gupta Period - Coin with Figure of an Archer - 1977.62 - Cleveland Museum of Art.jpg',
+			shape: 'coin',
+			alt: 'Gold dinar of Chandragupta II, archer type, 375–415 CE'
 		}
 	]
 };
