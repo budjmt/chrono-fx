@@ -5023,6 +5023,30 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: '1 bolívar coin, 2021'
 		}
+	],
+	'X-ETA': [
+		{
+			file: 'Ezana gold coin with new moon and disc, 300-340 (circa). British Museum. 1989,0518.41.jpg',
+			shape: 'coin',
+			alt: 'Gold coin of Ezana with the crescent and disc, about 300–340 CE'
+		},
+		{
+			file: 'Ezana gold coin with cross. British Museum. 1921,0316.1.jpg',
+			shape: 'coin',
+			alt: 'Gold coin of Ezana with the cross, about 340–400 CE'
+		}
+	],
+	'X-TNC': [
+		{
+			file: 'Carthage EL shekel 2250013.jpg',
+			shape: 'coin',
+			alt: 'Electrum shekel with the head of Tanit and a horse, about 310–290 BCE'
+		},
+		{
+			file: 'Carthage, gold half shekel, 241-238 BC.jpg',
+			shape: 'coin',
+			alt: 'Gold half shekel of the Libyan revolt, 241–238 BCE'
+		}
 	]
 };
 
