@@ -1381,6 +1381,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   copy of 2025-12-19): half an aureus of 2.725 g (Endybis, 270–329), 1.70 g after Constantine's reform of 324 (from 330),
   1.5 g under Israel (570–600), each at 90% gold, the lowest purity recorded, pure the high end: D. Still open: assays
   by reign (Munro-Hay's catalogue).
+- 2026-12-14: the Carthaginian shekel (`X-TNC`, 410–146 BCE) added by the gold in its electrum, from Wikipedia
+  ("Carthaginian currency", Internet Archive copy of 2025-12-27), Jenkins and Lewis's groups: III (c. 350–320 BCE) 9.4 g
+  at 95%, C; IV (310s) 7.2 g at 72%, D; VII (c. 270) 7.2 g at 45%, D. Not used: Groups V–VI (55–60%, 43–47%, dated
+  only "throughout this period") and the Punic War issues of uncertain date and content. Still open: the silver
+  shekel's standard (7.2 g, Phoenician) and fineness, for the years outside 350–270 BCE.
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
   0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the

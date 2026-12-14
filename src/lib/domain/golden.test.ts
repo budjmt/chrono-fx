@@ -1792,6 +1792,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(silver(1803)).toMatchObject({ tier: 'C' });
 	});
 
+	it('weighs the Carthaginian shekel by its electrum’s gold (R-024)', () => {
+		const OZ = 31.1034768;
+		const gold = (y: number) => run(1, 'X-TNC', y, 'XAU', y, 'cti');
+		near(amount(gold(-335)) * OZ, 9.4 * 0.95, 1e-5);
+		expect(gold(-335)).toMatchObject({ tier: 'C' });
+		near(amount(gold(-270)) * OZ, 7.2 * 0.45, 1e-5);
+	});
+
 	it('weighs the Aksumite gold coin (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-ETA', y, 'XAU', y, 'cti');

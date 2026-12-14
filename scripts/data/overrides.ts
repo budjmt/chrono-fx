@@ -640,6 +640,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-EGD': ['EG', 'CY', 'LY'], // the Ptolemaic kingdom
 	'X-INK': ['AF', 'PK', 'IN', 'TJ', 'UZ'], // the Kushan empire
 	'X-ETA': ['ET', 'ER', 'SD', 'YE'], // the kingdom of Aksum
+	'X-TNC': ['TN', 'LY', 'DZ', 'ES', 'IT'], // Carthage, with its Spanish, Sicilian and Sardinian mints
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica
 	'X-XPD': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, Persia at its heart
 	'X-XSN': ['IR', 'IQ'], // the Sasanian empire

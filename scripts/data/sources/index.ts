@@ -2202,6 +2202,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/recordsofcoinage01cochuoft'
 		}
 	},
+	'wiki-carthaginian-currency': {
+		id: 'wiki-carthaginian-currency',
+		name: 'Wikipedia — Carthaginian currency (the electrum shekel’s gold, 350–270 BCE)',
+		url: 'https://en.wikipedia.org/wiki/Carthaginian_currency',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Carthaginian currency',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Carthaginian_currency',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-aksumite-currency': {
 		id: 'wiki-aksumite-currency',
 		name: 'Wikipedia — Aksumite currency (the gold coin, 270–600)',

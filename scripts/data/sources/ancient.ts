@@ -266,6 +266,20 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Cocoa bean'
 	},
 	{
+		id: 'X-TNC',
+		name: 'Carthaginian shekel',
+		aliases: ['Carthage', 'Carthaginian', 'Punic', 'shekel', 'electrum shekel', 'Tunisia'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// From the first silver (Series I, 410–390 BCE) to the city's fall in 146 BCE.
+		validFrom: -409,
+		validTo: -146,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Carthaginian currency'
+	},
+	{
 		id: 'X-ETA',
 		name: 'Aksumite gold coin',
 		aliases: ['Aksum', 'Axum', 'Aksumite', 'Endybis', 'Ezana', 'Ethiopia', 'Eritrea', 'AU unit'],
@@ -5232,6 +5246,54 @@ const KUSHAN = (quote: string | string[]) => doc('enwiki-kushan-empire', quote);
  * with pure gold the high end, D.
  */
 const AKSUM = (quote: string | string[]) => doc('enwiki-aksumite-currency', quote);
+/**
+ * The Carthaginian shekel by the gold in its electrum (R-024, 2026-12-14), from Wikipedia
+ * ("Carthaginian currency", an Internet Archive copy), Jenkins and Lewis's groups: III (c. 350–320
+ * BCE) 9.4 g at 95% gold, C; IV (from the 310s) 7.2 g at 72%, D; VII (c. 270) 7.2 g at 45%, D. The
+ * electrum's silver (at most 0.2 g of gold's worth) is left out.
+ */
+const CARTHAGE = (quote: string | string[]) => doc('enwiki-carthaginian-currency', quote);
+const CARTHAGE_STANDARDS: Standard[] = [
+	{
+		years: [-349, -320],
+		grams: 9.4 * 0.95,
+		tier: 'C',
+		how: 'Jenkins and Lewis’s Group III, the first large electrum issue (c. 350–320 BCE): an overweight shekel of 9.4 g at 95% gold, 8.93 g of gold (derived).',
+		cites: [
+			CARTHAGE([
+				'the first large Carthaginian electrum issue (95% gold, 5% silver)',
+				'which began being minted some time after 350 BC and continued until around 320 BC. It consists of an overweight shekel of 9.4 g'
+			])
+		],
+		source: 'wiki-carthaginian-currency'
+	},
+	{
+		years: [-315, -306],
+		grams: 7.2 * 0.72,
+		tier: 'D',
+		how: 'Group IV, perhaps from the 310s BCE: the normal shekel of 7.2 g at 72% gold, 5.18 g of gold (derived).',
+		cites: [
+			CARTHAGE([
+				'perhaps began to be minted in the 310s BC',
+				'It returned to the normal shekel of 7.2 g',
+				'had a much lower gold content than the previous group (72% gold, 28% silver).'
+			])
+		],
+		source: 'wiki-carthaginian-currency'
+	},
+	{
+		years: [-272, -268],
+		grams: 7.2 * 0.45,
+		tier: 'D',
+		how: 'Group VII, around 270 BCE: 7.2 g at 45% gold, 3.24 g of gold (derived).',
+		cites: [
+			CARTHAGE(
+				'electrum was produced around 270 BC and has the same weight (7.2 g), gold content (45%)'
+			)
+		],
+		source: 'wiki-carthaginian-currency'
+	}
+];
 const AKSUM_GOLD = AKSUM([
 	'Despite decreases in weight, the purity of the gold was largely maintained, even by later kings.',
 	'the lowest purity of gold recorded thus far for Aphilas is 90 percent.'
@@ -5730,6 +5792,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-EGD', hub: 'XAG', reach: REACH, anchors: anchorsOf(PTOLEMAIC_STANDARDS) },
 	{ id: 'X-INK', hub: 'XAU', reach: REACH, anchors: anchorsOf(KUSHAN_STANDARDS) },
 	{ id: 'X-ETA', hub: 'XAU', reach: REACH, anchors: anchorsOf(AKSUM_STANDARDS) },
+	{ id: 'X-TNC', hub: 'XAU', reach: REACH, anchors: anchorsOf(CARTHAGE_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
@@ -5909,6 +5972,7 @@ export const ANCIENT_CITES = [
 		...PTOLEMAIC_STANDARDS,
 		...KUSHAN_STANDARDS,
 		...AKSUM_STANDARDS,
+		...CARTHAGE_STANDARDS,
 		...CACAO_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
