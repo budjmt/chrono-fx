@@ -1272,6 +1272,17 @@ export const LINEAGE: LineageLink[] = [
 		}),
 		primarySuccessor: true
 	},
+	link('X-ICP', 'X-KHL', '1955-01-01', 1, 'B', {
+		...OFFICIAL(
+			'X-ICP → X-KHL',
+			book(
+				'bundesbank-metadata',
+				44,
+				'1 Indochinese piastre = 1 riel; with effect from 1 January 1955'
+			),
+			44
+		)
+	}),
 	link('X-ICP', 'X-LRK', '1955-05-05', 1, 'B', {
 		...OFFICIAL(
 			'X-ICP → X-LRK',

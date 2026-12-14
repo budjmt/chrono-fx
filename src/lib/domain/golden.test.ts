@@ -3168,6 +3168,18 @@ describe('golden: changeovers from the Bundesbank’s metadata (R-024, 2026-12-1
 		expect(link('X-ICP', 'X-SVP')).toMatchObject({ ratio: 1, primarySuccessor: true });
 		expect(link('X-BCF', 'ZRZ')).toMatchObject({ primarySuccessor: true });
 	});
+	it('keeps one Indochinese piastre to 1954, and its three successors from 1955 (R-080)', () => {
+		expect(link('X-ICP', 'X-KHL')).toMatchObject({ ratio: 1, date: '1955-01-01' });
+		const rate = (id: string, y: number) => {
+			const s = history.fx[id]!;
+			const seg = s.segments.find(([a, b]) => a <= y && y <= b)!;
+			return { value: s.values[y - s.start], tier: seg[3] };
+		};
+		expect(rate('X-ICP', 1954)).toEqual({ value: 35, tier: 'A' });
+		expect(rate('X-ICP', 1953).value).toBeCloseTo(29.87, 2);
+		expect(rate('X-LRK', 1955)).toEqual({ value: 35, tier: 'C' });
+		expect(rate('X-SVP', 1955)).toEqual({ value: 35, tier: 'C' });
+	});
 	it('marks new currencies taken at par or a round ratio from one still in use', () => {
 		for (const [from, to, ratio] of [
 			['AUD', 'PGK', 1],

@@ -990,14 +990,16 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['piastre de commerce', 'Indochina', 'Vietnam', 'Cambodia', 'Laos'],
 		issuers: ['VN', 'KH', 'LA'],
 		region: 'asia',
-		years: [1885, 1953],
+		// To 1954: the currency union of Cambodia, Laos and Vietnam ended on 31 December 1954
+		// (Bundesbank); the UN still gives one piastre for the three in 1954. The kip, riel and đồng
+		// named on the common notes from 1953 were this currency (R-080).
+		years: [1885, 1954],
 		economy: 'VN',
 		cite: wiki('French Indochinese piastre', [
 			'was the currency of French Indochina between 1887 and 1954',
 			'It was first used in 1885.'
 		]),
-		units: { units: [u(100, 'cent')], quote: 'It was subdivided into 100 cents' },
-		successors: [{ to: 'X-KHL', date: '1953', ratio: 1, article: 'Cambodian riel' }]
+		units: { units: [u(100, 'cent')], quote: 'It was subdivided into 100 cents' }
 	},
 	// R-024: South Vietnam's and the royal government of Laos's own money, which replaced the
 	// Indochinese piastre at par. Linked to it and to their successors in lineage.ts.
@@ -1142,9 +1144,16 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['Kingdom of Cambodia', 'Khmer Republic', 'Cambodia'],
 		issuers: ['KH'],
 		region: 'asia',
-		years: [1953, 1975],
+		// From 1955, when it replaced the Indochinese piastre (Bundesbank); Wikipedia's 1953 is the
+		// common notes that named it beside the piastre (R-080).
+		years: [1955, 1975],
 		economy: 'KH',
-		cite: wiki(
+		cite: book(
+			'bundesbank-metadata',
+			44,
+			'1 January 1955: Introduction of the riel (KHR); conversion rate: 1 Indochinese piastre = 1 riel'
+		),
+		article: wiki(
 			'Cambodian riel',
 			'There have been two distinct riels, the first issued between 1953 and May 1975.'
 		),
@@ -1355,10 +1364,17 @@ export const OLDER_SOURCES: Record<string, Citation> = Object.fromEntries(
 export const OLDER_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Citation }> =
 	Object.fromEntries(
 		OLDER.flatMap((o) =>
-			o.units ? [[o.id, { units: o.units.units, cite: wiki(o.cite.article!, o.units.quote) }]] : []
+			o.units
+				? [
+						[
+							o.id,
+							{ units: o.units.units, cite: wiki((o.article ?? o.cite).article!, o.units.quote) }
+						]
+					]
+				: []
 		)
 	);
 
 export const OLDER_LSD: Record<string, Citation> = Object.fromEntries(
-	OLDER.flatMap((o) => (o.lsd ? [[o.id, wiki(o.cite.article!, o.lsd)]] : []))
+	OLDER.flatMap((o) => (o.lsd ? [[o.id, wiki((o.article ?? o.cite).article!, o.lsd)]] : []))
 );

@@ -1300,6 +1300,44 @@ export const FX_PEGS: {
 	// R-024: the basic official rates of South Vietnam and royal Laos. Other rates applied to many
 	// transactions and both had free or black markets well above them, so C. Years with several
 	// rates in force (South Vietnam 1962–66, 1970–75; Laos 1958, 1972–76) are left out.
+	// R-080: the Indochinese piastre's last two years, from the UN's table, and the kip's and South
+	// Vietnam's piastre's first years at par with it (Bundesbank), before the rates above begin.
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: (130 * (100 / 4.857) + 235 * 35) / 365,
+		years: [1953, 1953],
+		tier: 'C',
+		note: 'From 11 May 1953 (the table’s note 37, p. 464), 35 piastres to the dollar (2.857 US cents); before it 20.59 (4.857 cents). The year’s average weighted by days (derived): 29.87.',
+		cite: book('un-syb-1955', 462, ['Cambodia, Laos and', 'Vietnam (Piastre)', '2.857'])
+	},
+	{
+		id: 'X-ICP',
+		to: 'USD',
+		ratio: 35,
+		years: [1954, 1954],
+		tier: 'A',
+		note: 'The official rate, 35 piastres to the dollar (2.857 US cents), for Cambodia, Laos and Vietnam alike.',
+		cite: book('un-syb-1955', 462, ['Cambodia, Laos and', 'Vietnam (Piastre)', '2.857'])
+	},
+	{
+		id: 'X-LRK',
+		to: 'USD',
+		ratio: 35,
+		years: [1955, 1956],
+		tier: 'C',
+		note: 'At par with the Indochinese piastre, 35 to the dollar since May 1953 (derived), until the first rate given for the kip itself (1957).',
+		cite: book('bundesbank-metadata', 140, '1 Indochinese piastre = 1 kip')
+	},
+	{
+		id: 'X-SVP',
+		to: 'USD',
+		ratio: 35,
+		years: [1955, 1955],
+		tier: 'C',
+		note: 'At par with the Indochinese piastre, 35 to the dollar since May 1953 (derived), before the official rate of 1956.',
+		cite: book('bundesbank-metadata', 264, '1 Indochinese piastre = 1 Vietnamese piastre')
+	},
 	{
 		id: 'X-SVP',
 		to: 'USD',

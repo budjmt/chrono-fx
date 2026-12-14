@@ -117,7 +117,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-077](#r-077) | Medieval rates against Spufford's quotations: florin, ducat and lira gaps        | P2  | open       |             |                                              |
 | [R-078](#r-078) | China's prices 1942–49: joining 1941 to 1950                                     | P2  | open       |             |                                              |
 | [R-079](#r-079) | Articles for four currencies without one                                         | P3  | done       |             |                                              |
-| [R-080](#r-080) | When the royal kip and the South Vietnamese piastre began: 1953 or 1955          | P3  | open       |             |                                              |
+| [R-080](#r-080) | When the royal kip and the South Vietnamese piastre began: 1953 or 1955          | P3  | done       |             |                                              |
 
 Next free ID: **R-081**.
 
@@ -2118,6 +2118,13 @@ P3 · Suited to: the user's decision, or Deep Research · Origin: R-079, 2026-12
   reports found nothing.
 - **Question:** which date is each currency's own, from the decrees or the issuing banks' reports; if 1953, the
   French Indochinese piastre (`X-ICP`) and its successor links change too.
+- **Decided 2026-12-14 by the user** (commit `R-080: …`), on the Bundesbank's table and the UN's: one currency to the
+  end of the union, "31 December 1954: End of the currency union with Cambodia and Laos" (Bundesbank p. 264). The
+  Indochinese piastre now runs to 1954, with the UN's 35 to the dollar for 1954 (A) and 29.87 for 1953, the year's
+  20.59 and 35 weighted by days (**derived**, C). The riel starts in 1955 ("1 January 1955: Introduction of the
+  riel", p. 44; link moved from 1953), as the kip and South Vietnam's piastre already did; their 1955–56 rates are
+  35 by par with the piastre (**derived**, C). Wikipedia's 1953 is when kip, riel and đồng first appeared on the
+  common notes; the riel's article stays its Wikipedia link.
 - **Acceptance:** S1, S3, S4.
 
 ## Ideas (post-v1)
