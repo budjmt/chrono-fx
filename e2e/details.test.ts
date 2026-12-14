@@ -97,7 +97,7 @@ test('the lightbox swipes between pictures, and zooms by pinch, wheel and double
 	const stage = gallery.locator('.stage');
 	const note = page.locator('#gallery-note');
 	await expect(note).toHaveText(/1 of \d+/);
-	await expect(stage.locator('img')).toHaveJSProperty('complete', true);
+	await expect(stage.locator('.current img')).toHaveJSProperty('complete', true);
 	const box = (await stage.boundingBox())!;
 	const [cx, cy] = [box.x + box.width / 2, box.y + box.height / 2];
 	const drag = async (dx: number) => {
@@ -107,8 +107,21 @@ test('the lightbox swipes between pictures, and zooms by pinch, wheel and double
 		await page.mouse.move(cx + dx, cy, { steps: 4 });
 		await page.mouse.up();
 	};
+	// Partway through a drag, the next picture is coming in beside the first, not under it.
+	const slots = stage.locator('.slot');
+	await expect(slots).toHaveCount(2);
+	await page.mouse.move(cx, cy);
+	await page.mouse.down();
+	await page.mouse.move(cx - box.width / 2, cy, { steps: 4 });
+	const [first, next] = [(await slots.nth(0).boundingBox())!, (await slots.nth(1).boundingBox())!];
+	expect(next.x).toBeLessThan(box.x + box.width);
+	expect(next.x).toBeGreaterThanOrEqual(first.x + first.width);
+	await page.mouse.move(cx, cy, { steps: 2 });
+	await page.mouse.up();
+	await expect(note).toHaveText(/1 of \d+/);
 	// A drag to the left brings the next; a short one, nothing.
 	await drag(-box.width / 3);
+	await expect(slots).toHaveCount(3);
 	await expect(note).toHaveText(/2 of \d+/);
 	await drag(box.width / 3);
 	await expect(note).toHaveText(/1 of \d+/);

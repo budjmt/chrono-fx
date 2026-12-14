@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { Currency, ImageCredit } from '#lib/domain/types.js';
+	import type { Currency, CurrencyImage, ImageCredit } from '#lib/domain/types.js';
+	import { SvelteSet } from 'svelte/reactivity';
 	import { listName } from '#lib/data/catalog.js';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
 	import { cellBackground } from '#lib/components/primitives/icons.svelte.js';
@@ -19,6 +20,8 @@
 	const credit = $derived(pictureCredit(shown, credits));
 	/** The primary icon is the first picture; the sprite holds a small copy of it. */
 	const inSprite = $derived(index === 0 && !!c.icon);
+	/** The pictures' addresses that couldn't be loaded. */
+	const broken = new SvelteSet<string>();
 	const src = $derived(shown && pictureSrc(shown, credits, 900));
 	/** A sharper copy, fetched once the picture is zoomed. */
 	const big = $derived(shown && pictureSrc(shown, credits, 2000));
@@ -28,29 +31,26 @@
 			? `${listName(c)}, ${Math.min(index, images.length - 1) + 1} of ${images.length}`
 			: listName(c)
 	);
-	let failed = $state(false);
+	const failed = $derived(!!src && broken.has(src));
 
 	$effect(() => {
 		if (open) loadFlags(images);
 	});
 	const at = $derived(Math.min(index, images.length - 1));
-	function step(by: number) {
-		index = Math.min(images.length - 1, Math.max(0, at + by));
-	}
+	/** The one shown and those either side, ready to slide in. */
+	const slots = $derived([at - 1, at, at + 1].filter((i) => i >= 0 && i < images.length));
 	function onkeydown(e: KeyboardEvent) {
 		if (e.altKey || e.ctrlKey || e.metaKey) return;
 		if (e.key === '+' || e.key === '=') zoomBy(1.5);
 		else if (e.key === '-') zoomBy(1 / 1.5);
 		else if (e.key === '0') reset();
 		else if (images.length > 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight'))
-			step(e.key === 'ArrowLeft' ? -1 : 1);
+			go(e.key === 'ArrowLeft' ? -1 : 1);
 		else return;
 		e.preventDefault();
 	}
 	$effect(() => {
 		void src;
-		failed = false;
-		bigFailed = false;
 		sharp = false;
 	});
 
@@ -62,18 +62,16 @@
 	 */
 	const MAX_ZOOM = 8;
 	let stage: HTMLElement | undefined = $state();
-	let pic: HTMLImageElement | undefined = $state();
 	let zoom = $state(1);
 	/** The picture's offset from the middle of the stage, in pixels. */
 	let x = $state(0);
 	let y = $state(0);
-	/** How far the picture has been dragged sideways toward another. */
+	/** How far the row of pictures has moved sideways, toward another. */
 	let slide = $state(0);
 	/** Eased into place, after a gesture rather than during one. */
 	let easing = $state(false);
 	let sharp = $state(false);
-	let bigFailed = $state(false);
-	const shownSrc = $derived(sharp && big && !bigFailed ? big : src);
+	const shownSrc = $derived(sharp && big && !broken.has(big) ? big : src);
 	const zoomable = $derived(!!src && !failed);
 
 	$effect(() => {
@@ -92,8 +90,37 @@
 		zoom = 1;
 		x = y = 0;
 	}
+	/**
+	 * Slides the next or the previous picture in, then makes it the one shown. The pictures are a
+	 * row, a stage's width apart (the stage's padding on either side), so the row moves that far.
+	 */
+	let pending: { from: number; to: number; timer: ReturnType<typeof setTimeout> } | undefined;
+	function go(by: number) {
+		finish();
+		const to = Math.min(images.length - 1, Math.max(0, at + by));
+		easing = true;
+		if (to === at || !stage || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			slide = 0;
+			index = to;
+			return;
+		}
+		slide = (to < at ? 1 : -1) * stage.clientWidth;
+		pending = { from: at, to, timer: setTimeout(finish, 200) };
+	}
+	/** At once, and only if no thumbnail has been chosen meanwhile. */
+	function finish() {
+		if (!pending) return;
+		clearTimeout(pending.timer);
+		const { from, to } = pending;
+		pending = undefined;
+		easing = false;
+		if (at === from) index = to;
+		slide = 0;
+	}
+
 	/** The picture's size unzoomed, fitted in the stage. */
 	function fitted() {
+		const pic = stage?.querySelector<HTMLImageElement>('.current img');
 		const w = pic?.clientWidth ?? 0;
 		const h = pic?.clientHeight ?? 0;
 		const nw = pic?.naturalWidth || w;
@@ -157,6 +184,7 @@
 	}
 	function onpointerdown(e: PointerEvent) {
 		if (e.pointerType === 'mouse' && e.button !== 0) return;
+		finish();
 		stage?.setPointerCapture(e.pointerId);
 		pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 		easing = false;
@@ -208,15 +236,9 @@
 			return;
 		}
 		easing = true;
-		if (mode === 'swipe' && moved) {
-			const w = stage?.clientWidth ?? 0;
-			if (Math.abs(slide) > Math.min(80, w / 6)) {
-				const before = at;
-				step(slide < 0 ? 1 : -1);
-				if (at !== before) easing = false;
-			}
-		}
-		slide = 0;
+		const w = stage?.clientWidth ?? 0;
+		if (mode === 'swipe' && moved && Math.abs(slide) > Math.min(80, w / 6)) go(slide < 0 ? 1 : -1);
+		else slide = 0;
 		if (!moved && e.type === 'pointerup' && e.timeStamp - downAt < 350) tap(e);
 		mode = 'none';
 		start = undefined;
@@ -262,7 +284,7 @@
 			if (sweepDone) return;
 			swept += dx;
 			if (Math.abs(swept) > 60) {
-				step(swept > 0 ? 1 : -1);
+				go(swept > 0 ? 1 : -1);
 				sweepDone = true;
 			}
 		}
@@ -291,9 +313,36 @@
 			s.removeEventListener('gesturechange', ongesture);
 			fit.disconnect();
 			clearTimeout(sweepTimer);
+			clearTimeout(pending?.timer);
+			pending = undefined;
 		};
 	});
 </script>
+
+{#snippet picture(p: CurrencyImage, i: number, current: boolean)}
+	{@const own = pictureSrc(p, credits, 900)}
+	{#if own && !broken.has(own)}
+		{@const url = current ? shownSrc : own}
+		<img
+			src={url}
+			alt={p.alt}
+			draggable="false"
+			onload={() => current && clamp()}
+			onerror={() => url && broken.add(url)}
+		/>
+	{:else if i === 0 && c.icon}
+		<!-- Offline, or the single-file build: the sprite's small picture, enlarged. -->
+		<span
+			class="cell sprite-cell"
+			role="img"
+			aria-label={p.alt}
+			style:background-size={cellBackground(c.icon.cell).size}
+			style:background-position={cellBackground(c.icon.cell).position}
+		></span>
+	{:else}
+		<p class="missing">{p.alt}</p>
+	{/if}
+{/snippet}
 
 {#if shown}
 	<Dialog id="gallery" title="Pictures" note={caption} fill bind:open>
@@ -305,7 +354,6 @@
 			<div
 				bind:this={stage}
 				class="stage"
-				class:flag={shown.kind === 'flag' || shown.kind === 'era-flag'}
 				class:zoomed={zoom > 1}
 				class:swipes={images.length > 1}
 				data-zoom={zoom}
@@ -315,32 +363,26 @@
 				{onpointerup}
 				onpointercancel={onpointerup}
 			>
-				<div
-					class="pane"
-					class:easing
-					style:transform="translate({x + slide}px, {y}px) scale({zoom})"
-				>
-					{#if src && !failed}
-						<img
-							bind:this={pic}
-							src={shownSrc}
-							alt={shown.alt}
-							draggable="false"
-							onload={() => clamp()}
-							onerror={() => (shownSrc === src ? (failed = true) : (bigFailed = true))}
-						/>
-					{:else if inSprite && c.icon}
-						<!-- Offline, or the single-file build: the sprite's small picture, enlarged. -->
-						<span
-							class="cell sprite-cell"
-							role="img"
-							aria-label={shown.alt}
-							style:background-size={cellBackground(c.icon.cell).size}
-							style:background-position={cellBackground(c.icon.cell).position}
-						></span>
-					{:else}
-						<p class="missing">{shown.alt}</p>
-					{/if}
+				<div class="track" class:easing style:transform="translateX({slide}px)">
+					{#each slots as i (i)}
+						{@const p = images[i]!}
+						<!-- The ones either side only wait, out of sight, to slide in. -->
+						<div
+							class="slot"
+							class:current={i === at}
+							class:flag={p.kind === 'flag' || p.kind === 'era-flag'}
+							style:--k={i - at}
+							aria-hidden={i === at ? undefined : 'true'}
+						>
+							<div
+								class="pane"
+								class:easing
+								style:transform={i === at ? `translate(${x}px, ${y}px) scale(${zoom})` : undefined}
+							>
+								{@render picture(p, i, i === at)}
+							</div>
+						</div>
+					{/each}
 				</div>
 				{#if zoom > 1}
 					<button
@@ -365,7 +407,7 @@
 						aria-label="Previous picture"
 						title="Previous picture"
 						disabled={at === 0}
-						onclick={() => step(-1)}
+						onclick={() => go(-1)}
 					>
 						<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
 					</button>
@@ -376,7 +418,7 @@
 						aria-label="Next picture"
 						title="Next picture"
 						disabled={at === images.length - 1}
-						onclick={() => step(1)}
+						onclick={() => go(1)}
 					>
 						<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
 					</button>
@@ -456,6 +498,21 @@
 	.swipes:active,
 	.zoomed:active {
 		cursor: grabbing;
+	}
+	.track {
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		place-self: stretch;
+		min-height: 0;
+	}
+	/* Side by side, 2rem apart: the stage's padding, either side. */
+	.slot {
+		grid-area: 1 / 1;
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		min-width: 0;
+		min-height: 0;
+		transform: translateX(calc(var(--k) * (100% + 2rem)));
 	}
 	.pane {
 		display: grid;
