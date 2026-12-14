@@ -2802,6 +2802,9 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			anchors: [
 				hammurabiWage(),
 				assurWage(),
+				...jursaWages(),
+				casual314Wage(),
+				kerationWage(),
 				...farberWages(),
 				daricWage(),
 				athensWage(),
@@ -4150,6 +4153,49 @@ const EGYPT_237_WAGE_CITES = [
  * ± 12.
  */
 const EGYPT_179_WAGE_CITES = [book('west-1916', 304, '178/9 A.D. laborers per day 8 ob.')];
+/**
+ * Egypt, 314 CE: casual labour at 400 to 650 drachmas a day (Banaji 2001, p. 66, from CPR VIII
+ * 22), 100 to 162.5 denarii at four drachmas to the denarius. D. 314 ± 4.
+ */
+const CASUAL_314_CITES = [
+	book(
+		'banaji-2001',
+		66,
+		'In CPR VIII 22, dated 314, the daily wages of casual labour vary from 400 to 650 drachmas.'
+	)
+];
+const casual314Wage = (): AncientAnchor => ({
+	year: 314,
+	span: 4,
+	value: 4 / Math.sqrt(400 * 650),
+	low: 4 / 650,
+	high: 4 / 400,
+	tier: 'D',
+	source: 'banaji-2001',
+	note: `Casual labour in Egypt in 314 CE: 400 to 650 drachmas a day, 100 to 162.5 denarii at four drachmas to the denarius. ${[...CASUAL_314_CITES, OBOL_CITE].map(citeText).join(' ')}`,
+	hub: 'X-XRD'
+});
+/**
+ * The solidus, 315–549 CE: casual urban workers "in the Byzantine period" usually had a keration
+ * (a 24th of a solidus) a day (Banaji 2001, p. 66): 24 days a solidus, near Morrisson and Cheynet's
+ * 25 from 550. His sources are of the 6th and 7th centuries, so for the 4th and 5th: D.
+ */
+const KERATION_CITES = [
+	book(
+		'banaji-2001',
+		66,
+		'There is abundant evidence to show that the usual earnings of casual workers in urban employment (in the Byzantine period) was 1 keration per day even for strenuous jobs like construction and stone-cutting.'
+	)
+];
+const kerationWage = (): AncientAnchor => ({
+	year: 432,
+	span: 117,
+	value: 24,
+	tier: 'D',
+	source: 'banaji-2001',
+	note: `A casual labourer’s day in the late Roman empire: a keration, a 24th of a solidus, so 24 days a solidus. ${KERATION_CITES.map(citeText).join(' ')} Its evidence is of the 6th and 7th centuries.`,
+	hub: 'X-XRS'
+});
 const egypt179Wage = (): AncientAnchor => ({
 	year: 179,
 	span: 12,
@@ -5275,6 +5321,96 @@ const farberWages = (): AncientAnchor[] =>
 		tier: 'D',
 		source: 'farber-2021',
 		note: `Hired work in Babylon under ${r.ruler}, ${1 - r.from}–${1 - r.to} BCE: independent workers hired by the month and paid in silver had ${r.wage} shekels a year on average (from ${r.low} to ${r.high}), so about ${Math.round(360 / r.wage)} days a shekel at 30-day months (derived). ${[FARBER_HEADER, FARBER_TWELVE, FARBER_CITES[i]!].map(citeText).join(' ')}`,
+		hub: 'X-XBS'
+	}));
+/**
+ * Babylonia, 610–501 BCE (Jursa 2015, pp. 349–360): silver wages a month for heavy full-time hired
+ * work. 3 to 5 shekels before Nebuchadnezzar's late years; from then to the middle of Nabonidus' reign
+ * 2 shekels the common least, with Sippar's hirelings at 3 to 4 (Nabonidus' 13th and 14th years);
+ * under Darius 5 for private building, 7 to 10 for corvée abroad and soldiers. Days a shekel at 30
+ * days a month: 30 / shekels (derived). D. Far above the "iconic" shekel a month of the law codes
+ * and Assur's harvest hand, which Jursa says "has little economic reality" for such work.
+ */
+const JURSA_ICONIC = book(
+	'jursa-2015',
+	360,
+	'the often invoked “standard” (or “iconic”) wage of one shekel per month'
+);
+const JURSA_BEFORE = book(
+	'jursa-2015',
+	360,
+	'Before and after this period, monthly wages paid for heavy labor were higher: three to five shekels'
+);
+const JURSA_LEAST = [
+	book(
+		'jursa-2015',
+		360,
+		'two shekels per month is the lower limit of what can be considered common'
+	),
+	book(
+		'jursa-2015',
+		360,
+		'even this is probably only true from the late years of Nebuchadnezzar to the middle of the reign of Nabonidus'
+	),
+	book(
+		'jursa-2015',
+		353,
+		'these hirelings were paid silver wages of around three to four shekels per month'
+	),
+	book('jursa-2015', 349, 'a hireling only works for three shekels (per month)')
+];
+const JURSA_DARIUS = [
+	book(
+		'jursa-2015',
+		360,
+		'monthly wages of up to seven to ten shekels of silver were paid for corvée labor abroad and military service'
+	),
+	book(
+		'jursa-2015',
+		360,
+		'the single wage we have from the second decade, five shekels for private building work'
+	)
+];
+const jursaWages = (): AncientAnchor[] =>
+	(
+		[
+			[
+				-609,
+				-575,
+				4,
+				3,
+				5,
+				'before Nebuchadnezzar’s late years, 610–576 BCE: 3 to 5 shekels a month',
+				[JURSA_ICONIC, JURSA_BEFORE]
+			],
+			[
+				-574,
+				-538,
+				3,
+				2,
+				4,
+				'from Nebuchadnezzar’s late years to Nabonidus, 575–539 BCE: 2 shekels a month the common least, hirelings at Sippar 3 to 4',
+				JURSA_LEAST
+			],
+			[
+				-537,
+				-500,
+				5,
+				5,
+				10,
+				'under Cyrus, Cambyses and Darius, 538–501 BCE: 5 shekels a month for private building under Darius, 7 to 10 for corvée abroad and soldiers',
+				JURSA_DARIUS
+			]
+		] as [Year, Year, number, number, number, string, Citation[]][]
+	).map(([from, to, mid, lo, hi, how, cites]) => ({
+		year: (from + to) / 2,
+		span: (to - from) / 2,
+		value: 30 / mid,
+		low: 30 / hi,
+		high: 30 / lo,
+		tier: 'D' as Tier,
+		source: 'jursa-2015',
+		note: `Heavy full-time hired work in Babylonia ${how}, so about ${(30 / mid).toFixed(1)} days a shekel at 30-day months (derived). ${cites.map(citeText).join(' ')}`,
 		hub: 'X-XBS'
 	}));
 const assurWage = (): AncientAnchor => ({
@@ -6647,6 +6783,12 @@ export const ANCIENT_CITES = [
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
+	...[JURSA_ICONIC, JURSA_BEFORE, ...JURSA_LEAST, ...JURSA_DARIUS].map((cite) => ({
+		label: 'ANCIENT X-XWG 610–501 BCE (Babylonia)',
+		cite
+	})),
+	...CASUAL_314_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 314 (Egypt)', cite })),
+	...KERATION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 315–549 (keration)', cite })),
 	...[FARBER_HEADER, FARBER_TWELVE, ...FARBER_CITES].map((cite) => ({
 		label: 'ANCIENT X-XWG 1749–1626 BCE (Babylon)',
 		cite

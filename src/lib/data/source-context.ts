@@ -511,6 +511,18 @@ export const CONTEXT: Record<
 		context:
 			'A labourer’s day in the Hellenistic Aegean, 3rd century BCE: about a drachma, a scholar’s estimate from the building accounts of Delos, where craftsmen had one and a half to two Attic drachmas a day; rated D.'
 	},
+	'jursa-2015': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Heavy full-time hired work in Babylonia, 610–501 BCE: 2 to 10 shekels of silver a month by period, from a survey of the contracts, so about 3 to 15 days a shekel; rated D.'
+	},
+	'banaji-2001': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Casual labour in the late Roman empire: 400 to 650 drachmas a day in Egypt in 314 CE, and a keration (a 24th of a solidus) a day as the usual urban wage later, from 6th- and 7th-century sources; rated D.'
+	},
 	'farber-2021': {
 		group: 'fx',
 		tier: 'D',

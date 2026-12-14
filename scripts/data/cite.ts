@@ -1255,6 +1255,25 @@ export const BOOKS = {
 	},
 	// Farber, An Examination of Prices and Wages in Babylonia, ca. 2000–1600 B.C.E. (PhD
 	// dissertation, University of Chicago, 2021), Knowledge@UChicago. Printed p. 155 is PDF p. 166.
+	// Jursa, "Labor in Babylonia in the first millennium BC", in Steinkeller and Hudson (eds.),
+	// Labor in the Ancient World (ISLET, 2015), pp. 345–396; the user's copy. Printed p. 359 is
+	// PDF p. 15.
+	'jursa-2015': {
+		citation:
+			'Jursa, M. (2015). Labor in Babylonia in the first millennium BC. In P. Steinkeller and M. Hudson (Eds.), Labor in the Ancient World (pp. 345–396). Dresden: ISLET',
+		url: 'https://www.academia.edu/12080742/Labor_in_Babylonia_in_the_First_Millennium_BC',
+		file: '.cache/books/jursa-2015.pdf',
+		offset: -344
+	},
+	// Banaji, Agrarian Change in Late Antiquity (Oxford University Press, 2001; paperback 2007).
+	// Printed p. 66 is PDF p. 85.
+	'banaji-2001': {
+		citation:
+			'Banaji, J. (2001). Agrarian Change in Late Antiquity: Gold, Labour, and Aristocratic Dominance. Oxford: Oxford University Press',
+		url: 'https://doi.org/10.1093/acprof:oso/9780199216574.001.0001',
+		file: '.cache/books/banaji-2001.pdf',
+		offset: 19
+	},
 	'farber-2021': {
 		citation:
 			'Farber, H. M. (2021). An examination of prices and wages in Babylonia, ca. 2000–1600 B.C.E. (PhD dissertation). University of Chicago',

@@ -1299,6 +1299,36 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://pure.royalholloway.ac.uk/ws/portalfiles/portal/56341214/Pakkanen-2023-author-final-version.pdf'
 		}
 	},
+	'jursa-2015': {
+		id: 'jursa-2015',
+		name: 'Jursa (2015), labor in Babylonia in the first millennium BC (hired wages in silver)',
+		url: 'https://www.academia.edu/12080742/Labor_in_Babylonia_in_the_First_Millennium_BC',
+		license: '© the author; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Jursa, M.',
+			date: '2015',
+			title: 'Labor in Babylonia in the first millennium BC',
+			detail: 'In P. Steinkeller and M. Hudson (eds.), Labor in the Ancient World, pp. 345–396',
+			publisher: 'ISLET',
+			url: 'https://www.academia.edu/12080742/Labor_in_Babylonia_in_the_First_Millennium_BC'
+		}
+	},
+	'banaji-2001': {
+		id: 'banaji-2001',
+		name: 'Banaji (2001), Agrarian Change in Late Antiquity (casual wages in 314 and in keratia)',
+		url: 'https://doi.org/10.1093/acprof:oso/9780199216574.001.0001',
+		license: '© Oxford University Press; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Banaji, J.',
+			date: '2001',
+			title: 'Agrarian Change in Late Antiquity: Gold, Labour, and Aristocratic Dominance',
+			detail: 'p. 66',
+			publisher: 'Oxford University Press',
+			url: 'https://doi.org/10.1093/acprof:oso/9780199216574.001.0001'
+		}
+	},
 	'farber-2021': {
 		id: 'farber-2021',
 		name: 'Farber (2021), prices and wages in Babylonia, ca. 2000–1600 BCE (wages by reign)',

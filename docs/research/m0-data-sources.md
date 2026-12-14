@@ -1177,7 +1177,7 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   drachmai to the tetradrachm and a tetradrachm to the denarius: 2 days a denarius, 237 CE ± 25, D, hub `X-XRD`. West's table (p. 304) adds "178/9 A.D. laborers per day 8 ob." (B.G.U. 359), after Harper's wages end in 174: 3.5 days a denarius at 28 obols to the denarius, 179 CE ± 12, D. The Edict's 25 denarii (301) now stand in denarii too, the same in silver, so 192–211 and 263–300 are joined (E). Anchors are joined only within a hub, and `build-history` now sorts each series' anchors by year (`anchorAt` relies on it; X-XWG's were out of order), with a check in `data:validate`. In silver these wages run 0.66 g a day in 179, 0.55 g in 237 and 0.07 g in 258, where the denarius's silver (Estiot and Mairat) had collapsed while Egypt's wages in drachmas had not; against wheat (16–20 drachmae an artaba, West p. 297) 2 drachmae is an ordinary day. West's 4th-century wages (200 talents a month) and his 4 keratia a day under
   Anastasius (wages at the building of Dara, "said to be extremely high") were not used; nor was a thesis's "around 1
   solidus per year" for 5th–6th-century Egypt (Borek, Queen's, citing Johnston and West 1949), a tenth of Morrisson and
-  Cheynet's 10 nomismata a year. Late Rome, 302–549 CE, has no point.
+  Cheynet's 10 nomismata a year. Late Rome, 302–549 CE: see Banaji below.
 - **The Persian empire about 500 BCE:** Wikipedia, "Achaemenid coinage" (CC BY-SA 4.0): the daric "represented
   initially about 1 month of a soldier's wage". 30 days a daric, 475 BCE ± 25, D, hub `X-XPD`; a daric was 25 Attic
   drachmas, so near Athens' drachma a day.
@@ -1187,10 +1187,23 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   12, p. 151): Samsu-iluna 5.18 (4 texts), Abi-ešuh 16 (1), Ammi-ditana 10.67 (3), Ammi-ṣaduqa 9.20 (5). Days a shekel
   = 360 / wage (derived, 30-day months): about 70, 22, 34 and 39. D, hub `X-XBS`. Before Hammurabi he has only seven
   texts, and the law codes' baseline is already the Hammurabi point.
+- **Babylonia, 610–501 BCE:** Jursa, "Labor in Babylonia in the first millennium BC", in _Labor in the Ancient World_
+  (2015), pp. 349–360, from a copy the user supplied (© the author; figures as facts, short quotes): heavy full-time
+  hired work paid 3 to 5 shekels a month before Nebuchadnezzar's late years; from then to the middle of Nabonidus' reign
+  "two shekels per month is the lower limit of what can be considered common", with Sippar's hirelings at "around three
+  to four"; under Darius 5 for private building (7 to 10 for corvée abroad and soldiers). Days a shekel = 30 / shekels
+  (derived): 7.5, 10 and 6, D, hub `X-XBS`. Jursa says the "iconic" shekel a month of the law codes has little economic
+  reality for heavy work, so these sit three to four times above Assur's harvest hand and Hammurabi's law.
+- **Late Rome, 302–549 CE:** Banaji, _Agrarian Change in Late Antiquity_ (OUP, 2001), p. 66, read from a copy the user
+  approved (figures as facts, short quotes): casual labour at 400 to 650 drachmas a day in 314 (CPR VIII 22): 100 to
+  162.5 denarii, 314 ± 4, D, hub `X-XRD`; and casual urban workers "in the Byzantine period" usually at "1 keration per
+  day": 24 days a solidus, 315–549, D, hub `X-XRS`, near Morrisson and Cheynet's 25 from 550 (his sources are of the 6th
+  and 7th centuries). 302–309 is joined to the Edict (E). Not used: his 3 solidi a year for a goldsmith's helper (588)
+  and 5 folles a day (7th century), both later than the gap.
+- **Still without a result:** 1625–632 BCE (Mesopotamia after Babylon's 1st dynasty, to Assur's contracts).
 - **Looked at, not used:** a legionary's pay (Caracalla's article: 500 denarii a year before about 212 CE, 675–750
   after) is about four times Harper's Egyptian labourer, so it can't stand for unskilled work as Polybius' soldier does;
-  Morrisson and Cheynet's wage tables (2002) begin in the 6th century. Jursa (2010) on Neo-Babylonian wages (about
-  1–4 shekels a month) isn't open; secondary reports of it were not used.
+  Morrisson and Cheynet's wage tables (2002) begin in the 6th century.
 
 ### English day wages, 1962–2008: the Wages Board's own tables (2026-12-14, R-084)
 
