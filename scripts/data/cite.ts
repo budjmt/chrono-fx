@@ -70,6 +70,56 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/feudalenglandhis00rounuoft',
 		text: 'https://archive.org/download/feudalenglandhis00rounuoft/feudalenglandhis00rounuoft_djvu.txt'
 	},
+	// Farm workers' minimum wages in England and Wales, from ministers' answers in the House of
+	// Commons (R-034; Open Parliament Licence v3.0).
+	'hansard-1921-06-14': {
+		citation: 'Hansard, HC Deb 14 June 1921 vol 143',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1921/jun/14/agricultural-labourers-wages',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1921/jun/14/agricultural-labourers-wages',
+		html: true
+	},
+	'hansard-1927-12-08': {
+		citation: 'Hansard, HC Deb 8 December 1927, written answers',
+		url: 'https://api.parliament.uk/historic-hansard/written-answers/1927/dec/08/wages-statistics',
+		text: 'https://api.parliament.uk/historic-hansard/written-answers/1927/dec/08/wages-statistics',
+		html: true
+	},
+	'hansard-1930-11-17': {
+		citation: 'Hansard, HC Deb 17 November 1930 vol 245 cc29–30',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1930/nov/17/minimum-wage',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1930/nov/17/minimum-wage',
+		html: true
+	},
+	'hansard-1950-11-16': {
+		citation: 'Hansard, HC Deb 16 November 1950 vol 480 c202W',
+		url: 'https://api.parliament.uk/historic-hansard/written-answers/1950/nov/16/farm-workers-wages',
+		text: 'https://api.parliament.uk/historic-hansard/written-answers/1950/nov/16/farm-workers-wages',
+		html: true
+	},
+	'hansard-1952-12-12': {
+		citation: 'Hansard, HC Deb 12 December 1952 vol 509 cc108–9W',
+		url: 'https://api.parliament.uk/historic-hansard/written-answers/1952/dec/12/workers-wages-and-numbers',
+		text: 'https://api.parliament.uk/historic-hansard/written-answers/1952/dec/12/workers-wages-and-numbers',
+		html: true
+	},
+	'hansard-1969-01-22': {
+		citation: 'Hansard, HC Deb 22 January 1969 vol 776 cc479–81',
+		url: 'https://api.parliament.uk/historic-hansard/commons/1969/jan/22/agricultural-workers-wages',
+		text: 'https://api.parliament.uk/historic-hansard/commons/1969/jan/22/agricultural-workers-wages',
+		html: true
+	},
+	'hansard-1974-01-29': {
+		citation: 'Hansard, HC Deb 29 January 1974 vol 868 c78W',
+		url: 'https://api.parliament.uk/historic-hansard/written-answers/1974/jan/29/wages',
+		text: 'https://api.parliament.uk/historic-hansard/written-answers/1974/jan/29/wages',
+		html: true
+	},
+	'hansard-1981-12-07': {
+		citation: 'Hansard, HC Deb 7 December 1981 vol 14 c278W',
+		url: 'https://api.parliament.uk/historic-hansard/written_answers/1981/dec/07/agricultural-wages-board',
+		text: 'https://api.parliament.uk/historic-hansard/written_answers/1981/dec/07/agricultural-wages-board',
+		html: true
+	},
 	'estiot-mairat-2012': {
 		citation:
 			'Estiot, S., & Mairat, J. (2012). Monetary system. In Roman Imperial Coinage V online (MER-RIC). CNRS HiSoMA',

@@ -2513,7 +2513,7 @@ describe('golden: a labourer’s day in England, 1342–1350 (M5)', () => {
 	});
 });
 
-describe('golden: a labourer’s day in England, 1401–1913 (R-034, R-083)', () => {
+describe('golden: a labourer’s day in England, 1401–1981 (R-034, R-083)', () => {
 	const days = (year: number) => amount(run(1, 'GBP', year, 'X-XWG', year, 'cti'));
 
 	it('is a mason’s labourer’s 3¾ to 4¼ pence in the fifteenth century (C)', () => {
@@ -2570,7 +2570,16 @@ describe('golden: a labourer’s day in England, 1401–1913 (R-034, R-083)', ()
 		near(days(1900), 1440 / ((160 * 100) / base), 1e-5);
 		near(days(1913), 1440 / ((160 * 109) / base), 1e-5);
 		expect(run(1, 'GBP', 1905, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'GBP', 1914, 'X-XWG', 1914, 'cti').ok).toBe(false);
+	});
+
+	it('takes farm workers’ minimum wages from Hansard, 1921–1981 (C)', () => {
+		near(days(1921), 1440 / 559, 1e-5); // 46s 7d a week
+		near(days(1937), 1440 / 397, 1e-5);
+		near(days(1969), 240 / 504, 1e-5); // £11 11s for 44 hours: eight hours, 42s
+		near(days(1981), 240 / 3072, 1e-5); // £64.00 for 40 hours: £12.80 a day
+		expect(run(1, 'GBP', 1937, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'GBP', 1960, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'GBP', 1982, 'X-XWG', 1982, 'cti').ok).toBe(false);
 	});
 
 	it('is joined to the statute’s 1½ pence only by interpolation, rated E', () => {

@@ -1110,6 +1110,26 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   Farm wages stand for unskilled work, as building labourers' wages are known only for towns in this book (London 2s
   2d a day about 1778, p. 82).
 
+### English day wages, 1921–1981 (2026-12-14, R-034)
+
+- **Used:** ministers' answers in the House of Commons (Hansard, api.parliament.uk; Open Parliament Licence v3.0),
+  source `hansard-agricultural-wages`, each a `DOCS` entry whose quote `pnpm data:citations` checks: the average
+  minimum weekly wage of ordinary adult male farm workers in England and Wales.
+- **Figures:** 46s 7d (14 June 1921); 31s 8d (8 December 1927; 17 November 1930); 1935–39 31s 8d, 32s 1½d, 33s 1d,
+  34s 5½d, 34s 8½d and 1945–49 68s 9d, 74s 2d, 82s 8d, 90s, 93s (16 November 1950, "average of county rates" to
+  1939); 97s 3d (June 1950–May 1951) and 105s (1951–52, provisional) (12 December 1952); £11 11s for 44 hours
+  (22 January 1969); £21.80 for 40 hours (29 January 1974); £64.00 for 40 hours (7 December 1981).
+- **Rule (derived):** a day is a sixth of the week, as before 1914, or eight hours at the week's hourly rate where
+  the answer gives the hours (1969 on), as for the US minimum wage of 2010 on. One `X-XWG` point a year, C: a minimum,
+  below earnings (1968: earnings £15 13s 9d against the minimum £11 11s, same answer). Years between answers are
+  interpolated (E); the 1952–69 gap spans the change from a sixth to eight hours.
+- **Disagreement noted, not used:** the answer of 8 March 1928 compares 31s 8d with "the estimated weekly wage of
+  18s. in 1914"; the Board of Trade's index chained to Bowley gives 15s 7d for 1913. The 1914 figure is an estimate
+  of a different measure; it stays out.
+- **Not found:** 1914–1920 (the wartime board's rates), 1953–1968 and 1982–2009. hansard.parliament.uk refuses the
+  bot (HTTP 403); the later answers would need it or another source. The 12 April 1972 figure (£16.20) is a
+  backbencher's, not a minister's, and is left out.
+
 ### English day wages, 1894–1913 (2026-12-14, R-034)
 
 - **Used:** the Board of Trade's _Seventeenth Abstract of Labour Statistics of the United Kingdom_ (HMSO, 1916; the

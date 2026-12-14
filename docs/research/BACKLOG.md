@@ -1039,7 +1039,7 @@ vols. IV–V) give `X-XWG` for 1401–1702, C (1693–1702 D, London-weighted), 
 of work" before 1703 (spec D14). See the [verification, 2026-12-14](investigations/R-034-english-day-wages/REPORT.md).
 Still open: **1351–1400** (only interpolated, E: a decade series for labourers, e.g. from Rogers vol. II's entries
 or Westminster's accounts 40–46, would close it); **1703–1914** (Rogers vol. VII's entries give decade medians to 1793, D: R-083, done;
-Bowley's 1900 farm-wage averages give 1795–1893, C, a sixth of a week, and the Board of Trade's index (17th Abstract, 1916) 1894–1913, integrated 2026-12-14; 1914–2009 open: the 1971 Historical Abstract is a lending copy only).
+Bowley's 1900 farm-wage averages give 1795–1893, C, a sixth of a week, and the Board of Trade's index (17th Abstract, 1916) 1894–1913, and ministers' answers in Hansard on farm workers' minimum wages 1921–1981, integrated 2026-12-14; 1982–2009 open: hansard.parliament.uk refuses the bot, and the 1971 Historical Abstract is a lending copy only).
 
 - **Question:** "In days of work" has English wages only for 1342–50; Clark's and Phelps Brown–Hopkins's series have
   no open licence. Find an openly licensed (or public-domain primary) series of unskilled or building labourers'

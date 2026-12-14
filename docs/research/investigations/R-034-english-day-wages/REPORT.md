@@ -145,3 +145,15 @@ average (13s 4d) at the index's 1892–93 mean of 93.45, they give a day of 26.4
 1912 and 31.1d in 1913 (derived). Check on the overlap: 1880 92.6 to 1892–93 93.45 (+1%) against Bowley's 13s 9d to
 13s 4d (−3%); the farms are fixed, Bowley's counties' averages are not, so the level carries a few per cent of
 uncertainty and the points stay C.
+
+## 2026-12-14 · Farm workers' minimum wages from Hansard, 1921–1981 (Claude Code)
+
+Ministers' answers in the Commons give the average minimum weekly wage of ordinary adult male farm workers in
+England and Wales for 1921, 1927, 1930, 1935–39, 1945–52, 1969, 1974 and 1981 (figures and dates in
+m0-data-sources.md, "English day wages, 1921–1981"). Each answer is a `DOCS` entry, its quote checked against the
+page. A day is a sixth of the week while the answers give no hours, eight hours at the hourly rate from 1969 (44
+hours) and 1974 (40 hours): 7s 9d in 1921, 5s 3d in 1927, 19s 5d in 1951, £2 2s in 1969, £4.36 in 1974 and £12.80
+in 1981 (derived). Rated C: the minimum is the standard rate for an ordinary week, below earnings (in 1968, £15 13s
+9d against £11 11s). The 8 March 1928 answer puts 1914 at "the estimated weekly wage of 18s." against 15s 7d from
+the Board of Trade's index for 1913; not used. hansard.parliament.uk answered the bot with HTTP 403, so the later
+answers (1982 on) were not read; a backbencher's £16.20 for 1972 was left out.

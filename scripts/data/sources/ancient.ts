@@ -2323,7 +2323,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				statuteWage(),
 				...rogersWages(),
 				...bowleyWages(),
-				...boardOfTradeWages()
+				...boardOfTradeWages(),
+				...hansardWages()
 			]
 		},
 		{ id: 'X-XBL', hub: 'XAG', reach: REACH, anchors: await babylonBarley() }
@@ -3074,6 +3075,91 @@ const boardOfTradeWages = (): AncientAnchor[] =>
 			tier: 'C',
 			source: 'bot-agricultural-wages',
 			note: `A labourer’s day in England, ${year}: about ${(week / 6).toFixed(1)} pence (${(1440 / week).toFixed(1)} days for a pound), a sixth of a farm labourer’s week of about ${Math.floor(Math.round(week) / 12)}s ${Math.round(week) % 12}d: Bowley’s 13s 4d of 1892–93 carried forward by the Board of Trade’s index of ordinary labourers’ weekly cash wages in England and Wales (${index} in ${year}, 1900 = 100). ${BOT_1916_CITES.map(citeText).join(' ')}`,
+			hub: 'GBP'
+		};
+	});
+const HANSARD_CITES = {
+	1921: doc(
+		'hansard-1921-06-14',
+		'it is calculated that the average weekly minimum wage throughout the country is about 46s. 7d.'
+	),
+	1927: doc(
+		'hansard-1927-12-08',
+		'The average of the ordinary minimum rates throughout England and Wales is in the case of male workers, 31s. 8d. per week'
+	),
+	1930: doc(
+		'hansard-1930-11-17',
+		'The average of the minimum weekly wages fixed for ordinary adult male workers by the Agricultural Wages Committee is about 31s. 8d. per week'
+	),
+	1935: doc(
+		'hansard-1950-11-16',
+		'The average weekly minimum rates of wages for adult male regular workers in agriculture in England and Wales over the years in question were as follows'
+	),
+	1950: doc(
+		'hansard-1952-12-12',
+		'Average minimum wage rate per week for ordinary adult male agricultural workers'
+	),
+	1969: doc(
+		'hansard-1969-01-22',
+		'The current national statutory minimum wage for adult male agricultural workers in England and Wales is £11 11s. for a standard week of 44 hours'
+	),
+	1974: doc(
+		'hansard-1974-01-29',
+		'The statutory minimum rate for an ordinary adult male agricultural worker in England and Wales is £21.80 for a 40-hour week'
+	),
+	1981: doc(
+		'hansard-1981-12-07',
+		'Current agricultural wages board minimum rates for adult agricultural workers in England and Wales are £64.00 (ordinary rate)'
+	)
+};
+/**
+ * Ordinary adult male farm workers' minimum weekly wage in England and Wales, as ministers gave it
+ * in the Commons: [year, pence a week, hours in the week or 0, what the year is, which answer].
+ * County committees' rates averaged to 1939, one national rate from 1940 (1945 on here). With no
+ * hours given, a day is a sixth of the week, as before 1914; with them, eight hours at the week's
+ * hourly rate, as for today's minimum wage: derived.
+ */
+const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSARD_CITES][] = [
+	[1921, 559, 0, 'June 1921', 1921],
+	[1927, 380, 0, 'December 1927', 1927],
+	[1930, 380, 0, 'November 1930', 1930],
+	[1935, 380, 0, '1935, the year’s average of county rates', 1935],
+	[1936, 385.5, 0, '1936, the year’s average of county rates', 1935],
+	[1937, 397, 0, '1937, the year’s average of county rates', 1935],
+	[1938, 413.5, 0, '1938, the year’s average of county rates', 1935],
+	[1939, 416.5, 0, '1939, the year’s average of county rates', 1935],
+	[1945, 825, 0, '1945', 1935],
+	[1946, 890, 0, '1946', 1935],
+	[1947, 992, 0, '1947', 1935],
+	[1948, 1080, 0, '1948', 1935],
+	[1949, 1116, 0, '1949 (94s from 13 March)', 1935],
+	[1950, 1167, 0, 'June 1950 to May 1951', 1950],
+	[1951, 1260, 0, 'June 1951 to May 1952, provisional', 1950],
+	[1969, 2772, 44, 'January 1969', 1969],
+	[1974, 5232, 40, 'from 22 January 1974', 1974],
+	[1981, 15360, 40, 'December 1981', 1981]
+];
+const money = (pence: number): string => {
+	const p = Math.round(pence * 2) / 2;
+	const s = Math.floor(p / 12);
+	const d = p - s * 12;
+	return s >= 100
+		? `£${Math.floor(s / 20)} ${s % 20}s${d ? ` ${d}d` : ''}`
+		: `${s}s${d ? ` ${d}d` : ''}`;
+};
+const hansardWages = (): AncientAnchor[] =>
+	HANSARD_FARM_MINIMUM.map(([year, week, hours, when, cite]): AncientAnchor => {
+		const day = hours ? (week * 8) / hours : week / 6;
+		const decimal = year >= 1971;
+		const weekText = decimal ? `£${(week / 240).toFixed(2)}` : money(week);
+		const dayText = decimal ? `£${(day / 240).toFixed(2)}` : money(day);
+		return {
+			year,
+			span: 0,
+			value: 240 / day,
+			tier: 'C',
+			source: 'hansard-agricultural-wages',
+			note: `A labourer’s day in England, ${year}: about ${dayText} (${(240 / day).toFixed(2)} days for a pound), ${hours ? `eight hours at the farm worker’s minimum of ${weekText} for ${hours} hours` : `a sixth of the average minimum weekly wage of ordinary adult male farm workers in England and Wales, ${weekText}`} (${when}). A minimum, below what many earned. ${citeText(HANSARD_CITES[cite])}`,
 			hub: 'GBP'
 		};
 	});
@@ -4569,6 +4655,10 @@ export const ANCIENT_CITES = [
 	...ROGERS_VII_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1703–1793 (Rogers)', cite })),
 	...BOWLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1795–1893 (Bowley)', cite })),
 	...BOT_1916_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1894–1913 (Board of Trade)', cite })),
+	...Object.values(HANSARD_CITES).map((cite) => ({
+		label: 'ANCIENT X-XWG 1921–1981 (Hansard)',
+		cite
+	})),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 800–1070 (Byzantium)', cite })),
 	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 550–1092 (Byzantium)', cite })),
