@@ -1140,6 +1140,21 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   timing of changes within each year.
 - **Not used:** the 1999 report (Internet Archive lending copy only).
 
+### Day wages before 1342: England 1261–1341 and Rome about 27 BCE (2026-12-14)
+
+- **England, 1261–1341:** Curtler (1909), Appendix I, p. 348 (the table already used for 1351–1400, read from the page
+  image): "Labourer per day without food", 2d for 1261–1350. One point, 1301 ± 40, D; 1342 on stays with the
+  statute's point. It replaces the Byzantine wage (1092–1300, in hyperpyra) for English years from 1249, which is
+  nearer.
+- **Rome, about 27 BCE:** Wikipedia, "Denarius" (CC BY-SA 4.0): "a common soldier or unskilled laborer would be paid 1
+  denarius/day" ("c. 27 BC"); "the gospels refer to the denarius as a day's wage for a common laborer" (Matthew
+  20:2). One point, 27 BCE ± 100 years (126 BCE – 74 CE, where Harper's papyri begin), D, hub `X-XRD`.
+- **Looked at, not used:** Harper's later wages (175 CE on) are in wheat, not silver, and stay out; Wikipedia's
+  "Ancient drachma" gives a skilled worker's or hoplite's drachma (5th–4th centuries) and a subsistence figure, not a
+  labourer's wage. Altaweel and Squitieri (2025, CC BY-SA) give wages in litres of wheat (m5/grain-wages.md §1c),
+  which would need a wheat price to become money. Still interpolated: 1748–452 BCE, 428–127 BCE, 175–300 and
+  302–549 CE.
+
 ### English day wages, 1962–2008: the Wages Board's own tables (2026-12-14, R-084)
 
 - **Used:** two spreadsheets of the Agricultural Wages Board for England and Wales, released in reply to the Freedom

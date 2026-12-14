@@ -574,7 +574,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The silver in a Roman denarius from its introduction (211 BCE) to 200 CE, from its weight and purity. Converted by weight of silver, at a later year’s price of silver: what the metal is worth, not what the coin would buy.'
+			'The silver in a Roman denarius from its introduction (211 BCE) to 200 CE, from its weight and purity. Converted by weight of silver, at a later year’s price of silver: what the metal is worth, not what the coin would buy. Also a labourer’s day in Rome about 27 BCE, a denarius (rated D).'
 	},
 	'marussi-2022': {
 		group: 'fx',

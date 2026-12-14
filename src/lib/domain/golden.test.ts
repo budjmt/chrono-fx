@@ -2777,6 +2777,13 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		expect(run(1, 'GBP', 1967, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 	});
 
+	it('takes Curtler’s 2 pence for 1261–1341 and a denarius about 27 BCE (D)', () => {
+		near(days(1261), 120, 1e-5);
+		near(days(1341), 120, 1e-5);
+		expect(run(1, 'GBP', 1320, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'X-XRD', -26, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
+	});
+
 	it('takes Curtler’s labourer, 3 pence, for 1351–1400 (D; R-085)', () => {
 		// Curtler (1909) p. 348, "Labourer per day without food".
 		near(days(1351), 80, 1e-5);

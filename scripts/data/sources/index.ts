@@ -1384,7 +1384,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'wiki-denarius': {
 		id: 'wiki-denarius',
-		name: 'Wikipedia — Denarius (weight and silver content)',
+		name: 'Wikipedia — Denarius (weight and silver content; a day’s wage)',
 		url: 'https://en.wikipedia.org/wiki/Denarius',
 		license: 'CC BY-SA 4.0',
 		ref: {

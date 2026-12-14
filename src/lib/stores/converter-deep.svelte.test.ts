@@ -20,14 +20,13 @@ const make = (link: string) => {
 };
 
 describe('which methods give a result before 1500', () => {
-	it('a medieval pound: English prices, silver and wheat, no wages', () => {
-		// 1330: after the Byzantine wage in hyperpyra (to 1300), which gold carries to the pound,
-		// and before the Statute of Labourers' 1342–50.
+	it('a medieval pound: English prices, silver, wheat and wages', () => {
+		// 1330: Curtler's labourer, 2d for 1261–1350 (D), before the Statute of Labourers' 1342–50.
 		const s = make('from=GBP&fromYear=1330&to=USD');
 		expect(s.metalSide).toBe('XAG');
 		expect(s.gives('metal')).toBe(true);
 		expect(s.gives('wheat')).toBe(true);
-		expect(s.gives('labour')).toBe(false);
+		expect(s.gives('labour')).toBe(true);
 		expect(s.pricesReach).toBe(true);
 	});
 

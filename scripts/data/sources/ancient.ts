@@ -2700,6 +2700,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			anchors: [
 				hammurabiWage(),
 				athensWage(),
+				romeWage(),
 				...(await harperWages()),
 				edictWage(),
 				byzantineWage(),
@@ -3851,6 +3852,17 @@ const CURTLER_CITES = [book('curtler-1909', 348, 'without food')];
  * point, 1375 ± 25: on 1350 the statute's point is nearer, on 1400 Rogers' 1401–10.
  */
 const curtlerWages = (): AncientAnchor[] => [
+	// 1261–1350, 2d (the same table): 1301 ± 40, so 1261–1341; 1342 on stays with the statute's
+	// point, and from 1249 it is nearer than the Byzantine wage of 1092–1300.
+	{
+		year: 1301,
+		span: 40,
+		value: 240 / 2,
+		tier: 'D',
+		source: 'curtler-wages',
+		note: `A labourer’s day in England, 1261–1350: 2 pence (120 days for a pound), Curtler’s figure for a labourer’s day without food over the whole period. ${CURTLER_CITES.map(citeText).join(' ')}`,
+		hub: 'GBP'
+	},
 	{
 		year: 1375,
 		span: 25,
@@ -3946,6 +3958,24 @@ const ATHENS_WAGE_CITES = [
 		'Before the Peloponnesian War (beginning in 431), which caused significant inflation, a laborer might earn one-third of a drachma per day.'
 	)
 ];
+/**
+ * A labourer's day in Rome, late Republic to early Empire: a denarius (Wikipedia, "c. 27 BC"; the
+ * gospels' day wage, Matthew 20:2, c. 30 CE). D. Placed at 27 BCE (astronomical −26), ± 100 years:
+ * from 126 BCE to 74 CE, where Harper's papyri begin.
+ */
+const ROME_WAGE_CITES = [
+	wiki('Denarius', 'a common soldier or unskilled laborer would be paid 1 denarius/day'),
+	wiki('Denarius', "the gospels refer to the denarius as a day's wage for a common laborer")
+];
+const romeWage = (): AncientAnchor => ({
+	year: -26,
+	span: 100,
+	value: 1,
+	tier: 'D',
+	source: 'wiki-denarius',
+	note: `A labourer’s day in Rome, late Republic and early Empire (about 27 BCE): a denarius. The gospels take a denarius as a common labourer’s day wage (Matthew 20:2). ${ROME_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XRD'
+});
 const athensWage = (): AncientAnchor => ({
 	year: -440,
 	span: 10,
@@ -6133,6 +6163,7 @@ export const ANCIENT_CITES = [
 	),
 	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT c. 404 BCE (Athens)', cite })),
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
+	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite })),
 	...CASH_GOLD_CITES.map((cite) => ({ label: 'ANCIENT X-CNW in gold (Han, Tang)', cite }))
 ];
