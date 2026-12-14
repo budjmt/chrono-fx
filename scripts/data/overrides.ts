@@ -2900,6 +2900,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Kangxi Tongbao. Bao Yuan. Flickr 9066569084.jpg',
 			shape: 'coin',
 			alt: 'Kangxi Tongbao cash coin of the Qing dynasty, Board of Revenue mint, 1662–1722'
+		},
+		{
+			file: 'Feng Huo (豐貨) - Later Zhao Kingdom - Scott Semans 01.jpg',
+			shape: 'coin',
+			alt: 'Feng Huo cash coins of the Later Zhao kingdom, 319–351'
+		},
+		{
+			file: 'Xiao Jian - Si Zhu (孝建 - 四銖) - Southern Song Dynasty (420 - 479) - Scott Semans.jpg',
+			shape: 'coin',
+			alt: 'Xiao Jian four-zhu coin of the Liu Song dynasty, 454'
 		}
 	],
 	'X-CNL': [
@@ -3052,6 +3062,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'King Faruq I. - 2 Qurusch octagonal Egypt 1944.jpg',
 			shape: 'coin',
 			alt: '2 piastres coin of King Farouk, 1944'
+		},
+		{
+			file: '10 EGP 2022 Polymer - front.jpg',
+			shape: 'note',
+			alt: '10 pounds polymer banknote, 2022'
 		}
 	],
 	ISK: [
@@ -3516,7 +3531,27 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: 'Sixpence of Elizabeth I, 1561'
 		},
-		{ file: '1936 George V penny.jpg', shape: 'coin', alt: 'Penny of George V, 1936' }
+		{ file: '1936 George V penny.jpg', shape: 'coin', alt: 'Penny of George V, 1936' },
+		{
+			file: 'Alan Turing £50 Banknote.jpg',
+			shape: 'note',
+			alt: '£50 polymer banknote with Alan Turing, 2021'
+		},
+		{
+			file: '2003 50p coin.jpg',
+			shape: 'coin',
+			alt: '50 pence coin, 2003'
+		},
+		{
+			file: 'British pre-decimal twopence 1797 obverse.png',
+			shape: 'coin',
+			alt: 'Cartwheel twopence of George III, 1797'
+		},
+		{
+			file: 'GREAT BRITAIN, GEORGE II 1757 -SIXPENCE a - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Sixpence of George II, 1757'
+		}
 	],
 	'X-GBS': [
 		{
@@ -3698,7 +3733,42 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	CAD: [
 		{ file: '2006 Canada 25 cents (5203940648).jpg', shape: 'coin', alt: '25 cents coin, 2006' }
 	],
-	THB: [{ file: '20 that baht averse (2013).jpg', shape: 'note', alt: '20 baht note, 2013' }]
+	THB: [{ file: '20 that baht averse (2013).jpg', shape: 'note', alt: '20 baht note, 2013' }],
+	CRC: [
+		{
+			file: 'Billete 1000 colones serie A 2009 reverso.jpg',
+			shape: 'note',
+			alt: '1,000 colones banknote of series A, 2009'
+		}
+	],
+	HTG: [
+		{
+			file: 'Banknote of the Bicentennial of Independence of Haiti (1804-2004) of 250 gourdes 01.jpg',
+			shape: 'note',
+			alt: '250 gourdes banknote for the bicentenary of independence, 2004'
+		}
+	],
+	DKK: [
+		{
+			file: 'Danske kroner - Margrethe II 60 år.jpg',
+			shape: 'coin',
+			alt: "20 kroner coin for Queen Margrethe II's 60th birthday, 2000"
+		}
+	],
+	'X-UYN': [
+		{
+			file: 'Uruguay 50Centesimos 1939 Side2.jpg',
+			shape: 'note',
+			alt: '50 centésimos banknote, 1939'
+		}
+	],
+	'X-DET': [
+		{
+			file: '3 Pfennig 1761 Prussia Frederick II Nemat Zadeh Mohammad 01.jpg',
+			shape: 'coin',
+			alt: '3 pfennig coin of Frederick II of Prussia, 1761'
+		}
+	]
 };
 
 /**
