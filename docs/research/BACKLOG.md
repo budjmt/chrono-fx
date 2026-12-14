@@ -1180,7 +1180,13 @@ reuse terms and a catalog start date stay open.
   merk and the bawbee as multiples; Scotland's saltire as its flag. National Records of Scotland's guide gives the
   same ratios but allows private study only, so it is a check. The 12 is applied as a reckoning for accounts, as the
   handoff advises; the 1697 crown comparisons (£9.23 and £9.09 per 120 pounds Scots) aren't used. Still open:
-  - the steps between 1560 and 1603 (Wikipedia gives none; the app interpolates) and anything before 1460;
+  - the steps between 1560 and 1603: **done 2026-12-14** (commit `R-040: …`), by the user's decision, from
+    Cochran-Patrick, _Records of the Coinage of Scotland_ (1876, vol. 1, public domain), read from the page images:
+    the English angel, 10s sterling from 1550 to 1612 (Wikipedia, "Angel (coin)"), at 40s Scots after June 1561
+    (p. 101; 4 to 1, which replaces Wikipedia's 5 for 1560–61), £4 8s by the Act of 6 August 1591 (p. 119; 8.8),
+    £5 3s 4d on 30 October 1598 (p. 134) and £5 5s on 18 December 1598 (p. 194; 10.42 on average), all
+    **derived**; and a mint chronicle's "punde sterling gaif bot of auld iiij li giffis now vij li vj s viij d"
+    of about 1582 (p. 105; 7.33), C. Years between are interpolated (E). Still open: anything before 1460;
   - Scottish prices (Gibson and Smout: licence and access), so that Britain's needn't stand in. **Done
     2026-12-13** (commit `R-040: …`), by the user's decision: Fife's bear fiars, 1556–86 and 1619–1707, from
     Gibson and Smout's database (archived 1997; free with a reference to its URL), as economy `GB-SCT`, with

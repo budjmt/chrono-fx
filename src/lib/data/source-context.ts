@@ -288,6 +288,12 @@ export const CONTEXT: Record<
 		context:
 			'The Hamburg mark banco by its silver: from 1770 the Hamburger Bank’s own prices for fine silver, 27⅝ marks banco to the Cologne mark (233.856 g) when buying and 27¾ when selling, so 8.43–8.47 g to the mark (B). Before 1770, a third of the Amsterdam rijksdaalder of 25.4 g that the article says prevailed (C).'
 	},
+	'cochran-patrick-1876': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The pound Scots against sterling between 1561 and 1598, from the values Scottish proclamations gave the English angel (10 shillings sterling from 1550) and a mint chronicle’s pound sterling of about 1582. Gold was cried at its own rates, so C.'
+	},
 	'thurston-1890': {
 		group: 'fx',
 		tier: 'C',

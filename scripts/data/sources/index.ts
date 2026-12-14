@@ -1944,6 +1944,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-13'
 		}
 	},
+	'cochran-patrick-1876': {
+		id: 'cochran-patrick-1876',
+		name: 'Cochran-Patrick, Records of the Coinage of Scotland (1876), vol. 1: English coins cried in Scots money, 1561–1598',
+		url: 'https://archive.org/details/recordsofcoinage01cochuoft',
+		license: 'Public domain (1876)',
+		ref: {
+			type: 'book',
+			author: 'Cochran-Patrick, R. W.',
+			date: '1876',
+			title: 'Records of the Coinage of Scotland, from the Earliest Period to the Union',
+			detail: 'vol. 1, pp. 101, 105, 119, 134, 194',
+			publisher: 'Edmonston and Douglas, Edinburgh',
+			url: 'https://archive.org/details/recordsofcoinage01cochuoft'
+		}
+	},
 	'thurston-1890': {
 		id: 'thurston-1890',
 		name: 'Thurston, History of the Coinage of the Territories of the East India Company (1890): the Bombay and Madras rupees, pp. 43, 45',

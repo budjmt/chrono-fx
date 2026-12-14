@@ -2076,15 +2076,36 @@ const scots = (
 	value: number,
 	tier: Tier,
 	how: string,
-	cites: Citation[]
+	cites: Citation[],
+	source = 'enwiki-pound-scots'
 ): AncientAnchor => ({
 	year: (years[0] + years[1]) / 2,
 	span: (years[1] - years[0]) / 2,
 	value,
 	tier,
-	source: 'enwiki-pound-scots',
+	source,
 	note: `${how} ${cites.map(citeText).join(' ')}`
 });
+const ANGEL = wiki('Angel (coin)', [
+	'In 1550 during the reign of Edward VI it increased to ten shillings',
+	'In 1612 during the reign of James I it increased to eleven shillings'
+]);
+const COCHRAN_1561 = book('cochran-patrick-1876-1', 101, [
+	'vij of Junij 1561',
+	'The angell nobill'
+]);
+const COCHRAN_1582 = book('cochran-patrick-1876-1', 105, 'The punde sterling gaif bot of auld');
+const COCHRAN_1591 = book('cochran-patrick-1876-1', 119, 'The angell nobill of wecht four pund');
+const COCHRAN_1598_OCT = book(
+	'cochran-patrick-1876-1',
+	134,
+	'The angell noble weyand four denneiris'
+);
+const COCHRAN_1598_DEC = book(
+	'cochran-patrick-1876-1',
+	194,
+	'twa graines, fiue pund fiue shillings'
+);
 const SCOTS_POUNDS: AncientAnchor[] = [
 	scots(
 		[1460, 1488],
@@ -2093,10 +2114,41 @@ const SCOTS_POUNDS: AncientAnchor[] = [
 		'4 pounds Scots to the pound sterling (5 shillings sterling each) at some time in James III’s reign, 1460–1488; when in it, the source doesn’t say.',
 		[SCOTS_POUND, JAMES_III]
 	),
-	scots([1560, 1560], 5, 'B', '5 pounds Scots to the pound sterling in 1560.', [
-		SCOTS_POUND,
-		SCOTS_NRS
-	]),
+	// R-040 (the user's choice, 2026-12-14): the English angel, 10s sterling from 1550 to 1612
+	// (ANGEL), as Scottish proclamations cried it, and a mint chronicle's pound sterling (Cochran-
+	// Patrick vol. 1, read from the page images). June 1561's 4 replaces Wikipedia's 5 for 1560.
+	scots(
+		[1560, 1561],
+		4,
+		'C',
+		'The English angel (10 shillings sterling) at 40 shillings Scots in the prices after June 1561 (the rose noble at £3): 4 pounds Scots to the pound sterling (derived). Wikipedia gives 5 by 1560.',
+		[COCHRAN_1561, ANGEL, SCOTS_POUND],
+		'cochran-patrick-1876'
+	),
+	scots(
+		[1582, 1582],
+		22 / 3,
+		'C',
+		'The pound sterling at £7 6s 8d Scots in a mint chronicle of about 1582, “of auld” £4.',
+		[COCHRAN_1582],
+		'cochran-patrick-1876'
+	),
+	scots(
+		[1591, 1591],
+		8.8,
+		'C',
+		'The English angel cried at £4 8s Scots by the Act of 6 August 1591: 8.8 to the pound sterling (derived).',
+		[COCHRAN_1591, ANGEL],
+		'cochran-patrick-1876'
+	),
+	scots(
+		[1598, 1598],
+		(31 / 3 + 10.5) / 2,
+		'C',
+		'The English angel at £5 3s 4d Scots by the Act of 30 October 1598 and £5 5s by the Privy Council’s of 18 December: 10.33 and 10.5 to the pound sterling, 10.42 on average (derived).',
+		[COCHRAN_1598_OCT, COCHRAN_1598_DEC, ANGEL],
+		'cochran-patrick-1876'
+	),
 	scots(
 		[1603, 1707],
 		12,
@@ -4376,6 +4428,12 @@ export const ANCIENT_CITES = [
 	{ label: 'LINEAGE X-INM → INR, Act XVII of 1835', cite: ACT_XVII_1835 },
 	{ label: 'ANCIENT X-GBS James III', cite: JAMES_III },
 	{ label: 'ANCIENT X-GBS 1560–1707', cite: SCOTS_NRS },
+	{ label: 'ANCIENT X-GBS 1561 (Cochran-Patrick)', cite: COCHRAN_1561 },
+	{ label: 'ANCIENT X-GBS 1582 (Cochran-Patrick)', cite: COCHRAN_1582 },
+	{ label: 'ANCIENT X-GBS 1591 (Cochran-Patrick)', cite: COCHRAN_1591 },
+	{ label: 'ANCIENT X-GBS 1598 October (Cochran-Patrick)', cite: COCHRAN_1598_OCT },
+	{ label: 'ANCIENT X-GBS 1598 December (Cochran-Patrick)', cite: COCHRAN_1598_DEC },
+	{ label: 'ANCIENT X-GBS the angel, 10s (1550–1612)', cite: ANGEL },
 	...WAILLY_CITES.map((cite) => ({ label: 'ANCIENT X-XLT (Wailly)', cite })),
 	...DENIER_STANDARDS.flatMap((s) =>
 		s.cites.map((cite) => ({ label: `ANCIENT X-XFD ${s.years.join('–')}`, cite }))

@@ -1812,18 +1812,24 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		});
 	});
 
-	it('converts the pound Scots at 12 to sterling from 1603, 5 in 1560, 4 under James III (R-040)', () => {
+	it('converts the pound Scots at 12 to sterling from 1603, by proclamations 1561–98, 4 under James III (R-040)', () => {
 		const scots = (year: number) => 1 / amount(run(1, 'X-GBS', year, 'GBP', year, 'cti'));
 		near(scots(1603), 12, 1e-4);
 		near(scots(1707), 12, 1e-4);
-		near(scots(1560), 5, 1e-4);
+		// Cochran-Patrick: the angel (10s sterling) at 40s in 1561, £4 8s in 1591, £5 3s 4d and £5 5s
+		// in 1598; the pound sterling at £7 6s 8d about 1582 (C).
+		near(scots(1561), 4, 1e-4);
+		near(scots(1582), 22 / 3, 1e-4);
+		near(scots(1591), 8.8, 1e-4);
+		near(scots(1598), (31 / 3 + 10.5) / 2, 1e-4);
+		expect(run(1, 'X-GBS', 1591, 'GBP', 1591, 'cti')).toMatchObject({ tier: 'C' });
 		near(scots(1470), 4, 1e-4);
 		expect(run(1, 'X-GBS', 1650, 'GBP', 1650, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GBS', 1470, 'GBP', 1470, 'cti')).toMatchObject({ tier: 'D' });
-		// Between the points, interpolated (E): 1580 lies between 5 and 12.
-		expect(run(1, 'X-GBS', 1580, 'GBP', 1580, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		expect(scots(1580)).toBeGreaterThan(5);
-		expect(scots(1580)).toBeLessThan(12);
+		// Between the points, interpolated (E): 1586 lies between 1582's 7.33 and 1591's 8.8.
+		expect(run(1, 'X-GBS', 1586, 'GBP', 1586, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		expect(scots(1586)).toBeGreaterThan(22 / 3);
+		expect(scots(1586)).toBeLessThan(8.8);
 		expect(run(1, 'X-GBS', 1400, 'GBP', 1400, 'cti').ok).toBe(false);
 		// A pound Scots of 1720 is 1s 8d sterling, through the Union's link.
 		near(amount(run(12, 'X-GBS', 1720, 'GBP', 1720, 'cti')), 1, 1e-4);

@@ -639,6 +639,15 @@ export const BOOKS = {
 	},
 	// Bengal's sicca rupee, Table IX (R-042). Google's scan, no text layer; plates make the offset
 	// 17 from Table IX on (11 for the opening pages).
+	// The pound Scots against sterling, 1561–1598, from the prices proclamations gave English
+	// coins (R-040). Out of copyright; printed page p is PDF page p + 224.
+	'cochran-patrick-1876-1': {
+		citation:
+			'Cochran-Patrick, R. W. (1876). Records of the Coinage of Scotland, from the Earliest Period to the Union, vol. 1. Edinburgh: Edmonston and Douglas',
+		url: 'https://archive.org/details/recordsofcoinage01cochuoft',
+		file: '.cache/books/cochran-patrick-1876-1.pdf',
+		offset: 224
+	},
 	'prinsep-1834': {
 		citation:
 			'Prinsep, J. (1834). Useful Tables, Forming an Appendix to the Journal of the Asiatic Society, part 1: Coins, Weights, and Measures of British India. Calcutta: Baptist Mission Press',
