@@ -12,7 +12,7 @@
  *    (CURRENCY_IMAGES) for a unit that was never a coin or a note (a shekel weight, a gold bar);
  * 5. otherwise none: the glyph badge alone.
  *
- * The gallery holds all of them that apply, the primary icon first. Commons files must carry a
+ * The gallery holds all of them that apply, newest first (picture-year.ts). Commons files must carry a
  * free license. All primary icons go in one WebP sprite (src/lib/assets/icons.webp), so the page
  * loads one small file instead of one request per flag, and each records its dominant colour to
  * show meanwhile.
@@ -21,6 +21,7 @@ import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { newestFirst } from './picture-year.js';
 import sharp from 'sharp';
 import type {
 	Currency,
@@ -32,6 +33,7 @@ import {
 	CURRENCY_IMAGES,
 	EXCLUDED_FLAG_FILES,
 	GALLERY_IMAGES,
+	PICTURE_YEARS,
 	OUTSIDE_FILES,
 	FLAG_ERAS,
 	WITHDRAWN_TERRITORIES,
@@ -674,6 +676,8 @@ export async function buildIcons(
 	// Without its primary picture (no free license), a currency falls back to the next choice.
 	const primaries = new Map<string, Plan>();
 	const images = new Map<string, CurrencyImage[]>();
+	const byId = new Map(currencies.map((c) => [c.id, c]));
+	const THIS_YEAR = new Date().getUTCFullYear();
 	for (const [id, p] of pictures) {
 		const ok = p.all.filter((x) => usable(id, x));
 		const primary =
@@ -684,7 +688,13 @@ export async function buildIcons(
 					ok.find((x) => x.kind === 'object'));
 		if (primary) primaries.set(id, primary);
 		const ordered = primary ? [primary, ...ok.filter((x) => x !== primary)] : ok;
-		if (ordered.length) images.set(id, ordered.map(image));
+		const c = byId.get(id)!;
+		// A current currency's pictures run to this year.
+		const span = { from: c.validFrom ?? THIS_YEAR, to: c.validTo ?? THIS_YEAR };
+		const sorted = newestFirst(ordered, span, (x) =>
+			'file' in x ? PICTURE_YEARS[x.file] : undefined
+		);
+		if (sorted.length) images.set(id, sorted.map(image));
 	}
 
 	// One cell per distinct picture (EUR and XEU's flags, or two currencies' shared coin).

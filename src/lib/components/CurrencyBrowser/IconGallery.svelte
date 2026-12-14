@@ -5,7 +5,7 @@
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
 	import { cellBackground } from '#lib/components/primitives/icons.svelte.js';
 	import PictureThumbs from './PictureThumbs.svelte';
-	import { loadFlags, pictureCredit, pictureSrc, picturesOf } from './pictures.svelte.js';
+	import { isIcon, loadFlags, pictureCredit, pictureSrc, picturesOf } from './pictures.svelte.js';
 
 	/** Every picture of the currency, large: flags, banknotes and coins, each credited (I4). */
 	let {
@@ -18,8 +18,8 @@
 	const images = $derived(picturesOf(c));
 	const shown = $derived(images[Math.min(index, images.length - 1)]);
 	const credit = $derived(pictureCredit(shown, credits));
-	/** The primary icon is the first picture; the sprite holds a small copy of it. */
-	const inSprite = $derived(index === 0 && !!c.icon);
+	/** The sprite holds a small copy of the primary icon. */
+	const inSprite = $derived(isIcon(c, shown));
 	/** The pictures' addresses that couldn't be loaded. */
 	const broken = new SvelteSet<string>();
 	const src = $derived(shown && pictureSrc(shown, credits, 900));
@@ -319,7 +319,7 @@
 	});
 </script>
 
-{#snippet picture(p: CurrencyImage, i: number, current: boolean)}
+{#snippet picture(p: CurrencyImage, current: boolean)}
 	{@const own = pictureSrc(p, credits, 900)}
 	{#if own && !broken.has(own)}
 		{@const url = current ? shownSrc : own}
@@ -330,7 +330,7 @@
 			onload={() => current && clamp()}
 			onerror={() => url && broken.add(url)}
 		/>
-	{:else if i === 0 && c.icon}
+	{:else if c.icon && isIcon(c, p)}
 		<!-- Offline, or the single-file build: the sprite's small picture, enlarged. -->
 		<span
 			class="cell sprite-cell"
@@ -379,7 +379,7 @@
 								class:easing
 								style:transform={i === at ? `translate(${x}px, ${y}px) scale(${zoom})` : undefined}
 							>
-								{@render picture(p, i, i === at)}
+								{@render picture(p, i === at)}
 							</div>
 						</div>
 					{/each}

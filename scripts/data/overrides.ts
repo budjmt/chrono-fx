@@ -2512,6 +2512,74 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 };
 
 /**
+ * The year a gallery picture stands for, by its Commons file, where neither its caption nor its
+ * file name gives one (picture-year.ts): each gallery is shown newest first, and an undated picture
+ * is otherwise taken to be of the currency's last years.
+ */
+export const PICTURE_YEARS: Record<string, number> = {
+	// its description: a coin of 1999
+	'100 pesetas.png': 1999,
+	// the file's date
+	'10CentsUganda.PNG': 1966,
+	// the file's date
+	'NFLD dollar bill.jpg': 1920,
+	// its description: from 1958
+	'South African Pound.jpg': 1958,
+	// the file's date
+	'Billete 10 australes.png': 1985,
+	// its description: issued for the copper nationalisation of 1971
+	'Billete chileno de quinientos escudos.jpg': 1971,
+	// AH 1336 in its file name
+	'36-1336-01-500K-kost-au.jpg': 1918,
+	// every thaler since is dated 1780
+	'Maria-Theresien-Taler-A hg.jpg': 1780,
+	// with Elizabeth II, so 1953 at the earliest
+	'Bahamas Government 10 shillings (ANS 1992.117.457)': 1953,
+	// the file's date
+	'10 PESOS SPECIMEN.JPG': 1927,
+	// Northern Song, 960–1127
+	'String of 200 Cash Coins - Northern Song Dynasty - Scott Semans.jpg': 1050,
+	// the Hindenburg 2 Reichsmark was struck from 1936
+	'2ReichsMark.JPG': 1936,
+	// the 5 marka coin was struck in 1924
+	'Eesti 5-margase avers.jpg': 1924,
+	// a Keichō mameitagin, from 1601
+	'1monme-gin&zeni.jpg': 1601,
+	// John IV reigned 1640–1656
+	'Post-Medieval Coin, Half Cruzado (200-reis) of King John IV of Portugal (FindID 227236).jpg': 1640,
+	// John V reigned 1706–1750
+	'400 reis of John V of Portugal (obverse) (FindID 854834).jpg': 1706,
+	// Sebastian reigned 1557–1578
+	'500 reais ouro D. Sebastião.JPG': 1557,
+	// of the Sukhothai kingdom
+	'Silver Bullet Money, Ramkhamhaeng Museum, Sukhothai (47648387221).jpg': 1300,
+	// Offa's pennies, from about 765
+	'Offa, King of Mercia, silver penny; (obverse).png': 765,
+	// issued in the Second World War
+	'Malta 1 shilling note, Government of Malta (Auckland Museum 2019.62.497)': 1940,
+	// the 100 escudos coin was struck from 1989
+	'Portugal 100 escudo.JPG': 1989,
+	// the last series, from 1995
+	'Ultima Série das Notas do Escudo Português.png': 1995,
+	// dated 1953-02-17 in its file name
+	'1 hwan 530217 reverse.jpg': 1953,
+	// the file's date
+	'100 Rupee Note issued by the Government of India.jpg': 1864,
+	// the first notes of 1902
+	'Ngeon Kradad Luang 1 Baht.jpg': 1902,
+	// the Victory series of 1949
+	'20-peso VICTORY-CBP banknote obverse.png': 1949,
+	// the Victory series of 1949
+	'50-peso VICTORY-CBP banknote obverse.png': 1949,
+	// the Victory series of 1949
+	'500-peso VICTORY-CBP banknote obverse.png': 1949,
+	// the first kwacha coins, 1971
+	'MalawiK.png': 1971,
+	// the Sphinx 5 piastres of 1984
+	'Egypt 5 piastres coin (Flickr, Andersannipal)': 1984
+};
+
+/**
  * More pictures for a currency's gallery, after its icon (CURRENCY_IMAGES; without one, the first of
  * these can become the icon, like any banknote or coin): chosen by eye, checked for a free licence
  * like the rest.
@@ -2740,6 +2808,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Genbun-mameitagin.jpg',
 			shape: 'object',
 			alt: 'Genbun mameitagin, small silver pieces of 1736 on, used to make up a weight'
+		},
+		{
+			file: 'Tenpo-mameitagin.jpg',
+			shape: 'object',
+			alt: 'Tenpō mameitagin, small silver pieces of 1837 on'
 		}
 	],
 	'X-CNW': [
@@ -2757,6 +2830,76 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Coin. Qing Dynasty. Qianlong Tongbao. 1 cash. Bao Quan.jpg',
 			shape: 'coin',
 			alt: 'Qianlong Tongbao 1 cash coin of the Qing dynasty (1736–1795), Board of Revenue mint'
+		},
+		{
+			file: 'Hong Wu Tong Bao (洪武通寶) - Scott Semans 01.png',
+			shape: 'coin',
+			alt: 'Hongwu Tongbao cash coin of the Ming dynasty, from 1368'
+		},
+		{
+			file: 'Eiraku-Tsuho.jpg',
+			shape: 'coin',
+			alt: 'Yongle Tongbao cash coin of the Ming dynasty, from 1408'
+		},
+		{
+			file: 'S291 Xin huoquan (7157270308).jpg',
+			shape: 'coin',
+			alt: "Huoquan coin of Wang Mang's Xin dynasty, from 14 CE"
+		},
+		{
+			file: 'S514 WuZhu HanEst 184 (6986320400).jpg',
+			shape: 'coin',
+			alt: 'Wuzhu coin of the Eastern Han dynasty, 184 CE'
+		},
+		{
+			file: 'S407 Qianyuan SuZong (7243234232).jpg',
+			shape: 'coin',
+			alt: 'Qianyuan Zhongbao cash coin of Emperor Suzong of Tang, from 758'
+		},
+		{
+			file: '118 S-414 WuDai, Later Zhou, 951-960, Shizong 954-959, 24mm.jpg',
+			shape: 'coin',
+			alt: 'Zhouyuan Tongbao cash coin of the Later Zhou, 955–959'
+		},
+		{
+			file: '139 S-471 Zhenzong, 997-1022, 1004-1008, 24mm.jpg',
+			shape: 'coin',
+			alt: 'Jingde Yuanbao cash coin of Emperor Zhenzong of Song, 1004–1008'
+		},
+		{
+			file: '285 S-1181 Ming, Shizong, 1521-1567, 25.5mm.jpg',
+			shape: 'coin',
+			alt: 'Jiajing Tongbao cash coin of the Ming dynasty, 1527 on'
+		},
+		{
+			file: 'Qing Xian Feng obverse.jpg',
+			shape: 'coin',
+			alt: 'Cash coins of the Xianfeng reign of the Qing dynasty, 1851–1861'
+		},
+		{
+			file: '210 S-621 Huizong, 1100-1125, 1102-1107, 34mm.jpg',
+			shape: 'coin',
+			alt: 'Chongning Tongbao 10-cash coin of Emperor Huizong of Song, 1102–1107'
+		},
+		{
+			file: '260 S-1024 Lizong, 1225-1264, 1252-1258, 29mm.jpg',
+			shape: 'coin',
+			alt: 'Cash coin of Emperor Lizong of Southern Song, 1252–1258'
+		},
+		{
+			file: '090 S-223 Liang Wuzhu, Wudi, 502-549 AD, 24.5mm.jpg',
+			shape: 'coin',
+			alt: 'Wuzhu coin of Emperor Wu of Liang, 502–549'
+		},
+		{
+			file: 'S475 Kaiyuan HuiChang (7256102580).jpg',
+			shape: 'coin',
+			alt: 'Huichang Kaiyuan Tongbao cash coin of the Tang dynasty, 845'
+		},
+		{
+			file: 'Kangxi Tongbao. Bao Yuan. Flickr 9066569084.jpg',
+			shape: 'coin',
+			alt: 'Kangxi Tongbao cash coin of the Qing dynasty, Board of Revenue mint, 1662–1722'
 		}
 	],
 	'X-CNL': [
@@ -2791,6 +2934,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Cowrie and Tical Phot Duang Money of Siam 1751.png',
 			shape: 'object',
 			alt: 'Cowries and tical bullet coins of Siam, an engraving of 1751'
+		},
+		{
+			file: 'Maha Chakkraphat era Pod Duang.jpg',
+			shape: 'object',
+			alt: 'Pod duang of 1 salueng (¼ baht), reign of King Maha Chakkraphat (1548–1563)'
 		}
 	],
 	// The mark banco was the Hamburger Bank's unit of account, not a coin.
@@ -2899,6 +3047,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Egypt 5 piastres coin (Flickr, Andersannipal)',
 			shape: 'coin',
 			alt: '5 piastres coin of Egypt (Sphinx), both sides'
+		},
+		{
+			file: 'King Faruq I. - 2 Qurusch octagonal Egypt 1944.jpg',
+			shape: 'coin',
+			alt: '2 piastres coin of King Farouk, 1944'
 		}
 	],
 	ISK: [
@@ -3045,7 +3198,507 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'note',
 			alt: '5 lirot note with Albert Einstein, 1968'
 		}
-	]
+	],
+	// One picture or more for each century of a currency's life where its coins or notes changed,
+	// found by hand on Commons (2026-12-14).
+	CHF: [
+		{
+			file: 'Schweizer Franken 1850.jpg',
+			shape: 'coin',
+			alt: 'Coins of the first Swiss franc series, 1850'
+		},
+		{
+			file: 'CHF100 2 front horizontal.jpg',
+			shape: 'note',
+			alt: '100 francs note of the Swiss National Bank, 2nd series, 1911'
+		}
+	],
+	JPY: [
+		{
+			file: 'Old 1 Yen Bank of Japan silver convertible note.jpg',
+			shape: 'note',
+			alt: '1 yen silver convertible note of the Bank of Japan, 1885'
+		},
+		{
+			file: 'Gold standard one yen banknote 1916 Japan.jpg',
+			shape: 'note',
+			alt: '1 yen note, 1916'
+		}
+	],
+	USD: [
+		{
+			file: 'US-$10-LT-1880-Fr-102.jpg',
+			shape: 'note',
+			alt: '10 dollars United States Note, series of 1880'
+		},
+		{
+			file: 'US-$10-GC-1907-Fr-1172.jpg',
+			shape: 'note',
+			alt: '10 dollars gold certificate, series of 1907'
+		}
+	],
+	ITL: [
+		{
+			file: 'Monnaie - Trésor de Déchy, Italie, Victor Emmanuel II, 5 Lires, Milan, 1873 - btv1b113472290 (1 of 2).jpg',
+			shape: 'coin',
+			alt: '5 lire coin of Victor Emmanuel II, Milan, 1873'
+		}
+	],
+	SEK: [{ file: '2 kr 1876.jpg', shape: 'coin', alt: '2 kronor coin of Oscar II, 1876' }],
+	LKR: [
+		{
+			file: 'British Ceylon, 5 cents 1892, Victoria.jpg',
+			shape: 'coin',
+			alt: '5 cents coin of British Ceylon, 1892'
+		}
+	],
+	GIP: [
+		{
+			file: 'Gibraltar, Half Quart, 1842.jpg',
+			shape: 'coin',
+			alt: 'Half quart of Gibraltar, 1842'
+		},
+		{
+			file: '1 Crown Elizabeth II of Gibraltar 2002 - Christening of William.png',
+			shape: 'coin',
+			alt: '1 crown of Gibraltar, 1982, for the christening of Prince William'
+		}
+	],
+	PES: [{ file: 'Un Sol of Peru 1934.png', shape: 'coin', alt: '1 sol coin, 1934' }],
+	MNT: [{ file: '1 Tögrög of Mongolia 1925.png', shape: 'coin', alt: '1 tögrög coin, 1925' }],
+	MOP: [{ file: 'Macau-1Pataca-1952.jpg', shape: 'coin', alt: '1 pataca coin, 1952' }],
+	'X-XLT': [
+		{
+			file: 'Monnaie - Royaume de France, Charles VI, gros tournois, 1380-1422 - btv1b11334625c (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'gros tournois of Charles VI, 1380–1422'
+		},
+		{
+			file: 'Monnaie - Royaume de France, François Ier, écu au soleil, 1515-1547 - btv1b113342197 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'écu au soleil of Francis I, 1515–1547'
+		},
+		{
+			file: 'Monnaie - France, Henri II, teston, Paris, 1550 - btv1b11298605h (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'teston of Henry II, Paris, 1550'
+		},
+		{
+			file: 'Monnaie - France, Louis XIV, demi-écu à la mèche courte, Paris, 1644 - btv1b11298623f (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'half écu of Louis XIV, Paris, 1644'
+		},
+		{
+			file: 'Monnaie - Royaume de France, Louis XV, 1-2 écu, 1730 - btv1b11333755n (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'half écu of Louis XV, 1730'
+		}
+	],
+	'X-XRD': [
+		{
+			file: 'Denario di galba, roma 68-69 dc.jpg',
+			shape: 'coin',
+			alt: 'Denarius of Galba, Rome, 68–69 CE'
+		},
+		{
+			file: 'Traianus Denarius 114 90020186.jpg',
+			shape: 'coin',
+			alt: 'Denarius of Trajan, 114 CE'
+		},
+		{
+			file: 'Septimius Severus Denarius 210 824434.jpg',
+			shape: 'coin',
+			alt: 'Denarius of Septimius Severus, 210 CE'
+		},
+		{
+			file: 'Iulius Caesar denarius 44 BC 851830.jpg',
+			shape: 'coin',
+			alt: 'Denarius of Julius Caesar, 44 BCE'
+		}
+	],
+	'X-XBH': [
+		{
+			file: 'Hyperpyron of John III Ducas Vatatzes, ca. 1232-1254.jpg',
+			shape: 'coin',
+			alt: 'Gold hyperpyron of John III Vatatzes, Nicaea, about 1232–1254'
+		},
+		{
+			file: 'AndronicosIIGoldHyperpyron.jpg',
+			shape: 'coin',
+			alt: 'Gold hyperpyron of Andronikos II Palaiologos, 1282–1328'
+		}
+	],
+	'X-GRR': [
+		{
+			file: '1 silver drachma, 1868, George I, Greece.jpg',
+			shape: 'coin',
+			alt: '1 drachma coin of George I, 1868'
+		}
+	],
+	'X-XFF': [
+		{
+			file: 'Monnaie - Italie, République de Florence, Florin, 1325, - btv1b11312505v (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold florin of Florence, 1325'
+		}
+	],
+	'X-XFL': [
+		{
+			file: 'Monnaie - Italie, République de Florence, Poppolino, 1307, - btv1b11312561j (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver popolino of Florence, 1307'
+		},
+		{
+			file: 'Monnaie - Italie, Grand-duché de Toscane, Pierre-Léopold de Lorraine, Écu, 1766, Florence - btv1b11313196v (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver écu (francescone) of Peter Leopold, Grand Duke of Tuscany, Florence, 1766'
+		},
+		{
+			file: 'Monnaie - Italie, Grand-duché de Toscane, Charles-Louis de Bourbon, Marie-Louise (régente), Écu, 1806, Florence - btv1b11313226b (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver écu of Charles Louis of Bourbon under the regency of Maria Luisa, Florence, 1806'
+		},
+		{
+			file: 'Cosimo III tallero 1665.jpg',
+			shape: 'coin',
+			alt: 'Silver tallero of Cosimo III, Grand Duke of Tuscany, 1695'
+		}
+	],
+	'X-PTR': [
+		{
+			file: 'Monnaie - Portugal, Sébastien, Cruzado, 1563 - btv1b11354910g (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold cruzado of Sebastian, 1563'
+		},
+		{
+			file: 'Real Afonso V Lisboa.jpg',
+			shape: 'coin',
+			alt: 'Silver real of Afonso V, Lisbon, 1438–1481'
+		}
+	],
+	'X-JPR': [
+		{
+			file: 'Genbun Inari Koban Kin.jpg',
+			shape: 'coin',
+			alt: 'Genbun koban, a gold piece of 1 ryō, from 1736'
+		},
+		{
+			file: 'Keicho koban 1601 1695 vs Manen koban 1860 1867.jpg',
+			shape: 'coin',
+			alt: "Keichō koban of 1601 beside the much smaller Man'en koban of 1860"
+		}
+	],
+	'X-JPC': [
+		{
+			file: 'Hong Wu Tong Bao (洪武通寶) - Scott Semans 01.png',
+			shape: 'coin',
+			alt: 'Hongwu Tongbao, a Ming cash coin of 1368 on, of the kind imported into Japan'
+		},
+		{
+			file: 'Eiraku-Tsuho.jpg',
+			shape: 'coin',
+			alt: 'Eiraku Tsūhō (Yongle Tongbao), a Ming cash coin of 1408 on, the commonest coin in Japan in the 15th and 16th centuries'
+		},
+		{
+			file: 'J30 ShinKanei 4mon Fukagawa DH4253 1ar (11857283913).jpg',
+			shape: 'coin',
+			alt: 'Shin Kan’ei Tsūhō of 4 mon, Fukagawa mint, from 1768'
+		},
+		{ file: 'Tenpo-tsuho-chukaku.jpg', shape: 'coin', alt: 'Tenpō Tsūhō of 100 mon, from 1835' }
+	],
+	'X-XSD': [
+		{
+			file: '1588 FelipeII 8 reales Segovia.jpg',
+			shape: 'coin',
+			alt: '8 reales of Philip II, Segovia, 1588'
+		},
+		{
+			file: '8 Reales, Boliva, 1647 - National Museum of American History - DSC00181.jpg',
+			shape: 'coin',
+			alt: '8 reales cob, Potosí, 1647'
+		}
+	],
+	'X-OTA': [
+		{
+			file: 'Orhan Gazi Akçe.jpg',
+			shape: 'coin',
+			alt: 'Silver akçe of Orhan, the first Ottoman coin, 1320s–1350s'
+		},
+		{
+			file: 'Sultani of Suleiman I, 1520.jpg',
+			shape: 'coin',
+			alt: 'Gold sultani of Suleiman I, 1520'
+		},
+		{
+			file: 'Post-medieval coin, Uncertain denomination of Ahmed I (FindID 489958).jpg',
+			shape: 'coin',
+			alt: 'Silver coin of Ahmed I, 1603–1617'
+		}
+	],
+	'X-OTK': [
+		{
+			file: '1 Piastre 1183 Mustafa III (obv)-8477.jpg',
+			shape: 'coin',
+			alt: '1 kuruş (piastre) of Mustafa III, 1769 (AH 1183)'
+		}
+	],
+	NLG: [
+		{
+			file: 'Holland, halve leeuwendaalder 1585.JPG',
+			shape: 'coin',
+			alt: 'Half lion daalder of Holland, 1585'
+		},
+		{ file: '3 Gulden 1680.JPG', shape: 'coin', alt: '3 guilders coin, 1680' },
+		{
+			file: 'Filips de Schone St-Philippus goudgulden Holland Dordrecht.jpg',
+			shape: 'coin',
+			alt: 'St Philip gold gulden of Philip the Fair, Holland, Dordrecht, 1482–1506'
+		},
+		{
+			file: 'Utrecht Gouden rijder 1750.jpg',
+			shape: 'coin',
+			alt: 'Gold rider (14 guilders) of Utrecht, 1750'
+		}
+	],
+	'X-PLO': [
+		{
+			file: 'Groat of Sigismund I the Old type 210 AA (Belopolsky coll.) (1535).jpg',
+			shape: 'coin',
+			alt: 'Grosz of Sigismund I the Old, 1535'
+		},
+		{ file: '1 zloty polski 1830.jpg', shape: 'coin', alt: '1 złoty of Congress Poland, 1830' },
+		{
+			file: 'POLAND, SIGISIMUND III 1626 -6 GROSCHEN a - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: '6 groszy (szóstak) of Sigismund III, 1626'
+		}
+	],
+	'X-INM': [
+		{
+			file: 'Silver Rupee of Akbar, Lahore Mint, Ilahi 44, Month Khurdad, circa 1559-1600 CE.jpg',
+			shape: 'coin',
+			alt: 'Silver rupee of Akbar, Lahore mint, regnal year 44 (1599)'
+		},
+		{
+			file: 'Silver Rupee of Surat mint, Shah Jehan, 1038 Hijri.jpg',
+			shape: 'coin',
+			alt: 'Silver rupee of Shah Jahan, Surat mint, 1628 (AH 1038)'
+		},
+		{
+			file: 'Coin of Shah Alam II, Ahmadnagar Mint, 1806-1837.jpg',
+			shape: 'coin',
+			alt: 'Rupee in the name of Shah Alam II, Ahmadnagar mint, struck 1806–1837'
+		}
+	],
+	NOK: [{ file: '10 NOK Coin 2003 Obverse.jpg', shape: 'coin', alt: '10 kroner coin, 2003' }],
+	PAB: [{ file: '1-balboa-panamc3a1-2011.jpg', shape: 'coin', alt: '1 balboa coin, 2011' }],
+	MUR: [
+		{ file: 'Mauritius-25rupees-banknote-2003.JPG', shape: 'note', alt: '25 rupees note, 2003' }
+	],
+	GBP: [
+		{
+			file: 'ENGLAND, LONDON, EDWARD I, 1279-1307 -NEW COINAGE PENNY a - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Silver penny of Edward I, London, 1279–1307'
+		},
+		{
+			file: 'Edward III 1344 noble gold 33mm 6780mg.jpg',
+			shape: 'coin',
+			alt: 'Gold noble of Edward III, 1344'
+		},
+		{
+			file: 'Ryal 1465 692133.jpg',
+			shape: 'coin',
+			alt: 'Gold ryal (rose noble) of Edward IV, 1465'
+		},
+		{
+			file: 'ENGLAND -ELIZABETH I SIXPENCE SECOND COINAGE LARGE SIZE 1561 a - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Sixpence of Elizabeth I, 1561'
+		},
+		{ file: '1936 George V penny.jpg', shape: 'coin', alt: 'Penny of George V, 1936' }
+	],
+	'X-GBS': [
+		{
+			file: 'William I Perth 1174 73001306.jpg',
+			shape: 'coin',
+			alt: 'Silver penny of William the Lion, Perth, 1174'
+		},
+		{
+			file: 'Alexander III penny 1280 770125.jpg',
+			shape: 'coin',
+			alt: 'Silver penny of Alexander III, 1280'
+		},
+		{ file: 'James VI 1601 662018.jpg', shape: 'coin', alt: 'Coin of James VI, 1601' },
+		{
+			file: 'David II of Scotland groat 1367 612676.jpg',
+			shape: 'coin',
+			alt: 'Groat of David II, 1367'
+		},
+		{
+			file: 'James III of Scotland groat 1482 692196.jpg',
+			shape: 'coin',
+			alt: 'Groat of James III, 1482'
+		}
+	],
+	'X-XVD': [
+		{
+			file: 'Zecchino Antonio Venier 1382.jpg',
+			shape: 'coin',
+			alt: 'Gold ducat of Doge Antonio Venier, 1382–1400'
+		},
+		{
+			file: "Ludovico manin, 105 zecchino d'oro, 1789-97.JPG",
+			shape: 'coin',
+			alt: 'Gold piece of 105 ducats (zecchini) of Ludovico Manin, the last doge, 1789–1797'
+		}
+	],
+	'X-XVL': [
+		{
+			file: 'SilverGrossoDogeRanieroZeno1253-1268Venice.jpg',
+			shape: 'coin',
+			alt: 'Silver grosso of Doge Ranieri Zeno, 1253–1268'
+		},
+		{
+			file: 'Venezia Soldino 1382 783997.jpg',
+			shape: 'coin',
+			alt: 'Silver soldino of Venice, 1382'
+		},
+		{
+			file: 'Venezia Mocenigo 1539 75001322.jpg',
+			shape: 'coin',
+			alt: 'Silver lira (mocenigo) of Venice, 1539'
+		},
+		{ file: 'Ducatello 1666.jpg', shape: 'coin', alt: 'Silver ducatello of Venice, 1666' },
+		{
+			file: 'Venezia, repubblica, tallero 1769.jpg',
+			shape: 'coin',
+			alt: 'Silver tallero of Venice, 1769'
+		},
+		{
+			file: '5 lire Venezia 1848.jpg',
+			shape: 'coin',
+			alt: '5 lire of the Republic of San Marco, Venice, 1848'
+		}
+	],
+	'X-XAR': [
+		{
+			file: 'Tetradrachm Athens 340BC obverse CdM Paris.jpg',
+			shape: 'coin',
+			alt: 'Athenian tetradrachm (4 drachmas), about 340 BCE'
+		},
+		{
+			file: 'Tetradrachm of Athens, 126-125 BC, head of Fidias sculpture Athena Parthenos.JPG',
+			shape: 'coin',
+			alt: 'New Style Athenian tetradrachm, 126–125 BCE'
+		}
+	],
+	'X-XRG': [
+		{ file: 'LIPPE - Goldgulden 1619.png', shape: 'coin', alt: 'Gold gulden of Lippe, 1619' },
+		{
+			file: 'Augsburg Goldgulden 1566.1 (obv).jpg',
+			shape: 'coin',
+			alt: 'Gold gulden of Augsburg, 1566'
+		}
+	],
+	'X-AHG': [
+		{
+			file: 'AUSTRIA-HUNGARY, FRANCIS II 1797 -THALER a - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Convention thaler (2 gulden) of Francis II, 1797'
+		}
+	],
+	VEB: [
+		{
+			file: 'Moneda Venezolana de 5 Bolivares de 1886.png',
+			shape: 'coin',
+			alt: '5 bolívares coin, 1886'
+		}
+	],
+	'X-JMP': [
+		{
+			file: 'Monnaie - Jamaïque, colonie britannique, Victoria, 1 penny, 1871 - btv1b113370773 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Jamaican penny of Victoria, 1871'
+		}
+	],
+	'X-IRQ': [
+		{ file: 'Persian 5000 dinar 1902.jpg', shape: 'coin', alt: '5,000 dinars (5 qiran) coin, 1902' }
+	],
+	ESP: [{ file: 'ESP-5ptas1871.jpg', shape: 'coin', alt: '5 pesetas coin, 1871' }],
+	BEF: [{ file: 'Belgie 1 frank 1922.JPG', shape: 'coin', alt: '1 franc coin, 1922' }],
+	COP: [
+		{
+			file: '1 peso colombiano papel moneda de 1914 - Anverso.jpg',
+			shape: 'coin',
+			alt: '1 peso, 1914'
+		}
+	],
+	BZD: [
+		{
+			file: 'Proof-coin-25-cents-british-honduras-belize-1955-511332-large.jpg',
+			shape: 'coin',
+			alt: '25 cents of British Honduras, 1955 (proof)'
+		}
+	],
+	'X-XEP': [
+		{
+			file: 'Alfred king of Wessex London 880.jpg',
+			shape: 'coin',
+			alt: 'Silver penny of Alfred the Great, London, about 880'
+		},
+		{
+			file: 'Athelstan 924-939 coin.jpg',
+			shape: 'coin',
+			alt: 'Silver penny of Æthelstan, 924–939'
+		},
+		{
+			file: 'Coin of King Æthelred the Unready.JPG',
+			shape: 'coin',
+			alt: 'Silver penny of Æthelred the Unready, 978–1016'
+		},
+		{ file: 'Henry II Penny.jpg', shape: 'coin', alt: 'Silver penny of Henry II, 1154–1189' }
+	],
+	'X-XRS': [
+		{ file: 'Solidus Valens.jpg', shape: 'coin', alt: 'Gold solidus of Valens, 364–378' },
+		{ file: 'Solidus-Leo I-RIC 0605.7.jpg', shape: 'coin', alt: 'Gold solidus of Leo I, 457–474' },
+		{
+			file: 'Solidus-Heraclius-sb0764.jpg',
+			shape: 'coin',
+			alt: 'Gold solidus of Heraclius, 610–641'
+		},
+		{
+			file: 'Solidus-Leo III and Constantine V-sb1504.jpg',
+			shape: 'coin',
+			alt: 'Gold solidus of Leo III and Constantine V, 720–741'
+		},
+		{
+			file: 'Solidus-Basil I with Constantine and Eudoxia-sb1703.jpg',
+			shape: 'coin',
+			alt: 'Gold solidus of Basil I with Constantine and Eudokia, 868–879'
+		},
+		{
+			file: 'GoldSolidusConstantinVIIPorphyrogenetos913-959.jpg',
+			shape: 'coin',
+			alt: 'Gold solidus of Constantine VII, 913–959'
+		},
+		{
+			file: 'GoldHistamenonIsaacIKomnenos1057-1059.jpg',
+			shape: 'coin',
+			alt: 'Gold histamenon of Isaac I Komnenos, 1057–1059'
+		}
+	],
+	'X-XFD': [
+		{
+			file: 'Pepin le Bref denier Troyes 751 768.jpg',
+			shape: 'coin',
+			alt: 'Silver denier of Pepin the Short, Troyes, 751–768'
+		}
+	],
+	CAD: [
+		{ file: '2006 Canada 25 cents (5203940648).jpg', shape: 'coin', alt: '25 cents coin, 2006' }
+	],
+	THB: [{ file: '20 that baht averse (2013).jpg', shape: 'note', alt: '20 baht note, 2013' }]
 };
 
 /**

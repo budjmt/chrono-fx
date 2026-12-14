@@ -2,7 +2,7 @@
 	import type { Currency, ImageCredit } from '#lib/domain/types.js';
 	import { cellBackground } from '#lib/components/primitives/icons.svelte.js';
 	import PictureThumbs from './PictureThumbs.svelte';
-	import { loadFlags, PICTURE_KIND, pictureSrc, picturesOf } from './pictures.svelte.js';
+	import { isIcon, loadFlags, PICTURE_KIND, pictureSrc, picturesOf } from './pictures.svelte.js';
 
 	/**
 	 * A currency's pictures inline in its details: the chosen one large, thumbnails beneath.
@@ -44,7 +44,7 @@
 		>
 			{#if src && !failed}
 				<img {src} alt="" onerror={() => (failed = true)} />
-			{:else if index === 0 && c.icon}
+			{:else if c.icon && isIcon(c, shown)}
 				<!-- Offline, or the single-file build (no flag files): the sprite's copy, enlarged. -->
 				<span
 					class="cell sprite-cell"

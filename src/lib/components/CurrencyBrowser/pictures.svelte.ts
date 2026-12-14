@@ -78,7 +78,14 @@ export function pictureSrc(
 	return credit ? commonsImage(credit.file, width) : i.flag ? flagUrls[i.flag] : undefined;
 }
 
-/** Every picture of the currency, the primary icon's first. */
+/** Whether the picture is the currency's icon, of which the sprite holds a small copy. */
+export const isIcon = (c: Currency, i: CurrencyImage | undefined): boolean =>
+	!!c.icon &&
+	!!i &&
+	i.kind === c.icon.kind &&
+	(i.credit !== undefined ? i.credit === c.icon.credit : i.flag === c.icon.flag);
+
+/** Every picture of the currency, newest first (the build sorts them). */
 export const picturesOf = (c: Currency): CurrencyImage[] =>
 	c.images ??
 	(c.icon

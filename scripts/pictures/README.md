@@ -85,12 +85,28 @@ across them, which an icon crop would break); Comorian and Mauritanian coin phot
 ucoin.net; an Angolan note whose CC0 rests on a commercial picture library; a fantasy Malian note and
 a medal filed under Uganda. Nothing of their own years on Commons for the Algerian dinar, Macedonian
 denar, Sudanese pound of 2007, Venezuelan bolívar of 2021, Zimbabwe Gold, Syrian pound of 2026,
-Congolese franc, Comorian franc, Gibraltar pound (only quarts of the 1800s), Malian franc, Mozambican
+Congolese franc, Comorian franc, Malian franc, Mozambican
 metical, São Tomé dobra of 2018, Ugandan shilling, Sierra Leonean leone of 2022, Zambian kwacha of
 2013 and Botswana pula (no categories at all). Commons deletes photos of banknotes whose designs are
 under copyright, which is likely why several of these have none. Commons answers full-size
 downloads made in bulk with "Too many requests"; ask for its standard thumbnail widths (such as
 330 or 500 px) instead.
+
+On 2026-12-14 the currencies that ran for more than a century were checked for a picture from each
+century of their life in which their coins or notes changed, and 119 pictures were added to the
+galleries of 51 of them (`GALLERY_IMAGES`, under "One picture or more for each century"), each
+captioned with its year or reign. Most came from Commons categories by ruler, dynasty or year, the
+BnF's coin photos (Gallica), the Smithsonian's National Numismatic Collection, a numbered CC0 series
+of Chinese cash coins, and Classical Numismatic Group photos; the Gibraltar quart of 1842 and crown of
+1982 now stand for the pound there. Not added, for want of a usable file: the pound sterling in the 1700s
+and 2000s; the 2000s for the Danish krone, Costa Rican colón, Cuban peso, Haitian gourde, St Helena
+pound, Sri Lankan rupee, Egyptian pound and Gibraltar pound; the 1700s for the Hamburg mark banco and
+the Prussian thaler; the 1800s for the Algerian franc and the Bahamian pound; the Uruguayan peso in the
+1900s; the Rhenish gulden in the 1400s (the one candidate is licensed under the GFDL alone); the
+Chinese cash in the 300s and 400s; and the denarius in the 300s, when it was hardly struck. Units
+reckoned by weight rather than by a struck design (the shekel, the Qing tael) were left as they were.
+For searching at this scale, list categories (with PetScan for a whole category tree) rather than use
+Commons' full-text search, which was answering "too busy" for much of the day.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:

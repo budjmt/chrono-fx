@@ -210,6 +210,11 @@ test('a picture from outside Commons shows its stored copy, credited to its coll
 	page
 }) => {
 	const dialog = await details(page, 'British West Indies', /^Details of British West Indies/);
+	// The gallery is newest first: the federation's flag of 1958, then the coin of 1955.
+	await dialog
+		.locator('.viewer .thumbs')
+		.getByRole('button', { name: /^Coin: 1 cent proof/ })
+		.click();
 	await expect(dialog.locator('.viewer .large img')).toHaveAttribute(
 		'src',
 		/proof-coin-1-cent-british-caribbean-territories-1955[^/]*\.webp$/

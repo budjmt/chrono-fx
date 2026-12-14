@@ -42,6 +42,11 @@ test.describe('single-file build (file://)', () => {
 			.getByRole('button', { name: /^Details of British West Indies/ })
 			.first()
 			.click();
+		// The gallery is newest first: the federation's flag of 1958, then the coin of 1955.
+		await dialog
+			.locator('.viewer .thumbs')
+			.getByRole('button', { name: /^Coin: 1 cent proof/ })
+			.click();
 		// Not inlined (it would triple the file): the live site serves the same copy at
 		// /pictures/, as the split build does.
 		const img = dialog.locator('.viewer .large img');
