@@ -1130,6 +1130,15 @@ export const BOOKS = {
 		file: '.cache/books/defra-2011.pdf',
 		offset: 2
 	},
+	// Curtler's Short History of English Agriculture (Clarendon Press, 1909; the University of
+	// Toronto's scan). Printed p. 348 is PDF p. 360.
+	'curtler-1909': {
+		citation:
+			'Curtler, W. H. R. (1909). A Short History of English Agriculture. Oxford: Clarendon Press',
+		url: 'https://archive.org/details/shorthistoryofen00curtuoft',
+		file: '.cache/books/curtler-1909.pdf',
+		offset: 12
+	},
 	'rogers-1902': {
 		citation:
 			'Rogers, J. E. T. (1902). A History of Agriculture and Prices in England, vol. VII, 1703–1793, part I. Oxford: Clarendon Press',

@@ -2664,11 +2664,12 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		expect(run(1, 'GBP', 2008, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
-	it('takes the thatcher’s 3½ to 4⅛ pence for 1351–1400, standing in for a labourer (D)', () => {
-		// Vol. I Table IV p. 321: 3½d in 1351–60, 4⅛d in 1371–80 and 1391–1400.
-		near(days(1355), 240 / 3.5, 1e-5);
-		near(days(1375), 240 / 4.125, 1e-5);
-		near(days(1400), 240 / 4.125, 1e-5); // the decade's last year stays in it
+	it('takes Curtler’s labourer, 3 pence, for 1351–1400 (D; R-085)', () => {
+		// Curtler (1909) p. 348, "Labourer per day without food".
+		near(days(1351), 80, 1e-5);
+		near(days(1375), 80, 1e-5);
+		near(days(1399), 80, 1e-5);
+		near(days(1400), 240 / 3.75, 1e-5); // Rogers' 1401–10 is nearer
 		expect(run(1, 'GBP', 1375, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 		expect(run(1, 'GBP', 1350, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 	});

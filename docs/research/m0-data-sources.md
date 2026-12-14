@@ -1140,6 +1140,15 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   timing of changes within each year.
 - **Not used:** the 1999 report (Internet Archive lending copy only).
 
+### English day wages, 1351–1400: Curtler's labourer (2026-12-14, R-085)
+
+- **Used:** Curtler, _A Short History of English Agriculture_ (Clarendon Press, 1909; Toronto scan, public domain in
+  the US), Appendix I, "Labour", p. 348, column "Labourer per day without food": 3d for 1351–1400 (2d for 1261–1350,
+  4d for 1401–1540). Read from the page image. Source `curtler-wages`; one point, 1375 ± 25, D (a period summary of
+  earlier compilations).
+- **Decided by the user:** Curtler's labourer replaces Rogers vol. I's thatcher (3½d to 4⅛d by decade), which stood
+  in from 36a535c; the thatcher's averages stay in the note as a check. Westminster's labourers had 3d in 1351–52.
+
 ### English day wages, 1915–1920 (2026-12-14, R-034)
 
 - **Used:** Bowley, _Prices and Wages in the United Kingdom, 1914–1920_ (Clarendon Press for the Carnegie

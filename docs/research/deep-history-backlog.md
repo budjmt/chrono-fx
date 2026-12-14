@@ -87,7 +87,7 @@ yet checked**; each one needs its quote before it enters the data.
         rather than turned back into silver). Today: eight hours at the US federal minimum wage, $7.25 since July 2009
         (Wikipedia), 2010 to wheat's last year. The hold step is C (one wage for all incomes). Offered before 1500
         beside wheat, never picked automatically (far fewer data), compared against wheat. Before 1500 the two price
-        methods are offered only where they give a result. **2026-12-14 (R-034, done; open: R-084, R-085):** England 1401–1702 from Rogers'
+        methods are offered only where they give a result. **2026-12-14 (R-034 and R-085, done; open: R-084; 1351–1400 is Curtler's labourer, 3d, D):** England 1401–1702 from Rogers'
         ten-year averages (public domain), C (the 1690s D), and the method offered before 1703 (spec D14); 1351–1400
         from Rogers vol. I's thatcher, standing in for a labourer (D). **2026-12-14 (R-083):** 1703–1793 from decade medians of
         Rogers vol. VII's entries (D), and the method offered before 1794 (from 2026-12-14 before 1915, as "in wheat" is, though the wages run to 2009). 1795–1893 from Bowley's average farm wages (C), 1894–1913 from the Board of Trade's index chained to them (C), 1915–1920 from Bowley's wartime estimates (C), 1921–2009 from farm workers' minimum wages in Hansard and the Wages Board's reports (C; 1998 and 2000 from members' speeches, D). Next: more wages ( Scheidel's wheat

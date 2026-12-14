@@ -1133,6 +1133,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/wagesinunitedkin00bowl'
 		}
 	},
+	'curtler-wages': {
+		id: 'curtler-wages',
+		name: 'Curtler, A Short History of English Agriculture (a labourer’s day without food, 1351–1400)',
+		url: 'https://archive.org/details/shorthistoryofen00curtuoft',
+		license: 'Public domain in the United States (1909); figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Curtler, W. H. R.',
+			date: '1909',
+			title: 'A Short History of English Agriculture',
+			detail: 'Appendix I, “Labour”, column “Labourer per day without food”, p. 348',
+			publisher: 'Clarendon Press',
+			url: 'https://archive.org/details/shorthistoryofen00curtuoft'
+		}
+	},
 	'bowley-war-wages': {
 		id: 'bowley-war-wages',
 		name: 'Bowley, Prices and Wages in the United Kingdom, 1914–1920 (farm labourers’ average weekly wages, England and Wales)',

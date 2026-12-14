@@ -122,7 +122,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | done       |             |                                              |
 | [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | done       | Claude Code |                                              |
 | [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | open       |             |                                              |
-| [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | open       |             |                                              |
+| [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | done       | Claude Code |                                              |
 
 Next free ID: **R-084**.
 
@@ -1050,7 +1050,7 @@ and one account, and the handoff keeps place-specific wages apart from `X-XWG`. 
 **Integrated in part 2026-12-14 by Claude Code** (commit `R-034: …`): Rogers' ten-year averages (public domain,
 vols. IV–V) give `X-XWG` for 1401–1702, C (1693–1702 D, London-weighted), and the user decided to offer "in days
 of work" before 1703 (spec D14). See the [verification, 2026-12-14](investigations/R-034-english-day-wages/REPORT.md).
-**1351–1400** from Rogers vol. I's thatcher, standing in for a labourer (D, integrated 2026-12-14; a labourer's own
+**1351–1400** from Rogers vol. I's thatcher, standing in for a labourer (D, integrated 2026-12-14; replaced by Curtler's labourer, 3d, R-085; a labourer's own
 series, e.g. Westminster's accounts 40–46, would replace it: Rogers vols. I–II price no unskilled man by the day). Then **1703–1914** (Rogers vol. VII's entries give decade medians to 1793, D: R-083, done;
 Bowley's 1900 farm-wage averages give 1795–1893, C, a sixth of a week, the Board of Trade's index (17th Abstract, 1916) 1894–1913, Bowley's wartime estimates (1921) 1915–1920, statements in Hansard of farm workers' minimum wages 1921–2007 and the Wages Board's reports for 1953–61 and 2009, integrated 2026-12-14; England is covered to 2010. Open: 1985–1997 has no point (interpolated, E; R-084) and 1998–2000 rests on members' speeches; the Board's yearly reports of the 1980s–90s would fill it (the 1999 one is a lending copy), and a scan of ministers' written answers 1982–99 on api.parliament.uk found the rate only for 1982–84).
 
@@ -2335,6 +2335,10 @@ P3 · Suited to: Deep Research (licence question for the user) · Origin: R-034,
   accounts 40–46; its licence is unresolved, see the R-034 handoff), Curtler's 3d for 1351–1400, and published
   fabric rolls in public-domain editions.
 - **Acceptance:** S1–S5; the licence of each source quoted; the figures compared with the thatcher's.
+- **Done 2026-12-14 by Claude Code** (commit `R-085: …`), as the user decided: Curtler's "Labourer per day without
+  food", 3d for 1351–1400 (1909, p. 348, public domain in the US), one point, D, in place of the thatcher (3½d to
+  4⅛d), which stays in the note. It agrees with Westminster's 3d of 1351–52. A dated labourer's series (Westminster's
+  accounts 40–46, licence unresolved) would still be finer; not pursued.
 
 ## Ideas (post-v1)
 

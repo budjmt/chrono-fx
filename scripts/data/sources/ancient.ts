@@ -2509,7 +2509,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				hyperpyronWage(),
 				serjeantWage(),
 				statuteWage(),
-				...rogersThatcherWages(),
+				...curtlerWages(),
 				...rogersWages(),
 				...bowleyWages(),
 				...boardOfTradeWages(),
@@ -3561,16 +3561,24 @@ const ROGERS_I_THATCHER: [number, number, number][] = [
 ];
 const eighths = (d: number) =>
 	`${Math.floor(d)}${['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'][Math.round((d % 1) * 8)]}`;
-const rogersThatcherWages = (): AncientAnchor[] =>
-	ROGERS_I_THATCHER.map(([from, to, d]): AncientAnchor => ({
-		year: from + 4,
-		span: 5,
-		value: 240 / d,
+const CURTLER_CITES = [book('curtler-1909', 348, 'without food')];
+/**
+ * A labourer's day in England, 1351–1400 (R-085, decided 2026-12-14): Curtler's "Labourer per day
+ * without food", 3d for the whole period (1909, Appendix I, p. 348, read from the page image), a
+ * summary of earlier compilations, D. Westminster's labourers had 3d in 1351–52 (R-034). One
+ * point, 1375 ± 25: on 1350 the statute's point is nearer, on 1400 Rogers' 1401–10.
+ */
+const curtlerWages = (): AncientAnchor[] => [
+	{
+		year: 1375,
+		span: 25,
+		value: 240 / 3,
 		tier: 'D',
-		source: 'rogers-wages',
-		note: `A labourer’s day in England, ${from}–${to}: ${eighths(d)} pence, the average day wage of a thatcher in Rogers’ accounts (${(240 / d).toFixed(1)} days for a pound), standing in for a labourer’s: Rogers gives no unskilled man’s day wage before 1401, and counts the thatcher practically an agricultural labourer. A little above a labourer’s pay, so rated D. ${ROGERS_I_CITES.map(citeText).join(' ')}`,
+		source: 'curtler-wages',
+		note: `A labourer’s day in England, 1351–1400: 3 pence (80 days for a pound), Curtler’s figure for a labourer’s day without food over the whole period. Rogers gives no unskilled man’s day wage before 1401; his thatcher, whom he counts practically an agricultural labourer, had ${ROGERS_I_THATCHER.map(([f, , d]) => `${eighths(d)}d in the ${f - 1}s`).join(', ')}, a little above a labourer. ${[...CURTLER_CITES, ...ROGERS_I_CITES].map(citeText).join(' ')}`,
 		hub: 'GBP'
-	}));
+	}
+];
 const rogersWages = (): AncientAnchor[] => [
 	...MASONS_LABOURER.map(([from, to, d]): AncientAnchor => ({
 		// 1571–1582 is twelve years: 1577 ± 6 holds 1571 (the 1560s' point is nearer 1570), and
@@ -5223,6 +5231,7 @@ export const ANCIENT_CITES = [
 	...SERJEANT_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1161–1167 (England)', cite })),
 	...STATUTE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1342–1350 (England)', cite })),
 	...ROGERS_I_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1351–1400 (Rogers)', cite })),
+	...CURTLER_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1351–1400 (Curtler)', cite })),
 	...ROGERS_IV_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1401–1582 (Rogers)', cite })),
 	...ROGERS_V_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1583–1702 (Rogers)', cite })),
 	...ROGERS_VII_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1703–1793 (Rogers)', cite })),

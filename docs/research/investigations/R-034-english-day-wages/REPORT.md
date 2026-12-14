@@ -211,3 +211,8 @@ counts "practically an agricultural labourer", is taken from vol. I Table IV (p.
 and 4⅛ pence for the decades 1351–1400. Integrated as D, the method of vol. IV's decades. The thatcher's help is
 "generally a woman" (vol. I, p. 273) and is not used. The level sits a little above Westminster's 3d (1351–52) and
 Curtler's 3d, and joins the mason's labourer's 3¾d of 1401–10. A labourer's own series would replace it.
+
+## 2026-12-14 · 1351–1400: Curtler's labourer in place of the thatcher (R-085, Claude Code)
+
+The user chose Curtler's "Labourer per day without food", 3d for 1351–1400 (p. 348, re-read from the page image),
+over Rogers' thatcher. One point, 1375 ± 25, D; 1350 stays with the statute's point and 1400 with Rogers' 1401–10.

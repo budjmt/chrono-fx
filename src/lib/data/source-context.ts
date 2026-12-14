@@ -382,13 +382,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A labourer’s day in England, 1351–1793: Thorold Rogers’ ten-year averages of what masons’ labourers (to 1582) and labourers to artisans (from 1583) were paid in cash, from many college, manor and building accounts, leaving out men who were fed. About 4 pence a day until the 1540s, 8 pence by the 1570s, 12 pence by the 1650s. Rated C; the 1690s D, as London entries raise their average. From 1703 the last volume, finished by his son, gives the entries without averages: the decade medians outside London (13 to 16 pence) are derived from them and rest on a few places, mostly Cambridge, and on Yorkshire alone after 1782, so rated D. For 1351–1400 Rogers prices no unskilled man by the day, so his thatcher, whom he counts practically an agricultural labourer, stands in: 3½ to 4⅛ pence a day, rated D.'
+			'A labourer’s day in England, 1351–1793: Thorold Rogers’ ten-year averages of what masons’ labourers (to 1582) and labourers to artisans (from 1583) were paid in cash, from many college, manor and building accounts, leaving out men who were fed. About 4 pence a day until the 1540s, 8 pence by the 1570s, 12 pence by the 1650s. Rated C; the 1690s D, as London entries raise their average. From 1703 the last volume, finished by his son, gives the entries without averages: the decade medians outside London (13 to 16 pence) are derived from them and rest on a few places, mostly Cambridge, and on Yorkshire alone after 1782, so rated D.'
 	},
 	'bowley-agricultural-wages': {
 		group: 'fx',
 		tier: 'C',
 		context:
 			'A labourer’s day in England, 1795–1893: A. L. Bowley’s general average of farm labourers’ ordinary weekly wages across England’s counties, at the dates of the official inquiries (1795, 1824, 1833, 1837, 1851, 1860, 1867–71, 1879–81, 1892–93), without perquisites or harvest money. A sixth of the week is a day: 18 pence in 1795, 19 in 1851, 27 by 1880. Between the dates the value is interpolated, rated E.'
+	},
+	'curtler-wages': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A labourer’s day in England, 1351–1400: Curtler’s 3 pence a day without food for the whole half-century, a summary of earlier compilations, rated D. Westminster’s labourers had 3 pence in 1351–52. Rogers prices no unskilled man by the day before 1401; his thatcher, a little above a labourer, had 3½ to 4⅛ pence.'
 	},
 	'bowley-war-wages': {
 		group: 'fx',
