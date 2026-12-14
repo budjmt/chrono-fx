@@ -1140,6 +1140,27 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   timing of changes within each year.
 - **Not used:** the 1999 report (Internet Archive lending copy only).
 
+### English day wages, 1962–2008: the Wages Board's own tables (2026-12-14, R-084)
+
+- **Used:** two spreadsheets of the Agricultural Wages Board for England and Wales, released in reply to the Freedom
+  of Information request "History of Agricultural Wages" on WhatDoTheyKnow: "1960 1979 Minimum Rates" (response
+  120511; the adult male, later "Ordinary", weekly rate and overtime rate by year of award, 1962–1979) and
+  "Spreadsheet of rates 1" (response 120486; every award 21.01.80 to 01.10.09 with its date: "ORDINARY" to 1999,
+  "STANDARD RATE" 2000–04, "GRADE 2 - STD WRK" from 2005). WhatDoTheyKnow shows a bot check, so the user downloaded
+  them to `.cache/books/grade-2-worker-awt-1960-1979.xls` and `…-1980-2010.xls`; read with a standard-library BIFF
+  reader (nothing in them run). Crown copyright, released under FOI; figures cited as facts. Source
+  `awb-foi-rates`, C.
+- **Checked against what we had:** every figure agrees: 190s and 202s (Hansard 1966), 216s from 6 February 1967
+  (Hansard), 231s (Hansard 1969), £21.80 (Hansard 1974), £64.00 (1981), £70.40, £75.40, £79.20 and £82.80 (Hansard
+  1985), £145.09 (RP 95/7), £160.85 (RP 97/133), £166.08 (the 1998 report), £5.74 and £6.26 an hour (2007, 2009).
+- **Added:** the rate in force in July (the award's year where only that is given) for 1962 (169s, from the 1962
+  report: the table's 183s for 1962 came after September 1962), 1966–68, 1970–73, 1975–80, 1985–94, 1996, 1999–2006
+  and 2008; 2000 replaces a member's speech (D). 1963 is left out: 183s or 190s, the award dates unknown.
+- **Hours:** 39 from 1991 (the table's footnote "1991 - 39 Hour Week"); 40 for 1974–1990 (Hansard 1974 and 1981);
+  otherwise derived as week ÷ (overtime ÷ 1.5), which reproduces every known week (46 in 1962, 45 in 1963–65, 44 in
+  1968, 40 in 1985, 39 in 1991) and gives 44 for 1966–67, 43 for 1970, 42 for 1971–73. It fails for 1976–78
+  (overtime not raised with the rate), where 40 is used.
+
 ### English day wages, 1998: the Wages Board's report (2026-12-14, R-084)
 
 - **Used:** MAFF and Welsh Office, _Report on Wages in Agriculture, 1 January to 31 December 1998_ (The Stationery

@@ -2735,7 +2735,7 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		near(days(1969), 240 / 504, 1e-5); // £11 11s for 44 hours: eight hours, 42s
 		near(days(1981), 240 / 3072, 1e-5); // £64.00 for 40 hours: £12.80 a day
 		expect(run(1, 'GBP', 1937, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'GBP', 1967, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'GBP', 1963, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('takes the farm minimum from ministers’ tables, the Commons Library and members, 1982–2007 (C, D)', () => {
@@ -2744,9 +2744,9 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		near(days(1998), 1 / ((166.08 * 8) / 39), 1e-5); // the Board's report, from 7 June 1998
 		expect(run(1, 'GBP', 1998, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 		near(days(2007), 1 / (5.74 * 8), 1e-5);
-		expect(run(1, 'GBP', 2000, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'GBP', 2000, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 		expect(run(1, 'GBP', 2007, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'GBP', 1990, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'GBP', 1990, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 		// R-084: the Library's research papers 95/7 and 97/133.
 		near(days(1995), 1 / ((145.09 * 8) / 39), 1e-5); // £145.09 for 39 hours
 		near(days(1997), 1 / (4.12 * 8), 1e-5);
@@ -2758,7 +2758,18 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		near(days(1961), 240 / ((169 * 12 * 8) / 46), 1e-5);
 		near(days(2009), 1 / (6.26 * 8), 1e-5);
 		expect(run(1, 'GBP', 1958, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'GBP', 2008, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'GBP', 2008, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
+	});
+
+	it('takes the Board’s own tables (FOI) for 1966–2008 (C; R-084)', () => {
+		near(days(1962), 240 / ((169 * 12 * 8) / 46), 1e-5); // still 169s in September 1962
+		near(days(1967), 240 / ((216 * 12 * 8) / 44), 1e-5); // 216s from 6 February 1967
+		near(days(1972), 1 / ((16.2 * 8) / 42), 1e-5);
+		near(days(1990), 1 / ((122.1 * 8) / 40), 1e-5); // from 3 June 1990
+		near(days(1991), 1 / ((129.43 * 8) / 39), 1e-5); // the 39-hour week from 1991
+		near(days(2000), 1 / ((178.41 * 8) / 39), 1e-5); // £4.57 an hour
+		near(days(2003), 1 / ((191.49 * 8) / 39), 1e-5); // the October 2002 award, in force in July
+		expect(run(1, 'GBP', 1967, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 	});
 
 	it('takes Curtler’s labourer, 3 pence, for 1351–1400 (D; R-085)', () => {

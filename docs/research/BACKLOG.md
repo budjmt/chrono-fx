@@ -121,7 +121,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-081](#r-081) | The escudos' $: cifrão or one stroke, by currency and era                        | P3  | open       |             |                                              |
 | [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | done       |             |                                              |
 | [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | done       | Claude Code |                                              |
-| [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | dropped    | Claude Code |                                              |
+| [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | done       | Claude Code |                                              |
 | [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | done       | Claude Code |                                              |
 
 Next free ID: **R-084**.
@@ -2400,8 +2400,12 @@ P3 · Suited to: Codex or Deep Research (sources may need a library) · Origin: 
 - **1998 from the Board's report (2026-12-14, Claude Code):** the 1999 report (a lending copy the user borrowed)
   gives 1998's basic pay, £166.08 from 7 June 1998 (Appendix II, p. 25), C, in place of a member's speech; it has no
   table of earlier years.
-- **Dropped 2026-12-14 by Claude Code:** the user rules out library visits for this. The remaining years (1962–63, 1966–68, 1985–94, 1996) stay interpolated (E). The reports are held in print only (OUTREACH.md item 12 lists where); a remote copy
+- **Dropped 2026-12-14 by Claude Code, then reopened:** the user rules out library visits for this. The remaining years (1962–63, 1966–68, 1985–94, 1996) stay interpolated (E). The reports are held in print only (OUTREACH.md item 12 lists where); a remote copy
   service, such as the British Library's, is the one route left if this is reopened.
+- **Done 2026-12-14 by Claude Code** (commit `R-084: …`): the Board's own tables of minimum rates, 1961–2009,
+  released under FOI on WhatDoTheyKnow (the user downloaded them past the site's bot check), give every year but
+  1963, C; they agree with every figure from Hansard, the Library and the reports. Hours from the tables' footnote or
+  derived from the overtime rate (m0-data-sources, 2026-12-14). 1963 stays interpolated: its award's date is unknown.
 - **Acceptance:** S1, S2, S3; each rate quoted with its page or column, and the week's hours.
 
 <a id="r-085"></a>

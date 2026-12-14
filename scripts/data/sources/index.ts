@@ -1219,6 +1219,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/wagesinunitedkin00bowl'
 		}
 	},
+	'awb-foi-rates': {
+		id: 'awb-foi-rates',
+		name: 'Agricultural Wages Board for England and Wales, tables of minimum rates 1961–2009 (released under FOI)',
+		url: 'https://www.whatdotheyknow.com/request/history_of_agricultural_wages',
+		license:
+			'Crown copyright; released under the Freedom of Information Act; figures cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'Agricultural Wages Board for England and Wales',
+			date: '2026-12-14',
+			title: '1960 1979 Minimum Rates; Spreadsheet of rates (1980–2010)',
+			detail:
+				'Two spreadsheets released in reply to the Freedom of Information request “History of Agricultural Wages” on WhatDoTheyKnow (responses 120511 and 120486)',
+			publisher: 'WhatDoTheyKnow',
+			url: 'https://www.whatdotheyknow.com/request/history_of_agricultural_wages'
+		}
+	},
 	'curtler-wages': {
 		id: 'curtler-wages',
 		name: 'Curtler, A Short History of English Agriculture (a labourer’s day without food, 1351–1400)',
@@ -1295,7 +1312,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '2008',
 			title: 'Hansard (Official Report): answers by the Minister of Agriculture',
 			detail:
-				'Ministers’ answers of 14 June 1921; 8 December 1927; 17 November 1930; 16 November 1950 (1935–39 and 1945–49); 12 December 1952 (1950–52); 8 February 1966 (1964–65); 22 January 1969; 29 January 1974; 7 December 1981; 4 March 1985 (1982–84); 29 September 2008 (2006–07). A member’s speech of 28 June 2000, read in TheyWorkForYou’s copy. MAFF and Welsh Office, Report on Wages in Agriculture 1998 (1999), Appendix II, p. 25. House of Commons Library Research Papers 95/7, A Minimum Wage (17 January 1995), and 97/133, National Minimum Wage Bill (4 December 1997), p. 23',
+				'Ministers’ answers of 14 June 1921; 8 December 1927; 17 November 1930; 16 November 1950 (1935–39 and 1945–49); 12 December 1952 (1950–52); 8 February 1966 (1964–65); 22 January 1969; 29 January 1974; 7 December 1981; 4 March 1985 (1982–84); 29 September 2008 (2006–07). MAFF and Welsh Office, Report on Wages in Agriculture 1998 (1999), Appendix II, p. 25. House of Commons Library Research Papers 95/7, A Minimum Wage (17 January 1995), and 97/133, National Minimum Wage Bill (4 December 1997), p. 23',
 			publisher: 'UK Parliament',
 			url: 'https://api.parliament.uk/historic-hansard/'
 		}

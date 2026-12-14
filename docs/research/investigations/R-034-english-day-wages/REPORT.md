@@ -228,3 +228,9 @@ gap, C. Read in a browser, as the Library's file server refuses scripts. 1985–
 The _Report on Wages in Agriculture_ for 1998 (1999), Appendix II, p. 25: basic pay of standard workers £160.85 a week
 to 6 June 1998 and £166.08 from 7 June. With 39 hours (RP 95/7), £160.85 is £4.12 an hour, as a member said in March
 1998. 1998 now rests on the report (C), not the speech (D).
+
+## 2026-12-14 · 1962–2008 from the Wages Board's own tables (R-084, Claude Code)
+
+An FOI release on WhatDoTheyKnow ("History of Agricultural Wages") holds the Board's spreadsheets of minimum rates for
+1961–1979 and 1980–2009. They agree with every figure taken from Hansard, the Commons Library and the Board's
+reports, and fill every year 1962–2008 except 1963. Details in m0-data-sources.md (2026-12-14).

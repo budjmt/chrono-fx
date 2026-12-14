@@ -468,6 +468,12 @@ export const CONTEXT: Record<
 		context:
 			'A labourer’s day in England, 1795–1893: A. L. Bowley’s general average of farm labourers’ ordinary weekly wages across England’s counties, at the dates of the official inquiries (1795, 1824, 1833, 1837, 1851, 1860, 1867–71, 1879–81, 1892–93), without perquisites or harvest money. A sixth of the week is a day: 18 pence in 1795, 19 in 1851, 27 by 1880. Between the dates the value is interpolated, rated E.'
 	},
+	'awb-foi-rates': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A labourer’s day in England, 1962–2008, between the years stated elsewhere: the Agricultural Wages Board’s own tables of the minimum weekly wage of an ordinary, later standard, adult farm worker, for every award from 1961 to 2009, released under the Freedom of Information Act. The rate in force in July; a day is eight hours at the week’s hourly rate, the week’s hours taken from the tables’ notes or worked out from the overtime rate. A minimum, below what many earned.'
+	},
 	'curtler-wages': {
 		group: 'fx',
 		tier: 'D',
@@ -496,7 +502,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A labourer’s day in England, 1921–2007: the minimum wage of an ordinary adult farm worker in England and Wales, as stated in the Commons. Until 1939 an average of county committees’ rates; from 1940 one national rate. A sixth of the week is a day, or eight hours once the hours are given (1969 on). 1995 and 1997 come from House of Commons Library research papers and 1998 from the Wages Board’s report; 2000 from a member’s speech, not a minister’s answer, rated D. Many earned more than the minimum. Years between statements are interpolated; 1953–1961 and 2009 come from the Board’s reports.'
+			'A labourer’s day in England, 1921–2007: the minimum wage of an ordinary adult farm worker in England and Wales, as stated in the Commons. Until 1939 an average of county committees’ rates; from 1940 one national rate. A sixth of the week is a day, or eight hours once the hours are given (1969 on). 1995 and 1997 come from House of Commons Library research papers and 1998 from the Wages Board’s report. Many earned more than the minimum. Years between statements are interpolated; 1953–1961 and 2009 come from the Board’s reports.'
 	},
 	'wiki-aureus': {
 		group: 'fx',

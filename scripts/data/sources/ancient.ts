@@ -3535,10 +3535,6 @@ const HANSARD_CITES = {
 			'Basic Pay'
 		]
 	),
-	2000: doc(
-		'twfy-2000-06-28',
-		'The standard agricultural adult hourly rate is £4.57 in England and Wales'
-	),
 	2007: doc('twfy-2008-09-29', [
 		'during the last full AWO year (October 2006-September 2006)',
 		'Grade 2 5.74'
@@ -3551,8 +3547,7 @@ const HANSARD_CITES = {
  * hours given, a day is a sixth of the week, as before 1914; with them, eight hours at the week's
  * hourly rate, as for today's minimum wage: derived. 1982–84 from a minister's table (June each
  * year, 40 hours). 1995 and 1997 from House of Commons Library research papers, 1998 from the
- * Board's report (R-084). An hourly rate is given as 8 hours' pay for 8 hours: 1997, a member's
- * speech (2000, D) and a minister's table of the Agricultural Wages Order's grade 2, the standard worker
+ * Board's report (R-084). An hourly rate is given as 8 hours' pay for 8 hours: 1997 and a minister's table of the Agricultural Wages Order's grade 2, the standard worker
  * (2007).
  */
 const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSARD_CITES][] = [
@@ -3589,10 +3584,8 @@ const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSAR
 		'basic pay of standard workers aged 19 and over from 7 June 1998; a 39-hour week, as in 1995',
 		1998
 	],
-	[2000, 4.57 * 240 * 8, 8, 'the standard adult rate, June 2000', 2000],
 	[2007, 5.74 * 240 * 8, 8, 'grade 2, the Order’s year from October 2006', 2007]
 ];
-const SPEECHES = new Set([2000]);
 const money = (pence: number): string => {
 	const p = Math.round(pence * 2) / 2;
 	const s = Math.floor(p / 12);
@@ -3613,14 +3606,13 @@ const hansardWages = (): AncientAnchor[] =>
 				: hours
 					? `eight hours at the farm worker’s minimum of ${weekText} for ${hours} hours`
 					: `a sixth of the average minimum weekly wage of ordinary adult male farm workers in England and Wales, ${weekText}`;
-		const who = SPEECHES.has(year) ? ' Stated by a member in debate, not a minister.' : '';
 		return {
 			year,
 			span: 0,
 			value: 240 / day,
-			tier: SPEECHES.has(year) ? 'D' : 'C',
+			tier: 'C',
 			source: 'hansard-agricultural-wages',
-			note: `A labourer’s day in England, ${year}: about ${dayText} (${(240 / day).toFixed(2)} days for a pound), ${rule} (${when}). A minimum, below what many earned.${who} ${citeText(HANSARD_CITES[cite])}`,
+			note: `A labourer’s day in England, ${year}: about ${dayText} (${(240 / day).toFixed(2)} days for a pound), ${rule} (${when}). A minimum, below what many earned. ${citeText(HANSARD_CITES[cite])}`,
 			hub: 'GBP'
 		};
 	});
@@ -3629,6 +3621,18 @@ const AWB_CITES = {
 		'Minimum Weekly Agricultural Wage* Adult Male Workers',
 		'13 March, 1949 to 21st February, 1960'
 	]),
+	// The Board's own tables of minimum rates, released under the Freedom of Information Act on
+	// WhatDoTheyKnow (R-084). The site refuses scripts; read from the user's download.
+	1960: read(
+		'Agricultural Wages Board for England and Wales. 1960 1979 Minimum Rates (spreadsheet), released in reply to the Freedom of Information request “History of Agricultural Wages”, WhatDoTheyKnow',
+		'https://www.whatdotheyknow.com/request/history_of_agricultural_wages/response/120511/attach/2/1960%201979%20Minimum%20Rates.xls',
+		['Ordinary', 'Male', 'Overtime']
+	),
+	1980: read(
+		'Agricultural Wages Board for England and Wales. Spreadsheet of rates (1980–2010), released in reply to the Freedom of Information request “History of Agricultural Wages”, WhatDoTheyKnow',
+		'https://www.whatdotheyknow.com/request/history_of_agricultural_wages/response/120486/attach/2/Spreadsheet%20of%20rates%201.xls',
+		['ORDER EFFECTIVE', 'ORDINARY', 'STANDARD RATE', 'GRADE 2 - STD WRK', '1991 - 39 Hour Week']
+	),
 	2009: book(
 		'defra-2011',
 		18,
@@ -3640,6 +3644,14 @@ const AWB_CITES = {
  * each year 1953–1961, shillings a week and the week's hours (MAFF 1962, Appendix VI, read from
  * the page image), and the grade 2 standard worker's hourly rate for January–September 2009
  * (Defra). A day is eight hours at the hourly rate: derived.
+ *
+ * R-084: the Board's own tables (FOI) give the ordinary, later standard, adult worker's minimum for
+ * every award 1961–2009. The rate in force on 1 July; where only the award's year is given (the
+ * 1960s and 1970s), that year. 1962's 183s isn't used: the 1962 report shows 169s still in force
+ * in September 1962; 1963 is left out, its award's date unknown. Hours: 39 from 1991 (the table's
+ * footnote), 40 in 1974–1990 (Hansard 1974 and 1981); otherwise derived from the overtime rate at
+ * time and a half (week ÷ (overtime ÷ 1.5)), which gives every week otherwise known (46 in 1962, 45
+ * in 1963–65, 44 in 1968, 40 in 1985, 39 in 1991).
  */
 const AWB_RATES: [number, number, number, string, keyof typeof AWB_CITES][] = [
 	[1953, 113 * 12, 47, '113s for 47 hours, 18 August 1952 to 16 August 1953', 1962],
@@ -3651,6 +3663,52 @@ const AWB_RATES: [number, number, number, string, keyof typeof AWB_CITES][] = [
 	[1959, 156 * 12, 47, '156s for 47 hours, 27 October 1958 to 21 February 1960', 1962],
 	[1960, 160 * 12, 46, '160s for 46 hours, 22 February 1960 to 1 January 1961', 1962],
 	[1961, 169 * 12, 46, '169s for 46 hours, from 2 January 1961', 1962],
+	[1962, 169 * 12, 46, '169s for 46 hours, still in force at the end of September 1962', 1962],
+	[1966, 210 * 12, 44, '210s for 44 hours, the award of 1966', 1960],
+	[1967, 216 * 12, 44, '216s for 44 hours, from 6 February 1967', 1960],
+	[1968, 231 * 12, 44, '231s for 44 hours, from February 1968', 1960],
+	[1970, 263 * 12, 43, '263s for 43 hours, the award of 1970', 1960],
+	[1971, 14.8 * 240, 42, '£14.80 for 42 hours, the award of 1971', 1960],
+	[1972, 16.2 * 240, 42, '£16.20 for 42 hours, the award of 1972', 1960],
+	[1973, 19.5 * 240, 42, '£19.50 for 42 hours, the award of 1973', 1960],
+	[1975, 28.5 * 240, 40, '£28.50 for 40 hours, the award of 1975', 1960],
+	[1976, 36.5 * 240, 40, '£36.50 for 40 hours, the award of 1976', 1960],
+	[1977, 39 * 240, 40, '£39.00 for 40 hours, the award of 1977', 1960],
+	[1978, 43 * 240, 40, '£43.00 for 40 hours, the award of 1978', 1960],
+	[1979, 48.5 * 240, 40, '£48.50 for 40 hours, the award of 1979', 1960],
+	[1980, 58 * 240, 40, '£58.00 for 40 hours, from 21 January 1980', 1980],
+	[1985, 89.7 * 240, 40, '£89.70 for 40 hours, from 2 June 1985', 1980],
+	[1986, 94.45 * 240, 40, '£94.45 for 40 hours, from 1 June 1986', 1980],
+	[1987, 99.2 * 240, 40, '£99.20 for 40 hours, from 7 June 1987', 1980],
+	[1988, 104.2 * 240, 40, '£104.20 for 40 hours, from 5 June 1988', 1980],
+	[1989, 112.02 * 240, 40, '£112.02 for 40 hours, from 4 June 1989', 1980],
+	[1990, 122.1 * 240, 40, '£122.10 for 40 hours, from 3 June 1990', 1980],
+	[1991, 129.43 * 240, 39, '£129.43 for 39 hours, the ordinary worker, from 2 June 1991', 1980],
+	[1992, 134.61 * 240, 39, '£134.61 for 39 hours, the ordinary worker, from 7 June 1992', 1980],
+	[1993, 138.31 * 240, 39, '£138.31 for 39 hours, the ordinary worker, from 6 June 1993', 1980],
+	[1994, 145.09 * 240, 39, '£145.09 for 39 hours, the ordinary worker, from 5 June 1994', 1980],
+	[1996, 155.04 * 240, 39, '£155.04 for 39 hours, the ordinary worker, from 2 June 1996', 1980],
+	[1999, 170.23 * 240, 39, '£170.23 for 39 hours, the ordinary worker, from 6 June 1999', 1980],
+	[2000, 178.41 * 240, 39, '£178.41 for 39 hours, the standard rate, from 1 June 2000', 1980],
+	[
+		2001,
+		178.41 * 240,
+		39,
+		'£178.41 for 39 hours, the standard rate, 1 June 2000 to 30 September 2001',
+		1980
+	],
+	[2002, 186.03 * 240, 39, '£186.03 for 39 hours, the standard rate, 1 October 2001', 1980],
+	[2003, 191.49 * 240, 39, '£191.49 for 39 hours, the standard rate, 1 October 2002', 1980],
+	[2004, 200.85 * 240, 39, '£200.85 for 39 hours, the standard rate, 1 October 2003', 1980],
+	[2005, 210.6 * 240, 39, '£210.60 for 39 hours, the standard rate, 1 October 2004', 1980],
+	[
+		2006,
+		217.62 * 240,
+		39,
+		'£217.62 for 39 hours, grade 2, the standard worker, 1 October 2005',
+		1980
+	],
+	[2008, 234 * 240, 39, '£234.00 for 39 hours, grade 2, the standard worker, 1 October 2007', 1980],
 	[
 		2009,
 		6.26 * 240 * 8,
@@ -3668,7 +3726,7 @@ const awbWages = (): AncientAnchor[] =>
 			span: 0,
 			value: 240 / day,
 			tier: 'C',
-			source: 'awb-reports',
+			source: cite === 1960 || cite === 1980 ? 'awb-foi-rates' : 'awb-reports',
 			note: `A labourer’s day in England, ${year}: about ${dayText} (${(240 / day).toFixed(2)} days for a pound), eight hours at the farm worker’s minimum in England and Wales (${rate}). A minimum, below what many earned. ${citeText(AWB_CITES[cite])}`,
 			hub: 'GBP'
 		};
