@@ -2657,7 +2657,7 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		expect(run(1, 'GBP', 1967, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
-	it('takes the farm minimum from ministers’ tables and members, 1982–2007 (C, D)', () => {
+	it('takes the farm minimum from ministers’ tables, the Commons Library and members, 1982–2007 (C, D)', () => {
 		near(days(1983), 1 / ((75.4 * 8) / 40), 1e-5); // £75.40 for 40 hours, June 1983
 		expect(run(1, 'GBP', 1984, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 		near(days(1998), 1 / (4.12 * 8), 1e-5);
@@ -2665,6 +2665,10 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		expect(run(1, 'GBP', 2000, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 		expect(run(1, 'GBP', 2007, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 		expect(run(1, 'GBP', 1990, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		// R-084: the Library's research papers 95/7 and 97/133.
+		near(days(1995), 1 / ((145.09 * 8) / 39), 1e-5); // £145.09 for 39 hours
+		near(days(1997), 1 / (4.12 * 8), 1e-5);
+		expect(run(1, 'GBP', 1995, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 	});
 
 	it('takes the Wages Board’s reports for 1953–1961 and 2009 (C)', () => {

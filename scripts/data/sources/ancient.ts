@@ -3364,6 +3364,17 @@ const HANSARD_CITES = {
 		'This series relates to the Statutory Minimum for "ordinary" hired regular whole-time men',
 		'Standard weekly hours'
 	]),
+	// House of Commons Library research papers: their site refuses scripts, so read in a browser.
+	1995: read(
+		'House of Commons Library (1995). A Minimum Wage. Research Paper 95/7, 17 January 1995',
+		'https://researchbriefings.files.parliament.uk/documents/RP95-7/RP95-7.pdf',
+		'This sets a minimum wage (currently £145.09 for a 39 hour week) for farmworkers'
+	),
+	1997: read(
+		'House of Commons Library (1997). National Minimum Wage Bill. Research Paper 97/133, 4 December 1997, p. 23',
+		'https://researchbriefings.files.parliament.uk/documents/RP97-133/RP97-133.pdf',
+		'the basic hourly rate it now sets for full time standard workers aged 19 or over is £4.12 an hour'
+	),
 	1998: doc('twfy-1998-03-09', [
 		'the permanent full-time rate currently set by that legislation, which is £4.12 per hour',
 		'It is £4.12; I checked the order.'
@@ -3383,9 +3394,10 @@ const HANSARD_CITES = {
  * County committees' rates averaged to 1939, one national rate from 1940 (1945 on here). With no
  * hours given, a day is a sixth of the week, as before 1914; with them, eight hours at the week's
  * hourly rate, as for today's minimum wage: derived. 1982–84 from a minister's table (June each
- * year, 40 hours). From 1998 the rate is hourly, eight hours a day, from members' speeches (D,
- * checked against one another) except 2007, a minister's table of the Agricultural Wages Order's
- * grade 2 (the standard worker) minimum (C).
+ * year, 40 hours). 1995 and 1997 from House of Commons Library research papers (R-084). An
+ * hourly rate is given as 8 hours' pay for 8 hours: from 1997, from the Library, members' speeches
+ * (1998, 2000, D) and a minister's table of the Agricultural Wages Order's grade 2, the standard worker
+ * (2007).
  */
 const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSARD_CITES][] = [
 	[1921, 559, 0, 'June 1921', 1921],
@@ -3412,11 +3424,12 @@ const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSAR
 	[1982, 70.4 * 240, 40, 'June 1982', 1982],
 	[1983, 75.4 * 240, 40, 'June 1983; £79.20 from 1 September', 1982],
 	[1984, 82.8 * 240, 40, 'from 3 June 1984', 1982],
+	[1995, 145.09 * 240, 39, 'in force in January 1995', 1995],
+	[1997, 4.12 * 240 * 8, 8, 'full-time standard workers aged 19 or over, from 1 June 1997', 1997],
 	[1998, 4.12 * 240 * 8, 8, 'the full-time rate in force in March 1998', 1998],
 	[2000, 4.57 * 240 * 8, 8, 'the standard adult rate, June 2000', 2000],
 	[2007, 5.74 * 240 * 8, 8, 'grade 2, the Order’s year from October 2006', 2007]
 ];
-const HOURLY_FROM = 1985;
 const SPEECHES = new Set([1998, 2000]);
 const money = (pence: number): string => {
 	const p = Math.round(pence * 2) / 2;
@@ -3433,7 +3446,7 @@ const hansardWages = (): AncientAnchor[] =>
 		const weekText = decimal ? `£${(week / 240).toFixed(2)}` : money(week);
 		const dayText = decimal ? `£${(day / 240).toFixed(2)}` : money(day);
 		const rule =
-			year >= HOURLY_FROM
+			hours === 8
 				? `eight hours at the farm worker’s minimum of £${(week / 8 / 240).toFixed(2)} an hour`
 				: hours
 					? `eight hours at the farm worker’s minimum of ${weekText} for ${hours} hours`

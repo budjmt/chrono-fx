@@ -1140,6 +1140,18 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   timing of changes within each year.
 - **Not used:** the 1999 report (Internet Archive lending copy only).
 
+### English day wages, 1995 and 1997: House of Commons Library (2026-12-14, R-084)
+
+- **Used:** Research Paper 95/7, _A Minimum Wage_ (17 January 1995): "This sets a minimum wage (currently £145.09
+  for a 39 hour week) for farmworkers". Research Paper 97/133, _National Minimum Wage Bill_ (4 December 1997), p. 23:
+  "the basic hourly rate it now sets for full time standard workers aged 19 or over is £4.12 an hour" (footnote:
+  Agricultural Wages Order 1997 (No. 1), 1 June 1997). Open Parliament Licence. researchbriefings.files.parliament.uk
+  refuses scripts, so both were read in a browser (the windows-chrome worker) and are cited with `read()`, not checked
+  by `data:citations`. Under `hansard-agricultural-wages`, C; eight hours at 145.09/39 and at £4.12.
+- **Searched without a rate:** SN06897 (NMW historical background), RP99/18, SN03339 (agricultural statistics, no
+  wages); the Library's site search and DuckDuckGo for Wages Councils (1992–93), low pay and agricultural wages. No
+  Library paper has a series of the Board's rates, and none covers 1962–68.
+
 ### English day wages, 1351–1400: Curtler's labourer (2026-12-14, R-085)
 
 - **Used:** Curtler, _A Short History of English Agriculture_ (Clarendon Press, 1909; Toronto scan, public domain in

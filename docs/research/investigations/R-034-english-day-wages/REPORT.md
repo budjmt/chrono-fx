@@ -216,3 +216,9 @@ Curtler's 3d, and joins the mason's labourer's 3¾d of 1401–10. A labourer's o
 
 The user chose Curtler's "Labourer per day without food", 3d for 1351–1400 (p. 348, re-read from the page image),
 over Rogers' thatcher. One point, 1375 ± 25, D; 1350 stays with the statute's point and 1400 with Rogers' 1401–10.
+
+## 2026-12-14 · 1995 and 1997 from the House of Commons Library (R-084, Claude Code)
+
+Research Papers 95/7 (17 January 1995: "currently £145.09 for a 39 hour week") and 97/133 (4 December 1997, p. 23:
+£4.12 an hour for full-time standard workers aged 19 or over, Order of 1 June 1997) give two points in the 1985–97
+gap, C. Read in a browser, as the Library's file server refuses scripts. 1985–94 and 1996 stay interpolated.
