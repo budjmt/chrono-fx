@@ -1110,6 +1110,22 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   Farm wages stand for unskilled work, as building labourers' wages are known only for towns in this book (London 2s
   2d a day about 1778, p. 82).
 
+### English day wages, 1983–2007 (2026-12-14, R-034)
+
+- **Used:** Hansard as TheyWorkForYou republishes it (hansard.parliament.uk answers scripts with HTTP 403; a
+  read-only search in a browser found the passages, and `pnpm data:citations` checks them on TheyWorkForYou).
+  Source `hansard-agricultural-wages`. Hourly minimum rates in England and Wales: £1·89 for full-time workers
+  (Joan Maynard, 18 February 1983, c640); £4.12, "the permanent full-time rate" (Philip Hammond, 9 March 1998,
+  c149; Tim Boswell, same debate: "It is £4.12; I checked the order."); £4.57, "the standard agricultural adult
+  hourly rate" (Gavin Strang, 28 June 2000, c1017); grade 2, £5.74, in a minister's written answer of 29 September
+  2008 (c2305W), a table of "the last full AWO year (October 2006-September 2006)", the second year a misprint.
+- **Rule (derived):** eight hours at the hourly rate. The three speeches are D (members, not ministers, though they
+  agree with one another and with the trend); 2006–07 is C. Years between are interpolated (E).
+- **Left out:** Angela Eagle (minister), 16 July 1997, c326: "£4.20 an hour for ordinary labourers", against the
+  £4.12 that two members read from the order in 1998. Weekly figures without hours (£89 in 1986, £120 in 1990,
+  "around £155" in 1996) and a "£2·30 or £2·36" of 1987. 2008–2009 has no figure; the US minimum wage takes over
+  in 2010.
+
 ### English day wages, 1921–1981 (2026-12-14, R-034)
 
 - **Used:** ministers' answers in the House of Commons (Hansard, api.parliament.uk; Open Parliament Licence v3.0),

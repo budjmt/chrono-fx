@@ -388,7 +388,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A labourer’s day in England, 1921–1981: the minimum weekly wage of an ordinary adult male farm worker in England and Wales, as ministers gave it in the Commons. Until 1939 an average of county committees’ rates; from 1940 one national rate. A sixth of the week is a day, or eight hours once the answers give the week’s hours (1969 on). Many earned more than the minimum. Years between answers are interpolated; 1982–2009 has none.'
+			'A labourer’s day in England, 1921–2007: the minimum wage of an ordinary adult farm worker in England and Wales, as stated in the Commons. Until 1939 an average of county committees’ rates; from 1940 one national rate. A sixth of the week is a day, or eight hours once the hours are given (1969 on). 1983, 1998 and 2000 come from members’ speeches, not ministers’ answers, and are rated D. Many earned more than the minimum. Years between statements are interpolated; 2008 and 2009 have none.'
 	},
 	'wiki-aureus': {
 		group: 'fx',
@@ -448,7 +448,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money of 1981 or earlier.'
+			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money of 2007 or earlier.'
 	},
 	'wiki-denarius': {
 		group: 'fx',

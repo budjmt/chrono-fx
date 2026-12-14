@@ -3176,14 +3176,29 @@ const HANSARD_CITES = {
 	1981: doc(
 		'hansard-1981-12-07',
 		'Current agricultural wages board minimum rates for adult agricultural workers in England and Wales are £64.00 (ordinary rate)'
-	)
+	),
+	1983: doc('twfy-1983-02-18', 'For full-time workers the rate is £1·89 per hour'),
+	1998: doc('twfy-1998-03-09', [
+		'the permanent full-time rate currently set by that legislation, which is £4.12 per hour',
+		'It is £4.12; I checked the order.'
+	]),
+	2000: doc(
+		'twfy-2000-06-28',
+		'The standard agricultural adult hourly rate is £4.57 in England and Wales'
+	),
+	2007: doc('twfy-2008-09-29', [
+		'during the last full AWO year (October 2006-September 2006)',
+		'Grade 2 5.74'
+	])
 };
 /**
  * Ordinary adult male farm workers' minimum weekly wage in England and Wales, as ministers gave it
  * in the Commons: [year, pence a week, hours in the week or 0, what the year is, which answer].
  * County committees' rates averaged to 1939, one national rate from 1940 (1945 on here). With no
  * hours given, a day is a sixth of the week, as before 1914; with them, eight hours at the week's
- * hourly rate, as for today's minimum wage: derived.
+ * hourly rate, as for today's minimum wage: derived. From 1983 the rate is hourly, eight hours a
+ * day, and comes from members' speeches (D, checked against one another) except 2007, a minister's
+ * table of the Agricultural Wages Order's grade 2 (the standard worker) minimum (C).
  */
 const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSARD_CITES][] = [
 	[1921, 559, 0, 'June 1921', 1921],
@@ -3203,8 +3218,15 @@ const HANSARD_FARM_MINIMUM: [number, number, number, string, keyof typeof HANSAR
 	[1951, 1260, 0, 'June 1951 to May 1952, provisional', 1950],
 	[1969, 2772, 44, 'January 1969', 1969],
 	[1974, 5232, 40, 'from 22 January 1974', 1974],
-	[1981, 15360, 40, 'December 1981', 1981]
+	[1981, 15360, 40, 'December 1981', 1981],
+	// Hourly: pence an hour × 8, for 8 hours.
+	[1983, 1.89 * 240 * 8, 8, 'full-time workers, February 1983', 1983],
+	[1998, 4.12 * 240 * 8, 8, 'the full-time rate in force in March 1998', 1998],
+	[2000, 4.57 * 240 * 8, 8, 'the standard adult rate, June 2000', 2000],
+	[2007, 5.74 * 240 * 8, 8, 'grade 2, the Order’s year from October 2006', 2007]
 ];
+const HOURLY_FROM = 1983;
+const SPEECHES = new Set([1983, 1998, 2000]);
 const money = (pence: number): string => {
 	const p = Math.round(pence * 2) / 2;
 	const s = Math.floor(p / 12);
@@ -3219,13 +3241,20 @@ const hansardWages = (): AncientAnchor[] =>
 		const decimal = year >= 1971;
 		const weekText = decimal ? `£${(week / 240).toFixed(2)}` : money(week);
 		const dayText = decimal ? `£${(day / 240).toFixed(2)}` : money(day);
+		const rule =
+			year >= HOURLY_FROM
+				? `eight hours at the farm worker’s minimum of £${(week / 8 / 240).toFixed(2)} an hour`
+				: hours
+					? `eight hours at the farm worker’s minimum of ${weekText} for ${hours} hours`
+					: `a sixth of the average minimum weekly wage of ordinary adult male farm workers in England and Wales, ${weekText}`;
+		const who = SPEECHES.has(year) ? ' Stated by a member in debate, not a minister.' : '';
 		return {
 			year,
 			span: 0,
 			value: 240 / day,
-			tier: 'C',
+			tier: SPEECHES.has(year) ? 'D' : 'C',
 			source: 'hansard-agricultural-wages',
-			note: `A labourer’s day in England, ${year}: about ${dayText} (${(240 / day).toFixed(2)} days for a pound), ${hours ? `eight hours at the farm worker’s minimum of ${weekText} for ${hours} hours` : `a sixth of the average minimum weekly wage of ordinary adult male farm workers in England and Wales, ${weekText}`} (${when}). A minimum, below what many earned. ${citeText(HANSARD_CITES[cite])}`,
+			note: `A labourer’s day in England, ${year}: about ${dayText} (${(240 / day).toFixed(2)} days for a pound), ${rule} (${when}). A minimum, below what many earned.${who} ${citeText(HANSARD_CITES[cite])}`,
 			hub: 'GBP'
 		};
 	});
@@ -4840,7 +4869,7 @@ export const ANCIENT_CITES = [
 	...BOWLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1795–1893 (Bowley)', cite })),
 	...BOT_1916_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1894–1913 (Board of Trade)', cite })),
 	...Object.values(HANSARD_CITES).map((cite) => ({
-		label: 'ANCIENT X-XWG 1921–1981 (Hansard)',
+		label: 'ANCIENT X-XWG 1921–2007 (Hansard)',
 		cite
 	})),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),

@@ -53,7 +53,7 @@ describe('which methods give a result before 1500', () => {
 	});
 });
 
-describe('"In days of work" after 1500, for years before 1982 (R-034, R-083)', () => {
+describe('"In days of work" after 1500, for years before 2008 (R-034, R-083)', () => {
 	it('is offered for a pound of 1650, with a result', () => {
 		const s = make('from=GBP&fromYear=1650&to=USD');
 		expect(s.deep).toBe(false);
@@ -82,8 +82,12 @@ describe('"In days of work" after 1500, for years before 1982 (R-034, R-083)', (
 		expect(make('from=GBP&fromYear=1950&to=USD').gives('labour')).toBe(true);
 	});
 
-	it('is not offered from 1982', () => {
-		expect(make('from=GBP&fromYear=1982&to=USD').labourEra).toBe(false);
+	it('is offered for a pound of 1990 (between Hansard points)', () => {
+		expect(make('from=GBP&fromYear=1990&to=USD').gives('labour')).toBe(true);
+	});
+
+	it('is not offered from 2008', () => {
+		expect(make('from=GBP&fromYear=2008&to=USD').labourEra).toBe(false);
 	});
 });
 

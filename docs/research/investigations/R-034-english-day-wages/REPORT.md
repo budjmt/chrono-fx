@@ -157,3 +157,14 @@ in 1981 (derived). Rated C: the minimum is the standard rate for an ordinary wee
 9d against £11 11s). The 8 March 1928 answer puts 1914 at "the estimated weekly wage of 18s." against 15s 7d from
 the Board of Trade's index for 1913; not used. hansard.parliament.uk answered the bot with HTTP 403, so the later
 answers (1982 on) were not read; a backbencher's £16.20 for 1972 was left out.
+
+## 2026-12-14 · The hourly farm minimum, 1983–2007 (Claude Code)
+
+A read-only search of Hansard in a browser (hansard.parliament.uk refuses scripts) found no minister stating the
+standard rate for 1982–2007 except Angela Eagle's "£4.20 an hour for ordinary labourers" (16 July 1997), which two
+members contradicted from the order in 1998 (£4.12), and a minister's 2008 table of the Agricultural Wages Order's
+grades for 2006–07 (grade 2, £5.74). Members gave £1·89 (1983), £4.12 (1998) and £4.57 (2000). Integrated as
+eight hours at the hourly rate: the speeches D, 2006–07 C; quotes checked on TheyWorkForYou. Figures and the
+left-out statements are in m0-data-sources.md, "English day wages, 1983–2007". Pre-2000 written answers were not
+searchable (neither Hansard's search nor TheyWorkForYou indexes them), so ministers' answers for 1982–1999 may
+exist unread.

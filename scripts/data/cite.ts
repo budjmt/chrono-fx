@@ -128,6 +128,32 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://api.parliament.uk/historic-hansard/written_answers/1981/dec/07/agricultural-wages-board',
 		html: true
 	},
+	// Farm workers' minimum wages, 1983–2007, in TheyWorkForYou's copy of Hansard (R-034; Open
+	// Parliament Licence v3.0; hansard.parliament.uk refuses scripts).
+	'twfy-1983-02-18': {
+		citation: 'Hansard, HC Deb 18 February 1983 c640 (TheyWorkForYou)',
+		url: 'https://www.theyworkforyou.com/debates/?id=1983-02-18a.640.0',
+		text: 'https://www.theyworkforyou.com/debates/?id=1983-02-18a.640.0',
+		html: true
+	},
+	'twfy-1998-03-09': {
+		citation: 'Hansard, HC Deb 9 March 1998 c149 (TheyWorkForYou)',
+		url: 'https://www.theyworkforyou.com/debates/?id=1998-03-09a.149.2',
+		text: 'https://www.theyworkforyou.com/debates/?id=1998-03-09a.149.2',
+		html: true
+	},
+	'twfy-2000-06-28': {
+		citation: 'Hansard, HC Deb 28 June 2000 c1017 (TheyWorkForYou)',
+		url: 'https://www.theyworkforyou.com/debates/?id=2000-06-28a.1017.0',
+		text: 'https://www.theyworkforyou.com/debates/?id=2000-06-28a.1017.0',
+		html: true
+	},
+	'twfy-2008-09-29': {
+		citation: 'Hansard, HC Deb 29 September 2008 c2305W (TheyWorkForYou)',
+		url: 'https://www.theyworkforyou.com/wrans/?id=2008-09-29c.224234.h',
+		text: 'https://www.theyworkforyou.com/wrans/?id=2008-09-29c.224234.h',
+		html: true
+	},
 	'estiot-mairat-2012': {
 		citation:
 			'Estiot, S., & Mairat, J. (2012). Monetary system. In Roman Imperial Coinage V online (MER-RIC). CNRS HiSoMA',

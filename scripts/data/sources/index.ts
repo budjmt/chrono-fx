@@ -1108,16 +1108,16 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'hansard-agricultural-wages': {
 		id: 'hansard-agricultural-wages',
-		name: 'Hansard, ministers’ answers on farm workers’ minimum wages in England and Wales (1921–1981)',
+		name: 'Hansard, statements of farm workers’ minimum wages in England and Wales (1921–2007)',
 		url: 'https://api.parliament.uk/historic-hansard/',
 		license: 'Parliamentary copyright, Open Parliament Licence v3.0',
 		ref: {
 			type: 'report',
 			author: 'House of Commons',
-			date: '1981',
+			date: '2008',
 			title: 'Hansard (Official Report): answers by the Minister of Agriculture',
 			detail:
-				'14 June 1921; 8 December 1927; 17 November 1930; 16 November 1950 (1935–39 and 1945–49); 12 December 1952 (1950–52); 22 January 1969; 29 January 1974; 7 December 1981',
+				'Ministers’ answers of 14 June 1921; 8 December 1927; 17 November 1930; 16 November 1950 (1935–39 and 1945–49); 12 December 1952 (1950–52); 22 January 1969; 29 January 1974; 7 December 1981; 29 September 2008 (2006–07). Members’ speeches of 18 February 1983, 9 March 1998 and 28 June 2000, read in TheyWorkForYou’s copy',
 			publisher: 'UK Parliament',
 			url: 'https://api.parliament.uk/historic-hansard/'
 		}
