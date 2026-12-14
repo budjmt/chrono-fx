@@ -2476,6 +2476,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				...rogersWages(),
 				...bowleyWages(),
 				...boardOfTradeWages(),
+				...bowleyWarWages(),
 				...hansardWages(),
 				...awbWages()
 			]
@@ -3179,6 +3180,36 @@ const bowleyWages = (): AncientAnchor[] =>
 			hub: 'GBP'
 		};
 	});
+const BOWLEY_1921_CITES = [
+	book(
+		'bowley-1921',
+		172,
+		'The average weekly wages (including allowances) in England and Wales of ordinary agricultural wages may be estimated as follows'
+	)
+];
+/**
+ * Bowley's estimates of ordinary farm labourers' average weekly wage in England and Wales,
+ * allowances included, during the war (1921, Table LXV, p. 172, read from the page image):
+ * [year, pence a week, when]. July 1914's 16s 10d is left out: it counts allowances, the Board of
+ * Trade's 1913 point does not, and the two would make a step that isn't a rise. A day is a sixth.
+ */
+const BOWLEY_WAR_WAGES: [number, number, string][] = [
+	[1915, 226, 'April 1915'],
+	[1917, 282, 'January 1917'],
+	[1918, 381, 'August 1918'],
+	[1919, 456, 'May 1919'],
+	[1920, 513, 'May 1920']
+];
+const bowleyWarWages = (): AncientAnchor[] =>
+	BOWLEY_WAR_WAGES.map(([year, week, when]): AncientAnchor => ({
+		year,
+		span: 0,
+		value: 1440 / week,
+		tier: 'C',
+		source: 'bowley-war-wages',
+		note: `A labourer’s day in England, ${year}: about ${money(week / 6)} (${(1440 / week).toFixed(2)} days for a pound), a sixth of Bowley’s estimate of an ordinary farm labourer’s average weekly wage in England and Wales, allowances included, ${money(week)} in ${when}. ${BOWLEY_1921_CITES.map(citeText).join(' ')}`,
+		hub: 'GBP'
+	}));
 const BOT_1916_CITES = [
 	book('bot-abstract-1916', 67, 'INDEX NUMBERS OF WAGES AND EARNINGS'),
 	book(
@@ -5083,6 +5114,7 @@ export const ANCIENT_CITES = [
 	...ROGERS_VII_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1703–1793 (Rogers)', cite })),
 	...BOWLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1795–1893 (Bowley)', cite })),
 	...BOT_1916_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1894–1913 (Board of Trade)', cite })),
+	...BOWLEY_1921_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1915–1920 (Bowley)', cite })),
 	...Object.values(HANSARD_CITES).map((cite) => ({
 		label: 'ANCIENT X-XWG 1921–2007 (Hansard)',
 		cite

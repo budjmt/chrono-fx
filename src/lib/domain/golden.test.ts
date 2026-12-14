@@ -2621,6 +2621,13 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		expect(run(1, 'GBP', 1905, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 	});
 
+	it('takes Bowley’s wartime farm wages, 1915–1920 (C)', () => {
+		near(days(1918), 1440 / 381, 1e-5); // 31s 9d, August 1918
+		near(days(1920), 1440 / 513, 1e-5); // 42s 9d, May 1920
+		expect(run(1, 'GBP', 1917, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'GBP', 1916, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+	});
+
 	it('takes farm workers’ minimum wages from Hansard, 1921–1981 (C)', () => {
 		near(days(1921), 1440 / 559, 1e-5); // 46s 7d a week
 		near(days(1937), 1440 / 397, 1e-5);

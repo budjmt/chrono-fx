@@ -194,3 +194,11 @@ in old-pence equivalents).
 The same scan for 1961–68 and 1914–20 found one rate: £9 10s for 45 hours to 3 January 1965 and £10 2s from 4
 January 1965 (8 February 1966). Integrated, C. Nothing for 1914–20 but Prothero's proposed 25s floor of 1917, left
 out (m0-data-sources.md, "English day wages, 1964–1965").
+
+## 2026-12-14 · The war years, 1915–1920, from Bowley (1921) (Claude Code)
+
+Bowley's _Prices and Wages in the United Kingdom, 1914–1920_, Table LXV (p. 172), estimates ordinary farm labourers'
+average weekly wages in England and Wales, allowances included, at seven dates from July 1914 to August 1920.
+Points for 1915, 1917, 1918, 1919 and 1920 (May), a sixth of the week, C. July 1914 (16s 10d) is left out as it
+counts allowances, unlike the Board of Trade's cash series to 1913. 1914 and 1916 are interpolated. Details in
+m0-data-sources.md, "English day wages, 1915–1920".

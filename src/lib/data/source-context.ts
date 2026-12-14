@@ -384,6 +384,12 @@ export const CONTEXT: Record<
 		context:
 			'A labourer’s day in England, 1795–1893: A. L. Bowley’s general average of farm labourers’ ordinary weekly wages across England’s counties, at the dates of the official inquiries (1795, 1824, 1833, 1837, 1851, 1860, 1867–71, 1879–81, 1892–93), without perquisites or harvest money. A sixth of the week is a day: 18 pence in 1795, 19 in 1851, 27 by 1880. Between the dates the value is interpolated, rated E.'
 	},
+	'bowley-war-wages': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A labourer’s day in England, 1915–1920: Bowley’s estimates of an ordinary farm labourer’s average weekly wage in England and Wales during the war, allowances included, a sixth of the week: from about 3s 1½d a day in April 1915 to 7s 1½d in May 1920.'
+	},
 	'bot-agricultural-wages': {
 		group: 'fx',
 		tier: 'C',

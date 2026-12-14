@@ -1124,6 +1124,21 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   timing of changes within each year.
 - **Not used:** the 1999 report (Internet Archive lending copy only).
 
+### English day wages, 1915–1920 (2026-12-14, R-034)
+
+- **Used:** Bowley, _Prices and Wages in the United Kingdom, 1914–1920_ (Clarendon Press for the Carnegie
+  Endowment, 1921; University of Toronto scan, public domain in the US; figures cited as facts), Table LXV, p. 172,
+  "Average weekly wages (including allowances)" of ordinary farm labourers in England and Wales: 16s 10d (July
+  1914), 18s 10d (April 1915), 23s 6d (January 1917), 31s 9d (August 1918), 38s (May 1919), 42s 9d (May 1920), 46s 9d
+  (August 1920). Read from the page image. Source `bowley-war-wages`.
+- **Rule:** a sixth of the week, one point a year for 1915, 1917, 1918, 1919 and 1920 (May), C. July 1914 is left
+  out: it counts allowances, the 1913 point (Board of Trade, cash) does not. August 1920's 46s 9d agrees with the
+  minimum of 46s 7d in June 1921 (Hansard).
+- **Corroboration, not used:** the Selborne committee (Reconstruction Committee, Agricultural Policy
+  Sub-Committee, Part I, 1918, Southampton scan) gives "an average cash rate of wages in 1907 of 14s. 9d. in
+  England", against 14s 6½d for 1907 from the Board of Trade's index chained to Bowley (1900); and "the commonest
+  rise" by January 1916 of 4s or 5s.
+
 ### English day wages, 1964–1965; the 1914–20 and 1962–68 gaps (2026-12-14, R-034)
 
 - **Used:** a minister's written answer (Hansard, 8 February 1966, cc49–50W): "£9 10s. for a standard week of 45

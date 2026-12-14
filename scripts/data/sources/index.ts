@@ -1120,6 +1120,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/wagesinunitedkin00bowl'
 		}
 	},
+	'bowley-war-wages': {
+		id: 'bowley-war-wages',
+		name: 'Bowley, Prices and Wages in the United Kingdom, 1914–1920 (farm labourers’ average weekly wages, England and Wales)',
+		url: 'https://archive.org/details/priceswagesinuni00bowluoft',
+		license: 'Public domain in the United States (1921); figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Bowley, A. L.',
+			date: '1921',
+			title: 'Prices and Wages in the United Kingdom, 1914–1920',
+			detail: 'Table LXV, “General changes in agricultural wages, England and Wales”, p. 172',
+			publisher: 'Clarendon Press, for the Carnegie Endowment for International Peace',
+			url: 'https://archive.org/details/priceswagesinuni00bowluoft'
+		}
+	},
 	'bot-agricultural-wages': {
 		id: 'bot-agricultural-wages',
 		name: 'Board of Trade, Seventeenth Abstract of Labour Statistics (index of farm labourers’ weekly cash wages, England and Wales, 1880–1913)',

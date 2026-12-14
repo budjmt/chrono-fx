@@ -1078,6 +1078,15 @@ export const BOOKS = {
 		file: '.cache/books/bowley-1900.pdf',
 		offset: 14
 	},
+	// Bowley's Prices and Wages in the United Kingdom, 1914–1920 (Carnegie Endowment, 1921; the
+	// University of Toronto's scan). Printed p. 172 is PDF p. 198.
+	'bowley-1921': {
+		citation:
+			'Bowley, A. L. (1921). Prices and Wages in the United Kingdom, 1914–1920. Oxford: Clarendon Press (Carnegie Endowment for International Peace)',
+		url: 'https://archive.org/details/priceswagesinuni00bowluoft',
+		file: '.cache/books/bowley-1921.pdf',
+		offset: 26
+	},
 	// The Board of Trade's 17th Abstract of Labour Statistics (HMSO, 1916; the University of
 	// Southampton's scan). Printed p. 67 is PDF p. 91.
 	'bot-abstract-1916': {
