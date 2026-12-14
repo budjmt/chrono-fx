@@ -511,6 +511,12 @@ export const CONTEXT: Record<
 		context:
 			'A labourer’s day in the Hellenistic Aegean, 3rd century BCE: about a drachma, a scholar’s estimate from the building accounts of Delos, where craftsmen had one and a half to two Attic drachmas a day; rated D.'
 	},
+	'farber-2021': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Hired work in Babylon, 1749–1626 BCE: the mean silver wage of independent workers hired by the month, reign by reign, from one to five contracts each; about 22 to 70 days a shekel, rated D.'
+	},
 	'radner-2007': {
 		group: 'fx',
 		tier: 'D',

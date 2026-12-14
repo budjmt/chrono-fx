@@ -1253,6 +1253,15 @@ export const BOOKS = {
 		file: '.cache/books/pakkanen-2023.pdf',
 		offset: 0
 	},
+	// Farber, An Examination of Prices and Wages in Babylonia, ca. 2000–1600 B.C.E. (PhD
+	// dissertation, University of Chicago, 2021), Knowledge@UChicago. Printed p. 155 is PDF p. 166.
+	'farber-2021': {
+		citation:
+			'Farber, H. M. (2021). An examination of prices and wages in Babylonia, ca. 2000–1600 B.C.E. (PhD dissertation). University of Chicago',
+		url: 'https://knowledge.uchicago.edu/records/nzeh6-a4a58',
+		file: '.cache/books/farber-2021.pdf',
+		offset: 11
+	},
 	'radner-2007': {
 		citation:
 			'Radner, K. (2007). Hired labour in the Neo-Assyrian Empire. State Archives of Assyria Bulletin, 16, 185–226',

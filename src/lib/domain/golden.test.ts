@@ -2824,6 +2824,7 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		expect(run(1, 'X-XRD', -26, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 		near(amount(run(1, 'X-XAR', -399, 'X-XWG', -399, 'cti')), 1, 1e-5); // a drachma a day
 		near(amount(run(1, 'X-XBS', -620, 'X-XWG', -620, 'cti')), 30, 1e-5); // a shekel a month, Assur
+		near(amount(run(1, 'X-XBS', -1664, 'X-XWG', -1664, 'cti')), 360 / 10.67, 1e-3); // Ammi-ditana, Farber
 		near(amount(run(1, 'X-XPD', -474, 'X-XWG', -474, 'cti')), 30, 1e-5); // a daric a month, Persia
 		near(amount(run(1, 'X-XAR', -249, 'X-XWG', -249, 'cti')), 1, 1e-5); // Delos, Pakkanen's estimate
 		near(amount(run(1, 'X-XAR', -332, 'X-XWG', -332, 'cti')), 1 / 1.5, 1e-5); // Athens, 1½ drachmas

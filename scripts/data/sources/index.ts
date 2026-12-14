@@ -1299,6 +1299,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://pure.royalholloway.ac.uk/ws/portalfiles/portal/56341214/Pakkanen-2023-author-final-version.pdf'
 		}
 	},
+	'farber-2021': {
+		id: 'farber-2021',
+		name: 'Farber (2021), prices and wages in Babylonia, ca. 2000–1600 BCE (wages by reign)',
+		url: 'https://knowledge.uchicago.edu/records/nzeh6-a4a58',
+		license:
+			'© the author, free download from Knowledge@UChicago; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Farber, H. M.',
+			date: '2021',
+			title: 'An examination of prices and wages in Babylonia, ca. 2000–1600 B.C.E.',
+			detail: 'PhD dissertation, Table 4.2-7, pp. 155–156',
+			publisher: 'University of Chicago',
+			url: 'https://knowledge.uchicago.edu/records/nzeh6-a4a58'
+		}
+	},
 	'radner-2007': {
 		id: 'radner-2007',
 		name: 'Radner (2007), hired labour in the Neo-Assyrian Empire (wages in silver at Assur)',

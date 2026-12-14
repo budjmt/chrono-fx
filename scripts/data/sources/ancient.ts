@@ -2802,6 +2802,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			anchors: [
 				hammurabiWage(),
 				assurWage(),
+				...farberWages(),
 				daricWage(),
 				athensWage(),
 				romeWage(),
@@ -5196,6 +5197,86 @@ const daricWage = (): AncientAnchor => ({
 	note: `A soldier’s month in the Persian empire about 500 BCE: a gold daric, so about 30 days a daric. ${DARIC_WAGE_CITES.map(citeText).join(' ')}`,
 	hub: 'X-XPD'
 });
+/**
+ * Babylon's 1st dynasty after Hammurabi, 1749–1626 BCE: independent workers hired by the month and
+ * paid in silver, the mean wage by reign in shekels a year (Farber 2021, Table 4.2-7, pp. 155–156,
+ * a month's shekel counting as 12). Days a shekel at 30-day months: 360 / wage (derived). D (one to
+ * five texts a reign).
+ */
+const FARBER_HEADER = book(
+	'farber-2021',
+	155,
+	'Silver Barley Mixed and other Ruler Date range Wage in shekels Range Count'
+);
+const FARBER_TWELVE = book(
+	'farber-2021',
+	151,
+	'a monthly wage of 1 shekel silver or 1 gur barley is shown on the tables as'
+);
+const FARBER_REIGNS: {
+	from: Year;
+	to: Year;
+	wage: number;
+	low: number;
+	high: number;
+	row: string;
+	page: number;
+	ruler: string;
+}[] = [
+	{
+		from: -1748,
+		to: -1711,
+		wage: 5.18,
+		low: 4,
+		high: 6,
+		row: 'Si 1749- 1712 5.18 4.00- 6.00 4',
+		page: 155,
+		ruler: 'Samsu-iluna'
+	},
+	{
+		from: -1710,
+		to: -1683,
+		wage: 16,
+		low: 16,
+		high: 16,
+		row: 'Ae 1711- 1684 16.00 16.00- 16.00 1',
+		page: 155,
+		ruler: 'Abi-ešuh'
+	},
+	{
+		from: -1682,
+		to: -1646,
+		wage: 10.67,
+		low: 8,
+		high: 12,
+		row: 'Ad 1683- 1647 10.67 8.00- 12.00 3',
+		page: 156,
+		ruler: 'Ammi-ditana'
+	},
+	{
+		from: -1645,
+		to: -1625,
+		wage: 9.2,
+		low: 6,
+		high: 12,
+		row: 'Aṣ 1646- 1626 9.20 6.00- 12.00 5',
+		page: 156,
+		ruler: 'Ammi-ṣaduqa'
+	}
+];
+const FARBER_CITES = FARBER_REIGNS.map((r) => book('farber-2021', r.page, r.row));
+const farberWages = (): AncientAnchor[] =>
+	FARBER_REIGNS.map((r, i) => ({
+		year: (r.from + r.to) / 2,
+		span: (r.to - r.from) / 2,
+		value: 360 / r.wage,
+		low: 360 / r.high,
+		high: 360 / r.low,
+		tier: 'D',
+		source: 'farber-2021',
+		note: `Hired work in Babylon under ${r.ruler}, ${1 - r.from}–${1 - r.to} BCE: independent workers hired by the month and paid in silver had ${r.wage} shekels a year on average (from ${r.low} to ${r.high}), so about ${Math.round(360 / r.wage)} days a shekel at 30-day months (derived). ${[FARBER_HEADER, FARBER_TWELVE, FARBER_CITES[i]!].map(citeText).join(' ')}`,
+		hub: 'X-XBS'
+	}));
 const assurWage = (): AncientAnchor => ({
 	year: -620,
 	span: 10,
@@ -6566,6 +6647,10 @@ export const ANCIENT_CITES = [
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
+	...[FARBER_HEADER, FARBER_TWELVE, ...FARBER_CITES].map((cite) => ({
+		label: 'ANCIENT X-XWG 1749–1626 BCE (Babylon)',
+		cite
+	})),
 	...DARIC_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 500 BCE (Persia)', cite })),
 	...DELOS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 250 BCE (Delos)', cite })),
 	...ATHENS_330_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 330 BCE (Athens)', cite })),
