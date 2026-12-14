@@ -1410,6 +1410,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   forint", Internet Archive copies): Florence's standard of 3.5 g at 98.6% for 1325–1525 (the weight assumed, D), the
   ducat of 3.53133 g at 98.6% from 1526 (C). Not linked to the Austrian gulden of 1754, which was silver. Still open: the
   florin's own weight under Charles Robert and Louis I (Pohl's or Huszár's tables).
+- 2026-12-14: the Iranian tūmān of 10,000 dinars (`X-IRT`, 1501–1824) added from Fragner, "Ašrafī" (Encyclopædia
+  Iranica, 1987): 176 g of gold in 1552 (an ašrafī of 3.52 g at about 200 dinars, D), 19.43 g in 1718 (3.498 g at 1,800
+  dinars), 11.016 g from 1768 (the mohr, "equivalent to a tūmān") and 9.72 g from 1786, C, the gold taken as fine; linked
+  to the qiran in 1825 at 10 to the tūmān (Wikipedia, "Iranian toman"). Gaps: 1501–1551, 1553–1617 and 1787–1824. The
+  Mamluk ašrafī (Egypt, 3.45 g on the ducat's standard from 1407–08) is not added: no end date or later weights yet.
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
   0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the

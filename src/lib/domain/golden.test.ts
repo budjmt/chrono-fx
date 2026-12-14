@@ -1816,6 +1816,16 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(160, 'X-USW', 1650, 'NLG', 1650, 'cti')), 1, 0.05);
 	});
 
+	it('values the Iranian tūmān by gold coins rated in dinars (R-024)', () => {
+		const OZ = 31.1034768;
+		const gold = (y: number) => run(1, 'X-IRT', y, 'XAU', y, 'cti');
+		near(amount(gold(1718)) * OZ, (3.498 * 10000) / 1800, 1e-4);
+		near(amount(gold(1770)) * OZ, 11.016, 1e-4);
+		expect(gold(1770)).toMatchObject({ tier: 'C' });
+		expect(gold(1740)).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-IRT', 1600, 'XAU', 1600, 'cti').ok).toBe(false);
+	});
+
 	it('weighs the Hungarian gold florin and ducat (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-HUD', y, 'XAU', y, 'cti');

@@ -1269,6 +1269,10 @@ export const LINEAGE: LineageLink[] = [
 	// per person”. Linked directly, because prices in between are Austria's own.
 	link('X-PTR', 'PTE', '1911-05-22', 1000, 'B', WIKI('Portuguese real')),
 	link('X-AHG', 'X-AHK', '1892', 0.5, 'B', WIKI('Austro-Hungarian gulden')),
+	link('X-IRT', 'X-IRQ', '1825', 0.1, 'B', {
+		...WIKI('Iranian toman'),
+		note: 'The tūmān was 10,000 dinars; the qiran of 1825 was 1,000 dinars (“In 1825, the qiran was introduced, worth 1,000 dinars or one-tenth of a toman”). As a check, Fragner gives the ašrafī of 1830–34 at 3.498 g of gold, “identical with the tūmān” (Encyclopædia Iranica, “Ašrafī”).'
+	}),
 	{
 		...link('X-AHK', 'X-ATK', '1919-03-12', 1, 'B', {
 			...WIKI('Austro-Hungarian krone'),

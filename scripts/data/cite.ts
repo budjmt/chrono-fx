@@ -1390,6 +1390,13 @@ export const BOOKS = {
 		file: '.cache/books/media-of-exchange-new-spain.pdf',
 		offset: -167
 	},
+	'fragner-1987': {
+		citation:
+			'Fragner, B. G. (1987, updated 2016). Ašrafī. Encyclopædia Iranica, vol. II, fasc. 8, pp. 797–798 (pages as in Iranica’s online PDF)',
+		url: 'https://www.iranicaonline.org/articles/asrafi-term-used-from-the-mid-15th-century-for-a-gold-coin-first-minted-in-mamluk-egypt-in-810-1407-08-the-name-probably-r/',
+		file: '.cache/books/asrafi-b-fragner.pdf',
+		offset: -796
+	},
 	'merkel-2023': {
 		citation:
 			'Merkel, S. W., Oravisjärvi, T., & Kershaw, J. (2023). Sources of early Islamic silver: lead isotope analysis of dirhams. Antiquity, 97(396), 1564–1580',

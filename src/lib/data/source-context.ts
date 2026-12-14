@@ -409,6 +409,12 @@ export const CONTEXT: Record<
 			'Rus’ before the kopek: the grivna of silver, a Novgorod ingot of 204 g (11th–14th centuries); then the ruble of account, 216 dengas of 0.8 g (c. 1400), falling to 200 Moscow dengas of 0.4 g (late 15th – early 16th centuries). No fineness given.'
 	},
 
+	'fragner-1987': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Iran’s tūmān of 10,000 silver dinars, valued by gold coins rated in dinars: 176 g of gold in 1552 (D), 19.4 g in 1718, 11.016 g from 1768 and 9.72 g from 1786, the gold taken as fine.'
+	},
 	'gibb-1929': {
 		group: 'fx',
 		tier: 'D',

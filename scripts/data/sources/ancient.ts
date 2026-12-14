@@ -304,6 +304,34 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Carthaginian currency'
 	},
 	{
+		id: 'X-IRT',
+		name: 'Iranian tūmān',
+		aliases: [
+			'toman',
+			'tuman',
+			'tūmān',
+			'dinar',
+			'ashrafi',
+			'ašrafī',
+			'Safavid',
+			'Afsharid',
+			'Zand',
+			'Qajar',
+			'Persia',
+			'Iran'
+		],
+		minorUnits: 0,
+		issuers: [],
+		region: 'asia',
+		// The money of account of 10,000 silver dinars, from Shah Esmāʿīl I (1501) until the qiran of
+		// 1,000 dinars (1825).
+		validFrom: 1501,
+		validTo: 1824,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Iranian toman'
+	},
+	{
 		id: 'X-HUD',
 		name: 'Hungarian gold florin (ducat)',
 		aliases: [
@@ -5981,6 +6009,65 @@ const COWRIE_STANDARDS: Standard[] = [
  * at 98.6% (its weight assumed, D), its purity kept by Louis I; from 1526 the ducat of 3.53133 g at
  * 98.6%, C.
  */
+/**
+ * The Iranian tūmān of 10,000 silver dinars (R-024, 2026-12-14), valued by gold coins rated in
+ * dinars, from Fragner's "Ašrafī" (Encyclopædia Iranica): the ašrafī of 3.52 g (Esmāʿīl I) at about
+ * 200 dinars in 1552, D; the ašrafī of 3.498 g at 1,800 dinars in 1718; the mohr of 11.016 g at
+ * 10,000 dinars, "equivalent to a tūmān", from 1768; a standard of 9.72 g for the gold tūmān from
+ * 1786, C. The gold is taken as fine (the ašrafī followed the ducat). Fragner's 1830–34 ašrafī of
+ * 3.498 g "identical with the tūmān" falls in the qiran's years and is a check only.
+ */
+const FRAGNER = (page: number, quote: string | string[]) => book('fragner-1987', page, quote);
+const TUMAN_STANDARDS: Standard[] = [
+	{
+		years: [1552, 1552],
+		grams: 3.52 * 50,
+		tier: 'D',
+		how: 'An ašrafī of 3.52 g worth about 200 dinars: 50 to the tūmān of 10,000 dinars, 176 g of gold (derived, the gold taken as fine).',
+		cites: [
+			FRAGNER(
+				797,
+				'Under the Safavid Shah Esmāʿīl I (907-30/1501-24) ašrafī coins of 3.52 gm were minted'
+			),
+			FRAGNER(798, 'in 1552 an ašrafī was worth about 200 dinars')
+		],
+		source: 'fragner-1987'
+	},
+	{
+		years: [1718, 1718],
+		grams: (3.498 * 10000) / 1800,
+		tier: 'C',
+		how: 'An ašrafī of 3.498 g worth 1,800 dinars: 19.43 g of gold to the tūmān of 10,000 dinars (derived, the gold taken as fine).',
+		cites: [FRAGNER(798, ['the coin of 1718 (3.498 gm, 54 grains)', 'in 1718, 1,800 dinars.'])],
+		source: 'fragner-1987'
+	},
+	{
+		years: [1768, 1785],
+		grams: 11.016,
+		tier: 'C',
+		how: 'The mohr-e ašrafī of 11.016 g valued at 10,000 dinars, equal to the tūmān (the gold taken as fine).',
+		cites: [
+			FRAGNER(
+				798,
+				'In 1768 the mohr ašrafī of 11.016 gm was valued at 10,000 silver dinars and thus was made equivalent to a tūmān.'
+			)
+		],
+		source: 'fragner-1987'
+	},
+	{
+		years: [1786, 1786],
+		grams: 9.72,
+		tier: 'C',
+		how: 'From 1786 a gold coin of 2.915 g at 3,000 dinars, a standard of 9.72 g for the tūmān (the gold taken as fine).',
+		cites: [
+			FRAGNER(798, [
+				'from 1786 a shift is found to an issue of 2.915 gm (45 grains) valued at 3,000 dinars',
+				'this coin reflected a standard of 9.72 gm (150 grains) for a gold tūmān.'
+			])
+		],
+		source: 'fragner-1987'
+	}
+];
 const DUCAT = (quote: string | string[]) => doc('enwiki-ducat', quote);
 const HUNGARY_GOLD_STANDARDS: Standard[] = [
 	{
@@ -6580,6 +6667,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-EGF', hub: 'XAU', reach: REACH, anchors: anchorsOf(FATIMID_STANDARDS) },
 	{ id: 'X-MLC', hub: 'XAU', reach: REACH, anchors: anchorsOf(COWRIE_STANDARDS) },
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
+	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
 	{ id: 'X-TNC', hub: 'XAU', reach: REACH, anchors: anchorsOf(CARTHAGE_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },
@@ -6764,6 +6852,7 @@ export const ANCIENT_CITES = [
 		...FATIMID_STANDARDS,
 		...COWRIE_STANDARDS,
 		...HUNGARY_GOLD_STANDARDS,
+		...TUMAN_STANDARDS,
 		...CARTHAGE_STANDARDS,
 		...GRIVNA_STANDARDS,
 		...MUSCOVY_EARLY,

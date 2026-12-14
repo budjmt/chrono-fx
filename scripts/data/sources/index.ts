@@ -1468,6 +1468,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'fragner-1987': {
+		id: 'fragner-1987',
+		name: 'Fragner, “Ašrafī”, Encyclopædia Iranica (the tūmān in gold, 1552–1786)',
+		url: 'https://www.iranicaonline.org/articles/asrafi-term-used-from-the-mid-15th-century-for-a-gold-coin-first-minted-in-mamluk-egypt-in-810-1407-08-the-name-probably-r/',
+		license: 'Encyclopædia Iranica; figures cited as facts',
+		ref: {
+			type: 'encyclopedia',
+			author: 'Fragner, B. G.',
+			date: '1987',
+			title: 'Ašrafī',
+			container: 'Encyclopædia Iranica',
+			detail: 'vol. II, fasc. 8, pp. 797–798',
+			url: 'https://www.iranicaonline.org/articles/asrafi-term-used-from-the-mid-15th-century-for-a-gold-coin-first-minted-in-mamluk-egypt-in-810-1407-08-the-name-probably-r/'
+		}
+	},
 	'wiki-ducat': {
 		id: 'wiki-ducat',
 		name: 'Wikipedia — Ducat (the Venetian ducat’s gold, and the Hungarian florin and ducat)',
