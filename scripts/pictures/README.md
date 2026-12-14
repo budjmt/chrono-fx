@@ -64,6 +64,16 @@ Nuremberg and Venice; CC0) and a 32 schilling piece of 1809 in Hamburger Courant
 captioned as such. Photos of the 1665 Portugaleser whose licence rests on an e-mail to the uploader,
 not a recorded permission, are not used.
 
+Added on 2026-12-13, all from Commons: the Merovingian solidus (a solidus of Dagobert I,
+Marseille, and three tremisses; solidus photos copied from dealers' sites are not used), the Byzantine
+stavraton (BnF and Dumbarton Oaks scans, public domain), the Canadian pound (Bank of Montreal Museum
+photos of notes of 1818–1853 marked in dollars and shillings, CC0), the old Irish pound (a public-domain
+scan of the 1805 penny's harp side), the East Caribbean dollar (a BnF scan of the 2015 dollar coin) and
+the Vietnamese đồng of 1975–1978 (the National Liberation Front's notes dated 1968, from Art-Hanoi,
+public domain). The monme's icon is a one-monme mameitagin; the tael's, a Ruzhou sycee (the Qing boat
+ingots of 1879 on Commons are later than the tael's years). Still without a picture: the Western
+Samoan and Tongan pounds and the European Unit of Account (searched again 2026-12-13).
+
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
 

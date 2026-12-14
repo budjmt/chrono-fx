@@ -2081,11 +2081,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'object',
 		alt: 'Keichō mameitagin weighing one monme of silver (3.77 g), from 1601'
 	},
-	// The harp side.
+	// The harp side of a bright, unworn specimen.
 	'X-IEO': {
-		file: 'IRELAND, GEORGE III 1805 -ONE PENNY a - Flickr - woody1778a.jpg',
+		file: '1 Penny - Ireland - Coins2.calkinsc.com (1805).jpg',
 		shape: 'coin',
-		alt: 'Irish penny of George III, 1805'
+		crop: { x: 0.5, y: 0, width: 0.5, height: 1 },
+		alt: 'Irish penny of George III, 1805: the crowned harp and HIBERNIA'
 	},
 	// Colonial pounds, dollars and piastres, and others without a flag of their own: a note or coin
 	// of the currency, from its own years. Notes in a grading holder are cut out of it.
@@ -2331,6 +2332,18 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Silver stavraton of Manuel II Palaiologos, Constantinople, 1391–1425 (Bibliothèque nationale de France)'
 	},
+	// Shared by eight territories, so no one flag: the dollar coin's sailing ship.
+	XCD: {
+		file: 'Monnaie - Caraïbes orientales anglaises, Elisabeth II, 1 dollar, 2015 - btv1b11337173p (2 of 2).jpg',
+		shape: 'coin',
+		alt: 'East Caribbean 1 dollar coin, 2015, with a sailing ship (Bibliothèque nationale de France)'
+	},
+	// The Provisional Revolutionary Government's notes, dated 1968 and put into use in 1975.
+	'X-VNL': {
+		file: '10 Đồng - Việt Cộng (1968) 01.jpg',
+		shape: 'note',
+		alt: '10 đồng note of the National Liberation Front of South Vietnam, dated 1968, issued 1975'
+	},
 	// From outside Commons (OUTSIDE_FILES).
 	'X-CNG': {
 		file: '100.000 Gold Yuan, Central Bank of China (1949) 01.jpg',
@@ -2496,6 +2509,36 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	XCD: [
+		{
+			file: '2000 Eastern Caribbean dollar (5106285076).jpg',
+			shape: 'coin',
+			alt: 'East Caribbean 1 dollar coin, 2000'
+		},
+		{
+			file: 'East-Caribbean-5dollar-banknote.035.JPG',
+			shape: 'note',
+			alt: 'East Caribbean Central Bank 5 dollar note'
+		}
+	],
+	'X-VNL': [
+		{ file: '50 Đồng - Việt Cộng (1968) 01.jpg', shape: 'note', alt: '50 đồng note, dated 1968' },
+		{ file: '5 Đồng - Việt Cộng (1968) 01.jpg', shape: 'note', alt: '5 đồng note, dated 1968' },
+		{ file: '2 Đồng - Việt Cộng (1968) 01.jpg', shape: 'note', alt: '2 đồng note, dated 1968' },
+		{ file: '50 Xu - Việt Cộng (1968) 01.jpg', shape: 'note', alt: '50 xu note, dated 1968' }
+	],
+	'X-IEO': [
+		{
+			file: 'IRELAND, GEORGE III 1805 -ONE PENNY a - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Irish penny of George III, 1805, as worn in circulation'
+		},
+		{
+			file: '62cdd2f7394d34.03999185-original.jpg',
+			shape: 'coin',
+			alt: 'Irish halfpenny of George II, 1744: the crowned harp'
+		}
+	],
 	'X-CAP': [
 		{
 			file: '1857 Bank of Upper Canada Half-Penny Token obv.jpg',
