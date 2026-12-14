@@ -241,6 +241,28 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
+		id: 'X-INK',
+		name: 'Kushan dinara',
+		aliases: [
+			'dinara',
+			'Kushan',
+			'Kushan Empire',
+			'Kanishka',
+			'Vima Kadphises',
+			'Bactria',
+			'Gandhara'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Gold from Vima Kadphises (c. 95) to the end of the empire (c. 375).
+		validFrom: 95,
+		validTo: 375,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Kushan Empire'
+	},
+	{
 		id: 'X-EGD',
 		name: 'Ptolemaic drachm',
 		aliases: [
@@ -4997,6 +5019,31 @@ const DARIC_CITES = [
 ];
 const DARIC_RATIO = (20 * 5.5) / 8.4;
 /**
+ * The Kushan gold dinara (R-024, 2026-12-14), from Wikipedia ("Kushan Empire", an Internet Archive
+ * copy): first struck by Vima Kadphises (c. 95 – c. 127), on a standard of "8 gms/120 grains" (a
+ * note quoting Vanaja, Indian Coinage, 1983), its fineness not given: taken as fine, D. The Eastern
+ * Kushans' gold was debased later, with no figure, so no value after 269.
+ */
+const KUSHAN = (quote: string | string[]) => doc('enwiki-kushan-empire', quote);
+const KUSHAN_STANDARDS: Standard[] = [
+	{
+		years: [95, 269],
+		grams: 8,
+		low: 120 * GRAIN_G,
+		high: 8,
+		tier: 'D',
+		how: 'A gold coin of 8 g (120 grains, 7.78 g), its fineness not given and taken as fine (derived), from Vima Kadphises’s first gold coins to the Little Kushans (from 270), whose gold was debased.',
+		cites: [
+			KUSHAN([
+				'He issued gold coins in addition to the existing copper and silver coinage.',
+				'their gold coinage was based on the weight standard of the Kushans i.e. 8 gms/120 grains.',
+				'gold coinage was debased'
+			])
+		],
+		source: 'wiki-kushan-empire'
+	}
+];
+/**
  * The Ptolemaic silver drachm (R-024, 2026-12-14), from Wikipedia ("Ptolemaic coinage", an Internet
  * Archive copy): a tetradrachm of about 14.2 g, so 3.55 g a drachm (derived), of pure silver at
  * first; debasement from 136 BCE; a third silver after Cleopatra VII's reform of 51 BCE, its weight
@@ -5443,6 +5490,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-ING', hub: 'XAU', reach: 150, anchors: anchorsOf(GUPTA_STANDARDS) },
 	{ id: 'X-EGD', hub: 'XAG', reach: REACH, anchors: anchorsOf(PTOLEMAIC_STANDARDS) },
+	{ id: 'X-INK', hub: 'XAU', reach: REACH, anchors: anchorsOf(KUSHAN_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
@@ -5619,6 +5667,7 @@ export const ANCIENT_CITES = [
 		...TANKA_STANDARDS,
 		...GUPTA_STANDARDS,
 		...PTOLEMAIC_STANDARDS,
+		...KUSHAN_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,

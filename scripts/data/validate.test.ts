@@ -62,16 +62,18 @@ describe('checkContinuity', () => {
 	});
 
 	it('names the years a missing link in the chain leaves uncovered', () => {
-		// Western Han cash covers 80 BCE–8 CE, the Ptolemaic drachm to 30 BCE, and the Sasanian
-		// drachm 224–651.
+		// Western Han cash covers 80 BCE–8 CE, the Ptolemaic drachm to 30 BCE, Kushan gold 95–269,
+		// and the Sasanian drachm 224–651.
 		expect(checkContinuity(without('X-XRD'), history)).toEqual([
-			'continuity: no currency converts to today in 9–223'
+			'continuity: no currency converts to today in 9–94'
 		]);
 		expect(checkContinuity(without('X-XRD', 'X-XSN'), history)).toEqual([
-			'continuity: no currency converts to today in 9–311'
+			'continuity: no currency converts to today in 9–94',
+			'continuity: no currency converts to today in 270–311'
 		]);
 		expect(checkContinuity(without('X-XRD', 'X-CNW', 'X-XSN'), history)).toEqual([
-			'continuity: no currency converts to today in 29 BCE–311'
+			'continuity: no currency converts to today in 29 BCE–94',
+			'continuity: no currency converts to today in 270–311'
 		]);
 		// The Sasanian drachm covers the solidus's years too; without both, the Gupta dinar (to 467)
 		// and Merovingian gold (575–674, R-050) still leave 468–574.

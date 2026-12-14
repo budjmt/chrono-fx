@@ -366,6 +366,12 @@ export const CONTEXT: Record<
 		context:
 			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
 	},
+	'wiki-kushan-empire': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Kushan gold dinara, c. 95–269: a coin of 8 g (120 grains), its fineness not given and taken as fine. The later, debased gold of the Little Kushans has no figure.'
+	},
 	'wiki-ptolemaic-coinage': {
 		group: 'fx',
 		tier: 'C',

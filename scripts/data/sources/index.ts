@@ -2129,6 +2129,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/recordsofcoinage01cochuoft'
 		}
 	},
+	'wiki-kushan-empire': {
+		id: 'wiki-kushan-empire',
+		name: 'Wikipedia — Kushan Empire (the gold dinara of 8 g)',
+		url: 'https://en.wikipedia.org/wiki/Kushan_Empire',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Kushan Empire',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Kushan_Empire',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-ptolemaic-coinage': {
 		id: 'wiki-ptolemaic-coinage',
 		name: 'Wikipedia — Ptolemaic coinage (the tetradrachm of 14.2 g and its debasement)',

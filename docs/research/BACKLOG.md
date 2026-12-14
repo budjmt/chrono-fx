@@ -1367,6 +1367,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   of 2025-12-25): a quarter of the 14.2 g tetradrachm, pure silver until debasement began in 136 BCE (C); a third
   silver after Cleopatra VII's reform of 51 BCE, its weight assumed (D); interpolated between. The start date rests
   only on the article's link "Ptolemaic Dynasty: 323 to 30 BC". Still open: assays of the debasement (136–51 BCE).
+- 2026-12-14: the Kushan dinara (`X-INK`, c. 95–375) added from Wikipedia ("Kushan Empire", Internet Archive copy of
+  2025-12-28): first gold under Vima Kadphises (c. 95 – c. 127), on the Kushan standard of "8 gms/120 grains" (a note
+  quoting Vanaja, _Indian Coinage_, 1983), fineness not given, taken as fine: D, 95–269. The Little Kushans' debased
+  gold (270–350) has no figure, so no value then. Still open: an assay of Kushan gold.
   <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices
