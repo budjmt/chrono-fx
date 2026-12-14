@@ -1144,6 +1144,14 @@ export const FX_PEGS: {
 		cite: wiki('São Tomé and Príncipe escudo', 'It was equivalent to the Portuguese escudo')
 	},
 	{
+		id: 'X-INP',
+		to: 'INR',
+		ratio: 1,
+		years: [1835, 1958],
+		note: 'Derived from a fixed rate. One rupia was one Indian rupee.',
+		cite: wiki('Portuguese Indian rupia', 'The rupia was equal in value to the Indian rupee.')
+	},
+	{
 		id: 'X-INE',
 		to: 'PTE',
 		ratio: 1,

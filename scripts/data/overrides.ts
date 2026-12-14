@@ -4527,6 +4527,14 @@ const RHODESIA_1968: FlagEra = {
 		'until a new flag was adopted in September 1979'
 	])
 };
+const PORTUGAL_FLAG: FlagEra[] = [
+	{
+		file: 'Flag of Portugal.svg',
+		of: 'Portugal',
+		from: 1910,
+		cite: wiki('Flag of Portugal', 'was officially presented nationwide on 1 December 1910')
+	}
+];
 export const FLAG_ERAS: Record<string, FlagEra[]> = {
 	// The Kingdom of Scotland's saltire, not the United Kingdom's flag of 1707 that the code GB finds.
 	'X-GBS': [
@@ -4663,6 +4671,11 @@ export const FLAG_ERAS: Record<string, FlagEra[]> = {
 			cite: wiki('Flag of Guinea', 'It was adopted on 10 November 1958')
 		}
 	],
+	// Portugal's colonies flew its flag; not British India's for Goa, which the code IN finds (R-082).
+	'X-INP': PORTUGAL_FLAG,
+	'X-INE': PORTUGAL_FLAG,
+	'X-STE': PORTUGAL_FLAG,
+	'X-AOP': PORTUGAL_FLAG,
 	GWE: [
 		{
 			file: 'Flag of Portugal.svg',

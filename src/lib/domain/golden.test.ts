@@ -3219,8 +3219,13 @@ describe('golden: changeovers from the Bundesbank’s metadata (R-024, 2026-12-1
 		near(amount(run(100, 'X-AOP', 1920, 'PTE', 1920, 'cti')), 100, 1e-4);
 		// The angolar's link: 1.25 escudos of 1914–28 to it.
 		expect(history.lineage.find((l) => l.from === 'X-AOP' && l.to === 'X-AOG')?.ratio).toBe(1.25);
-		expect(run(1, 'X-INE', 1958, 'PTE', 1958, 'cti').ok).toBe(false);
 		near(amount(run(600, 'X-INE', 1960, 'INR', 1960, 'cti')), 100, 1);
+		// The rupia before it, at par with the rupee from 1835, and 6 escudos to the rupia in 1959.
+		near(amount(run(100, 'X-INP', 1900, 'INR', 1900, 'cti')), 100, 1e-4);
+		expect(history.lineage.find((l) => l.from === 'X-INP' && l.to === 'X-INE')?.ratio).toBeCloseTo(
+			1 / 6,
+			9
+		);
 	});
 
 	it('keeps one Indochinese piastre to 1954, and its three successors from 1955 (R-080)', () => {

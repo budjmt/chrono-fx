@@ -47,7 +47,7 @@ interface OlderCurrency {
 	 */
 	article?: Citation;
 	/** Its sub-units, and the passage that gives them. */
-	units?: { units: CurrencySubunit[]; quote: string };
+	units?: { units: CurrencySubunit[]; quote: string | string[] };
 	/** Divided into 20 shillings of 12 pence throughout: the passage that says so. */
 	lsd?: string;
 	successors?: Successor[];
@@ -914,6 +914,42 @@ export const OLDER: OlderCurrency[] = [
 	},
 
 	// ── Asia ──────────────────────────────────────────────────────────────────
+	{
+		// Portuguese India's rupia, the double xerafin of 1666, at par with the rupee; from 1835 at
+		// par with the Indian rupee (curation.ts). Before that it has no rate (R-082).
+		id: 'X-INP',
+		name: 'Portuguese Indian rupia',
+		aliases: ['Rupia', 'Portuguese India', 'Goa', 'Daman', 'Diu', 'xerafim', 'xerafin'],
+		issuers: ['IN'],
+		region: 'asia',
+		years: [1668, 1959],
+		economy: 'IN',
+		cite: wiki('Portuguese Indian rupia', [
+			'The rupia was the currency of Portuguese India sometime after 1668 until 1958.',
+			'The rupia was equal in value to the Indian rupee.'
+		]),
+		units: {
+			units: [
+				u(10, 'tanga', 'tangas', 'to 1871'),
+				u(600, 'real', 'réis', 'to 1871'),
+				u(16, 'tanga', 'tangas', 'from 1871'),
+				u(960, 'real', 'réis', 'from 1871')
+			],
+			quote: [
+				'Before 1871, the rupia was subdivided into 750 bazarucos, 600 réis (singular: real), 20 pardaus or 10 tangas.',
+				'After 1871, 960 réis or 16 tangas (worth 60 réis) equalled 1 rupia.'
+			]
+		},
+		successors: [
+			{
+				to: 'X-INE',
+				date: '1959',
+				ratio: 1 / 6,
+				article: 'Portuguese Indian rupia',
+				note: 'In 1959, the currency was replaced by the escudo at the rate of 1 rupia = 6 escudos.'
+			}
+		]
+	},
 	{
 		// R-082. Six escudos to the rupia, which was at par with the Indian rupee; so six to the
 		// rupee that replaced it in 1961 (derived).

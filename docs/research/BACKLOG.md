@@ -2199,7 +2199,10 @@ P3 · Suited to: Codex · Origin: R-081, 2026-12-14
   escudo was introduced for accounting purposes on 1 January 1959"; an archived copy of 2025 said 1958), to the
   Indian rupee at 6 (the rupia was 6 escudos and at par with the rupee: **derived**, C). All at par with the
   Portuguese escudo (C), in centavos, with the cifrão. Still open: the currencies they replaced (Angola's and São
-  Tomé's réis, the rupia), which the catalog lacks, so none has a predecessor link.
+  Tomé's réis), which the catalog lacks, so neither has a predecessor link.
+- **The rupia, 2026-12-14 (Claude Code):** `X-INP`, Portuguese India's rupia, 1668–1959, from Wikipedia's
+  "Portuguese Indian rupia": "equal in value to the Indian rupee" (at par from 1835, C; no rate before), 10 tangas or
+  600 réis to 1871 and 16 tangas or 960 réis after, and to the escudo in 1959 at "1 rupia = 6 escudos".
 
 <a id="r-083"></a>
 
