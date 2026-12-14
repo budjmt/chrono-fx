@@ -750,11 +750,11 @@ export const CONTEXT: Record<
 		context:
 			'China’s prices 1739–1798: the price of first-grade rice in Hanyang, in taels of silver a shi, a figure a year (1789–91 blank, filled between their neighbours). One good in one city stands in for all prices, so D. A run of its own: nothing links it to China’s prices from 1857.'
 	},
-	'tgy-1960': {
+	'nbs-compendium': {
 		group: 'prices',
-		tier: 'B',
+		tier: 'A',
 		context:
-			'China’s retail prices 1951–1958, where Clio Infra has none (1942–1961): the State Statistical Bureau’s nation-wide index, 1952 = 100. Official figures, of prices the state set, so they say what the state charged more than what goods fetched. A run of its own: nothing links it to China’s prices before 1942 or after 1961.'
+			'China’s consumer prices 1950–1977: the National Bureau of Statistics’ national index, 1950 = 100, joined to BIS’s from 1978, with which it agrees year by year. Official figures, of prices the state set, so for these years they say what the state charged more than what goods fetched. Nothing links 1950 to China’s prices before 1942.'
 	},
 	'dgbas-cpi': {
 		group: 'prices',

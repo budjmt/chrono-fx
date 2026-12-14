@@ -56,7 +56,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | open       |             |                                              |
 | [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | open       |             |                                              |
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
-| [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | handed-off | Codex       |                                              |
+| [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | done       | Claude Code |                                              |
 | [R-020](#r-020) | Series with no file found                                                        | P3  | open       |             |                                              |
 | [R-021](#r-021) | Economies with no price index                                                    | P3  | open       |             |                                              |
 | [R-022](#r-022) | IMF WEO prices left out for disagreement                                         | P3  | open       |             |                                              |
@@ -115,8 +115,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | open       |             |                                              |
 | [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | open       |             |                                              |
 | [R-077](#r-077) | Medieval rates against Spufford's quotations: florin, ducat and lira gaps        | P2  | open       |             |                                              |
+| [R-078](#r-078) | China's prices 1942–49: joining 1941 to 1950                                     | P2  | open       |             |                                              |
 
-Next free ID: **R-078**.
+Next free ID: **R-079**.
 
 ---
 
@@ -599,6 +600,11 @@ Codex checked the [Deep Research report](investigations/R-019-hard-to-fetch-file
   1951–58, p. 122. They are in the index now as a run of their own (commit `R-019: China's retail prices …`), so the
   _Compendium_ is still wanted for 1950 and 1959–61, which would join the run to 1962 on, and "Prices in Communist
   China" for 1942–50.
+- **Done (2026-12-13, Claude Code):** the user supplied both Chinese files. The _Compendium_'s consumer price index,
+  table 1-22, p. 24, now gives China's prices for 1950–77, joined to BIS at 1978, rated A; it replaces _Ten Great
+  Years_ and Clio Infra's 1962–77 (see m0-data-sources, "China's consumer prices, 1950–77"). "Prices in Communist
+  China" (Chou 1966) has only Shanghai wholesale prices for 1949–57, so 1942–49 moves to [R-078](#r-078). Every file
+  this task asked for has now been found.
 
 <a id="r-020"></a>
 
@@ -2026,6 +2032,23 @@ P2 · Suited to: Codex or Deep Research · Origin: Claude Code's check, 2026-12-
   its silver coin c. 1300–1350; the Venetian lira's silver in 1324–1338 and 1418–1442 (Lane and Mueller, _Money
   and Banking in Medieval and Renaissance Venice_, vol. 1).
 - **Acceptance:** S1–S5; proposed standards or ratios with their tiers.
+
+<a id="r-078"></a>
+
+### R-078 · China's prices 1942–49: joining 1941 to 1950
+
+P2 · Suited to: Deep Research · Origin: R-019, closed 2026-12-13
+
+- **Gap:** China's index runs from Clio Infra to 1941 and from the National Bureau of Statistics from 1950. Nothing
+  covers 1942–49, the wartime and civil-war hyperinflation, so the two cannot be compared.
+- **Leads:** Chou, S. H., _The Chinese Inflation, 1937–1949_ (Columbia University Press, 1963), with Shanghai's and
+  Chongqing's price indices; Chang Kia-ngau, _The Inflationary Spiral: The Experience in China, 1939–1950_ (MIT Press,
+  1958). Chou (1966) gives Shanghai wholesale prices only from June 1949 (official index, 1949 = 100: 411.96 in
+  1950).
+- **Question:** a yearly index for 1941–50 (national or Shanghai, consumer or wholesale), with the currency changes it
+  spans (the fabi to the gold yuan in August 1948, at 3,000,000 to 1; the renminbi from 1948–49), so the app can link
+  1941 to 1950.
+- **Acceptance:** S1–S5; the index with its tier, and how each currency change is handled.
 
 ## Ideas (post-v1)
 

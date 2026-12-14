@@ -907,8 +907,27 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   retail prices on the year before (1952: 99.9) and on 1952 = 100 (1953 103.2, 1954 105.5, 1955 106.3, 1956 106.3,
   1957 108.6, 1958 108.3), read against the page image. 1951 = 100 ÷ 0.999 (**derived**). Tier B: official, of
   prices the state set. (III), p. 123, has wholesale prices and retail prices in eight cities on March 1950, not used.
-- **Use:** China's index (`CN`) for 1951–58, a run of its own between Clio Infra's 1857–1941 and 1962 on, with breaks
-  at 1951 and 1962 (`build-history.ts`); nothing yet covers 1942–50 or 1959–61.
+- **Use until 2026-12-13:** China's index (`CN`) for 1951–58, a run of its own between Clio Infra's 1857–1941 and
+  1962 on. Replaced by the Compendium (below); kept here as a check. Its retail index moves with the Compendium's
+  retail column (1953 on 1952: 103.4 against 103.2).
+
+### China's consumer prices, 1950–77 (2026-12-13, R-019)
+
+- **Source `nbs-compendium`:** National Bureau of Statistics of China, Department of Comprehensive Statistics, _China
+  Compendium of Statistics 1949–2008_ (_Xin Zhongguo liushi nian tongji ziliao huibian_, China Statistics Press,
+  2010), a scan the user supplied, without a text layer; printed page p is PDF page p + 62. Table 1-22, "Fixed-base
+  Price Indices", p. 24: the consumer price index (居民消费价格指数), 1950 = 100, every year 1951–2008, read from the
+  page image and by OCR (English); `pnpm data:citations` checks the rows by OCR. Official statistics, figures cited as
+  facts. Tier A.
+- **Checked:** its year-on-year changes 1978–1990 match BIS's (1978–85) and the World Bank's (1986–90) within 0.2
+  points every year.
+- **Use:** China's index for 1950–77, joined to BIS at 1978 (1978 = 144.7). One run from 1950 to today; 1942–49 stays
+  blank, so 1950 is a break. By the user's decision it replaces _Ten Great Years_' retail index (1951–58) and Clio
+  Infra's 1962–77, which rises about 1% every year (1963 +1.2%, 1964 +0.9%) where the official index falls (−5.9%,
+  −3.7%).
+- **Checked, not used:** Chou, S. H. (1966), "Prices in Communist China", _Journal of Asian Studies_ 25(4), pp.
+  645–663. Its tables are Shanghai wholesale prices 1949–57 (official index, 1949 = 100: 411.96 in 1950, 545.01 in 1951) and a cost-of-living ratio for 1952 and 1957 only. It has no consumer prices for 1942–50, which R-019 had
+  hoped for; Chou's _The Chinese Inflation, 1937–1949_ (Columbia University Press, 1963) is the lead for those years.
 
 ### Chinese cash, 960–1912 (2026-12-12, R-043)
 

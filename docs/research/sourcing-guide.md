@@ -147,7 +147,11 @@ cite: wiki('Kyrgyz som', 'replacing the Russian ruble … at a rate of 1 som = R
   printed page `n` is PDF page `n + offset`, and point `url` at the publisher's page or DOI.
   `pnpm data:citations` reads each PDF once into `.cache/books/` (`pdf_text.py`, PyMuPDF; pages
   without a text layer, or with one that extracts as gibberish, are read with Tesseract), then checks the quote is on the cited page or runs
-  on to the next. It says which page a quote is really on. Words broken over a line ("hyper-
+  on to the next. Tesseract reads only the quoted pages and the page after each, when every citation of the book
+  gives its page, so a long scan without a text layer takes seconds; a quote on the wrong page of such a scan is then
+  reported as not found. A long OCR run prints its progress every 25 pages and saves them as it goes
+  (`.cache/books/<id>.json.partial`), so a run that is stopped resumes where it left off. Otherwise it says which page
+  a quote is really on. Words broken over a line ("hyper-
   inflation") and ligatures are joined; a quote broken by a running head over a page turn is cited
   as two quotes. A book whose PDF isn't held where the check runs is reported, not skipped: hand
   its check to whoever has the PDF. Needs PyMuPDF (`PDF_PYTHON`, default

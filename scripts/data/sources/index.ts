@@ -1733,21 +1733,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://mabel.wwu.edu/do/95cab2cf-37dd-4763-be6d-40db0734a9ee'
 		}
 	},
-	'tgy-1960': {
-		id: 'tgy-1960',
-		name: 'State Statistical Bureau, Ten Great Years (1960): commodity price index numbers, pp. 122–123',
-		url: 'https://mabel.wwu.edu/do/3a80e827-09b3-4306-9db9-a639492269c6',
-		license:
-			'© Center for East Asian Studies, Western Washington University (1974 reprint), free PDF from its repository; figures cited as facts, with short quotes',
+	'nbs-compendium': {
+		id: 'nbs-compendium',
+		name: 'National Bureau of Statistics, China Compendium of Statistics 1949–2008 (2010): fixed-base price indices, p. 24',
+		url: 'https://openlibrary.org/works/OL23455322W',
+		license: 'Official statistics; figures cited as facts',
 		ref: {
 			type: 'book',
-			author: 'State Statistical Bureau',
-			date: '1960',
-			title:
-				'Ten Great Years: Statistics of the Economic and Cultural Achievements of the People’s Republic of China',
-			detail: 'Commodity price index numbers (I) and (II), p. 122; reprinted 1974',
-			publisher: 'Foreign Languages Press',
-			url: 'https://mabel.wwu.edu/do/3a80e827-09b3-4306-9db9-a639492269c6'
+			author: 'National Bureau of Statistics of China',
+			date: '2010',
+			title: 'China Compendium of Statistics 1949–2008',
+			detail: 'Table 1-22, Fixed-base Price Indices, p. 24',
+			publisher: 'China Statistics Press',
+			url: 'https://openlibrary.org/works/OL23455322W'
 		}
 	},
 	'dgbas-cpi': {

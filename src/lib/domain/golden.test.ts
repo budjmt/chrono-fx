@@ -1703,13 +1703,16 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(100, 'X-CNL', 1798, 'X-CNT', 1860).ok).toBe(false);
 	});
 
-	it('moves China’s prices through 1951–58 by Ten Great Years, and not across its gaps (R-019)', () => {
-		// Retail prices 106.3 in 1956 and 108.3 in 1958, 1952 = 100.
-		const r = run(100, 'CNY', 1956, 'CNY', 1958);
-		near(amount(r), (100 * 108.3) / 106.3, 1e-6);
-		expect(r).toMatchObject({ tier: 'B' });
-		// Nothing for 1942–50 or 1959–61 links the run to the years either side.
-		expect(run(100, 'CNY', 1958, 'CNY', 1965).ok).toBe(false);
+	it('moves China’s prices from 1950 by the official consumer price index, and not across 1942–49 (R-019)', () => {
+		// The Compendium's index: 125.2 in 1958, 149.6 in 1961, 139.0 in 1965 (1950 = 100).
+		const r = run(100, 'CNY', 1958, 'CNY', 1965);
+		near(amount(r), (100 * 139.0) / 125.2, 1e-5);
+		expect(r).toMatchObject({ tier: 'A' });
+		near(amount(run(100, 'CNY', 1961, 'CNY', 1964)), (100 * 140.7) / 149.6, 1e-5);
+		// Joined to BIS at 1978: one run from 1950 to today.
+		expect(run(100, 'CNY', 1950, 'CNY', 2000).ok).toBe(true);
+		// Nothing for 1942–49 links it to the years before.
+		expect(run(100, 'CNY', 1950, 'X-CNU', 1936).ok).toBe(false);
 	});
 
 	it('values Han and Tang cash by the gold a catty of it fetched, from Peng (R-043)', () => {

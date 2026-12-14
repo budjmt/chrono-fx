@@ -655,6 +655,15 @@ export const BOOKS = {
 		file: '.cache/books/PengXinwei_A_MonetaryHistoryofChinacomplete.pdf',
 		offset: 51
 	},
+	// A scan without a text layer, read by OCR. Printed page p is PDF page p + 62.
+	'china-compendium': {
+		citation:
+			'National Bureau of Statistics of China, Department of Comprehensive Statistics (2010). China Compendium of Statistics 1949–2008 (Xin Zhongguo liushi nian tongji ziliao huibian). China Statistics Press',
+		url: 'https://openlibrary.org/works/OL23455322W',
+		file: '.cache/books/china-compendium-2010.pdf',
+		offset: 62,
+		ocrPages: [24]
+	},
 	// The 1974 reprint, on Western Washington University's repository. Printed page p is PDF page p + 17.
 	'ten-great-years': {
 		citation:
@@ -1202,12 +1211,27 @@ export function readBooks(cites: Citation[]): void {
 		const out = bookFile(id);
 		// PDF pages (1-based) to read by OCR; the cache is stale if they changed.
 		const forced = (book.ocrPages ?? []).map((p) => p + (book.offset ?? 0));
+		// The only pages OCR may read: each quoted page and the next (a quote can run over), when
+		// every citation of the book gives its page. A long scan without a text layer is then read
+		// in seconds rather than an hour; a quote cited on the wrong page is reported as not found
+		// rather than found elsewhere.
+		const ofBook = cites.filter((c) => c.book === id);
+		const only =
+			book.offset !== undefined && ofBook.every((c) => c.page !== undefined)
+				? [
+						...new Set(ofBook.flatMap((c) => [c.page! + book.offset!, c.page! + book.offset! + 1]))
+					].sort((a, b) => a - b)
+				: undefined;
+		const cached = existsSync(out)
+			? (JSON.parse(readFileSync(out, 'utf8')) as { forced?: number[]; only?: number[] | null })
+			: undefined;
+		// Fresh if read since the PDF changed, with the same forced pages, and every page now
+		// needed was open to OCR then (a cache without a limit had every page open).
 		const fresh =
-			existsSync(out) &&
+			cached !== undefined &&
 			statSync(out).mtimeMs >= statSync(pdf).mtimeMs &&
-			JSON.stringify(
-				(JSON.parse(readFileSync(out, 'utf8')) as { forced?: number[] }).forced ?? []
-			) === JSON.stringify(forced);
+			JSON.stringify(cached.forced ?? []) === JSON.stringify(forced) &&
+			(!cached.only || ((only ?? []).every((p) => cached.only!.includes(p)) && only !== undefined));
 		if (fresh) continue;
 		console.log(`  ↓ ${id} (reading ${book.file})`);
 		if (!existsSync(PDF_PYTHON))
@@ -1221,7 +1245,8 @@ export function readBooks(cites: Citation[]): void {
 				resolve(root, 'scripts/data/pdf_text.py'),
 				pdf,
 				out,
-				...(forced.length ? ['--ocr-pages', forced.join(',')] : [])
+				...(forced.length ? ['--ocr-pages', forced.join(',')] : []),
+				...(only ? ['--ocr-only', only.join(',')] : [])
 			],
 			{ stdio: ['ignore', 'inherit', 'inherit'] }
 		);

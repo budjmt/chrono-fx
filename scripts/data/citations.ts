@@ -30,7 +30,7 @@ import { UN_FILLS } from './sources/un-ama.js';
 import { REINHART_FX_CITES } from './sources/reinhart-fx.js';
 import { SPAIN_WEIGHTED_CITES } from './sources/spain.js';
 import { ISRAEL_FORMAL_CITES } from './sources/israel.js';
-import { TGY_CITES } from './sources/ten-great-years.js';
+import { CC_CITES } from './sources/china-compendium.js';
 import { RICE_CITES } from './sources/price-of-rice.js';
 import { FIFE_CITES } from './sources/scots-fiars.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
@@ -140,7 +140,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...REINHART_FX_CITES(),
 		...SPAIN_WEIGHTED_CITES,
 		...ISRAEL_FORMAL_CITES,
-		...TGY_CITES,
+		...CC_CITES,
 		...RICE_CITES,
 		...FIFE_CITES,
 		...POLAND_FX_CITES,

@@ -114,7 +114,7 @@ import {
 import { citeText } from './cite.js';
 import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js';
 import { ISTAT_FILL, ISTAT_FOI, ISTAT_NOTE } from './sources/istat.js';
-import { TGY_NOTE, TGY_RETAIL } from './sources/ten-great-years.js';
+import { CC_CPI, CC_JOIN, CC_NOTE } from './sources/china-compendium.js';
 import { hanyangRice, riceNote } from './sources/price-of-rice.js';
 import { BRITAIN_FOR_SCOTLAND, fifeBear, fifeNote, FIFE_RUNS } from './sources/scots-fiars.js';
 import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
@@ -198,7 +198,7 @@ const SHORT: Record<string, string> = {
 	'pwt-xr': 'the Penn World Table',
 	'dgbas-cpi': 'Taiwan’s statistics office',
 	'istat-foi': 'Istat',
-	'tgy-1960': 'Ten Great Years',
+	'nbs-compendium': 'the China Compendium of Statistics',
 	'cheung-2008': 'Cheung',
 	'gibson-smout-fiars': 'Gibson and Smout',
 	'gi-irp': 'Gibraltar’s statistics office',
@@ -2352,6 +2352,19 @@ async function main() {
 			}
 		}
 		for (const y of [...base.keys()]) if (noPrices(e, y)) base.delete(y);
+		// China 1950–77: the official consumer price index, joined to BIS at 1978 (R-019). Clio's
+		// figures for 1962–77 are replaced; 1942–49 stays blank, so 1950 starts a run of its own.
+		if (e === 'CN') {
+			const join = base.get(CC_JOIN)!.value / CC_CPI[CC_JOIN]!;
+			for (const [y, index] of Object.entries(CC_CPI))
+				if (Number(y) < CC_JOIN)
+					base.set(Number(y), {
+						value: index * join,
+						source: 'nbs-compendium',
+						tier: 'A',
+						note: CC_NOTE
+					});
+		}
 		repairCpi(e, base);
 		doubtCpi(e, base);
 		joinRuns(e, base);
@@ -2367,11 +2380,7 @@ async function main() {
 					note: ISTAT_NOTE
 				});
 		}
-		// China 1951–58, between Clio's runs (to 1941, and from 1962): a run of its own (R-024).
 		if (e === 'CN') {
-			for (const [y, value] of Object.entries(TGY_RETAIL))
-				base.set(Number(y), { value, source: 'tgy-1960', tier: 'B', note: TGY_NOTE });
-			splits.push(Math.min(...[...base.keys()].filter((y) => y > 1958)));
 			// 1739–98, rice in Hanyang in silver, for the Qing tael: a run of its own (R-024).
 			for (const { year, value, filled } of hanyangRice())
 				base.set(year, {
