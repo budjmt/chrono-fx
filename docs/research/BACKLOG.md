@@ -2325,6 +2325,9 @@ P3 · Suited to: Codex or Deep Research (sources may need a library) · Origin: 
   (refuses scripts; a browser search found members' figures only); the Internet Archive (the 1962 report and the
   2009 one; the 1999 report is a lending copy only); GOV.UK (reports for 2009–13 only); the 2013 impact assessment
   (current rates only). Peers' answers were not searched.
+- **Found 2026-12-14 (Claude Code, integrated):** House of Commons Library Research Papers 95/7 (£145.09 for a 39-hour
+  week, January 1995) and 97/133 (£4.12 an hour from 1 June 1997), C. Still open: 1985–1994, 1996, 1962–63 and
+  1966–68. The Library's other papers searched (SN06897, RP99/18, SN03339) give no rate.
 - **Acceptance:** S1, S2, S3; each rate quoted with its page or column, and the week's hours.
 
 <a id="r-085"></a>
