@@ -1110,6 +1110,21 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   Farm wages stand for unskilled work, as building labourers' wages are known only for towns in this book (London 2s
   2d a day about 1778, p. 82).
 
+### English day wages, 1894–1913 (2026-12-14, R-034)
+
+- **Used:** the Board of Trade's _Seventeenth Abstract of Labour Statistics of the United Kingdom_ (HMSO, 1916; the
+  University of Southampton's scan on the Internet Archive), source `bot-agricultural-wages` (Crown copyright
+  expired; the scan is CC BY-NC-ND 3.0; figures cited as facts). P. 67, "Index numbers of wages and earnings of
+  agricultural labourers, 1880–1913", column "England and Wales: weekly rates of cash wages of ordinary labourers
+  (156 farms)", 1900 = 100, end of year; 1913 from 135 farms. Read from the page image.
+- **Figures:** 92.6 (1894) … 100 (1900) … 103.2 (1911), 104.9 (1912), 109.0 (1913).
+- **Rule (derived):** a week is Bowley's 13s 4d of 1892–93 times the index over its 1892–93 mean (93.45); a day is a
+  sixth: 26.4d in 1894, 28.5d in 1900, 31.1d in 1913. One `X-XWG` point a year, C. Where the two overlap they
+  differ: from 1880 to 1892–93 the index rises 1%, Bowley's averages fall 3%, so the level is good to a few per
+  cent. "In days of work" is offered before 1914 (spec D14). Not found: the Department of Employment's _British
+  Labour Statistics: Historical Abstract 1886–1968_ (1971), which would carry it on, is only a lending copy on the
+  Internet Archive.
+
 ### Older currencies, and sources for them (2026-12-04)
 
 56 currencies that the ISO codes and CLDR leave out (`scripts/data/older-currencies.ts`), from the Prussian thaler and the Ottoman lira to

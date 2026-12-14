@@ -1074,6 +1074,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/wagesinunitedkin00bowl'
 		}
 	},
+	'bot-agricultural-wages': {
+		id: 'bot-agricultural-wages',
+		name: 'Board of Trade, Seventeenth Abstract of Labour Statistics (index of farm labourers’ weekly cash wages, England and Wales, 1880–1913)',
+		url: 'https://archive.org/details/op1256333-1001',
+		license:
+			'Crown copyright expired (HMSO, 1916); the University of Southampton’s scan is CC BY-NC-ND 3.0; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Board of Trade (Labour Department)',
+			date: '1916',
+			title: 'Seventeenth Abstract of Labour Statistics of the United Kingdom',
+			detail:
+				'Index numbers of wages and earnings of agricultural labourers, 1880–1913, p. 67, column "England and Wales, weekly rates of cash wages of ordinary labourers (156 farms)"',
+			publisher: 'HMSO',
+			url: 'https://archive.org/details/op1256333-1001'
+		}
+	},
 	'wiki-aureus': {
 		id: 'wiki-aureus',
 		name: 'Wikipedia — Aureus (Rome’s gold for silver at 1:12; the aureus at 25 denarii)',

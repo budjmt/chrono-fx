@@ -372,6 +372,12 @@ export const CONTEXT: Record<
 		context:
 			'A labourer’s day in England, 1795–1893: A. L. Bowley’s general average of farm labourers’ ordinary weekly wages across England’s counties, at the dates of the official inquiries (1795, 1824, 1833, 1837, 1851, 1860, 1867–71, 1879–81, 1892–93), without perquisites or harvest money. A sixth of the week is a day: 18 pence in 1795, 19 in 1851, 27 by 1880. Between the dates the value is interpolated, rated E.'
 	},
+	'bot-agricultural-wages': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A labourer’s day in England, 1894–1913: the Board of Trade’s yearly index of ordinary farm labourers’ weekly cash wages in England and Wales, from the same 156 farms each year, carrying Bowley’s 13s 4d of 1892–93 forward: about 26 pence a day in the 1890s, 29 by 1913. The chaining is derived; the index and Bowley’s averages differ by a few per cent where they overlap.'
+	},
 	'wiki-aureus': {
 		group: 'fx',
 		tier: 'D',
@@ -430,7 +436,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money of 1893 or earlier.'
+			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money of 1913 or earlier.'
 	},
 	'wiki-denarius': {
 		group: 'fx',

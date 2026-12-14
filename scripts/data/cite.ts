@@ -977,6 +977,15 @@ export const BOOKS = {
 		file: '.cache/books/bowley-1900.pdf',
 		offset: 14
 	},
+	// The Board of Trade's 17th Abstract of Labour Statistics (HMSO, 1916; the University of
+	// Southampton's scan). Printed p. 67 is PDF p. 91.
+	'bot-abstract-1916': {
+		citation:
+			'Board of Trade (1916). Seventeenth Abstract of Labour Statistics of the United Kingdom (Cd. 8131). London: HMSO',
+		url: 'https://archive.org/details/op1256333-1001',
+		file: '.cache/books/bot-abstract-1916.pdf',
+		offset: 24
+	},
 	'rogers-1902': {
 		citation:
 			'Rogers, J. E. T. (1902). A History of Agriculture and Prices in England, vol. VII, 1703–1793, part I. Oxford: Clarendon Press',

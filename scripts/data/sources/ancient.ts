@@ -2322,7 +2322,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				serjeantWage(),
 				statuteWage(),
 				...rogersWages(),
-				...bowleyWages()
+				...bowleyWages(),
+				...boardOfTradeWages()
 			]
 		},
 		{ id: 'X-XBL', hub: 'XAG', reach: REACH, anchors: await babylonBarley() }
@@ -3021,6 +3022,58 @@ const bowleyWages = (): AncientAnchor[] =>
 			tier: 'C',
 			source: 'bowley-agricultural-wages',
 			note: `A labourer’s day in England, ${when}: ${s}s ${d}d a week, Bowley’s general average of farm labourers’ weekly wages across the counties; a sixth of it, ${(week / 6).toFixed(2)} pence, is a day (${(1440 / week).toFixed(1)} days for a pound). ${BOWLEY_CITES.map(citeText).join(' ')}`,
+			hub: 'GBP'
+		};
+	});
+const BOT_1916_CITES = [
+	book('bot-abstract-1916', 67, 'INDEX NUMBERS OF WAGES AND EARNINGS'),
+	book(
+		'bot-abstract-1916',
+		67,
+		'the percentages are based on the rates of cash wages for an ordinary full week'
+	)
+];
+/**
+ * The Board of Trade's index of ordinary farm labourers' weekly cash wages in England and Wales
+ * (1900 = 100, end of year, 156 farms; 1913 135 farms), 1894–1913, read from the page image
+ * (17th Abstract, p. 67). Chained to Bowley's 13s 4d of 1892–93 at the index's mean for those
+ * years, 93.45: derived. From 1880 to 1892–93 the index rises 1% where Bowley's averages fall 3%,
+ * so the level is good to a few per cent.
+ */
+const BOT_FARM_INDEX: [number, number][] = [
+	[1894, 92.6],
+	[1895, 92.8],
+	[1896, 93.1],
+	[1897, 93.9],
+	[1898, 95.7],
+	[1899, 97.1],
+	[1900, 100],
+	[1901, 100.7],
+	[1902, 101.1],
+	[1903, 101.2],
+	[1904, 101.4],
+	[1905, 101.7],
+	[1906, 102],
+	[1907, 102],
+	[1908, 102.4],
+	[1909, 102.6],
+	[1910, 103.1],
+	[1911, 103.2],
+	[1912, 104.9],
+	[1913, 109]
+];
+const BOT_BASE_WEEK = 160; // Bowley's 1892–93, 13s 4d
+const BOT_BASE_INDEX = (93.8 + 93.1) / 2;
+const boardOfTradeWages = (): AncientAnchor[] =>
+	BOT_FARM_INDEX.map(([year, index]): AncientAnchor => {
+		const week = (BOT_BASE_WEEK * index) / BOT_BASE_INDEX;
+		return {
+			year,
+			span: 0,
+			value: 1440 / week,
+			tier: 'C',
+			source: 'bot-agricultural-wages',
+			note: `A labourer’s day in England, ${year}: about ${(week / 6).toFixed(1)} pence (${(1440 / week).toFixed(1)} days for a pound), a sixth of a farm labourer’s week of about ${Math.floor(Math.round(week) / 12)}s ${Math.round(week) % 12}d: Bowley’s 13s 4d of 1892–93 carried forward by the Board of Trade’s index of ordinary labourers’ weekly cash wages in England and Wales (${index} in ${year}, 1900 = 100). ${BOT_1916_CITES.map(citeText).join(' ')}`,
 			hub: 'GBP'
 		};
 	});
@@ -4515,6 +4568,7 @@ export const ANCIENT_CITES = [
 	...ROGERS_V_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1583–1702 (Rogers)', cite })),
 	...ROGERS_VII_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1703–1793 (Rogers)', cite })),
 	...BOWLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1795–1893 (Bowley)', cite })),
+	...BOT_1916_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1894–1913 (Board of Trade)', cite })),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 800–1070 (Byzantium)', cite })),
 	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 550–1092 (Byzantium)', cite })),

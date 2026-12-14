@@ -2511,7 +2511,7 @@ describe('golden: a labourer’s day in England, 1342–1350 (M5)', () => {
 	});
 });
 
-describe('golden: a labourer’s day in England, 1401–1893 (R-034, R-083, Rogers, Bowley)', () => {
+describe('golden: a labourer’s day in England, 1401–1913 (R-034, R-083)', () => {
 	const days = (year: number) => amount(run(1, 'GBP', year, 'X-XWG', year, 'cti'));
 
 	it('is a mason’s labourer’s 3¾ to 4¼ pence in the fifteenth century (C)', () => {
@@ -2561,7 +2561,14 @@ describe('golden: a labourer’s day in England, 1401–1893 (R-034, R-083, Roge
 		// Between the inquiries, and from Rogers' 1793 to 1795: interpolated, E.
 		expect(run(1, 'GBP', 1794, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
 		expect(run(1, 'GBP', 1845, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
-		expect(run(1, 'GBP', 1894, 'X-XWG', 1894, 'cti').ok).toBe(false);
+	});
+
+	it('follows the Board of Trade’s farm-wage index from 1894 to 1913, chained to Bowley (C)', () => {
+		const base = (93.8 + 93.1) / 2;
+		near(days(1900), 1440 / ((160 * 100) / base), 1e-5);
+		near(days(1913), 1440 / ((160 * 109) / base), 1e-5);
+		expect(run(1, 'GBP', 1905, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'GBP', 1914, 'X-XWG', 1914, 'cti').ok).toBe(false);
 	});
 
 	it('is joined to the statute’s 1½ pence only by interpolation, rated E', () => {

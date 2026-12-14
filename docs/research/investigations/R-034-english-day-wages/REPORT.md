@@ -135,3 +135,13 @@ perquisites are left out (p. 27).
 Young's 1767–70 average, 14½d a day, matches the 14d derived from Rogers vol. VII for 1763–1772, a check on R-083.
 Integrated as `X-XWG` points, C, interpolated between (E); "in days of work" offered before 1894. Still open: 1894–2009
 (Bowley's later work and the Board of Trade's), and 1351–1400.
+
+## 2026-12-14 · The Board of Trade's index, 1894–1913 (Claude Code)
+
+The _Seventeenth Abstract of Labour Statistics_ (HMSO, 1916), p. 67, gives yearly index numbers (1900 = 100) of the
+weekly cash wages of ordinary farm labourers in England and Wales, from the same 156 farms (1913: 135), 1880–1913,
+"based on the rates of cash wages for an ordinary full week". Read from the page image. Chained to Bowley's 1892–93
+average (13s 4d) at the index's 1892–93 mean of 93.45, they give a day of 26.4d in 1894, 28.5d in 1900, 29.9d in
+1912 and 31.1d in 1913 (derived). Check on the overlap: 1880 92.6 to 1892–93 93.45 (+1%) against Bowley's 13s 9d to
+13s 4d (−3%); the farms are fixed, Bowley's counties' averages are not, so the level carries a few per cent of
+uncertainty and the points stay C.
