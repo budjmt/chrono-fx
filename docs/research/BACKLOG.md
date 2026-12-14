@@ -1970,8 +1970,12 @@ P2 · Suited to: Codex · Origin: R-071 (the user's question of 2026-12-10)
   - **Athenian chalkoi, 2026-12-11:** 8 to the obol, so 48 to the drachma (Wikipedia, "Obol (coin)": "In Classical
     Athens … Each obol was divisible into eight coppers"; "In some other cities the obol was instead divided into
     twelve chalci"). The drachma's entry is Athens's, so it takes 8; cited with "Ancient drachma".
-  - **Still open:** Prussia proper before 1821 (3 Polish gulden of 30 groschen), and the Austrian gulden's
-    effective date (the article gives 1857).
+  - **Done 2026-12-14 (Claude Code):** Prussia proper before 1821, as named multiples of the Prussian thaler
+    (one currency cannot have two sub-unit systems at once): the Polish gulden, a third of a thaler, and the
+    schilling, a ninetieth, to 1820, B ("Prussian thaler": "3 Polish Gulden … each of 30 Groschen … or 90
+    Schilling"). Brandenburg's 24 groschen stay the thaler's sub-units. The Austrian gulden: 60 kreuzer to 1857,
+    100 from 1858, now also cited to German Wikipedia ("Österreichischer Gulden", Internet Archive copy: "Er wurde
+    1858 … eingeführt"); the English article's 1857 is the year of the Vienna treaty.
 
 <a id="r-075"></a>
 

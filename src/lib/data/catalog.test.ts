@@ -240,6 +240,10 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XLT', 'écu', 1715)?.value).toBeCloseTo(3.625);
 		expect(at('X-XLT', 'écu', 1720)).toMatchObject({ value: 7.5, tier: 'D' });
 		expect(at('X-XLT', 'écu', 1722)).toMatchObject({ value: 7.5, tier: 'B' });
+		// Prussia proper before 1821: 3 Polish gulden or 90 schilling to the thaler (R-074).
+		expect(at('X-DET', 'Polish gulden', 1800)).toMatchObject({ value: 1 / 3, tier: 'B' });
+		expect(at('X-DET', 'schilling', 1800)?.value).toBeCloseTo(1 / 90);
+		expect(at('X-DET', 'Polish gulden', 1830)).toBeUndefined();
 		// The pistole, about 10 livres while the louis d'or was (R-075).
 		expect(at('X-XLT', 'pistole', 1660)).toMatchObject({ value: 10, tier: 'D' });
 		expect(at('X-XLT', 'pistole', 1700)).toBeUndefined();

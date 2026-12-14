@@ -263,6 +263,10 @@ const CONTO: CuratedMultiple = {
 		)
 	)
 };
+const PRUSSIA_PROPER = wiki(
+	'Prussian thaler',
+	'In Prussia proper, it was subdivided into 3 Polish Gulden = FL = Zloty , each of 30 Groschen (each Groschen = 18 Pfennige) or 90 Schilling.'
+);
 export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 	GBP: [
 		guinea,
@@ -298,6 +302,38 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 	],
 	// The livre tournois: what its gold and silver coins were cried at, edict by edict. Shaw gives
 	// the issue values of each recoinage; the years between edicts take the last one.
+	// Prussia proper's reckoning before 1821, beside Brandenburg's 24 groschen (the thaler's
+	// sub-units): 3 Polish gulden of 30 groschen, or 90 schilling (R-074).
+	'X-DET': [
+		{
+			name: 'Polish gulden',
+			plural: 'Polish gulden',
+			also: ['polnische gulden', 'polnischer gulden', 'floren', 'złoty', 'zloty'],
+			values: [
+				{
+					to: 1820,
+					value: 1 / 3,
+					tier: 'B',
+					basis: 'a third of a thaler in Prussia proper, to 1820',
+					cite: PRUSSIA_PROPER
+				}
+			]
+		},
+		{
+			name: 'schilling',
+			plural: 'schilling',
+			also: ['schillinge'],
+			values: [
+				{
+					to: 1820,
+					value: 1 / 90,
+					tier: 'B',
+					basis: 'a ninetieth of a thaler in Prussia proper, to 1820',
+					cite: PRUSSIA_PROPER
+				}
+			]
+		}
+	],
 	'X-XLT': [
 		{
 			name: 'louis d’or',

@@ -202,6 +202,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		html: true
 	},
 	// The écu's value from 1689 (R-073).
+	// The decimal Austrian gulden's first year, 1858 (R-074); read from the Internet Archive's copy.
+	'dewiki-gulden': {
+		citation: 'Wikipedia (Deutsch), „Österreichischer Gulden“ (Internet Archive copy, 2025-11-13)',
+		url: 'https://de.wikipedia.org/wiki/%C3%96sterreichischer_Gulden',
+		text: 'https://web.archive.org/web/20251113021133id_/https://de.wikipedia.org/wiki/%C3%96sterreichischer_Gulden',
+		html: true
+	},
 	'frwiki-ecu': {
 		citation: 'Wikipedia (Français), « Écu (monnaie) »',
 		url: 'https://fr.wikipedia.org/wiki/%C3%89cu_(monnaie)',

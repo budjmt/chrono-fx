@@ -877,6 +877,8 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 			'The para also continued to be used, with 40 para = 1 piastre.'
 		])
 	},
+	// To 1857: decimalised by the Vienna coinage treaty of 1857, the new gulden of 100 kreuzer
+	// "introduced in 1858" (German Wikipedia), its coins dated from 1858 (R-074).
 	'X-AHG': {
 		until: 1857,
 		system: {
@@ -888,10 +890,16 @@ export const PRE_DECIMAL: Record<string, PreDecimalPeriod | PreDecimalPeriod[]> 
 			prefixes: ['fl.', 'fl', 'f.']
 		},
 		subdivision: '1 gulden = 60 kreuzer = 240 pfennig',
-		cite: wiki('Austro-Hungarian gulden', [
-			'The gulden was subdivided in 60 kreuzer, each of 4 pfennig or 8 heller.',
-			'The currency was decimalized in 1857, using the same names for the unit and subunit.'
-		])
+		cite: [
+			wiki('Austro-Hungarian gulden', [
+				'The gulden was subdivided in 60 kreuzer, each of 4 pfennig or 8 heller.',
+				'The currency was decimalized in 1857, using the same names for the unit and subunit.'
+			]),
+			doc(
+				'dewiki-gulden',
+				'Er wurde 1858 aufgrund des Wiener Münzvertrages statt des Talers eingeführt'
+			)
+		]
 	},
 	NLG: {
 		until: 1816,
@@ -1478,7 +1486,7 @@ export interface CuratedPicture {
  * that allows non-commercial use (D13), for a currency that Commons has nothing usable for. A `CURRENCY_IMAGES` or `GALLERY_IMAGES` entry
  * names it by its key here as `file`. The build downloads `image`, checks `license` as it checks a
  * Commons file's, renders the icon from it (whole, for a no-derivatives license) and writes a copy
- * for the gallery to src/lib/assets/pictures. Each is listed, its licence too, in
+ * for the gallery to static/pictures. Each is listed, its licence too, in
  * scripts/pictures/README.md.
  */
 export interface OutsideFile {
