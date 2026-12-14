@@ -241,6 +241,29 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
+		id: 'X-RUM',
+		name: 'Muscovite ruble',
+		aliases: [
+			'rouble',
+			'Muscovy',
+			'Tsardom of Russia',
+			'Russian ruble',
+			'kopek',
+			'kopeck',
+			'denga',
+			'Russia'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// From Elena Glinskaya's reform (1535) to Peter's coinage of 1704.
+		validFrom: 1535,
+		validTo: 1703,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Russian ruble'
+	},
+	{
 		id: 'X-XPD',
 		name: 'Persian daric',
 		aliases: [
@@ -4887,6 +4910,88 @@ const DARIC_CITES = [
 	)
 ];
 const DARIC_RATIO = (20 * 5.5) / 8.4;
+/**
+ * The Muscovite ruble of account, 1535–1703 (R-024, 2026-12-14): 100 silver kopeks, valued by the
+ * kopek's weight in Russian Wikipedia ("Проволочные монеты", "Копейка"), at the 960 fineness the
+ * mints refined to until 1626. After 1626 the silver was no longer refined and its fineness is not
+ * given, so 960 is an upper bound and the tier D.
+ */
+const WIRE = (quote: string | string[]) => doc('ruwiki-provolochnye', quote);
+const KOPEK_HUNDRED = doc('ruwiki-glinskaya', '100 новгородок составляли 1 рубль');
+const KOPEK_FINE = 0.96;
+const MUSCOVY_STANDARDS: Standard[] = [
+	{
+		years: [1535, 1605],
+		grams: 100 * 0.68 * KOPEK_FINE,
+		tier: 'C',
+		how: 'A hundred kopeks of 0.68 g (the Novgorod denga of the 1535 reform, double the Moscow denga’s 0.34 g) at 960 fine: 65.28 g of silver to the ruble (derived).',
+		cites: [
+			WIRE([
+				'московская денга с изображением всадника с саблей и весом в 0,34 г и новгородская денга удвоенного веса',
+				'серебра 960-й пробы'
+			]),
+			doc('ruwiki-kopeika', 'Первоначальный вес серебряной копейки составлял 0,68 г.'),
+			KOPEK_HUNDRED
+		],
+		source: 'ruwiki-kopek'
+	},
+	{
+		years: [1613, 1625],
+		grams: 100 * 0.47 * KOPEK_FINE,
+		tier: 'C',
+		how: 'The Time of Troubles cut the kopek from 0.68 g to 0.47 g, a standard Michael kept from 1613; at 960 fine, 45.12 g to the ruble (derived). 1606–1612, when the weight fell step by step, are interpolated.',
+		cites: [
+			WIRE([
+				'вес чеканившихся копеек последовательно уменьшался с 0,68 до 0,47 г',
+				'но оставил облегчённую монетную стопу'
+			]),
+			KOPEK_HUNDRED
+		],
+		source: 'ruwiki-kopek'
+	},
+	{
+		years: [1626, 1680],
+		grams: 100 * 0.47 * KOPEK_FINE,
+		tier: 'D',
+		how: 'The same 0.47 g kopek, but from 1626 the mints stopped refining the silver, so its fineness varied with the metal they had: 45.12 g is an upper bound (derived). The copper kopeks of 1654–63 are left out; they were withdrawn at 100 to one silver kopek.',
+		cites: [
+			WIRE([
+				'теперь на монетных дворах перестали выжигать примеси из серебра',
+				'монеты обменены на серебряные по курсу 100:1'
+			])
+		],
+		source: 'ruwiki-kopek'
+	},
+	{
+		years: [1681, 1695],
+		grams: 100 * 0.42 * KOPEK_FINE,
+		low: 100 * 0.39 * KOPEK_FINE,
+		high: 100 * 0.48 * KOPEK_FINE,
+		tier: 'D',
+		how: 'The 1681 standard of 0.42 g (coins weighed 0.39–0.41 g), at most 960 fine: 40.32 g to the ruble (derived). The article “Копейка” gives 0.48 g until 1696, which sets the top of the range.',
+		cites: [
+			WIRE([
+				'Нормативный вес копейки декларируется в 0,42 грамма',
+				'реальный же вес монет был ещё меньше: 0,39-0,41 г'
+			]),
+			doc('ruwiki-kopeika', 'Вес серебряной копейки до 1696 года составлял 0,48 г.')
+		],
+		source: 'ruwiki-kopek'
+	},
+	{
+		years: [1696, 1703],
+		grams: 100 * 0.28 * KOPEK_FINE,
+		tier: 'D',
+		how: 'The kopek’s actual weight had fallen to 0.28 g, with its fineness lowered too: 26.88 g to the ruble at 960 fine is an upper bound (derived).',
+		cites: [
+			WIRE(
+				'фактический вес проволочных копеек падает до 0,28 г, одновременно снижается и проба металла'
+			),
+			doc('ruwiki-kopeika', 'С 1696 года её вес был уменьшен и уже составлял 0,28 г.')
+		],
+		source: 'ruwiki-kopek'
+	}
+];
 /** The daric itself (R-024, 2026-12-14): 8.4 g at 95.83% gold, from about 500 BCE to 330 BCE. */
 const DARIC_GOLD = wiki('Daric', [
 	'Darius I (521–486 BC) introduced a new thick gold coin which had a standard weight of 8.4 grams',
@@ -5097,6 +5202,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XMS', hub: 'XAU', reach: REACH, anchors: anchorsOf(MEROVINGIAN_STANDARDS) },
 	{ id: 'X-XUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(UMAYYAD_STANDARDS) },
 	{ id: 'X-XPD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DARIC_STANDARDS) },
+	{ id: 'X-RUM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUSCOVY_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
@@ -5268,6 +5374,7 @@ export const ANCIENT_CITES = [
 		...MEROVINGIAN_STANDARDS,
 		...UMAYYAD_STANDARDS,
 		...DARIC_STANDARDS,
+		...MUSCOVY_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,

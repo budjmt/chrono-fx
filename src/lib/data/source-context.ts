@@ -366,6 +366,12 @@ export const CONTEXT: Record<
 		context:
 			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
 	},
+	'ruwiki-kopek': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Muscovite ruble of 100 silver kopeks, 1535–1703, by the kopek’s weight: 0.68 g from the 1535 reform, 0.47 g after the Time of Troubles, 0.42 g from 1681 and about 0.28 g by 1696, at 960 fine until 1626 (C) and of unstated fineness after (D, an upper bound).'
+	},
 	'wiki-sasanian-coinage': {
 		group: 'fx',
 		tier: 'D',

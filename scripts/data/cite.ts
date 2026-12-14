@@ -269,6 +269,25 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ja.wikipedia.org/w/index.php?title=%E4%B8%81%E9%8A%80&action=render',
 		html: true
 	},
+	// The Muscovite kopek's silver, 1535–1703 (R-024).
+	'ruwiki-provolochnye': {
+		citation: 'Wikipedia (Русский), “Проволочные монеты” (wire coins)',
+		url: 'https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D0%B2%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5_%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D1%8B',
+		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%9F%D1%80%D0%BE%D0%B2%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5_%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D1%8B&action=render',
+		html: true
+	},
+	'ruwiki-kopeika': {
+		citation: 'Wikipedia (Русский), “Копейка”',
+		url: 'https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BF%D0%B5%D0%B9%D0%BA%D0%B0',
+		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%9A%D0%BE%D0%BF%D0%B5%D0%B9%D0%BA%D0%B0&action=render',
+		html: true
+	},
+	'ruwiki-glinskaya': {
+		citation: 'Wikipedia (Русский), “Денежная реформа Елены Глинской”',
+		url: 'https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BD%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F_%D1%80%D0%B5%D1%84%D0%BE%D1%80%D0%BC%D0%B0_%D0%95%D0%BB%D0%B5%D0%BD%D1%8B_%D0%93%D0%BB%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B9',
+		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%94%D0%B5%D0%BD%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F_%D1%80%D0%B5%D1%84%D0%BE%D1%80%D0%BC%D0%B0_%D0%95%D0%BB%D0%B5%D0%BD%D1%8B_%D0%93%D0%BB%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B9&action=render',
+		html: true
+	},
 	// The akçe's first and last years (R-041).
 	'trwiki-akce': {
 		citation: 'Wikipedia (Türkçe), “Akçe”',

@@ -1061,6 +1061,20 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Company’s rupee took the name from 1 September 1835 at 180 grains troy, 165 of them silver (Act XVII of 1835, as quoted in Thurston 1890, p. 66: “the weight of the said rupee shall be 180 grains troy”), a little lighter in silver than the Mughal rupee of 178 grains at about 99% (Haider 2024). “The company would continue to issue coins in the name of the Mughal emperors until 1835.” The app converts the Mughal rupee by its silver, not through this link (R-042).'
 	}),
+	link('X-RUM', 'X-RUE', '1704', 1, 'C', {
+		source: 'ruwiki-kopek',
+		citation: 'Wikipedia (Русский), “Копейка”',
+		url: 'https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BF%D0%B5%D0%B9%D0%BA%D0%B0',
+		ref: {
+			type: 'encyclopedia',
+			title: 'Копейка',
+			container: 'Wikipedia (Russian)',
+			url: 'https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BF%D0%B5%D0%B9%D0%BA%D0%B0',
+			retrieved: '2026-12-14'
+		} satisfies Reference,
+		informational: true,
+		note: 'Peter’s reform kept the ruble of 100 kopeks and struck it as a coin of about 28 g (“То есть вес счётного рубля (28 г) был уравнен с весом европейского талера”); wire kopeks went on circulating beside the new coins until 1717. The app converts the Muscovite ruble by its silver, not through this link (R-024).'
+	}),
 	link('X-PLO', 'X-RUE', '1842', 1 / 0.15, 'B', {
 		...WIKI('Polish złoty', '2026-11-30'),
 		note: 'The rouble became Congress Poland’s only legal tender in 1842, at the złoty’s value since 1815: “pegged the złoty at 15 kopecks (0.15 Imperial roubles, or almost 2.7 g fine silver)”. Złoty coins stayed legal until 1890.'

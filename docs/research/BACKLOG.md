@@ -1339,6 +1339,12 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   centuries" (treasures.kreml.ru, showcase 4), which a search summary says gives the kopek's weight standards from
   1535–38 (0.64 g in 1606–10, 0.60, 0.51 in 1611, down to 0.28 g by 1698–1704); the site returned 504 on
   2026-12-14.
+- 2026-12-14: the Muscovite ruble (`X-RUM`, 1535–1703) added as 100 kopeks by the kopek's weight in Russian Wikipedia
+  ("Проволочные монеты", "Копейка", "Денежная реформа Елены Глинской"): 0.68 g from 1535 and 0.47 g from 1613, at 960
+  fine (C); then the same weight unrefined from 1626, 0.42 g from 1681 and 0.28 g from 1696, with fineness unstated
+  (D, upper bounds). "Копейка" gives 0.48 g until 1696, kept as the top of 1681–95's range. 1606–12 interpolated (E).
+  Linked to the Imperial ruble in 1704, shown only. Still open: a numismatic check (Mel'nikova 1989, or the Kremlin
+  Museums page) and the fineness after 1626.
   <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices
