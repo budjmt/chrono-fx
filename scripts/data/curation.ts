@@ -877,6 +877,23 @@ export const FX_PEGS: {
 						'122 1/2'
 					])
 	})),
+	// R-030: 1893–95, after the war notes were withdrawn at the end of 1892, the peso was coin, so by its
+	// gold again, as for 1859–71. From 1896 the war's notes (gold, then silver) fell by 20–50% within
+	// months (Roldán pp. 173–177), with no yearly series, and from 1899 Cuba had no currency of its own
+	// until 1915: left empty.
+	{
+		id: 'CUP',
+		to: 'GBP',
+		ratio: (7.988052 * 11) / 12 / (1.52160681 * 0.9),
+		years: [1893, 1895],
+		tier: 'C',
+		note: 'The peso by its gold, about 5.35 to the pound, once the war notes had been withdrawn at the end of 1892. Silver coin passed at a discount, on average 95% of gold in 1894 (Roldán, p. 182).',
+		cite: book(
+			'roldan-2004',
+			24,
+			'El peso fuerte, con 1.52160681 gramos de peso y ley de 900 milésimas, era la unidad monetaria.'
+		)
+	},
 	{
 		id: 'X-PAP',
 		to: 'GBP',

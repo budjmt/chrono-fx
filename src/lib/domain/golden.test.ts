@@ -943,7 +943,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// To 1892 by Cuadro VI.1 (p. 118); 1883 has no figure, and 1893 on is open.
 		near(amount(run(1, 'GBP', 1890, 'CUP', 1890)), 5.347 * 3.425, 0.01);
 		expect(at(history.fx.CUP!, 1883) ?? null).toBeNull();
-		expect(at(history.fx.CUP!, 1893) ?? null).toBeNull();
+		// 1893–95 by its gold again, once the war notes were withdrawn; empty from 1896 to 1914.
+		near(amount(run(1, 'GBP', 1894, 'CUP', 1894)), 5.347, 0.001);
+		expect(at(history.fx.CUP!, 1896) ?? null).toBeNull();
 	});
 
 	it('meets the market where a silver rate takes over', () => {
