@@ -116,8 +116,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | open       |             |                                              |
 | [R-077](#r-077) | Medieval rates against Spufford's quotations: florin, ducat and lira gaps        | P2  | open       |             |                                              |
 | [R-078](#r-078) | China's prices 1942–49: joining 1941 to 1950                                     | P2  | open       |             |                                              |
+| [R-079](#r-079) | Articles for four currencies without one; the royal kip's first year             | P3  | open       |             |                                              |
 
-Next free ID: **R-079**.
+Next free ID: **R-080**.
 
 ---
 
@@ -2063,6 +2064,26 @@ P2 · Suited to: Deep Research · Origin: R-019, closed 2026-12-13
   spans (the fabi to the gold yuan in August 1948, at 3,000,000 to 1; the renminbi from 1948–49), so the app can link
   1941 to 1950.
 - **Acceptance:** S1–S5; the index with its tier, and how each currency change is handled.
+
+<a id="r-079"></a>
+
+### R-079 · Articles for four currencies without one; the royal kip's first year
+
+P3 · Suited to: Codex · Origin: documentation grades (docs/research/doc-grades.md), 2026-12-14
+
+- **Gap:** four currencies have no Wikipedia article on their details page, so they show no history: the South
+  Vietnamese piastre (`X-SVP`, 1955–1975), the đồng of 1975–78 (`X-VNL`), the Merovingian solidus (`X-XMS`) and the
+  Frankish denier (`X-XFD`). The denier's article, "Denier", had become a disambiguation page, and was removed on
+  2026-12-14. Wikipedia was refusing this machine's requests (HTTP 429) that day, so no other article was read.
+- **Leads (unverified):** "South Vietnamese đồng" for `X-SVP`, and for `X-VNL` if it covers 1975–78 (otherwise a
+  section of "Vietnamese đồng"); "Tremissis" or a section of "Solidus" for `X-XMS`; for `X-XFD`, an article on the
+  Carolingian penny or reform. The cached "Solidus" mentions the Franks' solidi only in passing.
+- **Royal kip:** the Lao kip article ("Royal Kip (1953)") says "The kip was reintroduced in 1953, replacing the
+  French Indochinese piastre at par"; the catalog's 1955 is from the Bundesbank's table ("5 May 1955: Introduction
+  of the kip"). Which date is the kip's own, and which the first notes'?
+- **Question:** for each, an article (and section, for `SECTION_FOR` in build-details.ts) with a quote showing it
+  covers the currency; the royal kip's introduction date from a primary or scholarly source.
+- **Acceptance:** S1, S4; the proposed `ARTICLES` or `wiki` entries and `SECTION_FOR` headings.
 
 ## Ideas (post-v1)
 

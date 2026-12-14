@@ -107,8 +107,8 @@ export const ANCIENT: Currency[] = [
 		validFrom: 675,
 		validTo: 877,
 		kind: 'national',
-		metal: 'XAG',
-		wiki: 'Denier'
+		metal: 'XAG'
+		// No article: "Denier" became a disambiguation page (checked 2026-12-14).
 	},
 	{
 		id: 'X-XEP',

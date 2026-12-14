@@ -10,7 +10,13 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Catalog, Details, Summary } from '../../src/lib/domain/types.js';
 import { scoreDoc } from './doc-score.js';
-import { catalogRetrievalDate, fullText, infoboxes, intros } from './sources/wikimedia.js';
+import {
+	catalogRetrievalDate,
+	fullText,
+	infoboxes,
+	intros,
+	isDisambiguation
+} from './sources/wikimedia.js';
 import { subunitsByCurrency } from './subunits.js';
 import { denominationsByCurrency } from './denominations.js';
 import { notesByCurrency } from './sources/notes.js';
@@ -78,7 +84,22 @@ export function headingYears(heading: string): [number, number] | undefined {
 export const SECTION_FOR: Partial<Record<string, string>> = {
 	'X-IEO': 'First pound',
 	// Not its list of coins.
-	'X-GBS': 'Medieval development'
+	'X-GBS': 'Medieval development',
+	// Currencies an article covers in one section only (ARTICLES): the heading's year is the
+	// article's, which pickSection would read as another period.
+	'X-LRK': 'Royal Kip (1953)',
+	'X-LAL': 'Pathet Lao Kip (1976)',
+	'X-CNG': 'Gold yuan',
+	// Sections of the currency's own period, where pickSection takes another's: the Qing tael's,
+	// not the Republic's; 1926–39, not the medieval coins; the mandate's pound, not Ba'athist Syria's.
+	'X-CNL': 'Qing',
+	'X-ALF': 'Gold standard',
+	'X-LSP': 'French mandate',
+	'X-PLO': 'First złoty',
+	'X-XVD': 'Gold ducat of Venice',
+	'X-XAR': 'Athenian coinage',
+	'X-UYN': 'Introduction',
+	'X-THS': 'Photduang coinage'
 };
 
 /**
@@ -135,6 +156,11 @@ export async function buildDetails(
 		const page = found.get(t);
 		if (!page) {
 			console.warn(`  ${t}: no lead section`);
+			continue;
+		}
+		// A title that has become a disambiguation page ("Denier may refer to:") says nothing.
+		if (isDisambiguation(page.extract)) {
+			console.warn(`  ${t}: a disambiguation page, left out`);
 			continue;
 		}
 		const sign = signOf.get(t);

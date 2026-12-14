@@ -14,8 +14,16 @@ export interface DocScore {
 	missing: string[];
 }
 
-/** The name without CLDR's year range, in lower case, for finding it in text. */
-const baseName = (name: string) => name.replace(NAME_YEARS, '').trim().toLowerCase();
+/**
+ * The name without CLDR's year range or the app's own qualifier ("(to 1975)", "(troy ounce)"),
+ * in lower case, for finding it in text: the Uruguayan peso article names "Uruguayan peso".
+ */
+export const baseName = (name: string) =>
+	name
+		.replace(NAME_YEARS, '')
+		.replace(/\s*\([^()]*\)\s*$/, '')
+		.trim()
+		.toLowerCase();
 
 /** The currency's own word ("peseta" in "Andorran Peseta"). */
 const unitWord = (name: string) => baseName(name).split(/\s+/).at(-1) ?? '';

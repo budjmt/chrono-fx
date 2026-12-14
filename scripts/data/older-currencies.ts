@@ -41,6 +41,11 @@ interface OlderCurrency {
 	/** The economy's prices stand in for a territory that isn't it. */
 	economyProxy?: true;
 	cite: Citation;
+	/**
+	 * Its Wikipedia article, where `cite` is another source (a book) and an article covers it
+	 * only in a section (SECTION_FOR in build-details.ts names which).
+	 */
+	article?: Citation;
 	/** Its sub-units, and the passage that gives them. */
 	units?: { units: CurrencySubunit[]; quote: string };
 	/** Divided into 20 shillings of 12 pence throughout: the passage that says so. */
@@ -1059,6 +1064,10 @@ export const OLDER: OlderCurrency[] = [
 			'bundesbank-metadata',
 			140,
 			'5 May 1955: Introduction of the kip; conversion rate: 1 Indochinese piastre = 1 kip'
+		),
+		article: wiki(
+			'Lao kip',
+			'The kip was reintroduced in 1953, replacing the French Indochinese piastre at par.'
 		)
 	},
 	{
@@ -1075,6 +1084,10 @@ export const OLDER: OlderCurrency[] = [
 			'bundesbank-metadata',
 			140,
 			'15 June 1976: Introduction of the kip de libération (LAK); conversion rate: 20 kip = 1 kip de libération'
+		),
+		article: wiki(
+			'Lao kip',
+			'In 1976, the new communist Laotian government replaced the royal kip with the liberation kip.'
 		)
 	},
 	{
@@ -1109,6 +1122,10 @@ export const OLDER: OlderCurrency[] = [
 			'bundesbank-metadata',
 			53,
 			'19 August 1948: Introduction of the gold yuan; conversion rate: 3 million Chinese dollar / yuan = 1 gold yuan'
+		),
+		article: wiki(
+			'History of Chinese currency',
+			'In response to hyperinflation, the Nationalist government issued the gold yuan in August 1948.'
 		)
 	},
 	{
@@ -1319,7 +1336,12 @@ export const OLDER_CURRENCIES: Currency[] = OLDER.map((o) => ({
 }));
 
 export const OLDER_ARTICLES: Record<string, Citation> = Object.fromEntries(
-	OLDER.map((o) => [o.id, o.cite])
+	OLDER.map((o) => [o.id, o.article ?? o.cite])
+);
+
+/** The sources, other than Wikipedia, of currencies that also have an article (checked too). */
+export const OLDER_SOURCES: Record<string, Citation> = Object.fromEntries(
+	OLDER.flatMap((o) => (o.article ? [[o.id, o.cite]] : []))
 );
 
 export const OLDER_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Citation }> =

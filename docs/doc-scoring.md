@@ -30,6 +30,10 @@ article (credited like the lead: "lead and “X” sections"), chosen in this or
 3. one about its country ("Andorran peseta" in the Spanish peseta's article);
 4. the article's history.
 
+Where the article covers the currency in one section only, or the order above takes another
+period's, `SECTION_FOR` in build-details.ts names the section ("Royal Kip (1953)" of "Lao kip" for
+the royal kip; "Qing" of "History of Chinese currency" for the Qing tael).
+
 A section about another period is never chosen: one whose years end as this currency begins,
 or begin as it ends (the Yugoslav Kingdom's dinars for the 1990s dinar). References, notes,
 "See also" and similar are skipped, as are sections too short to add anything.
@@ -37,3 +41,7 @@ or begin as it ends (the Yugoslav Kingdom's dinars for the 1990s dinar). Referen
 Everything shown is from the cited sources: the added text is Wikipedia's own, not written for
 the app. Points that need other data (a symbol, a picture, a lineage link, price data) are
 improved where the data is gathered; the report lists what each page still lacks.
+
+A currency's name is looked for without its years or the app's qualifier ("Uruguayan peso" for
+"Uruguayan peso (to 1975)"). An article that has become a disambiguation page is left out, and
+the currency counts as having none.

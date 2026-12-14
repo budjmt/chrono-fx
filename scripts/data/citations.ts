@@ -36,6 +36,7 @@ import { FIFE_CITES } from './sources/scots-fiars.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
 import { NOTE_CITES } from './sources/notes.js';
 import { UNUSED_CITES } from './sources/unused.js';
+import { OLDER_SOURCES } from './older-currencies.js';
 import {
 	ARTICLES,
 	CITED_SYMBOLS,
@@ -64,6 +65,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 			cite: t.cite
 		})),
 		...Object.entries(ARTICLES).map(([id, cite]) => ({ label: `ARTICLES.${id}`, cite })),
+		...Object.entries(OLDER_SOURCES).map(([id, cite]) => ({ label: `OLDER.${id}`, cite })),
 		...Object.entries(NOTATIONS).map(([id, n]) => ({ label: `NOTATIONS.${id}`, cite: n.cite })),
 		...Object.entries(SYMBOLS_BEFORE).flatMap(([id, list]) =>
 			list.flatMap((e) => {
