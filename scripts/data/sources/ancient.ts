@@ -15,7 +15,7 @@ import {
 	venetianLiraSilver
 } from './allen-unger.js';
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, doc, read, wiki, type Citation } from '../cite.js';
+import { book, citeText, doc, read, wiki, type Citation, type DocId } from '../cite.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
 import { clioPoundFx } from './index.js';
@@ -1417,26 +1417,48 @@ function edictWage(): AncientAnchor {
 	};
 }
 
-/** Today's day of unskilled work: eight hours at the US federal minimum wage. */
-export const MIN_WAGE_CITE = wiki(
-	'Minimum wage in the United States',
-	'The federal minimum wage in the United States has been $7.25 per hour since July 2009'
-);
-const MIN_WAGE = 7.25;
+/**
+ * Today's day of unskilled work: eight hours at the UK's national minimum wage for adults (its top
+ * age band: 22+ to 2010, 21+ to 2015, 25+ to 2020, 23+ to 2023, 21+ since), the rate in force on 1
+ * July, as for the farm minimum before it (decided by the user 2026-12-14, in place of the US
+ * federal minimum). Rates changed each October to 2015 and each April since. B.
+ */
+const NMW: [number, number, DocId, string][] = [
+	[2010, 5.8, 'gov-nmw-2014', '2009 £5.80'],
+	[2011, 5.93, 'gov-nmw-2014', '2010 £5.93'],
+	[2012, 6.08, 'gov-nmw-2014', '2011 £6.08'],
+	[2013, 6.19, 'gov-nmw-2014', '2012 £6.19'],
+	[2014, 6.31, 'gov-nmw-2014', '2013 £6.31'],
+	[2015, 6.5, 'gov-nmw-2014', '2014 (current rate) £6.50'],
+	[2016, 7.2, 'gov-nmw-2019', 'April 2016 to September 2016 £7.20'],
+	[2017, 7.5, 'gov-nmw-2019', 'April 2017 to March 2018 £7.50'],
+	[2018, 7.83, 'gov-nmw-2019', 'April 2018 (current rate) £7.83'],
+	[2019, 8.21, 'gov-nmw', 'April 2019 to March 2020 £8.21'],
+	[2020, 8.72, 'gov-nmw', 'April 2020 to March 2021 £8.72'],
+	[2021, 8.91, 'gov-nmw', 'April 2021 to March 2022 £8.91'],
+	[2022, 9.5, 'gov-nmw', 'April 2022 to March 2023 £9.50'],
+	[2023, 10.42, 'gov-nmw', 'April 2023 to March 2024 £10.42'],
+	[2024, 11.44, 'gov-nmw', 'April 2024 to March 2025 £11.44'],
+	[2025, 12.21, 'gov-nmw', 'April 2025 to March 2026 £12.21'],
+	[2026, 12.71, 'gov-nmw', 'April 2026 £12.71']
+];
+export const NMW_CITES = NMW.map(([, , d, q]) => doc(d, q));
 const HOURS_A_DAY = 8;
 
-/** A day's wage in dollars for each full year at $7.25 (2010 on), as days per dollar. */
+/** A day's wage in pounds for each year from 2010 to `through`, as days per pound. */
 export function wageRatios(through: number): BullionRatio[] {
-	const day = MIN_WAGE * HOURS_A_DAY;
-	return Array.from({ length: through - 2010 + 1 }, (_, i) => ({
-		id: 'X-XWG',
-		to: 'USD',
-		year: 2010 + i,
-		ratio: 1 / day,
-		source: 'wiki-us-min-wage',
-		tier: 'B',
-		note: `Eight hours at the US federal minimum wage, $${MIN_WAGE.toFixed(2)} an hour: $${day.toFixed(2)} a day. ${citeText(MIN_WAGE_CITE)}`
-	}));
+	return NMW.filter(([y]) => y <= through).map(([year, rate], i) => {
+		const day = rate * HOURS_A_DAY;
+		return {
+			id: 'X-XWG',
+			to: 'GBP',
+			year,
+			ratio: 1 / day,
+			source: 'gov-nmw',
+			tier: 'B',
+			note: `Eight hours at the UK’s national minimum wage for adults in force on 1 July ${year}, £${rate.toFixed(2)} an hour: £${day.toFixed(2)} a day. ${citeText(NMW_CITES[i]!)}`
+		};
+	});
 }
 
 const DENARIUS = 'Denarius';
@@ -5383,10 +5405,7 @@ const farberWages = (): AncientAnchor[] =>
  * "rations" for its unskilled temple labourers were 1.5 shekels a month in Nebuchadnezzar's 12th
  * to 24th years (593–581 BCE), then 0.75 to 1 to the end of Nabonidus' reign. 30 days a shekel (20
  * to 40), as at Assur and in Hammurabi's law. D.
- *
- * 538–501 BCE: no such figure; heavy hired work under Darius, 5 shekels a month for private
- * building (7 to 10 for corvée abroad and soldiers), 6 days a shekel (3 to 6). D, and heavier work
- * than the points either side.
+ * (538–501 BCE: Persepolis, below; Jursa has only heavy work for those years.)
  */
 const JURSA_LIGHT = [
 	book(
@@ -5401,17 +5420,25 @@ const JURSA_LIGHT = [
 		'thereafter, monthly payments fell to between 0.75 and 1 shekel and remained roughly on this level until the end of the reign of Nabonidus'
 	)
 ];
-const JURSA_DARIUS = [
-	book(
-		'jursa-2015',
-		360,
-		'monthly wages of up to seven to ten shekels of silver were paid for corvée labor abroad and military service'
+/**
+ * 538–501 BCE: Persepolis' Treasury workmen under Xerxes (482–466 BCE) at the low end of the scale
+ * had ½ shekel a month in silver (Cameron 1948, p. 36), "only one-third" of their pay, the rest in
+ * sheep or wine, or elsewhere "one-half": about 1 to 1.5 shekels in all, 20 to 30 days a shekel
+ * (derived). Later than the years it stands for, and the whole reconstructed from the cash part:
+ * E (decided by the user 2026-12-14, in place of Jursa's heavy work under Darius).
+ */
+const PERSEPOLIS_CITES = [
+	read(
+		'Cameron, G. G. (1948). Persepolis Treasury Tablets (OIP 65), p. 36 (the scan’s OCR garbles the fractions)',
+		'https://isac.uchicago.edu/node/3228',
+		'By the twelfth year the number of workmen has increased but the increase is in the lower income bracket: 1 man @ 1½ shekels, 5 men @ ¾ shekel, 14 men @ ½ shekel'
 	),
 	book(
-		'jursa-2015',
-		360,
-		'the single wage we have from the second decade, five shekels for private building work'
-	)
+		'cameron-1948',
+		36,
+		'the wage scale indicated doubtless represents only one-third of the total payment with the balance having already been paid in sheep or wine'
+	),
+	book('cameron-1948', 36, 'both of these sums represent but one-half of the total wages paid')
 ];
 /**
  * 1625–632 BCE, between Babylon's 1st dynasty and Assur's contracts: wages then are mostly in
@@ -5455,12 +5482,12 @@ const jursaWages = (): AncientAnchor[] => [
 	{
 		year: (-537 + -500) / 2,
 		span: (-500 - -537) / 2,
-		value: 6,
-		low: 3,
-		high: 6,
-		tier: 'D',
-		source: 'jursa-2015',
-		note: `Heavy hired work in Babylonia under Darius, about 520–501 BCE: 5 shekels a month for private building, 7 to 10 for corvée abroad and soldiers, so about 6 days a shekel (3 to 6) at 30-day months (derived); heavier work than the points either side. ${JURSA_DARIUS.map(citeText).join(' ')}`,
+		value: 24,
+		low: 20,
+		high: 30,
+		tier: 'E',
+		source: 'cameron-1948',
+		note: `538–501 BCE, from Persepolis’ Treasury workmen of 482–466 BCE: the lowest paid had ½ shekel a month in silver, a third to a half of their pay, so about 1 to 1.5 shekels in all, about 24 days a shekel (20 to 30) at 30-day months (derived). Later than the years it stands for. ${PERSEPOLIS_CITES.map(citeText).join(' ')}`,
 		hub: 'X-XBS'
 	}
 ];
@@ -6815,7 +6842,7 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-XRS', cite: SOLIDUS_CITE },
 	{ label: 'ANCIENT X-XWT (kg a hectolitre)', cite: BUSHEL_CITE },
 	{ label: 'ANCIENT X-XBL (kg a hectolitre)', cite: BARLEY_CITE },
-	{ label: 'ANCIENT X-XWG (US minimum wage)', cite: MIN_WAGE_CITE },
+	...NMW_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2010– (UK minimum wage)', cite })),
 	{ label: 'ANCIENT X-XWG (an obol in silver)', cite: OBOL_CITE },
 	...STANDARDS.flatMap((s) =>
 		s.cites.map((cite) => ({ label: `ANCIENT X-XRD ${s.years.join('–')}`, cite }))
@@ -6938,8 +6965,9 @@ export const ANCIENT_CITES = [
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
 	...CONVENTION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1625–632 BCE (convention)', cite })),
-	...[...JURSA_LIGHT, ...JURSA_DARIUS].map((cite) => ({
-		label: 'ANCIENT X-XWG 610–501 BCE (Babylonia)',
+	...PERSEPOLIS_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 538–501 BCE (Persepolis)', cite })),
+	...JURSA_LIGHT.map((cite) => ({
+		label: 'ANCIENT X-XWG 610–539 BCE (Babylonia)',
 		cite
 	})),
 	...CASUAL_314_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 314 (Egypt)', cite })),

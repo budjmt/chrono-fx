@@ -1236,10 +1236,15 @@ describe('golden: in wheat (M5)', () => {
 });
 
 describe('golden: in days of work (M5)', () => {
-	const DAY_2020 = 7.25 * 8;
+	// Eight hours at the UK's adult minimum in force on 1 July 2020 (GOV.UK: £8.72), in dollars.
+	const POUND_2020 = amount(run(1, 'GBP', 2020, 'USD', 2020, 'cti'));
+	const DAY_2020 = 8 * 8.72 * POUND_2020;
 
-	it('pays today’s day at eight hours of the federal minimum wage', () => {
+	it('pays today’s day at eight hours of the UK’s adult minimum wage', () => {
 		// Six significant figures, as the data is stored.
+		near(amount(run(1, 'X-XWG', 2020, 'GBP', 2020, 'cti')), 8 * 8.72, 1e-5);
+		near(amount(run(1, 'X-XWG', 2010, 'GBP', 2010, 'cti')), 8 * 5.8, 1e-5);
+		near(amount(run(1, 'X-XWG', 2025, 'GBP', 2025, 'cti')), 8 * 12.21, 1e-5);
 		near(amount(run(1, 'X-XWG', 2020, 'USD', 2020, 'cti')), DAY_2020, 1e-5);
 	});
 
@@ -2850,6 +2855,7 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		near(amount(run(1, 'X-XRS', 450, 'X-XWG', 450, 'cti')), 24, 1e-5); // Banaji, a keration a day
 		near(amount(run(1, 'X-XRD', 314, 'X-XWG', 314, 'cti')), 4 / Math.sqrt(400 * 650), 1e-6); // 314
 		near(amount(run(1, 'X-XBS', -1664, 'X-XWG', -1664, 'cti')), 360 / 10.67, 1e-3); // Ammi-ditana, Farber
+		near(amount(run(1, 'X-XBS', -520, 'X-XWG', -520, 'cti')), 24, 1e-5); // Persepolis, E
 		near(amount(run(1, 'X-XPD', -474, 'X-XWG', -474, 'cti')), 30, 1e-5); // a daric a month, Persia
 		near(amount(run(1, 'X-XAR', -249, 'X-XWG', -249, 'cti')), 1, 1e-5); // Delos, Pakkanen's estimate
 		near(amount(run(1, 'X-XAR', -332, 'X-XWG', -332, 'cti')), 1 / 1.5, 1e-5); // Athens, 1½ drachmas

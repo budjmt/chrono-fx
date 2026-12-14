@@ -94,7 +94,7 @@ yet checked**; each one needs its quote before it enters the data.
         1749–1626 BCE), Radner (Assur, about 620 BCE), Jursa (Babylonia, 610–501 BCE), the daric (Persia, about 500 BCE), Athens (5th–4th century),
         Pakkanen (Delos, 3rd century), Polybius and the denarius (Rome), Harper (Egypt to 174 CE), West 1916 (Egypt,
         178/79 and 215–259) and the Edict (301), Banaji (314 CE; a keration a day, 315–549), then Morrisson and Cheynet from 550. Anchors are now kept in year order. No result for 1625–632 BCE (wages mostly in barley; nothing in silver
-        found). Next: that gap if a source turns up; Allen's welfare ratios; a fuller "today" than the US minimum wage.
+        found). Next: that gap if a source turns up; Allen's welfare ratios; today is the UK's national minimum wage (changed 2026-12-14).
 - [ ] **Units of account vs coins.** Medieval money was a unit (the pound of 240 pence) whose silver changed with each
       coinage. Model the unit as the currency, with a silver-content series (grams per unit, per year or per coinage)
       as its own series beside `fx` and `cpi`.

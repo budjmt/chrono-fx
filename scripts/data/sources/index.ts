@@ -957,17 +957,33 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
-	'wiki-us-min-wage': {
-		id: 'wiki-us-min-wage',
-		name: 'Wikipedia — Minimum wage in the United States',
-		url: 'https://en.wikipedia.org/wiki/Minimum_wage_in_the_United_States',
-		license: 'CC BY-SA 4.0',
+	'gov-nmw': {
+		id: 'gov-nmw',
+		name: 'GOV.UK, National Minimum Wage and National Living Wage rates (adult rates, 2009–2026)',
+		url: 'https://www.gov.uk/national-minimum-wage-rates',
+		license: 'Crown copyright, Open Government Licence v3.0',
 		ref: {
 			type: 'webpage',
-			title: 'Minimum wage in the United States',
-			container: 'Wikipedia',
-			url: 'https://en.wikipedia.org/wiki/Minimum_wage_in_the_United_States',
-			retrieved: '2026-12-06'
+			title: 'National Minimum Wage and National Living Wage rates',
+			container: 'GOV.UK',
+			url: 'https://www.gov.uk/national-minimum-wage-rates',
+			retrieved: '2026-12-14'
+		}
+	},
+	'cameron-1948': {
+		id: 'cameron-1948',
+		name: 'Cameron (1948), Persepolis Treasury Tablets (workmen’s wages in silver under Xerxes)',
+		url: 'https://isac.uchicago.edu/node/3228',
+		license:
+			'© 1948 University of Chicago; free PDF from ISAC; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Cameron, G. G.',
+			date: '1948',
+			title: 'Persepolis Treasury Tablets',
+			detail: 'Oriental Institute Publications 65, p. 36',
+			publisher: 'University of Chicago Press',
+			url: 'https://isac.uchicago.edu/node/3228'
 		}
 	},
 	'wiki-achaemenid': {

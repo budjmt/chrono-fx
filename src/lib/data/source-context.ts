@@ -521,7 +521,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Paid work in Babylonia, 610–501 BCE: a shekel of silver a month for light work (guards, shepherds) and unskilled temple labourers’ silver rations of 0.75 to 1.5 shekels to 539 BCE, about 30 days a shekel; heavy hired work under Darius at 5 shekels, about 6 days; rated D. For 1625–632 BCE, when wages were mostly in barley, the traditional norm of a kurru of barley or a shekel a month stands in: 30 days a shekel, rated E.'
+			'Paid work in Babylonia, 610–539 BCE: a shekel of silver a month for light work (guards, shepherds) and unskilled temple labourers’ silver rations of 0.75 to 1.5 shekels, about 30 days a shekel; rated D. For 1625–632 BCE, when wages were mostly in barley, the traditional norm of a kurru of barley or a shekel a month stands in: 30 days a shekel, rated E.'
 	},
 	'banaji-2001': {
 		group: 'fx',
@@ -631,11 +631,17 @@ export const CONTEXT: Record<
 		context:
 			'Gold at about twelve times its weight in silver in Diocletian’s Edict on Maximum Prices (301 CE), for converting gold coins into silver prices before the 1:14.4 of late antiquity.'
 	},
-	'wiki-us-min-wage': {
+	'gov-nmw': {
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money of 2009 or earlier.'
+			'Today’s day of unskilled work: eight hours at the UK’s national minimum wage for adults, the rate in force on 1 July of each year from 2010 (£5.80 an hour) to 2026 (£12.71). Used by the “in days of work” method, for money of 2009 or earlier.'
+	},
+	'cameron-1948': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Babylonia and Persia, 538–501 BCE: Persepolis’ lowest-paid Treasury workmen under Xerxes had ½ shekel a month in silver, a third to a half of their pay, so about 1 to 1.5 shekels in all; later than the years it stands for, so rated E.'
 	},
 	'wiki-denarius': {
 		group: 'fx',

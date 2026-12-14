@@ -103,7 +103,7 @@ const WHEAT_BEFORE: Year = 1915;
  * reason: a fifth method button folds the display options into a menu (decided 2026-12-14).
  * England's day wages run on to 2009 (Rogers, R-034 and R-083, Bowley, the Board of Trade,
  * Hansard and the Wages Board's reports), so a link that names the method gives a result for
- * later years too, and today's minimum wage follows from 2010.
+ * later years too, and the UK's national minimum wage follows from 2010.
  */
 const LABOUR_BEFORE: Year = 1915;
 

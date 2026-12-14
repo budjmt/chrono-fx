@@ -380,8 +380,8 @@
 						<p class="note">
 							{#if step.good === 'X-XWG'}
 								One wage stands in for all incomes: what the money was worth to the people who
-								earned it, in days of their work. Today’s day is eight hours at the US federal
-								minimum wage.
+								earned it, in days of their work. Today’s day is eight hours at the UK’s national
+								minimum wage for adults.
 							{:else if step.good === 'X-XWT'}
 								Wheat stands in for all prices: what the money would buy in bread, then and now. For
 								most of history bread was most of what most people spent; today wheat is a small

@@ -80,6 +80,28 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	},
 	// Farm workers' minimum wages in England and Wales, from ministers' answers in the House of
 	// Commons (R-034; Open Parliament Licence v3.0).
+	// The UK's national minimum wage, adult rates (Crown copyright, Open Government Licence v3.0):
+	// GOV.UK's page now (2019 on) and the Internet Archive's copies of it from 2014 (2005–2014) and
+	// January 2019 (2012–2019).
+	'gov-nmw': {
+		citation: 'GOV.UK, National Minimum Wage and National Living Wage rates (retrieved 2026-12-14)',
+		url: 'https://www.gov.uk/national-minimum-wage-rates',
+		text: 'https://www.gov.uk/national-minimum-wage-rates',
+		html: true
+	},
+	'gov-nmw-2014': {
+		citation: 'GOV.UK, National Minimum Wage rates, as of 12 December 2014 (Internet Archive)',
+		url: 'https://web.archive.org/web/20141212063149/https://www.gov.uk/national-minimum-wage-rates',
+		text: 'https://web.archive.org/web/20141212063149id_/https://www.gov.uk/national-minimum-wage-rates',
+		html: true
+	},
+	'gov-nmw-2019': {
+		citation:
+			'GOV.UK, National Minimum Wage and National Living Wage rates, as of 2 January 2019 (Internet Archive)',
+		url: 'https://web.archive.org/web/20190102081040/https://www.gov.uk/national-minimum-wage-rates',
+		text: 'https://web.archive.org/web/20190102081040id_/https://www.gov.uk/national-minimum-wage-rates',
+		html: true
+	},
 	'hansard-1921-06-14': {
 		citation: 'Hansard, HC Deb 14 June 1921 vol 143',
 		url: 'https://api.parliament.uk/historic-hansard/commons/1921/jun/14/agricultural-labourers-wages',
@@ -1264,6 +1286,15 @@ export const BOOKS = {
 	// Jursa, "Labor in Babylonia in the first millennium BC", in Steinkeller and Hudson (eds.),
 	// Labor in the Ancient World (ISLET, 2015), pp. 345–396; the user's copy. Printed p. 359 is
 	// PDF p. 15.
+	// Cameron, Persepolis Treasury Tablets (OIP 65, University of Chicago, 1948), ISAC's free PDF.
+	// Printed p. 36 is PDF p. 54. Its OCR garbles fractions, so the wage rows are cited with read().
+	'cameron-1948': {
+		citation:
+			'Cameron, G. G. (1948). Persepolis Treasury Tablets (Oriental Institute Publications 65). Chicago: University of Chicago Press',
+		url: 'https://isac.uchicago.edu/node/3228',
+		file: '.cache/books/cameron-1948.pdf',
+		offset: 18
+	},
 	'jursa-2015': {
 		citation:
 			'Jursa, M. (2015). Labor in Babylonia in the first millennium BC. In P. Steinkeller and M. Hudson (Eds.), Labor in the Ancient World (pp. 345–396). Dresden: ISLET',

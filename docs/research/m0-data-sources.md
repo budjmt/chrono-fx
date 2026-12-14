@@ -1206,6 +1206,16 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   silver being the most commonly cited 'ideal' monthly wage" (Jursa 2015, p. 365), Farber's baseline of "one shekel
   silver or 1 gur barley per month (based on the Hammu-rabi and Ešnunna law codes)" (p. 202). 30 days a shekel, E,
   hub `X-XBS`, so every year back to 1849 BCE now gives a result.
+- **538–501 BCE (decided by the user 2026-12-14):** Cameron, _Persepolis Treasury Tablets_ (OIP 65, 1948, ISAC's
+  free PDF; figures as facts, short quotes), p. 36: under Xerxes (482–466 BCE) the lowest-paid workmen had ½ shekel a
+  month in silver, which "doubtless represents only one-third of the total payment with the balance having already
+  been paid in sheep or wine" (elsewhere "one-half of the total wages paid"): about 1 to 1.5 shekels in all, 24 days
+  a shekel (20 to 30), E, hub `X-XBS`, in place of Jursa's heavy work under Darius. The scan's OCR garbles the
+  fractions, so the wage rows are cited with `read()`.
+- **Today, 2010–2025 (changed by the user 2026-12-14, R-035):** eight hours at the UK's national minimum wage for
+  adults in force on 1 July (£5.80 in 2010, £8.72 in 2020, £12.21 in 2025; £12.71 from April 2026), GOV.UK's rates
+  page (OGL v3.0) and its Internet Archive copies of December 2014 and January 2019, B, in pounds; in place of the US
+  federal minimum ($7.25).
 - **Looked at, not used:** a legionary's pay (Caracalla's article: 500 denarii a year before about 212 CE, 675–750
   after) is about four times Harper's Egyptian labourer, so it can't stand for unskilled work as Polybius' soldier does;
   Morrisson and Cheynet's wage tables (2002) begin in the 6th century.

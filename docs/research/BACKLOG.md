@@ -123,8 +123,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | done       | Claude Code |                                              |
 | [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | done       | Claude Code |                                              |
 | [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | done       | Claude Code |                                              |
+| [R-086](#r-086) | Pictures not found: a Gambian pound, and missing centuries                       | P3  | open       |             |                                              |
 
-Next free ID: **R-084**.
+Next free ID: **R-087**.
 
 ---
 
@@ -1083,6 +1084,10 @@ P3 · Suited to: Codex · Origin: [m5/grain-wages.md §5, §7 item 5](m5/grain-w
   the PPP benchmark (World Bank API down).
 - **Done 2026-12-14:** the user decided to keep eight hours at the US federal minimum as "today". ILOSTAT
   stays a recorded alternative; the PPP benchmark check was not needed for that decision.
+- **Changed 2026-12-14 by the user:** the US minimum is low against the UK's, so "today" is now eight hours at the
+  UK's national minimum wage for adults (its top age band), the rate in force on 1 July of each year, 2010–2026, from
+  GOV.UK (OGL v3.0; the 2005–2018 rates from the Internet Archive's copies of the page). England's series now runs
+  unbroken from the farm minimum (to 2009) to the national minimum.
 
 <a id="r-036"></a>
 
@@ -2460,6 +2465,25 @@ P3 · Suited to: Deep Research (licence question for the user) · Origin: R-034,
   food", 3d for 1351–1400 (1909, p. 348, public domain in the US), one point, D, in place of the thatcher (3½d to
   4⅛d), which stays in the note. It agrees with Westminster's 3d of 1351–52. A dated labourer's series (Westminster's
   accounts 40–46, licence unresolved) would still be finer; not pursued.
+
+<a id="r-086"></a>
+
+### R-086 · Pictures not found: a Gambian pound, and missing centuries
+
+P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pictures/README.md](../../scripts/pictures/README.md))
+
+- **Gap:** the Gambian pound (`X-GMP`, 1965–71) has no picture of its coins or notes: Commons's only one, the 4
+  shillings of 1966, was copied from a collector's site. And these currencies lack a picture from a century of
+  their life in which their money changed, after searches of Commons, the Wikipedias' local files and the issuers'
+  sites: the Cuban peso (`CUP`) in the 2000s, the Gibraltar pound (`GIP`) in the 1700s, the Bahamian pound
+  (`X-BSP`) and the Algerian franc (`X-DZR`) in the 1800s, the Babylonian shekel (`X-XBS`) for the 200s BCE
+  (a Seleucid or Parthian coin struck at Babylon or Seleucia on the Tigris, 300–201 BCE; the Timarchos drachm on
+  Commons is from Ecbatana) and before 2000 BCE except the 2100s, and the Qing tael (`X-CNL`) for a sycee that can
+  be dated to the 1600s or 1700s.
+- **Question:** a freely licensed (or public-domain) photograph of each, with its source, licence, and the year or
+  reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
+  Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.
+- **Acceptance:** S1, S4; each file's licence and source page quoted; the date it is shown at, with its evidence.
 
 ## Ideas (post-v1)
 
