@@ -1201,7 +1201,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   day": 24 days a solidus, 315–549, D, hub `X-XRS`, near Morrisson and Cheynet's 25 from 550 (his sources are of the 6th
   and 7th centuries). 302–309 is joined to the Edict (E). Not used: his 3 solidi a year for a goldsmith's helper (588)
   and 5 folles a day (7th century), both later than the gap.
-- **Still without a result:** 1625–632 BCE (Mesopotamia after Babylon's 1st dynasty, to Assur's contracts).
+- **1625–632 BCE, a convention (decided by the user, 2026-12-14):** wages in Kassite Babylonia and Middle Assyria
+  were mostly in barley, and money often gold, tin or lead. The traditional norm stands in: "one kurru = one shekel of
+  silver being the most commonly cited 'ideal' monthly wage" (Jursa 2015, p. 365), Farber's baseline of "one shekel
+  silver or 1 gur barley per month (based on the Hammu-rabi and Ešnunna law codes)" (p. 202). 30 days a shekel, E,
+  hub `X-XBS`, so every year back to 1849 BCE now gives a result.
 - **Looked at, not used:** a legionary's pay (Caracalla's article: 500 denarii a year before about 212 CE, 675–750
   after) is about four times Harper's Egyptian labourer, so it can't stand for unskilled work as Polybius' soldier does;
   Morrisson and Cheynet's wage tables (2002) begin in the 6th century.

@@ -521,7 +521,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Paid work in Babylonia, 610–501 BCE: a shekel of silver a month for light work (guards, shepherds) and unskilled temple labourers’ silver rations of 0.75 to 1.5 shekels to 539 BCE, about 30 days a shekel; heavy hired work under Darius at 5 shekels, about 6 days; rated D.'
+			'Paid work in Babylonia, 610–501 BCE: a shekel of silver a month for light work (guards, shepherds) and unskilled temple labourers’ silver rations of 0.75 to 1.5 shekels to 539 BCE, about 30 days a shekel; heavy hired work under Darius at 5 shekels, about 6 days; rated D. For 1625–632 BCE, when wages were mostly in barley, the traditional norm of a kurru of barley or a shekel a month stands in: 30 days a shekel, rated E.'
 	},
 	'banaji-2001': {
 		group: 'fx',

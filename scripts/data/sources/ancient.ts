@@ -2831,6 +2831,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				hammurabiWage(),
 				assurWage(),
 				...jursaWages(),
+				conventionWage(),
 				casual314Wage(),
 				kerationWage(),
 				...farberWages(),
@@ -5387,6 +5388,33 @@ const JURSA_DARIUS = [
 		'the single wage we have from the second decade, five shekels for private building work'
 	)
 ];
+/**
+ * 1625–632 BCE, between Babylon's 1st dynasty and Assur's contracts: wages then are mostly in
+ * barley, and money often gold, tin or lead. The traditional Mesopotamian norm, a kurru (gur) of
+ * barley or a shekel of silver a month (Jursa 2015, p. 365; Farber 2021, p. 202, from the laws of
+ * Hammurabi and Eshnunna), bridges it: 30 days a shekel, E (a convention, not a wage paid then).
+ */
+const CONVENTION_CITES = [
+	book(
+		'jursa-2015',
+		365,
+		'one kurru = one shekel of silver being the most commonly cited ‘ideal’ monthly wage'
+	),
+	book(
+		'farber-2021',
+		202,
+		'one shekel silver or 1 gur barley per month (based on the Hammu-rabi and Ešnunna law codes)'
+	)
+];
+const conventionWage = (): AncientAnchor => ({
+	year: (-1624 + -631) / 2,
+	span: (-631 - -1624) / 2,
+	value: 30,
+	tier: 'E',
+	source: 'jursa-2015',
+	note: `Mesopotamia, 1625–632 BCE, where wages were mostly paid in barley: the traditional norm of a kurru of barley or a shekel of silver a month, so about 30 days a shekel. A convention standing in for wages, not a wage paid then. ${CONVENTION_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XBS'
+});
 const jursaWages = (): AncientAnchor[] => [
 	{
 		year: (-609 + -538) / 2,
@@ -6842,6 +6870,7 @@ export const ANCIENT_CITES = [
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
+	...CONVENTION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1625–632 BCE (convention)', cite })),
 	...[...JURSA_LIGHT, ...JURSA_DARIUS].map((cite) => ({
 		label: 'ANCIENT X-XWG 610–501 BCE (Babylonia)',
 		cite

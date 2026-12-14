@@ -2835,6 +2835,10 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		near(amount(run(1, 'X-XAR', -399, 'X-XWG', -399, 'cti')), 1, 1e-5); // a drachma a day
 		near(amount(run(1, 'X-XBS', -620, 'X-XWG', -620, 'cti')), 30, 1e-5); // a shekel a month, Assur
 		near(amount(run(1, 'X-XBS', -556, 'X-XWG', -556, 'cti')), 30, 1e-5); // Jursa, a guard's shekel a month
+		// 1625–632 BCE: the kurru-or-shekel convention, E.
+		const conv = run(1, 'X-XBS', -1100, 'X-XWG', -1100, 'cti');
+		near(amount(conv), 30, 1e-5);
+		expect(conv.ok && conv.tier).toBe('E');
 		near(amount(run(1, 'X-XRS', 450, 'X-XWG', 450, 'cti')), 24, 1e-5); // Banaji, a keration a day
 		near(amount(run(1, 'X-XRD', 314, 'X-XWG', 314, 'cti')), 4 / Math.sqrt(400 * 650), 1e-6); // 314
 		near(amount(run(1, 'X-XBS', -1664, 'X-XWG', -1664, 'cti')), 360 / 10.67, 1e-3); // Ammi-ditana, Farber
