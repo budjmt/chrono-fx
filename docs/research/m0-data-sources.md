@@ -1160,6 +1160,17 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   soldier's two obols, a third of a denarius a day (Wikipedia, "Roman army of the mid-Republic", from Polybius VI.39),
   150 BCE ± 25, D. Money wages only: wheat wages turned into silver through wheat prices would repeat "in wheat".
 
+- **Assur, about 631–612 BCE:** Radner, "Hired labour in the Neo-Assyrian Empire", _SAAB_ 16 (2007), pp. 194–195,
+  LMU Munich's open-access copy (licence not stated; figures as facts, short quotes): the one Assur contract naming its
+  work, a month's harvesting, pays a shekel of silver, "the bottom scale of the wages attested in the Assur material";
+  caravan staff had 2–3½ shekels, "at least twice as high as the going rate for harvesting work". 30 days a shekel,
+  621 BCE ± 10, D, hub `X-XBS`. Agrees with Hammurabi's law 273 (30 days a shekel).
+- **Looked at, not used:** a legionary's pay (Caracalla's article: 500 denarii a year before about 212 CE, 675–750
+  after) is about four times Harper's Egyptian labourer, so it can't stand for unskilled work as Polybius' soldier does;
+  Morrisson and Cheynet's wage tables (2002) begin in the 6th century; Farber's dissertation on Old Babylonian prices
+  and wages (2021) covers about 2000–1600 BCE and isn't openly licensed. Jursa (2010) on Neo-Babylonian wages (about
+  1–4 shekels a month) isn't open; secondary reports of it were not used.
+
 ### English day wages, 1962–2008: the Wages Board's own tables (2026-12-14, R-084)
 
 - **Used:** two spreadsheets of the Agricultural Wages Board for England and Wales, released in reply to the Freedom

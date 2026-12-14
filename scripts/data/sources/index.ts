@@ -1236,6 +1236,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.whatdotheyknow.com/request/history_of_agricultural_wages'
 		}
 	},
+	'radner-2007': {
+		id: 'radner-2007',
+		name: 'Radner (2007), hired labour in the Neo-Assyrian Empire (wages in silver at Assur)',
+		url: 'https://epub.ub.uni-muenchen.de/25020/',
+		license: 'Open access copy (LMU Munich); figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Radner, K.',
+			date: '2007',
+			title: 'Hired labour in the Neo-Assyrian Empire',
+			container: 'State Archives of Assyria Bulletin',
+			volume: '16',
+			pages: '185–226',
+			url: 'https://epub.ub.uni-muenchen.de/25020/'
+		}
+	},
 	'curtler-wages': {
 		id: 'curtler-wages',
 		name: 'Curtler, A Short History of English Agriculture (a labourer’s day without food, 1351–1400)',

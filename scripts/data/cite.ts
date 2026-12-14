@@ -1199,6 +1199,15 @@ export const BOOKS = {
 	},
 	// Curtler's Short History of English Agriculture (Clarendon Press, 1909; the University of
 	// Toronto's scan). Printed p. 348 is PDF p. 360.
+	// Radner, "Hired labour in the Neo-Assyrian Empire" (SAAB 16, 2007), LMU Munich's open-access
+	// copy. Printed p. 194 is PDF p. 10.
+	'radner-2007': {
+		citation:
+			'Radner, K. (2007). Hired labour in the Neo-Assyrian Empire. State Archives of Assyria Bulletin, 16, 185–226',
+		url: 'https://epub.ub.uni-muenchen.de/25020/1/oa_25020.pdf',
+		file: '.cache/books/radner-2007.pdf',
+		offset: -184
+	},
 	'curtler-1909': {
 		citation:
 			'Curtler, W. H. R. (1909). A Short History of English Agriculture. Oxford: Clarendon Press',

@@ -480,6 +480,12 @@ export const CONTEXT: Record<
 		context:
 			'A labourer’s day in England, 1962–2008, between the years stated elsewhere: the Agricultural Wages Board’s own tables of the minimum weekly wage of an ordinary, later standard, adult farm worker, for every award from 1961 to 2009, released under the Freedom of Information Act. The rate in force in July; a day is eight hours at the week’s hourly rate, the week’s hours taken from the tables’ notes or worked out from the overtime rate. A minimum, below what many earned.'
 	},
+	'radner-2007': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'A day’s hired work in Assur, about 631–612 BCE: a shekel of silver for a month’s harvesting, the lowest wage in the city’s contracts, so about 30 days a shekel; rated D, as it rests on one city’s archives late in the Assyrian empire.'
+	},
 	'curtler-wages': {
 		group: 'fx',
 		tier: 'D',

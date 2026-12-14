@@ -2723,6 +2723,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			reach: REACH,
 			anchors: [
 				hammurabiWage(),
+				assurWage(),
 				athensWage(),
 				romeWage(),
 				athensStateWage(),
@@ -5002,6 +5003,30 @@ const HAMMURABI_CITES = [
 		'The Code of Hammurabi (circa 1800 BC) sets the value of unskilled labour at approximately ten shekels per year of work'
 	)
 ];
+/**
+ * Assur, 631–612 BCE: hired men's wages in silver (Radner 2007). The one contract naming its work,
+ * bringing in a harvest, pays a shekel for a month, "the bottom scale" of the Assur wages; caravan
+ * staff had 2 to 3½ shekels, "at least twice" the going rate for harvesting work. About 30 days a
+ * shekel, as in Hammurabi's law 273. D (one city's archives, late in the empire). The Assyrian
+ * shekel, a weight of silver, is taken as the Babylonian.
+ */
+const ASSUR_WAGE_CITES = [
+	book(
+		'radner-2007',
+		194,
+		'the wage of one shekel of silver for a month’s work is at the bottom scale of the wages attested in the Assur material'
+	),
+	book('radner-2007', 195, 'at least twice as high as the going rate for harvesting work')
+];
+const assurWage = (): AncientAnchor => ({
+	year: -620,
+	span: 10,
+	value: 30,
+	tier: 'D',
+	source: 'radner-2007',
+	note: `Hired work in Assur, about 631–612 BCE: a shekel of silver for a month’s harvesting, the lowest wage in the city’s contracts (caravan staff had two to three and a half shekels), so about 30 days a shekel. ${ASSUR_WAGE_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XBS'
+});
 const hammurabiWage = (): AncientAnchor => ({
 	year: -1799,
 	span: 50,
@@ -6265,6 +6290,7 @@ export const ANCIENT_CITES = [
 	...ATHENS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT c. 404 BCE (Athens)', cite })),
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
+	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
 	...ATHENS_STATE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 400 BCE (Athens)', cite })),
 	...POLYBIUS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 150 BCE (Rome)', cite })),
 	...HAMMURABI_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 1800 BCE (Hammurabi)', cite })),
