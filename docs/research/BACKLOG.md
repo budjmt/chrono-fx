@@ -120,8 +120,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-080](#r-080) | When the royal kip and the South Vietnamese piastre began: 1953 or 1955          | P3  | done       |             |                                              |
 | [R-081](#r-081) | The escudos' $: cifrão or one stroke, by currency and era                        | P3  | open       |             |                                              |
 | [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | done       |             |                                              |
+| [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | open       |             |                                              |
 
-Next free ID: **R-083**.
+Next free ID: **R-084**.
 
 ---
 
@@ -1035,7 +1036,7 @@ and one account, and the handoff keeps place-specific wages apart from `X-XWG`. 
 vols. IV–V) give `X-XWG` for 1401–1702, C (1693–1702 D, London-weighted), and the user decided to offer "in days
 of work" before 1703 (spec D14). See the [verification, 2026-12-14](investigations/R-034-english-day-wages/REPORT.md).
 Still open: **1351–1400** (only interpolated, E: a decade series for labourers, e.g. from Rogers vol. II's entries
-or Westminster's accounts 40–46, would close it); **1703–1914** (Rogers vol. VII has dated entries, no averages;
+or Westminster's accounts 40–46, would close it); **1703–1914** (Rogers vol. VII has dated entries, no averages: R-083;
 Bowley's and the Board of Trade's nineteenth-century wages, weekly, need a stated week).
 
 - **Question:** "In days of work" has English wages only for 1342–50; Clark's and Phelps Brown–Hopkins's series have
@@ -2199,6 +2200,26 @@ P3 · Suited to: Codex · Origin: R-081, 2026-12-14
   Indian rupee at 6 (the rupia was 6 escudos and at par with the rupee: **derived**, C). All at par with the
   Portuguese escudo (C), in centavos, with the cifrão. Still open: the currencies they replaced (Angola's and São
   Tomé's réis, the rupia), which the catalog lacks, so none has a predecessor link.
+
+<a id="r-083"></a>
+
+### R-083 · Labourers' day wages 1703–1793 from Rogers vol. VII's entries
+
+P2 · Suited to: Codex · Origin: R-034, 2026-12-14
+
+- **Gap:** `X-XWG` has English wages from Rogers' decade averages to 1702 (vols. IV–V), then none until the US
+  minimum wage of 2010, so "in days of work" stops at money of 1702 (spec D14). Rogers' vol. VII (1902, edited by his
+  son after his death) prints the entries for 1703–1793 but no averages: "Prices of Labour", part I, printed
+  pp. 493–528 ([PDF pp. 513–548](https://archive.org/details/historyofagricul07rogeuoft)), with the Brandsby
+  estate's weekly employment after them (pp. 529–532). The OCR text of these tables is unusable; read the page
+  images.
+- **Question:** transcribe every day rate for an unskilled man (entries such as "Labourer", "Labourers building",
+  "Farm labourers"), with year, place, season if given and whether board is included, into the evidence register
+  (`investigations/R-034-english-day-wages/data/english-day-wages.csv`, ids `rogers7-*`). Then give a decade median
+  and count, 1703–1712 to 1783–1793, separately for building and farm work. Say which decades rest on one place
+  (the Yorkshire entries the editor added are many). Arthur Young's tours (part II, document XI) give a check
+  about 1770.
+- **Acceptance:** S1, S2, S3; every figure read from the page image, with its printed page.
 
 ## Ideas (post-v1)
 
