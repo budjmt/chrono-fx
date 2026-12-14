@@ -1775,6 +1775,13 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XUD', 690, 'XAU', 690, 'cti').ok).toBe(false);
 	});
 
+	it('weighs the Umayyad dirham by its silver: 6% copper until 717–721, then fine (R-024)', () => {
+		const silver = (year: number) => amount(run(1, 'X-XDH', year, 'XAG', year, 'cti')) * 31.1034768;
+		near(silver(700), 2.97 * 0.94, 1e-5);
+		near(silver(740), 2.97, 1e-5);
+		expect(run(1, 'X-XDH', 740, 'XAG', 740, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('weighs the Mughal rupee by its silver, 1540–1835, and links it to the Company’s rupee (R-042)', () => {
 		const grams = (year: number) => amount(run(1, 'X-INM', year, 'XAG', year, 'cti')) * OZ;
 		// 178 grains (11.54 g) at 98.8%, the average of ten assays of 1569–1661.

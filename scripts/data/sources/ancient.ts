@@ -109,6 +109,28 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Gold dinar'
 	},
 	{
+		id: 'X-XDH',
+		name: 'Umayyad dirham',
+		aliases: [
+			'dirham',
+			'dirhem',
+			'silver dirham',
+			'Umayyad',
+			'Abd al-Malik',
+			'Wasit',
+			'Islamic dirham'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// Abd al-Malik's reformed silver coin, AH 79 (698), to the end of the Umayyad caliphate (750).
+		validFrom: 698,
+		validTo: 750,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Dirham'
+	},
+	{
 		id: 'X-XFD',
 		name: 'Frankish denier',
 		aliases: [
@@ -4105,8 +4127,8 @@ const merovingian = (
 /**
  * The Umayyad dinar (R-024, 2026-12-14): Abd al-Malik's reformed coin of AH 77 (696–697), struck
  * to 4.25 g "without appreciable change for the whole of the Umayyad period" (Wikipedia), at the
- * 98% gold of the caliphate's post-reform dinars (Jonson 2014). The dirham isn't added: no source
- * read gives its fineness, and its value against the dinar was a market's, not the 7:10 of weight.
+ * 98% gold of the caliphate's post-reform dinars (Jonson 2014). Not linked to the dirham (below):
+ * their value against each other was a market's, not the 7:10 of weight.
  */
 const DINAR_WEIGHT = wiki('Gold dinar', [
 	'first issued in AH 77 (696–697 CE) by Caliph Abd al-Malik ibn Marwan',
@@ -4125,6 +4147,42 @@ const UMAYYAD_STANDARDS: Standard[] = [
 		how: `Abd al-Malik’s dinar of 4.25 g at about 98% gold: ${(4.25 * 0.98).toFixed(2)} g of gold (derived).`,
 		cites: [DINAR_WEIGHT, DINAR_GOLD],
 		source: 'jonson-2014'
+	}
+];
+/**
+ * The Umayyad dirham (R-024, 2026-12-14): the reformed silver coin of AH 79 (698), struck to a
+ * nominal 2.97 g, though sixty undamaged coins of 698–704 average 2.71 g (Wikipedia). At Wasit,
+ * the chief mint, about 6% copper until 717–721, then fine, unalloyed silver (Merkel et al. 2023).
+ */
+const DIRHAM_WEIGHT = wiki('Gold dinar', [
+	'in AH 79 (698 CE) a completely new type of silver coin was struck at 14 mints to a new nominal weight of 2.97 grams.',
+	'The average weight of sixty undamaged specimens of AH 79–84 (698–704 CE) is only 2.71 grams'
+]);
+const DIRHAM_SILVER = book(
+	'merkel-2023',
+	1570,
+	'between AD 717 and 721 there was an abrupt decrease in the copper content (and thus increase in silver fineness) of Umayyad dirhams at the chief mint of Wasit, from approximately six per cent copper to fine, unalloyed silver'
+);
+const DIRHAM_STANDARDS: Standard[] = [
+	{
+		years: [698, 718],
+		grams: 2.97 * 0.94,
+		low: 2.71 * 0.94,
+		high: 2.97 * 0.94,
+		tier: 'D',
+		how: `The nominal 2.97 g (2.71 g on average in the coins of 698–704) with about 6% copper: ${(2.97 * 0.94).toFixed(2)} g of silver (derived), down to ${(2.71 * 0.94).toFixed(2)} g by the coins’ weight. The copper is Wasit’s, the chief mint’s.`,
+		cites: [DIRHAM_WEIGHT, DIRHAM_SILVER],
+		source: 'merkel-2023'
+	},
+	{
+		years: [719, 750],
+		grams: 2.97,
+		low: 2.71,
+		high: 2.97,
+		tier: 'D',
+		how: 'Fine, unalloyed silver at Wasit after 717–721 (taken as pure, derived), at the nominal 2.97 g; down to 2.71 g by the weight of the early coins.',
+		cites: [DIRHAM_WEIGHT, DIRHAM_SILVER],
+		source: 'merkel-2023'
 	}
 ];
 const MEROVINGIAN_STANDARDS: Standard[] = [
@@ -4882,6 +4940,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
 	{ id: 'X-XMS', hub: 'XAU', reach: REACH, anchors: anchorsOf(MEROVINGIAN_STANDARDS) },
 	{ id: 'X-XUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(UMAYYAD_STANDARDS) },
+	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
 	{ id: 'X-XEP', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
 	{ id: 'X-XLT', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
@@ -5047,6 +5106,7 @@ export const ANCIENT_CITES = [
 		...STAVRATON_STANDARDS,
 		...MEROVINGIAN_STANDARDS,
 		...UMAYYAD_STANDARDS,
+		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,
 		...VENLIRA_STANDARDS,
 		...FLORIN_STANDARDS,

@@ -1186,6 +1186,14 @@ export const BOOKS = {
 		file: '.cache/books/jonson-2014-2.pdf',
 		offset: -271
 	},
+	/** Antiquity 97 (396), pp. 1564–1580: printed p. 1564 is PDF p. 1. */
+	'merkel-2023': {
+		citation:
+			'Merkel, S. W., Oravisjärvi, T., & Kershaw, J. (2023). Sources of early Islamic silver: lead isotope analysis of dirhams. Antiquity, 97(396), 1564–1580',
+		url: 'https://doi.org/10.15184/aqy.2023.165',
+		file: '.cache/books/merkel-2023.pdf',
+		offset: -1563
+	},
 	'blet-lemarquand-2010': {
 		citation:
 			'Blet-Lemarquand, M., Bompaire, M., & Morrisson, C. (2010). Platine et plomb dans les monnaies d’or mérovingiennes : nouvelles perspectives analytiques. Revue numismatique, 166, 175–198',

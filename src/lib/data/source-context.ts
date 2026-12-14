@@ -540,6 +540,12 @@ export const CONTEXT: Record<
 		context:
 			'The Frankish silver denier from the 670s to 877: each period’s weight (1.35 g for the Merovingian denier, 1.24 g under Pepin, 1.7 g from Charlemagne’s reform of 793/4) times its silver content as assayed in the Bibliothèque nationale’s coins. Rated B for the two reformed coinages, C between, D for the Merovingian deniers (40% to 100% silver) and Charles the Bald’s irregular coins before 864. Also the Capitulary of Frankfurt’s ceiling for wheat in 794, 4 deniers a modius of 40 to 55 litres (no size is agreed), rated D.'
 	},
+	'merkel-2023': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Umayyad dirham’s silver, 698–750: about 6% copper at Wasit, the chief mint, until 717–721, then fine silver, in a coin of 2.97 g nominal that the early coins average 2.71 g. A single mint’s alloy and a weight range, so D.'
+	},
 	'jonson-2014': {
 		group: 'fx',
 		tier: 'C',

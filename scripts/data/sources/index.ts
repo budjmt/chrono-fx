@@ -759,6 +759,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.5287/ora-447rv5zwe'
 		}
 	},
+	'merkel-2023': {
+		id: 'merkel-2023',
+		name: 'Merkel, Oravisjärvi and Kershaw, “Sources of early Islamic silver” (2023): the Umayyad dirham’s fineness',
+		url: 'https://doi.org/10.15184/aqy.2023.165',
+		license: 'CC BY-NC-ND 4.0; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Merkel, S. W., Oravisjärvi, T., & Kershaw, J.',
+			date: '2023',
+			title: 'Sources of early Islamic silver: lead isotope analysis of dirhams',
+			container: 'Antiquity',
+			detail: '97(396), pp. 1564–1580',
+			url: 'https://doi.org/10.15184/aqy.2023.165'
+		}
+	},
 	'grierson-doc3-1973': {
 		id: 'grierson-doc3-1973',
 		name: 'Grierson, Dumbarton Oaks Catalogue of Byzantine Coins, vol. 3 (1973): the histamenon’s fineness, 913–1081',
