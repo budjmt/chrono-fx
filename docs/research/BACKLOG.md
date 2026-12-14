@@ -118,8 +118,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-078](#r-078) | China's prices 1942–49: joining 1941 to 1950                                     | P2  | open       |             |                                              |
 | [R-079](#r-079) | Articles for four currencies without one                                         | P3  | done       |             |                                              |
 | [R-080](#r-080) | When the royal kip and the South Vietnamese piastre began: 1953 or 1955          | P3  | done       |             |                                              |
+| [R-081](#r-081) | The escudos' $: cifrão or one stroke, by currency and era                        | P3  | open       |             |                                              |
+| [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | open       |             |                                              |
 
-Next free ID: **R-081**.
+Next free ID: **R-083**.
 
 ---
 
@@ -2156,6 +2158,39 @@ P3 · Suited to: the user's decision, or Deep Research · Origin: R-079, 2026-12
   riel", p. 44; link moved from 1953), as the kip and South Vietnam's piastre already did; their 1955–56 rates are
   35 by par with the piastre (**derived**, C). Wikipedia's 1953 is when kip, riel and đồng first appeared on the
   common notes; the riel's article stays its Wikipedia link.
+- **Acceptance:** S1, S3, S4.
+
+<a id="r-081"></a>
+
+### R-081 · The escudos' $: cifrão or one stroke, by currency and era
+
+P3 · Suited to: Codex (images and documents), or Deep Research · Origin: R-059, 2026-12-14
+
+- **Now:** the app draws the cifrão (a `$` with two strokes, its own glyph from `derived-glyphs.ts`) for the
+  Portuguese real (`X-PTR`), Brazil's réis (`X-BRS`) and every escudo (`PTE`, `CVE`, `MZE`, `GWE`, `TPE`, `X-AOE`),
+  through `NOTATIONS` in `overrides.ts`. All of them cite Wikipedia only. "Cifrão" says it "is always written with two
+  vertical lines like , and is the official sign of the Cape Verdean escudo"; for Portugal, that "the cifrão
+  continued to be used as the decimal separator"; for the colonies, "all using the cifrão as decimals separator".
+  Only Cape Verde's citation says two strokes; the others say only that a `$` stood in the decimal's place.
+- **Question:** for each currency, how many strokes the sign had on its own banknotes, coins and official documents
+  (the Banco de Portugal's, the Banco Nacional Ultramarino's, the colonies' official bulletins), and whether that
+  changed over time. Printed matter often shows a one-stroke `$` in Portuguese amounts.
+- **Use:** where the sources show one stroke, the app writes the standard `$` for that currency (or era) instead of
+  drawing the cifrão; where two, a citation of the currency's own time replaces Wikipedia's.
+- **Acceptance:** S1 (an image or page per currency, with its date and where it is held), S4.
+
+<a id="r-082"></a>
+
+### R-082 · Missing escudos: Angola 1914–28, São Tomé, Portuguese India
+
+P3 · Suited to: Codex · Origin: R-081, 2026-12-14
+
+- **Gap:** Wikipedia's "Cifrão" lists escudos for "Portuguese India (1958–1961), Angola (1914–1928 and
+  1958–1977) … and São Tomé and Príncipe (1914–1977)". The catalog has Angola's of 1958–77 (`X-AOE`) and the angolar
+  between, but not Angola's first escudo, São Tomé's escudo (before the dobra, `STD`, 1977) or Portuguese India's
+  escudo (after the rupia).
+- **Question:** each one's dates, the currency it replaced and its successor with the ratios (official texts where
+  possible), its sub-units, and exchange rates or a par with the Portuguese escudo for its years.
 - **Acceptance:** S1, S3, S4.
 
 ## Ideas (post-v1)
