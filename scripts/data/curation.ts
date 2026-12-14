@@ -833,6 +833,31 @@ export const FX_PEGS: {
 			'El peso fuerte, con 1.52160681 gramos de peso y ley de 900 milésimas, era la unidad monetaria.'
 		)
 	},
+	// R-030 (the user's choice, 2026-12-14): from 1872 the peso is the Banco Español's notes, legal
+	// tender from that year, at the gold parity above times (1 + the premium of gold), the mean of
+	// Roldán's June and December figures for each year (Cuadro IV.2; derived).
+	...(
+		[
+			[1872, 10.375, 17.75],
+			[1873, 35.75, 87.5],
+			[1874, 161.5, 109.5],
+			[1875, 111.5, 112.75],
+			[1876, 117.25, 119.5],
+			[1877, 125.5, 123.75],
+			[1878, 113.875, 100.25],
+			[1879, 111.5, 136.25],
+			[1880, 126.125, 106.25],
+			[1881, 93.5, 73]
+		] as const
+	).map(([year, june, december]) => ({
+		id: 'CUP',
+		to: 'GBP',
+		ratio: (((7.988052 * 11) / 12 / (1.52160681 * 0.9)) * (100 + (june + december) / 2)) / 100,
+		years: [year, year] as [number, number],
+		tier: 'C' as const,
+		note: `The Banco Español de La Habana’s notes: gold stood at a premium of ${june}% in June and ${december}% in December, so a gold peso (about 5.35 to the pound) cost ${(1 + (june + december) / 200).toFixed(2)} pesos in notes (the mean; derived).`,
+		cite: book('roldan-2004', 74, ['CUADRO IV.2', 'Premio oro', '161 1/2'])
+	})),
 	{
 		id: 'X-PAP',
 		to: 'GBP',

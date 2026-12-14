@@ -951,8 +951,11 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
 - **Decided by the user 2026-12-13 and integrated** (commit `R-030: …`): the paper peso (`ARM`) at the gold peso's
   mint parity, 1.0365 to the dollar, for 1883–84 (B: convertible at par, Williams pp. 35, 49) and 1881–82 (C: the old
   notes, 25 to a gold peso, still in use); `CUP` 1859–71 by its gold against the pound's, about 5.35 to the pound,
-  C (`FX_PEGS`, `roldan-2004` registered). Golden test added. Still open: Cuba 1872–1914 (the depreciated notes,
-  whose premium Roldán's Cuadro IV.2 gives for 1869–81, then US money 1898–1914); why Agote's 1883 London quotes sit
+  C (`FX_PEGS`, `roldan-2004` registered). Golden test added.
+- **Decided by the user 2026-12-14 and integrated** (commit `R-030: …`): Cuba 1872–81 is the Banco Español's notes,
+  legal tender from 1872: the gold parity times (1 + the premium of gold), the mean of Roldán's June and December
+  figures (Cuadro IV.2, p. 74; **derived**), C: 6.1 pesos to the pound in 1872, 12.6 in 1874, 9.8 in 1881. Still
+  open: Cuba 1882–1914 (the notes after 1881, then US money 1898–1914); why Agote's 1883 London quotes sit
   3.8% above parity; the peso moneda corriente and peso fuerte as currencies (1826–81).
 
 ## Deep history (M5)

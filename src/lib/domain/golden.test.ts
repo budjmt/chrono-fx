@@ -936,7 +936,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Cuba's peso of 1.369 g of gold (Roldán de Montaud 2004, p. 24): 5.35 to the pound, C.
 		near(amount(run(1, 'GBP', 1860, 'CUP', 1860)), 5.347, 0.001);
 		expect(run(1, 'GBP', 1860, 'CUP', 1860)).toMatchObject({ tier: 'C' });
-		expect(at(history.fx.CUP!, 1872) ?? null).toBeNull();
+		// From 1872 the Banco Español's notes: gold at a mean premium of 135.5% in 1874 (Roldán,
+		// Cuadro IV.2; R-030, 2026-12-14).
+		near(amount(run(1, 'GBP', 1874, 'CUP', 1874)), 5.347 * 2.355, 0.01);
+		expect(run(1, 'GBP', 1874, 'CUP', 1874)).toMatchObject({ tier: 'C' });
+		expect(at(history.fx.CUP!, 1882) ?? null).toBeNull();
 	});
 
 	it('meets the market where a silver rate takes over', () => {
