@@ -774,6 +774,35 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/aztecsunderspani00gibs'
 		}
 	},
+	'gage-1648': {
+		id: 'gage-1648',
+		name: 'Gage, The English-American (1648): cacao at 120–140 large or 200 small beans to the real, 1625',
+		url: 'https://www.gutenberg.org/ebooks/54425',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Gage, T.',
+			date: '1648',
+			title:
+				'The English-American his Travail by Sea and Land: or, a New Survey of the West India’s',
+			detail: 'chap. XII (Project Gutenberg ebook 54425)',
+			url: 'https://www.gutenberg.org/ebooks/54425'
+		}
+	},
+	'gemelli-1699-6': {
+		id: 'gemelli-1699-6',
+		name: 'Gemelli Careri, Giro del mondo, vol. 6 (1699): cacao at 60–80 beans to the real in Mexico City, 1697',
+		url: 'https://archive.org/details/girodelmondodeld06geme',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Gemelli Careri, G. F.',
+			date: '1699',
+			title: 'Giro del mondo',
+			detail: 'vol. 6 (Naples: Giuseppe Roselli), pp. 5, 55',
+			url: 'https://archive.org/details/girodelmondodeld06geme'
+		}
+	},
 	'humboldt-1811-3': {
 		id: 'humboldt-1811-3',
 		name: 'Humboldt, Political Essay on the Kingdom of New Spain, vol. 3 (1811): cacao at six beans to the sou',

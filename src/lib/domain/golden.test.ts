@@ -1786,6 +1786,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(silver(1610)).toMatchObject({ tier: 'C' });
 		near(amount(silver(1545)) * OZ, 25.561 / 8 / Math.sqrt(200 * 180), 1e-5);
 		expect(silver(1545)).toMatchObject({ tier: 'D' });
+		near(amount(silver(1625)) * OZ, 25.561 / 8 / 130, 1e-5);
+		near(amount(silver(1697)) * OZ, 25.561 / 8 / Math.sqrt(4800), 1e-5);
+		expect(silver(1697)).toMatchObject({ tier: 'C' });
 		expect(silver(1803)).toMatchObject({ tier: 'C' });
 	});
 

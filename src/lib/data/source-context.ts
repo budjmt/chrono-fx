@@ -372,6 +372,18 @@ export const CONTEXT: Record<
 		context:
 			'Mesoamerican cacao, 1540–1700: Gibson’s ratios of beans to the real by period (180–200 in the middle sixteenth century, 80–150 in the late sixteenth, 50–140 in the seventeenth), each valued at its geometric middle; and 50 to the real at Xochimilco in 1610 (400 to the peso).'
 	},
+	'gage-1648': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Mesoamerican cacao in 1625: Gage’s 120 or 140 of the bigger beans, or 200 of the lesser, to the Spanish real; valued at 130.'
+	},
+	'gemelli-1699-6': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Mesoamerican cacao in 1697: Gemelli Careri’s 60 or 80 beans to the real in Mexico City’s market, as the price of cacao was high or low.'
+	},
 	'humboldt-1811-3': {
 		group: 'fx',
 		tier: 'C',

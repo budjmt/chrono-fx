@@ -5101,6 +5101,8 @@ const GIBSON_358 = GIBSON(
 	358,
 	'The ratios of cacao beans to reales declined from 200 to 1 and 180 to 1 in the middle sixteenth century to 150 to 1, 100 to 1, and 80 to 1 in the late sixteenth century. Rates of 140 to 1, 120 to 1, 80 to 1, 60 to 1, and 50 to 1 were reported in the seventeenth century and of 80 to 1 at the end of the colonial period.'
 );
+const GAGE = (quote: string | string[]) => doc('gage-1648', quote);
+const GEMELLI = (quote: string | string[]) => doc('gemelli-1699-6', quote);
 /** A period's range of beans to the real, valued at its geometric middle, D. */
 const cacaoRange = (
 	years: [number, number],
@@ -5151,7 +5153,35 @@ const CACAO_STANDARDS: Standard[] = [
 		],
 		source: 'gibson-1964'
 	},
-	cacaoRange([1611, 1700], 140, 50, 'the seventeenth century'),
+	cacaoRange([1611, 1624], 140, 50, 'the seventeenth century'),
+	{
+		years: [1625, 1625],
+		grams: REAL_SILVER / 130,
+		low: REAL_SILVER / 200,
+		high: REAL_SILVER / 120,
+		tier: 'C',
+		how: 'Gage, describing Mexico as he found it in 1625: of the bigger beans 120 or 140 to the real, of the lesser 200; valued at 130 (derived), with the lesser beans as the low end.',
+		cites: [
+			GAGE([
+				'In the yeare 1625. when I went to those parts',
+				'In these times of the bigger sort sixscore or sevenscore, and of the lesser sort two hundred are worth a',
+				'Riall, which is sixpence'
+			])
+		],
+		source: 'gage-1648'
+	},
+	cacaoRange([1626, 1696], 140, 50, 'the seventeenth century'),
+	{
+		years: [1697, 1697],
+		grams: REAL_SILVER / Math.sqrt(60 * 80),
+		low: REAL_SILVER / 80,
+		high: REAL_SILVER / 60,
+		tier: 'C',
+		how: 'Gemelli Careri in Mexico City’s market in 1697: 60 or 80 beans to the real, as the price of cacao was high or low; valued at their geometric middle, 69 (derived).',
+		cites: [GEMELLI(['di Gennaio 1697.', 'frutta di Cacao', 'danno 60. e 80. a reale'])],
+		source: 'gemelli-1699-6'
+	},
+	cacaoRange([1698, 1700], 140, 50, 'the seventeenth century'),
 	{
 		years: [1803, 1804],
 		grams: REAL_1772 / 144,

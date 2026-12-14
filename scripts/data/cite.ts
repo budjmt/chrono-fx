@@ -308,6 +308,18 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// The decimal Austrian gulden's first year, 1858 (R-074); read from the Internet Archive's copy.
 	// The API refused the article (HTTP 429) on 2026-12-14; its archived copy of 2026-01-15 (R-082).
 	// The API returned no text on 2026-12-14; its archived copy of 2025-12-27 (R-082). Unsourced.
+	'gage-1648': {
+		citation:
+			'Gage, T. (1648). The English-American his travail by sea and land: or, a new survey of the West India’s (London), chap. XII (Project Gutenberg ebook 54425)',
+		url: 'https://www.gutenberg.org/ebooks/54425',
+		text: 'https://mirrors.xmission.com/gutenberg/5/4/4/2/54425/54425-0.txt'
+	},
+	'gemelli-1699-6': {
+		citation:
+			'Gemelli Careri, G. F. (1699). Giro del mondo, vol. 6 (Naples: Giuseppe Roselli), pp. 5, 55',
+		url: 'https://archive.org/details/girodelmondodeld06geme',
+		text: 'https://archive.org/download/girodelmondodeld06geme/girodelmondodeld06geme_djvu.txt'
+	},
 	'humboldt-1811-3': {
 		citation:
 			'Humboldt, A. de (1811). Political essay on the kingdom of New Spain, trans. J. Black, vol. 3 (London), p. 26',

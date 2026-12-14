@@ -1389,7 +1389,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   period (200 and 180 to the real in the middle sixteenth century; 150, 100, 80 late; 140, 120, 80, 60, 50 in the
   seventeenth; 80 at the end of the colonial period) as ranges at D, 1540–54, 1575–1600 and 1601–1700, each valued
   at its geometric middle (the user's choice); and p. 128's 1610 rate at Xochimilco, about 400 to the peso, so 50 to
-  the real, C. Gibson's 80 at the end disagrees with Humboldt's 144, which stays; both are in the note. Still open:
+  the real, C. Gibson's 80 at the end disagrees with Humboldt's 144, which stays; both are in the note. Then two of
+  Gibson's own sources, out of copyright: Gage (1648, chap. XII, Mexico "the yeare 1625"), 120 or 140 large beans or
+  200 small to the real, C, 1625; and Gemelli Careri (_Giro del mondo_, vol. 6, 1699, p. 55; in Mexico from January
+  1697), 60 or 80 to the real "as the price of cacao is high or low", C, 1697. Clavigero's _History of Mexico_ (1787)
+  gives no rate. Thompson's paper was not found online. Still open:
   Thompson, "Notes on the Use of Cacao in Middle America" (1956), Gibson's source for eighteenth-century prices
   (pp. 97 ff.), for 1701–1802; and Pradeau's _Numismatic History of Mexico_, Seeger's source for 1555.
   <a id="r-044"></a>
