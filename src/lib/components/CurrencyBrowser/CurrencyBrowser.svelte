@@ -20,6 +20,7 @@
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
 	import CurrencyCard, { KIND_LABELS, REGION_LABELS } from './CurrencyCard.svelte';
 	import CurrencyDetail from './CurrencyDetail.svelte';
+	import { setCoverageWhy, type CoverageWhy } from './coverage-why.js';
 	import { Layer } from '#lib/stores/layers.svelte.js';
 
 	/** S4: the advanced search dialog, a filterable, sortable grid of every currency. */
@@ -41,7 +42,8 @@
 		onchoose,
 		onretry,
 		ondetails,
-		onretrydetails
+		onretrydetails,
+		coverageWhy
 	}: {
 		open?: boolean;
 		side?: Side;
@@ -64,7 +66,12 @@
 		/** A detail view opened: load the article text and the citations. */
 		ondetails: () => void;
 		onretrydetails: () => void;
+		/** Why a stretch of a coverage line has its tier, for its flyout. */
+		coverageWhy?: CoverageWhy;
 	} = $props();
+	// The page's, which doesn't change.
+	// svelte-ignore state_referenced_locally
+	if (coverageWhy) setCoverageWhy(coverageWhy);
 
 	let f = $state<BrowseFilters>({ ...DEFAULT_FILTERS });
 
@@ -1004,9 +1011,6 @@
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-		/* Each card its own height: stretched to a row's tallest, a short one had a gap above its
-		   buttons. */
-		align-items: start;
 		gap: 0.75rem;
 		margin: 0;
 		padding: 0;

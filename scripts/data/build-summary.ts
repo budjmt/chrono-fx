@@ -9,12 +9,13 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { convert, type ConversionContext } from '../../src/lib/domain/convert.js';
+import { type ConversionContext } from '../../src/lib/domain/convert.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 import { SLIDER_FIRST_YEAR, yearOf } from '../../src/lib/domain/period.js';
 import type {
 	Catalog,
 	CoverageSpan,
+	Currency,
 	CurrencySummary,
 	GoodsMethod,
 	History,
@@ -24,7 +25,12 @@ import type {
 	Tier,
 	Year
 } from '../../src/lib/domain/types.js';
-import { eraAt, firstYear } from '../../src/lib/data/catalog.js';
+import { firstYear } from '../../src/lib/data/catalog.js';
+import {
+	type CoverageSeries,
+	GOODS_METHODS,
+	seriesResult
+} from '../../src/lib/data/coverage-series.js';
 import { writeDataFile } from './write.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -67,68 +73,35 @@ export function buildSummary(
 	const now = yearOf(snapshot.date);
 
 	// A currency known by several codes converts with each year's (AFA in 1990, AFN today).
-	type Target = { currency: string; pin?: { year: Year } };
-	/** Each year's tier: the first of `to`'s targets that year that converts. */
-	const sweep = (id: string, to: (y: Year) => Target[]) => {
-		const c = byId.get(id)!;
+	/** Each year's tier by `series`, from the first year the slider shows up to last year. */
+	const sweep = (c: Currency, series: CoverageSeries) => {
 		const tiers: (Tier | null)[] = [];
 		for (let y = SLIDER_FIRST_YEAR; y < now; y++) {
-			let tier: Tier | null = null;
-			for (const target of to(y)) {
-				const r = convert(
-					{
-						amount: 1,
-						from: { currency: eraAt(c, y), pin: { year: y } },
-						to: target,
-						method: 'itc'
-					},
-					ctx
-				);
-				if (r.ok) {
-					tier = r.tier;
-					break;
-				}
-			}
-			tiers.push(tier);
+			const r = seriesResult(series, c, y, ctx);
+			tiers.push(r.ok ? r.tier : null);
 		}
 		return spans(tiers, SLIDER_FIRST_YEAR);
 	};
 
 	/**
-	 * Each of a currency's own years by `method`, valued today in US dollars: the methods of the
-	 * years before price indices (convert.ts), for a card that would otherwise show none.
+	 * Each of a currency's own years by a method of the years before price indices (convert.ts),
+	 * valued today in US dollars, for a card that would otherwise show none.
 	 */
-	const byGoods = (c: (typeof catalog.currencies)[number]) => {
+	const byGoods = (c: Currency) => {
 		const from = firstYear(c);
 		if (from === undefined) return undefined;
 		const to = Math.min(c.validTo ?? now - 1, now - 1);
 		const out: Partial<Record<GoodsMethod, CoverageSpan[]>> = {};
-		for (const method of ['metal', 'wheat', 'barley', 'labour'] as const) {
+		for (const method of GOODS_METHODS) {
 			const tiers: (Tier | null)[] = [];
 			for (let y = from; y <= to; y++) {
-				const r = convert(
-					{
-						amount: 1,
-						from: { currency: eraAt(c, y), pin: { year: y } },
-						to: { currency: 'USD' },
-						method
-					},
-					ctx
-				);
+				const r = seriesResult(method, c, y, ctx);
 				tiers.push(r.ok ? r.tier : null);
 			}
 			const s = spans(tiers, from);
 			if (s.length) out[method] = s;
 		}
 		return Object.keys(out).length ? out : undefined;
-	};
-
-	const lastYears = (c: (typeof catalog.currencies)[number]): Year[] => {
-		if (c.validTo === undefined) return [];
-		const cpi = c.economy ? history.cpi[c.economy] : undefined;
-		let priced = c.validTo;
-		while (cpi && priced > cpi.start && cpi.values[priced - cpi.start] == null) priced--;
-		return [...new Set([c.validTo, c.validTo - 1, priced])];
 	};
 
 	const currencies: Record<string, CurrencySummary> = {};
@@ -178,15 +151,8 @@ export function buildSummary(
 		// An amount of that year, valued today (in the currency's successor if it has ended);
 		// failing that, for a currency that has ended, in its own last year: the Rhodesian
 		// pound's prices are known though Zimbabwe's after 1980 aren't yet.
-		const prices = sweep(c.id, () => [
-			{ currency: c.id },
-			// Its last year, the one before, or the last with prices (a last year can fall in a
-			// gap: Zimbabwe's dollars ended in 2009, their prices in 2007).
-			...lastYears(c).map((y) => ({ currency: eraAt(c, y), pin: { year: y } }))
-		]);
-		// Its exchange rate that year, against the US dollar.
-		const fx = c.id === 'USD' ? [] : sweep(c.id, (y) => [{ currency: 'USD', pin: { year: y } }]);
-		// With neither, what it can be valued by instead (the ancient currencies).
+		const prices = sweep(c, 'prices');
+		const fx = c.id === 'USD' ? [] : sweep(c, 'fx');
 		const goods = !prices.length && !fx.length ? byGoods(c) : undefined;
 		currencies[c.id] = {
 			prices,

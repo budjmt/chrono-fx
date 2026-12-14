@@ -400,14 +400,76 @@ test('a currency with no prices or rates shows what it can be valued by instead'
 	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
 	await dialog.getByRole('searchbox').fill('X-XBS');
 	const card = dialog.getByRole('article').filter({ hasText: 'Babylonian shekel' });
-	await expect(card.locator('dt', { hasText: /^In silver$/ })).toBeVisible();
-	await expect(card.locator('dt', { hasText: /^In barley$/ })).toBeVisible();
-	await expect(card.locator('dt', { hasText: /^Prices$/ })).toHaveCount(0);
+	const legend = card.locator('.legend');
+	await expect(legend.getByText('Silver', { exact: true })).toBeVisible();
+	await expect(legend.getByText('Barley', { exact: true })).toBeVisible();
+	await expect(legend.getByText('Prices', { exact: true })).toHaveCount(0);
 	await expect(card).not.toContainText('None');
-	// Its lowest tier, E, is drawn in its colour like the others.
-	const e = card.locator('.tier-chip[data-tier="E"]').first();
+	// Its coverage as lines on one axis of years, each run in its tier's fill; E drawn like the others.
+	const e = card.locator('.band[data-tier="E"]').first();
 	await expect(e).toBeVisible();
-	expect(await e.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(
-		'rgba(0, 0, 0, 0)'
-	);
+	expect(await e.evaluate((el) => getComputedStyle(el).backgroundImage)).not.toBe('none');
+	await expect(card.locator('.timeline')).toContainText('61 BCE');
+});
+
+test('cards in a row are the same height, their coverage level', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	await dialog.getByRole('searchbox').fill('franc');
+	const cards = dialog.getByRole('article');
+	await expect(cards.nth(1)).toBeVisible();
+	const [a, b] = await Promise.all([cards.nth(0).boundingBox(), cards.nth(1).boundingBox()]);
+	if (a && b && Math.abs(a.y - b.y) < 1) {
+		expect(Math.abs(a.height - b.height)).toBeLessThan(1);
+	}
+});
+
+test('the details show what a currency with no prices or rates is valued by, over its own years, with sources on hover', async ({
+	page
+}) => {
+	const dialog = await details(page, 'X-ING', /^Details of Gupta dinar/);
+	const coverage = dialog.locator('.facts .coverage');
+	await expect(coverage.locator('.legend').getByText('Gold', { exact: true })).toBeVisible();
+	await expect(coverage.locator('.legend').getByText('Wheat', { exact: true })).toBeVisible();
+	await expect(dialog.locator('.facts')).not.toContainText('None');
+	// The timeline runs over the dinar's own years, its data's end marked inside them.
+	const ends = coverage.locator('.timeline .tick.start, .timeline .tick.end');
+	await expect(ends).toHaveText(['320 CE', '550 CE']);
+	await expect(coverage.locator('.timeline .tick.marked')).toHaveText('467 CE');
+	await expect(coverage.locator('.data-mark')).toHaveCount(1);
+
+	// Over a stretch of a line, a flyout with the sources that set its tier.
+	const gold = coverage.locator('.track').first();
+	const box = (await gold.boundingBox())!;
+	await page.mouse.move(box.x + 2, box.y + box.height / 2);
+	const flyout = page.locator('.coverage .flyout:popover-open');
+	await expect(flyout).toBeVisible();
+	await expect(flyout).toContainText('320–335 CE');
+	await expect(flyout).toContainText('C · Uncertain');
+	await expect(flyout.locator('li').first()).toBeVisible();
+});
+
+test('a few years of data on a long line can still be hovered', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	await dialog.getByRole('searchbox').fill('cacao');
+	const card = dialog.getByRole('article').filter({ hasText: 'Mesoamerican cacao bean' });
+	// 1803–1821 at the end of a line from 400 BCE: a pixel or two, reached from a few to its left.
+	const line = card.locator('.track').first();
+	const box = (await line.boundingBox())!;
+	await page.mouse.move(box.x + box.width - 8, box.y + box.height / 2);
+	await expect(page.locator('.coverage .flyout:popover-open')).toContainText('Prices');
+	// Drawn wider than its years, but never past the timeline's end.
+	const past = await card.locator('.coverage').evaluate((c) => {
+		const t = c.querySelector('.timeline')!.getBoundingClientRect();
+		return [...c.querySelectorAll('.band')].filter((b) => {
+			const r = b.getBoundingClientRect();
+			return r.left < t.left - 0.5 || r.right > t.right + 0.5;
+		}).length;
+	});
+	expect(past).toBe(0);
 });

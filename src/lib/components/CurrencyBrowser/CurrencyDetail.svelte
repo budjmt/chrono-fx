@@ -13,7 +13,7 @@
 		Reference
 	} from '#lib/domain/types.js';
 	import { refFor, reference, workKey } from '#lib/format/citation.js';
-	import { describeCoverage, territoryName } from '#lib/format/coverage.js';
+	import { territoryName } from '#lib/format/coverage.js';
 	import { dividedInto, isIsoCode, NON_ISO_NOTE, subdivisionNotes } from '#lib/format/currency.js';
 	import { lineageOf, sourceRuns, type SourceRun } from '#lib/format/details.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
@@ -27,6 +27,7 @@
 	import { showPictures } from '#lib/stores/lightbox.svelte.js';
 	import PictureViewer from './PictureViewer.svelte';
 	import UseButtons from './UseButtons.svelte';
+	import CoverageLines, { coverageLines } from './CoverageLines.svelte';
 	import QuotedPassage from './QuotedPassage.svelte';
 
 	/** S5's longer view: history from Wikipedia, every changeover cited, every data source. */
@@ -140,8 +141,6 @@
 		g.note ?? (g.use === 'rare' ? 'Rarely used' : g.use === 'past' ? 'Withdrawn' : undefined);
 	const articleUrl = (title: string) =>
 		`https://en.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
-	const prices = $derived(summary && describeCoverage(summary.prices));
-	const fx = $derived(summary && describeCoverage(summary.fx));
 	const wikiUrl = $derived(
 		c.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(c.wiki.replaceAll(' ', '_'))}` : ''
 	);
@@ -350,30 +349,8 @@
 							</TextButton>{i < summary.splits.length - 1 ? ', ' : ''}{/each}
 					</dd>
 				{/if}
-				<dt>Prices</dt>
-				<dd class="mono" title={prices?.detail}>
-					{#if prices}{prices.range} ·
-						<span class="tier-chip" data-tier={prices.best}>
-							{prices.best}
-						</span>{#if prices.worst !== prices.best}–<span
-								class="tier-chip"
-								data-tier={prices.worst}
-							>
-								{prices.worst}
-							</span>{/if}{:else}{summary ? 'None' : '…'}{/if}
-				</dd>
-				{#if c.id !== 'USD'}
-					<dt>Rate to USD</dt>
-					<dd class="mono" title={fx?.detail}>
-						{#if fx}{fx.range} ·
-							<span class="tier-chip" data-tier={fx.best}>
-								{fx.best}
-							</span>{#if fx.worst !== fx.best}–<span class="tier-chip" data-tier={fx.worst}>
-									{fx.worst}
-								</span>{/if}{:else}{summary ? 'None' : '…'}{/if}
-					</dd>
-				{/if}
 			</dl>
+			<CoverageLines currency={c} lines={coverageLines(c, summary)} loading={!summary} />
 			<div class="use"><UseButtons id={c.id} {name} {selected} {side} {onchoose} /></div>
 		</section>
 

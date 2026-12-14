@@ -40,6 +40,8 @@
 		listName
 	} from '#lib/data/catalog.js';
 	import { coveredRange } from '#lib/domain/coverage.js';
+	import { seriesResult } from '#lib/data/coverage-series.js';
+	import type { CoverageWhy } from '#lib/components/CurrencyBrowser/coverage-why.js';
 	import {
 		formatDate,
 		formatPeriod,
@@ -706,6 +708,26 @@
 		economyName: (id) => conv.history?.economies[id]?.name ?? id
 	};
 
+	/** Why a stretch of a coverage line in the browse dialog has its tier (CoverageLines). */
+	const coverageWhy: CoverageWhy = {
+		explain: (c, series, from, to, tier) => {
+			const { history, lineage, snapshot } = conv;
+			if (!history || !lineage || !snapshot) return undefined;
+			const ctx = { snapshot, history, lineage };
+			const results = [];
+			for (let y = from; y <= to; y++) results.push(seriesResult(series, c, y, ctx));
+			return rangesAt(
+				tier,
+				from,
+				results.map((r) => (r.ok ? r.tier : null)),
+				results.map((r) => (r.ok && r.tier === tier ? ratingKey(r, why) : undefined))
+			);
+		},
+		want: () => {
+			session.wantHistory = true;
+		}
+	};
+
 	/** F9: the range the two methods give for the derived side, and how far off the other one is. */
 	const comparison = $derived.by(() => {
 		const c = comparisonOf(conv.result, conv.alternative);
@@ -1193,6 +1215,7 @@
 				session.wantHistory = true;
 			}}
 			onretrydetails={() => session.loadDetails()}
+			{coverageWhy}
 		/>{/if}
 	{#if dialogs && lightbox.currency}<dialogs.Gallery
 			bind:open={lightbox.open}

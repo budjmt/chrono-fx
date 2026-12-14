@@ -53,9 +53,10 @@
 
 <script lang="ts">
 	import { displayCode, listName } from '#lib/data/catalog.js';
-	import type { CurrencyId, CurrencySummary, GoodsMethod } from '#lib/domain/types.js';
+	import type { CurrencyId, CurrencySummary } from '#lib/domain/types.js';
 	import { isIsoCode, NON_ISO_NOTE } from '#lib/format/currency.js';
-	import { describeCoverage, territoryName } from '#lib/format/coverage.js';
+	import { territoryName } from '#lib/format/coverage.js';
+	import CoverageLines, { coverageLines } from './CoverageLines.svelte';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
 	import type { Side } from '#lib/stores/converter.svelte.js';
 	import UseButtons from './UseButtons.svelte';
@@ -103,21 +104,7 @@
 		c.issuers.map((t) => ({ code: t, name: territoryName(t, territoryNames) }))
 	);
 	const shownIssuers = $derived(issuers.slice(0, MAX_ISSUERS));
-	const prices = $derived(summary && describeCoverage(summary.prices));
-	const fx = $derived(summary && describeCoverage(summary.fx));
-	/** What a currency without prices or rates (one before 1500) can be valued by instead. */
-	const GOODS: { method: GoodsMethod; label: (c: Currency) => string }[] = [
-		{ method: 'metal', label: (c) => (c.metal === 'XAU' ? 'In gold' : 'In silver') },
-		{ method: 'wheat', label: () => 'In wheat' },
-		{ method: 'barley', label: () => 'In barley' },
-		{ method: 'labour', label: () => 'In days of work' }
-	];
-	const goods = $derived(
-		GOODS.flatMap(({ method, label }) => {
-			const cov = summary?.goods?.[method] && describeCoverage(summary.goods[method]);
-			return cov ? [{ label: label(c), cov }] : [];
-		})
-	);
+	const lines = $derived(coverageLines(c, summary));
 	const code = $derived(displayCode(c.id));
 	const name = $derived(listName(c));
 	const headingId = $derived(`card-${c.id}`);
@@ -130,28 +117,6 @@
 	{#each ids ?? [] as id, i (id)}<TextButton title="Show {nameOf(id)}" onclick={() => onjump(id)}>
 			{displayCode(id)}
 		</TextButton>{i < (ids?.length ?? 0) - 1 ? ', ' : ''}{/each}
-{/snippet}
-
-{#snippet coverage(label: string, cov: ReturnType<typeof describeCoverage>)}
-	<dt>{label}</dt>
-	<dd class="mono">
-		{#if cov}
-			<span title="Reliability by year: {cov.detail}">
-				{cov.range}<span class="visually-hidden">, reliability</span>
-				<span class="tiers">
-					<span class="tier-chip" data-tier={cov.best}>
-						{cov.best}
-					</span>{#if cov.worst !== cov.best}–<span class="tier-chip" data-tier={cov.worst}>
-							{cov.worst}
-						</span>{/if}
-				</span>
-			</span>
-		{:else if loading}
-			<span class="muted">…</span>
-		{:else}
-			<span class="muted">None</span>
-		{/if}
-	</dd>
 {/snippet}
 
 <article
@@ -250,14 +215,8 @@
 			<dt>Became</dt>
 			<dd class="links">{@render codes(summary.successors)}</dd>
 		{/if}
-		{#if goods.length}
-			<!-- In place of prices and rates, which it has none of. -->
-			{#each goods as g (g.label)}{@render coverage(g.label, g.cov)}{/each}
-		{:else}
-			{@render coverage('Prices', prices)}
-			{#if c.id !== 'USD'}{@render coverage('Rate to USD', fx)}{/if}
-		{/if}
 	</dl>
+	<CoverageLines currency={c} {lines} {loading} />
 	<div class="actions">
 		<UseButtons id={c.id} {name} {selected} {side} {onchoose} />
 	</div>
@@ -419,19 +378,11 @@
 	.years {
 		font-variant-numeric: tabular-nums;
 	}
-	.mono {
-		font-family: var(--mono);
-		font-size: 0.78rem;
-	}
-	.tiers {
-		margin-left: 0.3rem;
-		font-weight: 600;
-	}
-	.muted {
-		color: var(--text-muted);
+	/* The coverage and buttons at the foot, level across a row of cards. */
+	.card > :global(.coverage) {
+		margin-top: auto;
 	}
 	.actions {
-		margin-top: auto;
 		padding-top: 0.35rem;
 	}
 </style>

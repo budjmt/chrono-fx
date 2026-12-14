@@ -74,3 +74,20 @@ export function territoryName(code: string, withdrawn: Record<string, string> = 
 	}
 	return name;
 }
+
+const STEPS = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000];
+
+/**
+ * Round years for a timeline's ticks from `lo` to `hi` (astronomical), at most `most` of them,
+ * round as written, so 2000 BCE (-1999), not -2000 (2001 BCE).
+ */
+export function timelineTicks(lo: Year, hi: Year, most = 5): Year[] {
+	const step = STEPS.find((s) => (hi - lo + 1) / s <= most) ?? STEPS.at(-1)!;
+	const ticks: Year[] = [];
+	// BCE: written 1 - y.
+	for (let n = Math.floor((1 - lo) / step) * step; n >= Math.max(1 - hi, 1); n -= step) {
+		if (n > 0) ticks.push(1 - n);
+	}
+	for (let y = Math.ceil(Math.max(lo, 1) / step) * step; y <= hi; y += step) ticks.push(y);
+	return ticks;
+}
