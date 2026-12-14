@@ -1183,8 +1183,22 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 					to: 1846,
 					value: 4000,
 					tier: 'B',
-					basis: 'raised to 4$000 in 1846; later years aren’t given',
+					basis: 'raised to 4$000 in 1846',
 					cite: BRAZIL_ESCUDO
+				},
+				{
+					// R-075: a quarter of the peça's 13.145 g of fine gold over the mil réis's 0.822 g
+					// (derived): 4$000 until the Republic. The escudo wasn't struck after 1848–54.
+					from: 1847,
+					to: 1888,
+					value: 4000,
+					tier: 'C',
+					basis:
+						'by the gold standard of 1846, the peça at 16$000 and the mil réis at 822.076 mg of gold (derived)',
+					cite: wiki('Brazilian real (old)', [
+						'In 1846, a gold standard was established with the mil réis set at 822.076 mg gold',
+						'with the peça becoming 8,000 Portuguese réis in 1837 versus 16,000 Brazilian réis in 1846'
+					])
 				}
 			]
 		}

@@ -240,6 +240,9 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XLT', 'écu', 1715)?.value).toBeCloseTo(3.625);
 		expect(at('X-XLT', 'écu', 1720)).toMatchObject({ value: 7.5, tier: 'D' });
 		expect(at('X-XLT', 'écu', 1722)).toMatchObject({ value: 7.5, tier: 'B' });
+		// Brazil's escudo at 4$000 by the gold standard of 1846, to 1888 (R-075).
+		expect(at('X-BRS', 'gold escudo', 1870)).toMatchObject({ value: 4000, tier: 'C' });
+		expect(at('X-BRS', 'gold escudo', 1890)).toBeUndefined();
 		// The Ottoman kese of 50,000 akçe in the seventeenth century (R-075).
 		expect(at('X-OTA', 'kese', 1650)).toMatchObject({ value: 50_000, tier: 'C' });
 		expect(at('X-OTA', 'kese', 1550)).toBeUndefined();

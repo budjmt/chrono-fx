@@ -2037,8 +2037,11 @@ P3 · Suited to: Codex · Origin: R-071
   kese-i Rumi equalling 50,000 akçes", for large sums in the financial registers from "the seventeenth century"
   (the Egyptian purse, kese-i Mısri, 25,000 paras or 60,000 akçe). Not on the kuruş: no source here gives its value
   in kuruş after 1688.
-- **Still open:** the kese in kuruş after 1688; Brazil's gold escudo after
-  1846; the escudo before 1642. Wikipedia's "Spanish escudo" says it "was initially worth 16 reales", but the
+- **Brazil's escudo after 1846, 2026-12-14 (Claude Code):** 4$000 for 1847–1888, C, by the gold standard of 1846
+  ("Brazilian real (old)": the mil réis "set at 822.076 mg gold", the peça "16,000 Brazilian réis in 1846"; a quarter
+  of the peça's 13.145 g over 0.822 g, **derived**). Not struck after the reform of 1848–54; no value after the
+  Republic of 1889.
+- **Still open:** the kese in kuruş after 1688; the escudo before 1642. Wikipedia's "Spanish escudo" says it "was initially worth 16 reales", but the
   escudo is usually said to have been introduced at 350 maravedís (about 10 reales) and raised in steps; neither is
   used until a quotable source with dates is found (2026-12-11).
 - **Mexico's escudo, 2026-12-11:** 2 pesos for 1822–1862, C (Wikipedia, "Mexican peso": "15 or 16 silver reales were
