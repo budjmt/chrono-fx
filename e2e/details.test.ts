@@ -339,6 +339,8 @@ test('a quotation’s lines, its source’s too, end where the article’s below
 }) => {
 	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
 	const history = dialog.locator('section.history');
+	// The article, not its "Loading…" line, which goes when the article comes.
+	await expect(history.locator('.attribution')).toBeVisible();
 	const article = (await history.locator(':scope > p').first().boundingBox())!;
 	const right = article.x + article.width;
 	const quote = history.locator('blockquote').first();
