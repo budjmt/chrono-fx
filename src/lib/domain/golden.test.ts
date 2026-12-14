@@ -2538,7 +2538,7 @@ describe('golden: a labourer’s day in England, 1342–1350 (M5)', () => {
 	});
 });
 
-describe('golden: a labourer’s day in England, 1401–2007 (R-034, R-083)', () => {
+describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', () => {
 	const days = (year: number) => amount(run(1, 'GBP', year, 'X-XWG', year, 'cti'));
 
 	it('is a mason’s labourer’s 3¾ to 4¼ pence in the fifteenth century (C)', () => {
@@ -2603,7 +2603,7 @@ describe('golden: a labourer’s day in England, 1401–2007 (R-034, R-083)', ()
 		near(days(1969), 240 / 504, 1e-5); // £11 11s for 44 hours: eight hours, 42s
 		near(days(1981), 240 / 3072, 1e-5); // £64.00 for 40 hours: £12.80 a day
 		expect(run(1, 'GBP', 1937, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'GBP', 1960, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'GBP', 1965, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('takes the hourly farm minimum from members and a minister, 1983–2007 (D, C)', () => {
@@ -2613,7 +2613,14 @@ describe('golden: a labourer’s day in England, 1401–2007 (R-034, R-083)', ()
 		expect(run(1, 'GBP', 2000, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
 		expect(run(1, 'GBP', 2007, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
 		expect(run(1, 'GBP', 1990, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
-		expect(run(1, 'GBP', 2008, 'X-XWG', 2008, 'cti').ok).toBe(false);
+	});
+
+	it('takes the Wages Board’s reports for 1953–1961 and 2009 (C)', () => {
+		near(days(1955), 240 / ((127 * 12 * 8) / 47), 1e-5);
+		near(days(1961), 240 / ((169 * 12 * 8) / 46), 1e-5);
+		near(days(2009), 1 / (6.26 * 8), 1e-5);
+		expect(run(1, 'GBP', 1958, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'GBP', 2008, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('is joined to the statute’s 1½ pence only by interpolation, rated E', () => {

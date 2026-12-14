@@ -384,11 +384,17 @@ export const CONTEXT: Record<
 		context:
 			'A labourer’s day in England, 1894–1913: the Board of Trade’s yearly index of ordinary farm labourers’ weekly cash wages in England and Wales, from the same 156 farms each year, carrying Bowley’s 13s 4d of 1892–93 forward: about 26 pence a day in the 1890s, 29 by 1913. The chaining is derived; the index and Bowley’s averages differ by a few per cent where they overlap.'
 	},
+	'awb-reports': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A labourer’s day in England, 1953–1961 and 2009: the national minimum wage of an adult farm worker in England and Wales, from the government’s reports on the Agricultural Wages Board: eight hours at the week’s hourly rate (47 hours, 46 from 1960), and in 2009 at the grade 2 standard worker’s hourly rate. A minimum, below what many earned.'
+	},
 	'hansard-agricultural-wages': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A labourer’s day in England, 1921–2007: the minimum wage of an ordinary adult farm worker in England and Wales, as stated in the Commons. Until 1939 an average of county committees’ rates; from 1940 one national rate. A sixth of the week is a day, or eight hours once the hours are given (1969 on). 1983, 1998 and 2000 come from members’ speeches, not ministers’ answers, and are rated D. Many earned more than the minimum. Years between statements are interpolated; 2008 and 2009 have none.'
+			'A labourer’s day in England, 1921–2007: the minimum wage of an ordinary adult farm worker in England and Wales, as stated in the Commons. Until 1939 an average of county committees’ rates; from 1940 one national rate. A sixth of the week is a day, or eight hours once the hours are given (1969 on). 1983, 1998 and 2000 come from members’ speeches, not ministers’ answers, and are rated D. Many earned more than the minimum. Years between statements are interpolated; 1953–1961 and 2009 come from the Board’s reports.'
 	},
 	'wiki-aureus': {
 		group: 'fx',
@@ -448,7 +454,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money of 2007 or earlier.'
+			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money of 2009 or earlier.'
 	},
 	'wiki-denarius': {
 		group: 'fx',

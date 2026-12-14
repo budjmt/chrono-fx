@@ -1110,6 +1110,20 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   Farm wages stand for unskilled work, as building labourers' wages are known only for towns in this book (London 2s
   2d a day about 1778, p. 82).
 
+### English day wages, 1953–1961 and 2009 (2026-12-14, R-034)
+
+- **Used:** source `awb-reports`. (1) MAFF, _Safety, Health, Welfare and Wages in Agriculture_ (HMSO, 1962; the
+  University of Southampton's scan, CC BY-NC-ND 3.0), Appendix VI, p. 37: "Minimum Weekly Agricultural Wage
+  Adult Male Workers", each rate with its dates, 70s (March 1945) to 169s (2 January 1961), and the week's hours
+  (48, 47 from 13 March 1949, 46 from 22 February 1960). Read from the page image. (2) Defra and the Welsh Assembly
+  Government, _Report on Wages in Agriculture 2009_ (TSO, 2011; Open Government Licence), p. 18: "taking the rate
+  for a Grade 2 Standard Worker from £6.26 to £6.40 per hour" (from 1 October 2009); p. 17 gives £244.14 for the
+  standard week, 39 hours at £6.26.
+- **Rule (derived):** the rate in force on 1 July of each year, eight hours at its hourly rate: 19s 3d (1953) to
+  29s 4½d (1961); £50.08 (2009). C. Hansard's averages for 1945–52 stay; the report's rates differ from them by the
+  timing of changes within each year.
+- **Not used:** the 1999 report (Internet Archive lending copy only).
+
 ### English day wages, 1983–2007 (2026-12-14, R-034)
 
 - **Used:** Hansard as TheyWorkForYou republishes it (hansard.parliament.uk answers scripts with HTTP 403; a

@@ -2390,7 +2390,8 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				...rogersWages(),
 				...bowleyWages(),
 				...boardOfTradeWages(),
-				...hansardWages()
+				...hansardWages(),
+				...awbWages()
 			]
 		},
 		{ id: 'X-XBL', hub: 'XAG', reach: REACH, anchors: await babylonBarley() }
@@ -3230,7 +3231,7 @@ const SPEECHES = new Set([1983, 1998, 2000]);
 const money = (pence: number): string => {
 	const p = Math.round(pence * 2) / 2;
 	const s = Math.floor(p / 12);
-	const d = p - s * 12;
+	const d = `${Math.floor(p - s * 12) || ''}${p % 1 ? '½' : ''}`;
 	return s >= 100
 		? `£${Math.floor(s / 20)} ${s % 20}s${d ? ` ${d}d` : ''}`
 		: `${s}s${d ? ` ${d}d` : ''}`;
@@ -3255,6 +3256,55 @@ const hansardWages = (): AncientAnchor[] =>
 			tier: SPEECHES.has(year) ? 'D' : 'C',
 			source: 'hansard-agricultural-wages',
 			note: `A labourer’s day in England, ${year}: about ${dayText} (${(240 / day).toFixed(2)} days for a pound), ${rule} (${when}). A minimum, below what many earned.${who} ${citeText(HANSARD_CITES[cite])}`,
+			hub: 'GBP'
+		};
+	});
+const AWB_CITES = {
+	1962: book('maff-1962', 37, [
+		'Minimum Weekly Agricultural Wage* Adult Male Workers',
+		'13 March, 1949 to 21st February, 1960'
+	]),
+	2009: book(
+		'defra-2011',
+		18,
+		'taking the rate for a Grade 2 Standard Worker from £6.26 to £6.40 per hour'
+	)
+};
+/**
+ * The national minimum for an adult male farm worker in England and Wales in force on 1 July of
+ * each year 1953–1961, shillings a week and the week's hours (MAFF 1962, Appendix VI, read from
+ * the page image), and the grade 2 standard worker's hourly rate for January–September 2009
+ * (Defra). A day is eight hours at the hourly rate: derived.
+ */
+const AWB_RATES: [number, number, number, string, keyof typeof AWB_CITES][] = [
+	[1953, 113 * 12, 47, '113s for 47 hours, 18 August 1952 to 16 August 1953', 1962],
+	[1954, 120 * 12, 47, '120s for 47 hours, 17 August 1953 to 23 January 1955', 1962],
+	[1955, 127 * 12, 47, '127s for 47 hours, 24 January 1955 to 22 January 1956', 1962],
+	[1956, 135 * 12, 47, '135s for 47 hours, 23 January to 23 September 1956', 1962],
+	[1957, 141 * 12, 47, '141s for 47 hours, 24 September 1956 to 27 October 1957', 1962],
+	[1958, 150 * 12, 47, '150s for 47 hours, 28 October 1957 to 26 October 1958', 1962],
+	[1959, 156 * 12, 47, '156s for 47 hours, 27 October 1958 to 21 February 1960', 1962],
+	[1960, 160 * 12, 46, '160s for 46 hours, 22 February 1960 to 1 January 1961', 1962],
+	[1961, 169 * 12, 46, '169s for 46 hours, from 2 January 1961', 1962],
+	[
+		2009,
+		6.26 * 240 * 8,
+		8,
+		'£6.26 an hour for a grade 2 standard worker, January to September 2009',
+		2009
+	]
+];
+const awbWages = (): AncientAnchor[] =>
+	AWB_RATES.map(([year, week, hours, rate, cite]): AncientAnchor => {
+		const day = (week * 8) / hours;
+		const dayText = year >= 1971 ? `£${(day / 240).toFixed(2)}` : money(day);
+		return {
+			year,
+			span: 0,
+			value: 240 / day,
+			tier: 'C',
+			source: 'awb-reports',
+			note: `A labourer’s day in England, ${year}: about ${dayText} (${(240 / day).toFixed(2)} days for a pound), eight hours at the farm worker’s minimum in England and Wales (${rate}). A minimum, below what many earned. ${citeText(AWB_CITES[cite])}`,
 			hub: 'GBP'
 		};
 	});
@@ -4872,6 +4922,7 @@ export const ANCIENT_CITES = [
 		label: 'ANCIENT X-XWG 1921–2007 (Hansard)',
 		cite
 	})),
+	...Object.values(AWB_CITES).map((cite) => ({ label: 'ANCIENT X-XWG 1953–2009 (AWB)', cite })),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 800–1070 (Byzantium)', cite })),
 	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 550–1092 (Byzantium)', cite })),

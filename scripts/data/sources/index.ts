@@ -1106,6 +1106,24 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/op1256333-1001'
 		}
 	},
+	'awb-reports': {
+		id: 'awb-reports',
+		name: 'Reports of the Agricultural Wages Board’s proceedings: farm workers’ minimum wages in England and Wales (1953–1961, 2009)',
+		url: 'https://archive.org/details/op1265993-1001',
+		license:
+			'Crown copyright: the 1962 report expired-term HMSO text, its scan CC BY-NC-ND 3.0; the 2009 report Open Government Licence v3.0; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Ministry of Agriculture, Fisheries and Food; Defra',
+			date: '2011',
+			title:
+				'Safety, Health, Welfare and Wages in Agriculture (1962); Report on Wages in Agriculture 2009 (2011)',
+			detail:
+				'1962 report, Appendix VI, p. 37 (minimum weekly wage of adult male workers, 1945–1961, with hours); 2009 report, Appendix III, p. 18 (grade 2 standard worker)',
+			publisher: 'HMSO; The Stationery Office',
+			url: 'https://archive.org/details/op1265993-1001'
+		}
+	},
 	'hansard-agricultural-wages': {
 		id: 'hansard-agricultural-wages',
 		name: 'Hansard, statements of farm workers’ minimum wages in England and Wales (1921–2007)',

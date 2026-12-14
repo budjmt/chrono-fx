@@ -1070,6 +1070,24 @@ export const BOOKS = {
 		file: '.cache/books/bot-abstract-1916.pdf',
 		offset: 24
 	},
+	// MAFF's report on safety, health, welfare and wages in agriculture to 30 September 1961 (HMSO,
+	// 1962; the University of Southampton's scan). Printed pages are PDF pages.
+	'maff-1962': {
+		citation:
+			'Ministry of Agriculture, Fisheries and Food (1962). Safety, Health, Welfare and Wages in Agriculture: report of proceedings under the Agricultural Wages Act, 1948, to 30 September 1961. London: HMSO',
+		url: 'https://archive.org/details/op1265993-1001',
+		file: '.cache/books/maff-1962.pdf',
+		offset: 0
+	},
+	// Defra and the Welsh Assembly Government's Report on Wages in Agriculture, 2009 (TSO, 2011).
+	// Printed p. 17 is PDF p. 19.
+	'defra-2011': {
+		citation:
+			'Defra and Welsh Assembly Government (2011). Report on Wages in Agriculture, 1 January to 31 December 2009. London: The Stationery Office',
+		url: 'https://www.gov.uk/government/publications/report-on-wages-in-agriculture-1-january-to-31-december-2009',
+		file: '.cache/books/defra-2011.pdf',
+		offset: 2
+	},
 	'rogers-1902': {
 		citation:
 			'Rogers, J. E. T. (1902). A History of Agriculture and Prices in England, vol. VII, 1703–1793, part I. Oxford: Clarendon Press',

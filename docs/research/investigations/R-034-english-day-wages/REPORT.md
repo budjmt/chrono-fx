@@ -168,3 +168,11 @@ eight hours at the hourly rate: the speeches D, 2006–07 C; quotes checked on T
 left-out statements are in m0-data-sources.md, "English day wages, 1983–2007". Pre-2000 written answers were not
 searchable (neither Hansard's search nor TheyWorkForYou indexes them), so ministers' answers for 1982–1999 may
 exist unread.
+
+## 2026-12-14 · The Wages Board's reports: 1953–1961 and 2009 (Claude Code)
+
+MAFF's report of 1962 (Appendix VI, p. 37) lists every national minimum for adult male farm workers from March
+1945 to January 1961 with the week's hours; Defra's report for 2009 gives the grade 2 standard worker's £6.26 an
+hour (to 30 September 2009). Points for 1953–1961 (the rate on 1 July, eight hours at the hourly rate) and 2009, C.
+England's series now runs unbroken, with interpolation between points, from 1401 to 2009, and the US minimum wage
+takes over in 2010. Weakest stretch: 1983–1997, members' speeches (D) with 1984–97 interpolated.
