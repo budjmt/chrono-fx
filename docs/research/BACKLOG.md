@@ -1423,7 +1423,9 @@ and Byzantine gold wages.
     currency `X-XMS`, the Merovingian solidus (575–675), with the tremissis as a third (the user's choice, "solidus
     too"). 3.67 g (Table 1's royal solidi, derived) at 95%, 91% and 87% gold by reign to 639 (C), then 47% and
     38.5% (D). No link to the Frankish denier: no source found for the solidus in deniers at 675.
-  - Still open: stavraton weights for 1449–53; DOC 4 for Nicaea (open on the Internet Archive); Grierson and
+  - DOC 4 for Nicaea, read 2026-12-14: "somewhat in excess of 16 carats" (pp. 51–52), now the low end of the 1204–58
+    range (see m5/byzantine-gold.md); no average weight.
+  - Still open: stavraton weights for 1449–53; an average weight for Nicaea's hyperpyra (DOC 4's catalogue); Grierson and
     Blackburn, _Medieval European Coinage_ 1, for a legal weight of the Merovingian coins.
 
 <a id="r-051"></a>

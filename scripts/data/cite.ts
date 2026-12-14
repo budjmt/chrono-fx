@@ -977,6 +977,14 @@ export const BOOKS = {
 		file: '.cache/books/grierson-doc5-1999.pdf',
 		offset: 16
 	},
+	// Open on the Internet Archive (CC BY-NC-ND 4.0). Printed page p is PDF page p + 14.
+	'hendy-doc4-1999': {
+		citation:
+			'Hendy, M. F. (1999). Catalogue of the Byzantine Coins in the Dumbarton Oaks Collection and in the Whittemore Collection, vol. 4: Alexius I to Michael VIII, 1081–1261, part 1. Washington: Dumbarton Oaks',
+		url: 'https://archive.org/details/docoins-4',
+		file: '.cache/books/hendy-doc4-1999.pdf',
+		offset: 14
+	},
 	'morrisson-cheynet-2002': {
 		citation:
 			'Morrisson, C., & Cheynet, J.-C. (2002). Prices and wages in the Byzantine world. In A. E. Laiou (Ed.), The economic history of Byzantium (Vol. 2, pp. 815–878). Dumbarton Oaks',

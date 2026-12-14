@@ -274,3 +274,13 @@ Suggested model (all derived, tier D): Frankish tremissis ≈1.3 g; ≈90% gold 
 | `(local research downloads, not kept)/dl-byzantine/kershaw2024/a.html`              | Kershaw et al., _Antiquity_ 2024 (HTML)                                                  | CC BY-NC-ND 4.0 |
 
 Page images checked: `(local research downloads, not kept)/img-byz/p931*.png` (EHB p. 817).
+
+## Nicaea's hyperpyron, checked against DOC 4 (2026-12-14, R-050)
+
+Hendy, _Catalogue of the Byzantine Coins in the Dumbarton Oaks Collection_, vol. 4, part 1 (Dumbarton Oaks, 1999;
+archive.org `docoins-4`, CC BY-NC-ND 4.0), pp. 51–52: Pachymeres puts the gold at two-thirds of the weight under John
+III, "16 carats fine"; Pegolotti gives 16½ to 16¾ carats for the hyperpyra of c. 1221–61; specific gravities give
+15½ to 18⅛ carats, and Hendy concludes "a gold content of somewhat in excess of 16 carats". The app keeps Morrisson
+and Cheynet's 73% (17½ carats) as the value for 1204–58 and now takes 16 carats (66.7%) as the low end of its range
+(was 70%). DOC 4 gives no average weight for Nicaean hyperpyra; its catalogue lists single coins (4.21 g, for one),
+not read into an average, so the twelfth-century 4.35 g still stands.

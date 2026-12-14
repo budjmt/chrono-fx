@@ -3442,13 +3442,19 @@ const HYPERPYRON_STANDARDS: Standard[] = [
 	{
 		years: [1204, 1258],
 		grams: 4.35 * 0.73,
-		low: 4.35 * 0.7,
+		low: (4.35 * 16) / 24,
 		high: 4.35 * 0.73,
 		tier: 'C',
-		how: 'Under the Empire of Nicaea, about 4.35 g at 73% gold, down to 70% in 1230–60.',
+		how: 'Under the Empire of Nicaea, about 4.35 g at 73% gold, down to 70% in 1230–60; Hendy (DOC 4) puts the hyperpyra of John III and after a little above 16 carats (67%), the low end of the range.',
 		cites: [
 			MC_TABLE2('mid-13th century 73'),
 			book('morrisson-2002', 933, 'from around 17 carats (70%) during the period 1230–60'),
+			book('hendy-doc4-1999', 51, 'Its gold content thus stood at 16 carats fine'),
+			book(
+				'hendy-doc4-1999',
+				52,
+				'a gold content of somewhat in excess of 16 carats seems to be the correct one'
+			),
 			DOC5(42, 'The average weight of twelfth-century Byzantine hyperpyra is about 4.35 g')
 		],
 		source: 'morrisson-cheynet-2002'
