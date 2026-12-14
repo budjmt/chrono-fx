@@ -22,7 +22,7 @@ const names = new Intl.DisplayNames(['en'], { type: 'region' });
 const issuerName = (t: string) => catalog.territoryNames?.[t] ?? names.of(t) ?? t;
 
 const entries = catalog.currencies.filter((c) => !c.familyOf);
-const leadOnly: Details = { ...details, extra: {} };
+const leadOnly: Details = { ...details, extra: {}, histories: {} };
 const rows = entries.map((c) => ({
 	before: scoreDoc(c, catalog, leadOnly, summary, issuerName),
 	after: scoreDoc(c, catalog, details, summary, issuerName),

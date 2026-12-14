@@ -47,13 +47,16 @@ export function scoreDoc(
 	};
 	const lead = c.wiki ? (details.articles[c.wiki]?.lead ?? []) : [];
 	const extra = details.extra?.[c.id]?.paragraphs ?? [];
-	const text = [...lead, ...extra].join(' ');
+	// A cited history (sources/histories.ts) is about this currency by construction.
+	const history = details.histories?.[c.id]?.paragraphs.map((p) => p.text) ?? [];
+	const text = [...history, ...lead, ...extra].join(' ');
 	const lower = text.toLowerCase();
 	const name = baseName(c.name);
 
 	// 2: an article about this currency, not a neighbour's (the Andorran peseta's is Spain's).
 	const own =
-		!!c.wiki && (c.wiki.toLowerCase().includes(name) || lower.includes(name)) && !!lead.length;
+		!!history.length ||
+		(!!c.wiki && (c.wiki.toLowerCase().includes(name) || lower.includes(name)) && !!lead.length);
 	add(2, own, 'article about this currency');
 	// 2: enough to read: 600+ characters (1 for 250+).
 	if (text.length >= 600) score += 2;

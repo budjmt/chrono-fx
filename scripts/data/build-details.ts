@@ -20,6 +20,7 @@ import {
 import { subunitsByCurrency } from './subunits.js';
 import { denominationsByCurrency } from './denominations.js';
 import { notesByCurrency } from './sources/notes.js';
+import { historiesByCurrency } from './sources/histories.js';
 import { unusedByCurrency } from './sources/unused.js';
 import { writeDataFile } from './write.js';
 
@@ -181,7 +182,8 @@ export async function buildDetails(
 			generatedAt: '',
 			license: { name: '', url: '' },
 			retrieved: '',
-			articles
+			articles,
+			histories: historiesByCurrency()
 		};
 		for (const c of catalog.currencies) {
 			if (c.familyOf || !c.wiki || !articles[c.wiki]) continue;
@@ -222,7 +224,8 @@ export async function buildDetails(
 		subunits,
 		denominations,
 		unused: unusedByCurrency(),
-		notes: notesByCurrency()
+		notes: notesByCurrency(),
+		histories: historiesByCurrency()
 	};
 }
 

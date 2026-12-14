@@ -39,7 +39,13 @@ or begin as it ends (the Yugoslav Kingdom's dinars for the 1990s dinar). Referen
 "See also" and similar are skipped, as are sections too short to add anything.
 
 Everything shown is from the cited sources: the added text is Wikipedia's own, not written for
-the app. Points that need other data (a symbol, a picture, a lineage link, price data) are
+the app.
+
+Where no article covers the currency itself (the Merovingian solidus has only the tremissis's),
+a short history is written for the app from scholarly sources (`sources/histories.ts`), shown
+before the article. Each statement is in the quoted passages of its paragraph's sources, which
+`pnpm data:citations` checks, and each paragraph names them. Such a history counts as an article
+about the currency. Points that need other data (a symbol, a picture, a lineage link, price data) are
 improved where the data is gathered; the report lists what each page still lacks.
 
 A currency's name is looked for without its years or the app's qualifier ("Uruguayan peso" for

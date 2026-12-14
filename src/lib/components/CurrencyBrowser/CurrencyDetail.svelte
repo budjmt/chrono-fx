@@ -122,6 +122,7 @@
 	/** Series found but kept out of conversions, with why. */
 	const unused = $derived(details?.unused?.[c.id] ?? []);
 	const notes = $derived(details?.notes?.[c.id] ?? []);
+	const story = $derived(details?.histories?.[c.id]);
 	/** Every digit, as published. */
 	const published = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 6 });
 	const dayOf = (iso: string) =>
@@ -391,6 +392,24 @@
 
 		<section class="history" aria-labelledby="detail-history">
 			<h4 id="detail-history">History</h4>
+			{#if story}
+				<!-- Written for the app where the article is missing or a neighbour's: each paragraph cited. -->
+				{#each story.paragraphs as p, i (i)}<p>
+						<CurrencyText text={p.text} near={[c.id]} except={c.id} />
+						<!-- eslint-disable svelte/no-navigation-without-resolve -->
+						<span class="ref">
+							({#each p.sources as s, j (j)}{j ? SOURCE_SEPARATOR : ''}<a
+									href={s.url}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									{s.citation}
+								</a>{/each})
+						</span>
+						<!-- eslint-enable svelte/no-navigation-without-resolve -->
+					</p>{/each}
+				{#if article}<h5 class="section-name">{c.wiki}</h5>{/if}
+			{/if}
 			{#if article}
 				{#each article.lead as p, i (i)}<p><CurrencyText text={p} except={c.id} /></p>{/each}
 				{#if extra}
@@ -416,7 +435,7 @@
 				</p>
 			{:else if c.wiki}
 				<p class="muted">Loading…</p>
-			{:else}
+			{:else if !story}
 				<p class="muted">No article found for this currency.</p>
 			{/if}
 		</section>

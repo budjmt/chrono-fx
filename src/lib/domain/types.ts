@@ -615,6 +615,16 @@ export interface Details {
 	unused?: Record<CurrencyId, UnusedSeries[]>;
 	/** Notes on a currency's data that no single rate carries, such as why years have none (scripts/data/sources/notes.ts). */
 	notes?: Record<CurrencyId, CurrencyNote[]>;
+	/**
+	 * A short cited history, for a currency whose Wikipedia article is missing or about something
+	 * else (scripts/data/sources/histories.ts). Shown before the article.
+	 */
+	histories?: Record<CurrencyId, CurrencyHistory>;
+}
+
+/** A currency's history, written for the app, each paragraph with the sources it rests on. */
+export interface CurrencyHistory {
+	paragraphs: { text: string; sources: { citation: string; url: string }[] }[];
 }
 
 /** A cited note on a currency's data. */

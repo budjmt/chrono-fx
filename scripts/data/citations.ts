@@ -37,6 +37,7 @@ import { POLAND_FX_CITES } from './sources/poland.js';
 import { NOTE_CITES } from './sources/notes.js';
 import { UNUSED_CITES } from './sources/unused.js';
 import { OLDER_SOURCES } from './older-currencies.js';
+import { HISTORY_CITES } from './sources/histories.js';
 import {
 	ARTICLES,
 	CITED_SYMBOLS,
@@ -148,6 +149,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...POLAND_FX_CITES,
 		...UNUSED_CITES,
 		...NOTE_CITES,
+		...HISTORY_CITES,
 		...FX_BASIS.map((x) => ({ label: `FX_BASIS ${x.id} ${x.years.join('–')}`, cite: x.cite })),
 		...UN_FILLS.flatMap((x) =>
 			(x.cites ?? []).map((cite) => ({
