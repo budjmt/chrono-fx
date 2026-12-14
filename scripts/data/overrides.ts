@@ -2529,6 +2529,200 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
 		author: 'Võrumaa Muuseum',
 		via: 'MuIS (Estonian museums)'
+	},
+	// Used as fair use (D15, widened to withdrawn currencies), through Wikipedias' non-free copies (2026-12-14).
+	'Bosnia and Herzegovina dinar 100 dinara note of 1992 (Bosnian Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/bs/5/55/100_din_BiH_Serija_I_lice.jpg?utm_source=bs.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://bs.wikipedia.org/wiki/Datoteka:100_din_BiH_Serija_I_lice.jpg',
+		license: 'Fair use',
+		author: 'National Bank of the Republic of Bosnia and Herzegovina',
+		via: 'Bosnian Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Bosnia and Herzegovina dinar 1,000 dinara note of 1992 (Bosnian Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/bs/e/e9/1000_din_BiH_Serija_I_lice.jpg?utm_source=bs.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://bs.wikipedia.org/wiki/Datoteka:1000_din_BiH_Serija_I_lice.jpg',
+		license: 'Fair use',
+		author: 'National Bank of the Republic of Bosnia and Herzegovina',
+		via: 'Bosnian Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Bosnia and Herzegovina new dinar 100 dinara note of 1994 (Bosnian Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/bs/3/3f/100_din_BiH_Serija_II_lice.jpg?utm_source=bs.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://bs.wikipedia.org/wiki/Datoteka:100_din_BiH_Serija_II_lice.jpg',
+		license: 'Fair use',
+		author: 'National Bank of the Republic of Bosnia and Herzegovina',
+		via: 'Bosnian Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Bosnia and Herzegovina new dinar 500 dinara note of 1994 (Bosnian Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/bs/a/a5/500_din_BiH_Serija_II_lice.jpg?utm_source=bs.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://bs.wikipedia.org/wiki/Datoteka:500_din_BiH_Serija_II_lice.jpg',
+		license: 'Fair use',
+		author: 'National Bank of the Republic of Bosnia and Herzegovina',
+		via: 'Bosnian Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Croatian dinar 100,000 dinara note of 1993 (Bosnian Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/bs/d/d5/100000_Din_Hrvatska_lice.jpg?utm_source=bs.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://bs.wikipedia.org/wiki/Datoteka:100000_Din_Hrvatska_lice.jpg',
+		license: 'Fair use',
+		author: 'Republic of Croatia',
+		via: 'Bosnian Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Croatian dinar 1,000 dinara note of 1991 (Bosnian Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/bs/c/ca/1000_Din_Hrvatska_lice.jpg?utm_source=bs.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://bs.wikipedia.org/wiki/Datoteka:1000_Din_Hrvatska_lice.jpg',
+		license: 'Fair use',
+		author: 'Republic of Croatia',
+		via: 'Bosnian Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Malian franc 1,000 francs note (German Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/de/2/22/1000_Mali-Franc.png?utm_source=de.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://de.wikipedia.org/wiki/Datei:1000_Mali-Franc.png',
+		license: 'Fair use',
+		author: 'Banque centrale du Mali',
+		via: 'German Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Mozambican escudo 1,000 escudos note of 1972 (Russian Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/ru/9/98/1000_escudo_Mosambique_Av.jpg?utm_source=ru.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB:1000_escudo_Mosambique_Av.jpg',
+		license: 'Fair use',
+		author: 'Banco Nacional Ultramarino',
+		via: 'Russian Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Mozambican escudo 2.50 escudos coin of 1955 (German Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/de/5/51/2.5Mosambik-Escudos.jpg?utm_source=de.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://de.wikipedia.org/wiki/Datei:2.5Mosambik-Escudos.jpg',
+		license: 'Fair use',
+		author: 'Portuguese Republic',
+		via: 'German Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright."
+		}
+	},
+	'Vietnamese dong 1 dong note of 1976 (Italian Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/it/4/4f/Vietnam_1_dong_1976.jpg?utm_source=it.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://it.wikipedia.org/wiki/File:Vietnam_1_dong_1976.jpg',
+		license: 'Fair use',
+		author: 'State Bank of Vietnam',
+		via: 'Italian Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Angolan escudo 10 escudos coin of 1952 (German Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/de/8/83/Angola_10Escudos_1952.png?utm_source=de.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://de.wikipedia.org/wiki/Datei:Angola_10Escudos_1952.png',
+		license: 'Fair use',
+		author: 'Portuguese Republic',
+		via: 'German Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright."
+		}
+	},
+	'Gulf rupee 10 rupees note (German Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/de/4/42/10_Gulf_Rupees.jpg?utm_source=de.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://de.wikipedia.org/wiki/Datei:10_Gulf_Rupees.jpg',
+		license: 'Fair use',
+		author: 'Reserve Bank of India',
+		via: 'German Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'New Hebrides franc 2 francs coin of 1979 (German Wikipedia)': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/de/0/0e/2Francs_NouvellesHebrides.jpg?utm_source=de.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://de.wikipedia.org/wiki/Datei:2Francs_NouvellesHebrides.jpg',
+		license: 'Fair use',
+		author: "Institut d'émission d'outre-mer",
+		via: 'German Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright."
+		}
+	},
+	'Malaya&BritishBorneo 5Dollars front.jpg': {
+		image:
+			'https://upload.wikimedia.org/wikipedia/en/a/a1/Malaya%26BritishBorneo_5Dollars_front.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original',
+		page: 'https://en.wikipedia.org/wiki/File:Malaya%26BritishBorneo_5Dollars_front.jpg',
+		license: 'Fair use',
+		author: 'Board of Commissioners of Currency, Malaya and British Borneo',
+		via: 'English Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
 	}
 };
 
@@ -5307,6 +5501,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'India Gulf Rupee 1957.jpg',
 			shape: 'note',
 			alt: '1 rupee Gulf note of the Government of India, 1957 series'
+		},
+		{
+			file: 'Gulf rupee 10 rupees note (German Wikipedia)',
+			shape: 'note',
+			alt: '10 rupees Gulf note of the Reserve Bank of India, 1959'
 		}
 	],
 	'X-NHF': [
@@ -5314,6 +5513,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '100 Francs of New Hebrides 1966.png',
 			shape: 'coin',
 			alt: 'Silver 100 francs coin of the New Hebrides, 1966'
+		},
+		{
+			file: 'New Hebrides franc 2 francs coin of 1979 (German Wikipedia)',
+			shape: 'coin',
+			alt: '2 francs coin of the New Hebrides, 1979'
 		}
 	],
 	'X-XMB': [
@@ -5321,6 +5525,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Banknote (AM 786991-1).jpg',
 			shape: 'note',
 			alt: '1 dollar note of the Board of Commissioners of Currency, Malaya and British Borneo, 1959'
+		},
+		{
+			file: 'Malaya&BritishBorneo 5Dollars front.jpg',
+			shape: 'note',
+			alt: '5 dollars note of the Board of Commissioners of Currency, Malaya and British Borneo, 1953'
 		}
 	],
 	MVP: [
@@ -5335,6 +5544,104 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Mozambi.jpg',
 			shape: 'coin',
 			alt: 'Spanish 8 reales of 1740, countermarked for Mozambique'
+		}
+	],
+	'X-MLC': [
+		{
+			file: 'Comptage des Kawris dans un poste-Boucle du Niger.jpg',
+			shape: 'object',
+			alt: 'Counting cowries at a post in the Niger bend, about 1905 (photograph by Edmond Fortier)'
+		},
+		{
+			file: 'Lister Nigritarum moneta.png',
+			shape: 'object',
+			alt: "The money cowry as “Nigritarum moneta”, money of West Africa, in Martin Lister's Historia conchyliorum, 1688"
+		}
+	],
+	'X-HUD': [
+		{
+			file: 'Ungarn- Rudolf II. - Münzkabinett, Berlin - 5478920.jpg',
+			shape: 'coin',
+			alt: 'Gold ducat of Rudolf II with St Ladislaus and the Madonna, 1588'
+		},
+		{
+			file: 'Matthias Corvinus florint 755272.jpg',
+			shape: 'coin',
+			alt: 'Gold florin of Matthias Corvinus with the Madonna and St Ladislaus, about 1470–1490'
+		},
+		{
+			file: 'FlorenKarlaRobertazAnjou.jpg',
+			shape: 'coin',
+			alt: 'Gold florin of Charles I with the lily, about 1325–1342'
+		}
+	],
+	BAD: [
+		{
+			file: 'Bosnia and Herzegovina dinar 100 dinara note of 1992 (Bosnian Wikipedia)',
+			shape: 'note',
+			alt: '100 dinara note of the National Bank of Bosnia and Herzegovina, 1992'
+		},
+		{
+			file: 'Bosnia and Herzegovina dinar 1,000 dinara note of 1992 (Bosnian Wikipedia)',
+			shape: 'note',
+			alt: '1,000 dinara note of the National Bank of Bosnia and Herzegovina, 1992'
+		}
+	],
+	BAN: [
+		{
+			file: 'Bosnia and Herzegovina new dinar 100 dinara note of 1994 (Bosnian Wikipedia)',
+			shape: 'note',
+			alt: '100 new dinara note of the National Bank of Bosnia and Herzegovina, 1994'
+		},
+		{
+			file: 'Bosnia and Herzegovina new dinar 500 dinara note of 1994 (Bosnian Wikipedia)',
+			shape: 'note',
+			alt: '500 new dinara note of the National Bank of Bosnia and Herzegovina, 1994'
+		}
+	],
+	HRD: [
+		{
+			file: 'Croatian dinar 100,000 dinara note of 1993 (Bosnian Wikipedia)',
+			shape: 'note',
+			alt: '100,000 dinara note with Ruđer Bošković, 1993'
+		},
+		{
+			file: 'Croatian dinar 1,000 dinara note of 1991 (Bosnian Wikipedia)',
+			shape: 'note',
+			alt: '1,000 dinara note with Ruđer Bošković, 1991'
+		}
+	],
+	MLF: [
+		{
+			file: 'Malian franc 1,000 francs note (German Wikipedia)',
+			shape: 'note',
+			alt: '1,000 francs note of the Banque centrale du Mali, both sides, 1970s'
+		}
+	],
+	MZE: [
+		{
+			file: 'Mozambican escudo 1,000 escudos note of 1972 (Russian Wikipedia)',
+			shape: 'note',
+			alt: '1,000 escudos note of the Banco Nacional Ultramarino for Mozambique, 1972'
+		},
+		{
+			file: 'Mozambican escudo 2.50 escudos coin of 1955 (German Wikipedia)',
+			shape: 'coin',
+			alt: '2.50 escudos coin of Mozambique, 1955'
+		}
+	],
+	VNN: [
+		{
+			file: 'Vietnamese dong 1 dong note of 1976 (Italian Wikipedia)',
+			shape: 'note',
+			alt: '1 đồng note of the State Bank of Vietnam, 1976 series, both sides'
+		}
+	],
+	'X-AOE': [
+		{
+			file: 'Angolan escudo 10 escudos coin of 1952 (German Wikipedia)',
+			shape: 'coin',
+			alt: '10 escudos coin of Angola, 1952'
 		}
 	]
 };

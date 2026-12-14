@@ -187,6 +187,19 @@ refuses automated requests and the Banco Central de Venezuela's fails its certif
 neither was used. Every current currency now has a picture of its coins or notes. Greek Wikipedia's
 copies of the Icelandic and São Tomé notes were not used: they were taken from a collector's site.
 
+A sixth pass (2026-12-14) turned to withdrawn currencies with one picture or none. Commons gave 43
+pictures for 32 of them, among them the first for the Angolan real, the Castilian maravedí, the
+Mozambican real and the Muscovite ruble, and others for currencies added the same day: the Fatimid
+dinar, wampum, the cowries of Mali and Songhay, and the Hungarian gold florin. D15 was then widened
+to withdrawn currencies, and other Wikipedias' non-free copies were used as fair use for ten
+that Commons lacks: the Bosnian dinars of 1992 and 1994 and the Croatian dinar (Bosnian Wikipedia),
+the Malian franc, the Gulf rupee, the New Hebrides franc and the Angolan and Mozambican escudos'
+coins (German Wikipedia), the Mozambican escudo's 1,000 escudos of 1972 (Russian), the đồng of
+1976 (Italian) and the Malaya and British Borneo dollar's 5 dollars of 1953 (English). Still
+without a picture of coins or notes: the Cape Verdean, Portuguese Guinean and São Tomé réis, the
+Tongan and Western Samoan pounds, the Gambian pound and the European Unit of Account (a unit of
+account only). No Wikipedia's article on these has a picture of them.
+
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
 
