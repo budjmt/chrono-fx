@@ -1386,6 +1386,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   at 95%, C; IV (310s) 7.2 g at 72%, D; VII (c. 270) 7.2 g at 45%, D. Not used: Groups V–VI (55–60%, 43–47%, dated
   only "throughout this period") and the Punic War issues of uncertain date and content. Still open: the silver
   shekel's standard (7.2 g, Phoenician) and fineness, for the years outside 350–270 BCE.
+- 2026-12-14: Rus' before the kopek, from Wikipedia ("Grivna", Internet Archive copy of 2025-12-22): the grivna of silver
+  (`X-RUG`, 1001–1399), a Novgorod ingot of 204 g (Kievan 140–165 g, the low end), D; and the Muscovite ruble
+  (`X-RUM`) extended back to 1400: 216 dengas of 0.8 g (172.8 g, taken as 1400) and 200 Moscow dengas of 0.4 g (80 g,
+  1490–1534), D, estimated between. No fineness is given for the ingots or the dengas. Still open: assays, and the
+  dates of the denga's fall (Mel'nikova, or Spasskii's _The Russian Monetary System_).
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
   0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the

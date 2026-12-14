@@ -332,6 +332,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251227182233id_/https://en.wikipedia.org/wiki/Carthaginian_currency',
 		html: true
 	},
+	'enwiki-grivna': {
+		citation: 'Wikipedia, “Grivna” (Internet Archive copy, 2025-12-22)',
+		url: 'https://en.wikipedia.org/wiki/Grivna',
+		text: 'https://web.archive.org/web/20251222094036id_/https://en.wikipedia.org/wiki/Grivna',
+		html: true
+	},
 	'enwiki-aksumite-currency': {
 		citation: 'Wikipedia, “Aksumite currency” (Internet Archive copy, 2025-12-19)',
 		url: 'https://en.wikipedia.org/wiki/Aksumite_currency',

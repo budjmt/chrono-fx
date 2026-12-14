@@ -634,6 +634,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XUD': ['SY', 'IQ', 'EG', 'IR', 'SA', 'ES', 'TN', 'MA'], // the Umayyad caliphate, Damascus at its head
 	'X-XDH': ['SY', 'IQ', 'EG', 'IR', 'SA', 'ES', 'TN', 'MA'],
 	'X-RUM': ['RU'],
+	'X-RUG': ['RU', 'UA', 'BY'], // Kievan Rus' and Novgorod
 	'X-ESM': ['ES'],
 	'X-INT': ['IN', 'PK', 'BD'], // the Delhi Sultanate
 	'X-ING': ['IN'], // the Gupta empire

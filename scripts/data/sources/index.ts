@@ -2232,6 +2232,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'wiki-grivna': {
+		id: 'wiki-grivna',
+		name: 'Wikipedia — Grivna (the silver ingot, and the ruble of account in dengas)',
+		url: 'https://en.wikipedia.org/wiki/Grivna',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Grivna',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Grivna',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-aksumite-currency': {
 		id: 'wiki-aksumite-currency',
 		name: 'Wikipedia — Aksumite currency (the gold coin, 270–600)',

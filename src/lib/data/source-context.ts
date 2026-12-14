@@ -402,6 +402,12 @@ export const CONTEXT: Record<
 		context:
 			'The Carthaginian electrum shekel’s gold, 350–270 BCE: 9.4 g at 95% (c. 350–320), 7.2 g at 72% (310s), 7.2 g at 45% (c. 270), from Jenkins and Lewis’s groups.'
 	},
+	'wiki-grivna': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Rus’ before the kopek: the grivna of silver, a Novgorod ingot of 204 g (11th–14th centuries); then the ruble of account, 216 dengas of 0.8 g (c. 1400), falling to 200 Moscow dengas of 0.4 g (late 15th – early 16th centuries). No fineness given.'
+	},
 	'wiki-aksumite-currency': {
 		group: 'fx',
 		tier: 'D',

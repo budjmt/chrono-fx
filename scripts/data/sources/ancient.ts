@@ -389,6 +389,32 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Maravedí'
 	},
 	{
+		id: 'X-RUG',
+		name: 'Grivna of silver',
+		aliases: [
+			'grivna',
+			'hryvnia',
+			'Kievan Rus',
+			'Kyivan Rus',
+			'Novgorod',
+			'Rus',
+			'silver ingot',
+			'grivna of kuna',
+			'kuna',
+			'nogata',
+			'rezan'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// A silver ingot used as money from the 11th century until coins were struck in the 14th.
+		validFrom: 1001,
+		validTo: 1399,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Grivna'
+	},
+	{
 		id: 'X-RUM',
 		name: 'Muscovite ruble',
 		aliases: [
@@ -405,7 +431,7 @@ export const ANCIENT: Currency[] = [
 		issuers: [],
 		region: 'europe',
 		// From Elena Glinskaya's reform (1535) to Peter's coinage of 1704.
-		validFrom: 1535,
+		validFrom: 1400,
 		validTo: 1703,
 		kind: 'national',
 		metal: 'XAG',
@@ -5558,6 +5584,61 @@ const MARAVEDI_STANDARDS: Standard[] = [
  * given, so 960 is an upper bound and the tier D.
  */
 const WIRE = (quote: string | string[]) => doc('ruwiki-provolochnye', quote);
+/**
+ * Before 1535 (R-024, 2026-12-14), from English Wikipedia ("Grivna", an Internet Archive copy): the
+ * ruble of account was 216 dengas of about 0.8 g when Moscow began coining (taken as 1400), and by the
+ * later fifteenth and early sixteenth centuries 200 Moscow dengas of 0.4 g (taken as 1490–1534). The
+ * dengas' fineness isn't given, so their weight stands for their silver: D. Before 1400, the grivna of
+ * silver, a Novgorod ingot of 204 g (Kievan ones 140–165 g), from the eleventh century: D.
+ */
+const GRIVNA = (quote: string | string[]) => doc('enwiki-grivna', quote);
+const GRIVNA_STANDARDS: Standard[] = [
+	{
+		years: [1001, 1399],
+		grams: 204,
+		low: 140,
+		high: 204,
+		tier: 'D',
+		how: 'The grivna of silver: a Novgorod ingot of 204 g (the Kievan grivna 140–165 g, the low end), its fineness not given and taken as fine, from the eleventh century until coins replaced the ingots in the fourteenth.',
+		cites: [
+			GRIVNA([
+				"was a currency as well as a measure of weight used in Kievan Rus' and other states in Eastern Europe from the 11th century.",
+				'The weight of the Kievan grivna was around 140–165 g',
+				'The Novgorod grivna had the weight 204 grams',
+				'the currency system of silver bullions and furs was becoming obsolete.'
+			])
+		],
+		source: 'wiki-grivna'
+	}
+];
+const MUSCOVY_EARLY: Standard[] = [
+	{
+		years: [1400, 1400],
+		grams: 216 * 0.8,
+		tier: 'D',
+		how: 'The ruble of account when Moscow began coining: 216 dengas of about 0.8 g, 172.8 g (derived; the dengas’ fineness not given). The year is taken as 1400.',
+		cites: [
+			GRIVNA([
+				"Since the 14th century, when coins started to be minted in northeastern Rus' (firstly in Moscow)",
+				'Thus one account ruble was equal to 216 denga coins (each weighted about 0.8 gram).'
+			])
+		],
+		source: 'wiki-grivna'
+	},
+	{
+		years: [1490, 1534],
+		grams: 200 * 0.4,
+		tier: 'D',
+		how: 'By the later fifteenth and early sixteenth centuries: 200 Moscow dengas of 0.4 g, or 100 Novgorod dengas, 80 g (derived; fineness not given).',
+		cites: [
+			GRIVNA([
+				'In the 15th century, the Moscow denga fell as low as 0.4 gram, while the Novgorod denga remained the same.',
+				'Thus since the later 15th – the early 16th centuries one account ruble was equal to 100 Novgorod dengas (later known as kopeks) or to 200 Moscow dengas.'
+			])
+		],
+		source: 'wiki-grivna'
+	}
+];
 const KOPEK_HUNDRED = doc('ruwiki-glinskaya', '100 новгородок составляли 1 рубль');
 const KOPEK_FINE = 0.96;
 const MUSCOVY_STANDARDS: Standard[] = [
@@ -5843,7 +5924,13 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XMS', hub: 'XAU', reach: REACH, anchors: anchorsOf(MEROVINGIAN_STANDARDS) },
 	{ id: 'X-XUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(UMAYYAD_STANDARDS) },
 	{ id: 'X-XPD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DARIC_STANDARDS) },
-	{ id: 'X-RUM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUSCOVY_STANDARDS) },
+	{
+		id: 'X-RUM',
+		hub: 'XAG',
+		reach: REACH,
+		anchors: anchorsOf([...MUSCOVY_EARLY, ...MUSCOVY_STANDARDS])
+	},
+	{ id: 'X-RUG', hub: 'XAG', reach: REACH, anchors: anchorsOf(GRIVNA_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-ING', hub: 'XAU', reach: 150, anchors: anchorsOf(GUPTA_STANDARDS) },
@@ -6031,6 +6118,8 @@ export const ANCIENT_CITES = [
 		...KUSHAN_STANDARDS,
 		...AKSUM_STANDARDS,
 		...CARTHAGE_STANDARDS,
+		...GRIVNA_STANDARDS,
+		...MUSCOVY_EARLY,
 		...CACAO_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,

@@ -1865,6 +1865,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(silver(1690)) * OZ, 40.32, 1e-5);
 		expect(silver(1690)).toMatchObject({ tier: 'D' });
 		expect(silver(1610)).toMatchObject({ tier: 'E' });
+		near(amount(silver(1400)) * OZ, 172.8, 1e-5);
+		near(amount(silver(1500)) * OZ, 80, 1e-5);
+		expect(silver(1500)).toMatchObject({ tier: 'D' });
+		expect(silver(1450)).toMatchObject({ tier: 'E' });
+		near(amount(run(1, 'X-RUG', 1200, 'XAG', 1200, 'cti')) * OZ, 204, 1e-5);
 	});
 
 	it('weighs the Persian daric and the Sasanian drachm by their metal (R-024)', () => {
