@@ -2042,6 +2042,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/recordsofcoinage01cochuoft'
 		}
 	},
+	'prinsep-1834': {
+		id: 'prinsep-1834',
+		name: 'Prinsep, Useful Tables (1834): the Mughal emperors’ rupees by assay, pp. 17–18',
+		url: 'https://archive.org/details/usefultablesfor00pringoog',
+		license: 'Public domain (1834)',
+		ref: {
+			type: 'book',
+			author: 'Prinsep, J.',
+			date: '1834',
+			title:
+				'Useful Tables, Forming an Appendix to the Journal of the Asiatic Society, part 1: Coins, Weights, and Measures of British India',
+			detail: 'pp. 17–18',
+			publisher: 'Baptist Mission Press, Calcutta',
+			url: 'https://archive.org/details/usefultablesfor00pringoog'
+		}
+	},
 	'thurston-1890': {
 		id: 'thurston-1890',
 		name: 'Thurston, History of the Coinage of the Territories of the East India Company (1890): the Bombay and Madras rupees, pp. 43, 45',

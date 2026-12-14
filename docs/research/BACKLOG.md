@@ -1266,7 +1266,15 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
     Murshidabad 19th-sun sicca at 179.666 grains, 98.0%, 175.923 pure; Regulation XIV of 1818's at 191.916 grains,
     the same silver; Regulation VII of 1833's at 192, 176 pure. Its value is that silver over the Bombay (164.74)
     or Bombay and Madras (165.62) rupee's (**derived**): about 1.06. Prinsep p. 1 also gives the legal relation of
-    1833, a Farrukhabad, Madras or Bombay rupee "equal to 15 annas sicca"; the eighteenth century is still open.
+    1833, a Farrukhabad, Madras or Bombay rupee "equal to 15 annas sicca".
+  - **The eighteenth century, 2026-12-14 (Claude Code; the user's choice):** Prinsep's _Useful Tables_ pp. 17–18
+    (OCR'd; `prinsep-1834-mughal` in cite.ts) lists the Calcutta mint's assays of pure silver: Aurangzeb's
+    ("Aulumgeer") rupee 175.5 grains, Muhammad Shah's 170.0, Ahmad Shah's 172.8, Shah Alam's of 1772 175.8, and
+    says the standard held "with little variation up to the time of" Muhammad Shah, after which the coin "was
+    gradually debased". Now 175.5 for 1662–1718 (C), 170.0 for 1719–48 (C), 172.8 for 1749–54 (D, one coin), and
+    1755–99 interpolated to Bombay's 164.74 of 1800 (E). Shah Alam's 1772 point is in the note only: it is a Bengal
+    coin, and joining it to Bombay's would show a fall that is a change of mint. Still open: the rupees of the
+    separate mints after 1754, and Bengal's sicca.
   - prices: the Ā'īn's and Habib's are single benchmarks, not a series.
 
 <a id="r-043"></a>

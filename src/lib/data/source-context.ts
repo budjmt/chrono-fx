@@ -300,6 +300,12 @@ export const CONTEXT: Record<
 		context:
 			'The pound Scots against sterling between 1561 and 1598, from the values Scottish proclamations gave the English angel (10 shillings sterling from 1550) and a mint chronicle’s pound sterling of about 1582. Gold was cried at its own rates, so C.'
 	},
+	'prinsep-1834': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Mughal rupee by its silver, 1662–1754, from the Calcutta mint’s assays of the emperors’ coins as Prinsep lists them: Aurangzeb’s 175.5 grains of pure silver, Muhammad Shah’s 170.0 and Ahmad Shah’s 172.8. One coin a reign, so C, and D for Ahmad Shah’s.'
+	},
 	'thurston-1890': {
 		group: 'fx',
 		tier: 'C',

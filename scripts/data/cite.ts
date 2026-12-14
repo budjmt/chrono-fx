@@ -761,6 +761,17 @@ export const BOOKS = {
 		file: '.cache/books/prinsep-1834.pdf',
 		offset: 17
 	},
+	/**
+	 * The same scan's first part, on the Musulman system (printed pp. 17–18 are PDF pp. 28–29):
+	 * the Mughal rupee's assays (R-042). Its own entry because the tables' offset differs.
+	 */
+	'prinsep-1834-mughal': {
+		citation:
+			'Prinsep, J. (1834). Useful Tables, Forming an Appendix to the Journal of the Asiatic Society, part 1: Coins, Weights, and Measures of British India. Calcutta: Baptist Mission Press, pp. 17–18',
+		url: 'https://archive.org/details/usefultablesfor00pringoog',
+		file: '.cache/books/prinsep-1834.pdf',
+		offset: 11
+	},
 	'michaely-1971': {
 		citation:
 			'Michaely, M. (1971). Israel’s Foreign Exchange Rate System. Maurice Falk Institute for Economic Research in Israel',

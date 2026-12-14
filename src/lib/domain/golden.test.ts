@@ -1767,7 +1767,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(tier(1896)).toMatchObject({ tier: 'C' });
 	});
 
-	it('weighs the Mughal rupee by its silver, 1540–1661 and 1800–1835, and links it to the Company’s rupee (R-042)', () => {
+	it('weighs the Mughal rupee by its silver, 1540–1835, and links it to the Company’s rupee (R-042)', () => {
 		const grams = (year: number) => amount(run(1, 'X-INM', year, 'XAG', year, 'cti')) * OZ;
 		// 178 grains (11.54 g) at 98.8%, the average of ten assays of 1569–1661.
 		near(grams(1600), 11.54 * 0.988, 1e-3);
@@ -1775,8 +1775,17 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		// Sher Shah's, before any assay: the same, rated lower.
 		near(grams(1545), 11.54 * 0.988, 1e-3);
 		expect(run(1, 'X-INM', 1545, 'XAG', 1545, 'cti')).toMatchObject({ tier: 'D' });
-		// Its fineness fell in the 18th century by an amount not given: no value.
-		expect(run(1, 'X-INM', 1780, 'XAG', 1780, 'cti').ok).toBe(false);
+		// Prinsep's assays of the emperors' rupees: Aurangzeb's 175.5 grains pure, Muhammad Shah's
+		// 170.0, Ahmad Shah's 172.8 (D); then interpolated to Bombay's 1800 rupee (E).
+		const G = 0.06479891;
+		near(grams(1700), 175.5 * G, 1e-5);
+		near(grams(1730), 170 * G, 1e-5);
+		expect(run(1, 'X-INM', 1730, 'XAG', 1730, 'cti')).toMatchObject({ tier: 'C' });
+		near(grams(1750), 172.8 * G, 1e-5);
+		expect(run(1, 'X-INM', 1750, 'XAG', 1750, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-INM', 1780, 'XAG', 1780, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		expect(grams(1780)).toBeLessThan(172.8 * G);
+		expect(grams(1780)).toBeGreaterThan(164.74 * G);
 		// The Company's rupees from 1800 (Thurston): Bombay's 164.74 grains pure, then Madras's 166½ too.
 		near(grams(1805), 164.74 * 0.06479891, 1e-6);
 		near(grams(1820), ((164.74 + 166.5) / 2) * 0.06479891, 1e-6);

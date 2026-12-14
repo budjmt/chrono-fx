@@ -1900,8 +1900,9 @@ const TAEL_STANDARDS: Standard[] = [
 /**
  * The Mughal rupee by its silver: 178 grains, and the British Museum's assays of ten rupees of
  * 1569–1661, 97.9–99.2% silver (Haider 2024, CC BY 4.0). Sher Shah's rupiya of 1540 had the same
- * weight and Akbar kept his standards, but it has no assay here (D). Its fineness fell in the
- * eighteenth century by an amount not given, so there is no value after 1661 (R-042).
+ * weight and Akbar kept his standards, but it has no assay here (D). From 1662 to 1754, Prinsep's
+ * assays of the emperors' rupees (1834); 1755–1799, when each mint kept its own standard, are
+ * interpolated to Bombay's rupee of 1800 (E; the user's choice, 2026-12-14, R-042).
  */
 export const MUGHAL_RUPEE = wiki('Rupee', [
 	'issued a coin of silver, weighing 178 grains, which was also termed the Rupiya.'
@@ -1996,6 +1997,23 @@ const THAI_STANDARDS: Standard[] = [
 ];
 
 const MUGHAL_GRAMS = 11.54;
+/** Prinsep's assays of pure silver in the emperors' rupees, and his note on their uniformity. */
+const PRINSEP_UNIFORM = book(
+	'prinsep-1834-mughal',
+	18,
+	'the same prevails with little variation up to the time of'
+);
+const PRINSEP_ASSAYS = book('prinsep-1834-mughal', 18, [
+	'reckoning pure contents only',
+	'Aulumgeer,........ 175.5 do.',
+	'Mahomed Shahy, .. .... 170.0 do.',
+	'Ahmed Shah, .......... 172.8 do.'
+]);
+const PRINSEP_DEBASED = book(
+	'prinsep-1834-mughal',
+	18,
+	'was gradually debased as the confusion and exigencies of the time'
+);
 /** The Company's rupees struck in the emperor's name before 1835, by Thurston (R-042). */
 const GRAIN_G = 0.06479891;
 const BOMBAY_1800 = book('thurston-1890', 43, [
@@ -2029,6 +2047,30 @@ const MUGHAL_STANDARDS: Standard[] = [
 		how: `A rupee of 178 grains (11.54 g) at 98.8% silver, the average of ten assayed rupees of 1569–1661 (97.9–99.2%): ${(MUGHAL_GRAMS * 0.988).toFixed(2)} g of silver (derived), between ${(MUGHAL_GRAMS * 0.979).toFixed(2)} and ${(MUGHAL_GRAMS * 0.992).toFixed(2)} g.`,
 		cites: [HAIDER_WEIGHT, HAIDER_ASSAYS],
 		source: 'haider-2024'
+	},
+	{
+		years: [1662, 1718],
+		grams: 175.5 * GRAIN_G,
+		tier: 'C',
+		how: `Aurangzeb’s (‘Aulumgeer’) rupee, assayed at the Calcutta mint at 175.5 grains of pure silver, ${(175.5 * GRAIN_G).toFixed(2)} g (derived); Prinsep says the standard held ‘with little variation’ until Muhammad Shah (from 1719).`,
+		cites: [PRINSEP_UNIFORM, PRINSEP_ASSAYS],
+		source: 'prinsep-1834'
+	},
+	{
+		years: [1719, 1748],
+		grams: 170 * GRAIN_G,
+		tier: 'C',
+		how: `Muhammad Shah’s (‘Mahomed Shahy’) rupee, assayed at 170.0 grains of pure silver: ${(170 * GRAIN_G).toFixed(2)} g (derived).`,
+		cites: [PRINSEP_ASSAYS],
+		source: 'prinsep-1834'
+	},
+	{
+		years: [1749, 1754],
+		grams: 172.8 * GRAIN_G,
+		tier: 'D',
+		how: `Ahmad Shah’s rupee, assayed at 172.8 grains of pure silver: ${(172.8 * GRAIN_G).toFixed(2)} g (derived). One coin, as the empire broke up: after him each mint kept its own standard and the coin ‘was gradually debased’, so 1755–1799 are interpolated to Bombay’s rupee of 1800 (E). A Bengal rupee of Shah Alam (1772) assays at 175.8 grains, Murshidabad’s at 175.9.`,
+		cites: [PRINSEP_ASSAYS, PRINSEP_DEBASED],
+		source: 'prinsep-1834'
 	},
 	{
 		years: [1800, 1811],
@@ -4888,6 +4930,9 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-SER 1777–1788', cite: SWEDISH_RIKSDALER },
 	{ label: 'ANCIENT X-GBS 1124–1707', cite: SCOTS_POUND },
 	{ label: 'ANCIENT X-INM 1540–1835', cite: MUGHAL_RUPEE },
+	{ label: 'ANCIENT X-INM 1662–1754 (Prinsep, uniformity)', cite: PRINSEP_UNIFORM },
+	{ label: 'ANCIENT X-INM 1662–1754 (Prinsep, assays)', cite: PRINSEP_ASSAYS },
+	{ label: 'ANCIENT X-INM 1755 (Prinsep, debasement)', cite: PRINSEP_DEBASED },
 	{ label: 'ANCIENT X-ATT 1945', cite: MTT_END },
 	{ label: 'LINEAGE X-INM → INR, Act XVII of 1835', cite: ACT_XVII_1835 },
 	{ label: 'ANCIENT X-GBS James III', cite: JAMES_III },
