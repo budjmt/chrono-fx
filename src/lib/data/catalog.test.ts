@@ -234,6 +234,12 @@ describe('named multiples (multiples.ts)', () => {
 		// 3 l. 6 s. from 1689: Shaw's "3 livres b sols" (R-073).
 		expect(at('X-XLT', 'écu', 1690)?.value).toBeCloseTo(3.3);
 		expect(at('X-XLT', 'écu', 1780)?.value).toBe(6);
+		// 1700–1725 from Wailly's tables, the newest écu on 1 July (R-073).
+		expect(at('X-XLT', 'écu', 1705)).toMatchObject({ value: 3.9, tier: 'C' });
+		expect(at('X-XLT', 'écu', 1711)).toMatchObject({ value: 5, tier: 'B' });
+		expect(at('X-XLT', 'écu', 1715)?.value).toBeCloseTo(3.625);
+		expect(at('X-XLT', 'écu', 1720)).toMatchObject({ value: 7.5, tier: 'D' });
+		expect(at('X-XLT', 'écu', 1722)).toMatchObject({ value: 7.5, tier: 'B' });
 		// The pistole, about 10 livres while the louis d'or was (R-075).
 		expect(at('X-XLT', 'pistole', 1660)).toMatchObject({ value: 10, tier: 'D' });
 		expect(at('X-XLT', 'pistole', 1700)).toBeUndefined();

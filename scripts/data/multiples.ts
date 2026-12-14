@@ -25,6 +25,8 @@ const lsd = (l: number, s = 0, d = 0) => l + s / 20 + d / 240;
 /** The louis d'or's legal value in livres, after Antonetti (2001): French Wikipedia's table. */
 /** Wailly's table of the gold coins' legal values, decree by decree (1857, pp. 82–90). */
 const WAILLY_LOUIS = (page: number, coin: string) => book('wailly-1857', page, coin);
+/** Wailly's tables of the silver coins, by the same rule (R-073). */
+const WAILLY_ECU = WAILLY_LOUIS;
 /**
  * The louis of 1726 by its gold: 30 to the marc (8.16 g) at 22 carats, as the 1783 ordinance still
  * had it, checked with the value derived from the livre's gold (LOUIS_1726).
@@ -604,9 +606,13 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 						'En 1689, le cours de l’écu blanc, la pièce en argent pesant 27,45 g, monta à 3 livres et 6 sols.'
 					)
 				},
+				// 1700–1725: Wailly's tables of the decrees (pp. 176–184), the value in force on 1 July for the
+				// newest écu then current, as for the louis d'or (R-073). Tier C where it changed within the
+				// year, D for 1720. The cite pins the page by a coin's name; the figures were read from the
+				// page images (docs/research/investigations/R-073-louis-ecu/data/).
 				{
 					from: 1693,
-					to: 1702,
+					to: 1699,
 					value: lsd(3, 8),
 					tier: 'B',
 					basis: 'its value at the recoinage of 1693',
@@ -617,34 +623,198 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 					)
 				},
 				{
+					from: 1700,
+					to: 1700,
+					value: lsd(3, 8),
+					tier: 'C',
+					basis:
+						'the écu of 1693 from 1 June 1700 (3 l. 11 s. in January, 3 l. 10 s. in February, 3 l. 9 s. in April)',
+					cite: WAILLY_ECU(176, 'Écus de 1693')
+				},
+				{
+					from: 1701,
+					to: 1701,
+					value: lsd(3, 5),
+					tier: 'C',
+					basis:
+						'the écu of 1693 from 1 July 1701 (3 l. 6 s. from April); the new écu of 1701 was issued at 3 l. 16 s. in October',
+					cite: WAILLY_ECU(176, 'Écus de 1693')
+				},
+				{
+					from: 1702,
+					to: 1702,
+					value: lsd(3, 16),
+					tier: 'C',
+					basis: 'the écu of 1701 (3 l. 14 s. from 1 September)',
+					cite: WAILLY_ECU(176, 'Écus de 1701')
+				},
+				{
 					from: 1703,
-					to: 1708,
+					to: 1703,
+					value: lsd(3, 12),
+					tier: 'C',
+					basis:
+						'the écu of 1701 from 1 January 1703 (3 l. 11 s. from August, 3 l. 10 s. from October)',
+					cite: WAILLY_ECU(176, 'Écus de 1701')
+				},
+				{
+					from: 1704,
+					to: 1704,
 					value: 4,
+					tier: 'C',
+					basis: 'the new écu of May 1704 (the écu of 1701 was 3 l. 9 s., then 3 l. 8 s.)',
+					cite: WAILLY_ECU(178, 'Pièces de Strasbourg')
+				},
+				{
+					from: 1705,
+					to: 1705,
+					value: lsd(3, 18),
+					tier: 'C',
+					basis:
+						'the écu of 1704 from 1 July 1705 (3 l. 19 s. from February, 3 l. 17 s. from September)',
+					cite: WAILLY_ECU(178, 'Pièces de Strasbourg')
+				},
+				{
+					from: 1706,
+					to: 1706,
+					value: lsd(3, 12),
+					tier: 'C',
+					basis: 'the écu of 1704 from 1 July 1706 (3 l. 16 s. in January, 3 l. 14 s. from March)',
+					cite: WAILLY_ECU(178, 'Pièces de Strasbourg')
+				},
+				{
+					from: 1707,
+					to: 1707,
+					value: lsd(3, 11),
 					tier: 'B',
-					basis: 'its value at the recoinage of 1703',
-					cite: book('shaw-1895', 168, 'and the louis d’argent at 4 livres.')
+					basis: 'the écu of 1704 from 1 January 1707',
+					cite: WAILLY_ECU(178, 'Pièces de Strasbourg')
+				},
+				{
+					from: 1708,
+					to: 1708,
+					value: lsd(3, 10),
+					tier: 'C',
+					basis: 'the écu of 1704 from 1 April 1708 (3 l. 11 s. before)',
+					cite: WAILLY_ECU(178, 'Pièces de Strasbourg')
 				},
 				{
 					from: 1709,
 					to: 1709,
 					value: 5,
 					tier: 'C',
-					basis: 'its value by the edict of May 1709',
-					cite: book(
-						'shaw-1895',
-						168,
-						'In that same year, however, their issue value was raised to 20 livres and 5 livres.'
-					)
+					basis:
+						'the écu aux trois couronnes from May 1709 (4 l. 16 s. at its issue in April; the écu of 1704 was 3 l. 8 s., then 3 l. 7 s.)',
+					cite: WAILLY_ECU(178, 'Pièces de Strasbourg')
+				},
+				{
+					from: 1710,
+					to: 1712,
+					value: 5,
+					tier: 'B',
+					basis: 'the écu of 1709, unchanged from May 1709 to December 1713',
+					cite: WAILLY_ECU(178, 'Pièces de Strasbourg')
+				},
+				{
+					from: 1713,
+					to: 1713,
+					value: 5,
+					tier: 'C',
+					basis: 'the écu of 1709 (4 l. 17 s. 6 d. from 1 December)',
+					cite: WAILLY_ECU(178, 'Pièces de Strasbourg')
+				},
+				{
+					from: 1714,
+					to: 1714,
+					value: lsd(4, 10),
+					tier: 'C',
+					basis:
+						'the écu of 1709 from 1 June 1714 (4 l. 15 s. in February, 4 l. 12 s. 6 d. in April, 4 l. 5 s. in September, 4 l. 2 s. 6 d. in October, 4 l. in December)',
+					cite: WAILLY_ECU(178, 'Pièces de Strasbourg')
+				},
+				{
+					from: 1715,
+					to: 1715,
+					value: lsd(3, 12, 6),
+					tier: 'C',
+					basis:
+						'the écu of 1709 from 1 June 1715 (3 l. 17 s. 6 d. in February, 3 l. 15 s. in April, 3 l. 10 s. in September); the new écu of December was issued at 5 livres',
+					cite: WAILLY_ECU(180, 'Écus de 1718')
+				},
+				{
+					from: 1716,
+					to: 1717,
+					value: 5,
+					tier: 'B',
+					basis: 'the écu of 1715, at its issue value of December 1715 until February 1718',
+					cite: WAILLY_ECU(180, 'Écus de 1718')
+				},
+				{
+					from: 1718,
+					to: 1718,
+					value: 6,
+					tier: 'C',
+					basis:
+						'the petit écu de Navarre, ten to the marc, from May 1718 (the écus of 1715 and 1709 were 4 l. 10 s. from February, then 6 livres too)',
+					cite: WAILLY_ECU(180, 'Écus de 1718')
+				},
+				{
+					from: 1719,
+					to: 1719,
+					value: 6,
+					tier: 'C',
+					basis: 'the écu of 1718 (5 l. 16 s. from 28 September, 5 l. 12 s. from 8 December)',
+					cite: WAILLY_ECU(180, 'Écus de 1718')
+				},
+				{
+					from: 1720,
+					to: 1720,
+					value: lsd(7, 10),
+					tier: 'D',
+					basis:
+						'the écu of 1718 from 1 July 1720; in 1720 it was cried at 5 l. 8 s. to 12 livres, changing twelve times',
+					cite: WAILLY_ECU(182, 'Écus de 1704')
+				},
+				{
+					from: 1721,
+					to: 1722,
+					value: lsd(7, 10),
+					tier: 'B',
+					basis: 'the écu of 1720, at 7 l. 10 s. from December 1720 to August 1723',
+					cite: WAILLY_ECU(184, 'Écus (nouvelle fabrication)')
+				},
+				{
+					from: 1723,
+					to: 1723,
+					value: lsd(7, 10),
+					tier: 'C',
+					basis: 'the écu of 1720 (6 l. 18 s. from August)',
+					cite: WAILLY_ECU(184, 'Écus (nouvelle fabrication)')
+				},
+				{
+					from: 1724,
+					to: 1724,
+					value: 5,
+					tier: 'C',
+					basis:
+						'the écu of 1720 from 27 March 1724 (6 l. 3 s. from February, 4 livres from 22 September, when the new écu of 1724 was issued at 4 livres)',
+					cite: WAILLY_ECU(184, 'Écus (nouvelle fabrication)')
+				},
+				{
+					from: 1725,
+					to: 1725,
+					value: 4,
+					tier: 'C',
+					basis: 'the écu of 1724 (3 l. 10 s. from December)',
+					cite: WAILLY_ECU(184, 'Écus (nouvelle fabrication)')
 				},
 				{
 					from: 1726,
 					value: 6,
 					tier: 'B',
-					basis: 'its value from 1726',
-					cite: wiki(
-						'French livre',
-						'The écu and louis d’or fluctuated in value, with the écu varying between three and six livres tournois until 1726 when it was fixed at 6₶.'
-					)
+					basis:
+						'the new écu from 26 May 1726 (5 livres at its issue in January); fixed at 6 livres from then on',
+					cite: WAILLY_ECU(184, 'Écus (nouvelle fabrication)')
 				}
 			]
 		}

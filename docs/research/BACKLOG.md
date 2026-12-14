@@ -110,7 +110,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-070](#r-070) | Spain 1949–58: what the IMF's figures measure; the Bank of Spain workbook        | P2  | done       | Claude Code |                                              |
 | [R-071](#r-071) | Named multiples: guineas, louis d'or, minae                                      | P2  | done       | Claude Code |                                              |
 | [R-072](#r-072) | The guinea's missing years, and the Irish guinea                                 | P3  | open       |             |                                              |
-| [R-073](#r-073) | The louis d'or and écu: 1703–1725, and 1726                                      | P2  | open       |             |                                              |
+| [R-073](#r-073) | The louis d'or and écu: 1703–1725, and 1726                                      | P2  | done       |             |                                              |
 | [R-074](#r-074) | Older sub-unit systems                                                           | P2  | open       |             |                                              |
 | [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | open       |             |                                              |
 | [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | open       |             |                                              |
@@ -1918,7 +1918,15 @@ P2 · Suited to: Deep Research · Origin: R-071
   figures, so each cite pins its page by a coin's name) and are transcribed in
   [R-073-louis-ecu/data/wailly-louis-1693-1793.csv](investigations/R-073-louis-ecu/data/wailly-louis-1693-1793.csv).
   1693–99 stay at Shaw's 13; Wailly has 14 from 1 October 1693 (in the basis).
-- **Still open:** the écu for 1703–1725, from Wailly's silver tables.
+- **Done 2026-12-13 (Claude Code):** the écu for 1700–1725 from Wailly's tables of the silver coins, pp. 176–184,
+  by the same rule as the louis d'or (the newest écu on 1 July): 3 l. 8 s. (1700), 3 l. 5 s. (1701), 3 l. 16 s.
+  (1702), 3 l. 12 s. (1703), 4 (1704), then down to 3 l. 10 s. (1708), 5 (1709–13, the écu aux trois couronnes),
+  4 l. 10 s. (1714), 3 l. 12 s. 6 d. (1715), 5 (1716–17), 6 (1718–19, ten to the marc), 7 l. 10 s. (1720–23),
+  5 (1724), 4 (1725). Tier C where it changed within the year, B where not, D for 1720 (5 l. 8 s. to 12 livres).
+  It replaces Shaw's 3 l. 8 s. for 1700–02 and 4 for 1703–08, which Wailly does not bear out year by year; 1693–99
+  stay at Shaw's. 1726's 6 livres now rests on Wailly (from 26 May; 5 at the issue in January). Transcribed in
+  [R-073-louis-ecu/data/wailly-ecu-1700-1726.csv](investigations/R-073-louis-ecu/data/wailly-ecu-1700-1726.csv);
+  the number of coins to the marc is left blank where the scan's fraction could not be read with certainty.
 
 <a id="r-074"></a>
 
