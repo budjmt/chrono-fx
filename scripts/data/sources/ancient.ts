@@ -304,6 +304,31 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Carthaginian currency'
 	},
 	{
+		id: 'X-EGA',
+		name: 'Mamluk ashrafi',
+		aliases: [
+			'ashrafi',
+			'ašrafī',
+			'ashrafi dinar',
+			'Mamluk',
+			'Mamluks',
+			'Barsbay',
+			'Cairo',
+			'Egypt',
+			'Syria',
+			'gold coin'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// From its first issue in 810/1407–08 (Fragner) until the Ottoman conquest of 1517.
+		validFrom: 1407,
+		validTo: 1517,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Ashrafi'
+	},
+	{
 		id: 'X-IRT',
 		name: 'Iranian tūmān',
 		aliases: [
@@ -6016,6 +6041,46 @@ const COWRIE_STANDARDS: Standard[] = [
  * 3.498 g "identical with the tūmān" falls in the qiran's years and is a check only.
  */
 const FRAGNER = (page: number, quote: string | string[]) => book('fragner-1987', page, quote);
+/**
+ * The Mamluk ashrafi (R-024, 2026-12-14): first struck in 810/1407–08, about 3.45 g, "in standard
+ * and fineness" the Venetian ducat's or the Florentine florin's (Fragner, "Ašrafī"), so 99.47% gold
+ * (the ducat's, below), 98.6% (the florin's) the low end. Wikipedia ("Mamluk Sultanate") has the
+ * sultanate minting gold again only in 1425–26, so 1407–1424 is D.
+ */
+const MAMLUK_GOLD = 3.45 * 0.9947;
+const MAMLUK_ASHRAFI_CITE = FRAGNER(797, [
+	'a gold coin first minted in Mamluk Egypt in 810/1407-08',
+	'The original coin weighed about 3.45 gm and corresponded in standard and fineness to the Venetian ducat (zecchino) or Florentine fiorino.'
+]);
+const MAMLUK_STANDARDS: Standard[] = [
+	{
+		years: [1407, 1424],
+		grams: MAMLUK_GOLD,
+		low: 3.45 * 0.986,
+		tier: 'D',
+		how: 'The ashrafi of about 3.45 g on the ducat’s standard, 3.43 g of gold (derived; 3.40 g at the florin’s 98.6%). D: Wikipedia has the Mamluks minting gold again only in 1425–26.',
+		cites: [
+			MAMLUK_ASHRAFI_CITE,
+			doc(
+				'enwiki-mamluk-sultanate',
+				'allowed them to mint new gold coinage for the first time since the 14th century.'
+			)
+		],
+		source: 'fragner-1987'
+	},
+	{
+		years: [1425, 1517],
+		grams: MAMLUK_GOLD,
+		low: 3.45 * 0.986,
+		tier: 'C',
+		how: 'The ashrafi of about 3.45 g on the ducat’s standard, 3.43 g of gold (derived; 3.40 g at the florin’s 98.6%), until the Ottoman conquest.',
+		cites: [
+			MAMLUK_ASHRAFI_CITE,
+			doc('enwiki-mamluk-sultanate', 'was conquered by the Ottoman Empire in 1517.')
+		],
+		source: 'fragner-1987'
+	}
+];
 const TUMAN_STANDARDS: Standard[] = [
 	{
 		years: [1552, 1552],
@@ -6666,6 +6731,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-MLC', hub: 'XAU', reach: REACH, anchors: anchorsOf(COWRIE_STANDARDS) },
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
 	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
+	{ id: 'X-EGA', hub: 'XAU', reach: REACH, anchors: anchorsOf(MAMLUK_STANDARDS) },
 	{ id: 'X-TNC', hub: 'XAU', reach: REACH, anchors: anchorsOf(CARTHAGE_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },
@@ -6851,6 +6917,7 @@ export const ANCIENT_CITES = [
 		...COWRIE_STANDARDS,
 		...HUNGARY_GOLD_STANDARDS,
 		...TUMAN_STANDARDS,
+		...MAMLUK_STANDARDS,
 		...CARTHAGE_STANDARDS,
 		...GRIVNA_STANDARDS,
 		...MUSCOVY_EARLY,

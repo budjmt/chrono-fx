@@ -1470,7 +1470,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'fragner-1987': {
 		id: 'fragner-1987',
-		name: 'Fragner, “Ašrafī”, Encyclopædia Iranica (the tūmān in gold, 1552–1786)',
+		name: 'Fragner, “Ašrafī”, Encyclopædia Iranica (the Mamluk ashrafi, and the tūmān in gold, 1552–1786)',
 		url: 'https://www.iranicaonline.org/articles/asrafi-term-used-from-the-mid-15th-century-for-a-gold-coin-first-minted-in-mamluk-egypt-in-810-1407-08-the-name-probably-r/',
 		license: 'Encyclopædia Iranica; figures cited as facts',
 		ref: {

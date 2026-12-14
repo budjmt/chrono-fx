@@ -413,7 +413,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Iran’s tūmān of 10,000 silver dinars, valued by gold coins rated in dinars: 176 g of gold in 1552 (D), 19.4 g in 1718, 11.016 g from 1768 and 9.72 g from 1786, the gold taken as fine.'
+			'Iran’s tūmān of 10,000 silver dinars, valued by gold coins rated in dinars: 176 g of gold in 1552 (D), 19.4 g in 1718, 11.016 g from 1768 and 9.72 g from 1786, the gold taken as fine. Also the Mamluk ashrafi, 1407–1517: about 3.45 g on the ducat’s standard.'
 	},
 	'gibb-1929': {
 		group: 'fx',

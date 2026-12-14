@@ -1414,7 +1414,12 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Iranica, 1987): 176 g of gold in 1552 (an ašrafī of 3.52 g at about 200 dinars, D), 19.43 g in 1718 (3.498 g at 1,800
   dinars), 11.016 g from 1768 (the mohr, "equivalent to a tūmān") and 9.72 g from 1786, C, the gold taken as fine; linked
   to the qiran in 1825 at 10 to the tūmān (Wikipedia, "Iranian toman"). Gaps: 1501–1551, 1553–1617 and 1787–1824. The
-  Mamluk ašrafī (Egypt, 3.45 g on the ducat's standard from 1407–08) is not added: no end date or later weights yet.
+  Mamluk ašrafī was added the same day (below).
+- 2026-12-14: the Mamluk ashrafi (`X-EGA`, 1407–1517) added from Fragner ("Ašrafī": first minted in 810/1407–08, about
+  3.45 g, the ducat's or the florin's "standard and fineness") and Wikipedia ("Mamluk Sultanate", Internet Archive copy:
+  conquered by the Ottomans in 1517): 3.43 g of gold at the ducat's 99.47% (3.40 g at the florin's 98.6%), C from 1425;
+  D for 1407–1424, as Wikipedia has the Mamluks minting gold again only in 1425–26. Still open: the Mamluk dinar and
+  dirham before 1407 (1250–1406), and assays of the ashrafi (Bacharach, "The Dinar Versus the Ducat", IJMES 4, 1973).
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
   0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the
