@@ -1318,7 +1318,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   would join by prices), the Yuan's paper money, and Peng's other tables (rice prices by dynasty, gold–silver
   ratios) as checks.
 
-<a id="r-044"></a>
+- **The Muscovite denga and kopek, 2026-12-14 (Claude Code):** Wikipedia ("Russian ruble", "Denga", "Kopek") gives
+  the 1534 structure (the accounting ruble of 100 Novgorod dengas, the kopeks, or 200 Moscow dengas) and dengas of about
+  0.14 g by the end, but no kopek weights for 1534–1704. Needs a numismatic source (Spasski, or Mel'nikova) before the
+  ruble can be carried back from 1704.
+  <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices
 
@@ -1476,8 +1480,12 @@ and Byzantine gold wages.
     38.5% (D). No link to the Frankish denier: no source found for the solidus in deniers at 675.
   - DOC 4 for Nicaea, read 2026-12-14: "somewhat in excess of 16 carats" (pp. 51–52), now the low end of the 1204–58
     range (see m5/byzantine-gold.md); no average weight.
-  - Still open: stavraton weights for 1449–53; an average weight for Nicaea's hyperpyra (DOC 4's catalogue); Grierson and
-    Blackburn, _Medieval European Coinage_ 1, for a legal weight of the Merovingian coins.
+  - Nicaea's average weight, 2026-12-14: none in DOC 4. Its commentary on John III (part 2, pp. 475–476) gives
+    analyses of his hyperpyra from 19.0 to 16.8 carats (15 coins), 17.8 on average, which agrees with the app's 17½;
+    and its introduction (part 1) calls the average weight of groups of coins "largely redundant, except, perhaps, as
+    an aid to classification", payments in hyperpyra by then being made by weighing. Closed: no weight to look for.
+  - Still open: stavraton weights for 1449–53; Grierson and Blackburn, _Medieval European Coinage_ 1, for a legal
+    weight of the Merovingian coins.
 
 <a id="r-051"></a>
 
