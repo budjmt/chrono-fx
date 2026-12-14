@@ -306,17 +306,11 @@ export const CONTEXT: Record<
 		context:
 			'The pound Scots in pounds sterling: 4 at some time under James III (1460–1488, D), 5 in 1560 and 12 from 1603 to the Union of 1707, with the years between interpolated (E). The 12 was a reckoning for accounts, kept on after 1707, not the worth of every Scots coin. National Records of Scotland gives the same 1560 and 1603 ratios, under terms that allow private study only, so it is a check.'
 	},
-	'enwiki-akce': {
+	'pamuk-2000': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Ottoman akçe by its silver from 1490, from Wikipedia’s table after Malanima (2009, p. 198): 0.68 g in 1490–1500, 0.29 g in 1600 and 0.13 g in 1700, with the years between interpolated (E). The kuruş of 120 akçe from 1688 is taken at 120 times the akçe’s silver in 1700 and 1800 (derived, D). Karaman and Pamuk’s yearly table, which may only be used as a check, agrees (0.342 g in 1586, 0.279 g in 1625, 0.130 g in 1690) but shows swings between the points that interpolation smooths away.'
-	},
-	'trwiki-akce': {
-		group: 'fx',
-		tier: 'C',
-		context:
-			'The Ottoman akçe by its weight before 1481, from Turkish Wikipedia: 6 kırat (1.154 g) of 90% silver from the first, 1.039 g of silver; 5.25 kırat under Mehmed II in 1444–45 and from 1451, 4.75 from 1460 and 4.25 from 1470, all at 90%. Karaman and Pamuk’s table (check only) gives 1.035 g for 1326 and 0.693 g for 1475.'
+			'The Ottoman akçe by its pure silver, 1327–1687: 1.15–1.20 g to 1443, cut in steps to 0.73 g by 1491, 0.68 g from 1566, 0.38 g after the debasement of 1586 and 0.23 g from 1669, each figure held until the next. Before 1586 Pamuk’s figures come mostly from coins’ weights (C); the standards of 1600, 1618, 1624 and 1640 come from mint records (B), and 1624’s low of about 0.13 g is rated D. The kuruş by its silver, 1690–1843, from 15.6 g down to 0.53 g in 1831 (B), taking in Panzac’s assays. Karaman and Pamuk’s yearly table (2016), which may only be used as a check, agrees at the points.'
 	},
 	'jawiki-koban': {
 		group: 'fx',

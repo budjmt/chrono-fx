@@ -1191,6 +1191,14 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
     Mustafa Pasha after the kuruş had passed at 80 akçe (Turkish Wikipedia), so the two convert by silver.
   - **Still open:** Istanbul prices for the akçe (GPIH's workbook, rights unverified; Pamuk 2004 check only), and
     an open yearly silver series to replace the interpolation.
+- **Silver replaced 2026-12-13 by Claude Code** (commit `R-041: …`), by the user's decision, from Pamuk, _A
+  Monetary History of the Ottoman Empire_ (2000), tables 3.1, 4.1, 8.2, 10.1 and 12.1, figures cited as facts:
+  - The akçe, 1327–1687: Pamuk's grams of pure silver at each date, held until the next (1.15 g in 1326, 1.18–1.20
+    to 1443, 0.73 from 1491, 0.68 from 1566, 0.38 after 1586, 0.31 in 1618–58, 0.23 from 1669). C, with B for the
+    mint-record standards (1600, 1618, 1640) and D for 1624 (about 0.13 g). The Wikipedia figures are retired.
+  - The kuruş, 1690–1843: Pamuk's silver at each date, B, filling 1690–1793 and Clio's gaps.
+  - Found: 120 akçe of 1687 held 27.6 g of silver, the kuruş of 1690 15.6 g. The link stays for reading only.
+  - **Still open:** Istanbul prices (Pamuk 2000 gives them only as graphs, A-1 and A-3).
 
 <a id="r-042"></a>
 

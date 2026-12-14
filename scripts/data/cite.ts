@@ -179,13 +179,7 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ja.wikipedia.org/w/index.php?title=%E4%B8%81%E9%8A%80&action=render',
 		html: true
 	},
-	// The akçe's silver by period (after Malanima 2009, p. 198), and its first and last years (R-041).
-	'enwiki-akce': {
-		citation: 'Wikipedia, “Akçe”',
-		url: 'https://en.wikipedia.org/wiki/Ak%C3%A7e',
-		text: 'https://en.wikipedia.org/w/index.php?title=Ak%C3%A7e&action=render',
-		html: true
-	},
+	// The akçe's first and last years (R-041).
 	'trwiki-akce': {
 		citation: 'Wikipedia (Türkçe), “Akçe”',
 		url: 'https://tr.wikipedia.org/wiki/Ak%C3%A7e',
@@ -929,6 +923,14 @@ export const BOOKS = {
 	},
 	// One PDF of Laiou (ed.), The Economic History of Byzantium (archive.org, CC BY-NC-ND): plates
 	// between the chapters shift its page numbers, so a key per chapter.
+	// The akçe and the kuruş by their silver, 1326–1843 (R-041).
+	'pamuk-2000': {
+		citation:
+			'Pamuk, Ş. (2000). A monetary history of the Ottoman Empire. Cambridge University Press',
+		url: 'https://openlibrary.org/books/OL381540M',
+		file: '.cache/books/pamuk-2000.pdf',
+		offset: 26
+	},
 	'blet-lemarquand-2010': {
 		citation:
 			'Blet-Lemarquand, M., Bompaire, M., & Morrisson, C. (2010). Platine et plomb dans les monnaies d’or mérovingiennes : nouvelles perspectives analytiques. Revue numismatique, 166, 175–198',

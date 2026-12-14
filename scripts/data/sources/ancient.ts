@@ -3206,23 +3206,6 @@ const MONME_STANDARDS: Standard[] = [
 	chogin([1837, 1858], 'Tenpō', 26, '（天保8年11月（1837年）、182,108貫、26%）'),
 	chogin([1859, 1868], 'Ansei', [13, 14], '（安政6年12月（1859年）、102,907貫、13%')
 ];
-/**
- * The Ottoman akçe by its silver, from Wikipedia's table after Malanima (2009, p. 198), each figure
- * for its years or year; between them the app interpolates (E). Karaman and Pamuk's yearly table
- * (2016, p. 240) may only be used as a check (R-041): it agrees at the points (0.342 g in 1586,
- * 0.279 g in 1625, 0.130 g in 1690) but swings between them (0.117 g in 1624). The 1700 figure,
- * after the akçe's last year, carries the line through to 1687.
- */
-const AKCE = (quote: string | string[]) => doc('enwiki-akce', quote);
-const AKCE_TABLE = 'Silver content and index in an Ottoman akçe.';
-const akce = (years: [Year, Year], grams: number, row: string): Standard => ({
-	years,
-	grams,
-	tier: 'C',
-	how: `The akçe held ${grams} g of silver in ${years[0] === years[1] ? years[0] : `${years[0]}–${String(years[1]).slice(-2)}`}, after Malanima.`,
-	cites: [AKCE([AKCE_TABLE, row])],
-	source: 'enwiki-akce'
-});
 /** The akçe's first and last years (Turkish Wikipedia). */
 export const AKCE_LIFE = doc('trwiki-akce', [
 	"Bu akçe 1327 (H. 727) tarihinde Bursa'da bastırılmıştır.",
@@ -3232,64 +3215,107 @@ export const AKCE_LIFE = doc('trwiki-akce', [
 	'Sadrâzam Merzifonlu Kara Mustafa Paşa, kuruşu 120 akçe, esedîyi 110, parayı 3 akçe değerlerinde sabit tutup'
 ]);
 /**
- * Before 1481, by weight, from Turkish Wikipedia: the first akçe was 6 kırat (1.154 g) of 90% silver,
- * and Mehmed II cut it to 5.25 kırat in his first reign (August 1444 – September 1446) and again from
- * 1451, then to 4.75 kırat in 1460 and 4.25 in 1470, all at 90%. A kırat is 1.154 ÷ 6 g (derived).
- * Murad II's akçe of 1446–1450 (375.5 to 100 dirhem) and the 3.25 kırat the article gives for 1481
- * (lighter than Bayezid II's 4 or 3.5 kırat, which it calls lighter than his father's) are left out.
+ * The Ottoman akçe by its silver, 1327–1687, from Pamuk's tables 3.1, 4.1 and 8.2 (2000): grams of
+ * pure silver at each of his dates, held until his next (R-041). Before 1586 his figures come mostly
+ * from coins' weights (C); the standards of 1600, 1618, 1624 and 1640 come from the mint records of
+ * correction-of-coinage operations (B). 1622–23 have no figure and are interpolated (E).
  */
-const TR_AKCE = (quote: string | string[]) => doc('trwiki-akce', quote);
-const KIRAT = 1.154 / 6;
-const FIRST_AKCE = TR_AKCE(
-	'Osmanlılara mahsup olan bu para biriminin ilki, doksan ayar gümüşten olup, altı kırat 1,154 gram ağırlığındaydı.'
+const PAMUK = (page: number, quote: string | string[]) => book('pamuk-2000', page, quote);
+const PAMUK_WEIGHTS = PAMUK(
+	46,
+	'The information presented here is based mostly on the weight of coins in numismatic collections.'
 );
-const MEHMED_II = wiki(
-	'Mehmed II',
-	'was the sultan of the Ottoman Empire twice, from August 1444 to September 1446 and again from February 1451 to May 1481.'
+const PAMUK_ARCHIVE = PAMUK(
+	136,
+	'are available from archival evidence for the years 1600, 1618, 1624 and 1640 since these were years of correction-of-coinage operations'
 );
-const kirat = (years: [Year, Year], weight: number, cites: Citation[]): Standard => {
-	const grams = weight * KIRAT * 0.9;
-	return {
-		years,
-		grams,
-		tier: 'C',
-		how: `The akçe of ${years[0]}–${years[1]}: ${weight} kırat of 90% silver, ${(weight * KIRAT).toFixed(3)} g, ${grams.toFixed(3)} g of silver (a kırat taken as 1.154 ÷ 6 g, the first akçe's weight in kırat and grams).`,
-		cites: [...cites, FIRST_AKCE],
-		source: 'trwiki-akce'
-	};
-};
-const MEHMED_CUTS = TR_AKCE([
-	'tarafından bastırılan akçenin ölçüsü 6 kırattan 5,25 kırata indirildi.',
-	'5,25 kırat ağırlığında yeni akçeler kestirdi: 1460 (H. 865)’de 4,75 kırat, 1470 (H. 875)’de 4,25 kırat',
-	'Bütün bu akçelerin ayarı % 90 idi.'
-]);
+const pamukAkce = (
+	years: [Year, Year],
+	grams: number,
+	page: number,
+	row: string,
+	tier: Tier = 'C',
+	more: Citation[] = []
+): Standard => ({
+	years,
+	grams,
+	tier,
+	how: `The akçe held ${grams} g of silver in ${years[0] === years[1] ? years[0] : `${years[0]}–${years[1]}`} (Pamuk’s figure for ${row.split(' ')[0]}, held until his next).`,
+	cites: [PAMUK(page, row), ...more],
+	source: 'pamuk-2000'
+});
 const AKCE_STANDARDS: Standard[] = [
-	kirat([1327, 1443], 6, [AKCE_LIFE]),
-	kirat([1444, 1445], 5.25, [MEHMED_CUTS, MEHMED_II]),
-	kirat([1451, 1459], 5.25, [MEHMED_CUTS, MEHMED_II]),
-	kirat([1460, 1469], 4.75, [MEHMED_CUTS]),
-	kirat([1470, 1480], 4.25, [MEHMED_CUTS]),
-	akce([1490, 1500], 0.68, '1490–1500 0.68 80'),
-	akce([1600, 1600], 0.29, '1600 0.29 34'),
-	akce([1700, 1700], 0.13, '1700 0.13 15')
+	pamukAkce([1327, 1359], 1.15, 46, '1326 265 1.15', 'C', [AKCE_LIFE, PAMUK_WEIGHTS]),
+	pamukAkce([1360, 1399], 1.18, 46, '1360 260 1.18', 'C', [PAMUK_WEIGHTS]),
+	pamukAkce([1400, 1409], 1.2, 46, '1400 255 1.20 32 9.7', 'C', [PAMUK_WEIGHTS]),
+	pamukAkce([1410, 1419], 1.15, 46, '1410 265 1.15 35 10.2', 'C', [PAMUK_WEIGHTS]),
+	pamukAkce([1420, 1443], 1.18, 46, '1420 255 1.18 35 10.5', 'C', [PAMUK_WEIGHTS]),
+	pamukAkce([1444, 1450], 1.06, 46, '1444 290 1.06', 'C', [PAMUK_WEIGHTS]),
+	pamukAkce([1451, 1459], 1.01, 46, '1451 305 1.01', 'C', [PAMUK_WEIGHTS]),
+	pamukAkce([1460, 1469], 0.96, 46, '1460 320 0.96', 'C', [PAMUK_WEIGHTS]),
+	pamukAkce([1470, 1474], 0.93, 46, '1470 330 0.93 44 10.4', 'C', [PAMUK_WEIGHTS]),
+	pamukAkce([1475, 1480], 0.77, 46, '1475 400 0.77 45 8.8', 'C', [PAMUK_WEIGHTS]),
+	pamukAkce([1481, 1490], 0.75, 46, '1481 410 0.75 46 9.0', 'C', [PAMUK_WEIGHTS]),
+	pamukAkce([1491, 1565], 0.73, 63, '1491 420 0.73 3.572 52 9.6'),
+	pamukAkce([1566, 1585], 0.68, 63, '1566 450 0.68 3.517 60'),
+	pamukAkce([1586, 1599], 0.38, 136, '1586 800 0.38 3.517 120 11.7', 'C', [
+		PAMUK(136, 'coins with different silver content often circulated simultaneously')
+	]),
+	pamukAkce([1600, 1617], 0.32, 136, '1600 950 0.32 3.517 125 10.3', 'B', [PAMUK_ARCHIVE]),
+	pamukAkce([1618, 1621], 0.31, 136, '1618 1000 0.31 3.517 150 11.8', 'B', [PAMUK_ARCHIVE]),
+	{
+		years: [1624, 1624],
+		grams: 0.13,
+		tier: 'D',
+		how: 'The akçe held about 0.13 g of silver in 1624, Pamuk’s figure for the year’s low point.',
+		cites: [PAMUK(136, 'fell to about 0.13 grams in 1624'), PAMUK_ARCHIVE],
+		source: 'pamuk-2000'
+	},
+	pamukAkce([1625, 1639], 0.31, 136, '1625 1000 0.31 3.517 140 11.1'),
+	pamukAkce([1640, 1658], 0.31, 136, '1641 1000 0.31 3.517 140 14.7', 'B', [PAMUK_ARCHIVE]),
+	pamukAkce([1659, 1668], 0.26, 136, '1659 1250 0.26 3.490 210 14.1'),
+	pamukAkce([1669, 1687], 0.23, 136, '1669 1400 0.23 3.490 270 16.0')
 ];
 
 /**
- * The kuruş of 120 akçe (X-OTK), before its yearly rates from 1794: 120 times the akçe's silver in
- * 1700 and 1800 (derived, D), the accounting akçe of the time.
+ * The kuruş (X-OTK) by its silver, 1690–1843, from Pamuk's tables 10.1 and 12.1: pure silver in grams
+ * at each of his dates, held until his next. Table 10.1 takes in Panzac's assays of the coins.
  */
+const PAMUK_KURUS = PAMUK(163, 'should be accepted as good approximations');
 const KURUS_STANDARDS: Standard[] = (
 	[
-		[1700, 0.13, '1700 0.13 15'],
-		[1800, 0.048, '1800 0.048 6']
+		[1690, 1695, 15.6, 163, '1690 26.0 60 15.6'],
+		[1696, 1707, 15.8, 163, '1696 26.4 60 15.8'],
+		[1708, 1715, 15.4, 163, '1708 26.2 60 15.4'],
+		[1716, 1719, 15.9, 163, '1716 26.5 60 15.9'],
+		[1720, 1729, 15.8, 163, '1720 26.4 60 15.8'],
+		[1730, 1739, 14.9, 163, '1730 24.8 60 14.9'],
+		[1740, 1753, 14.5, 163, '1740 24.1 60 14.5'],
+		[1754, 1756, 14.2, 163, '1754 23.7 60 14.2'],
+		[1757, 1765, 11.4, 163, '1757 19.0 60 11.4'],
+		[1766, 1773, 11.5, 163, '1766 19.2 60 11.5'],
+		[1774, 1779, 10.9, 163, '1774 18.2 60 10.9'],
+		[1780, 1787, 10.0, 163, '1780 18.5 54 10.0'],
+		[1788, 1788, 9.4, 163, '1788 17.4 54 9.4'],
+		[1789, 1793, 6.9, 163, '1789 12.8 54 6.9'],
+		[1794, 1808, 5.9, 163, '1794 12.6 54 5.9'],
+		[1809, 1809, 4.42, 191, '1809 9.6 46.5 4.42'],
+		[1810, 1817, 3.74, 191, '1810 5.13 73 3.74'],
+		[1818, 1819, 4.42, 191, '1818 9.6 46.5 4.42'],
+		[1820, 1821, 2.95, 191, '1820 6.41 46 2.95'],
+		[1822, 1827, 2.32, 191, '1822 4.28 54 2.32'],
+		[1828, 1828, 1.47, 191, '1828 3.20 46 1.47'],
+		[1829, 1830, 0.72, 191, '1829 3.10 22 0.72'],
+		[1831, 1831, 0.53, 191, '1831 3.00 17.5 0.53'],
+		[1832, 1843, 0.94, 191, '1832 2.14 44 0.94']
 	] as const
-).map(([year, grams, row]) => ({
-	years: [year, year],
-	grams: 120 * grams,
-	tier: 'D',
-	how: `The kuruş of 120 akçe, at ${grams} g of silver to the akçe in ${year} (after Malanima): derived, 120 × ${grams} = ${+(120 * grams).toFixed(2)} g.`,
-	cites: [AKCE([AKCE_TABLE, row, 'One-Hundred and twenty akçes equalled one kuruş.'])],
-	source: 'enwiki-akce'
+).map(([from, to, grams, page, row]) => ({
+	years: [from, to],
+	grams,
+	tier: 'B',
+	how: `The kuruş held ${grams} g of silver in ${from === to ? from : `${from}–${to}`} (Pamuk’s figure for ${from}, held until his next).`,
+	cites: [PAMUK(page, row), PAMUK_KURUS],
+	source: 'pamuk-2000'
 }));
 const SPANISH = (quote: string) => wiki('Spanish dollar', quote);
 const SPDOLLAR_STANDARDS: Standard[] = [

@@ -1626,35 +1626,35 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(monme).toBeLessThan(75);
 	});
 
-	it('weighs the akçe by its silver, 1327–1687, by kırat to 1480, then after Malanima (R-041)', () => {
+	it('weighs the akçe by its silver, 1327–1687, after Pamuk (R-041)', () => {
 		const grams = (year: number) => amount(run(1, 'X-OTA', year, 'XAG', year, 'cti')) * OZ;
-		const kirat = (k: number) => ((k * 1.154) / 6) * 0.9;
-		near(grams(1327), kirat(6), 1e-3);
-		near(grams(1443), kirat(6), 1e-3);
-		near(grams(1444), kirat(5.25), 1e-3);
-		near(grams(1455), kirat(5.25), 1e-3);
-		near(grams(1465), kirat(4.75), 1e-3);
-		near(grams(1475), kirat(4.25), 1e-3);
-		expect(run(1, 'X-OTA', 1448, 'XAG', 1448, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		near(grams(1500), 0.68, 1e-3);
-		near(grams(1600), 0.29, 1e-3);
-		// Between the points, geometric: 1650 is halfway from 0.29 g to 0.13 g.
-		near(grams(1650), Math.sqrt(0.29 * 0.13), 1e-3);
+		near(grams(1327), 1.15, 1e-3);
+		near(grams(1400), 1.2, 1e-3);
+		near(grams(1450), 1.06, 1e-3);
+		near(grams(1500), 0.73, 1e-3);
+		near(grams(1590), 0.38, 1e-3);
+		near(grams(1610), 0.32, 1e-3);
+		near(grams(1624), 0.13, 1e-3);
+		near(grams(1687), 0.23, 1e-3);
 		expect(run(1, 'X-OTA', 1327, 'XAG', 1327, 'cti')).toMatchObject({ tier: 'C' });
-		expect(run(1, 'X-OTA', 1650, 'XAG', 1650, 'cti')).toMatchObject({ tier: 'E' });
+		// Mint records for 1600, 1618, 1624 and 1640: B; 1624's low is "about" 0.13 g: D.
+		expect(run(1, 'X-OTA', 1610, 'XAG', 1610, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-OTA', 1624, 'XAG', 1624, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-OTA', 1623, 'XAG', 1623, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		expect(run(1, 'X-OTA', 1326, 'XAG', 1326, 'cti').ok).toBe(false);
 		expect(run(1000, 'X-OTA', 1500, 'USD', 2020, 'metal').ok).toBe(true);
 	});
 
-	it('gives the kuruş 120 akçe of silver before its rates, and links the two for reading (R-041)', () => {
+	it('weighs the kuruş by its silver after Pamuk, and links it to the akçe for reading (R-041)', () => {
 		const grams = (year: number) => amount(run(1, 'X-OTK', year, 'XAG', year, 'cti')) * OZ;
-		near(grams(1700), 120 * 0.13, 1e-3);
-		expect(run(1, 'X-OTK', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'D' });
-		expect(run(1, 'X-OTK', 1750, 'XAG', 1750, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		// 120 akçe of 1687 weigh about a kuruş of 1700: the two lines meet.
+		near(grams(1700), 15.8, 1e-3);
+		near(grams(1750), 14.5, 1e-3);
+		near(grams(1790), 6.9, 1e-3);
+		expect(run(1, 'X-OTK', 1750, 'XAG', 1750, 'cti')).toMatchObject({ tier: 'B' });
+		// The kuruş of 1690 held less silver than 120 of the last akçe coins (27.6 g): the
+		// link is for reading only.
 		const akce = amount(run(120, 'X-OTA', 1687, 'XAG', 1687, 'cti')) * OZ;
-		expect(akce / (120 * 0.13)).toBeGreaterThan(1);
-		expect(akce / (120 * 0.13)).toBeLessThan(1.15);
+		near(akce, 120 * 0.23, 1e-3);
 		const l = history.lineage.find((x) => x.from === 'X-OTA' && x.to === 'X-OTK')!;
 		expect(l).toMatchObject({ ratio: 120, date: '1688', informational: true });
 	});

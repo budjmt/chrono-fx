@@ -931,30 +931,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-11'
 		}
 	},
-	'enwiki-akce': {
-		id: 'enwiki-akce',
-		name: 'Wikipedia — Akçe (its silver by period, after Malanima 2009, p. 198)',
-		url: 'https://en.wikipedia.org/wiki/Ak%C3%A7e',
-		license: 'CC BY-SA 4.0',
+	'pamuk-2000': {
+		id: 'pamuk-2000',
+		name: 'Pamuk, A Monetary History of the Ottoman Empire (2000): the akçe’s and the kuruş’s silver',
+		url: 'https://openlibrary.org/books/OL381540M',
+		license: 'Copyright Cambridge University Press; figures cited as facts, with short quotes',
 		ref: {
-			type: 'webpage',
-			title: 'Akçe',
-			container: 'Wikipedia',
-			url: 'https://en.wikipedia.org/wiki/Ak%C3%A7e',
-			retrieved: '2026-12-11'
-		}
-	},
-	'trwiki-akce': {
-		id: 'trwiki-akce',
-		name: 'Wikipedia (Turkish) — Akçe (its weight and fineness by reign, 1327–1470)',
-		url: 'https://tr.wikipedia.org/wiki/Ak%C3%A7e',
-		license: 'CC BY-SA 4.0',
-		ref: {
-			type: 'webpage',
-			title: 'Akçe',
-			container: 'Wikipedia (Turkish)',
-			url: 'https://tr.wikipedia.org/wiki/Ak%C3%A7e',
-			retrieved: '2026-12-11'
+			type: 'book',
+			author: 'Pamuk, Ş.',
+			date: '2000',
+			title: 'A Monetary History of the Ottoman Empire',
+			container: 'Cambridge University Press',
+			detail: 'tables 3.1, 4.1, 8.2, 10.1 and 12.1, pp. 46, 63, 136, 163 and 191',
+			url: 'https://openlibrary.org/books/OL381540M'
 		}
 	},
 	'jawiki-koban': {
