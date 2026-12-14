@@ -946,6 +946,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://web.archive.org/web/19970502210822/http://www.ex.ac.uk:80/~ajgibson/scotdata/prices/fi/fife1.html'
 		}
 	},
+	'von-glahn-1996': {
+		id: 'von-glahn-1996',
+		name: 'von Glahn, Fountain of Fortune (1996): Ming standard coins per silver tael, 1480–1608',
+		url: 'https://archive.org/details/fountainoffortun0000vong',
+		license: 'Copyright University of California Press; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'von Glahn, R.',
+			date: '1996',
+			title: 'Fountain of Fortune: Money and Monetary Policy in China, 1000–1700',
+			container: 'University of California Press',
+			detail: 'table 4, pp. 106–107',
+			url: 'https://archive.org/details/fountainoffortun0000vong'
+		}
+	},
 	'pamuk-2000': {
 		id: 'pamuk-2000',
 		name: 'Pamuk, A Monetary History of the Ottoman Empire (2000): the akçe’s and the kuruş’s silver',

@@ -1854,6 +1854,12 @@ P3 · Suited to: Deep Research or Codex · Origin: R-071
   without a year; the Irish pound article's 1737 is used. Still open:
   - the guinea in England, 1668–1679 and year by year in 1680–1695: Shaw's _Select Tracts_ (1896, Internet
     Archive `cu31924030196020`) and Ruding vol. II were searched and give no dated prices for these years;
+    **done 2026-12-13** (commit `R-072: …`), by the user's decision, from Horsefield, _British Monetary
+    Experiments 1650–1710_ (1960): its conventional price "around 1690 (21s. 6d.)" and "by 1694 … 22s.", the
+    premium over 20s having risen to 7½% in 1663–88 (p. 76); 1668–88 rising evenly from 20s to 21s 6d (derived,
+    D); 1689–93 at 21s 6d (C); 1694 and 1695 the means of London's monthly prices in his Table C (p. 254, from
+    Houghton, read from the page image; derived): 22s 0.4d (B) and 27s 6.5d (C). They replace Wikipedia's 22s "by
+    the 1680s" and Ruding's 30s, the peak of 1695;
   - ~~the Dublin exchange on London, 1797–1821~~: done 2026-12-11 (commit `R-072: …`) from Clio Infra's rates to
     the pound, which has Ireland each year 1698–1826 (1.152 Irish pounds to sterling in 1803–04, against the par's
     1.083). They replace the par for 1701–1825, at C;

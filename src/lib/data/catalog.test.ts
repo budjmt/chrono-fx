@@ -192,9 +192,16 @@ describe('named multiples (multiples.ts)', () => {
 	it('give the guinea’s worth in pounds from 1663, with each value’s tier', () => {
 		expect(at('GBP', 'guinea', 1663)).toMatchObject({ value: 1, tier: 'C' });
 		expect(at('GBP', 'guinea', 1667)).toMatchObject({ value: 1.225, tier: 'D' });
-		expect(at('GBP', 'guinea', 1670)).toBeUndefined();
-		expect(at('GBP', 'guinea', 1685)).toMatchObject({ value: 1.1, tier: 'C' });
-		expect(at('GBP', 'guinea', 1695)).toMatchObject({ value: 1.5, tier: 'C' });
+		// Horsefield (R-072): the premium over 20s rising evenly to 21s 6d in 1688 (derived, D).
+		expect(at('GBP', 'guinea', 1670)?.value).toBeCloseTo((20 * (1 + (0.075 * 7) / 25)) / 20);
+		expect(at('GBP', 'guinea', 1670)?.tier).toBe('D');
+		expect(at('GBP', 'guinea', 1688)?.value).toBeCloseTo(1.075);
+		expect(at('GBP', 'guinea', 1690)).toMatchObject({ value: 1.075, tier: 'C' });
+		// The means of London's monthly prices: 22s in 1694, 27s 6½d in 1695.
+		expect(at('GBP', 'guinea', 1694)?.value).toBeCloseTo(22.0326 / 20);
+		expect(at('GBP', 'guinea', 1694)?.tier).toBe('B');
+		expect(at('GBP', 'guinea', 1695)?.value).toBeCloseTo(27.5444 / 20);
+		expect(at('GBP', 'guinea', 1695)?.tier).toBe('C');
 		expect(at('GBP', 'guinea', 1697)).toMatchObject({ value: 1.1, tier: 'B' });
 		expect(at('GBP', 'guinea', 1710)?.value).toBeCloseTo(1.075);
 		expect(at('GBP', 'guinea', 1710)?.tier).toBe('B');

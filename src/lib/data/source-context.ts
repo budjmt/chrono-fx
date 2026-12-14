@@ -312,6 +312,12 @@ export const CONTEXT: Record<
 		context:
 			'Scotland’s prices for the pound Scots: the yearly price of bear (a barley) a boll in Fife, as the county’s fiars set it, 1556–1586 and 1619–1707, standing in for a basket. One grain swings with each harvest (£1 6s 8d a boll in 1556, £10 13s 4d in the dearth of 1585), so short spans can mislead. Blank years are filled between their neighbours (D). Britain’s index, in Scots money (times the pounds Scots to the pound sterling), stands in before 1556 and for 1587–1618, fitted to the fiars’ level at each end of the gap. From Gibson and Smout’s database, whose notes ask for its URL: http://www.ex.ac.uk/~ajgibson/scotdata/scot_database_home.html.'
 	},
+	'von-glahn-1996': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Chinese cash under the Ming: how many of the dynasty’s standard coins went to a tael of silver, from von Glahn’s table of the Veritable Records and other sources: 750 in 1480, 700 from 1506 to 1553 (550–600 in 1541), 800–900 in 1567, 500 in 1588 and 1598, 680 in 1608. Private and “old” coins passed at 1,400 or more. Years with one figure for standard coin only; between them and Peng’s points, interpolated.'
+	},
 	'pamuk-2000': {
 		group: 'fx',
 		tier: 'C',

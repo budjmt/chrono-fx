@@ -332,6 +332,14 @@ export const BOOKS = {
 		offset: 10
 	},
 	// The guinea's worth in shillings before 1717, and the louis d'or's in livres (MULTIPLES).
+	// The guinea's conventional value in silver, 1663–1695 (R-072).
+	'horsefield-1960': {
+		citation:
+			'Horsefield, J. K. (1960). British monetary experiments, 1650–1710. G. Bell and Sons, for the London School of Economics',
+		url: 'https://archive.org/details/britishmonetarye0000john',
+		file: '.cache/books/horsefield-1960.pdf',
+		offset: 24
+	},
 	'ruding-1840-2': {
 		citation:
 			'Ruding, R. (1840). Annals of the coinage of Great Britain and its dependencies (3rd ed., Vol. 2). John Hearne',

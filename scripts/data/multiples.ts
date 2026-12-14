@@ -7,7 +7,7 @@
  * loose, D for a single observation.
  */
 import type { CurrencyId, MultipleValue, Tier, Year } from '../../src/lib/domain/types.js';
-import { book, doc, wiki, type Citation } from './cite.js';
+import { book, doc, read, wiki, type Citation } from './cite.js';
 import { GUINEA } from './sources/bullion.js';
 
 export interface CuratedMultiple {
@@ -53,6 +53,16 @@ const GUINEA_DECIMAL = wiki(
 	'the guinea continued in use as a unit of account worth 21 shillings (£1.05 in decimalised currency).'
 );
 
+const HORSEFIELD_PREMIUM = book('horsefield-1960', 76, [
+	'by 1694 it was 22s.',
+	'In the 25 years from 1663 to 1688 the premium had',
+	'The conventional price around 1690 (21s. 6d.)'
+]);
+const HORSEFIELD_TABLE_C = read(
+	'Horsefield, J. K. (1960). British monetary experiments, 1650–1710, appendix 1, table C, “Prices of Bullion and Guineas”, p. 254 (from Houghton, A Collection for Improvement of Husbandry and Trade), read from the page image',
+	'https://archive.org/details/britishmonetarye0000john',
+	'TABLE C Prices of Bullion and Guineas; Premium on Amsterdam Exchange'
+);
 /** The guinea: issued for 20 shillings in 1663, it floated with gold until fixed at 21 in 1717. */
 const guinea: CuratedMultiple = {
 	name: 'guinea',
@@ -83,25 +93,44 @@ const guinea: CuratedMultiple = {
 				'Indeed, in his diary entries for 13 June 1667, Samuel Pepys records that the price was 24 to 25 shillings.'
 			)
 		},
+		// 1668–88: the premium over 20s rose evenly to Horsefield's 7½% (21s 6d) in 1688 (derived).
+		...Array.from({ length: 21 }, (_, i) => {
+			const year = 1668 + i;
+			const shillings = 20 * (1 + (0.075 * (year - 1663)) / 25);
+			return {
+				from: year,
+				to: year,
+				value: shillings * S,
+				tier: 'D' as const,
+				basis: `its conventional price, about ${shillings.toFixed(2)} shillings: the premium over 20s rising evenly from 1663 to 21s 6d in 1688 (derived)`,
+				cite: HORSEFIELD_PREMIUM
+			};
+		}),
 		{
-			from: 1680,
+			from: 1689,
 			to: 1693,
-			value: 22 * S,
+			value: 21 * S + 6 * D,
 			tier: 'C',
-			basis: 'market price in silver',
-			cite: wiki('Guinea (coin)', 'by the 1680s, the coin was worth 22 silver shillings.')
+			basis: 'its conventional price in silver around 1690',
+			cite: book('horsefield-1960', 76, 'The conventional price around 1690 (21s. 6d.)')
 		},
+		// The means of London's monthly prices (Houghton), Horsefield's Table C (derived).
 		{
 			from: 1694,
+			to: 1694,
+			value: 22.0326 * S,
+			tier: 'B',
+			basis: 'the mean of the London price each month: 22s, from 21s 10¾d to 22s 4d (derived)',
+			cite: HORSEFIELD_TABLE_C
+		},
+		{
+			from: 1695,
 			to: 1695,
-			value: 30 * S,
+			value: 27.5444 * S,
 			tier: 'C',
-			basis: 'market price in clipped silver',
-			cite: book(
-				'ruding-1840-2',
-				38,
-				'Guineas, which were equal in value to twenty-one shillings and sixpence in silver, rose to thirty shillings'
-			)
+			basis:
+				'the mean of the London price each month, in clipped silver: 22s 9d in January, 29s 5d to 29s 9d from June (derived); Ruding gives 30s at the peak',
+			cite: HORSEFIELD_TABLE_C
 		},
 		// Capped at 26s from 25 March 1696 and at 22s from 10 April.
 		{

@@ -360,11 +360,11 @@ test.describe('settings (U3, U6, U9)', () => {
 			)
 		).toBeVisible();
 		await expect(page.getByRole('link', { name: /Shaw, W\. A\. \(1895\).*p\. 226/ })).toBeVisible();
-		// No value for the guinea between Pepys's 1667 and the 1680s.
-		await ready(page, '/?from=GBP&fromYear=1675&to=USD&amount=1');
+		// No value for the guinea before it was struck, in 1663.
+		await ready(page, '/?from=GBP&fromYear=1650&to=USD&amount=1');
 		await page.getByLabel('Amount in British Pound').fill('5 gns');
 		await expect(
-			page.getByText(/No value for the guinea in 1675: sources give one for 1663–1667, 1680–/)
+			page.getByText(/No value for the guinea in 1650: sources give one for 1663–/)
 		).toBeVisible();
 	});
 

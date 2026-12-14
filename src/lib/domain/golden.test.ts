@@ -1739,6 +1739,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		// Ming: a string of standard coins fetched 1 ounce in 1368, 2 in 1589.
 		near(perTael(1368), 1000, 1e-3);
 		near(perTael(1589), 500, 1e-3);
+		// von Glahn's standard coin: 700 from 1506 to 1553, 1529 included (not Peng's 300 market price).
+		near(perTael(1529), 700, 1e-3);
+		near(perTael(1541), 575, 1e-3);
 		// Qing, by place: 800 in the provinces and 700 in Jiangsu in 1740, so 750.
 		near(perTael(1740), 750, 1e-3);
 		// Capital coins count two to a standard coin: 1828's 2,600 and 2,550 are 1,300 and 1,275.

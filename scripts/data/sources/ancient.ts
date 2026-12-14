@@ -1473,7 +1473,8 @@ function cashStandard(
 	tier: Tier,
 	how: string,
 	cites: Citation[],
-	range?: [number, number]
+	range?: [number, number],
+	source = 'peng-1994'
 ): Standard {
 	const spread = range && range[0] !== range[1];
 	return {
@@ -1483,7 +1484,7 @@ function cashStandard(
 		tier,
 		how: `${how} At ${QING_TAEL_GRAMS} g of silver to the tael, ${((QING_TAEL_GRAMS / cash) * 1000).toFixed(1)} mg of silver a cash (derived).`,
 		cites: [...cites, QING_TAEL],
-		source: 'peng-1994'
+		source
 	};
 }
 const cashFmt = (n: number) => Math.round(n).toLocaleString('en-GB');
@@ -1530,14 +1531,56 @@ const MING_STRINGS: { year: Year; ounces: number | [number, number]; note?: stri
 	{ year: 1368, ounces: 1 },
 	{ year: 1466, ounces: 1.25 },
 	{ year: 1488, ounces: 1.42857 },
-	{ year: 1529, ounces: 3.33, note: 'the market price (the official, 1.42857 ounces)' },
 	{ year: 1570, ounces: 1.25 },
 	{ year: 1576, ounces: 1.25 },
 	{ year: 1585, ounces: [1.25, 2] },
 	{ year: 1589, ounces: 2 },
 	{ year: 1611, ounces: 1.515 }
 ];
+/**
+ * Ming: von Glahn's standard coins per silver tael, 1480–1608, where his Table 4 gives one figure
+ * (or one range) for standard coin (R-024). It replaces Peng's 1529, the market price of 3.33 ounces
+ * a string (300 cash): von Glahn gives 700 for standard coin that year and 300 for "good" coins.
+ */
+const VON_GLAHN_TABLE_4 = read(
+	'von Glahn, R. (1996). Fountain of fortune: Money and monetary policy in China, 1000–1700. University of California Press, table 4, “Silver/Coin Exchange Ratios, 1478–1649 (coins per silver tael)”, pp. 106–107, read from the page images',
+	'https://archive.org/details/fountainoffortun0000vong',
+	'Table 4. Silver/Coin Exchange Ratios, 1478–1649 (coins per silver tael)'
+);
+const VON_GLAHN_POINTS: { year: Year; cash: number | [number, number]; what: string }[] = [
+	{ year: 1480, cash: 750, what: '750 (current), 800 (former)' },
+	{ year: 1506, cash: 700, what: '700' },
+	{ year: 1512, cash: 700, what: '700' },
+	{ year: 1525, cash: 700, what: '700' },
+	{ year: 1527, cash: 700, what: '700, and private coins 1,400' },
+	{
+		year: 1529,
+		cash: 700,
+		what: '700, and 300 for “good” coins (Peng gives a market price of 3.33 ounces a string, 300 cash)'
+	},
+	{ year: 1539, cash: 700, what: '700, and private coins 1,400' },
+	{ year: 1541, cash: [550, 600], what: '550–600, and private coins 1,000' },
+	{ year: 1553, cash: 700, what: '700, 1,400 for “old” coins, and private coins 1,400–2,100' },
+	{ year: 1567, cash: [800, 900], what: '800 in one source and 900+ in another' },
+	{ year: 1588, cash: 500, what: '500' },
+	{ year: 1598, cash: 500, what: '500 (Nanjing: 850 official, 800–810 market)' },
+	{ year: 1608, cash: 680, what: '680 at market rates (500–600 before)' }
+];
+const VON_GLAHN_CASH: Standard[] = VON_GLAHN_POINTS.map(({ year, cash, what }) => {
+	const range: [number, number] = typeof cash === 'number' ? [cash, cash] : cash;
+	const mid = (range[0] + range[1]) / 2;
+	return cashStandard(
+		[year, year],
+		mid,
+		'D',
+		`Standard coins to the silver tael in ${year}, von Glahn’s table: ${what}${range[0] === range[1] ? '' : `; ${cashFmt(mid)}, the middle (derived)`}.`,
+		[VON_GLAHN_TABLE_4],
+		range,
+		'von-glahn-1996'
+	);
+});
 const MING_CASH: Standard[] = [
+	...VON_GLAHN_CASH,
 	...MING_STRINGS.map(({ year, ounces, note }) => {
 		const [lo, hi] = typeof ounces === 'number' ? [ounces, ounces] : ounces;
 		// More silver to the string is fewer cash to the ounce.

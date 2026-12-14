@@ -927,6 +927,13 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
     1.25 (1466), 1.42857 (1488), 3.33 market and 1.42857 official (1529; the market price used), 1.25 (1570, 1576),
     1.25–2.00 (1585), 2.00 (1589), 1.515 (1611); 1,000 ÷ ounces (**derived**), tier D. P. 594: 800 cash to the
     ounce in Beijing in 1638, 1,500–1,600 in parts of Henan and Shandong, D.
+  - **Ming, von Glahn (2026-12-13), source `von-glahn-1996`:** _Fountain of Fortune_ (University of California
+    Press, 1996), table 4, "Silver/Coin Exchange Ratios, 1478–1649 (coins per silver tael)", pp. 106–107, read
+    from the page images; figures cited as facts. Its standard-coin column where it gives one figure or one range:
+    750 (1480, "current"), 700 (1506, 1512, 1525, 1527, 1529, 1539, 1553), 550–600 (1541), 800 and 900+ (1567, two
+    sources), 500 (1588, 1598), 680 (1608, market); tier D, ranges at their middle (**derived**). Years with
+    several kinds of coin (1572–87) are left to Peng. By the user's decision, Peng's 1529 point (the market price,
+    300 cash) is dropped: von Glahn gives 700 for standard coin that year and 300 for "good" coins.
   - Qing, "Qing dynasty standard coin market price table" (1), p. 736, 1644–1795, and (2), p. 740, 1799–1867:
     figures by year and place; each year the middle of its places (**derived**), its range their extremes, tier D.
     Capital coins at two to a standard coin (Peng's note, p. 740). Yunnan's figures, where the copper was mined, are
