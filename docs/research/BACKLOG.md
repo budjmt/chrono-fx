@@ -1360,6 +1360,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Iltutmish (Wikipedia, "History of the taka"), C to 1329; Muhammad bin Tughluq's copper token tankas (about 1330–32)
   left out; the same weight assumed after, D. Still open: later sultans' weights and fineness, and a link to Sher
   Shah's rupee of 1540.
+- 2026-12-14: the Gupta dinar (`X-ING`, 320–550) added from Wikipedia ("Coinage of India"): the 8 g dīnāra at 90% gold
+  under Chandragupta I (319–335), C, and Skandagupta's 9.2 g suvarṇa at 75–80% (455–467), C, interpolated between (E,
+  reach 150 years). No value after 467. Still open: the later Guptas, and Indian money between 550 and 1210.
   <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices

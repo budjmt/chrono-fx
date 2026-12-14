@@ -2129,6 +2129,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/recordsofcoinage01cochuoft'
 		}
 	},
+	'wiki-coinage-india': {
+		id: 'wiki-coinage-india',
+		name: 'Wikipedia — Coinage of India (the Gupta dīnāra and suvarṇa)',
+		url: 'https://en.wikipedia.org/wiki/Coinage_of_India',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Coinage of India',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Coinage_of_India',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-tanka': {
 		id: 'wiki-tanka',
 		name: 'Wikipedia — History of the taka (the Delhi Sultanate’s silver tanka of 11.2 g)',

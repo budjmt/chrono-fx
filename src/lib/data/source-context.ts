@@ -366,6 +366,12 @@ export const CONTEXT: Record<
 		context:
 			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
 	},
+	'wiki-coinage-india': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Gupta gold coin, 320–467, by its gold: the 8 g dīnāra at 90% under Chandragupta I, and Skandagupta’s 9.2 g suvarṇa at 75–80%. Years between are interpolated (E).'
+	},
 	'wiki-tanka': {
 		group: 'fx',
 		tier: 'C',

@@ -241,6 +241,20 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
+		id: 'X-ING',
+		name: 'Gupta dinar',
+		aliases: ['dinara', 'dīnāra', 'suvarna', 'suvarṇa', 'Gupta', 'Gupta Empire', 'India'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The Guptas' coinage, 320–550.
+		validFrom: 320,
+		validTo: 550,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Coinage of India'
+	},
+	{
 		id: 'X-INT',
 		name: 'Delhi Sultanate tanka',
 		aliases: ['tanka', 'taka', 'tangka', 'Delhi Sultanate', 'Sultanate of Delhi', 'jital', 'India'],
@@ -4960,6 +4974,42 @@ const DARIC_CITES = [
 ];
 const DARIC_RATIO = (20 * 5.5) / 8.4;
 /**
+ * The Gupta gold coin (R-024, 2026-12-14), from Wikipedia ("Coinage of India"): the 8 g dīnāra at
+ * 90% gold under Chandragupta I (319–335), and Skandagupta's 9.2 g suvarṇa at 75–80% (467). The
+ * years between are interpolated; none are given after 467.
+ */
+const GUPTA = (quote: string | string[]) => wiki('Coinage of India', quote);
+const GUPTA_STANDARDS: Standard[] = [
+	{
+		years: [320, 335],
+		grams: 8 * 0.9,
+		tier: 'C',
+		how: 'The 8 g dīnāra at 90% gold under Chandragupta I: 7.2 g of gold (derived).',
+		cites: [
+			GUPTA([
+				'The standard gold coin was the 8g Dīnāra',
+				'it decreases from 90% pure gold under Chandragupta I (319–335)'
+			])
+		],
+		source: 'wiki-coinage-india'
+	},
+	{
+		years: [455, 467],
+		grams: 9.2 * 0.775,
+		low: 9.2 * 0.75,
+		high: 9.2 * 0.8,
+		tier: 'C',
+		how: 'Skandagupta’s 9.2 g suvarṇa at 75–80% gold: 6.90–7.36 g, taken as 7.13 g (derived), for his reign (455–467).',
+		cites: [
+			GUPTA([
+				'Skandagupta later introduced the 9.2g Suvarṇa',
+				'to a mere 75–80% under Skandagupta (467)'
+			])
+		],
+		source: 'wiki-coinage-india'
+	}
+];
+/**
  * The Delhi Sultanate's silver tanka (R-024, 2026-12-14): one tola of 96 rattis, 11.2 g, made up of
  * 48 jitals each holding 2 rattis of silver, so 96 rattis of silver in all: taken as fine (derived).
  * Iltutmish's standard (C); held after Muhammad bin Tughluq's token coinage at D, the article giving
@@ -5330,6 +5380,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-RUM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUSCOVY_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
+	{ id: 'X-ING', hub: 'XAU', reach: 150, anchors: anchorsOf(GUPTA_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
@@ -5504,6 +5555,7 @@ export const ANCIENT_CITES = [
 		...MUSCOVY_STANDARDS,
 		...MARAVEDI_STANDARDS,
 		...TANKA_STANDARDS,
+		...GUPTA_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,

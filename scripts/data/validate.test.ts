@@ -72,11 +72,11 @@ describe('checkContinuity', () => {
 		expect(checkContinuity(without('X-XRD', 'X-CNW', 'X-XSN'), history)).toEqual([
 			'continuity: no currency converts to today in 60 BCE–311'
 		]);
-		// The Sasanian drachm covers the solidus's years too; without both, Merovingian gold
-		// (575–674, R-050) still leaves 389–574.
+		// The Sasanian drachm covers the solidus's years too; without both, the Gupta dinar (to 467)
+		// and Merovingian gold (575–674, R-050) still leave 468–574.
 		expect(checkContinuity(without('X-XRS'), history)).toEqual([]);
 		expect(checkContinuity(without('X-XRS', 'X-XSN'), history)).toEqual([
-			'continuity: no currency converts to today in 389–574'
+			'continuity: no currency converts to today in 468–574'
 		]);
 		// The hyperpyron covers 1093–1208 too, Chinese cash the Song (960–1249), and the Venetian
 		// lira from 1200: only without the penny, the hyperpyron and cash is there a gap.
