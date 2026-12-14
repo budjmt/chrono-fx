@@ -1077,6 +1077,10 @@ P3 · Suited to: Codex · Origin: [m5/grain-wages.md §5, §7 item 5](m5/grain-w
   elementary-occupation earnings (CC BY 4.0) as a country-chosen or cross-country alternative: coverage, base year,
   PPP handling, update frequency, and how the median would be computed and explained.
 - **Acceptance:** S1, S4, S5; a worked figure for three countries.
+- **Evaluated 2026-12-14 by Claude Code** ([report](investigations/R-035-modern-day-wage/REPORT.md)): 125 countries
+  in PPP (no China or Japan), each year at its own PPP rate; worked figures for the UK, India, Nigeria and the US; a
+  median of 4.746 PPP $ an hour (111 countries). The US figure is 3.4 times the federal minimum the app uses. Open:
+  the PPP benchmark (World Bank API down), and the user's choice of what "today" should be.
 
 <a id="r-036"></a>
 
