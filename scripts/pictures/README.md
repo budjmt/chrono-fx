@@ -99,18 +99,20 @@ captioned with its year or reign. Most came from Commons categories by ruler, dy
 BnF's coin photos (Gallica), the Smithsonian's National Numismatic Collection, a numbered CC0 series
 of Chinese cash coins, and Classical Numismatic Group photos; the Gibraltar quart of 1842 and crown
 of 1982 now stand for the pound there. Not added, for want of a usable file: the 2000s for the Cuban
-peso, St Helena pound, Sri Lankan rupee and Gibraltar pound; the Hamburg mark banco in the 1700s;
-the 1800s for the Algerian franc and the Bahamian pound; the Rhenish gulden in the 1400s (the one
-candidate is licensed under the GFDL alone); and the denarius in the 300s, when it was hardly struck
-(Diocletian's price edict of 301, which reckons in denarii, has no category on Commons). A second
-pass the same day, by PetScan with a regular expression for the missing century's years in file
-names, added 12 more: the pound sterling in the 1700s and 2000s, the Danish krone, Costa Rican
-colón, Haitian gourde and Egyptian pound in the 2000s, the Prussian thaler in the 1700s, the
-Uruguayan peso in the 1900s, and the Chinese cash of the Later Zhao (300s) and Liu Song (400s); the
-smallest candidates (the Han Xing coin of 338 at 213 px) were passed over. Units reckoned by weight
-rather than by a struck design (the shekel, the Qing tael) were left as they were. For searching at
-this scale, list categories (with PetScan for a whole category tree) rather than use Commons'
-full-text search, which was answering "too busy" for much of the day.
+peso, St Helena pound and Gibraltar pound; and the 1800s for the Algerian franc and the Bahamian
+pound. A second pass the same day, by PetScan with a regular expression for the missing century's
+years in file names, added 12 more: the pound sterling in the 1700s and 2000s, the Danish krone,
+Costa Rican colón, Haitian gourde and Egyptian pound in the 2000s, the Prussian thaler in the 1700s,
+the Uruguayan peso in the 1900s, and the Chinese cash of the Later Zhao (300s) and Liu Song (400s);
+the smallest candidates (the Han Xing coin of 338 at 213 px) were passed over. A third pass, by
+full-text search once it answered again, added the Hamburg mark banco's 8 schilling of 1727, a
+Rhenish gold gulden of Trier struck after the mint union's treaty of 1409/10 (Cologne's
+Postulatsgulden of about 1458, underweight imitations, were passed over), a fragment of Diocletian's
+price edict of 301, which reckons in denarii, for the denarius in the 300s, and Sri Lanka's 20
+rupees of 2020. Units reckoned by weight rather than by a struck design (the shekel, the Qing tael)
+were left as they were. For searching at this scale, list categories (with PetScan for a whole
+category tree) rather than use Commons' full-text search, which was answering "too busy" for much of
+the day.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:

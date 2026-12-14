@@ -2962,6 +2962,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Hamburg 32 Schilling 70177.jpg',
 			shape: 'coin',
 			alt: "32 schilling coin of Hamburg, 1809, in Hamburger Courant, the city's coin money, which ran at a discount to the mark banco"
+		},
+		{
+			file: '8 schilling hamburg 1727.jpg',
+			shape: 'coin',
+			alt: '8 schilling (¼ Reichstaler) of Hamburg, 1727'
 		}
 	],
 	MTP: [
@@ -3265,6 +3270,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'British Ceylon, 5 cents 1892, Victoria.jpg',
 			shape: 'coin',
 			alt: '5 cents coin of British Ceylon, 1892'
+		},
+		{
+			file: 'CBSL - Rear.jpg',
+			shape: 'coin',
+			alt: "20 rupees coin for the Central Bank's 70th anniversary, 2020"
 		}
 	],
 	GIP: [
@@ -3329,6 +3339,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Iulius Caesar denarius 44 BC 851830.jpg',
 			shape: 'coin',
 			alt: 'Denarius of Julius Caesar, 44 BCE'
+		},
+		{
+			file: 'Fragment of Edict of Diocletian limiting prices for products and wages found in Aigeira 301 AD.jpg',
+			shape: 'object',
+			alt: "Fragment of Diocletian's edict on maximum prices, in denarii, 301 CE, from Aigeira"
 		}
 	],
 	'X-XBH': [
@@ -3634,6 +3649,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Augsburg Goldgulden 1566.1 (obv).jpg',
 			shape: 'coin',
 			alt: 'Gold gulden of Augsburg, 1566'
+		},
+		{
+			file: 'Trier- Werner von Falkenstein - Münzkabinett, Berlin - 5502565.jpg',
+			shape: 'coin',
+			alt: "Gold gulden of Werner von Falkenstein, archbishop of Trier, Oberwesel, after the Rhenish mint union's treaty of 1409/10"
 		}
 	],
 	'X-AHG': [
