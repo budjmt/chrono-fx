@@ -1377,6 +1377,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   2025-12-28): first gold under Vima Kadphises (c. 95 – c. 127), on the Kushan standard of "8 gms/120 grains" (a note
   quoting Vanaja, _Indian Coinage_, 1983), fineness not given, taken as fine: D, 95–269. The Little Kushans' debased
   gold (270–350) has no figure, so no value then. Still open: an assay of Kushan gold.
+- 2026-12-14: the Aksumite gold coin (`X-ETA`, 270–600) added from Wikipedia ("Aksumite currency", Internet Archive
+  copy of 2025-12-19): half an aureus of 2.725 g (Endybis, 270–329), 1.70 g after Constantine's reform of 324 (from 330),
+  1.5 g under Israel (570–600), each at 90% gold, the lowest purity recorded, pure the high end: D. Still open: assays
+  by reign (Munro-Hay's catalogue).
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
   0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the

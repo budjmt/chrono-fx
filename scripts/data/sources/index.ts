@@ -2202,6 +2202,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/recordsofcoinage01cochuoft'
 		}
 	},
+	'wiki-aksumite-currency': {
+		id: 'wiki-aksumite-currency',
+		name: 'Wikipedia — Aksumite currency (the gold coin, 270–600)',
+		url: 'https://en.wikipedia.org/wiki/Aksumite_currency',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Aksumite currency',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Aksumite_currency',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-kushan-empire': {
 		id: 'wiki-kushan-empire',
 		name: 'Wikipedia — Kushan Empire (the gold dinara of 8 g)',

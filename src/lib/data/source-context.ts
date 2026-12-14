@@ -396,6 +396,12 @@ export const CONTEXT: Record<
 		context:
 			'Mesoamerican cacao, 1555–1559: Viceroy Velasco’s official rate of 140 beans to the Spanish real, each real an eighth of the 25.561 g silver dollar. The only dated official rate found; other figures (80–100 to the real, undated; 40 in 1560) are not used.'
 	},
+	'wiki-aksumite-currency': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Aksumite gold coin, 270–600: half an aureus (2.725 g) at first, 1.70 g after Constantine’s reform, 1.5 g under Israel; taken at 90% gold, the lowest purity recorded.'
+	},
 	'wiki-kushan-empire': {
 		group: 'fx',
 		tier: 'D',

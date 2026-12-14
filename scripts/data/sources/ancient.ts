@@ -266,6 +266,20 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Cocoa bean'
 	},
 	{
+		id: 'X-ETA',
+		name: 'Aksumite gold coin',
+		aliases: ['Aksum', 'Axum', 'Aksumite', 'Endybis', 'Ezana', 'Ethiopia', 'Eritrea', 'AU unit'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// From Endybis's first coins (270–300) to the issue of Israel (570–600).
+		validFrom: 270,
+		validTo: 600,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Aksumite currency'
+	},
+	{
 		id: 'X-INK',
 		name: 'Kushan dinara',
 		aliases: [
@@ -5210,6 +5224,45 @@ const CACAO_STANDARDS: Standard[] = [
  * Kushans' gold was debased later, with no figure, so no value after 269.
  */
 const KUSHAN = (quote: string | string[]) => doc('enwiki-kushan-empire', quote);
+/**
+ * The Aksumite gold coin (R-024, 2026-12-14), from Wikipedia ("Aksumite currency", an Internet
+ * Archive copy): half an aureus, 2.725 g in theory, from Endybis (270–300); 1.70 g after Constantine's
+ * reform of 324 (taken from 330, as the coinage "may not have changed weights immediately"); 1.5 g
+ * under Israel (570–600). Its gold "largely maintained", the lowest recorded 90%: valued at 90%,
+ * with pure gold the high end, D.
+ */
+const AKSUM = (quote: string | string[]) => doc('enwiki-aksumite-currency', quote);
+const AKSUM_GOLD = AKSUM([
+	'Despite decreases in weight, the purity of the gold was largely maintained, even by later kings.',
+	'the lowest purity of gold recorded thus far for Aphilas is 90 percent.'
+]);
+const aksum = (
+	years: [number, number],
+	weight: number,
+	how: string,
+	quote: string | string[]
+): Standard => ({
+	years,
+	grams: weight * 0.9,
+	high: weight,
+	tier: 'D',
+	how: `${how}: ${weight} g, at 90% gold (the lowest recorded; derived ${(weight * 0.9).toFixed(3)} g), pure gold the high end.`,
+	cites: [AKSUM(quote), AKSUM_GOLD],
+	source: 'wiki-aksumite-currency'
+});
+const AKSUM_STANDARDS: Standard[] = [
+	aksum(
+		[270, 329],
+		2.725,
+		'Half an aureus, from Endybis',
+		'with gold issues at half-aureus around 2.70 grams (more precisely, the theoretical weight may have been 2.725g).'
+	),
+	aksum([330, 569], 1.7, 'After Constantine’s reform of 324', [
+		'weight reform in 324, indicating a conversion before this date or perhaps a few years after, as the Aksumite coinage may not have changed weights immediately.',
+		'theoretical weights in Aksumite coins likewise dropping to 1.70 g for the gold coins.'
+	]),
+	aksum([570, 600], 1.5, 'The issue of Israel', 'The issue of Israel (570-600) weighed 1.5 grams')
+];
 const KUSHAN_STANDARDS: Standard[] = [
 	{
 		years: [95, 269],
@@ -5676,6 +5729,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-ING', hub: 'XAU', reach: 150, anchors: anchorsOf(GUPTA_STANDARDS) },
 	{ id: 'X-EGD', hub: 'XAG', reach: REACH, anchors: anchorsOf(PTOLEMAIC_STANDARDS) },
 	{ id: 'X-INK', hub: 'XAU', reach: REACH, anchors: anchorsOf(KUSHAN_STANDARDS) },
+	{ id: 'X-ETA', hub: 'XAU', reach: REACH, anchors: anchorsOf(AKSUM_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
@@ -5854,6 +5908,7 @@ export const ANCIENT_CITES = [
 		...GUPTA_STANDARDS,
 		...PTOLEMAIC_STANDARDS,
 		...KUSHAN_STANDARDS,
+		...AKSUM_STANDARDS,
 		...CACAO_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,

@@ -63,22 +63,21 @@ describe('checkContinuity', () => {
 
 	it('names the years a missing link in the chain leaves uncovered', () => {
 		// Western Han cash covers 80 BCE–8 CE, the Ptolemaic drachm to 30 BCE, Kushan gold 95–269,
-		// and the Sasanian drachm 224–651.
+		// Aksumite gold 270–600 and the Sasanian drachm 224–651.
 		expect(checkContinuity(without('X-XRD'), history)).toEqual([
 			'continuity: no currency converts to today in 9–94'
 		]);
 		expect(checkContinuity(without('X-XRD', 'X-XSN'), history)).toEqual([
-			'continuity: no currency converts to today in 9–94',
-			'continuity: no currency converts to today in 270–311'
+			'continuity: no currency converts to today in 9–94'
 		]);
 		expect(checkContinuity(without('X-XRD', 'X-CNW', 'X-XSN'), history)).toEqual([
-			'continuity: no currency converts to today in 29 BCE–94',
-			'continuity: no currency converts to today in 270–311'
+			'continuity: no currency converts to today in 29 BCE–94'
 		]);
-		// The Sasanian drachm covers the solidus's years too; without both, the Gupta dinar (to 467)
-		// and Merovingian gold (575–674, R-050) still leave 468–574.
+		// The Sasanian drachm and Aksumite gold cover the solidus's years too; without all three, the
+		// Gupta dinar (to 467) and Merovingian gold (575–674, R-050) still leave 468–574.
 		expect(checkContinuity(without('X-XRS'), history)).toEqual([]);
-		expect(checkContinuity(without('X-XRS', 'X-XSN'), history)).toEqual([
+		expect(checkContinuity(without('X-XRS', 'X-XSN'), history)).toEqual([]);
+		expect(checkContinuity(without('X-XRS', 'X-XSN', 'X-ETA'), history)).toEqual([
 			'continuity: no currency converts to today in 468–574'
 		]);
 		// The hyperpyron covers 1093–1208 too, Chinese cash the Song (960–1249), and the Venetian

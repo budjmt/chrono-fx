@@ -332,6 +332,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251231210018id_/https://en.wikipedia.org/wiki/History_of_chocolate',
 		html: true
 	},
+	'enwiki-aksumite-currency': {
+		citation: 'Wikipedia, “Aksumite currency” (Internet Archive copy, 2025-12-19)',
+		url: 'https://en.wikipedia.org/wiki/Aksumite_currency',
+		text: 'https://web.archive.org/web/20251219110501id_/https://en.wikipedia.org/wiki/Aksumite_currency',
+		html: true
+	},
 	'enwiki-kushan-empire': {
 		citation: 'Wikipedia, “Kushan Empire” (Internet Archive copy, 2025-12-28)',
 		url: 'https://en.wikipedia.org/wiki/Kushan_Empire',
