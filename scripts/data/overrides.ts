@@ -1533,6 +1533,80 @@ export interface RestrictedUse {
 }
 
 export const OUTSIDE_FILES: Record<string, OutsideFile> = {
+	// Used as fair use (D15) through other Wikipedias' non-free copies, and from the issuer's site (2026-12-14).
+	'Syrian pound 100 note of 2025, front (Arabic Wikipedia)': {
+		image: 'https://upload.wikimedia.org/wikipedia/ar/a/a1/100_Pounds_Syria_2025.jpg',
+		page: 'https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81:100_Pounds_Syria_2025.jpg',
+		license: 'Fair use',
+		author: 'Central Bank of Syria',
+		via: 'Arabic Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
+	'Macedonian denar 5 denari coin (Bosnian Wikipedia, from the National Bank)': {
+		image: 'https://upload.wikimedia.org/wikipedia/bs/0/0f/5_denari.jpg',
+		page: 'https://bs.wikipedia.org/wiki/Datoteka:5_denari.jpg',
+		license: 'Fair use',
+		author: 'National Bank of the Republic of North Macedonia',
+		via: 'Bosnian Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	'Mozambican metical notes of the 2024 series (Banco de Moçambique)': {
+		image: 'https://www.bancomoc.mz/media/v5unfhpf/notas-01.jpg',
+		page: 'https://www.bancomoc.mz/pt/aprenda-mais/moeda/notas/',
+		license: 'Fair use',
+		author: 'Banco de Moçambique',
+		via: 'the Banco de Moçambique',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes in use now; Commons has none, their design being under copyright."
+		}
+	},
+	// A free photo kept on German Wikipedia after Commons deleted it (2026-12-14).
+	'Icelandic króna coins of 1, 10, 50 and 100 krónur (German Wikipedia, Thorsten Schmidt)': {
+		image: 'https://upload.wikimedia.org/wikipedia/de/f/f2/Iceland_Krona_Coins.jpg',
+		page: 'https://de.wikipedia.org/wiki/Datei:Iceland_Krona_Coins.jpg',
+		license: 'CC BY-SA 3.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+		author: 'Thorsten Schmidt',
+		via: 'German Wikipedia'
+	},
+	// From the issuers' own sites, read through a browser (2026-12-14), as fair use (D15). The Central Bank of
+	// Iceland forbids altering the pictures on its notes, so this one has no overprint.
+	'Icelandic króna 10,000 note, front (Central Bank of Iceland)': {
+		image: 'https://cb.is/library/?itemid=3d7d2d87-bd33-4b2d-a483-7f3d550b9f98',
+		page: 'https://cb.is/payments/banknotes-and-coin/valid-banknotes-in-circulation/',
+		license: 'Fair use',
+		author: 'Central Bank of Iceland',
+		via: 'the Central Bank of Iceland',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright."
+		}
+	},
+	'São Tomé and Príncipe dobra: poster of the 2018 monetary reform (Banco Central de São Tomé e Príncipe)':
+		{
+			image: 'https://www.bcstp.st/Bcstp/rm/Poster.jpg',
+			page: 'https://www.bcstp.st/Reforma_Monetaria',
+			license: 'Fair use',
+			author: 'Banco Central de São Tomé e Príncipe',
+			via: 'the Banco Central de São Tomé e Príncipe',
+			use: {
+				basis: 'fair-use',
+				rationale:
+					"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright."
+			}
+		},
 	// From the issuers' own sites, read through a browser (2026-12-14). The Taiwanese central bank's site lets
 	// works published under its name be reproduced within reasonable scope, with the source credited.
 	'New Taiwan dollar 100 note of 2001, front (Central Bank of the Republic of China (Taiwan) currency museum)':
@@ -3696,6 +3770,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Iceland 1000 krónur (Flickr, James Cridland)',
 			shape: 'note',
 			alt: '1,000 krónur note of Iceland (Brynjólfur Sveinsson)'
+		},
+		{
+			file: 'Icelandic króna 10,000 note, front (Central Bank of Iceland)',
+			shape: 'note',
+			alt: '10,000 krónur note, 2013'
+		},
+		{
+			file: 'Icelandic króna coins of 1, 10, 50 and 100 krónur (German Wikipedia, Thorsten Schmidt)',
+			shape: 'coin',
+			alt: 'Coins of 1, 10, 50 and 100 krónur, photographed 2005'
 		}
 	],
 	PLN: [
@@ -4901,6 +4985,41 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'South Sudanese pound 1,000 note, front (Bank of South Sudan)',
 			shape: 'note',
 			alt: '1,000 pounds note, 2023'
+		}
+	],
+	STN: [
+		{
+			file: 'São Tomé and Príncipe dobra: poster of the 2018 monetary reform (Banco Central de São Tomé e Príncipe)',
+			shape: 'object',
+			alt: 'Poster of the 2018 monetary reform, showing the new notes and coins'
+		}
+	],
+	SYP: [
+		{
+			file: 'Syrian pound 100 note of 2025, front (Arabic Wikipedia)',
+			shape: 'note',
+			alt: '100 pounds note of 2025'
+		}
+	],
+	MKD: [
+		{
+			file: 'Macedonian denar 5 denari coin (Bosnian Wikipedia, from the National Bank)',
+			shape: 'coin',
+			alt: '5 denari coin, 1993 design'
+		}
+	],
+	MZN: [
+		{
+			file: 'Mozambican metical notes of the 2024 series (Banco de Moçambique)',
+			shape: 'note',
+			alt: 'Notes of the 2024 series, fronts and backs'
+		}
+	],
+	VES: [
+		{
+			file: 'Moneda 1 Bolívar (Digital).png',
+			shape: 'coin',
+			alt: '1 bolívar coin, 2021'
 		}
 	]
 };

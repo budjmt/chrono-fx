@@ -172,8 +172,20 @@ the Central Bank of the Republic of China (Taiwan)'s currency museum gave the 10
 reasonable scope, with the source credited); the Bank of Zambia's site gave the K200 note of the
 Heritage series and the Bank of South Sudan's the 1,000 pounds note of 2023, both as fair use. The
 Central Bank of Iceland's pages show only close-ups of security features, and the Banco Central de
-São Tomé e Príncipe's only notes from before the 2018 reform. Still without a picture of current
-designs: the Icelandic króna and the São Tomé dobra.
+São Tomé e Príncipe's only notes from before the 2018 reform. The last two came from a second look:
+the Central Bank of Iceland's English pages show the whole front of each note (the 10,000 krónur is
+used as fair use, without an overprint, as the bank forbids altering the pictures on its notes),
+German Wikipedia keeps a free photo of the 1, 10, 50 and 100 krónur coins (CC BY-SA 3.0, by Thorsten
+Schmidt) that Commons deleted, and the Banco Central de São Tomé e Príncipe's poster for the 2018
+reform shows the new dobra's notes and coins, used as fair use. Four current currencies had had no
+picture of coins or notes at all, and were found the same day: the Syrian pound's 100 pounds note of
+2025 (Arabic Wikipedia's non-free copy), the Macedonian denar's 5 denari coin (Bosnian Wikipedia's
+copy of the National Bank's picture), the Mozambican metical's notes of the 2024 series (the Banco
+de Moçambique's chart, its site's terms allowing non-commercial use with credit) and the Venezuelan
+bolívar's 1 bolívar coin of 2021 (free on Commons). The National Bank of North Macedonia's site
+refuses automated requests and the Banco Central de Venezuela's fails its certificate check, so
+neither was used. Every current currency now has a picture of its coins or notes. Greek Wikipedia's
+copies of the Icelandic and São Tomé notes were not used: they were taken from a collector's site.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
