@@ -27,10 +27,28 @@ export interface SourceRun {
 	tier: Tier;
 }
 
-/** A series' segments by source and tier, merging adjacent runs of the same pair. */
+/**
+ * A series' segments and anchors by source and tier, in order of their first year, merging
+ * adjacent or overlapping runs of the same pair. An anchor stands for the years its span covers;
+ * the years interpolated between anchors (rated E) are not listed.
+ */
 export function sourceRuns(history: History, s: AnnualSeries | undefined): SourceRun[] {
+	const pieces: [Year, Year, number, Tier][] = [
+		...(s?.segments ?? []).map(([from, to, src, tier]): [Year, Year, number, Tier] => [
+			from,
+			to,
+			src,
+			tier
+		]),
+		...(s?.anchors ?? []).map((a): [Year, Year, number, Tier] => [
+			a.year - a.span,
+			a.year + a.span,
+			a.source,
+			a.tier
+		])
+	].sort((a, b) => a[0] - b[0]);
 	const out: SourceRun[] = [];
-	for (const [from, to, src, tier] of s?.segments ?? []) {
+	for (const [from, to, src, tier] of pieces) {
 		const source = history.sources[src];
 		if (!source) continue;
 		const last = out.at(-1);

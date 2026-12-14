@@ -235,6 +235,19 @@ test('a note on the data explains years without a rate, with its source (R-039)'
 	);
 });
 
+test('a series of points, not yearly rates, is listed with its sources (R-034)', async ({
+	page
+}) => {
+	const dialog = await details(page, 'X-XWG', /^Details of Day’s wage/);
+	await expect(
+		dialog.getByRole('heading', { name: 'Exchange rate, or value in other money' })
+	).toBeVisible();
+	const data = dialog.locator('section[aria-labelledby="detail-data"]');
+	await expect(data).toContainText('1400–1692');
+	await expect(data).toContainText('Rogers, J. E. T. (1882)');
+	await expect(data).not.toContainText('No annual series');
+});
+
 test('quoted sources come before a neighbour’s article, each excerpt with its source', async ({
 	page
 }) => {
