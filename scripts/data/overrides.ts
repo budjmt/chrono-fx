@@ -2308,17 +2308,28 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Kaiyuan Tongbao cash coin of the Tang dynasty, from 621'
 	},
+	// On a plain ground, without its museum number.
 	'X-CNL': {
-		file: 'Qing Silver Sycee (10129470344).jpg',
+		file: '20241025 Sycee of Ruzhou, Qing Dynasty.jpg',
 		shape: 'object',
-		crop: { x: 0.32, y: 0.05, width: 0.56, height: 0.9 },
-		alt: 'Silver sycee ingot of the Qing dynasty'
+		crop: { x: 0.28, y: 0.17, width: 0.45, height: 0.5 },
+		alt: 'Silver sycee of Ruzhou, Qing dynasty'
 	},
 	'X-THS': {
 		file: 'Rama II era Pod Duang.jpg',
 		shape: 'object',
-		crop: { x: 0.44, y: 0.04, width: 0.13, height: 0.22 },
+		crop: { x: 0.43, y: 0.05, width: 0.16, height: 0.21 },
 		alt: 'Pod duang (bullet money), 1 baht, reign of Rama II (1809–1824)'
+	},
+	'X-XMS': {
+		file: 'Dagobert I solidus Marseille 623 629.jpg',
+		shape: 'coin',
+		alt: 'Solidus of Dagobert I, struck at Marseille, 623–629 (Cabinet des Médailles)'
+	},
+	'X-XBT': {
+		file: 'Monnaie. Stavraton, Manuel II Paléologue, Empire byzantin, Constantinople - btv1b10455281j (2 of 2).jpg',
+		shape: 'coin',
+		alt: 'Silver stavraton of Manuel II Palaiologos, Constantinople, 1391–1425 (Bibliothèque nationale de France)'
 	},
 	// From outside Commons (OUTSIDE_FILES).
 	'X-CNG': {
@@ -2422,11 +2433,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: 'top',
 		alt: '20 rubļu note of the Bank of Latvia, 1992'
 	},
-	// Struck in Halifax currency, the pound of the Canadas.
+	// Dollars, and their worth in Halifax currency, the pound of the Canadas: 5 shillings a dollar.
 	'X-CAP': {
-		file: '1857 Bank of Upper Canada Half-Penny Token obv.jpg',
-		shape: 'coin',
-		alt: 'Halfpenny token of the Bank of Upper Canada, 1857'
+		file: '3 Dollars (15 Shillings), Bank of Montreal, 1844 - Bank of Montréal Museum - Bank of Montreal, Main Montreal Branch - 119, rue Saint-Jacques, Montreal, Quebec, Canada - DSC08488.jpg',
+		shape: 'note',
+		alt: 'Bank of Montreal note for 3 dollars, “Fifteen Shillings currency”, 1844'
 	},
 	'X-ATT': { file: 'Maria-Theresien-Taler-A hg.jpg', shape: 'coin', alt: 'Maria Theresa thaler' },
 	// An engraving: Burns, The Coinage of Scotland (1887), no. 947.
@@ -2485,6 +2496,69 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	'X-CAP': [
+		{
+			file: '1857 Bank of Upper Canada Half-Penny Token obv.jpg',
+			shape: 'coin',
+			alt: 'Halfpenny token of the Bank of Upper Canada, 1857'
+		},
+		{
+			file: '5 Dollars (25 Shillings), Bank of Montreal, 1852 - Bank of Montréal Museum - Bank of Montreal, Main Montreal Branch - 119, rue Saint-Jacques, Montreal, Quebec, Canada - DSC08441.jpg',
+			shape: 'note',
+			alt: 'Bank of Montreal note for 5 dollars, “Twenty-five Shillings”, 1852'
+		},
+		{
+			file: 'Deux piastres de la Banque Molson - 1853.jpg',
+			shape: 'note',
+			alt: 'Molsons Bank note for 2 dollars, “Ten Shillings”, Montreal, 1853'
+		},
+		{
+			file: 'Canada $2 banknote proof, 1818.jpg',
+			shape: 'note',
+			alt: 'Proof of a Montreal Bank note for 2 dollars, 1818'
+		},
+		{
+			file: '3 Dollars, Bank of Upper Canada, 1820 - Bank of Montréal Museum - Bank of Montreal, Main Montreal Branch - 119, rue Saint-Jacques, Montreal, Quebec, Canada - DSC08410.jpg',
+			shape: 'note',
+			alt: 'Bank of Upper Canada note for 3 dollars, 1820'
+		},
+		{
+			file: 'Lower Canada, 1 bouquet sous 1835, Bank of Montreal.jpg',
+			shape: 'coin',
+			alt: 'Bank of Montreal “bouquet” sou token, Lower Canada, 1835'
+		}
+	],
+	// Most Merovingian gold was struck as tremisses, a third of the solidus.
+	'X-XMS': [
+		{
+			file: "Tiers de sou mérovingien au nom d'Aigobertus, 640-650, NM3005.jpg",
+			shape: 'coin',
+			alt: 'Tremissis (a third of a solidus) in the name of Aigobertus, 640–650 (Musée Carnavalet)'
+		},
+		{
+			file: 'Frankish gold Tremissis issued by minter Madelinus Dorestad the Netherlands mid 600s.jpg',
+			shape: 'coin',
+			alt: 'Gold tremissis of the moneyer Madelinus, Dorestad, mid-7th century (Metropolitan Museum of Art)'
+		},
+		{
+			file: 'N early-medieval gold Merovingian tremissis (c.580-670) minted at Quentovic (France) by Dagulfus (FindID 817052).jpg',
+			shape: 'coin',
+			alt: 'Gold tremissis of the moneyer Dagulfus, Quentovic, about 580–670, found in Kent'
+		}
+	],
+	'X-XBT': [
+		{
+			file: 'Stavraton of Manuel II.jpg',
+			shape: 'coin',
+			alt: 'Stavraton of Manuel II, 1403–1425: Christ, and the emperor'
+		},
+		{ file: 'Stavraton of John VIII.jpg', shape: 'coin', alt: 'Stavraton of John VIII, 1425–1448' },
+		{
+			file: 'Silver stavraton of Constantine XI.png',
+			shape: 'coin',
+			alt: 'Stavraton of Constantine XI, the last emperor, 1449–1453 (Dumbarton Oaks)'
+		}
+	],
 	'X-JPM': [
 		{
 			file: 'Keicho-chogin2.jpg',
@@ -2520,6 +2594,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-CNL': [
+		{
+			file: 'Qing Silver Sycee (10129470344).jpg',
+			shape: 'object',
+			alt: 'Silver sycee ingot of the Qing dynasty'
+		},
 		{
 			file: 'Silver Ingots of the Qing Dynasty.jpg',
 			shape: 'object',

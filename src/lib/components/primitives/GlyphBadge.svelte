@@ -71,7 +71,7 @@
 		const hit = fits.get(key);
 		if (hit) return hit;
 		if (typeof document === 'undefined') return undefined;
-		ctx ??= document.createElement('canvas').getContext('2d');
+		ctx ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 		if (!ctx) return undefined;
 		const name = mono ? '--mono' : '--font';
 		let family = families.get(name);
@@ -79,7 +79,8 @@
 			family = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 			families.set(name, family);
 		}
-		ctx.font = `${mono ? 500 : round ? 700 : 600} 100px ${drawn ? `${DRAWN_FAMILY}, ` : ''}${family || 'sans-serif'}`;
+		const font = `${mono ? 500 : round ? 700 : 600} 100px ${drawn ? `${DRAWN_FAMILY}, ` : ''}${family || 'sans-serif'}`;
+		ctx.font = font;
 		ctx.textAlign = 'left';
 		ctx.direction = 'ltr';
 		const m = ctx.measureText(text);
@@ -92,8 +93,32 @@
 		const ascent = m.fontBoundingBoxAscent / 100;
 		const descent = m.fontBoundingBoxDescent / 100;
 		const baseline = (1 - (ascent + descent)) / 2 + ascent;
-		const inkMidX = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 200;
-		const inkMidY = baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 200;
+		// The optical centre: halfway between the ink's box and its centroid, so a thin stroke
+		// reaching past the rest (the solidus of S/ and B/) or a heavy side (L, kr) doesn't pull
+		// the letters off centre. A full centroid overcorrects.
+		const boxX = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 200;
+		const boxY = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 200;
+		const ox = Math.ceil(m.actualBoundingBoxLeft) + 2;
+		const oy = Math.ceil(m.actualBoundingBoxAscent) + 2;
+		const cw = Math.ceil(m.actualBoundingBoxLeft + m.actualBoundingBoxRight) + 4;
+		const ch = Math.ceil(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) + 4;
+		ctx.canvas.width = cw;
+		ctx.canvas.height = ch;
+		ctx.font = font; // resizing the canvas resets its state
+		ctx.textAlign = 'left';
+		ctx.direction = 'ltr';
+		ctx.fillText(text, ox, oy);
+		const px = ctx.getImageData(0, 0, cw, ch).data;
+		let [s, sx, sy] = [0, 0, 0];
+		for (let y = 0; y < ch; y++)
+			for (let x = 0; x < cw; x++) {
+				const a = px[(y * cw + x) * 4 + 3]!;
+				s += a;
+				sx += a * (x + 0.5);
+				sy += a * (y + 0.5);
+			}
+		const inkMidX = s ? (boxX + (sx / s - ox) / 100) / 2 : boxX;
+		const inkMidY = baseline - (s ? (boxY + (oy - sy / s) / 100) / 2 : boxY);
 		const fit = { k, x: -inkMidX * k, y: -inkMidY * k };
 		fits.set(key, fit);
 		return fit;

@@ -482,8 +482,33 @@ export function objectBox(
 	return box;
 }
 
+/**
+ * A photograph shrunk to a cell loses its edges and contrast: the stamp of a coin or a note's
+ * lettering turns to mush. Sharpen it a little and lift its contrast and colour, so it reads at
+ * icon size. Flags, drawn in flat colour, are left as they are.
+ */
+async function crisp(raw: Buffer): Promise<Buffer> {
+	const [W, H] = CELL;
+	return sharp(raw, { raw: { width: W, height: H, channels: 4 } })
+		.sharpen({ sigma: CRISP.sigma })
+		.modulate({ saturation: CRISP.saturation })
+		.linear(
+			[CRISP.contrast, CRISP.contrast, CRISP.contrast, 1],
+			[CRISP.offset, CRISP.offset, CRISP.offset, 0]
+		)
+		.raw()
+		.toBuffer();
+}
+/** Chosen by eye against the unsharpened cells, at the card's size and twice it. */
+const CRISP = { sigma: 1, saturation: 1.2, contrast: 1.15, offset: -18 };
+
 /** One sprite cell for `p`, as raw RGBA. */
 async function render(p: Plan): Promise<Buffer> {
+	const raw = await draw(p);
+	return p.kind === 'flag' || p.kind === 'era-flag' ? raw : crisp(raw);
+}
+
+async function draw(p: Plan): Promise<Buffer> {
 	const [W, H] = CELL;
 	const transparent = { r: 0, g: 0, b: 0, alpha: 0 };
 	if (p.kind === 'flag') {
@@ -497,7 +522,7 @@ async function render(p: Plan): Promise<Buffer> {
 	// so it is drawn the same way, or whichever came first would decide both: BOB showed BOL's
 	// state flag with the coat of arms.
 	if (p.kind === 'era-flag' && p.current && hasCurrentFlag(p.current))
-		return render({ kind: 'flag', territory: p.current, alt: p.alt });
+		return draw({ kind: 'flag', territory: p.current, alt: p.alt });
 	if (p.kind === 'era-flag') {
 		return sharp(await pictureAt(p.file, 240))
 			.resize(W, H, { fit: 'cover' })
