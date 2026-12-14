@@ -622,15 +622,18 @@ export interface Details {
 	histories?: Record<CurrencyId, CurrencyHistory>;
 }
 
-/** A currency's history in its sources' own words: verbatim excerpts, each with its source. */
+/**
+ * A currency's history in its sources' own words: quotations, each one or more passages from one
+ * work, with that work's citation.
+ */
 export interface CurrencyHistory {
-	excerpts: {
-		/** The source's words; parts of one passage are joined by "[…]". */
-		text: string;
+	quotes: {
+		/** The source's words, a passage each; parts of one passage are joined by "[…]". */
+		paragraphs: string[];
 		/** BCP 47 language, when not English. */
 		lang?: string;
 		/**
-		 * For a passage not in English: a page of it alone, in its language (under static/), which
+		 * For a quotation not in English: a page of it alone, in its language (under static/), which
 		 * a browser offers to translate as it would any page in that language.
 		 */
 		page?: string;

@@ -395,7 +395,7 @@
 			<h4 id="detail-history">History</h4>
 			{#if story}
 				<!-- Its sources' own words, where the article is missing or a neighbour's. -->
-				{#each story.excerpts as e, i (i)}<QuotedPassage {...e} />{/each}
+				{#each story.quotes as q, i (i)}<QuotedPassage {...q} />{/each}
 				{#if article}<h5 class="section-name">{c.wiki}</h5>{/if}
 			{/if}
 			{#if article}

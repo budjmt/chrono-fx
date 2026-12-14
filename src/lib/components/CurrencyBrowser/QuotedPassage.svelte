@@ -10,20 +10,22 @@
 	} from '#lib/format/translate.js';
 
 	/**
-	 * A passage in its source's own words, with its source. One in another language can be
+	 * A quotation, one or more passages from one work in its own words, with the work's
+	 * citation. One in another language can be
 	 * translated for the reader on the spot (src/lib/format/translate.ts): by the browser on
 	 * load when it can do so without a download, else when asked, else (and until the browser
 	 * has answered) on a page of the passage alone in its language, which the browser offers to
-	 * translate as it would any page (histories.ts, quotePage). The translation is shown as
-	 * the machine's, under the original, and never kept.
+	 * translate as it would any page (histories.ts, quotePage). That page opens in the same tab:
+	 * browsers inside apps often ignore a link to a new one. The translation is shown as the
+	 * machine's, under the original, and never kept.
 	 */
 	let {
-		text,
+		paragraphs,
 		lang,
 		page,
 		source
 	}: {
-		text: string;
+		paragraphs: string[];
 		lang?: string;
 		page?: string;
 		source: { citation: string; url: string };
@@ -37,7 +39,7 @@
 
 	let reader = $state('en');
 	let can = $state<'ready' | 'download' | 'none' | undefined>();
-	let translation = $state<string | undefined>();
+	let translation = $state<string[] | undefined>();
 	let working = $state(false);
 	let failed = $state(false);
 
@@ -47,7 +49,8 @@
 		if (!lang || working) return;
 		working = true;
 		failed = false;
-		translation = await translateInBrowser(text, lang, reader);
+		const done = await Promise.all(paragraphs.map((p) => translateInBrowser(p, lang, reader)));
+		translation = done.every((t) => t !== undefined) ? done : undefined;
 		failed = translation === undefined;
 		working = false;
 	}
@@ -61,9 +64,9 @@
 </script>
 
 <blockquote class="excerpt">
-	<p {lang}>{text}</p>
+	{#each paragraphs as p, i (i)}<p {lang}>{p}</p>{/each}
 	{#if translation}
-		<p class="translation" lang={reader}>{translation}</p>
+		{#each translation as t, i (i)}<p class="translation" lang={reader}>{t}</p>{/each}
 	{/if}
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<footer class="ref">
@@ -79,7 +82,7 @@
 					{#if failed}Your browser could not translate it.{/if}
 				{:else if page}
 					<!-- Until the browser says it can translate here, and when it can't. -->
-					<a href={pageUrl(page)} target="_blank" rel="noopener">
+					<a href={pageUrl(page)}>
 						Translate from {languageName(lang, reader)}
 					</a>
 				{/if}
@@ -96,7 +99,7 @@
 		border-left: 3px solid var(--border);
 	}
 	p {
-		margin: 0 0 0.2rem;
+		margin: 0 0 0.45rem;
 		font-family: var(--serif);
 		font-size: 1.02rem;
 		line-height: 1.5;

@@ -241,7 +241,9 @@ test('quoted sources come before a neighbour’s article, each excerpt with its 
 	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
 	const history = dialog.locator('section.history');
 	const first = history.locator('blockquote').first();
-	await expect(first.locator('p')).toHaveAttribute('lang', 'fr');
+	await expect(first.locator('p')).toHaveCount(3);
+	await expect(first.locator('p').first()).toHaveAttribute('lang', 'fr');
+	await expect(first.getByRole('link')).toHaveCount(2); // its source, and Translate
 	await expect(first).toContainText('Les Mérovingiens continuèrent à frapper en Provence');
 	await expect(first.getByRole('link', { name: /^Blet-Lemarquand/ })).toHaveText(/p\. 179$/);
 	await expect(history.getByRole('heading', { level: 5, name: 'Tremissis' })).toBeVisible();
@@ -263,7 +265,7 @@ test('a passage in another language is translated on load by a browser ready to'
 	await fakeTranslator(page, 'available');
 	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
 	const first = dialog.locator('section.history blockquote').first();
-	await expect(first.locator('p.translation')).toHaveText('EN: Les Mérovingiens con');
+	await expect(first.locator('p.translation').first()).toHaveText('EN: Les Mérovingiens con');
 	await expect(first).toContainText('Machine translation from French by your browser');
 });
 
@@ -273,7 +275,7 @@ test('a browser that must download its model translates when asked', async ({ pa
 	const first = dialog.locator('section.history blockquote').first();
 	await expect(first.locator('p.translation')).toHaveCount(0);
 	await first.getByRole('button', { name: 'Translate from French' }).click();
-	await expect(first.locator('p.translation')).toHaveText('EN: Les Mérovingiens con');
+	await expect(first.locator('p.translation').first()).toHaveText('EN: Les Mérovingiens con');
 });
 
 test('without a translator, a passage opens alone on a page in its language', async ({ page }) => {
@@ -284,8 +286,12 @@ test('without a translator, a passage opens alone on a page in its language', as
 		.first()
 		.getByRole('link', { name: 'Translate from French' });
 	await expect(link).toHaveAttribute('href', /quotes\/X-XMS-1\.html$/);
-	const [quote] = await Promise.all([page.waitForEvent('popup'), link.click()]);
-	await expect(quote.locator('html')).toHaveAttribute('lang', 'fr');
-	await expect(quote.locator('blockquote')).toContainText('Les Mérovingiens continuèrent');
-	await expect(quote.locator('footer')).toHaveAttribute('lang', 'en');
+	// In the same tab: browsers inside apps often ignore a link to a new one.
+	await expect(link).not.toHaveAttribute('target', /./);
+	await link.click();
+	await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+	await expect(page.locator('blockquote p')).toHaveCount(3);
+	await expect(page.locator('footer')).toHaveAttribute('lang', 'en');
+	await page.getByRole('link', { name: 'Back to ChronoFX' }).click();
+	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });

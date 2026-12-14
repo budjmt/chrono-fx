@@ -48,7 +48,7 @@ export function scoreDoc(
 	const lead = c.wiki ? (details.articles[c.wiki]?.lead ?? []) : [];
 	const extra = details.extra?.[c.id]?.paragraphs ?? [];
 	// Passages quoted about this currency (sources/histories.ts) are about it by construction.
-	const history = details.histories?.[c.id]?.excerpts.map((e) => e.text) ?? [];
+	const history = details.histories?.[c.id]?.quotes.flatMap((q) => q.paragraphs) ?? [];
 	const text = [...history, ...lead, ...extra].join(' ');
 	const lower = text.toLowerCase();
 	const name = baseName(c.name);
