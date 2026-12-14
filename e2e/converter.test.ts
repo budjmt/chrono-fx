@@ -316,6 +316,12 @@ test.describe('time dimension (M2)', () => {
 		await expect(page.locator('.summary strong')).not.toHaveText(before);
 	});
 
+	test('names the city whose prices stand in for the country (R-055)', async ({ page }) => {
+		await page.goto('/?from=X-XLT&fromYear=1600&to=EUR&toYear=2020&amount=1&method=itc');
+		await page.getByRole('button', { name: /How this was calculated/ }).click();
+		await expect(page.getByText('Prices in Paris stand in for France’s, 1600–1797.')).toBeVisible();
+	});
+
 	test('goes through US prices when neither method has the data, and says so', async ({ page }) => {
 		await page.goto('/?from=THB&fromYear=1930&to=SAR&toYear=2020&amount=100');
 		await expect(page.locator('.summary')).toContainText('SAR');

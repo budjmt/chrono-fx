@@ -295,6 +295,16 @@
 							{@render stepBadge(step, i)}
 						</p>
 						{@render adjustments(step.notes)}
+						{#each step.places ?? [] as p (p.from)}
+							<p class="note">
+								{p.good
+									? `The price of ${p.good} in ${p.place} stands`
+									: `Prices in ${p.place} stand`}
+								in for {economyName(step.economy)}’s, {p.from === p.to
+									? formatYear(p.from)
+									: `${formatYear(p.from)}–${formatYear(p.to)}`}.
+							</p>
+						{/each}
 						{#if step.latest}
 							<p class="note">{formatYear(step.toYear)} is the latest year with price data.</p>
 						{/if}

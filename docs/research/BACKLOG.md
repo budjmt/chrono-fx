@@ -92,7 +92,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-052](#r-052) | Athenian prices and wages                                                        | P3  | handed-off | Codex       |                                              |
 | [R-053](#r-053) | The florin in sterling, c. 1300                                                  | P3  | handed-off | Codex       |                                              |
 | [R-054](#r-054) | Decision brief: bullion or market rate before 1800                               | P2  | open       |             |                                              |
-| [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | open       |             |                                              |
+| [R-055](#r-055) | Decision brief: cities and regions as economies                                  | P3  | done       |             |                                              |
 | [R-056](#r-056) | Symbols in real use: unchecked and uncertain pairs                               | P2  | open       |             |                                              |
 | [R-057](#r-057) | Symbols for codes that have none                                                 | P3  | open       |             |                                              |
 | [R-058](#r-058) | Pre-decimal subdivisions and former country names                                | P3  | done       | Claude Code |                                              |
@@ -1481,6 +1481,12 @@ P3 · Suited to: Codex · Origin: [spec §10 Q1](../spec.md#10-open-questions); 
   Venice, Paris), with their years, and what modern territories each would cover for search.
 - **Deliverables:** the inventory and a recommendation. No data change.
 - **Acceptance:** S4, S5.
+- **Decided by the user 2026-12-13: option C, integrated** (commit `R-055: …`). `History.places` is built from the
+  price segments' sources (England 1209–1498, Paris 1500–1797, Kyoto 1741–1817, Kyoto, Osaka and Edo 1818–70,
+  rice in Hanyang 1739–98); the inflation step carries the places within its years, and the explanation says
+  "Prices in Paris stand in for France's, 1600–1797." Factors unchanged. Not done from the handoff: a `place` on
+  the ancient anchors (item 4), and a reason in why.ts (the note under the step says it); both left in
+  deep-history-backlog §1. R-051 and R-048 can use other cities as comparison points.
 
 ## Symbols, names and pictures
 

@@ -866,6 +866,20 @@ describe('golden: data backlog (2026-11-30)', () => {
 			near(at(history.fx[id]!, year)!, perDollar, 0.02);
 	});
 
+	it('names the city or region whose prices stand in for the country (R-055)', () => {
+		expect(history.places?.CN).toEqual([
+			{ from: 1739, to: 1798, place: 'Hanyang', kind: 'city', measure: 'one-good', good: 'rice' }
+		]);
+		// A livre of 1600 in euros of 2020 by prices: Paris's to 1797, France's own after.
+		const r = run(1, 'X-XLT', 1600, 'EUR', 2020, 'itc');
+		const step = r.ok
+			? r.steps.find((s) => s.operation === 'inflate' && s.economy === 'FR')
+			: undefined;
+		expect(step && step.operation === 'inflate' && step.places).toEqual([
+			{ from: 1600, to: 1797, place: 'Paris', kind: 'city', measure: 'basket' }
+		]);
+	});
+
 	it('rates a metal parity C in the market methods, even through the dollar (R-054)', () => {
 		// The ducat reaches the dollar through gold's price in 1795, the pound directly.
 		const r = run(100, 'X-XVD', 1795, 'GBP', 1795, 'itc');

@@ -16,7 +16,7 @@ Remaining work, by milestone. Requirement IDs and § numbers refer to [docs/spec
 - [ ] Pre-1900 currencies and units of account
 - [ ] Long-run price indices and exchange rates (Clio Infra, BoE millennium dataset, GPIH…)
 - [ ] GBP and bullion hubs for FX series (`hub` on each series), and the bullion bridge (§4.2)
-- [ ] Region- and city-based economies (§10 Q1)
+- [x] Region- and city-based economies (§10 Q1): decided 2026-12-13 (R-055); the place is recorded and shown, not a separate economy
 - [ ] Packs split by era and region
 - [ ] Exit: reference conversions (1700 GBP → today, 1600 Dutch guilder → GBP) match published estimates within documented tolerances, with correct tiers
 
@@ -44,7 +44,7 @@ From [docs/m6-spec.md §10](docs/m6-spec.md#10-left-to-do):
 
 ## Open questions
 
-- [ ] Pre-modern economies: map `EconomyId` to cities/regions with validity ranges? (Proposed: yes)
+- [x] Pre-modern economies: map `EconomyId` to cities/regions with validity ranges? No: `History.places` instead (R-055, 2026-12-13)
 - [x] Before 1800, when both a market rate and a bullion-derived rate exist, which wins? Decided 2026-12-10 (R-054): by method; the exchange methods use a market rate once a licensed series exists, metal stands in at C until then (spec §4.2).
 
 ## Ideas (post-v1)

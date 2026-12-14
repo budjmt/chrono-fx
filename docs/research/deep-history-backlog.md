@@ -94,7 +94,9 @@ yet checked**; each one needs its quote before it enters the data.
       as its own series beside `fx` and `cpi`.
 - [ ] **Economies that aren't countries.** The Roman Empire, the Carolingian realm, Byzantium, the caliphates. `issuers`
       and `economy` take ISO territories; add `X-` regions (spec M5: "region-based economies"), with the modern
-      territories they covered for search.
+      territories they covered for search. Cities and regions within a country are settled (R-055, 2026-12-13):
+      `History.places` names them under the price step; not yet done, the place of the ancient anchors (Egypt,
+      Babylon, Athens, Constantinople).
 - [ ] **(Deferred, §5) Priced items, not just currencies.** Tulip bulbs, a modius of wheat, a legionary's year: things with a price in a
       currency at given dates, entered as "1 item" and converted through that currency. A small catalog kind of its own,
       so commodities that were never money can be added without pretending they were.

@@ -293,7 +293,7 @@ interface Currency {
   validFrom: Year;
   validTo?: Year;             // undefined = current
   kind: 'national' | 'union' | 'colonial' | 'account' | 'other';
-  economy: EconomyId;         // which price index applies
+  economy?: EconomyId;        // which price index applies, where it has one
   icon?: CurrencyIcon;        // primary icon (I1): sprite cell, kind, placeholder colour, alt, credit
   wiki?: string;              // English Wikipedia article, for the detail view
 }
@@ -507,7 +507,7 @@ Because the snapshot job runs **once a day from CI**, it uses only about 30–60
 
 ## 10. Open questions
 
-1. **Pre-modern economies:** Price indices are city- or region-based before nation-states (e.g. Amsterdam, Antwerp, Florence). Should "economy" map to these regions explicitly? *Proposed: yes. `EconomyId` can be a city/region with a validity range.*
+1. **Pre-modern economies:** Price indices are city- or region-based before nation-states (e.g. Amsterdam, Antwerp, Florence). Should "economy" map to these regions explicitly? **Decided 2026-12-13 (R-055, option C):** no new economies. Each currency-year keeps one economy (the country, or a polity such as `X-ROM`), and `History.places` records where its prices were measured when that was one city or region (England 1209–1498, Paris 1500–1797, Kyoto and later Kyoto, Osaka and Edo 1741–1870, rice in Hanyang 1739–1798). The explanation names the place under the price step. Choosing between places for the same years is left for later.
 2. **Bullion bridge vs market rates:** When both a market rate and a silver-content-derived rate exist pre-1800, which wins? **Decided 2026-12-10 (R-054):** by method. The exchange methods use the market rate once a licensed series with a known basis exists; "by weight of metal" keeps the metal. Until then the metal rate stands in, at C (§4.2).
 3. ~~**Episode threshold**~~ *Resolved in M6 as proposed: above 100 %/yr, with Cagan peaks (above 50 %/month) marked within episodes ([m6-spec.md](m6-spec.md)).*
 4. ~~**Snapshot staleness**~~ *Resolved by D6: the client always fetches live and uses the bundled snapshot only as a last resort.*

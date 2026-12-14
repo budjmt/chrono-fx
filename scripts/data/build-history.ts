@@ -32,9 +32,12 @@ import type {
 	InflationEpisode,
 	LineageLink,
 	Monthly,
+	PricePlace,
 	SeriesSegment,
 	Source,
-	Tier
+	SourceId,
+	Tier,
+	Year
 } from '../../src/lib/domain/types.js';
 import {
 	EXTRA_PERIODS,
@@ -1424,6 +1427,43 @@ function joinRuns(e: EconomyId, base: Points) {
 
 // ── Main ─────────────────────────────────────────────────────────────────────
 
+/**
+ * Where the price series measured only one city or region (R-055, the user's choice of
+ * 2026-12-13), by source and year: read from the segments, so the places follow the data.
+ */
+const PLACE_OF: Record<SourceId, (year: Year) => Omit<PricePlace, 'from' | 'to'>> = {
+	'allen-unger-prices': () => ({ place: 'England', kind: 'region', measure: 'basket' }),
+	'allen-unger-paris': () => ({ place: 'Paris', kind: 'city', measure: 'basket' }),
+	// The Mitsui index is Kyoto's to 1817, then the mean of Kyoto, Osaka and Edo (R-067).
+	'allen-unger-japan': (y) => ({
+		place: y < 1818 ? 'Kyoto' : 'Kyoto, Osaka and Edo',
+		kind: 'city',
+		measure: 'basket'
+	}),
+	'cheung-2008': () => ({ place: 'Hanyang', kind: 'city', measure: 'one-good', good: 'rice' })
+};
+
+function placesOf(cpi: History['cpi'], sources: Source[]): History['places'] {
+	const out: NonNullable<History['places']> = {};
+	for (const [economy, s] of Object.entries(cpi)) {
+		const runs: PricePlace[] = [];
+		for (const [from, to, source] of s.segments) {
+			const of = PLACE_OF[sources[source]!.id];
+			if (!of) continue;
+			for (let y = from; y <= to; y++) {
+				if (s.values[y - s.start] == null) continue;
+				const p = of(y);
+				const last = runs.at(-1);
+				if (last && last.place === p.place && last.measure === p.measure && last.to === y - 1)
+					last.to = y;
+				else runs.push({ from: y, to: y, ...p });
+			}
+		}
+		if (runs.length) out[economy] = runs;
+	}
+	return out;
+}
+
 async function main() {
 	console.log('Loading sources…');
 	const [bCpiM, bFxM, iCpiM, iFxM] = await Promise.all([
@@ -2455,7 +2495,8 @@ async function main() {
 		fx,
 		cpi,
 		notes,
-		episodes
+		episodes,
+		places: placesOf(cpi, usedSources)
 	};
 
 	const { changed, json } = writeDataFile<History>(OUT, 'history', history);

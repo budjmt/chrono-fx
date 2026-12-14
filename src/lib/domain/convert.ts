@@ -226,6 +226,7 @@ function travel(
 				...(latest ? { latest } : {}),
 				...(s.proxy ? { proxy: true } : {}),
 				...(stale ? { stale } : {}),
+				...placesIn(history, s.economy, a.year, b.year),
 				tier: stale ? 'D' : s.proxy ? worstTier([r.tier, 'C']) : r.tier
 			});
 		}
@@ -240,6 +241,15 @@ export const WHEAT: CurrencyId = 'X-XWT';
 export const BARLEY: CurrencyId = 'X-XBL';
 /** A day's unskilled work: the good method 'labour' keeps. */
 export const WAGE: CurrencyId = 'X-XWG';
+
+/** The places standing in for an economy's prices within a step's years (History.places). */
+function placesIn(history: History, economy: EconomyId, x: Year, y: Year) {
+	const [lo, hi] = x < y ? [x, y] : [y, x];
+	const places = (history.places?.[economy] ?? [])
+		.filter((p) => p.from <= hi && p.to >= lo)
+		.map((p) => ({ ...p, from: Math.max(p.from, lo), to: Math.min(p.to, hi) }));
+	return places.length ? { places } : {};
+}
 
 /** Why a rate through the metal is C in the methods that want a market rate. */
 export const BULLION_NOTE =

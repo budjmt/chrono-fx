@@ -22,7 +22,10 @@ export type CurrencyKind = 'national' | 'union' | 'colonial' | 'account' | 'othe
 
 export type SourceId = string;
 
-/** Whose price index applies: ISO 3166 alpha-2, or "EA" for the (synthetic) euro area. */
+/**
+ * Whose price index applies: ISO 3166 alpha-2, "EA" for the (synthetic) euro area, or the app's own
+ * code for a polity that no longer exists (X-ROM).
+ */
 export type EconomyId = string;
 
 export interface Source {
@@ -450,6 +453,23 @@ export interface History {
 	notes?: string[];
 	/** Periods of high inflation, for which a month can be chosen where there is monthly data. */
 	episodes?: InflationEpisode[];
+	/**
+	 * Where an economy's prices were measured, when it was one city or region and not the country
+	 * (R-055): Paris for France, 1500–1797. Absent years are the country's own.
+	 */
+	places?: Record<EconomyId, PricePlace[]>;
+}
+
+/** One place standing in for an economy's prices over some years (History.places). */
+export interface PricePlace {
+	from: Year;
+	to: Year;
+	place: string;
+	kind: 'city' | 'region';
+	/** A basket of goods, or one good's price alone. */
+	measure: 'basket' | 'one-good';
+	/** With one good: which ("rice"). */
+	good?: string;
 }
 
 /** Tiered run of months within a monthly series, as months from its start. */
@@ -736,6 +756,8 @@ export type Step =
 			proxy?: boolean;
 			/** Neither side's economy: the reference one's prices stand in for them. */
 			reference?: boolean;
+			/** Years of the step whose prices are one city's or region's (History.places). */
+			places?: PricePlace[];
 			basis?: StepBasis[];
 			tier: Tier;
 	  }
