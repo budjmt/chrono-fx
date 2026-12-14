@@ -304,6 +304,31 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Carthaginian currency'
 	},
 	{
+		id: 'X-MLC',
+		name: 'Cowrie (Mali and Songhay)',
+		aliases: [
+			'cowrie',
+			'cowries',
+			'cowry',
+			'shell money',
+			'Mali',
+			'Mali empire',
+			'Songhay',
+			'Gao',
+			'Timbuktu',
+			'Ibn Battuta'
+		],
+		minorUnits: 0,
+		issuers: [],
+		region: 'africa',
+		// Ibn Battuta saw cowries as money at Mali and Gao in 1352–1353; the Songhay empire fell in 1591.
+		validFrom: 1352,
+		validTo: 1591,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Shell money'
+	},
+	{
 		id: 'X-EGF',
 		name: 'Fatimid dinar',
 		aliases: [
@@ -5605,6 +5630,30 @@ const aksum = (
  * 100% after al-Amir's reform, though some studies dispute it. Taken as fine, D: no Fatimid weight
  * standard is given, and dinars struck in the Levant were often lighter.
  */
+/**
+ * Cowries in the Mali empire (R-024, 2026-12-14): Ibn Battuta, there from 28 June 1352 to 27
+ * February 1353, saw them sold at Mali and Gao "at the rate of 1,150 for a gold dinar" (Gibb's
+ * translation, 1929). The dinar taken as a mithqal of 4.25 g of fine gold (Wikipedia, "Gold dinar"):
+ * 0.0037 g of gold a shell (derived), D. One traveller's rate in one year.
+ */
+const BATTUTA = (quote: string | string[]) => doc('gibb-1929', quote);
+const COWRIE_STANDARDS: Standard[] = [
+	{
+		years: [1352, 1353],
+		grams: 4.25 / 1150,
+		tier: 'D',
+		how: 'Ibn Battuta’s rate at Mali and Gao, 1352–1353: 1,150 cowries to a gold dinar, taken as a mithqal of 4.25 g of fine gold, 0.0037 g a shell (derived).',
+		cites: [
+			BATTUTA([
+				'I saw them being sold at',
+				'at the rate of 1,150 for a gold dinar.',
+				'fifty-three [28th June 1352] and of my departure from it 22nd Muharram of the year fifty-four [27th February 1353].'
+			]),
+			wiki('Gold dinar', 'The weight of the dinar is 1 mithqal (4.25 grams')
+		],
+		source: 'gibb-1929'
+	}
+];
 const FATIMID = (quote: string | string[]) => doc('enwiki-fatimid-coinage', quote);
 const FATIMID_STANDARDS: Standard[] = [
 	{
@@ -6168,6 +6217,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-INK', hub: 'XAU', reach: REACH, anchors: anchorsOf(KUSHAN_STANDARDS) },
 	{ id: 'X-ETA', hub: 'XAU', reach: REACH, anchors: anchorsOf(AKSUM_STANDARDS) },
 	{ id: 'X-EGF', hub: 'XAU', reach: REACH, anchors: anchorsOf(FATIMID_STANDARDS) },
+	{ id: 'X-MLC', hub: 'XAU', reach: REACH, anchors: anchorsOf(COWRIE_STANDARDS) },
 	{ id: 'X-TNC', hub: 'XAU', reach: REACH, anchors: anchorsOf(CARTHAGE_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },
@@ -6350,6 +6400,7 @@ export const ANCIENT_CITES = [
 		...KUSHAN_STANDARDS,
 		...AKSUM_STANDARDS,
 		...FATIMID_STANDARDS,
+		...COWRIE_STANDARDS,
 		...CARTHAGE_STANDARDS,
 		...GRIVNA_STANDARDS,
 		...MUSCOVY_EARLY,

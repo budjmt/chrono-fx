@@ -1808,6 +1808,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(160, 'X-USW', 1650, 'NLG', 1650, 'cti')), 1, 0.05);
 	});
 
+	it('values cowries at Mali by Ibn Battuta’s rate (R-024)', () => {
+		const OZ = 31.1034768;
+		const gold = run(1150, 'X-MLC', 1352, 'XAU', 1352, 'cti');
+		near(amount(gold) * OZ, 4.25, 1e-4);
+		expect(gold).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-MLC', 1500, 'XAU', 1500, 'cti').ok).toBe(false);
+	});
+
 	it('weighs the Fatimid dinar as a fine mithqal (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-EGF', y, 'XAU', y, 'cti');

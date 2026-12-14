@@ -408,6 +408,12 @@ export const CONTEXT: Record<
 		context:
 			'Rus’ before the kopek: the grivna of silver, a Novgorod ingot of 204 g (11th–14th centuries); then the ruble of account, 216 dengas of 0.8 g (c. 1400), falling to 200 Moscow dengas of 0.4 g (late 15th – early 16th centuries). No fineness given.'
 	},
+	'gibb-1929': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Cowries at Mali and Gao, 1352–1353: Ibn Battuta’s 1,150 shells to a gold dinar, the dinar taken as a mithqal of 4.25 g of gold. One traveller’s rate.'
+	},
 	'wiki-fatimid-coinage': {
 		group: 'fx',
 		tier: 'D',

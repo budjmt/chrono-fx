@@ -314,6 +314,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/girodelmondodeld06geme',
 		text: 'https://archive.org/download/girodelmondodeld06geme/girodelmondodeld06geme_djvu.txt'
 	},
+	'gibb-1929': {
+		citation:
+			'Ibn Battuta, Travels in Asia and Africa, 1325–1354, trans. H. A. R. Gibb (London: Routledge, 1929), pp. 243, 333 and note 14',
+		url: 'https://archive.org/details/dli.ernet.16353',
+		text: 'https://archive.org/download/dli.ernet.16353/16353-Ibn%20Battuta%20Travels%20In%20Asia%20And%20Africa_djvu.txt'
+	},
 	'humboldt-1811-3': {
 		citation:
 			'Humboldt, A. de (1811). Political essay on the kingdom of New Spain, trans. J. Black, vol. 3 (London), p. 26',

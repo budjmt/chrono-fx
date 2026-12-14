@@ -2279,6 +2279,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'gibb-1929': {
+		id: 'gibb-1929',
+		name: 'Ibn Battuta, Travels in Asia and Africa 1325–1354 (Gibb’s translation, 1929)',
+		url: 'https://archive.org/details/dli.ernet.16353',
+		license: 'Public domain in the United States (published 1929)',
+		ref: {
+			type: 'book',
+			author: 'Ibn Battuta',
+			date: '1929',
+			title: 'Travels in Asia and Africa, 1325–1354',
+			detail: 'trans. H. A. R. Gibb, pp. 243 and 333',
+			publisher: 'Routledge',
+			url: 'https://archive.org/details/dli.ernet.16353'
+		}
+	},
 	'wiki-fatimid-coinage': {
 		id: 'wiki-fatimid-coinage',
 		name: 'Wikipedia — Fatimid coinage (the gold dinar, 910–1171)',

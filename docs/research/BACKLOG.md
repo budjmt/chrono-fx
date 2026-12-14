@@ -1400,6 +1400,12 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   2025-10-01, and "Gold dinar"): a mithqal of 4.25 g taken as fine gold, D. Still open: assays by period (Oddy's and
   Ehrenkreutz's), and the dinar's weight in Egypt and the Levant; the dirham's falling silver (50% under al-Zahir,
   25–30% under al-Adid) is not used.
+- 2026-12-14: cowries in Mali and Songhay (`X-MLC`, 1352–1591) added from Ibn Battuta (Gibb's translation, 1929, p.
+  243): sold "at Mālī and Gawgaw at the rate of 1,150 for a gold dinar", 1352–1353, the dinar taken as a mithqal of
+  4.25 g of gold, D. The end is the fall of Songhay (Gibb's note); cowries stayed in use long after. His Maldives rate
+  (400,000 to 1,200,000 to the dinar) is not used. Still open: later West African rates and the currency's span
+  (Hogendorn and Johnson, _The Shell Money of the Slave Trade_, 1986). The Abbasid dinar and dirham (750–1258) wait on
+  Ehrenkreutz's fineness studies (JESHO 2, 1959, and 6, 1963, on JSTOR).
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
   0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the
