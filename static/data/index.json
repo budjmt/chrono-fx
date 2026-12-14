@@ -1,8 +1,8 @@
 {
 	"files": {
 		"core/catalog.json": {
-			"version": "cldr-49.0.0-1d08074e7ffe",
-			"bytes": 686609
+			"version": "cldr-49.0.0-17f4cedfbbc5",
+			"bytes": 688014
 		},
 		"core/details.json": {
 			"version": "details-2ff77e3697da",

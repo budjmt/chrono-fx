@@ -240,6 +240,10 @@ describe('named multiples (multiples.ts)', () => {
 		expect(at('X-XLT', 'écu', 1715)?.value).toBeCloseTo(3.625);
 		expect(at('X-XLT', 'écu', 1720)).toMatchObject({ value: 7.5, tier: 'D' });
 		expect(at('X-XLT', 'écu', 1722)).toMatchObject({ value: 7.5, tier: 'B' });
+		// Bengal's sicca rupee, about 6% more silver than the Bombay and Madras rupees (R-042).
+		expect(at('X-INM', 'sicca rupee', 1820)?.value).toBeCloseTo(175.923 / 165.62, 6);
+		expect(at('X-INM', 'sicca rupee', 1834)?.tier).toBe('C');
+		expect(at('X-INM', 'sicca rupee', 1790)).toBeUndefined();
 		// Prussia proper before 1821: 3 Polish gulden or 90 schilling to the thaler (R-074).
 		expect(at('X-DET', 'Polish gulden', 1800)).toMatchObject({ value: 1 / 3, tier: 'B' });
 		expect(at('X-DET', 'schilling', 1800)?.value).toBeCloseTo(1 / 90);

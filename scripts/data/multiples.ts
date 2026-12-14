@@ -263,6 +263,11 @@ const CONTO: CuratedMultiple = {
 		)
 	)
 };
+const PRINSEP_SICCA = book('prinsep-1834', 42, [
+	'19th sun sicca rupee',
+	'By Reg. XIV. 1818',
+	'By Reg. VII. 1833'
+]);
 const PRUSSIA_PROPER = wiki(
 	'Prussian thaler',
 	'In Prussia proper, it was subdivided into 3 Polish Gulden = FL = Zloty , each of 30 Groschen (each Groschen = 18 Pfennige) or 90 Schilling.'
@@ -330,6 +335,43 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 					tier: 'B',
 					basis: 'a ninetieth of a thaler in Prussia proper, to 1820',
 					cite: PRUSSIA_PROPER
+				}
+			]
+		}
+	],
+	// Bengal's sicca rupee beside the Bombay and Madras rupees the Mughal rupee follows from 1800
+	// (R-042): 175.923 grains of silver from the 19th-sun sicca to 1832, 176 from 1833 (Prinsep,
+	// Table IX), against 164.74 (Bombay) and 165.62 (Bombay and Madras) in ancient.ts.
+	'X-INM': [
+		{
+			name: 'sicca rupee',
+			plural: 'sicca rupees',
+			also: ['sicca', 'siccas', 'sikka rupee', 'Bengal sicca rupee', 'Murshidabad rupee'],
+			values: [
+				{
+					from: 1800,
+					to: 1811,
+					value: 175.923 / 164.74,
+					tier: 'C',
+					basis: '175.923 grains of silver against Bombay’s 164.74 (derived)',
+					cite: PRINSEP_SICCA
+				},
+				{
+					from: 1812,
+					to: 1832,
+					value: 175.923 / 165.62,
+					tier: 'C',
+					basis: '175.923 grains of silver against the Bombay and Madras rupees’ 165.62 (derived)',
+					cite: PRINSEP_SICCA
+				},
+				{
+					from: 1833,
+					to: 1835,
+					value: 176 / 165.62,
+					tier: 'C',
+					basis:
+						'176 grains of silver by Regulation VII of 1833, against the Bombay and Madras rupees’ 165.62 (derived)',
+					cite: PRINSEP_SICCA
 				}
 			]
 		}

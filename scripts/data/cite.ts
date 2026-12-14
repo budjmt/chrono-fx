@@ -632,6 +632,15 @@ export const BOOKS = {
 		file: '.cache/books/thurston-1890.pdf',
 		offset: 6
 	},
+	// Bengal's sicca rupee, Table IX (R-042). Google's scan, no text layer; plates make the offset
+	// 17 from Table IX on (11 for the opening pages).
+	'prinsep-1834': {
+		citation:
+			'Prinsep, J. (1834). Useful Tables, Forming an Appendix to the Journal of the Asiatic Society, part 1: Coins, Weights, and Measures of British India. Calcutta: Baptist Mission Press',
+		url: 'https://archive.org/details/usefultablesfor00pringoog',
+		file: '.cache/books/prinsep-1834.pdf',
+		offset: 17
+	},
 	'michaely-1971': {
 		citation:
 			'Michaely, M. (1971). Israel’s Foreign Exchange Rate System. Maurice Falk Institute for Economic Research in Israel',

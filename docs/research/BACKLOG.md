@@ -1233,6 +1233,12 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1540–68; nothing after 1661. Its link to `INR` in 1835 is for reading only. Still open:
   - the eighteenth-century rupee's fineness, and Bengal's sicca rupee (1800–1835 are now Bombay's and Madras's
     rupees, from Thurston pp. 43 and 45, tier C; commit `R-042: the Company's rupees …`, 2026-12-13);
+  - **Done 2026-12-14 (Claude Code):** Bengal's sicca rupee, as a named coin of the Mughal rupee for 1800–1835,
+    C: Prinsep's _Useful Tables_ (1834, Table IX p. 42, OCR of the Google scan, out of copyright) gives the old
+    Murshidabad 19th-sun sicca at 179.666 grains, 98.0%, 175.923 pure; Regulation XIV of 1818's at 191.916 grains,
+    the same silver; Regulation VII of 1833's at 192, 176 pure. Its value is that silver over the Bombay (164.74)
+    or Bombay and Madras (165.62) rupee's (**derived**): about 1.06. Prinsep p. 1 also gives the legal relation of
+    1833, a Farrukhabad, Madras or Bombay rupee "equal to 15 annas sicca"; the eighteenth century is still open.
   - prices: the Ā'īn's and Habib's are single benchmarks, not a series.
 
 <a id="r-043"></a>
