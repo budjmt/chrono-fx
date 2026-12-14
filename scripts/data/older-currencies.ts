@@ -847,6 +847,32 @@ export const OLDER: OlderCurrency[] = [
 	// R-082: the escudos of Portugal's colonies missing from the catalog, all at par with the
 	// Portuguese escudo (curation.ts) and written with the cifrão (NOTATIONS).
 	{
+		// Angola's réis, equal to Portugal's, to 1914. The article dates its first coins only to the
+		// mid-eighteenth century, approximated here as 1750 (R-082).
+		id: 'X-AOM',
+		name: 'Angolan real',
+		aliases: ['réis', 'Portuguese Angola', 'Angola', 'macuta'],
+		issuers: ['AO'],
+		region: 'africa',
+		years: [1750, 1914],
+		economy: 'AO',
+		cite: wiki('Angolan real', [
+			'The real (plural réis) was the currency of Portuguese Angola until 1914.',
+			'It was equal to the Portuguese real.',
+			'In the mid-eighteenth century, copper coins were issued'
+		]),
+		minorUnits: 0,
+		successors: [
+			{
+				to: 'X-AOP',
+				date: '1914',
+				ratio: 1000,
+				article: 'Angolan escudo',
+				note: 'The escudo replaced the real at a rate of 1000 réis = 1 escudo.'
+			}
+		]
+	},
+	{
 		id: 'X-AOP',
 		name: 'Angolan escudo (1914–1928)',
 		aliases: ['Portuguese Angola', 'Angola'],

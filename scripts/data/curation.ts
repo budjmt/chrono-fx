@@ -1128,6 +1128,24 @@ export const FX_PEGS: {
 		cite: wiki('Angolan escudo', 'The angolar was pegged at parity with the Portuguese escudo')
 	},
 	{
+		id: 'X-AOM',
+		to: 'X-PTR',
+		ratio: 1,
+		years: [1801, 1910],
+		note: 'Derived from a fixed rate. One Angolan real was one Portuguese real.',
+		cite: wiki('Angolan real', 'It was equal to the Portuguese real.')
+	},
+	{
+		// After Portugal's escudo of 1911 (1,000 réis), until Angola's own in 1914 (derived).
+		id: 'X-AOM',
+		to: 'PTE',
+		ratio: 1000,
+		years: [1911, 1913],
+		tier: 'C',
+		note: 'Derived: one Angolan real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
+		cite: wiki('Angolan real', 'It was equal to the Portuguese real.')
+	},
+	{
 		id: 'X-AOP',
 		to: 'PTE',
 		ratio: 1,

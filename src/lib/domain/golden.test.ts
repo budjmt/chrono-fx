@@ -3220,6 +3220,10 @@ describe('golden: changeovers from the Bundesbank’s metadata (R-024, 2026-12-1
 		// The angolar's link: 1.25 escudos of 1914–28 to it.
 		expect(history.lineage.find((l) => l.from === 'X-AOP' && l.to === 'X-AOG')?.ratio).toBe(1.25);
 		near(amount(run(600, 'X-INE', 1960, 'INR', 1960, 'cti')), 100, 1);
+		// Angola's réis before its escudo: Portugal's réis to 1910, 1,000 to the escudo after.
+		near(amount(run(1000, 'X-AOM', 1900, 'X-PTR', 1900, 'cti')), 1000, 1e-2);
+		near(amount(run(1000, 'X-AOM', 1912, 'PTE', 1912, 'cti')), 1, 1e-4);
+		expect(history.lineage.find((l) => l.from === 'X-AOM' && l.to === 'X-AOP')?.ratio).toBe(1000);
 		// The rupia before it, at par with the rupee from 1835, and 6 escudos to the rupia in 1959.
 		near(amount(run(100, 'X-INP', 1900, 'INR', 1900, 'cti')), 100, 1e-4);
 		expect(history.lineage.find((l) => l.from === 'X-INP' && l.to === 'X-INE')?.ratio).toBeCloseTo(

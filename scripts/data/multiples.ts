@@ -379,6 +379,25 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 	// The kese ("purse"), a unit of account for large sums in the financial registers: 50,000 akçe
 	// for the kese-i Rumi from the seventeenth century (Pamuk), so C. Its value in kuruş after 1688
 	// has no source here (R-075).
+	'X-AOM': [
+		{
+			name: 'macuta',
+			plural: 'macutas',
+			values: [
+				{
+					from: 1750,
+					to: 1914,
+					value: 50,
+					tier: 'B',
+					basis: 'coins denominated in macutas, worth 50 réis',
+					cite: wiki(
+						'Angolan real',
+						'No subdivisions existed, but some coins were issued denominated in macutas, worth 50 réis.'
+					)
+				}
+			]
+		}
+	],
 	'X-OTA': [
 		{
 			name: 'kese',

@@ -2199,7 +2199,11 @@ P3 · Suited to: Codex · Origin: R-081, 2026-12-14
   escudo was introduced for accounting purposes on 1 January 1959"; an archived copy of 2025 said 1958), to the
   Indian rupee at 6 (the rupia was 6 escudos and at par with the rupee: **derived**, C). All at par with the
   Portuguese escudo (C), in centavos, with the cifrão. Still open: the currencies they replaced (Angola's and São
-  Tomé's réis), which the catalog lacks, so neither has a predecessor link.
+  Tomé's réis), which the catalog lacks, so neither has a predecessor link. **Angola's, 2026-12-14:** `X-AOM`, the
+  Angolan real, from Wikipedia's "Angolan real": "equal to the Portuguese real" (at par 1801–1910, then 1,000 to
+  Portugal's escudo for 1911–13, **derived**, C), to the escudo in 1914 at "1000 réis = 1 escudo", with the macuta
+  of 50 réis. The article dates its first coins only to "the mid-eighteenth century", taken as 1750. São Tomé's
+  réis: the article was refused (HTTP 429) on 2026-12-14; still open.
 - **The rupia, 2026-12-14 (Claude Code):** `X-INP`, Portuguese India's rupia, 1668–1959, from Wikipedia's
   "Portuguese Indian rupia": "equal in value to the Indian rupee" (at par from 1835, C; no rate before), 10 tangas or
   600 réis to 1871 and 16 tangas or 960 réis after, and to the escudo in 1959 at "1 rupia = 6 escudos".
