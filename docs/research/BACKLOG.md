@@ -120,7 +120,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-080](#r-080) | When the royal kip and the South Vietnamese piastre began: 1953 or 1955          | P3  | done       |             |                                              |
 | [R-081](#r-081) | The escudos' $: cifrão or one stroke, by currency and era                        | P3  | open       |             |                                              |
 | [R-082](#r-082) | Missing escudos: Angola 1914–28, São Tomé, Portuguese India                      | P3  | done       |             |                                              |
-| [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | open       |             |                                              |
+| [R-083](#r-083) | Labourers' day wages 1703–1793 from Rogers vol. VII's entries                    | P2  | done       | Claude Code |                                              |
 
 Next free ID: **R-084**.
 
@@ -1036,7 +1036,7 @@ and one account, and the handoff keeps place-specific wages apart from `X-XWG`. 
 vols. IV–V) give `X-XWG` for 1401–1702, C (1693–1702 D, London-weighted), and the user decided to offer "in days
 of work" before 1703 (spec D14). See the [verification, 2026-12-14](investigations/R-034-english-day-wages/REPORT.md).
 Still open: **1351–1400** (only interpolated, E: a decade series for labourers, e.g. from Rogers vol. II's entries
-or Westminster's accounts 40–46, would close it); **1703–1914** (Rogers vol. VII has dated entries, no averages: R-083;
+or Westminster's accounts 40–46, would close it); **1703–1914** (Rogers vol. VII's entries give decade medians to 1793, D: R-083, done;
 Bowley's and the Board of Trade's nineteenth-century wages, weekly, need a stated week).
 
 - **Question:** "In days of work" has English wages only for 1342–50; Clark's and Phelps Brown–Hopkins's series have
@@ -2229,6 +2229,13 @@ P2 · Suited to: Codex · Origin: R-034, 2026-12-14
   (the Yorkshire entries the editor added are many). Arthur Young's tours (part II, document XI) give a check
   about 1770.
 - **Acceptance:** S1, S2, S3; every figure read from the page image, with its printed page.
+- **Done 2026-12-14 by Claude Code** (commit `R-083: …`): 453 day rates transcribed into
+  [rogers-vol7-entries.csv](investigations/R-034-english-day-wages/data/rogers-vol7-entries.csv) (found by OCR on
+  column crops, every figure read from the page image; recall incomplete, see the
+  [report](investigations/R-034-english-day-wages/REPORT.md)). Decade medians, building and farm work together as the
+  entries rarely say which: outside London and Yorkshire 13, 12, —, 14, 14, 14, 14, 16d; London 20d to 1713; Yorkshire
+  8–10d in the 1740s, 16d from the 1770s. `X-XWG` takes the first, D, with 1783–1793 from Yorkshire; "in days of work"
+  is offered before 1794 (spec D14). Not done: Arthur Young's tours as a check.
 
 ## Ideas (post-v1)
 

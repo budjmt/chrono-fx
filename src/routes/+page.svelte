@@ -757,7 +757,7 @@
 	const metalName = $derived(conv.metalSide === 'XAG' ? 'silver' : 'gold');
 	/**
 	 * The methods, with "in wheat" before 1915, "in barley" before 1500, "in days of work" before
-	 * 1703 and "by weight of metal" where a side is metal money; each of those four only where it
+	 * 1794 and "by weight of metal" where a side is metal money; each of those four only where it
 	 * gives a result, and the two price
 	 * methods, before 1500, only where either does (ancient money has no prices to follow). The
 	 * chosen method always stays, so a link that names one keeps it.

@@ -2986,6 +2986,27 @@ const ROGERS_V_CITES = [
 	book('rogers-1887', 672, 'WEEKLY AVERAGES, EXCEPT'),
 	book('rogers-1887', 673, "WEEK'S WORK")
 ];
+const ROGERS_VII_CITES = [
+	book('rogers-1902', 493, 'PRICES OF LABOUR'),
+	book('rogers-1902', 493, 'chiefly from the North and East Ridings of Yorkshire')
+];
+/**
+ * [first year, last year, pence a day, entries, places], 1703–1793: the median of the unskilled
+ * men's day rates in Rogers vol. VII's tables (pp. 493–528), outside London and Yorkshire, read
+ * from the page images (R-083, evidence in the R-034 register). Vol. VII has no averages; these
+ * are derived. 1723–1732 has two entries and no point. The last decade has only Yorkshire's
+ * (Brandsby), which agrees with the south's 16d of the 1770s.
+ */
+const VOL_VII_LABOURER: [number, number, number, number, string][] = [
+	[1703, 1712, 13, 12, 'Cambridge, Oxford, Harting'],
+	[1713, 1722, 12, 23, 'Netherton and places the tables leave unnamed'],
+	[1733, 1742, 14, 5, 'Claremont'],
+	[1743, 1752, 14, 4, 'Cambridge'],
+	[1753, 1762, 14, 6, 'Cambridge, Guiting'],
+	[1763, 1772, 14, 9, 'Cambridge, Oxford'],
+	[1773, 1782, 16, 2, 'Cambridge'],
+	[1783, 1793, 16, 124, 'Brandsby, Yorkshire']
+];
 /** [first year, last year, pence a day], from Rogers vol. IV Table II, "Mason's labourer". */
 const MASONS_LABOURER: [number, number, number][] = [
 	[1401, 1410, 3.75],
@@ -3052,7 +3073,16 @@ const rogersWages = (): AncientAnchor[] => [
 			note: `A labourer’s day in England, ${from}–${to}: ${shillingsPence(w)} a week, the average cash wage of a labourer to an artisan in Rogers’ accounts; a sixth of it, ${(w / 6).toFixed(2)} pence, is a day (${(1440 / w).toFixed(1)} days for a pound).${london ? ' London’s higher wages enter the average from 1697, so rated D.' : ''} ${ROGERS_V_CITES.map(citeText).join(' ')}`,
 			hub: 'GBP'
 		};
-	})
+	}),
+	...VOL_VII_LABOURER.map(([from, to, d, n, places]): AncientAnchor => ({
+		// 1783–1793 is eleven years: 1788 ± 5 holds them all.
+		...(to - from === 10 ? { year: from + 5, span: 5 } : { year: from + 4, span: 5 }),
+		value: 240 / d,
+		tier: 'D',
+		source: 'rogers-wages',
+		note: `A labourer’s day in England, ${from}–${to}: ${d} pence (${(240 / d).toFixed(1)} days for a pound), the median of ${n} day rates for labourers in Rogers’ tables (${places}); derived, as vol. VII gives no averages. London’s, at 20 pence to 1713, are left out, and Yorkshire’s except in the last decade. ${ROGERS_VII_CITES.map(citeText).join(' ')}`,
+		hub: 'GBP'
+	}))
 ];
 
 /**
@@ -4445,6 +4475,7 @@ export const ANCIENT_CITES = [
 	...STATUTE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1342–1350 (England)', cite })),
 	...ROGERS_IV_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1401–1582 (Rogers)', cite })),
 	...ROGERS_V_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1583–1702 (Rogers)', cite })),
+	...ROGERS_VII_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1703–1793 (Rogers)', cite })),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 800–1070 (Byzantium)', cite })),
 	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 550–1092 (Byzantium)', cite })),

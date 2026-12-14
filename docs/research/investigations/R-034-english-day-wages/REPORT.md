@@ -66,3 +66,45 @@ and the post-plague rise is in every series.
 (year = decade's middle, span 5, tier C), 54⅔ to 64 days for a pound. Those fall within spec F9's "before 1500". The
 1501–1702 decades (C; the 1693–1702 decade D, London-weighted) would only be used if F9 offers "in days of work"
 after 1500. That is the user's decision.
+
+## 2026-12-14 · Rogers vol. VII, 1703–1793 (Claude Code, R-083)
+
+Vol. VII part I (1902) prints "Prices of Labour" for 1703–1793 on pp. 493–528
+([PDF pp. 513–548](https://archive.org/details/historyofagricul07rogeuoft)) with no averages. The editor, Rogers' son,
+says he added "a considerable number of prices of labour … chiefly from the North and East Ridings of Yorkshire"
+(p. 493). Each page has four columns of year, place, work, and entries such as "Lab. 3. 70 @ 1/8." (three labourers,
+70 days, 1s 8d a day).
+
+**Method.** The scan's text layer is unusable for these tables. Each column was cropped at 450 dpi and read with
+Tesseract (psm 6); lines with "labour" were located, cropped with the lines below, and every figure was read from the
+image, page 493 wholly by eye. Years come from the section headings within the page's range; places from the headings,
+checked by eye where the OCR was unsure (1782–1789 are all Brandsby). 453 day rates are in
+[rogers-vol7-entries.csv](data/rogers-vol7-entries.csv), with printed and PDF pages. Recall is incomplete: lines the
+OCR misread were missed, and the Brandsby wage book holds more than was read.
+
+**What the entries show.**
+
+| Rogers decade | Outside London and Yorkshire: n, median | London: n, median | Yorkshire: n, median |
+| ------------- | --------------------------------------- | ----------------- | -------------------- |
+| 1703–1712     | 12, 13d                                 | 33, 20d           | —                    |
+| 1713–1722     | 23, 12d                                 | 3, 20d            | —                    |
+| 1723–1732     | 2, 13d                                  | —                 | —                    |
+| 1733–1742     | 5, 14d                                  | —                 | 123, 10d             |
+| 1743–1752     | 4, 14d                                  | —                 | 47, 8d               |
+| 1753–1762     | 6, 14d                                  | —                 | —                    |
+| 1763–1772     | 9, 14d                                  | —                 | —                    |
+| 1773–1782     | 2, 16d                                  | —                 | 40, 16½d             |
+| 1783–1793     | —                                       | —                 | 124, 16d             |
+
+Entries with no place in their heading are counted outside London and Yorkshire before 1740 (they sit among Harting's,
+Netherton's and Selling's) and left out after (they sit among Yorkshire's). Cambridge's King's College paid a labourer
+14d a day from 1704 to 1770, the longest consistent run. London's 20d agrees with Rogers' London-weighted 18⅜d of the
+1690s. Brandsby's winter rates of 6–8d (1740s) are far below the south's.
+
+**Integrated** as `X-XWG` points (tier D, derived): the "outside London and Yorkshire" medians, 1723–1732 left to
+interpolation, and 1783–1793 from Brandsby, which agrees with the 1770s' 16d. London is left out because Rogers' own
+averages kept London out before the 1690s, so the series stays comparable; Yorkshire because its farm wages are a
+region's. The result: 13d in 1703–1712 (18.5 days for a pound) to 16d from 1773 (15 days).
+
+**Not done.** Arthur Young's tours (part II, document XI), a check about 1770: part II's scan was not read. Bowley and
+the Board of Trade for 1794–1914.

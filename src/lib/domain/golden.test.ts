@@ -2511,7 +2511,7 @@ describe('golden: a labourer’s day in England, 1342–1350 (M5)', () => {
 	});
 });
 
-describe('golden: a labourer’s day in England, 1401–1702 (R-034, Rogers)', () => {
+describe('golden: a labourer’s day in England, 1401–1793 (R-034, R-083, Rogers)', () => {
 	const days = (year: number) => amount(run(1, 'GBP', year, 'X-XWG', year, 'cti'));
 
 	it('is a mason’s labourer’s 3¾ to 4¼ pence in the fifteenth century (C)', () => {
@@ -2531,11 +2531,25 @@ describe('golden: a labourer’s day in England, 1401–1702 (R-034, Rogers)', (
 		near(days(1660), 20, 1e-9);
 	});
 
-	it('is D in the 1690s, London-weighted, and ends with 1702', () => {
+	it('is D in the 1690s, London-weighted, to 1702', () => {
 		// 9s 2¼d a week: 110.25 pence, 18.375 a day.
 		near(days(1700), 240 / 18.375, 1e-5);
+		near(days(1702), 240 / 18.375, 1e-5); // the tie with 1703–12's point goes to the earlier
 		expect(run(1, 'GBP', 1700, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
-		expect(run(1, 'GBP', 1703, 'X-XWG', 1703, 'cti').ok).toBe(false);
+	});
+
+	it('goes on to 1793 from vol. VII’s entries, D (R-083)', () => {
+		// Medians outside London: 13d in 1703–12, 12d in 1713–22, 14d from 1733 to 1772, 16d after.
+		near(days(1703), 240 / 13, 1e-5);
+		near(days(1720), 20, 1e-9);
+		near(days(1750), 240 / 14, 1e-5);
+		near(days(1772), 240 / 14, 1e-5);
+		near(days(1780), 15, 1e-9);
+		near(days(1793), 15, 1e-9);
+		expect(run(1, 'GBP', 1750, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'D' });
+		// 1723–1732 has too few entries: between 12d and 14d, rated E.
+		expect(run(1, 'GBP', 1727, 'USD', 2025, 'labour')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'GBP', 1794, 'X-XWG', 1794, 'cti').ok).toBe(false);
 	});
 
 	it('is joined to the statute’s 1½ pence only by interpolation, rated E', () => {

@@ -13,3 +13,6 @@ labourers 1401–1582 and "labourers to artisans" 1583–1702: [REPORT.md, 2026-
 `X-XWG` on them for 1401–1500 (C). Extending to 1702 needs spec F9 to offer "in days of work" after 1500. Still open:
 1703–1914 (Rogers vol. VII has entries only; Bowley and the Board of Trade for the nineteenth century), and the join
 across 1351–1400.
+
+Later on 2026-12-14 (R-083): vol. VII's entries for 1703–1793 transcribed and integrated as decade medians (D):
+[REPORT.md, R-083](REPORT.md#2026-12-14--rogers-vol-vii-1703-1793-claude-code-r-083). Open: 1794–1914, 1351–1400.

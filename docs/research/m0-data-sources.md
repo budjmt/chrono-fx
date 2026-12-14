@@ -1071,6 +1071,28 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   (only the thatcher's helper), and vol. VII (1703–1793) has entries but no averages. Evidence register:
   [R-034](investigations/R-034-english-day-wages/REPORT.md).
 
+### English day wages, 1703–1793 (2026-12-14, R-083)
+
+- **What was missing:** after Rogers' averages end in 1702, `X-XWG` had nothing until the US minimum wage of 2010.
+- **Used:** Rogers vol. VII part I (1902, edited by his son), "Prices of Labour", pp. 493–528, same source
+  `rogers-wages` (Internet Archive "NOT_IN_COPYRIGHT"; citation `rogers-1902`). The volume prints the entries with no
+  averages. Entries were found with Tesseract on 450 dpi column crops (the scan's own text layer is unusable) and
+  every figure was read from the page image: 453 day rates for unskilled men (men × days @ rate; a lump sum ÷ days
+  where one man's), with year and place, in
+  [rogers-vol7-entries.csv](investigations/R-034-english-day-wages/data/rogers-vol7-entries.csv). Women, boys,
+  piecework and couples (a craftsman with his labourer) are left out.
+- **Figures:** London (Westminster, building labourers) 20d a day throughout 1703–1713, 24d for a bricklayer's
+  labourer; none later. Cambridge (King's College) 14d from 1704 to 1770, 16d in 1775; Oxford (All Souls) 12d in
+  1710, 18–20d in 1766–67; Harting and other southern places 12d about 1706–1716. Yorkshire (Brandsby, the editor's
+  addition, a weekly wage book): 6–10d in winter and 13–16d in summer in the 1740s, 12d and 16d in the 1780s.
+- **Rule (derived, D):** the median day rate of each Rogers decade (1703–1712 … 1783–1793) outside London and
+  Yorkshire: 13, 12, —, 14, 14, 14, 14, 16d; 1723–1732 has two entries and no point (interpolated, E); 1783–1793 has
+  only Brandsby's 124 (median 16d, as the south's 1770s). London is left out as Rogers' own averages kept it out
+  before the 1690s; Yorkshire's farm wages are a region's, not England's. "In days of work" is offered before 1794
+  (spec D14). Not checked: Arthur Young's tours (vol. VII part II, document XI), whose scan was not read.
+- **Recall:** entries were found by the word "labour" in the OCR. Some lines it misread were missed; the Brandsby
+  wage book has more than were read. The medians rest on what was found.
+
 ### Older currencies, and sources for them (2026-12-04)
 
 56 currencies that the ISO codes and CLDR leave out (`scripts/data/older-currencies.ts`), from the Prussian thaler and the Ottoman lira to

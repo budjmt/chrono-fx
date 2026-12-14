@@ -70,7 +70,7 @@ export type Side = 'from' | 'to';
  * The fourth, by weight of metal, can be, where a side is metal money (`metalSide`); the fifth,
  * in wheat, where a side is pinned before 1915 (`wheatEra`); the sixth, in barley (Babylon's
  * prices), where a side is pinned before 1500 (`deep`); the seventh, in days of work, where a side
- * is pinned before 1703 (`labourEra`, the end of Rogers' English wages); each where it gives a
+ * is pinned before 1794 (`labourEra`, the end of Rogers' English wages); each where it gives a
  * result. Both automatic choices fall back on wheat, then barley, then metal, when no prices can
  * be followed (ancient money); days of work, with far fewer data, only when chosen.
  */
@@ -99,10 +99,11 @@ const isDeep = (sides: { from: { pin?: Period }; to: { pin?: Period } }) =>
  */
 const WHEAT_BEFORE: Year = 1915;
 /**
- * "In days of work" is offered for a side pinned before 1703: England's day wages run to 1702
- * (Rogers' averages, R-034), and none follow until today's minimum wage.
+ * "In days of work" is offered for a side pinned before 1794: England's day wages run to 1793
+ * (Rogers' averages, R-034, and medians of his last volume's entries, R-083), and none follow
+ * until today's minimum wage.
  */
-const LABOUR_BEFORE: Year = 1703;
+const LABOUR_BEFORE: Year = 1794;
 
 export interface ConverterInit {
 	from?: CurrencyId;
@@ -408,7 +409,7 @@ export class ConverterState {
 		return isDeep({ from: { pin: this.pin('from') }, to: { pin: this.pin('to') } });
 	}
 
-	/** A side pinned before 1703: "In days of work" is offered, where it gives a result. */
+	/** A side pinned before 1794: "In days of work" is offered, where it gives a result. */
 	get labourEra(): boolean {
 		return [this.pin('from'), this.pin('to')].some((p) => p && p.year < LABOUR_BEFORE);
 	}
@@ -616,7 +617,7 @@ export class ConverterState {
 			(this.wheatEra && (this.methodMatters || none))
 				? this.#run('wheat')
 				: undefined;
-		// In days of work: when chosen (wheat is then its comparison), and before 1703 to know
+		// In days of work: when chosen (wheat is then its comparison), and before 1794 to know
 		// whether to offer it; never picked automatically.
 		const labour = this.method === 'labour' || this.labourEra ? this.#run('labour') : undefined;
 		// In barley: Babylon's prices, so only before 1500; picked by itself where wheat has none.

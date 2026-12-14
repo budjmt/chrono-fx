@@ -958,6 +958,15 @@ export const BOOKS = {
 		file: '.cache/books/rogers-1887.pdf',
 		offset: 26
 	},
+	// Vol. VII (1902), edited by Rogers' son after his death: the entries for 1703–1793 with no
+	// averages (R-083). Printed p. 493 is PDF p. 513.
+	'rogers-1902': {
+		citation:
+			'Rogers, J. E. T. (1902). A History of Agriculture and Prices in England, vol. VII, 1703–1793, part I. Oxford: Clarendon Press',
+		url: 'https://archive.org/details/historyofagricul07rogeuoft',
+		file: '.cache/books/rogers-1902.pdf',
+		offset: 20
+	},
 	'metcalf-northover-1986': {
 		citation:
 			'Metcalf, D. M., & Northover, J. P. (1986). Interpreting the alloy of the later Anglo-Saxon coinage. British Numismatic Journal, 56, 35–63',

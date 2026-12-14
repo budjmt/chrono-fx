@@ -1043,16 +1043,16 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'rogers-wages': {
 		id: 'rogers-wages',
-		name: 'Rogers, A History of Agriculture and Prices in England, vols. IV–V (labourers’ day wages, 1401–1702)',
+		name: 'Rogers, A History of Agriculture and Prices in England, vols. IV, V and VII (labourers’ day wages, 1401–1793)',
 		url: 'https://archive.org/details/historyofagricul04rogeuoft',
-		license: 'Public domain (1882, 1887)',
+		license: 'Public domain (1882, 1887, 1902)',
 		ref: {
 			type: 'book',
 			author: 'Rogers, J. E. T.',
 			date: '1882',
 			title: 'A History of Agriculture and Prices in England',
 			detail:
-				'Vol. IV (1401–1582), 1882, Table II, p. 524; vol. V (1583–1702), 1887, weekly averages, p. 673',
+				'Vol. IV (1401–1582), 1882, Table II, p. 524; vol. V (1583–1702), 1887, weekly averages, p. 673; vol. VII (1703–1793), 1902, prices of labour, pp. 493–528',
 			publisher: 'Clarendon Press',
 			url: 'https://archive.org/details/historyofagricul04rogeuoft'
 		}

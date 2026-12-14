@@ -364,7 +364,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'A labourer’s day in England, 1401–1702: Thorold Rogers’ ten-year averages of what masons’ labourers (to 1582) and labourers to artisans (from 1583) were paid in cash, from many college, manor and building accounts, leaving out men who were fed. About 4 pence a day until the 1540s, 8 pence by the 1570s, 12 pence by the 1650s. Rated C; the 1690s D, as London entries raise their average.'
+			'A labourer’s day in England, 1401–1793: Thorold Rogers’ ten-year averages of what masons’ labourers (to 1582) and labourers to artisans (from 1583) were paid in cash, from many college, manor and building accounts, leaving out men who were fed. About 4 pence a day until the 1540s, 8 pence by the 1570s, 12 pence by the 1650s. Rated C; the 1690s D, as London entries raise their average. From 1703 the last volume, finished by his son, gives the entries without averages: the decade medians outside London (13 to 16 pence) are derived from them and rest on a few places, mostly Cambridge, and on Yorkshire alone after 1782, so rated D.'
 	},
 	'wiki-aureus': {
 		group: 'fx',
@@ -424,7 +424,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'B',
 		context:
-			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money of 1702 or earlier.'
+			'Today’s day of unskilled work: eight hours at the US federal minimum wage, $7.25 an hour since July 2009. Used by the “in days of work” method, for money of 1793 or earlier.'
 	},
 	'wiki-denarius': {
 		group: 'fx',
