@@ -42,9 +42,9 @@ export function yearsIn(text: string, span: Span): [number, number][] {
 		const conv = (n: string) => (bce ? 1 - Number(n) : Number(n));
 		let a = conv(m[1]!);
 		let b = m[2] ? conv(m[2]) : a;
-		// "1806-37": the second year's century is the first's.
-		if (!bce && m[2] && m[2].length < m[1]!.length && m[1]!.length === 4)
-			b = Number(m[1]!.slice(0, 4 - m[2].length) + m[2]);
+		// "1806-37", "716–17": the second year takes the first's leading digits.
+		if (m[2] && m[2].length < m[1]!.length)
+			b = conv(m[1]!.slice(0, m[1]!.length - m[2].length) + m[2]);
 		if (a > b && !bce) [a, b] = [b, a];
 		// A number with a word after it is more likely a face value ("2000 rupees", "1 cash
 		// coin"): one of four digits is taken only when nothing else is, a shorter one never. A

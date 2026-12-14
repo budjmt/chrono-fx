@@ -3233,6 +3233,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'CHF100 2 front horizontal.jpg',
 			shape: 'note',
 			alt: '100 francs note of the Swiss National Bank, 2nd series, 1911'
+		},
+		{
+			file: '20 CHF banknote (2017).jpg',
+			shape: 'note',
+			alt: '20 francs note of the ninth series (detail), 2017'
 		}
 	],
 	JPY: [
@@ -3257,6 +3262,21 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'US-$10-GC-1907-Fr-1172.jpg',
 			shape: 'note',
 			alt: '10 dollars gold certificate, series of 1907'
+		},
+		{
+			file: 'Obverse of the series 2013 $100 Federal Reserve Note.jpg',
+			shape: 'note',
+			alt: '$100 Federal Reserve note of series 2013'
+		},
+		{
+			file: 'US one dollar bill, obverse, series 2009.jpg',
+			shape: 'note',
+			alt: '$1 Federal Reserve note of series 2009'
+		},
+		{
+			file: '2021-P US Quarter Obverse.jpg',
+			shape: 'coin',
+			alt: 'Quarter dollar, 2021'
 		}
 	],
 	ITL: [
@@ -3789,6 +3809,88 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '3 Pfennig 1761 Prussia Frederick II Nemat Zadeh Mohammad 01.jpg',
 			shape: 'coin',
 			alt: '3 pfennig coin of Frederick II of Prussia, 1761'
+		}
+	],
+	INR: [
+		{
+			file: 'Indian 1-rupee coin 2019 reverse.png',
+			shape: 'coin',
+			alt: '1 rupee coin, 2019'
+		}
+	],
+	KWD: [
+		{
+			file: '100 Kuwaitian fils in 2012 Obverse.jpg',
+			shape: 'coin',
+			alt: '100 fils coin, 2012'
+		}
+	],
+	LBP: [
+		{
+			file: 'Lebanon 1000 lira 2011 obverse.jpg',
+			shape: 'note',
+			alt: '1,000 livres note, 2011'
+		}
+	],
+	TZS: [
+		{
+			file: '10000 tz shillings front.jpg',
+			shape: 'note',
+			alt: '10,000 shillings note, issued 2003'
+		}
+	],
+	SLE: [
+		{
+			file: 'Banknote of Sierra Leone.jpg',
+			shape: 'note',
+			alt: '1 leone note, 2022'
+		}
+	],
+	PHP: [
+		{
+			file: '5 Peso Coin (Nontagon Shape) Philippines Font.png',
+			shape: 'coin',
+			alt: '5 piso coin of the New Generation series, 2019'
+		}
+	],
+	BOB: [
+		{
+			file: 'Bolivia2010twentycentavosobv.jpg',
+			shape: 'coin',
+			alt: '20 centavos coin, 2010'
+		}
+	],
+	CDF: [
+		{
+			file: '100 Congolese Francs.jpg',
+			shape: 'note',
+			alt: '100 francs note, 2007'
+		}
+	],
+	SDG: [
+		{
+			file: 'SUDAN.png',
+			shape: 'coin',
+			alt: 'Coins of the Sudanese pound, from 1 piastre to 1 pound, 2006'
+		}
+	],
+	'X-XUD': [
+		{
+			file: 'Gold dinar of Abd al-Malik 697-98.png',
+			shape: 'coin',
+			alt: 'Gold dinar of Abd al-Malik, the first of the reformed coinage, 697–98 CE'
+		},
+		{
+			file: 'Gold dinar of Sulayman ibn Abd al-Malik.jpg',
+			shape: 'coin',
+			alt: 'Gold dinar of Sulayman ibn Abd al-Malik, 716–17 CE'
+		}
+	],
+	'X-XDH': [
+		{
+			file: 'Silver dirham of Sulayman ibn Abd al-Malik obverse.jpg',
+			shape: 'coin',
+			alt: 'Silver dirham of Sulayman ibn Abd al-Malik, 716–17 CE'
 		}
 	]
 };

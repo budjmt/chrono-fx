@@ -114,6 +114,18 @@ were left as they were. For searching at this scale, list categories (with PetSc
 category tree) rather than use Commons' full-text search, which was answering "too busy" for much of
 the day.
 
+Current currencies were checked on 2026-12-14 for a picture of the coins or notes in use now: 85
+showed nothing dated after 2000. The images in each currency's English Wikipedia article, filtered
+to free files on Commons, were the best source; Commons' categories by country were mostly noise.
+Sixteen pictures were added: the dollar's $100 of series 2013, $1 of series 2009 and quarter of
+2021, and recent pieces of the Swiss franc, Indian rupee, Kuwaiti dinar, Lebanese pound,
+Tanzanian shilling, Philippine peso and Bolivian boliviano; the first pictures of the Sierra
+Leonean leone, Congolese franc and Sudanese pound; and Umayyad dinars and a dirham. Most other
+gaps are copyright: Commons keeps current notes and coins only from countries whose currency
+designs are free (the United States, for one), and deletes the rest, so the current pound sterling,
+Australian, New Zealand, Hong Kong and Singapore notes, and those of most of the Gulf, are not
+there. Files claiming a free licence for a current design of such a country were not used.
+
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
 

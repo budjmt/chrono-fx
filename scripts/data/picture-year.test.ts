@@ -16,6 +16,11 @@ describe('yearsIn', () => {
 			yearsIn('Coin of Shah Alam II, Ahmadnagar Mint, 1806-37', { from: 1540, to: 1835 })
 		).toEqual([[1806, 1837]]);
 	});
+	it('completes a shortened second year', () => {
+		expect(
+			yearsIn('Gold dinar of Sulayman ibn Abd al-Malik, 716–17 CE', { from: 697, to: 750 })
+		).toEqual([[716, 717]]);
+	});
 	it('takes BCE years as astronomical', () => {
 		expect(yearsIn('Denarius with the head of Roma, 194–190 BCE', { from: -210, to: 388 })).toEqual(
 			[[-193, -189]]
