@@ -1775,6 +1775,18 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XUD', 690, 'XAU', 690, 'cti').ok).toBe(false);
 	});
 
+	it('weighs the Castilian maravedí by Shaw’s table (R-024)', () => {
+		const OZ = 31.1034768;
+		const G = 0.06479891;
+		const silver = (y: number) => run(1, 'X-ESM', y, 'XAG', y, 'cti');
+		near(amount(silver(1312)) * OZ, 25.85 * G, 1e-5);
+		expect(silver(1312)).toMatchObject({ tier: 'C' });
+		near(amount(silver(1406)) * OZ, 3.35 * G, 1e-5);
+		near(amount(silver(1480)) * OZ, 1.49 * G, 1e-5);
+		expect(silver(1480)).toMatchObject({ tier: 'C' });
+		expect(silver(1350)).toMatchObject({ tier: 'E' });
+	});
+
 	it('weighs the Muscovite ruble by its kopeks’ silver (R-024)', () => {
 		const OZ = 31.1034768;
 		const silver = (y: number) => run(1, 'X-RUM', y, 'XAG', y, 'cti');

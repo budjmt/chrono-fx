@@ -1061,6 +1061,22 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Company’s rupee took the name from 1 September 1835 at 180 grains troy, 165 of them silver (Act XVII of 1835, as quoted in Thurston 1890, p. 66: “the weight of the said rupee shall be 180 grains troy”), a little lighter in silver than the Mughal rupee of 178 grains at about 99% (Haider 2024). “The company would continue to issue coins in the name of the Mughal emperors until 1835.” The app converts the Mughal rupee by its silver, not through this link (R-042).'
 	}),
+	link('X-ESM', 'X-XSD', '1497', 272, 'C', {
+		source: 'shaw-1895',
+		citation: 'Shaw, W. A. (1895). The History of Currency, 1252 to 1894, p. 328',
+		url: 'https://archive.org/details/cu31924032520243',
+		ref: {
+			type: 'book',
+			author: 'Shaw, W. A.',
+			date: '1895',
+			title: 'The History of Currency, 1252 to 1894',
+			detail: 'p. 328',
+			publisher: 'Wilsons & Milne, London',
+			url: 'https://archive.org/details/cu31924032520243'
+		} satisfies Reference,
+		informational: true,
+		note: 'The ordinance of Medina del Campo (1497) set the silver real at 34 maravedís (“it was issued at an equivalence of 34 maravedis, at which it ever after remained”), and the dollar was eight reales: 272 maravedís (derived). The maravedí stayed Castile’s money of account; the app converts both by their silver, not through this link (R-024).'
+	}),
 	link('X-RUM', 'X-RUE', '1704', 1, 'C', {
 		source: 'ruwiki-kopek',
 		citation: 'Wikipedia (Русский), “Копейка”',

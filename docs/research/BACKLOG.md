@@ -1345,6 +1345,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (D, upper bounds). "Копейка" gives 0.48 g until 1696, kept as the top of 1681–95's range. 1606–12 interpolated (E).
   Linked to the Imperial ruble in 1704, shown only. Still open: a numismatic check (Mel'nikova 1989, or the Kremlin
   Museums page) and the fineness after 1626.
+- 2026-12-14: the Castilian maravedí (`X-ESM`, 1312–1496) added from Shaw (1895, p. 321): grains of fine silver at
+  1312, 1324, 1368, 1379, 1390 and 1406 (C, interpolated between), and 1454's 1.49 grains held to 1496 (C). Shaw's two
+  columns imply a mark of 217.7 g, not the Cologne mark's 233.856 g; each range runs to the mark divided by the count.
+  Linked to the Spanish dollar in 1497 at 272 (34 maravedís to the real), shown only. Not added: the maravedí after
+  1497 (Shaw's 1808 figure of 0.62 grains is the billon maravedí, a different unit from the silver real's 34th).
   <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices

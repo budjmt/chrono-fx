@@ -2129,6 +2129,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/recordsofcoinage01cochuoft'
 		}
 	},
+	'shaw-1895': {
+		id: 'shaw-1895',
+		name: 'Shaw, The History of Currency, 1252 to 1894 (1895): the Castilian maravedí’s silver, p. 321',
+		url: 'https://archive.org/details/cu31924032520243',
+		license: 'Public domain (1895)',
+		ref: {
+			type: 'book',
+			author: 'Shaw, W. A.',
+			date: '1895',
+			title: 'The History of Currency, 1252 to 1894',
+			detail: 'Appendix III, p. 321',
+			publisher: 'Wilsons & Milne, London',
+			url: 'https://archive.org/details/cu31924032520243'
+		}
+	},
 	'prinsep-1834': {
 		id: 'prinsep-1834',
 		name: 'Prinsep, Useful Tables (1834): the Mughal emperors’ rupees by assay, pp. 17–18',

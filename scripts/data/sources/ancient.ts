@@ -241,6 +241,28 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
+		id: 'X-ESM',
+		name: 'Castilian maravedí',
+		aliases: [
+			'maravedi',
+			'maravedís',
+			'maravedis',
+			'Castile',
+			'Kingdom of Castile',
+			'blanca',
+			'Spain'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Shaw's table starts in 1312; the ordinance of Medina del Campo (1497) set the real at 34.
+		validFrom: 1312,
+		validTo: 1496,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Maravedí'
+	},
+	{
 		id: 'X-RUM',
 		name: 'Muscovite ruble',
 		aliases: [
@@ -4924,6 +4946,49 @@ const DARIC_CITES = [
 ];
 const DARIC_RATIO = (20 * 5.5) / 8.4;
 /**
+ * The Castilian maravedí, 1312–1496 (R-024, 2026-12-14), from Shaw's table of its silver (1895,
+ * p. 321, read from the page image): maravedís to the Cologne mark of fine silver, and the grains
+ * of fine silver in each. The two columns imply a mark of about 217.7 g, against the Cologne mark's
+ * 233.856 g, so each year's range runs from the grains column (the value used) to the mark divided
+ * by the count (derived).
+ */
+const MARAVEDI_TABLE = book('shaw-1895', 321, [
+	'Its depreciation in this latter form and through its third form of billon money was as follows',
+	'Number of Maravedis',
+	'Contents of',
+	'Fine Silver,'
+]);
+const MARAVEDI: [year: number, count: number, grains: number][] = [
+	[1312, 130, 25.85],
+	[1324, 125, 26.86],
+	[1368, 200, 16.79],
+	[1379, 250, 13.43],
+	[1390, 500, 6.71],
+	[1406, 1000, 3.35]
+];
+const MARAVEDI_STANDARDS: Standard[] = [
+	...MARAVEDI.map(([year, count, grains]): Standard => ({
+		years: [year, year],
+		grams: grains * GRAIN_G,
+		low: grains * GRAIN_G,
+		high: COLOGNE_MARK / count,
+		tier: 'C',
+		how: `${count} maravedís to the Cologne mark of fine silver, ${grains} grains of fine silver each (Shaw): ${(grains * GRAIN_G).toFixed(4)} g, up to ${(COLOGNE_MARK / count).toFixed(4)} g by the mark’s weight (derived). Years between Shaw’s dates are interpolated.`,
+		cites: [MARAVEDI_TABLE],
+		source: 'shaw-1895'
+	})),
+	{
+		years: [1454, 1496],
+		grams: 1.49 * GRAIN_G,
+		low: 1.49 * GRAIN_G,
+		high: COLOGNE_MARK / 2250,
+		tier: 'C',
+		how: `2250 maravedís to the Cologne mark, 1.49 grains of fine silver each, from 1454 (Shaw): ${(1.49 * GRAIN_G).toFixed(4)} g, held to 1496; Shaw’s 1550 figure (2210 to the mark, 1.52 grains) shows it barely moved.`,
+		cites: [MARAVEDI_TABLE],
+		source: 'shaw-1895'
+	}
+];
+/**
  * The Muscovite ruble of account, 1535–1703 (R-024, 2026-12-14): 100 silver kopeks, valued by the
  * kopek's weight in Russian Wikipedia ("Проволочные монеты", "Копейка"), at the 960 fineness the
  * mints refined to until 1626. After 1626 the silver was no longer refined and its fineness is not
@@ -5216,6 +5281,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(UMAYYAD_STANDARDS) },
 	{ id: 'X-XPD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DARIC_STANDARDS) },
 	{ id: 'X-RUM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUSCOVY_STANDARDS) },
+	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
@@ -5388,6 +5454,7 @@ export const ANCIENT_CITES = [
 		...UMAYYAD_STANDARDS,
 		...DARIC_STANDARDS,
 		...MUSCOVY_STANDARDS,
+		...MARAVEDI_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,

@@ -366,6 +366,12 @@ export const CONTEXT: Record<
 		context:
 			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
 	},
+	'shaw-1895': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Castilian maravedí, 1312–1496, by its silver: Shaw’s table of maravedís to the Cologne mark of fine silver and grains of fine silver in each, from 25.85 grains in 1312 to 1.49 in 1454. A secondary table of mint ratings, so C; years between its dates are interpolated.'
+	},
 	'ruwiki-kopek': {
 		group: 'fx',
 		tier: 'C',
