@@ -1146,6 +1146,23 @@ export const FX_PEGS: {
 		cite: wiki('Angolan real', 'It was equal to the Portuguese real.')
 	},
 	{
+		id: 'X-STR',
+		to: 'X-PTR',
+		ratio: 1,
+		years: [1801, 1910],
+		note: 'Derived from a fixed rate. One São Tomé real was one Portuguese real.',
+		cite: doc('enwiki-st-real', 'It was equivalent to the Portuguese real')
+	},
+	{
+		id: 'X-STR',
+		to: 'PTE',
+		ratio: 1000,
+		years: [1911, 1913],
+		tier: 'C',
+		note: 'Derived: one São Tomé real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
+		cite: doc('enwiki-st-real', 'It was equivalent to the Portuguese real')
+	},
+	{
 		id: 'X-AOP',
 		to: 'PTE',
 		ratio: 1,

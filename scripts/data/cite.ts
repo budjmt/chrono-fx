@@ -203,6 +203,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	},
 	// The écu's value from 1689 (R-073).
 	// The decimal Austrian gulden's first year, 1858 (R-074); read from the Internet Archive's copy.
+	// The API refused the article (HTTP 429) on 2026-12-14; its archived copy of 2026-01-15 (R-082).
+	'enwiki-st-real': {
+		citation: 'Wikipedia, “São Tomé and Príncipe real” (Internet Archive copy, 2026-01-15)',
+		url: 'https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe_real',
+		text: 'https://web.archive.org/web/20260115233104id_/https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe_real',
+		html: true
+	},
 	'dewiki-gulden': {
 		citation: 'Wikipedia (Deutsch), „Österreichischer Gulden“ (Internet Archive copy, 2025-11-13)',
 		url: 'https://de.wikipedia.org/wiki/%C3%96sterreichischer_Gulden',

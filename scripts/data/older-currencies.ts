@@ -10,7 +10,7 @@
  * China's yuan), there is no link.
  */
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
-import { book, wiki, type Citation } from './cite.js';
+import { book, doc, wiki, type Citation } from './cite.js';
 
 interface Successor {
 	to: string;
@@ -896,6 +896,32 @@ export const OLDER: OlderCurrency[] = [
 				ratio: 1.25,
 				article: 'Angolan escudo',
 				note: 'Banknotes were exchanged at 1.25 escudos to the angolar; centavo coins kept their value.'
+			}
+		]
+	},
+	{
+		// São Tomé's réis, equal to Portugal's, to 1914. The article gives no start (its coins run
+		// "until 1825"), so the app starts it with the Portuguese real's rates, in 1801 (R-082).
+		id: 'X-STR',
+		name: 'São Tomé and Príncipe real',
+		aliases: ['réis', 'São Tomé', 'Sao Tome', 'Príncipe'],
+		issuers: ['ST'],
+		region: 'africa',
+		years: [1801, 1914],
+		economy: 'ST',
+		cite: doc('enwiki-st-real', [
+			'The real was the currency of Portuguese São Tomé and Príncipe until 1914.',
+			'It was equivalent to the Portuguese real',
+			'Coins were issued specifically for São Tomé and Príncipe until 1825'
+		]),
+		minorUnits: 0,
+		successors: [
+			{
+				to: 'X-STE',
+				date: '1914',
+				ratio: 1000,
+				article: 'São Tomé and Príncipe escudo',
+				note: 'The real was replaced by the escudo at a rate of 1000 réis = 1 escudo.'
 			}
 		]
 	},
