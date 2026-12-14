@@ -1181,10 +1181,15 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 - **The Persian empire about 500 BCE:** Wikipedia, "Achaemenid coinage" (CC BY-SA 4.0): the daric "represented
   initially about 1 month of a soldier's wage". 30 days a daric, 475 BCE ± 25, D, hub `X-XPD`; a daric was 25 Attic
   drachmas, so near Athens' drachma a day.
+- **Babylon, 1749–1626 BCE:** Farber, _An Examination of Prices and Wages in Babylonia, ca. 2000–1600 B.C.E._
+  (PhD, Chicago, 2021; free download, © the author; figures as facts, short quotes), Table 4.2-7, pp. 155–156: the
+  mean silver wage of independent workers hired by the month, by reign, in shekels a year (a month's shekel shown as
+  12, p. 151): Samsu-iluna 5.18 (4 texts), Abi-ešuh 16 (1), Ammi-ditana 10.67 (3), Ammi-ṣaduqa 9.20 (5). Days a shekel
+  = 360 / wage (derived, 30-day months): about 70, 22, 34 and 39. D, hub `X-XBS`. Before Hammurabi he has only seven
+  texts, and the law codes' baseline is already the Hammurabi point.
 - **Looked at, not used:** a legionary's pay (Caracalla's article: 500 denarii a year before about 212 CE, 675–750
   after) is about four times Harper's Egyptian labourer, so it can't stand for unskilled work as Polybius' soldier does;
-  Morrisson and Cheynet's wage tables (2002) begin in the 6th century; Farber's dissertation on Old Babylonian prices
-  and wages (2021) covers about 2000–1600 BCE and isn't openly licensed. Jursa (2010) on Neo-Babylonian wages (about
+  Morrisson and Cheynet's wage tables (2002) begin in the 6th century. Jursa (2010) on Neo-Babylonian wages (about
   1–4 shekels a month) isn't open; secondary reports of it were not used.
 
 ### English day wages, 1962–2008: the Wages Board's own tables (2026-12-14, R-084)
