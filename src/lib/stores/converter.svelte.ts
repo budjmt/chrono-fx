@@ -70,7 +70,7 @@ export type Side = 'from' | 'to';
  * The fourth, by weight of metal, can be, where a side is metal money (`metalSide`); the fifth,
  * in wheat, where a side is pinned before 1915 (`wheatEra`); the sixth, in barley (Babylon's
  * prices), where a side is pinned before 1500 (`deep`); the seventh, in days of work, where a side
- * is pinned before 2010 (`labourEra`, the end of England's wage series); each where it gives a
+ * is pinned before 1915 (`labourEra`, as wheat); each where it gives a
  * result. Both automatic choices fall back on wheat, then barley, then metal, when no prices can
  * be followed (ancient money); days of work, with far fewer data, only when chosen.
  */
@@ -99,12 +99,13 @@ const isDeep = (sides: { from: { pin?: Period }; to: { pin?: Period } }) =>
  */
 const WHEAT_BEFORE: Year = 1915;
 /**
- * "In days of work" is offered for a side pinned before 1894: England's day wages run to 1893
- * (Rogers' averages, R-034, medians of his last volume's entries to 1793, R-083, then Bowley's
- * farm wages to 1893, the Board of Trade's index to 1913, farm workers' minimum wages from
- * Hansard and the Wages Board's reports to 2009), and none follow until today's minimum wage.
+ * "In days of work" is offered for a side pinned before 1915, as "In wheat" is, and for the same
+ * reason: a fifth method button folds the display options into a menu (decided 2026-12-14).
+ * England's day wages run on to 2009 (Rogers, R-034 and R-083, Bowley, the Board of Trade,
+ * Hansard and the Wages Board's reports), so a link that names the method gives a result for
+ * later years too, and today's minimum wage follows from 2010.
  */
-const LABOUR_BEFORE: Year = 2010;
+const LABOUR_BEFORE: Year = 1915;
 
 export interface ConverterInit {
 	from?: CurrencyId;

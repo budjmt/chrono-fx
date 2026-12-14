@@ -53,7 +53,7 @@ describe('which methods give a result before 1500', () => {
 	});
 });
 
-describe('"In days of work" after 1500, for years before 2010 (R-034, R-083)', () => {
+describe('"In days of work" after 1500, for years before 1915 (R-034, R-083)', () => {
 	it('is offered for a pound of 1650, with a result', () => {
 		const s = make('from=GBP&fromYear=1650&to=USD');
 		expect(s.deep).toBe(false);
@@ -78,16 +78,14 @@ describe('"In days of work" after 1500, for years before 2010 (R-034, R-083)', (
 		expect(make('from=GBP&fromYear=1910&to=USD').gives('labour')).toBe(true);
 	});
 
-	it('is offered for a pound of 1950 (Hansard)', () => {
-		expect(make('from=GBP&fromYear=1950&to=USD').gives('labour')).toBe(true);
+	it('is not offered from 1915, as "In wheat" is not, to keep four method buttons', () => {
+		expect(make('from=GBP&fromYear=1915&to=USD').labourEra).toBe(false);
+		expect(make('from=USD&fromYear=1950&to=BRL&toYear=1990').labourEra).toBe(false);
 	});
 
-	it('is offered for a pound of 1990 (between Hansard points)', () => {
-		expect(make('from=GBP&fromYear=1990&to=USD').gives('labour')).toBe(true);
-	});
-
-	it('is not pinned from 2010, where today’s minimum wage applies', () => {
-		expect(make('from=GBP&fromYear=2010&to=USD').labourEra).toBe(false);
+	it('still gives a result for a pound of 1950 or 1990 when a link names it (Hansard)', () => {
+		expect(make('from=GBP&fromYear=1950&to=USD&method=labour').result.ok).toBe(true);
+		expect(make('from=GBP&fromYear=1990&to=USD&method=labour').result.ok).toBe(true);
 	});
 });
 
