@@ -82,7 +82,9 @@ export const ANCIENT: Currency[] = [
 		validFrom: 575,
 		validTo: 675,
 		kind: 'national',
-		metal: 'XAU'
+		metal: 'XAU',
+		// No article on the Merovingian gold: the tremissis's covers the Franks' coin, most of what they struck.
+		wiki: 'Tremissis'
 	},
 	{
 		id: 'X-XFD',
@@ -107,8 +109,9 @@ export const ANCIENT: Currency[] = [
 		validFrom: 675,
 		validTo: 877,
 		kind: 'national',
-		metal: 'XAG'
-		// No article: "Denier" became a disambiguation page (checked 2026-12-14).
+		metal: 'XAG',
+		// "Denier" is a disambiguation page (2026-12-14); this one's lead is the Frankish coin's.
+		wiki: 'French denier'
 	},
 	{
 		id: 'X-XEP',

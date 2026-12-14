@@ -90,6 +90,8 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	'X-LRK': 'Royal Kip (1953)',
 	'X-LAL': 'Pathet Lao Kip (1976)',
 	'X-CNG': 'Gold yuan',
+	// "1975 to 1978" reads as 1975, the year the currency begins.
+	'X-VNL': 'Second đồng, 1975 to 1978',
 	// Sections of the currency's own period, where pickSection takes another's: the Qing tael's,
 	// not the Republic's; 1926–39, not the medieval coins; the mandate's pound, not Ba'athist Syria's.
 	'X-CNL': 'Qing',

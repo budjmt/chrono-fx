@@ -1013,6 +1013,10 @@ export const OLDER: OlderCurrency[] = [
 			'bundesbank-metadata',
 			264,
 			'30 September 1955: Own banknotes denominated in piastre / dong are issued for the first time; conversion rate: 1 Indochinese piastre = 1 Vietnamese piastre'
+		),
+		article: wiki(
+			'South Vietnamese đồng',
+			'In 1955, an independent issue of đồng banknotes was produced by the National Bank of Vietnam.'
 		)
 	},
 	{
@@ -1108,6 +1112,10 @@ export const OLDER: OlderCurrency[] = [
 			'bundesbank-metadata',
 			264,
 			'22 September 1975: Introduction of the South Vietnamese dong; conversion rate: 500 Vietnamese piastre = 1 South Vietnamese dong'
+		),
+		article: wiki(
+			'South Vietnamese đồng',
+			'the first đồng was replaced by a new currency, known as the "liberation đồng", at a rate of 1 liberation đồng = 500 first đồng on September 22, 1975.'
 		)
 	},
 	{

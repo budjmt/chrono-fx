@@ -116,9 +116,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | open       |             |                                              |
 | [R-077](#r-077) | Medieval rates against Spufford's quotations: florin, ducat and lira gaps        | P2  | open       |             |                                              |
 | [R-078](#r-078) | China's prices 1942–49: joining 1941 to 1950                                     | P2  | open       |             |                                              |
-| [R-079](#r-079) | Articles for four currencies without one; the royal kip's first year             | P3  | open       |             |                                              |
+| [R-079](#r-079) | Articles for four currencies without one                                         | P3  | done       |             |                                              |
+| [R-080](#r-080) | When the royal kip and the South Vietnamese piastre began: 1953 or 1955          | P3  | open       |             |                                              |
 
-Next free ID: **R-080**.
+Next free ID: **R-081**.
 
 ---
 
@@ -2067,23 +2068,36 @@ P2 · Suited to: Deep Research · Origin: R-019, closed 2026-12-13
 
 <a id="r-079"></a>
 
-### R-079 · Articles for four currencies without one; the royal kip's first year
+### R-079 · Articles for four currencies without one
 
-P3 · Suited to: Codex · Origin: documentation grades (docs/research/doc-grades.md), 2026-12-14
+P3 · Origin: documentation grades (docs/research/doc-grades.md), 2026-12-14 · **Done** (Claude Code, 2026-12-14)
 
-- **Gap:** four currencies have no Wikipedia article on their details page, so they show no history: the South
-  Vietnamese piastre (`X-SVP`, 1955–1975), the đồng of 1975–78 (`X-VNL`), the Merovingian solidus (`X-XMS`) and the
-  Frankish denier (`X-XFD`). The denier's article, "Denier", had become a disambiguation page, and was removed on
-  2026-12-14. Wikipedia was refusing this machine's requests (HTTP 429) that day, so no other article was read.
-- **Leads (unverified):** "South Vietnamese đồng" for `X-SVP`, and for `X-VNL` if it covers 1975–78 (otherwise a
-  section of "Vietnamese đồng"); "Tremissis" or a section of "Solidus" for `X-XMS`; for `X-XFD`, an article on the
-  Carolingian penny or reform. The cached "Solidus" mentions the Franks' solidi only in passing.
-- **Royal kip:** the Lao kip article ("Royal Kip (1953)") says "The kip was reintroduced in 1953, replacing the
-  French Indochinese piastre at par"; the catalog's 1955 is from the Bundesbank's table ("5 May 1955: Introduction
-  of the kip"). Which date is the kip's own, and which the first notes'?
-- **Question:** for each, an article (and section, for `SECTION_FOR` in build-details.ts) with a quote showing it
-  covers the currency; the royal kip's introduction date from a primary or scholarly source.
-- **Acceptance:** S1, S4; the proposed `ARTICLES` or `wiki` entries and `SECTION_FOR` headings.
+- **Gap:** the South Vietnamese piastre (`X-SVP`), the đồng of 1975–78 (`X-VNL`), the Merovingian solidus (`X-XMS`)
+  and the Frankish denier (`X-XFD`) had no Wikipedia article; "Denier" had become a disambiguation page.
+- **Integrated:** `X-SVP` and `X-VNL`, "South Vietnamese đồng" (the latter its "Second đồng, 1975 to 1978" section,
+  whose date and 500:1 rate agree with the Bundesbank's and lineage.ts); `X-XFD`, "French denier" ("takes its name
+  from the Frankish coin first issued in the late seventh century"); `X-XMS`, "Tremissis", a neighbour's article
+  (the Franks struck mostly tremisses; no article covers Merovingian gold as such). The royal and liberation kips
+  and the gold yuan had sections of "Lao kip" and "History of Chinese currency" in the first commit. The date
+  question moved to [R-080](#r-080).
+
+<a id="r-080"></a>
+
+### R-080 · When the royal kip and the South Vietnamese piastre began: 1953 or 1955
+
+P3 · Suited to: the user's decision, or Deep Research · Origin: R-079, 2026-12-14
+
+- **Sources disagree:** the catalog's 1955 (`X-LRK`, `X-SVP`) is the Bundesbank's table: "5 May 1955: Introduction
+  of the kip; conversion rate: 1 Indochinese piastre = 1 kip" (p. 140) and "30 September 1955: Own banknotes
+  denominated in piastre / dong are issued for the first time" (p. 264). Wikipedia gives 1953: "The kip was
+  reintroduced in 1953, replacing the French Indochinese piastre at par" (Lao kip) and "The đồng, also called the
+  piastre, was the currency of South Vietnam from 1953" (South Vietnamese đồng).
+- **Inference:** both articles say the Institut d'Émission's notes of 1953 were "dual denominated" in piastre and
+  kip or đồng, so 1953 is when the names first appeared on notes still of the Indochinese piastre, and 1955 when
+  each became a currency of its own. Unverified against a primary source.
+- **Question:** which date is each currency's own, from the decrees or the issuing banks' reports; if 1953, the
+  French Indochinese piastre (`X-ICP`) and its successor links change too.
+- **Acceptance:** S1, S3, S4.
 
 ## Ideas (post-v1)
 
