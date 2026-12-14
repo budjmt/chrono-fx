@@ -899,6 +899,54 @@ export const OLDER: OlderCurrency[] = [
 			}
 		]
 	},
+	// R-082: Cape Verde's and Portuguese Guinea's réis, equal to Portugal's, to 1914. Their articles give
+	// no start, so the app starts them with the Portuguese real's rates, in 1801.
+	{
+		id: 'X-CVR',
+		name: 'Cape Verdean real',
+		aliases: ['réis', 'Cape Verde', 'Portuguese Cape Verde'],
+		issuers: ['CV'],
+		region: 'africa',
+		years: [1801, 1914],
+		economy: 'CV',
+		cite: wiki('Cape Verdean real', [
+			'The real (plural réis) was the currency of Portuguese Cape Verde until 1914.',
+			'It was equal to the Portuguese real.'
+		]),
+		minorUnits: 0,
+		successors: [
+			{
+				to: 'CVE',
+				date: '1914',
+				ratio: 1000,
+				article: 'Cape Verdean real',
+				note: 'The real was replaced by the Cape Verdean escudo at 1,000 réis to the escudo.'
+			}
+		]
+	},
+	{
+		id: 'X-GWR',
+		name: 'Portuguese Guinean real',
+		aliases: ['réis', 'Portuguese Guinea', 'Guinea-Bissau'],
+		issuers: ['GW'],
+		region: 'africa',
+		years: [1801, 1914],
+		economy: 'GW',
+		cite: wiki('Portuguese Guinean real', [
+			'The real (plural réis) was the currency of Portuguese Guinea until 1914.',
+			'It was equal to the Portuguese real.'
+		]),
+		minorUnits: 0,
+		successors: [
+			{
+				to: 'GWE',
+				date: '1914',
+				ratio: 1000,
+				article: 'Portuguese Guinean real',
+				note: 'The real was replaced by the escudo at 1,000 réis to the escudo.'
+			}
+		]
+	},
 	{
 		// São Tomé's réis, equal to Portugal's, to 1914. The article gives no start (its coins run
 		// "until 1825"), so the app starts it with the Portuguese real's rates, in 1801 (R-082).

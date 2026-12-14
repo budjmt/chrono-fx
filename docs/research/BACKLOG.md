@@ -2205,7 +2205,10 @@ P3 · Suited to: Codex · Origin: R-081, 2026-12-14
   of 50 réis. The article dates its first coins only to "the mid-eighteenth century", taken as 1750. São Tomé's
   réis: `X-STR`, from the article's archived copy of 2026-01-15 (the API refused it): "equivalent to the
   Portuguese real" (rates as Angola's), to the escudo in 1914 at "1000 réis = 1 escudo"; it gives no start (coins
-  "until 1825"), so the app starts it in 1801, with the Portuguese real's rates.
+  "until 1825"), so the app starts it in 1801, with the Portuguese real's rates. Cape Verde's (`X-CVR`) and Portuguese
+  Guinea's (`X-GWR`) likewise, from their articles ("It was equal to the Portuguese real"; to the escudo in 1914 at
+  1,000 réis), also from 1801 for want of a start. Mozambique's: Wikipedia's "Mozambican real" returned no text on
+  2026-12-14; still open.
 - **The rupia, 2026-12-14 (Claude Code):** `X-INP`, Portuguese India's rupia, 1668–1959, from Wikipedia's
   "Portuguese Indian rupia": "equal in value to the Indian rupee" (at par from 1835, C; no rate before), 10 tangas or
   600 réis to 1871 and 16 tangas or 960 réis after, and to the escudo in 1959 at "1 rupia = 6 escudos".

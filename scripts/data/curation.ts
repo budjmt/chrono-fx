@@ -1146,6 +1146,40 @@ export const FX_PEGS: {
 		cite: wiki('Angolan real', 'It was equal to the Portuguese real.')
 	},
 	{
+		id: 'X-CVR',
+		to: 'X-PTR',
+		ratio: 1,
+		years: [1801, 1910],
+		note: 'Derived from a fixed rate. One Cape Verdean real was one Portuguese real.',
+		cite: wiki('Cape Verdean real', 'It was equal to the Portuguese real.')
+	},
+	{
+		id: 'X-CVR',
+		to: 'PTE',
+		ratio: 1000,
+		years: [1911, 1913],
+		tier: 'C',
+		note: 'Derived: one Cape Verdean real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
+		cite: wiki('Cape Verdean real', 'It was equal to the Portuguese real.')
+	},
+	{
+		id: 'X-GWR',
+		to: 'X-PTR',
+		ratio: 1,
+		years: [1801, 1910],
+		note: 'Derived from a fixed rate. One Guinean real was one Portuguese real.',
+		cite: wiki('Portuguese Guinean real', 'It was equal to the Portuguese real.')
+	},
+	{
+		id: 'X-GWR',
+		to: 'PTE',
+		ratio: 1000,
+		years: [1911, 1913],
+		tier: 'C',
+		note: 'Derived: one Guinean real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
+		cite: wiki('Portuguese Guinean real', 'It was equal to the Portuguese real.')
+	},
+	{
 		id: 'X-STR',
 		to: 'X-PTR',
 		ratio: 1,

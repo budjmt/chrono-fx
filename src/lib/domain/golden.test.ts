@@ -3250,6 +3250,9 @@ describe('golden: changeovers from the Bundesbank’s metadata (R-024, 2026-12-1
 		near(amount(run(1000, 'X-AOM', 1900, 'X-PTR', 1900, 'cti')), 1000, 1e-2);
 		near(amount(run(1000, 'X-AOM', 1912, 'PTE', 1912, 'cti')), 1, 1e-4);
 		expect(history.lineage.find((l) => l.from === 'X-AOM' && l.to === 'X-AOP')?.ratio).toBe(1000);
+		// Cape Verde's and Guinea's réis likewise (R-082).
+		near(amount(run(1000, 'X-CVR', 1912, 'PTE', 1912, 'cti')), 1, 1e-4);
+		expect(history.lineage.find((l) => l.from === 'X-GWR' && l.to === 'GWE')?.ratio).toBe(1000);
 		// São Tomé's réis the same way, to its escudo in 1914.
 		near(amount(run(1000, 'X-STR', 1912, 'PTE', 1912, 'cti')), 1, 1e-4);
 		expect(history.lineage.find((l) => l.from === 'X-STR' && l.to === 'X-STE')?.ratio).toBe(1000);
