@@ -1350,6 +1350,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   columns imply a mark of 217.7 g, not the Cologne mark's 233.856 g; each range runs to the mark divided by the count.
   Linked to the Spanish dollar in 1497 at 272 (34 maravedís to the real), shown only. Not added: the maravedí after
   1497 (Shaw's 1808 figure of 0.62 grains is the billon maravedí, a different unit from the silver real's 34th).
+- 2026-12-14: the Prague groschen (1300–1547) not added. Wikipedia ("Prague groschen", Internet Archive copy of
+  2025-12-20) gives only the first standard, "between 3.5 and 3.7 g with a fineness of 933/1000", and shows the
+  later debasement in a chart without figures. Shaw's table "Movements of silver in Germany, 1300–1500, as illustrated
+  by the groschen" (1895, p. 30) mixes Bohemian (1296, 1309), Meissen and unnamed mints, so it can't stand for Prague's
+  coin alone. Needs a Czech numismatic source (the Czech article "Pražský groš" was rate-limited on 2026-12-14).
   <a id="r-044"></a>
 
 ### R-044 · The English penny: estimated stretches and prices
