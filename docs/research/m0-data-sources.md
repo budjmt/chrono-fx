@@ -38,6 +38,10 @@ on exact counts.
 
   The clio-infra.eu site itself states no license. Its disclaimer asks users to consult the underlying sources named in each dataset's working paper (for FX: Denzel 2010, Schneider/Schwarzer/Denzel 1994–97, IMF IFS), so we cite those alongside Clio Infra. **Used.**
 
+- **MEMDB (Rutgers University Libraries), including Spufford's _Handbook of Medieval Exchange_ data, Posthumus,
+  Munro, Metz and Mueller:** research use only; its terms forbid using the contents "as part of any other website,
+  online database". **Check only** (the user's decision, 2026-12-13): see [R-077](investigations/R-077-spufford-check/REPORT.md).
+
 - **IMF (IFS / IMF Data):** free reuse with attribution ("Source: International Monetary Fund, <database>" + link); only commercial use needs permission. **Usable** as a fill, but WB and BIS already redistribute the same IFS series, so it's only needed for gaps.
 - **Jordà-Schularick-Taylor Macrohistory** (CPI and USD FX, 18 economies, 1870+): CC BY-NC-SA 4.0. Non-commercial is satisfied, but **share-alike** would force any data pack containing it onto CC BY-NC-SA. **Used for pipeline validation only**: cross-checking our series in tests, not shipped. That keeps the shipped data free of the SA obligation.
 - **MeasuringWorth:** "may be used for non-profit educational purposes if proper credit is given". A free non-commercial app arguably fits, but "educational" is ambiguous and the data is all-rights-reserved otherwise. **Validation only** (golden tests in M2/M5), not shipped.

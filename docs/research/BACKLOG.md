@@ -114,8 +114,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-074](#r-074) | Older sub-unit systems                                                           | P2  | open       |             |                                              |
 | [R-075](#r-075) | Other named multiples, and the réis written `1$000`                              | P3  | open       |             |                                              |
 | [R-076](#r-076) | West Indies currencies before 1840: McCusker's tables                            | P2  | open       |             |                                              |
+| [R-077](#r-077) | Medieval rates against Spufford's quotations: florin, ducat and lira gaps        | P2  | open       |             |                                              |
 
-Next free ID: **R-077**.
+Next free ID: **R-078**.
 
 ---
 
@@ -1991,6 +1992,21 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
   keep it in the notes for now and add the colonies together.
 - **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
   years after 1775.
+
+<a id="r-077"></a>
+
+### R-077 · Medieval rates against Spufford's quotations: florin, ducat and lira gaps
+
+P2 · Suited to: Codex or Deep Research · Origin: Claude Code's check, 2026-12-13
+([report](investigations/R-077-spufford-check/REPORT.md))
+
+- **Found:** against Spufford's _Handbook of Medieval Exchange_ (via MEMDB, check only by the user's decision;
+  its terms forbid reuse in another website), the app's florin is about 15% low in sterling (20–30% in 1294–1323);
+  the ducat is 20–38% high in Venetian lire in 1324–1338 (interpolated, E) and 15–21% low in 1418–1442.
+- **Question:** why, and what citable source (not MEMDB) fixes each: England's gold:silver ratio and the state of
+  its silver coin c. 1300–1350; the Venetian lira's silver in 1324–1338 and 1418–1442 (Lane and Mueller, _Money
+  and Banking in Medieval and Renaissance Venice_, vol. 1).
+- **Acceptance:** S1–S5; proposed standards or ratios with their tiers.
 
 ## Ideas (post-v1)
 
