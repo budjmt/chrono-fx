@@ -1230,12 +1230,15 @@ describe('golden: in wheat (M5)', () => {
 		expect(sold && sold.operation === 'fx' && sold.period !== 'current').toBe(true);
 	});
 
-	it('has wheat between Byzantium’s 1070 and England’s 1236 only in 1161–1227, through the hyperpyron', () => {
-		expect(run(1, 'X-XWT', 1200, 'USD', 2020, 'cti').ok).toBe(false);
-		// 1200's wheat is in the hyperpyron (Morrisson–Cheynet, E), and silver reaches it through gold.
-		expect(run(1, 'XAG', 1200, 'X-XWT', 1200, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+	it('has wheat between Byzantium’s 1070 and England’s 1208 only in 1161 and 1170, through the hyperpyron', () => {
+		// 1170's wheat is in the hyperpyron (Morrisson–Cheynet, E), and silver reaches it through gold.
+		expect(run(1, 'XAG', 1170, 'X-XWT', 1170, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		// 1171–1207 is not joined: the next point, England's 1208, is in silver, not the hyperpyron.
+		expect(run(1, 'XAG', 1200, 'X-XWT', 1200, 'cti').ok).toBe(false);
 		expect(run(1, 'XAG', 1100, 'X-XWT', 1100, 'cti').ok).toBe(false);
-		expect(run(1, 'XAG', 1230, 'X-XWT', 1230, 'cti').ok).toBe(false);
+		// England from 1208 (Clark's file), C, and joined between its years, E.
+		expect(run(1, 'XAG', 1230, 'X-XWT', 1230, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'XAG', 1209, 'X-XWT', 1209, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 });
 
@@ -2401,7 +2404,11 @@ describe('golden: wheat before Rogers, 1236–1259, from Clark (M5)', () => {
 		expect(run(1, 'XAG', 1236, 'X-XWT', 1236, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 		expect(run(1, 'XAG', 1240, 'X-XWT', 1240, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		near(G_PER_HL(1259), 0.0172835 * 12 * 1.0706 * 100, 5e-3);
-		expect(run(1, 'XAG', 1235, 'X-XWT', 1235, 'cti').ok).toBe(false);
+		// Clark's 1236 (harvest 1235) and before come from his own file (no licence stated; cited as
+		// facts): 0.37845 s. a bushel at Allen–Unger's 1.3506 g a penny, ×12 ×1.0706 ×100 / 35.239.
+		expect(run(1, 'XAG', 1235, 'X-XWT', 1235, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		near(G_PER_HL(1235), ((0.3784544 * 1.3505869) / 35.239) * 12 * 1.0706 * 100, 5e-3);
+		expect(run(1, 'XAG', 1207, 'X-XWT', 1207, 'cti').ok).toBe(false);
 	});
 
 	it('averages within a few per cent of Rogers’s first decade', () => {
@@ -2450,13 +2457,12 @@ describe('golden: Byzantine wheat in the hyperpyron, 1161–1227 (M5)', () => {
 		expect(r.ok && r.tier).toBe('D');
 	});
 
-	it('joins them (E), and has nothing for 1093–1160 or 1228–1235', () => {
-		const r = run(1, 'X-XBH', 1200, 'X-XWT', 1200, 'cti');
-		expect(r.ok && r.tier).toBe('E');
-		expect(amount(r)).toBeGreaterThan(3 * MODIOS_HL);
-		expect(amount(r)).toBeLessThan(Math.sqrt(7 * 8) * MODIOS_HL);
+	it('is not joined across England’s points of 1208–1226, and has nothing for 1093–1160', () => {
+		// England's prices in silver fall between 1170 and 1227, so the two are not joined.
+		expect(run(1, 'X-XBH', 1200, 'X-XWT', 1200, 'cti').ok).toBe(false);
 		expect(run(1, 'X-XBH', 1150, 'X-XWT', 1150, 'cti').ok).toBe(false);
-		expect(run(1, 'X-XBH', 1230, 'X-XWT', 1230, 'cti').ok).toBe(false);
+		// 1230 is England's price, reached from the hyperpyron through gold.
+		expect(run(1, 'X-XBH', 1230, 'X-XWT', 1230, 'cti').ok).toBe(true);
 	});
 });
 

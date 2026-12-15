@@ -187,6 +187,12 @@ export const CONTEXT: Record<
 		context:
 			'The price of wheat in England in the harvest years 1236–1259, before Thorold Rogers’s prices begin: Gregory Clark’s series in Allen and Unger’s open database, in grams of silver a litre. The database reads his shillings a bushel as pence, so its figures are taken twelve times over; his years end at Michaelmas, so each is placed a year earlier, as Rogers’s are; and they are raised about 7% to Rogers’s level, which they join in 1260. Years without a price between them are joined (E).'
 	},
+	'gpih-clark-wheat': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'The price of wheat in England in the harvest years 1208–1235: Gregory Clark’s shillings a bushel from his own file (no licence stated; cited as facts), at the 1.35 g of silver a penny that Allen and Unger use for his later years, placed a year earlier and raised about 7% as his 1236–1259 prices are. Years without a price between them are joined (E).'
+	},
 	'ers-wheat': {
 		group: 'prices',
 		tier: 'C',

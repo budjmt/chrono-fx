@@ -2559,10 +2559,15 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
-- **Gap:** `X-XWT` gives no result for 675–793, 795–799, 1071–1160, 1228–1235, 394–74 BCE, 70 BCE – 1 CE and
+- **Gap:** `X-XWT` gives no result for 675–793, 795–799, 1071–1160, 1162–1169, 1171–1207, 1228–1229, 394–74 BCE, 70 BCE – 1 CE and
   1069–416 BCE. A second late-Republican point within a century of 72 BCE, in denarii, would join Cicero's (E).
-- **Question:** (1) Clark's GPIH file has wheat for 1209–1235: under what licence, and can it be cited (the `.xls`
-  needs a reader; Allen–Unger's copy starts at his 1237)? (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
+- **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
+  years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval
+  grain market prints only figures; the user chose to cite the prices as facts. The file's values equal Allen–Unger's
+  where they overlap (1237–1262). Cost: the hyperpyron's join of 1171–1207 (E) and 1228–1229 is lost, as England's
+  points in silver now fall between the hyperpyron's.
+- **Question:** (1) An interpolation that joins a hub's own points across another hub's (so 1171–1207 joins
+  again), if it can be defined safely. (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
   and Miletos 1073, which R-050 left unconverted until their documents are checked: are they sound? (3) An open
   source for Hellenistic or Ptolemaic wheat in drachmas an artaba, 394 BCE – 1 CE.
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.

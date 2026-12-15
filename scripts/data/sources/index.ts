@@ -473,6 +473,24 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'gpih-clark-wheat': {
+		id: 'gpih-clark-wheat',
+		name: 'Gregory Clark, England prices and wages since the 13th century (GPIH file): wheat in England 1208–1235',
+		url: 'https://gpih.ucdavis.edu/files/England_1209-1914_(Clark).xls',
+		license:
+			'No licence stated (GPIH and Clark’s data page, checked 2026-12-14); the yearly prices are cited as facts',
+		ref: {
+			type: 'dataset',
+			author: 'Clark, G.',
+			date: '2006',
+			title: 'England, prices and wages since 13th century',
+			detail:
+				'Main data sheet, series 75, “Wheat s/bu”, 1209–1236; reformatted by P. H. Lindert, 10 April 2006',
+			publisher: 'Global Price and Income History Group, UC Davis',
+			url: 'https://gpih.ucdavis.edu/Datafilelist.htm',
+			retrieved: '2026-12-14'
+		}
+	},
 	'allen-unger-prices': {
 		id: 'allen-unger-prices',
 		name: 'Allen–Unger Global Commodity Prices database (DANS edition): English prices 1209–1498, as an index',

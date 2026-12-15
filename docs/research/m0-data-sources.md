@@ -1417,6 +1417,16 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 `egyptWheat`). Coverage now (anchors join only within a hub and 100 years): 1550–1070 BCE, 415–395 BCE, 1–674 CE,
 794, 800–1070, 1161–1227 and from 1236.
 
+- **Clark's wheat, 1208–1235 (2026-12-14, R-088, the user's decision):** Gregory Clark, "England prices and wages
+  since 13th century" (GPIH, reformatted by P. H. Lindert, 10 April 2006), main data sheet, series 75, "Wheat s/bu",
+  his years 1209–1236 (20 prices). No licence is stated: not on GPIH's pages, not on Clark's data page
+  (faculty.econ.ucdavis.edu/faculty/gclark/data.html), and his working paper "Markets and Economic Growth: The Grain
+  Market of Medieval England" prints only figures. The user chose to cite the yearly prices as facts. Read with a
+  BIFF reader written for the purpose (no package installed); where the file and Allen–Unger overlap (1237–1262) every
+  value is the same. Allen–Unger count 1.3506 g of silver a penny for all of Clark's English years to 1262 (their
+  standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
+  1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
+  so their E join (1171–1226) is lost except 1227 itself.
 - **Wheat in Sicily, 73–71 BCE (2026-12-14, R-088):** Cicero, _Against Verres_ 2.3.189, in Yonge's translation
   (1851, public domain, Internet Archive's text, p. 380): "when a modius of wheat in Sicily cost two sesterces, as his
   letter which was sent to you declares, or at most, three", while "the senate had valued that corn at four sesterces

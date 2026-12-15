@@ -727,6 +727,41 @@ export const CLARK_WHEAT_CITE = read(
 	'https://gpih.ucdavis.edu/files/England_1209-1914_(Clark).xls',
 	'Wheat s/bu'
 );
+/**
+ * Clark's wheat in shillings a bushel for his years 1209–1236, before Allen–Unger's copy starts
+ * (1237), from the GPIH file's "main data sheet", column 75 ("Wheat s/bu"), as it gives them. The file
+ * states no licence; these are cited as facts. Where the two overlap (1237–1262) the file's values
+ * are Allen–Unger's to the last digit.
+ */
+const CLARK_EARLY_WHEAT: [Year, number][] = [
+	[1209, 0.2850402738620162],
+	[1211, 0.35510871501822305],
+	[1212, 0.28209527883469077],
+	[1214, 0.24180866721057842],
+	[1216, 0.3028512564226733],
+	[1217, 0.46055536757913057],
+	[1218, 0.5194178587608532],
+	[1219, 0.524496147165798],
+	[1220, 0.38720868370756123],
+	[1221, 0.5412654814679224],
+	[1223, 0.22233707408625314],
+	[1224, 0.2868591079286227],
+	[1225, 0.6120633450144466],
+	[1226, 0.5048733885415623],
+	[1227, 0.5818827588022437],
+	[1231, 0.4570836346246183],
+	[1232, 0.42912415475493815],
+	[1233, 0.38364313405308215],
+	[1235, 0.3823845134594328],
+	[1236, 0.3784544348266296]
+];
+/**
+ * The silver Allen–Unger count in a penny for Clark's English prices of 1237–1262 (their
+ * standardised grams a litre over his value, times 35.239 litres a bushel; derived), used for his
+ * earlier years too.
+ */
+const AU_PENNY_GRAMS = 1.3505868544600905;
+const BUSHEL_LITRES = 35.239;
 /** Clark's years before Rogers's first (1260), as Rogers's years (one earlier; see clarkWheat). */
 const CLARK_WHEAT_LAST: Year = 1259;
 
@@ -742,6 +777,12 @@ export async function clarkWheat(): Promise<AncientAnchor[]> {
 	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
 	const clark = new Map<Year, number>();
 	const rogers = new Map<Year, number>();
+	// Clark's earlier years, from his file, on Allen–Unger's terms (grams a litre, before the ×12).
+	const early = new Set<Year>();
+	for (const [year, shillings] of CLARK_EARLY_WHEAT) {
+		clark.set(year - 1, ((shillings * AU_PENNY_GRAMS) / BUSHEL_LITRES) * 12);
+		early.add(year - 1);
+	}
 	for (const r of parseCsv(text)) {
 		if (r.Commodity !== 'Wheat') continue;
 		if (r['Standard Currency'] !== 'Silver' || r['Standard Measure'] !== 'Litre') continue;
@@ -772,8 +813,8 @@ export async function clarkWheat(): Promise<AncientAnchor[]> {
 			span: 0,
 			value: TROY_OUNCE / gramsPerHl,
 			tier: 'C' as Tier,
-			source: 'allen-unger-clark-wheat',
-			note: `Wheat in England, harvest year ${year}: ${gramsPerHl.toFixed(1)} g of silver a hectolitre, from Gregory Clark’s series in Allen and Unger’s Global Commodity Prices (his year ${year + 1}, which runs with Rogers’s harvest year ${year}), its shillings a bushel read as shillings and raised ${Math.round((raise - 1) * 100)}% to Thorold Rogers’s level, which it joins in 1260. ${citeText(CLARK_WHEAT_CITE)} England’s prices stand for Europe’s.`
+			source: early.has(year) ? 'gpih-clark-wheat' : 'allen-unger-clark-wheat',
+			note: `Wheat in England, harvest year ${year}: ${gramsPerHl.toFixed(1)} g of silver a hectolitre, from Gregory Clark’s series ${early.has(year) ? 'in his file for the Global Price and Income History Group, at Allen and Unger’s 1.35 g of silver a penny' : 'in Allen and Unger’s Global Commodity Prices'} (his year ${year + 1}, which runs with Rogers’s harvest year ${year}), its shillings a bushel read as shillings and raised ${Math.round((raise - 1) * 100)}% to Thorold Rogers’s level, which it joins in 1260. ${citeText(CLARK_WHEAT_CITE)} England’s prices stand for Europe’s.`
 		};
 	});
 }
