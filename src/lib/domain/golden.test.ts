@@ -1811,7 +1811,15 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(silver(-1300)) * OZ, 91 / 100, 1e-5);
 		expect(silver(-1300)).toMatchObject({ tier: 'D' });
 		near(amount(silver(-1080)) * OZ, 91 / 60, 1e-5);
-		expect(silver(-1550).ok).toBe(false);
+		near(amount(silver(-1800)) * OZ, 28 / 100, 1e-5); // the Middle Kingdom's deben, E
+		expect(silver(-1800)).toMatchObject({ tier: 'E' });
+		near(amount(silver(-2650)) * OZ, 28 / 100, 1e-5); // the Old Kingdom's, E
+		expect(silver(-2700).ok).toBe(false);
+		// The gold deben, 13.6 g, at Egypt's 2 to 3.33 of silver to gold, E.
+		const gold = run(1, 'X-EGG', -2000, 'XAG', -2000, 'cti');
+		near(amount(gold) * OZ, 13.6 * Math.sqrt(2 * 3.33), 1e-5);
+		expect(gold).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-EGG', -1549, 'XAG', -1549, 'cti').ok).toBe(false);
 		expect(silver(-1068).ok).toBe(false);
 		// About a tenth of a shekel, so about 3 days of work at Babylon's 30 days a shekel.
 		near(amount(run(1, 'X-EGB', -1300, 'X-XBS', -1300, 'cti')), 0.91 / 8.4, 1e-5);
@@ -2220,7 +2228,11 @@ describe('golden: barley in Babylon (M5)', () => {
 		expect(barley(-202)).toMatchObject({ ok: true, tier: 'B' });
 		expect(barley(-571)).toMatchObject({ ok: true, tier: 'C' });
 		expect(barley(-200)).toMatchObject({ ok: true, tier: 'E' });
-		expect(barley(-1000).ok).toBe(false);
+		// Before the diaries, the Ur III norm: 300 litres a shekel of 8.33 g, E (D under Ur III).
+		expect(barley(-1000)).toMatchObject({ ok: true, tier: 'E' });
+		near(amount(barley(-1000)), (OZ * OZ * 3) / 8.33, 1e-4); // OZ troy ounces of silver
+		expect(barley(-2050)).toMatchObject({ ok: true, tier: 'D' });
+		expect(barley(-2600).ok).toBe(false);
 	});
 
 	it('goes to today in barley, from the shekel and the drachma', () => {
@@ -2895,6 +2907,11 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		near(amount(run(1, 'X-XBS', -520, 'X-XWG', -520, 'cti')), 24, 1e-5); // Persepolis, E
 		near(amount(run(1, 'X-XBS', -2050, 'X-XWG', -2050, 'cti')), Math.sqrt(60 * 90), 1e-3); // Ur III
 		near(amount(run(1, 'X-XBS', -2500, 'X-XWG', -2500, 'cti')), Math.sqrt(60 * 90), 1e-3); // Fara, E
+		// Before silver money, a day's ration of barley: about 100 days a hectolitre, E.
+		near(amount(run(1, 'X-XBL', -3000, 'X-XWG', -3000, 'cti')), 100 / Math.sqrt(0.78 * 1.21), 1e-3);
+		expect(run(1, 'X-XBL', -3299, 'USD', 2020, 'labour').ok).toBe(true);
+		// Barley in silver at the Ur III norm: 300 litres a shekel of 8.33 g (the catalog's is 8.4 g).
+		near(amount(run(1, 'X-XBL', -2050, 'X-XBS', -2050, 'cti')), 8.33 / 8.4 / 3, 1e-5);
 		expect(run(1, 'X-XBS', -2599, 'USD', 2020, 'labour').ok).toBe(true);
 		expect(run(1, 'X-XBS', -2600, 'USD', 2020, 'labour').ok).toBe(false);
 		near(amount(run(1, 'X-XBS', -1950, 'X-XWG', -1950, 'cti')), 30, 1e-5); // Eshnunna, E

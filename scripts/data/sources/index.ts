@@ -1047,6 +1047,53 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'englund-2011': {
+		id: 'englund-2011',
+		name: 'Englund (2011), accounting in proto-cuneiform (the archaic daily ration; silver as money by about 2600 BCE)',
+		url: 'https://cdli.earth/files-up/publications/englund2011a.pdf',
+		license:
+			'© Oxford University Press; author’s copy on CDLI; figures cited as facts, with short quotes',
+		ref: {
+			type: 'chapter',
+			author: 'Englund, R. K.',
+			date: '2011',
+			title: 'Accounting in proto-cuneiform',
+			container: 'The Oxford Handbook of Cuneiform Culture',
+			publisher: 'Oxford University Press',
+			url: 'https://cdli.earth/files-up/publications/englund2011a.pdf'
+		}
+	},
+	'englund-2012': {
+		id: 'englund-2012',
+		name: 'Englund (2012), equivalency values of the Ur III period (a shekel of silver for 300 litres of barley)',
+		url: 'https://cdli.earth/files-up/publications/englund2012a.pdf',
+		license:
+			'© Cotsen Institute of Archaeology; author’s copy on CDLI; figures cited as facts, with short quotes',
+		ref: {
+			type: 'chapter',
+			author: 'Englund, R. K.',
+			date: '2012',
+			title: 'Equivalency values and the command economy of the Ur III period in Mesopotamia',
+			container: 'The Construction of Value in the Ancient World',
+			publisher: 'Cotsen Institute of Archaeology Press',
+			url: 'https://cdli.earth/files-up/publications/englund2012a.pdf'
+		}
+	},
+	'ross-2023': {
+		id: 'ross-2023',
+		name: 'Ross & Bettenay (2023), gold and silver: relative values in the ancient past',
+		url: 'https://doi.org/10.1017/S0959774323000355',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'article',
+			author: 'Ross, J. & Bettenay, L.',
+			date: '2023',
+			title: 'Gold and silver: relative values in the ancient past',
+			container: 'Cambridge Archaeological Journal',
+			volume: '34(3)',
+			url: 'https://doi.org/10.1017/S0959774323000355'
+		}
+	},
 	'rademakers-2024': {
 		id: 'rademakers-2024',
 		name: 'Rademakers, Odler & Auenmüller (2024), copper-based metallurgy in Egypt (the copper deben and its value in silver)',

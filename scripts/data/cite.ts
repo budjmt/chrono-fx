@@ -1321,6 +1321,20 @@ export const BOOKS = {
 		file: '.cache/books/englund-2011.pdf',
 		offset: -31
 	},
+	'englund-2012': {
+		citation:
+			'Englund, R. K. (2012). Equivalency values and the command economy of the Ur III period in Mesopotamia. In J. K. Papadopoulos & G. Urton (eds), The Construction of Value in the Ancient World, pp. 427–458. Los Angeles: Cotsen Institute of Archaeology Press',
+		url: 'https://cdli.earth/files-up/publications/englund2012a.pdf',
+		file: '.cache/books/englund-2012.pdf',
+		offset: -426
+	},
+	'ross-2023': {
+		citation:
+			'Ross, J. & Bettenay, L. (2023). Gold and silver: relative values in the ancient past. Cambridge Archaeological Journal 34(3), 403–420 (CC BY 4.0)',
+		url: 'https://doi.org/10.1017/S0959774323000355',
+		file: '.cache/books/ross-2023.pdf',
+		offset: -402
+	},
 	'gelb-1991': {
 		citation:
 			'Gelb, I. J., Steinkeller, P. & Whiting, R. M. (1991). Earliest Land Tenure Systems in the Near East: Ancient Kudurrus (Oriental Institute Publications 104). Chicago: The Oriental Institute',

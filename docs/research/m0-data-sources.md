@@ -1224,12 +1224,38 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   2600–2101 BCE carry Ur III's 60–90 days a shekel back, E. Not further: Englund, p. 33, finds "no clear evidence in
   the archaic texts of the use of weights, nor any evidence that silver was in any way used in early households" in
   the manner of later centuries, so before about 2600 BCE there is no silver money to convert.
+- **Barley before Babylon's prices, and a ration before silver (2026-12-14):** `X-XBL` gains a silver price from
+  2600 BCE: the Ur III norm, "A shekel of silver (ca. 8.33 g) fetched 300 liters of barley" (Englund, "Equivalency
+  values and the command economy of the Ur III period", 2012, p. 427, author's copy on CDLI), 2.78 g a hectolitre
+  (derived): D under Ur III (2100–2004 BCE), E for 2600–2101 and 2003–583 BCE, as Gelb et al. (p. 100: "the standard
+  ratio of barley to silver in this period is 1 bushel of barley = 1 shekel of silver") and the law codes' shekel or
+  gur a month (Farber, p. 202) keep it. Before silver was money, 3300–2601 BCE, a day of work is a labourer's daily
+  ration of barley, `X-XWG` with hub `X-XBL`: Englund 2011, p. 45, reads the bevelled-rim bowl as "a standardized daily
+  ration" and N1 as "one month-ration for one labourer"; "Most BRBs hold 0.78–1.21 litres" (Wikipedia, "Bevelled rim
+  bowl"), so 83–128 days a hectolitre, about 100, E. A ration, not a wage: Ur III's hired men had 3 to 5 times as
+  much, so the series steps at 2600 BCE. "In days of work" now reaches 3300 BCE, through barley only.
+- **The older debens (2026-12-14):** `X-EGB` from 2700 BCE (the Old Kingdom, Wikipedia "c. 2700"): "copper deben,
+  with a value of c. 28 grams, has been identified for the Middle Kingdom" (Rademakers et al., p. 29), and a Second
+  Dynasty weight from Buto gives "a unit of 29 grams" (Wikipedia, "Deben (unit)"); 28 g (27–29) at the New Kingdom's
+  1:100 carried back, E: the same page says "There is no earlier evidence that would enable us to compare the relative
+  value of copper to either silver or gold." New, `X-EGG`, the gold deben of about 13.6 g ("Stone weights from the Old
+  Kingdom have been found, weighing about 13.6 g", Wikipedia), 2700–1551 BCE, in silver at Egypt's gold:silver ratios
+  before 1100 BCE: Ross and Bettenay, "Gold and Silver: Relative Values in the Ancient Past", _Cambridge Archaeological
+  Journal_ 2023 (CC BY 4.0), p. 411, "exceptionally low values for Egypt across almost 2000 years (maximum 3.3)", and p.
+  414, "a local peak GSR value of 3.33"; Haring's 2 for the New Kingdom as the low end. 2 to 3.33, geometric mean 2.58,
+  about 35 g of silver, E. Haring's note that earlier lists put silver before gold, which may mean it was dearer, is
+  in the note. Ross and Bettenay, p. 406, also date silver's role "as a dominant measure of value (together with grain)
+  from about 2600 BCE", cited for the shekel's start. Nothing earlier: Gelb et al., p. 31, find that the earliest
+  kudurrus (Uruk III to Early Dynastic I–II, before about 2600 BCE) have no terms for buying, selling or price and,
+  "with one or possibly two exceptions, these texts do not record any numerals and signs for commodities (such as
+  silver, barley, oil, wool, etc.)". One exception, the Blau Plaque (ED I–II), lists "2 KUG.NA", possibly two minas of
+  silver among a dozen goods, in a text Gelb doubts is a sale. The shekel starts at 2600 BCE.
 - **The deben, `X-EGB` (2026-12-14):** the New Kingdom's copper deben, 1550–1070 BCE: about 91 g (Wikipedia, "Ancient
   Egypt"; 90–95 g in Rademakers, Odler and Auenmüller, "Copper-based metallurgy", _UCLA Encyclopedia of Egyptology_
   2024, CC BY, p. 29). Valued in silver at 1:100, "averaged" from texts (Rademakers, p. 29; Haring, "Economy", _UEE_
   2009, p. 8), and 1:60 "towards the end of the 20th Dynasty" (Haring), taken from 1100 BCE as neither gives a year: D.
   Both UEE entries were read in the user's browser (eScholarship refuses scripted downloads), so their quotes are
-  `read()` citations, not checked by `data:citations`. The earlier debens (13.6 g gold, 27–29 g copper) are not added:
+  `read()` citations, not checked by `data:citations`. The earlier debens (13.6 g gold, 27–29 g copper) were not added at first (the copper one was later, above):
   Rademakers, p. 29: "There is no earlier evidence that would enable us to compare the relative value of copper to
   either silver or gold." Days of work for the deben come through silver from Babylonia's wages; Egyptian wages are
   R-087.

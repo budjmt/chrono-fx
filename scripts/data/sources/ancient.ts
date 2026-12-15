@@ -555,10 +555,34 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'africa',
-		// A weight of copper used to value goods, not a coin: the New Kingdom's deben of about 91 g,
-		// 1550–1070 BCE.
-		validFrom: -1549,
+		// A weight of copper used to value goods, not a coin: the Old and Middle Kingdoms' deben of
+		// about 28 g from about 2700 BCE, the New Kingdom's of about 91 g, 1550–1070 BCE.
+		validFrom: -2699,
 		validTo: -1069,
+		kind: 'other',
+		metal: 'XAG',
+		wiki: 'Deben (unit)'
+	},
+	{
+		id: 'X-EGG',
+		name: 'Egyptian deben (of gold)',
+		aliases: [
+			'gold deben',
+			'deben',
+			'dbn',
+			'Old Kingdom',
+			'Middle Kingdom',
+			'pharaoh',
+			'ancient Egypt',
+			'Egypt'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// A weight of gold of about 13.6 g used to value goods, Old Kingdom to Second Intermediate
+		// Period (about 2700–1550 BCE), valued here in silver.
+		validFrom: -2699,
+		validTo: -1550,
 		kind: 'other',
 		metal: 'XAG',
 		wiki: 'Deben (unit)'
@@ -1467,6 +1491,46 @@ export async function barleyRatios(): Promise<BullionRatio[]> {
  */
 export const BABYLON_URL = 'https://dataverse.nl/api/access/datafile/573029';
 const DIARIES_FROM: Year = -384;
+/**
+ * Barley in silver before Babylon's prices (582 BCE): the Ur III norm, a shekel of about 8.33 g of
+ * silver for 300 litres (Englund 2012), D for Ur III; carried from the Fara sales (2600 BCE) to
+ * 583 BCE, E, as the shekel-or-gur norm of the law codes keeps it (Farber, p. 202).
+ */
+const BARLEY_NORM_CITES = [
+	book('englund-2012', 427, 'A shekel of silver (ca. 8.33 g) fetched 300 liters of barley'),
+	book(
+		'gelb-1991',
+		100,
+		'the standard ratio of barley to silver in this period is 1 bushel of barley = 1 shekel of silver'
+	),
+	book(
+		'farber-2021',
+		202,
+		'one shekel silver or 1 gur barley per month (based on the Hammu-rabi and Ešnunna law codes)'
+	)
+];
+/** Grams of silver a hectolitre at 300 litres the shekel of 8.33 g. */
+const NORM_GRAMS = (8.33 * 100) / 300;
+export function barleyNorm(): AncientAnchor[] {
+	const at = (from: Year, to: Year, tier: Tier, when: string): AncientAnchor => ({
+		year: (from + to) / 2,
+		span: (to - from) / 2,
+		value: TROY_OUNCE / NORM_GRAMS,
+		tier,
+		source: 'englund-2012',
+		note: `Barley ${when}: the Ur III norm, a shekel of silver (about 8.33 g) for 300 litres, so ${NORM_GRAMS.toFixed(2)} g a hectolitre (derived). ${BARLEY_NORM_CITES.map(citeText).join(' ')}`
+	});
+	return [
+		at(-2599, -2100, 'E', '2600–2101 BCE, before Ur III, at its norm'),
+		at(-2099, -2003, 'D', 'under Ur III, 2100–2004 BCE'),
+		at(
+			-2002,
+			-582,
+			'E',
+			'2003–583 BCE, before Babylon’s recorded prices, at Ur III’s norm, as the law codes’ shekel-or-gur keeps it'
+		)
+	];
+}
 export async function babylonBarley(): Promise<AncientAnchor[]> {
 	const rows = readSheets(await cached('babylon-prices.xlsx', BABYLON_URL), 1)[0]!;
 	const byYear = new Map<Year, number[]>();
@@ -3150,6 +3214,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			hub: 'XAG',
 			reach: REACH,
 			anchors: [
+				archaicRation(),
 				earlyDynasticWage(),
 				ur3Wage(),
 				eshnunnaWage(),
@@ -3184,7 +3249,12 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				...awbWages()
 			]
 		},
-		{ id: 'X-XBL', hub: 'XAG', reach: REACH, anchors: await babylonBarley() }
+		{
+			id: 'X-XBL',
+			hub: 'XAG',
+			reach: REACH,
+			anchors: [...barleyNorm(), ...(await babylonBarley())]
+		}
 	];
 }
 
@@ -5558,6 +5628,16 @@ const SHEKEL_FROM_CITES = [
 		'englund-2011',
 		33,
 		'we have no clear evidence in the archaic texts of the use of weights, nor any evidence that silver was in any way used in early households'
+	),
+	book(
+		'gelb-1991',
+		31,
+		'with one or possibly two exceptions, these texts do not record any numerals and signs for commodities (such as silver, barley, oil, wool, etc.'
+	),
+	book(
+		'ross-2023',
+		406,
+		'favoured its role as a dominant measure of value (together with grain) from about 2600 BCE until coinage'
 	)
 ];
 const SHEKEL_STANDARDS: Standard[] = [
@@ -5598,7 +5678,68 @@ const HARING = (quote: string) =>
 		quote
 	);
 const DEBEN_COPPER = 91;
+const OLD_KINGDOM = wiki('Old Kingdom of Egypt', 'the Old Kingdom is the period spanning c. 2700');
+/**
+ * The gold deben of about 13.6 g, Old Kingdom to Second Intermediate Period, in silver: Egypt's
+ * gold was cheap before 1100 BCE, at most 3.33 of silver (Ross & Bettenay 2023), 2 in the New
+ * Kingdom (Haring). E: the ratios are few, and Haring reads the earliest lists as putting silver first.
+ */
+const GOLD_DEBEN = 13.6;
+const GOLD_DEBEN_STANDARDS: Standard[] = [
+	{
+		years: [-2699, -1550],
+		grams: GOLD_DEBEN * Math.sqrt(2 * 3.33),
+		low: GOLD_DEBEN * 2,
+		high: GOLD_DEBEN * 3.33,
+		tier: 'E',
+		how: `A deben of about ${GOLD_DEBEN} g of gold, at 2 to 3.33 of silver to 1 of gold (Egypt’s ratios before 1100 BCE; their geometric mean, 2.58): about ${(GOLD_DEBEN * Math.sqrt(2 * 3.33)).toFixed(0)} g of silver (derived). Haring notes that the earliest texts list silver before gold, which may mean silver was then dearer.`,
+		cites: [
+			wiki(
+				'Deben (unit)',
+				'Stone weights from the Old Kingdom have been found, weighing about 13.6 g'
+			),
+			OLD_KINGDOM,
+			book(
+				'ross-2023',
+				411,
+				'Most striking are exceptionally low values for Egypt across almost 2000 years (maximum 3.3)'
+			),
+			book('ross-2023', 414, [
+				'Prior to 1100 BCE, we propose that gold sourced from Egypt (Nubia) was the dominant',
+				'with a local peak GSR value of 3.33'
+			]),
+			HARING('One unit of gold equaled two of silver.'),
+			HARING(
+				'It is assumed that before the late Middle Kingdom silver was more valuable than gold, because whenever earlier texts mention both metals, silver is mentioned first'
+			)
+		],
+		source: 'ross-2023'
+	}
+];
 const DEBEN_STANDARDS: Standard[] = [
+	{
+		years: [-2699, -1550],
+		grams: 28 / 100,
+		low: 27 / 100,
+		high: 29 / 100,
+		tier: 'E',
+		how: 'The copper deben before the New Kingdom, about 28 g (27–29 g; a weight from Buto of the Second Dynasty, before 2700 BCE, gives 29 g), at the New Kingdom’s 100 of copper to 1 of silver: 0.28 g of silver (derived). No earlier ratio survives, so the later one is carried back.',
+		cites: [
+			wiki('Deben (unit)', 'The inscribed value is of 3 deben, representing a unit of 29 grams'),
+			OLD_KINGDOM,
+			RADEMAKERS(
+				'The existence of copper deben, with a value of c. 28 grams, has been identified for the Middle Kingdom (Vercoutter 1977).'
+			),
+			wiki(
+				'Deben (unit)',
+				'From the Middle Kingdom date deben weight units used for particular metals, referred to as copper deben and gold deben, the former being about twice as heavy'
+			),
+			RADEMAKERS(
+				'Based on values mentioned in texts, a ratio of 1:100 can be averaged for the New Kingdom value of a silver unit to a copper unit (Černý 1954; see also Johnsen 2018). There is no earlier evidence that would enable us to compare the relative value of copper to either silver or gold.'
+			)
+		],
+		source: 'rademakers-2024'
+	},
 	{
 		years: [-1549, -1101],
 		grams: DEBEN_COPPER / 100,
@@ -5872,6 +6013,34 @@ const UR3_WAGE_CITES = [
  * 2600–2101 BCE: no silver wage survives from before Ur III, so Ur III's stands in, E. Englund
  * dates silver as a measure of value to the Fara sales of about 2600 BCE.
  */
+/**
+ * 3300–2601 BCE, before silver money: a day's ration of barley, the bevelled-rim bowl's measure.
+ * Englund (2011) reads the bowl's sign as the standard daily ration and N1 as a labourer's month
+ * ration; most bowls hold 0.78–1.21 litres (Wikipedia). E: a ration, below a hired wage.
+ */
+const RATION_CITES = [
+	book('englund-2011', 45, [
+		'pictographic representation of the bevelled',
+		'rim bowl, a clay bowl with a capacity equal to a standardized daily ration in Mesopotamia'
+	]),
+	book(
+		'englund-2011',
+		45,
+		'It therefore seems reasonable to assume that the numerical sign N 1 represents one month-ration for one labourer in the archaic period.'
+	),
+	wiki('Bevelled rim bowl', 'Most BRBs hold 0.78–1.21 litres.')
+];
+const archaicRation = (): AncientAnchor => ({
+	year: (-3299 + -2600) / 2,
+	span: (-2600 - -3299) / 2,
+	value: 100 / Math.sqrt(0.78 * 1.21),
+	low: 100 / 1.21,
+	high: 100 / 0.78,
+	tier: 'E',
+	source: 'englund-2011',
+	note: `3300–2601 BCE, before silver was money: a labourer’s daily ration of barley, the measure of a bevelled-rim bowl (0.78–1.21 litres), so about 100 days a hectolitre. A ration, not a wage: Ur III’s hired men had 3 to 5 times as much. ${RATION_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XBL'
+});
 const earlyDynasticWage = (): AncientAnchor => ({
 	year: (-2599 + -2100) / 2,
 	span: (-2100 - -2599) / 2,
@@ -7351,6 +7520,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XAR', hub: 'XAG', reach: REACH, anchors: anchorsOf(DRACHMA_STANDARDS) },
 	{ id: 'X-XBS', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
 	{ id: 'X-EGB', hub: 'XAG', reach: REACH, anchors: anchorsOf(DEBEN_STANDARDS) },
+	{ id: 'X-EGG', hub: 'XAG', reach: REACH, anchors: anchorsOf(GOLD_DEBEN_STANDARDS) },
 	{ id: 'X-XVD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
 	{ id: 'X-JPR', hub: 'XAU', reach: REACH, anchors: anchorsOf(RYO_STANDARDS) },
 	{ id: 'X-JPM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MONME_STANDARDS) },
@@ -7536,6 +7706,7 @@ export const ANCIENT_CITES = [
 		...MUSCOVY_EARLY,
 		...CACAO_STANDARDS,
 		...DEBEN_STANDARDS,
+		...GOLD_DEBEN_STANDARDS,
 		...WAMPUM_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
@@ -7551,6 +7722,8 @@ export const ANCIENT_CITES = [
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
+	...BARLEY_NORM_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 2600–583 BCE (Ur III norm)', cite })),
+	...RATION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 3300–2601 BCE (ration)', cite })),
 	...SHEKEL_FROM_CITES.map((cite) => ({ label: 'ANCIENT X-XBS from 2600 BCE (Fara)', cite })),
 	...UR3_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2100–2004 BCE (Ur III)', cite })),
 	...ESHNUNNA_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2003–1850 BCE (Eshnunna)', cite })),

@@ -667,11 +667,29 @@ export const CONTEXT: Record<
 		context:
 			'Today’s day of unskilled work: eight hours at the UK’s national minimum wage for adults, the rate in force on 1 July of each year from 2010 (£5.80 an hour) to 2026 (£12.71). Used by the “in days of work” method, for money of 2009 or earlier.'
 	},
+	'englund-2011': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Before silver was money, 3300–2601 BCE: a labourer’s daily ration of barley, the measure of a bevelled-rim bowl (0.78–1.21 litres), so about 100 days of work a hectolitre. A ration rather than a wage, so rated E.'
+	},
+	'englund-2012': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Barley’s price in silver before Babylon’s recorded prices: the Ur III norm, a shekel of about 8.33 g for 300 litres (D under Ur III, 2100–2004 BCE), carried from 2600 to 583 BCE as the law codes’ shekel-or-gur keeps it (E).'
+	},
+	'ross-2023': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'The gold deben of about 13.6 g, about 2700–1550 BCE, valued in silver at Egypt’s low gold:silver ratios before 1100 BCE, 2 to 3.33 (about 35 g of silver); few ratios survive, so rated E.'
+	},
 	'rademakers-2024': {
 		group: 'fx',
 		tier: 'D',
 		context:
-			'The New Kingdom’s copper deben, about 91 g (90–95 g), 1550–1070 BCE, valued in silver at about 100 of copper to 1 of silver, and 60 to 1 towards the end of the 20th Dynasty (Haring 2009): an average of values in texts, so rated D.'
+			'The copper deben: the Old and Middle Kingdoms’ of about 28 g from about 2700 BCE, at the New Kingdom’s ratio carried back (E); the New Kingdom’s, about 91 g (90–95 g), 1550–1070 BCE, valued in silver at about 100 of copper to 1 of silver, and 60 to 1 towards the end of the 20th Dynasty (Haring 2009): an average of values in texts, so rated D.'
 	},
 	'cameron-1948': {
 		group: 'fx',
