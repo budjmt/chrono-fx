@@ -1491,8 +1491,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   changeover in reales, and the Colombian peso of 1837 is not the catalogue's (from 1905).
   Eight more: the yen to the Taiwanese and Korean yen (par), sterling to the British West Indies dollar ($4.80 to the
   pound), and for display only the Portuguese real to the pataca (450 réis), the Mexican peso to the Indochinese
-  piastre (par, 1885), the Ottoman to the Egyptian piastre (1834), the Indian rupee to the Seychellois rupee (face value,
-  1914) and to the East African shilling (2 shillings to the rupee by way of the florin, derived). Still without a
+  piastre (par, 1885), the Ottoman to the Egyptian piastre (1834), the Indian rupee to the Seychellois rupee (face value, 1914) and to the East African shilling (2 shillings to the rupee by way of the florin, derived). Still without a
   predecessor in the catalogue: the Omani rial and Guinean franc (no rate found), the Syrian pound (pegged to the franc,
   but it replaced Egyptian money at no stated rate), the Belgian franc (its 1832 rate is to the Brabant gulden, not the
   Dutch), the kyat (the Burmese rupee is not catalogued), and the CFP, Djibouti and Comorian francs (pegs, not
