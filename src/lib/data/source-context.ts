@@ -318,6 +318,12 @@ export const CONTEXT: Record<
 		context:
 			'The guilder’s first figure: the gulden of 1434, 20 stuivers, at 32.6 g of silver, within 0.6% of the 32.4 g Allen and Unger’s data gives from 1450; the years between are estimated.'
 	},
+	'enwiki-prussian-thaler': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Prussian thaler before its yearly rates (1821): Graumann’s standard of 1750, 14 thalers to the Cologne mark, 16.704 g of silver. The Seven Years’ War’s debased coins, Prussia’s own from 1757 and not announced (German Wikipedia, “Ephraimiten”), leave 1757–1763 without a value.'
+	},
 	'enwiki-zloty': {
 		group: 'fx',
 		tier: 'C',

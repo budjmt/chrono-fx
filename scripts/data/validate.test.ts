@@ -94,5 +94,6 @@ describe('checkContinuity', () => {
 				history
 			)
 		).toEqual(['continuity: no currency converts to today in 1093–1170']);
-	});
+		// Eight full continuity checks over the whole history: about 5 s alone, more under load.
+	}, 30_000);
 });

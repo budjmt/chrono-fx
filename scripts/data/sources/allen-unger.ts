@@ -123,6 +123,14 @@ export const ALBUS_CITES = [
 	])
 ];
 
+/** The gulden of account: 60 kreuzer of 4 pfennigs, 240 pfennigs. */
+export const GULDEN_PFENNIG_CITES = [
+	wiki(
+		'South German gulden',
+		'It was divided into 60 kreuzer, with each kreuzer worth 4 pfennig or 8 heller.'
+	)
+];
+
 /** The złoty of account, 30 grosz, from 1496 into the 19th century. */
 export const ZLOTY_GROSZ_CITES = [
 	wiki(
@@ -610,6 +618,20 @@ const EUROPEAN_UNITS: {
 		factor: 20,
 		describe: (g, y) =>
 			`The Catalan lliura held ${g.toFixed(2)} g of silver, ${y} (20 sous, derived): Feliu, Precios y salarios en la Cataluña moderna (Allen–Unger, Global Commodity Prices, “Cataluna Sueldo”).`
+	},
+	{
+		// R-024, 2026-12-15, by the user's decision: Frankfurt's gulden of account before the
+		// Leipzig standard of 1690, as 240 of Metz's Frankfurt pfennigs (Moatsos's yearly averages,
+		// carried forward; flagged interpolated): D. 12.96 g in 1690 against the standard's 12.992 g.
+		// Its own currency: Augsburg's and Munich's pfennigs differ by 5% to over 50%.
+		id: 'X-DEF',
+		geography: 'Frankfurt',
+		name: 'Frankfurt pfennig',
+		ranges: [[1349, 1689]],
+		factor: 240,
+		tier: 'D',
+		describe: (g, y) =>
+			`Frankfurt’s gulden of account, 240 pfennigs, held ${g.toFixed(2)} g of silver, ${y} (240 times the pfennig’s, derived): Metz, Geld, Währung und Preisentwicklung (1990), as Allen–Unger give it (Global Commodity Prices, “Frankfurt pfennig”: each year’s average of his observations, the last carried forward where there are none). Rated D for the carried-forward years. ${GULDEN_PFENNIG_CITES.map(citeText).join(' ')}`
 	},
 	{
 		// R-024, 2026-12-15: the old Polish złoty of 30 grosz before 1807, from Jacks's grosz

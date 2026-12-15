@@ -1998,6 +1998,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 
 	it('values Navarre’s penny and Pisa’s lira by Allen–Unger’s silver (R-024)', () => {
 		const OZ = 31.1034768;
+		// The Prussian thaler by Graumann's standard, 1750–1820, without the war years 1757–1763.
+		near(amount(run(1, 'X-DET', 1750, 'XAG', 1750, 'cti')) * OZ, 16.704, 1e-4);
+		near(amount(run(1, 'X-DET', 1800, 'XAG', 1800, 'cti')) * OZ, 16.704, 1e-4);
+		expect(run(1, 'X-DET', 1760, 'XAG', 1760, 'cti').ok).toBe(false);
+		// Frankfurt's gulden of account, 240 of Metz's pfennigs, D, to 1689.
+		near(amount(run(1, 'X-DEF', 1349, 'XAG', 1349, 'cti')) * OZ, 0.216 * 240, 1e-3);
+		near(amount(run(1, 'X-DEF', 1689, 'XAG', 1689, 'cti')) * OZ, 0.054 * 240, 1e-3);
+		expect(run(1, 'X-DEF', 1500, 'XAG', 1500, 'cti')).toMatchObject({ tier: 'D' });
 		// Navarre's penny (Hamilton) and Pisa's lira (Malanima), by the same route.
 		const of = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;
 		near(of('X-ESN', 1351), 0.2884, 1e-2);

@@ -2696,6 +2696,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf'
 		}
 	},
+	'enwiki-prussian-thaler': {
+		id: 'enwiki-prussian-thaler',
+		name: 'Wikipedia — Prussian thaler (Graumann’s standard, 1750)',
+		url: 'https://en.wikipedia.org/wiki/Prussian_thaler',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Prussian thaler',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Prussian_thaler',
+			retrieved: '2026-12-15'
+		}
+	},
 	'enwiki-zloty': {
 		id: 'enwiki-zloty',
 		name: 'Wikipedia — Polish złoty (its silver, 1807–1841)',

@@ -25,6 +25,7 @@ import {
 import {
 	ALBUS_CITES,
 	ZLOTY_GROSZ_CITES,
+	GULDEN_PFENNIG_CITES,
 	FLORENTINE_LIRA_CITES,
 	FLORIN_GOLD_CITE,
 	GUILDER_SILVER_CITES,
@@ -146,6 +147,10 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...GUILDER_SILVER_CITES.map((cite, i) => ({ label: `ALLEN-UNGER guilder ${i}`, cite })),
 		...ALBUS_CITES.map((cite, i) => ({ label: `ALLEN-UNGER Cologne albus ${i}`, cite })),
 		...ZLOTY_GROSZ_CITES.map((cite, i) => ({ label: `ALLEN-UNGER złoty grosz ${i}`, cite })),
+		...GULDEN_PFENNIG_CITES.map((cite, i) => ({
+			label: `ALLEN-UNGER Frankfurt gulden ${i}`,
+			cite
+		})),
 		...FLORENTINE_LIRA_CITES.map((cite, i) => ({
 			label: `ALLEN-UNGER Florentine lira ${i}`,
 			cite

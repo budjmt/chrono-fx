@@ -802,6 +802,29 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Republic of Pisa'
 	},
 	{
+		id: 'X-DEF',
+		name: 'Frankfurt gulden of account',
+		aliases: [
+			'Frankfurt gulden',
+			'Rechnungsgulden',
+			'gulden',
+			'pfennig',
+			'kreuzer',
+			'Frankfurt',
+			'Frankfurt am Main'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// 240 of Metz's Frankfurt pfennigs (Allen–Unger), until the South German gulden's Leipzig
+		// standard of 1690 (X-DES).
+		validFrom: 1349,
+		validTo: 1689,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'South German gulden'
+	},
+	{
 		id: 'X-DEA',
 		name: 'Cologne albus',
 		aliases: [
@@ -2690,6 +2713,40 @@ const ZLOTY_STANDARDS: Standard[] = [
 			])
 		],
 		source: 'enwiki-zloty'
+	}
+];
+
+/**
+ * The Prussian thaler by Graumann's standard of 1750, 14 to the Cologne mark, before its yearly
+ * rates (1821). The Seven Years' War's debased coins, Prussia's own from 1757 and not announced,
+ * leave 1757–1763 out; Prussian courant stayed their measure, in tables, until 1820 (R-024).
+ */
+const PRUSSIAN_THALER_CITES = [
+	wiki(
+		'Prussian thaler',
+		'In 1750, Johann Philipp Graumann implemented the Graumannscher Fuß with 14 thalers issued to a Cologne Mark of fine silver, or 16.704 g per thaler.'
+	),
+	doc('dewiki-ephraimiten', [
+		'von Preußen selbst ab 1757 im Feingehalt wesentlich vermindert und dies nicht offiziell bekanntgegeben',
+		'Interessanterweise waren Ephraimiten bis 1820 in Preußen gesetzlich umlauffähig.'
+	])
+];
+const PRUSSIAN_THALER_STANDARDS: Standard[] = [
+	{
+		years: [1750, 1756],
+		grams: 16.704,
+		tier: 'B',
+		how: 'Graumann’s standard of 1750: 14 thalers to the Cologne mark of fine silver, 16.704 g a thaler.',
+		cites: [PRUSSIAN_THALER_CITES[0]!],
+		source: 'enwiki-prussian-thaler'
+	},
+	{
+		years: [1764, 1820],
+		grams: 16.704,
+		tier: 'B',
+		how: 'Graumann’s standard again after the Seven Years’ War, whose debased coins (Prussia’s own from 1757, not announced) are left out for 1757–1763. Prussian courant stayed their measure, in the valuation tables, until they were called in in 1820.',
+		cites: PRUSSIAN_THALER_CITES,
+		source: 'enwiki-prussian-thaler'
 	}
 ];
 
@@ -9535,6 +9592,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-DKC', hub: 'GBP', reach: REACH, anchors: [] },
 	// Before its yearly rates, which start in 1803.
 	{ id: 'X-SER', hub: 'GBP', reach: REACH, anchors: [] },
+	// Before its yearly rates (1821); no reach, so the war years 1757–1763 stay empty.
+	{ id: 'X-DET', hub: 'XAG', reach: 0, anchors: anchorsOf(PRUSSIAN_THALER_STANDARDS) },
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-DEH', hub: 'XAG', reach: REACH, anchors: anchorsOf(BANCO_STANDARDS) },
@@ -9754,6 +9813,7 @@ export const ANCIENT_CITES = [
 		...CASH_STANDARDS,
 		...TAEL_STANDARDS,
 		...ZLOTY_STANDARDS,
+		...PRUSSIAN_THALER_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,
 		...STAVRATON_STANDARDS,

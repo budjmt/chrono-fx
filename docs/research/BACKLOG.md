@@ -1459,6 +1459,18 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (Fragner's 1407–08 in the note), at Bacharach's 3.41 g (C), Qaytbay's 3.37 g for 1468–1496 (C) and at most that to
   1517 (D). Links for reading only: Fatimid dinar to the mithqal in 1171 at par, the mithqal to the ashrafi in 1425
   at 1.05 (Table II). Still open: the Mamluk dirham (no silver standard here).
+- 2026-12-15: the Prussian thaler (`X-DET`) has Graumann's standard of 1750, 16.704 g of silver (English
+  Wikipedia), B, for 1750–1756 and 1764–1820, before its yearly rates from 1821. The Seven Years' War's years,
+  1757–1763, are left empty: Prussia debased its own sixth-thalers from 1757 without announcing it, and the
+  Ephraimite coins stayed legal, valued in courant, until 1820 (German Wikipedia, "Ephraimiten"). No source here
+  gives the war coins' silver year by year.
+- 2026-12-15: Frankfurt's gulden of account (`X-DEF`, 1349–1689, D), by the user's decision a currency of its own:
+  240 of Metz's Frankfurt pfennigs (Allen–Unger, from Moatsos: each year's average, carried forward; flagged
+  interpolated), the gulden being 60 kreuzer of 4 pfennigs (Wikipedia). It gives 12.96 g in 1690 against the Leipzig
+  standard's 12.992 g, and an informational 1:1 link joins it to the South German gulden (`X-DES`) in 1690. The
+  pfennig gives 9.84 g in 1754 against the convention's 9.744 g, but 11.04 g in 1741–1753 against the Carolin
+  rating's 9.9 g. Augsburg's and Munich's pfennigs (Elsas; Jacks) miss 1690 and 1754 by 5% to over 50%, so they aren't
+  the same gulden's.
 - 2026-12-15: the old Polish złoty (`X-PLO`) now has values before 1807, 30 grosz to the złoty (Wikipedia: approved by
   the Sejm in 1496, 30 grosz "until the 19th century"), from Jacks's grosz series via Allen–Unger, C: Poznań's for
   1497–1600 (0.77 g, so 23 g a złoty, falling to 20 g) and Lwów's for 1701–1771 (3.0–2.9 g; the city was Austrian

@@ -1226,6 +1226,11 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Vienna’s pound of 240 pfennigs equals 60 kreuzer, the gulden, in every year of Pribram’s series (Allen–Unger), and holds 11.7 g of silver in 1754, the convention gulden’s. The pound converts by its own silver, not through this link.'
 	}),
+	link('X-DEF', 'X-DES', '1690', 1, 'C', {
+		...WIKI('South German gulden', '2026-12-15'),
+		informational: true,
+		note: 'Frankfurt’s gulden of account went on as the South German gulden of the Leipzig standard: “As of 1690 the Gulden used in Southern Germany and the Austrian Empire adhered to the Leipzig standard”, 12.992 g of silver. Frankfurt’s pfennigs gave 12.96 g. Each converts by its own silver, not through this link.'
+	}),
 	link('X-DKM', 'X-DKC', '1713', 6, 'C', {
 		...WIKI('Danish rigsdaler', '2026-12-14'),
 		informational: true,

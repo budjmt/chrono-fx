@@ -656,6 +656,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://fr.wikipedia.org/w/index.php?title=Livre_tournois&action=render',
 		html: true
 	},
+	// The debased coins of the Seven Years' War, and Prussian courant as their measure to 1820.
+	'dewiki-ephraimiten': {
+		citation: 'Wikipedia (Deutsch), „Ephraimiten“',
+		url: 'https://de.wikipedia.org/wiki/Ephraimiten',
+		text: 'https://de.wikipedia.org/w/index.php?title=Ephraimiten&action=render',
+		html: true
+	},
 	'dewiki-rheinischer-gulden': {
 		citation: 'Wikipedia (Deutsch), „Rheinischer Gulden“',
 		url: 'https://de.wikipedia.org/wiki/Rheinischer_Gulden',
