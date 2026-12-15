@@ -7293,9 +7293,9 @@ const byzantineDatedWheat = (): AncientAnchor[] =>
  * edition (vol. A, doc. 22, Vranousi 1980) dates the order to April 1176, not 1161, and calls the
  * sum two litrai of gold, so the coin is the hyperpyron: 144 coins for 700 modioi, D (a
  * commutation in the provinces). Constantinople, about 1170: a trachy a
- * modios, ⅓ hyperpyron if electrum (the table's), 1 if the hyperpyron. Dyrrachion, 1227: the most
- * the Venetians could pay, ⅐ to ⅛ hyperpyron a modios, D, as Frankfurt's ceiling is. Not used
- * (R-050): 766/767 (60 modioi a nomisma, an exceptional low price) and the crisis prices of the
+ * modios, ⅓ hyperpyron if electrum (the table's), 1 if the hyperpyron. Not used: Dyrrachion, 1227,
+ * the most the Venetians could pay (⅐ to ⅛ hyperpyron a modios), since England is wheat's region
+ * from 1177 (one region per era; R-088, 2026-12-15), so 1226 joins 1230; and (R-050) 766/767 (60 modioi a nomisma, an exceptional low price) and the crisis prices of the
  * 1070s. Miletos 1073 is its own point (miletosWheat).
  */
 const HYPERPYRON_WHEAT_CITES = {
@@ -7317,14 +7317,6 @@ const HYPERPYRON_WHEAT_CITES = {
 			'morrisson-cheynet-2002',
 			830,
 			'The few known prices for the twelfth century are hard to interpret, since the synodikon of Iveron refers to one gold piece (drakhani) for a modios without stipulating which trachy (hyperpyron or electrum coin) was involved'
-		)
-	],
-	1227: [
-		book('morrisson-cheynet-2002', 824, ['1 staio, 25 solidi', '1⁄7–1⁄8 hyperpyron']),
-		book(
-			'morrisson-cheynet-2002',
-			824,
-			'This was the maximum price at which the Venetians were authorized to purchase wheat in Dyrrachion'
 		)
 	]
 } as const;
@@ -7365,13 +7357,6 @@ function hyperpyronWheat(): AncientAnchor[] {
 			[hl(1), hl(3)],
 			'E',
 			`Wheat in Constantinople, about 1170: a trachy a modios of good wheat. If an electrum trachy, as the table takes it, ⅓ hyperpyron a modios, ${hl(3).toFixed(2)} hectolitres to the hyperpyron; if a hyperpyron, ${hl(1).toFixed(2)}. Twelfth-century prices are hard to read.`
-		),
-		point(
-			1227,
-			Math.sqrt(hl(7) * hl(8)),
-			[hl(7), hl(8)],
-			'D',
-			`Wheat at Dyrrachion, 1227: at most 25 Venetian solidi a staio, the ceiling on the Venetians’ purchases there; ⅐ to ⅛ hyperpyron a modios, ${hl(7).toFixed(2)} to ${hl(8).toFixed(2)} hectolitres to the hyperpyron.`
 		)
 	];
 }

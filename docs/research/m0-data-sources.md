@@ -1427,6 +1427,10 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Dyrrachion's 1227 ceiling taken out of the wheat series; 1228–1229 joined (2026-12-15, R-088):** with England as
+  wheat's region from 1177 (one region per era), Morrisson and Cheynet's Venetian ceiling at Dyrrachion (⅐ to ⅛
+  hyperpyron a modios, D) sat between Clark's English prices of 1226 and 1230 in another hub and kept them from
+  joining. It is no longer a point; 1227–1229 are joined between 1226 and 1230 (E).
 - **Harper's solidus-era wheat restated in gold; 675–698 joined (2026-12-15, R-088):** E for the joined years.
   Harper's sheet "4" (prices from 370 to 650, artabas a solidus) is headed
   "Silver_grams_per_hectoliter_(all_use_4.51_gram_solidus_and_14.4:1_exchange_rate)": his silver figures there are

@@ -2666,7 +2666,7 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
-- **Gap:** `X-XWT` gives no result for 1071–1072, 1228–1229,
+- **Gap:** `X-XWT` gives no result for 1071–1072,
   1069–615 BCE and 573–416 BCE (Solon's grain, 614–574 BCE, E, stands alone).
 - **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
   years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval

@@ -2609,7 +2609,7 @@ describe('golden: wheat in Umayyad Egypt, from Ashtor (M5, R-088)', () => {
 	});
 });
 
-describe('golden: Byzantine wheat in the hyperpyron, 1170–1227 (M5)', () => {
+describe('golden: Byzantine wheat in the hyperpyron, 1170–1176 (M5)', () => {
 	const MODIOS_HL = 17.084 / 100;
 
 	it('prices Crete’s 1176 commutation at 700 modioi for 2 litrai of gold (D), joined back to 1170 (E)', () => {
@@ -2627,16 +2627,15 @@ describe('golden: Byzantine wheat in the hyperpyron, 1170–1227 (M5)', () => {
 		expect(r.ok && r.tier).toBe('E');
 	});
 
-	it('prices Dyrrachion’s ceiling of 1227 at ⅐ to ⅛ hyperpyron a modios (D)', () => {
-		const r = run(1, 'X-XBH', 1227, 'X-XWT', 1227, 'cti');
-		near(amount(r), Math.sqrt(7 * 8) * MODIOS_HL, 1e-4);
-		expect(r.ok && r.tier).toBe('D');
+	it('leaves out Dyrrachion’s ceiling of 1227: England is the region, joined 1226–1230 (E)', () => {
+		expect(history.fx['X-XWT']!.anchors!.some((a) => a.year === 1227)).toBe(false);
+		expect(run(1, 'XAG', 1228, 'X-XWT', 1228, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('is not joined across England’s points of 1177–1226, but is joined in gold over 1074–1169', () => {
-		// England's prices in silver fall between 1176 and 1227, so those two are not joined; 1200
-		// is England's (through the hyperpyron's gold and silver), not Byzantium's.
-		const hpts = history.fx['X-XWT']!.anchors!.filter((a) => a.year > 1176 && a.year < 1227);
+		// From 1177 England's prices, in silver; 1200 is England's (through the hyperpyron's gold
+		// and silver), not Byzantium's.
+		const hpts = history.fx['X-XWT']!.anchors!.filter((a) => a.year > 1176 && a.year < 1300);
 		expect(hpts.every((a) => a.hub === undefined || a.hub === 'XAG')).toBe(true);
 		// Miletos's nomisma of 1073 and the hyperpyron's 1170, both in gold (R-088).
 		const mid = run(1, 'X-XBH', 1150, 'X-XWT', 1150, 'cti');
