@@ -654,6 +654,10 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-USN': ['US'], // the Province of New York
 	'X-USP': ['US'], // the Province of Pennsylvania
 	'X-USV': ['US'], // the Colony of Virginia
+	'X-ATP': ['AT'], // Vienna and the Habsburg lands
+	'X-DKM': ['DK', 'NO'], // Denmark–Norway
+	'X-ITG': ['IT'], // the Republic of Genoa
+	'X-ITM': ['IT'], // the Duchy of Milan
 	'X-USM': ['US'],
 	'X-USC': ['US'],
 	'X-USR': ['US'],

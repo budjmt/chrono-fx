@@ -168,13 +168,29 @@ async function runsOf(o: {
 	from: Year;
 	until: Year;
 	tierOf: (year: Year) => Tier;
+	/** Where a year has two rows that disagree, the one whose Source Location contains this. */
+	prefer?: string;
 }): Promise<Run[]> {
 	const text = (await cached('allen-unger-currencies.tab', ALLEN_UNGER_URL)).toString('latin1');
 	const years = parseCsv(text)
 		.filter((r) => r.Geography === o.geography && r.Name === o.name)
-		.map((r) => ({ year: Number(r.Year), grams: Number(r.Factor) }))
+		.map((r) => ({
+			year: Number(r.Year),
+			grams: Number(r.Factor),
+			preferred: !!o.prefer && (r['Source Location'] ?? '').includes(o.prefer)
+		}))
 		.filter((r) => r.year >= o.from && r.year <= o.until && r.grams > 0)
-		.sort((a, b) => a.year - b.year);
+		// The preferred copy first within a year, so it is the one kept.
+		.sort((a, b) => a.year - b.year || Number(b.preferred) - Number(a.preferred))
+		// Genoa's series lists each year twice, from two copies of Abad's file: keep one. Where the
+		// two disagree the series must name the copy it prefers.
+		.filter((r, i, all) => {
+			const prev = all[i - 1];
+			if (prev?.year !== r.year) return true;
+			if (Math.abs(prev.grams - r.grams) > 1e-9 && !prev.preferred)
+				throw new Error(`Allen–Unger: ${o.name} has two values for ${r.year}`);
+			return false;
+		});
 	if (years[0]?.year !== o.from || years.length !== o.until - o.from + 1)
 		throw new Error(
 			`Allen–Unger: ${o.name}'s silver should run ${o.from}–${o.until} without a gap`
@@ -490,6 +506,98 @@ export async function colonialPounds(): Promise<AncientSeries[]> {
 					s.anchors.map((a) => ({ ...a, source: 'allen-unger-colonial' }))
 				)
 			};
+		})
+	);
+}
+
+/**
+ * Four European units of account in silver (R-024, 2026-12-14), from Allen–Unger's Currencies
+ * table, C. Vienna's pound of 240 pfennigs (Pribram), which equals 60 kreuzer in every year and
+ * the convention gulden's 11.7 g in 1754; Denmark's mark of 16 skilling (the skilling series of
+ * Christiansen and Friis–Glamann, times 16, derived); and the lire of Genoa and Milan (Malanima).
+ * Pribram's figures after 1796 follow Austria's paper money, and the 1811 reform changed the unit,
+ * so Vienna's stops at 1753, where the gulden (X-AHG) begins.
+ */
+const EUROPEAN_UNITS: {
+	id: string;
+	geography: string;
+	name: string;
+	ranges: [Year, Year][];
+	/** Units of the series in one of the currency's (16 skilling to the mark). */
+	factor: number;
+	prefer?: string;
+	describe: (grams: number, years: string) => string;
+}[] = [
+	{
+		id: 'X-ATP',
+		geography: 'Vienna',
+		name: 'Vienna Pfund',
+		ranges: [
+			[1354, 1457],
+			[1461, 1618],
+			[1624, 1753]
+		],
+		factor: 1,
+		describe: (g, y) =>
+			`Vienna’s pound of 240 pfennigs held ${g.toFixed(2)} g of silver, ${y}: Pribram, Materialien zur Geschichte der Preise und Löhne in Österreich (Allen–Unger, Global Commodity Prices, “Vienna Pfund”).`
+	},
+	{
+		id: 'X-DKM',
+		geography: 'Copenhagen',
+		name: 'Danish Skilling',
+		ranges: [
+			[1541, 1563],
+			[1572, 1699],
+			[1701, 1712]
+		],
+		factor: 16,
+		describe: (g, y) =>
+			`The Danish mark of 16 skilling held ${g.toFixed(2)} g of silver, ${y} (16 times the skilling’s, derived): Christiansen’s and Friis and Glamann’s series (Allen–Unger, Global Commodity Prices, “Danish Skilling”).`
+	},
+	{
+		id: 'X-ITG',
+		geography: 'Genoa',
+		name: 'Genoese Lira',
+		ranges: [[1252, 1797]],
+		factor: 1,
+		// The two copies of Abad's file differ only in 1312–1314 (70 g or 39.4 g): when the
+		// debasement came. The 2006 copy, the one Milan's series uses, puts it in 1315.
+		prefer: 'Abad_2006',
+		describe: (g, y) =>
+			`The Genoese lira held ${g.toFixed(2)} g of silver, ${y}: Malanima’s Genoa series (Allen–Unger, Global Commodity Prices, “Genoese Lira”). Wikipedia gives 4.19 g in 1746.`
+	},
+	{
+		id: 'X-ITM',
+		geography: 'Milan',
+		name: 'Milano Lire',
+		ranges: [[1252, 1806]],
+		factor: 1,
+		describe: (g, y) =>
+			`The Milanese lira held ${g.toFixed(2)} g of silver, ${y}: Malanima’s Milan series (Allen–Unger, Global Commodity Prices, “Milano Lire”). The conversion of 1806, 27 Milanese lire to 20.723 Italian lire of 4.5 g, gives 3.45 g (Wikipedia, derived).`
+	}
+];
+export async function europeanUnits(): Promise<AncientSeries[]> {
+	return Promise.all(
+		EUROPEAN_UNITS.map(async (u) => {
+			const parts = await Promise.all(
+				u.ranges.map(async ([from, until]) => {
+					const runs = await runsOf({
+						geography: u.geography,
+						name: u.name,
+						from,
+						until,
+						tierOf: () => 'C',
+						prefer: u.prefer
+					});
+					return anchorsOfRuns(runs, {
+						tierOf: () => 'C',
+						value: (run) => TROY_OUNCE / (run.grams * u.factor),
+						describe: (run) => u.describe(run.grams * u.factor, span(run)),
+						source: 'allen-unger-europe'
+					});
+				})
+			);
+			return { id: u.id, hub: 'XAG' as const, reach: 0, anchors: parts.flat() };
 		})
 	);
 }

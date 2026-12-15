@@ -13,6 +13,7 @@ import {
 	florenceGoldRatios,
 	florentineLiraSilver,
 	colonialPounds,
+	europeanUnits,
 	venetianLiraSilver
 } from './allen-unger.js';
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
@@ -487,6 +488,77 @@ export const ANCIENT: Currency[] = [
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Georgia pound'
+	},
+	{
+		id: 'X-ATP',
+		name: 'Viennese pfund',
+		aliases: [
+			'Pfund Pfennig',
+			'pound of pfennigs',
+			'Wiener Pfennig',
+			'pfennig',
+			'Austria',
+			'Vienna',
+			'Habsburg'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Pribram’s series from 1354; the convention gulden (X-AHG) from 1754.
+		validFrom: 1354,
+		validTo: 1753,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Pfennig'
+	},
+	{
+		id: 'X-DKM',
+		name: 'Danish mark',
+		aliases: ['mark', 'skilling', 'Danish skilling', 'Denmark', 'Copenhagen', 'Denmark–Norway'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// 16 skilling; the rigsdaler courant of 6 marks (X-DKC) from 1713.
+		validFrom: 1541,
+		validTo: 1712,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Danish rigsdaler'
+	},
+	{
+		id: 'X-ITG',
+		name: 'Genoese lira',
+		aliases: [
+			'lira genovese',
+			'lira fuori banco',
+			'lira moneta buona',
+			'Genoa',
+			'Republic of Genoa',
+			'Liguria'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Malanima’s series from 1252; the Republic ended in 1797.
+		validFrom: 1252,
+		validTo: 1797,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Genoese lira'
+	},
+	{
+		id: 'X-ITM',
+		name: 'Milanese lira',
+		aliases: ['lira milanese', 'Milan', 'Duchy of Milan', 'Lombardy', 'scudo'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Malanima’s series from 1252; replaced by the Napoleonic Italian lira in 1806.
+		validFrom: 1252,
+		validTo: 1806,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Milanese lira'
 	},
 	{
 		id: 'X-USW',
@@ -3197,6 +3269,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 		),
 		await florentineLiraSilver(),
 		...(await colonialPounds()),
+		...(await europeanUnits()),
 		{
 			id: 'X-XWT',
 			hub: 'XAG',
@@ -7616,6 +7689,27 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-IEO 1701–1825', cite: IRISH_POUND },
 	{ label: 'ANCIENT X-CAP 1762–1857', cite: CANADIAN_POUND },
 	{ label: 'ANCIENT X-DKC 1714–1807', cite: DANISH_COURANT },
+	{
+		label: 'ANCIENT X-DKM 1541–1712',
+		cite: wiki(
+			'Danish rigsdaler',
+			'The more generally used currency system until 1813, however, was the Danish rigsdaler worth 11⁄2 krone (or schlecht daler), 6 marks, or 96 skilling.'
+		)
+	},
+	{
+		label: 'ANCIENT X-ITG 1252–1797',
+		cite: doc('enwiki-genoese-lira', [
+			'was the currency of the Republic of Genoa until 1797.',
+			'with 4.19 g fine silver in 1746'
+		])
+	},
+	{
+		label: 'ANCIENT X-ITM 1252–1806',
+		cite: doc('enwiki-milanese-lira', [
+			'The Milanese scudo and lira were then replaced in 1806 by the Italian lira of the Napoleonic Kingdom of Italy.',
+			'Its exchange rate of 27 Milanese lire = 4.5 Milanese scudi = 20.723 Italian lire'
+		])
+	},
 	{ label: 'ANCIENT X-SER 1777–1788', cite: SWEDISH_RIKSDALER },
 	{ label: 'ANCIENT X-GBS 1124–1707', cite: SCOTS_POUND },
 	{ label: 'ANCIENT X-INM 1540–1835', cite: MUGHAL_RUPEE },

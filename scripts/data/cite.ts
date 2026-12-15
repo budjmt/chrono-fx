@@ -380,6 +380,18 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251222094036id_/https://en.wikipedia.org/wiki/Grivna',
 		html: true
 	},
+	'enwiki-genoese-lira': {
+		citation: 'Wikipedia, “Genoese lira” (Internet Archive copy, 2025-11-13)',
+		url: 'https://en.wikipedia.org/wiki/Genoese_lira',
+		text: 'https://web.archive.org/web/20251113093731id_/https://en.wikipedia.org/wiki/Genoese_lira',
+		html: true
+	},
+	'enwiki-milanese-lira': {
+		citation: 'Wikipedia, “Milanese scudo” (Internet Archive copy, 2026-01-20)',
+		url: 'https://en.wikipedia.org/wiki/Milanese_scudo',
+		text: 'https://web.archive.org/web/20260120073031id_/https://en.wikipedia.org/wiki/Milanese_lira',
+		html: true
+	},
 	'enwiki-massachusetts-pound': {
 		citation: 'Wikipedia, “Massachusetts pound” (Internet Archive copy, 2025-12-28)',
 		url: 'https://en.wikipedia.org/wiki/Massachusetts_pound',

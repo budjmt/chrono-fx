@@ -1130,6 +1130,18 @@ export const LINEAGE: LineageLink[] = [
 			note: `The Spanish dollar passed for ${rating} at Independence (Robert Morris, 15 January 1782, quoted by Chalmers); the US dollar replaced the states’ pounds in the 1790s. The pound converts by its own silver, not through this link.`
 		})
 	),
+	// R-024: Vienna's pound of 240 pfennigs was the gulden of 60 kreuzer (Pribram's series, in
+	// Allen–Unger, is the same in every year); shown, not used to convert.
+	link('X-ATP', 'X-AHG', '1754', 1, 'C', {
+		...WIKI('Austro-Hungarian gulden', '2026-12-14'),
+		informational: true,
+		note: 'Vienna’s pound of 240 pfennigs equals 60 kreuzer, the gulden, in every year of Pribram’s series (Allen–Unger), and holds 11.7 g of silver in 1754, the convention gulden’s. The pound converts by its own silver, not through this link.'
+	}),
+	link('X-DKM', 'X-DKC', '1713', 6, 'C', {
+		...WIKI('Danish rigsdaler', '2026-12-14'),
+		informational: true,
+		note: 'The rigsdaler was “worth 11⁄2 krone (or schlecht daler), 6 marks, or 96 skilling”. The mark converts by its own silver, not through this link.'
+	}),
 	link('X-PLO', 'X-RUE', '1842', 1 / 0.15, 'B', {
 		...WIKI('Polish złoty', '2026-11-30'),
 		note: 'The rouble became Congress Poland’s only legal tender in 1842, at the złoty’s value since 1815: “pegged the złoty at 15 kopecks (0.15 Imperial roubles, or almost 2.7 g fine silver)”. Złoty coins stayed legal until 1890.'

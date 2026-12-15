@@ -1440,6 +1440,14 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Each pound has a display-only link to the US dollar at Robert Morris's 1782 rating (Chalmers 1893, p. 18). Still
   open: McCusker's own tables for New England, Delaware and Georgia (the loan of his Handbook had lapsed), which would
   fill 1703–1749 and New Hampshire's 1709–1759 and 1764–1774; South Carolina's 4s 8d rating after the war.
+- 2026-12-14: four European units of account from Allen–Unger's Currencies table, C: Vienna's pound of 240 pfennigs
+  (`X-ATP`, 1354–1753, Pribram; equal to 60 kreuzer every year, and 11.7 g in 1754, the convention gulden's; gaps
+  1458–1460 and 1619–1623), the Danish mark of 16 skilling (`X-DKM`, 1541–1712, Christiansen and Friis–Glamann; gaps
+  1564–1571 and 1700), and the lire of Genoa (`X-ITG`, 1252–1797) and Milan (`X-ITM`, 1252–1806) (Malanima; 4.17 g in
+  1746 against Wikipedia's 4.19 g, and 3.50 g in 1806 against 3.45 g from the conversion). Display-only links to the
+  gulden (1:1, 1754) and the rigsdaler courant (6 marks, 1713). Still open: the gulden (`X-AHG`) has no values for
+  1754–1857: Pribram's series follows the paper money from 1797, and the 1811 reform changed the unit; Sweden before
+  1777 (Allen–Unger's riksdaler is the coin's fixed silver, not the unit of account).
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
   0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the

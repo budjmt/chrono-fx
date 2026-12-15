@@ -1834,6 +1834,17 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(gold(-270)) * OZ, 7.2 * 0.45, 1e-5);
 	});
 
+	it('values four European units by Allen–Unger’s silver (R-024)', () => {
+		const OZ = 31.1034768;
+		const silver = (id: string, y: number) => run(1, id, y, 'XAG', y, 'cti');
+		near(amount(silver('X-ATP', 1354)) * OZ, 100.8912, 1e-3);
+		near(amount(silver('X-ATP', 1753)) * OZ, 11.7084, 1e-3);
+		near(amount(silver('X-DKM', 1674)) * OZ, 0.2555 * 16, 1e-3);
+		near(amount(silver('X-ITG', 1746)) * OZ, 4.17, 1e-3);
+		near(amount(silver('X-ITM', 1806)) * OZ, 3.5, 1e-3);
+		expect(silver('X-ITG', 1746)).toMatchObject({ tier: 'C' });
+	});
+
 	it('values New England’s pounds by their exchange on London (R-024)', () => {
 		const OZ = 31.1034768;
 		const S = 111.3581;

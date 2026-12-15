@@ -405,6 +405,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'allen-unger-europe': {
+		id: 'allen-unger-europe',
+		name: 'Allen–Unger Global Commodity Prices database: Vienna’s pound (Pribram), the Danish skilling (Christiansen; Friis and Glamann), and the lire of Genoa and Milan (Malanima), in silver',
+		url: 'https://doi.org/10.17026/dans-zsu-xavf',
+		license: 'CC0 1.0',
+		ref: {
+			type: 'dataset',
+			author: 'Allen, R. C., & Unger, R. W.',
+			date: '2026',
+			title: 'Allen–Unger Global Commodity Prices database',
+			detail:
+				'Currencies: Vienna Pfund, Danish Skilling, Genoese Lira, Milano Lire (grams of silver); Version 2',
+			publisher: 'DANS Data Station Social Sciences and Humanities',
+			url: 'https://doi.org/10.17026/dans-zsu-xavf',
+			retrieved: '2026-12-14'
+		}
+	},
 	'allen-unger-colonial': {
 		id: 'allen-unger-colonial',
 		name: 'Allen–Unger Global Commodity Prices database: nine colonial pounds in silver (from McCusker)',
