@@ -156,7 +156,18 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'Hungarian forint',
 		'In Hungary, the florentinus (later forint), also a gold-based currency, was used from 1325 under Charles Robert'
 	],
-	['Gibraltar pound', 'In 1898, sterling coin was made sole legal tender']
+	['Gibraltar pound', 'In 1898, sterling coin was made sole legal tender'],
+	[
+		'Chilean peso (1817–1960)',
+		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
+	],
+	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	['Guatemalan peso', 'The peso replaced the real, with 1 peso = 8 reales.'],
+	['Peruvian sol (1863–1985)', 'replacing the real at a rate of 1 sol = 10 reales.'],
+	[
+		'Argentine peso moneda nacional',
+		'The peso moneda nacional replaced the Argentine real at a rate of one to eight.'
+	]
 ];
 
 /** When the lineage citations were checked. */
@@ -2087,6 +2098,33 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Gibraltar pound', '2026-12-15'),
 		informational: true,
 		note: 'Gibraltar’s pound “is pegged to – and exchangeable with – British pound sterling at par value”. Before 1898 the Spanish peseta circulated. The pound converts by its own value, not through this link.'
+	}),
+	// The Spanish dollar of 8 reales to the pesos that replaced the reales (2026-12-15). Display only:
+	// the reales were each country’s own by then, and each peso converts by its own value.
+	link('X-XSD', 'X-CLS', '1817', 1, 'C', {
+		...WIKI('Chilean peso (1817–1960)', '2026-12-15'),
+		informational: true,
+		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
+	link('X-XSD', 'X-PYP', '1856', 1, 'C', {
+		...WIKI('Paraguayan peso', '2026-12-15'),
+		informational: true,
+		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “It replaced the real at a rate of 8 reales = 1 peso.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
+	link('X-XSD', 'X-GTP', '1859', 1, 'C', {
+		...WIKI('Guatemalan peso', '2026-12-15'),
+		informational: true,
+		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “The peso replaced the real, with 1 peso = 8 reales.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
+	link('X-XSD', 'PES', '1863', 1.25, 'C', {
+		...WIKI('Peruvian sol (1863–1985)', '2026-12-15'),
+		informational: true,
+		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “replacing the real at a rate of 1 sol = 10 reales.” So 1.25 dollars of 8 reales to the sol (derived). The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
+	link('X-XSD', 'ARM', '1881', 1, 'C', {
+		...WIKI('Argentine peso moneda nacional', '2026-12-15'),
+		informational: true,
+		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “The peso moneda nacional replaced the Argentine real at a rate of one to eight.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
 	}),
 	// Older currencies (older-currencies.ts), checked against the articles on 2026-12-04.
 	...OLDER.flatMap((o) =>

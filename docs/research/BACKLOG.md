@@ -1485,6 +1485,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   that no source found so far ties by value: the Gupta dinar to the Kushan, the Umayyad dirham to the Sasanian drachm,
   the Wallachian leu to the kuruş, the Swiss franc to the cantonal currencies, and the colonial pounds to sterling
   (rated by exchange, not at par).
+  Display-only links from the Spanish dollar of 8 reales to the pesos whose articles state the changeover in reales:
+  Chile (1817), Paraguay (1856), Guatemala (1859), Peru (1863, 10 reales to the sol, so 1.25 dollars, derived) and
+  Argentina (1881). The Costa Rican, Uruguayan, Bolivian, Ecuadorian, Honduran and Salvadoran articles don't give the
+  changeover in reales, and the Colombian peso of 1837 is not the catalogue's (from 1905).
 - 2026-12-15: the Imperial ruble (`X-RUE`) now has values before its yearly rates (1839), by its silver: about 25–26 g
   in 1704–1710 (Spasskii 1962, p. 45, from the 2010 archived copy; Russian Wikipedia), C; 20.74 g by the standard of
   1718 (70 zolotnik fine, 14 rubles 40 kopecks to the 409.51 g pound, derived; English Wikipedia's 28.1 g at 72% is the
