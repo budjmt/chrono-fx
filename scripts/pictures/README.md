@@ -227,7 +227,11 @@ the Museo Correr's zecchini, the dated florins of Prato's exhibition): the Fatim
 English penny (1000s), grivna (1000s, 1200s), hyperpyron (1300s), maravedí (1300s), Delhi tanka
 (1300s to 1500s), Florentine lira (1200s, 1400s) and florin (1400s, 1500s), livre tournois (1400s),
 Muscovite ruble (1500s), Hungarian ducat (1600s) and Venetian ducat (1500s, 1600s). The grivna's
-Kievan type is dated by Ukrainian Wikipedia (from the 1000s to the Mongol invasion).
+Kievan type is dated by Ukrainian Wikipedia (from the 1000s to the Mongol invasion). The twelve
+colonial pounds have bills of credit from 1709 to 1778, mostly the National Numismatic Collection's
+photographs on Commons (public domain), with the Pine Tree shilling (Cleveland Museum of Art, CC0) for
+Massachusetts. No Maryland or Georgia bill in pounds was found on Commons: Maryland's of 1770 and
+Georgia's of 1778 are in dollars, and are captioned so.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:

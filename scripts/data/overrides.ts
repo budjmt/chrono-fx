@@ -645,6 +645,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-HUD': ['HU', 'SK', 'RO', 'HR'], // the kingdom of Hungary
 	'X-IRT': ['IR'], // Safavid, Afsharid, Zand and Qajar Iran
 	'X-EGB': ['EG'], // pharaonic Egypt
+	'X-EGG': ['EG'], // pharaonic Egypt
 	'X-EGA': ['EG', 'SY', 'LB', 'PS', 'IL', 'JO', 'SA'], // the Mamluk sultanate
 	'X-EGF': ['EG', 'TN', 'LY', 'DZ', 'SY', 'LB', 'PS', 'IL', 'JO', 'SA'], // the Fatimid caliphate
 	'X-TNC': ['TN', 'LY', 'DZ', 'ES', 'IT'], // Carthage, with its Spanish, Sicilian and Sardinian mints
@@ -5965,6 +5966,127 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'AUSTRIA-HUNGARY MARIA THERESA 1780 -THALER a - Flickr - woody1778a.jpg',
 			shape: 'coin',
 			alt: 'Reverse of a thaler dated 1780: every one struck since has carried that date'
+		}
+	],
+	'X-USM': [
+		{
+			file: 'US-Colonial (MA-258)-Massachusetts-16 Oct 1778 (OBV).jpg',
+			shape: 'note',
+			alt: 'Eightpence bill of the State of Massachusetts Bay, 16 October 1778, engraved and printed by Paul Revere'
+		},
+		{
+			file: 'US-Colonial (MA-87.15)-Massachusetts-1 May 1741 OBV.jpg',
+			shape: 'note',
+			alt: 'Two shillings bill of the Province of Massachusetts Bay, 1 May 1741'
+		},
+		{
+			file: 'Robert Sanderson - Shilling - 1940.438 - Cleveland Museum of Art.jpg',
+			shape: 'coin',
+			alt: 'Pine Tree shilling of Massachusetts, dated 1652 (struck 1667–1674)'
+		}
+	],
+	'X-USN': [
+		{
+			file: 'US-Colonial (NY-173)-New York-2 Aug 1775 OBV.jpg',
+			shape: 'note',
+			alt: 'Two shillings note of the New York City Water Works, in current money of the colony, 2 August 1775'
+		},
+		{
+			file: 'US-Colonial (NY-2)-New York-31 May 1709.jpg',
+			shape: 'note',
+			alt: 'Ten shillings bill of the Colony of New York, 31 May 1709'
+		}
+	],
+	'X-USP': [
+		{
+			file: 'US-Colonial (PA-149)-Pennsylvania-20 Mar 1771 OBV.jpg',
+			shape: 'note',
+			alt: 'Twenty shillings bill of the Province of Pennsylvania, 20 March 1771'
+		},
+		{
+			file: 'US-Colonial (PA-115)-Pennsylvania-18 Jun 1764.jpg',
+			shape: 'note',
+			alt: 'Threepence bill of the Province of Pennsylvania, 18 June 1764, printed by Benjamin Franklin and David Hall (both sides)'
+		}
+	],
+	'X-USV': [
+		{
+			file: 'US-Colonial (VA-69)-Virginia-4 Mar 1773 OBV.jpg',
+			shape: 'note',
+			alt: 'Three pounds note of the Colony of Virginia, 4 March 1773'
+		}
+	],
+	'X-USC': [
+		{
+			file: 'US-Colonial (CT-178)-Connecticut -2 Jan 1775 OBV.jpg',
+			shape: 'note',
+			alt: 'Forty shillings bill of the Colony of Connecticut, 2 January 1775'
+		}
+	],
+	'X-USE': [
+		{
+			file: 'US-Colonial (DE-76)-Delaware-1 Jan 1776 OBV.jpg',
+			shape: 'note',
+			alt: 'Four shillings bill of Delaware, 1 January 1776'
+		}
+	],
+	'X-USG': [
+		{
+			file: 'US-Colonial (GA-124)-Georgia-4 May 1778 OBV.jpg',
+			shape: 'note',
+			alt: 'Forty dollars bill of Georgia, 4 May 1778, issued in dollars'
+		}
+	],
+	'X-USH': [
+		{
+			file: '1 Shilling - New Hampshire (1776).jpg',
+			shape: 'note',
+			alt: 'One shilling bill of New Hampshire, 1776 (both sides)'
+		}
+	],
+	'X-USJ': [
+		{
+			file: 'US-Colonial (NJ-179)-New Jersey-25 Mar 1776 OBV.jpg',
+			shape: 'note',
+			alt: 'Twelve shillings bill of the Colony of New Jersey, 25 March 1776'
+		}
+	],
+	'X-USO': [
+		{
+			file: '10 Shillings, North Carolina, 1754 - National Museum of American History - DSC00185.jpg',
+			shape: 'note',
+			alt: 'Ten shillings proclamation-money bill of North Carolina, 1754'
+		},
+		{
+			file: 'US-Colonial (NC-33)-North Carolina-27 Nov 1729 OBV.jpg',
+			shape: 'note',
+			alt: 'Handwritten three pounds bill of the Province of North Carolina, 27 November 1729'
+		}
+	],
+	'X-USR': [
+		{
+			file: 'US-Colonial (RI-26b)-Rhode Island-15 Aug 1737-8.jpg',
+			shape: 'note',
+			alt: 'Two pounds bill of the Colony of Rhode Island, 1737–1738 (both sides)'
+		}
+	],
+	'X-USS': [
+		{
+			file: 'US-Colonial (SC-149)-South Carolina-10 April 1778.jpg',
+			shape: 'note',
+			alt: 'Ten shillings bill of South Carolina, 10 April 1778'
+		},
+		{
+			file: 'Recto South Carolina 10 pounds 1775 urn-3 HBS.Baker.AC 1104434.jpeg',
+			shape: 'note',
+			alt: "Ten pounds certificate of South Carolina's Provincial Congress, 1 June 1775"
+		}
+	],
+	'X-USY': [
+		{
+			file: 'US-Colonial (MD-55)-Maryland-1 Mar 1770 OBV.jpg',
+			shape: 'note',
+			alt: 'One dollar bill of the Province of Maryland, 1 March 1770, issued in dollars'
 		}
 	]
 };
