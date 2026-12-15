@@ -1427,18 +1427,26 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
-- **Wheat in Ptolemaic Egypt, 158–99 BCE (2026-12-14, R-088):** D. Rathbone and S. von Reden, "Mediterranean grain
-  prices in classical antiquity", ch. 8 of van der Spek, van Leeuwen and van Zanden (eds.), _A History of Market
-  Performance_ (Routledge, 2015), read from an e-book in the user's cache. Its text was set as a PDF for the
-  citation checker (`.cache/books/rathbone-vonreden-2015-ch8.pdf`, no page numbers, quotes found anywhere: the new
-  `bookText` citation). Its appendix tables are images; Table A8.6 ("'Market' prices of wheat in Egypt, 330–30 BC")
-  was read by eye, nos. 18–22 and 24–26: 158 BCE 16.3 g of silver a hectolitre, 131 BCE 16.3, 118 BCE 17.8, 112 BCE
-  17.8, 111 BCE 23.7 (Thebes), 99 BCE 25.2, 22.3 and 25.2 (median 25.2). Von Reden converts bronze prices by her
-  model of the Ptolemaic tariff (Table 8.1; after 130 BCE 1:300, 1:400 or 1:600) at 3.56 g a drachma and about 40
-  litres an artaba; "not all figures represent prices paid for grain in a market". D, joined between them (E).
-  Nos. 23, 27 and 28 left out for uncertain dates. The same chapter's Delos table (A8.4) gives Reger's 10–11
-  drachmas for 190–169 BCE as prices a medimnos, against Sosin, whose article was then read from Duke's repository
-  copy (`.cache/books/sosin-2002.pdf`): "we do not know what amounts those 10, or 11, drachmas purchased".
+- **Wheat in Ptolemaic Egypt, 118 and 99 BCE (2026-12-14, R-088):** D. Two prices read in the papyri themselves, from
+  the Duke Databank of Documentary Papyri (CC BY 3.0; its EpiDoc files on GitHub, papyri/idp.data, as papyri.info is
+  behind a bot check): P.Grenf. I 22 (Thebaid, 21 November 118 BCE), 30 talents of bronze for 150 artabas of grain,
+  1,200 drachmas an artaba; P.Tebt. I 117 (Kerkeosiris?, from April 99 BCE), "τιμῆς πυροῦ ἀρτάβης α Αχπ", 1,680
+  drachmas. Turned into silver by von Reden's model of the Ptolemaic bronze tariff (Rathbone and von Reden,
+  "Mediterranean grain prices in classical antiquity", ch. 8 of van der Spek, van Leeuwen and van Zanden (eds.),
+  _A History of Market Performance_, Routledge, 2015, Table 8.1, read from an e-book in the user's cache, its
+  text set as a PDF for the checker, `bookText` citations): 600 bronze drachmas to the silver drachma, as her Table
+  A8.6 has these two, with 1:300 as the low end; 3.56 g a drachma; 40 litres an artaba (derived). 17.8 and 24.9 g
+  of silver a hectolitre. Her other rows for 158–111 BCE are left out: their papyri (SB V 7617, P.Tebt. I 112,
+  Botti) could not be found in the Databank's files, and her tables are images, so their figures could not be
+  checked; SB VI 9420 (ca. 129 BCE, 400 drachmas an artaba) falls at the change of tariff in 130 BCE.
+- **Wheat stated in silver (2026-12-14, R-088):** the wheat points priced in Athenian drachmas (Athens 404 and 335
+  BCE, Delos) and denarii (Cicero, 72 BCE) are now stated in silver, at the coin's silver in the app's own standards
+  (4.31 g; 3.7 g), as Rathbone and von Reden state all their prices, so that they join one another and Egypt's
+  silver prices (E). Wheat now runs unbroken from 415 BCE to 24 CE. The Delos 190–169 BCE points (83–91 g a
+  hectolitre) stand four times Egypt's 118 BCE (18 g); the joined years between them are E. The same chapter's
+  Delos table (A8.4) gives Reger's 10–11 drachmas as prices a medimnos, against Sosin, whose article was read from
+  Duke's repository copy (`.cache/books/sosin-2002.pdf`): "we do not know what amounts those 10, or 11, drachmas
+  purchased".
 - **Wheat in Athens, about 335 BCE (2026-12-14, R-088):** Demosthenes, _Against Phormio_ 39, in A. T. Murray's
   translation (1936) as the Perseus Digital Library gives it (CC BY-SA, canonical-greekLit): "when grain earlier
   advanced in price and reached sixteen drachmae, we imported more than ten thousand medimni of wheat, and measured it

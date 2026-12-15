@@ -784,7 +784,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Wheat in Ptolemaic Egypt, 158–99 BCE: payments for wheat in the papyri, which von Reden converts from bronze drachmas an artaba into grams of silver a hectolitre by her model of the Ptolemaic bronze tariff, about 16 to 25 g. The conversion rests on that model, the prices come from the countryside, and not all are market sales, so rated D.'
+			'Wheat in Ptolemaic Egypt, 118 and 99 BCE: prices in bronze drachmas an artaba read in two papyri (P.Grenf. I 22, P.Tebt. I 117, from the Duke Databank), turned into silver by von Reden’s model of the Ptolemaic bronze tariff at 600 to the silver drachma: about 18 and 25 g of silver a hectolitre. One payment each, and the tariff is a model, so rated D.'
 	},
 	'reger-1994': {
 		group: 'fx',

@@ -106,6 +106,20 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://dlib.nyu.edu/awdl/isaw/isaw-papers/3/',
 		html: true
 	},
+	'ddbdp-p-tebt-1-117': {
+		citation:
+			'P.Tebt. I 117 (Kerkeosiris?, from April 99 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.tebt;1;117',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/3/3753.xml',
+		html: true
+	},
+	'ddbdp-p-grenf-1-22': {
+		citation:
+			'P.Grenf. I 22 (Thebaid, 21 November 118 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.grenf;1;22',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/0/259.xml',
+		html: true
+	},
 	'reger-1994': {
 		citation:
 			'Reger, G. (1994). Regionalism and Change in the Economy of Independent Delos, 314–167 B.C. Berkeley: University of California Press (UC Press E-Books Collection)',
