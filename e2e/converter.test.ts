@@ -898,7 +898,9 @@ test.describe('year sliders', () => {
 	test('offers "In barley" for Babylonian money, and picks it where wheat has no price', async ({
 		page
 	}) => {
-		await page.goto('/?from=XBS&fromYear=203BCE&to=USD&amount=1');
+		// 500 BCE: Babylon's barley has a price there and no wheat price reaches it (Egypt's
+		// papyri now give wheat in 203 BCE).
+		await page.goto('/?from=XBS&fromYear=500BCE&to=USD&amount=1');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 		const barley = page.getByRole('radio', { name: /^In barley/ });
 		await expect(barley).toBeVisible();
