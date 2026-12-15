@@ -231,7 +231,17 @@ Kievan type is dated by Ukrainian Wikipedia (from the 1000s to the Mongol invasi
 colonial pounds have bills of credit from 1709 to 1778, mostly the National Numismatic Collection's
 photographs on Commons (public domain), with the Pine Tree shilling (Cleveland Museum of Art, CC0) for
 Massachusetts. No Maryland or Georgia bill in pounds was found on Commons: Maryland's of 1770 and
-Georgia's of 1778 are in dollars, and are captioned so.
+Georgia's of 1778 are in dollars, and are captioned so. The deben of copper and of gold show the
+Metropolitan Museum's deben weights (CC0), from about 2649 BCE to 1352 BCE. Tomb paintings of gold
+rings, such as Huy's (about 1353–1327 BCE), are later than the gold deben's last year. The
+Genoese and Milanese lire, the Viennese pfund, the Danish mark and the Catalan, Valencian and
+Majorcan lliures have their coins from Sailko's and Francesco Bini's museum photographs, the BnF,
+the Bode-Museum, the Wien Museum and the Museo Arqueológico Nacional. The Wallachian leu, a money of
+account, shows Ottoman coins of Selim III and Mahmud II. Rejected: the Classical Numismatic
+Group's and Schulman's photographs (dealers), files whose names carry what look like a
+catalogue site's numbers, and a Danish 2 marks with a "©AD" mark. Not found: Majorcan coins of the
+1600s and 1700s, a Catalan coin of the 1500s, a Milanese coin of the 1200s, and a Viennese coin
+of the 1400s.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:

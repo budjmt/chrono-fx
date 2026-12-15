@@ -6096,6 +6096,196 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'note',
 			alt: 'One dollar bill of the Province of Maryland, 1 March 1770, issued in dollars'
 		}
+	],
+	'X-EGB': [
+		{
+			file: 'Weight of 3 Deben in the Shape of a Gazelle MET DT226230.jpg',
+			shape: 'object',
+			alt: 'Bronze weight of three deben in the shape of a gazelle, about 1390–1352 BCE (Metropolitan Museum of Art)'
+		},
+		{
+			file: "Bull's-Head Weight of 2 Deben MET 68.139.2 01.jpg",
+			shape: 'object',
+			alt: "Bronze weight of two deben in the shape of a bull's head, about 1550–1391 BCE (Metropolitan Museum of Art)"
+		},
+		{
+			file: 'Six deben weight MET 34.1.175.jpg',
+			shape: 'object',
+			alt: 'Stone cube weight of six deben, about 1981–1640 BCE (Metropolitan Museum of Art)'
+		}
+	],
+	'X-EGG': [
+		{
+			file: 'Seventy deben weight MET DP157550.jpg',
+			shape: 'object',
+			alt: 'Inscribed stone weight of seventy deben, about 1850–1640 BCE (Metropolitan Museum of Art)'
+		},
+		{
+			file: 'Weight equal to five deben MET DT259187.jpg',
+			shape: 'object',
+			alt: 'Inscribed stone weight of five deben, about 2649–2100 BCE (Metropolitan Museum of Art)'
+		}
+	],
+	'X-ITG': [
+		{
+			file: "3 scudi d'argento, genova 1713.JPG",
+			shape: 'coin',
+			alt: 'Silver 3 scudi of the Republic of Genoa, 1713'
+		},
+		{
+			file: "Genova, 3 scudi d'argento, 1693.JPG",
+			shape: 'coin',
+			alt: 'Silver 3 scudi of the Republic of Genoa, 1693 (Palazzo Doria-Tursi)'
+		},
+		{
+			file: "Due scudi d'argento, genova 1610.JPG",
+			shape: 'coin',
+			alt: 'Silver 2 scudi of the Republic of Genoa, 1610'
+		},
+		{
+			file: "Genova, repubblica (dogi biennali), scudo d'oro, 1541.JPG",
+			shape: 'coin',
+			alt: 'Gold scudo of the Republic of Genoa, 1541 (Palazzo Blu, Pisa)'
+		},
+		{
+			file: 'Genova, tommaso di campofregoso, genovino in oro, con castello entro cornice polilobata, 1436-1442 ca.jpg',
+			shape: 'coin',
+			alt: 'Gold genovino of the doge Tommaso di Campofregoso, about 1436–1442'
+		},
+		{
+			file: 'Genova, grosso, 1337-1344.jpg',
+			shape: 'coin',
+			alt: 'Silver grosso of Genoa, 1337–1344'
+		},
+		{
+			file: 'Genovino di III tipo in oro, dal 1280.JPG',
+			shape: 'coin',
+			alt: 'Gold genovino of the third type, struck from 1280 (Palazzo Doria-Tursi)'
+		}
+	],
+	'X-ITM': [
+		{
+			file: 'Monnaie - Italie, Duché de Milan, Joseph II de Lorraine, Lire, 1781, Milan - btv1b113121952 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver lira of Joseph II, Milan, 1781'
+		},
+		{
+			file: 'Milano, doppio ducatone di filippo IV, 1643.jpg',
+			shape: 'coin',
+			alt: 'Silver double ducatone of Philip IV as Duke of Milan, 1643 (Bargello)'
+		},
+		{
+			file: 'Milano, ducatone da soldi 100 di carlo V, 1535-1556.JPG',
+			shape: 'coin',
+			alt: 'Silver ducatone of 100 soldi of Charles V as Duke of Milan, 1535–1556'
+		},
+		{
+			file: 'Milano, testone di galeazzo maria sforza, 1466-1476.JPG',
+			shape: 'coin',
+			alt: 'Silver testone of Galeazzo Maria Sforza, 1466–1476, worth a lira of 20 soldi'
+		},
+		{
+			file: 'Milano, grosso pegione di giovanni maria visconti, 1402-12.JPG',
+			shape: 'coin',
+			alt: 'Silver grosso pegione of Giovanni Maria Visconti, 1402–1412 (Palazzo Blu, Pisa)'
+		},
+		{
+			file: 'Monnaie - Italie, Commune de Milan, Ambrosino, 1310-1313, Milan - btv1b113118387 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver ambrosino of the commune of Milan, 1310–1313'
+		}
+	],
+	'X-ATP': [
+		{
+			file: 'Thaler, Karl VI, Holy Roman Empire, Vienna, 1716 - Bode-Museum - DSC02700.JPG',
+			shape: 'coin',
+			alt: 'Thaler of Charles VI struck in Vienna, 1716 (Bode-Museum)'
+		},
+		{
+			file: 'Kreuzer-15-1664-Wien-av.jpg',
+			shape: 'coin',
+			alt: '15 kreuzer of Leopold I, Vienna mint, 1664'
+		},
+		{
+			file: 'Taler-Österreich-1620-av.jpg',
+			shape: 'coin',
+			alt: 'Thaler of Ferdinand II, Vienna mint, 1620'
+		},
+		{
+			file: 'Zwitterprägung, Kaiser Maximilian II. 1½ Schautaler 1565, Wien Museum.jpg',
+			shape: 'coin',
+			alt: '1½ thaler show piece of Maximilian II, 1565 (Wien Museum)'
+		},
+		{
+			file: 'Wiener Pfennig Lamm Gottes.JPG',
+			shape: 'coin',
+			alt: 'Viennese pfennig with a lion and shield, 1300s'
+		}
+	],
+	'X-DKM': [
+		{
+			file: 'Danimarca, cristiano IV, corona, in argento legato a rame, 1588-1648 ca. 01.jpg',
+			shape: 'coin',
+			alt: 'Silver krone of Christian IV, 1588–1648 (National Museum of Denmark)'
+		},
+		{
+			file: 'Silvermynt, 1 mark, 1563 - Skoklosters slott - 109673.tif',
+			shape: 'coin',
+			alt: 'Silver mark of Frederick II, 1563 (Skokloster Castle)'
+		}
+	],
+	'X-ESB': [
+		{
+			file: 'Monnaie - Espagne, Catalogne, Ferdinand VI, 1 ardit, 1754, Barcelone - btv1b11336074d (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Copper ardit of Ferdinand VI, Barcelona, 1754'
+		},
+		{
+			file: 'Monnaie - Espagne, Catalogne, Charles II, 1 réal, 1675, Barcelone - btv1b11335548h (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver real of Charles II, Barcelona, 1675'
+		},
+		{
+			file: 'MAN Hispalois cincotrentines Barcelona FelipeIII.jpg',
+			shape: 'coin',
+			alt: 'Gold five trentins of Philip III, Barcelona, about 1609–1618 (Museo Arqueológico Nacional)'
+		}
+	],
+	'X-ESV': [
+		{
+			file: 'Monnaie - Espagne, Philippe V, 2 réaux, 1708, Valence - btv1b113360015 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 2 reals of Philip V, Valencia, 1708'
+		},
+		{
+			file: "Monnaie - Espagne, Charles III d'Autriche, dieciocheno, 1707, Valence - btv1b11335985b (1 of 2).jpg",
+			shape: 'coin',
+			alt: 'Dieciocheno of the Archduke Charles, Valencia, 1707'
+		},
+		{
+			file: 'MAN Hispalois dobleducado Valencia FernandoII.jpg',
+			shape: 'coin',
+			alt: 'Gold double ducat of Ferdinand II, Valencia, 1505–1516 (Museo Arqueológico Nacional)'
+		}
+	],
+	'X-ESY': [
+		{
+			file: 'Monnaie - Espagne, royaume de Majorque, Charles Ier, ducat, Majorque - btv1b11335769j (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold ducat of Charles I, Majorca, 1516–1556'
+		}
+	],
+	'X-ROW': [
+		{
+			file: 'Kurushturkishottoman (FindID 442839).jpg',
+			shape: 'coin',
+			alt: 'Ottoman 6 kuruş of Mahmud II, dated 1808 (AH 1223) (Portable Antiquities Scheme)'
+		},
+		{
+			file: 'Impero ottomano, monete, in argento, 07 selim III, 1789-1807 ca.jpg',
+			shape: 'coin',
+			alt: 'Ottoman silver coin of Selim III, 1789–1807 (Kars Museum)'
+		}
 	]
 };
 
