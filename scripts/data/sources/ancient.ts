@@ -3417,7 +3417,30 @@ const COCHRAN_1456 = book(
 	21,
 	'the Henry Inglis noble of pais to be criyt to xxij'
 );
+/**
+ * Before 1357 (R-040, 2026-12-15): Cochran-Patrick's introduction says "the early sterlings of
+ * Scotland were equal in weight and fineness to those of England" (p. xc) and that the mint's
+ * standard "was originally the same as that of England" (p. lv), until 1355, when money "baser in
+ * alloy than the old sterlings of Scotland" was recorded. So at par with sterling from David I's
+ * first coins (c. 1136) to 1354, C.
+ */
+const COCHRAN_INTRO = book('cochran-patrick-1876-1-intro', 112, [
+	'It is true that the early sterlings of Scotland were equal in weight and fineness'
+]);
+const COCHRAN_1355 = book('cochran-patrick-1876-1-intro', 77, [
+	'In the Scottish Mint the standard of fineness was originally the same as that of England',
+	'In 1355 it is recorded',
+	'that money had lately been minted, which was baser in alloy than the old sterlings of Scotland'
+]);
 const SCOTS_POUNDS: AncientAnchor[] = [
+	scots(
+		[1136, 1354],
+		1,
+		'C',
+		'At par with sterling: the early Scottish sterlings were equal in weight and fineness to England’s, until baser money was recorded in 1355.',
+		[COCHRAN_INTRO, COCHRAN_1355],
+		'cochran-patrick-1876'
+	),
 	scots(
 		[1357, 1366],
 		1,
@@ -9381,6 +9404,8 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-ATT 1945', cite: MTT_END },
 	{ label: 'LINEAGE X-INM → INR, Act XVII of 1835', cite: ACT_XVII_1835 },
 	{ label: 'ANCIENT X-GBS James III', cite: JAMES_III },
+	{ label: 'ANCIENT X-GBS before 1355', cite: COCHRAN_INTRO },
+	{ label: 'ANCIENT X-GBS 1355', cite: COCHRAN_1355 },
 	{ label: 'ANCIENT X-GBS 1560–1707', cite: SCOTS_NRS },
 	{ label: 'ANCIENT X-GBS 1357 (Cochran-Patrick)', cite: COCHRAN_1357 },
 	{ label: 'ANCIENT X-GBS 1373 (Cochran-Patrick)', cite: COCHRAN_1373 },

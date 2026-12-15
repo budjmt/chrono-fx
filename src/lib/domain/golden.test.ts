@@ -2205,6 +2205,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 
 	it('converts the pound Scots at 12 to sterling from 1603, by proclamations 1357–1598, 4 under James III (R-040)', () => {
 		const scots = (year: number) => 1 / amount(run(1, 'X-GBS', year, 'GBP', year, 'cti'));
+		// Before 1355 the Scottish sterlings equalled England's (Cochran-Patrick, pp. lv, xc).
+		near(scots(1250), 1, 1e-6);
+		expect(run(1, 'X-GBS', 1250, 'GBP', 1250, 'cti')).toMatchObject({ tier: 'C' });
 		near(scots(1603), 12, 1e-4);
 		near(scots(1707), 12, 1e-4);
 		// Cochran-Patrick: the angel (10s sterling) at 40s in 1561, £4 8s in 1591, £5 3s 4d and £5 5s
@@ -2230,7 +2233,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(scots(1456), 3.3, 1e-4);
 		expect(run(1, 'X-GBS', 1400, 'GBP', 1400, 'cti')).toMatchObject({ tier: 'C' });
 		expect(run(1, 'X-GBS', 1456, 'GBP', 1456, 'cti')).toMatchObject({ tier: 'D' });
-		expect(run(1, 'X-GBS', 1350, 'GBP', 1350, 'cti').ok).toBe(false);
+		// 1350 is now at par too, from Cochran-Patrick's introduction (before 1355).
+		near(scots(1350), 1, 1e-4);
 		// A pound Scots of 1720 is 1s 8d sterling, through the Union's link.
 		near(amount(run(12, 'X-GBS', 1720, 'GBP', 1720, 'cti')), 1, 1e-4);
 		// The pound's own line is still the penny's (the primary link).

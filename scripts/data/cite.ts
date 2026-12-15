@@ -1040,6 +1040,14 @@ export const BOOKS = {
 		file: '.cache/books/cajori-1929-2.pdf',
 		offset: 24
 	},
+	// Its introduction is numbered in roman numerals: cited by the scan's page (p. lv is 77, p. xc 112).
+	'cochran-patrick-1876-1-intro': {
+		citation:
+			'Cochran-Patrick, R. W. (1876). Records of the Coinage of Scotland, from the Earliest Period to the Union, vol. 1, introduction (cited by the scan’s page). Edinburgh: Edmonston and Douglas',
+		url: 'https://archive.org/details/recordsofcoinage01cochuoft',
+		file: '.cache/books/cochran-patrick-1876-1.pdf',
+		offset: 0
+	},
 	'cochran-patrick-1876-1': {
 		citation:
 			'Cochran-Patrick, R. W. (1876). Records of the Coinage of Scotland, from the Earliest Period to the Union, vol. 1. Edinburgh: Edmonston and Douglas',

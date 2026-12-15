@@ -1211,6 +1211,9 @@ reuse terms and a catalog start date stay open.
 - **Question:** The pound Scots joins sterling at 12:1 at the Act of Union (1707), an exact legal ratio. Gather what
   a catalog entry needs: the quoted ratio, its silver by period, the years of use, and prices (Gibson and Smout,
   _Prices, Food and Wages in Scotland 1550–1780_: licence and access).
+- 2026-12-15: before 1357, at par with sterling from 1136 to 1354 (C): Cochran-Patrick's introduction (vol. 1,
+  pp. lv, xc) says the early Scottish sterlings were equal in weight and fineness to England's, and that money
+  baser than the old sterlings was first recorded in 1355.
 - **Acceptance:** S1–S5.
 - **Partial handoff:** [Verification and decisions](investigations/R-040-pound-scots/HANDOFF.md).
 - **Integrated in part 2026-12-11 by Claude Code** (commit `R-040: …`): the pound Scots (`X-GBS`, 1124–1707), from
