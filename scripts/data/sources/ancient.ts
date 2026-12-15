@@ -3692,6 +3692,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				...ptolemaicWheat(),
 				harperEarlyWheat(),
 				...(await harperWheat()),
+				...ashtorEgyptWheat(),
 				frankfurtWheat(),
 				byzantineWheat(),
 				...byzantineDatedWheat(),
@@ -7118,6 +7119,52 @@ const miletosWheat = (): AncientAnchor => ({
 	high: (15 * MODIOS_LITRES) / 100,
 	low: (12 * MODIOS_LITRES) / 100
 });
+/**
+ * Wheat in Egypt under the Umayyads, 699–799, from Ashtor (1976), p. 93's table "Wheat prices in
+ * Egypt under the reign of the caliphs", read from the page images of the archive.org lending copy
+ * (R-088, 2026-12-15). His prices are fractions of a dinar for an "irdabb (= 6 waibas)", which he
+ * takes as "apparently of 109.6875 kg" (p. 94). The rows of 699–743 come from the Greek papyri
+ * (his note 27 cites the Rainer papyri and his Histoire des prix), whose measure was the artaba of
+ * 38.8 litres, the one Harper's prices up to 674 use; read that way they continue Harper's level,
+ * read at 109.7 kg they fall 3–4-fold from it. The user's decision: the artaba as the value, his
+ * 109.7 kg as the range's high end, all E because the unit is inferred. In gold (hub XAU), at the
+ * Umayyad dinar of 4.25 g at 98%. 714's "very low prices" (1/25) and 743's dearth are left out.
+ */
+const ASHTOR_1976_TABLE = read(
+	'Ashtor, E. (1976). A Social and Economic History of the Near East in the Middle Ages. London: Collins, p. 93, “Wheat prices in Egypt under the reign of the caliphs”, read from the page images of the archive.org lending copy',
+	'https://archive.org/details/socialeconomichi0000asht',
+	'price of an irdabb (= 6 waibas)'
+);
+const ASHTOR_1976_IRDABB = read(
+	'Ashtor, E. (1976). A Social and Economic History of the Near East in the Middle Ages, p. 94',
+	'https://archive.org/details/socialeconomichi0000asht',
+	'This table shows clearly that the price of an irdabb, apparently of 109.6875 kg, in the eighth century was 1/13–1/10 dinar'
+);
+const ASHTOR_EGYPT_WHEAT: [years: [Year, Year], irdabbs: number, row: string][] = [
+	[[699, 699], 8, '699: ⅛ dinar'],
+	[[706, 707], 12, '706–707: 1/12 dinar'],
+	[[709, 709], 13, '709: 1/13 dinar'],
+	[[715, 715], 10, '715: 1/10 dinar'],
+	[[743, 743], 14, '743: 1/14 dinar'],
+	[[700, 799], 10, '8th cent.: 1/10 dinar']
+];
+const ASHTOR_IRDABB_KG = 109.6875;
+function ashtorEgyptWheat(): AncientAnchor[] {
+	const dinarsPerOunce = TROY_OUNCE / (4.25 * 0.98);
+	const artaba = (n: number) => n * ARTABA_HL;
+	const irdabb = (n: number) => (n * ASHTOR_IRDABB_KG) / KG_PER_HECTOLITRE;
+	return ASHTOR_EGYPT_WHEAT.map(([[from, to], n, row]) => ({
+		year: (from + to) / 2,
+		span: (to - from) / 2,
+		value: artaba(n) * dinarsPerOunce,
+		low: artaba(n) * dinarsPerOunce,
+		high: irdabb(n) * dinarsPerOunce,
+		tier: 'E',
+		source: 'ashtor-1976',
+		note: `Wheat in Egypt, ${row} an irdabb (Ashtor’s table). Read as the papyri’s artaba of ${ARTABA_HL * 100} litres, ${artaba(n).toFixed(2)} hectolitres a dinar; at Ashtor’s irdabb, “apparently of ${ASHTOR_IRDABB_KG} kg”, ${irdabb(n).toFixed(2)} (derived, at ${KG_PER_HECTOLITRE.toFixed(1)} kg a hectolitre). The artaba continues Harper’s Egyptian prices to 674; the unit is inferred. In gold, at the Umayyad dinar of 4.25 g at 98%. ${[ASHTOR_1976_TABLE, ASHTOR_1976_IRDABB].map(citeText).join(' ')}`,
+		hub: 'XAU'
+	}));
+}
 const byzantineDatedWheat = (): AncientAnchor[] =>
 	BYZANTINE_DATED_WHEAT.map(([years, modioi, how, cites]) =>
 		byzantine(
@@ -9479,6 +9526,10 @@ export const ANCIENT_CITES = [
 		cite
 	})),
 	...MILETOS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 1073 (Miletos)', cite })),
+	...[ASHTOR_1976_TABLE, ASHTOR_1976_IRDABB].map((cite) => ({
+		label: 'ANCIENT X-XWT 699–799 (Egypt, Ashtor)',
+		cite
+	})),
 	...Object.entries(HYPERPYRON_WHEAT_CITES).flatMap(([year, cites]) =>
 		cites.map((cite) => ({ label: `ANCIENT X-XWT ${year} (hyperpyron)`, cite }))
 	),

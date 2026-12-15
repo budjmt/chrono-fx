@@ -693,6 +693,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'ashtor-1976': {
+		id: 'ashtor-1976',
+		name: 'Ashtor, A Social and Economic History of the Near East in the Middle Ages (1976): wheat prices in Egypt under the caliphs',
+		url: 'https://archive.org/details/socialeconomichi0000asht',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Ashtor, E.',
+			date: '1976',
+			title: 'A Social and Economic History of the Near East in the Middle Ages',
+			detail: 'pp. 93–94',
+			publisher: 'Collins',
+			url: 'https://archive.org/details/socialeconomichi0000asht',
+			retrieved: '2026-12-15'
+		}
+	},
 	'butcher-ponting-2011': {
 		id: 'butcher-ponting-2011',
 		name: 'Butcher and Ponting, The denarius in the first century (assays, Nero to Trajan)',

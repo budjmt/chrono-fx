@@ -1369,9 +1369,9 @@ describe('golden: the solidus (M5)', () => {
 		near(amount(r), (12 * 17.084) / 100, 1e-4);
 		expect(r.ok && r.tier).toBe('C');
 		// After Michael VII's crisis, none; and the gold-coin points are never joined to Egypt's
-		// silver ones (700–799 has no value).
+		// silver ones before 699 (675–698 has no value).
 		expect(run(1, 'X-XRS', 1075, 'X-XWT', 1075, 'cti').ok).toBe(false);
-		expect(run(1, 'X-XRS', 750, 'X-XWT', 750, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XRS', 690, 'X-XWT', 690, 'cti').ok).toBe(false);
 		// The coin's later debasement carries through: the same 12 modioi in a coin of less gold.
 		const d = run(1, 'X-XRS', 900, 'USD', 2020, 'wheat');
 		expect(d.ok && d.tier).toBe('C');
@@ -2530,6 +2530,25 @@ describe('golden: wheat before Rogers, 1236–1259, from Clark (M5)', () => {
 		const hl = amount(run(1, 'GBP', 1250, 'X-XWT', 1250, 'cti'));
 		expect(hl).toBeGreaterThan(5);
 		expect(hl).toBeLessThan(30);
+	});
+});
+
+describe('golden: wheat in Umayyad Egypt, from Ashtor (M5, R-088)', () => {
+	// Ashtor (1976) p. 93: fractions of a dinar an irdabb, read as the papyri's 38.8-litre artaba
+	// (the user's decision), with Ashtor's 109.6875 kg irdabb as the range's high end.
+	it('buys 10 artabas, 3.88 hectolitres, with a dinar in 715 (E)', () => {
+		const r = run(1, 'X-XUD', 715, 'X-XWT', 715, 'cti');
+		near(amount(r), 10 * 0.388, 1e-3);
+		expect(r.ok && r.tier).toBe('E');
+		const point = history.fx['X-XWT']!.anchors!.find((a) => a.year === 715)!;
+		expect(point.high! / point.low!).toBeGreaterThan(3.5);
+		expect(point.high! / point.low!).toBeLessThan(3.8);
+	});
+
+	it('covers the rest of the eighth century at 1/10 dinar, and nothing in 675–698', () => {
+		near(amount(run(1, 'X-XAD', 770, 'X-XWT', 770, 'cti')), 3.88, 0.1);
+		expect(run(1, 'X-XAD', 799, 'X-XWT', 799, 'cti').ok).toBe(true);
+		expect(run(1, 'XAG', 690, 'X-XWT', 690, 'cti').ok).toBe(false);
 	});
 });
 

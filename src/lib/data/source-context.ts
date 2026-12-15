@@ -270,6 +270,12 @@ export const CONTEXT: Record<
 		context:
 			'Prices of wheat in Roman Egypt from papyri, 1–700 CE, in grams of silver a hectolitre (from Rathbone and von Reden’s tables), accompanying Harper’s “People, plagues, and prices in the Roman world” (Journal of Economic History, 2016). Grouped here by quarter-century; for 1–24 CE, before the sheet has a price, Harper’s average of 8.1 drachmai an artaba for the years to about 165 (rated D). Egypt stands for the empire. Its prices of gold in talents, 305–388 (from Bagnall’s Currency and Inflation), give the denarius after 301, when it was a unit of account: a talent of 6,000 drachmas is 1,500 denarii, and gold is taken at 12 to 14.4 times silver.'
 	},
+	'ashtor-1976': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Wheat in Egypt under the Umayyads, 699–799: prices from the papyri as fractions of a dinar for an “irdabb”, from Ashtor’s table. He takes the irdabb as about 109.7 kg; the papyri measured in the artaba of 38.8 litres, which continues Harper’s Egyptian prices before 674, so that is the value and his reading the range’s other end. Rated E because the measure is inferred. In gold, at the Umayyad dinar.'
+	},
 	'butcher-ponting-2011': {
 		group: 'fx',
 		tier: 'B',
@@ -940,7 +946,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Byzantine prices and wages in gold coins (nomismata, the solidus). Wheat “normally sold in Constantinople for 1⁄12 nomisma per modios” from the ninth to the eleventh century, a modios being 17.084 litres: about 2 hectolitres to the coin, rated C. A modest wage was about 10 nomismata a year, here over the authors’ own 250 working days: 25 days to the coin, rated D. Both are in the coin itself, so its gold carries them to other money. After 1092, three prices in the hyperpyron from their Table 5: Crete in 1161 and Constantinople about 1170, whose coin could be one worth three times the other, so rated E with both readings as the range; and the Venetians’ ceiling at Dyrrachion in 1227, ⅐ to ⅛ hyperpyron a modios, rated D. Years between them are joined (E).'
+			'Byzantine prices and wages in gold coins (nomismata, the solidus). Wheat “normally sold in Constantinople for 1⁄12 nomisma per modios” from the ninth to the eleventh century, a modios being 17.084 litres: about 2 hectolitres to the coin, rated C. A modest wage was about 10 nomismata a year, here over the authors’ own 250 working days: 25 days to the coin, rated D. Both are in the coin itself, so its gold carries them to other money. After 1092, three prices in the hyperpyron from their Table 5: Constantinople about 1170, whose coin could be one worth three times the other, so rated E with both readings as the range; Crete, which they date 1161 and the Patmos edition 1176, two litrai of gold for 700 modioi, rated D; and the Venetians’ ceiling at Dyrrachion in 1227, ⅐ to ⅛ hyperpyron a modios, rated D. Years between them are joined (E).'
 	},
 	'morrisson-2002': {
 		group: 'fx',

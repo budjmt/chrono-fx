@@ -1427,6 +1427,22 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Wheat in Umayyad Egypt, 699–799, from Ashtor (2026-12-15, R-088):** E. E. Ashtor, _A Social and Economic
+  History of the Near East in the Middle Ages_ (Collins, 1976), read from the page images of the archive.org lending
+  copy through the user's loan (it is not openly available; his 1969 _Histoire des prix et des salaires_ is not online
+  at all). P. 93's table, "Wheat prices in Egypt under the reign of the caliphs", gives the "price of an irdabb (= 6
+  waibas)": 699 ⅛ dinar; 706–707 1/12; 709 1/13; 714 "very low prices, 1/25"; 715 1/10; 743 1/14, then a dearth;
+  "8th cent." 1/10; then 9th-century rows. P. 94: "the price of an irdabb, apparently of 109.6875 kg, in the eighth
+  century was 1/13–1/10 dinar", 0.075 dinar per 100 kg. His note 27 (p. 342) cites the Rainer papyri and his 1969
+  book; no row has its own source. At 109.7 kg these prices give 2.7–4.1 g of silver a hectolitre (at gold 12–14
+  times silver), a 3–4-fold fall from Harper's 12.4 g for 650–674; read as the papyri's artaba of 38.8 litres they
+  give 9.9–15.0 g, continuous with Harper. The user's decision: the artaba as the value, Ashtor's 109.7 kg as the
+  range's high end, rated E because the unit is inferred. Points 699, 706–707, 709, 715, 743 and the century's 1/10
+  for 700–799, in gold (hub XAU) at the Umayyad dinar of 4.25 g at 98%. 714's "very low prices" and 743's dearth are
+  left out, as R-050 left out Byzantium's 766/767. 675–698 stays empty: Harper's points are in silver and these in
+  gold, and no gold:silver ratio is known for those years. Ashtor's later Egyptian prices (Tulunid, Fatimid) and
+  Goitein's (vol. I, letters of the 11th–13th centuries) were found by searching inside the books, not used: wheat
+  after 800 is Constantinople's.
 - **Crete, 1176, not 1161: the Patmos commutation re-dated (2026-12-15, R-088):** D, was E. _Βυζαντινά έγγραφα της
   Μονής Πάτμου_, vol. A, _Αυτοκρατορικά_, ed. E. L. Vranousi (EIE, 1980; CC BY-NC-ND 4.0, as vol. B), read from the
   user's download (`.cache/books/patmos-1-1980.pdf`). Doc. 22, an order of Manuel I: the 700 modioi of wheat from
