@@ -73,7 +73,80 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	[
 		'Penny (English coin)',
 		'These coins were similar in size and weight to the continental deniers of the period'
-	]
+	],
+	[
+		'South African pound',
+		'The pound sterling became the standard currency of the Cape of Good Hope colony in 1825'
+	],
+	[
+		'South African pound',
+		'In 1825, an imperial order-in-council made sterling coinage legal tender in all the British colonies.'
+	],
+	[
+		'New Zealand pound',
+		'New Zealand used the pound sterling since the Treaty of Waitangi in 1840.'
+	],
+	['Bahamian pound', 'It was equivalent to the pound sterling'],
+	[
+		'Fijian pound',
+		'From its earliest days as a British colony, sterling coinage circulated in Fiji'
+	],
+	[
+		'Falkland Islands pound',
+		'The Falkland Islands pound has always been pegged to sterling (GBP) at par'
+	],
+	[
+		'British West African pound',
+		'It was equal to one pound sterling and was similarly subdivided into 20 shillings, each of 12 pence.'
+	],
+	['Cypriot pound', 'It had the same value as the pound sterling'],
+	['Maltese lira', 'Although the Maltese pound was initially equal to its sterling counterpart'],
+	[
+		'Western Samoan pound',
+		'the pound sterling replaced the German mark as the currency of the territory.'
+	],
+	['Saint Helena pound', 'It is fixed at parity with sterling'],
+	[
+		'Tongan pound',
+		'This was supplemented from 1921 by sterling banknotes issued by the Tongan government which became the Tongan Pound.'
+	],
+	[
+		'Southern Rhodesian pound',
+		'From 1896, private banks issued notes denominated in £sd equal to sterling.'
+	],
+	['Cape Verdean real', 'It was equal to the Portuguese real.'],
+	['Portuguese Guinean real', 'It was equal to the Portuguese real.'],
+	['Algerian franc', 'It was equivalent to the French franc'],
+	[
+		'Monégasque franc',
+		'Like the French franc, the Monégasque franc was revalued in 1960 at a rate of 100 old francs = 1 new franc.'
+	],
+	[
+		'Spanish peseta',
+		'The Andorran peseta (ADP) (pesseta in Catalan) was pegged at 1:1 to the Spanish peseta.'
+	],
+	[
+		'Luxembourg franc',
+		'The Luxembourg franc was reestablished in 1944, once more tied to the Belgian franc at par.'
+	],
+	[
+		'Gulf rupee',
+		'in 1959 the Indian government created the Gulf rupee, initially at par with the Indian rupee.'
+	],
+	[
+		'Maldivian rufiyaa',
+		'This was supplemented in 1947 by issues of banknotes denominated in rufiyaa, equal in value to the rupee.'
+	],
+	[
+		'Ethiopian birr',
+		'The birr was reintroduced on 23 July 1945 at a rate of 1 birr per 2 shillings.'
+	],
+	[
+		'Palestine pound',
+		'The Egyptian pound (at the fixed rate of £P1 = £E0.975) and the British gold sovereign remained legal tender until 1 March 1928.'
+	],
+	['Surinamese guilder', 'The Surinamese guilder was initially at par with the Dutch guilder.'],
+	['Dominican peso', 'The peso oro was introduced in 1937 at par with the U.S.']
 ];
 
 /** When the lineage citations were checked. */
@@ -1328,7 +1401,7 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The English penny followed the Frankish denier: “These coins were similar in size and weight to the continental deniers of the period”.'
 	}),
-	link('X-FRR', 'FRF', '1960-01-01', 100, 'B', WIKI('French franc')),
+	{ ...link('X-FRR', 'FRF', '1960-01-01', 100, 'B', WIKI('French franc')), primarySuccessor: true },
 	link('X-FIR', 'FIM', '1963-01-01', 100, 'B', WIKI('Finnish markka')),
 	link('X-AUP', 'AUD', '1966-02-14', 0.5, 'B', WIKI('Australian pound')),
 	link('X-NZP', 'NZD', '1967-07-10', 0.5, 'B', WIKI('New Zealand pound')),
@@ -1464,7 +1537,10 @@ export const LINEAGE: LineageLink[] = [
 	// ended in the Reichsmark, “at a rate of 1.50 schilling for one Reichsmark”, and that of 1945
 	// replaced the Reichsmark: “The exchange rate to the Reichsmark was 1:1, limited to 150 schilling
 	// per person”. Linked directly, because prices in between are Austria's own.
-	link('X-PTR', 'PTE', '1911-05-22', 1000, 'B', WIKI('Portuguese real')),
+	{
+		...link('X-PTR', 'PTE', '1911-05-22', 1000, 'B', WIKI('Portuguese real')),
+		primarySuccessor: true
+	},
 	link('X-AHG', 'X-AHK', '1892', 0.5, 'B', WIKI('Austro-Hungarian gulden')),
 	link('X-IRT', 'X-IRQ', '1825', 0.1, 'B', {
 		...WIKI('Iranian toman'),
@@ -1932,6 +2008,55 @@ export const LINEAGE: LineageLink[] = [
 				url: 'https://nicaragua.justia.com/nacionales/decretos-ejecutivos/ley-de-correccion-monetaria-mar-3-1991/gdoc'
 			}
 		]
+	}),
+	// Currencies that had no predecessor (2026-12-15): each split from the currency it was at par
+	// with, or replaced, as the cited article says. Quotes are checked (ANCIENT_LINK_QUOTES).
+	link('GBP', 'X-GBP-ZA', '1825', 1, 'B', WIKI('South African pound', '2026-12-15')),
+	link('GBP', 'X-GBP-AU', '1825', 1, 'B', {
+		...WIKI('South African pound', '2026-12-15'),
+		note: 'The order covered every British colony, New South Wales among them.'
+	}),
+	link('GBP', 'X-GBP-NZ', '1840', 1, 'B', WIKI('New Zealand pound', '2026-12-15')),
+	link('GBP', 'X-BSP', '1838', 1, 'B', WIKI('Bahamian pound', '2026-12-15')),
+	link('GBP', 'X-FJP', '1873', 1, 'C', {
+		...WIKI('Fijian pound', '2026-12-15'),
+		note: 'Fiji became a colony in 1874; the catalogue starts its pound in 1873.'
+	}),
+	link('GBP', 'FKP', '1901', 1, 'B', WIKI('Falkland Islands pound', '2026-12-15')),
+	link('GBP', 'X-XWP', '1912', 1, 'B', WIKI('British West African pound', '2026-12-15')),
+	link('GBP', 'CYP', '1914', 1, 'B', {
+		...WIKI('Cypriot pound', '2026-12-15'),
+		note: 'The Cypriot pound dates from 1879 (“The Cypriot pound was introduced in 1879”); the catalogue starts it in 1914.'
+	}),
+	link('GBP', 'MTP', '1914', 1, 'B', WIKI('Maltese lira', '2026-12-15')),
+	link('GBP', 'X-WSP', '1914', 1, 'B', WIKI('Western Samoan pound', '2026-12-15')),
+	link('GBP', 'SHP', '1917', 1, 'B', WIKI('Saint Helena pound', '2026-12-15')),
+	link('GBP', 'X-TON', '1921', 1, 'B', WIKI('Tongan pound', '2026-12-15')),
+	link('GBP', 'X-SRP', '1940', 1, 'C', WIKI('Southern Rhodesian pound', '2026-12-15')),
+	link('X-PTR', 'X-CVR', '1801', 1, 'B', WIKI('Cape Verdean real', '2026-12-15')),
+	link('X-PTR', 'X-GWR', '1801', 1, 'B', WIKI('Portuguese Guinean real', '2026-12-15')),
+	link('X-FRR', 'X-DZR', '1848', 1, 'B', WIKI('Algerian franc', '2026-12-15')),
+	link('X-FRR', 'MCF', '1960-01-01', 100, 'B', {
+		...WIKI('Monégasque franc', '2026-12-15'),
+		note: 'Before 1960 the Monégasque franc “circulated alongside the French franc with the same value”.'
+	}),
+	link('ESP', 'ADP', '1936', 1, 'B', WIKI('Spanish peseta', '2026-12-15')),
+	link('X-LUR', 'LUF', '1944', 1, 'B', {
+		...WIKI('Luxembourg franc', '2026-12-15'),
+		informational: true,
+		note: 'The Reichsmark was used from 1941 to 1944. Each franc converts by its own value, not through this link.'
+	}),
+	link('INR', 'X-GUR', '1959', 1, 'B', WIKI('Gulf rupee', '2026-12-15')),
+	link('LKR', 'MVP', '1947', 1, 'B', {
+		...WIKI('Maldivian rufiyaa', '2026-12-15'),
+		note: 'The Maldives had used the Ceylonese rupee: “the Sultanate came to use the Ceylonese rupee.”'
+	}),
+	link('X-EAS', 'ETB', '1945-07-23', 2, 'B', WIKI('Ethiopian birr', '2026-12-15')),
+	link('EGP', 'X-PAP', '1927-11-01', 0.975, 'B', WIKI('Palestine pound', '2026-12-15')),
+	link('NLG', 'SRG', '1940', 1, 'C', WIKI('Surinamese guilder', '2026-12-15')),
+	link('USD', 'DOP', '1947', 1, 'B', {
+		...WIKI('Dominican peso', '2026-12-15'),
+		note: 'The dollar “continued to be used alongside the peso oro until 1947”, where the catalogue starts the peso.'
 	}),
 	// Older currencies (older-currencies.ts), checked against the articles on 2026-12-04.
 	...OLDER.flatMap((o) =>

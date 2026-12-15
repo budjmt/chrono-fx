@@ -1467,6 +1467,18 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Historical Relation of the Kingdom of Siam_, 1693, tome II, p. 164) gives the Ayutthaya tical as "the weight of half an
   Ounce" (about 15.3 g) and worth 37½ sols, more than its weight in écus, but no fineness, so 1238–1781 stay
   empty. Still open: an assay of Ayutthaya-era bullet coins (Le May, _The Coinage of Siam_, 1932, not found open).
+- 2026-12-15: predecessors for currencies that had none. 25 links from English Wikipedia, each with a checked quote
+  (`scripts/data/lineage.ts`): sterling to the British pounds in South Africa, Australia and New Zealand, the Bahamian,
+  Fijian, Falkland Islands, British West African, Cypriot, Maltese, Western Samoan, Saint Helena, Tongan and Southern
+  Rhodesian pounds, at par; the Portuguese real to the Cape Verdean and Portuguese Guinean reals; the French franc to the
+  Algerian franc (par) and the Monégasque franc (100 to 1 in 1960); the Spanish to the Andorran peseta; the Luxembourg
+  franc of 1854 to that of 1944 (display only); the Indian rupee to the Gulf rupee; the Ceylonese rupee to the Maldivian;
+  the East African shilling to the Ethiopian birr (2 to 1, 1945); the Egyptian to the Palestine pound (0.975); the Dutch
+  to the Surinamese guilder; the US dollar to the Dominican peso. Left for later: the Iraqi dinar (Wikipedia's "1
+  dinar = 11 rupees" conflicts with the dinar at par with sterling and the rupee at 1s 6d, 13⅓), predecessors not in the
+  catalogue (Latin America's colonial reales and pesos, the Tunisian and Moroccan rials, the Latvian ruble, the mohar,
+  the East African florin, the 1947 North Korean won), and the currencies before 1800. Wikipedia's "Bahamian pound" has
+  been rewritten since it was cached: the four quotes for `X-BSP` fail against the current article and need new ones.
 - 2026-12-15: the Imperial ruble (`X-RUE`) now has values before its yearly rates (1839), by its silver: about 25–26 g
   in 1704–1710 (Spasskii 1962, p. 45, from the 2010 archived copy; Russian Wikipedia), C; 20.74 g by the standard of
   1718 (70 zolotnik fine, 14 rubles 40 kopecks to the 409.51 g pound, derived; English Wikipedia's 28.1 g at 72% is the
