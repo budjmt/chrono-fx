@@ -2348,7 +2348,14 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
   as Chalmers gives no rate for its change to sterling in 1841. Bermuda (to 1841): 1.6155 from the Act of 1787 (3d
   a grain of gold, Chalmers' working), 1.667 from 1825 (the quarter-dollar shilling), and a link to sterling on
   1 January 1842 at 1.667 (A, the Act of 1841). Still open: exchange rates for 1776–1839; Grenada's conversion
-  rate; Montserrat, Dominica (£250) and the Virgin Islands (£200), which have no currency in the catalog.
+  rate.
+- 2026-12-15: Montserrat, Dominica and the Virgin Islands added from Chalmers alone (no McCusker table), each from the
+  first rating he dates to its Act converting to sterling (p. 78), with a link to sterling at that Act's rate (A):
+  Montserrat (`X-MSC`, 1799–1863) at the Leewards' 2.25; Dominica (`X-DMC`, 1798–1841) at 2.25 in 1799 and 2.5 in
+  1840–41 (the £8 doubloon, its £250 to £100), bridged at E between, as the date its rating rose is not given; the
+  Virgin Islands (`X-VGC`, 1799–1851) at 2.0 from the proclamation of 1839 (the £6 8s doubloon, its £200 to £100),
+  with no value before, as no earlier gold rating is given. Still open: exchange rates for 1776–1839, Grenada's
+  conversion rate, and the Virgin Islands and Dominica before 1839–40.
 - **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
   years after 1775.
 

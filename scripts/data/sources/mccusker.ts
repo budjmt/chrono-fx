@@ -671,6 +671,69 @@ PARS['X-BMC'] = [
 		]
 	}
 ];
+/**
+ * Montserrat, Dominica and the Virgin Islands (R-076, 2026-12-15), which McCusker has no table for,
+ * from Chalmers alone, on the same method; each from the first rating he dates (1798–1799) to the
+ * Act that made sterling its money of account (p. 78). Montserrat shared the Leewards' 9s dollar
+ * and £7 4s doubloon, 2.25, and converted at £225 to £100. Dominica took the 9s dollar in 1798
+ * (2.25), later the Windward rating, and the proclamation of 1840 rated its doubloon at £8 (2.5),
+ * its conversion rate of £250 to £100; when the rating rose is not dated, so the years between
+ * are bridged at E. The Virgin Islands kept the old 8s 3d dollar; the proclamation of 29 July
+ * 1839 rated the doubloon at £6 8s (2.0), its conversion rate of £200 to £100; no earlier gold
+ * rating is given, so values start in 1839.
+ */
+const LEEWARD_1839 = CHALMERS(78, [
+	'local proclamations prescribed the',
+	'Virgin Islands Antigua Monteerrat',
+	'29 July 1839'
+]);
+const ISLANDS = [
+	{ id: 'X-MSC', colony: 'Montserrat' },
+	{ id: 'X-DMC', colony: 'Dominica' },
+	{ id: 'X-VGC', colony: 'the Virgin Islands' }
+];
+PARS['X-MSC'] = [leeward(1863)];
+PARS['X-DMC'] = [
+	{
+		years: [1799, 1799],
+		shillings: 144,
+		tier: 'C',
+		how: 'the dollar rated at 9s by Dominica’s Currency Act of autumn 1798, following Martinique, and the doubloon at 16 dollars, £7 4s currency',
+		cites: [
+			CHALMERS(73, [
+				'In the autumn of 1798 Dominica likewise passed a Currency Act',
+				'the doubloon was uniformly rated at 16 dollars'
+			])
+		]
+	},
+	{
+		years: [1840, 1841],
+		shillings: 160,
+		tier: 'C',
+		how: 'the doubloon rated at £8 currency by the proclamations of 7 February and 25 July 1840, after Dominica had followed the Windward Islands’ higher rating of the dollar; the Act of 1842 converted currency to sterling at £250 to £100, the same',
+		cites: [
+			CHALMERS(76, 'Dominica, following the lead of the Windward Islands, adopted'),
+			LEEWARD_1839,
+			LEEWARD_CONVERSION
+		]
+	}
+];
+PARS['X-VGC'] = [
+	{
+		years: [1839, 1851],
+		shillings: 128,
+		tier: 'C',
+		how: 'the doubloon rated at £6 8s currency by the proclamation of 29 July 1839, the Virgin Islands having kept the old 8s 3d dollar; the Act of 1852 converted currency to sterling at £200 to £100, the same',
+		cites: [
+			CHALMERS(
+				76,
+				'Whilst the Virgin Islands retained the old rating of the dollar at 11 bits, or 8 s. 3d.'
+			),
+			LEEWARD_1839,
+			LEEWARD_CONVERSION
+		]
+	}
+];
 export const WEST_INDIES_PAR_CITES: Citation[] = [
 	DOUBLOON_STERLING,
 	DOUBLOON_1838,
@@ -689,13 +752,20 @@ const parAnchors = (colony: string, pars: Par[]): AncientAnchor[] =>
 			note: `${colony} currency, ${from}–${to}: a coin par, not an exchange rate: ${p.how}. At the doubloon’s 64s sterling, ${value.toFixed(4)} currency to the pound sterling (derived). ${[...p.cites, DOUBLOON_STERLING].map(citeText).join(' ')}`
 		};
 	});
-export const westIndiesSeries = (reach: number): AncientSeries[] =>
-	COLONIES.map((c) => ({
+export const westIndiesSeries = (reach: number): AncientSeries[] => [
+	...COLONIES.map((c): AncientSeries => ({
 		id: c.id,
 		hub: 'GBP',
 		reach,
 		anchors: [...mcCuskerAnchors(c), ...parAnchors(c.colony, PARS[c.id] ?? [])]
-	}));
+	})),
+	...ISLANDS.map((c): AncientSeries => ({
+		id: c.id,
+		hub: 'GBP',
+		reach,
+		anchors: parAnchors(c.colony, PARS[c.id]!)
+	}))
+];
 const mcCuskerAnchors = (c: (typeof COLONIES)[number]): AncientAnchor[] =>
 	TABLES[c.table]!.map(([year, avg, months]): AncientAnchor => {
 		const tier: Tier = months > 1 ? 'C' : 'D';
@@ -767,5 +837,15 @@ export const WEST_INDIES: Currency[] = [
 		['Somers Isles', 'Bermuda money'],
 		1658,
 		1841
+	),
+	pound('X-MSC', 'Montserrat pound (currency)', 'Montserrat', ['Leeward Islands'], 1799, 1863),
+	pound('X-DMC', 'Dominica pound (currency)', 'Dominica', ['Leeward Islands'], 1798, 1841),
+	pound(
+		'X-VGC',
+		'Virgin Islands pound (currency)',
+		'Virgin Islands',
+		['Tortola', 'British Virgin Islands', 'Leeward Islands'],
+		1799,
+		1851
 	)
 ];

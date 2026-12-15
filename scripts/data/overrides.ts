@@ -667,6 +667,9 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-KNN': ['KN'],
 	'X-GDC': ['GD'],
 	'X-BMC': ['BM'],
+	'X-MSC': ['MS'], // R-076: Chalmers only
+	'X-DMC': ['DM'],
+	'X-VGC': ['VG'],
 	'X-USP': ['US'], // the Province of Pennsylvania
 	'X-USV': ['US'], // the Colony of Virginia
 	'X-ATP': ['AT'], // Vienna and the Habsburg lands

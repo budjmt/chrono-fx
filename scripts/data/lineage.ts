@@ -1360,12 +1360,15 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	...(
 		[
-			['X-AGC', '1847-01-13', 'Antigua'],
-			['X-KNC', '1849-08-20', 'St Kitts'],
-			['X-KNN', '1858-11-18', 'Nevis']
+			['X-AGC', '1847-01-13', 'Antigua', 2.25],
+			['X-KNC', '1849-08-20', 'St Kitts', 2.25],
+			['X-KNN', '1858-11-18', 'Nevis', 2.25],
+			['X-MSC', '1864-12-01', 'Montserrat', 2.25],
+			['X-DMC', '1842-06-13', 'Dominica', 2.5],
+			['X-VGC', '1852-10-25', 'The Virgin Islands', 2]
 		] as const
-	).map(([id, date, island]) =>
-		link(id, 'GBP', date, 2.25, 'A', {
+	).map(([id, date, island, ratio]) =>
+		link(id, 'GBP', date, ratio, 'A', {
 			...OFFICIAL(
 				`${id} → GBP`,
 				book('chalmers-1893', 78, [
@@ -1377,7 +1380,7 @@ export const LINEAGE: LineageLink[] = [
 				]),
 				78
 			),
-			note: `${island}’s Act of ${date.slice(0, 4)} made sterling its money of account, converting currency at £225 to £100 sterling`
+			note: `${island}’s Act of ${date.slice(0, 4)} made sterling its money of account, converting currency at £${ratio * 100} to £100 sterling`
 		})
 	),
 	link('X-BMC', 'GBP', '1842-01-01', 5 / 3, 'A', {

@@ -1971,6 +1971,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(per('X-GDC', 1835), 2.5, 1e-5);
 		near(per('X-BMC', 1800), 1.6155, 1e-5);
 		near(per('X-BMC', 1835), 5 / 3, 1e-5);
+		// Montserrat with the Leewards (2.25); Dominica's £8 doubloon of 1840 (2.5); the Virgin
+		// Islands' £6 8s of 1839 (2.0): each its Act's conversion rate.
+		near(per('X-MSC', 1850), 2.25, 1e-5);
+		near(per('X-DMC', 1841), 2.5, 1e-5);
+		near(per('X-VGC', 1845), 2, 1e-5);
 	});
 
 	it('values early medieval North India’s coins by Deyell’s silver (R-024)', () => {
