@@ -2773,6 +2773,43 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Ursa Kosi, Staatliche Münzsammlung München',
 		via: 'KENOM'
 	},
+	// Frankfurt's and Valencia's coins, from KENOM (the licence is the record's "Fotoinformationen", 2026-12-15).
+	'Frankfurt goldgulden, 1508 (KENOM 389345)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_389345/files/images/record_DE-MUS-099114_kenom_389345_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_389345/1/-/',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'Ursa Kosi, Staatliche Münzsammlung München',
+		via: 'KENOM'
+	},
+	'Frankfurt goldgulden, 1618 (KENOM 389450)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_389450/files/images/record_DE-MUS-099114_kenom_389450_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_389450/1/-/',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'Ursa Kosi, Staatliche Münzsammlung München',
+		via: 'KENOM'
+	},
+	'Frankfurt taler, 1638 (KENOM 389765)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_389765/files/images/record_DE-MUS-099114_kenom_389765_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_389765/1/-/',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'Florian Batorfi, Staatliche Münzsammlung München',
+		via: 'KENOM'
+	},
+	'Real of Martin I, Valencia, 1396–1410 (KENOM 429195)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-15_kenom_429195/files/images/record_DE-15_kenom_429195_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-15_kenom_429195/1/-/',
+		license: 'CC0 1.0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Pooya Sedighi, Universitätsbibliothek Leipzig',
+		via: 'KENOM'
+	},
 	// MuIS, the Estonian museums' catalogue (licence shown on the object's page), through Europeana.
 	'Paberraha Divdesmit Latvijas Rublu 1992 (Võrumaa Muuseum, VK 5328:8 N 68:2)': {
 		image:
@@ -3756,6 +3793,8 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * is otherwise taken to be of the currency's last years.
  */
 export const PICTURE_YEARS: Record<string, number> = {
+	// Philip III's reign; the coin's own year is not given, so it sorts in the middle.
+	'Dihuité de Felipe III de España. Ceca de Valencia. Museo de Prehistoria de Valencia.jpg': 1610,
 	// England's flag over the colonies until the union of 1707 (FLAG_ERAS), whose first year is centuries
 	// before any colonial pound's
 	'Flag of England.svg': 1706,
@@ -5744,6 +5783,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Gold half shekel of the Libyan revolt, 241–238 BCE'
 		}
 	],
+	'X-RUA': [
+		{
+			file: 'Государственная ассигнация 10 рублей, 1812. № 4575440--museum-cbr-ru.webp',
+			shape: 'note',
+			alt: 'State assignat for 10 rubles, 1812 (Bank of Russia museum)'
+		},
+		{
+			file: 'RUS-A11b-Russian State Assignat-50 Rubles (1807).jpg',
+			shape: 'note',
+			alt: 'State assignat for 50 rubles, 1807 (National Museum of American History)'
+		}
+	],
 	'X-RUG': [
 		{
 			file: 'Various grivnas (GIM) 01 by shakko.jpg',
@@ -6685,6 +6736,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'MAN Hispalois dobleducado Valencia FernandoII.jpg',
 			shape: 'coin',
 			alt: 'Gold double ducat of Ferdinand II, Valencia, 1505–1516 (Museo Arqueológico Nacional)'
+		},
+		{
+			file: 'Dihuité de Felipe III de España. Ceca de Valencia. Museo de Prehistoria de Valencia.jpg',
+			shape: 'coin',
+			alt: 'Silver dihuité of Philip III, Valencia, 1598–1621 (Museu de Prehistòria de València)'
+		},
+		{
+			file: 'Real of Martin I, Valencia, 1396–1410 (KENOM 429195)',
+			shape: 'coin',
+			alt: 'Silver real of Martin I, Valencia, 1396–1410'
 		}
 	],
 	'X-ESY': [
@@ -7070,6 +7131,23 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'String of cowrie shells, West Africa (NMAAHC 2014.182.59)',
 			shape: 'object',
 			alt: 'String of sixty cowries used as money in West Africa, 1800s–1900s'
+		}
+	],
+	'X-DEF': [
+		{
+			file: 'Frankfurt taler, 1638 (KENOM 389765)',
+			shape: 'coin',
+			alt: 'Silver taler of the Imperial City of Frankfurt, 1638'
+		},
+		{
+			file: 'Frankfurt goldgulden, 1618 (KENOM 389450)',
+			shape: 'coin',
+			alt: 'Gold gulden of the Imperial City of Frankfurt, 1618'
+		},
+		{
+			file: 'Frankfurt goldgulden, 1508 (KENOM 389345)',
+			shape: 'coin',
+			alt: 'Gold gulden of Frankfurt, 1508, with St John the Baptist'
 		}
 	],
 	'X-DEA': [

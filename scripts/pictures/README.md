@@ -317,6 +317,14 @@ The cowries of the Niger bend and the Guinea coast came from the Maldives. Both 
 cowries on a Maldivian beach (Frédéric Ducarme, CC BY-SA 4.0) and Maldivian specimens at Naturalis
 (CC0).
 
+Frankfurt's gulden of account shows the city's own coins: gold gulden of 1508 and 1618 and a taler of
+1638 from the Staatliche Münzsammlung München through KENOM (CC BY-NC-SA 4.0). None of the 1300s or 1400s is used: the Historisches Museum Frankfurt's gold gulden of the 1400s on Commons are GFDL, and KENOM's Frankfurt gulden of 1410–1433 (Museum für Ur- und Frühgeschichte Thüringens) CC BY-NC-ND, licences the pipeline does not accept. The Valencian lliura adds a real of Martin I (1396–1410; Universitätsbibliothek Leipzig
+through KENOM, CC0) and a dihuité of Philip III (Museu de Prehistòria de València, CC BY-SA 4.0). No
+Valencian coin of the 1400s with a free licence was found: the real of Alfonso V on Commons is a
+dealer's photograph (D15), and KENOM's reals of Ferdinand II are Navarre's. The assignat ruble shows a 50-ruble note of
+1807 (National Museum of American History) and a 10-ruble note of 1812 (Bank of Russia museum), both
+public domain; the other assignats on Commons come from dealers' or collectors' sites (D15).
+
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
 The Swedish riksdaler of 1777–1873 has a 1 riksdaler specie of 1845 (CC BY-SA 3.0) as its icon. The
