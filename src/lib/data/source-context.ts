@@ -432,6 +432,12 @@ export const CONTEXT: Record<
 		context:
 			'The Carthaginian electrum shekel’s gold, 350–270 BCE: 9.4 g at 95% (c. 350–320), 7.2 g at 72% (310s), 7.2 g at 45% (c. 270), from Jenkins and Lewis’s groups.'
 	},
+	'wiki-convention-gulden': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The gulden’s silver under the Convention of 1754: 1/20 of a Cologne mark, 11.6928 g, used for 1754–1796, before Austria’s paper money fell away from the coin.'
+	},
 	'wiki-grivna': {
 		group: 'fx',
 		tier: 'D',

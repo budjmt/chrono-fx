@@ -7228,6 +7228,28 @@ const WIRE = (quote: string | string[]) => doc('ruwiki-provolochnye', quote);
  * silver, a Novgorod ingot of 204 g (Kievan ones 140–165 g), from the eleventh century: D.
  */
 const GRIVNA = (quote: string | string[]) => doc('enwiki-grivna', quote);
+/**
+ * The convention gulden (R-024, 2026-12-14): from the Convention of 1754, half a Conventionsthaler,
+ * 1/20 of a Cologne mark of silver. 1797–1857 are left out: Austria's paper money (the
+ * Bancozettel, then the Wiener Währung of 1811) fell away from the coin, and which of the two
+ * the gulden of account was in those years is not settled. Yearly rates begin in 1858.
+ */
+const CONVENTION_GULDEN_STANDARDS: Standard[] = [
+	{
+		years: [1754, 1796],
+		grams: 11.6928,
+		tier: 'B',
+		how: 'The convention standard: 1/20 of a Cologne mark, 11.6928 g of silver. Pribram’s Vienna series (Allen–Unger) gives 11.71 g for 1750–1766 and 11.68 g from 1767, within 0.2%.',
+		cites: [
+			wiki(
+				'Austro-Hungarian gulden',
+				'The Gulden was defined as half of a Conventionsthaler, equivalent to 1⁄20 of a Cologne mark of silver, or 11.6928 g.'
+			)
+		],
+		source: 'wiki-convention-gulden'
+	}
+];
+
 const GRIVNA_STANDARDS: Standard[] = [
 	{
 		years: [1001, 1399],
@@ -7567,6 +7589,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 		anchors: anchorsOf([...MUSCOVY_EARLY, ...MUSCOVY_STANDARDS])
 	},
 	{ id: 'X-RUG', hub: 'XAG', reach: REACH, anchors: anchorsOf(GRIVNA_STANDARDS) },
+	{ id: 'X-AHG', hub: 'XAG', reach: 0, anchors: anchorsOf(CONVENTION_GULDEN_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-ING', hub: 'XAU', reach: 150, anchors: anchorsOf(GUPTA_STANDARDS) },
@@ -7780,6 +7803,7 @@ export const ANCIENT_CITES = [
 		...UMAYYAD_STANDARDS,
 		...DARIC_STANDARDS,
 		...MUSCOVY_STANDARDS,
+		...CONVENTION_GULDEN_STANDARDS,
 		...MARAVEDI_STANDARDS,
 		...TANKA_STANDARDS,
 		...GUPTA_STANDARDS,
