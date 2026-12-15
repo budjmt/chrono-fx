@@ -1163,6 +1163,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'bransbourg-2012': {
+		id: 'bransbourg-2012',
+		name: 'Bransbourg, Rome and the Economic Integration of Empire (ISAW Papers 3, 2012)',
+		url: 'https://dlib.nyu.edu/awdl/isaw/isaw-papers/3/',
+		license: 'CC BY',
+		ref: {
+			type: 'article',
+			author: 'Bransbourg, G.',
+			date: '2012',
+			title: 'Rome and the Economic Integration of Empire',
+			detail: 'ISAW Papers 3, ¶ 72 (Sosin on Delian wheat prices)',
+			publisher: 'Institute for the Study of the Ancient World, New York University',
+			url: 'https://dlib.nyu.edu/awdl/isaw/isaw-papers/3/',
+			retrieved: '2026-12-14'
+		}
+	},
 	'reger-1994': {
 		id: 'reger-1994',
 		name: 'Reger, Regionalism and Change in the Economy of Independent Delos (1994): wheat prices on Delos, 282–169 BCE',

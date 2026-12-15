@@ -759,9 +759,9 @@ export const CONTEXT: Record<
 	},
 	'reger-1994': {
 		group: 'fx',
-		tier: 'C',
+		tier: 'D',
 		context:
-			'Wheat on Delos, 282–169 BCE: what Apollo’s temple paid, in the accounts its officials kept in Athenian-standard drachmas, as Reger tabulates them. In 282 BCE seven monthly prices of 4½ to 10 drachmas a medimnos of 52.2 litres; in 190–169 BCE 10 to 11, bought for a festival. Real purchases, which Reger argues were at market prices, on one Aegean island.'
+			'Wheat on Delos, 282–169 BCE: what Apollo’s temple paid, in the accounts its officials kept in Athenian-standard drachmas, as Reger tabulates them. In 282 BCE seven monthly prices of 4½ to 10 drachmas a medimnos of 52.2 litres; in 190–169 BCE 10 to 11, bought for a festival. Real purchases, which Reger argues were at market prices, on one Aegean island; but Sosin argued for prices about half as high, so rated D.'
 	},
 	'yonge-1851': {
 		group: 'fx',

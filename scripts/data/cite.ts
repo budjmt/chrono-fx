@@ -99,6 +99,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg034/tlg0014.tlg034.perseus-eng2.xml',
 		html: true
 	},
+	'bransbourg-2012': {
+		citation:
+			'Bransbourg, G. (2012). Rome and the Economic Integration of Empire. ISAW Papers 3 (CC BY)',
+		url: 'https://dlib.nyu.edu/awdl/isaw/isaw-papers/3/',
+		text: 'https://dlib.nyu.edu/awdl/isaw/isaw-papers/3/',
+		html: true
+	},
 	'reger-1994': {
 		citation:
 			'Reger, G. (1994). Regionalism and Change in the Economy of Independent Delos, 314–167 B.C. Berkeley: University of California Press (UC Press E-Books Collection)',

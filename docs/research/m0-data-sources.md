@@ -1441,7 +1441,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   drachmas, bought for the Posideia (also Table 4.7). The hieropoioi converted "all payments into" Athenian-standard
   equivalents (ch. 1), so hub `X-XAR`; Reger argues the temple bought "on the open market at fair market prices".
   His medimnos: 48 khoinikes = 52.176 l (Athens's point keeps Wikipedia's 51.84). 282 BCE at the geometric mean, 6.67
-  dr (derived), with the monthly range; C for all five. Joined 281–170 BCE (E); not to Athens's 404 BCE (123 years).
+  dr (derived), with the monthly range. Joined 281–170 BCE (E). **Disputed (added 2026-12-14, the user's
+  decision):** Bransbourg (ISAW Papers 3, 2012, CC BY, ¶ 72) reports that Sosin ("Grain for Andros", _Hermes_ 130,
+  2002, not read) argued for 4 to 7 drachmas a medimnos, "dividing Gary Reger's prices by a factor of nearly two". All
+  five points are now D, and 190–169 BCE's ranges reach down to half Reger's price (282 BCE's monthly range already
+  spans Sosin's).
 - **Wheat in Sicily, 73–71 BCE (2026-12-14, R-088):** Cicero, _Against Verres_ 2.3.189, in Yonge's translation
   (1851, public domain, Internet Archive's text, p. 380): "when a modius of wheat in Sicily cost two sesterces, as his
   letter which was sent to you declares, or at most, three", while "the senate had valued that corn at four sesterces

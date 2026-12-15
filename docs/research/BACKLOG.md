@@ -2596,14 +2596,19 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   and would step at 1208, for 37 years at E.
 - **Done 2026-12-14 (Claude Code):** Delos 282–169 BCE from Reger (1994, free to read in the UC Press E-Books
   Collection): the temple's wheat in Athenian-standard drachmas, seven monthly prices in 282 BCE and one each in 190,
-  178, 174 and 169 BCE, C, joined between them (E). The Massinissa sale (3 to 4 dr 1 ob, "considerably below the
+  178, 174 and 169 BCE, joined between them (E). D, not C (the user's decision): Sosin (_Hermes_ 2002, not read)
+  would halve Reger's prices, as Bransbourg (ISAW Papers 3) reports; the second-century ranges reach down to half. The Massinissa sale (3 to 4 dr 1 ob, "considerably below the
   market price") is not used. Reger's barley prices (Table III.4) could serve "In barley" for the same years.
   Athens about 335 BCE from Demosthenes 34.39 (Murray, Perseus, CC BY-SA): "the normal price of five drachmae a
   medimnus", D, which joins 404 and 282 BCE (E).
 - **Question:** (1) A wheat price in English or other western European silver for the 1170s–1200s, which would join
   Clark's 1208 directly (none found in an open source). (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
   and Miletos 1073, which R-050 left unconverted until their documents are checked: are they sound? (3) An open
-  source for wheat in 168 BCE – 1 CE.
+  source for wheat in 168 BCE – 1 CE. Bransbourg (ISAW Papers 3, 2012): "We have no hint regarding grain prices at
+  Rome during that period except for the subsidized Gracchan scheme." The newer compilations, Rathbone, "Mediterranean
+  and Near Eastern Grain Prices c. 300 to 31 BC" (in Baker and Jursa, eds., 2014) and Rathbone and von Reden,
+  "Mediterranean grain prices in classical antiquity" (in van der Spek et al., eds., 2015), are not open; read them
+  first. (4) Sosin, "Grain for Andros", _Hermes_ 130 (2002): his case against Reger's Delian prices.
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.
 
 ## Ideas (post-v1)

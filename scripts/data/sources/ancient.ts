@@ -4879,7 +4879,8 @@ const athensWheat = (): AncientAnchor => ({
  * Wheat on Delos, 282–169 BCE, from the temple accounts as Reger tabulates them (Appendix III, Table
  * III.5): drachmas a medimnos, which the hieropoioi kept in Athenian-standard equivalents, at his
  * 52.176 litres a medimnos. 282 BCE: seven monthly prices, 4½ to 10 dr, unmilled (milling was paid
- * apart); 190, 178, 174 and 169 BCE: one purchase each for the Posideia, 10 to 11 dr. C: real
+ * apart); 190, 178, 174 and 169 BCE: one purchase each for the Posideia, 10 to 11 dr. D (Sosin
+ * would halve them; see SOSIN_NOTE), though real
  * purchases, which Reger argues were at market prices, on one island.
  */
 const DELOS_MEDIMNOS_HL = 0.52176;
@@ -4900,6 +4901,14 @@ const DELOS_WHEAT_CITES = [
 	doc('reger-1994', 'price of wheat 10 dr'),
 	doc('reger-1994', 'price of wheat 11 dr')
 ];
+/** Sosin (Hermes 2002, not read) would halve Reger's prices, as Bransbourg reports. */
+const SOSIN_CITES = [
+	doc(
+		'bransbourg-2012',
+		'has been carefully challenged by Joshua Sosin, who concluded that a range of 4 to 7 drachmas per medimnos was certainly proper, hence dividing Gary Reger’s prices by a factor of nearly two'
+	)
+];
+const SOSIN_NOTE = `Reger’s prices are disputed: Sosin argued for 4 to 7 drachmas a medimnos, about half Reger’s, as Bransbourg reports (Sosin’s article not read), so these are rated D, and the second-century ranges reach down to half. ${SOSIN_CITES.map(citeText).join(' ')}`;
 const DELOS_282 = [7, 6.5, 6, 4.5, 6.833, 7, 10];
 const DELOS_LATER: [number, number, string][] = [
 	[-189, 10, 'ID 401.22'],
@@ -4910,7 +4919,7 @@ const DELOS_LATER: [number, number, string][] = [
 const delosHl = (drachmas: number) => DELOS_MEDIMNOS_HL / drachmas;
 const delosWheat = (): AncientAnchor[] => {
 	const mean = Math.exp(DELOS_282.reduce((s, x) => s + Math.log(x), 0) / DELOS_282.length);
-	const cites = DELOS_WHEAT_CITES.map(citeText).join(' ');
+	const cites = `${DELOS_WHEAT_CITES.map(citeText).join(' ')} ${SOSIN_NOTE}`;
 	return [
 		{
 			year: -281,
@@ -4918,7 +4927,7 @@ const delosWheat = (): AncientAnchor[] => {
 			value: delosHl(mean),
 			low: delosHl(Math.max(...DELOS_282)),
 			high: delosHl(Math.min(...DELOS_282)),
-			tier: 'C',
+			tier: 'D',
 			source: 'reger-1994',
 			note: `Wheat on Delos, 282 BCE: seven monthly prices in the temple accounts (IG XI 2.158), 4½ to 10 drachmas a medimnos, ${mean.toFixed(2)} on average (geometric, derived), unmilled; at 52.176 litres a medimnos, ${(100 * delosHl(mean)).toFixed(1)} litres a drachma. The accounts are kept in Athenian-standard drachmas. ${cites}`,
 			hub: 'X-XAR'
@@ -4927,7 +4936,9 @@ const delosWheat = (): AncientAnchor[] => {
 			year,
 			span: 0,
 			value: delosHl(drachmas),
-			tier: 'C' as const,
+			low: delosHl(drachmas),
+			high: delosHl(drachmas / 2),
+			tier: 'D' as const,
 			source: 'reger-1994',
 			note: `Wheat on Delos, ${1 - year} BCE: ${drachmas} drachmas a medimnos, bought for the Posideia (${ref}, as Reger tabulates it); at 52.176 litres a medimnos, ${(100 * delosHl(drachmas)).toFixed(1)} litres a drachma (derived). The accounts are kept in Athenian-standard drachmas. ${cites}`,
 			hub: 'X-XAR'
@@ -8950,6 +8961,7 @@ export const ANCIENT_CITES = [
 	...RATION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 3300–2601 BCE (ration)', cite })),
 	...VERRES_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 73–71 BCE (Sicily)', cite })),
 	...DELOS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 282–169 BCE (Delos)', cite })),
+	...SOSIN_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 282–169 BCE (Delos, Sosin)', cite })),
 	...DEMOSTHENES_WHEAT_CITES.map((cite) => ({
 		label: 'ANCIENT X-XWT about 335 BCE (Athens)',
 		cite

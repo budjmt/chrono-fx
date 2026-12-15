@@ -2513,12 +2513,12 @@ describe('golden: wheat in Sicily, 73–71 BCE, from Cicero (R-088)', () => {
 });
 
 describe('golden: wheat on Delos, 282–169 BCE, from Reger (R-088)', () => {
-	it('prices an Athenian drachma from the temple accounts, 52.176 litres a medimnos, C', () => {
+	it('prices an Athenian drachma from the temple accounts, 52.176 litres a medimnos, D (Sosin)', () => {
 		// 282 BCE (-281): geometric mean of 7, 6.5, 6, 4.5, 6.833, 7 and 10 drachmas a medimnos.
 		const mean = Math.exp([7, 6.5, 6, 4.5, 6.833, 7, 10].reduce((s, x) => s + Math.log(x), 0) / 7);
 		const r = run(1, 'X-XAR', -281, 'X-XWT', -281, 'cti');
 		near(amount(r), 0.52176 / mean, 1e-5);
-		expect(r).toMatchObject({ tier: 'C' });
+		expect(r).toMatchObject({ tier: 'D' });
 		// 174 BCE (-173): 11 drachmas.
 		near(amount(run(1, 'X-XAR', -173, 'X-XWT', -173, 'cti')), 0.52176 / 11, 1e-5);
 	});
