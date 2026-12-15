@@ -2569,8 +2569,12 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   grain market prints only figures; the user chose to cite the prices as facts. The file's values equal Allen–Unger's
   where they overlap (1237–1262). Cost: the hyperpyron's join of 1171–1207 (E) and 1228–1229 is lost, as England's
   points in silver now fall between the hyperpyron's.
-- **Question:** (1) An interpolation that joins a hub's own points across another hub's (so 1171–1207 joins
-  again), if it can be defined safely. (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
+- **Decided 2026-12-14 (the user, on Claude Code's recommendation):** the interpolation stays as it is, joining
+  only neighbouring points with the same hub. Joining the hyperpyron's 1170 and 1227 across England's points would
+  need a precedence rule in the engine for every series, would put a Constantinople estimate beside English prices,
+  and would step at 1208, for 37 years at E.
+- **Question:** (1) A wheat price in English or other western European silver for the 1170s–1200s, which would join
+  Clark's 1208 directly (none found in an open source). (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
   and Miletos 1073, which R-050 left unconverted until their documents are checked: are they sound? (3) An open
   source for Hellenistic or Ptolemaic wheat in drachmas an artaba, 394 BCE – 1 CE.
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.
