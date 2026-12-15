@@ -21,7 +21,12 @@ import {
 } from './allen-unger.js';
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, bookText, citeText, doc, read, wiki, type Citation, type DocId } from '../cite.js';
-import { WEST_INDIES, WEST_INDIES_CITES, westIndiesSeries } from './mccusker.js';
+import {
+	WEST_INDIES,
+	WEST_INDIES_CITES,
+	WEST_INDIES_PAR_CITES,
+	westIndiesSeries
+} from './mccusker.js';
 import {
 	DELHI_STANDARDS,
 	DEYELL_CURRENCIES,
@@ -9280,6 +9285,10 @@ export const ANCIENT_FX: AncientSeries[] = [
 
 export const ANCIENT_CITES = [
 	...WEST_INDIES_CITES.map((cite, i) => ({ label: `ANCIENT West Indies (McCusker) ${i}`, cite })),
+	...WEST_INDIES_PAR_CITES.map((cite, i) => ({
+		label: `ANCIENT West Indies (Chalmers) ${i}`,
+		cite
+	})),
 	...DARIC_CITES.map((cite, i) => ({ label: `ANCIENT XAU in XAG (daric) ${i}`, cite })),
 	...AUREUS_CITES.map((cite, i) => ({ label: `ANCIENT XAU in XAG (aureus) ${i}`, cite })),
 	{ label: 'ANCIENT X-XVL 1472 (in ducats)', cite: VENLIRA_1472_CITE },

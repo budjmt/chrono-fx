@@ -2333,6 +2333,13 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
   1738–1770, no years printed 1750–1763). McCusker's pars from the text are in the notes and not carried on.
   Montserrat (three rates in a footnote), the Bahamas, Dominica and St Vincent have no table. Still open: a source
   for 1776–1839, and links to the Jamaican pound (1840) and others.
+- 2026-12-15: after 1775, coin pars from Chalmers, A History of Currency in the British Colonies (1893), by the user's
+  decision: each island's rating of the Spanish doubloon in currency over its 64s sterling (derived). Jamaica
+  1788–1802 at 1.64 (£5 5s, D) and 1803–1839 at 1.667 (£5 6s 8d, C), with a link to the Jamaican pound in 1840 at
+  1.667 (A, the Act of 1839); Barbados 1791–1815 at 1.41 (90s, C) and 1816–1838 at 1.56 (£5, D). Pars, not
+  exchange rates: Jamaica's 1775 exchange sat about 9% below the par of its day. 1776–1787 (Jamaica) and 1776–1790
+  (Barbados) are bridged at E. Still open: exchange rates for 1776–1839, and the Leeward Islands, Grenada and
+  Bermuda after 1775.
 - **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
   years after 1775.
 

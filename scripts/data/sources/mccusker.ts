@@ -6,7 +6,7 @@
  * the monthly figures in the years with a quotation every month, except 1726 and 1732.
  */
 import type { Currency, Tier } from '../../../src/lib/domain/types.js';
-import { citeText, read, type Citation } from '../cite.js';
+import { book, citeText, read, type Citation } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 
 export const MCCUSKER_AGIO_CITE = read(
@@ -499,23 +499,114 @@ const citeOf = (c: Colony) => mccusker(`Table ${c.table}, ${c.pages}`, [c.title,
 
 export const WEST_INDIES_CITES: Citation[] = COLONIES.map(citeOf);
 
+/**
+ * After 1775 (R-076, 2026-12-15, by the user's decision): coin pars from Chalmers, A History of
+ * Currency in the British Colonies (1893). Each island's rating of the Spanish gold doubloon in its
+ * currency, divided by the doubloon's 64s sterling (Chalmers p. 55; the rate of the Order in
+ * Council of 1838, p. 111), derived. Pars, not exchange rates: in 1775 Jamaica's exchange (1.40)
+ * sat about 9% below the doubloon's par. The years between McCusker's last rate and the first par
+ * are bridged by the series' reach, at E.
+ */
+const CHALMERS = (page: number, quote: string | string[]) => book('chalmers-1893', page, quote);
+const DOUBLOON_STERLING = CHALMERS(55, 'worth only 64 s. sterling');
+const DOUBLOON_1838 = CHALMERS(
+	111,
+	'the doubloon and dollar were rated (for the West Indies and British Guiana) at 64'
+);
+interface Par {
+	years: [number, number];
+	shillings: number;
+	tier: Tier;
+	how: string;
+	cites: Citation[];
+}
+const PARS: Record<string, Par[]> = {
+	'X-JMC': [
+		{
+			years: [1788, 1802],
+			shillings: 105,
+			tier: 'D',
+			how: 'the doubloon rated at £5 5s currency by custom (Edwardes, writing of 1788, as Chalmers gives him)',
+			cites: [
+				CHALMERS(107, 'currency price of the Spanish doubloon and Spanish dollar to'),
+				CHALMERS(108, 'writing with reference to 1788')
+			]
+		},
+		{
+			years: [1803, 1839],
+			shillings: 320 / 3,
+			tier: 'C',
+			how: 'the doubloon rated at £5 6s 8d currency (Dallas, 1803; an anonymous account of 1808), the rate the island’s Act of 1839 used to settle contracts in currency at £166 13s 4d to £100 sterling. From 1822 the island also paid in its own paper, on which coin carried a premium of 2–7% in 1838',
+			cites: [
+				CHALMERS(
+					108,
+					'Jamaica raised the local price of its standard coin the doubloon, from five guineas to'
+				),
+				CHALMERS(108, 'whose "History of the Maroons" is dated 1803'),
+				CHALMERS(111, [
+					'That existing contracts in local currency should be settled at the rate of 166',
+					'Jamaica currency for every 100'
+				])
+			]
+		}
+	],
+	'X-BBC': [
+		{
+			years: [1791, 1815],
+			shillings: 90,
+			tier: 'C',
+			how: 'the doubloon rated at 90s currency by the governor’s proclamation of 4 August 1791, with the silver dollar at 6s 3d, which gives about the same',
+			cites: [
+				CHALMERS(54, 'on the 4th August 1791 issued a Proclamation'),
+				CHALMERS(55, 'rated the dollar at 6 s. 3 d. and the doubloon at 90 s.')
+			]
+		},
+		{
+			years: [1816, 1838],
+			shillings: 100,
+			tier: 'D',
+			how: 'the doubloon raised to £5 currency by the merchants in 1816, after which silver left the island and gold was the standard',
+			cites: [CHALMERS(55, 'decided to raise the doubloon to')]
+		}
+	]
+};
+export const WEST_INDIES_PAR_CITES: Citation[] = [
+	DOUBLOON_STERLING,
+	DOUBLOON_1838,
+	...Object.values(PARS).flatMap((ps) => ps.flatMap((p) => p.cites))
+];
+const parAnchors = (colony: string, pars: Par[]): AncientAnchor[] =>
+	pars.map((p) => {
+		const value = p.shillings / 64;
+		const [from, to] = p.years;
+		return {
+			year: (from + to) / 2,
+			span: (to - from) / 2,
+			value,
+			tier: p.tier,
+			source: 'chalmers-1893',
+			note: `${colony} currency, ${from}–${to}: a coin par, not an exchange rate: ${p.how}. At the doubloon’s 64s sterling, ${value.toFixed(4)} currency to the pound sterling (derived). ${[...p.cites, DOUBLOON_STERLING].map(citeText).join(' ')}`
+		};
+	});
 export const westIndiesSeries = (reach: number): AncientSeries[] =>
 	COLONIES.map((c) => ({
 		id: c.id,
 		hub: 'GBP',
 		reach,
-		anchors: TABLES[c.table]!.map(([year, avg, months]): AncientAnchor => {
-			const tier: Tier = months > 1 ? 'C' : 'D';
-			return {
-				year,
-				span: 0,
-				value: avg / 100,
-				tier,
-				source: 'mccusker-1978',
-				note: `${c.colony} currency, ${year}: £${avg.toFixed(2)} to £100 sterling, the average of ${months === 1 ? 'one quotation' : `${months} monthly quotations`} of the rate of exchange on London (McCusker, Table ${c.table}). ${c.par} ${citeText(citeOf(c))}`
-			};
-		})
+		anchors: [...mcCuskerAnchors(c), ...parAnchors(c.colony, PARS[c.id] ?? [])]
 	}));
+const mcCuskerAnchors = (c: (typeof COLONIES)[number]): AncientAnchor[] =>
+	TABLES[c.table]!.map(([year, avg, months]): AncientAnchor => {
+		const tier: Tier = months > 1 ? 'C' : 'D';
+		return {
+			year,
+			span: 0,
+			value: avg / 100,
+			tier,
+			source: 'mccusker-1978',
+			note: `${c.colony} currency, ${year}: £${avg.toFixed(2)} to £100 sterling, the average of ${months === 1 ? 'one quotation' : `${months} monthly quotations`} of the rate of exchange on London (McCusker, Table ${c.table}). ${c.par} ${citeText(citeOf(c))}`
+		};
+	});
 
 const pound = (
 	id: string,

@@ -1953,6 +1953,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(per('X-KNN', 1765), 1.725, 1e-6);
 		near(per('X-BMC', 1745), 1.47, 1e-6);
 		expect(run(1, 'X-BMC', 1745, 'GBP', 1745, 'cti')).toMatchObject({ tier: 'D' });
+		// After 1775, Chalmers' doubloon pars: £5 6s 8d currency to 64s sterling in Jamaica, the
+		// 1839 Act's £166 13s 4d to £100; £5 5s by custom from 1788 (D); Barbados 90s from 1791.
+		near(per('X-JMC', 1820), 5 / 3, 1e-5);
+		expect(run(1, 'X-JMC', 1820, 'GBP', 1820, 'cti')).toMatchObject({ tier: 'C' });
+		near(per('X-JMC', 1795), 105 / 64, 1e-5);
+		expect(run(1, 'X-JMC', 1795, 'GBP', 1795, 'cti')).toMatchObject({ tier: 'D' });
+		near(per('X-BBC', 1800), 90 / 64, 1e-5);
+		near(per('X-BBC', 1830), 100 / 64, 1e-5);
 	});
 
 	it('values early medieval North India’s coins by Deyell’s silver (R-024)', () => {

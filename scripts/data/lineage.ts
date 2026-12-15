@@ -1347,6 +1347,17 @@ export const LINEAGE: LineageLink[] = [
 		...link('X-XWD', 'XCD', '1965', 1, 'B', WIKI('British West Indies dollar')),
 		primarySuccessor: true
 	},
+	link('X-JMC', 'X-JMP', '1840', 5 / 3, 'A', {
+		...OFFICIAL(
+			'X-JMC → X-JMP',
+			book('chalmers-1893', 111, [
+				'That existing contracts in local currency should be settled at the rate of 166',
+				'Jamaica currency for every 100'
+			]),
+			111
+		),
+		note: 'The Act of 1839 (3 Vic. cap. 39) made the currency of the United Kingdom Jamaica’s from 31 December 1840, settling contracts in currency at £166 13s 4d to £100 sterling'
+	}),
 	link('X-JMP', 'JMD', '1969-09-08', 0.5, 'B', {
 		...WIKI('Jamaican pound'),
 		note: 'The dollar was worth 10 shillings, half a pound'
