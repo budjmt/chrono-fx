@@ -2573,6 +2573,154 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Jennifer McNair, Museums Victoria',
 		via: 'Museums Victoria'
 	},
+	// Museums Victoria: licence and photographer as Openverse records them (2026-12-15).
+	'Anchor money quarter dollar, British West Indies, 1822 (Museums Victoria 77233)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/3/495803-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/77233',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Anchor money quarter dollar, British West Indies, 1822, reverse (Museums Victoria 77233)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/5/495805-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/77233',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Anchor money quarter dollar, British West Indies, 1822 (Museums Victoria 51533)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/15/495815-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/51533',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Anchor money quarter dollar, British West Indies, 1822 (Museums Victoria 51532)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/11/495811-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/51532',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Anchor money eighth dollar, British West Indies, 1822 (Museums Victoria 51534)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/27/495827-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/51534',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Anchor money sixteenth dollar, British West Indies, 1822 (Museums Victoria 58756)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/5/495855-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/58756',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Anchor money sixteenth dollar, British West Indies, 1822 (Museums Victoria 51537)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/43/495843-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/51537',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Anchor money sixteenth dollar, British West Indies, 1822, reverse (Museums Victoria 51536)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/41/495841-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/51536',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Three halfpence, Jamaica, 1834 (Museums Victoria 1408145)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/46/520896-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/1408145',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Jennifer McNair, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Penny token of Sir Philip Gibbes, Barbados, 1792 (Museums Victoria 77236)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/45/495895-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/77236',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Penny token of William Smith, Kingston, Jamaica, before 1840 (Museums Victoria 78991)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/14/519064-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/78991',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	// Smithsonian Open Access (CC0 object and image records), 2026-12-15.
+	'Barbados pineapple penny, 1788 (NMAAHC 2018.17.13)': {
+		image: 'https://ids.si.edu/ids/deliveryService?id=NMAAHC-2018_17_13_002&max=1600',
+		page: 'https://nmaahc.si.edu/object/nmaahc_2018.17.13',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'National Museum of African American History and Culture',
+		via: 'the Smithsonian'
+	},
+	'String of cowrie shells, West Africa (NMAAHC 2014.182.59)': {
+		image: 'https://ids.si.edu/ids/deliveryService?id=NMAAHC-2725C85FC2C22_5001&max=1600',
+		page: 'https://nmaahc.si.edu/object/nmaahc_2014.182.59',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'National Museum of African American History and Culture',
+		via: 'the Smithsonian'
+	},
+	// American Numismatic Society: images under the Public Domain Mark, as each record's NUDS/XML states
+	// (`<license for="images">`), 2026-12-15.
+	'Dominica moco, 1798 (ANS 1996.31.1)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1996.31.1',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1996.31.1. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Tortola cut half dollar, 1801 (ANS 1969.222.3382)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.222.3382.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.222.3382',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.222.3382. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'St Kitts black dog, 1801 (ANS 1965.267.9)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1965/1965.267.9.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1965.267.9',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1965.267.9. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Nevis dog, 1801 (ANS 1969.222.3405)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.222.3405.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.222.3405',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.222.3405. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Montserrat cut half bitt, before 1801 (ANS 1913.130.104)': {
+		image: 'https://numismatics.org/collectionimages/19001949/1913/1913.130.104.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1913.130.104',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1913.130.104. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	// MuIS, the Estonian museums' catalogue (licence shown on the object's page), through Europeana.
 	'Paberraha Divdesmit Latvijas Rublu 1992 (Võrumaa Muuseum, VK 5328:8 N 68:2)': {
 		image:
@@ -6549,6 +6697,116 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Bermuda Penny 1793 - George III.jpg',
 			shape: 'coin',
 			alt: 'Copper penny of Bermuda, 1793'
+		}
+	],
+	'X-BBC': [
+		{
+			file: 'Anchor money quarter dollar, British West Indies, 1822 (Museums Victoria 77233)',
+			shape: 'coin',
+			alt: 'Silver quarter dollar of the British "anchor money", 1822, struck primarily for Barbados'
+		},
+		{
+			file: 'Penny token of Sir Philip Gibbes, Barbados, 1792 (Museums Victoria 77236)',
+			shape: 'coin',
+			alt: 'Copper penny token of Sir Philip Gibbes for Barbados, 1792'
+		},
+		{
+			file: 'Barbados pineapple penny, 1788 (NMAAHC 2018.17.13)',
+			shape: 'coin',
+			alt: 'Copper pineapple penny of Barbados, 1788'
+		}
+	],
+	'X-JMC': [
+		{
+			file: 'Penny token of William Smith, Kingston, Jamaica, before 1840 (Museums Victoria 78991)',
+			shape: 'coin',
+			alt: 'Copper penny token of William Smith, Kingston, Jamaica, before 1840'
+		},
+		{
+			file: 'Three halfpence, Jamaica, 1834 (Museums Victoria 1408145)',
+			shape: 'coin',
+			alt: 'Silver three halfpence of 1834, the British coin imported into Jamaica that year'
+		}
+	],
+	'X-AGC': [
+		{
+			file: 'Anchor money quarter dollar, British West Indies, 1822 (Museums Victoria 51533)',
+			shape: 'coin',
+			alt: 'Silver quarter dollar of the British "anchor money" sent to the Leeward Islands, 1822'
+		}
+	],
+	'X-MSC': [
+		{
+			file: 'Anchor money quarter dollar, British West Indies, 1822 (Museums Victoria 51532)',
+			shape: 'coin',
+			alt: 'Silver quarter dollar of the British "anchor money" sent to the Leeward Islands, 1822'
+		},
+		{
+			file: 'Montserrat cut half bitt, before 1801 (ANS 1913.130.104)',
+			shape: 'object',
+			alt: 'Silver half bitt of Montserrat, before 1801: a quarter of a Spanish pistareen stamped M'
+		}
+	],
+	'X-KNC': [
+		{
+			file: 'Anchor money sixteenth dollar, British West Indies, 1822 (Museums Victoria 58756)',
+			shape: 'coin',
+			alt: 'Silver sixteenth of a dollar of the British "anchor money" sent to the Leeward Islands, 1822'
+		},
+		{
+			file: 'St Kitts black dog, 1801 (ANS 1965.267.9)',
+			shape: 'coin',
+			alt: 'Copper black dog of St Kitts, 1801: a French colonial sou of Cayenne stamped SK'
+		}
+	],
+	'X-KNN': [
+		{
+			file: 'Anchor money sixteenth dollar, British West Indies, 1822 (Museums Victoria 51537)',
+			shape: 'coin',
+			alt: 'Silver sixteenth of a dollar of the British "anchor money" sent to the Leeward Islands, 1822'
+		},
+		{
+			file: 'Nevis dog, 1801 (ANS 1969.222.3405)',
+			shape: 'coin',
+			alt: 'Copper dog of Nevis, 1801: a French colonial sou of Cayenne stamped NEVIS'
+		}
+	],
+	'X-DMC': [
+		{
+			file: 'Anchor money sixteenth dollar, British West Indies, 1822, reverse (Museums Victoria 51536)',
+			shape: 'coin',
+			alt: 'Silver sixteenth of a dollar of the British "anchor money" sent to the Leeward Islands, 1822: the arms side'
+		},
+		{
+			file: 'Dominica moco, 1798 (ANS 1996.31.1)',
+			shape: 'coin',
+			alt: 'Silver moco of Dominica, 1798, stamped with a D and a star'
+		}
+	],
+	'X-VGC': [
+		{
+			file: 'Anchor money quarter dollar, British West Indies, 1822, reverse (Museums Victoria 77233)',
+			shape: 'coin',
+			alt: 'Silver quarter dollar of the British "anchor money" sent to the Leeward Islands, 1822: the arms side'
+		},
+		{
+			file: 'Tortola cut half dollar, 1801 (ANS 1969.222.3382)',
+			shape: 'object',
+			alt: 'Half of a Spanish dollar cut and stamped TORTOLA, 1801'
+		}
+	],
+	'X-GDC': [
+		{
+			file: 'Anchor money eighth dollar, British West Indies, 1822 (Museums Victoria 51534)',
+			shape: 'coin',
+			alt: 'Silver eighth of a dollar of the British "anchor money", 1822, made current in Grenada in 1823'
+		}
+	],
+	'X-NGC': [
+		{
+			file: 'String of cowrie shells, West Africa (NMAAHC 2014.182.59)',
+			shape: 'object',
+			alt: 'String of sixty cowries used as money in West Africa, 1800s–1900s'
 		}
 	]
 };

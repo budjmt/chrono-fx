@@ -256,10 +256,20 @@ dealer) and zeno.ru's (a collectors' site), which include every Ayyubid gold din
 not used, so the Ayyubid 1100s show a silver dirham. Not found: an Abbasid dinar of the 1000s or
 1100s, and an Abbasid dirham after 1000. The North Indian coinages have a Gurjara-Pratihara silver coin (National
 Museum, New Delhi), a Kabul Shahi bull-and-horseman jital, Prithviraj III's jital and a gadhaiya
-paisa; the Coins of India site's and CNG's photographs were not used. Not found: a picture for the
-West Indies pounds of account (Barbados, Jamaica, Antigua, St Christopher, Nevis, Grenada) from
-their years (Bermuda, extended to 1841, has its penny of 1793), and one of cowries as
-money on the Guinea coast (Commons's photographs show them in today's rites or mixed displays).
+paisa; the Coins of India site's and CNG's photographs were not used. The West Indies pounds of
+account have nothing on Commons from their years apart from Bermuda's penny of 1793, so their
+pictures come from museums: Museums Victoria's "anchor money" of 1822 (CC BY 4.0) for Barbados,
+Grenada and the six Leeward Islands, where Chalmers (1893, pp. 21–22, 55, 76, 84) has it sent or
+made current; its Jamaican three halfpence of 1834, which Chalmers (p. 110) has imported that year,
+and a Kingston penny token; its Barbados penny token of 1792 and the Smithsonian's pineapple penny
+of 1788 (NMAAHC, CC0). The Guinea-coast cowrie has the NMAAHC's string of sixty cowries used in West
+Africa (CC0). The islands' own cut and stamped money comes from the American Numismatic Society,
+whose images of these coins carry the Public Domain Mark: Dominica's moco of 1798, a half dollar
+stamped TORTOLA in 1801, the St Kitts and Nevis "dogs" of 1801 (Cayenne sous stamped SK and NEVIS)
+and a Montserrat half bitt stamped M; pieces it records as forgeries were not used. The NMAH's
+Dominica bitts have no open-access photographs; Te Papa's 1788 Barbados penny is all rights
+reserved. The ANS answers slowly and resets connections when asked too fast: one request every 20
+to 30 seconds worked.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
