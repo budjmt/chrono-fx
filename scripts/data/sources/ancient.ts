@@ -1694,9 +1694,10 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: ['PL'],
 		region: 'europe',
-		// From Sigismund I's minting ordinance of 16 February 1528 to 1842, when the rouble became
-		// Congress Poland's only legal tender. Rates only from 1807 (ZLOTY_STANDARDS).
-		validFrom: 1528,
+		// From the Sejm's approval of 1496 (as a unit of account of 30 grosz; Sigismund I's ordinance
+		// made it legal tender in 1528) to 1842, when the rouble became Congress Poland's only legal
+		// tender. Jacks's grosz for 1497–1600 and 1701–1771 (allen-unger.ts), then ZLOTY_STANDARDS.
+		validFrom: 1497,
 		validTo: 1841,
 		kind: 'national',
 		metal: 'XAG',
@@ -3729,7 +3730,13 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 		...(await europeanUnits()).map((s) =>
 			s.id === 'X-ROW'
 				? { ...s, anchors: [...s.anchors, ...anchorsOf(ORGANIC_LEU_STANDARDS)].sort(byYear) }
-				: s
+				: s.id === 'X-PLO'
+					? {
+							...s,
+							reach: REACH,
+							anchors: [...s.anchors, ...anchorsOf(ZLOTY_STANDARDS)].sort(byYear)
+						}
+					: s
 		),
 		{
 			id: 'X-XWT',
@@ -9397,7 +9404,6 @@ export const ANCIENT_FX: AncientSeries[] = [
 		anchors: [...CASH_GOLD, ...anchorsOf(CASH_STANDARDS)].sort((a, b) => a.year - b.year)
 	},
 	{ id: 'X-CNL', hub: 'XAG', reach: REACH, anchors: anchorsOf(TAEL_STANDARDS) },
-	{ id: 'X-PLO', hub: 'XAG', reach: REACH, anchors: anchorsOf(ZLOTY_STANDARDS) },
 	{ id: 'X-OTK', hub: 'XAG', reach: REACH, anchors: anchorsOf(KURUS_STANDARDS) },
 	{ id: 'X-XBH', hub: 'XAU', reach: REACH, anchors: anchorsOf(HYPERPYRON_STANDARDS) },
 	{ id: 'X-XBT', hub: 'XAG', reach: REACH, anchors: anchorsOf(STAVRATON_STANDARDS) },

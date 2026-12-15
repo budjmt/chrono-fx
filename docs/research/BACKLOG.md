@@ -1459,6 +1459,12 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (Fragner's 1407–08 in the note), at Bacharach's 3.41 g (C), Qaytbay's 3.37 g for 1468–1496 (C) and at most that to
   1517 (D). Links for reading only: Fatimid dinar to the mithqal in 1171 at par, the mithqal to the ashrafi in 1425
   at 1.05 (Table II). Still open: the Mamluk dirham (no silver standard here).
+- 2026-12-15: the old Polish złoty (`X-PLO`) now has values before 1807, 30 grosz to the złoty (Wikipedia: approved by
+  the Sejm in 1496, 30 grosz "until the 19th century"), from Jacks's grosz series via Allen–Unger, C: Poznań's for
+  1497–1600 (0.77 g, so 23 g a złoty, falling to 20 g) and Lwów's for 1701–1771 (3.0–2.9 g; the city was Austrian
+  from 1772). Lwów's 1767–1773 matches Stanisław August's 2.9232 g. The 17th century (no grosz series) and 1772–1806
+  are bridged, E. Left out: Malbork's grosz (Royal Prussia's own reckoning) and Kraków's "Krakow Gold" (not the
+  złoty: it rises from 9.5 g to 15 g while the złoty fell).
 - 2026-12-15: the Valencian lliura (`X-ESV`) now starts in 1351, from Hamilton's diner via Allen–Unger, 240 to the
   lliura (C). It joins Feliu's sueldo in 1501 without a step: Hamilton's 0.1674 g in 1495 gives 2.009 g a sou, Feliu
   2.012 g (derived). Allen–Unger's "Aragon Penny" is left out: its 1379 value (0.31 g) is half as much again as 1380's (0.21 g),

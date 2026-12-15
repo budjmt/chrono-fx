@@ -123,6 +123,18 @@ export const ALBUS_CITES = [
 	])
 ];
 
+/** The złoty of account, 30 grosz, from 1496 into the 19th century. */
+export const ZLOTY_GROSZ_CITES = [
+	wiki(
+		'Polish złoty',
+		'In 1496, the Sejm parliament debated on the creation of a domestic currency and approved the złoty, which until then acted as a unit of account.'
+	),
+	wiki(
+		'Polish złoty',
+		'An exchange rate of 30 grosz was imposed for one gold piece, which remained the traditional subdivision until the 19th century.'
+	)
+];
+
 /** The guilder's silver: Wikipedia's 1434 gulden, the 1541 Karolusgulden and the 1680 gulden. */
 export const GUILDER_SILVER_CITES = [
 	wiki(
@@ -598,6 +610,27 @@ const EUROPEAN_UNITS: {
 		factor: 20,
 		describe: (g, y) =>
 			`The Catalan lliura held ${g.toFixed(2)} g of silver, ${y} (20 sous, derived): Feliu, Precios y salarios en la Cataluña moderna (Allen–Unger, Global Commodity Prices, “Cataluna Sueldo”).`
+	},
+	{
+		// R-024, 2026-12-15: the old Polish złoty of 30 grosz before 1807, from Jacks's grosz
+		// series: Poznań's for 1497–1600, Lwów's for 1701–1771 (the city was Austrian from 1772).
+		// Lwów's 1767–1771 gives 2.87–2.92 g, Stanisław August's złoty of 2.9232 g (Wikipedia).
+		id: 'X-PLO',
+		geography: 'Poznan',
+		name: 'Poznan Grosz',
+		ranges: [[1497, 1600]],
+		factor: 30,
+		describe: (g, y) =>
+			`The Polish złoty of 30 grosz held ${g.toFixed(2)} g of silver, ${y} (30 times Poznań’s grosz, derived): Jacks, Silver content of currencies 1258–1979 (Allen–Unger, Global Commodity Prices, “Poznan Grosz”). ${ZLOTY_GROSZ_CITES.map(citeText).join(' ')}`
+	},
+	{
+		id: 'X-PLO',
+		geography: 'Lwow',
+		name: 'Lwow Grosz',
+		ranges: [[1701, 1771]],
+		factor: 30,
+		describe: (g, y) =>
+			`The Polish złoty of 30 grosz held ${g.toFixed(2)} g of silver, ${y} (30 times Lwów’s grosz, derived): Jacks, Silver content of currencies 1258–1979 (Allen–Unger, Global Commodity Prices, “Lwow Grosz”). ${ZLOTY_GROSZ_CITES.map(citeText).join(' ')}`
 	},
 	{
 		// R-024, 2026-12-15: the Valencian lliura before Feliu, from Hamilton's penny, 240 to the

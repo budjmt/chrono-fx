@@ -3866,13 +3866,18 @@ describe('golden: Denmark’s rigsdaler courant and Sweden’s riksdaler before 
 });
 
 describe('golden: the old Polish złoty by its silver (R-024, 2026-12-11)', () => {
-	it('has 2.784 g in the Duchy of Warsaw and about 2.7 g in Congress Poland, nothing before 1807', () => {
+	it('has 2.784 g in the Duchy of Warsaw and about 2.7 g in Congress Poland, 30 grosz before', () => {
 		const s = history.fx['X-PLO']!;
 		const per = (y: number) => s.anchors!.find((a) => Math.abs(y - a.year) <= a.span)!.value;
 		near(per(1810), 31.1035 / 2.784, 1e-3);
 		near(per(1830), 31.1035 / 2.7, 1e-3);
 		expect(run(100, 'X-PLO', 1830, 'GBP', 1830, 'cti')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(100, 'X-PLO', 1800, 'GBP', 1800, 'cti').ok).toBe(false);
+		// Before 1807, 30 of Jacks's grosz (Allen–Unger): Poznań's 0.77 g, Lwów's 0.101 g, C;
+		// 1772–1806 bridged, E (R-024, 2026-12-15).
+		near(per(1550), 31.1035 / (0.77 * 30), 1e-3);
+		near(per(1730), 31.1035 / (0.101 * 30), 1e-3);
+		expect(run(100, 'X-PLO', 1550, 'GBP', 1550, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(100, 'X-PLO', 1800, 'GBP', 1800, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		const l = history.lineage.find((x) => x.from === 'X-PLO' && x.to === 'X-RUE')!;
 		expect(l.ratio).toBeCloseTo(1 / 0.15);
 		expect(l.date).toBe('1842');
