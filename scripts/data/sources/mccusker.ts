@@ -604,6 +604,73 @@ const leeward = (to: number): Par => ({
 PARS['X-AGC'] = [leeward(1846)];
 PARS['X-KNC'] = [leeward(1848)];
 PARS['X-KNN'] = [leeward(1857)];
+/**
+ * Grenada and Bermuda (R-076, 2026-12-15), on the same method. Grenada: President Mitchell's
+ * proclamation of 31 July 1798 rated the dollar at 9s and the double doubloon at £7 4s, 2.25 as
+ * in the Leewards; an Act of 1827 rated the British shilling at 2s 6d currency, 2.5, which the
+ * doubloon "current at 8 l." in 1836 agrees with (160s over 64s). It moved to sterling in form by
+ * 1841, at no rate Chalmers gives. Bermuda: an Act of 1787 rated foreign gold at 3d currency a
+ * grain, which Chalmers works out as £161.55 currency to £100 sterling; after 1825 the shilling
+ * passed as a quarter-dollar, £166 13s 4d to £100, the rate of the Act of 1841 that made sterling
+ * the currency from 1 January 1842. A committee's "par" of 150 in 1816, which Chalmers calls
+ * incorrect, is in the note.
+ */
+PARS['X-GDC'] = [
+	{
+		years: [1798, 1826],
+		shillings: 144,
+		tier: 'C',
+		how: 'the dollar rated at 9s and the double doubloon at £7 4s currency, 16 dollars, by President Mitchell’s proclamation of 31 July 1798',
+		cites: [
+			CHALMERS(83, [
+				'President Mitchell issued a Proclamation',
+				'Spanish quadruple, or double doubloon'
+			])
+		]
+	},
+	{
+		years: [1827, 1840],
+		shillings: 160,
+		tier: 'C',
+		how: 'the British shilling rated at 2s 6d currency by an Act of 1827, 2.5 currency to the pound sterling; the Governor wrote in 1836 that the doubloon was current at £8, the same',
+		cites: [
+			CHALMERS(89, [
+				'the British shilling at 2 s. 6 d. currency',
+				'usage arising from premium has rendered the doubloon current at 8'
+			])
+		]
+	}
+];
+const BERMUDA_1841 = CHALMERS(159, [
+	'on and after 1st January 1842 the currency of the United Kingdom',
+	'should be the equivalent of 100'
+]);
+PARS['X-BMC'] = [
+	{
+		years: [1787, 1824],
+		shillings: 64 * 1.6155,
+		tier: 'C',
+		how: 'foreign gold rated at 3d currency a grain by the Act of 1787, which Chalmers works out as £161.55 currency to £100 sterling (a committee called the par £150 in 1816, which he calls incorrect)',
+		cites: [
+			CHALMERS(
+				157,
+				'each and every Grain contained in any Piece of Foreign Gold Coin current in these Islands may be estimated at, and pass current in Payment for, 3 d. current Money of these Islands'
+			),
+			CHALMERS(157, 'currency was equal to 100'),
+			CHALMERS(158, 'the par of exchange being 150')
+		]
+	},
+	{
+		years: [1825, 1841],
+		shillings: 320 / 3,
+		tier: 'C',
+		how: 'the shilling passing as a quarter-dollar, £166 13s 4d currency to £100 sterling, the rate of the Act of 1841 that made sterling the currency from 1 January 1842',
+		cites: [
+			CHALMERS(159, 'as a quarter-dollar (or 1-1 2th of a pound currency), making 100'),
+			BERMUDA_1841
+		]
+	}
+];
 export const WEST_INDIES_PAR_CITES: Citation[] = [
 	DOUBLOON_STERLING,
 	DOUBLOON_1838,
@@ -692,13 +759,13 @@ export const WEST_INDIES: Currency[] = [
 		1848
 	),
 	pound('X-KNN', 'Nevis pound (currency)', 'Nevis', ['Leeward Islands'], 1706, 1857),
-	pound('X-GDC', 'Grenada pound (currency)', 'Grenada', ['Windward Islands'], 1763, 1775),
+	pound('X-GDC', 'Grenada pound (currency)', 'Grenada', ['Windward Islands'], 1763, 1840),
 	pound(
 		'X-BMC',
 		'Bermuda pound (currency)',
 		'Bermuda',
 		['Somers Isles', 'Bermuda money'],
 		1658,
-		1775
+		1841
 	)
 ];

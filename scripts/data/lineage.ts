@@ -1380,6 +1380,17 @@ export const LINEAGE: LineageLink[] = [
 			note: `${island}’s Act of ${date.slice(0, 4)} made sterling its money of account, converting currency at £225 to £100 sterling`
 		})
 	),
+	link('X-BMC', 'GBP', '1842-01-01', 5 / 3, 'A', {
+		...OFFICIAL(
+			'X-BMC → GBP',
+			book('chalmers-1893', 159, [
+				'on and after 1st January 1842 the currency of the United Kingdom',
+				'should be the equivalent of 100'
+			]),
+			159
+		),
+		note: 'Bermuda’s Act of 1841 made sterling its currency from 1 January 1842, at £166 13s 4d currency to £100 sterling'
+	}),
 	link('X-JMP', 'JMD', '1969-09-08', 0.5, 'B', {
 		...WIKI('Jamaican pound'),
 		note: 'The dollar was worth 10 shillings, half a pound'

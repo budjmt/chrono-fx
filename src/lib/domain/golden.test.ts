@@ -1965,6 +1965,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(per('X-AGC', 1820), 2.25, 1e-5);
 		near(per('X-KNN', 1850), 2.25, 1e-5);
 		expect(run(1, 'X-KNC', 1820, 'GBP', 1820, 'cti')).toMatchObject({ tier: 'C' });
+		// Grenada: 9s dollar from 1798 (2.25), the shilling at 2s 6d from 1827 (2.5). Bermuda: the
+		// 1787 Act's 3d a grain, £161.55 to £100; the quarter-dollar shilling after 1825, 5/3.
+		near(per('X-GDC', 1810), 2.25, 1e-5);
+		near(per('X-GDC', 1835), 2.5, 1e-5);
+		near(per('X-BMC', 1800), 1.6155, 1e-5);
+		near(per('X-BMC', 1835), 5 / 3, 1e-5);
 	});
 
 	it('values early medieval North India’s coins by Deyell’s silver (R-024)', () => {

@@ -2342,9 +2342,13 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
 - 2026-12-15: the Leeward Islands on the same method: from 1799 Antigua, St Kitts and Nevis rated the dollar at 9s and
   the doubloon at £7 4s (Chalmers pp. 73, 76), 2.25 to the pound sterling (C), the rate their Acts later used to
   convert currency to sterling (p. 78). The three currencies now run to those Acts (Antigua 1847, St Kitts 1849,
-  Nevis 1858), each linked to sterling at 2.25 (A); 1776–1798 bridged at E. Still open: exchange rates for
-  1776–1839; Grenada and Bermuda after 1775; Montserrat, Dominica (£250) and the Virgin Islands (£200), which have
-  no currency in the catalog.
+  Nevis 1858), each linked to sterling at 2.25 (A); 1776–1798 bridged at E.
+- 2026-12-15: Grenada and Bermuda on the same method. Grenada (to 1840): 2.25 from President Mitchell's proclamation
+  of 1798 (9s dollar, £7 4s double doubloon), 2.5 from the Act of 1827 rating the shilling at 2s 6d (C); no link,
+  as Chalmers gives no rate for its change to sterling in 1841. Bermuda (to 1841): 1.6155 from the Act of 1787 (3d
+  a grain of gold, Chalmers' working), 1.667 from 1825 (the quarter-dollar shilling), and a link to sterling on
+  1 January 1842 at 1.667 (A, the Act of 1841). Still open: exchange rates for 1776–1839; Grenada's conversion
+  rate; Montserrat, Dominica (£250) and the Virgin Islands (£200), which have no currency in the catalog.
 - **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
   years after 1775.
 
