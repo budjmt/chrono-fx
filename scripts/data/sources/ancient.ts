@@ -2047,45 +2047,6 @@ function harperEarlyWheat(): AncientAnchor {
 	};
 }
 
-/**
- * Wheat in Sicily, 73–71 BCE: "a modius of wheat in Sicily cost two sesterces … or at most, three"
- * (Cicero, Against Verres 2.3.189), against the Senate's refunds of 3 to 4 sesterces (Duncan-Jones).
- * 4 sesterces a denarius and 8.754 litres a modius: 0.12 to 0.18 hectolitres a denarius. D: one
- * province, cheap in grain, from a prosecutor's speech.
- */
-const VERRES_WHEAT_CITES = [
-	doc(
-		'yonge-1851',
-		'when a modius of wheat in Sicily cost two sesterces, as his letter which was sent to you declares, or at most, three'
-	),
-	doc('yonge-1851', 'the senate had valued that corn at four sesterces for a modius of wheat'),
-	book(
-		'duncan-jones-1976',
-		247,
-		'Abundant evidence about official tariffing of wheat prices in one of the provinces appears in book 3 of Cicero'
-	),
-	book('kropff-2016', 5, 'Italicus modius (mod.) Roman bushel 8,754 litre'),
-	wiki(
-		'Aureus',
-		'The aureus, which mint was placed at Lugdunum, weighed 1⁄42 of a pound (7.79 grams) and was worth 25 denarii and 100 sestertii.'
-	)
-];
-function verresWheat(): AncientAnchor {
-	const MODIUS_HL = 0.08754;
-	const hl = (sesterces: number) => (4 / sesterces) * MODIUS_HL;
-	const oz = (sesterces: number) => inSilver(hl(sesterces), REPUBLICAN_DENARIUS_G);
-	return {
-		year: (-72 + -70) / 2,
-		span: 1,
-		value: oz(Math.sqrt(2 * 3)),
-		low: oz(3),
-		high: oz(2),
-		tier: 'D',
-		source: 'yonge-1851',
-		note: `Wheat in Sicily, 73–71 BCE: two to three sesterces a modius at market, as Cicero has it against Verres, when the Senate refunded three to four; at four sesterces a denarius and 8.754 litres a modius, ${hl(3).toFixed(3)} to ${hl(2).toFixed(3)} hectolitres a denarius (derived), stated in silver at the denarius’s 3.7 g. Sicily was a grain province, so this is a cheap price. ${VERRES_WHEAT_CITES.map(citeText).join(' ')}`
-	};
-}
-
 /** A quarter-century of Harper's observations, for its note. */
 interface Group {
 	from: number;
@@ -3659,9 +3620,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				egyptWheat(),
 				athensWheat(),
 				demosthenesWheat(),
-				...delosWheat(),
 				...ptolemaicWheat(),
-				verresWheat(),
 				harperEarlyWheat(),
 				...(await harperWheat()),
 				frankfurtWheat(),
@@ -4944,12 +4903,10 @@ const ATHENS_WHEAT_CITES = [
 	wiki('Medimnos', 'In Attica, it was approximately equal to 51.84 litres')
 ];
 /**
- * Wheat priced in drachmas or denarii is stated in silver, at the coin's silver in the app's own
- * standards (the Athenian drachma's 4.31 g; the denarius's 3.7 g, −199 to 63), as Rathbone and von
- * Reden state all their prices, so that points in different coins join one another.
+ * Athens's wheat, priced in drachmas, is stated in silver at the drachma's 4.31 g (the app's own
+ * standard), as Rathbone and von Reden state all their prices, so that it joins Egypt's (E).
  */
 const ATTIC_DRACHMA_G = 4.31;
-const REPUBLICAN_DENARIUS_G = 3.7;
 const inSilver = (perCoin: number, grams: number) => (perCoin * TROY_OUNCE) / grams;
 const athensWheat = (): AncientAnchor => ({
 	year: -404,
@@ -4959,88 +4916,6 @@ const athensWheat = (): AncientAnchor => ({
 	source: 'wiki-attic',
 	note: `Wheat in Athens at the end of the 5th century BCE: 3 drachmas a medimnos of 51.84 litres, ${(MEDIMNOS_LITRES / 3).toFixed(1)} litres a drachma, stated in silver at the drachma’s 4.31 g. ${ATHENS_WHEAT_CITES.map(citeText).join(' ')}`
 });
-/**
- * Wheat on Delos, 282–169 BCE, from the temple accounts as Reger tabulates them (Appendix III, Table
- * III.5): drachmas a medimnos, which the hieropoioi kept in Athenian-standard equivalents, at his
- * 52.176 litres a medimnos. 282 BCE: seven monthly prices, 4½ to 10 dr, unmilled (milling was paid
- * apart); 190, 178, 174 and 169 BCE: one purchase each for the Posideia, 10 to 11 dr. D (Sosin
- * would halve them; see SOSIN_NOTE), though real
- * purchases, which Reger argues were at market prices, on one island.
- */
-const DELOS_MEDIMNOS_HL = 0.52176;
-const DELOS_WHEAT_CITES = [
-	doc('reger-1994', 'converting all payments into'),
-	doc(
-		'reger-1994',
-		'The evidence favors the hypothesis that the hieropoioi bought commodities for temple use on the open market at fair market prices.'
-	),
-	doc('reger-1994', '48 khoinikes = 52.176 l'),
-	doc(
-		'reger-1994',
-		'Provided for first three, then two for seven months in 282 B.C. , perhaps partly in lieu of wages, or bought for the Posideia.'
-	),
-	doc('reger-1994', 'For wheat the temple bore a substantial milling cost'),
-	doc('reger-1994', '158A42–43 282 4 4.500 1.8750'),
-	doc('reger-1994', '158A46–47 282 9 10.000 1.8750'),
-	doc('reger-1994', 'price of wheat 10 dr'),
-	doc('reger-1994', 'price of wheat 11 dr')
-];
-/** Sosin (Hermes 2002, not read) would halve Reger's prices, as Bransbourg reports. */
-const SOSIN_CITES = [
-	book(
-		'sosin-2002',
-		140,
-		'The fact is that we do not know what amounts those 10, or 11, drachmas purchased.'
-	),
-	book(
-		'sosin-2002',
-		142,
-		'wheat in the Hellenistic Aegean may have sold normally for roughly 5-7 drachmas per medimnos, not 10.'
-	),
-	bookText(
-		'rathbone-vonreden-2015',
-		'On the positive side, there is no reason to doubt that the prices recorded were market prices.'
-	),
-	doc(
-		'bransbourg-2012',
-		'has been carefully challenged by Joshua Sosin, who concluded that a range of 4 to 7 drachmas per medimnos was certainly proper, hence dividing Gary Reger’s prices by a factor of nearly two'
-	)
-];
-const SOSIN_NOTE = `Reger’s prices are disputed: Sosin argued that the second-century entries record sums spent, not prices a medimnos, and that wheat normally sold for 4 to 7 drachmas, about half Reger’s; von Reden (2015) keeps Reger’s figures as market prices. So these are rated D, and the second-century ranges reach down to half. ${SOSIN_CITES.map(citeText).join(' ')}`;
-const DELOS_282 = [7, 6.5, 6, 4.5, 6.833, 7, 10];
-const DELOS_LATER: [number, number, string][] = [
-	[-189, 10, 'ID 401.22'],
-	[-177, 10, 'ID 445.13'],
-	[-173, 11, 'ID 440A69'],
-	[-168, 10, 'ID 461Bb53']
-];
-const delosHl = (drachmas: number) => DELOS_MEDIMNOS_HL / drachmas;
-const delosWheat = (): AncientAnchor[] => {
-	const mean = Math.exp(DELOS_282.reduce((s, x) => s + Math.log(x), 0) / DELOS_282.length);
-	const cites = `Stated in silver at the Athenian drachma’s 4.31 g. ${DELOS_WHEAT_CITES.map(citeText).join(' ')} ${SOSIN_NOTE}`;
-	return [
-		{
-			year: -281,
-			span: 0,
-			value: inSilver(delosHl(mean), ATTIC_DRACHMA_G),
-			low: inSilver(delosHl(Math.max(...DELOS_282)), ATTIC_DRACHMA_G),
-			high: inSilver(delosHl(Math.min(...DELOS_282)), ATTIC_DRACHMA_G),
-			tier: 'D',
-			source: 'reger-1994',
-			note: `Wheat on Delos, 282 BCE: seven monthly prices in the temple accounts (IG XI 2.158), 4½ to 10 drachmas a medimnos, ${mean.toFixed(2)} on average (geometric, derived), unmilled; at 52.176 litres a medimnos, ${(100 * delosHl(mean)).toFixed(1)} litres a drachma. The accounts are kept in Athenian-standard drachmas. ${cites}`
-		},
-		...DELOS_LATER.map(([year, drachmas, ref]) => ({
-			year,
-			span: 0,
-			value: inSilver(delosHl(drachmas), ATTIC_DRACHMA_G),
-			low: inSilver(delosHl(drachmas), ATTIC_DRACHMA_G),
-			high: inSilver(delosHl(drachmas / 2), ATTIC_DRACHMA_G),
-			tier: 'D' as const,
-			source: 'reger-1994',
-			note: `Wheat on Delos, ${1 - year} BCE: ${drachmas} drachmas a medimnos, bought for the Posideia (${ref}, as Reger tabulates it); at 52.176 litres a medimnos, ${(100 * delosHl(drachmas)).toFixed(1)} litres a drachma (derived). The accounts are kept in Athenian-standard drachmas. ${cites}`
-		}))
-	];
-};
 /**
  * Wheat in Athens, about 340–330 BCE: in a dearth, when wheat "reached sixteen drachmae", importers
  * sold it "at the normal price of five drachmae a medimnus" (Demosthenes 34.39, before Alexander's
@@ -5064,12 +4939,18 @@ const demosthenesWheat = (): AncientAnchor => ({
 	note: `Wheat in Athens, about 340–330 BCE: the normal price of 5 drachmas a medimnos, in a speech of Demosthenes, which sets a dearth at 16 drachmas before Alexander took Thebes (335 BCE); ${(MEDIMNOS_LITRES / 5).toFixed(1)} litres a drachma at 51.84 litres a medimnos (derived), stated in silver at the drachma’s 4.31 g. ${DEMOSTHENES_WHEAT_CITES.map(citeText).join(' ')}`
 });
 /**
- * Wheat in Ptolemaic Egypt, 118 and 99 BCE: bronze drachmas an artaba read in the papyri themselves
- * (P.Grenf. I 22: 30 talents for 150 artabas, 1,200 dr.; P.Tebt. I 117.10: at 1,680 dr.), turned into
- * silver by von Reden's model of the Ptolemaic bronze tariff (Rathbone and von Reden 2015, Table 8.1:
- * 1:300, 1:400 or 1:600 after 130 BCE), at 1:600 as her Table A8.6 has these two, with 1:300 as the
- * high end; 3.56 g a drachma and about 40 litres an artaba (derived). D: one payment each, and the
- * tariff is a model. Her other rows for 158–99 BCE are left out: their papyri could not be read here.
+ * Wheat in Ptolemaic Egypt, 271–99 BCE: Egypt is wheat's one region from the 3rd century BCE to the
+ * 3rd CE, the best-documented market of antiquity (Rathbone and von Reden 2015, Table A8.6). Each
+ * price is read in its papyrus in the Duke Databank (CC BY 3.0), and those of one period grouped as
+ * one point at their median. Under the silver standard (to about 220 BCE) a drachma is a silver
+ * drachma; later prices are in bronze drachmas, turned into silver by von Reden's model of the
+ * tariff (her Table 8.1: 60 to 1 in 200–183 BCE; 300, 400 or 600 to 1 after 130 BCE, at 600 as she
+ * has these, with 300 as the low end). 3.56 g a drachma and 40 litres an artaba (derived).
+ * Left out: her rows whose papyrus does not name wheat (P.Hib. I 100, whose other side is barley;
+ * BGU VII 1536), or whose sum is ambiguous (P.Lond. VII 2002, P.Cair.Zen. IV 59699), or that are
+ * dated only to a century (P.Petr. III 47), fall at a change of tariff (SB VI 9420), have two
+ * possible dates 33 years apart (P.Tebt. I 120, 121), or were not found (SB V 7617, P.Tebt. I 112,
+ * Botti). D: single payments, some not market sales, and the bronze tariff is a model.
  */
 const PTOLEMAIC_DRACHMA_G = 3.56;
 const PTOLEMAIC_ARTABA_HL = 0.4;
@@ -5078,6 +4959,7 @@ const PTOLEMAIC_WHEAT_CITES = [
 		'rathbone-vonreden-2015',
 		'To translate the Egyptian price levels from different periods into grams of silver, we have used the model set out in Table 8.1.'
 	),
+	bookText('rathbone-vonreden-2015', '1 silver drachma = 60 dr. bronze'),
 	bookText(
 		'rathbone-vonreden-2015',
 		'Thus we have evidence for silver drachmas being reckoned at 300, 400 and 600 dr. bronze.'
@@ -5092,33 +4974,135 @@ const PTOLEMAIC_WHEAT_CITES = [
 		'The entries of Table A8.6 come closest to market prices, but not all figures represent prices paid for grain in a market.'
 	)
 ];
-/** [year BCE, bronze drachmas an artaba, where, citations]. */
-const PTOLEMAIC_WHEAT: [number, number, string, Citation[]][] = [
+/** One payment: silver drachmas an artaba, what the papyrus says, and the citation. */
+type Payment = [drachmas: number, what: string, cite: Citation];
+/** [year BCE (the point's centre), half-width, bronze to a silver drachma (1 if silver), payments]. */
+const PTOLEMAIC_WHEAT: [number, number, number, Payment[]][] = [
+	[
+		270,
+		0,
+		1,
+		[
+			[
+				4 + 5 / 6,
+				'P.Hib. I 110: 294 artabas of wheat “sold at 4 drachmas 5 obols”',
+				doc('ddbdp-p-hib-1-110', ['πυρῶν ἀρτάβας ϙ', 'ἐπράθησαν ἀνὰ δραχμὰς δ πεντώβολον'])
+			]
+		]
+	],
+	[
+		251.5,
+		2.5,
+		1,
+		[
+			[
+				1 + 1 / 6,
+				'P.Lond. VII 1974 (254 BCE): 5 artabas of wheat at 1 drachma 1 obol',
+				doc('ddbdp-p-lond-7-1974', ['καὶ πυρῶν ἀρτάβας ε', 'ἀνὰ δραχμὴν α ὀβολὸν'])
+			],
+			[
+				3,
+				'P.Lond. VII 1996 (about 250 BCE): 135¼ artabas of wheat at 3 drachmas',
+				doc('ddbdp-p-lond-7-1996', ['λοιπαὶ ἀρτάβαι ρλε δ', 'ἀνὰ δραχμὰς γ δραχμὰς υε'])
+			],
+			[
+				5 + 1 / 3,
+				'P.Cair.Zen. III 59320 (Alexandria, 249 BCE): a shortfall of grain shipped from the Arsinoite charged at 5 drachmas 2 obols an artaba',
+				doc('ddbdp-p-cair-zen-3-59320', [
+					'τοῦ καταχθέντος σίτου',
+					'ἐγδείας ἀρτάβης α δραχμαὶ ε διώβολον'
+				])
+			],
+			[
+				3,
+				'P.Sorb. I 33 (mid-3rd century BCE): a letter that grain is “found at three drachmas”',
+				doc('ddbdp-p-sorb-1-33', ['εὑρίσκοντα τὸν σῖτον δρα', 'χμὰς τρεῖς'])
+			]
+		]
+	],
+	[
+		191,
+		4,
+		60,
+		[
+			[
+				180 / 60,
+				'P.Köln V 217 (Memphis, 195 BCE): white wheat sold at 170 bronze drachmas, “the same selling in the market at 180”',
+				doc('ddbdp-p-koeln-5-217', [
+					'πυροῦ λευκοῦ ἀρτάβαι',
+					'ἀνὰ ρο πωλουμένου τοῦ ὁμοίου τῆι ἀγορᾶι δραχμῶν ρπ'
+				])
+			],
+			[
+				155 / 60,
+				'BGU VII 1532 (Philadelphia, 193–187 BCE): 308 artabas of wheat at 155 bronze drachmas',
+				doc('ddbdp-bgu-7-1532', 'πυροῦ ἀρτάβαι τη αἱ ἀνὰ δραχμὰς ρνε')
+			],
+			[
+				180 / 60,
+				'BGU VII 1532: 250 artabas more at 180',
+				doc('ddbdp-bgu-7-1532', 'ἄλλαι πυροῦ ἀρτάβαι σν ἀνὰ δραχμὰς ρπ')
+			]
+		]
+	],
 	[
 		118,
-		(30 * 6000) / 150,
-		'the Thebaid, P.Grenf. I 22: 30 talents of bronze from the price of 150 artabas of grain',
-		[doc('ddbdp-p-grenf-1-22', ['ἑκατὸν πεντήκον', 'ἐκ δραχμῶν τάλαντα λ'])]
+		0,
+		600,
+		[
+			[
+				(30 * 6000) / 150 / 600,
+				'P.Grenf. I 22 (the Thebaid, 118 BCE): 30 talents of bronze from the price of 150 artabas of grain (sitos), 1,200 bronze drachmas an artaba, which von Reden counts as wheat',
+				doc('ddbdp-p-grenf-1-22', ['ἑκατὸν πεντήκον', 'ἐκ δραχμῶν τάλαντα λ'])
+			]
+		]
+	],
+	[
+		100,
+		0,
+		600,
+		[
+			[
+				1080 / 600,
+				'SB XVI 12675 (Tebtynis, 100 BCE?): wheat at 1,080 bronze drachmas an artaba',
+				doc('ddbdp-sb-16-12675', 'ἀνὰ Απ πυροῦ ἀρταβῶν')
+			]
+		]
 	],
 	[
 		99,
-		1680,
-		'Kerkeosiris, P.Tebt. I 117: “the price of wheat, 1 artaba, 1,680”, and 2 artabas at the same price',
-		[doc('ddbdp-p-tebt-1-117', ['τιμῆς πυροῦ ἀρτάβης α Αχπ', 'ἀνὰ Αχπ γίνονται Γτξ'])]
+		0,
+		600,
+		[
+			[
+				1680 / 600,
+				'P.Tebt. I 117 (Kerkeosiris?, 99 BCE): “the price of wheat, 1 artaba, 1,680” bronze drachmas, and 2 artabas at the same',
+				doc('ddbdp-p-tebt-1-117', ['τιμῆς πυροῦ ἀρτάβης α Αχπ', 'ἀνὰ Αχπ γίνονται Γτξ'])
+			]
+		]
 	]
 ];
-const ptolemaicGrams = (bronze: number, tariff: number) =>
-	((bronze / tariff) * PTOLEMAIC_DRACHMA_G) / PTOLEMAIC_ARTABA_HL;
+const ptolemaicGrams = (drachmas: number) => (drachmas * PTOLEMAIC_DRACHMA_G) / PTOLEMAIC_ARTABA_HL;
 const ptolemaicWheat = (): AncientAnchor[] =>
-	PTOLEMAIC_WHEAT.map(([bce, bronze, where, cites]) => ({
-		year: 1 - bce,
-		span: 0,
-		value: perOunce(ptolemaicGrams(bronze, 600)),
-		low: perOunce(ptolemaicGrams(bronze, 300)),
-		tier: 'D' as const,
-		source: 'rathbone-vonreden-2015',
-		note: `Wheat in Egypt, ${bce} BCE: ${bronze.toLocaleString('en')} bronze drachmas an artaba (${where}); at von Reden’s 600 bronze drachmas to the silver drachma of 3.56 g and 40 litres an artaba, ${ptolemaicGrams(bronze, 600).toFixed(1)} g of silver a hectolitre (twice that at 1:300; derived). ${[...cites, ...PTOLEMAIC_WHEAT_CITES].map(citeText).join(' ')}`
-	}));
+	PTOLEMAIC_WHEAT.map(([bce, span, tariff, payments]) => {
+		const grams = payments.map(([dr]) => ptolemaicGrams(dr)).sort((a, b) => a - b);
+		const median = grams[Math.floor((grams.length - 1) / 2)]!;
+		// The range: the payments' spread, and for a single bronze price, the tariff at 300 to 1.
+		const top = grams.length > 1 ? grams.at(-1)! : tariff >= 300 ? median * (tariff / 300) : median;
+		const how =
+			tariff === 1
+				? 'silver drachmas'
+				: `bronze drachmas at ${tariff} to the silver drachma${tariff >= 300 ? ' (twice the silver at 300)' : ''}`;
+		return {
+			year: 1 - bce,
+			span,
+			value: perOunce(median),
+			...(top !== grams[0] ? { low: perOunce(top), high: perOunce(grams[0]!) } : {}),
+			tier: 'D' as const,
+			source: 'rathbone-vonreden-2015',
+			note: `Wheat in Egypt, ${span ? `${Math.ceil(bce + span)}–${Math.floor(bce - span)}` : bce} BCE: ${median.toFixed(1)} g of silver a hectolitre${grams.length > 1 ? `, the median of ${grams.length} prices (${grams[0]!.toFixed(1)}–${grams.at(-1)!.toFixed(1)} g)` : ''}, in ${how}, at 3.56 g a drachma and 40 litres an artaba (derived). ${payments.map(([, what]) => what).join('; ')}. ${[...payments.map(([, , cite]) => cite), ...PTOLEMAIC_WHEAT_CITES].map(citeText).join(' ')}`
+		};
+	});
 const ATHENS_WAGE_CITES = [
 	wiki(
 		'Ancient drachma',
@@ -9290,18 +9274,14 @@ export const ANCIENT_CITES = [
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
 	...BARLEY_NORM_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 2600–583 BCE (Ur III norm)', cite })),
 	...RATION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 3300–2601 BCE (ration)', cite })),
-	...VERRES_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 73–71 BCE (Sicily)', cite })),
-	...DELOS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 282–169 BCE (Delos)', cite })),
-	...SOSIN_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 282–169 BCE (Delos, Sosin)', cite })),
 	...DEMOSTHENES_WHEAT_CITES.map((cite) => ({
 		label: 'ANCIENT X-XWT about 335 BCE (Athens)',
 		cite
 	})),
-	...PTOLEMAIC_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 118 and 99 BCE (Egypt)', cite })),
-	...PTOLEMAIC_WHEAT.flatMap(([, , , cites]) => cites).map((cite) => ({
-		label: 'ANCIENT X-XWT 118 and 99 BCE (papyri)',
-		cite
-	})),
+	...PTOLEMAIC_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 271–99 BCE (Egypt)', cite })),
+	...PTOLEMAIC_WHEAT.flatMap(([, , , payments]) => payments.map(([, , cite]) => cite)).map(
+		(cite) => ({ label: 'ANCIENT X-XWT 271–99 BCE (Egypt, papyri)', cite })
+	),
 	...SHEKEL_FROM_CITES.map((cite) => ({ label: 'ANCIENT X-XBS from 2600 BCE (Fara)', cite })),
 	...UR3_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2100–2004 BCE (Ur III)', cite })),
 	...ESHNUNNA_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2003–1850 BCE (Eshnunna)', cite })),

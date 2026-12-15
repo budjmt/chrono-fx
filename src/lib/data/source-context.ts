@@ -792,18 +792,6 @@ export const CONTEXT: Record<
 		context:
 			'Wheat in Ptolemaic Egypt, 118 and 99 BCE: prices in bronze drachmas an artaba read in two papyri (P.Grenf. I 22, P.Tebt. I 117, from the Duke Databank), turned into silver by von Reden’s model of the Ptolemaic bronze tariff at 600 to the silver drachma: about 18 and 25 g of silver a hectolitre. One payment each, and the tariff is a model, so rated D.'
 	},
-	'reger-1994': {
-		group: 'fx',
-		tier: 'D',
-		context:
-			'Wheat on Delos, 282–169 BCE: what Apollo’s temple paid, in the accounts its officials kept in Athenian-standard drachmas, as Reger tabulates them. In 282 BCE seven monthly prices of 4½ to 10 drachmas a medimnos of 52.2 litres; in 190–169 BCE 10 to 11, bought for a festival. Real purchases, which Reger argues were at market prices, on one Aegean island; but Sosin argued for prices about half as high, so rated D.'
-	},
-	'yonge-1851': {
-		group: 'fx',
-		tier: 'D',
-		context:
-			'Wheat in Sicily, 73–71 BCE: two to three sesterces a modius at market, as Cicero gives it in his speeches against Verres, so 0.12 to 0.18 hectolitres a denarius. One grain province, from a prosecution speech, so rated D.'
-	},
 	'eyre-1999': {
 		group: 'fx',
 		tier: 'E',

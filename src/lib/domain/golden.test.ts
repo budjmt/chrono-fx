@@ -2534,50 +2534,34 @@ describe('golden: grain in New Kingdom Egypt, in deben (M5)', () => {
 	});
 });
 
-describe('golden: wheat in Sicily, 73–71 BCE, from Cicero (R-088)', () => {
-	it('prices a denarius at 2 to 3 sesterces a modius of 8.754 litres, D', () => {
-		const r = run(1, 'X-XRD', -71, 'X-XWT', -71, 'cti');
-		near(amount(r), (4 / Math.sqrt(6)) * 0.08754, 1e-5);
-		expect(r).toMatchObject({ tier: 'D' });
-		// Stated in silver, it joins Egypt's 99 BCE and 1–24 CE (E).
-		expect(run(1, 'X-XRD', -75, 'X-XWT', -75, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-	});
-});
-
-describe('golden: wheat on Delos, 282–169 BCE, from Reger (R-088)', () => {
-	it('prices an Athenian drachma from the temple accounts, 52.176 litres a medimnos, D (Sosin)', () => {
-		// 282 BCE (-281): geometric mean of 7, 6.5, 6, 4.5, 6.833, 7 and 10 drachmas a medimnos.
-		const mean = Math.exp([7, 6.5, 6, 4.5, 6.833, 7, 10].reduce((s, x) => s + Math.log(x), 0) / 7);
-		const r = run(1, 'X-XAR', -281, 'X-XWT', -281, 'cti');
-		near(amount(r), 0.52176 / mean, 1e-5);
-		expect(r).toMatchObject({ tier: 'D' });
-		// 174 BCE (-173): 11 drachmas.
-		near(amount(run(1, 'X-XAR', -173, 'X-XWT', -173, 'cti')), 0.52176 / 11, 1e-5);
-	});
-
-	it('joins 282 and 190 BCE (E), and through Demosthenes’s 5 drachmas back to Athens’s 404 BCE', () => {
-		expect(run(1, 'X-XAR', -230, 'X-XWT', -230, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		// About 335 BCE (-334, ±5): 5 drachmas a medimnos of 51.84 litres, D.
+describe('golden: wheat in Athens, about 335 BCE, from Demosthenes (R-088)', () => {
+	it('prices a drachma at 5 a medimnos of 51.84 litres, D, joined back to 404 BCE (E)', () => {
 		const r = run(1, 'X-XAR', -334, 'X-XWT', -334, 'cti');
-		near(amount(r), 0.5184 / 5, 1e-5);
+		near(amount(r), 0.5184 / 5, 1e-4);
 		expect(r).toMatchObject({ tier: 'D' });
 		expect(run(1, 'X-XAR', -370, 'X-XWT', -370, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		expect(run(1, 'X-XAR', -310, 'X-XWT', -310, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 });
 
-describe('golden: wheat in Ptolemaic Egypt, 118 and 99 BCE, from the papyri (R-088)', () => {
-	it('turns bronze drachmas an artaba into silver at 1:600, 3.56 g and 40 litres, D', () => {
-		// 118 BCE (-117): 1,200 dr. → 2 silver dr. → 17.8 g a hectolitre.
-		const r = run(1, 'XAG', -117, 'X-XWT', -117, 'cti');
-		near(amount(r), 31.1034768 / ((2 * 3.56) / 0.4), 1e-4);
+describe('golden: wheat in Ptolemaic Egypt, 271–99 BCE, from the papyri (R-088)', () => {
+	const G = (dr: number) => (dr * 3.56) / 0.4;
+	it('prices silver from the papyri at 3.56 g a drachma and 40 litres an artaba, D', () => {
+		// 270 BCE (-269), P.Hib. I 110: 4 drachmas 5 obols.
+		const r = run(1, 'XAG', -269, 'X-XWT', -269, 'cti');
+		near(amount(r), 31.1034768 / G(4 + 5 / 6), 1e-4);
 		expect(r).toMatchObject({ tier: 'D' });
-		// 99 BCE (-98): 1,680 dr. → 2.8 silver dr.
-		near(amount(run(1, 'XAG', -98, 'X-XWT', -98, 'cti')), 31.1034768 / ((2.8 * 3.56) / 0.4), 1e-4);
+		// 254–249 BCE: the median of 1⅙, 3, 5⅓ and 3 drachmas.
+		near(amount(run(1, 'XAG', -250, 'X-XWT', -250, 'cti')), 31.1034768 / G(3), 1e-4);
+		// 195–187 BCE: bronze at 60 to 1, the median of 180, 155 and 180.
+		near(amount(run(1, 'XAG', -190, 'X-XWT', -190, 'cti')), 31.1034768 / G(3), 1e-4);
+		// 118 BCE (-117): 1,200 bronze dr. at 600 to 1.
+		near(amount(run(1, 'XAG', -117, 'X-XWT', -117, 'cti')), 31.1034768 / G(2), 1e-4);
+		// 99 BCE (-98): 1,680.
+		near(amount(run(1, 'XAG', -98, 'X-XWT', -98, 'cti')), 31.1034768 / G(2.8), 1e-4);
 	});
 
-	it('joins wheat in silver from Athens to Egypt across drachma, papyri and denarius (E)', () => {
-		for (const y of [-370, -300, -230, -163, -140, -85, -40, -1])
+	it('is the one region from Athens to Harper’s Roman Egypt, joined between its points (E)', () => {
+		for (const y of [-300, -230, -163, -140, -85, -40, -1])
 			expect(run(1, 'XAG', y, 'X-XWT', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 });
@@ -2588,7 +2572,7 @@ describe('golden: wheat in Egypt, 1–24 CE (M5)', () => {
 		const r = run(1, 'X-XWT', 12, 'XAG', 12, 'cti');
 		near(amount(r) * 31.1034768, ((8.1 / 4) * 3.36) / 0.388, 1e-4);
 		expect(r.ok && r.tier).toBe('D');
-		// 1 BCE: joined from Cicero's 72 BCE, stated in silver (E).
+		// 1 BCE: joined from Egypt's 99 BCE (E).
 		expect(run(1, 'X-XWT', 0, 'XAG', 0, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 });

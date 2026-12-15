@@ -1427,26 +1427,33 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
-- **Wheat in Ptolemaic Egypt, 118 and 99 BCE (2026-12-14, R-088):** D. Two prices read in the papyri themselves, from
-  the Duke Databank of Documentary Papyri (CC BY 3.0; its EpiDoc files on GitHub, papyri/idp.data, as papyri.info is
-  behind a bot check): P.Grenf. I 22 (Thebaid, 21 November 118 BCE), 30 talents of bronze for 150 artabas of grain,
-  1,200 drachmas an artaba; P.Tebt. I 117 (Kerkeosiris?, from April 99 BCE), "τιμῆς πυροῦ ἀρτάβης α Αχπ", 1,680
-  drachmas. Turned into silver by von Reden's model of the Ptolemaic bronze tariff (Rathbone and von Reden,
-  "Mediterranean grain prices in classical antiquity", ch. 8 of van der Spek, van Leeuwen and van Zanden (eds.),
-  _A History of Market Performance_, Routledge, 2015, Table 8.1, read from an e-book in the user's cache, its
-  text set as a PDF for the checker, `bookText` citations): 600 bronze drachmas to the silver drachma, as her Table
-  A8.6 has these two, with 1:300 as the low end; 3.56 g a drachma; 40 litres an artaba (derived). 17.8 and 24.9 g
-  of silver a hectolitre. Her other rows for 158–111 BCE are left out: their papyri (SB V 7617, P.Tebt. I 112,
-  Botti) could not be found in the Databank's files, and her tables are images, so their figures could not be
-  checked; SB VI 9420 (ca. 129 BCE, 400 drachmas an artaba) falls at the change of tariff in 130 BCE.
-- **Wheat stated in silver (2026-12-14, R-088):** the wheat points priced in Athenian drachmas (Athens 404 and 335
-  BCE, Delos) and denarii (Cicero, 72 BCE) are now stated in silver, at the coin's silver in the app's own standards
-  (4.31 g; 3.7 g), as Rathbone and von Reden state all their prices, so that they join one another and Egypt's
-  silver prices (E). Wheat now runs unbroken from 415 BCE to 24 CE. The Delos 190–169 BCE points (83–91 g a
-  hectolitre) stand four times Egypt's 118 BCE (18 g); the joined years between them are E. The same chapter's
-  Delos table (A8.4) gives Reger's 10–11 drachmas as prices a medimnos, against Sosin, whose article was read from
-  Duke's repository copy (`.cache/books/sosin-2002.pdf`): "we do not know what amounts those 10, or 11, drachmas
-  purchased".
+- **Wheat in Ptolemaic Egypt, 271–99 BCE, and one region per era (2026-12-15, R-088):** D. The user chose one
+  region at a time for ancient wheat: Athens to about 335 BCE (stated in silver at the drachma's 4.31 g), then
+  Egypt, the best-documented market, from 271 BCE into Harper's Roman Egypt. Delos (Reger 1994; Sosin, _Hermes_
+  2002, read from Duke's repository copy, disputes Reger's 2nd-century prices; von Reden 2015 keeps them) and
+  Sicily 73–71 BCE (Cicero, _Against Verres_) were taken out of the series: Aegean prices ran three to five times
+  Egypt's. Egypt's prices come from the papyri, read in the Duke Databank of Documentary Papyri (CC BY 3.0; its
+  EpiDoc files on GitHub, papyri/idp.data, as papyri.info is behind a bot check; dates from its HGV metadata),
+  found through von Reden's Table A8.6 in Rathbone and von Reden, "Mediterranean grain prices in classical
+  antiquity", ch. 8 of van der Spek, van Leeuwen and van Zanden (eds.), _A History of Market Performance_
+  (Routledge, 2015), read from an e-book in the user's cache (its text set as a PDF for the checker, `bookText`
+  citations; its tables are images, used only to find the papyri). Silver drachmas an artaba at 3.56 g and 40
+  litres (derived):
+  - 271 BCE: P.Hib. I 110, 4 dr. 5 ob. (43.0 g a hectolitre).
+  - 254–249 BCE: P.Lond. VII 1974 (1 dr. 1 ob.; the table's image had been misread as 1 dr. 5 ob.), P.Lond. VII
+    1996 (3 dr.), P.Cair.Zen. III 59320 (Alexandria, a shortfall at 5 dr. 2 ob.), P.Sorb. I 33 (3 dr.): median
+    26.7 g, 10.4–47.5.
+  - 195–187 BCE, bronze at 60 to 1 (Table 8.1): P.Köln V 217 (market 180), BGU VII 1532 (155, 180): median 26.7 g.
+    Both papyri have an alternative date about 17 years earlier, under a 2-to-1 tariff that would give an
+    impossible 80–90 silver drachmas; von Reden's dates are used.
+  - 118, 100? and 99 BCE, bronze at 600 to 1 (300 as the low end): P.Grenf. I 22 (1,200), SB XVI 12675 (1,080),
+    P.Tebt. I 117 (1,680): 17.8, 16.0, 24.9 g.
+
+  Left out: P.Hib. I 100 (no grain named; its other side is barley), BGU VII 1536 (a harvest, grain not named),
+  P.Lond. VII 2002 and P.Cair.Zen. IV 59699 (sums ambiguous), P.Petr. III 47 (dated only to the century), UPZ I 149
+  (bread), PSI VIII 968 and P.Oxy. IV 784 (no clear price; Augustan bronze), and those listed under R-088's
+  question (3).
+
 - **Wheat in Athens, about 335 BCE (2026-12-14, R-088):** Demosthenes, _Against Phormio_ 39, in A. T. Murray's
   translation (1936) as the Perseus Digital Library gives it (CC BY-SA, canonical-greekLit): "when grain earlier
   advanced in price and reached sixteen drachmae, we imported more than ten thousand medimni of wheat, and measured it

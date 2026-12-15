@@ -2605,7 +2605,7 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
 - **Gap:** `X-XWT` gives no result for 675–793, 795–799, 1071–1160, 1162–1169, 1171–1207, 1228–1229,
-  70 BCE – 1 CE and 1069–416 BCE. A second late-Republican point within a century of 72 BCE, in denarii, would join Cicero's (E).
+  and 1069–416 BCE.
 - **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
   years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval
   grain market prints only figures; the user chose to cite the prices as facts. The file's values equal Allen–Unger's
@@ -2626,11 +2626,20 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   The drachma and denarius points are now stated in silver, so wheat joins (E) from 415 BCE to 24 CE. Their Table A8.10 confirms Bransbourg for Rome: for 168–74 BCE only
   Polybius's two anecdotes, the Gracchan subsidy and an undated Lucilius line. Their Table A8.4 keeps Reger's
   10–11 drachmas for Delos 190–169 BCE as prices a medimnos; Sosin (read from Duke's repository copy) argues
-  the entries are sums of unknown quantities. Both views are in the notes; the points stay D.
+  the entries are sums of unknown quantities.
+- **Decided 2026-12-15 (the user, on Claude Code's recommendation): one region per era.** Aegean prices ran three
+  to five times Egypt's, so joins between regions made blends no market saw. Wheat is now Athens to about 335 BCE
+  and Egypt from 271 BCE to the 3rd century CE, joined once (E). Delos (Reger) and Sicily (Cicero) are taken out of
+  the series (their code is in commits 0fb605c, 6ac3969 and 9702137, their sources in the research notes). Egypt
+  271–99 BCE: eight papyri read in the Duke Databank (CC BY), grouped by period at their median, D; von Reden's
+  Table A8.6 (an image) used only to find them, so no figure rests on reading it.
 - **Question:** (1) A wheat price in English or other western European silver for the 1170s–1200s, which would join
   Clark's 1208 directly (none found in an open source). (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
   and Miletos 1073, which R-050 left unconverted until their documents are checked: are they sound? (3) An open
-  source for wheat between Delos's 169 BCE and Egypt's 118 BCE, and to replace the E joins nearby; the papyri behind von Reden's Table A8.6 nos. 18, 19, 21, 22 and 23–28 (SB V 7617, SB VI 9420, P.Tebt. I 112, Botti, Test. Dem. 4), to check and add. Bransbourg (ISAW Papers 3, 2012): "We have no hint regarding grain prices at
+  source of Egyptian wheat prices for 186–119 BCE and 98 BCE – 1 CE; the papyri behind von Reden's Table A8.6 that
+  were not found in the Databank's files (SB V 7617, 158 BCE; P.Tebt. I 112, 112 BCE; Botti, Test. Dem. 4, 111 BCE)
+  or were left out for their dates (SB VI 9420, about 129 BCE, at the change of tariff; P.Tebt. I 120 and 121,
+  97/64 and 94/61 BCE); and a 4th-century BCE Egyptian price to replace the Athens–Egypt join. Bransbourg (ISAW Papers 3, 2012): "We have no hint regarding grain prices at
   Rome during that period except for the subsidized Gracchan scheme." The newer compilations, Rathbone, "Mediterranean
   and Near Eastern Grain Prices c. 300 to 31 BC" (in Baker and Jursa, eds., 2014) and Rathbone and von Reden,
   "Mediterranean grain prices in classical antiquity" (in van der Spek et al., eds., 2015), were the newer

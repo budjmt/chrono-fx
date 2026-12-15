@@ -1177,22 +1177,6 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
-	'bransbourg-2012': {
-		id: 'bransbourg-2012',
-		name: 'Bransbourg, Rome and the Economic Integration of Empire (ISAW Papers 3, 2012)',
-		url: 'https://dlib.nyu.edu/awdl/isaw/isaw-papers/3/',
-		license: 'CC BY',
-		ref: {
-			type: 'article',
-			author: 'Bransbourg, G.',
-			date: '2012',
-			title: 'Rome and the Economic Integration of Empire',
-			detail: 'ISAW Papers 3, ¶ 72 (Sosin on Delian wheat prices)',
-			publisher: 'Institute for the Study of the Ancient World, New York University',
-			url: 'https://dlib.nyu.edu/awdl/isaw/isaw-papers/3/',
-			retrieved: '2026-12-14'
-		}
-	},
 	'rathbone-vonreden-2015': {
 		id: 'rathbone-vonreden-2015',
 		name: 'Rathbone and von Reden, Mediterranean grain prices in classical antiquity (2015), with two papyri from the Duke Databank: wheat in Ptolemaic Egypt, 118 and 99 BCE',
@@ -1209,39 +1193,6 @@ export const SOURCES: Record<string, Source> = {
 			publisher: 'Routledge',
 			url: 'https://www.taylorfrancis.com/chapters/edit/10.4324/978131585237-10/mediterranean-grain-prices-classical-antiquity-dominic-rathbone-sitta-von-reden',
 			retrieved: '2026-12-14'
-		}
-	},
-	'reger-1994': {
-		id: 'reger-1994',
-		name: 'Reger, Regionalism and Change in the Economy of Independent Delos (1994): wheat prices on Delos, 282–169 BCE',
-		url: 'https://publishing.cdlib.org/ucpressebooks/public/book/regionalism-and-change-in-the-economy-of-independent-delos.html',
-		license:
-			'© University of California Press; free to read in the UC Press E-Books Collection. Prices cited as facts, with short quotes',
-		ref: {
-			type: 'book',
-			author: 'Reger, G.',
-			date: '1994',
-			title: 'Regionalism and Change in the Economy of Independent Delos, 314–167 B.C.',
-			detail:
-				'Appendix III, Table III.5 (wheat); Table 4.7; ch. 1 (currencies); weights and measures',
-			publisher: 'University of California Press',
-			url: 'https://publishing.cdlib.org/ucpressebooks/public/book/regionalism-and-change-in-the-economy-of-independent-delos.html',
-			retrieved: '2026-12-14'
-		}
-	},
-	'yonge-1851': {
-		id: 'yonge-1851',
-		name: 'Cicero, Against Verres (Yonge’s translation, 1851): wheat prices in Sicily, 73–71 BCE',
-		url: 'https://archive.org/details/orationsofmarcus01ciceuoft',
-		license: 'Public domain (1851)',
-		ref: {
-			type: 'book',
-			author: 'Cicero, M. T.; Yonge, C. D. (trans.)',
-			date: '1851',
-			title: 'The Orations of Marcus Tullius Cicero, vol. 1',
-			detail: 'Against Verres 2.3.189, p. 380',
-			publisher: 'Henry G. Bohn',
-			url: 'https://archive.org/details/orationsofmarcus01ciceuoft'
 		}
 	},
 	'eyre-1999': {

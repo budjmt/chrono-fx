@@ -53,12 +53,6 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://mirrors.xmission.com/gutenberg/3/0/1/6/30164/30164-0.txt'
 	},
 	// Cicero, Against Verres, Yonge's translation (1851, public domain), Internet Archive's text.
-	'yonge-1851': {
-		citation:
-			'Cicero, Against Verres 2.3.189, in The Orations of Marcus Tullius Cicero, vol. 1, translated by C. D. Yonge (London: Bohn, 1851), p. 380',
-		url: 'https://archive.org/details/orationsofmarcus01ciceuoft',
-		text: 'https://archive.org/download/orationsofmarcus01ciceuoft/orationsofmarcus01ciceuoft_djvu.txt'
-	},
 	'cia-factbook-1990': {
 		citation: 'Central Intelligence Agency, The World Factbook 1990',
 		url: 'https://www.gutenberg.org/ebooks/14',
@@ -99,11 +93,60 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg034/tlg0014.tlg034.perseus-eng2.xml',
 		html: true
 	},
-	'bransbourg-2012': {
+	'ddbdp-p-hib-1-110': {
 		citation:
-			'Bransbourg, G. (2012). Rome and the Economic Integration of Empire. ISAW Papers 3 (CC BY)',
-		url: 'https://dlib.nyu.edu/awdl/isaw/isaw-papers/3/',
-		text: 'https://dlib.nyu.edu/awdl/isaw/isaw-papers/3/',
+			'P.Hib. I 110 (from 271 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.hib;1;110',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/2/2827.xml',
+		html: true
+	},
+	'ddbdp-p-lond-7-1974': {
+		citation:
+			'P.Lond. VII 1974 (Philadelphia, September–December 254 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.lond;7;1974',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/1/1537.xml',
+		html: true
+	},
+	'ddbdp-p-lond-7-1996': {
+		citation:
+			'P.Lond. VII 1996 (Philadelphia, about 250 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.lond;7;1996',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/1/1558.xml',
+		html: true
+	},
+	'ddbdp-p-cair-zen-3-59320': {
+		citation:
+			'P.Cair.Zen. III 59320 (Alexandria, 28 January 249 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.cair.zen;3;59320',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/0/964.xml',
+		html: true
+	},
+	'ddbdp-p-sorb-1-33': {
+		citation:
+			'P.Sorb. I 33 (Arsinoite nome, mid-3rd century BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.sorb;1;33',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/3/3148.xml',
+		html: true
+	},
+	'ddbdp-p-koeln-5-217': {
+		citation:
+			'P.Köln V 217 (Memphis, 25 June 195 or 29 June 212 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.koeln;5;217',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/3/3178.xml',
+		html: true
+	},
+	'ddbdp-bgu-7-1532': {
+		citation:
+			'BGU VII 1532 (Philadelphia, 193–187 or 210–204 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/bgu;7;1532',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/4/4782.xml',
+		html: true
+	},
+	'ddbdp-sb-16-12675': {
+		citation:
+			'SB XVI 12675 (Tebtynis, August–September 100 BCE?), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/sb;16;12675',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/3/3767.xml',
 		html: true
 	},
 	'ddbdp-p-tebt-1-117': {
@@ -118,13 +161,6 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 			'P.Grenf. I 22 (Thebaid, 21 November 118 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
 		url: 'https://papyri.info/ddbdp/p.grenf;1;22',
 		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/0/259.xml',
-		html: true
-	},
-	'reger-1994': {
-		citation:
-			'Reger, G. (1994). Regionalism and Change in the Economy of Independent Delos, 314–167 B.C. Berkeley: University of California Press (UC Press E-Books Collection)',
-		url: 'https://publishing.cdlib.org/ucpressebooks/public/book/regionalism-and-change-in-the-economy-of-independent-delos.html',
-		text: 'https://publishing.cdlib.org/ucpressebooks/public/book/regionalism-and-change-in-the-economy-of-independent-delos.html',
 		html: true
 	},
 	'cripps-2017': {
@@ -1420,12 +1456,6 @@ export const BOOKS = {
 		// The chapter's text from the e-book (the user's copy), set as a PDF for checking; its
 		// tables are images there, transcribed by eye and cited unchecked.
 		file: '.cache/books/rathbone-vonreden-2015-ch8.pdf'
-	},
-	'sosin-2002': {
-		citation: 'Sosin, J. D. (2002). Grain for Andros. Hermes 130(2), 131–145',
-		url: 'https://dukespace.lib.duke.edu/server/api/core/bitstreams/9ffa0a3d-2706-4289-918c-167ad903cd04/content',
-		// Duke's repository copy: two printed pages to each PDF page, so no offset.
-		file: '.cache/books/sosin-2002.pdf'
 	},
 	'ross-2023': {
 		citation:
