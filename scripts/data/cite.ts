@@ -1762,9 +1762,18 @@ export const BOOKS = {
 		file: '.cache/books/hendy-doc4-1999.pdf',
 		offset: 14
 	},
+	'patmos-1-1980': {
+		citation:
+			'Vranousi, E. L. (ed.) (1980). Βυζαντινά έγγραφα της Μονής Πάτμου, Α΄: Αυτοκρατορικά. Athens: Εθνικόν Ίδρυμα Ερευνών (CC BY-NC-ND 4.0)',
+		url: 'https://helios.eie.gr/helios/handle/10442/7361',
+		// The EIE's scan with its text layer (the user's download); printed page = PDF page − 181
+		// for the documents (the introduction's starred pages are not cited).
+		file: '.cache/books/patmos-1-1980.pdf',
+		offset: 181
+	},
 	'patmos-2-1980': {
 		citation:
-			'Nystazopoulou-Pelekidou, M. (ed.) (1980). Βυζαντινά έγγραφα της Μονής Πάτμου, Β΄: Δημοσίων λειτουργών. Athens: Εθνικόν Ίδρυμα Ερευνών',
+			'Nystazopoulou-Pelekidou, M. (ed.) (1980). Βυζαντινά έγγραφα της Μονής Πάτμου, Β΄: Δημοσίων λειτουργών. Athens: Εθνικόν Ίδρυμα Ερευνών (CC BY-NC-ND 4.0)',
 		url: 'https://helios.eie.gr/helios/handle/10442/7359',
 		// The EIE's scan with its text layer (the user's download); printed page = PDF page − 25.
 		file: '.cache/books/patmos-2-1980.pdf',

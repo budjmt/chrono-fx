@@ -7133,21 +7133,27 @@ const byzantineDatedWheat = (): AncientAnchor[] =>
  * Byzantine wheat after 1092, in the hyperpyron (hub `X-XBH`), from Morrisson and Cheynet's Table 5
  * as they reduce each price to a modios thalassios of 17.084 litres. The twelfth century's two
  * prices are "hard to interpret" (p. 830): which coin is meant is unknown, a factor of three, so
- * each carries both readings as its range and is rated E. Crete, 1161: 2 litrai of nomismata
- * trikephala for 700 modioi, a commutation for Patmos, ⅕ hyperpyron a modios if the coin is the
- * hyperpyron (the authors' reading), 1⁄15 if electrum. Constantinople, about 1170: a trachy a
+ * each carried both readings as its range at E. Crete, 1176 (their 1161): Patmos's 700 modioi of
+ * wheat from Crete commuted into 2 litrai of new trikephala, ⅕ hyperpyron a modios. The Patmos
+ * edition (vol. A, doc. 22, Vranousi 1980) dates the order to April 1176, not 1161, and calls the
+ * sum two litrai of gold, so the coin is the hyperpyron: 144 coins for 700 modioi, D (a
+ * commutation in the provinces). Constantinople, about 1170: a trachy a
  * modios, ⅓ hyperpyron if electrum (the table's), 1 if the hyperpyron. Dyrrachion, 1227: the most
  * the Venetians could pay, ⅐ to ⅛ hyperpyron a modios, D, as Frankfurt's ceiling is. Not used
  * (R-050): 766/767 (60 modioi a nomisma, an exceptional low price) and the crisis prices of the
  * 1070s. Miletos 1073 is its own point (miletosWheat).
  */
 const HYPERPYRON_WHEAT_CITES = {
-	1161: [
+	1176: [
+		book('patmos-1-1980', 218, 'νομίσματα τρικέφαλα, τά εκάστοτε προτιμώμενα, λίτραι δύο'),
+		book('patmos-1-1980', 218, 'ακυρωθούν τά περί 700 μοδιών σίτου προστάγματα'),
+		book('patmos-1-1980', 222, 'το 1146, το 1161 καί το 1176'),
+		book('patmos-1-1980', 223, 'αντί σίτου, ποσοο δύο λίτρων χρυσίου'),
 		book('morrisson-cheynet-2002', 823, ['700 modioi, 2 litrai of', '1⁄5 hyperpyron']),
 		book(
 			'morrisson-cheynet-2002',
 			823,
-			'we think that it is a case of the hyperpyron, worth 4⁄5 of the old, heavier, nomisma; if it had been the electrum coin worth 1⁄3 hyperpyron, the price of a modios of wheat would have been 1⁄15 hyperpyron'
+			'we think that it is a case of the hyperpyron, worth 4⁄5 of the old, heavier, nomisma'
 		)
 	],
 	1170: [
@@ -7189,11 +7195,11 @@ function hyperpyronWheat(): AncientAnchor[] {
 	});
 	return [
 		point(
-			1161,
-			hl(5),
-			[hl(5), hl(15)],
-			'E',
-			`Wheat in Crete, 1161: 2 litrai of nomismata trikephala for 700 modioi, given to Patmos in place of grain. If the coins are hyperpyra, as the authors think, ⅕ hyperpyron a modios, ${hl(5).toFixed(2)} hectolitres to the coin; if electrum, 1⁄15, ${hl(15).toFixed(2)} hectolitres.`
+			1176,
+			hl(700 / 144),
+			[hl(700 / 144), hl(700 / 144)],
+			'D',
+			`Wheat in Crete, 1176: Patmos’s yearly 700 modioi of wheat from Crete commuted by Manuel I into 2 litrai of new trikephala, which the edition calls two litrai of gold: 144 hyperpyra (72 to the litra), ${(700 / 144).toFixed(2)} modioi, ${hl(700 / 144).toFixed(2)} hectolitres, to the coin (derived). Dated 1161 in older editions and by Morrisson and Cheynet; the Patmos edition shows April 1176. A commutation in the provinces.`
 		),
 		point(
 			1170,

@@ -1427,6 +1427,16 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Crete, 1176, not 1161: the Patmos commutation re-dated (2026-12-15, R-088):** D, was E. _Βυζαντινά έγγραφα της
+  Μονής Πάτμου_, vol. A, _Αυτοκρατορικά_, ed. E. L. Vranousi (EIE, 1980; CC BY-NC-ND 4.0, as vol. B), read from the
+  user's download (`.cache/books/patmos-1-1980.pdf`). Doc. 22, an order of Manuel I: the 700 modioi of wheat from
+  Crete are replaced by "νομίσματα τρικέφαλα, τά εκάστοτε προτιμώμενα, λίτραι δύο" (p. 218). The editor dates it to
+  April 1176 (p. 222: the ninth indiction gives 1146, 1161 or 1176, and Andronikos Kamateros, who signed as grand
+  droungarios, was eparch in 1161), against the 1161 of Miklosich–Müller, Dölger and Morrisson and Cheynet; and she
+  calls the sum two litrai of gold (p. 223; introduction p. *62), so the coins are hyperpyra, not electrum: 144 for
+  700 modioi, 1/4.86 hyperpyron a modios (derived). The point moves from 1161 to 1176 and from E to D, without the
+  factor-of-three range. It joins the hyperpyron's 1170 (E). The earlier grants (Alexios I's 300 modioi, John II's
+  1119 chrysobull, Manuel's additions) are in kind, with no money value.
 - **Miletos, 1073, from the Patmos deed (2026-12-15, R-088, closing R-050's open point):** D. _Βυζαντινά έγγραφα
   της Μονής Πάτμου_, vol. B, _Δημοσίων λειτουργών_, ed. M. Nystazopoulou-Pelekidou (EIE, 1980), read from the
   user's download of the EIE scan (`.cache/books/patmos-2-1980.pdf`; helios.eie.gr puts a bot check before its
