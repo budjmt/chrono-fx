@@ -588,8 +588,8 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// Feliu’s series, 1501–1800.
-		validFrom: 1501,
+		// Hamilton’s diner, 1351–1500, then Feliu’s series, 1501–1800.
+		validFrom: 1351,
 		validTo: 1800,
 		kind: 'national',
 		metal: 'XAG'

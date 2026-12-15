@@ -1902,6 +1902,10 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		// Feliu's sueldos, 20 to the lliura.
 		near(amount(silver('X-ESB', 1800)) * OZ, 0.6389 * 20, 1e-3);
 		near(amount(silver('X-ESV', 1600)) * OZ, 1.592 * 20, 1e-3);
+		// Before Feliu, Hamilton's diner, 240 to the lliura (R-024).
+		near(amount(silver('X-ESV', 1400)) * OZ, 0.1813 * 240, 1e-3);
+		near(amount(silver('X-ESV', 1495)) * OZ, 0.1674 * 240, 1e-3);
+		expect(silver('X-ESV', 1400)).toMatchObject({ tier: 'C' });
 		near(amount(silver('X-ESY', 1700)) * OZ, 0.8995 * 20, 1e-3);
 		// Popa's leu, in gold.
 		const leu = run(1, 'X-ROW', 1800, 'XAU', 1800, 'cti');

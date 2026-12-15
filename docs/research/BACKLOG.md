@@ -1459,6 +1459,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (Fragner's 1407–08 in the note), at Bacharach's 3.41 g (C), Qaytbay's 3.37 g for 1468–1496 (C) and at most that to
   1517 (D). Links for reading only: Fatimid dinar to the mithqal in 1171 at par, the mithqal to the ashrafi in 1425
   at 1.05 (Table II). Still open: the Mamluk dirham (no silver standard here).
+- 2026-12-15: the Valencian lliura (`X-ESV`) now starts in 1351, from Hamilton's diner via Allen–Unger, 240 to the
+  lliura (C). It joins Feliu's sueldo in 1501 without a step: Hamilton's 0.1674 g in 1495 gives 2.009 g a sou, Feliu
+  2.012 g (derived). Allen–Unger's "Aragon Penny" is left out: its 1379 value (0.31 g) is half as much again as 1380's (0.21 g),
+  and its source is a bare file name.
 - 2026-12-15: from Allen–Unger: Navarre's penny (`X-ESN`, 1351–1451,
   Hamilton; 0.29 g to 0.038 g) and Pisa's lira (`X-ITP`, 1252–1406, Malanima, given by period; to Florence's taking
   of Pisa). Cologne's albus of account (`X-DEA`, 1386–1777, D), by the user's decision, from Allen–Unger's series after

@@ -600,6 +600,17 @@ const EUROPEAN_UNITS: {
 			`The Catalan lliura held ${g.toFixed(2)} g of silver, ${y} (20 sous, derived): Feliu, Precios y salarios en la Cataluña moderna (Allen–Unger, Global Commodity Prices, “Cataluna Sueldo”).`
 	},
 	{
+		// R-024, 2026-12-15: the Valencian lliura before Feliu, from Hamilton's penny, 240 to the
+		// lliura. His 1495 penny (0.1674 g) makes 2.009 g a sou against Feliu's 2.012 g in 1501.
+		id: 'X-ESV',
+		geography: 'Valencia',
+		name: 'Valencian Penny',
+		ranges: [[1351, 1500]],
+		factor: 240,
+		describe: (g, y) =>
+			`The Valencian lliura of 240 diners held ${g.toFixed(2)} g of silver, ${y} (240 times the diner’s, derived): Hamilton, Money, Prices, and Wages in Valencia, Aragon, and Navarre, 1351–1500 (1936), as Allen–Unger give it (Global Commodity Prices, “Valencian Penny”).`
+	},
+	{
 		id: 'X-ESV',
 		geography: 'Barcelona',
 		name: 'Valencia Sueldo',
@@ -727,7 +738,7 @@ export async function viennaPaperGulden(): Promise<AncientAnchor[]> {
 }
 
 export async function europeanUnits(): Promise<AncientSeries[]> {
-	return Promise.all(
+	const series = await Promise.all(
 		EUROPEAN_UNITS.map(async (u) => {
 			const parts = await Promise.all(
 				u.ranges.map(async ([from, until]) => {
@@ -752,6 +763,11 @@ export async function europeanUnits(): Promise<AncientSeries[]> {
 			return { id: u.id, hub: u.hub ?? ('XAG' as const), reach: 0, anchors: parts.flat() };
 		})
 	);
+	// A currency may take two series in turn (Valencia's lliura: Hamilton's diner, then Feliu).
+	return [...Map.groupBy(series, (s) => s.id).values()].map((group) => ({
+		...group[0]!,
+		anchors: group.flatMap((s) => s.anchors).sort((a, b) => a.year - b.year)
+	}));
 }
 
 /** The DANS edition's Commodities table (CC0). */
