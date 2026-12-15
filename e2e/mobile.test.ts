@@ -284,7 +284,7 @@ test('the page lines up, with larger text too', async ({ page }) => {
 	}
 });
 
-test('the tools give up their labels in turn: Settings’s first, then Browse’s “currencies”', async ({
+test('the tools give up their labels in turn: Settings’s and Copy link’s first, then Browse’s “currencies”', async ({
 	page
 }) => {
 	const tools = page.getByRole('navigation', { name: 'Tools' });
@@ -294,7 +294,7 @@ test('the tools give up their labels in turn: Settings’s first, then Browse’
 	for (const [width, height, settings, currencies] of [
 		[600, 900, true, true],
 		[440, 956, false, true],
-		[412, 891, false, true],
+		[412, 891, false, false],
 		[384, 832, false, false],
 		[360, 780, false, false],
 		[891, 412, true, true],
@@ -304,6 +304,7 @@ test('the tools give up their labels in turn: Settings’s first, then Browse’
 		await ready(page, '/');
 		const at = `${width} × ${height}`;
 		expect(await shows('Settings'), at).toBe(settings);
+		expect(await shows('Copy link'), at).toBe(settings);
 		expect(await shows('currencies'), at).toBe(currencies);
 		await onOneLine(tools.getByRole('button'));
 		// Under the masthead's rule, over the panel.

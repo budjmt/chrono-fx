@@ -522,15 +522,22 @@
 		Browser: typeof import('#lib/components/CurrencyBrowser/CurrencyBrowser.svelte').default;
 		Settings: typeof import('#lib/components/Settings/Settings.svelte').default;
 		Gallery: typeof import('#lib/components/CurrencyBrowser/IconGallery.svelte').default;
+		Lineage: typeof import('#lib/components/Lineage/LineageTimeline.svelte').default;
 	}>();
 	let dialogsLoading: Promise<void> | undefined;
 	function loadDialogs(): Promise<void> {
 		dialogsLoading ??= Promise.all([
 			import('#lib/components/CurrencyBrowser/CurrencyBrowser.svelte'),
 			import('#lib/components/Settings/Settings.svelte'),
-			import('#lib/components/CurrencyBrowser/IconGallery.svelte')
-		]).then(([b, st, g]) => {
-			dialogs = { Browser: b.default, Settings: st.default, Gallery: g.default };
+			import('#lib/components/CurrencyBrowser/IconGallery.svelte'),
+			import('#lib/components/Lineage/LineageTimeline.svelte')
+		]).then(([b, st, g, l]) => {
+			dialogs = {
+				Browser: b.default,
+				Settings: st.default,
+				Gallery: g.default,
+				Lineage: l.default
+			};
 		});
 		return dialogsLoading;
 	}
@@ -548,6 +555,7 @@
 	/** A currency whose details the browser opens at (the details button beside a picker). */
 	let browseDetail = $state<CurrencyId>();
 	let settingsOpen = $state(false);
+	let lineageOpen = $state(false);
 
 	async function browse(side: Side, detail?: CurrencyId) {
 		browseSide = side;
@@ -555,6 +563,15 @@
 		void session.loadSummary();
 		await loadDialogs();
 		browseOpen = true;
+	}
+
+	/** Every currency's lineage, which needs the history. */
+	async function openLineage() {
+		session.wantHistory = true;
+		// For the currencies' cards.
+		void session.loadSummary();
+		await loadDialogs();
+		lineageOpen = true;
 	}
 
 	async function openSettings() {
@@ -1141,6 +1158,22 @@
 		</button>
 		<button
 			type="button"
+			class="icon-only lineage"
+			aria-label="Currency lineage"
+			title="Currency lineage: how currencies split and merged"
+			onclick={openLineage}
+		>
+			<!-- A family tree. -->
+			<svg viewBox="0 0 20 20" aria-hidden="true">
+				<circle cx="10" cy="4" r="2" />
+				<circle cx="4.5" cy="16" r="2" />
+				<circle cx="15.5" cy="16" r="2" />
+				<path d="M10 6v4.5M4.5 10.5h11M4.5 10.5V14M15.5 10.5V14" />
+			</svg>
+		</button>
+		<button
+			type="button"
+			class="copy"
 			onclick={copyLink}
 			title="Put this conversion in the address bar and copy it"
 		>
@@ -1222,6 +1255,25 @@
 			bind:index={lightbox.index}
 			currency={lightbox.currency}
 			credits={data.catalog.imageCredits ?? []}
+		/>{/if}
+	{#if dialogs}<dialogs.Lineage
+			bind:open={lineageOpen}
+			{index}
+			links={conv.history?.lineage}
+			error={session.historyError}
+			locale={conv.locale}
+			onretry={() => session.retryHistory()}
+			summary={session.summary}
+			summaryError={session.summaryError}
+			territoryNames={data.catalog.territoryNames}
+			{prefs}
+			selected={{ from: conv.from, to: conv.to }}
+			side={conv.edited}
+			onchoose={(side, id) => {
+				choose(side, id);
+				lineageOpen = false;
+			}}
+			ondetails={(id) => void browse(conv.edited, id)}
 		/>{/if}
 	{#if dialogs}<dialogs.Settings
 			bind:open={settingsOpen}
@@ -1694,6 +1746,10 @@
 		padding: 0;
 		margin-left: auto;
 	}
+	/* Beside Browse, not with the theme's at the right. */
+	.tools .lineage {
+		margin-left: 0;
+	}
 	/* On a phone: one line of tools, and the subtitle on one line under the emblem and name. */
 	@media (max-width: 43.99rem) {
 		main {
@@ -1737,17 +1793,19 @@
 		}
 	}
 	/*
-	 * The tools give up their labels in turn as room runs out: first Settings's (an icon of its
-	 * own), then "currencies" from Browse.
+	 * The tools give up their labels in turn as room runs out: first Settings's and Copy link's
+	 * (icons of their own), then "currencies" from Browse.
 	 */
 	@media (max-width: 35.99rem) {
-		.tools .settings {
+		.tools .settings,
+		.tools .copy {
 			width: 2.5rem;
 			justify-content: center;
 			padding: 0;
 		}
 		/* Still the button's name for screen readers. */
-		.settings span {
+		.settings span,
+		.copy span {
 			position: absolute;
 			width: 1px;
 			height: 1px;
@@ -1755,7 +1813,7 @@
 			clip: rect(0 0 0 0);
 		}
 	}
-	/* A little closer, so "Browse currencies" still fits a 412-pixel phone. */
+	/* A little closer, so "Browse currencies" still fits a 440-pixel phone. */
 	@media (max-width: 27.99rem) {
 		.tools {
 			gap: 0.4rem;
@@ -1764,7 +1822,7 @@
 			padding-inline: 0.6rem;
 		}
 	}
-	@media (max-width: 25.49rem) {
+	@media (max-width: 27.49rem) {
 		.extra {
 			position: absolute;
 			width: 1px;
@@ -1778,7 +1836,8 @@
 			padding-inline: 0.5rem;
 		}
 		.tools .icon-only,
-		.tools .settings {
+		.tools .settings,
+		.tools .copy {
 			padding: 0;
 		}
 		main {
