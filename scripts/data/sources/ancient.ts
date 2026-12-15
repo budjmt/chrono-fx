@@ -290,6 +290,32 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Cocoa bean'
 	},
 	{
+		id: 'X-EGB',
+		name: 'Egyptian deben (of copper)',
+		aliases: [
+			'deben',
+			'dbn',
+			'kite',
+			'qedet',
+			'pharaoh',
+			'New Kingdom',
+			'Ramesside',
+			'Deir el-Medina',
+			'ancient Egypt',
+			'Egypt'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// A weight of copper used to value goods, not a coin: the New Kingdom's deben of about 91 g,
+		// 1550–1070 BCE.
+		validFrom: -1549,
+		validTo: -1069,
+		kind: 'other',
+		metal: 'XAG',
+		wiki: 'Deben (unit)'
+	},
+	{
 		id: 'X-TNC',
 		name: 'Carthaginian shekel',
 		aliases: ['Carthage', 'Carthaginian', 'Punic', 'shekel', 'electrum shekel', 'Tunisia'],
@@ -645,9 +671,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: ['X-BAB'],
 		region: 'asia',
-		// A weight of silver, not a coin: from the Ur III norms (c. 2100 BCE) to the last
-		// Babylonian prices in silver (61 BCE).
-		validFrom: -2099,
+		// A weight of silver, not a coin: from the Fara sales priced in silver (c. 2600 BCE) to the
+		// last Babylonian prices in silver (61 BCE).
+		validFrom: -2599,
 		validTo: -60,
 		kind: 'other',
 		metal: 'XAG',
@@ -2875,6 +2901,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			hub: 'XAG',
 			reach: REACH,
 			anchors: [
+				earlyDynasticWage(),
 				ur3Wage(),
 				eshnunnaWage(),
 				hammurabiWage(),
@@ -5266,19 +5293,98 @@ const VENLIRA_STANDARDS: Standard[] = [
 	}
 ];
 
+/**
+ * Silver as money from about 2600 BCE: Englund (2011) dates value equivalence in accounts to the
+ * Fara sales of about 2600 BCE, and those sales were priced in shekels of silver (Gelb et al.
+ * 1991). He finds no such use of silver in the archaic texts of about 3300–3000 BCE.
+ */
+const SHEKEL_FROM_CITES = [
+	book('englund-2011', 44, [
+		'concept of value equivalency was a secure element in Babylonian accounting by at least the time of the sales contracts of the Early Dynastic IIIa (Fara) period',
+		'2600 bc'
+	]),
+	book('gelb-1991', 48, 'Date: Fara or the earlier phase of the Pre-Sargonic period.'),
+	book('gelb-1991', 49, '10 shekels of silver (as its price) (to) 2(?) PNs were weighed out.'),
+	book(
+		'englund-2011',
+		33,
+		'we have no clear evidence in the archaic texts of the use of weights, nor any evidence that silver was in any way used in early households'
+	)
+];
 const SHEKEL_STANDARDS: Standard[] = [
 	{
-		years: [-2099, -60],
+		years: [-2599, -60],
 		grams: 8.4,
 		tier: 'C',
-		how: 'The Babylonian shekel: about 8.4 g of silver (a weight; local standards varied).',
+		how: 'The Babylonian shekel: about 8.4 g of silver (a weight; local standards varied). Land was priced in shekels of silver by the Fara period, about 2600 BCE; the archaic texts before it show no such use of silver.',
 		cites: [
+			...SHEKEL_FROM_CITES,
 			wiki(
 				'Talent (measurement)',
 				'The Babylonian weights are approximately: shekel (8.4 g, 0.30 oz), mina (504 g, 1 lb 1.8 oz) and talent (30.2 kg, 66 lb 9 oz).'
 			)
 		],
 		source: 'wiki-shekel'
+	}
+];
+/**
+ * The New Kingdom's copper deben, about 91 g (90–95 g), valued in silver: about 100 units of copper
+ * to one of silver for most of the period (Rademakers et al. 2024, Haring 2009), 60 towards the end
+ * of the 20th Dynasty (Haring). Taken here from 1100 BCE, as neither gives a year.
+ */
+const DEBEN_WEIGHT = [
+	wiki('Deben (unit)', 'From the New Kingdom one deben was equal to about 90 g'),
+	wiki('Ancient Egypt', 'the deben, a weight of roughly 91 g')
+];
+const RADEMAKERS = (quote: string) =>
+	read(
+		'Rademakers, F., Odler, M. & Auenmüller, J. (2024). Copper-based metallurgy (up to 332 BCE). UCLA Encyclopedia of Egyptology, §5.2, p. 29 (CC BY)',
+		'https://escholarship.org/uc/item/6rn017r8',
+		quote
+	);
+const HARING = (quote: string) =>
+	read(
+		'Haring, B. (2009). Economy. UCLA Encyclopedia of Egyptology, p. 8',
+		'https://escholarship.org/uc/item/2t01s4qj',
+		quote
+	);
+const DEBEN_COPPER = 91;
+const DEBEN_STANDARDS: Standard[] = [
+	{
+		years: [-1549, -1101],
+		grams: DEBEN_COPPER / 100,
+		low: 90 / 100,
+		high: 95 / 100,
+		tier: 'D',
+		how: `A deben of about ${DEBEN_COPPER} g of copper (90–95 g), at about 100 of copper to 1 of silver: ${(DEBEN_COPPER / 100).toFixed(2)} g of silver (derived). The ratio is an average of the values in texts.`,
+		cites: [
+			...DEBEN_WEIGHT,
+			RADEMAKERS(
+				'In the New Kingdom, the fundamental unit of copper deben was tripled and weighed 90–95 grams'
+			),
+			RADEMAKERS(
+				'Based on values mentioned in texts, a ratio of 1:100 can be averaged for the New Kingdom value of a silver unit to a copper unit'
+			),
+			HARING(
+				'The ratio of silver to copper was stable during much of the New Kingdom (1 unit of silver against 100 units of copper), but changed towards the end of the 20th Dynasty (1 unit of silver against 60 of copper).'
+			)
+		],
+		source: 'rademakers-2024'
+	},
+	{
+		years: [-1100, -1069],
+		grams: DEBEN_COPPER / 60,
+		low: 90 / 60,
+		high: 95 / 60,
+		tier: 'D',
+		how: `Towards the end of the 20th Dynasty silver fell to about 60 of copper: ${(DEBEN_COPPER / 60).toFixed(2)} g of silver a deben (derived). Taken here from 1100 BCE; the source gives no year.`,
+		cites: [
+			...DEBEN_WEIGHT,
+			HARING(
+				'The ratio of silver to copper was stable during much of the New Kingdom (1 unit of silver against 100 units of copper), but changed towards the end of the 20th Dynasty (1 unit of silver against 60 of copper).'
+			)
+		],
+		source: 'rademakers-2024'
 	}
 ];
 const HAMMURABI_CITES = [
@@ -5513,6 +5619,21 @@ const UR3_WAGE_CITES = [
 		'for 20-30 workdays (Englund 2012b: 129).'
 	])
 ];
+/**
+ * 2600–2101 BCE: no silver wage survives from before Ur III, so Ur III's stands in, E. Englund
+ * dates silver as a measure of value to the Fara sales of about 2600 BCE.
+ */
+const earlyDynasticWage = (): AncientAnchor => ({
+	year: (-2599 + -2100) / 2,
+	span: (-2100 - -2599) / 2,
+	value: Math.sqrt(60 * 90),
+	low: 60,
+	high: 90,
+	tier: 'E',
+	source: 'cripps-2017',
+	note: `2600–2101 BCE, before the first silver wages: Ur III’s hired labourer, a third of a shekel for 20 to 30 workdays (60 to 90 days a shekel), carried back to the Fara sales of about 2600 BCE, the first priced in silver. ${[...UR3_WAGE_CITES, SHEKEL_FROM_CITES[0]!].map(citeText).join(' ')}`,
+	hub: 'X-XBS'
+});
 const ur3Wage = (): AncientAnchor => ({
 	year: (-2099 + -2003) / 2,
 	span: (-2003 - -2099) / 2,
@@ -6815,6 +6936,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XLT', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
 	{ id: 'X-XAR', hub: 'XAG', reach: REACH, anchors: anchorsOf(DRACHMA_STANDARDS) },
 	{ id: 'X-XBS', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
+	{ id: 'X-EGB', hub: 'XAG', reach: REACH, anchors: anchorsOf(DEBEN_STANDARDS) },
 	{ id: 'X-XVD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DUCAT_STANDARDS) },
 	{ id: 'X-JPR', hub: 'XAU', reach: REACH, anchors: anchorsOf(RYO_STANDARDS) },
 	{ id: 'X-JPM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MONME_STANDARDS) },
@@ -6995,6 +7117,7 @@ export const ANCIENT_CITES = [
 		...GRIVNA_STANDARDS,
 		...MUSCOVY_EARLY,
 		...CACAO_STANDARDS,
+		...DEBEN_STANDARDS,
 		...WAMPUM_STANDARDS,
 		...SASANIAN_STANDARDS,
 		...DIRHAM_STANDARDS,
@@ -7010,6 +7133,7 @@ export const ANCIENT_CITES = [
 	...ATHENS_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 440 BCE (Athens)', cite })),
 	...ROME_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 27 BCE (Rome)', cite })),
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
+	...SHEKEL_FROM_CITES.map((cite) => ({ label: 'ANCIENT X-XBS from 2600 BCE (Fara)', cite })),
 	...UR3_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2100–2004 BCE (Ur III)', cite })),
 	...ESHNUNNA_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2003–1850 BCE (Eshnunna)', cite })),
 	...CONVENTION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1625–632 BCE (convention)', cite })),

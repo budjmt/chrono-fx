@@ -611,7 +611,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Babylonian shekel, a weight of about 8.4 g of silver rather than a coin, c. 2100–61 BCE; with Hammurabi’s wage for unskilled work, about ten shekels a year (c. 1800 BCE), rated D. Local shekels ran from 7 to 17 g, so these are rough.'
+			'The Babylonian shekel, a weight of about 8.4 g of silver rather than a coin, c. 2600–61 BCE (land was priced in shekels of silver by the Fara period, c. 2600 BCE); with Hammurabi’s wage for unskilled work, about ten shekels a year (c. 1800 BCE), rated D. Local shekels ran from 7 to 17 g, so these are rough.'
 	},
 	'wiki-solidus': {
 		group: 'fx',
@@ -635,13 +635,19 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'A hired labourer under the Third Dynasty of Ur, 2100–2004 BCE: a third of a shekel of silver for 20 to 30 workdays, so 60 to 90 days a shekel; a secondary statement, rated D.'
+			'A hired labourer under the Third Dynasty of Ur, 2100–2004 BCE: a third of a shekel of silver for 20 to 30 workdays, so 60 to 90 days a shekel; a secondary statement, rated D. Carried back to 2600 BCE, before any silver wage survives, rated E.'
 	},
 	'gov-nmw': {
 		group: 'fx',
 		tier: 'B',
 		context:
 			'Today’s day of unskilled work: eight hours at the UK’s national minimum wage for adults, the rate in force on 1 July of each year from 2010 (£5.80 an hour) to 2026 (£12.71). Used by the “in days of work” method, for money of 2009 or earlier.'
+	},
+	'rademakers-2024': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The New Kingdom’s copper deben, about 91 g (90–95 g), 1550–1070 BCE, valued in silver at about 100 of copper to 1 of silver, and 60 to 1 towards the end of the 20th Dynasty (Haring 2009): an average of values in texts, so rated D.'
 	},
 	'cameron-1948': {
 		group: 'fx',

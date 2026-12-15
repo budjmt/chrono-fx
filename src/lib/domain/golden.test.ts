@@ -1805,6 +1805,19 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(silver(1803)).toMatchObject({ tier: 'C' });
 	});
 
+	it('values the New Kingdom copper deben in silver, 100 to 1 and later 60 to 1 (R-034)', () => {
+		const OZ = 31.1034768;
+		const silver = (y: number) => run(1, 'X-EGB', y, 'XAG', y, 'cti');
+		near(amount(silver(-1300)) * OZ, 91 / 100, 1e-5);
+		expect(silver(-1300)).toMatchObject({ tier: 'D' });
+		near(amount(silver(-1080)) * OZ, 91 / 60, 1e-5);
+		expect(silver(-1550).ok).toBe(false);
+		expect(silver(-1068).ok).toBe(false);
+		// About a tenth of a shekel, so about 3 days of work at Babylon's 30 days a shekel.
+		near(amount(run(1, 'X-EGB', -1300, 'X-XBS', -1300, 'cti')), 0.91 / 8.4, 1e-5);
+		expect(run(1, 'X-EGB', -1300, 'X-XWG', -1300, 'cti').ok).toBe(true);
+	});
+
 	it('weighs the Carthaginian shekel by its electrum’s gold (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-TNC', y, 'XAU', y, 'cti');
@@ -2857,6 +2870,9 @@ describe('golden: a labourer’s day in England, 1401–2009 (R-034, R-083)', ()
 		near(amount(run(1, 'X-XBS', -1664, 'X-XWG', -1664, 'cti')), 360 / 10.67, 1e-3); // Ammi-ditana, Farber
 		near(amount(run(1, 'X-XBS', -520, 'X-XWG', -520, 'cti')), 24, 1e-5); // Persepolis, E
 		near(amount(run(1, 'X-XBS', -2050, 'X-XWG', -2050, 'cti')), Math.sqrt(60 * 90), 1e-3); // Ur III
+		near(amount(run(1, 'X-XBS', -2500, 'X-XWG', -2500, 'cti')), Math.sqrt(60 * 90), 1e-3); // Fara, E
+		expect(run(1, 'X-XBS', -2599, 'USD', 2020, 'labour').ok).toBe(true);
+		expect(run(1, 'X-XBS', -2600, 'USD', 2020, 'labour').ok).toBe(false);
 		near(amount(run(1, 'X-XBS', -1950, 'X-XWG', -1950, 'cti')), 30, 1e-5); // Eshnunna, E
 		expect(run(1, 'X-XBS', -2099, 'USD', 2020, 'labour').ok).toBe(true);
 		near(amount(run(1, 'X-XPD', -474, 'X-XWG', -474, 'cti')), 30, 1e-5); // a daric a month, Persia

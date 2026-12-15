@@ -56,7 +56,7 @@ describe('the committed summary', () => {
 			expect(s.prices.length || s.fx.length || Object.keys(s.goods ?? {}).length, id).toBeTruthy();
 	});
 	it('values an ancient currency by its goods, only one without prices or rates', () => {
-		expect(currencies['X-XBS']!.goods?.metal?.[0]).toEqual([-2099, -60, 'C']);
+		expect(currencies['X-XBS']!.goods?.metal?.[0]).toEqual([-2599, -60, 'C']);
 		expect(currencies['X-XRD']!.goods?.wheat).toBeDefined();
 		expect(currencies['GBP']!.goods).toBeUndefined();
 	});

@@ -1296,6 +1296,20 @@ export const BOOKS = {
 	// PDF p. 15.
 	// Cameron, Persepolis Treasury Tablets (OIP 65, University of Chicago, 1948), ISAC's free PDF.
 	// Printed p. 36 is PDF p. 54. Its OCR garbles fractions, so the wage rows are cited with read().
+	'englund-2011': {
+		citation:
+			'Englund, R. K. (2011). Accounting in proto-cuneiform. In K. Radner & E. Robson (eds), The Oxford Handbook of Cuneiform Culture, pp. 32–50. Oxford: Oxford University Press',
+		url: 'https://cdli.earth/files-up/publications/englund2011a.pdf',
+		file: '.cache/books/englund-2011.pdf',
+		offset: -31
+	},
+	'gelb-1991': {
+		citation:
+			'Gelb, I. J., Steinkeller, P. & Whiting, R. M. (1991). Earliest Land Tenure Systems in the Near East: Ancient Kudurrus (Oriental Institute Publications 104). Chicago: The Oriental Institute',
+		url: 'https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oip104_text.pdf',
+		file: '.cache/books/gelb-1991.pdf',
+		offset: 18
+	},
 	'cameron-1948': {
 		citation:
 			'Cameron, G. G. (1948). Persepolis Treasury Tablets (Oriental Institute Publications 65). Chicago: University of Chicago Press',

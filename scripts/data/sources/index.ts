@@ -985,6 +985,20 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'rademakers-2024': {
+		id: 'rademakers-2024',
+		name: 'Rademakers, Odler & Auenmüller (2024), copper-based metallurgy in Egypt (the copper deben and its value in silver)',
+		url: 'https://escholarship.org/uc/item/6rn017r8',
+		license: 'CC BY',
+		ref: {
+			type: 'article',
+			author: 'Rademakers, F., Odler, M. & Auenmüller, J.',
+			date: '2024',
+			title: 'Copper-based metallurgy (up to 332 BCE)',
+			container: 'UCLA Encyclopedia of Egyptology',
+			url: 'https://escholarship.org/uc/item/6rn017r8'
+		}
+	},
 	'cameron-1948': {
 		id: 'cameron-1948',
 		name: 'Cameron (1948), Persepolis Treasury Tablets (workmen’s wages in silver under Xerxes)',

@@ -124,8 +124,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-084](#r-084) | England's farm minimum wage, 1962–68 and 1985–97                                 | P3  | done       | Claude Code |                                              |
 | [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | done       | Claude Code |                                              |
 | [R-086](#r-086) | Pictures not found: a Gambian pound, and missing centuries                       | P3  | open       |             |                                              |
+| [R-087](#r-087) | Egyptian wages in deben, New Kingdom, from an open scholarly source              | P3  | open       |             |                                              |
 
-Next free ID: **R-087**.
+Next free ID: **R-088**.
 
 ---
 
@@ -2484,6 +2485,24 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.
 - **Acceptance:** S1, S4; each file's licence and source page quoted; the date it is shown at, with its evidence.
+
+<a id="r-087"></a>
+
+### R-087 · Egyptian wages in deben, New Kingdom, from an open scholarly source
+
+P3 · Suited to: Codex or Deep Research · Origin: the deben's integration, 2026-12-14 ([m0-data-sources](m0-data-sources.md), "The deben, `X-EGB`")
+
+- **Gap:** the New Kingdom copper deben (`X-EGB`, 1550–1070 BCE) converts to days of work only through silver and
+  Babylonia's wages. Egypt's own evidence is Deir el-Medina: Eyre (British Academy, p. 54 n. 113) gives Janssen's
+  "valuation of 2 deben of copper per khar of either grain" as the notional standard, and popular sites give a
+  workman's month as 4 khar of emmer and 1½ of barley (about 11 deben), but no open scholarly text read so far
+  states that ration. Morfini's Leiden thesis (2019) translates journal entries with varying rations ("8 men, each
+  one 4 sacks"; "22 men, each one 1 sack"). Janssen's _Commodity Prices from the Ramessid Period_ (1975) and Černý's
+  _Prices and Wages in Egypt in the Ramesside Period_ (1954) are not open. Janssen (via Wood 2017) puts the support
+  staff (smdt) at ¾ to 1 khar a month.
+- **Question:** an open, citable statement of a New Kingdom worker's monthly pay in khar or deben (the tomb-builders,
+  flagged as skilled, or better, unskilled support staff), with its date; and whether 2 deben a khar holds for it.
+- **Acceptance:** S1, S4; each figure quoted with its page.
 
 ## Ideas (post-v1)
 

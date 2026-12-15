@@ -1216,6 +1216,23 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   adults in force on 1 July (£5.80 in 2010, £8.72 in 2020, £12.21 in 2025; £12.71 from April 2026), GOV.UK's rates
   page (OGL v3.0) and its Internet Archive copies of December 2014 and January 2019, B, in pounds; in place of the US
   federal minimum ($7.25).
+- **The shekel from 2600 BCE (2026-12-14):** Englund, "Accounting in proto-cuneiform" (2011, author's copy on
+  CDLI), p. 44: value equivalence "was a secure element in Babylonian accounting by at least the time of the sales
+  contracts of the Early Dynastic IIIa (Fara) period, c. 2600 bc"; Gelb, Steinkeller and Whiting, _Earliest Land Tenure
+  Systems in the Near East_ (OIP 104, 1991, free PDF from ISAC), pp. 48–49: a kudurru dated "Fara or the earlier phase
+  of the Pre-Sargonic period" with "10 shekels of silver (as its price)". `X-XBS` now starts in 2600 BCE. Wages
+  2600–2101 BCE carry Ur III's 60–90 days a shekel back, E. Not further: Englund, p. 33, finds "no clear evidence in
+  the archaic texts of the use of weights, nor any evidence that silver was in any way used in early households" in
+  the manner of later centuries, so before about 2600 BCE there is no silver money to convert.
+- **The deben, `X-EGB` (2026-12-14):** the New Kingdom's copper deben, 1550–1070 BCE: about 91 g (Wikipedia, "Ancient
+  Egypt"; 90–95 g in Rademakers, Odler and Auenmüller, "Copper-based metallurgy", _UCLA Encyclopedia of Egyptology_
+  2024, CC BY, p. 29). Valued in silver at 1:100, "averaged" from texts (Rademakers, p. 29; Haring, "Economy", _UEE_
+  2009, p. 8), and 1:60 "towards the end of the 20th Dynasty" (Haring), taken from 1100 BCE as neither gives a year: D.
+  Both UEE entries were read in the user's browser (eScholarship refuses scripted downloads), so their quotes are
+  `read()` citations, not checked by `data:citations`. The earlier debens (13.6 g gold, 27–29 g copper) are not added:
+  Rademakers, p. 29: "There is no earlier evidence that would enable us to compare the relative value of copper to
+  either silver or gold." Days of work for the deben come through silver from Babylonia's wages; Egyptian wages are
+  R-087.
 - **2100–1850 BCE:** Ur III, 2100–2004 BCE: Cripps, "The Structure of Prices in the Neo-Sumerian Economy (I)",
   _CDLJ_ 2017:2, §8.3.6 (CC BY 4.0): "One third of a shekel would hire one guruš for 20-30 workdays (Englund 2012b:
   129)": 60 to 90 days a shekel, D, hub `X-XBS`. 2003–1850 BCE: the Laws of Eshnunna (about 1792 BCE), law 11, "wages

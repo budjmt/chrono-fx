@@ -644,6 +644,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MLC': ['ML', 'NE'], // the Mali and Songhay empires
 	'X-HUD': ['HU', 'SK', 'RO', 'HR'], // the kingdom of Hungary
 	'X-IRT': ['IR'], // Safavid, Afsharid, Zand and Qajar Iran
+	'X-EGB': ['EG'], // pharaonic Egypt
 	'X-EGA': ['EG', 'SY', 'LB', 'PS', 'IL', 'JO', 'SA'], // the Mamluk sultanate
 	'X-EGF': ['EG', 'TN', 'LY', 'DZ', 'SY', 'LB', 'PS', 'IL', 'JO', 'SA'], // the Fatimid caliphate
 	'X-TNC': ['TN', 'LY', 'DZ', 'ES', 'IT'], // Carthage, with its Spanish, Sicilian and Sardinian mints
@@ -4366,6 +4367,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Monnaie - Royaume de France, Louis XV, 1-2 écu, 1730 - btv1b11333755n (1 of 2).jpg',
 			shape: 'coin',
 			alt: 'half écu of Louis XV, 1730'
+		},
+		{
+			file: 'Monnaie - France, Louis XI, gros de roi, Tours - btv1b11296440g (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gros de roi of Louis XI, struck at Tours, 1461–1483 (Bibliothèque nationale de France)'
 		}
 	],
 	'X-XRD': [
@@ -4441,6 +4447,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Cosimo III tallero 1665.jpg',
 			shape: 'coin',
 			alt: 'Silver tallero of Cosimo III, Grand Duke of Tuscany, 1695'
+		},
+		{
+			file: 'Firenze, grosso guelfo, 1416.jpg',
+			shape: 'coin',
+			alt: 'Silver grosso guelfo of Florence, 1416'
+		},
+		{
+			file: 'Firenze, repubblica, grosso da 1 soldo, 1250-56.JPG',
+			shape: 'coin',
+			alt: 'Silver grosso of 1 soldo of Florence, 1250–1256'
 		}
 	],
 	'X-PTR': [
@@ -4766,7 +4782,12 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: 'Silver penny of Æthelred the Unready, 978–1016'
 		},
-		{ file: 'Henry II Penny.jpg', shape: 'coin', alt: 'Silver penny of Henry II, 1154–1189' }
+		{ file: 'Henry II Penny.jpg', shape: 'coin', alt: 'Silver penny of Henry II, 1154–1189' },
+		{
+			file: 'Silver Penny of Cnut or Harthacnut (FindID 386624).jpg',
+			shape: 'coin',
+			alt: 'Silver penny of Cnut or Harthacnut, 1035–1042'
+		}
 	],
 	'X-XRS': [
 		{ file: 'Solidus Valens.jpg', shape: 'coin', alt: 'Gold solidus of Valens, 364–378' },
@@ -5177,6 +5198,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Islamic Sultanates. Delhi. Shams al-Dīn Iltutmish. AH 607-633 AD 1210-1235. AR Tanka (25mm, 11.07 g, 6h). Sind type.jpg',
 			shape: 'coin',
 			alt: 'Silver tanka of Iltutmish, 1210–1235'
+		},
+		{
+			file: 'Billion Tanka of Firuz Shah Tughlaq, circa 1351-1388 CE, Mint Hazrat Delhi. INHCRF Coin Museum, Nashik, Maharashtra.jpg',
+			shape: 'coin',
+			alt: 'Billon tanka of Firuz Shah Tughlaq, struck at Delhi, 1351–1388'
 		}
 	],
 	'X-ING': [
@@ -5372,6 +5398,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Grivna.jpg',
 			shape: 'object',
 			alt: 'Novgorod silver grivnas, found near Koporye'
+		},
+		{
+			file: "Ancient silver Hryvnia of Kievan Rus'.jpg",
+			shape: 'object',
+			alt: 'Kievan silver grivna, of the hexagonal kind used from the 1000s until the Mongol invasion of 1240'
 		}
 	],
 	'X-AOM': [
@@ -5386,6 +5417,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Maravedís de los Reyes Católicos acuñada en Cuenca.jpg',
 			shape: 'coin',
 			alt: '4 maravedís of the Catholic Monarchs, Cuenca mint, about 1474–1504'
+		},
+		{
+			file: 'Monnaie - Espagne, Castille et Leon, Alphonse XI, noven - btv1b11335300h (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Billon noven of Alfonso XI of Castile, 1312–1350 (Bibliothèque nationale de France)'
 		}
 	],
 	'X-AOP': [
@@ -5580,6 +5616,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: "Dinar of al-Mu'izz li-Din Allah, AH 343.jpg",
 			shape: 'coin',
 			alt: "Gold dinar of al-Mu'izz, al-Mansuriya, 954–955 (AH 343)"
+		},
+		{
+			file: 'Gold dinar of al-Hafiz li-Din Allah, AH 544.jpg',
+			shape: 'coin',
+			alt: 'Gold dinar of al-Hafiz, struck at Alexandria, 1149 (AH 544)'
 		}
 	],
 	'X-USW': [
@@ -5599,6 +5640,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Denga moskovskaya coins (1480s, Kremlin museums) by shakko.jpg',
 			shape: 'object',
 			alt: 'Silver dengas of Moscow, 1480s, Kremlin Museums'
+		},
+		{
+			file: 'Post-Medieval Coin, Kopeck of Ivan IV (the Terrible) of Russia (FindID 870027).jpg',
+			shape: 'coin',
+			alt: 'Silver denga of Ivan IV as grand prince, 1533–1547'
 		}
 	],
 	'X-GUR': [
