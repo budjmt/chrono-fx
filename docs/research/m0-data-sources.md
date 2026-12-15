@@ -1417,6 +1417,14 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
 `egyptWheat`). Coverage now (anchors join only within a hub and 100 years): 1550–1070 BCE, 415–395 BCE, 1–674 CE,
 794, 800–1070, 1161–1227 and from 1236.
 
+- **Wheat in Sicily, 73–71 BCE (2026-12-14, R-088):** Cicero, _Against Verres_ 2.3.189, in Yonge's translation
+  (1851, public domain, Internet Archive's text, p. 380): "when a modius of wheat in Sicily cost two sesterces, as his
+  letter which was sent to you declares, or at most, three", while "the senate had valued that corn at four sesterces
+  for a modius of wheat"; Duncan-Jones 1976, p. 247, on the Senate's refunds of 3, 3½ and 4 sesterces. At 4 sesterces
+  a denarius (Wikipedia, "Aureus": 25 denarii and 100 sestertii) and 8.754 litres a modius (Kropff, p. 5): 0.117 to
+  0.175 hectolitres a denarius, geometric mean 0.143 (derived), hub `X-XRD`, D. A cheap grain province, from a
+  prosecutor's speech; a lone point, so it covers only 73–71 BCE. Not used: Verres's 12 sesterces (an extortionate
+  commutation) and Gaius Gracchus's subsidised price of 123 BCE (no open source read).
 - **England, 1236–1259 (C):** Gregory Clark's wheat in Allen–Unger's `Commodities.tab` (CC0; market "England",
   notes "(gpih.ucdavis.edu)"), years 1237–1260, 14 prices. The database standardises his "Original" values as pence a
   bushel, but they are shillings: Clark's own file on the Global Price and Income History Group's site

@@ -2458,6 +2458,15 @@ describe('golden: grain in New Kingdom Egypt, in deben (M5)', () => {
 	});
 });
 
+describe('golden: wheat in Sicily, 73–71 BCE, from Cicero (R-088)', () => {
+	it('prices a denarius at 2 to 3 sesterces a modius of 8.754 litres, D', () => {
+		const r = run(1, 'X-XRD', -71, 'X-XWT', -71, 'cti');
+		near(amount(r), (4 / Math.sqrt(6)) * 0.08754, 1e-5);
+		expect(r).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-XRD', -75, 'X-XWT', -75, 'cti').ok).toBe(false);
+	});
+});
+
 describe('golden: wheat in Egypt, 1–24 CE (M5)', () => {
 	it('carries Harper’s 8.1 drachmai an artaba back to the first quarter-century (D)', () => {
 		// 8.1 / 4 × 3.36 g over 0.388 hl: 17.5 g of silver a hectolitre (Harper pp. 814–815).

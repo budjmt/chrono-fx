@@ -51,6 +51,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://www.gutenberg.org/ebooks/30164',
 		text: 'https://mirrors.xmission.com/gutenberg/3/0/1/6/30164/30164-0.txt'
 	},
+	// Cicero, Against Verres, Yonge's translation (1851, public domain), Internet Archive's text.
+	'yonge-1851': {
+		citation:
+			'Cicero, Against Verres 2.3.189, in The Orations of Marcus Tullius Cicero, vol. 1, translated by C. D. Yonge (London: Bohn, 1851), p. 380',
+		url: 'https://archive.org/details/orationsofmarcus01ciceuoft',
+		text: 'https://archive.org/download/orationsofmarcus01ciceuoft/orationsofmarcus01ciceuoft_djvu.txt'
+	},
 	'cia-factbook-1990': {
 		citation: 'Central Intelligence Agency, The World Factbook 1990',
 		url: 'https://www.gutenberg.org/ebooks/14',

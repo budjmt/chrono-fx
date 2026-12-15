@@ -2515,6 +2515,9 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   (a Seleucid or Parthian coin struck at Babylon or Seleucia on the Tigris, 300–201 BCE; the Timarchos drachm on
   Commons is from Ecbatana) and before 2000 BCE except the 2100s, and the Qing tael (`X-CNL`) for a sycee that can
   be dated to the 1600s or 1700s.
+  Also, from the currencies added on 2026-12-14: Majorcan lliura (`X-ESY`) coins of the 1600s and 1700s, a
+  Catalan lliura (`X-ESB`) coin of the 1500s, a Milanese (`X-ITM`) coin of 1252–1299, and a Viennese pfund
+  (`X-ATP`) coin of the 1400s.
 - **Question:** a freely licensed (or public-domain) photograph of each, with its source, licence, and the year or
   reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.
@@ -2547,8 +2550,9 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
 - **Done 2026-12-14 (Claude Code):** England 1236–1259 from Clark's wheat in Allen–Unger (shillings, not the pence
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
-  n. 114, E).
-- **Gap:** `X-XWT` gives no result for 675–793, 795–799, 1071–1160, 1228–1235, 394 BCE – 1 CE and 1069–416 BCE.
+  n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
+- **Gap:** `X-XWT` gives no result for 675–793, 795–799, 1071–1160, 1228–1235, 394–74 BCE, 70 BCE – 1 CE and
+  1069–416 BCE. A second late-Republican point within a century of 72 BCE, in denarii, would join Cicero's (E).
 - **Question:** (1) Clark's GPIH file has wheat for 1209–1235: under what licence, and can it be cited (the `.xls`
   needs a reader; Allen–Unger's copy starts at his 1237)? (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
   and Miletos 1073, which R-050 left unconverted until their documents are checked: are they sound? (3) An open

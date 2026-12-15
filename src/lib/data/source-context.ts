@@ -703,6 +703,12 @@ export const CONTEXT: Record<
 		context:
 			'The gold deben of about 13.6 g, about 2700–1550 BCE, valued in silver at Egypt’s low gold:silver ratios before 1100 BCE, 2 to 3.33 (about 35 g of silver); few ratios survive, so rated E.'
 	},
+	'yonge-1851': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Wheat in Sicily, 73–71 BCE: two to three sesterces a modius at market, as Cicero gives it in his speeches against Verres, so 0.12 to 0.18 hectolitres a denarius. One grain province, from a prosecution speech, so rated D.'
+	},
 	'eyre-1999': {
 		group: 'fx',
 		tier: 'E',

@@ -1849,6 +1849,45 @@ function harperEarlyWheat(): AncientAnchor {
 	};
 }
 
+/**
+ * Wheat in Sicily, 73–71 BCE: "a modius of wheat in Sicily cost two sesterces … or at most, three"
+ * (Cicero, Against Verres 2.3.189), against the Senate's refunds of 3 to 4 sesterces (Duncan-Jones).
+ * 4 sesterces a denarius and 8.754 litres a modius: 0.12 to 0.18 hectolitres a denarius. D: one
+ * province, cheap in grain, from a prosecutor's speech.
+ */
+const VERRES_WHEAT_CITES = [
+	doc(
+		'yonge-1851',
+		'when a modius of wheat in Sicily cost two sesterces, as his letter which was sent to you declares, or at most, three'
+	),
+	doc('yonge-1851', 'the senate had valued that corn at four sesterces for a modius of wheat'),
+	book(
+		'duncan-jones-1976',
+		247,
+		'Abundant evidence about official tariffing of wheat prices in one of the provinces appears in book 3 of Cicero'
+	),
+	book('kropff-2016', 5, 'Italicus modius (mod.) Roman bushel 8,754 litre'),
+	wiki(
+		'Aureus',
+		'The aureus, which mint was placed at Lugdunum, weighed 1⁄42 of a pound (7.79 grams) and was worth 25 denarii and 100 sestertii.'
+	)
+];
+function verresWheat(): AncientAnchor {
+	const MODIUS_HL = 0.08754;
+	const hl = (sesterces: number) => (4 / sesterces) * MODIUS_HL;
+	return {
+		year: (-72 + -70) / 2,
+		span: 1,
+		value: hl(Math.sqrt(2 * 3)),
+		low: hl(3),
+		high: hl(2),
+		tier: 'D',
+		source: 'yonge-1851',
+		note: `Wheat in Sicily, 73–71 BCE: two to three sesterces a modius at market, as Cicero has it against Verres, when the Senate refunded three to four; at four sesterces a denarius and 8.754 litres a modius, ${hl(3).toFixed(3)} to ${hl(2).toFixed(3)} hectolitres a denarius (derived). Sicily was a grain province, so this is a cheap price. ${VERRES_WHEAT_CITES.map(citeText).join(' ')}`,
+		hub: 'X-XRD'
+	};
+}
+
 /** A quarter-century of Harper's observations, for its note. */
 interface Group {
 	from: number;
@@ -3402,6 +3441,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			anchors: [
 				egyptWheat(),
 				athensWheat(),
+				verresWheat(),
 				harperEarlyWheat(),
 				...(await harperWheat()),
 				frankfurtWheat(),
@@ -8112,6 +8152,7 @@ export const ANCIENT_CITES = [
 	...ASSUR_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG c. 620 BCE (Assur)', cite })),
 	...BARLEY_NORM_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 2600–583 BCE (Ur III norm)', cite })),
 	...RATION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 3300–2601 BCE (ration)', cite })),
+	...VERRES_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 73–71 BCE (Sicily)', cite })),
 	...SHEKEL_FROM_CITES.map((cite) => ({ label: 'ANCIENT X-XBS from 2600 BCE (Fara)', cite })),
 	...UR3_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2100–2004 BCE (Ur III)', cite })),
 	...ESHNUNNA_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2003–1850 BCE (Eshnunna)', cite })),

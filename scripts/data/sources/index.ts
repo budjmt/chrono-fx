@@ -1128,6 +1128,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.1017/S0959774323000355'
 		}
 	},
+	'yonge-1851': {
+		id: 'yonge-1851',
+		name: 'Cicero, Against Verres (Yonge’s translation, 1851): wheat prices in Sicily, 73–71 BCE',
+		url: 'https://archive.org/details/orationsofmarcus01ciceuoft',
+		license: 'Public domain (1851)',
+		ref: {
+			type: 'book',
+			author: 'Cicero, M. T.; Yonge, C. D. (trans.)',
+			date: '1851',
+			title: 'The Orations of Marcus Tullius Cicero, vol. 1',
+			detail: 'Against Verres 2.3.189, p. 380',
+			publisher: 'Henry G. Bohn',
+			url: 'https://archive.org/details/orationsofmarcus01ciceuoft'
+		}
+	},
 	'eyre-1999': {
 		id: 'eyre-1999',
 		name: 'Eyre (1999), The village economy in Pharaonic Egypt (grain at 2 deben of copper a khar)',
