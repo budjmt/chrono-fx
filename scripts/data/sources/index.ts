@@ -2642,6 +2642,45 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'wiki-south-german-gulden': {
+		id: 'wiki-south-german-gulden',
+		name: 'Wikipedia — South German gulden (its silver standards, 1690–1873)',
+		url: 'https://en.wikipedia.org/wiki/South_German_gulden',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'South German gulden',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/South_German_gulden',
+			retrieved: '2026-12-14'
+		}
+	},
+	'itwiki-two-sicilies-ducat': {
+		id: 'itwiki-two-sicilies-ducat',
+		name: 'Wikipedia (Italiano) — Ducato delle Due Sicilie (the silver standard of 1818)',
+		url: 'https://it.wikipedia.org/wiki/Ducato_delle_Due_Sicilie',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Ducato delle Due Sicilie',
+			container: 'Wikipedia (Italiano)',
+			url: 'https://it.wikipedia.org/wiki/Ducato_delle_Due_Sicilie',
+			retrieved: '2026-12-14'
+		}
+	},
+	'wiki-brazil-peca': {
+		id: 'wiki-brazil-peca',
+		name: 'Wikipedia — Brazilian real (old) (the gold peça at 7,040 réis from 1747)',
+		url: 'https://en.wikipedia.org/wiki/Brazilian_real_(old)',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Brazilian real (old)',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Brazilian_real_(old)',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-portuguese-peca': {
 		id: 'wiki-portuguese-peca',
 		name: 'Wikipedia — Portuguese real (the gold peça of 6$400, 1722–1826)',

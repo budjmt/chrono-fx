@@ -1866,6 +1866,17 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(leu).toMatchObject({ tier: 'C' });
 	});
 
+	it('values the South German gulden, the Two Sicilies ducat and the Brazilian real by their standards (R-024)', () => {
+		const OZ = 31.1034768;
+		near(amount(run(1, 'X-DES', 1700, 'XAG', 1700, 'cti')) * OZ, 12.992, 1e-4);
+		near(amount(run(1, 'X-DES', 1780, 'XAG', 1780, 'cti')) * OZ, 9.744, 1e-4);
+		near(amount(run(1, 'X-DES', 1840, 'XAG', 1840, 'cti')) * OZ, 9.545, 1e-4);
+		near(amount(run(1, 'X-ITN', 1830, 'XAG', 1830, 'cti')) * OZ, 22.943 * 0.83333, 1e-4);
+		const br = run(7040, 'X-BRS', 1780, 'XAU', 1780, 'cti');
+		near(amount(br) * OZ, 13.145, 1e-4);
+		expect(br).toMatchObject({ tier: 'B' });
+	});
+
 	it('values the Portuguese real by the gold peça, 1722–1800 (R-024)', () => {
 		const r = run(6400, 'X-PTR', 1760, 'XAU', 1760, 'cti');
 		near(amount(r) * 31.1034768, 13.145, 1e-4);

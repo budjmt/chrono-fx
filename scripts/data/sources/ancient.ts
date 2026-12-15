@@ -556,6 +556,58 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-DES',
+		name: 'South German gulden',
+		aliases: [
+			'Süddeutscher Gulden',
+			'gulden',
+			'florin',
+			'kreuzer',
+			'Kreuzer',
+			'Frankfurt',
+			'Bavaria',
+			'Baden',
+			'Württemberg',
+			'Hohenzollern',
+			'Germany'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// From the Leipzig standard of 1690; withdrawn from 1 January 1876 for the mark.
+		validFrom: 1690,
+		validTo: 1875,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'South German gulden'
+	},
+	{
+		id: 'X-ITN',
+		name: 'Two Sicilies ducat',
+		aliases: [
+			'ducato',
+			'ducato napoletano',
+			'Neapolitan ducat',
+			'grana',
+			'grano',
+			'carlino',
+			'tornese',
+			'piastra',
+			'Naples',
+			'Kingdom of the Two Sicilies',
+			'Sicily'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The Kingdom of the Two Sicilies, 1816–1861; the silver standard of 1818.
+		validFrom: 1816,
+		validTo: 1861,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Two Sicilies ducat'
+	},
+	{
 		id: 'X-BEB',
 		name: 'Brabant groot',
 		aliases: [
@@ -7613,6 +7665,132 @@ const ORGANIC_LEU_STANDARDS: Standard[] = [
 	}
 ];
 
+/**
+ * The gulden of southern Germany (R-024, 2026-12-14): Frankfurt, Bavaria, Baden, Württemberg. From
+ * the Leipzig standard of 1690; the South German gulden proper from 1754, 1/24 Cologne mark, until
+ * the mark of 1873. Wikipedia's table dates the Carolin rating (11 gulden) to 1741; its text says
+ * the 1730s.
+ */
+const SG_GULDEN = 'South German gulden';
+const SOUTH_GERMAN_STANDARDS: Standard[] = [
+	{
+		years: [1690, 1740],
+		grams: 12.992,
+		tier: 'B',
+		how: 'The Leipzig standard: 1/18 of a Cologne mark, half a Reichsthaler specie, 12.992 g of silver.',
+		cites: [
+			wiki(
+				SG_GULDEN,
+				'As of 1690 the Gulden used in Southern Germany and the Austrian Empire adhered to the Leipzig standard, with the Gulden worth 1⁄18 a Cologne Mark of fine silver or 1⁄2 the Reichsthaler specie coin, or 12.992 g per Gulden.'
+			)
+		],
+		source: 'wiki-south-german-gulden'
+	},
+	{
+		years: [1741, 1753],
+		grams: 9.9,
+		tier: 'C',
+		how: 'The gold Carolin of 7.51 g rated at 11 gulden: 0.6827 g of gold, about 9.9 g of silver at 14.5 to 1 (Wikipedia’s arithmetic).',
+		cites: [
+			wiki(
+				SG_GULDEN,
+				'Each South German gulden was therefore worth 7.51 ÷ 11 = 0.6827 g fine gold or 0.6827 × 14.5 = 9.9 g fine silver.'
+			)
+		],
+		source: 'wiki-south-german-gulden'
+	},
+	{
+		years: [1754, 1806],
+		grams: 9.744,
+		tier: 'B',
+		how: 'The South German gulden of 1/24 Cologne mark, 5/12 of the Conventionsthaler: 9.744 g of silver.',
+		cites: [
+			wiki(
+				SG_GULDEN,
+				'They instead adopted a lower-valued South German Gulden worth 1⁄24 Cologne Mark of fine silver, or 5⁄12 Conventionsthaler, or 9.744 g silver per gulden.'
+			)
+		],
+		source: 'wiki-south-german-gulden'
+	},
+	{
+		years: [1807, 1836],
+		grams: 9.524,
+		tier: 'B',
+		how: 'The Kronenthaler of 25.71 g of silver current at 2.7 gulden: 9.524 g a gulden.',
+		cites: [
+			wiki(
+				SG_GULDEN,
+				'was superseded between 1807 and 1837 by the minting of Kronenthaler coins containing 25.71 g fine silver but valued at 2.7 gulden (or only 9.524 g per Gulden)'
+			)
+		],
+		source: 'wiki-south-german-gulden'
+	},
+	{
+		years: [1837, 1856],
+		grams: 9.545,
+		tier: 'B',
+		how: 'The Munich Coinage Treaty of 1837: 2/49 Cologne mark, 9.545 g of silver.',
+		cites: [
+			wiki(
+				SG_GULDEN,
+				'The situation above was only resolved by the Munich Coinage Treaty of 1837 which redefined the Gulden at 2⁄49 Cologne mark or 9.545 g of silver.'
+			)
+		],
+		source: 'wiki-south-german-gulden'
+	},
+	{
+		years: [1857, 1875],
+		grams: 50 / 3 / 1.75,
+		tier: 'B',
+		how: 'The Vereinsthaler of 16⅔ g of silver at 1¾ gulden: 9.524 g a gulden (derived), until the gulden was withdrawn from 1 January 1876.',
+		cites: [
+			wiki(
+				SG_GULDEN,
+				'In 1857 the Vienna Monetary Treaty introduced a second Vereinsmünze in the form of the Vereinsthaler, with fractionally less silver than the Prussian Thaler, but still valued at 1+3⁄4 Gulden.'
+			),
+			wiki(
+				'Austro-Hungarian gulden',
+				'In 1857, the Vereinsthaler was introduced across the German Confederation and Austria-Hungary, with a silver content of 16+2⁄3 grams.'
+			)
+		],
+		source: 'wiki-south-german-gulden'
+	}
+];
+
+/** The ducat of the Two Sicilies, by the law of 20 April 1818 (R-024, 2026-12-14). */
+const TWO_SICILIES_STANDARDS: Standard[] = [
+	{
+		years: [1818, 1860],
+		grams: 22.943 * 0.83333,
+		tier: 'B',
+		how: 'The law of 20 April 1818: a silver ducat of 22.943 g at 833.33 thousandths, 19.119 g of fine silver (derived). The 120-grana piastra, 1.2 ducats, was taken at 5.1 lire in 1861: 22.95 g at the lira’s 4.5 g (derived), within 0.1%.',
+		cites: [
+			doc(
+				'itwiki-ducato-due-sicilie',
+				'La legge del 20 aprile 1818 fissò l’unità monetaria del regno nel ducato delle Due Sicilie d’argento del peso di grammi 22,943, con 833,33 millesimi di fino.'
+			)
+		],
+		source: 'itwiki-two-sicilies-ducat'
+	}
+];
+
+/** The Brazilian real from 1747, when the gold peça was raised to 7,040 réis in Brazil (R-024). */
+const BRAZIL_PEÇA_STANDARDS: Standard[] = [
+	{
+		years: [1747, 1807],
+		grams: 13.145 / 7040,
+		tier: 'B',
+		how: 'From 1747 the gold peça of 13.145 g was current at 7,040 réis in Brazil, against 6,400 in Portugal: 0.001867 g of gold a real (derived). The yearly rates from 1808 are within 8% (806 réis to the dollar by gold in 1808, against 742).',
+		cites: [
+			wiki(
+				'Brazilian real (old)',
+				'After that date, however, the Brazilian real started to become a separate currency unit when the value of the peça was raised by 10% in Brazil (but not in Portugal) to 7,040 réis.'
+			)
+		],
+		source: 'wiki-brazil-peca'
+	}
+];
+
 const PEÇA_STANDARDS: Standard[] = [
 	{
 		years: [1722, 1800],
@@ -8028,6 +8206,9 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-AHG', hub: 'XAG', reach: 0, anchors: anchorsOf(CONVENTION_GULDEN_STANDARDS) },
 	{ id: 'X-BEG', hub: 'XAG', reach: 0, anchors: anchorsOf(FLEMISH_STANDARDS) },
 	{ id: 'X-PTR', hub: 'XAU', reach: 0, anchors: anchorsOf(PEÇA_STANDARDS) },
+	{ id: 'X-BRS', hub: 'XAU', reach: 0, anchors: anchorsOf(BRAZIL_PEÇA_STANDARDS) },
+	{ id: 'X-DES', hub: 'XAG', reach: 0, anchors: anchorsOf(SOUTH_GERMAN_STANDARDS) },
+	{ id: 'X-ITN', hub: 'XAG', reach: 0, anchors: anchorsOf(TWO_SICILIES_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-ING', hub: 'XAU', reach: 150, anchors: anchorsOf(GUPTA_STANDARDS) },
@@ -8280,6 +8461,9 @@ export const ANCIENT_CITES = [
 		...FLEMISH_STANDARDS,
 		...ORGANIC_LEU_STANDARDS,
 		...PEÇA_STANDARDS,
+		...BRAZIL_PEÇA_STANDARDS,
+		...SOUTH_GERMAN_STANDARDS,
+		...TWO_SICILIES_STANDARDS,
 		...MARAVEDI_STANDARDS,
 		...TANKA_STANDARDS,
 		...GUPTA_STANDARDS,

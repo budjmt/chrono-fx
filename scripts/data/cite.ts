@@ -405,6 +405,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251222094036id_/https://en.wikipedia.org/wiki/Grivna',
 		html: true
 	},
+	'itwiki-ducato-due-sicilie': {
+		citation: 'Wikipedia (Italiano), “Ducato delle Due Sicilie”',
+		url: 'https://it.wikipedia.org/wiki/Ducato_delle_Due_Sicilie',
+		text: 'https://it.wikipedia.org/w/index.php?title=Ducato_delle_Due_Sicilie&action=render',
+		html: true
+	},
 	'enwiki-genoese-lira': {
 		citation: 'Wikipedia, “Genoese lira” (Internet Archive copy, 2025-11-13)',
 		url: 'https://en.wikipedia.org/wiki/Genoese_lira',

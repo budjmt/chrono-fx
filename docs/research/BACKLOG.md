@@ -1441,6 +1441,16 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Each pound has a display-only link to the US dollar at Robert Morris's 1782 rating (Chalmers 1893, p. 18). Still
   open: McCusker's own tables for New England, Delaware and Georgia (the loan of his Handbook had lapsed), which would
   fill 1703–1749 and New Hampshire's 1709–1759 and 1764–1774; South Carolina's 4s 8d rating after the war.
+- 2026-12-14: the doubtful Allen–Unger series, followed up from other sources. Frankfurt's "gulden" (17.3 g) is not
+  the gulden of the time; added instead the South German gulden (`X-DES`, 1690–1875), from Wikipedia's standards: the
+  Leipzig 12.992 g from 1690, 9.9 g by the Carolin (C, 1741–1753), 9.744 g from 1754, 9.524 g from 1807, 9.545 g from
+  1837 and 9.524 g from 1857, B, into the mark at 7/12 gulden. Naples: the carlino's 3.34 g (source unknown) does not
+  fit the 27.50 g piastra of 12 carlini, so is not used; added the Two Sicilies ducat (`X-ITN`, 1816–1861) by the law of
+  1818, 19.119 g of silver, B, which agrees with the lira's 5.1 to the piastra within 0.1%. Still open: the Neapolitan
+  ducat before 1816. Brazil: Allen–Unger's colonial real (0.7 g of silver) is a different unit; the Brazilian real
+  (`X-BRS`) now starts in 1747, when the gold peça was raised to 7,040 réis in Brazil, B (Wikipedia), within 8% of the
+  1808 rate. Cologne's albus: Allen–Unger's figures fall to 0.03 g by 1600, a tenth of what the Reichstaler of 78 albus
+  (Jülich-Berg, 1620, German Wikipedia) implies; not added, still open.
 - 2026-12-14: the Brabant groot (`X-BEB`, 1363–1601), C, van der Wee's series in Allen–Unger: a third of the
   1.63 g stuiver from 1435 (Wikipedia), and two-thirds of Munro's Flemish groot in 1466–1484, within 3% (derived).
   Added as the groot itself: no source found here names a Brabant pound of account and its divisions.

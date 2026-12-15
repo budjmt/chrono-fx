@@ -68,7 +68,8 @@ export const OLDER: OlderCurrency[] = [
 		aliases: ['réis', 'reis', 'milréis', 'mil-réis', 'conto', 'Empire of Brazil', 'Brazil'],
 		issuers: ['BR'],
 		region: 'americas',
-		years: [1808, 1942],
+		// From 1747, when the peça was raised in Brazil alone (ancient.ts BRAZIL_PEÇA_STANDARDS).
+		years: [1747, 1942],
 		economy: 'BR',
 		minorUnits: 0,
 		cite: wiki(

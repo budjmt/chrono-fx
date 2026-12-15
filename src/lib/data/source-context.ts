@@ -456,6 +456,24 @@ export const CONTEXT: Record<
 		context:
 			'The Wallachian leu from 1832 to 1866 by the Organic Regulation’s rating of the gold ducat at 31 lei 20 para.'
 	},
+	'wiki-south-german-gulden': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The gulden of southern Germany in silver: the Leipzig standard from 1690, the South German gulden of 1754, the Kronenthaler rating of 1807, the Munich treaty of 1837 and the Vereinsthaler of 1857, until the mark.'
+	},
+	'itwiki-two-sicilies-ducat': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The ducat of the Two Sicilies by the law of 1818: 22.943 g of silver at 833.33 thousandths.'
+	},
+	'wiki-brazil-peca': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Brazilian real by the gold peça at 7,040 réis, 1747–1807, before the yearly rates begin.'
+	},
 	'wiki-portuguese-peca': {
 		group: 'fx',
 		tier: 'B',

@@ -1130,6 +1130,18 @@ export const LINEAGE: LineageLink[] = [
 			note: `The Spanish dollar passed for ${rating} at Independence (Robert Morris, 15 January 1782, quoted by Chalmers); the US dollar replaced the states’ pounds in the 1790s. The pound converts by its own silver, not through this link.`
 		})
 	),
+	// R-024: the South German gulden into the mark, at 35 kreuzer to the mark.
+	link('X-DES', 'X-DEG', '1873', 7 / 12, 'B', {
+		...WIKI('South German gulden', '2026-12-14'),
+		note: 'The mark was set at 35 kreuzer, or 7/12 gulden; the gulden was withdrawn from 1 January 1876.'
+	}),
+	// R-024: the Two Sicilies ducat into the lira, at 5.1 lire to the piastra of 1.2 ducats (4.25 lire
+	// a ducat, derived). Shown, not used to convert: the lira's yearly values begin in 1862.
+	link('X-ITN', 'ITL', '1861', 1 / 4.25, 'B', {
+		...WIKI('Two Sicilies ducat', '2026-12-14'),
+		informational: true,
+		note: '“When the Italian lira replaced the coinage of the House of Bourbon in 1861, a rate of 1 piastra = 5.1 lire was established.” The piastra was 120 grana, 1.2 ducats: 4.25 lire a ducat (derived).'
+	}),
 	// R-024: Vienna's pound of 240 pfennigs was the gulden of 60 kreuzer (Pribram's series, in
 	// Allen–Unger, is the same in every year); shown, not used to convert.
 	link('X-ATP', 'X-AHG', '1754', 1, 'C', {
