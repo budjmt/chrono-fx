@@ -1410,6 +1410,67 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   Labour Statistics: Historical Abstract 1886–1968_ (1971), which would carry it on, is only a lending copy on the
   Internet Archive.
 
+### Wheat: filling 1236–1259, 1161–1227, 1–24 CE and the New Kingdom (2026-12-14)
+
+"In wheat" (`X-XWT`) had points for 404 BCE ± 10, 25–674 CE, 794, 800–1070 and from 1260. Added, in
+`scripts/data/sources/allen-unger.ts` (`clarkWheat`) and `ancient.ts` (`hyperpyronWheat`, `harperEarlyWheat`,
+`egyptWheat`). Coverage now (anchors join only within a hub and 100 years): 1550–1070 BCE, 415–395 BCE, 1–674 CE,
+794, 800–1070, 1161–1227 and from 1236.
+
+- **England, 1236–1259 (C):** Gregory Clark's wheat in Allen–Unger's `Commodities.tab` (CC0; market "England",
+  notes "(gpih.ucdavis.edu)"), years 1237–1260, 14 prices. The database standardises his "Original" values as pence a
+  bushel, but they are shillings: Clark's own file on the Global Price and Income History Group's site
+  (`England_1209-1914_(Clark).xls`, no licence stated; read for its column heading only, with `strings`) heads the
+  column "Wheat s/bu", and Rogers's pence a bushel run 12.2 to 13.8 times Clark's values, century by century over 1260–1702
+  (**derived**). So the database's grams of silver a litre are taken 12 times over. That is what the 2026-12-06 note's
+  "10–20 times low" was. Clark's year Y is Rogers's harvest year Y − 1: on 1260–1349 the log correlation of Rogers's
+  price with Clark's for the next year is 0.94, against 0.60 for the same year (**derived**, 90 years), as an accounting
+  year ending at Michaelmas would give. So each price is placed a year earlier (Clark's 1260 fills 1259). Raised by the
+  geometric mean of Rogers over Clark on those 90 years, 1.0706 (**derived**; standard deviation of the log ratio 0.11),
+  so the two join. Source `allen-unger-clark-wheat`. Gaps 1237–43, 1249, 1255 and 1258 are joined (E). Not used: Clark's
+  wheat for 1209–1236, if his file has it (Allen–Unger's starts in 1237); the file is an `.xls` and reading its numbers
+  needs a parser this session wasn't allowed to install, and the GPIH file has no licence (a decision for the user).
+  Farmer's Winchester tables (_Agrarian History_ II; _EcHR_ 1956) are under copyright and not open.
+- **Byzantium in the hyperpyron, 1161–1227:** Morrisson and Cheynet, Table 5 (pp. 823–824, image-checked), prices
+  reduced by the authors to a modios thalassios (17.084 l), hub `X-XBH`, source `morrisson-cheynet-2002`:
+  - Crete, 1161: "700 modioi, 2 litrai of" nomismata trikephala, "1⁄5 hyperpyron" a modios; n. 20: "we think that it is
+    a case of the hyperpyron … if it had been the electrum coin worth 1⁄3 hyperpyron, the price of a modios of wheat
+    would have been 1⁄15 hyperpyron". 0.854 hl to the hyperpyron (range 0.854–2.563), E.
+  - Constantinople, about 1170: "1 modios of quality, 1 trachy", "1⁄3 hyperpyron"; p. 830: "The few known prices for
+    the twelfth century are hard to interpret, since the synodikon of Iveron refers to one gold piece (drakhani) for a
+    modios without stipulating which trachy (hyperpyron or electrum coin) was involved". 0.513 hl (range 0.171–0.513), E.
+  - Dyrrachion, 1227: "1 staio, 25 solidi", "1⁄7–1⁄8 hyperpyron"; n. 21: "This was the maximum price at which the
+    Venetians were authorized to purchase wheat in Dyrrachion". 1.278 hl (1.196–1.367, geometric mean, **derived**), D
+    as Frankfurt's ceiling.
+  - 1171–1226 joined (E). Silver reaches the hyperpyron through gold, so the English penny (`X-XEP`) of 1161–1208 now
+    converts "in wheat" too, at E. In silver these prices are dear: about 50 g a hectolitre in 1200 against England's
+    12–42 g in 1244–1259 (**derived**), within E's "a few times".
+  - Not used, as R-050 advised (its handoff keeps 766, 767 and 1073 unconverted): Constantinople 766/767, 60 modioi a
+    nomisma (an exceptional low price, n. 15), and Miletos 1073 (12 modioi), pending the deeds. Crisis prices of
+    1076–78, the famine at Melitene (ca. 1101), and the 1265 and 1277 treaty limits (prices "<").
+- **Egypt, 1–24 CE (D):** Harper (2016, _JEH_), p. 815: "An artaba of wheat cost, on average, 8.1 drachmai in this
+  period, and all prices fall in a band from 5 to 12 drachmai/artaba" (the period from the early first century to about
+  165); p. 814: "The first period extends from AD 1—296 and corresponds to the era of the Alexandrian tetradrachm", and
+  Table 2's 38.8 litres an artaba and 4 drachmai a tetradrachm, a tetradrachm a denarius of 3.36 g. 17.5 g of silver a
+  hectolitre (5–12 drachmai: 10.8–26.0 g; **derived**). Harper's sheet has no price before 25 CE; Duncan-Jones (1976),
+  p. 252, no. 3: 9 drachmai at Tebtunis, 26 May/24 June 16 CE (PSI IX 1028; read from the page image, the text layer
+  has "PSI DC"). His two earlier prices (c. 18 BCE, 9.3 drachmai; 5 BCE, 1.9) are not used: Harper's equivalences
+  start in 1 CE.
+- **New Kingdom Egypt, 1550–1070 BCE (E):** Eyre, "The village economy in Pharaonic Egypt" (_Proceedings of the
+  British Academy_ 96, 1999; free PDF, © British Academy, all rights reserved; short quotes), p. 54: "in the New
+  Kingdom at least a notional fixed value of grain against the gold/silver/copper standards is clear", and in the note
+  (114, not 113 as R-087 has it: 113 is "Cf. Rowlandson (1996)"): "Janssen (1975). 109-32: at Deir el-Medina a
+  valuation of 2 deben of copper per khar of either grain was the notional standard". The khar: Morfini, _Necropolis
+  journal_ (Leiden doctoral thesis, 2019, chapter 6 file, p. 1; repository licence agreement, short quote): "a measure
+  of the volume of grain, either emmer or barley … corresponds to 76.88 litres and consists of 4 oipe or 16 hekat".
+  38.44 litres a deben (**derived**), hub `X-EGB`, over the deben's years, source `eyre-1999`. E: a notional value, and
+  emmer (hulled) for bread wheat. At the deben's 1:100 that is about 2.4 g of silver a hectolitre (**derived**). Haring's
+  "almost 80 liters" (_UEE_ "Economy") could not be re-read: eScholarship returned a CloudFront 403 to a scripted
+  request. Wood (2017, Uppsala essay) also gives Janssen's 76.88 l (Janssen 1979, p. 12).
+- **Still empty:** before 1550 BCE; 1069–416 BCE; 394–1 BCE; 675–793 and 795–799 (Frankfurt's 794, in deniers, sits
+  between the gold-coin points and stops them joining); 1071–1160; 1228–1235. Hellenistic and Ptolemaic prices
+  (Delos, Reger; Ptolemaic papyri, von Reden) were not found in an open source this pass.
+
 ### Older currencies, and sources for them (2026-12-04)
 
 56 currencies that the ISO codes and CLDR leave out (`scripts/data/older-currencies.ts`), from the Prussian thaler and the Ottoman lira to

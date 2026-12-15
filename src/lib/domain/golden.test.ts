@@ -1230,8 +1230,12 @@ describe('golden: in wheat (M5)', () => {
 		expect(sold && sold.operation === 'fx' && sold.period !== 'current').toBe(true);
 	});
 
-	it('has no wheat price between late antiquity and 1260', () => {
+	it('has wheat between Byzantium’s 1070 and England’s 1236 only in 1161–1227, through the hyperpyron', () => {
 		expect(run(1, 'X-XWT', 1200, 'USD', 2020, 'cti').ok).toBe(false);
+		// 1200's wheat is in the hyperpyron (Morrisson–Cheynet, E), and silver reaches it through gold.
+		expect(run(1, 'XAG', 1200, 'X-XWT', 1200, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'XAG', 1100, 'X-XWT', 1100, 'cti').ok).toBe(false);
+		expect(run(1, 'XAG', 1230, 'X-XWT', 1230, 'cti').ok).toBe(false);
 	});
 });
 
@@ -2360,6 +2364,103 @@ describe('golden: wheat in medieval England (M5)', () => {
 		const hl = amount(run(1, 'GBP', 1300, 'X-XWT', 1300, 'cti'));
 		expect(hl).toBeGreaterThan(1);
 		expect(hl).toBeLessThan(30);
+	});
+});
+
+describe('golden: wheat before Rogers, 1236–1259, from Clark (M5)', () => {
+	const G_PER_HL = (year: number) => 31.1034768 / amount(run(1, 'XAG', year, 'X-XWT', year, 'cti'));
+
+	it('prices wheat from Clark’s series, his shillings as shillings, a year earlier, raised 7%', () => {
+		// Clark's 1258 (his accounting year to Michaelmas 1258) is harvest year 1257: 0.8465 s. a
+		// bushel, which Allen–Unger standardise as pence to 0.03244 g a litre; ×12 ×1.0706 ×100.
+		near(G_PER_HL(1257), 0.0324444 * 12 * 1.0706 * 100, 5e-3);
+		expect(run(1, 'XAG', 1257, 'X-XWT', 1257, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		// 1236 is Clark's first; 1237–1243 are joined to 1244 (E); 1259 (his 1260) meets Rogers.
+		expect(run(1, 'XAG', 1236, 'X-XWT', 1236, 'cti')).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(1, 'XAG', 1240, 'X-XWT', 1240, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		near(G_PER_HL(1259), 0.0172835 * 12 * 1.0706 * 100, 5e-3);
+		expect(run(1, 'XAG', 1235, 'X-XWT', 1235, 'cti').ok).toBe(false);
+	});
+
+	it('averages within a few per cent of Rogers’s first decade', () => {
+		const mean = (years: number[]) =>
+			Math.exp(years.reduce((a, y) => a + Math.log(G_PER_HL(y)), 0) / years.length);
+		// 1244–1257 (Clark) against 1260–1269 (Rogers): wheat at 15–40 g of silver a hectolitre.
+		const clark = mean([1244, 1245, 1246, 1247, 1248, 1250, 1251, 1252, 1253, 1254, 1256, 1257]);
+		const rogers = mean([1260, 1261, 1262, 1263, 1264, 1265, 1266, 1267, 1268, 1269]);
+		expect(clark).toBeGreaterThan(15);
+		expect(clark).toBeLessThan(40);
+		expect(clark / rogers).toBeGreaterThan(0.6);
+		expect(clark / rogers).toBeLessThan(1.4);
+	});
+
+	it('buys and sells a pound of 1250 in wheat', () => {
+		const r = run(1, 'GBP', 1250, 'USD', 2020, 'wheat');
+		expect(r.ok).toBe(true);
+		const hl = amount(run(1, 'GBP', 1250, 'X-XWT', 1250, 'cti'));
+		expect(hl).toBeGreaterThan(5);
+		expect(hl).toBeLessThan(30);
+	});
+});
+
+describe('golden: Byzantine wheat in the hyperpyron, 1161–1227 (M5)', () => {
+	const MODIOS_HL = 17.084 / 100;
+
+	it('prices Crete’s 1161 commutation at ⅕ hyperpyron a modios, or 1⁄15 (E)', () => {
+		// Morrisson and Cheynet, p. 823 and n. 20.
+		const r = run(1, 'X-XBH', 1161, 'X-XWT', 1161, 'cti');
+		near(amount(r), 5 * MODIOS_HL, 1e-4);
+		expect(r.ok && r.tier).toBe('E');
+		// Its range: from ⅕ to 1⁄15 hyperpyron a modios, a factor of three.
+		const point = history.fx['X-XWT']!.anchors!.find((a) => a.year === 1161)!;
+		expect(point.high! / point.low!).toBeCloseTo(3, 3);
+	});
+
+	it('prices Constantinople about 1170 at ⅓ hyperpyron a modios, or 1 (E)', () => {
+		const r = run(1, 'X-XBH', 1170, 'X-XWT', 1170, 'cti');
+		near(amount(r), 3 * MODIOS_HL, 1e-4);
+		expect(r.ok && r.tier).toBe('E');
+	});
+
+	it('prices Dyrrachion’s ceiling of 1227 at ⅐ to ⅛ hyperpyron a modios (D)', () => {
+		const r = run(1, 'X-XBH', 1227, 'X-XWT', 1227, 'cti');
+		near(amount(r), Math.sqrt(7 * 8) * MODIOS_HL, 1e-4);
+		expect(r.ok && r.tier).toBe('D');
+	});
+
+	it('joins them (E), and has nothing for 1093–1160 or 1228–1235', () => {
+		const r = run(1, 'X-XBH', 1200, 'X-XWT', 1200, 'cti');
+		expect(r.ok && r.tier).toBe('E');
+		expect(amount(r)).toBeGreaterThan(3 * MODIOS_HL);
+		expect(amount(r)).toBeLessThan(Math.sqrt(7 * 8) * MODIOS_HL);
+		expect(run(1, 'X-XBH', 1150, 'X-XWT', 1150, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XBH', 1230, 'X-XWT', 1230, 'cti').ok).toBe(false);
+	});
+});
+
+describe('golden: grain in New Kingdom Egypt, in deben (M5)', () => {
+	it('values a khar of 76.88 litres at 2 deben of copper: 38.44 litres a deben (E)', () => {
+		// Eyre (1999) p. 54 n. 114, from Janssen; the khar from Morfini (2019).
+		const r = run(1, 'X-EGB', -1300, 'X-XWT', -1300, 'cti');
+		near(amount(r), 0.7688 / 2, 1e-4);
+		expect(r.ok && r.tier).toBe('E');
+		// About 2.4 g of silver a hectolitre at 1:100, near Babylonia's barley, far below
+		// Athens's 17 g: copper-standard grain was cheap in silver.
+		const gPerHl = (amount(run(1, 'X-EGB', -1300, 'XAG', -1300, 'cti')) * 31.1034768) / amount(r);
+		near(gPerHl, 0.91 / 0.3844, 1e-3);
+		expect(run(1, 'X-EGB', -1300, 'USD', 2020, 'wheat').ok).toBe(true);
+		// The deben's years only.
+		expect(run(1, 'X-XWT', -1600, 'X-EGB', -1600, 'cti').ok).toBe(false);
+	});
+});
+
+describe('golden: wheat in Egypt, 1–24 CE (M5)', () => {
+	it('carries Harper’s 8.1 drachmai an artaba back to the first quarter-century (D)', () => {
+		// 8.1 / 4 × 3.36 g over 0.388 hl: 17.5 g of silver a hectolitre (Harper pp. 814–815).
+		const r = run(1, 'X-XWT', 12, 'XAG', 12, 'cti');
+		near(amount(r) * 31.1034768, ((8.1 / 4) * 3.36) / 0.388, 1e-4);
+		expect(r.ok && r.tier).toBe('D');
+		expect(run(1, 'X-XWT', 0, 'XAG', 0, 'cti').ok).toBe(false);
 	});
 });
 

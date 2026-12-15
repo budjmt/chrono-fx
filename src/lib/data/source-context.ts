@@ -181,6 +181,12 @@ export const CONTEXT: Record<
 		context:
 			'The price of wheat in Southern England every harvest year from 1260 to 1914: to 1702 as Thorold Rogers gathered it from manor and college accounts, then B. R. Mitchell’s English averages, in grams of silver a litre in Allen and Unger’s open database. It prices wheat for the "in wheat" method in medieval years; one region’s wheat stands for the period’s prices.'
 	},
+	'allen-unger-clark-wheat': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'The price of wheat in England in the harvest years 1236–1259, before Thorold Rogers’s prices begin: Gregory Clark’s series in Allen and Unger’s open database, in grams of silver a litre. The database reads his shillings a bushel as pence, so its figures are taken twelve times over; his years end at Michaelmas, so each is placed a year earlier, as Rogers’s are; and they are raised about 7% to Rogers’s level, which they join in 1260. Years without a price between them are joined (E).'
+	},
 	'ers-wheat': {
 		group: 'prices',
 		tier: 'C',
@@ -256,7 +262,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Prices of wheat in Roman Egypt from papyri, 1–700 CE, in grams of silver a hectolitre (from Rathbone and von Reden’s tables), accompanying Harper’s “People, plagues, and prices in the Roman world” (Journal of Economic History, 2016). Grouped here by quarter-century; Egypt stands for the empire. Its prices of gold in talents, 305–388 (from Bagnall’s Currency and Inflation), give the denarius after 301, when it was a unit of account: a talent of 6,000 drachmas is 1,500 denarii, and gold is taken at 12 to 14.4 times silver.'
+			'Prices of wheat in Roman Egypt from papyri, 1–700 CE, in grams of silver a hectolitre (from Rathbone and von Reden’s tables), accompanying Harper’s “People, plagues, and prices in the Roman world” (Journal of Economic History, 2016). Grouped here by quarter-century; for 1–24 CE, before the sheet has a price, Harper’s average of 8.1 drachmai an artaba for the years to about 165 (rated D). Egypt stands for the empire. Its prices of gold in talents, 305–388 (from Bagnall’s Currency and Inflation), give the denarius after 301, when it was a unit of account: a talent of 6,000 drachmas is 1,500 denarii, and gold is taken at 12 to 14.4 times silver.'
 	},
 	'butcher-ponting-2011': {
 		group: 'fx',
@@ -697,6 +703,12 @@ export const CONTEXT: Record<
 		context:
 			'The gold deben of about 13.6 g, about 2700–1550 BCE, valued in silver at Egypt’s low gold:silver ratios before 1100 BCE, 2 to 3.33 (about 35 g of silver); few ratios survive, so rated E.'
 	},
+	'eyre-1999': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Grain in New Kingdom Egypt, 1550–1070 BCE, in copper deben: at Deir el-Medina 2 deben of copper a khar (76.88 litres) of emmer or barley was the notional standard, as Eyre gives it from Janssen. Emmer is a hulled wheat and a notional value is not a market price, so it stands for wheat only in order of magnitude (E).'
+	},
 	'rademakers-2024': {
 		group: 'fx',
 		tier: 'D',
@@ -821,7 +833,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Byzantine prices and wages in gold coins (nomismata, the solidus). Wheat “normally sold in Constantinople for 1⁄12 nomisma per modios” from the ninth to the eleventh century, a modios being 17.084 litres: about 2 hectolitres to the coin, rated C. A modest wage was about 10 nomismata a year, here over the authors’ own 250 working days: 25 days to the coin, rated D. Both are in the coin itself, so its gold carries them to other money.'
+			'Byzantine prices and wages in gold coins (nomismata, the solidus). Wheat “normally sold in Constantinople for 1⁄12 nomisma per modios” from the ninth to the eleventh century, a modios being 17.084 litres: about 2 hectolitres to the coin, rated C. A modest wage was about 10 nomismata a year, here over the authors’ own 250 working days: 25 days to the coin, rated D. Both are in the coin itself, so its gold carries them to other money. After 1092, three prices in the hyperpyron from their Table 5: Crete in 1161 and Constantinople about 1170, whose coin could be one worth three times the other, so rated E with both readings as the range; and the Venetians’ ceiling at Dyrrachion in 1227, ⅐ to ⅛ hyperpyron a modios, rated D. Years between them are joined (E).'
 	},
 	'morrisson-2002': {
 		group: 'fx',

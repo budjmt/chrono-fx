@@ -1455,6 +1455,23 @@ export const BOOKS = {
 		file: '.cache/books/wailly-1857.pdf',
 		offset: 8
 	},
+	// The British Academy's free PDF (© British Academy 1999, all rights reserved; short quotes).
+	// Printed page p is PDF page p − 32.
+	'eyre-1999': {
+		citation:
+			'Eyre, C. J. (1999). The village economy in Pharaonic Egypt. Proceedings of the British Academy, 96, 33–60',
+		url: 'https://www.thebritishacademy.ac.uk/documents/3872/96p033.pdf',
+		file: '.cache/books/eyre-1999.pdf',
+		offset: -32
+	},
+	// Leiden's repository file of the thesis' chapter 6, which numbers its own pages from 1 on PDF page 3.
+	'morfini-2019': {
+		citation:
+			'Morfini, I. (2019). Necropolis journal: Daily records of events in an ancient Egyptian artisans’ community (doctoral thesis, Leiden University), chapter 6, “The study of the journals”',
+		url: 'https://hdl.handle.net/1887/68810',
+		file: '.cache/books/morfini-2019-ch6.pdf',
+		offset: 2
+	},
 	'devroey-2015': {
 		citation:
 			'Devroey, J.-P. (2015). Activité monétaire, marchés et politique à l’âge des empereurs carolingiens. Revue belge de numismatique et de sigillographie, 161, 177–232',

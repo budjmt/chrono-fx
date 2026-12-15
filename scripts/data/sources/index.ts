@@ -456,6 +456,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'allen-unger-clark-wheat': {
+		id: 'allen-unger-clark-wheat',
+		name: 'Allen–Unger Global Commodity Prices database (DANS edition): wheat in England 1236–1259, from Gregory Clark',
+		url: 'https://doi.org/10.17026/dans-zsu-xavf',
+		license: 'CC0 1.0',
+		ref: {
+			type: 'dataset',
+			author: 'Allen, R. C., & Unger, R. W.',
+			date: '2026',
+			title: 'Allen–Unger Global Commodity Prices database',
+			detail:
+				'Commodities: England, wheat (Gregory Clark’s series, from the Global Price and Income History Group’s file), 1237–1260; Version 2',
+			publisher: 'DANS Data Station Social Sciences and Humanities',
+			url: 'https://doi.org/10.17026/dans-zsu-xavf',
+			retrieved: '2026-12-14'
+		}
+	},
 	'allen-unger-prices': {
 		id: 'allen-unger-prices',
 		name: 'Allen–Unger Global Commodity Prices database (DANS edition): English prices 1209–1498, as an index',
@@ -1109,6 +1126,26 @@ export const SOURCES: Record<string, Source> = {
 			container: 'Cambridge Archaeological Journal',
 			volume: '34(3)',
 			url: 'https://doi.org/10.1017/S0959774323000355'
+		}
+	},
+	'eyre-1999': {
+		id: 'eyre-1999',
+		name: 'Eyre (1999), The village economy in Pharaonic Egypt (grain at 2 deben of copper a khar)',
+		url: 'https://www.thebritishacademy.ac.uk/documents/3872/96p033.pdf',
+		license:
+			'© British Academy 1999, all rights reserved; free PDF; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Eyre, C. J.',
+			date: '1999',
+			title: 'The village economy in Pharaonic Egypt',
+			container: 'Proceedings of the British Academy',
+			volume: '96',
+			pages: '33–60',
+			detail:
+				'p. 54 n. 114; the khar of 76.88 litres from Morfini (2019), Leiden thesis, ch. 6, p. 1',
+			url: 'https://www.thebritishacademy.ac.uk/documents/3872/96p033.pdf',
+			retrieved: '2026-12-14'
 		}
 	},
 	'rademakers-2024': {

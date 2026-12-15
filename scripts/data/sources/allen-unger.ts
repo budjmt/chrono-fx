@@ -9,7 +9,7 @@
  * against Wikipedia's figures for the sterling penny of 1158 and the pound of 1601.
  */
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
-import { citeText, wiki } from '../cite.js';
+import { citeText, read, wiki } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 import { cached } from './fetch.js';
@@ -701,6 +701,67 @@ export async function englishWheat(): Promise<AncientAnchor[]> {
 				? `Wheat in Southern England, ${year}: ${pence} pence a quarter (Thorold Rogers, A History of Agriculture and Prices in England), ${(gramsPerLitre * 100).toFixed(1)} g of silver a hectolitre at that year’s penny (Allen–Unger, Global Commodity Prices). England’s prices stand for Europe’s.`
 				: `Wheat in England, ${year}: ${(gramsPerLitre * 100).toFixed(1)} g of silver a hectolitre, from B. R. Mitchell’s average prices (Abstract of British Historical Statistics), as Allen and Unger’s Global Commodity Prices give them${year > 1816 ? ', at the market price of silver' : ''}. England’s prices stand for Europe’s.`
 		}));
+}
+
+/**
+ * Clark's wheat as the database gives it is in shillings a bushel, not the pence its "Original
+ * Currency" says: his own file heads the column "Wheat s/bu", and twelve times its values run with
+ * Rogers's (derived). So the database's grams of silver a litre are 12 times too low.
+ */
+export const CLARK_WHEAT_CITE = read(
+	'Clark, G. (2006). England, prices and wages since the 13th century (Global Price and Income History Group data file, sheet of prices in English units)',
+	'https://gpih.ucdavis.edu/files/England_1209-1914_(Clark).xls',
+	'Wheat s/bu'
+);
+/** Clark's years before Rogers's first (1260), as Rogers's years (one earlier; see clarkWheat). */
+const CLARK_WHEAT_LAST: Year = 1259;
+
+/**
+ * Wheat in England, 1236–1259, before Rogers's prices start: Gregory Clark's series in
+ * Allen–Unger's database (from the GPIH file), its shillings taken as shillings (CLARK_WHEAT_CITE). Clark's year Y is Rogers's harvest year Y − 1: over 1260–1349
+ * Rogers's price for a year follows Clark's for the next (log correlation 0.94 against 0.60 for
+ * the same year, derived), so each is placed a year earlier. Raised to Rogers's level by the
+ * geometric mean of Rogers's over Clark's on those 90 years (about 7%), so the series joins without
+ * a jump. C: one series' level carried back along another, with its unit and years corrected.
+ */
+export async function clarkWheat(): Promise<AncientAnchor[]> {
+	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
+	const clark = new Map<Year, number>();
+	const rogers = new Map<Year, number>();
+	for (const r of parseCsv(text)) {
+		if (r.Commodity !== 'Wheat') continue;
+		if (r['Standard Currency'] !== 'Silver' || r['Standard Measure'] !== 'Litre') continue;
+		const year = Number(r.Item_Years);
+		const gramsPerLitre = Number(r.Item_Value_Standardized);
+		if (!Number.isInteger(year) || !(gramsPerLitre > 0)) continue;
+		if (r.Market === 'England' && r.Source_Raw?.includes('Gregory Clark'))
+			clark.set(year - 1, gramsPerLitre * 12);
+		else if (r.Market === 'Southern England' && r.Source_Raw?.includes('Thorold Rogers'))
+			rogers.set(year, gramsPerLitre);
+	}
+	const logs: number[] = [];
+	for (let y = 1260; y <= 1349; y++) {
+		const [c, s] = [clark.get(y), rogers.get(y)];
+		if (c && s) logs.push(Math.log(s / c));
+	}
+	if (logs.length < 80) throw new Error(`Allen–Unger: Clark and Rogers share ${logs.length} years`);
+	const raise = Math.exp(logs.reduce((a, b) => a + b) / logs.length);
+	if (raise < 0.9 || raise > 1.25)
+		throw new Error(`Allen–Unger: Clark's wheat ×${raise} of Rogers's`);
+	const years = [...clark.keys()].filter((y) => y <= CLARK_WHEAT_LAST).sort((a, b) => a - b);
+	if (years.length < 10)
+		throw new Error(`Allen–Unger: only ${years.length} years of Clark's wheat`);
+	return years.map((year) => {
+		const gramsPerHl = clark.get(year)! * raise * 100;
+		return {
+			year,
+			span: 0,
+			value: TROY_OUNCE / gramsPerHl,
+			tier: 'C' as Tier,
+			source: 'allen-unger-clark-wheat',
+			note: `Wheat in England, harvest year ${year}: ${gramsPerHl.toFixed(1)} g of silver a hectolitre, from Gregory Clark’s series in Allen and Unger’s Global Commodity Prices (his year ${year + 1}, which runs with Rogers’s harvest year ${year}), its shillings a bushel read as shillings and raised ${Math.round((raise - 1) * 100)}% to Thorold Rogers’s level, which it joins in 1260. ${citeText(CLARK_WHEAT_CITE)} England’s prices stand for Europe’s.`
+		};
+	});
 }
 
 /**

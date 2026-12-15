@@ -136,7 +136,8 @@ denarius_, so the names carry through even where no legal ratio does.
       every year 1260–1914 (Allen–Unger's `Commodities.tab`, B): Rogers's Southern England to 1702, then
       Mitchell's averages, which match England's average prices (1745–64: 66 g of silver a hectolitre against
       about 63 g from 32s. a quarter). It joins Egypt's in `X-XWT`, so a pound of 1300 converts "in wheat"
-      (≈ $212 of 2020; $211 by silver). Not used: Clark's "England" and Exeter wheat (10–20 times low) and the
+      (≈ $212 of 2020; $211 by silver). Clark's "England" wheat was 12 times low because Allen–Unger reads his shillings as pence; corrected,
+      shifted a year and raised 7% to Rogers's level, it gives 1236–1259 (C, 2026-12-14, R-088). Not used: Exeter wheat and the
       Winchester series (a steady two-thirds of Mitchell's; another measure). **1915–1959** (done
       2026-12-06): the US farm price of wheat (USDA ERS Wheat Data, Table 1, public domain), raised 11.8%
       (C): the farm gate was that much cheaper than English wheat over 1900–1914 (13.4%) and the World
@@ -178,7 +179,8 @@ denarius_, so the names carry through even where no legal ratio does.
       different mints. The pre-reform Circular type (53–67% at Oxford and Wallingford, 85.5% at Chester) is left out.
 - [ ] **Prices:** a serjeant's penny a day in the 1160s (Round 1895, Pipe Rolls), D, a point in the penny for "In
       days of work". Not used: Hall's 1173 wheat (garbled scan, "load" size unclear), Domesday, the law codes.
-      There is no wheat price before 1260, so "In wheat" has nothing for the penny.
+      Wheat now starts in 1236 (Clark, corrected, C), and the hyperpyron's wheat (1161–1227, Morrisson and Cheynet,
+      E to D) reaches the penny through gold, so "In wheat" works for the penny from 1161 (E) (R-088).
 - [x] **Join to 1209:** the Short Cross penny × 240 is within 5% of Allen–Unger's pound of 1209 (golden test). Not
       joined by prices: wheat doubled in silver between 1173 and the 1260s (`m5/english-penny.md` §D), so silver
       alone would overstate 12th-century prices.

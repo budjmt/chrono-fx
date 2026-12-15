@@ -125,8 +125,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-085](#r-085) | English labourers' own day wages, 1351–1400                                      | P3  | done       | Claude Code |                                              |
 | [R-086](#r-086) | Pictures not found: a Gambian pound, and missing centuries                       | P3  | open       |             |                                              |
 | [R-087](#r-087) | Egyptian wages in deben, New Kingdom, from an open scholarly source              | P3  | open       |             |                                              |
+| [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | open       |             |                                              |
 
-Next free ID: **R-088**.
+Next free ID: **R-089**.
 
 ---
 
@@ -2522,7 +2523,7 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
 P3 · Suited to: Codex or Deep Research · Origin: the deben's integration, 2026-12-14 ([m0-data-sources](m0-data-sources.md), "The deben, `X-EGB`")
 
 - **Gap:** the New Kingdom copper deben (`X-EGB`, 1550–1070 BCE) converts to days of work only through silver and
-  Babylonia's wages. Egypt's own evidence is Deir el-Medina: Eyre (British Academy, p. 54 n. 113) gives Janssen's
+  Babylonia's wages. Egypt's own evidence is Deir el-Medina: Eyre (British Academy, p. 54 n. 114) gives Janssen's
   "valuation of 2 deben of copper per khar of either grain" as the notional standard, and popular sites give a
   workman's month as 4 khar of emmer and 1½ of barley (about 11 deben), but no open scholarly text read so far
   states that ration. Morfini's Leiden thesis (2019) translates journal entries with varying rations ("8 men, each
@@ -2532,6 +2533,23 @@ P3 · Suited to: Codex or Deep Research · Origin: the deben's integration, 2026
 - **Question:** an open, citable statement of a New Kingdom worker's monthly pay in khar or deben (the tomb-builders,
   flagged as skilled, or better, unskilled support staff), with its date; and whether 2 deben a khar holds for it.
 - **Acceptance:** S1, S4; each figure quoted with its page.
+
+<a id="r-088"></a>
+
+### R-088 · Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE
+
+P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources](m0-data-sources.md), "Wheat: filling 1236–1259, 1161–1227, 1–24 CE and the New Kingdom")
+
+- **Done 2026-12-14 (Claude Code):** England 1236–1259 from Clark's wheat in Allen–Unger (shillings, not the pence
+  the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
+  (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
+  n. 114, E).
+- **Gap:** `X-XWT` gives no result for 675–793, 795–799, 1071–1160, 1228–1235, 394 BCE – 1 CE and 1069–416 BCE.
+- **Question:** (1) Clark's GPIH file has wheat for 1209–1235: under what licence, and can it be cited (the `.xls`
+  needs a reader; Allen–Unger's copy starts at his 1237)? (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
+  and Miletos 1073, which R-050 left unconverted until their documents are checked: are they sound? (3) An open
+  source for Hellenistic or Ptolemaic wheat in drachmas an artaba, 394 BCE – 1 CE.
+- **Acceptance:** S1, S4; each figure quoted with its page and licence.
 
 ## Ideas (post-v1)
 

@@ -9,8 +9,10 @@
  * range ("greater than 90% silver"), the point carries it.
  */
 import {
+	clarkWheat,
 	englishWheat,
 	florenceGoldRatios,
+	CLARK_WHEAT_CITE,
 	florentineLiraSilver,
 	colonialPounds,
 	europeanUnits,
@@ -1791,6 +1793,49 @@ export async function harperWheat(): Promise<AncientAnchor[]> {
 	);
 }
 
+/**
+ * Wheat in Roman Egypt, 1–24 CE, before Harper's sheet has a price: his average for the stable
+ * years from the early first century to about 165, 8.1 drachmai an artaba (all prices 5 to 12),
+ * in silver by his own equivalences (4 drachmai a tetradrachm, a tetradrachm a denarius of
+ * 3.36 g, an artaba of 38.8 litres), which hold "from AD 1". Duncan-Jones's one price in these
+ * years, 9 drachmai at Tebtunis in 16 CE (his no. 3, read from the page image), is within the
+ * band. D: a period's average carried to years it has no price for.
+ */
+const HARPER_EARLY_CITES = [
+	book(
+		'harper-2016',
+		815,
+		'An artaba of wheat cost, on average, 8.1 drachmai in this period, and all prices fall in a band from 5 to 12 drachmai/artaba'
+	),
+	book(
+		'harper-2016',
+		815,
+		'Nominal prices in the decades prior to the Antonine Plague all fall within a narrow range'
+	),
+	book(
+		'harper-2016',
+		814,
+		'The first period extends from AD 1—296 and corresponds to the era of the Alexandrian tetradrachm'
+	),
+	book('harper-2016', 814, 'Dry volume measure equal to 38.8 liters'),
+	book('duncan-jones-1976', 252, '26 May/24 June A.D. 16')
+];
+const ARTABA_HL = 0.388;
+function harperEarlyWheat(): AncientAnchor {
+	// Drachmai an artaba to hectolitres an ounce: a drachma is a quarter of a 3.36 g denarius.
+	const hlPerOunce = (drachmai: number) => TROY_OUNCE / (((drachmai / 4) * 3.36) / ARTABA_HL);
+	return {
+		year: (1 + 24) / 2,
+		span: (24 - 1) / 2,
+		value: hlPerOunce(8.1),
+		low: hlPerOunce(12),
+		high: hlPerOunce(5),
+		tier: 'D',
+		source: 'harper-2016',
+		note: `Wheat in Roman Egypt, 1–24 CE: about 8.1 drachmai an artaba (from 5 to 12), Harper’s average for the years from the early first century to about 165, ${(((8.1 / 4) * 3.36) / ARTABA_HL).toFixed(1)} g of silver a hectolitre at his 3.36 g a denarius and 38.8 litres an artaba (derived). Duncan-Jones lists 9 drachmai at Tebtunis in 16 CE. ${[...HARPER_EARLY_CITES, OBOL_CITE].map(citeText).join(' ')} Egypt’s prices stand for the empire’s.`
+	};
+}
+
 /** A quarter-century of Harper's observations, for its note. */
 interface Group {
 	from: number;
@@ -3342,10 +3387,14 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			hub: 'XAG',
 			reach: REACH,
 			anchors: [
+				egyptWheat(),
 				athensWheat(),
+				harperEarlyWheat(),
 				...(await harperWheat()),
 				frankfurtWheat(),
 				byzantineWheat(),
+				...hyperpyronWheat(),
+				...(await clarkWheat()),
 				...(await englishWheat())
 			]
 		},
@@ -5917,6 +5966,37 @@ const DEBEN_STANDARDS: Standard[] = [
 		source: 'rademakers-2024'
 	}
 ];
+/**
+ * Grain in the New Kingdom, in the deben itself (hub `X-EGB`): at Deir el-Medina "2 deben of copper
+ * per khar of either grain" (emmer or barley) was the notional standard (Eyre 1999, p. 54 n. 114,
+ * from Janssen 1975), a khar being 76.88 litres (Morfini 2019, ch. 6, p. 1). Over the deben's years,
+ * 1550–1070 BCE, as Eyre has "in the New Kingdom at least" a notional value of grain. E: one
+ * notional valuation, of emmer, a hulled wheat, standing for bread wheat.
+ */
+const KHAR_LITRES = 76.88;
+const EMMER_CITES = [
+	book(
+		'eyre-1999',
+		54,
+		'in the New Kingdom at least a notional fixed value of grain against the gold/silver/copper standards is clear'
+	),
+	book(
+		'eyre-1999',
+		54,
+		'at Deir el-Medina a valuation of 2 deben of copper per khar of either grain was the notional standard'
+	),
+	book('morfini-2019', 1, 'a measure of the volume of grain, either emmer or barley'),
+	book('morfini-2019', 1, 'corresponds to 76.88 litres and consists of 4 oipe or 16 hekat')
+];
+const egyptWheat = (): AncientAnchor => ({
+	year: (-1549 + -1069) / 2,
+	span: (-1069 - -1549) / 2,
+	value: KHAR_LITRES / 2 / 100,
+	tier: 'E',
+	source: 'eyre-1999',
+	note: `Grain in New Kingdom Egypt, 1550–1070 BCE: 2 deben of copper a khar of emmer or barley, the notional standard at Deir el-Medina, a khar being ${KHAR_LITRES} litres: ${(KHAR_LITRES / 2).toFixed(2)} litres a deben (derived). Emmer, a hulled wheat, stands for bread wheat, and a notional value for a price. ${EMMER_CITES.map(citeText).join(' ')}`,
+	hub: 'X-EGB'
+});
 const HAMMURABI_CITES = [
 	wiki(
 		'Shekel',
@@ -6315,6 +6395,89 @@ const byzantineWheat = (): AncientAnchor =>
 		`Wheat in Constantinople, 800–1070, at its usual price: 12 sea modioi (modios thalassios) of ${MODIOS_LITRES} litres to the gold coin, ${((12 * MODIOS_LITRES) / 100).toFixed(2)} hectolitres. Prices in dearth, and other modioi, differed.`,
 		BYZANTINE_WHEAT_CITES
 	);
+
+/**
+ * Byzantine wheat after 1092, in the hyperpyron (hub `X-XBH`), from Morrisson and Cheynet's Table 5
+ * as they reduce each price to a modios thalassios of 17.084 litres. The twelfth century's two
+ * prices are "hard to interpret" (p. 830): which coin is meant is unknown, a factor of three, so
+ * each carries both readings as its range and is rated E. Crete, 1161: 2 litrai of nomismata
+ * trikephala for 700 modioi, a commutation for Patmos, ⅕ hyperpyron a modios if the coin is the
+ * hyperpyron (the authors' reading), 1⁄15 if electrum. Constantinople, about 1170: a trachy a
+ * modios, ⅓ hyperpyron if electrum (the table's), 1 if the hyperpyron. Dyrrachion, 1227: the most
+ * the Venetians could pay, ⅐ to ⅛ hyperpyron a modios, D, as Frankfurt's ceiling is. Not used
+ * (R-050): 766/767 (60 modioi a nomisma, an exceptional low price) and Miletos 1073 (12 modioi,
+ * pending its deed); crisis prices of the 1070s.
+ */
+const HYPERPYRON_WHEAT_CITES = {
+	1161: [
+		book('morrisson-cheynet-2002', 823, ['700 modioi, 2 litrai of', '1⁄5 hyperpyron']),
+		book(
+			'morrisson-cheynet-2002',
+			823,
+			'we think that it is a case of the hyperpyron, worth 4⁄5 of the old, heavier, nomisma; if it had been the electrum coin worth 1⁄3 hyperpyron, the price of a modios of wheat would have been 1⁄15 hyperpyron'
+		)
+	],
+	1170: [
+		book('morrisson-cheynet-2002', 823, ['1 modios of quality, 1 trachy', '1⁄3 hyperpyron']),
+		book(
+			'morrisson-cheynet-2002',
+			830,
+			'The few known prices for the twelfth century are hard to interpret, since the synodikon of Iveron refers to one gold piece (drakhani) for a modios without stipulating which trachy (hyperpyron or electrum coin) was involved'
+		)
+	],
+	1227: [
+		book('morrisson-cheynet-2002', 824, ['1 staio, 25 solidi', '1⁄7–1⁄8 hyperpyron']),
+		book(
+			'morrisson-cheynet-2002',
+			824,
+			'This was the maximum price at which the Venetians were authorized to purchase wheat in Dyrrachion'
+		)
+	]
+} as const;
+function hyperpyronWheat(): AncientAnchor[] {
+	// Modioi a hyperpyron to hectolitres.
+	const hl = (modioi: number) => (modioi * MODIOS_LITRES) / 100;
+	const point = (
+		year: keyof typeof HYPERPYRON_WHEAT_CITES,
+		value: number,
+		[low, high]: [number, number],
+		tier: Tier,
+		how: string
+	): AncientAnchor => ({
+		year,
+		span: 0,
+		value,
+		low,
+		high,
+		tier,
+		source: 'morrisson-cheynet-2002',
+		note: `${how} The authors give each price for a modios thalassios of ${MODIOS_LITRES} litres. ${HYPERPYRON_WHEAT_CITES[year].map(citeText).join(' ')}`,
+		hub: 'X-XBH'
+	});
+	return [
+		point(
+			1161,
+			hl(5),
+			[hl(5), hl(15)],
+			'E',
+			`Wheat in Crete, 1161: 2 litrai of nomismata trikephala for 700 modioi, given to Patmos in place of grain. If the coins are hyperpyra, as the authors think, ⅕ hyperpyron a modios, ${hl(5).toFixed(2)} hectolitres to the coin; if electrum, 1⁄15, ${hl(15).toFixed(2)} hectolitres.`
+		),
+		point(
+			1170,
+			hl(3),
+			[hl(1), hl(3)],
+			'E',
+			`Wheat in Constantinople, about 1170: a trachy a modios of good wheat. If an electrum trachy, as the table takes it, ⅓ hyperpyron a modios, ${hl(3).toFixed(2)} hectolitres to the hyperpyron; if a hyperpyron, ${hl(1).toFixed(2)}. Twelfth-century prices are hard to read.`
+		),
+		point(
+			1227,
+			Math.sqrt(hl(7) * hl(8)),
+			[hl(7), hl(8)],
+			'D',
+			`Wheat at Dyrrachion, 1227: at most 25 Venetian solidi a staio, the ceiling on the Venetians’ purchases there; ⅐ to ⅛ hyperpyron a modios, ${hl(7).toFixed(2)} to ${hl(8).toFixed(2)} hectolitres to the hyperpyron.`
+		)
+	];
+}
 
 const byzantineWage = (): AncientAnchor =>
 	byzantine(
@@ -7860,6 +8023,12 @@ export const ANCIENT_CITES = [
 	...Object.values(AWB_CITES).map((cite) => ({ label: 'ANCIENT X-XWG 1953–2009 (AWB)', cite })),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 800–1070 (Byzantium)', cite })),
+	...Object.entries(HYPERPYRON_WHEAT_CITES).flatMap(([year, cites]) =>
+		cites.map((cite) => ({ label: `ANCIENT X-XWT ${year} (hyperpyron)`, cite }))
+	),
+	...EMMER_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 1550–1070 BCE (emmer)', cite })),
+	...HARPER_EARLY_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 1–24 CE (Egypt)', cite })),
+	{ label: 'ANCIENT X-XWT 1236–1259 (Clark)', cite: CLARK_WHEAT_CITE },
 	...BYZANTINE_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 550–1092 (Byzantium)', cite })),
 	...HYPERPYRON_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 1092–1300 (hyperpyron)', cite })),
 	...[
