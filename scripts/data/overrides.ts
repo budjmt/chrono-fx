@@ -2724,6 +2724,53 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'ANS 1913.130.104. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
 	},
+	// KENOM, the German museums' coin portal: the Staatliche Münzsammlung München's photos, licence as each
+	// record's "Fotoinformationen" give it (2026-12-15).
+	'Cologne 4 albus of Clemens August, 1739 (KENOM 351529)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_351529/files/images/record_DE-MUS-099114_kenom_351529_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_351529/1/-/',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'Florian Batorfi, Staatliche Münzsammlung München',
+		via: 'KENOM'
+	},
+	'Cologne 2 albus of Joseph Clemens, 1718 (KENOM 351477)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_351477/files/images/record_DE-MUS-099114_kenom_351477_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_351477/1/-/',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'Florian Batorfi, Staatliche Münzsammlung München',
+		via: 'KENOM'
+	},
+	'Cologne 2 albus of Max Heinrich, 1660 (KENOM 351343)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_351343/files/images/record_DE-MUS-099114_kenom_351343_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_351343/1/-/',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'Ursa Kosi, Staatliche Münzsammlung München',
+		via: 'KENOM'
+	},
+	'Cologne 8 albus of Gebhard, 1583 (KENOM 351287)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_351287/files/images/record_DE-MUS-099114_kenom_351287_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_351287/1/-/',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'Florian Batorfi, Staatliche Münzsammlung München',
+		via: 'KENOM'
+	},
+	'Cologne albus of Philipp II, 1509 (KENOM 351089)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_351089/files/images/record_DE-MUS-099114_kenom_351089_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_351089/1/-/',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'Ursa Kosi, Staatliche Münzsammlung München',
+		via: 'KENOM'
+	},
 	// MuIS, the Estonian museums' catalogue (licence shown on the object's page), through Europeana.
 	'Paberraha Divdesmit Latvijas Rublu 1992 (Võrumaa Muuseum, VK 5328:8 N 68:2)': {
 		image:
@@ -6810,6 +6857,92 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'String of cowrie shells, West Africa (NMAAHC 2014.182.59)',
 			shape: 'object',
 			alt: 'String of sixty cowries used as money in West Africa, 1800s–1900s'
+		}
+	],
+	'X-DEA': [
+		{
+			file: 'Cologne 4 albus of Clemens August, 1739 (KENOM 351529)',
+			shape: 'coin',
+			alt: 'Silver 4 albus of Clemens August, Archbishop-Elector of Cologne, 1739 (struck 1741)'
+		},
+		{
+			file: 'Cologne 2 albus of Joseph Clemens, 1718 (KENOM 351477)',
+			shape: 'coin',
+			alt: 'Silver 2 albus of Joseph Clemens, Archbishop-Elector of Cologne, 1718'
+		},
+		{
+			file: 'Cologne 2 albus of Max Heinrich, 1660 (KENOM 351343)',
+			shape: 'coin',
+			alt: 'Silver 2 albus of Max Heinrich, Archbishop-Elector of Cologne, 1660'
+		},
+		{
+			file: 'Cologne 8 albus of Gebhard, 1583 (KENOM 351287)',
+			shape: 'coin',
+			alt: 'Silver 8 albus of Gebhard Truchsess, Archbishop of Cologne, 1583'
+		},
+		{
+			file: 'Cologne albus of Philipp II, 1509 (KENOM 351089)',
+			shape: 'coin',
+			alt: 'Silver albus of Philipp II, Archbishop of Cologne, 1509'
+		},
+		{
+			file: 'Köln- Dietrich von Moers - Münzkabinett, Berlin - 5558454.jpg',
+			shape: 'coin',
+			alt: 'Silver Weißpfennig (albus) of Dietrich von Moers, Archbishop of Cologne, 1444'
+		},
+		{
+			file: 'Köln- Friedrich von Saarwerden - Münzkabinett, Berlin - 5557773.jpg',
+			shape: 'coin',
+			alt: 'Silver Weißpfennig (albus) of Friedrich von Saarwerden, Archbishop of Cologne, 1386–1414'
+		}
+	],
+	'X-ESN': [
+		{
+			file: 'Monnaie - Béarn et Navarre, Royaume de Navarre, Jean Ier, gros, 1441-1479 - btv1b11382746w (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver gros of John II of Navarre, 1441–1479'
+		},
+		{
+			file: 'Monnaie - Béarn et Navarre, Royaume de Navarre, Blanche, denier, 1425-1441 - btv1b11382738c (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Billon penny (dinero) of Blanche of Navarre, 1425–1441'
+		},
+		{
+			file: 'Monnaie - Béarn et Navarre, Royaume de Navarre, Blanche, blanc, 1425-1441 - btv1b113827406 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Billon blanca of Blanche of Navarre, 1425–1441'
+		},
+		{
+			file: 'Monnaie - Navare, Charles le Mauvais, gros, 1149-1187 - btv1b11334651t (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver gros of Charles II of Navarre, 1349–1387'
+		}
+	],
+	'X-ITP': [
+		{
+			file: 'Pisa, fiorino a nome di federico II, 1370-80 ca.jpg',
+			shape: 'coin',
+			alt: 'Gold florin of Pisa in the name of Frederick II, about 1370–1380'
+		},
+		{
+			file: 'Monnaie - Italie, République de Pise, Picciolo, 1325-1350, Pise - btv1b11313090s (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Billon picciolo (penny) of Pisa, 1325–1350'
+		},
+		{
+			file: 'Pisa, grosso, ante 1312.jpg',
+			shape: 'coin',
+			alt: 'Silver grosso of Pisa, before 1312'
+		},
+		{
+			file: 'Pisa, repubblica, grosso da 1 soldo, 1295-1311.JPG',
+			shape: 'coin',
+			alt: 'Silver grosso of 1 soldo of Pisa, 1295–1311'
+		},
+		{
+			file: 'Pisa, repubblica, grosso da 2 soldi, 1264-69.JPG',
+			shape: 'coin',
+			alt: 'Silver grosso of 2 soldi of Pisa, 1264–1269'
 		}
 	]
 };

@@ -270,6 +270,14 @@ and a Montserrat half bitt stamped M; pieces it records as forgeries were not us
 Dominica bitts have no open-access photographs; Te Papa's 1788 Barbados penny is all rights
 reserved. The ANS answers slowly and resets connections when asked too fast: one request every 20
 to 30 seconds worked.
+The Cologne albus has the Berlin Münzkabinett's Weißpfennige of 1386–1414 and 1444 (public domain;
+the Berlin catalogue, IKMK, names the denomination, which the Commons descriptions leave out) and,
+for 1509 to 1739, the Staatliche Münzsammlung München's albus coins through KENOM (CC BY-NC-SA
+4.0; KENOM's many CC0 albus coins from Leipzig are Hessian and Frankfurt issues, not Cologne's).
+The Navarrese penny has the BnF's coins of Charles II, Blanche and John II, among them Blanche's
+penny; the BnF's "4 cornados of Charles III" was left out, as its CAR VI and octagonal flan look
+like Charles II of Spain's (VI of Navarre) of the late 1600s. The Pisan lira has grossi of 1264 to
+1312, the BnF's picciolo of 1325–1350 and a florin of about 1370–1380.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
