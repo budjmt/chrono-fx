@@ -650,6 +650,19 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-TNC': ['TN', 'LY', 'DZ', 'ES', 'IT'], // Carthage, with its Spanish, Sicilian and Sardinian mints
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica
 	'X-USW': ['US'], // New England, New Netherland and New York
+	'X-USN': ['US'], // the Province of New York
+	'X-USP': ['US'], // the Province of Pennsylvania
+	'X-USV': ['US'], // the Colony of Virginia
+	'X-USM': ['US'],
+	'X-USC': ['US'],
+	'X-USR': ['US'],
+	'X-USH': ['US'],
+	'X-USJ': ['US'],
+	'X-USE': ['US'],
+	'X-USY': ['US'],
+	'X-USO': ['US'],
+	'X-USS': ['US'],
+	'X-USG': ['US'],
 	'X-XPD': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, Persia at its heart
 	'X-XSN': ['IR', 'IQ'], // the Sasanian empire
 	'X-XFF': ['IT'], // Florence

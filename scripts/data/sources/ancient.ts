@@ -12,6 +12,7 @@ import {
 	englishWheat,
 	florenceGoldRatios,
 	florentineLiraSilver,
+	colonialPounds,
 	venetianLiraSilver
 } from './allen-unger.js';
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
@@ -239,6 +240,253 @@ export const ANCIENT: Currency[] = [
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Ancient drachma'
+	},
+	{
+		id: 'X-USN',
+		name: 'New York pound',
+		aliases: [
+			'New York currency',
+			'York money',
+			'pound',
+			'colonial pound',
+			'Province of New York',
+			'New York'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// The colony's pound of account, as McCusker's rates on London give it (Allen–Unger).
+		validFrom: 1683,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'New York pound'
+	},
+	{
+		id: 'X-USP',
+		name: 'Pennsylvania pound',
+		aliases: [
+			'Pennsylvania currency',
+			'pound',
+			'colonial pound',
+			'Province of Pennsylvania',
+			'Philadelphia',
+			'Pennsylvania'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		validFrom: 1683,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Pennsylvania pound'
+	},
+	{
+		id: 'X-USV',
+		name: 'Virginia pound',
+		aliases: [
+			'Virginia currency',
+			'pound',
+			'colonial pound',
+			'Colony of Virginia',
+			'Chesapeake',
+			'Virginia'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		validFrom: 1691,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Virginia pound'
+	},
+	{
+		id: 'X-USM',
+		name: 'Massachusetts pound',
+		aliases: [
+			'Massachusetts currency',
+			'old tenor',
+			'lawful money',
+			'pine tree shilling',
+			'colonial pound',
+			'Massachusetts Bay',
+			'Boston',
+			'New England',
+			'Massachusetts'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// From the pine-tree shillings of 1652 until the US dollar.
+		validFrom: 1652,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Massachusetts pound'
+	},
+	{
+		id: 'X-USC',
+		name: 'Connecticut pound',
+		aliases: [
+			'Connecticut currency',
+			'old tenor',
+			'lawful money',
+			'colonial pound',
+			'New England',
+			'Connecticut'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// From its first paper money of 1709 (Wikipedia).
+		validFrom: 1709,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Connecticut pound'
+	},
+	{
+		id: 'X-USR',
+		name: 'Rhode Island pound',
+		aliases: [
+			'Rhode Island currency',
+			'old tenor',
+			'lawful money',
+			'colonial pound',
+			'New England',
+			'Newport',
+			'Rhode Island'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// From its first paper money of 1710 (Wikipedia).
+		validFrom: 1710,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Rhode Island pound'
+	},
+	{
+		id: 'X-USH',
+		name: 'New Hampshire pound',
+		aliases: [
+			'New Hampshire currency',
+			'old tenor',
+			'lawful money',
+			'colonial pound',
+			'New England',
+			'Portsmouth',
+			'New Hampshire'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// From its first paper money of 1709 (Wikipedia).
+		validFrom: 1709,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'New Hampshire pound'
+	},
+	{
+		id: 'X-USJ',
+		name: 'New Jersey pound',
+		aliases: ['New Jersey currency', 'colonial pound', 'Province of New Jersey', 'New Jersey'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// From the first year in McCusker’s table (Allen–Unger).
+		validFrom: 1703,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'New Jersey pound'
+	},
+	{
+		id: 'X-USE',
+		name: 'Delaware pound',
+		aliases: ['Delaware currency', 'Three Lower Counties', 'colonial pound', 'Delaware'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// From its first paper money of 1723 (Wikipedia).
+		validFrom: 1723,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Delaware pound'
+	},
+	{
+		id: 'X-USY',
+		name: 'Maryland pound',
+		aliases: ['Maryland currency', 'colonial pound', 'Province of Maryland', 'Maryland'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// From the first year in McCusker’s table (Allen–Unger).
+		validFrom: 1702,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Maryland pound'
+	},
+	{
+		id: 'X-USO',
+		name: 'North Carolina pound',
+		aliases: [
+			'North Carolina currency',
+			'proclamation money',
+			'colonial pound',
+			'Province of North Carolina',
+			'North Carolina'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// From the first year in McCusker’s table (Allen–Unger).
+		validFrom: 1715,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'North Carolina pound'
+	},
+	{
+		id: 'X-USS',
+		name: 'South Carolina pound',
+		aliases: [
+			'South Carolina currency',
+			'colonial pound',
+			'Province of South Carolina',
+			'Charleston',
+			'Charles Town',
+			'South Carolina'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// From the first year in McCusker’s table (Allen–Unger).
+		validFrom: 1699,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'South Carolina pound'
+	},
+	{
+		id: 'X-USG',
+		name: 'Georgia pound',
+		aliases: ['Georgia currency', 'colonial pound', 'Province of Georgia', 'Savannah', 'Georgia'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// From its first paper money of 1735 (Wikipedia); McCusker’s rates only from 1765.
+		validFrom: 1735,
+		validTo: 1793,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Georgia pound'
 	},
 	{
 		id: 'X-USW',
@@ -2884,6 +3132,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 										: s
 		),
 		await florentineLiraSilver(),
+		...(await colonialPounds()),
 		{
 			id: 'X-XWT',
 			hub: 'XAG',
@@ -6235,6 +6484,167 @@ const COWRIE_STANDARDS: Standard[] = [
  * 3.498 g "identical with the tūmān" falls in the qiran's years and is a check only.
  */
 const FRAGNER = (page: number, quote: string | string[]) => book('fragner-1987', page, quote);
+const BULLOCK = (page: number, quote: string | string[]) => book('bullock-1900', page, quote);
+const CHALMERS = (page: number, quote: string | string[]) => book('chalmers-1893', page, quote);
+/**
+ * New England's pounds (R-024, 2026-12-14), by their exchange on London in grams of sterling’s
+ * silver (111.358 g to the pound from 1601 to 1816, Allen–Unger; derived: 111.358 × 100 ÷ the
+ * rate). Bullock's New England rates for 1702–1750 (p. 39) and the lawful money that followed,
+ * rated at 6 shillings to the Spanish dollar like Virginia's (Chalmers p. 9, quoting Robert Morris)
+ * — 133⅓ to £100 sterling, as Bullock says of 1702. The other New England colonies are taken to
+ * have followed Bullock's New England rates to 1740 (D); New Hampshire has only Bullock's dated
+ * rates of 1760 and 1763 and Morris's rating, so its series joins points no more than 10 years
+ * apart, leaving 1764–1774 blank.
+ */
+const STERLING_SILVER = 111.3581;
+const NE_RATE = (rate: number) => (STERLING_SILVER * 100) / rate;
+const LAWFUL = NE_RATE(400 / 3);
+const BULLOCK_NE = BULLOCK(39, [
+	'In New England sterling exchange was 133 in 1702, a rate corresponding exactly to the rating of the dollar at 6s.',
+	'it rose to 150, and had reached 550 by the year 1740.'
+]);
+const BULLOCK_1749 = BULLOCK(
+	39,
+	'The climax was reached in Massachusetts and Connecticut in 1749 and 1750, when exchange was quoted at 1100'
+);
+const SIX_SHILLINGS = CHALMERS(
+	9,
+	'In Virginia and the four Eastern States this 6s. rating persisted until the coinage of the United States began'
+);
+const DOLLAR_STERLING = doc(
+	'enwiki-connecticut-pound',
+	'This rated the Spanish dollar at 6 Connecticut shillings (compared to 4 shillings 6 pence sterling).'
+);
+const NE_EARLY = (tier: 'C' | 'D', colony: string): Standard[] => [
+	{
+		years: [1713, 1713],
+		grams: NE_RATE(150),
+		tier,
+		how: `New England’s exchange on London at 150 (Bullock), 74.2 g of silver to the pound (derived)${tier === 'D' ? `, taken for ${colony}’s` : ''}.`,
+		cites: [BULLOCK_NE],
+		source: 'bullock-1900'
+	},
+	{
+		years: [1740, 1740],
+		grams: NE_RATE(550),
+		tier,
+		how: `New England’s exchange on London at 550 (Bullock), 20.2 g of silver to the pound (derived)${tier === 'D' ? `, taken for ${colony}’s` : ''}.`,
+		cites: [BULLOCK_NE],
+		source: 'bullock-1900'
+	}
+];
+const lawful = (from: number, how: string, cites: Citation[], source: string): Standard => ({
+	years: [from, 1793],
+	grams: LAWFUL,
+	tier: 'C',
+	how: `Lawful money at 6 shillings to the Spanish dollar, 133⅓ to £100 sterling: 83.5 g of silver to the pound (derived). ${how}`,
+	cites: [...cites, SIX_SHILLINGS],
+	source
+});
+const MASSACHUSETTS_STANDARDS: Standard[] = [
+	{
+		years: [1652, 1671],
+		grams: STERLING_SILVER * 0.775,
+		tier: 'C',
+		how: 'Pine-tree shillings 22.5% lighter than sterling: 86.3 g of silver to the pound (derived).',
+		cites: [
+			doc('enwiki-massachusetts-pound', 'were smaller than the equivalent sterling coins by 22.5%.')
+		],
+		source: 'wiki-colonial-pounds'
+	},
+	{
+		years: [1672, 1702],
+		grams: LAWFUL,
+		tier: 'C',
+		how: 'The Spanish dollar rated at 6 shillings, 133⅓ to £100 sterling: 83.5 g of silver to the pound (derived).',
+		cites: [CHALMERS(12, 'In 1672 the rating was 6s. in New England and New York'), BULLOCK_NE],
+		source: 'chalmers-1893'
+	},
+	...NE_EARLY('C', 'Massachusetts'),
+	{
+		years: [1749, 1749],
+		grams: NE_RATE(1100),
+		tier: 'C',
+		how: 'Old tenor at its worst, 1100 to £100 sterling: 10.1 g of silver to the pound (derived).',
+		cites: [BULLOCK_1749],
+		source: 'bullock-1900'
+	},
+	lawful(
+		1750,
+		'Massachusetts redeemed its paper in 1749 at 7½ shillings to one of silver (Bullock p. 41).',
+		[BULLOCK(41, 'shillings of paper for one shilling of specie.')],
+		'bullock-1900'
+	)
+];
+const CONNECTICUT_STANDARDS: Standard[] = [
+	...NE_EARLY('D', 'Connecticut'),
+	{
+		years: [1749, 1750],
+		grams: NE_RATE(1100),
+		tier: 'C',
+		how: 'Old tenor at its worst, 1100 to £100 sterling: 10.1 g of silver to the pound (derived).',
+		cites: [BULLOCK_1749],
+		source: 'bullock-1900'
+	},
+	lawful(
+		1755,
+		'Connecticut’s lawful money of 1755 replaced old tenor at 7.33 to 1 (Wikipedia).',
+		[
+			doc('enwiki-connecticut-pound', [
+				'A further issue of 1755, known as "Lawful Money", replaced the Old and New Tenor issues'
+			])
+		],
+		'wiki-colonial-pounds'
+	)
+];
+const RHODE_ISLAND_STANDARDS: Standard[] = [
+	...NE_EARLY('D', 'Rhode Island'),
+	{
+		years: [1762, 1762],
+		grams: LAWFUL / (80 / 3),
+		tier: 'D',
+		how: 'Old tenor just before it was replaced, at 26⅔ old shillings to one of lawful money (Wikipedia): 3.13 g of silver to the pound (derived). Bullock (p. 39) says the old tenor bills “finally sank to 23 for 1”.',
+		cites: [doc('enwiki-rhode-island-pound', '26+2⁄3 old Tenor shillings')],
+		source: 'wiki-colonial-pounds'
+	},
+	lawful(
+		1763,
+		'Rhode Island’s lawful money replaced old and new tenor in 1763 (Wikipedia).',
+		[doc('enwiki-rhode-island-pound', 'Both Old and New Tenor notes were replaced in 1763 by')],
+		'wiki-colonial-pounds'
+	)
+];
+const NEW_HAMPSHIRE_STANDARDS: Standard[] = [
+	{
+		years: [1760, 1760],
+		grams: STERLING_SILVER * (4.5 / 120),
+		tier: 'C',
+		how: 'Old tenor at £6 to the Spanish dollar (Governor Wentworth, in Bullock), the dollar being 4s 6d sterling: 4.18 g of silver to the pound (derived).',
+		cites: [
+			BULLOCK(
+				254,
+				'Governor Wentworth stated that a silver dollar exchanged for six pounds of the old tenor money'
+			),
+			DOLLAR_STERLING
+		],
+		source: 'bullock-1900'
+	},
+	{
+		years: [1763, 1763],
+		grams: STERLING_SILVER / 25,
+		tier: 'C',
+		how: 'Old tenor at £25 to £1 sterling (Bullock, from the assembly’s grant of 1763): 4.45 g of silver to the pound (derived).',
+		cites: [BULLOCK(254, 'new tenor money, which was declared to be equivalent to')],
+		source: 'bullock-1900'
+	},
+	lawful(
+		1775,
+		'New Hampshire is one of Morris’s “four Eastern States” rating the dollar at 6s in 1782.',
+		[],
+		'chalmers-1893'
+	)
+];
+
 /**
  * The Mamluk ashrafi (R-024, 2026-12-14): first struck in 810/1407–08, about 3.45 g, "in standard
  * and fineness" the Venetian ducat's or the Florentine florin's (Fragner, "Ašrafī"), so 99.47% gold
@@ -6926,6 +7336,10 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
 	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
 	{ id: 'X-EGA', hub: 'XAU', reach: REACH, anchors: anchorsOf(MAMLUK_STANDARDS) },
+	{ id: 'X-USM', hub: 'XAG', reach: 30, anchors: anchorsOf(MASSACHUSETTS_STANDARDS) },
+	{ id: 'X-USC', hub: 'XAG', reach: 30, anchors: anchorsOf(CONNECTICUT_STANDARDS) },
+	{ id: 'X-USR', hub: 'XAG', reach: 30, anchors: anchorsOf(RHODE_ISLAND_STANDARDS) },
+	{ id: 'X-USH', hub: 'XAG', reach: 10, anchors: anchorsOf(NEW_HAMPSHIRE_STANDARDS) },
 	{ id: 'X-TNC', hub: 'XAU', reach: REACH, anchors: anchorsOf(CARTHAGE_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },
@@ -7113,6 +7527,10 @@ export const ANCIENT_CITES = [
 		...HUNGARY_GOLD_STANDARDS,
 		...TUMAN_STANDARDS,
 		...MAMLUK_STANDARDS,
+		...MASSACHUSETTS_STANDARDS,
+		...CONNECTICUT_STANDARDS,
+		...RHODE_ISLAND_STANDARDS,
+		...NEW_HAMPSHIRE_STANDARDS,
 		...CARTHAGE_STANDARDS,
 		...GRIVNA_STANDARDS,
 		...MUSCOVY_EARLY,

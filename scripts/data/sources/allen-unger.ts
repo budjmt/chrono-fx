@@ -342,6 +342,158 @@ export async function florentineLiraSilver(): Promise<AncientSeries> {
 	});
 }
 
+/**
+ * Colonial pounds of account in silver (R-024, 2026-12-14), from Allen–Unger: McCusker's
+ * exchange rates on London (Money and Exchange in Europe and America, 1600–1775), turned into
+ * silver at sterling's silver by the database (Virginia after 1775 from Carr and Walsh). C: a
+ * market rate on sterling, not a coin's standard. Massachusetts's series isn't used: its 29.8 g of
+ * 1649 would put the colony's pound at nearly four to sterling.
+ */
+const COLONIAL_POUNDS: {
+	id: string;
+	geography: string;
+	name: string;
+	/** Unbroken runs of years in the table: Pennsylvania lacks 1779, Virginia 1692–1707. */
+	ranges: [Year, Year][];
+	colony: string;
+	/** C unless given: Delaware's is Pennsylvania's, D. */
+	tier?: Tier;
+	/** What the note says in place of the colony's own rate (Delaware). */
+	basis?: string;
+}[] = [
+	{
+		id: 'X-USN',
+		geography: 'New York',
+		name: 'New York Pound',
+		ranges: [[1683, 1783]],
+		colony: 'New York'
+	},
+	{
+		id: 'X-USP',
+		geography: 'Pennsylvania',
+		name: 'Pennsylvania Pound',
+		ranges: [
+			[1683, 1778],
+			[1780, 1790]
+		],
+		colony: 'Pennsylvania'
+	},
+	{
+		id: 'X-USV',
+		geography: 'Chesapeake',
+		name: 'Virginia Pound',
+		ranges: [
+			[1691, 1691],
+			[1708, 1790]
+		],
+		colony: 'Virginia'
+	},
+	{
+		id: 'X-USJ',
+		geography: 'New Jersey',
+		name: 'New Jersey Pound',
+		ranges: [
+			[1703, 1703],
+			[1716, 1721],
+			[1737, 1766],
+			[1774, 1774]
+		],
+		colony: 'New Jersey'
+	},
+	{
+		id: 'X-USY',
+		geography: 'Maryland',
+		name: 'Maryland Hard Pound',
+		ranges: [
+			[1702, 1702],
+			[1709, 1709],
+			[1715, 1776],
+			[1784, 1784],
+			[1787, 1787]
+		],
+		colony: 'Maryland'
+	},
+	{
+		id: 'X-USO',
+		geography: 'North Carolina',
+		name: 'North Carolina Pound',
+		ranges: [
+			[1715, 1715],
+			[1722, 1729],
+			[1731, 1731],
+			[1735, 1741],
+			[1745, 1750],
+			[1754, 1775]
+		],
+		colony: 'North Carolina'
+	},
+	{
+		id: 'X-USS',
+		geography: 'South Carolina',
+		name: 'South Carolina Pound',
+		ranges: [
+			[1699, 1775],
+			[1777, 1777]
+		],
+		colony: 'South Carolina'
+	},
+	{
+		id: 'X-USG',
+		geography: 'Georgia',
+		name: 'Georgia Pound',
+		ranges: [
+			[1765, 1765],
+			[1768, 1768],
+			[1772, 1772],
+			[1775, 1775]
+		],
+		colony: 'Georgia'
+	},
+	{
+		// No table of its own: valued at Pennsylvania's rate, as both rated the dollar at 7s 6d
+		// (Robert Morris, 1782, in Chalmers p. 18). An inference, so D.
+		id: 'X-USE',
+		geography: 'Pennsylvania',
+		name: 'Pennsylvania Pound',
+		ranges: [
+			[1723, 1778],
+			[1780, 1790]
+		],
+		colony: 'Delaware',
+		tier: 'D',
+		basis:
+			'Pennsylvania’s rate of exchange on London (McCusker, through Allen–Unger), taken for Delaware’s: both rated the Spanish dollar at 7s 6d (Robert Morris, 1782, quoted by Chalmers, History of Currency in the British Colonies, p. 18)'
+	}
+];
+export async function colonialPounds(): Promise<AncientSeries[]> {
+	return Promise.all(
+		COLONIAL_POUNDS.map(async (c) => {
+			const parts = await Promise.all(
+				c.ranges.map(([from, until]) =>
+					silverSeries({
+						id: c.id,
+						geography: c.geography,
+						name: c.name,
+						from,
+						until,
+						tierOf: () => c.tier ?? 'C',
+						describe: (run) =>
+							`The ${c.colony} pound of account held ${run.grams.toFixed(2)} g of silver, ${span(run)}: ${c.basis ?? 'McCusker’s rate of exchange on London (Money and Exchange in Europe and America, 1600–1775)'}, at sterling’s silver (Allen–Unger, Global Commodity Prices, “${c.name}”).`
+					})
+				)
+			);
+			return {
+				id: c.id,
+				hub: 'XAG' as const,
+				reach: 0,
+				anchors: parts.flatMap((s) =>
+					s.anchors.map((a) => ({ ...a, source: 'allen-unger-colonial' }))
+				)
+			};
+		})
+	);
+}
+
 /** The DANS edition's Commodities table (CC0). */
 const COMMODITIES_URL = 'https://ssh.datastations.nl/api/access/datafile/183974?format=original';
 

@@ -139,6 +139,30 @@ export const CONTEXT: Record<
 		context:
 			'The yearly premium on gold in Argentina for 1885–1898, when its paper peso floated: what makes a paper peso’s rate out of a gold one’s.'
 	},
+	'allen-unger-colonial': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Colonial pounds of account in grams of silver: McCusker’s rates of exchange on London, at sterling’s silver, for New York, Pennsylvania, Virginia, New Jersey, Maryland, North and South Carolina and Georgia, with gaps where his tables have none. Delaware’s is Pennsylvania’s (D). A market rate, not a coin’s standard.'
+	},
+	'bullock-1900': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'New England’s exchange on London: 133 in 1702, 150 in 1713, 550 in 1740 and 1100 in 1749–50 per £100 sterling, as the old-tenor paper fell; Massachusetts’s redemption of 1749; and New Hampshire’s old tenor in 1760 and 1763.'
+	},
+	'chalmers-1893': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Robert Morris’s ratings of the Spanish dollar in each state at Independence (1782): 6s in New England and Virginia, 7s 6d in Pennsylvania, New Jersey, Delaware and Maryland, 8s in New York and North Carolina, 5s in Georgia, 32s 6d in South Carolina’s paper.'
+	},
+	'wiki-colonial-pounds': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The pine-tree shilling, 22.5% lighter than sterling; Connecticut’s lawful money of 1755 and Rhode Island’s of 1763, which replaced old tenor.'
+	},
 	'allen-unger': {
 		group: 'fx',
 		tier: 'B',

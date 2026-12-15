@@ -1426,6 +1426,20 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   conquered by the Ottomans in 1517): 3.43 g of gold at the ducat's 99.47% (3.40 g at the florin's 98.6%), C from 1425;
   D for 1407–1424, as Wikipedia has the Mamluks minting gold again only in 1425–26. Still open: the Mamluk dinar and
   dirham before 1407 (1250–1406), and assays of the ashrafi (Bacharach, "The Dinar Versus the Ducat", IJMES 4, 1973).
+- 2026-12-14: three colonial pounds of account added from Allen–Unger's Currencies table (McCusker's rates on London,
+  at sterling's silver; Virginia after 1775 from Carr and Walsh), C: New York (`X-USN`, 1683–1783), Pennsylvania
+  (`X-USP`, 1683–1790) and Virginia (`X-USV`, 1691–1790). Massachusetts's series is not used (29.8 g of silver in 1649
+  would put its pound at nearly four to sterling).
+- 2026-12-14: all thirteen colonies' pounds now in. From Allen–Unger (McCusker), C: New Jersey (`X-USJ`), Maryland's hard
+  pound (`X-USY`), North Carolina (`X-USO`), South Carolina (`X-USS`) and Georgia (`X-USG`, four years only), with gaps
+  where the table has none. Delaware (`X-USE`) at Pennsylvania's rate, D (both rated the dollar at 7s 6d). New England
+  from Bullock (1900, pp. 39, 41, 254): 133 to £100 sterling in 1702, 150 in 1713, 550 in 1740, 1100 in 1749–50; lawful
+  money at 6s to the dollar (133⅓) from 1750 in Massachusetts (`X-USM`; pine-tree shillings 22.5% under sterling from
+  1652), 1755 in Connecticut (`X-USC`) and 1763 in Rhode Island (`X-USR`) (Wikipedia); Connecticut and Rhode Island
+  follow the New England rates to 1740, D. New Hampshire (`X-USH`) has only 1760, 1763 (Bullock) and 1775 on (Morris).
+  Each pound has a display-only link to the US dollar at Robert Morris's 1782 rating (Chalmers 1893, p. 18). Still
+  open: McCusker's own tables for New England, Delaware and Georgia (the loan of his Handbook had lapsed), which would
+  fill 1703–1749 and New Hampshire's 1709–1759 and 1764–1774; South Carolina's 4s 8d rating after the war.
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:
   0.0228 g of silver a bean (derived). The user chose this over Seeger's other figures: Simpson's undated 80–100 to the

@@ -380,6 +380,24 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251222094036id_/https://en.wikipedia.org/wiki/Grivna',
 		html: true
 	},
+	'enwiki-massachusetts-pound': {
+		citation: 'Wikipedia, “Massachusetts pound” (Internet Archive copy, 2025-12-28)',
+		url: 'https://en.wikipedia.org/wiki/Massachusetts_pound',
+		text: 'https://web.archive.org/web/20251228164715id_/https://en.wikipedia.org/wiki/Massachusetts_pound',
+		html: true
+	},
+	'enwiki-connecticut-pound': {
+		citation: 'Wikipedia, “Connecticut pound” (Internet Archive copy, 2026-01-02)',
+		url: 'https://en.wikipedia.org/wiki/Connecticut_pound',
+		text: 'https://web.archive.org/web/20260102001945id_/https://en.wikipedia.org/wiki/Connecticut_pound',
+		html: true
+	},
+	'enwiki-rhode-island-pound': {
+		citation: 'Wikipedia, “Rhode Island pound” (Internet Archive copy, 2026-01-04)',
+		url: 'https://en.wikipedia.org/wiki/Rhode_Island_pound',
+		text: 'https://web.archive.org/web/20260104091057id_/https://en.wikipedia.org/wiki/Rhode_Island_pound',
+		html: true
+	},
 	'enwiki-mamluk-sultanate': {
 		citation: 'Wikipedia, “Mamluk Sultanate” (Internet Archive copy, 2026-01-04)',
 		url: 'https://en.wikipedia.org/wiki/Mamluk_Sultanate',
@@ -1448,6 +1466,21 @@ export const BOOKS = {
 		url: 'https://doi.org/10.2307/980902',
 		file: '.cache/books/media-of-exchange-new-spain.pdf',
 		offset: -167
+	},
+	'bullock-1900': {
+		citation:
+			'Bullock, C. J. (1900). Essays on the Monetary History of the United States. New York: Macmillan',
+		url: 'https://archive.org/details/essaysonmonetary00bulluoft',
+		file: '.cache/books/bullock-1900.pdf',
+		offset: 16,
+		// The scan's text splits the figure; p. 39 prints "1100".
+		fixes: [['at  11 00,', 'at  1100,']]
+	},
+	'chalmers-1893': {
+		citation: 'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO',
+		url: 'https://archive.org/details/historyofcurrenc00chaluoft',
+		file: '.cache/books/chalmers-1893.pdf',
+		offset: 12
 	},
 	'fragner-1987': {
 		citation:

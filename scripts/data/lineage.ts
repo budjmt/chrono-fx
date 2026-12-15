@@ -432,6 +432,19 @@ const ECB = {
 };
 
 type L = Omit<LineageLink, 'from' | 'to' | 'date' | 'ratio' | 'tier'>;
+/** Robert Morris's ratings of the dollar in each state, 1782 (Chalmers 1893, p. 18, note). */
+const MORRIS_1782 = OFFICIAL(
+	'colonial pounds → USD',
+	book('chalmers-1893', 18, [
+		'of the Spanish dollar in the several United States at the date of their Independence',
+		'New York and Carolina',
+		'Virgina and the four Eastern States',
+		'South Carolina (paper)',
+		'All other States'
+	]),
+	18
+);
+
 const link = (
 	from: string,
 	to: string,
@@ -1091,6 +1104,32 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Peter’s reform kept the ruble of 100 kopeks and struck it as a coin of about 28 g (“То есть вес счётного рубля (28 г) был уравнен с весом европейского талера”); wire kopeks went on circulating beside the new coins until 1717. The app converts the Muscovite ruble by its silver, not through this link (R-024).'
 	}),
+	// R-024: the thirteen colonies' pounds, by the shillings each rated the Spanish dollar at
+	// Independence (Robert Morris, 15 January 1782, quoted by Chalmers). Shown, not used to convert:
+	// each pound converts by its own silver, and the ratings are of 1782, not 1793.
+	...(
+		[
+			['X-USM', 6, '6s'],
+			['X-USC', 6, '6s'],
+			['X-USR', 6, '6s'],
+			['X-USH', 6, '6s'],
+			['X-USV', 6, '6s'],
+			['X-USN', 8, '8s'],
+			['X-USO', 8, '8s'],
+			['X-USP', 7.5, '7s 6d'],
+			['X-USJ', 7.5, '7s 6d'],
+			['X-USE', 7.5, '7s 6d'],
+			['X-USY', 7.5, '7s 6d'],
+			['X-USG', 5, '5s'],
+			['X-USS', 32.5, '32s 6d in South Carolina’s paper']
+		] as const
+	).map(([id, shillings, rating]) =>
+		link(id, 'USD', '1793', shillings / 20, 'C', {
+			...MORRIS_1782,
+			informational: true,
+			note: `The Spanish dollar passed for ${rating} at Independence (Robert Morris, 15 January 1782, quoted by Chalmers); the US dollar replaced the states’ pounds in the 1790s. The pound converts by its own silver, not through this link.`
+		})
+	),
 	link('X-PLO', 'X-RUE', '1842', 1 / 0.15, 'B', {
 		...WIKI('Polish złoty', '2026-11-30'),
 		note: 'The rouble became Congress Poland’s only legal tender in 1842, at the złoty’s value since 1815: “pegged the złoty at 15 kopecks (0.15 Imperial roubles, or almost 2.7 g fine silver)”. Złoty coins stayed legal until 1890.'

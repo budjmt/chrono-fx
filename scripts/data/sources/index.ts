@@ -360,6 +360,68 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'bullock-1900': {
+		id: 'bullock-1900',
+		name: 'Bullock, Essays on the Monetary History of the United States (New England’s exchange on London, 1702–1763)',
+		url: 'https://archive.org/details/essaysonmonetary00bulluoft',
+		license: 'Public domain (1900)',
+		ref: {
+			type: 'book',
+			author: 'Bullock, C. J.',
+			date: '1900',
+			title: 'Essays on the Monetary History of the United States',
+			publisher: 'Macmillan',
+			detail: 'pp. 39, 41 and 254',
+			url: 'https://archive.org/details/essaysonmonetary00bulluoft',
+			retrieved: '2026-12-14'
+		}
+	},
+	'chalmers-1893': {
+		id: 'chalmers-1893',
+		name: 'Chalmers, A History of Currency in the British Colonies (the Spanish dollar’s rating in each of the thirteen states, from Robert Morris, 1782)',
+		url: 'https://archive.org/details/historyofcurrenc00chaluoft',
+		license: 'Public domain (1893)',
+		ref: {
+			type: 'book',
+			author: 'Chalmers, R.',
+			date: '1893',
+			title: 'A History of Currency in the British Colonies',
+			publisher: 'HMSO',
+			detail: 'pp. 9, 12 and 18',
+			url: 'https://archive.org/details/historyofcurrenc00chaluoft',
+			retrieved: '2026-12-14'
+		}
+	},
+	'wiki-colonial-pounds': {
+		id: 'wiki-colonial-pounds',
+		name: 'Wikipedia — Massachusetts, Connecticut and Rhode Island pounds (the pine-tree shilling, and lawful money of 1755 and 1763)',
+		url: 'https://en.wikipedia.org/wiki/Massachusetts_pound',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'encyclopedia',
+			title: 'Massachusetts pound; Connecticut pound; Rhode Island pound',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Massachusetts_pound',
+			retrieved: '2026-12-14'
+		}
+	},
+	'allen-unger-colonial': {
+		id: 'allen-unger-colonial',
+		name: 'Allen–Unger Global Commodity Prices database: nine colonial pounds in silver (from McCusker)',
+		url: 'https://doi.org/10.17026/dans-zsu-xavf',
+		license: 'CC0 1.0',
+		ref: {
+			type: 'dataset',
+			author: 'Allen, R. C., & Unger, R. W.',
+			date: '2026',
+			title: 'Allen–Unger Global Commodity Prices database',
+			detail:
+				'Currencies: New York, Pennsylvania, Virginia, New Jersey, Maryland Hard, North Carolina, South Carolina and Georgia Pounds (grams of silver), from McCusker, Money and Exchange in Europe and America, 1600–1775; Version 2',
+			publisher: 'DANS Data Station Social Sciences and Humanities',
+			url: 'https://doi.org/10.17026/dans-zsu-xavf',
+			retrieved: '2026-12-14'
+		}
+	},
 	'allen-unger-wheat': {
 		id: 'allen-unger-wheat',
 		name: 'Allen–Unger Global Commodity Prices database (DANS edition): wheat in Southern England, from Thorold Rogers',

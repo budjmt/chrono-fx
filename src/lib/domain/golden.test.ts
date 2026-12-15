@@ -1826,6 +1826,30 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(gold(-270)) * OZ, 7.2 * 0.45, 1e-5);
 	});
 
+	it('values New England’s pounds by their exchange on London (R-024)', () => {
+		const OZ = 31.1034768;
+		const S = 111.3581;
+		const silver = (id: string, y: number) => run(1, id, y, 'XAG', y, 'cti');
+		near(amount(silver('X-USM', 1690)) * OZ, (S * 3) / 4, 1e-3);
+		near(amount(silver('X-USM', 1740)) * OZ, S / 5.5, 1e-3);
+		near(amount(silver('X-USM', 1760)) * OZ, (S * 3) / 4, 1e-3);
+		expect(silver('X-USM', 1725)).toMatchObject({ tier: 'E' });
+		near(amount(silver('X-USR', 1762)) * OZ, ((S * 3) / 4) * (3 / 80), 1e-3);
+		expect(silver('X-USR', 1762)).toMatchObject({ tier: 'D' });
+		near(amount(silver('X-USH', 1763)) * OZ, S / 25, 1e-3);
+		near(amount(silver('X-USE', 1750)) * OZ, amount(silver('X-USP', 1750)) * OZ, 1e-6);
+		expect(silver('X-USE', 1750)).toMatchObject({ tier: 'D' });
+	});
+
+	it('values three colonial pounds by McCusker’s rates on London (R-024)', () => {
+		const OZ = 31.1034768;
+		const silver = (id: string, y: number) => run(1, id, y, 'XAG', y, 'cti');
+		near(amount(silver('X-USN', 1733)) * OZ, 67.50495665, 1e-4);
+		near(amount(silver('X-USP', 1736)) * OZ, 67.21166937, 1e-4);
+		near(amount(silver('X-USV', 1767)) * OZ, 88.75153663, 1e-4);
+		expect(silver('X-USN', 1733)).toMatchObject({ tier: 'C' });
+	});
+
 	it('values wampum at eight white beads to the stuiver (R-024)', () => {
 		const OZ = 31.1034768;
 		near(amount(run(1, 'X-USW', 1650, 'XAG', 1650, 'cti')) * OZ, 9.8 / 160, 1e-5);
