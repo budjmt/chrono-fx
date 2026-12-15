@@ -268,7 +268,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Prices of wheat in Roman Egypt from papyri, 1–700 CE, in grams of silver a hectolitre (from Rathbone and von Reden’s tables), accompanying Harper’s “People, plagues, and prices in the Roman world” (Journal of Economic History, 2016). Grouped here by quarter-century; for 1–24 CE, before the sheet has a price, Harper’s average of 8.1 drachmai an artaba for the years to about 165 (rated D). Egypt stands for the empire. Its prices of gold in talents, 305–388 (from Bagnall’s Currency and Inflation), give the denarius after 301, when it was a unit of account: a talent of 6,000 drachmas is 1,500 denarii, and gold is taken at 12 to 14.4 times silver.'
+			'Prices of wheat in Roman Egypt from papyri, 1–700 CE, in grams of silver a hectolitre (from Rathbone and von Reden’s tables), accompanying Harper’s “People, plagues, and prices in the Roman world” (Journal of Economic History, 2016). Grouped here by quarter-century; for 1–24 CE, before the sheet has a price, Harper’s average of 8.1 drachmai an artaba for the years to about 165 (rated D). Egypt stands for the empire. From 375 its prices are in gold, artabas a solidus, which Harper states in silver at 14.4 to 1; here they are in gold again, so they join the caliphs’ dinar prices after 674. Its prices of gold in talents, 305–388 (from Bagnall’s Currency and Inflation), give the denarius after 301, when it was a unit of account: a talent of 6,000 drachmas is 1,500 denarii, and gold is taken at 12 to 14.4 times silver.'
 	},
 	'pipe-rolls-henry-ii': {
 		group: 'fx',

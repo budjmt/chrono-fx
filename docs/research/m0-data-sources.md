@@ -1427,6 +1427,14 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Harper's solidus-era wheat restated in gold; 675–698 joined (2026-12-15, R-088):** E for the joined years.
+  Harper's sheet "4" (prices from 370 to 650, artabas a solidus) is headed
+  "Silver_grams_per_hectoliter_(all_use_4.51_gram_solidus_and_14.4:1_exchange_rate)": his silver figures there are
+  gold prices at his own ratio. His quarter-century groups from 375 (all from that sheet) are now stated in gold
+  (hub XAU), multiplying hectolitres an ounce by 14.4, which undoes his conversion and adds nothing. 650–674 then
+  joins Ashtor's dinar prices from 699 (both gold, one region, Egypt), so 675–698 is joined (E). Before 650 silver
+  money still converts, through the app's price of gold in silver; after 650 that price ends, so in 651–674 gold
+  money (the solidus) now reaches wheat and silver money (the hexagram, the Arab-Sasanian dirham) no longer does.
 - **Wheat in England, 1177–1185, from the Pipe Rolls (2026-12-15, R-088):** D. The Pipe Roll Society's editions of
   Henry II's rolls (vols 26–30 and 34, 1905–1913, public domain; archive.org's text) record the Crown's purchases of
   wheat by the seam, most of it sent to Ireland. The wheat-only purchases with their sums: 1176–77, 500 seams for

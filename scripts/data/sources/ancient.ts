@@ -2094,12 +2094,39 @@ export async function harperWheat(): Promise<AncientAnchor[]> {
 	const sheets = readSheets(await cached('harper-2016-egypt-prices.xlsx', HARPER_URL), 40);
 	const sheet = sheets.find((s) => s[0]?.B === 'Silver_grams_per_hectoliter');
 	if (!sheet) throw new Error('Harper: no sheet of silver grams per hectolitre');
+	// His solidus-era sheet states its conversion in its header: undone, its groups are in gold.
+	if (!sheets.some((s) => s[0]?.F === HARPER_SOLIDUS_HEADER))
+		throw new Error('Harper: the solidus sheet no longer states its conversion');
 	return quarterCenturies(
 		sheet.slice(1).map((r) => [Number(r.A), Number(r.B)]),
 		(g) =>
 			`Wheat in Roman Egypt, ${g.from}–${g.to} CE: the median of ${g.n === 1 ? 'one price' : `${g.n} prices`}, ${g.median.toFixed(1)} g of silver a hectolitre${g.n > 1 ? ` (from ${g.lo.toFixed(1)} to ${g.hi.toFixed(1)} g)` : ''}, from Harper’s database. Egypt’s prices stand for the empire’s.`
+	).map((a) =>
+		a.year - a.span < HARPER_SOLIDUS_FROM
+			? a
+			: {
+					...a,
+					value: a.value * HARPER_GOLD_SILVER,
+					...(a.low !== undefined && a.high !== undefined
+						? { low: a.low * HARPER_GOLD_SILVER, high: a.high * HARPER_GOLD_SILVER }
+						: {}),
+					note: `${a.note} His prices of these years are in gold, artabas a solidus, which he states in silver at a solidus of 4.51 g and gold at 14.4 times silver; undone, here in gold (derived), so they join the caliphs’ dinar prices.`,
+					hub: 'XAU'
+				}
 	);
 }
+/**
+ * Harper's prices from 370 are in gold (his sheet "4", artabas a solidus), converted to silver at
+ * the ratio its header gives; groups from 375 hold only those, and are stated in gold again
+ * (R-088, 2026-12-15), so that 650–674 joins Ashtor's dinar prices from 699 in one region, Egypt,
+ * and the groups stay joined to each other (625–649 has no price). Silver has a price in gold in
+ * the app to 650, so silver money buys wheat as before to then; after 650, gold money (the solidus)
+ * does and silver (the hexagram, the Arab-Sasanian dirham) no longer does.
+ */
+const HARPER_SOLIDUS_HEADER =
+	'Silver_grams_per_hectoliter_(all_use_4.51_gram_solidus_and_14.4:1_exchange_rate)';
+const HARPER_SOLIDUS_FROM = 375;
+const HARPER_GOLD_SILVER = 14.4;
 
 /**
  * Wheat in Roman Egypt, 1–24 CE, before Harper's sheet has a price: his average for the stable

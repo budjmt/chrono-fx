@@ -1371,10 +1371,10 @@ describe('golden: the solidus (M5)', () => {
 		const r = run(1, 'X-XRS', 900, 'X-XWT', 900, 'cti');
 		near(amount(r), (12 * 17.084) / 100, 1e-4);
 		expect(r.ok && r.tier).toBe('C');
-		// After Michael VII's crisis, joined in gold to the hyperpyron's 1170 (E); and the gold-coin
-		// points are never joined to Egypt's silver ones before 699 (675–698 has no value).
+		// After Michael VII's crisis, joined in gold to the hyperpyron's 1170 (E); and Egypt's 650–674
+		// (Harper's gold prices, in gold) is joined to Ashtor's 699 (E).
 		expect(run(1, 'X-XRS', 1075, 'X-XWT', 1075, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		expect(run(1, 'X-XRS', 690, 'X-XWT', 690, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XRS', 690, 'X-XWT', 690, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		// The coin's later debasement carries through: the same 12 modioi in a coin of less gold.
 		const d = run(1, 'X-XRS', 900, 'USD', 2020, 'wheat');
 		expect(d.ok && d.tier).toBe('C');
@@ -2559,6 +2559,27 @@ describe('golden: wheat before Rogers, 1236–1259, from Clark (M5)', () => {
 	});
 });
 
+describe('golden: Harper’s solidus-era wheat, in gold (M5, R-088)', () => {
+	it('undoes his 14.4:1 conversion from 375, so gold buys wheat to 698', () => {
+		const anchors = history.fx['X-XWT']!.anchors!;
+		expect(anchors.find((a) => a.year === 662)!.hub).toBe('XAU');
+		expect(anchors.find((a) => a.year === 387)!.hub).toBe('XAU');
+		expect(anchors.find((a) => a.year === 337)?.hub).toBeUndefined();
+		// 625–649 has no price of its own and is joined between 600–624 and 650–674 (E).
+		expect(run(1, 'X-XRS', 637, 'X-XWT', 637, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		const r = anchors.find((a) => a.year === 662)!;
+		// 12.4 g of silver a hectolitre at 14.4:1, in gold.
+		near(31.1034768 / r.value, 12.4 / 14.4, 0.02);
+		for (const y of [400, 500, 600]) {
+			expect(run(1, 'X-XRS', y, 'X-XWT', y, 'cti').ok).toBe(true);
+			expect(run(1, 'XAG', y, 'X-XWT', y, 'cti').ok).toBe(true);
+		}
+		// After 650 silver has no price in gold: gold money buys wheat, silver no longer does.
+		expect(run(1, 'X-XRS', 660, 'X-XWT', 660, 'cti').ok).toBe(true);
+		expect(run(1, 'XAG', 660, 'X-XWT', 660, 'cti').ok).toBe(false);
+	});
+});
+
 describe('golden: wheat in England from the Pipe Rolls, 1177–1185 (M5, R-088)', () => {
 	it('prices 1177 at the median of three purchases, 14.4 pence a seam (D)', () => {
 		// £29 19s 1d for 500 seams; a seam of 8 Winchester bushels, 1.3506 g of silver a penny.
@@ -2581,10 +2602,10 @@ describe('golden: wheat in Umayyad Egypt, from Ashtor (M5, R-088)', () => {
 		expect(point.high! / point.low!).toBeLessThan(3.8);
 	});
 
-	it('covers the rest of the eighth century at 1/10 dinar, and nothing in 675–698', () => {
+	it('covers the rest of the eighth century at 1/10 dinar, and joins 675–698 to Harper in gold', () => {
 		near(amount(run(1, 'X-XAD', 770, 'X-XWT', 770, 'cti')), 3.88, 0.1);
 		expect(run(1, 'X-XAD', 799, 'X-XWT', 799, 'cti').ok).toBe(true);
-		expect(run(1, 'XAG', 690, 'X-XWT', 690, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XRS', 690, 'X-XWT', 690, 'cti').ok).toBe(true);
 	});
 });
 
