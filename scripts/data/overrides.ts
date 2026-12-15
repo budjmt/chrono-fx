@@ -4182,6 +4182,31 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			crop: 'left',
 			alt: 'Persian silver siglos (shekel), 5.43 g, struck at Sardis, about 420–375 BCE'
+		},
+		{
+			file: 'Seleucia sul tigri, orodes I, tetradracma, 90-77 ac ca.JPG',
+			shape: 'coin',
+			alt: 'Silver tetradrachm of Orodes I of Parthia, struck at Seleucia on the Tigris, 90–77 BCE (Altes Museum, Berlin)'
+		},
+		{
+			file: 'Silver tetradrachm of Antiochos II, Seleukeia on the Tigris (Mesopotamia), 255-246 BC - Sackler Museum - Harvard University - PXL 20250722 152535384.jpg',
+			shape: 'coin',
+			alt: 'Silver tetradrachm of Antiochos II, struck at Seleucia on the Tigris, 255–246 BCE (Harvard Art Museums)'
+		},
+		{
+			file: 'Duck-shaped weight mentioning the name of the priest Mashallim-Marduk, Kassite, from Babylon. Ancient Orient Museum.jpg',
+			shape: 'object',
+			alt: 'Duck-shaped stone weight naming the priest Mashallim-Marduk, Babylon, Kassite period, 1300–1200 BCE (Istanbul)'
+		},
+		{
+			file: 'Code of Hammurabi.jpg',
+			shape: 'object',
+			alt: 'The Code of Hammurabi, about 1754 BCE, whose laws set fees and fines in shekels of silver (Louvre)'
+		},
+		{
+			file: 'Weight Shulgi Louvre AO22187.jpg',
+			shape: 'object',
+			alt: 'Half-mina weight verified under Shulgi of Ur for the temple of Nanna, about 2094–2047 BCE (Louvre)'
 		}
 	],
 	// The first Danish paper money, in courant.
@@ -5247,6 +5272,21 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Cacao en mercado.jpg',
 			shape: 'object',
 			alt: 'Cacao beans in a market in Mexico City'
+		},
+		{
+			file: 'Bodl Arch.Selden.A.1 roll113D frame50.jpg',
+			shape: 'object',
+			alt: 'Cacao in the tribute of Xoconochco, Codex Mendoza, folio 47r, about 1541 (Bodleian Library)'
+		},
+		{
+			file: 'Bodl Arch.Selden.A.1 roll113D frame51.jpg',
+			shape: 'object',
+			alt: 'Tribute of Quauhtochco, including 20 loads of cacao a year, Codex Mendoza, folio 48r, about 1541 (Bodleian Library)'
+		},
+		{
+			file: 'Cacao - Fig 1. Aztec glyph or pictograph for 80 bales of cacao.png',
+			shape: 'object',
+			alt: 'Aztec glyph for 80 bales of cacao, each pennant standing for 20 (drawing, 1923)'
 		}
 	],
 	ZMW: [
@@ -5797,6 +5837,30 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Coin of Shah Ismail I, minted in Tabriz.jpg',
 			shape: 'coin',
 			alt: 'Gold ašrafī of Ismail I, Tabriz, 1519/20 (AH 926)'
+		}
+	],
+	'X-EGA': [
+		{
+			file: 'Gold ashrafi LACMA M.2002.1.438 (2 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold ashrafi struck in Egypt, 1450–1500 (Los Angeles County Museum of Art)'
+		},
+		{
+			file: 'Gold ashrafi LACMA M.2002.1.438 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold ashrafi struck in Egypt, 1450–1500, other side (Los Angeles County Museum of Art)'
+		},
+		{
+			file: 'Barsbay gold ashrafi 1422 1438.jpg',
+			shape: 'coin',
+			alt: 'Gold ashrafi of al-Ashraf Barsbay, 1422–1438 (British Museum)'
+		}
+	],
+	'X-ATT': [
+		{
+			file: 'AUSTRIA-HUNGARY MARIA THERESA 1780 -THALER a - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Reverse of a thaler dated 1780: every one struck since has carried that date'
 		}
 	]
 };

@@ -96,8 +96,18 @@ describe('choosePictures', () => {
 		// X-XBS's is a Babylonian duck weight (CURRENCY_IMAGES); it has no issuer, so no flag.
 		const p = choosePictures([{ ...cur('X-XBS', 'XX'), issuers: [] }], names, [], new Map());
 		expect(p.get('X-XBS')?.primary).toMatchObject({ kind: 'object', round: false });
-		// Its GALLERY_IMAGES follow it: coins struck later, never in its place.
-		expect(p.get('X-XBS')?.all.map((x) => x.kind)).toEqual(['object', 'coin', 'coin']);
+		// Its GALLERY_IMAGES follow it, never in its place: coins struck later, then weights and the
+		// Code of Hammurabi.
+		expect(p.get('X-XBS')?.all.map((x) => x.kind)).toEqual([
+			'object',
+			'coin',
+			'coin',
+			'coin',
+			'coin',
+			'object',
+			'object',
+			'object'
+		]);
 	});
 
 	it('shows a period flag only when no other currency shows the same flag', () => {
