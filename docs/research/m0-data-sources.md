@@ -1446,8 +1446,9 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   - 195–187 BCE, bronze at 60 to 1 (Table 8.1): P.Köln V 217 (market 180), BGU VII 1532 (155, 180): median 26.7 g.
     Both papyri have an alternative date about 17 years earlier, under a 2-to-1 tariff that would give an
     impossible 80–90 silver drachmas; von Reden's dates are used.
-  - 118, 100? and 99 BCE, bronze at 600 to 1 (300 as the low end): P.Grenf. I 22 (1,200), SB XVI 12675 (1,080),
-    P.Tebt. I 117 (1,680): 17.8, 16.0, 24.9 g.
+  - 118, 112, 100? and 99 BCE, bronze at 600 to 1 (300 as the low end): P.Grenf. I 22 (1,200), P.Tebt. V 1151
+    (formerly P.Tebt. I 112, 1,200, found 2026-12-15 under its new number), SB XVI 12675 (1,080), P.Tebt. I 117
+    (1,680): 17.8, 17.8, 16.0, 24.9 g.
 
   Left out: P.Hib. I 100 (no grain named; its other side is barley), BGU VII 1536 (a harvest, grain not named),
   P.Lond. VII 2002 and P.Cair.Zen. IV 59699 (sums ambiguous), P.Petr. III 47 (dated only to the century), UPZ I 149

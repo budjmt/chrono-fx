@@ -2567,6 +2567,8 @@ describe('golden: wheat in Ptolemaic Egypt, 271–99 BCE, from the papyri (R-088
 		near(amount(run(1, 'XAG', -190, 'X-XWT', -190, 'cti')), 31.1034768 / G(3), 1e-4);
 		// 118 BCE (-117): 1,200 bronze dr. at 600 to 1.
 		near(amount(run(1, 'XAG', -117, 'X-XWT', -117, 'cti')), 31.1034768 / G(2), 1e-4);
+		// 112 BCE (-111): 1,200, P.Tebt. V 1151.
+		near(amount(run(1, 'XAG', -111, 'X-XWT', -111, 'cti')), 31.1034768 / G(2), 1e-4);
 		// 99 BCE (-98): 1,680.
 		near(amount(run(1, 'XAG', -98, 'X-XWT', -98, 'cti')), 31.1034768 / G(2.8), 1e-4);
 	});

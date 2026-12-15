@@ -4957,8 +4957,8 @@ const demosthenesWheat = (): AncientAnchor => ({
  * Left out: her rows whose papyrus does not name wheat (P.Hib. I 100, whose other side is barley;
  * BGU VII 1536), or whose sum is ambiguous (P.Lond. VII 2002, P.Cair.Zen. IV 59699), or that are
  * dated only to a century (P.Petr. III 47), fall at a change of tariff (SB VI 9420), have two
- * possible dates 33 years apart (P.Tebt. I 120, 121), or were not found (SB V 7617, P.Tebt. I 112,
- * Botti). D: single payments, some not market sales, and the bronze tariff is a model.
+ * possible dates 33 years apart (P.Tebt. I 120, 121), or were not found (SB V 7617, whose
+ * Databank text, P.Mil. II 27, has no such line; Botti, demotic). D: single payments, some not market sales, and the bronze tariff is a model.
  */
 const PTOLEMAIC_DRACHMA_G = 3.56;
 const PTOLEMAIC_ARTABA_HL = 0.4;
@@ -5062,6 +5062,18 @@ const PTOLEMAIC_WHEAT: [number, number, number, Payment[]][] = [
 				(30 * 6000) / 150 / 600,
 				'P.Grenf. I 22 (the Thebaid, 118 BCE): 30 talents of bronze from the price of 150 artabas of grain (sitos), 1,200 bronze drachmas an artaba, which von Reden counts as wheat',
 				doc('ddbdp-p-grenf-1-22', ['ἑκατὸν πεντήκον', 'ἐκ δραχμῶν τάλαντα λ'])
+			]
+		]
+	],
+	[
+		112,
+		0,
+		600,
+		[
+			[
+				1200 / 600,
+				'P.Tebt. V 1151, formerly P.Tebt. I 112 (Kerkeosiris, 112 BCE): a local office’s “price of 10 artabas of wheat at 1,200” bronze drachmas',
+				doc('ddbdp-p-tebt-5-1151', 'τιμῆς πυροῦ ἀρταβῶν ι ἀνὰ Ασ')
 			]
 		]
 	],

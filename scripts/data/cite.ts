@@ -149,6 +149,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/3/3767.xml',
 		html: true
 	},
+	'ddbdp-p-tebt-5-1151': {
+		citation:
+			'P.Tebt. V 1151, formerly P.Tebt. I 112 (Kerkeosiris, from March 112 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
+		url: 'https://papyri.info/ddbdp/p.tebt;5;1151',
+		text: 'https://raw.githubusercontent.com/papyri/idp.data/master/DDbDP/3/3748.xml',
+		html: true
+	},
 	'ddbdp-p-tebt-1-117': {
 		citation:
 			'P.Tebt. I 117 (Kerkeosiris?, from April 99 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',

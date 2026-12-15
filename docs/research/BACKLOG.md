@@ -2641,10 +2641,12 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
 - **Question:** (1) A wheat price in English or other western European silver for the 1170s–1200s, which would join
   Clark's 1208 directly (none found in an open source). (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
   and Miletos 1073, which R-050 left unconverted until their documents are checked: are they sound? (3) An open
-  source of Egyptian wheat prices for 186–119 BCE and 98 BCE – 1 CE; the papyri behind von Reden's Table A8.6 that
-  were not found in the Databank's files (SB V 7617, 158 BCE; P.Tebt. I 112, 112 BCE; Botti, Test. Dem. 4, 111 BCE)
-  or were left out for their dates (SB VI 9420, about 129 BCE, at the change of tariff; P.Tebt. I 120 and 121,
-  97/64 and 94/61 BCE); and a 4th-century BCE Egyptian price to replace the Athens–Egypt join. Bransbourg (ISAW Papers 3, 2012): "We have no hint regarding grain prices at
+  source of Egyptian wheat prices for 186–119 BCE and 98 BCE – 1 CE; SB V 7617 (158 BCE: the Databank's text,
+  P.Mil. II 27, has no line 98 or wheat price; which edition does von Reden cite?), Botti, Test. Dem. 4 (111 BCE,
+  demotic, not in the Databank), and the papyri left out for their dates (SB VI 9420, about 129 BCE, at the change
+  of tariff; P.Tebt. I 120 and 121, 97/64 and 94/61 BCE); and a normal 4th-century BCE Egyptian price to replace the
+  Athens–Egypt join (the _Oeconomica_'s ten drachmae "a measure" under Cleomenes, 1352b, is a famine price in an
+  unknown measure: not used). Bransbourg (ISAW Papers 3, 2012): "We have no hint regarding grain prices at
   Rome during that period except for the subsidized Gracchan scheme." The newer compilations, Rathbone, "Mediterranean
   and Near Eastern Grain Prices c. 300 to 31 BC" (in Baker and Jursa, eds., 2014) and Rathbone and von Reden,
   "Mediterranean grain prices in classical antiquity" (in van der Spek et al., eds., 2015), were the newer
