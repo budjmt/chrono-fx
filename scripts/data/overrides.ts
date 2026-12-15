@@ -6320,6 +6320,28 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: 'Silver groat with the lion of Louis of Nevers, Count of Flanders, 1322–1346'
 		}
+	],
+	'X-BEB': [
+		{
+			file: "Monnaie - Pays-Bas, Brabant, Philippe II d'Espagne, 1-2 daldre philippe - btv1b113419606 (1 of 2).jpg",
+			shape: 'coin',
+			alt: 'Silver half philipsdaalder of Philip II, Brabant, 1563'
+		},
+		{
+			file: 'Monnaie - Pays-Bas, Brabant, Charles Quint, réal - btv1b113419339 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold real of Charles V, Brabant, 1506–1555'
+		},
+		{
+			file: 'Monnaie - Pays-Bas, Brabant, Philippe III le Bon, gros - btv1b11341891h (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver groat of Philip the Good, Brabant, 1430–1467'
+		},
+		{
+			file: 'Monnaie - Pays-Bas, Brabant, Jeanne de Brabant, gros - btv1b11341862q (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver groat of Joanna, Duchess of Brabant, 1384–1389'
+		}
 	]
 };
 

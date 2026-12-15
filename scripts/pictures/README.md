@@ -243,7 +243,9 @@ catalogue site's numbers, and a Danish 2 marks with a "©AD" mark. Not found: Ma
 1600s and 1700s, a Catalan coin of the 1500s, a Milanese coin of the 1200s, and a Viennese coin
 of the 1400s. The Flemish pound has groats and double groats of the counts of Flanders from Louis of
 Nevers (1322–1346) to Charles the Bold (1467–1477), from the BnF, the Portable Antiquities Scheme and a
-Flickr photographer; Numisantica's photographs (a dealer) were not used.
+Flickr photographer; Numisantica's photographs (a dealer) were not used. The Brabant groot has the BnF's coins
+of Brabant: groats of Joanna (1384–1389) and Philip the Good, Charles V's gold real and Philip II's
+half philipsdaalder of 1563.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
