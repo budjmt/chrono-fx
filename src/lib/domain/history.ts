@@ -71,7 +71,8 @@ export function anchorAt(s: AnnualSeries, year: Year): SeriesPoint | undefined {
 	const [a, b] = [list[i - 1]!, list[i]!];
 	// From the edges of their spans: a span already stands for the years it covers.
 	const [lo, hi] = [a.year + a.span, b.year - b.span];
-	if (s.reach === undefined || hi - lo > s.reach || a.hub !== b.hub) return undefined;
+	if (s.reach === undefined || hi - lo > s.reach || a.hub !== b.hub || a.alone || b.alone)
+		return undefined;
 	const t = (year - lo) / (hi - lo);
 	const mid = (x: number, y: number) => Math.exp(Math.log(x) * (1 - t) + Math.log(y) * t);
 	const range =

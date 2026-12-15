@@ -840,6 +840,24 @@ export const CONTEXT: Record<
 		context:
 			'The copper deben: the Old and Middle Kingdoms’ of about 28 g from about 2700 BCE, at the New Kingdom’s ratio carried back (E); the New Kingdom’s, about 91 g (90–95 g), 1550–1070 BCE, valued in silver at about 100 of copper to 1 of silver, and 60 to 1 towards the end of the 20th Dynasty (Haring 2009): an average of values in texts, so rated D.'
 	},
+	'weszeli-2010': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Wheat in Babylonia about 964 BCE: on a boundary stone, the goods paid for two fields are each valued in silver, wheat at 4 and 3 shekels a kurru. Valuations in a land sale rather than market prices, and the date is uncertain by about five years, so rated D. It covers its own years only.'
+	},
+	'dubberstein-1938': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Emmer in Babylonia in 571 BCE: one sale of 138 qa for 2 shekels of silver, from Dubberstein’s survey of later Babylonian prices. Emmer is a hulled grain, so this stands in for wheat, rated E, and covers that year only.'
+	},
+	'hallock-1969': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Persepolis, 509–494 BCE: tarmu grain (perhaps wheat) was exchanged one for one with barley and at 7½ BAR a sheep; at the Treasury’s later 3 shekels a sheep that is 0.4 shekel a BAR of about 10 litres. Derived through sheep, so rated E; it covers those years only.'
+	},
 	'cameron-1948': {
 		group: 'fx',
 		tier: 'E',

@@ -1307,6 +1307,53 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://escholarship.org/uc/item/6rn017r8'
 		}
 	},
+	'weszeli-2010': {
+		id: 'weszeli-2010',
+		name: 'Weszeli (2010), a boundary stone of Nabû-mukīn-apli (wheat valued in silver, about 964 BCE)',
+		url: 'https://shs.cairn.info/revue-d-assyriologie-2010-1-page-99',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Weszeli, M.',
+			date: '2010',
+			title: 'A new boundary stone of the reign of Nabû-mukīn-apli (978–943 BC)',
+			container: 'Revue d’Assyriologie et d’archéologie orientale',
+			volume: '104',
+			url: 'https://shs.cairn.info/revue-d-assyriologie-2010-1-page-99'
+		}
+	},
+	'dubberstein-1938': {
+		id: 'dubberstein-1938',
+		name: 'Dubberstein (1938), comparative prices in later Babylonia, 625–400 BCE (emmer, 571 BCE)',
+		url: 'https://archive.org/details/IA41548403_0074',
+		license:
+			'No licence stated (1938 reprint of a 1934 dissertation); figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Dubberstein, W. H.',
+			date: '1938',
+			title: 'Comparative prices in later Babylonia (625–400 B.C.)',
+			container: 'American Journal of Semitic Languages and Literatures',
+			volume: '56',
+			url: 'https://archive.org/details/IA41548403_0074'
+		}
+	},
+	'hallock-1969': {
+		id: 'hallock-1969',
+		name: 'Hallock (1969), Persepolis Fortification Tablets (grain valued against sheep, 509–494 BCE)',
+		url: 'https://isac.uchicago.edu/research/publications/oip/oip-92-persepolis-fortification-tablets',
+		license:
+			'© 1969 University of Chicago; free PDF from ISAC; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Hallock, R. T.',
+			date: '1969',
+			title: 'Persepolis Fortification Tablets',
+			detail: 'Oriental Institute Publications 92, pp. 5, 17',
+			publisher: 'University of Chicago Press',
+			url: 'https://isac.uchicago.edu/research/publications/oip/oip-92-persepolis-fortification-tablets'
+		}
+	},
 	'cameron-1948': {
 		id: 'cameron-1948',
 		name: 'Cameron (1948), Persepolis Treasury Tablets (workmen’s wages in silver under Xerxes)',

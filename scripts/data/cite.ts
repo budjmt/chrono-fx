@@ -86,6 +86,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// GOV.UK's page now (2019 on) and the Internet Archive's copies of it from 2014 (2005–2014) and
 	// January 2019 (2012–2019).
 	// Cripps, "The Structure of Prices in the Neo-Sumerian Economy (I)", CDLJ 2017:2 (CC BY 4.0).
+	'dubberstein-1938': {
+		citation:
+			'Dubberstein, W. H. (1938). Comparative prices in later Babylonia (625–400 B.C.). American Journal of Semitic Languages and Literatures, 56(1), 20–43 (Chicago dissertation, 1934), archive.org text',
+		url: 'https://archive.org/details/IA41548403_0074',
+		text: 'https://archive.org/download/IA41548403_0074/IA41548403_0074_djvu.txt'
+	},
 	'pipe-roll-26': {
 		citation:
 			'The Great Roll of the Pipe for the Twenty-third Year of the Reign of King Henry the Second, A.D. 1176–1177 (Pipe Roll Society, vol. 26, 1905; public domain), archive.org text',
@@ -1542,6 +1548,13 @@ export const BOOKS = {
 		url: 'https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oip104_text.pdf',
 		file: '.cache/books/gelb-1991.pdf',
 		offset: 18
+	},
+	'hallock-1969': {
+		citation:
+			'Hallock, R. T. (1969). Persepolis Fortification Tablets (Oriental Institute Publications 92). Chicago: University of Chicago Press',
+		url: 'https://isac.uchicago.edu/research/publications/oip/oip-92-persepolis-fortification-tablets',
+		file: '.cache/books/hallock-1969.pdf',
+		offset: 10
 	},
 	'cameron-1948': {
 		citation:

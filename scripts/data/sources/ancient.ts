@@ -2666,6 +2666,8 @@ export interface AncientAnchor {
 	note: string;
 	/** Quoted in this, not the series' hub (SeriesAnchor.hub): Byzantine prices, in the coin. */
 	hub?: string;
+	/** Never joined to its neighbours (SeriesAnchor.alone). */
+	alone?: true;
 }
 
 export interface AncientSeries {
@@ -3828,7 +3830,10 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			reach: REACH,
 			anchors: [
 				egyptWheat(),
+				weszeliWheat(),
 				solonGrain(),
+				nbkEmmer(),
+				persepolisTarmu(),
 				athensWheat(),
 				demosthenesWheat(),
 				...ptolemaicWheat(),
@@ -5153,6 +5158,104 @@ const solonGrain = (): AncientAnchor => ({
 	tier: 'E',
 	source: 'perrin-solon',
 	note: `Grain in Athens in Solon’s time, early 6th century BCE: a medimnos valued at a drachma for sacrifices, as Plutarch reports six centuries later; ${MEDIMNOS_LITRES} litres a drachma at the classical medimnos (derived), stated in silver at the drachma’s 4.31 g. A valuation, not a price; the grain is not named; the drachma was then a weight of silver, before Athens struck coins. ${SOLON_GRAIN_CITES.map(citeText).join(' ')}`
+});
+/**
+ * Wheat and emmer in Babylonia and Persia between Solon and the Attic Stelai: standalone points,
+ * each covering only its own years (the user's decision of 2026-12-15; no joins across regions).
+ * The kurru is taken at 180 litres and the qa at a litre (Jursa 2015); the shekel at 8.4 g.
+ */
+const KURRU_HL = 1.8;
+const BABYLON_SHEKEL_G = 8.4;
+const KURRU_CITE = book(
+	'jursa-2015',
+	361,
+	'the Sipparean (and partly Urukean) standard salary in kind of one kurru (180 liters) of dates or barley'
+);
+const shekelsPerHl = (shekels: number, hl: number) =>
+	TROY_OUNCE / ((shekels * BABYLON_SHEKEL_G) / hl);
+/**
+ * About 964 BCE (Nabû-mukīn-apli's 16th year, ±5): a boundary stone lists the goods paid for two
+ * fields, each valued in silver: wheat at 4 shekels a kurru (I 27) and 3 (V 9). D: valuations in a
+ * land sale, not market prices; the kurru of the 10th century is taken at the later 180 litres.
+ */
+const WESZELI_WHEAT_CITES = [
+	read(
+		'Weszeli, M. (2010). A new boundary stone of the reign of Nabû-mukīn-apli (978–943 BC). Revue d’Assyriologie, 104, 99–130 (lines I 27 and V 9; III 9 for the date), read on Cairn',
+		'https://shs.cairn.info/revue-d-assyriologie-2010-1-page-99',
+		[
+			'5 kurru of wheat for 20 (shekels) of silver,',
+			'1 (kurru) of wheat for 3 (shekels) of silver,',
+			'16th regnal year of Nabû-mukīn-apli'
+		]
+	),
+	KURRU_CITE
+];
+const weszeliWheat = (): AncientAnchor => ({
+	year: -963,
+	span: 5,
+	value: shekelsPerHl(3.5, KURRU_HL),
+	low: shekelsPerHl(4, KURRU_HL),
+	high: shekelsPerHl(3, KURRU_HL),
+	tier: 'D',
+	alone: true,
+	source: 'weszeli-2010',
+	note: `Wheat in Babylonia, about 964 BCE (Nabû-mukīn-apli’s 16th year, uncertain by about 5 years): valued at 4 and 3 shekels of silver a kurru among the goods paid for two fields, ${((3.5 * BABYLON_SHEKEL_G) / KURRU_HL).toFixed(1)} g a hectolitre between them (derived, at 180 litres a kurru and 8.4 g a shekel). Valuations in a land sale, not market prices; barley in the same lists is 2 and 2.23 shekels. ${WESZELI_WHEAT_CITES.map(citeText).join(' ')}`
+});
+/**
+ * Emmer in Babylonia, autumn 571 BCE (Nebuchadnezzar II's 34th year, month 7): "138 qa spelt grain
+ * for 2 shekels", Strassmaier, Nbk. 270, as Dubberstein lists it. E: one sale, and emmer (a hulled
+ * grain, "spelt" in his translation) rather than wheat.
+ */
+const NBK_EMMER_CITES = [
+	doc('dubberstein-1938', 'spelt grain for 2 shekels'),
+	read(
+		'Strassmaier, J. N. (1889). Inschriften von Nabuchodonosor, König von Babylon, no. 270 (dated Nbk. 34/VII), archive.org',
+		'https://archive.org/details/inschriften-von-nabuchodonosor-konig-von-babylon-von-den-thontafeln-des-britischen-museums',
+		'270. Nbk. 34.7.0.'
+	),
+	KURRU_CITE
+];
+const nbkEmmer = (): AncientAnchor => ({
+	year: -570,
+	span: 0,
+	value: shekelsPerHl(2, 1.38),
+	tier: 'E',
+	alone: true,
+	source: 'dubberstein-1938',
+	note: `Emmer in Babylonia, 571 BCE (Nebuchadnezzar II’s 34th year): 138 qa for 2 shekels, ${((2 * BABYLON_SHEKEL_G) / 1.38).toFixed(1)} g of silver a hectolitre (derived, at a litre a qa and 8.4 g a shekel). One sale, and emmer, a hulled grain, rather than wheat. ${NBK_EMMER_CITES.map(citeText).join(' ')}`
+});
+/**
+ * Tarmu grain ("wheat?") at Persepolis, 509–494 BCE: exchanged 1:1 with barley and 7½ BAR to a sheep
+ * (Fortification texts); at the Treasury's 3 shekels a sheep, 0.4 shekel a BAR of 10 qa, and Hallock's
+ * normal barley value of 0.3 shekel gives the range's other end. E: values derived through sheep at
+ * a later rate, and the grain is only perhaps wheat.
+ */
+const PERSEPOLIS_TARMU_CITES = [
+	book(
+		'hallock-1969',
+		17,
+		'barley with tarmu grain at 1:1 (PF 276); tarmu with sheep at 7½: 1 (PF 376)'
+	),
+	book(
+		'hallock-1969',
+		17,
+		'In the period of the treasury texts one sheep was valued at three shekels of silver'
+	),
+	book('hallock-1969', 17, 'we may arrive at .3 shekel as the normal value of one BAR of barley'),
+	book('hallock-1969', 5, 'when tarmu (wheat?) or various fruits replace barley as rations'),
+	book('hallock-1969', 1, 'in the years 509-494 B'),
+	KURRU_CITE
+];
+const persepolisTarmu = (): AncientAnchor => ({
+	year: -500.5,
+	span: 7.5,
+	value: shekelsPerHl(0.4, 0.1),
+	low: shekelsPerHl(0.4, 0.1),
+	high: shekelsPerHl(0.3, 0.1),
+	tier: 'E',
+	alone: true,
+	source: 'hallock-1969',
+	note: `Tarmu grain (perhaps wheat) at Persepolis, 509–494 BCE: 7½ BAR to a sheep and equal to barley; at the Treasury’s 3 shekels a sheep, 0.4 shekel a BAR (10 qa, about 10 litres), ${((0.4 * BABYLON_SHEKEL_G) / 0.1).toFixed(1)} g of silver a hectolitre (derived, at 8.4 g a shekel), down to ${((0.3 * BABYLON_SHEKEL_G) / 0.1).toFixed(1)} g at Hallock’s normal barley value. Derived through sheep at the Treasury’s later rate. ${PERSEPOLIS_TARMU_CITES.map(citeText).join(' ')}`
 });
 /**
  * Wheat in Athens, about 340–330 BCE: in a dearth, when wheat "reached sixteen drachmae", importers
@@ -9882,6 +9985,15 @@ export const ANCIENT_CITES = [
 	})),
 	...SOLON_GRAIN_CITES.map((cite) => ({
 		label: 'ANCIENT X-XWT about 594 BCE (Athens, Solon)',
+		cite
+	})),
+	...WESZELI_WHEAT_CITES.map((cite) => ({
+		label: 'ANCIENT X-XWT about 964 BCE (Babylonia)',
+		cite
+	})),
+	...NBK_EMMER_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 571 BCE (Babylonia, emmer)', cite })),
+	...PERSEPOLIS_TARMU_CITES.map((cite) => ({
+		label: 'ANCIENT X-XWT 509–494 BCE (Persepolis)',
 		cite
 	})),
 	...PTOLEMAIC_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 271–99 BCE (Egypt)', cite })),

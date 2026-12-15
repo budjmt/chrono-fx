@@ -2703,7 +2703,31 @@ describe('golden: grain in Athens under Solon, from Plutarch (R-088)', () => {
 		const r = run(1, 'XAG', -593, 'X-XWT', -593, 'cti');
 		near(amount(r), (31.1034768 / 4.31) * 0.5184, 1e-4);
 		expect(r).toMatchObject({ tier: 'E' });
-		expect(run(1, 'XAG', -500, 'X-XWT', -500, 'cti').ok).toBe(false);
+		expect(run(1, 'XAG', -540, 'X-XWT', -540, 'cti').ok).toBe(false);
+	});
+});
+
+describe('golden: wheat and emmer in Babylonia and Persia, standing alone (R-088)', () => {
+	const hl = (shekels: number, litres: number) => 31.1034768 / ((shekels * 8.4) / (litres / 100));
+	it('values wheat about 964 BCE at 3–4 shekels a kurru of 180 litres, D', () => {
+		const r = run(1, 'XAG', -963, 'X-XWT', -963, 'cti');
+		near(amount(r), hl(3.5, 180), 1e-4);
+		expect(r).toMatchObject({ tier: 'D' });
+		expect(run(1, 'XAG', -957, 'X-XWT', -957, 'cti').ok).toBe(false);
+	});
+	it('prices emmer in 571 BCE at 138 qa for 2 shekels, E', () => {
+		const r = run(1, 'XAG', -570, 'X-XWT', -570, 'cti');
+		near(amount(r), hl(2, 138), 1e-4);
+		expect(r).toMatchObject({ tier: 'E' });
+	});
+	it('values Persepolis tarmu, 509–494 BCE, at 0.4 shekel a BAR, E', () => {
+		const r = run(1, 'XAG', -500, 'X-XWT', -500, 'cti');
+		near(amount(r), hl(0.4, 10), 1e-4);
+		expect(r).toMatchObject({ tier: 'E' });
+	});
+	it('joins none of them to their neighbours', () => {
+		for (const y of [-940, -569, -560, -530, -492, -450])
+			expect(run(1, 'XAG', y, 'X-XWT', y, 'cti').ok).toBe(false);
 	});
 });
 

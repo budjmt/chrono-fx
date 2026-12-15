@@ -1538,6 +1538,22 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   (bread), PSI VIII 968 and P.Oxy. IV 784 (no clear price; Augustan bronze), and those listed under R-088's
   question (3).
 
+- **Wheat and emmer in Babylonia and Persia, standing alone (2026-12-15, R-088):** the user chose to add the direct
+  prices found in the BCE gaps as standalone points, each covering only its own years, with no joins across regions.
+  Anchors gain `alone: true` (types.ts `SeriesAnchor.alone`), which `anchorAt` never joins to a neighbour. The kurru
+  is 180 litres and the qa a litre (Jursa 2015, p. 361: "one kurru (180 liters)"); the shekel 8.4 g. Thureau-Dangin's
+  smaller qa (0.8421 l), which Dubberstein cites, is not used.
+  - About 964 BCE (±5): wheat valued at 4 shekels a kurru (I 27, "5 kurru of wheat for 20 (shekels) of silver") and 3
+    (V 9) among the goods paid for two fields on a boundary stone of Nabû-mukīn-apli's 16th year (Weszeli, _Revue
+    d'Assyriologie_ 104, 2010, read on Cairn), 16.3 g of silver a hectolitre (14.0–18.7), D: valuations in a land
+    sale, and the 10th-century kurru taken at the later 180 litres. Barley in the same lists is 2 and 2.23 shekels.
+  - 571 BCE: emmer, "138 qa spelt grain for 2 shekels" (Dubberstein 1938, n. 30, citing Strassmaier, _Nbk._ 270,
+    dated Nebuchadnezzar's 34th year, month 7), 12.2 g a hectolitre, E: one sale, and a hulled grain.
+  - 509–494 BCE: tarmu grain ("wheat?") at Persepolis, 1:1 with barley (PF 276) and 7½ BAR to a sheep (PF 376); at the
+    Treasury's 3 shekels a sheep, 0.4 shekel a BAR of 10 qa, 33.6 g a hectolitre, down to 25.2 g at Hallock's normal
+    barley value of 0.3 shekel (Hallock 1969, pp. 5, 17), E: derived through sheep at a later rate.
+  - Not used: 2 Kings 7:1, 16 ("a measure of fine flour for a shekel", Samaria, 9th century BCE): a story, and flour.
+
 - **Wheat in Athens, about 335 BCE (2026-12-14, R-088):** Demosthenes, _Against Phormio_ 39, in A. T. Murray's
   translation (1936) as the Perseus Digital Library gives it (CC BY-SA, canonical-greekLit): "when grain earlier
   advanced in price and reached sixteen drachmae, we imported more than ten thousand medimni of wheat, and measured it

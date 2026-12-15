@@ -2678,8 +2678,8 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
-- **Gap:** `X-XWT` gives no result for 1071–1072, 1601–1551 BCE, 1069–615 BCE and 573–416 BCE (Solon's grain,
-  614–574 BCE, E, stands alone).
+- **Gap:** `X-XWT` gives no result for 1071–1072, 1601–1551 BCE, 1069–615 BCE and 573–416 BCE, apart from
+  standalone points (Solon's grain, 614–574 BCE; wheat about 969–959 BCE; emmer 571 BCE; Persepolis 509–494 BCE).
 - **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
   years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval
   grain market prints only figures; the user chose to cite the prices as facts. The file's values equal Allen–Unger's
@@ -2735,8 +2735,10 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   _Keilinschriftliche Bibliothek_ IV, _Babylonische Verträge_ and Kohler–Peiser, _Aus dem babylonischen Rechtsleben_
   (wheat, GIG.BA, only as quantities). Not available openly: Jursa, _Aspects of the Economic History of Babylonia_
   (2010; the Semantic Scholar PDF is its front matter); Dandamayev, "Wages and prices in Babylonia" (_AoF_ 15, 1988);
-  Radner, "Money in the Neo-Assyrian Empire" (1999). The user has not yet decided whether to add the two points or to
-  bridge with Babylon's barley.
+  Radner, "Money in the Neo-Assyrian Empire" (1999). Also found: tarmu grain ("wheat?") at Persepolis, 509–494 BCE
+  (Hallock, OIP 92, p. 17). **Done 2026-12-15 (Claude Code, the user's decision):** the boundary stone (D), the emmer
+  and the Persepolis tarmu (E) added as standalone points (`alone`), covering their own years, not joined across
+  regions; 2 Kings 7 not used. Jursa 2010 or Dandamayev 1988 could give more Babylonian points.
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.
 
 ## Ideas (post-v1)

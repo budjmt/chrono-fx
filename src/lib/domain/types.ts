@@ -407,6 +407,11 @@ export interface SeriesAnchor {
 	 * never joined.
 	 */
 	hub?: CurrencyId;
+	/**
+	 * A point that stands alone: it covers its own span but is never joined to its neighbours (a
+	 * price from another region than the points either side, e.g. Babylonia between Athenian ones).
+	 */
+	alone?: true;
 }
 
 /** Annual values starting at `start`; `null` marks a gap. */
