@@ -6419,6 +6419,87 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: 'Silver 2 daler of Eric XIV, 1561, and a daler (National Museum of Finland)'
 		}
+	],
+	'X-XAD': [
+		{
+			file: 'Abbasids Baghdad Iraq 1244.JPG',
+			shape: 'coin',
+			alt: 'Gold dinar of the Abbasids, Baghdad, 1244 (British Museum)'
+		},
+		{
+			file: 'Dinar of Al-Qahir 321H.jpg',
+			shape: 'coin',
+			alt: 'Gold dinar of al-Qahir, AH 321 (933)'
+		},
+		{
+			file: 'Dinar LACMA M.2006.143.9 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold dinar struck in Egypt, AH 248 (862) (Los Angeles County Museum of Art)'
+		},
+		{
+			file: "Abbasid Dinar - al-Ma'mun - 208 AH (823 AD).jpg",
+			shape: 'coin',
+			alt: "Gold dinar of al-Ma'mun, AH 208 (823)"
+		},
+		{
+			file: 'Abbasid Dinar - Al Mahdi - 167 AH (783 AD).jpg',
+			shape: 'coin',
+			alt: 'Gold dinar of al-Mahdi, AH 167 (783)'
+		},
+		{
+			file: 'Abbasids Baghdad Iraq 765.jpg',
+			shape: 'coin',
+			alt: 'Gold dinar of the Abbasids, Baghdad, 765 (British Museum)'
+		}
+	],
+	'X-XAH': [
+		{
+			file: 'Dirham of al Al-Mustakfi 334h.jpg',
+			shape: 'coin',
+			alt: 'Silver dirham of al-Mustakfi, AH 334 (945)'
+		},
+		{
+			file: 'M66 Abbassides AlMuqtakir MWI248 1ar (11586903983).jpg',
+			shape: 'coin',
+			alt: 'Silver dirham of al-Muqtadir, Shiraz, AH 304 (917)'
+		},
+		{
+			file: 'M10 Abassides AH190 (8011579793).jpg',
+			shape: 'coin',
+			alt: "Silver dirham of Harun al-Rashid's reign, Tashkent, AH 190 (805)"
+		},
+		{
+			file: 'Dirham of Harun al-Rashid, Madinat al-Salam, 170AH.jpg',
+			shape: 'coin',
+			alt: 'Silver dirham of Harun al-Rashid, Madinat al-Salam (Baghdad), AH 170 (786)'
+		},
+		{
+			file: 'Abbasid silver dirham in the name of abu Muslim struck at Marv in AH 132 (749-50), The David Collection, Copenhagen (36241672762).jpg',
+			shape: 'coin',
+			alt: 'Silver dirham in the name of Abu Muslim, Marv, AH 132 (750) (David Collection)'
+		}
+	],
+	'X-EGM': [
+		{
+			file: 'Gold dinar of an-Nasir Faraj.jpg',
+			shape: 'coin',
+			alt: 'Gold dinar of the Mamluk sultan an-Nasir Faraj, Cairo, 1405 (American Numismatic Society)'
+		},
+		{
+			file: 'Dinar LACMA M.2006.143.8 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Mamluk gold dinar, Egypt, 1361–1363 (Los Angeles County Museum of Art)'
+		},
+		{
+			file: 'Dinar LACMA M.2006.143.10 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Mamluk gold dinar, Egypt, AH 662 (1263) (Los Angeles County Museum of Art)'
+		},
+		{
+			file: 'Silver Dirham LACMA M.2002.1.427 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Ayyubid silver dirham, Syria, later 1100s (Los Angeles County Museum of Art)'
+		}
 	]
 };
 
