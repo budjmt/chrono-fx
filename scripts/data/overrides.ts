@@ -4256,6 +4256,21 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-THS': [
 		{
+			file: 'Rama IV era Pod Duang.jpg',
+			shape: 'object',
+			alt: 'Pod duang, reign of Rama IV (1851–1868), the last before minted coins'
+		},
+		{
+			file: 'Rama III era Pod Duang.jpg',
+			shape: 'object',
+			alt: 'Pod duang, reign of Rama III (1824–1851)'
+		},
+		{
+			file: 'Rama I era Pod Duang.jpg',
+			shape: 'object',
+			alt: 'Pod duang, reign of Rama I (1782–1809), the first of Bangkok'
+		},
+		{
 			file: 'Narai era Pod Duang.jpg',
 			shape: 'object',
 			alt: 'Pod duang, 1 baht, reign of King Narai (1656–1688)'

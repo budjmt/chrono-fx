@@ -329,7 +329,9 @@ Current currencies whose infobox pictures left a century out (2026-12-15): Cape 
 Banco Nacional Ultramarino's 10 centavos of 1914; the lempira a 10-centavo coin of 1956 (BnF); the
 Mauritian rupee its 10-rupee note of 1930 (British Museum, CC BY-SA 4.0) and 10-rupee coin of 1971.
 Nothing was found for the Cuban peso in the 2000s or the Gibraltar pound in the 1700s (Gibraltar used
-Spanish money then); Cape Verde's 1989 notes on Commons are copied from a collector's site (D15).
+Spanish money then); Cape Verde's 1989 notes on Commons are copied from a collector's site (D15). The Siamese tical
+adds pod duang of Rama I, Rama III and Rama IV (Tanakorn Srichaisuphakit, CC BY-SA 4.0), from the same
+series as its Rama II, Narai and Maha Chakkraphat pictures.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
