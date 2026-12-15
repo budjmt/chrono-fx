@@ -6540,6 +6540,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: 'Silver gadhaiya paisa in the Indo-Sasanian style, 1100s'
 		}
+	],
+	'X-BMC': [
+		{
+			file: 'Bermuda Penny 1793 - George III.jpg',
+			shape: 'coin',
+			alt: 'Copper penny of Bermuda, 1793'
+		}
 	]
 };
 
