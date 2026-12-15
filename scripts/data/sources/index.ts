@@ -1725,6 +1725,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://pure.royalholloway.ac.uk/ws/portalfiles/portal/56341214/Pakkanen-2023-author-final-version.pdf'
 		}
 	},
+	'jursa-2010': {
+		id: 'jursa-2010',
+		name: 'Jursa et al. (2010), the economic history of Babylonia in the first millennium BC (barley prices, 617–487 BCE)',
+		url: 'https://keibi.uni-tuebingen.de/Record/KEI00122053',
+		license: '© the authors; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Jursa, M., et al.',
+			date: '2010',
+			title: 'Aspects of the Economic History of Babylonia in the First Millennium BC',
+			detail: 'AOAT 377, pp. 443–447 (barley prices)',
+			publisher: 'Ugarit-Verlag',
+			url: 'https://keibi.uni-tuebingen.de/Record/KEI00122053'
+		}
+	},
 	'jursa-2015': {
 		id: 'jursa-2015',
 		name: 'Jursa (2015), labor in Babylonia in the first millennium BC (wages and rations in silver)',

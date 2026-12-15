@@ -1591,6 +1591,16 @@ export const BOOKS = {
 		file: '.cache/books/cameron-1948.pdf',
 		offset: 18
 	},
+	// Jursa et al., Aspects of the Economic History of Babylonia in the First Millennium BC (AOAT 377,
+	// Ugarit-Verlag, 2010), read from a copy in the user's cache. The scan has two printed pages to a
+	// PDF page (pp. 442–443 are PDF p. 230), which no single offset describes, so quotes are looked
+	// for anywhere in it.
+	'jursa-2010': {
+		citation:
+			'Jursa, M., et al. (2010). Aspects of the Economic History of Babylonia in the First Millennium BC (AOAT 377). Münster: Ugarit-Verlag',
+		url: 'https://keibi.uni-tuebingen.de/Record/KEI00122053',
+		file: '.cache/books/jursa-2010.pdf'
+	},
 	'jursa-2015': {
 		citation:
 			'Jursa, M. (2015). Labor in Babylonia in the first millennium BC. In P. Steinkeller and M. Hudson (Eds.), Labor in the Ancient World (pp. 345–396). Dresden: ISLET',

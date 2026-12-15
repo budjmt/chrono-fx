@@ -2016,11 +2016,132 @@ export function barleyNorm(): AncientAnchor[] {
 		at(-2099, -2003, 'D', 'under Ur III, 2100–2004 BCE'),
 		at(
 			-2002,
-			-582,
+			-617,
 			'E',
-			'2003–583 BCE, before Babylon’s recorded prices, at Ur III’s norm, as the law codes’ shekel-or-gur keeps it'
+			'2003–618 BCE, before Babylon’s recorded prices, at Ur III’s norm, as the law codes’ shekel-or-gur keeps it'
 		)
 	];
+}
+/** Grams of silver a hectolitre at `shekels` a kurru (180 litres) of 8.33 g, as the dataset's. */
+const kurruGrams = (shekels: number) => (shekels * 8.33) / 1.8;
+/**
+ * Barley in Babylonia, 617–487 BCE: Jursa's table of dated prices (2010, pp. 443–447), in shekels a
+ * kurru. Each year's median is a point, C, as the dataset's own years before 385 BCE are; where the
+ * dataset has the year (582 and 566 BCE) its value stands. A year is the BCE year in which the
+ * regnal year began: Nabopolassar's 1st in 625, Nebuchadnezzar II's in 604, Amēl-Marduk's in 561,
+ * Neriglissar's in 559, Nabonidus's in 555, Cyrus's (in Babylon) in 538, Cambyses's in 529 and
+ * Darius I's in 521. Rows without a year are left out, as is BIN 1, 174, which Jursa leaves out.
+ * Page 446's columns are out of line in the print: its prices are worked from amount and price.
+ */
+const JURSA_BARLEY: [bce: number, shekelsPerKurru: number[]][] = [
+	[617, [2.5]],
+	[606, [1.86]],
+	[605, [1]],
+	[604, [2.58, 2.5]],
+	[601, [2.7]],
+	[593, [3.3]],
+	[585, [2, 1.9, 1.2]],
+	[584, [1.25]],
+	[583, [1.5, 1, 3.7]],
+	[582, [3]],
+	[577, [0.6, 1.1, 0.875]],
+	[574, [2.3]],
+	[573, [1.3]],
+	[571, [0.4]],
+	[570, [0.4]],
+	[568, [0.5, 0.9, 1]],
+	[567, [0.8]],
+	[566, [1]],
+	[562, [0.5, 0.4]],
+	[561, [1.2, 1]],
+	[560, [2]],
+	[559, [1.5]],
+	[558, [1]],
+	[556, [1.1]],
+	[554, [0.75]],
+	[553, [1]],
+	[552, [0.8, 0.8]],
+	[551, [0.8, 0.9]],
+	[550, [1.4]],
+	[549, [0.9, 1.1, 1]],
+	[548, [0.83, 0.7]],
+	[546, [1, 2]],
+	[544, [1.25]],
+	[543, [1.45]],
+	[541, [1]],
+	[539, [1.3]],
+	[537, [2.5]],
+	[529, [3, 3.6]],
+	[527, [2.5, 1.5, 2.5, 2.5]],
+	[526, [1.1]],
+	[524, [0.83]],
+	[521, [2]],
+	[518, [10, 4.3, 4]],
+	[517, [10]],
+	[515, [6]],
+	[508, [5.5]],
+	[503, [7.5]],
+	[502, [9.67, 10, 10.3, 10]],
+	[501, [7.5]],
+	[499, [6.4]],
+	[497, [2.5, 2.5, 1.1, 3, 4.3]],
+	[492, [4]],
+	[487, [3]]
+];
+const JURSA_BARLEY_CITES = [
+	book('jursa-2010', 443, '4.8.2.1. Barley prices'),
+	book('jursa-2010', 443, 'from 9 Npl to 35 Dar are included')
+];
+function jursaBarley(datasetYears: Set<Year>): AncientAnchor[] {
+	return JURSA_BARLEY.filter(([bce]) => !datasetYears.has(1 - bce)).map(([bce, prices]) => {
+		const sorted = [...prices].sort((a, b) => a - b);
+		const mid = sorted.length / 2;
+		const median =
+			sorted.length % 2 ? sorted[Math.floor(mid)]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+		const range =
+			sorted.length > 1 ? ` (${sorted[0]}–${sorted.at(-1)} shekels, ${sorted.length} prices)` : '';
+		return {
+			year: 1 - bce,
+			span: 0,
+			value: perOunce(kurruGrams(median)),
+			low: perOunce(kurruGrams(sorted.at(-1)!)),
+			high: perOunce(kurruGrams(sorted[0]!)),
+			tier: 'C',
+			source: 'jursa-2010',
+			note: `Barley in Babylonia, ${bce} BCE: ${median} shekels of silver a kurru${range}, ${kurruGrams(median).toFixed(1)} g a hectolitre (derived, at 180 litres a kurru and 8.33 g a shekel), from Jursa’s table of dated prices. ${JURSA_BARLEY_CITES.map(citeText).join(' ')}`
+		};
+	});
+}
+/**
+ * About 964 BCE (Nabû-mukīn-apli's 16th year, ±5): the boundary stone that values wheat (see
+ * `weszeliWheat`) values barley at 2.23 shekels a kurru (I 26) and 2 (V 7). D: valuations in a land
+ * sale. It stands within the Ur III convention, which it replaces for those years.
+ */
+const WESZELI_BARLEY_CITES = [
+	read(
+		'Weszeli, M. (2010). A new boundary stone of the reign of Nabû-mukīn-apli (978–943 BC). Revue d’Assyriologie, 104, 99–130 (lines I 26 and V 7, and the commentary on the fields), read on Cairn',
+		'https://shs.cairn.info/revue-d-assyriologie-2010-1-page-99',
+		[
+			'44 (kurru) of barley, per sūtu 6 qa, for 98 (shekels) of silver,',
+			'23 (kurru) of barley, per sūtu 6 qa, for 46 (shekels) of silver,',
+			'barley: 180 l (1 kurru) for 2.23 shekels (I 26) vs. 180 l (1 kurru) for 2 shekels (V 7)'
+		]
+	)
+];
+const weszeliBarley = (): AncientAnchor => ({
+	year: -963,
+	span: 5,
+	value: perOunce(kurruGrams(2.115)),
+	low: perOunce(kurruGrams(2.23)),
+	high: perOunce(kurruGrams(2)),
+	tier: 'D',
+	source: 'weszeli-2010',
+	note: `Barley in Babylonia, about 964 BCE (Nabû-mukīn-apli’s 16th year, uncertain by about 5 years): valued at 2.23 and 2 shekels of silver a kurru among the goods paid for two fields, ${kurruGrams(2.115).toFixed(1)} g a hectolitre between them (derived, at 180 litres a kurru and 8.33 g a shekel). Valuations in a land sale, not market prices. ${WESZELI_BARLEY_CITES.map(citeText).join(' ')}`
+});
+/** Babylon's barley with a price of its own: the dataset's years, then Jursa's where it has none. */
+export async function babylonBarleyAll(): Promise<AncientAnchor[]> {
+	const data = await babylonBarley();
+	return [...jursaBarley(new Set(data.map((a) => a.year))), ...data];
 }
 export async function babylonBarley(): Promise<AncientAnchor[]> {
 	const rows = readSheets(await cached('babylon-prices.xlsx', BABYLON_URL), 1)[0]!;
@@ -2690,6 +2811,8 @@ export interface AncientAnchor {
 	hub?: string;
 	/** Never joined to its neighbours (SeriesAnchor.alone). */
 	alone?: true;
+	/** Joined only to neighbours of the same region (SeriesAnchor.region). */
+	region?: string;
 }
 
 export interface AncientSeries {
@@ -3966,6 +4089,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				solonGrain(),
 				nbkEmmer(),
 				persepolisTarmu(),
+				...(await babylonWheatFromBarley([nbkEmmer(), persepolisTarmu()])),
 				athensWheat(),
 				demosthenesWheat(),
 				...ptolemaicWheat(),
@@ -4026,7 +4150,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			id: 'X-XBL',
 			hub: 'XAG',
 			reach: REACH,
-			anchors: [...barleyNorm(), ...(await babylonBarley())]
+			anchors: [...barleyNorm(), weszeliBarley(), ...(await babylonBarleyAll())]
 		}
 	];
 }
@@ -5333,6 +5457,41 @@ const weszeliWheat = (): AncientAnchor => ({
 	source: 'weszeli-2010',
 	note: `Wheat in Babylonia, about 964 BCE (Nabû-mukīn-apli’s 16th year, uncertain by about 5 years): valued at 4 and 3 shekels of silver a kurru among the goods paid for two fields, ${((3.5 * BABYLON_SHEKEL_G) / KURRU_HL).toFixed(1)} g a hectolitre between them (derived, at 180 litres a kurru and 8.4 g a shekel). Valuations in a land sale, not market prices; barley in the same lists is 2 and 2.23 shekels. ${WESZELI_WHEAT_CITES.map(citeText).join(' ')}`
 });
+/**
+ * Wheat in Babylonia, 573–416 BCE, from barley (the user's decision of 2026-12-15): no wheat or emmer
+ * price survives for these years in any source that could be read (Jursa leaves emmer out; Vargyas
+ * 2001, which has it, could not be had), and Babylonia's prices are barley's. Each year with a
+ * barley price of its own (Jursa's, then the CC0 dataset's) gives wheat at 1.5 to 1.8 times it, the
+ * ratio of the two on the boundary stone of about 964 BCE: wheat 4 shekels a kurru beside barley
+ * 2.23 (I 26–27), and 3 beside 2 (V 7–9). E: a conversion, not a price. The points are region
+ * 'Babylonia', so they join one another but not Solon's Athens before them or the Attic prices
+ * after; years a direct price covers (571, and 509–494 BCE at Persepolis) keep it.
+ */
+const WHEAT_PER_BARLEY = { low: 1.5, mid: 1.65, high: 1.8 };
+const BARLEY_WHEAT_FROM: Year = -572;
+const BARLEY_WHEAT_TO: Year = -415;
+async function babylonWheatFromBarley(direct: AncientAnchor[]): Promise<AncientAnchor[]> {
+	const covered = (year: Year) => direct.some((d) => Math.abs(year - d.year) <= d.span);
+	return (await babylonBarleyAll())
+		.filter((b) => b.year >= BARLEY_WHEAT_FROM && b.year <= BARLEY_WHEAT_TO && !covered(b.year))
+		.map((b) => {
+			const grams = TROY_OUNCE / b.value;
+			const cheap = TROY_OUNCE / (b.high ?? b.value);
+			const dear = TROY_OUNCE / (b.low ?? b.value);
+			const wheat = grams * WHEAT_PER_BARLEY.mid;
+			return {
+				year: b.year,
+				span: 0,
+				value: perOunce(wheat),
+				low: perOunce(dear * WHEAT_PER_BARLEY.high),
+				high: perOunce(cheap * WHEAT_PER_BARLEY.low),
+				tier: 'E',
+				region: 'Babylonia',
+				source: b.source,
+				note: `Wheat in Babylonia, ${1 - b.year} BCE, from barley: ${wheat.toFixed(1)} g of silver a hectolitre, barley’s ${grams.toFixed(1)} g that year times 1.65 (1.5–1.8, the two grains’ ratio on a boundary stone of about 964 BCE; derived). No wheat price survives for these years. ${citeText(WESZELI_WHEAT_CITES[0]!)} ${citeText(WESZELI_BARLEY_CITES[0]!)} Barley: ${b.note}`
+			};
+		});
+}
 /**
  * Emmer in Babylonia, autumn 571 BCE (Nebuchadnezzar II's 34th year, month 7): "138 qa spelt grain
  * for 2 shekels", Strassmaier, Nbk. 270, as Dubberstein lists it. E: one sale, and emmer (a hulled
@@ -10129,6 +10288,11 @@ export const ANCIENT_CITES = [
 		cite
 	})),
 	...NBK_EMMER_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 571 BCE (Babylonia, emmer)', cite })),
+	...JURSA_BARLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 617–487 BCE (Jursa)', cite })),
+	...WESZELI_BARLEY_CITES.map((cite) => ({
+		label: 'ANCIENT X-XBL about 964 BCE (Babylonia)',
+		cite
+	})),
 	...PERSEPOLIS_TARMU_CITES.map((cite) => ({
 		label: 'ANCIENT X-XWT 509–494 BCE (Persepolis)',
 		cite

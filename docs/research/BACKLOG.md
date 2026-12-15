@@ -2686,8 +2686,8 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
-- **Gap:** `X-XWT` gives no result for 1071–1072, 1601–1551 BCE, 1069–615 BCE and 573–416 BCE, apart from
-  standalone points (Solon's grain, 614–574 BCE; wheat about 969–959 BCE; emmer 571 BCE; Persepolis 509–494 BCE).
+- **Gap:** `X-XWT` gives no result for 1071–1072, 1601–1551 BCE, 1069–615 BCE (apart from wheat about 969–959 BCE)
+  and 419–416 BCE. 573–416 BCE is wheat from Babylonia's barley (E) since 2026-12-15.
 - **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
   years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval
   grain market prints only figures; the user chose to cite the prices as facts. The file's values equal Allen–Unger's
@@ -2747,6 +2747,17 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   (Hallock, OIP 92, p. 17). **Done 2026-12-15 (Claude Code, the user's decision):** the boundary stone (D), the emmer
   and the Persepolis tarmu (E) added as standalone points (`alone`), covering their own years, not joined across
   regions; 2 Kings 7 not used. Jursa 2010 or Dandamayev 1988 could give more Babylonian points.
+  **Searched further 2026-12-15:** the rest of Weszeli's article (its comparisons with other boundary stones are
+  barley only, apart from emmer at 2 shekels a kurru on the same stone); Fales, "Prices in Neo-Assyrian sources"
+  (_SAAB_ 10, 1996, open: barley only); Pirngruber's dissertation (VU Amsterdam 2012, open: no wheat before the
+  Hellenistic period); Jursa 2010, from a copy in the user's cache (no wheat or emmer prices: "contrary to Vargyas
+  2001 we have not included emmer prices", n. 2472, p. 443); CDLI's transliteration dump (none of the
+  Neo-Babylonian emmer texts). Vargyas 2001 (_A History of Babylonian Prices in the First Millennium BC_ 1, HSAO 10),
+  which has the emmer prices, could not be had (OUTREACH.md). **Done 2026-12-15 (Claude Code, the user's
+  decision):** barley from Jursa's table, 617–487 BCE (C), and Weszeli's barley about 964 BCE (D), within the Ur
+  III convention, now 2003–618 BCE; wheat for 573–416 BCE taken as 1.5–1.8 times Babylonia's barley (E, region
+  `Babylonia`: joined among themselves, not to Solon or the Attic prices). Wheat still gives no result for
+  419–416 BCE, between the last barley price (420 BCE) and the Attic Stelai.
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.
 
 ## Ideas (post-v1)

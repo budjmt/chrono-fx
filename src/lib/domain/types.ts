@@ -410,8 +410,15 @@ export interface SeriesAnchor {
 	/**
 	 * A point that stands alone: it covers its own span but is never joined to its neighbours (a
 	 * price from another region than the points either side, e.g. Babylonia between Athenian ones).
+	 * It is no one's neighbour either: the points either side of it may still join.
 	 */
 	alone?: true;
+	/**
+	 * The region a run of points stands for, where it differs from the points around it: points
+	 * are joined only to neighbours of the same region (none counts as one region), so a run of
+	 * Babylonian prices joins up among itself but not to the Athenian ones either side.
+	 */
+	region?: string;
 }
 
 /** Annual values starting at `start`; `null` marks a gap. */

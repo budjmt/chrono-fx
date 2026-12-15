@@ -2715,7 +2715,7 @@ describe('golden: grain in Athens under Solon, from Plutarch (R-088)', () => {
 		const r = run(1, 'XAG', -593, 'X-XWT', -593, 'cti');
 		near(amount(r), (31.1034768 / 4.31) * 0.5184, 1e-4);
 		expect(r).toMatchObject({ tier: 'E' });
-		expect(run(1, 'XAG', -540, 'X-XWT', -540, 'cti').ok).toBe(false);
+		expect(run(1, 'XAG', -620, 'X-XWT', -620, 'cti').ok).toBe(false);
 	});
 });
 
@@ -2738,8 +2738,37 @@ describe('golden: wheat and emmer in Babylonia and Persia, standing alone (R-088
 		expect(r).toMatchObject({ tier: 'E' });
 	});
 	it('joins none of them to their neighbours', () => {
-		for (const y of [-940, -569, -560, -530, -492, -450])
-			expect(run(1, 'XAG', y, 'X-XWT', y, 'cti').ok).toBe(false);
+		for (const y of [-950, -940, -700]) expect(run(1, 'XAG', y, 'X-XWT', y, 'cti').ok).toBe(false);
+	});
+});
+
+describe('golden: Babylonian barley from Jursa, and wheat from it for 573–416 BCE (R-088)', () => {
+	// Shekels a kurru (180 litres) of 8.33 g, as hectolitres an ounce.
+	const hl = (shekels: number) => 31.1034768 / ((shekels * 8.33) / 1.8);
+	it('prices barley in 617 BCE at 2.5 shekels a kurru, C', () => {
+		const r = run(1, 'XAG', -616, 'X-XBL', -616, 'cti');
+		near(amount(r), hl(2.5), 1e-4);
+		expect(r).toMatchObject({ tier: 'C' });
+	});
+	it('values barley about 964 BCE at 2–2.23 shekels a kurru, D, within the Ur III norm', () => {
+		const r = run(1, 'XAG', -963, 'X-XBL', -963, 'cti');
+		near(amount(r), hl(2.115), 1e-4);
+		expect(r).toMatchObject({ tier: 'D' });
+		expect(run(1, 'XAG', -700, 'X-XBL', -700, 'cti')).toMatchObject({ tier: 'E' });
+	});
+	it('takes wheat in 573 BCE as 1.65 times barley’s 1.3 shekels, E', () => {
+		const r = run(1, 'XAG', -572, 'X-XWT', -572, 'cti');
+		near(amount(r), hl(1.3) / 1.65, 1e-4);
+		expect(r).toMatchObject({ tier: 'E' });
+	});
+	it('joins those years among themselves, across the standalone points', () => {
+		for (const y of [-560, -530, -510, -492, -450])
+			expect(run(1, 'XAG', y, 'X-XWT', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		// The direct prices keep their years: emmer in 571 BCE, tarmu in 509–494 BCE.
+		near(amount(run(1, 'XAG', -570, 'X-XWT', -570, 'cti')), 31.1034768 / ((2 * 8.4) / 1.38), 1e-4);
+	});
+	it('joins them neither to Solon’s Athens nor to the Attic prices', () => {
+		for (const y of [-418, -415]) expect(run(1, 'XAG', y, 'X-XWT', y, 'cti').ok).toBe(false);
 	});
 });
 

@@ -56,6 +56,18 @@ function coveringAnchor(s: AnnualSeries, year: Year): SeriesPoint | undefined {
 	return best && pointOf(best);
 }
 
+/** A series' anchors less those that stand alone, worked out once for each list. */
+const joinableCache = new WeakMap<object, NonNullable<AnnualSeries['anchors']>>();
+function joinableAnchors(list: NonNullable<AnnualSeries['anchors']>) {
+	let out = joinableCache.get(list);
+	if (!out)
+		joinableCache.set(
+			list,
+			(out = list.some((p) => p.alone) ? list.filter((p) => !p.alone) : list)
+		);
+	return out;
+}
+
 /**
  * The value for a year from a series' anchors (AnnualSeries.anchors): the point whose span takes
  * the year (the nearest, if several do), else one interpolated geometrically between the points
@@ -66,12 +78,15 @@ export function anchorAt(s: AnnualSeries, year: Year): SeriesPoint | undefined {
 	if (!list?.length) return undefined;
 	const covering = coveringAnchor(s, year);
 	if (covering) return covering;
-	const i = list.findIndex((a) => a.year > year);
+	// A point that stands alone covers only its own span: it is no one's neighbour, so the points
+	// either side of it may still join.
+	const joinable = joinableAnchors(list);
+	const i = joinable.findIndex((a) => a.year > year);
 	if (i <= 0) return undefined;
-	const [a, b] = [list[i - 1]!, list[i]!];
+	const [a, b] = [joinable[i - 1]!, joinable[i]!];
 	// From the edges of their spans: a span already stands for the years it covers.
 	const [lo, hi] = [a.year + a.span, b.year - b.span];
-	if (s.reach === undefined || hi - lo > s.reach || a.hub !== b.hub || a.alone || b.alone)
+	if (s.reach === undefined || hi - lo > s.reach || a.hub !== b.hub || a.region !== b.region)
 		return undefined;
 	const t = (year - lo) / (hi - lo);
 	const mid = (x: number, y: number) => Math.exp(Math.log(x) * (1 - t) + Math.log(y) * t);

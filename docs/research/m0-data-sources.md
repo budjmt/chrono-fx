@@ -1553,6 +1553,24 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
     Treasury's 3 shekels a sheep, 0.4 shekel a BAR of 10 qa, 33.6 g a hectolitre, down to 25.2 g at Hallock's normal
     barley value of 0.3 shekel (Hallock 1969, pp. 5, 17), E: derived through sheep at a later rate.
   - Not used: 2 Kings 7:1, 16 ("a measure of fine flour for a shekel", Samaria, 9th century BCE): a story, and flour.
+- **Babylonian barley, 617–487 BCE, and wheat from it for 573–416 BCE (2026-12-15, R-088):** no wheat or emmer price
+  survives for 573–416 BCE in any source that could be read. Jursa et al., _Aspects of the Economic History of
+  Babylonia in the First Millennium BC_ (AOAT 377, 2010; read from a copy in the user's cache; © the authors, figures
+  cited as facts) lists "eighty-five price observations from 9 Npl to 35 Dar" for barley (pp. 443–447) and leaves
+  emmer out (n. 2472); Vargyas 2001, which includes emmer, could not be had. The user chose:
+  - `X-XBL`: Jursa's prices, each year's median a point, C, from 617 to 487 BCE, in shekels a kurru at 180 litres and
+    8.33 g (as the CC0 dataset); years the dataset has (582, 566 BCE) keep its value. A year is the one in which the
+    regnal year began (Nabopolassar's 1st in 625 BCE, Nebuchadnezzar II's in 604, Amēl-Marduk's in 561,
+    Neriglissar's in 559, Nabonidus's in 555, Cyrus's in Babylon in 538, Cambyses's in 529, Darius I's in 521). Rows
+    without a year, and BIN 1, 174 (which Jursa leaves out), are not used. Page 446's columns are out of line in
+    print, so its prices are worked from amount and price. Weszeli's barley about 964 BCE (2.23 and 2 shekels a
+    kurru, I 26 and V 7), D. The Ur III convention now runs 2003–618 BCE.
+  - `X-XWT`, 573–416 BCE: each year with a barley price of its own gives wheat at 1.65 times it (1.5–1.8, the ratio on
+    Weszeli's stone: wheat 4 beside barley 2.23, and 3 beside 2), E, a conversion. The points carry
+    `region: 'Babylonia'` (types.ts `SeriesAnchor.region`): `anchorAt` joins only points of the same region, so they
+    join among themselves but not to Solon's grain before them or the Attic prices after. Years a direct price covers
+    keep it (emmer 571 BCE; tarmu 509–494 BCE). A standalone point is no longer anyone's neighbour, so the points
+    either side of it may join. Wheat gives no result for 419–416 BCE.
 
 - **Wheat in Athens, about 335 BCE (2026-12-14, R-088):** Demosthenes, _Against Phormio_ 39, in A. T. Murray's
   translation (1936) as the Perseus Digital Library gives it (CC BY-SA, canonical-greekLit): "when grain earlier

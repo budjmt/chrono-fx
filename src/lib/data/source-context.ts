@@ -678,6 +678,12 @@ export const CONTEXT: Record<
 		context:
 			'A labourer’s day in the Hellenistic Aegean, 3rd century BCE: about a drachma, a scholar’s estimate from the building accounts of Delos, where craftsmen had one and a half to two Attic drachmas a day; rated D.'
 	},
+	'jursa-2010': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Barley in Babylonia, 617–487 BCE: Jursa’s table of dated prices in silver from temple and private archives, each year’s median a point, rated C. For 573–416 BCE, where no wheat price survives, wheat is taken as 1.5 to 1.8 times these barley prices (the ratio on a boundary stone of about 964 BCE), rated E.'
+	},
 	'jursa-2015': {
 		group: 'fx',
 		tier: 'D',
@@ -856,7 +862,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Wheat in Babylonia about 964 BCE: on a boundary stone, the goods paid for two fields are each valued in silver, wheat at 4 and 3 shekels a kurru. Valuations in a land sale rather than market prices, and the date is uncertain by about five years, so rated D. It covers its own years only.'
+			'Wheat in Babylonia about 964 BCE: on a boundary stone, the goods paid for two fields are each valued in silver, wheat at 4 and 3 shekels a kurru and barley at 2.23 and 2. Valuations in a land sale rather than market prices, and the date is uncertain by about five years, so rated D. The wheat covers its own years only; the two grains’ ratio (1.5 to 1.8) also turns barley into wheat for 573–416 BCE.'
 	},
 	'dubberstein-1938': {
 		group: 'fx',
