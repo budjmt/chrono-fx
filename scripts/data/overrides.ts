@@ -3547,6 +3547,17 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		trim: false,
 		alt: 'Bronze weight of three deben (262 g, a deben of 87 g) in the shape of a gazelle, about 1390–1352 BCE (Metropolitan Museum of Art)'
 	},
+	'X-XSE': {
+		file: 'Monnaie - Drachme, argent, Séleucie du Tigre, Mésopotamie, Séleucos I Nikator - btv1b85667148 (1 of 2).jpg',
+		shape: 'coin',
+		alt: 'Drachm of Seleucus I, Seleucia on the Tigris, 305–281 BCE (Bibliothèque nationale de France)'
+	},
+	'X-XPS': {
+		file: 'Achemenid Siglos (5385122907).jpg',
+		shape: 'coin',
+		crop: { x: 0.02, y: 0.15, width: 0.36, height: 0.58 },
+		alt: 'Achaemenid silver siglos with the king kneeling with a bow and spear'
+	},
 	'X-INC': {
 		file: 'I55 Chalukya drachme 1 (8097366696).jpg',
 		shape: 'coin',
@@ -4294,6 +4305,86 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Maha Chakkraphat era Pod Duang.jpg',
 			shape: 'object',
 			alt: 'Pod duang of 1 salueng (¼ baht), reign of King Maha Chakkraphat (1548–1563)'
+		}
+	],
+	'X-XLY': [
+		{
+			file: 'Gold stater - MET 26.59.2.jpg',
+			shape: 'coin',
+			alt: 'Gold stater of Croesus, Sardis, about 560–546 BCE (Metropolitan Museum of Art)'
+		},
+		{
+			file: 'BodeMuseum ÄltesteMünze.jpg',
+			shape: 'coin',
+			alt: 'Electrum coin of Lydia, among the oldest coins (Bode-Museum, Berlin)'
+		},
+		{
+			file: 'Ephesus Artemision electrum coins 7th century BC.jpg',
+			shape: 'object',
+			alt: 'Electrum coins from the foundations of the Temple of Artemis at Ephesus, second half of the 600s BCE'
+		}
+	],
+	'X-XPS': [
+		{
+			file: 'Persia - unidentified satrap - 400-385 BC - silver siglos - Persian king - incusum - Berlin MK AM 18218541.jpg',
+			shape: 'coin',
+			alt: 'Silver siglos with the Persian king, about 400–385 BCE (Münzkabinett Berlin)'
+		},
+		{
+			file: 'Achemenid Siglos (5385122907).jpg',
+			shape: 'coin',
+			alt: 'Achaemenid silver siglos with the king kneeling with a bow and spear'
+		}
+	],
+	'X-XSE': [
+		{
+			file: '1 Drachm of Antiochus VII Euergetes, King of the Seleucid Empire, from Antioch, Yale University Art Gallery, inv. 1938.6000.1505 - YDEA - 142612.jpg',
+			shape: 'coin',
+			alt: 'Drachm of Antiochus VII, Antioch, 138–129 BCE (Yale University Art Gallery)'
+		},
+		{
+			file: '1 Drachm of Demetrius II Nicator, King of the Seleucid Empire, from Damascus, Yale University Art Gallery, inv. 1938.6000.1511 - YDEA - 142677.jpg',
+			shape: 'coin',
+			alt: 'Drachm of Demetrius II, Damascus, 145–125 BCE (Yale University Art Gallery)'
+		},
+		{
+			file: 'Monnaie - Drachme, argent, Séleucie du Tigre, Mésopotamie, Séleucos I Nikator - btv1b85667148 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Drachm of Seleucus I, Seleucia on the Tigris, 305–281 BCE (Bibliothèque nationale de France)'
+		}
+	],
+	'X-XPA': [
+		{
+			file: 'Drachm MET DP-13132-033.jpg',
+			shape: 'coin',
+			alt: 'Parthian drachm, about 78–110 CE (Metropolitan Museum of Art)'
+		},
+		{
+			file: 'Drachm MET DP-13132-023.jpg',
+			shape: 'coin',
+			alt: 'Parthian drachm, about 70–57 BCE (Metropolitan Museum of Art)'
+		},
+		{
+			file: 'Drachm MET DP-13132-019.jpg',
+			shape: 'coin',
+			alt: 'Parthian drachm of Mithridates I, about 171–138 BCE (Metropolitan Museum of Art)'
+		}
+	],
+	'X-INA': [
+		{
+			file: 'Clevelandart 1967.242.jpg',
+			shape: 'coin',
+			alt: 'Punch-marked silver coin of the Maurya period, 322–185 BCE (Cleveland Museum of Art)'
+		},
+		{
+			file: 'I42 1karshapana Maurya Bindusara MACW4165 1ar (8486583162).jpg',
+			shape: 'coin',
+			alt: "Punch-marked kārṣāpaṇa of the Maurya Empire, Bindusara's time, about 297–272 BCE"
+		},
+		{
+			file: 'I12 1karshapana Maghada 1ar (8482307176).jpg',
+			shape: 'coin',
+			alt: 'Punch-marked kārṣāpaṇa of Magadha, Nanda dynasty, about 346–321 BCE'
 		}
 	],
 	// The mark banco was the Hamburger Bank's unit of account, not a coin.
