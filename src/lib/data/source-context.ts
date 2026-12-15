@@ -450,6 +450,29 @@ export const CONTEXT: Record<
 		context:
 			'The Swedish daler of account, 1534–1776: Edvinsson’s yearly rate of the riksdaler coin in marks, with his silver for the riksdaler.'
 	},
+	'ehrenkreutz-1959': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Abbasid dinar’s gold, 750–945 and 1214–1258: Ehrenkreutz’s measured fineness of dinars without a mint name and of Baghdad’s, on the dinar’s 4.25 g.'
+	},
+	'ehrenkreutz-1963': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Abbasid dinar’s gold under the Buyids, 946–1055: Ehrenkreutz’s measured fineness, as transcribed by Measuring the Medieval Islamic Economy.'
+	},
+	'iranica-dirham': {
+		group: 'fx',
+		tier: 'D',
+		context: 'The Abbasid dirham, 750–999: 7/10 of the 4.25 g mithqal, taken as fine silver.'
+	},
+	'bacharach-1973': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Egypt’s gold from Saladin to the Ottoman conquest: the dinar traded as a mithqal of 4.25 g, 1171–1424, and the ashrafi from 1425 at its average weights.'
+	},
 	'munro-2009': {
 		group: 'fx',
 		tier: 'B',

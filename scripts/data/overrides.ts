@@ -647,6 +647,9 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-EGB': ['EG'], // pharaonic Egypt
 	'X-EGG': ['EG'], // pharaonic Egypt
 	'X-EGA': ['EG', 'SY', 'LB', 'PS', 'IL', 'JO', 'SA'], // the Mamluk sultanate
+	'X-XAD': ['IQ', 'IR', 'SY', 'EG', 'SA', 'JO', 'LB', 'PS', 'IL', 'KW', 'YE'], // the Abbasid caliphate
+	'X-XAH': ['IQ', 'IR', 'SY', 'EG', 'SA', 'JO', 'LB', 'PS', 'IL', 'KW', 'YE'], // the Abbasid caliphate
+	'X-EGM': ['EG', 'SY', 'LB', 'PS', 'IL', 'JO', 'SA', 'YE'], // the Ayyubids and the Mamluks
 	'X-EGF': ['EG', 'TN', 'LY', 'DZ', 'SY', 'LB', 'PS', 'IL', 'JO', 'SA'], // the Fatimid caliphate
 	'X-TNC': ['TN', 'LY', 'DZ', 'ES', 'IT'], // Carthage, with its Spanish, Sicilian and Sardinian mints
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica

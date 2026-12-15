@@ -114,6 +114,51 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Gold dinar'
 	},
 	{
+		id: 'X-XAD',
+		name: 'Abbasid dinar',
+		aliases: [
+			'gold dinar',
+			'dinar',
+			'mithqal',
+			'Abbasid',
+			'Abbasids',
+			'Baghdad',
+			'Madinat al-Salam',
+			'caliphate',
+			'Islamic dinar'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The Abbasid caliphate, 750, to the fall of Baghdad, 1258; valued to 1055 and 1214–1258 (Ehrenkreutz).
+		validFrom: 750,
+		validTo: 1258,
+		kind: 'national',
+		metal: 'XAU'
+	},
+	{
+		id: 'X-XAH',
+		name: 'Abbasid dirham',
+		aliases: [
+			'dirham',
+			'dirhem',
+			'silver dirham',
+			'Abbasid',
+			'Abbasids',
+			'Baghdad',
+			'caliphate',
+			'Islamic dirham'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The Abbasid caliphate, 750, to the fall of Baghdad, 1258; valued to 999 (debased after).
+		validFrom: 750,
+		validTo: 1258,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-XDH',
 		name: 'Umayyad dirham',
 		aliases: [
@@ -893,8 +938,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'africa',
-		// From its first issue in 810/1407–08 (Fragner) until the Ottoman conquest of 1517.
-		validFrom: 1407,
+		// From Barsbay's first issue in 1425 (Bacharach; Fragner has 810/1407–08) until the Ottoman
+		// conquest of 1517.
+		validFrom: 1425,
 		validTo: 1517,
 		kind: 'national',
 		metal: 'XAU',
@@ -977,6 +1023,33 @@ export const ANCIENT: Currency[] = [
 		kind: 'national',
 		metal: 'XAU',
 		wiki: 'Shell money'
+	},
+	{
+		id: 'X-EGM',
+		name: 'Ayyubid and Mamluk dinar (mithqal)',
+		aliases: [
+			'dinar',
+			'gold dinar',
+			'mithqal',
+			'harja',
+			'Ayyubid',
+			'Ayyubids',
+			'Saladin',
+			'Mamluk',
+			'Mamluks',
+			'Cairo',
+			'Damascus',
+			'Egypt',
+			'Syria'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'africa',
+		// Saladin's rule in Egypt (1171) to Barsbay's ashrafi (1425).
+		validFrom: 1171,
+		validTo: 1424,
+		kind: 'national',
+		metal: 'XAU'
 	},
 	{
 		id: 'X-EGF',
@@ -5853,6 +5926,140 @@ const DIRHAM_STANDARDS: Standard[] = [
 		source: 'merkel-2023'
 	}
 ];
+/**
+ * The Abbasid dinar and dirham (R-024, 2026-12-15). Weights from Encyclopædia Iranica: the dinar of
+ * 4.25 g, the dirham 7/10 of that mithqal (2.975 g), fixed from al-Muʿtasim (833) "until the 11th
+ * century", when Persian dirhams "became increasingly debased". The dinar's gold from Ehrenkreutz:
+ * his 1959 article (JESHO 2) for the dinars without a mint name to 833 and Baghdad's own after, and
+ * his 1963 article (JESHO 6), read from the transcription in "Measuring the Medieval Islamic
+ * Economy" (the user's decision to cite it, 2026-12-15), for the Buyid years. No values 1056–1213,
+ * when he has only two Seljuk-era coins.
+ */
+const EHRENKREUTZ = (page: string, quote: string) =>
+	read(
+		`Ehrenkreutz, A. S. (1963). Studies in the monetary history of the Near East in the Middle Ages, II: the standard of fineness of western and eastern dinars before the Crusades. JESHO 6, 243–277, ${page}, as transcribed in Measuring the Medieval Islamic Economy (Western University), “Gold-Fineness-Ehrenkreutz”`,
+		'https://medievalislamiceconomy.uwo.ca/money_coinage/metal_fineness/Gold-Fineness-Ehrenkreutz.xlsx',
+		quote
+	);
+const ABBASID_DINAR_WEIGHT = book('iranica-dinar', 1, [
+	'a new weight of 4.25 grams',
+	'In 132/750, when the Omayyad caliphate was overthrown by the ʿAbbasids, the caliphal mint for gold was removed to Iraq'
+]);
+const abbasidDinar = (
+	years: [Year, Year],
+	fine: number,
+	[lo, hi]: [number, number],
+	tier: Tier,
+	how: string,
+	cites: Citation[],
+	source: string
+): Standard => ({
+	years,
+	grams: 4.25 * fine,
+	low: 4.25 * lo,
+	high: 4.25 * hi,
+	tier,
+	how: `The dinar of 4.25 g at ${Math.round(fine * 1000) / 10}% gold: ${(4.25 * fine).toFixed(2)} g (derived). ${how}`,
+	cites: [ABBASID_DINAR_WEIGHT, ...cites],
+	source
+});
+const E59 = (page: number, quote: string | string[]) => book('ehrenkreutz-1959', page, quote);
+const ABBASID_DINAR_STANDARDS: Standard[] = [
+	abbasidDinar(
+		[750, 812],
+		0.96,
+		[0.89, 1],
+		'C',
+		'Most of the 121 dinars of 750–833 without a mint name are 96% fine, as the Umayyad dinars were (Ehrenkreutz 1959, Table III).',
+		[E59(139, 'Of the 121 dinars examined 36 or 29.7% fall in that significant category.')],
+		'ehrenkreutz-1959'
+	),
+	abbasidDinar(
+		[813, 832],
+		0.94,
+		[0.85, 1],
+		'D',
+		'Debased during and after the civil war between al-Amin and al-Ma’mun: the median of al-Ma’mun’s 17 dinars in Table IV (derived), from below 89% to 100%.',
+		[
+			E59(
+				154,
+				'A temporary debasement in the standard of fineness of the mintless dinars took place in the beginning of the 9th century'
+			)
+		],
+		'ehrenkreutz-1959'
+	),
+	abbasidDinar(
+		[833, 945],
+		0.96,
+		[0.85, 0.98],
+		'C',
+		'Baghdad’s and Samarra’s dinars from al-Mu’tasim on: 96% and above to 942, with some inferior coins towards the end (90% and 85%).',
+		[
+			E59(
+				154,
+				'Between A.D. 836-942 the issues of the mint of Baghdad possessed a high degree of fineness of 96% and above, although towards the end of that period inferior dinars were issued for circulation.'
+			)
+		],
+		'ehrenkreutz-1959'
+	),
+	abbasidDinar(
+		[946, 999],
+		0.93,
+		[0.89, 0.97],
+		'C',
+		'Five Buyid dinars in the caliph’s name, Baghdad and Iran, 953–977 (Ehrenkreutz 1963). The weight was no longer kept to a standard after 974.',
+		[
+			EHRENKREUTZ('p. 268', '977 Madinat al-Salam Adud al-Dawlah 0.93'),
+			E59(
+				154,
+				'A critical deterioration in the standard of Baghdad dinars took place during the period of the Buwayhids'
+			)
+		],
+		'ehrenkreutz-1963'
+	),
+	abbasidDinar(
+		[1000, 1055],
+		0.64,
+		[0.56, 0.66],
+		'D',
+		'Baghdad dinars of 1013–1019: 56% and 62% (1959), 66% and 62% (1963). The weight had no standard. To the Seljuks’ taking of Baghdad (1055).',
+		[
+			EHRENKREUTZ('p. 269', '1019 Madinat al-Salam Sultān al-Dawlah 0.62'),
+			E59(147, 'it is not possible to establish any distinct weight standard')
+		],
+		'ehrenkreutz-1963'
+	),
+	abbasidDinar(
+		[1214, 1258],
+		0.925,
+		[0.9, 0.96],
+		'D',
+		'Thirteen Baghdad dinars of al-Nasir, al-Mustansir and al-Musta’sim, 1214–1258, 90–96% (Table VI); the middle of 91–94% (derived). Rated D because the weight had no standard.',
+		[
+			E59(154, 'the standard of fineness fluctuated between 91%-94%'),
+			E59(147, 'it is not possible to establish any distinct weight standard')
+		],
+		'ehrenkreutz-1959'
+	)
+];
+const ABBASID_DIRHAM_STANDARDS: Standard[] = [
+	{
+		years: [750, 999],
+		grams: 2.975,
+		low: 2.8,
+		high: 2.975,
+		tier: 'D',
+		how: 'The dirham of 7/10 of the 4.25 g mithqal, 2.975 g (derived), taken as fine silver; Persian dirhams were usually 2.80–2.85 g. Until the 11th century, when they were debased.',
+		cites: [
+			book('iranica-dirham', 1, [
+				'The weight standard of the dirham continued to be defined as 7/10 of this meṯqāl of 4.25 grams',
+				'Around the beginning of the 11th century, dirhams in Persia became increasingly debased in alloy and scarce, finally disappearing completely.'
+			])
+		],
+		source: 'iranica-dirham'
+	}
+];
+
 const MEROVINGIAN_STANDARDS: Standard[] = [
 	merovingian(
 		[575, 612],
@@ -7472,43 +7679,82 @@ const NEW_HAMPSHIRE_STANDARDS: Standard[] = [
 ];
 
 /**
- * The Mamluk ashrafi (R-024, 2026-12-14): first struck in 810/1407–08, about 3.45 g, "in standard
- * and fineness" the Venetian ducat's or the Florentine florin's (Fragner, "Ašrafī"), so 99.47% gold
- * (the ducat's, below), 98.6% (the florin's) the low end. Wikipedia ("Mamluk Sultanate") has the
- * sultanate minting gold again only in 1425–26, so 1407–1424 is D.
+ * Egypt's gold from Saladin to Barsbay (R-024, 2026-12-14), from Bacharach (1973): from 1171 the dinar
+ * was struck at any weight, "almost all" of "a very high degree of fineness", and traded by weight,
+ * rates being "announced as if each coin weighed one mithqal" of 4.25 g. The gold is taken as pure:
+ * C. From 1399 the ducat circulated beside it, at about 90% of the mithqal.
  */
-const MAMLUK_GOLD = 3.45 * 0.9947;
+const MITHQAL_STANDARDS: Standard[] = [
+	{
+		years: [1171, 1424],
+		grams: 4.25,
+		tier: 'C',
+		how: 'The mithqal of 4.25 g of gold, the weight Egyptian rates assumed for each dinar from Saladin to Barsbay; the dinars themselves varied in weight and were nearly pure gold (taken as pure).',
+		cites: [
+			book('bacharach-1973', 84, [
+				'The traditional Muslim coin was the dinar with a canonical weight standard, the mithqal, of 4.25 grams.',
+				'this traditional weight standard for individual dinars was dropped and stamped pieces of coined gold of varying weight were issued.',
+				'had a very high degree of fineness.'
+			]),
+			book(
+				'bacharach-1973',
+				85,
+				'it had to be traded by weight, and exchange rates were announced as if each coin weighed one mithqal.'
+			)
+		],
+		source: 'bacharach-1973'
+	}
+];
+
+/**
+ * The Mamluk ashrafi (R-024, 2026-12-14), from Bacharach (1973): first called for by Barsbay on
+ * 27 December 1425, "about 3.41 grams and of almost pure gold"; Qaytbay's (1468–1496) 3.37 g; then
+ * lowered "until the ashrafi became a 'yellowed copper coin'" (D after 1496, at most Qaytbay's).
+ * Fragner ("Ašrafī") dates the first ashrafi to 810/1407–08 at about 3.45 g; Bacharach, from the
+ * chronicles, puts the first issue in 1425, as Wikipedia ("Mamluk Sultanate") does.
+ */
 const MAMLUK_ASHRAFI_CITE = FRAGNER(797, [
 	'a gold coin first minted in Mamluk Egypt in 810/1407-08',
 	'The original coin weighed about 3.45 gm and corresponded in standard and fineness to the Venetian ducat (zecchino) or Florentine fiorino.'
 ]);
 const MAMLUK_STANDARDS: Standard[] = [
 	{
-		years: [1407, 1424],
-		grams: MAMLUK_GOLD,
-		low: 3.45 * 0.986,
-		tier: 'D',
-		how: 'The ashrafi of about 3.45 g on the ducat’s standard, 3.43 g of gold (derived; 3.40 g at the florin’s 98.6%). D: Wikipedia has the Mamluks minting gold again only in 1425–26.',
+		years: [1425, 1467],
+		grams: 3.41,
+		high: 3.45 * 0.9947,
+		tier: 'C',
+		how: 'Barsbay’s ashrafi of about 3.41 g, almost pure gold, by numismatic evidence (Bacharach). Fragner gives about 3.45 g on the ducat’s standard, 3.43 g of gold (derived), the high end.',
 		cites: [
-			MAMLUK_ASHRAFI_CITE,
-			doc(
-				'enwiki-mamluk-sultanate',
-				'allowed them to mint new gold coinage for the first time since the 14th century.'
-			)
+			book('bacharach-1973', 88, [
+				'on 15 Safar 829/27 December 1425 called a meeting of the leading',
+				'was about 3.41 grams and of almost pure gold.'
+			]),
+			MAMLUK_ASHRAFI_CITE
 		],
-		source: 'fragner-1987'
+		source: 'bacharach-1973'
 	},
 	{
-		years: [1425, 1517],
-		grams: MAMLUK_GOLD,
-		low: 3.45 * 0.986,
+		years: [1468, 1496],
+		grams: 3.37,
 		tier: 'C',
-		how: 'The ashrafi of about 3.45 g on the ducat’s standard, 3.43 g of gold (derived; 3.40 g at the florin’s 98.6%), until the Ottoman conquest.',
+		how: 'Qaytbay’s ashrafi, 3.37 g on average (Bacharach’s Table II), almost pure gold.',
+		cites: [book('bacharach-1973', 91, 'Qayitbay 3.37')],
+		source: 'bacharach-1973'
+	},
+	{
+		years: [1497, 1517],
+		grams: 3.37,
+		tier: 'D',
+		how: 'The last sultans lowered the ashrafi’s weight and fineness; Qaytbay’s 3.37 g is the most it held, until the Ottoman conquest.',
 		cites: [
-			MAMLUK_ASHRAFI_CITE,
+			book(
+				'bacharach-1973',
+				90,
+				'The last Mamluk sultans continued to lower the weight and degree of fineness until the ashrafi became a'
+			),
 			doc('enwiki-mamluk-sultanate', 'was conquered by the Ottoman Empire in 1517.')
 		],
-		source: 'fragner-1987'
+		source: 'bacharach-1973'
 	}
 ];
 const TUMAN_STANDARDS: Standard[] = [
@@ -8715,6 +8961,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
 	{ id: 'X-XMS', hub: 'XAU', reach: REACH, anchors: anchorsOf(MEROVINGIAN_STANDARDS) },
 	{ id: 'X-XUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(UMAYYAD_STANDARDS) },
+	{ id: 'X-XAD', hub: 'XAU', reach: REACH, anchors: anchorsOf(ABBASID_DINAR_STANDARDS) },
+	{ id: 'X-XAH', hub: 'XAG', reach: REACH, anchors: anchorsOf(ABBASID_DIRHAM_STANDARDS) },
 	{ id: 'X-XPD', hub: 'XAU', reach: REACH, anchors: anchorsOf(DARIC_STANDARDS) },
 	{
 		id: 'X-RUM',
@@ -8741,6 +8989,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
 	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
 	{ id: 'X-EGA', hub: 'XAU', reach: REACH, anchors: anchorsOf(MAMLUK_STANDARDS) },
+	{ id: 'X-EGM', hub: 'XAU', reach: REACH, anchors: anchorsOf(MITHQAL_STANDARDS) },
 	{ id: 'X-USM', hub: 'XAG', reach: 30, anchors: anchorsOf(MASSACHUSETTS_STANDARDS) },
 	{ id: 'X-USC', hub: 'XAG', reach: 30, anchors: anchorsOf(CONNECTICUT_STANDARDS) },
 	{ id: 'X-USR', hub: 'XAG', reach: 30, anchors: anchorsOf(RHODE_ISLAND_STANDARDS) },
@@ -8976,12 +9225,15 @@ export const ANCIENT_CITES = [
 		...STAVRATON_STANDARDS,
 		...MEROVINGIAN_STANDARDS,
 		...UMAYYAD_STANDARDS,
+		...ABBASID_DINAR_STANDARDS,
+		...ABBASID_DIRHAM_STANDARDS,
 		...DARIC_STANDARDS,
 		...MUSCOVY_STANDARDS,
 		...CONVENTION_GULDEN_STANDARDS,
 		...FLEMISH_STANDARDS,
 		...ORGANIC_LEU_STANDARDS,
 		...PEÇA_STANDARDS,
+		...MITHQAL_STANDARDS,
 		...SWEDISH_DALER_STANDARDS,
 		...BRAZIL_PEÇA_STANDARDS,
 		...SOUTH_GERMAN_STANDARDS,

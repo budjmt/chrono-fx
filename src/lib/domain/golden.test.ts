@@ -1942,12 +1942,30 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(160, 'X-USW', 1650, 'NLG', 1650, 'cti')), 1, 0.05);
 	});
 
-	it('weighs the Mamluk ashrafi on the ducat’s standard (R-024)', () => {
+	it('values the Abbasid dinar by Ehrenkreutz’s fineness, and the dirham by its weight (R-024)', () => {
+		const OZ = 31.1034768;
+		const gold = (y: number) => run(1, 'X-XAD', y, 'XAU', y, 'cti');
+		near(amount(gold(780)) * OZ, 4.25 * 0.96, 1e-4);
+		expect(gold(780)).toMatchObject({ tier: 'C' });
+		near(amount(gold(820)) * OZ, 4.25 * 0.94, 1e-4);
+		expect(gold(820)).toMatchObject({ tier: 'D' });
+		near(amount(gold(900)) * OZ, 4.25 * 0.96, 1e-4);
+		near(amount(gold(1240)) * OZ, 4.25 * 0.925, 1e-4);
+		near(amount(gold(1010)) * OZ, 4.25 * 0.64, 1e-4);
+		expect(gold(1010)).toMatchObject({ tier: 'D' });
+		near(amount(run(1, 'X-XAH', 900, 'XAG', 900, 'cti')) * OZ, 2.975, 1e-4);
+	});
+
+	it('weighs Egypt’s gold dinar as a mithqal, and the Mamluk ashrafi by Bacharach (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-EGA', y, 'XAU', y, 'cti');
-		near(amount(gold(1450)) * OZ, 3.45 * 0.9947, 1e-4);
+		near(amount(gold(1450)) * OZ, 3.41, 1e-4);
 		expect(gold(1450)).toMatchObject({ tier: 'C' });
-		expect(gold(1410)).toMatchObject({ tier: 'D' });
+		near(amount(gold(1480)) * OZ, 3.37, 1e-4);
+		expect(gold(1510)).toMatchObject({ tier: 'D' });
+		const mithqal = run(1, 'X-EGM', 1300, 'XAU', 1300, 'cti');
+		near(amount(mithqal) * OZ, 4.25, 1e-4);
+		expect(mithqal).toMatchObject({ tier: 'C' });
 	});
 
 	it('values the Iranian tūmān by gold coins rated in dinars (R-024)', () => {

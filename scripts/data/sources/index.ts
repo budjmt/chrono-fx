@@ -1778,6 +1778,73 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'ehrenkreutz-1959': {
+		id: 'ehrenkreutz-1959',
+		name: 'Ehrenkreutz, the standard of fineness of some types of dinars (JESHO, 1959): the Abbasid dinar’s gold',
+		url: 'https://www.jstor.org/stable/3596018',
+		license: 'Facts from a journal article; the user’s copy',
+		ref: {
+			type: 'article',
+			author: 'Ehrenkreutz, A. S.',
+			date: '1959',
+			title:
+				'Studies in the monetary history of the Near East in the Middle Ages: the standard of fineness of some types of dinars',
+			container: 'Journal of the Economic and Social History of the Orient',
+			volume: '2',
+			pages: '128–161',
+			url: 'https://www.jstor.org/stable/3596018',
+			retrieved: '2026-12-15'
+		}
+	},
+	'ehrenkreutz-1963': {
+		id: 'ehrenkreutz-1963',
+		name: 'Ehrenkreutz, the fineness of dinars before the Crusades (JESHO, 1963), as transcribed by Measuring the Medieval Islamic Economy: the Abbasid dinar’s gold',
+		url: 'https://medievalislamiceconomy.uwo.ca/money_coinage/metal_fineness/Gold-Fineness-Ehrenkreutz.xlsx',
+		license: 'Facts from a journal article, read from MMIE’s transcription',
+		ref: {
+			type: 'article',
+			author: 'Ehrenkreutz, A. S.',
+			date: '1963',
+			title:
+				'Studies in the monetary history of the Near East in the Middle Ages, II: the standard of fineness of western and eastern dinars before the Crusades',
+			container: 'Journal of the Economic and Social History of the Orient',
+			volume: '6',
+			pages: '243–277',
+			url: 'https://medievalislamiceconomy.uwo.ca/money_coinage/metal_fineness/Gold-Fineness-Ehrenkreutz.xlsx',
+			retrieved: '2026-12-15'
+		}
+	},
+	'iranica-dirham': {
+		id: 'iranica-dirham',
+		name: 'Bates, “Dirham. ii. In the Islamic Period”, Encyclopædia Iranica: the dirham’s weight standard',
+		url: 'https://www.iranicaonline.org/articles/dirham/dirham-ii-in-the-islamic-period/',
+		license: 'Encyclopædia Iranica; figures cited as facts',
+		ref: {
+			type: 'webpage',
+			author: 'Bates, M. L.',
+			title: 'Dirham. ii. In the Islamic Period',
+			container: 'Encyclopædia Iranica',
+			url: 'https://www.iranicaonline.org/articles/dirham/dirham-ii-in-the-islamic-period/',
+			retrieved: '2026-12-15'
+		}
+	},
+	'bacharach-1973': {
+		id: 'bacharach-1973',
+		name: 'Bacharach, “The Dinar Versus the Ducat” (IJMES, 1973): Egypt’s gold dinar and the Mamluk ashrafi, 1171–1517',
+		url: 'https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/diner-versus-the-ducat/235FC7AF8D4DC061BB5EE60CAEBBC4C1',
+		license: 'Facts from a journal article',
+		ref: {
+			type: 'article',
+			author: 'Bacharach, J. L.',
+			date: '1973',
+			title: 'The Dinar Versus the Ducat',
+			container: 'International Journal of Middle East Studies',
+			volume: '4',
+			pages: '77–96',
+			url: 'https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/diner-versus-the-ducat/235FC7AF8D4DC061BB5EE60CAEBBC4C1',
+			retrieved: '2026-12-15'
+		}
+	},
 	'fragner-1987': {
 		id: 'fragner-1987',
 		name: 'Fragner, “Ašrafī”, Encyclopædia Iranica (the Mamluk ashrafi, and the tūmān in gold, 1552–1786)',

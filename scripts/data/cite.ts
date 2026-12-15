@@ -1548,6 +1548,37 @@ export const BOOKS = {
 		file: '.cache/books/edvinsson-2010-ch4.pdf',
 		offset: -132
 	},
+	'ehrenkreutz-1959': {
+		citation:
+			'Ehrenkreutz, A. S. (1959). Studies in the monetary history of the Near East in the Middle Ages: the standard of fineness of some types of dinars. JESHO 2(2), 128–161',
+		url: 'https://www.jstor.org/stable/3596018',
+		file: '.cache/books/ehrenkreutz-1959.pdf',
+		offset: -126
+	},
+	'iranica-dinar': {
+		citation: 'Bates, M. L., “Dinar. ii. In Islamic Persia”, Encyclopædia Iranica',
+		url: 'https://www.iranicaonline.org/articles/dinar/dinar-ii-in-islamic-persia/',
+		file: '.cache/books/iranica-dinar.pdf'
+	},
+	'iranica-dirham': {
+		citation: 'Bates, M. L., “Dirham. ii. In the Islamic Period”, Encyclopædia Iranica',
+		url: 'https://www.iranicaonline.org/articles/dirham/dirham-ii-in-the-islamic-period/',
+		file: '.cache/books/iranica-dirham.pdf'
+	},
+	'bacharach-1973': {
+		citation:
+			'Bacharach, J. L. (1973). The dinar versus the ducat. International Journal of Middle East Studies, 4(1), 77–96',
+		url: 'https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/diner-versus-the-ducat/235FC7AF8D4DC061BB5EE60CAEBBC4C1',
+		file: '.cache/books/bacharach-1973.pdf',
+		offset: -75,
+		// The scan's text layer reads the middle dot as a hyphen or apostrophe, and ā as d.
+		fixes: [
+			['4-25 grams', '4.25 grams'],
+			['3-41 grams', '3.41 grams'],
+			["Qayitbay \n3'37", 'Qayitbay 3.37'],
+			['mithqdl', 'mithqal']
+		]
+	},
 	'munro-2009': {
 		citation:
 			'Munro, J. H. (2009). Coinage and monetary policies in Burgundian Flanders during the late-medieval “bullion famines”, 1384–1482 (Working Paper 361, Department of Economics, University of Toronto), Table 1A, “The Flemish silver groot: silver contents and values, 1300–1482”',

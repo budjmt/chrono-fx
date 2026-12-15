@@ -1425,8 +1425,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
 - 2026-12-14: the Mamluk ashrafi (`X-EGA`, 1407–1517) added from Fragner ("Ašrafī": first minted in 810/1407–08, about
   3.45 g, the ducat's or the florin's "standard and fineness") and Wikipedia ("Mamluk Sultanate", Internet Archive copy:
   conquered by the Ottomans in 1517): 3.43 g of gold at the ducat's 99.47% (3.40 g at the florin's 98.6%), C from 1425;
-  D for 1407–1424, as Wikipedia has the Mamluks minting gold again only in 1425–26. Still open: the Mamluk dinar and
-  dirham before 1407 (1250–1406), and assays of the ashrafi (Bacharach, "The Dinar Versus the Ducat", IJMES 4, 1973).
+  D for 1407–1424, as Wikipedia has the Mamluks minting gold again only in 1425–26. Bacharach followed up
+  on 2026-12-15 (below).
 - 2026-12-14: three colonial pounds of account added from Allen–Unger's Currencies table (McCusker's rates on London,
   at sterling's silver; Virginia after 1775 from Carr and Walsh), C: New York (`X-USN`, 1683–1783), Pennsylvania
   (`X-USP`, 1683–1790) and Virginia (`X-USV`, 1691–1790). Massachusetts's series is not used (29.8 g of silver in 1649
@@ -1450,6 +1450,20 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
 - 2026-12-14: the Neapolitan ducat back to 1734 (`X-ITN`), from Italian Wikipedia ("Grano (moneta)"): the carlino of
   10 grana 1.8 g fine under Charles III (B), 1.85 g from 1759 (B), carried to 1817 (C); a ducat is 100 grana (derived).
   Still open: the ducat before 1734 (the viceroyalty) and Cologne's albus.
+- 2026-12-15: Egypt's gold from Bacharach, "The Dinar Versus the Ducat" (IJMES 4, 1973, the user's copy): the
+  Ayyubid and Mamluk dinar traded as a mithqal of 4.25 g (`X-EGM`, 1171–1424), C, the coins of varying weight and
+  "a very high degree of fineness"; the Mamluk ashrafi (`X-EGA`) now starts in 1425, when Barsbay first ordered it
+  (Fragner's 1407–08 in the note), at Bacharach's 3.41 g (C), Qaytbay's 3.37 g for 1468–1496 (C) and at most that to
+  1517 (D). Links for reading only: Fatimid dinar to the mithqal in 1171 at par, the mithqal to the ashrafi in 1425
+  at 1.05 (Table II). Still open: the Mamluk dirham (no silver standard here).
+- 2026-12-15: the Abbasid dinar (`X-XAD`, 750–1258) and dirham (`X-XAH`, valued 750–999). Weights from Encyclopædia
+  Iranica ("Dinar. ii", "Dirham. ii", the user's copies): 4.25 g, and 7/10 of it. The dinar's gold from Ehrenkreutz.
+  JESHO 2 (1959, the user's copy): 96% for 750–812 (121 dinars without a mint name, C); 94% for al-Ma'mun's debased
+  coins of 813–832 (median of Table IV, derived, D); 96% for Baghdad 833–945 (C); 92.5% for 1214–1258 (13 coins, D,
+  as the weight had no standard after 974). JESHO 6 (1963), read from MMIE's transcription by the user's decision:
+  93% for 946–999 (C) and 64% for 1000–1055 (D). No values 1056–1213. The dirham at its weight taken as fine, D,
+  until it was debased in the 11th century. Links for reading only from the Umayyad coins at par. Still open: dirham
+  assays.
 - 2026-12-14: Chinese cash in the late Tang (`X-CNW`): gold at 8,000 cash a Tang ounce of 37.3 g in 836–859 (Zhao Lin,
   in Peng p. 282), D, which joins the high Tang point (734) to the Song (980). Eastern Han to Sui (9–712) is left open:
   Peng's gold prices there are undated ("Possibly it was a Three Kingdoms, Jin or still later price").

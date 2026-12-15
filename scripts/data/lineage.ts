@@ -1130,6 +1130,54 @@ export const LINEAGE: LineageLink[] = [
 			note: `The Spanish dollar passed for ${rating} at Independence (Robert Morris, 15 January 1782, quoted by Chalmers); the US dollar replaced the states’ pounds in the 1790s. The pound converts by its own silver, not through this link.`
 		})
 	),
+	// R-024: the Umayyad dinar and dirham into the Abbasid, at par (the same standards). Shown only.
+	link('X-XUD', 'X-XAD', '0750', 1, 'C', {
+		...OFFICIAL(
+			'Encyclopædia Iranica, “Dinar”',
+			book(
+				'iranica-dinar',
+				1,
+				'In 132/750, when the Omayyad caliphate was overthrown by the ʿAbbasids, the caliphal mint for gold was removed to Iraq'
+			)
+		),
+		informational: true,
+		note: 'The Abbasids kept the Umayyad dinar of 4.25 g.'
+	}),
+	link('X-XDH', 'X-XAH', '0750', 1, 'C', {
+		...OFFICIAL(
+			'Encyclopædia Iranica, “Dirham”',
+			book(
+				'iranica-dirham',
+				1,
+				'Commencing with the ʿAbbasid caliphate (132/750), a series of changes in the appearance and weight standard of the dirham were made'
+			)
+		),
+		informational: true,
+		note: 'The dirham kept its standard of 7/10 of the mithqal.'
+	}),
+	// R-024: Egypt's gold, the Fatimid dinar to the mithqal of the Ayyubids and Mamluks (1171), and
+	// the mithqal to Barsbay's ashrafi (1425), traded at 105% of the mithqal (Bacharach, Table II).
+	// Shown, not used to convert: both are valued by their own gold.
+	link('X-EGF', 'X-EGM', '1171', 1, 'C', {
+		...OFFICIAL(
+			'Bacharach (1973), p. 84',
+			book(
+				'bacharach-1973',
+				84,
+				'this traditional weight standard for individual dinars was dropped and stamped pieces of coined gold of varying weight were issued.'
+			)
+		),
+		informational: true,
+		note: 'From Saladin’s rule in Egypt (1171) dinars were struck at any weight and traded as if each weighed a mithqal: the Fatimid standard kept as a unit of account.'
+	}),
+	link('X-EGM', 'X-EGA', '1425', 1.05, 'C', {
+		...OFFICIAL(
+			'Bacharach (1973), Table II',
+			book('bacharach-1973', 91, 'Circulating coins, post 829/1427')
+		),
+		informational: true,
+		note: 'Barsbay’s ashrafi of about 3.41 g was traded at about 105% of the mithqal (Bacharach, Table II).'
+	}),
 	// R-024: the daler kopparmynt into the riksdaler of 1777, at 72 marks (18 daler) to the riksdaler
 	// (Edvinsson, Table A4.7, "According to the mint reform of 1776"). Shown, not used to convert: the
 	// riksdaler's later units (banco, riksgälds) were not the riksdaler specie.
