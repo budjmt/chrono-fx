@@ -420,6 +420,12 @@ export const CONTEXT: Record<
 		context:
 			'Early medieval North India, 750–1299: the net silver of the Gurjara-Pratihara dramma, the Shahis’ coins, Gujarat’s gadhaiyā dramma and Delhi’s billon, from modern assays and Thakkura Pheru’s of 1318.'
 	},
+	'hogendorn-1986': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'West African cowries, 1700–1895: cowries to an ounce of gold at the Niger Bend and on the coast by period, and the coast’s value in sterling at Lagos from 1850, at the sovereign’s gold.'
+	},
 	'gibson-1964': {
 		group: 'fx',
 		tier: 'D',

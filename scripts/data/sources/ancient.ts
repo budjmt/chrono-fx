@@ -1010,8 +1010,37 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ducat'
 	},
 	{
+		id: 'X-NGC',
+		name: 'Cowrie (Guinea coast)',
+		aliases: [
+			'cowrie',
+			'cowries',
+			'cowry',
+			'shell money',
+			'Gold Coast',
+			'Slave Coast',
+			'Bight of Benin',
+			'Accra',
+			'Whydah',
+			'Ouidah',
+			'Lagos',
+			'Dahomey',
+			'Yoruba'
+		],
+		minorUnits: 0,
+		issuers: [],
+		region: 'africa',
+		// Cowries were money on the coast from the early 16th century (Hogendorn and Johnson, Table 9.5);
+		// valued from 1700 to 1895 (Tables 9.2 and 9.4).
+		validFrom: 1500,
+		validTo: 1900,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Shell money'
+	},
+	{
 		id: 'X-MLC',
-		name: 'Cowrie (Mali and Songhay)',
+		name: 'Cowrie (Niger Bend)',
 		aliases: [
 			'cowrie',
 			'cowries',
@@ -1022,14 +1051,17 @@ export const ANCIENT: Currency[] = [
 			'Songhay',
 			'Gao',
 			'Timbuktu',
+			'Jenne',
+			'Niger Bend',
 			'Ibn Battuta'
 		],
 		minorUnits: 0,
 		issuers: [],
 		region: 'africa',
-		// Ibn Battuta saw cowries as money at Mali and Gao in 1352–1353; the Songhay empire fell in 1591.
+		// Ibn Battuta saw cowries as money at Mali and Gao in 1352–1353; still taken at Timbuktu and
+		// Jenne in the 19th century (Hogendorn and Johnson, Table 9.3, to 1902). Valued to 1850.
 		validFrom: 1352,
-		validTo: 1591,
+		validTo: 1900,
 		kind: 'national',
 		metal: 'XAU',
 		wiki: 'Shell money'
@@ -7502,6 +7534,88 @@ const aksum = (
  * 0.0037 g of gold a shell (derived), D. One traveller's rate in one year.
  */
 const BATTUTA = (quote: string | string[]) => doc('gibb-1929', quote);
+/**
+ * Cowries in West Africa (R-024, 2026-12-15), from Hogendorn and Johnson, The Shell Money of the
+ * Slave Trade (1986), read by the Chrome worker from the user's borrowed copy. Table 9.2 gives
+ * cowries to an ounce of gold for two markets, the Niger Bend and the coast, by period; Table 9.4
+ * the coast's value in sterling, 1850–1895. Rated D: one figure for a period, often approximate.
+ * By the user's decision, two currencies: the Niger Bend's (X-MLC, with Ibn Battuta's rate before)
+ * and the Guinea coast's (X-NGC).
+ */
+const HOGENDORN = (page: string, quote: string | string[]) =>
+	read(
+		`Hogendorn, J. and Johnson, M. (1986). The Shell Money of the Slave Trade. Cambridge: Cambridge University Press, ${page}`,
+		'https://archive.org/details/shellmoneyofslav0000hoge',
+		quote
+	);
+const COWRIES_TO_GOLD = HOGENDORN('p. 132, Table 9.2', 'Cowries to one ounce of gold');
+const COWRIES_IN_STERLING = HOGENDORN(
+	'p. 140, Table 9.4',
+	'Value of one head (2,000 cowries) in terms of shillings and pence, 1850–1895, at Accra, Whydah, and Lagos'
+);
+const perOunceOfGold = (
+	years: [Year, Year],
+	count: number,
+	how: string,
+	[fewest, most]: [number, number] = [count, count]
+): Standard => ({
+	years,
+	grams: TROY_OUNCE / count,
+	low: TROY_OUNCE / most,
+	high: TROY_OUNCE / fewest,
+	tier: 'D',
+	how: `${how}: ${count.toLocaleString('en-GB')} cowries to an ounce of gold, ${(TROY_OUNCE / count).toFixed(5)} g of gold a shell (derived).`,
+	cites: [COWRIES_TO_GOLD],
+	source: 'hogendorn-1986'
+});
+const NIGER_BEND_COWRIES: Standard[] = [
+	perOunceOfGold(
+		[1700, 1750],
+		20_000,
+		'The Niger Bend, c. 1700–1750 (or 16,000)',
+		[16_000, 20_000]
+	),
+	perOunceOfGold([1780, 1780], 20_000, 'The Niger Bend, c. 1780'),
+	perOunceOfGold([1810, 1816], 20_000, 'The Niger Bend, c. 1810–1816'),
+	perOunceOfGold([1820, 1820], 20_000, 'The Niger Bend, c. 1820'),
+	perOunceOfGold([1850, 1850], 25_000, 'The Niger Bend, c. 1850')
+];
+/** The sovereign's gold, 7.32238 g to the pound (as in curation.ts), for Lagos's sterling values. */
+const SOVEREIGN = 7.32238;
+const lagos = (
+	year: number,
+	pence: number,
+	[lo, hi]: [number, number] = [pence, pence]
+): Standard => ({
+	years: [year, year],
+	grams: (SOVEREIGN * pence) / 240 / 2000,
+	low: (SOVEREIGN * lo) / 240 / 2000,
+	high: (SOVEREIGN * hi) / 240 / 2000,
+	tier: 'D',
+	how: `Lagos, ${year}: ${pence === lo && pence === hi ? `${pence} pence` : `${lo}–${hi} pence`} sterling for a head of 2,000 cowries, at the sovereign’s 7.32238 g of gold to the pound: ${((SOVEREIGN * pence) / 240 / 2000).toFixed(6)} g a shell (derived).`,
+	cites: [COWRIES_IN_STERLING],
+	source: 'hogendorn-1986'
+});
+const COAST_COWRIES: Standard[] = [
+	perOunceOfGold(
+		[1700, 1750],
+		15_680,
+		'The Guinea coast, c. 1700–1750 (15,360–16,000, the middle taken)',
+		[15_360, 16_000]
+	),
+	perOunceOfGold([1780, 1780], 32_000, 'The Guinea coast, c. 1780'),
+	perOunceOfGold([1810, 1816], 25_600, 'The Guinea coast, c. 1810–1816'),
+	perOunceOfGold([1820, 1820], 32_000, 'The Guinea coast, c. 1820'),
+	perOunceOfGold([1850, 1850], 38_400, 'The Guinea coast, c. 1850'),
+	lagos(1853, 48),
+	lagos(1855, 30),
+	lagos(1859, 19.75, [18, 21.5]),
+	lagos(1863, 16),
+	lagos(1870, 15),
+	lagos(1876, 12),
+	lagos(1882, 6.5),
+	lagos(1895, 6)
+];
 const COWRIE_STANDARDS: Standard[] = [
 	{
 		years: [1352, 1353],
@@ -9006,7 +9120,13 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-INK', hub: 'XAU', reach: REACH, anchors: anchorsOf(KUSHAN_STANDARDS) },
 	{ id: 'X-ETA', hub: 'XAU', reach: REACH, anchors: anchorsOf(AKSUM_STANDARDS) },
 	{ id: 'X-EGF', hub: 'XAU', reach: REACH, anchors: anchorsOf(FATIMID_STANDARDS) },
-	{ id: 'X-MLC', hub: 'XAU', reach: REACH, anchors: anchorsOf(COWRIE_STANDARDS) },
+	{
+		id: 'X-MLC',
+		hub: 'XAU',
+		reach: REACH,
+		anchors: anchorsOf([...COWRIE_STANDARDS, ...NIGER_BEND_COWRIES])
+	},
+	{ id: 'X-NGC', hub: 'XAU', reach: REACH, anchors: anchorsOf(COAST_COWRIES) },
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
 	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
 	{ id: 'X-EGA', hub: 'XAU', reach: REACH, anchors: anchorsOf(MAMLUK_STANDARDS) },
@@ -9247,6 +9367,8 @@ export const ANCIENT_CITES = [
 		...STAVRATON_STANDARDS,
 		...MEROVINGIAN_STANDARDS,
 		...UMAYYAD_STANDARDS,
+		...NIGER_BEND_COWRIES,
+		...COAST_COWRIES,
 		...ABBASID_DINAR_STANDARDS,
 		...ABBASID_DIRHAM_STANDARDS,
 		...PRATIHARA_STANDARDS,

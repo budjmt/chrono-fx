@@ -1966,6 +1966,17 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(silver('X-AFS', 800), 2.3, 1e-4);
 	});
 
+	it('values cowries in gold at the Niger Bend and on the Guinea coast (R-024)', () => {
+		const OZ = 31.1034768;
+		const gold = (id: string, y: number) => amount(run(1, id, y, 'XAU', y, 'cti')) * OZ;
+		// Table 9.2: 20,000 to the ounce at the Niger Bend in 1780, 32,000 on the coast.
+		near(gold('X-MLC', 1780), OZ / 20_000, 1e-4);
+		near(gold('X-NGC', 1780), OZ / 32_000, 1e-4);
+		expect(run(1, 'X-NGC', 1780, 'XAU', 1780, 'cti')).toMatchObject({ tier: 'D' });
+		// Table 9.4: Lagos, 1s for 2,000 cowries in 1876, at the sovereign's gold.
+		near(gold('X-NGC', 1876), (7.32238 * 12) / 240 / 2000, 1e-4);
+	});
+
 	it('values the Abbasid dinar by Ehrenkreutz’s fineness, and the dirham by its weight (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-XAD', y, 'XAU', y, 'cti');

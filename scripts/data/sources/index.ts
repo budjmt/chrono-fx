@@ -901,6 +901,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/livingwithoutsil0000deye'
 		}
 	},
+	'hogendorn-1986': {
+		id: 'hogendorn-1986',
+		name: 'Hogendorn and Johnson, The Shell Money of the Slave Trade (1986): cowries to gold and sterling in West Africa',
+		url: 'https://archive.org/details/shellmoneyofslav0000hoge',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Hogendorn, J. and Johnson, M.',
+			date: '1986',
+			title: 'The Shell Money of the Slave Trade',
+			detail: 'Cambridge University Press, Tables 9.2 and 9.4, pp. 132, 140',
+			url: 'https://archive.org/details/shellmoneyofslav0000hoge'
+		}
+	},
 	'gibson-1964': {
 		id: 'gibson-1964',
 		name: 'Gibson, The Aztecs Under Spanish Rule (1964): cacao beans to the real, 1540–1700',

@@ -1456,6 +1456,13 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (Fragner's 1407–08 in the note), at Bacharach's 3.41 g (C), Qaytbay's 3.37 g for 1468–1496 (C) and at most that to
   1517 (D). Links for reading only: Fatimid dinar to the mithqal in 1171 at par, the mithqal to the ashrafi in 1425
   at 1.05 (Table II). Still open: the Mamluk dirham (no silver standard here).
+- 2026-12-15: cowries, from Hogendorn and Johnson, The Shell Money of the Slave Trade (1986), read by the Chrome worker
+  from the user's borrowed copy; two currencies by the user's decision. The Niger Bend (`X-MLC`, renamed, now to
+  1900): Table 9.2's 20,000 to an ounce of gold from 1700 to 1820 and 25,000 in 1850, after Ibn Battuta's rate of
+  1352 (Table 9.2's 14th-century 8,000 agrees with it within 6%). The Guinea coast (`X-NGC`, 1500–1900, valued
+  1700–1895): 15,360–16,000 to the ounce in 1700–50, 25,600–38,400 to 1850, then Lagos's sterling values (Table
+  9.4) at the sovereign's gold. All D. Leo Africanus's bracketed 2,667 (c. 1520) and Table 9.4's unclear 1881 are
+  left out.
 - 2026-12-15: early medieval North India from Deyell, Living Without Silver (1990), read by the Chrome worker from the
   user's borrowed copy: the Gurjara-Pratihara dramma (`X-INV`, 750–1000: 1.83, 1.38, 0.88 g of silver), the Shahis'
   coins (`X-AFS`, 750–1001: 2.3 g, then 1.94 g at D), Gujarat's gadhaiyā dramma (`X-INC`, 940–1299, Pheru's net
