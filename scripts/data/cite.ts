@@ -92,6 +92,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// GOV.UK's page now (2019 on) and the Internet Archive's copies of it from 2014 (2005–2014) and
 	// January 2019 (2012–2019).
 	// Cripps, "The Structure of Prices in the Neo-Sumerian Economy (I)", CDLJ 2017:2 (CC BY 4.0).
+	'reger-1994': {
+		citation:
+			'Reger, G. (1994). Regionalism and Change in the Economy of Independent Delos, 314–167 B.C. Berkeley: University of California Press (UC Press E-Books Collection)',
+		url: 'https://publishing.cdlib.org/ucpressebooks/public/book/regionalism-and-change-in-the-economy-of-independent-delos.html',
+		text: 'https://publishing.cdlib.org/ucpressebooks/public/book/regionalism-and-change-in-the-economy-of-independent-delos.html',
+		html: true
+	},
 	'cripps-2017': {
 		citation:
 			'Cripps, E. L. (2017). The structure of prices in the Neo-Sumerian economy (I): barley:silver price ratios. Cuneiform Digital Library Journal 2017:2',

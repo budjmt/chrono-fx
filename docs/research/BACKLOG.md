@@ -2572,8 +2572,8 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
-- **Gap:** `X-XWT` gives no result for 675–793, 795–799, 1071–1160, 1162–1169, 1171–1207, 1228–1229, 394–74 BCE, 70 BCE – 1 CE and
-  1069–416 BCE. A second late-Republican point within a century of 72 BCE, in denarii, would join Cicero's (E).
+- **Gap:** `X-XWT` gives no result for 675–793, 795–799, 1071–1160, 1162–1169, 1171–1207, 1228–1229, 394–283 BCE, 168–74 BCE,
+  70 BCE – 1 CE and 1069–416 BCE. A second late-Republican point within a century of 72 BCE, in denarii, would join Cicero's (E).
 - **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
   years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval
   grain market prints only figures; the user chose to cite the prices as facts. The file's values equal Allen–Unger's
@@ -2583,10 +2583,14 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   only neighbouring points with the same hub. Joining the hyperpyron's 1170 and 1227 across England's points would
   need a precedence rule in the engine for every series, would put a Constantinople estimate beside English prices,
   and would step at 1208, for 37 years at E.
+- **Done 2026-12-14 (Claude Code):** Delos 282–169 BCE from Reger (1994, free to read in the UC Press E-Books
+  Collection): the temple's wheat in Athenian-standard drachmas, seven monthly prices in 282 BCE and one each in 190,
+  178, 174 and 169 BCE, C, joined between them (E). The Massinissa sale (3 to 4 dr 1 ob, "considerably below the
+  market price") is not used. Reger's barley prices (Table III.4) could serve "In barley" for the same years.
 - **Question:** (1) A wheat price in English or other western European silver for the 1170s–1200s, which would join
   Clark's 1208 directly (none found in an open source). (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
   and Miletos 1073, which R-050 left unconverted until their documents are checked: are they sound? (3) An open
-  source for Hellenistic or Ptolemaic wheat in drachmas an artaba, 394 BCE – 1 CE.
+  source for wheat in 394–283 BCE (would join Athens's 404 BCE and Delos's 282 BCE) and 168 BCE – 1 CE.
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.
 
 ## Ideas (post-v1)

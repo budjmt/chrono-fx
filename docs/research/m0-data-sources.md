@@ -1427,6 +1427,15 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Wheat on Delos, 282–169 BCE (2026-12-14, R-088):** Gary Reger, _Regionalism and Change in the Economy of
+  Independent Delos, 314–167 B.C._ (University of California Press, 1994), read in the UC Press E-Books Collection,
+  where it is free to read (copyright the publisher; prices cited as facts with short quotes). Appendix III, Table
+  III.5 (wheat): 282 BCE, months 1–5, 8 and 9, 7, 6½, 6, 4½, 6⅚, 7 and 10 drachmas a medimnos (IG XI 2.158A37–47),
+  unmilled, the temple paying "a substantial milling cost" besides; 190, 178, 174 and 169 BCE, 10, 10, 11 and 10
+  drachmas, bought for the Posideia (also Table 4.7). The hieropoioi converted "all payments into" Athenian-standard
+  equivalents (ch. 1), so hub `X-XAR`; Reger argues the temple bought "on the open market at fair market prices".
+  His medimnos: 48 khoinikes = 52.176 l (Athens's point keeps Wikipedia's 51.84). 282 BCE at the geometric mean, 6.67
+  dr (derived), with the monthly range; C for all five. Joined 281–170 BCE (E); not to Athens's 404 BCE (123 years).
 - **Wheat in Sicily, 73–71 BCE (2026-12-14, R-088):** Cicero, _Against Verres_ 2.3.189, in Yonge's translation
   (1851, public domain, Internet Archive's text, p. 380): "when a modius of wheat in Sicily cost two sesterces, as his
   letter which was sent to you declares, or at most, three", while "the senate had valued that corn at four sesterces

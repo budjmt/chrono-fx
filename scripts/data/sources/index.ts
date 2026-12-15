@@ -1146,6 +1146,24 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.1017/S0959774323000355'
 		}
 	},
+	'reger-1994': {
+		id: 'reger-1994',
+		name: 'Reger, Regionalism and Change in the Economy of Independent Delos (1994): wheat prices on Delos, 282–169 BCE',
+		url: 'https://publishing.cdlib.org/ucpressebooks/public/book/regionalism-and-change-in-the-economy-of-independent-delos.html',
+		license:
+			'© University of California Press; free to read in the UC Press E-Books Collection. Prices cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Reger, G.',
+			date: '1994',
+			title: 'Regionalism and Change in the Economy of Independent Delos, 314–167 B.C.',
+			detail:
+				'Appendix III, Table III.5 (wheat); Table 4.7; ch. 1 (currencies); weights and measures',
+			publisher: 'University of California Press',
+			url: 'https://publishing.cdlib.org/ucpressebooks/public/book/regionalism-and-change-in-the-economy-of-independent-delos.html',
+			retrieved: '2026-12-14'
+		}
+	},
 	'yonge-1851': {
 		id: 'yonge-1851',
 		name: 'Cicero, Against Verres (Yonge’s translation, 1851): wheat prices in Sicily, 73–71 BCE',

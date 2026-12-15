@@ -745,6 +745,12 @@ export const CONTEXT: Record<
 		context:
 			'The gold deben of about 13.6 g, about 2700–1550 BCE, valued in silver at Egypt’s low gold:silver ratios before 1100 BCE, 2 to 3.33 (about 35 g of silver); few ratios survive, so rated E.'
 	},
+	'reger-1994': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Wheat on Delos, 282–169 BCE: what Apollo’s temple paid, in the accounts its officials kept in Athenian-standard drachmas, as Reger tabulates them. In 282 BCE seven monthly prices of 4½ to 10 drachmas a medimnos of 52.2 litres; in 190–169 BCE 10 to 11, bought for a festival. Real purchases, which Reger argues were at market prices, on one Aegean island.'
+	},
 	'yonge-1851': {
 		group: 'fx',
 		tier: 'D',

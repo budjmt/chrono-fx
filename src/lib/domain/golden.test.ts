@@ -2504,6 +2504,23 @@ describe('golden: wheat in Sicily, 73–71 BCE, from Cicero (R-088)', () => {
 	});
 });
 
+describe('golden: wheat on Delos, 282–169 BCE, from Reger (R-088)', () => {
+	it('prices an Athenian drachma from the temple accounts, 52.176 litres a medimnos, C', () => {
+		// 282 BCE (-281): geometric mean of 7, 6.5, 6, 4.5, 6.833, 7 and 10 drachmas a medimnos.
+		const mean = Math.exp([7, 6.5, 6, 4.5, 6.833, 7, 10].reduce((s, x) => s + Math.log(x), 0) / 7);
+		const r = run(1, 'X-XAR', -281, 'X-XWT', -281, 'cti');
+		near(amount(r), 0.52176 / mean, 1e-5);
+		expect(r).toMatchObject({ tier: 'C' });
+		// 174 BCE (-173): 11 drachmas.
+		near(amount(run(1, 'X-XAR', -173, 'X-XWT', -173, 'cti')), 0.52176 / 11, 1e-5);
+	});
+
+	it('joins 282 and 190 BCE (E), but not back to Athens’s 404 BCE', () => {
+		expect(run(1, 'X-XAR', -230, 'X-XWT', -230, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'X-XAR', -340, 'X-XWT', -340, 'cti').ok).toBe(false);
+	});
+});
+
 describe('golden: wheat in Egypt, 1–24 CE (M5)', () => {
 	it('carries Harper’s 8.1 drachmai an artaba back to the first quarter-century (D)', () => {
 		// 8.1 / 4 × 3.36 g over 0.388 hl: 17.5 g of silver a hectolitre (Harper pp. 814–815).

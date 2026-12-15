@@ -3544,6 +3544,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			anchors: [
 				egyptWheat(),
 				athensWheat(),
+				...delosWheat(),
 				verresWheat(),
 				harperEarlyWheat(),
 				...(await harperWheat()),
@@ -4835,6 +4836,65 @@ const athensWheat = (): AncientAnchor => ({
 	note: `Wheat in Athens at the end of the 5th century BCE: 3 drachmas a medimnos of 51.84 litres, ${(MEDIMNOS_LITRES / 3).toFixed(1)} litres a drachma. ${ATHENS_WHEAT_CITES.map(citeText).join(' ')}`,
 	hub: 'X-XAR'
 });
+/**
+ * Wheat on Delos, 282–169 BCE, from the temple accounts as Reger tabulates them (Appendix III, Table
+ * III.5): drachmas a medimnos, which the hieropoioi kept in Athenian-standard equivalents, at his
+ * 52.176 litres a medimnos. 282 BCE: seven monthly prices, 4½ to 10 dr, unmilled (milling was paid
+ * apart); 190, 178, 174 and 169 BCE: one purchase each for the Posideia, 10 to 11 dr. C: real
+ * purchases, which Reger argues were at market prices, on one island.
+ */
+const DELOS_MEDIMNOS_HL = 0.52176;
+const DELOS_WHEAT_CITES = [
+	doc('reger-1994', 'converting all payments into'),
+	doc(
+		'reger-1994',
+		'The evidence favors the hypothesis that the hieropoioi bought commodities for temple use on the open market at fair market prices.'
+	),
+	doc('reger-1994', '48 khoinikes = 52.176 l'),
+	doc(
+		'reger-1994',
+		'Provided for first three, then two for seven months in 282 B.C. , perhaps partly in lieu of wages, or bought for the Posideia.'
+	),
+	doc('reger-1994', 'For wheat the temple bore a substantial milling cost'),
+	doc('reger-1994', '158A42–43 282 4 4.500 1.8750'),
+	doc('reger-1994', '158A46–47 282 9 10.000 1.8750'),
+	doc('reger-1994', 'price of wheat 10 dr'),
+	doc('reger-1994', 'price of wheat 11 dr')
+];
+const DELOS_282 = [7, 6.5, 6, 4.5, 6.833, 7, 10];
+const DELOS_LATER: [number, number, string][] = [
+	[-189, 10, 'ID 401.22'],
+	[-177, 10, 'ID 445.13'],
+	[-173, 11, 'ID 440A69'],
+	[-168, 10, 'ID 461Bb53']
+];
+const delosHl = (drachmas: number) => DELOS_MEDIMNOS_HL / drachmas;
+const delosWheat = (): AncientAnchor[] => {
+	const mean = Math.exp(DELOS_282.reduce((s, x) => s + Math.log(x), 0) / DELOS_282.length);
+	const cites = DELOS_WHEAT_CITES.map(citeText).join(' ');
+	return [
+		{
+			year: -281,
+			span: 0,
+			value: delosHl(mean),
+			low: delosHl(Math.max(...DELOS_282)),
+			high: delosHl(Math.min(...DELOS_282)),
+			tier: 'C',
+			source: 'reger-1994',
+			note: `Wheat on Delos, 282 BCE: seven monthly prices in the temple accounts (IG XI 2.158), 4½ to 10 drachmas a medimnos, ${mean.toFixed(2)} on average (geometric, derived), unmilled; at 52.176 litres a medimnos, ${(100 * delosHl(mean)).toFixed(1)} litres a drachma. The accounts are kept in Athenian-standard drachmas. ${cites}`,
+			hub: 'X-XAR'
+		},
+		...DELOS_LATER.map(([year, drachmas, ref]) => ({
+			year,
+			span: 0,
+			value: delosHl(drachmas),
+			tier: 'C' as const,
+			source: 'reger-1994',
+			note: `Wheat on Delos, ${1 - year} BCE: ${drachmas} drachmas a medimnos, bought for the Posideia (${ref}, as Reger tabulates it); at 52.176 litres a medimnos, ${(100 * delosHl(drachmas)).toFixed(1)} litres a drachma (derived). The accounts are kept in Athenian-standard drachmas. ${cites}`,
+			hub: 'X-XAR'
+		}))
+	];
+};
 const ATHENS_WAGE_CITES = [
 	wiki(
 		'Ancient drachma',
@@ -8503,6 +8563,7 @@ export const ANCIENT_CITES = [
 	...BARLEY_NORM_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 2600–583 BCE (Ur III norm)', cite })),
 	...RATION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 3300–2601 BCE (ration)', cite })),
 	...VERRES_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 73–71 BCE (Sicily)', cite })),
+	...DELOS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 282–169 BCE (Delos)', cite })),
 	...SHEKEL_FROM_CITES.map((cite) => ({ label: 'ANCIENT X-XBS from 2600 BCE (Fara)', cite })),
 	...UR3_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2100–2004 BCE (Ur III)', cite })),
 	...ESHNUNNA_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2003–1850 BCE (Eshnunna)', cite })),
