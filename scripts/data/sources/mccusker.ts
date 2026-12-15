@@ -570,6 +570,40 @@ const PARS: Record<string, Par[]> = {
 		}
 	]
 };
+/**
+ * The Leeward Islands (R-076, 2026-12-15): by 1799 Antigua, Montserrat, Nevis and St Kitts rated
+ * the dollar at 9s and the doubloon at 16 dollars, £7 4s (Chalmers pp. 73, 76), 2.25 to the pound
+ * sterling at the doubloon's 64s; their Acts later converted currency to sterling at £225 to £100
+ * (p. 78), the same. 1776–1798 are bridged at E.
+ */
+const LEEWARD_9S = [
+	CHALMERS(73, [
+		'one uniform rating of the dollar at 9s. throughout the Leeward Islands',
+		'the doubloon was uniformly rated at 16 dollars'
+	]),
+	CHALMERS(
+		76,
+		'Antigua, Montserrat, Nevis, and St. Kitts agreed in having a common rating of the dollar at 9s., or 12 bits'
+	),
+	CHALMERS(77, 'As doubloons thus became equivalent to 64 s. sterling (their proper value)')
+];
+export const LEEWARD_CONVERSION = CHALMERS(78, [
+	'assimilate the money of account to sterling',
+	'Antigua, 13th January 1847; St. Kitts, 20th August 1849',
+	'Nevis, 18th November 1858',
+	'The rates per 100',
+	'for the four original Leeward Islands'
+]);
+const leeward = (to: number): Par => ({
+	years: [1799, to],
+	shillings: 144,
+	tier: 'C',
+	how: `the dollar rated at 9s and the doubloon at 16 dollars, £7 4s currency, from 1799; the island’s Act converting its currency to sterling (${to + 1}) used £225 to £100, the same`,
+	cites: [...LEEWARD_9S, LEEWARD_CONVERSION]
+});
+PARS['X-AGC'] = [leeward(1846)];
+PARS['X-KNC'] = [leeward(1848)];
+PARS['X-KNN'] = [leeward(1857)];
 export const WEST_INDIES_PAR_CITES: Citation[] = [
 	DOUBLOON_STERLING,
 	DOUBLOON_1838,
@@ -647,7 +681,7 @@ export const WEST_INDIES: Currency[] = [
 		'Antigua',
 		['Leeward Islands', 'Leeward money'],
 		1704,
-		1775
+		1846
 	),
 	pound(
 		'X-KNC',
@@ -655,9 +689,9 @@ export const WEST_INDIES: Currency[] = [
 		'St Christopher',
 		['St Kitts', 'Saint Kitts', 'Leeward Islands'],
 		1710,
-		1775
+		1848
 	),
-	pound('X-KNN', 'Nevis pound (currency)', 'Nevis', ['Leeward Islands'], 1706, 1775),
+	pound('X-KNN', 'Nevis pound (currency)', 'Nevis', ['Leeward Islands'], 1706, 1857),
 	pound('X-GDC', 'Grenada pound (currency)', 'Grenada', ['Windward Islands'], 1763, 1775),
 	pound(
 		'X-BMC',

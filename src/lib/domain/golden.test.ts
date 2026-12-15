@@ -1961,6 +1961,10 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-JMC', 1795, 'GBP', 1795, 'cti')).toMatchObject({ tier: 'D' });
 		near(per('X-BBC', 1800), 90 / 64, 1e-5);
 		near(per('X-BBC', 1830), 100 / 64, 1e-5);
+		// The Leewards from 1799: the doubloon at £7 4s, 2.25 to the pound, the Acts' £225 to £100.
+		near(per('X-AGC', 1820), 2.25, 1e-5);
+		near(per('X-KNN', 1850), 2.25, 1e-5);
+		expect(run(1, 'X-KNC', 1820, 'GBP', 1820, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
 	it('values early medieval North India’s coins by Deyell’s silver (R-024)', () => {

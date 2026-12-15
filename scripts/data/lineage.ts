@@ -1358,6 +1358,28 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The Act of 1839 (3 Vic. cap. 39) made the currency of the United Kingdom Jamaica’s from 31 December 1840, settling contracts in currency at £166 13s 4d to £100 sterling'
 	}),
+	...(
+		[
+			['X-AGC', '1847-01-13', 'Antigua'],
+			['X-KNC', '1849-08-20', 'St Kitts'],
+			['X-KNN', '1858-11-18', 'Nevis']
+		] as const
+	).map(([id, date, island]) =>
+		link(id, 'GBP', date, 2.25, 'A', {
+			...OFFICIAL(
+				`${id} → GBP`,
+				book('chalmers-1893', 78, [
+					'assimilate the money of account to sterling',
+					'Antigua, 13th January 1847; St. Kitts, 20th August 1849',
+					'Nevis, 18th November 1858',
+					'The rates per 100',
+					'for the four original Leeward Islands'
+				]),
+				78
+			),
+			note: `${island}’s Act of ${date.slice(0, 4)} made sterling its money of account, converting currency at £225 to £100 sterling`
+		})
+	),
 	link('X-JMP', 'JMD', '1969-09-08', 0.5, 'B', {
 		...WIKI('Jamaican pound'),
 		note: 'The dollar was worth 10 shillings, half a pound'
