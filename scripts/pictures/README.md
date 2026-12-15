@@ -307,8 +307,15 @@ and the Pine Tree Flag of 1776; Rhode Island's anchor seal; New York's "George R
 ensign of 1775; the Pennsylvania Associators' flag of 1747; Virginia's colonial seal (a wax impression
 of 1767–1776 at the Met, CC0, and a drawing of 1714); the Moultrie flag of 1775 for South Carolina;
 the Calvert banner and the arms in Maryland's laws of 1765; North Carolina's provincial seals of 1730
-and 1767. Several are modern drawings or reconstructions (CC BY-SA), and say so. None was found for
-Georgia, New Jersey or Delaware; Connecticut's first seal (1639–1687) ends before its pound begins.
+and 1767. Several are modern drawings or reconstructions (CC BY-SA), and say so. No seal or flag of
+Georgia, New Jersey or Delaware from their pounds' years was found on Commons or in Wikipedia's articles
+on them (their state seals are modern drawings), so each has a picture of the colony instead: Kitchin's
+map of Maryland with the Delaware counties (1757), the view of Savannah of 1734, and the map of East
+and West New Jersey of 1706. Connecticut's first seal (1639–1687) ends before its pound begins.
+
+The cowries of the Niger bend and the Guinea coast came from the Maldives. Both galleries show money
+cowries on a Maldivian beach (Frédéric Ducarme, CC BY-SA 4.0) and Maldivian specimens at Naturalis
+(CC0).
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.

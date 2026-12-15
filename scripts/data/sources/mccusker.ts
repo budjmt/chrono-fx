@@ -809,40 +809,28 @@ const pound = (
 // From the first par McCusker dates (Barbados 1651, Bermuda 1658) or the first rate in his table;
 // to 1838 and 1839 for Barbados and Jamaica (Jamaica's own pound from 1840), and to the end of his
 // tables, 1775, elsewhere.
+// Each is named "<colony> pound". The period's own name, "<colony> currency" (the colony's money of
+// account, as against sterling), is an alias.
 export const WEST_INDIES: Currency[] = [
-	pound('X-BBC', 'Barbados pound (currency)', 'Barbados', ['Barbados money'], 1651, 1838),
-	pound('X-JMC', 'Jamaica pound (currency)', 'Jamaica', ['Jamaica money'], 1675, 1839),
-	pound(
-		'X-AGC',
-		'Antigua pound (currency)',
-		'Antigua',
-		['Leeward Islands', 'Leeward money'],
-		1704,
-		1846
-	),
+	pound('X-BBC', 'Barbados pound', 'Barbados', ['Barbados money'], 1651, 1838),
+	pound('X-JMC', 'Jamaica pound', 'Jamaica', ['Jamaica money'], 1675, 1839),
+	pound('X-AGC', 'Antigua pound', 'Antigua', ['Leeward Islands', 'Leeward money'], 1704, 1846),
 	pound(
 		'X-KNC',
-		'St Christopher pound (currency)',
+		'St Christopher pound',
 		'St Christopher',
 		['St Kitts', 'Saint Kitts', 'Leeward Islands'],
 		1710,
 		1848
 	),
-	pound('X-KNN', 'Nevis pound (currency)', 'Nevis', ['Leeward Islands'], 1706, 1857),
-	pound('X-GDC', 'Grenada pound (currency)', 'Grenada', ['Windward Islands'], 1763, 1840),
-	pound(
-		'X-BMC',
-		'Bermuda pound (currency)',
-		'Bermuda',
-		['Somers Isles', 'Bermuda money'],
-		1658,
-		1841
-	),
-	pound('X-MSC', 'Montserrat pound (currency)', 'Montserrat', ['Leeward Islands'], 1799, 1863),
-	pound('X-DMC', 'Dominica pound (currency)', 'Dominica', ['Leeward Islands'], 1798, 1841),
+	pound('X-KNN', 'Nevis pound', 'Nevis', ['Leeward Islands'], 1706, 1857),
+	pound('X-GDC', 'Grenada pound', 'Grenada', ['Windward Islands'], 1763, 1840),
+	pound('X-BMC', 'Bermuda pound', 'Bermuda', ['Somers Isles', 'Bermuda money'], 1658, 1841),
+	pound('X-MSC', 'Montserrat pound', 'Montserrat', ['Leeward Islands'], 1799, 1863),
+	pound('X-DMC', 'Dominica pound', 'Dominica', ['Leeward Islands'], 1798, 1841),
 	pound(
 		'X-VGC',
-		'Virgin Islands pound (currency)',
+		'Virgin Islands pound',
 		'Virgin Islands',
 		['Tortola', 'British Virgin Islands', 'Leeward Islands'],
 		1799,

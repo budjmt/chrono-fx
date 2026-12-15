@@ -6079,6 +6079,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-MLC': [
 		{
+			file: 'Monetaria moneta.JPG',
+			shape: 'object',
+			alt: 'Money cowries on a beach in the Maldives, where the cowries used as money in West Africa were gathered'
+		},
+		{
+			file: 'Naturalis Biodiversity Center - ZMA.MOLL.46738 - Monetaria moneta (Linnaeus, 1758) - Cypraeidae - Mollusc shell.jpeg',
+			shape: 'object',
+			alt: 'Money cowries from the Maldives (Naturalis Biodiversity Center)'
+		},
+		{
 			file: 'Comptage des Kawris dans un poste-Boucle du Niger.jpg',
 			shape: 'object',
 			alt: 'Counting cowries at a post in the Niger bend, about 1905 (photograph by Edmond Fortier)'
@@ -6396,12 +6406,22 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-USE': [
 		{
+			file: 'A map of Maryland with the Delaware counties and the southern part of New Jersey &c (NYPL b14946021-1258620).jpg',
+			shape: 'object',
+			alt: "Thomas Kitchin's map of Maryland with the Delaware counties, 1757 (New York Public Library)"
+		},
+		{
 			file: 'US-Colonial (DE-76)-Delaware-1 Jan 1776 OBV.jpg',
 			shape: 'note',
 			alt: 'Four shillings bill of Delaware, 1 January 1776'
 		}
 	],
 	'X-USG': [
+		{
+			file: 'SavannahColony.JPG',
+			shape: 'object',
+			alt: 'Savannah, the first town of the colony of Georgia, in 1734'
+		},
 		{
 			file: 'US-Colonial (GA-124)-Georgia-4 May 1778 OBV.jpg',
 			shape: 'note',
@@ -6421,6 +6441,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-USJ': [
+		{
+			file: 'A new mapp of East and West New Jarsey (sic) - being an exact survey LOC 97683601 (cropped).jpg',
+			shape: 'object',
+			alt: 'Map of East and West New Jersey, 1706 (Library of Congress)'
+		},
 		{
 			file: 'US-Colonial (NJ-179)-New Jersey-25 Mar 1776 OBV.jpg',
 			shape: 'note',
@@ -7030,6 +7055,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-NGC': [
+		{
+			file: 'Monetaria moneta.JPG',
+			shape: 'object',
+			alt: 'Money cowries on a beach in the Maldives, where the cowries used as money in West Africa were gathered'
+		},
+		{
+			file: 'Naturalis Biodiversity Center - ZMA.MOLL.46738 - Monetaria moneta (Linnaeus, 1758) - Cypraeidae - Mollusc shell.jpeg',
+			shape: 'object',
+			alt: 'Money cowries from the Maldives (Naturalis Biodiversity Center)'
+		},
 		{
 			file: 'String of cowrie shells, West Africa (NMAAHC 2014.182.59)',
 			shape: 'object',
