@@ -4424,6 +4424,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'AndronicosIIGoldHyperpyron.jpg',
 			shape: 'coin',
 			alt: 'Gold hyperpyron of Andronikos II Palaiologos, 1282–1328'
+		},
+		{
+			file: 'Hyperpyron of John V with John VI.jpg',
+			shape: 'coin',
+			alt: 'Hyperpyron of John V with John VI, 1347–1353'
 		}
 	],
 	'X-GRR': [
@@ -4438,6 +4443,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Monnaie - Italie, République de Florence, Florin, 1325, - btv1b11312505v (1 of 2).jpg',
 			shape: 'coin',
 			alt: 'Gold florin of Florence, 1325'
+		},
+		{
+			file: "1520 secondo semestre, fiorino d'oro XXX serie.JPG",
+			shape: 'coin',
+			alt: 'Gold florin of Florence, second half of 1520'
+		},
+		{
+			file: "Firenze, fiorino d'oro largo, 1450 II semestre, stemma canigiani.JPG",
+			shape: 'coin',
+			alt: 'Gold fiorino largo of Florence, second half of 1450'
 		}
 	],
 	'X-XFL': [
@@ -4684,6 +4699,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: "Ludovico manin, 105 zecchino d'oro, 1789-97.JPG",
 			shape: 'coin',
 			alt: 'Gold piece of 105 ducats (zecchini) of Ludovico Manin, the last doge, 1789–1797'
+		},
+		{
+			file: 'Antonio priuli, zecchino, 1618-23.jpg',
+			shape: 'coin',
+			alt: 'Gold ducat (zecchino) of Doge Antonio Priuli, 1618–1623 (Museo Correr)'
+		},
+		{
+			file: 'Andrea gritti, zecchino, 1523-38.jpg',
+			shape: 'coin',
+			alt: 'Gold ducat (zecchino) of Doge Andrea Gritti, 1523–1538 (Museo Correr)'
 		}
 	],
 	'X-XVL': [
@@ -5216,6 +5241,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Billion Tanka of Firuz Shah Tughlaq, circa 1351-1388 CE, Mint Hazrat Delhi. INHCRF Coin Museum, Nashik, Maharashtra.jpg',
 			shape: 'coin',
 			alt: 'Billon tanka of Firuz Shah Tughlaq, struck at Delhi, 1351–1388'
+		},
+		{
+			file: 'Quarter Tanka during the period of Ibrahim Lodhi.jpg',
+			shape: 'coin',
+			alt: 'Quarter tanka of Ibrahim Lodi, 1517–1526'
+		},
+		{
+			file: 'Coin of Bahlul Lodi.jpg',
+			shape: 'coin',
+			alt: 'Coin of Bahlul Lodi, 1451–1489'
 		}
 	],
 	'X-ING': [
@@ -5416,6 +5451,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: "Ancient silver Hryvnia of Kievan Rus'.jpg",
 			shape: 'object',
 			alt: 'Kievan silver grivna, of the hexagonal kind used from the 1000s until the Mongol invasion of 1240'
+		},
+		{
+			file: 'Money - 13-15c - Novgorod Kremlin Museum.jpg',
+			shape: 'object',
+			alt: 'Novgorod grivnas of the 1200s and 1300s, Kievan grivnas and crucibles (Novgorod Kremlin Museum)'
 		}
 	],
 	'X-AOM': [
@@ -5742,6 +5782,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'FlorenKarlaRobertazAnjou.jpg',
 			shape: 'coin',
 			alt: 'Gold florin of Charles I with the lily, about 1325–1342'
+		},
+		{
+			file: 'Hungary 1629 100 Ducats.jpg',
+			shape: 'coin',
+			alt: 'Gold 100 ducats of Hungary, 1629 (Smithsonian)'
 		}
 	],
 	BAD: [

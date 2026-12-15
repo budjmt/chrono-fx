@@ -221,7 +221,13 @@ weighed out until coins came: its gallery now runs from a half-mina weight of Sh
 Code of Hammurabi through a Kassite duck weight to tetradrachms struck at Seleucia on the Tigris
 under Antiochos II and Orodes I. The Maria Theresa thaler's design has not changed since 1780, the
 date every later one carries, so only a restrike's reverse was added. What was not found is task
-R-086 in the research backlog.
+R-086 in the research backlog. A further pass filled missing centuries of 14 medieval and early
+modern currencies, from Commons categories (the BnF's coin photos, the Portable Antiquities Scheme,
+the Museo Correr's zecchini, the dated florins of Prato's exhibition): the Fatimid dinar (1100s),
+English penny (1000s), grivna (1000s, 1200s), hyperpyron (1300s), maravedí (1300s), Delhi tanka
+(1300s to 1500s), Florentine lira (1200s, 1400s) and florin (1400s, 1500s), livre tournois (1400s),
+Muscovite ruble (1500s), Hungarian ducat (1600s) and Venetian ducat (1500s, 1600s). The grivna's
+Kievan type is dated by Ukrainian Wikipedia (from the 1000s to the Mongol invasion).
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
