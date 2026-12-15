@@ -1427,6 +1427,12 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Byzantine wheat joined in gold over 1074–1169 (2026-12-15, R-088):** E. The Miletos price of 1073 (in the
+  nomisma) and the hyperpyron's prices of 1170, 1176 and 1227 are now stated in gold (hub XAU), each at its coin's
+  gold in that year from the app's own standards (the 1072–1078 nomisma, the hyperpyron of 1092–1203 and after), so
+  converting from the coin gives the same result as before at those years. Both coins are gold and the region is one
+  (Byzantium), so 1074–1169 is joined between them (E) without a gold:silver ratio. Silver still has no price in gold
+  for those years, so conversions from silver money there give no result.
 - **Wheat in Umayyad Egypt, 699–799, from Ashtor (2026-12-15, R-088):** E. E. Ashtor, _A Social and Economic
   History of the Near East in the Middle Ages_ (Collins, 1976), read from the page images of the archive.org lending
   copy through the user's loan (it is not openly available; his 1969 _Histoire des prix et des salaires_ is not online

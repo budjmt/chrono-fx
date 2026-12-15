@@ -7166,17 +7166,39 @@ const MILETOS_WHEAT_CITES = [
 	book('morrisson-cheynet-2002', 823, '12 modioi, 1 nomisma'),
 	BYZANTINE_WHEAT_CITES[1]!
 ];
-const miletosWheat = (): AncientAnchor => ({
-	...byzantine(
-		[1073, 1073],
-		(12 * MODIOS_LITRES) / 100,
-		'D',
-		`Wheat near Miletos, 1073: a curator’s allowance of 12 modioi of wheat paid as 1 nomisma, ${((12 * MODIOS_LITRES) / 100).toFixed(2)} hectolitres at ${MODIOS_LITRES} litres a modios; the editor puts the local price at 13–15 modioi, and Constantinople’s higher. A commutation, not a sale, in the provinces, in the debased nomisma of the 1070s.`,
-		MILETOS_WHEAT_CITES
-	),
-	high: (15 * MODIOS_LITRES) / 100,
-	low: (12 * MODIOS_LITRES) / 100
-});
+/**
+ * A Byzantine coin's price of wheat restated in gold (hub XAU), at the coin's gold in that year from
+ * its standards, so that points in different coins of one region can be joined (R-088, 2026-12-15):
+ * Miletos's nomisma of 1073 and the hyperpyron's 1170 are both gold. A conversion from the coin
+ * itself gives the same result as before at the point's own year.
+ */
+function inGold(a: AncientAnchor, standards: Standard[]): AncientAnchor {
+	const s = standards.find(({ years: [from, to] }) => from <= a.year && a.year <= to);
+	if (!s) throw new Error(`No coin standard for ${a.year}`);
+	const k = TROY_OUNCE / s.grams;
+	return {
+		...a,
+		value: a.value * k,
+		...(a.low !== undefined && a.high !== undefined ? { low: a.low * k, high: a.high * k } : {}),
+		note: `${a.note} In gold, at the coin’s ${s.grams.toFixed(2)} g in ${a.year} (derived).`,
+		hub: 'XAU'
+	};
+}
+const miletosWheat = (): AncientAnchor =>
+	inGold(
+		{
+			...byzantine(
+				[1073, 1073],
+				(12 * MODIOS_LITRES) / 100,
+				'D',
+				`Wheat near Miletos, 1073: a curator’s allowance of 12 modioi of wheat paid as 1 nomisma, ${((12 * MODIOS_LITRES) / 100).toFixed(2)} hectolitres at ${MODIOS_LITRES} litres a modios; the editor puts the local price at 13–15 modioi, and Constantinople’s higher. A commutation, not a sale, in the provinces, in the debased nomisma of the 1070s.`,
+				MILETOS_WHEAT_CITES
+			),
+			high: (15 * MODIOS_LITRES) / 100,
+			low: (12 * MODIOS_LITRES) / 100
+		},
+		SOLIDUS_STANDARDS
+	);
 /**
  * Wheat in Egypt under the Umayyads, 699–799, from Ashtor (1976), p. 93's table "Wheat prices in
  * Egypt under the reign of the caliphs", read from the page images of the archive.org lending copy
@@ -7287,17 +7309,20 @@ function hyperpyronWheat(): AncientAnchor[] {
 		[low, high]: [number, number],
 		tier: Tier,
 		how: string
-	): AncientAnchor => ({
-		year,
-		span: 0,
-		value,
-		low,
-		high,
-		tier,
-		source: 'morrisson-cheynet-2002',
-		note: `${how} The authors give each price for a modios thalassios of ${MODIOS_LITRES} litres. ${HYPERPYRON_WHEAT_CITES[year].map(citeText).join(' ')}`,
-		hub: 'X-XBH'
-	});
+	): AncientAnchor =>
+		inGold(
+			{
+				year,
+				span: 0,
+				value,
+				low,
+				high,
+				tier,
+				source: 'morrisson-cheynet-2002',
+				note: `${how} The authors give each price for a modios thalassios of ${MODIOS_LITRES} litres. ${HYPERPYRON_WHEAT_CITES[year].map(citeText).join(' ')}`
+			},
+			HYPERPYRON_STANDARDS
+		);
 	return [
 		point(
 			1176,

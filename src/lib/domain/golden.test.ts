@@ -1230,12 +1230,14 @@ describe('golden: in wheat (M5)', () => {
 		expect(sold && sold.operation === 'fx' && sold.period !== 'current').toBe(true);
 	});
 
-	it('has wheat between Byzantium’s 1073 and England’s 1208 only in 1170–1176, through the hyperpyron', () => {
+	it('has wheat between Byzantium’s 1073 and England’s 1208 through gold, not through silver', () => {
 		// 1170's wheat is in the hyperpyron (Morrisson–Cheynet, E), and silver reaches it through gold.
 		expect(run(1, 'XAG', 1170, 'X-XWT', 1170, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		// 1171–1207 is not joined: the next point, England's 1208, is in silver, not the hyperpyron.
 		expect(run(1, 'XAG', 1200, 'X-XWT', 1200, 'cti').ok).toBe(false);
+		// 1100 is joined in gold, but silver has no price in gold that year.
 		expect(run(1, 'XAG', 1100, 'X-XWT', 1100, 'cti').ok).toBe(false);
+		expect(run(1, 'XAU', 1100, 'X-XWT', 1100, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		// England from 1208 (Clark's file), C, and joined between its years, E.
 		expect(run(1, 'XAG', 1230, 'X-XWT', 1230, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 		expect(run(1, 'XAG', 1209, 'X-XWT', 1209, 'cti')).toMatchObject({ ok: true, tier: 'E' });
@@ -1368,9 +1370,9 @@ describe('golden: the solidus (M5)', () => {
 		const r = run(1, 'X-XRS', 900, 'X-XWT', 900, 'cti');
 		near(amount(r), (12 * 17.084) / 100, 1e-4);
 		expect(r.ok && r.tier).toBe('C');
-		// After Michael VII's crisis, none; and the gold-coin points are never joined to Egypt's
-		// silver ones before 699 (675–698 has no value).
-		expect(run(1, 'X-XRS', 1075, 'X-XWT', 1075, 'cti').ok).toBe(false);
+		// After Michael VII's crisis, joined in gold to the hyperpyron's 1170 (E); and the gold-coin
+		// points are never joined to Egypt's silver ones before 699 (675–698 has no value).
+		expect(run(1, 'X-XRS', 1075, 'X-XWT', 1075, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		expect(run(1, 'X-XRS', 690, 'X-XWT', 690, 'cti').ok).toBe(false);
 		// The coin's later debasement carries through: the same 12 modioi in a coin of less gold.
 		const d = run(1, 'X-XRS', 900, 'USD', 2020, 'wheat');
@@ -2583,7 +2585,7 @@ describe('golden: Byzantine wheat in the hyperpyron, 1170–1227 (M5)', () => {
 		near(amount(r), (700 / 144) * MODIOS_HL, 1e-4);
 		expect(r.ok && r.tier).toBe('D');
 		expect(run(1, 'X-XBH', 1173, 'X-XWT', 1173, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		expect(run(1, 'X-XBH', 1161, 'X-XWT', 1161, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XBH', 1161, 'X-XWT', 1161, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('prices Constantinople about 1170 at ⅓ hyperpyron a modios, or 1 (E)', () => {
@@ -2598,10 +2600,14 @@ describe('golden: Byzantine wheat in the hyperpyron, 1170–1227 (M5)', () => {
 		expect(r.ok && r.tier).toBe('D');
 	});
 
-	it('is not joined across England’s points of 1208–1226, and has nothing for 1093–1160', () => {
+	it('is not joined across England’s points of 1208–1226, but is joined in gold over 1074–1169', () => {
 		// England's prices in silver fall between 1170 and 1227, so the two are not joined.
 		expect(run(1, 'X-XBH', 1200, 'X-XWT', 1200, 'cti').ok).toBe(false);
-		expect(run(1, 'X-XBH', 1150, 'X-XWT', 1150, 'cti').ok).toBe(false);
+		// Miletos's nomisma of 1073 and the hyperpyron's 1170, both in gold (R-088).
+		const mid = run(1, 'X-XBH', 1150, 'X-XWT', 1150, 'cti');
+		expect(mid).toMatchObject({ ok: true, tier: 'E' });
+		expect(amount(mid)).toBeGreaterThan(1 * MODIOS_HL);
+		expect(amount(mid)).toBeLessThan(12 * MODIOS_HL);
 		// 1230 is England's price, reached from the hyperpyron through gold.
 		expect(run(1, 'X-XBH', 1230, 'X-XWT', 1230, 'cti').ok).toBe(true);
 	});
