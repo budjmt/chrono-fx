@@ -1866,12 +1866,20 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(leu).toMatchObject({ tier: 'C' });
 	});
 
+	it('values the Swedish daler of account by Edvinsson’s riksdaler in marks (R-024)', () => {
+		const OZ = 31.1034768;
+		// A daler is 4 marks: the riksdaler's silver times 4, over its rate in marks that year.
+		near(amount(run(1, 'X-SED', 1550, 'XAG', 1550, 'cti')) * OZ, (25.6 * 4) / 3.875, 1e-4);
+		near(amount(run(1, 'X-SED', 1760, 'XAG', 1760, 'cti')) * OZ, (25.6973 * 4) / 64.067, 1e-4);
+	});
+
 	it('values the South German gulden, the Two Sicilies ducat and the Brazilian real by their standards (R-024)', () => {
 		const OZ = 31.1034768;
 		near(amount(run(1, 'X-DES', 1700, 'XAG', 1700, 'cti')) * OZ, 12.992, 1e-4);
 		near(amount(run(1, 'X-DES', 1780, 'XAG', 1780, 'cti')) * OZ, 9.744, 1e-4);
 		near(amount(run(1, 'X-DES', 1840, 'XAG', 1840, 'cti')) * OZ, 9.545, 1e-4);
 		near(amount(run(1, 'X-ITN', 1830, 'XAG', 1830, 'cti')) * OZ, 22.943 * 0.83333, 1e-4);
+		near(amount(run(1, 'X-ITN', 1780, 'XAG', 1780, 'cti')) * OZ, 18.5, 1e-4);
 		const br = run(7040, 'X-BRS', 1780, 'XAU', 1780, 'cti');
 		near(amount(br) * OZ, 13.145, 1e-4);
 		expect(br).toMatchObject({ tier: 'B' });

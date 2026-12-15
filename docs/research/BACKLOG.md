@@ -1441,13 +1441,24 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Each pound has a display-only link to the US dollar at Robert Morris's 1782 rating (Chalmers 1893, p. 18). Still
   open: McCusker's own tables for New England, Delaware and Georgia (the loan of his Handbook had lapsed), which would
   fill 1703–1749 and New Hampshire's 1709–1759 and 1764–1774; South Carolina's 4s 8d rating after the war.
+- 2026-12-14: the Swedish daler of account (`X-SED`, 1534–1776), from Edvinsson, "The multiple currencies of
+  Sweden–Finland 1534–1803" (Riksbank, 2010), Table A4.7: the riksdaler in marks every year (market rate; official
+  where none), and his riksdaler silver (28.06 g to 1539, 25.6 g, 25.2739 g for 1639–1718, 25.6973 g from 1719). A
+  daler of 4 marks is the riksdaler's silver × 4 ÷ the rate (derived). B where he cites a record, C where he
+  interpolated (35 years). Linked for reading only to the riksdaler of 1777 at 18 daler (72 marks). This closes
+  "Sweden before 1777".
+- 2026-12-14: the Neapolitan ducat back to 1734 (`X-ITN`), from Italian Wikipedia ("Grano (moneta)"): the carlino of
+  10 grana 1.8 g fine under Charles III (B), 1.85 g from 1759 (B), carried to 1817 (C); a ducat is 100 grana (derived).
+  Still open: the ducat before 1734 (the viceroyalty) and Cologne's albus.
+- 2026-12-14: Chinese cash in the late Tang (`X-CNW`): gold at 8,000 cash a Tang ounce of 37.3 g in 836–859 (Zhao Lin,
+  in Peng p. 282), D, which joins the high Tang point (734) to the Song (980). Eastern Han to Sui (9–712) is left open:
+  Peng's gold prices there are undated ("Possibly it was a Three Kingdoms, Jin or still later price").
 - 2026-12-14: the doubtful Allen–Unger series, followed up from other sources. Frankfurt's "gulden" (17.3 g) is not
   the gulden of the time; added instead the South German gulden (`X-DES`, 1690–1875), from Wikipedia's standards: the
   Leipzig 12.992 g from 1690, 9.9 g by the Carolin (C, 1741–1753), 9.744 g from 1754, 9.524 g from 1807, 9.545 g from
   1837 and 9.524 g from 1857, B, into the mark at 7/12 gulden. Naples: the carlino's 3.34 g (source unknown) does not
   fit the 27.50 g piastra of 12 carlini, so is not used; added the Two Sicilies ducat (`X-ITN`, 1816–1861) by the law of
-  1818, 19.119 g of silver, B, which agrees with the lira's 5.1 to the piastra within 0.1%. Still open: the Neapolitan
-  ducat before 1816. Brazil: Allen–Unger's colonial real (0.7 g of silver) is a different unit; the Brazilian real
+  1818, 19.119 g of silver, B, which agrees with the lira's 5.1 to the piastra within 0.1%. Brazil: Allen–Unger's colonial real (0.7 g of silver) is a different unit; the Brazilian real
   (`X-BRS`) now starts in 1747, when the gold peça was raised to 7,040 réis in Brazil, B (Wikipedia), within 8% of the
   1808 rate. Cologne's albus: Allen–Unger's figures fall to 0.03 g by 1600, a tenth of what the Reichstaler of 78 albus
   (Jülich-Berg, 1620, German Wikipedia) implies; not added, still open.

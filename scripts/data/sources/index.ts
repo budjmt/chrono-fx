@@ -2648,6 +2648,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'edvinsson-2010': {
+		id: 'edvinsson-2010',
+		name: 'Edvinsson, The multiple currencies of Sweden–Finland 1534–1803 (Sveriges Riksbank, 2010): the riksdaler in marks, 1534–1776',
+		url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/4.pdf',
+		license: 'Facts from a published book (Sveriges Riksbank’s copy)',
+		ref: {
+			type: 'report',
+			author: 'Edvinsson, R.',
+			date: '2010',
+			title: 'The multiple currencies of Sweden–Finland 1534–1803',
+			container:
+				'Exchange rates, prices, and wages, 1277–2008 (Historical Monetary and Financial Statistics for Sweden I)',
+			publisher: 'Sveriges Riksbank',
+			url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/4.pdf',
+			retrieved: '2026-12-14'
+		}
+	},
 	'munro-2009': {
 		id: 'munro-2009',
 		name: 'Munro, Coinage and monetary policies in Burgundian Flanders, 1384–1482 (2009): the Flemish groot’s silver, 1300–1482',

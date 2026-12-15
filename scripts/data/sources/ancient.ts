@@ -556,6 +556,29 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-SED',
+		name: 'Swedish daler of account',
+		aliases: [
+			'daler',
+			'daler kopparmynt',
+			'daler silvermynt',
+			'mark',
+			'öre',
+			'Swedish mark',
+			'Sweden',
+			'Sweden-Finland',
+			'Finland'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// The daler of 4 marks from 1534; the daler kopparmynt from 1624; the riksdaler from 1777.
+		validFrom: 1534,
+		validTo: 1776,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-DES',
 		name: 'South German gulden',
 		aliases: [
@@ -583,7 +606,7 @@ export const ANCIENT: Currency[] = [
 	},
 	{
 		id: 'X-ITN',
-		name: 'Two Sicilies ducat',
+		name: 'Neapolitan ducat (Two Sicilies ducat)',
 		aliases: [
 			'ducato',
 			'ducato napoletano',
@@ -600,8 +623,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// The Kingdom of the Two Sicilies, 1816–1861; the silver standard of 1818.
-		validFrom: 1816,
+		// The ducat of account of 100 grana, from Charles III's coinage of 1734 (earlier ducats not yet
+		// sourced); the Kingdom of the Two Sicilies from 1816, the silver standard of 1818.
+		validFrom: 1734,
 		validTo: 1861,
 		kind: 'national',
 		metal: 'XAG',
@@ -3003,6 +3027,20 @@ const CASH_GOLD: AncientAnchor[] = [
 			peng(285, [
 				'The price of gold then was 100,000 cash per catty',
 				'During Tang, 1 picul was equal to 0.5944 hectoliters; and 1 ounce was equal to 37.30 grams.'
+			]),
+			PENG_WEIGHTS
+		])
+	),
+	cashGold(
+		[836, 859],
+		8_000,
+		TANG_CATTY / 16,
+		'D',
+		'Late Tang cash, the kaicheng and dazhong eras (836–859): gold “expensive, an ounce fetching 8,000” (Zhao Lin, quoted by Peng), a Tang ounce of 37.3 g. Peng’s estimate of silver for the century, around 1,000 cash an ounce, agrees at 8 to 1.',
+		cited([
+			peng(282, [
+				'Brought gold to sell in Yangzhou. At the time gold was expensive, an ounce fetching 8,000.',
+				'Over the course of the ninth century, the price of silver was around 1,000 cash per ounce.'
 			]),
 			PENG_WEIGHTS
 		])
@@ -7844,6 +7882,49 @@ const SOUTH_GERMAN_STANDARDS: Standard[] = [
 /** The ducat of the Two Sicilies, by the law of 20 April 1818 (R-024, 2026-12-14). */
 const TWO_SICILIES_STANDARDS: Standard[] = [
 	{
+		years: [1734, 1758],
+		grams: 18,
+		tier: 'B',
+		how: 'Under Charles III the carlino of 10 grana was 2 g of silver at 900 thousandths, 1.8 g fine; the ducat of account, 100 grana, 18 g (derived).',
+		cites: [
+			doc(
+				'itwiki-grano',
+				'Sotto Carlo III non fu coniato il tarì da 20 grana, ma solo il carlino da 10 grana: era d’argento a 900/... e pesava 2 grammi.'
+			),
+			wiki(
+				'Two Sicilies ducat',
+				'Accounts were kept in ducats, each of 100 grana or 200 tornesels.'
+			)
+		],
+		source: 'itwiki-two-sicilies-ducat'
+	},
+	{
+		years: [1759, 1799],
+		grams: 18.5,
+		tier: 'B',
+		how: 'From 1759 Ferdinand IV’s carlino weighed 2.22 g at 833 thousandths, 1.85 g fine: 18.5 g a ducat (derived).',
+		cites: [
+			doc(
+				'itwiki-grano',
+				'Il carlino da 10 grana passò da 2 g a 2,22. Il titolo cambiò in 833/... ma il peso totale del fino salì da 1,8 g a 1,85.'
+			)
+		],
+		source: 'itwiki-two-sicilies-ducat'
+	},
+	{
+		years: [1800, 1817],
+		grams: 18.5,
+		tier: 'C',
+		how: 'After 1799 coinage resumed on the same pattern, though little silver was struck; Ferdinand’s 18.5 g a ducat is carried on to the law of 1818 (C). Murat’s lira of 1812 is not used: the piastra of 12 carlini went on being struck.',
+		cites: [
+			doc(
+				'itwiki-grano',
+				'Le monetazione riprese secondo lo schema precedente, anche se l’instabilità politica internazionale limitò notevolmente la monetazione d’argento ed escluse quella aurea.'
+			)
+		],
+		source: 'itwiki-two-sicilies-ducat'
+	},
+	{
 		years: [1818, 1860],
 		grams: 22.943 * 0.83333,
 		tier: 'B',
@@ -7874,6 +7955,285 @@ const BRAZIL_PEÇA_STANDARDS: Standard[] = [
 		source: 'wiki-brazil-peca'
 	}
 ];
+
+/**
+ * The Swedish daler of account, 4 marks (R-024, 2026-12-14): the daler of the silver mark coins to
+ * 1624, then the daler kopparmynt, to the reform of 1777. From Edvinsson's Table A4.7, the riksdaler
+ * in marks each year (the market rate, or the official one where no market rate is given; 1576 in
+ * proper coins), and his silver for the riksdaler coin: 28.06 g to 1539, 25.6 g from 1540, 25.2739 g
+ * for 1639–1718 and 25.6973 g from 1719. Rows he interpolated, took as a median or based on silver
+ * contents are C; the rest B.
+ */
+const SWEDISH_MARKS: [number, string, number, 'B' | 'C'][] = [
+	[1534, '3.169', 211, 'C'],
+	[1535, '3.688', 211, 'B'],
+	[1536, '3.5', 211, 'B'],
+	[1537, '3.25', 211, 'C'],
+	[1538, '3', 211, 'B'],
+	[1539, '3.5', 211, 'C'],
+	[1540, '4', 211, 'B'],
+	[1541, '3.5', 211, 'B'],
+	[1542, '3', 211, 'B'],
+	[1543, '3', 211, 'B'],
+	[1544, '3.5', 211, 'C'],
+	[1545, '4', 211, 'B'],
+	[1546, '4', 211, 'B'],
+	[1547, '4', 211, 'B'],
+	[1548, '4', 211, 'B'],
+	[1549, '4.125', 211, 'B'],
+	[1550, '3.875', 211, 'B'],
+	[1551, '3.5', 211, 'B'],
+	[1552, '3.5', 211, 'C'],
+	[1553, '3.5', 211, 'B'],
+	[1554, '4', 211, 'B'],
+	[1555, '3.5', 211, 'B'],
+	[1556, '3.5', 211, 'B'],
+	[1557, '3.5', 211, 'B'],
+	[1558, '3.625', 211, 'B'],
+	[1559, '3.750', 211, 'B'],
+	[1560, '3.750', 211, 'B'],
+	[1561, '4', 211, 'B'],
+	[1562, '4', 211, 'B'],
+	[1563, '4.5', 211, 'B'],
+	[1564, '5', 211, 'B'],
+	[1565, '6.187', 211, 'C'],
+	[1566, '6.187', 211, 'B'],
+	[1567, '6.5', 211, 'B'],
+	[1568, '7.5', 211, 'B'],
+	[1569, '9', 212, 'B'],
+	[1570, '10', 212, 'B'],
+	[1571, '13.250', 212, 'B'],
+	[1572, '20', 212, 'B'],
+	[1573, '26', 212, 'B'],
+	[1574, '32', 212, 'B'],
+	[1575, '28', 212, 'B'],
+	[1576, '4', 212, 'B'],
+	[1577, '4.250', 212, 'B'],
+	[1578, '4.460', 212, 'B'],
+	[1579, '4.250', 212, 'B'],
+	[1580, '4.250', 212, 'B'],
+	[1581, '4.250', 212, 'B'],
+	[1582, '4.250', 212, 'B'],
+	[1583, '4.250', 212, 'B'],
+	[1584, '4.250', 212, 'B'],
+	[1585, '4.250', 212, 'B'],
+	[1586, '4.5', 212, 'B'],
+	[1587, '4.5', 212, 'B'],
+	[1588, '4.5', 212, 'B'],
+	[1589, '4.5', 212, 'B'],
+	[1590, '4.65', 212, 'C'],
+	[1591, '4.8', 212, 'B'],
+	[1592, '15.75', 212, 'B'],
+	[1593, '4.5', 212, 'B'],
+	[1594, '4.5', 212, 'B'],
+	[1595, '4.444', 212, 'B'],
+	[1596, '4.5', 212, 'B'],
+	[1597, '4.5', 212, 'B'],
+	[1598, '4.5', 212, 'B'],
+	[1599, '4.480', 212, 'B'],
+	[1600, '4.5', 212, 'B'],
+	[1601, '4.6875', 212, 'B'],
+	[1602, '4.5', 212, 'B'],
+	[1603, '4.5', 212, 'B'],
+	[1604, '4.550', 212, 'B'],
+	[1605, '4.5', 213, 'B'],
+	[1606, '4.5', 213, 'B'],
+	[1607, '4.5', 213, 'B'],
+	[1608, '5.250', 213, 'B'],
+	[1609, '5.250', 213, 'C'],
+	[1610, '5.250', 213, 'C'],
+	[1611, '6', 213, 'B'],
+	[1612, '6', 213, 'B'],
+	[1613, '7', 213, 'B'],
+	[1614, '6.250', 213, 'B'],
+	[1615, '6.5', 213, 'B'],
+	[1616, '6.5', 213, 'B'],
+	[1617, '6.375', 213, 'B'],
+	[1618, '6.625', 213, 'B'],
+	[1619, '6.5', 213, 'B'],
+	[1620, '6.5', 213, 'B'],
+	[1621, '6.5', 213, 'B'],
+	[1622, '6.583', 213, 'B'],
+	[1623, '6.5', 213, 'B'],
+	[1624, '6.5', 213, 'B'],
+	[1625, '6.667', 213, 'B'],
+	[1626, '7', 213, 'B'],
+	[1627, '7', 213, 'B'],
+	[1628, '9.5', 213, 'B'],
+	[1629, '14.5', 213, 'B'],
+	[1630, '15.750', 213, 'B'],
+	[1631, '16.240', 213, 'B'],
+	[1632, '15.132', 213, 'B'],
+	[1633, '14.491', 214, 'B'],
+	[1634, '12.961', 214, 'B'],
+	[1635, '13.565', 214, 'B'],
+	[1636, '13', 214, 'B'],
+	[1637, '13.491', 214, 'B'],
+	[1638, '13', 214, 'B'],
+	[1639, '14.5', 214, 'B'],
+	[1640, '15', 214, 'B'],
+	[1641, '15', 214, 'B'],
+	[1642, '15', 214, 'B'],
+	[1643, '15', 214, 'B'],
+	[1644, '15.021', 214, 'B'],
+	[1645, '16', 214, 'B'],
+	[1646, '15.789', 214, 'B'],
+	[1647, '15.041', 214, 'B'],
+	[1648, '15.575', 214, 'B'],
+	[1649, '16', 214, 'B'],
+	[1650, '16', 214, 'B'],
+	[1651, '16', 214, 'B'],
+	[1652, '16', 214, 'B'],
+	[1653, '16', 214, 'B'],
+	[1654, '16', 214, 'B'],
+	[1655, '16.301', 214, 'B'],
+	[1656, '16.562', 214, 'B'],
+	[1657, '16.695', 214, 'B'],
+	[1658, '17.031', 214, 'B'],
+	[1659, '17.457', 214, 'B'],
+	[1660, '17.726', 214, 'B'],
+	[1661, '18.187', 214, 'B'],
+	[1662, '18.25', 214, 'B'],
+	[1663, '18.56', 214, 'B'],
+	[1664, '19.907', 214, 'B'],
+	[1665, '21.207', 214, 'B'],
+	[1666, '21', 214, 'B'],
+	[1667, '21', 214, 'B'],
+	[1668, '21.047', 214, 'B'],
+	[1669, '21.031', 214, 'B'],
+	[1670, '21', 214, 'B'],
+	[1671, '21', 215, 'B'],
+	[1672, '21', 215, 'B'],
+	[1673, '21.068', 215, 'B'],
+	[1674, '21.533', 215, 'B'],
+	[1675, '23.398', 215, 'B'],
+	[1676, '24.978', 215, 'B'],
+	[1677, '26.164', 215, 'B'],
+	[1678, '26.833', 215, 'B'],
+	[1679, '27', 215, 'B'],
+	[1680, '27.135', 215, 'B'],
+	[1681, '24.884', 215, 'B'],
+	[1682, '24.979', 215, 'B'],
+	[1683, '25.14', 215, 'B'],
+	[1684, '25', 215, 'B'],
+	[1685, '25.062', 215, 'B'],
+	[1686, '24.241', 215, 'B'],
+	[1687, '25.25', 215, 'B'],
+	[1688, '25.25', 215, 'B'],
+	[1689, '25.25', 215, 'B'],
+	[1690, '25.25', 215, 'B'],
+	[1691, '24.749', 215, 'B'],
+	[1692, '25', 215, 'B'],
+	[1693, '24.75', 215, 'B'],
+	[1694, '25', 215, 'B'],
+	[1695, '25', 215, 'B'],
+	[1696, '27.016', 215, 'C'],
+	[1697, '27.187', 215, 'B'],
+	[1698, '26.535', 215, 'C'],
+	[1699, '24.864', 215, 'C'],
+	[1700, '25.747', 215, 'C'],
+	[1701, '24.989', 215, 'C'],
+	[1702, '24.611', 215, 'C'],
+	[1703, '26.463', 215, 'C'],
+	[1704, '26.244', 215, 'C'],
+	[1705, '26.186', 215, 'B'],
+	[1706, '26.259', 215, 'B'],
+	[1707, '26.146', 215, 'B'],
+	[1708, '26.25', 215, 'B'],
+	[1709, '26.244', 215, 'C'],
+	[1710, '26.244', 216, 'C'],
+	[1711, '26', 216, 'B'],
+	[1712, '26.244', 216, 'C'],
+	[1713, '26.244', 216, 'C'],
+	[1714, '25.723', 216, 'C'],
+	[1715, '25', 216, 'B'],
+	[1716, '26', 216, 'B'],
+	[1717, '34.273', 216, 'C'],
+	[1718, '52.625', 216, 'C'],
+	[1719, '41.405', 216, 'B'],
+	[1720, '40.314', 216, 'B'],
+	[1721, '37.775', 216, 'C'],
+	[1722, '38.103', 216, 'C'],
+	[1723, '36.576', 216, 'C'],
+	[1724, '36.44', 216, 'C'],
+	[1725, '34', 216, 'B'],
+	[1726, '34.712', 216, 'C'],
+	[1727, '35.696', 216, 'C'],
+	[1728, '36', 216, 'B'],
+	[1729, '36', 216, 'B'],
+	[1730, '36', 216, 'C'],
+	[1731, '36', 216, 'C'],
+	[1732, '36', 216, 'C'],
+	[1733, '36', 216, 'B'],
+	[1734, '36.634', 216, 'B'],
+	[1735, '36.75', 216, 'B'],
+	[1736, '37.614', 216, 'B'],
+	[1737, '37.234', 216, 'C'],
+	[1738, '37.25', 216, 'B'],
+	[1739, '37.161', 216, 'C'],
+	[1740, '37.779', 216, 'B'],
+	[1741, '38.02', 216, 'B'],
+	[1742, '38.456', 216, 'B'],
+	[1743, '40.025', 216, 'B'],
+	[1744, '41.531', 216, 'B'],
+	[1745, '40.949', 217, 'B'],
+	[1746, '40', 217, 'B'],
+	[1747, '44.384', 217, 'B'],
+	[1748, '46.258', 217, 'B'],
+	[1749, '46.497', 217, 'B'],
+	[1750, '45.389', 217, 'B'],
+	[1751, '41.55', 217, 'B'],
+	[1752, '41.643', 217, 'B'],
+	[1753, '40.411', 217, 'B'],
+	[1754, '40.795', 217, 'B'],
+	[1755, '40.759', 217, 'B'],
+	[1756, '42.97', 217, 'B'],
+	[1757, '44.572', 217, 'B'],
+	[1758, '52.618', 217, 'B'],
+	[1759, '56.754', 217, 'B'],
+	[1760, '64.067', 217, 'B'],
+	[1761, '71.654', 217, 'B'],
+	[1762, '84.994', 217, 'B'],
+	[1763, '87.701', 217, 'B'],
+	[1764, '91.702', 217, 'B'],
+	[1765, '87.461', 217, 'B'],
+	[1766, '76.417', 217, 'B'],
+	[1767, '59.894', 217, 'B'],
+	[1768, '50.172', 217, 'B'],
+	[1769, '60.692', 217, 'B'],
+	[1770, '68.916', 217, 'B'],
+	[1771, '67.371', 217, 'B'],
+	[1772, '72.614', 217, 'B'],
+	[1773, '82.143', 217, 'B'],
+	[1774, '78.584', 217, 'B'],
+	[1775, '72.478', 217, 'B'],
+	[1776, '71.594', 217, 'B']
+];
+
+const riksdalerSilver = (year: number) =>
+	year < 1540 ? 28.06 : year < 1639 ? 25.6 : year < 1719 ? 25.2739 : 25.6973;
+
+const SWEDISH_DALER_STANDARDS: Standard[] = SWEDISH_MARKS.map(([year, marks, page, tier]) => ({
+	years: [year, year],
+	grams: (riksdalerSilver(year) * 4) / Number(marks),
+	tier,
+	how: `In ${year} the riksdaler, ${riksdalerSilver(year)} g of silver, went for ${marks} marks${year >= 1624 ? ' kopparmynt' : ''}: a daler of 4 marks held ${((riksdalerSilver(year) * 4) / Number(marks)).toFixed(3)} g (derived).`,
+	cites: [
+		book('edvinsson-2010', page, ['Riksdaler in marks 1534–1776', marks]),
+		...(year === 1534 || year === 1540 || year === 1639 || year === 1719
+			? [
+					book(
+						'edvinsson-2010',
+						year < 1639 ? 142 : 165,
+						year < 1639
+							? 'At first the fine silver content of one daler was 28.06 grams. From 1540 it was reduced to 25.6 grams'
+							: 'the assumption in this study is that the riksdaler coin contained 25.2739 grams of fine silver in 1639–1718, and 25.6973 grams in 1719–1830.'
+					)
+				]
+			: [])
+	],
+	source: 'edvinsson-2010'
+}));
 
 const PEÇA_STANDARDS: Standard[] = [
 	{
@@ -8290,6 +8650,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-AHG', hub: 'XAG', reach: 0, anchors: anchorsOf(CONVENTION_GULDEN_STANDARDS) },
 	{ id: 'X-BEG', hub: 'XAG', reach: 0, anchors: anchorsOf(FLEMISH_STANDARDS) },
 	{ id: 'X-PTR', hub: 'XAU', reach: 0, anchors: anchorsOf(PEÇA_STANDARDS) },
+	{ id: 'X-SED', hub: 'XAG', reach: 0, anchors: anchorsOf(SWEDISH_DALER_STANDARDS) },
 	{ id: 'X-BRS', hub: 'XAU', reach: 0, anchors: anchorsOf(BRAZIL_PEÇA_STANDARDS) },
 	{ id: 'X-DES', hub: 'XAG', reach: 0, anchors: anchorsOf(SOUTH_GERMAN_STANDARDS) },
 	{ id: 'X-ITN', hub: 'XAG', reach: 0, anchors: anchorsOf(TWO_SICILIES_STANDARDS) },
@@ -8545,6 +8906,7 @@ export const ANCIENT_CITES = [
 		...FLEMISH_STANDARDS,
 		...ORGANIC_LEU_STANDARDS,
 		...PEÇA_STANDARDS,
+		...SWEDISH_DALER_STANDARDS,
 		...BRAZIL_PEÇA_STANDARDS,
 		...SOUTH_GERMAN_STANDARDS,
 		...TWO_SICILIES_STANDARDS,

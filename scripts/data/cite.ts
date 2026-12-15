@@ -420,6 +420,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251222094036id_/https://en.wikipedia.org/wiki/Grivna',
 		html: true
 	},
+	'itwiki-grano': {
+		citation: 'Wikipedia (Italiano), “Grano (moneta)”',
+		url: 'https://it.wikipedia.org/wiki/Grano_(moneta)',
+		text: 'https://it.wikipedia.org/w/index.php?title=Grano_(moneta)&action=render',
+		html: true
+	},
 	'itwiki-ducato-due-sicilie': {
 		citation: 'Wikipedia (Italiano), “Ducato delle Due Sicilie”',
 		url: 'https://it.wikipedia.org/wiki/Ducato_delle_Due_Sicilie',
@@ -1514,6 +1520,13 @@ export const BOOKS = {
 	},
 	// Munro's own copy on the University of Toronto site. The tables follow page 43 unnumbered:
 	// PDF pages 47–49 are counted as pages 44–46.
+	'edvinsson-2010': {
+		citation:
+			'Edvinsson, R. (2010). “The multiple currencies of Sweden–Finland 1534–1803”, in Edvinsson, Jacobson and Waldenström (eds.), Exchange rates, prices, and wages, 1277–2008 (Historical Monetary and Financial Statistics for Sweden I, Sveriges Riksbank), ch. 4',
+		url: 'https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym1/4.pdf',
+		file: '.cache/books/edvinsson-2010-ch4.pdf',
+		offset: -132
+	},
 	'munro-2009': {
 		citation:
 			'Munro, J. H. (2009). Coinage and monetary policies in Burgundian Flanders during the late-medieval “bullion famines”, 1384–1482 (Working Paper 361, Department of Economics, University of Toronto), Table 1A, “The Flemish silver groot: silver contents and values, 1300–1482”',

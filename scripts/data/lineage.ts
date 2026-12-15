@@ -1130,6 +1130,17 @@ export const LINEAGE: LineageLink[] = [
 			note: `The Spanish dollar passed for ${rating} at Independence (Robert Morris, 15 January 1782, quoted by Chalmers); the US dollar replaced the states’ pounds in the 1790s. The pound converts by its own silver, not through this link.`
 		})
 	),
+	// R-024: the daler kopparmynt into the riksdaler of 1777, at 72 marks (18 daler) to the riksdaler
+	// (Edvinsson, Table A4.7, "According to the mint reform of 1776"). Shown, not used to convert: the
+	// riksdaler's later units (banco, riksgälds) were not the riksdaler specie.
+	link('X-SED', 'X-SER', '1777', 18, 'B', {
+		...OFFICIAL(
+			'Edvinsson (2010), Table A4.7',
+			book('edvinsson-2010', 217, 'According to the mint reform of 1776')
+		),
+		informational: true,
+		note: 'The mint reform of 1776 set the riksdaler at 72 marks kopparmynt, 18 daler (Edvinsson, Table A4.7).'
+	}),
 	// R-024: the South German gulden into the mark, at 35 kreuzer to the mark.
 	link('X-DES', 'X-DEG', '1873', 7 / 12, 'B', {
 		...WIKI('South German gulden', '2026-12-14'),

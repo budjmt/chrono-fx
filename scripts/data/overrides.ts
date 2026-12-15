@@ -658,6 +658,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-DKM': ['DK', 'NO'], // Denmark–Norway
 	'X-ROW': ['RO'], // Wallachia
 	'X-BEB': ['BE', 'NL'], // the Duchy of Brabant
+	'X-SED': ['SE', 'FI'], // Sweden–Finland
 	'X-DES': ['DE'], // Frankfurt, Bavaria, Baden, Württemberg, Hohenzollern
 	'X-ITN': ['IT'], // the Kingdom of the Two Sicilies
 	'X-BEG': ['BE', 'NL', 'FR'], // Flanders: Belgium, Zeeland Flanders, French Flanders

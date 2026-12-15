@@ -444,6 +444,12 @@ export const CONTEXT: Record<
 		context:
 			'The Carthaginian electrum shekel’s gold, 350–270 BCE: 9.4 g at 95% (c. 350–320), 7.2 g at 72% (310s), 7.2 g at 45% (c. 270), from Jenkins and Lewis’s groups.'
 	},
+	'edvinsson-2010': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Swedish daler of account, 1534–1776: Edvinsson’s yearly rate of the riksdaler coin in marks, with his silver for the riksdaler.'
+	},
 	'munro-2009': {
 		group: 'fx',
 		tier: 'B',
