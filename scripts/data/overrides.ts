@@ -3912,6 +3912,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '5 fening coin, 2006'
 		}
 	],
+	CVE: [
+		{
+			file: '10 Centavos - Banco Nacional Ultramarine (1914) Bisco5 01.jpg',
+			shape: 'note',
+			alt: '10 centavos of the Banco Nacional Ultramarino, 1914, a Mozambique note overprinted for Cape Verde'
+		}
+	],
 	EEK: [
 		{
 			file: '100EstonianKrooni 01.JPG',
@@ -4963,6 +4970,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	NOK: [{ file: '10 NOK Coin 2003 Obverse.jpg', shape: 'coin', alt: '10 kroner coin, 2003' }],
 	PAB: [{ file: '1-balboa-panamc3a1-2011.jpg', shape: 'coin', alt: '1 balboa coin, 2011' }],
 	MUR: [
+		{
+			file: 'Mauritius 10 Rupees 1971 Elizabeth II(obv)-4041.jpg',
+			shape: 'coin',
+			alt: '10 rupees coin of Elizabeth II, 1971'
+		},
+		{
+			file: '10 rupee banknote, Government of Mauritius, 1930. On display at the British Museum in London.jpg',
+			shape: 'note',
+			alt: '10 rupees note of the Government of Mauritius, 1930 (British Museum)'
+		},
 		{ file: 'Mauritius-25rupees-banknote-2003.JPG', shape: 'note', alt: '25 rupees note, 2003' }
 	],
 	GBP: [
@@ -5490,6 +5507,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	HNL: [
+		{
+			file: 'Monnaie - Honduras, République, 10 cents, 1956 - btv1b113467785 (1 of 2).jpg',
+			shape: 'coin',
+			alt: '10 centavos coin, 1956'
+		},
 		{
 			file: '20Lempira.jpg',
 			shape: 'note',
@@ -7148,6 +7170,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Frankfurt goldgulden, 1508 (KENOM 389345)',
 			shape: 'coin',
 			alt: 'Gold gulden of Frankfurt, 1508, with St John the Baptist'
+		},
+		{
+			file: 'HMF Goldgulden 15Jhd.jpg',
+			shape: 'coin',
+			alt: 'Gold gulden of the 1400s at the Historisches Museum Frankfurt, among them Sigismund’s with the imperial orb'
 		}
 	],
 	'X-DEA': [

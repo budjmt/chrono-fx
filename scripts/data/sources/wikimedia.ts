@@ -449,11 +449,14 @@ export const outsideImage = (url: string) => cachedGet('outside-image', url);
 /**
  * Licenses an image may carry to be shown (D11, D13: the app is non-commercial, attribution given):
  * public domain, CC0 and every CC BY license, the non-commercial and no-derivatives ones included,
- * and the UK's Open Government Licence (an attribution licence, as legislation.gov.uk's scans of
- * the Official Journal carry on Commons).
+ * the UK's Open Government Licence (an attribution licence, as legislation.gov.uk's scans of
+ * the Official Journal carry on Commons), and the GNU Free Documentation License (attribution and
+ * share-alike, accepted 2026-12-15).
  */
 export const isFreeLicense = (license: string) =>
-	/^(public domain|pd\b|cc0|cc[ -]by(-nc)?(-sa|-nd)?[ -]\d|ogl[ -]?(v)?\d)/i.test(license.trim());
+	/^(public domain|pd\b|cc0|cc[ -]by(-nc)?(-sa|-nd)?[ -]\d|ogl[ -]?(v)?\d|gfdl\b)/i.test(
+		license.trim()
+	);
 
 /** A license that allows no derivatives (ND): the picture is shown whole, never cropped or masked (D13). */
 export const isNoDerivatives = (license: string) => /^cc[ -]by(-nc)?-nd\b/i.test(license.trim());
