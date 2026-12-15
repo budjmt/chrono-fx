@@ -702,6 +702,11 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-USG': ['US'],
 	'X-XPD': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, Persia at its heart
 	'X-XSN': ['IR', 'IQ'], // the Sasanian empire
+	'X-XLY': ['TR'], // Lydia, in western Anatolia
+	'X-XPS': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, as the daric
+	'X-XSE': ['SY', 'IQ', 'IR', 'TR', 'LB'], // the Seleucid empire
+	'X-XPA': ['IR', 'IQ', 'TM'], // the Parthian empire
+	'X-INA': ['IN', 'PK', 'BD', 'NP'], // the Ganges valley and the north-west
 	'X-XFF': ['IT'], // Florence
 	'X-XFL': ['IT'],
 	'X-XLT': ['FR'], // the kingdom of France

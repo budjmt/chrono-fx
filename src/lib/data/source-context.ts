@@ -636,6 +636,24 @@ export const CONTEXT: Record<
 		context:
 			'The paper assignat ruble, 1769–1843: the silver ruble’s 18 g divided by its yearly average price in assignat kopecks, from Russian Wikipedia’s table (after Obruchev and Raeff): at par until 1785, 153 kopecks in 1800, 421 in 1815, and 350 from 1839, when the reform fixed it.'
 	},
+	'wiki-croeseid': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Lydian stater by its gold: the electrum stater of about 14.1 g, 45–55% gold (E), from about 650 BCE; Croesus’s gold stater of 10.7 g from about 550 BCE, then 8.1 g, struck until about 520 BCE (D).'
+	},
+	'wiki-parthian': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Parthian silver drachm, 247 BCE–224 CE: 3.5–4.2 g throughout, taken as fine at 3.85 g. No assay, so D.'
+	},
+	'wiki-karshapana': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The punch-marked silver kārṣāpaṇa of ancient India, about 600 BCE to the start of the common era: 32 ratti, 3.3 g of silver. An approximate weight, so D.'
+	},
 	'wiki-sasanian-coinage': {
 		group: 'fx',
 		tier: 'D',

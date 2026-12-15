@@ -2190,6 +2190,22 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XSN', 500, 'XAG', 500, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('weighs the Lydian stater, siglos, Seleucid and Parthian drachms and kārṣāpaṇa by their metal (R-024)', () => {
+		const OZ = 31.1034768;
+		const g = (id: string, year: number, metal: 'XAU' | 'XAG') =>
+			amount(run(1, id, year, metal, year, 'cti')) * OZ;
+		near(g('X-XLY', -600, 'XAU'), 14.1 * 0.5 + (14.1 * 0.5) / 13.3, 1e-5);
+		expect(run(1, 'X-XLY', -600, 'XAU', -600, 'cti')).toMatchObject({ tier: 'E' });
+		near(g('X-XLY', -530, 'XAU'), 8.1, 1e-5);
+		near(g('X-XPS', -450, 'XAG'), 5.5 * 0.975, 1e-5);
+		expect(run(1, 'X-XPS', -450, 'XAG', -450, 'cti')).toMatchObject({ tier: 'C' });
+		near(g('X-XPS', -350, 'XAG'), 5.5 * 0.945, 1e-5);
+		near(g('X-XSE', -250, 'XAG'), 4.31, 1e-5);
+		near(g('X-XPA', 0, 'XAG'), 3.85, 1e-5);
+		near(g('X-INA', -250, 'XAG'), 3.3, 1e-5);
+		expect(run(1, 'X-INA', -250, 'XAG', -250, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('weighs the Umayyad dirham by its silver: 6% copper until 717–721, then fine (R-024)', () => {
 		const silver = (year: number) => amount(run(1, 'X-XDH', year, 'XAG', year, 'cti')) * 31.1034768;
 		near(silver(700), 2.97 * 0.94, 1e-5);

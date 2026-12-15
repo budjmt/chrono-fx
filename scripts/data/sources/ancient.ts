@@ -1401,6 +1401,113 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Daric'
 	},
 	{
+		id: 'X-XLY',
+		name: 'Lydian stater',
+		aliases: ['stater', 'electrum', 'Croeseid', 'Croesus', 'Lydia', 'Lydian', 'Sardis', 'Alyattes'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The first coins, of electrum, about 650 BCE; Croesus's gold from about 550 BCE; struck under
+		// the Persians until about 520 BCE and replaced by the daric about 515 BCE.
+		validFrom: -649,
+		validTo: -500,
+		kind: 'national',
+		metal: 'XAU',
+		wiki: 'Croeseid'
+	},
+	{
+		id: 'X-XPS',
+		name: 'Persian siglos',
+		aliases: [
+			'siglos',
+			'sigloi',
+			'shekel',
+			'Achaemenid',
+			'Achaemenid silver',
+			'Persian Empire',
+			'Darius'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The daric's silver companion, 20 to the daric, from about 500 BCE to Alexander's conquest.
+		validFrom: -499,
+		validTo: -329,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Achaemenid coinage'
+	},
+	{
+		id: 'X-XSE',
+		name: 'Seleucid drachm',
+		aliases: [
+			'drachm',
+			'drachma',
+			'tetradrachm',
+			'Seleucid',
+			'Seleucid Empire',
+			'Seleucus',
+			'Antiochus',
+			'Hellenistic'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// From Seleucus I (312 BCE) to the end of the empire (63 BCE).
+		validFrom: -311,
+		validTo: -62,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Seleucid coinage'
+	},
+	{
+		id: 'X-XPA',
+		name: 'Parthian drachm',
+		aliases: [
+			'drachm',
+			'drachma',
+			'Parthian',
+			'Parthia',
+			'Arsacid',
+			'Parthian Empire',
+			'Mithridates'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// The Parthian empire, 247 BCE to 224 CE.
+		validFrom: -246,
+		validTo: 224,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Parthian coinage'
+	},
+	{
+		id: 'X-INA',
+		name: 'Kārṣāpaṇa (punch-marked silver)',
+		aliases: [
+			'karshapana',
+			'kārṣāpaṇa',
+			'karsapana',
+			'pana',
+			'punch-marked coin',
+			'Maurya',
+			'Mauryan',
+			'Magadha',
+			'Nanda',
+			'ancient India'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'asia',
+		// From about 600 BCE in the Ganges valley; in the north until about the start of the common era.
+		validFrom: -599,
+		validTo: 0,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Karshapana'
+	},
+	{
 		id: 'X-XSN',
 		name: 'Sasanian drachm',
 		aliases: ['drachm', 'Sasanian', 'Sassanid', 'Sasanian Empire', 'Persian drachm', 'dirham'],
@@ -9855,6 +9962,142 @@ const SASANIAN_STANDARDS: Standard[] = [
 		source: 'wiki-sasanian-coinage'
 	}
 ];
+/**
+ * Coins added for the lineage timeline's gaps (R-024, 2026-12-15), each by its metal from English
+ * Wikipedia: approximate weights and no assays, so D, and E for electrum, whose gold varied.
+ */
+const ELECTRUM = (quote: string | string[]) => wiki('Electrum', quote);
+const CROESEID = (quote: string | string[]) => wiki('Croeseid', quote);
+/** Croesus's gold:silver ratio, used to count the electrum stater's silver in gold (derived). */
+const LYDIAN_RATIO = 13.3;
+const electrum = (gold: number) => 14.1 * gold + (14.1 * (1 - gold)) / LYDIAN_RATIO;
+const LYDIAN_STANDARDS: Standard[] = [
+	{
+		years: [-649, -550],
+		grams: electrum(0.5),
+		low: electrum(0.45),
+		high: electrum(0.55),
+		tier: 'E',
+		how: `An electrum stater of about 14.1 g, 45–55% gold, the rest silver counted at Croesus's 13.3 of silver to 1 of gold: ${electrum(0.5).toFixed(2)} g of gold (${electrum(0.45).toFixed(2)}–${electrum(0.55).toFixed(2)} g, derived). The gold varied from coin to coin and was often lowered on purpose.`,
+		cites: [
+			ELECTRUM([
+				'currently dated to the first half of the 7th century BC (c.650 BC)',
+				'with a weight of about 14.1 grams (0.50 oz)',
+				'in contrast to the 45–55% of gold in electrum used in ancient Lydian coinage of the same geographical area'
+			]),
+			CROESEID('since the current exchange rate on a weight basis was 1 to 13.3 at the time')
+		],
+		source: 'wiki-croeseid'
+	},
+	{
+		years: [-549, -546],
+		grams: 10.7,
+		tier: 'D',
+		how: 'Croesus’s gold stater of 10.7 g, taken as fine, from about 550 BCE.',
+		cites: [
+			CROESEID(['from around 550 BC', 'The gold coins had an initial weight of 10.7 grams.']),
+			ELECTRUM('when the Croeseids, coins of pure gold and silver, were introduced')
+		],
+		source: 'wiki-croeseid'
+	},
+	{
+		years: [-545, -500],
+		grams: 8.1,
+		tier: 'D',
+		how: 'The lighter gold stater of 8.1 g, taken as fine, struck under the Persians at Sardis until about 520 BCE and replaced by the daric about 515 BCE. The source says only that the change came “soon after” the first issue; dating it to the Persian conquest of 546 BCE is an inference.',
+		cites: [
+			CROESEID([
+				'Soon after however, the gold coins were struck in a lighter standard of 8.1 grams.',
+				'continued to strike gold and silver coins at Sardis according to the model of the Croeseid until around 520 BC'
+			])
+		],
+		source: 'wiki-croeseid'
+	}
+];
+const SIGLOS = wiki('Achaemenid coinage', [
+	'The Siglos was 5.40-5.60 grams each',
+	'Purity was at first issue 97-98% but by the middle 4th century was 94-95%.'
+]);
+const SIGLOS_STANDARDS: Standard[] = [
+	{
+		years: [-499, -400],
+		grams: 5.5 * 0.975,
+		low: 5.4 * 0.97,
+		high: 5.6 * 0.98,
+		tier: 'C',
+		how: `The siglos of 5.40–5.60 g at 97–98% silver: ${(5.5 * 0.975).toFixed(2)} g of silver (derived), 20 to the daric.`,
+		cites: [SIGLOS, DARIC_DATED],
+		source: 'wiki-achaemenid'
+	},
+	{
+		years: [-399, -329],
+		grams: 5.5 * 0.945,
+		low: 5.4 * 0.94,
+		high: 5.6 * 0.95,
+		tier: 'D',
+		how: `The siglos at 94–95% silver by the middle of the 4th century: ${(5.5 * 0.945).toFixed(2)} g of silver (derived). When in the century the silver fell is not given, so D.`,
+		cites: [SIGLOS],
+		source: 'wiki-achaemenid'
+	}
+];
+const SELEUCID_STANDARDS: Standard[] = [
+	{
+		years: [-311, -62],
+		grams: 4.31,
+		low: 16.7 / 4,
+		high: 17.28 / 4,
+		tier: 'D',
+		how: 'The drachm of the Attic standard that Alexander’s coinage spread and his successors kept: 4.31 g of silver, as the Athenian drachma. The Seleucid mints’ own weights are not given, so D.',
+		cites: [
+			ATTIC,
+			wiki('Tetradrachm', [
+				'retaining the Attic standard of about 17.2 g',
+				'His successors initially continued to use his types before substituting their own'
+			])
+		],
+		source: 'wiki-attic'
+	}
+];
+const PARTHIAN_STANDARDS: Standard[] = [
+	{
+		years: [-246, 224],
+		grams: 3.85,
+		low: 3.5,
+		high: 4.2,
+		tier: 'D',
+		how: 'A drachm of 3.5–4.2 g throughout the Parthian period, taken as fine silver at the middle, 3.85 g (derived). Its fineness is not given.',
+		cites: [
+			wiki(
+				'Parthian Empire',
+				'drachmas produced throughout the Parthian period rarely weighed less than 3.5 g or more than 4.2 g.'
+			),
+			wiki('Parthian coinage', 'Parthian Empire (247 BC – 224 AD)')
+		],
+		source: 'wiki-parthian'
+	}
+];
+const KARSHAPANA_STANDARDS: Standard[] = [
+	{
+		years: [-599, 0],
+		grams: 3.3,
+		low: 50 * 0.06479891,
+		high: 54 * 0.06479891,
+		tier: 'D',
+		how: 'The punch-marked silver kārṣāpaṇa of 32 ratti, 3.3 g of silver (50–54 grains in worn coins, 3.24–3.50 g, derived). Struck from about 600 BCE; the Mauryan empire (322–185 BCE) struck it with its own marks.',
+		cites: [
+			wiki('Coinage of India', [
+				'1 Karshapana = 32 Rattis/ 3.3 grams of pure silver',
+				'Sometime around 600BC in the lower Ganges valley in eastern India a coin called a punchmarked Karshapana was created.',
+				'The Mauryan Empire coins were punch marked with the royal standard to ascertain their authenticity.'
+			]),
+			wiki('Punch-marked coins', [
+				'Each coin contained on average 50–54 grains of silver (depending on wear)',
+				'as circulating in the North until approximately the beginning of 1 AD'
+			])
+		],
+		source: 'wiki-karshapana'
+	}
+];
 const DARIC_ANCHOR: AncientAnchor = {
 	// 500–330 BCE, astronomically −499 to −329.
 	year: -414,
@@ -10070,6 +10313,11 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },
 	{ id: 'X-XSN', hub: 'XAG', reach: REACH, anchors: anchorsOf(SASANIAN_STANDARDS) },
+	{ id: 'X-XLY', hub: 'XAU', reach: 0, anchors: anchorsOf(LYDIAN_STANDARDS) },
+	{ id: 'X-XPS', hub: 'XAG', reach: 0, anchors: anchorsOf(SIGLOS_STANDARDS) },
+	{ id: 'X-XSE', hub: 'XAG', reach: 0, anchors: anchorsOf(SELEUCID_STANDARDS) },
+	{ id: 'X-XPA', hub: 'XAG', reach: 0, anchors: anchorsOf(PARTHIAN_STANDARDS) },
+	{ id: 'X-INA', hub: 'XAG', reach: 0, anchors: anchorsOf(KARSHAPANA_STANDARDS) },
 	{ id: 'X-XDH', hub: 'XAG', reach: REACH, anchors: anchorsOf(DIRHAM_STANDARDS) },
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
 	{ id: 'X-XEP', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
@@ -10364,6 +10612,11 @@ export const ANCIENT_CITES = [
 		...GOLD_DEBEN_STANDARDS,
 		...WAMPUM_STANDARDS,
 		...SASANIAN_STANDARDS,
+		...LYDIAN_STANDARDS,
+		...SIGLOS_STANDARDS,
+		...SELEUCID_STANDARDS,
+		...PARTHIAN_STANDARDS,
+		...KARSHAPANA_STANDARDS,
 		...DIRHAM_STANDARDS,
 		...EARLY_VENLIRA,
 		...VENLIRA_STANDARDS,

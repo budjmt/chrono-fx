@@ -1489,6 +1489,16 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Chile (1817), Paraguay (1856), Guatemala (1859), Peru (1863, 10 reales to the sol, so 1.25 dollars, derived) and
   Argentina (1881). The Costa Rican, Uruguayan, Bolivian, Ecuadorian, Honduran and Salvadoran articles don't give the
   changeover in reales, and the Colombian peso of 1837 is not the catalogue's (from 1905).
+- 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
+  by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
+  gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the
+  Persian siglos (`X-XPS`, 500–330 BCE: 5.4–5.6 g at 97–98% silver, C, then 94–95% by the mid-4th century, D), the
+  Seleucid drachm (`X-XSE`, 312–63 BCE, the Attic 4.31 g, D), the Parthian drachm (`X-XPA`, 247 BCE–224 CE, 3.5–4.2 g
+  taken as fine, D) and the punch-marked kārṣāpaṇa (`X-INA`, about 600–1 BCE, 3.3 g of silver, D). Display-only links:
+  Lydian stater → daric (about 515 BCE), siglos → Athenian drachma (330 BCE, 1.21 by silver, derived), Athenian →
+  Seleucid drachm, Parthian → Sasanian drachm (224). Still open: assays of Parthian drachms (their silver fell under
+  the later kings, no figures found), Seleucid mint weights, the date the Croeseid was lightened, and prices in any of
+  these coins.
 - 2026-12-15: the Imperial ruble (`X-RUE`) now has values before its yearly rates (1839), by its silver: about 25–26 g
   in 1704–1710 (Spasskii 1962, p. 45, from the 2010 archived copy; Russian Wikipedia), C; 20.74 g by the standard of
   1718 (70 zolotnik fine, 14 rubles 40 kopecks to the 409.51 g pound, derived; English Wikipedia's 28.1 g at 72% is the

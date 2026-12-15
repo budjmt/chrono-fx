@@ -1599,6 +1599,45 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-15'
 		}
 	},
+	'wiki-croeseid': {
+		id: 'wiki-croeseid',
+		name: 'Wikipedia — Croeseid (the Lydian electrum and gold staters)',
+		url: 'https://en.wikipedia.org/wiki/Croeseid',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Croeseid',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Croeseid',
+			retrieved: '2026-12-15'
+		}
+	},
+	'wiki-parthian': {
+		id: 'wiki-parthian',
+		name: 'Wikipedia — Parthian Empire (the Parthian drachm of 3.5–4.2 g)',
+		url: 'https://en.wikipedia.org/wiki/Parthian_Empire',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Parthian Empire',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Parthian_Empire',
+			retrieved: '2026-12-15'
+		}
+	},
+	'wiki-karshapana': {
+		id: 'wiki-karshapana',
+		name: 'Wikipedia — Coinage of India (the punch-marked kārṣāpaṇa of 3.3 g of silver)',
+		url: 'https://en.wikipedia.org/wiki/Coinage_of_India',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Coinage of India',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Coinage_of_India',
+			retrieved: '2026-12-15'
+		}
+	},
 	'wiki-sasanian-coinage': {
 		id: 'wiki-sasanian-coinage',
 		name: 'Wikipedia — Sasanian coinage (the silver drachm of about 4 g)',

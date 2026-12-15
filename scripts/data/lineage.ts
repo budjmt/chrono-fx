@@ -167,7 +167,17 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	[
 		'Argentine peso moneda nacional',
 		'The peso moneda nacional replaced the Argentine real at a rate of one to eight.'
-	]
+	],
+	[
+		'Croeseid',
+		'Under Darius I, the minting of Croeseid in Sardis was then replaced by the minting of Darics and Sigloi, probably around 515 BC.'
+	],
+	['Daric', "Their use ended with Alexander the Great's invasion in 330 BC"],
+	[
+		'Tetradrachm',
+		'His successors initially continued to use his types before substituting their own'
+	],
+	['Sasanian coinage', 'inherited from the Parthians, was the silver drachm']
 ];
 
 /** When the lineage citations were checked. */
@@ -2125,6 +2135,27 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Argentine peso moneda nacional', '2026-12-15'),
 		informational: true,
 		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “The peso moneda nacional replaced the Argentine real at a rate of one to eight.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
+	// Ancient coins added for the lineage timeline (2026-12-15). Display only.
+	link('X-XLY', 'X-XPD', '-0499', 1, 'D', {
+		...WIKI('Croeseid', '2026-12-15'),
+		informational: true,
+		note: 'The daric replaced the light gold stater of 8.1 g with about 8.05 g of gold, so about one for one (derived). The catalogue starts the daric in 500 BCE. Each converts by its own gold, not through this link.'
+	}),
+	link('X-XPS', 'X-XAR', '-0329', 1.21, 'D', {
+		...WIKI('Daric', '2026-12-15'),
+		informational: true,
+		note: 'Alexander’s coinage, on the Attic standard, took over from the Persian. By silver a siglos of about 5.2 g was 1.21 Attic drachmas of 4.31 g (derived). Each converts by its own silver, not through this link.'
+	}),
+	link('X-XAR', 'X-XSE', '-0311', 1, 'C', {
+		...WIKI('Tetradrachm', '2026-12-15'),
+		informational: true,
+		note: 'The Seleucid drachm kept the Attic standard of Alexander’s coinage. Each converts by its own silver, not through this link.'
+	}),
+	link('X-XPA', 'X-XSN', '0224', 1, 'C', {
+		...WIKI('Sasanian coinage', '2026-12-15'),
+		informational: true,
+		note: 'The Sasanian drachm went on from the Parthian. Each converts by its own silver, not through this link.'
 	}),
 	// Older currencies (older-currencies.ts), checked against the articles on 2026-12-04.
 	...OLDER.flatMap((o) =>

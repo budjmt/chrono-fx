@@ -63,14 +63,15 @@ describe('checkContinuity', () => {
 
 	it('names the years a missing link in the chain leaves uncovered', () => {
 		// Western Han cash covers 80 BCE–8 CE, the Ptolemaic drachm to 30 BCE, Kushan gold 95–269,
-		// Aksumite gold 270–600 and the Sasanian drachm 224–651.
-		expect(checkContinuity(without('X-XRD'), history)).toEqual([
+		// Aksumite gold 270–600, the Sasanian drachm 224–651, and the Parthian drachm 247 BCE–224 CE
+		// and the kārṣāpaṇa to 1 BCE (R-024), so those are left out too.
+		expect(checkContinuity(without('X-XRD', 'X-XPA'), history)).toEqual([
 			'continuity: no currency converts to today in 9–94'
 		]);
-		expect(checkContinuity(without('X-XRD', 'X-XSN'), history)).toEqual([
+		expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-XSN'), history)).toEqual([
 			'continuity: no currency converts to today in 9–94'
 		]);
-		expect(checkContinuity(without('X-XRD', 'X-CNW', 'X-XSN'), history)).toEqual([
+		expect(checkContinuity(without('X-XRD', 'X-XPA', 'X-INA', 'X-CNW', 'X-XSN'), history)).toEqual([
 			'continuity: no currency converts to today in 29 BCE–94'
 		]);
 		// The Sasanian drachm and Aksumite gold cover the solidus's years too; without all three, the
