@@ -676,6 +676,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-DKM': ['DK', 'NO'], // Denmark–Norway
 	'X-DEA': ['DE'], // R-024: Cologne
 	'X-DEF': ['DE'], // R-024: Frankfurt
+	'X-RUA': ['RU'], // R-024: Russian assignats
 	'X-ESN': ['ES'], // R-024: Navarre
 	'X-ITP': ['IT'], // R-024: Pisa
 	'X-ROW': ['RO'], // Wallachia

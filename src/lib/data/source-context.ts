@@ -618,6 +618,18 @@ export const CONTEXT: Record<
 		context:
 			'The Muscovite ruble of 100 silver kopeks, 1535–1703, by the kopek’s weight: 0.68 g from the 1535 reform, 0.47 g after the Time of Troubles, 0.42 g from 1681 and about 0.28 g by 1696, at 960 fine until 1626 (C) and of unstated fineness after (D, an upper bound).'
 	},
+	'ruwiki-rublevik': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Imperial silver ruble before its yearly rates (1839): about 25–26 g of silver from 1704 (Spasskii), 20.74 g by the standard of 1718 (derived from its fineness and the coins to the pound), and 18 g from 1764 (B). The years between are estimated: the silver fell gradually.'
+	},
+	'ruwiki-assignat': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The paper assignat ruble, 1769–1843: the silver ruble’s 18 g divided by its yearly average price in assignat kopecks, from Russian Wikipedia’s table (after Obruchev and Raeff): at par until 1785, 153 kopecks in 1800, 421 in 1815, and 350 from 1839, when the reform fixed it.'
+	},
 	'wiki-sasanian-coinage': {
 		group: 'fx',
 		tier: 'D',

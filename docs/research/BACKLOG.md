@@ -1459,6 +1459,14 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (Fragner's 1407–08 in the note), at Bacharach's 3.41 g (C), Qaytbay's 3.37 g for 1468–1496 (C) and at most that to
   1517 (D). Links for reading only: Fatimid dinar to the mithqal in 1171 at par, the mithqal to the ashrafi in 1425
   at 1.05 (Table II). Still open: the Mamluk dirham (no silver standard here).
+- 2026-12-15: the Imperial ruble (`X-RUE`) now has values before its yearly rates (1839), by its silver: about 25–26 g
+  in 1704–1710 (Spasskii 1962, p. 45, from the 2010 archived copy; Russian Wikipedia), C; 20.74 g by the standard of
+  1718 (70 zolotnik fine, 14 rubles 40 kopecks to the 409.51 g pound, derived; English Wikipedia's 28.1 g at 72% is the
+  same standard), C; and 18 g from 1764, B. 1711–1717 and 1719–1763 are bridged, E: Spasskii says the silver fell
+  gradually until the 1760s. By the user's decision the paper assignat is a currency of its own (`X-RUA`, 1769–1843):
+  the silver ruble's 18 g divided by its yearly price in assignat kopecks (Russian Wikipedia's table, after Obruchev and
+  Raeff), C, with an informational link at 3.5 to the silver ruble in 1839. Still open: the ruble's standards between
+  1718 and 1764 (Uzdenikov or Yukht would give them), and Paul I's brief reform of 1797.
 - 2026-12-15: the Prussian thaler (`X-DET`) has Graumann's standard of 1750, 16.704 g of silver (English
   Wikipedia), B, for 1750–1756 and 1764–1820, before its yearly rates from 1821. The Seven Years' War's years,
   1757–1763, are left empty: Prussia debased its own sixth-thalers from 1757 without announcing it, and the

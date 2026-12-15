@@ -2002,6 +2002,18 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(1, 'X-DET', 1750, 'XAG', 1750, 'cti')) * OZ, 16.704, 1e-4);
 		near(amount(run(1, 'X-DET', 1800, 'XAG', 1800, 'cti')) * OZ, 16.704, 1e-4);
 		expect(run(1, 'X-DET', 1760, 'XAG', 1760, 'cti').ok).toBe(false);
+		// The silver ruble before 1839 and the paper assignat (Russian Wikipedia's table).
+		near(amount(run(1, 'X-RUE', 1705, 'XAG', 1705, 'cti')) * OZ, 25.5, 1e-4);
+		near(
+			amount(run(1, 'X-RUE', 1718, 'XAG', 1718, 'cti')) * OZ,
+			(409.51241 / 14.4) * (70 / 96),
+			1e-4
+		);
+		near(amount(run(1, 'X-RUE', 1800, 'XAG', 1800, 'cti')) * OZ, 18, 1e-4);
+		expect(run(1, 'X-RUE', 1800, 'XAG', 1800, 'cti')).toMatchObject({ tier: 'B' });
+		near(amount(run(1, 'X-RUA', 1775, 'XAG', 1775, 'cti')) * OZ, 18, 1e-4);
+		near(amount(run(1, 'X-RUA', 1815, 'XAG', 1815, 'cti')) * OZ, 1800 / 421, 1e-4);
+		near(amount(run(1, 'X-RUA', 1840, 'XAG', 1840, 'cti')) * OZ, 1800 / 350, 1e-4);
 		// Frankfurt's gulden of account, 240 of Metz's pfennigs, D, to 1689.
 		near(amount(run(1, 'X-DEF', 1349, 'XAG', 1349, 'cti')) * OZ, 0.216 * 240, 1e-3);
 		near(amount(run(1, 'X-DEF', 1689, 'XAG', 1689, 'cti')) * OZ, 0.054 * 240, 1e-3);

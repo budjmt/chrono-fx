@@ -802,6 +802,28 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Republic of Pisa'
 	},
 	{
+		id: 'X-RUA',
+		name: 'Russian assignat ruble',
+		aliases: [
+			'assignat',
+			'assignation ruble',
+			'ассигнация',
+			'ассигнационный рубль',
+			'paper ruble',
+			'Russia',
+			'Russian Empire'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Paper, valued yearly against the silver ruble (Russian Wikipedia's table), to the
+		// reform of 1839–1843, which fixed it at 3.5 to the silver ruble.
+		validFrom: 1769,
+		validTo: 1843,
+		kind: 'national',
+		wiki: 'Assignation ruble'
+	},
+	{
 		id: 'X-DEF',
 		name: 'Frankfurt gulden of account',
 		aliases: [
@@ -2751,6 +2773,116 @@ const PRUSSIAN_THALER_STANDARDS: Standard[] = [
 		source: 'enwiki-prussian-thaler'
 	}
 ];
+
+/**
+ * The Imperial ruble's silver before its yearly rates (1839), R-024: about 25–26 g from 1704
+ * (Spasskii), the standard of 1718 (70 zolotnik fine, 14 rubles 40 kopecks to the pound: 20.74 g,
+ * derived), and 18 g from 1764. The years between are bridged at E: Spasskii says the silver
+ * fell gradually through the century.
+ */
+const SPASSKII = (page: number, quote: string) =>
+	read(
+		`Спасский И. Г., Русская монетная система (Л., 1962), p. ${page} (Internet Archive copy of arcamax.ru, 2010)`,
+		`https://web.archive.org/web/20101120162353/http://arcamax.ru/books/spassky01/spassky${page}.htm`,
+		quote
+	);
+const RUBLEVIK = (quote: string) => doc('ruwiki-rublevik', quote);
+const POUND_RU = 409.51241;
+const RUBLE_STANDARDS: Standard[] = [
+	{
+		years: [1704, 1710],
+		grams: 25.5,
+		low: 25,
+		high: 26,
+		tier: 'C',
+		how: 'Peter’s ruble of 1704, about 28 g with 25–26 g of silver, the thaler’s weight. Its fineness was not fixed until 1711 (“неустановочная проба”).',
+		cites: [
+			RUBLEVIK(
+				'общий вес — около 28 граммов при содержании чистого серебра в пределах 25—26 граммов'
+			),
+			SPASSKII(
+				45,
+				'сто новых копеек 1698 г. по весу уже соответствовали талеру и будущему рублю (около 28 г; приблизительно 25-26 г чистого серебра)'
+			)
+		],
+		source: 'ruwiki-rublevik'
+	},
+	{
+		years: [1718, 1718],
+		grams: (POUND_RU / 14.4) * (70 / 96),
+		tier: 'C',
+		how: 'The decree of 1718: silver coins up to the ruble 70 zolotnik fine (70⁄96) at 14 rubles 40 kopecks to the Russian pound of 409.51 g: 28.44 g a ruble with 20.74 g of silver (derived). English Wikipedia’s 28.1 g at 72% (20.22 g) is the same standard.',
+		cites: [
+			doc(
+				'ruwiki-poltinnik',
+				'В 1718 году именным указом для серебряных монет от гривенника до рубля была установлена проба в 70 золотников при весовой норме 14 рублей 40 копеек из 1 фунта серебра.'
+			),
+			doc('ruwiki-mery', '1 фунт равен 0,40951241 килограмма'),
+			wiki(
+				'Russian ruble',
+				'minting a silver ruble coin of weight 28.1 g (0.90 ozt) and 72% fineness; hence 20.22 g fine silver'
+			)
+		],
+		source: 'ruwiki-rublevik'
+	},
+	{
+		years: [1764, 1838],
+		grams: 18,
+		tier: 'B',
+		how: 'From 1764 the silver ruble held 18 g of silver until 1915 (save Paul I’s brief reform), before its yearly rates from 1839. Spasskii: the silver fell gradually through the 18th century and stopped at 18 g in the 1760s.',
+		cites: [
+			RUBLEVIK(
+				'с 1764 года и до реформ Советской власти содержание серебра всегда (кроме короткого периода денежной реформы Павла I) оставалось на уровне 18 граммов'
+			),
+			SPASSKII(
+				57,
+				'В течение XVIII в. содержание серебра в рубле постепенно уменьшалось, но в 60-х гг. остановилось на 18 г.'
+			)
+		],
+		source: 'ruwiki-rublevik'
+	}
+];
+
+/**
+ * The assignat ruble (X-RUA, by the user's decision a currency of its own): the silver ruble's
+ * 18 g divided by its yearly average price in assignat kopecks (Russian Wikipedia's table,
+ * after Obruchev and Raeff), 1769–1843: par to 1785, 4.21 in 1815, 3.5 from 1839.
+ */
+const ASSIGNAT_ROWS: (number | string)[][] = [
+	[1769, 100, 1784, 100, 1799, 151, 1814, 396, 1829, 369],
+	[1770, 100, 1785, 100, 1800, 153, 1815, 421, 1830, 369],
+	[1771, 100, 1786, 102, 1801, 139.5, 1816, 404, 1831, 372],
+	[1772, 100, 1787, 103, 1802, 140, 1817, 384, 1832, 366],
+	[1773, 100, 1788, 108, 1803, 125, 1818, 379, 1833, 361],
+	[1774, 100, 1789, 109, 1804, 126, 1819, 372, 1834, 359],
+	[1775, 100, 1790, 115, 1805, 130, 1820, 374, 1835, 358],
+	[1776, 100, 1791, 123, 1806, 137, 1821, 378, 1836, 357],
+	[1777, 100, 1792, 126, 1807, 148, 1822, 375, 1837, 355],
+	[1778, 100, 1793, 135, 1808, 186, 1823, 373, 1838, 354],
+	[1779, 100, 1794, 138, 1809, 224, 1824, 374, 1839, 350],
+	[1780, 100, 1795, 140, 1810, 300, 1825, 372, 1840, 350],
+	[1781, 100, 1796, 142, 1811, 394, 1826, 372, 1841, 350],
+	[1782, 100, 1797, 148, 1812, 388, 1827, 373, 1842, 350],
+	[1783, 100, 1798, 153, 1813, 397, 1828, 371, 1843, 350]
+];
+const ASSIGNAT_CAPTION = 'Среднегодовой курс серебряного рубля в копейках ассигнациями';
+const ASSIGNAT_STANDARDS: Standard[] = ASSIGNAT_ROWS.flatMap((row) => {
+	// Footnotes follow 1800's and 1801's figures, so those rows are quoted in two parts.
+	const parts = row[0] === 1770 || row[0] === 1771 ? [row.slice(0, 6), row.slice(6)] : [row];
+	const cite = doc('ruwiki-assignat', [ASSIGNAT_CAPTION, ...parts.map((p) => p.join(' '))]);
+	return [0, 2, 4, 6, 8].map((i) => {
+		const year = Number(row[i]);
+		const kopecks = Number(row[i + 1]);
+		return {
+			years: [year, year] as [Year, Year],
+			grams: (18 * 100) / kopecks,
+			tier: 'C' as const,
+			how: `${year}: a silver ruble of 18 g cost ${kopecks} assignat kopecks on average, so an assignat ruble was worth ${((18 * 100) / kopecks).toFixed(2)} g of silver (derived).`,
+			cites: [cite],
+			source: 'ruwiki-assignat'
+		};
+	});
+});
 
 const MTT = (quote: string | string[]) => wiki('Maria Theresa thaler', quote);
 const MTT_END = wiki(
@@ -9695,6 +9827,9 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-DKC', hub: 'GBP', reach: REACH, anchors: [] },
 	// Before its yearly rates, which start in 1803.
 	{ id: 'X-SER', hub: 'GBP', reach: REACH, anchors: [] },
+	// The silver ruble before its yearly rates (1839), and the paper assignat (R-024).
+	{ id: 'X-RUE', hub: 'XAG', reach: REACH, anchors: anchorsOf(RUBLE_STANDARDS) },
+	{ id: 'X-RUA', hub: 'XAG', reach: 0, anchors: anchorsOf(ASSIGNAT_STANDARDS) },
 	// Before its yearly rates (1821); no reach, so the war years 1757–1763 stay empty.
 	{ id: 'X-DET', hub: 'XAG', reach: 0, anchors: anchorsOf(PRUSSIAN_THALER_STANDARDS) },
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
@@ -9917,6 +10052,8 @@ export const ANCIENT_CITES = [
 		...TAEL_STANDARDS,
 		...ZLOTY_STANDARDS,
 		...PRUSSIAN_THALER_STANDARDS,
+		...RUBLE_STANDARDS,
+		...ASSIGNAT_STANDARDS,
 		...SPDOLLAR_STANDARDS,
 		...HYPERPYRON_STANDARDS,
 		...STAVRATON_STANDARDS,

@@ -1226,6 +1226,11 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Vienna’s pound of 240 pfennigs equals 60 kreuzer, the gulden, in every year of Pribram’s series (Allen–Unger), and holds 11.7 g of silver in 1754, the convention gulden’s. The pound converts by its own silver, not through this link.'
 	}),
+	link('X-RUA', 'X-RUE', '1839', 3.5, 'B', {
+		...WIKI('Assignation ruble', '2026-12-15'),
+		informational: true,
+		note: 'The reform of 1839–1843 fixed the assignat at 3½ to the silver ruble and replaced it with credit notes: “finally settling at 3.50 Assignation rubles per silver ruble in the 1840s”. Each converts by its own value, not through this link.'
+	}),
 	link('X-DEF', 'X-DES', '1690', 1, 'C', {
 		...WIKI('South German gulden', '2026-12-15'),
 		informational: true,

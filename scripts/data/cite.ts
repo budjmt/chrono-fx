@@ -460,6 +460,34 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%9A%D0%BE%D0%BF%D0%B5%D0%B9%D0%BA%D0%B0&action=render',
 		html: true
 	},
+	// The 1718 standard for silver coins up to the ruble (R-024).
+	'ruwiki-poltinnik': {
+		citation: 'Wikipedia (Русский), “Пятьдесят копеек”',
+		url: 'https://ru.wikipedia.org/wiki/%D0%9F%D1%8F%D1%82%D1%8C%D0%B4%D0%B5%D1%81%D1%8F%D1%82_%D0%BA%D0%BE%D0%BF%D0%B5%D0%B5%D0%BA',
+		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%9F%D1%8F%D1%82%D1%8C%D0%B4%D0%B5%D1%81%D1%8F%D1%82_%D0%BA%D0%BE%D0%BF%D0%B5%D0%B5%D0%BA&action=render',
+		html: true
+	},
+	// The silver ruble: 25–26 g in 1704, 18 g from 1764 (R-024).
+	'ruwiki-rublevik': {
+		citation: 'Wikipedia (Русский), “Один рубль (серебряная монета)”',
+		url: 'https://ru.wikipedia.org/wiki/%D0%9E%D0%B4%D0%B8%D0%BD_%D1%80%D1%83%D0%B1%D0%BB%D1%8C_%28%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D1%8F%D0%BD%D0%B0%D1%8F_%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D0%B0%29',
+		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%9E%D0%B4%D0%B8%D0%BD_%D1%80%D1%83%D0%B1%D0%BB%D1%8C_%28%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D1%8F%D0%BD%D0%B0%D1%8F_%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D0%B0%29&action=render',
+		html: true
+	},
+	// The Russian pound in grams (R-024).
+	'ruwiki-mery': {
+		citation: 'Wikipedia (Русский), “Русская система мер”',
+		url: 'https://ru.wikipedia.org/wiki/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D0%BC%D0%B5%D1%80',
+		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D0%BC%D0%B5%D1%80&action=render',
+		html: true
+	},
+	// The silver ruble in assignat kopecks, yearly, 1769–1843 (R-024).
+	'ruwiki-assignat': {
+		citation: 'Wikipedia (Русский), “Ассигнационный рубль”',
+		url: 'https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D1%80%D1%83%D0%B1%D0%BB%D1%8C',
+		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%90%D1%81%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D1%80%D1%83%D0%B1%D0%BB%D1%8C&action=render',
+		html: true
+	},
 	'ruwiki-glinskaya': {
 		citation: 'Wikipedia (Русский), “Денежная реформа Елены Глинской”',
 		url: 'https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BD%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F_%D1%80%D0%B5%D1%84%D0%BE%D1%80%D0%BC%D0%B0_%D0%95%D0%BB%D0%B5%D0%BD%D1%8B_%D0%93%D0%BB%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B9',

@@ -1573,6 +1573,32 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'ruwiki-rublevik': {
+		id: 'ruwiki-rublevik',
+		name: 'Wikipedia (Russian) — Один рубль (серебряная монета), Пятьдесят копеек (the silver ruble, 1704–1838)',
+		url: 'https://ru.wikipedia.org/wiki/%D0%9E%D0%B4%D0%B8%D0%BD_%D1%80%D1%83%D0%B1%D0%BB%D1%8C_(%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D1%8F%D0%BD%D0%B0%D1%8F_%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D0%B0)',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Один рубль (серебряная монета)',
+			container: 'Wikipedia (Russian)',
+			url: 'https://ru.wikipedia.org/wiki/%D0%9E%D0%B4%D0%B8%D0%BD_%D1%80%D1%83%D0%B1%D0%BB%D1%8C_(%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D1%8F%D0%BD%D0%B0%D1%8F_%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D0%B0)',
+			retrieved: '2026-12-15'
+		}
+	},
+	'ruwiki-assignat': {
+		id: 'ruwiki-assignat',
+		name: 'Wikipedia (Russian) — Ассигнационный рубль (the silver ruble in assignats, 1769–1843)',
+		url: 'https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D1%80%D1%83%D0%B1%D0%BB%D1%8C',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Ассигнационный рубль',
+			container: 'Wikipedia (Russian)',
+			url: 'https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D1%80%D1%83%D0%B1%D0%BB%D1%8C',
+			retrieved: '2026-12-15'
+		}
+	},
 	'wiki-sasanian-coinage': {
 		id: 'wiki-sasanian-coinage',
 		name: 'Wikipedia — Sasanian coinage (the silver drachm of about 4 g)',
