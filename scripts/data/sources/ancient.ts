@@ -2016,9 +2016,9 @@ export function barleyNorm(): AncientAnchor[] {
 		at(-2099, -2003, 'D', 'under Ur III, 2100–2004 BCE'),
 		at(
 			-2002,
-			-617,
+			-1069,
 			'E',
-			'2003–618 BCE, before Babylon’s recorded prices, at Ur III’s norm, as the law codes’ shekel-or-gur keeps it'
+			'2003–1070 BCE, at Ur III’s norm, as the law codes’ shekel-or-gur keeps it'
 		)
 	];
 }
@@ -2138,6 +2138,71 @@ const weszeliBarley = (): AncientAnchor => ({
 	source: 'weszeli-2010',
 	note: `Barley in Babylonia, about 964 BCE (Nabû-mukīn-apli’s 16th year, uncertain by about 5 years): valued at 2.23 and 2 shekels of silver a kurru among the goods paid for two fields, ${kurruGrams(2.115).toFixed(1)} g a hectolitre between them (derived, at 180 litres a kurru and 8.33 g a shekel). Valuations in a land sale, not market prices. ${WESZELI_BARLEY_CITES.map(citeText).join(' ')}`
 });
+/**
+ * Barley in Mesopotamia, 1069–618 BCE. Weszeli (2010, n. 33): "The rate of 90 l for 1 shekel of
+ * silver is well attested in these periods", the Kassite and post-Kassite (to 722 BCE in Brinkman's
+ * dating), so 2 shekels a kurru, E, for 1069–723 BCE, with the dated valuations she compares as
+ * points (D): RA 77 in Nabû-šuma-libūr's 1st year (about 1034 BCE) and BBSt 9 in Nabû-mukīn-apli's
+ * 25th (about 954 BCE), both 2 shekels; their dates are uncertain by about 5 years. Then a letter of
+ * the late 8th century from Assyria (ND 2355, as Jursa 2010 gives it): in a good year a mina of
+ * copper, or a shekel of silver, bought 100 litres at Nineveh, 1.8 shekels a kurru, E. From there
+ * to Jursa's 617 BCE the years are interpolated (E): the 7th century's grain prices "concern
+ * particularly difficult years" (Jursa).
+ */
+const WESZELI_NORM_CITES = [
+	read(
+		'Weszeli, M. (2010). A new boundary stone of the reign of Nabû-mukīn-apli (978–943 BC). Revue d’Assyriologie, 104, 99–130 (n. 33; the grain table; "Texts cited in chronological order"), read on Cairn',
+		'https://shs.cairn.info/revue-d-assyriologie-2010-1-page-99',
+		[
+			'be they of the Kassite or post-Kassite period',
+			'The rate of 90 l for 1 shekel of silver is well attested in these periods',
+			'RA 77, 143ff. (BM 139424, 1982-10-2), 18-29, Nabû-šuma-libūr 1 (1034* BC)',
+			'BBS 9 II 35. III 11-12. 16-22, Nabû-mukīn-apli 25! (954* BC)',
+			'47 (kurru) (...), the sūtu of 6 l, for 94 sh (BBS 9 II 35)'
+		]
+	)
+];
+const NINEVEH_BARLEY_CITES = [
+	book('jursa-2010', 815, [
+		'in a good year, one mina of copper',
+		'buys 200 litres of barley in the steppe, 150 litres in Halahhu and 100 litres in Nineveh',
+		'very little weight should be put on'
+	]),
+	book('jursa-2010', 814, 'concern particularly difficult years')
+];
+function earlyBarley(): AncientAnchor[] {
+	const g = (shekels: number) => kurruGrams(shekels).toFixed(1);
+	const valued = (bce: number, king: string, doc: string): AncientAnchor => ({
+		year: 1 - bce,
+		span: 5,
+		value: perOunce(kurruGrams(2)),
+		tier: 'D',
+		source: 'weszeli-2010',
+		note: `Barley in Babylonia, about ${bce} BCE (${king}, uncertain by about 5 years): valued at 2 shekels of silver a kurru in ${doc}, ${g(2)} g a hectolitre (derived, at 180 litres a kurru and 8.33 g a shekel), as Weszeli lists it. A valuation in a land sale, not a market price. ${WESZELI_NORM_CITES.map(citeText).join(' ')}`
+	});
+	return [
+		{
+			year: (-1068 + -722) / 2,
+			span: (-722 - -1068) / 2,
+			value: perOunce(kurruGrams(2)),
+			low: perOunce(kurruGrams(2.23)),
+			high: perOunce(kurruGrams(2)),
+			tier: 'E',
+			source: 'weszeli-2010',
+			note: `Barley in Babylonia, 1069–723 BCE (the post-Kassite period): 90 litres a shekel, “well attested in these periods” (Weszeli), so 2 shekels of silver a kurru, ${g(2)} g a hectolitre (up to 2.23 shekels on her stone; derived, at 180 litres a kurru and 8.33 g a shekel). A norm, not a year’s price. ${WESZELI_NORM_CITES.map(citeText).join(' ')}`
+		},
+		valued(1034, 'Nabû-šuma-libūr’s 1st year', 'a sale of fields from Nippur (RA 77, 143ff.)'),
+		valued(954, 'Nabû-mukīn-apli’s 25th year', 'a boundary stone (BBSt 9, II 35)'),
+		{
+			year: -719,
+			span: 20,
+			value: perOunce(kurruGrams(1.8)),
+			tier: 'E',
+			source: 'jursa-2010',
+			note: `Barley in Assyria, late 8th century BCE: in a good year a shekel of silver (or a mina of copper) bought 100 litres at Nineveh, 150 at Halahhu and 200 in the steppe (a letter, ND 2355, as Jursa gives it); Nineveh’s, 1.8 shekels a kurru, ${g(1.8)} g a hectolitre (derived). One letter, a good year, and a mina of copper taken as a shekel of silver: Jursa puts “very little weight” on it. ${NINEVEH_BARLEY_CITES.map(citeText).join(' ')}`
+		}
+	];
+}
 /** Babylon's barley with a price of its own: the dataset's years, then Jursa's where it has none. */
 export async function babylonBarleyAll(): Promise<AncientAnchor[]> {
 	const data = await babylonBarley();
@@ -4089,7 +4154,12 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				solonGrain(),
 				nbkEmmer(),
 				persepolisTarmu(),
-				...(await babylonWheatFromBarley([nbkEmmer(), persepolisTarmu()])),
+				...(await babylonWheatFromBarley([
+					weszeliWheat(),
+					solonGrain(),
+					nbkEmmer(),
+					persepolisTarmu()
+				])),
 				athensWheat(),
 				demosthenesWheat(),
 				...ptolemaicWheat(),
@@ -4150,7 +4220,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			id: 'X-XBL',
 			hub: 'XAG',
 			reach: REACH,
-			anchors: [...barleyNorm(), weszeliBarley(), ...(await babylonBarleyAll())]
+			anchors: [...barleyNorm(), ...earlyBarley(), weszeliBarley(), ...(await babylonBarleyAll())]
 		}
 	];
 }
@@ -5458,21 +5528,23 @@ const weszeliWheat = (): AncientAnchor => ({
 	note: `Wheat in Babylonia, about 964 BCE (Nabû-mukīn-apli’s 16th year, uncertain by about 5 years): valued at 4 and 3 shekels of silver a kurru among the goods paid for two fields, ${((3.5 * BABYLON_SHEKEL_G) / KURRU_HL).toFixed(1)} g a hectolitre between them (derived, at 180 litres a kurru and 8.4 g a shekel). Valuations in a land sale, not market prices; barley in the same lists is 2 and 2.23 shekels. ${WESZELI_WHEAT_CITES.map(citeText).join(' ')}`
 });
 /**
- * Wheat in Babylonia, 573–416 BCE, from barley (the user's decision of 2026-12-15): no wheat or emmer
- * price survives for these years in any source that could be read (Jursa leaves emmer out; Vargyas
- * 2001, which has it, could not be had), and Babylonia's prices are barley's. Each year with a
- * barley price of its own (Jursa's, then the CC0 dataset's) gives wheat at 1.5 to 1.8 times it, the
- * ratio of the two on the boundary stone of about 964 BCE: wheat 4 shekels a kurru beside barley
- * 2.23 (I 26–27), and 3 beside 2 (V 7–9). E: a conversion, not a price. The points are region
- * 'Babylonia', so they join one another but not Solon's Athens before them or the Attic prices
- * after; years a direct price covers (571, and 509–494 BCE at Persepolis) keep it.
+ * Wheat in Mesopotamia, 1069–416 BCE, from barley (the user's decisions of 2026-12-15): no wheat or
+ * emmer price survives for most of these years in any source that could be read (Jursa leaves emmer
+ * out; Vargyas 2001, which has it, could not be had), and Mesopotamia's prices are barley's. Each
+ * barley point with a price of its own (the post-Kassite norm and the valuations Weszeli lists, the
+ * Nineveh letter, Jursa's years, then the CC0 dataset's) gives wheat at 1.5 to 1.8 times it, with
+ * its span: the ratio of the two on the boundary stone of about 964 BCE, wheat 4 shekels a kurru
+ * beside barley 2.23 (I 26–27), and 3 beside 2 (V 7–9). E: a conversion, not a price. The points are
+ * region 'Mesopotamia', so they join one another but not Solon's Athens or the Attic prices; the
+ * years a direct price covers (about 969–959 BCE, Solon's 614–574, 571, and 509–494 BCE at
+ * Persepolis) keep it.
  */
 const WHEAT_PER_BARLEY = { low: 1.5, mid: 1.65, high: 1.8 };
-const BARLEY_WHEAT_FROM: Year = -572;
+const BARLEY_WHEAT_FROM: Year = -1068;
 const BARLEY_WHEAT_TO: Year = -415;
 async function babylonWheatFromBarley(direct: AncientAnchor[]): Promise<AncientAnchor[]> {
 	const covered = (year: Year) => direct.some((d) => Math.abs(year - d.year) <= d.span);
-	return (await babylonBarleyAll())
+	return [...earlyBarley(), ...(await babylonBarleyAll())]
 		.filter((b) => b.year >= BARLEY_WHEAT_FROM && b.year <= BARLEY_WHEAT_TO && !covered(b.year))
 		.map((b) => {
 			const grams = TROY_OUNCE / b.value;
@@ -5481,14 +5553,14 @@ async function babylonWheatFromBarley(direct: AncientAnchor[]): Promise<AncientA
 			const wheat = grams * WHEAT_PER_BARLEY.mid;
 			return {
 				year: b.year,
-				span: 0,
+				span: b.span,
 				value: perOunce(wheat),
 				low: perOunce(dear * WHEAT_PER_BARLEY.high),
 				high: perOunce(cheap * WHEAT_PER_BARLEY.low),
 				tier: 'E',
-				region: 'Babylonia',
+				region: 'Mesopotamia',
 				source: b.source,
-				note: `Wheat in Babylonia, ${1 - b.year} BCE, from barley: ${wheat.toFixed(1)} g of silver a hectolitre, barley’s ${grams.toFixed(1)} g that year times 1.65 (1.5–1.8, the two grains’ ratio on a boundary stone of about 964 BCE; derived). No wheat price survives for these years. ${citeText(WESZELI_WHEAT_CITES[0]!)} ${citeText(WESZELI_BARLEY_CITES[0]!)} Barley: ${b.note}`
+				note: `Wheat in Mesopotamia, ${b.span ? `${Math.round(1 - b.year - b.span)}–${Math.round(1 - b.year + b.span)}` : 1 - b.year} BCE, from barley: ${wheat.toFixed(1)} g of silver a hectolitre, barley’s ${grams.toFixed(1)} g that year times 1.65 (1.5–1.8, the two grains’ ratio on a boundary stone of about 964 BCE; derived). No wheat price survives for these years. ${citeText(WESZELI_WHEAT_CITES[0]!)} ${citeText(WESZELI_BARLEY_CITES[0]!)} Barley: ${b.note}`
 			};
 		});
 }
@@ -10291,6 +10363,11 @@ export const ANCIENT_CITES = [
 	...JURSA_BARLEY_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 617–487 BCE (Jursa)', cite })),
 	...WESZELI_BARLEY_CITES.map((cite) => ({
 		label: 'ANCIENT X-XBL about 964 BCE (Babylonia)',
+		cite
+	})),
+	...WESZELI_NORM_CITES.map((cite) => ({ label: 'ANCIENT X-XBL 1069–723 BCE (norm)', cite })),
+	...NINEVEH_BARLEY_CITES.map((cite) => ({
+		label: 'ANCIENT X-XBL late 8th c. BCE (Nineveh)',
 		cite
 	})),
 	...PERSEPOLIS_TARMU_CITES.map((cite) => ({

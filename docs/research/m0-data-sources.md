@@ -1571,6 +1571,16 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
     join among themselves but not to Solon's grain before them or the Attic prices after. Years a direct price covers
     keep it (emmer 571 BCE; tarmu 509–494 BCE). A standalone point is no longer anyone's neighbour, so the points
     either side of it may join. Wheat gives no result for 419–416 BCE.
+  - Extended the same day, at the user's choice, to 1069–618 BCE. `X-XBL`: Weszeli's norm for the Kassite and
+    post-Kassite periods ("The rate of 90 l for 1 shekel of silver is well attested in these periods", n. 33), 2
+    shekels a kurru, E, for 1069–723 BCE (Brinkman's post-Kassite ends in 722); the valuations she dates, RA 77,
+    143ff. (Nabû-šuma-libūr 1, about 1034 BCE) and BBSt 9 II 35 (Nabû-mukīn-apli 25, about 954 BCE), 2 shekels, D;
+    a letter of the late 8th century from Assyria (ND 2355; Jursa 2010, p. 815, n. 4020): "in a good year, one mina
+    of copper (, one shekel of silver) buys … 100 litres in Nineveh", 1.8 shekels a kurru, E, 739–699 BCE, on which
+    Jursa puts "very little weight"; 698–618 BCE joined to Jursa's 617 BCE (E). The 7th century's own grain prices
+    "concern particularly difficult years" (Jursa, p. 814) and are not used. The Ur III convention ends at 1070 BCE.
+    `X-XWT`: wheat at 1.5–1.8 times each of these, with its span, E; the region is now `Mesopotamia`. The stone of
+    about 964 BCE (969–959) and Solon (614–574) keep their years; wheat gives no result for 616–615 BCE.
 
 - **Wheat in Athens, about 335 BCE (2026-12-14, R-088):** Demosthenes, _Against Phormio_ 39, in A. T. Murray's
   translation (1936) as the Perseus Digital Library gives it (CC BY-SA, canonical-greekLit): "when grain earlier

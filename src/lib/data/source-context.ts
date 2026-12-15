@@ -682,7 +682,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Barley in Babylonia, 617–487 BCE: Jursa’s table of dated prices in silver from temple and private archives, each year’s median a point, rated C. For 573–416 BCE, where no wheat price survives, wheat is taken as 1.5 to 1.8 times these barley prices (the ratio on a boundary stone of about 964 BCE), rated E.'
+			'Barley in Babylonia, 617–487 BCE: Jursa’s table of dated prices in silver from temple and private archives, each year’s median a point, rated C. Also a letter of the late 8th century: barley at Nineveh in a good year, 100 litres a shekel, rated E. For 1069–416 BCE, where few wheat prices survive, wheat is taken as 1.5 to 1.8 times Mesopotamia’s barley prices (the ratio on a boundary stone of about 964 BCE), rated E.'
 	},
 	'jursa-2015': {
 		group: 'fx',
@@ -862,7 +862,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'D',
 		context:
-			'Wheat in Babylonia about 964 BCE: on a boundary stone, the goods paid for two fields are each valued in silver, wheat at 4 and 3 shekels a kurru and barley at 2.23 and 2. Valuations in a land sale rather than market prices, and the date is uncertain by about five years, so rated D. The wheat covers its own years only; the two grains’ ratio (1.5 to 1.8) also turns barley into wheat for 573–416 BCE.'
+			'Wheat in Babylonia about 964 BCE: on a boundary stone, the goods paid for two fields are each valued in silver, wheat at 4 and 3 shekels a kurru and barley at 2.23 and 2. Valuations in a land sale rather than market prices, and the date is uncertain by about five years, so rated D. The wheat covers its own years only; the two grains’ ratio (1.5 to 1.8) also turns barley into wheat for 1069–416 BCE. The article also gives the norm of the Kassite and post-Kassite periods, 90 litres of barley a shekel (2 shekels a kurru), used for barley in 1069–723 BCE (E), and dated valuations of about 1034 and 954 BCE (D).'
 	},
 	'dubberstein-1938': {
 		group: 'fx',

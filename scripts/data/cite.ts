@@ -1599,7 +1599,11 @@ export const BOOKS = {
 		citation:
 			'Jursa, M., et al. (2010). Aspects of the Economic History of Babylonia in the First Millennium BC (AOAT 377). Münster: Ugarit-Verlag',
 		url: 'https://keibi.uni-tuebingen.de/Record/KEI00122053',
-		file: '.cache/books/jursa-2010.pdf'
+		file: '.cache/books/jursa-2010.pdf',
+		fixes: [
+			['Iitres', 'litres'],
+			['ofbarley', 'of barley']
+		]
 	},
 	'jursa-2015': {
 		citation:

@@ -2686,8 +2686,8 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
-- **Gap:** `X-XWT` gives no result for 1071–1072, 1601–1551 BCE, 1069–615 BCE (apart from wheat about 969–959 BCE)
-  and 419–416 BCE. 573–416 BCE is wheat from Babylonia's barley (E) since 2026-12-15.
+- **Gap:** `X-XWT` gives no result for 1071–1072, 1601–1551 BCE, 616–615 BCE and 419–416 BCE. 1069–416 BCE is wheat
+  from Mesopotamia's barley (E) since 2026-12-15, apart from the direct prices.
 - **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
   years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval
   grain market prints only figures; the user chose to cite the prices as facts. The file's values equal Allen–Unger's
@@ -2757,7 +2757,12 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   decision):** barley from Jursa's table, 617–487 BCE (C), and Weszeli's barley about 964 BCE (D), within the Ur
   III convention, now 2003–618 BCE; wheat for 573–416 BCE taken as 1.5–1.8 times Babylonia's barley (E, region
   `Babylonia`: joined among themselves, not to Solon or the Attic prices). Wheat still gives no result for
-  419–416 BCE, between the last barley price (420 BCE) and the Attic Stelai.
+  419–416 BCE, between the last barley price (420 BCE) and the Attic Stelai. **Done 2026-12-15 (Claude Code, the
+  user's decision):** 1069–618 BCE the same way: barley at Weszeli's post-Kassite norm ("The rate of 90 l for 1
+  shekel of silver is well attested in these periods", n. 33; 2 shekels a kurru, E, 1069–723 BCE), her dated
+  valuations RA 77 (about 1034 BCE) and BBSt 9 (about 954 BCE) at 2 (D), and Nineveh's 100 litres a shekel in a
+  good year of the late 8th century (ND 2355, from Jursa 2010, p. 815, E), joined to 617 BCE; wheat at 1.5–1.8 times
+  it, E, region now `Mesopotamia`. The Ur III convention now ends at 1070 BCE.
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.
 
 ## Ideas (post-v1)
