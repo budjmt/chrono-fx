@@ -3676,6 +3676,37 @@ const THAI_1902 = wiki(
 	'Thai baht',
 	'Until 27 November 1902, the baht was fixed on a purely silver basis, with 15 grams of silver to the baht.'
 );
+/**
+ * Crawfurd's assay of the tical at the Calcutta mint (embassy of 1821–22): 236 grains, worth
+ * 1 rupee 3 annas 3 pies to 1 rupee 3 annas 7 pies. In Calcutta sicca rupees of 175.923 grains
+ * of pure silver (Prinsep; the rupee is the editor's inference) that is 13.72–13.95 g (derived).
+ * By the user's decision it stands for 1782–1855 (D), and the Ayutthaya years stay empty:
+ * La Loubère (1691) gives only the weight, half an ounce.
+ */
+const CRAWFURD_TICAL = read(
+	'Crawfurd, J., Journal of an Embassy from the Governor-General of India to the Courts of Siam and Cochin China (London: Colburn, 1828), p. 331',
+	'https://archive.org/details/in.ernet.dli.2015.34962',
+	'The bat, or tical, was assayed at the mint of Calcutta; it was found to weigh two hundred and thirty-six grains; its standard, however, was uncertain, and the value of different specimens varied from one rupee, three anas, and three pies, to one rupee, three anas, and seven pies.'
+);
+const SICCA_PURE = book('prinsep-1834', 42, ['175.923', 'By Reg. XIV. 1818']);
+const TICAL_LOW = (1 + 3 / 16 + 3 / 192) * 175.923 * 0.06479891;
+const TICAL_HIGH = (1 + 3 / 16 + 7 / 192) * 175.923 * 0.06479891;
+const tical = (years: [Year, Year], tier: Tier): Standard => ({
+	years,
+	grams: (TICAL_LOW + TICAL_HIGH) / 2,
+	low: TICAL_LOW,
+	high: TICAL_HIGH,
+	tier,
+	how: `Crawfurd’s tical, assayed at the Calcutta mint in 1822: 236 grains (15.29 g), its standard “uncertain”, worth 1 rupee 3 annas 3–7 pies, which in sicca rupees of 175.923 grains of pure silver is ${TICAL_LOW.toFixed(2)}–${TICAL_HIGH.toFixed(2)} g (derived; the sicca rupee is inferred). ${tier === 'C' ? 'The year of the assay.' : 'Held from the founding of Bangkok (1782) to 1855: no other assay is known.'} La Loubère (A New Historical Relation of the Kingdom of Siam, 1693, tome II, p. 164) gives only its weight, “the weight of half an Ounce”, so the Ayutthaya years have no value.`,
+	cites: [CRAWFURD_TICAL, SICCA_PURE],
+	source: 'crawfurd-1828'
+});
+const THAI_EARLY: Standard[] = [
+	tical([1782, 1821], 'D'),
+	tical([1822, 1822], 'C'),
+	tical([1823, 1855], 'D')
+];
+
 const THAI_STANDARDS: Standard[] = [
 	{
 		years: [1856, 1873],
@@ -10066,7 +10097,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-GBS', hub: 'GBP', reach: REACH, anchors: SCOTS_POUNDS },
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-DEH', hub: 'XAG', reach: REACH, anchors: anchorsOf(BANCO_STANDARDS) },
-	{ id: 'X-THS', hub: 'XAG', reach: REACH, anchors: anchorsOf(THAI_STANDARDS) },
+	{ id: 'X-THS', hub: 'XAG', reach: REACH, anchors: anchorsOf([...THAI_EARLY, ...THAI_STANDARDS]) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
 	{
 		id: 'X-CNW',
@@ -10277,6 +10308,7 @@ export const ANCIENT_CITES = [
 		...KURUS_STANDARDS,
 		...MUGHAL_STANDARDS,
 		...BANCO_STANDARDS,
+		...THAI_EARLY,
 		...THAI_STANDARDS,
 		...MTT_STANDARDS,
 		...CASH_STANDARDS,

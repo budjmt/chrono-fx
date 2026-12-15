@@ -2002,6 +2002,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(1, 'X-DET', 1750, 'XAG', 1750, 'cti')) * OZ, 16.704, 1e-4);
 		near(amount(run(1, 'X-DET', 1800, 'XAG', 1800, 'cti')) * OZ, 16.704, 1e-4);
 		expect(run(1, 'X-DET', 1760, 'XAG', 1760, 'cti').ok).toBe(false);
+		// The tical before 1856, from Crawfurd's assay of 1822: about 13.8 g of silver, D, from 1782.
+		near(amount(run(1, 'X-THS', 1822, 'XAG', 1822, 'cti')) * OZ, 13.834, 1e-3);
+		expect(run(1, 'X-THS', 1822, 'XAG', 1822, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-THS', 1800, 'XAG', 1800, 'cti')).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-THS', 1700, 'XAG', 1700, 'cti').ok).toBe(false);
 		// The silver ruble before 1839 and the paper assignat (Russian Wikipedia's table).
 		near(amount(run(1, 'X-RUE', 1705, 'XAG', 1705, 'cti')) * OZ, 25.5, 1e-4);
 		near(
@@ -2224,8 +2229,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(grams(1860), 15.16, 1e-5);
 		near(grams(1890), 15, 1e-5);
 		expect(run(1, 'X-THS', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'C' });
-		// Nothing before 1856, the article's first dated standard.
-		expect(run(1, 'X-THS', 1800, 'XAG', 1800, 'cti').ok).toBe(false);
+		// Nothing before 1782: Crawfurd's assay (1822) is held back to Bangkok's founding only.
+		expect(run(1, 'X-THS', 1781, 'XAG', 1781, 'cti').ok).toBe(false);
 		expect(history.lineage.find((x) => x.from === 'X-THS' && x.to === 'THB')).toMatchObject({
 			date: '1902-11-27',
 			ratio: 1

@@ -348,6 +348,12 @@ export const CONTEXT: Record<
 		context:
 			'The Thai baht by its silver before 27 November 1902: 15.16 g of silver, or of gold at 16 to 1, until the decree of 29 June 1874 put it on silver alone, then 15 g. The article dates nothing before 1856, the year of the peg to the Spanish dollar, so the app’s values start there.'
 	},
+	'crawfurd-1828': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The Siamese tical before 1856, from Crawfurd’s assay at the Calcutta mint in 1822: 236 grains (15.29 g) of uncertain standard, worth about 1.2 sicca rupees, so 13.7–13.95 g of pure silver (derived). It stands for 1782–1855 (C for 1822, D otherwise). La Loubère (1693 English edition, tome II, p. 164) gives the Ayutthaya tical’s weight only, half a French ounce, so earlier years have no value.'
+	},
 	'enwiki-hamburg-mark': {
 		group: 'fx',
 		tier: 'B',

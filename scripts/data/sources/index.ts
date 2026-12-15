@@ -2797,6 +2797,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-15'
 		}
 	},
+	'crawfurd-1828': {
+		id: 'crawfurd-1828',
+		name: 'Crawfurd, Journal of an Embassy to the Courts of Siam and Cochin China (1828): the tical’s assay',
+		url: 'https://archive.org/details/in.ernet.dli.2015.34962',
+		license: 'Public domain',
+		ref: {
+			type: 'book',
+			author: 'Crawfurd, J.',
+			date: '1828',
+			title:
+				'Journal of an Embassy from the Governor-General of India to the Courts of Siam and Cochin China',
+			detail: 'p. 331',
+			publisher: 'Henry Colburn',
+			url: 'https://archive.org/details/in.ernet.dli.2015.34962'
+		}
+	},
 	'enwiki-zloty': {
 		id: 'enwiki-zloty',
 		name: 'Wikipedia — Polish złoty (its silver, 1807–1841)',

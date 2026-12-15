@@ -1459,6 +1459,14 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (Fragner's 1407–08 in the note), at Bacharach's 3.41 g (C), Qaytbay's 3.37 g for 1468–1496 (C) and at most that to
   1517 (D). Links for reading only: Fatimid dinar to the mithqal in 1171 at par, the mithqal to the ashrafi in 1425
   at 1.05 (Table II). Still open: the Mamluk dirham (no silver standard here).
+- 2026-12-15: the Siamese tical (`X-THS`) now has values from 1782 (by the user's decision), from Crawfurd's assay
+  at the Calcutta mint during the embassy of 1821–22 (_Journal of an Embassy … to the Courts of Siam and Cochin
+  China_, 1828, p. 331): 236 grains (15.29 g), "its standard, however, was uncertain", worth 1 rupee 3 annas 3–7
+  pies. In sicca rupees of 175.923 grains of pure silver (Prinsep 1834, p. 42; that the rupee is the sicca is an
+  inference) that is 13.72–13.95 g (derived): C for 1822, D for 1782–1821 and 1823–1855. La Loubère (_A New
+  Historical Relation of the Kingdom of Siam_, 1693, tome II, p. 164) gives the Ayutthaya tical as "the weight of half an
+  Ounce" (about 15.3 g) and worth 37½ sols, more than its weight in écus, but no fineness, so 1238–1781 stay
+  empty. Still open: an assay of Ayutthaya-era bullet coins (Le May, _The Coinage of Siam_, 1932, not found open).
 - 2026-12-15: the Imperial ruble (`X-RUE`) now has values before its yearly rates (1839), by its silver: about 25–26 g
   in 1704–1710 (Spasskii 1962, p. 45, from the 2010 archived copy; Russian Wikipedia), C; 20.74 g by the standard of
   1718 (70 zolotnik fine, 14 rubles 40 kopecks to the 409.51 g pound, derived; English Wikipedia's 28.1 g at 72% is the
