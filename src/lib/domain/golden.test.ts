@@ -1849,6 +1849,12 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-AHG', 1830, 'XAG', 1830, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
+	it('values the Portuguese real by the gold peça, 1722–1800 (R-024)', () => {
+		const r = run(6400, 'X-PTR', 1760, 'XAU', 1760, 'cti');
+		near(amount(r) * 31.1034768, 13.145, 1e-4);
+		expect(r).toMatchObject({ tier: 'B' });
+	});
+
 	it('values four European units by Allen–Unger’s silver (R-024)', () => {
 		const OZ = 31.1034768;
 		const silver = (id: string, y: number) => run(1, id, y, 'XAG', y, 'cti');

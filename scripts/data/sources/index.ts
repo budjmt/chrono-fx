@@ -2595,6 +2595,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'wiki-portuguese-peca': {
+		id: 'wiki-portuguese-peca',
+		name: 'Wikipedia — Portuguese real (the gold peça of 6$400, 1722–1826)',
+		url: 'https://en.wikipedia.org/wiki/Portuguese_real',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Portuguese real',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Portuguese_real',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-convention-gulden': {
 		id: 'wiki-convention-gulden',
 		name: 'Wikipedia — Austro-Hungarian gulden (the convention standard of 1754)',

@@ -1449,8 +1449,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1500–1800), 20 sous each (Catalan Wikipedia), from Feliu's sueldos in Allen–Unger, C. Check: the 18th-century lliura
   of "2,67 pessetes" is about 12.0 g of silver (derived); Feliu's is 12.8 g in 1800. Not used from Allen–Unger: the
   Flemish groat (source unknown; 1.14 g in 1434, where the reform of 1434 made it 0.815 g, as the guilder's series
-  has it); the Portuguese réis of Godinho, 1750–1855, which sit a steady 22% below the yearly rates from 1801 (a
-  difference of definition to settle before 1750–1800 can be filled).
+  has it); the Portuguese réis of Godinho, 1750–1855, which sit a steady 22% below the yearly rates from 1801:
+  the silver coin was undervalued against the gold. The user chose gold for the real before 1801: the peça of 13.145 g
+  at 6$400 réis, 1722–1800, B (Wikipedia), about 733 réis to the dollar (derived), against 883 in 1801 after the
+  paper money of 1797.
 - 2026-12-14: four European units of account from Allen–Unger's Currencies table, C: Vienna's pound of 240 pfennigs
   (`X-ATP`, 1354–1753, Pribram; equal to 60 kreuzer every year, and 11.7 g in 1754, the convention gulden's; gaps
   1458–1460 and 1619–1623), the Danish mark of 16 skilling (`X-DKM`, 1541–1712, Christiansen and Friis–Glamann; gaps

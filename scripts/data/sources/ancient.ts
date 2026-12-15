@@ -7532,6 +7532,28 @@ const CONVENTION_GULDEN_STANDARDS: Standard[] = [
 	}
 ];
 
+/**
+ * The Portuguese real by the gold peça, 1722–1800 (R-024, 2026-12-14; the user chose gold over
+ * Godinho's silver, which the gold coin overvalued by about a fifth). Yearly rates begin in 1801,
+ * after the paper money of 1797 had begun to trade at a discount.
+ */
+const PEÇA_STANDARDS: Standard[] = [
+	{
+		years: [1722, 1800],
+		grams: 13.145 / 6400,
+		tier: 'B',
+		how: 'The gold peça of the Joannese series, half an onça of 28.68 g at 22 carats, was valued at 6$400 réis until 1826: 13.145 g of fine gold, 0.002054 g a real (derived). Godinho’s silver real (Allen–Unger) is about a fifth lower, the silver coin being undervalued against the gold.',
+		cites: [
+			wiki('Portuguese real', [
+				'gold coins were issued instead in binary fractions of the gold onça (or ounce), which contained 28.68 g of 22-karat or 91.7% fine gold, and which was valued at 12$800.',
+				'The most familiar coin of this series is the peça or 1⁄2 onça worth 6$400.',
+				'the gold peça of 13.145 g fine gold was raised in value from 6$400 to 7$500 in 1826'
+			])
+		],
+		source: 'wiki-portuguese-peca'
+	}
+];
+
 const GRIVNA_STANDARDS: Standard[] = [
 	{
 		years: [1001, 1399],
@@ -7872,6 +7894,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	},
 	{ id: 'X-RUG', hub: 'XAG', reach: REACH, anchors: anchorsOf(GRIVNA_STANDARDS) },
 	{ id: 'X-AHG', hub: 'XAG', reach: 0, anchors: anchorsOf(CONVENTION_GULDEN_STANDARDS) },
+	{ id: 'X-PTR', hub: 'XAU', reach: 0, anchors: anchorsOf(PEÇA_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-ING', hub: 'XAU', reach: 150, anchors: anchorsOf(GUPTA_STANDARDS) },
@@ -8114,6 +8137,7 @@ export const ANCIENT_CITES = [
 		...DARIC_STANDARDS,
 		...MUSCOVY_STANDARDS,
 		...CONVENTION_GULDEN_STANDARDS,
+		...PEÇA_STANDARDS,
 		...MARAVEDI_STANDARDS,
 		...TANKA_STANDARDS,
 		...GUPTA_STANDARDS,

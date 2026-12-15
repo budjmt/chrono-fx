@@ -438,6 +438,12 @@ export const CONTEXT: Record<
 		context:
 			'The Carthaginian electrum shekel’s gold, 350–270 BCE: 9.4 g at 95% (c. 350–320), 7.2 g at 72% (310s), 7.2 g at 45% (c. 270), from Jenkins and Lewis’s groups.'
 	},
+	'wiki-portuguese-peca': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The real by Portugal’s gold coin: the peça of 13.145 g of fine gold at 6$400 réis, 1722–1800, before the yearly rates begin.'
+	},
 	'wiki-convention-gulden': {
 		group: 'fx',
 		tier: 'B',
