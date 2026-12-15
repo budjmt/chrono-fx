@@ -245,7 +245,9 @@ of the 1400s. The Flemish pound has groats and double groats of the counts of Fl
 Nevers (1322–1346) to Charles the Bold (1467–1477), from the BnF, the Portable Antiquities Scheme and a
 Flickr photographer; Numisantica's photographs (a dealer) were not used. The Brabant groot has the BnF's coins
 of Brabant: groats of Joanna (1384–1389) and Philip the Good, Charles V's gold real and Philip II's
-half philipsdaalder of 1563.
+half philipsdaalder of 1563. The South German gulden has a Bavarian Konventionstaler of 1778 (2 gulden), a
+Kronentaler of 1828 and a Württemberg gulden of 1841; the Two Sicilies ducat has piastre of 120
+grana (1834, 1853), 10 tornesi of 1847 and the gold 15 ducati of 1818.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:

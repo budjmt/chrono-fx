@@ -6344,6 +6344,45 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: 'Silver groat of Joanna, Duchess of Brabant, 1384–1389'
 		}
+	],
+	'X-DES': [
+		{
+			file: '1-Gulden-Vorderseite.jpg',
+			shape: 'coin',
+			alt: 'Silver gulden of Württemberg, 1841'
+		},
+		{
+			file: '1828 Ludwig I. Bayern Kronentaler.JPG',
+			shape: 'coin',
+			alt: 'Silver Kronentaler of Ludwig I of Bavaria, 1828'
+		},
+		{
+			file: '1 Konventionsthaler of Bayern, Karl Theodor 1778.png',
+			shape: 'coin',
+			alt: 'Silver Konventionstaler of Karl Theodor of Bavaria, 1778, worth 2 gulden'
+		}
+	],
+	'X-ITN': [
+		{
+			file: '120 Grana Ferdinan 1853.png',
+			shape: 'coin',
+			alt: 'Silver piastra of 120 grana of Ferdinand II, 1853'
+		},
+		{
+			file: 'Kingdom of the Two Sicilies - 1847 - Ten Tornesi - Obverse.JPG',
+			shape: 'coin',
+			alt: 'Copper 10 tornesi of Ferdinand II, 1847'
+		},
+		{
+			file: '120 grana Ferdinando II of Two Sicilia - 1834.png',
+			shape: 'coin',
+			alt: 'Silver piastra of 120 grana of Ferdinand II, 1834'
+		},
+		{
+			file: 'Napoli, 15 ducati di ferdinando I borbone, 1818.JPG',
+			shape: 'coin',
+			alt: 'Gold 15 ducati of Ferdinand I, Naples, 1818'
+		}
 	]
 };
 
