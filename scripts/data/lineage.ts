@@ -177,7 +177,28 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'Tetradrachm',
 		'His successors initially continued to use his types before substituting their own'
 	],
-	['Sasanian coinage', 'inherited from the Parthians, was the silver drachm']
+	['Sasanian coinage', 'inherited from the Parthians, was the silver drachm'],
+	['Taiwanese yen', 'It was on a par with and circulated alongside the Japanese yen.'],
+	['Korean yen', 'It was pegged to the Japanese yen at par'],
+	[
+		'British West Indies dollar',
+		'at the already existing conversion rate of $4.80 per pound sterling'
+	],
+	['Macanese pataca', 'at a rate of 1 pataca = 450 réis'],
+	[
+		'Cambodian riel',
+		'The piastre was introduced in French Indochina in 1885 at par with the Spanish-American silver dollar'
+	],
+	['Egyptian pound', 'Egypt and Turkey shared a common currency, the Ottoman piastre'],
+	['Seychellois rupee', 'were equal to their face value in Indian rupees'],
+	[
+		'East African shilling',
+		'When it reached the value of two shillings, the authorities decided to replace it with the florin.'
+	],
+	[
+		'East African shilling',
+		'replacing the short-lived East African florin at a rate of 2 shillings to 1 florin'
+	]
 ];
 
 /** When the lineage citations were checked. */
@@ -2156,6 +2177,35 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Sasanian coinage', '2026-12-15'),
 		informational: true,
 		note: 'The Sasanian drachm went on from the Parthian. Each converts by its own silver, not through this link.'
+	}),
+	// More predecessors (2026-12-15), each from its article; quotes checked (ANCIENT_LINK_QUOTES).
+	link('JPY', 'X-TWY', '1895', 1, 'B', WIKI('Taiwanese yen', '2026-12-15')),
+	link('JPY', 'X-KRY', '1910', 1, 'B', WIKI('Korean yen', '2026-12-15')),
+	link('GBP', 'X-XWD', '1949', 1 / 4.8, 'B', WIKI('British West Indies dollar', '2026-12-15')),
+	link('X-PTR', 'MOP', '1901', 450, 'B', {
+		...WIKI('Macanese pataca', '2026-12-15'),
+		informational: true,
+		note: 'The pataca was introduced as a unit of account in 1894; the catalogue starts it in 1901. Each converts by its own value, not through this link.'
+	}),
+	link('MXP', 'X-ICP', '1885', 1, 'C', {
+		...WIKI('Cambodian riel', '2026-12-15'),
+		informational: true,
+		note: 'The Mexican peso was the Spanish-American silver dollar of the time. Each converts by its own value, not through this link.'
+	}),
+	link('X-OTK', 'X-EGQ', '1834', 1, 'C', {
+		...WIKI('Egyptian pound', '2026-12-15'),
+		informational: true,
+		note: 'Egypt’s own piastre went on from the Ottoman one in 1834. Each converts by its own value, not through this link.'
+	}),
+	link('INR', 'SCR', '1914', 1, 'B', {
+		...WIKI('Seychellois rupee', '2026-12-15'),
+		informational: true,
+		note: 'The Seychelles’ own notes date from 1914; the catalogue starts the rupee in 1903. Each converts by its own value, not through this link.'
+	}),
+	link('INR', 'X-EAS', '1921', 0.5, 'C', {
+		...WIKI('East African shilling', '2026-12-15'),
+		informational: true,
+		note: 'The rupee gave way to the florin at two shillings, and the florin to the shilling, “replacing the short-lived East African florin at a rate of 2 shillings to 1 florin”: half a rupee to the shilling (derived). Each converts by its own value, not through this link.'
 	}),
 	// Older currencies (older-currencies.ts), checked against the articles on 2026-12-04.
 	...OLDER.flatMap((o) =>

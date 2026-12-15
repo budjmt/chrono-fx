@@ -1489,6 +1489,14 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Chile (1817), Paraguay (1856), Guatemala (1859), Peru (1863, 10 reales to the sol, so 1.25 dollars, derived) and
   Argentina (1881). The Costa Rican, Uruguayan, Bolivian, Ecuadorian, Honduran and Salvadoran articles don't give the
   changeover in reales, and the Colombian peso of 1837 is not the catalogue's (from 1905).
+  Eight more: the yen to the Taiwanese and Korean yen (par), sterling to the British West Indies dollar ($4.80 to the
+  pound), and for display only the Portuguese real to the pataca (450 réis), the Mexican peso to the Indochinese
+  piastre (par, 1885), the Ottoman to the Egyptian piastre (1834), the Indian rupee to the Seychellois rupee (face value,
+  1914) and to the East African shilling (2 shillings to the rupee by way of the florin, derived). Still without a
+  predecessor in the catalogue: the Omani rial and Guinean franc (no rate found), the Syrian pound (pegged to the franc,
+  but it replaced Egyptian money at no stated rate), the Belgian franc (its 1832 rate is to the Brabant gulden, not the
+  Dutch), the kyat (the Burmese rupee is not catalogued), and the CFP, Djibouti and Comorian francs (pegs, not
+  changeovers).
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the
