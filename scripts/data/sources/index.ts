@@ -873,6 +873,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.5287/ora-447rv5zwe'
 		}
 	},
+	'mccusker-1978': {
+		id: 'mccusker-1978',
+		name: 'McCusker, Money and Exchange in Europe and America, 1600–1775 (1978): the West Indies’ rates of exchange on London',
+		url: 'https://archive.org/details/moneyexchangeine0000mccu',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'McCusker, J. J.',
+			date: '1978',
+			title: 'Money and Exchange in Europe and America, 1600–1775: A Handbook',
+			detail: 'University of North Carolina Press, chapter 4, Tables 4.1–4.7, pp. 239–279',
+			url: 'https://archive.org/details/moneyexchangeine0000mccu'
+		}
+	},
 	'gibson-1964': {
 		id: 'gibson-1964',
 		name: 'Gibson, The Aztecs Under Spanish Rule (1964): cacao beans to the real, 1540–1700',

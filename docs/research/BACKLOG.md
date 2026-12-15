@@ -2314,6 +2314,13 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
   [the folder](investigations/R-054-market-versus-bullion/data/2026-12-13-mccusker-table-4.2-jamaica.csv)): about
   106–125 Jamaica pounds per £100 sterling before 1705, 125–135 to 1733, 140 from 1734 to 1775. The user chose to
   keep it in the notes for now and add the colonies together.
+- **Integrated 2026-12-15:** Tables 4.1 and 4.3–4.7 transcribed by the Chrome worker from the user's borrowed copy.
+  Seven currencies quoted against sterling, from each table's yearly averages (C on two or more monthly quotations,
+  D on one): Barbados (`X-BBC`, 1687–1775), Jamaica (`X-JMC`, 1675–1775), Antigua (`X-AGC`, 1704–1775), St
+  Christopher (`X-KNC`, 1710–1770), Nevis (`X-KNN`, 1706–1775), Grenada (`X-GDC`, 1767–1772) and Bermuda (`X-BMC`,
+  1738–1770, no years printed 1750–1763). McCusker's pars from the text are in the notes and not carried on.
+  Montserrat (three rates in a footnote), the Bahamas, Dominica and St Vincent have no table. Still open: a source
+  for 1776–1839, and links to the Jamaican pound (1840) and others.
 - **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
   years after 1775.
 

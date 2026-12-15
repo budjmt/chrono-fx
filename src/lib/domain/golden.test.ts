@@ -1942,6 +1942,19 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(160, 'X-USW', 1650, 'NLG', 1650, 'cti')), 1, 0.05);
 	});
 
+	it('quotes the West Indies’ currencies against sterling from McCusker (R-076)', () => {
+		const per = (id: string, y: number) => 1 / amount(run(1, id, y, 'GBP', y, 'cti'));
+		// Table 4.2: £140 Jamaica currency to £100 sterling in 1753 (four months); Table 4.1:
+		// Barbados, £136.43 in 1749 (eight months).
+		near(per('X-JMC', 1753), 1.4, 1e-6);
+		expect(run(1, 'X-JMC', 1753, 'GBP', 1753, 'cti')).toMatchObject({ tier: 'C' });
+		near(per('X-BBC', 1749), 1.3643, 1e-6);
+		// Table 4.5: Nevis, £172.50 in 1765 (five months); Table 4.7: Bermuda, one quotation in 1745.
+		near(per('X-KNN', 1765), 1.725, 1e-6);
+		near(per('X-BMC', 1745), 1.47, 1e-6);
+		expect(run(1, 'X-BMC', 1745, 'GBP', 1745, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('values the Abbasid dinar by Ehrenkreutz’s fineness, and the dirham by its weight (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-XAD', y, 'XAU', y, 'cti');

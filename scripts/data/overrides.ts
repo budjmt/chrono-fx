@@ -655,6 +655,13 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica
 	'X-USW': ['US'], // New England, New Netherland and New York
 	'X-USN': ['US'], // the Province of New York
+	'X-BBC': ['BB'], // R-076: the British West Indies, McCusker's tables
+	'X-JMC': ['JM'],
+	'X-AGC': ['AG'],
+	'X-KNC': ['KN'],
+	'X-KNN': ['KN'],
+	'X-GDC': ['GD'],
+	'X-BMC': ['BM'],
 	'X-USP': ['US'], // the Province of Pennsylvania
 	'X-USV': ['US'], // the Colony of Virginia
 	'X-ATP': ['AT'], // Vienna and the Habsburg lands

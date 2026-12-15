@@ -408,6 +408,12 @@ export const CONTEXT: Record<
 		context:
 			'Gold against silver in the Persian empire, c. 500–330 BCE: Darius’s gold daric of 8.4 g was worth 20 silver sigloi of 5.40–5.60 g, about 13 to one (12.7–13.8). An official ratio, with the coins’ fineness not given; it lets Greek and Babylonian silver money convert into gold in those years.'
 	},
+	'mccusker-1978': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The currencies of Barbados, Jamaica, Antigua, St Christopher, Nevis, Grenada and Bermuda, 1675–1775: McCusker’s yearly average rates of exchange on London, in pounds of the colony’s currency per £100 sterling. D where a year rests on one quotation.'
+	},
 	'gibson-1964': {
 		group: 'fx',
 		tier: 'D',

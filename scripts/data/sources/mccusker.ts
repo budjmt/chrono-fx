@@ -5,7 +5,9 @@
  * (the Internet Archive's lending library) by the Chrome worker; they agree with the means of
  * the monthly figures in the years with a quotation every month, except 1726 and 1732.
  */
-import { read } from '../cite.js';
+import type { Currency, Tier } from '../../../src/lib/domain/types.js';
+import { citeText, read, type Citation } from '../cite.js';
+import type { AncientAnchor, AncientSeries } from './ancient.js';
 
 export const MCCUSKER_AGIO_CITE = read(
 	'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, table 2.6, pp. 46–51',
@@ -125,3 +127,453 @@ export const AMSTERDAM_AGIO: Record<number, number> = {
 	1774: 4.73,
 	1775: 4.7
 };
+
+/**
+ * The British West Indies' currencies of account (R-076, 2026-12-15), from McCusker, Money and
+ * Exchange in Europe and America, 1600–1775 (1978), chapter 4: each colony's yearly average rate of
+ * exchange on London, in pounds of the colony's currency per £100 sterling. Transcribed by the
+ * Chrome worker from the user's borrowed Internet Archive copy (Table 4.2, Jamaica, on 2026-12-13;
+ * Tables 4.1 and 4.3–4.7 on 2026-12-15). Quoted against sterling, like the pound Scots: C where the
+ * average rests on two or more monthly quotations, D on one. The years between are estimated (E).
+ * Only the tables are used; the pars McCusker gives in his text (Barbados at £138.89 "from 1740
+ * through 1838", Bermuda at £150 "to beyond 1775") are in the notes, not carried on.
+ */
+const URL = 'https://archive.org/details/moneyexchangeine0000mccu';
+const mccusker = (pages: string, quote: string | string[]): Citation =>
+	read(
+		`McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, ${pages}`,
+		URL,
+		quote
+	);
+
+/** [year, average per £100 sterling, months quoted], as printed. */
+const TABLES: Record<string, [number, number, number][]> = {
+	'4.1': [
+		[1687, 110.0, 2],
+		[1688, 110.5, 5],
+		[1689, 110.0, 2],
+		[1690, 110.38, 8],
+		[1691, 110.53, 5],
+		[1692, 114.75, 5],
+		[1693, 114.49, 5],
+		[1694, 114.83, 6],
+		[1700, 112.1, 6],
+		[1702, 124.08, 4],
+		[1703, 121.62, 3],
+		[1704, 118.74, 6],
+		[1705, 141.25, 2],
+		[1706, 163.75, 3],
+		[1707, 180.0, 4],
+		[1708, 135.0, 1],
+		[1709, 135.0, 3],
+		[1710, 133.75, 3],
+		[1711, 125.42, 5],
+		[1712, 121.3, 2],
+		[1713, 120.5, 2],
+		[1714, 123.5, 2],
+		[1716, 127.5, 2],
+		[1717, 130.0, 1],
+		[1718, 128.25, 3],
+		[1719, 128.67, 3],
+		[1720, 129.33, 4],
+		[1721, 130.0, 1],
+		[1722, 130.0, 1],
+		[1723, 128.0, 1],
+		[1724, 128.01, 4],
+		[1725, 127.94, 1],
+		[1726, 128.0, 1],
+		[1727, 130.0, 2],
+		[1728, 130.0, 4],
+		[1729, 130.0, 3],
+		[1730, 128.61, 6],
+		[1731, 128.67, 3],
+		[1732, 130.0, 5],
+		[1733, 132.17, 4],
+		[1734, 132.0, 4],
+		[1735, 131.71, 5],
+		[1736, 130.0, 1],
+		[1737, 130.0, 5],
+		[1738, 130.03, 5],
+		[1739, 130.0, 3],
+		[1740, 130.0, 2],
+		[1741, 129.35, 6],
+		[1742, 128.5, 6],
+		[1743, 133.0, 2],
+		[1744, 141.5, 2],
+		[1745, 150.0, 1],
+		[1746, 145.94, 3],
+		[1747, 145.0, 4],
+		[1748, 136.39, 6],
+		[1749, 136.43, 7],
+		[1750, 135.0, 1],
+		[1756, 139.58, 6],
+		[1757, 140.0, 4],
+		[1758, 140.0, 3],
+		[1760, 135.0, 2],
+		[1761, 135.0, 1],
+		[1762, 132.5, 4],
+		[1763, 135.0, 1],
+		[1764, 135.0, 3],
+		[1765, 135.0, 3],
+		[1767, 135.0, 2],
+		[1768, 135.0, 1],
+		[1769, 127.5, 2],
+		[1770, 130.0, 2],
+		[1771, 130.0, 2],
+		[1772, 130.0, 2],
+		[1773, 130.83, 6],
+		[1774, 133.33, 3],
+		[1775, 140.0, 2]
+	],
+	'4.2': [
+		[1675, 106.5, 1],
+		[1676, 115.0, 1],
+		[1679, 109.72, 2],
+		[1681, 108.0, 1],
+		[1683, 114.04, 4],
+		[1684, 120.0, 1],
+		[1686, 111.91, 3],
+		[1687, 117.65, 1],
+		[1688, 110.0, 1],
+		[1689, 120.0, 1],
+		[1690, 120.0, 3],
+		[1691, 125.0, 1],
+		[1692, 125.0, 1],
+		[1704, 125.0, 1],
+		[1705, 127.5, 2],
+		[1706, 122.5, 6],
+		[1707, 118.0, 2],
+		[1708, 120.0, 2],
+		[1709, 116.0, 1],
+		[1710, 125.0, 1],
+		[1711, 135.0, 1],
+		[1713, 130.0, 1],
+		[1715, 135.0, 1],
+		[1716, 135.0, 1],
+		[1717, 135.0, 1],
+		[1720, 135.0, 2],
+		[1722, 130.0, 5],
+		[1723, 130.0, 4],
+		[1724, 134.17, 5],
+		[1725, 135.42, 4],
+		[1726, 135.0, 2],
+		[1728, 135.0, 1],
+		[1729, 135.0, 1],
+		[1730, 135.0, 2],
+		[1732, 135.0, 1],
+		[1733, 137.5, 2],
+		[1734, 140.0, 1],
+		[1735, 138.75, 2],
+		[1736, 140.0, 1],
+		[1738, 140.0, 2],
+		[1739, 140.0, 2],
+		[1740, 135.0, 1],
+		[1741, 140.0, 2],
+		[1742, 138.75, 3],
+		[1743, 140.0, 1],
+		[1745, 145.0, 3],
+		[1751, 140.0, 1],
+		[1752, 140.0, 1],
+		[1753, 140.0, 4],
+		[1754, 140.0, 2],
+		[1755, 140.0, 1],
+		[1756, 140.0, 1],
+		[1757, 140.0, 4],
+		[1758, 140.0, 2],
+		[1759, 140.0, 2],
+		[1760, 140.0, 3],
+		[1761, 140.0, 2],
+		[1762, 140.0, 2],
+		[1763, 140.0, 2],
+		[1766, 140.0, 1],
+		[1768, 140.0, 2],
+		[1770, 140.0, 3],
+		[1771, 140.0, 2],
+		[1772, 140.0, 2],
+		[1773, 140.21, 4],
+		[1774, 140.0, 1],
+		[1775, 140.0, 2]
+	],
+	'4.3': [
+		[1704, 130.0, 1],
+		[1707, 155.0, 1],
+		[1708, 137.21, 1],
+		[1710, 142.5, 1],
+		[1720, 150.0, 1],
+		[1721, 150.0, 1],
+		[1722, 150.0, 1],
+		[1723, 150.0, 1],
+		[1724, 150.0, 1],
+		[1727, 150.0, 1],
+		[1728, 150.0, 1],
+		[1730, 155.0, 1],
+		[1731, 154.81, 3],
+		[1733, 170.0, 1],
+		[1735, 158.12, 4],
+		[1736, 160.0, 1],
+		[1737, 162.5, 2],
+		[1738, 170.83, 4],
+		[1739, 172.5, 1],
+		[1740, 171.67, 3],
+		[1742, 164.58, 4],
+		[1743, 165.0, 3],
+		[1744, 166.67, 3],
+		[1745, 170.0, 3],
+		[1746, 165.62, 3],
+		[1747, 165.0, 6],
+		[1748, 170.0, 3],
+		[1749, 171.67, 4],
+		[1750, 175.0, 6],
+		[1751, 177.82, 2],
+		[1752, 171.67, 12],
+		[1753, 164.5, 12],
+		[1754, 165.55, 12],
+		[1755, 165.0, 5],
+		[1756, 165.0, 4],
+		[1757, 160.0, 4],
+		[1758, 159.17, 3],
+		[1759, 160.0, 1],
+		[1760, 152.5, 2],
+		[1761, 165.34, 7],
+		[1762, 166.67, 4],
+		[1763, 173.75, 4],
+		[1764, 174.03, 5],
+		[1765, 173.44, 12],
+		[1766, 170.42, 8],
+		[1769, 165.42, 4],
+		[1770, 169.38, 2],
+		[1772, 165.0, 3],
+		[1773, 165.0, 1],
+		[1775, 176.25, 3]
+	],
+	'4.4': [
+		[1710, 150.0, 1],
+		[1720, 150.0, 1],
+		[1721, 150.0, 2],
+		[1724, 150.0, 2],
+		[1725, 150.0, 1],
+		[1726, 150.0, 1],
+		[1727, 150.0, 1],
+		[1728, 150.0, 1],
+		[1729, 150.0, 1],
+		[1730, 150.0, 1],
+		[1737, 160.0, 1],
+		[1740, 160.0, 1],
+		[1747, 160.0, 1],
+		[1748, 160.0, 1],
+		[1749, 165.0, 1],
+		[1750, 165.0, 1],
+		[1752, 171.67, 4],
+		[1753, 162.5, 5],
+		[1756, 160.0, 1],
+		[1759, 160.0, 2],
+		[1760, 155.0, 1],
+		[1761, 170.0, 1],
+		[1762, 171.25, 1],
+		[1763, 175.0, 1],
+		[1764, 160.0, 1],
+		[1766, 173.75, 3],
+		[1767, 170.0, 1],
+		[1768, 175.0, 1],
+		[1769, 167.5, 1],
+		[1770, 165.0, 2]
+	],
+	'4.5': [
+		[1706, 125.0, 1],
+		[1709, 150.0, 1],
+		[1715, 135.0, 1],
+		[1717, 140.0, 1],
+		[1722, 140.0, 1],
+		[1724, 150.0, 1],
+		[1732, 150.0, 1],
+		[1751, 175.0, 1],
+		[1754, 160.0, 1],
+		[1757, 160.0, 1],
+		[1758, 160.0, 1],
+		[1765, 172.5, 5],
+		[1766, 171.94, 6],
+		[1767, 174.91, 7],
+		[1768, 173.83, 3],
+		[1769, 167.22, 9],
+		[1770, 165.21, 12],
+		[1771, 165.1, 8],
+		[1772, 165.42, 10],
+		[1773, 167.36, 6],
+		[1774, 169.06, 9],
+		[1775, 175.03, 8]
+	],
+	'4.6': [
+		[1767, 168.75, 1],
+		[1768, 165.0, 1],
+		[1770, 160.0, 1],
+		[1772, 160.0, 2]
+	],
+	'4.7': [
+		[1738, 140.0, 1],
+		[1739, 141.77, 1],
+		[1745, 147.0, 1],
+		[1749, 150.0, 1],
+		[1764, 150.65, 1],
+		[1765, 148.16, 1],
+		[1766, 150.0, 1],
+		[1770, 147.5, 1]
+	]
+};
+
+interface Colony {
+	id: string;
+	table: string;
+	colony: string;
+	pages: string;
+	title: string;
+	subtitle: string;
+	par: string;
+}
+const COLONIES: Colony[] = [
+	{
+		id: 'X-BBC',
+		table: '4.1',
+		colony: 'Barbados',
+		pages: 'pp. 239–245',
+		title: 'Rate of Exchange: Barbados on London, 1687–1775',
+		subtitle: '(Pounds Barbados Currency per £100 Sterling)',
+		par: 'McCusker gives the effective par as £133.33 from 1651 to the mid-1660s, £111.11 from 1666 to 1689, £133.33 from 1689 through 1740, and £138.89 (the piece of eight at 6s 3d) from 1740 through 1838.'
+	},
+	{
+		id: 'X-JMC',
+		table: '4.2',
+		colony: 'Jamaica',
+		pages: 'pp. 250–253',
+		title: 'Rate of Exchange: Jamaica on London, 1675–1775',
+		subtitle: '(Pounds Jamaica Currency per £100 Sterling)',
+		par: 'The rate held at £140 from 1734 to 1775.'
+	},
+	{
+		id: 'X-AGC',
+		table: '4.3',
+		colony: 'Antigua',
+		pages: 'pp. 257–264',
+		title: 'Rate of Exchange: Antigua on London, 1704–1775',
+		subtitle: '(Pounds Antigua Currency per £100 Sterling)',
+		par: 'Antigua raised its par to £175 in 1736 (a law never approved in London), and to £183.33 between 1752 and 1765, with the piece of eight at 8s 3d.'
+	},
+	{
+		id: 'X-KNC',
+		table: '4.4',
+		colony: 'St Christopher',
+		pages: 'pp. 257–259, 265–268',
+		title: 'Rate of Exchange: St. Christopher on London, 1710–1775',
+		subtitle: '(Pounds St. Christopher Currency per £100 Sterling)',
+		par: 'St Christopher was still at £160 at the end of the 1730s; the 8s 3d piece of eight (£183.33) applied there in 1773.'
+	},
+	{
+		id: 'X-KNN',
+		table: '4.5',
+		colony: 'Nevis',
+		pages: 'pp. 257–259, 269–271',
+		title: 'Rate of Exchange: Nevis on London, 1706–1775',
+		subtitle: '(Pounds Nevis Currency per £100 Sterling)',
+		par: 'Nevis was still at £160 at the end of the 1730s.'
+	},
+	{
+		id: 'X-GDC',
+		table: '4.6',
+		colony: 'Grenada',
+		pages: 'pp. 272–274',
+		title: 'Rate of Exchange: Grenada on London, 1767–1775',
+		subtitle: '(Pounds Grenada Currency per £100 Sterling)',
+		par: 'McCusker thinks Grenada’s par before 1775 more likely £166.67 than £183.'
+	},
+	{
+		id: 'X-BMC',
+		table: '4.7',
+		colony: 'Bermuda',
+		pages: 'pp. 276–279',
+		title: 'Rate of Exchange: Bermuda on London, 1738–1775',
+		subtitle: '(Pounds Bermuda Currency per £100 Sterling)',
+		par: 'The piece of eight went from 4s to 5s in 1658 (par £111.11) and 5s 4d by 1669; the commercial rate rose to £150 in the 1740s and stayed there to beyond 1775. The table prints no years 1750–1763.'
+	}
+];
+
+const citeOf = (c: Colony) => mccusker(`Table ${c.table}, ${c.pages}`, [c.title, c.subtitle]);
+
+export const WEST_INDIES_CITES: Citation[] = COLONIES.map(citeOf);
+
+export const westIndiesSeries = (reach: number): AncientSeries[] =>
+	COLONIES.map((c) => ({
+		id: c.id,
+		hub: 'GBP',
+		reach,
+		anchors: TABLES[c.table]!.map(([year, avg, months]): AncientAnchor => {
+			const tier: Tier = months > 1 ? 'C' : 'D';
+			return {
+				year,
+				span: 0,
+				value: avg / 100,
+				tier,
+				source: 'mccusker-1978',
+				note: `${c.colony} currency, ${year}: £${avg.toFixed(2)} to £100 sterling, the average of ${months === 1 ? 'one quotation' : `${months} monthly quotations`} of the rate of exchange on London (McCusker, Table ${c.table}). ${c.par} ${citeText(citeOf(c))}`
+			};
+		})
+	}));
+
+const pound = (
+	id: string,
+	name: string,
+	colony: string,
+	aliases: string[],
+	validFrom: number,
+	validTo: number
+): Currency => ({
+	id,
+	name,
+	aliases: [
+		...aliases,
+		`${colony} currency`,
+		'pound',
+		'colonial pound',
+		'British West Indies',
+		colony
+	],
+	symbol: '£',
+	minorUnits: 2,
+	issuers: [],
+	region: 'americas',
+	validFrom,
+	validTo,
+	kind: 'national'
+});
+
+// From the first par McCusker dates (Barbados 1651, Bermuda 1658) or the first rate in his table;
+// to 1838 and 1839 for Barbados and Jamaica (Jamaica's own pound from 1840), and to the end of his
+// tables, 1775, elsewhere.
+export const WEST_INDIES: Currency[] = [
+	pound('X-BBC', 'Barbados pound (currency)', 'Barbados', ['Barbados money'], 1651, 1838),
+	pound('X-JMC', 'Jamaica pound (currency)', 'Jamaica', ['Jamaica money'], 1675, 1839),
+	pound(
+		'X-AGC',
+		'Antigua pound (currency)',
+		'Antigua',
+		['Leeward Islands', 'Leeward money'],
+		1704,
+		1775
+	),
+	pound(
+		'X-KNC',
+		'St Christopher pound (currency)',
+		'St Christopher',
+		['St Kitts', 'Saint Kitts', 'Leeward Islands'],
+		1710,
+		1775
+	),
+	pound('X-KNN', 'Nevis pound (currency)', 'Nevis', ['Leeward Islands'], 1706, 1775),
+	pound('X-GDC', 'Grenada pound (currency)', 'Grenada', ['Windward Islands'], 1763, 1775),
+	pound(
+		'X-BMC',
+		'Bermuda pound (currency)',
+		'Bermuda',
+		['Somers Isles', 'Bermuda money'],
+		1658,
+		1775
+	)
+];

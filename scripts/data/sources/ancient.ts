@@ -21,6 +21,7 @@ import {
 } from './allen-unger.js';
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, bookText, citeText, doc, read, wiki, type Citation, type DocId } from '../cite.js';
+import { WEST_INDIES, WEST_INDIES_CITES, westIndiesSeries } from './mccusker.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
 import { clioPoundFx } from './index.js';
@@ -31,6 +32,7 @@ import { readSheets } from './xlsx.js';
 export const REACH = 100;
 
 export const ANCIENT: Currency[] = [
+	...WEST_INDIES,
 	{
 		id: 'X-XRD',
 		name: 'Roman denarius',
@@ -3643,6 +3645,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 		),
 		await florentineLiraSilver(),
 		...(await colonialPounds()),
+		...westIndiesSeries(REACH),
 		...(await europeanUnits()).map((s) =>
 			s.id === 'X-ROW'
 				? { ...s, anchors: [...s.anchors, ...anchorsOf(ORGANIC_LEU_STANDARDS)].sort(byYear) }
@@ -9078,6 +9081,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 ];
 
 export const ANCIENT_CITES = [
+	...WEST_INDIES_CITES.map((cite, i) => ({ label: `ANCIENT West Indies (McCusker) ${i}`, cite })),
 	...DARIC_CITES.map((cite, i) => ({ label: `ANCIENT XAU in XAG (daric) ${i}`, cite })),
 	...AUREUS_CITES.map((cite, i) => ({ label: `ANCIENT XAU in XAG (aureus) ${i}`, cite })),
 	{ label: 'ANCIENT X-XVL 1472 (in ducats)', cite: VENLIRA_1472_CITE },
