@@ -3666,6 +3666,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				...(await harperWheat()),
 				frankfurtWheat(),
 				byzantineWheat(),
+				...byzantineDatedWheat(),
 				...hyperpyronWheat(),
 				...(await clarkWheat()),
 				...(await englishWheat())
@@ -7031,6 +7032,51 @@ const byzantineWheat = (): AncientAnchor =>
 	);
 
 /**
+ * Dated normal prices in Constantinople within 800–1070, from Morrisson and Cheynet's Table 5 (in
+ * modioi thalassioi a nomisma, as they reduce them): under Basil I (867–886), 12 to the nomisma
+ * (Skylitzes; 2 in the crisis before); 960, 8, "normal price" (Symeon Magistros); about 963, a load
+ * for two mules, about 15 (Skylitzes, the authors' note 17). D: chroniclers' figures. Crisis prices
+ * and the exceptional 766/767 are left out (R-050); the usual price stands for the years between.
+ */
+const BYZANTINE_DATED_WHEAT: [[Year, Year], number, string, Citation[]][] = [
+	[
+		[867, 886],
+		12,
+		'Wheat in Constantinople under Basil I, 867–886: 12 to the nomisma after a crisis at 2 (Skylitzes)',
+		[book('morrisson-cheynet-2002', 822, '12 medimnoi, 1 nomisma')]
+	],
+	[
+		[960, 960],
+		8,
+		'Wheat in Constantinople, 960: 8 modioi to the nomisma, the normal price (Symeon Magistros)',
+		[book('morrisson-cheynet-2002', 823, '1⁄8 nomisma (normal')]
+	],
+	[
+		[961, 965],
+		15,
+		'Wheat in Constantinople, about 963: a load for two mules to the nomisma, about 15 modioi (Skylitzes)',
+		[
+			book('morrisson-cheynet-2002', 823, 'load for 2 mules, 1 nomisma'),
+			book(
+				'morrisson-cheynet-2002',
+				823,
+				'amounting to around 15 modioi, given that one mule could'
+			)
+		]
+	]
+];
+const byzantineDatedWheat = (): AncientAnchor[] =>
+	BYZANTINE_DATED_WHEAT.map(([years, modioi, how, cites]) =>
+		byzantine(
+			years,
+			(modioi * MODIOS_LITRES) / 100,
+			'D',
+			`${how}; ${((modioi * MODIOS_LITRES) / 100).toFixed(2)} hectolitres at ${MODIOS_LITRES} litres a modios thalassios.`,
+			[...cites, BYZANTINE_WHEAT_CITES[1]!]
+		)
+	);
+
+/**
  * Byzantine wheat after 1092, in the hyperpyron (hub `X-XBH`), from Morrisson and Cheynet's Table 5
  * as they reduce each price to a modios thalassios of 17.084 litres. The twelfth century's two
  * prices are "hard to interpret" (p. 830): which coin is meant is unknown, a factor of three, so
@@ -9363,6 +9409,10 @@ export const ANCIENT_CITES = [
 	...Object.values(AWB_CITES).map((cite) => ({ label: 'ANCIENT X-XWG 1953–2009 (AWB)', cite })),
 	...FRANKFURT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 794 (Frankfurt)', cite })),
 	...BYZANTINE_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 800–1070 (Byzantium)', cite })),
+	...BYZANTINE_DATED_WHEAT.flatMap(([, , , cites]) => cites).map((cite) => ({
+		label: 'ANCIENT X-XWT 867–965 (Constantinople)',
+		cite
+	})),
 	...Object.entries(HYPERPYRON_WHEAT_CITES).flatMap(([year, cites]) =>
 		cites.map((cite) => ({ label: `ANCIENT X-XWT ${year} (hyperpyron)`, cite }))
 	),

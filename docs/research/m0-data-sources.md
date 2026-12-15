@@ -1427,6 +1427,12 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Dated wheat prices in Constantinople, 867–965 (2026-12-15, R-088):** D. From Morrisson and Cheynet's Table 5
+  (pp. 822–823), in modioi thalassioi a nomisma as they reduce them: Basil I (867–886) 12, after a crisis at 2
+  (Skylitzes); 960, 8, "normal price" (Symeon Magistros); about 963, "load for 2 mules, 1 nomisma", about 15
+  (Skylitzes, their note 17). They stand within the 800–1070 usual price (12, C), which covers the years between.
+  Left out, at the user's choice: Rhaidestos before 1075 (1/8–1/18, "tricky"), Miletos 1073 (its deed unread,
+  R-050) and 766/767 (60 modioi, exceptional); and the crisis prices.
 - **Grain in Athens under Solon (2026-12-15, R-088):** E. Plutarch, _Solon_ 23.3 (Perrin's translation and Greek
   text, Perseus, CC BY-SA): in the valuation of sacrificial offerings "a sheep and a bushel of grain are reckoned
   at a drachma" (Greek: "πρόβατον καὶ δραχμὴν ἀντὶ μεδίμνου"). Taken at 594 BCE ± 20, a medimnos of 51.84 litres

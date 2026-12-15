@@ -2565,6 +2565,18 @@ describe('golden: wheat in Athens, about 335 BCE, from Demosthenes (R-088)', () 
 	});
 });
 
+describe('golden: dated wheat prices in Constantinople, 867–965 (R-088)', () => {
+	it('gives 960 its 8 modioi a nomisma (D), and the usual 12 the year after (C)', () => {
+		const r = run(1, 'X-XRS', 960, 'X-XWT', 960, 'cti');
+		near(amount(r), (8 * 17.084) / 100, 1e-6);
+		expect(r).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-XRS', 963, 'X-XWT', 963, 'cti')).toMatchObject({ tier: 'D' });
+		const usual = run(1, 'X-XRS', 1000, 'X-XWT', 1000, 'cti');
+		near(amount(usual), (12 * 17.084) / 100, 1e-6);
+		expect(usual).toMatchObject({ tier: 'C' });
+	});
+});
+
 describe('golden: grain in Athens under Solon, from Plutarch (R-088)', () => {
 	it('values a medimnos at a drachma, E, 614–574 BCE only', () => {
 		// A drachma's weight of silver (4.31 g) for a medimnos of 51.84 litres.
