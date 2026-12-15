@@ -243,7 +243,7 @@ For each change:
 ```sh
 pnpm data:history   # and data:catalog, data:summary, data:details as relevant
 pnpm data:validate  # coverage, ranges, lineage, plausibility, every source described
-pnpm data:citations # fetches cited articles and checks every quote
+pnpm data:citations # fetches cited articles and checks new or changed quotes (--all: every quote)
 pnpm vitest run
 pnpm check && pnpm lint
 E2E_PORT=4273 pnpm test:e2e   # a port of your own, if another session may be running tests

@@ -11,6 +11,7 @@
  * scanned pages). The PDFs themselves stay out of the repository: most are under copyright.
  */
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, resolve } from 'node:path';
@@ -1724,12 +1725,31 @@ function docText(doc: DocId): string | undefined {
 	return existsSync(f) ? readFileSync(f, 'utf8') : undefined;
 }
 
+/** Each source's text, normalised, read once a run: many citations quote the same source. */
+const normed = new Map<string, string | undefined>();
+const normText = (key: string, read: () => string | undefined) => {
+	if (!normed.has(key)) {
+		const text = read();
+		normed.set(key, text === undefined ? undefined : norm(text));
+	}
+	return normed.get(key);
+};
+
 const bookFile = (id: BookId) => resolve(BOOK_CACHE, `${id}.json`);
+
+/** Each book's pages, parsed once a run (keyed by the cache file's time, as readBooks can rewrite it). */
+const parsedBooks = new Map<string, string[]>();
 
 /** A book's pages, or undefined when its PDF hasn't been read (`readBooks`). */
 function bookPages(id: BookId): string[] | undefined {
 	const f = bookFile(id);
 	if (!existsSync(f)) return undefined;
+	const key = `${id} ${statSync(f).mtimeMs}`;
+	if (!parsedBooks.has(key)) parsedBooks.set(key, readBookPages(id, f));
+	return parsedBooks.get(key);
+}
+
+function readBookPages(id: BookId, f: string): string[] {
 	const pages = (JSON.parse(readFileSync(f, 'utf8')) as { pages: string[] }).pages;
 	const fixes = (BOOKS[id] as Book).fixes ?? [];
 	return pages.map((p) => fixes.reduce((t, [wrong, printed]) => t.replaceAll(wrong, printed), p));
@@ -1779,8 +1799,89 @@ function articleText(article: string): string | undefined {
 
 /** Problems with `cites`: a quote not found in its article, or an article not cached. */
 export function checkCitations(cites: { label: string; cite: Citation }[]): string[] {
+	return cites.flatMap(({ label, cite }) => checkCitation(label, cite));
+}
+
+/**
+ * Bump when the matching below changes (norm, findInBook, the page rule), so that
+ * `checkCitationsRemembered` checks every citation again.
+ */
+const CHECK_VERSION = 1;
+
+/** The citations that passed, by key (`checkKey`): gitignored, local to each checkout. */
+export const CHECKED_FILE = resolve(root, '.cache/citations-checked.json');
+
+/** The cached text a citation is checked against. */
+function sourceFile(cite: Citation): string | undefined {
+	if (cite.book) return bookFile(cite.book);
+	if (cite.doc) return docFile(cite.doc);
+	if (cite.article) return cacheFile(cite.article);
+	return undefined;
+}
+
+/**
+ * A citation as checked: the citation itself, its book's entry (offset, fixes), and the size and
+ * time of the source text it was checked against. Any change to these makes a new key.
+ */
+function checkKey(cite: Citation): string {
+	const f = sourceFile(cite);
+	const st = f && existsSync(f) ? statSync(f) : undefined;
+	return createHash('sha256')
+		.update(
+			JSON.stringify([
+				CHECK_VERSION,
+				cite,
+				cite.book ? BOOKS[cite.book] : null,
+				st ? [st.size, st.mtimeMs] : null
+			])
+		)
+		.digest('hex')
+		.slice(0, 32);
+}
+
+/**
+ * As `checkCitations`, but skipping citations that passed before unchanged against an unchanged
+ * source, and remembering those that pass now. Only passes are remembered; a failure is checked
+ * again every run.
+ */
+export function checkCitationsRemembered(cites: { label: string; cite: Citation }[]): {
+	problems: string[];
+	skipped: number;
+} {
+	let before = new Set<string>();
+	if (existsSync(CHECKED_FILE)) {
+		const saved = JSON.parse(readFileSync(CHECKED_FILE, 'utf8')) as {
+			version?: number;
+			keys?: string[];
+		};
+		if (saved.version === CHECK_VERSION) before = new Set(saved.keys ?? []);
+	}
+	const after = new Set<string>();
 	const problems: string[] = [];
+	let skipped = 0;
 	for (const { label, cite } of cites) {
+		const key = checkKey(cite);
+		if (before.has(key)) {
+			after.add(key);
+			skipped++;
+			continue;
+		}
+		const found = checkCitation(label, cite);
+		problems.push(...found);
+		if (!found.length) after.add(key);
+	}
+	mkdirSync(dirname(CHECKED_FILE), { recursive: true });
+	writeFileSync(
+		CHECKED_FILE,
+		JSON.stringify({ version: CHECK_VERSION, keys: [...after].sort() }) + '\n'
+	);
+	return { problems, skipped };
+}
+
+/** Problems with one citation. */
+function checkCitation(label: string, cite: Citation): string[] {
+	const problems: string[] = [];
+	{
 		const qs = quotes(cite);
 		if (!qs.length || qs.some((q) => !q.trim())) problems.push(`${label}: citation has no quote`);
 		if (cite.book) {
@@ -1788,7 +1889,7 @@ export function checkCitations(cites: { label: string; cite: Citation }[]): stri
 			const pages = bookPages(cite.book);
 			if (pages === undefined) {
 				problems.push(`${label}: ${cite.book} not read (pnpm data:citations; PDF ${b.file})`);
-				continue;
+				return problems;
 			}
 			const offset = 'offset' in b ? b.offset : undefined;
 			const want =
@@ -1801,27 +1902,29 @@ export function checkCitations(cites: { label: string; cite: Citation }[]): stri
 						`${label}: quote is on p. ${i - offset! + 1}, not p. ${cite.page}, of ${b.citation}: “${q}”`
 					);
 			}
-			continue;
+			return problems;
 		}
 		if (cite.doc) {
-			const text = docText(cite.doc);
+			const doc = cite.doc;
+			const text = normText(`doc ${doc}`, () => docText(doc));
 			if (text === undefined) {
-				problems.push(`${label}: ${cite.doc} not cached (pnpm data:citations)`);
-				continue;
+				problems.push(`${label}: ${doc} not cached (pnpm data:citations)`);
+				return problems;
 			}
 			for (const q of qs)
-				if (!norm(text).includes(norm(q)))
+				if (!text.includes(norm(q)))
 					problems.push(`${label}: quote not found in ${cite.citation}: “${q}”`);
-			continue;
+			return problems;
 		}
-		if (!cite.article) continue;
-		const text = articleText(cite.article);
+		if (!cite.article) return problems;
+		const article = cite.article;
+		const text = normText(`article ${article}`, () => articleText(article));
 		if (text === undefined) {
 			problems.push(`${label}: ${cite.citation} not cached (pnpm data:citations)`);
-			continue;
+			return problems;
 		}
 		for (const q of qs)
-			if (!norm(text).includes(norm(q)))
+			if (!text.includes(norm(q)))
 				problems.push(`${label}: quote not found in ${cite.citation}: “${q}”`);
 	}
 	return problems;

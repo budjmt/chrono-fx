@@ -1,9 +1,17 @@
 /**
  * Every citation behind hand-curated data, gathered in one place, and the check that each quote
- * appears in its source. `pnpm data:citations` fetches any article not cached yet, then checks;
- * Vitest runs the check against the cache (citations.test.ts).
+ * appears in its source. `pnpm data:citations` fetches any article not cached yet, then checks the
+ * citations that are new or changed, or whose source text changed, since they last passed
+ * (.cache/citations-checked.json); `pnpm data:citations --all` checks every one. Vitest checks every
+ * one against the cache (citations.test.ts).
  */
-import { checkCitations, fetchMissing, wiki, type Citation } from './cite.js';
+import {
+	checkCitations,
+	checkCitationsRemembered,
+	fetchMissing,
+	wiki,
+	type Citation
+} from './cite.js';
 import {
 	CLIO_POUND,
 	FX_BASIS,
@@ -174,10 +182,15 @@ export function allCitations(): { label: string; cite: Citation }[] {
 if (import.meta.url === `file://${process.argv[1]}`) {
 	const cites = allCitations();
 	await fetchMissing(cites.map((c) => c.cite));
-	const problems = checkCitations(cites);
+	const { problems, skipped } = process.argv.includes('--all')
+		? { problems: checkCitations(cites), skipped: 0 }
+		: checkCitationsRemembered(cites);
 	for (const p of problems) console.error(`✗ ${p}`);
 	console.log(
-		problems.length ? `${problems.length} problems` : `✓ ${cites.length} citations checked`
+		problems.length
+			? `${problems.length} problems`
+			: `✓ ${cites.length} citations checked` +
+					(skipped ? ` (${skipped} unchanged since they last passed)` : '')
 	);
 	process.exit(problems.length ? 1 : 0);
 }

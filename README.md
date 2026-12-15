@@ -47,7 +47,7 @@ The data in `static/data/` is committed. Regenerate it by hand and review the di
 | `pnpm data:rates` | `rates/latest.json`, the fallback rate snapshot |
 | `pnpm data:summary` | `core/summary.json`, per-currency coverage and lineage |
 | `pnpm data:details` | `core/details.json`, Wikipedia summaries and sub-units |
-| `pnpm data:citations` | Checks every curated quote against its cited article |
+| `pnpm data:citations` | Checks curated quotes against their cited sources: those new or changed since they last passed (`--all`: every one) |
 | `pnpm data` | All of the above except citations, plus `data:grades`, then `data:validate` |
 
 ## Project structure
