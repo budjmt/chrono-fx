@@ -63,7 +63,7 @@ const PICTURE_SIZE = 2000;
 /** Longest side of a copy of a picture used without a free license (D15). */
 const RESTRICTED_SIZE = 500;
 
-/** A picture used without a free license (D15): never an icon, stored small. */
+/** A picture used without a free license (D15): the icon only where no free one is, stored small. */
 export const isRestricted = (file: string) => OUTSIDE_FILES[file]?.use !== undefined;
 
 /**
@@ -729,14 +729,17 @@ export async function buildIcons(
 	const THIS_YEAR = new Date().getUTCFullYear();
 	for (const [id, p] of pictures) {
 		const ok = p.all.filter((x) => usable(id, x));
-		// A picture used without a free license is never the icon (D15).
-		const iconable = ok.filter((x) => !('file' in x && isRestricted(x.file)));
+		// A freely licensed picture is the icon where there is one; one used without a free license
+		// (D15) only where there is none.
+		const free = ok.filter((x) => !('file' in x && isRestricted(x.file)));
+		const pick = (list: Plan[]) =>
+			typical(list.filter((x) => x.kind === 'note')) ??
+			typical(list.filter((x) => x.kind === 'coin')) ??
+			list.find((x) => x.kind === 'object');
 		const primary =
-			p.primary && iconable.includes(p.primary)
+			p.primary && free.includes(p.primary)
 				? p.primary
-				: (typical(iconable.filter((x) => x.kind === 'note')) ??
-					typical(iconable.filter((x) => x.kind === 'coin')) ??
-					iconable.find((x) => x.kind === 'object'));
+				: (pick(free) ?? (p.primary && ok.includes(p.primary) ? p.primary : pick(ok)));
 		if (primary) primaries.set(id, primary);
 		const ordered = primary ? [primary, ...ok.filter((x) => x !== primary)] : ok;
 		const c = byId.get(id)!;

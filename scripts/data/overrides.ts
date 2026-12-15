@@ -3491,8 +3491,81 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	'X-THS': {
 		file: 'Rama II era Pod Duang.jpg',
 		shape: 'object',
-		crop: { x: 0.43, y: 0.05, width: 0.16, height: 0.21 },
+		crop: { x: 0.427, y: 0.044, width: 0.167, height: 0.217 },
+		trim: false,
 		alt: 'Pod duang (bullet money), 1 baht, reign of Rama II (1809–1824)'
+	},
+	// Icons cropped to one object: the whole photo shows a label, a scale or a second piece.
+	'X-EGB': {
+		file: 'Weight of 3 Deben in the Shape of a Gazelle MET DT226230.jpg',
+		shape: 'object',
+		crop: { x: 0.145, y: 0.24, width: 0.7, height: 0.66 },
+		trim: false,
+		alt: 'Bronze weight of three deben (262 g, a deben of 87 g) in the shape of a gazelle, about 1390–1352 BCE (Metropolitan Museum of Art)'
+	},
+	'X-INC': {
+		file: 'I55 Chalukya drachme 1 (8097366696).jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver drachm (gadhaiya) of the Chaulukyas of Gujarat, about 950–1050'
+	},
+	'X-RUG': {
+		file: 'Various grivnas (GIM) 01 by shakko.jpg',
+		shape: 'object',
+		crop: { x: 0.5, y: 0.63, width: 0.26, height: 0.225 },
+		trim: false,
+		alt: 'Silver grivnas of Novgorod, Chernigov and Kyiv, State Historical Museum, Moscow'
+	},
+	'X-RUM': {
+		file: 'Russian silver coin; kopec of Tsar Mikhail Fedorovich Romanov (FindID 544021).jpg',
+		shape: 'coin',
+		round: false,
+		crop: { x: 0.66, y: 0.05, width: 0.3, height: 0.56 },
+		alt: 'Silver wire kopeck of Tsar Mikhail Fyodorovich, 1613–1645 (Portable Antiquities Scheme)'
+	},
+	'X-ITG': {
+		file: "3 scudi d'argento, genova 1713.JPG",
+		shape: 'coin',
+		crop: { x: 0, y: 0.02, width: 0.445, height: 0.96 },
+		trim: false,
+		alt: 'Silver 3 scudi of the Republic of Genoa, 1713'
+	},
+	'X-SER': {
+		file: '1 Riksdaler Specie 1845, 1.jpg',
+		shape: 'coin',
+		alt: '1 riksdaler specie of Oscar I, 1845'
+	},
+	'X-ROW': {
+		file: 'Kurushturkishottoman (FindID 442839).jpg',
+		shape: 'coin',
+		crop: { x: 0.09, y: 0.075, width: 0.84, height: 0.86 },
+		alt: 'Ottoman 6 kuruş of Mahmud II, dated 1808 (AH 1223) (Portable Antiquities Scheme)'
+	},
+	'X-BEG': {
+		file: 'Double patard of Charles the Bold, Duke of Burgundy and Count of Flanders (1467-1477). (FindID 237020).jpg',
+		shape: 'coin',
+		crop: { x: 0.05, y: 0.22, width: 0.46, height: 0.75 },
+		alt: 'Silver double patard of Charles the Bold as Count of Flanders, 1467–1477 (Portable Antiquities Scheme)'
+	},
+	'X-MLC': {
+		file: 'Lister Nigritarum moneta.png',
+		shape: 'object',
+		crop: { x: 0.35, y: 0.51, width: 0.4, height: 0.29 },
+		trim: false,
+		alt: "The money cowry as “Nigritarum moneta”, money of West Africa, in Martin Lister's Historia conchyliorum, 1688"
+	},
+	'X-NGC': {
+		file: 'Cowry shells- Volta Region.jpg',
+		shape: 'object',
+		trim: false,
+		alt: 'Cowrie shells from the Volta Region of Ghana, where they were used as money'
+	},
+	'X-USW': {
+		file: 'Wampum at Seneca Iroquois National Museum.jpg',
+		shape: 'object',
+		crop: { x: 0.06, y: 0.32, width: 0.36, height: 0.36 },
+		trim: false,
+		alt: 'Strands of white wampum said to have belonged to Red Jacket, Seneca Iroquois National Museum'
 	},
 	'X-XMS': {
 		file: 'Dagobert I solidus Marseille 623 629.jpg',
@@ -3681,6 +3754,9 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * is otherwise taken to be of the currency's last years.
  */
 export const PICTURE_YEARS: Record<string, number> = {
+	// England's flag over the colonies until the union of 1707 (FLAG_ERAS), whose first year is centuries
+	// before any colonial pound's
+	'Flag of England.svg': 1706,
 	// its description: a coin of 1999
 	'100 pesetas.png': 1999,
 	// the file's date
@@ -5908,6 +5984,21 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-USW': [
 		{
+			file: "Ensign of New England (St George's Cross).svg",
+			shape: 'object',
+			alt: "The Red Flag of New England, St George's cross with a pine tree, first recorded in 1686 (modern drawing)"
+		},
+		{
+			file: 'Wampum belt, Iroquois and Algonkian, commemorating peace treaty in 17th century - Native American collection - Peabody Museum, Harvard University - DSC05418.JPG',
+			shape: 'object',
+			alt: 'Wampum belt commemorating a peace treaty, Iroquois and Algonquian, 1600s (Peabody Museum, Harvard)'
+		},
+		{
+			file: 'Wampum shell.jpg',
+			shape: 'object',
+			alt: 'Quahog shell from Long Island, the shell purple wampum was cut from (Pointe-à-Callière, Montreal)'
+		},
+		{
 			file: 'Wampum peek bead girdle (detail).jpg',
 			shape: 'object',
 			alt: 'Girdle of dark and white wampum beads, 1656 (detail)'
@@ -6199,6 +6290,26 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-USM': [
 		{
+			file: "Ensign of New England (St George's Cross).svg",
+			shape: 'object',
+			alt: "The Red Flag of New England, St George's cross with a pine tree, first recorded in 1686 (modern drawing)"
+		},
+		{
+			file: 'Seal of the Massachusetts Bay Colony.svg',
+			shape: 'object',
+			alt: 'Seal of the Massachusetts Bay Colony, 1629–1686 (modern drawing)'
+		},
+		{
+			file: 'Massachusetts seal of 1775 Ense petit placidam sub libertate quietem.png',
+			shape: 'object',
+			alt: 'Seal of Massachusetts of 1775, engraved by Paul Revere'
+		},
+		{
+			file: 'An Appeal to Heaven Flag.svg',
+			shape: 'object',
+			alt: "Pine Tree Flag, “An Appeal to Heaven”, the Massachusetts navy's flag from 1776"
+		},
+		{
 			file: 'US-Colonial (MA-258)-Massachusetts-16 Oct 1778 (OBV).jpg',
 			shape: 'note',
 			alt: 'Eightpence bill of the State of Massachusetts Bay, 16 October 1778, engraved and printed by Paul Revere'
@@ -6216,6 +6327,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-USN': [
 		{
+			file: 'New York Union Flag (1775).svg',
+			shape: 'object',
+			alt: '“George Rex” flag flown in New York in 1775 (reconstruction)'
+		},
+		{
+			file: 'Naval ensign of New York (1775).svg',
+			shape: 'object',
+			alt: "Beaver ensign of New York's navy, 1775 (reconstruction)"
+		},
+		{
 			file: 'US-Colonial (NY-173)-New York-2 Aug 1775 OBV.jpg',
 			shape: 'note',
 			alt: 'Two shillings note of the New York City Water Works, in current money of the colony, 2 August 1775'
@@ -6227,6 +6348,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-USP': [
+		{
+			file: '1747 Pennsylvania Associators Flag (reconstruction).png',
+			shape: 'object',
+			alt: 'Flag of the Pennsylvania Associators, designed by Benjamin Franklin, 1747 (reconstruction)'
+		},
 		{
 			file: 'US-Colonial (PA-149)-Pennsylvania-20 Mar 1771 OBV.jpg',
 			shape: 'note',
@@ -6240,12 +6366,27 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-USV': [
 		{
+			file: 'Seal of the Colony of Virginia MET 148299.jpg',
+			shape: 'object',
+			alt: 'Wax impression of the seal of the Colony of Virginia, 1767–1776 (Metropolitan Museum of Art)'
+		},
+		{
+			file: 'Seal of Virginia (1714).png',
+			shape: 'object',
+			alt: 'Seal of the Colony of Virginia of 1714'
+		},
+		{
 			file: 'US-Colonial (VA-69)-Virginia-4 Mar 1773 OBV.jpg',
 			shape: 'note',
 			alt: 'Three pounds note of the Colony of Virginia, 4 March 1773'
 		}
 	],
 	'X-USC': [
+		{
+			file: "Ensign of New England (St George's Cross).svg",
+			shape: 'object',
+			alt: "The Red Flag of New England, St George's cross with a pine tree, first recorded in 1686 (modern drawing)"
+		},
 		{
 			file: 'US-Colonial (CT-178)-Connecticut -2 Jan 1775 OBV.jpg',
 			shape: 'note',
@@ -6268,6 +6409,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-USH': [
 		{
+			file: "Ensign of New England (St George's Cross).svg",
+			shape: 'object',
+			alt: "The Red Flag of New England, St George's cross with a pine tree, first recorded in 1686 (modern drawing)"
+		},
+		{
 			file: '1 Shilling - New Hampshire (1776).jpg',
 			shape: 'note',
 			alt: 'One shilling bill of New Hampshire, 1776 (both sides)'
@@ -6282,6 +6428,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-USO': [
 		{
+			file: 'Seal of the Colony of North Carolina (1730–1767, obverse).jpg',
+			shape: 'object',
+			alt: 'Seal of the Province of North Carolina, 1730–1767'
+		},
+		{
+			file: 'Seal of the Colony of North Carolina (obverse).jpg',
+			shape: 'object',
+			alt: 'Seal of the Province of North Carolina, from 1767'
+		},
+		{
 			file: '10 Shillings, North Carolina, 1754 - National Museum of American History - DSC00185.jpg',
 			shape: 'note',
 			alt: 'Ten shillings proclamation-money bill of North Carolina, 1754'
@@ -6294,12 +6450,27 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-USR': [
 		{
+			file: "Ensign of New England (St George's Cross).svg",
+			shape: 'object',
+			alt: "The Red Flag of New England, St George's cross with a pine tree, first recorded in 1686 (modern drawing)"
+		},
+		{
+			file: 'Seal of the Colony of Rhode Island and Providence Plantations.svg',
+			shape: 'object',
+			alt: "Rhode Island's anchor seal, “Hope”, as printed on its 9 pence note of 1787 (modern drawing)"
+		},
+		{
 			file: 'US-Colonial (RI-26b)-Rhode Island-15 Aug 1737-8.jpg',
 			shape: 'note',
 			alt: 'Two pounds bill of the Colony of Rhode Island, 1737–1738 (both sides)'
 		}
 	],
 	'X-USS': [
+		{
+			file: 'Moultrie Flag (no text).svg',
+			shape: 'object',
+			alt: "Moultrie flag, South Carolina's flag in the Revolution, designed in 1775"
+		},
 		{
 			file: 'US-Colonial (SC-149)-South Carolina-10 April 1778.jpg',
 			shape: 'note',
@@ -6313,6 +6484,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-USY': [
 		{
+			file: 'Calvert family banner.svg',
+			shape: 'object',
+			alt: 'Banner of the Calverts, Lords Baltimore, proprietors of Maryland from 1632'
+		},
+		{
+			file: 'Laws of Maryland at large, with proper indexes Fleuron W007025-3.png',
+			shape: 'object',
+			alt: 'Arms of Maryland in its Laws, printed in 1765'
+		},
+		{
 			file: 'US-Colonial (MD-55)-Maryland-1 Mar 1770 OBV.jpg',
 			shape: 'note',
 			alt: 'One dollar bill of the Province of Maryland, 1 March 1770, issued in dollars'
@@ -6322,29 +6503,19 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Weight of 3 Deben in the Shape of a Gazelle MET DT226230.jpg',
 			shape: 'object',
-			alt: 'Bronze weight of three deben in the shape of a gazelle, about 1390–1352 BCE (Metropolitan Museum of Art)'
+			alt: 'Bronze weight of three deben (262 g, a deben of 87 g) in the shape of a gazelle, about 1390–1352 BCE (Metropolitan Museum of Art)'
 		},
 		{
 			file: "Bull's-Head Weight of 2 Deben MET 68.139.2 01.jpg",
 			shape: 'object',
-			alt: "Bronze weight of two deben in the shape of a bull's head, about 1550–1391 BCE (Metropolitan Museum of Art)"
-		},
-		{
-			file: 'Six deben weight MET 34.1.175.jpg',
-			shape: 'object',
-			alt: 'Stone cube weight of six deben, about 1981–1640 BCE (Metropolitan Museum of Art)'
+			alt: "Bronze weight of two deben (181 g, a deben of 91 g) in the shape of a bull's head, about 1550–1391 BCE (Metropolitan Museum of Art)"
 		}
 	],
 	'X-EGG': [
 		{
 			file: 'Seventy deben weight MET DP157550.jpg',
 			shape: 'object',
-			alt: 'Inscribed stone weight of seventy deben, about 1850–1640 BCE (Metropolitan Museum of Art)'
-		},
-		{
-			file: 'Weight equal to five deben MET DT259187.jpg',
-			shape: 'object',
-			alt: 'Inscribed stone weight of five deben, about 2649–2100 BCE (Metropolitan Museum of Art)'
+			alt: 'Inscribed stone weight of seventy deben (1 kg, a deben of about 14 g), about 1850–1640 BCE (Metropolitan Museum of Art)'
 		}
 	],
 	'X-ITG': [
@@ -6736,6 +6907,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	'X-INC': [
+		{
+			file: 'I54 Chalukya paisa 1 (8097360693).jpg',
+			shape: 'coin',
+			alt: 'Billon drachm (gadhaiya) of the Chaulukyas of Gujarat, about 1050–1150'
+		},
 		{
 			file: 'Silver drachm (gadhaiya paisa) coin in Indo-Sasanian style bust right, sun and moon above, stylized fire altar, sun (consisting of rosette of dots) above left, crescent moon above right, photographed from a personal collection.jpg',
 			shape: 'coin',
@@ -8434,7 +8610,65 @@ const PORTUGAL_FLAG: FlagEra[] = [
 		cite: wiki('Flag of Portugal', 'was officially presented nationwide on 1 December 1910')
 	}
 ];
+// The flags over the thirteen colonies and states whose pounds ran until the dollar (1793): England's
+// cross, Great Britain's union flag from 1707, the Continental Union Flag of the United Colonies, then
+// the thirteen-star flag. The longest, Great Britain's, is shared, so a note stays each one's icon.
+const THIRTEEN_COLONIES: FlagEra[] = [
+	{
+		file: 'Flag of England.svg',
+		of: 'England',
+		from: 1190,
+		to: 1706,
+		cite: wiki('Flag of England', [
+			'was adopted by England and the City of London in 1190',
+			'In the Acts of Union of 1707, which united the Kingdom of Scotland and the Kingdom of England'
+		])
+	},
+	{
+		file: 'Flag of Great Britain (1707–1800).svg',
+		of: 'Great Britain',
+		from: 1707,
+		to: 1775,
+		cite: wiki(
+			'Flag of Great Britain',
+			'with the flag of the new kingdom formally chosen on 17 April 1707'
+		)
+	},
+	{
+		file: 'Flag of the United States (1776–1777).svg',
+		of: 'the United Colonies',
+		from: 1775,
+		to: 1777,
+		cite: wiki(
+			'Continental Union Flag',
+			'was the flag of the United Colonies from 1775 to 1776, and the de facto flag of the United States until 1777'
+		)
+	},
+	{
+		file: 'Flag of the United States (1777–1795).svg',
+		of: 'the United States',
+		from: 1777,
+		to: 1795,
+		cite: wiki('Flag of the United States', [
+			'On June 14, 1777, the Continental Congress passed the Flag Resolution',
+			'In 1795, the number of stars and stripes was increased from 13 to 15'
+		])
+	}
+];
 export const FLAG_ERAS: Record<string, FlagEra[]> = {
+	'X-USM': THIRTEEN_COLONIES,
+	'X-USN': THIRTEEN_COLONIES,
+	'X-USP': THIRTEEN_COLONIES,
+	'X-USV': THIRTEEN_COLONIES,
+	'X-USS': THIRTEEN_COLONIES,
+	'X-USY': THIRTEEN_COLONIES,
+	'X-USJ': THIRTEEN_COLONIES,
+	'X-USC': THIRTEEN_COLONIES,
+	'X-USH': THIRTEEN_COLONIES,
+	'X-USR': THIRTEEN_COLONIES,
+	'X-USO': THIRTEEN_COLONIES,
+	'X-USE': THIRTEEN_COLONIES,
+	'X-USG': THIRTEEN_COLONIES,
 	// The Kingdom of Scotland's saltire, not the United Kingdom's flag of 1707 that the code GB finds.
 	'X-GBS': [
 		{

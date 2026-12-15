@@ -130,7 +130,7 @@ use or, for the pound sterling, within the Bank of England's conditions: notes o
 sterling, Australian, New Zealand, Singapore and Canadian dollars, Swedish krona, rand, Iraqi dinar,
 Trinidad and Tobago dollar, Dominican peso, ringgit, Kenyan shilling, Nepalese rupee, pula, Comorian
 franc and Ugandan shilling, and coins of the Gibraltar and Falkland Islands pounds and the Zimbabwe
-Gold. They are stored at most 500 pixels across, never used as icons, and those showing a note flat
+Gold. They are stored at most 500 pixels across, used as icons only where a currency has no freely licensed picture (since 2026-12-15; before, never), and those showing a note flat
 and whole carry a SPECIMEN overprint. The Ghana cedi's notes come from English Wikipedia too, as
 public domain under Ghana's law. Still without a picture of current designs after the first pass: the Hong Kong dollar,
 the Gulf currencies, the yen, New Taiwan dollar, đồng and others whose Wikipedia article holds none.
@@ -232,7 +232,11 @@ colonial pounds have bills of credit from 1709 to 1778, mostly the National Numi
 photographs on Commons (public domain), with the Pine Tree shilling (Cleveland Museum of Art, CC0) for
 Massachusetts. No Maryland or Georgia bill in pounds was found on Commons: Maryland's of 1770 and
 Georgia's of 1778 are in dollars, and are captioned so. The deben of copper and of gold show the
-Metropolitan Museum's deben weights (CC0), from about 2649 BCE to 1352 BCE. Tomb paintings of gold
+Metropolitan Museum's deben weights (CC0), each under the deben its mass fits, from the Met's records
+(2026-12-15): the bronze gazelle and bull's head of the New Kingdom weigh 87 g and 91 g a deben, the
+copper deben; the seventy-deben stone of the Middle Kingdom weighs 1 kg, 14 g a deben, the gold deben.
+The stone "five deben" of the Old Kingdom (13.5 g, one gold deben's weight) and the six-deben
+limestone cube (no mass recorded) were taken out, since neither can be placed. Tomb paintings of gold
 rings, such as Huy's (about 1353–1327 BCE), are later than the gold deben's last year. The
 Genoese and Milanese lire, the Viennese pfund, the Danish mark and the Catalan, Valencian and
 Majorcan lliures have their coins from Sailko's and Francesco Bini's museum photographs, the BnF,
@@ -278,6 +282,38 @@ The Navarrese penny has the BnF's coins of Charles II, Blanche and John II, amon
 penny; the BnF's "4 cornados of Charles III" was left out, as its CAR VI and octagonal flan look
 like Charles II of Spain's (VI of Navarre) of the late 1600s. The Pisan lira has grossi of 1264 to
 1312, the BnF's picciolo of 1325–1350 and a florin of about 1370–1380.
+
+Icons recropped on 2026-12-15 to one object, where the whole photo has a label, a scale or a second
+piece: the deben gazelle, the grivna (one Kievan grivna of the State Historical Museum's case), the
+Muscovite denga, the Wallachian leu's 6 kuruş, the Flemish double patard, the Siamese pod duang
+(centred), the Niger-bend cowrie (the shell from Lister's plate) and the wampum (the strands at the
+Seneca Iroquois National Museum). The Gujarat dramma's icon is now Jean-Michel Moullec's silver
+Chaulukya drachm of about 950–1050 (CC BY 2.0, from his Flickr; his billon one of 1050–1150 is in the
+gallery), in place of a photo of a coin in a labelled plastic holder. The Guinea-coast cowrie's icon is a
+photo of cowries from Ghana's Volta Region (CC0). The wampum gained the Peabody Museum's peace-treaty
+belt of the 1600s (CC0) and a Long Island quahog shell at Pointe-à-Callière (CC BY-SA 4.0). Nothing
+more of cowrie money in the Niger bend was found on Commons, nor in the Smithsonian's or the Met's
+open collections (their cowries are Chinese, Oceanic or without a place); Commons's 1854 drawing of a
+"full-grown cowry" may not show the money cowry, and a modern necklace at the Royal Ontario Museum and
+a wampum lot of 1750–1800 (after the wampum's last year) were left out.
+
+The thirteen colonies' pounds show the flags over them: England's cross until 1707, Great Britain's
+union flag to 1775, the Continental Union Flag of 1775–1777 and the thirteen-star flag from 1777
+(`FLAG_ERAS`, dated by the flags' Wikipedia articles). Great Britain's, the longest, is shared by all
+thirteen, so their notes stay the icons. Each colony's own emblems are in its gallery where Commons
+has them: the Red Flag of New England (first recorded in 1686) for Massachusetts, New Hampshire,
+Connecticut, Rhode Island and the wampum; the Massachusetts Bay Colony's seal, Revere's seal of 1775
+and the Pine Tree Flag of 1776; Rhode Island's anchor seal; New York's "George Rex" flag and beaver
+ensign of 1775; the Pennsylvania Associators' flag of 1747; Virginia's colonial seal (a wax impression
+of 1767–1776 at the Met, CC0, and a drawing of 1714); the Moultrie flag of 1775 for South Carolina;
+the Calvert banner and the arms in Maryland's laws of 1765; North Carolina's provincial seals of 1730
+and 1767. Several are modern drawings or reconstructions (CC BY-SA), and say so. None was found for
+Georgia, New Jersey or Delaware; Connecticut's first seal (1639–1687) ends before its pound begins.
+
+The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
+Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
+The Swedish riksdaler of 1777–1873 has a 1 riksdaler specie of 1845 (CC BY-SA 3.0) as its icon. The
+Genoese lira's icon is cropped to the obverse of its 3 scudi of 1713.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
