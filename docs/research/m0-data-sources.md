@@ -1427,6 +1427,12 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Wheat in Athens, about 335 BCE (2026-12-14, R-088):** Demosthenes, _Against Phormio_ 39, in A. T. Murray's
+  translation (1936) as the Perseus Digital Library gives it (CC BY-SA, canonical-greekLit): "when grain earlier
+  advanced in price and reached sixteen drachmae, we imported more than ten thousand medimni of wheat, and measured it
+  out to you at the normal price of five drachmae a medimnus", told before "when Alexander entered Thebes" (335 BCE).
+  5 drachmas at Wikipedia's 51.84 litres, -334 ±5, D (a speech; the date approximate). Joins 404 BCE and Delos's 282
+  BCE (E). The dearth price of 16 is not used.
 - **Wheat on Delos, 282–169 BCE (2026-12-14, R-088):** Gary Reger, _Regionalism and Change in the Economy of
   Independent Delos, 314–167 B.C._ (University of California Press, 1994), read in the UC Press E-Books Collection,
   where it is free to read (copyright the publisher; prices cited as facts with short quotes). Appendix III, Table

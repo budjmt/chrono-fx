@@ -1146,6 +1146,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.1017/S0959774323000355'
 		}
 	},
+	'murray-dem34': {
+		id: 'murray-dem34',
+		name: 'Demosthenes, Against Phormio 39 (Murray’s translation, Perseus): wheat in Athens, about 335 BCE',
+		url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0074%3Aspeech%3D34%3Asection%3D39',
+		license: 'CC BY-SA (Perseus Digital Library); short quotes',
+		ref: {
+			type: 'book',
+			author: 'Demosthenes; Murray, A. T. (trans.)',
+			date: '1936',
+			title: 'Private Orations XXVII–XL',
+			detail:
+				'Against Phormio (34) 39; Perseus Digital Library, canonical-greekLit tlg0014.tlg034.perseus-eng2',
+			publisher: 'Perseus Digital Library, Tufts University',
+			url: 'https://github.com/PerseusDL/canonical-greekLit',
+			retrieved: '2026-12-14'
+		}
+	},
 	'reger-1994': {
 		id: 'reger-1994',
 		name: 'Reger, Regionalism and Change in the Economy of Independent Delos (1994): wheat prices on Delos, 282–169 BCE',

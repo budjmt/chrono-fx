@@ -2515,9 +2515,14 @@ describe('golden: wheat on Delos, 282–169 BCE, from Reger (R-088)', () => {
 		near(amount(run(1, 'X-XAR', -173, 'X-XWT', -173, 'cti')), 0.52176 / 11, 1e-5);
 	});
 
-	it('joins 282 and 190 BCE (E), but not back to Athens’s 404 BCE', () => {
+	it('joins 282 and 190 BCE (E), and through Demosthenes’s 5 drachmas back to Athens’s 404 BCE', () => {
 		expect(run(1, 'X-XAR', -230, 'X-XWT', -230, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		expect(run(1, 'X-XAR', -340, 'X-XWT', -340, 'cti').ok).toBe(false);
+		// About 335 BCE (-334, ±5): 5 drachmas a medimnos of 51.84 litres, D.
+		const r = run(1, 'X-XAR', -334, 'X-XWT', -334, 'cti');
+		near(amount(r), 0.5184 / 5, 1e-5);
+		expect(r).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-XAR', -370, 'X-XWT', -370, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'X-XAR', -310, 'X-XWT', -310, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 });
 

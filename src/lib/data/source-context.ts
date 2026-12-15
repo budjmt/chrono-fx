@@ -745,6 +745,12 @@ export const CONTEXT: Record<
 		context:
 			'The gold deben of about 13.6 g, about 2700–1550 BCE, valued in silver at Egypt’s low gold:silver ratios before 1100 BCE, 2 to 3.33 (about 35 g of silver); few ratios survive, so rated E.'
 	},
+	'murray-dem34': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Wheat in Athens, about 340–330 BCE: “the normal price of five drachmae a medimnus”, as a speech of Demosthenes calls it, against sixteen in a dearth. About 10 litres a drachma. From a lawcourt speech, and dated only roughly, so rated D.'
+	},
 	'reger-1994': {
 		group: 'fx',
 		tier: 'C',

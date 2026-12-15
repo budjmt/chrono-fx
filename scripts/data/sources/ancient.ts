@@ -3544,6 +3544,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			anchors: [
 				egyptWheat(),
 				athensWheat(),
+				demosthenesWheat(),
 				...delosWheat(),
 				verresWheat(),
 				harperEarlyWheat(),
@@ -4895,6 +4896,29 @@ const delosWheat = (): AncientAnchor[] => {
 		}))
 	];
 };
+/**
+ * Wheat in Athens, about 340–330 BCE: in a dearth, when wheat "reached sixteen drachmae", importers
+ * sold it "at the normal price of five drachmae a medimnus" (Demosthenes 34.39, before Alexander's
+ * sack of Thebes in 335 BCE, as the speaker orders them). The normal price, at Athens's 51.84 litres
+ * a medimnos. D: a speech, and the date is approximate.
+ */
+const DEMOSTHENES_WHEAT_CITES = [
+	doc(
+		'murray-dem34',
+		'when grain earlier advanced in price and reached sixteen drachmae, we imported more than ten thousand medimni of wheat, and measured it out to you at the normal price of five drachmae a medimnus'
+	),
+	doc('murray-dem34', 'when Alexander entered Thebes'),
+	ATHENS_WHEAT_CITES[1]!
+];
+const demosthenesWheat = (): AncientAnchor => ({
+	year: -334,
+	span: 5,
+	value: MEDIMNOS_LITRES / 5 / 100,
+	tier: 'D',
+	source: 'murray-dem34',
+	note: `Wheat in Athens, about 340–330 BCE: the normal price of 5 drachmas a medimnos, in a speech of Demosthenes, which sets a dearth at 16 drachmas before Alexander took Thebes (335 BCE); ${(MEDIMNOS_LITRES / 5).toFixed(1)} litres a drachma at 51.84 litres a medimnos (derived). ${DEMOSTHENES_WHEAT_CITES.map(citeText).join(' ')}`,
+	hub: 'X-XAR'
+});
 const ATHENS_WAGE_CITES = [
 	wiki(
 		'Ancient drachma',
@@ -8564,6 +8588,10 @@ export const ANCIENT_CITES = [
 	...RATION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 3300–2601 BCE (ration)', cite })),
 	...VERRES_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 73–71 BCE (Sicily)', cite })),
 	...DELOS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 282–169 BCE (Delos)', cite })),
+	...DEMOSTHENES_WHEAT_CITES.map((cite) => ({
+		label: 'ANCIENT X-XWT about 335 BCE (Athens)',
+		cite
+	})),
 	...SHEKEL_FROM_CITES.map((cite) => ({ label: 'ANCIENT X-XBS from 2600 BCE (Fara)', cite })),
 	...UR3_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2100–2004 BCE (Ur III)', cite })),
 	...ESHNUNNA_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2003–1850 BCE (Eshnunna)', cite })),

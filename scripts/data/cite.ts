@@ -92,6 +92,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// GOV.UK's page now (2019 on) and the Internet Archive's copies of it from 2014 (2005–2014) and
 	// January 2019 (2012–2019).
 	// Cripps, "The Structure of Prices in the Neo-Sumerian Economy (I)", CDLJ 2017:2 (CC BY 4.0).
+	'murray-dem34': {
+		citation:
+			'Demosthenes, Against Phormio (34) 39, in Private Orations XXVII–XL, translated by A. T. Murray (1936), Perseus Digital Library (CC BY-SA)',
+		url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0074%3Aspeech%3D34%3Asection%3D39',
+		text: 'https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg034/tlg0014.tlg034.perseus-eng2.xml',
+		html: true
+	},
 	'reger-1994': {
 		citation:
 			'Reger, G. (1994). Regionalism and Change in the Economy of Independent Delos, 314–167 B.C. Berkeley: University of California Press (UC Press E-Books Collection)',
