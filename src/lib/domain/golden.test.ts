@@ -1853,6 +1853,10 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(silver('X-DKM', 1674)) * OZ, 0.2555 * 16, 1e-3);
 		near(amount(silver('X-ITG', 1746)) * OZ, 4.17, 1e-3);
 		near(amount(silver('X-ITM', 1806)) * OZ, 3.5, 1e-3);
+		// Feliu's sueldos, 20 to the lliura.
+		near(amount(silver('X-ESB', 1800)) * OZ, 0.6389 * 20, 1e-3);
+		near(amount(silver('X-ESV', 1600)) * OZ, 1.592 * 20, 1e-3);
+		near(amount(silver('X-ESY', 1700)) * OZ, 0.8995 * 20, 1e-3);
 		expect(silver('X-ITG', 1746)).toMatchObject({ tier: 'C' });
 	});
 

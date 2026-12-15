@@ -491,6 +491,69 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Georgia pound'
 	},
 	{
+		id: 'X-ESB',
+		name: 'Catalan lliura',
+		aliases: [
+			'lliura barcelonina',
+			'libra catalana',
+			'Barcelona pound',
+			'sou',
+			'diner',
+			'Catalonia',
+			'Barcelona',
+			'Crown of Aragon'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Feliu’s series, 1491–1808; a money of account until the peseta.
+		validFrom: 1491,
+		validTo: 1808,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-ESV',
+		name: 'Valencian lliura',
+		aliases: [
+			'lliura valenciana',
+			'libra valenciana',
+			'sou',
+			'diner',
+			'Valencia',
+			'Kingdom of Valencia'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Feliu’s series, 1501–1800.
+		validFrom: 1501,
+		validTo: 1800,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
+		id: 'X-ESY',
+		name: 'Majorcan lliura',
+		aliases: [
+			'lliura mallorquina',
+			'libra mallorquina',
+			'sou',
+			'diner',
+			'Majorca',
+			'Mallorca',
+			'Balearic Islands'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Feliu’s series, 1500–1800.
+		validFrom: 1500,
+		validTo: 1800,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-ATP',
 		name: 'Viennese pfund',
 		aliases: [
@@ -7729,6 +7792,13 @@ export const ANCIENT_CITES = [
 			'Danish rigsdaler',
 			'The more generally used currency system until 1813, however, was the Danish rigsdaler worth 11⁄2 krone (or schlecht daler), 6 marks, or 96 skilling.'
 		)
+	},
+	{
+		label: 'ANCIENT X-ESB X-ESV X-ESY',
+		cite: doc('cawiki-lliura-barcelonina', [
+			'Els tres sistemes comptaven amb lliures que tenien com a divisors 20 sous o també 240 diners.',
+			'era equivalent 10 rals, 20 sous, 240 diners i 2,67 pessetes.'
+		])
 	},
 	{
 		label: 'ANCIENT X-ITG 1252–1797',

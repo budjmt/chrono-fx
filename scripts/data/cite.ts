@@ -294,6 +294,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%9F%D1%80%D0%BE%D0%B2%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5_%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D1%8B&action=render',
 		html: true
 	},
+	'cawiki-lliura-barcelonina': {
+		citation: 'Viquipèdia (Català), “Lliura barcelonina”',
+		url: 'https://ca.wikipedia.org/wiki/Lliura_barcelonina',
+		text: 'https://ca.wikipedia.org/w/index.php?title=Lliura_barcelonina&action=render',
+		html: true
+	},
 	'ruwiki-kopeika': {
 		citation: 'Wikipedia (Русский), “Копейка”',
 		url: 'https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BF%D0%B5%D0%B9%D0%BA%D0%B0',

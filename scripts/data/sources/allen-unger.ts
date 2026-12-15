@@ -516,7 +516,8 @@ export async function colonialPounds(): Promise<AncientSeries[]> {
  * the convention gulden's 11.7 g in 1754; Denmark's mark of 16 skilling (the skilling series of
  * Christiansen and Friis–Glamann, times 16, derived); and the lire of Genoa and Milan (Malanima).
  * Pribram's figures after 1796 follow Austria's paper money, and the 1811 reform changed the unit,
- * so Vienna's stops at 1753, where the gulden (X-AHG) begins.
+ * so Vienna's stops at 1753, where the gulden (X-AHG) begins. Added later the same day: the
+ * lliures of Catalonia, Valencia and Majorca, 20 sous each, from Feliu's sueldos.
  */
 const EUROPEAN_UNITS: {
 	id: string;
@@ -553,6 +554,33 @@ const EUROPEAN_UNITS: {
 		factor: 16,
 		describe: (g, y) =>
 			`The Danish mark of 16 skilling held ${g.toFixed(2)} g of silver, ${y} (16 times the skilling’s, derived): Christiansen’s and Friis and Glamann’s series (Allen–Unger, Global Commodity Prices, “Danish Skilling”).`
+	},
+	{
+		id: 'X-ESB',
+		geography: 'Barcelona',
+		name: 'Cataluna Sueldo',
+		ranges: [[1491, 1808]],
+		factor: 20,
+		describe: (g, y) =>
+			`The Catalan lliura held ${g.toFixed(2)} g of silver, ${y} (20 sous, derived): Feliu, Precios y salarios en la Cataluña moderna (Allen–Unger, Global Commodity Prices, “Cataluna Sueldo”).`
+	},
+	{
+		id: 'X-ESV',
+		geography: 'Barcelona',
+		name: 'Valencia Sueldo',
+		ranges: [[1501, 1800]],
+		factor: 20,
+		describe: (g, y) =>
+			`The Valencian lliura held ${g.toFixed(2)} g of silver, ${y} (20 sous, derived): Feliu, Precios y salarios en la Cataluña moderna (Allen–Unger, Global Commodity Prices, “Valencia Sueldo”).`
+	},
+	{
+		id: 'X-ESY',
+		geography: 'Barcelona',
+		name: 'Mallorca Sueldo',
+		ranges: [[1500, 1800]],
+		factor: 20,
+		describe: (g, y) =>
+			`The Majorcan lliura held ${g.toFixed(2)} g of silver, ${y} (20 sous, derived): Feliu, Precios y salarios en la Cataluña moderna (Allen–Unger, Global Commodity Prices, “Mallorca Sueldo”).`
 	},
 	{
 		id: 'X-ITG',
