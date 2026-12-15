@@ -6383,6 +6383,38 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Napoli, 15 ducati di ferdinando I borbone, 1818.JPG',
 			shape: 'coin',
 			alt: 'Gold 15 ducati of Ferdinand I, Naples, 1818'
+		},
+		{
+			file: 'Regno delle due sicilie, 1 grano da 12 cavalli di ferdinando IV, zecca di napoli, 1791.jpg',
+			shape: 'coin',
+			alt: 'Copper grano of 12 cavalli of Ferdinand IV, Naples, 1791'
+		}
+	],
+	'X-SED': [
+		{
+			file: '1 daler silvermynt 1719.jpg',
+			shape: 'coin',
+			alt: 'Copper emergency coin of 1 daler silvermynt, 1719'
+		},
+		{
+			file: 'Plate coin, value of 1 daler silver coin, 0.75 kg, 1700s, on loan from the Royal Coin Cabinet - Tekniska museet - Stockholm, Sweden - DSC01541.JPG',
+			shape: 'object',
+			alt: 'Copper plate money worth 1 daler silvermynt, 0.75 kg, 1700s (Tekniska museet, Stockholm)'
+		},
+		{
+			file: 'Swedish plate money in the British Museum.jpg',
+			shape: 'object',
+			alt: 'Copper plate money of 8 daler, 1658 (British Museum)'
+		},
+		{
+			file: 'Gustavo II adolfo di svezia, 3 daler del 1618 (pezzo unico) e un daler (rovescio).JPG',
+			shape: 'coin',
+			alt: 'Silver 3 daler of Gustav II Adolf, 1618, and a daler (National Museum of Finland)'
+		},
+		{
+			file: 'Enrico XIV di svezia, 2 daler del 1561 (pezzo unico) e 1 daler (rovescio).JPG',
+			shape: 'coin',
+			alt: 'Silver 2 daler of Eric XIV, 1561, and a daler (National Museum of Finland)'
 		}
 	]
 };

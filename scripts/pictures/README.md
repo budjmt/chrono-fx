@@ -247,7 +247,9 @@ Flickr photographer; Numisantica's photographs (a dealer) were not used. The Bra
 of Brabant: groats of Joanna (1384–1389) and Philip the Good, Charles V's gold real and Philip II's
 half philipsdaalder of 1563. The South German gulden has a Bavarian Konventionstaler of 1778 (2 gulden), a
 Kronentaler of 1828 and a Württemberg gulden of 1841; the Two Sicilies ducat has piastre of 120
-grana (1834, 1853), 10 tornesi of 1847 and the gold 15 ducati of 1818.
+grana (1834, 1853), 10 tornesi of 1847 and the gold 15 ducati of 1818, with a grano of 1791 since it was extended to
+1734. The Swedish daler of account has daler of Eric XIV (1561) and Gustav II Adolf (1618), copper
+plate money of 1658 and the 1700s, and the emergency daler of 1719.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
