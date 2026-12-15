@@ -2666,8 +2666,8 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
-- **Gap:** `X-XWT` gives no result for 1071–1072,
-  1069–615 BCE and 573–416 BCE (Solon's grain, 614–574 BCE, E, stands alone).
+- **Gap:** `X-XWT` gives no result for 1071–1072, 1601–1551 BCE, 1069–615 BCE and 573–416 BCE (Solon's grain,
+  614–574 BCE, E, stands alone).
 - **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
   years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval
   grain market prints only figures; the user chose to cite the prices as facts. The file's values equal Allen–Unger's
@@ -2708,6 +2708,23 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   and Near Eastern Grain Prices c. 300 to 31 BC" (in Baker and Jursa, eds., 2014) and Rathbone and von Reden,
   "Mediterranean grain prices in classical antiquity" (in van der Spek et al., eds., 2015), were the newer
   compilations; the 2015 chapter is now read (above).
+- **Searched 2026-12-15 for the BCE gaps (Claude Code, at the user's request; not yet used):** direct wheat prices
+  found: (1) a boundary stone of Nabû-mukīn-apli's 16th year (about 964 BCE ±5), M. Weszeli, _Revue d'Assyriologie_
+  104 (2010) 99–130, free on Cairn: in the goods paid for a field, "5 kurru of wheat for 20 (shekels) of silver"
+  (I 27) and "1 (kurru) of wheat for 3 (shekels)" (V 9), emmer 2 shekels a kurru (I 28, V 9) and barley 2.23 and 2
+  (I 26, V 7), so wheat 1.5–1.8 times barley in one document; valuations in a land sale; (2) emmer, "138 qa spelt
+  grain for 2 shekels", Strassmaier, _Nbk._ 270 (Nebuchadnezzar's 34th year, month 7: autumn 571 BCE, from
+  Strassmaier's header "270. Nbk. 34.7.0."), in Dubberstein, _Comparative Prices in Later Babylonia (625–400 B.C.)_
+  (1934, reprinted _AJSL_ 56, 1938; open on archive.org), n. 30. Each would cover only its own years. Searched without
+  a wheat price: Dubberstein's other notes (barley, dates, sesame); Rathbone and von Reden's Tables A8.2–A8.3 (Athens:
+  wheat from the Attic Stelai of 415 BCE, barley 430 BCE from Plutarch); Cameron's _Persepolis Treasury Tablets_
+  (silver rates for sheep and wine only); Radner on Neo-Assyrian prices (barley in copper under Tiglath-pileser III);
+  the Chronicle of Market Prices (barley, dates, sesame, wool); Elephantine (grain as rations and debts); Peiser's
+  _Keilinschriftliche Bibliothek_ IV, _Babylonische Verträge_ and Kohler–Peiser, _Aus dem babylonischen Rechtsleben_
+  (wheat, GIG.BA, only as quantities). Not available openly: Jursa, _Aspects of the Economic History of Babylonia_
+  (2010; the Semantic Scholar PDF is its front matter); Dandamayev, "Wages and prices in Babylonia" (_AoF_ 15, 1988);
+  Radner, "Money in the Neo-Assyrian Empire" (1999). The user has not yet decided whether to add the two points or to
+  bridge with Babylon's barley.
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.
 
 ## Ideas (post-v1)
