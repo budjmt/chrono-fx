@@ -1441,6 +1441,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Each pound has a display-only link to the US dollar at Robert Morris's 1782 rating (Chalmers 1893, p. 18). Still
   open: McCusker's own tables for New England, Delaware and Georgia (the loan of his Handbook had lapsed), which would
   fill 1703–1749 and New Hampshire's 1709–1759 and 1764–1774; South Carolina's 4s 8d rating after the war.
+- 2026-12-14: the Wallachian leu (`X-ROW`, 1774–1831), Romania's money of account before the leu of 1867, in gold from
+  Popa's series in Allen–Unger, C (40 para to the leu, derived from his two series). It runs 1.3 to 3 times the Ottoman
+  kuruş's silver at 15.5 to 1, so it is not the piastre under another name. Still open: 1832–1866, and a source
+  that describes the leu of account directly (Romanian Wikipedia only gives the name's origin).
 - 2026-12-14: the lliures of Catalonia (`X-ESB`, 1491–1808), Valencia (`X-ESV`, 1501–1800) and Majorca (`X-ESY`,
   1500–1800), 20 sous each (Catalan Wikipedia), from Feliu's sueldos in Allen–Unger, C. Check: the 18th-century lliura
   of "2,67 pessetes" is about 12.0 g of silver (derived); Feliu's is 12.8 g in 1800. Not used from Allen–Unger: the

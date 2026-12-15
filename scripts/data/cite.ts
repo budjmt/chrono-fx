@@ -294,6 +294,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ru.wikipedia.org/w/index.php?title=%D0%9F%D1%80%D0%BE%D0%B2%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5_%D0%BC%D0%BE%D0%BD%D0%B5%D1%82%D1%8B&action=render',
 		html: true
 	},
+	'rowiki-leu': {
+		citation: 'Wikipedia (Română), “Leu românesc”',
+		url: 'https://ro.wikipedia.org/wiki/Leu_rom%C3%A2nesc',
+		text: 'https://ro.wikipedia.org/w/index.php?title=Leu_rom%C3%A2nesc&action=render',
+		html: true
+	},
 	'cawiki-lliura-barcelonina': {
 		citation: 'Viquipèdia (Català), “Lliura barcelonina”',
 		url: 'https://ca.wikipedia.org/wiki/Lliura_barcelonina',

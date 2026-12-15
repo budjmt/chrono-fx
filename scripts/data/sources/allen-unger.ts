@@ -527,6 +527,8 @@ const EUROPEAN_UNITS: {
 	/** Units of the series in one of the currency's (16 skilling to the mark). */
 	factor: number;
 	prefer?: string;
+	/** The metal the series is in: silver unless given. */
+	hub?: 'XAG' | 'XAU';
 	describe: (grams: number, years: string) => string;
 }[] = [
 	{
@@ -581,6 +583,18 @@ const EUROPEAN_UNITS: {
 		factor: 20,
 		describe: (g, y) =>
 			`The Majorcan lliura held ${g.toFixed(2)} g of silver, ${y} (20 sous, derived): Feliu, Precios y salarios en la Cataluña moderna (Allen–Unger, Global Commodity Prices, “Mallorca Sueldo”).`
+	},
+	{
+		// Popa's leu is in gold: its value against the Ottoman kuruş's silver drifts from 1.3 to
+		// 3 times over 1774–1831 (at 15.5 to 1, derived), so it is a money of its own.
+		id: 'X-ROW',
+		geography: 'Wallachia',
+		name: 'Wallachian Leu',
+		ranges: [[1774, 1831]],
+		factor: 1,
+		hub: 'XAU',
+		describe: (g, y) =>
+			`The Wallachian leu of account was worth ${g.toFixed(4)} g of gold, ${y}: Popa, La circulation monétaire et l’évolution des prix en Valachie (Allen–Unger, Global Commodity Prices, “Wallachian Leu”). Its para series is exactly a fortieth of it every year (derived).`
 	},
 	{
 		id: 'X-ITG',
@@ -652,7 +666,7 @@ export async function europeanUnits(): Promise<AncientSeries[]> {
 					});
 				})
 			);
-			return { id: u.id, hub: 'XAG' as const, reach: 0, anchors: parts.flat() };
+			return { id: u.id, hub: u.hub ?? ('XAG' as const), reach: 0, anchors: parts.flat() };
 		})
 	);
 }

@@ -1861,6 +1861,10 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(silver('X-ESB', 1800)) * OZ, 0.6389 * 20, 1e-3);
 		near(amount(silver('X-ESV', 1600)) * OZ, 1.592 * 20, 1e-3);
 		near(amount(silver('X-ESY', 1700)) * OZ, 0.8995 * 20, 1e-3);
+		// Popa's leu, in gold.
+		const leu = run(1, 'X-ROW', 1800, 'XAU', 1800, 'cti');
+		near(amount(leu) * OZ, 0.5893, 1e-3);
+		expect(leu).toMatchObject({ tier: 'C' });
 		expect(silver('X-ITG', 1746)).toMatchObject({ tier: 'C' });
 	});
 

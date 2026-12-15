@@ -407,7 +407,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'allen-unger-europe': {
 		id: 'allen-unger-europe',
-		name: 'Allen–Unger Global Commodity Prices database: Vienna’s pound (Pribram), the Danish skilling (Christiansen; Friis and Glamann), the lire of Genoa and Milan (Malanima), and the sueldos of Catalonia, Valencia and Majorca (Feliu), in silver',
+		name: 'Allen–Unger Global Commodity Prices database: Vienna’s pound (Pribram), the Danish skilling (Christiansen; Friis and Glamann), the lire of Genoa and Milan (Malanima), and the sueldos of Catalonia, Valencia and Majorca (Feliu), in silver; the Wallachian leu (Popa), in gold',
 		url: 'https://doi.org/10.17026/dans-zsu-xavf',
 		license: 'CC0 1.0',
 		ref: {
@@ -416,7 +416,7 @@ export const SOURCES: Record<string, Source> = {
 			date: '2026',
 			title: 'Allen–Unger Global Commodity Prices database',
 			detail:
-				'Currencies: Vienna Pfund, Danish Skilling, Genoese Lira, Milano Lire, Cataluna Sueldo, Valencia Sueldo, Mallorca Sueldo (grams of silver); Version 2',
+				'Currencies: Vienna Pfund, Danish Skilling, Genoese Lira, Milano Lire, Cataluna Sueldo, Valencia Sueldo, Mallorca Sueldo (grams of silver); Wallachian Leu (grams of gold); Version 2',
 			publisher: 'DANS Data Station Social Sciences and Humanities',
 			url: 'https://doi.org/10.17026/dans-zsu-xavf',
 			retrieved: '2026-12-14'

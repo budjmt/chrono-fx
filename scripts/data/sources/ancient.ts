@@ -556,6 +556,19 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-ROW',
+		name: 'Wallachian leu',
+		aliases: ['leu', 'lei', 'para', 'parale', 'Wallachia', 'Țara Românească', 'Romania', 'piastre'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Popa's series, 1774–1831; the Organic Regulation of 1831 named the coins to be used.
+		validFrom: 1774,
+		validTo: 1831,
+		kind: 'national',
+		metal: 'XAU'
+	},
+	{
 		id: 'X-ATP',
 		name: 'Viennese pfund',
 		aliases: [
@@ -7962,6 +7975,13 @@ export const ANCIENT_CITES = [
 			'Els tres sistemes comptaven amb lliures que tenien com a divisors 20 sous o també 240 diners.',
 			'era equivalent 10 rals, 20 sous, 240 diners i 2,67 pessetes.'
 		])
+	},
+	{
+		label: 'ANCIENT X-ROW 1774–1831',
+		cite: doc(
+			'rowiki-leu',
+			'Chiar și după ieșirea din uz a talerilor, numele de „leu” a fost păstrat ca termen generic pentru monede.'
+		)
 	},
 	{
 		label: 'ANCIENT X-ITG 1252–1797',
