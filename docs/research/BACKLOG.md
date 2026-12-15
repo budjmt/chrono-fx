@@ -1446,7 +1446,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1564–1571 and 1700), and the lire of Genoa (`X-ITG`, 1252–1797) and Milan (`X-ITM`, 1252–1806) (Malanima; 4.17 g in
   1746 against Wikipedia's 4.19 g, and 3.50 g in 1806 against 3.45 g from the conversion). Display-only links to the
   gulden (1:1, 1754) and the rigsdaler courant (6 marks, 1713). The gulden (`X-AHG`) now has the convention standard,
-  11.6928 g, for 1754–1796 (Wikipedia, B; Pribram within 0.2%). Still open: its 1797–1857 (Pribram's series follows the paper money from 1797, and the 1811 reform changed the unit); Sweden before
+  11.6928 g, for 1754–1796 (Wikipedia, B; Pribram within 0.2%). For 1797–1857 the user chose the paper gulden over the coin: Pribram's series, C (the Bancozettel to 1810, then
+  Wiener Währung; the series steps up in 1811 and again in 1858, where the unit changed). Still open: Sweden before
   1777 (Allen–Unger's riksdaler is the coin's fixed silver, not the unit of account).
 - 2026-12-14: Mesoamerican cacao (`X-MXC`, money "by at least 400 BC" to 1821) added, valued only at Viceroy Velasco's
   official rate of 17 June 1555, 140 beans to the real (Seeger, _The Americas_ 35(2), 1978, p. 172), 1555–59, C:

@@ -149,7 +149,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'C',
 		context:
-			'Units of account in grams of silver: Vienna’s pound of 240 pfennigs, 1354–1753 (Pribram; the convention gulden’s 11.7 g by 1754), the Danish mark of 16 skilling, 1541–1712, and the lire of Genoa (to 1797) and Milan (to 1806) from 1252 (Malanima).'
+			'Units of account in grams of silver: Vienna’s pound of 240 pfennigs, 1354–1753 (Pribram; the convention gulden’s 11.7 g by 1754), and the Austrian paper gulden in the same series, 1797–1857; the Danish mark of 16 skilling, 1541–1712, and the lire of Genoa (to 1797) and Milan (to 1806) from 1252 (Malanima).'
 	},
 	'bullock-1900': {
 		group: 'fx',

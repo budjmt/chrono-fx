@@ -576,6 +576,33 @@ const EUROPEAN_UNITS: {
 			`The Milanese lira held ${g.toFixed(2)} g of silver, ${y}: Malanima’s Milan series (Allen–Unger, Global Commodity Prices, “Milano Lire”). The conversion of 1806, 27 Milanese lire to 20.723 Italian lire of 4.5 g, gives 3.45 g (Wikipedia, derived).`
 	}
 ];
+/**
+ * The Austrian gulden in paper, 1797–1857 (R-024, 2026-12-14; the user chose the paper over the
+ * coin): Pribram's Vienna series, C. To 1810 it follows the Bancozettel, which fell against the
+ * 11.69 g convention coin; from 1811 the gulden of Wiener Währung, the paper of the 1811 reform.
+ * Each year's figure is the money of account then, so the series steps where the unit changed:
+ * up about 2.2 times in 1811 (Bancozettel taken at a fifth), and up again in 1858, when the
+ * yearly rates of the new Austrian currency begin (about 10.8 g, against Pribram's 4.44 g for 1857).
+ */
+export async function viennaPaperGulden(): Promise<AncientAnchor[]> {
+	const runs = await runsOf({
+		geography: 'Vienna',
+		name: 'Vienna Pfund',
+		from: 1797,
+		until: 1857,
+		tierOf: () => 'C'
+	});
+	return anchorsOfRuns(runs, {
+		tierOf: () => 'C',
+		value: (run) => TROY_OUNCE / run.grams,
+		describe: (run) =>
+			run.from < 1811
+				? `The paper gulden (Bancozettel) was worth ${run.grams.toFixed(2)} g of silver, ${span(run)}, against the convention coin’s 11.69 g: Pribram (Allen–Unger, “Vienna Pfund”). The notes were fixed in 1811 at a fifth of their face value in coin.`
+				: `The gulden of Wiener Währung, the paper money of the 1811 reform, was worth ${run.grams.toFixed(2)} g of silver, ${span(run)}: Pribram (Allen–Unger, “Vienna Pfund”); ${(11.6928 / run.grams).toFixed(2)} to the convention gulden (derived). The yearly rates from 1858 are of the new Austrian currency, worth about 2.4 of these.`,
+		source: 'allen-unger-europe'
+	});
+}
+
 export async function europeanUnits(): Promise<AncientSeries[]> {
 	return Promise.all(
 		EUROPEAN_UNITS.map(async (u) => {

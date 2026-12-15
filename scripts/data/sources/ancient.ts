@@ -14,6 +14,7 @@ import {
 	florentineLiraSilver,
 	colonialPounds,
 	europeanUnits,
+	viennaPaperGulden,
 	venetianLiraSilver
 } from './allen-unger.js';
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
@@ -3248,6 +3249,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 	const canadian = await canadianExchange();
 	const danish = await danishExchange();
 	const swedish = await swedishExchange();
+	const viennaPaper = await viennaPaperGulden();
 	const byYear = (a: AncientAnchor, b: AncientAnchor) => a.year - b.year;
 	return [
 		...ANCIENT_FX.map((s) =>
@@ -3265,7 +3267,9 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 									? { ...s, anchors: danish }
 									: s.id === 'X-SER'
 										? { ...s, anchors: swedish }
-										: s
+										: s.id === 'X-AHG'
+											? { ...s, anchors: [...s.anchors, ...viennaPaper].sort(byYear) }
+											: s
 		),
 		await florentineLiraSilver(),
 		...(await colonialPounds()),
@@ -7230,9 +7234,8 @@ const WIRE = (quote: string | string[]) => doc('ruwiki-provolochnye', quote);
 const GRIVNA = (quote: string | string[]) => doc('enwiki-grivna', quote);
 /**
  * The convention gulden (R-024, 2026-12-14): from the Convention of 1754, half a Conventionsthaler,
- * 1/20 of a Cologne mark of silver. 1797–1857 are left out: Austria's paper money (the
- * Bancozettel, then the Wiener Währung of 1811) fell away from the coin, and which of the two
- * the gulden of account was in those years is not settled. Yearly rates begin in 1858.
+ * 1/20 of a Cologne mark of silver. For 1797–1857 the paper gulden, from Pribram
+ * (allen-unger.ts `viennaPaperGulden`); yearly rates begin in 1858.
  */
 const CONVENTION_GULDEN_STANDARDS: Standard[] = [
 	{
@@ -7712,6 +7715,14 @@ export const ANCIENT_CITES = [
 	{ label: 'ANCIENT X-IEO 1701–1825', cite: IRISH_POUND },
 	{ label: 'ANCIENT X-CAP 1762–1857', cite: CANADIAN_POUND },
 	{ label: 'ANCIENT X-DKC 1714–1807', cite: DANISH_COURANT },
+	{
+		label: 'ANCIENT X-AHG 1797–1857',
+		cite: wiki('Austro-Hungarian gulden', [
+			'Between 1759 and 1811, the Wiener Stadt Banco issued paper money denominated in gulden.',
+			'in later years, the notes fell in value relative to the coins until their value was fixed in 1811 at one fifth of their face value in coins.',
+			'In 1858, new notes were issued denominated in "Austrian Currency" rather than "Convention Currency".'
+		])
+	},
 	{
 		label: 'ANCIENT X-DKM 1541–1712',
 		cite: wiki(

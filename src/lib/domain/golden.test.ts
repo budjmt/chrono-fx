@@ -1834,11 +1834,15 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(gold(-270)) * OZ, 7.2 * 0.45, 1e-5);
 	});
 
-	it('values the convention gulden by its silver, 1754–1796 (R-024)', () => {
+	it('values the gulden by its silver, coin to 1796 and paper to 1857 (R-024)', () => {
 		const OZ = 31.1034768;
 		const g = run(1, 'X-AHG', 1780, 'XAG', 1780, 'cti');
 		near(amount(g) * OZ, 11.6928, 1e-4);
 		expect(g).toMatchObject({ tier: 'B' });
+		// The paper gulden, from Pribram: the Bancozettel in 1810, Wiener Währung in 1830.
+		near(amount(run(1, 'X-AHG', 1810, 'XAG', 1810, 'cti')) * OZ, 2.3766, 1e-3);
+		near(amount(run(1, 'X-AHG', 1830, 'XAG', 1830, 'cti')) * OZ, 4.6776, 1e-3);
+		expect(run(1, 'X-AHG', 1830, 'XAG', 1830, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
 	it('values four European units by Allen–Unger’s silver (R-024)', () => {
