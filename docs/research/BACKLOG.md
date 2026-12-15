@@ -1441,6 +1441,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Each pound has a display-only link to the US dollar at Robert Morris's 1782 rating (Chalmers 1893, p. 18). Still
   open: McCusker's own tables for New England, Delaware and Georgia (the loan of his Handbook had lapsed), which would
   fill 1703–1749 and New Hampshire's 1709–1759 and 1764–1774; South Carolina's 4s 8d rating after the war.
+- 2026-12-14: the Brabant groot (`X-BEB`, 1363–1601), C, van der Wee's series in Allen–Unger: a third of the
+  1.63 g stuiver from 1435 (Wikipedia), and two-thirds of Munro's Flemish groot in 1466–1484, within 3% (derived).
+  Added as the groot itself: no source found here names a Brabant pound of account and its divisions.
 - 2026-12-14: the Flemish pound of 240 groten (`X-BEG`, 1300–1484), B, from Munro's table of the groot's pure silver
   at each of 35 mint ordinances, 1300–1482 (Working Paper 361, 2009, Table 1A; his 1988 _Explorations in Economic
   History_ article, Table 4, agrees), each year taking the ordinance in force on 1 July. It replaces Allen–Unger's

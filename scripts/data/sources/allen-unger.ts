@@ -585,6 +585,17 @@ const EUROPEAN_UNITS: {
 			`The Majorcan lliura held ${g.toFixed(2)} g of silver, ${y} (20 sous, derived): Feliu, Precios y salarios en la Cataluña moderna (Allen–Unger, Global Commodity Prices, “Mallorca Sueldo”).`
 	},
 	{
+		// Van der Wee's Brabant groot. From 1435 it is a third of the 1.63 g stuiver, and 1466–1484
+		// two-thirds of Munro's Flemish groot, within 3% (derived).
+		id: 'X-BEB',
+		geography: 'Antwerp',
+		name: 'Brabant groat',
+		ranges: [[1363, 1601]],
+		factor: 1,
+		describe: (g, y) =>
+			`The Brabant groot held ${g.toFixed(3)} g of silver, ${y}: van der Wee, The Growth of the Antwerp Market and the European Economy (Allen–Unger, Global Commodity Prices, “Brabant groat”).`
+	},
+	{
 		// Popa's leu is in gold: its value against the Ottoman kuruş's silver drifts from 1.3 to
 		// 3 times over 1774–1831 (at 15.5 to 1, derived), so it is a money of its own.
 		id: 'X-ROW',

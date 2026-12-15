@@ -556,6 +556,29 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-BEB',
+		name: 'Brabant groot',
+		aliases: [
+			'groot Brabants',
+			'Brabant groat',
+			'gros de Brabant',
+			'groten',
+			'Brabant',
+			'Antwerp',
+			'Brussels',
+			'Leuven',
+			'Burgundian Netherlands'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Van der Wee's series, 1363–1601; 3 to the stuiver from 1434.
+		validFrom: 1363,
+		validTo: 1601,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-BEG',
 		name: 'Flemish pound',
 		aliases: [
@@ -8148,6 +8171,13 @@ export const ANCIENT_CITES = [
 			'Els tres sistemes comptaven amb lliures que tenien com a divisors 20 sous o també 240 diners.',
 			'era equivalent 10 rals, 20 sous, 240 diners i 2,67 pessetes.'
 		])
+	},
+	{
+		label: 'ANCIENT X-BEB 1363–1601',
+		cite: wiki(
+			'Dutch guilder',
+			'The stuiver of 1.63 g fine silver, equal to 2 Flemish grote or 3 Brabant grote'
+		)
 	},
 	{
 		label: 'ANCIENT X-ROW 1774–1831',

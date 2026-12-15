@@ -1859,6 +1859,8 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(p) * OZ, 240 * 0.8144, 1e-4);
 		expect(p).toMatchObject({ tier: 'B' });
 		near(amount(run(1, 'X-BEG', 1300, 'XAG', 1300, 'cti')) * OZ, 240 * 3.7944, 1e-4);
+		// The Brabant groot, a third of the 1.63 g stuiver from 1435.
+		near(amount(run(3, 'X-BEB', 1450, 'XAG', 1450, 'cti')) * OZ, 1.62, 1e-3);
 		const leu = run(1, 'X-ROW', 1850, 'XAU', 1850, 'cti');
 		near(amount(leu) * OZ, 3.442 / 31.5, 1e-4);
 		expect(leu).toMatchObject({ tier: 'C' });
