@@ -2598,6 +2598,11 @@ describe('golden: dated wheat prices in Constantinople, 867–965 (R-088)', () =
 		near(amount(r), (8 * 17.084) / 100, 1e-6);
 		expect(r).toMatchObject({ tier: 'D' });
 		expect(run(1, 'X-XRS', 963, 'X-XWT', 963, 'cti')).toMatchObject({ tier: 'D' });
+		// Miletos 1073 (D), on its own: the engine joins centre-ordered neighbours, and 963's is 108 years back.
+		const miletos = run(1, 'X-XRS', 1073, 'X-XWT', 1073, 'cti');
+		near(amount(miletos), (12 * 17.084) / 100, 1e-6);
+		expect(miletos).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-XRS', 1072, 'X-XWT', 1072, 'cti').ok).toBe(false);
 		const usual = run(1, 'X-XRS', 1000, 'X-XWT', 1000, 'cti');
 		near(amount(usual), (12 * 17.084) / 100, 1e-6);
 		expect(usual).toMatchObject({ tier: 'C' });

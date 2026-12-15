@@ -1427,6 +1427,20 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Miletos, 1073, from the Patmos deed (2026-12-15, R-088, closing R-050's open point):** D. _Βυζαντινά έγγραφα
+  της Μονής Πάτμου_, vol. B, _Δημοσίων λειτουργών_, ed. M. Nystazopoulou-Pelekidou (EIE, 1980), read from the
+  user's download of the EIE scan (`.cache/books/patmos-2-1980.pdf`; helios.eie.gr puts a bot check before its
+  files). Doc. 50, a record of the handover of estates near Miletos, line 318: the curator's allowance paid as 1
+  nomisma "αντί σίτου 12 μοδίων" (summary, p. 6); note 51 (p. 34): a commutation, so the current price was somewhat
+  lower, probably 13–15 modioi to the nomisma in the province, and surely higher in Constantinople. 12 modioi
+  (Morrisson and Cheynet's 1⁄12), range to 15. It covers 1073 only: the engine joins a year's neighbours in date
+  order, and the one before is 963's point (108 years), not the wide 800–1070 usual price.
+- **Al-Maqrizi's _Ighathah_ (2026-12-15, R-088), not used:** Allouche's translation, _Mamluk Economics_ (1994),
+  borrowed by the user on archive.org and searched in their browser. Before 1200 its wheat prices are famine prices
+  (954, 963–970, 1006, 1055–1056, 1064–1071, 1156–1157), with no figure for the 7th–8th centuries. Two are not:
+  an official price of about 1006 (1 dinar less 1 qirat a tallis, ¾ irdabb) and the price al-Afdal imposed under
+  al-Amir (1101–1130), 30 dinars a hundred irdabbs; both in Egypt, in years when wheat follows Byzantium, and the
+  irdabb's size is not given for the period. Appendix 3 has Cairo prices for 1382–1405 only.
 - **Dated wheat prices in Constantinople, 867–965 (2026-12-15, R-088):** D. From Morrisson and Cheynet's Table 5
   (pp. 822–823), in modioi thalassioi a nomisma as they reduce them: Basil I (867–886) 12, after a crisis at 2
   (Skylitzes); 960, 8, "normal price" (Symeon Magistros); about 963, "load for 2 mules, 1 nomisma", about 15

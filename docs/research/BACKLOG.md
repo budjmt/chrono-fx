@@ -2642,7 +2642,7 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
-- **Gap:** `X-XWT` gives no result for 675–793, 795–799, 1071–1160, 1162–1169, 1171–1207, 1228–1229,
+- **Gap:** `X-XWT` gives no result for 675–793, 795–799, 1071–1072, 1074–1160, 1162–1169, 1171–1207, 1228–1229,
   1069–615 BCE and 573–416 BCE (Solon's grain, 614–574 BCE, E, stands alone).
 - **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
   years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval
@@ -2672,8 +2672,8 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   271–99 BCE: eight papyri read in the Duke Databank (CC BY), grouped by period at their median, D; von Reden's
   Table A8.6 (an image) used only to find them, so no figure rests on reading it.
 - **Question:** (1) A wheat price in English or other western European silver for the 1170s–1200s, which would join
-  Clark's 1208 directly (none found in an open source). (2) The Byzantine prices of 766/767 (60 modioi a nomisma)
-  and Miletos 1073, which R-050 left unconverted until their documents are checked: are they sound? (3) An open
+  Clark's 1208 directly (none found in an open source). (2) The Byzantine price of 766/767 (60 modioi a nomisma),
+  which R-050 left unconverted: is it sound? (Miletos 1073 was read in the Patmos edition on 2026-12-15 and added, D.) (3) An open
   source of Egyptian wheat prices for 186–119 BCE and 98 BCE – 1 CE; SB V 7617 (158 BCE: the Databank's text,
   P.Mil. II 27, has no line 98 or wheat price; which edition does von Reden cite?), Botti, Test. Dem. 4 (111 BCE,
   demotic, not in the Databank), and the papyri left out for their dates (SB VI 9420, about 129 BCE, at the change

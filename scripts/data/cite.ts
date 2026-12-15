@@ -1762,6 +1762,14 @@ export const BOOKS = {
 		file: '.cache/books/hendy-doc4-1999.pdf',
 		offset: 14
 	},
+	'patmos-2-1980': {
+		citation:
+			'Nystazopoulou-Pelekidou, M. (ed.) (1980). Βυζαντινά έγγραφα της Μονής Πάτμου, Β΄: Δημοσίων λειτουργών. Athens: Εθνικόν Ίδρυμα Ερευνών',
+		url: 'https://helios.eie.gr/helios/handle/10442/7359',
+		// The EIE's scan with its text layer (the user's download); printed page = PDF page − 25.
+		file: '.cache/books/patmos-2-1980.pdf',
+		offset: 25
+	},
 	'morrisson-cheynet-2002': {
 		citation:
 			'Morrisson, C., & Cheynet, J.-C. (2002). Prices and wages in the Byzantine world. In A. E. Laiou (Ed.), The economic history of Byzantium (Vol. 2, pp. 815–878). Dumbarton Oaks',

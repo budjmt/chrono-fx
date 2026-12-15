@@ -3695,6 +3695,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				frankfurtWheat(),
 				byzantineWheat(),
 				...byzantineDatedWheat(),
+				miletosWheat(),
 				...hyperpyronWheat(),
 				...(await clarkWheat()),
 				...(await englishWheat())
@@ -7093,6 +7094,30 @@ const BYZANTINE_DATED_WHEAT: [[Year, Year], number, string, Citation[]][] = [
 		]
 	]
 ];
+/**
+ * Miletos, 1073: in the record of a handover of estates near Miletos (Patmos documents, vol. B,
+ * no. 50, line 318), the curator's yearly allowance is paid as 1 nomisma "instead of 12 modioi of
+ * wheat". The editor's note 51: the current price was somewhat lower, probably 13–15 modioi to the
+ * nomisma, the price in the province where it was grown; in Constantinople it was surely higher.
+ * Morrisson and Cheynet's Table 5 has it as 1⁄12 nomisma a modios. D: a commutation, provincial.
+ */
+const MILETOS_WHEAT_CITES = [
+	book('patmos-2-1980', 6, 'αντί σίτου 12 μοδίων, νόμισμα 1'),
+	book('patmos-2-1980', 34, 'ένώ είς τήν Κωνσταντινούπολιν θά ήτο ασφαλώς μεγαλύτερα'),
+	book('morrisson-cheynet-2002', 823, '12 modioi, 1 nomisma'),
+	BYZANTINE_WHEAT_CITES[1]!
+];
+const miletosWheat = (): AncientAnchor => ({
+	...byzantine(
+		[1073, 1073],
+		(12 * MODIOS_LITRES) / 100,
+		'D',
+		`Wheat near Miletos, 1073: a curator’s allowance of 12 modioi of wheat paid as 1 nomisma, ${((12 * MODIOS_LITRES) / 100).toFixed(2)} hectolitres at ${MODIOS_LITRES} litres a modios; the editor puts the local price at 13–15 modioi, and Constantinople’s higher. A commutation, not a sale, in the provinces, in the debased nomisma of the 1070s.`,
+		MILETOS_WHEAT_CITES
+	),
+	high: (15 * MODIOS_LITRES) / 100,
+	low: (12 * MODIOS_LITRES) / 100
+});
 const byzantineDatedWheat = (): AncientAnchor[] =>
 	BYZANTINE_DATED_WHEAT.map(([years, modioi, how, cites]) =>
 		byzantine(
@@ -7113,8 +7138,8 @@ const byzantineDatedWheat = (): AncientAnchor[] =>
  * hyperpyron (the authors' reading), 1⁄15 if electrum. Constantinople, about 1170: a trachy a
  * modios, ⅓ hyperpyron if electrum (the table's), 1 if the hyperpyron. Dyrrachion, 1227: the most
  * the Venetians could pay, ⅐ to ⅛ hyperpyron a modios, D, as Frankfurt's ceiling is. Not used
- * (R-050): 766/767 (60 modioi a nomisma, an exceptional low price) and Miletos 1073 (12 modioi,
- * pending its deed); crisis prices of the 1070s.
+ * (R-050): 766/767 (60 modioi a nomisma, an exceptional low price) and the crisis prices of the
+ * 1070s. Miletos 1073 is its own point (miletosWheat).
  */
 const HYPERPYRON_WHEAT_CITES = {
 	1161: [
@@ -9447,6 +9472,7 @@ export const ANCIENT_CITES = [
 		label: 'ANCIENT X-XWT 867–965 (Constantinople)',
 		cite
 	})),
+	...MILETOS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 1073 (Miletos)', cite })),
 	...Object.entries(HYPERPYRON_WHEAT_CITES).flatMap(([year, cites]) =>
 		cites.map((cite) => ({ label: `ANCIENT X-XWT ${year} (hyperpyron)`, cite }))
 	),
