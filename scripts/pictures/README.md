@@ -241,7 +241,9 @@ account, shows Ottoman coins of Selim III and Mahmud II. Rejected: the Classical
 Group's and Schulman's photographs (dealers), files whose names carry what look like a
 catalogue site's numbers, and a Danish 2 marks with a "©AD" mark. Not found: Majorcan coins of the
 1600s and 1700s, a Catalan coin of the 1500s, a Milanese coin of the 1200s, and a Viennese coin
-of the 1400s.
+of the 1400s. The Flemish pound has groats and double groats of the counts of Flanders from Louis of
+Nevers (1322–1346) to Charles the Bold (1467–1477), from the BnF, the Portable Antiquities Scheme and a
+Flickr photographer; Numisantica's photographs (a dealer) were not used.
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:

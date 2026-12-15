@@ -6287,6 +6287,38 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: 'Ottoman silver coin of Selim III, 1789–1807 (Kars Museum)'
 		}
+	],
+	'X-BEG': [
+		{
+			file: 'Double patard of Charles the Bold, Duke of Burgundy and Count of Flanders (1467-1477). (FindID 237020).jpg',
+			shape: 'coin',
+			alt: 'Silver double patard of Charles the Bold as Count of Flanders, 1467–1477 (Portable Antiquities Scheme)'
+		},
+		{
+			file: 'Monnaie - Pays-Bas, Flandre, Philippe III le Bon, 2 gros - btv1b113414052 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver double groat of Philip the Good, Flanders, 1419–1467'
+		},
+		{
+			file: 'Monnaie - Pays-Bas, Flandre, Jean Ier sans Peur, 2 gros - btv1b113414018 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver double groat of John the Fearless, Flanders, 1404–1419'
+		},
+		{
+			file: 'Monnaie - Pays-Bas, Flandre, Philippe II le Hardi, gros - btv1b11341369z (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver groat of Philip the Bold, Flanders, 1384–1404'
+		},
+		{
+			file: 'Double gros Botdraeger Louis II comte de Flandre (25053169292).jpg',
+			shape: 'coin',
+			alt: 'Silver double groat (botdrager) of Louis of Male, 1366–1384'
+		},
+		{
+			file: 'Monnaie - Pays-Bas méridionaux, Flandre, Louis Ier, Gros "au lion" - btv1b11354955c (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver groat with the lion of Louis of Nevers, Count of Flanders, 1322–1346'
+		}
 	]
 };
 
