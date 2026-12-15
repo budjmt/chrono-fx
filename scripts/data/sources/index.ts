@@ -1179,6 +1179,24 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'rathbone-vonreden-2015': {
+		id: 'rathbone-vonreden-2015',
+		name: 'Rathbone and von Reden, Mediterranean grain prices in classical antiquity (2015): wheat in Ptolemaic Egypt, 158–99 BCE',
+		url: 'https://www.taylorfrancis.com/chapters/edit/10.4324/978131585237-10/mediterranean-grain-prices-classical-antiquity-dominic-rathbone-sitta-von-reden',
+		license:
+			'© Routledge; read from a copy in the user’s cache. Figures cited as facts, with short quotes',
+		ref: {
+			type: 'chapter',
+			author: 'Rathbone, D.; von Reden, S.',
+			date: '2015',
+			title: 'Mediterranean grain prices in classical antiquity',
+			detail:
+				'In R. J. van der Spek, B. van Leeuwen & J. L. van Zanden (eds.), A History of Market Performance, ch. 8, pp. 149–235; Table A8.6 nos. 18–26, Table 8.1',
+			publisher: 'Routledge',
+			url: 'https://www.taylorfrancis.com/chapters/edit/10.4324/978131585237-10/mediterranean-grain-prices-classical-antiquity-dominic-rathbone-sitta-von-reden',
+			retrieved: '2026-12-14'
+		}
+	},
 	'reger-1994': {
 		id: 'reger-1994',
 		name: 'Reger, Regionalism and Change in the Economy of Independent Delos (1994): wheat prices on Delos, 282–169 BCE',

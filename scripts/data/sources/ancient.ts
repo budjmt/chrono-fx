@@ -20,7 +20,7 @@ import {
 	venetianLiraSilver
 } from './allen-unger.js';
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, doc, read, wiki, type Citation, type DocId } from '../cite.js';
+import { book, bookText, citeText, doc, read, wiki, type Citation, type DocId } from '../cite.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
 import { clioPoundFx } from './index.js';
@@ -3584,6 +3584,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				athensWheat(),
 				demosthenesWheat(),
 				...delosWheat(),
+				...ptolemaicWheat(),
 				verresWheat(),
 				harperEarlyWheat(),
 				...(await harperWheat()),
@@ -4903,12 +4904,26 @@ const DELOS_WHEAT_CITES = [
 ];
 /** Sosin (Hermes 2002, not read) would halve Reger's prices, as Bransbourg reports. */
 const SOSIN_CITES = [
+	book(
+		'sosin-2002',
+		140,
+		'The fact is that we do not know what amounts those 10, or 11, drachmas purchased.'
+	),
+	book(
+		'sosin-2002',
+		142,
+		'wheat in the Hellenistic Aegean may have sold normally for roughly 5-7 drachmas per medimnos, not 10.'
+	),
+	bookText(
+		'rathbone-vonreden-2015',
+		'On the positive side, there is no reason to doubt that the prices recorded were market prices.'
+	),
 	doc(
 		'bransbourg-2012',
 		'has been carefully challenged by Joshua Sosin, who concluded that a range of 4 to 7 drachmas per medimnos was certainly proper, hence dividing Gary Reger’s prices by a factor of nearly two'
 	)
 ];
-const SOSIN_NOTE = `Reger’s prices are disputed: Sosin argued for 4 to 7 drachmas a medimnos, about half Reger’s, as Bransbourg reports (Sosin’s article not read), so these are rated D, and the second-century ranges reach down to half. ${SOSIN_CITES.map(citeText).join(' ')}`;
+const SOSIN_NOTE = `Reger’s prices are disputed: Sosin argued that the second-century entries record sums spent, not prices a medimnos, and that wheat normally sold for 4 to 7 drachmas, about half Reger’s; von Reden (2015) keeps Reger’s figures as market prices. So these are rated D, and the second-century ranges reach down to half. ${SOSIN_CITES.map(citeText).join(' ')}`;
 const DELOS_282 = [7, 6.5, 6, 4.5, 6.833, 7, 10];
 const DELOS_LATER: [number, number, string][] = [
 	[-189, 10, 'ID 401.22'],
@@ -4968,6 +4983,56 @@ const demosthenesWheat = (): AncientAnchor => ({
 	note: `Wheat in Athens, about 340–330 BCE: the normal price of 5 drachmas a medimnos, in a speech of Demosthenes, which sets a dearth at 16 drachmas before Alexander took Thebes (335 BCE); ${(MEDIMNOS_LITRES / 5).toFixed(1)} litres a drachma at 51.84 litres a medimnos (derived). ${DEMOSTHENES_WHEAT_CITES.map(citeText).join(' ')}`,
 	hub: 'X-XAR'
 });
+/**
+ * Wheat in Ptolemaic Egypt, 158–99 BCE: von Reden's 'market' prices (Rathbone and von Reden 2015,
+ * Table A8.6, nos. 18–22 and 24–26), in grams of silver a hectolitre as she converts them from
+ * bronze drachmas an artaba by her model of the bronze tariff (1:300, 1:400 or 1:600 after 130 BCE)
+ * at 3.56 g a drachma and about 40 litres an artaba. The table is an image in the e-book, read by
+ * eye. Nos. 23 (?100), 27 (97 or 64) and 28 (94 or 61) are left out for their uncertain dates.
+ * D: a model-dependent conversion, from the chōra, and not all of them market sales.
+ */
+const PTOLEMAIC_WHEAT_CITES = [
+	bookText(
+		'rathbone-vonreden-2015',
+		'To translate the Egyptian price levels from different periods into grams of silver, we have used the model set out in Table 8.1.'
+	),
+	bookText(
+		'rathbone-vonreden-2015',
+		'Thus we have evidence for silver drachmas being reckoned at 300, 400 and 600 dr. bronze.'
+	),
+	bookText(
+		'rathbone-vonreden-2015',
+		'The entries of Table A8.6 come closest to market prices, but not all figures represent prices paid for grain in a market.'
+	),
+	read(
+		'Rathbone & von Reden (2015), Table A8.6, ‘Market’ prices of wheat in Egypt, 330–30 BC, nos. 18–26 (an image in the e-book, read by eye)',
+		'https://www.taylorfrancis.com/chapters/edit/10.4324/978131585237-10/mediterranean-grain-prices-classical-antiquity-dominic-rathbone-sitta-von-reden',
+		'158 | 400 dr. | 1 dr. 5 ob. | 16.3 … 131 | 400 dr. | 1 dr. 5 ob. | 16.3 … 118 (Mar.) | 1,200 dr. | 2 dr. | 17.8 … 112 (Mar.) | 1,200 dr. | 2 dr. | 17.8 … 111 | 1,560 dr. | 2 dr. 4 ob. | 23.7 … 99 | 1,580 dr. | 2 dr. 5 ob. | 25.2 … 99 | 1,500 dr. | 2 dr. 3 ob. | 22.3 … 99 | 1,589 dr. | 2 dr. 5 ob. | 25.2'
+	)
+];
+/** [year BCE, grams of silver a hectolitre, papyrus] from Table A8.6. */
+const PTOLEMAIC_WHEAT: [number, number[], string][] = [
+	[158, [16.3], 'SB V 7617.98'],
+	[131, [16.3], 'SB VI 9420.6, a sale with deferred delivery'],
+	[118, [17.8], 'P. Grenf. I 22.11, bought by a local tax office'],
+	[112, [17.8], 'P. Tebt. I 112.13, bought by a local tax office'],
+	[111, [23.7], 'Botti, Test. Dem. 4, Thebes'],
+	[99, [25.2, 22.3, 25.2], 'P. Tebt. I 117']
+];
+const ptolemaicWheat = (): AncientAnchor[] =>
+	PTOLEMAIC_WHEAT.map(([bce, grams, ref]) => {
+		const sorted = [...grams].sort((a, b) => a - b);
+		const median = sorted[Math.floor(sorted.length / 2)]!;
+		return {
+			year: 1 - bce,
+			span: 0,
+			value: perOunce(median),
+			...(grams.length > 1 ? { low: perOunce(sorted.at(-1)!), high: perOunce(sorted[0]!) } : {}),
+			tier: 'D' as const,
+			source: 'rathbone-vonreden-2015',
+			note: `Wheat in Egypt, ${bce} BCE: ${median} g of silver a hectolitre${grams.length > 1 ? `, the median of ${grams.length} payments (${sorted[0]}–${sorted.at(-1)} g)` : ''} (${ref}), as von Reden converts the price from bronze drachmas an artaba by her model of the Ptolemaic bronze tariff. ${PTOLEMAIC_WHEAT_CITES.map(citeText).join(' ')}`
+		};
+	});
 const ATHENS_WAGE_CITES = [
 	wiki(
 		'Ancient drachma',
@@ -8966,6 +9031,7 @@ export const ANCIENT_CITES = [
 		label: 'ANCIENT X-XWT about 335 BCE (Athens)',
 		cite
 	})),
+	...PTOLEMAIC_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 158–99 BCE (Egypt)', cite })),
 	...SHEKEL_FROM_CITES.map((cite) => ({ label: 'ANCIENT X-XBS from 2600 BCE (Fara)', cite })),
 	...UR3_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2100–2004 BCE (Ur III)', cite })),
 	...ESHNUNNA_WAGE_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 2003–1850 BCE (Eshnunna)', cite })),

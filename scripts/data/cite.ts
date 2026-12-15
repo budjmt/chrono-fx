@@ -1399,6 +1399,20 @@ export const BOOKS = {
 		file: '.cache/books/englund-2012.pdf',
 		offset: -426
 	},
+	'rathbone-vonreden-2015': {
+		citation:
+			'Rathbone, D. & von Reden, S. (2015). Mediterranean grain prices in classical antiquity. In R. J. van der Spek, B. van Leeuwen & J. L. van Zanden (eds.), A History of Market Performance: From Ancient Babylonia to the Modern World (Routledge), ch. 8, pp. 149–235',
+		url: 'https://www.taylorfrancis.com/chapters/edit/10.4324/978131585237-10/mediterranean-grain-prices-classical-antiquity-dominic-rathbone-sitta-von-reden',
+		// The chapter's text from the e-book (the user's copy), set as a PDF for checking; its
+		// tables are images there, transcribed by eye and cited unchecked.
+		file: '.cache/books/rathbone-vonreden-2015-ch8.pdf'
+	},
+	'sosin-2002': {
+		citation: 'Sosin, J. D. (2002). Grain for Andros. Hermes 130(2), 131–145',
+		url: 'https://dukespace.lib.duke.edu/server/api/core/bitstreams/9ffa0a3d-2706-4289-918c-167ad903cd04/content',
+		// Duke's repository copy: two printed pages to each PDF page, so no offset.
+		file: '.cache/books/sosin-2002.pdf'
+	},
 	'ross-2023': {
 		citation:
 			'Ross, J. & Bettenay, L. (2023). Gold and silver: relative values in the ancient past. Cambridge Archaeological Journal 34(3), 403–420 (CC BY 4.0)',
@@ -1716,6 +1730,14 @@ export const book = (id: BookId, page: number, quote: string | string[]): Citati
 	quote,
 	book: id,
 	page
+});
+
+/** A passage in a book in BOOKS that has no printed pages to cite (an e-book), found anywhere in it. */
+export const bookText = (id: BookId, quote: string | string[]): Citation => ({
+	citation: BOOKS[id].citation,
+	url: BOOKS[id].url,
+	quote,
+	book: id
 });
 
 export const wiki = (article: string, quote: string | string[]): Citation => ({

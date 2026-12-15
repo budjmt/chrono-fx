@@ -2534,6 +2534,21 @@ describe('golden: wheat on Delos, 282–169 BCE, from Reger (R-088)', () => {
 	});
 });
 
+describe('golden: wheat in Ptolemaic Egypt, 158–99 BCE, from von Reden (R-088)', () => {
+	it('prices silver from Table A8.6, D, joined between the years (E)', () => {
+		// 158 BCE (-157): 16.3 g of silver a hectolitre.
+		const r = run(1, 'XAG', -157, 'X-XWT', -157, 'cti');
+		near(amount(r), 31.1034768 / 16.3, 1e-4);
+		expect(r).toMatchObject({ tier: 'D' });
+		// 99 BCE (-98): the median of 25.2, 22.3 and 25.2.
+		near(amount(run(1, 'XAG', -98, 'X-XWT', -98, 'cti')), 31.1034768 / 25.2, 1e-4);
+		expect(run(1, 'XAG', -140, 'X-XWT', -140, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		// Not across Delos's 169 BCE (Athenian drachmas) or after 99 BCE to Cicero's 72 BCE (denarii).
+		expect(run(1, 'XAG', -163, 'X-XWT', -163, 'cti').ok).toBe(false);
+		expect(run(1, 'XAG', -85, 'X-XWT', -85, 'cti').ok).toBe(false);
+	});
+});
+
 describe('golden: wheat in Egypt, 1–24 CE (M5)', () => {
 	it('carries Harper’s 8.1 drachmai an artaba back to the first quarter-century (D)', () => {
 		// 8.1 / 4 × 3.36 g over 0.388 hl: 17.5 g of silver a hectolitre (Harper pp. 814–815).

@@ -1427,6 +1427,18 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Wheat in Ptolemaic Egypt, 158–99 BCE (2026-12-14, R-088):** D. Rathbone and S. von Reden, "Mediterranean grain
+  prices in classical antiquity", ch. 8 of van der Spek, van Leeuwen and van Zanden (eds.), _A History of Market
+  Performance_ (Routledge, 2015), read from an e-book in the user's cache. Its text was set as a PDF for the
+  citation checker (`.cache/books/rathbone-vonreden-2015-ch8.pdf`, no page numbers, quotes found anywhere: the new
+  `bookText` citation). Its appendix tables are images; Table A8.6 ("'Market' prices of wheat in Egypt, 330–30 BC")
+  was read by eye, nos. 18–22 and 24–26: 158 BCE 16.3 g of silver a hectolitre, 131 BCE 16.3, 118 BCE 17.8, 112 BCE
+  17.8, 111 BCE 23.7 (Thebes), 99 BCE 25.2, 22.3 and 25.2 (median 25.2). Von Reden converts bronze prices by her
+  model of the Ptolemaic tariff (Table 8.1; after 130 BCE 1:300, 1:400 or 1:600) at 3.56 g a drachma and about 40
+  litres an artaba; "not all figures represent prices paid for grain in a market". D, joined between them (E).
+  Nos. 23, 27 and 28 left out for uncertain dates. The same chapter's Delos table (A8.4) gives Reger's 10–11
+  drachmas for 190–169 BCE as prices a medimnos, against Sosin, whose article was then read from Duke's repository
+  copy (`.cache/books/sosin-2002.pdf`): "we do not know what amounts those 10, or 11, drachmas purchased".
 - **Wheat in Athens, about 335 BCE (2026-12-14, R-088):** Demosthenes, _Against Phormio_ 39, in A. T. Murray's
   translation (1936) as the Perseus Digital Library gives it (CC BY-SA, canonical-greekLit): "when grain earlier
   advanced in price and reached sixteen drachmae, we imported more than ten thousand medimni of wheat, and measured it

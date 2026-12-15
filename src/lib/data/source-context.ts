@@ -757,6 +757,12 @@ export const CONTEXT: Record<
 		context:
 			'Wheat in Athens, about 340–330 BCE: “the normal price of five drachmae a medimnus”, as a speech of Demosthenes calls it, against sixteen in a dearth. About 10 litres a drachma. From a lawcourt speech, and dated only roughly, so rated D.'
 	},
+	'rathbone-vonreden-2015': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Wheat in Ptolemaic Egypt, 158–99 BCE: payments for wheat in the papyri, which von Reden converts from bronze drachmas an artaba into grams of silver a hectolitre by her model of the Ptolemaic bronze tariff, about 16 to 25 g. The conversion rests on that model, the prices come from the countryside, and not all are market sales, so rated D.'
+	},
 	'reger-1994': {
 		group: 'fx',
 		tier: 'D',
