@@ -6512,6 +6512,34 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			alt: 'Ayyubid silver dirham, Syria, later 1100s (Los Angeles County Museum of Art)'
 		}
+	],
+	'X-INV': [
+		{
+			file: 'Silver Coin, Gurjara pratihara period, 8th-11th Century, National Museum Delhi.jpg',
+			shape: 'coin',
+			alt: 'Silver coin of the Gurjara-Pratihara period, 700s–1000s (National Museum, New Delhi)'
+		}
+	],
+	'X-AFS': [
+		{
+			file: 'Bull & Horseman 2.jpg',
+			shape: 'coin',
+			alt: 'Silver jital of the Kabul Shahis with a bull and a horseman, in the name of Samanta Deva, 850–1000'
+		}
+	],
+	'X-IND': [
+		{
+			file: 'Prithviraj III Jital.jpg',
+			shape: 'coin',
+			alt: 'Billon jital of Prithviraj III Chauhan with a bull and a horseman, 1179–1192'
+		}
+	],
+	'X-INC': [
+		{
+			file: 'Silver drachm (gadhaiya paisa) coin in Indo-Sasanian style bust right, sun and moon above, stylized fire altar, sun (consisting of rosette of dots) above left, crescent moon above right, photographed from a personal collection.jpg',
+			shape: 'coin',
+			alt: 'Silver gadhaiya paisa in the Indo-Sasanian style, 1100s'
+		}
 	]
 };
 

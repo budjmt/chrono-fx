@@ -254,7 +254,12 @@ Ayyubid and Mamluk dinar have the British Museum's, LACMA's, the David Collectio
 American Numismatic Society's coins and photographers' own; the Classical Numismatic Group's (a
 dealer) and zeno.ru's (a collectors' site), which include every Ayyubid gold dinar on Commons, were
 not used, so the Ayyubid 1100s show a silver dirham. Not found: an Abbasid dinar of the 1000s or
-1100s, and an Abbasid dirham after 1000.
+1100s, and an Abbasid dirham after 1000. The North Indian coinages have a Gurjara-Pratihara silver coin (National
+Museum, New Delhi), a Kabul Shahi bull-and-horseman jital, Prithviraj III's jital and a gadhaiya
+paisa; the Coins of India site's and CNG's photographs were not used. Not found: a picture for the
+West Indies pounds of account (Barbados, Jamaica, Antigua, St Christopher, Nevis, Grenada, Bermuda)
+from their years (Bermuda's hogge money is of about 1616, its penny of 1793), and one of cowries as
+money on the Guinea coast (Commons's photographs show them in today's rites or mixed displays).
 
 The European Currency Unit (1979–1998) had no notes or circulating coins. Its gallery shows the
 pieces made in it, each captioned with what it is:
