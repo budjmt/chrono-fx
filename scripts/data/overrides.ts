@@ -674,6 +674,9 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-USV': ['US'], // the Colony of Virginia
 	'X-ATP': ['AT'], // Vienna and the Habsburg lands
 	'X-DKM': ['DK', 'NO'], // Denmark–Norway
+	'X-DEA': ['DE'], // R-024: Cologne
+	'X-ESN': ['ES'], // R-024: Navarre
+	'X-ITP': ['IT'], // R-024: Pisa
 	'X-ROW': ['RO'], // Wallachia
 	'X-BEB': ['BE', 'NL'], // the Duchy of Brabant
 	'X-SED': ['SE', 'FI'], // Sweden–Finland

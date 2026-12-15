@@ -1712,6 +1712,14 @@ export const BOOKS = {
 		// The scan's text splits the figure; p. 39 prints "1100".
 		fixes: [['at  11 00,', 'at  1100,']]
 	},
+	// Open access (CC BY 4.0) on SSOAR: Metz's summary of his 1990 book on the Lower Rhine's money.
+	'metz-1991': {
+		citation:
+			'Metz, R. (1991). Coins, Moneys of Account and Price Movements: The Lower Rhine Region in a European Context, 1350–1800. Historical Social Research 16 (1), 60–82',
+		url: 'https://doi.org/10.12759/hsr.16.1991.1.60-82',
+		file: '.cache/books/metz-1991.pdf',
+		offset: -58
+	},
 	'chalmers-1893': {
 		citation: 'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO',
 		url: 'https://archive.org/details/historyofcurrenc00chaluoft',

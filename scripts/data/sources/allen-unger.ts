@@ -9,7 +9,7 @@
  * against Wikipedia's figures for the sterling penny of 1158 and the pound of 1601.
  */
 import type { Tier, Year } from '../../../src/lib/domain/types.js';
-import { citeText, read, wiki } from '../cite.js';
+import { book, citeText, read, wiki } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 import { cached } from './fetch.js';
@@ -101,6 +101,28 @@ export async function poundSilver(): Promise<AncientSeries> {
 	});
 }
 
+/**
+ * Cologne's albus: Ebeling and Irsigler's own table (GESIS ZA8014, read from a copy in the user's
+ * cache) names the coin reforms behind its jumps and the Raderalbus from 1512; Metz checks its ends
+ * and the inflation of 1511–1560.
+ */
+export const ALBUS_CITES = [
+	read(
+		'Ebeling, D. and Irsigler, F. (1976). Getreideumsatz, Getreide- und Brotpreise in Köln 1368–1797, part 1, pp. xxxviii ff., as GESIS gives it (data file ZA8014, sheet “Geldwerte”)',
+		'https://search.gesis.org/research_data/ZA8014',
+		[
+			'Sprünge aufgrund von Münzreformen: 1494, Wert eventuell: 0,750; 1511, Wert eventuell : 0,520; 1566, Wert eventuell: 0,472.',
+			'1512: Raderalbus'
+		]
+	),
+	book('metz-1991', 66, [
+		'the silver fine weight equivalent of the accounting albus sank from 1.737 (= 100%) to 0.178 (= 10%) grammes'
+	]),
+	book('metz-1991', 66, [
+		'the periods 140Q-1452, 1452-1511 and 1511-1560 proved to be ones of extremely high inflation'
+	])
+];
+
 /** The guilder's silver: Wikipedia's 1434 gulden, the 1541 Karolusgulden and the 1680 gulden. */
 export const GUILDER_SILVER_CITES = [
 	wiki(
@@ -170,16 +192,23 @@ async function runsOf(o: {
 	tierOf: (year: Year) => Tier;
 	/** Where a year has two rows that disagree, the one whose Source Location contains this. */
 	prefer?: string;
+	/** Only rows in this metal: Cologne's albus and Navarre's penny have a gold series as well. */
+	metal?: 'Silver' | 'Gold';
+	/** For a year listed twice, the value to keep (the other being the source's alternative). */
+	keep?: Partial<Record<Year, number>>;
 }): Promise<Run[]> {
 	const text = (await cached('allen-unger-currencies.tab', ALLEN_UNGER_URL)).toString('latin1');
 	const years = parseCsv(text)
-		.filter((r) => r.Geography === o.geography && r.Name === o.name)
+		.filter(
+			(r) => r.Geography === o.geography && r.Name === o.name && (!o.metal || r.Metal === o.metal)
+		)
 		.map((r) => ({
 			year: Number(r.Year),
 			grams: Number(r.Factor),
 			preferred: !!o.prefer && (r['Source Location'] ?? '').includes(o.prefer)
 		}))
 		.filter((r) => r.year >= o.from && r.year <= o.until && r.grams > 0)
+		.filter((r) => o.keep?.[r.year] === undefined || Math.abs(r.grams - o.keep[r.year]!) < 1e-9)
 		// The preferred copy first within a year, so it is the one kept.
 		.sort((a, b) => a.year - b.year || Number(b.preferred) - Number(a.preferred))
 		// Genoa's series lists each year twice, from two copies of Abad's file: keep one. Where the
@@ -529,6 +558,10 @@ const EUROPEAN_UNITS: {
 	prefer?: string;
 	/** The metal the series is in: silver unless given. */
 	hub?: 'XAG' | 'XAU';
+	/** C unless given. */
+	tier?: Tier;
+	/** Years listed twice: the value to keep. */
+	keep?: Partial<Record<Year, number>>;
 	describe: (grams: number, years: string) => string;
 }[] = [
 	{
@@ -620,6 +653,43 @@ const EUROPEAN_UNITS: {
 			`The Genoese lira held ${g.toFixed(2)} g of silver, ${y}: Malanima’s Genoa series (Allen–Unger, Global Commodity Prices, “Genoese Lira”). Wikipedia gives 4.19 g in 1746.`
 	},
 	{
+		// R-024, 2026-12-15, by the user's decision: Cologne's albus of account, 1386–1777, where
+		// Ebeling and Irsigler's table ends (Allen–Unger repeats 1777's value to 1797). Its jumps in
+		// 1494, 1511 and 1566 are coin reforms; from 1512 the albus of account is the Raderalbus.
+		// Allen–Unger lists 1511 and 1566 twice: the source's value and its alternative. Its equal
+		// yearly steps suggest values interpolated between benchmarks: D.
+		id: 'X-DEA',
+		geography: 'Cologne',
+		name: 'Cologne Albus',
+		ranges: [[1386, 1777]],
+		factor: 1,
+		tier: 'D',
+		keep: { 1511: 1.032, 1566: 0.499 },
+		describe: (g, y) =>
+			`Cologne’s albus of account held ${g.toFixed(3)} g of silver, ${y}: Ebeling and Irsigler (1976), as Allen–Unger give it (Global Commodity Prices, “Cologne Albus”). Rated D: it moves by equal steps for years at a time, which suggests values interpolated between benchmarks. Its jumps in 1494, 1511 and 1566 are coin reforms; the source gives 0.750 g, 0.520 g and 0.472 g as possible values for those years. From 1512 the albus of account is the heavier Raderalbus, which then lost half its silver by 1565, as Metz’s high inflation of 1511–1560 has it. Metz gives 1.737 g in 1399 and 0.178 g in 1784. ${ALBUS_CITES.map(citeText).join(' ')}`
+	},
+	{
+		// R-024, 2026-12-15: the kingdom of Navarre's penny (dinero), from Hamilton.
+		id: 'X-ESN',
+		geography: 'Navarre',
+		name: 'Navarrese penny',
+		ranges: [[1351, 1451]],
+		factor: 1,
+		describe: (g, y) =>
+			`Navarre’s penny (dinero) held ${g.toFixed(4)} g of silver, ${y}: Hamilton, American Treasure and the Price Revolution in Spain, 1501–1650 (1965 edition), Table B, p. 318, and Table 10, p. 131, as Allen–Unger give it (Global Commodity Prices, “Navarrese penny”).`
+	},
+	{
+		// R-024, 2026-12-15: Pisa's lira until Florence took the city in 1406. Malanima gives it by
+		// period, in steps, where Florence's moves year by year.
+		id: 'X-ITP',
+		geography: 'Pisa',
+		name: 'Pisa Lira',
+		ranges: [[1252, 1406]],
+		factor: 1,
+		describe: (g, y) =>
+			`Pisa’s lira held ${g.toFixed(2)} g of silver, ${y}: Malanima, L’economia italiana (2002), Table A.45–6, p. 409 (Allen–Unger, Global Commodity Prices, “Pisa Lira”). Malanima gives it by period, so a step may be dated only roughly.`
+	},
+	{
 		id: 'X-ITM',
 		geography: 'Milan',
 		name: 'Milano Lire',
@@ -667,10 +737,12 @@ export async function europeanUnits(): Promise<AncientSeries[]> {
 						from,
 						until,
 						tierOf: () => 'C',
-						prefer: u.prefer
+						prefer: u.prefer,
+						metal: u.hub === 'XAU' ? 'Gold' : 'Silver',
+						keep: u.keep
 					});
 					return anchorsOfRuns(runs, {
-						tierOf: () => 'C',
+						tierOf: () => u.tier ?? 'C',
 						value: (run) => TROY_OUNCE / (run.grams * u.factor),
 						describe: (run) => u.describe(run.grams * u.factor, span(run)),
 						source: 'allen-unger-europe'

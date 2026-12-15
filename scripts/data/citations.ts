@@ -23,6 +23,7 @@ import {
 	UNIT_RESTATEMENTS
 } from './curation.js';
 import {
+	ALBUS_CITES,
 	FLORENTINE_LIRA_CITES,
 	FLORIN_GOLD_CITE,
 	GUILDER_SILVER_CITES,
@@ -142,6 +143,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		})),
 		...POUND_SILVER_CITES.map((cite, i) => ({ label: `ALLEN-UNGER pound ${i}`, cite })),
 		...GUILDER_SILVER_CITES.map((cite, i) => ({ label: `ALLEN-UNGER guilder ${i}`, cite })),
+		...ALBUS_CITES.map((cite, i) => ({ label: `ALLEN-UNGER Cologne albus ${i}`, cite })),
 		...FLORENTINE_LIRA_CITES.map((cite, i) => ({
 			label: `ALLEN-UNGER Florentine lira ${i}`,
 			cite

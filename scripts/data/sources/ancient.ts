@@ -774,6 +774,57 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Pfennig'
 	},
 	{
+		id: 'X-ESN',
+		name: 'Navarrese penny',
+		aliases: ['dinero', 'Navarrese dinero', 'Navarre', 'Kingdom of Navarre', 'Pamplona'],
+		minorUnits: 0,
+		issuers: [],
+		region: 'europe',
+		// Hamilton's series as Allen–Unger gives it.
+		validFrom: 1351,
+		validTo: 1451,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Kingdom of Navarre'
+	},
+	{
+		id: 'X-ITP',
+		name: 'Pisan lira',
+		aliases: ['lira pisana', 'Pisa', 'Republic of Pisa', 'denaro pisano', 'Tuscany'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Malanima's series to 1406, when Florence took Pisa; the Florentine lira (X-XFL) after.
+		validFrom: 1252,
+		validTo: 1406,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Republic of Pisa'
+	},
+	{
+		id: 'X-DEA',
+		name: 'Cologne albus',
+		aliases: [
+			'albus',
+			'Weißpfennig',
+			'Weisspfennig',
+			'Rechenalbus',
+			'Cologne',
+			'Köln',
+			'Electorate of Cologne',
+			'Rhineland'
+		],
+		minorUnits: 0,
+		issuers: [],
+		region: 'europe',
+		// The albus of account, from Allen–Unger's series after Ebeling and Irsigler; the Raderalbus from 1512.
+		validFrom: 1386,
+		validTo: 1777,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Albus'
+	},
+	{
 		id: 'X-DKM',
 		name: 'Danish mark',
 		aliases: ['mark', 'skilling', 'Danish skilling', 'Denmark', 'Copenhagen', 'Denmark–Norway'],

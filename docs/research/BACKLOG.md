@@ -1459,6 +1459,20 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (Fragner's 1407–08 in the note), at Bacharach's 3.41 g (C), Qaytbay's 3.37 g for 1468–1496 (C) and at most that to
   1517 (D). Links for reading only: Fatimid dinar to the mithqal in 1171 at par, the mithqal to the ashrafi in 1425
   at 1.05 (Table II). Still open: the Mamluk dirham (no silver standard here).
+- 2026-12-15: from Allen–Unger: Navarre's penny (`X-ESN`, 1351–1451,
+  Hamilton; 0.29 g to 0.038 g) and Pisa's lira (`X-ITP`, 1252–1406, Malanima, given by period; to Florence's taking
+  of Pisa). Cologne's albus of account (`X-DEA`, 1386–1777, D), by the user's decision, from Allen–Unger's series after
+  Ebeling and Irsigler. Their own table (GESIS ZA8014, "Geldwerte", read from a copy in the user's cache) names coin
+  reforms behind the jumps of 1494, 1511 and 1566, with alternative values 0.750, 0.520 and 0.472 g (Allen–Unger lists
+  1511 and 1566 twice: the source's value and the alternative), and the Raderalbus as the albus of account from 1512.
+  The table ends in 1777; Allen–Unger repeats 0.157 g to 1797, so the currency ends in 1777. Metz (1991, Historical
+  Social Research, CC BY on SSOAR) checks it: 1.737 g in 1399, 0.178 g in 1784, and high inflation in 1511–1560. Rated
+  D for the equal yearly steps, which suggest interpolation between benchmarks. Rahlf (1996, CC BY on SSOAR) gives no
+  albus table. Also left out: Naples' carlino (a constant 3.34 g, source unknown), so the Neapolitan ducat before 1734
+  stays open; Kraków's "Krakow Gold" (the złoty of account read back to 1144, breaking in 1879); Frankfurt's gulden
+  (Elsas: 17.32 g from 1660 to 1799, against the Leipzig standard's 12.99 g of 1690 and the 9.74 g Frankfurt
+  adopted in 1754, so another unit), and with it Elsas's Pfund Heller until a second source checks it. Bavaria's,
+  Modena's and Rome's series need their units' relations sourced.
 - 2026-12-15: cowries, from Hogendorn and Johnson, The Shell Money of the Slave Trade (1986), read by the Chrome worker
   from the user's borrowed copy; two currencies by the user's decision. The Niger Bend (`X-MLC`, renamed, now to
   1900): Table 9.2's 20,000 to an ounce of gold from 1700 to 1820 and 25,000 in 1850, after Ibn Battuta's rate of

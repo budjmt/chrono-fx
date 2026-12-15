@@ -1989,6 +1989,24 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(silver('X-AFS', 800), 2.3, 1e-4);
 	});
 
+	it('values Navarre’s penny and Pisa’s lira by Allen–Unger’s silver (R-024)', () => {
+		const OZ = 31.1034768;
+		// Navarre's penny (Hamilton) and Pisa's lira (Malanima), by the same route.
+		const of = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;
+		near(of('X-ESN', 1351), 0.2884, 1e-2);
+		near(of('X-ESN', 1451), 0.03788, 1e-2);
+		near(of('X-ITP', 1300), 35, 1e-3);
+		near(of('X-ITP', 1350), 16.2, 1e-3);
+		expect(run(1, 'X-ITP', 1350, 'XAG', 1350, 'cti')).toMatchObject({ tier: 'C' });
+		// Cologne's albus of account (Allen–Unger after Ebeling and Irsigler), D: the Raderalbus
+		// from the reform of 1511, the source's value for the two years listed twice.
+		near(of('X-DEA', 1399), 1.743, 1e-3);
+		near(of('X-DEA', 1500), 0.65, 1e-3);
+		near(of('X-DEA', 1511), 1.032, 1e-3);
+		near(of('X-DEA', 1566), 0.499, 1e-3);
+		expect(run(1, 'X-DEA', 1400, 'XAG', 1400, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('values cowries in gold at the Niger Bend and on the Guinea coast (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (id: string, y: number) => amount(run(1, id, y, 'XAU', y, 'cti')) * OZ;
