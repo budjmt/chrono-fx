@@ -1479,6 +1479,12 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   catalogue (Latin America's colonial reales and pesos, the Tunisian and Moroccan rials, the Latvian ruble, the mohar,
   the East African florin, the 1947 North Korean won), and the currencies before 1800. Wikipedia's "Bahamian pound" has
   been rewritten since it was cached: the four quotes for `X-BSP` fail against the current article and need new ones.
+  Before 1800, four display-only links: the Roman solidus to the Merovingian solidus and to the Umayyad dinar (copies
+  of it), the Florentine florin to the Hungarian (1325), and sterling to the Gibraltar pound (1898). The rest of the
+  older roots are first currencies (the deben, the shekel, the daric, cowries, wampum, cacao) or have predecessors
+  that no source found so far ties by value: the Gupta dinar to the Kushan, the Umayyad dirham to the Sasanian drachm,
+  the Wallachian leu to the kuruş, the Swiss franc to the cantonal currencies, and the colonial pounds to sterling
+  (rated by exchange, not at par).
 - 2026-12-15: the Imperial ruble (`X-RUE`) now has values before its yearly rates (1839), by its silver: about 25–26 g
   in 1704–1710 (Spasskii 1962, p. 45, from the 2010 archived copy; Russian Wikipedia), C; 20.74 g by the standard of
   1718 (70 zolotnik fine, 14 rubles 40 kopecks to the 409.51 g pound, derived; English Wikipedia's 28.1 g at 72% is the

@@ -146,7 +146,17 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'The Egyptian pound (at the fixed rate of £P1 = £E0.975) and the British gold sovereign remained legal tender until 1 March 1928.'
 	],
 	['Surinamese guilder', 'The Surinamese guilder was initially at par with the Dutch guilder.'],
-	['Dominican peso', 'The peso oro was introduced in 1937 at par with the U.S.']
+	['Dominican peso', 'The peso oro was introduced in 1937 at par with the U.S.'],
+	[
+		'Solidus (coin)',
+		'the Franks continued to strike imitative solidi, with the portrait and title of the emperor in Constantinople.'
+	],
+	['Gold dinar', 'Arabic copies of solidi'],
+	[
+		'Hungarian forint',
+		'In Hungary, the florentinus (later forint), also a gold-based currency, was used from 1325 under Charles Robert'
+	],
+	['Gibraltar pound', 'In 1898, sterling coin was made sole legal tender']
 ];
 
 /** When the lineage citations were checked. */
@@ -2057,6 +2067,26 @@ export const LINEAGE: LineageLink[] = [
 	link('USD', 'DOP', '1947', 1, 'B', {
 		...WIKI('Dominican peso', '2026-12-15'),
 		note: 'The dollar “continued to be used alongside the peso oro until 1947”, where the catalogue starts the peso.'
+	}),
+	link('X-XRS', 'X-XMS', '0575', 1, 'C', {
+		...WIKI('Solidus (coin)', '2026-12-15'),
+		informational: true,
+		note: 'The Frankish solidus copied the Roman one. Each converts by its own gold, not through this link.'
+	}),
+	link('X-XRS', 'X-XUD', '0697', 1, 'C', {
+		...WIKI('Gold dinar', '2026-12-15'),
+		informational: true,
+		note: 'The dinar copied the solidus but weighed less (“20 carats (4.0 g) rather than the 24 carats of a recently minted solidus”). Each converts by its own gold, not through this link.'
+	}),
+	link('X-XFF', 'X-HUD', '1325', 1, 'B', {
+		...WIKI('Hungarian forint', '2026-12-15'),
+		informational: true,
+		note: 'Hungary’s florin copied Florence’s. Each converts by its own gold, not through this link.'
+	}),
+	link('GBP', 'GIP', '1898', 1, 'B', {
+		...WIKI('Gibraltar pound', '2026-12-15'),
+		informational: true,
+		note: 'Gibraltar’s pound “is pegged to – and exchangeable with – British pound sterling at par value”. Before 1898 the Spanish peseta circulated. The pound converts by its own value, not through this link.'
 	}),
 	// Older currencies (older-currencies.ts), checked against the articles on 2026-12-04.
 	...OLDER.flatMap((o) =>
