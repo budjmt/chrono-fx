@@ -86,6 +86,42 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// GOV.UK's page now (2019 on) and the Internet Archive's copies of it from 2014 (2005–2014) and
 	// January 2019 (2012–2019).
 	// Cripps, "The Structure of Prices in the Neo-Sumerian Economy (I)", CDLJ 2017:2 (CC BY 4.0).
+	'pipe-roll-26': {
+		citation:
+			'The Great Roll of the Pipe for the Twenty-third Year of the Reign of King Henry the Second, A.D. 1176–1177 (Pipe Roll Society, vol. 26, 1905; public domain), archive.org text',
+		url: 'https://archive.org/details/piperollsociety26pipeuoft',
+		text: 'https://archive.org/download/piperollsociety26pipeuoft/piperollsociety26pipeuoft_djvu.txt'
+	},
+	'pipe-roll-27': {
+		citation:
+			'The Great Roll of the Pipe for the Twenty-fourth Year of the Reign of King Henry the Second, A.D. 1177–1178 (Pipe Roll Society, vol. 27, 1906; public domain), archive.org text',
+		url: 'https://archive.org/details/piperollsociety27pipeuoft',
+		text: 'https://archive.org/download/piperollsociety27pipeuoft/piperollsociety27pipeuoft_djvu.txt'
+	},
+	'pipe-roll-28': {
+		citation:
+			'The Great Roll of the Pipe for the Twenty-fifth Year of the Reign of King Henry the Second, A.D. 1178–1179 (Pipe Roll Society, vol. 28, 1907; public domain), archive.org text',
+		url: 'https://archive.org/details/piperollsociety28pipeuoft',
+		text: 'https://archive.org/download/piperollsociety28pipeuoft/piperollsociety28pipeuoft_djvu.txt'
+	},
+	'pipe-roll-29': {
+		citation:
+			'The Great Roll of the Pipe for the Twenty-sixth Year of the Reign of King Henry the Second, A.D. 1179–1180 (Pipe Roll Society, vol. 29, 1908; public domain), archive.org text',
+		url: 'https://archive.org/details/piperollsociety29pipeuoft',
+		text: 'https://archive.org/download/piperollsociety29pipeuoft/piperollsociety29pipeuoft_djvu.txt'
+	},
+	'pipe-roll-30': {
+		citation:
+			'The Great Roll of the Pipe for the Twenty-seventh Year of the Reign of King Henry the Second, A.D. 1180–1181 (Pipe Roll Society, vol. 30, 1909; public domain), archive.org text',
+		url: 'https://archive.org/details/piperollsociety30pipeuoft',
+		text: 'https://archive.org/download/piperollsociety30pipeuoft/piperollsociety30pipeuoft_djvu.txt'
+	},
+	'pipe-roll-34': {
+		citation:
+			'The Great Roll of the Pipe for the Thirty-first Year of the Reign of King Henry the Second, A.D. 1184–1185 (Pipe Roll Society, vol. 34, 1913; public domain), archive.org text',
+		url: 'https://archive.org/details/piperollsociety34pipeuoft',
+		text: 'https://archive.org/download/piperollsociety34pipeuoft/piperollsociety34pipeuoft_djvu.txt'
+	},
 	'perrin-solon': {
 		citation:
 			'Plutarch, Solon 23.3, in Lives, vol. I, translated by B. Perrin (1914), Perseus Digital Library (CC BY-SA)',

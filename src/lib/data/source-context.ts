@@ -270,6 +270,12 @@ export const CONTEXT: Record<
 		context:
 			'Prices of wheat in Roman Egypt from papyri, 1–700 CE, in grams of silver a hectolitre (from Rathbone and von Reden’s tables), accompanying Harper’s “People, plagues, and prices in the Roman world” (Journal of Economic History, 2016). Grouped here by quarter-century; for 1–24 CE, before the sheet has a price, Harper’s average of 8.1 drachmai an artaba for the years to about 165 (rated D). Egypt stands for the empire. Its prices of gold in talents, 305–388 (from Bagnall’s Currency and Inflation), give the denarius after 301, when it was a unit of account: a talent of 6,000 drachmas is 1,500 denarii, and gold is taken at 12 to 14.4 times silver.'
 	},
+	'pipe-rolls-henry-ii': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Wheat in England, 1177–1185: what the Exchequer paid for wheat bought for the king, most of it sent to Ireland, by the seam, from the Pipe Rolls of Henry II. Each year is the median of its purchases. The seam is taken as a quarter of 8 bushels and the penny as 1.35 g of silver, as for Clark’s later English prices; both are assumptions, so D. England stands for Europe from 1177; the years to Clark’s 1208 are joined (E).'
+	},
 	'ashtor-1976': {
 		group: 'fx',
 		tier: 'E',

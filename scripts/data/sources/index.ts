@@ -693,6 +693,23 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-06'
 		}
 	},
+	'pipe-rolls-henry-ii': {
+		id: 'pipe-rolls-henry-ii',
+		name: 'The Great Rolls of the Pipe of Henry II, 1176–1185 (Pipe Roll Society): the Crown’s purchases of wheat',
+		url: 'https://archive.org/details/piperollsociety26pipeuoft',
+		license: 'Public domain (published 1905–1913)',
+		ref: {
+			type: 'book',
+			author: 'Pipe Roll Society',
+			date: '1905',
+			title:
+				'The Great Roll of the Pipe for the Twenty-third to Thirty-first Years of the Reign of King Henry the Second',
+			detail: 'Publications of the Pipe Roll Society, vols 26–30 and 34 (1905–1913)',
+			publisher: 'Pipe Roll Society',
+			url: 'https://archive.org/details/piperollsociety26pipeuoft',
+			retrieved: '2026-12-15'
+		}
+	},
 	'ashtor-1976': {
 		id: 'ashtor-1976',
 		name: 'Ashtor, A Social and Economic History of the Near East in the Middle Ages (1976): wheat prices in Egypt under the caliphs',

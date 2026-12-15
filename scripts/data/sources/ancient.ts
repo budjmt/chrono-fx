@@ -3756,6 +3756,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				...byzantineDatedWheat(),
 				miletosWheat(),
 				...hyperpyronWheat(),
+				...pipeRollWheat(),
 				...(await clarkWheat()),
 				...(await englishWheat())
 			]
@@ -7348,6 +7349,111 @@ function hyperpyronWheat(): AncientAnchor[] {
 	];
 }
 
+/**
+ * Wheat in England, 1177–1185, from the Pipe Rolls of Henry II (R-088, 2026-12-15): the Crown's
+ * purchases of wheat by the seam (summa), most of it sent to Ireland, with what was paid, from the
+ * Pipe Roll Society's editions (vols 26–34, 1905–1913, public domain; archive.org's text). Each
+ * roll's year ends at Michaelmas, so 1176–1177 is 1177. A year's point is the median price a seam
+ * of its purchases, the range their spread; purchases with bacon, oats or carriage in one sum are
+ * left out. The seam is taken as a quarter of 8 Winchester bushels, and the penny at Allen and
+ * Unger's 1.35 g of silver, as Clark's English prices are; both are assumptions for the 1170s, so D.
+ * England is wheat's region from 1177, after Byzantium's 1176 (one region per era).
+ */
+const PIPE_ROLL_WHEAT: [
+	year: Year,
+	vol: DocId,
+	buys: [pence: number, seams: number, quote: string][]
+][] = [
+	[
+		1177,
+		'pipe-roll-26',
+		[
+			[
+				29 * 240 + 19 * 12 + 1,
+				500,
+				'Et pro .d. summis frumenti quas rex dedit Philippo de Braiosa'
+			],
+			[18 * 240 + 8 * 12 + 4, 300, 'Et pro .ccc. summis frumenti quas rex dedit Roberto Poherio'],
+			[75 * 240, 1800, 'Et pro .m. et .dccc. summis frumenti in Hiberniam missis']
+		]
+	],
+	[
+		1178,
+		'pipe-roll-27',
+		[
+			[
+				13 * 240 + 18 * 12 + 8,
+				200,
+				'Et pro .cc. summis frumenti missis in Hyberniam quas Rex dedit Hugoni de Laci'
+			]
+		]
+	],
+	[
+		1179,
+		'pipe-roll-28',
+		[
+			[20 * 240, 200, 'Et pro .cc. summis frumenti missis Roberto Poherio'],
+			[10 * 240, 100, 'Et pro .c. summis frumenti missis Reimundo filio Willelmi'],
+			[
+				35 * 240,
+				300,
+				'Et pro .ccc. summis frumenti liberatis servientibus Hugonis de Laci ad opus familie Regis de Hybernia'
+			]
+		]
+	],
+	[
+		1180,
+		'pipe-roll-29',
+		[
+			[
+				10 * 240 + 10 * 12,
+				140,
+				'summas frumenti per breve regis ad seminandam terram regis de Merleberga appreciatas in veteri moneta'
+			],
+			[30 * 240, 200, 'Et pro .cc. summis frumenti missis Roberto Puher']
+		]
+	],
+	[
+		1181,
+		'pipe-roll-30',
+		[[30 * 12, 20, 'Et pro .xx. summis frumenti quas Rex dedit Alchero .xxx. s. per breve regis.']]
+	],
+	[
+		1185,
+		'pipe-roll-34',
+		[
+			[
+				45 * 12 + 4,
+				16,
+				'Et pro .xvj. summis frumenti ad seminandum .xlv. s. et .iiij. d. per idem breve.'
+			]
+		]
+	]
+];
+const PIPE_ROLL_PENNY_G = 1.3505868544600905;
+const PIPE_ROLL_SEAM_HL = (8 * BUSHEL_LITRES) / 100;
+const pipeRollCites = (): Citation[] =>
+	PIPE_ROLL_WHEAT.flatMap(([, vol, buys]) => buys.map(([, , q]) => doc(vol, q)));
+function pipeRollWheat(): AncientAnchor[] {
+	return PIPE_ROLL_WHEAT.map(([year, vol, buys]) => {
+		const perSeam = buys.map(([pence, seams]) => pence / seams).sort((a, b) => a - b);
+		const m = perSeam.length;
+		const median = m % 2 ? perSeam[(m - 1) / 2]! : (perSeam[m / 2 - 1]! + perSeam[m / 2]!) / 2;
+		const hlPerOunce = (pence: number) =>
+			TROY_OUNCE / ((pence * PIPE_ROLL_PENNY_G) / PIPE_ROLL_SEAM_HL);
+		return {
+			year,
+			span: 0,
+			value: hlPerOunce(median),
+			low: hlPerOunce(perSeam[m - 1]!),
+			high: hlPerOunce(perSeam[0]!),
+			tier: 'D' as Tier,
+			source: 'pipe-rolls-henry-ii',
+			note: `Wheat in England, the Exchequer year to Michaelmas ${year}: the Crown’s purchases in the Pipe Roll, ${perSeam.map((p) => p.toFixed(1)).join(', ')} pence a seam; the median, ${median.toFixed(1)} pence, is ${((median * PIPE_ROLL_PENNY_G) / PIPE_ROLL_SEAM_HL).toFixed(1)} g of silver a hectolitre, at a seam of 8 Winchester bushels and ${PIPE_ROLL_PENNY_G.toFixed(2)} g of silver a penny (derived). England’s prices stand for Europe’s. ${buys.map(([, , q]) => citeText(doc(vol, q))).join(' ')}`
+		};
+	});
+}
+
 const byzantineWage = (): AncientAnchor =>
 	byzantine(
 		[550, 1092],
@@ -9608,6 +9714,7 @@ export const ANCIENT_CITES = [
 		cite
 	})),
 	...MILETOS_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 1073 (Miletos)', cite })),
+	...pipeRollCites().map((cite) => ({ label: 'ANCIENT X-XWT 1177–1185 (Pipe Rolls)', cite })),
 	...[ASHTOR_1976_TABLE, ASHTOR_1976_IRDABB].map((cite) => ({
 		label: 'ANCIENT X-XWT 699–799 (Egypt, Ashtor)',
 		cite

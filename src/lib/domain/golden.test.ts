@@ -1233,8 +1233,9 @@ describe('golden: in wheat (M5)', () => {
 	it('has wheat between Byzantium’s 1073 and England’s 1208 through gold, not through silver', () => {
 		// 1170's wheat is in the hyperpyron (Morrisson–Cheynet, E), and silver reaches it through gold.
 		expect(run(1, 'XAG', 1170, 'X-XWT', 1170, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		// 1171–1207 is not joined: the next point, England's 1208, is in silver, not the hyperpyron.
-		expect(run(1, 'XAG', 1200, 'X-XWT', 1200, 'cti').ok).toBe(false);
+		// From 1177 England: the Pipe Rolls' purchases (D), joined to Clark's 1208 (E).
+		expect(run(1, 'XAG', 1179, 'X-XWT', 1179, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(1, 'XAG', 1200, 'X-XWT', 1200, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		// 1100 is joined in gold, but silver has no price in gold that year.
 		expect(run(1, 'XAG', 1100, 'X-XWT', 1100, 'cti').ok).toBe(false);
 		expect(run(1, 'XAU', 1100, 'X-XWT', 1100, 'cti')).toMatchObject({ ok: true, tier: 'E' });
@@ -2533,7 +2534,8 @@ describe('golden: wheat before Rogers, 1236–1259, from Clark (M5)', () => {
 		// facts): 0.37845 s. a bushel at Allen–Unger's 1.3506 g a penny, ×12 ×1.0706 ×100 / 35.239.
 		expect(run(1, 'XAG', 1235, 'X-XWT', 1235, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 		near(G_PER_HL(1235), ((0.3784544 * 1.3505869) / 35.239) * 12 * 1.0706 * 100, 5e-3);
-		expect(run(1, 'XAG', 1207, 'X-XWT', 1207, 'cti').ok).toBe(false);
+		// 1207 is joined back to the Pipe Rolls' 1185 (E).
+		expect(run(1, 'XAG', 1207, 'X-XWT', 1207, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('averages within a few per cent of Rogers’s first decade', () => {
@@ -2554,6 +2556,16 @@ describe('golden: wheat before Rogers, 1236–1259, from Clark (M5)', () => {
 		const hl = amount(run(1, 'GBP', 1250, 'X-XWT', 1250, 'cti'));
 		expect(hl).toBeGreaterThan(5);
 		expect(hl).toBeLessThan(30);
+	});
+});
+
+describe('golden: wheat in England from the Pipe Rolls, 1177–1185 (M5, R-088)', () => {
+	it('prices 1177 at the median of three purchases, 14.4 pence a seam (D)', () => {
+		// £29 19s 1d for 500 seams; a seam of 8 Winchester bushels, 1.3506 g of silver a penny.
+		const point = history.fx['X-XWT']!.anchors!.find((a) => a.year === 1177)!;
+		const gPerHl = 31.1034768 / point.value;
+		near(gPerHl, ((7189 / 500) * 1.3505869) / ((8 * 35.2391) / 100), 1e-2);
+		expect(point.tier).toBe('D');
 	});
 });
 
@@ -2600,9 +2612,11 @@ describe('golden: Byzantine wheat in the hyperpyron, 1170–1227 (M5)', () => {
 		expect(r.ok && r.tier).toBe('D');
 	});
 
-	it('is not joined across England’s points of 1208–1226, but is joined in gold over 1074–1169', () => {
-		// England's prices in silver fall between 1170 and 1227, so the two are not joined.
-		expect(run(1, 'X-XBH', 1200, 'X-XWT', 1200, 'cti').ok).toBe(false);
+	it('is not joined across England’s points of 1177–1226, but is joined in gold over 1074–1169', () => {
+		// England's prices in silver fall between 1176 and 1227, so those two are not joined; 1200
+		// is England's (through the hyperpyron's gold and silver), not Byzantium's.
+		const hpts = history.fx['X-XWT']!.anchors!.filter((a) => a.year > 1176 && a.year < 1227);
+		expect(hpts.every((a) => a.hub === undefined || a.hub === 'XAG')).toBe(true);
 		// Miletos's nomisma of 1073 and the hyperpyron's 1170, both in gold (R-088).
 		const mid = run(1, 'X-XBH', 1150, 'X-XWT', 1150, 'cti');
 		expect(mid).toMatchObject({ ok: true, tier: 'E' });

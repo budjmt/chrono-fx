@@ -1427,6 +1427,19 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Wheat in England, 1177–1185, from the Pipe Rolls (2026-12-15, R-088):** D. The Pipe Roll Society's editions of
+  Henry II's rolls (vols 26–30 and 34, 1905–1913, public domain; archive.org's text) record the Crown's purchases of
+  wheat by the seam, most of it sent to Ireland. The wheat-only purchases with their sums: 1176–77, 500 seams for
+  £29 19s 1d, 300 for £18 8s 4d, 1,800 for £75; 1177–78, 200 for £13 18s 8d; 1178–79, 200 for £20, 100 for £10, 300
+  for £35; 1179–80, 140 seams of seed wheat valued at £10 10s in the old money, 200 for £30; 1180–81, 20 for 30s;
+  1184–85, 16 of seed wheat for 45s 4d. Purchases in one sum with bacon, oats or a ship are left out; vol. 25
+  (1175–76: 20 seams for £4, a gift) is not used, so that 1176 stays Byzantium's. Each year (ending at Michaelmas)
+  takes the median a seam: 14.4, 16.7, 24, 27, 18 and 34 pence; at a seam of 8 Winchester bushels and Allen and
+  Unger's 1.35 g of silver a penny, as for Clark's prices, 6.9–16.3 g of silver a hectolitre (derived), rising
+  towards Clark's 14.0 g in 1208, as the English inflation of 1180–1220 would have it. England is wheat's region
+  from 1177. Not found in the open volumes: 1182–1184 and 1186–1190 (vols 31–32 and 37 have no wheat-only purchase;
+  vols 36 and 38 could not be downloaded, and Richard I's rolls from 1191 are lending-only on archive.org). The
+  years to 1208 are joined (E).
 - **Byzantine wheat joined in gold over 1074–1169 (2026-12-15, R-088):** E. The Miletos price of 1073 (in the
   nomisma) and the hyperpyron's prices of 1170, 1176 and 1227 are now stated in gold (hub XAU), each at its coin's
   gold in that year from the app's own standards (the 1072–1078 nomisma, the hyperpyron of 1092–1203 and after), so
