@@ -1188,6 +1188,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.1017/S0959774323000355'
 		}
 	},
+	'perrin-solon': {
+		id: 'perrin-solon',
+		name: 'Plutarch, Solon 23.3 (Perrin’s translation and text, Perseus): grain in Athens, early 6th century BCE',
+		url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0060%3Achapter%3D23%3Asection%3D3',
+		license: 'CC BY-SA (Perseus Digital Library); short quotes',
+		ref: {
+			type: 'book',
+			author: 'Plutarch; Perrin, B. (trans.)',
+			date: '1914',
+			title: 'Lives, vol. I: Theseus and Romulus, Lycurgus and Numa, Solon and Publicola',
+			detail:
+				'Solon 23.3; Perseus Digital Library, canonical-greekLit tlg0007.tlg007.perseus-eng2 and perseus-grc2',
+			publisher: 'Perseus Digital Library, Tufts University',
+			url: 'https://github.com/PerseusDL/canonical-greekLit',
+			retrieved: '2026-12-15'
+		}
+	},
 	'murray-dem34': {
 		id: 'murray-dem34',
 		name: 'Demosthenes, Against Phormio 39 (Murray’s translation, Perseus): wheat in Athens, about 335 BCE',

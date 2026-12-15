@@ -2565,6 +2565,16 @@ describe('golden: wheat in Athens, about 335 BCE, from Demosthenes (R-088)', () 
 	});
 });
 
+describe('golden: grain in Athens under Solon, from Plutarch (R-088)', () => {
+	it('values a medimnos at a drachma, E, 614–574 BCE only', () => {
+		// A drachma's weight of silver (4.31 g) for a medimnos of 51.84 litres.
+		const r = run(1, 'XAG', -593, 'X-XWT', -593, 'cti');
+		near(amount(r), (31.1034768 / 4.31) * 0.5184, 1e-4);
+		expect(r).toMatchObject({ tier: 'E' });
+		expect(run(1, 'XAG', -500, 'X-XWT', -500, 'cti').ok).toBe(false);
+	});
+});
+
 describe('golden: wheat in Ptolemaic Egypt, 271–99 BCE, from the papyri (R-088)', () => {
 	const G = (dr: number) => (dr * 3.56) / 0.4;
 	it('prices silver from the papyri at 3.56 g a drachma and 40 litres an artaba, D', () => {

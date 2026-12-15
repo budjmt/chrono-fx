@@ -86,6 +86,20 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 	// GOV.UK's page now (2019 on) and the Internet Archive's copies of it from 2014 (2005–2014) and
 	// January 2019 (2012–2019).
 	// Cripps, "The Structure of Prices in the Neo-Sumerian Economy (I)", CDLJ 2017:2 (CC BY 4.0).
+	'perrin-solon': {
+		citation:
+			'Plutarch, Solon 23.3, in Lives, vol. I, translated by B. Perrin (1914), Perseus Digital Library (CC BY-SA)',
+		url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0060%3Achapter%3D23%3Asection%3D3',
+		text: 'https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg007/tlg0007.tlg007.perseus-eng2.xml',
+		html: true
+	},
+	'plutarch-solon-grc': {
+		citation:
+			'Plutarch, Solon 23.3, Greek text, ed. B. Perrin (1914), Perseus Digital Library (CC BY-SA)',
+		url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0059%3Achapter%3D23%3Asection%3D3',
+		text: 'https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg007/tlg0007.tlg007.perseus-grc2.xml',
+		html: true
+	},
 	'murray-dem34': {
 		citation:
 			'Demosthenes, Against Phormio (34) 39, in Private Orations XXVII–XL, translated by A. T. Murray (1936), Perseus Digital Library (CC BY-SA)',

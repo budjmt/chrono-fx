@@ -792,6 +792,12 @@ export const CONTEXT: Record<
 		context:
 			'The gold deben of about 13.6 g, about 2700–1550 BCE, valued in silver at Egypt’s low gold:silver ratios before 1100 BCE, 2 to 3.33 (about 35 g of silver); few ratios survive, so rated E.'
 	},
+	'perrin-solon': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Grain in Athens in Solon’s time, early 6th century BCE: Plutarch reports that a medimnos of grain was valued at a drachma for sacrifices. A valuation, not a price, written six centuries later, with the grain unnamed and the drachma a weight of silver before Athens had coins: an order of magnitude, rated E.'
+	},
 	'murray-dem34': {
 		group: 'fx',
 		tier: 'D',

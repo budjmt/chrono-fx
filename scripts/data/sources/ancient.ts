@@ -3658,6 +3658,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			reach: REACH,
 			anchors: [
 				egyptWheat(),
+				solonGrain(),
 				athensWheat(),
 				demosthenesWheat(),
 				...ptolemaicWheat(),
@@ -4955,6 +4956,29 @@ const athensWheat = (): AncientAnchor => ({
 	tier: 'D',
 	source: 'wiki-attic',
 	note: `Wheat in Athens at the end of the 5th century BCE: 3 drachmas a medimnos of 51.84 litres, ${(MEDIMNOS_LITRES / 3).toFixed(1)} litres a drachma, stated in silver at the drachma’s 4.31 g. ${ATHENS_WHEAT_CITES.map(citeText).join(' ')}`
+});
+/**
+ * Grain in Athens under Solon (archon 594/3 BCE): in the valuation of sacrificial offerings "a sheep
+ * and a bushel of grain are reckoned at a drachma" (Plutarch, Solon 23.3; the Greek has "a drachma
+ * in place of a medimnos"). E: a sacrificial valuation, not a price, set down by Plutarch six
+ * centuries later; the grain is not named (wheat or barley); the drachma was then silver by weight,
+ * before Athens struck coins; taken at the classical medimnos of 51.84 litres and 4.31 g.
+ */
+const SOLON_GRAIN_CITES = [
+	doc(
+		'perrin-solon',
+		'In the valuations of sacrificial offerings, at any rate, a sheep and a bushel of grain are reckoned at a drachma'
+	),
+	doc('plutarch-solon-grc', 'λογίζεται πρόβατον καὶ δραχμὴν ἀντὶ μεδίμνου'),
+	ATHENS_WHEAT_CITES[1]!
+];
+const solonGrain = (): AncientAnchor => ({
+	year: -593,
+	span: 20,
+	value: inSilver(MEDIMNOS_LITRES / 1 / 100, ATTIC_DRACHMA_G),
+	tier: 'E',
+	source: 'perrin-solon',
+	note: `Grain in Athens in Solon’s time, early 6th century BCE: a medimnos valued at a drachma for sacrifices, as Plutarch reports six centuries later; ${MEDIMNOS_LITRES} litres a drachma at the classical medimnos (derived), stated in silver at the drachma’s 4.31 g. A valuation, not a price; the grain is not named; the drachma was then a weight of silver, before Athens struck coins. ${SOLON_GRAIN_CITES.map(citeText).join(' ')}`
 });
 /**
  * Wheat in Athens, about 340–330 BCE: in a dearth, when wheat "reached sixteen drachmae", importers
@@ -9426,6 +9450,10 @@ export const ANCIENT_CITES = [
 	...RATION_CITES.map((cite) => ({ label: 'ANCIENT X-XWG 3300–2601 BCE (ration)', cite })),
 	...DEMOSTHENES_WHEAT_CITES.map((cite) => ({
 		label: 'ANCIENT X-XWT about 335 BCE (Athens)',
+		cite
+	})),
+	...SOLON_GRAIN_CITES.map((cite) => ({
+		label: 'ANCIENT X-XWT about 594 BCE (Athens, Solon)',
 		cite
 	})),
 	...PTOLEMAIC_WHEAT_CITES.map((cite) => ({ label: 'ANCIENT X-XWT 271–99 BCE (Egypt)', cite })),

@@ -1427,6 +1427,12 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   standardised value ÷ his × 35.239, derived), used here too; then ×12 (shillings), a year earlier and ×1.0706, as for
   1236–1259. C, `gpih-clark-wheat`. England's points in silver now fall between the hyperpyron's of 1170 and 1227,
   so their E join (1171–1226) is lost except 1227 itself.
+- **Grain in Athens under Solon (2026-12-15, R-088):** E. Plutarch, _Solon_ 23.3 (Perrin's translation and Greek
+  text, Perseus, CC BY-SA): in the valuation of sacrificial offerings "a sheep and a bushel of grain are reckoned
+  at a drachma" (Greek: "πρόβατον καὶ δραχμὴν ἀντὶ μεδίμνου"). Taken at 594 BCE ± 20, a medimnos of 51.84 litres
+  and 4.31 g of silver (derived). E: a valuation, not a price, set down six centuries later; the grain is not named;
+  the drachma was a weight of silver before Athens struck coins. Too far from 404 BCE to join, so it covers only
+  614–574 BCE.
 - **Wheat in Ptolemaic Egypt, 271–99 BCE, and one region per era (2026-12-15, R-088):** D. The user chose one
   region at a time for ancient wheat: Athens to about 335 BCE (stated in silver at the drachma's 4.31 g), then
   Egypt, the best-documented market, from 271 BCE into Harper's Roman Egypt. Delos (Reger 1994; Sosin, _Hermes_
