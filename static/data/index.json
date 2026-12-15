@@ -1,24 +1,24 @@
 {
 	"files": {
 		"core/catalog.json": {
-			"version": "cldr-49.0.0-add22056925b",
-			"bytes": 860460
+			"version": "cldr-49.0.0-35271d7b5ac2",
+			"bytes": 861232
 		},
 		"core/details.json": {
-			"version": "details-7a0eaa0e06e7",
-			"bytes": 344226
+			"version": "details-ef3560a4516c",
+			"bytes": 346155
 		},
 		"core/history.json": {
-			"version": "history-c9e30a599765",
-			"bytes": 2471901
+			"version": "history-b4f929fbc949",
+			"bytes": 2477966
 		},
 		"core/monthly.json": {
 			"version": "monthly-6b1cb6bc755b",
 			"bytes": 105208
 		},
 		"core/summary.json": {
-			"version": "summary-d69b0d7ca3c9",
-			"bytes": 116243
+			"version": "summary-df8e2f129a4f",
+			"bytes": 116983
 		}
 	}
 }
