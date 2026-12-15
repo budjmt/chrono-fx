@@ -556,15 +556,39 @@ export const ANCIENT: Currency[] = [
 		metal: 'XAG'
 	},
 	{
+		id: 'X-BEG',
+		name: 'Flemish pound',
+		aliases: [
+			'pond groot',
+			'pond Vlaams',
+			'pound groat',
+			'livre de gros',
+			'groot',
+			'groat',
+			'Flanders',
+			'Bruges',
+			'Ghent',
+			'Burgundian Netherlands'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// Munro's ordinances, 1300–1482 (in force to 1484); a money of account into the 18th century.
+		validFrom: 1300,
+		validTo: 1484,
+		kind: 'national',
+		metal: 'XAG'
+	},
+	{
 		id: 'X-ROW',
 		name: 'Wallachian leu',
 		aliases: ['leu', 'lei', 'para', 'parale', 'Wallachia', 'Țara Românească', 'Romania', 'piastre'],
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// Popa's series, 1774–1831; the Organic Regulation of 1831 named the coins to be used.
+		// Popa's series, 1774–1831; then the Organic Regulation's rating to the leu of 1867.
 		validFrom: 1774,
-		validTo: 1831,
+		validTo: 1866,
 		kind: 'national',
 		metal: 'XAU'
 	},
@@ -3433,7 +3457,11 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 		),
 		await florentineLiraSilver(),
 		...(await colonialPounds()),
-		...(await europeanUnits()),
+		...(await europeanUnits()).map((s) =>
+			s.id === 'X-ROW'
+				? { ...s, anchors: [...s.anchors, ...anchorsOf(ORGANIC_LEU_STANDARDS)].sort(byYear) }
+				: s
+		),
 		{
 			id: 'X-XWT',
 			hub: 'XAG',
@@ -7537,6 +7565,31 @@ const CONVENTION_GULDEN_STANDARDS: Standard[] = [
  * Godinho's silver, which the gold coin overvalued by about a fifth). Yearly rates begin in 1801,
  * after the paper money of 1797 had begun to trade at a discount.
  */
+/**
+ * The Wallachian leu after Popa's series ends (R-024, 2026-12-14): the Organic Regulation of 1831
+ * rated the Austrian ducat at 31 lei 20 para, which holds the leu at 0.1093 g of gold to 1866,
+ * within 1% of Popa's 1831. C: a legal rating, which the market may have left.
+ */
+const ORGANIC_LEU_STANDARDS: Standard[] = [
+	{
+		years: [1832, 1866],
+		grams: 3.442 / 31.5,
+		tier: 'C',
+		how: 'The Organic Regulation rated the gold ducat at 31 lei 20 para; the Austrian ducat held 3.442 g of gold, so the leu 0.1093 g (derived), until the leu of 1867.',
+		cites: [
+			doc('rowiki-romanat', [
+				'Prima încercare de a reglementa politica monetară a fost redactată în Regulamentul Organic, o lege cvasi-constituțională adoptată în 1830.',
+				'Ducatul de aur era echivalent cu 31 de lei și 20 de parale'
+			]),
+			wiki(
+				'Ducat',
+				'The ducat weighed 3.49 grams and was 23+2⁄3 carats fine (3.442 g of pure gold)'
+			)
+		],
+		source: 'rowiki-organic-leu'
+	}
+];
+
 const PEÇA_STANDARDS: Standard[] = [
 	{
 		years: [1722, 1800],
@@ -7552,6 +7605,62 @@ const PEÇA_STANDARDS: Standard[] = [
 		],
 		source: 'wiki-portuguese-peca'
 	}
+];
+
+/**
+ * The Flemish pound of 240 groten (R-024, 2026-12-14), from Munro's table of the groot's pure
+ * silver at each mint ordinance, 1300–1482 (Table 1A). Each year takes the ordinance in force on
+ * 1 July, B. Allen–Unger's Flemish groat (source unknown) is not used: it matches Munro to 1%
+ * until 1392, then misses the changes of 1409–1428 and runs 40–50% above him from 1434.
+ */
+const flemish = (
+	years: [Year, Year],
+	groot: number,
+	ordinance: string,
+	page: number,
+	row: string
+): Standard => ({
+	years,
+	grams: 240 * groot,
+	tier: 'B',
+	how: `The groot held ${groot} g of pure silver under the ordinance of ${ordinance} (Munro), so the pound of 240 groten ${(240 * groot).toFixed(1)} g (derived).`,
+	cites: [book('munro-2009', page, row)],
+	source: 'munro-2009'
+});
+const FLEMISH_STANDARDS: Standard[] = [
+	flemish([1300, 1331], 3.7944, '1300-4-2', 44, '1300-4-2 11 11.50 95.660% 59.133 3.7944'),
+	flemish([1332, 1336], 3.4843, '1332-3-13', 44, '1332-3-13 10 6.00 85.417% 57.500 3.4843'),
+	flemish([1337, 1342], 2.9077, '1337-5-25', 44, '1337-5-25 9 0.00 75.000% 60.500 2.9077'),
+	flemish([1343, 1345], 2.3692, '1343-4-16', 44, '1343-4-16 8 0.00 66.667% 66.000 2.3692'),
+	flemish([1346, 1346], 2.2705, '1346-1-20', 44, '1346-1-20 7 16.00 63.889% 66.000 2.2705'),
+	flemish([1347, 1350], 2.0669, '1346-11-24', 44, '1346-11-24 6 23.50 58.160% 66.000 2.0669'),
+	flemish([1351, 1353], 1.925, '1351-5-28', 44, '1351-5-28 6 12.00 54.167% 66.000 1.9250'),
+	flemish([1354, 1354], 1.834, '1353-9-7', 45, '1353-9-7 6 8.00 52.778% 67.500 1.8340'),
+	flemish([1355, 1359], 1.7469, '1354-12-20', 45, '1354-12-20 6 4.00 51.389% 69.000 1.7469'),
+	flemish([1360, 1361], 1.6754, '1359-10-22', 45, '1359-10-22 6 0.00 50.000% 70.000 1.6754'),
+	flemish([1362, 1363], 1.6289, '1361-12-4', 45, '1361-12-4 6 0.00 50.000% 72.000 1.6289'),
+	flemish([1364, 1364], 1.5036, '1363-12-1', 45, '1363-12-1 6 0.00 50.000% 78.000 1.5036'),
+	flemish([1365, 1367], 1.3717, '1365-4-12', 45, '1365-4-12 8 0.00 66.667% 114.000 1.3717'),
+	flemish([1368, 1368], 1.2859, '1368-1-21', 45, '1368-1-21 7 12.00 62.500% 114.000 1.2859'),
+	flemish([1369, 1369], 1.2288, '1369-4-21', 45, '1369-4-21 7 4.00 59.722% 114.000 1.2288'),
+	flemish([1370, 1372], 1.1728, '1369-9-22', 45, '1369-9-22 6 0.00 50.000% 100.000 1.1728'),
+	flemish([1373, 1379], 1.1145, '1373-6-18', 45, '1373-6-18 6 12.00 54.167% 114.000 1.1145'),
+	flemish([1380, 1383], 1.011, '1380-1-30', 45, '1380-1-30 6 0.00 50.000% 116.000 1.0110'),
+	flemish([1384, 1384], 0.9689, '1383-9-12', 45, '1383-9-12 5 18.00 47.917% 116.000 0.9689'),
+	flemish([1385, 1386], 1.1728, '1384-9-10', 45, '1384-9-10 6 0.00 50.000% 100.000 1.1728'),
+	flemish([1387, 1388], 0.8486, '1387-4-3', 45, '5 4.00 43.056% 119.000 0.8486'),
+	flemish([1389, 1389], 0.7808, '1388-10-1', 46, '1388-10-1 4 20.00 40.278% 121.000 0.7808'),
+	flemish([1390, 1409], 1.018, '1389-12-20', 46, '1389-12-20 5 0.00 41.667% 96.000 1.0180'),
+	flemish([1410, 1416], 1.1822, '1409-8-17', 46, '1409-8-17 5 0.00 41.667% 82.667 1.1822'),
+	flemish([1417, 1417], 0.9581, '1416-12-6', 46, '1416-12-6 4 4.00 34.722% 85.000 0.9581'),
+	flemish([1418, 1428], 0.8498, '1418-6-12', 46, '1418-6-12 5 0.00 41.667% 115.000 0.8498'),
+	flemish([1429, 1433], 0.7486, '1428-11-7', 46, '1428-11-7 4 12.00 37.500% 117.500 0.7486'),
+	flemish([1434, 1465], 0.8144, '1433-10-12', 46, '1433-10-12 6 0.00 50.000% 144.000 0.8144'),
+	flemish([1466, 1467], 0.7031, '1466-5-23', 46, '1466-5-23 5 0.00 41.667% 139.000 0.7031'),
+	flemish([1468, 1474], 0.6766, '1467-10-13', 46, '1467-10-13 4 12.00 37.500% 130.000 0.6766'),
+	flemish([1475, 1477], 0.5968, '1474-12-10', 46, '1474-12-10 4 0.00 33.333% 131.000 0.5968'),
+	flemish([1478, 1482], 0.5222, '1477-9-20', 46, '1477-9-20 3 12.00 29.167% 131.000 0.5222'),
+	flemish([1483, 1484], 0.4663, '1482-7', 46, '1482-7 3 3.00 26.042% 131.000 0.4663')
 ];
 
 const GRIVNA_STANDARDS: Standard[] = [
@@ -7894,6 +8003,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	},
 	{ id: 'X-RUG', hub: 'XAG', reach: REACH, anchors: anchorsOf(GRIVNA_STANDARDS) },
 	{ id: 'X-AHG', hub: 'XAG', reach: 0, anchors: anchorsOf(CONVENTION_GULDEN_STANDARDS) },
+	{ id: 'X-BEG', hub: 'XAG', reach: 0, anchors: anchorsOf(FLEMISH_STANDARDS) },
 	{ id: 'X-PTR', hub: 'XAU', reach: 0, anchors: anchorsOf(PEÇA_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
@@ -8137,6 +8247,8 @@ export const ANCIENT_CITES = [
 		...DARIC_STANDARDS,
 		...MUSCOVY_STANDARDS,
 		...CONVENTION_GULDEN_STANDARDS,
+		...FLEMISH_STANDARDS,
+		...ORGANIC_LEU_STANDARDS,
 		...PEÇA_STANDARDS,
 		...MARAVEDI_STANDARDS,
 		...TANKA_STANDARDS,

@@ -438,6 +438,18 @@ export const CONTEXT: Record<
 		context:
 			'The Carthaginian electrum shekel’s gold, 350–270 BCE: 9.4 g at 95% (c. 350–320), 7.2 g at 72% (310s), 7.2 g at 45% (c. 270), from Jenkins and Lewis’s groups.'
 	},
+	'munro-2009': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Flemish groot’s pure silver at each mint ordinance, 1300–1482, from Munro’s study of the Flemish mints; the Flemish pound of 240 groten is valued from it.'
+	},
+	'rowiki-organic-leu': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Wallachian leu from 1832 to 1866 by the Organic Regulation’s rating of the gold ducat at 31 lei 20 para.'
+	},
 	'wiki-portuguese-peca': {
 		group: 'fx',
 		tier: 'B',

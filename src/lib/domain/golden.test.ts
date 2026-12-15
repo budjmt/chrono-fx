@@ -1849,6 +1849,18 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-AHG', 1830, 'XAG', 1830, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
+	it('values the Flemish pound by Munro’s groot, and the leu by the Organic Regulation (R-024)', () => {
+		const OZ = 31.1034768;
+		// 1434–1465: the groot of 0.8144 g, 40 to the guilder of 32.6 g.
+		const p = run(1, 'X-BEG', 1450, 'XAG', 1450, 'cti');
+		near(amount(p) * OZ, 240 * 0.8144, 1e-4);
+		expect(p).toMatchObject({ tier: 'B' });
+		near(amount(run(1, 'X-BEG', 1300, 'XAG', 1300, 'cti')) * OZ, 240 * 3.7944, 1e-4);
+		const leu = run(1, 'X-ROW', 1850, 'XAU', 1850, 'cti');
+		near(amount(leu) * OZ, 3.442 / 31.5, 1e-4);
+		expect(leu).toMatchObject({ tier: 'C' });
+	});
+
 	it('values the Portuguese real by the gold peça, 1722–1800 (R-024)', () => {
 		const r = run(6400, 'X-PTR', 1760, 'XAU', 1760, 'cti');
 		near(amount(r) * 31.1034768, 13.145, 1e-4);

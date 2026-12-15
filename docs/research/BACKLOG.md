@@ -1441,10 +1441,16 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Each pound has a display-only link to the US dollar at Robert Morris's 1782 rating (Chalmers 1893, p. 18). Still
   open: McCusker's own tables for New England, Delaware and Georgia (the loan of his Handbook had lapsed), which would
   fill 1703–1749 and New Hampshire's 1709–1759 and 1764–1774; South Carolina's 4s 8d rating after the war.
+- 2026-12-14: the Flemish pound of 240 groten (`X-BEG`, 1300–1484), B, from Munro's table of the groot's pure silver
+  at each of 35 mint ordinances, 1300–1482 (Working Paper 361, 2009, Table 1A; his 1988 _Explorations in Economic
+  History_ article, Table 4, agrees), each year taking the ordinance in force on 1 July. It replaces Allen–Unger's
+  Flemish groat, which matches Munro to 1% until 1392 but misses the changes of 1409–1428 and runs 40–50% above him
+  from 1434. The Wallachian leu is carried from 1832 to 1866 at the Organic Regulation's rating of the gold ducat,
+  31 lei 20 para (Romanian Wikipedia, "Romanat"), 0.1093 g of gold (derived), C; within 1% of Popa's 1831.
 - 2026-12-14: the Wallachian leu (`X-ROW`, 1774–1831), Romania's money of account before the leu of 1867, in gold from
   Popa's series in Allen–Unger, C (40 para to the leu, derived from his two series). It runs 1.3 to 3 times the Ottoman
-  kuruş's silver at 15.5 to 1, so it is not the piastre under another name. Still open: 1832–1866, and a source
-  that describes the leu of account directly (Romanian Wikipedia only gives the name's origin).
+  kuruş's silver at 15.5 to 1, so it is not the piastre under another name. Still open: a source that describes the
+  leu of account directly (Romanian Wikipedia only gives the name's origin).
 - 2026-12-14: the lliures of Catalonia (`X-ESB`, 1491–1808), Valencia (`X-ESV`, 1501–1800) and Majorca (`X-ESY`,
   1500–1800), 20 sous each (Catalan Wikipedia), from Feliu's sueldos in Allen–Unger, C. Check: the 18th-century lliura
   of "2,67 pessetes" is about 12.0 g of silver (derived); Feliu's is 12.8 g in 1800. Not used from Allen–Unger: the

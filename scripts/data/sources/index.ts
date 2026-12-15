@@ -2595,6 +2595,35 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'munro-2009': {
+		id: 'munro-2009',
+		name: 'Munro, Coinage and monetary policies in Burgundian Flanders, 1384–1482 (2009): the Flemish groot’s silver, 1300–1482',
+		url: 'https://www.economics.utoronto.ca/public/workingPapers/tecipa-361.pdf',
+		license: 'Facts from a working paper (author’s copy)',
+		ref: {
+			type: 'report',
+			author: 'Munro, J. H.',
+			date: '2009',
+			title:
+				'Coinage and monetary policies in Burgundian Flanders during the late-medieval “bullion famines”, 1384–1482',
+			publisher: 'Department of Economics, University of Toronto (Working Paper 361)',
+			url: 'https://www.economics.utoronto.ca/public/workingPapers/tecipa-361.pdf',
+			retrieved: '2026-12-14'
+		}
+	},
+	'rowiki-organic-leu': {
+		id: 'rowiki-organic-leu',
+		name: 'Wikipedia (Română) — Romanat (the Organic Regulation’s rating of the ducat in lei), with English Wikipedia’s Ducat',
+		url: 'https://ro.wikipedia.org/wiki/Romanat',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Romanat',
+			container: 'Wikipedia (Română)',
+			url: 'https://ro.wikipedia.org/wiki/Romanat',
+			retrieved: '2026-12-14'
+		}
+	},
 	'wiki-portuguese-peca': {
 		id: 'wiki-portuguese-peca',
 		name: 'Wikipedia — Portuguese real (the gold peça of 6$400, 1722–1826)',

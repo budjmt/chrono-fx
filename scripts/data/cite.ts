@@ -307,6 +307,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ro.wikipedia.org/w/index.php?title=Leu_rom%C3%A2nesc&action=render',
 		html: true
 	},
+	'rowiki-romanat': {
+		citation: 'Wikipedia (Română), “Romanat”',
+		url: 'https://ro.wikipedia.org/wiki/Romanat',
+		text: 'https://ro.wikipedia.org/w/index.php?title=Romanat&action=render',
+		html: true
+	},
 	'cawiki-lliura-barcelonina': {
 		citation: 'Viquipèdia (Català), “Lliura barcelonina”',
 		url: 'https://ca.wikipedia.org/wiki/Lliura_barcelonina',
@@ -1484,6 +1490,15 @@ export const BOOKS = {
 		url: 'https://hdl.handle.net/1887/68810',
 		file: '.cache/books/morfini-2019-ch6.pdf',
 		offset: 2
+	},
+	// Munro's own copy on the University of Toronto site. The tables follow page 43 unnumbered:
+	// PDF pages 47–49 are counted as pages 44–46.
+	'munro-2009': {
+		citation:
+			'Munro, J. H. (2009). Coinage and monetary policies in Burgundian Flanders during the late-medieval “bullion famines”, 1384–1482 (Working Paper 361, Department of Economics, University of Toronto), Table 1A, “The Flemish silver groot: silver contents and values, 1300–1482”',
+		url: 'https://www.economics.utoronto.ca/public/workingPapers/tecipa-361.pdf',
+		file: '.cache/books/munro-2009.pdf',
+		offset: 3
 	},
 	'devroey-2015': {
 		citation:
