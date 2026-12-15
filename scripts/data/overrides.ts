@@ -655,6 +655,10 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica
 	'X-USW': ['US'], // New England, New Netherland and New York
 	'X-USN': ['US'], // the Province of New York
+	'X-INV': ['IN'], // R-024: early medieval North India (Deyell)
+	'X-AFS': ['AF', 'PK'],
+	'X-INC': ['IN'],
+	'X-IND': ['IN'],
 	'X-BBC': ['BB'], // R-076: the British West Indies, McCusker's tables
 	'X-JMC': ['JM'],
 	'X-AGC': ['AG'],

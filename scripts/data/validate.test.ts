@@ -83,12 +83,16 @@ describe('checkContinuity', () => {
 		// The hyperpyron covers 1093–1208 too, Chinese cash the Song (960–1249), and the Venetian
 		// lira from 1200, the grivna of silver 1001–1399, the Fatimid dinar 910–1171 and the mithqal
 		// from 1171: only without the penny, the hyperpyron, cash, the grivna and the dinar is there a
-		// gap, and the mithqal (R-024) closes it from 1171.
+		// gap, and the mithqal (R-024) closes it from 1171. Gujarat's dramma (940–1299) and Delhi's
+		// billon (1100–1210) would close it too, so they are left out as well.
 		expect(checkContinuity(without('X-XEP'), history)).toEqual([]);
 		expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([]);
 		expect(checkContinuity(without('X-XEP', 'X-XBH', 'X-CNW'), history)).toEqual([]);
-		expect(checkContinuity(without('X-XEP', 'X-XBH', 'X-CNW', 'X-RUG', 'X-EGF'), history)).toEqual([
-			'continuity: no currency converts to today in 1093–1170'
-		]);
+		expect(
+			checkContinuity(
+				without('X-XEP', 'X-XBH', 'X-CNW', 'X-RUG', 'X-EGF', 'X-IND', 'X-INC'),
+				history
+			)
+		).toEqual(['continuity: no currency converts to today in 1093–1170']);
 	});
 });

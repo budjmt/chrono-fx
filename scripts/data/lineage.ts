@@ -1130,6 +1130,24 @@ export const LINEAGE: LineageLink[] = [
 			note: `The Spanish dollar passed for ${rating} at Independence (Robert Morris, 15 January 1782, quoted by Chalmers); the US dollar replaced the states’ pounds in the 1790s. The pound converts by its own silver, not through this link.`
 		})
 	),
+	// R-024: Delhi's billon into the Sultanate's tanka: Pheru valued Muhammad bin Sam's billon at 21
+	// to the silver tanka (Deyell p. 215). Shown only.
+	link('X-IND', 'X-INT', '1210', 21, 'C', {
+		source: 'deyell-1990',
+		citation:
+			'Deyell, J. S. (1990). Living Without Silver: The Monetary History of Early Medieval North India, p. 215',
+		url: 'https://archive.org/details/livingwithoutsil0000deye',
+		ref: {
+			type: 'book',
+			author: 'Deyell, J. S.',
+			date: '1990',
+			title: 'Living Without Silver: The Monetary History of Early Medieval North India',
+			detail: 'Oxford University Press, p. 215',
+			url: 'https://archive.org/details/livingwithoutsil0000deye'
+		} satisfies Reference,
+		informational: true,
+		note: 'Thakkura Pheru (1318) valued Muhammad bin Sam’s billon at 21 to the silver tanka, and the Tomaras’ at 19.'
+	}),
 	// R-024: the Umayyad dinar and dirham into the Abbasid, at par (the same standards). Shown only.
 	link('X-XUD', 'X-XAD', '0750', 1, 'C', {
 		...OFFICIAL(

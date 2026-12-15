@@ -1955,6 +1955,17 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-BMC', 1745, 'GBP', 1745, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('values early medieval North India’s coins by Deyell’s silver (R-024)', () => {
+		const OZ = 31.1034768;
+		const silver = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;
+		near(silver('X-INV', 800), 1.83, 1e-4);
+		near(silver('X-INV', 870), 1.38, 1e-4);
+		expect(run(1, 'X-INV', 950, 'XAG', 950, 'cti')).toMatchObject({ tier: 'D' });
+		near(silver('X-INC', 1160), 2.02, 1e-4);
+		near(silver('X-IND', 1150), 0.55, 1e-4);
+		near(silver('X-AFS', 800), 2.3, 1e-4);
+	});
+
 	it('values the Abbasid dinar by Ehrenkreutz’s fineness, and the dirham by its weight (R-024)', () => {
 		const OZ = 31.1034768;
 		const gold = (y: number) => run(1, 'X-XAD', y, 'XAU', y, 'cti');

@@ -22,6 +22,13 @@ import {
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
 import { book, bookText, citeText, doc, read, wiki, type Citation, type DocId } from '../cite.js';
 import { WEST_INDIES, WEST_INDIES_CITES, westIndiesSeries } from './mccusker.js';
+import {
+	DELHI_STANDARDS,
+	DEYELL_CURRENCIES,
+	GUJARAT_STANDARDS,
+	PRATIHARA_STANDARDS,
+	SHAHI_STANDARDS
+} from './deyell.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
 import { clioPoundFx } from './index.js';
@@ -32,6 +39,7 @@ import { readSheets } from './xlsx.js';
 export const REACH = 100;
 
 export const ANCIENT: Currency[] = [
+	...DEYELL_CURRENCIES,
 	...WEST_INDIES,
 	{
 		id: 'X-XRD',
@@ -2201,7 +2209,7 @@ export const DENARIUS_CITE = wiki(DENARIUS, [
 	'From a purity of greater than 90% silver in the 1st century AD, the denarius fell to under 60% purity by 200 AD, and plummeted to 5% purity by 300 AD.'
 ]);
 
-interface Standard {
+export interface Standard {
 	/** First and last year it held (astronomical: 211 BCE is −210). */
 	years: [Year, Year];
 	/** Grams of silver, with the range where the source gives one. */
@@ -8977,6 +8985,10 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-ITN', hub: 'XAG', reach: 0, anchors: anchorsOf(TWO_SICILIES_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
+	{ id: 'X-INV', hub: 'XAG', reach: REACH, anchors: anchorsOf(PRATIHARA_STANDARDS) },
+	{ id: 'X-AFS', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHAHI_STANDARDS) },
+	{ id: 'X-INC', hub: 'XAG', reach: REACH, anchors: anchorsOf(GUJARAT_STANDARDS) },
+	{ id: 'X-IND', hub: 'XAG', reach: REACH, anchors: anchorsOf(DELHI_STANDARDS) },
 	{ id: 'X-ING', hub: 'XAU', reach: 150, anchors: anchorsOf(GUPTA_STANDARDS) },
 	{ id: 'X-EGD', hub: 'XAG', reach: REACH, anchors: anchorsOf(PTOLEMAIC_STANDARDS) },
 	{ id: 'X-INK', hub: 'XAU', reach: REACH, anchors: anchorsOf(KUSHAN_STANDARDS) },
@@ -9225,6 +9237,10 @@ export const ANCIENT_CITES = [
 		...UMAYYAD_STANDARDS,
 		...ABBASID_DINAR_STANDARDS,
 		...ABBASID_DIRHAM_STANDARDS,
+		...PRATIHARA_STANDARDS,
+		...SHAHI_STANDARDS,
+		...GUJARAT_STANDARDS,
+		...DELHI_STANDARDS,
 		...DARIC_STANDARDS,
 		...MUSCOVY_STANDARDS,
 		...CONVENTION_GULDEN_STANDARDS,

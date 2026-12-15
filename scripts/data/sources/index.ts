@@ -887,6 +887,20 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/moneyexchangeine0000mccu'
 		}
 	},
+	'deyell-1990': {
+		id: 'deyell-1990',
+		name: 'Deyell, Living Without Silver (1990): the silver of early medieval North India’s coins',
+		url: 'https://archive.org/details/livingwithoutsil0000deye',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Deyell, J. S.',
+			date: '1990',
+			title: 'Living Without Silver: The Monetary History of Early Medieval North India',
+			detail: 'Oxford University Press, pp. 26–54, 122, 163–215',
+			url: 'https://archive.org/details/livingwithoutsil0000deye'
+		}
+	},
 	'gibson-1964': {
 		id: 'gibson-1964',
 		name: 'Gibson, The Aztecs Under Spanish Rule (1964): cacao beans to the real, 1540–1700',

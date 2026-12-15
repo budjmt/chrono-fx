@@ -414,6 +414,12 @@ export const CONTEXT: Record<
 		context:
 			'The currencies of Barbados, Jamaica, Antigua, St Christopher, Nevis, Grenada and Bermuda, 1675–1775: McCusker’s yearly average rates of exchange on London, in pounds of the colony’s currency per £100 sterling. D where a year rests on one quotation.'
 	},
+	'deyell-1990': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Early medieval North India, 750–1299: the net silver of the Gurjara-Pratihara dramma, the Shahis’ coins, Gujarat’s gadhaiyā dramma and Delhi’s billon, from modern assays and Thakkura Pheru’s of 1318.'
+	},
 	'gibson-1964': {
 		group: 'fx',
 		tier: 'D',

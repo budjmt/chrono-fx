@@ -1456,6 +1456,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (Fragner's 1407–08 in the note), at Bacharach's 3.41 g (C), Qaytbay's 3.37 g for 1468–1496 (C) and at most that to
   1517 (D). Links for reading only: Fatimid dinar to the mithqal in 1171 at par, the mithqal to the ashrafi in 1425
   at 1.05 (Table II). Still open: the Mamluk dirham (no silver standard here).
+- 2026-12-15: early medieval North India from Deyell, Living Without Silver (1990), read by the Chrome worker from the
+  user's borrowed copy: the Gurjara-Pratihara dramma (`X-INV`, 750–1000: 1.83, 1.38, 0.88 g of silver), the Shahis'
+  coins (`X-AFS`, 750–1001: 2.3 g, then 1.94 g at D), Gujarat's gadhaiyā dramma (`X-INC`, 940–1299, Pheru's net
+  silver by reign) and Delhi's billon (`X-IND`, 1100–1210: 0.55 and 0.5 g), with a link for reading only to the
+  tanka at 21 (Pheru). Still open: the Ghaznavid Lahore coins (about 25% of 3.2 g), Malwa's billon, and base gold.
 - 2026-12-15: the Abbasid dinar (`X-XAD`, 750–1258) and dirham (`X-XAH`, valued 750–999). Weights from Encyclopædia
   Iranica ("Dinar. ii", "Dirham. ii", the user's copies): 4.25 g, and 7/10 of it. The dinar's gold from Ehrenkreutz.
   JESHO 2 (1959, the user's copy): 96% for 750–812 (121 dinars without a mint name, C); 94% for al-Ma'mun's debased
