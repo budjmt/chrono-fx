@@ -163,6 +163,10 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
 	[
+		'Hong Kong dollar',
+		'for the purpose of minting Hong Kong silver dollar and half dollar coins of the same value and similar likeness to their Spanish/Mexican counterparts'
+	],
+	[
 		'Philippine peso',
 		'The Spanish-Filipino peso remained in circulation and were legal tender in the islands until 1904, when the American authorities demonetized them in favor of the new US-Philippine peso.'
 	],
@@ -1829,6 +1833,43 @@ export const LINEAGE: LineageLink[] = [
 			note: `${island}’s Act of ${date.slice(0, 4)} made sterling its money of account, converting currency at £${ratio * 100} to £100 sterling`
 		})
 	),
+	// Successors read in the user's borrowed copies (Chrome worker, 2026-12-16), shown only.
+	link('X-IEB', 'GBP', '1497', 20, 'D', {
+		source: 'kelly-1997',
+		citation: 'Kelly, F. (1997). Early Irish Farming, p. 598',
+		url: 'https://archive.org/details/earlyirishfarmin0000kell',
+		ref: {
+			type: 'book',
+			author: 'Kelly, F.',
+			date: '1997',
+			title: 'Early Irish Farming',
+			publisher: 'Dublin Institute for Advanced Studies',
+			url: 'https://archive.org/details/earlyirishfarmin0000kell'
+		},
+		informational: true,
+		note: 'Kelly (p. 598): “The reference in the Annals of Ulster of the year 1497 to a milch cow worth a shilling (an loilgech . . . ar sgilling) belongs therefore to the period before the shilling coin.” A shilling a cow is 20 cows to the pound (derived), a pound of account, not necessarily sterling. Each converts by its own value, not through this link.'
+	}),
+	link('X-MLC', 'X-FRR', '1900', 1000, 'C', {
+		source: 'hogendorn-1986',
+		citation:
+			'Hogendorn, J. and Johnson, M. (1986). The Shell Money of the Slave Trade, pp. 142, 148',
+		url: 'https://archive.org/details/shellmoneyofslav0000hoge',
+		ref: {
+			type: 'book',
+			author: 'Hogendorn, J. and Johnson, M.',
+			date: '1986',
+			title: 'The Shell Money of the Slave Trade',
+			publisher: 'Cambridge University Press',
+			url: 'https://archive.org/details/shellmoneyofslav0000hoge'
+		},
+		informational: true,
+		note: 'After the French conquest the rate of 5,000 shells to the 5-franc piece “became the official French rate, and continued to be the ruling rate at Timbuktu, on the upper Niger, and in the inland Niger delta” (p. 142); colonial officials fixed the cowrie against the franc, “the rate being typically 1,000 to the franc” (p. 148). A law of 18 January 1907 barred French treasuries from accepting cowries (p. 79). Each converts by its own value, not through this link.'
+	}),
+	link('MXP', 'HKD', '1895', 1, 'C', {
+		...WIKI('Hong Kong dollar', '2026-12-16'),
+		informational: true,
+		note: 'Hong Kong counted in Spanish and Mexican dollars; its mint struck dollars in 1866 “of the same value and similar likeness to their Spanish/Mexican counterparts”, and from 1895 British trade dollars were coined for Hong Kong and the Straits. At par (inferred from the same value). Each converts by its own value, not through this link.'
+	}),
 	// R-097 (2026-12-16): Puerto Rico's peso into the dollar, by statute.
 	link('X-PRP', 'USD', '1900-04-12', 1 / 0.6, 'A', {
 		...OFFICIAL('X-PRP → USD', doc('usc-48-755', 'at rate of 60 cents per peso')),

@@ -1849,6 +1849,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   the Gupta dinar, the Gurjara-Pratihara, Shahi and gadhaiyā drammas, the Abbasid dinar and dirham, the Navarrese penny
   and the Cologne albus (Wikipedia's "Albus" is a disambiguation page). The Niger Bend cowrie and the milch cow wait
   for Hogendorn and Johnson and for Kelly; the Confederate dollar is R-093's.
+  Later the same day, from the user's borrowed copies (Chrome worker): the milch cow to sterling at 1497, the Annals of
+  Ulster's "milch cow worth a shilling" (Kelly, p. 598; 20 to the pound, D), and the Niger Bend cowrie to the French
+  franc at 1,000 (Hogendorn and Johnson, pp. 142, 148: the official French rate after the conquest; treasuries barred
+  from accepting cowries by the law of 18 January 1907, p. 79; C). Also the Mexican peso to the Hong Kong dollar, at
+  par (the 1866 dollars were struck "of the same value" as the Spanish and Mexican ones; C). All display only.
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced
