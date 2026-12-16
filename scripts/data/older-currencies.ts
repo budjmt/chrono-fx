@@ -626,6 +626,44 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'BUK', date: '1952', ratio: 1, article: 'Burmese rupee' }]
 	},
 	{
+		id: 'X-AFR',
+		name: 'Afghan rupee',
+		aliases: ['Kabuli rupee', 'paisa', 'Afghanistan', 'Kabul'],
+		issuers: ['AF'],
+		region: 'asia',
+		years: [1891, 1922],
+		economy: 'AF',
+		cite: wiki(
+			'Afghan rupee',
+			'The Afghan rupee was the currency of Afghanistan between 1891 and 1923.'
+		),
+		units: {
+			units: [u(60, 'paisa', 'paisas')],
+			quote: 'The rupee was subdivided into 60 paisas, each of 10 dinar.'
+		},
+		successors: [
+			{
+				to: 'AFA',
+				date: '1923',
+				ratio: 66 / 60,
+				tier: 'C',
+				article: 'Afghan afghani',
+				note: 'Sometimes quoted as 1 afghani = 1 rupee 6 paisas, from the coins’ silver: 1.1 rupees (derived, 60 paisas to the rupee).'
+			}
+		]
+	},
+	{
+		id: 'X-BOS',
+		name: 'Bolivian sol',
+		aliases: ['sol', 'soles', 'escudo', 'Bolivia', 'Potosí'],
+		issuers: ['BO'],
+		region: 'americas',
+		years: [1827, 1863],
+		economy: 'BO',
+		cite: wiki('Bolivian sol', 'The sol was the currency of Bolivia between 1827 and 1864.'),
+		successors: [{ to: 'BOL', date: '1864', ratio: 8, article: 'Bolivian sol' }]
+	},
+	{
 		id: 'X-TNR',
 		name: 'Tunisian rial',
 		aliases: ['rial sebili', 'piastre', 'kharub', 'caroub', 'Tunisia', 'Tunis'],

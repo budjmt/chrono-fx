@@ -1533,6 +1533,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1947–1958; 100 to the new won in 1959, no values). The Tunisian rial's bimetallic standard of 1855 (2.7873 g of
   silver) could give it values for 1855–1886. The Mongolian dollar (1921–1925) has no stated rate to the tögrög, and
   the Korean yen no stated rate to the 1947 won, so neither is linked.
+  Then the Afghan rupee (`X-AFR`, 1891–1922; 1.1 to the afghani, C) and the Bolivian sol (`X-BOS`, 1827–1863; 8 to the
+  boliviano), neither with values, and display-only links from sterling to the Irish pound (1928, 1:1), from the
+  Indian rupee to the Iraqi dinar (1932; Wikipedia's 11 doubtful against the 13⅓ that sterling parity implies) and
+  from the Danish krone to the Icelandic króna (1918).
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the

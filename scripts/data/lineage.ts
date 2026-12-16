@@ -193,6 +193,24 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	['Seychellois rupee', 'were equal to their face value in Indian rupees'],
 	['East African florin', 'It replaced the East African rupee at par'],
 	[
+		'Irish pound',
+		'having the effect of making the new currency pegged at 1:1 with sterling de facto rather than de jure'
+	],
+	[
+		'Iraqi dinar',
+		'replacing the Indian rupee, which had been the official currency since the British occupation of the country in World War I, at a rate of 1 dinar = 11 rupees'
+	],
+	['Indian rupee', '(or £1:₹13.33)'],
+	[
+		'Icelandic króna',
+		'The Icelandic krona separated from the Danish krone after the dissolution of the Scandinavian Monetary Union at the start of World War I and Icelandic sovereignty from Denmark in 1918.'
+	],
+	[
+		'Afghan afghani',
+		'The rate of conversion from the rupee is sometimes quoted as 1 afghani = 1 rupee 6 paisas'
+	],
+	['Bolivian sol', 'was replaced by the boliviano at a rate of 8 soles = 1 boliviano'],
+	[
 		'Bermudian pound',
 		'replacing the pound with the Bermudian dollar at a rate of $1 = 8s.4d. (i.e., $1 = 100d), equal to the US dollar'
 	],
@@ -2222,6 +2240,21 @@ export const LINEAGE: LineageLink[] = [
 		note: 'The florin “replaced the East African rupee at par”; the East African rupee, which is not in the catalogue, is taken as the Indian rupee there (an inference). Each converts by its own value, not through this link.'
 	}),
 	link('GBP', 'BMD', '1970', 100 / 240, 'B', WIKI('Bermudian pound', '2026-12-15')),
+	link('GBP', 'IEP', '1928', 1, 'B', {
+		...WIKI('Irish pound', '2026-12-15'),
+		informational: true,
+		note: 'The Free State used sterling from 1922 and issued its own pound from 1928, pegged 1:1 with sterling. Each converts by its own value, not through this link.'
+	}),
+	link('INR', 'IQD', '1932-04-01', 11, 'C', {
+		...WIKI('Iraqi dinar', '2026-12-15'),
+		informational: true,
+		note: 'Wikipedia gives 11 rupees to the dinar. The dinar was at par with sterling and the rupee at £1 = ₹13.33, which would make it 13⅓ (derived), so the 11 is doubtful. Each converts by its own value, not through this link.'
+	}),
+	link('DKK', 'ISJ', '1918', 1, 'C', {
+		...WIKI('Icelandic króna', '2026-12-15'),
+		informational: true,
+		note: 'Iceland used the Danish krone from 1874; its króna separated from it in 1918. At par at the separation (inferred: the same unit until then). Each converts by its own value, not through this link.'
+	}),
 	// Older currencies (older-currencies.ts), checked against the articles on 2026-12-04.
 	...OLDER.flatMap((o) =>
 		(o.successors ?? []).map((x) => ({
