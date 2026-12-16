@@ -580,6 +580,18 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://celt.ucc.ie/published/T100001A.html',
 		html: true
 	},
+	'phillips-1866': {
+		citation:
+			'Phillips, H. (1866). Continental Paper Money: Historical Sketches of American Paper Currency, Second Series. Roxbury, Mass.: W. Elliot Woodward, pp. 25, 183 and 206–207 (Appendix D)',
+		url: 'https://archive.org/details/continentalpaper00phil',
+		text: 'https://archive.org/download/continentalpaper00phil/continentalpaper00phil_djvu.txt'
+	},
+	'bullock-1895': {
+		citation:
+			'Bullock, C. J. (1895). The Finances of the United States from 1775 to 1789. Bulletin of the University of Wisconsin, Economics, Political Science and History Series 1(2), pp. 133 and 138',
+		url: 'https://archive.org/details/cu31924014007516',
+		text: 'https://archive.org/download/cu31924014007516/cu31924014007516_djvu.txt'
+	},
 	'schwab-1901': {
 		citation:
 			'Schwab, J. C. (1901). The Confederate States of America, 1861–1865: A Financial and Industrial History of the South during the Civil War. New York: Scribner, pp. 9, 65 and 166–167',

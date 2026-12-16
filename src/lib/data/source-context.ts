@@ -139,6 +139,13 @@ export const CONTEXT: Record<
 		context:
 			'The yearly premium on gold in Argentina for 1885–1898, when its paper peso floated: what makes a paper peso’s rate out of a gold one’s.'
 	},
+	'phillips-1866': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1775–76, at par before any scale, and for 1781, five months.',
+		context:
+			'Continental currency, 1777–1781: Pennsylvania’s legal scale of depreciation, the dollars of the Continental bills for one Spanish dollar, month by month; the year’s mean, valued at the Spanish dollar’s silver.'
+	},
 	'schwab-1901': {
 		group: 'fx',
 		tier: 'B',

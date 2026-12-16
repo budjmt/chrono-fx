@@ -948,6 +948,19 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(history.fx.CUP!, 1896) ?? null).toBeNull();
 	});
 
+	it('values Continental currency by Pennsylvania’s scale of depreciation (R-093)', () => {
+		// Phillips (1866), p. 207: 1779's months average 21.875 Continental dollars to the Spanish
+		// dollar, 1780's 63.25; both valued in the same silver, so the ratio is the scale's.
+		near(amount(run(1, 'X-XSD', 1779, 'X-USC', 1779, 'cti')), 21.875, 1e-3);
+		expect(run(1, 'X-XSD', 1779, 'X-USC', 1779, 'cti')).toMatchObject({ tier: 'C' });
+		near(amount(run(1, 'X-XSD', 1780, 'X-USC', 1780, 'cti')), 63.25, 1e-3);
+		// At par before any scale, D; 1781 is five months, D; nothing after May 1781.
+		near(amount(run(1, 'X-XSD', 1776, 'X-USC', 1776, 'cti')), 1, 1e-4);
+		expect(run(1, 'X-XSD', 1776, 'X-USC', 1776, 'cti')).toMatchObject({ tier: 'D' });
+		near(amount(run(1, 'X-XSD', 1781, 'X-USC', 1781, 'cti')), 132, 0.01);
+		expect(run(1, 'X-XSD', 1782, 'X-USC', 1782, 'cti').ok).toBe(false);
+	});
+
 	it('values the Confederate dollar by its price of gold, in greenbacks (R-092)', () => {
 		// Schwab (1901), p. 167: 1863's months average 9.008 Confederate dollars for a gold dollar;
 		// at $20.671834 an ounce and the year's gold in greenbacks, 6.12 to the paper dollar.

@@ -84,6 +84,8 @@ export function headingYears(heading: string): [number, number] | undefined {
  */
 export const SECTION_FOR: Partial<Record<string, string>> = {
 	'X-IEO': 'First pound',
+	// The article covers all early American money; its own section (R-093).
+	'X-USC': 'Continental currency',
 	// Not its list of coins.
 	'X-GBS': 'Medieval development',
 	// Currencies an article covers in one section only (ARTICLES): the heading's year is the

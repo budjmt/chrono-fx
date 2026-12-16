@@ -130,7 +130,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       |             | R-088                                        |
 | [R-091](#r-091) | Years older currencies came into use, not their data's first year                | P2  | done       | Claude Code |                                              |
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | open       | Claude Code |                                              |
-| [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       |             |                                              |
+| [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       | Claude Code |                                              |
 | [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | open       |             |                                              |
 | [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       |             |                                              |
 | [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       |             |                                              |
@@ -1044,6 +1044,12 @@ the Continental dollar ("not worth a Continental"), is not.
      in New England…), so it can join their lineage or be converted through them.
   4. Pictures: freely licensed photographs of the notes.
 - **Acceptance:** S1–S5; a proposed catalog entry with its specie values and tiers, and proposed lineage links.
+- **Integrated in part 2026-12-15 by Claude Code** (commit `R-093: …`), as the user decided: `X-USC`, "Continental
+  currency", 1775–1781, valued in silver through the Spanish dollar by Pennsylvania's scale of depreciation
+  (Phillips 1866, p. 207): 2.625 to the Spanish dollar in 1777, 5.0, 21.875, 63.25, and 132 in January–May 1781, C
+  (1781 D); 1775–76 at par, D. The 1790 funding at one cent on the dollar is in a note; no lineage links (the state
+  pounds convert through the same silver). **Still open:** the new-tenor notes of 1780, monthly values, pictures.
+  [Handoff](investigations/R-093-continental-currency/HANDOFF.md).
 
 <a id="r-094"></a>
 

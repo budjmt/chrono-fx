@@ -2254,6 +2254,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://en.wikipedia.org/wiki/Gold_Reserve_Act'
 		}
 	},
+	'phillips-1866': {
+		id: 'phillips-1866',
+		name: 'Phillips, Continental Paper Money (1866)',
+		url: 'https://archive.org/details/continentalpaper00phil',
+		license: 'Public domain (published 1866)',
+		ref: {
+			type: 'book',
+			author: 'Phillips, H.',
+			date: '1866',
+			title:
+				'Continental paper money: historical sketches of American paper currency, second series',
+			detail: 'Appendix D, scales of depreciation, Pennsylvania, p. 207',
+			publisher: 'W. Elliot Woodward',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/continentalpaper00phil'
+		}
+	},
 	'schwab-1901': {
 		id: 'schwab-1901',
 		name: 'Schwab, The Confederate States of America, 1861–1865',

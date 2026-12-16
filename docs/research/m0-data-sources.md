@@ -1723,6 +1723,24 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   between the gold-coin points and stops them joining); 1071–1160; 1228–1235. Hellenistic and Ptolemaic prices
   (Delos, Reger; Ptolemaic papyri, von Reden) were not found in an open source this pass.
 
+### Continental currency, 1775–1781 (2026-12-15, R-093)
+
+The catalog had no money of the Continental Congress. Added `X-USC`, "Continental currency" (the user's code),
+in `scripts/data/sources/phillips.ts`, filed under the US, valued in silver through the Spanish dollar.
+
+- **Source:** Phillips, _Continental Paper Money_ (1866; public domain, archive.org `continentalpaper00phil`),
+  Appendix D, "Scales of Depreciation for the Settlements with Individuals", Pennsylvania, p. 207, January 1777 –
+  May 1781, read from the page image (the user chose Pennsylvania's scale over Congress's and Bullock's highest
+  rate). Bullock, _The Finances of the United States from 1775 to 1789_ (1895), pp. 132–138, for the comparison
+  table, the 1780 resolution and the funding of 1790 "at the rate of one cent on the dollar".
+- **Figures:** the year's mean, Continental dollars per Spanish dollar: 2.625, 5.0, 21.875, 63.25, and 132 (1781,
+  five months). 1775–76 at par (the user's choice), as no scale recognizes depreciation before 1777.
+- **Rule (derived):** times the Spanish dollar of 1772 to the ounce (31.1034768 / 24.443 = 1.27249), points on
+  the silver hub with no joining (`reach` 0). Tiers C, and D for 1775–76 and 1781.
+- **Checked against** the Philadelphia merchants' books (Phillips, p. 218): the scale lags the market by a month
+  or two at the end of 1780 (December: 75 against 100).
+- **Open** (R-093): the new-tenor notes of 1780; monthly values; pictures.
+
 ### The Confederate States dollar, 1861–1865 (2026-12-15, R-092)
 
 The catalog had no money of the Confederacy. Added `X-XCD`, "Confederate States dollar" (the user chose the code;
