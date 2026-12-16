@@ -858,6 +858,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/MemoireSurLesVariationsDeLaLivreTournoisDepuisLeRegneDeSaint-louis'
 		}
 	},
+	'goitein-1967': {
+		id: 'goitein-1967',
+		name: 'Goitein, A Mediterranean Society, vol. I (1967): the price of full silver in gold dinars, from the Cairo Geniza',
+		url: 'https://archive.org/details/mediterraneansoc0001goit_u3j2',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Goitein, S. D.',
+			date: '1967',
+			title: 'A Mediterranean Society, vol. I: Economic Foundations',
+			detail: 'Appendix D, pp. 370, 377, 380, 387',
+			publisher: 'University of California Press',
+			url: 'https://archive.org/details/mediterraneansoc0001goit_u3j2',
+			retrieved: '2026-12-15'
+		}
+	},
 	'devroey-2015': {
 		id: 'devroey-2015',
 		name: 'Devroey, Carolingian coinage and markets (the denier’s weight and silver, 675–877)',

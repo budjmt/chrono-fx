@@ -282,6 +282,12 @@ export const CONTEXT: Record<
 		context:
 			'Wheat in Egypt under the Umayyads, 699–799: prices from the papyri as fractions of a dinar for an “irdabb”, from Ashtor’s table. He takes the irdabb as about 109.7 kg; the papyri measured in the artaba of 38.8 litres, which continues Harper’s Egyptian prices before 674, so that is the value and his reading the range’s other end. Rated E because the measure is inferred. In gold, at the Umayyad dinar. Also gold’s worth in silver in the caliphate, 698–983 (D): Ashtor’s own ratios for the Umayyads and early Abbasids (1:8.5, 1:8.4), then the dinar’s rate in dirhams that his revenue tables imply, turned into ratios at the app’s dinar and dirham weights. These link gold and silver money in those centuries, everywhere, though they are Near Eastern and partly accounting conversions.'
 	},
+	'goitein-1967': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Gold’s worth in silver, 1005–1145, from four letters of the Cairo Geniza that price full silver in gold dinars (Qayrawan, Tunisia, Alexandria). Most of Goitein’s exchange rates are for low-value dirhams of unknown silver and are not used. Rated E: the silver is taken as pure dirhams of 2.97 g, the markets are local, and two prices are of silver when it was scarce.'
+	},
 	'butcher-ponting-2011': {
 		group: 'fx',
 		tier: 'B',

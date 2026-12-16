@@ -10543,6 +10543,59 @@ const ASHTOR_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
 		'959, Upper Mesopotamia 200,000 din. (2.9 m); 964–968, 80,000 din. (1.2 m); Irak 969, 2,800,000 dinars (42 m dirh.), 977–983, 2 m dinars (30 m dirh.)'
 	)
 ];
+/**
+ * Gold in silver 1005–1145, from the Cairo Geniza (Goitein 1967, Appendix D), the user's request of
+ * 2026-12-15 to fill 984–1146 (R-032): the four letters that price full silver, not the low-value
+ * dirhams most of the appendix is about, in gold dinars. Ratios at the canonical dirham of 2.97 g
+ * (taken as pure) and the app's Fatimid dinar of 4.25 g (derived). E: the silver's fineness is
+ * assumed, the markets are Qayrawan and Alexandria, and the Alexandrian prices are of scarce silver.
+ */
+const GOITEIN = (page: number, quote: string) => book('goitein-1967', page, quote);
+const FATIMID_DINAR_G = 4.25;
+const goitein = (
+	years: [Year, Year],
+	perDinar: [number, number],
+	what: string,
+	cite: Citation
+): (typeof GOLD_IN_SILVER)[number] => {
+	const ratio = (n: number) => Math.round(((n * DIRHAM_G) / FATIMID_DINAR_G) * 10) / 10;
+	const [lo, hi] = perDinar;
+	return {
+		years,
+		ratio: ratio((lo + hi) / 2),
+		...(lo !== hi ? { low: ratio(lo), high: ratio(hi) } : {}),
+		tier: 'E',
+		source: 'goitein-1967',
+		what: `${what}; at ${DIRHAM_G} g of silver a dirham and ${FATIMID_DINAR_G} g of gold a dinar (derived, the silver taken as pure)`,
+		cite
+	};
+};
+const GOITEIN_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
+	goitein(
+		[1005, 1035],
+		[17 - 1 / 6, 17 - 1 / 6],
+		'Qayrawan, about 1005–1035: “the price of silver … namely the coined one, is 17 less one daniq” a dinar (Goitein, App. D sec. 5), Spanish dirhams being plentiful',
+		GOITEIN(370, 'namely the coined one, is 17 less one daniq')
+	),
+	goitein(
+		[1040, 1070],
+		[11.5 - 1 / 24, 11.5 - 1 / 24],
+		'Tunisia, about 1040–1070: silver sold by weight “at the price of 11-½ less one kharruba per dinar” (sec. 30; perhaps Byzantine coin, as Grierson suggests)',
+		GOITEIN(377, 'I sold the silver at the price of 11-½ less one kharruba per dinar')
+	),
+	goitein(
+		[1120, 1120],
+		[100 / 8.5, 100 / 8.5],
+		'Alexandria, about 1120: “hundred pieces of silver cost 8-½ dinars” (sec. 90, nuqra)',
+		GOITEIN(387, 'hundred pieces of silver cost 8-½ dinars')
+	),
+	goitein(
+		[1125, 1145],
+		[100 / 8, 100 / 7.875],
+		'Alexandria, about 1125–1145: nuqra, full silver coins, “rare in Alexandria”, 100 for 8 to 7⅞ dinars (sec. 49)',
+		GOITEIN(380, '100 are worth 8 to 8 less one eighth')
+	)
+];
 const GOLD_IN_SILVER: {
 	years: [Year, Year];
 	ratio: number;
@@ -10576,6 +10629,7 @@ const GOLD_IN_SILVER: {
 		)
 	},
 	...ASHTOR_GOLD_SILVER,
+	...GOITEIN_GOLD_SILVER,
 	{
 		// Odo of Deuil's account of the Second Crusade (1147): 2 deniers of 0.39 g of silver for
 		// 1/48 of a hyperpyron of 3.65 g of gold.

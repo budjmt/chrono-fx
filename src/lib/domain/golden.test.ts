@@ -1236,8 +1236,8 @@ describe('golden: in wheat (M5)', () => {
 		// From 1177 England: the Pipe Rolls' purchases (D), joined to Clark's 1208 (E).
 		expect(run(1, 'XAG', 1179, 'X-XWT', 1179, 'cti')).toMatchObject({ ok: true, tier: 'D' });
 		expect(run(1, 'XAG', 1200, 'X-XWT', 1200, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		// 1100 is joined in gold, but silver has no price in gold that year.
-		expect(run(1, 'XAG', 1100, 'X-XWT', 1100, 'cti').ok).toBe(false);
+		// 1100 is joined in gold; silver reaches it through the Geniza's gold:silver (Goitein, E).
+		expect(run(1, 'XAG', 1100, 'X-XWT', 1100, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		expect(run(1, 'XAU', 1100, 'X-XWT', 1100, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		// England from 1208 (Clark's file), C, and joined between its years, E.
 		expect(run(1, 'XAG', 1230, 'X-XWT', 1230, 'cti')).toMatchObject({ ok: true, tier: 'C' });
@@ -2435,8 +2435,8 @@ describe('golden: gold against silver, 1344–1788 (M5)', () => {
 		expect(run(1, 'XAU', 1351, 'XAG', 1351, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
-	it('leaves no ratio where none is shipped (651–1146)', () => {
-		expect(run(1, 'XAU', 1000, 'XAG', 1000, 'cti').ok).toBe(false);
+	it('ships a ratio for 651–1146 since R-032 (Ashtor, Goitein), joined where it has none (E)', () => {
+		expect(run(1, 'XAU', 1000, 'XAG', 1000, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('prices gold in pounds near Newton’s £3 17s 10½d an ounce of 22-carat gold (1717)', () => {
@@ -2572,8 +2572,9 @@ describe('golden: wheat in medieval England (M5)', () => {
 		// 1260: 57 pence a quarter (Rogers via Allen–Unger), 27.3 g of silver a hectolitre.
 		near(31.1034768 / HL_PER_OZ(1260), 27.3, 5e-3);
 		expect(run(1, 'XAG', 1400, 'X-XWT', 1400, 'cti')).toMatchObject({ ok: true, tier: 'B' });
-		// Between Egypt's last price (c. 700) and England's first: nothing in silver.
-		expect(run(1, 'XAG', 1000, 'X-XWT', 1000, 'cti').ok).toBe(false);
+		// Between Egypt's last price (c. 700) and England's first, silver buys Byzantium's wheat
+		// through the caliphate's and the Geniza's gold:silver (R-032).
+		expect(run(1, 'XAG', 1000, 'X-XWT', 1000, 'cti').ok).toBe(true);
 	});
 
 	it('continues with Mitchell’s averages to 1914', () => {
@@ -4304,9 +4305,15 @@ describe('golden: gold in silver in the caliphate, from Ashtor (R-032)', () => {
 		near(ratio(870), (24.8 * 2.97) / 4.08, 5e-3);
 		near(ratio(970), (14.75 * 2.97) / 3.95, 5e-3);
 	});
-	it('gives silver money days of work to 983, and none 984–1146', () => {
-		expect(run(1, 'GBP', 900, 'USD', 2019, 'labour').ok).toBe(true);
-		expect(run(1, 'GBP', 1000, 'USD', 2019, 'labour').ok).toBe(false);
-		expect(run(1, 'GBP', 1147, 'USD', 2019, 'labour').ok).toBe(true);
+	it('gives silver money days of work from 765 on', () => {
+		for (const y of [765, 900, 1000, 1100, 1147])
+			expect(run(1, 'GBP', y, 'USD', 2019, 'labour').ok).toBe(true);
+	});
+	it('takes 1005–1145 from the Geniza’s prices of full silver (Goitein), E', () => {
+		near(ratio(1020), ((17 - 1 / 6) * 2.97) / 4.25, 5e-3); // Qayrawan
+		near(ratio(1120), (100 / 8.5) * (2.97 / 4.25), 5e-3); // Alexandria
+		expect(run(1, 'XAG', 1020, 'XAU', 1020, 'cti')).toMatchObject({ tier: 'E' });
+		// 984–1004 joined between Ashtor's 983 and Qayrawan, E.
+		expect(run(1, 'XAG', 995, 'XAU', 995, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 });

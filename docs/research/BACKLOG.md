@@ -1025,8 +1025,10 @@ Codex verified the [Deep Research report](investigations/R-032-medieval-gold-sil
 - **Scope:** Out: the miliaresion's tariff and the mancus (shown not to be metal ratios).
 - **Done 2026-12-15 (Claude Code, the user's decision):** 698–983 from Ashtor (1976), D: his stated 1:8.5 and 1:8.4
   (p. 84) and the dinar's rate in dirhams implied by his revenue tables (pp. 172–174), at the app's dinar and dirham
-  ([m0-data-sources](m0-data-sources.md), "Gold against silver in the caliphate"). 651–697 joins 650 (E). Still open:
-  984–1146, and a ratio from a western or Byzantine source to check the Near Eastern one.
+  ([m0-data-sources](m0-data-sources.md), "Gold against silver in the caliphate"). 651–697 joins 650 (E). **Done
+  2026-12-15:** 1005–1145 from the Cairo Geniza (Goitein 1967, App. D, four prices of full silver, E), joined to
+  983 and 1147, so 651–1146 has a ratio throughout. Still open: a ratio from a western or Byzantine source to check
+  the Near Eastern one, and the fineness of the Geniza's full silver.
 - **Acceptance:** S1–S5; licence of each source quoted; agreement with MMIE's figures stated (as a check).
 
 <a id="r-033"></a>

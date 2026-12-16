@@ -1757,6 +1757,13 @@ export const BOOKS = {
 		file: '.cache/books/ehrenkreutz-1959.pdf',
 		offset: -126
 	},
+	'goitein-1967': {
+		citation:
+			'Goitein, S. D. (1967). A Mediterranean Society, vol. I: Economic Foundations. Berkeley: University of California Press, Appendix D, “The Exchange Rate of Gold and Silver Money”',
+		url: 'https://archive.org/details/mediterraneansoc0001goit_u3j2',
+		file: '.cache/books/goitein-1967-1.pdf',
+		offset: 36
+	},
 	'iranica-dinar': {
 		citation: 'Bates, M. L., “Dinar. ii. In Islamic Persia”, Encyclopædia Iranica',
 		url: 'https://www.iranicaonline.org/articles/dinar/dinar-ii-in-islamic-persia/',

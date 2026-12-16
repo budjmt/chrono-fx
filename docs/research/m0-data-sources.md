@@ -1488,6 +1488,18 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   the Abbasid dinar's gold (Ehrenkreutz: 4.08 g, 4.00 g in 813–832, 3.95 g after 945). Budget figures are accounting
   conversions; the ratio is Near Eastern but feeds the global gold–silver link, so gold and silver money convert into
   each other in every method then. MMIE's 10.5–13.0 (not shipped) is above the stated ratios and below 786–809 and 870. Not found: a figure for 984–1146 (Ashtor reports silver scarce and debased dirhams then, with no rate).
+- **Gold against silver 1005–1145, from the Cairo Geniza (2026-12-15, R-032):** E. S. D. Goitein, _A Mediterranean
+  Society_, vol. I (1967), Appendix D, "The Exchange Rate of Gold and Silver Money", read from a copy in the user's
+  cache (copyrighted; figures cited as facts, short quotes; checked by `pnpm data:citations`). Most of its 92
+  entries price the dinar in low-value dirhams (1:30 to 1:50, "the dirhem in common use was not the nuqra, but the
+  low-value coin", p. 390), whose silver is unknown: not used. Four price full silver in dinars: Qayrawan about
+  1005–1035, coined silver "17 less one daniq" (sec. 5, p. 370); Tunisia about 1040–1070, silver sold by weight "at
+  the price of 11-½ less one kharruba per dinar" (sec. 30, p. 377); Alexandria about 1120, "hundred pieces of silver
+  cost 8-½ dinars" (sec. 90, p. 387); Alexandria about 1125–1145, nuqra "rare", "100 are worth 8 to 8 less one
+  eighth" (sec. 49, p. 380). Ratios at a pure dirham of 2.97 g and the app's Fatimid dinar of 4.25 g: 11.8, 8.0,
+  8.2 and 8.8 (8.7–8.9), derived. E: fineness assumed, local markets, scarce silver at Alexandria. With the joins
+  (E) the gold–silver link now runs without a gap from 650 to 1147, and silver money has days of work and wheat for
+  984–1146. Not used: sec. 24 (Qayrawan 1045–1057, about 17, a damaged reading), sec. 4 (Tunisia 1029, "1:12?").
 - **Crete, 1176, not 1161: the Patmos commutation re-dated (2026-12-15, R-088):** D, was E. _Βυζαντινά έγγραφα της
   Μονής Πάτμου_, vol. A, _Αυτοκρατορικά_, ed. E. L. Vranousi (EIE, 1980; CC BY-NC-ND 4.0, as vol. B), read from the
   user's download (`.cache/books/patmos-1-1980.pdf`). Doc. 22, an order of Manuel I: the 700 modioi of wheat from
