@@ -2320,6 +2320,15 @@ export const BOOKS = {
 		fixes: [['at  11 00,', 'at  1100,']]
 	},
 	// Open access (CC BY 4.0) on SSOAR: Metz's summary of his 1990 book on the Lower Rhine's money.
+	// Frankfurt's royal and city mint, its heller and its money of account (R-091, R-079). Copyright; published
+	// freely online by the Verein für hessische Geschichte, so short quotations only.
+	'schneider-2010': {
+		citation:
+			'Schneider, K. (2010). Turnosen, Englische und Heller – Frankfurts Währung im 15. und 16. Jahrhundert. Zeitschrift des Vereins für hessische Geschichte 115, 101–125',
+		url: 'https://www.vhghessen.de/inhalt/zhg/ZHG_115/Schneider_Turnosen.pdf',
+		file: '.cache/books/schneider-2010.pdf',
+		offset: -100
+	},
 	'metz-1991': {
 		citation:
 			'Metz, R. (1991). Coins, Moneys of Account and Price Movements: The Lower Rhine Region in a European Context, 1350–1800. Historical Social Research 16 (1), 60–82',

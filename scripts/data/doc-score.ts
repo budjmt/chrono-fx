@@ -18,6 +18,15 @@ export interface DocScore {
  * The name without CLDR's year range or the app's own qualifier ("(to 1975)", "(troy ounce)"),
  * in lower case, for finding it in text: the Uruguayan peso article names "Uruguayan peso".
  */
+/**
+ * Whether lowercased text states an astronomical year: a year of the common era as its digits, one before it
+ * (0 is 1 BCE) as "211 BCE", "211 BC" or "211 B.C.".
+ */
+export function yearInText(year: number, lower: string): boolean {
+	if (year > 0) return lower.includes(String(year));
+	return new RegExp(`(?<![0-9])${1 - year}\\s?b\\.?\\s?c`).test(lower);
+}
+
 export const baseName = (name: string) =>
 	name
 		.replace(NAME_YEARS, '')
@@ -65,10 +74,9 @@ export function scoreDoc(
 		missing.push('600+ characters of text');
 	} else missing.push('250+ characters of text');
 	// 1: its years.
-	const years = [c.validFrom, c.validTo].filter((y) => y !== undefined).map(String);
 	add(
 		1,
-		years.some((y) => lower.includes(y)),
+		[c.validFrom, c.validTo].some((y) => y !== undefined && yearInText(y, lower)),
 		'its years in the text'
 	);
 	// 1: its country, by name.

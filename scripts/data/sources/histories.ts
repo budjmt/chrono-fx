@@ -1119,6 +1119,12 @@ export const HISTORIES: History[] = [
 					'As it became increasingly difficult to obtain silver for the Ptolemaic kingdom, bronze coinage largely replaced silver in Egypt.',
 					"Early Ptolemaic silver coinage was struck from pure silver, but by the time of Cleopatra VII it had suffered a very large degree of debasement. Despite the economic difficulties in the Ptolemaic realm, economically notable debasement began in 136 BC. After Cleopatra VII's economic reform in 51 BC a type of stater that was only one third silver was issued."
 				])
+			),
+			en(
+				wiki(
+					'Ancient Egypt',
+					'Egypt became a province of the Roman Empire in 30 BC, following the defeat of Mark Antony and Ptolemaic Queen Cleopatra VII by Octavian (later Emperor Augustus) in the Battle of Actium.'
+				)
 			)
 		]
 	},
@@ -1153,6 +1159,12 @@ export const HISTORIES: History[] = [
 					'enwiki-seleucid-coinage',
 					'After Antiochus III was defeated in a war against Rome and a large war indemnity had to be paid, silver coinage became scarcer and lighter. There were few new silver coins struck for two decades after the defeat. Bronze mostly replaced silver in mints between 173 BC and 171 BC.'
 				)
+			),
+			en(
+				doc('enwiki-seleucid-coinage', [
+					'Anchor was the symbol of Seleucid dynasty starting from the reign of Seleucus I Nicator in 305 BC, and it was used by his successors.',
+					"Origins of the anchor as a symbol is obscure, but there are several theories about the origin. For instance, it may commemorate Seleucus' career under Ptolemaic rule between 315 BC and 312 BC."
+				])
 			)
 		]
 	},
@@ -4771,6 +4783,12 @@ export const HISTORIES: History[] = [
 					'enwiki-karshapana',
 					'The punch-marked coins were called "Kārṣāpaṇa" because they weighed one kārsha each.'
 				)
+			),
+			en(
+				doc(
+					'enwiki-coinage-of-india',
+					'Sometime around 600BC in the lower Ganges valley in eastern India a coin called a punchmarked Karshapana was created.'
+				)
 			)
 		]
 	},
@@ -5915,6 +5933,39 @@ export const HISTORIES: History[] = [
 					'El Tesoro Nacional emitió billetes de ocho reales en 1812 y 1813, seguido de billetes de tres y cinco pesos entre 1814 y 1819.',
 					'En 1889, el Banco Español de Puerto Rico emitió billetes con denominaciones de 5, 10, 20, 50, 100 y 200 pesos. El Ministerio de Ultramar emitió papel moneda con el valor de 1 peso. Los primeros billetes emitidos bajo la dominación estadounidense los hizo el Banco Español con valor de cinco pesos y estampados con las palabras ¨Moneda americana¨. La segunda emisión incluía pesos y dólares.'
 				])
+			)
+		]
+	},
+	{
+		id: 'X-DEF',
+		excerpts: [
+			de(
+				book(
+					'schneider-2010',
+					103,
+					'Frankfurt war ab etwa 1160 königliche Münzstätte, die gleichermaßen Wetterauer Brakteaten sowie Pfennige und halbe Pfennige (Hälblinge) im Stil der Kölner Pfennige herstellte. Im Jahr 1235 überließ König Heinrich (VII.) den Bürgern die Hälfte der Münzeinkünfte, König Richard von Cornwall bestätigte dies 1257.'
+				)
+			),
+			de(
+				book('schneider-2010', 104, [
+					'Um 1350 verfügte sie die Vorlage aller Heller vor ihrer Verwendung im Handel und beim Wechsel zur Kontrolle und erklärte, alte Heller seien Basis der Frankfurter Währung.',
+					'Nachdem Kaiser Karl IV. 1356 angeordnet hatte, die Nürnberger Heller zu kennzeichnen, wurden in Frankfurt Heller mit Adler und Krone geschlagen.'
+				])
+			),
+			de(
+				book('schneider-2010', 106, [
+					'Sigismund gestattete der Stadt die Prägung von Turnosen, Englischen und Hellern.',
+					'Wiederholt verfügte der Rat, dass Turnosen (Altturnos), (Lewen) Englische und alte Heller die alleinige Währung in der Stadt sein sollten.',
+					'Frankfurt blieb bis ins 16. Jahrhundert dabei und schuf sich eine stabile lokale Währung.',
+					'In Frankfurt galten folgende Währungsverhältnisse: 1 Pfund = 20 Schilling zu je 9 Hellern, 1 Gulden zu 24 Schilling zu je 9 Hellern als Rechenwährung sowie 1 Turnos zu 20 Hellern, 1 Englisch zu 7 Hellern als Spezieswährung.'
+				])
+			),
+			de(
+				book(
+					'schneider-2010',
+					121,
+					'Als das Reich eine Reform des Münzwesens beriet und 1522 auf dem Reichstag in Nürnberg eine Reichsmünzordnung vorbereitet wurde, wünschte Frankfurt ein Fortbestehen der bisherigen Verhältnisse, doch gingen die Reichsmünzordnungen von Esslingen von 1524 und die folgenden von 1551 und 1559 an der Frankfurter Sonderwährung vorüber, deren Ausmünzung um 1540 zunächst zum Erliegen kam.'
+				)
 			)
 		]
 	}
