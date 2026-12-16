@@ -88,17 +88,20 @@ test('where one currency gives way to the next, its point shows both cards', asy
 	} else {
 		// Cut in two: each half shows its own currency.
 		const halves = dialog.locator('.dot.half');
-		await (
-			await reveal(
-				dialog,
-				dialog.getByRole('button', { name: /^CZK · Czech Koruna: show its card/ })
-			)
-		).click();
+		// Fitted to the screen's width, every lane across, a half is too small to choose: zoom in.
+		for (let i = 0; i < 5; i++) await dialog.getByRole('button', { name: 'Zoom in' }).click();
+		const czk = await reveal(
+			dialog,
+			dialog.getByRole('button', { name: /^CZK · Czech Koruna: show its card/ })
+		);
+		await czk.click();
 		await expect(card.getByRole('heading')).toHaveText([/Czech Koruna/]);
 		await page.keyboard.press('Escape');
+		// The other half of the same point, not where the Czechoslovak koruna starts in 1953.
+		const row = await czk.getAttribute('data-row');
 		await dialog
 			.getByRole('button', { name: /^CSK · .*: show its card/ })
-			.first()
+			.and(dialog.locator(`[data-row="${row}"]`))
 			.click();
 		await expect(card.getByRole('heading')).toHaveText([/Czechoslovak/]);
 		expect(await halves.count()).toBeGreaterThan(1);
