@@ -24,6 +24,7 @@ interface History {
 	excerpts: Excerpt[];
 }
 
+const LOCATELLI = (page: number, quote: string | string[]) => book('locatelli-2025', page, quote);
 const MERO = (page: number, quote: string | string[]) => book('blet-lemarquand-2010', page, quote);
 const PAMUK = (page: number, quote: string | string[]) => book('pamuk-2000', page, quote);
 const DOC5 = (page: number, quote: string | string[]) => book('grierson-doc5-1999', page, quote);
@@ -1772,6 +1773,29 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Statute of Labourers 1351',
 					'Item that carpenters masons and tilers and other workmen of houses shall not take by the day further work except in the manner as they were wont to do, that is to say, a master carpenter 3 d and other carpenters 2 d; a master mason 4 d and other masons 3 d and their servants 1½ d;'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITP',
+		excerpts: [
+			en(
+				LOCATELLI(57, [
+					'Starting in the 1150s, due to the increasing demand for money and the progressive debasement of the circulating denari, other Tuscan centres began to produce their own coinage: new mints were opened first in Pisa in 1155, followed by Siena and Volterra between 1186 and 1189, and eventually Arezzo and Florence in the second and third decades of the thirteenth century.',
+					'Between the late twelfth and early thirteenth centuries, in particular, it was the Pisan denaro that dominated the Florentine currency, as attested by the above-mentioned treaty with Pisa of 1171 and by later evidence from the Florentine archives.'
+				])
+			),
+			en(
+				LOCATELLI(
+					91,
+					'Generally, the standard money of account for contracts redacted in Florence and its contado between 1171 and 1181 was the denari of Lucca and Pisa, and from the middle of 1181 onwards, it was the Pisan coinage alone.'
+				)
+			),
+			en(
+				LOCATELLI(
+					96,
+					'On Friday, 18 September 1243, the Florentine Brocardo son of Ricovero acknowledged that he owed Maffeo d’Afflitto of Scala (near Amalfi) the sum of £465 in denari of Lucca or Pisa for 100 ounces of gold of the weight of Naples, which he promised to pay in a week in the city of Pisa.'
 				)
 			)
 		]

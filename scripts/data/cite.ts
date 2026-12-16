@@ -2051,6 +2051,17 @@ export const BOOKS = {
 		// The scan's text layer: a space after an opening quotation mark.
 		fixes: [['is  "  Con- ', 'is  "Con- ']]
 	},
+	// Pisa's denaro and Florence's money of account before the florin (R-079). Open access
+	// (CC BY-NC-ND), read from a copy in the user's cache.
+	'locatelli-2025': {
+		citation:
+			'Locatelli, S. (2025). The Florentine Florin: The Politics and Culture of Money in the Middle Ages. Manchester: Manchester University Press',
+		url: 'https://library.oapen.org/handle/20.500.12657/101219',
+		file: '.cache/books/florin-9781526158147.pdf',
+		offset: 19,
+		// The typesetting puts a zero-width space after each hyphen where a line may break.
+		fixes: [['-\u200b', '-']]
+	},
 	'chalmers-1893': {
 		citation: 'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO',
 		url: 'https://archive.org/details/historyofcurrenc00chaluoft',
