@@ -1804,7 +1804,24 @@ export const HISTORIES: History[] = [
 					'per molto tempo la Zecca di Pisa, e Lucca batterono monete di egual valore',
 					'In appresso però qualche leggier mutazione si andò facendo ; mentre trovo che negli anni 1319. 1348. e 1355 la Moneta Lucchese era deteriorata dal valore della Pisana per circa una settima parte'
 				])
-			)
+			),
+			it(
+				book(
+					'carli-1754',
+					345,
+					'Per dir poi qualche cosa delle monete Pisane prima di detto tempo, in corrispondenza di quelle di Lucca ; osservaremo, che nel MCCCXL il Fiorino valeva in Pisa lire tre ; come nel MCCCXXXVIII in Lucca ne valeva due, e Soldi diciotto. La notizia si ricava da Paolo Tronci'
+				)
+			),
+			{
+				// After the last, with only the footnote mark 1 between.
+				follows: true,
+				lang: 'it',
+				cite: book(
+					'carli-1754',
+					345,
+					"; ove dice, che il famoso Giureconsulto Bartolo si chiamò a leggere in quella Università con Salario di CL Fiorini , di Lire III l'uno di moneta Pisana."
+				)
+			}
 		]
 	}
 ];

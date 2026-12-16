@@ -2091,6 +2091,25 @@ export const BOOKS = {
 			]
 		]
 	},
+	// The florin at 3 Pisan lire in 1340 (R-079). The scan's own text layer reads the long s as f;
+	// read by OCR in old Italian.
+	'carli-1754': {
+		citation:
+			'Carli, G. R. (1754). Delle monete e dell’instituzione delle zecche d’Italia, vol. I. L’Aia [Venice]',
+		url: 'https://archive.org/details/dellemoneteedell01carl',
+		file: '.cache/books/carli-1754-1.pdf',
+		offset: 24,
+		ocrPages: [345],
+		ocrLang: 'ita_old',
+		// OCR's slips on p. 345, from the page image.
+		fixes: [
+			['nel MCCOCXL il Fiorino', 'nel MCCCXL il Fiorino'],
+			['tre: come nel MCCOCXXRXVIII', 'tre ; come nel MCCCXXXVIII'],
+			['La notizia fi ricava', 'La notizia ſi ricava'],
+			['Giureconſulto Barzolo', 'Giureconſulto Bartolo'],
+			['re IIl l’uno', 're III l’uno']
+		]
+	},
 	'chalmers-1893': {
 		citation: 'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO',
 		url: 'https://archive.org/details/historyofcurrenc00chaluoft',
