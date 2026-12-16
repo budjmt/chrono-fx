@@ -9854,6 +9854,20 @@ export const FLAG_ERAS: Record<string, FlagEra[]> = {
 			)
 		}
 	],
+	// The Protectorate's white, red and blue tricolour, not Czechoslovakia's flag of 1920 (today
+	// Czechia's), which the code CZ finds and the Protectorate's government banned.
+	'X-CZB': [
+		{
+			file: 'Flag of Bohmen und Mahren.svg',
+			of: 'the Protectorate of Bohemia and Moravia',
+			from: 1939,
+			to: 1945,
+			cite: doc('cswiki-vlajka-protektoratu', [
+				'třemi vodorovnými pruhy: bílým, červeným a modrým',
+				'Nová vlajka byla přijata na základě zákonného nařízení protektorátní vlády č. 222/1939 Sb. dne 19. září 1939.'
+			])
+		}
+	],
 	// Not the Weimar tricolour, which is today's flag (the Deutsche Mark's), nor the swastika flag
 	// (EXCLUDED_FLAG_FILES): the black-white-red tricolour, a national flag again from 1933.
 	'X-DER': [

@@ -126,6 +126,16 @@ describe('issuers', () => {
 		expect(index.get('X-XLT')!.icon?.kind).toBe('coin');
 	});
 
+	it('gives the Protectorate’s koruna its own flag, not the country’s of today', () => {
+		const koruna = index.get('X-CZB')!;
+		expect(koruna.icon).toMatchObject({
+			kind: 'era-flag',
+			alt: 'Flag of the Protectorate of Bohemia and Moravia, 1939–1945'
+		});
+		expect(koruna.images?.some((i) => i.alt.startsWith('Flag of Czechia'))).toBe(false);
+		expect(koruna.notation).toMatchObject({ position: 'after' });
+	});
+
 	it('names the polities no country stands for', () => {
 		expect(index.get('X-XRS')!.issuers).toEqual(['X-ROM', 'X-BYZ']);
 		expect(catalog.territoryNames).toMatchObject({

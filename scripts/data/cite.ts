@@ -1214,6 +1214,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20260930052630id_/https://fr.wikipedia.org/wiki/Assignat',
 		html: true
 	},
+	'cswiki-vlajka-protektoratu': {
+		citation:
+			'Wikipedia (Čeština), „Vlajka Protektorátu Čechy a Morava“ (Internet Archive copy, 2026-02-13)',
+		url: 'https://cs.wikipedia.org/wiki/Vlajka_Protektor%C3%A1tu_%C4%8Cechy_a_Morava',
+		text: 'https://web.archive.org/web/20260213011021id_/https://cs.wikipedia.org/wiki/Vlajka_Protektor%C3%A1tu_%C4%8Cechy_a_Morava',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
