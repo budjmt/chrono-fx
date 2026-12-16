@@ -162,6 +162,84 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	['Norwegian speciedaler', 'renamed as the speciedaler in 1816'],
+	[
+		'Norwegian speciedaler',
+		'and the lower-valued Rigsdaler courant worth 4⁄5th of specie or 96 skillings'
+	],
+	[
+		'Costa Rican peso',
+		'It was initially subdivided into 8 reales and circulated alongside the earlier currency, the real'
+	],
+	['North Korean won', 'North Korea continued using the Korean yen for two years'],
+	['Korean yen', 'was replaced by the South Korean won and the North Korean won at par'],
+	['Malagasy franc', 'was pegged at par to the French franc'],
+	[
+		'Malagasy franc',
+		'The Madagascar-Comores CFA franc (XMCF) replaced the franc of Madagascar on 26 December 1945'
+	],
+	['Malagasy franc', 'The CFA franc was worth 1.7 French francs until 1948'],
+	['CFP franc', 'The CFP franc was created in December 1945, together with the CFA franc'],
+	[
+		'Daric',
+		"Their use ended with Alexander the Great's invasion in 330 BC, after which they were mostly melted down and recoined as coins of Alexander."
+	],
+	[
+		'Carthaginian currency',
+		'After the Punic Wars, Carthaginian coinage was replaced by Roman currency.'
+	],
+	[
+		'Ptolemaic coinage',
+		'After Egypt was annexed into the Roman Empire and the Ptolemaic dynasty ceased to exist, its currency still remained in circulation.'
+	],
+	[
+		'Roman currency',
+		'Although the value of these tetradrachms can be reckoned as being equivalent to that of the denarius'
+	],
+	[
+		'Parthian coinage',
+		'Design-wise, Parthian coinage was based on Seleucid and Achaemenid satrapal coinage.'
+	],
+	['Parthian coinage', 'was only minted in Seleucia, first conquered by the Parthians in 141 BC'],
+	[
+		'Sasanian coinage',
+		'Following the Arab conquest of Iran, the Umayyad Caliphate copied Sasanian coinage'
+	],
+	[
+		'Coinage of India',
+		'The extensive coinage of the Kushan Empire (1st–3rd centuries CE) continued to influence the coinage of the Guptas (320 to 550 CE)'
+	],
+	[
+		'Aksumite currency',
+		'until it began its decline in the first half of the 7th century where they started using Dinar'
+	],
+	['Stavraton', 'was a type of silver coin used during the last century of the Byzantine Empire'],
+	['Mamluk Sultanate', 'was conquered by the Ottoman Empire in 1517'],
+	['Rupee', 'issued a coin of silver, weighing 178 grains, which was also termed the Rupiya'],
+	[
+		'Shell money',
+		'Cowries or kaudi were used as means of exchange in India since ancient times up to around 1830.'
+	],
+	[
+		'Shell money',
+		'the use of the kaudi was abolished by the British East India Company in 1805 in favour of silver'
+	],
+	['Republic of Pisa', 'It lost its independence to Florence in 1406.'],
+	['Dutch guilder', 'equal to 2 Flemish grote or 3 Brabant grote'],
+	['Dutch guilder', 'The gulden, equal to 20 stuiver or 32.6 g fine silver'],
+	['Goldgulden', 'The Gulden was now set at 75 Kreuzer'],
+	['South German gulden', 'It was divided into 60 kreuzer'],
+	['Ducat', 'The still-pure gold coins of Hungary were henceforth called ducats.'],
+	['South German gulden', 'when the gold-silver price ratio dropped from 15 to 14.5'],
+	[
+		'Romanian leu',
+		'On 22 April 1867, a bimetallic currency was adopted, with the leu equal to 5 grams of 83.5% silver or 0.29032 grams of gold.'
+	],
+	['Yuan (currency)', 'The Chinese yuan was subdivided into 1,000 cash'],
+	['Yuan (currency)', 'It replaced copper cash and various silver ingots called sycees.'],
+	['Yuan (currency)', 'The sycees were denominated in tael.'],
+	['Yuan (currency)', 'The yuan was valued at 0.72 tael'],
+	['Cash (Chinese coin)', 'The last Chinese cash coins were cast in 1912'],
 	['Albanian lek', 'worth 5 Lek'],
 	[
 		'Albanian lek',
@@ -1703,6 +1781,159 @@ export const LINEAGE: LineageLink[] = [
 			note: `${island}’s Act of ${date.slice(0, 4)} made sterling its money of account, converting currency at £${ratio * 100} to £100 sterling`
 		})
 	),
+	// R-024 (2026-12-16): predecessors for currencies that had none, shown only.
+	link('X-DKC', 'X-NOR', '1816', 1.25, 'B', {
+		...WIKI('Norwegian speciedaler', '2026-12-16'),
+		informational: true,
+		note: 'The rigsdaler specie, “renamed as the speciedaler in 1816”, was worth 120 skilling, “and the lower-valued Rigsdaler courant worth 4⁄5th of specie or 96 skillings”: 1.25 rigsdaler courant to the speciedaler.'
+	}),
+	link('X-XSD', 'X-CRP', '1850', 1, 'C', {
+		...WIKI('Costa Rican peso', '2026-12-16'),
+		informational: true,
+		note: 'The Costa Rican peso of 1850 “was initially subdivided into 8 reales and circulated alongside the earlier currency, the real”: the peso of 8 reales, at par.'
+	}),
+	link('X-KRY', 'X-KPA', '1947-12-06', 1, 'B', {
+		...WIKI('Korean yen', '2026-12-16'),
+		informational: true,
+		note: 'North Korea “continued using the Korean yen for two years”, until the first North Korean won was issued on 6 December 1947; the yen “was replaced by the South Korean won and the North Korean won at par”.'
+	}),
+	link('X-FRR', 'X-MGC', '1945-12-26', 1.7, 'B', {
+		...WIKI('Malagasy franc', '2026-12-16'),
+		informational: true,
+		note: 'Madagascar’s franc “was pegged at par to the French franc”; the Madagascar-Comores CFA franc “replaced the franc of Madagascar on 26 December 1945”, and “The CFA franc was worth 1.7 French francs until 1948”.'
+	}),
+	link('X-FRR', 'XPF', '1945-12-26', 2.4, 'C', {
+		...WIKI('CFP franc', '2026-12-16'),
+		informational: true,
+		note: '“The CFP franc was created in December 1945, together with the CFA franc”, to spare the colonies the French franc’s devaluation; it was given a fixed rate only in 1949. The ratio is the app’s own rate for 1946, 2.40 French francs (derived).'
+	}),
+	// R-024 (2026-12-16): successors for the currencies that had none, shown only. Where no source
+	// gives a rate, the ratio is the two currencies' metal in the app's own data (derived).
+	link('X-XPD', 'X-XAR', '-0329', 0.040887, 'D', {
+		...WIKI('Daric', '2026-12-16'),
+		informational: true,
+		note: 'The daric’s “use ended with Alexander the Great’s invasion in 330 BC, after which they were mostly melted down and recoined as coins of Alexander”, on the Attic standard. By the two coins’ metal in 330 BCE, about 24.5 Attic drachmae to the daric (derived).'
+	}),
+	link('X-TNC', 'X-XRD', '-0145', 0.1101, 'D', {
+		...WIKI('Carthaginian currency', '2026-12-16'),
+		informational: true,
+		note: '“After the Punic Wars, Carthaginian coinage was replaced by Roman currency.” By metal, the Carthaginian gold shekel’s 3.24 g at the app’s gold–silver ratio of about 10.4 in 146 BCE against a denarius of 3.70 g, about 9.1 denarii to the shekel (derived).'
+	}),
+	link('X-EGD', 'X-XRD', '-0029', 3.1268, 'D', {
+		...WIKI('Ptolemaic coinage', '2026-12-16'),
+		informational: true,
+		note: '“After Egypt was annexed into the Roman Empire and the Ptolemaic dynasty ceased to exist, its currency still remained in circulation”; Roman Egypt kept a closed system of tetradrachms reckoned equal to the denarius. By the app’s values in 30 BCE, about 3.1 Ptolemaic drachms to the denarius (derived).'
+	}),
+	link('X-XSE', 'X-XPA', '-0140', 0.89327, 'D', {
+		...WIKI('Parthian coinage', '2026-12-16'),
+		informational: true,
+		note: 'The Parthians took Seleucia in 141 BCE, and “Parthian coinage was based on Seleucid and Achaemenid satrapal coinage”. By silver in 62 BCE, about 0.89 Seleucid drachm to the Parthian (derived). Syria went to Rome in 63 BCE.'
+	}),
+	link('X-XSN', 'X-XDH', '0698', 0.698, 'D', {
+		...WIKI('Sasanian coinage', '2026-12-16'),
+		informational: true,
+		note: '“Following the Arab conquest of Iran, the Umayyad Caliphate copied Sasanian coinage”, and Abd al-Malik’s dirham of 698 kept its silver fabric. By silver, the last Sasanian drachm’s 4.0 g against the dirham’s 2.79 g, about 0.70 drachm to the dirham (derived).'
+	}),
+	link('X-INK', 'X-ING', '0320', 0.9, 'D', {
+		...WIKI('Coinage of India', '2026-12-16'),
+		informational: true,
+		note: '“The extensive coinage of the Kushan Empire (1st–3rd centuries CE) continued to influence the coinage of the Guptas (320 to 550 CE)”. By gold, the Kushan dinara’s 8.0 g against the Gupta dinar’s 7.2 g, 0.9 to the Gupta dinar (derived).'
+	}),
+	link('X-ETA', 'X-XUD', '0697', 3.085, 'D', {
+		...WIKI('Aksumite currency', '2026-12-16'),
+		informational: true,
+		note: 'Aksumite coinage ran from about 270 “until it began its decline in the first half of the 7th century where they started using Dinar”. By gold, the last Aksumite coins’ 1.35 g against the Umayyad dinar’s 4.165 g, about 3.1 to the dinar (derived).'
+	}),
+	link('X-XBT', 'X-OTA', '1453', 0.16538, 'D', {
+		...WIKI('Stavraton', '2026-12-16'),
+		informational: true,
+		note: 'The stavraton was “a type of silver coin used during the last century of the Byzantine Empire”, which fell to the Ottomans in 1453; their money was the akçe. By silver in 1448, about 6.0 akçe to the stavraton (derived).'
+	}),
+	link('X-EGA', 'X-OTA', '1517', 0.02015, 'D', {
+		...WIKI('Mamluk Sultanate', '2026-12-16'),
+		informational: true,
+		note: 'The Mamluk Sultanate “was conquered by the Ottoman Empire in 1517”. By the two coins’ metal that year, about 50 akçe to the ashrafi (derived).'
+	}),
+	link('X-INT', 'X-INM', '1540', 1.018, 'D', {
+		...WIKI('Rupee', '2026-12-16'),
+		informational: true,
+		note: 'Sher Shah Suri “issued a coin of silver, weighing 178 grains, which was also termed the Rupiya”, in place of the sultanate’s tanka. By silver, about 1.02 tanka to the rupee (derived).'
+	}),
+	link('X-INW', 'INR', '1860', 6685.8, 'D', {
+		...WIKI('Shell money', '2026-12-16'),
+		informational: true,
+		note: '“Cowries or kaudi were used as means of exchange in India since ancient times up to around 1830”; in Orissa the East India Company abolished them “in favour of silver” in 1805. By the app’s values for 1845 (Elliot’s 6,600 to the rupee), about 6,700 cowries to the rupee (derived).'
+	}),
+	link('X-ITP', 'X-XFL', '1406', 0.98925, 'D', {
+		...WIKI('Republic of Pisa', '2026-12-16'),
+		informational: true,
+		note: 'Pisa “lost its independence to Florence in 1406”. By silver that year, the Pisan and Florentine lire were about equal: 0.99 Pisan lira to the Florentine (derived).'
+	}),
+	link('X-BEG', 'NLG', '1434', 1 / 6, 'B', {
+		...WIKI('Dutch guilder', '2026-12-16'),
+		informational: true,
+		note: 'Philip the Good’s reform of 1434 made the stuiver “equal to 2 Flemish grote or 3 Brabant grote” and the gulden “equal to 20 stuiver”: the Flemish pound of 240 groats was 6 gulden.'
+	}),
+	link('X-BEB', 'NLG', '1434', 60, 'B', {
+		...WIKI('Dutch guilder', '2026-12-16'),
+		informational: true,
+		note: 'Philip the Good’s reform of 1434 made the stuiver “equal to 2 Flemish grote or 3 Brabant grote” and the gulden “equal to 20 stuiver”: 60 Brabant groats to the gulden.'
+	}),
+	link('X-XRG', 'X-DES', '1559', 0.8, 'C', {
+		...WIKI('Goldgulden', '2026-12-16'),
+		informational: true,
+		note: 'The imperial ordinance of 1559 set the gold gulden “at 75 Kreuzer”, against a gulden of account of 60 kreuzer, the South German gulden’s division: 0.8 gold gulden to the gulden of account. The South German gulden here starts in 1690.'
+	}),
+	link('X-HUD', 'X-AHG', '1754', 0.2319, 'D', {
+		...WIKI('Ducat', '2026-12-16'),
+		informational: true,
+		note: '“The still-pure gold coins of Hungary were henceforth called ducats”; from 1754 Hungary counted in the convention gulden (forint). By metal, the ducat’s 3.4819 g of gold at a gold–silver ratio of about 14.5 against the gulden’s 11.6928 g of silver, about 4.3 gulden to the ducat (derived).'
+	}),
+	link('X-ROW', 'X-ROE', '1867', 2.656, 'D', {
+		...WIKI('Romanian leu', '2026-12-16'),
+		informational: true,
+		note: '“On 22 April 1867, a bimetallic currency was adopted, with the leu equal to 5 grams of 83.5% silver or 0.29032 grams of gold”; the law moved accounts from old lei and parale to new lei, with a table for old debts. By gold, about 2.66 old lei to the new (derived).'
+	}),
+	link('X-CNL', 'X-CNU', '1914', 0.72, 'B', {
+		...WIKI('Yuan (currency)', '2026-12-16'),
+		informational: true,
+		note: 'The silver yuan “replaced copper cash and various silver ingots called sycees”, which “were denominated in tael”; “The yuan was valued at 0.72 tael”.'
+	}),
+	link('X-CNW', 'X-CNU', '1914', 1000, 'D', {
+		...WIKI('Yuan (currency)', '2026-12-16'),
+		informational: true,
+		note: '“The Chinese yuan was subdivided into 1,000 cash”, and “The last Chinese cash coins were cast in 1912”. The ratio is nominal: copper cash traded at well over 1,000 to the silver dollar.'
+	}),
+	link('X-ESB', 'ESP', '1868', 1 / 2.67, 'C', {
+		...OFFICIAL(
+			'X-ESB → ESP',
+			doc(
+				'cawiki-lliura-barcelonina',
+				'era equivalent 10 rals, 20 sous, 240 diners i 2,67 pessetes'
+			)
+		),
+		informational: true,
+		note: 'The Catalan (Barcelona) lliura of the 18th century “was equivalent to 10 reals, 20 sous, 240 diners and 2.67 pesetas” (Catalan Wikipedia). By silver it was nearer 3.1 pesetas (derived).'
+	}),
+	link('X-ESV', 'ESP', '1868', 1 / 3.75, 'C', {
+		...OFFICIAL(
+			'X-ESV → ESP',
+			doc('cawiki-lliura-valenciana', 'la lliura, equivalent a 3,75 pessetes')
+		),
+		informational: true,
+		note: 'The Valencian lliura, still used by Valencia’s Tribunal de les Aigües for its fines, is “equivalent to 3.75 pesetas” (Catalan Wikipedia). By silver it was nearer 4.3 pesetas (derived).'
+	}),
+	link('X-ESY', 'ESP', '1868', 0.2572, 'D', {
+		...OFFICIAL(
+			'X-ESY → ESP',
+			doc(
+				'cawiki-lliura-mallorquina',
+				'per fixar el valor de les coses entre els segles xiii al xix'
+			)
+		),
+		informational: true,
+		note: 'The Majorcan lliura of account was used “to fix the value of things between the 13th and 19th centuries” (Catalan Wikipedia), with no rate to the peseta. By silver, its 16.23 g in 1785 against the peseta’s 4.175 g, about 3.9 pesetas to the lliura (derived).'
+	}),
 	// R-024 (2026-12-16): successors for currencies that had none.
 	link('X-ALF', 'ALK', '1947', 5, 'B', {
 		...WIKI('Albanian lek', '2026-12-16'),

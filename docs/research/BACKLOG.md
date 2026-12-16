@@ -1776,6 +1776,24 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   lira to the Italian lira at 270 to 207.23 (B), the Genoese lira by silver, 1.233 (D), and the Timorese escudo to the
   rupiah at its par with Portugal's (D; the escudo now ends in 1976, not CLDR's 2002). The Flemish pound and the
   Spanish lliuras still need rates to the Brabant groot and the real.
+  Then display-only successors for 22 more (2026-12-16), each from its article, the ratio from a stated rate where one
+  exists and otherwise from the two currencies' metal in the app's data (derived, D): the daric to the Attic drachma,
+  the Carthaginian shekel and Ptolemaic drachm to the denarius, the Seleucid drachm to the Parthian, the Sasanian drachm
+  to the Umayyad dirham, the Kushan dinara to the Gupta dinar, the Aksumite coin to the Umayyad dinar, the stavraton and
+  Mamluk ashrafi to the akçe, the Delhi tanka to the Mughal rupee, Bengal's cowries to the rupee, the Pisan lira to the
+  Florentine, the Flemish pound (6 gulden) and Brabant groot (60 to the gulden) to the guilder (B, the 1434 reform), the
+  Rhenish gold gulden to the gulden of account (0.8, C, 1559), the Hungarian ducat to the convention gulden, the
+  Wallachian leu to the Romanian leu, the Qing tael (0.72, B) and cash (1,000, nominal) to the yuan, and the Catalan
+  (2.67 pesetas, C), Valencian (3.75, C) and Majorcan lliuras (by silver) to the peseta (Catalan Wikipedia). Left
+  without a successor, for want of any source naming one: the Egyptian debens, the Babylonian shekel, the kārṣāpaṇa,
+  the Gupta dinar, the Gurjara-Pratihara, Shahi and gadhaiyā drammas, the Abbasid dinar and dirham, the Navarrese penny
+  and the Cologne albus (Wikipedia's "Albus" is a disambiguation page). The Niger Bend cowrie and the milch cow wait
+  for Hogendorn and Johnson and for Kelly; the Confederate dollar is R-093's.
+  Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
+  the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
+  CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced
+  Saint-Domingue's colonial livre, not the livre tournois), the assignat ruble (a paper ruble beside the silver one; a
+  link would loop), and the Wallachian leu (named after the Dutch lion thaler, not in the catalogue).
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the
