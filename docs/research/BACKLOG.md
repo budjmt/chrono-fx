@@ -134,6 +134,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | open       |             |                                              |
 | [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       |             |                                              |
 | [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       |             |                                              |
+| [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
 
 Next free ID: **R-097**.
 
@@ -1117,6 +1118,33 @@ the White governments' notes.
   Banking 1914–1924_, 1925; Sargent's 1982 tables may cover Russia; Gosplan's indices).
 - **Acceptance:** S1–S5; proposed entries and lineage links, with values and tiers.
 
+<a id="r-097"></a>
+
+### R-097 · Colonial currencies and predecessors still missing
+
+P3 · Suited to: Codex, then Claude Code · Origin: R-024's sweep of currencies with no predecessor (2026-12-16)
+
+Colonial currencies the catalogue lacks, most of which would also give an existing currency its predecessor (leads,
+unverified, mostly English Wikipedia): the Curaçao guilder (before the Netherlands Antillean guilder); the Danish
+West Indian daler and franc; the Ceylon and Cape rixdollars (with silver weights); the Puerto Rican peso (into the US
+dollar, 1900) and the Philippine peso fuerte (before the peso of 1903); the Madras pagoda and fanam; French India's
+rupee; the French Antilles' and Guiana's colonial livres and francs; British Guiana's guilder and dollar; the
+Trinidad dollar before 1964; the Seychellois rupee before 1914; the Sarawak and Hawaiian dollars; the German East
+African rupie and German New Guinea mark; the Italian Somaliland rupia and somalo; the Eritrean tallero; the Gold
+Coast's money before 1912; the Azorean real.
+
+Predecessors still missing in the catalogue: the Swiss franc (1799; the Helvetic franc from the Bernese livre), the
+Neapolitan ducat, the Prussian thaler, the Norwegian speciedaler (from the Danish–Norwegian rigsdaler), the Irish
+pound of 1701, the Serbian dinar, the Bulgarian lev, the Brazilian real (1747), the Canadian pound, the Costa Rican and
+Uruguayan pesos, the Venezuelan bolívar (from the venezolano, 5 to 1), the Netherlands Indies guilder, the Saudi
+riyal, the Albanian gold franc, the New Hebrides franc, the Netherlands Antillean guilder, the Hong Kong dollar, the
+Philippine peso of 1903; and, waiting on a rate, the Romanian leu of 1867, the Estonian mark, the Lebanese–Syrian
+pound (from the Egyptian pound), the Mozambican real (English Wikipedia no longer has its article) and the
+Mongolian dollar (1921–1925, not in the catalogue).
+
+- **Question:** for each, its dates, units, the rate at the changeover, and a source that gives them.
+- **Acceptance:** S1–S5; proposed entries and lineage links, with values and tiers.
+
 ## Deep history (M5)
 
 <a id="r-031"></a>
@@ -1706,6 +1734,16 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Then the West African CFA franc to Guinea's franc on 1 March 1960 at par (B, French Wikipedia, “Franc guinéen”).
   Still open, no changeover rate found: the Estonian mark (Estonian Wikipedia gives only the Tallinn banks' later buying
   rates) and the Lebanese–Syrian pound from the Egyptian pound.
+  Then Haiti's first and second gourdes (`X-HTA` 1813–1869, `X-HTB` 1870–1871; 10 to 1, then 300 to 1 into the gourde
+  of 1872; the colonial livre before them is not in the catalogue), the Saidi rial (`X-OMS`, 1970–1972, to the Omani
+  rial at par; the rate from the Gulf rupee is still to find), the tögrög from 1925 (not CLDR's 1915) with a display-
+  only link from the Soviet ruble at par, and the Belgian franc to the Luxembourg franc of 1854 at par (display only).
+  The Mongolian dollar (1921–1925) waits for its rate into the tögrög.
+  Then the Saidi rial from the Gulf rupee at 21 (B) and pegged to sterling at par for 1970–1972 (B), and the Belgian
+  franc to the Belgian Congo franc of 1887 at par (display only, C: inferred from its being “restored to parity” in
+  1919). Oman's own figures before 1970 (the Gulf rupee restated in rials) are now left out (`LEFT_OUT`): read through
+  the new link they displaced the rupee's rates and two of India's. Remaining colonial currencies and predecessor gaps
+  are in [R-097](#r-097).
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the

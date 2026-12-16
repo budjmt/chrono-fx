@@ -1009,6 +1009,18 @@ export const FX_PEGS: {
 		)
 	},
 	{
+		id: 'X-OMS',
+		to: 'GBP',
+		ratio: 1,
+		years: [1970, 1972],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The Saidi rial was equal to the pound sterling.',
+		cite: wiki(
+			'Omani rial',
+			'It was equal to the British pound sterling and 1 Saidi rial = 21 Gulf rupees.'
+		)
+	},
+	{
 		id: 'X-LTA',
 		to: 'X-DEP',
 		ratio: 1,

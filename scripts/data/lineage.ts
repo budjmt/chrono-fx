@@ -162,6 +162,22 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	['Haitian gourde', 'In 1870 the gourde was revalued at a rate of ten to one.'],
+	[
+		'Haitian gourde',
+		'In 1872, the gourde was again revalued, this time at a rate of three hundred to one.'
+	],
+	['Omani rial', 'The Omani rial replaced the Saidi rial at par on 11 November 1972.'],
+	['Omani rial', 'It was equal to the British pound sterling and 1 Saidi rial = 21 Gulf rupees.'],
+	['Congolese franc', 'it was restored to parity with the Belgian franc in 1919'],
+	[
+		'Luxembourg franc',
+		'In 1854, Luxembourg began issuing its own franc, at par with the Belgian franc'
+	],
+	[
+		'Mongolian tögrög',
+		'The tögrög was introduced on December 9, 1925, at a value equal to one Soviet ruble'
+	],
 	[
 		'Nicaraguan córdoba',
 		'It replaced the peso moneda corriente, the Nicaraguan currency between 1878 and 1912.'
@@ -2397,6 +2413,21 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Wikipedia gives 11 rupees to the dinar. The dinar was at par with sterling and the rupee at £1 = ₹13.33, which would make it 13⅓ (derived), so the 11 is doubtful. Each converts by its own value, not through this link.'
 	}),
+	link('BEF', 'X-LUR', '1854', 1, 'B', {
+		...WIKI('Luxembourg franc', '2026-12-16'),
+		informational: true,
+		note: '“In 1854, Luxembourg began issuing its own franc, at par with the Belgian franc.” Each converts by its own value, not through this link.'
+	}),
+	link('X-SUB', 'MNT', '1925-12-09', 1, 'C', {
+		...WIKI('Mongolian tögrög', '2026-12-16'),
+		informational: true,
+		note: 'The tögrög was introduced “at a value equal to one Soviet ruble”. It replaced the Mongolian dollar and other currencies, which are not in the catalogue, and was Mongolia’s only legal currency from 1 April 1928. Each converts by its own value, not through this link.'
+	}),
+	link('BEF', 'X-BCF', '1887', 1, 'C', {
+		...WIKI('Congolese franc', '2026-12-16'),
+		informational: true,
+		note: 'The Congo’s francs and centimes were introduced in 1887 on the Belgian model; “Although the Congolese franc had appreciated during the conflict, it was restored to parity with the Belgian franc in 1919.” At par is inferred from that. Each converts by its own value, not through this link.'
+	}),
 	link('XOF', 'X-GNR', '1960-03-01', 1, 'B', {
 		...OFFICIAL(
 			'XOF → X-GNR',
@@ -3142,6 +3173,8 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: number }> = {
 	// “The peseta … was the currency of Spain between 1868 and 2002” (“Spanish peseta”); CLDR has 1800.
 	ESP: { validFrom: 1868 },
+	// “The tögrög was introduced on December 9, 1925” (“Mongolian tögrög”); CLDR has 1915.
+	MNT: { validFrom: 1925 },
 	// “effective 1 January 1872” (Wikipedia, “Sri Lankan rupee”); CLDR has 1978.
 	LKR: { validFrom: 1872 },
 	// “In 1837, the Colombian real was replaced by the current peso” (“Colombian peso”); the data start in 1905.
@@ -3250,7 +3283,12 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
  * another dollar. Zimbabwe's months of 2007–08 are in sources/hyperinflations.ts; from 2009 until
  * 2019 it used the US dollar (X-USD-ZW).
  */
-export const LEFT_OUT: Record<string, [from: number, to: number]> = { ZW: [2008, 2018] };
+// Oman's figures before its own rial (7 May 1970) are the Gulf rupee's restated in rials. Read through
+// the Gulf rupee → Saidi rial link they displaced the rupee's own rates (and India's), so they are left out.
+export const LEFT_OUT: Record<string, [from: number, to: number]> = {
+	ZW: [2008, 2018],
+	OM: [1940, 1969]
+};
 
 /** The same for prices. Zimbabwe's from 2009 are in US dollars, and usable. */
 export const NO_PRICES: Record<string, [from: number, to: number]> = { ZW: [2008, 2008] };

@@ -198,6 +198,31 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-GRR', date: '1832', ratio: 1, article: 'Phoenix (currency)' }]
 	},
 	{
+		id: 'X-HTA',
+		name: 'Haitian gourde (1813–1870)',
+		aliases: ['gourde', 'Haiti', 'first gourde'],
+		issuers: ['HT'],
+		region: 'americas',
+		years: [1813, 1869],
+		economy: 'HT',
+		cite: wiki(
+			'Haitian gourde',
+			'The first gourde was introduced in 1813 and replaced the livre at a rate of G 1 = 8 livres and 5 sous.'
+		),
+		successors: [{ to: 'X-HTB', date: '1870', ratio: 10, article: 'Haitian gourde' }]
+	},
+	{
+		id: 'X-HTB',
+		name: 'Haitian gourde (1870–1872)',
+		aliases: ['gourde', 'Haiti', 'second gourde'],
+		issuers: ['HT'],
+		region: 'americas',
+		years: [1870, 1871],
+		economy: 'HT',
+		cite: wiki('Haitian gourde', 'In 1870 the gourde was revalued at a rate of ten to one.'),
+		successors: [{ to: 'HTG', date: '1872', ratio: 300, article: 'Haitian gourde' }]
+	},
+	{
 		id: 'X-CRP',
 		name: 'Costa Rican peso',
 		aliases: ['Costa Rica', 'peso'],
@@ -944,7 +969,9 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(40, 'para'), u(120, 'akçe')],
 			quote: 'was subdivided into 40 para or 120 akçe'
 		},
-		successors: [{ to: 'X-OTL', date: '1844', ratio: 100, article: 'Ottoman lira', primarySuccessor: true }]
+		successors: [
+			{ to: 'X-OTL', date: '1844', ratio: 100, article: 'Ottoman lira', primarySuccessor: true }
+		]
 	},
 	{
 		id: 'X-OTL',
@@ -1102,6 +1129,20 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'LYD', date: '1971', ratio: 1, article: 'Libyan pound' }]
 	},
 	{
+		id: 'X-OMS',
+		name: 'Saidi rial',
+		aliases: ['rial saidi', 'Muscat and Oman', 'Oman'],
+		issuers: ['OM'],
+		region: 'asia',
+		years: [1970, 1972],
+		economy: 'OM',
+		cite: wiki(
+			'Omani rial',
+			'On 7 May 1970 the Saidi rial (named after the House of Al Said, not to be confused with Saudi riyal) was introduced as the currency of Oman to replace the Gulf rupee.'
+		),
+		successors: [{ to: 'OMR', date: '1972-11-11', ratio: 1, article: 'Omani rial' }]
+	},
+	{
 		id: 'X-GUR',
 		name: 'Gulf rupee',
 		aliases: [
@@ -1124,7 +1165,8 @@ export const OLDER: OlderCurrency[] = [
 		),
 		successors: [
 			{ to: 'BHD', date: '1965', ratio: 10, article: 'Gulf rupee', primarySuccessor: true },
-			{ to: 'X-QDR', date: '1966', ratio: 1, article: 'Gulf rupee' }
+			{ to: 'X-QDR', date: '1966', ratio: 1, article: 'Gulf rupee' },
+			{ to: 'X-OMS', date: '1970-05-07', ratio: 21, article: 'Omani rial' }
 		]
 	},
 	{
