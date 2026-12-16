@@ -131,7 +131,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-091](#r-091) | Years older currencies came into use, not their data's first year                | P2  | done       | Claude Code |                                              |
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | open       | Claude Code |                                              |
 | [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       | Claude Code |                                              |
-| [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | open       |             |                                              |
+| [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | blocked    | Claude Code |                                              |
 | [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       |             |                                              |
 | [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       |             |                                              |
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
@@ -1106,6 +1106,13 @@ The French franc (`X-FRR`) starts in 1795 and the livre tournois has no paper of
      Government Finance" (1995).
   3. Prices in Paris over the same years, if any series exists beyond the depreciation tables.
 - **Acceptance:** S1–S5; proposed catalog entries, lineage links and monthly or yearly values with tiers.
+- **Researched 2026-12-16 by Claude Code; blocked on the user's decisions** (codes, 1790, whether the mandat is
+  a currency). The Seine's official table under the law of 5 messidor an V, two public-domain printings read
+  from the page images: 100 livres in assignats in coin by décade, January 1791 – June 1796, and in mandats by
+  five days, March–July 1796 (248 rows). Yearly means, paper livres per livre of coin: 1.194, 1.651, 2.471,
+  3.021, 46.09 and 290.2 (1796, to 8 June); mandats 10.02 (1796). Proposed C (D for 1796), valued in silver
+  through the livre tournois's coin. [Report](investigations/R-094-assignats/REPORT.md) ·
+  [Handoff](investigations/R-094-assignats/HANDOFF.md).
 
 <a id="r-095"></a>
 
