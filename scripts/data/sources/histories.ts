@@ -762,6 +762,12 @@ export const HISTORIES: History[] = [
 				GUILDER(
 					'And finally, the pound Flemish (pond Vlaams), equal to 240 Flemish grote or 6 gulden'
 				)
+			),
+			en(
+				MUNRO(
+					16,
+					'in 1300, the Flemish silver penny groot, then 11 deniers 12 grains argent-le-roy (95.667 per cent commercially fine), contained 3.794 grams pure silver'
+				)
 			)
 		]
 	},
@@ -1049,6 +1055,12 @@ export const HISTORIES: History[] = [
 					'Cacao continued to use as money to the end of the colonial period',
 					'even, according to Riva Palacio, until the first years of the nineteenth century.'
 				])
+			),
+			en(
+				doc(
+					'enwiki-history-of-chocolate',
+					'Cocoa beans were also used as a currency by at least 400 BC.'
+				)
 			)
 		]
 	},
@@ -1435,6 +1447,13 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Shekel',
 					'Use of the word was first attested in c. 2150 BC under the reign of Naram-Sin of Akkad, and later in c. 1700 BC in the Code of Hammurabi.'
+				)
+			),
+			en(
+				book(
+					'ross-2023',
+					406,
+					'favoured its role as a dominant measure of value (together with grain) from about 2600 BCE until coinage'
 				)
 			)
 		]
@@ -5583,6 +5602,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-MDC',
 		excerpts: [
+			en(
+				CHALMERS(
+					6,
+					'When in 1659 (Crosby, page 124) Lord Baltimore coined (a few) silver shillings, sixpences, groats, and copper pence for Maryland, the coins were to be of standard fineness'
+				)
+			),
 			en(
 				doc(
 					'enwiki-maryland-pound',
