@@ -3695,6 +3695,23 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'note',
 		alt: '100 francs note of the Banque de Madagascar et des Comores, overprinted COMORES for the Comoros'
 	},
+	'X-ESE': {
+		file: '10E1868.png',
+		shape: 'coin',
+		crop: { x: 0.005, y: 0.01, width: 0.49, height: 0.98 },
+		alt: 'Gold 10 escudos of Isabel II, 1868'
+	},
+	'X-GRP': {
+		file: 'Phoenix coin.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver phoenix of Ioannis Kapodistrias, Aegina, 1828'
+	},
+	'X-NIP': {
+		file: 'Monnaie - Nicaragua, République, 10 cents, 1880 - btv1b11346782w (1 of 2).jpg',
+		shape: 'coin',
+		alt: 'Silver 10 centavos of Nicaragua, 1880 (Bibliothèque nationale de France)'
+	},
 	'X-NPM': {
 		file: 'Mohar Nepal KM454 2 1774 1ar3085 (8524637988).jpg',
 		shape: 'coin',
@@ -7548,6 +7565,42 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '5 Malagasy franc (1953).jpg',
 			shape: 'coin',
 			alt: 'Aluminium 5 francs of Madagascar, 1953'
+		}
+	],
+	'X-ESE': [
+		{
+			file: '10E1868.png',
+			shape: 'coin',
+			alt: 'Gold 10 escudos of Isabel II, 1868'
+		},
+		{
+			file: '1 2 Centimo de Escudo, 1867 of 1868, Sevilla, Isabella II, Spanje 1867 barcode 800000092258.jpg',
+			shape: 'coin',
+			alt: 'Copper half céntimo de escudo of Isabel II, Seville, 1867 (Ghent University Library)'
+		}
+	],
+	'X-NIP': [
+		{
+			file: 'Monnaie - Nicaragua, République, 5 centavos, 1899 - btv1b11346786p (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 5 centavos of Nicaragua, 1899 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Nicaragua, République, 20 cents, H, 1887 - btv1b11346779m (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 20 centavos of Nicaragua, 1887 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Nicaragua, République, 10 cents, 1880 - btv1b11346782w (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 10 centavos of Nicaragua, 1880 (Bibliothèque nationale de France)'
+		}
+	],
+	'X-GRP': [
+		{
+			file: 'Foinikes 5 Early Greek paper bill around 1830.jpg',
+			shape: 'note',
+			alt: '5 phoenixes note of the Greek state, about 1830, as reproduced in Paparrigopoulos’s History of the Greek Nation'
 		}
 	],
 	'X-NPM': [

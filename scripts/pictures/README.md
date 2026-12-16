@@ -389,6 +389,14 @@ the early 1600s (Landesmuseum Halle through KENOM, CC0).
 The Madagascar–Comores CFA franc has the bank's 100 francs overprinted for the Comoros (public
 domain) and a 5 francs of 1953 (CC BY-SA 4.0); the other Malagasy franc coins on Commons were taken
 from Numista, a collectors' site. The Lithuanian auksinas's icon is the front of its 1000 marks.
+The Spanish escudo of 1864–1868 has a gold 10 escudos of 1868 (CC BY-SA 4.0) and Ghent University
+Library's half céntimo de escudo of 1867 (CC0); Numismática Pliego's and cgb's escudos on Commons
+(dealers) and a composite of the series were left out. The Nicaraguan peso has the BnF's 10
+centavos of 1880, 20 centavos of 1887 and 5 centavos of 1899. The Greek phoenix adds a 5 phoenixes
+note from Paparrigopoulos's history (public domain); every phoenix coin on Commons is a Classical
+Numismatic Group or worldcoingallery photograph. Its icon is still the CNG phoenix, which it had
+from its Wikipedia infobox, now set in CURRENCY_IMAGES so that the note, a book's line reproduction,
+does not take its place.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
