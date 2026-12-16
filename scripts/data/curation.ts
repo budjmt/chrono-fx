@@ -976,6 +976,30 @@ export const FX_PEGS: {
 		cite: wiki('Bahamian pound', 'It was equivalent to the pound sterling')
 	},
 	{
+		id: 'X-TNR',
+		to: 'X-FRR',
+		ratio: 1 / 0.6,
+		years: [1887, 1890],
+		tier: 'B',
+		note: 'Derived from a fixed rate. From 1887 the 25-rial gold coin was worth 15 French francs: one rial was 60 centimes, the rate at which the franc replaced it in 1891.',
+		cite: wiki('Tunisian rial', [
+			'In 1887, the gold content of the 25 rial coin was slightly reduced to make it equivalent to 15 French francs.',
+			'(more conveniently expressed as 1 rial = 60 centimes)'
+		])
+	},
+	{
+		id: 'X-MAR',
+		to: 'X-FRR',
+		ratio: 1 / 5,
+		years: [1882, 1913],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Before the First World War the Moroccan rial was worth 5 French francs; the years are those of the rial before the war, as the article gives no start.',
+		cite: wiki(
+			'Moroccan franc',
+			'Before the first World War, the Moroccan rial was worth 5 French francs.'
+		)
+	},
+	{
 		id: 'X-EAF',
 		to: 'GBP',
 		ratio: 10,

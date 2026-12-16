@@ -1516,6 +1516,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   papiermarks") is ambiguous. The East African florin (`X-EAF`, 1920; 2 shillings sterling, B; 2 East African
   shillings to the florin in 1921) and a link from sterling to the Bermudian dollar ($1 = 8s 4d, 1970), Bermuda having
   used sterling since 1842.
+  Then the Tunisian rial (`X-TNR`, 1847–1890; 60 centimes from 1887, B, the rate of the franc of 1891), the Moroccan
+  rial (`X-MAR`, 1882–1920; 5 French francs before 1914, C; 10 francs in 1921) and the first North Korean won (`X-KPA`,
+  1947–1958; 100 to the new won in 1959, no values). The Tunisian rial's bimetallic standard of 1855 (2.7873 g of
+  silver) could give it values for 1855–1886. The Mongolian dollar (1921–1925) has no stated rate to the tögrög, and
+  the Korean yen no stated rate to the 1947 won, so neither is linked.
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the

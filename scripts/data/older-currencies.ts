@@ -626,6 +626,54 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'BUK', date: '1952', ratio: 1, article: 'Burmese rupee' }]
 	},
 	{
+		id: 'X-TNR',
+		name: 'Tunisian rial',
+		aliases: ['rial sebili', 'piastre', 'kharub', 'caroub', 'Tunisia', 'Tunis'],
+		issuers: ['TN'],
+		region: 'africa',
+		// From the coinage of 1847 to the franc of 1891.
+		years: [1847, 1890],
+		economy: 'TN',
+		cite: wiki(
+			'Tunisian rial',
+			'The rial (French: rial sebili) or piastre was the currency of Tunisia until 1891.'
+		),
+		units: {
+			units: [u(16, 'kharub', 'kharub'), u(208, 'fals', 'fals')],
+			quote: 'It was subdivided into 16 kharub (caroub), each of 13 fals (burbe).'
+		},
+		successors: [{ to: 'X-TNF', date: '1891', ratio: 1 / 0.6, article: 'Tunisian rial' }]
+	},
+	{
+		id: 'X-MAR',
+		name: 'Moroccan rial',
+		aliases: ['rial', 'dirham', 'mazuna', 'Morocco', 'hassani'],
+		issuers: ['MA'],
+		region: 'africa',
+		years: [1882, 1920],
+		economy: 'MA',
+		cite: wiki('Moroccan rial', 'The rial was the currency of Morocco between 1880 and 1921.'),
+		units: {
+			units: [u(10, 'dirham', 'dirham'), u(500, 'mazuna', 'mazunas')],
+			quote: 'It was subdivided into 10 dirham, each of 50 mazunas.'
+		},
+		successors: [{ to: 'MAF', date: '1921', ratio: 0.1, article: 'Moroccan rial' }]
+	},
+	{
+		id: 'X-KPA',
+		name: 'North Korean won (1947–1959)',
+		aliases: ['won', 'chon', 'North Korea', 'DPRK'],
+		issuers: ['KP'],
+		region: 'asia',
+		years: [1947, 1958],
+		economy: 'KP',
+		cite: wiki(
+			'North Korean won',
+			"the Central Bank of the Democratic People's Republic of Korea was established on 6 December 1947 and the first North Korean won was issued."
+		),
+		successors: [{ to: 'KPW', date: '1959-02', ratio: 100, article: 'North Korean won' }]
+	},
+	{
 		id: 'X-LVU',
 		name: 'Latvian ruble (1919–1922)',
 		aliases: ['rublis', 'rubļi', 'kapeika', 'Latvia'],
