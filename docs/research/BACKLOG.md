@@ -1678,7 +1678,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1904, art. 6 (Gaceta Oficial no. 33, read from the scan on Justia), exchanged Colombian silver of 835 fine at $212.50
   to 100 balboas (2.125, A). Then the Madagascar–Comores CFA franc (`X-MGC`, 1945–1974; 1.70 old French francs to
   October 1948, then 2, then 0.02 new francs from 1960, B), linked to the Comorian franc at par in 1975 (both 50 to the
-  French franc). Still open: the Romanian leu of 1867.
+  French franc). The Colombian peso now starts in 1837 (`VALIDITY_FIXES`; its data in 1905), with display-only links
+  from the Spanish dollar to it (8 reales to the peso) and to the Bolivian sol (a real, 1827). Still open: the Romanian
+  leu of 1867.
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the

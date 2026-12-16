@@ -162,6 +162,11 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	[
+		'Colombian peso',
+		'In 1837, the Colombian real was replaced by the current peso at a rate of 1 peso = 8 reales'
+	],
+	['Bolivian sol', 'The sol replaced the real at par'],
 	['Guatemalan peso', 'The peso replaced the real, with 1 peso = 8 reales.'],
 	['Peruvian sol (1863–1985)', 'replacing the real at a rate of 1 sol = 10 reales.'],
 	[
@@ -2198,6 +2203,16 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
 	}),
+	link('X-XSD', 'COP', '1837', 1, 'C', {
+		...WIKI('Colombian peso', '2026-12-15'),
+		informational: true,
+		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “In 1837, the Colombian real was replaced by the current peso at a rate of 1 peso = 8 reales.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
+	link('X-XSD', 'X-BOS', '1827', 1 / 8, 'C', {
+		...WIKI('Bolivian sol', '2026-12-15'),
+		informational: true,
+		note: 'The sol “replaced the real at par”: one real, an eighth of the dollar of 8 reales (derived). The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
 	link('X-XSD', 'X-PYP', '1856', 1, 'C', {
 		...WIKI('Paraguayan peso', '2026-12-15'),
 		informational: true,
@@ -2313,7 +2328,7 @@ export const LINEAGE: LineageLink[] = [
 			url: PA_LEY_84
 		},
 		informational: true,
-		note: 'Colombian silver of 835 fine was exchanged for the new coins at $212.50 to 100 balboas, 2.125 pesos to the balboa (the law, art. 6). The catalogue’s Colombian peso starts in 1905. Each converts by its own value, not through this link.'
+		note: 'Colombian silver of 835 fine was exchanged for the new coins at $212.50 to 100 balboas, 2.125 pesos to the balboa (the law, art. 6). Each converts by its own value, not through this link.'
 	}),
 	link('INR', 'PKR', '1948', 1, 'B', {
 		...WIKI('Pakistani rupee', '2026-12-15'),
@@ -3022,6 +3037,8 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: number }> = {
 	// “effective 1 January 1872” (Wikipedia, “Sri Lankan rupee”); CLDR has 1978.
 	LKR: { validFrom: 1872 },
+	// “In 1837, the Colombian real was replaced by the current peso” (“Colombian peso”); the data start in 1905.
+	COP: { validFrom: 1837 },
 	// “The schilling was reintroduced after World War II on 30 November 1945” (“Austrian schilling”).
 	ATS: { validFrom: 1945 },
 	// “In 1894, the government introduced notes” (“Belize dollar”), the British Honduras dollar then.
