@@ -4342,6 +4342,16 @@ describe('golden: gold in silver before the daric and in Rome’s gaps (R-033)',
 		expect(run(1, 'X-CNW', -60, 'USD', 2019, 'labour').ok).toBe(true);
 	});
 
+	it('takes Mesopotamia’s best gold before 680 BCE, with Ur III’s purchase at 10 (D)', () => {
+		expect(run(1, 'XAU', -2057, 'XAG', -2057, 'cti')).toMatchObject({ ok: true, tier: 'D' });
+		near(ratio(-2057), 10, 1e-3);
+		near(ratio(-1336), 9, 1e-3);
+		near(ratio(-997), 12, 1e-3);
+		// The joins stop at 100 years: 1756–1451 BCE stays without a ratio.
+		expect(run(1, 'XAU', -1600, 'XAG', -1600, 'cti').ok).toBe(false);
+		expect(run(1, 'XAU', -2000, 'USD', 2019, 'labour').ok).toBe(true);
+	});
+
 	it('takes 100–295 CE from the Roman tariff rate, E', () => {
 		expect(run(1, 'XAU', 150, 'XAG', 150, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		near(ratio(150), 11.7, 1e-3);

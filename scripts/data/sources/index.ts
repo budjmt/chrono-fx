@@ -1254,6 +1254,21 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-15'
 		}
 	},
+	'cdli-nbc-6641': {
+		id: 'cdli-nbc-6641',
+		name: 'NBC 6641 (CDLI P298493): silver spent on gold at 10 shekels a shekel, Drehem, about 2030 BCE',
+		url: 'https://cdli.earth/artifacts/298493',
+		license: 'CC0 (CDLI transliteration and photograph)',
+		ref: {
+			type: 'web',
+			author: 'Cuneiform Digital Library Initiative',
+			date: '2008',
+			title: 'NBC 6641, P298493',
+			detail: 'Ur III, Puzriš-Dagan, Šū-Suen 8; primary publication Garfinkle 2008, Fs Sigrist 64',
+			url: 'https://cdli.earth/artifacts/298493',
+			retrieved: '2026-12-16'
+		}
+	},
 	'polybius-21': {
 		id: 'polybius-21',
 		name: 'Polybius 21.32 (Shuckburgh’s translation, Perseus): gold for silver in the Aetolian treaty, 189 BCE',

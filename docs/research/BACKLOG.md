@@ -1054,7 +1054,9 @@ Codex checked the [Deep Research return](investigations/R-033-ancient-gold-silve
   11.7, Croesus 12, darics and sigloi 13, D), from the article (pp. 413, 416). Not used: the workbook's "coinage
   rate" (the denarius's real silver, falling to 5), Jursa's purchase under Nabonidus at 8.0 (in the notes), Harl's
   300 CE 12.8. The drachma after 200 BCE needs no gold ratio: it converts through silver. Still open, as a check: a
-  market ratio for the 2nd and 3rd centuries CE.
+  market ratio for the 2nd and 3rd centuries CE. Also, 2026-12-16, gold before 680 BCE in Mesopotamia: each
+  period's best gold with its whole range (E), Ur III at 10 from NBC 6641 (D); the user chose this over the middle of
+  each range after a comparison chart. Still without a ratio: 2299–2113, 1756–1451, 1224–1035 and 961–681 BCE.
 
 <a id="r-034"></a>
 

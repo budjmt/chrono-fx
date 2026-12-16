@@ -10643,6 +10643,67 @@ const tariff = (
 	what: 'the Roman tariff of 25 denarii an aureus, with the denarius at its full silver weight (Ross and Bettenay’s “tariff rate”, after Walker 1976 and Harl 1996); an official tariff, not a market price, while the denarius’s real silver fell',
 	cite: ROSS_WORKBOOK(`rows ${rows}, “Based on Tarriff rate”`)
 });
+/**
+ * Gold in silver before 680 BCE, the user's choice of 2026-12-16 (R-033): Mesopotamia only (Egypt's
+ * 1.7–3.33 stays with the gold deben), one point a period, at the best gold the period records with
+ * the period's whole range kept as low and high, E, from Ross and Bettenay's workbook. Ur III at 10
+ * from NBC 6641, a purchase of gold at Drehem, D, in place of the single 21 for pure gold.
+ */
+const bestGold = (
+	years: [Year, Year],
+	ratio: number,
+	low: number,
+	high: number,
+	what: string,
+	rows: string
+): (typeof GOLD_IN_SILVER)[number] => ({
+	years,
+	ratio,
+	low,
+	high,
+	tier: 'E',
+	source: 'ross-2023',
+	what: `Mesopotamia, ${what}: the best gold the period records, with the range of all its figures`,
+	cite: ROSS_WORKBOOK(`rows ${rows}`)
+});
+const BRONZE_AGE_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
+	bestGold([-2449, -2299], 8, 5, 8, 'Lagash, Ebla and Akkad, about 2450–2300 BCE', '3–7'),
+	{
+		years: [-2111, -2003],
+		ratio: 10,
+		low: 7,
+		high: 21,
+		tier: 'D',
+		source: 'cdli-nbc-6641',
+		what: 'Ur III: at Drehem in Šū-Suen’s 8th year (about 2030 BCE), 1 talent 10 minas of silver was the purchase price of gold at 10 shekels a shekel; other Ur III texts give 7 to 21, 21 for the purest gold (Ross and Bettenay’s workbook, rows 8–15)',
+		cite: doc('cdli-nbc-6641', 'nig2-sa10-ma ku3-sig17 1(u)-ta-sze3')
+	},
+	bestGold(
+		[-1944, -1834],
+		10,
+		8,
+		10,
+		'the Old Assyrian trade and Larsa, about 1945–1835 BCE',
+		'16–23'
+	),
+	bestGold([-1833, -1756], 9, 3, 9, 'Larsa, Mari and Babylon, about 1835–1757 BCE', '24–34'),
+	bestGold(
+		[-1449, -1224],
+		9,
+		3,
+		9,
+		'the Kassites, Mitanni and the Levant, about 1450–1225 BCE',
+		'37–50'
+	),
+	bestGold(
+		[-1033, -961],
+		12,
+		6.2,
+		12,
+		'Babylonia, about 1034–962 BCE (12 for red gold on a boundary stone)',
+		'57–58'
+	)
+];
 const EARLY_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
 	naltar(-679, 15),
 	naltar(-633, 15),
@@ -10754,6 +10815,7 @@ const GOLD_IN_SILVER: {
 	},
 	...ASHTOR_GOLD_SILVER,
 	...GOITEIN_GOLD_SILVER,
+	...BRONZE_AGE_GOLD_SILVER,
 	...EARLY_GOLD_SILVER,
 	{
 		// Odo of Deuil's account of the Second Crusade (1147): 2 deniers of 0.39 g of silver for

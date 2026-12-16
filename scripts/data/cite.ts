@@ -149,6 +149,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg034/tlg0014.tlg034.perseus-eng2.xml',
 		html: true
 	},
+	'cdli-nbc-6641': {
+		citation:
+			'NBC 6641 (Puzriš-Dagan, Šū-Suen 8), Ur III administrative tablet, transliteration in the Cuneiform Digital Library Initiative, P298493 (CC0); published by Garfinkle (2008), Fs Sigrist 64',
+		url: 'https://cdli.earth/artifacts/298493',
+		text: 'https://cdli.earth/artifacts/298493',
+		html: true
+	},
 	'polybius-21': {
 		citation:
 			'Polybius, Histories 21.32 (the Aetolian treaty, 189 BCE), translated by E. S. Shuckburgh (1889), Perseus Digital Library (CC BY-SA)',

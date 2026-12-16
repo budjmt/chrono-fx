@@ -534,6 +534,8 @@ Then, harder data from Allen–Unger (CC0) in place of scattered points:
   by 160 it would imply 7.4, no metal ratio. **Filled 2026-12-15 (R-033), E:** 189–49 BCE from the Aetolian treaty,
   Sulla's aureus and Caesar's Gallic gold, and 100–295 CE from the tariff at the denarius's full silver weight, not
   a market price; also 680–500 BCE from Babylonia and Anatolia (Ross and Bettenay), so the Lydian stater converts.
+  Before 680 BCE (2026-12-16): Mesopotamia's best gold a period with its range, E, and Ur III at 10 from NBC 6641,
+  D; gaps remain where periods are more than 100 years apart.
   A labourer's day in England, 1342–1350 (`wiki-statute-labourers`): 1½ pence in summer without food, a mason's
   servant's wage as the Statute of Labourers (1351) held it to 1346's (Wikipedia's translation of the schedule). D, being
   a summer ceiling. A pound of 1346 is 160 days; a day's 1.8 g of silver bought about 5 litres of wheat. It doesn't

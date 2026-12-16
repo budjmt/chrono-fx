@@ -1498,7 +1498,14 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   rate of three thousand sesterces the pound", 58–50 BCE: 750 denarii × 3.7 g / 328.9 g = 8.44 (derived), E, a glut
   price. 100–295 CE: the workbook's "tariff rate" rows 144–199 (25 denarii an aureus with the denarius at its full
   silver weight), E, an official tariff and not a market price. With joins (E) gold now has a price in silver from
-  680 BCE on, without a gap.
+  680 BCE on, without a gap. **Before 680 BCE (2026-12-16, the user's choice after a comparison of best gold
+  against the middle of each period's range):** Mesopotamia only, one point a period at the best gold it records,
+  with the range of all its figures as low and high, E, from the workbook (rows 3–58): about 2450–2300 BCE 8
+  (5–8), 1945–1835 BCE 10 (8–10), 1835–1757 BCE 9 (3–9), 1450–1225 BCE 9 (3–9), 1034–962 BCE 12 (6.2–12). Ur III,
+  about 2112–2004 BCE, at 10 (7–21), D, from NBC 6641 (CDLI P298493, CC0; Garfinkle 2008): at Drehem in Šū-Suen's
+  8th year 1 talent 10 minas of silver was the price of gold "1(u)-ta-sze3", at 10 each, in place of the workbook's
+  single 21 for the purest gold. Egypt's 1.7–3.33 stays with the gold deben. Joins reach 100 years, so 2299–2113,
+  1756–1451, 1224–1035 and 961–681 BCE stay without a ratio.
 - **Gold against silver 1005–1145, from the Cairo Geniza (2026-12-15, R-032):** E. S. D. Goitein, _A Mediterranean
   Society_, vol. I (1967), Appendix D, "The Exchange Rate of Gold and Silver Money", read from a copy in the user's
   cache (copyrighted; figures cited as facts, short quotes; checked by `pnpm data:citations`). Most of its 92
