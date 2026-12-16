@@ -362,3 +362,20 @@ describe('golden: older sub-unit systems (R-074, 2026-12-11)', () => {
 		expect(subunitsOf(index.get('X-SER'), 1855)).toBeUndefined();
 	});
 });
+
+describe('older currencies’ own signs (CITED_SYMBOLS)', () => {
+	it('take a sign only where the article gives it for their own years', () => {
+		const signs = {
+			'X-AHK': 'K',
+			'X-LVT': 'Ls',
+			'X-LUR': 'F',
+			'X-HTA': 'G',
+			'X-LTS': 'Lt',
+			TMM: 'm'
+		};
+		for (const [id, symbol] of Object.entries(signs))
+			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'wikipedia' });
+		// The second gourde's section doesn't use G.
+		expect(index.get('X-HTB')?.symbol).toBeUndefined();
+	});
+});
