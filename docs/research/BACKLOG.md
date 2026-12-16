@@ -127,6 +127,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-087](#r-087) | Egyptian wages in deben, New Kingdom, from an open scholarly source              | P3  | open       |             |                                              |
 | [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | open       |             |                                              |
 | [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | open       |             |                                              |
+| [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       |             | R-088                                        |
 
 Next free ID: **R-089**.
 
@@ -2822,6 +2823,55 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   grain keeps 1550–1070 BCE (cut out of the norm's span). 1601–1596 BCE (late Old Babylonian) stays empty: no
   wheat price, and Jursa (2010, n. 4018) gives Old Babylonian barley only as "well above 1.5 shekels per kurru".
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.
+
+<a id="r-090"></a>
+
+### R-090 · Wheat's weak stretches: years filled from barley, by joins, or by one notional value
+
+P2 · Suited to: Deep Research or Codex · Origin: the user's request of 2026-12-15, closing the wheat pass (R-088)
+
+`X-XWT` ("In wheat") gives a result from 1595 BCE to today, but many stretches rest on stand-ins rather than a
+wheat price of their own. This task lists them so research can replace them with direct prices; R-088 holds the
+history of how each came in. Years below are as the app shows them (from `static/data/core/history.json` at
+b3b8b94). A replacement should be a dated wheat (or emmer) price in a named measure and money, from the same region
+as the neighbouring points, or a reason why none survives.
+
+- **No result at all:** before 1595 BCE (Old Babylonian and earlier: the barley norm exists, but no wheat:barley
+  ratio or wheat price was used so early); 616–615 BCE and 419–416 BCE (between Mesopotamia's barley and the
+  neighbouring points); 1071–1072 CE (between Byzantium's usual price of 800–1070 and Miletos 1073).
+- **Wheat taken from barley (E, region `Mesopotamia`):** 1595–1551 and 1069–420 BCE, wherever no direct price
+  covers the year, as 1.5–1.8 times Babylonia's barley. The ratio comes from one boundary stone of about 964 BCE
+  (Weszeli, _RA_ 104); the barley itself is Weszeli's Kassite and post-Kassite norm (E) for 1595–723 BCE, then
+  Nineveh's one letter, Jursa's table (617–487 BCE) and the astronomical diaries. Wanted: Babylonian emmer or wheat
+  prices (Vargyas 2001, HSAO 10, has emmer; OUTREACH.md row 13), Neo-Assyrian wheat prices, or a better-attested
+  wheat:barley ratio.
+- **Joins (E, straight lines between points of the same money and region):**
+  - 699–618 BCE: Nineveh's letter (about 719 BCE) to Jursa's 617 BCE; many single years 569–421 BCE between
+    Jursa's and the diaries' years.
+  - 394–1 BCE: Athens (404 BCE, Demosthenes about 335 BCE) to Egypt (271–99 BCE, grouped papyri), with stretches
+    of 54, 59, 53, 68 and 98 years between points; the Athens–Egypt step is a change of region (about 330–271 BCE).
+    R-088's open question 3 names the papyri still to read.
+  - 50–74, 275–299, 475–499, 625–649 and 675–698 CE: the 25-year gaps between Harper's quarter-century medians
+    for Egypt, and Ashtor's 8th century.
+  - 1074–1207 CE: Byzantium's Miletos 1073 to the hyperpyron's points (about 1170, 1227) and England's first prices
+    (1208 on), including 1074–1169 (96 years) with no price; and single years between Clark's English prices
+    to 1258.
+- **One value for a long period:**
+  - 1550–1070 BCE (480 years): New Kingdom Egypt at Janssen's notional 2 deben of copper a khar (Eyre, E), with
+    copper at the New Kingdom's silver ratio. Wanted: dated Deir el-Medina grain prices (Janssen 1975, Černý 1954,
+    neither open; see R-087).
+  - 700–799 CE: Ashtor's 8th-century Egyptian average, E, valued at the papyri's 38.8-litre artaba although Ashtor
+    reads the irdabb as 109.7 kg (the user's decision of 2026-12-15); a source settling the 8th-century irdabb
+    would fix the value or the range.
+  - 800–1070 CE: Morrisson and Cheynet's usual Byzantine price (C), with only a few dated points (Basil I, 960,
+    about 963, Miletos 1073).
+- **Standalone points (`alone`, E or D, covering only their own years):** the boundary stone of about 964 BCE,
+  Nebuchadnezzar's emmer (571 BCE), Persepolis tarmu (509–494 BCE, "wheat?"), Solon's Athens (614–574 BCE). Each
+  is one document; a second source for any of them would strengthen it.
+- **Question:** for each stretch above, a direct and dated wheat price from an open or citable source, or a
+  statement that none survives, so that the stand-in can be kept knowingly.
+- **Acceptance:** S1, S4; each figure quoted with its page and licence; a proposed anchor (year, span, value,
+  measure, money, tier) for each.
 
 ## Ideas (post-v1)
 
