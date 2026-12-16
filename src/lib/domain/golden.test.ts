@@ -959,6 +959,12 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1, 'X-XSD', 1776, 'X-USC', 1776, 'cti')).toMatchObject({ tier: 'D' });
 		near(amount(run(1, 'X-XSD', 1781, 'X-USC', 1781, 'cti')), 132, 0.01);
 		expect(run(1, 'X-XSD', 1782, 'X-USC', 1782, 'cti').ok).toBe(false);
+		// The 1790 funding at one cent on the dollar is shown, never converted through: it was the
+		// holders' price for dead bills, not their value in use.
+		expect(history.lineage.find((l) => l.from === 'X-USC' && l.to === 'USD')).toMatchObject({
+			ratio: 100,
+			informational: true
+		});
 	});
 
 	it('values the Confederate dollar by its price of gold, in greenbacks (R-092)', () => {

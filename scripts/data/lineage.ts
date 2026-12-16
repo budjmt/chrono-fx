@@ -1502,6 +1502,20 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The US dollar was defined by it: the Act gave the dollar “the value of a Spanish milled dollar as the same is now current”. The Spanish dollar stayed in use, and legal tender in the United States until 1857.'
 	}),
+	// R-093: shown, not used to convert: 100 for 1 was what holders got in 1790 for bills that had
+	// stopped passing in 1781, not their value while in use (the scale, sources/phillips.ts).
+	link('X-USC', 'USD', '1790-08-04', 100, 'B', {
+		...OFFICIAL(
+			'X-USC → USD',
+			doc('bullock-1895', [
+				'Under the funding act of August 4, 1790,',
+				'was funded at the rate of one cent on the dollar'
+			]),
+			138
+		),
+		informational: true,
+		note: 'The Funding Act of 4 August 1790 took the Continental bills still held into the national debt “at the rate of one cent on the dollar” (Bullock 1895, p. 138). The bills had stopped passing in 1781; the app values them by Pennsylvania’s scale of depreciation, not through this link.'
+	}),
 	link('X-XRD', 'X-XRS', '0312', 275_000, 'D', {
 		...WIKI('Solidus (coin)', '2026-12-07'),
 		informational: true,

@@ -1050,6 +1050,13 @@ the Continental dollar ("not worth a Continental"), is not.
   (1781 D); 1775–76 at par, D. The 1790 funding at one cent on the dollar is in a note; no lineage links (the state
   pounds convert through the same silver). **Still open:** the new-tenor notes of 1780, monthly values, pictures.
   [Handoff](investigations/R-093-continental-currency/HANDOFF.md).
+- **2026-12-16, Claude Code** (commit `R-093: …`), at the user's request for a link to the US dollar: `X-USC` →
+  `USD`, 4 August 1790, 100, B, shown but not converted through (Bullock, p. 138). Making `X-XSD` → `USD` convert,
+  so that the Continental reaches dollars and US prices before 1792, was tried and backed out: the build then gives
+  the Spanish dollar a yearly rate of 1 for 1792–1821 in place of its silver, moves its weight in earlier years (by
+  5% in 1600) and changes the summaries of 221 currencies. **Open, for the user:** whether to convert through the Spanish dollar
+  before 1792 by another route (one that leaves its silver after 1792 alone). Until then, Continental currency
+  converts to dollars only "by weight of metal".
 
 <a id="r-094"></a>
 

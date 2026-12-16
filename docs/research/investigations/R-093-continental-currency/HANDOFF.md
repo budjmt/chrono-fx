@@ -30,7 +30,20 @@ S1–S5 met for what is integrated. Lineage links to the state pounds are not pr
 silver, so they already convert through it, and their fixed ratings of the dollar (7s 6d in Pennsylvania) were
 for coin, not the Continental bills.
 
+## The link to the US dollar (2026-12-16)
+
+At the user's request: `X-USC` → `USD` on 4 August 1790 at 100, B, `informational` (lineage.ts), pinned in the
+golden test. A converting `X-XSD` → `USD` (1792, par) was tried, so that "convert then inflate" could reach US
+prices before 1792, and backed out: it gave the Spanish dollar yearly rates of 1 to the dollar for 1792–1821 in
+place of its silver, moved its weight before 1792 (5% in 1600), and changed the summaries of 221 currencies (rate
+coverage before 1792 for every currency that reaches the dollar). Five tests caught it. The diff is not kept; it
+was three lines (the link's `informational` dropped, `primary` on it, `primarySuccessor` on `X-XSD` → `MXP`).
+
 ## Still open
+
+0. A route from Continental currency to dollars and US prices before 1792 that leaves the Spanish dollar's silver
+   alone: for the user to decide whether it is wanted, then an engine change (resolve a currency not yet in use to
+   a predecessor without generating yearly rates from the link).
 
 1. The new-tenor notes of 1780, which circulated to 1790 (Bullock, pp. 137–138).
 2. Monthly values for a high-inflation episode: the CSV holds Pennsylvania's months.
