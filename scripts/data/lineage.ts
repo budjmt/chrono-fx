@@ -210,6 +210,7 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'Initially, the Indian and Pakistani rupees were at parity until sterling was devalued in 1949'
 	],
 	['CFP franc', 'From F.CFP 1 = FF 2.40 (FF = French franc) in December 1945'],
+	['Mauritian dollar', 'It replaced the dollar at a rate of 2 rupees = 1 dollar.'],
 	[
 		'Belgian franc',
 		'From 1816 to 1832: the Dutch guilder of 9.613 g silver of the United Kingdom of the Netherlands.'

@@ -626,6 +626,21 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'BUK', date: '1952', ratio: 1, article: 'Burmese rupee' }]
 	},
 	{
+		id: 'X-MUD',
+		name: 'Mauritian dollar',
+		aliases: ['anchor dollar', 'piastre', 'Mauritius', 'Île de France'],
+		issuers: ['MU'],
+		region: 'africa',
+		// Spanish dollars at first; the colony's own coins and notes from the 1820s.
+		years: [1820, 1876],
+		economy: 'MU',
+		cite: wiki('Mauritian dollar', [
+			'The dollar was the currency of Mauritius until 1877.',
+			'Initially, it was made up of Spanish dollars, with paper money and new coins being issued in the 1820s'
+		]),
+		successors: [{ to: 'MUR', date: '1877', ratio: 1 / 2, article: 'Mauritian dollar' }]
+	},
+	{
 		id: 'X-AFR',
 		name: 'Afghan rupee',
 		aliases: ['Kabuli rupee', 'paisa', 'Afghanistan', 'Kabul'],

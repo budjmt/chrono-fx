@@ -1541,6 +1541,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   from the Danish krone to the Icelandic króna (1918).
   And display-only links from the Indian rupee to the Pakistani rupee (1948, par), the French franc to the CFP franc
   (December 1945, 2.40) and the Dutch guilder to the Belgian franc (1832, by silver: 4.5 g to 9.613 g, derived, C).
+  Then the Mauritian dollar (`X-MUD`, 1820–1876; 2 rupees to the dollar in 1877), with no values: Wikipedia's pegs (2
+  Indian rupees, then 4 shillings sterling) are undated. Still without a stated rate: the Romanian leu of 1867 (from the
+  Wallachian leu), the litas of 1922 (from the ostmark), the balboa of 1904 (from the Colombian peso), and the
+  Djiboutian and Comorian francs.
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the
