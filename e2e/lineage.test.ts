@@ -1,5 +1,21 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { stubLiveRates } from './helpers.js';
+
+/** Only what is near the view is drawn: scrolls down the timeline until `target` is there. */
+async function reveal(dialog: Locator, target: Locator) {
+	const timeline = dialog.locator('.timeline');
+	await timeline.evaluate((el) => el.scrollTo(0, 0));
+	for (let i = 0; i < 200 && !(await target.count()); i++) {
+		const end = await timeline.evaluate((el) => {
+			el.scrollBy(0, el.clientHeight * 0.8);
+			return el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+		});
+		await dialog.page().waitForTimeout(30);
+		if (end && !(await target.count())) break;
+	}
+	await target.first().scrollIntoViewIfNeeded();
+	return target;
+}
 
 test.beforeEach(async ({ page }) => stubLiveRates(page));
 
@@ -11,12 +27,14 @@ test('the lineage timeline shows merges, finds a family and opens a currency’s
 	await page.getByRole('button', { name: 'Currency lineage' }).click();
 	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
 	// The euro's merge, in codes, beside its points.
-	await expect(dialog.getByRole('button', { name: /merged into Euro/ }).first()).toContainText(
-		/DEM \+ .*→ EUR/
-	);
+	const euro = await reveal(dialog, dialog.getByRole('button', { name: /merged into Euro/ }));
+	await expect(euro.first()).toContainText(/DEM \+ .*→ EUR/);
 
 	await dialog.getByRole('searchbox').fill('Czechoslovak');
-	const split = dialog.getByRole('button', { name: /split into Czech Koruna and Slovak Koruna/ });
+	const split = await reveal(
+		dialog,
+		dialog.getByRole('button', { name: /split into Czech Koruna and Slovak Koruna/ })
+	);
 	await expect(split).toHaveText('CSK → CZK + SKK');
 	// Selected: the split in full, with its ratios and ratings, each currency a link.
 	await split.click();
@@ -35,7 +53,9 @@ test('a point where each currency starts and ends shows its card', async ({ page
 	await dialog.getByRole('searchbox').fill('Czechoslovak');
 	// The Slovak koruna starts in the split and ends in the euro.
 	const dot = dialog.getByRole('button', { name: /^SKK · Slovak Koruna: show its card/ });
-	await expect(dot).toHaveCount(2);
+	// Its start: drawn once scrolled to.
+	await reveal(dialog, dot);
+	await dot.first().scrollIntoViewIfNeeded();
 	await dot.first().hover();
 	await expect(dialog.locator('.tip')).toHaveText('SKK · Slovak Koruna');
 	await dot.first().click();
@@ -59,14 +79,21 @@ test('where one currency gives way to the next, its point shows both cards', asy
 	const wide = (page.viewportSize()?.width ?? 0) >= 736;
 	testInfo.annotations.push({ type: 'layout', description: wide ? 'side by side' : 'halves' });
 	if (wide) {
-		await dialog
-			.getByRole('button', { name: /^CSK · .* → CZK · Czech Koruna: show both cards/ })
-			.click();
+		const both = await reveal(
+			dialog,
+			dialog.getByRole('button', { name: /^CSK · .* → CZK · Czech Koruna: show both cards/ })
+		);
+		await both.click();
 		await expect(card.getByRole('heading')).toHaveText([/Czechoslovak/, /Czech Koruna/]);
 	} else {
 		// Cut in two: each half shows its own currency.
 		const halves = dialog.locator('.dot.half');
-		await dialog.getByRole('button', { name: /^CZK · Czech Koruna: show its card/ }).click();
+		await (
+			await reveal(
+				dialog,
+				dialog.getByRole('button', { name: /^CZK · Czech Koruna: show its card/ })
+			)
+		).click();
 		await expect(card.getByRole('heading')).toHaveText([/Czech Koruna/]);
 		await page.keyboard.press('Escape');
 		await dialog
@@ -118,4 +145,28 @@ test('commodities start where their figures begin, wheat after barley', async ({
 	).toHaveText('XWT');
 	await dialog.getByRole('button', { name: /^2450 BCE: Gold/ }).click();
 	await expect(page.locator('.card-pop .about')).toContainText('It is a commodity');
+});
+
+test('opens fitted to every lane, and zooms in and back', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Currency lineage' }).click();
+	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const timeline = dialog.locator('.timeline');
+	await expect(dialog.getByRole('button', { name: /^2450 BCE: Gold/ })).toBeVisible();
+	const overflow = () => timeline.evaluate((el) => el.scrollWidth - el.clientWidth);
+	// Every lane in view: nothing to scroll sideways.
+	expect(await overflow()).toBeLessThanOrEqual(1);
+	await expect(dialog.getByRole('button', { name: 'Fit every line' })).toBeDisabled();
+	await dialog.getByRole('button', { name: 'Zoom in' }).click();
+	await dialog.getByRole('button', { name: 'Zoom in' }).click();
+	expect(await overflow()).toBeGreaterThan(50);
+	await dialog.getByRole('button', { name: 'Fit every line' }).click();
+	expect(await overflow()).toBeLessThanOrEqual(1);
+	// The keyboard too, as in the picture viewer.
+	await timeline.focus();
+	await page.keyboard.press('+');
+	expect(await overflow()).toBeGreaterThan(10);
+	await page.keyboard.press('0');
+	expect(await overflow()).toBeLessThanOrEqual(1);
 });

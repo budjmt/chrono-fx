@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { flushSync, onMount, tick } from 'svelte';
 	import Dialog from '#lib/components/primitives/Dialog.svelte';
 	import CurrencyLink from '#lib/components/primitives/CurrencyLink.svelte';
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
@@ -310,19 +310,46 @@
 		})
 	);
 	let lanesBox = $state<HTMLElement>();
-	/** Brings a currency's point in a row into view, and onto it. */
-	function jump(currency: CurrencyId, row: number) {
+	/**
+	 * Brings a currency's point in a row into view, and onto it. It may not be drawn yet, far from
+	 * the view: scroll to where it is, then find it.
+	 */
+	async function jump(currency: CurrencyId, row: number) {
+		const p = timeline.rows[row]?.points.find(
+			(q) => q.currency === currency || q.previous === currency
+		);
+		if (!scroller || !p) return;
+		const left = axisWidth + x(p.lane) * zoom - scroller.clientWidth / 2;
+		const top = y(p) * zoom - scroller.clientHeight / 2;
+		await scrollTo(left, top);
 		const target = lanesBox?.querySelector<HTMLElement>(
 			`[data-row="${row}"][data-cur~="${CSS.escape(currency)}"]`
 		);
 		if (!target) return;
-		target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
 		target.focus({ preventScroll: true });
 		// A ring for a moment, to show where it went.
 		target.classList.remove('arrived');
 		void target.offsetWidth;
 		target.classList.add('arrived');
 		setTimeout(() => target.classList.remove('arrived'), 1500);
+	}
+	/** Scrolls smoothly, and waits until it is there and what is there is drawn. */
+	function scrollTo(left: number, top: number) {
+		const el = scroller!;
+		const far =
+			Math.abs(el.scrollLeft - Math.max(0, left)) > 1 ||
+			Math.abs(el.scrollTop - Math.max(0, top)) > 1;
+		el.scrollTo({ left, top, behavior: far ? 'smooth' : 'instant' });
+		return new Promise<void>((done) => {
+			const finish = () => {
+				clearTimeout(timer);
+				el.removeEventListener('scrollend', finish);
+				onscroll();
+				void tick().then(done);
+			};
+			const timer = setTimeout(finish, far ? 1200 : 0);
+			if (far) el.addEventListener('scrollend', finish);
+		});
 	}
 
 	function branchPath(from: number, to: number, row: number) {
@@ -475,6 +502,215 @@
 		return out;
 	});
 
+	// ── Zoom, pan, and what is drawn ───────────────────────────────────────────
+	/** The scrolling box, and how much of it shows. */
+	let scroller = $state<HTMLElement>();
+	let viewHeight = $state(0);
+	let scrollTop = $state(0);
+	/** The lanes' own width, without the room a wide screen adds to fill it. */
+	const contentWidth = $derived(inset + timeline.width * lane + boxRoom);
+	/** Zoomed out just far enough to show every lane, never in past life size. */
+	const fit = $derived(
+		boxWidth ? Math.min(1, Math.max(0.05, (boxWidth - axisWidth) / contentWidth)) : 1
+	);
+	const MAX_ZOOM = 3;
+	const minZoom = $derived(Math.min(fit, 0.5));
+	/** The lanes' scale; until the reader zooms, it follows `fit` as the window's size changes. */
+	let chosen = $state<number>();
+	const zoom = $derived(Math.min(MAX_ZOOM, Math.max(minZoom, chosen ?? fit)));
+
+	function onscroll() {
+		if (scroller) scrollTop = scroller.scrollTop;
+	}
+	/**
+	 * Zooms to `z`, keeping still what is under the given point of the screen (the pointer, the
+	 * middle of a pinch, or the middle of the view).
+	 */
+	function zoomAt(z: number, cx?: number, cy?: number) {
+		const el = scroller;
+		if (!el) return;
+		const box = el.getBoundingClientRect();
+		const ox = (cx ?? box.left + (box.width + axisWidth) / 2) - box.left;
+		const oy = (cy ?? box.top + box.height / 2) - box.top;
+		const before = zoom;
+		const px = (el.scrollLeft + ox - axisWidth) / before;
+		const py = (el.scrollTop + oy) / before;
+		flushSync(() => (chosen = Math.min(MAX_ZOOM, Math.max(minZoom, z))));
+		el.scrollLeft = px * zoom + axisWidth - ox;
+		el.scrollTop = py * zoom - oy;
+		onscroll();
+	}
+	const zoomBy = (f: number) => zoomAt(zoom * f);
+	function zoomToFit() {
+		const el = scroller;
+		if (!el) return;
+		const mid = (el.scrollTop + el.clientHeight / 2) / zoom;
+		flushSync(() => (chosen = undefined));
+		el.scrollLeft = 0;
+		el.scrollTop = mid * zoom - el.clientHeight / 2;
+		onscroll();
+	}
+
+	/** Ctrl and the wheel, and a touchpad's pinch, which browsers report as such. */
+	function onwheel(e: WheelEvent) {
+		if (!e.ctrlKey && !e.metaKey) return;
+		e.preventDefault();
+		const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+		zoomAt(zoom * Math.exp(-Math.max(-0.5, Math.min(0.5, dy * 0.01))), e.clientX, e.clientY);
+	}
+	// Safari's own pinch, on a Mac's touchpad.
+	let gestureFrom = 1;
+	function ongesture(e: Event) {
+		e.preventDefault();
+		const g = e as Event & { scale: number; clientX: number; clientY: number };
+		if (e.type === 'gesturestart') gestureFrom = zoom;
+		else zoomAt(gestureFrom * g.scale, g.clientX, g.clientY);
+	}
+	/** Two fingers pinch; one scrolls, as the browser does it. */
+	let pinch: { d: number; zoom: number } | undefined;
+	const spread = (t: TouchList) =>
+		Math.hypot(t[0]!.clientX - t[1]!.clientX, t[0]!.clientY - t[1]!.clientY);
+	function ontouch(e: TouchEvent) {
+		if (e.touches.length !== 2) {
+			pinch = undefined;
+			return;
+		}
+		if (e.type === 'touchstart' || !pinch) {
+			pinch = { d: spread(e.touches), zoom };
+			return;
+		}
+		e.preventDefault();
+		const [a, b] = [e.touches[0]!, e.touches[1]!];
+		zoomAt(
+			(pinch.zoom * spread(e.touches)) / pinch.d,
+			(a.clientX + b.clientX) / 2,
+			(a.clientY + b.clientY) / 2
+		);
+	}
+	/** A mouse drag on the timeline, not on a point or a label, moves it. */
+	let drag: { x: number; y: number; left: number; top: number; id: number } | undefined;
+	let dragging = $state(false);
+	function onpointerdown(e: PointerEvent) {
+		if (e.pointerType !== 'mouse' || e.button !== 0 || !scroller) return;
+		if ((e.target as Element).closest('button, a, input')) return;
+		drag = {
+			x: e.clientX,
+			y: e.clientY,
+			left: scroller.scrollLeft,
+			top: scroller.scrollTop,
+			id: e.pointerId
+		};
+	}
+	function onpointermove(e: PointerEvent) {
+		if (!drag || e.pointerId !== drag.id || !scroller) return;
+		const dx = e.clientX - drag.x;
+		const dy = e.clientY - drag.y;
+		if (!dragging && Math.hypot(dx, dy) < 4) return;
+		if (!dragging) {
+			dragging = true;
+			scroller.setPointerCapture(e.pointerId);
+		}
+		scroller.scrollLeft = drag.left - dx;
+		scroller.scrollTop = drag.top - dy;
+	}
+	function onpointerup(e: PointerEvent) {
+		if (!drag || e.pointerId !== drag.id) return;
+		drag = undefined;
+		dragging = false;
+	}
+	/** + and − zoom, 0 fits, as in the picture viewer; not while typing a search. */
+	function onkeydown(e: KeyboardEvent) {
+		if (!open || e.ctrlKey || e.metaKey || e.altKey) return;
+		if ((e.target as Element | null)?.closest('input, textarea')) return;
+		if (e.key === '+' || e.key === '=') zoomBy(1.5);
+		else if (e.key === '-') zoomBy(1 / 1.5);
+		else if (e.key === '0') zoomToFit();
+		else return;
+		e.preventDefault();
+	}
+	$effect(() => {
+		const el = scroller;
+		if (!el) return;
+		// Not passive, to stop the page zooming instead.
+		el.addEventListener('wheel', onwheel, { passive: false });
+		el.addEventListener('gesturestart', ongesture);
+		el.addEventListener('gesturechange', ongesture);
+		el.addEventListener('touchstart', ontouch, { passive: true });
+		el.addEventListener('touchmove', ontouch, { passive: false });
+		el.addEventListener('touchend', ontouch);
+		return () => {
+			el.removeEventListener('wheel', onwheel);
+			el.removeEventListener('gesturestart', ongesture);
+			el.removeEventListener('gesturechange', ongesture);
+			el.removeEventListener('touchstart', ontouch);
+			el.removeEventListener('touchmove', ontouch);
+			el.removeEventListener('touchend', ontouch);
+		};
+	});
+	// A new search starts from the top, fitted.
+	$effect(() => {
+		void query;
+		chosen = undefined;
+		if (scroller) scroller.scrollTop = scrollTop = 0;
+	});
+
+	/**
+	 * What is drawn: the part of the timeline in view and a view's height either side, in steps of
+	 * a view, so that scrolling within a step changes nothing. Drawing all of it, several thousand
+	 * elements, is what made the screen slow to open.
+	 */
+	const span = $derived(Math.max(200, (viewHeight || 900) / zoom / 2));
+	const drawFrom = $derived((Math.floor(scrollTop / zoom / span) - 1) * span);
+	const drawTo = $derived(drawFrom + 4 * span);
+	const within = (a: number, b = a) => b >= drawFrom && a <= drawTo;
+
+	const shownLevels = $derived(levels.filter((l) => within(l.y)));
+	const shownBreaks = $derived(layout.breaks.filter((b) => within(b.y)));
+	/**
+	 * The axis's words stay their size when zoomed out: a date, or a break's years, only where it
+	 * has room from the one above. Every tick and break is still drawn.
+	 */
+	const axisText = $derived.by(() => {
+		const room = 1.05 * rem;
+		const all = [
+			...shownLevels.map((l) => ({ y: l.y * zoom, key: `l${l.first}` })),
+			...shownBreaks.map((b) => ({ y: b.y * zoom, key: `b${b.y}` }))
+		].sort((a, b) => a.y - b.y);
+		// A local set, rebuilt with the view: not state.
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
+		const keep = new Set<string>();
+		let last = -Infinity;
+		for (const t of all)
+			if (t.y - last >= room) {
+				keep.add(t.key);
+				last = t.y;
+			}
+		return keep;
+	});
+	const shownSegments = $derived(
+		timeline.segments.filter((s) => within(y(s.start) - stub, s.present ? height : y(s.end) + stub))
+	);
+	const shownBranches = $derived(
+		timeline.rows.flatMap((row, r) =>
+			within(y({ row: r, at: 'from' }), y({ row: r, at: 'to' }))
+				? row.branches.map((b, i) => ({ row, r, b, i }))
+				: []
+		)
+	);
+	const shownLabels = $derived(
+		labels.filter((lb) => {
+			const from = lb.leader ? Math.min(lb.y, ...lb.row.points.map(y)) : lb.y;
+			const to = lb.leader ? Math.max(lb.y, ...lb.row.points.map(y)) : lb.y;
+			return within(from, to);
+		})
+	);
+	const shownPoints = $derived(
+		timeline.rows.flatMap((row, r) =>
+			labels[r]!.joined ? [] : row.points.filter((p) => within(y(p))).map((p) => ({ row, r, p }))
+		)
+	);
+	const shownJumps = $derived(jumps.filter((j) => within(j.y)));
+
 	// ── Hover and the flyout ───────────────────────────────────────────────────
 	/** Room for two cards side by side; less, and a handover's point is cut in two. */
 	let pairs = $state(true);
@@ -563,6 +799,8 @@
 				: ', '
 			: ''}{@render currency(id)}{/each}{/snippet}
 
+<svelte:window {onkeydown} />
+
 <Dialog
 	id="lineage"
 	title="Currency lineage"
@@ -592,204 +830,275 @@
 	{:else if !timeline.rows.length}
 		<p class="status" role="status">No currency matches.</p>
 	{:else}
-		<div class="timeline" bind:clientWidth={boxWidth}>
-			<div class="canvas" style:height="{height}px">
-				<!-- The time axis, kept in view while the lanes scroll beside it. -->
-				<div class="axis" style:width="{axisWidth}px" aria-hidden="true">
-					<svg width={axisWidth} {height}>
-						<line class="spine" x1={axisX} x2={axisX} y1="0" y2={height} />
-						{#each levels as level (level.first)}
-							<line class="tick" x1={axisX - 4} x2={axisX + 4} y1={level.y} y2={level.y} />
-						{/each}
-						{#each layout.breaks as b (b.y)}
-							<!-- Many years cut short: two slanted strokes, as on the sliders. -->
-							<g transform="translate({axisX} {b.y})">
-								<path class="cut" d="M-6 1 6 -5v4L-6 5z" />
-								<path class="stroke" d="M-6 1 6 -5M-6 5 6 -1" />
-							</g>
-						{/each}
-					</svg>
-					{#each levels as level (level.first)}
-						<time
-							datetime={level.date}
-							style:top="{level.y}px"
-							style:right="{axisWidth - axisX + 7}px"
-						>
-							{dateOf(level.date)}
-						</time>
-					{/each}
-					{#each layout.breaks as b (b.y)}
-						<span class="span" style:top="{b.y}px" style:right="{axisWidth - axisX + 9}px">
-							{b.years.toLocaleString(locale)} years
-						</span>
-					{/each}
-				</div>
-				<div class="lanes" bind:this={lanesBox} style:width="{lanesWidth}px" style:--dot="{dot}px">
-					<svg class="lines" width={lanesWidth} {height} aria-hidden="true">
-						{#each timeline.segments as s (s.currency)}
-							{@const c = colour(s.currency)}
-							{@const short = handedOn.has(s.currency) ? breakGap : 0}
-							{#if s.start.row !== s.end.row || s.start.at !== s.end.at}
+		<div class="viewport">
+			<!-- Scrolls both ways; the lanes are scaled by the zoom, the axis beside them is not. -->
+			<div
+				class="timeline"
+				class:dragging
+				bind:this={scroller}
+				bind:clientWidth={boxWidth}
+				bind:clientHeight={viewHeight}
+				{onscroll}
+				{onpointerdown}
+				{onpointermove}
+				{onpointerup}
+				onpointercancel={onpointerup}
+				role="presentation"
+			>
+				<div
+					class="canvas"
+					style:height="{height * zoom}px"
+					style:width="{axisWidth + lanesWidth * zoom}px"
+				>
+					<!-- The time axis, kept in view while the lanes scroll beside it. -->
+					<div class="axis" style:width="{axisWidth}px" aria-hidden="true">
+						<svg width={axisWidth} height={height * zoom}>
+							<line class="spine" x1={axisX} x2={axisX} y1="0" y2={height * zoom} />
+							{#each shownLevels as level (level.first)}
 								<line
-									x1={x(s.lane)}
-									x2={x(s.lane)}
-									y1={y(s.start)}
-									y2={y(s.end) - short}
-									style:stroke={c}
-								/>
-							{/if}
-							{#if s.before}
-								<line
-									class="dotted"
-									x1={x(s.lane)}
-									x2={x(s.lane)}
-									y1={y(s.start) - stub - short}
-									y2={y(s.start) - (s.start.row === s.end.row ? short : 0)}
-									style:stroke={c}
-								/>
-							{/if}
-							{#if s.present}
-								<!-- Still in use: solid to the foot of the timeline, then dashed on into the present. -->
-								<line x1={x(s.lane)} x2={x(s.lane)} y1={y(s.end)} y2={bottom} style:stroke={c} />
-								<line
-									class="dashed"
-									x1={x(s.lane)}
-									x2={x(s.lane)}
-									y1={bottom}
-									y2={bottom + tail}
-									style:stroke={c}
-								/>
-							{:else if s.after}
-								<line
-									class="dotted"
-									x1={x(s.lane)}
-									x2={x(s.lane)}
-									y1={y(s.end)}
-									y2={y(s.end) + stub}
-									style:stroke={c}
-								/>
-							{/if}
-						{/each}
-						{#each timeline.rows as row, r (r)}
-							{#each row.branches as b, i (i)}
-								<path
-									class="branch"
-									class:split={row.event.kind === 'split'}
-									d={branchPath(b.from, b.to, r)}
-									style:stroke={colour(b.link.to)}
+									class="tick"
+									x1={axisX - 4}
+									x2={axisX + 4}
+									y1={level.y * zoom}
+									y2={level.y * zoom}
 								/>
 							{/each}
-						{/each}
-						{#each labels as lb (lb.r)}
-							{#if lb.leader}
-								<path class="leader" d={lb.leader.d} style:stroke={lb.leader.colour} />
-							{/if}
-						{/each}
-					</svg>
-					<!-- Each event in codes, over the lines beside its points; in full when selected. -->
-					<ol class="events">
-						{#each labels as box (box.r)}
-							{@const sole = box.joined}
-							{#if sole}
-								<!-- Its one point and its box, as one: the point at one end, where it belongs. -->
-								<li
-									style:left="{box.onRight ? x(sole.lane) - dot / 2 : box.left}px"
-									style:top="{box.y}px"
-								>
-									<button
-										type="button"
-										class="event joined"
-										class:left={!box.onRight}
-										data-row={box.r}
-										data-cur="{sole.currency} {sole.previous ?? ''}"
-										style:--c={colour(sole.currency)}
-										aria-label={box.label}
-										onclick={(ev) => pick([box.row], idsOf(sole), ev.currentTarget)}
-									>
-										<span class="mark" class:through={sole.role === 'through'}></span>
-										<span class="box">{@render parts(box.parts)}</span>
-									</button>
-								</li>
-							{:else}
-								<li style:left="{box.left}px" style:top="{box.y}px">
-									<button
-										type="button"
-										class="event box"
-										aria-label={box.label}
-										onclick={(ev) => pickEvents([box.row], ev.currentTarget)}
-									>
-										{@render parts(box.parts)}
-									</button>
-								</li>
-							{/if}
-						{/each}
-					</ol>
-					<div class="dots">
-						{#each timeline.rows as row, r (r)}
-							{#each labels[r]!.joined ? [] : row.points as p (p.currency)}
-								{#if p.previous && !pairs}
-									<!-- Cut in two: the old currency above, the new one below. -->
-									{#each [p.previous, p.currency] as id, half (id)}
-										<button
-											type="button"
-											class="dot half"
-											class:lower={half === 1}
-											data-row={r}
-											data-cur={id}
-											style:left="{x(p.lane)}px"
-											style:top="{y(p)}px"
-											style:--c={colour(id)}
-											aria-label="{label(id)}: show its card"
-											onpointerenter={() => showTip(label(id), p)}
-											onpointerleave={() => (tip = undefined)}
-											onfocus={() => showTip(label(id), p)}
-											onblur={() => (tip = undefined)}
-											onclick={(ev) => pick([row], [id], ev.currentTarget)}
-										></button>
-									{/each}
-								{:else}
-									<button
-										type="button"
-										class="dot"
-										class:through={p.role === 'through'}
-										data-row={r}
-										data-cur="{p.currency} {p.previous ?? ''}"
-										style:left="{x(p.lane)}px"
-										style:top="{y(p)}px"
-										style:--c={colour(p.currency)}
-										aria-label="{pointLabel(p)}: show {p.previous ? 'both cards' : 'its card'}"
-										onpointerenter={() => showTip(pointLabel(p), p)}
-										onpointerleave={() => (tip = undefined)}
-										onfocus={() => showTip(pointLabel(p), p)}
-										onblur={() => (tip = undefined)}
-										onclick={(ev) => pick([row], idsOf(p), ev.currentTarget)}
-									></button>
-								{/if}
+							{#each shownBreaks as b (b.y)}
+								<!-- Many years cut short: two slanted strokes, as on the sliders. -->
+								<g transform="translate({axisX} {b.y * zoom})">
+									<path class="cut" d="M-6 1 6 -5v4L-6 5z" />
+									<path class="stroke" d="M-6 1 6 -5M-6 5 6 -1" />
+								</g>
 							{/each}
+						</svg>
+						{#each shownLevels.filter((l) => axisText.has(`l${l.first}`)) as level (level.first)}
+							<time
+								datetime={level.date}
+								style:top="{level.y * zoom}px"
+								style:right="{axisWidth - axisX + 7}px"
+							>
+								{dateOf(level.date)}
+							</time>
+						{/each}
+						{#each shownBreaks.filter((b) => axisText.has(`b${b.y}`)) as b (b.y)}
+							<span class="span" style:top="{b.y * zoom}px" style:right="{axisWidth - axisX + 9}px">
+								{b.years.toLocaleString(locale)} years
+							</span>
 						{/each}
 					</div>
-					{#each jumps as j (`${j.s.currency} ${j.down}`)}
-						<button
-							type="button"
-							class="jump"
-							style:left="{x(j.s.lane)}px"
-							style:top="{j.y}px"
-							style:--c={colour(j.s.currency)}
-							aria-label={j.text}
-							title={j.text}
-							onclick={() => jump(j.s.currency, j.row)}
+					<div class="stage" style:width="{lanesWidth * zoom}px" style:height="{height * zoom}px">
+						<div
+							class="lanes"
+							bind:this={lanesBox}
+							style:width="{lanesWidth}px"
+							style:height="{height}px"
+							style:transform="scale({zoom})"
+							style:--dot="{dot}px"
 						>
-							<svg viewBox="0 0 10 10" aria-hidden="true">
-								<path d={j.down ? 'M1.5 3 5 6.5 8.5 3' : 'M1.5 7 5 3.5 8.5 7'} />
+							<svg class="lines" width={lanesWidth} {height} aria-hidden="true">
+								{#each shownSegments as s (s.currency)}
+									{@const c = colour(s.currency)}
+									{@const short = handedOn.has(s.currency) ? breakGap : 0}
+									{#if s.start.row !== s.end.row || s.start.at !== s.end.at}
+										<line
+											x1={x(s.lane)}
+											x2={x(s.lane)}
+											y1={y(s.start)}
+											y2={y(s.end) - short}
+											style:stroke={c}
+										/>
+									{/if}
+									{#if s.before}
+										<line
+											class="dotted"
+											x1={x(s.lane)}
+											x2={x(s.lane)}
+											y1={y(s.start) - stub - short}
+											y2={y(s.start) - (s.start.row === s.end.row ? short : 0)}
+											style:stroke={c}
+										/>
+									{/if}
+									{#if s.present}
+										<!-- Still in use: solid to the foot of the timeline, then dashed on into the present. -->
+										<line
+											x1={x(s.lane)}
+											x2={x(s.lane)}
+											y1={y(s.end)}
+											y2={bottom}
+											style:stroke={c}
+										/>
+										<line
+											class="dashed"
+											x1={x(s.lane)}
+											x2={x(s.lane)}
+											y1={bottom}
+											y2={bottom + tail}
+											style:stroke={c}
+										/>
+									{:else if s.after}
+										<line
+											class="dotted"
+											x1={x(s.lane)}
+											x2={x(s.lane)}
+											y1={y(s.end)}
+											y2={y(s.end) + stub}
+											style:stroke={c}
+										/>
+									{/if}
+								{/each}
+								{#each shownBranches as { row, r, b, i } (`${r} ${i}`)}
+									<path
+										class="branch"
+										class:split={row.event.kind === 'split'}
+										d={branchPath(b.from, b.to, r)}
+										style:stroke={colour(b.link.to)}
+									/>
+								{/each}
+								{#each shownLabels as lb (lb.r)}
+									{#if lb.leader}
+										<path class="leader" d={lb.leader.d} style:stroke={lb.leader.colour} />
+									{/if}
+								{/each}
 							</svg>
-						</button>
-					{/each}
-					{#if tip}
-						<span class="tip" style:left="{tip.x}px" style:top="{tip.y}px" aria-hidden="true">
-							{tip.text}
-						</span>
-					{/if}
+							<!-- Each event in codes, over the lines beside its points; in full when selected. -->
+							<ol class="events">
+								{#each shownLabels as box (box.r)}
+									{@const sole = box.joined}
+									{#if sole}
+										<!-- Its one point and its box, as one: the point at one end, where it belongs. -->
+										<li
+											style:left="{box.onRight ? x(sole.lane) - dot / 2 : box.left}px"
+											style:top="{box.y}px"
+										>
+											<button
+												type="button"
+												class="event joined"
+												class:left={!box.onRight}
+												data-row={box.r}
+												data-cur="{sole.currency} {sole.previous ?? ''}"
+												style:--c={colour(sole.currency)}
+												aria-label={box.label}
+												onclick={(ev) => pick([box.row], idsOf(sole), ev.currentTarget)}
+											>
+												<span class="mark" class:through={sole.role === 'through'}></span>
+												<span class="box">{@render parts(box.parts)}</span>
+											</button>
+										</li>
+									{:else}
+										<li style:left="{box.left}px" style:top="{box.y}px">
+											<button
+												type="button"
+												class="event box"
+												aria-label={box.label}
+												onclick={(ev) => pickEvents([box.row], ev.currentTarget)}
+											>
+												{@render parts(box.parts)}
+											</button>
+										</li>
+									{/if}
+								{/each}
+							</ol>
+							<div class="dots">
+								{#each shownPoints as { row, r, p } (`${r} ${p.currency}`)}
+									{#if p.previous && !pairs}
+										<!-- Cut in two: the old currency above, the new one below. -->
+										{#each [p.previous, p.currency] as id, half (id)}
+											<button
+												type="button"
+												class="dot half"
+												class:lower={half === 1}
+												data-row={r}
+												data-cur={id}
+												style:left="{x(p.lane)}px"
+												style:top="{y(p)}px"
+												style:--c={colour(id)}
+												aria-label="{label(id)}: show its card"
+												onpointerenter={() => showTip(label(id), p)}
+												onpointerleave={() => (tip = undefined)}
+												onfocus={() => showTip(label(id), p)}
+												onblur={() => (tip = undefined)}
+												onclick={(ev) => pick([row], [id], ev.currentTarget)}
+											></button>
+										{/each}
+									{:else}
+										<button
+											type="button"
+											class="dot"
+											class:through={p.role === 'through'}
+											data-row={r}
+											data-cur="{p.currency} {p.previous ?? ''}"
+											style:left="{x(p.lane)}px"
+											style:top="{y(p)}px"
+											style:--c={colour(p.currency)}
+											aria-label="{pointLabel(p)}: show {p.previous ? 'both cards' : 'its card'}"
+											onpointerenter={() => showTip(pointLabel(p), p)}
+											onpointerleave={() => (tip = undefined)}
+											onfocus={() => showTip(pointLabel(p), p)}
+											onblur={() => (tip = undefined)}
+											onclick={(ev) => pick([row], idsOf(p), ev.currentTarget)}
+										></button>
+									{/if}
+								{/each}
+							</div>
+							{#each shownJumps as j (`${j.s.currency} ${j.down}`)}
+								<button
+									type="button"
+									class="jump"
+									style:left="{x(j.s.lane)}px"
+									style:top="{j.y}px"
+									style:--c={colour(j.s.currency)}
+									aria-label={j.text}
+									title={j.text}
+									onclick={() => jump(j.s.currency, j.row)}
+								>
+									<svg viewBox="0 0 10 10" aria-hidden="true">
+										<path d={j.down ? 'M1.5 3 5 6.5 8.5 3' : 'M1.5 7 5 3.5 8.5 7'} />
+									</svg>
+								</button>
+							{/each}
+							{#if tip}
+								<span class="tip" style:left="{tip.x}px" style:top="{tip.y}px" aria-hidden="true">
+									{tip.text}
+								</span>
+							{/if}
+						</div>
+					</div>
 				</div>
+			</div>
+			<div class="zoom" role="group" aria-label="Zoom">
+				<button
+					type="button"
+					aria-label="Zoom in"
+					title="Zoom in (+)"
+					disabled={zoom >= MAX_ZOOM}
+					onclick={() => zoomBy(1.5)}
+				>
+					<svg viewBox="0 0 16 16" aria-hidden="true">
+						<circle cx="7" cy="7" r="4.2" /><path d="M10.2 10.2 13.5 13.5M5 7h4M7 5v4" />
+					</svg>
+				</button>
+				<button
+					type="button"
+					aria-label="Zoom out"
+					title="Zoom out (−)"
+					disabled={zoom <= minZoom}
+					onclick={() => zoomBy(1 / 1.5)}
+				>
+					<svg viewBox="0 0 16 16" aria-hidden="true">
+						<circle cx="7" cy="7" r="4.2" /><path d="M10.2 10.2 13.5 13.5M5 7h4" />
+					</svg>
+				</button>
+				<button
+					type="button"
+					aria-label="Fit every line"
+					title="Fit every line (0)"
+					disabled={chosen === undefined}
+					onclick={zoomToFit}
+				>
+					<svg viewBox="0 0 16 16" aria-hidden="true">
+						<path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" />
+					</svg>
+				</button>
 			</div>
 		</div>
 	{/if}
@@ -922,14 +1231,69 @@
 		cursor: pointer;
 	}
 	/* Sideways, where the lanes need more room than there is; the axis stays in view. */
-	.timeline {
-		overflow-x: auto;
+	/* The timeline and its zoom buttons, which stay put over it. */
+	.viewport {
+		position: relative;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-height: 0;
 		margin-bottom: 1rem;
+	}
+	.timeline {
+		flex: 1;
+		min-height: 0;
+		overflow: auto;
+		/* The page doesn't zoom: two fingers zoom the timeline. */
+		touch-action: pan-x pan-y;
+	}
+	.timeline.dragging {
+		cursor: grabbing;
+		user-select: none;
 	}
 	.canvas {
 		display: flex;
-		width: max-content;
 		min-width: 100%;
+	}
+	.stage {
+		position: relative;
+		flex: none;
+	}
+	.zoom {
+		position: absolute;
+		z-index: 6;
+		right: 0.75rem;
+		bottom: 0.75rem;
+		display: flex;
+		gap: 0.35rem;
+	}
+	.zoom button {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		border: 1.5px solid var(--border);
+		border-radius: 50%;
+		background: var(--surface);
+		color: var(--text);
+		cursor: pointer;
+	}
+	.zoom button:hover:not(:disabled) {
+		border-color: var(--accent);
+	}
+	.zoom button:disabled {
+		opacity: 0.45;
+		cursor: default;
+	}
+	.zoom svg {
+		width: 1.2rem;
+		height: 1.2rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 	.axis {
 		position: sticky;
@@ -969,8 +1333,10 @@
 		font-style: italic;
 	}
 	.lanes {
-		position: relative;
-		flex: none;
+		position: absolute;
+		top: 0;
+		left: 0;
+		transform-origin: 0 0;
 	}
 	.lines {
 		position: absolute;
