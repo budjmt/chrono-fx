@@ -1213,7 +1213,12 @@ the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German
 ostmark", since the ostmark is not in the catalogue and Latvia rated it at two papiermarks; the Netherlands Indies
 guilder, the Prussian thaler, the Neapolitan ducat, the Bulgarian lev, the Serbian dinar, the Uruguayan peso, the
-Swiss franc, the Hong Kong dollar and the Philippine peso, whose articles state no rate from what they replaced.
+Swiss franc and the Hong Kong dollar, whose articles state no rate from what they replaced.
+
+Puerto Rico and the Philippines (2026-12-16): the Puerto Rican peso (1812–1900; Spanish Wikipedia), valued at five
+pesetas from 1884 (C) and at 60 US cents in 1900, the rate of the Act of 12 April 1900, § 11 (31 Stat. 80), as the US
+Code's note gives it (A; a collectors' forum says 63 cents, not used). Nothing before 1884. The Mexican peso links to the
+Philippine peso of 1903 (display only, the app's rates, D), the Spanish-Filipino peso having been on its standard.
 
 - **Question:** for each, its dates, units, the rate at the changeover, and a source that gives them.
 - **Acceptance:** S1–S5; proposed entries and lineage links, with values and tiers.

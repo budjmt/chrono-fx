@@ -163,6 +163,11 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
 	[
+		'Philippine peso',
+		'The Spanish-Filipino peso remained in circulation and were legal tender in the islands until 1904, when the American authorities demonetized them in favor of the new US-Philippine peso.'
+	],
+	['Philippine peso', 'which should be of the value of 50 cents gold'],
+	[
 		'Irish pound',
 		'In 1701, a proclamation stated one English shilling was equal to 1s. 1d. in Irish'
 	],
@@ -1824,6 +1829,16 @@ export const LINEAGE: LineageLink[] = [
 			note: `${island}’s Act of ${date.slice(0, 4)} made sterling its money of account, converting currency at £${ratio * 100} to £100 sterling`
 		})
 	),
+	// R-097 (2026-12-16): Puerto Rico's peso into the dollar, by statute.
+	link('X-PRP', 'USD', '1900-04-12', 1 / 0.6, 'A', {
+		...OFFICIAL('X-PRP → USD', doc('usc-48-755', 'at rate of 60 cents per peso')),
+		note: 'The Act of 12 April 1900 (31 Stat. 80, § 11) redeemed the Puerto Rican peso “at rate of 60 cents per peso” and made United States coins the sole legal tender.'
+	}),
+	link('MXP', 'PHP', '1903', 1.2535, 'D', {
+		...WIKI('Philippine peso', '2026-12-16'),
+		informational: true,
+		note: 'The Spanish-Filipino peso, on the Mexican peso’s silver standard, stayed legal tender “until 1904, when the American authorities demonetized them in favor of the new US-Philippine peso”, a peso of 50 US cents in gold. The ratio is the app’s own rates for 1903 (derived).'
+	}),
 	// R-097 (2026-12-16): predecessors from the cached articles, shown only.
 	link('GBP', 'X-IEO', '1701', 12 / 13, 'B', {
 		...WIKI('Irish pound', '2026-12-16'),

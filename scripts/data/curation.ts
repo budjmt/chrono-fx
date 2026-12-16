@@ -1010,6 +1010,27 @@ export const FX_PEGS: {
 	},
 	// R-097 (2026-12-16): colonial currencies (older-currencies.ts).
 	{
+		id: 'X-PRP',
+		to: 'ESP',
+		ratio: 0.2,
+		years: [1884, 1899],
+		tier: 'C',
+		note: 'Derived from a fixed rate. From the 1880s the peso was 100 centavos, equal to five pesetas. Held from 1884, the first coins for the island; the rate the peso traded at fell below it after 1898.',
+		cite: doc(
+			'eswiki-peso-pr',
+			'Para esa época el peso fue dividido en cien centavos los cuales eran equivalentes a cinco pesetas españolas.'
+		)
+	},
+	{
+		id: 'X-PRP',
+		to: 'USD',
+		ratio: 1 / 0.6,
+		years: [1900, 1900],
+		tier: 'A',
+		note: 'Derived from a fixed rate. The Act of 12 April 1900 redeemed the peso at 60 US cents.',
+		cite: doc('usc-48-755', 'at rate of 60 cents per peso')
+	},
+	{
 		id: 'X-GYB',
 		to: 'GBP',
 		ratio: 4.8,

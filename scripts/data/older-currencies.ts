@@ -1130,6 +1130,19 @@ export const OLDER: OlderCurrency[] = [
 	},
 	// R-097 (2026-12-16): colonial currencies with a stated peg.
 	{
+		id: 'X-PRP',
+		name: 'Puerto Rican peso',
+		aliases: ['peso puertorriqueño', 'Puerto Rico', 'provincial peso'],
+		issuers: ['PR'],
+		region: 'americas',
+		years: [1812, 1900],
+		economy: 'PR',
+		cite: doc(
+			'eswiki-peso-pr',
+			'El peso o peso puertorriqueño fue una moneda usada en Puerto Rico entre los años 1812 y 1917.'
+		)
+	},
+	{
 		id: 'X-GYB',
 		name: 'British Guiana dollar',
 		aliases: ['British Guiana', 'Guyana', 'Demerara'],

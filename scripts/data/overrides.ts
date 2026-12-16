@@ -648,6 +648,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-ERT': ['ER'], // Italian Eritrea
 	'X-SOR': ['SO'], // Italian Somaliland
 	'X-GYB': ['GY'], // British Guiana
+	'X-PRP': ['PR'], // Spanish Puerto Rico
 	'X-MLC': ['ML', 'NE'], // the Mali and Songhay empires, the Niger Bend
 	'X-NGC': ['NG', 'BJ', 'TG', 'GH'], // the Guinea coast (R-024, Hogendorn and Johnson)
 	'X-CNB': ['CN'], // Yunnan's cowries (R-024, Peng)

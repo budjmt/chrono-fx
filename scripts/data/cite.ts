@@ -496,6 +496,20 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ca.wikipedia.org/w/index.php?title=Lliura_barcelonina&action=render',
 		html: true
 	},
+	// R-097 (2026-12-16): Puerto Rico's peso.
+	'eswiki-peso-pr': {
+		citation: 'Wikipedia (Español), “Peso puertorriqueño”',
+		url: 'https://es.wikipedia.org/wiki/Peso_puertorrique%C3%B1o',
+		text: 'https://es.wikipedia.org/w/index.php?title=Peso_puertorrique%C3%B1o&action=render',
+		html: true
+	},
+	'usc-48-755': {
+		citation:
+			'48 U.S.C. § 755 (omitted), editorial note on the Act of 12 April 1900, ch. 191, § 11, 31 Stat. 80 (Legal Information Institute)',
+		url: 'https://www.law.cornell.edu/uscode/text/48/755',
+		text: 'https://www.law.cornell.edu/uscode/text/48/755',
+		html: true
+	},
 	'ruwiki-kopeika': {
 		citation: 'Wikipedia (Русский), “Копейка”',
 		url: 'https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BF%D0%B5%D0%B9%D0%BA%D0%B0',
