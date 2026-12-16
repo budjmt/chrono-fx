@@ -319,7 +319,25 @@ export const HISTORIES: History[] = [
 					'後世に金銀産出の衰退、幕府の支出拡大による慢性的な財政難の補填のため、正徳･享保期を除き、時代ごとに主に出目（改鋳利益）の収得を目的とした品位（金含有率）・量目ともに改悪されることが多かった。'
 				)
 			),
-			ja(doc('jawiki-koban', '明治以降新貨条例が施行され、1両は1圓（円）と等価とされ'))
+			ja(doc('jawiki-koban', '明治以降新貨条例が施行され、1両は1圓（円）と等価とされ')),
+			en(
+				wiki(
+					'Ryō (Japanese coin)',
+					'The ryō was originally a unit of weight from China, the liang or tael. It came into use in Japan during the Kamakura period. By the Azuchi–Momoyama period it had become nearly uniform throughout Japan, about 4.4 monme as a unit of weight (about the same as 16.5 grams).'
+				)
+			),
+			en(
+				wiki(
+					'Ryō (Japanese coin)',
+					'The Tokugawa shogunate attempted to create a central currency, based on gold, silver and copper units all exchangeable at fixed rates. Oblong gold coins, called koban, were minted with one koban containing about one ryō of gold, so that koban carried a face value of one ryō. The official rate was set in 1609 at one ryō equal to 50 monme (approx 187 grams) of silver, or 4000 brass coins. However, in reality the relative values between gold, silver and brass currencies fluctuated on an almost daily basis throughout the Edo period.'
+				)
+			),
+			en(
+				wiki(
+					'Ryō (Japanese coin)',
+					'On June 27, 1871, with the introduction of currency reforms after the Meiji Restoration, the ryō was abolished, and replaced one-for-one with the Yen.'
+				)
+			)
 		]
 	},
 	{
@@ -2466,6 +2484,18 @@ export const HISTORIES: History[] = [
 					'Boliviano (1864–1963)',
 					'In 1940, multiple exchange rates to the U.S. dollar were established (40 and 55 bolivianos = 1 dollar). However, the boliviano continued to fall in value. In 1963, it was replaced by the peso boliviano (ISO 4217: BOP) at a rate of one thousand to one.'
 				)
+			),
+			en(
+				wiki(
+					'Boliviano (1864–1963)',
+					'The first boliviano was introduced in 1864. It was equivalent to eight soles or half a scudo in the former currency. Initially, it was subdivided into 100 centécimos but this was altered to centavos in 1870. The name bolivar was used for an amount of ten bolivianos.'
+				)
+			),
+			en(
+				wiki(
+					'Boliviano (1864–1963)',
+					'In 1873, the first boliviano banknotes were issued by the Banco Nacional de Bolivia in denominations of 1, 5, 10, 20, 50 and 100 bolivianos. 20 and 40 centavo notes were added in 1875. Notes were also issued by the Banco Agricola, the Banco de Bolivia y Londres, the Banco del Comercio, the Banco Francisco Argandoña, the Banco Industrial de La Paz (later the Banco Industrial), the Banco Mercatil and the Banco Potosi, with denominations of 1, 5, 10, 20, 50 and 100 bolivianos. The last issue of these private banks was made in 1911.'
+				)
 			)
 		]
 	},
@@ -2868,6 +2898,18 @@ export const HISTORIES: History[] = [
 					'Afghan rupee',
 					'In 1891, a new currency was introduced, based on the Kabuli rupee and replacing both that and its Kandahari variant.'
 				)
+			),
+			en(
+				wiki(
+					'Afghan rupee',
+					'The rupee was put into circulation by Afghan Emperor Ahmad Shah Durrani in 1754. The rupee itself was first issued by Sher Shah Suri during his rule of Sur Empire in the sixteenth century; India and Pakistan still use their variant of the rupee since their independence in 1947.'
+				)
+			),
+			en(
+				wiki(
+					'Afghan rupee',
+					'The Afghan rupee was replaced in 1923 by a new currency called the afghani.'
+				)
 			)
 		]
 	},
@@ -2958,6 +3000,12 @@ export const HISTORIES: History[] = [
 					'Guatemalan peso',
 					"The peso replaced the real, with 1 peso = 8 reales. In 1869, the centavo was introduced, worth one hundredth of a peso, but the real continued to be produced until 1912, when Guatemala fully decimalized. In 1870, the peso was pegged to the French franc at a rate of 1 peso = 5 francs. However, convertibility was suspended in 1895, and as more pesos were issued as fiat money, the peso's value fell considerably. The peso was replaced by the quetzal in 1925 at the rate of 60 pesos = 1 quetzal."
 				)
+			),
+			en(
+				wiki(
+					'Guatemalan peso',
+					"Following the suspension of the peso's peg to the French franc and convertibility to silver, the issuance of silver coins ceased in 1900, as the currency's value fell. A 1 real nickel coin was issued until 1912. Between 1915 and 1923, provisional coins were issued, in denominations of 12½ and 25 centavos in 1915, and 50 centavos in 1922, and 1 and 5 pesos in 1923."
+				)
 			)
 		]
 	},
@@ -2969,6 +3017,18 @@ export const HISTORIES: History[] = [
 					'Honduran peso',
 					'The first coin issues in 1862 were a provisional copper coinage in denominations of 1, 2, 4 and 8 pesos. This was followed between 1869 and 1871 by a cupro-nickel coinage in denominations of 1⁄8, 1⁄4, 1⁄2 and 1 real.'
 				)
+			),
+			en(
+				wiki(
+					'Honduran peso',
+					'The peso replaced the real at a rate of 1 peso = 8 reales. Initially, the peso was subdivided into 8 reales. In 1871, the currency was decimalized, with the peso subdivided into 100 centavos. The peso was replaced in 1931 by the lempira at par.'
+				)
+			),
+			en(
+				wiki(
+					'Honduran peso',
+					'In 1886, the Aguan Navigation and Improvement Company issued its first paper money. The Banco Centro-Americano began note production in 1888, followed by the Honduran government in 1889, with several more banks issuing notes later. Denominations ranged between 50 centavos and 100 pesos.'
+				)
 			)
 		]
 	},
@@ -2979,6 +3039,18 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Hungarian korona',
 					'Only 10 and 20 fillér coins were minted as part of the korona system: first in 1919 under the Soviet Republic with the original Körmöcbánya coin dies (1916 and 1918 restrikes); then in 1920 and 1921 with the correct years of minting but still using the same design and the K.B. Körmöcbánya mintmark.'
+				)
+			),
+			en(
+				wiki(
+					'Hungarian korona',
+					'The Hungarian korona (Hungarian: magyar korona; korona in English is "crown") was the replacement currency of the Austro-Hungarian Krone/korona amongst the boundaries of the newly created post-World War I Hungary. It suffered a serious inflation and was replaced by the pengő on 1 January 1927.'
+				)
+			),
+			en(
+				wiki(
+					'Hungarian korona',
+					'According to the Treaty of Trianon and other treaties regulating the situation of countries emerging from the ruins of the dissolved Austro-Hungarian Empire, the former banknotes had to be overstamped by the new states and — after a given transition-period — replaced by a new currency. In the case of Hungary, this currency was the korona, which replaced its Austro-Hungarian counterpart at par. Hungary was the last country to fulfil the replacement obligation of the treaties and the stamps used for overstamping were very easy to copy, so a large portion of the common currency circulated in Hungary was fake. This was a factor contributing to the process which finally led to a serious inflation. Finally, in 1927, the korona was replaced by the pengő at a rate of 12,500 korona = 1 pengő.'
 				)
 			)
 		]
@@ -3035,6 +3107,18 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Moroccan rial',
 					'In 1882, silver 1⁄2, 1, 21⁄2 and 5 dirham and 1 rial coins were issued whilst, in 1902, bronze 1, 2, 5 and 10 mazunas were introduced. Although there were several design changes, these denominations remained otherwise unchanged until 1921.'
+				)
+			),
+			en(
+				wiki(
+					'Moroccan rial',
+					'In Spanish Morocco, the rial was replaced by the Spanish peseta in 1912 at a rate of 1 rial = 5 pesetas. In French Morocco, the rial was replaced in 1921 by the franc at a rate of 1 rial = 10 francs.'
+				)
+			),
+			en(
+				wiki(
+					'Moroccan rial',
+					'The only paper money issued denominated in rial were issued by the State Bank of Morocco between 1910 and 1917. These were also denominated in francs, with denominations of 4 rials (40 francs) and 20 rials (200 francs).'
 				)
 			)
 		]
@@ -3453,6 +3537,18 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Guinea-Bissau peso',
 					'The adoption of the CFA Franc in 1997 created a steep inflation, which in turn contributed to the social unrest that led to the 1998 coup.'
+				)
+			),
+			en(
+				wiki(
+					'Guinea-Bissau peso',
+					'Continued rapid inflation had eroded the value of the peso. By 1996, the exchange rate had reached 225 pesos per Portuguese escudo.'
+				)
+			),
+			en(
+				wiki(
+					'Guinea-Bissau peso',
+					'Banknotes in denominations of 50, 100, and 500 pesos dated 24-9-1975 (24 September 1975) were issued on 2 March 1976. 1000 peso notes were introduced in 1978, followed by  5000 pesos notes in 1984 and 10,000 pesos notes in 1990.'
 				)
 			)
 		]
@@ -4342,6 +4438,12 @@ export const HISTORIES: History[] = [
 					'Honduran lempira',
 					'The lempira was introduced in 1931, replacing the peso at par. Until the March 1990 devaluation, the official exchange rate was two lempiras to the United States dollar (the 20-centavos coin is called a daime as it was worth the same as a U.S. dime). As of July, 2026, the lempira was quoted at 26.8 HNL to US$1.'
 				)
+			),
+			en(
+				wiki(
+					'Honduran lempira',
+					'The Bank of Honduras and the Banco Atlantida issued the first lempira banknotes in 1932. They were in denominations of 1, 2, 5, 10 and 20 lempiras. The Central Bank of Honduras took over production of paper money in 1950, introducing 50 and 100 lempiras notes in 1950, followed by the 500-lempiras note in 1995.'
+				)
 			)
 		]
 	},
@@ -4787,10 +4889,6 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
-	},
-	{
-		id: 'UAK',
-		excerpts: []
 	},
 	{
 		id: 'VUV',
@@ -5533,6 +5631,74 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-georgia-pound',
 					'The State of Georgia issued Continental currency denominated in £sd and Spanish dollars, at 1 dollar = 5 shillings, i.e. £1 = $4. The continental currency was replaced by the U.S. dollar at the rate of 1000 continental dollars = 1 U.S. dollar.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PLO',
+		excerpts: [
+			en(
+				wiki(
+					'Polish złoty',
+					'Initially, the term "złoty" (lit. \'the golden one\') was used in the 14th and 15th centuries for a number of foreign gold coins, most notably Venetian ducats, florins and guldens. In 1496, the Sejm parliament debated on the creation of a domestic currency and approved the złoty, which until then acted as a unit of account. An exchange rate of 30 grosz was imposed for one gold piece, which remained the traditional subdivision until the 19th century. In the years 1526–1535, as part of an extensive monetary reform proposed by Nicolaus Copernicus and Justus Decius, King Sigismund I defined the złoty as a legal tender in the minting ordinance on 16 February 1528.'
+				)
+			),
+			en(
+				wiki(
+					'Polish złoty',
+					'The first form of tangible currency in Poland was the denarius (denar), which began circulating in the 10th century. During this period, Polish coinage had a single face value and was minted from bullion (primarily silver, but also compounded with copper and other precious metals). The standard unit of mass used at the time was the grzywna rather than the pound, with one grzywna being equivalent to 240 denars. From the 1300s to the mid-16th century, the Prague groschen (or groat) dominated the market and its high supply reduced the demand for a national currency across Central Europe. Certain cities and autonomous regions of the Polish Kingdom held the privilege of minting their own currency, for instance the shilling (szeląg) in the Duchy of Prussia, which Poland co-adopted in 1526.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MVR',
+		excerpts: [
+			en(
+				wiki(
+					'Maldivian rufiyaa',
+					'Following the end of coin production specifically for the Maldives, the Sultanate came to use the Ceylonese rupee. This was supplemented in 1947 by issues of banknotes denominated in rufiyaa, equal in value to the rupee. In 1960, coins denominated in laari, now worth one hundredth of the rufiyaa, were introduced.'
+				)
+			),
+			en(
+				wiki(
+					'Maldivian rufiyaa',
+					'In 1990, the ISO 4217 code was changed from MVQ (Maldive rupee) into MVR (rufiyaa).'
+				)
+			),
+			en(
+				wiki(
+					'Maldivian rufiyaa',
+					'The newly established central bank, the Maldives Monetary Authority (MMA), introduced the Rf. 1 coin on 22 January 1983. The coin was minted in West Germany. In 1984, a new series of coins was introduced which did not include the 2 laari denomination. In 1995, Rf. 2 coins were introduced. Coins currently in circulation are 1 laari, 2 laari, 5 laari, 10 laari, 25 laari, 50 laari, Rf. 1, Rf. 2. In 2017, a bimetallic Rf. 2 coin was introduced into circulation to replace the previous RF. 2 coin.'
+				)
+			),
+			en(
+				wiki(
+					'Maldivian rufiyaa',
+					'The previous series of banknotes were issued in 1983 in denominations of Rf. 2, Rf. 5, Rf. 10, Rf. 20, Rf. 50 and Rf. 100. Rf. 500 banknotes were added in 1990, with the Rf. 2 replaced by a coin in 1995.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MDC',
+		excerpts: [
+			en(
+				wiki(
+					'Moldovan cupon',
+					'The cupon was the temporary currency of Moldova between 1992 and 1993. It replaced the Soviet rouble at par and was replaced by the leu at a rate of 1 leu = 1,000 cupoane. Notes issued included 50, 200, 1,000, and 5,000 cupoane. It was issued only in paper form.'
+				)
+			)
+		]
+	},
+	{
+		id: 'UAK',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-karbovanets',
+					'The karbovanets, which suffered from hyperinflation, was replaced by the hryvnia in 1996, at a rate of 100,000 karbovantsiv to 1 hryvnia. The hryvnia was introduced in 1996, and from 2 September until 16 September both the karbovanets and hryvnia were in circulation. After 16 September 1996, the use of the karbovanets as a national currency was discontinued.'
 				)
 			)
 		]
