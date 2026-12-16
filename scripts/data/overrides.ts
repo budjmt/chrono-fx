@@ -9150,7 +9150,7 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS026631_77813033/page/n1',
 			'Etatowa pensja téj posady, wynosi 1200 złp.'
 		),
-		note: 'złp. for złoty polski, the złoty of Congress Poland.'
+		note: 'złp. for złoty polski, the złoty of Congress Poland. zł. is found too, but złp. is the usual form in the Polish press of the 1820s to the 1860s; from the 1860s, zł. and złr. mostly meant the Austrian gulden (złoty reński) in Galicia.'
 	},
 	'X-PLL': {
 		symbol: 'zł',
@@ -9158,7 +9158,8 @@ export const CITED_SYMBOLS: Record<
 			'Gazeta Urzędowa Zarządu Miejskiego w Krakowie, 1937, p. 24',
 			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS002329_1937/page/n35',
 			'cenę budynku ustala się na ryczałtową kwotę 1.800 zł (tysiąc ośmset złotych)'
-		)
+		),
+		note: 'The old złp. lingered at first: Ziemia Tomaszowska of 10 June 1924 prints both “1 zł. 20 gr.” and “10 złp.” on its front page. zł is the usual form by the 1930s.'
 	},
 	'X-PLG': {
 		symbol: 'zł',
