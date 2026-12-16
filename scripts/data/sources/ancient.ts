@@ -10451,9 +10451,104 @@ const ROMAN_RATIOS: AncientAnchor[] = [
 	)
 ];
 
+/**
+ * Gold in silver in the caliphate, 698–983, from Ashtor (1976), the user's decision of 2026-12-15
+ * (R-032): his own ratios for the Umayyads and early Abbasids (p. 84), then the dinar's rate in
+ * dirhams that his revenue tables imply, giving the same sums in both coins (pp. 172–174; the
+ * division is ours). The rates become ratios at the app's dirham of 2.97 g of silver (Encyclopaedia
+ * Iranica) and its Abbasid dinar's gold (Ehrenkreutz): 4.08 g to 812 and 833–945, 4.00 g in
+ * 813–832, 3.95 g after 945. D: a Near Eastern ratio, and the budgets' figures are accounting
+ * conversions, not market quotes. MMIE's 10.5–13.0 for 698–1065 (not shipped) is a check: the
+ * stated ratios are below it, 786–809 and 870 above.
+ */
+const ASHTOR_84 = (quote: string) =>
+	read(
+		'Ashtor, E. (1976). A Social and Economic History of the Near East in the Middle Ages. London: Collins, p. 84, read from the page images of the archive.org lending copy',
+		'https://archive.org/details/socialeconomichi0000asht',
+		quote
+	);
+const ASHTOR_BUDGETS = (rows: string) =>
+	read(
+		'Ashtor, E. (1976). A Social and Economic History of the Near East in the Middle Ages. London: Collins, pp. 172–174, tables of tax revenue (Irak; Upper Mesopotamia; South-West Persia), read from the page images of the archive.org lending copy',
+		'https://archive.org/details/socialeconomichi0000asht',
+		rows
+	);
+const DIRHAM_G = 2.97;
+const ashtorRate = (
+	years: [Year, Year],
+	rates: number[],
+	dinarG: number,
+	rows: string
+): (typeof GOLD_IN_SILVER)[number] => {
+	const [lo, hi] = [Math.min(...rates), Math.max(...rates)];
+	const ratio = (r: number) => Math.round(((r * DIRHAM_G) / dinarG) * 10) / 10;
+	const mid = (lo + hi) / 2;
+	return {
+		years,
+		ratio: ratio(mid),
+		...(lo !== hi ? { low: ratio(lo), high: ratio(hi) } : {}),
+		tier: 'D',
+		source: 'ashtor-1976',
+		what: `the caliphate’s revenues stated in dinars and in dirhams, ${lo === hi ? lo : `${lo}–${hi}`} dirhams a dinar (derived: ${rows}); at a dirham of ${DIRHAM_G} g of silver and a dinar of ${dinarG} g of gold (derived). An accounting conversion, not a market quote`,
+		cite: ASHTOR_BUDGETS(rows)
+	};
+};
+const ASHTOR_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
+	{
+		years: [698, 749],
+		ratio: 8.5,
+		tier: 'D',
+		source: 'ashtor-1976',
+		what: 'Umayyad Iraq and Syria, the dinar at “at least 10 dirhams”, as Ashtor infers it from the jurists',
+		cite: ASHTOR_84('the gold-silver ratio would have been 1:8.5')
+	},
+	{
+		years: [750, 785],
+		ratio: 8.4,
+		tier: 'D',
+		source: 'ashtor-1976',
+		what: 'the early Abbasids, the dinar at 12 dirhams',
+		cite: ASHTOR_84(
+			'the exchange rate rose to 12 dirhams, so that the gold-silver ratio became 1:8.4'
+		)
+	},
+	ashtorRate(
+		[786, 809],
+		[20],
+		4.08,
+		'786–809, Khuzistan 1.25 m din. (25 m dir.), Fars 1.35 m din. (27 m dir.)'
+	),
+	ashtorRate(
+		[819, 819],
+		[15, 21.7],
+		4.0,
+		'819, Irak 5 m dinars (108,457,650 dirh.), Khuzistan 1.2 m din. (18 m dir.), Fars 1.6 m din. (24 m dir.)'
+	),
+	ashtorRate(
+		[870, 870],
+		[24.5, 25.1],
+		4.08,
+		'870, Irak 3,120,000 dinars (78,309,340 dirh.), Upper Mesopotamia 692,000 din. (17,300,000 dir.), Khuzistan 2 m din. (49 m dir.), Fars 1.32 m din. (33 m dir.)'
+	),
+	ashtorRate(
+		[879, 905],
+		[13.9, 15],
+		4.08,
+		'Fars 879–900, 4 m din. (60 m dir.); Upper Mesopotamia c. 900–905, 700,000 din. (9,715,000)'
+	),
+	ashtorRate(
+		[959, 983],
+		[14.5, 15],
+		3.95,
+		'959, Upper Mesopotamia 200,000 din. (2.9 m); 964–968, 80,000 din. (1.2 m); Irak 969, 2,800,000 dinars (42 m dirh.), 977–983, 2 m dinars (30 m dirh.)'
+	)
+];
 const GOLD_IN_SILVER: {
 	years: [Year, Year];
 	ratio: number;
+	/** Where the evidence spans a range of ratios. */
+	low?: number;
+	high?: number;
 	tier: Tier;
 	source: string;
 	cite: Citation;
@@ -10480,6 +10575,7 @@ const GOLD_IN_SILVER: {
 			'The gold:silver value ratio in late antiquity, from ~AD 350 on, is accepted to be 1:14.4'
 		)
 	},
+	...ASHTOR_GOLD_SILVER,
 	{
 		// Odo of Deuil's account of the Second Crusade (1147): 2 deniers of 0.39 g of silver for
 		// 1/48 of a hyperpyron of 3.65 g of gold.
@@ -10651,9 +10747,12 @@ export const ANCIENT_FX: AncientSeries[] = [
 				year: (g.years[0] + g.years[1]) / 2,
 				span: (g.years[1] - g.years[0]) / 2,
 				value: 1 / g.ratio,
+				...(g.low !== undefined && g.high !== undefined
+					? { low: 1 / g.high, high: 1 / g.low }
+					: {}),
 				tier: g.tier,
 				source: g.source,
-				note: `Gold at ${g.ratio} times its weight in silver, ${g.years[0] === g.years[1] ? g.years[0] : `${g.years[0]}–${g.years[1]}`}${g.years[1] < 1000 ? ' CE' : ''}${g.what ? `: ${g.what}` : ''}. ${citeText(g.cite)}`
+				note: `Gold at ${g.ratio}${g.low !== undefined && g.high !== undefined ? ` (${g.low}–${g.high})` : ''} times its weight in silver, ${g.years[0] === g.years[1] ? g.years[0] : `${g.years[0]}–${g.years[1]}`}${g.years[1] < 1000 ? ' CE' : ''}${g.what ? `: ${g.what}` : ''}. ${citeText(g.cite)}`
 			}))
 		]
 	}

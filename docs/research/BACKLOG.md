@@ -1023,6 +1023,10 @@ Codex verified the [Deep Research report](investigations/R-032-medieval-gold-sil
   only). Find a ratio for any part of that span from a source whose terms allow shipping: a quotable legal or market
   ratio (Carolingian, Byzantine, Islamic), or a primary text in the public domain.
 - **Scope:** Out: the miliaresion's tariff and the mancus (shown not to be metal ratios).
+- **Done 2026-12-15 (Claude Code, the user's decision):** 698–983 from Ashtor (1976), D: his stated 1:8.5 and 1:8.4
+  (p. 84) and the dinar's rate in dirhams implied by his revenue tables (pp. 172–174), at the app's dinar and dirham
+  ([m0-data-sources](m0-data-sources.md), "Gold against silver in the caliphate"). 651–697 joins 650 (E). Still open:
+  984–1146, and a ratio from a western or Byzantine source to check the Near Eastern one.
 - **Acceptance:** S1–S5; licence of each source quoted; agreement with MMIE's figures stated (as a check).
 
 <a id="r-033"></a>
@@ -1674,7 +1678,8 @@ P3 · Suited to: Codex · Depends on: R-032 (for the prices) · Origin: [deep-hi
 
 - **Question:** Louis the Pious's possible 1.8 g of 816/8–822; the 10th century's decline after 877; a quotable
   open source for livre parisis = 1.25 livres tournois; a Merovingian denier weight from a scholarly open source.
-  Prices already found but not used (806, 829, the Reims wage) need a gold:silver ratio for 800–1070 (R-032).
+  Prices already found but not used (806, 829, the Reims wage) need a gold:silver ratio for 800–1070 (R-032). A ratio for
+  698–983 is shipped since 2026-12-15 (R-032), so they could now be used.
 - **Acceptance:** S1–S5.
 
 <a id="r-046"></a>

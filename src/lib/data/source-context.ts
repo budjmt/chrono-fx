@@ -280,7 +280,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'E',
 		context:
-			'Wheat in Egypt under the Umayyads, 699–799: prices from the papyri as fractions of a dinar for an “irdabb”, from Ashtor’s table. He takes the irdabb as about 109.7 kg; the papyri measured in the artaba of 38.8 litres, which continues Harper’s Egyptian prices before 674, so that is the value and his reading the range’s other end. Rated E because the measure is inferred. In gold, at the Umayyad dinar.'
+			'Wheat in Egypt under the Umayyads, 699–799: prices from the papyri as fractions of a dinar for an “irdabb”, from Ashtor’s table. He takes the irdabb as about 109.7 kg; the papyri measured in the artaba of 38.8 litres, which continues Harper’s Egyptian prices before 674, so that is the value and his reading the range’s other end. Rated E because the measure is inferred. In gold, at the Umayyad dinar. Also gold’s worth in silver in the caliphate, 698–983 (D): Ashtor’s own ratios for the Umayyads and early Abbasids (1:8.5, 1:8.4), then the dinar’s rate in dirhams that his revenue tables imply, turned into ratios at the app’s dinar and dirham weights. These link gold and silver money in those centuries, everywhere, though they are Near Eastern and partly accounting conversions.'
 	},
 	'butcher-ponting-2011': {
 		group: 'fx',

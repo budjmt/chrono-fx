@@ -1460,9 +1460,9 @@ describe('golden: the Frankish denier (M5)', () => {
 		expect(gPerHl).toBeGreaterThan(10);
 		expect(gPerHl).toBeLessThan(20);
 		expect(run(1, 'X-XFD', 794, 'USD', 2020, 'wheat').ok).toBe(true);
-		// From 800 wheat is Byzantium's, in gold coins: with no gold:silver ratio shipped then, a
-		// denier can't reach it.
-		expect(run(1, 'X-XFD', 830, 'X-XWT', 830, 'cti').ok).toBe(false);
+		// From 800 wheat is Byzantium's, in gold coins: a denier reaches it through the caliphate's
+		// gold:silver ratio (Ashtor), joined between 819 and 870, E.
+		expect(run(1, 'X-XFD', 830, 'X-XWT', 830, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('goes by weight of silver to today', () => {
@@ -1756,9 +1756,10 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-CNW', -49, 'XAU', -49, 'cti')).toMatchObject({ tier: 'D' });
 		// High Tang: 100,000 to the catty of 16 × 37.3 g.
 		near(gold(100_000, 734), 596.8, 1e-6);
-		// Nothing between: the gold points are centuries apart, and never join the Song's silver.
+		// Nothing between: the gold points are centuries apart. In the Tang's years silver comes
+		// through the caliphate's gold:silver ratio (Ashtor, 698–983).
 		expect(run(1, 'X-CNW', 400, 'XAU', 400, 'cti').ok).toBe(false);
-		expect(run(1, 'X-CNW', 850, 'XAG', 850, 'cti').ok).toBe(false);
+		expect(run(1, 'X-CNW', 850, 'XAG', 850, 'cti').ok).toBe(true);
 	});
 
 	it('values Chinese cash by the silver it fetched, Song to Qing, from Peng (R-043)', () => {
@@ -2647,9 +2648,10 @@ describe('golden: Harper’s solidus-era wheat, in gold (M5, R-088)', () => {
 			expect(run(1, 'X-XRS', y, 'X-XWT', y, 'cti').ok).toBe(true);
 			expect(run(1, 'XAG', y, 'X-XWT', y, 'cti').ok).toBe(true);
 		}
-		// After 650 silver has no price in gold: gold money buys wheat, silver no longer does.
+		// After 650 silver's price in gold is only joined, E…
 		expect(run(1, 'X-XRS', 660, 'X-XWT', 660, 'cti').ok).toBe(true);
-		expect(run(1, 'XAG', 660, 'X-XWT', 660, 'cti').ok).toBe(false);
+		// …until the caliphate's ratio (Ashtor, from 698): 651–697 joined to it, E.
+		expect(run(1, 'XAG', 660, 'X-XWT', 660, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 });
 
@@ -4278,5 +4280,24 @@ describe('golden: main successor and main predecessor are set apart (2026-12-12)
 	});
 	it('marks the Reichsmark → Deutsche Mark link as the main line both ways', () => {
 		expect(link('X-DER', 'DEM')).toMatchObject({ primary: true, primarySuccessor: true });
+	});
+});
+
+describe('golden: gold in silver in the caliphate, from Ashtor (R-032)', () => {
+	const ratio = (y: number) => 1 / amount(run(1, 'XAG', y, 'XAU', y, 'cti'));
+	it('takes his own 1:8.5 and 1:8.4 for the Umayyads and early Abbasids, D', () => {
+		near(ratio(720), 8.5, 1e-3);
+		near(ratio(770), 8.4, 1e-3);
+		expect(run(1, 'XAG', 720, 'XAU', 720, 'cti')).toMatchObject({ tier: 'D' });
+	});
+	it('takes later ratios from the revenues stated in both coins, D', () => {
+		near(ratio(800), (20 * 2.97) / 4.08, 5e-3); // 20 dirhams a dinar, the ratio to a tenth
+		near(ratio(870), (24.8 * 2.97) / 4.08, 5e-3);
+		near(ratio(970), (14.75 * 2.97) / 3.95, 5e-3);
+	});
+	it('gives silver money days of work to 983, and none 984–1146', () => {
+		expect(run(1, 'GBP', 900, 'USD', 2019, 'labour').ok).toBe(true);
+		expect(run(1, 'GBP', 1000, 'USD', 2019, 'labour').ok).toBe(false);
+		expect(run(1, 'GBP', 1147, 'USD', 2019, 'labour').ok).toBe(true);
 	});
 });

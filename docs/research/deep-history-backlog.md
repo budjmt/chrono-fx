@@ -522,6 +522,10 @@ Then, harder data from Allen–Unger (CC0) in place of scattered points:
   maya@uwo.ca, if permission is wanted). From Ashtor's and Goitein's dinar–dirham rates and the coins' assays it gives
   10.5–13.0 for six periods 698–1065; a golden test, run where its files are cached, checks that this stays between the
   ratios shipped either side (14.4 to 650, 10.3 in 1147). 651–1146 stays without a shipped ratio.
+  **698–983 shipped 2026-12-15 (R-032, the user's decision):** from Ashtor (1976), D: his own 1:8.5 (Umayyads)
+  and 1:8.4 (early Abbasids), p. 84, then the dinar's rate in dirhams implied by his revenue tables, pp. 172–174
+  (786–809 14.6, 819 13.6 (11.1–16.1), 870 18.1, 879–905 10.5, 959–983 11.1), at the app's dinar and dirham. 651–697
+  joins 650 (E). Silver money now reaches gold wages and wheat to 983; 984–1146 stays empty.
   And Rome (`wiki-aureus`): the treasury's 1 to 12 in the 3rd century BCE (300–202 BCE), and the aureus at 25 denarii:
   11.7 (10.9–12.5) for 46 BCE–63 CE, from Caesar's aureus of about 8 g and Augustus's 7.79 g against the denarius's
   3.5–3.9 g of silver; 10.0 (8.9–11.6) for 64–99, Nero's aureus of 7.3 g against denarii of 3.24–3.4 g at 80–100%. All D,

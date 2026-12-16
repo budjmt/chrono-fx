@@ -1474,6 +1474,20 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   gold, and no gold:silver ratio is known for those years. Ashtor's later Egyptian prices (Tulunid, Fatimid) and
   Goitein's (vol. I, letters of the 11th–13th centuries) were found by searching inside the books, not used: wheat
   after 800 is Constantinople's.
+- **Gold against silver in the caliphate, 698–983, from Ashtor (2026-12-15, R-032):** D. Asked for because the
+  slider for "in days of work" stopped at 1147 for the pound: wages for 550–1092 are Byzantine, in gold, and silver
+  had no price in gold for 651–1146. No wage in silver was found to replace them: Ashtor's wages are all in dinars
+  (unskilled labourers 0.6–1.5 dinars a month, pp. 94, 153–154, 200–201, 207), and the Frankish ones (half a heavy
+  denier a day early in the 9th century, Devroey 2015, pp. 205, 207) cover only about 800–839. So the user chose a
+  ratio, read from the same lending copy through the user's loan (copyrighted; figures cited as facts, short quotes).
+  P. 84: "the gold-silver ratio would have been 1:8.5" (the Umayyads, the dinar at "at least 10 dirhams", inferred
+  from the jurists) and "the exchange rate rose to 12 dirhams, so that the gold-silver ratio became 1:8.4" (the early
+  Abbasids). Pp. 172–174, tax revenues of Irak, Upper Mesopotamia and South-West Persia, give sums in dinars with the
+  dirhams in brackets; the rates are our division: 786–809 20 dirhams a dinar (Khuzistan, Fars); 819 15–21.7; 870
+  24.5–25.1 (four provinces); 879–905 13.9–15; 959–983 14.5–15. Ratios at the app's dirham of 2.97 g of silver and
+  the Abbasid dinar's gold (Ehrenkreutz: 4.08 g, 4.00 g in 813–832, 3.95 g after 945). Budget figures are accounting
+  conversions; the ratio is Near Eastern but feeds the global gold–silver link, so gold and silver money convert into
+  each other in every method then. MMIE's 10.5–13.0 (not shipped) is above the stated ratios and below 786–809 and 870. Not found: a figure for 984–1146 (Ashtor reports silver scarce and debased dirhams then, with no rate).
 - **Crete, 1176, not 1161: the Patmos commutation re-dated (2026-12-15, R-088):** D, was E. _Βυζαντινά έγγραφα της
   Μονής Πάτμου_, vol. A, _Αυτοκρατορικά_, ed. E. L. Vranousi (EIE, 1980; CC BY-NC-ND 4.0, as vol. B), read from the
   user's download (`.cache/books/patmos-1-1980.pdf`). Doc. 22, an order of Manuel I: the 700 modioi of wheat from
