@@ -732,6 +732,69 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-XVL': ['IT']
 };
 
+/**
+ * The place a currency belonged to, when narrower than (or other than) the country it is filed
+ * under: the city, region, colony or realm, as sources name it. The documentation grade
+ * (doc-score.ts) counts it as naming where the currency was used. From the notes on FILED_UNDER
+ * above and the catalog's aliases.
+ */
+export const PLACES: Record<string, string[]> = {
+	'X-XAR': ['Athens', 'Attica'],
+	'X-XEP': ['England'],
+	'X-XFD': ['Francia'],
+	'X-XMS': ['Francia'],
+	'X-XUD': ['Damascus'],
+	'X-RUG': ["Kievan Rus'", 'Novgorod'],
+	'X-INT': ['Delhi'],
+	'X-IND': ['Delhi'],
+	'X-INC': ['Gujarat'],
+	'X-ETA': ['Aksum'],
+	'X-HIP': ['Hawaii'],
+	'X-SKD': ['Sarawak'],
+	'X-VID': ['Danish West Indies'],
+	'X-SOR': ['Somaliland'],
+	'X-GYB': ['British Guiana'],
+	'X-MLC': ['Niger Bend', 'Songhay'],
+	'X-NGC': ['Guinea coast'],
+	'X-CNB': ['Yunnan'],
+	'X-INW': ['Bengal', 'Orissa'],
+	'X-TNC': ['Carthage'],
+	'X-MXC': ['Mesoamerica'],
+	'X-USW': ['New England', 'New Netherland', 'New York'],
+	'X-XCD': ['Confederate States', 'Confederacy'],
+	'X-NYC': ['New York'],
+	'X-PAC': ['Pennsylvania'],
+	'X-VAC': ['Virginia'],
+	'X-ATP': ['Vienna'],
+	'X-DEA': ['Cologne'],
+	'X-DEF': ['Frankfurt'],
+	'X-DES': ['Frankfurt', 'Bavaria', 'Baden', 'Württemberg'],
+	'X-ESN': ['Navarre'],
+	'X-ITP': ['Pisa'],
+	'X-ROW': ['Wallachia'],
+	'X-BEB': ['Brabant'],
+	'X-ITN': ['Two Sicilies', 'Naples'],
+	'X-BEG': ['Flanders'],
+	'X-ESB': ['Catalonia'],
+	'X-ESV': ['Valencia'],
+	'X-ESY': ['Majorca', 'Mallorca'],
+	'X-ITG': ['Genoa'],
+	'X-ITM': ['Milan'],
+	'X-XPD': ['Persia'],
+	'X-XPS': ['Persia'],
+	'X-XLY': ['Lydia'],
+	'X-XPA': ['Parthia'],
+	'X-INA': ['Ganges'],
+	'X-XFF': ['Florence'],
+	'X-XRG': ['Rhineland'],
+	'X-XTF': ['Tuscany'],
+	'X-XVD': ['Venice'],
+	'X-AGC': ['Antigua'],
+	'X-KNN': ['Nevis'],
+	'X-KNC': ['St Christopher', 'St Kitts', 'Saint Kitts'],
+	'X-VGC': ['Virgin Islands', 'Tortola']
+};
+
 /** Every former name of `territory`. */
 export const formerNames = (territory: string): string[] =>
 	(FORMER_NAMES[territory] ?? []).flatMap((e) => e.names);

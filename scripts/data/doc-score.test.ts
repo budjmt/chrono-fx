@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { baseName, statesItsYears, yearInText } from './doc-score.js';
+import { PLACES } from './overrides.js';
 
 describe('baseName', () => {
 	it('drops CLDR’s years and the app’s own qualifiers, to find the name in an article', () => {
@@ -33,5 +35,18 @@ describe('statesItsYears', () => {
 		expect(statesItsYears(1650, 1931, 'a coin of 1649 and 1933')).toBe(false);
 		expect(statesItsYears(-322, -30, 'until 30 bc')).toBe(true);
 		expect(statesItsYears(1975, undefined, 'still in use')).toBe(false);
+	});
+});
+
+describe('PLACES', () => {
+	it('names only currencies in the catalog', () => {
+		const ids = new Set(
+			(
+				JSON.parse(readFileSync('static/data/core/catalog.json', 'utf8')) as {
+					currencies: { id: string }[];
+				}
+			).currencies.map((c) => c.id)
+		);
+		expect(Object.keys(PLACES).filter((id) => !ids.has(id))).toEqual([]);
 	});
 });

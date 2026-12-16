@@ -4,6 +4,7 @@
  */
 import type { Catalog, Currency, Details, Summary } from '../../src/lib/domain/types.js';
 import { NAME_YEARS } from '../../src/lib/domain/period.js';
+import { PLACES } from './overrides.js';
 
 export interface DocScore {
 	id: string;
@@ -92,6 +93,7 @@ export function scoreDoc(
 	add(
 		1,
 		c.issuers.some((t) => lower.includes(issuerName(t).toLowerCase())) ||
+			(PLACES[c.id] ?? []).some((p) => lower.includes(p.toLowerCase())) ||
 			lower.includes(unitWord(c.name)),
 		'its country in the text'
 	);
