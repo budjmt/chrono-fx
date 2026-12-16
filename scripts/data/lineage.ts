@@ -162,6 +162,27 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	['Austro-Hungarian gulden', 'The Gulden was defined as half of a Conventionsthaler'],
+	['Maria Theresa thaler', 'on 31 October 1858, it lost its status as a currency in Austria'],
+	['Ethiopian birr', 'The thaler was known locally as the birr'],
+	[
+		'Ethiopian birr',
+		'Maria Theresa thalers were allowed to circulate with a value of 1 shilling and 10+1⁄2 pence'
+	],
+	[
+		'Maria Theresa thaler',
+		'This coin was therefore the predecessor to, among others, the Saudi riyal and the Ethiopian birr.'
+	],
+	['Saudi riyal', 'debased to a coin equivalent, in silver content, to the Indian rupee in 1935'],
+	['Omani rial', 'Maria Theresa thaler were valued at 230 paisa, with 64 paisa = 1 rupee.'],
+	[
+		'Cambodian riel',
+		"Between 1975 and 1980, the country had no monetary system due to the Khmer Rouge regime's radical policies to abolish currency."
+	],
+	['Cambodian riel', 'A second currency, also named riel, has been issued since 20 March 1980.'],
+	['Ghanaian cedi', 'cowries were used alongside coins and gold as currency until 1901'],
+	['Wampum', 'setting the rate at six white or three black to one penny'],
+	['Wampum', 'Wampum was legal tender in New England from 1637 to 1661.'],
 	['Haitian gourde', 'In 1870 the gourde was revalued at a rate of ten to one.'],
 	[
 		'Haitian gourde',
@@ -2412,6 +2433,63 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Iraqi dinar', '2026-12-15'),
 		informational: true,
 		note: 'Wikipedia gives 11 rupees to the dinar. The dinar was at par with sterling and the rupee at £1 = ₹13.33, which would make it 13⅓ (derived), so the 11 is doubtful. Each converts by its own value, not through this link.'
+	}),
+	// Display only (R-024, 2026-12-16): the Maria Theresa thaler, the two riels and the commodity monies.
+	link('X-ATT', 'X-AHG', '1754', 0.5, 'B', {
+		...WIKI('Austro-Hungarian gulden', '2026-12-16'),
+		informational: true,
+		note: 'The thaler is a Conventionsthaler, and from the convention of 1754 “The Gulden was defined as half of a Conventionsthaler”: 2 gulden to the thaler. The thaler is older (1741) and outlived the gulden as a trade coin; it “lost its status as a currency in Austria” on 31 October 1858.'
+	}),
+	link('X-ATT', 'ETB', '1945-07-23', 24 / 22.5, 'D', {
+		...WIKI('Ethiopian birr', '2026-12-16'),
+		informational: true,
+		note: 'The thaler was Ethiopia’s money, “known locally as the birr”. Under British occupation thalers “were allowed to circulate with a value of 1 shilling and 10+1⁄2 pence”, and the birr of 1945 was 2 shillings: about 1.07 thalers to the birr (derived). The thaler went on in rural use.'
+	}),
+	link('X-ATT', 'SAR', '1952', 0.4572, 'D', {
+		...WIKI('Maria Theresa thaler', '2026-12-16'),
+		informational: true,
+		note: 'The thaler “was therefore the predecessor to, among others, the Saudi riyal and the Ethiopian birr”. The riyal had no fixed rate to it; by silver (the riyal of 1935 “equivalent, in silver content, to the Indian rupee”, 10.69 g, against the thaler’s 23.386 g) about 0.46 thaler to the riyal (derived).'
+	}),
+	link('X-ATT', 'X-OMS', '1970-05-07', 5.8435, 'D', {
+		...WIKI('Omani rial', '2026-12-16'),
+		informational: true,
+		note: 'Before 1940 thalers in Oman “were valued at 230 paisa, with 64 paisa = 1 rupee”; the Saidi rial of 1970 was 21 Gulf rupees. At those rates about 5.84 thalers to the rial (derived), though the thaler’s own value had long changed.'
+	}),
+	link('X-KHL', 'KHR', '1980-03-20', 1, 'D', {
+		...WIKI('Cambodian riel', '2026-12-16'),
+		informational: true,
+		note: '“Between 1975 and 1980, the country had no monetary system due to the Khmer Rouge regime’s radical policies to abolish currency.” The second riel was issued from 20 March 1980; nothing was exchanged between the two, and the ratio is nominal.'
+	}),
+	link('X-NGC', 'GBP', '1901', 80000, 'D', {
+		...WIKI('Ghanaian cedi', '2026-12-16'),
+		informational: true,
+		note: 'On the Gold Coast “cowries were used alongside coins and gold as currency until 1901”, giving way to sterling coin. At Lagos’s last price, 6 pence for a head of 2,000 cowries in 1895 (Hogendorn and Johnson, as for its values), 80,000 cowries to the pound (derived).'
+	}),
+	link('X-USW', 'X-NJC', '1681', 6 * 240, 'D', {
+		...WIKI('Wampum', '2026-12-16'),
+		informational: true,
+		note: 'New Jersey’s proclamation set “the rate at six white or three black to one penny”, which also applied in Delaware: 1,440 white beads to the New Jersey pound (derived). Wampum was legal tender in New England to 1661 and in New York to 1673.'
+	}),
+	link('X-MXC', 'MXP', '1822', 1152, 'D', {
+		...OFFICIAL(
+			'X-MXC → MXP',
+			book('seeger-1978', 172, 'Cacao continued to use as money to the end of the colonial period'),
+			172
+		),
+		informational: true,
+		note: 'Cacao “continued to use as money to the end of the colonial period” (Seeger), even into the first years of the nineteenth century. At Humboldt’s 144 beans to the real (1803–04), 1,152 beans to the peso of 8 reales (derived).'
+	}),
+	link('X-CNB', 'X-CNW', '1660', 46, 'D', {
+		...OFFICIAL(
+			'X-CNB → X-CNW',
+			book('peng-1994', 556, [
+				'he prohibited use of the bazi cowry by the people',
+				'Thereafter, haiba sea-cowry reverted to'
+			]),
+			556
+		),
+		informational: true,
+		note: 'Sun Kewang, in Yunnan from 1647, “prohibited use of the bazi cowry by the people”; after Wu Sangui’s request to mint coins in 1660 the cowry “reverted to serving as an article of adornment” (Peng). At Peng’s late-Ming 0.0025 ounce of silver a string of 80 and about 700 cash to the ounce (the app’s figure for 1644), about 46 cowries to the cash (derived).'
 	}),
 	link('BEF', 'X-LUR', '1854', 1, 'B', {
 		...WIKI('Luxembourg franc', '2026-12-16'),

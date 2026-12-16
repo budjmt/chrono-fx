@@ -1744,6 +1744,12 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1919). Oman's own figures before 1970 (the Gulf rupee restated in rials) are now left out (`LEFT_OUT`): read through
   the new link they displaced the rupee's rates and two of India's. Remaining colonial currencies and predecessor gaps
   are in [R-097](#r-097).
+  Then display-only links: the Maria Theresa thaler to the convention gulden (2 to the thaler, B), the Ethiopian birr
+  (about 1.07 thalers, D), the Saudi riyal (about 0.46 by silver, D) and the Saidi rial (about 5.84, D); the riel of
+  1953–1975 to that of 1980 (nominal, D: no money 1975–80); and the commodity monies to what followed them: the coast
+  cowrie to sterling (80,000 to the pound, 1901, D), wampum to the New Jersey pound (1,440 white beads, D), cacao to the
+  Mexican peso (1,152 beans, D, Seeger and Humboldt) and Yunnan's cowrie to Chinese cash (about 46, D, Peng). The
+  Niger Bend and Bengal cowries and the milch cow wait for their ends (Hogendorn and Johnson; Kelly).
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the

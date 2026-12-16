@@ -1754,8 +1754,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(grams(1780), 23.39, 1e-3);
 		near(grams(1935), 23.39, 1e-3);
 		expect(run(1, 'X-ATT', 1935, 'XAG', 1935, 'cti')).toMatchObject({ tier: 'B' });
-		// Ethiopia took thalers at par only for sums in its laws: no link to the birr.
-		expect(history.lineage.some((x) => x.from === 'X-ATT')).toBe(false);
+		// Ethiopia took thalers at par only for sums in its laws, so nothing converts through the
+		// thaler's links: they are shown only (R-024, the user's decision of 2026-12-16).
+		const links = history.lineage.filter((x) => x.from === 'X-ATT');
+		expect(links.length).toBeGreaterThan(0);
+		expect(links.every((x) => x.informational)).toBe(true);
 	});
 
 	it('values the Qing silver tael by its 37.301 g, with rice in Hanyang for its prices (R-024)', () => {
