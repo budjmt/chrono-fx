@@ -3917,6 +3917,17 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'object',
 		crop: { x: 0, y: 0.05, width: 1, height: 0.6 },
 		alt: 'Day Labourer, painting by László Mednyánszky'
+	},
+	// R-092, R-093: public-domain scans, the National Numismatic Collection's and Notre Dame's.
+	'X-XCD': {
+		file: 'CSA-T10-$10-1861.jpg',
+		shape: 'note',
+		alt: 'Confederate States 10 dollars, Richmond, 25 July 1861 (National Numismatic Collection)'
+	},
+	'X-USC': {
+		file: 'Continental Currency $20 banknote obverse (May 10, 1775).jpg',
+		shape: 'note',
+		alt: 'Continental Currency 20 dollars, by the resolution of Congress of 10 May 1775 (University of Notre Dame)'
 	}
 };
 
@@ -7818,6 +7829,20 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Pisa, repubblica, grosso da 2 soldi, 1264-69.JPG',
 			shape: 'coin',
 			alt: 'Silver grosso of 2 soldi of Pisa, 1264–1269'
+		}
+	],
+	'X-XCD': [
+		{
+			file: 'CSA-T64-$500-1864.jpg',
+			shape: 'note',
+			alt: 'Confederate States 500 dollars of the 1864 issue, Richmond, 17 February 1864 (National Numismatic Collection)'
+		}
+	],
+	'X-USC': [
+		{
+			file: 'Recto The United Colonies 1 dollar 1776 urn-3 HBS.Baker.AC 1083818.jpeg',
+			shape: 'note',
+			alt: 'The United Colonies 1 dollar, “one Spanish milled dollar”, by the resolution of Congress of 9 May 1776 (Baker Library, Harvard Business School)'
 		}
 	]
 };

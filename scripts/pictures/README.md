@@ -424,6 +424,12 @@ Nothing was found for the European Unit of Account (1975–1978), on Openverse o
 unrelated to either unit. Gibraltar's Eurotunnel ECUs are in the Science Museum Group's collection,
 whose site refuses automated requests, so that picture's licence could not be checked.
 
+Added on 2026-12-16 (R-092, R-093), all public domain from Commons: the Confederate States dollar (a 10
+dollars of 25 July 1861 as the icon and a 500 dollars of the 1864 issue, both the National Numismatic
+Collection's) and Continental currency (a 20 dollars of 10 May 1775, the University of Notre Dame's, as the
+icon, and a 1 dollar of 9 May 1776, Harvard Business School's Baker Library). The Massachusetts-Bay 20 dollars of
+1780 on Commons, a note of the "new emission", is credited to a dealer's site and is not used.
+
 ## Pictures from outside Commons
 
 `OUTSIDE_FILES` in `scripts/data/overrides.ts` holds museums' own photos, for
