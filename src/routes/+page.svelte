@@ -1477,7 +1477,11 @@
 					{@const tier = conv.result.ok ? conv.result.tier : 'A'}
 					{@const exact = isOneToOne(conv.result)}
 					<p class="summary">
-						<span class="from" style:--hue={fromCurrency ? colourOf(fromCurrency).hue : undefined}>
+						<span
+							class="from"
+							style:--hue={fromCurrency ? colourOf(fromCurrency).hue : undefined}
+							style:--chroma={fromCurrency ? (colourOf(fromCurrency).chroma ?? 1) : undefined}
+						>
 							{@render moneyText(summary.from)}
 						</span>
 						<span class="outcome">
@@ -1497,6 +1501,7 @@
 							<strong
 								class="to tier-{tier}"
 								style:--hue={toCurrency ? colourOf(toCurrency).hue : undefined}
+								style:--chroma={toCurrency ? (colourOf(toCurrency).chroma ?? 1) : undefined}
 							>
 								<span class="ruled">{@render moneyText(summary.to)}</span>
 							</strong>
@@ -2099,12 +2104,12 @@
 	/* What was given, quieter and smaller than what it comes to. */
 	.summary .from {
 		font-size: 0.72em;
-		color: oklch(var(--cur-text-l) calc(var(--badge-c) * 0.8) var(--hue, 250));
+		color: oklch(var(--cur-text-l) calc(var(--badge-c) * 0.8 * var(--chroma, 1)) var(--hue, 250));
 	}
 	.summary .to {
 		--line: var(--tier-a);
 		font-weight: 700;
-		color: oklch(var(--cur-text-l) var(--badge-c) var(--hue, 250));
+		color: oklch(var(--cur-text-l) calc(var(--badge-c) * var(--chroma, 1)) var(--hue, 250));
 	}
 	/*
 	 * The reliability rule: a border, not text-decoration, so it runs unbroken under the amount,

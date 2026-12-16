@@ -8,11 +8,26 @@
 import { lineageTimeline, type LineageSpan } from './lineage-tree.js';
 import type { CurrencyId, LineageLink } from './types.js';
 
-/** A hue in degrees, and a step in lightness (OKLCH) from the theme's usual one. */
+/**
+ * A hue in degrees, and a step in lightness (OKLCH) from the theme's usual one; `chroma`, where
+ * given, scales the theme's usual strength of colour (silver's is near grey).
+ */
 export interface CurrencyColour {
 	hue: number;
 	shade: number;
+	chroma?: number;
 }
+
+/**
+ * The commodities in the colours of what they are: gold gold, silver silver, wheat and barley the
+ * colours of grain. They have no lineage, so nothing else colours them.
+ */
+const COMMODITY_COLOURS: Record<string, CurrencyColour> = {
+	XAU: { hue: 95, shade: 0.1, chroma: 1 },
+	XAG: { hue: 250, shade: 0.08, chroma: 0.07 },
+	'X-XWT': { hue: 74, shade: 0.12, chroma: 0.6 },
+	'X-XBL': { hue: 62, shade: 0.02, chroma: 0.5 }
+};
 
 /** Deterministic hue from a currency id: a line of descent's first currency has this one. */
 export function hueFor(id: string): number {
@@ -21,9 +36,9 @@ export function hueFor(id: string): number {
 	return h;
 }
 
-/** A currency's colour: the catalog's, or its code's own. */
+/** A currency's colour: a commodity's own, the catalog's, or its code's. */
 export function colourOf(c: { id: CurrencyId; colour?: CurrencyColour }): CurrencyColour {
-	return c.colour ?? { hue: hueFor(c.id), shade: 0 };
+	return COMMODITY_COLOURS[c.id] ?? c.colour ?? { hue: hueFor(c.id), shade: 0 };
 }
 
 /** How far each successor turns the hue. */

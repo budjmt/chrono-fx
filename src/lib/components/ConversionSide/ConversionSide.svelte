@@ -79,6 +79,7 @@
 	class="side"
 	aria-labelledby="{id}-heading"
 	style:--hue={currency ? colourOf(currency).hue : undefined}
+	style:--chroma={currency ? (colourOf(currency).chroma ?? 1) : undefined}
 	style:--shade={currency ? colourOf(currency).shade : undefined}
 >
 	<h2 id="{id}-heading">
@@ -204,7 +205,9 @@
 		background: var(--border);
 	}
 	.side {
-		--cur: oklch(calc(var(--badge-l) + var(--shade, 0)) var(--badge-c) var(--hue, 250));
+		--cur: oklch(
+			calc(var(--badge-l) + var(--shade, 0)) calc(var(--badge-c) * var(--chroma, 1)) var(--hue, 250)
+		);
 	}
 	.symbol {
 		position: absolute;
@@ -214,7 +217,7 @@
 		font-size: clamp(1.3rem, 4vw, 1.75rem);
 		font-weight: 600;
 		/* Text, so the theme's text lightness (AA on the input), not the badge's. */
-		color: oklch(var(--cur-text-l) var(--badge-c) var(--hue, 250));
+		color: oklch(var(--cur-text-l) calc(var(--badge-c) * var(--chroma, 1)) var(--hue, 250));
 		pointer-events: none;
 	}
 	.symbol.after {

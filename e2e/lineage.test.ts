@@ -202,7 +202,8 @@ test('a regional successor is dotted, and said to follow, not to replace', async
 		dialog.getByRole('button', { name: /Parthian drachm followed Babylonian shekel/ })
 	);
 	await expect(label).toBeVisible();
-	await expect(dialog.locator('path.branch.dotted')).toHaveCount(1);
+	// The shekel's, and any other regional successor in its family.
+	await expect(dialog.locator('path.branch.dotted').first()).toBeAttached();
 	await label.click();
 	await expect(page.locator('.card-pop .about')).toContainText('a regional successor');
 });

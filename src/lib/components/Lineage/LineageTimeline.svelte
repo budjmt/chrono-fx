@@ -237,7 +237,7 @@
 	/** Each currency's own colour, as on its card and badge: a line of descent's family of them. */
 	const colour = (id: CurrencyId) => {
 		const c = colourOf(index.get(id) ?? { id });
-		return `oklch(calc(var(--badge-l) + ${c.shade}) var(--badge-c) ${c.hue})`;
+		return `oklch(calc(var(--badge-l) + ${c.shade}) calc(var(--badge-c) * ${c.chroma ?? 1}) ${c.hue})`;
 	};
 	/**
 	 * Currencies whose line hands over to a successor's: their line stops short of the point, so

@@ -124,6 +124,7 @@
 	class:chosen
 	class:historical={c.validTo !== undefined}
 	style:--hue={colourOf(c).hue}
+	style:--chroma={colourOf(c).chroma ?? 1}
 	style:--shade={colourOf(c).shade}
 	aria-labelledby={headingId}
 	data-id={c.id}
@@ -225,8 +226,10 @@
 
 <style>
 	.card {
-		--cur: oklch(calc(var(--badge-l) + var(--shade, 0)) var(--badge-c) var(--hue));
-		--cur-text: oklch(var(--cur-text-l) var(--badge-c) var(--hue));
+		--cur: oklch(
+			calc(var(--badge-l) + var(--shade, 0)) calc(var(--badge-c) * var(--chroma, 1)) var(--hue)
+		);
+		--cur-text: oklch(var(--cur-text-l) calc(var(--badge-c) * var(--chroma, 1)) var(--hue));
 		display: flex;
 		flex-direction: column;
 		gap: 0.45rem;

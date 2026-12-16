@@ -28,3 +28,20 @@ describe('lineageColours', () => {
 		expect(colours.has('SKK')).toBe(false);
 	});
 });
+
+it('the commodities are in the colours of what they are', () => {
+	const gold = colourOf({ id: 'XAU' });
+	const silver = colourOf({ id: 'XAG' });
+	const wheat = colourOf({ id: 'X-XWT' });
+	const barley = colourOf({ id: 'X-XBL' });
+	// Silver near grey; gold, wheat and barley warm yellows and browns, gold the strongest.
+	expect(silver.chroma).toBeLessThan(0.15);
+	for (const c of [gold, wheat, barley]) {
+		expect(c.hue).toBeGreaterThan(50);
+		expect(c.hue).toBeLessThanOrEqual(100);
+	}
+	expect(gold.chroma).toBeGreaterThan(wheat.chroma!);
+	expect(wheat.chroma).toBeGreaterThan(barley.chroma!);
+	// Whatever the catalog carries for them.
+	expect(colourOf({ id: 'XAU', colour: { hue: 10, shade: 0 } })).toEqual(gold);
+});

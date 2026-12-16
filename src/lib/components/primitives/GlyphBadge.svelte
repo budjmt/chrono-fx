@@ -155,6 +155,7 @@
 		class:measured={!!fit}
 		class:historical={currency.validTo !== undefined}
 		style:--hue={colourOf(currency).hue}
+		style:--chroma={colourOf(currency).chroma ?? 1}
 		style:--shade={colourOf(currency).shade}
 		style:--size={size}
 		style:--k={fit?.k}
@@ -174,7 +175,9 @@
 		height: var(--size);
 		border-radius: var(--radius-sm);
 		/* OKLCH keeps lightness (and so white-text contrast) even across hues. */
-		background: oklch(calc(var(--badge-l) + var(--shade, 0)) var(--badge-c) var(--hue));
+		background: oklch(
+			calc(var(--badge-l) + var(--shade, 0)) calc(var(--badge-c) * var(--chroma, 1)) var(--hue)
+		);
 		box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22);
 		color: #fff;
 		font-family: var(--font);
@@ -232,12 +235,13 @@
 	.historical {
 		background: repeating-linear-gradient(
 			-45deg,
-			oklch(var(--badge-l) calc(var(--badge-c) * 0.45) var(--hue)) 0 4px,
-			oklch(calc(var(--badge-l) - 0.06) calc(var(--badge-c) * 0.45) var(--hue)) 4px 8px
+			oklch(var(--badge-l) calc(var(--badge-c) * 0.45 * var(--chroma, 1)) var(--hue)) 0 4px,
+			oklch(calc(var(--badge-l) - 0.06) calc(var(--badge-c) * 0.45 * var(--chroma, 1)) var(--hue))
+				4px 8px
 		);
 	}
 	.historical:not(.compact) {
-		outline: 1.5px dashed oklch(0.7 calc(var(--badge-c) * 0.5) var(--hue));
+		outline: 1.5px dashed oklch(0.7 calc(var(--badge-c) * 0.5 * var(--chroma, 1)) var(--hue));
 		outline-offset: -3px;
 	}
 </style>

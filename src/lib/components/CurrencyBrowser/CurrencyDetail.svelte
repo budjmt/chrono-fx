@@ -198,7 +198,12 @@
 	</ul>
 {/snippet}
 
-<div class="detail" style:--hue={colourOf(c).hue} style:--shade={colourOf(c).shade}>
+<div
+	class="detail"
+	style:--hue={colourOf(c).hue}
+	style:--shade={colourOf(c).shade}
+	style:--chroma={colourOf(c).chroma ?? 1}
+>
 	<!-- Pinned while the details scroll under it. -->
 	<div class="pinned">
 		<div class="nav">
@@ -609,8 +614,10 @@
 
 <style>
 	.detail {
-		--cur: oklch(calc(var(--badge-l) + var(--shade, 0)) var(--badge-c) var(--hue));
-		--cur-text: oklch(var(--cur-text-l) var(--badge-c) var(--hue));
+		--cur: oklch(
+			calc(var(--badge-l) + var(--shade, 0)) calc(var(--badge-c) * var(--chroma, 1)) var(--hue)
+		);
+		--cur-text: oklch(var(--cur-text-l) calc(var(--badge-c) * var(--chroma, 1)) var(--hue));
 		font-size: 0.92rem;
 	}
 	.pinned {
