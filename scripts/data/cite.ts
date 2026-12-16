@@ -1137,6 +1137,18 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251211003123id_/https://en.wikipedia.org/wiki/Georgia_pound',
 		html: true
 	},
+	'enwiki-chaulukya-dynasty': {
+		citation: 'Wikipedia, “Chaulukya dynasty” (Internet Archive copy, 2026-11-02)',
+		url: 'https://en.wikipedia.org/wiki/Chaulukya_dynasty',
+		text: 'https://web.archive.org/web/20261102020454id_/https://en.wikipedia.org/wiki/Chaulukya_dynasty',
+		html: true
+	},
+	'enwiki-chahamanas-of-shakambhari': {
+		citation: 'Wikipedia, “Chahamanas of Shakambhari” (Internet Archive copy, 2026-11-01)',
+		url: 'https://en.wikipedia.org/wiki/Chahamanas_of_Shakambhari',
+		text: 'https://web.archive.org/web/20261101222256id_/https://en.wikipedia.org/wiki/Chahamanas_of_Shakambhari',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',

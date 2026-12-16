@@ -838,6 +838,12 @@ export const HISTORIES: History[] = [
 					'enwiki-indo-sasanian-coinage',
 					'Typically, the bust of the king on the obverse is highly simplified and geometric, and the design of the fire altar, with or without the two attendants, appears as a geometrical motif on the reverse of this type of coinage.'
 				)
+			),
+			en(
+				doc('enwiki-chaulukya-dynasty', [
+					'The Chaulukya dynasty (IAST: Caulukya), also Solanki dynasty, was a dynasty that ruled parts of what are now Gujarat and Rajasthan in north-western India, between c. 940 CE and c. 1244 CE. Their capital was located at Anahilavada (modern Patan).',
+					'Mularaja, the founder of the dynasty, supplanted the last ruler of the Chavda dynasty around 940 CE.'
+				])
 			)
 		]
 	},
@@ -854,6 +860,12 @@ export const HISTORIES: History[] = [
 				doc('enwiki-tomara-dynasty', [
 					'Three Tomara kings seem to have shared the name "Anangapala" (IAST: Anaṅgapāla).',
 					'His coins also feature the horseman-and-bull figure, and bear the title "Shri Samanta-deva". These coins are very similar to those of the Shakambhari Chahamana kings Someshvara and Prithviraja III, indicating that Anangapala was a contemporary of these 12th century kings.'
+				])
+			),
+			en(
+				doc('enwiki-chahamanas-of-shakambhari', [
+					"Arnoraja's younger son Vigraharaja IV greatly expanded the Chahamana territories, and captured Delhi from the Tomaras.",
+					"Ajayadeva's queen Somalladevi was one of the few Indian queens who issued her own coinage. According to the Pṛithvīrājavijaya, like her husband, she issued coins everyday."
 				])
 			)
 		]
@@ -912,6 +924,18 @@ export const HISTORIES: History[] = [
 				PENG(
 					556,
 					'The distinctive position in Chinese monetary history of Yunnan’s coinage does not merely rest in its use of haiba sea-cowry, but also in the circumstances of cowry’s abolition. This probably happened after Sun Kewang entered Yunnan.'
+				)
+			),
+			en(
+				PENG(
+					490,
+					'Marco Polo also noted the use of cowry in southwest China: "They use white porcelain, namely the shells one finds in the sea, such as are hung around a dog’s neck. Eighty of them are worth a silver saggio, that is to say, two Venetian grossi'
+				)
+			),
+			en(
+				PENG_EARLY(
+					11,
+					'It is possible that the use of cowry in Yunnan during Yuan and Ming times has no direct connection with its use in ancient China.'
 				)
 			)
 		]
