@@ -1221,6 +1221,44 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20260213011021id_/https://cs.wikipedia.org/wiki/Vlajka_Protektor%C3%A1tu_%C4%8Cechy_a_Morava',
 		html: true
 	},
+	// R-079: the first years of modern currencies, from their issuers (2026-12-16).
+	'bkam-dates': {
+		citation: 'Bank Al-Maghrib, “The Bank in a few dates”',
+		url: 'https://www.bkam.ma/en/About-us/History/The-bank-in-a-few-dates',
+		text: 'https://www.bkam.ma/en/About-us/History/The-bank-in-a-few-dates',
+		html: true
+	},
+	'cima-currency': {
+		citation: 'Cayman Islands Monetary Authority, “The Currency of the Cayman Islands”',
+		url: 'https://www.cima.ky/currency',
+		text: 'https://www.cima.ky/currency',
+		html: true
+	},
+	'sama-history': {
+		citation: 'Saudi Central Bank, “Our History”',
+		url: 'https://www.sama.gov.sa/en-US/About/Pages/SAMAHistory.aspx',
+		text: 'https://www.sama.gov.sa/en-US/About/Pages/SAMAHistory.aspx',
+		html: true
+	},
+	'monetaryframeworks-maldives': {
+		citation: 'Cobham, D., Monetary Policy Frameworks database, “Maldives”',
+		url: 'https://monetaryframeworks.org/countries/maldives',
+		text: 'https://monetaryframeworks.org/countries/maldives',
+		html: true
+	},
+	'tunota-lempira-2026': {
+		citation:
+			'TuNota (2026-04-10), “Cien años del lempira: la moneda que contó la historia de Honduras”',
+		url: 'https://www.tunota.com/economia/cien-anos-del-lempira-la-moneda-que-conto-la-historia-de-honduras-2026-04-10',
+		text: 'https://www.tunota.com/economia/cien-anos-del-lempira-la-moneda-que-conto-la-historia-de-honduras-2026-04-10',
+		html: true
+	},
+	'liberia-barclay': {
+		citation: 'Liberia Past and Present, “President Edwin Barclay and the Open Door Policy”',
+		url: 'https://archives.liberiapastandpresent.org/BarclayEdwin.htm',
+		text: 'https://archives.liberiapastandpresent.org/BarclayEdwin.htm',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
@@ -1357,6 +1395,14 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 
 export const BOOKS = {
 	// R-096: the Soviet paper rouble's price in gold and dollars, 1918–1924 (Tables 14, 23 and 26).
+	// R-079: the Guinean franc's reforms. PDF pages.
+	'bcrg-histoire-monnaie-2022': {
+		citation:
+			'Banque Centrale de la République de Guinée (2022). Histoire de la monnaie guinéenne (Revue Monnaie)',
+		url: 'https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf',
+		file: '.cache/books/bcrg-histoire-monnaie-2022.pdf',
+		offset: 0
+	},
 	// R-092: Lerner's monthly index of Confederate prices, in the paper's data appendix. PDF pages.
 	'burdekin-weidenmier-2002': {
 		citation:

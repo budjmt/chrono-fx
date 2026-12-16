@@ -113,12 +113,10 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | GHS      | Ghanaian Cedi                             | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | GIP      | Gibraltar Pound                           | B (7)  | A (9)  |                           | its years in the text                                                                    |
 | GMD      | Gambian Dalasi                            | B (8)  | A (9)  |                           | 600+ characters of text                                                                  |
-| GNF      | Guinean Franc                             | B (7)  | A (9)  |                           | its years in the text                                                                    |
 | GNS      | Guinean Syli                              | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | GQE      | Equatorial Guinean Ekwele                 | A (9)  | A (9)  |                           | a symbol                                                                                 |
 | GWP      | Guinea-Bissau Peso                        | B (8)  | A (9)  |                           | a symbol                                                                                 |
 | HKD      | Hong Kong Dollar                          | A (9)  | A (9)  |                           | its years in the text                                                                    |
-| HNL      | Honduran Lempira                          | B (7)  | A (9)  |                           | its years in the text                                                                    |
 | HRD      | Croatian Dinar                            | B (7)  | A (9)  |                           | a symbol                                                                                 |
 | HRK      | Croatian Kuna                             | A (9)  | A (9)  |                           | 600+ characters of text                                                                  |
 | IEP      | Irish Pound                               | A (9)  | A (9)  |                           | 600+ characters of text                                                                  |
@@ -129,19 +127,16 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | KRO      | South Korean Won (1945–1953)              | B (7)  | A (9)  |                           | a symbol                                                                                 |
 | KRW      | South Korean Won                          | A (9)  | A (9)  |                           | 600+ characters of text                                                                  |
 | KWD      | Kuwaiti Dinar                             | A (9)  | A (9)  |                           | 600+ characters of text                                                                  |
-| KYD      | Cayman Islands Dollar                     | B (8)  | A (9)  |                           | its years in the text                                                                    |
 | LBP      | Lebanese Pound                            | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | LRD      | Liberian Dollar                           | B (8)  | A (9)  |                           | its years in the text                                                                    |
 | LTT      | Lithuanian Talonas                        | B (8)  | A (9)  |                           | a symbol                                                                                 |
 | LVL      | Latvian Lats                              | A (9)  | A (9)  |                           | 600+ characters of text                                                                  |
-| MAD      | Moroccan Dirham                           | B (8)  | A (9)  |                           | its years in the text                                                                    |
 | MAF      | Moroccan Franc                            | C (6)  | A (9)  |                           | a symbol                                                                                 |
 | MCF      | Monegasque Franc                          | B (7)  | A (9)  |                           | a symbol                                                                                 |
 | MGA      | Malagasy Ariary                           | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | MMK      | Myanmar Kyat                              | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | MOP      | Macanese Pataca                           | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | MVP      | Maldivian Rupee (1947–1981)               | C (5)  | A (9)  |                           | a symbol                                                                                 |
-| MVR      | Maldivian Rufiyaa                         | B (8)  | A (9)  |                           | its years in the text                                                                    |
 | NAD      | Namibian Dollar                           | A (9)  | A (9)  |                           | 600+ characters of text                                                                  |
 | NGN      | Nigerian Naira                            | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | NOK      | Norwegian Krone                           | A (9)  | A (9)  |                           | its years in the text                                                                    |
@@ -153,7 +148,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | PKR      | Pakistani Rupee                           | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | RSD      | Serbian Dinar                             | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | RWF      | Rwandan Franc                             | B (8)  | A (9)  |                           | 600+ characters of text                                                                  |
-| SAR      | Saudi Riyal                               | B (7)  | A (9)  |                           | its years in the text                                                                    |
 | SCR      | Seychellois Rupee                         | B (8)  | A (9)  |                           | its years in the text                                                                    |
 | SDG      | Sudanese Pound                            | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | SDP      | Sudanese Pound (1957–1998)                | A (9)  | A (9)  |                           | its years in the text                                                                    |
@@ -383,10 +377,12 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | FIM      | Finnish Markka                            | A (10) | A (10) |                           |                                                                                          |
 | FRF      | French Franc                              | A (10) | A (10) |                           |                                                                                          |
 | GEL      | Georgian Lari                             | B (8)  | A (10) |                           |                                                                                          |
+| GNF      | Guinean Franc                             | B (7)  | A (10) |                           |                                                                                          |
 | GRD      | Greek Drachma                             | C (6)  | A (10) |                           |                                                                                          |
 | GTQ      | Guatemalan Quetzal                        | B (8)  | A (10) |                           |                                                                                          |
 | GWE      | Portuguese Guinea Escudo                  | B (7)  | A (10) |                           |                                                                                          |
 | GYD      | Guyanaese Dollar                          | B (7)  | A (10) |                           |                                                                                          |
+| HNL      | Honduran Lempira                          | B (7)  | A (10) |                           |                                                                                          |
 | HTG      | Haitian Gourde                            | B (8)  | A (10) |                           |                                                                                          |
 | HUF      | Hungarian Forint                          | A (10) | A (10) |                           |                                                                                          |
 | IDR      | Indonesian Rupiah                         | A (10) | A (10) |                           |                                                                                          |
@@ -403,6 +399,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | KHR      | Cambodian Riel                            | A (10) | A (10) |                           |                                                                                          |
 | KMF      | Comorian Franc                            | B (7)  | A (10) |                           |                                                                                          |
 | KPW      | North Korean Won                          | B (8)  | A (10) |                           |                                                                                          |
+| KYD      | Cayman Islands Dollar                     | B (8)  | A (10) |                           |                                                                                          |
 | KZT      | Kazakhstani Tenge                         | B (7)  | A (10) |                           |                                                                                          |
 | LAK      | Laotian Kip                               | C (6)  | A (10) |                           |                                                                                          |
 | LKR      | Sri Lankan Rupee                          | B (8)  | A (10) |                           |                                                                                          |
@@ -411,6 +408,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | LUF      | Luxembourgian Franc                       | B (7)  | A (10) |                           |                                                                                          |
 | LVR      | Latvian Ruble                             | B (8)  | A (10) |                           |                                                                                          |
 | LYD      | Libyan Dinar                              | B (8)  | A (10) |                           |                                                                                          |
+| MAD      | Moroccan Dirham                           | B (8)  | A (10) |                           |                                                                                          |
 | MDL      | Moldovan Leu                              | B (8)  | A (10) |                           |                                                                                          |
 | MGF      | Malagasy Franc                            | B (8)  | A (10) |                           |                                                                                          |
 | MKD      | Macedonian Denar                          | B (8)  | A (10) |                           |                                                                                          |
@@ -420,6 +418,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | MTL      | Maltese Lira                              | A (10) | A (10) |                           |                                                                                          |
 | MTP      | Maltese Pound                             | B (7)  | A (10) |                           |                                                                                          |
 | MUR      | Mauritian Rupee                           | B (7)  | A (10) |                           |                                                                                          |
+| MVR      | Maldivian Rufiyaa                         | B (8)  | A (10) |                           |                                                                                          |
 | MWK      | Malawian Kwacha                           | A (10) | A (10) |                           |                                                                                          |
 | MXN      | Mexican Peso                              | A (10) | A (10) |                           |                                                                                          |
 | MXP      | Mexican Silver Peso (1861–1992)           | B (8)  | A (10) |                           |                                                                                          |
@@ -439,6 +438,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | RHD      | Rhodesian Dollar                          | B (8)  | A (10) |                           |                                                                                          |
 | RON      | Romanian Leu                              | B (8)  | A (10) |                           |                                                                                          |
 | RUB      | Russian Ruble                             | A (10) | A (10) |                           |                                                                                          |
+| SAR      | Saudi Riyal                               | B (7)  | A (10) |                           |                                                                                          |
 | SBD      | Solomon Islands Dollar                    | B (8)  | A (10) |                           |                                                                                          |
 | SDD      | Sudanese Dinar (1992–2007)                | B (8)  | A (10) |                           |                                                                                          |
 | SHP      | St. Helena Pound                          | C (6)  | A (10) |                           |                                                                                          |

@@ -4548,6 +4548,12 @@ export const HISTORIES: History[] = [
 					'Guinean franc',
 					'The Guinean franc was reintroduced as Guinea\'s currency in 1985 under the name "franc guinéen", at par with the syli. The coins came in denominations of 1, 5 and 10 francs made of brass clad steel, with brass 25 francs (1987) and cupronickel 50 francs (1994) added later. Banknotes were first issued in denominations of 25, 50, 100, 500, 1000 and 5000 francs. Guinean notes of this series are unique from those of other countries in that the date of issue features very prominently as part of the overall design on the lower left hand corner of each note.'
 				)
+			),
+			fr(
+				book('bcrg-histoire-monnaie-2022', 15, [
+					'Une réforme monétaire d’envergure débute le 1er janvier 1986 et permet',
+					'Le changement de signes monétaires du 02 au 28 janvier 1986 : le nouveau franc guinéen (GNF) remplace le syli sur la base de 1 syli = 1 GNF.'
+				])
 			)
 		]
 	},
@@ -4564,6 +4570,12 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Honduran lempira',
 					'The Bank of Honduras and the Banco Atlantida issued the first lempira banknotes in 1932. They were in denominations of 1, 2, 5, 10 and 20 lempiras. The Central Bank of Honduras took over production of paper money in 1950, introducing 50 and 100 lempiras notes in 1950, followed by the 500-lempiras note in 1995.'
+				)
+			),
+			es(
+				doc(
+					'tunota-lempira-2026',
+					'El 3 de abril de 1926, Honduras dio un giro: adoptó oficialmente el lempira como su moneda nacional.'
 				)
 			)
 		]
@@ -4600,6 +4612,13 @@ export const HISTORIES: History[] = [
 					'Saudi riyal',
 					'In 1960, the system was changed to 20 qirsh to a riyal, which was followed in 1963 by the introduction of the halala, one hundredth of a riyal. Some Saudi coins still bear denominations in qirsh, but it is no longer commonly used.'
 				)
+			),
+			en(
+				doc('sama-history', [
+					'The Saudi Central Bank (SAMA), formerly the Saudi Arabian Monetary Authority, was established',
+					'corresponding to 20/04/1952.',
+					'Since then, SAMA has undertaken several key roles, including the issuance of Saudi currency'
+				])
 			)
 		]
 	},
@@ -4697,7 +4716,8 @@ export const HISTORIES: History[] = [
 					'Liberian dollar',
 					'United States currency replaced the British West African pound in Liberia in 1935. Starting in 1937, Liberia issued its own coins which circulated alongside US currency.'
 				)
-			)
+			),
+			en(doc('liberia-barclay', 'when in December 1943 President Edwin Barclay'))
 		]
 	},
 	{
@@ -5251,6 +5271,12 @@ export const HISTORIES: History[] = [
 					'enwiki-cayman-islands-dollar',
 					'The Cayman Islands dollar has been pegged to the United States dollar at 1 Cayman Islands dollar = 1.2 U.S. dollars since 1 April 1974.'
 				)
+			),
+			en(
+				doc('cima-currency', [
+					'The Cayman Islands Currency Board was created by the Currency Law of 1971 for the purpose of administering the physical issue and redemption of currency.',
+					'In 1971, the introduction of Cayman currency was based upon a decimal system consisting of four notes of $1, $5, $10, and $25'
+				])
 			)
 		]
 	},
@@ -5323,7 +5349,13 @@ export const HISTORIES: History[] = [
 					'enwiki-moroccan-dirham',
 					'It replaced the franc as the major unit of currency but, until 1974, the franc continued to circulate, with 1 dirham = 100 francs. In 1974, the centime replaced the franc.'
 				)
-			}
+			},
+			en(
+				doc(
+					'bkam-dates',
+					'October 17, 1959 Adoption of the dirham as the national currency of Morocco'
+				)
+			)
 		]
 	},
 	{
@@ -5829,6 +5861,13 @@ export const HISTORIES: History[] = [
 					'Maldivian rufiyaa',
 					'The previous series of banknotes were issued in 1983 in denominations of Rf. 2, Rf. 5, Rf. 10, Rf. 20, Rf. 50 and Rf. 100. Rf. 500 banknotes were added in 1990, with the Rf. 2 replaced by a coin in 1995.'
 				)
+			),
+			en(
+				doc('monetaryframeworks-maldives', [
+					'from 1981 by new Maldivian Monetary Authority (MMA), which will in time undertake basic central bank functions',
+					'including issue of rufiyaa in place of previous rupee',
+					'1982 Maldivian rufiyaa made sole legal medium of exchange'
+				])
 			)
 		]
 	},
