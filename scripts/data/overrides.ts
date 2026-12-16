@@ -9074,6 +9074,39 @@ export const CITED_SYMBOLS: Record<
 		]),
 		note: 'Written ps or p (pesos) in Spanish America from the sixteenth century to about 1820; the $ grew out of ps in English-speaking hands, and is in a letter of 1778 from New Orleans.'
 	},
+	// Older currencies' signs, each from writing of the currency's own years.
+	'X-AHK': {
+		symbol: 'K',
+		cite: read(
+			'Statistisches Jahrbuch der Stadt Wien für das Jahr 1906 (Vienna, 1908), p. 36',
+			'https://archive.org/details/bub_gb_MwcAAAAAMAAJ/page/n56',
+			'Die Einnahmen der Gemeinde aus dem Wohnungsnachweise betrugen im Jahre 1902: 548 K 50 h, 1903: 406 K 50 h, 1904: 278 K'
+		)
+	},
+	'X-LVT': {
+		symbol: 'Ls',
+		cite: read(
+			'Latvijas Lauksaimnieks, no. 21, 1 November 1933, p. 1 (masthead)',
+			'https://archive.org/details/latvijas-lauksaimnieks_1933-11-01_27_21/page/n2',
+			'par pusgadu (12 burtn.) Ls 4,50, par gadu (24 burtn.) Ls 9.—'
+		)
+	},
+	'X-LUR': {
+		symbol: 'fr.',
+		cite: read(
+			'Mémorial du Grand-Duché de Luxembourg, no. 32, 11 May 1935, p. 414',
+			'https://data.legilux.public.lu/file/eli-etat-leg-memorial-1935-32-fr-pdf.pdf',
+			'La tranche de l’emprunt correspondant à l’exercice 1935 est fixée à 13.000.000 fr.'
+		)
+	},
+	'X-LTS': {
+		symbol: 'Lt',
+		cite: read(
+			'Žemės ūkio ministerijos metraštis XX, 1918–1938 (1940), p. 57',
+			'https://archive.org/details/zum.xx/page/n52',
+			'1934 m. nuo Lt 19,43 ligi Lt 114,91; 1935 m. nuo Lt. 20,70 ligi Lt 97,43'
+		)
+	},
 	'X-XAR': {
 		symbol: '𐅻',
 		cite: read(

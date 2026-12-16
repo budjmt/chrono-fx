@@ -372,3 +372,13 @@ describe('golden: older sub-unit systems (R-074, 2026-12-11)', () => {
 		expect(subunitsOf(index.get('X-SER'), 1855)).toBeUndefined();
 	});
 });
+
+describe('older currencies’ signs, from writing of their own years (CITED_SYMBOLS)', () => {
+	it('quote a document of the time', () => {
+		const signs = { 'X-AHK': 'K', 'X-LVT': 'Ls', 'X-LUR': 'fr.', 'X-LTS': 'Lt' };
+		for (const [id, symbol] of Object.entries(signs))
+			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
+		// No document of their years found yet (R-057).
+		for (const id of ['X-HTA', 'TMM']) expect(index.get(id)?.symbol, id).toBeUndefined();
+	});
+});
