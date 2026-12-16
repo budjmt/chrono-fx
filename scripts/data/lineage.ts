@@ -162,6 +162,26 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	['Albanian lek', 'worth 5 Lek'],
+	[
+		'Albanian lek',
+		'In 1947, the franga-ari was discontinued and the lek was adopted as the main currency unit'
+	],
+	['Russian ruble', 'it was replaced by the ruble as the primary accounting unit'],
+	['Russian ruble', 'The weight of one ruble was equal to the weight of one grivna.'],
+	[
+		'Italian lira',
+		'at the rate of 270 Milanese lire = 45 Milanese scudi = 405 Venetian lire = 855 Parman lire = 207.23 Italian lire'
+	],
+	['Italian lira', 'the Genoese lira after 1800, by the Italian lira'],
+	[
+		'Portuguese Timorese escudo',
+		'The escudo was the currency of Portuguese Timor between 1959 and 1976.'
+	],
+	[
+		'Portuguese Timorese escudo',
+		"It was replaced by the Indonesian rupiah at an unknown exchange rate following East Timor's occupation by Indonesia."
+	],
 	['Austro-Hungarian gulden', 'The Gulden was defined as half of a Conventionsthaler'],
 	['Maria Theresa thaler', 'on 31 October 1858, it lost its status as a currency in Austria'],
 	['Ethiopian birr', 'The thaler was known locally as the birr'],
@@ -1678,6 +1698,62 @@ export const LINEAGE: LineageLink[] = [
 			note: `${island}’s Act of ${date.slice(0, 4)} made sterling its money of account, converting currency at £${ratio * 100} to £100 sterling`
 		})
 	),
+	// R-024 (2026-12-16): successors for currencies that had none.
+	link('X-ALF', 'ALK', '1947', 5, 'B', {
+		...WIKI('Albanian lek', '2026-12-16'),
+		note: 'The gold franc (franga ari) was “worth 5 Lek”; “In 1947, the franga-ari was discontinued and the lek was adopted as the main currency unit”.'
+	}),
+	link('X-JPM', 'X-JPR', '1868-10', 60, 'D', {
+		...OFFICIAL(
+			'X-JPM → X-JPR',
+			doc('jawiki-chogin', '純銀の含有量に応じて金貨単位（両・分・朱）で交換比率が定められ')
+		),
+		informational: true,
+		note: 'Silver money of account was abolished in May 1868, and in October chōgin and mameitagin were exchanged into gold units (ryō, bu, shu) by their pure silver, with no single rate. The ratio is the official rating of 60 monme to the ryō, which the app’s own metal values also give in 1863–65 (derived).'
+	}),
+	link('X-RUG', 'X-RUM', '1400', 1, 'D', {
+		...WIKI('Russian ruble', '2026-12-16'),
+		informational: true,
+		note: 'The grivna “was replaced by the ruble as the primary accounting unit” in the 14th and 15th centuries. A Novgorod birch-bark letter of the 13th century gives both as 204 g of silver, “The weight of one ruble was equal to the weight of one grivna”; another account has the ruble as a quarter of the grivna.'
+	}),
+	link('X-ITM', 'ITL', '1807', 270 / 207.23, 'B', {
+		...WIKI('Italian lira', '2026-12-16'),
+		informational: true,
+		note: 'The Napoleonic Kingdom of Italy introduced the lira in 1807; the Milanese lira was replaced “at the rate of 270 Milanese lire = 45 Milanese scudi = 405 Venetian lire = 855 Parman lire = 207.23 Italian lire”, 1.303 Milanese lire to the lira. The Italian lira here starts in 1862.'
+	}),
+	link('X-ITG', 'ITL', '1800', 1.233, 'D', {
+		...WIKI('Italian lira', '2026-12-16'),
+		informational: true,
+		note: 'Wikipedia lists the Genoese lira among the currencies the lira of 4.5 g of silver replaced “after 1800” (Genoa was French from 1805, Sardinian from 1815), with no rate. By silver, 3.650 g in the Genoese lira of 1794 against 4.5 g, about 1.233 Genoese lire to the lira (derived). The Italian lira here starts in 1862.'
+	}),
+	link('TPE', 'IDR', '1976', 0.07284, 'D', {
+		...WIKI('Portuguese Timorese escudo', '2026-12-16'),
+		informational: true,
+		note: 'The escudo “was replaced by the Indonesian rupiah at an unknown exchange rate following East Timor’s occupation by Indonesia”. The ratio is the escudo’s par with Portugal’s, 30.23 to the dollar in 1976, against the rupiah’s 415 (derived).'
+	}),
+	link('X-BBC', 'GBP', '1848-08-21', 1.56, 'A', {
+		...OFFICIAL(
+			'X-BBC → GBP',
+			book('chalmers-1893', 57, [
+				'for the assimilation of the Colonial currency and moneys of account to sterling',
+				'old debts should be payable at the rate of 100'
+			]),
+			57
+		),
+		note: 'Barbados’s Act of 21 August 1848 (No. 195) assimilated its currency and money of account to sterling, old debts payable at £100 sterling for every £156 currency'
+	}),
+	link('X-GDC', 'GBP', '1840-08-24', 2.5, 'B', {
+		...OFFICIAL(
+			'X-GDC → GBP',
+			book('chalmers-1893', 90, [
+				'Doubloon, 8 /. ; dollar, 10 s. 5 d. ; British shilling, 2 s. 6 d.',
+				'22nd November 1838 in Grenada',
+				'and on 24th August 1840 by Grenada'
+			]),
+			90
+		),
+		note: 'Grenada’s Act of 24 August 1840 adopted sterling as its money of account. Chalmers gives no rate in the Act; the ratio is the Governor’s proclamation of 22 November 1838, which rated the British shilling at 2s 6d currency (and the doubloon at £8 against its 64s sterling)'
+	}),
 	link('X-BMC', 'GBP', '1842-01-01', 5 / 3, 'A', {
 		...OFFICIAL(
 			'X-BMC → GBP',
@@ -3253,6 +3329,8 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	ESP: { validFrom: 1868 },
 	// “The tögrög was introduced on December 9, 1925” (“Mongolian tögrög”); CLDR has 1915.
 	MNT: { validFrom: 1925 },
+	// “The escudo was the currency of Portuguese Timor between 1959 and 1976” (“Portuguese Timorese escudo”); CLDR has 2002.
+	TPE: { validTo: 1976 },
 	// “effective 1 January 1872” (Wikipedia, “Sri Lankan rupee”); CLDR has 1978.
 	LKR: { validFrom: 1872 },
 	// “In 1837, the Colombian real was replaced by the current peso” (“Colombian peso”); the data start in 1905.

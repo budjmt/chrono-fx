@@ -567,6 +567,18 @@ const PARS: Record<string, Par[]> = {
 			tier: 'D',
 			how: 'the doubloon raised to £5 currency by the merchants in 1816, after which silver left the island and gold was the standard',
 			cites: [CHALMERS(55, 'decided to raise the doubloon to')]
+		},
+		{
+			years: [1839, 1847],
+			shillings: 100,
+			tier: 'C',
+			how: 'the Governor’s proclamation of 26 October 1838 kept the doubloon at £5 currency as the standard, against its 64s sterling; the Act of 1848 converted at £156 to £100, the same',
+			cites: [
+				CHALMERS(57, [
+					'took the doubloon as the local standard of value',
+					'old debts should be payable at the rate of 100'
+				])
+			]
 		}
 	]
 };
@@ -608,8 +620,9 @@ PARS['X-KNN'] = [leeward(1857)];
  * Grenada and Bermuda (R-076, 2026-12-15), on the same method. Grenada: President Mitchell's
  * proclamation of 31 July 1798 rated the dollar at 9s and the double doubloon at £7 4s, 2.25 as
  * in the Leewards; an Act of 1827 rated the British shilling at 2s 6d currency, 2.5, which the
- * doubloon "current at 8 l." in 1836 agrees with (160s over 64s). It moved to sterling in form by
- * 1841, at no rate Chalmers gives. Bermuda: an Act of 1787 rated foreign gold at 3d currency a
+ * doubloon "current at 8 l." in 1836 agrees with (160s over 64s). The Governor's proclamation of
+ * 22 November 1838 kept the shilling at 2s 6d currency, and an Act of 24 August 1840 adopted
+ * sterling denominations of account (Chalmers p. 90; the Act's own rate is not given). Bermuda: an Act of 1787 rated foreign gold at 3d currency a
  * grain, which Chalmers works out as £161.55 currency to £100 sterling; after 1825 the shilling
  * passed as a quarter-dollar, £166 13s 4d to £100, the rate of the Act of 1841 that made sterling
  * the currency from 1 January 1842. A committee's "par" of 150 in 1816, which Chalmers calls
@@ -807,12 +820,12 @@ const pound = (
 });
 
 // From the first par McCusker dates (Barbados 1651, Bermuda 1658) or the first rate in his table;
-// to 1838 and 1839 for Barbados and Jamaica (Jamaica's own pound from 1840), and to the end of his
-// tables, 1775, elsewhere.
+// to 1847 and 1839 for Barbados and Jamaica (sterling from 1848; Jamaica's own pound from 1840), and
+// to the end of his tables, 1775, elsewhere.
 // Each is named "<colony> pound". The period's own name, "<colony> currency" (the colony's money of
 // account, as against sterling), is an alias.
 export const WEST_INDIES: Currency[] = [
-	pound('X-BBC', 'Barbados pound', 'Barbados', ['Barbados money'], 1651, 1838),
+	pound('X-BBC', 'Barbados pound', 'Barbados', ['Barbados money'], 1651, 1847),
 	pound('X-JMC', 'Jamaica pound', 'Jamaica', ['Jamaica money'], 1675, 1839),
 	pound('X-AGC', 'Antigua pound', 'Antigua', ['Leeward Islands', 'Leeward money'], 1704, 1846),
 	pound(

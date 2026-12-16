@@ -1750,6 +1750,14 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   cowrie to sterling (80,000 to the pound, 1901, D), wampum to the New Jersey pound (1,440 white beads, D), cacao to the
   Mexican peso (1,152 beans, D, Seeger and Humboldt) and Yunnan's cowrie to Chinese cash (about 46, D, Peng). The
   Niger Bend and Bengal cowries and the milch cow wait for their ends (Hogendorn and Johnson; Kelly).
+  Barbados and Grenada into sterling (Chalmers pp. 57, 90): Barbados's Act of 21 August 1848 at £156 currency to £100
+  (A), its pound now running to 1847 at the doubloon's £5 (C); Grenada's Act of 24 August 1840, at the 1838
+  proclamation's 2s 6d currency to the shilling (B; the Act's own rate is not given).
+  Further successors: the Albanian gold franc to the lek of 1947 at 5 (B); and display only, the monme to the ryō at the
+  official 60 (D; the 1868 exchange went by silver content), the grivna to the Muscovite ruble at 1 (D), the Milanese
+  lira to the Italian lira at 270 to 207.23 (B), the Genoese lira by silver, 1.233 (D), and the Timorese escudo to the
+  rupiah at its par with Portugal's (D; the escudo now ends in 1976, not CLDR's 2002). The Flemish pound and the
+  Spanish lliuras still need rates to the Brabant groot and the real.
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the
