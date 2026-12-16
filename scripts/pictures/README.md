@@ -348,6 +348,21 @@ of a screen; neither is used. The Yunnan cowrie (2026-12-15) shows cowries of th
 kingdoms from the Three Pagodas at Dali (Dali Museum, CC BY-SA 4.0), and the Maldivian money cowries its
 shells came from. The Western Han bronze cowrie containers on Commons are a thousand years too early.
 
+Six more currencies added on 2026-12-15 (R-089, R-024). Commons has no picture of cowries used in
+Bengal in 1669–1860, so the Bengal cowrie shows a Pala-period hoard of 242 cowries from Nalanda
+(8th–12th century, CC BY-SA 4.0), the Maldivian beach, a money cowrie in the University of
+Chittagong's museum, and a money changer with cowries photographed by Shepherd and Robertson in
+northern India before 1876 (public domain). The Irish milch cow shows Kerry cattle, the old Irish
+breed (CC BY 2.0 and EB1911), and a cattle raid from Derricke's Image of Irelande (1581). The
+Nepalese mohar has seven mohars of 1696–1847 (CC BY-SA and Jean-Michel Moullec's CC BY 2.0); Scott
+Semans's and MA-Shops' photographs were left out (D15). The Burmese rupee has a British Indian
+rupee of 1862, an Imperial Bank of India promissory note from Rangoon (1926) and the Military
+Administration of Burma's 1 rupee (1945); English Wikipedia's copy of the 1948 rupee note comes
+from a collector's site and was not used. The Latvian ruble has the 1 rublis note of 1919; Commons's
+other notes of 1919–1920 are the Riga Soviet's or were copied from collectors' sites, and its
+"50 LV rubļi" is of 1992. The East African florin (1920) still has no picture: the only coin on
+Commons, marked as own work, looks like a screenshot of a grading service's photograph.
+
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
 The Swedish riksdaler of 1777–1873 has a 1 riksdaler specie of 1845 (CC BY-SA 3.0) as its icon. The

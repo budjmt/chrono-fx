@@ -3625,6 +3625,43 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		trim: false,
 		alt: 'Cowrie shells from the Volta Region of Ghana, where they were used as money'
 	},
+	'X-INW': {
+		file: 'Cowries - Nalanda Museum (1).jpg',
+		shape: 'object',
+		crop: { x: 0.07, y: 0.47, width: 0.8, height: 0.37 },
+		trim: false,
+		alt: 'A hoard of 242 cowries of the Pala period, 8th–12th century CE, found at Nalanda in 2023 (Nalanda Museum)'
+	},
+	'X-ITP': {
+		file: 'Pisa, fiorino a nome di federico II, 1370-80 ca.jpg',
+		shape: 'coin',
+		crop: { x: 0.057, y: 0.048, width: 0.88, height: 0.9 },
+		trim: false,
+		alt: 'Gold florin of Pisa in the name of Frederick II, about 1370–1380'
+	},
+	'X-NPM': {
+		file: 'Mohar Nepal KM454 2 1774 1ar3085 (8524637988).jpg',
+		shape: 'coin',
+		crop: { x: 0.01, y: 0.02, width: 0.49, height: 0.96 },
+		alt: 'Silver mohar of Prithvi Narayan Shah, 1774'
+	},
+	'X-MMR': {
+		file: 'Military Administration of Burma WW2 Rupee.jpg',
+		shape: 'note',
+		alt: '1 rupee note of the Government of India overprinted for the Military Administration of Burma, 1945'
+	},
+	'X-LVU': {
+		file: 'Latvia 1rublis.jpg',
+		shape: 'note',
+		alt: '1 rublis treasury note of Latvia, 1919'
+	},
+	'X-IEB': {
+		file: 'Kerry cow and calf in Killarney National Park.jpg',
+		shape: 'object',
+		crop: { x: 0.2, y: 0.08, width: 0.8, height: 0.92 },
+		trim: false,
+		alt: 'A Kerry cow and calf at Killarney National Park; the Kerry is an old Irish breed of small dairy cattle'
+	},
 	'X-USW': {
 		file: 'Wampum at Seneca Iroquois National Museum.jpg',
 		shape: 'object',
@@ -7326,6 +7363,106 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'String of cowrie shells, West Africa (NMAAHC 2014.182.59)',
 			shape: 'object',
 			alt: 'String of sixty cowries used as money in West Africa, 1800s–1900s'
+		}
+	],
+	'X-INW': [
+		{
+			file: 'Cowries - Nalanda Museum (1).jpg',
+			shape: 'object',
+			alt: 'A hoard of 242 cowries of the Pala period, 8th–12th century CE, found at Nalanda in 2023 (Nalanda Museum)'
+		},
+		{
+			file: 'Monetaria moneta.JPG',
+			shape: 'object',
+			alt: 'Money cowries on a beach in the Maldives, from where cowries were shipped to Bengal'
+		},
+		{
+			file: 'Monetaria moneta - Money cowrie (কড়ি) 02.jpg',
+			shape: 'object',
+			alt: 'A money cowrie (Institute of Marine Sciences Museum, University of Chittagong)'
+		},
+		{
+			file: 'Money Changer and a Customer (note the usage of Cowrie Shells as small change) - 1875-1876.jpg',
+			shape: 'object',
+			alt: 'A money changer and a customer in northern India, with cowries as small change, photographed by Shepherd and Robertson before 1876'
+		}
+	],
+	'X-NPM': [
+		{
+			file: 'Nepalese mohar 816.jpg',
+			shape: 'coin',
+			alt: 'Silver mohar of Bhupatindra Malla of Bhaktapur, 1696'
+		},
+		{
+			file: 'Mohar Nepal 842 MiNIS2300b 1ar3085 (8523538777).jpg',
+			shape: 'coin',
+			alt: 'Silver mohar of Ranajit Malla of Bhaktapur, 1722'
+		},
+		{
+			file: 'Nepal30006a.JPG',
+			shape: 'coin',
+			alt: 'Silver mohar of Prithvi Narayan Shah as king of Patan, 1763'
+		},
+		{
+			file: 'Mohar Nepal KM454 2 1774 1ar3085 (8524637988).jpg',
+			shape: 'coin',
+			alt: 'Silver mohar of Prithvi Narayan Shah, 1774'
+		},
+		{
+			file: 'Half Mohar Rana Bahadur Shah.jpg',
+			shape: 'coin',
+			alt: 'Silver half mohar of Rana Bahadur Shah, king 1777–1799'
+		},
+		{
+			file: 'Mohar Nepal KM529 1814 1ar85 (8520785769).jpg',
+			shape: 'coin',
+			alt: 'Silver mohar of Girvan Yuddha Bikram Shah, 1814'
+		},
+		{
+			file: 'Mohar Rajendra Vikram.jpg',
+			shape: 'coin',
+			alt: 'Silver mohar of Rajendra Bikram Shah, king 1816–1847'
+		}
+	],
+	'X-MMR': [
+		{
+			file: '1 Indian rupee (1862).jpg',
+			shape: 'coin',
+			alt: 'Silver rupee of British India, 1862, the coin Burma used from 1852'
+		},
+		{
+			file: 'Burma 1926 Promissory Note.jpg',
+			shape: 'note',
+			alt: 'Promissory note of the Imperial Bank of India, Rangoon, for 20,000 rupees, 1926'
+		},
+		{
+			file: 'Military Administration of Burma WW2 Rupee.jpg',
+			shape: 'note',
+			alt: '1 rupee note of the Government of India overprinted for the Military Administration of Burma, 1945'
+		}
+	],
+	'X-LVU': [
+		{
+			file: 'Latvia 1rublis.jpg',
+			shape: 'note',
+			alt: '1 rublis treasury note of Latvia, 1919'
+		}
+	],
+	'X-IEB': [
+		{
+			file: 'The Image of Irelande - plate02.jpg',
+			shape: 'object',
+			alt: "Irish raiders burning a farm and driving off its cattle, from John Derricke's The Image of Irelande, 1581"
+		},
+		{
+			file: 'Kerry cow and calf in Killarney National Park.jpg',
+			shape: 'object',
+			alt: 'A Kerry cow and calf at Killarney National Park; the Kerry is an old Irish breed of small dairy cattle'
+		},
+		{
+			file: 'EB1911 Cattle - KERRY COW.jpg',
+			shape: 'object',
+			alt: 'A Kerry cow (Encyclopædia Britannica, 1911)'
 		}
 	],
 	'X-DEF': [

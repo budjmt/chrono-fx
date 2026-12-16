@@ -2725,7 +2725,8 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   be dated to the 1600s or 1700s.
   Also, from the currencies added on 2026-12-14: Majorcan lliura (`X-ESY`) coins of the 1600s and 1700s, a
   Catalan lliura (`X-ESB`) coin of the 1500s, a Milanese (`X-ITM`) coin of 1252–1299, and a Viennese pfund
-  (`X-ATP`) coin of the 1400s.
+  (`X-ATP`) coin of the 1400s. And from 2026-12-15: any picture of the East African florin (`X-EAF`, 1920), whose
+  only coin on Commons looks like a screenshot of a grading service's photograph.
 - **Question:** a freely licensed (or public-domain) photograph of each, with its source, licence, and the year or
   reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.
