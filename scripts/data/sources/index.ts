@@ -1260,7 +1260,7 @@ export const SOURCES: Record<string, Source> = {
 		url: 'https://cdli.earth/artifacts/298493',
 		license: 'CC0 (CDLI transliteration and photograph)',
 		ref: {
-			type: 'web',
+			type: 'dataset',
 			author: 'Cuneiform Digital Library Initiative',
 			date: '2008',
 			title: 'NBC 6641, P298493',
