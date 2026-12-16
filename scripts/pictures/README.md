@@ -344,7 +344,9 @@ The four pesos added on 2026-12-15 (R-024): Costa Rica's coins of 1875 and 1890 
 Herediano note; El Salvador's Banco Occidental peso of 1910 (NMAH) and gold 20 pesos of 1892 (BnF);
 Honduras's Banco Atlántida peso of 1913 (NMAH); Ecuador's Banco del Ecuador peso (CC BY-SA 4.0).
 "Costa Rica 1889 10 Pesos.jpg" on Commons is a postage stamp, and the gold pesos of 1873 a photograph
-of a screen; neither is used.
+of a screen; neither is used. The Yunnan cowrie (2026-12-15) shows cowries of the Nanzhao and Dali
+kingdoms from the Three Pagodas at Dali (Dali Museum, CC BY-SA 4.0), and the Maldivian money cowries its
+shells came from. The Western Han bronze cowrie containers on Commons are a thousand years too early.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.

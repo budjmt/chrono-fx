@@ -3559,6 +3559,13 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.02, y: 0.15, width: 0.36, height: 0.58 },
 		alt: 'Achaemenid silver siglos with the king kneeling with a bow and spear'
 	},
+	'X-CNB': {
+		file: '大理市博物馆-南诏、大理国-崇圣寺三塔-贝币.jpg',
+		shape: 'object',
+		crop: { x: 0.1, y: 0.1, width: 0.78, height: 0.82 },
+		trim: false,
+		alt: 'Cowries from the Three Pagodas of Chongsheng Temple, Dali, of the Nanzhao and Dali kingdoms (Dali Museum)'
+	},
 	'X-INC': {
 		file: 'I55 Chalukya drachme 1 (8097366696).jpg',
 		shape: 'coin',
@@ -3810,6 +3817,8 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * is otherwise taken to be of the currency's last years.
  */
 export const PICTURE_YEARS: Record<string, number> = {
+	// The Dali kingdom ended in 1253, before the Yunnan cowrie's years begin.
+	'大理市博物馆-南诏、大理国-崇圣寺三塔-贝币.jpg': 1253,
 	// Philip III's reign; the coin's own year is not given, so it sorts in the middle.
 	'Dihuité de Felipe III de España. Ceca de Valencia. Museo de Prehistoria de Valencia.jpg': 1610,
 	// England's flag over the colonies until the union of 1707 (FLAG_ERAS), whose first year is centuries
@@ -4429,6 +4438,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '1 peso Banco del Ecuador.jpg',
 			shape: 'note',
 			alt: '1 peso note of the Banco del Ecuador, Guayaquil, 1800s'
+		}
+	],
+	'X-CNB': [
+		{
+			file: 'Monetaria moneta.JPG',
+			shape: 'object',
+			alt: 'Money cowries on a beach in the Maldives, where the cowries used in Yunnan came from, by way of Bengal'
 		}
 	],
 	// The mark banco was the Hamburger Bank's unit of account, not a coin.
