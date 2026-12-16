@@ -401,6 +401,17 @@ and Geffrard (1863, Heaton's bronze) and the National Numismatic Collection's 10
 gourde of 1870–1872 and the Saidi rial (1970–1972) have no picture: Commons's Haitian notes of those
 years were taken from Numista and its Omani baisa notes from banknotes.it (collectors' sites), and its
 photograph of Oman's notes shows the Oman Currency Board's of 1973 on.
+The eight colonial currencies of R-097: the Danish West Indian daler has the 4 daler of 1905, 10
+cents of 1878 and Leipzig University Library's 10 cents of 1859 (KENOM, CC0); the Hawaiian dollar
+the National Numismatic Collection's dollar of 1883 and the half dollar used as a consul's seal;
+the German East African rupie the 1890 rupie (CC0, the icon), 5 heller of 1908 and the National
+Numismatic Collection's emergency rupie of 1915; the Sarawak dollar notes of 1929 (KENOM) and 1935
+and a cent of 1930; the Eritrean tallero two of 1891; the Italian Somaliland
+rupia the Banca d'Italia's rupia of 1920 (KENOM); the venezolano the Münzkabinett Berlin's of 1876
+and 1879. Left out: CNG's talleri and Hawaiian dime, MA-Shops's Hawaiian quarter, Bisco5's
+(a dealer's) German East African note of 1917, and the Somali rupias, Sarawak notes and somalo note
+on Commons that come from ucoin, banknote.ws and Ron Wise's World Paper Money (collectors' sites).
+The somalo has no picture.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.

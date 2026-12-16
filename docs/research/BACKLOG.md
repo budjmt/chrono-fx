@@ -3044,7 +3044,7 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   only coin on Commons looks like a screenshot of a grading service's photograph, and of the Moroccan rial
   (`X-MAR`, 1882–1920), whose coins on Commons come from a grading service's photographs or are of 1859–1873; and
   a coin of the Afghan rupee (`X-AFR`, 1891–1922), whose two on Commons come from collectors' sites; and any picture
-  of the gourde of 1870–1872 (`X-HTB`) or the Saidi rial (`X-OMS`, 1970–1972).
+  of the gourde of 1870–1872 (`X-HTB`), the Saidi rial (`X-OMS`, 1970–1972) or the somalo (`X-SOM`, 1950–1962).
 - **Question:** a freely licensed (or public-domain) photograph of each, with its source, licence, and the year or
   reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.

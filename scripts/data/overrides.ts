@@ -2802,6 +2802,42 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'LDA Sachsen-Anhalt, Landesmuseum für Vorgeschichte Halle',
 		via: 'KENOM'
 	},
+	'Danish West Indies 10 cents, 1859 (KENOM 422050)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-15_kenom_422050/files/images/record_DE-15_kenom_422050_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-15_kenom_422050/1/-/',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Universitätsbibliothek Leipzig',
+		via: 'KENOM'
+	},
+	'Eritrea 5 lire (tallero), 1891 (KENOM 391589)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-15_kenom_391589/files/images/record_DE-15_kenom_391589_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-15_kenom_391589/1/-/',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Pooya Sedighi, Universitätsbibliothek Leipzig',
+		via: 'KENOM'
+	},
+	'Government of Sarawak 10 dollars, 1929 (KENOM 383273)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_383273/files/images/record_DE-MUS-106425_kenom_383273_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_383273/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	"Banca d'Italia 1 rupia for Italian Somaliland, 1920 (KENOM 383249)": {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_383249/files/images/record_DE-MUS-106425_kenom_383249_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_383249/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
 	'Mauritius Commercial Bank 50 dollars, 1840 (KENOM 340855)': {
 		image:
 			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_340855/files/images/record_DE-MUS-106425_kenom_340855_vs.jpg/full/1600,/0/default.jpg',
@@ -3708,6 +3744,21 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Monnaie - Haïti, Président Boyer, 100 centimes, An 26 - btv1b113370165 (1 of 2).jpg',
 		shape: 'coin',
 		alt: 'Silver 100 centimes (a gourde) of President Boyer, year 26 of independence (1829) (Bibliothèque nationale de France)'
+	},
+	'X-ERT': {
+		file: '1 Tallero, 1891. Eritrea.JPG',
+		shape: 'coin',
+		alt: 'Silver tallero of Umberto I for the colony of Eritrea, 1891'
+	},
+	'X-SOR': {
+		file: "Banca d'Italia 1 rupia for Italian Somaliland, 1920 (KENOM 383249)",
+		shape: 'note',
+		alt: "1 rupia note of the Banca d'Italia for Italian Somaliland, 1920"
+	},
+	'X-TZR': {
+		file: 'Ostafrika rupie 1890 obverse.jpg',
+		shape: 'coin',
+		alt: 'Silver rupie of the German East Africa Company, 1890, with Wilhelm II'
 	},
 	'X-NPM': {
 		file: 'Mohar Nepal KM454 2 1774 1ar3085 (8524637988).jpg',
@@ -7638,6 +7689,100 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Monnaie - Haïti, Président Pétion, 25 centimes, An 14 - btv1b11337011x (1 of 2).jpg',
 			shape: 'coin',
 			alt: 'Silver 25 centimes of President Pétion, year 14 of independence (1817) (Bibliothèque nationale de France)'
+		}
+	],
+	'X-VID': [
+		{
+			file: 'Christian IX Dänemark Westindien 1905.JPG',
+			shape: 'coin',
+			alt: 'Gold 20 francs (4 daler) of Christian IX for the Danish West Indies, 1905'
+		},
+		{
+			file: 'DANISH WEST INDIES, VIRGIN ISLANDS CHRISTIAN IX 1878 -10 CENTS a - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Silver 10 cents of the Danish West Indies, 1878'
+		},
+		{
+			file: 'Danish West Indies 10 cents, 1859 (KENOM 422050)',
+			shape: 'coin',
+			alt: 'Silver 10 cents of Frederik VII for the Danish West Indies, 1859 (Leipzig University Library)'
+		}
+	],
+	'X-HIP': [
+		{
+			file: 'Hawaii 1883 One Dollar.jpg',
+			shape: 'coin',
+			alt: 'Silver dollar of King Kalākaua, 1883 (National Numismatic Collection)'
+		},
+		{
+			file: 'Hawaii half dollar seal.jpg',
+			shape: 'coin',
+			alt: 'Hawaiian half dollar of 1883, used as the seal of the Hawaiian consul in Fiji (Fiji Museum)'
+		}
+	],
+	'X-TZR': [
+		{
+			file: 'GEA-9Ab-Deutsch Ostafrikanische Bank-1 Rupie (1915).jpg',
+			shape: 'note',
+			alt: '1 rupie emergency note of the Deutsch-Ostafrikanische Bank, 1915 (National Numismatic Collection)'
+		},
+		{
+			file: 'German East Africa, 5 Heller, 1908 Obverse.jpg',
+			shape: 'coin',
+			alt: 'Bronze 5 heller of German East Africa, 1908'
+		},
+		{
+			file: 'Ostafrika rupie 1890 obverse.jpg',
+			shape: 'coin',
+			alt: 'Silver rupie of the German East Africa Company, 1890, with Wilhelm II'
+		}
+	],
+	'X-SKD': [
+		{
+			file: 'Sarawak 24.jpg',
+			shape: 'note',
+			alt: '1 dollar note of the Government of Sarawak, 1935'
+		},
+		{
+			file: 'Sarawak Dollar 1cent.png',
+			shape: 'coin',
+			alt: 'Copper-nickel 1 cent of Sarawak, 1930'
+		},
+		{
+			file: 'Government of Sarawak 10 dollars, 1929 (KENOM 383273)',
+			shape: 'note',
+			alt: '10 dollars note of the Government of Sarawak, 1929'
+		}
+	],
+	'X-ERT': [
+		{
+			file: '1 Tallero, 1891. Eritrea.JPG',
+			shape: 'coin',
+			alt: 'Silver tallero of Umberto I for the colony of Eritrea, 1891'
+		},
+		{
+			file: 'Eritrea 5 lire (tallero), 1891 (KENOM 391589)',
+			shape: 'coin',
+			alt: 'Silver tallero (5 lire) of Umberto I for the colony of Eritrea, 1891 (Leipzig University Library)'
+		}
+	],
+	'X-SOR': [
+		{
+			file: "Banca d'Italia 1 rupia for Italian Somaliland, 1920 (KENOM 383249)",
+			shape: 'note',
+			alt: "1 rupia note of the Banca d'Italia for Italian Somaliland, 1920"
+		}
+	],
+	'X-VEV': [
+		{
+			file: 'Venezuela- 1879 - Münzkabinett, Berlin - 5497461.jpg',
+			shape: 'coin',
+			alt: 'Silver venezolano of Venezuela, 1879 (Münzkabinett Berlin)'
+		},
+		{
+			file: 'Venezuela- 1876 - Münzkabinett, Berlin - 5497458.jpg',
+			shape: 'coin',
+			alt: 'Silver venezolano of Venezuela, 1876 (Münzkabinett Berlin)'
 		}
 	],
 	'X-NPM': [
