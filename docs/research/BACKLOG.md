@@ -133,7 +133,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       | Claude Code |                                              |
 | [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | blocked    | Claude Code |                                              |
 | [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       |             |                                              |
-| [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       |             |                                              |
+| [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | blocked    | Claude Code |                                              |
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
 
 Next free ID: **R-097**.
@@ -1152,6 +1152,14 @@ the White governments' notes.
   lineage link, and price and exchange-rate series (leads, unverified: Katzenellenbaum, _Russian Currency and
   Banking 1914–1924_, 1925; Sargent's 1982 tables may cover Russia; Gosplan's indices).
 - **Acceptance:** S1–S5; proposed entries and lineage links, with values and tiers.
+
+- **Researched 2026-12-16 by Claude Code (Russia only); blocked on the user's decisions** (market or
+  purchasing-power rates for 1918–21, the redenominations, the chervonets). Three sources read from the page
+  images: Yurovsky (1925), Arnold (1937) and the League of Nations' memorandum (1926). Proposed yearly rates for the
+  paper rouble, old roubles per dollar: 27.2, 610, 5,554 (1918–20, C), 71,800 and 6.71 million (1921–22, D), 794
+  million (1923, C); they agree with the 1924 reform's 5 × 10¹⁰. Ukraine and the White governments not started.
+  [Report](investigations/R-096-russia-1917-1924/REPORT.md) ·
+  [Handoff](investigations/R-096-russia-1917-1924/HANDOFF.md).
 
 <a id="r-097"></a>
 
