@@ -53,6 +53,7 @@ const ro = (cite: Citation): Excerpt => ({ cite, lang: 'ro' });
 const nl = (cite: Citation): Excerpt => ({ cite, lang: 'nl' });
 const es = (cite: Citation): Excerpt => ({ cite, lang: 'es' });
 const zh = (cite: Citation): Excerpt => ({ cite, lang: 'zh' });
+const it = (cite: Citation): Excerpt => ({ cite, lang: 'it' });
 
 /** The Leeward Islands' common dollar of 1800 on, and the date an island's pound became sterling. */
 const leeward = (sterling: string): Excerpt[] => [
@@ -1797,6 +1798,12 @@ export const HISTORIES: History[] = [
 					96,
 					'On Friday, 18 September 1243, the Florentine Brocardo son of Ricovero acknowledged that he owed Maffeo d’Afflitto of Scala (near Amalfi) the sum of £465 in denari of Lucca or Pisa for 100 ounces of gold of the weight of Naples, which he promised to pay in a week in the city of Pisa.'
 				)
+			),
+			it(
+				book('zanetti-1779', 416, [
+					'per molto tempo la Zecca di Pisa, e Lucca batterono monete di egual valore',
+					'In appresso però qualche leggier mutazione si andò facendo ; mentre trovo che negli anni 1319. 1348. e 1355 la Moneta Lucchese era deteriorata dal valore della Pisana per circa una settima parte'
+				])
 			)
 		]
 	}

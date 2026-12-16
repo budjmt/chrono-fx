@@ -2,9 +2,10 @@
 Text of each page of a PDF, for the citation checker (scripts/data/cite.ts, `book`).
 
     pdf_text.py <in.pdf> <out.json> [--ocr-below N] [--ocr-pages 70,72] [--ocr-only 12,13,86]
+                [--lang ita_old]
 
 Writes {"pages": [text of page 1, page 2, ...], "ocr": [indices of pages read by OCR],
-"forced": [the --ocr-pages given], "only": [the --ocr-only given, or null]}. Pages given with --ocr-pages (1-based PDF pages) are always
+"forced": [the --ocr-pages given], "only": [the --ocr-only given, or null], "lang": the OCR language}. Pages given with --ocr-pages (1-based PDF pages) are always
 read by OCR, as one block of text (tables read row by row): for scans whose own text layer garbles
 them without being caught by the tests below.
 A page whose text layer has fewer than N characters (default 200) is rendered and read with
@@ -14,6 +15,9 @@ text layer is unreadable (`readable` below 0.3: fonts without a Unicode map, whi
 
 With --ocr-only (1-based PDF pages), only those pages may be read by OCR; the rest keep their text
 layer, however thin. For a long scan without a text layer, where the citations quote a few pages.
+
+With --lang, OCR reads in that Tesseract language (default eng): ita_old for 18th-century
+Italian, whose long s it reads as ſ rather than f. The language is saved as "lang".
 
 Progress goes to standard output every 25 pages read by OCR. While it runs, the pages done so far
 are saved to <out.json>.partial every 25 pages read by OCR; a run stopped part-way resumes from
@@ -54,12 +58,12 @@ def tesseract() -> str | None:
     return home if os.path.exists(home) else None
 
 
-def ocr(page: "pymupdf.Page", exe: str, block: bool = False) -> str:
+def ocr(page: "pymupdf.Page", exe: str, lang: str, block: bool = False) -> str:
     with tempfile.TemporaryDirectory() as tmp:
         png = os.path.join(tmp, "page.png")
         page.get_pixmap(dpi=300).save(png)
         out = subprocess.run(
-            [exe, png, "stdout", "-l", "eng", *(["--psm", "6"] if block else [])],
+            [exe, png, "stdout", "-l", lang, *(["--psm", "6"] if block else [])],
             capture_output=True,
             text=True,
             check=True,
@@ -95,13 +99,25 @@ def main() -> None:
         i = args.index("--ocr-only")
         only = [int(p) for p in args[i + 1].split(",") if p]
         del args[i : i + 2]
+    lang = "eng"
+    if "--lang" in args:
+        i = args.index("--lang")
+        lang = args[i + 1]
+        del args[i : i + 2]
     src, dst = args
     exe = tesseract()
     if forced and not exe:
         sys.exit("--ocr-pages needs Tesseract (TESSERACT, or tesseract on PATH)")
     st = os.stat(src)
     # What a partial run must match to be resumed.
-    key = {"size": st.st_size, "mtime": st.st_mtime, "below": below, "forced": forced, "only": only}
+    key = {
+        "size": st.st_size,
+        "mtime": st.st_mtime,
+        "below": below,
+        "forced": forced,
+        "only": only,
+        "lang": lang,
+    }
     partial = dst + ".partial"
     pages: list[str] = []
     ocred: list[int] = []
@@ -127,14 +143,14 @@ def main() -> None:
                 continue
             text = texts[i]
             if i + 1 in forced:
-                pages.append(ocr(page, exe, block=True))
+                pages.append(ocr(page, exe, lang, block=True))
                 ocred.append(i)
                 read_now += 1
             else:
                 allowed = only is None or i + 1 in only
                 thin = len(text.strip()) < below
                 if exe and allowed and (thin or garbled or readable(text) < 0.3):
-                    read = ocr(page, exe)
+                    read = ocr(page, exe, lang)
                     read_now += 1
                     # Only where it reads clearly more, or clearly better: OCR of a page that has
                     # its text is worse.
@@ -148,7 +164,7 @@ def main() -> None:
                 reported = read_now
                 print(f"  {name}: page {i + 1} of {total}, {read_now} read by OCR", flush=True)
                 save(partial, {"key": key, "pages": pages, "ocr": ocred})
-    save(dst, {"pages": pages, "ocr": ocred, "forced": forced, "only": only})
+    save(dst, {"pages": pages, "ocr": ocred, "forced": forced, "only": only, "lang": lang})
     if os.path.exists(partial):
         os.remove(partial)
     print(f"  {name}: {len(pages)} pages, {len(ocred)} by OCR", flush=True)

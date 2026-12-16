@@ -973,6 +973,11 @@ interface Book {
 	 */
 	ocrPages?: number[];
 	/**
+	 * Tesseract's language for the pages read by OCR (default eng): ita_old for 18th-century Italian,
+	 * whose long s it keeps as ſ (NFKC makes it s when quotes are compared) where eng reads f.
+	 */
+	ocrLang?: string;
+	/**
 	 * Exact corrections to the text layer, made before quotes are looked for, where it misreads
 	 * the printed page: a font's characters mapped wrongly ("akcËe" for akçe), or OCR's slips.
 	 */
@@ -2062,6 +2067,30 @@ export const BOOKS = {
 		// The typesetting puts a zero-width space after each hyphen where a line may break.
 		fixes: [['-\u200b', '-']]
 	},
+	// Garampi, quoted in the essay on Faenza's coins: Lucca's money a seventh below Pisa's in 1319,
+	// 1348 and 1355 (R-079). The scan's own text layer reads the long s as f; read by OCR in old Italian.
+	'zanetti-1779': {
+		citation:
+			'Zanetti, G. A. (1779). Nuova raccolta delle monete e zecche d’Italia, vol. II (“Delle monete di Faenza”). Bologna: Lelio dalla Volpe',
+		url: 'https://archive.org/details/nuovaraccoltadel02zane',
+		file: '.cache/books/zanetti-1779-2.pdf',
+		offset: 42,
+		ocrPages: [416],
+		ocrLang: 'ita_old',
+		// OCR's slips on p. 416, and the ",," that opens each line of a quotation in the print (read as
+		// "5»", "3»", "»"), left out as transcriptions do.
+		fixes: [
+			['Piſa,\n5» è Lucca', 'Piſa,\ne Lucca'],
+			[
+				'In appreſlo però qual-\n3» che leggier mutazione ſl andò',
+				'In appreſſo però qual-\nche leggier mutazione ſi andò'
+			],
+			[
+				'negli anni 13to.\n» 1348. e 1333 la Moneta Luccheſe era deteriorata dal valor? deila Piſana\n5 per circa',
+				'negli anni 1319.\n1348. e 1355 la Moneta Luccheſe era deteriorata dal valore della Piſana\nper circa'
+			]
+		]
+	},
 	'chalmers-1893': {
 		citation: 'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO',
 		url: 'https://archive.org/details/historyofcurrenc00chaluoft',
@@ -2493,14 +2522,20 @@ export function readBooks(cites: Citation[]): void {
 					].sort((a, b) => a - b)
 				: undefined;
 		const cached = existsSync(out)
-			? (JSON.parse(readFileSync(out, 'utf8')) as { forced?: number[]; only?: number[] | null })
+			? (JSON.parse(readFileSync(out, 'utf8')) as {
+					forced?: number[];
+					only?: number[] | null;
+					lang?: string;
+				})
 			: undefined;
-		// Fresh if read since the PDF changed, with the same forced pages, and every page now
+		const lang = book.ocrLang ?? 'eng';
+		// Fresh if read since the PDF changed, with the same forced pages and language, and every page now
 		// needed was open to OCR then (a cache without a limit had every page open).
 		const fresh =
 			cached !== undefined &&
 			statSync(out).mtimeMs >= statSync(pdf).mtimeMs &&
 			JSON.stringify(cached.forced ?? []) === JSON.stringify(forced) &&
+			(cached.lang ?? 'eng') === lang &&
 			(!cached.only || ((only ?? []).every((p) => cached.only!.includes(p)) && only !== undefined));
 		if (fresh) continue;
 		console.log(`  ↓ ${id} (reading ${book.file})`);
@@ -2516,7 +2551,8 @@ export function readBooks(cites: Citation[]): void {
 				pdf,
 				out,
 				...(forced.length ? ['--ocr-pages', forced.join(',')] : []),
-				...(only ? ['--ocr-only', only.join(',')] : [])
+				...(only ? ['--ocr-only', only.join(',')] : []),
+				...(lang === 'eng' ? [] : ['--lang', lang])
 			],
 			{ stdio: ['ignore', 'inherit', 'inherit'] }
 		);

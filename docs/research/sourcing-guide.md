@@ -156,6 +156,11 @@ cite: wiki('Kyrgyz som', 'replacing the Russian ruble … at a rate of 1 som = R
   as two quotes. A book whose PDF isn't held where the check runs is reported, not skipped: hand
   its check to whoever has the PDF. Needs PyMuPDF (`PDF_PYTHON`, default
   `~/.local/share/pdf-tools/bin/python`) and, for scans, Tesseract (`TESSERACT`, or on `PATH`).
+  Where a scan's own text layer garbles the quoted page, `ocrPages` has Tesseract read it instead,
+  in English unless `ocrLang` names another of its languages: `ita_old` for 18th-century Italian,
+  which keeps the long s as ſ where English OCR reads f (the check compares ſ as s). Its traineddata
+  file goes in Tesseract's `tessdata` folder (from `tesseract-ocr/tessdata_best` on GitHub). OCR's
+  remaining slips are corrected with `fixes`, from the page image.
 
 Where curated facts live, each with a `cite` (all registered in [citations.ts](../../scripts/data/citations.ts)):
 
