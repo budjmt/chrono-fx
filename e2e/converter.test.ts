@@ -354,16 +354,16 @@ test.describe('time dimension (M2)', () => {
 	});
 
 	test('shades each year by its own side’s data (U2)', async ({ page }) => {
-		// 1850 has Swiss prices but no franc exchange rate: fine when converting to today...
-		await page.goto('/?from=CHF&fromYear=1850&to=USD&amount=100');
-		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1850');
+		// 1915 has Indian prices but no rupee exchange rate: fine when converting to today...
+		await page.goto('/?from=INR&fromYear=1915&to=USD&amount=100');
+		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1915');
 		await expect(page.locator('.summary')).toContainText('USD at today’s prices');
-		// ...but not when the other side is also pinned to 1850, which needs that rate. Each
+		// ...but not when the other side is also pinned to 1915, which needs that rate. Each
 		// slider is shaded by its own side's data, so the source's shading doesn't change; the
 		// result says what is missing.
-		await page.goto('/?from=CHF&fromYear=1850&to=USD&toYear=1850&amount=100');
-		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1850');
-		await expect(page.locator('.result')).toContainText(/No 1850 exchange rate/);
+		await page.goto('/?from=INR&fromYear=1915&to=USD&toYear=1915&amount=100');
+		await expect(page.locator('#from-pin-range')).toContainText('Uncertain data for 1915');
+		await expect(page.locator('.result')).toContainText(/No 1915 exchange rate/);
 	});
 
 	test('keeps references when both sides are pinned', async ({ page }) => {
