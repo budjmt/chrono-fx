@@ -1922,24 +1922,24 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		const OZ = 31.1034768;
 		const S = 111.3581;
 		const silver = (id: string, y: number) => run(1, id, y, 'XAG', y, 'cti');
-		near(amount(silver('X-MAD', 1690)) * OZ, (S * 3) / 4, 1e-3);
-		near(amount(silver('X-MAD', 1740)) * OZ, S / 5.5, 1e-3);
-		near(amount(silver('X-MAD', 1760)) * OZ, (S * 3) / 4, 1e-3);
-		expect(silver('X-MAD', 1725)).toMatchObject({ tier: 'E' });
-		near(amount(silver('X-RID', 1762)) * OZ, ((S * 3) / 4) * (3 / 80), 1e-3);
-		expect(silver('X-RID', 1762)).toMatchObject({ tier: 'D' });
-		near(amount(silver('X-NHD', 1763)) * OZ, S / 25, 1e-3);
-		near(amount(silver('X-DED', 1750)) * OZ, amount(silver('X-PAD', 1750)) * OZ, 1e-6);
-		expect(silver('X-DED', 1750)).toMatchObject({ tier: 'D' });
+		near(amount(silver('X-MAC', 1690)) * OZ, (S * 3) / 4, 1e-3);
+		near(amount(silver('X-MAC', 1740)) * OZ, S / 5.5, 1e-3);
+		near(amount(silver('X-MAC', 1760)) * OZ, (S * 3) / 4, 1e-3);
+		expect(silver('X-MAC', 1725)).toMatchObject({ tier: 'E' });
+		near(amount(silver('X-RIC', 1762)) * OZ, ((S * 3) / 4) * (3 / 80), 1e-3);
+		expect(silver('X-RIC', 1762)).toMatchObject({ tier: 'D' });
+		near(amount(silver('X-NHC', 1763)) * OZ, S / 25, 1e-3);
+		near(amount(silver('X-DEC', 1750)) * OZ, amount(silver('X-PAC', 1750)) * OZ, 1e-6);
+		expect(silver('X-DEC', 1750)).toMatchObject({ tier: 'D' });
 	});
 
 	it('values three colonial pounds by McCusker’s rates on London (R-024)', () => {
 		const OZ = 31.1034768;
 		const silver = (id: string, y: number) => run(1, id, y, 'XAG', y, 'cti');
-		near(amount(silver('X-NYD', 1733)) * OZ, 67.50495665, 1e-4);
-		near(amount(silver('X-PAD', 1736)) * OZ, 67.21166937, 1e-4);
-		near(amount(silver('X-VAD', 1767)) * OZ, 88.75153663, 1e-4);
-		expect(silver('X-NYD', 1733)).toMatchObject({ tier: 'C' });
+		near(amount(silver('X-NYC', 1733)) * OZ, 67.50495665, 1e-4);
+		near(amount(silver('X-PAC', 1736)) * OZ, 67.21166937, 1e-4);
+		near(amount(silver('X-VAC', 1767)) * OZ, 88.75153663, 1e-4);
+		expect(silver('X-NYC', 1733)).toMatchObject({ tier: 'C' });
 	});
 
 	it('values wampum at eight white beads to the stuiver (R-024)', () => {
