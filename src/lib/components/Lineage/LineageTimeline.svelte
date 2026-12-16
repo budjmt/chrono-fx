@@ -533,7 +533,7 @@
 			rest.forEach(({ r, row }, k) => {
 				const i = k + first;
 				const w = width(row);
-				const at = y0 + i * h;
+				let at = y0 + i * h;
 				const anchor = anchorOf(row, onRight);
 				// Beside its own points, past anything in the way.
 				const own = ownLeft(anchor, onRight, w);
@@ -545,6 +545,14 @@
 				const box = () => ({ l: left, r: left + w, t: at - h / 2 + 1, b: at + h / 2 - 1 });
 				for (let o = clash(box()), n = 0; o && n < 50; o = clash(box()), n++)
 					left = onRight ? o.r + gap : o.l - gap - w;
+				// Past the lanes' edge it would widen the timeline (the euro's thirteen codes): instead
+				// underneath its point, ending there, below the branches that come in to it, and further
+				// down past anything in the way.
+				if (left < 0 || left + w > lanesWidth) {
+					left = Math.max(0, Math.min(lanesWidth - w, x(anchor.lane) + dot / 2 - w));
+					at = y(anchor) + h;
+					for (let n = 0; clash(box()) && n < 50; n++) at += h;
+				}
 				add({ l: left, r: left + w, t: at - h / 2, b: at + h / 2 });
 				placed.push({ r, row, left, at, anchor });
 			});
