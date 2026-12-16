@@ -378,6 +378,17 @@ The Mauritian dollar (1820–1876) has the Mauritius Commercial Bank's 50 dollar
 government's 1 dollar of 1842 (HVB Stiftung Geldscheinsammlung through KENOM, CC BY-NC-ND 4.0, shown
 whole) and a Museums Victoria anchor-money quarter dollar of 1822, of the type first struck for
 Mauritius in 1820; Museums Victoria's search, which might hold the 1820 pieces, is behind a bot check.
+The Lithuanian auksinas has the Darlehnskasse Ost's 1 mark and 1000 marks of 1918 (public domain;
+the 1000 marks from the National Numismatic Collection); the other Darlehnskasse Ost notes on Commons
+were copied from a dealer's site (banknoteworld) and its 50 auksinas from a collectors' site (Colnect).
+X-DEF became the Frankfurt pfennig (1160–1689, R-091), so its gold gulden and taler gave way to its
+pfennigs: Frederick Barbarossa's bracteate of about 1170 (Münzkabinett Berlin, CC BY-SA 4.0) as the
+icon, the Historisches Museum Frankfurt's bracteates of the 1100s and hellers of the 1400s (GFDL), a
+bracteate of Rudolf I (Landesmuseum Hannover through KENOM, CC BY-NC 4.0) and a Schüsselpfennig of
+the early 1600s (Landesmuseum Halle through KENOM, CC0).
+The Madagascar–Comores CFA franc has the bank's 100 francs overprinted for the Comoros (public
+domain) and a 5 francs of 1953 (CC BY-SA 4.0); the other Malagasy franc coins on Commons were taken
+from Numista, a collectors' site. The Lithuanian auksinas's icon is the front of its 1000 marks.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.

@@ -659,6 +659,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica
 	'X-USW': ['US'], // New England, New Netherland and New York
 	'X-XCD': ['US'], // R-092: the Confederate States
+	'X-USC': ['US'], // R-093: the Continental Congress
 	'X-NYC': ['US'], // the Province of New York
 	'X-INV': ['IN'], // R-024: early medieval North India (Deyell)
 	'X-AFS': ['AF', 'PK'],
@@ -2783,6 +2784,24 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		via: 'KENOM'
 	},
 	// Frankfurt's and Valencia's coins, from KENOM (the licence is the record's "Fotoinformationen", 2026-12-15).
+	'Frankfurt bracteate of Rudolf I, 1273–1291 (KENOM 41915)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-163517_kenom_41915/files/images/record_DE-MUS-163517_kenom_41915_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-163517_kenom_41915/1/-/',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Sebastian Steinbach, Landesmuseum Hannover',
+		via: 'KENOM'
+	},
+	'Frankfurt Schüsselpfennig, early 1600s (KENOM 316657)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-805310_kenom_316657/files/images/record_DE-MUS-805310_kenom_316657_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-805310_kenom_316657/1/-/',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'LDA Sachsen-Anhalt, Landesmuseum für Vorgeschichte Halle',
+		via: 'KENOM'
+	},
 	'Mauritius Commercial Bank 50 dollars, 1840 (KENOM 340855)': {
 		image:
 			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_340855/files/images/record_DE-MUS-106425_kenom_340855_vs.jpg/full/1600,/0/default.jpg',
@@ -2801,33 +2820,9 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
 		via: 'KENOM'
 	},
-	'Frankfurt goldgulden, 1508 (KENOM 389345)': {
-		image:
-			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_389345/files/images/record_DE-MUS-099114_kenom_389345_vs.jpg/full/1600,/0/default.jpg',
-		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_389345/1/-/',
-		license: 'CC BY-NC-SA 4.0',
-		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-		author: 'Ursa Kosi, Staatliche Münzsammlung München',
-		via: 'KENOM'
-	},
-	'Frankfurt goldgulden, 1618 (KENOM 389450)': {
-		image:
-			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_389450/files/images/record_DE-MUS-099114_kenom_389450_vs.jpg/full/1600,/0/default.jpg',
-		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_389450/1/-/',
-		license: 'CC BY-NC-SA 4.0',
-		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-		author: 'Ursa Kosi, Staatliche Münzsammlung München',
-		via: 'KENOM'
-	},
-	'Frankfurt taler, 1638 (KENOM 389765)': {
-		image:
-			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_389765/files/images/record_DE-MUS-099114_kenom_389765_vs.jpg/full/1600,/0/default.jpg',
-		page: 'https://www.kenom.de/objekt/record_DE-MUS-099114_kenom_389765/1/-/',
-		license: 'CC BY-NC-SA 4.0',
-		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-		author: 'Florian Batorfi, Staatliche Münzsammlung München',
-		via: 'KENOM'
-	},
+
+
+
 	'Real of Martin I, Valencia, 1396–1410 (KENOM 429195)': {
 		image:
 			'https://www.kenom.de/api/v1/records/record_DE-15_kenom_429195/files/images/record_DE-15_kenom_429195_vs.jpg/full/1600,/0/default.jpg',
@@ -3682,6 +3677,23 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Monnaie - Bolivie, République, 8 soles, 1832 - btv1b113469566 (1 of 2).jpg',
 		shape: 'coin',
 		alt: 'Silver 8 soles of Bolivia with the head of Bolívar, 1832 (Bibliothèque nationale de France)'
+	},
+	'X-LTA': {
+		file: 'GER-R134-Darlehnskassenschein-1000 Mark (1918).jpg',
+		shape: 'note',
+		crop: { x: 0.016, y: 0.016, width: 0.97, height: 0.47 },
+		trim: false,
+		alt: '1000 mark note of the Darlehnskasse Ost, Kaunas, 1918'
+	},
+	'X-DEF': {
+		file: '1170 Münze Deutsches Reich Friedrich I..jpg',
+		shape: 'coin',
+		alt: 'Silver bracteate of Frederick Barbarossa struck at Frankfurt, about 1170 (Münzkabinett Berlin)'
+	},
+	'X-MGC': {
+		file: '100 Francs Comores.jpg',
+		shape: 'note',
+		alt: '100 francs note of the Banque de Madagascar et des Comores, overprinted COMORES for the Comoros'
 	},
 	'X-NPM': {
 		file: 'Mohar Nepal KM454 2 1774 1ar3085 (8524637988).jpg',
@@ -7514,6 +7526,30 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: '1 dollar note of the Government of Mauritius, 1842'
 		}
 	],
+	'X-LTA': [
+		{
+			file: 'Ostmark.jpg',
+			shape: 'note',
+			alt: '1 mark note of the Darlehnskasse Ost, Kaunas, 1918, current in Lithuania as the auksinas until 1922'
+		},
+		{
+			file: 'GER-R134-Darlehnskassenschein-1000 Mark (1918).jpg',
+			shape: 'note',
+			alt: '1000 mark note of the Darlehnskasse Ost, Kaunas, 1918, with its back in Lithuanian and Latvian'
+		}
+	],
+	'X-MGC': [
+		{
+			file: '100 Francs Comores.jpg',
+			shape: 'note',
+			alt: '100 francs note of the Banque de Madagascar et des Comores, overprinted COMORES for the Comoros'
+		},
+		{
+			file: '5 Malagasy franc (1953).jpg',
+			shape: 'coin',
+			alt: 'Aluminium 5 francs of Madagascar, 1953'
+		}
+	],
 	'X-NPM': [
 		{
 			file: 'Nepalese mohar 816.jpg',
@@ -7594,24 +7630,29 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	],
 	'X-DEF': [
 		{
-			file: 'Frankfurt taler, 1638 (KENOM 389765)',
+			file: 'Frankfurt Schüsselpfennig, early 1600s (KENOM 316657)',
 			shape: 'coin',
-			alt: 'Silver taler of the Imperial City of Frankfurt, 1638'
+			alt: 'Silver Schüsselpfennig of Frankfurt, early 1600s'
 		},
 		{
-			file: 'Frankfurt goldgulden, 1618 (KENOM 389450)',
+			file: 'HMF Heller 15Jhd.jpg',
 			shape: 'coin',
-			alt: 'Gold gulden of the Imperial City of Frankfurt, 1618'
+			alt: 'Hellers of the 1400s at the Historisches Museum Frankfurt'
 		},
 		{
-			file: 'Frankfurt goldgulden, 1508 (KENOM 389345)',
+			file: 'Frankfurt bracteate of Rudolf I, 1273–1291 (KENOM 41915)',
 			shape: 'coin',
-			alt: 'Gold gulden of Frankfurt, 1508, with St John the Baptist'
+			alt: 'Silver bracteate of Rudolf I struck at Frankfurt, 1273–1291'
 		},
 		{
-			file: 'HMF Goldgulden 15Jhd.jpg',
+			file: 'HMF Brakteat 12Jhd.jpg',
 			shape: 'coin',
-			alt: 'Gold gulden of the 1400s at the Historisches Museum Frankfurt, among them Sigismund’s with the imperial orb'
+			alt: 'Silver bracteates of the 1100s at the Historisches Museum Frankfurt'
+		},
+		{
+			file: '1170 Münze Deutsches Reich Friedrich I..jpg',
+			shape: 'coin',
+			alt: 'Silver bracteate of Frederick Barbarossa struck at Frankfurt, about 1170 (Münzkabinett Berlin)'
 		}
 	],
 	'X-DEA': [
