@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { baseName, yearInText } from './doc-score.js';
+import { baseName, statesItsYears, yearInText } from './doc-score.js';
 
 describe('baseName', () => {
 	it('drops CLDR’s years and the app’s own qualifiers, to find the name in an article', () => {
@@ -22,5 +22,16 @@ describe('yearInText', () => {
 		expect(yearInText(0, 'from 1 bce')).toBe(true);
 		expect(yearInText(-210, 'in 1211 bce')).toBe(false);
 		expect(yearInText(-210, 'in 211 ce')).toBe(false);
+	});
+});
+
+describe('statesItsYears', () => {
+	it('finds the first year, the last, or the year after the last, when it was replaced', () => {
+		expect(statesItsYears(1650, 1931, 'from the 17th century until 1932')).toBe(true);
+		expect(statesItsYears(1650, 1931, 'introduced in 1650')).toBe(true);
+		expect(statesItsYears(1650, 1931, 'withdrawn in 1931')).toBe(true);
+		expect(statesItsYears(1650, 1931, 'a coin of 1649 and 1933')).toBe(false);
+		expect(statesItsYears(-322, -30, 'until 30 bc')).toBe(true);
+		expect(statesItsYears(1975, undefined, 'still in use')).toBe(false);
 	});
 });

@@ -27,6 +27,19 @@ export function yearInText(year: number, lower: string): boolean {
 	return new RegExp(`(?<![0-9])${1 - year}\\s?b\\.?\\s?c`).test(lower);
 }
 
+/**
+ * Whether lowercased text states a currency's first or last year, or the year after its last: the year a
+ * source gives for its replacement ("until 1932" for a currency whose last year is 1931).
+ */
+export function statesItsYears(
+	from: number | undefined,
+	to: number | undefined,
+	lower: string
+): boolean {
+	const years = [from, to, to === undefined ? undefined : to + 1];
+	return years.some((y) => y !== undefined && yearInText(y, lower));
+}
+
 export const baseName = (name: string) =>
 	name
 		.replace(NAME_YEARS, '')
@@ -74,11 +87,7 @@ export function scoreDoc(
 		missing.push('600+ characters of text');
 	} else missing.push('250+ characters of text');
 	// 1: its years.
-	add(
-		1,
-		[c.validFrom, c.validTo].some((y) => y !== undefined && yearInText(y, lower)),
-		'its years in the text'
-	);
+	add(1, statesItsYears(c.validFrom, c.validTo, lower), 'its years in the text');
 	// 1: its country, by name.
 	add(
 		1,
