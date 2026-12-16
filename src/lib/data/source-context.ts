@@ -159,7 +159,13 @@ export const CONTEXT: Record<
 		tierNote:
 			'D for 1921 and 1922, which are partly interpolated; B for the chervonets in 1923, the Moscow exchange’s official quotes.',
 		context:
-			'Soviet paper money, 1918–1923: Moscow’s black-market price of the gold rouble by half-year to 1921, then the official prices of the dollar and the chervonets on the first of each month, as Arnold gives them from the Commissariat of Finance’s figures; the year’s mean, at 1.9434 gold roubles to the dollar. Gold lost much less than goods, so these rates value the rouble above what it bought.'
+			'Soviet paper money, 1918–1923: Moscow’s black-market price of the gold rouble by half-year to 1921, then the official prices of the dollar and the chervonets on the first of each month, as Arnold gives them from the Commissariat of Finance’s figures; the year’s mean, at 1.9434 gold roubles to the dollar. Gold lost much less than goods, so these rates value the rouble above what it bought. Also Russia’s prices, 1913–1923 (retail, then the Labour Statistics index, 1913 = 1), monthly from 1918.'
+	},
+	'burdekin-weidenmier-2002': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'The Confederacy’s prices, January 1861 to January 1865: Lerner’s monthly index of commodity prices in the leading cities of the eastern Confederacy (January–March 1861 = 100), as Burdekin and Weidenmier reprint it. Wholesale prices; the year’s figure is the mean of its months.'
 	},
 	'schwab-1901': {
 		group: 'fx',

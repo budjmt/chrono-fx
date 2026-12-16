@@ -2271,6 +2271,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/continentalpaper00phil'
 		}
 	},
+	'burdekin-weidenmier-2002': {
+		id: 'burdekin-weidenmier-2002',
+		name: 'Burdekin and Weidenmier, Suppressing Asset Price Inflation: The Confederate Experience (2002), after Lerner (1955)',
+		url: 'https://www.nber.org/papers/w9230',
+		license: '© the authors, 2002; figures cited as facts, with short quotes',
+		ref: {
+			type: 'report',
+			author: 'Burdekin, R. C. K.; Weidenmier, M. D.',
+			date: '2002',
+			title: 'Suppressing asset price inflation: the Confederate experience, 1861–1865',
+			detail:
+				'NBER Working Paper 9230; data appendix, “Confederate Price Indices” (Lerner’s index, from Lerner, “Money, Prices, and Wages in the Confederacy, 1861–65”, Journal of Political Economy 63, 1955)',
+			publisher: 'National Bureau of Economic Research',
+			url: 'https://www.nber.org/papers/w9230'
+		}
+	},
 	'schwab-1901': {
 		id: 'schwab-1901',
 		name: 'Schwab, The Confederate States of America, 1861–1865',

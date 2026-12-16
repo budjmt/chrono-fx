@@ -145,7 +145,7 @@ import {
 } from './sources/ancient.js';
 import { bullionRatios } from './sources/bullion.js';
 import { ARGENTINA_FX } from './sources/williams.js';
-import { CONFEDERATE_FX } from './sources/schwab.js';
+import { CONFEDERATE_FX, CSA_PRICES } from './sources/schwab.js';
 import { SEEMHN_FX } from './sources/seemhn.js';
 import { germanYearbookFx } from './sources/german-yearbooks.js';
 import { reinhartFx } from './sources/reinhart-fx.js';
@@ -218,6 +218,7 @@ const SHORT: Record<string, string> = {
 	'us-mint-1912': 'The US Mint',
 	'williams-1920': 'Williams (1920)',
 	'schwab-1901': 'Schwab (1901)',
+	'burdekin-weidenmier-2002': 'Lerner (1955)',
 	seemhn: 'the south-east European central banks’ data volume',
 	'oenb-cpi': 'the Austrian central bank',
 	'oenb-dinar': 'The Austrian central bank study',
@@ -1244,6 +1245,13 @@ function buildMonthly(
 }
 const monthText = (n: number) => periodText(monthAt(n));
 
+/** Economies that aren't countries, named here. */
+const OWN_NAMES: Record<string, string> = {
+	EA: 'Euro area',
+	'GB-SCT': 'Scotland',
+	'US-CSA': 'Confederate States'
+};
+
 /** Sources that give what people paid, not the official rate. */
 const MARKET_RATES = new Set(['wb-dec-fx', 'zw-parallel', 'pwt-xr', 'nielsen-2004']);
 
@@ -1457,6 +1465,11 @@ const PLACE_OF: Record<
 		measure: 'basket'
 	}),
 	'cheung-2008': () => ({ place: 'Hanyang', kind: 'city', measure: 'one-good', good: 'rice' }),
+	'burdekin-weidenmier-2002': () => ({
+		place: 'the eastern Confederacy',
+		kind: 'region',
+		measure: 'basket'
+	}),
 	'gibson-smout-fiars': () => ({
 		place: 'Fife',
 		kind: 'region',
@@ -2504,6 +2517,16 @@ async function main() {
 		}
 		cpiPoints.set('GB-SCT', scot);
 	}
+	// The Confederacy, 1861–1864: Lerner's index, an economy of its own (R-092).
+	cpiPoints.set(
+		'US-CSA',
+		new Map(
+			CSA_PRICES.map(({ year, value, tier, note }) => [
+				year,
+				{ value, source: 'burdekin-weidenmier-2002', tier, note }
+			])
+		)
+	);
 
 	// docs/spec.md §6.4: inside a high-inflation year an annual figure says little about any date, so
 	// that year's price index and the economy's exchange rates are rated D until monthly data
@@ -2604,9 +2627,10 @@ async function main() {
 	const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 	const economyNames: History['economies'] = {};
 	for (const e of new Set([...Object.keys(cpi), ...economies])) {
-		let name = e === 'EA' ? 'Euro area' : e === 'GB-SCT' ? 'Scotland' : e;
+		const own = OWN_NAMES[e];
+		let name = own ?? e;
 		try {
-			if (e !== 'EA' && e !== 'GB-SCT') name = regionNames.of(e) ?? e;
+			if (!own) name = regionNames.of(e) ?? e;
 		} catch {
 			/* keep code */
 		}

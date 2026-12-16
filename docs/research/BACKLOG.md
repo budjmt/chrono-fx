@@ -129,7 +129,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | open       |             |                                              |
 | [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       |             | R-088                                        |
 | [R-091](#r-091) | Years older currencies came into use, not their data's first year                | P2  | done       | Claude Code |                                              |
-| [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | open       | Claude Code |                                              |
+| [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | done       | Claude Code |                                              |
 | [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       | Claude Code |                                              |
 | [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | done       | Claude Code |                                              |
 | [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       | Claude Code |                                              |
@@ -1032,8 +1032,15 @@ the Papiermark.
   makes them only within an economy's episode. Tried again 2026-12-16 (Claude Code): Wikipedia ("Confederate war
   finance") gives only two of Lerner's figures (2,800 in October 1864, over 9,200 in April 1865); EH.net and NBER
   working paper w9230 (Burdekin and Weidenmier, which uses Lerner's monthly index) refused a scripted request
-  (403) and were left. **Still open:** a price index (for Deep Research: an open copy of
-  Lerner's series), then monthly rates.
+  (403) and were left.
+- **Done 2026-12-16, Claude Code**, from copies the user supplied: Burdekin and Weidenmier (2002, NBER w9230)
+  print Lerner's index month by month in their data appendix (January 1861 – January 1865, January–March 1861 =
+  100), with Berry's Richmond index and their own price of gold. Integrated as prices for a new economy,
+  `US-CSA` ("Confederate States"), yearly 1861–1864 (means of the months, B), and an episode of high inflation,
+  1861–1865, with Lerner's months and monthly rates for `X-XCD` (Schwab's price of gold over Mitchell's price of
+  gold in greenbacks, now read for every month from January 1862, p. 5 from a second scan, archive.org
+  `goldpriceswages0000unse`). Not found: Lerner's February–April 1865 (in HSUS, series Eh128, behind a login),
+  and April 1865's rate. [Data](investigations/R-092-confederate-dollar/data/lerner-berry.csv).
 
 <a id="r-093"></a>
 

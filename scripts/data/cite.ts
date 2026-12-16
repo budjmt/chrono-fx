@@ -1350,6 +1350,14 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 
 export const BOOKS = {
 	// R-096: the Soviet paper rouble's price in gold and dollars, 1918–1924 (Tables 14, 23 and 26).
+	// R-092: Lerner's monthly index of Confederate prices, in the paper's data appendix. PDF pages.
+	'burdekin-weidenmier-2002': {
+		citation:
+			'Burdekin, R. C. K., and Weidenmier, M. D. (2002). Suppressing Asset Price Inflation: The Confederate Experience, 1861–1865. NBER Working Paper 9230',
+		url: 'https://www.nber.org/papers/w9230',
+		file: '.cache/books/w9230.pdf',
+		offset: 0
+	},
 	'arnold-1937': {
 		citation:
 			'Arnold, A. Z. (1937). Banks, Credit, and Money in Soviet Russia. New York: Columbia University Press',

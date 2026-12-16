@@ -5,6 +5,7 @@
 import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { CurrencyId, EconomyId, Tier, Year } from '../../../src/lib/domain/types.js';
 import type { MonthlyPrices, Months } from '../monthly.js';
+import { CSA_MONTHLY_PRICES, CSA_MONTHLY_RATES } from './schwab.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 
 /** Consecutive months from a first one; null where there is no figure. */
@@ -283,6 +284,13 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		years: [1920, 1923],
 		prices: { source: 'reichsamt-1925', values: REICH_COST_OF_LIVING, tier: () => 'B' },
 		rates: [{ currency: 'X-DEP', source: 'reichsamt-1925', values: BERLIN_MONTHS, tier: 'B' }]
+	},
+	{
+		// Lerner (1955) in Burdekin and Weidenmier (2002); Schwab (1901) and Mitchell (1908) (R-092).
+		economy: 'US-CSA',
+		years: [1861, 1865],
+		prices: CSA_MONTHLY_PRICES,
+		rates: CSA_MONTHLY_RATES
 	},
 	{
 		// Arnold (1937), Tables 15, 19, 26 and 27 (R-098). Rates by month from 1922 only.

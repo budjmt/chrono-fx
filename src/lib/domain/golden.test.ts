@@ -1076,15 +1076,21 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(at(xcd, 1863)!, (108.1 / 12) * gold(1863), 1e-4);
 		near(at(xcd, 1864)!, (282 / 12) * gold(1864), 1e-4);
 		near(amount(run(1, 'USD', 1863, 'X-XCD', 1863)), 6.12, 0.005);
-		expect(run(1, 'USD', 1863, 'X-XCD', 1863)).toMatchObject({ tier: 'B' });
+		// Years of high inflation are D; their months carry the detail (golden-months).
 		const tier = (y: number) => xcd.segments.find((g) => g[0] <= y && y <= g[1])?.[3];
-		expect([1861, 1862, 1863, 1864, 1865].map(tier)).toEqual(['C', 'B', 'B', 'B', 'C']);
+		expect([1861, 1862, 1863, 1864, 1865].map(tier)).toEqual(['C', 'D', 'D', 'D', 'C']);
+		// Lerner's index (January–March 1861 = 100), the mean of each year's months.
+		const csa = history.cpi['US-CSA']!;
+		near(at(csa, 1863)!, 17_428 / 12, 1e-4);
+		near(at(csa, 1864)! / at(csa, 1861)!, 3992 / (1448 / 12), 1e-4);
 		// 1865, January to March: each month's gold price in Confederate notes over its price in
 		// greenbacks (Mitchell 1908, p. 6), averaged.
 		near(at(xcd, 1865)!, (53 / 2.162 + 58 / 2.055 + 61 / 1.738) / 3, 1e-4);
-		// No price index of its own: carried to today through the dollar's, not its own prices.
+		// Its prices stop in 1864: carried to today through the dollar's.
 		expect(run(100, 'X-XCD', 1864, 'USD', 2020, 'cti').ok).toBe(true);
 		expect(run(100, 'X-XCD', 1864, 'USD', 2020, 'itc').ok).toBe(false);
+		// Within the war, Confederate prices: 100 of 1862 bought what 374.1 did in 1863.
+		near(amount(run(100, 'X-XCD', 1862, 'X-XCD', 1863, 'itc')), (100 * 17_428) / 4658, 1e-4);
 		expect(at(xcd, 1866) ?? null).toBeNull();
 	});
 

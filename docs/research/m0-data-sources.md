@@ -1792,8 +1792,15 @@ US for the country filter. No economy: it has no price index yet, so only "conve
   greenbacks in New York (_Gold, Prices, and Wages under the Greenback Standard_, 1908, public domain, archive.org
   `goldpricesandwa00mitcgoog`, Table 2, p. 6: 216.2, 205.5 and 173.8 for 100 gold dollars, read from the page
   image): 24.5, 28.2 and 35.1, averaged to 29.28 (`to: 'USD'`), C. Crossed at the year's 157.3 it was 37.25, D.
-- **Open** (R-092): a price index, and with it monthly rates (the app makes those only within an economy's
-  episode of high inflation). Lerner (1955) is behind JSTOR's paywall and the Millennial Edition's login (series
+- **Prices** (2026-12-16): Lerner's index of commodity prices in the eastern Confederacy (_Journal of Political
+  Economy_ 63, 1955), January–March 1861 = 100, monthly from January 1861 to January 1865, as Burdekin and
+  Weidenmier reprint it (NBER Working Paper 9230, 2002, data appendix, read from the page image of a copy in the
+  user's cache; © the authors, figures cited as facts). A new economy, `US-CSA` ("Confederate States"), with yearly
+  prices for 1861–1864 (the mean of the months, B) and an episode of high inflation, 1861–1865: Lerner's months,
+  and `X-XCD`'s rate by month, Schwab's price of gold over Mitchell's price of gold in greenbacks (Table 2, pp.
+  5–6; p. 5 from archive.org `goldpriceswages0000unse`, which the other scan lacks), B. Cross-check: the paper's
+  own price of gold in Confederate notes is within a dollar of Schwab's (22 against 21 in January 1864).
+- **Open** (R-092): Lerner's February–April 1865 (Historical Statistics of the United States, series Eh128). Lerner (1955) is behind JSTOR's paywall and the Millennial Edition's login (series
   Eh128–130); Schwab's Appendix I gives 22 commodities' monthly prices (1860 = 1.00) and their groups, no general
   index. April 1865: nothing beyond Schwab's "1000 : 1 at the end of the following month" (p. 167).
 

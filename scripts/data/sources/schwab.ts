@@ -13,8 +13,11 @@
  * by the months after the war, would make it about a quarter too high. Transcription and
  * arithmetic: docs/research/investigations/R-092-confederate-dollar/.
  */
-import type { Currency, Tier } from '../../../src/lib/domain/types.js';
-import { citeText, doc } from '../cite.js';
+import { monthNumber } from '../../../src/lib/domain/period.js';
+import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
+import { book, citeText, doc } from '../cite.js';
+import type { MonthlyPrices, Months } from '../monthly.js';
+import type { CuratedRates } from './hyperinflations.js';
 
 /** Dollars per troy ounce of gold at the US mint's price, 1834–1933. */
 const MINT_PRICE = 20.671834;
@@ -33,10 +36,50 @@ const MONTHS: Record<number, (number | null)[]> = {
  * February and March 1865 (E. B. Elliott's averages of the New York Gold Exchange's quotations).
  */
 const GREENBACK_GOLD_1865 = [216.2, 205.5, 173.8];
+
 const MITCHELL = doc('mitchell-1908', [
 	'Lowest, average, and highest price of gold in greenbacks, and of greenbacks',
 	'in gold, by months, quarters, and years'
 ]);
+
+/**
+ * Mitchell (1908), Table 2, pp. 5–6: the average price of 100 gold dollars in greenbacks, January 1862 to
+ * March 1865, read from the page images (p. 5 from archive.org `goldpriceswages0000unse`, which the
+ * other scan lacks). Before 1862 the greenback didn't exist and the dollar was gold.
+ */
+const GREENBACK_GOLD: Record<number, number[]> = {
+	1862: [102.5, 103.5, 101.8, 101.5, 103.3, 106.5, 115.5, 114.5, 118.5, 128.5, 131.1, 132.3],
+	1863: [145.1, 160.5, 154.5, 151.5, 148.9, 144.5, 130.6, 125.8, 134.2, 147.7, 148.0, 151.1],
+	1864: [155.5, 158.6, 162.9, 172.7, 176.3, 210.7, 258.1, 254.1, 222.5, 207.2, 233.5, 227.5],
+	1865: [216.2, 205.5, 173.8]
+};
+
+/**
+ * Lerner's index of commodity prices in the eastern Confederacy, January–March 1861 = 100, monthly
+ * from January 1861 to January 1865, as Burdekin and Weidenmier (2002) print it in their data
+ * appendix ("Confederate Price Indices"), from Lerner (1955). Read from the page image.
+ */
+const LERNER: Record<number, number[]> = {
+	1861: [101, 99, 101, 101, 109, 109, 111, 120, 128, 136, 161, 172],
+	1862: [193, 211, 236, 281, 278, 331, 380, 419, 493, 526, 624, 686],
+	1863: [762, 900, 1051, 1178, 1279, 1308, 1326, 1428, 1617, 1879, 2236, 2464],
+	1864: [2801, 2947, 4128, 4470, 4575, 4198, 4094, 4097, 4279, 4001, 4029, 4285],
+	1865: [5824]
+};
+const LERNER_TABLE = book('burdekin-weidenmier-2002', 35, [
+	'Confederate Price Indices',
+	'Lerner Price Index'
+]);
+const LERNER_BASE = book(
+	'burdekin-weidenmier-2002',
+	29,
+	'Price Indices (January - March 1861 = 100)'
+);
+const LERNER_SOURCE = book(
+	'burdekin-weidenmier-2002',
+	5,
+	'available monthly data on commodity prices in Richmond (Berry, 1985) and the eastern Confederacy (Lerner, 1955)'
+);
 
 const TABLE = doc('schwab-1901', [
 	'Average Monthly Value in Currency of One Gold Dollar',
@@ -104,7 +147,64 @@ export const CONFEDERATE_FX = Object.entries(MONTHS).map(([y, months]) => {
 	};
 });
 
-export const CONFEDERATE_CITES = [TABLE, SCHWAB_START, END, REFORM, MITCHELL];
+const months = (table: Record<number, (number | null)[]>): Months =>
+	new Map(
+		Object.entries(table).flatMap(([y, ms]) =>
+			ms.flatMap((v, i): [number, number][] =>
+				v === null ? [] : [[monthNumber(Number(y), i + 1), v]]
+			)
+		)
+	);
+
+const LERNER_NOTE = `Lerner’s index of commodity prices in the leading cities of the eastern Confederacy (January–March 1861 = 100), from Burdekin and Weidenmier’s data appendix. Wholesale prices, not a cost of living; west of the Mississippi prices differed. ${citeText(LERNER_SOURCE)} ${citeText(LERNER_BASE)}`;
+
+/** The Confederacy's prices by year, the mean of Lerner's months, 1861–1864 (derived). */
+export const CSA_PRICES: { year: Year; value: number; tier: Tier; note: string }[] = [
+	1861, 1862, 1863, 1864
+].map((year) => ({
+	year,
+	value: mean(LERNER[year]!),
+	tier: 'B',
+	note: `${LERNER_NOTE} The year’s figure is the mean of its twelve months. ${citeText(LERNER_TABLE)}`
+}));
+
+export const CSA_MONTHLY_PRICES: MonthlyPrices = {
+	source: 'burdekin-weidenmier-2002',
+	values: months(LERNER),
+	tier: () => 'B',
+	note: () => LERNER_NOTE
+};
+
+/**
+ * Confederate dollars per US dollar by month: Schwab's price of gold in Confederate notes, over
+ * Mitchell's price of gold in greenbacks from 1862 (derived); in 1861 the dollar was gold.
+ */
+export const CSA_MONTHLY_RATES: CuratedRates[] = [
+	{
+		currency: 'X-XCD',
+		source: 'schwab-1901',
+		values: new Map(
+			[...months(MONTHS)].map(([m, perGold]) => {
+				const year = Math.floor(m / 12);
+				const gold = year < 1862 ? 100 : GREENBACK_GOLD[year]![m % 12]!;
+				return [m, perGold / (gold / 100)];
+			})
+		),
+		tier: 'B',
+		note: `The market’s price of gold in Confederate notes that month (Schwab, p. 167), over the price of gold in greenbacks in New York (Mitchell 1908, Table 2; E. B. Elliott’s averages of the Gold Exchange’s quotations); in 1861, before the greenback, the dollar was gold. ${citeText(TABLE)} ${citeText(MITCHELL)}`
+	}
+];
+
+export const CONFEDERATE_CITES = [
+	TABLE,
+	SCHWAB_START,
+	END,
+	REFORM,
+	MITCHELL,
+	LERNER_TABLE,
+	LERNER_BASE,
+	LERNER_SOURCE
+];
 
 export const CONFEDERATE: Currency[] = [
 	{
@@ -128,6 +228,7 @@ export const CONFEDERATE: Currency[] = [
 		validFrom: 1861,
 		validTo: 1865,
 		kind: 'national',
+		economy: 'US-CSA',
 		wiki: 'Confederate States dollar'
 	}
 ];

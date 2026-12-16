@@ -55,6 +55,17 @@ describe('golden: months', () => {
 		expect(run(1, 'X-DEP@1923-09', 'X-DEP@1923-10')).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Confederacy 1861–65 (Lerner 1955; Schwab 1901; Mitchell 1908; R-092, 2026-12-16)', () => {
+		// January 1864: 21 Confederate dollars for a gold dollar (Schwab), gold at 155.5 in
+		// greenbacks (Mitchell): 13.5 to the dollar.
+		near(amount(run(21 / 1.555, 'X-XCD@1864-01', 'USD@1864-01', 'cti')), 1, 1e-4);
+		// 1861, before the greenback: the dollar was gold.
+		near(amount(run(1.2, 'X-XCD@1861-12', 'USD@1861-12', 'cti')), 1, 1e-4);
+		// Lerner's index: 762 in January 1863, 1,178 in April.
+		near(rise('X-XCD', '1863-01', '1863-04'), 1178 / 762, 1e-4);
+		expect(run(1, 'X-XCD@1863-01', 'X-XCD@1863-04')).toMatchObject({ ok: true });
+	});
+
 	it('Soviet Russia 1918–24 (Arnold 1937; R-098, 2026-12-16)', () => {
 		// The Labour index, 1913 = 1, on the first of the month; each month's mean is log-linear
 		// between two of them: about (b − a) / ln(b / a), summed by day.

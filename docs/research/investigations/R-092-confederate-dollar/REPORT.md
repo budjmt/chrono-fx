@@ -87,3 +87,20 @@ adds a currency.
 
 - archive.org advanced search for Schwab: three scans found; `confederatestate00schw` (Library of Congress,
   "unaware of any copyright restrictions") used.
+
+## Later (2026-12-16): Lerner's index
+
+From copies the user supplied: Burdekin and Weidenmier, "Suppressing Asset Price Inflation: The Confederate
+Experience, 1861–1865" (NBER Working Paper 9230, 2002), print in their data appendix ("Confederate Price Indices",
+PDF p. 35) Lerner's index for the eastern Confederacy, Berry's for Richmond and their own price of gold in
+Confederate notes, month by month from January 1861 to January 1865 (Berry's to November 1864). Base: "Price
+Indices (January - March 1861 = 100)" (Figure 1, PDF p. 29). Transcribed in
+[data/lerner-berry.csv](data/lerner-berry.csv), checked against the page image. The October 1864 figure, 4,001,
+is the one the Historical Statistics of the United States (series Eh128) shows; Wikipedia's "By October 1864, the
+price index was at 2800" matches January 1864's figure (2,801), not October's.
+
+Yearly means of Lerner's months (derived): 120.7 (1861), 388.2 (1862), 1,452.3 (1863), 3,992.0 (1864).
+
+Mitchell (1908), Table 2, p. 5 (the months of 1862 and 1863), missing from the scan used before, was read from a
+second archive.org copy, `goldpriceswages0000unse`.
+
