@@ -259,3 +259,20 @@ describe('a commodity', () => {
 		expect(seg.present).toBe(true);
 	});
 });
+
+it('a merge runs on in its primary predecessor’s lane, or in one of its own', () => {
+	const lane = (t: ReturnType<typeof lineageTimeline>, c: string) =>
+		t.segments.find((s) => s.currency === c)!.lane;
+	const withPrimary = lineageTimeline([
+		link('AAA', 'EUR', '1999-01-01'),
+		link('BBB', 'EUR', '1999-01-01'),
+		link('XEU', 'EUR', '1999-01-01', { primary: true })
+	]);
+	expect(lane(withPrimary, 'EUR')).toBe(lane(withPrimary, 'XEU'));
+	const none = lineageTimeline([
+		link('AAA', 'NEW', '1999-01-01'),
+		link('BBB', 'NEW', '1999-01-01')
+	]);
+	expect(lane(none, 'NEW')).not.toBe(lane(none, 'AAA'));
+	expect(lane(none, 'NEW')).not.toBe(lane(none, 'BBB'));
+});

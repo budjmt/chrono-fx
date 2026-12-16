@@ -350,6 +350,7 @@ export function lineageTimeline(
 		}
 		for (const c of e.to) if (laneOf.has(c)) used.add(laneOf.get(c)!);
 		// A successor new here takes the lane of a predecessor that ends here, the main line first.
+		// In a merge, only its primary predecessor's: none of the others is its line of descent.
 		const main = (l: LineageLink) => (l.primary || l.primarySuccessor ? 0 : 1);
 		/** Successor → its predecessor in the lane, and where they meet. */
 		const handovers = new Map<CurrencyId, { previous: CurrencyId; at: 'from' | 'to' }>();
@@ -358,6 +359,7 @@ export function lineageTimeline(
 			if (laneOf.has(l.to) || handedOn.has(l.from) || lastRow(l.from) !== r || going.has(l.from))
 				continue;
 			const merged = e.links.some((o) => o.to === l.to && o.from !== l.from);
+			if (merged && !l.primary) continue;
 			const at = merged ? 'to' : 'from';
 			handovers.set(l.to, { previous: l.from, at });
 			handedOn.set(l.from, at);

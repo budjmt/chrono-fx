@@ -451,15 +451,41 @@
 						? Math.max(...lanesOf(b.row)) - Math.max(...lanesOf(a.row))
 						: Math.min(...lanesOf(a.row)) - Math.min(...lanesOf(b.row))
 				);
-			order.forEach(({ r, row }, i) => {
-				const e = row.event;
+			const anchorOf = (row: LineageRow, side: boolean) =>
+				row.points.reduce((a, p) => (side ? (p.lane > a.lane ? p : a) : p.lane < a.lane ? p : a));
+			const ownLeft = (anchor: LineagePoint, side: boolean, w: number) =>
+				side ? x(anchor.lane) + dot / 2 + gap : x(anchor.lane) - dot / 2 - gap - w;
+			// First, each label right beside its own point, on either side, where nothing is there.
+			const placed: {
+				r: number;
+				row: LineageRow;
+				left: number;
+				at: number;
+				anchor: LineagePoint;
+			}[] = [];
+			const rest = order.filter(({ r, row }) => {
+				const w = width(row);
+				for (const side of [onRight, !onRight]) {
+					const anchor = anchorOf(row, side);
+					const left = ownLeft(anchor, side, w);
+					const at = y(anchor);
+					if (left < 0 || left + w > lanesWidth) continue;
+					if (clash({ l: left, r: left + w, t: at - h / 2 + 1, b: at + h / 2 - 1 })) continue;
+					add({ l: left, r: left + w, t: at - h / 2, b: at + h / 2 });
+					placed.push({ r, row, left, at, anchor });
+					return false;
+				}
+				return true;
+			});
+			// The rest stacked below, nearest the labels' side first, so that the leaders never cross.
+			const first = placed.length ? 1 : 0;
+			rest.forEach(({ r, row }, k) => {
+				const i = k + first;
 				const w = width(row);
 				const at = y0 + i * h;
-				const anchor = row.points.reduce((a, p) =>
-					onRight ? (p.lane > a.lane ? p : a) : p.lane < a.lane ? p : a
-				);
+				const anchor = anchorOf(row, onRight);
 				// Beside its own points, past anything in the way.
-				const own = onRight ? x(anchor.lane) + dot / 2 + gap : x(anchor.lane) - dot / 2 - gap - w;
+				const own = ownLeft(anchor, onRight, w);
 				let left = i
 					? onRight
 						? Math.max(own, right)
@@ -469,9 +495,16 @@
 				for (let o = clash(box()), n = 0; o && n < 50; o = clash(box()), n++)
 					left = onRight ? o.r + gap : o.l - gap - w;
 				add({ l: left, r: left + w, t: at - h / 2, b: at + h / 2 });
+				placed.push({ r, row, left, at, anchor });
+			});
+			placed.forEach(({ r, row, left, at, anchor }) => {
+				const e = row.event;
+				const w = width(row);
+				const side = left >= x(anchor.lane);
+				const own = ownLeft(anchor, side, w);
 				const beside = at === y(anchor) && left === own;
 				// From its point down its own line, then across to the label.
-				const edge = onRight ? left : left + w;
+				const edge = side ? left : left + w;
 				const sole = soleOf(row);
 				out[r] = {
 					r,
@@ -487,7 +520,7 @@
 					joined: beside && sole ? sole : undefined,
 					label: `${dateOf(e.date)}: ${sentence(e)}`,
 					left,
-					onRight,
+					onRight: side,
 					width: w,
 					y: at,
 					leader: beside
@@ -590,9 +623,13 @@
 	/** A mouse drag on the timeline, not on a point or a label, moves it. */
 	let drag: { x: number; y: number; left: number; top: number; id: number } | undefined;
 	let dragging = $state(false);
+	/** Where a press began, and the last tap, for a double tap or click. */
+	let press: { x: number; y: number; t: number; id: number } | undefined;
+	let lastTap = { t: 0, x: 0, y: 0 };
 	function onpointerdown(e: PointerEvent) {
-		if (e.pointerType !== 'mouse' || e.button !== 0 || !scroller) return;
-		if ((e.target as Element).closest('button, a, input')) return;
+		if (!scroller || (e.target as Element).closest('button, a, input')) return;
+		if (e.isPrimary) press = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId };
+		if (e.pointerType !== 'mouse' || e.button !== 0) return;
 		drag = {
 			x: e.clientX,
 			y: e.clientY,
@@ -614,9 +651,23 @@
 		scroller.scrollTop = drag.top - dy;
 	}
 	function onpointerup(e: PointerEvent) {
+		if (press?.id === e.pointerId) {
+			const still = Math.hypot(e.clientX - press.x, e.clientY - press.y) < 10;
+			if (e.type === 'pointerup' && still && e.timeStamp - press.t < 350) tap(e);
+			press = undefined;
+		}
 		if (!drag || e.pointerId !== drag.id) return;
 		drag = undefined;
 		dragging = false;
+	}
+	/** Two taps or clicks in quick succession: zoom in there, or back out to every line. */
+	function tap(e: PointerEvent) {
+		const near = Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30;
+		if (near && e.timeStamp - lastTap.t < 350) {
+			lastTap = { t: 0, x: 0, y: 0 };
+			if (zoom > fit + 0.01) zoomToFit();
+			else zoomAt(Math.max(1, zoom * 2.5), e.clientX, e.clientY);
+		} else lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
 	}
 	/** + and − zoom, 0 fits, as in the picture viewer; not while typing a search. */
 	function onkeydown(e: KeyboardEvent) {
@@ -843,6 +894,7 @@
 				{onpointermove}
 				{onpointerup}
 				onpointercancel={onpointerup}
+				onmousedown={(e) => e.detail > 1 && e.preventDefault()}
 				role="presentation"
 			>
 				<div

@@ -172,4 +172,10 @@ test('opens fitted to every lane, and zooms in and back', async ({ page }) => {
 	expect(await overflow()).toBeGreaterThan(10);
 	await page.keyboard.press('0');
 	expect(await overflow()).toBeLessThanOrEqual(1);
+	// A double click (or tap) on the empty timeline zooms in there, and a second one back out.
+	const box = (await timeline.boundingBox())!;
+	await page.mouse.dblclick(box.x + box.width - 40, box.y + 40);
+	expect(await overflow()).toBeGreaterThan(50);
+	await page.mouse.dblclick(box.x + box.width - 40, box.y + 40);
+	expect(await overflow()).toBeLessThanOrEqual(1);
 });
