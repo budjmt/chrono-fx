@@ -2037,9 +2037,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		near(amount(run(1, 'X-RUA', 1775, 'XAG', 1775, 'cti')) * OZ, 18, 1e-4);
 		near(amount(run(1, 'X-RUA', 1815, 'XAG', 1815, 'cti')) * OZ, 1800 / 421, 1e-4);
 		near(amount(run(1, 'X-RUA', 1840, 'XAG', 1840, 'cti')) * OZ, 1800 / 350, 1e-4);
-		// Frankfurt's gulden of account, 240 of Metz's pfennigs, D, to 1689.
-		near(amount(run(1, 'X-DEF', 1349, 'XAG', 1349, 'cti')) * OZ, 0.216 * 240, 1e-3);
-		near(amount(run(1, 'X-DEF', 1689, 'XAG', 1689, 'cti')) * OZ, 0.054 * 240, 1e-3);
+		// Frankfurt's pfennig, as Metz measures it, D, to 1689 (R-091: the pfennig itself).
+		near(amount(run(1, 'X-DEF', 1349, 'XAG', 1349, 'cti')) * OZ, 0.216, 1e-3);
+		near(amount(run(1, 'X-DEF', 1689, 'XAG', 1689, 'cti')) * OZ, 0.054, 1e-3);
 		expect(run(1, 'X-DEF', 1500, 'XAG', 1500, 'cti')).toMatchObject({ tier: 'D' });
 		// Navarre's penny (Hamilton) and Pisa's lira (Malanima), by the same route.
 		const of = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;

@@ -827,22 +827,16 @@ export const ANCIENT: Currency[] = [
 	},
 	{
 		id: 'X-DEF',
-		name: 'Frankfurt gulden of account',
-		aliases: [
-			'Frankfurt gulden',
-			'Rechnungsgulden',
-			'gulden',
-			'pfennig',
-			'kreuzer',
-			'Frankfurt',
-			'Frankfurt am Main'
-		],
+		name: 'Frankfurt pfennig',
+		aliases: ['pfennig', 'Frankfurt penny', 'heller', 'Frankfurt', 'Frankfurt am Main'],
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// 240 of Metz's Frankfurt pfennigs (Allen–Unger), until the South German gulden's Leipzig
-		// standard of 1690 (X-DES).
-		validFrom: 1349,
+		// From the royal mint's first pfennigs: “Frankfurt war ab etwa 1160 königliche Münzstätte, die
+		// gleichermaßen Wetterauer Brakteaten sowie Pfennige und halbe Pfennige (Hälblinge) … herstellte”
+		// (Schneider 2010, p. 103; R-091), C. Valued from 1349 by Metz's series (Allen–Unger), until the
+		// South German gulden of 240 pfennigs on the Leipzig standard of 1690 (X-DES).
+		validFrom: 1160,
 		validTo: 1689,
 		kind: 'national',
 		metal: 'XAG',

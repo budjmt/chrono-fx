@@ -589,6 +589,11 @@ export function buildCatalog(): Catalog {
 	currencies.sort((x, y) => x.id.localeCompare(y.id));
 	groupEras(currencies, LINEAGE);
 	assignSubregions(currencies);
+	// Sourced years of introduction for currencies defined with their data's first year (R-091).
+	for (const c of currencies) {
+		const from = VALIDITY_FIXES[c.id]?.validFrom;
+		if (from !== undefined && !c.iso) c.validFrom = from;
+	}
 	// Where a start year is only where the figures begin (data-starts.ts), before the colours,
 	// whose lines of descent the timeline draws with it.
 	for (const c of currencies) if (DATA_STARTS.has(c.id)) c.validFromIsDataStart = true;

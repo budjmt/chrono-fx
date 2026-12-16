@@ -1398,10 +1398,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The reform of 1839–1843 fixed the assignat at 3½ to the silver ruble and replaced it with credit notes: “finally settling at 3.50 Assignation rubles per silver ruble in the 1840s”. Each converts by its own value, not through this link.'
 	}),
-	link('X-DEF', 'X-DES', '1690', 1, 'C', {
+	link('X-DEF', 'X-DES', '1690', 240, 'C', {
 		...WIKI('South German gulden', '2026-12-15'),
 		informational: true,
-		note: 'Frankfurt’s gulden of account went on as the South German gulden of the Leipzig standard: “As of 1690 the Gulden used in Southern Germany and the Austrian Empire adhered to the Leipzig standard”, 12.992 g of silver. Frankfurt’s pfennigs gave 12.96 g. Each converts by its own silver, not through this link.'
+		note: 'Frankfurt reckoned on in the South German gulden of 60 kreuzer of 4 pfennigs, on the Leipzig standard: “As of 1690 the Gulden used in Southern Germany and the Austrian Empire adhered to the Leipzig standard”, 12.992 g of silver. 240 of Frankfurt’s pfennigs gave 12.96 g (derived). Each converts by its own silver, not through this link.'
 	}),
 	link('X-DKM', 'X-DKC', '1713', 6, 'C', {
 		...WIKI('Danish rigsdaler', '2026-12-14'),
@@ -3037,7 +3037,53 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	VES: { validFrom: 2021 },
 	SYP: { validFrom: 2026 },
 	ZWD: { validTo: 2006 },
-	ZWL: { validFrom: 2019 }
+	ZWL: { validFrom: 2019 },
+	// R-091: the years these older moneys came into use, where their data begin later (they were in
+	// data-starts.ts). Quotations checked 2026-12-15; the report is investigations/R-091-currency-start-years.
+	// “La monetazione genovese denota le monete coniate dalla zecca di Genova in vari tagli dal 1139”
+	// (it.wikipedia, “Monetazione genovese”); Malanima's series from 1252. B.
+	'X-ITG': { validFrom: 1139 },
+	// “quanto a lire veneziane nessun documento ne fa parola prima del trattato di Berengario” (953):
+	// Papadopoli, Le monete di Venezia, vol. 1 (1893), “Origini della zecca”. B.
+	'X-XVL': { validFrom: 953 },
+	// Philip II “seized the counties of Anjou and Touraine in 1203 and standardized the use of the livre
+	// tournois there” (Wikipedia, “Livre tournois”); the livre of Tours's own pennies is older. C.
+	'X-XLT': { validFrom: 1203 },
+	// The Court of Assizes, October 1672: “a good piece of Eight Spanish Coine … shall be valued and go
+	// for six shillings in any payment” (Crosby, The Early Coins of America, 1875, p. 289). C.
+	'X-NYC': { validFrom: 1672 },
+	// “The legislature of Virginia [in 1645] … established the Spanish piece of eight at six shillings, as
+	// the standard of currency for that colony” (Crosby 1875, p. 22). C.
+	'X-VAC': { validFrom: 1645 },
+	// Lord Baltimore's coins, “he despatched on the 12th of October, 1659” (Crosby 1875, p. 124), lighter
+	// than sterling: “equivalent to a 6 s. rating of the Piece of Eight” (Chalmers 1893, p. 6). C.
+	'X-MDC': { validFrom: 1659 },
+	// West Jersey, November 1681: “an old England shilling, at eighteen pence, this Province pay”, void
+	// from May 1682; East Jersey, 1686: “an English crown, which is sterling money, shall pass at seven
+	// shillings and one penny” (Leaming and Spicer, Grants, Concessions, and Original Constitutions,
+	// 1758; 1881 edn, pp. 434, 286). C, by the user's choice of 1681.
+	'X-NJC': { validFrom: 1681 },
+	// “colonial currency denominated in pounds, shillings and pence in 1712” (Wikipedia, “North Carolina
+	// pound”): its first paper money, as for the New England pounds. C.
+	'X-NCC': { validFrom: 1712 },
+	// “Finalment, el 1247, el rei va crear el ral de València” (ca.wikipedia, “Sistema monetari
+	// mallorquí”). B.
+	'X-ESV': { validFrom: 1247 },
+	// In 1300 James II “creà el sistema monetari mallorquí … basat en la lliura mallorquina com a unitat
+	// de compte” (ca.wikipedia, “Seca de Mallorca”). B.
+	'X-ESY': { validFrom: 1300 },
+	// The Vienna mint: “Die Geschichte der Münze Österreich geht bis in das Jahr 1194 zurück”
+	// (de.wikipedia, “Münze Österreich”). C.
+	'X-ATP': { validFrom: 1194 },
+	// Navarre's own coinage began after its union with Aragon “(1076-1134)” (es.wikipedia, “Sanchete
+	// (moneda)”), with “las primeras … emisiones de García Ramírez el Restaurador” (“Moneda en Navarra”). C.
+	'X-ESN': { validFrom: 1134 },
+	// The albus “is first documented in the coinage treaty between Cologne and Trier in 1372” (Wikipedia,
+	// “Albus (coin)”). C.
+	'X-DEA': { validFrom: 1372 },
+	// “In 1252 he coined his maravedis blancos, or Burgaleses, to replace the sueldos pepiones” (Shaw,
+	// The History of Currency, 1895, p. 322): the maravedí of account his table values. C.
+	'X-ESM': { validFrom: 1252 }
 };
 
 /**

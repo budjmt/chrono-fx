@@ -128,6 +128,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | open       |             |                                              |
 | [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | open       |             |                                              |
 | [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       |             | R-088                                        |
+| [R-091](#r-091) | Years older currencies came into use, not their data's first year                | P2  | done       | Claude Code |                                              |
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | open       | Claude Code |                                              |
 | [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       |             |                                              |
 | [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | open       |             |                                              |
@@ -3048,6 +3049,53 @@ as the neighbouring points, or a reason why none survives.
   statement that none survives, so that the stand-in can be kept knowingly.
 - **Acceptance:** S1, S4; each figure quoted with its page and licence; a proposed anchor (year, span, value,
   measure, money, tier) for each.
+
+<a id="r-091"></a>
+
+### R-091 · Years older currencies came into use, where the app has only its data's first year
+
+P2 · Suited to: Codex or Deep Research · Origin: the user's question of 2026-12-15 on the lineage timeline ("why did
+so many different currencies all come into being in 1252 in Italy?")
+
+The catalog's `validFrom` for some older currencies is the first year of a source's table, not the year the
+currency came into use. The lineage timeline showed the Genoese, Milanese, Pisan and Florentine lire all "coming
+into use" in 1252, where Malanima's series begin; the florin really was first struck in 1252. These currencies are
+listed in `scripts/data/data-starts.ts`. The timeline now draws a dotted lead-in into that year instead of a
+start, until a sourced year is found.
+
+- **Currencies:** the 24 in `data-starts.ts`: the Genoese, Milanese, Pisan, Florentine and Venetian lire; the
+  livre tournois; the pounds of New York, Pennsylvania, Virginia, New Jersey, Maryland, North Carolina and South
+  Carolina; the Catalan, Valencian and Majorcan lliures; the
+  Brabant groot; the Flemish pound; the Wallachian leu; the Viennese pfund; the Navarrese penny; the Frankfurt
+  gulden of account; the Cologne albus; and the Castilian maravedí. Check also whether any other catalog
+  currency's `validFrom` is only a series start (`scripts/data/sources/ancient.ts`, the entries' comments).
+- **Question:** for each, the year (or period, with its uncertainty) the money came into use: the first coin, or
+  the first record of reckoning in it, as the source supports. Where the app's currency is a money of account
+  whose meaning changed (a lira of a particular coin), say which money the year belongs to and whether it is the
+  same money the series values.
+- **Acceptance:** S1, S4; each year quoted with its page and the source's licence and reliability; a proposed
+  `VALIDITY_FIXES` entry (code, year, quotation) for each currency, or a reason to keep the series start; a list
+  of any other currencies whose `validFrom` is only a series start.
+- **Handoff:** [Start years and proposed entries](investigations/R-091-currency-start-years/HANDOFF.md). Partial
+  findings, 2026-12-15 (Claude Code research subagent): 14 sourced earlier years, the Flemish pound's 1300 shown
+  to be its start, 9 still open (Milanese, Pisan and Florentine lire, Catalan lliura, Brabant groot, Wallachian
+  leu, Frankfurt gulden of account, Pennsylvania and South Carolina pounds). Four decisions for the user.
+- **Follow-up, 2026-12-15:** the user allowed Spufford's introduction for X-BEG and chose 1203 for the livre
+  tournois. New Jersey is now sourced to 1681 (Leaming and Spicer, p. 434; and 1686, p. 286). Frankfurt: before
+  1551 its gulden of account was 216 heller (Schneider 2010), not 240 pfennigs; the choice of unit is the user's
+  (REPORT.md §6).
+- **Done 2026-12-16 by Claude Code** (commit `R-091: …`). Quotations checked against the sources: the Wikipedia
+  ones for the livre tournois, the albus and the North Carolina pound at their revisions, and Leaming and Spicer's
+  1681 and 1686 acts in the Internet Archive's text. By the user's decisions: New Jersey from 1681 (C); the
+  livre tournois from 1203 (C); Spufford's introduction quoted for the Flemish pound, whose 1300 stays; and the
+  Frankfurt currency is now the pfennig itself (factor 1, from about 1160, C; Schneider 2010, p. 103), with 240
+  pfennigs to the South German gulden of 1690, since the gulden of account of 240 pfennigs dates only from 1551.
+  Fourteen start years are in `VALIDITY_FIXES` (lineage.ts), which the catalog now applies to every currency,
+  not only ISO codes. Eight stay in `data-starts.ts` with a dotted lead-in: the Milanese, Pisan and Florentine
+  lire, the Catalan lliura, the Brabant groot, the Wallachian leu, and the Pennsylvania and South Carolina
+  pounds. Not done: the other series starts in REPORT.md §4 (the West Indian pounds, the Portuguese colonial
+  reals, the Neapolitan ducat; X-RUM's 1400 against its comment's 1535), and Metz's Table A10 (heller or
+  pfennig), for a new task.
 
 ## Ideas (post-v1)
 

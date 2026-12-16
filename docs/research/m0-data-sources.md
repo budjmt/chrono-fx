@@ -1761,6 +1761,18 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
 - **Bermuda, Cuba and Monaco:** the World Bank's GDP deflator, rated C.
 - **Left out:** Danzig, the gold yuan, the Spanish real; the peso and Malayan dollar under Japanese occupation.
 
+- **Older currencies' start years (2026-12-16, R-091):** fourteen currencies whose `validFrom` was only the first year
+  of their series now start when they came into use (`VALIDITY_FIXES`, lineage.ts, with the quotations): Venice's
+  lira 953, the Navarrese penny 1134, the Genoese lira 1139, the Viennese pfund 1194, the livre tournois 1203, the
+  Valencian lliura 1247, the Castilian maravedí 1252, the Majorcan lliura 1300, the Cologne albus 1372, and the
+  pounds of Virginia 1645, Maryland 1659, New York 1672, New Jersey 1681 and North Carolina 1712. No rate changes:
+  the years before a series have no values. Eight keep their series start, drawn with a dotted lead-in
+  (`data-starts.ts`). Frankfurt's currency is now the pfennig Metz measures, not a gulden of account of 240 of them:
+  Frankfurt's 15th-century gulden of account was 24 schillings of 9 heller (Schneider 2010, p. 106 n. 26, citing
+  Bothe 1906), and the gulden of 60 kreuzer dates from the ordinance of 1551 (de.wikipedia, "Gulden"). Its values
+  are now a 240th of what they were; the pfennig starts about 1160, when Frankfurt became a royal mint (Schneider,
+  p. 103). Report: investigations/R-091-currency-start-years.
+
 ## Gaps to plan around (M2)
 
 1. **Dissolved states before ~1992:** SUR, YUM, CSK, DDM have no WB or BIS FX/CPI. Official Soviet/GDR rates are administrative and not market rates. Options: hand-curate the official rates (tier C), or treat these as unavailable with a clear message. _Proposed: curate SUR, YUM, CSK and DDM official rates as tier C; no CPI, so the inflation steps go through the successor where the user pins a later year._
