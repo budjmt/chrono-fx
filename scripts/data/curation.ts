@@ -976,6 +976,15 @@ export const FX_PEGS: {
 		cite: wiki('Bahamian pound', 'It was equivalent to the pound sterling')
 	},
 	{
+		id: 'X-EAF',
+		to: 'GBP',
+		ratio: 10,
+		years: [1920, 1920],
+		tier: 'B',
+		note: 'Derived from a fixed rate. One florin was two shillings sterling.',
+		cite: wiki('East African florin', 'The florin was equivalent to 2 shillings sterling.')
+	},
+	{
 		id: 'X-MMR',
 		to: 'INR',
 		ratio: 1,

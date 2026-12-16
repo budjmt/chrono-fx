@@ -626,6 +626,45 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'BUK', date: '1952', ratio: 1, article: 'Burmese rupee' }]
 	},
 	{
+		id: 'X-LVU',
+		name: 'Latvian ruble (1919–1922)',
+		aliases: ['rublis', 'rubļi', 'kapeika', 'Latvia'],
+		issuers: ['LV'],
+		region: 'europe',
+		years: [1919, 1922],
+		economy: 'LV',
+		cite: wiki('Latvian ruble', 'the Latvian ruble, in use from 1919 to 1922'),
+		units: {
+			units: [u(100, 'kapeika', 'kapeikas')],
+			quote: 'They were denominated in rubles (Latvian: rublis, plural: rubļi or rubłı) and kopecks'
+		},
+		successors: [
+			{
+				to: 'X-LVT',
+				date: '1922-08-03',
+				ratio: 50,
+				article: 'Latvian ruble',
+				note: 'The ruble remained in circulation alongside the lats for a time.'
+			}
+		]
+	},
+	{
+		id: 'X-EAF',
+		name: 'East African florin',
+		aliases: ['florin', 'Kenya', 'Uganda', 'Tanganyika', 'East Africa'],
+		issuers: ['KE', 'UG', 'TZ'],
+		region: 'africa',
+		years: [1920, 1920],
+		economy: 'KE',
+		economyProxy: true,
+		cite: wiki(
+			'East African florin',
+			'The Florin was the currency of the British colonies and protectorates of East Africa between 1920 and 1921.'
+		),
+		units: { units: [u(100, 'cent', 'cents')], quote: 'It was divided into 100 cents.' },
+		successors: [{ to: 'X-EAS', date: '1921', ratio: 0.5, article: 'East African florin' }]
+	},
+	{
 		id: 'X-LVT',
 		name: 'Latvian lats (1922–1940)',
 		aliases: ['lati', 'Latvia'],

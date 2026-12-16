@@ -191,6 +191,11 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	],
 	['Egyptian pound', 'Egypt and Turkey shared a common currency, the Ottoman piastre'],
 	['Seychellois rupee', 'were equal to their face value in Indian rupees'],
+	['East African florin', 'It replaced the East African rupee at par'],
+	[
+		'Bermudian pound',
+		'replacing the pound with the Bermudian dollar at a rate of $1 = 8s.4d. (i.e., $1 = 100d), equal to the US dollar'
+	],
 	[
 		'Burmese rupee',
 		'When Burma became a separate colony in 1937, a separate issue of paper money was made for use only in Burma'
@@ -2211,11 +2216,12 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Seychelles’ own notes date from 1914; the catalogue starts the rupee in 1903. Each converts by its own value, not through this link.'
 	}),
-	link('INR', 'X-EAS', '1921', 0.5, 'C', {
-		...WIKI('East African shilling', '2026-12-15'),
+	link('INR', 'X-EAF', '1920', 1, 'C', {
+		...WIKI('East African florin', '2026-12-15'),
 		informational: true,
-		note: 'The rupee gave way to the florin at two shillings, and the florin to the shilling, “replacing the short-lived East African florin at a rate of 2 shillings to 1 florin”: half a rupee to the shilling (derived). Each converts by its own value, not through this link.'
+		note: 'The florin “replaced the East African rupee at par”; the East African rupee, which is not in the catalogue, is taken as the Indian rupee there (an inference). Each converts by its own value, not through this link.'
 	}),
+	link('GBP', 'BMD', '1970', 100 / 240, 'B', WIKI('Bermudian pound', '2026-12-15')),
 	// Older currencies (older-currencies.ts), checked against the articles on 2026-12-04.
 	...OLDER.flatMap((o) =>
 		(o.successors ?? []).map((x) => ({
