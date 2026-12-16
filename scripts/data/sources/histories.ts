@@ -51,6 +51,7 @@ const ca = (cite: Citation): Excerpt => ({ cite, lang: 'ca' });
 const ro = (cite: Citation): Excerpt => ({ cite, lang: 'ro' });
 const nl = (cite: Citation): Excerpt => ({ cite, lang: 'nl' });
 const es = (cite: Citation): Excerpt => ({ cite, lang: 'es' });
+const zh = (cite: Citation): Excerpt => ({ cite, lang: 'zh' });
 
 /** The Leeward Islands' common dollar of 1800 on, and the date an island's pound became sterling. */
 const leeward = (sterling: string): Excerpt[] => [
@@ -1715,6 +1716,64 @@ export const HISTORIES: History[] = [
 					'Design-wise, Parthian coinage was based on Seleucid and Achaemenid satrapal coinage.'
 				)
 			}
+		]
+	},
+	{
+		id: 'X-CNT',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-tael-2022',
+					"The local tael took precedence over any central measure. Thus, the Canton tael weighed 37.5 grams (1.21 ozt), the Convention or Shanghai tael was 33.9 grams (1.09 ozt), and the Haiguan (海關; hǎiguān; 'customs') tael 37.8 grams (1.22 ozt). The conversion rates between various common taels were well known."
+				)
+			),
+			zh(
+				doc(
+					'zhwiki-feiliang',
+					'1933年3月正式颁布《废两改元令》，先从上海开始废两改元，最后又在4月提前在全国施行废两改元。'
+				)
+			),
+			zh(
+				doc(
+					'zhwiki-feiliang',
+					'本部为准备废两先从上海开始实施，特规定上海市面通用银两与银本位币一元，或旧有一元银币之合原定成色者，以规元七钱一分五厘合银币一元为一定之换算率，并自本年三月十日起施行。'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XWG',
+		excerpts: [
+			en(
+				wiki(
+					'Shekel',
+					'When used to pay labourers, recorded wages in the ancient world range widely. The Code of Hammurabi (circa 1800 BC) sets the value of unskilled labour at approximately ten shekels per year of work, confirmed in Israelite law by comparing Deut 15:18 with Exod 21:32. Later, records within the Achaemenid Empire (539–333 BC) give ranges from a minimum of two shekels per month for unskilled labour, to as high as seven to ten shekels per month in some records.'
+				)
+			),
+			en(
+				wiki(
+					'Ancient drachma',
+					'In the heyday of ancient Greece (the fifth and fourth centuries) the daily wage for a skilled worker or a hoplite was one drachma, and for a heliast (juror) half a drachma since 425 BC. Before the Peloponnesian War (beginning in 431), which caused significant inflation, a laborer might earn one-third of a drachma per day.'
+				)
+			),
+			en(
+				wiki(
+					'Denarius',
+					'By the late Roman Republic and early Roman Empire (c. 27 BC), a common soldier or unskilled laborer would be paid 1 denarius/day (with no tax deductions), around 300% inflation compared to the early period.'
+				)
+			),
+			en(
+				wiki(
+					'Denarius',
+					"In the New Testament, the gospels refer to the denarius as a day's wage for a common laborer (Matthew 20:2, John 12:5)."
+				)
+			),
+			en(
+				wiki(
+					'Statute of Labourers 1351',
+					'Item that carpenters masons and tilers and other workmen of houses shall not take by the day further work except in the manner as they were wont to do, that is to say, a master carpenter 3 d and other carpenters 2 d; a master mason 4 d and other masons 3 d and their servants 1½ d;'
+				)
+			)
 		]
 	}
 ];
