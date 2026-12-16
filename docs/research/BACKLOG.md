@@ -1054,10 +1054,17 @@ the Continental dollar ("not worth a Continental"), is not.
 - **2026-12-16, Claude Code** (commit `R-093: …`), at the user's request for a link to the US dollar: `X-USC` →
   `USD`, 4 August 1790, 100, B, shown but not converted through (Bullock, p. 138). Making `X-XSD` → `USD` convert,
   so that the Continental reaches dollars and US prices before 1792, was tried and backed out: the build then gives
-  the Spanish dollar a yearly rate of 1 for 1792–1821 in place of its silver, moves its weight in earlier years (by
-  5% in 1600) and changes the summaries of 221 currencies. **Open, for the user:** whether to convert through the Spanish dollar
-  before 1792 by another route (one that leaves its silver after 1792 alone). Until then, Continental currency
-  converts to dollars only "by weight of metal".
+  the Spanish dollar a yearly rate of 1 for 1792–1821 in place of its silver (its weight moving by up to 22%, in
+  the year 1815) and changes the summaries of 221 currencies.
+- **2026-12-16, Claude Code** (commit `R-093: …`), the user's option C: `X-XSD` → `USD` converts with a new flag,
+  `pricesForward`. A US dollar before 1792 is the Spanish dollar, and a currency with no price index of its own
+  (the Spanish dollar) takes the US dollar's prices on a walk into it (convert.ts `travel`, step `standIn`, at
+  least C). The link makes no yearly rates (build-history.ts), joins no families and is no successor in a fixed
+  year (lineage.ts), so the Spanish dollar keeps its silver after 1792 and the Mexican peso stays its heir. The
+  cards' rate line keeps to the US dollar's own years (coverage-series.ts); US, Dominican and Liberian prices now
+  reach back to 1720. 100 Continental dollars of 1779 are \$96.90 of 2020 (C). **Open:** where Clio Infra's US
+  prices before 1792 come from (Reinhart and Rogoff, from whom?) and in which money: they rise only 1.6 times
+  over 1775–79, so likely coin prices, which suits this use, but unchecked.
 
 <a id="r-094"></a>
 

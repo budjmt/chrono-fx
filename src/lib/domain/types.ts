@@ -363,6 +363,13 @@ export interface LineageLink {
 	 * data doesn't cover yet (Venezuela's redenominations in hyperinflation).
 	 */
 	informational?: true;
+	/**
+	 * Converts, but makes no yearly rates for `from` out of `to`'s (build-history.ts), and a `from`
+	 * with no price index of its own is valued with `to`'s prices on a path through it: the Spanish
+	 * dollar into the US dollar it defined, so money of the colonies reaches US prices before 1792
+	 * (R-093). `from` keeps its own value (its silver) in the years both were in use.
+	 */
+	pricesForward?: true;
 	/** Reflects the citation's authority (see scripts/data/lineage.ts). */
 	tier: Tier;
 	source: SourceId;
@@ -812,6 +819,11 @@ export type Step =
 			/** Years between `toYear` (or `fromYear`) and now, when too many for it to stand in for now. */
 			stale?: number;
 			proxy?: boolean;
+			/**
+			 * A currency with no price index of its own, valued here with this economy's prices on
+			 * its way into the currency it defined (LineageLink.pricesForward).
+			 */
+			standIn?: CurrencyId;
 			/** Neither side's economy: the reference one's prices stand in for them. */
 			reference?: boolean;
 			/** Years of the step whose prices are one city's or region's (History.places). */

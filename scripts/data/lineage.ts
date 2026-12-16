@@ -1345,6 +1345,8 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	link('X-XSD', 'MXP', '1822', 1, 'B', {
 		...WIKI('Spanish dollar', '2026-12-07'),
+		// Its heir: the US dollar it defined (below) carries prices back, not the coin forward.
+		primarySuccessor: true,
 		note: 'Mexico’s peso carried the Spanish dollar on at par: “Following independence in 1821, Mexican coinage of silver reales and gold escudos followed that of Spanish lines”.'
 	}),
 	link('X-JPR', 'JPY', '1871-06-27', 1, 'B', {
@@ -1554,9 +1556,12 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The yen’s rin took over the mon’s place, at rates set by each coin’s metal: “Official exchange for coins from 1871.6.27: 4 copper mon = 2 rin, 1 bronze mon = 1 rin (1 rin = 1/10 of a sen).” Before then the mon was officially 4,000 to the ryō (“4000 mon = 16 shu = 4 bu = 1 ryō”), but its market rate floated, so the app shows the mon without converting it.'
 	}),
+	// R-093: a US dollar before 1792 is the Spanish dollar it was defined by, valued with US
+	// prices; the coin keeps its silver after 1792 (LineageLink.pricesForward).
 	link('X-XSD', 'USD', '1792', 1, 'B', {
 		...WIKI('Coinage Act of 1792', '2026-12-07'),
-		informational: true,
+		primary: true,
+		pricesForward: true,
 		note: 'The US dollar was defined by it: the Act gave the dollar “the value of a Spanish milled dollar as the same is now current”. The Spanish dollar stayed in use, and legal tender in the United States until 1857.'
 	}),
 	// R-093: shown, not used to convert: 100 for 1 was what holders got in 1790 for bills that had

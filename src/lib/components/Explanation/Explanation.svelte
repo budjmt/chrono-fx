@@ -327,6 +327,13 @@
 								{economyName(step.economy)} stands in for the whole currency union here.
 							</p>
 						{/if}
+						{#if step.standIn}
+							<p class="note">
+								<CurrencyText text={dc(step.standIn)} /> has no price index of its own. The years before
+								the currency it defined took over are priced with {economyName(step.economy)}’s
+								prices.
+							</p>
+						{/if}
 					{:else if step.operation === 'redenominate'}
 						<p>
 							{#if step.link.from === step.from}<GlossaryLink

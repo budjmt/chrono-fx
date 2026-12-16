@@ -1739,6 +1739,9 @@ in `scripts/data/sources/phillips.ts`, filed under the US, valued in silver thro
   the silver hub with no joining (`reach` 0). Tiers C, and D for 1775–76 and 1781.
 - **Checked against** the Philadelphia merchants' books (Phillips, p. 218): the scale lags the market by a month
   or two at the end of 1780 (December: 75 against 100).
+- **To today** (2026-12-16): through the Spanish dollar into the US dollar (`pricesForward`), with US prices
+  (Clio Infra, C) from the year of the amount: 100 of 1779 are \$96.90 of 2020. The US index before 1792 is
+  unchecked for its source and money.
 - **Open** (R-093): the new-tenor notes of 1780; monthly values; pictures.
 
 ### The Confederate States dollar, 1861–1865 (2026-12-15, R-092)

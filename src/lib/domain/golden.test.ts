@@ -967,6 +967,22 @@ describe('golden: data backlog (2026-11-30)', () => {
 		});
 	});
 
+	it('carries Continental dollars to today through the Spanish dollar and US prices (R-093)', () => {
+		// 100 of 1779 are 100 / 21.875 Spanish dollars, which are the US dollar's start; US prices
+		// (Clio Infra, C) carry them on. The Spanish dollar has none of its own: US prices stand in.
+		const r = run(100, 'X-USC', 1779, 'USD', 2020, 'cti');
+		const cpi = history.cpi.US!;
+		const p = (y: number) => cpi.values[y - cpi.start]!;
+		near(amount(r), (100 / 21.875) * (p(2020) / p(1779)), 1e-3);
+		expect(r.ok && r.tier).toBe('C');
+		const inflate = r.ok ? r.steps.find((s) => s.operation === 'inflate') : undefined;
+		expect(inflate).toMatchObject({ economy: 'US', standIn: 'X-XSD', fromYear: 1779 });
+		// Back the other way too, by the target's own route.
+		expect(run(100, 'USD', 2020, 'X-USC', 1779, 'itc').ok).toBe(true);
+		// Before US prices (1720), no route to today.
+		expect(run(100, 'X-XSD', 1700, 'USD', 2020, 'cti').ok).toBe(false);
+	});
+
 	it('values the Confederate dollar by its price of gold, in greenbacks (R-092)', () => {
 		// Schwab (1901), p. 167: 1863's months average 9.008 Confederate dollars for a gold dollar;
 		// at $20.671834 an ounce and the year's gold in greenbacks, 6.12 to the paper dollar.
@@ -1114,7 +1130,9 @@ describe('golden: gold and silver by the troy ounce (M5)', () => {
 
 	it('leaves out the years no source covers rather than guess', () => {
 		expect(run(1, 'XAU', 1933, 'USD', 1933, 'cti').ok).toBe(false); // the price was moved
-		expect(run(1, 'XAG', 1780, 'USD', 1780, 'cti').ok).toBe(false); // no source yet
+		// Before 1792 the US dollar is the Spanish dollar it was defined by: its silver, not a
+		// market price of silver in dollars (R-093).
+		near(amount(run(1, 'XAG', 1780, 'USD', 1780, 'cti')), 31.1034768 / 24.443, 1e-4);
 		// Sterling inconvertible, 1797–1820: gold's paper price since R-066.
 		expect(run(1, 'XAU', 1810, 'GBP', 1810, 'cti').ok).toBe(true);
 	});
@@ -2592,7 +2610,7 @@ describe('golden: silver 1912–1959 and gold:silver before 1837 (M5)', () => {
 		// While sterling was paper (1797–1820), from gold's paper price (R-066); none before the
 		// pound's dollar rate (1789).
 		near(amount(run(1, 'XAU', 1810, 'XAG', 1810, 'cti')), 15.77, 1e-4);
-		expect(run(1, 'XAG', 1780, 'USD', 1780, 'cti').ok).toBe(false);
+		expect(history.fx.XAG!.values[1780 - history.fx.XAG!.start] ?? null).toBeNull();
 	});
 });
 
@@ -3169,15 +3187,34 @@ describe('golden: older money’s lineage (M5)', () => {
 
 	it('shows, but never converts through, the looser ties', () => {
 		for (const [from, to] of [
-			['X-XSD', 'USD'],
 			['X-XRD', 'X-XRS'],
 			['X-XAR', 'X-XRD'],
 			['X-XFD', 'X-XEP']
 		])
 			expect(link(from!, to!), `${from} → ${to}`).toMatchObject({ informational: true });
+	});
+
+	it('makes the US dollar before 1792 the Spanish dollar, priced in US prices, nothing more (R-093)', () => {
+		expect(link('X-XSD', 'USD')).toMatchObject({ ratio: 1, primary: true, pricesForward: true });
 		// The Spanish dollar keeps its silver after 1792: no yearly dollar rate from the link.
 		expect(history.fx['X-XSD']!.values).toEqual([]);
-		expect(run(1, 'USD', 1750, 'GBP', 1750, 'cti').ok).toBe(false);
+		const grams = (y: number) => amount(run(1, 'X-XSD', y, 'XAG', y, 'cti')) * 31.1034768;
+		near(grams(1800), 24.443, 1e-3);
+		near(grams(1815), 24.443, 1e-3);
+		// A US dollar of 1750 is a Spanish dollar: the same in pounds.
+		near(
+			amount(run(1, 'USD', 1750, 'GBP', 1750, 'cti')),
+			amount(run(1, 'X-XSD', 1750, 'GBP', 1750, 'cti')),
+			1e-9
+		);
+		// After it ended, its heir is the Mexican peso (about 2 to the dollar in 1900), not the US
+		// dollar at par.
+		near(
+			amount(run(1, 'X-XSD', 1900, 'USD', 1900, 'cti')),
+			amount(run(1, 'MXP', 1900, 'USD', 1900, 'cti')),
+			1e-9
+		);
+		expect(amount(run(1, 'X-XSD', 1900, 'USD', 1900, 'cti'))).toBeLessThan(0.6);
 	});
 });
 

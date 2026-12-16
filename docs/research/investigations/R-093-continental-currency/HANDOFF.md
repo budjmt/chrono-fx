@@ -35,15 +35,19 @@ for coin, not the Continental bills.
 At the user's request: `X-USC` → `USD` on 4 August 1790 at 100, B, `informational` (lineage.ts), pinned in the
 golden test. A converting `X-XSD` → `USD` (1792, par) was tried, so that "convert then inflate" could reach US
 prices before 1792, and backed out: it gave the Spanish dollar yearly rates of 1 to the dollar for 1792–1821 in
-place of its silver, moved its weight before 1792 (5% in 1600), and changed the summaries of 221 currencies (rate
+place of its silver (its weight moved by more than 5% in 11 of those years, by 22% in 1815), and changed the summaries of 221 currencies (rate
 coverage before 1792 for every currency that reaches the dollar). Five tests caught it. The diff is not kept; it
 was three lines (the link's `informational` dropped, `primary` on it, `primarySuccessor` on `X-XSD` → `MXP`).
 
+Then, at the user's choice (option C), the link converts with `pricesForward`: a US dollar before 1792 is the
+Spanish dollar, valued with US prices on the way into the dollar (the inflate step's `standIn`), with no yearly
+rates, no family and no fixed-year successor, so the Spanish dollar keeps its silver after 1792. Golden tests pin
+\$96.90 of 2020 for 100 Continental dollars of 1779 and 24.443 g for the Spanish dollar of 1800 and 1815.
+
 ## Still open
 
-0. A route from Continental currency to dollars and US prices before 1792 that leaves the Spanish dollar's silver
-   alone: for the user to decide whether it is wanted, then an engine change (resolve a currency not yet in use to
-   a predecessor without generating yearly rates from the link).
+0. The US price index before 1792 (Clio Infra, from Reinhart and Rogoff): its underlying source and its money.
+   It rises 1.6 times over 1775–79, so it is probably in coin, which this route assumes.
 
 1. The new-tenor notes of 1780, which circulated to 1790 (Bullock, pp. 137–138).
 2. Monthly values for a high-inflation episode: the CSV holds Pennsylvania's months.

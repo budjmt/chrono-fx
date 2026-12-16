@@ -1872,9 +1872,10 @@ async function main() {
 	for (const l of LINEAGE) {
 		const from = byId.get(l.from);
 		const to = fxPoints.get(l.to);
-		// A link shown but not converted through (the Spanish dollar to the US dollar, which it
-		// outlived) makes no denomination of the one money in the other.
-		if (l.informational) continue;
+		// A link shown but not converted through makes no denomination of the one money in the
+		// other; nor does one that carries prices only (the Spanish dollar to the US dollar, which
+		// it outlived: it keeps its silver, R-093).
+		if (l.informational || l.pricesForward) continue;
 		if (!from || !to || leftOut(from.issuers[0] ?? '', linkYear(l))) continue;
 		// The new money's first rate is for the months after these two had collapsed and ended. The
 		// Polish złoty's link is the prices' 100:3, but its notes went at 100:1 (R-024).

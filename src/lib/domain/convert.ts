@@ -111,6 +111,8 @@ interface Segment {
 	currency: CurrencyId;
 	economy: EconomyId;
 	proxy: boolean;
+	/** Valued with another's prices (LineageLink.pricesForward). */
+	standIn?: CurrencyId;
 	from: Period;
 	to: Period;
 	/** Unit changes at the end of this segment. */
@@ -145,24 +147,31 @@ function travel(
 	let cur = start;
 	const end: Period = to === 'now' ? { year: y2 } : to;
 	let y: Period = from === 'now' ? { year: y1 } : from;
+	let arrived: LineageLink | undefined;
 	for (let guard = 0; guard < 50; guard++) {
 		const c = lineage.currency(cur);
 		if (!c) return { ok: false, reason: 'unknown-currency', currency: cur };
-		if (!c.economy)
+		const done = lineage.inUse(cur, to);
+		const link = done ? undefined : lineage.next(cur, direction, prefer, true);
+		// No prices of its own, on its way into (or back from) the currency it defined: that one's
+		// (the Spanish dollar with US prices, R-093).
+		const via = [link, arrived].find((l) => l?.pricesForward && l.from === cur);
+		const economy = c.economy ?? (via ? lineage.currency(via.to)?.economy : undefined);
+		if (!economy)
 			return { ok: false, reason: 'no-price-index', economy: cur, from: y1, to: y2, missing: [] };
 		const seg: Segment = {
 			currency: cur,
-			economy: c.economy,
+			economy,
 			proxy: !!c.economyProxy,
+			...(c.economy ? {} : { standIn: cur }),
 			from: y,
 			to: end,
 			links: []
 		};
-		if (lineage.inUse(cur, to)) {
+		if (done) {
 			segments.push(seg);
 			break;
 		}
-		const link = lineage.next(cur, direction, prefer);
 		if (!link) return { ok: false, reason: 'not-in-use', currency: start, ...at(to, ctx) };
 		const year = Math.min(hi, Math.max(lo, linkYear(link)));
 		seg.to = { year };
@@ -170,6 +179,7 @@ function travel(
 		segments.push(seg);
 		cur = direction === 'forward' ? link.to : link.from;
 		y = { year };
+		arrived = link;
 	}
 
 	// 2. Merge neighbouring segments in the same economy (ARL→ARP→ARA→ARS is all Argentina).
@@ -179,6 +189,7 @@ function travel(
 		if (last && last.economy === s.economy) {
 			last.to = s.to;
 			last.links.push(...s.links);
+			last.standIn ??= s.standIn;
 		} else merged.push({ ...s, links: [...s.links] });
 	}
 
@@ -231,9 +242,10 @@ function travel(
 				basis: r.basis,
 				...(latest ? { latest } : {}),
 				...(s.proxy ? { proxy: true } : {}),
+				...(s.standIn ? { standIn: s.standIn } : {}),
 				...(stale ? { stale } : {}),
 				...placesIn(history, s.economy, a.year, b.year),
-				tier: stale ? 'D' : s.proxy ? worstTier([r.tier, 'C']) : r.tier
+				tier: stale ? 'D' : s.proxy || s.standIn ? worstTier([r.tier, 'C']) : r.tier
 			});
 		}
 		for (const { link, direction: d } of s.links) steps.push(redenominate(link, d));

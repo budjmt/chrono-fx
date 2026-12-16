@@ -117,10 +117,20 @@ export class Lineage {
 	 * The link to follow from `id` in a direction. Several candidates (EUR's predecessors, or
 	 * Czechoslovakia's successors) are disambiguated by `prefer` (the other side's own lineage,
 	 * D9), then by the `primarySuccessor` flag going forward, the `primary` flag going back. Returns
-	 * undefined when the choice is ambiguous.
+	 * undefined when the choice is ambiguous. Going forward, a link that carries prices only
+	 * (LineageLink.pricesForward) is a candidate only for a walk through prices (`prices`): a
+	 * Spanish dollar of 1850 is not a US dollar, though one of 1779 reaches US prices.
 	 */
-	next(id: CurrencyId, direction: 'forward' | 'back', prefer?: ReadonlySet<CurrencyId>) {
-		const links = direction === 'forward' ? this.successors(id) : this.predecessors(id);
+	next(
+		id: CurrencyId,
+		direction: 'forward' | 'back',
+		prefer?: ReadonlySet<CurrencyId>,
+		prices = false
+	) {
+		const links =
+			direction === 'forward'
+				? this.successors(id).filter((l) => prices || !l.pricesForward)
+				: this.predecessors(id);
 		const end = (l: LineageLink) => (direction === 'forward' ? l.to : l.from);
 		if (links.length <= 1) return links[0];
 		if (prefer) {
@@ -189,6 +199,9 @@ export class Lineage {
 				const cur = stack.pop()!;
 				const links = direction === 'forward' ? this.successors(cur) : this.predecessors(cur);
 				for (const l of links) {
+					// The two dollars share prices, not a family (D9 would send the Spanish dollar's
+					// heirs into the US dollar).
+					if (l.pricesForward) continue;
 					const n = direction === 'forward' ? l.to : l.from;
 					if (!out.has(n)) {
 						out.add(n);
