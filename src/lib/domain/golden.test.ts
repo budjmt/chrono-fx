@@ -2208,6 +2208,10 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XSN', 500, 'XAG', 500, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('holds the Lithuanian auksinas at par with the papiermark (R-024)', () => {
+		near(amount(run(1, 'X-LTA', 1920, 'X-DEP', 1920, 'cti')), 1, 1e-6);
+	});
+
 	it('values the Tunisian rial by its silver standard of 1855 (R-024)', () => {
 		near(amount(run(1, 'X-TNR', 1870, 'XAG', 1870, 'cti')), 2.7873 / 31.1034768, 1e-5);
 		expect(run(1, 'X-TNR', 1870, 'XAG', 1870, 'cti')).toMatchObject({ tier: 'B' });

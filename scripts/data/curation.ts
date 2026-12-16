@@ -976,6 +976,15 @@ export const FX_PEGS: {
 		cite: wiki('Bahamian pound', 'It was equivalent to the pound sterling')
 	},
 	{
+		id: 'X-LTA',
+		to: 'X-DEP',
+		ratio: 1,
+		years: [1919, 1922],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The auksinas was the German ostmark, at par with the papiermark.',
+		cite: wiki('Lithuanian auksinas', 'The exchange rate was set 1:1 with German Papiermark')
+	},
+	{
 		id: 'X-TNR',
 		to: 'X-FRR',
 		ratio: 1 / 0.6,

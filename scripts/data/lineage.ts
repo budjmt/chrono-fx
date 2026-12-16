@@ -2265,6 +2265,21 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Wikipedia gives 11 rupees to the dinar. The dinar was at par with sterling and the rupee at £1 = ₹13.33, which would make it 13⅓ (derived), so the 11 is doubtful. Each converts by its own value, not through this link.'
 	}),
+	link('X-LTA', 'X-LTS', '1922-10-02', 175, 'B', {
+		...OFFICIAL(
+			'X-LTA → X-LTS',
+			doc('ltwiki-litas', 'Ostmarkių keitimo kursas spalio pradžioje buvo 1 litas = 175 ostmarkės')
+		),
+		note: 'The litas replaced the auksinas (the ostmark) from 2 October 1922 at 175 to the litas; by the end of December the rate was 850.'
+	}),
+	link('X-FRR', 'DJF', '1949-03-20', 1, 'C', {
+		...OFFICIAL(
+			'X-FRR → DJF',
+			doc('liganda-dj', 'The Djiboutian Franc was on par with the French Franc')
+		),
+		informational: true,
+		note: 'Djibouti’s franc, at par with the French franc from 1909, was pegged to the US dollar in March 1949 at France’s own rate (214.392). Each converts by its own value, not through this link.'
+	}),
 	link('INR', 'PKR', '1948', 1, 'B', {
 		...WIKI('Pakistani rupee', '2026-12-15'),
 		informational: true,

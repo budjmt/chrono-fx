@@ -1669,6 +1669,12 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Djiboutian and Comorian francs.
   The Tunisian rial now has values for 1855–1886 from its 1855 standard (2.7873 g of silver, B), joining the 60-centime
   peg of 1887.
+  Then the Lithuanian auksinas (`X-LTA`, the ostmark, 1919–1922; at par with the papiermark, B), linked to the litas at
+  175 (2 October 1922, Lithuanian Wikipedia; 850 by the end of December), and a display-only link from the French
+  franc to the Djiboutian franc (March 1949, at par; Liganda). The MPRA paper of 2017 says Djibouti was detached from
+  the CFA franc zone, but Liganda says it "did not take over the CFA Franc"; the 214.392 to the dollar matches France's
+  own rate, so at par with the French franc is kept. Still open: the Romanian leu of 1867, the balboa of 1904 and the
+  Comorian franc.
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the

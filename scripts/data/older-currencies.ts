@@ -626,6 +626,23 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'BUK', date: '1952', ratio: 1, article: 'Burmese rupee' }]
 	},
 	{
+		id: 'X-LTA',
+		name: 'Lithuanian auksinas (ostmark)',
+		aliases: ['auksinas', 'auksinai', 'ostmark', 'skatikas', 'Lithuania', 'Ober Ost'],
+		issuers: ['LT'],
+		region: 'europe',
+		years: [1919, 1922],
+		economy: 'LT',
+		cite: wiki(
+			'Lithuanian auksinas',
+			'On February 26, 1919, Lithuania officially renamed ostmark as auksinas and pfennig as skatikas'
+		),
+		units: {
+			units: [u(100, 'skatikas', 'skatikai')],
+			quote: 'Lithuania officially renamed ostmark as auksinas and pfennig as skatikas'
+		}
+	},
+	{
 		id: 'X-MUD',
 		name: 'Mauritian dollar',
 		aliases: ['anchor dollar', 'piastre', 'Mauritius', 'Île de France'],
