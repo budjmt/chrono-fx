@@ -367,7 +367,7 @@ export function lineageTimeline(
 		}
 		// A currency coming into use on its own: level with the date, as there are no branches.
 		const at = e.kind === 'start' ? 'from' : 'to';
-		// One whose data only begins here was in use before: a dotted lead-in, not a start.
+		// One whose data only begins here was in use before: a dashed lead-in, not a start.
 		for (const c of e.to) if (!laneOf.has(c)) take(c, nearest(), at, !!e.fromData);
 
 		const points: LineagePoint[] = [];

@@ -12,6 +12,7 @@
 		type LineageEvent,
 		type LineagePoint,
 		type LineageRow,
+		type LineageSegment,
 		type LineageSpan,
 		type RowPoint
 	} from '#lib/domain/lineage-tree.js';
@@ -26,8 +27,9 @@
 	/**
 	 * Every currency's lineage on one timeline, oldest at the top, roughly to scale: a time axis on
 	 * the left, with each event's date, broken where a long span is cut short. Each currency has a
-	 * line in a colour of its own, from a point where it starts to one where it ends; a dotted end
-	 * means it is still in use, or its first year isn't known. Where one currency ends and its
+	 * line in a colour of its own, from a point where it starts to one where it ends. A dashed end
+	 * means it went on: into the present, or back before the year its data begins; a dotted one
+	 * that what came after isn't known. Where one currency ends and its
 	 * successor takes over its line, the point is the successor's colour; on a narrow screen it is
 	 * cut in two, the old currency's half above the new one's. A split fans out in the colours of
 	 * the new currencies; a merge gathers in the colour of the one they became.
@@ -181,7 +183,7 @@
 			return reach ? Math.min(2.6 * rem, Math.max(1.1 * rem, reach * lane * 0.3)) : 1.1 * rem;
 		})
 	);
-	/** How far a dotted end runs. */
+	/** How far a dashed lead-in or a dotted end runs. */
 	const stub = $derived(0.8 * rem);
 
 	/**
@@ -206,7 +208,8 @@
 		const heights = groups.map(
 			(g) => top + Math.max(...g.map((r) => drops[r] ?? 0)) + 0.8 * rem + (g.length - 1) * labelStep
 		);
-		let at = 0.4 * rem;
+		// Room above the first date for a lead-in.
+		let at = 2.5 * rem;
 		groups.forEach((g, i) => {
 			if (i) {
 				const before = heights[i - 1]!;
@@ -246,6 +249,29 @@
 	const bottom = $derived(layout.height - stub);
 	/** The dashed tail of a line still in use: long enough to read as dashes. */
 	const tail = $derived(2.5 * rem);
+	/**
+	 * How far each dashed lead-in runs up: as far as the tail at the foot, but short of where an
+	 * earlier line in its lane ends.
+	 */
+	const leadIns = $derived.by(() => {
+		// A local index, rebuilt with the timeline: not state.
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
+		const ends = new Map<number, number[]>();
+		for (const s of timeline.segments)
+			if (!s.present)
+				(ends.get(s.lane) ?? ends.set(s.lane, []).get(s.lane)!).push(
+					y(s.end) + (s.after ? stub : 0)
+				);
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
+		const out = new Map<LineageSegment, number>();
+		for (const s of timeline.segments) {
+			if (!s.before) continue;
+			const from = y(s.start);
+			const above = Math.max(0, ...(ends.get(s.lane) ?? []).filter((e) => e < from));
+			out.set(s, Math.max(stub, Math.min(tail, from - above - 0.5 * rem)));
+		}
+		return out;
+	});
 	const height = $derived(bottom + tail);
 
 	/** The gap above a handover's point. */
@@ -739,7 +765,7 @@
 		return keep;
 	});
 	const shownSegments = $derived(
-		timeline.segments.filter((s) => within(y(s.start) - stub, s.present ? height : y(s.end) + stub))
+		timeline.segments.filter((s) => within(y(s.start) - tail, s.present ? height : y(s.end) + stub))
 	);
 	const shownBranches = $derived(
 		timeline.rows.flatMap((row, r) =>
@@ -961,12 +987,14 @@
 										/>
 									{/if}
 									{#if s.before}
+										<!-- In use before its data begins: dashed, as a line goes on into the present,
+										     from the point up, so that a dash meets it. -->
 										<line
-											class="dotted"
+											class="dashed"
 											x1={x(s.lane)}
 											x2={x(s.lane)}
-											y1={y(s.start) - stub - short}
-											y2={y(s.start) - (s.start.row === s.end.row ? short : 0)}
+											y1={y(s.start) - (s.start.row === s.end.row ? short : 0)}
+											y2={y(s.start) - leadIns.get(s)! - short}
 											style:stroke={c}
 										/>
 									{/if}
@@ -1405,7 +1433,7 @@
 		stroke-dasharray: 0.5 5;
 		stroke-width: 3;
 	}
-	/* Into the present, past the timeline's last changeover. */
+	/* Into the present, past the timeline's last changeover; and back before a series' data begins. */
 	.dashed {
 		stroke-dasharray: 5 4;
 	}
