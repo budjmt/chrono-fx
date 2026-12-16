@@ -1202,6 +1202,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20261101222256id_/https://en.wikipedia.org/wiki/Chahamanas_of_Shakambhari',
 		html: true
 	},
+	'frwiki-assignat': {
+		citation: 'Wikipedia (Français), « Assignat » (Internet Archive copy, 2026-09-30)',
+		url: 'https://fr.wikipedia.org/wiki/Assignat',
+		text: 'https://web.archive.org/web/20260930052630id_/https://fr.wikipedia.org/wiki/Assignat',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',

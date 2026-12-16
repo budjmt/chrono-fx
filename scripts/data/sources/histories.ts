@@ -6058,6 +6058,12 @@ export const HISTORIES: History[] = [
 					'It was to employ 600 millions for the exchange of Assignats, 600 millions for current expenditures, and 1200 millions for future exigencies.',
 					'The issue of Mandats, or, more properly, of Promesses de Mandats, did not begin until April and was not completed until September.'
 				])
+			),
+			fr(
+				doc(
+					'frwiki-assignat',
+					'Le 28 ventôse an IV (18 mars 1796), l’assignat est définitivement remplacé par un nouveau système, la promesse de mandat territorial venant compléter celui de la « Rescription de l’emprunt forcé » et imprimée en plusieurs couleurs (et parfois en bichromie) afin d’éviter la contrefaçon. L’échange se fait sur la base de 30 francs assignat contre 1 franc en promesse de mandat, au lieu de 300 contre 1, sa valeur réelle, ce qui condamne le nouveau titre dès son émission. Appelé par la suite « Mandat territorial », il connut plus ou moins la même histoire que l’assignat, se dépréciant encore plus rapidement. Le 16 pluviôse an V (4 février 1797), le mandat territorial est retiré de la circulation.'
+				)
 			)
 		]
 	},
