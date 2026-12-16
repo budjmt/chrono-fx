@@ -1984,6 +1984,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   livre it was modelled on is not in the catalogue), and the Ottoman lira to the Serbian dinar (1868) and Bulgarian
   lev (1880) as regional successors (D; Serbia reckoned in the Turkish kuruş; ratios from the app's 1875 and 1890
   values). A rate from the groš to the dinar, or from Ottoman money to the lev, would replace them.
+  The Ottoman kuruş to the Wallachian leu (1774, D, regional; the app's values give about 1¼ kuruş to the leu). The
+  Netherlands Indies guilder has no predecessor link: English Wikipedia makes it the VOC's unit of account from 1602,
+  so the question is the catalogue's start (1817), not a changeover.
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced

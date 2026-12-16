@@ -2055,6 +2055,17 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Bulgaria’s first currency of its own; before it the principality, Ottoman until 1878, used Ottoman and other foreign money. The lev “was introduced as Bulgaria’s currency in 1881 with a value equal to the French franc”. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two currencies’ values in the app’s data for 1890, the lev’s first (derived).'
 	}),
+	link('X-OTK', 'X-ROW', '1774', 1.2434, 'D', {
+		...OFFICIAL(
+			'X-OTK → X-ROW',
+			doc(
+				'rowiki-leu',
+				'Pe teritoriul românesc pătrund foarte multe monede, de-a lungul secolelor circulând: taleri turcești'
+			)
+		),
+		informational: true,
+		note: 'Wallachia, under Ottoman suzerainty, used Ottoman and other foreign coin (“taleri turcești”, Romanian Wikipedia); its leu of account, of 40 para like the kuruş, is the catalogue’s next unit for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two units’ values in the app’s data for 1774 (derived), about 1¼ kuruş to the leu.'
+	}),
 	// R-024 (2026-12-16): regional successors for currencies that end with no named heir.
 	link('X-EGB', 'X-EGD', '-0322', 2.3407, 'D', {
 		...WIKI('Ptolemaic coinage', '2026-12-16'),
