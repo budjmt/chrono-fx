@@ -644,6 +644,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MLC': ['ML', 'NE'], // the Mali and Songhay empires, the Niger Bend
 	'X-NGC': ['NG', 'BJ', 'TG', 'GH'], // the Guinea coast (R-024, Hogendorn and Johnson)
 	'X-CNB': ['CN'], // Yunnan's cowries (R-024, Peng)
+	'X-INW': ['IN', 'BD'], // Bengal and Orissa's cowries (R-089)
+	'X-IEB': ['IE', 'GB'], // early Irish cattle money, Ireland and Northern Ireland (R-089)
 	'X-HUD': ['HU', 'SK', 'RO', 'HR'], // the kingdom of Hungary
 	'X-IRT': ['IR'], // Safavid, Afsharid, Zand and Qajar Iran
 	'X-EGB': ['EG'], // pharaonic Egypt

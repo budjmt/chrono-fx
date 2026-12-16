@@ -2190,6 +2190,23 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XSN', 500, 'XAG', 500, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('values Bengal’s cowries through the rupee: 2,400 to Muhammad Shah’s rupee in 1740 (R-089)', () => {
+		const r = run(2400, 'X-INW', 1740, 'XAG', 1740, 'cti');
+		expect(r.ok).toBe(true);
+		near(amount(r), (170 * 0.06479891) / 31.1034768, 1e-6);
+		expect(r).toMatchObject({ tier: 'C' });
+	});
+
+	it('values the Irish milch cow at an ounce of 432 grains troy, then ¾ ounce in 1106 (R-089)', () => {
+		near(amount(run(1, 'X-IEB', 700, 'XAG', 700, 'cti')), (432 * 0.06479891) / 31.1034768, 1e-5);
+		near(
+			amount(run(1, 'X-IEB', 1106, 'XAG', 1106, 'cti')),
+			(0.75 * 432 * 0.06479891) / 31.1034768,
+			1e-5
+		);
+		expect(run(1, 'X-IEB', 1200, 'XAG', 1200, 'cti').ok).toBe(false);
+	});
+
 	it('values the Yunnan cowrie in silver from Peng: 80 to a string of 0.12 ounce at the start of Yuan (R-024)', () => {
 		const r = run(80, 'X-CNB', 1275, 'XAG', 1275, 'cti');
 		expect(r.ok).toBe(true);

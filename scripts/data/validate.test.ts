@@ -85,13 +85,14 @@ describe('checkContinuity', () => {
 		// lira from 1200, the grivna of silver 1001–1399, the Fatimid dinar 910–1171 and the mithqal
 		// from 1171: only without the penny, the hyperpyron, cash, the grivna and the dinar is there a
 		// gap, and the mithqal (R-024) closes it from 1171. Gujarat's dramma (940–1299) and Delhi's
-		// billon (1100–1210) would close it too, so they are left out as well.
+		// billon (1100–1210) would close it too, and the Irish milch cow (600–1106, R-089), so they are
+		// left out as well.
 		expect(checkContinuity(without('X-XEP'), history)).toEqual([]);
 		expect(checkContinuity(without('X-XEP', 'X-XBH'), history)).toEqual([]);
 		expect(checkContinuity(without('X-XEP', 'X-XBH', 'X-CNW'), history)).toEqual([]);
 		expect(
 			checkContinuity(
-				without('X-XEP', 'X-XBH', 'X-CNW', 'X-RUG', 'X-EGF', 'X-IND', 'X-INC'),
+				without('X-XEP', 'X-XBH', 'X-CNW', 'X-RUG', 'X-EGF', 'X-IND', 'X-INC', 'X-IEB'),
 				history
 			)
 		).toEqual(['continuity: no currency converts to today in 1093–1170']);

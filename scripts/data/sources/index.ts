@@ -3073,6 +3073,82 @@ export const SOURCES: Record<string, Source> = {
 		}
 	},
 
+	'kelly-1997': {
+		id: 'kelly-1997',
+		name: 'Kelly, Early Irish Farming (1997): the milch cow, sét, scruple and cumal of the law texts',
+		url: 'https://archive.org/details/earlyirishfarmin0000kell',
+		license: 'Copyright; figures cited as facts, with a short quote',
+		ref: {
+			type: 'book',
+			author: 'Kelly, F.',
+			date: '1997',
+			title:
+				'Early Irish Farming: A Study Based Mainly on the Law-Texts of the 7th and 8th Centuries AD',
+			detail: 'Dublin Institute for Advanced Studies, pp. 58, 587–593',
+			publisher: 'Dublin Institute for Advanced Studies',
+			url: 'https://archive.org/details/earlyirishfarmin0000kell'
+		}
+	},
+	'celt-au': {
+		id: 'celt-au',
+		name: 'The Annals of Ulster, 1106: a cow, or three-quarters of an ounce of silver (CELT)',
+		url: 'https://celt.ucc.ie/published/T100001A.html',
+		license:
+			'Copyright translation (Dublin Institute for Advanced Studies); cited with a short quote',
+		ref: {
+			type: 'book',
+			author: 'Mac Airt, S. and Mac Niocaill, G. (eds and trans.)',
+			date: '1983',
+			title: 'The Annals of Ulster (to A.D. 1131)',
+			detail: 's.a. 1106 §4',
+			publisher: 'Dublin Institute for Advanced Studies',
+			url: 'https://celt.ucc.ie/published/T100001A.html'
+		}
+	},
+	'bowrey-1905': {
+		id: 'bowrey-1905',
+		name: 'Bowrey, A Geographical Account of Countries Round the Bay of Bengal, 1669 to 1679 (Temple’s edition, 1905): cowries to the rupee',
+		url: 'https://archive.org/details/ageographicalac00bowrgoog',
+		license: 'Public domain (written 1669–1679; edition published 1905)',
+		ref: {
+			type: 'book',
+			author: 'Bowrey, T.',
+			date: '1905',
+			title: 'A Geographical Account of Countries Round the Bay of Bengal, 1669 to 1679',
+			detail: 'ed. R. C. Temple, Hakluyt Society, 2nd ser. 12, pp. 200, 218–219',
+			url: 'https://archive.org/details/ageographicalac00bowrgoog'
+		}
+	},
+	'milburn-1813': {
+		id: 'milburn-1813',
+		name: 'Milburn, Oriental Commerce (1813): Calcutta’s cowries',
+		url: 'https://archive.org/details/in.ernet.dli.2015.181635',
+		license: 'Public domain (published 1813)',
+		ref: {
+			type: 'book',
+			author: 'Milburn, W.',
+			date: '1813',
+			title: 'Oriental Commerce',
+			detail: 'vol. 2, p. 108',
+			publisher: 'Black, Parry & Co.',
+			url: 'https://archive.org/details/in.ernet.dli.2015.181635'
+		}
+	},
+	'prinsep-1858': {
+		id: 'prinsep-1858',
+		name: 'Prinsep, Useful Tables (Thomas’s edition, 1858): Elliot’s cowries to the rupee, 1740–c. 1845',
+		url: 'https://archive.org/details/essaysonindiana02pringoog',
+		license: 'Public domain (published 1858)',
+		ref: {
+			type: 'book',
+			author: 'Prinsep, J.',
+			date: '1858',
+			title: 'Essays on Indian Antiquities, vol. 2: Useful Tables',
+			detail: 'ed. E. Thomas, p. 94, extracts from H. M. Elliot’s Supplemental Glossary (1845)',
+			publisher: 'John Murray',
+			url: 'https://archive.org/details/essaysonindiana02pringoog'
+		}
+	},
 	'gibb-1929': {
 		id: 'gibb-1929',
 		name: 'Ibn Battuta, Travels in Asia and Africa 1325–1354 (Gibb’s translation, 1929)',

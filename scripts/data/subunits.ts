@@ -5,7 +5,7 @@
  * the catalog's (PRE_DECIMAL in overrides.ts).
  */
 import type { Currency, CurrencySubunit, Details } from '../../src/lib/domain/types.js';
-import { factbook, wiki, type Citation } from './cite.js';
+import { factbook, read, wiki, type Citation } from './cite.js';
 import { OLDER_SUBUNITS } from './older-currencies.js';
 import { plainWikitext, type Infobox } from './sources/wikimedia.js';
 
@@ -192,6 +192,15 @@ export const CITED_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Ci
 	ARS: {
 		units: [unit(100, 'centavo')],
 		cite: wiki('Argentine peso', 'It is subdivided into 100 centavos')
+	},
+	// Early Irish law's units of value (R-089): the sét and the scruple of silver.
+	'X-IEB': {
+		units: [unit(2, 'sét', 'séts'), unit(24, 'scruple', 'scruples')],
+		cite: read(
+			'Kelly, F. (1997). Early Irish Farming. Dublin Institute for Advanced Studies, p. 587',
+			'https://archive.org/details/earlyirishfarmin0000kell',
+			'1 ungae or ounce (of silver) = 24 scruples = 2 séts = ⅓ cumal'
+		)
 	},
 	BAD: {
 		units: [unit(100, 'para')],

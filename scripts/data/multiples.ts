@@ -1396,6 +1396,69 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 			)
 		}
 	],
+	// The cumal of early Irish law, "⅓ cumal" to the milch cow (R-089).
+	'X-IEB': [
+		{
+			name: 'cumal',
+			plural: 'cumals',
+			also: ['cumhal', 'female slave'],
+			values: always(
+				3,
+				'C',
+				'three milch cows, the law texts’ usual value; others give 4 to 10',
+				read(
+					'Kelly, F. (1997). Early Irish Farming. Dublin Institute for Advanced Studies, p. 587',
+					'https://archive.org/details/earlyirishfarmin0000kell',
+					'1 ungae or ounce (of silver) = 24 scruples = 2 séts = ⅓ cumal'
+				)
+			)
+		}
+	],
+	// Bengal's counting units for cowries, from Elliot's glossary (R-089).
+	'X-INW': [
+		{
+			name: 'gunda',
+			plural: 'gundas',
+			also: ['ganda'],
+			values: always(4, 'B', 'four cowries', doc('prinsep-1858-2', 'four Cowrees make one Gunda'))
+		},
+		{
+			name: 'pun',
+			plural: 'puns',
+			also: ['pan', 'pone'],
+			values: always(
+				80,
+				'B',
+				'twenty gundas of four cowries',
+				doc('prinsep-1858-2', 'so do twenty Gundas make one Pun')
+			)
+		},
+		{
+			name: 'kahan',
+			plural: 'kahans',
+			also: ['cahun', 'cawne'],
+			values: always(
+				1280,
+				'B',
+				'sixteen puns of 80 cowries',
+				doc('prinsep-1858-2', 'and sixteen Puns make one')
+			)
+		}
+	],
+	// Peng: a string of 80 cowries in Yunnan (R-024).
+	'X-CNB': [
+		{
+			name: 'string',
+			plural: 'strings',
+			also: ['suo'],
+			values: always(
+				80,
+				'C',
+				'a string of 80 cowries',
+				book('peng-1994', 556, 'Some say that 80 cowry made up one string.')
+			)
+		}
+	],
 	// A string of coins: "generally" 1,000, though strings of fewer passed for it.
 	'X-JPC': [
 		{

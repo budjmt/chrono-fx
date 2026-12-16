@@ -570,6 +570,36 @@ export const CONTEXT: Record<
 		context:
 			'Iran’s tūmān of 10,000 silver dinars, valued by gold coins rated in dinars: 176 g of gold in 1552 (D), 19.4 g in 1718, 11.016 g from 1768 and 9.72 g from 1786, the gold taken as fine. Also the Mamluk ashrafi, 1407–1517: about 3.45 g on the ducat’s standard.'
 	},
+	'kelly-1997': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Early Irish cattle money in the 7th- and 8th-century law texts: the milch cow equal to an ounce of silver, 24 scruples or 2 séts, and a third of a cumal; the ounce taken as Joyce’s 432 grains troy (about 28.0 g).'
+	},
+	'celt-au': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Ireland, 1106: Cellach’s levy of a cow for every six people or half an ounce of silver for every four, which makes a cow three-quarters of an ounce (derived).'
+	},
+	'bowrey-1905': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Cowries in Bengal and Orissa in the 1670s: Bowrey’s 3,200 to the rupee, rarely moving more than 2 pun (160 shells); Marshall’s 2,480–3,200, in the editor’s note. Valued through Aurangzeb’s rupee of 175.5 grains of pure silver.'
+	},
+	'milburn-1813': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Cowries at Calcutta, c. 1813: a kahan of 1,280 “about ¼ of a rupee”, so about 5,120 to the sicca rupee of 175.923 grains of pure silver.'
+	},
+	'prinsep-1858': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Cowries to the rupee from Elliot’s glossary: 2,400 in 1740, 2,660 in 1766 and 6,600 “at this time” (c. 1845), each valued through the rupee of the day.'
+	},
 	'gibb-1929': {
 		group: 'fx',
 		tier: 'D',

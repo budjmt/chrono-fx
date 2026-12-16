@@ -1111,6 +1111,65 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ducat'
 	},
 	{
+		id: 'X-IEB',
+		name: 'Milch cow (Ireland)',
+		aliases: [
+			'cow',
+			'bó',
+			'bo',
+			'milch cow',
+			'cattle',
+			'sét',
+			'set',
+			'cumal',
+			'scruple',
+			'screpall',
+			'Ireland',
+			'early Irish law',
+			'Brehon law'
+		],
+		minorUnits: 0,
+		issuers: [],
+		region: 'europe',
+		// The law texts of the 7th–8th centuries (Kelly); still a currency "long after the Norman
+		// invasion" (Kelly, p. 587). Valued to 1106, the Annals of Ulster's rate.
+		validFrom: 600,
+		validTo: 1500,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Early Irish law'
+	},
+	{
+		id: 'X-INW',
+		name: 'Cowrie (Bengal)',
+		aliases: [
+			'cowrie',
+			'cowries',
+			'cowry',
+			'kauri',
+			'kaudi',
+			'cowree',
+			'shell money',
+			'Bengal',
+			'Orissa',
+			'Odisha',
+			'Balasore',
+			'Calcutta',
+			'pun',
+			'kahan'
+		],
+		minorUnits: 0,
+		issuers: [],
+		region: 'asia',
+		// Valued from Bowrey's 1670s to Elliot's c. 1845; Wikipedia's "Shell money" says cowries were
+		// used in India "up to around 1830", Elliot that they were "nearly superseded" by copper.
+		validFrom: 1669,
+		validTo: 1860,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Shell money'
+	},
+	{
 		id: 'X-CNB',
 		name: 'Cowrie (Yunnan)',
 		aliases: ['cowrie', 'cowries', 'cowry', 'shell money', 'bazi', 'haiba', 'Yunnan', 'Dali'],
@@ -8621,6 +8680,133 @@ const aksum = (
  */
 const BATTUTA = (quote: string | string[]) => doc('gibb-1929', quote);
 /**
+ * Early Irish cattle money (R-089, 2026-12-15), by the user's decision: the milch cow, the law
+ * texts' unit of value, equal to an ounce of silver (Kelly, p. 587); the ounce taken as Joyce's 576
+ * grains of wheat, "about 432 grains Troy" (about 28.0 g, derived). From 1106 three-quarters of an
+ * ounce, from the Annals of Ulster's levy. Both D: a legal equivalence, and a weight from grains.
+ */
+const IRISH_OUNCE_G = 432 * 0.06479891;
+const KELLY_UNITS = read(
+	'Kelly, F. (1997). Early Irish Farming. Dublin Institute for Advanced Studies, p. 587',
+	'https://archive.org/details/earlyirishfarmin0000kell',
+	'1 ungae or ounce (of silver) = 24 scruples = 2 séts = ⅓ cumal'
+);
+const JOYCE_OUNCE = doc(
+	'joyce-1913-2',
+	'The unga or ounce (576 grains of wheat or about 432 grains Troy) was the standard used in weighing metals.'
+);
+const IRISH_COW: Standard[] = [
+	{
+		years: [600, 1105],
+		grams: IRISH_OUNCE_G,
+		tier: 'D',
+		how: `The law texts of the 7th–8th centuries (Kelly): a milch cow equal to an ounce of silver, the ounce taken as Joyce’s 432 grains troy, ${IRISH_OUNCE_G.toFixed(2)} g (derived). Held from 600 to 1105; Viking Dublin’s weights suggest a lighter ounce of about 26.6 g.`,
+		cites: [KELLY_UNITS, JOYCE_OUNCE],
+		source: 'kelly-1997'
+	},
+	{
+		years: [1106, 1106],
+		grams: IRISH_OUNCE_G * 0.75,
+		tier: 'D',
+		how: `1106 (Annals of Ulster): Cellach’s levy of a cow for every six people or half an ounce for every four makes a cow ¾ ounce, ${(IRISH_OUNCE_G * 0.75).toFixed(2)} g of silver (derived; Kelly, p. 58, reads it the same way).`,
+		cites: [
+			doc(
+				'celt-au-1106',
+				'a cow for every six persons or an in-calf heifer for every three or half an ounce for every four'
+			),
+			JOYCE_OUNCE
+		],
+		source: 'celt-au'
+	}
+];
+/**
+ * Cowries in Bengal and Orissa (R-089, 2026-12-15), by the user's decision: dated counts of cowries
+ * to the rupee, each valued in silver through the rupee of the day (Prinsep's assays, the sicca of
+ * 1818 and Act XVII of 1835).
+ */
+const BOWREY = (quote: string | string[]) => doc('bowrey-1905', quote);
+const ELLIOT = (quote: string | string[]) => doc('prinsep-1858-2', quote);
+const bengal = (
+	years: [Year, Year],
+	count: number,
+	rupeeGrains: number,
+	tier: Tier,
+	how: string,
+	cites: Citation[],
+	source: string,
+	[fewest, most]: [number, number] = [count, count]
+): Standard => ({
+	years,
+	grams: (rupeeGrains * GRAIN_G) / count,
+	low: (rupeeGrains * GRAIN_G) / most,
+	high: (rupeeGrains * GRAIN_G) / fewest,
+	tier,
+	how: `${how}: ${count.toLocaleString('en-GB')} cowries to a rupee of ${rupeeGrains} grains of pure silver, ${((rupeeGrains * GRAIN_G) / count).toFixed(5)} g of silver a shell (derived).`,
+	cites,
+	source
+});
+const BENGAL_COWRIES: Standard[] = [
+	bengal(
+		[1669, 1679],
+		3200,
+		175.5,
+		'C',
+		'Bengal and Orissa, 1669–1679 (Bowrey): 3,200, seldom moving more than 2 pun; Marshall gives 31 to 40 pun of 80 (2,480–3,200). The rupee is Aurangzeb’s',
+		[
+			BOWREY([
+				'A great quantitie passe for one Rupee, not lesse then 3200',
+				'They Seldome rise or fall more then 2 Pone in one Rupee',
+				'some times 31, 37, 38, 39, 40 Pond going for a Rupie, every Pond always consisting of 80 Cowries'
+			]),
+			PRINSEP_ASSAYS
+		],
+		'bowrey-1905',
+		[2480, 3200]
+	),
+	bengal(
+		[1740, 1740],
+		2400,
+		170.0,
+		'C',
+		'1740 (Elliot): the rupee is Muhammad Shah’s',
+		[ELLIOT('In 1740, a rupee exchanged for 2,400 Cowrees'), PRINSEP_ASSAYS],
+		'prinsep-1858'
+	),
+	bengal(
+		[1766, 1766],
+		2660,
+		175.923,
+		'C',
+		'1766 (Elliot): the rupee taken as Bengal’s sicca (Murshidabad’s assays at 175.9 grains)',
+		[ELLIOT('for 2,660 Cowrees'), SICCA_PURE],
+		'prinsep-1858'
+	),
+	bengal(
+		[1813, 1813],
+		5120,
+		175.923,
+		'D',
+		'Calcutta, 1813 (Milburn): a kahan of 1,280 “about ¼ of a rupee” (the fraction read from the page image), so about 5,120 to the sicca rupee',
+		[
+			doc('milburn-1813-2', [
+				'Cowries are made use of for small payments in the Bazar, and are generally thus reckoned',
+				'which is about'
+			]),
+			SICCA_PURE
+		],
+		'milburn-1813'
+	),
+	bengal(
+		[1845, 1845],
+		6600,
+		165,
+		'C',
+		'c. 1845 (Elliot, “at this time”): the Company’s rupee of 1835',
+		[ELLIOT('as many as 6,600 Cowrees may be obtained for the rupee'), ACT_XVII_1835],
+		'prinsep-1858'
+	)
+];
+/**
  * Cowries in Yunnan (R-024, 2026-12-15), from Peng Xinwei's Monetary History of China, p. 556:
  * the bazi or haiba sea-cowry, reckoned by the string of 80, in ounces (liang) of silver at four
  * points from the start of Yuan to the end of Ming. Each is one figure for a loosely dated period,
@@ -10381,6 +10567,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	},
 	{ id: 'X-NGC', hub: 'XAU', reach: REACH, anchors: anchorsOf(COAST_COWRIES) },
 	{ id: 'X-CNB', hub: 'XAG', reach: REACH, anchors: anchorsOf(YUNNAN_COWRIES) },
+	{ id: 'X-INW', hub: 'XAG', reach: REACH, anchors: anchorsOf(BENGAL_COWRIES) },
+	{ id: 'X-IEB', hub: 'XAG', reach: REACH, anchors: anchorsOf(IRISH_COW) },
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
 	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
 	{ id: 'X-EGA', hub: 'XAU', reach: REACH, anchors: anchorsOf(MAMLUK_STANDARDS) },
@@ -10653,6 +10841,8 @@ export const ANCIENT_CITES = [
 		...NIGER_BEND_COWRIES,
 		...COAST_COWRIES,
 		...YUNNAN_COWRIES,
+		...BENGAL_COWRIES,
+		...IRISH_COW,
 		...ABBASID_DINAR_STANDARDS,
 		...ABBASID_DIRHAM_STANDARDS,
 		...PRATIHARA_STANDARDS,

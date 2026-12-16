@@ -2906,3 +2906,19 @@ P3 · Suited to: Deep Research or Codex · Origin: the user's request of 2026-12
   of account.
 - **Done 2026-12-15 (Claude Code):** the Yunnan cowrie (`X-CNB`, 1271–1647), from Peng's four silver values for a
   string of 80, D.
+- **Done 2026-12-15 (Claude Code, the user's decisions):** the Bengal cowrie (`X-INW`, 1669–1860), valued in silver
+  through the rupee of the day: Bowrey's 3,200 to the rupee in 1669–1679 (Marshall's 2,480–3,200 as the range), C;
+  Elliot's 2,400 in 1740, 2,660 in 1766 and 6,600 c. 1845 (in Prinsep's _Useful Tables_, 1858, p. 94), C; Milburn's
+  kahan "about ¼ of a rupee" at Calcutta in 1813 (5,120), D. Its gunda (4), pun (80) and kahan (1,280) are
+  multiples. Hogendorn and Johnson (read by the Chrome worker from the user's borrowed copy) have no yearly table;
+  their figures (pp. 40–66: Maldive prices per kotta of 12,000, the Orissa collapse of 1812) agree and are left as
+  checks. A Maldivian cowrie could follow from them (12,000 to the larin c. 1602–07, to the rupee at Male in 1835),
+  once the larin's silver is sourced.
+- **Done 2026-12-15 (Claude Code, the user's decisions):** early Irish cattle money, the milch cow (`X-IEB`, c.
+  600–1500), from Kelly's _Early Irish Farming_ (1997, read by the Chrome worker from the user's borrowed copy):
+  "1 ungae or ounce (of silver) = 24 scruples = 2 séts = ⅓ cumal" (p. 587). The sét and scruple are sub-units and
+  the cumal (3 cows, the usual value; Kelly gives 3 to 10) a multiple. Valued at an ounce of silver, taken as Joyce's
+  "about 432 grains Troy" (1913, vol. 2, p. 378), about 28.0 g, for 600–1105, and ¾ ounce in 1106 from the Annals
+  of Ulster's levy (CELT), both D. Kelly's later rates (1497: a cow for a shilling) aren't used. Viking Dublin's
+  ounce of about 26.6 g rests on a newspaper summary of Wallace's work; a numismatic source would settle it.
+- **Still open:** Homer's oxen and the cattle money of south-west China (Peng, p. 557), which have no values yet.

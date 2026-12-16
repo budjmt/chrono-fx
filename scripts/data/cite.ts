@@ -532,6 +532,37 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/girodelmondodeld06geme',
 		text: 'https://archive.org/download/girodelmondodeld06geme/girodelmondodeld06geme_djvu.txt'
 	},
+	'joyce-1913-2': {
+		citation:
+			'Joyce, P. W. (1913). A Social History of Ancient Ireland, 2nd ed., vol. 2. Dublin: Gill, p. 378',
+		url: 'https://archive.org/details/socialhistory2nd02joycuoft',
+		text: 'https://archive.org/download/socialhistory2nd02joycuoft/socialhistory2nd02joycuoft_djvu.txt'
+	},
+	'celt-au-1106': {
+		citation:
+			'The Annals of Ulster (to A.D. 1131), ed. and trans. S. Mac Airt and G. Mac Niocaill (1983), s.a. 1106 §4, CELT edition',
+		url: 'https://celt.ucc.ie/published/T100001A.html',
+		text: 'https://celt.ucc.ie/published/T100001A.html',
+		html: true
+	},
+	'bowrey-1905': {
+		citation:
+			'Bowrey, T. (1905). A Geographical Account of Countries Round the Bay of Bengal, 1669 to 1679, ed. R. C. Temple. Hakluyt Society, 2nd ser. 12, pp. 200, 218–219 and notes',
+		url: 'https://archive.org/details/ageographicalac00bowrgoog',
+		text: 'https://archive.org/download/ageographicalac00bowrgoog/ageographicalac00bowrgoog_djvu.txt'
+	},
+	'milburn-1813-2': {
+		citation:
+			'Milburn, W. (1813). Oriental Commerce, vol. 2. London: Black, Parry & Co., p. 108 (Calcutta, Coins)',
+		url: 'https://archive.org/details/in.ernet.dli.2015.181635',
+		text: 'https://archive.org/download/in.ernet.dli.2015.181635/2015.181635.Oriental-Commerce--Vol-2_djvu.txt'
+	},
+	'prinsep-1858-2': {
+		citation:
+			'Prinsep, J. (1858). Essays on Indian Antiquities, ed. E. Thomas, vol. 2: Useful Tables, p. 94 (Extracts from Elliot’s Glossary)',
+		url: 'https://archive.org/details/essaysonindiana02pringoog',
+		text: 'https://archive.org/download/essaysonindiana02pringoog/essaysonindiana02pringoog_djvu.txt'
+	},
 	'gibb-1929': {
 		citation:
 			'Ibn Battuta, Travels in Asia and Africa, 1325–1354, trans. H. A. R. Gibb (London: Routledge, 1929), pp. 243, 333 and note 14',
