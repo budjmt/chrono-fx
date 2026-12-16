@@ -35,6 +35,9 @@ const DINAR = (page: number, quote: string | string[]) => book('iranica-dinar', 
 const DIRHAM = (page: number, quote: string | string[]) => book('iranica-dirham', page, quote);
 const BACHARACH = (page: number, quote: string | string[]) => book('bacharach-1973', page, quote);
 const MUNRO = (page: number, quote: string | string[]) => book('munro-2009', page, quote);
+const PENG_EARLY = (page: number, quote: string | string[]) => book('peng-1994-early', page, quote);
+const SEEGER = (page: number, quote: string | string[]) => book('seeger-1978', page, quote);
+const FRAGNER = (page: number, quote: string | string[]) => book('fragner-1987', page, quote);
 const GUILDER = (quote: string | string[]) => wiki('Dutch guilder', quote);
 const RIKSDALER = (quote: string | string[]) => wiki('Swedish riksdaler', quote);
 const en = (cite: Citation): Excerpt => ({ cite });
@@ -753,6 +756,112 @@ export const HISTORIES: History[] = [
 					'Adivaraha drammas: Gurjara-Pratihara coinage of Mihira Bhoja, King of Kanauj, 850–900 CE. Obv: Boar, incarnation of Vishnu, and solar symbol. Rev: "Traces of Sasanian type". Legend: Srímad Ādi Varāha "The fortunate primaeval boar".'
 				)
 			)
+		]
+	},
+	{
+		id: 'X-CNB',
+		excerpts: [
+			en(
+				PENG_EARLY(
+					20,
+					'Ancient Yunnan may have formed a single monetary region with the Bay of Bengal coast of India and Burma, and so its use of cowry may have derived from South Asian rather than from ancient Chinese practice.'
+				)
+			),
+			en(
+				PENG(
+					556,
+					'At the beginning of Ming, 1 string was worth 0.01 ounce of silver. Evidently the price of haiba had fallen considerably from the early Yuan level. At the beginning of Yuan a string of cowry was worth 0.12 ounce of silver. Over the course of a century it had fallen to one-twelfth of its former level. During the middle years of Ming, a string was only worth 0.006 ounce of silver. By the end of Ming it had fallen to 0.0025.'
+				)
+			),
+			en(
+				PENG(
+					556,
+					'The distinctive position in Chinese monetary history of Yunnan’s coinage does not merely rest in its use of haiba sea-cowry, but also in the circumstances of cowry’s abolition. This probably happened after Sun Kewang entered Yunnan.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-NGC',
+		excerpts: [
+			en(
+				CHALMERS(
+					213,
+					'It was further stated in 1870 that at that date cowries were very little used, except in the eastern districts, and no further imports of cowries were being made.'
+				)
+			),
+			en(CHALMERS(213, 'In 1859 Governor Bird stated that 16,000 cowries were worth a sovereign.')),
+			en(
+				CHALMERS(
+					217,
+					'Cowries are in general use as currency at 6d. per "head" of 2,000 cowries. Within the colony they are used in procuring articles of less value than the silver unit (3d.); in the interior they still form the recognised currency, though silver is preferred.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-EGA',
+		excerpts: [
+			en(
+				BACHARACH(
+					88,
+					'Unfortunately, the Muslim sources do not give any specific background information as to why Barsbay on 15 Safar 829/27 December 1425 called a meeting of the leading amīrs, judges and traders and announced that the ducat was not to be used and that it was to be replaced by the ashrafi.'
+				)
+			),
+			en(
+				BACHARACH(88, [
+					'Eleven days later the ducat was again outlawed, but this time the weight of the ashrafi was given as equal to the ducat.',
+					"Therefore, in a completely free market, the ashrafi should have been worth 97 per cent of the ducat's (3.51 grams) value."
+				])
+			),
+			en(
+				BACHARACH(
+					89,
+					'During the long reign of Qayitbay (872-901/1468-96) the weights of the ashrafi were all below 3.40 g, and the percentage of gold dropped to below 95 per cent; it was debased.'
+				)
+			),
+			en(
+				FRAGNER(
+					797,
+					'The original coin weighed about 3.45 gm and corresponded in standard and fineness to the Venetian ducat (zecchino) or Florentine fiorino. The Italian coins had gained favor because of their constant weight and fineness, and so equivalent issues came to be struck in the Islamic world. The Egyptian ašrafī was clearly distinguishable from the usual gold coin, the dinar, and was disseminated to the Islamic east along with the ducat'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MXC',
+		excerpts: [
+			en(
+				SEEGER(
+					170,
+					'More than anything else, cacao was the commodity most generally used as a medium of exchange and a standard of value in New Spain.'
+				)
+			),
+			en(
+				SEEGER(
+					172,
+					'Cacao beans were sold by count, a process both difficult and liable to fraud. The beans were counted according to the Aztec base of twenty. Four hundred cacaos (20 times 20) made up a zontle, and 20 zontles or 8000 beans, was a xiquipilli.'
+				)
+			),
+			en(
+				SEEGER(172, [
+					'Viceroy Velasco, on June 17, 1555, ordered that one hundred forty cacao beans were to be valued at one Spanish real',
+					'Cacao continued to use as money to the end of the colonial period',
+					'even, according to Riva Palacio, until the first years of the nineteenth century.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-XSN',
+		excerpts: [
+			en(
+				DIRHAM(
+					1,
+					'Under the Sasanian emperors, numerous mints throughout Persia issued large quantities of silver drahms (Plate XXIX.a), while scarcely any silver coins were issued elsewhere in the world. These coins have the image and name of the Sasanian emperor on the obverse and on the reverse a Zoroastrian fire altar with two attendants and inscriptions in Pahlavi giving the date and mint. Since the Arabs knew and used Sasanian coins, it was natural that they allowed minting of silver coins like those of the Sasanians to continue when they conquered Persia in the mid-7th century.'
+				)
+			),
+			en(DIRHAM(2, 'The weight standard of the new dirhams was 7/10 of the old Sasanian standard.'))
 		]
 	}
 ];

@@ -149,6 +149,20 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0014/tlg034/tlg0014.tlg034.perseus-eng2.xml',
 		html: true
 	},
+	'polybius-21': {
+		citation:
+			'Polybius, Histories 21.32 (the Aetolian treaty, 189 BCE), translated by E. S. Shuckburgh (1889), Perseus Digital Library (CC BY-SA)',
+		url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0234%3Abook%3D21%3Achapter%3D32',
+		text: 'https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0543/tlg001/tlg0543.tlg001.perseus-eng2.xml',
+		html: true
+	},
+	'rolfe-suetonius-julius': {
+		citation:
+			'Suetonius, The Deified Julius 54, translated by J. C. Rolfe (Loeb, 1913; public domain), LacusCurtius',
+		url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html',
+		text: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html',
+		html: true
+	},
 	'ddbdp-p-hib-1-110': {
 		citation:
 			'P.Hib. I 110 (from 271 BCE), Duke Databank of Documentary Papyri, papyri.info (CC BY 3.0)',
@@ -1225,7 +1239,12 @@ export const BOOKS = {
 			'Peng Xinwei (1994). A Monetary History of China (E. H. Kaplan, Trans.). Center for East Asian Studies, Western Washington University',
 		url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703',
 		file: '.cache/books/PengXinwei_A_MonetaryHistoryofChinacomplete.pdf',
-		offset: 52
+		offset: 52,
+		// Footnote marks the text layer reads as "^®" inside a sentence.
+		fixes: [
+			['silver.^® Evidently', 'silver. Evidently'],
+			['silver.^® By the end', 'silver. By the end']
+		]
 	},
 	// The same book, whose numbering runs one page behind before the plates of Tang coins.
 	'peng-1994-early': {
@@ -1809,7 +1828,11 @@ export const BOOKS = {
 			['4-25 grams', '4.25 grams'],
 			['3-41 grams', '3.41 grams'],
 			["Qayitbay \n3'37", 'Qayitbay 3.37'],
-			['mithqdl', 'mithqal']
+			['mithqdl', 'mithqal'],
+			['3-51 grams', '3.51 grams'],
+			['below 3-40 g,', 'below 3.40 g,'],
+			// ī as t.
+			['leading amtrs', 'leading amīrs']
 		]
 	},
 	'munro-2009': {
@@ -1884,7 +1907,14 @@ export const BOOKS = {
 		citation: 'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO',
 		url: 'https://archive.org/details/historyofcurrenc00chaluoft',
 		file: '.cache/books/chalmers-1893.pdf',
-		offset: 12
+		offset: 12,
+		// The scan's text layer: a footnote mark read as j, 8 as K, and spaced or braced pence.
+		fixes: [
+			['cowriesj  were', 'cowries  were'],
+			['In  1K59  Governor', 'In  1859  Governor'],
+			['6  d.  per  "  head  "  of', '6d.  per  "head"  of'],
+			['silver  unit  {3d.);', 'silver  unit  (3d.);']
+		]
 	},
 	'fragner-1987': {
 		citation:
