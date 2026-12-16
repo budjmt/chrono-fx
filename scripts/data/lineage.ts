@@ -162,6 +162,7 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	['Denier (coin)', 'The appearance of the penny represents the end of gold coinage'],
 	['Spanish escudo', 'The later silver escudo was worth one quarter of the earlier, gold escudo.'],
 	[
 		'Estonian mark',
@@ -1914,6 +1915,11 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'The Estonian mark “was initially equivalent to the German ostmark, which had been circulating alongside the Imperial rouble since the German occupation” (English Wikipedia, “Estonian mark”); Tallinn’s banks bought the German mark and the Ober Ost mark alike, “100 Saksa riigimarka = 235 Eesti marka 100 Ülem-Ida marka = 235 Eesti marka” (Estonian Wikipedia, undated). At par at the start. Each converts by its own value, not through this link.'
+	}),
+	link('X-XMS', 'X-XFD', '0675', 0.06112, 'D', {
+		...WIKI('Denier (coin)', '2026-12-16'),
+		informational: true,
+		note: 'The Frankish denier, “first issued in the late seventh century”: “The appearance of the penny represents the end of gold coinage”. The ratio is the two coins’ metal in the app’s data for 675, about 16 deniers to the debased solidus (derived). Each converts by its own value, not through this link.'
 	}),
 	// R-097 (2026-12-16): Puerto Rico's peso into the dollar, by statute.
 	link('X-PRP', 'USD', '1900-04-12', 1 / 0.6, 'A', {
