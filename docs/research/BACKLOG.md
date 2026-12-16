@@ -2412,9 +2412,12 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   MOP, and ALL's "Lekë" is too long. Find documents of the time writing amounts in each.
 - **Acceptance:** S1, S4, S5; each as a proposed `CITED_SYMBOLS` entry.
 - **Widened 2026-12-16 by Claude Code.** A sweep of the 217 catalog currencies with no symbol (or only their
-  code) against CLDR, the Wikipedia infoboxes and the articles' text gave six signs that the article ties to the
-  currency's own years; they went in as `CITED_SYMBOLS` (commit `R-056: signs for six older currencies…`): X-AHK
-  `K`, X-LVT `Ls`, X-LUR `F`, X-HTA `G`, X-LTS `Lt` and TMM `m` (so TMM is done here). CLDR has nothing for the
+  code) against CLDR, the Wikipedia infoboxes and the articles' text found six whose article ties a sign to the
+  currency's own years. Four have since been found in writing of their years and are in `CITED_SYMBOLS` (commit
+  `R-056: signs for four older currencies…`): X-AHK `K` (Statistisches Jahrbuch der Stadt Wien 1906, p. 36), X-LVT
+  `Ls` (Latvijas Lauksaimnieks, 1 November 1933), X-LTS `Lt` (Žemės ūkio ministerijos metraštis 1918–1938, p. 57)
+  and X-LUR, whose Mémorial of 1935 writes `fr.`, not Wikipedia's `F`. Still without a document: X-HTA `G` (the
+  books of 1835–62 on the Internet Archive write no amounts in gourdes) and TMM `m`. CLDR has nothing for the
   rest. These are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** ALK and X-ALF `L`; AOK `Kz`; ISJ `kr`; NIC and
     X-NIR `C$`; X-KPA `₩`; X-LAL and X-LRK `₭`; VNN `₫`; X-KHL `៛`; X-PLO, X-PLL, X-PLG and X-PLB `zł`; X-QDR
