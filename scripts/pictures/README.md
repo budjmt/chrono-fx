@@ -397,6 +397,11 @@ note from Paparrigopoulos's history (public domain); every phoenix coin on Commo
 Numismatic Group or worldcoingallery photograph. Its icon is still the CNG phoenix, which it had
 from its Wikipedia infobox, now set in CURRENCY_IMAGES so that the note, a book's line reproduction,
 does not take its place.
+The Haitian gourde of 1813–1870 has the BnF's coins of Pétion (1817), Boyer (1829), Faustin I (1850)
+and Geffrard (1863, Heaton's bronze) and the National Numismatic Collection's 10 gourdes of 1827. The
+gourde of 1870–1872 and the Saidi rial (1970–1972) have no picture: Commons's Haitian notes of those
+years were taken from Numista and its Omani baisa notes from banknotes.it (collectors' sites), and its
+photograph of Oman's notes shows the Oman Currency Board's of 1973 on.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.

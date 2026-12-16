@@ -3712,6 +3712,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Silver 10 centavos of Nicaragua, 1880 (Bibliothèque nationale de France)'
 	},
+	'X-HTA': {
+		file: 'Monnaie - Haïti, Président Boyer, 100 centimes, An 26 - btv1b113370165 (1 of 2).jpg',
+		shape: 'coin',
+		alt: 'Silver 100 centimes (a gourde) of President Boyer, year 26 of independence (1829) (Bibliothèque nationale de France)'
+	},
 	'X-NPM': {
 		file: 'Mohar Nepal KM454 2 1774 1ar3085 (8524637988).jpg',
 		shape: 'coin',
@@ -3929,6 +3934,8 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
  * is otherwise taken to be of the currency's last years.
  */
 export const PICTURE_YEARS: Record<string, number> = {
+	'Monnaie - Haïti, Président Boyer, 100 centimes, An 26 - btv1b113370165 (1 of 2).jpg': 1829,
+	'Monnaie - Haïti, Président Pétion, 25 centimes, An 14 - btv1b11337011x (1 of 2).jpg': 1817,
 	// The Dali kingdom ended in 1253, before the Yunnan cowrie's years begin.
 	'大理市博物馆-南诏、大理国-崇圣寺三塔-贝币.jpg': 1253,
 	// Philip III's reign; the coin's own year is not given, so it sorts in the middle.
@@ -7601,6 +7608,33 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Foinikes 5 Early Greek paper bill around 1830.jpg',
 			shape: 'note',
 			alt: '5 phoenixes note of the Greek state, about 1830, as reproduced in Paparrigopoulos’s History of the Greek Nation'
+		}
+	],
+	'X-HTA': [
+		{
+			file: 'Monnaie - Haïti, Président Geffrard, 20 centimes, 1863 - btv1b11337058q (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Bronze 20 centimes of President Geffrard, 1863, struck by Heaton (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Haïti, Faustin Ier, 6 centimes 1-4, 1850 - btv1b113370504 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Copper 6¼ centimes of the Emperor Faustin I, 1850 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Haïti, Président Boyer, 100 centimes, An 26 - btv1b113370165 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 100 centimes (a gourde) of President Boyer, year 26 of independence (1829) (Bibliothèque nationale de France)'
+		},
+		{
+			file: "HAI-4-Republique d'Haiti-10 Gourdes (1827).jpg",
+			shape: 'note',
+			alt: '10 gourdes note of the Republic of Haiti under the law of 16 April 1827 (National Numismatic Collection)'
+		},
+		{
+			file: 'Monnaie - Haïti, Président Pétion, 25 centimes, An 14 - btv1b11337011x (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 25 centimes of President Pétion, year 14 of independence (1817) (Bibliothèque nationale de France)'
 		}
 	],
 	'X-NPM': [
