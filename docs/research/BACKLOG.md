@@ -1909,6 +1909,14 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   German mark, so the ostmark the Estonian mark first equalled was at par with it. Bulgarian, Serbian, Dutch and Italian
   Wikipedia state no rate for the lev (1880), the dinar (1868), the Netherlands Indies guilder (1817) or the Neapolitan
   ducat (1734); German Wikipedia's Prussian thaler was not archived.
+  Successors (2026-12-16, at the user's request): the Merovingian solidus to the Frankish denier at 675; and,
+  where no source names an heir, display-only regional successors (D), each note saying so: the two Egyptian debens
+  to the Ptolemaic drachm, the Babylonian shekel to the Parthian drachm, the kārṣāpaṇa to the Kushan dinara, the
+  Gupta dinar to the Pratihara dramma, the Shahi coin and the dramma to the Delhi billon, the gadhaiyā to the
+  Delhi tanka, the Abbasid dinar and dirham to the Mamluk dinar (1258), the Navarrese penny to the maravedí, and
+  the Cologne albus to the Prussian thaler. Ratios from the app's metal values, derived. Metz (1991) gives the
+  albus of account to 1781–1790 but names no successor; the cache has no source on Navarre's 1512 union or
+  Cologne's money after 1794. The mandat and the Confederate dollar are left to R-094 and R-093.
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced

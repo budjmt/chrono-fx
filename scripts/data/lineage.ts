@@ -162,6 +162,30 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	[
+		'Ptolemaic coinage',
+		'The Ptolemaic dynasty introduced standard coinage to Egypt, where pre-existing native dynasties made only very limited use of coins.'
+	],
+	[
+		'Iran',
+		'The Parthians gradually challenged Seleucid rule over Iran, eventually securing control through the 142 BC conquest of Babylonia.'
+	],
+	[
+		'Coinage of India',
+		'According to some scholars Punch marked coins were replaced at the fall of the Maurya Empire by cast, die-struck coins.'
+	],
+	[
+		'Coinage of India',
+		'The seated bull and horseman were almost invariable devices on the Rajput jital coin of copper or billon (silver/copper alloy).'
+	],
+	[
+		'Mamluk Sultanate',
+		'the Mongols under Hulagu Khan had sacked Baghdad, the intellectual and spiritual center of the Islamic world, in 1258'
+	],
+	[
+		'Mamluk Sultanate',
+		'Baybars also reestablished the Abbasid dynasty of caliphs in Cairo, though their role was ceremonial.'
+	],
 	['Denier (coin)', 'The appearance of the penny represents the end of gold coinage'],
 	['Spanish escudo', 'The later silver escudo was worth one quarter of the earlier, gold escudo.'],
 	[
@@ -1920,6 +1944,67 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Denier (coin)', '2026-12-16'),
 		informational: true,
 		note: 'The Frankish denier, “first issued in the late seventh century”: “The appearance of the penny represents the end of gold coinage”. The ratio is the two coins’ metal in the app’s data for 675, about 16 deniers to the debased solidus (derived). Each converts by its own value, not through this link.'
+	}),
+	// R-024 (2026-12-16): regional successors for currencies that end with no named heir.
+	link('X-EGB', 'X-EGD', '-0322', 2.3407, 'D', {
+		...WIKI('Ptolemaic coinage', '2026-12-16'),
+		informational: true,
+		note: 'Egypt’s next currency in the catalogue. “The Ptolemaic dynasty introduced standard coinage to Egypt, where pre-existing native dynasties made only very limited use of coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the copper deben’s silver value at its last point (c. 1085 BCE) with the drachm’s at its first (c. 230 BCE) (derived).'
+	}),
+	link('X-EGG', 'X-EGD', '-0322', 0.10115, 'D', {
+		...WIKI('Ptolemaic coinage', '2026-12-16'),
+		informational: true,
+		note: 'Egypt’s next currency in the catalogue, after the Ptolemies “introduced standard coinage to Egypt”. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the gold deben’s silver value (c. 2125 BCE, its only point) with the drachm’s first (c. 230 BCE) (derived).'
+	}),
+	link('X-XBS', 'X-XPA', '-0060', 0.45833, 'D', {
+		...WIKI('Iran', '2026-12-16'),
+		informational: true,
+		note: 'Babylonia’s money after its last price records: “The Parthians gradually challenged Seleucid rule over Iran, eventually securing control through the 142 BC conquest of Babylonia.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 60 BCE (derived).'
+	}),
+	link('X-INA', 'X-INK', '0095', 26.45, 'D', {
+		...WIKI('Coinage of India', '2026-12-16'),
+		informational: true,
+		note: 'North India’s next currency in the catalogue. “According to some scholars Punch marked coins were replaced at the fall of the Maurya Empire by cast, die-struck coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the kārṣāpaṇa’s silver (c. 300 BCE) with the dinara’s gold (182 CE), at the app’s gold–silver ratio for 95 CE, about 10.9 to 1 (derived).'
+	}),
+	link('X-ING', 'X-INV', '0750', 0.03038, 'D', {
+		...WIKI('Coinage of India', '2026-12-16'),
+		informational: true,
+		note: 'North India’s next currency in the catalogue. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the Gupta dinar’s gold (461) with the dramma’s silver (c. 790), at the app’s gold–silver ratio of about 8.45 to 1 around 750 (derived).'
+	}),
+	link('X-AFS', 'X-IND', '1100', 0.2835, 'D', {
+		...WIKI('Coinage of India', '2026-12-16'),
+		informational: true,
+		note: 'The bull-and-horseman type went on in the Delhi coinage: “The seated bull and horseman were almost invariable devices on the Rajput jital coin of copper or billon (silver/copper alloy).” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the two coins’ silver at the Shahi coin’s last point (c. 925) and the Delhi coin’s first (c. 1145) (derived).'
+	}),
+	link('X-INV', 'X-IND', '1100', 0.625, 'D', {
+		...WIKI('Coinage of India', '2026-12-16'),
+		informational: true,
+		note: 'North India’s next currency in the catalogue. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the two coins’ silver at the dramma’s last point (c. 956) and the Delhi coin’s first (c. 1145) (derived).'
+	}),
+	link('X-INC', 'X-INT', '1299', 8.1159, 'D', {
+		...WIKI('Coinage of India', '2026-12-16'),
+		informational: true,
+		note: 'Gujarat’s next currency in the catalogue, the Delhi Sultanate’s tanka. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 1299 (derived).'
+	}),
+	link('X-XAD', 'X-EGM', '1258', 1.0811, 'D', {
+		...WIKI('Mamluk Sultanate', '2026-12-16'),
+		informational: true,
+		note: '“the Mongols under Hulagu Khan had sacked Baghdad, the intellectual and spiritual center of the Islamic world, in 1258”; “Baybars also reestablished the Abbasid dynasty of caliphs in Cairo, though their role was ceremonial.” The Mamluk dinar is the catalogue’s next caliphal gold. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two dinars’ gold in the app’s data for 1258 (derived).'
+	}),
+	link('X-XAH', 'X-EGM', '1258', 15.29, 'D', {
+		...WIKI('Mamluk Sultanate', '2026-12-16'),
+		informational: true,
+		note: 'Baghdad fell to the Mongols in 1258, and the Abbasid caliphs were restored in Mamluk Cairo; the Mamluk dinar is the catalogue’s next currency for the region (the Mamluk dirham is not in it). A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the dirham’s silver (c. 875) with the Mamluk dinar’s gold, at the app’s gold–silver ratio of about 10.7 to 1 for 1258 (derived).'
+	}),
+	link('X-ESN', 'X-ESM', '1451', 2.9172, 'D', {
+		...WIKI('Castilian maravedí', '2026-12-16'),
+		informational: true,
+		note: 'The Navarrese penny’s series ends in 1451; the neighbouring Castilian maravedí is the catalogue’s nearest successor. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 1446 (derived).'
+	}),
+	link('X-DEA', 'X-DET', '1777', 106.39, 'D', {
+		...WIKI('Prussian thaler', '2026-12-16'),
+		informational: true,
+		note: 'The Cologne albus’s series ends in 1777, with Ebeling and Irsigler’s table; the Prussian thaler, later the Rhineland’s currency, is the catalogue’s nearest successor. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two units’ silver in the app’s data for 1777 (derived).'
 	}),
 	// R-097 (2026-12-16): Puerto Rico's peso into the dollar, by statute.
 	link('X-PRP', 'USD', '1900-04-12', 1 / 0.6, 'A', {
