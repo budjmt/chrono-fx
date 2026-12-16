@@ -3767,6 +3767,18 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		alt: 'Silver rupie of the German East Africa Company, 1890, with Wilhelm II'
 	},
+	'X-HIP': {
+		file: 'Hawaii 1883 One Dollar.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver dollar of King Kalākaua, 1883 (National Numismatic Collection)'
+	},
+	'X-GYB': {
+		file: '4 pence 1891, British Guiana and the West Indies.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver four pence of British Guiana and the West Indies, 1891'
+	},
 	'X-NPM': {
 		file: 'Mohar Nepal KM454 2 1774 1ar3085 (8524637988).jpg',
 		shape: 'coin',
@@ -7696,6 +7708,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Monnaie - Haïti, Président Pétion, 25 centimes, An 14 - btv1b11337011x (1 of 2).jpg',
 			shape: 'coin',
 			alt: 'Silver 25 centimes of President Pétion, year 14 of independence (1817) (Bibliothèque nationale de France)'
+		}
+	],
+	'X-GYB': [
+		{
+			file: 'BRITISH GUIANA, GEORGE V, 1936 -FOUR PENCE a - Flickr - woody1778a.jpg',
+			shape: 'coin',
+			alt: 'Silver four pence of British Guiana, 1936'
+		},
+		{
+			file: '4 pence 1891, British Guiana and the West Indies.jpg',
+			shape: 'coin',
+			alt: 'Silver four pence of British Guiana and the West Indies, 1891'
 		}
 	],
 	'X-VID': [

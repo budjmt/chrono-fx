@@ -412,6 +412,9 @@ and 1879. Left out: CNG's talleri and Hawaiian dime, MA-Shops's Hawaiian quarter
 (a dealer's) German East African note of 1917, and the Somali rupias, Sarawak notes and somalo note
 on Commons that come from ucoin, banknote.ws and Ron Wise's World Paper Money (collectors' sites).
 The somalo has no picture.
+The British Guiana dollar (1839–1948) has silver four pence of 1891 (CC BY 4.0, the icon) and
+1936; the $20 note of 1942 on Commons comes from an auction catalogue, and the joe notes and the
+BnF's coins are from before 1839.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
