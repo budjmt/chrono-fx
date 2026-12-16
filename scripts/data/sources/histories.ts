@@ -527,7 +527,31 @@ export const HISTORIES: History[] = [
 					'cawiki-lliura-barcelonina',
 					'Va ser la moneda oficial de la República Catalana l’any 1641 però ja s’hi usava a l’edat mitjana. A la baixa edat mitjana va arribar a ser una de les monedes més fortes a la Mediterrània i a Europa, malgrat que a partir de finals del segle xiv va anar reculant fora del país en front d’altres monedes. Tot i així, va continuar funcionant com a moneda de compte.'
 				)
-			}
+			},
+			en(
+				doc(
+					'enwiki-croat-coin',
+					'The croat was a silver coin of Catalonia introduced by the king Peter III in 1285 and minted at Barcelona, Perpignan and Tortosa.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-croat-coin',
+					'The croat was originally worth twelve terns of 25% silver billon. In 1340 the gold florín was introduced at a value of eleven croats. The purity of the florín was fixed at eighteen carats (75% gold) in 1365. As the popularity of the florín and the croat grew, the Aragonese empire settled into bimetallism. The Catalan croat was equivalent in value to the Aragonese ral (which went by many names: grosso, real, alfonsino, anfusinus). It was the most stable of all the Aragonese coinage and widely used in the Mediterranean trade.'
+				)
+			),
+			ca(
+				doc(
+					'cawiki-moneda-catalana',
+					"A partir del 1612, com que el diner valia poc, es generalitza l'encunyació de múltiples superiors com el sou i la lliura, que al Principat van estar en circulació fins a prou més enllà del 1714."
+				)
+			),
+			ca(
+				doc(
+					'cawiki-croat',
+					"Es van encunyar croats durant segles, encara que la quantitat de plata que duien va anar variant. Els darrers croats es van fer a Barcelona els anys 1705 i 1706, primer a nom de Felip V de Borbó, i després per al pretendent Carles III d'Àustria."
+				)
+			)
 		]
 	},
 	{
@@ -595,15 +619,15 @@ export const HISTORIES: History[] = [
 		id: 'X-XAD',
 		excerpts: [
 			en(
-				DINAR(
-					1,
-					'In 132/750, when the Omayyad caliphate was overthrown by the ʿAbbasids, the caliphal mint for gold was removed to Iraq, the former territory of the Sasanian empire, where the ʿAbbasids established their capital.'
-				)
+				DINAR(1, [
+					'In 132/750, when the Omayyad caliphate was overthrown by the ʿAbbasids, the caliphal mint for gold was removed to Iraq, the former territory of the Sasanian empire, where the ʿAbbasids established their capital.',
+					'About 146/763-64 the capital and the mint were settled in Madīnat-al-Salām (i.e., Baghdad). This is known only indirectly, because early ʿAbbasid dinars, like those of the Omayyads, had no mint name on the coin'
+				])
 			),
 			en(
 				DINAR(2, [
-					'A second ʿAbbasid dinar mint was established in Egypt in 170/786.',
-					'These ʿAbbasid dinars of Persia were all struck after the coinage standardization carried out in the caliphate of al-Maʾmūn (198-201/813-17).'
+					'A second ʿAbbasid dinar mint was established in Egypt in 170/786. Dinars were occasionally issued at other places in the western caliphate, but no dinars were issued in Persia until, apparently, the year 220/835 in Marv.',
+					'These ʿAbbasid dinars of Persia were all struck after the coinage standardization carried out in the caliphate of al-Maʾmūn (198-201/813-17). They carried uniform inscriptions which were continued by all dynasties that recognized the ʿAbbasid caliphate until the 13th century'
 				])
 			),
 			en(
@@ -637,8 +661,14 @@ export const HISTORIES: History[] = [
 			en(
 				BACHARACH(84, [
 					'The traditional Muslim coin was the dinar with a canonical weight standard, the mithqal, of 4.25 grams.',
-					'this traditional weight standard for individual dinars was dropped and stamped pieces of coined gold of varying weight were issued.'
+					"With the advent of Saladin's rule in Egypt (566/1171) this traditional weight standard for individual dinars was dropped and stamped pieces of coined gold of varying weight were issued. This policy was continued under Saladin's descendants, the Ayyubids (566-648/1171-1250), then during the first period of Mamluk rule, the Bahri, and finally into the Circassian period. While the weight of individual pieces varied from under 5 to over 15 grams, almost all the issues had a very high degree of fineness."
 				])
+			),
+			en(
+				BACHARACH(
+					80,
+					'When the Mamluks became rulers of Egypt in 648/1250, they continued the monetary policies of their predecessors, the Ayyubids, by minting dinars (gold), dirhams (silver) and fulus (copper).'
+				)
 			),
 			en(
 				BACHARACH(
@@ -738,7 +768,30 @@ export const HISTORIES: History[] = [
 					'enwiki-hindu-shahis',
 					'The Samantadeva series prototype was followed by all future Hindu Shahi rulers and even the Muslim Ghaznavids, who succeeded Hindu Shahis'
 				)
-			)
+			),
+			en(
+				doc(
+					'enwiki-hindu-shahis',
+					'Non-debased Spalapati series (Kabul mint) — weighs between 3.1 and 3.5 g with a uniform content of 70% silver.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-hindu-shahis',
+					'The gold coins of Bhīmadeva who reigned c. 921–964 CE contain the legend brāhmaṇa śāhi (Brahman Shahi) on obverse, along with Brahmanical motifs.'
+				)
+			),
+			en(
+				doc('enwiki-hindu-shahis', 'The reign of Bhimadeva saw conflict with the Samanid dynasty,')
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-hindu-shahis',
+					'while his successor Jayapala struggled against the newly formed Ghaznavid dynasty. He was defeated and lost territories west of Indus in 1001 CE.'
+				)
+			}
 		]
 	},
 	{
@@ -788,6 +841,18 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-indo-sasanian-coinage',
 					'Adivaraha drammas: Gurjara-Pratihara coinage of Mihira Bhoja, King of Kanauj, 850–900 CE. Obv: Boar, incarnation of Vishnu, and solar symbol. Rev: "Traces of Sasanian type". Legend: Srímad Ādi Varāha "The fortunate primaeval boar".'
+				)
+			),
+			en(
+				doc(
+					'enwiki-indo-sasanian-coinage',
+					'Indo-Sasanian coinage was major type of coinage of the post-Gupta Empire period, in the areas of Gujarat and Rajasthan in western India and in the Gangetic region, from the 6th century to the 12th century CE.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-gurjara-pratihara',
+					'The power of the Pratihara dynasty was weakened by dynastic strife, and further diminished as a result of a great raid led by the Rashtrakuta ruler Indra III who, in about 916, sacked Kannauj. Under a succession of rather obscure rulers, the dynasty never regained its former influence. Their feudatories became increasingly powerful, throwing off their allegiance until, by the end of the tenth century, the dynasty controlled little more than the Gangetic Doab.'
 				)
 			)
 		]
@@ -1822,6 +1887,98 @@ export const HISTORIES: History[] = [
 					"; ove dice, che il famoso Giureconsulto Bartolo si chiamò a leggere in quella Università con Salario di CL Fiorini , di Lire III l'uno di moneta Pisana."
 				)
 			}
+		]
+	},
+	{
+		id: 'X-GRP',
+		excerpts: [
+			en(
+				wiki(
+					'Phoenix (currency)',
+					"The creation of a national currency was one of the most pressing issues for the newborn Greek state, so that the monetary chaos reigning in the country could subside. Prior to the Phoenix's introduction, transactions were settled with a wide variety of coins, including the kuruş; coins from major European states, such as France, Britain, Russia and Austria, were also popular. Therefore, minting the phoenix was one of Governor Kapodistrias' greatest priorities, and he signed a decree authorising it on 12 April 1828. The Russian Imperial government lent Kapodistrias' administration 1.5 million roubles to start the project."
+				)
+			),
+			en(
+				wiki(
+					'Phoenix (currency)',
+					'On 30 June 1829 the National Mint was founded, and production of coins continued. 1 October 1829 was set as the official launch date for the new currency. All phoenixes were minted at the National Mint of Aegina, which continued to operate until 1833.'
+				)
+			),
+			en(
+				wiki(
+					'Phoenix (currency)',
+					'Only a small number of coins were minted, estimated to just under twelve thousand and most transactions in Greece continued to be carried out in foreign currency at a rate fixed by the newly established Committee of Economy. Lacking precious metals to mint more coins, the government in 1831 issued an additional 300,000 phoenixes as paper currency with no underlying assets to back them. As a result, the paper notes were universally rejected by the public. In 1832, with the arrival of King Otto as King of Greece, the currency system was reformed and the Drachma was introduced to replace the Phoenix at par - 1 Drachma = 1 Phoenix.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ESE',
+		excerpts: [
+			en(
+				wiki(
+					'Spanish escudo',
+					'The second escudo was the currency of Spain between 1864 and 1869. It was subdivided into 100 céntimos de escudo. The escudo replaced the real at a rate of 10 reales = 1 escudo. It was itself replaced by the peseta, at a rate of 2+1⁄2 pesetas = 1 escudo, when Spain joined the Latin Monetary Union. The later silver escudo was worth one quarter of the earlier, gold escudo.'
+				)
+			),
+			en(
+				wiki(
+					'Spanish escudo',
+					'Copper coins were issued in denominations of +1⁄2, 1, 2+1⁄2 and 5 céntimos; silver coins of 10, 20 and 40 céntimos, 1 and 2 escudos; and gold coins of 2, 4 and 10 escudos. The 1 escudo was introduced in 1864, followed by the other silver and gold coins in 1865 and the copper coins in 1866. All the coins were minted until 1868, with 10 escudos also minted in 1873 during the First Republic.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MGC',
+		excerpts: [
+			en(
+				wiki(
+					'Comorian franc',
+					'When the Comoros became a separate French territory in 1945, the name of the issuing bank was changed to the Banque de Madagascar et des Comores (still headquartered in Paris). A branch office opened in Comoros in 1953. While the banknotes were changed to reflect the new status of Comoros, the coins were not changed and bore only the name Madagascar. On 26 December 1945, the Madagascar-Comores CFA franc was established and its value was fixed at 1.7 French francs. Old Madagascar coins and banknotes continued to circulate as this new currency. On 17 October 1948, the CFA franc was revalued to 2 French francs.'
+				)
+			),
+			en(
+				wiki(
+					'Comorian franc',
+					'In 1950, the French government took over majority ownership of the Banque de Madagascar et des Comores. On 1 January 1960, the French franc was redenominated, with 100 old francs becoming 1 new franc.'
+				)
+			),
+			en(
+				wiki(
+					'Comorian franc',
+					'The new exchange rate was 1 Madagascar-Comores CFA franc = 0.02 French francs (50 Madagascar-Comores CFA francs = 1 French franc).'
+				)
+			),
+			en(
+				wiki(
+					'Malagasy franc',
+					"After independence from France, the privilege to issue banknotes was transferred to the Institut d'Émission Malgache on 31 December 1961. The CFA franc was replaced by the Malagasy franc on 1 July 1963. It was pegged to the French franc with the same value as the CFA franc (1 FRF = 50 MGF), guaranteed by the French treasury."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-RUA',
+		excerpts: [
+			en(
+				wiki(
+					'Russian ruble',
+					'In 1768, during the reign of Catherine the Great, the Russian Assignation Bank was instituted to issue the government paper money. It opened in Saint Petersburg and in Moscow in 1769.'
+				)
+			),
+			en(
+				wiki(
+					'Russian ruble',
+					'In 1769, Assignation rubles were introduced for 25, 50, 75 and 100 rubles, with 5 and 10 rubles added in 1787 and 200 rubles in 1819. The value of the Assignation rubles fell relative to the coins until, in 1839, the relationship was fixed at 1 silver ruble = 3+1⁄2 assignat rubles.'
+				)
+			),
+			en(
+				wiki(
+					'Russian ruble',
+					'In 1843, the Assignation Bank ceased operations, and state credit notes (Russian: государственные кредитные билеты, gosudarstvenniye kreditniye bilety) were introduced in denominations of 1, 3, 5, 10, 25, 50 and 100 rubles.'
+				)
+			)
 		]
 	}
 ];

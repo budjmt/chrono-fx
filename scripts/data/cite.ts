@@ -858,6 +858,30 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20261018191638id_/https://en.wikipedia.org/wiki/Parthian_coinage',
 		html: true
 	},
+	'enwiki-gurjara-pratihara': {
+		citation: 'Wikipedia, “Gurjara-Pratihara dynasty” (Internet Archive copy, 2026-12-10)',
+		url: 'https://en.wikipedia.org/wiki/Gurjara-Pratihara_dynasty',
+		text: 'https://web.archive.org/web/20261210055236id_/https://en.wikipedia.org/wiki/Gurjara-Pratihara_dynasty',
+		html: true
+	},
+	'enwiki-croat-coin': {
+		citation: 'Wikipedia, “Croat (coin)” (Internet Archive copy, 2025-11-17)',
+		url: 'https://en.wikipedia.org/wiki/Croat_(coin)',
+		text: 'https://web.archive.org/web/20251117143655id_/https://en.wikipedia.org/wiki/Croat_(coin)',
+		html: true
+	},
+	'cawiki-croat': {
+		citation: 'Viquipèdia (Català), “Croat (moneda)” (Internet Archive copy, 2026-04-17)',
+		url: 'https://ca.wikipedia.org/wiki/Croat_(moneda)',
+		text: 'https://web.archive.org/web/20260417125212id_/https://ca.wikipedia.org/wiki/Croat_(moneda)',
+		html: true
+	},
+	'cawiki-moneda-catalana': {
+		citation: 'Viquipèdia (Català), “Moneda catalana” (Internet Archive copy, 2026-04-22)',
+		url: 'https://ca.wikipedia.org/wiki/Moneda_catalana',
+		text: 'https://web.archive.org/web/20260422190505id_/https://ca.wikipedia.org/wiki/Moneda_catalana',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
@@ -1975,7 +1999,8 @@ export const BOOKS = {
 			['3-51 grams', '3.51 grams'],
 			['below 3-40 g,', 'below 3.40 g,'],
 			// ī as t.
-			['leading amtrs', 'leading amīrs']
+			['leading amtrs', 'leading amīrs'],
+			['648/117I-1250', '648/1171-1250']
 		]
 	},
 	'munro-2009': {
