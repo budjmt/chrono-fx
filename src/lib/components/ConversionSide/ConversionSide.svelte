@@ -177,7 +177,8 @@
 		visibility: hidden;
 	}
 	.derived.shown {
-		visibility: visible;
+		/* Not `visible`, which would show it while app.html hides the page (data-pending). */
+		visibility: inherit;
 	}
 	.when {
 		margin-left: 0.4em;
