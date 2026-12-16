@@ -2000,7 +2000,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Yugoslav dinar's dollar peg, the tögrög's ruble par, Egypt's piastre and Nepal's rupee) are not filled.
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
-  CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced
+  CFA franc (1.7, B) and to the CFP franc (2.40 in December 1945, B; a duplicate link of 2026-12-15 removed 2026-12-16). Not linked: Haiti's first gourde (it replaced
   Saint-Domingue's colonial livre, not the livre tournois), the assignat ruble (a paper ruble beside the silver one; a
   link would loop), and the Wallachian leu (named after the Dutch lion thaler, not in the catalogue).
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each

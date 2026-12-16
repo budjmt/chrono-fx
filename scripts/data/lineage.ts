@@ -2231,10 +2231,10 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Madagascar’s franc “was pegged at par to the French franc”; the Madagascar-Comores CFA franc “replaced the franc of Madagascar on 26 December 1945”, and “The CFA franc was worth 1.7 French francs until 1948”.'
 	}),
-	link('X-FRR', 'XPF', '1945-12-26', 2.4, 'C', {
+	link('X-FRR', 'XPF', '1945-12-26', 2.4, 'B', {
 		...WIKI('CFP franc', '2026-12-16'),
 		informational: true,
-		note: '“The CFP franc was created in December 1945, together with the CFA franc”, to spare the colonies the French franc’s devaluation; it was given a fixed rate only in 1949. The ratio is the app’s own rate for 1946, 2.40 French francs (derived).'
+		note: '“The CFP franc was created in December 1945, together with the CFA franc”, to spare the colonies the French franc’s devaluation, “From F.CFP 1 = FF 2.40 (FF = French franc) in December 1945”. It was pegged to the dollar, not the franc, until September 1949; each converts by its own value, not through this link.'
 	}),
 	// R-024 (2026-12-16): successors for the currencies that had none, shown only. Where no source
 	// gives a rate, the ratio is the two currencies' metal in the app's own data (derived).
@@ -3318,11 +3318,6 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Pakistani rupee', '2026-12-15'),
 		informational: true,
 		note: 'Pakistan used Indian notes until 1948; its rupee was at parity with the Indian until 1949. Each converts by its own value, not through this link.'
-	}),
-	link('X-FRR', 'XPF', '1945-12', 2.4, 'B', {
-		...WIKI('CFP franc', '2026-12-15'),
-		informational: true,
-		note: 'The CFP franc was created in December 1945 at 2.40 French francs, sparing the Pacific territories the franc’s devaluation. Each converts by its own value, not through this link.'
 	}),
 	link('NLG', 'BEF', '1832', 4.5 / 9.613, 'C', {
 		...WIKI('Belgian franc', '2026-12-15'),

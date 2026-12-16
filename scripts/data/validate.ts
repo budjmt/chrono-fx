@@ -227,8 +227,12 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 		}
 	}
 	const next = new Map<string, (typeof history.lineage)[number][]>();
+	const pairs = new Set<string>();
 	for (const l of history.lineage) {
 		const name = `lineage ${l.from}→${l.to}`;
+		// One link a pair: a second, added separately, would show twice and may disagree.
+		if (pairs.has(name)) problems.push(`${name}: linked twice`);
+		pairs.add(name);
 		if (!ids.has(l.from) || !ids.has(l.to)) problems.push(`${name}: endpoint not in the catalog`);
 		if (!(Number.isFinite(l.ratio) && l.ratio > 0)) problems.push(`${name}: ratio ${l.ratio}`);
 		try {
