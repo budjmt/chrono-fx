@@ -2422,13 +2422,23 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   `Ls` (Latvijas Lauksaimnieks, 1 November 1933), X-LTS `Lt` (Žemės ūkio ministerijos metraštis 1918–1938, p. 57)
   and X-LUR, whose Mémorial of 1935 writes `fr.`, not Wikipedia's `F`. Still without a document: X-HTA `G` (the
   books of 1835–62 on the Internet Archive write no amounts in gourdes) and TMM `m`. CLDR has nothing for the
-  rest. These are leads, not evidence; each needs a document of its own years writing an amount:
-  - **The successor's sign, from an article the two share:** ALK and X-ALF `L`; AOK `Kz`; ISJ `kr`; NIC and
-    X-NIR `C$`; X-KPA `₩`; X-LAL and X-LRK `₭`; VNN `₫`; X-KHL `៛`; X-PLO, X-PLL, X-PLG and X-PLB `zł`; X-QDR
-    `QR`; X-LSP `LS`; X-GNR `FG`; X-MGC `FC`; X-GYB `$`; X-THS `฿`.
-  - **In the infobox but not the text:** BGO `лв.`; the Yugoslav dinars (X-YUA, X-YUF, YUD, YUN, X-YUO, X-YUG,
-    YUR, YUM) `din.`/`дин.`; X-HUK `K`; X-AHG `Fl.`; X-AFR `Rs`; MCF `F`; X-GRR `δρχ.`; X-UYN `$`; X-XCD `$`;
-    X-SVP `Đ`; X-HTB `G`.
+  rest. A second pass, through the Internet Archive's full-text search, found eight more in documents of their
+  time, each checked on the page scan (commit `R-056: signs for eight more…`): X-AHG `fl.`, X-GRR `δρχ.`, BGO
+  `лв.`, X-YUA `Din`, X-PLO `złp.`, X-PLL and X-PLG `zł`, X-HUK `K`. What is left are leads, not evidence; each
+  needs a document of its own years writing an amount:
+  - **The successor's sign, from an article the two share:** ALK and X-ALF `L`; ISJ `kr`; NIC and X-NIR `C$`;
+    X-KPA `₩`; X-LAL and X-LRK `₭`; VNN `₫`; X-KHL `៛`; X-PLB `zł`; X-QDR `QR`; X-LSP `LS`; X-GNR `FG`; X-MGC
+    `FC`; X-GYB `$`; X-THS `฿`.
+  - **In the infobox but not the text:** the later Yugoslav dinars (X-YUF, YUD, YUN, X-YUO, X-YUG, YUR, YUM)
+    `din.`/`дин.`; MCF `F`; X-UYN `$`; X-XCD `$`; X-SVP `Đ`; X-HTB `G`.
+  - **Found but not yet enough:** AOK `Kz`, which _Angola – Natureza, População, Economia_ (1986), pp. 258–259
+    (archive.org `angolanatureza`), writes only as a unit on table rows ("milhões de Kz"); X-AFR `Rs.`, in a
+    British report of 1922 ("Rs. 100 Kabuli = Rs. 32 Indian") reprinted in _Foreign Office: Confidential Print
+    Afghanistan 1922–1957_ (archive.org `afghanistan-from-the-foreign-office-files`), page not yet found; X-KHL
+    `Rls`, in English-language IMF and ECAFE reports (1956, 1966), not Cambodian writing; ISJ `kr.`, in
+    Kvennablaðið (1918) and Tímarit (1929), neither checked on the scan.
+  - **Not to be confused:** "L. S." in French mandate documents for Syria is _locus sigilli_, not the pound.
+    The Internet Archive's full-text search drops `$` from queries, so the dollar currencies need another route.
   - **Disputed:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but EEK is cited as `kr` from
     Estonian documents.
 
