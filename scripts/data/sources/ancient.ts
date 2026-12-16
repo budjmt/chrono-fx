@@ -1111,6 +1111,21 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ducat'
 	},
 	{
+		id: 'X-CNB',
+		name: 'Cowrie (Yunnan)',
+		aliases: ['cowrie', 'cowries', 'cowry', 'shell money', 'bazi', 'haiba', 'Yunnan', 'Dali'],
+		minorUnits: 0,
+		issuers: [],
+		region: 'asia',
+		// Valued from the start of Yuan to the end of Ming (Peng, p. 556); given up after Sun Kewang
+		// entered Yunnan in 1647, Peng says probably.
+		validFrom: 1271,
+		validTo: 1647,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Shell money'
+	},
+	{
 		id: 'X-NGC',
 		name: 'Cowrie (Guinea coast)',
 		aliases: [
@@ -8606,6 +8621,37 @@ const aksum = (
  */
 const BATTUTA = (quote: string | string[]) => doc('gibb-1929', quote);
 /**
+ * Cowries in Yunnan (R-024, 2026-12-15), from Peng Xinwei's Monetary History of China, p. 556:
+ * the bazi or haiba sea-cowry, reckoned by the string of 80, in ounces (liang) of silver at four
+ * points from the start of Yuan to the end of Ming. Each is one figure for a loosely dated period,
+ * so D; the liang taken as 37.301 g, as for the tael (QING_TAEL_GRAMS). Peng also gives a gold rate
+ * of 1282 (0.1 ounce of gold to 20 strings, p. 490), which is not used.
+ */
+const yunnan = (years: [Year, Year], ounces: number, when: string): Standard => ({
+	years,
+	grams: (ounces * QING_TAEL_GRAMS) / 80,
+	tier: 'D',
+	how: `Yunnan, ${when}: a string of 80 cowries worth ${ounces} ounce of silver, at 37.301 g to the ounce (liang): ${((ounces * QING_TAEL_GRAMS) / 80).toFixed(5)} g of silver a shell (derived).`,
+	cites: [
+		peng(556, [
+			'Some say that 80 cowry made up one string.',
+			{
+				'1271': 'At the beginning of Yuan a string of cowry was worth 0.12 ounce of silver.',
+				'1368': 'At the beginning of Ming, 1 string was worth 0.01 ounce of silver.',
+				'1500': 'During the middle years of Ming, a string was only worth 0.006 ounce of silver.',
+				'1620': 'By the end of Ming it had fallen to 0.0025.'
+			}[String(years[0])]!
+		])
+	],
+	source: 'peng-1994'
+});
+const YUNNAN_COWRIES: Standard[] = [
+	yunnan([1271, 1280], 0.12, 'at the start of Yuan (taken as 1271–1280)'),
+	yunnan([1368, 1398], 0.01, 'at the start of Ming (taken as the Hongwu reign, 1368–1398)'),
+	yunnan([1500, 1500], 0.006, 'in the middle years of Ming (taken as 1500)'),
+	yunnan([1620, 1644], 0.0025, 'at the end of Ming (taken as 1620–1644)')
+];
+/**
  * Cowries in West Africa (R-024, 2026-12-15), from Hogendorn and Johnson, The Shell Money of the
  * Slave Trade (1986), read by the Chrome worker from the user's borrowed copy. Table 9.2 gives
  * cowries to an ounce of gold for two markets, the Niger Bend and the coast, by period; Table 9.4
@@ -10334,6 +10380,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 		anchors: anchorsOf([...COWRIE_STANDARDS, ...NIGER_BEND_COWRIES])
 	},
 	{ id: 'X-NGC', hub: 'XAU', reach: REACH, anchors: anchorsOf(COAST_COWRIES) },
+	{ id: 'X-CNB', hub: 'XAG', reach: REACH, anchors: anchorsOf(YUNNAN_COWRIES) },
 	{ id: 'X-HUD', hub: 'XAU', reach: REACH, anchors: anchorsOf(HUNGARY_GOLD_STANDARDS) },
 	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
 	{ id: 'X-EGA', hub: 'XAU', reach: REACH, anchors: anchorsOf(MAMLUK_STANDARDS) },
@@ -10605,6 +10652,7 @@ export const ANCIENT_CITES = [
 		...UMAYYAD_STANDARDS,
 		...NIGER_BEND_COWRIES,
 		...COAST_COWRIES,
+		...YUNNAN_COWRIES,
 		...ABBASID_DINAR_STANDARDS,
 		...ABBASID_DIRHAM_STANDARDS,
 		...PRATIHARA_STANDARDS,

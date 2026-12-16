@@ -126,6 +126,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-086](#r-086) | Pictures not found: a Gambian pound, and missing centuries                       | P3  | open       |             |                                              |
 | [R-087](#r-087) | Egyptian wages in deben, New Kingdom, from an open scholarly source              | P3  | open       |             |                                              |
 | [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | open       |             |                                              |
+| [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | open       |             |                                              |
 
 Next free ID: **R-089**.
 
@@ -2834,3 +2835,24 @@ P3 · Suited to: Deep Research · Origin: [data-backlog §5, "Next steps", item 
   sources could give a second figure beside the result: the World Bank's PPP (`PA.NUS.PPP`, from 1990), wages or GDP
   per person for a "share of income" figure? Licences, coverage and how MeasuringWorth explains its "relative worth".
 - **Acceptance:** S1, S4, S5.
+
+<a id="r-089"></a>
+
+### R-089 · Bengal's cowries (kauri) per rupee, and cattle as a unit of account
+
+P3 · Suited to: Deep Research or Codex · Origin: the user's request of 2026-12-15 for more shell money
+
+- **Question 1:** how many cowries (kauri) went to the rupee, or to the copper pice, in Bengal, and when? The aim is a
+  "Cowrie (Bengal)" currency like the Yunnan and West African ones, valued in silver through the rupee. Dated figures
+  are needed, each with its source and page. Likely sources: Hogendorn and Johnson, _The Shell Money of the Slave
+  Trade_ (1986), chapter on the Maldives and Bengal; Prinsep's _Useful Tables_ (1834; the copy in the user's cache has
+  no cowrie rates); Perlin's work on Indian small money; Deyell, "Cowries and Coins: The Dual Monetary System of
+  the Bengal Sultanate" (_Indian Economic and Social History Review_ 47, 2010); Yang Bin, _Cowrie Shells and Cowrie
+  Money_ (2019).
+- **Question 2:** the user asked whether cattle should be added where sources treat them as a unit of account and
+  not just as wealth (Ireland's _sét_ and _cumal_, Homer's oxen as a measure of value, cattle money among peoples of
+  China's south-west, which Peng, p. 557, mentions). For each case: what the sources say the unit was worth in metal
+  or another money, with dates. Mules and asses were considered and set aside: no source found treats them as a unit
+  of account.
+- **Done 2026-12-15 (Claude Code):** the Yunnan cowrie (`X-CNB`, 1271–1647), from Peng's four silver values for a
+  string of 80, D.

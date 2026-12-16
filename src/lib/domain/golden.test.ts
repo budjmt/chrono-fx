@@ -2190,6 +2190,14 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XSN', 500, 'XAG', 500, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('values the Yunnan cowrie in silver from Peng: 80 to a string of 0.12 ounce at the start of Yuan (R-024)', () => {
+		const r = run(80, 'X-CNB', 1275, 'XAG', 1275, 'cti');
+		expect(r.ok).toBe(true);
+		near(amount(r), (0.12 * 37.301) / 31.1034768, 1e-6); // 4.476 g of silver, in troy ounces
+		expect(r).toMatchObject({ tier: 'D' });
+		expect(run(1, 'X-CNB', 1700, 'XAG', 1700, 'cti').ok).toBe(false);
+	});
+
 	it('pegs the Ecuadorian peso at 5 francs, and joins the Central American pesos to their successors (R-024)', () => {
 		near(amount(run(1, 'X-ECP', 1870, 'X-FRR', 1870, 'cti')), 5, 1e-9);
 		expect(run(1, 'X-ECP', 1870, 'X-FRR', 1870, 'cti')).toMatchObject({ tier: 'C' });
