@@ -55,9 +55,16 @@ describe('the committed summary', () => {
 		for (const [id, s] of Object.entries(currencies))
 			expect(s.prices.length || s.fx.length || Object.keys(s.goods ?? {}).length, id).toBeTruthy();
 	});
-	it('values an ancient currency by its goods, only one without prices or rates', () => {
+	it('values by goods only the years that prices and rates leave empty', () => {
 		expect(currencies['X-XBS']!.goods?.metal?.[0]).toEqual([-2599, -60, 'C']);
 		expect(currencies['X-XRD']!.goods?.wheat).toBeDefined();
-		expect(currencies['GBP']!.goods).toBeUndefined();
+		// The florin's gold before its one year of prices, 1532; nothing for a currency of today.
+		expect(currencies['X-XFF']!.goods?.metal).toEqual([[1252, 1531, 'B']]);
+		expect(currencies['X-XFF']!.prices[0]![0]).toBe(1532);
+		expect(currencies['EUR']!.goods).toBeUndefined();
+		const gbp = currencies['GBP']!;
+		const firstPrice = gbp.prices[0]![0];
+		for (const spans of Object.values(gbp.goods ?? {}))
+			for (const [, to] of spans) expect(to).toBeLessThan(firstPrice);
 	});
 });

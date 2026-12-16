@@ -553,8 +553,8 @@ export interface CurrencySummary {
 	/** Years with an exchange rate against the US dollar, and how reliably. */
 	fx: CoverageSpan[];
 	/**
-	 * For a currency with neither (one of before 1500): the years of its own an amount can be
-	 * valued today by each method that does it, by weight of metal, in wheat, in barley or in
+	 * Its own years that neither covers (all of them for one of before 1500): those an amount can
+	 * be valued today by each method that does it, by weight of metal, in wheat, in barley or in
 	 * days of work, and how reliably.
 	 */
 	goods?: Partial<Record<GoodsMethod, CoverageSpan[]>>;

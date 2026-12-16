@@ -19,11 +19,11 @@
 		fx: 'var(--text)',
 		gold: 'oklch(0.72 0.14 85)',
 		silver: 'oklch(0.66 0.01 250)',
-		wheat: 'oklch(0.72 0.13 105)',
-		barley: 'oklch(0.58 0.11 200)',
-		labour: 'var(--text)'
+		wheat: 'oklch(0.7 0.14 135)',
+		barley: 'oklch(0.62 0.1 55)',
+		labour: 'oklch(0.58 0.12 300)'
 	};
-	/** What a currency without prices or rates (one before 1500) can be valued by instead. */
+	/** What a currency's years without prices or rates (all of them before 1500) are valued by. */
 	const GOODS: {
 		method: GoodsMethod;
 		label: (c: Currency) => string;
@@ -39,19 +39,27 @@
 		{ method: 'labour', label: () => 'Days of work', colour: () => COLOUR.labour }
 	];
 
-	/** A currency's lines: its prices and rate to the dollar, or else what it is valued by. */
+	/** A currency's lines: its prices and rate to the dollar, and what its other years are valued by. */
 	export function coverageLines(c: Currency, summary: CurrencySummary | undefined): CoverageLine[] {
 		const goods = GOODS.flatMap(({ method, label, colour }) => {
 			const spans = summary?.goods?.[method];
 			return spans?.length ? [{ series: method, label: label(c), colour: colour(c), spans }] : [];
 		});
-		if (goods.length) return goods;
-		return [
-			{ series: 'prices' as const, label: 'Prices', colour: COLOUR.prices, spans: summary?.prices },
-			...(c.id === 'USD'
-				? []
-				: [{ series: 'fx' as const, label: 'Rate to USD', colour: COLOUR.fx, spans: summary?.fx }])
-		];
+		const prices = {
+			series: 'prices' as const,
+			label: 'Prices',
+			colour: COLOUR.prices,
+			spans: summary?.prices
+		};
+		const fx = {
+			series: 'fx' as const,
+			label: 'Rate to USD',
+			colour: COLOUR.fx,
+			spans: summary?.fx
+		};
+		const own = c.id === 'USD' ? [prices] : [prices, fx];
+		// Goods fill the years the others leave empty; an empty line beside them says nothing.
+		return goods.length ? [...own.filter((l) => l.spans?.length), ...goods] : own;
 	}
 </script>
 

@@ -412,6 +412,22 @@ test('a currency with no prices or rates shows what it can be valued by instead'
 	await expect(card.locator('.timeline')).toContainText('61 BCE');
 });
 
+test('a card values by gold the years before its prices, with no empty rate line', async ({
+	page
+}) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Browse currencies' }).click();
+	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+	await dialog.getByRole('searchbox').fill('X-XFF');
+	const card = dialog.getByRole('article').filter({ hasText: 'Florentine florin' });
+	const legend = card.locator('.legend');
+	await expect(legend.getByText('Prices', { exact: true })).toBeVisible();
+	await expect(legend.getByText('Gold', { exact: true })).toBeVisible();
+	await expect(legend.getByText('Rate to USD', { exact: true })).toHaveCount(0);
+	await expect(card.getByRole('button', { name: /Gold: 1252–1531/ })).toBeVisible();
+});
+
 test('cards in a row are the same height, their coverage level', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');

@@ -85,9 +85,10 @@ export function buildSummary(
 
 	/**
 	 * Each of a currency's own years by a method of the years before price indices (convert.ts),
-	 * valued today in US dollars, for a card that would otherwise show none.
+	 * valued today in US dollars, in the years its prices and rate to the dollar leave empty: all of
+	 * them for the denarius, the florin's before 1532.
 	 */
-	const byGoods = (c: Currency) => {
+	const byGoods = (c: Currency, covered: Set<number>) => {
 		const from = firstYear(c);
 		if (from === undefined) return undefined;
 		const to = Math.min(c.validTo ?? now - 1, now - 1);
@@ -95,6 +96,10 @@ export function buildSummary(
 		for (const method of GOODS_METHODS) {
 			const tiers: (Tier | null)[] = [];
 			for (let y = from; y <= to; y++) {
+				if (covered.has(y)) {
+					tiers.push(null);
+					continue;
+				}
 				const r = seriesResult(method, c, y, ctx);
 				tiers.push(r.ok ? r.tier : null);
 			}
@@ -153,7 +158,10 @@ export function buildSummary(
 		// pound's prices are known though Zimbabwe's after 1980 aren't yet.
 		const prices = sweep(c, 'prices');
 		const fx = c.id === 'USD' ? [] : sweep(c, 'fx');
-		const goods = !prices.length && !fx.length ? byGoods(c) : undefined;
+		const covered = new Set(
+			[...prices, ...fx].flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i))
+		);
+		const goods = byGoods(c, covered);
 		currencies[c.id] = {
 			prices,
 			fx,
