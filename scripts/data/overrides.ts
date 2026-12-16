@@ -2782,6 +2782,24 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		via: 'KENOM'
 	},
 	// Frankfurt's and Valencia's coins, from KENOM (the licence is the record's "Fotoinformationen", 2026-12-15).
+	'Mauritius Commercial Bank 50 dollars, 1840 (KENOM 340855)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_340855/files/images/record_DE-MUS-106425_kenom_340855_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_340855/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	'Mauritius Government 1 dollar, 1842 (KENOM 383259)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_383259/files/images/record_DE-MUS-106425_kenom_383259_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_383259/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
 	'Frankfurt goldgulden, 1508 (KENOM 389345)': {
 		image:
 			'https://www.kenom.de/api/v1/records/record_DE-MUS-099114_kenom_389345/files/images/record_DE-MUS-099114_kenom_389345_vs.jpg/full/1600,/0/default.jpg',
@@ -7476,6 +7494,23 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Monnaie - Bolivie, République, 8 soles, 1863 - btv1b11346960x (1 of 2).jpg',
 			shape: 'coin',
 			alt: 'Silver 8 soles of Bolivia, 1863 (Bibliothèque nationale de France)'
+		}
+	],
+	'X-MUD': [
+		{
+			file: 'Anchor money quarter dollar, British West Indies, 1822 (Museums Victoria 51533)',
+			shape: 'coin',
+			alt: 'Silver quarter dollar of the British "anchor money", 1822, of the type first struck, dated 1820, for Mauritius'
+		},
+		{
+			file: 'Mauritius Commercial Bank 50 dollars, 1840 (KENOM 340855)',
+			shape: 'note',
+			alt: '50 dollars note of the Mauritius Commercial Bank, 1840'
+		},
+		{
+			file: 'Mauritius Government 1 dollar, 1842 (KENOM 383259)',
+			shape: 'note',
+			alt: '1 dollar note of the Government of Mauritius, 1842'
 		}
 	],
 	'X-NPM': [

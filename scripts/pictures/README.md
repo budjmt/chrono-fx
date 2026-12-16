@@ -374,6 +374,10 @@ The Bolivian sol has the Bibliothèque nationale's 8 soles of 1832, 1844 and 186
 (KENOM, CC0); the 8 soles of 1834 and 2 soles of 1863 on Commons come from dealers (cgb, GoCoins)
 and were left out. The Afghan rupee (1891–1922) has no coin: the two on Commons were taken from
 collectors' sites, and KENOM has none.
+The Mauritian dollar (1820–1876) has the Mauritius Commercial Bank's 50 dollars of 1840 and the
+government's 1 dollar of 1842 (HVB Stiftung Geldscheinsammlung through KENOM, CC BY-NC-ND 4.0, shown
+whole) and a Museums Victoria anchor-money quarter dollar of 1822, of the type first struck for
+Mauritius in 1820; Museums Victoria's search, which might hold the 1820 pieces, is behind a bot check.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
