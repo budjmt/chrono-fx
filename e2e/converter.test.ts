@@ -898,9 +898,9 @@ test.describe('year sliders', () => {
 	test('offers "In barley" for Babylonian money, and picks it where wheat has no price', async ({
 		page
 	}) => {
-		// 1580 BCE: Babylon's barley has a price there (the Ur III norm, E) and no wheat price
-		// reaches it (wheat from barley starts in 1069 BCE; Egypt's grain begins later).
-		await page.goto('/?from=XBS&fromYear=1580BCE&to=USD&amount=1');
+		// 1700 BCE: Babylon's barley has a price there (the Ur III norm, E) and no wheat price
+		// reaches it (wheat from barley starts at the fall of Babylon, 1595 BCE).
+		await page.goto('/?from=XBS&fromYear=1700BCE&to=USD&amount=1');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 		const barley = page.getByRole('radio', { name: /^In barley/ });
 		await expect(barley).toBeVisible();

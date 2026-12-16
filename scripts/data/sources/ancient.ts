@@ -2123,9 +2123,9 @@ export function barleyNorm(): AncientAnchor[] {
 		at(-2099, -2003, 'D', 'under Ur III, 2100–2004 BCE'),
 		at(
 			-2002,
-			-1069,
+			-1595,
 			'E',
-			'2003–1070 BCE, at Ur III’s norm, as the law codes’ shekel-or-gur keeps it'
+			'2003–1596 BCE, at Ur III’s norm, as the law codes’ shekel-or-gur keeps it'
 		)
 	];
 }
@@ -2265,6 +2265,8 @@ const WESZELI_NORM_CITES = [
 			'The rate of 90 l for 1 shekel of silver is well attested in these periods',
 			'RA 77, 143ff. (BM 139424, 1982-10-2), 18-29, Nabû-šuma-libūr 1 (1034* BC)',
 			'BBS 9 II 35. III 11-12. 16-22, Nabû-mukīn-apli 25! (954* BC)',
+			'BBS 7 I 15-26, Marduk-nadin-aḫḫē — (1100*-1083* BC)',
+			'34;1.2.0 (...), the sūtu of 12 l, for 137 sh (BBS 7 I 21)',
 			'47 (kurru) (...), the sūtu of 6 l, for 94 sh (BBS 9 II 35)'
 		]
 	)
@@ -2289,14 +2291,22 @@ function earlyBarley(): AncientAnchor[] {
 	});
 	return [
 		{
-			year: (-1068 + -722) / 2,
-			span: (-722 - -1068) / 2,
+			year: (-1594 + -722) / 2,
+			span: (-722 - -1594) / 2,
 			value: perOunce(kurruGrams(2)),
 			low: perOunce(kurruGrams(2.23)),
 			high: perOunce(kurruGrams(2)),
 			tier: 'E',
 			source: 'weszeli-2010',
-			note: `Barley in Babylonia, 1069–723 BCE (the post-Kassite period): 90 litres a shekel, “well attested in these periods” (Weszeli), so 2 shekels of silver a kurru, ${g(2)} g a hectolitre (up to 2.23 shekels on her stone; derived, at 180 litres a kurru and 8.33 g a shekel). A norm, not a year’s price. ${WESZELI_NORM_CITES.map(citeText).join(' ')}`
+			note: `Barley in Babylonia, 1595–723 BCE (the Kassite and post-Kassite periods, from the fall of Babylon): 90 litres a shekel, “well attested in these periods” (Weszeli), so 2 shekels of silver a kurru, ${g(2)} g a hectolitre (up to 2.23 shekels on her stone; derived, at 180 litres a kurru and 8.33 g a shekel). A norm, not a year’s price. ${WESZELI_NORM_CITES.map(citeText).join(' ')}`
+		},
+		{
+			year: (-1099 + -1082) / 2,
+			span: (-1082 - -1099) / 2,
+			value: perOunce(kurruGrams(1.99)),
+			tier: 'D',
+			source: 'weszeli-2010',
+			note: `Barley in Babylonia, about 1100–1083 BCE (Marduk-nādin-aḫḫē’s reign, uncertain by about 5 years): 137 shekels of silver for some 34 kurru, 1.99 shekels a kurru of 180 litres, ${g(1.99)} g a hectolitre (derived, at 8.33 g a shekel), on a boundary stone (BBSt 7, I 21), as Weszeli lists it. A valuation in a land sale, not a market price. ${WESZELI_NORM_CITES.map(citeText).join(' ')}`
 		},
 		valued(1034, 'Nabû-šuma-libūr’s 1st year', 'a sale of fields from Nippur (RA 77, 143ff.)'),
 		valued(954, 'Nabû-mukīn-apli’s 25th year', 'a boundary stone (BBSt 9, II 35)'),
@@ -4292,12 +4302,10 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 				solonGrain(),
 				nbkEmmer(),
 				persepolisTarmu(),
-				...(await babylonWheatFromBarley([
-					weszeliWheat(),
-					solonGrain(),
-					nbkEmmer(),
-					persepolisTarmu()
-				])),
+				...(await babylonWheatFromBarley(
+					[weszeliWheat(), solonGrain(), nbkEmmer(), persepolisTarmu()],
+					[egyptWheat()]
+				)),
 				athensWheat(),
 				demosthenesWheat(),
 				...ptolemaicWheat(),
@@ -5666,23 +5674,48 @@ const weszeliWheat = (): AncientAnchor => ({
 	note: `Wheat in Babylonia, about 964 BCE (Nabû-mukīn-apli’s 16th year, uncertain by about 5 years): valued at 4 and 3 shekels of silver a kurru among the goods paid for two fields, ${((3.5 * BABYLON_SHEKEL_G) / KURRU_HL).toFixed(1)} g a hectolitre between them (derived, at 180 litres a kurru and 8.4 g a shekel). Valuations in a land sale, not market prices; barley in the same lists is 2 and 2.23 shekels. ${WESZELI_WHEAT_CITES.map(citeText).join(' ')}`
 });
 /**
- * Wheat in Mesopotamia, 1069–416 BCE, from barley (the user's decisions of 2026-12-15): no wheat or
+ * Wheat in Mesopotamia, 1595–416 BCE, from barley (the user's decisions of 2026-12-15): no wheat or
  * emmer price survives for most of these years in any source that could be read (Jursa leaves emmer
  * out; Vargyas 2001, which has it, could not be had), and Mesopotamia's prices are barley's. Each
- * barley point with a price of its own (the post-Kassite norm and the valuations Weszeli lists, the
- * Nineveh letter, Jursa's years, then the CC0 dataset's) gives wheat at 1.5 to 1.8 times it, with
- * its span: the ratio of the two on the boundary stone of about 964 BCE, wheat 4 shekels a kurru
- * beside barley 2.23 (I 26–27), and 3 beside 2 (V 7–9). E: a conversion, not a price. The points are
- * region 'Mesopotamia', so they join one another but not Solon's Athens or the Attic prices; the
- * years a direct price covers (about 969–959 BCE, Solon's 614–574, 571, and 509–494 BCE at
- * Persepolis) keep it.
+ * barley point with a price of its own (the Kassite and post-Kassite norm and the valuations Weszeli
+ * lists, the Nineveh letter, Jursa's years, then the CC0 dataset's) gives wheat at 1.5 to 1.8 times
+ * it, with its span: the ratio of the two on the boundary stone of about 964 BCE, wheat 4 shekels a
+ * kurru beside barley 2.23 (I 26–27), and 3 beside 2 (V 7–9). E: a conversion, not a price. The
+ * points are region 'Mesopotamia', so they join one another but not Solon's Athens or the Attic
+ * prices. Years another price covers keep it: New Kingdom Egypt's grain (1550–1070 BCE, cut out of
+ * the norm's span), and by their centre year the stone of about 964 BCE (969–959), Solon's
+ * 614–574, 571, and 509–494 BCE at Persepolis.
  */
 const WHEAT_PER_BARLEY = { low: 1.5, mid: 1.65, high: 1.8 };
-const BARLEY_WHEAT_FROM: Year = -1068;
+const BARLEY_WHEAT_FROM: Year = -1594;
 const BARLEY_WHEAT_TO: Year = -415;
-async function babylonWheatFromBarley(direct: AncientAnchor[]): Promise<AncientAnchor[]> {
+/**
+ * The parts of a barley point's span that no point of `keepOut` covers, each as a point: New Kingdom
+ * Egypt's grain keeps 1550–1070 BCE, so the norm of 1595–723 BCE gives wheat for 1595–1551 and
+ * 1069–723 BCE only.
+ */
+function outside(b: AncientAnchor, keepOut: AncientAnchor[]): AncientAnchor[] {
+	let parts: [Year, Year][] = [[b.year - b.span, b.year + b.span]];
+	for (const k of keepOut) {
+		const [klo, khi] = [k.year - k.span, k.year + k.span];
+		parts = parts.flatMap(([lo, hi]): [Year, Year][] =>
+			hi < klo || lo > khi
+				? [[lo, hi]]
+				: [
+						...(lo < klo ? [[lo, klo - 1] as [Year, Year]] : []),
+						...(hi > khi ? [[khi + 1, hi] as [Year, Year]] : [])
+					]
+		);
+	}
+	return parts.map(([lo, hi]) => ({ ...b, year: (lo + hi) / 2, span: (hi - lo) / 2 }));
+}
+async function babylonWheatFromBarley(
+	direct: AncientAnchor[],
+	keepOut: AncientAnchor[]
+): Promise<AncientAnchor[]> {
 	const covered = (year: Year) => direct.some((d) => Math.abs(year - d.year) <= d.span);
 	return [...earlyBarley(), ...(await babylonBarleyAll())]
+		.flatMap((b) => outside(b, keepOut))
 		.filter((b) => b.year >= BARLEY_WHEAT_FROM && b.year <= BARLEY_WHEAT_TO && !covered(b.year))
 		.map((b) => {
 			const grams = TROY_OUNCE / b.value;

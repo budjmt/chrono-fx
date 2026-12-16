@@ -1581,6 +1581,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
     "concern particularly difficult years" (Jursa, p. 814) and are not used. The Ur III convention ends at 1070 BCE.
     `X-XWT`: wheat at 1.5–1.8 times each of these, with its span, E; the region is now `Mesopotamia`. The stone of
     about 964 BCE (969–959) and Solon (614–574) keep their years; wheat gives no result for 616–615 BCE.
+  - Extended again, to fill 1601–1551 BCE as the user asked: Weszeli's note 33 speaks of the kudurrus "be they of
+    the Kassite or post-Kassite period", so the barley norm now runs 1595–723 BCE, from the fall of Babylon, with her
+    BBSt 7 (I 21; Marduk-nādin-aḫḫē, about 1100–1083 BCE) at 1.99 shekels a kurru, D. The Ur III convention ends at
+    1596 BCE. Wheat from the norm covers 1595–1551 BCE; New Kingdom Egypt's grain (1550–1070 BCE) is cut out of the
+    norm's span for wheat (`outside` in ancient.ts), so Egypt keeps those years. Before 1595 BCE wheat has no price.
 
 - **Wheat in Athens, about 335 BCE (2026-12-14, R-088):** Demosthenes, _Against Phormio_ 39, in A. T. Murray's
   translation (1936) as the Perseus Digital Library gives it (CC BY-SA, canonical-greekLit): "when grain earlier

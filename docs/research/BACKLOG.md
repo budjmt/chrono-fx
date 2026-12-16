@@ -2733,8 +2733,8 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   the database says; a year earlier; raised 7% to Rogers's), C; the hyperpyron's wheat 1161, about 1170 (E) and 1227
   (D) from Morrisson and Cheynet's Table 5; Egypt 1–24 CE from Harper (D); New Kingdom grain at 2 deben a khar (Eyre
   n. 114, E); Sicily 73–71 BCE from Cicero, _Against Verres_ (D).
-- **Gap:** `X-XWT` gives no result for 1071–1072, 1601–1551 BCE, 616–615 BCE and 419–416 BCE. 1069–416 BCE is wheat
-  from Mesopotamia's barley (E) since 2026-12-15, apart from the direct prices.
+- **Gap:** `X-XWT` gives no result before 1595 BCE, nor for 1071–1072, 616–615 BCE and 419–416 BCE. 1595–1551 and
+  1069–416 BCE are wheat from Mesopotamia's barley (E) since 2026-12-15, apart from the direct prices.
 - **Done 2026-12-14 (Claude Code, the user's decision):** Clark's 1209–1236 wheat from his GPIH file (harvest
   years 1208–1235, C). No licence is stated by GPIH or on Clark's data page, and his working paper on the medieval
   grain market prints only figures; the user chose to cite the prices as facts. The file's values equal Allen–Unger's
@@ -2809,7 +2809,12 @@ P3 · Suited to: Codex · Origin: the wheat pass of 2026-12-14 ([m0-data-sources
   shekel of silver is well attested in these periods", n. 33; 2 shekels a kurru, E, 1069–723 BCE), her dated
   valuations RA 77 (about 1034 BCE) and BBSt 9 (about 954 BCE) at 2 (D), and Nineveh's 100 litres a shekel in a
   good year of the late 8th century (ND 2355, from Jursa 2010, p. 815, E), joined to 617 BCE; wheat at 1.5–1.8 times
-  it, E, region now `Mesopotamia`. The Ur III convention now ends at 1070 BCE.
+  it, E, region now `Mesopotamia`. The Ur III convention now ends at 1070 BCE. **Done 2026-12-15 (Claude Code, the
+  user's request to fill 1601–1551 BCE):** Weszeli's norm covers "the Kassite or post-Kassite period", so it now
+  runs from the fall of Babylon, 1595–723 BCE, with her BBSt 7 valuation (Marduk-nādin-aḫḫē, about 1100–1083 BCE,
+  1.99 shekels, D); the Ur III convention ends at 1596 BCE. Wheat from it covers 1595–1551 BCE; New Kingdom Egypt's
+  grain keeps 1550–1070 BCE (cut out of the norm's span). 1601–1596 BCE (late Old Babylonian) stays empty: no
+  wheat price, and Jursa (2010, n. 4018) gives Old Babylonian barley only as "well above 1.5 shekels per kurru".
 - **Acceptance:** S1, S4; each figure quoted with its page and licence.
 
 ## Ideas (post-v1)

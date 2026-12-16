@@ -2450,9 +2450,9 @@ describe('golden: barley in Babylon (M5)', () => {
 		expect(barley(-202)).toMatchObject({ ok: true, tier: 'B' });
 		expect(barley(-571)).toMatchObject({ ok: true, tier: 'C' });
 		expect(barley(-200)).toMatchObject({ ok: true, tier: 'E' });
-		// Before 1069 BCE, the Ur III norm: 300 litres a shekel of 8.33 g, E (D under Ur III).
-		expect(barley(-1200)).toMatchObject({ ok: true, tier: 'E' });
-		near(amount(barley(-1200)), (OZ * OZ * 3) / 8.33, 1e-4); // OZ troy ounces of silver
+		// Before 1595 BCE, the Ur III norm: 300 litres a shekel of 8.33 g, E (D under Ur III).
+		expect(barley(-1700)).toMatchObject({ ok: true, tier: 'E' });
+		near(amount(barley(-1700)), (OZ * OZ * 3) / 8.33, 1e-4); // OZ troy ounces of silver
 		expect(barley(-2050)).toMatchObject({ ok: true, tier: 'D' });
 		expect(barley(-2600).ok).toBe(false);
 	});
@@ -2776,12 +2776,17 @@ describe('golden: Babylonian barley from Jursa, and wheat from it for 573–416 
 		near(amount(r), hl(2.115), 1e-4);
 		expect(r).toMatchObject({ tier: 'D' });
 	});
-	it('prices barley 1069–723 BCE at the post-Kassite norm of 2 shekels a kurru, E', () => {
+	it('prices barley 1595–723 BCE at the Kassite and post-Kassite norm of 2 shekels a kurru, E', () => {
 		const r = run(1, 'XAG', -850, 'X-XBL', -850, 'cti');
 		near(amount(r), hl(2), 1e-4);
 		expect(r).toMatchObject({ tier: 'E' });
 		// About 1034 BCE: RA 77, a valuation, D.
 		expect(run(1, 'XAG', -1033, 'X-XBL', -1033, 'cti')).toMatchObject({ tier: 'D' });
+		// About 1100–1083 BCE: BBSt 7, 1.99 shekels, D.
+		near(amount(run(1, 'XAG', -1090, 'X-XBL', -1090, 'cti')), hl(1.99), 1e-4);
+		// The norm reaches back to the fall of Babylon (1595 BCE); before it, Ur III's.
+		near(amount(run(1, 'XAG', -1594, 'X-XBL', -1594, 'cti')), hl(2), 1e-4);
+		near(amount(run(1, 'XAG', -1596, 'X-XBL', -1596, 'cti')), 31.1034768 / (8.33 / 3), 1e-4);
 	});
 	it('prices barley at Nineveh, late 8th century BCE, at 100 litres a shekel, E', () => {
 		near(amount(run(1, 'XAG', -719, 'X-XBL', -719, 'cti')), hl(1.8), 1e-4);
@@ -2793,9 +2798,19 @@ describe('golden: Babylonian barley from Jursa, and wheat from it for 573–416 
 		for (const y of [-1060, -957, -700, -650])
 			expect(run(1, 'XAG', y, 'X-XWT', y, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
-	it('leaves 1580 BCE to barley: the shekel converts in barley, and wheat has no price', () => {
-		expect(run(1, 'X-XBS', -1579, 'USD', 2019, 'barley').ok).toBe(true);
-		expect(run(1, 'XAG', -1579, 'X-XWT', -1579, 'cti').ok).toBe(false);
+	it('takes wheat 1595–1551 BCE from the Kassite norm, and leaves 1550–1070 BCE to Egypt', () => {
+		near(amount(run(1, 'XAG', -1579, 'X-XWT', -1579, 'cti')), hl(2) / 1.65, 1e-4);
+		// Egypt's one notional value for the New Kingdom, the same in 1550 and 1300 BCE.
+		near(
+			amount(run(1, 'XAG', -1299, 'X-XWT', -1299, 'cti')),
+			amount(run(1, 'XAG', -1549, 'X-XWT', -1549, 'cti')),
+			1e-9
+		);
+	});
+	it('leaves 1700 BCE to barley: the shekel converts in barley, and wheat has no price', () => {
+		expect(run(1, 'X-XBS', -1699, 'USD', 2019, 'barley').ok).toBe(true);
+		expect(run(1, 'XAG', -1699, 'X-XWT', -1699, 'cti').ok).toBe(false);
+		expect(run(1, 'XAG', -1596, 'X-XWT', -1596, 'cti').ok).toBe(false);
 	});
 	it('takes wheat in 573 BCE as 1.65 times barley’s 1.3 shekels, E', () => {
 		const r = run(1, 'XAG', -572, 'X-XWT', -572, 'cti');
