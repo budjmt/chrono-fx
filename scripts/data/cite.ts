@@ -955,6 +955,60 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20261102160453id_/https://en.wikipedia.org/wiki/Vanuatu_vatu',
 		html: true
 	},
+	'enwiki-argentine-peso-1983-1985': {
+		citation: 'Wikipedia, “Argentine peso (1983–1985)” (Internet Archive copy, 2026-07-30)',
+		url: 'https://en.wikipedia.org/wiki/Argentine_peso_(1983–1985)',
+		text: 'https://web.archive.org/web/20260730211744id_/https://en.wikipedia.org/wiki/Argentine_peso_(1983–1985)',
+		html: true
+	},
+	'enwiki-eastern-caribbean-dollar': {
+		citation: 'Wikipedia, “Eastern Caribbean dollar” (Internet Archive copy, 2026-10-28)',
+		url: 'https://en.wikipedia.org/wiki/Eastern_Caribbean_dollar',
+		text: 'https://web.archive.org/web/20261028021052id_/https://en.wikipedia.org/wiki/Eastern_Caribbean_dollar',
+		html: true
+	},
+	'enwiki-armenian-dram': {
+		citation: 'Wikipedia, “Armenian dram” (Internet Archive copy, 2026-12-07)',
+		url: 'https://en.wikipedia.org/wiki/Armenian_dram',
+		text: 'https://web.archive.org/web/20261207222809id_/https://en.wikipedia.org/wiki/Armenian_dram',
+		html: true
+	},
+	'enwiki-bhutanese-ngultrum': {
+		citation: 'Wikipedia, “Bhutanese ngultrum” (Internet Archive copy, 2026-11-02)',
+		url: 'https://en.wikipedia.org/wiki/Bhutanese_ngultrum',
+		text: 'https://web.archive.org/web/20261102160444id_/https://en.wikipedia.org/wiki/Bhutanese_ngultrum',
+		html: true
+	},
+	'enwiki-gambian-dalasi': {
+		citation: 'Wikipedia, “Gambian dalasi” (Internet Archive copy, 2026-11-03)',
+		url: 'https://en.wikipedia.org/wiki/Gambian_dalasi',
+		text: 'https://web.archive.org/web/20261103193904id_/https://en.wikipedia.org/wiki/Gambian_dalasi',
+		html: true
+	},
+	'enwiki-gold-as-an-investment': {
+		citation: 'Wikipedia, “Gold as an investment” (Internet Archive copy, 2026-12-14)',
+		url: 'https://en.wikipedia.org/wiki/Gold_as_an_investment',
+		text: 'https://web.archive.org/web/20261214213346id_/https://en.wikipedia.org/wiki/Gold_as_an_investment',
+		html: true
+	},
+	'enwiki-cayman-islands-dollar': {
+		citation: 'Wikipedia, “Cayman Islands dollar” (Internet Archive copy, 2026-11-02)',
+		url: 'https://en.wikipedia.org/wiki/Cayman_Islands_dollar',
+		text: 'https://web.archive.org/web/20261102160448id_/https://en.wikipedia.org/wiki/Cayman_Islands_dollar',
+		html: true
+	},
+	'enwiki-lithuanian-talonas': {
+		citation: 'Wikipedia, “Lithuanian talonas” (Internet Archive copy, 2026-10-11)',
+		url: 'https://en.wikipedia.org/wiki/Lithuanian_talonas',
+		text: 'https://web.archive.org/web/20261011215649id_/https://en.wikipedia.org/wiki/Lithuanian_talonas',
+		html: true
+	},
+	'enwiki-moroccan-dirham': {
+		citation: 'Wikipedia, “Moroccan dirham” (Internet Archive copy, 2026-11-05)',
+		url: 'https://en.wikipedia.org/wiki/Moroccan_dirham',
+		text: 'https://web.archive.org/web/20261105130851id_/https://en.wikipedia.org/wiki/Moroccan_dirham',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',

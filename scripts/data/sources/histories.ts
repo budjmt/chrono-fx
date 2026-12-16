@@ -866,6 +866,12 @@ export const HISTORIES: History[] = [
 					'enwiki-gurjara-pratihara',
 					'The power of the Pratihara dynasty was weakened by dynastic strife, and further diminished as a result of a great raid led by the Rashtrakuta ruler Indra III who, in about 916, sacked Kannauj. Under a succession of rather obscure rulers, the dynasty never regained its former influence. Their feudatories became increasingly powerful, throwing off their allegiance until, by the end of the tenth century, the dynasty controlled little more than the Gangetic Doab.'
 				)
+			),
+			en(
+				doc(
+					'enwiki-gurjara-pratihara',
+					'Much reduced territory of the Gurjara-Pratihara in 1000, and neighbouring South Asian polities, on the eve of the Ghaznavid invasions of the subcontinent.'
+				)
 			)
 		]
 	},
@@ -1157,6 +1163,13 @@ export const HISTORIES: History[] = [
 				doc('enwiki-shell-money', [
 					'In West Africa the cowrie shell was widely used, including regions far from the coast. By the early 16th century European traders were importing thousands of kilograms of cowries to trade for cloth, food, wax, hides, and other goods as well as slaves.',
 					'Around 1850 the German explorer Heinrich Barth found it fairly widespread in Kano, Kuka, Gando, and even Timbuktu.'
+				])
+			),
+			en(
+				doc('gibb-1929', [
+					'I saw them being sold at',
+					'at the rate of 1,150 for a gold dinar.',
+					'fifty-three [28th June 1352] and of my departure from it 22nd Muharram of the year fifty-four [27th February 1353].'
 				])
 			)
 		]
@@ -4802,6 +4815,278 @@ export const HISTORIES: History[] = [
 					"Vanuatu's first post-colonial coin was a 50 vatu coin introduced in 1981 and commemorated 1 year of independence. It was struck in pure nickel like previous issues and was released into circulation, though originally its release was targeted more towards collectors. Shortly thereafter, in 1983, 1, 2, and 5 vatu coins were released in aluminium bronze and 10, 20, and 50-vatu coins were introduced in cupro-nickel, replacing the coinage of the New Hebrides Franc as the new circulation currency. This also replaced the Australian currency that was circulating in the British controlled islands. All Vanuatuan coins depict the Vanuatuan coat of arms, consisting of a native warrior in front of a whorled pig's tusk, a traditional item of value. The reverses depict other traditional items of value."
 				)
 			)
+		]
+	},
+	{
+		id: 'X-ITG',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-genoese-lira',
+					'The Genoese lira (Italian: Lira genovese) was the currency of the Republic of Genoa until 1797.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-genoese-lira',
+					'The mint in the Republic of Genoa began its production around 1138,'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-genoese-lira',
+					'with coins introduced in line with similar versions issued in the rest of Europe, as follows:'
+				)
+			},
+			en(
+				doc(
+					'enwiki-genoese-lira',
+					"The gold Genovino d'oro in 1252, at about the same time as the Florentine florin; of 3.5 g fine gold, and worth 1⁄2 lira (each lira worth either 7 g fine gold or 70 g fine silver);"
+				)
+			),
+			en(
+				doc(
+					'enwiki-genoese-lira',
+					"With the decline in the fortunes of the Genoese banks and the Spanish Empire in the 17th century, however, the Genoese lira also depreciated substantially. The silver scudo's value increased to 6.5 lire in 1646, 7.4 lire in 1671, and 8.74 lire just before the Austrian occupation of Genoa in 1746."
+				)
+			)
+		]
+	},
+	{
+		id: 'XCD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-eastern-caribbean-dollar',
+					'In 1965, the British West Indies dollar of the now defunct West Indies Federation was replaced at par by the Eastern Caribbean dollar and the BCCB was replaced by the Eastern Caribbean Currency Authority or ECCA'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-eastern-caribbean-dollar',
+					'(established by the Eastern Caribbean Currency Agreement 1965). British Guiana withdrew from the currency union the following year. Grenada, which had used the Trinidad and Tobago dollar from 1964, rejoined the common currency arrangement in 1968.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-eastern-caribbean-dollar',
+					'Barbados withdrew from the currency union in 1972, following which the ECCA headquarters were moved to St. Kitts.'
+				)
+			},
+			en(
+				doc(
+					'enwiki-eastern-caribbean-dollar',
+					'Between 1965 and 1983, the Eastern Caribbean Currency Authority issued the EC$, with banknotes from 1965 and coins from 1981. The EC$ is now issued by the Eastern Caribbean Central Bank, based in the city of Basseterre, in Saint Kitts and Nevis. The bank was established by an agreement (the Eastern Caribbean Central Bank Agreement) signed at Port of Spain on 5 July 1983.'
+				)
+			)
+		]
+	},
+	{
+		id: 'AMD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-armenian-dram',
+					"In the immediate aftermath of the collapse of the Soviet Union, attempts were made to maintain a common currency (the Russian rouble) among CIS states. Armenia joined this rouble zone. However it soon became clear that maintaining a currency union in the unstable political and economical circumstances of the post-Soviet states would be very difficult. The Rouble Zone effectively collapsed with the unilateral 1993 Russian monetary reform process. As a result, the remaining CIS participants – Kazakhstan, Uzbekistan, Turkmenistan, Moldova, Armenia and Georgia – were 'pushed out' and forced to introduce separate currencies. Armenia was one of the last countries to do so when it introduced the dram on 22 November 1993."
+				)
+			)
+		]
+	},
+	{
+		id: 'ARP',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-argentine-peso-1983-1985',
+					'The peso argentino was the currency of Argentina between 1 June 1983, and 14 June 1985. It was subdivided into 100 centavos. The symbol was $a. The ISO 4217 code was ARP.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-argentine-peso-1983-1985',
+					'The peso argentino replaced the peso ley at a rate of 1 peso argentino = 10,000 pesos ley. It was itself replaced by the austral at a rate of 1 austral = 1000 pesos argentinos.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BTN',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-bhutanese-ngultrum',
+					'While the Bhutanese government developed its economy in the early 1960s, monetization in 1968 led to the establishment of the Bank of Bhutan. As monetary reforms took place in 1974, the Ngultrum was officially introduced as 100 Chhetrum equal to 1 Ngultrum. The Ngultrum retained the peg to the Indian rupee at par, which the Bhutanese coins had maintained.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-bhutanese-ngultrum',
+					'The Ministry of Finance issued its first banknotes in 1974 in denominations of Nu.1, Nu.5, Nu.10 and Nu.100. This was followed by the establishment of the Royal Monetary Authority of Bhutan as the central bank of Bhutan in 1982, which took over the authority to issue banknotes in 1983, replacing the authority of the Ministry of Finance.'
+				)
+			)
+		]
+	},
+	{
+		id: 'GMD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-gambian-dalasi',
+					'The dalasi is the currency of The Gambia that was adopted in 1971. One dalasi is divided into one hundred bututs.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-gambian-dalasi',
+					'The dalasi is subdivided into 100 bututs. It replaced the Gambian pound at a rate of 1 pound per 5 dalasis, i.e. 1 dalasi equalling 0.2 pound or 4 shillings.'
+				)
+			)
+		]
+	},
+	{
+		id: 'XAU',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-gold-as-an-investment',
+					'Gold has been used throughout history as money and has been a relative standard for currency equivalents specific to economic regions or countries, until recent times. Many European countries implemented gold standards in the latter part of the 19th century until these were temporarily suspended in the financial crises involving World War I.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-gold-as-an-investment',
+					'After World War II, the Bretton Woods system pegged the United States dollar to gold at a rate of US$35 per troy ounce. The system existed until the 1971 Nixon shock, when the US unilaterally suspended the direct convertibility of the United States dollar to gold and made the transition to a fiat currency system. The last major currency to be divorced from gold was the Swiss franc in 2000.'
+				)
+			}
+		]
+	},
+	{
+		id: 'KYD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-cayman-islands-dollar',
+					'The Cayman Islands dollar was introduced in 1972 (10 years after separation from the Colony of Jamaica), replacing the Jamaican dollar at par. Jamaican currency and Cayman Islands dollars both remained legal tender until 31 August 1972,'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-cayman-islands-dollar',
+					'when Jamaican currency ceased to be legal tender. The Cayman Islands dollar has been pegged to the United States dollar at 1 Cayman Islands dollar = 1.2 U.S. dollars since 1 April 1974, when the Currency Law of 1974 was enacted.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-cayman-islands-dollar',
+					'In 1983, the 1974 law was repealed and replaced by the Currency Law Revised, which itself was replaced in 1997 by section 22 of the Monetary Authority Law.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-cayman-islands-dollar',
+					'Under section 22 of the 2013 revision of the Monetary Authority Law, the value of the Cayman dollar in United States Dollars is determined by the Governor.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-cayman-islands-dollar',
+					'In February 2023, it was reported that the Monetary Authority was seeking public input for a new set of coin and banknote designs, which will feature King Charles III. Following the completion of this process, the Monetary Authority will authorise production of the new designs, then gradually phase them into circulation.'
+				)
+			},
+			en(
+				doc(
+					'enwiki-cayman-islands-dollar',
+					'The Cayman Islands dollar has been pegged to the United States dollar at 1 Cayman Islands dollar = 1.2 U.S. dollars since 1 April 1974.'
+				)
+			)
+		]
+	},
+	{
+		id: 'LTT',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-lithuanian-talonas',
+					'On 5 August 1991, as a response to public complaints about inflation, the Lithuanian government introduced the talonas, paid out as a supplement to the salaries in rubles.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-lithuanian-talonas',
+					'It was a quick and unforeseen reform pushed by the Prime Minister of Lithuania Gediminas Vagnorius. At first, it was very similar to ration coupons: every person received 20% of his/her salary in talonas up to a maximum of 200 talonai. In order to buy goods other than food, the price had to be paid in rubles and again in talonas (for example, if a product cost 50 rubles, a person had to pay 50 rubles and 50 talonai to buy it). That was done to prevent foreigners from other Soviet states to take goods out of the country - foreigners who only had rubles were unable to acquire the goods.'
+				)
+			},
+			en(
+				doc(
+					'enwiki-lithuanian-talonas',
+					'In the summer of 1992, everybody anticipated that the talonas would shortly be replaced by a permanent currency, the litas. Lithuania was desperately lacking cash (some workers were paid in goods rather than in cash) as Russia tightened its monetary policy. In addition, litas coins and banknotes had already been produced and shipped to Lithuania from abroad. However, on 1 May 1992, it was decided to reintroduce the talonas as an independent, temporary currency to circulate alongside the ruble in hopes to deal with inflation. A dual currency system was created. On 1 October 1992, the ruble was completely abandoned and replaced by the talonas.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-lithuanian-talonas',
+					'Lithuania was the last of the Baltic states to abandon the ruble. The self-imposed deadlines to introduce the litas were continuously postponed without clear explanations.'
+				)
+			},
+			en(
+				doc(
+					'enwiki-lithuanian-talonas',
+					'On 25 June 1993, the litas was introduced at the rate of 1 litas = 100 talonas.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-lithuanian-talonas',
+					'Worthless talonas were recycled into toilet paper in the Grigiškės paper factory.'
+				)
+			}
+		]
+	},
+	{
+		id: 'MAD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-moroccan-dirham',
+					'Before the introduction of a modern coinage in 1882, Morocco issued copper coins denominated in falus, silver coins denominated in dirham, and gold coins denominated in benduqi. From 1882, the dirham became a subdivision of the Moroccan rial, with 500 Mazunas = 10 dirham = 1 rial.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-moroccan-dirham',
+					'When most of Morocco became a French protectorate in 1912 it switched to the Moroccan franc. The dirham was reintroduced on 16 October 1960.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-moroccan-dirham',
+					'It replaced the franc as the major unit of currency but, until 1974, the franc continued to circulate, with 1 dirham = 100 francs. In 1974, the centime replaced the franc.'
+				)
+			}
 		]
 	}
 ];
