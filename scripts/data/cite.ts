@@ -599,6 +599,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/cu31924014007516',
 		text: 'https://archive.org/download/cu31924014007516/cu31924014007516_djvu.txt'
 	},
+	'mitchell-1908': {
+		citation:
+			'Mitchell, W. C. (1908). Gold, Prices, and Wages under the Greenback Standard. University of California Publications in Economics 1, p. 6',
+		url: 'https://archive.org/details/goldpricesandwa00mitcgoog',
+		text: 'https://archive.org/download/goldpricesandwa00mitcgoog/goldpricesandwa00mitcgoog_djvu.txt'
+	},
 	'schwab-1901': {
 		citation:
 			'Schwab, J. C. (1901). The Confederate States of America, 1861–1865: A Financial and Industrial History of the South during the Civil War. New York: Scribner, pp. 9, 65 and 166–167',

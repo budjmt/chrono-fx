@@ -44,8 +44,6 @@ Spanish dollar, valued with US prices on the way into the dollar (the inflate st
 rates, no family and no fixed-year successor, so the Spanish dollar keeps its silver after 1792. Golden tests pin
 \$96.90 of 2020 for 100 Continental dollars of 1779 and 24.443 g for the Spanish dollar of 1800 and 1815.
 
-## Still open
-
 ## The US prices before 1792 (2026-12-16)
 
 Clio Infra's US series is "1721-2010 (Reinhart)" (de Zwart, _Inflation_, the Clio Infra working paper). Its
@@ -60,6 +58,14 @@ dollars of the 1720s are inflated up to 15–20% too much, later ones by less th
 Not reached: the notes to HSUS Millennial Edition table Cc155–169 (login), Reinhart and Rogoff's own source
 notes (403 at Harvard, an access check at NBER), Bezanson (1951, not on archive.org).
 
-1. The new-tenor notes of 1780, which circulated to 1790 (Bullock, pp. 137–138).
-2. Monthly values for a high-inflation episode: the CSV holds Pennsylvania's months.
-3. Pictures of the notes.
+## Still open
+
+1. The new-tenor notes of 1780, which circulated to 1790 (Bullock, pp. 137–138). Searched 2026-12-16: Phillips
+   and Bullock give no series, only Josiah Quincy's "two dollars of it were given for one hard one" (Braintree,
+   27 November 1780; Phillips, p. 171). Not enough for a catalog entry; a source with the new emission's rates
+   by month or year is needed.
+2. Monthly values: the CSV holds Pennsylvania's months, but the app makes monthly rates only within an economy's
+   episode of high inflation, and the Continental has no price index of its own.
+
+Done 2026-12-16: pictures (a 20 dollars of 1775, University of Notre Dame, and a 1 dollar of 1776, Baker Library;
+public domain). The Massachusetts-Bay new-emission 20 dollars of 1780 on Commons is credited to a dealer's site.

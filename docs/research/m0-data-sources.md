@@ -1759,11 +1759,16 @@ US for the country filter. No economy: it has no price index yet, so only "conve
 - **Figures:** the year's mean of the months, in Confederate dollars per gold dollar: 1.07 (1861, 11 months), 1.75,
   9.01, 23.5, 57.3 (1865, 3 months).
 - **Rule (derived):** times $20.671834 an ounce, a rate to gold (`to: 'XAU'`), which `build-history.ts` crosses
-  through gold's own dollar rate, so the result is in greenbacks: 1.10, 1.54, 6.12, 11.93 and 37.25 to the paper
-  dollar. Tiers: 1861 C (quoted regularly only from July), 1862–64 B, 1865 D (three months crossed at a year's price
-  of gold that the post-war months pull down, so about a third too high).
-- **Open** (R-092): monthly rates for a high-inflation episode (the greenback's monthly gold price from Mitchell,
-  1908); a price index (Lerner 1955, or Schwab's Appendix I); April 1865.
+  through gold's own dollar rate, so the result is in greenbacks: 1.10, 1.54, 6.12 and 11.93 to the paper dollar
+  for 1861–64. Tiers: 1861 C (quoted regularly only from July), 1862–64 B.
+- **1865** (2026-12-16): month by month to the greenback, Schwab's 53, 58 and 61 over Mitchell's price of gold in
+  greenbacks in New York (_Gold, Prices, and Wages under the Greenback Standard_, 1908, public domain, archive.org
+  `goldpricesandwa00mitcgoog`, Table 2, p. 6: 216.2, 205.5 and 173.8 for 100 gold dollars, read from the page
+  image): 24.5, 28.2 and 35.1, averaged to 29.28 (`to: 'USD'`), C. Crossed at the year's 157.3 it was 37.25, D.
+- **Open** (R-092): a price index, and with it monthly rates (the app makes those only within an economy's
+  episode of high inflation). Lerner (1955) is behind JSTOR's paywall and the Millennial Edition's login (series
+  Eh128–130); Schwab's Appendix I gives 22 commodities' monthly prices (1860 = 1.00) and their groups, no general
+  index. April 1865: nothing beyond Schwab's "1000 : 1 at the end of the following month" (p. 167).
 
 ### Older currencies, and sources for them (2026-12-04)
 

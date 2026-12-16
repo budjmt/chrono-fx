@@ -993,7 +993,10 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(amount(run(1, 'USD', 1863, 'X-XCD', 1863)), 6.12, 0.005);
 		expect(run(1, 'USD', 1863, 'X-XCD', 1863)).toMatchObject({ tier: 'B' });
 		const tier = (y: number) => xcd.segments.find((g) => g[0] <= y && y <= g[1])?.[3];
-		expect([1861, 1862, 1863, 1864, 1865].map(tier)).toEqual(['C', 'B', 'B', 'B', 'D']);
+		expect([1861, 1862, 1863, 1864, 1865].map(tier)).toEqual(['C', 'B', 'B', 'B', 'C']);
+		// 1865, January to March: each month's gold price in Confederate notes over its price in
+		// greenbacks (Mitchell 1908, p. 6), averaged.
+		near(at(xcd, 1865)!, (53 / 2.162 + 58 / 2.055 + 61 / 1.738) / 3, 1e-4);
 		// No price index of its own: carried to today through the dollar's, not its own prices.
 		expect(run(100, 'X-XCD', 1864, 'USD', 2020, 'cti').ok).toBe(true);
 		expect(run(100, 'X-XCD', 1864, 'USD', 2020, 'itc').ok).toBe(false);

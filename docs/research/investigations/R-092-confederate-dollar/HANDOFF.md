@@ -34,15 +34,21 @@ Monthly data and a price index are still open.
 
 ## Still open
 
-1. **Monthly rates** for a high-inflation episode (m6-spec.md): Schwab's months, crossed with the greenback's monthly
-   price of gold (Mitchell, _Gold, Prices, and Wages under the Greenback Standard_, 1908, public domain; not read).
-   This would also fix 1865, which is about a third too high in dollars.
-2. **A price index:** Lerner (1955), eastern Confederacy, monthly, January–April 1861 = 100 (not read; behind a
-   paywall, and in _Historical Statistics of the United States_, series Eh128–130), or one built from Schwab's
-   Appendix I (public domain; not read).
-3. **April 1865** and the notes' use after the surrender.
-4. **Pictures:** Commons has many notes (public domain); for a picture pass.
-5. A symbol, if a source gives one other than `$`.
+1. **A price index:** Lerner (1955), eastern Confederacy, monthly, January–April 1861 = 100: behind JSTOR's
+   paywall, and in _Historical Statistics of the United States_, Millennial Edition, series Eh128–130, behind its
+   login. Schwab's Appendix I (the fold-out opposite p. 312, PDF page 331) was read: monthly currency prices of 22
+   commodities, 1860 = 1.00, and of their groups, with no general index; one built from it would be our own
+   construction, D at best.
+2. **Monthly rates:** the app makes monthly rates only within an economy's episode of high inflation
+   (build-history.ts `buildMonthly`), so they wait for a price index (1). The months are ready: Schwab's, and
+   Mitchell's monthly price of gold in greenbacks (1908, Table 2, pp. 5–13).
+3. **April 1865** and the notes' use after the surrender: Schwab has only "1000 : 1 at the end of the following
+   month" (p. 167).
+4. A symbol, if a source gives one other than `$`.
+
+Done 2026-12-16: **1865** month by month through Mitchell (29.28 to the greenback, C; it was 37.25, D, crossed at
+the whole year's gold), and **pictures** (a 10 dollars of 1861 and a 500 dollars of 1864, National Numismatic
+Collection, public domain).
 
 ## Review (filled in by Claude Code)
 

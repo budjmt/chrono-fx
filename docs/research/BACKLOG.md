@@ -1023,6 +1023,12 @@ the Papiermark.
   1.54, 6.12, 11.93 and 37.25 to the dollar, C, B, B, B, D. No price index, so only "convert then inflate".
   **Still open:** monthly rates (with Mitchell's 1908 greenback gold prices), a price index (Lerner 1955 or
   Schwab's Appendix I), April 1865, pictures. [Handoff](investigations/R-092-confederate-dollar/HANDOFF.md).
+- **2026-12-16, Claude Code** (commits `R-092: …`, `R-092, R-093: pictures …`): 1865 month by month to the
+  greenback through Mitchell (1908, p. 6), 29.28, C (was 37.25, D); pictures from the National Numismatic
+  Collection. Dead ends: Lerner's index (JSTOR, and the Millennial Edition's login); Schwab's Appendix I has no
+  general index; nothing for April 1865 beyond "1000 : 1". Monthly rates wait for a price index, since the app
+  makes them only within an economy's episode. **Still open:** a price index (for Deep Research: an open copy of
+  Lerner's series), then monthly rates.
 
 <a id="r-093"></a>
 
@@ -1076,6 +1082,10 @@ the Continental dollar ("not worth a Continental"), is not.
   dollars: the dollar went from 6s 4d to about 7s 6d Pennsylvania between 1720 and 1745, then held, so an amount
   of the 1720s is inflated up to 15–20% too much, one from after 1735 by less than 10% (derived, from the app's
   own rates). Within tier C; no change made. Copies in the user's cache (`.cache/R-093/`).
+- **2026-12-16, Claude Code:** pictures added (Notre Dame's 20 dollars of 1775, Baker Library's 1 dollar of 1776).
+  The new-tenor notes: no series in Phillips or Bullock, only Quincy's "two dollars of it were given for one hard
+  one" (November 1780). Monthly values wait for a price index of the Continental's own, as for R-092. **Still
+  open:** the new emission's rates, for Deep Research.
 
 <a id="r-094"></a>
 
