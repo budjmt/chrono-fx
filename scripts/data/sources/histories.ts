@@ -425,8 +425,26 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				CHALMERS(
+					152,
+					'like Barbados and Jamaica, the Bermudas based their first "denominational currency" on a sixpenny rating for the Real'
+				)
+			),
+			en(
+				CHALMERS(
+					152,
+					'formerly passed current for 4 s. per peece shold henceforward pass current betweene party and party at 5 s. per peece, provided they are silver'
+				)
+			),
+			en(
+				CHALMERS(
 					159,
 					'the colony in 1841 wisely dispensed with its old system of denominational currency by enacting that on and after 1st January 1842 the currency of the United Kingdom'
+				)
+			),
+			en(
+				CHALMERS(
+					159,
+					'the Bermudas have never allowed themselves to be drawn into the U.S. currency area.'
 				)
 			)
 		]
@@ -527,6 +545,18 @@ export const HISTORIES: History[] = [
 					'The real (plural: réis) was the currency of Portuguese Mozambique until 1914. It was equivalent to and circulated alongside the Portuguese real.',
 					'Coins specific for Mozambique were issued until 1853, whilst the first banknotes appeared in 1877. The real was replaced by the escudo at a rate of 1 escudo = 1000 réis.'
 				])
+			),
+			en(
+				doc(
+					'enwiki-mz-real',
+					'Between 1835 and 1851, crude, rectangular coins were issued. There were silver onca, worth 2880 réis, and gold 1¼ and 2½ meticais. Various foreign coins were countermarked in 1889 for use in Mozambique.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-mz-real',
+					'The Banco Nacional Ultramarino issued notes for 5000 and 20,000 réis in 1877. Additional denominations of 1000, 2000, 2500 and 10,000 réis were issued in 1878, followed by 50,000 réis in 1897. In 1909, notes were also issued denominated in libra esterlina (pound sterling).'
+				)
 			)
 		]
 	},
@@ -537,6 +567,12 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-st-real',
 					'The real was the currency of Portuguese São Tomé and Príncipe until 1914. It was equivalent to the Portuguese real. Coins were issued specifically for São Tomé and Príncipe until 1825 and banknotes were issued for the colony beginning in 1897. The real was replaced by the escudo at a rate of 1000 réis = 1 escudo.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-st-real',
+					'In 1897, the Banco National Ultramarino introduced notes for 1000, 2000, 2500, 5000, 10,000 and 20,000 réis. Denominations of 50,000 réis notes were added in 1909.'
 				)
 			)
 		]
@@ -2346,6 +2382,18 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Yugoslav dinar in Serbia and Montenegro',
 					'The 1994 dinar (ISO 4217 code: YUG) was the shortest-lived out of all incarnations of Yugoslav currency, as hyperinflation continued to intensify, and only one coin (1 dinar) was issued for it.'
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar in Serbia and Montenegro',
+					'Towards the end of the 1994 dinar, the National Bank overprinted and reissued 10 million dinara banknotes from the 1992 dinar'
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar in Serbia and Montenegro',
+					'On the day of the introduction of the novi dinar, the exchange rate of the previous dinar to the Deutsche Mark, and, hence, to the novi dinar, was approximately 1 DM or 13 million dinara. Despite not being pegged to the newest currency, the previous dinar did not fall further in value, remaining at about 12 million "1994" dinar to the novi dinar.'
 				)
 			)
 		]
@@ -5761,6 +5809,23 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-CZB',
+		excerpts: [
+			en(
+				wiki(
+					'Bohemian and Moravian koruna',
+					'The Bohemian and Moravian koruna replaced the Czechoslovak koruna at par and was replaced by the reconstituted Czechoslovak koruna, again at par. It was pegged to the Reichsmark at a rate of 1 Reichsmark = 10 koruna and was initially equal in value to the Slovak koruna, although this currency was devalued in 1940.'
+				)
+			),
+			en(
+				wiki(
+					'Bohemian and Moravian koruna',
+					'In 1940, zinc 10, 20 and 50 haléřů coins were introduced, followed by 1 koruna in 1941. The coins were minted until 1944.'
+				)
+			)
+		]
+	},
+	{
 		id: 'UAK',
 		excerpts: [
 			en(
@@ -6073,7 +6138,8 @@ export const HISTORIES: History[] = [
 			en(
 				doc('yurovsky-1925', [
 					'ordering the issue of new notes of the so-called 1922 pattern',
-					'which was made equal to 10,000 roubles of all previous issues.'
+					'which was made equal to 10,000 roubles of all previous issues.',
+					'not in the sense of its having been productive of any damaging results, but because it fixed a ratio between the old and the new denominations which required most complicated reckoning.'
 				])
 			),
 			en(
@@ -6092,6 +6158,13 @@ export const HISTORIES: History[] = [
 					'yurovsky-1925',
 					'providing for the issue of 1923 rouble notes, each one rouble of which was made equal to a hundred roubles of the 1922 pattern, or to one million roubles of all previous issues.'
 				)
+			),
+			en(
+				doc('yurovsky-1925', [
+					'persisted in calling the notes of reduced denominations',
+					'more cumbrous equivalents, and reckoning in the same, the second decree remedied the inconvenience and the population did eventually get accustomed to',
+					'roubles by the name of one rouble.'
+				])
 			),
 			en(
 				doc('yurovsky-1925-reform', [
