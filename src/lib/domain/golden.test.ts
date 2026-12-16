@@ -132,6 +132,12 @@ describe('golden: fixed legal ratios', () => {
 });
 
 describe('golden: historical exchange rates', () => {
+	it('the Romanian leu at par with the franc before its yearly rates (1867–1881)', () => {
+		const r = run(1, 'X-ROE', 1870, 'X-FRR', 1870);
+		near(amount(r), 1, 0.001);
+		expect(r.ok && r.tier).toBe('C');
+	});
+
 	it('sterling at the gold-standard parity in 1913 (≈ $4.866)', () => {
 		near(amount(run(1, 'GBP', 1913, 'USD', 1913)), 4.8665, 0.005);
 	});

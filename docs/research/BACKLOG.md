@@ -1987,6 +1987,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   The Ottoman kuruş to the Wallachian leu (1774, D, regional; the app's values give about 1¼ kuruş to the leu). The
   Netherlands Indies guilder has no predecessor link: English Wikipedia makes it the VOC's unit of account from 1602,
   so the question is the catalogue's start (1817), not a changeover.
+  The Romanian leu of 1867 had no values until its yearly rates begin in 1882; at the user's word it now holds the
+  law's par with the French franc for 1867–1881 (C; English Wikipedia, "Romanian leu": 5 g of 83.5% silver or
+  0.29032 g of gold, 20-franc pieces at par for 20 lei). A market series for the leu's paper and silver in the
+  1870s (the war years 1877–1878 above all) would replace it.
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced

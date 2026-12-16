@@ -1097,6 +1097,20 @@ export const FX_PEGS: {
 		note: 'Derived from a fixed rate. The Act of 12 April 1900 redeemed the peso at 60 US cents.',
 		cite: doc('usc-48-755', 'at rate of 60 cents per peso')
 	},
+	// R-024 (2026-12-16): the Romanian leu between its law of 1867 and its yearly rates (1882).
+	{
+		id: 'X-ROE',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1867, 1881],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The law of 22 April 1867 made the leu the franc’s equal in silver and gold, and French 20-franc pieces passed at par for 20 lei. Romania’s own coin was scarce (the first lei were struck in 1870), and before 1878 Russian silver roubles, rated high, drove native coin out, so the par is the legal value, not a market rate.',
+		cite: wiki('Romanian leu', [
+			'On 22 April 1867, a bimetallic currency was adopted, with the leu equal to 5 grams of 83.5% silver or 0.29032 grams of gold.',
+			'French 20-franc pieces (equal at par to 20 lei)',
+			'Before 1878 the silver Russian ruble was valued so highly as to drive the native coins out of circulation.'
+		])
+	},
 	{
 		id: 'X-GYB',
 		to: 'GBP',
