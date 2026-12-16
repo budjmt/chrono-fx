@@ -833,6 +833,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20260906072444id_/https://en.wikipedia.org/wiki/Pfennig',
 		html: true
 	},
+	'enwiki-parthian-coinage': {
+		citation: 'Wikipedia, “Parthian coinage” (Internet Archive copy, 2026-10-18)',
+		url: 'https://en.wikipedia.org/wiki/Parthian_coinage',
+		text: 'https://web.archive.org/web/20261018191638id_/https://en.wikipedia.org/wiki/Parthian_coinage',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',

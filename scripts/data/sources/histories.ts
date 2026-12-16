@@ -1624,6 +1624,98 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'X-LRK',
+		excerpts: [
+			en(
+				wiki(
+					'Lao kip',
+					'On 10 October 1958, the kip\'s peg switched to the US dollar, and was officially devalued from ₭35 to ₭80 per US dollar: however, the official exchange rate did not reflect market conditions at the time, with the parallel rate reaching ₭600 per dollar by the end of 1963. Laos devalued the kip again on 1 January 1964, and adopted an official rate of ₭240 per dollar and a "free market" rate of about ₭505 per dollar: the free market rate then fell to ₭600 per dollar on 8 November 1971, with the official rate being abolished on 4 April 1972.'
+				)
+			),
+			en(
+				wiki(
+					'Lao kip',
+					'In 1976, the new communist Laotian government replaced the royal kip with the liberation kip. The exchange rate was 20 royal kip per liberation kip. A currency confiscation was carried out, where individuals could exchange up to 100,000 royal kip for liberation kip, and businesses up to one million royal kip; they had to deposit the rest in state-owned banks.'
+				)
+			)
+		]
+	},
+	{
+		id: 'LAK',
+		excerpts: [
+			en(
+				wiki(
+					'Lao kip',
+					'The Pathet Lao introduced the "liberation kip" on 12 October 1968, for circulation in the areas that the group controlled.'
+				)
+			),
+			en(
+				wiki(
+					'Lao kip',
+					'In 1976, the new communist Laotian government replaced the royal kip with the liberation kip. The exchange rate was 20 royal kip per liberation kip.'
+				)
+			),
+			en(
+				wiki(
+					'Lao kip',
+					'On 16 December 1979, the former Pathet Lao "liberation kip" was replaced by the new Lao kip at a rate of 100 to 1.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DKM',
+		excerpts: [
+			en(
+				wiki(
+					'Danish rigsdaler',
+					'Several different currency systems have been used by Denmark from the 16th to 19th centuries. The krone (lit. "crown") first emerged in 1513 as a unit of account worth 8 marks. The more generally used currency system until 1813, however, was the Danish rigsdaler worth 11⁄2 krone (or schlecht daler), 6 marks, or 96 skilling.'
+				)
+			),
+			en(
+				wiki(
+					'Danish rigsdaler',
+					'In 1713, the government introduced notes for 1, 2 and 3 mark, 1, 5, 10, 25, 50 and 100 rigsdaler.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XPA',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-parthian-coinage',
+					'Parthian coinage was produced within the domains of the Parthian Empire (247 BC – 224 AD). The coins struck by the Parthians were mainly made of silver,'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-parthian-coinage',
+					'with the main currencies being the drachm and tetradrachm.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-parthian-coinage',
+					'The tetradrachm, which generally weighed around 16 g, was only minted in Seleucia, first conquered by the Parthians in 141 BC.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-parthian-coinage',
+					'Design-wise, Parthian coinage was based on Seleucid and Achaemenid satrapal coinage.'
+				)
+			}
+		]
 	}
 ];
 
