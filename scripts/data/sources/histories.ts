@@ -5088,6 +5088,454 @@ export const HISTORIES: History[] = [
 				)
 			}
 		]
+	},
+	{
+		id: 'PGK',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-papua-new-guinean-kina',
+					'The kina was introduced on 19 April 1975 and circulated along with the Australian dollar until 31 December 1975. The two currencies were equal in value (K1 = A$1). The next day, the dollar ceased to be legal tender in Papua New Guinea.[citation needed ]'
+				)
+			),
+			en(
+				doc(
+					'enwiki-papua-new-guinean-kina',
+					'Until 25 July 1976, the kina was at parity with the Australian dollar, after which it was revalued to A$1.05, then further revalued to A$1.1812 on 28 November, then devalued to A$1.155 on 13 December.'
+				)
+			)
+		]
+	},
+	{
+		id: 'RHD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-rhodesian-dollar',
+					'The dollar was introduced on 17 February 1970, roughly two weeks before the declaration of a republic on 2 March 1970. It replaced the Rhodesian pound at a rate of 2 dollars to 1 pound. The dollar proved to be a strong currency, at parity with the pound sterling right up to the very end of Rhodesia in 1980, when it was replaced by the Zimbabwean dollar at par. However, the Rhodesian dollar was never a fully convertible currency and its exchange rate was therefore not an indication of the underlying economics.'
+				)
+			)
+		]
+	},
+	{
+		id: 'RWF',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-rwandan-franc',
+					'The Belgian Congo franc became the currency of Rwanda in 1916 after Belgian forces occupied Rwanda, replacing the German East African rupie. Rwanda used the currency of the Belgian Congo until 1960, when the Rwanda and Burundi franc was introduced. Following its independence in 1962, Rwanda began issuing the Rwandan franc in 1964.'
+				)
+			)
+		]
+	},
+	{
+		id: 'SBD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-solomon-islands-dollar',
+					'The Solomon Islands dollar was introduced in 1977, replacing the Australian dollar at par, following independence. Until 1979, the two dollars remained equal, then for five months the SI$ was pegged at SI$1 = A$1.05 (apparently revalued to reduce imported inflation), and later floated. Economic stagnation ensued, so over the next 28 years, and especially during the civil war of 2000–2003, inflationary pressure reduced the Solomon Islands dollar to be worth 15 Australian cents.'
+				)
+			)
+		]
+	},
+	{
+		id: 'SDD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-sudanese-dinar',
+					'The dinar replaced the first Sudanese pound (SDP) on June 8, 1992, at a rate of SD 1 = £S.10. On January 10, 2007, a second Sudanese pound (SDG) was introduced at a rate of 1 pound = 100 dinars. According to the Bank of Sudan, the dinar was to have stopped circulating after a six-month transitional period. The pound and the dinar were to be accepted as legal currency side by side during the six-month period but cheques would be cashed in pounds from the commercial banks. The Bank of Sudan began distributing the new currency to commercial banks and sent consignments of banknotes to the south in 2007.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-sudanese-dinar',
+					'This second Sudanese pound became the only legal tender as of July 1, 2007.'
+				)
+			}
+		]
+	},
+	{
+		id: 'SZL',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-swazi-lilangeni',
+					'It was introduced in 1974 at par with the South African rand through the Common Monetary Area, to which it remains tied at a one-to-one exchange rate.'
+				)
+			)
+		]
+	},
+	{
+		id: 'TJR',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-tajikistani-ruble',
+					'Like a number of other republics of the former Soviet Union, Tajikistan continued using the Soviet and Russian rubles for a few years after independence. On 26 July 1993, when the new Russian ruble was issued, old Soviet rubles ceased to be legal tender in Russia.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-tajikistani-ruble',
+					'In Tajikistan, pre-1993 Soviet rubles ceased to be legal tender on 8 January 1994.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-tajikistani-ruble',
+					'On 10 May 1995, the Russian ruble was replaced by the Tajikistani ruble at a rate of 100:1.'
+				)
+			},
+			en(
+				doc(
+					'enwiki-tajikistani-ruble',
+					'On 30 October 2000, the somoni was introduced and replaced the ruble with 1 somoni equal to 1,000 rubles.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-tajikistani-ruble',
+					'Ruble banknotes were permitted to circulate until 1 April 2001.'
+				)
+			}
+		]
+	},
+	{
+		id: 'TND',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-tunisian-dinar',
+					'The dinar was introduced in 1960, having been established as a unit of account in 1958. It replaced the franc at a rate of 1,000 F = 1 dinar. The dinar did not follow the devaluation of the French franc in 1958, thus the exchange rate peg was abandoned. Instead a peg to the United States dollar of 1 dinar = US$2.38 was established which was maintained until 1964, when the dinar devalued to 1 dinar = $1.90. This second rate was held until the dollar was devalued in 1971.'
+				)
+			)
+		]
+	},
+	{
+		id: 'USD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-united-states-dollar',
+					'The U.S. dollar was originally defined under a bimetallic standard of 371.25 grains (24.057 g) (0.7734375 troy ounces) fine silver or, from 1834,'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-united-states-dollar',
+					'23.22 grains (1.505 g) fine gold, or $20.67 per troy ounce. The Gold Standard Act of 1900 linked the dollar solely to gold. From 1934, its equivalence to gold was revised to $35 per troy ounce. In 1971, all links to gold were repealed, ending the gold standard.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-united-states-dollar',
+					"The U.S. dollar became an important international reserve currency after the First World War, and displaced the British pound sterling as the world's primary reserve currency by the Bretton Woods Agreement towards the end of the Second World War. The dollar is the most widely used currency in international transactions,"
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-united-states-dollar',
+					'and a free-floating currency. It is also the official currency in several countries and the de facto currency in many others,'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-united-states-dollar',
+					'with Federal Reserve Notes (and, in a few cases, U.S. coins) used in circulation.'
+				)
+			},
+			en(
+				doc(
+					'enwiki-united-states-dollar',
+					'Dollars or Units—each to be of the value of a Spanish milled dollar as the same is now current, and to contain three hundred and seventy-one grains and four sixteenth parts of a grain of pure, or four hundred and sixteen grains of standard silver.'
+				)
+			)
+		]
+	},
+	{
+		id: 'WST',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-samoan-tala',
+					"The tālā was introduced on 10 July 1967, following the country's political independence from New Zealand in 1962. Until that time, Samoa had used the pound, with coins from New Zealand and its own banknotes. The tālā replaced the pound at a rate of 2 tālā = 1 pound and was, therefore, equal to the New Zealand dollar. The tālā remained equal to the New Zealand dollar until 1975."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DEC',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-delaware-pound',
+					'The pound was the currency of Delaware until 1793. Initially, sterling coin circulated along with foreign currencies.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc('enwiki-delaware-pound', 'This was supplemented by local paper money from 1723.')
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-delaware-pound',
+					'Although the local currency was denominated in £sd, it was worth less than sterling, with 1 Delaware shilling = 9 pence sterling.'
+				)
+			},
+			en(
+				doc(
+					'enwiki-delaware-pound',
+					'The State of Delaware issued Continental currency denominated in £sd and Spanish dollars, with the dollar equal to 7 shillings and 6 pence. The Continental currency was replaced by the U.S. dollar at the rate of 1000 continental dollars = 1 U.S. dollar.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MDC',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-maryland-pound',
+					'The pound (later dollar) was the currency of Maryland from 1733 until its gradual replacement with the Continental currency and later the United States dollar between the American Revolution and the early 1800s.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-maryland-pound',
+					'Initially, sterling coin circulated along with foreign coins. From 1733, this was supplemented by paper money, known as "Proclamation Money", denominated in £sd, but worth less than sterling, with 1 Maryland shilling (12 pence) = 9 pence sterling. A second "New" issue of notes was introduced in 1751, replacing the earlier notes at a rate of 1 New shilling = 1¼ Proclamation shillings.'
+				)
+			},
+			en(
+				doc(
+					'enwiki-maryland-pound',
+					'The first issues of Continental currency in Maryland were denominated in £sd and Spanish dollars at a rate of 1 dollar = 4 shillings 6 pence. In 1780 two types of continental currency were issued, one valuing the Spanish dollar at 4 shillings 6 pence (printed in red ink and known as "Red Money"), the other (printed in black ink and known as "Black Money") valuing the Spanish dollar at 7 shillings 6 pence.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PAC',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-pennsylvania-pound',
+					'The pound was the currency of Pennsylvania until 1793. It was created as a response to the global economic downturn caused by the collapse of the South Sea Company.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-pennsylvania-pound',
+					'Initially, sterling and certain foreign coins circulated, supplemented from 1723 by local paper money, colonial scrip. Although these notes were denominated in £sd, they were worth less than sterling, with 1 Pennsylvanian shilling equalling 9d sterling.'
+				)
+			},
+			en(
+				doc(
+					'enwiki-pennsylvania-pound',
+					'In March 1723, it issued Colonial Scrip, paper bills of credit to the amount of $60,000, made them a legal tender in all payments on pain of confiscating the debt or forfeiting the commodity, imposed sufficient penalties on all persons who presumed to make any bargain or sale on cheaper terms in case of being paid in gold or silver, and provided for the gradual reduction of the bills by enacting that one-eighth of the principal, as well as the whole interest, should be paid annually. Pennsylvania made no loans but on land security or plate deposited in the loan office, and obliged borrowers to pay 5% for the sums they took up. The scheme worked so well that, in the latter end of the year, the government emitted bills to the amount of $150,000 on the same terms. In 1729 there was a new emission of $150,000 to be reduced one-sixteenth a year. Pennsylvania was one of the last colonies that emitted a paper currency. In 1775, the colonial "scrip" currency was replaced by Continental currency. The Commonwealth of Pennsylvania issued Continental currency denominated in £sd and Spanish dollars, with 1 dollar equalling 7 shillings and 6 pence. The continental currency was replaced by the United States dollar at a rate of 1000 continental dollars = 1 U.S. dollar in 1793.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-VAC',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-virginia-pound',
+					'In 1645 the legislature of the Colony of Virginia prohibited barter, and valued the Spanish dollar or piece of eight at 6/–. The 1655 legislature officially devalued the Spanish dollar to 5/-.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-virginia-pound',
+					'The State of Virginia issued Continental currency denominated in £sd and Spanish dollars, with 1 dollar = 6/–. The continental currency was replaced by the U.S. dollar at a rate of 1000 continental dollars = 1 U.S. dollar.'
+				)
+			)
+		]
+	},
+	{
+		id: 'XAG',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-silver-as-an-investment',
+					'In historical bimetallic monetary systems, governments sometimes fixed legal ratios between gold and silver. In the United States, the Coinage Act of 1792 set the proportional value of gold to silver in U.S. coins at 15 to 1 by weight.'
+				)
+			)
+		]
+	},
+	{
+		id: 'ZWG',
+		excerpts: [
+			en(doc('enwiki-zimbabwe-gold', 'The Zimbabwe Gold (ZiG; code: ZWG)')),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					'is the official currency of Zimbabwe since 8 April 2024,'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					'backed by US$1.6 billion worth of hard assets: foreign currencies, gold, and other precious metals.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					'It replaced the 2019–2024 Zimbabwean dollar, which had suffered from rapid depreciation, with the official exchange rate surpassing 30,000 Zimbabwean dollars per US dollar on 5 April 2024, whilst the parallel market rate reached 40,000 per US dollar.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					'Prior to the introduction of the ZiG, annual inflation in Zimbabwe hit 55.3% in March 2024.'
+				)
+			},
+			en(doc('enwiki-zimbabwe-gold', 'Originally established at 2.50 ZiG to one USD')),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					', the ZiG began trading on 8 April 2024 at an exchange rate of 13.56 ZiG to one USD.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					'Since its launch, the proportion of transactions conducted in USD has declined from 85% to 70%.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					'The government and the central bank expect the use of ZiG to increase in the country gradually. As an incentive, companies are required to pay fifty-percent of their quarterly taxes in ZiG.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					'However, market forces have caused even the government to fail to switch to the new currency. Gift Mugano, a visiting professor of economics at the University of Zimbabwe Business School, said, "The government is [still] refusing its own money to pay for passports, fuel and other services."'
+				)
+			},
+			en(
+				doc(
+					'enwiki-zimbabwe-gold',
+					'By October 2024, after the first six months of trading, the ZiG had officially lost half its value (27 ZiG to 1 USD), and experienced a seventy-five per cent loss on the unregulated market (50 ZiG to 1 USD).'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					'In response, in late September the Monetary Policy Committee (MPC) of the Reserve Bank of Zimbabwe tightened monetary policies with the aim of temporarily halting further depreciation.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					'However, over the next six months the value of the ZiG continued to drop on the unregulated market, so that by the end of February 2025 it was valued at only 5% of its original value.'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					'This was despite the fact that the price of gold rose by 24% since the gold-backed ZiG was issued in April 2024,'
+				)
+			},
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-zimbabwe-gold',
+					"and the Reserve Bank of Zimbabwe's assertion that over US$400 million was spent supporting the currency over that same period."
+				)
+			}
+		]
+	},
+	{
+		id: 'MDL',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-moldovan-leu',
+					'From 1918 to 1940 and again from 1941 to 1944, Moldova was part of Romania and the Romanian leu was used in what was then the eastern part of the broader Romanian region of Moldavia (Moldova in Romanian). The Moldovan leu was established on 29 November 1993, following the collapse of the Soviet ruble and the creation of the independent Republic of Moldova. It replaced the temporary cupon and Russian ruble'
+				)
+			)
+		]
+	},
+	{
+		id: 'TZS',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-tanzanian-shilling',
+					'The Tanzanian shilling replaced the East African shilling on 14 June 1966 at par.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-GAC',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-georgia-pound',
+					'The pound was the currency of Georgia until 1793. Initially, sterling coin circulated. This was supplemented from 1735 with local paper money denominated in £sd, with 1 pound = 20 shillings = 240 pence.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-georgia-pound',
+					'The State of Georgia issued Continental currency denominated in £sd and Spanish dollars, at 1 dollar = 5 shillings, i.e. £1 = $4. The continental currency was replaced by the U.S. dollar at the rate of 1000 continental dollars = 1 U.S. dollar.'
+				)
+			)
+		]
 	}
 ];
 

@@ -1009,6 +1009,120 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20261105130851id_/https://en.wikipedia.org/wiki/Moroccan_dirham',
 		html: true
 	},
+	'enwiki-papua-new-guinean-kina': {
+		citation: 'Wikipedia, “Papua New Guinean kina” (Internet Archive copy, 2026-12-09)',
+		url: 'https://en.wikipedia.org/wiki/Papua_New_Guinean_kina',
+		text: 'https://web.archive.org/web/20261209050719id_/https://en.wikipedia.org/wiki/Papua_New_Guinean_kina',
+		html: true
+	},
+	'enwiki-rhodesian-dollar': {
+		citation: 'Wikipedia, “Rhodesian dollar” (Internet Archive copy, 2026-12-12)',
+		url: 'https://en.wikipedia.org/wiki/Rhodesian_dollar',
+		text: 'https://web.archive.org/web/20261212215811id_/https://en.wikipedia.org/wiki/Rhodesian_dollar',
+		html: true
+	},
+	'enwiki-rwandan-franc': {
+		citation: 'Wikipedia, “Rwandan franc” (Internet Archive copy, 2026-11-17)',
+		url: 'https://en.wikipedia.org/wiki/Rwandan_franc',
+		text: 'https://web.archive.org/web/20261117031318id_/https://en.wikipedia.org/wiki/Rwandan_franc',
+		html: true
+	},
+	'enwiki-solomon-islands-dollar': {
+		citation: 'Wikipedia, “Solomon Islands dollar” (Internet Archive copy, 2026-11-02)',
+		url: 'https://en.wikipedia.org/wiki/Solomon_Islands_dollar',
+		text: 'https://web.archive.org/web/20261102160451id_/https://en.wikipedia.org/wiki/Solomon_Islands_dollar',
+		html: true
+	},
+	'enwiki-sudanese-dinar': {
+		citation: 'Wikipedia, “Sudanese dinar” (Internet Archive copy, 2026-11-21)',
+		url: 'https://en.wikipedia.org/wiki/Sudanese_dinar',
+		text: 'https://web.archive.org/web/20261121120023id_/https://en.wikipedia.org/wiki/Sudanese_dinar',
+		html: true
+	},
+	'enwiki-swazi-lilangeni': {
+		citation: 'Wikipedia, “Swazi lilangeni” (Internet Archive copy, 2026-11-17)',
+		url: 'https://en.wikipedia.org/wiki/Swazi_lilangeni',
+		text: 'https://web.archive.org/web/20261117031318id_/https://en.wikipedia.org/wiki/Swazi_lilangeni',
+		html: true
+	},
+	'enwiki-tajikistani-ruble': {
+		citation: 'Wikipedia, “Tajikistani ruble” (Internet Archive copy, 2026-11-21)',
+		url: 'https://en.wikipedia.org/wiki/Tajikistani_ruble',
+		text: 'https://web.archive.org/web/20261121024846id_/https://en.wikipedia.org/wiki/Tajikistani_ruble',
+		html: true
+	},
+	'enwiki-tunisian-dinar': {
+		citation: 'Wikipedia, “Tunisian dinar” (Internet Archive copy, 2026-11-03)',
+		url: 'https://en.wikipedia.org/wiki/Tunisian_dinar',
+		text: 'https://web.archive.org/web/20261103193904id_/https://en.wikipedia.org/wiki/Tunisian_dinar',
+		html: true
+	},
+	'enwiki-united-states-dollar': {
+		citation: 'Wikipedia, “United States dollar” (Internet Archive copy, 2026-12-13)',
+		url: 'https://en.wikipedia.org/wiki/United_States_dollar',
+		text: 'https://web.archive.org/web/20261213160642id_/https://en.wikipedia.org/wiki/United_States_dollar',
+		html: true
+	},
+	'enwiki-samoan-tala': {
+		citation: 'Wikipedia, “Samoan tālā” (Internet Archive copy, 2026-11-02)',
+		url: 'https://en.wikipedia.org/wiki/Samoan_tālā',
+		text: 'https://web.archive.org/web/20261102160453id_/https://en.wikipedia.org/wiki/Samoan_tālā',
+		html: true
+	},
+	'enwiki-delaware-pound': {
+		citation: 'Wikipedia, “Delaware pound” (Internet Archive copy, 2026-08-29)',
+		url: 'https://en.wikipedia.org/wiki/Delaware_pound',
+		text: 'https://web.archive.org/web/20260829183224id_/https://en.wikipedia.org/wiki/Delaware_pound',
+		html: true
+	},
+	'enwiki-maryland-pound': {
+		citation: 'Wikipedia, “Maryland pound” (Internet Archive copy, 2026-02-16)',
+		url: 'https://en.wikipedia.org/wiki/Maryland_pound',
+		text: 'https://web.archive.org/web/20260216110243id_/https://en.wikipedia.org/wiki/Maryland_pound',
+		html: true
+	},
+	'enwiki-pennsylvania-pound': {
+		citation: 'Wikipedia, “Pennsylvania pound” (Internet Archive copy, 2026-08-11)',
+		url: 'https://en.wikipedia.org/wiki/Pennsylvania_pound',
+		text: 'https://web.archive.org/web/20260811150952id_/https://en.wikipedia.org/wiki/Pennsylvania_pound',
+		html: true
+	},
+	'enwiki-virginia-pound': {
+		citation: 'Wikipedia, “Virginia pound” (Internet Archive copy, 2026-08-24)',
+		url: 'https://en.wikipedia.org/wiki/Virginia_pound',
+		text: 'https://web.archive.org/web/20260824173240id_/https://en.wikipedia.org/wiki/Virginia_pound',
+		html: true
+	},
+	'enwiki-silver-as-an-investment': {
+		citation: 'Wikipedia, “Silver as an investment” (Internet Archive copy, 2026-12-14)',
+		url: 'https://en.wikipedia.org/wiki/Silver_as_an_investment',
+		text: 'https://web.archive.org/web/20261214213346id_/https://en.wikipedia.org/wiki/Silver_as_an_investment',
+		html: true
+	},
+	'enwiki-zimbabwe-gold': {
+		citation: 'Wikipedia, “Zimbabwe Gold” (Internet Archive copy, 2026-11-06)',
+		url: 'https://en.wikipedia.org/wiki/Zimbabwe_Gold',
+		text: 'https://web.archive.org/web/20261106132600id_/https://en.wikipedia.org/wiki/Zimbabwe_Gold',
+		html: true
+	},
+	'enwiki-moldovan-leu': {
+		citation: 'Wikipedia, “Moldovan leu” (Internet Archive copy, 2026-11-17)',
+		url: 'https://en.wikipedia.org/wiki/Moldovan_leu',
+		text: 'https://web.archive.org/web/20261117031318id_/https://en.wikipedia.org/wiki/Moldovan_leu',
+		html: true
+	},
+	'enwiki-tanzanian-shilling': {
+		citation: 'Wikipedia, “Tanzanian shilling” (Internet Archive copy, 2026-12-08)',
+		url: 'https://en.wikipedia.org/wiki/Tanzanian_shilling',
+		text: 'https://web.archive.org/web/20261208225156id_/https://en.wikipedia.org/wiki/Tanzanian_shilling',
+		html: true
+	},
+	'enwiki-georgia-pound': {
+		citation: 'Wikipedia, “Georgia pound” (Internet Archive copy, 2025-12-11)',
+		url: 'https://en.wikipedia.org/wiki/Georgia_pound',
+		text: 'https://web.archive.org/web/20251211003123id_/https://en.wikipedia.org/wiki/Georgia_pound',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
