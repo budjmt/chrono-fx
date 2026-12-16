@@ -734,6 +734,42 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20260422192254id_/https://en.wikipedia.org/wiki/Indo-Sasanian_coinage',
 		html: true
 	},
+	'enwiki-shell-money': {
+		citation: 'Wikipedia, “Shell money” (Internet Archive copy, 2026-11-15)',
+		url: 'https://en.wikipedia.org/wiki/Shell_money',
+		text: 'https://web.archive.org/web/20261115232740id_/https://en.wikipedia.org/wiki/Shell_money',
+		html: true
+	},
+	'enwiki-seleucid-coinage': {
+		citation: 'Wikipedia, “Seleucid coinage” (Internet Archive copy, 2025-11-27)',
+		url: 'https://en.wikipedia.org/wiki/Seleucid_coinage',
+		text: 'https://web.archive.org/web/20251127104224id_/https://en.wikipedia.org/wiki/Seleucid_coinage',
+		html: true
+	},
+	'enwiki-coinage-of-india': {
+		citation: 'Wikipedia, “Coinage of India” (Internet Archive copy, 2026-11-28)',
+		url: 'https://en.wikipedia.org/wiki/Coinage_of_India',
+		text: 'https://web.archive.org/web/20261128044539id_/https://en.wikipedia.org/wiki/Coinage_of_India',
+		html: true
+	},
+	'cawiki-lliura-valenciana': {
+		citation: 'Viquipèdia (Català), “Lliura valenciana” (Internet Archive copy, 2026-03-26)',
+		url: 'https://ca.wikipedia.org/wiki/Lliura_valenciana',
+		text: 'https://web.archive.org/web/20260326181856id_/https://ca.wikipedia.org/wiki/Lliura_valenciana',
+		html: true
+	},
+	'cawiki-lliura-mallorquina': {
+		citation: 'Viquipèdia (Català), “Lliura mallorquina” (Internet Archive copy, 2025-01-21)',
+		url: 'https://ca.wikipedia.org/wiki/Lliura_mallorquina',
+		text: 'https://web.archive.org/web/20250121123413id_/https://ca.wikipedia.org/wiki/Lliura_mallorquina',
+		html: true
+	},
+	'nlwiki-groot': {
+		citation: 'Wikipedia (Nederlands), “Groot (munt)” (Internet Archive copy, 2026-02-08)',
+		url: 'https://nl.wikipedia.org/wiki/Groot_(munt)',
+		text: 'https://web.archive.org/web/20260208215052id_/https://nl.wikipedia.org/wiki/Groot_(munt)',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',

@@ -38,6 +38,8 @@ const MUNRO = (page: number, quote: string | string[]) => book('munro-2009', pag
 const PENG_EARLY = (page: number, quote: string | string[]) => book('peng-1994-early', page, quote);
 const SEEGER = (page: number, quote: string | string[]) => book('seeger-1978', page, quote);
 const FRAGNER = (page: number, quote: string | string[]) => book('fragner-1987', page, quote);
+const ACHAEMENID = (quote: string | string[]) => wiki('Achaemenid coinage', quote);
+const DEBEN = (quote: string | string[]) => wiki('Deben (unit)', quote);
 const GUILDER = (quote: string | string[]) => wiki('Dutch guilder', quote);
 const RIKSDALER = (quote: string | string[]) => wiki('Swedish riksdaler', quote);
 const en = (cite: Citation): Excerpt => ({ cite });
@@ -47,6 +49,7 @@ const ja = (cite: Citation): Excerpt => ({ cite, lang: 'ja' });
 const tr = (cite: Citation): Excerpt => ({ cite, lang: 'tr' });
 const ca = (cite: Citation): Excerpt => ({ cite, lang: 'ca' });
 const ro = (cite: Citation): Excerpt => ({ cite, lang: 'ro' });
+const nl = (cite: Citation): Excerpt => ({ cite, lang: 'nl' });
 
 /** The Leeward Islands' common dollar of 1800 on, and the date an island's pound became sterling. */
 const leeward = (sterling: string): Excerpt[] => [
@@ -532,6 +535,12 @@ export const HISTORIES: History[] = [
 					'cawiki-lliura-barcelonina',
 					'Els tres sistemes comptaven amb lliures que tenien com a divisors 20 sous o també 240 diners.'
 				)
+			),
+			ca(
+				doc('cawiki-lliura-valenciana', [
+					"La lliura valenciana era una unitat monetària referencial pertanyent a un sistema monetari valencià basat en monedes efectives encunyades des del segle xiii al xviii al País Valencià. La lliura valenciana s'encunyava a la ciutat de València i equivalia a 240 diners (diners valencians), és a dir, a vint sous (sous valencians).",
+					"El sistema monetari valencià, igual que el mallorquí, derivava del sistema barceloní, que a la vegada tenia el seu origen en el carolingi i es fonamentava en el pes de l'argent, de manera que una lliura corresponia a 327 grams de plata."
+				])
 			)
 		]
 	},
@@ -543,7 +552,22 @@ export const HISTORIES: History[] = [
 					'cawiki-lliura-barcelonina',
 					'Els tres sistemes comptaven amb lliures que tenien com a divisors 20 sous o també 240 diners.'
 				)
-			)
+			),
+			ca(
+				doc('cawiki-lliura-mallorquina', [
+					"La lliura mallorquina era una unitat monetària referencial de compte que mai tingué expressió monetària. Derivava del sistema barceloní que a la vegada era un sistema monetari de tradició carolíngia i es fonamentava en el pes de l'argent, de manera que una lliura corresponia a 327 g d'argent. Els seus divisors eren 20 sous o també 240 diners.",
+					"Aquestes equivalències foren constants al llarg de l'edat mitjana i moderna, per la qual cosa anà divergint progressivament de la moneda circulant que, a causa de les distintes polítiques monetàries, varià la llei i el pes al llarg de la història."
+				])
+			),
+			{
+				// The next paragraph.
+				follows: true,
+				lang: 'ca',
+				cite: doc(
+					'cawiki-lliura-mallorquina',
+					"Amb independència de la seva correlació amb la moneda circulant, la lliura i els seus divisors no varen perdre en cap moment la seva funció d'unitat de compte, de manera que s'utilitzà, gaire bé exclusivament, per fixar el valor de les coses entre els segles xiii al xix."
+				)
+			}
 		]
 	},
 	{
@@ -649,6 +673,12 @@ export const HISTORIES: History[] = [
 					'Philip the Good devised a monetary system in 1434 relating the new Dutch currency to that of its neighbors',
 					'The stuiver of 1.63 g fine silver, equal to 2 Flemish grote or 3 Brabant grote'
 				])
+			),
+			nl(
+				doc(
+					'nlwiki-groot',
+					'In de 14e eeuw begon men de munt ook in Vlaanderen te slaan. De munt verspreidde zich snel en werd in Noordwest-Europa een van de standaardmunten. Een munt ter waarde van twee groten duikt er op onder Filips de Stoute (1384-1404), de dubbelgroot of specifiek voor Vlaanderen de botdrager. In de 15e eeuw wordt in de Nederlanden een munthervorming doorgevoerd. De waarde van de dubbelgroot wordt vastgesteld op een twintigste deel van een Rijnlandgulden. In 1496 wordt de laatste enkelgroot geslagen. Rond deze periode komt ook een nieuwe benaming in omloop voor de dubbelgroot, de (Brabantse) stuiver.'
+				)
 			)
 		]
 	},
@@ -862,6 +892,215 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(DIRHAM(2, 'The weight standard of the new dirhams was 7/10 of the old Sasanian standard.'))
+		]
+	},
+	{
+		id: 'X-XLY',
+		excerpts: [
+			en(
+				ACHAEMENID([
+					'Cyrus the Great introduced coins to the Persian Empire after 546 BCE, following his conquest of Lydia and the defeat of its king Croesus, whose father Alyattes had put in place the first coinage in history. With his conquest of Lydia, Cyrus acquired a region in which coinage was invented, developed through advanced metallurgy, and had already been in circulation for about 50 years, making the Lydian Kingdom one of the leading trade powers of the time.',
+					'It seems that Cyrus initially adopted the Lydian coinage as such, and continued to strike Lydia\'s lion-and-bull Croeseid coinage. The stater coins had a weight of 10.7 grams, a standard initially created by Croesus, which was then adopted by the Persians and became commonly known as the "Persic standard".',
+					'Under Darius I, the minting of Croeseids in Sardis was progressively replaced by the minting of Darics and Sigloi.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-XPD',
+		excerpts: [
+			en(
+				ACHAEMENID(
+					"Darius introduced the reformed currency system from about 510–500, consisting of gold Darics and silver Sigloi. The rate of exchange was 1 Daric = 20 Siglos. A Daric was between 8.10 and 8.50 grams in weight, based on the Babylonian shekel of 8.33 grams, slightly heavier than the Croesus standard of 8.06 grams. The purity of gold was between 98 and 99%. 1 Daric = 25 Attic Drachmae. It represented initially about 1 month of a soldier's wage. This new coin became popular throughout all of the ancient world for more than 150 years."
+				)
+			),
+			en(
+				ACHAEMENID(
+					'The first important competition against the prestigious Daric, as a means of storing wealth and making large payments on an international scale, came later from Philip II of Macedon (ruled 359–336), when he issued his own gold coinage, pointedly called Dareikos Philippeios by the Greeks.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XPS',
+		excerpts: [
+			en(
+				ACHAEMENID(
+					'The Siglos was 5.40-5.60 grams each, based on the 0.5 Lydian Siglos of 10.73-10.92 grams for the full unit. Purity was at first issue 97-98% but by the middle 4th century was 94-95%. 1 Siglos = 7.5 Attic Obols.'
+				)
+			),
+			en(
+				ACHAEMENID(
+					'Although the gold Daric became an international currency which was found throughout the Ancient world, the circulation of the silver Sigloi remained very much limited to Asia Minor: important hoards of Sigloi are only found in these areas, and finds of Sigloi beyond are always very limited and marginal compared to Greek coins, even in Achaemenid territories.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-RUG',
+		excerpts: [
+			en(
+				wiki('Russian ruble', [
+					'According to one version, the word "ruble" is derived from the Russian verb рубить (rubit), "to cut, to chop, to hack", as a ruble was considered a cutout piece of a silver grivna.',
+					'Others say the ruble was never part of a grivna but a synonym for it. This is attested in a 13th-century birch bark manuscript from Novgorod, where both ruble and grivna referred to 204 grams (6.6 troy ounces) of silver.'
+				])
+			),
+			en(
+				wiki(
+					'Russian ruble',
+					'The coinage system in medieval Russia was connected to a system of weights. The grivna was used in Russia as the basic monetary unit, but during the 14th and 15th centuries, it was replaced by the ruble as the primary accounting unit. The first chronicle mention of the ruble as an accounting unit is found under the year 1316.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-EGB',
+		excerpts: [
+			en(
+				DEBEN(
+					'From the Middle Kingdom date deben weight units used for particular metals, referred to as copper deben and gold deben, the former being about twice as heavy (27 g (0.95 oz; 0.87 ozt)) as the latter.'
+				)
+			),
+			en(
+				DEBEN(
+					"From the New Kingdom one deben was equal to about 90 g (3.2 oz; 2.9 ozt) to 95 grams (3.4 oz; 3.1 ozt). It was divided into ten kidet (alt. kit, kite or qedet) of c. 9.0 grams (0.32 oz; 0.29 ozt) to 9.5 grams (0.34 oz; 0.31 ozt), or into what is referred to by Egyptologists as 'pieces', one twelfth of a deben weighing 7.6 g (0.27 oz; 0.24 ozt). It was frequently used to denote value of goods, by comparing their worth to a weight of metal, generally silver or copper. The value of the metal artefacts was expressed by deben, and the weight equalled the value."
+				)
+			),
+			en(
+				wiki(
+					'Ancient Egypt',
+					'Although the ancient Egyptians did not use coinage until the Late period, they did use a type of money-barter system, with standard sacks of grain and the deben, a weight of roughly 91 g (3 oz) of copper or silver, forming a common denominator.'
+				)
+			),
+			en(
+				wiki(
+					'Ancient Egypt',
+					'Prices were fixed across the country and recorded in lists to facilitate trading; for example a shirt cost five copper deben, while a cow cost 140 deben.'
+				)
+			),
+			en(
+				DEBEN(
+					'In the 19th Dynasty, a slave girl priced four deben and one kite of silver was paid for with various goods: 6 bronze vessels, 10 deben of copper, 15 linen garments, a shroud, a blanket, and a pot of honey.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-EGG',
+		excerpts: [
+			en(
+				DEBEN(
+					'Stone weights from the Old Kingdom have been found, weighing about 13.6 g (0.48 oz; 0.44 ozt), giving presumed value of the gold deben, e.g. the weighing stone of king Userkaf. The same unit was used for the jasper weighing stone of the First Intermediate Period king Nebkaure Khety. From the Middle Kingdom date deben weight units used for particular metals, referred to as copper deben and gold deben, the former being about twice as heavy (27 g (0.95 oz; 0.87 ozt)) as the latter.'
+				)
+			),
+			en(
+				DEBEN(
+					'On the well-known Juridical stela from the reign of the Sixteenth Dynasty king Nebiryraw I, debt of 60 gold deben (consisting in fact of gold, copper, grain, and clothes as listed on the stela) was worth the governorship of el-Kab.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-EGD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-ptolemaic-coinage',
+					'During Ptolemaic rule, Egypt transformed from a widely currency-free society to a largely monetized one by the course of the third century BC. King Ptolemy II Philadelphus had a marked influence in the process. Greek rule monetized Egyptian taxation, and this was one of the key reasons for the success of the Ptolemaic state.'
+				)
+			),
+			en(
+				doc('enwiki-ptolemaic-coinage', [
+					'As it became increasingly difficult to obtain silver for the Ptolemaic kingdom, bronze coinage largely replaced silver in Egypt.',
+					"Early Ptolemaic silver coinage was struck from pure silver, but by the time of Cleopatra VII it had suffered a very large degree of debasement. Despite the economic difficulties in the Ptolemaic realm, economically notable debasement began in 136 BC. After Cleopatra VII's economic reform in 51 BC a type of stater that was only one third silver was issued."
+				])
+			)
+		]
+	},
+	{
+		id: 'X-TNC',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-carthaginian-currency',
+					'The first Carthaginian coinage seems to have been minted in 410 or 409 BC, to pay for the massive Carthaginian military intervention in Sicily that led to the Second Sicilian War (410-404 BC) and it continued through until the end of the Third Sicilian War (398-393 BC). This coinage consisted solely of Attic weight silver tetradrachms (17.26 g), known as Series I (c. 410-390 BC), containing five separate chronological sub-groups (A-F).'
+				)
+			),
+			en(
+				doc(
+					'enwiki-carthaginian-currency',
+					'During the Second Punic War, the Carthaginians minted coinage in electrum, silver, bronze and billon in several different theatres. In North Africa, coinage was minted throughout the war. Coinage was minted in Spain until it was lost to the Romans in 205 BC.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XSE',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-seleucid-coinage',
+					'Seleucid regulations on coinage different from Achaemenid Persia on several aspects. Achaemenid rulers did not try to unify standards for the coinage, and they allowed local satraps to strike coins in their own name. While the Seleucids preserved the system of satraps, they banned local rulers from striking coins in their own name. Some cities had their own mints for bronze coinage, while gold coins and large silver denominations were made only at the royal mints.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-seleucid-coinage',
+					'After Antiochus III was defeated in a war against Rome and a large war indemnity had to be paid, silver coinage became scarcer and lighter. There were few new silver coins struck for two decades after the defeat. Bronze mostly replaced silver in mints between 173 BC and 171 BC.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ING',
+		excerpts: [
+			en(
+				doc('enwiki-coinage-of-india', [
+					'The Gupta Empire produced large numbers of gold coins depicting the Gupta kings performing various rituals, as well as silver coins clearly influenced by those of the earlier Western Satraps by Chandragupta II.',
+					'The gold coinage of Guptas, with its many types and infinite varieties and its inscriptions in Sanskrit, are examples of pure Indian art.',
+					"Their era starts from around 320 with Chandragupta I's accession to the throne."
+				])
+			),
+			en(
+				doc(
+					'enwiki-coinage-of-india',
+					'The gradual deterioration in design and execution of the gold coins and the disappearance of silver money, bear ample evidence to their curtailed territory.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MLC',
+		excerpts: [
+			en(
+				doc('enwiki-shell-money', [
+					'In West Africa the cowrie shell was widely used, including regions far from the coast. By the early 16th century European traders were importing thousands of kilograms of cowries to trade for cloth, food, wax, hides, and other goods as well as slaves.',
+					'Around 1850 the German explorer Heinrich Barth found it fairly widespread in Kano, Kuka, Gando, and even Timbuktu.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-HUD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-hungarian-forint',
+					"In Hungary, the florentinus (later forint), also a gold-based currency, was used from 1325 under Charles Robert, with several other countries following Hungary's example."
+				)
+			),
+			en(
+				PAMUK(
+					65,
+					'The Hungarian gold pieces were minted with gold from the mines in Hungary which had been the principal source of gold for most of Europe since the thirteenth century. They were produced primarily for use outside the country and as straightforward imitations of the Florentine florin. In time, their appearance changed but their weight and fineness remained the same as those of the Italian coins.'
+				)
+			),
+			en(
+				PAMUK(
+					147,
+					'The Venetian ducat together with the Hungarian gold piece in the Balkans remained the most important gold coins.'
+				)
+			)
 		]
 	}
 ];
