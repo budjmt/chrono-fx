@@ -10722,6 +10722,16 @@ const BRONZE_AGE_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
 		'37–50'
 	),
 	{
+		years: [-1755, -1450],
+		ratio: 9,
+		low: 3,
+		high: 9,
+		tier: 'E',
+		source: 'ross-2023',
+		what: 'a bridge, not a recorded price: no gold price survives between Hammurabi and the Kassite texts, so the best gold on both sides, 9 under Larsa and Babylon and 9 in the 15th century, is carried across, with the range of both periods',
+		cite: ROSS_WORKBOOK('rows 24–34 and 37–40')
+	},
+	{
 		years: [-1223, -1154],
 		ratio: 8,
 		low: 4,
@@ -10744,6 +10754,16 @@ const BRONZE_AGE_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
 			47,
 			'tell us that one shekel of red gold was worth twelve shekels of silver'
 		)
+	},
+	{
+		years: [-941, -680],
+		ratio: 12,
+		low: 6,
+		high: 15,
+		tier: 'E',
+		source: 'kleber-2016',
+		what: 'a bridge, not a recorded price: no gold price survives for the 9th and 8th centuries, and Kleber puts the best gold at 12 both after the Kassites (red gold) and in the Neo-Babylonian period (naltar gold), so 12 is carried across; the range runs from ordinary gold at 6 to the 15 of the first naltar gold, about 680 BCE',
+		cite: book('kleber-2016', 56, 'Neo-Babylonian 1 š 1/12 (naltar-gold)')
 	}
 ];
 const EARLY_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [

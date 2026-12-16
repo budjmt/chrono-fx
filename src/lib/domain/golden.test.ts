@@ -4386,10 +4386,10 @@ describe('golden: gold in silver before the daric and in Rome’s gaps (R-033)',
 		near(ratio(-1050), 12, 1e-3);
 		expect(run(1, 'XAU', -2130, 'XAG', -2130, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		expect(run(1, 'XAU', -1130, 'XAG', -1130, 'cti')).toMatchObject({ ok: true, tier: 'E' });
-		// 942–681 BCE has no figure: Kleber's texts are scarce in the 9th century.
-		expect(run(1, 'XAU', -800, 'XAG', -800, 'cti').ok).toBe(false);
-		// The joins stop at 100 years: 1756–1451 BCE stays without a ratio.
-		expect(run(1, 'XAU', -1600, 'XAG', -1600, 'cti').ok).toBe(false);
+		// Bridges, E, where no gold price survives: 1756–1451 and 942–681 BCE.
+		near(ratio(-1600), 9, 1e-3);
+		near(ratio(-800), 12, 1e-3);
+		expect(run(1, 'XAU', -800, 'XAG', -800, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 		expect(run(1, 'XAU', -2000, 'USD', 2019, 'labour').ok).toBe(true);
 	});
 

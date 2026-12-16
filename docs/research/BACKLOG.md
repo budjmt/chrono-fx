@@ -1178,8 +1178,10 @@ Codex checked the [Deep Research return](investigations/R-033-ancient-gold-silve
   market ratio for the 2nd and 3rd centuries CE. Also, 2026-12-16, gold before 680 BCE in Mesopotamia: each
   period's best gold with its whole range (E), Ur III at 10 from NBC 6641 (D); the user chose this over the middle of
   each range after a comparison chart. Gelb 1991 and Kleber 2016 then closed 2298–2112 and 1224–1035 BCE. Still
-  without a ratio: 1756–1451 and 942–681 BCE; silver has no barley price before 2600 BCE (Gelb, p. 31: the earliest
-  kudurrus record no price).
+  without a ratio: 1756–1451 and 942–681 BCE, then bridged at E (9 and 12) by the user's choice after Monaco and
+  Pomponio 2009, Eshel 2025, Cole 1996, Fales 1996 and Radner 1999 gave no price. Silver has no barley price before
+  2600 BCE: the earliest kudurrus record no price (Gelb, p. 31) and Monaco and Pomponio find "no sound evidence" of
+  silver as payment before the Fara sales.
 
 <a id="r-034"></a>
 

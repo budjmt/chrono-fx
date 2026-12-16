@@ -1511,7 +1511,12 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   Kassites ("with a gold-silver ratio of 1: 8", p. 42), for about 1225–1155 BCE, and at 12 after them ("one shekel
   of red gold was worth twelve shekels of silver", p. 47) to Nabû-mukīn-apli, about 1103–943 BCE, ordinary gold at
   half, E, in place of the workbook's 1034–962 BCE point. Gold now lacks a ratio only in 1756–1451 and 942–681 BCE;
-  Kleber notes that texts of the 9th century are "still very scarce" (p. 57).
+  Kleber notes that texts of the 9th century are "still very scarce" (p. 57). **Bridges (2026-12-16, the user's
+  choice after a search of Monaco and Pomponio 2009, Eshel 2025, Cole 1996, Fales 1996 and Radner 1999 found no gold
+  price):** 1756–1451 BCE at 9 (3–9), the best gold on both sides; 942–681 BCE at 12 (6–15), Kleber's Table 4 (p. 56:
+  post-Kassite red gold and Neo-Babylonian naltar gold both 1/12 shekel a shekel of silver). Both E and described in
+  the app as bridges, not recorded prices. Radner says gold "was not used as currency in the Neo-Assyrian period"; it
+  appears only in fixed penalty sums.
 - **Gold against silver 1005–1145, from the Cairo Geniza (2026-12-15, R-032):** E. S. D. Goitein, _A Mediterranean
   Society_, vol. I (1967), Appendix D, "The Exchange Rate of Gold and Silver Money", read from a copy in the user's
   cache (copyrighted; figures cited as facts, short quotes; checked by `pnpm data:citations`). Most of its 92

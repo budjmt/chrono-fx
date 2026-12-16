@@ -536,7 +536,8 @@ Then, harder data from Allen–Unger (CC0) in place of scattered points:
   a market price; also 680–500 BCE from Babylonia and Anatolia (Ross and Bettenay), so the Lydian stater converts.
   Before 680 BCE (2026-12-16): Mesopotamia's best gold a period with its range, E, and Ur III at 10 from NBC 6641,
   D; gaps remain where periods are more than 100 years apart. Gelb (Akkad dynasty) and Kleber 2016 (Kassite and
-  post-Kassite red gold) closed 2298–2112 and 1224–1035 BCE; 1756–1451 and 942–681 BCE remain open.
+  post-Kassite red gold) closed 2298–2112 and 1224–1035 BCE; 1756–1451 and 942–681 BCE are bridged at E (9 and
+  12), as no source records a price there. Gold now has a silver price from 2450 BCE on.
   A labourer's day in England, 1342–1350 (`wiki-statute-labourers`): 1½ pence in summer without food, a mason's
   servant's wage as the Statute of Labourers (1351) held it to 1346's (Wikipedia's translation of the schedule). D, being
   a summer ceiling. A pound of 1346 is 160 days; a day's 1.8 g of silver bought about 5 litres of wheat. It doesn't
