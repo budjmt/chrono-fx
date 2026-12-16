@@ -287,6 +287,18 @@ export const HISTORIES: History[] = [
 					670,
 					'Nevertheless, each locality had its own money of account, and from a national perspective, this amounted to not having any unit of account at all.'
 				)
+			),
+			en(
+				PENG(
+					636,
+					'In shunzhi 1 (1644), in imitation of the Ming Dynasty’s arrangements, the Board of Works set up a Treasure Origins Office, and the Board of Revenue a Treasure Spring Office, and they began to mint Shunzhi Circulating Treasure.'
+				)
+			),
+			en(
+				PENG(
+					681,
+					'At the end of xianfeng 6 [1856], there were several silver establishments in Shanghai which issued silver cakes'
+				)
 			)
 		]
 	},
@@ -4277,6 +4289,347 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Soviet ruble',
 					'The 1961 redenomination introduced 1 new ruble equal to 10 old rubles and restated all wages, prices and financial records into new rubles.'
+				)
+			)
+		]
+	},
+	{
+		id: 'GIP',
+		excerpts: [
+			en(
+				wiki(
+					'Gibraltar pound',
+					'Until 1872, the currency situation in Gibraltar was complicated, with a system based on the real being employed which encompassed British, Spanish and Gibraltarian coins. From 1825, the real (actually the Spanish real de plata) was tied to the pound at the rate of 1 Spanish dollar to 4 shillings 4 pence (equivalent to 21.67 pence today). In 1872, however, the Spanish currency became the sole legal tender in Gibraltar. In 1898, the Spanish–American War made the Spanish peseta drop alarmingly and the pound was introduced as the sole currency of Gibraltar, initially in the form of British coins and banknotes.'
+				)
+			),
+			en(
+				wiki(
+					'Gibraltar pound',
+					'In 1898, sterling coin was made sole legal tender, although the Spanish peseta continued in circulation until the Spanish Civil War. Since 1927, Gibraltar has issued its own banknotes and, since 1988, its own coins. Gibraltar decimalised in 1971 at the same time as the UK, replacing the system of 1 pound = 20 shillings = 240 pence with one of 1 pound = 100 (new) pence.'
+				)
+			)
+		]
+	},
+	{
+		id: 'GNF',
+		excerpts: [
+			en(
+				wiki(
+					'Guinean franc',
+					'The Guinean franc was reintroduced as Guinea\'s currency in 1985 under the name "franc guinéen", at par with the syli. The coins came in denominations of 1, 5 and 10 francs made of brass clad steel, with brass 25 francs (1987) and cupronickel 50 francs (1994) added later. Banknotes were first issued in denominations of 25, 50, 100, 500, 1000 and 5000 francs. Guinean notes of this series are unique from those of other countries in that the date of issue features very prominently as part of the overall design on the lower left hand corner of each note.'
+				)
+			)
+		]
+	},
+	{
+		id: 'HNL',
+		excerpts: [
+			en(
+				wiki(
+					'Honduran lempira',
+					'The lempira was introduced in 1931, replacing the peso at par. Until the March 1990 devaluation, the official exchange rate was two lempiras to the United States dollar (the 20-centavos coin is called a daime as it was worth the same as a U.S. dime). As of July, 2026, the lempira was quoted at 26.8 HNL to US$1.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MXP',
+		excerpts: [
+			en(
+				wiki(
+					'Mexican peso',
+					"The currency system in use in Spanish America from the 16th to 19th centuries consisted of silver reales, weight 3.433 grams and fineness 67⁄72 = 93.1%, as well as gold escudos, weight 3.383 g and fineness 11⁄12 = 91.7%. By the 19th century the silver real weighed 3.383 g, fineness 65⁄72 = 90.3%, while the gold escudo's fineness was reduced to 21 karats or 21⁄24, or 87.5% fine."
+				)
+			),
+			en(
+				wiki(
+					'Mexican peso',
+					'15 or 16 silver reales were worth a gold escudo, and eight-real coins of 24.44 g fine silver were widely called pesos in Spanish America and dollars in Britain and its American colonies. These pesos, or dollars, were minted from the rich silver mine outputs of modern-day Mexico and Bolivia and exported in large quantities to Europe and Asia. These pesos served as a global silver standard reserve currency until the start of the 20th century and became the model for the various pesos of Spanish America as well as (among others) the United States dollar, Chinese yuan and Japanese yen. Mexican silver pesos of original cap-and-ray design were legal tender in the United States until 1857 and in China until 1935.'
+				)
+			),
+			en(wiki('Mexican peso', 'The first Mexican mint to produce pesos was established in 1535.'))
+		]
+	},
+	{
+		id: 'SAR',
+		excerpts: [
+			en(
+				wiki(
+					'Saudi riyal',
+					'The riyal has been the currency of Saudi Arabia since the country came into being and was the currency of Hejaz before Saudi Arabia was created, one of the primary currencies in the Mediterranean region during the Ottoman era. The Hejaz riyal was based on but not equivalent to the Ottoman 20 kuruş coin and was consequently divided into 20 qirsh. However, although the Hejaz riyal was the same weight as the Ottoman 20 kuruş, it was minted in .917 fineness, compared to .830 fineness for the Ottoman coin. Thus, because the first Saudi riyal had the same specifications as the Hejaz riyal and circulated alongside Ottoman coins, it came to be worth 22 Ottoman kuruş and was consequently subdivided into 22 ghirsh when coins denominated in qirsh were issued from 1925. The system remained even though the riyal was subsequently debased to a coin equivalent, in silver content, to the Indian rupee in 1935.'
+				)
+			),
+			en(
+				wiki(
+					'Saudi riyal',
+					'In 1960, the system was changed to 20 qirsh to a riyal, which was followed in 1963 by the introduction of the halala, one hundredth of a riyal. Some Saudi coins still bear denominations in qirsh, but it is no longer commonly used.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-AOM',
+		excerpts: [
+			en(
+				wiki(
+					'Angolan real',
+					'In the mid-eighteenth century, copper coins were issued in denominations of 10, 20 and 40 réis, 1⁄4, 1⁄2 and 1 macuta, along with silver 2, 4, 6, 8, 10 and 12 macutas. From 1814, only copper 1⁄4, 1⁄2, 1 and 2 macutas were issued. However, after 1814, some copper coins were counterstamped with the coat of arms of Portugal to double their value. 10, 20 and 40 réis and 1⁄4, 1⁄2, 1 and 2 macuta coins were counterstamped to produce 20, 40 and 80 réis and 1⁄2, 1, 2 and 4 macuta coins. The last coins were issued in 1860.'
+				)
+			),
+			en(
+				wiki(
+					'Angolan real',
+					"In 1861, the Junta da Fazenda Publica da Provincia d'Angola introduced notes in denominations of 1000, 2000, 5000 and 20,000 réis. 10,000 real notes followed in 1877, with notes issued until 1884. The Banco Nacional Ultramarino began issuing notes in 1865, with notes for 5000, 10,000 and 20,000 réis. In 1876, 1000 and 2500 real notes were added, followed by 2000 réis in 1877. In 1892, a shortage of small change lead to an emergency issue of 100, 200 and 500 real notes which circulated until 1905. 50,000 real notes were introduced in 1909."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-EAF',
+		excerpts: [
+			en(
+				wiki(
+					'East African florin',
+					'Because of its short period in existence, few of the coins minted were actually issued and are consequently scarce today. Coins were minted in denominations of 1, 5, 10, 25 and 50 cents and 1 florin but, according to the "Standard Catalog of World Coins" (C. L. Krause & C. Mishler, Krause Publications), the 50 cents coins were not released for circulation and only 30% of the 1, 5 and 10 cent coins produced were issued for circulation.'
+				)
+			),
+			en(
+				wiki(
+					'East African florin',
+					'The East African Currency Board issued notes in denominations of 1, 5, 10, 20, 50, 100 and 500 florins, with the notes valued at 10 florins and above also carrying the denomination in pounds (1, 2, 5, 10 and 50).'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-GBP-NZ',
+		excerpts: [
+			en(
+				wiki(
+					'New Zealand pound',
+					'Up until the outbreak of the First World War, the New Zealand pound was at parity with one pound sterling.'
+				)
+			),
+			en(
+				wiki(
+					'New Zealand pound',
+					'As a result of the Great Depression of the early 1930s, the New Zealand agricultural export market to the UK was badly affected. Australian banks, which controlled the New Zealand exchanges with London, devalued the New Zealand pound to match the value of the Australian pound in 1933, from parity or £NZ 1 = £1 sterling to £NZ 1 = 16s sterling (£0.8). In 1948, it returned to parity with sterling or £NZ 1 = £1 sterling.'
+				)
+			),
+			en(
+				wiki(
+					'New Zealand pound',
+					'Between 1852 and 1856, the Colonial Bank of Issue was the only banknote issuing body. Public distrust of these notes soon led to their redemption with Union Bank notes. The discovery of gold in 1861 encouraged competing banks into New Zealand leading to a variety of note issue. By 1924, public demand for convenience in usage led to the six remaining issuing banks agreeing a "Uniform" standard size and colour for each denomination.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MMR',
+		excerpts: [
+			en(
+				wiki(
+					'Burmese rupee',
+					'When Burma was conquered by the British, the Indian rupee replaced the kyat at par. From 1897, the government of India issued notes in Rangoon of the same general type as were issued in India but featuring languages used in Burma rather than those of India. In 1917 and again from 1927, Indian notes were overprinted for use in Burma. When Burma became a separate colony in 1937, a separate issue of paper money was made for use only in Burma but no separate coinage was issued.'
+				)
+			),
+			en(
+				wiki(
+					'Burmese rupee',
+					'Between 1897 and 1922, notes for 5, 10 and 100 rupees were issued which differed from the Indian notes only in the languages used. In 1917, Indian 2+1⁄2 rupees notes were overprinted for use in Burma, with 50 rupees in 1927 and 100 rupees  between 1927 and 1937 also being overprinted for the same purpose.'
+				)
+			)
+		]
+	},
+	{
+		id: 'LRD',
+		excerpts: [
+			en(
+				wiki(
+					'Liberian dollar',
+					'The first Liberian dollar was issued in 1847. It was initially pegged to the US dollar at par. Several fiscal crises during the nineteenth century compelled Liberia to supplement the coins with a paper currency which lost value against the US dollar.'
+				)
+			),
+			en(
+				wiki(
+					'Liberian dollar',
+					'And circulated alongside the US dollar until 1907, when Liberia adopted the British West African pound, which was pegged to sterling.'
+				)
+			),
+			en(
+				wiki(
+					'Liberian dollar',
+					'United States currency replaced the British West African pound in Liberia in 1935. Starting in 1937, Liberia issued its own coins which circulated alongside US currency.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MAF',
+		excerpts: [
+			en(
+				wiki(
+					'Moroccan franc',
+					"Before the first World War, the Moroccan rial was worth 5 French francs. However, after the war, the franc's value fell, such that when the franc replaced the rial, it was at a rate of 10 francs = 1 rial. The Moroccan franc was equal in value to the French franc. When Spanish Morocco was united with the rest of Morocco, the franc replaced the Spanish peseta at a rate of 1 peseta = 10 francs."
+				)
+			),
+			en(
+				wiki(
+					'Moroccan franc',
+					'In 1960, the dirham was introduced. It was subdivided into 100 francs. The franc was replaced as the subdivision of the dirham by the centime in 1974.'
+				)
+			)
+		]
+	},
+	{
+		id: 'PAB',
+		excerpts: [
+			en(
+				wiki(
+					'Panamanian balboa',
+					"The balboa replaced the Colombian peso in 1904 following the country's independence. The balboa has been tied to the United States dollar (which is also legal tender in Panama) at an exchange rate of 1:1 since its introduction and always circulated alongside dollars."
+				)
+			),
+			en(
+				wiki(
+					'Panamanian balboa',
+					"Panama has never had an official central bank. The National Bank of Panama, one of two government-owned banks, was responsible for nonmonetary aspects of central banking in Panama, assisted by the National Banking Commission (Superintendencia del Mercado de Valores), which was created along with the country's International Financial Center, and was charged with licensing and supervising banks."
+				)
+			)
+		]
+	},
+	{
+		id: 'SCR',
+		excerpts: [
+			en(
+				wiki(
+					'Seychellois rupee',
+					"The British Legislative Council authorised the establishment of a Board of Commissioners of Currency through the Paper Currency Ordinance of 1914, which was enacted by C. R. M. O'Brien, the Governor of the Colony of the Seychelles on 10 August 1914. In 1914, the government produced emergency issues of notes for 50c, R1, R5 and R10."
+				)
+			),
+			en(
+				wiki(
+					'Seychellois rupee',
+					'Standard issue notes began to be issued in 1918, with notes for 50c and R1, followed by R5, R10 and R50 in 1928. The 50c and R1  notes were issued until 1951 and phased out in favour of coins. R20 and R100 notes were first introduced in 1968, while the R5 note was replaced by a coin in 1972.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-CVR',
+		excerpts: [
+			en(
+				wiki(
+					'Cape Verdean real',
+					'In 1865, Portuguese notes were overstamped for use in Cape Verde. In 1897, notes specifically designed for Cape Verde were introduced, in denominations of 1000, 2500 and 5000 réis. Notes for 10,000, 20,000 and 50,000 réis followed in 1909.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DZR',
+		excerpts: [
+			en(
+				wiki(
+					'Algerian franc',
+					'The franc replaced the budju when France conquer the country. It was equivalent to the French franc and was revalued in 1960 at a rate of 100 old francs = 1 new franc to maintain the equivalence.  Thus, 1 old franc = 1 new centime, and prices popularly quoted in centimes are equivalent to old francs. The new franc was replaced at par by the dinar in 1964 following Algerian independence in 1962.'
+				)
+			),
+			en(
+				wiki(
+					'Algerian franc',
+					"The Banque de l'Algérie introduced its first notes in 1861. Denominations of 5, 10, 50, 100, 500 and 1,000 francs were introduced by 1873 although the 10-franc note was issued only in 1871. In 1944, notes were issued in the name of the Région économique d'Algérie in denominations of 50 centimes and 1 and 2 francs. The Bank of Algeria introduced notes worth 10,000 francs and 5,000 francs in 1945 and 1946, respectively."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ECP',
+		excerpts: [
+			en(
+				wiki(
+					'Ecuadorian peso',
+					'The only coins issued between 1871 and 1884 were 1 and 2 centavos, struck in cupro-nickel at the Heaton mint in Birmingham. These coins continued to circulate after the sucre was adopted.'
+				)
+			),
+			en(
+				wiki(
+					'Ecuadorian peso',
+					'Paper money was only issued by private banks. The Banco Particular de Descuento y Circulación de Guayaquil issued notes between 1862 and 1866 in denominations of 2 and 4 reales and 1, 5, 10, 20, 50, and 100 pesos. The Banco del Ecuador issued denominations of 2 and 4 reales and 1, 4, 5, and 10 pesos between 1868 and 1887. Some 1 and 5 peso notes were later overprinted for use as 80 centavo and 4 sucre notes, due to a conversion rate of 5 pesos = 4 sucres for the notes of this bank.'
+				)
+			),
+			en(
+				wiki(
+					'Ecuadorian peso',
+					'The Banco de Circulación y Descuento issued 4 real and 1, 4, 5, 10, and 20 peso notes in the 1860s, whilst the Banco Nacional issued notes in the 1870s in denominations of 2 and 4 reales and 1, 5, 10, 20, and 100 pesos. The Banco de Quito issued notes in denominations of 2 reales and 1, 5, 10, 20, and 100 pesos between 1874 and 1880; the Banco de la Unión issued notes between 1882 and 1893 in denominations of 1, 5, 10, 20, and 100 pesos; and the Banco Anglo-Ecuatoriano issued notes in 1884 for 1, 5, and 10 pesos.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-GWR',
+		excerpts: [
+			en(
+				wiki(
+					'Portuguese Guinean real',
+					'The real was replaced by the escudo at a rate of 1 escudo = 1 000 réis.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-IRQ',
+		excerpts: [
+			en(
+				wiki(
+					'Iranian qiran',
+					'From 1874 to 1895, the value of the qiran depreciated by half relative to sterling, from 1 qiran equal to 9.6d. (25 qirans for £1) to 4.8d. (50 qirans per pound), which then kept that value for the next few years.'
+				)
+			),
+			en(
+				wiki(
+					'Iranian qiran',
+					'In 1930, it was pegged to sterling at 59.75 qirans per pound, although a regulated parallel market existed where the price of sterling was much higher than the aforementioned legal rate.'
+				)
+			),
+			en(
+				wiki(
+					'Iranian qiran',
+					'Until 1876, silver coins were minted in denominations of 1⁄8, 1⁄4, 1⁄2 and 1 qiran. A milled coinage was introduced in 1876, with denominations of 12, 25, 50, 100 and 200 dinar, 1⁄4, 1⁄2, 1, 2 and 5 qiran. Gold coins and banknotes were denominated in toman.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PYP',
+		excerpts: [
+			en(
+				wiki(
+					'Paraguayan peso',
+					'In 1867, Paraguay issued its first gold coins, for 4 pesos, during the War of the Triple Alliance. Copper coins were issued in 1870 in denominations of 1, 2 and 4 centesimos, followed in 1889 by silver 1 peso. In 1900, cupro-nickel 5, 10 and 20 centavos were introduced, followed in 1925 by cupro-nickel 50 centavos and 1 and 2 pesos. In 1938, aluminium replaced cupro-nickel in these last three denominations, with cupro-nickel 5 and 10 pesos introduced the following year.'
+				)
+			),
+			en(
+				wiki(
+					'Paraguayan peso',
+					'In 1856, the National Treasury issued notes in denominations of 1⁄2 and 4 reales, 1 and 2 pesos. These were followed by notes for 1 and 2 reales, 3, 4, 5 and 10 pesos by 1870.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XEP',
+		excerpts: [
+			en(
+				wiki(
+					'Penny (English coin)',
+					'The penny initially weighed 20 to 22.5 modern grains (1.3 to 1.5 g). It was standardized to 32 Tower grains, 1⁄240 of a Tower pound (approx. 350 g). The alloy was set to sterling silver of .925 fineness in 1158 under King Henry II. The weight standard was changed to the Troy pound (373.242 g) in 1527 under Henry VIII, i.e. a pennyweight became about 1.555 grams. As the purity and weight of the coin was critical, the name of the moneyer who manufactured the coin, and at which mint, often appeared on the reverse side of the coin.'
+				)
+			),
+			en(
+				wiki(
+					'Penny (English coin)',
+					'From the time of King Offa, the penny was the only denomination of coin minted in England for 500 years, until the attempted gold coinage issue of King Henry III in 1257 and a few halfpennies and farthings in 1222, the introduction of the groat by King Edward I in 1279, under whom the halfpenny and farthing were also reintroduced, and the later issues of King Edward III.'
 				)
 			)
 		]
