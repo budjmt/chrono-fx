@@ -1321,6 +1321,28 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The occupation notes stopped being legal tender on 10 January 1945 and were exchanged one to one for National Bank of Poland notes, but only up to set amounts (500 złoty for most individuals); the rest stayed on deposit.'
 	}),
+	// R-095: the korunas of the Protectorate and of Slovakia, between Czechoslovakia's two. The
+	// pre-war koruna's own link to the post-war one (older-currencies.ts) is the one that converts.
+	link('X-CSO', 'X-CZB', '1939-03-15', 1, 'B', {
+		...WIKI('Bohemian and Moravian koruna', '2026-12-16'),
+		informational: true,
+		note: 'The Protectorate’s koruna replaced the Czechoslovak koruna at par, and was pegged at 10 to the Reichsmark.'
+	}),
+	link('X-CSO', 'X-SKS', '1939-03-14', 1, 'B', {
+		...WIKI('Slovak koruna (1939–1945)', '2026-12-16'),
+		informational: true,
+		note: 'The Slovak koruna replaced the Czechoslovak koruna at par, at 10 to the Reichsmark until it was devalued to 11.62 on 1 October 1940.'
+	}),
+	link('X-CZB', 'X-CSR', '1945-11-01', 1, 'B', {
+		...WIKI('Bohemian and Moravian koruna', '2026-12-16'),
+		informational: true,
+		note: 'Replaced by the reconstituted Czechoslovak koruna at par.'
+	}),
+	link('X-SKS', 'X-CSR', '1945-11-01', 1, 'B', {
+		...WIKI('Slovak koruna (1939–1945)', '2026-12-16'),
+		informational: true,
+		note: 'Replaced by the reconstituted Czechoslovak koruna at par.'
+	}),
 	// R-024: the act's art. 5 exchanged notes at 100:1, art. 9 converted sums in laws at 100:3, and the
 	// Council of Ministers' instructions of 28 October 1950 (Monitor Polski A-117, items 1451–1452)
 	// wages and prices at 100:3. As with X-DER → DEM, the prices' ratio is used.

@@ -948,6 +948,32 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(history.fx.CUP!, 1896) ?? null).toBeNull();
 	});
 
+	it('values the two korunas of 1939–1945 at their pegs to the Reichsmark (R-095)', () => {
+		// The Protectorate's at 10 throughout; Slovakia's at 10, devalued to 11.62 on 1 October 1940.
+		near(amount(run(100, 'X-CZB', 1942, 'X-DER', 1942, 'cti')), 10, 1e-6);
+		expect(run(100, 'X-CZB', 1941, 'USD', 1941, 'cti')).toMatchObject({ tier: 'C' });
+		near(amount(run(100, 'X-SKS', 1942, 'X-DER', 1942, 'cti')), 100 / 11.62, 1e-6);
+		near(amount(run(100, 'X-SKS', 1940, 'X-DER', 1940, 'cti')), 100 / 10.407, 1e-6);
+		near(amount(run(100, 'X-CZB', 1942, 'USD', 1942, 'cti')), 100 / 25, 1e-4);
+		// The Reichsmark's own rate for 1942–1944 is D, and the pegs take it.
+		expect(run(100, 'X-SKS', 1942, 'USD', 1942, 'cti')).toMatchObject({ tier: 'D' });
+		// Shown between Czechoslovakia's two korunas, at par, never converted through.
+		for (const [from, to] of [
+			['X-CSO', 'X-CZB'],
+			['X-CZB', 'X-CSR'],
+			['X-CSO', 'X-SKS'],
+			['X-SKS', 'X-CSR']
+		])
+			expect(history.lineage.find((l) => l.from === from && l.to === to)).toMatchObject({
+				ratio: 1,
+				informational: true
+			});
+		// Burma's rupee has no rate while the Japanese rupee circulated.
+		expect(at(history.fx['X-MMR']!, 1943) ?? null).toBeNull();
+		expect(at(history.fx['X-MMR']!, 1941)).toBeGreaterThan(3);
+		expect(at(history.fx['X-MMR']!, 1945)).toBeGreaterThan(3);
+	});
+
 	it('values Continental currency by Pennsylvania’s scale of depreciation (R-093)', () => {
 		// Phillips (1866), p. 207: 1779's months average 21.875 Continental dollars to the Spanish
 		// dollar, 1780's 63.25; both valued in the same silver, so the ratio is the scale's.

@@ -132,7 +132,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | open       | Claude Code |                                              |
 | [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       | Claude Code |                                              |
 | [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | blocked    | Claude Code |                                              |
-| [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | blocked    | Claude Code |                                              |
+| [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       | Claude Code |                                              |
 | [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | blocked    | Claude Code |                                              |
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
 
@@ -1143,6 +1143,12 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   Czechoslovak koruna at either end, proposed as pegs like the occupation złoty. The Japanese issues need price
   series not found online. [Report](investigations/R-095-occupation-currencies/REPORT.md) ·
   [Handoff](investigations/R-095-occupation-currencies/HANDOFF.md).
+- **Integrated in part 2026-12-16 by Claude Code** (commit `R-095: …`), as the user decided: `X-CZB` (the
+  Bohemian and Moravian koruna) and `X-SKS` (the Slovak koruna, 1939–1945), pegged to the Reichsmark in `FX_PEGS`
+  at C (10; Slovakia 10, 10.407 for 1940, then 11.62), with display-only links at par from `X-CSO` and to `X-CSR`.
+  Their 1942–1944 rates are D, the Reichsmark's own. `X-MMR` has no rate for 1942–1944 (its peg to the rupee is
+  split, and the gap is not filled as steady). Still open: the Japanese issues, the Croatian kuna and the Serbian
+  dinar, which need price or market series.
 
 <a id="r-096"></a>
 

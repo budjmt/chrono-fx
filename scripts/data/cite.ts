@@ -1284,6 +1284,15 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-095: the Bohemian and Moravian koruna's rate to the Reichsmark. The text layer has "=:" for "=".
+	'lon-money-banking-1945': {
+		citation:
+			'League of Nations, Money and Banking 1942/44 (Geneva, 1945), Czechoslovakia, Table I',
+		url: 'https://archive.org/details/dli.ernet.29662',
+		file: '.cache/books/lon-money-banking-1945.pdf',
+		offset: 3,
+		fixes: [['1 crown =:RM 0.10', '1 crown = RM 0.10']]
+	},
 	'hanke-kwok-2009': {
 		citation:
 			'Hanke, S. H., & Kwok, A. K. F. (2009). On the measurement of Zimbabwe’s hyperinflation',

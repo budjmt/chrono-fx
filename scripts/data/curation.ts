@@ -783,6 +783,60 @@ export const FX_PEGS: {
 		note: 'The official rate fixed by the occupation, 2 złoty to the Reichsmark.',
 		cite: wiki('Polish złoty', 'The fixed exchange rate was 2 złoty per 1 Reichsmark.')
 	},
+	// R-095: the two korunas that followed Czechoslovakia's, at their official rates.
+	{
+		id: 'X-CZB',
+		to: 'X-DER',
+		ratio: 10,
+		years: [1939, 1940],
+		tier: 'C',
+		note: 'The official rate, 10 korunas to the Reichsmark.',
+		cite: wiki(
+			'Bohemian and Moravian koruna',
+			'It was pegged to the Reichsmark at a rate of 1 Reichsmark = 10 koruna'
+		)
+	},
+	{
+		id: 'X-CZB',
+		to: 'X-DER',
+		ratio: 10,
+		years: [1941, 1944],
+		tier: 'C',
+		note: 'The official rate, 10 korunas to the Reichsmark, at which the National Bank of Bohemia and Moravia valued its gold from 1 October 1940 (League of Nations).',
+		cite: book(
+			'lon-money-banking-1945',
+			107,
+			'since October 1st, 1940, at the rate of 1 crown = RM 0.10'
+		)
+	},
+	...(
+		[
+			[
+				1939,
+				1939,
+				10,
+				'The official rate, 10 korunas to the Reichsmark, at par with the Bohemian and Moravian koruna.'
+			],
+			[
+				1940,
+				1940,
+				10.407,
+				'The year’s mean (derived, by days) of 10 korunas to the Reichsmark to 30 September and 11.62 from the devaluation of 1 October.'
+			],
+			[1941, 1944, 11.62, 'The official rate from 1 October 1940, 11.62 korunas to the Reichsmark.']
+		] as const
+	).map(([from, to, ratio, note]) => ({
+		id: 'X-SKS',
+		to: 'X-DER',
+		ratio,
+		years: [from, to] as [number, number],
+		tier: 'C' as const,
+		note,
+		cite: wiki(
+			'Slovak koruna (1939–1945)',
+			'Initially, the Slovak koruna was at par with the Bohemian and Moravian koruna, with 10 korunas = 1 Reichsmark. It was devalued, on 1 October 1940, to a rate of 11.62 Slovak korunas to one Reichsmark'
+		)
+	})),
 	// Older currencies (older-currencies.ts).
 	...(
 		[
@@ -1207,11 +1261,24 @@ export const FX_PEGS: {
 		note: 'Derived from a fixed rate. One florin was two shillings sterling.',
 		cite: wiki('East African florin', 'The florin was equivalent to 2 shillings sterling.')
 	},
+	// R-095: not 1942–1944, when the Japanese rupee circulated.
 	{
 		id: 'X-MMR',
 		to: 'INR',
 		ratio: 1,
-		years: [1852, 1951],
+		years: [1852, 1941],
+		tier: 'B',
+		note: 'Derived from a fixed rate. Burma used the Indian rupee from 1852, and its own notes and coins at par with it from 1937 (from 1948 independently); the Japanese rupee of 1942–1945 is not this currency.',
+		cite: wiki('Burmese rupee', [
+			'When Burma was conquered by the British, the Indian rupee replaced the kyat at par.',
+			'It was equal in value to the Indian rupee.'
+		])
+	},
+	{
+		id: 'X-MMR',
+		to: 'INR',
+		ratio: 1,
+		years: [1945, 1951],
 		tier: 'B',
 		note: 'Derived from a fixed rate. Burma used the Indian rupee from 1852, and its own notes and coins at par with it from 1937 (from 1948 independently); the Japanese rupee of 1942–1945 is not this currency.',
 		cite: wiki('Burmese rupee', [

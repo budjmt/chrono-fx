@@ -1821,6 +1821,48 @@ export const OLDER: OlderCurrency[] = [
 		])
 	},
 	{
+		// R-095: the Protectorate's koruna, pegged to the Reichsmark; at par with the Czechoslovak
+		// koruna at both ends (lineage.ts).
+		id: 'X-CZB',
+		name: 'Bohemian and Moravian koruna',
+		aliases: [
+			'Protectorate crown',
+			'Protektorátní koruna',
+			'Krone des Protektorats',
+			'Protectorate of Bohemia and Moravia',
+			'Bohemia',
+			'Moravia',
+			'Czech'
+		],
+		issuers: ['CZ'],
+		region: 'europe',
+		years: [1939, 1945],
+		economy: 'CZ',
+		cite: wiki('Bohemian and Moravian koruna', [
+			'was the currency of the Protectorate of Bohemia and Moravia between 1939 and 1945.',
+			'The Bohemian and Moravian koruna replaced the Czechoslovak koruna at par and was replaced by the reconstituted Czechoslovak koruna, again at par.'
+		]),
+		units: {
+			units: [u(100, 'haléř', 'haléře')],
+			quote: 'It was subdivided into 100 haléřů.'
+		}
+	},
+	{
+		// R-095: the Slovak Republic's koruna, pegged to the Reichsmark and devalued in 1940; at par
+		// with the Czechoslovak koruna at both ends (lineage.ts).
+		id: 'X-SKS',
+		name: 'Slovak koruna (1939–1945)',
+		aliases: ['Slovak crown', 'koruna slovenská', 'Ks', 'Slovak Republic', 'Slovakia'],
+		issuers: ['SK'],
+		region: 'europe',
+		years: [1939, 1945],
+		economy: 'SK',
+		cite: wiki('Slovak koruna (1939–1945)', [
+			'was the currency of the Nazi-era Slovak Republic between 1939 and 1945.',
+			'The Slovak koruna replaced the Czechoslovak koruna at par and was replaced by the reconstituted Czechoslovak koruna, again at par.'
+		])
+	},
+	{
 		// R-024: issued from 1944 (Lublin), replaced on 30 October 1950 (lineage.ts).
 		id: 'X-PLB',
 		name: 'Polish złoty (1944–1950)',

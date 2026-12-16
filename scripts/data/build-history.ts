@@ -423,7 +423,7 @@ const STEADY_MOVE = 1.02;
 /** Economies whose prices are the World Bank's GDP deflator, because no source has a consumer index. */
 const DEFLATOR_ONLY = new Set<EconomyId>(['BM', 'CU', 'MC']);
 /** Not where the gap is Japan’s occupation, which brought its own money. */
-const OCCUPIED = new Set(['PHP', 'X-MYD']);
+const OCCUPIED = new Set(['PHP', 'X-MYD', 'X-MMR']);
 const steady: string[] = [];
 
 const detections: string[] = [];
