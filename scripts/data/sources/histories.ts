@@ -1668,7 +1668,20 @@ export const HISTORIES: History[] = [
 					"The valuable silver used in Athenian coins was gathered from Athens's Laurium Mines in Attica, which were subject to large-scale use and exploitation beginning in the 6th century BCE."
 				)
 			),
-			en(wiki('Tetradrachm', 'In Athens tetradrachm appeared by c. 515 BC.'))
+			en(wiki('Tetradrachm', 'In Athens tetradrachm appeared by c. 515 BC.')),
+			en(
+				book(
+					'kroll-1993-agora26',
+					5,
+					'Scholarship now connects this coinage with the Peisistratid tyranny, placing it between Peisistratos’ return to power in 546 and the adoption of the static Athena head/Owl types, probably in the teens of the 6th century under Hippias.'
+				)
+			),
+			en(
+				book('kroll-1993-agora26', 15, [
+					'It is, in fact, the fundamental modification of the bronze coinage after the Battle of Philippi in 42/1 B.C. that enables us to place the formal end of the New Style silver in that year.',
+					'the decision was taken to abandon the drachm for the denarius'
+				])
+			)
 		]
 	},
 	{

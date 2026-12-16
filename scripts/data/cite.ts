@@ -1416,6 +1416,15 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 
 export const BOOKS = {
 	// R-096: the Soviet paper rouble's price in gold and dollars, 1918–1924 (Tables 14, 23 and 26).
+	// R-079: Athens' silver from the Wappenmünzen to the end of the New Style in 42/1 B.C. Open
+	// access from the American School (CC BY-NC-ND). Printed pages.
+	'kroll-1993-agora26': {
+		citation:
+			'Kroll, J. H., with Walker, A. S. (1993). The Athenian Agora XXVI: The Greek Coins. Princeton: American School of Classical Studies at Athens',
+		url: 'https://www.ascsa.edu.gr/uploads/media/oa_ebooks/oa_agora/Agora_XXVI.pdf',
+		file: '.cache/books/kroll-1993-agora26.pdf',
+		offset: 23
+	},
 	// R-079: Gibraltar's sterling from 1 October 1898 (p. 16). Printed pages.
 	'hanke-2023-dollarization': {
 		citation:
