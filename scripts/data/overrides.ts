@@ -3639,6 +3639,26 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		trim: false,
 		alt: 'Gold florin of Pisa in the name of Frederick II, about 1370–1380'
 	},
+	'X-CVR': {
+		file: 'Portugal 40 Reis 1847 - Obverse.JPG',
+		shape: 'coin',
+		crop: { x: 0.14, y: 0.028, width: 0.703, height: 0.937 },
+		trim: false,
+		alt: "Portuguese 40 réis of the Prince Regent João, 1814: Cape Verde used Portugal's coins"
+	},
+	'X-TNR': {
+		file: 'Rial Tunisien - Sultan Abdul Mejid - 1267 AH - 1850 AD.jpg',
+		shape: 'coin',
+		crop: { x: 0.015, y: 0.05, width: 0.47, height: 0.9 },
+		alt: 'Silver rial of Tunis in the name of Sultan Abdulmejid, 1850/51 (AH 1267)'
+	},
+	'X-KPA': {
+		file: '1947-1won-1.jpg',
+		shape: 'note',
+		crop: { x: 0.01, y: 0.01, width: 0.975, height: 0.955 },
+		trim: false,
+		alt: '1 won note of the Central Bank of North Korea, 1947'
+	},
 	'X-NPM': {
 		file: 'Mohar Nepal KM454 2 1774 1ar3085 (8524637988).jpg',
 		shape: 'coin',
@@ -6521,7 +6541,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		{
 			file: 'Portugal 40 Reis 1847 - Obverse.JPG',
 			shape: 'coin',
-			alt: "Portuguese 40 réis coin, 1847: Cape Verde used Portugal's coins"
+			alt: "Portuguese 40 réis of the Prince Regent João, 1814: Cape Verde used Portugal's coins"
 		}
 	],
 	// New Zealand's coins, as Western Samoa used them from 1934 (before then, the United Kingdom's); it had no coins of its own.
@@ -7385,6 +7405,50 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Money Changer and a Customer (note the usage of Cowrie Shells as small change) - 1875-1876.jpg',
 			shape: 'object',
 			alt: 'A money changer and a customer in northern India, with cowries as small change, photographed by Shepherd and Robertson before 1876'
+		}
+	],
+	'X-TNR': [
+		{
+			file: '50 Tunisian Rial - 1847 - obverse.jpg',
+			shape: 'note',
+			alt: '50 rials note of 1847, the first Tunisian banknote'
+		},
+		{
+			file: 'Rial Tunisien - Sultan Abdul Mejid - 1267 AH - 1850 AD.jpg',
+			shape: 'coin',
+			alt: 'Silver rial of Tunis in the name of Sultan Abdulmejid, 1850/51 (AH 1267)'
+		},
+		{
+			file: '50 Tunisian Rial - 1272 AH.jpg',
+			shape: 'coin',
+			alt: 'Gold 50 rials of Muhammad II Bey, 1855/56 (AH 1272)'
+		},
+		{
+			file: '100 Tunisian Rial - 1276 AH.jpg',
+			shape: 'coin',
+			alt: 'Gold 100 rials of Muhammad III as-Sadiq Bey, 1859/60 (AH 1276)'
+		}
+	],
+	'X-KPA': [
+		{
+			file: '1947-1won-1.jpg',
+			shape: 'note',
+			alt: '1 won note of the Central Bank of North Korea, 1947'
+		},
+		{
+			file: '1947-5won-1-a.jpg',
+			shape: 'note',
+			alt: '5 won note of the Central Bank of North Korea, 1947'
+		},
+		{
+			file: '1947-10won-1-a.jpg',
+			shape: 'note',
+			alt: '10 won note of the Central Bank of North Korea, 1947'
+		},
+		{
+			file: '1947-100won-1.jpg',
+			shape: 'note',
+			alt: '100 won note of the Central Bank of North Korea, 1947'
 		}
 	],
 	'X-NPM': [

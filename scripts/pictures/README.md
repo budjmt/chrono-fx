@@ -362,6 +362,14 @@ from a collector's site and was not used. The Latvian ruble has the 1 rublis not
 other notes of 1919–1920 are the Riga Soviet's or were copied from collectors' sites, and its
 "50 LV rubļi" is of 1992. The East African florin (1920) still has no picture: the only coin on
 Commons, marked as own work, looks like a screenshot of a grading service's photograph.
+The Tunisian rial has the first Tunisian banknote (50 rials, 1847), a silver rial of 1850/51 and gold
+50 and 100 rials of 1855–1860 (all by one uploader, public domain and CC BY 3.0). The first North
+Korean won has the Central Bank's 1, 5, 10 and 100 won notes of 1947 (CC BY-SA 4.0). The Moroccan
+rial (1882–1920) has none: the only coins of its years on Commons, three uploaded by one user as
+own work, include a photograph of a coin in a grading service's holder, and the others are named
+by grade; the Bibliothèque nationale's Moroccan coins there are of 1859–1873. The Cape Verdean
+real's 40 réis, filed on Commons as 1847, is the Prince Regent João's of 1814, as its description
+and legend show; its caption now says so, and its icon is cropped to the coin.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
