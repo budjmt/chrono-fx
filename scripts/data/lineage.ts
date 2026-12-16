@@ -162,6 +162,22 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	[
+		'Swiss franc',
+		'It contained 6+2⁄3 grams of fine silver and was initially worth 1+1⁄2 livres tournois or 1.48 French francs.'
+	],
+	[
+		'Swiss franc',
+		'foreign coins like French francs and kronenthalers were more recognized as currency all over Switzerland'
+	],
+	[
+		'Serbian dinar',
+		'establishing exchange rates based on the groat (Serbian groš, French and English piastre, Turkish kuruş, قروش) as money of account'
+	],
+	[
+		'Bulgarian lev',
+		"The lev was introduced as Bulgaria's currency in 1881 with a value equal to the French franc."
+	],
 	['Brazilian real (old)', 'Until 1747 the Brazilian real was the same as the Portuguese real'],
 	[
 		'Brazilian real (old)',
@@ -2022,6 +2038,22 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'The manifesto of 1769 issued the assignats to circulate “on a par with coin” and to be exchanged for it on demand; the assignat stayed at par with the silver ruble until 1785. Each converts by its own value, not through this link.'
+	}),
+	// R-024 (2026-12-16): Switzerland's franc and the Balkan currencies that followed Ottoman money.
+	link('X-XLT', 'CHF', '1799', 1.5, 'C', {
+		...WIKI('Swiss franc', '2026-12-16'),
+		informational: true,
+		note: 'The Helvetic Republic’s franc of 1798, “modelled on the Bern livre worth 1⁄4 the écu”, “was initially worth 1+1⁄2 livres tournois or 1.48 French francs”. Before it some 75 Swiss mints struck coin, and “foreign coins like French francs and kronenthalers were more recognized as currency all over Switzerland”; none of the cantonal units is in the catalogue. Each converts by its own value, not through this link.'
+	}),
+	link('X-OTL', 'X-RSN', '1868', 0.043908, 'D', {
+		...WIKI('Serbian dinar', '2026-12-16'),
+		informational: true,
+		note: 'Before the dinar Serbia reckoned in the groš, the Turkish kuruş: Prince Miloš set “exchange rates based on the groat (Serbian groš, French and English piastre, Turkish kuruş, قروش) as money of account”. The Ottoman lira (100 kuruş) stands for it here. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two currencies’ values in the app’s data for 1875 (derived).'
+	}),
+	link('X-OTL', 'BGO', '1880', 0.043281, 'D', {
+		...WIKI('Bulgarian lev', '2026-12-16'),
+		informational: true,
+		note: 'Bulgaria’s first currency of its own; before it the principality, Ottoman until 1878, used Ottoman and other foreign money. The lev “was introduced as Bulgaria’s currency in 1881 with a value equal to the French franc”. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two currencies’ values in the app’s data for 1890, the lev’s first (derived).'
 	}),
 	// R-024 (2026-12-16): regional successors for currencies that end with no named heir.
 	link('X-EGB', 'X-EGD', '-0322', 2.3407, 'D', {

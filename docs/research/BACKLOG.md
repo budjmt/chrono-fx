@@ -1980,6 +1980,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   before 1921 to give a ratio; the New Hebrides used the French franc until its own notes of 1941, at no stated rate;
   the Haitian gourde of 1813 replaced "the livre at a rate of G 1 = 8 livres and 5 sous", but Saint-Domingue's livre
   is not in the catalogue. Continental currency is left to R-093.
+  Also: the livre tournois to the Helvetic franc (1799, at 1½ livres, C, English Wikipedia, "Swiss franc"; the Bern
+  livre it was modelled on is not in the catalogue), and the Ottoman lira to the Serbian dinar (1868) and Bulgarian
+  lev (1880) as regional successors (D; Serbia reckoned in the Turkish kuruş; ratios from the app's 1875 and 1890
+  values). A rate from the groš to the dinar, or from Ottoman money to the lev, would replace them.
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced
