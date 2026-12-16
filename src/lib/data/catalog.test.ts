@@ -383,7 +383,20 @@ describe('golden: older sub-unit systems (R-074, 2026-12-11)', () => {
 
 describe('older currencies’ signs, from writing of their own years (CITED_SYMBOLS)', () => {
 	it('quote a document of the time', () => {
-		const signs = { 'X-AHK': 'K', 'X-LVT': 'Ls', 'X-LUR': 'fr.', 'X-LTS': 'Lt' };
+		const signs = {
+			'X-AHK': 'K',
+			'X-LVT': 'Ls',
+			'X-LUR': 'fr.',
+			'X-LTS': 'Lt',
+			'X-AHG': 'fl.',
+			'X-GRR': 'δρχ.',
+			BGO: 'лв.',
+			'X-YUA': 'Din',
+			'X-PLO': 'złp.',
+			'X-PLL': 'zł',
+			'X-PLG': 'zł',
+			'X-HUK': 'K'
+		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
 		// No document of their years found yet (R-057).

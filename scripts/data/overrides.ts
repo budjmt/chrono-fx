@@ -9110,6 +9110,73 @@ export const CITED_SYMBOLS: Record<
 			'La tranche de l’emprunt correspondant à l’exercice 1935 est fixée à 13.000.000 fr.'
 		)
 	},
+	'X-AHG': {
+		symbol: 'fl.',
+		cite: read(
+			'Das Armenwesen in Wien und die Armenpflege im Jahrzehnt 1863–1872 (Vienna, 1879), p. 110',
+			'https://archive.org/details/dasarmenwesenin00unkngoog/page/n129',
+			'mit Ausnahme der schon aus früherer Zeit mit 4 fl. 20 kr. betheilten, nunmehr gleichmässig mit 4 fl. ö. W. monatlich betheilt werden sollen'
+		),
+		note: 'fl. for florin (gulden); ö. W., österreichische Währung, marks the gulden of 1858 on.'
+	},
+	'X-GRR': {
+		symbol: 'δρχ.',
+		cite: read(
+			'Δ. Λ. Δαναλη, Γενική Λογιστική, Βιβλίον Πρώτον (1926), p. 46',
+			'https://archive.org/details/1926_20261028/page/n47',
+			'«Ἐπληρώσαμεν δι᾿ ἔξοδα μεταφορᾶς δρχ. 455»'
+		)
+	},
+	BGO: {
+		symbol: 'лв.',
+		cite: read(
+			'Училищен преглед, year XXI (1922), p. 328',
+			'https://archive.org/details/uchilishtenpregl2141bulg/page/n227',
+			'Сжпрузи и други разкази от Д. Т. Калфов, цена 10 лв.'
+		)
+	},
+	'X-YUA': {
+		symbol: 'Din',
+		cite: read(
+			'Spomenica I. kongresa ekonomista Kraljevine Jugoslavije u Zagrebu (1937), p. 256',
+			'https://archive.org/details/spomenica_i_kongresa_ekonomista_kraljevine_jugoslavije_u_zagrebu_1937/page/n264',
+			'ulošci kod slovenskih štedionica (29) iznosili su Din 1.031,130.476.—'
+		)
+	},
+	'X-PLO': {
+		symbol: 'złp.',
+		cite: read(
+			'Gazeta Polska, no. 230, 29 August 1829, p. 998',
+			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS026631_77813033/page/n1',
+			'Etatowa pensja téj posady, wynosi 1200 złp.'
+		),
+		note: 'złp. for złoty polski, the złoty of Congress Poland.'
+	},
+	'X-PLL': {
+		symbol: 'zł',
+		cite: read(
+			'Gazeta Urzędowa Zarządu Miejskiego w Krakowie, 1937, p. 24',
+			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS002329_1937/page/n35',
+			'cenę budynku ustala się na ryczałtową kwotę 1.800 zł (tysiąc ośmset złotych)'
+		)
+	},
+	'X-PLG': {
+		symbol: 'zł',
+		cite: read(
+			'Mitteilungsblatt der Industrie- und Handelskammer in Lublin, 1941, no. 2/3, p. 22',
+			'https://archive.org/details/dlibra.kul.pl.43689_V-17448_Mitteilungsblatt-der/page/n21',
+			'Grube krupy i kasza . zł 40,— zł —,50 zł —,55'
+		),
+		note: 'The bulletin’s German column writes Zl.'
+	},
+	'X-HUK': {
+		symbol: 'K',
+		cite: read(
+			'Weinert Győző, Magyarország levélbélyegeinek katalogusa 1850–1925 (1925), p. 11',
+			'https://archive.org/details/weinert-gyozo-magyarorszag-levelbelyegeinek-katalogusa-1850-1925/page/n14',
+			'E tekintetben az ár 60 és 90 K közt ingadozik.'
+		)
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(
