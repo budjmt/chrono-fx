@@ -162,6 +162,35 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	[
+		'Nicaraguan córdoba',
+		'It replaced the peso moneda corriente, the Nicaraguan currency between 1878 and 1912.'
+	],
+	['Spanish peseta', '5 pesetas = 1 peso duro = 2 silver escudos = 20 reales de vellón'],
+	['Spanish peseta', 'was the currency of Spain between 1868 and 2002'],
+	['Spanish escudo', 'It was itself replaced by the peseta, at a rate of 2+1⁄2 pesetas = 1 escudo'],
+	[
+		'Nicaraguan peso',
+		'it was replaced by the córdoba at a rate of 12+1⁄2 pesos = 1 peso fuerte = 1 córdoba'
+	],
+	[
+		'Nicaraguan peso',
+		'It was subdivided into 100 centavos and when it was introduced, it was worth 8 reales'
+	],
+	[
+		'Phoenix (currency)',
+		'The phoenix replaced the Ottoman kuruş (called grosi γρόσι, plural γρόσια grosia by the Greeks) at a rate of 6 phoenixes = 1 kuruş'
+	],
+	[
+		'Phoenix (currency)',
+		'the Drachma was introduced to replace the Phoenix at par - 1 Drachma = 1 Phoenix'
+	],
+	[
+		'Newfoundland pound',
+		'In 1865, the dollar was introduced at a rate of 1 dollar = 4s.2d., or 1 dollar = 50d'
+	],
+	['Newfoundland pound', 'The Newfoundland pound was equal to sterling'],
+
 	['Honduran peso', 'The peso replaced the real at a rate of 1 peso = 8 reales.'],
 	[
 		'Salvadoran peso',
@@ -2249,6 +2278,25 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Straits Settlements counted in dollars of 100 cents “with the dollar equal to the Spanish dollar or its regional successors” from 1844, before the board’s own Straits dollar of 1903. The catalogue ends the Spanish dollar in 1821; its successors went on circulating.'
 	}),
+	link('X-XSD', 'X-ESE', '1864', 1 / 2, 'C', {
+		...WIKI('Spanish peseta', '2026-12-15'),
+		informational: true,
+		note: 'The peseta of 1868 replaced the silver escudos and reales “at a rate of 5 pesetas = 1 peso duro = 2 silver escudos = 20 reales de vellón”, so two escudos to the dollar (derived). The catalogue ends the Spanish dollar in 1821; in Spain the peso duro went on as the reckoning.'
+	}),
+	link('X-XSD', 'X-NIP', '1878', 1, 'C', {
+		...WIKI('Nicaraguan peso', '2026-12-15'),
+		informational: true,
+		note: '“It was subdivided into 100 centavos and when it was introduced, it was worth 8 reales”: one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
+	link('X-OTK', 'X-GRP', '1828', 1 / 6, 'C', {
+		...WIKI('Phoenix (currency)', '2026-12-15'),
+		note: '“The phoenix replaced the Ottoman kuruş (called grosi γρόσι, plural γρόσια grosia by the Greeks) at a rate of 6 phoenixes = 1 kuruş”, so a sixth of a kuruş to the phoenix (derived). Few were minted, and most trade went on in foreign coin.'
+	}),
+	link('GBP', 'X-NFD', '1865', 50 / 240, 'B', {
+		...WIKI('Newfoundland pound', '2026-12-15'),
+		informational: true,
+		note: '“The Newfoundland pound was equal to sterling”, and “In 1865, the dollar was introduced at a rate of 1 dollar = 4s.2d., or 1 dollar = 50d”, so 50 pence sterling to the dollar (derived). The Newfoundland pound itself is not in the catalogue.'
+	}),
 	link('X-XSD', 'X-PYP', '1856', 1, 'C', {
 		...WIKI('Paraguayan peso', '2026-12-15'),
 		informational: true,
@@ -3071,6 +3119,8 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 
 /** Catalog validity CLDR gets wrong for the reason above. */
 export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: number }> = {
+	// “The peseta … was the currency of Spain between 1868 and 2002” (“Spanish peseta”); CLDR has 1800.
+	ESP: { validFrom: 1868 },
 	// “effective 1 January 1872” (Wikipedia, “Sri Lankan rupee”); CLDR has 1978.
 	LKR: { validFrom: 1872 },
 	// “In 1837, the Colombian real was replaced by the current peso” (“Colombian peso”); the data start in 1905.

@@ -146,6 +146,58 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'GTQ', date: '1925', ratio: 60, article: 'Guatemalan peso' }]
 	},
 	{
+		id: 'X-ESE',
+		name: 'Spanish escudo (1864–1868)',
+		aliases: ['escudo', 'Spain', 'silver escudo'],
+		issuers: ['ES'],
+		region: 'europe',
+		years: [1864, 1868],
+		economy: 'ES',
+		cite: wiki(
+			'Spanish escudo',
+			'The second escudo was the currency of Spain between 1864 and 1869.'
+		),
+		successors: [{ to: 'ESP', date: '1868-10-19', ratio: 0.4, article: 'Spanish escudo' }]
+	},
+	{
+		id: 'X-NIP',
+		name: 'Nicaraguan peso',
+		aliases: ['Nicaragua', 'peso', 'peso moneda corriente'],
+		issuers: ['NI'],
+		region: 'americas',
+		years: [1878, 1911],
+		economy: 'NI',
+		// Its years: “the Nicaraguan currency between 1878 and 1912” (“Nicaraguan córdoba”, in ANCIENT_LINK_QUOTES).
+		cite: wiki('Nicaraguan peso', [
+			"It was Nicaragua's first national currency",
+			'In 1878, cupro-nickel 1 centavo coins were introduced'
+		]),
+		units: {
+			units: [u(100, 'centavo')],
+			quote: 'It was subdivided into 100 centavos and when it was introduced, it was worth 8 reales'
+		},
+		successors: [{ to: 'X-NIR', date: '1912', ratio: 12.5, article: 'Nicaraguan peso' }]
+	},
+	{
+		id: 'X-GRP',
+		name: 'Greek phoenix',
+		aliases: ['phoenix', 'foinikas', 'Greece'],
+		issuers: ['GR'],
+		region: 'europe',
+		years: [1828, 1831],
+		economy: 'GR',
+		cite: wiki(
+			'Phoenix (currency)',
+			'It was introduced in 1828 by Governor Count Ioannis Kapodistrias and was subdivided into 100 lepta'
+		),
+		units: {
+			units: [u(100, 'lepton', 'lepta')],
+			quote:
+				'It was introduced in 1828 by Governor Count Ioannis Kapodistrias and was subdivided into 100 lepta'
+		},
+		successors: [{ to: 'X-GRR', date: '1832', ratio: 1, article: 'Phoenix (currency)' }]
+	},
+	{
 		id: 'X-CRP',
 		name: 'Costa Rican peso',
 		aliases: ['Costa Rica', 'peso'],
@@ -892,7 +944,7 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(40, 'para'), u(120, 'akçe')],
 			quote: 'was subdivided into 40 para or 120 akçe'
 		},
-		successors: [{ to: 'X-OTL', date: '1844', ratio: 100, article: 'Ottoman lira' }]
+		successors: [{ to: 'X-OTL', date: '1844', ratio: 100, article: 'Ottoman lira', primarySuccessor: true }]
 	},
 	{
 		id: 'X-OTL',

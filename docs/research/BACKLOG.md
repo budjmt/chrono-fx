@@ -1692,6 +1692,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   no longer has its article, so it waits for another source); the Madagascar–Comores
   franc to the Malagasy franc on 1 July 1963 at par (B); and display-only links from the Spanish dollar to the pesos of
   Honduras, El Salvador and Ecuador and to the Straits dollar (C).
+  Then three new predecessors with no values: the silver escudo of Spain (`X-ESE`, 1864–1868, to the peseta at 2½
+  pesetas, which now starts in 1868, not CLDR's 1800), the Nicaraguan peso (`X-NIP`, 1878–1911, to the córdoba at 12½)
+  and the Greek phoenix (`X-GRP`, 1828–1831, from the Ottoman kuruş at 6 to the kuruş, to the drachma at par); and
+  sterling to the Newfoundland dollar at 50 pence (display only).
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the
