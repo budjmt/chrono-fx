@@ -3780,6 +3780,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: 'left',
 		alt: 'Silver four pence of British Guiana and the West Indies, 1891'
 	},
+	'X-PRP': {
+		file: '1 peso = 5 pesetas.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver peso of Alfonso XIII for Puerto Rico, 1895'
+	},
 	'X-NPM': {
 		file: 'Mohar Nepal KM454 2 1774 1ar3085 (8524637988).jpg',
 		shape: 'coin',
@@ -7721,6 +7727,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '4 pence 1891, British Guiana and the West Indies.jpg',
 			shape: 'coin',
 			alt: 'Silver four pence of British Guiana and the West Indies, 1891'
+		}
+	],
+	'X-PRP': [
+		{
+			file: 'Monnaie - Porto-Rico, colonie espagnole, 5 centavos, 1896 - btv1b113370934 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 5 centavos of Puerto Rico, 1896 (Bibliothèque nationale de France)'
+		},
+		{
+			file: '1 peso = 5 pesetas.jpg',
+			shape: 'coin',
+			alt: 'Silver peso of Alfonso XIII for Puerto Rico, 1895'
 		}
 	],
 	'X-VID': [

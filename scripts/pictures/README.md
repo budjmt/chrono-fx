@@ -415,6 +415,9 @@ The somalo has no picture.
 The British Guiana dollar (1839–1948) has silver four pence of 1891 (CC BY 4.0, the icon) and
 1936; the $20 note of 1942 on Commons comes from an auction catalogue, and the joe notes and the
 BnF's coins are from before 1839.
+The Puerto Rican peso (1812–1900) has the peso of 1895 (CC BY-SA 4.0, the icon) and the BnF's 5
+centavos of 1896; another 1895 peso on Commons comes from the CoinTalk forum and the notes of 1895
+from banknotes.com and banknote.ws, and were left out.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
