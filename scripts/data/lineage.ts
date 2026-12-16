@@ -1716,6 +1716,13 @@ export const LINEAGE: LineageLink[] = [
 		pricesForward: true,
 		note: 'The US dollar was defined by it: the Act gave the dollar “the value of a Spanish milled dollar as the same is now current”. The Spanish dollar stayed in use, and legal tender in the United States until 1857.'
 	}),
+	// R-094: the law's ratio, shown, not used to convert: the Seine's table has the market's ratio at
+	// about 89 in the first days of Germinal an IV (sources/seine.ts).
+	link('X-FRA', 'X-FRM', '1796-03-18', 30, 'B', {
+		...OFFICIAL('X-FRA → X-FRM', doc('harris-1930', 'of the Assignats at 30 to 1'), 227),
+		informational: true,
+		note: 'The law of 28 ventôse an IV (18 March 1796) had assignats exchanged for mandats territoriaux at 30 to 1. The market priced them further apart: in the first five days of Germinal, 100 livres in assignats were worth 7 s 9 d in coin and 100 in mandats 34 l 9 s, about 89 to 1 (the Seine’s table, derived). Each converts by its own value, not through this link.'
+	}),
 	// R-093: shown, not used to convert: 100 for 1 was what holders got in 1790 for bills that had
 	// stopped passing in 1781, not their value while in use (the scale, sources/phillips.ts).
 	link('X-USC', 'USD', '1790-08-04', 100, 'B', {
@@ -2537,8 +2544,37 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“replacing the Russian ruble at a rate of four markkaa to one ruble”'
 	}),
-	// Shown, not used: the imperial series' rates after 1917 (Clio Infra, 2–13 to the dollar) are not
-	// the paper rouble's, so converting through this ratio would contradict them.
+	// R-096: the redenominations of 1922 and 1923 and the reform of 1924, which convert; the
+	// chervonets became 10 of the new roubles. Listed from the last, so that each derives its 1924
+	// rate from the one after it (build-history.ts).
+	link('X-SUC', 'X-SUB', '1924-03-07', 50_000, 'B', {
+		...WIKI('Soviet ruble', '2026-12-16'),
+		note: 'The Soviet rouble of 7 March 1924 was “equal to 50,000 rubles of the third issue, or 50 billion paper rubles of the first issue”, and began at par with the gold rouble, a tenth of a chervonets.'
+	}),
+	link('X-SUD', 'X-SUB', '1924-03-07', 0.1, 'B', {
+		...WIKI('Soviet ruble', '2026-12-16'),
+		note: 'The new rouble “began at par with the gold ruble (1⁄10 chervonets)”; chervonets notes went on circulating as 10 roubles.'
+	}),
+	link('X-SUA', 'X-SUC', '1923-01-01', 100, 'B', {
+		...OFFICIAL(
+			'X-SUA → X-SUC',
+			doc(
+				'yurovsky-1925',
+				'to a hundred roubles of the 1922 pattern, or to one million roubles of all previous issues'
+			),
+			48
+		),
+		note: 'By the decree of 24 October 1922, the 1923 rouble was equal to 100 roubles of the 1922 pattern, or 1,000,000 of earlier issues (Yurovsky); the older notes stayed in use until 1924.'
+	}),
+	link('X-RUE', 'X-SUA', '1922-01-01', 10_000, 'B', {
+		...OFFICIAL(
+			'X-RUE → X-SUA',
+			doc('yurovsky-1925', 'which was made equal to 10,000 roubles of all previous issues'),
+			47
+		),
+		note: 'By the decree of 3 November 1921, the notes of the 1922 pattern were each worth 10,000 roubles of all earlier issues, imperial, Provisional Government and Soviet (Yurovsky); the older notes stayed in use until 1924.'
+	}),
+	// Shown, not used: the same change as the three links above, in one step.
 	link('X-RUE', 'X-SUB', '1924-03-07', 5e10, 'B', {
 		...WIKI('Soviet ruble', '2026-12-11'),
 		informational: true,
@@ -3186,7 +3222,8 @@ export const PRE_ISO: Currency[] = [
 		issuers: ['RU', 'FI', 'PL'],
 		region: 'europe',
 		validFrom: 1704,
-		validTo: 1922,
+		// The paper rouble carried it on, in notes of all issues, to the reform of March 1924 (R-096).
+		validTo: 1924,
 		kind: 'national',
 		economy: 'RU'
 	},

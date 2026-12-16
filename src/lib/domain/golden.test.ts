@@ -974,6 +974,64 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(history.fx['X-MMR']!, 1945)).toBeGreaterThan(3);
 	});
 
+	it('values Soviet paper money by its price in gold, 1918–1924 (R-096)', () => {
+		const rue = history.fx['X-RUE']!;
+		const tier = (id: string, y: number) =>
+			history.fx[id]!.segments.find((g) => g[0] <= y && y <= g[1])?.[3];
+		// Arnold, Table 14: 1,633 and 4,083 paper roubles for a gold rouble in 1920's two halves,
+		// times the pre-war par of 1.9434 gold roubles to the dollar.
+		near(at(rue, 1920)!, ((1633 + 4083) / 2) * 1.9434, 1e-4);
+		expect(tier('X-RUE', 1920)).toBe('C');
+		expect(tier('X-RUE', 1921)).toBe('D');
+		// 1923: Table 26's official dollar, log-linear by day; the same in the 1923 rouble.
+		near(at(rue, 1923)!, 793.52e6, 1e-4);
+		near(amount(run(1, 'USD', 1923, 'X-SUC', 1923, 'cti')), 793.52, 1e-4);
+		near(at(history.fx['X-SUA']!, 1922)!, 671, 1e-4);
+		expect(tier('X-SUC', 1923)).toBe('C');
+		// The chervonets: $4.76 in 1923 against a gold par of $5.15.
+		near(at(history.fx['X-SUD']!, 1923)!, 0.21003, 1e-4);
+		expect(tier('X-SUD', 1923)).toBe('B');
+		// The redenominations convert; 1924 comes from the Soviet rouble through them.
+		const link = (from: string, to: string) =>
+			history.lineage.find((l) => l.from === from && l.to === to);
+		expect(link('X-RUE', 'X-SUA')).toMatchObject({ ratio: 10_000 });
+		expect(link('X-RUE', 'X-SUA')?.informational).toBeUndefined();
+		expect(link('X-SUA', 'X-SUC')).toMatchObject({ ratio: 100 });
+		expect(link('X-SUC', 'X-SUB')).toMatchObject({ ratio: 50_000 });
+		expect(link('X-SUD', 'X-SUB')).toMatchObject({ ratio: 0.1 });
+		expect(link('X-RUE', 'X-SUB')).toMatchObject({ ratio: 5e10, informational: true });
+		const sub1924 = at(history.fx['X-SUB']!, 1924)!;
+		near(at(history.fx['X-SUC']!, 1924)!, sub1924 * 50_000, 1e-5);
+		near(at(rue, 1924)!, sub1924 * 5e10, 1e-5);
+	});
+
+	it('values assignats and mandats by the Seine’s table of depreciation (R-094)', () => {
+		// Each year's mean of 100 / (coin for 100 paper livres), against the coin livre's silver.
+		near(amount(run(1, 'X-XLT', 1793, 'X-FRA', 1793, 'cti')), 2.4709, 1e-4);
+		expect(run(1, 'X-XLT', 1793, 'X-FRA', 1793, 'cti')).toMatchObject({ tier: 'C' });
+		near(amount(run(1, 'X-XLT', 1795, 'X-FRA', 1795, 'cti')), 46.0916, 1e-3);
+		// 1790 at par, D; 1796 to 8 June, D.
+		near(amount(run(1, 'X-XLT', 1790, 'X-FRA', 1790, 'cti')), 1, 1e-6);
+		expect(run(1, 'X-XLT', 1790, 'X-FRA', 1790, 'cti')).toMatchObject({ tier: 'D' });
+		// The mandat, 21 March – 18 July 1796: its mean against the assignat's to 8 June.
+		near(amount(run(1, 'X-FRM', 1796, 'X-FRA', 1796, 'cti')), 290.1651 / 10.0182, 1e-3);
+		expect(run(1, 'X-FRM', 1796, 'X-FRA', 1796, 'cti')).toMatchObject({ tier: 'D' });
+		// The law's 30 to 1 is shown, never converted through.
+		expect(history.lineage.find((l) => l.from === 'X-FRA' && l.to === 'X-FRM')).toMatchObject({
+			ratio: 30,
+			informational: true
+		});
+		// On in time through the coin livre in its own year, then French prices: no prices of their own.
+		const r = run(100, 'X-FRA', 1793, 'FRF', 1960, 'cti');
+		const coin = run(100 / 2.4709, 'X-XLT', 1793, 'FRF', 1960, 'cti');
+		near(amount(r), amount(coin), 1e-4);
+		expect(r.ok && r.steps[0]).toMatchObject({ operation: 'fx', to: 'X-XLT' });
+		expect(run(100, 'X-FRA', 1793, 'FRF', 1960, 'itc')).toMatchObject({
+			ok: false,
+			reason: 'no-price-index'
+		});
+	});
+
 	it('values Continental currency by Pennsylvania’s scale of depreciation (R-093)', () => {
 		// Phillips (1866), p. 207: 1779's months average 21.875 Continental dollars to the Spanish
 		// dollar, 1780's 63.25; both valued in the same silver, so the ratio is the scale's.

@@ -613,6 +613,20 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/cu31924014007516',
 		text: 'https://archive.org/download/cu31924014007516/cu31924014007516_djvu.txt'
 	},
+	// R-094: on the departments' tables of depreciation, and the assignats' exchange for mandats.
+	'harris-1930': {
+		citation:
+			'Harris, S. E. (1930). The Assignats. Harvard Economic Studies 33. Cambridge, Mass.: Harvard University Press, pp. 109 and 227',
+		url: 'https://archive.org/details/assignats0000seha',
+		text: 'https://archive.org/download/assignats0000seha/assignats0000seha_djvu.txt'
+	},
+	// R-096: the Soviet roubles of 1922 and 1923. Its own PDF has no text layer.
+	'yurovsky-1925': {
+		citation:
+			'Yurovsky, L. N. (1925). Currency Problems and Policy of the Soviet Union. London: Leonard Parsons, pp. 47–48',
+		url: 'https://archive.org/details/in.ernet.dli.2015.228655',
+		text: 'https://archive.org/download/in.ernet.dli.2015.228655/2015.228655.Currency-Problem_djvu.txt'
+	},
 	'mitchell-1908': {
 		citation:
 			'Mitchell, W. C. (1908). Gold, Prices, and Wages under the Greenback Standard. University of California Publications in Economics 1, p. 6',
@@ -1284,6 +1298,31 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-096: the Soviet paper rouble's price in gold and dollars, 1918–1924 (Tables 14, 23 and 26).
+	'arnold-1937': {
+		citation:
+			'Arnold, A. Z. (1937). Banks, Credit, and Money in Soviet Russia. New York: Columbia University Press',
+		url: 'https://archive.org/details/in.ernet.dli.2015.190041',
+		file: '.cache/books/arnold-1937.pdf',
+		offset: 22
+	},
+	// R-096: Gosplan's index in paper and chervonets roubles, and the chervonets. Two volumes in one
+	// scan, numbered separately: quotes are checked anywhere.
+	'lon-memorandum-1926': {
+		citation:
+			'League of Nations, Memorandum on Currency and Central Banks 1913–1925 (Geneva, 1926)',
+		url: 'https://archive.org/details/memorandumoncurr0001leag',
+		file: '.cache/books/lon-memorandum-1926.pdf'
+	},
+	// R-094: the Seine's table of the assignats' and mandats' value in coin, 1791–1796. The
+	// department's printing, whose closing order (p. 6) names it; the table itself was read from
+	// the page images of both printings.
+	'seine-1797': {
+		citation:
+			'Tableau de dépréciation du papier-monnaie dans le département de la Seine (Paris, an V, 1797)',
+		url: 'https://archive.org/details/tableaudedprciat00sein',
+		file: '.cache/books/seine-1797.pdf'
+	},
 	// R-095: the Bohemian and Moravian koruna's rate to the Reichsmark. The text layer has "=:" for "=".
 	'lon-money-banking-1945': {
 		citation:

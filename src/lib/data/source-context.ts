@@ -146,6 +146,21 @@ export const CONTEXT: Record<
 		context:
 			'Continental currency, 1777–1781: Pennsylvania’s legal scale of depreciation, the dollars of the Continental bills for one Spanish dollar, month by month; the year’s mean, valued at the Spanish dollar’s silver.'
 	},
+	'seine-1797': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1790, at par before any table, for 1796, to 8 June only, and for the mandat.',
+		context:
+			'The assignat and the mandat territorial, 1791–1796: the Seine department’s official table of the value in coin of 100 paper livres, by ten or five days, drawn up in 1797 for settling private debts; the year’s mean, valued at the coin livre’s silver.'
+	},
+	'arnold-1937': {
+		group: 'fx',
+		tier: 'C',
+		tierNote:
+			'D for 1921 and 1922, which are partly interpolated; B for the chervonets in 1923, the Moscow exchange’s official quotes.',
+		context:
+			'Soviet paper money, 1918–1923: Moscow’s black-market price of the gold rouble by half-year to 1921, then the official prices of the dollar and the chervonets on the first of each month, as Arnold gives them from the Commissariat of Finance’s figures; the year’s mean, at 1.9434 gold roubles to the dollar. Gold lost much less than goods, so these rates value the rouble above what it bought.'
+	},
 	'schwab-1901': {
 		group: 'fx',
 		tier: 'B',

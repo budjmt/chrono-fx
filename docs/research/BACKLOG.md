@@ -131,12 +131,13 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-091](#r-091) | Years older currencies came into use, not their data's first year                | P2  | done       | Claude Code |                                              |
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | open       | Claude Code |                                              |
 | [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       | Claude Code |                                              |
-| [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | blocked    | Claude Code |                                              |
+| [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | done       | Claude Code |                                              |
 | [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       | Claude Code |                                              |
-| [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | blocked    | Claude Code |                                              |
+| [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       | Claude Code |                                              |
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
+| [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | open       |             |                                              |
 
-Next free ID: **R-097**.
+Next free ID: **R-099**.
 
 ---
 
@@ -1113,6 +1114,12 @@ The French franc (`X-FRR`) starts in 1795 and the livre tournois has no paper of
   3.021, 46.09 and 290.2 (1796, to 8 June); mandats 10.02 (1796). Proposed C (D for 1796), valued in silver
   through the livre tournois's coin. [Report](investigations/R-094-assignats/REPORT.md) ·
   [Handoff](investigations/R-094-assignats/HANDOFF.md).
+- **Done 2026-12-16 by Claude Code** (commit `R-094: …`), as the user decided: `X-FRA` (the assignat, 1790–1796) and
+  `X-FRM` (the mandat territorial, 1796–1797) in `sources/seine.ts`, valued in silver through the coin livre's
+  standard (wailly.ts): C for 1791–1795, D for 1790 (at par), 1796 and the mandat. The law's 30 to 1 (Harris, p. 227)
+  is a display-only link: the table's own ratio in early Germinal an IV is about 89. No price index of their own:
+  they convert through the livre in their year and on with French prices (`cti`), so `itc` and a route to the euro
+  are not offered. Monthly values would need a French episode; not proposed.
 
 <a id="r-095"></a>
 
@@ -1173,6 +1180,13 @@ the White governments' notes.
   million (1923, C); they agree with the 1924 reform's 5 × 10¹⁰. Ukraine and the White governments not started.
   [Report](investigations/R-096-russia-1917-1924/REPORT.md) ·
   [Handoff](investigations/R-096-russia-1917-1924/HANDOFF.md).
+- **Integrated for Russia 2026-12-16 by Claude Code** (commit `R-096: …`), as the user decided: the gold black-market
+  rate for 1918–1921 (`sources/soviet.ts`); `X-RUE` carried to 1924 with the yearly rates above (Clio Infra
+  excluded to 1924); the roubles of 1922 (`X-SUA`, 10,000 old) and 1923 (`X-SUC`, 100 of 1922) and the chervonets
+  (`X-SUD`, 1922–1924: $4.76 in 1923, B) as currencies, with converting links to the Soviet rouble of 1924 (50,000
+  and 0.1). The old one-step link (5 × 10¹⁰) stays display-only. The user made the short roubles conditional on
+  monthly data; the sources have it for most of their span, and showing it is [R-098](#r-098). Still open here:
+  Ukraine and the White governments.
 
 <a id="r-097"></a>
 
@@ -1228,6 +1242,27 @@ Philippine peso of 1903 (display only, the app's rates, D), the Spanish-Filipino
 
 - **Question:** for each, its dates, units, the rate at the changeover, and a source that gives them.
 - **Acceptance:** S1–S5; proposed entries and lineage links, with values and tiers.
+
+<a id="r-098"></a>
+
+### R-098 · Soviet Russia, 1922–1924: months for the short-lived roubles
+
+P3 · Suited to: Codex · Origin: R-096's integration (2026-12-16)
+
+The roubles of 1922 (`X-SUA`) and 1923 (`X-SUC`) and the chervonets (`X-SUD`) lived for two years or less, so a
+yearly mean hides most of what happened to them: the 1923 rouble fell from about 32 to the dollar in January 1923
+to 6,600 in January 1924. The app makes monthly rates only inside an economy's high-inflation episode
+(docs/m6-spec.md), which needs a monthly price index as well, and Russia (`RU`) has no prices between 1911 and 1988.
+
+- **Question:**
+  1. A monthly price index for 1922–1924 in paper roubles: Gosplan's wholesale index (League of Nations 1926,
+     Table VIII, July 1922 – December 1923, in R-096's `data/sources.csv`), the Labour index (Arnold, Table 15, to
+     January 1922), and anything for February–June 1922, where neither has a figure (leads, unverified:
+     Katzenellenbaum 1925; _Our Monetary Circulation_, 1926; the Conjuncture Institute's bulletins).
+  2. Monthly dollar rates for January–November 1922 (Table 26 starts in December 1922).
+  3. Whether the yearly index can then fill `cpi.RU` for 1918–1924, and how it joins the Soviet index from 1924.
+- **Acceptance:** S1–S5; a proposed `HYPERINFLATIONS` entry for `RU` (prices and rates by month, with tiers),
+  checked against R-096's yearly rates.
 
 ## Deep history (M5)
 

@@ -397,7 +397,7 @@ export const FX_EXCLUDE: {
 	},
 	{
 		id: 'X-RUE',
-		years: [1918, 1922],
+		years: [1918, 1924],
 		source: 'clio-fx',
 		why: 'Clio Infra has 7.32 to the dollar for 1918 and 7.14 for 1919, steady through the civil war. No source checked confirms that anyone could trade at it.'
 	},
@@ -3707,6 +3707,27 @@ export const CPI_CHECK_FROM = 1900;
  * "fx.<currency>:<year>" or "cpi.<economy>:<year>". Moves not listed are rated D.
  */
 export const EXPLAINED_MOVES: Record<string, Citation> = {
+	// R-096: the paper rouble's black-market price in gold, 105 then 523 for a gold rouble in 1919
+	// against 7.8 and 20.2 in 1918 (Arnold, Table 14).
+	'fx.X-RUE:1919': book(
+		'arnold-1937',
+		86,
+		'in Moscow the price of the gold ruble in terms of paper money was as shown in Table 14'
+	),
+	// R-096: 1924 is the Soviet rouble of March 1924 through the reform's ratios; the paper rouble
+	// fell from 6,600 million to the dollar on 1 January to 69,930 million on 1 March (Arnold, Table 26).
+	'fx.X-RUE:1924': wiki(
+		'Soviet ruble',
+		'climbing to 50 billion paper rubles per gold ruble in March 1924'
+	),
+	'fx.X-SUA:1924': wiki(
+		'Soviet ruble',
+		'climbing to 50 billion paper rubles per gold ruble in March 1924'
+	),
+	'fx.X-SUC:1924': wiki(
+		'Soviet ruble',
+		'climbing to 50 billion paper rubles per gold ruble in March 1924'
+	),
 	'fx.MMK:2012': wiki(
 		'Myanmar kyat',
 		'On 2 April 2012, the Central Bank of Myanmar announced that the value of the kyat against the US dollar would float, setting an initial rate of Ks.818/- per US dollar.'

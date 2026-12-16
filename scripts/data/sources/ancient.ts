@@ -36,6 +36,7 @@ import {
 } from './deyell.js';
 import { CONFEDERATE, CONFEDERATE_CITES } from './schwab.js';
 import { CONTINENTAL, CONTINENTAL_CITES, CONTINENTAL_SERIES } from './phillips.js';
+import { ASSIGNAT_SERIES, MANDAT_SERIES, PAPER_LIVRES, SEINE_CITES } from './seine.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
 import { clioPoundFx } from './index.js';
@@ -50,6 +51,7 @@ export const ANCIENT: Currency[] = [
 	...WEST_INDIES,
 	...CONFEDERATE,
 	...CONTINENTAL,
+	...PAPER_LIVRES,
 	{
 		id: 'X-XRD',
 		name: 'Roman denarius',
@@ -11043,6 +11045,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRG', hub: 'XAU', reach: REACH, anchors: anchorsOf(RHGULDEN_STANDARDS) },
 	{ id: 'X-XSD', hub: 'XAG', reach: REACH, anchors: anchorsOf(SPDOLLAR_STANDARDS) },
 	CONTINENTAL_SERIES,
+	ASSIGNAT_SERIES,
+	MANDAT_SERIES,
 	{
 		id: 'XAU',
 		hub: 'XAG',
@@ -11071,6 +11075,7 @@ export const ANCIENT_CITES = [
 		cite
 	})),
 	...CONFEDERATE_CITES.map((cite, i) => ({ label: `ANCIENT X-XCD (Schwab) ${i}`, cite })),
+	...SEINE_CITES.map((cite, i) => ({ label: `ANCIENT X-FRA, X-FRM (Seine, Harris) ${i}`, cite })),
 	...WEST_INDIES_CITES.map((cite, i) => ({ label: `ANCIENT West Indies (McCusker) ${i}`, cite })),
 	...WEST_INDIES_PAR_CITES.map((cite, i) => ({
 		label: `ANCIENT West Indies (Chalmers) ${i}`,

@@ -910,6 +910,51 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
+		// R-096: the sovznak of the 1922 pattern, 10,000 roubles of earlier issues (Yurovsky); valid
+		// until the reform of March 1924, like the old notes (lineage.ts).
+		id: 'X-SUA',
+		name: 'Soviet rouble (1922)',
+		aliases: ['rouble', 'ruble', 'sovznak', '1922 pattern', 'RSFSR', 'Soviet Russia', 'Russia'],
+		issuers: ['SU'],
+		region: 'europe',
+		years: [1922, 1924],
+		economy: 'RU',
+		cite: doc('yurovsky-1925', [
+			'of new notes of the so-called 1922 pattern',
+			'which was made equal to 10,000 roubles of all previous issues'
+		])
+	},
+	{
+		// R-096: the rouble of 1923, 100 of 1922 and 1,000,000 of earlier issues (Yurovsky).
+		id: 'X-SUC',
+		name: 'Soviet rouble (1923)',
+		aliases: ['rouble', 'ruble', 'sovznak', 'USSR', 'Soviet Union', 'Russia'],
+		issuers: ['SU'],
+		region: 'europe',
+		years: [1923, 1924],
+		economy: 'RU',
+		cite: doc(
+			'yurovsky-1925',
+			'to a hundred roubles of the 1922 pattern, or to one million roubles of all previous issues'
+		)
+	},
+	{
+		// R-096: the State Bank's banknote of 10 gold roubles, from November 1922; from March 1924 it
+		// was 10 of the Soviet roubles (lineage.ts).
+		id: 'X-SUD',
+		name: 'Chervonets (1922–1924)',
+		aliases: ['chervonets', 'chervontsy', 'chervonetz', 'State Bank', 'Gosbank', 'USSR', 'Russia'],
+		issuers: ['SU'],
+		region: 'europe',
+		years: [1922, 1924],
+		economy: 'RU',
+		cite: book(
+			'lon-memorandum-1926',
+			142,
+			'(the name of the pre-war 10-rouble piece), equalling 10 gold roubles'
+		)
+	},
+	{
 		id: 'X-SUB',
 		name: 'Soviet rouble (1924–1947)',
 		aliases: ['ruble', 'chervonets', 'USSR', 'Soviet Union', 'Russia'],

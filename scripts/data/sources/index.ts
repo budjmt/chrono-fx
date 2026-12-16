@@ -2288,6 +2288,40 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/confederatestate00schw'
 		}
 	},
+	'arnold-1937': {
+		id: 'arnold-1937',
+		name: 'Arnold, Banks, Credit, and Money in Soviet Russia (1937)',
+		url: 'https://archive.org/details/in.ernet.dli.2015.190041',
+		license: '© Columbia University Press, 1937; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Arnold, A. Z.',
+			date: '1937',
+			title: 'Banks, credit, and money in Soviet Russia',
+			detail: 'Tables 14 (p. 87), 23 (pp. 162–163) and 26 (pp. 182–183)',
+			publisher: 'Columbia University Press',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/in.ernet.dli.2015.190041'
+		}
+	},
+	'seine-1797': {
+		id: 'seine-1797',
+		name: 'Tableau de dépréciation du papier-monnaie dans le département de la Seine (1797)',
+		url: 'https://archive.org/details/tableaudedprciat00sein_0',
+		license: 'Public domain (published 1797)',
+		ref: {
+			type: 'book',
+			author: 'Département de la Seine',
+			date: '1797',
+			title:
+				'Tableau de dépréciation du papier-monnaie dans le département de la Seine, calculé sur l’unité de 100 liv. assignats et 100 liv. mandats',
+			detail:
+				'The value in coin of 100 livres in assignats, 1791–1796, and in mandats, 1796, pp. 4–8',
+			publisher: 'Calixte Volland',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/tableaudedprciat00sein_0'
+		}
+	},
 	'williams-1920': {
 		id: 'williams-1920',
 		name: 'Williams, Argentine International Trade under Inconvertible Paper Money',

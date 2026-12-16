@@ -668,6 +668,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-USW': ['US'], // New England, New Netherland and New York
 	'X-XCD': ['US'], // R-092: the Confederate States
 	'X-USC': ['US'], // R-093: the Continental Congress
+	'X-FRA': ['FR'], // R-094: revolutionary France
+	'X-FRM': ['FR'], // R-094: the Directory
 	'X-NYC': ['US'], // the Province of New York
 	'X-INV': ['IN'], // R-024: early medieval North India (Deyell)
 	'X-AFS': ['AF', 'PK'],

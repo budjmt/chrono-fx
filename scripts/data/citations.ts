@@ -45,6 +45,7 @@ import { CC_CITES } from './sources/china-compendium.js';
 import { RICE_CITES } from './sources/price-of-rice.js';
 import { FIFE_CITES } from './sources/scots-fiars.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
+import { SOVIET_CITES } from './sources/soviet.js';
 import { NOTE_CITES } from './sources/notes.js';
 import { UNUSED_CITES } from './sources/unused.js';
 import { OLDER_SOURCES } from './older-currencies.js';
@@ -164,6 +165,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...RICE_CITES,
 		...FIFE_CITES,
 		...POLAND_FX_CITES,
+		...SOVIET_CITES.map((cite, i) => ({ label: `SOVIET paper money ${i}`, cite })),
 		...UNUSED_CITES,
 		...NOTE_CITES,
 		...HISTORY_CITES,

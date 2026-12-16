@@ -157,6 +157,7 @@ import { polandOfficialFx } from './sources/poland.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
+import { SOVIET_FX } from './sources/soviet.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
 import { CPI_BREAKS, CPI_JOINS, EXPAT, YEARBOOK_CPI } from './sources/un-yearbooks.js';
 import { imfPars } from './sources/imf-par.js';
@@ -1753,6 +1754,10 @@ async function main() {
 					? 'The average price of a dollar in Berlin from August to December.'
 					: 'The average price of a dollar in Berlin, from monthly averages.'
 		});
+
+	// Soviet Russia's paper money, 1918–1923, by its price in gold (sources/soviet.ts, R-096).
+	for (const { id, year, value, tier, note } of SOVIET_FX)
+		addFx(id, year, { value, source: 'arnold-1937', tier, priority: 1.5, area: 'RU', note });
 
 	// Curated exclusions: values wrong in the source. Applied before the Clio check below, so
 	// a known-bad Clio year doesn't count against Clio's other years.
