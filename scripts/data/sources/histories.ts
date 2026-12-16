@@ -5702,6 +5702,178 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'X-VID',
+		excerpts: [
+			en(
+				wiki(
+					'Danish West Indian daler',
+					'The daler replaced the rigsdaler in 1849. No subdivisions were issued until 1859, although a variety of coins were countermarked for use on the islands. In 1859, coins denominated in cents were introduced, with 100 cents = 1 daler.'
+				)
+			),
+			en(
+				wiki(
+					'Danish West Indian daler',
+					'In 1904, two new denominations were introduced, the bit and franc. The four units were related as 5 bit = 1 cent, 100 bit = 20 cents = 1 franc, 100 cents = 5 francs = 1 daler. Coins were issued each denominated in two units, bits and cents, francs and cents, or francs and daler. Gold coins were struck and issued in 4 and 10 daler denominations (121,000 and 2,005 minted respectively) only in 1904. Banknotes were issued denominated in francs. The franc was equal to the French franc, with text on the reverse of the banknotes (see [1]) giving the value in Danish kroner and øre, with 1 franc = 72 øre.'
+				)
+			),
+			en(
+				wiki(
+					'Danish West Indian daler',
+					'The daler was replaced by the U.S. dollar 17 years after the Danish West Indies became the U.S. Virgin Islands in 1934, with 1 dollar = 1.0363 daler. This was done through identical ordinances passed by the Colonial Councils for the municipality of Saint Thomas & Saint John and the municipality of Saint Croix, with the agreement of the US Treasury after the expiration of the charter of the National Bank of the Danish West Indies. The US dollar became legal tender on 1 July 1934, while the Danish West Indian daler coins remained legal tender until 14 July 1935 (1 year after Governor Paul Martin Pearson had proclaimed that the US government would exchange US currency for the old Danish currency at the legal rate of conversion as required under the ordinances).'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-HIP',
+		excerpts: [
+			en(
+				wiki(
+					'Hawaiian dollar',
+					'The first official coinage issued by the Kingdom of Hawai\'i was in 1847. This coin was a copper cent bearing the portrait of King Kamehameha III on its obverse. The King Kamehameha III copper cent proved to be unpopular due to the King\'s portrait being of poor quality. Although it is claimed the denomination was misspelled (hapa haneri instead of hapa haneli), the spelling "Hapa Haneri" was correct until the end the 19th century. The spelling "Haneri" (Hawaiian for "Hundred") appears on all $100 and $500 Hawaiian bank notes in circulation between 1879 and 1900.'
+				)
+			),
+			en(
+				wiki(
+					'Hawaiian dollar',
+					"In 1883, Kingdom of Hawai'i official silver coinage were issued in the denominations of one dime (ʻumi keneta in Hawaiian), quarter dollar (hapahā), half dollar (hapalua) and one dollar (ʻakahi dala). 26 proof sets were struck by the Philadelphia Mint and contained the umi keneta, hapaha, hapalua, and akahi dala. 20 proof specimens in the denomination of an eighth dollar (hapawalu) were also struck. The Kingdom of Hawai'i desired to conform to the United States silver coinage denominations and selected the umi keneta over the hapawalu. The silver coins issued for circulation in the Kingdom was struck by the San Francisco Mint."
+				)
+			),
+			en(
+				wiki(
+					'Hawaiian dollar',
+					"In 1879, the Department of Finance issued Hawaiʻi's first paper money, silver coin deposit certificates for $10, $20, $50 and $100. However, these notes were issued only in small numbers and US notes made up the bulk of circulating paper money. From 1884, only US gold coins were legal tender for amounts over $10."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-TZR',
+		excerpts: [
+			en(
+				wiki(
+					'German East African rupie',
+					'The Indian rupee was the dominant currency used along the East African coast during the second half of the 19th century where it had marginalized the American gold dollar and the Maria Theresa thaler. The German East Africa Company acquired rights to mint coinage in 1890 and issued rupies which were equivalent to the Indian and Zanzibar rupee. The Company retained its coinage rights even after the takeover of German East Africa by the government later in 1890. In 1904 the German government took over currency matters and established the Ostafrikanische Bank.'
+				)
+			),
+			en(
+				wiki(
+					'German East African rupie',
+					"The Rupie was initially equivalent to the Indian rupee. Until 1904, it was subdivided into 64 Pesa (equivalent to the Indian pice or paisa). The currency was decimalized on 28 February 1904, with 1 Rupie = 100 Heller, which was then adapted into the Swahili language as the word 'hela' which is still in use today meaning 'money'. At the same time, a fixed exchange rate of 15 Rupien = 20 German Mark was established."
+				)
+			),
+			en(
+				wiki(
+					'German East African rupie',
+					'In 1915 and 1916 in the period of fighting in East Africa during World War I a large series of emergency issues of paper money were issued. 1916 also saw a final issue of coins to pay German led troops, including 15 Rupien coins which contained an equivalent amount of gold from the Sekenke Gold Mine to equal 15 German Marks.  Later in 1916 German East Africa was occupied by British and Belgian forces. In Tanganyika, the Rupie circulated alongside the East African rupee (to which it was equal) until 1920, when both were replaced by the East African florin at par. In Burundi and Rwanda, the Belgian Congo franc replaced the Rupie in 1916.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SKD',
+		excerpts: [
+			en(
+				wiki(
+					'Sarawak dollar',
+					'The dollar was the currency of the Raj of Sarawak from 1858 to 1953. It was subdivided into 100 cents. The dollar remained at par with the Straits dollar and its successor the Malayan dollar, the currency of Malaya and Singapore, from its introduction until both currencies were replaced by the Malaya and British Borneo dollar in 1953.'
+				)
+			),
+			en(
+				wiki(
+					'Sarawak dollar',
+					'During the Japanese occupation period (1942–1945), paper money was issued in denominations ranging from 1 cent to 1,000 dollars. This currency was fixed at 1 dollar = 1 Japanese yen, compared to a 1:2 pre-war rate. Following the war, the Japanese occupation currency was declared worthless and the previous issues of the Sarawakian dollar regained their value relative to sterling (two shillings four pence).'
+				)
+			),
+			en(
+				wiki(
+					'Sarawak dollar',
+					'All Sarawak coins carry the portrait and the name of one of the three "White Rajahs" of Sarawak, James Brooke until 1868, Charles Brooke from 1868 to 1917, and Charles Vyner Brooke from 1917 to the end of this currency in 1938. Throughout the history of the Sarawak dollar, coins were minted in values of 1⁄4 cent, 1⁄2 cent, 1 cent, 5 cents, 10 cents, 20 cents, and 50 cents. The copper 1⁄4 was the smallest denomination and the first to be discontinued, last being issued in 1896. The 1⁄2 was also always copper and after reductions in size was eventually discontinued in 1933. Starting in 1892 1 cent coins had a hole in the centre, but the holed design was discontinued after 1897.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ERT',
+		excerpts: [
+			en(
+				wiki(
+					'Eritrean tallero',
+					'From 1885, banknotes denominated in lire were issued by the Italian colonial authorities. In 1890, the silver tallero, patterned after the Maria Theresa thaler, was introduced (together with 50 centesimi, 1 and 2 lire coins). The last tallero were minted in 1918. In 1921, the tallero was abandoned and Italian currency circulated alone until banknotes were issued in lire in 1938.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SOR',
+		excerpts: [
+			en(
+				wiki(
+					'Italian Somaliland rupia',
+					'The Somali rupia was introduced between 1909 and 1910. First, bronze coins denominated in besa were introduced, followed by silver coins denominated in rupia in 1910. The rupia replaced several currencies, including the Maria Theresa thaler and the Indian rupee, to which it was equal. The rupia was replaced by the Italian Somaliland lira during a transition period between 1 July 1925, and 30 June 1926, at a rate of 8 lire = 1 rupia.'
+				)
+			),
+			en(
+				wiki(
+					'Italian Somaliland rupia',
+					"The first currency specific to Italian Somaliland was issued between 1893 and 1896 by V. Filonardi & Company, a private trading company run by Vincenzo Filonardi, Italy's former consul at Zanzibar. Filonardi's 5-rupia notes were promissory notes not intended to replace the currencies then circulating in Italian Somaliland, including the Indian rupee and the Maria Theresa thaler. Official banknotes were introduced in 1920 by the Banca d'Italia. These were cash certificates (buoni di cassa) in denominations of 1, 5 and 10 rupie. 10 and 20 rupie were printed but not issued."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SOM',
+		excerpts: [
+			en(
+				wiki(
+					'Somali somalo',
+					'On 27 January 1950, Italy was given financial administration of the Territory (of former Italian Somalia). As early as 1948 Italy had been considering the options for currencies in Somalia, in anticipation that the territory would be returned to its control. After rejecting the idea of re-introducing the Italian lira, or a currency linked to the lira, it was decided to introduce a new currency. The new currency was denominated the ‘Somalo’ and it was authorized by the Trusteeship Administration\'s Ordinance No.14 of 16 May 1950. The Somalo was valued at 0.124414 grammes of fine gold and was, significantly, the same value as the East African shilling. By making the Somalo equivalent to the East African shilling, it was anticipated that the transition to the new currency would be as painless as possible.In adopting the value of the East African shilling, it was also decided to utilize the same denominations in which the East African shillings were issued, although not all denominations issued by the East African Currency Board were adopted for the new currency. Notes were prepared in the denominations of 1, 5, 10, 20 and 100 Somali. (‘Somali’ being the plural of ‘Somalo’.) Coins were prepared in denominations of 1 Somalo, 50, 10, 5 and 1 "Centesimi". The designs for the notes and coins were detailed in Ordinances No.15 of 18 May 1950 and No.44 of 22 July 1950.Peter Symes.'
+				)
+			),
+			en(
+				wiki(
+					'Somali somalo',
+					'The "Somalo" was authorized by Trusteeship Administration Ordinance No. 14 of 16 May 1950. A currency exchange was scheduled to last from 16 May until 22 July, but was eventually extended until 22 August. The somalo replaced the East African shilling at par and remained equal to it.'
+				)
+			),
+			en(
+				wiki(
+					'Somali somalo',
+					'It replaced the small amount of Italian lire in circulation at 1 Somalo = L. 87.49. It was given an IMF parity of 124.414 mg fine gold, equal to one shilling sterling. Internationally, this currency became known as the Somali shilling when Somalia became independent on 1 July 1960.'
+				)
+			),
+			en(
+				wiki(
+					'Somali somalo',
+					'The Somalo/shilling was replaced at par on 15 December 1962 (along with the East African shilling circulating in British Somaliland) by the scellino (Somali shilling).'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-VEV',
+		excerpts: [
+			en(
+				wiki(
+					'Venezuelan venezolano',
+					'Given the inability of previous governments to order enough coins from the mints in Paris, London, and United States to meet demand, many foreign and demonetised coins circulated that were prone to perforations, scratches, chipping, or smoothing beyond recognition. The monetary law of 11 May 1871 replaced the peso (the only one of the coins in circulation that was legal tender) with the venezolano at par. Coins were minted by several banks including la Compañía de Crédito (lit. The Credit Company) and Estado de Guayana (lit. State of Guiana) following a pattern of copper, nickel, silver and gold.'
+				)
+			),
+			en(
+				wiki(
+					'Venezuelan venezolano',
+					'From 1 January 1872 all accounts had to be converted and expressed in venezolanos and centavos. Coins minted in conformity with the 1857 monetary law (centavos of pesos) were to continue in circulation, however, it would cease to be legal to accept payment in foreign currency. The new venezolano coins were introduced into circulation in June 1874. The Venezuelan coinage of 1858 had been very limited; the coinage of 1873-1877 marked the establishment of a true, modern national coinage.'
+				)
+			),
+			en(
+				wiki(
+					'Venezuelan venezolano',
+					'However, the peso and the real continued to circulate illegally. The monetary law of 31 March 1879 replaced the venezolano and the outdated currencies as the single monetary unit with the bolívar at 5 bolívares = 1 venezolano or 1 bolívar = 20 centavos de venezolano.'
+				)
+			)
+		]
 	}
 ];
 
