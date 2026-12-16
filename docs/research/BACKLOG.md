@@ -2403,6 +2403,19 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
 - **Question:** No quotable symbol for CSD, ISJ, NIC, ROL, TMM, UGS and VNN; none shown for XOF, XAF, XPF, UZS and
   MOP, and ALL's "Lekë" is too long. Find documents of the time writing amounts in each.
 - **Acceptance:** S1, S4, S5; each as a proposed `CITED_SYMBOLS` entry.
+- **Widened 2026-12-16 by Claude Code.** A sweep of the 217 catalog currencies with no symbol (or only their
+  code) against CLDR, the Wikipedia infoboxes and the articles' text gave six signs that the article ties to the
+  currency's own years; they went in as `CITED_SYMBOLS` (commit `R-056: signs for six older currencies…`): X-AHK
+  `K`, X-LVT `Ls`, X-LUR `F`, X-HTA `G`, X-LTS `Lt` and TMM `m` (so TMM is done here). CLDR has nothing for the
+  rest. These are leads, not evidence; each needs a document of its own years writing an amount:
+  - **The successor's sign, from an article the two share:** ALK and X-ALF `L`; AOK `Kz`; ISJ `kr`; NIC and
+    X-NIR `C$`; X-KPA `₩`; X-LAL and X-LRK `₭`; VNN `₫`; X-KHL `៛`; X-PLO, X-PLL, X-PLG and X-PLB `zł`; X-QDR
+    `QR`; X-LSP `LS`; X-GNR `FG`; X-MGC `FC`; X-GYB `$`; X-THS `฿`.
+  - **In the infobox but not the text:** BGO `лв.`; the Yugoslav dinars (X-YUA, X-YUF, YUD, YUN, X-YUO, X-YUG,
+    YUR, YUM) `din.`/`дин.`; X-HUK `K`; X-AHG `Fl.`; X-AFR `Rs`; MCF `F`; X-GRR `δρχ.`; X-UYN `$`; X-XCD `$`;
+    X-SVP `Đ`; X-HTB `G`.
+  - **Disputed:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but EEK is cited as `kr` from
+    Estonian documents.
 
 <a id="r-058"></a>
 
