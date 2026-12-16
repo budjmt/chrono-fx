@@ -5874,6 +5874,35 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'X-GYB',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-guyanese-dollar',
+					'The Dutch territories of Essequibo, Demerara, and Berbice on the north coast of South America, created in early 17th century, came under the control of the British during the Napoleonic Wars. These territories were formally ceded to the United Kingdom in 1815 and united to become the colony of British Guiana in 1831. At first, the British introduced a British variety of the Dutch guilder currency into this territory. Then in 1839, the Spanish dollar as a unit of account was introduced in order to facilitate the introduction of British sterling silver coinage. The rationale behind this lies in the fact that Spanish silver dollars, alternatively known as pieces of eight, were already circulating alongside the Dutch coinage, and also widely throughout the Eastern Caribbean. The dollar unit of account therefore acted as a convenient intermediary conversion unit between sterling and the outgoing guilder unit. The dollar unit was equivalent to 4 shillings 2 pence sterling and replaced the guilder unit at a rate of 1 dollar = 3+1⁄8 guilders, i.e. £1 = $4.80 = 15 guilders.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-guyanese-dollar',
+					"A particular feature of the circulation of British silver coins in British Guiana was the popularity of the 4d (four pence) coin, known as the groat. This was a direct consequence of its equivalence to the very popular outgoing 'bit' coin which was equal to one quarter of a guilder. When the groat coin ceased to circulate in the United Kingdom in the latter half of the nineteenth century, a special request was made in 1888 for groats to be struck for use in the British West Indies and British Guiana. These were first struck in 1891. From 1917 they were struck exclusively for use in British Guiana."
+				)
+			),
+			en(
+				doc(
+					'enwiki-guyanese-dollar',
+					'Spanish, Mexican, and Colombian silver dollars continued to circulate alongside the British sterling coinage until 1876 when these dollar coins were demonetised.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-guyanese-dollar',
+					'Paper money production specifically for British Guiana ceased in 1942 and local notes were replaced by BWI$ notes in 1951. In 1955, the BWI$ was decimalized and coinage was issued in the name of the "British Caribbean Territories, Eastern Group". In 1965, the East Caribbean dollar (EC$) replaced the BWI$ and circulated in British Guiana for a year until, following independence in 1966, the Guyanese dollar was introduced, replacing the East Caribbean dollar at par.'
+				)
+			)
+		]
 	}
 ];
 
