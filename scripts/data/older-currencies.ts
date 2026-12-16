@@ -1130,6 +1130,20 @@ export const OLDER: OlderCurrency[] = [
 	},
 	// R-097 (2026-12-16): colonial currencies with a stated peg.
 	{
+		id: 'X-GYB',
+		name: 'British Guiana dollar',
+		aliases: ['British Guiana', 'Guyana', 'Demerara'],
+		issuers: ['GY'],
+		region: 'americas',
+		years: [1839, 1948],
+		economy: 'GY',
+		cite: wiki(
+			'Guyanese dollar',
+			'has been the unit of account in Guyana (formerly British Guiana) since 29 January 1839'
+		),
+		successors: [{ to: 'X-XWD', date: '1949', ratio: 1, article: 'British West Indies dollar' }]
+	},
+	{
 		id: 'X-VID',
 		name: 'Danish West Indian daler',
 		aliases: ['daler', 'Danish West Indies', 'US Virgin Islands'],
@@ -1213,7 +1227,16 @@ export const OLDER: OlderCurrency[] = [
 		cite: wiki(
 			'Italian Somaliland rupia',
 			'The Somali rupia (plural: rupie) was the currency in Italian Somaliland from 1909 to 1925.'
-		)
+		),
+		successors: [
+			{
+				to: 'ITL',
+				date: '1925-07-01',
+				ratio: 0.125,
+				article: 'Italian Somaliland lira',
+				note: 'The Italian Somaliland lira, “a special version of the Italian lira”, replaced the rupia “at a rate of 8 lire = 1 rupia”, exchanged from 1 July 1925.'
+			}
+		]
 	},
 	{
 		id: 'X-SOM',

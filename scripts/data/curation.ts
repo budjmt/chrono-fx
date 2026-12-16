@@ -1010,6 +1010,18 @@ export const FX_PEGS: {
 	},
 	// R-097 (2026-12-16): colonial currencies (older-currencies.ts).
 	{
+		id: 'X-GYB',
+		to: 'GBP',
+		ratio: 4.8,
+		years: [1839, 1948],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The dollar was four shillings and twopence: 4.80 to the pound.',
+		cite: wiki(
+			'Guyanese dollar',
+			'at a standard conversion rate of one dollar for every four shillings and twopence'
+		)
+	},
+	{
 		id: 'X-VID',
 		to: 'USD',
 		ratio: 1.0363,

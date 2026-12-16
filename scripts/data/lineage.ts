@@ -163,6 +163,33 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
 	[
+		'Irish pound',
+		'In 1701, a proclamation stated one English shilling was equal to 1s. 1d. in Irish'
+	],
+	['Irish pound', 'Parity with sterling was established by King John around 1210'],
+	['Canadian pound', 'which set the value of one Spanish dollar equal to five shillings'],
+	[
+		'Syrian pound',
+		'the Egyptian pound was used in the territories under French and British mandates, including Lebanon, Transjordan and Palestine'
+	],
+	[
+		'Syrian pound',
+		'The pound (or livre in French) was introduced in 1919 and was set at a value of 20 francs.'
+	],
+	[
+		'Latvian ruble',
+		'On 27 March 1919 the exchange rates for the Latvian ruble were fixed at 1 ostmark, 2 papiermarks and 1.5 imperial rubles.'
+	],
+	[
+		'Netherlands Antillean guilder',
+		'In 1940, following the German occupation of the Netherlands, the link to the Dutch currency was broken'
+	],
+	['Italian Somaliland lira', 'was a special version of the Italian lira'],
+	[
+		'Italian Somaliland lira',
+		'replaced the Italian Somaliland rupia at a rate of 8 lire = 1 rupia'
+	],
+	[
 		'German East African rupie',
 		'issued rupies which were equivalent to the Indian and Zanzibar rupee'
 	],
@@ -1797,7 +1824,38 @@ export const LINEAGE: LineageLink[] = [
 			note: `${island}’s Act of ${date.slice(0, 4)} made sterling its money of account, converting currency at £${ratio * 100} to £100 sterling`
 		})
 	),
+	// R-097 (2026-12-16): predecessors from the cached articles, shown only.
+	link('GBP', 'X-IEO', '1701', 12 / 13, 'B', {
+		...WIKI('Irish pound', '2026-12-16'),
+		informational: true,
+		note: 'Ireland’s pound had been at par with sterling since about 1210; “In 1701, a proclamation stated one English shilling was equal to 1s. 1d. in Irish”: 12/13 of a pound sterling to the Irish pound.'
+	}),
+	link('X-XSD', 'X-CAP', '1760', 4, 'C', {
+		...WIKI('Canadian pound', '2026-12-16'),
+		informational: true,
+		note: 'The pound was a unit of account; the coins were mostly Spanish dollars, rated by the Halifax rating, “which set the value of one Spanish dollar equal to five shillings”: four dollars to the pound.'
+	}),
+	link('EGP', 'X-LSP', '1919', 0.3844, 'D', {
+		...WIKI('Syrian pound', '2026-12-16'),
+		informational: true,
+		note: '“The Egyptian pound was used in the territories under French and British mandates, including Lebanon”, until the Lebanese–Syrian pound, “introduced in 1919 and was set at a value of 20 francs”. The ratio is the app’s own rates for 1920, the first year both have (derived).'
+	}),
+	link('X-DEP', 'X-LVU', '1919-03-27', 2, 'B', {
+		...WIKI('Latvian ruble', '2026-12-16'),
+		informational: true,
+		note: 'Ostmarks, papiermarks and rubles circulated in Latvia; “On 27 March 1919 the exchange rates for the Latvian ruble were fixed at 1 ostmark, 2 papiermarks and 1.5 imperial rubles.”'
+	}),
+	link('X-RUE', 'X-LVU', '1919-03-27', 1.5, 'B', {
+		...WIKI('Latvian ruble', '2026-12-16'),
+		informational: true,
+		note: '“On 27 March 1919 the exchange rates for the Latvian ruble were fixed at 1 ostmark, 2 papiermarks and 1.5 imperial rubles.”'
+	}),
 	// R-097 (2026-12-16): predecessors of the colonial currencies, shown only.
+	link('NLG', 'ANG', '1940', 1, 'B', {
+		...WIKI('Netherlands Antillean guilder', '2026-12-16'),
+		informational: true,
+		note: 'The Dutch guilder circulated in the islands, with notes and coins issued in the name of Curaçao from 1892 and 1900; “In 1940, following the German occupation of the Netherlands, the link to the Dutch currency was broken”. At par at the separation (inferred).'
+	}),
 	link('INR', 'X-TZR', '1890', 1, 'B', {
 		...WIKI('German East African rupie', '2026-12-16'),
 		informational: true,

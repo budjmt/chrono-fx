@@ -641,6 +641,13 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-EGD': ['EG', 'CY', 'LY'], // the Ptolemaic kingdom
 	'X-INK': ['AF', 'PK', 'IN', 'TJ', 'UZ'], // the Kushan empire
 	'X-ETA': ['ET', 'ER', 'SD', 'YE'], // the kingdom of Aksum
+	// R-097: colonies and kingdoms before today's country and flag.
+	'X-HIP': ['US'], // the Kingdom of Hawaii
+	'X-SKD': ['MY'], // the Raj of Sarawak
+	'X-VID': ['VI'], // the Danish West Indies
+	'X-ERT': ['ER'], // Italian Eritrea
+	'X-SOR': ['SO'], // Italian Somaliland
+	'X-GYB': ['GY'], // British Guiana
 	'X-MLC': ['ML', 'NE'], // the Mali and Songhay empires, the Niger Bend
 	'X-NGC': ['NG', 'BJ', 'TG', 'GH'], // the Guinea coast (R-024, Hogendorn and Johnson)
 	'X-CNB': ['CN'], // Yunnan's cowries (R-024, Peng)

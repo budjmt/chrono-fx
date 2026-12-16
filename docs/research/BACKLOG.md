@@ -1202,6 +1202,19 @@ West Indies before 1849, Puerto Rico's pesos (the rate into the dollar in 1900),
 rixdollars, pagodas and fanams, French India, the French Antilles, British Guiana, the Seychelles before 1914,
 German New Guinea, the Gold Coast and the Azores.
 
+Also 2026-12-16: the British Guiana dollar (1839–1948, 4s 2d), the rupia's link to the Italian lira (8 to 1, 1925) and
+the Dutch guilder's to the Antillean guilder (1940, display only). Leads read and left: the Danish West Indian
+rigsdaler (to 1849) was "equal to 4/5 Danish rigsdaler", without saying which; the Martinique and Guadeloupe francs
+circulated beside the French franc, with no rate stated; the French Indian rupee was equal to the Indian rupee, with
+no dates; the Madras pagoda (42 fanams, 3½ rupees for the star pagoda) has no dates; the Ceylon rixdollar has only
+its 1825 rate (1s 6d). English Wikipedia has no article on the French Guiana franc or German New Guinea's mark.
+Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
+the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
+imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German
+ostmark", since the ostmark is not in the catalogue and Latvia rated it at two papiermarks; the Netherlands Indies
+guilder, the Prussian thaler, the Neapolitan ducat, the Bulgarian lev, the Serbian dinar, the Uruguayan peso, the
+Swiss franc, the Hong Kong dollar and the Philippine peso, whose articles state no rate from what they replaced.
+
 - **Question:** for each, its dates, units, the rate at the changeover, and a source that gives them.
 - **Acceptance:** S1–S5; proposed entries and lineage links, with values and tiers.
 
