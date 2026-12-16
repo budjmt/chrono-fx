@@ -12,17 +12,18 @@
 
 	/**
 	 * A quotation, one or more passages from one work in its own words, with the work's
-	 * citation. One in another language can be
-	 * translated for the reader on the spot (src/lib/format/translate.ts): by the browser on
-	 * load when it can do so without a download, else when asked, else (and until the browser
-	 * has answered) on a page of the quotation alone in its language (static/quote.html, given
+	 * citation. Every one can be translated, English ones too (for readers whose browser is set
+	 * to English but who read better in another language). One in a language other than the
+	 * reader's is translated on the spot (src/lib/format/translate.ts): by the browser on load
+	 * when it can do so without a download, else when asked, else (and until the browser has
+	 * answered, and always for one in the reader's own language) on a page of the quotation alone in its language (static/quote.html, given
 	 * the quotation in its address), which the browser offers to translate as it would any page. It
 	 * opens in the same tab: browsers inside apps often ignore a link to a new one. The
 	 * translation is shown as the machine's, under the original, and never kept.
 	 */
 	let {
 		paragraphs,
-		lang,
+		lang = 'en',
 		source
 	}: {
 		paragraphs: string[];
@@ -33,7 +34,7 @@
 	/** The template page; the single-file build can't open files beside it, so the live site's. */
 	const page =
 		import.meta.env.MODE === 'file' ? `${__LIVE_SITE__}/quote.html` : asset('quote.html');
-	const pageUrl = $derived(lang ? `${page}${quoteHash(paragraphs, lang, source)}` : undefined);
+	const pageUrl = $derived(`${page}${quoteHash(paragraphs, lang, source)}`);
 
 	let reader = $state('en');
 	let can = $state<'ready' | 'download' | 'none' | undefined>();
@@ -44,7 +45,7 @@
 	const foreign = $derived(needsTranslation(lang, reader));
 
 	async function translate() {
-		if (!lang || working) return;
+		if (working) return;
 		working = true;
 		failed = false;
 		const done = await Promise.all(paragraphs.map((p) => translateInBrowser(p, lang, reader)));
@@ -69,8 +70,8 @@
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<footer class="ref">
 		<a href={source.url} target="_blank" rel="noopener noreferrer">{source.citation}</a>
-		{#if foreign && lang}
-			<span class="translate">
+		<span class="translate">
+			{#if foreign}
 				{#if translation}
 					Machine translation from {languageName(lang, reader)} by your browser, not checked.
 				{:else if can === 'ready' || can === 'download'}
@@ -84,8 +85,11 @@
 						Translate from {languageName(lang, reader)}
 					</a>
 				{/if}
-			</span>
-		{/if}
+			{:else}
+				<!-- In the reader's own language: the page, where the browser offers any other. -->
+				<a href={pageUrl} data-sveltekit-reload>Translate</a>
+			{/if}
+		</span>
 	</footer>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 </blockquote>

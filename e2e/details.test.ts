@@ -320,6 +320,18 @@ test('without a translator, a quotation opens alone on a page in its language', 
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
+test('a quotation in the reader’s own language can be translated too, on its own page', async ({
+	page
+}) => {
+	const dialog = await details(page, 'X-AGC', /^Details of Antigua/);
+	const first = dialog.locator('section.history blockquote').first();
+	await expect(first.locator('p').first()).toHaveAttribute('lang', 'en');
+	await first.getByRole('link', { name: 'Translate', exact: true }).click();
+	await expect(page).toHaveURL(/\/quote\.html#lang=en&p=/);
+	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+	await expect(page.locator('#source a')).toHaveText(/^Chalmers/);
+});
+
 test('the quotation page shows what it is given as text, and links only to the web', async ({
 	page
 }) => {
