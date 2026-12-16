@@ -809,6 +809,30 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/hobsonjobsonbein00yuleuoft',
 		text: 'https://archive.org/download/hobsonjobsonbein00yuleuoft/hobsonjobsonbein00yuleuoft_djvu.txt'
 	},
+	'enwiki-maravedi': {
+		citation: 'Wikipedia, “Maravedí” (Internet Archive copy, 2026-11-12)',
+		url: 'https://en.wikipedia.org/wiki/Maraved%C3%AD',
+		text: 'https://web.archive.org/web/20261112201908id_/https://en.wikipedia.org/wiki/Maraved%C3%AD',
+		html: true
+	},
+	'enwiki-nepalese-mohur': {
+		citation: 'Wikipedia, “Nepalese mohur” (Internet Archive copy, 2026-08-21)',
+		url: 'https://en.wikipedia.org/wiki/Nepalese_mohur',
+		text: 'https://web.archive.org/web/20260821191925id_/https://en.wikipedia.org/wiki/Nepalese_mohur',
+		html: true
+	},
+	'enwiki-georgian-kuponi': {
+		citation: 'Wikipedia, “Georgian kuponi” (Internet Archive copy, 2026-06-20)',
+		url: 'https://en.wikipedia.org/wiki/Georgian_kuponi',
+		text: 'https://web.archive.org/web/20260620092650id_/https://en.wikipedia.org/wiki/Georgian_kuponi',
+		html: true
+	},
+	'enwiki-pfennig': {
+		citation: 'Wikipedia, “Pfennig” (Internet Archive copy, 2026-09-06)',
+		url: 'https://en.wikipedia.org/wiki/Pfennig',
+		text: 'https://web.archive.org/web/20260906072444id_/https://en.wikipedia.org/wiki/Pfennig',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',

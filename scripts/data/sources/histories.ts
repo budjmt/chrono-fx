@@ -1167,6 +1167,463 @@ export const HISTORIES: History[] = [
 				])
 			)
 		]
+	},
+	{
+		id: 'MVP',
+		excerpts: [
+			en(
+				wiki(
+					'Maldivian rufiyaa',
+					'Following the end of coin production specifically for the Maldives, the Sultanate came to use the Ceylonese rupee. This was supplemented in 1947 by issues of banknotes denominated in rufiyaa, equal in value to the rupee. In 1960, coins denominated in laari, now worth one hundredth of the rufiyaa, were introduced.'
+				)
+			),
+			en(
+				wiki(
+					'Maldivian rufiyaa',
+					'In 1945, the Majlis of the Maldives (Parliament) passed bill number 2/66 on the "Maldivian Bank Note". Under this law, banknotes for Rf. 1⁄2, Rf. 1, Rf. 2, Rf. 5 and Rf. 10 were printed and put into circulation on 5 September 1948. In 1951, Rf. 50 and Rf. 100 banknotes were introduced.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-INT',
+		excerpts: [
+			en(
+				wiki(
+					'History of the taka',
+					'Sultan Shams al-Din Iltutmish (r. 1210–1235) established the currency of the Delhi Sultanate drawing on Muslim settler and native Indian elements. The basic units were the silver tanka having the weight of one tola of 96 rattis (11.2 grams). The tanka was made up of 48 billon jitals containing 2 rattis of silver, mixed with copper, weighing about 3.5 grams in total.'
+				)
+			),
+			en(
+				wiki(
+					'History of the taka',
+					"Under the monetary reforms of Muhammad bin Tughluq, the tanka was modeled as representative money, a concept pioneered as paper money by the Mongols in China and Persia. Tughluq's tanka was minted in copper and brass. Its value was exchanged with gold and silver reserves in the imperial treasury. The currency was introduced due to the shortage of metals. Over time, the tanka was minted in silver."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XBS',
+		excerpts: [
+			en(
+				wiki(
+					'Shekel',
+					'The earliest shekels were a unit of weight, used as other units such as grams and troy ounces for trading before the advent of coins. The shekel was common among western Semitic speakers.'
+				)
+			),
+			en(
+				wiki(
+					'Shekel',
+					'As with many ancient units, the shekel had a variety of values depending on the era, government and region; weights between 7 and 17 grams and values of 11, 14, and 17 grams are common.'
+				)
+			),
+			en(
+				wiki(
+					'Shekel',
+					'Use of the word was first attested in c. 2150 BC under the reign of Naram-Sin of Akkad, and later in c. 1700 BC in the Code of Hammurabi.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XDH',
+		excerpts: [
+			en(
+				wiki(
+					'Gold dinar',
+					'By the year 695 CE (AH 75) Abd al-Malik had decided on changes to the coinage. A scattering of patterned pieces in silver exist from this date, based on Sassanian prototypes but with distinctive Arabic reverses. This experiment, which maintained the Sassanian weight standard of 3.5–4.0 grams was not proceeded with, and in AH 79 (698 CE) a completely new type of silver coin was struck at 14 mints to a new nominal weight of 2.97 grams. Unlike the contemporary gold coinage, this figure does not seem to have been achieved in practice.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XUD',
+		excerpts: [
+			en(
+				wiki(
+					'Gold dinar',
+					'Towards the end of the 7th century CE, Arabic copies of solidi – dinars issued by the caliph Abd al-Malik (685–705 CE), who had access to supplies of gold from the upper Nile – began to circulate in areas outside of the Byzantine empire.'
+				)
+			),
+			en(
+				wiki(
+					'Gold dinar',
+					'This type was used without appreciable change for the whole of the Umayyad period, the coins being struck to a new and carefully controlled standard of 4.25 grams. This weight was reputed to be based on the average of the Byzantine solidi circulating at the time, was called a Mithqal'
+				)
+			),
+			en(
+				wiki(
+					'Gold dinar',
+					'In the year 692 CE, the shahada or profession of faith was added onto the obverse and in 694 CE it was added to the reverse. In the year 696–697 CE, images were almost completely removed from coins and were replaced by coins exclusively decorated with inscriptions.'
+				)
+			)
+		]
+	},
+	{
+		id: 'GRD',
+		excerpts: [
+			en(
+				wiki(
+					'Modern drachma',
+					'On 9 April 1953, in an effort to halt inflation, Greece joined the Bretton Woods system. On 1 May 1954, the drachma was revalued at a rate of 1,000 old drachmas to 1 new drachma, and small change notes were abolished for the last time. The third drachma assumed a fixed exchange rate of 30 drachmas per dollar until 20 October 1973: over the next 25 years, the official exchange rate gradually declined, reaching 400 drachmas per dollar. On 1 January 2002, the Greek drachma was officially replaced as the circulating currency by the euro, and it has not been legal tender since 1 March 2002.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ALF',
+		excerpts: [
+			en(
+				wiki(
+					'Albanian lek',
+					"From 1926 to 1939, the Albanian leke adhered to the gold standard de jure, with leke banknotes being convertible to gold. The leke's conversion to gold was guaranteed and the issue of gold francs was limited to three million units. Due to the gold standard, until 1939, the leke did not undergo significant inflation, and the amount of currency in circulation remained relatively constant. Following the Italian invasion of Albania, the entire gold reserves of Albania, totaling 300,000 gold francs, were confiscated and sent to the Reichsbank in Berlin."
+				)
+			),
+			en(
+				wiki(
+					'Albanian lek',
+					'Before then, Albania was a country without a currency, using a gold standard to fix commercial values.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DKC',
+		excerpts: [
+			en(
+				wiki(
+					'Danish rigsdaler',
+					'The Danish rigsdaler used in the 18th century was a common system shared with the silver reichsthalers of Norway, Hamburg and Schleswig-Holstein.'
+				)
+			),
+			en(
+				wiki(
+					'Danish rigsdaler',
+					'In 1713, the government introduced notes for 1, 2 and 3 mark, 1, 5, 10, 25, 50 and 100 rigsdaler. The Copenhagen Assignation, Exchange and Loans Bank issued notes between 1737 and 1804 for 10, 20, 30, 40, 50 and 100 rigsdaler courant.'
+				)
+			),
+			en(
+				wiki(
+					'Danish rigsdaler',
+					'Following the Danish state bankruptcy of 1813, Denmark dropped out of the currency system above, in favor of a new rigsbankdaler reduced to 1⁄2 a Rigsdaler specie. The new rigsbankdaler was exchanged for 6 rigsdaler courant in banknotes which were severely devalued during the Napoleonic Wars.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-GBP-AU',
+		excerpts: [
+			en(
+				wiki(
+					'Australian pound',
+					'The Deakin government\'s Coinage Act 1909 distinguished between "British coin" and "Australian coin", giving both status as legal tender of equal value.'
+				)
+			),
+			en(
+				wiki(
+					'Australian pound',
+					'The first coins were issued in 1910, produced by the Royal Mint in London.'
+				)
+			),
+			en(
+				wiki(
+					'Australian pound',
+					'In the same year the Bank Notes Tax Act 1910 was passed imposing a prohibitive tax of 10% per annum on "all bank notes issued or re-issued by any bank in the Commonwealth after the commencement of this act, and not redeemed", which effectively ended the use of private currency in Australia.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-IRT',
+		excerpts: [
+			en(
+				wiki(
+					'Iranian toman',
+					'Iranian gold coins were denominated in toman, with copper and silver coins denominated in dinar, rial or qiran.'
+				)
+			),
+			en(
+				FRAGNER(
+					798,
+					'In 1768 the mohr ašrafī of 11.016 gm was valued at 10,000 silver dinars and thus was made equivalent to a tūmān.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-LSP',
+		excerpts: [
+			en(
+				wiki(
+					'Syrian pound',
+					'The pound (or livre in French) was introduced in 1919 and was set at a value of 20 francs. As the political status of Lebanon evolved, the Banque de Syrie, which was to act as the official bank for Lebanon and Syria, was renamed the Banque de Syrie et du Grand-Liban (BSL). BSL issued the Syro-Lebanese pound for 15 years, starting in 1924. Two years before the expiration of the 15-year period, BSL split the Lebanese-Syrian currency into two separate currencies that could still be used interchangeably in either state.'
+				)
+			),
+			en(
+				wiki(
+					'Syrian pound',
+					'In 1941, the peg to the French franc was replaced by a peg to sterling of LS 8.83125 = £1, as a consequence of the occupation of Syria by British and Free French forces.'
+				)
+			),
+			en(wiki('Syrian pound', 'The Lebanese and Syrian currencies split in 1948.'))
+		]
+	},
+	{
+		id: 'X-RUM',
+		excerpts: [
+			en(
+				wiki(
+					'Russian ruble',
+					'In the second half of the 14th century, Dmitry Donskoy issued the ruble and a smaller coin known as the denga (pl. dengi). The relative value of the ruble differed between regions in the country. In the Sudebnik of 1497, the ruble was equal to 200 dengi and the altyn was equal to 6 dengi.'
+				)
+			),
+			en(
+				wiki(
+					'Russian ruble',
+					'Since the monetary reform of 1534, one Russian accounting ruble became equivalent to 100 silver Novgorod denga coins or smaller 200 Moscow denga coins or even smaller 400 polushka coins.'
+				)
+			),
+			en(
+				wiki(
+					'Russian ruble',
+					'Silver ruble coins entered circulation in 1654 but it was not until during the reign of Peter the Great did Russia completely shift to domestically minted silver ruble coins. In 1704, he reformed the old monetary system and ordered mintage of a 28 g (0.90 ozt) silver ruble coin equivalent to 100 new copper kopeck coins.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-THS',
+		excerpts: [
+			en(
+				wiki(
+					'Thai baht',
+					'Its currency value was originally expressed as that of silver of corresponding weight (now defined as 15 grams), and was in use probably as early as the Sukhothai period in the form of bullet coins known in Thai as photduang.'
+				)
+			),
+			en(
+				wiki(
+					'Thai baht',
+					'Until 27 November 1902, the baht was fixed on a purely silver basis, with 15 grams of silver to the baht. This caused the value of the currency to vary relative to currencies on a gold standard. From 1856 to 1864, the values of certain foreign silver coins were fixed by law, with 5 baht = 3 Spanish dollar = 7 Indian rupees. Before 1880 the exchange rate was fixed at 8 baht per £, falling to 10 to the £ during the 1880s.'
+				)
+			),
+			en(
+				wiki(
+					'Thai baht',
+					'The baht was originally known to foreigners by the term tical, which was used in English language text on banknotes until the series 2 1925.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XAR',
+		excerpts: [
+			en(
+				wiki(
+					'Ancient drachma',
+					'The 5th century BC Athenian tetradrachm ("four drachmae") coin featured the helmeted profile bust of Athena on the obverse (front) and an owl on the reverse (back).'
+				)
+			),
+			en(
+				wiki(
+					'Ancient drachma',
+					'The tetradrachm ("four drachmae") coin was perhaps the most widely used coin in the Greek world prior to the time of Alexander the Great (along with the Corinthian stater). Athenian coinage was especially attractive due to the purity of the silver used to create each coin.'
+				)
+			),
+			en(
+				wiki(
+					'Ancient drachma',
+					"The valuable silver used in Athenian coins was gathered from Athens's Laurium Mines in Attica, which were subject to large-scale use and exploitation beginning in the 6th century BCE."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XBH',
+		excerpts: [
+			en(
+				wiki(
+					'Hyperpyron',
+					'Consequently, in 1092, Emperor Alexios I Komnenos (r. 1081–1118) undertook a drastic overhaul of the Byzantine coinage system and introduced a new gold coin, the hyperpyron (meaning "super-refined"). This was of the same standard weight (4.45 grams) as the solidus, but only 20.5 carat purity (0.854 fineness) instead of the standard 24 carat, resulting in a reduced gold content of only 4.1 grams instead of 4.8 grams.'
+				)
+			),
+			en(
+				wiki(
+					'Hyperpyron',
+					'The hyperpyron remained the standard gold coin until gold coins ceased to be minted by the Byzantines in the mid-14th century. It too, however, was subject to gradual debasement: under the Empire of Nicaea (1204–1261), its gold content fell gradually to 18 carats, under Michael VIII Palaiologos (r. 1259–1282) to 15 and under his son and successor Andronikos II Palaiologos (r. 1282–1328) to 12 carats. At the same time, the quality of the coins declined as well, and in the 14th century, their weight was far from uniform. The last hyperpyra, and thus the last Byzantine gold coins, were struck by Emperor John VI Kantakouzenos (r. 1347–1352). The name remained in use thereafter solely as a money of account, divided into 24 keratia.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XRD',
+		excerpts: [
+			en(
+				wiki(
+					'Denarius',
+					"Rome overhauled its coinage shortly before 211 BC, and introduced the denarius alongside a short-lived denomination called the victoriatus. The denarius contained an average of 4.5 grams of silver, or 1⁄72 of a Roman pound, and was at first tariffed at ten asses, hence its name, which means 'tenner'. It formed the backbone of Roman currency throughout the Roman Republic and the early Empire."
+				)
+			),
+			en(
+				wiki(
+					'Denarius',
+					'The denarius began to undergo slow debasement toward the end of the republican period. From about 200 BC its weight was 3.9 grams (a theoretical weight of 1⁄84 of a Roman pound). It remained at nearly this weight until the time of Nero (AD 54–68), when it was reduced to 1⁄96 of a pound, or 3.4 grams.'
+				)
+			),
+			en(
+				wiki(
+					'Denarius',
+					'The denarius continued to be the main coin of the Roman Empire until it was replaced by the antoninianus under Gordian III (AD 238–244). The coin was last issued, in bronze, under Aurelian between 270 and 275 AD, and in the first years of the reign of Diocletian.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-YUO',
+		excerpts: [
+			en(
+				wiki(
+					'Yugoslav dinar in Serbia and Montenegro',
+					'Yugoslavia re-denominated the dinar for the fourth time on 1 October 1993, at a ratio of 1 million to 1. This did not mitigate the hyperinflation, and the 1993 dinar (ISO 4217 code: YUO) lasted for only three months.'
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar in Serbia and Montenegro',
+					'Coinage became redundant. The 1993 dinar had the largest denomination out of all incarnations of Yugoslav currency: the banknote featuring Jovan Jovanović Zmaj had a face value of 500 billion (5×1011) dinara (pictured). Wages became worthless; if paid in cash, workers had to rush out and spend their wages before they lost their value overnight. Many businesses started to pay wages in goods instead, and a simple barter system developed.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-EGF',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-fatimid-coinage',
+					'When Abdallah al-Mahdi assumed the throne in 910, he put his name and claimed titles on the coins: al-Imam al-Mahdi bi\'llah Abdallah Amir al-Mu\'minin, "The Imam rightly guided by God Abdallah, Commander of the Faithful".'
+				)
+			),
+			en(
+				doc(
+					'enwiki-fatimid-coinage',
+					'Despite the severe crises of the late 11th and 12th centuries, the fineness of Fatimid gold coinage is generally reported to have remained exceptionally high throughout most of their history.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-fatimid-coinage',
+					'The very quality of Fatimid dinars made it a ready target for imitation by the Crusader states installed in the Levant during the turn of the 12th century. These "Saracen bezants" were mostly imitations of the coins of al-Mustansir and al-Amir.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ETA',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-aksumite-currency',
+					'Aksumite currency were first minted in the later stages of the growth of the empire, when its Golden Age had already begun. The minting of coins began around 270, beginning with the reign of Endybis.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-aksumite-currency',
+					'The quality of the Aksumite coins were also closely controlled, usually of high purity. For example, the lowest purity of gold recorded thus far for Aphilas is 90 percent.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-aksumite-currency',
+					'This may have reflected a desire to conform to the Diocletian monetary reform of 301, when the aureus was decreased from 1⁄60 of a Roman pound to 1⁄72. Despite decreases in weight, the purity of the gold was largely maintained, even by later kings.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-INK',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-kushan-empire',
+					'The Kushans adopted elements of the Hellenistic culture of Bactria. They adopted the Greek alphabet to suit their own language (with the additional development of the letter Þ "sh", as in "Kushan") and soon began minting coinage on the Greek model.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-kushan-empire',
+					'Coins of the Kushans are found in abundance as far as Bengal, and the ancient Bengali state of Samatata issued coins copied from the coinage of Kanishka I, although probably only as a result of commercial influence.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ESM',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-maravedi',
+					'In Castile, the maravedí de oro soon became the accounting unit for gold, alongside the sueldo (from solidus) for silver and the dinero (from [denarius]) for billon (vellón in Spanish).'
+				)
+			),
+			en(
+				doc(
+					'enwiki-maravedi',
+					'The gold content of the maravedí fell to a gram during the reign of James I of Aragon (1213–1276), and it kept falling, eventually becoming a silver coin under Alfonso X of Castile (1252–1284). By this time the word maravedí was being used for a specific coin officially, for any coin colloquially, and as a synonym for money itself, resulting in a certain confusion in interpreting 13th-century references to money, values, and coinage.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-maravedi',
+					'His basic silver coin of 1258–1271 was also called a maravedí (maravedí de plata). It weighed 6.00 g and contained 3.67 g of fine silver. It was worth 30 dineros. At that time, the money of account was the Maravedí of 15 Sueldos or 180 Dineros, so that one maravedí as an accounting unit was worth six silver maravedí coins.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-NPM',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-nepalese-mohur',
+					'The mohur was the currency of the Kingdom of Nepal from the second half of the 17th century until 1932. Silver and gold mohurs were issued, each subdivided into 128 dams. Copper dams were also issued, together with copper paisa worth 4 copper dams. The values of the copper, silver and gold coinages relative to one another were not fixed until 1903. In that year, the silver mohur became the standard currency, divided into 50 paisa. It was replaced in 1932 by the rupee, also called the mohru (Moru), at a rate of 2 mohurs = 1 rupee.'
+				)
+			)
+		]
+	},
+	{
+		id: 'GEK',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-georgian-kuponi',
+					'The kuponi (Georgian: კუპონი k’up’oni, "coupon"; ISO 4217: GEK) was the currency of Georgia. It was introduced on 5 April 1993, replacing the Russian ruble at par. This currency was temporary, with no coins nor subdivisions. It also suffered from hyperinflation.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-georgian-kuponi',
+					'Kuponi banknotes were issued in five series: four in 1993 and one in 1994. Each denomination was introduced in no more than two series.'
+				)
+			),
+			en(
+				doc('enwiki-georgian-kuponi', [
+					'On 2 October 1995,',
+					'the government of Eduard Shevardnadze replaced the provisional coupon currency with the lari, at a rate of one million to one.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-ATP',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-pfennig',
+					'The pfennigs of the Schinderling period, the black pfennigs, were minted from 1457 mainly in southern Germany, especially in Austria and Bavaria, with almost no silver. The so-called Böse Halser ("Evil Halser") of this time essentially consisted of a copper-tin alloy. The period of the so-called Schinderling ended with the phasing out of the 5-lot pfennigs in 1460. The black pfennigs undermined confidence in Austria\'s silver currency for a long time.'
+				)
+			)
+		]
 	}
 ];
 
