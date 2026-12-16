@@ -418,6 +418,24 @@ BnF's coins are from before 1839.
 The Puerto Rican peso (1812–1900) has the peso of 1895 (CC BY-SA 4.0, the icon) and the BnF's 5
 centavos of 1896; another 1895 peso on Commons comes from the CoinTalk forum and the notes of 1895
 from banknotes.com and banknote.ws, and were left out.
+The assignat has the National Numismatic Collection's 100 livres of 1790 (the icon) and 5 livres
+of 1791 and a 25 sols of 1792; the mandat territorial the Musée Carnavalet's mandat of 5 francs and
+promesse of 500 francs (CC0) and the National Numismatic Collection's promesse of 25 francs, all
+of 1796. The East African florin has a florin of 1920 (CC0), the Moroccan rial a rial of Sultan
+Yusuf of 1918 (CC0). The Soviet roubles of 1922 and 1923 have notes of the Belarusian museums (the
+National Bank's museum, Lyuban and Orsha; public domain), the chervonets a 1 chervonets note of
+1922; the gold chervonets of 1923 on Commons comes from imperial-mag.ru and gelos.ru (dealers),
+and was left out. The Bohemian and Moravian koruna has the National Numismatic Collection's 5,000
+korun of 1943 (the icon, its front) and 100 korun of 1940 and a 1 koruna note of 1940. The Omani
+rial has a 10 rials note (CC BY-SA 4.0), a 1 rial note (CC BY 4.0) and the polymer 1 rial of 2025
+(CC0, from the Oman News Agency); the ouguiya a 100 ouguiya note of 2017 and a 20 ouguiya coin of
+2018 (CC BY-SA 4.0); the Maldivian rupee two more photographs of its notes in the National Museum,
+Malé. The pod duang of the Siamese tical and the mameitagin and chōgin of the Japanese silver monme
+are coins, so they are shown as coins (not masked to a circle). Left out: the somalo's coins and
+note (ucoin and Ron Wise's World Paper Money), the Gambian pound's 4 shillings of 1966
+(worldcoinsinfo), the Saidi rial coins (180-pixel images that look copied from a catalogue, with no
+source), the 2018 dobra (nothing on Commons but the poster), and Commons's other ouguiya coins of
+2017–2018 (ucoin).
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.

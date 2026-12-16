@@ -3418,7 +3418,8 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 	// bean-shaped piece (mameitagin) weighs one monme.
 	'X-JPM': {
 		file: 'Keichogin 1monme.png',
-		shape: 'object',
+		shape: 'coin',
+		round: false,
 		alt: 'Keichō mameitagin weighing one monme of silver (3.77 g), from 1601'
 	},
 	// The harp side of a bright, unworn specimen.
@@ -3656,9 +3657,28 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0.28, y: 0.17, width: 0.45, height: 0.5 },
 		alt: 'Silver sycee of Ruzhou, Qing dynasty'
 	},
+	'X-FRA': {
+		file: 'FRA-A39-Domaines Nationaux-100 livres (1790).jpg',
+		shape: 'note',
+		alt: 'Assignat of 100 livres, 1790'
+	},
+	'X-MAR': {
+		file: '10 Dirham-1 Rial Yusef of Morocco - 1918 AU.png',
+		shape: 'coin',
+		crop: 'left',
+		alt: '1 rial (10 dirhams) of Sultan Yusuf, 1918'
+	},
+	// The National Numismatic Collection's photograph shows the front above the back.
+	'X-CZB': {
+		file: 'BOH&MOR-16-Protectorate of Bohemia and Moravia-5000 Korun (1943).jpg',
+		shape: 'note',
+		crop: { x: 0, y: 0, width: 1, height: 0.5 },
+		alt: '5,000 korun note, 1943'
+	},
 	'X-THS': {
 		file: 'Rama II era Pod Duang.jpg',
-		shape: 'object',
+		shape: 'coin',
+		round: false,
 		crop: { x: 0.427, y: 0.044, width: 0.167, height: 0.217 },
 		trim: false,
 		alt: 'Pod duang (bullet money), 1 baht, reign of Rama II (1809–1824)'
@@ -4255,7 +4275,25 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		},
 		{ file: 'Monaco 100fr 1997 av.jpg', shape: 'coin', alt: 'Monaco 100 francs, 1997' }
 	],
-	MRU: [{ file: 'Ouguiya 2018 Bildseiten.jpg', shape: 'object', alt: 'Ouguiya coins of 2018' }],
+	MRU: [
+		{
+			file: '20o18.jpg',
+			shape: 'coin',
+			round: false,
+			alt: '20 ouguiya coin, 2018'
+		},
+		{
+			file: 'Ouguiya 2018 Bildseiten.jpg',
+			shape: 'coin',
+			round: false,
+			alt: 'Ouguiya coins of 2018'
+		},
+		{
+			file: '100 Mauritania Ouguiya observe.jpg',
+			shape: 'note',
+			alt: '100 ouguiya note, 2017'
+		}
+	],
 	QAR: [
 		{ file: 'QAT001.JPG', shape: 'coin', alt: '50 dirhams coin of the State of Qatar, 1973' },
 		{
@@ -4411,22 +4449,26 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	'X-JPM': [
 		{
 			file: 'Keicho-chogin2.jpg',
-			shape: 'object',
+			shape: 'coin',
+			round: false,
 			alt: 'Keichō chōgin, a larger cast piece of silver passed by weight, from 1601'
 		},
 		{
 			file: '1monme-gin&zeni.jpg',
-			shape: 'object',
+			shape: 'coin',
+			round: false,
 			alt: "A one-monme Keichō mameitagin (3.77 g) beside a Kan'ei Tsūhō copper coin of nearly the same weight (3.74 g)"
 		},
 		{
 			file: 'Genbun-mameitagin.jpg',
-			shape: 'object',
+			shape: 'coin',
+			round: false,
 			alt: 'Genbun mameitagin, small silver pieces of 1736 on, used to make up a weight'
 		},
 		{
 			file: 'Tenpo-mameitagin.jpg',
-			shape: 'object',
+			shape: 'coin',
+			round: false,
 			alt: 'Tenpō mameitagin, small silver pieces of 1837 on'
 		}
 	],
@@ -4544,25 +4586,153 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Ten-tael silver ingot of Sichuan, Qing dynasty'
 		}
 	],
+	'X-FRA': [
+		{
+			file: 'Assignat 25 sols.jpg',
+			shape: 'note',
+			alt: 'Assignat of 25 sols, 1792'
+		},
+		{
+			file: 'FRA-A50-Domaines Nationaux-5 livres (1791).jpg',
+			shape: 'note',
+			alt: 'Assignat of 5 livres, 1791'
+		},
+		{
+			file: 'FRA-A39-Domaines Nationaux-100 livres (1790).jpg',
+			shape: 'note',
+			alt: 'Assignat of 100 livres, 1790'
+		}
+	],
+	'X-FRM': [
+		{
+			file: 'Mandat territorial de 5 francs, 2eme émission, série 534, 28 Ventôse an 4, GB159.jpg',
+			shape: 'note',
+			alt: 'Mandat territorial of 5 francs, 1796'
+		},
+		{
+			file: 'FRA-A83a-Mandats Territoriaux-25 Francs (1796).jpg',
+			shape: 'note',
+			alt: 'Promesse de mandat territorial of 25 francs, 1796'
+		},
+		{
+			file: 'Promesse de mandat territorial de 500 francs, n°974, 28 ventôse an 4, GB164.jpg',
+			shape: 'note',
+			alt: 'Promesse de mandat territorial of 500 francs, 1796'
+		}
+	],
+	'X-EAF': [
+		{
+			file: '1 فلورين شرق أفريقي وجه.png',
+			shape: 'coin',
+			alt: '1 florin coin, 1920, obverse'
+		},
+		{
+			file: '1 فلورين شرق أفريقي عكس.png',
+			shape: 'coin',
+			alt: '1 florin coin, 1920, reverse'
+		}
+	],
+	'X-MAR': [
+		{
+			file: '10 Dirham-1 Rial Yusef of Morocco - 1918 AU.png',
+			shape: 'coin',
+			round: false,
+			alt: '1 rial (10 dirhams) of Sultan Yusuf, 1918'
+		}
+	],
+	'X-SUA': [
+		{
+			file: 'Государственный денежный знак 50 рублей образца 1922 года front.jpg',
+			shape: 'note',
+			alt: '50 roubles note, 1922'
+		},
+		{
+			file: 'RSFSR 25 Rubles State Currency Note obverse (1922) - Lyuban Museum.jpg',
+			shape: 'note',
+			alt: '25 roubles note, 1922'
+		}
+	],
+	'X-SUC': [
+		{
+			file: 'Государственный денежный знак 500 рублей образца 1923 года front.jpg',
+			shape: 'note',
+			alt: '500 roubles note, 1923'
+		},
+		{
+			file: '100 рублей РСФСР 1923 года. Аверс--moneymuseum-by.jpg',
+			shape: 'note',
+			alt: '100 roubles note, 1923'
+		},
+		{
+			file: '1 рубль РСФСР 1923 года. Аверс--moneymuseum-by.jpg',
+			shape: 'note',
+			alt: '1 rouble note, 1923'
+		}
+	],
+	'X-SUD': [
+		{
+			file: 'Chervonetz 1922.jpg',
+			shape: 'note',
+			alt: '1 chervonets note of the State Bank, 1922'
+		}
+	],
+	'X-CZB': [
+		{
+			file: 'BOH&MOR-16-Protectorate of Bohemia and Moravia-5000 Korun (1943).jpg',
+			shape: 'note',
+			alt: '5,000 korun note, 1943'
+		},
+		{
+			file: 'BOH&MOR-7a-Protectorate of Bohemia and Moravia-100 Korun (1940).jpg',
+			shape: 'note',
+			alt: '100 korun note, 1940'
+		},
+		{
+			file: '1 Krone BM1940.jpg',
+			shape: 'note',
+			alt: '1 koruna note, 1940'
+		}
+	],
+	OMR: [
+		{
+			file: 'Omani Rial 2025 Polymer (Obverse).jpg',
+			shape: 'note',
+			alt: '1 rial polymer note of 2025'
+		},
+		{
+			file: '10 Omani Rial (Obverse).jpg',
+			shape: 'note',
+			alt: '10 rials note'
+		},
+		{
+			file: '1 rial de Oman.jpg',
+			shape: 'note',
+			alt: '1 rial note'
+		}
+	],
 	'X-THS': [
 		{
 			file: 'Rama IV era Pod Duang.jpg',
-			shape: 'object',
+			shape: 'coin',
+			round: false,
 			alt: 'Pod duang, reign of Rama IV (1851–1868), the last before minted coins'
 		},
 		{
 			file: 'Rama III era Pod Duang.jpg',
-			shape: 'object',
+			shape: 'coin',
+			round: false,
 			alt: 'Pod duang, reign of Rama III (1824–1851)'
 		},
 		{
 			file: 'Rama I era Pod Duang.jpg',
-			shape: 'object',
+			shape: 'coin',
+			round: false,
 			alt: 'Pod duang, reign of Rama I (1782–1809), the first of Bangkok'
 		},
 		{
 			file: 'Narai era Pod Duang.jpg',
-			shape: 'object',
+			shape: 'coin',
+			round: false,
 			alt: 'Pod duang, 1 baht, reign of King Narai (1656–1688)'
 		},
 		{
@@ -4577,7 +4747,8 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		},
 		{
 			file: 'Maha Chakkraphat era Pod Duang.jpg',
-			shape: 'object',
+			shape: 'coin',
+			round: false,
 			alt: 'Pod duang of 1 salueng (¼ baht), reign of King Maha Chakkraphat (1548–1563)'
 		}
 	],
@@ -6570,7 +6741,17 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 	MVP: [
 		{
 			file: "Male' National Museum Innen Geld 3.jpg",
-			shape: 'object',
+			shape: 'note',
+			alt: 'Maldivian rupee notes in the National Museum, Malé'
+		},
+		{
+			file: "Male' National Museum Innen Geld 1.jpg",
+			shape: 'note',
+			alt: 'Maldivian rupee notes in the National Museum, Malé'
+		},
+		{
+			file: "Male' National Museum Innen Geld 2.jpg",
+			shape: 'note',
 			alt: 'Maldivian rupee notes in the National Museum, Malé'
 		}
 	],
