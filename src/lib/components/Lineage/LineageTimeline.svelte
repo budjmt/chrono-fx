@@ -573,6 +573,8 @@
 		boxWidth ? Math.min(1, Math.max(0.05, (boxWidth - axisWidth) / contentWidth)) : 1
 	);
 	const MAX_ZOOM = 3;
+	/** One press of a zoom button or key: small, so that there are many steps between. */
+	const ZOOM_STEP = 1.25;
 	const minZoom = $derived(Math.min(fit, 0.5));
 	/** The lanes' scale; until the reader zooms, it follows `fit` as the window's size changes. */
 	let chosen = $state<number>();
@@ -586,6 +588,10 @@
 	 * middle of a pinch, or the middle of the view).
 	 */
 	function zoomAt(z: number, cx?: number, cy?: number) {
+		cancelAnimationFrame(gliding);
+		setZoom(z, cx, cy);
+	}
+	function setZoom(z: number, cx?: number, cy?: number) {
 		const el = scroller;
 		if (!el) return;
 		const box = el.getBoundingClientRect();
@@ -599,15 +605,48 @@
 		el.scrollTop = py * zoom - oy;
 		onscroll();
 	}
-	const zoomBy = (f: number) => zoomAt(zoom * f);
+	/**
+	 * Zooms to `z` over a fifth of a second, easing out, as the picture viewer does: for the
+	 * buttons, the keys and a double tap. A pinch or the wheel follows the fingers directly.
+	 */
+	let gliding = 0;
+	function glide(z: number, cx?: number, cy?: number, done?: () => void) {
+		cancelAnimationFrame(gliding);
+		const from = zoom;
+		const to = Math.min(MAX_ZOOM, Math.max(minZoom, z));
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(to - from) < 1e-3) {
+			setZoom(to, cx, cy);
+			done?.();
+			return;
+		}
+		const t0 = performance.now();
+		const step = (now: number) => {
+			const t = Math.min(1, (now - t0) / 200);
+			const ease = 1 - (1 - t) ** 3;
+			// Evenly in scale, so a zoom in and its zoom out look alike.
+			setZoom(from * (to / from) ** ease, cx, cy);
+			if (t < 1) gliding = requestAnimationFrame(step);
+			else done?.();
+		};
+		gliding = requestAnimationFrame(step);
+	}
+	const zoomBy = (f: number) => glide(zoom * f);
+	/** Back out to every lane, keeping the middle of the view at the same date. */
 	function zoomToFit() {
 		const el = scroller;
 		if (!el) return;
-		const mid = (el.scrollTop + el.clientHeight / 2) / zoom;
-		flushSync(() => (chosen = undefined));
-		el.scrollLeft = 0;
-		el.scrollTop = mid * zoom - el.clientHeight / 2;
-		onscroll();
+		const box = el.getBoundingClientRect();
+		const cy = box.top + el.clientHeight / 2;
+		// The point that stays put on the way: where the left edge ends up at the lanes' start.
+		const left = el.scrollLeft;
+		const ox = zoom - fit > 1e-3 ? (left / (zoom - fit)) * fit + axisWidth : axisWidth;
+		glide(fit, box.left + ox, cy, () => {
+			const mid = (el.scrollTop + el.clientHeight / 2) / zoom;
+			flushSync(() => (chosen = undefined));
+			el.scrollLeft = 0;
+			el.scrollTop = mid * zoom - el.clientHeight / 2;
+			onscroll();
+		});
 	}
 
 	/** Ctrl and the wheel, and a touchpad's pinch, which browsers report as such. */
@@ -692,15 +731,15 @@
 		if (near && e.timeStamp - lastTap.t < 350) {
 			lastTap = { t: 0, x: 0, y: 0 };
 			if (zoom > fit + 0.01) zoomToFit();
-			else zoomAt(Math.max(1, zoom * 2.5), e.clientX, e.clientY);
+			else glide(Math.max(1, zoom * 2.5), e.clientX, e.clientY);
 		} else lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
 	}
 	/** + and − zoom, 0 fits, as in the picture viewer; not while typing a search. */
 	function onkeydown(e: KeyboardEvent) {
 		if (!open || e.ctrlKey || e.metaKey || e.altKey) return;
 		if ((e.target as Element | null)?.closest('input, textarea')) return;
-		if (e.key === '+' || e.key === '=') zoomBy(1.5);
-		else if (e.key === '-') zoomBy(1 / 1.5);
+		if (e.key === '+' || e.key === '=') zoomBy(ZOOM_STEP);
+		else if (e.key === '-') zoomBy(1 / ZOOM_STEP);
 		else if (e.key === '0') zoomToFit();
 		else return;
 		e.preventDefault();
@@ -1151,7 +1190,7 @@
 					aria-label="Zoom in"
 					title="Zoom in (+)"
 					disabled={zoom >= MAX_ZOOM}
-					onclick={() => zoomBy(1.5)}
+					onclick={() => zoomBy(ZOOM_STEP)}
 				>
 					<svg viewBox="0 0 16 16" aria-hidden="true">
 						<circle cx="7" cy="7" r="4.2" /><path d="M10.2 10.2 13.5 13.5M5 7h4M7 5v4" />
@@ -1162,7 +1201,7 @@
 					aria-label="Zoom out"
 					title="Zoom out (−)"
 					disabled={zoom <= minZoom}
-					onclick={() => zoomBy(1 / 1.5)}
+					onclick={() => zoomBy(1 / ZOOM_STEP)}
 				>
 					<svg viewBox="0 0 16 16" aria-hidden="true">
 						<circle cx="7" cy="7" r="4.2" /><path d="M10.2 10.2 13.5 13.5M5 7h4" />
