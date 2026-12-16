@@ -1687,6 +1687,13 @@ export const BOOKS = {
 		file: '.cache/books/ross-2023.pdf',
 		offset: -402
 	},
+	'kleber-2016': {
+		citation:
+			'Kleber, K. (2016). The Kassite gold and the post-Kassite silver standards revisited. In K. Kleber & R. Pirngruber (eds.), Silver, Money and Credit: A Tribute to Robartus J. van der Spek (PIHANS 128), pp. 39–60. Leiden: Nederlands Instituut voor het Nabije Oosten',
+		url: 'https://www.nino-leiden.nl/publication/silver-money-and-credit',
+		file: '.cache/books/kleber-2016.pdf',
+		offset: -32
+	},
 	'gelb-1991': {
 		citation:
 			'Gelb, I. J., Steinkeller, P. & Whiting, R. M. (1991). Earliest Land Tenure Systems in the Near East: Ancient Kudurrus (Oriental Institute Publications 104). Chicago: The Oriental Institute',

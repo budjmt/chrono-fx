@@ -10687,7 +10687,17 @@ const bestGold = (
 	cite: ROSS_WORKBOOK(`rows ${rows}`)
 });
 const BRONZE_AGE_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
-	bestGold([-2449, -2299], 8, 5, 8, 'Lagash, Ebla and Akkad, about 2450–2300 BCE', '3–7'),
+	bestGold([-2449, -2334], 8, 5, 8, 'Lagash, Ebla and Akkad, about 2450–2335 BCE', '3–7'),
+	{
+		years: [-2333, -2153],
+		ratio: 7.5,
+		low: 6,
+		high: 7.5,
+		tier: 'E',
+		source: 'gelb-1991',
+		what: 'Mesopotamia under the Akkad dynasty (about 2334–2154 BCE): two sales of gold, at 6 and 7.5 shekels of silver a shekel (Serota Coll. A 10 and MAD IV 4)',
+		cite: book('gelb-1991', 279, '1 GIN KUG.GI = 7.5 GIN K.B.')
+	},
 	{
 		years: [-2111, -2003],
 		ratio: 10,
@@ -10715,14 +10725,30 @@ const BRONZE_AGE_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
 		'the Kassites, Mitanni and the Levant, about 1450–1225 BCE',
 		'37–50'
 	),
-	bestGold(
-		[-1033, -961],
-		12,
-		6.2,
-		12,
-		'Babylonia, about 1034–962 BCE (12 for red gold on a boundary stone)',
-		'57–58'
-	)
+	{
+		years: [-1223, -1154],
+		ratio: 8,
+		low: 4,
+		high: 8,
+		tier: 'E',
+		source: 'kleber-2016',
+		what: 'Babylonia, the late Kassite period to its end (about 1225–1155 BCE): “red” gold at 8 shekels of silver, ordinary or “silvery” gold at 4, while gold was the standard of value',
+		cite: book('kleber-2016', 42, 'with a gold-silver ratio of 1: 8')
+	},
+	{
+		years: [-1102, -942],
+		ratio: 12,
+		low: 6,
+		high: 12,
+		tier: 'E',
+		source: 'kleber-2016',
+		what: 'Babylonia under the second dynasty of Isin and after, to Nabû-mukīn-apli (about 1103–943 BCE): red gold at 12 shekels of silver, ordinary gold, worth half as much, at 6; about 1034 BCE one text gives 6.2 (Ross and Bettenay’s workbook, rows 57–58)',
+		cite: book(
+			'kleber-2016',
+			47,
+			'tell us that one shekel of red gold was worth twelve shekels of silver'
+		)
+	}
 ];
 const EARLY_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
 	naltar(-679, 15),

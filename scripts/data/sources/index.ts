@@ -1370,6 +1370,38 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://escholarship.org/uc/item/6rn017r8'
 		}
 	},
+	'kleber-2016': {
+		id: 'kleber-2016',
+		name: 'Kleber (2016), the Kassite gold and post-Kassite silver standards (gold in silver, Babylonia, 14th–7th centuries BCE)',
+		url: 'https://www.nino-leiden.nl/publication/silver-money-and-credit',
+		license: 'Copyright; figures cited as facts, with short quotes',
+		ref: {
+			type: 'chapter',
+			author: 'Kleber, K.',
+			date: '2016',
+			title: 'The Kassite gold and the post-Kassite silver standards revisited',
+			editor: 'K. Kleber & R. Pirngruber',
+			container: 'Silver, Money and Credit: A Tribute to Robartus J. van der Spek',
+			detail: 'PIHANS 128',
+			pages: '39–60',
+			publisher: 'Nederlands Instituut voor het Nabije Oosten'
+		}
+	},
+	'gelb-1991': {
+		id: 'gelb-1991',
+		name: 'Gelb, Steinkeller and Whiting (1991), Earliest Land Tenure Systems in the Near East: Ancient Kudurrus (OIP 104)',
+		url: 'https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oip104_text.pdf',
+		license: 'Free download from the publisher; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Gelb, I. J., Steinkeller, P. & Whiting, R. M.',
+			date: '1991',
+			title: 'Earliest Land Tenure Systems in the Near East: Ancient Kudurrus',
+			detail: 'Oriental Institute Publications 104',
+			publisher: 'The Oriental Institute of the University of Chicago',
+			url: 'https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oip104_text.pdf'
+		}
+	},
 	'weszeli-2010': {
 		id: 'weszeli-2010',
 		name: 'Weszeli (2010), a boundary stone of Nabû-mukīn-apli (wheat valued in silver, about 964 BCE)',

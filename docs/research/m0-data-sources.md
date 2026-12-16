@@ -1505,7 +1505,13 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   about 2112–2004 BCE, at 10 (7–21), D, from NBC 6641 (CDLI P298493, CC0; Garfinkle 2008): at Drehem in Šū-Suen's
   8th year 1 talent 10 minas of silver was the price of gold "1(u)-ta-sze3", at 10 each, in place of the workbook's
   single 21 for the purest gold. Egypt's 1.7–3.33 stays with the gold deben. Joins reach 100 years, so 2299–2113,
-  1756–1451, 1224–1035 and 961–681 BCE stay without a ratio.
+  1756–1451, 1224–1035 and 961–681 BCE stay without a ratio. **Added 2026-12-16:** Gelb et al. 1991 (OIP 104,
+  p. 279), two sales of gold under the Akkad dynasty at 6 and 7.5 ("1 GIN KUG.GI = 7.5 GIN K.B."), for about
+  2334–2154 BCE, E; and Kleber 2016 (PIHANS 128, read from a copy in the user's cache): red gold at 8 under the
+  Kassites ("with a gold-silver ratio of 1: 8", p. 42), for about 1225–1155 BCE, and at 12 after them ("one shekel
+  of red gold was worth twelve shekels of silver", p. 47) to Nabû-mukīn-apli, about 1103–943 BCE, ordinary gold at
+  half, E, in place of the workbook's 1034–962 BCE point. Gold now lacks a ratio only in 1756–1451 and 942–681 BCE;
+  Kleber notes that texts of the 9th century are "still very scarce" (p. 57).
 - **Gold against silver 1005–1145, from the Cairo Geniza (2026-12-15, R-032):** E. S. D. Goitein, _A Mediterranean
   Society_, vol. I (1967), Appendix D, "The Exchange Rate of Gold and Silver Money", read from a copy in the user's
   cache (copyrighted; figures cited as facts, short quotes; checked by `pnpm data:citations`). Most of its 92

@@ -942,6 +942,18 @@ export const CONTEXT: Record<
 		context:
 			'The copper deben: the Old and Middle Kingdoms’ of about 28 g from about 2700 BCE, at the New Kingdom’s ratio carried back (E); the New Kingdom’s, about 91 g (90–95 g), 1550–1070 BCE, valued in silver at about 100 of copper to 1 of silver, and 60 to 1 towards the end of the 20th Dynasty (Haring 2009): an average of values in texts, so rated D.'
 	},
+	'kleber-2016': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Gold’s worth in silver in Babylonia: red gold, the finest, at 8 shekels of silver under the Kassites and 12 after them (about 1103–943 BCE), when ordinary gold was worth half as much; naltar gold at 12 in the Neo-Babylonian period. Gold was a standard of value under the Kassites, and the later figures come from a few boundary stones, so rated E.'
+	},
+	'gelb-1991': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Gold’s worth in silver under the Akkad dynasty (about 2334–2154 BCE): two sales of gold, at 6 and 7.5 shekels of silver a shekel. Two dated texts of unknown purity, so rated E.'
+	},
 	'weszeli-2010': {
 		group: 'fx',
 		tier: 'D',

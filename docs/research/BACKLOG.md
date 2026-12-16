@@ -1056,7 +1056,9 @@ Codex checked the [Deep Research return](investigations/R-033-ancient-gold-silve
   300 CE 12.8. The drachma after 200 BCE needs no gold ratio: it converts through silver. Still open, as a check: a
   market ratio for the 2nd and 3rd centuries CE. Also, 2026-12-16, gold before 680 BCE in Mesopotamia: each
   period's best gold with its whole range (E), Ur III at 10 from NBC 6641 (D); the user chose this over the middle of
-  each range after a comparison chart. Still without a ratio: 2299–2113, 1756–1451, 1224–1035 and 961–681 BCE.
+  each range after a comparison chart. Gelb 1991 and Kleber 2016 then closed 2298–2112 and 1224–1035 BCE. Still
+  without a ratio: 1756–1451 and 942–681 BCE; silver has no barley price before 2600 BCE (Gelb, p. 31: the earliest
+  kudurrus record no price).
 
 <a id="r-034"></a>
 
