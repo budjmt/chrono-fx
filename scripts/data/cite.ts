@@ -1265,6 +1265,21 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://archives.liberiapastandpresent.org/BarclayEdwin.htm',
 		html: true
 	},
+	// R-079: the publisher's notice of Garcia's book on Gibraltar's money from 1898.
+	'banknotenews-garcia-2012': {
+		citation:
+			'BanknoteNews (2012-04-19), “Press release: Gibraltar’s Currency & Banknotes 1898–2011”',
+		url: 'https://banknotenews.com/?p=12020',
+		text: 'https://banknotenews.com/?p=12020',
+		html: true
+	},
+	// R-079: the Fourteenth Amendment's §4, why the Confederate dollar was never redeemed.
+	'nara-amendments-11-27': {
+		citation: 'U.S. National Archives, “The Constitution: Amendments 11–27”',
+		url: 'https://www.archives.gov/founding-docs/amendments-11-27',
+		text: 'https://www.archives.gov/founding-docs/amendments-11-27',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
@@ -1401,6 +1416,14 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 
 export const BOOKS = {
 	// R-096: the Soviet paper rouble's price in gold and dollars, 1918–1924 (Tables 14, 23 and 26).
+	// R-079: Gibraltar's sterling from 1 October 1898 (p. 16). Printed pages.
+	'hanke-2023-dollarization': {
+		citation:
+			'Hanke, S. H. (2023). Historical Episodes of Full Dollarization. Studies in Applied Economics 242, Johns Hopkins Institute for Applied Economics',
+		url: 'https://www.independent.org/wp-content/uploads/article/2023/10/2023-10-16_hanke_working-paper-242.pdf',
+		file: '.cache/books/hanke-2023-dollarization.pdf',
+		offset: 1
+	},
 	// R-079: the Guinean franc's reforms. PDF pages.
 	'bcrg-histoire-monnaie-2022': {
 		citation:

@@ -1745,7 +1745,9 @@ describe('golden: the Athenian drachma and the Babylonian shekel (M5)', () => {
 	it('weighs the drachma at the Attic 4.31 g, and the shekel at 8.4 g', () => {
 		near(amount(run(1, 'X-XAR', -300, 'XAG', -300, 'cti')) * OZ, 4.31, 1e-4);
 		near(amount(run(1, 'X-XBS', -1000, 'XAG', -1000, 'cti')) * OZ, 8.4, 1e-4);
-		expect(run(1, 'X-XAR', -510, 'XAG', -510, 'cti').ok).toBe(false);
+		// Before the first tetradrachms, c. 515 BCE.
+		expect(run(1, 'X-XAR', -515, 'XAG', -515, 'cti').ok).toBe(false);
+		expect(run(1, 'X-XAR', -514, 'XAG', -514, 'cti').ok).toBe(true);
 		expect(run(1, 'X-XBS', -1000, 'XAG', -1000, 'cti')).toMatchObject({ tier: 'C' });
 	});
 

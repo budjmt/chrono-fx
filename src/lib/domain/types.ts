@@ -663,6 +663,11 @@ export interface Details {
 	/** Notes on a currency's data that no single rate carries, such as why years have none (scripts/data/sources/notes.ts). */
 	notes?: Record<CurrencyId, CurrencyNote[]>;
 	/**
+	 * For a currency that ended with no successor, why: cited, shown where a successor would be
+	 * (scripts/data/sources/endings.ts).
+	 */
+	endings?: Record<CurrencyId, CurrencyNote>;
+	/**
 	 * Passages quoted from sources, for a currency whose Wikipedia article is missing or about
 	 * something else (scripts/data/sources/histories.ts). Shown before the article.
 	 */

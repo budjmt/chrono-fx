@@ -4006,6 +4006,17 @@ export const EXTRA_PERIODS: { area: string; id: string; from: number; to?: numbe
 
 /** Catalog validity CLDR gets wrong for the reason above. */
 export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: number }> = {
+	// R-079 (2026-12-16), by the user's decision: CLDR's years are when a code was used in a place.
+	// Law 84 “sobre moneda” of 28 June 1904 (Panama, Gaceta Oficial 33); “The balboa replaced the
+	// Colombian peso in 1904” (“Panamanian balboa”). CLDR has 1903, independence.
+	PAB: { validFrom: 1904 },
+	// The US dollar “the only legal tender in the country” from 31 December 1943 (Liberia Past and
+	// Present, “President Edwin Barclay”); “the currency of Liberia since 1943” (“Liberian dollar”).
+	// CLDR has 1944.
+	LRD: { validFrom: 1943 },
+	// “pound sterling from 1 October 1898” (Hanke 2023, p. 16); “Gibraltar adopted sterling currency as
+	// the only legal tender in Gibraltar in 1898” (Garcia's publisher). CLDR has 1713, the cession.
+	GIP: { validFrom: 1898 },
 	// “The peseta … was the currency of Spain between 1868 and 2002” (“Spanish peseta”); CLDR has 1800.
 	ESP: { validFrom: 1868 },
 	// “The tögrög was introduced on December 9, 1925” (“Mongolian tögrög”); CLDR has 1915.

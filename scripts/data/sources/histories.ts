@@ -1667,7 +1667,8 @@ export const HISTORIES: History[] = [
 					'Ancient drachma',
 					"The valuable silver used in Athenian coins was gathered from Athens's Laurium Mines in Attica, which were subject to large-scale use and exploitation beginning in the 6th century BCE."
 				)
-			)
+			),
+			en(wiki('Tetradrachm', 'In Athens tetradrachm appeared by c. 515 BC.'))
 		]
 	},
 	{
@@ -4555,6 +4556,19 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Gibraltar pound',
 					'In 1898, sterling coin was made sole legal tender, although the Spanish peseta continued in circulation until the Spanish Civil War. Since 1927, Gibraltar has issued its own banknotes and, since 1988, its own coins. Gibraltar decimalised in 1971 at the same time as the UK, replacing the system of 1 pound = 20 shillings = 240 pence with one of 1 pound = 100 (new) pence.'
+				)
+			),
+			en(
+				book(
+					'hanke-2023-dollarization',
+					16,
+					'Currency: Spanish currency, mainly gold and silver coins, to 30 September 1898; pound sterling from 1 October 1898.'
+				)
+			),
+			en(
+				doc(
+					'banknotenews-garcia-2012',
+					'Gibraltar adopted sterling currency as the only legal tender in Gibraltar in 1898.'
 				)
 			)
 		]

@@ -127,6 +127,8 @@
 	/** Series found but kept out of conversions, with why. */
 	const unused = $derived(details?.unused?.[c.id] ?? []);
 	const notes = $derived(details?.notes?.[c.id] ?? []);
+	/** Why it has no successor, when it ended with none (sources/endings.ts). */
+	const ending = $derived(summary?.successors ? undefined : details?.endings?.[c.id]);
 	const story = $derived(details?.histories?.[c.id]);
 	/** Every digit, as published. */
 	const published = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 6 });
@@ -330,6 +332,21 @@
 						{#each summary.predecessors as id, i (id)}<TextButton onclick={() => onjump(id)}>
 								{relative(id)}
 							</TextButton>{i < summary.predecessors.length - 1 ? ', ' : ''}{/each}
+					</dd>
+				{/if}
+				{#if ending}
+					<dt>Became</dt>
+					<dd class="ending">
+						<CurrencyText text={ending.text} near={[c.id]} except={c.id} />
+						<!-- eslint-disable svelte/no-navigation-without-resolve -->
+						({#each ending.sources as s, i (s.url)}{i ? SOURCE_SEPARATOR : ''}<a
+								href={s.url}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{s.citation}
+							</a>{/each})
+						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					</dd>
 				{/if}
 				{#if summary?.successors}

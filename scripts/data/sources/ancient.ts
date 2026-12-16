@@ -304,8 +304,9 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// The Attic standard, from the first owls (c. 510 BCE) to the late Hellenistic issues.
-		validFrom: -509,
+		// The Attic standard, from the first tetradrachms (“c. 515 BC”, Wikipedia, “Tetradrachm”) to
+		// the late Hellenistic issues.
+		validFrom: -514,
 		validTo: -99,
 		kind: 'national',
 		metal: 'XAG',
@@ -5668,15 +5669,19 @@ const NEW_STYLE = wiki(
 	'Tetradrachm',
 	'"New Style" or stephanephoric tetradrachm, struck on a broad, thin flan, slightly lighter at about 16.7 g'
 );
+const OWLS_FROM = wiki(
+	'Tetradrachm',
+	'This windfall allowed Athens to introduce c. 515 BC the tetradrachm minted at the 17.2 g weight standard'
+);
 const DRACHMA_STANDARDS: Standard[] = [
 	{
-		years: [-509, -99],
+		years: [-514, -99],
 		grams: 4.31,
 		low: 16.7 / 4,
 		high: 17.28 / 4,
 		tier: 'C',
 		how: 'The Athenian drachma on the Attic standard: 4.31 g of silver (a tetradrachm of 16.7 to 17.28 g).',
-		cites: [ATTIC, NEW_STYLE],
+		cites: [ATTIC, NEW_STYLE, OWLS_FROM],
 		source: 'wiki-attic'
 	}
 ];

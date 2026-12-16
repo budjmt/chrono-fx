@@ -20,6 +20,7 @@ import {
 import { subunitsByCurrency } from './subunits.js';
 import { denominationsByCurrency } from './denominations.js';
 import { notesByCurrency } from './sources/notes.js';
+import { endingsByCurrency } from './sources/endings.js';
 import { historiesByCurrency } from './sources/histories.js';
 import { unusedByCurrency } from './sources/unused.js';
 import { writeDataFile } from './write.js';
@@ -185,6 +186,7 @@ export async function buildDetails(
 			license: { name: '', url: '' },
 			retrieved: '',
 			articles,
+			endings: endingsByCurrency(),
 			histories: historiesByCurrency()
 		};
 		for (const c of catalog.currencies) {
@@ -227,6 +229,7 @@ export async function buildDetails(
 		denominations,
 		unused: unusedByCurrency(),
 		notes: notesByCurrency(),
+		endings: endingsByCurrency(),
 		histories: historiesByCurrency()
 	};
 }

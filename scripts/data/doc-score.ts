@@ -105,9 +105,14 @@ export function scoreDoc(
 		(c.images ?? []).some((i) => i.kind === 'note' || i.kind === 'coin'),
 		'a banknote or coin picture'
 	);
-	// 1: where it came from or went: a successor if it ended, and for any, some lineage or none needed.
+	// 1: where it came from or went: a successor if it ended, or a cited reason it had none
+	// (sources/endings.ts).
 	const s = summary.currencies[c.id];
-	add(1, c.validTo === undefined || !!s?.successors?.length, 'what it became');
+	add(
+		1,
+		c.validTo === undefined || !!s?.successors?.length || !!details.endings?.[c.id],
+		'what it became'
+	);
 	// 1: data to convert with.
 	add(1, !!s?.prices.length || !!s?.fx.length, 'price or exchange-rate data');
 	void catalog;
