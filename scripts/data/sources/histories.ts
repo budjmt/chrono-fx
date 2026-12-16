@@ -1980,6 +1980,385 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'AON',
+		excerpts: [
+			en(
+				wiki(
+					'Angolan kwanza',
+					'In 1990, the novo kwanza was introduced, with the ISO 4217 code AON. Although it replaced the kwanza at par, Angolans could only exchange 5% of all old notes for new ones; they had to exchange the rest for government securities. This kwanza suffered from high inflation.'
+				)
+			),
+			en(
+				wiki(
+					'Angolan kwanza',
+					'The first banknotes issued in 1990 were overprints on earlier notes in denominations of 50 (report not confirmed), 500, 1000 and 5000 novos kwanzas (5000 novos kwanzas overprinted on 100 kwanzas). In 1991, the word novo was dropped from the issue of regular banknotes for 100, 500, 1000, 5000, 10,000, 50,000, 100,000 and 500,000 kwanzas.'
+				)
+			)
+		]
+	},
+	{
+		id: 'AOR',
+		excerpts: [
+			en(
+				wiki(
+					'Angolan kwanza',
+					'In 1995, the kwanza reajustado (plural kwanzas reajustados) replaced the previous kwanza at a rate of 1,000 to 1. It had the ISO 4217 code AOR. The inflation continued and no coins were issued.'
+				)
+			),
+			en(
+				wiki(
+					'Angolan kwanza',
+					'Despite the exchange rate, such was the low value of the old kwanza that the smallest denomination of banknote issued was 1000 kwanzas reajustados.'
+				)
+			),
+			en(
+				wiki(
+					'Angolan kwanza',
+					'In 1999, a second currency was introduced simply called the kwanza. It replaced the kwanza reajustado at a rate of 1,000,000 to 1.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BAD',
+		excerpts: [
+			en(
+				wiki(
+					'Bosnia and Herzegovina dinar',
+					'The Republic of Bosnia and Herzegovina declared independence from SFR Yugoslavia in March 1992. The first Bosnian dinar was issued in July 1992, replacing the 1990 version of the Yugoslav dinar at the rate of 1 Bosnia dinar = 10 Yugoslav. Consequently, the Bosnian dinar was at par with the 1992 version of the Yugoslav dinar when it was introduced.'
+				)
+			),
+			en(
+				wiki(
+					'Bosnia and Herzegovina dinar',
+					'The first issues were overprinted on Yugoslav banknotes. In November 1992, 10 dinar banknotes were overprinted with denominations of 100,000 dinars.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BAN',
+		excerpts: [
+			en(
+				wiki(
+					'Bosnia and Herzegovina dinar',
+					'After suffering from high inflation, a second dinar was introduced in August 1994, replacing the first at a rate of 1 "new" dinar = 10,000 "old" dinara. Both these dinars were restricted in their circulation to the areas under Bosniak control. The Croat areas used the Croatian dinar and kuna, whilst the Serb areas used the Republika Srpska dinar.'
+				)
+			),
+			en(
+				wiki(
+					'Bosnia and Herzegovina dinar',
+					'The convertible mark replaced the dinar in 1998. As the name indicated, the mark was convertible into the Deutsche Mark until the latter was replaced by the euro in 2002.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-CNG',
+		excerpts: [
+			en(
+				wiki(
+					'History of Chinese currency',
+					'In response to hyperinflation, the Nationalist government issued the gold yuan in August 1948. The Gold Yuan Certificate replaced the fabi at the rate of 1 gold yuan = 3 million yuan fabi = US$0.25. The gold yuan was nominally set at 222.17 milligrams (1⁄140 ozt) of gold. Despite the implication of "gold" yuan, the currency was not backed by gold.'
+				)
+			),
+			en(
+				wiki(
+					'Gold yuan',
+					"After the failure of the issuance of the Golden Yuan, the government of the Republic of China immediately issued the silver yuan, but it was soon rejected in circulation, and the Chinese golden yuan was recalled by Central People's Government with the RMB; the People's Government announced from June 1949 to stop the circulation of the golden yuan, and its replacement for the modern-day yuan at a rate of 100,000 yuan to 1 yuan."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DZF',
+		excerpts: [
+			en(
+				wiki(
+					'Algerian franc',
+					'The franc replaced the budju when France conquer the country. It was equivalent to the French franc and was revalued in 1960 at a rate of 100 old francs = 1 new franc to maintain the equivalence.  Thus, 1 old franc = 1 new centime, and prices popularly quoted in centimes are equivalent to old francs. The new franc was replaced at par by the dinar in 1964 following Algerian independence in 1962.'
+				)
+			),
+			en(
+				wiki(
+					'Algerian franc',
+					'The notes were overprinted with denominations of 5, 10, 50 and 100 new francs in 1960. The Bank of Algeria resumed note production with the introduction of the new franc and produced a final series of notes for 5, 10, 50 and 100 new francs until 1961.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-RUE',
+		excerpts: [
+			en(
+				wiki(
+					'Russian ruble',
+					"In 1704, Peter the Great finally reformed the old Russian monetary system, minting a silver ruble coin of weight 28.1 g (0.90 ozt) and 72% fineness; hence 20.22 g fine silver. The decision to subdivide it primarily into 100 copper kopecks, rather than 200 Moscow denga, made the Russian ruble the world's first decimal currency."
+				)
+			),
+			en(
+				wiki(
+					'Russian ruble',
+					'On 17 December 1885, a new standard was adopted which did not change the silver ruble but reduced the gold content to 1.161 grams, pegging the gold ruble to the French franc at a rate of 1 ruble = 4 francs. This rate was revised in 1897 to 1 ruble = 22⁄3 francs (17.424 dolya or 0.77424 g fine gold). This ruble was worth about US$0.5145 in 1914.'
+				)
+			),
+			en(
+				wiki(
+					'Russian ruble',
+					'With the outbreak of World War I, the gold standard peg was dropped and the ruble fell in value, suffering from hyperinflation in the early 1920s. With the founding of the Soviet Union in 1922, the Russian ruble was replaced by the Soviet ruble.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SVP',
+		excerpts: [
+			en(
+				wiki(
+					'South Vietnamese đồng',
+					'In 1955, an independent issue of đồng banknotes was produced by the National Bank of Vietnam.'
+				)
+			),
+			en(
+				wiki(
+					'South Vietnamese đồng',
+					'In 1960, 1 đồng were added, followed by 10 đồng in 1964, 5 đồng in 1966 and 20 đồng in 1968. 50 đồng were minted dated 1975 but they were never shipped to Vietnam due to the fall of the South Vietnamese government.'
+				)
+			),
+			en(
+				wiki(
+					'South Vietnamese đồng',
+					'Following the defeat of South Vietnam by North Vietnamese forces, the first đồng was replaced by a new currency, known as the "liberation đồng", at a rate of 1 liberation đồng = 500 first đồng on September 22, 1975.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XFL',
+		excerpts: [
+			en(
+				book(
+					'shaw-1895',
+					37,
+					'The monetary history of Europe begins in the thirteenth century, and in the Italian peninsula. Its starting-point is the era of the reintroduction of gold into the coinages of the Western nations, and is definitely marked for us by the minting of the gold florin of Florence in 1252.'
+				)
+			),
+			en(
+				book(
+					'shaw-1895',
+					353,
+					'the lira came to be looked on as a fractional part of the gold piece or florin. This usage grew up in Florence from the beginning of the twelfth century, and so continued till the days of Cosimo I., who in 1534 coined the first lira, i.e. an actual silver coin. This imaginary lira of mediaeval Florence was itself divided, like the florin, into soldi and denari, similar aliquot parts.'
+				)
+			),
+			en(
+				wiki(
+					'Tuscan lira',
+					'In 1803 the Tuscan lira was equivalent to 0.84 French francs, 0.84 Italian lira, or 3.78 grams of fine silver. In 1826 it was replaced by the Tuscan fiorino worth 100 quattrini or 1+2⁄3 lira.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-YUF',
+		excerpts: [
+			en(
+				wiki(
+					'Yugoslav dinar',
+					'In 1945, as Yugoslavia began to be reconstituted, the Yugoslav dinar replaced the Serbian dinar, Independent State of Croatia kuna and other occupation currencies, with the rates of exchange being 1 Yugoslav dinar for 20 Serbian dinara or 40 kuna.'
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar',
+					'The dinar was initially pegged to the US dollar at a rate of 50 dinara to the dollar. By 1955, the peg had been depreciated to 300 dinars to the dollar, but this was only applicable to a limited number of transactions.'
+				)
+			)
+		]
+	},
+	{
+		id: 'YUD',
+		excerpts: [
+			en(
+				wiki(
+					'Yugoslav dinar',
+					'On 1 January 1966, the first of several revaluations took place, at a ratio of 100 to 1.'
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar',
+					'The revalued currency was initially pegged to the US dollar at a rate of 12.50 dinara to the dollar. In late 1971, this was revised to 17 dinara to the dollar.'
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar',
+					'Under this system, the exchange rate reached about 29 dinara to the dollar in 1981, 127 dinara to the dollar by 1984, and 457 dinara to the dollar by 1987.'
+				)
+			)
+		]
+	},
+	{
+		id: 'YUN',
+		excerpts: [
+			en(
+				wiki(
+					'Yugoslav dinar',
+					'The second revaluation took place on 1 January 1990, at a ratio of 10,000 to 1. During this period, the constituent republics began to leave the Socialist Federal Republic of Yugoslavia.'
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar',
+					'This was the last dinar that bore the coat of arms and the name of the "Socialist Federal Republic of Yugoslavia" in multiple languages.'
+				)
+			)
+		]
+	},
+	{
+		id: 'YUR',
+		excerpts: [
+			en(
+				wiki(
+					'Yugoslav dinar in Serbia and Montenegro',
+					"In the Federal Republic of Yugoslavia, which consisted of the former Yugoslav republics of Serbia and Montenegro, a revaluation took place on 1 July 1992, at a ratio of 10 to 1. Hyperinflation in the country began during this currency's period of circulation."
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar in Serbia and Montenegro',
+					'Coins were issued for this currency in 1992 in denominations of 1, 2, 5, 10 and 50 dinara.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-YUG',
+		excerpts: [
+			en(
+				wiki(
+					'Yugoslav dinar in Serbia and Montenegro',
+					'Yugoslavia re-denominated the dinar for the fifth time on 1 January 1994, at a ratio of 1 billion (109) to 1.'
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar in Serbia and Montenegro',
+					'The 1994 dinar (ISO 4217 code: YUG) was the shortest-lived out of all incarnations of Yugoslav currency, as hyperinflation continued to intensify, and only one coin (1 dinar) was issued for it.'
+				)
+			)
+		]
+	},
+	{
+		id: 'YUM',
+		excerpts: [
+			en(
+				wiki(
+					'Yugoslav dinar in Serbia and Montenegro',
+					'On 24 January 1994, the novi dinar (nominative plural: novi dinari, Cyrillic script: нови динар, нови динари; genitive plural: novih dinara, Cyrillic: нових динара; novi means new) was introduced. This was not merely a revaluation of the dinar. Instead, the novi dinar was pegged at par to the Deutsche Mark.'
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar in Serbia and Montenegro',
+					'In 2003, after the creation of Serbia and Montenegro, the dinar, by then only used in Serbia, was replaced by the Serbian dinar.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-BCF',
+		excerpts: [
+			en(
+				wiki(
+					'Congolese franc',
+					"Currency denominated in centimes and francs (called frank in Dutch) was first introduced in 1887 for use in the Congo Free State (1885–1908). After the Free State's annexation by Belgium, the currency continued in the Belgian Congo. The francs were equal in value to the Belgian franc. From 1916, the Congolese franc also circulated in Ruanda-Urundi (present day Rwanda and Burundi) and, from 1952, the currency was issued jointly in the names of the Belgian Congo and Ruanda-Urundi."
+				)
+			),
+			en(
+				wiki(
+					'Congolese franc',
+					'A decree in 1911 authorised the private Bank of the Belgian Congo (Banque du Congo Belge, BCB) to issue banknotes for the Belgian Congo payable to the bearer. They could be converted into the gold or silver currency of the Latin Union or into foreign currencies at the prevailing gold exchange rate. Convertibility was suspended during World War I and was only restored in 1927. Although the Congolese franc had appreciated during the conflict, it was restored to parity with the Belgian franc in 1919.'
+				)
+			),
+			en(
+				wiki(
+					'Congolese franc',
+					"The franc remained Congo's currency after independence in 1960. Afterwards, its value relative to the Belgian franc fell. In 1967, when the zaire was introduced, at a rate of 1 zaïre = 1,000 francs."
+				)
+			)
+		]
+	},
+	{
+		id: 'MNT',
+		excerpts: [
+			en(
+				wiki(
+					'Mongolian tögrög',
+					'The tögrög was introduced on December 9, 1925, at a value equal to one Soviet ruble, where one ruble or tögrög was equal to 18 grams (0.58 ozt) of silver. It replaced the Mongolian dollar and other currencies and became the sole legal currency on April 1, 1928.'
+				)
+			),
+			en(
+				wiki(
+					'Mongolian tögrög',
+					'In 2010, the tögrög  rose 15% against the US dollar, due to the growth of the mining industry in Mongolia. However, its exchange rate eroded by 24% from early 2013 to June 2014 due to falling foreign investment and mining revenue.'
+				)
+			)
+		]
+	},
+	{
+		id: 'PYG',
+		excerpts: [
+			en(
+				wiki(
+					'Paraguayan guaraní',
+					'The law creating the guaraní was passed on 5 October 1943, and replaced the peso fuerte at a rate of ₲1 = 100 pesos fuertes. Guaraníes were first issued in 1944. Between 1960 and 1985, the guaraní was pegged to the United States dollar at ₲126 = US$1.'
+				)
+			),
+			en(
+				wiki(
+					'Paraguayan guaraní',
+					'In 2011, plans were released under which the Paraguayan guaraní would be revalued as the Nuevo guaraní ("New guaraní") (PYN) at the rate of 1,000:1.'
+				)
+			),
+			en(
+				wiki(
+					'Paraguayan guaraní',
+					'However, due to possible confusion and problems with the projects, it is currently suspended.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BAM',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-bam',
+					'The convertible mark was established by the 1995 Dayton Agreement. It replaced the Bosnia and Herzegovina dinar, Croatian kuna and Yugoslav novi dinar as the single currency of Bosnia and Herzegovina in 1998. Mark refers to the Deutsche Mark, the currency to which it was pegged at par.'
+				)
+			),
+			en(doc('enwiki-bam', 'Banknotes of 50 fenings circulated from 1998 to 2003.'))
+		]
+	},
+	{
+		id: 'BWP',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-botswana-pula',
+					'The pula was introduced on 23 August 1976, subsequently known as "Pula Day", replacing the rand at par. One hundred days after the pula was introduced, the rand ceased to be legal tender in Botswana.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-botswana-pula',
+					"At its introduction, the pula was pegged to the US dollar. In January 1979, the pula was changed to a floating, unpegged currency. Since June 1980, it has been pegged to a basket of currencies that reflects the country's trading patterns, comprising the South African rand and the International Monetary Fund's special drawing rights."
+				)
+			)
+		]
 	}
 ];
 

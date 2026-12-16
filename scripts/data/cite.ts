@@ -882,6 +882,19 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20260422190505id_/https://ca.wikipedia.org/wiki/Moneda_catalana',
 		html: true
 	},
+	'enwiki-bam': {
+		citation:
+			'Wikipedia, “Bosnia and Herzegovina convertible mark” (Internet Archive copy, 2026-12-10)',
+		url: 'https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina_convertible_mark',
+		text: 'https://web.archive.org/web/20261210090819id_/https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina_convertible_mark',
+		html: true
+	},
+	'enwiki-botswana-pula': {
+		citation: 'Wikipedia, “Botswana pula” (Internet Archive copy, 2026-11-02)',
+		url: 'https://en.wikipedia.org/wiki/Botswana_pula',
+		text: 'https://web.archive.org/web/20261102160444id_/https://en.wikipedia.org/wiki/Botswana_pula',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
@@ -1060,7 +1073,8 @@ export const BOOKS = {
 	'shaw-1895': {
 		citation: 'Shaw, W. A. (1895). The history of currency, 1252 to 1894. Wilsons & Milne',
 		url: 'https://archive.org/details/cu31924032520243',
-		file: '.cache/books/shaw-1895.pdf'
+		file: '.cache/books/shaw-1895.pdf',
+		fixes: [['the  ItaHan  peninsula', 'the  Italian  peninsula']]
 	},
 	'cannan-1919-intro': {
 		citation:
