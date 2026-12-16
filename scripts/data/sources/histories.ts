@@ -1722,10 +1722,10 @@ export const HISTORIES: History[] = [
 		id: 'X-CNT',
 		excerpts: [
 			en(
-				doc(
-					'enwiki-tael-2022',
-					"The local tael took precedence over any central measure. Thus, the Canton tael weighed 37.5 grams (1.21 ozt), the Convention or Shanghai tael was 33.9 grams (1.09 ozt), and the Haiguan (海關; hǎiguān; 'customs') tael 37.8 grams (1.22 ozt). The conversion rates between various common taels were well known."
-				)
+				book('morse-1908', 152, [
+					'The proper name for the Shanghai tael is "Convention Currency," referring to the convention, or understanding, by which 98 taels on the scale settle a liability of 100 taels in money of account.',
+					'taels of Shanghai convention currency, then the latter will contain 525 grains of pure silver of Kuping standard.'
+				])
 			),
 			zh(
 				doc(
