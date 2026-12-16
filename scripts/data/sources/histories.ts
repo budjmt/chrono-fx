@@ -6105,6 +6105,20 @@ export const HISTORIES: History[] = [
 					'it was not until the beginning of the Autumn of 1923, that the Tchervonetz began to be used for the calculation of wages.',
 					'The relation of the Tchervonetz to the pound and dollar began indeed to acquire real significance ; and thanks to this relation the bank notes began actually to represent gold, and prices expressed in Tchervontzi, to assume the character of gold prices.'
 				])
+			),
+			en(
+				book(
+					'arnold-1937',
+					148,
+					'The notes were to be issued in units of 1, 2, 3, 5, 10, 25, and 50 chervontzy, one chervonetz being equal to ten rubles of the former Russian coinage'
+				)
+			),
+			en(
+				book(
+					'arnold-1937',
+					199,
+					'If it be also remembered that the chervonetz, the relatively stable currency on which so much was staked, had already depreciated considerably and was showing unmistakable signs of further weakness, it becomes patent that the monetary outlook of the Soviet Union by the end of 1923 was dark indeed.'
+				)
 			)
 		]
 	},
