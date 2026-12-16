@@ -201,7 +201,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
     `X-XCD`, yearly rates in gold from Schwab 1901, with monthly data and prices still open),
     Continental currency (R-093; added the same day as `X-USC`, by Pennsylvania's scale of
     depreciation, 1775–1781), the assignat (R-094), occupation money of 1932–45 (R-095) and Russia's
-    money of 1917–24 (R-096).
+    money of 1917–24 (R-096; Soviet Russia's roubles and the chervonets added 2026-12-16, with prices 1913–23 and
+    months from 1918 in R-098; Ukraine and the White governments still open).
   - **The cause of Brazil's 1.19** is unknown (the IMF converted at about 2,311 cruzeiros reais to the real, not 2,750); worth
     reporting to the IMF and the World Bank. Brazil's central bank is now the source for 1960–94.
 - **Prices before 1945 that don't join ours.** The League's 1942/44 yearbook (table 95, pp. 196–199) has cost-of-living

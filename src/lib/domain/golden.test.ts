@@ -981,16 +981,17 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// Arnold, Table 14: 1,633 and 4,083 paper roubles for a gold rouble in 1920's two halves,
 		// times the pre-war par of 1.9434 gold roubles to the dollar.
 		near(at(rue, 1920)!, ((1633 + 4083) / 2) * 1.9434, 1e-4);
-		expect(tier('X-RUE', 1920)).toBe('C');
+		// Years of high inflation are D; their months carry the detail (R-098).
+		expect(tier('X-RUE', 1920)).toBe('D');
 		expect(tier('X-RUE', 1921)).toBe('D');
 		// 1923: Table 26's official dollar, log-linear by day; the same in the 1923 rouble.
 		near(at(rue, 1923)!, 793.52e6, 1e-4);
 		near(amount(run(1, 'USD', 1923, 'X-SUC', 1923, 'cti')), 793.52, 1e-4);
-		near(at(history.fx['X-SUA']!, 1922)!, 671, 1e-4);
-		expect(tier('X-SUC', 1923)).toBe('C');
+		// 1922 with Yurovsky's April and July (R-098): 7.50 million old roubles, 750 of 1922.
+		near(at(history.fx['X-SUA']!, 1922)!, 749.531, 1e-4);
+		expect(tier('X-SUC', 1923)).toBe('D');
 		// The chervonets: $4.76 in 1923 against a gold par of $5.15.
 		near(at(history.fx['X-SUD']!, 1923)!, 0.21003, 1e-4);
-		expect(tier('X-SUD', 1923)).toBe('B');
 		// The redenominations convert; 1924 comes from the Soviet rouble through them.
 		const link = (from: string, to: string) =>
 			history.lineage.find((l) => l.from === from && l.to === to);

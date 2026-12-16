@@ -1,5 +1,11 @@
 # R-098: handoff
 
+**Integrated 2026-12-16** as proposed, with the user's agreement to all three. 1922's rate came to 7.50
+million, not 7.37: the report's figure, like R-096's 6.71, valued 1 December 1922 and 1 January 1923 at the gold
+rouble's official price (11.0 and 17.4 million) times the gold par; the code takes Table 26's official dollar
+(23 and 32.25 million), as 1923's rate does. April and July alone move 6.83 million to 7.50 (derived). The 1922 rouble has monthly rates only for 1922: the lineage
+replaces it with the 1923 rouble on 1 January 1923.
+
 ## Proposed
 
 1. **Yearly prices for Russia, 1913–1924**, from one index on 1913 = 1: 1913 = 1; 1914 and 1915 Table 9's yearly

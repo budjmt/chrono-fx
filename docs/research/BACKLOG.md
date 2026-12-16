@@ -135,7 +135,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       | Claude Code |                                              |
 | [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       | Claude Code |                                              |
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
-| [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | blocked    | Claude Code |                                              |
+| [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 
 Next free ID: **R-099**.
 
@@ -1263,7 +1263,12 @@ to 6,600 in January 1924. The app makes monthly rates only inside an economy's h
   3. Whether the yearly index can then fill `cpi.RU` for 1918–1924, and how it joins the Soviet index from 1924.
 - **Acceptance:** S1–S5; a proposed `HYPERINFLATIONS` entry for `RU` (prices and rates by month, with tiers),
   checked against R-096's yearly rates.
-- **Researched 2026-12-16 by Claude Code; blocked on the user's decisions** (a yearly Russian index for
+- **Done 2026-12-16** (Claude Code; the user accepted the three recommendations): a yearly Russian price
+  index for 1913–1923, a run of its own; an episode for `RU` from 1918 with monthly prices and, from 1922,
+  monthly rates for `X-RUE`, `X-SUA` (1922 only), `X-SUC` and `X-SUD`; 1922's rate revised to 7.50 million
+  paper roubles to the dollar. Still open, as new questions: an index for 1911–12 to join 1910, and monthly
+  rates for 1918–21.
+- **Researched 2026-12-16 by Claude Code** (decisions put to the user: a yearly Russian index for
   1913–1924 unjoined to 1910; the episode's span; Yurovsky's coin for April and July 1922). Arnold's Tables 19 and
   27 give the Labour Statistics index on the first of every month from 1921 to March 1924, so with Table 15 one
   index (1913 = 1) runs month by month from January 1918. Rates by month only from December 1922.

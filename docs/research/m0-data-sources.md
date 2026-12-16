@@ -1723,6 +1723,33 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   between the gold-coin points and stops them joining); 1071–1160; 1228–1235. Hellenistic and Ptolemaic prices
   (Delos, Reger; Ptolemaic papyri, von Reden) were not found in an open source this pass.
 
+### Soviet Russia's prices and rates by month, 1913–1924 (2026-12-16, R-096, R-098)
+
+Russia (`RU`) had no prices between Clio Infra's run (1853–1910) and 1989, so the roubles of 1918–1924 had yearly
+rates and nothing to convert them through time. Added in `scripts/data/sources/soviet.ts` (the user accepted the
+recommendations: a run of its own; an episode from 1918; 1922's rate revised).
+
+- **Source:** Arnold, _Banks, Credit, and Money in Soviet Russia_ (Columbia University Press, 1937; figures cited as
+  facts), read from the page images: Table 9 (p. 49, retail prices, 1913 = 1, yearly for 1914–15, then quarterly
+  and monthly to December 1917); Tables 15, 19 and 27 (pp. 91, 128–129, 186–187: the All-Union index of the
+  Department of Labour Statistics on the first of every month, January 1918 – March 1924); Table 26 (pp. 182–183,
+  the official dollar and chervonets in paper roubles on the first of each month, December 1922 – March 1924).
+  Yurovsky (1925), pp. 82–83: the gold ten-rouble coin's purchasing power in Moscow in January, April, July,
+  October and December 1922. Transcriptions in `docs/research/investigations/R-096-russia-1917-1924/data/` and
+  `R-098-russia-months/data/`.
+- **Yearly prices (derived):** 1913 = 100; each year the mean of its figures, log-linear by day. 1914–15 C (Table
+  9's yearly figures), 1916–17 D (few figures; the retail index joined to the Labour index in January 1918 without
+  an overlap), 1918–23 C. A run of its own: no index has been found for 1911–12, so breaks at 1913 and 1989.
+- **Months:** an episode for `RU`, 1918–1924 (`HYPERINFLATIONS`). Prices: each month's mean of the Labour index,
+  January 1918 – February 1924, C. Rates: the paper rouble (`X-RUE`) and the roubles of 1922 (`X-SUA`) and 1923
+  (`X-SUC`) from Table 26's official dollar, December 1922 – February 1924, C; January–November 1922 between the
+  gold rouble's paper price (the Labour index times the coin's purchasing power over 10, Yurovsky, for January,
+  April and July; Gosplan's indices for August–October) times the dollar's gold par of 1.9434, D; the chervonets
+  (`X-SUD`) as Table 26's dollar over its chervonets, B. No monthly rates for 1918–21 (Table 14 is by half-year).
+- **1922's yearly rate:** 7.50 million paper roubles to the dollar (was 6.71 million), 750 in the rouble of 1922, D:
+  April and July added, and December valued at Table 26's official dollar rather than the gold rouble's official
+  price times the par, as 1923 is.
+
 ### Continental currency, 1775–1781 (2026-12-15, R-093)
 
 The catalog had no money of the Continental Congress. Added `X-USC`, "Continental currency" (the user's code),

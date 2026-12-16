@@ -634,6 +634,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/in.ernet.dli.2015.228655',
 		text: 'https://archive.org/download/in.ernet.dli.2015.228655/2015.228655.Currency-Problem_djvu.txt'
 	},
+	// R-098: the gold coin's purchasing power in 1922.
+	'yurovsky-1925-gold': {
+		citation:
+			'Yurovsky, L. N. (1925). Currency Problems and Policy of the Soviet Union. London: Leonard Parsons, pp. 82–83',
+		url: 'https://archive.org/details/in.ernet.dli.2015.228655',
+		text: 'https://archive.org/download/in.ernet.dli.2015.228655/2015.228655.Currency-Problem_djvu.txt'
+	},
 	// The same books, at the pages the histories quote (R-079).
 	'harris-1930-assignat': {
 		citation:

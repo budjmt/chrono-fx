@@ -157,7 +157,7 @@ import { polandOfficialFx } from './sources/poland.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
-import { SOVIET_FX } from './sources/soviet.js';
+import { RU_PRICES, SOVIET_FX } from './sources/soviet.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
 import { CPI_BREAKS, CPI_JOINS, EXPAT, YEARBOOK_CPI } from './sources/un-yearbooks.js';
 import { imfPars } from './sources/imf-par.js';
@@ -2406,6 +2406,12 @@ async function main() {
 					note: riceNote(filled)
 				});
 			splits.push(1857);
+		}
+		// Russia 1913–1923: Arnold's retail and Labour Statistics indices, a run of its own (R-098).
+		if (e === 'RU') {
+			for (const { year, value, tier, note } of RU_PRICES)
+				base.set(year, { value, source: 'arnold-1937', tier, note });
+			splits.push(1989);
 		}
 		// Older runs of Clio's rates, newest first so that each break lands on the run after it.
 		for (const run of CLIO_PRICE_RUNS.filter((r) => r.economy === e).sort(

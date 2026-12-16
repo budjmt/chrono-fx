@@ -55,6 +55,20 @@ describe('golden: months', () => {
 		expect(run(1, 'X-DEP@1923-09', 'X-DEP@1923-10')).toMatchObject({ tier: 'D' });
 	});
 
+	it('Soviet Russia 1918–24 (Arnold 1937; R-098, 2026-12-16)', () => {
+		// The Labour index, 1913 = 1, on the first of the month; each month's mean is log-linear
+		// between two of them: about (b − a) / ln(b / a), summed by day.
+		const mean = (a: number, b: number) => (b - a) / Math.log(b / a);
+		near(rise('X-RUE', '1918-01', '1918-02'), mean(26.9, 33) / mean(20.8, 26.9), 1e-3);
+		// 1923: 21,242,000 on 1 January, 39,260,000 on 1 April, 54,741,000 on 1 May.
+		near(rise('X-SUC', '1923-01', '1923-04'), mean(39.26, 54.741) / mean(21.242, 27.7), 0.005);
+		// July 1923: the dollar's official price on 1 July and 1 August, 163 and 243 million paper
+		// roubles; in the rouble of 1923 (a million old) the same figures.
+		near(amount(run(mean(163, 243), 'X-SUC@1923-07', 'USD@1923', 'cti')), 1, 0.02);
+		// 1922's early months come from points in gold: D.
+		expect(run(1, 'X-SUA@1922-04', 'USD@1922', 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('Austria 1921–24 (Hubmann, Jobst and Maier; Federal Reserve Bulletin; R-029, 2026-12-10)', () => {
 		// Retail prices, July 1914 = 1: 6,458 in August 1922, 12,308 in September.
 		const p = run(100, 'X-ATK@1922-08', 'X-ATK@1922-09');
