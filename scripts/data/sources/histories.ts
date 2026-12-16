@@ -5903,6 +5903,20 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'X-PRP',
+		excerpts: [
+			es(
+				doc('eswiki-peso-pr', [
+					'El peso o peso puertorriqueño fue una moneda usada en Puerto Rico entre los años 1812 y 1917.',
+					'Inicialmente estaba dividido en ocho reales que equivalían a ocho reales españoles. Entre 1812 y 1819, el peso fue emitido en forma de billete. Hasta los años 1880 no hubo más emisiones de moneda para su uso específico en Puerto Rico. Para esa época el peso fue dividido en cien centavos los cuales eran equivalentes a cinco pesetas españolas. El peso fue reemplazado por el dólar de Estados Unidos a raíz de la invasión estadounidense del 25 de julio de 1898.',
+					'En 1884, una serie de diferentes monedas fueron marcadas con una flor de lis para su circulación en Puerto Rico. Los reales españoles de 2, 4 y 8, los 5 y 10 céntimos, los 20, 25 y 50 centavos estadounidenses y los dólares fueron todos marcados hasta que fueron canjeados en 1894. En 1895 las monedas de veinte centavos de plata y de un peso fueron introducidos, seguidos en 1896 por las monedas de plata con valor de 5, 10 y 40 centavos',
+					'El Tesoro Nacional emitió billetes de ocho reales en 1812 y 1813, seguido de billetes de tres y cinco pesos entre 1814 y 1819.',
+					'En 1889, el Banco Español de Puerto Rico emitió billetes con denominaciones de 5, 10, 20, 50, 100 y 200 pesos. El Ministerio de Ultramar emitió papel moneda con el valor de 1 peso. Los primeros billetes emitidos bajo la dominación estadounidense los hizo el Banco Español con valor de cinco pesos y estampados con las palabras ¨Moneda americana¨. La segunda emisión incluía pesos y dólares.'
+				])
+			)
+		]
 	}
 ];
 
