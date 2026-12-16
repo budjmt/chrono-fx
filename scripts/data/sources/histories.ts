@@ -797,6 +797,11 @@ export const HISTORIES: History[] = [
 			),
 			en(
 				RIKSDALER(
+					'The cumbersome size and weight of plate money eventually prompted Sweden to become the first country in Europe to issue banknotes. These were issued by Stockholms Banco in 1661. The notes lost much of their value due to overproduction but succeeded in alleviating the immediate problem. They were issued until 1667.'
+				)
+			),
+			en(
+				RIKSDALER(
 					'In 1681, the silver daler was debased, so that one riksdaler became equal to two silver dalers. A further debasement in 1712 resulted in one riksdaler equalling three silver daler.'
 				)
 			)
@@ -1068,6 +1073,12 @@ export const HISTORIES: History[] = [
 					'It seems that Cyrus initially adopted the Lydian coinage as such, and continued to strike Lydia\'s lion-and-bull Croeseid coinage. The stater coins had a weight of 10.7 grams, a standard initially created by Croesus, which was then adopted by the Persians and became commonly known as the "Persic standard".',
 					'Under Darius I, the minting of Croeseids in Sardis was progressively replaced by the minting of Darics and Sigloi.'
 				])
+			),
+			en(
+				wiki(
+					'Electrum',
+					'The earliest known electrum coins, Lydian coins and East Greek coins found under the Temple of Artemis at Ephesus, are currently dated to the first half of the 7th century BC (c.650 BC).'
+				)
 			)
 		]
 	},
@@ -1824,6 +1835,12 @@ export const HISTORIES: History[] = [
 				doc(
 					'enwiki-pfennig',
 					'The pfennigs of the Schinderling period, the black pfennigs, were minted from 1457 mainly in southern Germany, especially in Austria and Bavaria, with almost no silver. The so-called Böse Halser ("Evil Halser") of this time essentially consisted of a copper-tin alloy. The period of the so-called Schinderling ended with the phasing out of the 5-lot pfennigs in 1460. The black pfennigs undermined confidence in Austria\'s silver currency for a long time.'
+				)
+			),
+			en(
+				wiki(
+					'Guilder',
+					'In 1753, Austria-Hungary and Bavaria agreed to the Conventions monetary standard which resulted into two differently valued gulden: the Austro-Hungarian florin of the Austrian Empire from 1754 to 1892, and the South German gulden of the Southern German states from 1754, until German unification in 1871.'
 				)
 			)
 		]
@@ -4856,6 +4873,12 @@ export const HISTORIES: History[] = [
 					'Penny (English coin)',
 					'From the time of King Offa, the penny was the only denomination of coin minted in England for 500 years, until the attempted gold coinage issue of King Henry III in 1257 and a few halfpennies and farthings in 1222, the introduction of the groat by King Edward I in 1279, under whom the halfpenny and farthing were also reintroduced, and the later issues of King Edward III.'
 				)
+			),
+			en(
+				wiki(
+					'History of the English penny (c. 600 – 1066)',
+					'It appears likely that production started at roughly the same time at London, Canterbury and East Anglia, perhaps c. 765–70, and the bulk of the coinage – including the portrait coinage – was probably produced in the 770s and 80s.'
+				)
 			)
 		]
 	},
@@ -5765,6 +5788,18 @@ export const HISTORIES: History[] = [
 					'Polish złoty',
 					'The first form of tangible currency in Poland was the denarius (denar), which began circulating in the 10th century. During this period, Polish coinage had a single face value and was minted from bullion (primarily silver, but also compounded with copper and other precious metals). The standard unit of mass used at the time was the grzywna rather than the pound, with one grzywna being equivalent to 240 denars. From the 1300s to the mid-16th century, the Prague groschen (or groat) dominated the market and its high supply reduced the demand for a national currency across Central Europe. Certain cities and autonomous regions of the Polish Kingdom held the privilege of minting their own currency, for instance the shilling (szeląg) in the Duchy of Prussia, which Poland co-adopted in 1526.'
 				)
+			),
+			en(
+				wiki(
+					'Polish złoty',
+					'On 19 November O.S. (1 December N.S.) 1815, the law regarding the monetary system of Congress Poland (in Russia) was passed, which pegged the złoty at 15 kopecks (0.15 Imperial roubles, or almost 2.7 g fine silver) and the groszy at 1⁄2 kopeck, and with silver 1, 2, 5 and 10 złotych coins issued from 1816 to 1855.'
+				)
+			),
+			en(
+				wiki(
+					'Polish złoty',
+					'As a consequence of the uprising, the rubel became the sole legal tender of Congress Poland from 1842, although coins marked as złoty in parallel with ruble were minted in Warsaw until 1865 and remained legal until 1890.'
+				)
 			)
 		]
 	},
@@ -5821,6 +5856,29 @@ export const HISTORIES: History[] = [
 				wiki(
 					'Bohemian and Moravian koruna',
 					'In 1940, zinc 10, 20 and 50 haléřů coins were introduced, followed by 1 koruna in 1941. The coins were minted until 1944.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-IEO',
+		excerpts: [
+			en(
+				wiki(
+					'Irish pound',
+					'In 1701, a proclamation stated one English shilling was equal to 1s. 1d. in Irish, making it possible for Irish copper coins to circulate with English silver coins.'
+				)
+			),
+			en(
+				wiki(
+					'Irish pound',
+					'In 1801, the Kingdom of Ireland became part of the United Kingdom, but the Irish pound continued to circulate until January 1826.'
+				)
+			),
+			en(
+				wiki(
+					'Irish pound',
+					'The last copper coins of the Irish pound were minted in 1823, and in 1826 the Irish pound was merged with the pound sterling.'
 				)
 			)
 		]
