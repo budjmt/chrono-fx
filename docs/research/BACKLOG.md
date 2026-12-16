@@ -1972,6 +1972,13 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   or a rate from the albus to the franc or the thaler. German Wikipedia's "Albus (Münze)", "Kölner Bankwesen",
   "Rur-Departement", "Linkes Rheinufer" and "Franzosenzeit" say nothing of it. Leads: Sabine Graumann, Französische
   Verwaltung am Niederrhein. Das Roerdepartement 1798–1814 (Essen 1990); Metz's 1990 book, Tables A3.
+  Predecessors (2026-12-16): the Portuguese real to the Brazilian (1747, 6,400 to 7,040 réis), the Spanish dollar to
+  the Mauritian (1820, par), the papiermark to the Lithuanian auksinas (1919, the ostmark at par) and the silver ruble
+  to the assignat (1769, par by the manifesto). Not linked: British Honduras's dollar replaced the silver Guatemalan
+  peso in 1894 ("with $4.866 = 1 pound", English Wikipedia, "Belize dollar"), but the app has no values for the peso
+  before 1921 to give a ratio; the New Hebrides used the French franc until its own notes of 1941, at no stated rate;
+  the Haitian gourde of 1813 replaced "the livre at a rate of G 1 = 8 livres and 5 sous", but Saint-Domingue's livre
+  is not in the catalogue. Continental currency is left to R-093.
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced

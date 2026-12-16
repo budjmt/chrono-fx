@@ -162,6 +162,16 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	['Brazilian real (old)', 'Until 1747 the Brazilian real was the same as the Portuguese real'],
+	[
+		'Brazilian real (old)',
+		'the value of the peça was raised by 10% in Brazil (but not in Portugal) to 7,040 réis'
+	],
+	['Mauritian dollar', 'The dollar unit in question was equivalent to the Spanish dollar'],
+	[
+		'Lithuanian auksinas',
+		'paper German ostmark banknotes that circulated in Lithuania in the aftermath of World War I'
+	],
 	[
 		'Cologne',
 		'In 1815, at the Congress of Vienna, Cologne was made part of the Kingdom of Prussia'
@@ -1977,6 +1987,30 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Denier (coin)', '2026-12-16'),
 		informational: true,
 		note: 'The Frankish denier, “first issued in the late seventh century”: “The appearance of the penny represents the end of gold coinage”. The ratio is the two coins’ metal in the app’s data for 675, about 16 deniers to the debased solidus (derived). Each converts by its own value, not through this link.'
+	}),
+	// R-024 (2026-12-16): predecessors found for four more currencies.
+	link('X-PTR', 'X-BRS', '1747', 6400 / 7040, 'B', {
+		...WIKI('Brazilian real (old)', '2026-12-16'),
+		informational: true,
+		note: '“Until 1747 the Brazilian real was the same as the Portuguese real”; then “the value of the peça was raised by 10% in Brazil (but not in Portugal) to 7,040 réis”: 6,400 Portuguese réis to 7,040 Brazilian (derived). Each converts by its own value, not through this link.'
+	}),
+	link('X-XSD', 'X-MUD', '1820', 1, 'B', {
+		...WIKI('Mauritian dollar', '2026-12-16'),
+		informational: true,
+		note: 'The coins struck for Mauritius in 1820 were fractions of a dollar that “was equivalent to the Spanish dollar”. Each converts by its own value, not through this link.'
+	}),
+	link('X-DEP', 'X-LTA', '1919', 1, 'C', {
+		...WIKI('Lithuanian auksinas', '2026-12-16'),
+		informational: true,
+		note: 'The auksinas was the name in Lithuania for the “paper German ostmark banknotes that circulated in Lithuania in the aftermath of World War I”; the ostmark stood at par with the mark (Tallinn’s banks bought both at 235 Estonian marks to the hundred). Each converts by its own value, not through this link.'
+	}),
+	link('X-RUE', 'X-RUA', '1769', 1, 'B', {
+		...OFFICIAL(
+			'X-RUE → X-RUA',
+			doc('ruwiki-assignat', 'ассигнации имеют хождение наравне с монетой')
+		),
+		informational: true,
+		note: 'The manifesto of 1769 issued the assignats to circulate “on a par with coin” and to be exchanged for it on demand; the assignat stayed at par with the silver ruble until 1785. Each converts by its own value, not through this link.'
 	}),
 	// R-024 (2026-12-16): regional successors for currencies that end with no named heir.
 	link('X-EGB', 'X-EGD', '-0322', 2.3407, 'D', {
