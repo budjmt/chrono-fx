@@ -976,6 +976,39 @@ export const FX_PEGS: {
 		cite: wiki('Bahamian pound', 'It was equivalent to the pound sterling')
 	},
 	{
+		id: 'X-MGC',
+		to: 'X-FRR',
+		ratio: 1 / 1.7,
+		years: [1946, 1948],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The CFA franc was worth 1.70 French francs from 26 December 1945 to 16 October 1948.',
+		cite: wiki(
+			'CFA franc',
+			'Exchange rate: 26 December 1945 to 16 October 1948 – F.CFA 1 = 1.70 French franc.'
+		)
+	},
+	{
+		id: 'X-MGC',
+		to: 'X-FRR',
+		ratio: 1 / 2,
+		years: [1949, 1959],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The CFA franc was worth 2 French francs from 17 October 1948 to the end of 1959.',
+		cite: wiki('CFA franc', '17 October 1948 to 31 December 1959 – F.CFA 1 = 2 French francs')
+	},
+	{
+		id: 'X-MGC',
+		to: 'FRF',
+		ratio: 50,
+		years: [1960, 1974],
+		tier: 'B',
+		note: 'Derived from a fixed rate. From 1 January 1960, 50 Madagascar–Comores CFA francs to the new French franc.',
+		cite: wiki(
+			'Comorian franc',
+			'The new exchange rate was 1 Madagascar-Comores CFA franc = 0.02 French francs (50 Madagascar-Comores CFA francs = 1 French franc).'
+		)
+	},
+	{
 		id: 'X-LTA',
 		to: 'X-DEP',
 		ratio: 1,

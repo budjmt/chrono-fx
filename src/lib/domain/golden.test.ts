@@ -2208,6 +2208,13 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XSN', 500, 'XAG', 500, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	// The peg is applied through the franc's dollar rate from the source covering each year (Fed, IMF,
+	// BIS, World Bank), not the franc's own chosen series, so within 1%.
+	it('pegs the Madagascar–Comores CFA franc to the French franc (R-024)', () => {
+		near(amount(run(50, 'X-MGC', 1965, 'FRF', 1965, 'cti')), 1, 0.01);
+		near(amount(run(1, 'X-MGC', 1955, 'X-FRR', 1955, 'cti')), 2, 0.02);
+	});
+
 	it('holds the Lithuanian auksinas at par with the papiermark (R-024)', () => {
 		near(amount(run(1, 'X-LTA', 1920, 'X-DEP', 1920, 'cti')), 1, 1e-6);
 	});

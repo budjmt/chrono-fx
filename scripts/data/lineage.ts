@@ -212,6 +212,10 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	['CFP franc', 'From F.CFP 1 = FF 2.40 (FF = French franc) in December 1945'],
 	['Mauritian dollar', 'It replaced the dollar at a rate of 2 rupees = 1 dollar.'],
 	[
+		'Comorian franc',
+		'Until 1994, the Comorian franc was pegged to the French franc at the rate of 50 Comorian francs to 1 French franc.'
+	],
+	[
 		'Belgian franc',
 		'From 1816 to 1832: the Dutch guilder of 9.613 g silver of the United Kingdom of the Netherlands.'
 	],

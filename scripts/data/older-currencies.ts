@@ -626,6 +626,21 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'BUK', date: '1952', ratio: 1, article: 'Burmese rupee' }]
 	},
 	{
+		id: 'X-MGC',
+		name: 'Madagascar–Comores CFA franc',
+		aliases: ['CFA franc', 'franc CFA', 'Madagascar', 'Comoros', 'Comores', 'Mayotte', 'XMCF'],
+		issuers: ['KM', 'MG', 'YT'],
+		region: 'africa',
+		// From 26 December 1945; the Comorian franc took over in 1975. Madagascar left on 1 July 1973.
+		years: [1945, 1974],
+		economy: 'KM',
+		cite: wiki(
+			'Comorian franc',
+			'On 26 December 1945, the Madagascar-Comores CFA franc was established and its value was fixed at 1.7 French francs.'
+		),
+		successors: [{ to: 'KMF', date: '1975', ratio: 1, article: 'Comorian franc' }]
+	},
+	{
 		id: 'X-LTA',
 		name: 'Lithuanian auksinas (ostmark)',
 		aliases: ['auksinas', 'auksinai', 'ostmark', 'skatikas', 'Lithuania', 'Ober Ost'],
