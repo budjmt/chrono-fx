@@ -1947,6 +1947,14 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   the Cologne albus to the Prussian thaler. Ratios from the app's metal values, derived. Metz (1991) gives the
   albus of account to 1781–1790 but names no successor; the cache has no source on Navarre's 1512 union or
   Cologne's money after 1794. The mandat and the Confederate dollar are left to R-094 and R-093.
+  Then, at the user's asking: Navarre's link is now to the Spanish dollar in 1524 at 1,088 pennies (C), from Charles
+  V's ordinances (Heiss 1869, in Spanish Wikipedia's "Tarja (moneda)": the Castilian real at 11 sueldos 4 dineros of
+  Navarre), agreeing with the Real Provisión of 30 March 1524 ("Moneda en Navarra": a libra of 120 cornados = 60
+  maravedís); Pamplona struck coin until 1837. Cologne's link is dated 1815 (English Wikipedia, "Cologne": French
+  1794–1815, then Prussian); the GESIS tables run to 1797. Not found: what money Cologne reckoned in under France,
+  or a rate from the albus to the franc or the thaler. German Wikipedia's "Albus (Münze)", "Kölner Bankwesen",
+  "Rur-Departement", "Linkes Rheinufer" and "Franzosenzeit" say nothing of it. Leads: Sabine Graumann, Französische
+  Verwaltung am Niederrhein. Das Roerdepartement 1798–1814 (Essen 1990); Metz's 1990 book, Tables A3.
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced

@@ -163,6 +163,14 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
 	[
+		'Cologne',
+		'In 1815, at the Congress of Vienna, Cologne was made part of the Kingdom of Prussia'
+	],
+	[
+		'Cologne',
+		'Prior to World War II, the city had undergone occupations by the French (1794–1815)'
+	],
+	[
 		'Ptolemaic coinage',
 		'The Ptolemaic dynasty introduced standard coinage to Egypt, where pre-existing native dynasties made only very limited use of coins.'
 	],
@@ -1996,15 +2004,22 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Baghdad fell to the Mongols in 1258, and the Abbasid caliphs were restored in Mamluk Cairo; the Mamluk dinar is the catalogue’s next currency for the region (the Mamluk dirham is not in it). A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the dirham’s silver (c. 875) with the Mamluk dinar’s gold, at the app’s gold–silver ratio of about 10.7 to 1 for 1258 (derived).'
 	}),
-	link('X-ESN', 'X-ESM', '1451', 2.9172, 'D', {
-		...WIKI('Castilian maravedí', '2026-12-16'),
+	link('X-ESN', 'X-XSD', '1524', 1088, 'C', {
+		...OFFICIAL(
+			'X-ESN → X-XSD',
+			doc('eswiki-tarja', [
+				'Carlos V dio varias Ordenanzas en 1524 acerca de la uniformidad del valor de las monedas',
+				'los reales de plata de Castilla por 11 sueldos y 4 dineros de Navarra',
+				'la libra de Navarra por 10 groses, cada gros por 2 sueldos, y cada sueldo por seis cornados'
+			])
+		),
 		informational: true,
-		note: 'The Navarrese penny’s series ends in 1451; the neighbouring Castilian maravedí is the catalogue’s nearest successor. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 1446 (derived).'
+		note: 'Navarre, conquered by Castile in 1512, kept its own money of account, which Charles V’s ordinances of 1524 tied to Castile’s: the silver real at 11 sueldos 4 dineros of Navarre (Heiss, 1869, as Spanish Wikipedia’s “Tarja” quotes him). At 12 dineros to the sueldo that is 136 pennies to the real, and 1,088 to the dollar of 8 reales (derived). The Real Provisión of 30 March 1524 agrees: a libra of 120 cornados (240 pennies) to 60 Castilian maravedís (Spanish Wikipedia, “Moneda en Navarra”). The app’s penny of 1446 held about 0.038 g of silver, the 1524 rate implies about 0.023 g: the coinage was debased between. Each converts by its own value, not through this link.'
 	}),
-	link('X-DEA', 'X-DET', '1777', 106.39, 'D', {
-		...WIKI('Prussian thaler', '2026-12-16'),
+	link('X-DEA', 'X-DET', '1815', 106.39, 'D', {
+		...WIKI('Cologne', '2026-12-16'),
 		informational: true,
-		note: 'The Cologne albus’s series ends in 1777, with Ebeling and Irsigler’s table; the Prussian thaler, later the Rhineland’s currency, is the catalogue’s nearest successor. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two units’ silver in the app’s data for 1777 (derived).'
+		note: 'Cologne reckoned in albus until the French took the city: Ebeling and Irsigler’s tables run to 1797, and the Reichstaler went from 80 albus in 1680 to 100 in 1700 (German Wikipedia, “Reichstaler”). Cologne was French from 1794 to 1815, and “In 1815, at the Congress of Vienna, Cologne was made part of the Kingdom of Prussia”, whose thaler is the albus’s regional successor. No source found gives a rate between the two, or says what money Cologne used under France. The ratio is the two units’ silver in the app’s data for 1777, the albus’s last (derived).'
 	}),
 	// R-097 (2026-12-16): Puerto Rico's peso into the dollar, by statute.
 	link('X-PRP', 'USD', '1900-04-12', 1 / 0.6, 'A', {

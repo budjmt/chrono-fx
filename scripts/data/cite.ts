@@ -517,6 +517,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://et.wikipedia.org/w/index.php?title=Eesti_mark&action=render',
 		html: true
 	},
+	'eswiki-tarja': {
+		citation: 'Wikipedia (Español), “Tarja (moneda)”',
+		url: 'https://es.wikipedia.org/wiki/Tarja_(moneda)',
+		text: 'https://es.wikipedia.org/w/index.php?title=Tarja_(moneda)&action=render',
+		html: true
+	},
 	'ruwiki-kopeika': {
 		citation: 'Wikipedia (Русский), “Копейка”',
 		url: 'https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BF%D0%B5%D0%B9%D0%BA%D0%B0',
