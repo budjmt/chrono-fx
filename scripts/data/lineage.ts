@@ -775,6 +775,14 @@ const CBN = {
  * (R-005). Each is checked against the document (LINEAGE_CITES, citations.ts).
  */
 export const LINEAGE_CITES: { label: string; cite: Citation }[] = [
+	// R-094: the mandats' withdrawal, for the display-only X-FRM → X-FRR link.
+	{
+		label: 'X-FRM → X-FRR (withdrawal)',
+		cite: doc(
+			'frwiki-assignat',
+			'Le 16 pluviôse an V (4 février 1797), le mandat territorial est retiré de la circulation.'
+		)
+	},
 	// R-050: the stavraton's value in hyperpyra.
 	{
 		label: 'X-XBH → X-XBT',
@@ -1760,6 +1768,23 @@ export const LINEAGE: LineageLink[] = [
 		...OFFICIAL('X-FRA → X-FRM', doc('harris-1930', 'of the Assignats at 30 to 1'), 227),
 		informational: true,
 		note: 'The law of 28 ventôse an IV (18 March 1796) had assignats exchanged for mandats territoriaux at 30 to 1. The market priced them further apart: in the first five days of Germinal, 100 livres in assignats were worth 7 s 9 d in coin and 100 in mandats 34 l 9 s, about 89 to 1 (the Seine’s table, derived). Each converts by its own value, not through this link.'
+	}),
+	// R-094: shown, not used to convert. No law exchanged the mandats for coin or francs: their forced
+	// circulation ended with the law of 29 messidor an IV (published 18 July 1796), and they were
+	// withdrawn on 4 February 1797. The ratio is their market value then, by the Seine's table: 100
+	// livres in mandats = 5 l 10 s 10 d in coin, so 18.05 mandat livres to the coin livre, and 18.27 to
+	// the franc at 1.0125 livres (derived).
+	link('X-FRM', 'X-FRR', '1796-07-18', 18.27, 'D', {
+		...OFFICIAL(
+			'X-FRM → X-FRR',
+			book('seine-1797', 6, [
+				'Arrête le Tableau de dépréciation du papier-monnaie dans le Département de la Seine',
+				'depuis le premier Janvier 1791'
+			]),
+			6
+		),
+		informational: true,
+		note: 'No law exchanged the mandats territoriaux for coin or francs. Their forced circulation ended with the law of 29 messidor an IV (18 July 1796), when the Seine’s table of depreciation gave 100 livres in mandats as worth 5 l 10 s 10 d in coin: about 18.05 mandat livres to the coin livre, and 18.27 to the franc of 1795 at 1.0125 livres (derived). They were withdrawn on 4 February 1797 (Wikipedia (Français), “Assignat”). Each converts by its own value, not through this link.'
 	}),
 	// R-093: shown, not used to convert: 100 for 1 was what holders got in 1790 for bills that had
 	// stopped passing in 1781, not their value while in use (the scale, sources/phillips.ts).

@@ -15,7 +15,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-BEG    | Flemish pound                             | D (2)  | B (7)  |                           | its years in the text; a symbol; price or exchange-rate data                             |
 | X-CNB    | Cowrie (Yunnan)                           | D (4)  | B (7)  |                           | its years in the text; a symbol; a banknote or coin picture                              |
 | X-CZB    | Bohemian and Moravian koruna              | B (7)  | B (7)  |                           | 250+ characters of text; a banknote or coin picture                                      |
-| X-FRM    | French mandat territorial                 | D (1)  | B (7)  |                           | a symbol; a banknote or coin picture; what it became                                     |
 | X-IEB    | Milch cow (Ireland)                       | C (5)  | B (7)  |                           | its years in the text; a symbol; a banknote or coin picture                              |
 | X-IND    | Delhi billon (Dehliwal)                   | D (2)  | B (7)  |                           | its years in the text; a symbol; price or exchange-rate data                             |
 | X-INW    | Cowrie (Bengal)                           | C (5)  | B (7)  |                           | its years in the text; a symbol; a banknote or coin picture                              |
@@ -46,6 +45,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-ETA    | Aksumite gold coin                        | C (6)  | B (8)  |                           | a symbol; price or exchange-rate data                                                    |
 | X-EUA    | European Unit of Account                  | C (6)  | B (8)  | History                   | a symbol; a banknote or coin picture                                                     |
 | X-FRA    | French assignat                           | D (3)  | B (8)  |                           | a symbol; a banknote or coin picture                                                     |
+| X-FRM    | French mandat territorial                 | D (2)  | B (8)  |                           | a symbol; a banknote or coin picture                                                     |
 | X-GWR    | Portuguese Guinean real                   | B (8)  | B (8)  |                           | 600+ characters of text; a symbol                                                        |
 | X-INA    | Kārṣāpaṇa (punch-marked silver)           | B (7)  | B (8)  |                           | a symbol; price or exchange-rate data                                                    |
 | X-INC    | Gujarat gadhaiyā dramma                   | D (2)  | B (8)  |                           | a symbol; price or exchange-rate data                                                    |
