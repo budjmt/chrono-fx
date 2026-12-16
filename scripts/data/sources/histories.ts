@@ -4633,6 +4633,176 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'X-INA',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-karshapana',
+					'Karshapana (Sanskrit: कार्षापण, IAST: Kārṣāpaṇa), according to the Ashtadhyayi of Panini, refers to ancient Indian coins current during the 6th century BCE onwards,'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-karshapana',
+					"which were unstamped and stamped (āhata) metallic pieces whose validity depended on the integrity of the person authenticating them. It is commonly supposed by scholars that they were first issued by merchants and bankers rather than the state. They contributed to the development of trade since they obviated the need for weighing of metal during exchange. Kārṣāpaṇas were basically silver pieces stamped with one to five or six rūpas ('symbols') originally only on the obverse side of the coins initially issued by the Janapadas and Mahajanapadas, and generally carried minute mark or marks to testify their legitimacy. Silver punch-marked coins ceased to be minted sometime in the second century BCE but exerted a wide influence for next five centuries."
+				)
+			},
+			en(
+				doc(
+					'enwiki-karshapana',
+					'The punch-marked coins were called "Kārṣāpaṇa" because they weighed one kārsha each.'
+				)
+			)
+		]
+	},
+	{
+		id: 'DZD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-algerian-dinar',
+					'The dinar was introduced on 1 April 1964, replacing the Algerian new franc at par.'
+				)
+			)
+		]
+	},
+	{
+		id: 'GYD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-guyanese-dollar',
+					'Paper money production specifically for British Guiana ceased in 1942 and local notes were replaced by BWI$ notes in 1951. In 1955, the BWI$ was decimalized and coinage was issued in the name of the "British Caribbean Territories, Eastern Group". In 1965, the East Caribbean dollar (EC$) replaced the BWI$ and circulated in British Guiana for a year until, following independence in 1966, the Guyanese dollar was introduced, replacing the East Caribbean dollar at par.'
+				)
+			)
+		]
+	},
+	{
+		id: 'HRD',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-croatian-dinar',
+					"The Croatian dinar was the official currency of Croatia between 1991 and 1994, replacing the Yugoslav dinar. The currency's ISO 4217 code was HRD."
+				)
+			),
+			en(
+				doc(
+					'enwiki-croatian-dinar',
+					'The Croatian dinar replaced the 1990 version of the Yugoslav dinar at par on 23 December 1991.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-croatian-dinar',
+					"It was a transitional currency introduced following Croatia's declaration of independence. During its existence, the dinar declined in value by a factor of about 70. On 30 May 1994, the dinar was replaced by the kuna at a rate of 1 kuna = 1000 dinara. The currency was not used in the occupied territories comprising the Republic of Serbian Krajina."
+				)
+			}
+		]
+	},
+	{
+		id: 'KES',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-kenyan-shilling',
+					"On 14 September 1966, the Kenyan shilling replaced the East African shilling at par, although the latter was not demonetised until 1969. The Central Bank of Kenya issued notes in denominations of 5/=, 10/=, 20/=, 50/= and 100/=. All of the notes feature a portrait of Kenya's first prime minister and president, Jomo Kenyatta, on the front and diverse economic activities on the back."
+				)
+			)
+		]
+	},
+	{
+		id: 'KZT',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-kazakhstani-tenge',
+					'During the first half of 1992, there existed a monetary union where 15 independent states all used the ruble. Since it was clear that the situation would not last, each of them was using its position as "free-riders" to issue huge amounts of money in the form of credit.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-kazakhstani-tenge',
+					'As a result, some countries were issuing coupons in order to "protect" their markets from buyers from other states. The Russian central bank responded in July 1992 by setting up restrictions to the flow of credit between Russia and other states. The final collapse of the ruble zone began when Russia pulled out with the exchange of banknotes by the Central Bank of Russia on Russian territory at the end of July 1993.'
+				)
+			},
+			en(
+				doc(
+					'enwiki-kazakhstani-tenge',
+					'As a result, Kazakhstan and other countries still in the ruble zone were "pushed out."'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-kazakhstani-tenge',
+					'On 12 November 1993, the president of Kazakhstan issued a decree "On introducing national currency of Republic of Kazakhstan." The tenge was introduced on 15 November 1993 to replace Soviet currency at a rate of ₸ 1 = Rbls 500. In 1991, a "special group" of designers was set up: Mendybay Alin, Timur Suleymenov, Asimsaly Duzelkhanov and Khayrulla Gabzhalilov. Thus 15 November is celebrated as the "Day of National Currency of Republic of Kazakhstan". In 1995 a tenge-printing factory opened in Kazakhstan. The first consignment of tenge banknotes were printed in the United Kingdom and the first coins were struck in Germany. In February 2019, Kazakh President Nursultan Nazarbayev signed a bill into law that would remove all Russian captions from future tenge banknotes and coins.'
+				)
+			}
+		]
+	},
+	{
+		id: 'TMT',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-turkmen-manat',
+					'The manat (Turkmen: manat; abbreviation: m; code: TMT) is the currency of Turkmenistan. The original manat was introduced on 1 November 1993, replacing the ruble at a rate of 1 manat = Rbls 500.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-turkmen-manat',
+					'The manat is subdivided into 100 tenge (Turkmen: teňňe).'
+				)
+			},
+			en(
+				doc(
+					'enwiki-turkmen-manat',
+					'Due to heavy inflation a new manat was introduced on 1 January 2009 at the rate of 5,000 old manats to 1 new manat.'
+				)
+			)
+		]
+	},
+	{
+		id: 'UAK',
+		excerpts: []
+	},
+	{
+		id: 'VUV',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-vanuatu-vatu',
+					'The vatu was introduced in 1981, one year after independence, to replace the New Hebrides franc at par.'
+				)
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-vanuatu-vatu',
+					'The vatu was issued as a single unit with no subdivision, with the 1 vatu coin being the smallest denomination issued, in a similar vein to the (post-1953) Japanese yen and the Tajikistani ruble (although that had an official if theoretical subdivision).'
+				)
+			},
+			en(
+				doc(
+					'enwiki-vanuatu-vatu',
+					"Vanuatu's first post-colonial coin was a 50 vatu coin introduced in 1981 and commemorated 1 year of independence. It was struck in pure nickel like previous issues and was released into circulation, though originally its release was targeted more towards collectors. Shortly thereafter, in 1983, 1, 2, and 5 vatu coins were released in aluminium bronze and 10, 20, and 50-vatu coins were introduced in cupro-nickel, replacing the coinage of the New Hebrides Franc as the new circulation currency. This also replaced the Australian currency that was circulating in the British controlled islands. All Vanuatuan coins depict the Vanuatuan coat of arms, consisting of a native warrior in front of a whorled pig's tusk, a traditional item of value. The reverses depict other traditional items of value."
+				)
+			)
+		]
 	}
 ];
 

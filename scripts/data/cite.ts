@@ -901,6 +901,60 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20261102160444id_/https://en.wikipedia.org/wiki/Botswana_pula',
 		html: true
 	},
+	'enwiki-karshapana': {
+		citation: 'Wikipedia, “Karshapana” (Internet Archive copy, 2026-09-22)',
+		url: 'https://en.wikipedia.org/wiki/Karshapana',
+		text: 'https://web.archive.org/web/20260922011747id_/https://en.wikipedia.org/wiki/Karshapana',
+		html: true
+	},
+	'enwiki-algerian-dinar': {
+		citation: 'Wikipedia, “Algerian dinar” (Internet Archive copy, 2026-11-02)',
+		url: 'https://en.wikipedia.org/wiki/Algerian_dinar',
+		text: 'https://web.archive.org/web/20261102160445id_/https://en.wikipedia.org/wiki/Algerian_dinar',
+		html: true
+	},
+	'enwiki-guyanese-dollar': {
+		citation: 'Wikipedia, “Guyanese dollar” (Internet Archive copy, 2026-11-02)',
+		url: 'https://en.wikipedia.org/wiki/Guyanese_dollar',
+		text: 'https://web.archive.org/web/20261102160446id_/https://en.wikipedia.org/wiki/Guyanese_dollar',
+		html: true
+	},
+	'enwiki-croatian-dinar': {
+		citation: 'Wikipedia, “Croatian dinar” (Internet Archive copy, 2026-08-16)',
+		url: 'https://en.wikipedia.org/wiki/Croatian_dinar',
+		text: 'https://web.archive.org/web/20260816110944id_/https://en.wikipedia.org/wiki/Croatian_dinar',
+		html: true
+	},
+	'enwiki-kenyan-shilling': {
+		citation: 'Wikipedia, “Kenyan shilling” (Internet Archive copy, 2026-12-07)',
+		url: 'https://en.wikipedia.org/wiki/Kenyan_shilling',
+		text: 'https://web.archive.org/web/20261207222809id_/https://en.wikipedia.org/wiki/Kenyan_shilling',
+		html: true
+	},
+	'enwiki-kazakhstani-tenge': {
+		citation: 'Wikipedia, “Kazakhstani tenge” (Internet Archive copy, 2026-11-29)',
+		url: 'https://en.wikipedia.org/wiki/Kazakhstani_tenge',
+		text: 'https://web.archive.org/web/20261129113540id_/https://en.wikipedia.org/wiki/Kazakhstani_tenge',
+		html: true
+	},
+	'enwiki-turkmen-manat': {
+		citation: 'Wikipedia, “Turkmen manat” (Internet Archive copy, 2026-12-10)',
+		url: 'https://en.wikipedia.org/wiki/Turkmen_manat',
+		text: 'https://web.archive.org/web/20261210014754id_/https://en.wikipedia.org/wiki/Turkmen_manat',
+		html: true
+	},
+	'enwiki-karbovanets': {
+		citation: 'Wikipedia, “Karbovanets” (Internet Archive copy, 2026-05-07)',
+		url: 'https://en.wikipedia.org/wiki/Karbovanets',
+		text: 'https://web.archive.org/web/20260507105731id_/https://en.wikipedia.org/wiki/Karbovanets',
+		html: true
+	},
+	'enwiki-vanuatu-vatu': {
+		citation: 'Wikipedia, “Vanuatu vatu” (Internet Archive copy, 2026-11-02)',
+		url: 'https://en.wikipedia.org/wiki/Vanuatu_vatu',
+		text: 'https://web.archive.org/web/20261102160453id_/https://en.wikipedia.org/wiki/Vanuatu_vatu',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
