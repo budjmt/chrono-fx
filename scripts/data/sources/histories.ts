@@ -1069,6 +1069,26 @@ export const HISTORIES: History[] = [
 		id: 'X-RUG',
 		excerpts: [
 			en(
+				doc('enwiki-grivna', [
+					"The grivna (Old East Slavic: гривьна) was a currency as well as a measure of weight used in Kievan Rus' and other states in Eastern Europe from the 11th century.",
+					'The grivnas that have been found at various archaeological sites are not necklaces but bullions of precious metals, usually silver. The weight and the shape of grivnas were not uniform, but varied by region. The grivnas of Novgorod and Pskov were thin long round-edged or three-edged ingots, while Kievan grivnas have rather the shape of a prolonged rhombus. The material was either gold or silver, but silver was predominant.'
+				])
+			),
+			{
+				// After the last, with only a footnote mark between.
+				follows: true,
+				cite: doc(
+					'enwiki-grivna',
+					"Originally the weight of a grivna was close to the Roman or Byzantine pound. The weight of the Kievan grivna was around 140–165 g (0.309–0.364 lb). The Novgorod grivna had the weight 204 grams (0.450 lb) and became the basis for monetary systems in northeastern Rus', including the emerging Grand Duchy of Moscow."
+				)
+			},
+			en(
+				doc('enwiki-grivna', [
+					'Alongside the "grivna of silver" there was the "grivna of kuna". The latter originally signified a certain amount of marten furs (куна kuna was the word for "marten" in Church Slavonic).',
+					"Since the 14th century, when coins started to be minted in northeastern Rus' (firstly in Moscow), the currency system of silver bullions and furs was becoming obsolete. The grivna became to mean not a weight but rather a particular number of silver coins called then denga."
+				])
+			),
+			en(
 				wiki('Russian ruble', [
 					'According to one version, the word "ruble" is derived from the Russian verb рубить (rubit), "to cut, to chop, to hack", as a ruble was considered a cutout piece of a silver grivna.',
 					'Others say the ruble was never part of a grivna but a synonym for it. This is attested in a 13th-century birch bark manuscript from Novgorod, where both ruble and grivna referred to 204 grams (6.6 troy ounces) of silver.'
@@ -4697,6 +4717,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-ECP',
 		excerpts: [
+			en(
+				wiki(
+					'Ecuadorian peso',
+					'The peso was the name of the eight real coins that have been circulating in Ecuador since the Spanish colonial period. In 1856, the currency was pegged to the French franc, with 1 peso = 5 francs. From 1862 on, paper money was issued, denominated in reals and pesos. The peso was formally adopted as the currency of Ecuador in 1871, replacing the real at a rate of 1 peso = 8 reales. It was subdivided into 100 centavos. In 1884, the peso was replaced by the sucre at par.'
+				)
+			),
 			en(
 				wiki(
 					'Ecuadorian peso',
