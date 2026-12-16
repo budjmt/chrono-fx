@@ -1696,6 +1696,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   pesetas, which now starts in 1868, not CLDR's 1800), the Nicaraguan peso (`X-NIP`, 1878–1911, to the córdoba at 12½)
   and the Greek phoenix (`X-GRP`, 1828–1831, from the Ottoman kuruş at 6 to the kuruş, to the drachma at par); and
   sterling to the Newfoundland dollar at 50 pence (display only).
+  Then the West African CFA franc to Guinea's franc on 1 March 1960 at par (B, French Wikipedia, “Franc guinéen”).
+  Still open, no changeover rate found: the Estonian mark (Estonian Wikipedia gives only the Tallinn banks' later buying
+  rates) and the Lebanese–Syrian pound from the Egyptian pound.
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the

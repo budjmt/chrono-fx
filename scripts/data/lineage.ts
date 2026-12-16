@@ -2383,6 +2383,13 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Wikipedia gives 11 rupees to the dinar. The dinar was at par with sterling and the rupee at £1 = ₹13.33, which would make it 13⅓ (derived), so the 11 is doubtful. Each converts by its own value, not through this link.'
 	}),
+	link('XOF', 'X-GNR', '1960-03-01', 1, 'B', {
+		...OFFICIAL(
+			'XOF → X-GNR',
+			doc('frwiki-franc-guineen', 'une parité fixe avec le franc CFA de 1 pour 1')
+		),
+		note: 'Guinea’s franc, created on 1 March 1960, replaced the CFA franc and was defined at par with it (“une parité fixe avec le franc CFA de 1 pour 1”). It could not be taken out of the country.'
+	}),
 	link('X-LTA', 'X-LTS', '1922-10-02', 175, 'B', {
 		...OFFICIAL(
 			'X-LTA → X-LTS',

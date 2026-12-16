@@ -464,6 +464,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://lt.wikipedia.org/w/index.php?title=Litas&action=render',
 		html: true
 	},
+	// Guinea's franc of 1960 at par with the CFA franc (R-024).
+	'frwiki-franc-guineen': {
+		citation: 'Wikipédia (français), “Franc guinéen”',
+		url: 'https://fr.wikipedia.org/wiki/Franc_guin%C3%A9en',
+		text: 'https://fr.wikipedia.org/w/index.php?title=Franc_guin%C3%A9en&action=render',
+		html: true
+	},
 	// Djibouti's franc at par with the French franc until March 1949 (R-024).
 	'liganda-dj': {
 		citation: 'Liganda, “Monetary History: Djibouti”',
