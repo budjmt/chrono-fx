@@ -927,6 +927,17 @@
 		if (pop?.matches(':popover-open')) pop.hidePopover();
 	}
 
+	/** An event's links, grouped where they share a rating and a source, in their order. */
+	function sameSource(links: readonly LineageLink[]) {
+		// A local index, rebuilt for each flyout: not state.
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
+		const by = new Map<string, LineageLink[]>();
+		for (const l of links) {
+			const key = [l.tier, l.citation, l.url, l.note, !!l.informational].join('\u0000');
+			(by.get(key) ?? by.set(key, []).get(key)!).push(l);
+		}
+		return [...by.values()];
+	}
 	const dateOf = (date: string) =>
 		/^[+-]?\d{4,6}$/.test(date) ? formatYear(Number(date)) : formatDate(date, locale);
 	/** Every digit of an exact ratio, but an exponent where the app shows one (the pengő's 4E29). */
@@ -1271,9 +1282,12 @@
 		}}
 	>
 		{#if picked}
-			<button type="button" class="close-sheet" aria-label="Close" onclick={closeCard}>
-				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
-			</button>
+			<div class="pop-head">
+				<p class="when">{dateOf(picked.rows[0]!.event.date)}</p>
+				<button type="button" class="close-sheet" aria-label="Close" onclick={closeCard}>
+					<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+				</button>
+			</div>
 			<!-- The events in full. A link opens its currency's details, over the timeline. -->
 			<div
 				class="about"
@@ -1282,7 +1296,6 @@
 				}}
 				role="presentation"
 			>
-				<p class="when">{dateOf(picked.rows[0]!.event.date)}</p>
 				{#each picked.rows as row, k (k)}
 					{@const e = row.event}
 					<p class="what">
@@ -1306,13 +1319,32 @@
 								)}{/each}.
 						{/if}
 					</p>
-					{#each e.links as l, i (i)}
+					<!-- Links with one rating and source together: the euro's thirteen are three blocks, not thirteen. -->
+					{#each sameSource(e.links) as group, i (i)}
+						{@const l = group[0]!}
 						<div class="link">
-							<p>
-								<strong>{num(l.ratio)} {code(l.from)} = 1 {code(l.to)}</strong>{#if l.informational}
-									(for reference: the data doesn't cover these years yet, so it isn't used to
-									convert){/if}.
-							</p>
+							{#if group.length === 1}
+								<p>
+									<strong>
+										{num(l.ratio)}
+										{code(l.from)} = 1 {code(l.to)}
+									</strong>{#if l.informational}
+										(for reference: the data doesn't cover these years yet, so it isn't used to
+										convert){/if}.
+								</p>
+							{:else}
+								<ul class="ratios">
+									{#each group as g (g.from)}
+										<li><strong>{num(g.ratio)} {code(g.from)} = 1 {code(g.to)}</strong></li>
+									{/each}
+								</ul>
+								{#if l.informational}
+									<p>
+										For reference: the data doesn't cover these years yet, so they aren't used to
+										convert.
+									</p>
+								{/if}
+							{/if}
 							<p class="rating">
 								<TierBadge tier={l.tier} plain />
 								{TIER_INFO[l.tier].description}
@@ -1773,6 +1805,7 @@
 		margin: 0;
 	}
 	.when {
+		margin: 0;
 		color: var(--text-muted);
 		font-size: 0.8rem;
 	}
@@ -1826,6 +1859,14 @@
 	.close-sheet {
 		display: none;
 	}
+	.ratios {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+		gap: 0.1rem 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 	/* A narrow screen: a sheet along the bottom, the width of the screen, that scrolls inside. */
 	@media (max-width: 45.99rem) {
 		.card-pop {
@@ -1844,17 +1885,26 @@
 		.card-pop:popover-open {
 			animation: sheet-up 0.2s ease-out;
 		}
+		/* The date and the close button stay at the top as the sheet scrolls. */
+		.pop-head {
+			position: sticky;
+			top: -0.9rem;
+			z-index: 1;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.5rem;
+			margin: -0.9rem -0.9rem 0;
+			padding: 0.6rem 0.9rem 0.5rem;
+			border-bottom: 1px solid var(--border);
+			background: var(--surface);
+		}
 		.close-sheet {
 			display: grid;
 			place-items: center;
-			position: sticky;
-			top: 0;
-			z-index: 1;
-			justify-self: end;
+			flex: none;
 			width: 2.25rem;
 			height: 2.25rem;
-			/* Over the date's line, not a line of its own. */
-			margin: -0.35rem -0.35rem -2.6rem 0;
 			padding: 0;
 			border: 1.5px solid var(--border);
 			border-radius: 50%;
@@ -1869,8 +1919,16 @@
 			stroke-width: 2;
 			stroke-linecap: round;
 		}
-		.about .when {
-			padding-right: 2.5rem;
+		/* Two cards one above the other, each the sheet's width, not squeezed side by side. */
+		.cards {
+			flex-direction: column;
+		}
+		.becomes {
+			transform: rotate(90deg);
+		}
+		/* A long name or citation breaks, rather than widen the sheet. */
+		.about {
+			overflow-wrap: anywhere;
 		}
 	}
 	@keyframes sheet-up {
