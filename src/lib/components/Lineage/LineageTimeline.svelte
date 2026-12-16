@@ -871,12 +871,26 @@
 		const ids = [...new Set(rows.flatMap((row) => [...row.event.from, ...row.event.to]))];
 		void pick(rows, ids.length <= 2 ? ids : [], anchor);
 	}
-	/** Beside what was selected, to its right where there is room; kept inside the viewport. */
+	/**
+	 * Beside what was selected, to its right where there is room; kept inside the viewport. On a
+	 * narrow screen it is a sheet along the bottom instead, and the timeline scrolls what was
+	 * selected into the room above it.
+	 */
 	function place() {
 		if (!pop || !picked) return;
 		const b = picked.anchor.getBoundingClientRect();
 		const p = pop.getBoundingClientRect();
 		const margin = 8;
+		if (!pairs) {
+			pop.style.left = pop.style.top = '';
+			const view = scroller?.getBoundingClientRect();
+			if (!scroller || !view) return;
+			const room = Math.min(view.bottom, p.top) - view.top;
+			const mid = (b.top + b.bottom) / 2 - view.top;
+			if (mid < 1.5 * rem || mid > room - 1.5 * rem)
+				scroller.scrollBy({ top: mid - room / 2, behavior: 'smooth' });
+			return;
+		}
 		const right = b.right + margin + p.width <= innerWidth - margin;
 		const left = right ? b.right + margin : Math.max(margin, b.left - margin - p.width);
 		const at = Math.min(b.top - p.height / 3, innerHeight - margin - p.height);
@@ -1231,6 +1245,9 @@
 		}}
 	>
 		{#if picked}
+			<button type="button" class="close-sheet" aria-label="Close" onclick={closeCard}>
+				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+			</button>
 			<!-- The events in full. A link opens its currency's details, over the timeline. -->
 			<div
 				class="about"
@@ -1777,6 +1794,66 @@
 	/* A handover: the old currency's card and the new one's, side by side. */
 	.card-pop.pair {
 		width: min(46rem, calc(100vw - 16px));
+	}
+	.close-sheet {
+		display: none;
+	}
+	/* A narrow screen: a sheet along the bottom, the width of the screen, that scrolls inside. */
+	@media (max-width: 45.99rem) {
+		.card-pop {
+			inset: auto 0 0 0;
+			width: 100%;
+			max-height: 62dvh;
+			padding: 0.9rem 0.9rem calc(0.9rem + env(safe-area-inset-bottom));
+			border-width: 1.5px 0 0;
+			border-radius: 0.9rem 0.9rem 0 0;
+			box-shadow: 0 -0.4rem 1.6rem rgb(0 0 0 / 0.22);
+			overscroll-behavior: contain;
+		}
+		.card-pop.pair {
+			width: 100%;
+		}
+		.card-pop:popover-open {
+			animation: sheet-up 0.2s ease-out;
+		}
+		.close-sheet {
+			display: grid;
+			place-items: center;
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			justify-self: end;
+			width: 2.25rem;
+			height: 2.25rem;
+			/* Over the date's line, not a line of its own. */
+			margin: -0.35rem -0.35rem -2.6rem 0;
+			padding: 0;
+			border: 1.5px solid var(--border);
+			border-radius: 50%;
+			background: var(--surface);
+			color: var(--text);
+		}
+		.close-sheet svg {
+			width: 1rem;
+			height: 1rem;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2;
+			stroke-linecap: round;
+		}
+		.about .when {
+			padding-right: 2.5rem;
+		}
+	}
+	@keyframes sheet-up {
+		from {
+			transform: translateY(100%);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.card-pop:popover-open {
+			animation: none;
+		}
 	}
 	.becomes {
 		align-self: center;

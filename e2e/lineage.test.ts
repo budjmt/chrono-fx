@@ -130,7 +130,9 @@ test('an arrow on a long line goes to its other end', async ({ page }) => {
 	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
 	// The Babylonian shekel, 2600 to 61 BCE: from its start to its end, and back.
 	await dialog.getByRole('button', { name: /^To where XBS · .* ends, 61 BCE/ }).click();
-	await expect(page.locator(':focus')).toHaveAccessibleName(/shekel .* goes out of use/);
+	// Its end is now where it hands on to the Parthian drachm: its own point there.
+	await expect(page.locator(':focus')).toHaveAccessibleName(/^XBS · Babylonian shekel/);
+	await expect(page.locator(':focus')).toHaveAttribute('data-cur', /X-XBS/);
 	await expect(page.locator(':focus')).toBeInViewport();
 	await dialog.getByRole('button', { name: /^To where XBS · .* starts, 2600 BCE/ }).click();
 	await expect(page.locator(':focus')).toHaveAccessibleName(/shekel .* comes into use/);
