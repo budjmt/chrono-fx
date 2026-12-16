@@ -23,6 +23,7 @@
 	import { formatAmount } from '#lib/format/number.js';
 	import type { Side } from '#lib/stores/converter.svelte.js';
 	import type { Preferences } from '#lib/stores/prefs.svelte.js';
+	import { ratioText } from '#lib/format/ratio.js';
 
 	/**
 	 * Every currency's lineage on one timeline, oldest at the top, roughly to scale: a time axis on
@@ -1326,8 +1327,7 @@
 							{#if group.length === 1}
 								<p>
 									<strong>
-										{num(l.ratio)}
-										{code(l.from)} = 1 {code(l.to)}
+										{ratioText(l.ratio, code(l.from), code(l.to), num, l.tier)}
 									</strong>{#if l.informational}
 										(for reference: the data doesn't cover these years yet, so it isn't used to
 										convert){/if}.
@@ -1335,7 +1335,9 @@
 							{:else}
 								<ul class="ratios">
 									{#each group as g (g.from)}
-										<li><strong>{num(g.ratio)} {code(g.from)} = 1 {code(g.to)}</strong></li>
+										<li>
+											<strong>{ratioText(g.ratio, code(g.from), code(g.to), num, g.tier)}</strong>
+										</li>
 									{/each}
 								</ul>
 								{#if l.informational}

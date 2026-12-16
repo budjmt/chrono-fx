@@ -21,6 +21,7 @@
 	import CurrencyLink from '#lib/components/primitives/CurrencyLink.svelte';
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
 	import { worstTier } from '#lib/domain/reliability.js';
+	import { ratioText } from '#lib/format/ratio.js';
 
 	interface Props {
 		/** For numbers in ratios: the reader's locale. */
@@ -96,9 +97,13 @@
 
 	const runsText = (runs: Run[]) => runs.map((r) => r.text).join('');
 	const ratio = (l: LineageLink) =>
-		l.ratio >= 1
-			? `1 ${displayCode(l.to)} = ${l.ratio.toLocaleString(locale)} ${displayCode(l.from)}`
-			: `1 ${displayCode(l.from)} = ${(1 / l.ratio).toLocaleString(locale, { maximumSignificantDigits: 6 })} ${displayCode(l.to)}`;
+		ratioText(
+			l.ratio,
+			displayCode(l.from),
+			displayCode(l.to),
+			(n) => n.toLocaleString(locale, { maximumSignificantDigits: 12 }),
+			l.tier
+		);
 	const linkLine = (l: LineageLink) =>
 		`${displayCode(l.from)} → ${displayCode(l.to)} (${l.date}): ${ratio(l)}`;
 

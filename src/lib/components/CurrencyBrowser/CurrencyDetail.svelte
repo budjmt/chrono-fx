@@ -29,6 +29,7 @@
 	import UseButtons from './UseButtons.svelte';
 	import CoverageLines, { coverageLines } from './CoverageLines.svelte';
 	import QuotedPassage from './QuotedPassage.svelte';
+	import { ratioText } from '#lib/format/ratio.js';
 
 	/** S5's longer view: history from Wikipedia, every changeover cited, every data source. */
 	let {
@@ -412,7 +413,7 @@
 							at
 							<span class="mono">
 								<CurrencyText
-									text={`${ratio(l.ratio)} ${displayCode(l.from)} = 1 ${displayCode(l.to)}`}
+									text={ratioText(l.ratio, displayCode(l.from), displayCode(l.to), ratio, l.tier)}
 									except={c.id}
 								/>
 							</span>
