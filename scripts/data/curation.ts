@@ -976,6 +976,18 @@ export const FX_PEGS: {
 		cite: wiki('Bahamian pound', 'It was equivalent to the pound sterling')
 	},
 	{
+		id: 'X-MMR',
+		to: 'INR',
+		ratio: 1,
+		years: [1852, 1951],
+		tier: 'B',
+		note: 'Derived from a fixed rate. Burma used the Indian rupee from 1852, and its own notes and coins at par with it from 1937 (from 1948 independently); the Japanese rupee of 1942–1945 is not this currency.',
+		cite: wiki('Burmese rupee', [
+			'When Burma was conquered by the British, the Indian rupee replaced the kyat at par.',
+			'It was equal in value to the Indian rupee.'
+		])
+	},
+	{
 		id: 'X-ECP',
 		to: 'X-FRR',
 		ratio: 1 / 5,

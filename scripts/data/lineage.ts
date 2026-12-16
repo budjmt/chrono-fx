@@ -192,6 +192,10 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	['Egyptian pound', 'Egypt and Turkey shared a common currency, the Ottoman piastre'],
 	['Seychellois rupee', 'were equal to their face value in Indian rupees'],
 	[
+		'Burmese rupee',
+		'When Burma became a separate colony in 1937, a separate issue of paper money was made for use only in Burma'
+	],
+	[
 		'East African shilling',
 		'When it reached the value of two shillings, the authorities decided to replace it with the florin.'
 	],
@@ -2179,6 +2183,11 @@ export const LINEAGE: LineageLink[] = [
 		note: 'The Sasanian drachm went on from the Parthian. Each converts by its own silver, not through this link.'
 	}),
 	// More predecessors (2026-12-15), each from its article; quotes checked (ANCIENT_LINK_QUOTES).
+	link('INR', 'X-MMR', '1937', 1, 'B', {
+		...WIKI('Burmese rupee', '2026-12-15'),
+		informational: true,
+		note: 'Burma used the Indian rupee from 1852 and had its own notes, at par, from 1937.'
+	}),
 	link('JPY', 'X-TWY', '1895', 1, 'B', WIKI('Taiwanese yen', '2026-12-15')),
 	link('JPY', 'X-KRY', '1910', 1, 'B', WIKI('Korean yen', '2026-12-15')),
 	link('GBP', 'X-XWD', '1949', 1 / 4.8, 'B', WIKI('British West Indies dollar', '2026-12-15')),

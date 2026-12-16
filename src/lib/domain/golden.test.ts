@@ -2191,6 +2191,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XSN', 500, 'XAG', 500, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('holds the Burmese rupee at par with the Indian, and joins the mohar to the Nepalese rupee (R-024)', () => {
+		near(amount(run(1, 'X-MMR', 1900, 'INR', 1900, 'cti')), 1, 1e-9);
+		expect(run(1, 'X-MMR', 1900, 'INR', 1900, 'cti')).toMatchObject({ tier: 'B' });
+	});
+
 	it('values Bengal’s cowries through the rupee: 2,400 to Muhammad Shah’s rupee in 1740 (R-089)', () => {
 		const r = run(2400, 'X-INW', 1740, 'XAG', 1740, 'cti');
 		expect(r.ok).toBe(true);

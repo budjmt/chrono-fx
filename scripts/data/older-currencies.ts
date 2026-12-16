@@ -584,6 +584,48 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
+		id: 'X-NPM',
+		name: 'Nepalese mohar',
+		aliases: ['mohur', 'mohru', 'Nepal', 'dam'],
+		issuers: ['NP'],
+		region: 'asia',
+		// "From the second half of the 17th century until 1932".
+		years: [1650, 1931],
+		economy: 'NP',
+		cite: wiki(
+			'Nepalese mohar',
+			'The mohur was the currency of the Kingdom of Nepal from the second half of the 17th century until 1932.'
+		),
+		units: {
+			units: [u(128, 'dam', 'dams', 'to 1902'), u(50, 'paisa', 'paisa', 'from 1903')],
+			quote: [
+				'Silver and gold mohurs were issued, each subdivided into 128 dams.',
+				'In that year, the silver mohur became the standard currency, divided into 50 paisa.'
+			]
+		},
+		successors: [{ to: 'NPR', date: '1932', ratio: 2, article: 'Nepalese mohar' }]
+	},
+	{
+		id: 'X-MMR',
+		name: 'Burmese rupee',
+		aliases: ['Burma', 'Myanmar', 'Rangoon', 'pe', 'pya'],
+		issuers: ['MM'],
+		region: 'asia',
+		// The Indian rupee in Burma from 1852, separate notes from 1937; not 1943–1945 (Japanese issue).
+		years: [1852, 1951],
+		economy: 'MM',
+		cite: wiki(
+			'Burmese rupee',
+			'The rupee was the currency of Burma (now Myanmar) between 1852 and 1952, except for the years 1943–1945.'
+		),
+		units: {
+			units: [u(16, 'pe', 'pe'), u(64, 'pya', 'pyas')],
+			quote:
+				'One rupee was divided into 16 pe (equal to the Indian anna), each of 4 pyas (equal to the Indian pice).'
+		},
+		successors: [{ to: 'BUK', date: '1952', ratio: 1, article: 'Burmese rupee' }]
+	},
+	{
 		id: 'X-LVT',
 		name: 'Latvian lats (1922–1940)',
 		aliases: ['lati', 'Latvia'],

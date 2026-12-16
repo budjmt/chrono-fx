@@ -1507,6 +1507,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   each replaced at par. Only the Ecuadorian has values: pegged to the franc at 5 from 1856, C. The others have no rates
   or prices before their successors (Clio Infra has none either), so they show in the lineage but don't convert; the
   Salvadoran peso was "initially" at 5 francs, but the article gives no years for the peg.
+  Then the Nepalese mohar (`X-NPM`, c. 1650–1931, 2 to the rupee in 1932; 128 dams, from 1903 50 paisa) and the
+  Burmese rupee (`X-MMR`, 1852–1951, the Indian rupee in Burma and at par with it, B; replaced by the kyat at par).
+  The mohar has no values: the Nepalese rupee's own rates start in 1952. The Latvian rublis (1919–1922, 50 to the
+  lats) waits for the article, which Wikipedia's rate limit blocked on 2026-12-15.
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the
