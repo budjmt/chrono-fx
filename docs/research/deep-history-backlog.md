@@ -531,8 +531,9 @@ Then, harder data from Allen–Unger (CC0) in place of scattered points:
   11.7 (10.9–12.5) for 46 BCE–63 CE, from Caesar's aureus of about 8 g and Augustus's 7.79 g against the denarius's
   3.5–3.9 g of silver; 10.0 (8.9–11.6) for 64–99, Nero's aureus of 7.3 g against denarii of 3.24–3.4 g at 80–100%. All D,
   being tariffs. Not 100–300: the 25 held "during the 1st and 2nd centuries" while the denarius lost its silver, so
-  by 160 it would imply 7.4, no metal ratio. Still without a ratio: 200–47 BCE and 100–300 CE (and the drachma after
-  200 BCE).
+  by 160 it would imply 7.4, no metal ratio. **Filled 2026-12-15 (R-033), E:** 189–49 BCE from the Aetolian treaty,
+  Sulla's aureus and Caesar's Gallic gold, and 100–295 CE from the tariff at the denarius's full silver weight, not
+  a market price; also 680–500 BCE from Babylonia and Anatolia (Ross and Bettenay), so the Lydian stater converts.
   A labourer's day in England, 1342–1350 (`wiki-statute-labourers`): 1½ pence in summer without food, a mason's
   servant's wage as the Statute of Labourers (1351) held it to 1346's (Wikipedia's translation of the schedule). D, being
   a summer ceiling. A pound of 1346 is 160 days; a day's 1.8 g of silver bought about 5 litres of wheat. It doesn't

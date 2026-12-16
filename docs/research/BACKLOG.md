@@ -70,7 +70,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-030](#r-030) | Metal parities: the yen before 1897, Argentina's paper peso, Cuba 1859–83        | P3  | open       |             |                                              |
 | [R-031](#r-031) | M5 exit: published reference conversions and tolerances                          | P1  | done       | Claude Code |                                              |
 | [R-032](#r-032) | Gold:silver ratio 651–1146, shippable                                            | P2  | handed-off | Codex       |                                              |
-| [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | handed-off | Codex       |                                              |
+| [R-033](#r-033) | Gold:silver ratio 200–47 BCE and 100–300 CE                                      | P3  | done       | Claude Code |                                              |
 | [R-034](#r-034) | English day wages 1351–1914 under an open licence                                | P2  | done       | Claude Code |                                              |
 | [R-035](#r-035) | A day of work today, beyond the US minimum wage                                  | P3  | done       | Claude Code |                                              |
 | [R-036](#r-036) | English prices 1209–1498: cross-check                                            | P2  | open       |             |                                              |
@@ -1043,6 +1043,18 @@ Codex checked the [Deep Research return](investigations/R-033-ancient-gold-silve
   lost its silver, so it is no metal ratio after about 100). Find a market ratio or a well-argued scholarly
   estimate for each span, and for the drachma after 200 BCE.
 - **Acceptance:** S1–S5.
+- **Done 2026-12-15 (Claude Code, the user's decisions):** no market ratio was found for either span, so both are
+  filled with what the sources give, E, each labelled. 200–47 BCE: the Aetolian treaty's payment term, 189–183 BCE
+  (Polybius 21.32, a mina of gold for ten of silver), against the handoff's advice to keep it out, by the user's
+  choice; Sulla's aureus, 84–81 BCE, 11.06 (Ross and Bettenay's workbook, row 108, from Harl and Woytek; Harl's
+  pages not read); Caesar's Gallic gold at 3,000 sesterces a pound, 58–50 BCE (Suetonius, _Julius_ 54), 8.44 at the
+  denarius's 3.7 g (derived, a glut price). 100–295 CE: the workbook's Roman "tariff rate" (25 denarii an aureus at
+  the denarius's full silver weight, after Walker 1976 and Harl 1996), 10.2–14.4, not a market price. Also 680–500
+  BCE, before the daric, for the Lydian stater: Babylonia's naltar gold (15, 15, 15, 12, E) and Anatolia (Ephesus
+  11.7, Croesus 12, darics and sigloi 13, D), from the article (pp. 413, 416). Not used: the workbook's "coinage
+  rate" (the denarius's real silver, falling to 5), Jursa's purchase under Nabonidus at 8.0 (in the notes), Harl's
+  300 CE 12.8. The drachma after 200 BCE needs no gold ratio: it converts through silver. Still open, as a check: a
+  market ratio for the 2nd and 3rd centuries CE.
 
 <a id="r-034"></a>
 

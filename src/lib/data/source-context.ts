@@ -282,6 +282,18 @@ export const CONTEXT: Record<
 		context:
 			'Wheat in Egypt under the Umayyads, 699–799: prices from the papyri as fractions of a dinar for an “irdabb”, from Ashtor’s table. He takes the irdabb as about 109.7 kg; the papyri measured in the artaba of 38.8 litres, which continues Harper’s Egyptian prices before 674, so that is the value and his reading the range’s other end. Rated E because the measure is inferred. In gold, at the Umayyad dinar. Also gold’s worth in silver in the caliphate, 698–983 (D): Ashtor’s own ratios for the Umayyads and early Abbasids (1:8.5, 1:8.4), then the dinar’s rate in dirhams that his revenue tables imply, turned into ratios at the app’s dinar and dirham weights. These link gold and silver money in those centuries, everywhere, though they are Near Eastern and partly accounting conversions.'
 	},
+	'polybius-21': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Gold’s worth in silver, 189–183 BCE: Rome’s treaty with the Aetolians let them pay a third of their indemnity in gold, a mina of gold for ten of silver. A legal payment term, not a market price.'
+	},
+	'rolfe-suetonius-julius': {
+		group: 'fx',
+		tier: 'E',
+		context:
+			'Gold’s worth in silver during the Gallic wars, 58–50 BCE: Caesar sold his plundered gold at 3,000 sesterces a pound, a glut price; turned into a ratio at the denarius’s silver and the Roman pound (derived).'
+	},
 	'goitein-1967': {
 		group: 'fx',
 		tier: 'E',
@@ -886,7 +898,7 @@ export const CONTEXT: Record<
 		group: 'fx',
 		tier: 'E',
 		context:
-			'The gold deben of about 13.6 g, about 2700–1550 BCE, valued in silver at Egypt’s low gold:silver ratios before 1100 BCE, 2 to 3.33 (about 35 g of silver); few ratios survive, so rated E.'
+			'The gold deben of about 13.6 g, about 2700–1550 BCE, valued in silver at Egypt’s low gold:silver ratios before 1100 BCE, 2 to 3.33 (about 35 g of silver); few ratios survive, so rated E. Also gold’s worth in silver 680–500 BCE (Babylonia’s naltar gold, Ephesus, Croesus, the Persian darics, D and E), Sulla’s aureus, and 100–295 CE from the Roman tariff of 25 denarii an aureus at the denarius’s full silver weight (E, not a market price).'
 	},
 	'perrin-solon': {
 		group: 'fx',

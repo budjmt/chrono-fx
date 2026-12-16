@@ -10461,6 +10461,12 @@ const ROMAN_RATIOS: AncientAnchor[] = [
  * conversions, not market quotes. MMIE's 10.5–13.0 for 698–1065 (not shipped) is a check: the
  * stated ratios are below it, 786–809 and 870 above.
  */
+/** A ratio's years as the notes write them: BCE below 1 (astronomical years), CE below 1000. */
+const goldYears = ([a, b]: [Year, Year]): string => {
+	const y = (n: Year) => (n <= 0 ? 1 - n : n);
+	const era = b <= 0 ? ' BCE' : b < 1000 ? ' CE' : '';
+	return a === b ? `${y(a)}${era}` : `${y(a)}–${y(b)}${era}`;
+};
 const ASHTOR_84 = (quote: string) =>
 	read(
 		'Ashtor, E. (1976). A Social and Economic History of the Near East in the Middle Ages. London: Collins, p. 84, read from the page images of the archive.org lending copy',
@@ -10596,6 +10602,124 @@ const GOITEIN_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
 		GOITEIN(380, '100 are worth 8 to 8 less one eighth')
 	)
 ];
+/**
+ * Gold in silver before the daric and in Rome's gaps (R-033), the user's choices of 2026-12-15.
+ * 680–500 BCE from Ross and Bettenay (2023, CC BY): Babylonia's naltar gold (about 90% pure, not
+ * adjusted) at 15 in three contracts of about 680, 634 and 606 BCE and 12 about 590 (E); Anatolia's
+ * pure gold at Ephesus about 625 (11.7, after Kroll) and Croesus's coins about 560 (12, after Nimchuk),
+ * D; Persian darics and sigloi from about 546 BCE at 13, D. Jursa's one Babylonian purchase under
+ * Nabonidus, 52 shekels of gold for 6 minas 56 shekels of silver (8.0, gold of unstated quality), is
+ * left in the notes. 189–49 BCE: the Aetolian treaty's payment term (Polybius), Sulla's aureus
+ * (Ross and Bettenay's derivation from Harl), and Caesar's Gallic gold at 3,000 sesterces a pound
+ * (Suetonius), E. 100–295 CE: the Roman "tariff rate" of Ross and Bettenay's workbook (25 denarii an
+ * aureus with the denarius at its full silver weight, after Walker 1976 and Harl 1996), E: an
+ * official tariff, not a market price; the denarius's real silver fell well below it.
+ */
+const ROSS = (page: number, quote: string) => book('ross-2023', page, quote);
+const ROSS_WORKBOOK = (rows: string) =>
+	read(
+		'Ross, J. & Bettenay, L. (2023), online supplementary workbook (CC BY 4.0), sheet Au|Ag_Table',
+		'https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0959774323000355/resource/name/S0959774323000355sup001.xlsx',
+		rows
+	);
+const NALTAR = ROSS(413, 'had a GSR of 15, before declining to 12 at about 590 BCE');
+const naltar = (y: Year, ratio: number): (typeof GOLD_IN_SILVER)[number] => ({
+	years: [y, y],
+	ratio,
+	tier: 'E',
+	source: 'ross-2023',
+	what: `Babylonia, naltar gold from Arabia, about 90% pure (not adjusted), in a temple contract (dated about that year); Jursa (2010, p. 524) has one purchase under Nabonidus at 8.0 for gold of unstated quality`,
+	cite: NALTAR
+});
+const tariff = (
+	years: [Year, Year],
+	ratio: number,
+	rows: string
+): (typeof GOLD_IN_SILVER)[number] => ({
+	years,
+	ratio,
+	tier: 'E',
+	source: 'ross-2023',
+	what: 'the Roman tariff of 25 denarii an aureus, with the denarius at its full silver weight (Ross and Bettenay’s “tariff rate”, after Walker 1976 and Harl 1996); an official tariff, not a market price, while the denarius’s real silver fell',
+	cite: ROSS_WORKBOOK(`rows ${rows}, “Based on Tarriff rate”`)
+});
+const EARLY_GOLD_SILVER: (typeof GOLD_IN_SILVER)[number][] = [
+	naltar(-679, 15),
+	naltar(-633, 15),
+	{
+		years: [-624, -624],
+		ratio: 11.7,
+		tier: 'D',
+		source: 'ross-2023',
+		what: 'Anatolia, about that year: pure gold, from a tablet at Ephesus (Kroll 2020)',
+		cite: ROSS(413, 'a GSR of 11.7 from a tablet from Ephesus referring to pure gold')
+	},
+	naltar(-605, 15),
+	naltar(-589, 12),
+	{
+		years: [-559, -559],
+		ratio: 12,
+		tier: 'D',
+		source: 'ross-2023',
+		what: 'Lydia, about that year: from the weights of Croesus’s gold and silver coins (Nimchuk 2002)',
+		cite: ROSS(413, 'calculated a GSR of 12 for gold/silver Croesid coinage dated at about 560 BCE')
+	},
+	{
+		years: [-545, -500],
+		ratio: 13,
+		tier: 'D',
+		source: 'ross-2023',
+		what: 'the Persian empire from the conquest of Lydia, about 546 BCE: darics and sigloi (Nimchuk 2002)',
+		cite: ROSS(416, 'they minted high-purity darics and sigloi with a GSR of 13')
+	},
+	{
+		years: [-188, -182],
+		ratio: 10,
+		tier: 'E',
+		source: 'polybius-21',
+		what: 'Greece: the Aetolians’ indemnity to Rome, payable in six yearly instalments, a third of it in gold if they chose; a legal payment term, not a market price',
+		cite: doc(
+			'polybius-21',
+			'In place of one third of this silver, they may, if they so choose, pay gold, at the rate of a mina of gold to ten minae of silver.'
+		)
+	},
+	{
+		years: [-83, -80],
+		ratio: 11.06,
+		tier: 'E',
+		source: 'ross-2023',
+		what: 'Rome, Sulla’s aureus: derived by Ross and Bettenay from Harl (1996) and Woytek (2012) on the assumption of a tariff of 1,000 denarii a pound of gold',
+		cite: ROSS_WORKBOOK('row 108, “Sulla at 84 BCE”, 11.06')
+	},
+	{
+		years: [-57, -49],
+		ratio: Math.round(((3000 / 4) * REPUBLIC_DENARIUS.grams * 100) / ROMAN_POUND) / 100,
+		tier: 'E',
+		source: 'rolfe-suetonius-julius',
+		what: `Italy and the provinces, during the Gallic wars: Caesar sold his plundered gold at 3,000 sesterces (750 denarii) a pound; at ${REPUBLIC_DENARIUS.grams} g of silver a denarius and a pound of ${ROMAN_POUND} g (derived), a glut price`,
+		cite: doc(
+			'rolfe-suetonius-julius',
+			'offered it for sale throughout Italy and the provinces at the rate of three thousand sesterces the pound'
+		)
+	},
+	tariff([100, 117], 11.69, '144 (Trajan, 99–117 CE)'),
+	tariff([117, 180], 11.7, '146–158 (Hadrian to Marcus Aurelius)'),
+	tariff([181, 198], 10.8, '160–168 (Commodus to Septimius Severus, 180–198 CE)'),
+	tariff([199, 211], 11.7, '170 (Septimius Severus, 198–211 CE)'),
+	tariff([212, 213], 10.8, '172–174 (Caracalla, 211–213 CE)'),
+	tariff([214, 219], 13, '176–178 (Caracalla’s lighter aureus to Elagabalus, 213–219 CE)'),
+	tariff([220, 235], 12, '180–186 (Elagabalus and Severus Alexander, 220–235 CE)'),
+	tariff([236, 237], 12.72, '188 (Maximinus Thrax, 236–238 CE)'),
+	tariff([238, 238], 14.4, '190 (Balbinus and Pupienus, 238 CE)'),
+	tariff([244, 249], 10.19, '192 (Philip I, 244–249 CE)'),
+	tariff([250, 251], 11.04, '194 (Decius, 249–251 CE)'),
+	tariff([252, 253], 11.7, '196 (Gallus, 251–253 CE)'),
+	tariff(
+		[294, 295],
+		12.5,
+		'199 (Diocletian’s pure aureus against the argenteus at 1:20, after Estiot 2012)'
+	)
+];
 const GOLD_IN_SILVER: {
 	years: [Year, Year];
 	ratio: number;
@@ -10630,6 +10754,7 @@ const GOLD_IN_SILVER: {
 	},
 	...ASHTOR_GOLD_SILVER,
 	...GOITEIN_GOLD_SILVER,
+	...EARLY_GOLD_SILVER,
 	{
 		// Odo of Deuil's account of the Second Crusade (1147): 2 deniers of 0.39 g of silver for
 		// 1/48 of a hyperpyron of 3.65 g of gold.
@@ -10806,7 +10931,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 					: {}),
 				tier: g.tier,
 				source: g.source,
-				note: `Gold at ${g.ratio}${g.low !== undefined && g.high !== undefined ? ` (${g.low}–${g.high})` : ''} times its weight in silver, ${g.years[0] === g.years[1] ? g.years[0] : `${g.years[0]}–${g.years[1]}`}${g.years[1] < 1000 ? ' CE' : ''}${g.what ? `: ${g.what}` : ''}. ${citeText(g.cite)}`
+				note: `Gold at ${g.ratio}${g.low !== undefined && g.high !== undefined ? ` (${g.low}–${g.high})` : ''} times its weight in silver, ${goldYears(g.years)}${g.what ? `: ${g.what}` : ''}. ${citeText(g.cite)}`
 			}))
 		]
 	}

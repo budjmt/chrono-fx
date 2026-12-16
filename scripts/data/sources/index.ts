@@ -1254,6 +1254,38 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-15'
 		}
 	},
+	'polybius-21': {
+		id: 'polybius-21',
+		name: 'Polybius 21.32 (Shuckburgh’s translation, Perseus): gold for silver in the Aetolian treaty, 189 BCE',
+		url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0234%3Abook%3D21%3Achapter%3D32',
+		license: 'CC BY-SA (Perseus Digital Library); short quotes',
+		ref: {
+			type: 'book',
+			author: 'Polybius; Shuckburgh, E. S. (trans.)',
+			date: '1889',
+			title: 'The Histories of Polybius',
+			detail: '21.32; Perseus Digital Library, canonical-greekLit tlg0543.tlg001.perseus-eng2',
+			publisher: 'Perseus Digital Library, Tufts University',
+			url: 'https://github.com/PerseusDL/canonical-greekLit',
+			retrieved: '2026-12-15'
+		}
+	},
+	'rolfe-suetonius-julius': {
+		id: 'rolfe-suetonius-julius',
+		name: 'Suetonius, The Deified Julius 54 (Rolfe’s translation, LacusCurtius): Caesar’s Gallic gold sold at 3,000 sesterces a pound',
+		url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html',
+		license: 'Public domain (Loeb, 1913)',
+		ref: {
+			type: 'book',
+			author: 'Suetonius; Rolfe, J. C. (trans.)',
+			date: '1913',
+			title: 'The Lives of the Caesars, vol. I',
+			detail: 'The Deified Julius 54; LacusCurtius',
+			publisher: 'Loeb Classical Library; LacusCurtius (B. Thayer)',
+			url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html',
+			retrieved: '2026-12-15'
+		}
+	},
 	'murray-dem34': {
 		id: 'murray-dem34',
 		name: 'Demosthenes, Against Phormio 39 (Murray’s translation, Perseus): wheat in Athens, about 335 BCE',

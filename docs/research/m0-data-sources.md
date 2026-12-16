@@ -1488,6 +1488,17 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   the Abbasid dinar's gold (Ehrenkreutz: 4.08 g, 4.00 g in 813–832, 3.95 g after 945). Budget figures are accounting
   conversions; the ratio is Near Eastern but feeds the global gold–silver link, so gold and silver money convert into
   each other in every method then. MMIE's 10.5–13.0 (not shipped) is above the stated ratios and below 786–809 and 870. Not found: a figure for 984–1146 (Ashtor reports silver scarce and debased dirhams then, with no rate).
+- **Gold against silver 680–500 BCE, 189–49 BCE and 100–295 CE (2026-12-15, R-033):** Ross and Bettenay (2023,
+  CC BY): Babylonia's naltar gold at 15 about 680, 634 and 606 BCE and 12 about 590 (p. 413, contract dates from the
+  workbook, E, about 90% pure, not adjusted); Ephesus about 625 BCE, 11.7 (after Kroll 2020); Croesus's coins about
+  560 BCE, 12 (after Nimchuk 2002); darics and sigloi from about 546 BCE, 13 (p. 416), D. Polybius 21.32
+  (Shuckburgh, Perseus, CC BY-SA): the Aetolians might pay a third of their indemnity in gold "at the rate of a mina
+  of gold to ten minae of silver", 189–183 BCE, E, a legal term. Sulla's aureus, 84–81 BCE, 11.06, from the workbook
+  (row 108), E. Suetonius, _Julius_ 54 (Rolfe 1913, public domain, LacusCurtius): Caesar sold Gallic gold "at the
+  rate of three thousand sesterces the pound", 58–50 BCE: 750 denarii × 3.7 g / 328.9 g = 8.44 (derived), E, a glut
+  price. 100–295 CE: the workbook's "tariff rate" rows 144–199 (25 denarii an aureus with the denarius at its full
+  silver weight), E, an official tariff and not a market price. With joins (E) gold now has a price in silver from
+  680 BCE on, without a gap.
 - **Gold against silver 1005–1145, from the Cairo Geniza (2026-12-15, R-032):** E. S. D. Goitein, _A Mediterranean
   Society_, vol. I (1967), Appendix D, "The Exchange Rate of Gold and Silver Money", read from a copy in the user's
   cache (copyrighted; figures cited as facts, short quotes; checked by `pnpm data:citations`). Most of its 92

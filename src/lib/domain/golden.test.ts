@@ -3297,8 +3297,8 @@ describe('golden: the Persian daric’s ratio, and the Confessor’s heavy penny
 		near(amount(run(1, 'XAU', -400, 'XAG', -400, 'cti')), (20 * 5.5) / 8.4, 1e-4);
 		expect(run(1, 'XAU', -400, 'XAG', -400, 'cti')).toMatchObject({ tier: 'D' });
 		near(amount(run(1, 'X-XAR', -400, 'XAU', -400, 'cti')) * OZ, 4.31 / ((20 * 5.5) / 8.4), 0.01);
-		// After Alexander (330 BCE) nothing is recorded until 301 CE.
-		expect(run(1, 'XAU', -200, 'XAG', -200, 'cti').ok).toBe(false);
+		// 200–47 BCE since R-033: the treaty, Sulla and Caesar's gold, joined (E).
+		expect(run(1, 'XAU', -130, 'XAG', -130, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 
 	it('weighs the heavy Expanding Cross penny of c. 1052 at 1.65–1.69 g', () => {
@@ -3339,8 +3339,8 @@ describe('golden: gold against silver in Rome, from the aureus (M5)', () => {
 		expect(ratio(80)).toBeLessThan(11);
 		for (const y of [-250, 0, 80])
 			expect(run(1, 'XAU', y, 'XAG', y, 'cti'), `${y}`).toMatchObject({ tier: 'D' });
-		// Not 100–300: the tariff outlived the denarius's silver.
-		expect(run(1, 'XAU', 150, 'XAG', 150, 'cti').ok).toBe(false);
+		// 100–300 since R-033: the tariff at the denarius's full silver weight, E, not a market price.
+		expect(run(1, 'XAU', 150, 'XAG', 150, 'cti')).toMatchObject({ ok: true, tier: 'E' });
 	});
 });
 
@@ -4320,5 +4320,32 @@ describe('golden: gold in silver in the caliphate, from Ashtor (R-032)', () => {
 		expect(run(1, 'XAG', 1020, 'XAU', 1020, 'cti')).toMatchObject({ tier: 'E' });
 		// 984–1004 joined between Ashtor's 983 and Qayrawan, E.
 		expect(run(1, 'XAG', 995, 'XAU', 995, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+	});
+});
+
+describe('golden: gold in silver before the daric and in Rome’s gaps (R-033)', () => {
+	const ratio = (y: number) => amount(run(1, 'XAU', y, 'XAG', y, 'cti'));
+
+	it('takes 680–500 BCE from Babylonia and Anatolia (Ross and Bettenay)', () => {
+		near(ratio(-624), 11.7, 1e-3); // Ephesus, D
+		near(ratio(-559), 12, 1e-3); // Croesus
+		near(ratio(-520), 13, 1e-3); // darics and sigloi
+		expect(run(1, 'XAU', -679, 'XAG', -679, 'cti')).toMatchObject({ tier: 'E' }); // naltar, 15
+		// The Lydian stater now has days of work.
+		expect(run(1, 'X-XLY', -600, 'USD', 2019, 'labour').ok).toBe(true);
+	});
+
+	it('closes 200–47 BCE with Polybius, Sulla and Suetonius, E', () => {
+		near(ratio(-185), 10, 1e-3);
+		near(ratio(-53), (750 * 3.7) / 328.9, 5e-3); // Caesar's Gallic gold
+		expect(run(1, 'XAU', -130, 'XAG', -130, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		expect(run(1, 'X-CNW', -60, 'USD', 2019, 'labour').ok).toBe(true);
+	});
+
+	it('takes 100–295 CE from the Roman tariff rate, E', () => {
+		expect(run(1, 'XAU', 150, 'XAG', 150, 'cti')).toMatchObject({ ok: true, tier: 'E' });
+		near(ratio(150), 11.7, 1e-3);
+		expect(run(1, 'X-INK', 150, 'USD', 2019, 'labour').ok).toBe(true);
+		expect(run(1, 'X-ETA', 280, 'USD', 2019, 'labour').ok).toBe(true);
 	});
 });
