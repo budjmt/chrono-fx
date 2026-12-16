@@ -7,33 +7,10 @@
 		<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)" />
 		<script>
-			// Before first paint. A failure here leaves the page as prerendered.
+			// Before first paint: a saved theme (U6; the page keeps it in sync afterwards).
 			try {
-				var root = document.documentElement;
-				var saved = JSON.parse(localStorage.getItem('tcc:prefs:v1') || '{}');
-			} catch (e) {
-				saved = {};
-			}
-			try {
-				var s = saved.settings || {};
-				// U6: a saved theme (the page keeps it in sync afterwards).
-				if (s.theme === 'light' || s.theme === 'dark') root.dataset.theme = s.theme;
-				// The prerendered page is the default conversion. If a link or the last visit has another,
-				// or it will be written another way, nothing is drawn until the app has that one: the
-				// page then appears once, complete. On a slow connection, the header and an empty panel
-				// come first.
-				var link = /[?&](from|to|amount|toAmount|fromYear|toYear|method)=/.test(location.search);
-				var last = saved.last && saved.last !== 'from=USD&to=EUR&amount=100';
-				if (link || last || s.numberLocale || s.showCodes === false) {
-					root.dataset.pending = '';
-					// Should the app never start, better the default than nothing.
-					setTimeout(function () {
-						if ('pending' in root.dataset) root.dataset.pending = 'slow';
-					}, 1000);
-					setTimeout(function () {
-						delete root.dataset.pending;
-					}, 8000);
-				}
+				var theme = (JSON.parse(localStorage.getItem('tcc:prefs:v1') || '{}').settings || {}).theme;
+				if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
 			} catch (e) {}
 		</script>
 		<style>
@@ -45,6 +22,34 @@
 		</style>
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		%sveltekit.head%
+		<script>
+			// After the head, which has the bundled rates' date. A failure leaves the page as prerendered.
+			try {
+				var root = document.documentElement;
+				var saved = JSON.parse(localStorage.getItem('tcc:prefs:v1') || '{}') || {};
+				var s = saved.settings || {};
+				// The prerendered page is the default conversion at the bundled rates. If a link or the
+				// last visit has another conversion, it will be written another way, or an earlier visit
+				// saved newer live rates (src/lib/data/rates/saved.ts), nothing is drawn until the app
+				// has it: the page then appears once, complete. On a slow connection, the header and an
+				// empty panel come first.
+				var link = /[?&](from|to|amount|toAmount|fromYear|toYear|method)=/.test(location.search);
+				var last = saved.last && saved.last !== 'from=USD&to=EUR&amount=100';
+				var bundled = document.querySelector('meta[name="rates-date"]');
+				var rates = JSON.parse(localStorage.getItem('tcc:rates:v1') || 'null');
+				var newer = !!(bundled && rates && rates.snapshot && rates.snapshot.date > bundled.content);
+				if (link || last || newer || s.numberLocale || s.showCodes === false) {
+					root.dataset.pending = '';
+					// Should the app never start, better the default than nothing.
+					setTimeout(function () {
+						if ('pending' in root.dataset) root.dataset.pending = 'slow';
+					}, 1000);
+					setTimeout(function () {
+						delete root.dataset.pending;
+					}, 8000);
+				}
+			} catch (e) {}
+		</script>
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>

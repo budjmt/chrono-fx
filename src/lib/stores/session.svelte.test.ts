@@ -68,6 +68,41 @@ describe('AppSession', () => {
 		expect(calls).toBe(2);
 	});
 
+	it('shows the last visit’s live rates until today’s arrive, and keeps those', async () => {
+		const m = new Map<string, string>();
+		const store = {
+			getItem: (k: string) => m.get(k) ?? null,
+			setItem: (k: string, v: string) => void m.set(k, v)
+		};
+		const day = (date: string, eur: number) => ({
+			...snapshot,
+			date,
+			rates: {
+				...snapshot.rates,
+				EUR: { perUsd: eur, date, source: 'frankfurter', tier: 'A' as const }
+			}
+		});
+		const first = new AppSession(index, snapshot, {
+			hasTemporal: () => true,
+			loadLiveRates: () =>
+				Promise.resolve({ snapshot: day('2026-12-01', 0.93), stale: [], missing: [] })
+		});
+		await first.start(new URLSearchParams(), 'en-US', { store });
+
+		let seenAtStart: number | undefined;
+		const next = new AppSession(index, snapshot, {
+			hasTemporal: () => true,
+			loadLiveRates: () => {
+				seenAtStart = next.conv.snapshot?.rates.EUR?.perUsd;
+				return Promise.reject(new Error('offline'));
+			}
+		});
+		await next.start(new URLSearchParams(), 'en-US', { store });
+		expect(seenAtStart).toBe(0.93);
+		expect(next.conv.snapshot?.rates.EUR?.perUsd).toBe(0.93);
+		expect(next.ratesNotice).toContain('2026-12-01');
+	});
+
 	it('falls back to the bundled rates with a notice when providers fail', async () => {
 		const s = new AppSession(index, snapshot, {
 			hasTemporal: () => true,

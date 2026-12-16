@@ -932,7 +932,8 @@
 		conv.amountStyle = amountStyle;
 		conv.numberNames = extremes === 'names';
 		void session.start(new URLSearchParams(page.url.search), numberLocale || browserLocale, {
-			last: prefs.last
+			last: prefs.last,
+			store: browserStorage()
 		});
 		// The link has been read: a marker for tests that must not race hydration.
 		document.documentElement.dataset.hydrated = 'true';
@@ -1131,6 +1132,9 @@
 
 <svelte:head>
 	<title>ChronoFX</title>
+	<!-- The bundled rates' date, for app.html: newer live rates saved by an earlier visit hide the
+	     page until the app shows them. -->
+	<meta name="rates-date" content={data.rates.date} />
 	<!-- One small image holds every currency icon; fetch it with the page, not after. (Not in
 	     the single-file build, where it is already in the page.) -->
 	{#if !SPRITE_URL.startsWith('data:')}

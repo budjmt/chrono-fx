@@ -13,6 +13,7 @@ import {
 	loadSummary as defaultLoadSummary
 } from '#lib/data/loader.js';
 import { loadLiveRates as defaultLoadLiveRates } from '#lib/data/rates/live.js';
+import { readSavedRates, saveRates } from '#lib/data/rates/saved.js';
 import { hasTemporal as defaultHasTemporal } from '#lib/domain/period.js';
 import type {
 	CurrencyId,
@@ -71,6 +72,8 @@ class Lazy<T> {
 export interface StartOptions {
 	/** The last conversion (URL params), used when the link names nothing. */
 	last?: string;
+	/** Where the last live rates are kept between visits (localStorage). */
+	store?: Pick<Storage, 'getItem' | 'setItem'>;
 }
 
 export class AppSession {
@@ -161,6 +164,13 @@ export class AppSession {
 		} else {
 			this.linkProblems = this.conv.applyLink(params);
 		}
+		// The last visit's live rates, if newer than the page's: shown until today's arrive, so the
+		// figures don't change in front of the reader (app.html hides the page until then).
+		const saved = readSavedRates(opts.store, this.bundled);
+		if (saved) {
+			this.conv.snapshot = saved.snapshot;
+			this.staleRates = new Set(saved.stale);
+		}
 		this.ready = true;
 
 		// D6: live rates straight from the providers; the prerendered snapshot stays as fallback.
@@ -177,8 +187,10 @@ export class AppSession {
 			});
 			this.conv.snapshot = live.snapshot;
 			this.staleRates = new Set(live.stale);
+			saveRates(opts.store, live);
 		} catch {
-			this.ratesNotice = `Couldn’t fetch live rates — showing rates from ${this.bundled.date}.`;
+			const date = saved?.snapshot.date ?? this.bundled.date;
+			this.ratesNotice = `Couldn’t fetch live rates — showing rates from ${date}.`;
 		}
 	}
 
