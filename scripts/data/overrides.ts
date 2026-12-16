@@ -3659,6 +3659,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		trim: false,
 		alt: '1 won note of the Central Bank of North Korea, 1947'
 	},
+	'X-BOS': {
+		file: 'Monnaie - Bolivie, République, 8 soles, 1832 - btv1b113469566 (1 of 2).jpg',
+		shape: 'coin',
+		alt: 'Silver 8 soles of Bolivia with the head of Bolívar, 1832 (Bibliothèque nationale de France)'
+	},
 	'X-NPM': {
 		file: 'Mohar Nepal KM454 2 1774 1ar3085 (8524637988).jpg',
 		shape: 'coin',
@@ -7449,6 +7454,28 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '1947-100won-1.jpg',
 			shape: 'note',
 			alt: '100 won note of the Central Bank of North Korea, 1947'
+		}
+	],
+	'X-BOS': [
+		{
+			file: 'Monnaie - Bolivie, République, 8 soles, 1832 - btv1b113469566 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 8 soles of Bolivia with the head of Bolívar, 1832 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Bolivie, République, 8 soles, 1844 - btv1b11346959j (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 8 soles of Bolivia, 1844 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Sol (Bolivia) de 1858 (anverso).jpg',
+			shape: 'coin',
+			alt: 'Silver 1 sol of Bolivia, 1858'
+		},
+		{
+			file: 'Monnaie - Bolivie, République, 8 soles, 1863 - btv1b11346960x (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 8 soles of Bolivia, 1863 (Bibliothèque nationale de France)'
 		}
 	],
 	'X-NPM': [

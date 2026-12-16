@@ -2743,7 +2743,8 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   Catalan lliura (`X-ESB`) coin of the 1500s, a Milanese (`X-ITM`) coin of 1252–1299, and a Viennese pfund
   (`X-ATP`) coin of the 1400s. And from 2026-12-15: any picture of the East African florin (`X-EAF`, 1920), whose
   only coin on Commons looks like a screenshot of a grading service's photograph, and of the Moroccan rial
-  (`X-MAR`, 1882–1920), whose coins on Commons come from a grading service's photographs or are of 1859–1873.
+  (`X-MAR`, 1882–1920), whose coins on Commons come from a grading service's photographs or are of 1859–1873; and
+  a coin of the Afghan rupee (`X-AFR`, 1891–1922), whose two on Commons come from collectors' sites.
 - **Question:** a freely licensed (or public-domain) photograph of each, with its source, licence, and the year or
   reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.

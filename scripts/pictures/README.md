@@ -370,6 +370,10 @@ own work, include a photograph of a coin in a grading service's holder, and the 
 by grade; the Bibliothèque nationale's Moroccan coins there are of 1859–1873. The Cape Verdean
 real's 40 réis, filed on Commons as 1847, is the Prince Regent João's of 1814, as its description
 and legend show; its caption now says so, and its icon is cropped to the coin.
+The Bolivian sol has the Bibliothèque nationale's 8 soles of 1832, 1844 and 1863 and a sol of 1858
+(KENOM, CC0); the 8 soles of 1834 and 2 soles of 1863 on Commons come from dealers (cgb, GoCoins)
+and were left out. The Afghan rupee (1891–1922) has no coin: the two on Commons were taken from
+collectors' sites, and KENOM has none.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
