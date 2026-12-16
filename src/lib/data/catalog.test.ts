@@ -136,6 +136,14 @@ describe('issuers', () => {
 		expect(koruna.notation).toMatchObject({ position: 'after' });
 	});
 
+	it('shows the occupation złoty without Poland’s flag, but written the Polish way', () => {
+		const zloty = index.get('X-PLG')!;
+		expect(zloty.issuers).toEqual(['PL']);
+		expect(zloty.images?.some((i) => i.kind === 'flag' || i.kind === 'era-flag')).toBe(false);
+		expect(zloty.icon?.kind).toBe('note');
+		expect(zloty.notation).toMatchObject({ position: 'after', space: true });
+	});
+
 	it('names the polities no country stands for', () => {
 		expect(index.get('X-XRS')!.issuers).toEqual(['X-ROM', 'X-BYZ']);
 		expect(catalog.territoryNames).toMatchObject({

@@ -8295,6 +8295,17 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']);
 
 /**
+ * Currencies shown without their country's flag, though still written its way (CLDR): issued by an
+ * occupation authority, not the state whose flag the code finds, and with no flag of their own
+ * that can be shown. Unlike FILED_UNDER, which also drops the country's notation.
+ */
+export const NO_FLAG: Record<string, string> = {
+	// The General Government's bank of issue under German occupation; Poland's flag was the
+	// government in exile's. (The Protectorate koruna has its own era flag, FLAG_ERAS.)
+	'X-PLG': 'the General Government, 1940–1945'
+};
+
+/**
  * Pictures in a currency's Wikipedia infobox that are left out (spec D15): photographs taken from a
  * dealer's or collector's site.
  * - Phoenix coin.jpg: the Greek phoenix (X-GRP), a Classical Numismatic Group photograph.

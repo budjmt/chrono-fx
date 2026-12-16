@@ -39,6 +39,7 @@ import {
 	FLAG_ERAS,
 	WITHDRAWN_TERRITORIES,
 	FILED_UNDER,
+	NO_FLAG,
 	type OutsideFile
 } from './overrides.js';
 import {
@@ -339,7 +340,8 @@ export function choosePictures(
 	const flags = new Map<string, { current?: Plan; era?: Plan }>();
 	for (const c of currencies) {
 		const issuer = issuerOf(c);
-		if (!issuer) continue;
+		// Still its country's currency for the issuer's last one (lastOf), but without its flag.
+		if (!issuer || NO_FLAG[c.id]) continue;
 		const entry: { current?: Plan; era?: Plan } = {};
 		if ((c.validTo === undefined || lastOf(issuer) === c) && hasCurrentFlag(issuer))
 			entry.current = { kind: 'flag', territory: issuer, alt: `Flag of ${nameOf(issuer)}` };
