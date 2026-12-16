@@ -1496,6 +1496,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   but it replaced Egyptian money at no stated rate), the Belgian franc (its 1832 rate is to the Brabant gulden, not the
   Dutch), the kyat (the Burmese rupee is not catalogued), and the CFP, Djibouti and Comorian francs (pegs, not
   changeovers).
+  Then the pesos the colones, lempira and sucre replaced, added by the user's decision: the Costa Rican (1850–1896),
+  Salvadoran (1877–1919), Honduran (1862–1931) and Ecuadorian (to 1884) pesos (`X-CRP`, `X-SVO`, `X-HNP`, `X-ECP`),
+  each replaced at par. Only the Ecuadorian has values: pegged to the franc at 5 from 1856, C. The others have no rates
+  or prices before their successors (Clio Infra has none either), so they show in the lineage but don't convert; the
+  Salvadoran peso was "initially" at 5 francs, but the article gives no years for the peg.
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the

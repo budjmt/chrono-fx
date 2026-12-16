@@ -976,6 +976,18 @@ export const FX_PEGS: {
 		cite: wiki('Bahamian pound', 'It was equivalent to the pound sterling')
 	},
 	{
+		id: 'X-ECP',
+		to: 'X-FRR',
+		ratio: 1 / 5,
+		years: [1856, 1883],
+		tier: 'C',
+		note: 'Derived from a fixed rate. One peso was five French francs.',
+		cite: wiki(
+			'Ecuadorian peso',
+			'In 1856, the currency was pegged to the French franc, with 1 peso = 5 francs.'
+		)
+	},
+	{
 		id: 'PES',
 		to: 'X-FRR',
 		ratio: 1 / 5,

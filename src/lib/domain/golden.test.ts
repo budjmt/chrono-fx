@@ -2190,6 +2190,13 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XSN', 500, 'XAG', 500, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('pegs the Ecuadorian peso at 5 francs, and joins the Central American pesos to their successors (R-024)', () => {
+		near(amount(run(1, 'X-ECP', 1870, 'X-FRR', 1870, 'cti')), 5, 1e-9);
+		expect(run(1, 'X-ECP', 1870, 'X-FRR', 1870, 'cti')).toMatchObject({ tier: 'C' });
+		// No rates or prices before the colón, so the Costa Rican peso shows but doesn't convert.
+		expect(run(1, 'X-CRP', 1880, 'USD', 1880, 'cti').ok).toBe(false);
+	});
+
 	it('weighs the Lydian stater, siglos, Seleucid and Parthian drachms and kārṣāpaṇa by their metal (R-024)', () => {
 		const OZ = 31.1034768;
 		const g = (id: string, year: number, metal: 'XAU' | 'XAG') =>

@@ -146,6 +146,78 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'GTQ', date: '1925', ratio: 60, article: 'Guatemalan peso' }]
 	},
 	{
+		id: 'X-CRP',
+		name: 'Costa Rican peso',
+		aliases: ['Costa Rica', 'peso'],
+		issuers: ['CR'],
+		region: 'americas',
+		years: [1850, 1895],
+		economy: 'CR',
+		cite: wiki(
+			'Costa Rican peso',
+			'The peso was the currency of Costa Rica between 1850 and 1896.'
+		),
+		units: {
+			units: [u(8, 'real', 'reales', 'to 1864'), u(100, 'centavo', undefined, 'from 1864')],
+			quote:
+				'It was initially subdivided into 8 reales and circulated alongside the earlier currency, the real, until 1864, when Costa Rica decimalized and the peso was subdivided into 100 centavos.'
+		},
+		successors: [{ to: 'CRC', date: '1896', ratio: 1, article: 'Costa Rican peso' }]
+	},
+	{
+		id: 'X-SVO',
+		name: 'Salvadoran peso',
+		aliases: ['El Salvador', 'peso'],
+		issuers: ['SV'],
+		region: 'americas',
+		years: [1877, 1918],
+		economy: 'SV',
+		cite: wiki(
+			'Salvadoran peso',
+			'The peso was the currency of El Salvador between 1877 and 1919.'
+		),
+		units: {
+			units: [u(8, 'real', 'reales', 'to 1889'), u(100, 'centavo', undefined, 'from 1889')],
+			quote: [
+				'The peso replaced the Salvadoran and Central American Republic reales, at a rate of 8 reales = 1 peso.',
+				'In 1889, El Salvador decimalized, with the peso subdivided into 100 centavos'
+			]
+		},
+		successors: [{ to: 'SVC', date: '1919', ratio: 1, article: 'Salvadoran peso' }]
+	},
+	{
+		id: 'X-HNP',
+		name: 'Honduran peso',
+		aliases: ['Honduras', 'peso'],
+		issuers: ['HN'],
+		region: 'americas',
+		years: [1862, 1930],
+		economy: 'HN',
+		cite: wiki('Honduran peso', 'The peso was the currency of Honduras between 1862 and 1931.'),
+		units: {
+			units: [u(8, 'real', 'reales', 'to 1871'), u(100, 'centavo', undefined, 'from 1871')],
+			quote: 'In 1871, the currency was decimalized, with the peso subdivided into 100 centavos.'
+		},
+		successors: [{ to: 'HNL', date: '1931', ratio: 1, article: 'Honduran peso' }]
+	},
+	{
+		id: 'X-ECP',
+		name: 'Ecuadorian peso',
+		aliases: ['Ecuador', 'peso'],
+		issuers: ['EC'],
+		region: 'americas',
+		// Pegged to the franc from 1856; adopted formally in 1871; the sucre from 1884.
+		years: [1856, 1883],
+		economy: 'EC',
+		cite: wiki('Ecuadorian peso', "The peso served as Ecuador's currency until 1884."),
+		units: {
+			units: [u(8, 'real', 'reales', 'to 1871'), u(100, 'centavo', undefined, 'from 1871')],
+			quote:
+				'The peso was formally adopted as the currency of Ecuador in 1871, replacing the real at a rate of 1 peso = 8 reales. It was subdivided into 100 centavos.'
+		},
+		successors: [{ to: 'ECS', date: '1884', ratio: 1, article: 'Ecuadorian peso' }]
+	},
+	{
 		id: 'X-NIR',
 		name: 'Nicaraguan córdoba (1912–1988)',
 		aliases: ['Nicaragua'],
