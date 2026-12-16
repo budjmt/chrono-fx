@@ -21,6 +21,8 @@ export interface LineageEvent {
 	kind: 'merge' | 'split' | 'change' | 'start' | 'end';
 	/** A start that is only where the currency's data begins: it was in use before. */
 	fromData?: true;
+	/** Where a commodity's figures begin (`LineageSpan.commodity`). */
+	commodity?: true;
 }
 
 /** When a currency was in use, as the catalog gives it. */
@@ -31,6 +33,11 @@ export interface LineageSpan {
 	validTo?: Year;
 	/** `validFrom` is where its data begins, not when it came into use. */
 	validFromIsDataStart?: boolean;
+	/**
+	 * A commodity (gold, wheat, a day's work), with no lineage: `validFrom` is where its figures
+	 * begin, and its line starts there with a lead-in.
+	 */
+	commodity?: boolean;
 }
 
 /**
@@ -246,7 +253,8 @@ function spanEvents(links: readonly LineageLink[], spans: readonly LineageSpan[]
 		if (s.validFrom !== undefined && starts)
 			out.push({
 				...lone(s.id, yearDate(s.validFrom), 'start'),
-				...(s.validFromIsDataStart ? { fromData: true as const } : {})
+				...(s.validFromIsDataStart || s.commodity ? { fromData: true as const } : {}),
+				...(s.commodity ? { commodity: true as const } : {})
 			});
 		const ends = !predecessors.has(s.id) || going.has(s.id);
 		if (s.validTo !== undefined && ends && seen.every((y) => y <= s.validTo!))

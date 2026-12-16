@@ -105,3 +105,17 @@ test('an arrow on a long line goes to its other end', async ({ page }) => {
 	await dialog.getByRole('button', { name: /^To where XBS · .* starts, 2600 BCE/ }).click();
 	await expect(page.locator(':focus')).toHaveAccessibleName(/shekel .* comes into use/);
 });
+
+test('commodities start where their figures begin, wheat after barley', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Currency lineage' }).click();
+	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	const barley = dialog.getByRole('button', { name: /^3300 BCE: Barley.*its figures begin here/ });
+	await expect(barley).toHaveText('XBL');
+	await expect(
+		dialog.getByRole('button', { name: /^1595 BCE: Wheat.*its figures begin here/ })
+	).toHaveText('XWT');
+	await dialog.getByRole('button', { name: /^2450 BCE: Gold/ }).click();
+	await expect(page.locator('.card-pop .about')).toContainText('It is a commodity');
+});

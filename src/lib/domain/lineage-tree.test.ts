@@ -237,3 +237,25 @@ describe('a start that is only where the figures begin', () => {
 		expect(start.points[0]!.role).toBe('through');
 	});
 });
+
+describe('a commodity', () => {
+	it('starts where its figures begin, dotted, and runs on to the present', () => {
+		const t = lineageTimeline(
+			[link('A', 'B', '1800')],
+			[
+				{ id: 'A', validFrom: 1700, validTo: 1800 },
+				{ id: 'B', validFrom: 1800 },
+				{ id: 'XAU', validFrom: -2449, commodity: true }
+			]
+		);
+		expect(t.rows[0]!.event).toMatchObject({
+			year: -2449,
+			to: ['XAU'],
+			fromData: true,
+			commodity: true
+		});
+		const seg = t.segments.find((s) => s.currency === 'XAU')!;
+		expect(seg.before).toBe(true);
+		expect(seg.present).toBe(true);
+	});
+});

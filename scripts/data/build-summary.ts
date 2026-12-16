@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { type ConversionContext } from '../../src/lib/domain/convert.js';
+import { type ConversionContext, convert } from '../../src/lib/domain/convert.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 import { SLIDER_FIRST_YEAR, yearOf } from '../../src/lib/domain/period.js';
 import type {
@@ -109,6 +109,35 @@ export function buildSummary(
 		return Object.keys(out).length ? out : undefined;
 	};
 
+	/**
+	 * A commodity's first year with figures: the first in which it converts, by any method, to
+	 * another commodity or a currency then in use. From 5000 BCE (astronomical -4999).
+	 */
+	const firstFigures = (c: Currency): Year | undefined => {
+		const others = catalog.currencies.filter((o) => o.id !== c.id);
+		for (let y = -4999; y < now; y++) {
+			const then = others.filter(
+				(o) =>
+					(o.validFrom === undefined || o.validFrom <= y) &&
+					(o.validTo === undefined || y <= o.validTo)
+			);
+			for (const o of then)
+				for (const method of ['cti', 'itc'] as const) {
+					const r = convert(
+						{
+							amount: 1,
+							from: { currency: c.id, pin: { year: y } },
+							to: { currency: o.id, pin: { year: y } },
+							method
+						},
+						ctx
+					);
+					if (r.ok) return y;
+				}
+		}
+		return undefined;
+	};
+
 	const currencies: Record<string, CurrencySummary> = {};
 	// Its own codes, for one known by several; their changeovers aren't other currencies.
 	const codesOf = (c: (typeof catalog.currencies)[number]) =>
@@ -162,13 +191,16 @@ export function buildSummary(
 			[...prices, ...fx].flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i))
 		);
 		const goods = byGoods(c, covered);
+		const first =
+			c.validFrom === undefined && c.validTo === undefined ? firstFigures(c) : undefined;
 		currencies[c.id] = {
 			prices,
 			fx,
 			...(goods ? { goods } : {}),
 			...(predecessors.length ? { predecessors } : {}),
 			...(successors.length ? { successors } : {}),
-			...(splits.length ? { splits } : {})
+			...(splits.length ? { splits } : {}),
+			...(first !== undefined ? { firstFigures: first } : {})
 		};
 	}
 	return { currencies };

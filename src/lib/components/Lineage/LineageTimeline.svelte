@@ -12,6 +12,7 @@
 		type LineageEvent,
 		type LineagePoint,
 		type LineageRow,
+		type LineageSpan,
 		type RowPoint
 	} from '#lib/domain/lineage-tree.js';
 	import { formatDate, formatYear } from '#lib/domain/period.js';
@@ -70,13 +71,16 @@
 		ondetails: (id: CurrencyId) => void;
 	} = $props();
 
-	/** The lineage's families, and a family of its own for each currency in no changeover. */
+	/**
+	 * The lineage's families, and a family of its own for each currency in no changeover; the
+	 * commodities among them, which have no years, from where their figures begin.
+	 */
 	const families = $derived.by(() => {
 		if (!links) return [];
 		const linked = lineageFamilies(links);
 		const seen = new Set(linked.flatMap((f) => f.currencies));
 		const alone = index.all
-			.filter((c) => !seen.has(c.id) && (c.validFrom !== undefined || c.validTo !== undefined))
+			.filter((c) => !seen.has(c.id))
 			.map((c) => ({ id: c.id, currencies: [c.id], links: [] }));
 		return [...linked, ...alone];
 	});
@@ -113,7 +117,16 @@
 	const timeline = $derived(
 		lineageTimeline(
 			shown.flatMap((f) => f.links),
-			shown.flatMap((f) => f.currencies.map((id) => index.get(id)).filter((c) => c !== undefined))
+			shown.flatMap((f) =>
+				f.currencies.flatMap((id): LineageSpan[] => {
+					const c = index.get(id);
+					if (!c) return [];
+					if (c.validFrom !== undefined || c.validTo !== undefined) return [c];
+					// A commodity: from its first figures, once the summary gives them.
+					const from = summary?.currencies[id]?.firstFigures;
+					return from === undefined ? [] : [{ id, validFrom: from, commodity: true }];
+				})
+			)
 		)
 	);
 	const currencyCount = $derived(families.reduce((n, f) => n + f.currencies.length, 0));
@@ -333,6 +346,7 @@
 	/** In words, for screen readers. */
 	function sentence(e: LineageEvent): string {
 		const n = fullName;
+		if (e.commodity) return `${n(e.to[0]!)}: its figures begin here; it has no lineage`;
 		if (e.kind === 'start' && e.fromData)
 			return `${n(e.to[0]!)}: its figures begin here; it was in use before`;
 		if (e.kind === 'start') return `${n(e.to[0]!)} comes into use`;
@@ -801,7 +815,10 @@
 				{#each picked.rows as row, k (k)}
 					{@const e = row.event}
 					<p class="what">
-						{#if e.kind === 'start' && e.fromData}
+						{#if e.commodity}
+							{@render currency(e.to[0]!)} is valued from this year, where the app's figures for it begin.
+							It is a commodity, with no lineage of its own, and was used before.
+						{:else if e.kind === 'start' && e.fromData}
 							{@render currency(e.to[0]!)} was in use before this year: its figures here begin in it,
 							and the year it came into use isn't sourced yet.
 						{:else if e.kind === 'start'}

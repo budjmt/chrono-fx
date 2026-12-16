@@ -576,6 +576,11 @@ export interface CurrencySummary {
 	 * sterling's Ceylon rupee (1872), the Australian dollar's kina (1975).
 	 */
 	splits?: CurrencyId[];
+	/**
+	 * For a commodity, which has no years of use (gold, wheat, a day's work): the first year it
+	 * converts to anything, where its figures begin. The lineage screen starts its line there.
+	 */
+	firstFigures?: Year;
 }
 
 /** What a currency is divided into: 100 cents (¢). */
