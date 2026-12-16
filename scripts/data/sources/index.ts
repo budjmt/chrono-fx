@@ -2957,6 +2957,19 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://mabel.wwu.edu/do/ce6ce747-4d23-49a1-9107-247e9cb0d703'
 		}
 	},
+	'enwiki-tunisian-rial': {
+		id: 'enwiki-tunisian-rial',
+		name: 'Wikipedia — Tunisian rial (its silver standard from 1855)',
+		url: 'https://en.wikipedia.org/wiki/Tunisian_rial',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Tunisian rial',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Tunisian_rial',
+			retrieved: '2026-12-15'
+		}
+	},
 	'enwiki-thai-baht': {
 		id: 'enwiki-thai-baht',
 		name: 'Wikipedia — Thai baht (the silver baht, 1856–1902)',

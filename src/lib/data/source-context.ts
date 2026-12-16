@@ -366,6 +366,12 @@ export const CONTEXT: Record<
 		context:
 			'Chinese cash by the silver it fetched, in cash to the ounce (tael) of silver, at 37.301 g to the tael, taken as pure. Song (960–1249): Peng’s summary by half-century of the prices he collected, 700–800 at first and 3,000–3,300 by the late twelfth century, in cash as Song prices were written (“reduced hundreds”, probably 77 coins to the 100). Ming (1368–1638): the silver a string of standard coins fetched, from 1 ounce in 1368 to 2 in 1589, and 800 cash in Beijing in 1638. Qing: market prices by year and place, 1644–1867 (rough, D: one place or a few, each year the middle), then a figure a year for 1870–1907 (C). The Yuan, which used paper money, has none.'
 	},
+	'enwiki-tunisian-rial': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Tunisian rial by its legal standard from 1855: 2.7873 g of pure silver (or 0.17716 g of gold). From 1887 it is pegged at 60 French centimes instead, the rate at which the franc replaced it in 1891.'
+	},
 	'enwiki-thai-baht': {
 		group: 'fx',
 		tier: 'C',

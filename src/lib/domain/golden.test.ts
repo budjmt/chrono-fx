@@ -2191,6 +2191,11 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-XSN', 500, 'XAG', 500, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('values the Tunisian rial by its silver standard of 1855 (R-024)', () => {
+		near(amount(run(1, 'X-TNR', 1870, 'XAG', 1870, 'cti')), 2.7873 / 31.1034768, 1e-5);
+		expect(run(1, 'X-TNR', 1870, 'XAG', 1870, 'cti')).toMatchObject({ tier: 'B' });
+	});
+
 	it('pegs the Tunisian rial at 60 centimes and the Moroccan rial at 5 francs (R-024)', () => {
 		near(amount(run(1, 'X-TNR', 1888, 'X-FRR', 1888, 'cti')), 0.6, 1e-5);
 		near(amount(run(1, 'X-MAR', 1900, 'X-FRR', 1900, 'cti')), 5, 1e-5);

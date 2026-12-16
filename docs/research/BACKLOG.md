@@ -1545,6 +1545,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Indian rupees, then 4 shillings sterling) are undated. Still without a stated rate: the Romanian leu of 1867 (from the
   Wallachian leu), the litas of 1922 (from the ostmark), the balboa of 1904 (from the Colombian peso), and the
   Djiboutian and Comorian francs.
+  The Tunisian rial now has values for 1855–1886 from its 1855 standard (2.7873 g of silver, B), joining the 60-centime
+  peg of 1887.
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the

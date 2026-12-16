@@ -3898,6 +3898,26 @@ const THAI_EARLY: Standard[] = [
 	tical([1823, 1855], 'D')
 ];
 
+/**
+ * The Tunisian rial from 1855 (R-024, 2026-12-15): Wikipedia's bimetallic standard, held until 1886. From
+ * 1887 a peg to the French franc (curation.ts) takes over.
+ */
+const TUNIS_STANDARDS: Standard[] = [
+	{
+		years: [1855, 1886],
+		grams: 2.7873,
+		tier: 'B',
+		how: 'The rial’s legal standard from 1855: 2.7873 g of pure silver, or 0.17716 g of pure gold.',
+		cites: [
+			wiki(
+				'Tunisian rial',
+				'From 1855, the rial was on a bimetallic standard of 1 rial = 0.17716 grams pure gold or 2.7873 grams pure silver.'
+			)
+		],
+		source: 'enwiki-tunisian-rial'
+	}
+];
+
 const THAI_STANDARDS: Standard[] = [
 	{
 		years: [1856, 1873],
@@ -10951,6 +10971,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-INM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MUGHAL_STANDARDS) },
 	{ id: 'X-DEH', hub: 'XAG', reach: REACH, anchors: anchorsOf(BANCO_STANDARDS) },
 	{ id: 'X-THS', hub: 'XAG', reach: REACH, anchors: anchorsOf([...THAI_EARLY, ...THAI_STANDARDS]) },
+	{ id: 'X-TNR', hub: 'XAG', reach: REACH, anchors: anchorsOf(TUNIS_STANDARDS) },
 	{ id: 'X-ATT', hub: 'XAG', reach: REACH, anchors: anchorsOf(MTT_STANDARDS) },
 	{
 		id: 'X-CNW',
@@ -11166,6 +11187,7 @@ export const ANCIENT_CITES = [
 		...BANCO_STANDARDS,
 		...THAI_EARLY,
 		...THAI_STANDARDS,
+		...TUNIS_STANDARDS,
 		...MTT_STANDARDS,
 		...CASH_STANDARDS,
 		...TAEL_STANDARDS,
