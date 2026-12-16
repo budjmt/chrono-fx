@@ -132,6 +132,25 @@ describe('golden: fixed legal ratios', () => {
 });
 
 describe('golden: historical exchange rates', () => {
+	it('legal pars fill the years before yearly rates begin', () => {
+		const cases: [string, number, string, number][] = [
+			['X-NOR', 1850, 'X-DKR', 2],
+			['CHF', 1851, 'X-FRR', 1],
+			['X-GRR', 1870, 'X-FRR', 1],
+			['COP', 1880, 'X-FRR', 5],
+			['VEB', 1880, 'X-FRR', 1],
+			['BGO', 1885, 'X-FRR', 1],
+			['HTG', 1900, 'X-FRR', 5],
+			['X-TON', 1930, 'GBP', 1],
+			['X-GTP', 1880, 'X-FRR', 5]
+		];
+		for (const [from, year, to, expected] of cases) {
+			const r = run(1, from, year, to, year);
+			near(amount(r), expected, 0.001);
+			expect(r.ok && r.tier).toBe('C'); // the franc's own values are C in these years
+		}
+	});
+
 	it('the Romanian leu at par with the franc before its yearly rates (1867–1881)', () => {
 		const r = run(1, 'X-ROE', 1870, 'X-FRR', 1870);
 		near(amount(r), 1, 0.001);

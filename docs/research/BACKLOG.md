@@ -1991,6 +1991,13 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   law's par with the French franc for 1867–1881 (C; English Wikipedia, "Romanian leu": 5 g of 83.5% silver or
   0.29032 g of gold, 20-franc pieces at par for 20 lei). A market series for the leu's paper and silver in the
   1870s (the war years 1877–1878 above all) would replace it.
+  The same way, legal pars from each currency's English Wikipedia article now fill the years before its yearly rates:
+  the speciedaler at two Danish rigsdaler (1819–1874, in the years the rigsdaler has rates: Clio Infra's series has
+  gaps in 1821–1847), and the franc pegs of Switzerland (1850–1851), Greece
+  (1868–1876), Colombia (1871–1885, 5 francs), Venezuela (1879–1886), Bulgaria (1881–1889) and Haiti (1881–1912,
+  5 francs), Guatemala (1870–1894, 5 francs; Spanish Wikipedia dates the suspension to 1895), with the Tongan pound
+  at par with sterling (1921–1935). Pars whose dates the articles leave open (El Salvador's franc peg, Mauritius's dollar, Macau's pataca, the baht's sterling pegs, the
+  Yugoslav dinar's dollar peg, the tögrög's ruble par, Egypt's piastre and Nepal's rupee) are not filled.
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced

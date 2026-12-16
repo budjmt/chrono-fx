@@ -1097,6 +1097,114 @@ export const FX_PEGS: {
 		note: 'Derived from a fixed rate. The Act of 12 April 1900 redeemed the peso at 60 US cents.',
 		cite: doc('usc-48-755', 'at rate of 60 cents per peso')
 	},
+	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
+	{
+		id: 'X-NOR',
+		to: 'X-DKR',
+		ratio: 0.5,
+		years: [1819, 1874],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Norway kept the specie daler of 25.28 g of fine silver, renamed the speciedaler in 1816; Denmark’s rigsbankdaler of 1813 was half of it (96 skilling to 192), and the krone of 1875 replaced them at the same proportion (a quarter of a speciedaler, half a rigsdaler). Notes and coin did not always trade at this par.',
+		cite: wiki('Danish rigsdaler', [
+			'96 skilling made one rigsbankdaler and 192 skilling made one Rigsdaler specie of 25.28 g fine silver.',
+			'An equal valued krone/krona of the monetary union replaced the three currencies at the rate of 1 krone/krona'
+		])
+	},
+	{
+		id: 'CHF',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1850, 1851],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The Federal Coinage Act of 7 May 1850 made the franc Switzerland’s unit, at par with the French franc (4.5 g of fine silver).',
+		cite: wiki('Swiss franc', [
+			'which introduced the franc as the monetary unit of Switzerland.',
+			'The Swiss franc was introduced at par with the French franc, at 4.5 g fine silver'
+		])
+	},
+	{
+		id: 'X-GRR',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1868, 1876],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Greece joined the Latin Monetary Union in 1868, and the drachma became equal to the franc in weight and value. Greek paper money was not always convertible, so the par is the legal value, not a market rate.',
+		cite: wiki('Modern drachma', [
+			'In 1868, Greece joined the Latin Monetary Union, and the drachma became equal in weight and value to the French franc.'
+		])
+	},
+	{
+		id: 'COP',
+		to: 'X-FRR',
+		ratio: 0.2,
+		years: [1871, 1885],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Colombia adopted the gold standard in 1871 with the peso at five French francs; the peg lasted until convertibility was suspended in 1886.',
+		cite: wiki('Colombian peso', [
+			'In 1871, Colombia adopted the gold standard, pegging the peso to the French franc at a rate of 1 peso = 5 francs.',
+			'This peg only lasted until 1886, when convertibility was suspended.'
+		])
+	},
+	{
+		id: 'VEB',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1879, 1886],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The monetary law of 1879 defined the bolívar as 4.5 g of fine silver on the Latin Monetary Union’s principles: the franc’s standard.',
+		cite: wiki('Venezuelan bolívar', [
+			'The coin appeared in the monetary law of 1879, replacing the short-lived venezolano at a rate of five bolívares to one venezolano.',
+			'Initially, the bolívar was defined on the silver standard, equal to 4.5 g fine silver, following the principles of the Latin Monetary Union.'
+		])
+	},
+	{
+		id: 'BGO',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1881, 1889],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The lev was introduced in 1881 equal to the French franc, its coins struck to the Latin Monetary Union’s specifications.',
+		cite: wiki('Bulgarian lev', [
+			"The lev was introduced as Bulgaria's currency in 1881 with a value equal to the French franc.",
+			"Until 1916, Bulgaria's silver and gold coins were issued to the same specifications as those of the Latin Monetary Union."
+		])
+	},
+	{
+		id: 'HTG',
+		to: 'X-FRR',
+		ratio: 0.2,
+		years: [1881, 1912],
+		tier: 'C',
+		note: 'Derived from a fixed rate. In 1881 the gourde was linked to the French franc at 5 francs to the gourde, and coining resumed. Haiti’s paper money often traded below it, so the par is the legal value.',
+		cite: wiki('Haitian gourde', [
+			'In 1881, the gourde was linked to the French franc',
+			'coin production recommenced'
+		])
+	},
+	{
+		id: 'X-TON',
+		to: 'GBP',
+		ratio: 1,
+		years: [1921, 1935],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Tonga’s notes from 1921 were sterling notes, the Tongan pound, until it was devalued to 16 shillings sterling in 1936.',
+		cite: wiki('Tongan pound', [
+			'This was supplemented from 1921 by sterling banknotes issued by the Tongan government which became the Tongan Pound.',
+			'In 1936, one Tongan pound was devalued to be worth 16 shillings sterling, setting the Tongan pound equal to the Australian pound.'
+		])
+	},
+	{
+		id: 'X-GTP',
+		to: 'X-FRR',
+		ratio: 0.2,
+		years: [1870, 1894],
+		tier: 'C',
+		note: 'Derived from a fixed rate. From 1870 the peso was tied to the French franc at five francs; the parity was suspended in 1895 and the peso fell.',
+		cite: doc('eswiki-peso-gt', [
+			'En 1870, el peso estaba vinculado con el franco francés a una tasa de cambio fija de 1 peso = 5 francos.',
+			'Sin embargo, la paridad fue suspendida en 1895 y el valor del peso cayó considerablemente.'
+		])
+	},
 	// R-024 (2026-12-16): the Romanian leu between its law of 1867 and its yearly rates (1882).
 	{
 		id: 'X-ROE',
