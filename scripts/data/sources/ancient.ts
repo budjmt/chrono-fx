@@ -306,7 +306,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Ancient drachma'
 	},
 	{
-		id: 'X-USN',
+		id: 'X-NYD',
 		name: 'New York pound',
 		aliases: [
 			'New York currency',
@@ -327,7 +327,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'New York pound'
 	},
 	{
-		id: 'X-USP',
+		id: 'X-PAD',
 		name: 'Pennsylvania pound',
 		aliases: [
 			'Pennsylvania currency',
@@ -347,7 +347,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Pennsylvania pound'
 	},
 	{
-		id: 'X-USV',
+		id: 'X-VAD',
 		name: 'Virginia pound',
 		aliases: [
 			'Virginia currency',
@@ -367,7 +367,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Virginia pound'
 	},
 	{
-		id: 'X-USM',
+		id: 'X-MAD',
 		name: 'Massachusetts pound',
 		aliases: [
 			'Massachusetts currency',
@@ -391,7 +391,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Massachusetts pound'
 	},
 	{
-		id: 'X-USC',
+		id: 'X-CTD',
 		name: 'Connecticut pound',
 		aliases: [
 			'Connecticut currency',
@@ -412,7 +412,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Connecticut pound'
 	},
 	{
-		id: 'X-USR',
+		id: 'X-RID',
 		name: 'Rhode Island pound',
 		aliases: [
 			'Rhode Island currency',
@@ -434,7 +434,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Rhode Island pound'
 	},
 	{
-		id: 'X-USH',
+		id: 'X-NHD',
 		name: 'New Hampshire pound',
 		aliases: [
 			'New Hampshire currency',
@@ -456,7 +456,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'New Hampshire pound'
 	},
 	{
-		id: 'X-USJ',
+		id: 'X-NJD',
 		name: 'New Jersey pound',
 		aliases: ['New Jersey currency', 'colonial pound', 'Province of New Jersey', 'New Jersey'],
 		minorUnits: 2,
@@ -470,7 +470,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'New Jersey pound'
 	},
 	{
-		id: 'X-USE',
+		id: 'X-DED',
 		name: 'Delaware pound',
 		aliases: ['Delaware currency', 'Three Lower Counties', 'colonial pound', 'Delaware'],
 		minorUnits: 2,
@@ -484,7 +484,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Delaware pound'
 	},
 	{
-		id: 'X-USY',
+		id: 'X-MDD',
 		name: 'Maryland pound',
 		aliases: ['Maryland currency', 'colonial pound', 'Province of Maryland', 'Maryland'],
 		minorUnits: 2,
@@ -498,7 +498,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Maryland pound'
 	},
 	{
-		id: 'X-USO',
+		id: 'X-NCD',
 		name: 'North Carolina pound',
 		aliases: [
 			'North Carolina currency',
@@ -518,7 +518,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'North Carolina pound'
 	},
 	{
-		id: 'X-USS',
+		id: 'X-SCD',
 		name: 'South Carolina pound',
 		aliases: [
 			'South Carolina currency',
@@ -539,7 +539,7 @@ export const ANCIENT: Currency[] = [
 		wiki: 'South Carolina pound'
 	},
 	{
-		id: 'X-USG',
+		id: 'X-GAD',
 		name: 'Georgia pound',
 		aliases: ['Georgia currency', 'colonial pound', 'Province of Georgia', 'Savannah', 'Georgia'],
 		minorUnits: 2,
@@ -10338,10 +10338,10 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-IRT', hub: 'XAU', reach: REACH, anchors: anchorsOf(TUMAN_STANDARDS) },
 	{ id: 'X-EGA', hub: 'XAU', reach: REACH, anchors: anchorsOf(MAMLUK_STANDARDS) },
 	{ id: 'X-EGM', hub: 'XAU', reach: REACH, anchors: anchorsOf(MITHQAL_STANDARDS) },
-	{ id: 'X-USM', hub: 'XAG', reach: 30, anchors: anchorsOf(MASSACHUSETTS_STANDARDS) },
-	{ id: 'X-USC', hub: 'XAG', reach: 30, anchors: anchorsOf(CONNECTICUT_STANDARDS) },
-	{ id: 'X-USR', hub: 'XAG', reach: 30, anchors: anchorsOf(RHODE_ISLAND_STANDARDS) },
-	{ id: 'X-USH', hub: 'XAG', reach: 10, anchors: anchorsOf(NEW_HAMPSHIRE_STANDARDS) },
+	{ id: 'X-MAD', hub: 'XAG', reach: 30, anchors: anchorsOf(MASSACHUSETTS_STANDARDS) },
+	{ id: 'X-CTD', hub: 'XAG', reach: 30, anchors: anchorsOf(CONNECTICUT_STANDARDS) },
+	{ id: 'X-RID', hub: 'XAG', reach: 30, anchors: anchorsOf(RHODE_ISLAND_STANDARDS) },
+	{ id: 'X-NHD', hub: 'XAG', reach: 10, anchors: anchorsOf(NEW_HAMPSHIRE_STANDARDS) },
 	{ id: 'X-TNC', hub: 'XAU', reach: REACH, anchors: anchorsOf(CARTHAGE_STANDARDS) },
 	{ id: 'X-MXC', hub: 'XAG', reach: REACH, anchors: anchorsOf(CACAO_STANDARDS) },
 	{ id: 'X-USW', hub: 'XAG', reach: REACH, anchors: anchorsOf(WAMPUM_STANDARDS) },

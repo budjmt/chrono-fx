@@ -655,7 +655,7 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-TNC': ['TN', 'LY', 'DZ', 'ES', 'IT'], // Carthage, with its Spanish, Sicilian and Sardinian mints
 	'X-MXC': ['MX', 'GT', 'BZ', 'SV', 'HN', 'NI'], // Mesoamerica
 	'X-USW': ['US'], // New England, New Netherland and New York
-	'X-USN': ['US'], // the Province of New York
+	'X-NYD': ['US'], // the Province of New York
 	'X-INV': ['IN'], // R-024: early medieval North India (Deyell)
 	'X-AFS': ['AF', 'PK'],
 	'X-INC': ['IN'],
@@ -670,8 +670,8 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MSC': ['MS'], // R-076: Chalmers only
 	'X-DMC': ['DM'],
 	'X-VGC': ['VG'],
-	'X-USP': ['US'], // the Province of Pennsylvania
-	'X-USV': ['US'], // the Colony of Virginia
+	'X-PAD': ['US'], // the Province of Pennsylvania
+	'X-VAD': ['US'], // the Colony of Virginia
 	'X-ATP': ['AT'], // Vienna and the Habsburg lands
 	'X-DKM': ['DK', 'NO'], // Denmark–Norway
 	'X-DEA': ['DE'], // R-024: Cologne
@@ -690,16 +690,16 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-ESY': ['ES'], // Majorca
 	'X-ITG': ['IT'], // the Republic of Genoa
 	'X-ITM': ['IT'], // the Duchy of Milan
-	'X-USM': ['US'],
-	'X-USC': ['US'],
-	'X-USR': ['US'],
-	'X-USH': ['US'],
-	'X-USJ': ['US'],
-	'X-USE': ['US'],
-	'X-USY': ['US'],
-	'X-USO': ['US'],
-	'X-USS': ['US'],
-	'X-USG': ['US'],
+	'X-MAD': ['US'],
+	'X-CTD': ['US'],
+	'X-RID': ['US'],
+	'X-NHD': ['US'],
+	'X-NJD': ['US'],
+	'X-DED': ['US'],
+	'X-MDD': ['US'],
+	'X-NCD': ['US'],
+	'X-SCD': ['US'],
+	'X-GAD': ['US'],
 	'X-XPD': ['IR', 'TR', 'IQ', 'EG'], // the Achaemenid empire, Persia at its heart
 	'X-XSN': ['IR', 'IQ'], // the Sasanian empire
 	'X-XLY': ['TR'], // Lydia, in western Anatolia
@@ -6484,7 +6484,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Reverse of a thaler dated 1780: every one struck since has carried that date'
 		}
 	],
-	'X-USM': [
+	'X-MAD': [
 		{
 			file: "Ensign of New England (St George's Cross).svg",
 			shape: 'object',
@@ -6521,7 +6521,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Pine Tree shilling of Massachusetts, dated 1652 (struck 1667–1674)'
 		}
 	],
-	'X-USN': [
+	'X-NYD': [
 		{
 			file: 'New York Union Flag (1775).svg',
 			shape: 'object',
@@ -6543,7 +6543,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Ten shillings bill of the Colony of New York, 31 May 1709'
 		}
 	],
-	'X-USP': [
+	'X-PAD': [
 		{
 			file: '1747 Pennsylvania Associators Flag (reconstruction).png',
 			shape: 'object',
@@ -6560,7 +6560,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Threepence bill of the Province of Pennsylvania, 18 June 1764, printed by Benjamin Franklin and David Hall (both sides)'
 		}
 	],
-	'X-USV': [
+	'X-VAD': [
 		{
 			file: 'Seal of the Colony of Virginia MET 148299.jpg',
 			shape: 'object',
@@ -6577,7 +6577,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Three pounds note of the Colony of Virginia, 4 March 1773'
 		}
 	],
-	'X-USC': [
+	'X-CTD': [
 		{
 			file: "Ensign of New England (St George's Cross).svg",
 			shape: 'object',
@@ -6589,7 +6589,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Forty shillings bill of the Colony of Connecticut, 2 January 1775'
 		}
 	],
-	'X-USE': [
+	'X-DED': [
 		{
 			file: 'A map of Maryland with the Delaware counties and the southern part of New Jersey &c (NYPL b14946021-1258620).jpg',
 			shape: 'object',
@@ -6601,7 +6601,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Four shillings bill of Delaware, 1 January 1776'
 		}
 	],
-	'X-USG': [
+	'X-GAD': [
 		{
 			file: 'SavannahColony.JPG',
 			shape: 'object',
@@ -6613,7 +6613,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Forty dollars bill of Georgia, 4 May 1778, issued in dollars'
 		}
 	],
-	'X-USH': [
+	'X-NHD': [
 		{
 			file: "Ensign of New England (St George's Cross).svg",
 			shape: 'object',
@@ -6625,7 +6625,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'One shilling bill of New Hampshire, 1776 (both sides)'
 		}
 	],
-	'X-USJ': [
+	'X-NJD': [
 		{
 			file: 'A new mapp of East and West New Jarsey (sic) - being an exact survey LOC 97683601 (cropped).jpg',
 			shape: 'object',
@@ -6637,7 +6637,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Twelve shillings bill of the Colony of New Jersey, 25 March 1776'
 		}
 	],
-	'X-USO': [
+	'X-NCD': [
 		{
 			file: 'Seal of the Colony of North Carolina (1730–1767, obverse).jpg',
 			shape: 'object',
@@ -6659,7 +6659,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Handwritten three pounds bill of the Province of North Carolina, 27 November 1729'
 		}
 	],
-	'X-USR': [
+	'X-RID': [
 		{
 			file: "Ensign of New England (St George's Cross).svg",
 			shape: 'object',
@@ -6676,7 +6676,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Two pounds bill of the Colony of Rhode Island, 1737–1738 (both sides)'
 		}
 	],
-	'X-USS': [
+	'X-SCD': [
 		{
 			file: 'Moultrie Flag (no text).svg',
 			shape: 'object',
@@ -6693,7 +6693,7 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: "Ten pounds certificate of South Carolina's Provincial Congress, 1 June 1775"
 		}
 	],
-	'X-USY': [
+	'X-MDD': [
 		{
 			file: 'Calvert family banner.svg',
 			shape: 'object',
@@ -8909,19 +8909,19 @@ const THIRTEEN_COLONIES: FlagEra[] = [
 	}
 ];
 export const FLAG_ERAS: Record<string, FlagEra[]> = {
-	'X-USM': THIRTEEN_COLONIES,
-	'X-USN': THIRTEEN_COLONIES,
-	'X-USP': THIRTEEN_COLONIES,
-	'X-USV': THIRTEEN_COLONIES,
-	'X-USS': THIRTEEN_COLONIES,
-	'X-USY': THIRTEEN_COLONIES,
-	'X-USJ': THIRTEEN_COLONIES,
-	'X-USC': THIRTEEN_COLONIES,
-	'X-USH': THIRTEEN_COLONIES,
-	'X-USR': THIRTEEN_COLONIES,
-	'X-USO': THIRTEEN_COLONIES,
-	'X-USE': THIRTEEN_COLONIES,
-	'X-USG': THIRTEEN_COLONIES,
+	'X-MAD': THIRTEEN_COLONIES,
+	'X-NYD': THIRTEEN_COLONIES,
+	'X-PAD': THIRTEEN_COLONIES,
+	'X-VAD': THIRTEEN_COLONIES,
+	'X-SCD': THIRTEEN_COLONIES,
+	'X-MDD': THIRTEEN_COLONIES,
+	'X-NJD': THIRTEEN_COLONIES,
+	'X-CTD': THIRTEEN_COLONIES,
+	'X-NHD': THIRTEEN_COLONIES,
+	'X-RID': THIRTEEN_COLONIES,
+	'X-NCD': THIRTEEN_COLONIES,
+	'X-DED': THIRTEEN_COLONIES,
+	'X-GAD': THIRTEEN_COLONIES,
 	// The Kingdom of Scotland's saltire, not the United Kingdom's flag of 1707 that the code GB finds.
 	'X-GBS': [
 		{

@@ -1234,19 +1234,19 @@ export const LINEAGE: LineageLink[] = [
 	// each pound converts by its own silver, and the ratings are of 1782, not 1793.
 	...(
 		[
-			['X-USM', 6, '6s'],
-			['X-USC', 6, '6s'],
-			['X-USR', 6, '6s'],
-			['X-USH', 6, '6s'],
-			['X-USV', 6, '6s'],
-			['X-USN', 8, '8s'],
-			['X-USO', 8, '8s'],
-			['X-USP', 7.5, '7s 6d'],
-			['X-USJ', 7.5, '7s 6d'],
-			['X-USE', 7.5, '7s 6d'],
-			['X-USY', 7.5, '7s 6d'],
-			['X-USG', 5, '5s'],
-			['X-USS', 32.5, '32s 6d in South Carolina’s paper']
+			['X-MAD', 6, '6s'],
+			['X-CTD', 6, '6s'],
+			['X-RID', 6, '6s'],
+			['X-NHD', 6, '6s'],
+			['X-VAD', 6, '6s'],
+			['X-NYD', 8, '8s'],
+			['X-NCD', 8, '8s'],
+			['X-PAD', 7.5, '7s 6d'],
+			['X-NJD', 7.5, '7s 6d'],
+			['X-DED', 7.5, '7s 6d'],
+			['X-MDD', 7.5, '7s 6d'],
+			['X-GAD', 5, '5s'],
+			['X-SCD', 32.5, '32s 6d in South Carolina’s paper']
 		] as const
 	).map(([id, shillings, rating]) =>
 		link(id, 'USD', '1793', shillings / 20, 'C', {

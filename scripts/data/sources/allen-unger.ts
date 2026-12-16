@@ -427,14 +427,14 @@ const COLONIAL_POUNDS: {
 	basis?: string;
 }[] = [
 	{
-		id: 'X-USN',
+		id: 'X-NYD',
 		geography: 'New York',
 		name: 'New York Pound',
 		ranges: [[1683, 1783]],
 		colony: 'New York'
 	},
 	{
-		id: 'X-USP',
+		id: 'X-PAD',
 		geography: 'Pennsylvania',
 		name: 'Pennsylvania Pound',
 		ranges: [
@@ -444,7 +444,7 @@ const COLONIAL_POUNDS: {
 		colony: 'Pennsylvania'
 	},
 	{
-		id: 'X-USV',
+		id: 'X-VAD',
 		geography: 'Chesapeake',
 		name: 'Virginia Pound',
 		ranges: [
@@ -454,7 +454,7 @@ const COLONIAL_POUNDS: {
 		colony: 'Virginia'
 	},
 	{
-		id: 'X-USJ',
+		id: 'X-NJD',
 		geography: 'New Jersey',
 		name: 'New Jersey Pound',
 		ranges: [
@@ -466,7 +466,7 @@ const COLONIAL_POUNDS: {
 		colony: 'New Jersey'
 	},
 	{
-		id: 'X-USY',
+		id: 'X-MDD',
 		geography: 'Maryland',
 		name: 'Maryland Hard Pound',
 		ranges: [
@@ -479,7 +479,7 @@ const COLONIAL_POUNDS: {
 		colony: 'Maryland'
 	},
 	{
-		id: 'X-USO',
+		id: 'X-NCD',
 		geography: 'North Carolina',
 		name: 'North Carolina Pound',
 		ranges: [
@@ -493,7 +493,7 @@ const COLONIAL_POUNDS: {
 		colony: 'North Carolina'
 	},
 	{
-		id: 'X-USS',
+		id: 'X-SCD',
 		geography: 'South Carolina',
 		name: 'South Carolina Pound',
 		ranges: [
@@ -503,7 +503,7 @@ const COLONIAL_POUNDS: {
 		colony: 'South Carolina'
 	},
 	{
-		id: 'X-USG',
+		id: 'X-GAD',
 		geography: 'Georgia',
 		name: 'Georgia Pound',
 		ranges: [
@@ -517,7 +517,7 @@ const COLONIAL_POUNDS: {
 	{
 		// No table of its own: valued at Pennsylvania's rate, as both rated the dollar at 7s 6d
 		// (Robert Morris, 1782, in Chalmers p. 18). An inference, so D.
-		id: 'X-USE',
+		id: 'X-DED',
 		geography: 'Pennsylvania',
 		name: 'Pennsylvania Pound',
 		ranges: [
