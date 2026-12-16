@@ -132,7 +132,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | open       | Claude Code |                                              |
 | [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       | Claude Code |                                              |
 | [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | blocked    | Claude Code |                                              |
-| [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       |             |                                              |
+| [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | blocked    | Claude Code |                                              |
 | [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | blocked    | Claude Code |                                              |
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
 
@@ -1136,6 +1136,13 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
 - **Check first:** whether `X-MYD` (1939–52), `PHP`, `X-MMR`, `X-IDP` and the Chinese yuan already carry the
   occupation years, and what their rates show for 1942–45 (R-013 covers those gaps).
 - **Acceptance:** S1–S5; a list ranked by the evidence available, and proposed entries for the best supported.
+
+- **First pass 2026-12-16 by Claude Code; blocked on the user's decisions** (codes; whether to show official pegs;
+  `X-MMR`'s wartime rate). Best supported: the koruna of Bohemia and Moravia (10 to the Reichsmark; the League of
+  Nations, 1945) and the Slovak koruna (10, then 11.62 from 1 October 1940; Wikipedia), both at par with the
+  Czechoslovak koruna at either end, proposed as pegs like the occupation złoty. The Japanese issues need price
+  series not found online. [Report](investigations/R-095-occupation-currencies/REPORT.md) ·
+  [Handoff](investigations/R-095-occupation-currencies/HANDOFF.md).
 
 <a id="r-096"></a>
 

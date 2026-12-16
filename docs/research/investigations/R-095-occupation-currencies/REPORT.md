@@ -1,0 +1,62 @@
+# R-095: report
+
+## What the app has (the brief's "check first")
+
+From `static/data/core/history.json`, yearly rates per dollar:
+
+| Currency                 | 1941 | 1942–44 | 1945 | Comment                                                                         |
+| ------------------------ | ---- | ------- | ---- | ------------------------------------------------------------------------------- |
+| Malayan dollar (`X-MYD`) | 2.13 | none    | 2.10 | Gap where the Japanese dollar circulated                                        |
+| Philippine peso (`PHP`)  | 2.00 | none    | 2.00 | Gap where the Japanese peso circulated                                          |
+| Burmese rupee (`X-MMR`)  | 3.32 | 3.32    | 3.32 | The pre-war peg carried through the occupation, when Japanese rupees circulated |
+| Japanese yen (`JPY`)     | 4.27 | none    | none |                                                                                 |
+| Reichsmark (`X-DER`)     | 2.50 | 2.50    | none | Official                                                                        |
+
+The Czechoslovak koruna (`X-CSO`) ends in 1939 and its successor (`X-CSR`) starts in 1945; the Yugoslav dinar
+(`X-YUA`) ends in 1941. The occupation złoty (`X-PLG`) is the one occupation currency in the catalog: an entry,
+a peg of 2 to the Reichsmark in `FX_PEGS` (C), and links at par.
+
+## Sources
+
+- **League of Nations, _Money and Banking 1942/44_ (Geneva, 1945)**; archive.org `dli.ernet.29662`. On the
+  National Bank of Bohemia and Moravia's gold, "since October 1st, 1940, at the rate of 1 crown = RM 0.10" (the
+  note to Table I for Czechoslovakia). For Slovakia, Croatia and Serbia it has the central banks' returns, not
+  their rates: "The 'Serbian National Bank' did not publish any statements".
+- **Wikipedia**, wikitext read 2026-12-16:
+  - _Bohemian and Moravian koruna_: "It was pegged to the Reichsmark at a rate of 1 Reichsmark = 10 koruna"; it
+    "replaced the Czechoslovak koruna at par and was replaced by the reconstituted Czechoslovak koruna, again at
+    par".
+  - _Slovak koruna (1939–1945)_: "Initially, the Slovak koruna was at par with the Bohemian and Moravian koruna,
+    with 10 korunas = 1 Reichsmark. It was devalued, on 1 October 1940, to a rate of 11.62 Slovak korunas to one
+    Reichsmark"; at par with the Czechoslovak koruna at both ends.
+  - _Independent State of Croatia kuna_: "replaced by the 1944 issue of the Yugoslav dinar at a rate of 40 kuna = 1
+    dinar". No rate to the Reichsmark.
+  - _Japanese government–issued currency in the Dutch East Indies_ (citing Cribb 1981): first at par with the
+    guilder; "in Java, the exchange rate was 10:1 to 12:1"; replaced on 6 March 1946 by "an official exchange rate
+    of 3 NICA guilder to 100 Japanese roepiah" and on 30 October 1946 by "50 Japanese roepiah for 1 ORI".
+  - _Manchukuo yuan_: pegged to the yen from 1935, "and later reached approximate exchange parity".
+  - No article found under "Serbian dinar (1941–1944)", "Japanese government-issued Malayan dollar" or
+    "Japanese government-issued rupee".
+
+## Ranked by the evidence
+
+1. **The koruna of Bohemia and Moravia, 1939–1945.** Fixed at 10 to the Reichsmark, confirmed by the League for
+   October 1940 on; at par with the Czechoslovak koruna at both ends. It fills `X-CSO`'s and `X-CSR`'s gap.
+2. **The Slovak koruna, 1939–1945.** 10 to the Reichsmark, then 11.62 from 1 October 1940 (Wikipedia only); at
+   par at both ends.
+3. **The Croatian kuna, 1941–1945.** The 1945 conversion (40 to the new dinar) is known; its rate during the war
+   is not, in what was read.
+4. **The Japanese issues in the Netherlands Indies, the Philippines, Malaya and Burma.** Their face values were
+   at par with the money they replaced, but they lost most of their value by 1945. They need price series
+   (Kratoska; Hartendorp; Cribb 1981; Shibata 1996): none read.
+5. **The Serbian dinar of 1941–44, the Manchukuo yuan and the Chinese puppet banks' notes.** Nothing beyond
+   pegs and names.
+
+The Reichskreditkassen notes and Allied Military Currency circulated at par with existing money: notes on those
+currencies, as the brief expected.
+
+## Not done
+
+Young (1965), Kratoska, Hartendorp, Cribb (1981) and Shibata (1996) were not looked for. The League's
+_Statistical Year-Book_ for 1941/42–1942/44, which may give the occupied countries' official rates, is not on
+archive.org.
