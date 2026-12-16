@@ -2048,11 +2048,13 @@ export const LINEAGE: LineageLink[] = [
 	link('X-OTL', 'X-RSN', '1868', 0.043908, 'D', {
 		...WIKI('Serbian dinar', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'Before the dinar Serbia reckoned in the groš, the Turkish kuruş: Prince Miloš set “exchange rates based on the groat (Serbian groš, French and English piastre, Turkish kuruş, قروش) as money of account”. The Ottoman lira (100 kuruş) stands for it here. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two currencies’ values in the app’s data for 1875 (derived).'
 	}),
 	link('X-OTL', 'BGO', '1880', 0.043281, 'D', {
 		...WIKI('Bulgarian lev', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'Bulgaria’s first currency of its own; before it the principality, Ottoman until 1878, used Ottoman and other foreign money. The lev “was introduced as Bulgaria’s currency in 1881 with a value equal to the French franc”. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two currencies’ values in the app’s data for 1890, the lev’s first (derived).'
 	}),
 	link('X-OTK', 'X-ROW', '1774', 1.2434, 'D', {
@@ -2064,57 +2066,68 @@ export const LINEAGE: LineageLink[] = [
 			)
 		),
 		informational: true,
+		regional: true,
 		note: 'Wallachia, under Ottoman suzerainty, used Ottoman and other foreign coin (“taleri turcești”, Romanian Wikipedia); its leu of account, of 40 para like the kuruş, is the catalogue’s next unit for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two units’ values in the app’s data for 1774 (derived), about 1¼ kuruş to the leu.'
 	}),
 	// R-024 (2026-12-16): regional successors for currencies that end with no named heir.
 	link('X-EGB', 'X-EGD', '-0322', 2.3407, 'D', {
 		...WIKI('Ptolemaic coinage', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'Egypt’s next currency in the catalogue. “The Ptolemaic dynasty introduced standard coinage to Egypt, where pre-existing native dynasties made only very limited use of coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the copper deben’s silver value at its last point (c. 1085 BCE) with the drachm’s at its first (c. 230 BCE) (derived).'
 	}),
 	link('X-EGG', 'X-EGD', '-0322', 0.10115, 'D', {
 		...WIKI('Ptolemaic coinage', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'Egypt’s next currency in the catalogue, after the Ptolemies “introduced standard coinage to Egypt”. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the gold deben’s silver value (c. 2125 BCE, its only point) with the drachm’s first (c. 230 BCE) (derived).'
 	}),
 	link('X-XBS', 'X-XPA', '-0060', 0.45833, 'D', {
 		...WIKI('Iran', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'Babylonia’s money after its last price records: “The Parthians gradually challenged Seleucid rule over Iran, eventually securing control through the 142 BC conquest of Babylonia.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 60 BCE (derived).'
 	}),
 	link('X-INA', 'X-INK', '0095', 26.45, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'North India’s next currency in the catalogue. “According to some scholars Punch marked coins were replaced at the fall of the Maurya Empire by cast, die-struck coins.” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the kārṣāpaṇa’s silver (c. 300 BCE) with the dinara’s gold (182 CE), at the app’s gold–silver ratio for 95 CE, about 10.9 to 1 (derived).'
 	}),
 	link('X-ING', 'X-INV', '0750', 0.03038, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'North India’s next currency in the catalogue. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the Gupta dinar’s gold (461) with the dramma’s silver (c. 790), at the app’s gold–silver ratio of about 8.45 to 1 around 750 (derived).'
 	}),
 	link('X-AFS', 'X-IND', '1100', 0.2835, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'The bull-and-horseman type went on in the Delhi coinage: “The seated bull and horseman were almost invariable devices on the Rajput jital coin of copper or billon (silver/copper alloy).” A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the two coins’ silver at the Shahi coin’s last point (c. 925) and the Delhi coin’s first (c. 1145) (derived).'
 	}),
 	link('X-INV', 'X-IND', '1100', 0.625, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'North India’s next currency in the catalogue. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the two coins’ silver at the dramma’s last point (c. 956) and the Delhi coin’s first (c. 1145) (derived).'
 	}),
 	link('X-INC', 'X-INT', '1299', 8.1159, 'D', {
 		...WIKI('Coinage of India', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'Gujarat’s next currency in the catalogue, the Delhi Sultanate’s tanka. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two coins’ silver in the app’s data for 1299 (derived).'
 	}),
 	link('X-XAD', 'X-EGM', '1258', 1.0811, 'D', {
 		...WIKI('Mamluk Sultanate', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: '“the Mongols under Hulagu Khan had sacked Baghdad, the intellectual and spiritual center of the Islamic world, in 1258”; “Baybars also reestablished the Abbasid dynasty of caliphs in Cairo, though their role was ceremonial.” The Mamluk dinar is the catalogue’s next caliphal gold. A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio is the two dinars’ gold in the app’s data for 1258 (derived).'
 	}),
 	link('X-XAH', 'X-EGM', '1258', 15.29, 'D', {
 		...WIKI('Mamluk Sultanate', '2026-12-16'),
 		informational: true,
+		regional: true,
 		note: 'Baghdad fell to the Mongols in 1258, and the Abbasid caliphs were restored in Mamluk Cairo; the Mamluk dinar is the catalogue’s next currency for the region (the Mamluk dirham is not in it). A regional successor shown for the lineage, not a changeover: no source gives a rate between the two. The ratio compares the dirham’s silver (c. 875) with the Mamluk dinar’s gold, at the app’s gold–silver ratio of about 10.7 to 1 for 1258 (derived).'
 	}),
 	link('X-ESN', 'X-XSD', '1524', 1088, 'C', {
@@ -2132,7 +2145,8 @@ export const LINEAGE: LineageLink[] = [
 	link('X-DEA', 'X-DET', '1815', 106.39, 'D', {
 		...WIKI('Cologne', '2026-12-16'),
 		informational: true,
-		note: 'Cologne reckoned in albus until the French took the city: Ebeling and Irsigler’s tables run to 1797, and the Reichstaler went from 80 albus in 1680 to 100 in 1700 (German Wikipedia, “Reichstaler”). Cologne was French from 1794 to 1815, and “In 1815, at the Congress of Vienna, Cologne was made part of the Kingdom of Prussia”, whose thaler is the albus’s regional successor. No source found gives a rate between the two, or says what money Cologne used under France. The ratio is the two units’ silver in the app’s data for 1777, the albus’s last (derived).'
+		regional: true,
+		note: 'Cologne reckoned in albus until the French took the city: Ebeling and Irsigler’s tables run to 1797, and the Reichstaler went from 80 albus in 1680 to 100 in 1700 (German Wikipedia, “Reichstaler”). Cologne was French from 1794 to 1815, and “In 1815, at the Congress of Vienna, Cologne was made part of the Kingdom of Prussia”, whose thaler is the albus’s regional successor. A regional successor shown for the lineage, not a changeover: no source found gives a rate between the two, or says what money Cologne used under France. The ratio is the two units’ silver in the app’s data for 1777, the albus’s last (derived).'
 	}),
 	// R-097 (2026-12-16): Puerto Rico's peso into the dollar, by statute.
 	link('X-PRP', 'USD', '1900-04-12', 1 / 0.6, 'A', {

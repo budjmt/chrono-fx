@@ -240,6 +240,11 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 			problems.push(`${name}: source ${l.source} not in history.sources`);
 		// A regional successor has no rate between the two, so nothing may convert through it.
 		if (l.regional && !l.informational) problems.push(`${name}: regional but not informational`);
+		// The note's wording and the flag say the same thing; keep them together.
+		if (/regional successor shown for the lineage/.test(l.note ?? '') !== Boolean(l.regional))
+			problems.push(
+				`${name}: a note calling it a regional successor needs regional, and the reverse`
+			);
 		next.set(l.from, [...(next.get(l.from) ?? []), l]);
 	}
 	// A currency that ended and has several successors needs a primarySuccessor, or conversions
