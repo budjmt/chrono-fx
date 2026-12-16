@@ -871,6 +871,18 @@
 		const ids = [...new Set(rows.flatMap((row) => [...row.event.from, ...row.event.to]))];
 		void pick(rows, ids.length <= 2 ? ids : [], anchor);
 	}
+	/** A sheet across the part of the page on screen: smaller than the window where it's zoomed in. */
+	function fitSheet() {
+		const vv = visualViewport;
+		if (!pop || !vv) return;
+		Object.assign(pop.style, {
+			left: `${vv.offsetLeft}px`,
+			top: '',
+			bottom: `${innerHeight - vv.offsetTop - vv.height}px`,
+			width: `${vv.width}px`,
+			maxHeight: `${0.62 * vv.height}px`
+		});
+	}
 	/**
 	 * Beside what was selected, to its right where there is room; kept inside the viewport. On a
 	 * narrow screen it is a sheet along the bottom instead, and the timeline scrolls what was
@@ -882,7 +894,7 @@
 		const p = pop.getBoundingClientRect();
 		const margin = 8;
 		if (!pairs) {
-			pop.style.left = pop.style.top = '';
+			fitSheet();
 			const view = scroller?.getBoundingClientRect();
 			if (!scroller || !view) return;
 			const room = Math.min(view.bottom, p.top) - view.top;
@@ -894,9 +906,23 @@
 		const right = b.right + margin + p.width <= innerWidth - margin;
 		const left = right ? b.right + margin : Math.max(margin, b.left - margin - p.width);
 		const at = Math.min(b.top - p.height / 3, innerHeight - margin - p.height);
+		Object.assign(pop.style, { bottom: '', width: '', maxHeight: '' });
 		pop.style.left = `${left}px`;
 		pop.style.top = `${Math.max(margin, at)}px`;
 	}
+	onMount(() => {
+		const vv = visualViewport;
+		if (!vv) return;
+		const again = () => {
+			if (!pairs && pop?.matches(':popover-open')) fitSheet();
+		};
+		vv.addEventListener('resize', again);
+		vv.addEventListener('scroll', again);
+		return () => {
+			vv.removeEventListener('resize', again);
+			vv.removeEventListener('scroll', again);
+		};
+	});
 	function closeCard() {
 		if (pop?.matches(':popover-open')) pop.hidePopover();
 	}
@@ -1779,6 +1805,8 @@
 	.card-pop {
 		position: fixed;
 		inset: auto;
+		/* As wide as the flyout, never its widest content: text wraps rather than runs off. */
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.7rem;
 		margin: 0;
 		width: min(24rem, calc(100vw - 16px));
