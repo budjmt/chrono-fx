@@ -162,6 +162,11 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	['Spanish escudo', 'The later silver escudo was worth one quarter of the earlier, gold escudo.'],
+	[
+		'Estonian mark',
+		'It was initially equivalent to the German ostmark, which had been circulating alongside the Imperial rouble since the German occupation.'
+	],
 	[
 		'Hong Kong dollar',
 		'for the purpose of minting Hong Kong silver dollar and half dollar coins of the same value and similar likeness to their Spanish/Mexican counterparts'
@@ -1899,6 +1904,17 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Hong Kong counted in Spanish and Mexican dollars; its mint struck dollars in 1866 “of the same value and similar likeness to their Spanish/Mexican counterparts”, and from 1895 British trade dollars were coined for Hong Kong and the Straits. At par (inferred from the same value). Each converts by its own value, not through this link.'
 	}),
+	link('X-DEP', 'X-EEM', '1918-11-30', 1, 'C', {
+		...OFFICIAL(
+			'X-DEP → X-EEM',
+			doc(
+				'etwiki-eesti-mark',
+				'100 Saksa riigimarka = 235 Eesti marka 100 Ülem-Ida marka = 235 Eesti marka'
+			)
+		),
+		informational: true,
+		note: 'The Estonian mark “was initially equivalent to the German ostmark, which had been circulating alongside the Imperial rouble since the German occupation” (English Wikipedia, “Estonian mark”); Tallinn’s banks bought the German mark and the Ober Ost mark alike, “100 Saksa riigimarka = 235 Eesti marka 100 Ülem-Ida marka = 235 Eesti marka” (Estonian Wikipedia, undated). At par at the start. Each converts by its own value, not through this link.'
+	}),
 	// R-097 (2026-12-16): Puerto Rico's peso into the dollar, by statute.
 	link('X-PRP', 'USD', '1900-04-12', 1 / 0.6, 'A', {
 		...OFFICIAL('X-PRP → USD', doc('usc-48-755', 'at rate of 60 cents per peso')),
@@ -2853,7 +2869,7 @@ export const LINEAGE: LineageLink[] = [
 	link('X-XSD', 'X-ESE', '1864', 1 / 2, 'C', {
 		...WIKI('Spanish peseta', '2026-12-15'),
 		informational: true,
-		note: 'The peseta of 1868 replaced the silver escudos and reales “at a rate of 5 pesetas = 1 peso duro = 2 silver escudos = 20 reales de vellón”, so two escudos to the dollar (derived). The catalogue ends the Spanish dollar in 1821; in Spain the peso duro went on as the reckoning.'
+		note: 'The peseta of 1868 replaced the silver escudos and reales “at a rate of 5 pesetas = 1 peso duro = 2 silver escudos = 20 reales de vellón”, so two escudos to the dollar (derived). The catalogue ends the Spanish dollar in 1821; in Spain the peso duro went on as the reckoning. This silver escudo is not the gold escudo of 1537–1833, a coin of 16 reales: “The later silver escudo was worth one quarter of the earlier, gold escudo.” The app counts that coin among the Spanish dollar’s, as the escudo and the doubloon (two escudos).'
 	}),
 	link('X-XSD', 'X-NIP', '1878', 1, 'C', {
 		...WIKI('Nicaraguan peso', '2026-12-15'),

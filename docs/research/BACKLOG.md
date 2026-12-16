@@ -1900,6 +1900,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   franc at 1,000 (Hogendorn and Johnson, pp. 142, 148: the official French rate after the conquest; treasuries barred
   from accepting cowries by the law of 18 January 1907, p. 79; C). Also the Mexican peso to the Hong Kong dollar, at
   par (the 1866 dollars were struck "of the same value" as the Spanish and Mexican ones; C). All display only.
+  The papiermark to the Estonian mark at par (C): Estonian Wikipedia's Tallinn bank rates rate the Ober Ost mark with the
+  German mark, so the ostmark the Estonian mark first equalled was at par with it. Bulgarian, Serbian, Dutch and Italian
+  Wikipedia state no rate for the lev (1880), the dinar (1868), the Netherlands Indies guilder (1817) or the Neapolitan
+  ducat (1734); German Wikipedia's Prussian thaler was not archived.
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40, the app's 1946 rate, C). Not linked: Haiti's first gourde (it replaced
