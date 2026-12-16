@@ -695,6 +695,30 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20260115233104id_/https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe_real',
 		html: true
 	},
+	'enwiki-albus-coin': {
+		citation: 'Wikipedia, “Albus (coin)” (Internet Archive copy, 2025-09-15)',
+		url: 'https://en.wikipedia.org/wiki/Albus_(coin)',
+		text: 'https://web.archive.org/web/20250915230742id_/https://en.wikipedia.org/wiki/Albus_(coin)',
+		html: true
+	},
+	'enwiki-hindu-shahis': {
+		citation: 'Wikipedia, “Hindu Shahis” (Internet Archive copy, 2026-12-13)',
+		url: 'https://en.wikipedia.org/wiki/Hindu_Shahis',
+		text: 'https://web.archive.org/web/20261213075610id_/https://en.wikipedia.org/wiki/Hindu_Shahis',
+		html: true
+	},
+	'enwiki-indo-sasanian-coinage': {
+		citation: 'Wikipedia, “Indo-Sasanian coinage” (Internet Archive copy, 2026-04-22)',
+		url: 'https://en.wikipedia.org/wiki/Indo-Sasanian_coinage',
+		text: 'https://web.archive.org/web/20260422192254id_/https://en.wikipedia.org/wiki/Indo-Sasanian_coinage',
+		html: true
+	},
+	'enwiki-tomara-dynasty': {
+		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
+		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
+		text: 'https://web.archive.org/web/20261202165255id_/https://en.wikipedia.org/wiki/Tomara_dynasty',
+		html: true
+	},
 	'dewiki-gulden': {
 		citation: 'Wikipedia (Deutsch), „Österreichischer Gulden“ (Internet Archive copy, 2025-11-13)',
 		url: 'https://de.wikipedia.org/wiki/%C3%96sterreichischer_Gulden',

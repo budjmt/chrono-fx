@@ -668,6 +668,92 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'X-DEA',
+		excerpts: [
+			en(
+				doc('enwiki-albus-coin', [
+					'From the Late Middle Ages the albus was a common currency in parts of the Holy Roman Empire, especially in the Rhineland. The name albus is Latin and means "white". Because of its higher silver content, this lighter coin differed in colour from the other inferior coins.',
+					'The albus was introduced around the middle of the 14th century by the Archbishop of Trier, Kuno II of Falkenstein and is first documented in the coinage treaty between Cologne and Trier in 1372. Over time, the albus became the currency of the coin union of the Electors of Trier, Mainz and Cologne, and was adopted by numerous adjacent territories.'
+				])
+			),
+			en(
+				doc(
+					'enwiki-albus-coin',
+					"In the Thirty Years' War (1618-1648), the coin lost its importance, but was still minted regionally as a low denomination coin in the 18th century (e.g. in Hesse)."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-AFS',
+		excerpts: [
+			en(
+				doc('enwiki-hindu-shahis', [
+					'The Hindu Shahis issued silver jital coinage which underwent wide circulation from nearby Sindh',
+					'These coins exhibit progressive debasement with time, with a regular decrease of silver content, allowing for the sequencing of the coinage.',
+					'The characteristic motif of a horseman on the reverse with a bull on the obverse goes back to the Indo-Scythian ruler Azes I.'
+				])
+			),
+			en(
+				doc(
+					'enwiki-hindu-shahis',
+					'The Samantadeva series prototype was followed by all future Hindu Shahi rulers and even the Muslim Ghaznavids, who succeeded Hindu Shahis'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-INC',
+		excerpts: [
+			en(
+				doc('enwiki-indo-sasanian-coinage', [
+					'Indo-Sasanian coinage was major type of coinage of the post-Gupta Empire period, in the areas of Gujarat and Rajasthan in western India and in the Gangetic region, from the 6th century to the 12th century CE.',
+					'This coinage was current among the various polities of Western India succeeding the collapse of the Gupta Empire, such as the Rashtrakuta, Chaulukya and Palas from circa 530 CE to 1202 CE. In the case of the Chaulukyas, these are also often called "Gadhaiya Paise".'
+				])
+			),
+			en(
+				doc(
+					'enwiki-indo-sasanian-coinage',
+					'Typically, the bust of the king on the obverse is highly simplified and geometric, and the design of the fire altar, with or without the two attendants, appears as a geometrical motif on the reverse of this type of coinage.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-IND',
+		excerpts: [
+			en(
+				doc('enwiki-tomara-dynasty', [
+					'The writings of the medieval Muslim historians suggest that a king named Mahipala was ruling Delhi in the 11th century.',
+					'Some coins featuring crude depictions of a horseman and a bull, and bearing the name "Mahipala", have been attributed to this king. These coins are similar to those of Mawdud of Ghazni (r. 1041-50 CE), confirming that Mahipala must have ruled in the 11th century. The horseman-and-bull were a characteristic of the Kabul Shahi coinage; Mawdud probably adopted this style after capturing the Shahi territories.'
+				])
+			),
+			en(
+				doc('enwiki-tomara-dynasty', [
+					'Three Tomara kings seem to have shared the name "Anangapala" (IAST: Anaṅgapāla).',
+					'His coins also feature the horseman-and-bull figure, and bear the title "Shri Samanta-deva". These coins are very similar to those of the Shakambhari Chahamana kings Someshvara and Prithviraja III, indicating that Anangapala was a contemporary of these 12th century kings.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-INV',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-indo-sasanian-coinage',
+					'Around the beginning of the 9th century, coin designs derived from the Sasanians were adopted in the Gangetic region: the Vigrahapala drammas of a certain ruler named Vigrahapala, and later the Adivaraha drammas of the Gurjara-Pratihara ruler Bhoja I (c. 836–886 CE).'
+				)
+			),
+			en(
+				doc(
+					'enwiki-indo-sasanian-coinage',
+					'Adivaraha drammas: Gurjara-Pratihara coinage of Mihira Bhoja, King of Kanauj, 850–900 CE. Obv: Boar, incarnation of Vishnu, and solar symbol. Rev: "Traces of Sasanian type". Legend: Srímad Ādi Varāha "The fortunate primaeval boar".'
+				)
+			)
+		]
 	}
 ];
 
