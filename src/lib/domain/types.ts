@@ -364,6 +364,13 @@ export interface LineageLink {
 	 */
 	informational?: true;
 	/**
+	 * With `informational`: a regional successor, the next currency in the catalogue for the
+	 * region, which no source names as the heir; no source gives a rate between the two either.
+	 * Drawn fainter than a changeover the sources record (the Egyptian debens to the Ptolemaic
+	 * drachm).
+	 */
+	regional?: true;
+	/**
 	 * Converts, but makes no yearly rates for `from` out of `to`'s (build-history.ts), and a `from`
 	 * with no price index of its own is valued with `to`'s prices on a path through it: the Spanish
 	 * dollar into the US dollar it defined, so money of the colonies reaches US prices before 1792

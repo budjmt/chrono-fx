@@ -238,6 +238,8 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 		}
 		if (!sourceIds.has(l.source))
 			problems.push(`${name}: source ${l.source} not in history.sources`);
+		// A regional successor has no rate between the two, so nothing may convert through it.
+		if (l.regional && !l.informational) problems.push(`${name}: regional but not informational`);
 		next.set(l.from, [...(next.get(l.from) ?? []), l]);
 	}
 	// A currency that ended and has several successors needs a primarySuccessor, or conversions

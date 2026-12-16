@@ -248,20 +248,22 @@
 	);
 	/**
 	 * Those handed on by a link shown for reference only, not used to convert: their line's last
-	 * stretch into the handover is dashed, as such a link's branch is.
+	 * stretch into the handover is dashed, as such a link's branch is; dotted, fainter still, where
+	 * the successor is only the region's next currency, which no source names as the heir.
 	 */
 	const handedOnForDisplay = $derived(
-		new Set(
+		new Map(
 			timeline.rows.flatMap((r) =>
-				r.points.flatMap((p) =>
-					p.previous &&
-					r.event.links.some((l) => l.from === p.previous && l.to === p.currency && l.informational)
-						? [p.previous]
-						: []
-				)
+				r.points.flatMap((p) => {
+					const l = r.event.links.find((l) => l.from === p.previous && l.to === p.currency);
+					return l?.informational ? [[l.from, l.regional ? 'dotted' : 'dashed'] as const] : [];
+				})
 			)
 		)
 	);
+	/** How a link is drawn: solid, dashed for reference only, dotted for a regional successor. */
+	const linkStyle = (l: LineageLink) =>
+		l.regional ? 'dotted' : l.informational ? 'dashed' : undefined;
 	/** The foot of the timeline, where lines still in use turn dashed. */
 	const bottom = $derived(layout.height - stub);
 	/** The dashed tail of a line still in use: long enough to read as dashes. */
@@ -423,7 +425,13 @@
 		if (e.kind === 'end') return `${n(e.from[0]!)} goes out of use`;
 		if (e.kind === 'split') return `${n(e.from[0]!)} split into ${and(e.to.map(n))}`;
 		if (e.kind === 'merge') return `${and(e.from.map(n))} merged into ${n(e.to[0]!)}`;
-		return e.links.map((l) => `${n(l.from)} was replaced by ${n(l.to)}`).join('; ');
+		return e.links
+			.map((l) =>
+				l.regional
+					? `${n(l.to)} followed ${n(l.from)} in the region`
+					: `${n(l.from)} was replaced by ${n(l.to)}`
+			)
+			.join('; ');
 	}
 	/** Each event's box, beside its points: to their right, or left where there is no room. */
 	/** A level on the axis: a date, once, however many events share it. */
@@ -950,7 +958,9 @@
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
 		const by = new Map<string, LineageLink[]>();
 		for (const l of links) {
-			const key = [l.tier, l.citation, l.url, l.note, !!l.informational].join('\u0000');
+			const key = [l.tier, l.citation, l.url, l.note, !!l.informational, !!l.regional].join(
+				'\u0000'
+			);
 			(by.get(key) ?? by.set(key, []).get(key)!).push(l);
 		}
 		return [...by.values()];
@@ -1099,7 +1109,7 @@
 										{#if dashFrom < end}
 											<!-- Handed on by a link shown for reference only: dashed into the handover. -->
 											<line
-												class="dashed"
+												class={handedOnForDisplay.get(s.currency)}
 												x1={x(s.lane)}
 												x2={x(s.lane)}
 												y1={end}
@@ -1152,7 +1162,8 @@
 									<path
 										class="branch"
 										class:split={row.event.kind === 'split'}
-										class:dashed={b.link.informational}
+										class:dashed={linkStyle(b.link) === 'dashed'}
+										class:dotted={linkStyle(b.link) === 'dotted'}
 										d={branchPath(b.from, b.to, r)}
 										style:stroke={colour(b.link.to)}
 									/>
@@ -1347,9 +1358,9 @@
 						{:else if e.kind === 'merge'}
 							{@render listed(e.from)} merged into {@render currency(e.to[0]!)}.
 						{:else}
-							{#each e.links as l, i (i)}{i ? '; ' : ''}{@render currency(l.from)} was replaced by {@render currency(
-									l.to
-								)}{/each}.
+							{#each e.links as l, i (i)}{i ? '; ' : ''}{#if l.regional}{@render currency(l.to)} followed
+									{@render currency(l.from)} in the region{:else}{@render currency(l.from)} was replaced
+									by {@render currency(l.to)}{/if}{/each}.
 						{/if}
 					</p>
 					<!-- Links with one rating and source together: the euro's thirteen are three blocks, not thirteen. -->
@@ -1360,7 +1371,10 @@
 								<p>
 									<strong>
 										{ratioText(l.ratio, code(l.from), code(l.to), num, l.tier)}
-									</strong>{#if l.informational}
+									</strong>{#if l.regional}
+										(a regional successor: the next currency in the catalogue for the region. No
+										source names it as the heir or gives a rate between the two, so this ratio is
+										only an estimate and isn't used to convert){:else if l.informational}
 										(for reference: the data doesn't cover these years yet, so it isn't used to
 										convert){/if}.
 								</p>

@@ -183,3 +183,26 @@ test('opens fitted to every lane, and zooms in and back', async ({ page }) => {
 	await page.mouse.dblclick(box.x + box.width - 40, box.y + 40);
 	await expect.poll(overflow).toBeLessThanOrEqual(1);
 });
+
+test('a regional successor is dotted, and said to follow, not to replace', async ({ page }) => {
+	// Flag the shekel's link to the Parthian drachm as one, whatever the data says yet.
+	await page.route('**/history.json*', async (route) => {
+		const res = await route.fetch();
+		const h = await res.json();
+		for (const l of h.lineage) if (l.from === 'X-XBS' && l.to === 'X-XPA') l.regional = true;
+		await route.fulfill({ response: res, json: h });
+	});
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Currency lineage' }).click();
+	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	await dialog.getByRole('searchbox').fill('Babylonian shekel');
+	const label = await reveal(
+		dialog,
+		dialog.getByRole('button', { name: /Parthian drachm followed Babylonian shekel/ })
+	);
+	await expect(label).toBeVisible();
+	await expect(dialog.locator('path.branch.dotted')).toHaveCount(1);
+	await label.click();
+	await expect(page.locator('.card-pop .about')).toContainText('a regional successor');
+});

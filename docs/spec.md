@@ -311,6 +311,9 @@ interface LineageLink {       // predecessor -> successor
   ratio: number;              // units of `from` per 1 unit of `to`
   primary?: boolean;          // default predecessor when `to` has several (§4.2)
   primarySuccessor?: boolean; // default successor when `from` has several (§4.2)
+  informational?: true;       // shown for the lineage, not used to convert
+  regional?: true;            // with informational: a regional successor, the next currency for the
+                              // region, which no source names as the heir; no rate between them
   source: SourceId;           // required: the authority for the ratio and date (see §6.3)
   citation: string;           // the specific instrument, e.g. "Council Regulation (EC) No 2866/98, Art. 1"
   url?: string;               // link to the instrument or its official text
