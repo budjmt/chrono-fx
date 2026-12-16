@@ -136,8 +136,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       | Claude Code |                                              |
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
+| [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | open       |             |                                              |
 
-Next free ID: **R-099**.
+Next free ID: **R-100**.
 
 ---
 
@@ -1028,7 +1029,10 @@ the Papiermark.
   greenback through Mitchell (1908, p. 6), 29.28, C (was 37.25, D); pictures from the National Numismatic
   Collection. Dead ends: Lerner's index (JSTOR, and the Millennial Edition's login); Schwab's Appendix I has no
   general index; nothing for April 1865 beyond "1000 : 1". Monthly rates wait for a price index, since the app
-  makes them only within an economy's episode. **Still open:** a price index (for Deep Research: an open copy of
+  makes them only within an economy's episode. Tried again 2026-12-16 (Claude Code): Wikipedia ("Confederate war
+  finance") gives only two of Lerner's figures (2,800 in October 1864, over 9,200 in April 1865); EH.net and NBER
+  working paper w9230 (Burdekin and Weidenmier, which uses Lerner's monthly index) refused a scripted request
+  (403) and were left. **Still open:** a price index (for Deep Research: an open copy of
   Lerner's series), then monthly rates.
 
 <a id="r-093"></a>
@@ -1185,8 +1189,11 @@ the White governments' notes.
   excluded to 1924); the roubles of 1922 (`X-SUA`, 10,000 old) and 1923 (`X-SUC`, 100 of 1922) and the chervonets
   (`X-SUD`, 1922–1924: $4.76 in 1923, B) as currencies, with converting links to the Soviet rouble of 1924 (50,000
   and 0.1). The old one-step link (5 × 10¹⁰) stays display-only. The user made the short roubles conditional on
-  monthly data; the sources have it for most of their span, and showing it is [R-098](#r-098). Still open here:
-  Ukraine and the White governments.
+  monthly data; the sources have it for most of their span, and showing it is [R-098](#r-098) (done). Still open here:
+  Ukraine and the White governments. Arnold (1937) names their issuers (p. 75: "Denikin, Wrangel, Kolchak, and
+  others"; p. 76: "Northern Russia, Siberia, the Far East, the Ukraine, the Caucasian Republics") but gives no rates,
+  nor does Yurovsky (1925). Lead (unverified): Pogrebetsky, _Denezhnoe Obraschenie i Denezhnye Znaki Dalnego
+  Vostoka za 1914–1924 gg._ (Harbin, 1924), in Arnold's bibliography; Russian-language, for Deep Research.
 
 <a id="r-097"></a>
 
@@ -1273,6 +1280,29 @@ to 6,600 in January 1924. The app makes monthly rates only inside an economy's h
   27 give the Labour Statistics index on the first of every month from 1921 to March 1924, so with Table 15 one
   index (1913 = 1) runs month by month from January 1918. Rates by month only from December 1922.
   [Report](investigations/R-098-russia-months/REPORT.md) · [Handoff](investigations/R-098-russia-months/HANDOFF.md).
+
+<a id="r-099"></a>
+
+### R-099 · Russia's prices, 1910–1913: joining the imperial index to the Soviet one
+
+P3 · Suited to: Deep Research · Origin: R-098's integration (2026-12-16)
+
+Russia's prices (`cpi.RU`) run 1853–1910 (Clio Infra's inflation rates) and, since R-098, 1913–1923 (Arnold's
+retail and Labour Statistics indices, 1913 = 1), with a break between them: no index has been found that covers
+both 1910 and 1913. Until one is, imperial roubles of before 1911 can't be carried by prices into the Soviet years.
+
+- **Question:** a yearly price index for Russia that covers 1910 and 1913 (or 1910–1912 and 1912–1913, joinable),
+  with its source, base and coverage; and which index Clio Infra's Russian rates for 1853–1910 come from, so the
+  join is like for like.
+- **Tried (2026-12-16, Claude Code):** US Bureau of Labor Statistics Bulletins 173 (1915) and 284 (1921), Mitchell,
+  _Index Numbers of Wholesale Prices in the United States and Foreign Countries_ (public domain, FRASER), Table 88
+  (Bulletin 284, p. 328): the Ministry of Commerce and Industry's wholesale index, 66 commodities, 1890–1899 = 100:
+  1909 127.8, 1910 128.9, 1911 130.9, 1912 139.1, read from the page image. It ends with 1912 ("compiled from the
+  1912 report"), and it moves unlike Clio Infra's (1909 to 1910: +0.9% against −11.7%), so it joins neither end.
+- **Leads (unverified):** the Ministry's _Summary of Prices_ for 1913 and 1914; the League of Nations'
+  _Memorandum on Prices_ or _Statistical Year-Book_ (1913 = 100, with 1912?); Kondratiev's Conjuncture Institute
+  wholesale index; Strumilin; Gregory, _Russian National Income, 1885–1913_ (1982), whose deflators cover 1913.
+- **Acceptance:** S1–S5; the join proposed with its arithmetic, and the series it would change.
 
 ## Deep history (M5)
 

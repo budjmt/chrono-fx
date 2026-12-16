@@ -54,3 +54,12 @@ December) raises 1922's mean from 6.71 million paper roubles to the dollar to 7.
 - An index for 1911–1913 to join this one to Clio Infra's, which ends in 1910 (1910 = 100). 1913 is the base, so
   only the two years between are missing.
 - Monthly rates for 1918–1921: Table 14 is by half-year only.
+
+## Later (2026-12-16): the Ministry of Commerce's index
+
+US Bureau of Labor Statistics Bulletin 284 (Mitchell, 1921; public domain, FRASER), Table 88, p. 328, read from the
+page image: the Ministry of Commerce and Industry's wholesale index, 66 commodities, 1890–1899 = 100, gives 127.8
+(1909), 128.9 (1910), 130.9 (1911) and 139.1 (1912), "compiled from the 1912 report"; Bulletin 173 (1915), p. 309,
+has the same table. No 1913, and from 1909 to 1910 it rises 0.9% where Clio Infra's index falls 11.7%, so it
+can't join 1910 to 1913. The question is now [R-099](../../BACKLOG.md#r-099).
+
