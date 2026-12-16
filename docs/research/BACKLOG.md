@@ -1192,6 +1192,16 @@ Philippine peso of 1903; and, waiting on a rate, the Romanian leu of 1867, the E
 pound (from the Egyptian pound), the Mozambican real (English Wikipedia no longer has its article) and the
 Mongolian dollar (1921–1925, not in the catalogue).
 
+Integrated 2026-12-16 (Claude Code), from English Wikipedia, each with its stated peg: the Danish West Indian daler
+(1849–1934; 1.0363 to the US dollar from 1904), the Hawaiian dollar (1847–98, at par with the US dollar), the German
+East African rupie (1890–1920; the Indian rupee to 1903, then 15 to 20 marks), the Sarawak dollar (1858–1953, at par
+with the Straits and Malayan dollars from 1898), the Eritrean tallero (1890–1921, 5 lire), the Italian Somaliland rupia
+(1909–25, the Indian rupee), the somalo (1950–62, the East African shilling) and the venezolano (1872–79, 5 bolívares;
+valued through the franc, C). Years before a stated peg have no value. Still open: the Curaçao guilder, the Danish
+West Indies before 1849, Puerto Rico's pesos (the rate into the dollar in 1900), the Philippine peso fuerte, the
+rixdollars, pagodas and fanams, French India, the French Antilles, British Guiana, the Seychelles before 1914,
+German New Guinea, the Gold Coast and the Azores.
+
 - **Question:** for each, its dates, units, the rate at the changeover, and a source that gives them.
 - **Acceptance:** S1–S5; proposed entries and lineage links, with values and tiers.
 

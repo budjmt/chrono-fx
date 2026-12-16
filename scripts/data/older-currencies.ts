@@ -1128,6 +1128,121 @@ export const OLDER: OlderCurrency[] = [
 		},
 		successors: [{ to: 'LYD', date: '1971', ratio: 1, article: 'Libyan pound' }]
 	},
+	// R-097 (2026-12-16): colonial currencies with a stated peg.
+	{
+		id: 'X-VID',
+		name: 'Danish West Indian daler',
+		aliases: ['daler', 'Danish West Indies', 'US Virgin Islands'],
+		issuers: ['VI'],
+		region: 'americas',
+		years: [1849, 1934],
+		economy: 'VI',
+		cite: wiki(
+			'Danish West Indian daler',
+			'The daler (Danish, plural the same or dalere, English: dollar) was the currency of the Danish West Indies between 1849 and 1917, and of the United States Virgin Islands between 1917 and 1934.'
+		),
+		successors: [
+			{ to: 'USD', date: '1934-07-01', ratio: 1.0363, article: 'Danish West Indian daler' }
+		]
+	},
+	{
+		id: 'X-HIP',
+		name: 'Hawaiian dollar',
+		aliases: ['dala', 'Hawaii', 'Kingdom of Hawaii'],
+		issuers: ['US'],
+		region: 'oceania',
+		years: [1847, 1898],
+		economy: 'US',
+		economyProxy: true,
+		cite: wiki(
+			'Hawaiian dollar',
+			'The dollar or dala was the currency of Hawaii between 1847 and 1898.'
+		),
+		successors: [{ to: 'USD', date: '1898', ratio: 1, article: 'Hawaiian dollar' }]
+	},
+	{
+		id: 'X-TZR',
+		name: 'German East African rupie',
+		aliases: ['Rupie', 'German East Africa', 'Tanganyika', 'Ostafrikanische Bank'],
+		issuers: ['TZ', 'RW', 'BI'],
+		region: 'africa',
+		years: [1890, 1920],
+		economy: 'TZ',
+		cite: wiki(
+			'German East African rupie',
+			'The Rupie was the currency of German East Africa between 1890 and 1916, continuing to circulate in the Tanganyika Territory until 1920.'
+		),
+		successors: [{ to: 'X-EAF', date: '1920', ratio: 1, article: 'German East African rupie' }]
+	},
+	{
+		id: 'X-SKD',
+		name: 'Sarawak dollar',
+		aliases: ['Raj of Sarawak', 'Sarawak'],
+		issuers: ['MY'],
+		region: 'asia',
+		years: [1858, 1953],
+		economy: 'MY',
+		cite: wiki(
+			'Sarawak dollar',
+			'The dollar was the currency of the Raj of Sarawak from 1858 to 1953.'
+		),
+		successors: [{ to: 'X-XMB', date: '1953', ratio: 1, article: 'Sarawak dollar' }]
+	},
+	{
+		id: 'X-ERT',
+		name: 'Eritrean tallero',
+		aliases: ['tallero', 'Eritrea', 'Italian Eritrea'],
+		issuers: ['ER'],
+		region: 'africa',
+		years: [1890, 1921],
+		economy: 'ER',
+		cite: wiki(
+			'Eritrean tallero',
+			'The tallero was the currency of Eritrea between 1890 and 1921.'
+		),
+		successors: [{ to: 'ITL', date: '1921', ratio: 0.2, article: 'Eritrean tallero', tier: 'C' }]
+	},
+	{
+		id: 'X-SOR',
+		name: 'Italian Somaliland rupia',
+		aliases: ['rupia', 'Somali rupia', 'Italian Somaliland'],
+		issuers: ['SO'],
+		region: 'africa',
+		years: [1909, 1925],
+		economy: 'SO',
+		cite: wiki(
+			'Italian Somaliland rupia',
+			'The Somali rupia (plural: rupie) was the currency in Italian Somaliland from 1909 to 1925.'
+		)
+	},
+	{
+		id: 'X-SOM',
+		name: 'Somalo',
+		aliases: ['Somali', 'Trust Territory of Somaliland', 'Italian Somaliland'],
+		issuers: ['SO'],
+		region: 'africa',
+		years: [1950, 1962],
+		economy: 'SO',
+		cite: wiki(
+			'Somali somalo',
+			'The "Somalo" remained officially in use in the newly created Somali Republic until 1962.'
+		),
+		successors: [{ to: 'SOS', date: '1962', ratio: 1, article: 'Somali shilling' }]
+	},
+	{
+		id: 'X-VEV',
+		name: 'Venezolano',
+		aliases: ['venezolano', 'Venezuela'],
+		issuers: ['VE'],
+		region: 'americas',
+		years: [1872, 1879],
+		economy: 'VE',
+		cite: wiki(
+			'Venezuelan venezolano',
+			'The venezolano was the currency of Venezuela between 1872 and 1879.'
+		),
+		successors: [{ to: 'VEB', date: '1879-03-31', ratio: 0.2, article: 'Venezuelan venezolano' }]
+	},
 	{
 		id: 'X-OMS',
 		name: 'Saidi rial',

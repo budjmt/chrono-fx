@@ -1008,6 +1008,118 @@ export const FX_PEGS: {
 			'The new exchange rate was 1 Madagascar-Comores CFA franc = 0.02 French francs (50 Madagascar-Comores CFA francs = 1 French franc).'
 		)
 	},
+	// R-097 (2026-12-16): colonial currencies (older-currencies.ts).
+	{
+		id: 'X-VID',
+		to: 'USD',
+		ratio: 1.0363,
+		years: [1904, 1934],
+		tier: 'B',
+		note: 'Derived from a fixed rate. From 1904 the daler was 5 francs, the franc equal to the French franc; it was exchanged at 1.0363 daler to the US dollar.',
+		cite: wiki('Danish West Indian daler', [
+			'The franc was equal to the French franc',
+			'with 1 dollar = 1.0363 daler'
+		])
+	},
+	{
+		id: 'X-HIP',
+		to: 'USD',
+		ratio: 1,
+		years: [1847, 1898],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The Hawaiian dollar was equal to the US dollar.',
+		cite: wiki('Hawaiian dollar', 'It was equal to the United States dollar')
+	},
+	{
+		id: 'X-TZR',
+		to: 'INR',
+		ratio: 1,
+		years: [1890, 1903],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The rupie was equal to the Indian rupee until 1904.',
+		cite: wiki(
+			'German East African rupie',
+			'The Rupie was initially equivalent to the Indian rupee.'
+		)
+	},
+	{
+		id: 'X-TZR',
+		to: 'X-DEG',
+		ratio: 0.75,
+		years: [1904, 1914],
+		tier: 'B',
+		note: 'Derived from a fixed rate. From 1904, 15 rupien were 20 marks: 0.75 rupie to the mark.',
+		cite: wiki(
+			'German East African rupie',
+			'At the same time, a fixed exchange rate of 15 Rupien = 20 German Mark was established.'
+		)
+	},
+	{
+		id: 'X-SKD',
+		to: 'X-SSD',
+		ratio: 1,
+		years: [1898, 1938],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The Sarawak dollar was at par with the Straits dollar.',
+		cite: wiki(
+			'Sarawak dollar',
+			'The dollar remained at par with the Straits dollar and its successor the Malayan dollar'
+		)
+	},
+	{
+		id: 'X-SKD',
+		to: 'X-MYD',
+		ratio: 1,
+		years: [1939, 1952],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The Sarawak dollar was at par with the Malayan dollar.',
+		cite: wiki(
+			'Sarawak dollar',
+			'The dollar remained at par with the Straits dollar and its successor the Malayan dollar'
+		)
+	},
+	{
+		id: 'X-ERT',
+		to: 'ITL',
+		ratio: 0.2,
+		years: [1890, 1921],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The tallero was worth five lire.',
+		cite: wiki('Eritrean tallero', 'It was worth five lire')
+	},
+	{
+		id: 'X-SOR',
+		to: 'INR',
+		ratio: 1,
+		years: [1909, 1925],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The rupia was equal to the Indian rupee.',
+		cite: wiki(
+			'Italian Somaliland rupia',
+			'The rupia replaced several currencies, including the Maria Theresa thaler and the Indian rupee, to which it was equal.'
+		)
+	},
+	{
+		id: 'X-SOM',
+		to: 'X-EAS',
+		ratio: 1,
+		years: [1950, 1962],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The somalo was equal to the East African shilling.',
+		cite: wiki(
+			'Somali somalo',
+			'The somalo replaced the East African shilling at par and remained equal to it.'
+		)
+	},
+	{
+		id: 'X-VEV',
+		to: 'X-FRR',
+		ratio: 0.2,
+		years: [1872, 1879],
+		tier: 'C',
+		note: 'Derived. The venezolano was five bolívares (the law of 1879), and the bolívar 4.5 g of fine silver, the franc of the Latin Monetary Union: 0.2 venezolano to the franc.',
+		cite: wiki('Venezuelan venezolano', 'with the bolívar at 5 bolívares = 1 venezolano')
+	},
 	{
 		id: 'X-OMS',
 		to: 'GBP',

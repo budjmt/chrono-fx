@@ -162,6 +162,22 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	[
+		'German East African rupie',
+		'issued rupies which were equivalent to the Indian and Zanzibar rupee'
+	],
+	[
+		'Italian Somaliland rupia',
+		'The rupia replaced several currencies, including the Maria Theresa thaler and the Indian rupee, to which it was equal.'
+	],
+	[
+		'Somali somalo',
+		'The somalo replaced the East African shilling at par and remained equal to it.'
+	],
+	[
+		'Somali somalo',
+		'It replaced the small amount of Italian lire in circulation at 1 Somalo = L. 87.49.'
+	],
 	['Norwegian speciedaler', 'renamed as the speciedaler in 1816'],
 	[
 		'Norwegian speciedaler',
@@ -1781,6 +1797,27 @@ export const LINEAGE: LineageLink[] = [
 			note: `${island}’s Act of ${date.slice(0, 4)} made sterling its money of account, converting currency at £${ratio * 100} to £100 sterling`
 		})
 	),
+	// R-097 (2026-12-16): predecessors of the colonial currencies, shown only.
+	link('INR', 'X-TZR', '1890', 1, 'B', {
+		...WIKI('German East African rupie', '2026-12-16'),
+		informational: true,
+		note: 'The German East Africa Company “issued rupies which were equivalent to the Indian and Zanzibar rupee”, the coast’s dominant currency.'
+	}),
+	link('INR', 'X-SOR', '1910', 1, 'B', {
+		...WIKI('Italian Somaliland rupia', '2026-12-16'),
+		informational: true,
+		note: 'The rupia “replaced several currencies, including the Maria Theresa thaler and the Indian rupee, to which it was equal”.'
+	}),
+	link('X-EAS', 'X-SOM', '1950-05-16', 1, 'B', {
+		...WIKI('Somali somalo', '2026-12-16'),
+		informational: true,
+		note: '“The somalo replaced the East African shilling at par and remained equal to it.”'
+	}),
+	link('ITL', 'X-SOM', '1950-05-16', 87.49, 'B', {
+		...WIKI('Somali somalo', '2026-12-16'),
+		informational: true,
+		note: 'The somalo “replaced the small amount of Italian lire in circulation at 1 Somalo = L. 87.49”.'
+	}),
 	// R-024 (2026-12-16): predecessors for currencies that had none, shown only.
 	link('X-DKC', 'X-NOR', '1816', 1.25, 'B', {
 		...WIKI('Norwegian speciedaler', '2026-12-16'),
