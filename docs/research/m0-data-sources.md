@@ -1723,6 +1723,24 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   between the gold-coin points and stops them joining); 1071–1160; 1228–1235. Hellenistic and Ptolemaic prices
   (Delos, Reger; Ptolemaic papyri, von Reden) were not found in an open source this pass.
 
+### Occupation currencies of 1939–1945: two korunas and the kuna (2026-12-16, R-095)
+
+Added in `scripts/data/older-currencies.ts`, valued by their official pegs to the Reichsmark (`FX_PEGS`, C, as
+the user decided), with display-only links at par from the currency each replaced.
+
+- **`X-CZB`**, the Bohemian and Moravian koruna (1939–1945), 10 to the Reichsmark: Wikipedia ("Bohemian and
+  Moravian koruna") and, from 1 October 1940, the League of Nations' _Money and Banking 1942/44_, p. 107 ("at
+  the rate of 1 crown = RM 0.10").
+- **`X-SKS`**, the Slovak koruna (1939–1945): 10 to the Reichsmark, 11.62 from 1 October 1940 (1940's mean 10.407,
+  derived).
+- **`X-HRN`**, the Croatian kuna (1941–1945): from 26 July 1941, at par with the Yugoslav dinar (Wikipedia,
+  "Independent State of Croatia kuna"; League, p. 220, "equivalent to the Yugoslav dinar"); "one fixed at 20
+  kuna = 1 RM", the other, "state-stimulated", 25 to 120 (in the note). Exchanged in June–July 1945 at 40 to the
+  dinar of 1945 (display-only).
+- The years 1942–1944 take the Reichsmark's own D.
+- **Open:** the Serbian dinar of 1941–1944 (Wikipedia's "250 dinars = 1 reichsmark" is doubtful; Lemkin's _Axis
+  Rule in Occupied Europe_ is lending-only); the Japanese issues.
+
 ### Soviet Russia's prices and rates by month, 1913–1924 (2026-12-16, R-096, R-098)
 
 Russia (`RU`) had no prices between Clio Infra's run (1853–1910) and 1989, so the roubles of 1918–1924 had yearly

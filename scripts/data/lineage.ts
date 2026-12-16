@@ -1377,6 +1377,17 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The occupation notes stopped being legal tender on 10 January 1945 and were exchanged one to one for National Bank of Poland notes, but only up to set amounts (500 złoty for most individuals); the rest stayed on deposit.'
 	}),
+	// R-095: the Croatian kuna, between Yugoslavia's dinars.
+	link('X-YUA', 'X-HRN', '1941-07-26', 1, 'B', {
+		...WIKI('Independent State of Croatia kuna', '2026-12-16'),
+		informational: true,
+		note: 'The kuna replaced the Yugoslav dinar at par in the Independent State of Croatia, and was pegged at 20 to the Reichsmark.'
+	}),
+	link('X-HRN', 'X-YUF', '1945-06-30', 40, 'B', {
+		...WIKI('Independent State of Croatia kuna', '2026-12-16'),
+		informational: true,
+		note: 'Withdrawn from 30 June to 9 July 1945 and exchanged at 40 kunas to the dinar of the new Yugoslavia. Each converts by its own value, not through this link.'
+	}),
 	// R-095: the korunas of the Protectorate and of Slovakia, between Czechoslovakia's two. The
 	// pre-war koruna's own link to the post-war one (older-currencies.ts) is the one that converts.
 	link('X-CSO', 'X-CZB', '1939-03-15', 1, 'B', {

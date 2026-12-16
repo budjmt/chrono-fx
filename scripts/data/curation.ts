@@ -783,6 +783,19 @@ export const FX_PEGS: {
 		note: 'The official rate fixed by the occupation, 2 złoty to the Reichsmark.',
 		cite: wiki('Polish złoty', 'The fixed exchange rate was 2 złoty per 1 Reichsmark.')
 	},
+	// R-095: the Croatian kuna at its official rate (the user's choice, 2026-12-16).
+	{
+		id: 'X-HRN',
+		to: 'X-DER',
+		ratio: 20,
+		years: [1941, 1944],
+		tier: 'C',
+		note: 'The official rate, 20 kunas to the Reichsmark. A second, “state-stimulated” rate fell from 25 kunas at the end of 1941 to 37.50 (1942), 40 (1943), 80 (1944) and 120 on 6 May 1945.',
+		cite: wiki(
+			'Independent State of Croatia kuna',
+			'fixed to the Reichsmark with dual exchange rates, one fixed at 20 kuna = 1 RM'
+		)
+	},
 	// R-095: the two korunas that followed Czechoslovakia's, at their official rates.
 	{
 		id: 'X-CZB',

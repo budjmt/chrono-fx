@@ -968,6 +968,18 @@ describe('golden: data backlog (2026-11-30)', () => {
 				ratio: 1,
 				informational: true
 			});
+		// The Croatian kuna at its official 20 to the Reichsmark; at par with the dinar it replaced, and
+		// 40 to the dinar of 1945, both shown only.
+		near(amount(run(100, 'X-HRN', 1942, 'X-DER', 1942, 'cti')), 5, 1e-6);
+		expect(run(100, 'X-HRN', 1941, 'USD', 1941, 'cti')).toMatchObject({ tier: 'C' });
+		expect(history.lineage.find((l) => l.from === 'X-YUA' && l.to === 'X-HRN')).toMatchObject({
+			ratio: 1,
+			informational: true
+		});
+		expect(history.lineage.find((l) => l.from === 'X-HRN' && l.to === 'X-YUF')).toMatchObject({
+			ratio: 40,
+			informational: true
+		});
 		// Burma's rupee has no rate while the Japanese rupee circulated.
 		expect(at(history.fx['X-MMR']!, 1943) ?? null).toBeNull();
 		expect(at(history.fx['X-MMR']!, 1941)).toBeGreaterThan(3);

@@ -1866,6 +1866,32 @@ export const OLDER: OlderCurrency[] = [
 		])
 	},
 	{
+		// R-095: the Independent State of Croatia's kuna, pegged to the Reichsmark; at par with the
+		// Yugoslav dinar it replaced (lineage.ts).
+		id: 'X-HRN',
+		name: 'Croatian kuna (1941–1945)',
+		aliases: [
+			'Independent State of Croatia kuna',
+			'NDH kuna',
+			'Kuna NDH',
+			'Independent State of Croatia',
+			'NDH',
+			'Croatia'
+		],
+		issuers: ['HR'],
+		region: 'europe',
+		years: [1941, 1945],
+		economy: 'HR',
+		cite: wiki('Independent State of Croatia kuna', [
+			'was the currency of the Independent State of Croatia from 1941 until 1945.',
+			'The Croatian kuna was introduced in the Independent State of Croatia on 26 July 1941.'
+		]),
+		units: {
+			units: [u(100, 'banica', 'banica')],
+			quote: 'This kuna was subdivided into 100 banica.'
+		}
+	},
+	{
 		// R-095: the Protectorate's koruna, pegged to the Reichsmark; at par with the Czechoslovak
 		// koruna at both ends (lineage.ts).
 		id: 'X-CZB',
