@@ -1674,8 +1674,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   175 (2 October 1922, Lithuanian Wikipedia; 850 by the end of December), and a display-only link from the French
   franc to the Djiboutian franc (March 1949, at par; Liganda). The MPRA paper of 2017 says Djibouti was detached from
   the CFA franc zone, but Liganda says it "did not take over the CFA Franc"; the 214.392 to the dollar matches France's
-  own rate, so at par with the French franc is kept. Still open: the Romanian leu of 1867, the balboa of 1904 and the
-  Comorian franc.
+  own rate, so at par with the French franc is kept. Then the Colombian peso to the balboa: Panama's Ley 84 of 28 June
+  1904, art. 6 (Gaceta Oficial no. 33, read from the scan on Justia), exchanged Colombian silver of 835 fine at $212.50
+  to 100 balboas (2.125, A). Still open: the Romanian leu of 1867, and the Comorian franc, whose predecessor (the
+  Madagascar–Comores CFA franc, 1945–1975, 0.02 French francs from 1960) is not in the catalogue.
 - 2026-12-15: five ancient coins for the lineage timeline's gaps (asked by the user through the timeline session), each
   by its metal from English Wikipedia: the Lydian stater (`X-XLY`, 650–501 BCE: electrum of about 14.1 g at 45–55%
   gold, the silver counted at Croesus's 13.3:1, E; Croesus's gold of 10.7 g from about 550 BCE, then 8.1 g, D), the

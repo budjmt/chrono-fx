@@ -252,6 +252,9 @@ const LIGANDA_GN = 'https://liganda.ch/ligmohi/GN_ccyunit.html';
 const POLGEONOW =
 	'https://polgeonow.com/2015/11/death-of-zimbabwe-dollar-currency-demonetized.html';
 
+// Read from the page image (a scan with no text layer), 2026-12-15 (R-024).
+const PA_LEY_84 = 'https://docs.panama.justia.com/federales/leyes/84-de-1904-jul-5-1904.pdf';
+
 export const LINEAGE_SOURCES: Source[] = [
 	{
 		id: 'polgeonow-2015',
@@ -288,6 +291,18 @@ export const LINEAGE_SOURCES: Source[] = [
 			container: 'Liganda',
 			url: LIGANDA_GN,
 			retrieved: '2026-12-05'
+		}
+	},
+	{
+		id: 'pa-ley-84-1904',
+		name: 'Ley 84 de 1904, sobre moneda (Panama, 28 June 1904), Gaceta Oficial no. 33, 5 July 1904',
+		url: PA_LEY_84,
+		ref: {
+			type: 'legislation',
+			title: 'Ley 84 de 1904, sobre moneda',
+			date: '1904-06-28',
+			legal: 'Ley 84 de 28 de junio de 1904, art. 6, Gaceta Oficial no. 33 (5 July 1904) (Panama)',
+			url: PA_LEY_84
 		}
 	},
 	{
@@ -2279,6 +2294,22 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'Djibouti’s franc, at par with the French franc from 1909, was pegged to the US dollar in March 1949 at France’s own rate (214.392). Each converts by its own value, not through this link.'
+	}),
+	// Art. 6: Colombian silver of 835 fine "se cambiarán por las nuevas monedas nacionales á razón de
+	// $212.50 por cada cien (100) Balboas" (read from the scan; not machine-checked).
+	link('COP', 'PAB', '1904-07-05', 2.125, 'A', {
+		source: 'pa-ley-84-1904',
+		citation: 'Ley 84 de 1904 (Panama), art. 6',
+		url: PA_LEY_84,
+		ref: {
+			type: 'legislation',
+			title: 'Ley 84 de 1904, sobre moneda',
+			date: '1904-06-28',
+			legal: 'Ley 84 de 28 de junio de 1904, art. 6, Gaceta Oficial no. 33 (5 July 1904) (Panama)',
+			url: PA_LEY_84
+		},
+		informational: true,
+		note: 'Colombian silver of 835 fine was exchanged for the new coins at $212.50 to 100 balboas, 2.125 pesos to the balboa (the law, art. 6). The catalogue’s Colombian peso starts in 1905. Each converts by its own value, not through this link.'
 	}),
 	link('INR', 'PKR', '1948', 1, 'B', {
 		...WIKI('Pakistani rupee', '2026-12-15'),
