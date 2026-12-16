@@ -6018,6 +6018,106 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'X-FRA',
+		excerpts: [
+			en(
+				wiki('Assignat', [
+					'Assignats were paper money (fiat currency) authorized by the Constituent Assembly in France from 1789 to 1796, during the French Revolution, to address imminent bankruptcy.',
+					'Originally meant as bonds, the assignats were re-defined as legal tender (assignats-monnaie) in April 1790 to address the liquidity crisis provoked by the political, social, and cultural instability of the Revolution.'
+				])
+			),
+			en(
+				wiki('Assignat', [
+					'An assignat note of 100 livres had fallen in May 1793 to 52 per cent of its face value and plunged to 36 per cent the following month.',
+					'The assignat fell from 31% of its face value in August 1794 to 24% in November, 17% in February, and 8% in April 1795.'
+				])
+			),
+			en(
+				doc(
+					'harris-1930-assignat',
+					'The fall of the Assignat was virtually uninterrupted from August, 1794 to March, 1796, when the Mandat was substituted.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-FRM',
+		excerpts: [
+			en(
+				wiki(
+					'Assignat',
+					'By 1796 the issues had reached 45.5 billion francs, excluding counterfeits, and the Directoire issued Mandats, a currency in the form of land warrants to replace the assignats, although these too quickly failed and were received back by the state at a steep discount.'
+				)
+			),
+			en(
+				doc('harris-1930-mandat', [
+					'The Mandat, or Promesse de Mandat, appeared in March, 1796, and depreciation attended its very inception.',
+					'Seven days later the Legislature conceded to the Directory the privilege of issuing 2400 millions of Mandats.',
+					'It was to employ 600 millions for the exchange of Assignats, 600 millions for current expenditures, and 1200 millions for future exigencies.',
+					'The issue of Mandats, or, more properly, of Promesses de Mandats, did not begin until April and was not completed until September.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-SUA',
+		excerpts: [
+			en(
+				doc('yurovsky-1925', [
+					'ordering the issue of new notes of the so-called 1922 pattern',
+					'which was made equal to 10,000 roubles of all previous issues.'
+				])
+			),
+			en(
+				doc(
+					'yurovsky-1925',
+					'man in the street never grew accustomed to call the 100 roubles note of the 1922 issue anything but a “ million ”'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SUC',
+		excerpts: [
+			en(
+				doc(
+					'yurovsky-1925',
+					'providing for the issue of 1923 rouble notes, each one rouble of which was made equal to a hundred roubles of the 1922 pattern, or to one million roubles of all previous issues.'
+				)
+			),
+			en(
+				doc('yurovsky-1925-reform', [
+					'During the last months of 1923, the Soviet money tokens ceased altogether to play a part in supporting the rate of the Tchervontzi.',
+					'During the autumn months of 1923 the People’s Commissariat of Finance had been actively engaged in preparing its plans, and in the beginning of 1924 they were put into practice.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-SUD',
+		excerpts: [
+			en(
+				doc('yurovsky-1925-chervonets', [
+					'Its action took the form of granting the State Bank authority to issue notes, and it was in this manner that the Tchervonetz came into existence.',
+					'The issue commenced at the end of November, 1922',
+					'it was not until the beginning of the Autumn of 1923, that the Tchervonetz began to be used for the calculation of wages.',
+					'The relation of the Tchervonetz to the pound and dollar began indeed to acquire real significance ; and thanks to this relation the bank notes began actually to represent gold, and prices expressed in Tchervontzi, to assume the character of gold prices.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-OTK',
+		excerpts: [
+			en(
+				wiki('Kuruş', [
+					'The Ottoman kuruş was introduced in 1688. It was initially a large silver piece (similar to the European thalers issued by the Ottomans), approximately equal to the French écu, or, from other sources, to the Spanish dollar. It was worth 40 para. In 1844, following sustained debasement, the gold lira was introduced, worth 100 kuruş. During the late 18th to early 19th centuries it was further reduced to a billon coin weighing less than 3 grams.',
+					'At the beginning of the 19th century, silver coins were in circulation for 1 akçe, 1, 5, 10 and 20 para, 1, 2 and 2+1⁄2 kuruş, together with gold coins denominated in zeri mahbub (3,5 kurush) and altin. As the silver coins were debased, other denominations appeared: 30 para, 1+1⁄2, 3, 5 and 6 kuruş. The final coinage issued before the currency reform consisted of billon 1, 10 and 20 para, and silver 1+1⁄2, 3 and 6 kuruş.'
+				])
+			)
+		]
 	}
 ];
 

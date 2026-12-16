@@ -627,6 +627,31 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/in.ernet.dli.2015.228655',
 		text: 'https://archive.org/download/in.ernet.dli.2015.228655/2015.228655.Currency-Problem_djvu.txt'
 	},
+	// The same books, at the pages the histories quote (R-079).
+	'harris-1930-assignat': {
+		citation:
+			'Harris, S. E. (1930). The Assignats. Harvard Economic Studies 33. Cambridge, Mass.: Harvard University Press, p. 185',
+		url: 'https://archive.org/details/assignats0000seha',
+		text: 'https://archive.org/download/assignats0000seha/assignats0000seha_djvu.txt'
+	},
+	'harris-1930-mandat': {
+		citation:
+			'Harris, S. E. (1930). The Assignats. Harvard Economic Studies 33. Cambridge, Mass.: Harvard University Press, pp. 205 and 225–226',
+		url: 'https://archive.org/details/assignats0000seha',
+		text: 'https://archive.org/download/assignats0000seha/assignats0000seha_djvu.txt'
+	},
+	'yurovsky-1925-chervonets': {
+		citation:
+			'Yurovsky, L. N. (1925). Currency Problems and Policy of the Soviet Union. London: Leonard Parsons, pp. 76, 84, 87 and 89',
+		url: 'https://archive.org/details/in.ernet.dli.2015.228655',
+		text: 'https://archive.org/download/in.ernet.dli.2015.228655/2015.228655.Currency-Problem_djvu.txt'
+	},
+	'yurovsky-1925-reform': {
+		citation:
+			'Yurovsky, L. N. (1925). Currency Problems and Policy of the Soviet Union. London: Leonard Parsons, pp. 104 and 121',
+		url: 'https://archive.org/details/in.ernet.dli.2015.228655',
+		text: 'https://archive.org/download/in.ernet.dli.2015.228655/2015.228655.Currency-Problem_djvu.txt'
+	},
 	'mitchell-1908': {
 		citation:
 			'Mitchell, W. C. (1908). Gold, Prices, and Wages under the Greenback Standard. University of California Publications in Economics 1, p. 6',
