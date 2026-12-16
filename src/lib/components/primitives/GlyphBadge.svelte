@@ -1,12 +1,8 @@
 <script lang="ts" module>
 	import { shortSymbol } from '#lib/format/currency.js';
 
-	/** Deterministic hue from a currency id, so each currency keeps its colour everywhere. */
-	export function hueFor(id: string): number {
-		let h = 0;
-		for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360;
-		return h;
-	}
+	export { hueFor } from '#lib/domain/currency-colour.js';
+	import { colourOf } from '#lib/domain/currency-colour.js';
 
 	/**
 	 * Badge text: the symbol if it is short (up to three characters once a closing full stop is
@@ -158,7 +154,8 @@
 		class:drawn-sign={drawn}
 		class:measured={!!fit}
 		class:historical={currency.validTo !== undefined}
-		style:--hue={hueFor(currency.id)}
+		style:--hue={colourOf(currency).hue}
+		style:--shade={colourOf(currency).shade}
 		style:--size={size}
 		style:--k={fit?.k}
 		style:--x={fit?.x}
@@ -177,7 +174,7 @@
 		height: var(--size);
 		border-radius: var(--radius-sm);
 		/* OKLCH keeps lightness (and so white-text contrast) even across hues. */
-		background: oklch(var(--badge-l) var(--badge-c) var(--hue));
+		background: oklch(calc(var(--badge-l) + var(--shade, 0)) var(--badge-c) var(--hue));
 		box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22);
 		color: #fff;
 		font-family: var(--font);

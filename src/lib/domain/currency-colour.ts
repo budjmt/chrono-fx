@@ -1,0 +1,64 @@
+/**
+ * Each currency's colour, the same everywhere: on its badge, its card and its line in the
+ * lineage. A line of descent shares a family of colours: its first currency has the hue of its
+ * code, and each currency that takes over from the one before turns the hue a little and steps its
+ * shade, so that alike as they are, no two are the same. The catalog carries the colours of those
+ * successors (`Currency.colour`), worked out from the lineage when it is built.
+ */
+import { lineageTimeline, type LineageSpan } from './lineage-tree.js';
+import type { CurrencyId, LineageLink } from './types.js';
+
+/** A hue in degrees, and a step in lightness (OKLCH) from the theme's usual one. */
+export interface CurrencyColour {
+	hue: number;
+	shade: number;
+}
+
+/** Deterministic hue from a currency id: a line of descent's first currency has this one. */
+export function hueFor(id: string): number {
+	let h = 0;
+	for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360;
+	return h;
+}
+
+/** A currency's colour: the catalog's, or its code's own. */
+export function colourOf(c: { id: CurrencyId; colour?: CurrencyColour }): CurrencyColour {
+	return c.colour ?? { hue: hueFor(c.id), shade: 0 };
+}
+
+/** How far each successor turns the hue. */
+const TURN = 14;
+/**
+ * The shades a line of descent steps through. Mostly darker: white text on a badge keeps its
+ * contrast.
+ */
+const SHADES = [0, -0.07, 0.035, -0.035, -0.1];
+
+/**
+ * The colours of the currencies that take over a line of descent, from the lineage as the timeline
+ * draws it: one currency hands over to the next where it ends and its successor takes its lane.
+ * The first currency of each line is left out, as it has its code's colour already.
+ */
+export function lineageColours(
+	links: readonly LineageLink[],
+	spans: readonly LineageSpan[]
+): Map<CurrencyId, CurrencyColour> {
+	const timeline = lineageTimeline(links, spans);
+	const next = new Map<CurrencyId, CurrencyId>();
+	const previous = new Set<CurrencyId>();
+	for (const row of timeline.rows)
+		for (const p of row.points)
+			if (p.previous) {
+				next.set(p.previous, p.currency);
+				previous.add(p.currency);
+			}
+	const out = new Map<CurrencyId, CurrencyColour>();
+	for (const s of timeline.segments) {
+		if (previous.has(s.currency)) continue;
+		const base = hueFor(s.currency);
+		let k = 1;
+		for (let c = next.get(s.currency); c; c = next.get(c), k++)
+			out.set(c, { hue: (base + TURN * k) % 360, shade: SHADES[k % SHADES.length]! });
+	}
+	return out;
+}

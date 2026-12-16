@@ -228,6 +228,16 @@ export interface Currency {
 	/** On an earlier code of such a currency: the entry it belongs to (AFA → AFN). */
 	familyOf?: CurrencyId;
 	/**
+	 * Its colour, where it takes over a line of descent from another currency: like its
+	 * predecessor's, a little turned and shaded (currency-colour.ts). Otherwise its code's own.
+	 */
+	colour?: { hue: number; shade: number };
+	/**
+	 * `validFrom` is the first year of its figures, not when it came into use, which isn't sourced
+	 * yet (scripts/data/data-starts.ts). It was in use before.
+	 */
+	validFromIsDataStart?: true;
+	/**
 	 * Its UN M49 subregion (CLDR territoryContainment), finer than `region`: 145 Western Asia,
 	 * 035 Southeast Asia, 013 Central America. Absent for one used across subregions (the euro).
 	 */

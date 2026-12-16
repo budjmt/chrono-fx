@@ -17,7 +17,7 @@
 	import { dividedInto, isIsoCode, NON_ISO_NOTE, subdivisionNotes } from '#lib/format/currency.js';
 	import { lineageOf, sourceRuns, type SourceRun } from '#lib/format/details.js';
 	import CurrencyIcon from '#lib/components/primitives/CurrencyIcon.svelte';
-	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
+	import { colourOf } from '#lib/domain/currency-colour.js';
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
 	import TextButton from '#lib/components/primitives/TextButton.svelte';
 	import CurrencyText from '#lib/components/primitives/CurrencyText.svelte';
@@ -195,7 +195,7 @@
 	</ul>
 {/snippet}
 
-<div class="detail" style:--hue={hueFor(c.id)}>
+<div class="detail" style:--hue={colourOf(c).hue} style:--shade={colourOf(c).shade}>
 	<!-- Pinned while the details scroll under it. -->
 	<div class="pinned">
 		<div class="nav">
@@ -591,7 +591,7 @@
 
 <style>
 	.detail {
-		--cur: oklch(var(--badge-l) var(--badge-c) var(--hue));
+		--cur: oklch(calc(var(--badge-l) + var(--shade, 0)) var(--badge-c) var(--hue));
 		--cur-text: oklch(var(--cur-text-l) var(--badge-c) var(--hue));
 		font-size: 0.92rem;
 	}

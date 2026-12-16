@@ -3,7 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import ConversionSide from '#lib/components/ConversionSide/ConversionSide.svelte';
-	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
+	import { colourOf } from '#lib/domain/currency-colour.js';
 	import { SPRITE_URL, useSprite } from '#lib/components/primitives/icons.svelte.js';
 	import CurrencyPicker from '#lib/components/CurrencyPicker/CurrencyPicker.svelte';
 	import Explanation from '#lib/components/Explanation/Explanation.svelte';
@@ -1158,7 +1158,7 @@
 		</button>
 		<button
 			type="button"
-			class="icon-only lineage"
+			class="lineage"
 			aria-label="Currency lineage"
 			title="Currency lineage: how currencies split and merged"
 			onclick={openLineage}
@@ -1170,6 +1170,7 @@
 				<circle cx="15.5" cy="16" r="2" />
 				<path d="M10 6v4.5M4.5 10.5h11M4.5 10.5V14M15.5 10.5V14" />
 			</svg>
+			<span>Lineage</span>
 		</button>
 		<button
 			type="button"
@@ -1472,7 +1473,7 @@
 					{@const tier = conv.result.ok ? conv.result.tier : 'A'}
 					{@const exact = isOneToOne(conv.result)}
 					<p class="summary">
-						<span class="from" style:--hue={fromCurrency ? hueFor(fromCurrency.id) : undefined}>
+						<span class="from" style:--hue={fromCurrency ? colourOf(fromCurrency).hue : undefined}>
 							{@render moneyText(summary.from)}
 						</span>
 						<span class="outcome">
@@ -1491,7 +1492,7 @@
 							</span>
 							<strong
 								class="to tier-{tier}"
-								style:--hue={toCurrency ? hueFor(toCurrency.id) : undefined}
+								style:--hue={toCurrency ? colourOf(toCurrency).hue : undefined}
 							>
 								<span class="ruled">{@render moneyText(summary.to)}</span>
 							</strong>
@@ -1746,10 +1747,6 @@
 		padding: 0;
 		margin-left: auto;
 	}
-	/* Beside Browse, not with the theme's at the right. */
-	.tools .lineage {
-		margin-left: 0;
-	}
 	/* On a phone: one line of tools, and the subtitle on one line under the emblem and name. */
 	@media (max-width: 43.99rem) {
 		main {
@@ -1793,10 +1790,11 @@
 		}
 	}
 	/*
-	 * The tools give up their labels in turn as room runs out: first Settings's and Copy link's
-	 * (icons of their own), then "currencies" from Browse.
+	 * The tools give up their labels in turn as room runs out: first Lineage's, Settings's and Copy
+	 * link's (icons of their own), then "currencies" from Browse.
 	 */
 	@media (max-width: 35.99rem) {
+		.tools .lineage,
 		.tools .settings,
 		.tools .copy {
 			width: 2.5rem;
@@ -1804,6 +1802,7 @@
 			padding: 0;
 		}
 		/* Still the button's name for screen readers. */
+		.lineage span,
 		.settings span,
 		.copy span {
 			position: absolute;
@@ -1836,6 +1835,7 @@
 			padding-inline: 0.5rem;
 		}
 		.tools .icon-only,
+		.tools .lineage,
 		.tools .settings,
 		.tools .copy {
 			padding: 0;

@@ -4,28 +4,37 @@
 	import CurrencyLink from '#lib/components/primitives/CurrencyLink.svelte';
 	import TierBadge from '#lib/components/primitives/TierBadge.svelte';
 	import CurrencyCard from '#lib/components/CurrencyBrowser/CurrencyCard.svelte';
+	import { colourOf } from '#lib/domain/currency-colour.js';
 	import { displayCode, listName, normalize, type CurrencyIndex } from '#lib/data/catalog.js';
 	import {
 		lineageFamilies,
 		lineageTimeline,
-		type LineageDot,
 		type LineageEvent,
+		type LineagePoint,
+		type LineageRow,
 		type RowPoint
 	} from '#lib/domain/lineage-tree.js';
 	import { formatDate, formatYear } from '#lib/domain/period.js';
-	import { worstTier } from '#lib/domain/reliability.js';
+	import { TIER_INFO } from '#lib/domain/reliability.js';
 	import type { CurrencyId, LineageLink, Summary } from '#lib/domain/types.js';
 	import { territoryName } from '#lib/format/coverage.js';
+	import { formatAmount } from '#lib/format/number.js';
 	import type { Side } from '#lib/stores/converter.svelte.js';
 	import type { Preferences } from '#lib/stores/prefs.svelte.js';
 
 	/**
-	 * Every currency's lineage on one timeline, oldest at the top. Each currency has a line, in a
-	 * lane of its own, from its first changeover to its last; a dotted end means it was in use
-	 * before, or went on after. At a changeover the predecessors' dots are above the successors',
-	 * with a branch for each link: a split fans out in the colours of the new currencies, and a
-	 * merge gathers in the colour of the one they became. Hovering over a dot names its currency;
-	 * clicking it shows the currency's card. Each currency named in the text opens its details.
+	 * Every currency's lineage on one timeline, oldest at the top, roughly to scale: a time axis on
+	 * the left, with each event's date, broken where a long span is cut short. Each currency has a
+	 * line in a colour of its own, from a point where it starts to one where it ends; a dotted end
+	 * means it is still in use, or its first year isn't known. Where one currency ends and its
+	 * successor takes over its line, the point is the successor's colour; on a narrow screen it is
+	 * cut in two, the old currency's half above the new one's. A split fans out in the colours of
+	 * the new currencies; a merge gathers in the colour of the one they became.
+	 *
+	 * Beside each event's points, a box over the lines says what happened in codes: "CSK → CZK +
+	 * SKK", the code alone where a currency comes into use, struck through where it goes out of use.
+	 * Selecting a point or a box shows the event in full, with its ratios, rating and sources, and
+	 * the cards of the point's currencies (both, at a handover). Hovering over a point names it.
 	 */
 	let {
 		open = $bindable(false),
@@ -61,7 +70,16 @@
 		ondetails: (id: CurrencyId) => void;
 	} = $props();
 
-	const families = $derived(links ? lineageFamilies(links) : []);
+	/** The lineage's families, and a family of its own for each currency in no changeover. */
+	const families = $derived.by(() => {
+		if (!links) return [];
+		const linked = lineageFamilies(links);
+		const seen = new Set(linked.flatMap((f) => f.currencies));
+		const alone = index.all
+			.filter((c) => !seen.has(c.id) && (c.validFrom !== undefined || c.validTo !== undefined))
+			.map((c) => ({ id: c.id, currencies: [c.id], links: [] }));
+		return [...linked, ...alone];
+	});
 	let query = $state('');
 
 	const nameOf = (id: CurrencyId) => {
@@ -92,29 +110,60 @@
 		return q ? families.filter((f) => haystacks.get(f)!.includes(q)) : families;
 	});
 	/** One timeline of what is shown, laid out again for a search, which needs fewer lanes. */
-	const timeline = $derived(lineageTimeline(shown.flatMap((f) => f.links)));
+	const timeline = $derived(
+		lineageTimeline(
+			shown.flatMap((f) => f.links),
+			shown.flatMap((f) => f.currencies.map((id) => index.get(id)).filter((c) => c !== undefined))
+		)
+	);
 	const currencyCount = $derived(families.reduce((n, f) => n + f.currencies.length, 0));
 
 	// ── Geometry, in CSS pixels ────────────────────────────────────────────────
 	let rem = $state(16);
+	/** For the boxes' widths, which place them beside their points. */
+	let measureText = $state<(text: string) => number>((t) => t.length * 8);
 	onMount(() => {
 		rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+		const ctx = document.createElement('canvas').getContext('2d');
+		if (ctx) {
+			ctx.font = `600 ${0.78 * rem}px ${getComputedStyle(document.body).fontFamily}`;
+			measureText = (t) => ctx.measureText(t).width;
+		}
 	});
 	let boxWidth = $state(0);
 	const narrow = $derived(boxWidth > 0 && boxWidth < 36 * rem);
-	/** What the text needs beside the lanes: the date and a readable line. */
-	const textWidth = $derived((narrow ? 12 : 24) * rem);
-	/** A lane: as wide as there is room for, but never so narrow the lines run together. */
+	/** The time axis: the dates, then its line. */
+	const axisWidth = $derived((narrow ? 5.7 : 6) * rem);
+	const axisX = $derived(axisWidth - 0.4 * rem);
+	/** Room right of the last lane for the boxes beside its points. */
+	const boxRoom = $derived((narrow ? 6 : 10) * rem);
+	/** Room left of the first lane for its points, which are wider than a lane and grow. */
+	const inset = $derived(0.7 * rem);
+	/**
+	 * A lane: as wide as there is room for, but never so narrow the lines run together; wider on a
+	 * phone, for a finger.
+	 */
 	const lane = $derived(
-		Math.min(18, Math.max(11, (boxWidth - textWidth) / Math.max(timeline.width, 1)))
+		Math.min(
+			18,
+			Math.max(
+				narrow ? 11 : 9,
+				(boxWidth - axisWidth - inset - boxRoom) / Math.max(timeline.width, 1)
+			)
+		)
 	);
-	const gutter = $derived(timeline.width * lane + 8);
-	const x = (l: number) => (l + 0.5) * lane;
-	/** The predecessors' dots, level with the date. */
-	const top = $derived((narrow ? 0.65 : 1.05) * rem);
-	/** From the predecessors' dots down to the successors': more for branches that go further. */
+	const lanesWidth = $derived(
+		Math.max(boxWidth - axisWidth, inset + timeline.width * lane + boxRoom)
+	);
+	const x = (l: number) => inset + (l + 0.5) * lane;
+	/** A point's size: no wider than a lane and a little, so that neighbours' points stay apart. */
+	const dot = $derived(Math.min(0.8 * rem, lane + 2));
+	/** From a row's top to its predecessors' points, level with its date and box. */
+	const top = $derived(0.8 * rem);
+	/** From the predecessors' points down to the successors': more for branches that go further. */
 	const drops = $derived(
 		timeline.rows.map((r) => {
+			if (!r.branches.length && r.points.every((p) => p.at === 'from')) return 0;
 			const reach = Math.max(0, ...r.branches.map((b) => Math.abs(b.to - b.from)));
 			return reach ? Math.min(2.6 * rem, Math.max(1.1 * rem, reach * lane * 0.3)) : 1.1 * rem;
 		})
@@ -122,31 +171,146 @@
 	/** How far a dotted end runs. */
 	const stub = $derived(0.8 * rem);
 
-	let rowList = $state<HTMLOListElement>();
-	let tops = $state<number[]>([]);
-	let height = $state(0);
-	function measure() {
-		if (!rowList) return;
-		tops = [...rowList.children].map((li) => (li as HTMLElement).offsetTop);
-		height = rowList.offsetHeight;
-	}
-	$effect(() => {
-		if (!rowList) return;
-		const observer = new ResizeObserver(measure);
-		observer.observe(rowList);
-		return () => observer.disconnect();
+	/**
+	 * Roughly to scale: a row starts 2 pixels a year after the one before, or straight after it
+	 * where the years are too close for that. A span longer than `longest` is cut short, with a
+	 * break in the axis that says how long it was.
+	 */
+	const perYear = 2;
+	const longest = $derived(10 * rem);
+	/** Rows on one date that share no currency, drawn level: one date, one box. */
+	const groups = $derived.by(() => {
+		const out: number[][] = [];
+		timeline.rows.forEach((row, r) => (out[row.group] ??= []).push(r));
+		return out;
 	});
-	$effect(() => {
-		void timeline;
-		void lane;
-		void tick().then(measure);
+	/** A label's height, and the step between labels stacked at one date. */
+	const labelStep = $derived(1.45 * rem);
+	const layout = $derived.by(() => {
+		const tops: number[] = [];
+		const breaks: { y: number; years: number }[] = [];
+		// A date with several events has room for their labels, stacked.
+		const heights = groups.map(
+			(g) => top + Math.max(...g.map((r) => drops[r] ?? 0)) + 0.8 * rem + (g.length - 1) * labelStep
+		);
+		let at = 0.4 * rem;
+		groups.forEach((g, i) => {
+			if (i) {
+				const before = heights[i - 1]!;
+				const years =
+					timeline.rows[g[0]!]!.event.year - timeline.rows[groups[i - 1]![0]!]!.event.year;
+				const want = years * perYear;
+				const step = Math.max(before, Math.min(want, longest));
+				if (want > longest && longest > before + rem)
+					breaks.push({ y: at + before + (step - before) / 2, years });
+				at += step;
+			}
+			for (const r of g) tops[r] = at;
+		});
+		const height = groups.length ? at + heights.at(-1)! + stub : 0;
+		return { tops, breaks, height };
 	});
-	const y = (p: RowPoint) => (tops[p.row] ?? 0) + top + (p.at === 'to' ? (drops[p.row] ?? 0) : 0);
-	const measured = $derived(tops.length === timeline.rows.length && tops.length > 0);
+	/** A row's level, and so its group's: drops are the group's deepest, so branches stay apart. */
+	const groupDrop = $derived(
+		timeline.rows.map((row) => Math.max(...groups[row.group]!.map((r) => drops[r] ?? 0)))
+	);
+	const y = (p: RowPoint) =>
+		(layout.tops[p.row] ?? 0) + top + (p.at === 'to' ? (groupDrop[p.row] ?? 0) : 0);
 
-	/** Neighbouring lanes in far-apart colours; a line of descent keeps its lane's. */
-	const colour = (l: number) =>
-		`oklch(var(--badge-l) var(--badge-c) ${((l * 137.508 + 25) % 360).toFixed(1)})`;
+	/** Each currency's own colour, as on its card and badge: a line of descent's family of them. */
+	const colour = (id: CurrencyId) => {
+		const c = colourOf(index.get(id) ?? { id });
+		return `oklch(calc(var(--badge-l) + ${c.shade}) var(--badge-c) ${c.hue})`;
+	};
+	/**
+	 * Currencies whose line hands over to a successor's: their line stops short of the point, so
+	 * that the change shows even where the two colours are alike.
+	 */
+	const handedOn = $derived(
+		new Set(timeline.rows.flatMap((r) => r.points.flatMap((p) => p.previous ?? [])))
+	);
+	/** The foot of the timeline, where lines still in use turn dashed. */
+	const bottom = $derived(layout.height - stub);
+	/** The dashed tail of a line still in use: long enough to read as dashes. */
+	const tail = $derived(2.5 * rem);
+	const height = $derived(bottom + tail);
+
+	/** The gap above a handover's point. */
+	const breakGap = $derived(dot / 2 + 0.3 * rem);
+
+	/**
+	 * Arrows on a long line, beside each end, pointing to the other: for a line longer than
+	 * `farther`, about half the timeline's height on a laptop, whose other end is likely out of view.
+	 * By length on screen, not in years, as the axis is cut short in places and drawn out in others.
+	 */
+	const farther = $derived(30 * rem);
+	/** Every point, by where it is: an arrow keeps clear of them. */
+	const allPoints = $derived(
+		timeline.rows.flatMap((row) => row.points.map((p) => ({ x: x(p.lane), y: y(p) })))
+	);
+	/**
+	 * Where an arrow goes on its line: `at` from its end, or further along where another point is
+	 * too close (two events a row apart in lanes side by side).
+	 */
+	function clearOf(lineX: number, start: number, step: number, limit: number) {
+		const reach = dot / 2 + 0.55 * rem;
+		/** An arrow's half-size, and a label's half-height, with a little room. */
+		const half = 0.6 * rem;
+		const label = 0.75 * rem + half;
+		const blocked = (at: number) =>
+			allPoints.some((q) => Math.abs(q.x - lineX) < reach && Math.abs(q.y - at) < reach) ||
+			labels.some(
+				(b) =>
+					Math.abs(b.y - at) < label && lineX + half > b.left && lineX - half < b.left + b.width
+			);
+		let at = start;
+		while (Math.abs(at - limit) > reach && blocked(at)) at += step;
+		return at;
+	}
+	const jumps = $derived(
+		timeline.segments.flatMap((s) => {
+			const from = y(s.start);
+			const to = y(s.end) - (handedOn.has(s.currency) ? breakGap : 0);
+			if (to - from < farther) return [];
+			const at = 1.5 * rem;
+			const lineX = x(s.lane);
+			const name = label(s.currency);
+			const when = (row: number) => dateOf(timeline.rows[row]!.event.date);
+			return [
+				{
+					s,
+					y: clearOf(lineX, from + at, 0.25 * rem, to),
+					down: true,
+					row: s.end.row,
+					text: s.present
+						? `To ${name}'s last changeover, ${when(s.end.row)}`
+						: `To where ${name} ends, ${when(s.end.row)}`
+				},
+				{
+					s,
+					y: clearOf(lineX, to - at, -0.25 * rem, from),
+					down: false,
+					row: s.start.row,
+					text: `To where ${name} starts, ${when(s.start.row)}`
+				}
+			];
+		})
+	);
+	let lanesBox = $state<HTMLElement>();
+	/** Brings a currency's point in a row into view, and onto it. */
+	function jump(currency: CurrencyId, row: number) {
+		const target = lanesBox?.querySelector<HTMLElement>(
+			`[data-row="${row}"][data-cur~="${CSS.escape(currency)}"]`
+		);
+		if (!target) return;
+		target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+		target.focus({ preventScroll: true });
+		// A ring for a moment, to show where it went.
+		target.classList.remove('arrived');
+		void target.offsetWidth;
+		target.classList.add('arrived');
+		setTimeout(() => target.classList.remove('arrived'), 1500);
+	}
 
 	function branchPath(from: number, to: number, row: number) {
 		const y1 = y({ row, at: 'from' });
@@ -155,24 +319,193 @@
 		return `M${x(from)} ${y1}C${x(from)} ${mid} ${x(to)} ${mid} ${x(to)} ${y2}`;
 	}
 
-	// ── Hover and cards ────────────────────────────────────────────────────────
+	// ── What each event says ───────────────────────────────────────────────────
+	const code = (id: CurrencyId) => displayCode(id);
+	/** In codes, for its box. */
+	function short(e: LineageEvent): string {
+		if (e.kind === 'start') return code(e.to[0]!);
+		if (e.kind === 'end') return code(e.from[0]!);
+		if (e.kind === 'change')
+			return e.links.map((l) => `${code(l.from)} → ${code(l.to)}`).join('; ');
+		return `${e.from.map(code).join(' + ')} → ${e.to.map(code).join(' + ')}`;
+	}
+	const and = (xs: string[]) => new Intl.ListFormat('en', { type: 'conjunction' }).format(xs);
+	/** In words, for screen readers. */
+	function sentence(e: LineageEvent): string {
+		const n = fullName;
+		if (e.kind === 'start' && e.fromData)
+			return `${n(e.to[0]!)}: its figures begin here; it was in use before`;
+		if (e.kind === 'start') return `${n(e.to[0]!)} comes into use`;
+		if (e.kind === 'end') return `${n(e.from[0]!)} goes out of use`;
+		if (e.kind === 'split') return `${n(e.from[0]!)} split into ${and(e.to.map(n))}`;
+		if (e.kind === 'merge') return `${and(e.from.map(n))} merged into ${n(e.to[0]!)}`;
+		return e.links.map((l) => `${n(l.from)} was replaced by ${n(l.to)}`).join('; ');
+	}
+	/** Each event's box, beside its points: to their right, or left where there is no room. */
+	/** A level on the axis: a date, once, however many events share it. */
+	const levels = $derived(
+		groups.map((g) => ({
+			first: g[0]!,
+			date: timeline.rows[g[0]!]!.event.date,
+			y: y({ row: g[0]!, at: 'from' })
+		}))
+	);
+
+	/**
+	 * Each event's label, beside its own points: right of them where there's room, else past the
+	 * points or labels in the way, or a step up or down, or on the left, whichever moves it least.
+	 * One that isn't beside its point has a leader line to it.
+	 */
+	const labels = $derived.by(() => {
+		const h = labelStep;
+		const gap = 0.35 * rem;
+		type Rect = { l: number; r: number; t: number; b: number };
+		// Obstacles in bands by height, to look only near a label.
+		const band = 2 * rem;
+		// A local index, rebuilt with the labels: not state.
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
+		const bands = new Map<number, Rect[]>();
+		const add = (q: Rect) => {
+			for (let k = Math.floor(q.t / band); k <= Math.floor(q.b / band); k++)
+				(bands.get(k) ?? bands.set(k, []).get(k)!).push(q);
+		};
+		const clash = (q: Rect) => {
+			for (let k = Math.floor(q.t / band); k <= Math.floor(q.b / band); k++)
+				for (const o of bands.get(k) ?? [])
+					if (q.l < o.r && o.l < q.r && q.t < o.b && o.t < q.b) return o;
+			return undefined;
+		};
+		const pad = dot / 2 + 1;
+		timeline.rows.forEach((row) =>
+			row.points.forEach((p) =>
+				add({ l: x(p.lane) - pad, r: x(p.lane) + pad, t: y(p) - pad, b: y(p) + pad })
+			)
+		);
+		const out: {
+			r: number;
+			row: LineageRow;
+			parts: { text: string; ended: boolean; informational: boolean }[];
+			joined?: LineagePoint;
+			label: string;
+			left: number;
+			onRight: boolean;
+			width: number;
+			y: number;
+			leader?: { d: string; colour: string };
+		}[] = [];
+		for (const g of groups) {
+			const rows = g.map((r) => ({ r, row: timeline.rows[r]! }));
+			const lanesOf = (row: LineageRow) => row.points.map((p) => p.lane);
+			const all = rows.flatMap(({ row }) => lanesOf(row));
+			const y0 = y({ row: g[0]!, at: 'from' });
+			// Stacked, nearest the labels' side first, so that the leaders never cross.
+			const width = (row: LineageRow) => measureText(short(row.event)) + 1.1 * rem;
+			const widest = Math.max(...rows.map(({ row }) => width(row)));
+			const right = x(Math.max(...all)) + dot / 2 + gap;
+			const onRight = right + widest <= lanesWidth || x(Math.min(...all)) - widest < 0;
+			const order = rows
+				.slice()
+				.sort((a, b) =>
+					onRight
+						? Math.max(...lanesOf(b.row)) - Math.max(...lanesOf(a.row))
+						: Math.min(...lanesOf(a.row)) - Math.min(...lanesOf(b.row))
+				);
+			order.forEach(({ r, row }, i) => {
+				const e = row.event;
+				const w = width(row);
+				const at = y0 + i * h;
+				const anchor = row.points.reduce((a, p) =>
+					onRight ? (p.lane > a.lane ? p : a) : p.lane < a.lane ? p : a
+				);
+				// Beside its own points, past anything in the way.
+				const own = onRight ? x(anchor.lane) + dot / 2 + gap : x(anchor.lane) - dot / 2 - gap - w;
+				let left = i
+					? onRight
+						? Math.max(own, right)
+						: Math.min(own, x(Math.min(...all)) - dot / 2 - gap - w)
+					: own;
+				const box = () => ({ l: left, r: left + w, t: at - h / 2 + 1, b: at + h / 2 - 1 });
+				for (let o = clash(box()), n = 0; o && n < 50; o = clash(box()), n++)
+					left = onRight ? o.r + gap : o.l - gap - w;
+				add({ l: left, r: left + w, t: at - h / 2, b: at + h / 2 });
+				const beside = at === y(anchor) && left === own;
+				// From its point down its own line, then across to the label.
+				const edge = onRight ? left : left + w;
+				const sole = soleOf(row);
+				out[r] = {
+					r,
+					row,
+					parts: [
+						{
+							text: short(e),
+							ended: e.kind === 'end',
+							informational: e.links.length > 0 && e.links.every((l) => l.informational)
+						}
+					],
+					// Its one point and its label as one button, where they sit side by side.
+					joined: beside && sole ? sole : undefined,
+					label: `${dateOf(e.date)}: ${sentence(e)}`,
+					left,
+					onRight,
+					width: w,
+					y: at,
+					leader: beside
+						? undefined
+						: {
+								d: `M${x(anchor.lane)} ${y(anchor)}V${at}H${edge}`,
+								colour: colour(anchor.currency)
+							}
+				};
+			});
+		}
+		return out;
+	});
+
+	// ── Hover and the flyout ───────────────────────────────────────────────────
+	/** Room for two cards side by side; less, and a handover's point is cut in two. */
+	let pairs = $state(true);
+	onMount(() => {
+		const wide = matchMedia('(min-width: 46rem)');
+		const update = () => (pairs = wide.matches);
+		update();
+		wide.addEventListener('change', update);
+		return () => wide.removeEventListener('change', update);
+	});
+
 	let tip = $state<{ text: string; x: number; y: number }>();
 	const label = (id: CurrencyId) => `${displayCode(id)} · ${fullName(id)}`;
-	function showTip(d: LineageDot) {
-		tip = { text: label(d.currency), x: x(d.lane), y: y(d) };
+	const pointLabel = (p: LineagePoint) =>
+		p.previous ? `${label(p.previous)} → ${label(p.currency)}` : label(p.currency);
+	function showTip(text: string, p: LineagePoint) {
+		tip = { text, x: x(p.lane), y: y(p) };
 	}
 
 	let pop = $state<HTMLElement>();
-	let picked = $state<{ id: CurrencyId; anchor: HTMLElement }>();
-	const card = $derived(picked ? index.entry(picked.id) : undefined);
-	async function pick(id: CurrencyId, anchor: HTMLElement) {
-		picked = { id, anchor };
+	let picked = $state<{ rows: LineageRow[]; ids: CurrencyId[]; anchor: HTMLElement }>();
+	const cards = $derived(
+		(picked?.ids ?? []).map((id) => index.entry(id)).filter((c) => c !== undefined)
+	);
+	async function pick(rows: LineageRow[], ids: CurrencyId[], anchor: HTMLElement) {
+		picked = { rows, ids, anchor };
 		if (!pop) return;
 		if (!pop.matches(':popover-open')) pop.showPopover();
 		await tick();
 		place();
 	}
-	/** Beside the dot, to its right where there is room; kept inside the viewport. */
+	/** A point's cards: its currency's, or at a handover both. */
+	const idsOf = (p: LineagePoint) => (p.previous ? [p.previous, p.currency] : [p.currency]);
+	/**
+	 * An event with one point, which its box joins: one target for both, unless the point is cut
+	 * in two on a narrow screen.
+	 */
+	const soleOf = (row: LineageRow) =>
+		row.points.length === 1 && (pairs || !row.points[0]!.previous) ? row.points[0] : undefined;
+	/** A box: its events, and their currencies' cards where there are one or two. */
+	function pickEvents(rows: LineageRow[], anchor: HTMLElement) {
+		const ids = [...new Set(rows.flatMap((row) => [...row.event.from, ...row.event.to]))];
+		void pick(rows, ids.length <= 2 ? ids : [], anchor);
+	}
+	/** Beside what was selected, to its right where there is room; kept inside the viewport. */
 	function place() {
 		if (!pop || !picked) return;
 		const b = picked.anchor.getBoundingClientRect();
@@ -190,22 +523,37 @@
 
 	const dateOf = (date: string) =>
 		/^[+-]?\d{4,6}$/.test(date) ? formatYear(Number(date)) : formatDate(date, locale);
-	const num = (n: number) => n.toLocaleString(locale, { maximumSignificantDigits: 8 });
-	const code = (id: CurrencyId) => displayCode(id);
-	const sep = ' · ';
-	const tierOf = (e: LineageEvent) => worstTier(e.links.map((l) => l.tier));
+	/** Every digit of an exact ratio, but an exponent where the app shows one (the pengő's 4E29). */
+	const num = (n: number) =>
+		Math.abs(n) >= 1e15
+			? formatAmount(n, 0, locale)
+			: n.toLocaleString(locale, { maximumSignificantDigits: 8 });
 </script>
 
 {#snippet currency(id: CurrencyId)}<CurrencyLink {id} text={fullName(id)} />{/snippet}
-{#snippet several(ids: CurrencyId[])}{#each ids as id, i (id)}{i ? ', ' : ''}{@render currency(
-			id
-		)}{/each}{/snippet}
+<!-- A box's events in codes, "·" between: struck through where a currency goes out of use. -->
+{#snippet parts(
+	list: { text: string; ended: boolean; informational: boolean }[]
+)}{#each list as part, i (i)}{i ? ' · ' : ''}<span
+			class:ended={part.ended}
+			class:informational={part.informational}
+		>
+			{part.text}
+		</span>{/each}{/snippet}
+<!-- "A, B and C", each a link. -->
+{#snippet listed(ids: CurrencyId[])}{#each ids as id, i (id)}{i
+			? i === ids.length - 1
+				? ids.length > 2
+					? ', and '
+					: ' and '
+				: ', '
+			: ''}{@render currency(id)}{/each}{/snippet}
 
 <Dialog
 	id="lineage"
 	title="Currency lineage"
 	note={links ? `${currencyCount} currencies, ${links.length} changeovers` : undefined}
-	wide
+	fill
 	bind:open
 	onclose={closeCard}
 >
@@ -227,187 +575,306 @@
 		</p>
 	{:else if !links}
 		<p class="status" role="status">Loading the lineage…</p>
+	{:else if !timeline.rows.length}
+		<p class="status" role="status">No currency matches.</p>
 	{:else}
-		<p class="intro">
-			Each changeover in which a currency replaced another, oldest first, with the number of old
-			units each new one was worth. Each currency has a line from its first changeover to its last;
-			a dotted end means it was in use before, or went on after. Splits fan out, merges gather in.
-			Point at a dot for its currency, select it for its card, or search to see one currency's
-			family on its own.
-		</p>
-		{#if !timeline.rows.length}
-			<p class="status" role="status">No currency with a predecessor or successor matches.</p>
-		{:else}
-			<div class="timeline" bind:clientWidth={boxWidth}>
-				<div class="canvas" style:--gutter="{gutter}px" style:min-width="{gutter + textWidth}px">
-					{#if measured}
-						<svg class="lines" width={gutter} {height} aria-hidden="true">
-							{#each timeline.segments as s (s.currency)}
-								{@const c = colour(s.lane)}
-								{#if s.start.row !== s.end.row || s.start.at !== s.end.at}
-									<line
-										x1={x(s.lane)}
-										x2={x(s.lane)}
-										y1={y(s.start)}
-										y2={y(s.end)}
-										style:stroke={c}
-									/>
-								{/if}
-								{#if s.before}
-									<line
-										class="dotted"
-										x1={x(s.lane)}
-										x2={x(s.lane)}
-										y1={y(s.start) - stub}
-										y2={y(s.start)}
-										style:stroke={c}
-									/>
-								{/if}
-								{#if s.after}
-									<line
-										class="dotted"
-										x1={x(s.lane)}
-										x2={x(s.lane)}
-										y1={y(s.end)}
-										y2={y(s.end) + stub}
-										style:stroke={c}
-									/>
-								{/if}
+		<div class="timeline" bind:clientWidth={boxWidth}>
+			<div class="canvas" style:height="{height}px">
+				<!-- The time axis, kept in view while the lanes scroll beside it. -->
+				<div class="axis" style:width="{axisWidth}px" aria-hidden="true">
+					<svg width={axisWidth} {height}>
+						<line class="spine" x1={axisX} x2={axisX} y1="0" y2={height} />
+						{#each levels as level (level.first)}
+							<line class="tick" x1={axisX - 4} x2={axisX + 4} y1={level.y} y2={level.y} />
+						{/each}
+						{#each layout.breaks as b (b.y)}
+							<!-- Many years cut short: two slanted strokes, as on the sliders. -->
+							<g transform="translate({axisX} {b.y})">
+								<path class="cut" d="M-6 1 6 -5v4L-6 5z" />
+								<path class="stroke" d="M-6 1 6 -5M-6 5 6 -1" />
+							</g>
+						{/each}
+					</svg>
+					{#each levels as level (level.first)}
+						<time
+							datetime={level.date}
+							style:top="{level.y}px"
+							style:right="{axisWidth - axisX + 7}px"
+						>
+							{dateOf(level.date)}
+						</time>
+					{/each}
+					{#each layout.breaks as b (b.y)}
+						<span class="span" style:top="{b.y}px" style:right="{axisWidth - axisX + 9}px">
+							{b.years.toLocaleString(locale)} years
+						</span>
+					{/each}
+				</div>
+				<div class="lanes" bind:this={lanesBox} style:width="{lanesWidth}px" style:--dot="{dot}px">
+					<svg class="lines" width={lanesWidth} {height} aria-hidden="true">
+						{#each timeline.segments as s (s.currency)}
+							{@const c = colour(s.currency)}
+							{@const short = handedOn.has(s.currency) ? breakGap : 0}
+							{#if s.start.row !== s.end.row || s.start.at !== s.end.at}
+								<line
+									x1={x(s.lane)}
+									x2={x(s.lane)}
+									y1={y(s.start)}
+									y2={y(s.end) - short}
+									style:stroke={c}
+								/>
+							{/if}
+							{#if s.before}
+								<line
+									class="dotted"
+									x1={x(s.lane)}
+									x2={x(s.lane)}
+									y1={y(s.start) - stub - short}
+									y2={y(s.start) - (s.start.row === s.end.row ? short : 0)}
+									style:stroke={c}
+								/>
+							{/if}
+							{#if s.present}
+								<!-- Still in use: solid to the foot of the timeline, then dashed on into the present. -->
+								<line x1={x(s.lane)} x2={x(s.lane)} y1={y(s.end)} y2={bottom} style:stroke={c} />
+								<line
+									class="dashed"
+									x1={x(s.lane)}
+									x2={x(s.lane)}
+									y1={bottom}
+									y2={bottom + tail}
+									style:stroke={c}
+								/>
+							{:else if s.after}
+								<line
+									class="dotted"
+									x1={x(s.lane)}
+									x2={x(s.lane)}
+									y1={y(s.end)}
+									y2={y(s.end) + stub}
+									style:stroke={c}
+								/>
+							{/if}
+						{/each}
+						{#each timeline.rows as row, r (r)}
+							{#each row.branches as b, i (i)}
+								<path
+									class="branch"
+									class:split={row.event.kind === 'split'}
+									d={branchPath(b.from, b.to, r)}
+									style:stroke={colour(b.link.to)}
+								/>
 							{/each}
-							{#each timeline.rows as row, r (r)}
-								{#each row.branches as b, i (i)}
-									<path
-										class="branch"
-										class:split={row.event.kind === 'split'}
-										d={branchPath(b.from, b.to, r)}
-										style:stroke={colour(b.to)}
-									/>
-								{/each}
-							{/each}
-						</svg>
-						<div class="dots" style:width="{gutter}px">
-							{#each timeline.rows as row, r (r)}
-								{#each row.dots as d (d.currency)}
+						{/each}
+						{#each labels as lb (lb.r)}
+							{#if lb.leader}
+								<path class="leader" d={lb.leader.d} style:stroke={lb.leader.colour} />
+							{/if}
+						{/each}
+					</svg>
+					<!-- Each event in codes, over the lines beside its points; in full when selected. -->
+					<ol class="events">
+						{#each labels as box (box.r)}
+							{@const sole = box.joined}
+							{#if sole}
+								<!-- Its one point and its box, as one: the point at one end, where it belongs. -->
+								<li
+									style:left="{box.onRight ? x(sole.lane) - dot / 2 : box.left}px"
+									style:top="{box.y}px"
+								>
+									<button
+										type="button"
+										class="event joined"
+										class:left={!box.onRight}
+										data-row={box.r}
+										data-cur="{sole.currency} {sole.previous ?? ''}"
+										style:--c={colour(sole.currency)}
+										aria-label={box.label}
+										onclick={(ev) => pick([box.row], idsOf(sole), ev.currentTarget)}
+									>
+										<span class="mark" class:through={sole.role === 'through'}></span>
+										<span class="box">{@render parts(box.parts)}</span>
+									</button>
+								</li>
+							{:else}
+								<li style:left="{box.left}px" style:top="{box.y}px">
+									<button
+										type="button"
+										class="event box"
+										aria-label={box.label}
+										onclick={(ev) => pickEvents([box.row], ev.currentTarget)}
+									>
+										{@render parts(box.parts)}
+									</button>
+								</li>
+							{/if}
+						{/each}
+					</ol>
+					<div class="dots">
+						{#each timeline.rows as row, r (r)}
+							{#each labels[r]!.joined ? [] : row.points as p (p.currency)}
+								{#if p.previous && !pairs}
+									<!-- Cut in two: the old currency above, the new one below. -->
+									{#each [p.previous, p.currency] as id, half (id)}
+										<button
+											type="button"
+											class="dot half"
+											class:lower={half === 1}
+											data-row={r}
+											data-cur={id}
+											style:left="{x(p.lane)}px"
+											style:top="{y(p)}px"
+											style:--c={colour(id)}
+											aria-label="{label(id)}: show its card"
+											onpointerenter={() => showTip(label(id), p)}
+											onpointerleave={() => (tip = undefined)}
+											onfocus={() => showTip(label(id), p)}
+											onblur={() => (tip = undefined)}
+											onclick={(ev) => pick([row], [id], ev.currentTarget)}
+										></button>
+									{/each}
+								{:else}
 									<button
 										type="button"
 										class="dot"
-										class:hollow={d.first || d.last}
-										style:left="{x(d.lane)}px"
-										style:top="{y(d)}px"
-										style:--c={colour(d.lane)}
-										aria-label="{label(d.currency)}: show its card"
-										onpointerenter={() => showTip(d)}
+										class:through={p.role === 'through'}
+										data-row={r}
+										data-cur="{p.currency} {p.previous ?? ''}"
+										style:left="{x(p.lane)}px"
+										style:top="{y(p)}px"
+										style:--c={colour(p.currency)}
+										aria-label="{pointLabel(p)}: show {p.previous ? 'both cards' : 'its card'}"
+										onpointerenter={() => showTip(pointLabel(p), p)}
 										onpointerleave={() => (tip = undefined)}
-										onfocus={() => showTip(d)}
+										onfocus={() => showTip(pointLabel(p), p)}
 										onblur={() => (tip = undefined)}
-										onclick={(e) => pick(d.currency, e.currentTarget)}
+										onclick={(ev) => pick([row], idsOf(p), ev.currentTarget)}
 									></button>
-								{/each}
+								{/if}
 							{/each}
-						</div>
-						<!-- Over the text, which sits over the lanes to stay in view. -->
-						{#if tip}
-							<span class="tip" style:left="{tip.x}px" style:top="{tip.y}px" aria-hidden="true">
-								{tip.text}
-							</span>
-						{/if}
-					{/if}
-					<ol bind:this={rowList}>
-						{#each timeline.rows as row, r (r)}
-							{@const e = row.event}
-							<li
-								class:informational={e.links.every((l) => l.informational)}
-								style:min-height="{top + (drops[r] ?? 0) + stub + 0.35 * rem}px"
-							>
-								<div class="label">
-									<time datetime={e.date}>{dateOf(e.date)}</time>
-									<div class="what">
-										<div class="names">
-											{#if e.kind === 'split'}
-												{@render currency(e.from[0]!)} split into {@render several(e.to)}
-											{:else if e.kind === 'merge'}
-												{@render several(e.from)} merged into {@render currency(e.to[0]!)}
-											{:else}
-												{#each e.links as l, i (i)}{i ? '; ' : ''}{@render currency(l.from)} → {@render currency(
-														l.to
-													)}{/each}
-											{/if}
-											<TierBadge tier={tierOf(e)} compact subject="this changeover">
-												{#each e.links as l, i (i)}
-													<p>
-														{code(l.from)} → {code(l.to)}:
-														{#if l.url}
-															<!-- eslint-disable svelte/no-navigation-without-resolve -->
-															<a href={l.url} target="_blank" rel="noopener">{l.citation}</a>
-															<!-- eslint-enable svelte/no-navigation-without-resolve -->
-														{:else}{l.citation}{/if}
-													</p>
-													{#if l.note}<p>{l.note}</p>{/if}
-												{/each}
-											</TierBadge>
-										</div>
-										<p class="ratios">
-											{#each e.links as l, i (i)}{#if i}<span class="sep">{sep}</span>{/if}<span
-													class="ratio"
-													title={l.informational
-														? 'Shown for reference; not used to convert'
-														: undefined}
-												>
-													{num(l.ratio)}
-													{code(l.from)} = 1 {code(l.to)}{#if l.informational}*{/if}
-												</span>{/each}
-										</p>
-									</div>
-								</div>
-							</li>
 						{/each}
-					</ol>
+					</div>
+					{#each jumps as j (`${j.s.currency} ${j.down}`)}
+						<button
+							type="button"
+							class="jump"
+							style:left="{x(j.s.lane)}px"
+							style:top="{j.y}px"
+							style:--c={colour(j.s.currency)}
+							aria-label={j.text}
+							title={j.text}
+							onclick={() => jump(j.s.currency, j.row)}
+						>
+							<svg viewBox="0 0 10 10" aria-hidden="true">
+								<path d={j.down ? 'M1.5 3 5 6.5 8.5 3' : 'M1.5 7 5 3.5 8.5 7'} />
+							</svg>
+						</button>
+					{/each}
+					{#if tip}
+						<span class="tip" style:left="{tip.x}px" style:top="{tip.y}px" aria-hidden="true">
+							{tip.text}
+						</span>
+					{/if}
 				</div>
 			</div>
-		{/if}
-		{#if timeline.rows.some((r) => r.event.links.some((l) => l.informational))}
-			<p class="footnote">
-				* A changeover in years the data doesn't cover yet: shown for reference, not used to
-				convert.
-			</p>
-		{/if}
+		</div>
 	{/if}
 	<div
 		class="card-pop"
+		class:pair={cards.length > 1}
 		popover="auto"
 		bind:this={pop}
-		ontoggle={(e) => {
-			if ((e as ToggleEvent).newState === 'closed') picked = undefined;
+		ontoggle={(ev) => {
+			if ((ev as ToggleEvent).newState === 'closed') picked = undefined;
 		}}
 	>
-		{#if card}
-			<CurrencyCard
-				currency={card}
-				summary={summary?.currencies[card.id]}
-				loading={!summary && !summaryError}
-				{territoryNames}
-				{nameOf}
-				favorite={prefs.isFavorite(card.id)}
-				{selected}
-				{side}
-				onchoose={(s) => {
-					closeCard();
-					onchoose(s, card.id);
+		{#if picked}
+			<!-- The events in full. A link opens its currency's details, over the timeline. -->
+			<div
+				class="about"
+				onclickcapture={(ev) => {
+					if ((ev.target as Element).closest('.currency-link')) closeCard();
 				}}
-				onfavorite={() => prefs.toggleFavorite(card.id)}
-				ondetails={() => {
-					closeCard();
-					ondetails(card.id);
-				}}
-				onjump={(id) => {
-					closeCard();
-					ondetails(id);
-				}}
-				onissuer={(t) => {
-					closeCard();
-					query = territoryName(t, territoryNames);
-				}}
-			/>
+				role="presentation"
+			>
+				<p class="when">{dateOf(picked.rows[0]!.event.date)}</p>
+				{#each picked.rows as row, k (k)}
+					{@const e = row.event}
+					<p class="what">
+						{#if e.kind === 'start' && e.fromData}
+							{@render currency(e.to[0]!)} was in use before this year: its figures here begin in it,
+							and the year it came into use isn't sourced yet.
+						{:else if e.kind === 'start'}
+							{@render currency(e.to[0]!)} comes into use.
+						{:else if e.kind === 'end'}
+							{@render currency(e.from[0]!)} goes out of use.
+						{:else if e.kind === 'split'}
+							{@render currency(e.from[0]!)} split into {@render listed(e.to)}.
+						{:else if e.kind === 'merge'}
+							{@render listed(e.from)} merged into {@render currency(e.to[0]!)}.
+						{:else}
+							{#each e.links as l, i (i)}{i ? '; ' : ''}{@render currency(l.from)} was replaced by {@render currency(
+									l.to
+								)}{/each}.
+						{/if}
+					</p>
+					{#each e.links as l, i (i)}
+						<div class="link">
+							<p>
+								<strong>{num(l.ratio)} {code(l.from)} = 1 {code(l.to)}</strong>{#if l.informational}
+									(for reference: the data doesn't cover these years yet, so it isn't used to
+									convert){/if}.
+							</p>
+							<p class="rating">
+								<TierBadge tier={l.tier} plain />
+								{TIER_INFO[l.tier].description}
+							</p>
+							<p class="source">
+								Source:
+								{#if l.url}
+									<!-- eslint-disable svelte/no-navigation-without-resolve -->
+									<a href={l.url} target="_blank" rel="noopener">{l.citation}</a>
+									<!-- eslint-enable svelte/no-navigation-without-resolve -->
+								{:else}{l.citation}{/if}{#if l.note}. {l.note}{/if}
+							</p>
+						</div>
+					{/each}
+				{/each}
+			</div>
+			{#if cards.length}
+				<div class="cards">
+					{#each cards as card, i (card.id)}
+						{#if i}<span class="becomes" aria-hidden="true">→</span>{/if}
+						<CurrencyCard
+							currency={card}
+							summary={summary?.currencies[card.id]}
+							loading={!summary && !summaryError}
+							{territoryNames}
+							{nameOf}
+							favorite={prefs.isFavorite(card.id)}
+							{selected}
+							{side}
+							onchoose={(s) => {
+								closeCard();
+								onchoose(s, card.id);
+							}}
+							onfavorite={() => prefs.toggleFavorite(card.id)}
+							ondetails={() => {
+								closeCard();
+								ondetails(card.id);
+							}}
+							onjump={(id) => {
+								closeCard();
+								ondetails(id);
+							}}
+							onissuer={(t) => {
+								closeCard();
+								query = territoryName(t, territoryNames);
+							}}
+						/>
+					{/each}
+				</div>
+			{/if}
 		{/if}
 	</div>
 </Dialog>
@@ -422,9 +889,7 @@
 		color: inherit;
 		font: inherit;
 	}
-	.status,
-	.intro,
-	.footnote {
+	.status {
 		margin: 0 0 1rem;
 		color: var(--text-muted);
 		font-size: 0.9rem;
@@ -439,25 +904,61 @@
 		font: inherit;
 		cursor: pointer;
 	}
-	/* Sideways, where the lanes leave the text too little room; the text stays in view. */
+	/* Sideways, where the lanes need more room than there is; the axis stays in view. */
 	.timeline {
 		overflow-x: auto;
 		margin-bottom: 1rem;
-		border-top: 1.5px solid var(--rule);
 	}
 	.canvas {
-		position: relative;
+		display: flex;
+		width: max-content;
+		min-width: 100%;
 	}
-	.lines,
-	.dots {
+	.axis {
+		position: sticky;
+		z-index: 4;
+		left: 0;
+		flex: none;
+		background: var(--surface);
+	}
+	.axis svg {
+		position: absolute;
+		inset: 0;
+	}
+	.spine,
+	.tick {
+		stroke: var(--text-muted);
+		stroke-width: 1.5;
+	}
+	.axis .cut {
+		fill: var(--surface);
+	}
+	.axis .stroke {
+		fill: none;
+		stroke: var(--text-muted);
+		stroke-width: 1.5;
+	}
+	.axis time,
+	.axis .span {
+		position: absolute;
+		transform: translateY(-50%);
+		font-size: 0.72rem;
+		line-height: 1;
+		color: var(--text-muted);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.axis .span {
+		font-style: italic;
+	}
+	.lanes {
+		position: relative;
+		flex: none;
+	}
+	.lines {
 		position: absolute;
 		top: 0;
 		left: 0;
-	}
-	.dots {
-		z-index: 1;
-		height: 100%;
-		pointer-events: none;
 	}
 	line,
 	.branch {
@@ -469,15 +970,180 @@
 		stroke-dasharray: 0.5 5;
 		stroke-width: 3;
 	}
+	/* Into the present, past the timeline's last changeover. */
+	.dashed {
+		stroke-dasharray: 5 4;
+	}
 	/* A split's branches: wider, in each new currency's colour. */
 	.branch.split {
 		stroke-width: 3.5;
 	}
-	.dot {
+	/* Over the lines, in a box so that they read clearly. */
+	/* From a label set apart to its point. */
+	.leader {
+		fill: none;
+		stroke-width: 1.25;
+		opacity: 0.8;
+	}
+	.events {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.events li {
 		position: absolute;
-		width: 0.8rem;
-		height: 0.8rem;
-		margin: -0.4rem 0 0 -0.4rem;
+		z-index: 1;
+		transform: translateY(-50%);
+	}
+	.event {
+		display: block;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--text);
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+	.box {
+		display: block;
+		padding: 0.1rem 0.4rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		font-size: 0.78rem;
+		font-weight: 600;
+		line-height: 1.3;
+		/* On one line, to stay within its row; a long merge runs on over the lines. */
+		white-space: nowrap;
+	}
+	.event:hover .box,
+	.event.box:hover {
+		border-color: var(--text-muted);
+	}
+	.event:focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 2px;
+		border-radius: var(--radius-sm);
+	}
+	/* Where a currency goes out of use: a heavy strike, in the text's colour. */
+	.box .ended {
+		text-decoration: line-through;
+		text-decoration-thickness: 2.5px;
+	}
+	.box .informational {
+		color: var(--text-muted);
+	}
+	/* A point and its box: the point first, or last where the box is to its left. */
+	.joined {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+	.joined.left {
+		flex-direction: row-reverse;
+	}
+	.mark {
+		transition: transform 0.08s ease-out;
+		flex: none;
+		width: var(--dot);
+		height: var(--dot);
+		border: 2px solid var(--surface);
+		border-radius: 50%;
+		background: var(--c);
+		box-shadow: 0 0 0 1.5px var(--c);
+	}
+	.mark.through {
+		width: calc(var(--dot) * 0.7);
+		height: calc(var(--dot) * 0.7);
+		margin-inline: calc(var(--dot) * 0.15);
+		border-width: 1.5px;
+	}
+	.joined:hover .mark,
+	.joined:focus-visible .mark {
+		transform: scale(1.35);
+	}
+	.dots {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		pointer-events: none;
+	}
+	/* Where an arrow went: a ring that widens and fades. */
+	.lanes :global(.arrived) {
+		animation: arrived 1.4s ease-out;
+	}
+	@keyframes arrived {
+		from {
+			box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--focus) 55%, transparent);
+		}
+		to {
+			box-shadow: 0 0 0 1.4rem transparent;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.lanes :global(.arrived) {
+			animation: none;
+			outline: 2px solid var(--focus);
+			outline-offset: 2px;
+		}
+	}
+	/* To a long line's other end: a chevron on the line itself, in its colour, like an arrowhead. */
+	.jump {
+		position: absolute;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 1rem;
+		height: 1rem;
+		margin: -0.5rem 0 0 -0.5rem;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		cursor: pointer;
+	}
+	/* A finger's reach. */
+	.jump::after {
+		content: '';
+		position: absolute;
+		inset: -0.35rem;
+	}
+	.jump svg {
+		transition:
+			transform 0.08s ease-out,
+			stroke-width 0.08s ease-out;
+		width: 1rem;
+		height: 1rem;
+		overflow: visible;
+		fill: none;
+		stroke: var(--c);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.jump:hover svg {
+		stroke-width: 2.6;
+		transform: scale(1.25);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.dot,
+		.mark,
+		.jump svg {
+			transition: none;
+		}
+	}
+	.jump:focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 2px;
+	}
+	/* No wider than a lane and a little, so that neighbours' points stay apart. */
+	.dot {
+		transition: transform 0.08s ease-out;
+		position: absolute;
+		width: var(--dot);
+		height: var(--dot);
+		margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2);
 		padding: 0;
 		border: 2px solid var(--surface);
 		border-radius: 50%;
@@ -486,11 +1152,40 @@
 		cursor: pointer;
 		pointer-events: auto;
 	}
-	/* Its first or last changeover here. */
-	.dot.hollow {
-		background: var(--surface);
-		border-color: var(--c);
+	/* A changeover it goes on through: smaller than where a line starts or ends. */
+	.dot.through {
+		width: calc(var(--dot) * 0.7);
+		height: calc(var(--dot) * 0.7);
+		margin: calc(var(--dot) * -0.35) 0 0 calc(var(--dot) * -0.35);
+		border-width: 1.5px;
+	}
+	/* Half of a handover's point: the old currency's above, the new one's below. */
+	/* Larger than a whole point, for a finger to choose a half. */
+	.dot.half {
+		width: 1.1rem;
+		height: 0.55rem;
+		margin: -0.55rem 0 0 -0.55rem;
+		border-bottom: 0;
+		border-radius: 0.55rem 0.55rem 0 0;
 		box-shadow: none;
+		outline-offset: 1px;
+	}
+	.dot.half.lower {
+		margin-top: 0;
+		border-top: 0;
+		border-bottom: 2px solid var(--surface);
+		border-radius: 0 0 0.55rem 0.55rem;
+	}
+	.dot.half::after {
+		inset: -0.45rem -0.2rem 0;
+		border-radius: 0;
+	}
+	.dot.half.lower::after {
+		inset: 0 -0.2rem -0.45rem;
+	}
+	.dot.half:hover,
+	.dot.half:focus-visible {
+		transform: none;
 	}
 	/* A finger's reach. */
 	.dot::after {
@@ -511,7 +1206,7 @@
 	.tip {
 		/* To the right of the dot: the lanes start at the left edge, where it would be cut off. */
 		position: absolute;
-		z-index: 3;
+		z-index: 5;
 		transform: translate(0.75rem, -50%);
 		padding: 0.2rem 0.5rem;
 		border-radius: var(--radius-sm);
@@ -522,84 +1217,70 @@
 		white-space: nowrap;
 		pointer-events: none;
 	}
-	ol {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	/* No padding for the lanes: the text may slide over them, to stay in view. */
-	li {
-		display: flex;
-		justify-content: flex-end;
-	}
-	li + li .label {
-		border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-	}
-	.label {
-		/* A width, not a margin, beside the lanes: a margin would hold it in place. */
-		position: sticky;
-		z-index: 2;
-		right: 0;
-		flex: none;
-		width: calc(100% - var(--gutter));
+	.about {
+		grid-column: 1 / -1;
 		display: grid;
-		grid-template-columns: 7.5rem 1fr;
-		align-content: start;
-		column-gap: 0.75rem;
-		padding: 0.4rem 0 0.4rem 0.6rem;
-		background: var(--surface);
+		gap: 0.45rem;
+		font-size: 0.88rem;
+		line-height: 1.45;
 	}
-	time {
-		font-size: 0.85rem;
-		line-height: 1.5;
-		color: var(--text-muted);
-		font-variant-numeric: tabular-nums;
-		white-space: nowrap;
-	}
-	.what p,
-	.names {
+	.about p {
 		margin: 0;
 	}
-	.names {
-		line-height: 1.5;
+	.when {
+		color: var(--text-muted);
+		font-size: 0.8rem;
 	}
-	.names :global(.badge-button) {
-		margin-left: 0.3rem;
+	.what {
+		font-weight: 600;
 	}
-	.ratios {
+	.link {
+		display: grid;
+		gap: 0.2rem;
+		padding-top: 0.45rem;
+		border-top: 1px solid var(--border);
+	}
+	.rating,
+	.source {
+		color: var(--text-muted);
 		font-size: 0.82rem;
-		line-height: 1.45;
-		color: var(--text-muted);
-		font-variant-numeric: tabular-nums;
 	}
-	.ratio {
-		white-space: nowrap;
+	.cards {
+		display: flex;
+		gap: 0.4rem;
+		align-items: stretch;
 	}
-	.informational .names {
-		color: var(--text-muted);
+	.cards > :global(*) {
+		flex: 1;
+		min-width: 0;
 	}
 	.card-pop:popover-open {
-		display: block;
+		display: grid;
 	}
 	.card-pop {
 		position: fixed;
 		inset: auto;
+		gap: 0.7rem;
 		margin: 0;
-		width: min(22rem, calc(100vw - 16px));
+		width: min(24rem, calc(100vw - 16px));
 		max-height: calc(100dvh - 16px);
 		overflow-y: auto;
-		padding: 0;
-		border: 0;
-		background: transparent;
+		padding: 0.75rem;
+		border: 1.5px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: var(--text);
 		box-shadow: var(--shadow-pop);
 	}
-	@media (max-width: 40rem) {
-		.label {
-			grid-template-columns: 1fr;
-		}
-		time {
-			font-size: 0.8rem;
-		}
+	/* A handover: the old currency's card and the new one's, side by side. */
+	.card-pop.pair {
+		width: min(46rem, calc(100vw - 16px));
+	}
+	.becomes {
+		align-self: center;
+		flex: none !important;
+		color: var(--text-muted);
+		font-size: 1.2rem;
 	}
 	@media (forced-colors: active) {
 		line,

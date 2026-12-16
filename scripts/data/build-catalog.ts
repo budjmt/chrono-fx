@@ -25,6 +25,7 @@ import type {
 import { buildIcons } from './icons.js';
 import { writeSignFont } from './sign-font.js';
 import { LINEAGE, PRE_ISO, VALIDITY_FIXES } from './lineage.js';
+import { colourOf, lineageColours } from '../../src/lib/domain/currency-colour.js';
 import { ANCIENT } from './sources/ancient.js';
 import { METALS } from './sources/bullion.js';
 import {
@@ -60,6 +61,7 @@ import {
 	FILED_UNDER
 } from './overrides.js';
 import { MULTIPLES, multiplesOf } from './multiples.js';
+import { DATA_STARTS } from './data-starts.js';
 
 const require = createRequire(import.meta.url);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -587,6 +589,27 @@ export function buildCatalog(): Catalog {
 	currencies.sort((x, y) => x.id.localeCompare(y.id));
 	groupEras(currencies, LINEAGE);
 	assignSubregions(currencies);
+	// Where a start year is only where the figures begin (data-starts.ts), before the colours,
+	// whose lines of descent the timeline draws with it.
+	for (const c of currencies) if (DATA_STARTS.has(c.id)) c.validFromIsDataStart = true;
+	const unknown = [...DATA_STARTS].filter((id) => !currencies.some((c) => c.id === id));
+	if (unknown.length) throw new Error(`DATA_STARTS for currencies not in the catalog: ${unknown}`);
+	// A line of descent in a family of colours, from the lineage as the timeline draws it.
+	const ids = new Set(currencies.map((c) => c.id));
+	const colours = lineageColours(
+		LINEAGE.filter((l) => ids.has(l.from) && ids.has(l.to)),
+		currencies
+	);
+	for (const c of currencies) {
+		const colour = colours.get(c.id);
+		if (colour) c.colour = colour;
+	}
+	// An earlier code of one currency (AFA of AFN) has the currency's colour.
+	const byId = new Map(currencies.map((c) => [c.id, c]));
+	for (const c of currencies) {
+		const family = c.familyOf ? byId.get(c.familyOf) : undefined;
+		if (family) c.colour = colourOf(family);
+	}
 
 	return {
 		version: `cldr-${cldrVersion}`,

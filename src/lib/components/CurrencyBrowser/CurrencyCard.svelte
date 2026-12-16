@@ -61,7 +61,7 @@
 	import type { Side } from '#lib/stores/converter.svelte.js';
 	import UseButtons from './UseButtons.svelte';
 	import TextButton from '#lib/components/primitives/TextButton.svelte';
-	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
+	import { colourOf } from '#lib/domain/currency-colour.js';
 
 	/**
 	 * S5: one currency, with what the converter has for it. Only the "As source" and "As target" buttons pick it; issuers
@@ -123,7 +123,8 @@
 	class="card"
 	class:chosen
 	class:historical={c.validTo !== undefined}
-	style:--hue={hueFor(c.id)}
+	style:--hue={colourOf(c).hue}
+	style:--shade={colourOf(c).shade}
 	aria-labelledby={headingId}
 	data-id={c.id}
 	tabindex="-1"
@@ -224,7 +225,7 @@
 
 <style>
 	.card {
-		--cur: oklch(var(--badge-l) var(--badge-c) var(--hue));
+		--cur: oklch(calc(var(--badge-l) + var(--shade, 0)) var(--badge-c) var(--hue));
 		--cur-text: oklch(var(--cur-text-l) var(--badge-c) var(--hue));
 		display: flex;
 		flex-direction: column;

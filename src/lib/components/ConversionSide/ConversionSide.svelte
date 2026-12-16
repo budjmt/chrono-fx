@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
-	import { hueFor } from '#lib/components/primitives/GlyphBadge.svelte';
+	import { colourOf } from '#lib/domain/currency-colour.js';
 	import type { Currency, Year } from '#lib/domain/types.js';
 	import { currencySymbol, type AmountStyle } from '#lib/format/currency.js';
 	import { symbolSide } from '#lib/format/number.js';
@@ -78,7 +78,8 @@
 <section
 	class="side"
 	aria-labelledby="{id}-heading"
-	style:--hue={currency ? hueFor(currency.familyOf ?? currency.id) : undefined}
+	style:--hue={currency ? colourOf(currency).hue : undefined}
+	style:--shade={currency ? colourOf(currency).shade : undefined}
 >
 	<h2 id="{id}-heading">
 		{heading}{#if when}<span class="when">· {when}</span>{/if}
@@ -202,7 +203,7 @@
 		background: var(--border);
 	}
 	.side {
-		--cur: oklch(var(--badge-l) var(--badge-c) var(--hue, 250));
+		--cur: oklch(calc(var(--badge-l) + var(--shade, 0)) var(--badge-c) var(--hue, 250));
 	}
 	.symbol {
 		position: absolute;
