@@ -1167,6 +1167,16 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   Their 1942–1944 rates are D, the Reichsmark's own. `X-MMR` has no rate for 1942–1944 (its peg to the rupee is
   split, and the gap is not filled as steady). Still open: the Japanese issues, the Croatian kuna and the Serbian
   dinar, which need price or market series.
+- **2026-12-16, Claude Code:** the kuna has a source: Wikipedia ("Independent State of Croatia kuna") gives it
+  from 26 July 1941, "the kuna replaced the Yugoslav dinar at par and was fixed to the Reichsmark with dual exchange
+  rates, one fixed at 20 kuna = 1 RM", the other at year ends 25, 37.50, 40 and 80 (1941–1944) and 120 on 6 May
+  1945; withdrawn June–July 1945 at 40 kuna to the new Yugoslav dinar. The League's _Money and Banking 1942/44_,
+  p. 220: "The new unit, called kuna, is equivalent to the Yugoslav dinar." Not integrated: waits on the user's
+  code and on which rate. The Serbian dinar of 1941–1944: Wikipedia ("Serbian dinar") says "pegged to the German
+  reichsmark at a rate of 250 dinars = 1 reichsmark", which is doubtful (the same figure is the Yugoslav dinar's
+  1937 tourist rate to the pound, and the kuna, also at par with the dinar, was 20); no other source found.
+  Lemkin, _Axis Rule in Occupied Europe_ (1944), which reprints the occupation decrees, is lending-only on
+  archive.org (401), so it was left. The Japanese issues: Wikipedia's articles give no rates.
 
 <a id="r-096"></a>
 
