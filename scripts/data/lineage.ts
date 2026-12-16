@@ -162,6 +162,20 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
+	['Honduran peso', 'The peso replaced the real at a rate of 1 peso = 8 reales.'],
+	[
+		'Salvadoran peso',
+		'The peso replaced the Salvadoran and Central American Republic reales, at a rate of 8 reales = 1 peso.'
+	],
+	['Ecuadorian peso', 'replacing the real at a rate of 1 peso = 8 reales'],
+	['Straits dollar', 'with the dollar equal to the Spanish dollar or its regional successors'],
+	['Angolan real', 'It was equal to the Portuguese real.'],
+	['São Tomé and Príncipe real', 'It was equivalent to the Portuguese real'],
+	['Malagasy franc', 'The CFA franc was replaced by the Malagasy franc on 1 July 1963.'],
+	[
+		'Malagasy franc',
+		'It was pegged to the French franc with the same value as the CFA franc (1 FRF = 50 MGF)'
+	],
 	[
 		'Colombian peso',
 		'In 1837, the Colombian real was replaced by the current peso at a rate of 1 peso = 8 reales'
@@ -2153,6 +2167,8 @@ export const LINEAGE: LineageLink[] = [
 	link('GBP', 'X-SRP', '1940', 1, 'C', WIKI('Southern Rhodesian pound', '2026-12-15')),
 	link('X-PTR', 'X-CVR', '1801', 1, 'B', WIKI('Cape Verdean real', '2026-12-15')),
 	link('X-PTR', 'X-GWR', '1801', 1, 'B', WIKI('Portuguese Guinean real', '2026-12-15')),
+	link('X-PTR', 'X-AOM', '1750', 1, 'B', WIKI('Angolan real', '2026-12-15')),
+	link('X-PTR', 'X-STR', '1801', 1, 'B', WIKI('São Tomé and Príncipe real', '2026-12-15')),
 	link('X-FRR', 'X-DZR', '1848', 1, 'B', WIKI('Algerian franc', '2026-12-15')),
 	link('X-FRR', 'MCF', '1960-01-01', 100, 'B', {
 		...WIKI('Monégasque franc', '2026-12-15'),
@@ -2212,6 +2228,26 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Bolivian sol', '2026-12-15'),
 		informational: true,
 		note: 'The sol “replaced the real at par”: one real, an eighth of the dollar of 8 reales (derived). The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
+	link('X-XSD', 'X-HNP', '1862', 1, 'C', {
+		...WIKI('Honduran peso', '2026-12-15'),
+		informational: true,
+		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “The peso replaced the real at a rate of 1 peso = 8 reales.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
+	link('X-XSD', 'X-SVO', '1877', 1, 'C', {
+		...WIKI('Salvadoran peso', '2026-12-15'),
+		informational: true,
+		note: 'The new unit replaced the reales of the Spanish system, 8 to the dollar: “The peso replaced the Salvadoran and Central American Republic reales, at a rate of 8 reales = 1 peso.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821; the reales went on as the local reckoning.'
+	}),
+	link('X-XSD', 'X-ECP', '1856', 1, 'C', {
+		...WIKI('Ecuadorian peso', '2026-12-15'),
+		informational: true,
+		note: '“The peso was the name of the eight real coins that have been circulating in Ecuador since the Spanish colonial period”, and it was “formally adopted as the currency of Ecuador in 1871, replacing the real at a rate of 1 peso = 8 reales.” So one dollar of 8 reales to the peso. The catalogue ends the Spanish dollar in 1821.'
+	}),
+	link('X-XSD', 'X-SSD', '1898', 1, 'C', {
+		...WIKI('Straits dollar', '2026-12-15'),
+		informational: true,
+		note: 'The Straits Settlements counted in dollars of 100 cents “with the dollar equal to the Spanish dollar or its regional successors” from 1844, before the board’s own Straits dollar of 1903. The catalogue ends the Spanish dollar in 1821; its successors went on circulating.'
 	}),
 	link('X-XSD', 'X-PYP', '1856', 1, 'C', {
 		...WIKI('Paraguayan peso', '2026-12-15'),

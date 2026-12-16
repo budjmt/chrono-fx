@@ -638,7 +638,10 @@ export const OLDER: OlderCurrency[] = [
 			'Comorian franc',
 			'On 26 December 1945, the Madagascar-Comores CFA franc was established and its value was fixed at 1.7 French francs.'
 		),
-		successors: [{ to: 'KMF', date: '1975', ratio: 1, article: 'Comorian franc' }]
+		successors: [
+			{ to: 'MGF', date: '1963-07-01', ratio: 1, article: 'Malagasy franc' },
+			{ to: 'KMF', date: '1975', ratio: 1, article: 'Comorian franc', primarySuccessor: true }
+		]
 	},
 	{
 		id: 'X-LTA',
