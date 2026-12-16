@@ -30,11 +30,38 @@ const DOC5 = (page: number, quote: string | string[]) => book('grierson-doc5-199
 const DEVROEY = (page: number, quote: string | string[]) => book('devroey-2015', page, quote);
 const PENG = (page: number, quote: string | string[]) => book('peng-1994', page, quote);
 const HAIDER = (page: number, quote: string | string[]) => book('haider-2024', page, quote);
+const CHALMERS = (page: number, quote: string | string[]) => book('chalmers-1893', page, quote);
+const DINAR = (page: number, quote: string | string[]) => book('iranica-dinar', page, quote);
+const DIRHAM = (page: number, quote: string | string[]) => book('iranica-dirham', page, quote);
+const BACHARACH = (page: number, quote: string | string[]) => book('bacharach-1973', page, quote);
+const MUNRO = (page: number, quote: string | string[]) => book('munro-2009', page, quote);
+const GUILDER = (quote: string | string[]) => wiki('Dutch guilder', quote);
+const RIKSDALER = (quote: string | string[]) => wiki('Swedish riksdaler', quote);
 const en = (cite: Citation): Excerpt => ({ cite });
 const fr = (cite: Citation): Excerpt => ({ cite, lang: 'fr' });
 const de = (cite: Citation): Excerpt => ({ cite, lang: 'de' });
 const ja = (cite: Citation): Excerpt => ({ cite, lang: 'ja' });
 const tr = (cite: Citation): Excerpt => ({ cite, lang: 'tr' });
+const ca = (cite: Citation): Excerpt => ({ cite, lang: 'ca' });
+const ro = (cite: Citation): Excerpt => ({ cite, lang: 'ro' });
+
+/** The Leeward Islands' common dollar of 1800 on, and the date an island's pound became sterling. */
+const leeward = (sterling: string): Excerpt[] => [
+	en(
+		CHALMERS(76, [
+			'With the dawn of the nineteenth century the doubloon, as 16 dollars, came to be the standard coin of the Leeward Islands',
+			'Antigua, Montserrat, Nevis, and St. Kitts agreed in having a common rating of the dollar at 9s., or 12 bits'
+		])
+	),
+	en(CHALMERS(78, ['The next step was to assimilate the money of account to sterling', sterling]))
+];
+/** Dominica and the Virgin Islands, joined to the Leeward Islands late (Chalmers wrote in 1893). */
+const LATER_LEEWARDS = en(
+	CHALMERS(60, [
+		'St. Kitts, Antigua, Montserrat, and Nevis were the four original Leeward Islands',
+		'Dominica and the Virgin Islands being added about a century ago'
+	])
+);
 
 export const HISTORIES: History[] = [
 	{
@@ -296,6 +323,348 @@ export const HISTORIES: History[] = [
 				doc(
 					'jawiki-chogin',
 					'慶応4年5月（1868年）に、明治維新政府は銀目廃止令の布令を出し、丁銀は豆板銀と共に流通停止となった'
+				)
+			)
+		]
+	},
+	// Added with R-079's follow-up (2026-12-15): currencies added since whose History was empty.
+	{
+		id: 'X-BBC',
+		excerpts: [
+			en(
+				CHALMERS(
+					46,
+					'From the historical point of view, the currency of Barbados is of greater interest than that of any other existing colony.'
+				)
+			),
+			en(
+				CHALMERS(
+					47,
+					'About 1715 Barbados dispensed with the use of commodities as money, and finally established a metallic standard.'
+				)
+			),
+			en(
+				CHALMERS(
+					57,
+					'ten years’ experience of the new system led to the passing of the local Act of 21st August 1848 (No. 195) for the assimilation of the Colonial currency and moneys of account to sterling'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-JMC',
+		excerpts: [
+			en(
+				CHALMERS(
+					97,
+					'A special importance attaches to the early history of currency in this island, seeing that in the seventeenth and eighteenth centuries it was the bullion-centre of the British possessions in the New World.'
+				)
+			),
+			en(
+				CHALMERS(111, [
+					'But instead of retaining the needless complications of "currency," Jamaica, in 1839, passed an Act (3 Vic. cap. 39) enacting',
+					'That, as from 31st December 1840, the currency of the United Kingdom should be that of Jamaica.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-BMC',
+		excerpts: [
+			en(
+				CHALMERS(
+					150,
+					'has the distinction of having been the first of existing Colonies to strike a separate coin for its own exclusive use.'
+				)
+			),
+			en(
+				CHALMERS(
+					151,
+					'From 1658 onwards coin tended to supplant tobacco for external, if not for internal, payments'
+				)
+			),
+			en(
+				CHALMERS(
+					159,
+					'the colony in 1841 wisely dispensed with its old system of denominational currency by enacting that on and after 1st January 1842 the currency of the United Kingdom'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-AGC',
+		excerpts: [
+			en(
+				CHALMERS(66, [
+					'Consequently, five years later, Antigua passed the quaint local Act of 26th March 1699.',
+					'is notable as first introducing in the Leeward Islands (i) a rating of silver coins by weight, and (ii) a concurrent rating of gold coins'
+				])
+			),
+			...leeward('Antigua, 13th January 1847')
+		]
+	},
+	{
+		id: 'X-KNC',
+		excerpts: [
+			en(
+				CHALMERS(63, [
+					'Still later evidence of the internal circulation of commodities as money is afforded by a Revenue Act passed in St. Christopher in 1784',
+					'And whereas it may be burthensome and oppressive to the Inhabitants of this Island to pay the amount in specie, be it enacted that the payment of the taxes aforesaid may be in cash, sugar, or rum, at the option of the person or persons liable to pay the same.'
+				])
+			),
+			...leeward('St. Kitts, 20th August 1849')
+		]
+	},
+	{
+		id: 'X-KNN',
+		excerpts: [
+			en(
+				CHALMERS(
+					62,
+					'This step deposed sugar from being the standard, as is shown in the case of Nevis.'
+				)
+			),
+			...leeward('Nevis, 18th November 1858')
+		]
+	},
+	{
+		id: 'X-MSC',
+		excerpts: leeward('Montserrat, 1st December 1864')
+	},
+	{
+		id: 'X-VGC',
+		excerpts: [
+			LATER_LEEWARDS,
+			en(
+				CHALMERS(79, [
+					'There were no troops in the Islands to attract sterling coins, and the commerce of the little community was mainly with St. Thomas and the neighbouring Danish Islands.',
+					'Moreover, as a result of the cutting and stamping of dollars in 1801, the Virgin Islands possessed a circulatory medium which from sheer badness could only disappear if demonetised, or if driven out by a currency still worse.'
+				])
+			),
+			en(
+				CHALMERS(78, [
+					'The next step was to assimilate the money of account to sterling',
+					'Virgin Islands, 25th October 1852'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-DMC',
+		excerpts: [
+			LATER_LEEWARDS,
+			en(
+				CHALMERS(78, [
+					'The next step was to assimilate the money of account to sterling',
+					'Dominica, 13th June 1842'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-GDC',
+		excerpts: [
+			en(
+				CHALMERS(82, [
+					'the currency of the three Windward Islands (Grenada, St. Vincent, and St. Lucia) was derived from, and identical with, that of the Leewards',
+					'But the characteristic feature of the Windward Islands was the prevalence of the Portuguese Johannes as the standard coin.'
+				])
+			),
+			en(
+				CHALMERS(
+					90,
+					'This measure (which Grenada had been anxious to adopt since 1825, and St. Vincent since 1834) was readily carried out by the passing of a local Act on 16th December 1839 by St. Vincent, and on 24th August 1840 by Grenada.'
+				)
+			)
+		]
+	},
+	{
+		// An English Wikipedia stub, from an Internet Archive copy: the details can't fetch it.
+		id: 'X-MZR',
+		excerpts: [
+			en(
+				doc('enwiki-mz-real', [
+					'The real (plural: réis) was the currency of Portuguese Mozambique until 1914. It was equivalent to and circulated alongside the Portuguese real.',
+					'Coins specific for Mozambique were issued until 1853, whilst the first banknotes appeared in 1877. The real was replaced by the escudo at a rate of 1 escudo = 1000 réis.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-STR',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-st-real',
+					'The real was the currency of Portuguese São Tomé and Príncipe until 1914. It was equivalent to the Portuguese real. Coins were issued specifically for São Tomé and Príncipe until 1825 and banknotes were issued for the colony beginning in 1897. The real was replaced by the escudo at a rate of 1000 réis = 1 escudo.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ESB',
+		excerpts: [
+			ca(
+				doc(
+					'cawiki-lliura-barcelonina',
+					'La lliura barcelonina era una unitat monetària encunyada a Barcelona i utilitzada a l’edat mitjana i l’edat moderna a Catalunya.'
+				)
+			),
+			{
+				follows: true,
+				lang: 'ca',
+				cite: doc(
+					'cawiki-lliura-barcelonina',
+					'Va ser la moneda oficial de la República Catalana l’any 1641 però ja s’hi usava a l’edat mitjana. A la baixa edat mitjana va arribar a ser una de les monedes més fortes a la Mediterrània i a Europa, malgrat que a partir de finals del segle xiv va anar reculant fora del país en front d’altres monedes. Tot i així, va continuar funcionant com a moneda de compte.'
+				)
+			}
+		]
+	},
+	{
+		// Catalan Wikipedia's article on Barcelona's pound, on the two derived from it.
+		id: 'X-ESV',
+		excerpts: [
+			ca(
+				doc(
+					'cawiki-lliura-barcelonina',
+					'Els tres sistemes comptaven amb lliures que tenien com a divisors 20 sous o també 240 diners.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ESY',
+		excerpts: [
+			ca(
+				doc(
+					'cawiki-lliura-barcelonina',
+					'Els tres sistemes comptaven amb lliures que tenien com a divisors 20 sous o també 240 diners.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ROW',
+		excerpts: [
+			ro(
+				doc(
+					'rowiki-leu',
+					'Chiar și după ieșirea din uz a talerilor, numele de „leu” a fost păstrat ca termen generic pentru monede.'
+				)
+			),
+			ro(
+				doc(
+					'rowiki-romanat',
+					'Prima încercare de a reglementa politica monetară a fost redactată în Regulamentul Organic, o lege cvasi-constituțională adoptată în 1830. Legea a introdus o nouă unitate de cont, numită leu, după talerul de leu olandez, care circulase de multă vreme în principatele dunărene. Ducatul de aur era echivalent cu 31 de lei și 20 de parale, iar moneda de argint austriacă de 20 de creițari era echivalentă cu 2 lei și 10 parale. Mai multe încercări de a introduce o moneda fizică au eșuat înainte de 1867.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XAD',
+		excerpts: [
+			en(
+				DINAR(
+					1,
+					'In 132/750, when the Omayyad caliphate was overthrown by the ʿAbbasids, the caliphal mint for gold was removed to Iraq, the former territory of the Sasanian empire, where the ʿAbbasids established their capital.'
+				)
+			),
+			en(
+				DINAR(2, [
+					'A second ʿAbbasid dinar mint was established in Egypt in 170/786.',
+					'These ʿAbbasid dinars of Persia were all struck after the coinage standardization carried out in the caliphate of al-Maʾmūn (198-201/813-17).'
+				])
+			),
+			en(
+				DINAR(
+					3,
+					'Another development of the 11th century was the abandonment of fixed weight standard for coined dinars.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XAH',
+		excerpts: [
+			en(
+				DIRHAM(
+					2,
+					'Commencing with the ʿAbbasid caliphate (132/750), a series of changes in the appearance and weight standard of the dirham were made, ending with the beginning of the reign of al-Moʿtaṣem (218/833), when the dirham, as well as the gold dinar, was fixed in the form it would retain until the 11th century.'
+				)
+			),
+			en(
+				DIRHAM(3, [
+					'The weight standard of the dirham continued to be defined as 7/10 of this meṯqāl of 4.25 grams, and the 7:10 ratio between the weight of the silver dirham and the gold dinar became a tenet of Muslim Šarīʿa law. The value of the two coins was, however, never fixed. The dinar and dirham were two separate currencies, with their relative value set in the marketplace.',
+					'Around the beginning of the 11th century, dirhams in Persia became increasingly debased in alloy and scarce, finally disappearing completely.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-EGM',
+		excerpts: [
+			en(
+				BACHARACH(84, [
+					'The traditional Muslim coin was the dinar with a canonical weight standard, the mithqal, of 4.25 grams.',
+					'this traditional weight standard for individual dinars was dropped and stamped pieces of coined gold of varying weight were issued.'
+				])
+			),
+			en(
+				BACHARACH(
+					85,
+					'As the harja could not be traded by number, it had to be traded by weight, and exchange rates were announced as if each coin weighed one mithqal.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-BEG',
+		excerpts: [
+			en(
+				MUNRO(
+					2,
+					'The money-of-account system of Burgundian Flanders, the pond groot Flemish, and the prevailing systems used in medieval and early modern western Europe, were all based on one devised by Charlemagne’s government, ca. 790-802: in which one pound weight of fine silver was then valued at one libra or pound of money of account, consisting of 20 shillings, each of which contained 12 pence (d), so that one pound = 240d.'
+				)
+			),
+			en(
+				GUILDER(
+					'The most notable version of the latter, the Flemish grote, subsequently depreciated faster than its counterparts in France, from its initial fine silver content of 4.044 g, to around 2.5 g by 1350, and to just 0.815 g before the reforms of 1434.'
+				)
+			),
+			en(
+				GUILDER(
+					'And finally, the pound Flemish (pond Vlaams), equal to 240 Flemish grote or 6 gulden'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-BEB',
+		excerpts: [
+			en(
+				GUILDER([
+					'Philip the Good devised a monetary system in 1434 relating the new Dutch currency to that of its neighbors',
+					'The stuiver of 1.63 g fine silver, equal to 2 Flemish grote or 3 Brabant grote'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-SED',
+		excerpts: [
+			en(
+				RIKSDALER(
+					'The daler was introduced in 1534. It was initially intended for international use and was divided into 4 marks and then a mark is further subdivided into 8 öre and then an öre is further subdivided into 24 pennings. In 1604, the name was changed to riksdaler ("daler of the realm", cf. Reichsthaler). In 1609, the riksdaler rose to a value of 6 mark when the other Swedish coins were debased but the riksdaler remained constant.'
+				)
+			),
+			en(
+				RIKSDALER(
+					'From 1624, daler was issued in copper as well as silver. Because of the low value of copper, large plate money (plåtmynt) was issued.'
+				)
+			),
+			en(
+				RIKSDALER(
+					'In 1681, the silver daler was debased, so that one riksdaler became equal to two silver dalers. A further debasement in 1712 resulted in one riksdaler equalling three silver daler.'
 				)
 			)
 		]
