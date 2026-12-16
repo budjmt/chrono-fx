@@ -394,9 +394,8 @@ Library's half céntimo de escudo of 1867 (CC0); Numismática Pliego's and cgb's
 (dealers) and a composite of the series were left out. The Nicaraguan peso has the BnF's 10
 centavos of 1880, 20 centavos of 1887 and 5 centavos of 1899. The Greek phoenix adds a 5 phoenixes
 note from Paparrigopoulos's history (public domain); every phoenix coin on Commons is a Classical
-Numismatic Group or worldcoingallery photograph. Its icon is still the CNG phoenix, which it had
-from its Wikipedia infobox, now set in CURRENCY_IMAGES so that the note, a book's line reproduction,
-does not take its place.
+Numismatic Group or worldcoingallery photograph. The CNG phoenix it had from its Wikipedia infobox
+is left out (EXCLUDED_INFOBOX_FILES in overrides.ts, which drops a file from an infobox's pictures).
 The Haitian gourde of 1813–1870 has the BnF's coins of Pétion (1817), Boyer (1829), Faustin I (1850)
 and Geffrard (1863, Heaton's bronze) and the National Numismatic Collection's 10 gourdes of 1827. The
 gourde of 1870–1872 and the Saidi rial (1970–1972) have no picture: Commons's Haitian notes of those

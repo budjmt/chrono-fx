@@ -2821,8 +2821,6 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		via: 'KENOM'
 	},
 
-
-
 	'Real of Martin I, Valencia, 1396–1410 (KENOM 429195)': {
 		image:
 			'https://www.kenom.de/api/v1/records/record_DE-15_kenom_429195/files/images/record_DE-15_kenom_429195_vs.jpg/full/1600,/0/default.jpg',
@@ -3700,12 +3698,6 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'coin',
 		crop: { x: 0.005, y: 0.01, width: 0.49, height: 0.98 },
 		alt: 'Gold 10 escudos of Isabel II, 1868'
-	},
-	'X-GRP': {
-		file: 'Phoenix coin.jpg',
-		shape: 'coin',
-		crop: 'left',
-		alt: 'Silver phoenix of Ioannis Kapodistrias, Aegina, 1828'
 	},
 	'X-NIP': {
 		file: 'Monnaie - Nicaragua, République, 10 cents, 1880 - btv1b11346782w (1 of 2).jpg',
@@ -7835,6 +7827,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
  * Germany, StGB §86a). A currency whose era flag this would be gets no flag.
  */
 export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']);
+
+/**
+ * Pictures in a currency's Wikipedia infobox that are left out (spec D15): photographs taken from a
+ * dealer's or collector's site.
+ * - Phoenix coin.jpg: the Greek phoenix (X-GRP), a Classical Numismatic Group photograph.
+ */
+export const EXCLUDED_INFOBOX_FILES = new Set(['Phoenix coin.jpg']);
 
 /**
  * The Commons file of a current flag (flag-icons code) where Wikidata doesn't give a usable one,

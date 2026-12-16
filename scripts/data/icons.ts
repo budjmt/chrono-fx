@@ -32,6 +32,7 @@ import type {
 import {
 	CURRENCY_IMAGES,
 	EXCLUDED_FLAG_FILES,
+	EXCLUDED_INFOBOX_FILES,
 	GALLERY_IMAGES,
 	PICTURE_YEARS,
 	OUTSIDE_FILES,
@@ -271,7 +272,8 @@ export function infoboxImages(
 		const file = plainWikitext(box[`image_${n}`] ?? '')
 			.replace(/^(File|Image):/i, '')
 			.trim();
-		if (!/\.(jpe?g|png|svg|gif|webp|tiff?)$/i.test(file)) continue;
+		if (!/\.(jpe?g|png|svg|gif|webp|tiff?)$/i.test(file) || EXCLUDED_INFOBOX_FILES.has(file))
+			continue;
 		const title = plainWikitext(box[`image_title_${n}`] ?? '').replace(/^[\s\p{P}]+/u, '');
 		const COIN = /coin|münze|moneda|pièce/i;
 		const NOTE = /note|bill|paper|schein|billete|billet|cédula|banknot/i;
