@@ -340,6 +340,12 @@ BnF; the Parthian drachm three at the Met (CC0); the kārṣāpaṇa a Maurya pu
 (CC0) and two by Jean-Michel Moullec (CC BY 2.0). Classical Numismatic Group's and NumisBids' photographs
 on Commons were left out (D15).
 
+The four pesos added on 2026-12-15 (R-024): Costa Rica's coins of 1875 and 1890 (BnF) and a Banco
+Herediano note; El Salvador's Banco Occidental peso of 1910 (NMAH) and gold 20 pesos of 1892 (BnF);
+Honduras's Banco Atlántida peso of 1913 (NMAH); Ecuador's Banco del Ecuador peso (CC BY-SA 4.0).
+"Costa Rica 1889 10 Pesos.jpg" on Commons is a postage stamp, and the gold pesos of 1873 a photograph
+of a screen; neither is used.
+
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
 The Swedish riksdaler of 1777–1873 has a 1 riksdaler specie of 1845 (CC BY-SA 3.0) as its icon. The

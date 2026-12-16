@@ -4387,6 +4387,49 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Punch-marked kārṣāpaṇa of Magadha, Nanda dynasty, about 346–321 BCE'
 		}
 	],
+	'X-CRP': [
+		{
+			file: 'Monnaie - Costa-Rica, République, 50 centavos, 1890 - btv1b113467891 (1 of 2).jpg',
+			shape: 'coin',
+			alt: '50 centavos coin, 1890 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Costa-Rica, République, 25 centavos, 1875 - btv1b11346790d (1 of 2).jpg',
+			shape: 'coin',
+			alt: '25 centavos coin, 1875 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Banco Herediano 1871 - 100 pesos.jpg',
+			shape: 'note',
+			alt: '100 pesos note of the Banco Herediano, Heredia, 1870s'
+		}
+	],
+	'X-SVO': [
+		{
+			file: 'ELS-S172-Banco Occidental-1 Peso (1910).jpg',
+			shape: 'note',
+			alt: '1 peso note of the Banco Occidental, 1910 (National Museum of American History)'
+		},
+		{
+			file: 'Monnaie - Salvador, République, 20 pesos, 1892 - btv1b113467533 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold 20 pesos coin, 1892 (Bibliothèque nationale de France)'
+		}
+	],
+	'X-HNP': [
+		{
+			file: 'HON-S111a-Banco Atlantida-1 Peso (1913).jpg',
+			shape: 'note',
+			alt: '1 peso note of the Banco Atlántida, 1913 (National Museum of American History)'
+		}
+	],
+	'X-ECP': [
+		{
+			file: '1 peso Banco del Ecuador.jpg',
+			shape: 'note',
+			alt: '1 peso note of the Banco del Ecuador, Guayaquil, 1800s'
+		}
+	],
 	// The mark banco was the Hamburger Bank's unit of account, not a coin.
 	'X-DEH': [
 		{
