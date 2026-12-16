@@ -2359,6 +2359,1927 @@ export const HISTORIES: History[] = [
 				)
 			)
 		]
+	},
+	{
+		id: 'ALL',
+		excerpts: [
+			en(
+				wiki(
+					'Albanian lek',
+					'In 1947, shortly after the Communist Party took power, older coins were withdrawn from circulation and a new coinage was introduced, consisting of zinc 1⁄2 Lek, 1 Lek, 2 Lek and 5 Lek. These all depicted the socialist national crest. This coinage was again minted in 1957 and used until the currency reform of 1965.'
+				)
+			),
+			en(
+				wiki(
+					'Albanian lek',
+					'In 1965, a confiscatory monetary reform was carried out at a rate of 10:1.'
+				)
+			),
+			en(
+				wiki(
+					'Albanian lek',
+					"In 1965, notes (dated 1964) were introduced by the Banka e Shtetit Shqiptar in denominations of 1 Lek, 3 Lek, 5 Lek, 10 Lek, 25 Lek, 50 Lek and 100 Lek. A second series of notes was issued in 1976 when the country changed its name to the People's Socialist Republic."
+				)
+			)
+		]
+	},
+	{
+		id: 'AOA',
+		excerpts: [
+			en(
+				wiki(
+					'Angolan kwanza',
+					'In 1999, a second currency was introduced simply called the kwanza. It replaced the kwanza reajustado at a rate of 1,000,000 to 1. Unlike the first kwanza, this currency is subdivided into 100 cêntimos. The introduction of this currency saw the reintroduction of coins. Although it suffered early on from high inflation, its value became stable until 2016, when the currency started devaluing again. The currency suffered a devaluation of nearly 40% against the US dollar between May and June 2023 to a record low of 825 kwanzas to the US dollar.'
+				)
+			)
+		]
+	},
+	{
+		id: 'AOK',
+		excerpts: [
+			en(
+				wiki(
+					'Angolan kwanza',
+					"The kwanza was introduced following Angolan independence. It replaced the escudo at par, which was then subdivided into 100 lwei. The 1977 kwanza's ISO 4217 code was AOK. Following a change in currency, a confiscation took place. Individuals could convert only up to 200,000 escudos for kwanzas, and corporations could convert only up to 1,500,000 escudos. This kwanza had a remarkably stable exchange rate of 29.918 kwanzas to the U.S. dollar for the entire 1977-1999 time period."
+				)
+			),
+			en(
+				wiki(
+					'Angolan kwanza',
+					'On 8 January 1977, banknotes dated 11 DE NOVEMBRO DE 1975 were introduced by the Banco Nacional de Angola (National Bank of Angola) in denominations of 20, 50, 100, 500, and 1000 kwanzas. The 20 kwanza note was replaced by a coin in 1978.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BGM',
+		excerpts: [
+			en(
+				wiki(
+					'Bulgarian lev',
+					'In 1952, following wartime inflation, a new lev replaced the original lev at a rate of 1 "new" lev = 100 "old" leva. However the rate for banking accounts was different, ranging from 100:3 to 200:1. Prices for goods were replaced at a rate of 25:1. The new lev was pegged to the U.S. dollar at a rate of 6.8 leva = 1 dollar, falling to 9.52 leva on July 29, 1957.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BMD',
+		excerpts: [
+			en(
+				wiki(
+					'Bermudian dollar',
+					'The pound sterling remained the official currency of Bermuda until 1970, though the Government of Bermuda did issue its own pound banknotes. With US and Canadian coins regularly appearing in circulation in Bermuda and the possibility of the devaluation of the pound sterling, Bermuda was compelled to adopt its own decimal currency. On 6 February 1970, Bermuda introduced a new decimal currency in the form of a dollar. The nascent Bermudian dollars circulated in conjunction with the new British decimal coinage a year before it was introduced in the United Kingdom. By adopting decimalisation early, Bermuda was also able to place orders for the coinage from the Royal Mint before other Commonwealth countries seeking to decimalise could. The link between the Bermudian dollar and the pound sterling was not broken until 31 July 1972, which allowed Bermuda to align to a one-to-one exchange rate with the US dollar. The decision for Bermuda to peg its dollar to the US dollar added convenience for the multitude of American tourists and businesses upon whom Bermuda largely relied.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BOL',
+		excerpts: [
+			en(
+				wiki(
+					'Boliviano (1864–1963)',
+					'In 1940, multiple exchange rates to the U.S. dollar were established (40 and 55 bolivianos = 1 dollar). However, the boliviano continued to fall in value. In 1963, it was replaced by the peso boliviano (ISO 4217: BOP) at a rate of one thousand to one.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BUK',
+		excerpts: [
+			en(
+				wiki(
+					'Myanmar kyat',
+					'The present kyat was introduced on 1 July 1952. It replaced the rupee at par. Decimalisation also took place, with the kyat subdivided into 100 pyas.'
+				)
+			),
+			en(
+				wiki(
+					'Myanmar kyat',
+					'In 1952, the Union Bank of Burma formed a currency board which took over control of the issuing of currency and a more important change to the currency was the introduction of the decimal system in which 1 kyat was decimalised into 100 pyas.'
+				)
+			),
+			en(
+				wiki(
+					'Myanmar kyat',
+					"Following the change of the country's name to Myanmar on 20 June 1989, new notes were issued, returning to more practical denominations. Old notes were not demonetised, but simply allowed to fall into disuse through inflation as well as wear and tear. On 1 March 1990, K 1/- notes were issued, followed by Ks.200/- notes on 27 March 1990. On 27 March 1994, notes for K -/50 (50 pyas), Ks. 20/-, Ks. 50/-, Ks. 100/-, and Ks. 500/- were issued, followed on 1 May 1995, by new Ks. 5/- and Ks. 10/- notes. Ks. 1,000/- notes were introduced in November 1998."
+				)
+			)
+		]
+	},
+	{
+		id: 'CNY',
+		excerpts: [
+			en(
+				wiki(
+					'Renminbi',
+					"The renminbi was introduced by the People's Bank of China in December 1948, about a year before the establishment of the People's Republic of China. It was issued only in paper form at first, and replaced the various currencies circulating in the areas controlled by the Communists. One of the first tasks of the new government was to end the hyperinflation that had plagued China in the final years of the Kuomintang (KMT) era. That achieved, a revaluation occurred in 1955 at the rate of 1 new yuan = 10,000 old yuan."
+				)
+			),
+			en(
+				wiki(
+					'Renminbi',
+					'In 1953, aluminium ¥0.01, ¥0.02, and ¥0.05 coins began being struck for circulation, and were first introduced in 1955. These depict the national emblem on the obverse (front) and the name and denomination framed by wheat stalks on the reverse (back). In 1980, brass ¥0.1, ¥0.2, and ¥0.5 and cupro-nickel ¥1 coins were added, although the ¥0.1 and ¥0.2 were only produced until 1981, with the last ¥0.5 and ¥1 issued in 1985. All jiǎo coins depicted similar designs to the fēn coins while the yuán depicted the Great Wall of China.'
+				)
+			)
+		]
+	},
+	{
+		id: 'CRC',
+		excerpts: [
+			en(
+				wiki(
+					'Costa Rican colón',
+					'The colón was introduced in 1896, replacing the peso at par. The colón is divided into 100 céntimos, although, between 1917 and 1919, coins were issued using the name centavo for the 1/100 subunit of the colón. Colones were issued by a variety of banks in the first half of the twentieth century, but since 1951 have been produced solely by the Central Bank of Costa Rica. The currency was subject to a crawling peg against the United States dollar from 2006 to 2015, but has been floating within a band allowed by the Costa Rican central bank since then.'
+				)
+			),
+			en(
+				wiki(
+					'Costa Rican colón',
+					'Because the colón replaced the peso at par, there was no immediate need for new coins in 1896. In 1897, gold 2, 5, 10 and 20 colones were  issued, followed by silver 50 centimos, and followed by cupro-nickel 2 centimos in 1903 and silver 5 and 10 centimos in 1905. The 5 and 10 centimos bore the initials G.C.R., indicating that they were issues of the government.'
+				)
+			)
+		]
+	},
+	{
+		id: 'DJF',
+		excerpts: [
+			en(
+				wiki(
+					'Djiboutian franc',
+					'In 1948, the first coins were issued specifically for use in Djibouti, in the name of the "Côte Française des Somalis". In 1949, an independent Djiboutian franc came into being when the local currency was pegged to the US dollar at a rate of 214.392 francs = 1 dollar. This was the value which the French franc had under the Bretton Woods system until a few months before. Consequently, Djiboutian currency appreciated relative to the French franc, and the Djiboutian economy was not affected by the further devaluations of the French franc.'
+				)
+			)
+		]
+	},
+	{
+		id: 'GWE',
+		excerpts: [
+			en(
+				wiki(
+					'Portuguese Guinean escudo',
+					'In 1914, notes were issued by the Banco Nacional Ultramarino in denominations of 10, 20 and 50 centavos. In 1921, larger denominations, from 1 escudo up to 100 escudos, were introduced. 500 escudos notes were first issued in 1945, with 1000 escudos notes introduced in 1964.'
+				)
+			)
+		]
+	},
+	{
+		id: 'KGS',
+		excerpts: [
+			en(
+				wiki(
+					'Kyrgyz som',
+					'During the first half of 1992, a monetary union with 15 independent states all using the rouble existed. Since it was clear that the situation would not last, each of them was using its position as "free-riders" to issue huge amounts of money in the form of credit. As a result, some countries were issuing coupons in order to "protect" their markets from buyers from other states. The Russian central bank responded in July 1992 by setting up restrictions to the flow of credit between Russia and other states. The final collapse of the rouble zone began when Russia pulled out with the exchange of banknotes by the Central Bank of Russia on Russian territory at the end of July 1993.'
+				)
+			),
+			en(
+				wiki(
+					'Kyrgyz som',
+					'The Kyrgyz som was introduced on 10 May 1993, replacing the Russian ruble which itself replaced the Soviet ruble at a rate of 1 som = RUR 200. Initially only banknotes were issued, coins were not introduced until 2008.'
+				)
+			)
+		]
+	},
+	{
+		id: 'KMF',
+		excerpts: [
+			en(
+				wiki(
+					'Comorian franc',
+					"In 1964, coins were introduced specifically for use in the Comoros, replacing the Madagascar coins previously in use. Aluminium 1 FC, 2 FC, and 5 FC and aluminium-bronze 10 FC and 20 FC coins were issued. In 1975, nickel 50 francs were introduced, followed by nickel 100 FC in 1977 and nickel 25 FC in 1981. Nickel-plated-steel replaced nickel after 1990. The Institut d'Émission des Comores issued coins between 1975 and 1977, whilst the Central Bank has issued coins since 1981."
+				)
+			),
+			en(
+				wiki(
+					'Comorian franc',
+					'Until 1975, only French appeared on Comorian coins. Since then, Comorian has also been used.'
+				)
+			)
+		]
+	},
+	{
+		id: 'KRH',
+		excerpts: [
+			en(
+				wiki(
+					'South Korean hwan',
+					'Due to the devaluation of the first South Korean won (from 15 won to the U.S. dollar in 1945 to 6000 won to the dollar in 1953), the hwan was introduced in 1953 at the rate of 1 hwan = 100 won. The hwan was nominally subdivided into 100 jeon but the lowest denomination issued was 1 hwan. The hwan also suffered from inflation and a series of devaluations occurred.'
+				)
+			),
+			en(
+				wiki(
+					'South Korean hwan',
+					'In 1962, the second South Korean won was reintroduced at a rate of 1 won = 10 hwan, after which inflation finally slowed down.'
+				)
+			),
+			en(
+				wiki(
+					'South Korean hwan',
+					'The 10 and 50 hwan coins continued to circulate until March 22, 1975, accepted as if it were 1 and 5 won coins, respectively. The 100 hwan coins were withdrawn on June 10, 1962.'
+				)
+			)
+		]
+	},
+	{
+		id: 'KRO',
+		excerpts: [
+			en(
+				wiki(
+					'South Korean won (1945–1953)',
+					'At the time of its introduction in 1945 the won was pegged to the Japanese yen at a rate of 1 won = 1 yen. In October of the same year the anchor currency was changed to the US dollar at a rate of 15 won = 1 dollar. Toward the end of the Korean War the won was devalued at 6000 won = 1 dollar. Following that the hwan was introduced as the new currency at a rate of 1 hwan = 100 won.'
+				)
+			),
+			en(
+				wiki(
+					'South Korean won (1945–1953)',
+					'No coins were issued by South Korea during this period; however, Japanese 1 sen coins continued to be used for small transactions until February 1953. South Korea would eventually introduce its first coins for circulation in 1959.'
+				)
+			)
+		]
+	},
+	{
+		id: 'LUF',
+		excerpts: [
+			en(
+				wiki(
+					'Luxembourg franc',
+					'In May 1940, the franc was pegged to the German Reichsmark at a rate of 4 francs = 1 Reichsmark. This was changed to 10 F = 1 Reichsmark in July 1940. On 26 August 1940, the Reichsmark was declared legal tender in Luxembourg and on 20 January 1941, the Reichsmark was declared the only legal tender, and the franc was abolished. The Luxembourg franc was reestablished in 1944, once more tied to the Belgian franc at par.'
+				)
+			),
+			en(
+				wiki(
+					'Luxembourg franc',
+					'Between 1944 and 2002, 1 Luxembourg franc was equal to 1 Belgian franc. Belgian francs were legal tender in Luxembourg, and Luxembourg francs were legal tender in Belgium. Nevertheless, payments in Luxembourg banknotes were commonly refused by shopkeepers in Belgium, either through ignorance or from fear that their other customers would refuse the banknotes (again, either through ignorance or from fear of being denied payment with it later), forcing them to go through the hassle of a trip to their bank to redeem the value of the banknote.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MCF',
+		excerpts: [
+			en(
+				wiki(
+					'Monégasque franc',
+					'When the franc was revalued in 1960, Monaco issued nickel 1 franc and silver 5 franc coins. In 1962, aluminium-bronze 10, 20, and 50 centime coins were added, followed by nickel 1⁄2 franc coins in 1965, nickel-clad cupronickel 5 francs in 1971, nickel-brass 10 francs in 1974, stainless steel 1 centime and aluminium-bronze 5 centimes in 1976, bi-metallic 10 francs in 1989, and tri-metallic 20 francs 1992, respectively. All of these coins matched the sizes and compositions of corresponding French coins.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MGF',
+		excerpts: [
+			en(
+				wiki(
+					'Malagasy franc',
+					"After independence from France, the privilege to issue banknotes was transferred to the Institut d'Émission Malgache on 31 December 1961. The CFA franc was replaced by the Malagasy franc on 1 July 1963. It was pegged to the French franc with the same value as the CFA franc (1 FRF = 50 MGF), guaranteed by the French treasury. Denominations were given both in francs and ariary, with 5 francs = 1 ariary. Madagascar left the CFA franc zone in 1972 and the Malagasy franc was declared inconvertible. Banknotes were issued by the Institut d'Émission Malgache until 1974 when the Banque Centrale de Madagascar (Central Bank of Madagascar) took over that function."
+				)
+			)
+		]
+	},
+	{
+		id: 'MTP',
+		excerpts: [
+			en(
+				wiki(
+					'Maltese lira',
+					'Between 1914 and 1918, wartime emergency paper money issues were made by the government.'
+				)
+			),
+			en(
+				wiki(
+					'Maltese lira',
+					'Emergency issues between 1914 and 1918 were in denominations of 5 and 10 shillings, ₤1, ₤5 and ₤10. In 1940, notes dated 13 September 1939 in denominations of 2/6, 5/–, 10/– and ₤1 were issued, followed late in the year by a provisional 1/– note overprinted on old 2/– notes dated 20 November 1918. Note production continued after the Second World War in denominations of 10/- and ₤1, with ₤5 notes reintroduced between 1961 and 1963.'
+				)
+			),
+			en(
+				wiki(
+					'Maltese lira',
+					'After the Central Bank of Malta was established by the Central Bank Act of 1967 and began operating on April 17, 1968, the issuing body named on the banknotes switched from "Government of Malta" to "Central Bank of Malta." While the designs of the notes remained unchanged, the colors were changed. The Central Bank refers to this series as the "CBM first series". The CBM second series began with the introduction of lira-denominated notes on January 15, 1973.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MUR',
+		excerpts: [
+			en(
+				wiki(
+					'Mauritian rupee',
+					'In 1877, coins for 1, 2, 5, 10 and 20 cents were introduced, with the lower three denominations in copper and the higher two in silver. Coin production ceased in 1899 and did not recommence until 1911, with silver coins not produced again until 1934, when Re. 1⁄4, Re. 1⁄2 and Re. 1/- coins were introduced. In 1947, cupro-nickel 10 cents were introduced, with cupro-nickel replacing silver in 1950.'
+				)
+			)
+		]
+	},
+	{
+		id: 'NIO',
+		excerpts: [
+			en(
+				wiki(
+					'Nicaraguan córdoba',
+					"In 1991, coins dated 1987 but actually introduced with that year's re-denomination, in denominations of 5, 10, and 25 centavos and aluminum-bronze 50 centavos. 1 and 5 córdobas were issued."
+				)
+			),
+			en(
+				wiki(
+					'Nicaraguan córdoba',
+					'In 1991, notes were introduced for 1, 5, 10, and 25 centavos, 1⁄2, 1, 5, 10, 20, 50, and 100 córdobas. The notes below 1 córdoba were replaced by coins in 1994, with 5 córdobas notes also being replaced in 1997. 500 córdobas notes were introduced in 2002.'
+				)
+			),
+			en(
+				wiki(
+					'Nicaraguan córdoba',
+					'In 1991, the Central Bank of Nicaragua established a crawling peg scheme in accordance with FMI exchange rate policies with a 12% annual rate of devaluation; "as of 2014", this scheme continued to devalue the córdoba against the United States dollar by 5% per annum and decrease further at 3% per annum, subsequently. Since January 2024 the Nicaraguan Central Bank has maintained a fixed exchange rate of 36.6243 córdobas to one US dollar.'
+				)
+			)
+		]
+	},
+	{
+		id: 'QAR',
+		excerpts: [
+			en(
+				wiki(
+					'Qatari riyal',
+					'On September 18, 1966, the Qatar & Dubai Currency Board introduced notes for 1, 5, 10, 25, 50, and 100 riyals. These were replaced on 19 May 1973 by notes of the Qatar Monetary Agency in denominations of 1, 5, 10, 100, and 500 riyals; a 50 riyal note was issued in 1976. The Qatar Central Bank was established by decree 15 on 5 August 1973. All coins and notes issued by the Qatar Monetary Agency became the property of the bank but continued to circulate for several years. In 2003, the Fourth Series was issued and on September 26, 2007, the revised of 100 and 500 riyal was issued, follow the revised of the 1, 5, 10, 50 on September 15, 2008. On December 13, 2020, the Qatar Central Bank issued its fifth series of banknotes for circulation. Included in this series is the 200 riyal banknote. The front side of the notes share a common design based on traditional geometric patterns, the Flag of Qatar, Qatari flora and a gate representing historic Qatari architecture. The fifth series was revised since 2025 to improve the banknotes, starting from the 1 riyal banknote on July 2, 2025.'
+				)
+			)
+		]
+	},
+	{
+		id: 'SHP',
+		excerpts: [
+			en(
+				wiki(
+					'Saint Helena pound',
+					'The next issue of notes occurred sometime after 1917. It was produced by the St Helena Currency Board in denominations of 5/-, 20/- and 40/-.'
+				)
+			)
+		]
+	},
+	{
+		id: 'SOS',
+		excerpts: [
+			en(
+				wiki(
+					'Somali shilling',
+					'The shilling has been the currency of parts of Somalia since 1921, when the East African shilling was introduced to the former British Somaliland protectorate. Following the 1960 independence and unification of the former territories of British Somaliland and Italian Somaliland, their respective currencies, the East African shilling and somalo (which were equal in value) were replaced at par in 1962 by the Somali shilling. Names used for its denominations were cent (singular: centesimo; plural: centesimi) and سنت (plural: سنتيمات), along with shilling (singular: scellino; plural: scellini).'
+				)
+			)
+		]
+	},
+	{
+		id: 'STN',
+		excerpts: [
+			en(
+				wiki(
+					'São Tomé and Príncipe dobra',
+					'With the redenomination of the dobra in 2018, coins were introduced in denominations of 10, 20, and 50 cêntimos and one and two dobras.'
+				)
+			),
+			en(
+				wiki(
+					'São Tomé and Príncipe dobra',
+					"On 25 August 2017, the Central Bank of São Tomé and Príncipe (Banco Central de São Tomé e Príncipe) announced a redenomination of the dobra, in commemoration of the Central Bank's 25th anniversary, with 1 new dobra equal to 1,000 of the previous dobras. Six banknotes (in denominations of 5, 10, 20, 50, 100 and 200 new dobras, with the two lower denominations printed in polymer) and five coins (in denominations of 10, 20 and 50 cêntimos and 1 and 2 new dobras) were issued on January 1, 2018. The old and new series of notes circulated concurrently until 30 June 2018, after which they were exchangeable or depositable in commercial banks until 31 December 2018 and at the Central Bank until 31 December 2019."
+				)
+			)
+		]
+	},
+	{
+		id: 'TJS',
+		excerpts: [
+			en(
+				wiki(
+					'Tajikistani somoni',
+					'The somoni was introduced on 30 October 2000, replacing the rouble, at the rate of SM 1 = 1,000 Rbls.. It is named after Ismail Samani.'
+				)
+			),
+			en(
+				wiki(
+					'Tajikistani somoni',
+					'One somoni is divided into 100 dirams. Diram banknotes were first introduced on 30 October 2000, and coins were later introduced in 2001 with the intention of creating a more efficient monetary system and gradually replacing the diram notes. This was also the first time circulating coins were used in Tajikistan since independence in 1991.'
+				)
+			),
+			en(
+				wiki(
+					'Tajikistani somoni',
+					'Banknotes of 1, 5, 20, and 50 dirams, SM 1, SM 5, SM 10, SM 20, SM 50, and SM 100 were printed in 1999 and issued in 2000. Along with a SM 3 note in 2010, inflationary pressure since the introduction of the somoni resulted in the issuing of SM 200 and SM 500 somoni notes that year. The SM 5, SM 10, SM 20, SM 50, and SM 100 somoni notes were reissued in 2013, bearing the year 1999. In 2021, the National Bank of Tajikistan issued a SM 100 banknote, similar to the original issue, but now featuring an image of the Navruz Palace on the back side of the note, replacing the image of the Presidential Palace on the previous issues of the denomination.'
+				)
+			)
+		]
+	},
+	{
+		id: 'TTD',
+		excerpts: [
+			en(
+				wiki(
+					'Trinidad and Tobago dollar',
+					"The currency of the union was replaced by the modern Trinidad and Tobago dollar in 1964, two years after the nation's independence in 1962. The Trinidad and Tobago dollar was launched, and had become the sole currency by 1967."
+				)
+			),
+			en(
+				wiki(
+					'Trinidad and Tobago dollar',
+					'In 1964, Trinidad and Tobago introduced its own dollar. Between 1964 and 1968 the Trinidad and Tobago dollar was utilized in Grenada as legal tender until that country rejoined the common currency arrangements of the East Caribbean dollar. The Trinidad and Tobago dollar and the Eastern Caribbean dollar were the last two currencies in the world to retain the old rating of one pound equals four dollars and eighty cents, as per the gold sovereign to the Pieces of eight. Both of these currencies ended this relationship within a few weeks of each other in 1976.'
+				)
+			)
+		]
+	},
+	{
+		id: 'UGX',
+		excerpts: [
+			en(
+				wiki(
+					'Ugandan shilling',
+					'The first Ugandan shilling (UGS) replaced the East African shilling in 1966 at par. Following high inflation, a new shilling (UGX) was introduced in 1987 worth 100 old shillings.'
+				)
+			),
+			en(
+				wiki(
+					'Ugandan shilling',
+					'In 1987, copper-plated-steel 1/= and 2/= and stainless-steel 5/= and 10/= coins were introduced, with the 5/= and 10/= curved-equilateral heptagonal in shape. In 1998, coins for 50/=, 100/=, 200/= and 500/= were introduced. Denominations currently circulating are 50/=, 100/=, 200/=, 500/=, and 1,000/=.'
+				)
+			),
+			en(
+				wiki(
+					'Ugandan shilling',
+					'In 1987, notes were introduced in the new currency in denominations of 5/=, 10/=, 20/=, 50/=, 100/= and 200/=. In 1991, 500/= and 1,000/= notes were added, followed by 5,000/= in 1993, 10,000/= in 1995, 20,000/= in 1999, 50,000/= in 2003 and 2,000/= in 2010. Banknotes currently in circulation are 1,000/=, 2,000/=, 5,000/=, 10,000/=, 20,000/= and 50,000/=. In 2005, the Bank of Uganda was considering whether to replace the low-value notes such as the 1,000/= with coins. The lower denomination notes take a battering in daily use, often being very dirty and sometimes disintegrating.'
+				)
+			)
+		]
+	},
+	{
+		id: 'UZS',
+		excerpts: [
+			en(
+				wiki(
+					'Uzbekistani sum',
+					'On 1 July 1994, a second sum was introduced at a rate of 1 new sum = 1,000 old sum. This sum is subdivided into 100 tiyin.'
+				)
+			),
+			en(
+				wiki(
+					'Uzbekistani sum',
+					'In May 2018 the introduction of new coins valued 50, 100, 200 and 500 sum was announced. All previously issued banknotes and coins of those denominations were to be withdrawn from circulation by 1 July 2020. In December 2022, the Central Bank of the Republic of Uzbekistan introduced a 1,000 sum coin into circulation, notable as it is the first bi-metallic coin issued for circulation since the introduction of the Uzbek sum in 1994.'
+				)
+			),
+			en(
+				wiki(
+					'Uzbekistani sum',
+					'The second and current series, issued by the Central Bank of the Republic of Uzbekistan, was released in 1994 in denominations of 1, 3, 5, 10, 25, 50, and 100 sum. A 200 sum banknote was issued in 1997, the 500 sum in 1999, the 1,000 sum in 2001, the 5,000 sum in 2013, the 10,000 sum on 10 March 2017, the 50,000 sum on 22 August 2017 and the 100,000 sum on 25 February 2019. The latter four denominations feature inscriptions in Latin-based Uzbek as opposed to Uzbek Cyrillic in banknotes of 1 to 1,000 Uzbek sum. On 14 June 2021, the Central Bank of the Republic of Uzbekistan issued the 2,000 and 20,000 sum banknotes to help bridge the gap between 1,000 and 5,000 sum as well as 10,000 and 50,000 sum. On 18 June 2021, the Central Bank of the Republic of Uzbekistan issued new 5,000 and 10,000 sum banknotes, utilizing the design templates of the 2,000 and 20,000 sum banknotes. In that same year, the Central Bank of the Republic of Uzbekistan issued new 50,000 and 100,000 sum banknotes as part of a new series of banknotes first introduced with the 2,000 and 20,000 sum banknotes. An entirely new 200,000 sum banknote was issued on 15 July 2022.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-AFR',
+		excerpts: [
+			en(
+				wiki(
+					'Afghan rupee',
+					'Before 1891, silver rupees circulated with copper fulus or falus, and gold mohur. The three metals had no fixed exchange rate between them, with different regions issuing their own coins.'
+				)
+			),
+			en(
+				wiki(
+					'Afghan rupee',
+					'In 1891, a new currency was introduced, based on the Kabuli rupee and replacing both that and its Kandahari variant.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-AOG',
+		excerpts: [
+			en(
+				wiki(
+					'Angolan angolar',
+					'The angolar was introduced in 1928 to replace the escudo. Banknotes were exchanged at a rate of 1 angolar = 1.25 escudos. However, the exchange rate with the Portuguese escudo remained at par, indicating that the earlier Angolan banknotes were devalued as part of the reform, rather than the angolar actually having a new, higher value. Coins (all denominated in centavos and macutas) were unaffected by the reform. In 1958, the name of the currency was switched back to escudo after a period of time during which coins denominated in escudos had already begun to circulate.'
+				)
+			),
+			en(
+				wiki(
+					'Angolan angolar',
+					'In 1928, the Junta de Moeda introduced notes (dated 1926) in denominations of 1, 2+1⁄2, 5 and 10 angolares, whilst the Bank of Angola introduced 20, 50, 100 and 500 angolar notes dated 1927. In 1942, the Governo Geral took over the issuance of 1 and 2+1⁄2 angolar notes. 1000 angolar notes were added by the Bank of Angola in 1944, followed by 5 and 10 angolares in 1947.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-CNU',
+		excerpts: [
+			en(
+				wiki(
+					'Yuan (currency)',
+					'In the aftermath of the Second World War and during the civil war which followed, Nationalist China suffered from hyperinflation, leading to the introduction of a new currency in 1948, the gold yuan. In the 1940s, larger denominations of notes appeared due to the high inflation. 500 yuan notes were introduced in 1941, followed by 1,000 and 2,000 yuan in 1942, 2,500 and 5,000 yuan in 1945 and 10,000 yuan in 1947.'
+				)
+			),
+			en(
+				wiki(
+					'Yuan (currency)',
+					'After the defeat of Japan in 1945, the Central Bank of China issued a separate currency in the northeast to replace those issued by the puppet banks—north-eastern yuan (Chinese: 東北九省流通券; pinyin: Dōngběi jiǔ shěng liútōngquàn). It was worth 20 of the yuan which circulated in the rest of the country. It was replaced in 1948 by the gold yuan at a rate of 150,000 north-eastern yuan to 1 gold yuan. In 1945, notes were introduced in denominations of 1, 5, 10, 50 and 100 yuan. 500 yuan notes were added in 1946, followed by 1,000 and 2,000 yuan in 1947 and 5000 and 10,000 yuan in 1948.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DES',
+		excerpts: [
+			en(
+				wiki(
+					'South German gulden',
+					'As of 1690 the Gulden used in Southern Germany and the Austrian Empire adhered to the Leipzig standard, with the Gulden worth 1⁄18 a Cologne Mark of fine silver or 1⁄2 the Reichsthaler specie coin, or 12.992 g per Gulden. Below is a history (in terms of grams of silver) of the standards of the South German Gulden from 1690 until the gold standard was introduced in 1873. A comparison with the higher-valued Austro-Hungarian gulden is also included. The course of value of the Gulden before 1618 is found under Reichsthaler.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DET',
+		excerpts: [
+			en(
+				wiki(
+					'Vereinsthaler',
+					"The Hanseatic city-states of Bremen, Hamburg and Lübeck had not joined the Dresden Coinage Convention of 1838 and also stayed out of the Vienna Monetary Treaty of 1857, a choice usually put down to trade ties that reached well beyond Germany's borders; as a result, Hamburg, Bremen and Lübeck never minted Vereinsthalers of their own. Even so, the 1873 Coinage Act required German one- and two-thaler coins to be accepted throughout the empire at three marks per thaler until they were formally withdrawn, which allowed Vereinsthalers to continue circulating in Bremen, Hamburg and Lübeck after unification even though none of the three cities had ever belonged to the monetary union that issued them."
+				)
+			),
+			en(
+				wiki(
+					'Vereinsthaler',
+					'Following German unification in 1871, the Goldmark was introduced in 1873 at a rate of 3 marks = 1 Vereinsthaler. Consequently, the new 10 pfennig coins were equivalent to the old Groschen of northern Germany, and "Groschen" became a nickname for the denomination.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DKR',
+		excerpts: [
+			en(
+				wiki(
+					'Danish rigsdaler',
+					'Following the Danish state bankruptcy of 1813, Denmark dropped out of the currency system above, in favor of a new rigsbankdaler reduced to 1⁄2 a Rigsdaler specie. The new rigsbankdaler was exchanged for 6 rigsdaler courant in banknotes which were severely devalued during the Napoleonic Wars. 96 skilling made one rigsbankdaler and 192 skilling made one Rigsdaler specie of 25.28 g fine silver.'
+				)
+			),
+			en(
+				wiki(
+					'Danish rigsdaler',
+					'Between 1813 and 1815, copper coins bearing the legend "rigsbanktegn" ("rigsbank token") were issued in denominations of 2, 3, 4, 6, 12 and 16 skilling. From 1818, 1, 2 and 32 rigsbank skilling coins were issued, with 1 rigsdaler species from 1820. From 1826, gold coins were issued denominated in "Frederiks d\'Or" or "Christians d\'Or" (depending on the name of the ruling king). The "d\'or" was nominally worth 10 rigsdaler, although the currency was on a silver standard. In 1838, 1⁄2 rigsbank skilling coins were introduced.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-GTP',
+		excerpts: [
+			en(
+				wiki(
+					'Guatemalan peso',
+					"The peso replaced the real, with 1 peso = 8 reales. In 1869, the centavo was introduced, worth one hundredth of a peso, but the real continued to be produced until 1912, when Guatemala fully decimalized. In 1870, the peso was pegged to the French franc at a rate of 1 peso = 5 francs. However, convertibility was suspended in 1895, and as more pesos were issued as fiat money, the peso's value fell considerably. The peso was replaced by the quetzal in 1925 at the rate of 60 pesos = 1 quetzal."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-HNP',
+		excerpts: [
+			en(
+				wiki(
+					'Honduran peso',
+					'The first coin issues in 1862 were a provisional copper coinage in denominations of 1, 2, 4 and 8 pesos. This was followed between 1869 and 1871 by a cupro-nickel coinage in denominations of 1⁄8, 1⁄4, 1⁄2 and 1 real.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-HUK',
+		excerpts: [
+			en(
+				wiki(
+					'Hungarian korona',
+					'Only 10 and 20 fillér coins were minted as part of the korona system: first in 1919 under the Soviet Republic with the original Körmöcbánya coin dies (1916 and 1918 restrikes); then in 1920 and 1921 with the correct years of minting but still using the same design and the K.B. Körmöcbánya mintmark.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITN',
+		excerpts: [
+			en(
+				wiki(
+					'Two Sicilies ducat',
+					'The piastra was the unofficial name of the biggest silver coin, which had a value of 120 grana. When the Italian lira replaced the coinage of the House of Bourbon in 1861, a rate of 1 piastra = 5.1 lire was established.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-LTA',
+		excerpts: [
+			en(
+				wiki(
+					'Lithuanian auksinas',
+					'On February 26, 1919, Lithuania officially renamed ostmark as auksinas and pfennig as skatikas (1⁄100 of auksinas). The notes were continued to be printed and administered by Darlehnskasse Ost. The exchange rate was set 1:1 with German Papiermark which meant that auksinas was guaranteed by the Weimar Republic. As such, auksinas was subject to the same high inflation that plagued the Weimar Republic. Various Russian revolutionary money that circulated unofficially were also subject to high inflation in Soviet Russia. Lithuania was flooded by cheap paper money that was used to buy Lithuanian goods and raw materials further crippling Lithuanian economy. Under such circumstances, Lithuania needed to establish its own currency. It melted 3 million gold roubles received according to the Soviet–Lithuanian Peace Treaty of July 1920 to establish its own gold reserves. It was then able to introduce fully gold-backed Lithuanian litas on October 2, 1922. The exchange rate was allowed to fluctuate with the market. The initial exchange rate of 175 auksinas for 1 litas dropped to 850 auksinas by the end of the year.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-LVU',
+		excerpts: [
+			en(
+				wiki(
+					'Latvian ruble',
+					'On 4 February 1919, the Latvian Provisional Government authorized the Minister of Finance to issue the first currency notes of the Republic of Latvia: Treasury notes. They were denominated in rubles (Latvian: rublis, plural: rubļi or rubłı) and kopecks (Latvian: kapeika, plural nominative: kapeikas, plural genitive: kapeiku). On 27 March 1919 the exchange rates for the Latvian ruble were fixed at 1 ostmark, 2 papiermarks and 1.5 imperial rubles. Between April 1919 and September 1922, currency notes were issued in denominations of 5, 10, 25, and 50 kopecks and 1, 2, 5, 10, 25, 50, 100, and 500 rubles. No coins were issued.'
+				)
+			),
+			en(
+				wiki(
+					'Latvian ruble',
+					"The first state currency notes were printed in 1919 by Andrievs Niedra's government, which was considered pro-German and illegal, and was overthrown in the same year. The legal government of Kārlis Ulmanis printed quite similar notes but with different signatures on them. This government recognized the previously printed banknotes as legal tender. The designer of these banknotes was Jūlijs Madernieks. Latvian rouble banknotes were also issued by municipalities of the Latvian Socialist Soviet Republic from 1919 to 1920."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MAR',
+		excerpts: [
+			en(
+				wiki(
+					'Moroccan rial',
+					'The rial was introduced when Morocco adopted a modern style coinage in 1882. It replaced a system consisting of copper falus, silver dirham and gold benduqi.'
+				)
+			),
+			en(
+				wiki(
+					'Moroccan rial',
+					'In 1882, silver 1⁄2, 1, 21⁄2 and 5 dirham and 1 rial coins were issued whilst, in 1902, bronze 1, 2, 5 and 10 mazunas were introduced. Although there were several design changes, these denominations remained otherwise unchanged until 1921.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-RNP',
+		excerpts: [
+			en(
+				wiki(
+					'Rhodesia and Nyasaland pound',
+					'The Federation also issued its own coinage. In 1955 a full new set of coins were issued with the Mary Gillick obverse of the Queen and various African animals on the reverse. The denominations followed those of sterling, namely halfpennies and pennies, which had a hole in them, threepences (known as tickeys), sixpences, shillings, a two shilling piece and a half crown. There were further full issues of all these coins in 1956 and 1957, but thereafter only pennies and half pennies were produced until some further issues of sixpences in 1962 and 1963, and threepences in 1963 and 1964. The higher denomination coins, though not particularly rare, are very popular with collectors because of their attractive reverse designs. Threepences and halfpennies were struck in 1964 despite the fact the Federation ended on 31 December 1963.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SRP',
+		excerpts: [
+			en(
+				wiki(
+					'Southern Rhodesian pound',
+					'From 1896, private banks issued notes denominated in £sd equal to sterling. In 1932, a distinct coinage was introduced. In 1938, the Southern Rhodesia Currency Board was established and took over the issuance of paper money the following year. Southern Rhodesia, Northern Rhodesia and Nyasaland joined in 1953 to form the Federation of Rhodesia and Nyasaland, which continued to use the Southern Rhodesian pound until 1955 when coins were introduced for the Rhodesia and Nyasaland pound. 1955 also saw the Southern Rhodesia Currency Board renamed the Central African Currency Board. In 1956, the first paper money of the Rhodesia and Nyasaland pound was introduced, completing the transition.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SSD',
+		excerpts: [
+			en(
+				wiki(
+					'Straits dollar',
+					'The Board of Commissioners of Currency introduced 5 and 10 dollar notes in 1898, followed by 50 and 100 dollars in 1901 and 1 dollar in 1906. Emergency issues of 10 and 25 cents were made between 1917 and 1920. 1000 dollar notes were issued in 1930 but during the remainder of the 1930s only 1, 5 and 10 dollar notes were issued.'
+				)
+			),
+			en(
+				wiki(
+					'Straits dollar',
+					"The Government of Straits Settlements was first authorised to issue currency notes by Ordinance VIII of 1897 during Queen Victoria's reign, which came into operation on 31 August 1898. These notes, although dated 1 September 1898, were not issued to the public until 1 May 1899. Both the Chartered Bank and Hong Kong and Shanghai Bank continued to issue banknotes, which circulated side by side with the official currency. All notes were freely exchangeable with the Mexican dollar or the various other silver coins that were legal tender in the Colony."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SVO',
+		excerpts: [
+			en(
+				wiki(
+					'Salvadoran peso',
+					'The peso replaced the Salvadoran and Central American Republic reales, at a rate of 8 reales = 1 peso. Banknotes were issued from 1877. The Salvadoran real continued to be used until 1889. In 1889, El Salvador decimalized, with the peso subdivided into 100 centavos, and began to issue coins. The peso was initially pegged to the French franc, at a rate of 1 peso = 5 francs. The peso was replaced in 1919 by the colón, at par.'
+				)
+			),
+			en(
+				wiki(
+					'Salvadoran peso',
+					'The government issued banknotes (engraved and printed by the National Bank Note Company of New York) denominated in pesos in 1877, in denominations of 1, 2, 5, 10, 25, 50, 100 and 500 pesos. Following this, private banks issued notes until after the peso was replaced by the colón. These included the Banco Agricola Comercial, the Banco de Ahuachapam, the Banco de Centro America y Londres, the Banco Industrial del Salvador, the Banco Internacional del Salvador, the Banco Nacional del Salvador, the Banco Occidental and the Banco Salvadoreño. Notes were issued in denominations of 1, 2, 5, 10, 25, 50, 100 and 500 pesos.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-TNR',
+		excerpts: [
+			en(
+				wiki(
+					'Tunisian rial',
+					'In the early 19th century, copper 1 fals coins were issued, together with billon 1 nasri, 1, 2, 4 and 8 kharub, 1 and 2 rial, and gold sultani. A new coinage was introduced in 1847, consisting of copper 1 fals, 1 nasri, 1⁄2 and 1 kharub and silver 2 and 5 rial denominations. Between 1856 and 1858, copper coins for 3, 6 and 13 nasri were issued along with silver 2, 4 and 8 kharub, 1, 3 and 4 rial, and gold 10, 20, 25, 40, 50, 80 and 100 rial. The gold coins were initially struck in pure gold, later reduced to .900 fineness, with the 20, 40 and 80 rial denominations short-lived. The 6 and 13 nasri coins were later overstamped with the Arabic numerals "1" and "2" ("١" and "٢") to indicate that they were to circulate as 1 and 2 kharub coins, an increase in value of ½ nasri for the 6 nasri coin. In 1864, a new copper coinage was introduced in denominations of 1⁄4, 1⁄2, 1, 2, 4, 8 kharub. Silver 8 kharub and gold 5 rial were also introduced. In 1887, the slightly smaller 25 rial coins were introduced (see above), with the additional inscription "15 F" to indicate the equivalence to the French franc.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-USW',
+		excerpts: [
+			en(
+				wiki(
+					'Wampum',
+					'When Europeans came to the Americas, they adopted wampum as money to trade with the native peoples of New England and New York. Wampum was legal tender in New England from 1637 to 1661. It continued as currency in New York until 1673 at the rate of eight white or four black wampum equalling one stuiver, meaning that the white had the same value as the copper duit coin. The colonial government in New Jersey issued a proclamation setting the rate at six white or three black to one penny; this proclamation also applied in Delaware. The black shells were rarer than the white shells and so were worth more, which led people to dye the white and dilute the value of black shells.'
+				)
+			),
+			en(
+				wiki(
+					'Wampum',
+					'Wampum briefly became legal tender in North Carolina in 1710, but its use as common currency died out in New York by the early 18th century.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XRS',
+		excerpts: [
+			en(
+				wiki(
+					'Solidus (coin)',
+					'In the Byzantine Empire, the solidus or nomisma remained a highly pure gold coin until the 11th century, when several Byzantine emperors began to strike the coin with less and less gold. The nomisma was finally abolished by Alexios I Komnenos in 1092, who replaced it with the hyperpyron, which also came to be known as a "bezant". The Byzantine solidus also inspired the zolotnik in the Kievan Rus\' and the originally slightly less pure gold dinar first issued by the Umayyad Caliphate beginning in 697.'
+				)
+			),
+			en(
+				wiki(
+					'Solidus (coin)',
+					"The solidus was initially introduced by Diocletian in small issues and later reintroduced for mass circulation by Constantine the Great in c. AD 312 and was composed of relatively solid gold. Constantine's solidus was struck at a rate of 72 to a Roman pound (of about 326.6 g) of gold; each coin weighed 24 Greco-Roman carats"
+				)
+			)
+		]
+	},
+	{
+		id: 'ZRN',
+		excerpts: [
+			en(
+				wiki(
+					'Zaire (currency)',
+					'The new zaire (French: nouveau zaïre), symbol "NZ", ISO 4217 code ZRN, replaced the first zaire in 1993 at an exchange rate of 1 new zaire = 3,000,000 old zaires. It was subdivided into 100 new makuta (symbol: "NK"). This currency was only issued in banknote form and suffered from extremely high inflation to its predecessor until 1997.'
+				)
+			),
+			en(
+				wiki(
+					'Zaire (currency)',
+					'The new zaire was replaced by the Congolese franc again on 1 July 1998, at an exchange rate of 1 franc = 100,000 new zaires shortly after the Republic of Zaire became the Democratic Republic of the Congo once more, on 16 May 1997.'
+				)
+			),
+			en(
+				wiki(
+					'Zaire (currency)',
+					'In 1993, notes were issued by the Bank of Zaire in denominations of 1, 5, 10 and 50 new makuta, 1, 5, 10, 20, 50 and 100 new zaires. These were followed, in 1994, by notes for 200 and 500 new zaires. In 1995, 1000, 5000 and 10,000 new zaire notes were introduced, whilst in 1996, notes for 20,000, 50,000, 100,000, 500,000 and 1,000,000 new zaires were added. All of the new zaire notes feature a portrait of Mobutu Sésé Seko in uniform with cap.'
+				)
+			)
+		]
+	},
+	{
+		id: 'ZRZ',
+		excerpts: [
+			en(
+				wiki(
+					'Zaire (currency)',
+					'The Zaire (French: Zaïre), symbol: "Z", or sometimes "Ƶ", was introduced in 1967, replacing the Congolese franc at an exchange rate of 1 zaire = 1000 francs. The zaire was subdivided into 100 makuta (singular: likuta, symbol: "K", initially and coincidentally equal to one Belgian franc), each of 100 sengi (symbol: "s", initially equal to one Belgian centime). However, the sengi was worth very little and the only sengi denominated coin was the 10 sengi coin issued in 1967. Unusually for any currency, it was common practice to write cash amounts with three zeros after the decimal place, even after rampant money printing and the ensuing inflation had greatly devalued the currency. Inflation eventually caused denominations of banknotes up to 5,000,000 zaires to be issued, after which the new zaire was introduced.'
+				)
+			)
+		]
+	},
+	{
+		id: 'AED',
+		excerpts: [
+			en(
+				wiki(
+					'United Arab Emirates dirham',
+					'Before 1966, all the emirates that now form the UAE used the Gulf rupee, which was pegged at parity to the Indian rupee. On 6 June 1966, India decided to devalue the Gulf rupee against the Indian rupee. Not accepting the devaluation, several of the states still using the Gulf rupee adopted their own or other currencies. All the Trucial States except Abu Dhabi adopted the Qatar and Dubai riyal, which was equal to the Gulf rupee prior to the devaluation. These emirates briefly adopted the Saudi riyal during the transition from the Gulf rupee to the Qatar and Dubai riyal. Abu Dhabi used the Bahraini dinar, at a rate of 10 Gulf rupees = 1 dinar. In 1973, the UAE adopted the dirham as its currency. Abu Dhabi adopted the UAE dirham in place of the Bahraini dinar, at 1 dinar = 10 dirhams, while in the other emirates, the Qatar and Dubai riyal were exchanged at par.'
+				)
+			)
+		]
+	},
+	{
+		id: 'ATS',
+		excerpts: [
+			en(
+				wiki(
+					'Austrian schilling',
+					'The schilling was reintroduced after World War II on 30 November 1945 by the Allied Military, who issued paper money (dated 1944) in denominations of 50 groschen, 1, 2, 5, 10, 20, 25, 50, 100, and 1000 schilling. The exchange rate to the Reichsmark was 1:1, limited to 150 schilling per person. The Nationalbank also began issuing schilling notes in 1945 and the first coins were issued in 1946.'
+				)
+			),
+			en(
+				wiki(
+					'Austrian schilling',
+					'Although the euro became the official currency of Austria in 1999, euro coins and notes were not introduced until 2002. Old schilling denominated coins and notes were phased out from circulation because of the introduction of the euro by 28 February of that year. Schilling banknotes and coins which were valid at the time of the introduction of the euro will indefinitely remain exchangeable for euros at any branch of the Oesterreichische Nationalbank.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BEF',
+		excerpts: [
+			en(
+				wiki(
+					'Belgian franc',
+					'Like 10 other European currencies, the Belgian/Luxembourgish franc ceased to exist on 1 January 1999, when it became fixed at 1 EUR= 40.3399 BEF/LUF, thus a franc was worth €0.024789. Old franc coins and notes lost their legal tender status on 28 February 2002.'
+				)
+			),
+			en(
+				wiki(
+					'Belgian franc',
+					'Unlike coins, banknotes removed from circulation in 2002 (as well as all other banknotes with denominations of at least 100 francs of earlier series issued since 1944, and certain rare banknotes issued prior to 1944) may be exchanged into euros at the National Bank of Belgium for an indefinite period of time.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BGL',
+		excerpts: [
+			en(
+				wiki(
+					'Bulgarian lev',
+					'In 1962, another redenomination took place at the rate of 10 to 1, setting the exchange rate at 1.17 leva = 1 U. S. dollar, with the tourist rate falling to 2 leva on February 1, 1964. The ISO 4217 code was BGL. After this, the lev remained fairly stable for almost three decades. However, like other Communist countries\' currencies, it was not freely convertible for Western funds. Consequently, black market rates were five to ten times higher than the official rate. During the period, until 1989 the lev was backed by gold, and the banknotes have the text stating: "The bank note is backed by gold and all assets of the bank" (Bulgarian: "Банкнотата е обезпечена със злато и всички активи на банката").'
+				)
+			)
+		]
+	},
+	{
+		id: 'BGO',
+		excerpts: [
+			en(
+				wiki(
+					'Bulgarian lev',
+					'During World War II, in 1940, the lev was pegged to the German Reichsmark at a rate of 32.75 leva = 1 Reichsmark. With the Soviet occupation in September 1944, the lev was pegged to the Soviet ruble at 15 leva = 1 ruble. A series of pegs to the U.S. dollar followed: 120 leva = 1 dollar in October 1945, 286.50 leva in December 1945 and 143.25 leva in March 1947. No coins were issued after 1943; only banknotes were issued until the currency reform of 1952.'
+				)
+			),
+			en(
+				wiki(
+					'Bulgarian lev',
+					'In 1952, following wartime inflation, a new lev replaced the original lev at a rate of 1 "new" lev = 100 "old" leva. However the rate for banking accounts was different, ranging from 100:3 to 200:1. Prices for goods were replaced at a rate of 25:1. The new lev was pegged to the U.S. dollar at a rate of 6.8 leva = 1 dollar, falling to 9.52 leva on July 29, 1957.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BHD',
+		excerpts: [
+			en(
+				wiki(
+					'Bahraini dinar',
+					"The Bahraini dinar was introduced in 1965, replacing the Gulf rupee at a rate of 10 rupees = 1 dinar = 15 shillings (3⁄4 pound) sterling. Bahrain did not follow India's devaluation of the rupee in 1966 or sterling's devaluation in 1967. Bahraini coins and notes were introduced at that time."
+				)
+			),
+			en(
+				wiki(
+					'Bahraini dinar',
+					'In 1965, coins were introduced in denominations of 1, 5, 10, 25, 50 and 100 fils. The 1, 5 and 10 fils were struck in bronze, with the others in cupro-nickel. The 1 fils coin was not produced after 1966 and no longer circulates. A bimetallic 100 fils coin was introduced in October 1992. In 1992, brass replaced bronze in the 5 and 10 fils.'
+				)
+			),
+			en(
+				wiki(
+					'Bahraini dinar',
+					'On 16 October 1965 the Bahrain Currency Board introduced notes in denominations of 1⁄4, 1⁄2, 1, 5 and 10 dinars; a 100-fils note was introduced on September 2, 1967.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BIF',
+		excerpts: [
+			en(
+				wiki(
+					'Burundian franc',
+					'The franc became the currency of Burundi in 1916, when Belgium occupied the former German colony and replaced the German East African rupie with the Belgian Congo franc. Burundi used the currency of Belgian Congo until 1960, when the Rwanda and Burundi franc was introduced. Burundi began issuing its own francs in 1964.'
+				)
+			),
+			en(
+				wiki(
+					'Burundian franc',
+					'From February 1964 until 31 December 1965, notes of the Banque d\'Émission du Rwanda et du Burundi (Issuing Bank of Rwanda and Burundi), in denominations of 5, 10, 20, 50, 100, 500 and 1,000 francs, were overprinted with a diagonal hollow "BURUNDI" for use in the country. These were followed in 1964 and 1965 by regular issues in the same denominations by the Banque du Royaume du Burundi (Bank of the Kingdom of Burundi).'
+				)
+			)
+		]
+	},
+	{
+		id: 'BRB',
+		excerpts: [
+			en(
+				wiki(
+					'Brazilian cruzeiro (1967–1986)',
+					'It was introduced as cruzeiro novo, with symbol NCr$, and remained with that denomination between 1967 and 1970 in the transition from the previous standard banknotes issued by American Bank Note Company and Thomas de la Rue to the new banknotes and coins issued mainly by Casa da Moeda do Brasil. It was introduced due to inflation and financial instability in the country, and had a conversion rate of 1 cruzeiro novo = 1000 "old" cruzeiros.'
+				)
+			),
+			en(
+				wiki(
+					'Brazilian cruzeiro (1967–1986)',
+					'Such banknotes, together with those issued in the previous standard, were replaced by coins in the values of 1, 2, 5, 10, 20 and 50 centavos that began to be issued in 1967, as well a new coin of 1 cruzeiro and new banknotes that came to be issued mainly by Casa da Moeda do Brasil in amounts of 1, 5, 10, 50 and 100 cruzeiros from 1970 to 1980. At the time the word "novo" was absent from the coins and banknotes launched, as already anticipated in Resolution 47, which would establish the new currency.'
+				)
+			)
+		]
+	},
+	{
+		id: 'BRN',
+		excerpts: [
+			en(
+				wiki(
+					'Brazilian cruzado novo',
+					'Unlike the cruzeiro novo denomination of the late 1960s, it was not a transitional pattern between two currency denominations of the same name. Banknotes and coins with that denomination were released in 1989 and 1990.'
+				)
+			),
+			en(
+				wiki(
+					'Brazilian cruzado novo',
+					"A design for a standard circulation NCz$1 coin was planned for 1990, nicknamed the \"Christ's Cross\" (Portuguese: Cruz de Cristo) design. However, in March 1990, before the coin was released to the public, the country's currency changed to the Cruzeiro (3rd iteration), so that design never circulated. There are 41 specimens in the Central Bank of Brazil's internal storage, of which there are forty 1990 issues, and a single 1989 issue, the only known specimen of that year. Additionally, there are 15 known samples with collectors, bringing the total to 56 known issues of the coin."
+				)
+			)
+		]
+	},
+	{
+		id: 'BZD',
+		excerpts: [
+			en(
+				wiki(
+					'Belize dollar',
+					'At that time, the Canadian dollar was on the gold standard, and one Canadian dollar was equal to one American dollar. This is the point where the currency history of British Honduras diverges from that of the rest of the British West Indies. In 1885, 1 cent coins were issued, followed by higher denominations in 1894. This year also saw the first issue of banknotes by the government and a switch from the silver Guatemalan peso to the gold U.S. dollar as the base for the currency, with $4.866 = 1 pound. The rate of $4.866 as opposed to $4.80 is explained by the fact that when the US dollar was first created in 1792, it was based on the average weight of a selection of worn Spanish dollars. Hence, the US dollar was at a slight discount in relation to the Spanish dollar. Following the introduction of the US dollar gold standard to British Honduras, the 25 cent coins were referred to as shillings due to their closeness in value to shilling sterling.'
+				)
+			)
+		]
+	},
+	{
+		id: 'CDF',
+		excerpts: [
+			en(
+				wiki(
+					'Congolese franc',
+					'On 30 June 1998, banknotes were introduced in denominations of 1, 5, 10, 20 and 50 centimes, 1, 5, 10, 20, 50 and 100 francs, though all are dated 01.11.1997. 200-franc notes were introduced in 2000, followed by 500-franc notes in 2002. In February 2025, the only negotiable instrument in circulation in the Democratic Republic of the Congo was banknotes of 50, 100, 200, 500, 1,000, 5,000, 10,000 and 20,000 francs.'
+				)
+			)
+		]
+	},
+	{
+		id: 'CSK',
+		excerpts: [
+			en(
+				wiki(
+					'Czechoslovak koruna',
+					'On 8 February 1993, it was replaced by the Czech koruna and the Slovak koruna, both at par.'
+				)
+			),
+			en(
+				wiki(
+					'Czechoslovak koruna',
+					'The koruna went through a number of further reforms. A particularly drastic one was undertaken in 1953. At that time, the Communist Party of Czechoslovakia had to deal with the existence of a double market in the country: a fixed market ensuring basic food availability (a remnant of the postwar quota system); and a free market, in which goods were as much as eight times more expensive but better quality. They decided to declare a currency reform effective from 1 June 1953 and to distribute new banknotes printed in the Soviet Union. The reform had been prepared very quickly and was confidential up to the last minute, but some information leaked anyway, causing a lot of panic.'
+				)
+			)
+		]
+	},
+	{
+		id: 'CVE',
+		excerpts: [
+			en(
+				wiki(
+					'Cape Verdean escudo',
+					'The escudo became the currency of Cape Verde in 1914. It replaced the Cape Verdean real at a rate of 1000 réis = 1 escudo. Until 1930, Cape Verde used Portuguese coins, although banknotes were issued by the Banco Nacional Ultramarino specifically for Cape Verde beginning in 1865.'
+				)
+			),
+			en(
+				wiki(
+					'Cape Verdean escudo',
+					'In 1914, the Banco Nacional Ultramarino introduced notes in denominations of 4, 5, 10, 20 and 50 centavos. In 1921, notes for 1, 5, 10, 20, 50 and 100 escudos were issued. The next series of notes, introduced in 1945, omitted all denominations below 5 escudos (which had been replaced by coins) and included 500 escudo notes. 10 escudo notes were replaced by coins in 1953, with the 5 escudo note also withdrawn.'
+				)
+			)
+		]
+	},
+	{
+		id: 'ESP',
+		excerpts: [
+			en(
+				wiki(
+					'Spanish peseta',
+					'The peseta, previously not a monetary unit but a colloquial name for the coin worth 1⁄5 of a peso, was formally introduced as a currency unit in 1868, at a time when Spain considered joining the Latin Monetary Union (LMU). Spain eventually decided not to formally join the LMU, although it did achieve alignment with the bloc. The Spanish Law of June 26, 1864 decreed that in preparation for joining the Latin Monetary Union (set up in 1865), the peseta became a subdivision of the Spanish peso with 1 peso duro = 5 pesetas. The peseta replaced all previous currencies denominated in silver escudos and reales de vellón at a rate of 5 pesetas = 1 peso duro = 2 silver escudos = 20 reales de vellón.'
+				)
+			),
+			en(
+				wiki(
+					'Spanish peseta',
+					'From 1868 to 1982, a unique dating system for Spanish coins was employed. This would be adopted and sometimes abandoned intermittently during various times, and continued through to be used through the first years of Juan Carlos I\'s reign. Although a common "authorization date" will be found on virtually all coins of this period on the obverse (front) of each coin, the actual date for many coins can be found inside a small six pointed star, typically on the reverse (back) of each coin, but sometimes the front. Therefore, the obverse date does not always reflect the actual date of mintage but rather a restriking of older obverse coin die designs. So, if the coin date shows 1959 up front but a tiny "64" is depicted in the six pointed star on the back, then the actual date of issue is in fact 1964 rather than the date depicted in front. This dating system would be abandoned in the early 1980s anticipating a one-by-one redesign of each coin denomination.'
+				)
+			)
+		]
+	},
+	{
+		id: 'GEL',
+		excerpts: [
+			en(
+				wiki(
+					'Georgian lari',
+					'On 2 October 1995, the government of Eduard Shevardnadze replaced the provisional coupon currency with the lari, at a rate of one million to one. It has remained fairly stable since then.'
+				)
+			),
+			en(
+				wiki(
+					'Georgian lari',
+					'The National Bank of Georgia announced on 12 November 2015 that, effective 1 January 2018, the old 50 tetri coin, issued since 1995, would be withdrawn from circulation and the coins would lose their legal tender status. The old 50 tetri coin were exchangeable at the National Bank of Georgia and commercial banks of Georgia within one year from 1 January 2018, and from 1 January 2019 only at the National Bank of Georgia.'
+				)
+			),
+			en(
+				wiki(
+					'Georgian lari',
+					'The National Bank of Georgia announced that banknotes of 1, 2, 5, 10, 20, 50 and 100 lari issued between 1995 and 1999 will no longer be legal tender on 1 January 2022. These currencies can only be exchanged at the National Bank of Georgia from 1 January 2022.'
+				)
+			)
+		]
+	},
+	{
+		id: 'GTQ',
+		excerpts: [
+			en(
+				wiki(
+					'Guatemalan quetzal',
+					"The quetzal was introduced in 1925 during the term of President José María Orellana, whose image appears on the obverse of the one-quetzal bill. It replaced the Guatemalan peso at the rate of 60 pesos = 1 quetzal. Until 1987, the quetzal was pegged to and domestically equal to the United States dollar. The currency was named after the country's famous bird, the Quetzal, which is also on the flag of Guatemala."
+				)
+			),
+			en(
+				wiki(
+					'Guatemalan quetzal',
+					'In 1925, coins in denominations of 1, 5, 10 centavos, 1⁄4, 1⁄2 and 1 quetzal were introduced, although the majority of the 1 quetzal coins were withdrawn from circulation and melted. 1⁄2 and 2 centavo coins were added in 1932. Until 1965, coins of 5 centavos and above were minted in 72% silver. 1⁄2 and 1 quetzal coins were reintroduced in 1998 and 1999, respectively.'
+				)
+			)
+		]
+	},
+	{
+		id: 'GWP',
+		excerpts: [
+			en(
+				wiki(
+					'Guinea-Bissau peso',
+					'1975–1976: fixed exchange rate with the Portuguese escudo at parity.'
+				)
+			),
+			en(
+				wiki(
+					'Guinea-Bissau peso',
+					'1976–1977: fixed exchange rate with the Portuguese escudo (0.85 GWP = 1.00 PTE)'
+				)
+			),
+			en(
+				wiki(
+					'Guinea-Bissau peso',
+					'The adoption of the CFA Franc in 1997 created a steep inflation, which in turn contributed to the social unrest that led to the 1998 coup.'
+				)
+			)
+		]
+	},
+	{
+		id: 'HTG',
+		excerpts: [
+			en(
+				wiki(
+					'Haitian gourde',
+					'In 1872, the gourde was again revalued, this time at a rate of three hundred to one. In the early years of this third gourde, only banknotes were being issued and the name piastre was sometimes used instead of gourde, especially on a banknote issue dated 1875. In 1881, the gourde was linked to the French franc at F 5 = G 1 and coin production recommenced.'
+				)
+			)
+		]
+	},
+	{
+		id: 'INR',
+		excerpts: [
+			en(
+				wiki(
+					'Indian rupee',
+					'India was unaffected by the imperial order-in-council of 1825, which attempted to introduce British sterling coinage to the British colonies. India, at that time, was controlled by the British East India Company. The silver rupee coin continued as the currency of India through the British Raj and beyond. In 1835, British India adopted a mono-metallic silver standard based on the rupee coin; this decision was influenced by a letter written by Lord Liverpool in 1805 extolling the virtues of mono-metallism.'
+				)
+			),
+			en(
+				wiki(
+					'Indian rupee',
+					'British East India Company (EIC) was given the right in 1717 to mint coins in the name of the Mughal emperor Farrukhsiyar on the island of Bombay. By 1792 the EIC demonetised all other coins till they were reduced to only 3 types of coins, i.e. EIC, Mughal and Maratha coins. After EIC expanded its control over India, it brought the "Coinage Act of 1835" and started to mint coins in the name of the British king. EIC rule was replaced by British Crown raj which brought the "Paper Currency Act of 1861" and the "Uniform Coinage Act of 1906".'
+				)
+			)
+		]
+	},
+	{
+		id: 'IQD',
+		excerpts: [
+			en(
+				wiki(
+					'Iraqi dinar',
+					'Coins were introduced in 1931 and 1932 in denominations of round 1 and 2 fils in bronze, and scalloped 4 and 10 fils in nickel. 20, 50, and 200 fils were 50% silver. The 200 fils coin is also known as a rial. Bronze substituted nickel in the 5 and 10 fils from 1938 to 1943 during the World War II period and reverted to nickel in 1953. Silver 100 fils coins were also introduced in 1953. These coins first depicted King Faisal I from 1931 to 1933, King Ghazi from 1938, and King Faisal II from 1943 until the end of the kingdom.'
+				)
+			)
+		]
+	},
+	{
+		id: 'IRR',
+		excerpts: [
+			en(
+				wiki(
+					'Iranian rial',
+					'The rial was first introduced in 1798 as a coin worth 1,250 dinars or one-eighth of a toman. In 1825, the rial ceased to be issued, with the qiran subdivided into 20 shahi or 1,000 dinars and was worth one-tenth of a toman, being issued as part of a decimal system. The rial replaced the qiran at par in 1932, subdivided into 100 new dinars.'
+				)
+			),
+			en(
+				wiki(
+					'Iranian rial',
+					"In 1932, the rial was pegged to sterling at a rate of £1 = Rls 59.75. The exchange rate was £1 = Rls 80.25 in 1936, £1 = Rls 64.350 in 1939, £1 = Rls 68.8 in 1940, £1 = Rls 141 in 1941 and £1 = Rls 129 in 1942. In 1945, the rial was pegged to the U.S. dollar at US$1 = Rls 32.25. The rate was US$1 = Rls 75.75 in 1957. Iran did not follow the dollar's currency devaluation in 1973, leading to a new peg of US$1 = Rls 68.725. The dollar peg was dropped in 1975."
+				)
+			)
+		]
+	},
+	{
+		id: 'ISK',
+		excerpts: [
+			en(
+				wiki(
+					'Icelandic króna',
+					'In 1981, the Icelandic krona was revalued, due to high inflation, with 100 old krona (ISJ) being worth 1 new krona (ISK) and a new 500 krona banknote was first put into circulation in 1981. The 1000 krona was put into circulation in 1984 and the 5000 krona in 1986. The 2000 krona banknote was put into circulation in 1995 but never became very popular. The 10,000 krona banknote was put into circulation in 2013.'
+				)
+			),
+			en(
+				wiki(
+					'Icelandic króna',
+					'Icelandic banknotes are printed with the dates from which the legal basis of the currency derives. In 1981, notes were issued in denominations of 10, 50, 100 and 500 krona based on the law of 29 March 1961. 1000 krona notes were introduced in 1984, followed by 5000 krona notes in 1986 with the same law.'
+				)
+			)
+		]
+	},
+	{
+		id: 'KPW',
+		excerpts: [
+			en(
+				wiki(
+					'North Korean won',
+					"After the division of Korea, North Korea continued using the Korean yen for two years, until the Central Bank of the Democratic People's Republic of Korea was established on 6 December 1947 and the first North Korean won was issued. In February 1959, the second North Korean won was introduced, equal to 100 old won."
+				)
+			),
+			en(
+				wiki(
+					'North Korean won',
+					'The first North Korean coins for circulation were minted in 1959 in denominations of 1, 5, and 10 chon. These coins were often restruck with the original dates in later years; however, 1970 and 1974 dates also appear on the 1 and 5 chon. In 1978, 50 chon coins featuring the Chollima Statue and a rising sun were introduced into circulation during the 1979 currency reform to allow greater flexibility for vendors by eliminating the 50 chon banknote and large amounts of "small change" coinage carried. In 1987, 1 won coins featuring the Grand People\'s Study House were introduced, but did not fully replace the 1 won note which remained legal tender.'
+				)
+			)
+		]
+	},
+	{
+		id: 'LKR',
+		excerpts: [
+			en(
+				wiki(
+					'Sri Lankan rupee',
+					"The Indian rupee was formally established as the unlimited legal tender 18 June 1869. The rupee was decimalized 23 August 1871. Thus, the rupee of 100 cents became Ceylon's money of account and sole legal tender effective 1 January 1872, replacing sterling at a rate of Re. 1/- equalling two shillings and three pence sterling."
+				)
+			),
+			en(
+				wiki(
+					'Sri Lankan rupee',
+					'In 1872, copper 1⁄4c, 1⁄2c, 1c and 5c coins dated 1870 were introduced, followed in 1892 by silver 10c, 25c and 50c. Production of the 1⁄4c ceased in 1904. The large, copper 5c coin was replaced in 1909 by a much smaller cupro-nickel coin which was square with rounded corners. In 1919, the fineness of silver used was reduced from .800 to .550.'
+				)
+			)
+		]
+	},
+	{
+		id: 'LVR',
+		excerpts: [
+			en(
+				wiki(
+					'Latvian ruble',
+					"Latvia's regained independence was recognized by the Soviet Union on 6 September 1991. In the first four months of 1992, the country was adversely affected by inflation of the Soviet ruble. Immediate return of the lats was not an option, since it would be devalued very quickly."
+				)
+			),
+			en(
+				wiki(
+					'Latvian ruble',
+					'To resolve the problem, on 4 May 1992, the Monetary Reform Commission of the Republic of Latvia passed a resolution "On Introduction of the Latvian ruble". From 7 May 1992, a temporary currency, the Latvian ruble (LVR), was put into circulation as a legal tender parallel to the existing ruble notes. It was declared equal in value to the Soviet ruble. Latvian ruble notes (widely known as repšiki, after the then governor of the Central Bank, Einars Repše) were issued in denominations of 1, 2, 5, 10, 20, 50, 200, and 500 rubles.'
+				)
+			)
+		]
+	},
+	{
+		id: 'LYD',
+		excerpts: [
+			en(
+				wiki(
+					'Libyan dinar',
+					'It was introduced in September 1971 and replaced the pound at par. The currency was pegged to the special drawing rights at a rate of 2.80 SDRs per dinar.'
+				)
+			),
+			en(
+				wiki(
+					'Libyan dinar',
+					'In 1971, banknotes were introduced in denominations of LD 1⁄4, LD 1⁄2, LD 1, LD 5 and LD 10. On May 15, 1980, new banknotes were issued for the LD 5 and LD 10 denominations (worth, at the time, £7 stg and £14 stg, or US$16 and US$32) and Libyan citizens were allowed one week to exchange their existing notes at the Central State Bank branches, after which the old LD 5 and LD 10 notes would be worthless. Persons making the exchange, however, were informed that only LD 1,000 worth of new notes would be allowed per customer, a move that "effectively wiped out the savings of the middle-class as well as the hoarded cash of the black marketeers" and that "brought a windfall of £1.5 billion to the cash-starved Treasury".  After a public uproar, Leader Muammar Gaddafi announced on June 11 that although the seized money would not be confiscated or invested without full consultation with the 167 local "People\'s Congresses" in Libya.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MKD',
+		excerpts: [
+			en(
+				wiki(
+					'Macedonian denar',
+					'The first denar was established as a temporary currency on 26 April 1992  in the then-Republic of Macedonia, replacing the 1990 version of the Yugoslav dinar at a 1:1 parity. In May 1993, the currency was reformed and a new denar was introduced, with one new denar being equal to 100 old denars.'
+				)
+			),
+			en(
+				wiki(
+					'Macedonian denar',
+					'Macedonia declared independence from Yugoslavia on 8 September 1991. At the time, the country was using the Yugoslav dinar. But secret preparations were begun to introduce its own currency, and by April 1992, Macedonia was ready to acquire monetary independence from Yugoslavia. On 26 April, the National Bank of Macedonia was established and the denar declared the national currency. Notes in the form of "value coupons" entered circulation the following day, and on 30 April 1992, the Yugoslav dinar ceased to be legal tender. In May 1993, the first denar was replaced at a rate of 100 to 1 by a new, permanent denar consisting of notes and coins.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MLF',
+		excerpts: [
+			en(
+				wiki(
+					'Malian franc',
+					'Until 1962, Mali used the West African CFA franc. The Malian franc was introduced that year at par with the CFA franc, but devalued relative to it in 1967 due to greater inflation in the country than had occurred in the CFA franc zone. In 1984, Mali readopted the CFA franc, with 2 Malian francs = 1 CFA franc.'
+				)
+			),
+			en(
+				wiki(
+					'Malian franc',
+					'1 July 1962 to 4 May 1967: Peg with the French franc (1 MLF = 0.02 FRF = 1 XOF).'
+				)
+			),
+			en(
+				wiki(
+					'Malian franc',
+					'5 May 1967 to 31 May 1984: Devalued by 50% (1 MLF = 0.01 FRF = 0.50 XOF) due to greater inflation in Mali than in countries using the CFA franc.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MYR',
+		excerpts: [
+			en(
+				wiki(
+					'Malaysian ringgit',
+					'On 12 June 1967, the Malaysian dollar, issued by the new central bank, Central Bank of Malaysia, replaced the Malaya and British Borneo dollar at par. The new currency retained all denominations of its predecessor except the $10,000 denomination, and also brought over the colour schemes of the old dollar. Over the course of the following decades, minor changes were made to the notes and coins issued, from the introduction of the M$1 coin in 1967, to the demonetization of RM500 and RM1,000 notes in 1999.'
+				)
+			),
+			en(
+				wiki(
+					'Malaysian ringgit',
+					'As the Malaysian dollar replaced the Malaya and British Borneo dollar at par and Malaysia was a participating member of the sterling area, the new dollar was originally valued at 8+4⁄7 dollars per 1 British pound sterling; in turn, £1 = US$2.80 so that US$1 = M$3.06. In November 1967, five months after the introduction of the Malaysian dollar, the pound was devalued by 14.3% from US$2.80 to US$2.40, leading to a collapse in confidence for the sterling area and its demise in 1972. The new currency stayed pegged to the U.S. dollar at US$1 = M$3.06, but earlier notes of the Malaya and British Borneo dollar were devalued from US$2.80 to US$2.40 for 8.57 dollars; consequently these notes were reduced in value to 85 cents per dollar.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MZE',
+		excerpts: [
+			en(
+				wiki(
+					'Mozambican escudo',
+					'The escudo replaced the real at a rate of 1 escudo = 1000 réis. It was equal in value to the Portuguese escudo until 1977. Initially, Mozambique had its own paper money but used Portuguese coins. Only in 1935 were coins issued specifically for use in Mozambique. In 1975, the metica was proposed as a replacement for the escudo, but it was not used. The escudo was replaced by the metical in 1980 at par.'
+				)
+			),
+			en(
+				wiki(
+					'Mozambican escudo',
+					'In 1914, provisional issues for 100 and 1000 escudos were introduced, alongside regular issues for 10, 20 and 50 centavos, by the Banco Nacional Ultramarino. Emergency issues of notes for 10, 20 and 50 centavos and 1 and 2+1⁄2 escudos were introduced in 1920, followed by regular issues for 1, 2+1⁄2, 5, 10, 20, 50 and 100 escudos. Emergency issues for 50 centavos and regular 500 and 1000 escudos notes were introduced in 1941. In 1976, 50, 100, 500 and 1000 escudos notes of the Banco Nacional Ultramarino were overprinted with the name of the new issuing bank, the Banco de Moçambique.'
+				)
+			)
+		]
+	},
+	{
+		id: 'MZN',
+		excerpts: [
+			en(
+				wiki(
+					'Mozambican metical',
+					'On 1 July 2006, Mozambique redenominated the metical at a rate of 1000:1. The new ISO 4217 code is MZN. New coins and banknotes were introduced on 1 July 2006, and the transitional period during which both old and new meticais could be used lasted until 31 December 2006. During the conversion, the new currency was locally abbreviated as MTn, but has since largely returned to MT.'
+				)
+			),
+			en(
+				wiki(
+					'Mozambican metical',
+					'Mozambique will introduce a new series of metical notes and coins from June 16, 2024, which will progressively replace those that have been in circulation since 2006, the central bank governor announced on May 17th. [10]'
+				)
+			)
+		]
+	},
+	{
+		id: 'OMR',
+		excerpts: [
+			en(
+				wiki(
+					'Omani rial',
+					"On 7 May 1970 the Saidi rial (named after the House of Al Said, not to be confused with Saudi riyal) was introduced as the currency of Oman to replace the Gulf rupee. It was equal to the British pound sterling and 1 Saidi rial = 21 Gulf rupees. The Saidi rial was subdivided into 1000 baisa. The Omani rial replaced the Saidi rial at par on 11 November 1972. At that time, the currency became pegged to the US dollar at 1 Omani rial = US$2.895, instead of the pound sterling, a rate that would continue until 1986, when it was devalued by about 9% to 1 Omani rial = US$2.6008. The currency name was altered due to the regime change in 1970 and the subsequent change of the country's name. Since 1975, new coins have been issued with the country's name given as Oman."
+				)
+			)
+		]
+	},
+	{
+		id: 'PLN',
+		excerpts: [
+			en(
+				wiki(
+					'Polish złoty',
+					'As a result of inflation in the early 1990s, the currency underwent redenomination. Thus, on 1 January 1995, 10,000 old złoty (PLZ) became one new złoty (PLN). As a member of the European Union, Poland is obliged to adopt the euro when all specific conditions are met; however, there is no time limit for fulfilling all of them. (See Poland and the euro.)'
+				)
+			),
+			en(
+				wiki(
+					'Polish złoty',
+					'After the fall of communism in 1989 and resulting hyperinflation in 1990, the złoty was again redenominated. On 11 May 1994, a redenomination project from the NBP was approved; the act allowing the project to come into force was ratified on 7 July 1994. Thus, on 1 January 1995, the PLN was introduced at a rate of 1 PLN to 10,000 PLZ. Redesigned coins and banknotes were released featuring Polish monarchs, which were printed by De La Rue in London (until 1997) and PWPW in Warsaw (from 1997).'
+				)
+			)
+		]
+	},
+	{
+		id: 'RON',
+		excerpts: [
+			en(
+				wiki(
+					'Romanian leu',
+					'On 1 July 2005, the leu was revalued at the rate of 10,000 "old" lei (ROL) for one "new" leu (RON), thus psychologically bringing the purchasing power of the leu back in line with those of other major Western currencies. The term chosen for the action was "denominare", similar to the English term "redenomination". The adjustment was a difficult one for shoppers and many ATMs were inoperable and in need of reprogramming. The old ROL currency banknotes remained in circulation until 31 December 2006 (coins remained in circulation only until 31 December 2005), but all accounts were converted starting 1 July 2005. There is no conversion time limit between the currencies. Retailers had to display prices in both old and new currency from 1 March 2005 until 30 June 2006. The appreciation of the leu during 2005 was about 20% against a basket of major currencies.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-AOE',
+		excerpts: [
+			en(
+				wiki(
+					'Angolan escudo',
+					'In 1953, Portugal began unifying the currencies of its colonies. This process was completed in Angola at the end of 1958, with the reintroduction of the escudo. The escudo was replaced in 1977 by the kwanza at par.'
+				)
+			),
+			en(
+				wiki(
+					'Angolan escudo',
+					'In 1952, the first escudo coins were introduced, although the escudo did not officially replace the angolar until the end of 1958. Silver 10 and 20 escudos were introduced in 1952, followed by bronze 50 centavos and 1 escudo, and cupro-nickel 2+1⁄2 escudos in 1953. Cupro-nickel replaced silver in the 10 escudos in 1969, with nickel replacing silver in the 20 escudos in 1971. Cupro-nickel 5 escudos were introduced in 1972.'
+				)
+			),
+			en(
+				wiki(
+					'Angolan escudo',
+					'In 1958, notes (dated 1956) were introduced by the Banco de Angola in denominations of 20, 50, 100, 500 and 1000 escudos. These five denominations were issued until the introduction of the kwanza.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-AOP',
+		excerpts: [
+			en(
+				wiki(
+					'Angolan escudo',
+					"The introduction of the escudo in Portugal's colonies took place in 1914, three years after it occurred in Portugal. The escudo replaced the real at a rate of 1000 réis = 1 escudo. In 1928, the angolar was introduced. Banknotes were exchanged at a rate of 1.25 escudos = 1 angolar, whilst centavo coins used with the escudo continued to be used with the angolar with no change in value. The angolar was pegged at parity with the Portuguese escudo, as the Angolan escudo had been before 1928. Thus, the currency reform constituted a devaluation of the escudo banknotes."
+				)
+			),
+			en(
+				wiki(
+					'Angolan escudo',
+					'In 1914, the Banco Nacional Ultramarino introduced notes in denominations of 10, 20 and 50 centavos. 5 centavo notes followed in 1918, with 50 escudos introduced in 1920. In 1921, 1, 2+1⁄2, 5, 10, 20 and 100 escudo notes were added. State notes for 50 centavos were also introduced in 1921.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ATT',
+		excerpts: [
+			en(
+				wiki(
+					'Maria Theresa thaler',
+					'In 1741, the first MTT was struck according to the Reichsthaler standard with 1⁄9 of a Cologne mark of fine silver, or 25.98 grams. In 1750 a new thaler was struck with a gross weight of 1⁄10 of 1 Vienna mark of silver, 5⁄6 fine (with a fine silver content of 23.39 grams, or 1⁄10 of a Cologne mark). In 1751 this new standard Conventionsthaler was effectively adopted across the German-speaking world when it was accepted formally in the Bavarian monetary convention. This new, post-1751 thaler has continued as a trade coin ever since.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-BOS',
+		excerpts: [
+			en(
+				wiki(
+					'Bolivian sol',
+					'In 1827, silver 1⁄2, 1, 2, 4 and 8 soles were introduced. These were followed by gold 1 and 8 scudos in 1831 and 1⁄2, 2 and 4 scudos in 1834. Silver 1⁄4 sol coins were issued in 1852 and 1853.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-CRP',
+		excerpts: [
+			en(
+				wiki(
+					'Costa Rican peso',
+					'In 1850, silver coins were issued in denominations of 1⁄16, 1⁄8 and 1⁄4 peso. In 1864, silver coins were introduced in denominations of 25 centavos and 1 peso. These were followed the next year by cupro-nickel 1⁄2 and 1 centavos and silver 5, 10 and 50 centavos, with gold 2, 5 and 10 pesos introduced by 1870. In 1889, Colombian 50 centavo coins were counterstamped and issued as 50 centavo coins in Costa Rica.'
+				)
+			),
+			en(
+				wiki(
+					'Costa Rican peso',
+					'Private banks issued notes between 1858 and 1896. The first to issue notes was the Banco Nacional de Costa Rica. The first notes were 2 pesos, followed by 10, 20, 25, 50 and 100 pesos. The Banco de Costa Rica issued peso notes between 1895 and 1899, in denominations of 1, 2, 5, 10, 20 and 100 pesos. The Banco de la Union issued notes between 1877 and 1889 for 1, 2, 5, 10, 25, 50 and 100 pesos. The Ferro Carril de Costa Rica (Costa Rican railways) issued notes in 1872 for 10, 25 and 50 centavos, 1, 2 and 5 pesos.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DEG',
+		excerpts: [
+			en(
+				wiki(
+					'German mark (1871)',
+					'The introduction of the German mark in 1873 was the culmination of decades-long efforts to unify the various currencies used by the German Confederation. The Zollverein unified in 1838 the Prussian and South German currencies at a fixed rate of 1 Prussian thaler = 1+3⁄4 South German gulden = 16.704 g fine silver. A larger currency convention in 1857 replaced the Prussian thaler with the Vereinsthaler of 16+2⁄3 g fine silver, equivalent to 1 North German thaler, 1+1⁄2 Austro-Hungarian florins, or 1+3⁄4 South German gulden.'
+				)
+			),
+			en(
+				wiki(
+					'German mark (1871)',
+					'The law of 4 December 1871 named one tenth of a new imperial gold coin a mark, divided it into 100 pfennigs and authorized gold coins of 10 and 20 marks. The Coinage Act of 9 July 1873 made the mark the unit of account of the Reich gold currency, which was to replace the state currencies. An imperial ordinance of 22 September 1875 set 1 January 1876 as the date on which the Reich currency came into force throughout Germany.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DEH',
+		excerpts: [
+			en(
+				wiki(
+					'Hamburg mark',
+					"Each mark was divided into 16 schilling, each of 12 pfennig. Three marks were equal to a Reichsthaler, Germany's main unit of currency which the Hamburger Bank (Bank of Hamburg) defined and maintained until 1875."
+				)
+			),
+			en(
+				wiki(
+					'Hamburg mark',
+					"The Vienna Monetary Treaty of 1857 unified the various German currencies with the Vereinsthaler of 162⁄3 g fine silver, with Hamburg's Reichsthaler Banco worth 1.5169 Vereinsthaler. With full German unification in 1871 and the introduction of a uniform German gold mark currency in 1873 there was little need for an institution like the Hamburger Bank to verify the value of the currency of a unified Germany. The bank was closed in 1875 with the Reichsthaler Banco or 3 Marks Banco converted to 4.5 gold marks."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DEP',
+		excerpts: [
+			en(
+				wiki(
+					'Papiermark',
+					'From 1914, the value of the mark fell. The rate of inflation rose following the end of World War I and reached its highest point in October 1923. The currency stabilized in November 1923 after the announcement of the creation of the Rentenmark, although the Rentenmark did not come into circulation until 1924. When it did, it replaced the Papiermark at the rate of 1-trillion (1012)-ℳ︁ to RM1. On 30 August 1924 the Rentenmark was replaced by the Reichsmark.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-DER',
+		excerpts: [
+			en(
+				wiki(
+					'Reichsmark',
+					'The Reichsmark was introduced in 1924 as a permanent replacement for the Papiermark. This was necessary due to the 1920s German inflation which had reached its peak in 1923. The exchange rate between the old Papiermark and the Reichsmark was 1 ℛ︁ℳ︁ = 1012 ℳ︁ (one trillion in American English and French, one billion in German and other European languages and British English of the time; see long and short scale). To stabilize the economy and to smooth the transition, the Papiermark was not directly replaced by the Reichsmark, but by the Rentenmark, an interim currency backed by the Deutsche Rentenbank, owning industrial and agricultural real estate assets. The Reichsmark was put on the gold standard at the rate previously used by the German mark, with the U.S. dollar worth 4.20 ℛ︁ℳ︁.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-FJP',
+		excerpts: [
+			en(
+				wiki(
+					'Fijian pound',
+					'In 1871, £1 notes were issued at Levuka on the island of Ovalau. These were followed in 1873 by notes of the Fiji Banking and Commercial Company in denominations of 5/– and 10/– and £1 and £5. The Bank of New Zealand introduced notes in 1876 in denominations of £1, £5, £10 and £20, followed by 10/– notes in 1918. Bank of New South Wales issued £1 notes in 1901.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-GBP-ZA',
+		excerpts: [
+			en(
+				wiki(
+					'South African pound',
+					'In 1825, an imperial order-in-council made sterling coinage legal tender in all the British colonies. At that time, the only British colony in Southern Africa was the Cape Colony. As time went on, sterling and its associated coinage became the currency of every British territory in Southern Africa. At that time sterling followed the Carolingian monetary system of a pound divided into 20 shillings, each of 12 pence.'
+				)
+			),
+			en(
+				wiki(
+					'South African pound',
+					'The pound sterling became the standard currency of the Cape of Good Hope colony in 1825 following an imperial order-in-council that was issued for the purpose of introducing sterling coinage into all British colonies. British coins then replaced the Dutch currency. Before a unified South Africa, many authorities issued coins and banknotes in values equivalent to sterling.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-GMP',
+		excerpts: [
+			en(
+				wiki(
+					'Gambian pound',
+					'When the Gambia was granted internal self-government in October 1963, rather than being a constituent colony of British West Africa, the West African Currency Board ordered that the Gambian pound should replace the British West African pound in the colony, and an order for unique 10/-, £1 and £5 banknotes was lodged with British banknote printer Bradbury Wilkinson & Co. Ltd. The new notes were issued within four days of the new currency ordinance under the oversight of The Gambia Currency Board, which came into effect on 1 October 1964.'
+				)
+			),
+			en(
+				wiki(
+					'Gambian pound',
+					'On October 5, 1964, new banknotes were introduced by the Gambia Currency Board in denominations of 10/–, £1 and £5. All notes had a sailing boat with a forest background on the obverse and were produced until 1970.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-GUR',
+		excerpts: [
+			en(
+				wiki(
+					'Gulf rupee',
+					"As a result of the strain on India's foreign reserves, in 1959 the Indian government created the Gulf rupee, initially at par with the Indian rupee. It was introduced as a replacement for the Indian rupee for circulation exclusively outside the country. Effectively, the common currency area now did not include India."
+				)
+			),
+			en(
+				wiki(
+					'Gulf rupee',
+					'On 6 June 1966, India devalued the rupee. Following the devaluation, several of the states still using the Gulf rupee adopted their own currencies. Kuwait had adopted the Kuwaiti dinar in 1961, pegged to the Indian rupee, which was still pegged to the pound sterling. Bahrain created the Bahraini dinar in 1965, at the rate of 1 dinar = 10 rupees. Qatar and most of the Trucial States (after 1971, United Arab Emirates) adopted the Qatar and Dubai riyal, which was equal to the Gulf rupee prior to its devaluation. Abu Dhabi used the Bahraini dinar until 1973. Oman continued to use the Gulf rupee until 1970, with the government backing the currency at its old peg to the pound, when it adopted the Omani rial.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-INE',
+		excerpts: [
+			en(
+				wiki(
+					'Portuguese Indian escudo',
+					'The escudo was introduced for accounting purposes on 1 January 1959. Coins and banknotes were introduced in the latter half of 1959. The escudo replaced the rupia at the rate of 1 rupia = 6 escudos. This was due to the respective values of the Indian rupee (to which the rupia was pegged) and the Portuguese escudo, with one rupee equalling one shilling six pence (18 pence) sterling and one escudo equaling three pence.'
+				)
+			),
+			en(
+				wiki(
+					'Portuguese Indian escudo',
+					'After Portuguese India was integrated by the Republic of India in 1961, the  Indian rupee became legal tender together with the escudo on 29 December 1961. The escudo was then withdrawn from circulation effective 15 May 1962.'
+				)
+			),
+			en(
+				wiki(
+					'Portuguese Indian escudo',
+					'Coins were introduced in November 1959 in denominations of 10, 30 and 60 centavos, 1, 3 and 6 escudos. The 10 and 30 centavos were struck in bronze, the others in cupro-nickel.  Except for the 10 centavos, which was minted in 1961, none of these coins were produced after 1959.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-INP',
+		excerpts: [
+			en(
+				wiki(
+					'Portuguese Indian rupia',
+					'Prior to 1668, the currency unit was Xerafim (xerafin, xeraphin). In 1666, the Portuguese administration struck a silver coin calling it double xerafin and this was declared equal to a rupia in circulation in India outside of Portuguese possessions. A xerafim was a convertible subunit of rupia, and it was unique to Portuguese colonies in India. One rupia equalled two xerafims.'
+				)
+			),
+			en(
+				wiki(
+					'Portuguese Indian rupia',
+					'Before 1871, the rupia was subdivided into 750 bazarucos, 600 réis (singular: real), 20 pardaus or 10 tangas. A rupia equaled two xerafims. After 1871, 960 réis or 16 tangas (worth 60 réis) equalled 1 rupia. The rupia was equal in value to the Indian rupee. This meant the tanga was equal in value to the Indian anna. In 1959, the currency was replaced by the escudo at the rate of 1 rupia = 6 escudos.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-JPC',
+		excerpts: [
+			en(
+				wiki(
+					'Japanese mon (currency)',
+					'During the co-existence of the mon with the sen between 1870 and 1891, the metal content of the old currency became important. Official exchange for coins from 1871.6.27: 4 copper mon = 2 rin, 1 bronze mon = 1 rin (1 rin = 1/10 of a sen). So while not all mon were valued equally, their metal kind counted after the transition to decimal sen: bronze was valued more highly than copper. The first physical rin denomination was introduced in 1873 with the 1 rin coin (with the 5 rin coin introduced in 1916), as until that time the rin had existed only as an accounting unit (10 rin = 1 sen). The most current coin, the Tenpō Tsūhō (天保通寶, a coin with a face value of 100 mon) was valued at only 8 rin (0.8 sen) in that sen period.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-LUR',
+		excerpts: [
+			en(
+				wiki(
+					'Luxembourg franc',
+					'In 1854, Luxembourg began issuing its own franc, at par with the Belgian franc (BF/FB). The Luxembourg franc followed the Belgian franc into the Latin Monetary Union in 1865. In 1926, Belgium withdrew from the Latin Monetary Union. However, the 1921 monetary union of Belgium and Luxembourg survived, forming the basis for the full Belgium-Luxembourg Economic Union in 1932. In 1935, the link between the Luxembourg and Belgian francs was revised, with 1 F = 1+1⁄4 BF.'
+				)
+			),
+			en(
+				wiki(
+					'Luxembourg franc',
+					'In May 1940, the franc was pegged to the German Reichsmark at a rate of 4 francs = 1 Reichsmark. This was changed to 10 F = 1 Reichsmark in July 1940. On 26 August 1940, the Reichsmark was declared legal tender in Luxembourg and on 20 January 1941, the Reichsmark was declared the only legal tender, and the franc was abolished. The Luxembourg franc was reestablished in 1944, once more tied to the Belgian franc at par.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-LVT',
+		excerpts: [
+			en(
+				wiki(
+					'Latvian lats',
+					'The first lats (symbol: ℒ︁𝓈) was first introduced on 3 August 1922, replacing the first Latvian ruble at a rate of ℒ︁𝓈 1 = Rbls 50. The lats was pegged against the gold standard from its introduction until 28 September 1936, when it was pegged against the British pound sterling  at a rate of 1 £ = 25,22 ℒ︁𝓈. However, as the pound still retained the standard, a link of sorts existed until 1940. As  Formally, the peg against the pound was in effect until 26 September 1939, when it was abolished to the decline of the pound due to the Second World War and the lats became a floating currency, regulated only if the exchange rate against the US dollar or the Swedish krona fluctuated for more than 5%.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-LYP',
+		excerpts: [
+			en(
+				wiki(
+					'Libyan pound',
+					'In 1951, the pound was introduced, replacing the franc and lira at rates of £L1 = 480 lire = 980 francs and was equal in value to one pound sterling. While sterling was devalued in 1967, the Libyan pound did not follow suit, so one Libyan pound became worth £1 3s. 4d. sterling. The Libyan pound was replaced by the dinar at par in 1971 following the Libyan Revolution of 1969.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MYD',
+		excerpts: [
+			en(
+				wiki(
+					'Malayan dollar',
+					'The Board of Commissioners of Currency, Malaya, came into being in October 1938 following the Blackett Report which recommended that the sole power of issuing currency for the various Malay States, including Brunei, and the Straits Settlements should be entrusted to a pan-Malayan Currency Commission. Sir Basil Phillott Blackett was appointed in 1933 by the Secretary of State for the Colonies to lead a commission to consider the participation of the various Malay States, including Brunei, in the profits and liabilities of the Straits Settlements currency. The Blackett Report was adopted by the Government of the Straits Settlements, the Federated Malay States, Unfederated Malay States and Brunei. Legislation was enacted by the Straits Settlements Currency Ordinance (No. 23) of 1938, and ratified by the various states during 1939. The board started to issue currency in 1939.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-NFD',
+		excerpts: [
+			en(
+				wiki(
+					'Newfoundland dollar',
+					'In 1865, Newfoundland adopted the gold standard, and the dollar replaced the pound at a rate of 1 dollar = 4 shillings 2 pence sterling or 1 pound = $4.80, slightly higher than the Canadian dollar (worth 4s 1.3d). The significance of this rating was that two cents was equal to one penny sterling. It was seen as a compromise between adopting the British system or the American system. It also aligned the Newfoundland unit to the dollar unit in the British Eastern Caribbean colonies. The West Indian dollar was directly descended from the Spanish dollar (pieces of eight). Newfoundland was unique in the British Empire in that it was the only part to introduce its own gold coin in conjunction with its gold standard. Newfoundland two-dollar coins were minted intermittently until the Newfoundland banking crash of 1894. In 1895, following this banking crisis, the Canadian banks moved into Newfoundland and the value of the Newfoundland dollar was adjusted to set it equal to the Canadian dollar, a devaluation of 1.4%. The Newfoundland dollar was replaced by the Canadian dollar at par when Newfoundland joined Canada in 1949.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-NIP',
+		excerpts: [
+			en(
+				wiki(
+					'Nicaraguan peso',
+					'In 1878, cupro-nickel 1 centavo coins were introduced, followed, in 1880, by silver 5, 10 and 20 centavos. In 1898 and 1899, cupro-nickel 5 centavos coins were issued. These were the last coins of this currency to be minted.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-PLB',
+		excerpts: [
+			en(
+				wiki(
+					'Polish złoty',
+					'On 15 January 1945, the National Bank of Poland was formed, and a new printing plant opened in Łódź. The series II and III notes were designed by Ryszard Kleczewski and Wacław Borowski. The first three series were taken out of circulation in line with legislation signed on 28 October 1950, covering the introduction of a new złoty with a revived coinage system.'
+				)
+			),
+			en(
+				wiki(
+					'Polish złoty',
+					'In 1950, the third złoty (PLZ) was introduced, replacing all notes issued up to 1948 at a rate of one hundred to one, while all bank assets were re-denominated in the ratio 100:3. The new banknotes were dated 1948, while the new coins were dated 1949. Initially, by law with effect from 1950, 1 złoty was worth 0.222168 grams of pure gold. The banknotes were issued in denominations ranging from 10 zlotych to 2 million zlotych.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-RHP',
+		excerpts: [
+			en(
+				wiki(
+					'Rhodesian pound',
+					'In 1964, coins were introduced for 6d, 1/–, 2/– and 2/6. These coins also bore a denomination in cents (5c, 10c, 20c and 25c, respectively), although Rhodesia did not decimalise until 1970. This was possibly for compatibility with the South African rand, which retained a fixed 2:1 parity with the Rhodesian pound until 1967. In 1968, 3d coins were introduced which did not bear a denomination in cents. All coins had the title of Queen Elizabeth II in English, rather than in Latin, as had been the case on the coins of Rhodesia and Nyasaland and Southern Rhodesia.'
+				)
+			),
+			en(
+				wiki(
+					'Rhodesian pound',
+					'Beginning in 1964, banknotes were issued in denominations of 10/–, £1 and £5. All notes featured Queen Elizabeth II on the obverse. The reverse designs were reused on the new dollar notes introduced on 17 February 1970. The Rhodesian dollar notes are similar to the earlier Rhodesian pound issues, but marked with the new currency units, the bank logo replaces the coat of arms, and the coat of arms replaces the portrait of Queen Elizabeth II.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-SER',
+		excerpts: [
+			en(
+				wiki(
+					'Swedish riksdaler',
+					'In 1776, a new currency system was announced, which came into use at the beginning of 1777. The new currency was based on the riksdaler subdivided into 48 skilling (worth two old öre, sometimes spelled schilling with the plural schillingar), with each skilling further subdivided into 12 rundstycken. Copper coins were halved in value and only the most recent silver coins retained their face values.'
+				)
+			),
+			en(
+				wiki(
+					'Swedish riksdaler',
+					'The Scandinavian Monetary Union replaced the riksdaler riksmynt in 1873 with a new currency, the krona. An equal valued krone/krona of the monetary union replaced the three Scandinavian currencies at the rate of 1 krone/krona = 1⁄2 Danish rigsdaler = 1⁄4 Norwegian speciedaler = 1 Swedish riksdaler riksmynt.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-STE',
+		excerpts: [
+			en(
+				wiki(
+					'São Tomé and Príncipe escudo',
+					'In 1914, the Banco National Ultramarino introduced notes for 10, 20 and 50 centavos, followed by 5 centavos notes in 1918. In 1921, larger denominations of 1, 2+1⁄2, 5, 10, 20, 50 and 100 escudos were introduced. 500 escudos were introduced in 1956, followed by 1000 escudos in 1964.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-TNF',
+		excerpts: [
+			en(
+				wiki(
+					'Tunisian franc',
+					'The franc replaced the rial in 1891 at the rate of 1 rial = 60 centimes. It consisted of both coins and banknotes produced specifically for Tunisia, although early banknotes were Algerian issues overstamped with "Tunisie". The franc was replaced in 1960 by the dinar at a rate of 1000 francs = 1 dinar, the dinar having been established as the unit of account in 1958.'
+				)
+			),
+			en(
+				wiki(
+					'Tunisian franc',
+					'The first coins denominated in francs were issued in 1887, before the franc became the currency of Tunisia. These were gold 25 rial coins which were also marked "15 F" to indicate their value in French francs. In 1891, bronze 1, 2, 5 and 10 centimes, silver 50 centimes, 1 and 2 francs, and gold 10 and 20 francs were introduced, all equal in size and composition to the corresponding French coins. The 1 and 2 centimes were only issued that year.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-TON',
+		excerpts: [
+			en(
+				wiki(
+					'Tongan pound',
+					'Initially, when Tonga became a British protectorate, the Pound sterling was circulated as the official Tongan currency. This was supplemented from 1921 by sterling banknotes issued by the Tongan government which became the Tongan Pound.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-TWY',
+		excerpts: [
+			en(
+				wiki(
+					'Taiwanese yen',
+					'In 1895, as a result of the First Sino-Japanese War, Qing China ceded Taiwan to Japan in the Treaty of Shimonoseki. The Japanese yen then became the currency of Taiwan, with distinct banknotes denominated in yen issued by the Bank of Taiwan from 1898. Only banknotes and stamp currency were issued.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-USD-ZW',
+		excerpts: [
+			en(
+				wiki(
+					'Zimbabwean dollar (1980–2009)',
+					'The Zimbabwean dollar was introduced in 1980 to directly replace the Rhodesian dollar (which had been introduced in 1970) at par (1:1), at a similar value to the US dollar. In the 20th century the dollar functioned as a normal currency, but in the early 21st century hyperinflation in Zimbabwe reduced the Zimbabwean dollar to one of the lowest valued currency units in the world. It was redenominated three times (in 2006, 2008 and 2009), with denominations up to a $100 trillion banknote issued. The final redenomination produced the "fourth dollar" (ZWL), which was worth 1025 ZWD (first dollars).'
+				)
+			),
+			en(
+				wiki(
+					'Zimbabwean dollar (1980–2009)',
+					'On 2 February 2009, the RBZ announced that a further 12 zeros were to be taken off the currency, with 1,000,000,000,000 third Zimbabwean dollars being exchanged for 1 new fourth dollar. New banknotes were introduced with face values of Z$1, Z$5, Z$10, Z$20, Z$50, Z$100 and Z$500. The banknotes of the fourth dollar circulated alongside the third dollar, which remained legal tender until 30 June 2009. The new ISO currency code was ZWL.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-VNL',
+		excerpts: [
+			en(
+				wiki(
+					'South Vietnamese đồng',
+					'Following the defeat of South Vietnam by North Vietnamese forces, the first đồng was replaced by a new currency, known as the "liberation đồng", at a rate of 1 liberation đồng = 500 first đồng on September 22, 1975. The liberation đồng circulated until May 2, 1978, when the two Vietnamese currencies merged and the liberation đồng was replaced by the new Vietnamese đồng at a rate of 1 new đồng = 0.8 liberation đồng.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-WSP',
+		excerpts: [
+			en(
+				wiki(
+					'Western Samoan pound',
+					'In 1914, following the New Zealand occupation of German Samoa, the pound sterling replaced the German mark as the currency of the territory. When the New Zealand pound broke its parity with the pound sterling in 1930 at the beginning of the Great Depression, the Samoan unit followed the same course as the New Zealand pound. There were no special issues of sterling coinage issued for Western Samoa. The circulating coinage was originally United Kingdom coinage and from 1934 it became predominantly the new New Zealand coinage.'
+				)
+			),
+			en(
+				wiki(
+					'Western Samoan pound',
+					'In 1915, the first, provisional notes (dated 1914 but issued 1915) were issued by the New Zealand Occupying Military force. These were overprinted one pound and five pound notes of the Bank of New Zealand signed by Lt. Colonel Logan. Overprinted Ten shillings notes of the Bank of New Zealand were added in 1920. In 1922, Treasury Notes were issued "by the authority of the New Zealand Government" in denominations of 10 shillings, 1 and 5 pounds. These notes were issued until 1961, when the Bank of Western Samoa took over paper money issuance. The Bank\'s first issues were overprints on the Treasury Notes. In 1963, regular type notes were introduced in identical denominations.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XFF',
+		excerpts: [
+			en(
+				wiki(
+					'Florin',
+					'The first minting of the florin occurred in 1252 in Florence. The golden coin was 3.49 g and had a diameter of 19.9 mm. At the time the value of the florin was equal to the lira of 20 shillings (soldi), with a shilling divided into 12 pfennigs (piccoli). However, by 1500 the florin had appreciated; seven lire amounted to one florin.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XLT',
+		excerpts: [
+			en(
+				wiki(
+					'Livre tournois',
+					'It was the basis of the revolutionary French franc of 1795, defined as 4.5 grams of fine silver exactly.'
+				)
+			),
+			en(
+				wiki(
+					'Livre tournois',
+					'In France, the livre was worth 240 deniers (the "Tours penny"). These deniers were first minted by the abbey of Saint Martin, in the province of Touraine. Soon after Philip II of France seized the counties of Anjou and Touraine in 1203 and standardized the use of the livre tournois there, the livre tournois began to supersede the livre parisis (Paris pound) which had been up to that point the official currency of the Capetian dynasty.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XTF',
+		excerpts: [
+			en(
+				wiki(
+					'Tuscan fiorino',
+					'During the Napoleonic Wars, Tuscany was annexed by France and the French franc was introduced, together with its satellite Italian lira. The previous lira did not disappear, creating a big confusion between the old Tuscan lira and the new Italian lira. So, when Duke Leopold II rose to power in 1824, he decided to introduce a new basic currency. The fiorino replaced the Tuscan lira at a rate of 1+2⁄3 lire = 1 fiorino. In 1847, Tuscany absorbed Lucca and the fiorino replaced the Luccan lira at a rate of 1 fiorino = 2 lire. After a brief revolutionary coinage, the fiorino was replaced in 1859 by a provisional currency denominated in "Italian lira", equal to the Sardinian lira, with 1 fiorino = 1.4 Italian lire.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XVL',
+		excerpts: [
+			en(
+				wiki(
+					'Venetian lira',
+					'The Venetian lira piccola was supplanted in the 19th century by the Italian lira of the Napoleonic Kingdom of Italy in 1806 and the Lombardy-Venetian lira of the Austrian Empire. The Italian lira was reintroduced by the Republic of San Marco in 1848 at par with the French franc, which finally replaced all previous currencies as well as the lira piccola, with the latter valued at 0.5116 Italian lira.'
+				)
+			),
+			en(
+				wiki(
+					'Venetian lira',
+					'The provisional government issued silver tolleros worth 10 lire piccole in 1797. These were followed during the Austrian occupation by silver 1⁄2, 1, 1+1⁄2 and 2 lire provinciale worth much less than the lira piccola. Rejection of these coins led to the later issuance of the lira austriaca from 1815 to 1848.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-YUA',
+		excerpts: [
+			en(
+				wiki(
+					'Yugoslav dinar',
+					'Until 1918, the dinar was the currency of Serbia. It then became the currency of the Kingdom of Serbs, Croats and Slovenes, circulating alongside the krone in Croatia, Slovenia and Bosnia and Herzegovina, with 1 dinar equalling 4 kronen. The first coins and banknotes bearing the name of the Kingdom of Serbs, Croats and Slovenes were issued in 1920, until which time Serbian coins and banknotes circulated. In 1929, the name of the country changed to the Kingdom of Yugoslavia and this was reflected on the currency.'
+				)
+			),
+			en(
+				wiki(
+					'Yugoslav dinar',
+					'In 1941, Yugoslavia was invaded and split up, with the dinar remaining currency in Territory of the Military Commander in Serbia (as Serbian dinar). The kuna was introduced in Croatia and Bosnia and Herzegovina (Independent State of Croatia) at par with the dinar, whilst the Bulgarian lev, Italian lira and German Reichsmark circulated in the parts of Yugoslavia occupied by these countries.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ZMP',
+		excerpts: [
+			en(
+				wiki(
+					'Zambian pound',
+					'In 1964, cupro-nickel 6d, 1/– and 2/– coins were introduced, followed by a 5/– coin in 1965, and holed, bronze 1d coins in 1966.'
+				)
+			),
+			en(
+				wiki(
+					'Zambian pound',
+					'In 1964, the Bank of Zambia introduced notes in denominations of 10/–, £1 and £5.'
+				)
+			)
+		]
+	},
+	{
+		id: 'ZMW',
+		excerpts: [
+			en(
+				wiki(
+					'Zambian kwacha',
+					"Throughout the years, the Zambian currency suffered high inflation, forcing the Bank of Zambia to introduce high value denominations in 2003, including 20,000 bills to facilitate transactions. In 2013, a new, redenominated kwacha was introduced. The value of Zambian currency dropped following redenomination; the exchange rate was 22 kwacha to one U.S. dollar in April 2021. After the 2021 Zambian general election saw a defeat for Edgar Lungu, the currency's depreciation was reversed; as of 27 August 2021 one U.S. dollar was exchanged for about 16 kwacha. Since the inauguration of president Hakainde Hichilema in 2021, the kwacha has enjoyed a steady exchange rate hovering around 17 to 19 per one U.S. dollar well into the year 2023, however following the drought, reduced economic activity and up to 15 hours of load-shedding to name a few; the economy had stagnated and the kwacha depreciated to an all time high of one U.S. dollar per 27 Zambian kwacha. Following the re-election of the UPND government under Hakainde Hichilema in August 2026, the Kwacha has hovered around 17.80 to 19.00 per US Dollar. Appreciating value after international and local markets gain confidence from a successful debt restructuring, high copper output and rule of law."
+				)
+			)
+		]
+	},
+	{
+		id: 'SUR',
+		excerpts: [
+			en(
+				wiki(
+					'Soviet ruble',
+					'The 1961 redenomination introduced 1 new ruble equal to 10 old rubles and restated all wages, prices and financial records into new rubles.'
+				)
+			)
+		]
 	}
 ];
 
