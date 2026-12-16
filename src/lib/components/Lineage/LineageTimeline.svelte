@@ -246,6 +246,22 @@
 	const handedOn = $derived(
 		new Set(timeline.rows.flatMap((r) => r.points.flatMap((p) => p.previous ?? [])))
 	);
+	/**
+	 * Those handed on by a link shown for reference only, not used to convert: their line's last
+	 * stretch into the handover is dashed, as such a link's branch is.
+	 */
+	const handedOnForDisplay = $derived(
+		new Set(
+			timeline.rows.flatMap((r) =>
+				r.points.flatMap((p) =>
+					p.previous &&
+					r.event.links.some((l) => l.from === p.previous && l.to === p.currency && l.informational)
+						? [p.previous]
+						: []
+				)
+			)
+		)
+	);
 	/** The foot of the timeline, where lines still in use turn dashed. */
 	const bottom = $derived(layout.height - stub);
 	/** The dashed tail of a line still in use: long enough to read as dashes. */
@@ -1069,13 +1085,28 @@
 									{@const c = colour(s.currency)}
 									{@const short = handedOn.has(s.currency) ? breakGap : 0}
 									{#if s.start.row !== s.end.row || s.start.at !== s.end.at}
+										{@const end = y(s.end) - short}
+										{@const dashFrom = handedOnForDisplay.has(s.currency)
+											? Math.max(y(s.start), end - tail)
+											: end}
 										<line
 											x1={x(s.lane)}
 											x2={x(s.lane)}
 											y1={y(s.start)}
-											y2={y(s.end) - short}
+											y2={dashFrom}
 											style:stroke={c}
 										/>
+										{#if dashFrom < end}
+											<!-- Handed on by a link shown for reference only: dashed into the handover. -->
+											<line
+												class="dashed"
+												x1={x(s.lane)}
+												x2={x(s.lane)}
+												y1={end}
+												y2={dashFrom}
+												style:stroke={c}
+											/>
+										{/if}
 									{/if}
 									{#if s.before}
 										<!-- In use before its data begins: dashed, as a line goes on into the present,
@@ -1121,6 +1152,7 @@
 									<path
 										class="branch"
 										class:split={row.event.kind === 'split'}
+										class:dashed={b.link.informational}
 										d={branchPath(b.from, b.to, r)}
 										style:stroke={colour(b.link.to)}
 									/>

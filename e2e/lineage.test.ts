@@ -113,14 +113,15 @@ test('an event with one point is one target: the point and its box', async ({ pa
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 	await page.getByRole('button', { name: 'Currency lineage' }).click();
 	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
-	await dialog.getByRole('searchbox').fill('Swiss');
-	const start = dialog.getByRole('button', { name: /Swiss Franc comes into use/ });
-	await expect(start).toHaveText('CHF');
-	await expect(dialog.getByRole('button', { name: /^CHF · Swiss Franc/ })).toHaveCount(0);
+	// The Belize dollar, with no predecessor or successor (the Swiss franc has had one since ac284d3).
+	await dialog.getByRole('searchbox').fill('Belize');
+	const start = dialog.getByRole('button', { name: /Belize Dollar comes into use/ });
+	await expect(start).toHaveText('BZD');
+	await expect(dialog.getByRole('button', { name: /^BZD · Belize Dollar/ })).toHaveCount(0);
 	await start.click();
 	const pop = page.locator('.card-pop');
-	await expect(pop.locator('.about')).toContainText('Swiss Franc comes into use.');
-	await expect(pop.getByRole('heading', { name: /Swiss Franc/ })).toBeVisible();
+	await expect(pop.locator('.about')).toContainText('Belize Dollar comes into use.');
+	await expect(pop.getByRole('heading', { name: /Belize Dollar/ })).toBeVisible();
 });
 
 test('an arrow on a long line goes to its other end', async ({ page }) => {
