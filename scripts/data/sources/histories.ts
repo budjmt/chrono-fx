@@ -50,6 +50,7 @@ const tr = (cite: Citation): Excerpt => ({ cite, lang: 'tr' });
 const ca = (cite: Citation): Excerpt => ({ cite, lang: 'ca' });
 const ro = (cite: Citation): Excerpt => ({ cite, lang: 'ro' });
 const nl = (cite: Citation): Excerpt => ({ cite, lang: 'nl' });
+const es = (cite: Citation): Excerpt => ({ cite, lang: 'es' });
 
 /** The Leeward Islands' common dollar of 1800 on, and the date an island's pound became sterling. */
 const leeward = (sterling: string): Excerpt[] => [
@@ -1100,6 +1101,70 @@ export const HISTORIES: History[] = [
 					147,
 					'The Venetian ducat together with the Hungarian gold piece in the Balkans remained the most important gold coins.'
 				)
+			)
+		]
+	},
+	{
+		id: 'X-IEB',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-early-irish-law',
+					'The laws discuss slaves, both male and female, and the term for a female slave, Cumhall, became a broader currency term.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-early-irish-law',
+					'Much depended on status, and each rank was assigned an honour that was quantified in an honour-price to be paid to them if their honour was violated by certain crimes.'
+				)
+			),
+			en(
+				doc('enwiki-early-irish-law', [
+					'There are two main ranks of commoners, the ócaire (lit. "young lord") and bóaire ("cow lord"), though Binchy thinks the ócaire is a recent offshoot of the latter, who had less property but was still a freeman. In addition are the bóaire febsa (a bóaire of quality who had an honour-price of 5 séts).',
+					'According to Críth Gablach, each grade of lord increase by 5 séts for each rank, and also increased the number of clients.',
+					'The basic king had an honour price of seven cumals, and higher kings had yet a higher status.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-INW',
+		excerpts: [
+			en(
+				doc('hobson-jobson-1903', [
+					'When the Mahommedans conquered Bengal, early in the 13th century, they found the ordinary currency composed exclusively of cowries, and in some remote districts',
+					'this continued to the beginning of the last century.'
+				])
+			),
+			en(
+				doc('hobson-jobson-1903', [
+					'The cowry table given by Mr. Lindsay at Silhet, circa 1778, exactly agrees with that given by Milburn as in Calcutta use in the beginning of last century, and up to 1854 or thereabouts it continued to be the same',
+					'This gives about 5120 cowries to the Rupee.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-ESN',
+		excerpts: [
+			es(
+				doc(
+					'eswiki-sanchete',
+					'Sanchete fue una moneda de vellón, del tipo “dinero”, acuñada en el Reino de Navarra a partir de Sancho VI el Sabio y Sancho VII el Fuerte, de quienes toma el nombre.'
+				)
+			),
+			es(
+				doc(
+					'eswiki-sanchete',
+					'«El sistema monetario se hallaba basado en el sueldo y la libra, común a toda la Europa del siglo XI, como recuerdo del sistema carolingio. La base del sueldo era el dinero, moneda efectiva, de vellón, con un divisor, su mitad, llamado óbolo o miaja; la suma de doce dineros integraban el sueldo, unidad de cuenta, llamado sueldo jaqués; la suma de 20 sueldos jaqueses era la libra, unidad también de cuenta, la mayor.»'
+				)
+			),
+			es(
+				doc('eswiki-sanchete', [
+					'Con la entrada de la Casa de Evreux en el trono navarro, especialmente durante el reinado de Carlos II de Navarra, se produce nueva acuñación de moneda dando paso al carlín (1351).',
+					'Sin embargo, poco a poco, «el viejo dinero sanchete se sustituye por el tornés negro y 13 de aquéllos equivalían a un tornés de plata.» Para 1355 «la moneda menuda está representada por el dinero carlín con cruz en un lado y el típico motivo tornés en el otro.»'
+				])
 			)
 		]
 	}

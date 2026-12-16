@@ -770,6 +770,25 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20260208215052id_/https://nl.wikipedia.org/wiki/Groot_(munt)',
 		html: true
 	},
+	'enwiki-early-irish-law': {
+		citation: 'Wikipedia, “Early Irish law” (Internet Archive copy, 2026-10-15)',
+		url: 'https://en.wikipedia.org/wiki/Early_Irish_law',
+		text: 'https://web.archive.org/web/20261015205638id_/https://en.wikipedia.org/wiki/Early_Irish_law',
+		html: true
+	},
+	'eswiki-sanchete': {
+		citation: 'Wikipedia (Español), “Sanchete (moneda)” (Internet Archive copy, 2025-11-05)',
+		url: 'https://es.wikipedia.org/wiki/Sanchete_(moneda)',
+		text: 'https://web.archive.org/web/20251105092838id_/https://es.wikipedia.org/wiki/Sanchete',
+		html: true
+	},
+	// The Internet Archive catalogues this scan as the 1886 edition; its title page is Crooke's of 1903.
+	'hobson-jobson-1903': {
+		citation:
+			'Yule, H., & Burnell, A. C. (1903). Hobson-Jobson: A glossary of colloquial Anglo-Indian words and phrases (new ed., W. Crooke, Ed.). London: John Murray, s.v. “Cowry” (public domain), archive.org text',
+		url: 'https://archive.org/details/hobsonjobsonbein00yuleuoft',
+		text: 'https://archive.org/download/hobsonjobsonbein00yuleuoft/hobsonjobsonbein00yuleuoft_djvu.txt'
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
