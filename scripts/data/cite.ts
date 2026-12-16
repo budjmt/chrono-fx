@@ -1265,6 +1265,14 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://archives.liberiapastandpresent.org/BarclayEdwin.htm',
 		html: true
 	},
+	// R-079: the Wappenmünzen didrachms' weight and standard, from the SILVER die-study database.
+	'silver-kbr-wappenmunzen': {
+		citation:
+			'SILVER (KBR, Brussels), “Athens, silver, didrachms (Wappenmünzen) (545–515 BCE)” (CC BY 4.0)',
+		url: 'https://silver.kbr.be/Athens,_silver,_didrachms_(Wappenm%C3%BCnzen)_(545-515_BCE)',
+		text: 'https://silver.kbr.be/Athens,_silver,_didrachms_(Wappenm%C3%BCnzen)_(545-515_BCE)',
+		html: true
+	},
 	// R-079: the publisher's notice of Garcia's book on Gibraltar's money from 1898.
 	'banknotenews-garcia-2012': {
 		citation:
@@ -1424,6 +1432,15 @@ export const BOOKS = {
 		url: 'https://www.ascsa.edu.gr/uploads/media/oa_ebooks/oa_agora/Agora_XXVI.pdf',
 		file: '.cache/books/kroll-1993-agora26.pdf',
 		offset: 23
+	},
+	// R-079: when the Wappenmünzen began and the owls replaced them. Under copyright: short
+	// quotes. Printed pages (AJA 88, pp. 325–340).
+	'kroll-waggoner-1984': {
+		citation:
+			'Kroll, J. H., and Waggoner, N. M. (1984). Dating the Earliest Coins of Athens, Corinth and Aegina. American Journal of Archaeology 88(3), 325–340',
+		url: 'https://doi.org/10.2307/504555',
+		file: '.cache/books/kroll-waggoner-1984.pdf',
+		offset: -322
 	},
 	// R-079: Gibraltar's sterling from 1 October 1898 (p. 16). Printed pages.
 	'hanke-2023-dollarization': {

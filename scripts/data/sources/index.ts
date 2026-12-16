@@ -1478,6 +1478,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'silver-kbr': {
+		id: 'silver-kbr',
+		name: 'SILVER (KBR, Brussels): Athens, silver, didrachms (Wappenmünzen) (545–515 BCE), with Kroll (1993)',
+		url: 'https://silver.kbr.be/Athens,_silver,_didrachms_(Wappenm%C3%BCnzen)_(545-515_BCE)',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'webpage',
+			title: 'Athens, silver, didrachms (Wappenmünzen) (545-515 BCE)',
+			container: 'SILVER',
+			url: 'https://silver.kbr.be/Athens,_silver,_didrachms_(Wappenm%C3%BCnzen)_(545-515_BCE)',
+			retrieved: '2026-12-16'
+		}
+	},
 	'wiki-attic': {
 		id: 'wiki-attic',
 		name: 'Wikipedia — Attic weight, Tetradrachm, Medimnos, Ancient drachma and Economy of ancient Greece (silver, wheat and wages)',

@@ -1681,6 +1681,19 @@ export const HISTORIES: History[] = [
 					'It is, in fact, the fundamental modification of the bronze coinage after the Battle of Philippi in 42/1 B.C. that enables us to place the formal end of the New Style silver in that year.',
 					'the decision was taken to abandon the drachm for the denarius'
 				])
+			),
+			en(
+				book('kroll-waggoner-1984', 332, [
+					'Counting back from the Group II owls in the last quarter of the century, the start of the',
+					'would fall around the middle of the century or shortly thereafter.'
+				])
+			),
+			en(
+				book(
+					'kroll-waggoner-1984',
+					329,
+					'a date of ca. 515 or even 510 or 506 for the institution of the owl types is preferable on iconographic and historical grounds'
+				)
 			)
 		]
 	},

@@ -25,6 +25,10 @@ describe('yearInText', () => {
 		expect(yearInText(-210, 'in 1211 bce')).toBe(false);
 		expect(yearInText(-210, 'in 211 ce')).toBe(false);
 	});
+	it('reads an archon year by its first year', () => {
+		expect(yearInText(-41, 'the end of the new style silver in 42/1 b.c.')).toBe(true);
+		expect(yearInText(-40, 'the end of the new style silver in 42/1 b.c.')).toBe(false);
+	});
 });
 
 describe('statesItsYears', () => {

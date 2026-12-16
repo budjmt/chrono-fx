@@ -304,10 +304,12 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 2,
 		issuers: [],
 		region: 'europe',
-		// The Attic standard, from the first tetradrachms (“c. 515 BC”, Wikipedia, “Tetradrachm”) to
-		// the late Hellenistic issues.
-		validFrom: -514,
-		validTo: -99,
+		// R-079 (2026-12-16), by the user's decision: from the first coins of Athens, the
+		// Wappenmünzen, on the Attic standard from Peisistratos' return in 546 (Kroll 1993, p. 5;
+		// SILVER), to the end of the New Style silver in 42/1 BCE, when Athens took the denarius
+		// (Kroll 1993, p. 15).
+		validFrom: -545,
+		validTo: -41,
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Ancient drachma'
@@ -5673,15 +5675,36 @@ const OWLS_FROM = wiki(
 	'Tetradrachm',
 	'This windfall allowed Athens to introduce c. 515 BC the tetradrachm minted at the 17.2 g weight standard'
 );
+const WAPPENMUNZEN = [
+	doc('silver-kbr-wappenmunzen', ['Median weight in grams 8.45', 'Standard: Attic']),
+	book(
+		'kroll-1993-agora26',
+		5,
+		'placing it between Peisistratos’ return to power in 546 and the adoption of the static Athena head/Owl types'
+	)
+];
+const NEW_STYLE_END = book(
+	'kroll-1993-agora26',
+	15,
+	'enables us to place the formal end of the New Style silver in that year'
+);
 const DRACHMA_STANDARDS: Standard[] = [
 	{
-		years: [-514, -99],
+		years: [-545, -515],
+		grams: 8.45 / 2,
+		tier: 'C',
+		how: 'The Athenian drachma of the Wappenmünzen, the city’s first coins: half a didrachm of 8.45 g (the median weight), on the Attic standard (derived).',
+		cites: WAPPENMUNZEN,
+		source: 'silver-kbr'
+	},
+	{
+		years: [-514, -41],
 		grams: 4.31,
 		low: 16.7 / 4,
 		high: 17.28 / 4,
 		tier: 'C',
 		how: 'The Athenian drachma on the Attic standard: 4.31 g of silver (a tetradrachm of 16.7 to 17.28 g).',
-		cites: [ATTIC, NEW_STYLE, OWLS_FROM],
+		cites: [ATTIC, NEW_STYLE, OWLS_FROM, NEW_STYLE_END],
 		source: 'wiki-attic'
 	}
 ];

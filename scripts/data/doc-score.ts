@@ -25,7 +25,8 @@ export interface DocScore {
  */
 export function yearInText(year: number, lower: string): boolean {
 	if (year > 0) return lower.includes(String(year));
-	return new RegExp(`(?<![0-9])${1 - year}\\s?b\\.?\\s?c`).test(lower);
+	// An archon year counts by its first year: "42/1 B.C." is 42 BCE.
+	return new RegExp(`(?<![0-9])${1 - year}(?:/\\d+)?\\s?b\\.?\\s?c`).test(lower);
 }
 
 /**

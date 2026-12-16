@@ -888,11 +888,17 @@ export const CONTEXT: Record<
 		context:
 			'A soldier’s month in the Persian empire about 500 BCE: one gold daric (25 Attic drachmas), so about 30 days a daric; a soldier’s pay standing for a labourer’s, from a single statement, so rated D.'
 	},
+	'silver-kbr': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Athenian drachma of the Wappenmünzen, Athens’ first coins, 546–516 BCE: half the didrachm’s median weight of 8.45 g, on the Attic standard, from the SILVER die-study database; the dates from Kroll (1993).'
+	},
 	'wiki-attic': {
 		group: 'fx',
 		tier: 'C',
 		context:
-			'The Athenian drachma on the Attic standard, about 4.31 g of silver, c. 510–100 BCE; with one wheat price (3 drachmas a medimnos, c. 400 BCE) and two day wages (a labourer’s third of a drachma before 431 BCE; a drachma on state projects after 429 BCE), each a single figure from a survey, so rated D.'
+			'The Athenian drachma on the Attic standard, about 4.31 g of silver, c. 515–42 BCE; with one wheat price (3 drachmas a medimnos, c. 400 BCE) and two day wages (a labourer’s third of a drachma before 431 BCE; a drachma on state projects after 429 BCE), each a single figure from a survey, so rated D.'
 	},
 	'wiki-shekel': {
 		group: 'fx',
