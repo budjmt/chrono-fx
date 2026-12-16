@@ -1062,9 +1062,20 @@ the Continental dollar ("not worth a Continental"), is not.
   least C). The link makes no yearly rates (build-history.ts), joins no families and is no successor in a fixed
   year (lineage.ts), so the Spanish dollar keeps its silver after 1792 and the Mexican peso stays its heir. The
   cards' rate line keeps to the US dollar's own years (coverage-series.ts); US, Dominican and Liberian prices now
-  reach back to 1720. 100 Continental dollars of 1779 are \$96.90 of 2020 (C). **Open:** where Clio Infra's US
-  prices before 1792 come from (Reinhart and Rogoff, from whom?) and in which money: they rise only 1.6 times
-  over 1775–79, so likely coin prices, which suits this use, but unchecked.
+  reach back to 1720. 100 Continental dollars of 1779 are \$96.90 of 2020 (C).
+- **2026-12-16, Claude Code:** the US prices before 1792, traced. Clio Infra gives its US series as "1721-2010
+  (Reinhart)" (de Zwart's working paper, line 116). Its yearly changes are, to the decimal, those of _Historical
+  Statistics of the United States, Colonial Times to 1970_ (1975), series Z 557, for 1721–1774: a wholesale index
+  of Philadelphia, New York and Charleston (Philadelphia alone before 1732), from Ethel Hoover's statement for the
+  BLS of 1959. From 1775 they are MeasuringWorth's consumer price index to within 0.1 a year, which is David and Solar's
+  (1977): "For years before 1800, the series is a transformation of the Philadelphia wholesale price series"
+  (HSUS Millennial Edition, chapter Cc essay). Z 557 itself is in paper in the war (1780: 10,544, 1850–59 = 100),
+  but the series used rises only 1.8 times to 1778, when the Continental fell to a fifth, so it is in coin
+  (inferred; the table notes that would say so are behind the Millennial Edition's login, and Bezanson 1951 is
+  not on archive.org). Before 1775 the prices are in Pennsylvania (and other colonial) currency, not Spanish
+  dollars: the dollar went from 6s 4d to about 7s 6d Pennsylvania between 1720 and 1745, then held, so an amount
+  of the 1720s is inflated up to 15–20% too much, one from after 1735 by less than 10% (derived, from the app's
+  own rates). Within tier C; no change made. Copies in the user's cache (`.cache/R-093/`).
 
 <a id="r-094"></a>
 

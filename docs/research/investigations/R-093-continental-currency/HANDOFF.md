@@ -46,8 +46,19 @@ rates, no family and no fixed-year successor, so the Spanish dollar keeps its si
 
 ## Still open
 
-0. The US price index before 1792 (Clio Infra, from Reinhart and Rogoff): its underlying source and its money.
-   It rises 1.6 times over 1775–79, so it is probably in coin, which this route assumes.
+## The US prices before 1792 (2026-12-16)
+
+Clio Infra's US series is "1721-2010 (Reinhart)" (de Zwart, _Inflation_, the Clio Infra working paper). Its
+yearly changes match HSUS (1975) series Z 557 for 1721–1774 exactly (1770 −1.5%, 1771 +6.1%, 1772 +15.7%, 1773
+−7.4%, 1774 −7.3%), and MeasuringWorth's CPI (David and Solar) from 1775 to within 0.1 a year (1776 +14.1%,
+1777 +21.9%, 1778 +29.7%, 1779 −11.4%). Z 557 is a wholesale index in local money: in the war it is in paper
+(1777 329.6, 1779 2,969.1, 1780 10,544.1, 1781 5,085.8; 1850–59 = 100), which the series used does not follow,
+so from 1775 it is in coin (inferred). Before 1775 it is in colonial currency: by the app's rates the Spanish
+dollar went from 6.37 Pennsylvania shillings in 1720 to 7.4–7.7 in 1735–55 and about 7.1 in 1775, so Spanish
+dollars of the 1720s are inflated up to 15–20% too much, later ones by less than 10%. Within tier C.
+
+Not reached: the notes to HSUS Millennial Edition table Cc155–169 (login), Reinhart and Rogoff's own source
+notes (403 at Harvard, an access check at NBER), Bezanson (1951, not on archive.org).
 
 1. The new-tenor notes of 1780, which circulated to 1790 (Bullock, pp. 137–138).
 2. Monthly values for a high-inflation episode: the CSV holds Pennsylvania's months.
