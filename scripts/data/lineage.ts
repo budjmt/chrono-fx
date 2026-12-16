@@ -206,6 +206,20 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'The Icelandic krona separated from the Danish krone after the dissolution of the Scandinavian Monetary Union at the start of World War I and Icelandic sovereignty from Denmark in 1918.'
 	],
 	[
+		'Pakistani rupee',
+		'Initially, the Indian and Pakistani rupees were at parity until sterling was devalued in 1949'
+	],
+	['CFP franc', 'From F.CFP 1 = FF 2.40 (FF = French franc) in December 1945'],
+	[
+		'Belgian franc',
+		'From 1816 to 1832: the Dutch guilder of 9.613 g silver of the United Kingdom of the Netherlands.'
+	],
+	['Belgian franc', 'The French franc of 4.5 g silver arrived in Belgium'],
+	[
+		'Belgian franc',
+		'the new Kingdom of Belgium abolished the gulden in 1832 in favor of the Belgian franc, which was equivalent to the French franc.'
+	],
+	[
 		'Afghan afghani',
 		'The rate of conversion from the rupee is sometimes quoted as 1 afghani = 1 rupee 6 paisas'
 	],
@@ -2249,6 +2263,21 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Iraqi dinar', '2026-12-15'),
 		informational: true,
 		note: 'Wikipedia gives 11 rupees to the dinar. The dinar was at par with sterling and the rupee at £1 = ₹13.33, which would make it 13⅓ (derived), so the 11 is doubtful. Each converts by its own value, not through this link.'
+	}),
+	link('INR', 'PKR', '1948', 1, 'B', {
+		...WIKI('Pakistani rupee', '2026-12-15'),
+		informational: true,
+		note: 'Pakistan used Indian notes until 1948; its rupee was at parity with the Indian until 1949. Each converts by its own value, not through this link.'
+	}),
+	link('X-FRR', 'XPF', '1945-12', 2.4, 'B', {
+		...WIKI('CFP franc', '2026-12-15'),
+		informational: true,
+		note: 'The CFP franc was created in December 1945 at 2.40 French francs, sparing the Pacific territories the franc’s devaluation. Each converts by its own value, not through this link.'
+	}),
+	link('NLG', 'BEF', '1832', 4.5 / 9.613, 'C', {
+		...WIKI('Belgian franc', '2026-12-15'),
+		informational: true,
+		note: 'Belgium abolished the guilder for a franc equal to the French franc: 4.5 g of silver against the guilder’s 9.613 g, about 0.468 guilders to the franc (derived). Each converts by its own value, not through this link.'
 	}),
 	link('DKK', 'ISJ', '1918', 1, 'C', {
 		...WIKI('Icelandic króna', '2026-12-15'),
