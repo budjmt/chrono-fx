@@ -8893,46 +8893,6 @@ export const CITED_SYMBOLS: Record<
 		]),
 		note: 'Written ps or p (pesos) in Spanish America from the sixteenth century to about 1820; the $ grew out of ps in English-speaking hands, and is in a letter of 1778 from New Orleans.'
 	},
-	// Older currencies whose article gives the sign for their own years, not only for a successor's.
-	'X-AHK': {
-		symbol: 'K',
-		cite: wiki('Austro-Hungarian krone', 'The symbol of the currency was the abbreviation K.')
-	},
-	'X-LVT': {
-		symbol: 'Ls',
-		cite: wiki('Latvian lats', [
-			'was the currency of Latvia from 1922 until 1940 and from 1993',
-			'The lats is abbreviated as Ls'
-		])
-	},
-	'X-LUR': {
-		symbol: 'F',
-		cite: wiki('Luxembourg franc', [
-			'The Luxembourg franc (F or ISO LUF, Luxembourgish: Frang), subdivided into 100 centimes, was the currency of Luxembourg between 1854 and 2002',
-			'In 1935, the link between the Luxembourg and Belgian francs was revised, with 1 F ='
-		])
-	},
-	'X-HTA': {
-		symbol: 'G',
-		cite: wiki(
-			'Haitian gourde',
-			'The first gourde was introduced in 1813 and replaced the livre at a rate of G 1 = 8 livres and 5 sous.'
-		)
-	},
-	'X-LTS': {
-		symbol: 'Lt',
-		cite: wiki('Lithuanian litas', [
-			'symbolized as Lt',
-			'The litas was first introduced on 2 October 1922'
-		])
-	},
-	TMM: {
-		symbol: 'm',
-		cite: wiki('Turkmen manat', [
-			'abbreviation: m; code: TMT) is the currency of Turkmenistan.',
-			'The original manat was introduced on 1 November 1993'
-		])
-	},
 	'X-XAR': {
 		symbol: '𐅻',
 		cite: read(
