@@ -948,6 +948,23 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(history.fx.CUP!, 1896) ?? null).toBeNull();
 	});
 
+	it('values the Confederate dollar by its price of gold, in greenbacks (R-092)', () => {
+		// Schwab (1901), p. 167: 1863's months average 9.008 Confederate dollars for a gold dollar;
+		// at $20.671834 an ounce and the year's gold in greenbacks, 6.12 to the paper dollar.
+		const xcd = history.fx['X-XCD']!;
+		const gold = (y: number) => at(history.fx.XAU!, y)! * 20.671834;
+		near(at(xcd, 1863)!, (108.1 / 12) * gold(1863), 1e-4);
+		near(at(xcd, 1864)!, (282 / 12) * gold(1864), 1e-4);
+		near(amount(run(1, 'USD', 1863, 'X-XCD', 1863)), 6.12, 0.005);
+		expect(run(1, 'USD', 1863, 'X-XCD', 1863)).toMatchObject({ tier: 'B' });
+		const tier = (y: number) => xcd.segments.find((g) => g[0] <= y && y <= g[1])?.[3];
+		expect([1861, 1862, 1863, 1864, 1865].map(tier)).toEqual(['C', 'B', 'B', 'B', 'D']);
+		// No price index of its own: carried to today through the dollar's, not its own prices.
+		expect(run(100, 'X-XCD', 1864, 'USD', 2020, 'cti').ok).toBe(true);
+		expect(run(100, 'X-XCD', 1864, 'USD', 2020, 'itc').ok).toBe(false);
+		expect(at(xcd, 1866) ?? null).toBeNull();
+	});
+
 	it('meets the market where a silver rate takes over', () => {
 		// Two sources, a year apart: the coin's silver, then the rate in London.
 		near(at(history.fx.MXP!, 1898)! / at(history.fx.MXP!, 1899)!, 1, 0.06);

@@ -1718,6 +1718,26 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   between the gold-coin points and stops them joining); 1071–1160; 1228–1235. Hellenistic and Ptolemaic prices
   (Delos, Reger; Ptolemaic papyri, von Reden) were not found in an open source this pass.
 
+### The Confederate States dollar, 1861–1865 (2026-12-15, R-092)
+
+The catalog had no money of the Confederacy. Added `X-XCD`, "Confederate States dollar" (the user chose the code;
+one currency through the reform of 1864, as the user decided), in `scripts/data/sources/schwab.ts`, filed under the
+US for the country filter. No economy: it has no price index yet, so only "convert then inflate" has a result.
+
+- **Source:** Schwab, _The Confederate States of America, 1861–1865_ (Scribner, 1901; public domain, archive.org
+  `confederatestate00schw`), p. 167, "Average Monthly Value in Currency of One Gold Dollar", February 1861 – March
+  1865, compiled "especially on the market reports in the Richmond, Charleston, and New Orleans papers". Read from
+  the page image; the OCR layer agrees. Start: "The issue of Confederate treasury notes began with that authorized
+  on March 9, 1861" (p. 9).
+- **Figures:** the year's mean of the months, in Confederate dollars per gold dollar: 1.07 (1861, 11 months), 1.75,
+  9.01, 23.5, 57.3 (1865, 3 months).
+- **Rule (derived):** times $20.671834 an ounce, a rate to gold (`to: 'XAU'`), which `build-history.ts` crosses
+  through gold's own dollar rate, so the result is in greenbacks: 1.10, 1.54, 6.12, 11.93 and 37.25 to the paper
+  dollar. Tiers: 1861 C (quoted regularly only from July), 1862–64 B, 1865 D (three months crossed at a year's price
+  of gold that the post-war months pull down, so about a third too high).
+- **Open** (R-092): monthly rates for a high-inflation episode (the greenback's monthly gold price from Mitchell,
+  1908); a price index (Lerner 1955, or Schwab's Appendix I); April 1865.
+
 ### Older currencies, and sources for them (2026-12-04)
 
 56 currencies that the ISO codes and CLDR leave out (`scripts/data/older-currencies.ts`), from the Prussian thaler and the Ottoman lira to

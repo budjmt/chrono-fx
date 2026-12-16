@@ -128,8 +128,13 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-088](#r-088) | Wheat's remaining gaps: 675–793, 1071–1160, 1209–1235, 394 BCE – 1 CE            | P3  | open       |             |                                              |
 | [R-089](#r-089) | Bengal's cowries (kauri) per rupee, and cattle as a unit of account              | P3  | open       |             |                                              |
 | [R-090](#r-090) | Wheat's weak stretches: years filled from barley, by joins, or by one value      | P2  | open       |             | R-088                                        |
+| [R-092](#r-092) | The Confederate dollar, 1861–1865                                                | P2  | open       | Claude Code |                                              |
+| [R-093](#r-093) | Continental currency, 1775–1790                                                  | P2  | open       |             |                                              |
+| [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | open       |             |                                              |
+| [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       |             |                                              |
+| [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       |             |                                              |
 
-Next free ID: **R-089**.
+Next free ID: **R-097**.
 
 ---
 
@@ -982,6 +987,121 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Next steps", items 1 and 3
   (Roldán p. 182). Still open: Cuba 1883 and 1896–1914 (the war's gold and silver notes of 1896–98, quoted only at
   scattered dates, 20–50% below silver, pp. 173–177; then US money, and no Cuban currency until 1915); why Agote's 1883 London quotes sit
   3.8% above parity; the peso moneda corriente and peso fuerte as currencies (1826–81).
+
+<a id="r-092"></a>
+
+### R-092 · The Confederate dollar, 1861–1865
+
+P2 · Suited to: Deep Research, then Codex · Origin: the user's question of 2026-12-15 ("do we support confederate
+state dollars? Are there any other wartime currencies like that we could add?")
+
+The catalog has no currency for the Confederate States. The US dollar's 1862–78 rates are already the paper
+greenback's (m0-data-sources.md, the Clio Infra rates to the pound), so a Confederate dollar can be valued against
+the greenback or against gold. Prices rose about ninetyfold in four years (unverified), so yearly
+averages hide most of the movement: this may be an episode for monthly data ([m6-spec.md](../m6-spec.md)), like
+the Papiermark.
+
+- **Question:** for a new catalog entry (Claude Code chooses the code; `X-CS…` codes are Czechoslovakia's):
+  1. Its dates: the first Treasury notes (the act of March 1861?) and the end (Appomattox, April 1865, or the
+     notes' last use), and whether the February 1864 currency reform (old notes exchanged 3 for 2) should be a
+     second currency or a lineage link.
+  2. Its value in gold, or in greenbacks, by year and if possible by month: the premium on gold in Richmond
+     (leads: Schwab, _The Confederate States of America, 1861–1865: A Financial and Industrial History_, 1901;
+     Burdekin and Weidenmier on the Richmond and Houston markets), and how the series was quoted.
+  3. A price index: Lerner's commodity price index for the eastern Confederacy ("Money, Prices, and Wages in
+     the Confederacy, 1861–65", _Journal of Political Economy_ 63, 1955) and any other (Houston, the Trans-
+     Mississippi). Base, coverage, monthly or yearly.
+  4. Its symbols and units (dollars of 100 cents), and freely licensed pictures of a note.
+     All the leads above are unverified.
+- **Acceptance:** S1–S5; a proposed catalog entry, rates (yearly and, if found, monthly) and price points, each
+  with its tier, and a proposed answer on the 1864 reform.
+- **Integrated in part 2026-12-15 by Claude Code** (commit `R-092: …`), as the user decided: `X-XCD`, "Confederate
+  States dollar", 1861–1865, one currency through the 1864 reform. Yearly rates from Schwab (1901, public domain),
+  p. 167, the monthly price of gold in Confederate notes, averaged and crossed into greenbacks through gold: 1.10,
+  1.54, 6.12, 11.93 and 37.25 to the dollar, C, B, B, B, D. No price index, so only "convert then inflate".
+  **Still open:** monthly rates (with Mitchell's 1908 greenback gold prices), a price index (Lerner 1955 or
+  Schwab's Appendix I), April 1865, pictures. [Handoff](investigations/R-092-confederate-dollar/HANDOFF.md).
+
+<a id="r-093"></a>
+
+### R-093 · Continental currency, 1775–1790
+
+P2 · Suited to: Deep Research, then Codex · Origin: as R-092
+
+The thirteen colonies' pounds are in the catalog (`X-NYC`, `X-PAC` and the others), but Congress's own paper,
+the Continental dollar ("not worth a Continental"), is not.
+
+- **Question:**
+  1. Its dates: the first emission (June 1775?), the 40-to-1 revaluation of March 1780, and the end (redemption
+     at 100 to 1 under the Funding Act of 1790?). Whether the "new emission" notes of 1780 are a second currency.
+  2. Its value in specie by month or year: Congress's scale of depreciation of 1780, the state tables
+     (Pennsylvania's, Massachusetts's), and modern series (leads: Bullock, _Essays on the Monetary History of
+     the United States_, 1900; Webster's tables; Calomiris, "Institutional Failure, Monetary Scarcity, and the
+     Depreciation of the Continental", _Journal of Economic History_ 48, 1988; Grubb's work on the
+     Continental). All unverified.
+  3. Its relation to the state pounds already in the catalog (the dollar was rated at 7s 6d in Pennsylvania, 6s
+     in New England…), so it can join their lineage or be converted through them.
+  4. Pictures: freely licensed photographs of the notes.
+- **Acceptance:** S1–S5; a proposed catalog entry with its specie values and tiers, and proposed lineage links.
+
+<a id="r-094"></a>
+
+### R-094 · The assignat and the mandat territorial, 1790–1797
+
+P3 · Suited to: Deep Research, then Codex · Origin: as R-092
+
+The French franc (`X-FRR`) starts in 1795 and the livre tournois has no paper of the Revolution. The assignat
+(in livres, then in francs) and the mandat territorial (1796–97) are missing.
+
+- **Question:**
+  1. Dates and units of each, and how they join the livre tournois and the franc (the law of 1795 making the
+     franc worth 1 livre 3 deniers; the mandats exchanged for assignats at 30 to 1; the demonetization of 1797).
+  2. Their value in specie by month: the official _tableaux de dépréciation_ (the law of 5 messidor an V and the
+     departmental tables), and the Paris quotations of the louis d'or. Leads, all unverified: Harris, _The
+     Assignats_ (1930); Sargent and Velde, "Macroeconomic Features of the French Revolution", _Journal of
+     Political Economy_ 103 (1995), whose data may be public; White, "The French Revolution and the Politics of
+     Government Finance" (1995).
+  3. Prices in Paris over the same years, if any series exists beyond the depreciation tables.
+- **Acceptance:** S1–S5; proposed catalog entries, lineage links and monthly or yearly values with tiers.
+
+<a id="r-095"></a>
+
+### R-095 · Occupation and puppet currencies of the Second World War
+
+P3 · Suited to: Deep Research, then Codex · Origin: as R-092
+
+The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. Candidates, none in the catalog:
+
+- **Asia:** the Japanese government-issued money of the Philippines, Malaya, Burma, the Netherlands Indies and
+  Oceania (1942–45); the Manchukuo yuan (1932–45); the Federal Reserve Bank of China (north China, 1938–45) and
+  the Central Reserve Bank of China (Nanjing, 1941–45); the Japanese military yen in China.
+- **Europe:** the Slovak koruna (1939–45), the koruna of Bohemia and Moravia (1939–45), the Croatian kuna
+  (1941–45), the Serbian dinar under occupation (1941–44), and any others found.
+- **Question:** for each, its dates, its fixed rate (to the yen, the Reichsmark or the local money it replaced)
+  and how it was exchanged at the end, and any price or black-market series that shows what it was worth. Leads,
+  all unverified: Kratoska on Malaya under the Japanese; Hartendorp on the Philippines; Young, _China's Wartime
+  Finance and Inflation_ (1965); the League of Nations' yearbooks for 1941–44; the Bundesbank's metadata for the
+  European ones. Say for each whether it should be a currency or only a note on an existing one: Allied Military
+  Currency and the Reichskreditkassen notes, issued at par with existing money, are probably notes.
+- **Check first:** whether `X-MYD` (1939–52), `PHP`, `X-MMR`, `X-IDP` and the Chinese yuan already carry the
+  occupation years, and what their rates show for 1942–45 (R-013 covers those gaps).
+- **Acceptance:** S1–S5; a list ranked by the evidence available, and proposed entries for the best supported.
+
+<a id="r-096"></a>
+
+### R-096 · Russia and Ukraine, 1917–1924: the money between the empire and the chervonets
+
+P3 · Suited to: Deep Research, then Codex · Origin: as R-092
+
+The imperial ruble (`X-RUE`) ends in 1922 and the Soviet rouble (`X-SUB`) starts in 1924. Missing between and
+around them: the Provisional Government's "kerenki", the Soviet _sovznaki_ of 1919–24 and their redenominations
+(1922: 10,000 to 1; 1923: 100 to 1), the chervonets (1922–), the Ukrainian karbovanets and hryvnia of 1917–20, and
+the White governments' notes.
+
+- **Question:** dates, units and conversion ratios for each, which ones need a catalog entry and which a
+  lineage link, and price and exchange-rate series (leads, unverified: Katzenellenbaum, _Russian Currency and
+  Banking 1914–1924_, 1925; Sargent's 1982 tables may cover Russia; Gosplan's indices).
+- **Acceptance:** S1–S5; proposed entries and lineage links, with values and tiers.
 
 ## Deep history (M5)
 

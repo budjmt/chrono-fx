@@ -139,6 +139,14 @@ export const CONTEXT: Record<
 		context:
 			'The yearly premium on gold in Argentina for 1885–1898, when its paper peso floated: what makes a paper peso’s rate out of a gold one’s.'
 	},
+	'schwab-1901': {
+		group: 'fx',
+		tier: 'B',
+		tierNote:
+			'C for 1861, when the premium was only starting; D for 1865, three months crossed at the whole year’s price of gold.',
+		context:
+			'The Confederate dollar’s price of gold, month by month from February 1861 to March 1865, from the Richmond, Charleston and New Orleans papers: the year’s mean, crossed into greenbacks through gold.'
+	},
 	'allen-unger-colonial': {
 		group: 'fx',
 		tier: 'C',

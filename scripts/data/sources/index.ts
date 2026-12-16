@@ -2254,6 +2254,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://en.wikipedia.org/wiki/Gold_Reserve_Act'
 		}
 	},
+	'schwab-1901': {
+		id: 'schwab-1901',
+		name: 'Schwab, The Confederate States of America, 1861–1865',
+		url: 'https://archive.org/details/confederatestate00schw',
+		license: 'Public domain (published 1901)',
+		ref: {
+			type: 'book',
+			author: 'Schwab, J. C.',
+			date: '1901',
+			title:
+				'The Confederate States of America, 1861–1865: a financial and industrial history of the South during the Civil War',
+			detail: 'Average monthly value in currency of one gold dollar, p. 167',
+			publisher: 'Charles Scribner’s Sons',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/confederatestate00schw'
+		}
+	},
 	'williams-1920': {
 		id: 'williams-1920',
 		name: 'Williams, Argentine International Trade under Inconvertible Paper Money',

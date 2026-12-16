@@ -34,6 +34,7 @@ import {
 	PRATIHARA_STANDARDS,
 	SHAHI_STANDARDS
 } from './deyell.js';
+import { CONFEDERATE, CONFEDERATE_CITES } from './schwab.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
 import { clioPoundFx } from './index.js';
@@ -46,6 +47,7 @@ export const REACH = 100;
 export const ANCIENT: Currency[] = [
 	...DEYELL_CURRENCIES,
 	...WEST_INDIES,
+	...CONFEDERATE,
 	{
 		id: 'X-XRD',
 		name: 'Roman denarius',
@@ -11047,6 +11049,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 ];
 
 export const ANCIENT_CITES = [
+	...CONFEDERATE_CITES.map((cite, i) => ({ label: `ANCIENT X-XCD (Schwab) ${i}`, cite })),
 	...WEST_INDIES_CITES.map((cite, i) => ({ label: `ANCIENT West Indies (McCusker) ${i}`, cite })),
 	...WEST_INDIES_PAR_CITES.map((cite, i) => ({
 		label: `ANCIENT West Indies (Chalmers) ${i}`,

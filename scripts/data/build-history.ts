@@ -145,6 +145,7 @@ import {
 } from './sources/ancient.js';
 import { bullionRatios } from './sources/bullion.js';
 import { ARGENTINA_FX } from './sources/williams.js';
+import { CONFEDERATE_FX } from './sources/schwab.js';
 import { SEEMHN_FX } from './sources/seemhn.js';
 import { germanYearbookFx } from './sources/german-yearbooks.js';
 import { reinhartFx } from './sources/reinhart-fx.js';
@@ -215,6 +216,7 @@ const SHORT: Record<string, string> = {
 	'lon-fx-1942-44': 'The League of Nations',
 	'us-mint-1912': 'The US Mint',
 	'williams-1920': 'Williams (1920)',
+	'schwab-1901': 'Schwab (1901)',
 	seemhn: 'the south-east European central banks’ data volume',
 	'oenb-cpi': 'the Austrian central bank',
 	'oenb-dinar': 'The Austrian central bank study',
@@ -1936,7 +1938,15 @@ async function main() {
 	// Today's day of work, through the same last year as wheat's prices.
 	const wages = wageRatios(Math.max(...wheat.map((w) => w.year)));
 	const bullion = [...(await bullionRatios()), ...wheat, ...(await barleyRatios()), ...wages];
-	for (const p of [...LON_CROSS, ...SEEMHN_FX, ...ARGENTINA_FX, ...SILVER_FX, ...bullion]) {
+	// CONFEDERATE_FX last: it is quoted in gold, whose own rates come from `bullion`.
+	for (const p of [
+		...LON_CROSS,
+		...SEEMHN_FX,
+		...ARGENTINA_FX,
+		...SILVER_FX,
+		...bullion,
+		...CONFEDERATE_FX
+	]) {
 		const pts = fxPoints.get(p.id) ?? new Map();
 		const to = p.to === 'USD' ? { value: 1, tier: 'A' as Tier } : fxPoints.get(p.to)?.get(p.year);
 		if (!to || pts.has(p.year)) continue;

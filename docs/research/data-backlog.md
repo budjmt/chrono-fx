@@ -197,7 +197,10 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
     1966), Laos's royal kip (80 from October 1958, 503 at the end of 1966)~~ (added 2026-12-10, R-024, with their
     official rates; their lineage links are still to do), ~~Poland's złoty of 1944–50~~ (added 2026-12-10, R-024, as
     `X-PLB`, linked to PLZ at 100:3; its own rate of 400 is still to do) and North Korea's won
-    before 1959 (120).
+    before 1959 (120). Wartime currencies proposed on 2026-12-15: the Confederate dollar (R-092; added the same day as
+    `X-XCD`, yearly rates in gold from Schwab 1901, with monthly data and prices still open),
+    Continental currency (R-093), the assignat (R-094), occupation money of 1932–45 (R-095) and Russia's
+    money of 1917–24 (R-096).
   - **The cause of Brazil's 1.19** is unknown (the IMF converted at about 2,311 cruzeiros reais to the real, not 2,750); worth
     reporting to the IMF and the World Bank. Brazil's central bank is now the source for 1960–94.
 - **Prices before 1945 that don't join ours.** The League's 1942/44 yearbook (table 95, pp. 196–199) has cost-of-living

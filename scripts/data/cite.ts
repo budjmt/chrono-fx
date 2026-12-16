@@ -566,6 +566,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://celt.ucc.ie/published/T100001A.html',
 		html: true
 	},
+	'schwab-1901': {
+		citation:
+			'Schwab, J. C. (1901). The Confederate States of America, 1861–1865: A Financial and Industrial History of the South during the Civil War. New York: Scribner, pp. 9, 65 and 166–167',
+		url: 'https://archive.org/details/confederatestate00schw',
+		text: 'https://archive.org/download/confederatestate00schw/confederatestate00schw_djvu.txt'
+	},
 	'bowrey-1905': {
 		citation:
 			'Bowrey, T. (1905). A Geographical Account of Countries Round the Bay of Bengal, 1669 to 1679, ed. R. C. Temple. Hakluyt Society, 2nd ser. 12, pp. 200, 218–219 and notes',
