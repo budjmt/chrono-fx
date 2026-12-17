@@ -1156,6 +1156,18 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'X-FRR',
+		to: 'USD',
+		ratio: 24.057 / 4.5,
+		years: [1795, 1800],
+		tier: 'C',
+		note: 'Derived from the two silver standards: the franc of 1795 held 4.5 g of fine silver, the US dollar 371.25 grains (24.057 g; the Coinage Act of 1792, cited in the dollar’s history), so 5.346 francs to the dollar. In the first years paper (assignats, then mandats) circulated beside the coin and was worth far less; this is the franc in silver. Both countries were bimetallic, at slightly different ratios.',
+		cite: wiki(
+			'French franc',
+			'The decimal "franc" was established as the national currency by the National Convention of Revolutionary France in 1795 as a decimal unit (1 franc = 10 décimes = 100 centimes) of 4.5 g of fine silver.'
+		)
+	},
+	{
 		id: 'X-NPM',
 		to: 'INR',
 		ratio: 2.4,

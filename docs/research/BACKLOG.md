@@ -2099,7 +2099,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   to the dollar) are the registered par the app excludes, so 1945–1954 stay empty.
   The Spanish silver escudo (1864–1868) at 2½ francs, the Egyptian pound at 97.5 piastres to the sovereign
   (1885–1889) and the lempira at par with the peso (1926–1930), all C. Colombia's peso of 1837–1870, the venezolano,
-  the Tunisian rial before 1855 and the Shanghai tael before 1857 need a source for their silver.
+  the Tunisian rial before 1855 needs a source for its silver. The Shanghai tael has no years to fill before 1857:
+  Wagel (Chinese Currency and Banking, 1915, p. 53) dates its adoption as the money of account to "about 1856".
+  The franc of 1795–1800 goes in at its silver against the dollar's (5.346 to the dollar, C).
   Bolivia's sol (1827–1863) from Mitre, El monedero de los Andes (1986, open on the Internet Archive): the colonial
   real to 1829 (C), then the moneda feble of 8 dineros at the old weight (D; discounted up to 35% at the coast).
   Nepal's mohar now runs 1650–1931 from Rhodes, Gabrisch and Valdettaro (1989, the user's borrowed copy): its silver

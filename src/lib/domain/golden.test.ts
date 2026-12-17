@@ -170,6 +170,12 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-BOS', 1850, 'XAG', 1850, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('the franc of 1795 by its 4.5 g of silver against the dollar’s 24.057 g', () => {
+		const r = run(1, 'USD', 1797, 'X-FRR', 1797);
+		near(amount(r), 24.057 / 4.5, 1e-4);
+		expect(r).toMatchObject({ tier: 'C' });
+	});
+
 	it('the boliviano of 1864 as five francs’ silver until 1908', () => {
 		near(amount(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')) * 31.1034768, 22.5, 1e-5);
 		expect(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'D' });
@@ -1844,7 +1850,8 @@ describe('golden: the livre tournois, 1258–1513 (M5)', () => {
 		expect(run(1, 'X-XLT', 1720, 'XAG', 1720, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 		expect(run(1, 'X-XLT', 1785, 'XAG', 1785, 'cti')).toMatchObject({ ok: true, tier: 'B' });
 		expect(run(1, 'X-XLT', 1795, 'XAG', 1795, 'cti')).toMatchObject({ ok: true, tier: 'C' });
-		expect(run(1, 'X-XLT', 1796, 'XAG', 1796, 'cti').ok).toBe(false);
+		// After 1795 the livre goes through the franc, which is valued against the dollar (C).
+		expect(run(1, 'X-XLT', 1796, 'XAG', 1796, 'cti')).toMatchObject({ ok: true, tier: 'C' });
 	});
 
 	it('becomes the franc at 1 livre 3 deniers', () => {
