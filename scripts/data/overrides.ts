@@ -8727,6 +8727,26 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Akyab Rs. 45,326, Kyaukpyu Rs. 10,927'
 		)
 	},
+	// Before the amount: “D. 7665”.
+	'X-ITN': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Felice Abate, Delle acque pubbliche della città di Napoli (Naples, Tipografia Flautina, 1840), p. 43',
+			'https://archive.org/details/bub_gb_WsXsddz9yvQC/page/n44',
+			'al prezzo medio di ducati 0, 70 il cantajo, ducati 21 al giorno, e per anno D. 7665'
+		)
+	},
+	// Before the amount, with a space: “So. 260”.
+	'X-SOM': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Il Corriere della Somalia (Mogadishu), no. 384, 2 April 1952, p. 3',
+			'https://archive.org/details/1952.04.1-5/page/n8',
+			'si vende tale prodotto a So. 260 al Q.le'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9718,6 +9738,22 @@ export const CITED_SYMBOLS: Record<
 			'Filatelia (Bucharest), 1945, pp. 8–9, “1944 în filatelia română”',
 			'https://archive.org/details/revista-filatelia-1945/page/n5',
 			'— 10 lei + 40 lei suprataxă, de culoare violet deschis.'
+		)
+	},
+	'X-ITN': {
+		symbol: 'D.',
+		cite: read(
+			'Felice Abate, Delle acque pubbliche della città di Napoli (Naples, Tipografia Flautina, 1840), p. 43',
+			'https://archive.org/details/bub_gb_WsXsddz9yvQC/page/n44',
+			'al prezzo medio di ducati 0, 70 il cantajo, ducati 21 al giorno, e per anno D. 7665'
+		)
+	},
+	'X-SOM': {
+		symbol: 'So.',
+		cite: read(
+			'Il Corriere della Somalia (Mogadishu), no. 384, 2 April 1952, p. 3',
+			'https://archive.org/details/1952.04.1-5/page/n8',
+			'si vende tale prodotto a So. 260 al Q.le'
 		)
 	},
 	'X-LTS': {

@@ -429,7 +429,9 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-CSO': 'Kč',
 			'X-CSR': 'Kčs',
 			'X-MMR': 'Rs.',
-			'X-ROE': 'lei'
+			'X-ROE': 'lei',
+			'X-ITN': 'D.',
+			'X-SOM': 'So.'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -444,6 +446,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('SDP')?.symbol).toBe('L.S.');
 		expect(index.get('X-DES')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('X-MMR')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-ITN')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-SOM')?.notation).toMatchObject({ position: 'before', space: true });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});
