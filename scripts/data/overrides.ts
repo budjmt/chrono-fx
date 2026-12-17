@@ -8696,16 +8696,6 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Salungs per dollar. For $100 … 6 = 150· Tl. or 66·66 ₰ Tl.'
 		)
 	},
-	// After the amount: “1,350 Kabuli Rs.”.
-	'X-AFR': {
-		position: 'after',
-		space: true,
-		cite: read(
-			'Report of the Bombay Chamber of Commerce for the year 1905 (Bombay, 1906), p. 477, duties levied in Afghanistan',
-			'https://archive.org/details/india.history.resource.110228/page/n584',
-			'Price at Ghazni— 1,350 Kabuli Rs. cash = 675 British Rs.'
-		)
-	},
 	// After the amount with no space: “10,00đ”.
 	VNN: {
 		position: 'after',
@@ -8716,14 +8706,14 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Giá : 10,00đ'
 		)
 	},
-	// After the amount: “100 k.”, where Laos's kip goes before.
-	'X-LRK': {
+	// After the amount with no space: “4만4,000원”.
+	'X-KPA': {
 		position: 'after',
-		space: true,
+		space: false,
 		cite: read(
-			'Journal officiel de la République française, 6 August 1958, p. 7391, order on school fees in the French schools of Laos',
-			'https://archive.org/details/sim_journal-officiel-de-la-republique-francaise_1958-08-06_183/page/n2',
-			'a) Education physique: cent kips (100 k.).'
+			'조선중앙년감 1958 (Pyongyang, 조선중앙통신사, 1958), p. 119',
+			'https://archive.org/details/dprk-yearbook-1958/page/n129',
+			'매 조합당 평균 256만원, 호당 평균 4만4,000원에 해당된다'
 		)
 	},
 	MDL: {
@@ -9518,15 +9508,6 @@ export const CITED_SYMBOLS: Record<
 			'Cada asegurado es atendido en el Consultorio Externo por enfermedades que no requieren hospitalización, con un promedio de 6 veces por año, a un costo anual de C$230.00.'
 		)
 	},
-	'X-LSP': {
-		symbol: 'L.S.',
-		cite: read(
-			'Ministère des affaires étrangères, Rapport sur la situation de la Syrie et du Liban, année 1923 (Paris, Imprimerie nationale), p. 49',
-			'https://archive.org/details/rapportsurlasitu02fran/page/n52',
-			'La circulation de la monnaie syrienne au 31 décembre 1923 était de L. S. 9,775,900, soit francs : 195,518,000.'
-		),
-		note: 'Printed “L. S.”, with a space. The same report writes “(L. S.)”, locus sigilli, beside signatures: that is the seal, not the pound.'
-	},
 	// Read from a copy in the user's cache; the site's PDFs are not for automated download.
 	MCF: {
 		symbol: 'F',
@@ -9581,15 +9562,6 @@ export const CITED_SYMBOLS: Record<
 		),
 		note: '“Franga ari”, gold francs; the same volume’s tables write it in lower case, “fr. ar 500”.'
 	},
-	'X-MGC': {
-		symbol: 'frs',
-		cite: read(
-			'Institut de recherches agronomiques de Madagascar, 1959, no. 3, Service de phytotechnie, p. 72',
-			'https://archive.org/details/institut-de-recherches-agronomiques-madagascar_1959_3/page/n79',
-			'Nitrate de potassium 200 kg à 36 frs le kg'
-		),
-		note: 'The plural abbreviation, as the same page’s table heads its costs “en Frs”.'
-	},
 	'X-THS': {
 		symbol: 'Tl.',
 		cite: read(
@@ -9598,15 +9570,6 @@ export const CITED_SYMBOLS: Record<
 			'Salungs per dollar. For $100 … 6 = 150· Tl. or 66·66 ₰ Tl.'
 		),
 		note: 'An English-language almanac of Bangkok; its table of Siamese money on the facing page (p. 30) has “1 Bāt or Tical”.'
-	},
-	'X-AFR': {
-		symbol: 'Kabuli Rs.',
-		cite: read(
-			'Report of the Bombay Chamber of Commerce for the year 1905 (Bombay, 1906), p. 477, duties levied in Afghanistan',
-			'https://archive.org/details/india.history.resource.110228/page/n584',
-			'Price at Ghazni— 1,350 Kabuli Rs. cash = 675 British Rs.'
-		),
-		note: 'Named to tell it from India’s rupee, as the same page’s “Kandahari Rs.” and “British Rs.” are; the Kabul legation writes “Rs. 100 Kabuli” in 1932.'
 	},
 	VNN: {
 		symbol: 'đ',
@@ -9617,21 +9580,13 @@ export const CITED_SYMBOLS: Record<
 		),
 		note: 'Other books of the years space it: “Giá: 0 đ.90” (Hanoi, 1979), with the đ between the đồng and the hào, and “Giá : 30,00 đ” (Ho Chi Minh City, 1983).'
 	},
-	AOK: {
-		symbol: 'Kz',
+	// The word for the won, which writing of the years puts after the amount, as lei stands for MDL.
+	'X-KPA': {
+		symbol: '원',
 		cite: read(
-			'Diário de Lisboa, 13 December 1984, p. 14 (Economia: Angola–Portugal)',
-			'https://archive.org/details/cc_dl_06844.194.30117/page/n37',
-			'atingiram 608,731 e 865 milhões de Kz em 1984/85, num total de 2200 milhões de Kz'
-		),
-		note: 'A Lisbon daily on Angola’s economy; L. L. Fituni’s Angola – Natureza, População, Economia (1986), pp. 258–259, heads its table rows “milhões de Kz”.'
-	},
-	'X-LRK': {
-		symbol: 'k.',
-		cite: read(
-			'Journal officiel de la République française, 6 August 1958, p. 7391, order on school fees in the French schools of Laos',
-			'https://archive.org/details/sim_journal-officiel-de-la-republique-francaise_1958-08-06_183/page/n2',
-			'a) Education physique: cent kips (100 k.).'
+			'조선중앙년감 1958 (Pyongyang, 조선중앙통신사, 1958), p. 119',
+			'https://archive.org/details/dprk-yearbook-1958/page/n129',
+			'매 조합당 평균 256만원, 호당 평균 4만4,000원에 해당된다'
 		)
 	},
 	'X-LTS': {

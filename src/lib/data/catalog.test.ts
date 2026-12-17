@@ -406,19 +406,15 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-PLB': 'zł',
 			'X-SVP': 'đ',
 			'X-NIR': 'C$',
-			'X-LSP': 'L.S.',
 			MCF: 'F',
 			'X-HTB': 'g.',
 			ALK: 'Lek',
 			'X-HTA': 'g.',
 			YUN: 'din',
 			'X-ALF': 'Fr. ar',
-			'X-MGC': 'frs',
 			'X-THS': 'Tl.',
-			'X-AFR': 'Kabuli Rs.',
 			VNN: 'đ',
-			AOK: 'Kz',
-			'X-LRK': 'k.'
+			'X-KPA': '원'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -429,9 +425,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-HTA')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-ALF')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-THS')?.notation).toMatchObject({ position: 'after', space: true });
-		expect(index.get('X-AFR')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('VNN')?.notation).toMatchObject({ position: 'after', space: false });
-		expect(index.get('X-LRK')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-KPA')?.notation).toMatchObject({ position: 'after', space: false });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});
