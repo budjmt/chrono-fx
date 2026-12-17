@@ -404,7 +404,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-GYB': '$',
 			'X-UYN': '$',
 			'X-PLB': 'zł',
-			'X-SVP': 'đ'
+			'X-SVP': 'đ',
+			'X-NIR': 'C$'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });

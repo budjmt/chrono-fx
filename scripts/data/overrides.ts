@@ -9263,6 +9263,14 @@ export const CITED_SYMBOLS: Record<
 			'Giá 600,000đ'
 		)
 	},
+	'X-NIR': {
+		symbol: 'C$',
+		cite: read(
+			'Monografía de Managua (1964), advertisement of the Instituto Nacional de Seguridad Social',
+			'https://archive.org/details/monografiamanagua/page/n315',
+			'Cada asegurado es atendido en el Consultorio Externo por enfermedades que no requieren hospitalización, con un promedio de 6 veces por año, a un costo anual de C$230.00.'
+		)
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(
