@@ -134,15 +134,16 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-094](#r-094) | The assignat and the mandat territorial, 1790–1797                               | P3  | done       | Claude Code |                                              |
 | [R-095](#r-095) | Occupation and puppet currencies of the Second World War                         | P3  | open       | Claude Code |                                              |
 | [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       | Claude Code |                                              |
-| [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
+| [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | done       | Claude Code |                                              |
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | done       | Claude Code |                                              |
 | [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
 | [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | done       | Claude Code | R-095                                        |
 | [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | done       | Claude Code |                                              |
 | [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | done       | Claude Code | R-102                                        |
+| [R-104](#r-104) | Colonial gaps left by R-097: start dates, changeover rates, early values         | P3  | open       |             | R-097                                        |
 
-Next free ID: **R-104**.
+Next free ID: **R-105**.
 
 ---
 
@@ -1494,6 +1495,33 @@ Philippine peso of 1903 (display only, the app's rates, D), the Spanish-Filipino
 
 - **Question:** for each, its dates, units, the rate at the changeover, and a source that gives them.
 - **Acceptance:** S1–S5; proposed entries and lineage links, with values and tiers.
+- **Done 2026-12-17, Claude Code**, as the user decided: the currencies and links above (commits `R-097: …`, the last
+  8773592). What needs a source not yet found moved to [R-104](#r-104).
+
+<a id="r-104"></a>
+
+### R-104 · Colonial gaps left by R-097: start dates, changeover rates, early values
+
+P3 · Suited to: Codex, Deep Research · Origin: [R-097](#r-097) (2026-12-17)
+
+What R-097 could not settle from English, Dutch, French, Spanish or Danish Wikipedia, Chalmers (1893), Thurston (1890)
+or McCusker (1978). Each item says what is known; see R-097 for the sources read.
+
+1. **Azorean real:** its start (its end, 1931, at 25% below the escudo, is known).
+2. **Puerto Rican peso (`X-PRP`):** a value before 1884 (from 1812).
+3. **Martinique's and Guadeloupe's francs (1816–1975):** a yearly series or legal rate against the French franc.
+   Known: Guadeloupe's livre traded "autour de 1,85 franc" after 1816; the cut dollar's last rate in 1858, 4.85 francs;
+   the law of 11 July 1851 gave the Guadeloupe franc the French franc's weight of metal.
+4. **Changeover rates, from what came before:** the Netherlands Indies guilder (1817; the British Java rupee was worth
+   30 stuivers; credit paper in guilders from 1815), the New Hebrides franc (1941; the French franc and British and
+   Australian pounds before), the Uruguayan peso (1862), the Albanian gold franc (1926) and the Mozambican real (1801).
+5. **Early values inside currencies already added:** the Madras pagoda's gold before 1806 (`X-INH`; Thurston could
+   find no date for the star type); the Ceylon rix-dollar's sterling rate before 1801 (`X-LKR`; the Dutch rix-dollar
+   of account, 60 then 48 stuivers); the Spanish-Filipino peso in 1877–1897 (`X-PHF`, the "fictitious gold
+   standard").
+
+- **Question:** for each, a dated figure and a source that gives it.
+- **Acceptance:** S1–S5; proposed entries, values and tiers, or a record of the sources searched.
 
 <a id="r-098"></a>
 
