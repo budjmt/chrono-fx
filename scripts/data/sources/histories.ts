@@ -110,6 +110,13 @@ export const HISTORIES: History[] = [
 					'Towards the end of the war, the currency underwent hyperinflation, causing a rapid increase of the denomination value of notes put into circulation.',
 					'Inflation also forced the Japanese to issue notes for 100, 500 and 1000 pesos in 1944.'
 				])
+			),
+			en(
+				book('gibbs-1949', 431, [
+					'ordered that these military notes be accepted at par with Philippine pesos',
+					'This currency had absolutely no backing whatsoever and was issued by the Japanese army in payment for goods and property which it requisitioned.',
+					'toward the end of the year, this money was practically worthless.'
+				])
 			)
 		]
 	},
@@ -122,6 +129,12 @@ export const HISTORIES: History[] = [
 					'In addition to banknotes, the Mengjiang Bank minted coins, which had a face partly written in Mongolian script with dating referring to the number of years since the era of Genghis Khan.',
 					'By 1945, the Mengjiang Bank had issued over 4.2 billion yuan in banknotes and coins.'
 				])
+			),
+			en(
+				wiki(
+					'History of Chinese currency',
+					'The Bank of Mengjiang issued Mengjiang yuan from 1937 which was pegged to the Japanese military yen and Japanese yen at par.'
+				)
 			)
 		]
 	},
@@ -135,6 +148,12 @@ export const HISTORIES: History[] = [
 					'Due to worldwide fluctuations in the price of silver during the 1930s, Manchukuo took the yuan off the silver standard in 1935 and subsequently pegged the yuan to, and later reached approximate exchange parity with, the Japanese yen.',
 					'To keep up with the inflationary pressures typically experienced by Japanese-controlled areas towards the end of World War II, a 1,000 yuan note was issued in 1944.',
 					'In 1948, after the end of World War II, approximately 12 billion yuan of Central Bank of Manchukou notes were redeemed by the Tung Pei Bank.'
+				])
+			),
+			en(
+				wiki('History of Chinese currency', [
+					'The currency lasted until the end of World War II.',
+					'It was replaced by the Northeastern Provinces Yuan issued by the Central Bank of China.'
 				])
 			)
 		]

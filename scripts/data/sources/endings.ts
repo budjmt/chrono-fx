@@ -25,6 +25,17 @@ export const ENDINGS: Ending[] = [
 		]
 	},
 	{
+		id: 'X-PHJ',
+		text: 'Nothing replaced it at a rate: by the end of 1944 the notes were practically worthless, and the scale that Philippine courts recognised for valuing them gives them no value after January 1945.',
+		cites: [
+			book('gibbs-1949', 431, [
+				'toward the end of the year, this money was practically worthless.',
+				'a scale was prepared which is now generally re',
+				'120 .-00 None'
+			])
+		]
+	},
+	{
 		id: 'X-USN',
 		text: 'No currency replaced it. The bills went on passing until after 1790, when they were taken in subscriptions to the stock that funded the national debt; Massachusetts settled for them at four for one of specie.',
 		cites: [
