@@ -2588,9 +2588,10 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   `L.S.` (France's report on Syria and Lebanon for 1923, p. 49: "était de L. S. 9,775,900"). Then MCF `F` (Journal
   de Monaco, 10 January 1975, masthead, from a copy the user saved) and X-HTB `g.`, before the amount (Le
   Moniteur, Port-au-Prince, 15 June 1872: "cy g. 300", on the Digital Library of the Caribbean's scan); the
-  Moniteur of 28 June 1851 writes X-HTA's gourdes only in words.
+  Moniteur of 28 June 1851 writes X-HTA's gourdes only in words. Then ALK `Lek`, before the amount (the back
+  cover of Gëte, Poezi, Tirana, 1962: "Çmimi: Lek 40").
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
-  - **The successor's sign, from an article the two share:** ALK and X-ALF `L`; NIC `C$`; X-KPA `₩`;
+  - **The successor's sign, from an article the two share:** X-ALF `L`; NIC `C$`; X-KPA `₩`;
     X-LAL and X-LRK `₭`; VNN `₫`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`; X-MGC `FC`; X-THS
     `฿`.
   - **In the infobox but not the text:** the later Yugoslav dinars (YUN, X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`.
@@ -2610,9 +2611,12 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
     the 1960s as HTML, but the text is only in the PDFs, which its robots.txt disallows; a copy saved by hand
     would do for MCF, for example issue 6120 of 10 January 1975, p. 23, an order fixing an allowance. The
     Digital Library of the Caribbean (dloc.com, for Haiti's gourdes) is a JavaScript site with no documented
-    search interface. The Siamese tical is written "ticals", as a word, in _American Trade with Siam_ (1898).
+    search interface; its page images and OCR are served from ufdcimages.uflib.ufl.edu, by the item's METS file
+    (for example AA/00/09/82/15/00129/AA00098215_00129.mets.xml). The Siamese tical is written "ticals", as a word, in _American Trade with Siam_ (1898).
     The Internet Archive's full-text search drops `$` from queries; the dollar signs were found by searching the
-    texts of period publications directly.
+    texts of period publications directly. The archive has no Malagasy or Guinean gazettes; a 1964 thesis on
+    Madagascar (archive.org `IA41541117_0013`) has "140 frs.", but in MGF's years, not X-MGC's. The colophons of
+    Hanoi books of 1981 and 1984 there print no legible price for VNN.
   - **Settled:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but writing of the time has
     `kr.`, as EEK's documents have `kr`.
 
