@@ -2737,18 +2737,29 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   and 1983 space it); and AOK `Kz`, from running text in the _Diário de Lisboa_ of 13 December 1984, p. 14:
   "865 milhões de Kz". Then X-LRK `k.`, after the amount, from a French order on school fees in Laos
   (_Journal officiel de la République française_, 6 August 1958, p. 7391: "cent kips (100 k.)").
+  **Narrowed 2026-12-17 at the user's direction:** a sign is cited only to writing from the currency's own
+  country, and it must be short. Taken out again (commit `R-056: signs only from writing of the currency's own
+  country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bombay; too long), AOK `Kz`
+  (Lisbon), X-LRK `k.` (the French _Journal officiel_) and X-MGC `frs` (a plural). X-KPA was given `원`, after the
+  amount with no space (조선중앙년감 1958, p. 119: "호당 평균 4만4,000원"), as the user decided. Six signs already
+  in were re-cited to their own countries (commit `R-056: six signs re-cited…`): MLF `FM` (_Journal officiel de
+  la République du Mali_, 1 January 1983, p. 5), TMT `manat` (the Turkmen government's oilgas.gov.tm, 2025),
+  SDP, now `L.S.` (_Sudan Notes and Records_, Khartoum, 1958, p. 47), XAF `FCFA` (Cameroun24.net, 2026), MZM
+  `MT` (_Estudos Moçambicanos_, Maputo, 1980) and X-FIR `mk` (a Finnish arithmetic book of 1944, p. 42).
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
-  - **The successor's sign, from an article the two share:** NIC `C$`; X-KPA `₩`; X-LAL `₭`;
+  - **The successor's sign, from an article the two share:** NIC `C$`; X-LAL `₭`;
     X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **In the infobox but not the text:** the later Yugoslav dinars (X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`.
+  - **Found only in writing from abroad:** X-LSP `L.S.`; X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
+    legation papers of 1932); AOK `Kz`; X-LRK `k.`. Each needs the same sign in the country's own writing.
+  - **Found but not right as a sign:** X-MGC `frs`, a plural ("200 kg à 36 frs le kg", Institut de recherches
+    agronomiques de Madagascar, 1959, p. 72); a singular or a symbol from Malagasy writing is wanted.
   - **Found but not yet enough:** X-QDR `QDR`, in K. G. Fenelon's _The United Arab
     Emirates_ (London, 1973), a lending-library copy whose text is not open; X-KHL
     `Rls`, in English-language IMF and ECAFE reports (1956, 1966), not Cambodian writing; French writing of
     Cambodia (1969) and Laos (1962, 1969) has "riels" and "kip" as words, not signs.
   - **Not to be confused:** "(L. S.)" beside signatures in French mandate documents for Syria is _locus
-    sigilli_; beside an amount, the same documents mean the pound. Korean writing of the 1950s writes the won
-    as the word "원" after the amount (조선중앙년감 1958: "4 만 4,000 원"); whether a word may stand as X-KPA's
-    symbol, as "lei" does for MDL, is a decision for the user.
+    sigilli_; beside an amount, the same documents mean the pound.
   - **Routes tried beyond the Internet Archive (2026-12-16):** Gallica refuses automated queries (a Cloudflare
     check), so it was not used. The Journal de Monaco's site (journaldemonaco.gouv.mc) lists every issue back to
     the 1960s as HTML, but the text is only in the PDFs, which its robots.txt disallows; a copy saved by hand
@@ -2767,6 +2778,7 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
     about Nicaragua in 1988–91 are American). The French _Journal officiel_, which gave the kip, writes the riel
     only as the word "riels" in the issues the full-text search found.
     Slovene newspapers of 1994 on dLib.si write the Serbian dinars as the word "dinarjev", not a sign.
+  - **Settled:** X-KPA takes the word `원`, as MDL takes "lei" (the user, 2026-12-17).
   - **Settled:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but writing of the time has
     `kr.`, as EEK's documents have `kr`.
 
