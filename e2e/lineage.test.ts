@@ -213,3 +213,18 @@ test('a regional successor is dotted, and said to follow, not to replace', async
 	await label.click();
 	await expect(page.locator('.card-pop .about')).toContainText('a regional successor');
 });
+
+test('a peg is marked on its currency’s line, and says what happened', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Currency lineage' }).click();
+	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	await dialog.getByRole('searchbox').fill('Hong Kong dollar');
+	const notch = await reveal(dialog, dialog.getByRole('button', { name: /^HKD pegged, / }));
+	await expect(notch).toBeVisible();
+	await notch.click();
+	const pop = page.locator('.card-pop');
+	await expect(pop.locator('.about')).toContainText('pegged to the US dollar');
+	await expect(pop.locator('.about')).toContainText(/7\.8 HKD = 1 USD/);
+	await expect(pop.locator('.about')).toContainText('Hong Kong dollar');
+});

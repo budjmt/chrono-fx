@@ -1265,6 +1265,7 @@
 			bind:open={lineageOpen}
 			{index}
 			links={conv.history?.lineage}
+			events={conv.history?.events}
 			error={session.historyError}
 			locale={conv.locale}
 			onretry={() => session.retryHistory()}

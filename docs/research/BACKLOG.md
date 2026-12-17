@@ -137,8 +137,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | open       |             |                                              |
+| [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
 
-Next free ID: **R-100**.
+Next free ID: **R-101**.
 
 ---
 
@@ -1329,6 +1330,31 @@ both 1910 and 1913. Until one is, imperial roubles of before 1911 can't be carri
   _Memorandum on Prices_ or _Statistical Year-Book_ (1913 = 100, with 1912?); Kondratiev's Conjuncture Institute
   wholesale index; Strumilin; Gregory, _Russian National Income, 1885–1913_ (1982), whose deflators cover 1913.
 - **Acceptance:** S1–S5; the join proposed with its arithmetic, and the series it would change.
+
+<a id="r-100"></a>
+
+### R-100 · Currency events: pegs, devaluations, revaluations and floats
+
+P3 · Suited to: Codex, then Deep Research for disputed dates · Origin: the lineage timeline (2026-12-16)
+
+The lineage timeline marks changes in a currency's value that made no new currency on its line
+(`scripts/data/currency-events.ts`, `History.events`). It starts with 18 well-known events, each quoted from its
+Wikipedia article (tier B): sterling in 1949 and 1967, the yen's peg (1949), revaluation (1971) and float (1973),
+the rupee in 1966 and 1991, the end of the dollar's convertibility into gold (1971), the Hong Kong dollar's peg
+(1983), the baht's peg and float (1984, 1997), the CFA francs' devaluation (1994), the renminbi's peg and
+revaluation (1997, 2005), and the Swiss franc's floor (2011–2015). The exchange-rate series can't supply these:
+they are yearly averages, so a devaluation shows as an in-between year, and detecting steps in them missed
+sterling's, the franc's and the Deutsche Mark's.
+
+- **Question:** for each currency in the catalogue with a peg or a fixed parity, the dates it was set, changed or
+  given up: the rate (units per US dollar, pound sterling, French franc or gold, as set) and its kind (peg,
+  devaluation, revaluation, float, floor, convertibility ended). Bretton Woods parities first (the IMF's par values,
+  1946–1971), then the gold standard's entries and exits, then the interwar years.
+- **Leads (unverified):** the IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_ and its
+  _International Financial Statistics_ par-value tables; Reinhart and Rogoff's chronologies of exchange-rate
+  arrangements (already a source here, for the parallel markets); central banks' own histories.
+- **Acceptance:** S1–S5; each event with its date to the day where a source gives it, the rate as the instrument
+  states it, and a quote; the events the 18 already here would change.
 
 ## Deep history (M5)
 

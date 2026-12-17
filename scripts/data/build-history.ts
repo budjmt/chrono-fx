@@ -19,6 +19,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { monthAt, monthNumber, periodOf, periodText, yearOf } from '../../src/lib/domain/period.js';
 import { writeDataFile } from './write.js';
+import { CURRENCY_EVENTS } from './currency-events.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 
 import { worstTier } from '../../src/lib/domain/reliability.js';
@@ -2653,6 +2654,7 @@ async function main() {
 		sources: usedSources,
 		economies: economyNames,
 		lineage: LINEAGE,
+		events: CURRENCY_EVENTS,
 		fx,
 		cpi,
 		notes,

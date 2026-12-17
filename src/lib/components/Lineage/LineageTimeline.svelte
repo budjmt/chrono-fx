@@ -18,7 +18,7 @@
 	} from '#lib/domain/lineage-tree.js';
 	import { formatDate, formatYear } from '#lib/domain/period.js';
 	import { TIER_INFO } from '#lib/domain/reliability.js';
-	import type { CurrencyId, LineageLink, Summary } from '#lib/domain/types.js';
+	import type { CurrencyEvent, CurrencyId, LineageLink, Summary } from '#lib/domain/types.js';
 	import { territoryName } from '#lib/format/coverage.js';
 	import { formatAmount } from '#lib/format/number.js';
 	import type { Side } from '#lib/stores/converter.svelte.js';
@@ -44,6 +44,7 @@
 		open = $bindable(false),
 		index,
 		links,
+		events = [],
 		error,
 		locale,
 		onretry,
@@ -60,6 +61,8 @@
 		index: CurrencyIndex;
 		/** The lineage, once the history has loaded. */
 		links?: readonly LineageLink[];
+		/** Pegs, devaluations and floats, marked on their currency's line. */
+		events?: readonly CurrencyEvent[];
 		error?: string;
 		locale?: string;
 		onretry: () => void;
@@ -372,11 +375,12 @@
 		);
 		if (!target) return;
 		target.focus({ preventScroll: true });
-		// A ring for a moment, to show where it went.
-		target.classList.remove('arrived');
-		void target.offsetWidth;
-		target.classList.add('arrived');
-		setTimeout(() => target.classList.remove('arrived'), 1500);
+		// A ring for a moment, to show where it went: round the point, not the label it is joined to.
+		const ring = target.querySelector<HTMLElement>('.mark') ?? target;
+		ring.classList.remove('arrived');
+		void ring.offsetWidth;
+		ring.classList.add('arrived');
+		setTimeout(() => ring.classList.remove('arrived'), 1500);
 	}
 	/** Scrolls smoothly, and waits until it is there and what is there is drawn. */
 	function scrollTo(left: number, top: number) {
@@ -860,6 +864,43 @@
 	);
 	const shownJumps = $derived(jumps.filter((j) => within(j.y)));
 
+	/** A date as a year with its fraction: a level's, or an event's between two levels. */
+	const yearOf = (year: number, date: string) => {
+		const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(date);
+		return m ? year + (Number(m[1]) - 1) / 12 + (Number(m[2]) - 1) / 365 : year;
+	};
+	/** Where a year falls on the axis: between the two levels around it, in proportion. */
+	const yOfYear = (year: number) => {
+		const ls = levels;
+		if (!ls.length) return 0;
+		const at = ls.map((l) => yearOf(timeline.rows[l.first]!.event.year, l.date));
+		let i = at.findLastIndex((a) => a <= year);
+		if (i < 0) return ls[0]!.y;
+		if (i === ls.length - 1) return Math.min(height - stub, ls[i]!.y + (year - at[i]!) * perYear);
+		const span = at[i + 1]! - at[i]!;
+		return ls[i]!.y + (span ? (year - at[i]!) / span : 0) * (ls[i + 1]!.y - ls[i]!.y);
+	};
+	const KIND: Record<CurrencyEvent['kind'], string> = {
+		peg: 'pegged',
+		devaluation: 'devalued',
+		revaluation: 'revalued',
+		float: 'floated',
+		floor: 'given a floor',
+		inconvertible: 'made inconvertible'
+	};
+	/** A peg, devaluation or float: a notch across its currency's line, at its date. */
+	const marks = $derived(
+		events.flatMap((e) => {
+			const s = timeline.segments.find((s) => s.currency === e.currency);
+			if (!s) return [];
+			const at = yOfYear(yearOf(Number(e.date.slice(0, 4)), e.date));
+			if (at < y(s.start) || at > (s.present ? height : y(s.end))) return [];
+			const text = `${code(e.currency)} ${KIND[e.kind]}, ${dateOf(e.date)}`;
+			return [{ e, x: x(s.lane), y: at, text }];
+		})
+	);
+	const shownMarks = $derived(marks.filter((m) => within(m.y)));
+
 	// ── Hover and the flyout ───────────────────────────────────────────────────
 	/** Room for two cards side by side; less, and a handover's point is cut in two. */
 	let pairs = $state(true);
@@ -880,12 +921,23 @@
 	}
 
 	let pop = $state<HTMLElement>();
-	let picked = $state<{ rows: LineageRow[]; ids: CurrencyId[]; anchor: HTMLElement }>();
+	let picked = $state<{
+		rows: LineageRow[];
+		ids: CurrencyId[];
+		anchor: HTMLElement;
+		/** A mark's event, shown in place of the rows'. */
+		event?: CurrencyEvent;
+	}>();
 	const cards = $derived(
 		(picked?.ids ?? []).map((id) => index.entry(id)).filter((c) => c !== undefined)
 	);
-	async function pick(rows: LineageRow[], ids: CurrencyId[], anchor: HTMLElement) {
-		picked = { rows, ids, anchor };
+	async function pick(
+		rows: LineageRow[],
+		ids: CurrencyId[],
+		anchor: HTMLElement,
+		event?: CurrencyEvent
+	) {
+		picked = { rows, ids, anchor, event };
 		if (!pop) return;
 		if (!pop.matches(':popover-open')) pop.showPopover();
 		await tick();
@@ -1262,6 +1314,20 @@
 									{/if}
 								{/each}
 							</div>
+							{#each shownMarks as m (`${m.e.currency} ${m.e.date}`)}
+								<button
+									type="button"
+									class="notch"
+									style:left="{m.x}px"
+									style:top="{m.y}px"
+									aria-label="{m.text}: show what happened"
+									onpointerenter={() => (tip = { text: m.text, x: m.x, y: m.y })}
+									onpointerleave={() => (tip = undefined)}
+									onfocus={() => (tip = { text: m.text, x: m.x, y: m.y })}
+									onblur={() => (tip = undefined)}
+									onclick={(ev) => pick([], [m.e.currency], ev.currentTarget, m.e)}
+								></button>
+							{/each}
 							{#each shownJumps as j (`${j.s.currency} ${j.down}`)}
 								<button
 									type="button"
@@ -1335,7 +1401,7 @@
 	>
 		{#if picked}
 			<div class="pop-head">
-				<p class="when">{dateOf(picked.rows[0]!.event.date)}</p>
+				<p class="when">{dateOf(picked.event?.date ?? picked.rows[0]!.event.date)}</p>
 				<button type="button" class="close-sheet" aria-label="Close" onclick={closeCard}>
 					<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
 				</button>
@@ -1348,6 +1414,29 @@
 				}}
 				role="presentation"
 			>
+				{#if picked.event}
+					{@const e = picked.event}
+					<p class="what">{e.text}</p>
+					<div class="link">
+						{#if e.rate !== undefined && e.against}
+							<p>
+								<strong>{ratioText(e.rate, code(e.currency), code(e.against), num, e.tier)}</strong>
+							</p>
+						{/if}
+						<p class="rating">
+							<TierBadge tier={e.tier} plain />
+							{TIER_INFO[e.tier].description}
+						</p>
+						<p class="source">
+							Source:
+							{#if e.url}
+								<!-- eslint-disable svelte/no-navigation-without-resolve -->
+								<a href={e.url} target="_blank" rel="noopener">{e.citation}</a>
+								<!-- eslint-enable svelte/no-navigation-without-resolve -->
+							{:else}{e.citation}{/if}
+						</p>
+					</div>
+				{/if}
 				{#each picked.rows as row, k (k)}
 					{@const e = row.event}
 					<p class="what">
@@ -1835,6 +1924,36 @@
 	.dot:focus-visible {
 		outline: 2px solid var(--focus);
 		outline-offset: 2px;
+	}
+	/* A peg, devaluation or float: a short bar across the line, in the text's colour. */
+	.notch {
+		position: absolute;
+		z-index: 1;
+		width: 1.4rem;
+		height: 0.9rem;
+		margin: -0.45rem 0 0 -0.7rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		pointer-events: auto;
+	}
+	.notch::before {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 0.8rem;
+		height: 3px;
+		border-radius: 1.5px;
+		background: var(--text);
+		box-shadow: 0 0 0 1.5px var(--surface);
+		transform: translate(-50%, -50%);
+		transition: transform 0.08s ease-out;
+	}
+	.notch:hover::before,
+	.notch:focus-visible::before {
+		transform: translate(-50%, -50%) scale(1.35);
 	}
 	.tip {
 		/* To the right of the dot: the lanes start at the left edge, where it would be cut off. */

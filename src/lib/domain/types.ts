@@ -487,6 +487,8 @@ export interface History {
 	cpi: Record<EconomyId, AnnualSeries>;
 	/** Plain-language descriptions of data adjustments, referenced by series segments. */
 	notes?: string[];
+	/** Pegs, devaluations and floats: changes in a currency's value that made no new currency. */
+	events?: CurrencyEvent[];
 	/** Periods of high inflation, for which a month can be chosen where there is monthly data. */
 	episodes?: InflationEpisode[];
 	/**
@@ -500,6 +502,23 @@ export interface History {
 	 * that follow exchange rates (R-054). "By weight of metal" keeps the metal.
 	 */
 	market?: Record<CurrencyId, AnnualSeries>;
+}
+
+/** A change in how a currency was valued that made no new currency (History.events). */
+export interface CurrencyEvent {
+	currency: CurrencyId;
+	/** YYYY-MM-DD, or YYYY when the source gives only the year. */
+	date: string;
+	kind: 'peg' | 'devaluation' | 'revaluation' | 'float' | 'floor' | 'inconvertible';
+	/** The rate set: units of `currency` per 1 `against` (sterling in 1949: 1 / 2.80 per USD). */
+	rate?: number;
+	against?: CurrencyId;
+	/** What happened, in a sentence. */
+	text: string;
+	tier: Tier;
+	source: SourceId;
+	citation: string;
+	url?: string;
 }
 
 /** One place standing in for an economy's prices over some years (History.places). */

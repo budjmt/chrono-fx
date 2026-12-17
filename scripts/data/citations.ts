@@ -34,6 +34,7 @@ import {
 import { DINAR_DIRHAM_CITES } from './sources/mmie.js';
 import { ANCIENT_CITES } from './sources/ancient.js';
 import { ANCIENT_LINK_QUOTES, LINEAGE_CITES } from './lineage.js';
+import { EVENT_CITES } from './currency-events.js';
 import { BULLION_CITES, MINT_SILVER_CITES } from './sources/bullion.js';
 import { SILVER_CITES } from './sources/us-mint.js';
 import { CITED_SUBUNITS } from './subunits.js';
@@ -141,6 +142,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...MINT_SILVER_CITES,
 		...ANCIENT_CITES,
 		...LINEAGE_CITES.map(({ label, cite }) => ({ label: `LINEAGE ${label}`, cite })),
+		...EVENT_CITES,
 		...ANCIENT_LINK_QUOTES.map(([article, quote]) => ({
 			label: `LINEAGE (older money) ${article}`,
 			cite: wiki(article, quote)

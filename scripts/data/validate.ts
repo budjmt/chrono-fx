@@ -226,6 +226,22 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 			}
 		}
 	}
+	// Pegs, devaluations and floats: on a currency in use then, against one that exists.
+	for (const e of history.events ?? []) {
+		const name = `event ${e.currency} ${e.date}`;
+		const c = catalog.currencies.find((c) => c.id === e.currency);
+		const year = Number(e.date.slice(0, 4));
+		if (!c) problems.push(`${name}: no such currency`);
+		else if ((c.validFrom ?? -Infinity) > year || (c.validTo ?? Infinity) < year)
+			problems.push(`${name}: ${e.currency} not in use then`);
+		if (!/^\d{4}(-\d{2}-\d{2})?$/.test(e.date))
+			problems.push(`${name}: date not YYYY or YYYY-MM-DD`);
+		if ((e.rate === undefined) !== (e.against === undefined))
+			problems.push(`${name}: a rate needs what it is against, and the other way round`);
+		if (e.against && !ids.has(e.against)) problems.push(`${name}: no such currency ${e.against}`);
+		if (e.rate !== undefined && !(e.rate > 0)) problems.push(`${name}: rate not positive`);
+		if (!sourceIds.has(e.source)) problems.push(`${name}: source ${e.source} not listed`);
+	}
 	const next = new Map<string, (typeof history.lineage)[number][]>();
 	const pairs = new Set<string>();
 	for (const l of history.lineage) {
