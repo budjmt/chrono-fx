@@ -4283,6 +4283,11 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	// The Pisan lira from Pisa's mint, “opened first in Pisa in 1155” (Locatelli, The Florin, p. 57),
 	// not from Malanima's series (1252), by the user's decision (2026-12-16). B.
 	'X-ITP': { validFrom: 1155 },
+	// The Milanese lira from the Frankish conquest of the Lombards: Charlemagne's system of 20 soldi and
+	// 240 denari, “che la conquista sui Longobardi introdusse dalla Francia in Italia … se nacque dopo il
+	// 773” (Mulazzani 1888, p. 56), not Malanima's series (1252), by the user's decision (2026-12-16).
+	// C: “after 773”, so 774.
+	'X-ITM': { validFrom: 774 },
 	// The Vienna mint: “Die Geschichte der Münze Österreich geht bis in das Jahr 1194 zurück”
 	// (de.wikipedia, “Münze Österreich”). C.
 	'X-ATP': { validFrom: 1194 },

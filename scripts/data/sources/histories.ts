@@ -6638,6 +6638,13 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-ITM',
 		excerpts: [
+			it(
+				doc('itwikisource-mulazzani-1888', [
+					'Il valore nominale delle nostre monete ha origine da Carlo Magno',
+					'divise dissi, in 20 parti eguali chiamate soldi, ed ognuno di questi soldi in altre 12, che furono chiamate denari, dei quali in conseguenza ve ne volevano 240 a formare la lira.',
+					'Un tale sistema monetario nominale, che la conquista sui Longobardi introdusse dalla Francia in Italia, e lo fece immediatamente a noi comune, se nacque dopo il 773, durò dalla fine del secolo VIII ai primi anni del XIX'
+				])
+			),
 			en(
 				doc(
 					'enwiki-milanese-lira',

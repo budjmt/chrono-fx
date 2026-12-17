@@ -1330,6 +1330,14 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20260913200044id_/https://en.wikipedia.org/wiki/Catalan_peseta',
 		html: true
 	},
+	// R-079: when the lira came to Milan. Public domain (1888).
+	'itwikisource-mulazzani-1888': {
+		citation:
+			'Mulazzani, G. (1888). Studii economici sulle monete di Milano (Wikisource, Internet Archive copy, 2026-07-22), p. 56',
+		url: 'https://it.wikisource.org/wiki/Studii_economici_sulle_monete_di_Milano',
+		text: 'https://web.archive.org/web/20260722084022id_/https://it.wikisource.org/wiki/Studii_economici_sulle_monete_di_Milano',
+		html: true
+	},
 	// R-079: first uses of silver, gold, wheat, barley and wages, for the pages without years.
 	'enwiki-wheat': {
 		citation: 'Wikipedia, “Wheat” (Internet Archive copy, 2026-12-02)',
