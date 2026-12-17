@@ -6,6 +6,11 @@ test.beforeEach(async ({ page }) => stubLiveRates(page));
 async function details(page: Page, code: string, name: RegExp) {
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	return showDetails(page, code, name);
+}
+
+/** A currency's details, from the page as it is. */
+async function showDetails(page: Page, code: string, name: RegExp) {
 	await page.getByRole('button', { name: 'Browse currencies' }).click();
 	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
 	await dialog.getByRole('searchbox').fill(code);
@@ -170,31 +175,47 @@ test('fractions are drawn as fractions, a run-together mixed number apart', asyn
 });
 
 test('no line of the details starts with a comma or a full stop', async ({ page }) => {
-	for (const width of [360, 412, 768]) {
-		await page.setViewportSize({ width, height: 900 });
-		const dialog = await details(page, 'BRL', /^Details of Brazilian Real/);
+	// The real, and three of the longest details: two medieval histories and a new currency's.
+	const currencies = [
+		['Brazilian Real', /^Details of Brazilian Real/],
+		['Catalan lliura', /^Details of Catalan lliura/],
+		['Pisan lira', /^Details of Pisan lira/],
+		['Zimbabwean Gold', /^Details of Zimbabwean Gold/]
+	] as const;
+	// Loaded once: the details follow the width by CSS alone, so a resize is enough.
+	await page.setViewportSize({ width: 360, height: 900 });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	for (const [search, name] of currencies) {
+		const dialog = await showDetails(page, search, name);
 		await expect(dialog.getByRole('heading', { name: 'Pictures and catalog' })).toBeVisible();
-		const leading = await page.evaluate(() => {
-			const root = document.querySelector('dialog[open]')!;
-			const out: string[] = [];
-			const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-			for (let n: Node | null; (n = walker.nextNode());) {
-				const t = n as Text;
-				if (!/^[,.;:]/.test(t.data) || !t.parentElement?.checkVisibility()) continue;
-				const own = document.createRange();
-				own.setStart(t, 0);
-				own.setEnd(t, 1);
-				const me = own.getClientRects()[0];
-				const before = document.createRange();
-				before.setStart(root, 0);
-				before.setEnd(t, 0);
-				const prev = [...before.getClientRects()].filter((r) => r.width > 0).at(-1);
-				if (me && prev && me.top > prev.top + prev.height / 2 && me.left < prev.left)
-					out.push(t.data.slice(0, 20));
-			}
-			return out;
-		});
-		expect(leading, `at ${width}`).toEqual([]);
+		for (const width of [360, 412, 768]) {
+			await page.setViewportSize({ width, height: 900 });
+			const leading = await page.evaluate(() => {
+				const root = document.querySelector('dialog[open]')!;
+				const out: string[] = [];
+				const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+				for (let n: Node | null; (n = walker.nextNode());) {
+					const t = n as Text;
+					if (!/^[,.;:]/.test(t.data) || !t.parentElement?.checkVisibility()) continue;
+					const own = document.createRange();
+					own.setStart(t, 0);
+					own.setEnd(t, 1);
+					const me = own.getClientRects()[0];
+					const before = document.createRange();
+					before.setStart(root, 0);
+					before.setEnd(t, 0);
+					const prev = [...before.getClientRects()].filter((r) => r.width > 0).at(-1);
+					if (me && prev && me.top > prev.top + prev.height / 2 && me.left < prev.left)
+						out.push(t.data.slice(0, 20));
+				}
+				return out;
+			});
+			expect(leading, `${search} at ${width}`).toEqual([]);
+		}
+		// Closed, for the next.
+		for (let i = 0; i < 3 && (await dialog.isVisible()); i++) await page.keyboard.press('Escape');
+		await expect(dialog).toBeHidden();
 	}
 });
 
