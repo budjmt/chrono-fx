@@ -50,7 +50,12 @@ interface OlderCurrency {
 	 * Its sub-units, and the passage that gives them: in its article, or in `cite` where it has none
 	 * (a book or document, checked in the same way).
 	 */
-	units?: { units: CurrencySubunit[]; quote: string | string[] };
+	units?: {
+		units: CurrencySubunit[];
+		quote: string | string[];
+		/** The passage's own citation, where it is elsewhere in the source (another page). */
+		cite?: Citation;
+	};
 	/** Divided into 20 shillings of 12 pence throughout: the passage that says so (as for `units`). */
 	lsd?: string;
 	successors?: Successor[];
@@ -1228,6 +1233,34 @@ export const OLDER: OlderCurrency[] = [
 			'has been the unit of account in Guyana (formerly British Guiana) since 29 January 1839'
 		),
 		successors: [{ to: 'X-XWD', date: '1949', ratio: 1, article: 'British West Indies dollar' }]
+	},
+	{
+		id: 'X-GYG',
+		name: 'Demerara and Berbice guilder',
+		aliases: ['guilder', 'gulden', 'Demerara', 'Essequibo', 'Berbice', 'British Guiana', 'joe'],
+		issuers: ['GY'],
+		region: 'americas',
+		years: [1796, 1839],
+		economy: 'GY',
+		cite: book('chalmers-1893', 126, [
+			'At the date of the surrender (1796)',
+			'as was the case in all Dutch Colonies, accounts were kept in guilders and stivers'
+		]),
+		units: {
+			units: [u(4, 'bit'), u(20, 'stiver')],
+			quote: 'of 5 stivers each, 4 to a guilder',
+			cite: book('chalmers-1893', 133, 'of 5 stivers each, 4 to a guilder')
+		},
+		successors: [
+			{
+				to: 'X-GYB',
+				date: '1839',
+				ratio: 3,
+				article: 'British Guiana dollar',
+				tier: 'B',
+				note: 'Ordinance No. 3 of 1839 changed the money of account to dollars and cents, “the currency dollar being equal to 3 guilders of the old reckoning” (Chalmers 1893, p. 133).'
+			}
+		]
 	},
 	{
 		id: 'X-INH',
@@ -2594,7 +2627,9 @@ const passage = (o: OlderCurrency, quote: string | string[]): Citation => {
 export const OLDER_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Citation }> =
 	Object.fromEntries(
 		OLDER.flatMap((o) =>
-			o.units ? [[o.id, { units: o.units.units, cite: passage(o, o.units.quote) }]] : []
+			o.units
+				? [[o.id, { units: o.units.units, cite: o.units.cite ?? passage(o, o.units.quote) }]]
+				: []
 		)
 	);
 

@@ -192,6 +192,12 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Demerara guilder against sterling (Chalmers)', () => {
+		near(amount(run(1, 'GBP', 1831, 'X-GYG', 1831)), 15, 1e-3);
+		near(amount(run(1, 'GBP', 1833, 'X-GYG', 1833)), 18, 1e-3);
+		expect(run(1, 'GBP', 1831, 'X-GYG', 1831)).toMatchObject({ tier: 'C' });
+	});
+
 	it('the Madras star pagoda by its gold, 1806–1817', () => {
 		near(amount(run(1, 'X-INH', 1810, 'XAU', 1810, 'cti')) * 31.1034768, 42.048 * 0.06479891, 1e-4);
 		expect(run(1, 'X-INH', 1810, 'XAU', 1810, 'cti')).toMatchObject({ tier: 'B' });

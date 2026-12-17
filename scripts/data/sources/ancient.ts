@@ -9068,6 +9068,88 @@ const STAR_PAGODA: Standard[] = [
 		source: 'chalmers-1893'
 	}
 ];
+/**
+ * The guilder of Demerara, Essequibo and Berbice (R-097, 2026-12-17), in guilders to the pound
+ * sterling from the exchanges Chalmers gives, chapter IX (fractions read from the page images).
+ */
+const guilder = (
+	years: [Year, Year],
+	value: number,
+	tier: Tier,
+	how: string,
+	cite: Citation,
+	range?: [number, number]
+): AncientAnchor => ({
+	year: (years[0] + years[1]) / 2,
+	span: (years[1] - years[0]) / 2,
+	value,
+	...(range ? { low: range[0], high: range[1] } : {}),
+	tier,
+	source: 'chalmers-1893',
+	note: `${years[0] === years[1] ? years[0] : `${years[0]}–${years[1]}`}: ${how}, ${value} guilders to the pound sterling. ${citeText(cite)}`
+});
+const GUIANA_1829 = CHALMERS(133, [
+	'which had not been higher than',
+	'had risen still higher, to 15, in 1831',
+	'the exchange rose to 18 guilders per pound, as against the eighteenth century'
+]);
+const GUIANA_GUILDER: AncientAnchor[] = [
+	guilder(
+		[1796, 1807],
+		12,
+		'D',
+		'the eighteenth-century par of 12, at which the Portuguese joe passed for 22 guilders',
+		GUIANA_1829
+	),
+	guilder(
+		[1808, 1808],
+		15,
+		'D',
+		'the exchange on government bills, “lately … as high as 15 guilders”',
+		CHALMERS(129, 'as the exchange for Government Bills has lately been as high as 15 guilders')
+	),
+	guilder(
+		[1816, 1816],
+		12,
+		'C',
+		'Berbice’s paper guilders, reported in 1816 at par',
+		CHALMERS(126, '12 guilders per £. sterling')
+	),
+	guilder(
+		[1825, 1825],
+		14,
+		'C',
+		'the exchange of several years, whose medium of 14 stivers to the shilling the Proclamation of 8 September 1825 adopted',
+		CHALMERS(131, ['the medium being therefore 14', 'British shilling at 14 stivers'])
+	),
+	guilder([1826, 1827], 14.25, 'D', 'not higher than 14¼', GUIANA_1829),
+	guilder([1829, 1829], 14.54, 'C', 'between 14⅓ and 14¾ (the midpoint)', GUIANA_1829, [
+		14 + 1 / 3,
+		14.75
+	]),
+	guilder(
+		[1831, 1831],
+		15,
+		'C',
+		'the exchange in 1831',
+		CHALMERS(132, 'at the current exchange of 15 guilders per pound')
+	),
+	guilder([1833, 1833], 18, 'C', 'the exchange two years after 1831', GUIANA_1829),
+	guilder(
+		[1834, 1834],
+		13,
+		'D',
+		'the exchange shortly after 1833, lowered by the compensation paid on the abolition of slavery',
+		CHALMERS(135, 'by 1838 the exchange was up to')
+	),
+	guilder(
+		[1838, 1839],
+		14.5,
+		'C',
+		'the exchange by 1838, and the rate at which the colony’s London stock was valued against its paper in 1839 (£150,077 = 2,176,129 guilders)',
+		CHALMERS(134, 'or FL 2,176,129 at the current rate of exchange')
+	)
+];
 const CAPE_ISSUE = CHALMERS(230, [
 	'It was in 1782, during the war, that Governor Joachim Van Plettenberg issued the first',
 	'a money of account, equal to 8 skillings or 48 stivers'
@@ -11973,6 +12055,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-VIR', hub: 'GBP', reach: 0, anchors: [] },
 	{ id: 'X-ZAR', hub: 'GBP', reach: 0, anchors: CAPE_RIXDOLLAR },
 	{ id: 'X-INH', hub: 'XAU', reach: 0, anchors: anchorsOf(STAR_PAGODA) },
+	{ id: 'X-GYG', hub: 'GBP', reach: 0, anchors: GUIANA_GUILDER },
 	{ id: 'X-LKR', hub: 'GBP', reach: 0, anchors: CEYLON_RIXDOLLAR },
 	// Before its yearly rates, which start in 1803.
 	{ id: 'X-SER', hub: 'GBP', reach: REACH, anchors: [] },

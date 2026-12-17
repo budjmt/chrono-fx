@@ -1401,6 +1401,10 @@ The Madras pagoda (`X-INH`, 42 fanams) from 1661, when, by the Madras Public Rec
 the Fort mint" (Thurston 1890, p. 14; Thurston could find no date for the star type itself), to 7 January 1818, when the
 rupee replaced it at 350 to 100 pagodas (Chalmers p. 338; linked to the Mughal rupee, the catalogue's rupee then). Valued
 1806–1817 by its legal 42.048 grains of fine gold (Chalmers pp. 342–343), B; earlier years have no stated content.
+British Guiana's guilder (`X-GYG`, "Demerara and Berbice guilder", 1796–1839; 4 bits, 20 stivers), from Chalmers ch. IX
+(pp. 126–135): guilders to the pound at the 18th-century par of 12 (D, to 1807), 15 (1808, D), 12 (Berbice, 1816),
+14 (1825), 14¼ (1826–27, D), 14⅓–14¾ (1829), 15 (1831), 18 (1833), 13 (1834, D), 14½ (1838–39), C unless marked;
+fractions read from the page images. Linked to the British Guiana dollar in 1839 at 3 guilders (B).
 Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
 the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German
