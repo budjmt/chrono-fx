@@ -2713,15 +2713,14 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   (Institut de recherches agronomiques de Madagascar, 1959, no. 3, p. 72: "200 kg à 36 frs le kg"); X-THS
   `Tl.`, after the amount (Bangkok Calendar for 1865, p. 31: "For $100 … 150· Tl."); X-AFR `Kabuli Rs.`, after
   the amount (Report of the Bombay Chamber of Commerce for 1905, p. 477: "1,350 Kabuli Rs. cash = 675 British
-  Rs."); and VNN `đ`, after the amount (Từ điển thực vật học, 1982, back cover: "Giá : 10,00đ"; books of 1979
-  and 1983 space it).
+  Rs."); VNN `đ`, after the amount (Từ điển thực vật học, 1982, back cover: "Giá : 10,00đ"; books of 1979
+  and 1983 space it); and AOK `Kz`, from running text in the _Diário de Lisboa_ of 13 December 1984, p. 14:
+  "865 milhões de Kz".
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** NIC `C$`; X-KPA `₩`; X-LAL and X-LRK `₭`;
     X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **In the infobox but not the text:** the later Yugoslav dinars (X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`.
-  - **Found but not yet enough:** AOK `Kz`, which _Angola – Natureza, População, Economia_ (1986), pp. 258–259
-    (archive.org `angolanatureza`), writes only as a unit on table rows ("milhões de Kz"), as does the _Diário
-    de Lisboa_ of 13 December 1984 ("865 milhões de Kz"); X-QDR `QDR`, in K. G. Fenelon's _The United Arab
+  - **Found but not yet enough:** X-QDR `QDR`, in K. G. Fenelon's _The United Arab
     Emirates_ (London, 1973), a lending-library copy whose text is not open; X-KHL
     `Rls`, in English-language IMF and ECAFE reports (1956, 1966), not Cambodian writing; French writing of
     Cambodia (1969) and Laos (1962, 1969) has "riels" and "kip" as words, not signs.
