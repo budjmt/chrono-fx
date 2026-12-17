@@ -1913,7 +1913,7 @@ with the yen's; these prices carry a later yuan back to 1941.
 - **Prices:** Bank of Japan, Statistics Bureau, _Senjichū kin'yū tōkei yōran_ (1947), Table 57, p. 161 (`boj-1947`;
   public domain, National Diet Library, <https://dl.ndl.go.jp/pid/1454605>, frame 85). Rangoon's price index,
   quarterly from March 1943 to June 1945 and for August 1945. No base is printed; every city has 100 in December
-  1941, so December 1941 = 100. The kind of index isn't stated. Read from the page image; Rangoon's column is clear.
+  1941, so December 1941 = 100. The kind of index isn't stated. Read from the page image; Rangoon's column is clear, and Huff (2020, Table 3.4, p. 99) gives Burma's prices at the end of the occupation as 1,856.5 times those at its start, Rangoon's last figure over the base.
   Months between printed ones are filled log-linearly (derived), and 1942, which isn't printed, is filled between
   December 1941 and March 1943 (705). Each year is the mean of its months: C for 1943–1944, D for 1942 and 1945
   (January–August, sixfold from June to August).

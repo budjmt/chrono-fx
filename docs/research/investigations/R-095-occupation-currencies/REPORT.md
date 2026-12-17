@@ -76,5 +76,11 @@ _Nihon kin'yū-shi shiryō_, p. 385. Transcription of three columns:
   December 1944 – March 1945, about 120–146% in June–August 1945. Enough for Burma's occupation rupee.
 - **Batavia and Medan:** the old type's 3 and 8 can't be told apart in several figures (Batavia's August 1945 is
   3,197 or 8,197). Not usable without a second copy or source.
+- **Huff's Table 3.4 (p. 99), a check:** the ratio of prices at the end of the occupation to its beginning is
+  1,856.5 for Burma, which is Rangoon's August 1945 over December 1941 (185,648 / 100), and confirms the base; and
+  32.0 for Indonesia (Jakarta, from the same Bank's later volume), which settles Batavia's August 1945 as 3,197, not
+  8,197. The other doubtful digits stay doubtful: Huff gives monthly rates of rise (7.9% on average, 7.6% in the last
+  year, 37.2% in the last two months) that no reading of the quarterly figures reproduces exactly, since his
+  figures are monthly.
 - **Not transcribed:** Singapore (the wholesale index Huff says runs well above the British cost of living), Kuching
   and Manila, which the app already covers from other sources.
