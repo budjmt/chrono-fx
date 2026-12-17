@@ -1522,6 +1522,18 @@ sterling's, the franc's and the Deutsche Mark's.
     devaluations' months, April and August 1977, not their days), and events after 1980 from official sources
     (the IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_). Meanwhile 16 later events come
     from Wikipedia, tier B, and 18 more after them (2026-12-17; m0-data-sources.md lists them).
+  - 1980–1999: the IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_, 1981–1999
+    (downloaded by the user, 2026-12-17; `imf-areaer-1981` … `imf-areaer-1999` in cite.ts), added 128 events at
+    tier A from the dated "Changes during" entries of each country's chapter. Six re-date Wikipedia events to the
+    day: the Australian dollar's float (12 December 1983, not the announcement of the 9th), the pula's basket peg
+    (3 June 1980), the lev's currency board (1 July 1997), the markka's ECU peg and devaluation (7 June and
+    15 November 1991) and the Omani rial's devaluation (25 January 1986). Left out: the many small moves of
+    basket pegs and crawls (Hungary, Madagascar, Ecuador, Yemen and others devalued by 1–5% several times a
+    year), changes of a basket's weights, unifications of multiple rates with no peg or float, and new currencies
+    (the lineage's). The real's float is dated 18 January 1999 there, against the usual 15 January, so it is not
+    used. The 1992–93 ERM crisis is now dated for the lira, peseta and escudo. The ERM's wider bands of 2 August 1993 are
+    not a kind of event here. Still open: the Irish pound's devaluation of 30 January 1993, which the 1994 report
+    leaves out (Ireland's chapter, p. 248, lists only the wider band).
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
     source read here says currency by currency. The IMF's report for 1950 (Appendix I, pp. 88–89) gives only the
     date each was announced, the same days as now.

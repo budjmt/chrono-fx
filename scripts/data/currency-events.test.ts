@@ -74,7 +74,6 @@ describe('currency events (R-100)', () => {
 			tier: 'B',
 			against: 'USD'
 		});
-		expect(find('AUD', '1983-12-09')).toMatchObject({ kind: 'float', source: 'wikipedia' });
 		expect(find('SKK', '2005-11-28')).toMatchObject({ kind: 'peg', rate: 38.455, against: 'EUR' });
 		expect(find('JOD', '1995-10-23')).toMatchObject({ kind: 'peg', rate: 0.709, against: 'USD' });
 		expect(find('ISK', '2008-10-08')).toMatchObject({ kind: 'float' });
@@ -106,6 +105,22 @@ describe('currency events (R-100)', () => {
 		expect(find('USD', '1973-10-18')).toMatchObject({ kind: 'devaluation', tier: 'A' });
 		expect(find('DEM', '1973-06-29')).toMatchObject({ kind: 'revaluation' });
 		expect(find('DKK', '1979-11-30')).toMatchObject({ kind: 'devaluation', source: 'event-imf' });
+	});
+
+	it('takes the devaluations, pegs and floats of 1980–1999 from the IMF’s exchange-arrangements reports', () => {
+		expect(find('TTD', '1985-12-18')).toMatchObject({
+			kind: 'devaluation',
+			rate: 3.6,
+			against: 'USD',
+			tier: 'A',
+			source: 'event-imf'
+		});
+		expect(find('SEK', '1992-11-19')).toMatchObject({ kind: 'float', tier: 'A' });
+		// Dated to the day, in place of Wikipedia's year or announcement.
+		expect(find('FIM', '1991-06-07')).toMatchObject({ kind: 'peg', tier: 'A' });
+		expect(find('FIM', '1991')).toBeUndefined();
+		expect(find('AUD', '1983-12-12')).toMatchObject({ kind: 'float', source: 'event-imf' });
+		expect(find('AUD', '1983-12-09')).toBeUndefined();
 	});
 
 	it('dates the returns to gold of the 1920s from the League’s 1929 year-book', () => {

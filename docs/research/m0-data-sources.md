@@ -2189,6 +2189,13 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   the footnotes to the exchange-rate charts (1971 pp. 136–137) give 20 more events, tier A, from the franc's
   devaluation of August 1969 to the floats of the mark and the guilder from 10 May 1971; three Fed-dated events
   (the franc and the mark in 1969, Canada in 1970) now cite the IMF.
+- **Exchange arrangements, 1980–1999 (2026-12-17, R-100):** 128 events, tier A, from the IMF's _Annual Report on
+  Exchange Arrangements and Exchange Restrictions_, 1981–1999, read from copies in the user's cache. Each
+  country's chapter lists the year's changes by day; an extraction of the entries naming a devaluation, peg, float,
+  basket, currency board or unification gave 537 candidates, from which the clear changes of regime and
+  devaluations of about 10% or more were taken, with the rate where one rate to the US dollar (or the French franc,
+  pound or Deutsche Mark) is stated. Each quote is the entry's opening, checked on its page. Six replace
+  Wikipedia's dates (AUD 1983, BWP 1980, BGL 1997, FIM 1991 twice, OMR 1986).
 - **More pegs and floats from Wikipedia (2026-12-17, R-100):** 18 events, tier B. Entries to ERM II ("European
   Exchange Rate Mechanism"): the litas and tolar on 28 June 2004; the Cypriot pound, lats and Maltese lira on 2 May
   2005; the lev and kuna on 10 July 2020. From each currency's article: Argentina's fixed rate of 14 August 2023

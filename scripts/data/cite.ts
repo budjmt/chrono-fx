@@ -2016,6 +2016,120 @@ export const BOOKS = {
 		file: '.cache/sources/ar1980.pdf',
 		offset: 15
 	},
+	'imf-areaer-1981': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1981',
+		url: 'https://www.elibrary.imf.org/display/book/9781475546897/9781475546897.xml',
+		file: '.cache/sources/areaer1981.pdf',
+		offset: 9
+	},
+	'imf-areaer-1982': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1982',
+		url: 'https://www.elibrary.imf.org/display/book/9781475550054/9781475550054.xml',
+		file: '.cache/sources/areaer1982.pdf',
+		offset: 9
+	},
+	'imf-areaer-1983': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1983',
+		url: 'https://www.elibrary.imf.org/display/book/9781475550146/9781475550146.xml',
+		file: '.cache/sources/areaer1983.pdf',
+		offset: 11
+	},
+	'imf-areaer-1984': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1984',
+		url: 'https://www.elibrary.imf.org/display/book/9781475550191/9781475550191.xml',
+		file: '.cache/sources/areaer1984.pdf',
+		offset: 11
+	},
+	'imf-areaer-1985': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1985',
+		url: 'https://www.elibrary.imf.org/display/book/9781616352011/9781616352011.xml',
+		file: '.cache/sources/areaer1985.pdf',
+		offset: 11
+	},
+	'imf-areaer-1986': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1986',
+		url: 'https://www.elibrary.imf.org/display/book/9781616352004/9781616352004.xml',
+		file: '.cache/sources/areaer1986.pdf',
+		offset: 11
+	},
+	'imf-areaer-1987': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1987',
+		url: 'https://www.elibrary.imf.org/display/book/9780939934973/9780939934973.xml',
+		file: '.cache/sources/areaer1987.pdf',
+		offset: 11
+	},
+	'imf-areaer-1988': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1988',
+		url: 'https://www.elibrary.imf.org/display/book/9781451942262/9781451942262.xml',
+		file: '.cache/sources/areaer1988.pdf',
+		offset: 13
+	},
+	'imf-areaer-1989': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1989',
+		url: 'https://www.elibrary.imf.org/display/book/9781451942323/9781451942323.xml',
+		file: '.cache/sources/areaer1989.pdf',
+		offset: 9
+	},
+	'imf-areaer-1990': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1990',
+		url: 'https://www.elibrary.imf.org/display/book/9781451942392/9781451942392.xml',
+		file: '.cache/sources/areaer1990.pdf',
+		offset: 9
+	},
+	'imf-areaer-1991': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1991',
+		url: 'https://www.elibrary.imf.org/display/book/9781451942446/9781451942446.xml',
+		file: '.cache/sources/areaer1991.pdf',
+		offset: 9
+	},
+	'imf-areaer-1992': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1992',
+		url: 'https://www.elibrary.imf.org/display/book/9781451942491/9781451942491.xml',
+		file: '.cache/sources/areaer1992.pdf',
+		offset: 9
+	},
+	'imf-areaer-1993': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1993',
+		url: 'https://www.elibrary.imf.org/display/book/9781451942545/9781451942545.xml',
+		file: '.cache/sources/areaer1993.pdf',
+		offset: 9
+	},
+	'imf-areaer-1994': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1994',
+		url: 'https://www.elibrary.imf.org/display/book/9781451942606/9781451942606.xml',
+		file: '.cache/sources/areaer1994.pdf',
+		offset: 9
+	},
+	'imf-areaer-1995': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1995',
+		url: 'https://www.elibrary.imf.org/display/book/9781451942651/9781451942651.xml',
+		file: '.cache/sources/areaer1995.pdf',
+		offset: 9
+	},
+	'imf-areaer-1996': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1996',
+		url: 'https://www.elibrary.imf.org/display/book/9781451942712/9781451942712.xml',
+		file: '.cache/sources/areaer1996.pdf',
+		offset: 11
+	},
+	'imf-areaer-1997': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1997',
+		url: 'https://www.elibrary.imf.org/display/book/9781557756664/9781557756664.xml',
+		file: '.cache/sources/areaer1997.pdf',
+		offset: 13
+	},
+	'imf-areaer-1998': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1998',
+		url: 'https://www.elibrary.imf.org/display/book/9781557757449/9781557757449.xml',
+		file: '.cache/sources/areaer1998.pdf',
+		offset: 13
+	},
+	'imf-areaer-1999': {
+		citation: 'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1999',
+		url: 'https://www.elibrary.imf.org/display/book/9781451942804/9781451942804.xml',
+		file: '.cache/sources/areaer1999.pdf',
+		offset: 13
+	},
 	// R-100: the IMF's press releases Nos. 91–106 of September 18–23, 1949 (the devaluations after
 	// sterling's), in the William McChesney Martin Jr. papers on FRASER. Unnumbered: PDF pages.
 	'imf-pr-1949-09': {

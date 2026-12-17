@@ -5352,5 +5352,2220 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 		event: { currency: 'ITL', date: '1927-12-21', tier: 'B' },
 		cites: [b('lon-yearbook-1929', 236, 'Italy : parity in force since December 21st, 1927.')],
 		replaces: 'ITL 1927 peg'
+	},
+	// The IMF's Annual Report on Exchange Arrangements and Exchange Restrictions, 1981–1999: each
+	// country's "Changes during" the year before the volume. Only clear changes of regime and devaluations of
+	// about 10% or more; the many small moves of a basket peg or crawl are left out.
+	{
+		record: 'AREAER98-CZK-1997-05-27',
+		event: {
+			currency: 'CZK',
+			date: '1997-05-27',
+			kind: 'float',
+			tier: 'A',
+			text: 'Band given up for a managed float.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1998',
+				278,
+				'The foreign exchange rate band was cancelled and a new exchange arrangement was introduced based on a managed floating system'
+			)
+		]
+	},
+	{
+		record: 'AREAER92-AON-1991-03-15',
+		event: {
+			currency: 'AON',
+			date: '1991-03-15',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 59.24,
+			against: 'USD',
+			text: 'Official rate devalued from 29.92 to 59.24 new kwanzas to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				16,
+				'The official exchange rate was devalued from NKz 29.92 per US$1 to NKz 59.24 per US$1.'
+			)
+		]
+	},
+	{
+		record: 'AREAER92-AON-1991-11-18',
+		event: {
+			currency: 'AON',
+			date: '1991-11-18',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 90,
+			against: 'USD',
+			text: 'Official rate devalued from 59.24 to 90 new kwanzas to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				16,
+				'The official exchange rate was devalued from NKz 59.24 per US$1 to NKz 90 per US$1 and was applied to official transactions'
+			)
+		]
+	},
+	{
+		record: 'AREAER92-AON-1991-12-28',
+		event: {
+			currency: 'AON',
+			date: '1991-12-28',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 180,
+			against: 'USD',
+			text: 'Official rate devalued to 180 new kwanzas to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				16,
+				'The official exchange rate was devalued to NKz 180 per US$1, and the surcharge of NKz 90 per US$1 was eliminated'
+			)
+		]
+	},
+	{
+		record: 'AREAER99-AOR-1998-12-31',
+		event: {
+			currency: 'AOR',
+			date: '1998-12-31',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 700000,
+			against: 'USD',
+			text: 'Official rate devalued to 700,000 readjusted kwanzas to the US dollar.'
+		},
+		cites: [
+			b('imf-areaer-1999', 27, 'The official exchange rate was devalued to KZR 700,000 per $1')
+		]
+	},
+	{
+		record: 'AREAER90-ARA-1989-12-20',
+		event: {
+			currency: 'ARA',
+			date: '1989-12-20',
+			kind: 'float',
+			tier: 'A',
+			text: 'Exchange market unified under a free float.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1990',
+				17,
+				'The foreign exchange market was unified under a freely floating system'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-ARL-1982-05-05',
+		event: {
+			currency: 'ARL',
+			date: '1982-05-05',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 14.6% against the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				68,
+				'The exchange rate for the peso was changed from $a 11,950 (buying) and $a 12,000 (selling) to $a 14,000 (buying) and $a 14,050 (selling), representing a devaluation of 14.6'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-AUD-1983-03-08',
+		event: {
+			currency: 'AUD',
+			date: '1983-03-08',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 10% against its trade-weighted basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				70,
+				'The Australian dollar was devalued by 10 percent against its peg level on a trade-weighted basket of currencies, resulting in a middle'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-AUD-1983-12-12',
+		event: {
+			currency: 'AUD',
+			date: '1983-12-12',
+			kind: 'float',
+			tier: 'A',
+			text: 'Left to float from 12 December 1983; the basket rate was no longer announced.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				70,
+				'It was announced that the practice of announcing an exchange rate based on a trade-weighted basket of currencies was being discontinued, and that from December 12, 1983'
+			)
+		],
+		replaces: 'AUD 1983-12-09 float'
+	},
+	{
+		record: 'AREAER98-BGL-1997-07-01',
+		event: {
+			currency: 'BGL',
+			date: '1997-07-01',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to the Deutsche Mark under a currency board.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1998',
+				152,
+				'The Bulgarian lev was pegged to the deutsche mark in the context of a currency board arrangement.'
+			)
+		],
+		replaces: 'BGL 1997 peg'
+	},
+	{
+		record: 'AREAER84-BIF-1983-11-23',
+		event: {
+			currency: 'BIF',
+			date: '1983-11-23',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to the SDR at 122.70 francs, in place of the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				118,
+				'The Burundi franc, which had been pegged to the U.S. dollar at FBu 90 = US$1 since May 1976, was pegged to the SDR at a rate of FBu 122.70'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-BOP-1983-11-21',
+		event: {
+			currency: 'BOP',
+			date: '1983-11-21',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 60.8%, from 200 to 510.2 pesos to the US dollar (selling).'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				102,
+				'The exchange rate of the Bolivian peso was changed from $b 196.0 (buying) and $b 200.0 (selling) per US$1 to $b 500.0 (buying) and $b 510.2 (selling) per US$1, representing a devaluation of 60.8'
+			)
+		]
+	},
+	{
+		record: 'AREAER85-BOP-1984-04-13',
+		event: {
+			currency: 'BOP',
+			date: '1984-04-13',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 75%, from 510.2 to 2,039 pesos to the US dollar (selling).'
+		},
+		cites: [
+			b(
+				'imf-areaer-1985',
+				105,
+				'The exchange rate of the Bolivian peso was changed from $b 500 (buying) and $b 510.2 (selling) per US$1 to $b 2,000 (buying) and $b 2,039 (selling) per US$1, representing a devaluation of 75'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-BOP-1985-02-11',
+		event: {
+			currency: 'BOP',
+			date: '1985-02-11',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 45000,
+			against: 'USD',
+			text: 'Devalued by 80.95%, from 8,571 to 45,000 pesos to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				131,
+				'The official exchange rate of the Bolivian peso was adjusted from $b 8,571 = US$1 to $b 45,000 = US$1 (buying rates), representing a devaluation of 80.95'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-BOP-1985-05-16',
+		event: {
+			currency: 'BOP',
+			date: '1985-05-16',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 67000,
+			against: 'USD',
+			text: 'Devalued by 32.83%, from 45,000 to 67,000 pesos to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				131,
+				'The official exchange rate of the Bolivian peso was adjusted from $b 45,000 per U.S. dollar to $b 67,000 (buying rates), representing a devaluation of 32.83'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-BOP-1985-08-29',
+		event: {
+			currency: 'BOP',
+			date: '1985-08-29',
+			kind: 'float',
+			tier: 'A',
+			text: 'Official rate set by an auction market from now on.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				131,
+				'In a major modification of the exchange arrangement, the official exchange rate began to be determined by means of an auction market'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-BRB-1983-02-27',
+		event: {
+			currency: 'BRB',
+			date: '1983-02-27',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 379,
+			against: 'USD',
+			text: 'Devalued by 23%, from 291.95 to 379 cruzeiros to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				110,
+				'The exchange rate of the cruzeiro was adjusted from Cr$291.95 = US$1 to Cr$379.00 = US$1 (representing a devaluation of 23 percent)'
+			)
+		]
+	},
+	{
+		record: 'AREAER81-BWP-1980-06-03',
+		event: {
+			currency: 'BWP',
+			date: '1980-06-03',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to a basket of the SDR and the South African rand in equal amounts, in place of the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1981',
+				79,
+				'The pula was pegged to a basket of currencies consisting of equal amounts for the SDR and the South African rand; this'
+			)
+		],
+		replaces: 'BWP 1980 peg'
+	},
+	{
+		record: 'AREAER86-BWP-1985-01-09',
+		event: {
+			currency: 'BWP',
+			date: '1985-01-09',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 15% against its currency basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				132,
+				'The pula was devalued by 15 percent against the currency basket used for determining its exchange rate, and the weight of the'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-CLP-1982-06-15',
+		event: {
+			currency: 'CLP',
+			date: '1982-06-15',
+			kind: 'peg',
+			tier: 'A',
+			rate: 46,
+			against: 'USD',
+			text: 'Pegged to a currency basket, giving 46 pesos to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				137,
+				'The peso was pegged to a basket -of currencies, yielding a rate of Ch$46 per US$1'
+			)
+		]
+	},
+	{
+		record: 'AREAER85-CLP-1984-09-18',
+		event: {
+			currency: 'CLP',
+			date: '1984-09-18',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 115,
+			against: 'USD',
+			text: 'Devalued by 19.1%, from 93 to 115 pesos to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1985',
+				141,
+				'The exchange rate of the peso was changed from Ch$93 per US$1 to Ch$115 per US$1, representing a devaluation of 19.1 percent.'
+			)
+		]
+	},
+	{
+		record: 'AREAER82-CRC-1981-12-10',
+		event: {
+			currency: 'CRC',
+			date: '1981-12-10',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 20.16,
+			against: 'USD',
+			text: 'Official rate devalued from 8.60 to 20.16 colones to the US dollar (selling).'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				139,
+				'The Legislative Assembly approved a law by which the official exchange rate was devalued from 08.60 per US$1 (selling) to 020.16 per'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-CYP-1992-06-19',
+		event: {
+			currency: 'CYP',
+			date: '1992-06-19',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to the ECU, in place of a trade-weighted basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1993',
+				142,
+				'The peg of the Cyprus pound was changed from a trade-weighted basket to a basket based on the ECU. The central rate'
+			)
+		]
+	},
+	{
+		record: 'AREAER82-DEM-1981-10-05',
+		event: {
+			currency: 'DEM',
+			date: '1981-10-05',
+			kind: 'revaluation',
+			tier: 'A',
+			text: 'Revalued by 5.5% in the European Monetary System.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				188,
+				'The deutsche mark and the Netherlands guilder were revalued by 5.5 per cent, while the French franc and the Italian lira were'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-DEM-1983-03-21',
+		event: {
+			currency: 'DEM',
+			date: '1983-03-21',
+			kind: 'revaluation',
+			tier: 'A',
+			text: 'Revalued by 5.5% in the European Monetary System.'
+		},
+		cites: [b('imf-areaer-1984', 209, 'The deutsche mark was revalued by 5.5 per')]
+	},
+	{
+		record: 'AREAER95-DZD-1994-04-10',
+		event: {
+			currency: 'DZD',
+			date: '1994-04-10',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 36,
+			against: 'USD',
+			text: 'Devalued by 28.1% to 36 dinars to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1995',
+				10,
+				'The exchange rate of the Algerian dinar was devalued by 28.1 percent to DA 36 per US$1'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-ECS-1992-09-03',
+		event: {
+			currency: 'ECS',
+			date: '1992-09-03',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 2000,
+			against: 'USD',
+			text: 'Devalued by 35% and pegged for a time at 2,000 sucres to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1993',
+				157,
+				'The sucre was devalued by 35 percent and pegged temporarily at S/. 2,000 per US$1, and the weekly devaluations were suspended'
+			)
+		]
+	},
+	{
+		record: 'AREAER99-ECS-1999-02-12',
+		event: {
+			currency: 'ECS',
+			date: '1999-02-12',
+			kind: 'float',
+			tier: 'A',
+			text: 'Allowed to float freely; the dual exchange rate was unified.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1999',
+				291,
+				'The sucre was allowed to float freely, and the dual exchange rate system was unified'
+			)
+		]
+	},
+	{
+		record: 'AREAER99-EEK-1999-01-01',
+		event: {
+			currency: 'EEK',
+			date: '1999-01-01',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to the euro.'
+		},
+		cites: [b('imf-areaer-1999', 312, 'The exchange rate of the kroon was pegged to the euro')]
+	},
+	{
+		record: 'AREAER90-ESP-1989-06-19',
+		event: {
+			currency: 'ESP',
+			date: '1989-06-19',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Joined the ERM of the European Monetary System.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1990',
+				450,
+				'Spain joined the exchange rate mechanism of the European Monetary System (EMS)'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-ESP-1992-09-17',
+		event: {
+			currency: 'ESP',
+			date: '1992-09-17',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Central rate in the ERM devalued by 4.8%.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1993',
+				470,
+				'The central rate of the peseta against the central rates of the currencies of the countries participating in the ERM of the EMS was devalued by 4.8'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-ESP-1992-11-22',
+		event: {
+			currency: 'ESP',
+			date: '1992-11-22',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Central rate in the ERM devalued by 6%.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1993',
+				470,
+				'The central rate of the peseta against the central rate of the currencies of the countries participating in the ERM of the EMS was devalued by 6'
+			)
+		]
+	},
+	{
+		record: 'AREAER94-ESP-1993-05-13',
+		event: {
+			currency: 'ESP',
+			date: '1993-05-13',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Central rate in the ERM devalued by 8%.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1994',
+				464,
+				'The central rate of the peseta against the central rates of the currencies of the countries participating in the ERM of the EMS was devalued by 8'
+			)
+		]
+	},
+	{
+		record: 'AREAER92-FIM-1991-06-07',
+		event: {
+			currency: 'FIM',
+			date: '1991-06-07',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to the ECU at 4.87580 markkas.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				167,
+				'The Finnish markka was pegged to the ECU at Fmk 4.87580 per ECU 1.'
+			)
+		],
+		replaces: 'FIM 1991 peg'
+	},
+	{
+		record: 'AREAER92-FIM-1991-11-15',
+		event: {
+			currency: 'FIM',
+			date: '1991-11-15',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 12.3% after a day’s float, and pegged at 5.55841 markkas to the ECU.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				167,
+				'The markka was devalued by 12.3 percent following a temporary float on the previous day, and pegged at Fmk 5.55841 per ECU'
+			)
+		],
+		replaces: 'FIM 1991 devaluation'
+	},
+	{
+		record: 'AREAER82-FRF-1981-10-05',
+		event: {
+			currency: 'FRF',
+			date: '1981-10-05',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 3% in the European Monetary System.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				188,
+				'The deutsche mark and the Netherlands guilder were revalued by 5.5 per cent, while the French franc and the Italian lira were devalued by 3'
+			)
+		]
+	},
+	{
+		record: 'AREAER87-FRF-1986-04-07',
+		event: {
+			currency: 'FRF',
+			date: '1986-04-07',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Central rate in the European Monetary System lowered from 6.86402 to 6.9628 francs to the ECU.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1987',
+				220,
+				'The central rate of the French franc in the EMS was changed from ECU 1 = F 6.86402 to ECU 1 = F 6.9628'
+			)
+		]
+	},
+	{
+		record: 'AREAER85-GMD-1984-02-25',
+		event: {
+			currency: 'GMD',
+			date: '1984-02-25',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 5,
+			against: 'GBP',
+			text: 'Devalued by 25%, from 4 to 5 dalasis to the pound sterling.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1985',
+				217,
+				'The exchange rate of the dalasi was changed from D 4 = £ stg. 1 to D 5 = £ stg. 1, representing a devaluation of 25'
+			)
+		]
+	},
+	{
+		record: 'AREAER87-GMD-1986-01-20',
+		event: {
+			currency: 'GMD',
+			date: '1986-01-20',
+			kind: 'float',
+			tier: 'A',
+			text: 'A freely floating interbank market introduced.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1987',
+				226,
+				'An independently floating interbank exchange market system was introduced, under which the commercial banks are free to transact either among themselves or'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-GRD-1985-10-11',
+		event: {
+			currency: 'GRD',
+			date: '1985-10-11',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 15% against all currencies.'
+		},
+		cites: [
+			b('imf-areaer-1986', 252, 'The drachma was devalued by 15 percent in terms of all currencies')
+		]
+	},
+	{
+		record: 'AREAER88-GWP-1987-05-04',
+		event: {
+			currency: 'GWP',
+			date: '1987-05-04',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 650,
+			against: 'USD',
+			text: 'Devalued by 60%, from 263 to 650 pesos to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1988',
+				237,
+				'The Guinea-Bissau peso was devalued by 60 percent from PG 263 per US$1 to PG 650 per US$1'
+			)
+		]
+	},
+	{
+		record: 'AREAER85-GYD-1984-01-11',
+		event: {
+			currency: 'GYD',
+			date: '1984-01-11',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 3.75,
+			against: 'USD',
+			text: 'Devalued by 20%, from 3.00 to 3.75 dollars to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1985',
+				242,
+				'The exchange rate for the Guyana dollar was changed from G$3.00 = US$1 toG$3.75 = US$1, representing a depreciation of 20 percent'
+			)
+		]
+	},
+	{
+		record: 'AREAER88-GYD-1987-01-19',
+		event: {
+			currency: 'GYD',
+			date: '1987-01-19',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 10,
+			against: 'USD',
+			text: 'Central rate changed from 4.40 to 10.00 dollars to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1988',
+				240,
+				'The central rate for the Guyana dollar was changed from G$4.40 = US$1 to G$10.00 = US$1.'
+			)
+		]
+	},
+	{
+		record: 'AREAER90-GYD-1989-04-01',
+		event: {
+			currency: 'GYD',
+			date: '1989-04-01',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 33,
+			against: 'USD',
+			text: 'Exchange rates unified, and the official rate changed from 10 to 33 dollars to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1990',
+				199,
+				'The exchange rate system was unified, with the abolishments of the bank window rate and the special rates for gold and diamond, and the official rate was changed from G$10.0 = US$1 to G$33.0'
+			)
+		]
+	},
+	{
+		record: 'AREAER96-HUF-1995-03-13',
+		event: {
+			currency: 'HUF',
+			date: '1995-03-13',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 8.3%, then adjusted by a crawl announced in advance.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1996',
+				219,
+				'The exchange rate was devalued by 8.3 percent and from that date, the exchange rate peg has been adjusted in accordance with'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-ILR-1985-07-01',
+		event: {
+			currency: 'ILR',
+			date: '1985-07-01',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 1500,
+			against: 'USD',
+			text: 'Devalued by 15.84%, from 1,262.40 to 1,500 sheqalim to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				307,
+				'The sheqel was devalued from IS 1,262.40 per US$1 to IS 1,500.00 per US$1, representing a devaluation of 15.84 percent.'
+			)
+		]
+	},
+	{
+		record: 'AREAER87-ILS-1986-08-01',
+		event: {
+			currency: 'ILS',
+			date: '1986-08-01',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Linked to a trade-weighted basket of five currencies.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1987',
+				289,
+				'The new sheqel was linked to a trade-weighted basket of five major currencies comprising the U.S. dollar, the deutsche mark, the pound'
+			)
+		]
+	},
+	{
+		record: 'AREAER94-INR-1993-03-01',
+		event: {
+			currency: 'INR',
+			date: '1993-03-01',
+			kind: 'float',
+			tier: 'A',
+			text: 'Exchange rate unified at rates set by the market.'
+		},
+		cites: [b('imf-areaer-1994', 235, 'The exchange rate system was unified')]
+	},
+	{
+		record: 'AREAER81-IRR-1980-05-22',
+		event: {
+			currency: 'IRR',
+			date: '1980-05-22',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to the SDR at 92.300 rials.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1981',
+				220,
+				'The Iranian rial was pegged to the SDR at a rate of Rls 92.300 = SDR 1'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-ISK-1982-01-14',
+		event: {
+			currency: 'ISK',
+			date: '1982-01-14',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 12% on average against foreign currencies.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				245,
+				'The krona was devalued by 12 percent on average against foreign currencies as measured by a trade- and payments-weighted exchange rate index.'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-ISK-1982-08-23',
+		event: {
+			currency: 'ISK',
+			date: '1982-08-23',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 14.3% on average against foreign currencies.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				245,
+				'The krona was devalued by 14.3 percent on average against foreign currencies as measured by a trade- and payments-weighted exchange rate index'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-ISK-1983-05-27',
+		event: {
+			currency: 'ISK',
+			date: '1983-05-27',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 14.6% on average against foreign currencies.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				246,
+				'The krona was devalued by 14.6 percent on average against foreign currencies, as measured by an index weighted on a trade and'
+			)
+		]
+	},
+	{
+		record: 'AREAER85-ISK-1984-11-20',
+		event: {
+			currency: 'ISK',
+			date: '1984-11-20',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 12% against a trade-weighted basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1985',
+				256,
+				'The Icelandic krona was devalued by 12 percent with reference to its value on a trade-weighted basket of currencies'
+			)
+		]
+	},
+	{
+		record: 'AREAER82-ITL-1981-03-23',
+		event: {
+			currency: 'ITL',
+			date: '1981-03-23',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Central rates in the European Monetary System lowered by 6%.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				251,
+				'The central rates for the lira in the EMS were adjusted downward by 6 per cent.'
+			)
+		]
+	},
+	{
+		record: 'AREAER82-ITL-1981-10-05',
+		event: {
+			currency: 'ITL',
+			date: '1981-10-05',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Central rates in the European Monetary System lowered by 3%.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				252,
+				'The central rates of the lira in the EMS were adjusted downward by 3 per cent.'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-ITL-1992-09-13',
+		event: {
+			currency: 'ITL',
+			date: '1992-09-13',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Central rate in the ERM devalued by 7%.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1993',
+				261,
+				'The central rate of the Italian lira against other currencies participating in the exchange rate and intervention mechanism of the EMS was devalued by 7'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-ITL-1992-09-17',
+		event: {
+			currency: 'ITL',
+			date: '1992-09-17',
+			kind: 'float',
+			tier: 'A',
+			text: 'Withdrawn from the ERM for a time and allowed to float.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1993',
+				261,
+				'The Italian authorities temporarily withdrew the lira from the exchange rate and intervention mechanism of the EMS, and the lira was allowed'
+			)
+		]
+	},
+	{
+		record: 'AREAER97-ITL-1996-11-25',
+		event: {
+			currency: 'ITL',
+			date: '1996-11-25',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Rejoined the ERM at a central rate of 1,906 lire to the ECU.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1997',
+				435,
+				'Italy rejoined the ERM of the EMS with a central rate of Lit 1,906 to the ECU.'
+			)
+		]
+	},
+	{
+		record: 'AREAER90-JMD-1989-11-01',
+		event: {
+			currency: 'JMD',
+			date: '1989-11-01',
+			kind: 'peg',
+			tier: 'A',
+			rate: 6.5,
+			against: 'USD',
+			text: 'Auction market ended; pegged at 6.50 dollars to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1990',
+				258,
+				'The auction foreign exchange market was discontinued, and the external value of the Jamaican dollar was pegged to the U.S. dollar at J$6.50'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-KES-1982-12-10',
+		event: {
+			currency: 'KES',
+			date: '1982-12-10',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 13%, from 11.95 to 13.74 shillings to the SDR.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				290,
+				'The exchange rate of the Kenyan shilling was adjusted from K Sh 11.95 = SDR 1 to K Sh 13.74 = SDR'
+			)
+		]
+	},
+	{
+		record: 'AREAER94-KES-1993-03-09',
+		event: {
+			currency: 'KES',
+			date: '1993-03-09',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 45.6,
+			against: 'USD',
+			text: 'Official rate devalued from 36 to 45.6 shillings to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1994',
+				272,
+				'The official exchange rate was devalued from K Sh 36 to K Sh 45.6 per US$1.'
+			)
+		]
+	},
+	{
+		record: 'AREAER94-KES-1993-04-20',
+		event: {
+			currency: 'KES',
+			date: '1993-04-20',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 60,
+			against: 'USD',
+			text: 'Official rate devalued from 45.6 to 60 shillings to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1994',
+				272,
+				'The official exchange rate was devalued from K Sh 45.6 to K Sh 60 per US$1.'
+			)
+		]
+	},
+	{
+		record: 'AREAER94-KMF-1994-01-12',
+		event: {
+			currency: 'KMF',
+			date: '1994-01-12',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 75,
+			against: 'FRF',
+			text: 'Devalued from 50 to 75 francs to the French franc.'
+		},
+		cites: [
+			b('imf-areaer-1994', 121, 'The Comorian franc was devalued from CF 50 to CF 75 per F 1.')
+		]
+	},
+	{
+		record: 'AREAER83-MGF-1982-04-02',
+		event: {
+			currency: 'MGF',
+			date: '1982-04-02',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to a currency basket, in place of the French franc at 50 francs.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				306,
+				'The Malagasy franc, which was previously pegged to the French franc at FMG 50 = F 1, was pegged to a basket'
+			)
+		]
+	},
+	{
+		record: 'AREAER88-MGF-1987-06-25',
+		event: {
+			currency: 'MGF',
+			date: '1987-06-25',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 35.75% against its currency basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1988',
+				319,
+				'The Malagasy franc was devalued by 35.75 percent against the currency basket being used to determine its exchange rate'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-MRO-1985-02-14',
+		event: {
+			currency: 'MRO',
+			date: '1985-02-14',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 16% against its currency basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				357,
+				'The ouguiya was devalued by 16 percent vis-a-vis the basket of currencies used for determining its exchange rate'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-MTL-1992-11-25',
+		event: {
+			currency: 'MTL',
+			date: '1992-11-25',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 10%.'
+		},
+		cites: [b('imf-areaer-1993', 325, 'The Maltese lira was devalued by 10 percent')]
+	},
+	{
+		record: 'AREAER88-MVR-1987-03-01',
+		event: {
+			currency: 'MVR',
+			date: '1987-03-01',
+			kind: 'float',
+			tier: 'A',
+			text: 'Allowed to float freely.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1988',
+				327,
+				'The external value of the rufiyaa was allowed to float freely and be determined by demand and supply conditions in the market'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-MWK-1982-04-24',
+		event: {
+			currency: 'MWK',
+			date: '1982-04-24',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 15% against the SDR.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				308,
+				'The exchange rate of the Malawi kwacha in terms of its SDR peg was changed from MK 1 = SDR 0.9487 to MK 1 = SDR 0.8250, representing a devaluation of 15'
+			)
+		]
+	},
+	{
+		record: 'AREAER89-MWK-1988-01-16',
+		event: {
+			currency: 'MWK',
+			date: '1988-01-16',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 15% against its currency basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1989',
+				300,
+				'The external value of the kwacha was devalued by 15 percent against the basket of currencies to which it is pegged, and'
+			)
+		]
+	},
+	{
+		record: 'AREAER95-MXN-1994-12-22',
+		event: {
+			currency: 'MXN',
+			date: '1994-12-22',
+			kind: 'float',
+			tier: 'A',
+			text: 'Allowed to float; the crawling peg was given up.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1995',
+				326,
+				'The peso was allowed to float, and the exchange regime based on the crawling peg was abandoned'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-MXP-1985-07-25',
+		event: {
+			currency: 'MXP',
+			date: '1985-07-25',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 279.7,
+			against: 'USD',
+			text: 'Controlled-market rate devalued by 16.7%, from 233.1 to 279.7 pesos to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				363,
+				'The midpoint exchange rate in the controlled market was changed from Mex$233.1 = US$1 to Mex$279.7 = US$1, representing a devaluation of 16.7'
+			)
+		]
+	},
+	{
+		record: 'AREAER88-MZM-1987-01-31',
+		event: {
+			currency: 'MZM',
+			date: '1987-01-31',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 202,
+			against: 'USD',
+			text: 'Pegged to the US dollar and devalued by 81%, from 38.674 to 202 meticais.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1988',
+				348,
+				'The metical was pegged to the U.S. dollar and devalued by 81 percent (in foreign currency terms) from Mt. 38.674 (midpoint) = US$1 to Mt. 202'
+			)
+		]
+	},
+	{
+		record: 'AREAER88-MZM-1987-06-27',
+		event: {
+			currency: 'MZM',
+			date: '1987-06-27',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 404,
+			against: 'USD',
+			text: 'Devalued by 50%, from 202 to 404 meticais to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1988',
+				348,
+				'The exchange rate of the metical was devalued by 50 percent (in foreign currency terms) from Mt. 202 (midpoint) = US$1 to Mt. 404'
+			)
+		]
+	},
+	{
+		record: 'AREAER82-NLG-1981-10-05',
+		event: {
+			currency: 'NLG',
+			date: '1981-10-05',
+			kind: 'revaluation',
+			tier: 'A',
+			text: 'Revalued by 5.5% in the European Monetary System.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				188,
+				'The deutsche mark and the Netherlands guilder were revalued by 5.5 per cent, while the French franc and the Italian lira were'
+			)
+		]
+	},
+	{
+		record: 'AREAER87-NOK-1986-05-12',
+		event: {
+			currency: 'NOK',
+			date: '1986-05-12',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued: the central value of the exchange rate index was raised from 100 to 112.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1987',
+				380,
+				'The Norwegian Government devalued the krone by changing the central value of the Norwegian exchange rate index from 100 to 112 with'
+			)
+		]
+	},
+	{
+		record: 'AREAER91-NOK-1990-10-19',
+		event: {
+			currency: 'NOK',
+			date: '1990-10-19',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to the ECU at 7.9940 kroner, with margins of 2.25%.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1991',
+				365,
+				'The Norwegian krone was pegged to the ECU at NKr 7.9940 = ECU 1, with margins of 2.25 percent around its central'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-NPR-1985-11-30',
+		event: {
+			currency: 'NPR',
+			date: '1985-11-30',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 20.5,
+			against: 'USD',
+			text: 'Devalued from 17.50 to 20.50 rupees to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				374,
+				'The Nepalese rupee was devalued from NRs 1.45075 per Indian rupee to NRs 1.70075 per Indian rupee, and from NRs 17.50 = US$1 to NRs 20.50'
+			)
+		]
+	},
+	{
+		record: 'AREAER85-NZD-1984-07-18',
+		event: {
+			currency: 'NZD',
+			date: '1984-07-18',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 20% against its trade-weighted basket, as exchange dealing resumed.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1985',
+				362,
+				'The suspension of foreign exchange dealings was lifted, and the New Zealand dollar was devalued by 20 percent in terms of its'
+			)
+		]
+	},
+	{
+		record: 'AREAER87-OMR-1986-01-25',
+		event: {
+			currency: 'OMR',
+			date: '1986-01-25',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 10.2%, from 2.89524 to 2.6008 US dollars to the rial.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1987',
+				382,
+				'The exchange rate of the rial Omani was adjusted from RO 1 = US$2.89524 to RO 1 = US$2.6008, representing a devaluation of 10.2'
+			)
+		],
+		replaces: 'OMR 1986 devaluation'
+	},
+	{
+		record: 'AREAER95-PGK-1994-09-11',
+		event: {
+			currency: 'PGK',
+			date: '1994-09-11',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 12% against its currency basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1995',
+				384,
+				'The kina was devalued by 12 percent against the basket of currencies to which it is pegged'
+			)
+		]
+	},
+	{
+		record: 'AREAER95-PGK-1994-10-10',
+		event: {
+			currency: 'PGK',
+			date: '1994-10-10',
+			kind: 'float',
+			tier: 'A',
+			text: 'Allowed to float, at rates set in twice-daily auctions.'
+		},
+		cites: [b('imf-areaer-1995', 384, 'The exchange rate of the kina was allowed to float')]
+	},
+	{
+		record: 'AREAER87-PLZ-1986-02-01',
+		event: {
+			currency: 'PLZ',
+			date: '1986-02-01',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 13.5% against the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1987',
+				414,
+				'The zloty was devalued by 13.5 percent against the U.S. dollar and by 3.3 percent against the transferable and clearing rubles.'
+			)
+		]
+	},
+	{
+		record: 'AREAER87-PLZ-1986-09-01',
+		event: {
+			currency: 'PLZ',
+			date: '1986-09-01',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 19.4% against the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1987',
+				414,
+				'The zloty was devalued by 19.4 percent against the U.S. dollar and by 4.2 percent against the transferable and clearing rubles'
+			)
+		]
+	},
+	{
+		record: 'AREAER91-PLZ-1990-01-01',
+		event: {
+			currency: 'PLZ',
+			date: '1990-01-01',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued against the currencies of countries outside the Comecon.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1991',
+				406,
+				"The exchange rate of the zloty was devalued against the currencies of countries other than CMEA members, Albania, and the Democratic People's"
+			)
+		]
+	},
+	{
+		record: 'AREAER92-PLZ-1991-05-17',
+		event: {
+			currency: 'PLZ',
+			date: '1991-05-17',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 11100,
+			against: 'USD',
+			text: 'Devalued from 9,500 to 11,100 zlotys to the US dollar, and pegged to a basket of five currencies.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				399,
+				'The exchange rate of the zloty was changed from Zl 9,500 per US$1 to Zl 11,100 per'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-PTE-1983-06-21',
+		event: {
+			currency: 'PTE',
+			date: '1983-06-21',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 12% in effective terms.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				401,
+				'The escudo was devalued by 12 percent in terms of its effective exchange rate.'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-PTE-1992-11-23',
+		event: {
+			currency: 'PTE',
+			date: '1992-11-23',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Central rate in the ERM devalued by 6%.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1993',
+				414,
+				'The central rate of the Portuguese escudo in the ERM was devalued by 6 percent (together with the Spanish peseta) against other'
+			)
+		]
+	},
+	{
+		record: 'AREAER94-PTE-1993-05-13',
+		event: {
+			currency: 'PTE',
+			date: '1993-05-13',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Central rate in the ERM devalued by 6.5%.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1994',
+				404,
+				'The central rate of the Portuguese escudo in the ERM of the EMS was devalued by 6.5 percent (together with the Spanish'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-SBD-1982-08-13',
+		event: {
+			currency: 'SBD',
+			date: '1982-08-13',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 10% against its currency basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				412,
+				'The Solomon Islands dollar was devalued in terms of its basket of currencies by 10 percent'
+			)
+		]
+	},
+	{
+		record: 'AREAER97-SCR-1996-05-13',
+		event: {
+			currency: 'SCR',
+			date: '1996-05-13',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to a weighted basket of currencies, in place of the SDR.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1997',
+				747,
+				"The Seychelles rupee ceased to be pegged to the SDR and was pegged to a weighted basket of currencies of Seychelles' main"
+			)
+		]
+	},
+	{
+		record: 'AREAER82-SDP-1981-11-09',
+		event: {
+			currency: 'SDP',
+			date: '1981-11-09',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 0.9,
+			against: 'USD',
+			text: 'Official and parallel rates unified at 0.90 pounds to the US dollar, a fall of 44.4%.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				406,
+				'The official and parallel exchange rates were unified at the rate of US$1.11 per LSd 1 (LSd 0.90 per US$1); representing a depreciation of 44.4'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-SDP-1985-08-12',
+		event: {
+			currency: 'SDP',
+			date: '1985-08-12',
+			kind: 'peg',
+			tier: 'A',
+			rate: 2.5,
+			against: 'USD',
+			text: 'Pegged to an undisclosed currency basket at 2.50 pounds to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				475,
+				'The Sudanese pound was pegged to an undisclosed basket of currencies at the prevailing rate of LSd 2.50 = US$1'
+			)
+		]
+	},
+	{
+		record: 'AREAER88-SDP-1987-10-03',
+		event: {
+			currency: 'SDP',
+			date: '1987-10-03',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 4.5,
+			against: 'USD',
+			text: 'Official and commercial bank rates unified at 4.5 pounds to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1988',
+				452,
+				'The official and commercial bank exchange rates, previously set at US$1 = LSd 2.50 and US$1 = LSd 4.05, respectively, were unified at the rate of US$1 = LSd 4.50'
+			)
+		]
+	},
+	{
+		record: 'AREAER92-SDP-1991-10-06',
+		event: {
+			currency: 'SDP',
+			date: '1991-10-06',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 15,
+			against: 'USD',
+			text: 'Official rate devalued from 4.5 to 15 pounds to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				459,
+				'The official exchange rate was devalued from Lsd 4.5 per US$1 to Lsd 15 per US$1'
+			)
+		]
+	},
+	{
+		record: 'AREAER82-SEK-1981-09-14',
+		event: {
+			currency: 'SEK',
+			date: '1981-09-14',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 10% against its basket of 15 currencies.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				416,
+				'The Swedish krona was devalued by 10 per cent in relation to the composite of 15 currencies'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-SEK-1982-10-08',
+		event: {
+			currency: 'SEK',
+			date: '1982-10-08',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued: the benchmark of the currency index was raised from 111 to 132.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				443,
+				'The Sveriges Riksbank increased the benchmark of the currency index from a level of 111 to 132 (August 1977 = 100)'
+			)
+		]
+	},
+	{
+		record: 'AREAER92-SEK-1991-05-17',
+		event: {
+			currency: 'SEK',
+			date: '1991-05-17',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to the ECU at 7.40054 kronor, in place of a trade-weighted basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				467,
+				'The peg of the Swedish krona was changed from a trade-weighted basket to a basket based on the ECU. The central value was set at Skr 7.40054'
+			)
+		]
+	},
+	{
+		record: 'AREAER93-SEK-1992-11-19',
+		event: {
+			currency: 'SEK',
+			date: '1992-11-19',
+			kind: 'float',
+			tier: 'A',
+			text: 'ECU peg given up; allowed to float.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1993',
+				493,
+				'The Riksbank announced that the peg of the Swedish krona to the ECU would be discontinued and that the exchange rate would'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-SLL-1983-07-01',
+		event: {
+			currency: 'SLL',
+			date: '1983-07-01',
+			kind: 'peg',
+			tier: 'A',
+			rate: 2.5,
+			against: 'USD',
+			text: 'Rates unified and pegged at 2.50 leones to the US dollar, in place of the SDR.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				424,
+				'The official and commercial rates for the leone were unified; the peg of the leone to the SDR was discontinued, and a new exchange rate of Le 2.50'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-SLL-1985-02-21',
+		event: {
+			currency: 'SLL',
+			date: '1985-02-21',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 6,
+			against: 'USD',
+			text: 'Devalued by 58.3%, from 2.5 to 6 leones to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				453,
+				'The leone was devalued from Le 2.5 = US$1 to Le 6 = US$1, representing a devaluation of 58.3 percent, and the'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-SOS-1982-07-01',
+		event: {
+			currency: 'SOS',
+			date: '1982-07-01',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Dual rates unified, and pegged to the SDR at 16.5 shillings.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				415,
+				'The dual exchange rate system was unified and the Somali shilling was pegged to the SDR at the rate of So. Sh. 16.5'
+			)
+		]
+	},
+	{
+		record: 'AREAER88-STD-1987-07-22',
+		event: {
+			currency: 'STD',
+			date: '1987-07-22',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 54.75%, from 45.25 to 100 dobras to the SDR.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1988',
+				422,
+				'The exchange rate of the dobra was adjusted from Db 45.25 = SDR 1 to Db 100 = SDR 1, representing a devaluation of 54.75'
+			)
+		]
+	},
+	{
+		record: 'AREAER92-STD-1991-09-01',
+		event: {
+			currency: 'STD',
+			date: '1991-09-01',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 280.021,
+			against: 'USD',
+			text: 'Devalued by about 40% to 280.021 dobras to the US dollar, then a crawling peg.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1992',
+				421,
+				'The external value of the dobra was devalued by about 40 percent to Db 280.021 per US$1, and the authorities subsequently began'
+			)
+		]
+	},
+	{
+		record: 'AREAER87-SVC-1986-01-22',
+		event: {
+			currency: 'SVC',
+			date: '1986-01-22',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 5,
+			against: 'USD',
+			text: 'Official rate devalued from 2.5 to 5 colones to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1987',
+				200,
+				'The official exchange rate of the colon was changed from G 2.5 per US$1 to G 5.0 per US$1'
+			)
+		]
+	},
+	{
+		record: 'AREAER85-THB-1984-11-05',
+		event: {
+			currency: 'THB',
+			date: '1984-11-05',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 27,
+			against: 'USD',
+			text: 'Devalued by 14.8%, from 23 to 27 baht to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1985',
+				483,
+				'With effect from November 5, 1984, the exchange rate of the baht was changed from US$1 = B 23 to US$1 = B 27, representing a devaluation of 14.8'
+			)
+		]
+	},
+	{
+		record: 'AREAER96-TMM-1995-09-19',
+		event: {
+			currency: 'TMM',
+			date: '1995-09-19',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 200,
+			against: 'USD',
+			text: 'Official rate devalued from 75 to 200 manats to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1996',
+				496,
+				'The official exchange rate was devalued to manat 200 per $1 from manat 75 per $1, and the commercial (cash) exchange rate'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-TTD-1985-12-18',
+		event: {
+			currency: 'TTD',
+			date: '1985-12-18',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 3.6,
+			against: 'USD',
+			text: 'Official rate devalued by 33.3%, from 2.40 to 3.60 dollars to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				504,
+				'The official exchange rate of the Trinidad and Tobago dollar was adjusted from TT$2.40 per US$1 to TT$3.60 per US$1, representing a devaluation of 33.3'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-TZS-1982-03-08',
+		event: {
+			currency: 'TZS',
+			date: '1982-03-08',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 9.28435,
+			against: 'USD',
+			text: 'Central rate changed from 8.440 to 9.28435 shillings to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1983',
+				450,
+				'The Bank of Tanzania changed the central rate of the shilling against the U.S. dollar from T Sh 8.440 = US$1 to T Sh 9.28435'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-TZS-1983-06-06',
+		event: {
+			currency: 'TZS',
+			date: '1983-06-06',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 12.17875,
+			against: 'USD',
+			text: 'Devalued by 20%, from 9.743 to 12.17875 shillings to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				466,
+				'The central rate for the Tanzanian shilling was changed from T Sh 9.743 = US$1 to T Sh 12.17875 = US$1, representing a devaluation of 20'
+			)
+		]
+	},
+	{
+		record: 'AREAER85-TZS-1984-06-15',
+		event: {
+			currency: 'TZS',
+			date: '1984-06-15',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 17,
+			against: 'USD',
+			text: 'Midpoint rate changed from 12.59 to 17.00 shillings to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1985',
+				479,
+				'The midpoint exchange rate of the Tanzania shilling vis-a-vis the U.S. dollar, the intervention currency, was changed from T Sh 12.59 per US$1 to T Sh 17.00'
+			)
+		]
+	},
+	{
+		record: 'AREAER82-UGS-1981-06-08',
+		event: {
+			currency: 'UGS',
+			date: '1981-06-08',
+			kind: 'float',
+			tier: 'A',
+			text: 'Fixed link to the SDR ended; allowed to float.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				447,
+				'The fixed relationship between the Uganda shilling and the SDR at the rate of U Sh 9.6600 = SDR 1 was discontinued'
+			)
+		]
+	},
+	{
+		record: 'AREAER89-UGX-1988-07-01',
+		event: {
+			currency: 'UGX',
+			date: '1988-07-01',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 150,
+			against: 'USD',
+			text: 'Devalued from 60 to 150 shillings to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1989',
+				507,
+				'The exchange rate for the Uganda shilling was devalued from U Sh 60 = US$1 to USh 150 = US$1.'
+			)
+		]
+	},
+	{
+		record: 'AREAER96-VEB-1995-12-11',
+		event: {
+			currency: 'VEB',
+			date: '1995-12-11',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 290,
+			against: 'USD',
+			text: 'Official rate devalued to 290 bolívares to the US dollar.'
+		},
+		cites: [b('imf-areaer-1996', 521, 'The official exchange rate was devalued to Bs 290 per $1')]
+	},
+	{
+		record: 'AREAER96-VEB-1996-04-22',
+		event: {
+			currency: 'VEB',
+			date: '1996-04-22',
+			kind: 'float',
+			tier: 'A',
+			text: 'Rates unified under a temporary managed float.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1996',
+				521,
+				'The exchange rate was unified under a temporary managed float exchange system.'
+			)
+		]
+	},
+	{
+		record: 'AREAER82-VNN-1981-07-06',
+		event: {
+			currency: 'VNN',
+			date: '1981-07-06',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued against the SDR from 3.06459 to 10.37883 dong.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				470,
+				'The dong was devalued against the SDR from D 3.06459 per SDR 1 to a new official rate of D 10.37883 per'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-WST-1985-03-01',
+		event: {
+			currency: 'WST',
+			date: '1985-03-01',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Fixed link to the New Zealand dollar ended; rate set against a basket.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				544,
+				'The de facto fixed relationship between the Western Samoa tala and the New Zealand dollar was discontinued, and it was announced that'
+			)
+		]
+	},
+	{
+		record: 'AREAER86-X-NIR-1985-02-08',
+		event: {
+			currency: 'X-NIR',
+			date: '1985-02-08',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 28,
+			against: 'USD',
+			text: 'Official rate devalued from 10 to 28 córdobas to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1986',
+				385,
+				'The exchange arrangement was modified as follows: (1) The official exchange rate was adjusted from C$10 = US$1 to C$28 = US$1'
+			)
+		]
+	},
+	{
+		record: 'AREAER87-X-NIR-1986-02-01',
+		event: {
+			currency: 'X-NIR',
+			date: '1986-02-01',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 70,
+			against: 'USD',
+			text: 'Official rate devalued from 28 to 70 córdobas to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1987',
+				370,
+				'The official exchange rate was devalued from C$28 per US$1 to C$70 per US$1'
+			)
+		]
+	},
+	{
+		record: 'AREAER89-X-SYL-1988-01-01',
+		event: {
+			currency: 'X-SYL',
+			date: '1988-01-01',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Official rate devalued from 3.95 to 11.25 pounds to the US dollar (selling).'
+		},
+		cites: [
+			b(
+				'imf-areaer-1989',
+				471,
+				'The official exchange rate was devalued from LS 3.90 (buying) and LS 3.95 (selling) per US$1 to LS 11.20 (buying) and LS 11.25'
+			)
+		]
+	},
+	{
+		record: 'AREAER83-YUD-1982-10-22',
+		event: {
+			currency: 'YUD',
+			date: '1982-10-22',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 16.7% against the US dollar.'
+		},
+		cites: [
+			b('imf-areaer-1983', 509, 'The dinar was devalued by 16.7 percent against the U.S. dollar')
+		]
+	},
+	{
+		record: 'AREAER91-YUN-1991-01-01',
+		event: {
+			currency: 'YUN',
+			date: '1991-01-01',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 9,
+			against: 'DEM',
+			text: 'Devalued by 22% to a new fixed peg of 9 dinars to the Deutsche Mark.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1991',
+				552,
+				'It was announced that a 22 percent devaluation of the dinar in foreign currency terms to a new fixed peg of Din 9'
+			)
+		]
+	},
+	{
+		record: 'AREAER84-ZMK-1983-01-07',
+		event: {
+			currency: 'ZMK',
+			date: '1983-01-07',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 20% against the SDR.'
+		},
+		cites: [b('imf-areaer-1984', 543, 'The kwacha was devalued by 20 percent against the SDR.')]
+	},
+	{
+		record: 'AREAER89-ZMK-1988-11-09',
+		event: {
+			currency: 'ZMK',
+			date: '1988-11-09',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 25%, and pegged to the SDR in place of the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1989',
+				554,
+				'The kwacha was devalued by 25 percent in foreign currency terms and the exchange arrangement was changed from the U.S. dollar to'
+			)
+		]
+	},
+	{
+		record: 'AREAER81-ZRZ-1980-02-22',
+		event: {
+			currency: 'ZRZ',
+			date: '1980-02-22',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued from 0.3750 to 0.2625 SDR to the zaire.'
+		},
+		cites: [
+			b('imf-areaer-1981', 461, 'The zaire was devalued from Z 1 = SDR 0.3750 to Z 1 = SDR 0.2625.')
+		]
+	},
+	{
+		record: 'AREAER82-ZRZ-1981-06-19',
+		event: {
+			currency: 'ZRZ',
+			date: '1981-06-19',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 40%, from 0.2625 to 0.1575 SDR to the zaire.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1982',
+				485,
+				"The zai're was devalued by 40 per cent from Z 1 = SDR 0.2625 to Z 1 = SDR 0.1575."
+			)
+		]
+	},
+	{
+		record: 'AREAER84-ZRZ-1983-09-12',
+		event: {
+			currency: 'ZRZ',
+			date: '1983-09-12',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Official rate devalued by 77.5%, from 0.15750 to 0.03542 SDR to the zaire.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1984',
+				536,
+				"The official exchange rate of the zai're was changed from Z 1 = SDR 0.15750 to Z 1 = SDR 0.03542, representing a devaluation of 77.5"
+			)
+		]
+	},
+	{
+		record: 'AREAER95-ZWD-1994-01-01',
+		event: {
+			currency: 'ZWD',
+			date: '1994-01-01',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Official rate devalued by 17%, and a dual rate introduced.'
+		},
+		cites: [
+			b(
+				'imf-areaer-1995',
+				553,
+				'The official exchange rate was devalued by 17 percent, and a dual exchange rate regime was introduced comprising a market-determined rate for'
+			)
+		]
 	}
 ];
