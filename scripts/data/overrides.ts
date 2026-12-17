@@ -9571,6 +9571,23 @@ export const CITED_SYMBOLS: Record<
 			'매 조합당 평균 256만원, 호당 평균 4만4,000원에 해당된다'
 		)
 	},
+	'X-LSP': {
+		symbol: 'L.L.S.',
+		cite: read(
+			'Gabriel Menassa and Joseph Naggear, Plan de reconstruction de l’économie libanaise et de réforme de l’État (Beirut, Société libanaise d’économie politique, 1948), p. 29',
+			'https://archive.org/details/plandereconstruc00menauoft/page/n36',
+			'En 1939, la balance commerciale accusait un déficit de L.L.S. 38 millions'
+		),
+		note: 'Livre libano-syrienne, quoting the issuing bank’s report of 1945; the same book writes the Lebanese pound alone as “L.L.”.'
+	},
+	'X-MGC': {
+		symbol: 'fr. CFA',
+		cite: read(
+			'Institut de recherches agronomiques de Madagascar, 1959, no. 3, Service de recherches appliquées à la protection des végétaux, p. 189',
+			'https://archive.org/details/institut-de-recherches-agronomiques-madagascar_1959_3/page/n204',
+			'le prix de revient de ce genre d’intervention est encore trop élevé à Madagascar (800 fr. CFA par ha)'
+		)
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(

@@ -413,7 +413,9 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			YUN: 'din',
 			'X-ALF': 'Fr. ar',
 			VNN: 'đ',
-			'X-KPA': '원'
+			'X-KPA': '원',
+			'X-LSP': 'L.L.S.',
+			'X-MGC': 'fr. CFA'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
