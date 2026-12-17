@@ -1156,6 +1156,102 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'AFA',
+		to: 'INR',
+		ratio: 4,
+		years: [1935, 1935],
+		tier: 'C',
+		note: 'Derived from a fixed rate. In 1935 the Bank-e-Millie fixed the afghani at 4 to the Indian rupee; the official rate went on in later years, but at levels the source doesn’t give, beside a free market rate in Kabul.',
+		cite: wiki(
+			'Afghan afghani',
+			'Bank-e-Millie agreed to exchange afghani at Afs. 4 against 1 Indian rupee in 1935.'
+		)
+	},
+	{
+		id: 'X-FIR',
+		to: 'X-RUE',
+		ratio: 4,
+		years: [1860, 1864],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The markka of 1860 replaced the ruble at four to one and was tied to it until Finland’s silver standard of 1865.',
+		cite: wiki('Finnish markka', [
+			'The markka was introduced in 1860 by the Bank of Finland, replacing the Russian ruble at a rate of four markkaa to one ruble.',
+			'one markka equalled one quarter of a rouble'
+		])
+	},
+	{
+		id: 'ISJ',
+		to: 'DKK',
+		ratio: 1,
+		years: [1918, 1921],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The Icelandic krona separated from the Danish krone in 1918 but was not devalued against it until 1922; taken at par until then.',
+		cite: wiki('Icelandic króna', [
+			'The Icelandic krona separated from the Danish krone after the dissolution of the Scandinavian Monetary Union at the start of World War I and Icelandic sovereignty from Denmark in 1918.',
+			'Iceland was forced to devalue the Icelandic krona in 1922 by 23% against the Danish krone'
+		])
+	},
+	{
+		id: 'X-GRR',
+		to: 'X-FRR',
+		ratio: 1 / 0.9,
+		years: [1832, 1867],
+		tier: 'C',
+		note: 'Derived from the coins’ silver. The drachma of 1832 was 4.5 g at 90%, 4.05 g of silver, against the franc’s 4.5 g: 0.9 franc, or 1.11 drachmas to the franc (derived), until the drachma was made equal to the franc in 1868.',
+		cite: wiki('Modern drachma', [
+			'The drachma coin weighed 4.5 g and contained 90% silver, with the 20 drachma coin containing 5.8 g of gold.',
+			'In 1868, Greece joined the Latin Monetary Union, and the drachma became equal in weight and value to the French franc.'
+		])
+	},
+	{
+		id: 'THB',
+		to: 'GBP',
+		ratio: 13,
+		years: [1908, 1918],
+		tier: 'B',
+		note: 'Derived from a fixed rate. In 1908 the baht was pegged to sterling at 13 to the pound.',
+		cite: wiki(
+			'Thai baht',
+			'in 1908, a fixed peg to the British pound sterling was established of 13 baht per £.'
+		)
+	},
+	{
+		id: 'THB',
+		to: 'GBP',
+		ratio: 12,
+		years: [1919, 1920],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The peg was revised to 12 baht to the pound in 1919, followed by “a period of instability” before 11 baht in 1923.',
+		cite: wiki(
+			'Thai baht',
+			'This was revised to 12 baht in 1919 and then, after a period of instability, to 11 baht in 1923.'
+		)
+	},
+	{
+		id: 'X-EGQ',
+		to: 'GBP',
+		ratio: 97.5,
+		years: [1834, 1868],
+		tier: 'C',
+		note: 'Derived from a fixed rate. Egypt’s tariff rated the British sovereign at 97.5 piastres (so in 1839, when the piastre held 1.146 g of silver); the same rating stood when the Egyptian pound of 100 piastres was made the unit in 1885.',
+		cite: wiki(
+			'Egyptian pound',
+			'In 1839, a piastre contained 1.146 grams of silver, and meanwhile the British gold sovereign was rated at 97.5 piastres.'
+		)
+	},
+	{
+		id: 'X-NIG',
+		to: 'NLG',
+		ratio: 1,
+		years: [1854, 1920],
+		tier: 'C',
+		note: 'Derived from a fixed rate. From 8 May 1854 Dutch money of 1847 and later was legal tender in the Indies, and Dutch guilders circulated beside the Indies coins of the same denominations; the Indies guilder is taken at par with the Dutch one. Exchange between Batavia and Amsterdam did not always stand at par.',
+		cite: wiki('Netherlands Indies gulden', [
+			'On 8 May 1854, the government announced that Dutch currency (of 1847 and later) was legal tender in the Indies.',
+			'in earlier years regular Dutch coins of ƒ1⁄2, ƒ1 and ƒ2+1⁄2 had circulated alongside the Indies ones'
+		])
+	},
+	{
 		id: 'LKR',
 		to: 'INR',
 		ratio: 1,

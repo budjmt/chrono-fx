@@ -2059,6 +2059,19 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   The Ottoman kuruş to the Wallachian leu (1774, D, regional; the app's values give about 1¼ kuruş to the leu). The
   Netherlands Indies guilder has no predecessor link: English Wikipedia makes it the VOC's unit of account from 1602,
   so the question is the catalogue's start (1817), not a changeover.
+  From 1854, when Dutch money became legal tender in the Indies, it is taken at par with the Dutch guilder (to 1920,
+  C); 1817–1853, the years of debased copper and the Javasche Bank's copper notes, stay empty.
+  Bolivia's boliviano of 1864, introduced at five francs, takes the five-franc piece's 22.5 g of silver until its gold
+  law of 1908 (D; that it stayed on silver is inferred). Its predecessor the sol (1827–1863), the debased moneda feble,
+  needs a numismatic source for its silver.
+  Four more pars before yearly rates: the Finnish markka at a quarter ruble (1860–1864), the Icelandic krona at par with
+  the Danish krone (1918–1921, before the devaluation of 1922), the Greek drachma at 0.9 franc by its silver
+  (1832–1867) and the Egyptian piastre at 97.5 to the sovereign (1834–1868), all C. The baht's sterling pegs are
+  dated after all: 13 to the pound from 1908 (B) and 12 from 1919 (C), to 1920; 1902–1907, while the baht was raised
+  step by step from 21.75 to the pound, stay empty.
+  The afghani: 9 g of silver for 1927–1934 (D) and 4 to the Indian rupee in 1935 (C); its official rate for
+  1936–1954 is still wanted. The Yugoslav dinar's 1948–1954 rates in the UN Statistical Yearbook 1955 (50, then 300
+  to the dollar) are the registered par the app excludes, so 1945–1954 stay empty.
   The Romanian leu of 1867 had no values until its yearly rates begin in 1882; at the user's word it now holds the
   law's par with the French franc for 1867–1881 (C; English Wikipedia, "Romanian leu": 5 g of 83.5% silver or
   0.29032 g of gold, 20-franc pieces at par for 20 lei). A market series for the leu's paper and silver in the

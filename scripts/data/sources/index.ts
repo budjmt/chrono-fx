@@ -392,6 +392,32 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'eswiki-boliviano-1864': {
+		id: 'eswiki-boliviano-1864',
+		name: 'Wikipedia (Español) — Boliviano (moneda de Bolivia de 1864): five francs, gold from 1908',
+		url: 'https://es.wikipedia.org/wiki/Boliviano_(moneda_de_Bolivia_de_1864)',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'encyclopedia',
+			title: 'Boliviano (moneda de Bolivia de 1864)',
+			container: 'Wikipedia (Español)',
+			url: 'https://es.wikipedia.org/wiki/Boliviano_(moneda_de_Bolivia_de_1864)',
+			retrieved: '2026-12-16'
+		}
+	},
+	'wiki-afghani': {
+		id: 'wiki-afghani',
+		name: 'Wikipedia — Afghan afghani (its first silver coins)',
+		url: 'https://en.wikipedia.org/wiki/Afghan_afghani',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'encyclopedia',
+			title: 'Afghan afghani',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Afghan_afghani',
+			retrieved: '2026-12-16'
+		}
+	},
 	'wiki-goa-rupia': {
 		id: 'wiki-goa-rupia',
 		name: 'Wikipedia — Portuguese Indian rupia (at par with the rupee of the rest of India)',

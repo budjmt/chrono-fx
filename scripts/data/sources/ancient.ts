@@ -11289,6 +11289,40 @@ const HONDURAS_SILVER_PESO: Standard[] = [
 	}
 ];
 
+/** The afghani's first silver coins, before the fixed rate of 1935 (R-024). */
+const AFGHANI_SILVER: Standard[] = [
+	{
+		years: [1927, 1934],
+		grams: 9,
+		tier: 'D',
+		how: 'The afghani as first coined, 9 g of silver. The exchange rate was set by the market in these years; the coin’s silver is taken as its value.',
+		cites: [
+			wiki('Afghan afghani', [
+				'The afghani initially contained 9 grams of silver.',
+				'Except during World War I, Afghanistan’s foreign exchange rate has been freely determined by market forces.'
+			])
+		],
+		source: 'wiki-afghani'
+	}
+];
+
+/** Bolivia's boliviano of 1864, five francs in silver, until the gold standard of 1908 (R-024). */
+const BOLIVIANO_1864: Standard[] = [
+	{
+		years: [1864, 1908],
+		grams: 22.5,
+		tier: 'D',
+		how: 'Five French francs in silver: the five-franc piece of 25 g at .900, 22.5 g of silver (derived). The boliviano was fixed at 5 francs when it was introduced and went onto gold only at the end of 1908; once silver fell after 1873 a silver boliviano was worth its silver, not five gold francs. That Bolivia kept the silver standard is an inference from the gold law of 1908, not a source’s statement.',
+		cites: [
+			doc('eswiki-boliviano-1864', [
+				'El boliviano se fijó inicialmente a una cotización de 1 boliviano = 5 francos franceses.',
+				'El 31 de diciembre de 1908, la moneda fue puesto en un nuevo estándar de oro'
+			])
+		],
+		source: 'eswiki-boliviano-1864'
+	}
+];
+
 /** Puerto Rico's peso of eight reales, the Spanish dollar, before its yearly rates (R-024). */
 const PUERTO_RICO_PESO: Standard[] = [
 	{
@@ -11449,6 +11483,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRG', hub: 'XAU', reach: REACH, anchors: anchorsOf(RHGULDEN_STANDARDS) },
 	{ id: 'X-XSD', hub: 'XAG', reach: REACH, anchors: anchorsOf(SPDOLLAR_STANDARDS) },
 	{ id: 'X-PRP', hub: 'XAG', reach: 0, anchors: anchorsOf(PUERTO_RICO_PESO) },
+	{ id: 'BOL', hub: 'XAG', reach: 0, anchors: anchorsOf(BOLIVIANO_1864) },
+	{ id: 'AFA', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHANI_SILVER) },
 	CONTINENTAL_SERIES,
 	ASSIGNAT_SERIES,
 	MANDAT_SERIES,

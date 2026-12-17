@@ -223,6 +223,18 @@ export const CONTEXT: Record<
 		context:
 			'Robert Morris’s ratings of the Spanish dollar in each state at Independence (1782): 6s in New England and Virginia, 7s 6d in Pennsylvania, New Jersey, Delaware and Maryland, 8s in New York and North Carolina, 5s in Georgia, 32s 6d in South Carolina’s paper.'
 	},
+	'eswiki-boliviano-1864': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Bolivia’s boliviano of 1864, introduced at five French francs, taken at the five-franc piece’s 22.5 g of silver until the gold standard of 1908.'
+	},
+	'wiki-afghani': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The afghani by the 9 g of silver of its first coins, 1927–1934, before the fixed rate of 1935.'
+	},
 	'wiki-goa-rupia': {
 		group: 'fx',
 		tier: 'D',

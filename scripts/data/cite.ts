@@ -537,6 +537,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://es.wikipedia.org/w/index.php?title=Tarja_(moneda)&action=render',
 		html: true
 	},
+	// R-024 (2026-12-16): the boliviano of 1864.
+	'eswiki-boliviano-1864': {
+		citation: 'Wikipedia (Español), “Boliviano (moneda de Bolivia de 1864)”',
+		url: 'https://es.wikipedia.org/wiki/Boliviano_(moneda_de_Bolivia_de_1864)',
+		text: 'https://es.wikipedia.org/w/index.php?title=Boliviano_(moneda_de_Bolivia_de_1864)&action=render',
+		html: true
+	},
 	'ruwiki-kopeika': {
 		citation: 'Wikipedia (Русский), “Копейка”',
 		url: 'https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BF%D0%B5%D0%B9%D0%BA%D0%B0',

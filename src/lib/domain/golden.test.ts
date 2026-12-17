@@ -135,12 +135,25 @@ describe('golden: historical exchange rates', () => {
 	it('Ceylon’s rupee, Gibraltar’s pound and Macau’s pataca at par before their own rates', () => {
 		near(amount(run(1, 'LKR', 1880, 'INR', 1880)), 1, 0.001);
 		near(amount(run(1, 'GIP', 1910, 'GBP', 1910)), 1, 0.001);
+		near(amount(run(1, 'X-NIG', 1900, 'NLG', 1900)), 1, 0.001);
+		near(amount(run(1, 'X-RUE', 1862, 'X-FIR', 1862)), 4, 0.001);
+		near(amount(run(1, 'DKK', 1920, 'ISJ', 1920)), 1, 0.001);
+		near(amount(run(1, 'X-FRR', 1850, 'X-GRR', 1850)), 1 / 0.9, 0.001);
+		near(amount(run(1, 'GBP', 1850, 'X-EGQ', 1850)), 97.5, 0.001);
+		near(amount(run(1, 'GBP', 1910, 'THB', 1910)), 13, 0.001);
+		near(amount(run(1, 'INR', 1935, 'AFA', 1935)), 4, 0.001);
+		near(amount(run(1, 'AFA', 1930, 'XAG', 1930, 'cti')) * 31.1034768, 9, 1e-5);
 		near(amount(run(1, 'MOP', 1925, 'HKD', 1925)), 1, 0.001); // the Hong Kong dollar has gaps in 1912–1915 and 1919–1920
 	});
 
 	it('Portuguese India’s rupia at par with the Mughal rupee before 1835', () => {
 		near(amount(run(1, 'X-INP', 1700, 'X-INM', 1700, 'cti')), 1, 1e-9);
 		expect(run(1, 'X-INP', 1700, 'X-INM', 1700, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
+	it('the boliviano of 1864 as five francs’ silver until 1908', () => {
+		near(amount(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')) * 31.1034768, 22.5, 1e-5);
+		expect(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
 	it('Puerto Rico’s peso as the Spanish dollar’s silver before 1884', () => {
@@ -4353,7 +4366,8 @@ describe('golden: the Egyptian piastre before the pound (R-024, 2026-12-11)', ()
 		expect(r).toMatchObject({ ok: true, tier: 'C' });
 		const l = history.lineage.find((x) => x.from === 'X-EGQ' && x.to === 'EGP')!;
 		expect(l).toMatchObject({ ratio: 100, date: '1885' });
-		expect(run(1, 'X-EGQ', 1860, 'GBP', 1860, 'cti').ok).toBe(false);
+		// Before Clio's rates (1869), the tariff's 97.5 piastres to the sovereign.
+		near(amount(run(97.5, 'X-EGQ', 1860, 'GBP', 1860, 'cti')), 1, 1e-3);
 	});
 });
 
