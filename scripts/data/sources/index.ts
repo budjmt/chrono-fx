@@ -392,6 +392,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'wiki-goa-rupia': {
+		id: 'wiki-goa-rupia',
+		name: 'Wikipedia — Portuguese Indian rupia (at par with the rupee of the rest of India)',
+		url: 'https://en.wikipedia.org/wiki/Portuguese_Indian_rupia',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'encyclopedia',
+			title: 'Portuguese Indian rupia',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Portuguese_Indian_rupia',
+			retrieved: '2026-12-16'
+		}
+	},
 	'wiki-colonial-pounds': {
 		id: 'wiki-colonial-pounds',
 		name: 'Wikipedia — Massachusetts, Connecticut and Rhode Island pounds (the pine-tree shilling, and lawful money of 1755 and 1763)',

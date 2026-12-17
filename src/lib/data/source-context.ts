@@ -223,6 +223,12 @@ export const CONTEXT: Record<
 		context:
 			'Robert Morris’s ratings of the Spanish dollar in each state at Independence (1782): 6s in New England and Virginia, 7s 6d in Pennsylvania, New Jersey, Delaware and Maryland, 8s in New York and North Carolina, 5s in Georgia, 32s 6d in South Carolina’s paper.'
 	},
+	'wiki-goa-rupia': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Portuguese India’s rupia, the double xerafim of 1666, taken at par with the Mughal rupee’s silver until the Company’s rupee of 1835.'
+	},
 	'wiki-colonial-pounds': {
 		group: 'fx',
 		tier: 'C',

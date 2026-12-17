@@ -11169,6 +11169,20 @@ export const SAINT_DOMINGUE: PegRow[] = [
 	}
 ];
 
+/** Portuguese India's rupia at par with the rupees of the rest of India, 1668–1834. */
+const GOA_RUPIA: PegRow[] = [
+	{
+		years: [1668, 1834],
+		units: 1,
+		tier: 'D',
+		note: 'Taken at par with the Mughal rupee’s silver: Portuguese India’s double xerafim of 1666, the rupia, was declared equal to the rupee current in the rest of India. Goa, Damão and Diu struck their own coins, whose silver isn’t recorded here.',
+		cite: wiki('Portuguese Indian rupia', [
+			'In 1666, the Portuguese administration struck a silver coin calling it double xerafin and this was declared equal to a rupia in circulation in India outside of Portuguese possessions.',
+			'The rupia was equal in value to the Indian rupee.'
+		])
+	}
+];
+
 /** Mauritius's colonial dollar at two (sicca) rupees, 1820–1834 (Chalmers 1893). */
 const MAURITIUS: PegRow[] = [
 	{
@@ -11273,6 +11287,28 @@ const HONDURAS_SILVER_PESO: Standard[] = [
 	}
 ];
 
+/** Puerto Rico's peso of eight reales, the Spanish dollar, before its yearly rates (R-024). */
+const PUERTO_RICO_PESO: Standard[] = [
+	{
+		years: [1812, 1883],
+		grams: 24.443,
+		low: (24.443 * 0.89) / 0.9028,
+		high: 24.443,
+		tier: 'D',
+		how: 'The peso of eight Spanish reales: the Spanish dollar of 1772, 24.443 g of silver at its legal 0.9028 (perhaps 0.89 in fact). Puerto Rico’s money was Spanish and Mexican pesos, worn and cut coin and, in 1812–1819 and from the 1880s, notes; no exchange rate is used.',
+		cites: [
+			doc(
+				'eswiki-peso-pr',
+				'Inicialmente estaba dividido en ocho reales que equivalían a ocho reales españoles.'
+			),
+			SPANISH(
+				'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
+			)
+		],
+		source: 'wiki-spdollar'
+	}
+];
+
 export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
@@ -11348,6 +11384,12 @@ export const ANCIENT_FX: AncientSeries[] = [
 		anchors: peggedAnchors(livreAnchors(), SAINT_DOMINGUE, 'mccusker-1978')
 	},
 	{
+		id: 'X-INP',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(anchorsOf(MUGHAL_STANDARDS), GOA_RUPIA, 'wiki-goa-rupia')
+	},
+	{
 		id: 'X-MUD',
 		hub: 'XAG',
 		reach: 0,
@@ -11404,6 +11446,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XTF', hub: 'XAG', reach: REACH, anchors: anchorsOf(TUSFIORINO_STANDARDS) },
 	{ id: 'X-XRG', hub: 'XAU', reach: REACH, anchors: anchorsOf(RHGULDEN_STANDARDS) },
 	{ id: 'X-XSD', hub: 'XAG', reach: REACH, anchors: anchorsOf(SPDOLLAR_STANDARDS) },
+	{ id: 'X-PRP', hub: 'XAG', reach: 0, anchors: anchorsOf(PUERTO_RICO_PESO) },
 	CONTINENTAL_SERIES,
 	ASSIGNAT_SERIES,
 	MANDAT_SERIES,

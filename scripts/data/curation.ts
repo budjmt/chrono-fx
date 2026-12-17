@@ -1147,6 +1147,42 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'LKR',
+		to: 'INR',
+		ratio: 1,
+		years: [1872, 1884],
+		tier: 'B',
+		note: 'Derived from a fixed rate. Ceylon’s rupee was the Indian silver rupee: legal tender from 1869, and from 1 January 1872, decimalised into 100 cents, the island’s money of account and sole legal tender. Ceylon’s own notes, at par with the Indian rupee, came with the Paper Currency Ordinance of 1884.',
+		cite: wiki('Sri Lankan rupee', [
+			'The Indian rupee was formally established as the unlimited legal tender 18 June 1869.',
+			'the rupee of 100 cents became Ceylon’s money of account and sole legal tender effective 1 January 1872'
+		])
+	},
+	{
+		id: 'GIP',
+		to: 'GBP',
+		ratio: 1,
+		years: [1898, 1926],
+		tier: 'B',
+		note: 'Derived from a fixed rate. Gibraltar has used sterling since 1872, when its old system of reales ended; its own notes, from the First World War on, are pegged to sterling at par.',
+		cite: wiki('Gibraltar pound', [
+			'It is pegged to – and exchangeable with – British pound sterling at par value.',
+			'Until 1872, the currency situation in Gibraltar was complicated'
+		])
+	},
+	{
+		id: 'MOP',
+		to: 'HKD',
+		ratio: 1,
+		years: [1901, 1935],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The pataca was introduced in 1894 as the equivalent of the Mexican peso, as was the Hong Kong dollar, and until 1935 it “fluctuated with the value of silver, just like the Hong Kong unit”. Taken at par with the Hong Kong dollar; the two silver units did not always trade exactly level.',
+		cite: wiki('Macanese pataca', [
+			'the pataca was introduced as a unit of account in Portuguese Macau and Portuguese Timor at a rate of 1 pataca = 450 réis, equivalent to the Mexican peso or Philippine peso.',
+			'the Macau pataca fluctuated with the value of silver, just like the Hong Kong unit.'
+		])
+	},
+	{
 		id: 'X-NOR',
 		to: 'X-DKR',
 		ratio: 0.5,

@@ -2058,7 +2058,13 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   the peso fell from par with the dollar in 1874 to two to the dollar in 1895, so the legal par overstated it. Young's
   chapters on Salvador, Honduras, Nicaragua and Costa Rica fill those currencies' years before the League of Nations'
   rates too (m0-data-sources.md). Pars whose dates the articles leave open (El Salvador's franc peg, Mauritius's dollar, Macau's pataca, the baht's sterling pegs, the
-  Yugoslav dinar's dollar peg, the tögrög's ruble par, Egypt's piastre and Nepal's rupee) are not filled.
+  Yugoslav dinar's dollar peg, the tögrög's ruble par, Egypt's piastre and Nepal's rupee) are not filled. Three more
+  pars filled on 2026-12-16: Ceylon's rupee with the Indian rupee (1872–1884, B), the Gibraltar pound with sterling
+  (1898–1926, B), and Macau's pataca with the Hong Kong dollar (1901–1935, C, both silver units until 1935). Puerto Rico's
+  peso of eight reales takes the Spanish dollar's silver for 1812–1883 (D). Haiti's first gourde (1813–1869) stays
+  empty: Wikipedia gives only its changeovers, and no source found gives its silver or rate. Portuguese India's
+  rupia takes the Mughal rupee's silver for 1668–1834 (D), as the rupee of the rest of India to which it was declared
+  equal; Goa's own coins' silver would make it C.
   Mauritius's colonial dollar is now valued at two rupees, 1820–1876 (C, the user's choice), from Chalmers (1893),
   pp. 361–368: reckoned at two sicca rupees from 1810 and "still regarded as consisting of two rupees" after the
   law of 1826 rated it at 4 shillings. The legal rating would differ by about 3% in most years.

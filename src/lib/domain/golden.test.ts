@@ -132,6 +132,22 @@ describe('golden: fixed legal ratios', () => {
 });
 
 describe('golden: historical exchange rates', () => {
+	it('Ceylon’s rupee, Gibraltar’s pound and Macau’s pataca at par before their own rates', () => {
+		near(amount(run(1, 'LKR', 1880, 'INR', 1880)), 1, 0.001);
+		near(amount(run(1, 'GIP', 1910, 'GBP', 1910)), 1, 0.001);
+		near(amount(run(1, 'MOP', 1925, 'HKD', 1925)), 1, 0.001); // the Hong Kong dollar has gaps in 1912–1915 and 1919–1920
+	});
+
+	it('Portuguese India’s rupia at par with the Mughal rupee before 1835', () => {
+		near(amount(run(1, 'X-INP', 1700, 'X-INM', 1700, 'cti')), 1, 1e-9);
+		expect(run(1, 'X-INP', 1700, 'X-INM', 1700, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
+	it('Puerto Rico’s peso as the Spanish dollar’s silver before 1884', () => {
+		near(amount(run(1, 'X-PRP', 1850, 'XAG', 1850, 'cti')) * 31.1034768, 24.443, 1e-5);
+		expect(run(1, 'X-PRP', 1850, 'XAG', 1850, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('legal pars fill the years before yearly rates begin', () => {
 		const cases: [string, number, string, number][] = [
 			['X-NOR', 1850, 'X-DKR', 2],
