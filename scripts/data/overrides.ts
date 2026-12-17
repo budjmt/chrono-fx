@@ -8479,6 +8479,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Giá 600,000đ'
 		)
 	},
+	// Before the amount: “cy g. 300”.
+	'X-HTB': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Le Moniteur, journal officiel de la République d’Haïti, 15 June 1872, sixth page (Digital Library of the Caribbean)',
+			'https://dloc.com/AA00098215/00129/images',
+			'estimé à trois cents gourdes nationales par an cy g. 300'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9279,6 +9289,24 @@ export const CITED_SYMBOLS: Record<
 			'La circulation de la monnaie syrienne au 31 décembre 1923 était de L. S. 9,775,900, soit francs : 195,518,000.'
 		),
 		note: 'Printed “L. S.”, with a space. The same report writes “(L. S.)”, locus sigilli, beside signatures: that is the seal, not the pound.'
+	},
+	// Read from a copy in the user's cache; the site's PDFs are not for automated download.
+	MCF: {
+		symbol: 'F',
+		cite: read(
+			'Journal de Monaco, no. 6120, 10 January 1975, p. 1 (masthead)',
+			'https://journaldemonaco.gouv.mc/Journaux/1975/Journal-6120',
+			'INSERTIONS LÉGALES : 6,00 F la ligne'
+		)
+	},
+	'X-HTB': {
+		symbol: 'g.',
+		cite: read(
+			'Le Moniteur, journal officiel de la République d’Haïti, 15 June 1872, sixth page (Digital Library of the Caribbean)',
+			'https://dloc.com/AA00098215/00129/images',
+			'estimé à trois cents gourdes nationales par an cy g. 300'
+		),
+		note: 'The same issue’s municipal accounts write a capital G. (“Total G. 51313”). The Moniteur of 28 June 1851 writes the earlier gourde out in full.'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
