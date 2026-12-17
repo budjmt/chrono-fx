@@ -480,6 +480,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-17'
 		}
 	},
+	'wiki-asian-silver-units': {
+		id: 'wiki-asian-silver-units',
+		name: 'Wikipedia — Manchukuo yuan and Mongolian tögrög (their silver at introduction)',
+		url: 'https://en.wikipedia.org/wiki/Manchukuo_yuan',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'encyclopedia',
+			title: 'Manchukuo yuan; Mongolian tögrög',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Manchukuo_yuan',
+			retrieved: '2026-12-17'
+		}
+	},
 	'wiki-goa-rupia': {
 		id: 'wiki-goa-rupia',
 		name: 'Wikipedia — Portuguese Indian rupia (at par with the rupee of the rest of India)',

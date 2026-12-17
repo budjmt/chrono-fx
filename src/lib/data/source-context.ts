@@ -271,6 +271,12 @@ export const CONTEXT: Record<
 		context:
 			'The Swiss franc before 1850 as the Helvetic franc of 6⅔ g of silver, and the cantonal francs modelled on it (D).'
 	},
+	'wiki-asian-silver-units': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Manchukuo yuan of 1932–1934 at 23.91 g of silver, and the Mongolian tögrög of 1925–1928 at the Soviet ruble’s 18 g.'
+	},
 	'wiki-goa-rupia': {
 		group: 'fx',
 		tier: 'D',

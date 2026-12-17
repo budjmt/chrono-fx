@@ -217,6 +217,13 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'X-GTP', 1870, 'X-FRR', 1870)), 5, 1e-4);
 	});
 
+	it('the Manchukuo yuan and the tögrög by their first silver; the Nepalese rupee in 1939', () => {
+		const g = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
+		near(g('X-CNM', 1933), 23.91, 1e-3);
+		near(g('MNT', 1926), 18, 1e-3);
+		near(amount(run(1, 'INR', 1939, 'NPR', 1939)), 1.6, 1e-4);
+	});
+
 	it('the Swiss franc before 1850 as the Helvetic franc of 6⅔ g of silver', () => {
 		const g = (y: number) => amount(run(1, 'CHF', y, 'XAG', y, 'cti')) * 31.1034768;
 		near(g(1800), 20 / 3, 1e-4);

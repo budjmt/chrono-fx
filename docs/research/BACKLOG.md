@@ -2186,6 +2186,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   The Swiss franc 1799–1849 as the Helvetic franc of 6⅔ g of silver (C to 1803, then D for the cantonal francs).
   Chile's peso 1817–1826 at the Spanish dollar's silver (D), Guatemala's peso in 1870 at 5 francs (C). The Danish
   rigsbankdaler 1813–1818 is left empty: its notes stood far below the silver par.
+  The Manchukuo yuan 1932–1934 at 23.91 g of silver and the tögrög 1925–1928 at 18 g (C); the Nepalese rupee in
+  1939 at 1.60 to the Indian rupee (D). Wikipedia ("Nepalese rupee") gives two mohars at 1.28 Indian rupees "between
+  1857 and 1930"; Rhodes, Gabrisch and Valdettaro (1989, p. 175) give 120 mohar rupees to 100 Indian rupees (1.2),
+  dated 1831, 1876 and 1877, which the mohar uses. The tögrög 1929–1954 and the rupee's other years to 1951 are empty.
   Bolivia's sol (1827–1863) from Mitre, El monedero de los Andes (1986, open on the Internet Archive): the colonial
   real to 1829 (C), then the moneda feble of 8 dineros at the old weight (D; discounted up to 35% at the coast).
   Nepal's mohar now runs 1650–1931 from Rhodes, Gabrisch and Valdettaro (1989, the user's borrowed copy): its silver

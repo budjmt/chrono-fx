@@ -1156,6 +1156,18 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'NPR',
+		to: 'INR',
+		ratio: 1.6,
+		years: [1939, 1939],
+		tier: 'D',
+		note: 'Derived from a stated rate. After 1930 the Nepalese rupee floated against the Indian rupee, “falling to रु1.60 = ₹1 in 1939”, then rising to 0.60 during the Second World War; the other years before 1952 have no rate.',
+		cite: wiki(
+			'Nepalese rupee',
+			'After this period, its value fluctuated against the Indian rupee, falling to रु1.60 = ₹1 in 1939, rising to रु0.60 = ₹1 during the Second World War and falling again afterwards.'
+		)
+	},
+	{
 		id: 'X-GTP',
 		to: 'X-FRR',
 		ratio: 0.2,

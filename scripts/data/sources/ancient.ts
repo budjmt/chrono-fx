@@ -11457,6 +11457,41 @@ const MOHAR_STANDARDS: Standard[] = [
  * The Swiss franc before the federal franc of 1850 (R-024, 2026-12-17): the Helvetic Republic's
  * franc of 1798, the catalogue's CHF from 1799 (its link from the livre tournois), by its silver.
  */
+/**
+ * Two silver units of the 1920s–30s before their rates (R-024, 2026-12-17): the Manchukuo yuan of
+ * 1932, on silver until 1935, and the Mongolian tögrög of 1925, introduced at the Soviet ruble’s
+ * 18 g of silver.
+ */
+const MANCHUKUO_SILVER: Standard[] = [
+	{
+		years: [1932, 1934],
+		grams: 23.91,
+		tier: 'C',
+		how: 'The Manchukuo yuan of June 1932, based on 23.91 g of pure silver, until it left silver in 1935 for a peg to the yen.',
+		cites: [
+			wiki('Manchukuo yuan', [
+				'The monetary unit was based on one basic pure silver patron of 23.91 grams.',
+				'Manchukuo took the yuan off the silver standard in 1935'
+			])
+		],
+		source: 'wiki-asian-silver-units'
+	}
+];
+const TOGROG_SILVER: Standard[] = [
+	{
+		years: [1925, 1928],
+		grams: 18,
+		tier: 'C',
+		how: 'The tögrög introduced on 9 December 1925 at one Soviet ruble, 18 g of silver; the sole legal currency from 1 April 1928. Its value after that is not given.',
+		cites: [
+			wiki(
+				'Mongolian tögrög',
+				'The tögrög was introduced on December 9, 1925, at a value equal to one Soviet ruble, where one ruble or tögrög was equal to 18 grams (0.58 ozt) of silver.'
+			)
+		],
+		source: 'wiki-asian-silver-units'
+	}
+];
 /** Chile's peso of 8 reales before its rates (R-024, 2026-12-17), at the Spanish dollar's silver. */
 const CHILE_REALES: Standard[] = [
 	{
@@ -11742,6 +11777,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'BOL', hub: 'XAG', reach: 0, anchors: anchorsOf(BOLIVIANO_1864) },
 	{ id: 'AFA', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHANI_SILVER) },
 	{ id: 'CHF', hub: 'XAG', reach: 0, anchors: anchorsOf(HELVETIC_FRANC) },
+	{ id: 'X-CNM', hub: 'XAG', reach: 0, anchors: anchorsOf(MANCHUKUO_SILVER) },
+	{ id: 'MNT', hub: 'XAG', reach: 0, anchors: anchorsOf(TOGROG_SILVER) },
 	{ id: 'X-CLS', hub: 'XAG', reach: 0, anchors: anchorsOf(CHILE_REALES) },
 	{ id: 'X-NPM', hub: 'XAG', reach: 0, anchors: anchorsOf(MOHAR_STANDARDS) },
 	CONTINENTAL_SERIES,
