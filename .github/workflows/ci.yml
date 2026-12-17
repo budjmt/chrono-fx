@@ -57,7 +57,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps ${{ matrix.browsers }}
+      # Headless Chromium only: the tests never open the full browser.
+      - run: pnpm exec playwright install --with-deps --only-shell ${{ matrix.browsers }}
       - run: pnpm test:e2e ${{ matrix.args }}
       - uses: actions/upload-artifact@v6
         if: failure()
