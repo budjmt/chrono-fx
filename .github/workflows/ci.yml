@@ -26,11 +26,14 @@ jobs:
       # The single-file build opened from disk (file://) is its own target; build it too.
       - run: pnpm build:file
 
-  # In three parts at once. The accessibility audits (@a11y) don't hold up a deploy for now:
-  # a failure shows on the run, which still passes. The grid scroll (@grid) is the longest
-  # single test, so it runs on its own, with the Firefox tests: beside the Chromium ones they
-  # took several times as long. (The grep matches the project's name, which is in each
-  # test's title path.)
+  # In four parts at once, each a kind of test. Chromium's desktop and phone tests are in two:
+  # the converter page (and how it fits phones and tablets), and the rest: the dialogs, the
+  # drawing and the single-file build, so that a new test file lands somewhere. The grid scroll
+  # (@grid) is the longest single test, so it runs on its own, with the Firefox tests: beside
+  # the Chromium ones they took several times as long. (A grep matches the file's and the
+  # project's names too, which are in each test's title path.) The accessibility audits (@a11y)
+  # don't hold up a deploy for now: a failure shows on the run, which still passes. Only the
+  # job with e2e/file-build.test.ts makes the single-file build.
   e2e:
     name: e2e (${{ matrix.part }})
     runs-on: ubuntu-latest
@@ -39,17 +42,29 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - part: main
-            args: --project desktop --project mobile --grep-invert "@a11y|@grid"
+          - part: converter
+            args: >-
+              --project desktop --project mobile
+              --grep "(converter|back|mobile|tablet)\.test\.ts" --grep-invert "@a11y|@grid"
             browsers: chromium
+            file_build: '0'
+            optional: false
+          - part: dialogs and rendering
+            args: >-
+              --project desktop --project mobile
+              --grep-invert "(converter|back|mobile|tablet)\.test\.ts|@a11y|@grid"
+            browsers: chromium
+            file_build: '1'
             optional: false
           - part: grid and Firefox
             args: --grep "@grid|firefox"
             browsers: chromium firefox
+            file_build: '0'
             optional: false
           - part: accessibility
             args: --grep @a11y
             browsers: chromium
+            file_build: '0'
             optional: true
     steps:
       - uses: actions/checkout@v5
@@ -62,6 +77,8 @@ jobs:
       # Headless Chromium only: the tests never open the full browser.
       - run: pnpm exec playwright install --with-deps --only-shell ${{ matrix.browsers }}
       - run: pnpm test:e2e ${{ matrix.args }}
+        env:
+          E2E_FILE_BUILD: ${{ matrix.file_build }}
       - uses: actions/upload-artifact@v6
         if: failure()
         with:

@@ -11,9 +11,10 @@ export default defineConfig({
 	// GitHub's runners have 4 CPUs, of which Playwright would use half.
 	workers: process.env.CI ? 4 : undefined,
 	webServer: {
-		// The single-file build is made too, for e2e/file-build.test.ts (opened via file://).
-		// It comes first: `vite preview` serves the last build's output, which must be the normal one.
-		command: `pnpm build:file && pnpm build && pnpm preview --port ${port} --strictPort`,
+		// The single-file build is made too, for e2e/file-build.test.ts (opened via file://), unless
+		// E2E_FILE_BUILD=0 (a CI job without those tests). It comes first: `vite preview` serves
+		// the last build's output, which must be the normal one.
+		command: `${process.env.E2E_FILE_BUILD === '0' ? '' : 'pnpm build:file && '}pnpm build && pnpm preview --port ${port} --strictPort`,
 		port,
 		timeout: 180_000,
 		// Never attach to a stray server, and stop ours (its whole process group) when done.
