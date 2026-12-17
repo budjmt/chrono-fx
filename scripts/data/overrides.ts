@@ -9234,7 +9234,8 @@ export const CITED_SYMBOLS: Record<
 			'Anuario estadístico de la República Oriental del Uruguay, año 1897, libro X (Montevideo, 1898), p. LXV',
 			'https://archive.org/details/anuarioestadsti14estagoog/page/n72',
 			'una disminución en el total del comercio exterior, importación y exportación reunidas, de $ 7:101.480'
-		)
+		),
+		note: 'One stroke or two: the yearbook for 1886 (p. XLV, archive.org anuarioestadsti13estagoog) prints the $ with two strokes, like the cifrão, but the Diario Oficial of 1916, 1936 and 1956 has one, so the plain $ stands.'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
