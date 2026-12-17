@@ -4332,7 +4332,14 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	'X-DEA': { validFrom: 1372 },
 	// “In 1252 he coined his maravedis blancos, or Burgaleses, to replace the sueldos pepiones” (Shaw,
 	// The History of Currency, 1895, p. 322): the maravedí of account his table values. C.
-	'X-ESM': { validFrom: 1252 }
+	'X-ESM': { validFrom: 1252 },
+	// R-024 (2026-12-17), by the user's decision. The bolívar was “introduced … via the monetary reform
+	// of 1879, before which the venezolano was circulating” (Wikipedia, “Venezuelan bolívar”); the
+	// venezolano (X-VEV) covers 1872–1879. B.
+	VEB: { validFrom: 1879 },
+	// “The franc (Arabic: فرنك) was the currency of French Morocco from 1921”, replacing the rial at 10
+	// (Wikipedia, “Moroccan franc”); the State Bank's notes of 1910–1917 were rials. B.
+	MAF: { validFrom: 1921 }
 };
 
 /**
