@@ -94,6 +94,7 @@ public domain). Read from the page images; transcription in [data/pogrebetsky-ye
 - **Use:** these would value a Siberian rouble (Kolchak's, late 1918 – June 1920) month by month through the yen,
   which has dollar rates for these years. Not integrated: a new currency is the user's decision (code, dates, and
   whether Harbin's or Vladivostok's series). No price index of its own, so like `X-HKJ` it would convert in its own
-  months and years only, unless joined to Russia's.
+  months and years only, unless joined to Russia's. **Integrated 2026-12-17** as `X-RUS`, Vladivostok's means, as
+  the user decided.
 - **Still to read in it:** the Primorye notes of 1920–1922, Chita's (Semenov's) notes, and gold prices for 1916–1919
   (chapter IV, Sakhalin).

@@ -50,6 +50,7 @@ import { SOVIET_CITES } from './sources/soviet.js';
 import { PH_OCC_CITES } from './sources/philippines-occupation.js';
 import { MY_OCC_CITES } from './sources/malaya-occupation.js';
 import { HK_OCC_CITES } from './sources/hongkong-occupation.js';
+import { SIBERIA_CITES } from './sources/siberia.js';
 import { CN_OCC_CITES } from './sources/china-occupation.js';
 import { MCCUSKER_CITES } from './sources/mccusker-prices.js';
 import { NOTE_CITES } from './sources/notes.js';
@@ -177,6 +178,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...PH_OCC_CITES,
 		...MY_OCC_CITES,
 		...HK_OCC_CITES,
+		...SIBERIA_CITES,
 		...CN_OCC_CITES,
 		...SOVIET_CITES.map((cite, i) => ({ label: `SOVIET paper money ${i}`, cite })),
 		...UNUSED_CITES,

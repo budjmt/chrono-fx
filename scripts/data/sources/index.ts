@@ -2622,6 +2622,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/in.ernet.dli.2015.190041'
 		}
 	},
+	'pogrebetsky-1924': {
+		id: 'pogrebetsky-1924',
+		name: 'Pogrebetsky, Money and notes of the Russian Far East, 1914–1924 (Harbin, 1924): the yen in Siberian roubles',
+		url: 'https://archive.org/details/denezhnoeobraschenieidenezhnyeznakidaln24',
+		license: 'Public domain (published 1924)',
+		ref: {
+			type: 'book',
+			author: 'Pogrebetsky, M. I.',
+			date: '1924',
+			title:
+				'Denezhnoe obrashchenie i denezhnye znaki Dal’nego Vostoka za period voiny i revoliutsii (1914–1924)',
+			detail: 'the yen in Siberian notes, pp. 30 and 124',
+			publisher: 'Harbin',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/denezhnoeobraschenieidenezhnyeznakidaln24'
+		}
+	},
 	'felt-1839': {
 		id: 'felt-1839',
 		name: 'Felt, An Historical Account of Massachusetts Currency (1839)',

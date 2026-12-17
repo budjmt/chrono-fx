@@ -648,6 +648,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/continentalpaper00phil',
 		text: 'https://archive.org/download/continentalpaper00phil/continentalpaper00phil_djvu.txt'
 	},
+	// R-096: the Russian Far East's money, 1914–1924; Kolchak's Siberian notes against the yen.
+	'pogrebetsky-1924': {
+		citation:
+			'Погребецкий, М. И. (1924). Денежное обращение и денежные знаки Дальнего Востока за период войны и революции (1914–1924). Харбин, pp. 30 and 124',
+		url: 'https://archive.org/details/denezhnoeobraschenieidenezhnyeznakidaln24',
+		text: 'https://archive.org/download/denezhnoeobraschenieidenezhnyeznakidaln24/denezhnoeobraschenieidenezhnyeznakidaln24_djvu.txt'
+	},
 	// R-093: Massachusetts's scale of depreciation for the new emission of 1780.
 	'felt-1839': {
 		citation:

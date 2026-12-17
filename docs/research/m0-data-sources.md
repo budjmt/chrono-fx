@@ -1863,6 +1863,24 @@ the user decided), with display-only links at par from the currency each replace
   p. 200), so none of these can be valued in dollars, and the yuans stop in 1941.
 - **Open:** a value for the yen in 1942–1945, which would carry the yuans and South-East Asia's occupation money.
 
+### The Siberian rouble, 1919–1920 (2026-12-17, R-096)
+
+`X-RUS`, "Siberian rouble", the notes of Kolchak's Omsk government, in `scripts/data/sources/siberia.ts`, with an
+economy of its own (`RU-SIB`, no prices), as the user decided. From M. I. Pogrebetsky, _Денежное обращение и
+денежные знаки Дальнего Востока за период войны и революции (1914–1924)_ (Harbin, 1924; public domain, archive.org
+`denezhnoeobraschenieidenezhnyeznakidaln24`), read from the page images; transcription in
+`docs/research/investigations/R-096-russia-1917-1924/data/pogrebetsky-yen.csv`.
+
+- **Rates:** the yen's mean price in Siberian notes by month in Vladivostok: April–December 1919 (12.58 to 153.11,
+  p. 30, from the State Bank's records, which the author says run "a little above" the market) and February–June
+  1920 (106.75 to 2,061 on 25 June, p. 124). The year is the mean of its months (derived) through the yen's rate: D,
+  because the notes fell twelvefold within 1919 and twentyfold in 1920. Harbin's Exchange Committee's market series
+  for 1919 (p. 30; nine-month mean 61.40 against Vladivostok's 58.45) is in the note.
+- **Years:** put out from late 1918, replaced in the Far East by the Primorye reform of 5 June 1920. The catalog has
+  1919–1920, the years with a rate, so that 1918 doesn't take another rouble's.
+- **Not used:** the credit rouble's price of the yen in Vladivostok, 1916–1918 (p. 22), and the Primorye notes after
+  June 1920 (19.12 to the yen in late June, 36.70 in July, p. 124): leads for R-096.
+
 ### Occupied China's prices, 1941–1945 (2026-12-17, R-095)
 
 The yuans of the Federal Reserve Bank of China (`X-CNF`, Beijing) and the Central Reserve Bank (`X-CNN`, Nanking and
@@ -1898,7 +1916,8 @@ Hong Kong in the war has been found, so it converts in its own years only.
 - **Rates:** the Debtor and Creditor (Occupation Period) Ordinance (No. 24 of 1948), Schedule, paragraph 3, in the
   1950 revised edition of the Laws of Hong Kong, Cap. 250, pp. 50–51 (University of Hong Kong, Historical Laws of
   Hong Kong Online; the earlier item address gave a 404, and the site doesn't answer scripts, so it was read from
-  the scan for the user through their browser on 2026-12-17, not checked against the scan by Claude Code): Hong
+  the scan for the user through their browser on 2026-12-17, then checked by Claude Code against the page image in
+  a copy in the user's cache): Hong
   Kong dollars "to be taken as equivalent to 1,000 military yen": 800 through 1942; 600 to April 1943, then 560,
   520, 480, 390, 320 and 280 from October; 260, 200, 160, 120, 120, 90, 80, 60, 48, 40, 32 and 24 in 1944; 20, 16,
   16, 16, 12, 8, 4 in January–July 1945, 4 for 1–15 August, "Nil" after. Yen per pound = 1,000 ÷ the figure × 16,

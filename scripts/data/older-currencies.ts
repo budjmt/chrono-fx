@@ -1988,6 +1988,21 @@ export const OLDER: OlderCurrency[] = [
 		cite: wiki('Mengjiang Bank', 'opened on 1 December 1937, on Gulou West Street in Kalgan')
 	},
 	{
+		// R-096: Kolchak's Siberian notes, valued through the yen (sources/siberia.ts). Put out from late
+		// 1918; from 1919 here, the first year with a rate, so that 1918 doesn't take another rouble's.
+		id: 'X-RUS',
+		name: 'Siberian rouble',
+		aliases: ['sibznaki', 'sibirki', 'Omsk rouble', 'Kolchak', 'Siberia', 'White movement'],
+		issuers: ['RU'],
+		region: 'asia',
+		years: [1919, 1920],
+		economy: 'RU-SIB',
+		cite: doc('pogrebetsky-1924', [
+			'Средний курс иены на сибзнаки был',
+			'на сибирские денежные знаки'
+		])
+	},
+	{
 		// R-095: the Japanese military yen, Hong Kong's only legal tender in the occupation; valued by
 		// Hong Kong's law of 1948 for settling debts (sources/hongkong-occupation.ts). No prices. From
 		// 1942: introduced on 26 December 1941, and a 1941 here takes the Hong Kong dollar's yearly rate.

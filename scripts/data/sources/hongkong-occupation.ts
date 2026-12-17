@@ -3,7 +3,8 @@
  * under the Debtor and Creditor (Occupation Period) Ordinance (No. 24 of 1948), as printed in the
  * Schedule, paragraph 3, of its 1950 revised edition (Laws of Hong Kong, Cap. 250, pp. 50–51), from
  * the University of Hong Kong's Historical Laws of Hong Kong Online. Read from the scan for the user
- * through their browser on 2026-12-17 (the site doesn't answer scripts); every figure legible.
+ * through their browser on 2026-12-17 (the site doesn't answer scripts), then checked figure by
+ * figure against the page image in a copy the user saved; every figure legible.
  *
  * It values debts, not trade: through 1942 it takes 1,000 yen as HK$800, where the occupation's
  * official rate was HK$2, then HK$4, to the yen. No price index for Hong Kong in the war has been

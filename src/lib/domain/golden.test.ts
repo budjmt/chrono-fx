@@ -1357,6 +1357,14 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(100, 'X-HKJ', 1944, 'USD', 1944, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('values the Siberian rouble through the yen by Pogrebetsky’s Vladivostok means (R-096)', () => {
+		// 1919: April–December's mean, 526.11 / 9 roubles to the yen (p. 30).
+		const rus = history.fx['X-RUS']!;
+		near(at(rus, 1919)! / at(history.fx.JPY!, 1919)!, 526.11 / 9, 1e-5);
+		expect(run(100, 'X-RUS', 1919, 'USD', 1919, 'cti')).toMatchObject({ tier: 'D' });
+		expect(at(rus, 1918) ?? null).toBeNull();
+	});
+
 	it('carries the occupation yuans of North and Central China back to 1941 by Wong’s prices (R-095)', () => {
 		// Table 6 (1936 = 100): Beijing 518 in December 1941; 1942's mean in Shanghai.
 		const nc = history.cpi['CN-NC']!;

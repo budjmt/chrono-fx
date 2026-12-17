@@ -1274,6 +1274,12 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
     m0-data-sources.md).
   - Still open: Burma, the Netherlands Indies and Oceania; `X-CNF`'s prices for 1938–1940; the yuans' rates after
     1941 (the yen has none).
+  - Later the same day: Hong Kong's schedule checked by Claude Code against the page image (a copy the user saved).
+    Huff, _World War II and Southeast Asia_ (Cambridge, 2020; the user's copy): Burma's real value of currency
+    (Figure 3.3, p. 102) is a chart only, from Rangoon's prices in the Bank of Japan's _Nihon kin'yū-shi shiryō_,
+    p. 385 (appendix to chapter 3, p. 423), the volume restricted to users in Japan. Malaya's line uses the same
+    volume's Singapore wholesale prices to December 1944, which Huff says rose "substantially" faster than the
+    British cost of living the app uses. Burma stays open on that volume.
 
 <a id="r-096"></a>
 
@@ -1312,6 +1318,9 @@ the White governments' notes.
   of the yen in Kolchak's Siberian notes, April 1919 – June 1920 (Harbin and Vladivostok, pp. 30 and 124), and in
   the credit rouble at Vladivostok, 1916–1918 (p. 22). Enough to value a Siberian rouble through the yen; not
   integrated, waiting on the user's decision. [Report](investigations/R-096-russia-1917-1924/REPORT.md).
+- **2026-12-17, Claude Code** (commit `R-096: …`), as the user decided: `X-RUS`, "Siberian rouble", 1919–1920, valued
+  through the yen by Vladivostok's monthly means (D), an economy of its own with no prices. See
+  m0-data-sources.md. Still open here: Ukraine, the other White governments, and the Primorye notes of 1920–1922.
 
 <a id="r-097"></a>
 

@@ -164,6 +164,12 @@ export const CONTEXT: Record<
 		context:
 			'Continental currency, 1777–1781: Pennsylvania’s legal scale of depreciation, the dollars of the Continental bills for one Spanish dollar, month by month; the year’s mean, valued at the Spanish dollar’s silver.'
 	},
+	'pogrebetsky-1924': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Kolchak’s Siberian rouble, 1919–1920: the yen’s price in it by month in Vladivostok, through the notes’ collapse, as a Harbin economist recorded it in 1924. The year’s mean through the yen.'
+	},
 	'felt-1839': {
 		group: 'fx',
 		tier: 'D',
