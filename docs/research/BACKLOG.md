@@ -2502,9 +2502,11 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   estadístico 1897, p. LXV). The peso's `$` has one stroke: the yearbook of 1886 prints two, like the cifrão, but
   the Diario Oficial of 1916, 1936 and 1956 one. Then X-PLB `zł` (Kraków's gazette, 1948, no. 1, p. 2) and X-SVP
   `đ`, after the amount with no space (Chính Luận, Saigon, 15 March 1972: "Giá 600,000đ"), not Wikipedia's `Đ`.
+  Then X-NIR `C$` (Monografía de Managua, 1964, an advertisement: "a un costo anual de C$230.00") and X-LSP
+  `L.S.` (France's report on Syria and Lebanon for 1923, p. 49: "était de L. S. 9,775,900").
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
-  - **The successor's sign, from an article the two share:** ALK and X-ALF `L`; NIC and X-NIR `C$`; X-KPA `₩`;
-    X-LAL and X-LRK `₭`; VNN `₫`; X-KHL `៛`; X-QDR `QR`; X-LSP `LS`; X-GNR `FG`; X-MGC `FC`; X-THS
+  - **The successor's sign, from an article the two share:** ALK and X-ALF `L`; NIC `C$`; X-KPA `₩`;
+    X-LAL and X-LRK `₭`; VNN `₫`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`; X-MGC `FC`; X-THS
     `฿`.
   - **In the infobox but not the text:** the later Yugoslav dinars (YUN, X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`;
     MCF `F`; X-HTB `G`.
