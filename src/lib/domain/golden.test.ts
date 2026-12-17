@@ -213,6 +213,12 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'GBP', 1820, 'X-VGC', 1820)).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Latvian ruble in 1919 at 2 papiermarks; the Greek phoenix at the drachma of 1832', () => {
+		near(amount(run(1, 'X-LVU', 1919, 'X-DEP', 1919)), 2, 1e-4);
+		near(amount(run(1, 'X-GRP', 1830, 'X-FRR', 1830)), 0.9, 1e-4);
+		expect(run(1, 'X-GRP', 1830, 'X-FRR', 1830)).toMatchObject({ tier: 'D' });
+	});
+
 	it('the Sarawak dollar before 1898 at the Mexican dollar', () => {
 		const r = run(1, 'MXP', 1880, 'X-SKD', 1880);
 		near(amount(r), 1, 1e-6);

@@ -2205,6 +2205,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   first ratings of the piece of eight (Crosby 1875, pp. 22, 289; Chalmers p. 6). New Jersey goes in for 1681 (West Jersey,
   the sterling shilling at 18d) and 1686–1702 (East Jersey, the crown at 7s 1d; D after 1686), from Leaming and Spicer
   (1881 edn, pp. 434, 287); 1682–1685 is empty.
+  The Latvian ruble in 1919 at 2 papiermarks (C) and the Greek phoenix 1828–1831 at the drachma of 1832 (D) go in.
+  Still without values: the Afghan rupee 1891–1922 (no weight given), the lats 1922–1923 (on gold, weight not given),
+  the gold yuan, the old Taiwan dollar, the North Korean won of 1947 and the đồng of 1975 (no rates), and the mon
+  (left without a conversion in R-038).
   New Hampshire 1709–1745 by Bullock's prices of silver in its bills (8s an ounce in 1709 to 35s in 1745, pp. 212,
   222, 230, 238; read from the page images), Connecticut 1709–1712 at the 6s dollar (D), Grenada 1763–1766 at the
   Windward dollar of 8s 3d (D; McCusker doubts it) and the Virgin Islands 1799–1838 at the same dollar, 16 to the

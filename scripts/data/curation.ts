@@ -1156,6 +1156,30 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'X-LVU',
+		to: 'X-DEP',
+		ratio: 0.5,
+		years: [1919, 1919],
+		tier: 'C',
+		note: 'Derived from a fixed rate. On 27 March 1919 the Latvian ruble was fixed at 2 German papiermarks (1 ostmark, 1.5 imperial rubles). The later years, to the lats of 1922 at 50 rubles, have no rate.',
+		cite: wiki(
+			'Latvian ruble',
+			'On 27 March 1919 the exchange rates for the Latvian ruble were fixed at 1 ostmark, 2 papiermarks and 1.5 imperial rubles.'
+		)
+	},
+	{
+		id: 'X-GRP',
+		to: 'X-FRR',
+		ratio: 1 / 0.9,
+		years: [1828, 1831],
+		tier: 'D',
+		note: 'Derived from a fixed rate, carried back. The drachma of 1832 replaced the phoenix at par, and is valued at 0.9 franc from 1832 (below); the phoenix is taken at the same. In 1831 the government issued 300,000 phoenixes in unbacked paper.',
+		cite: wiki(
+			'Phoenix (currency)',
+			'In 1832, with the arrival of King Otto as King of Greece, the currency system was reformed and the Drachma was introduced to replace the Phoenix at par - 1 Drachma = 1 Phoenix.'
+		)
+	},
+	{
 		id: 'NPR',
 		to: 'INR',
 		ratio: 1.6,
