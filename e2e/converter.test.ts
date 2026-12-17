@@ -208,24 +208,28 @@ test.describe('time dimension (M2)', () => {
 		await expect(list.getByRole('option', { selected: true })).toContainText('ZMW');
 	});
 
-	test('keeps every code clear of its name, and the names in line', async ({ page }) => {
-		await page.goto('/?from=USD&to=EUR&amount=1');
-		await page.getByRole('button', { name: /Target currency/ }).click();
-		const rows = page.locator('#to-picker-listbox [role="option"]');
-		await expect.poll(() => rows.count()).toBeGreaterThan(200);
-		const codes = await rows.evaluateAll((all) =>
-			all.map((row) => {
-				row.scrollIntoView();
-				const code = row.querySelector('.code')!;
-				const name = row.querySelector('.name')!.getBoundingClientRect().left;
-				const end = code.getBoundingClientRect().left + code.scrollWidth;
-				return { code: code.textContent!.trim(), clear: end <= name, name };
-			})
-		);
-		expect(codes.filter((c) => !c.clear).map((c) => c.code)).toEqual([]);
-		const first = codes[0]!.name;
-		expect(codes.filter((c) => c.name !== first).map((c) => c.code)).toEqual([]);
-	});
+	test(
+		'keeps every code clear of its name, and the names in line',
+		{ tag: '@mobile' },
+		async ({ page }) => {
+			await page.goto('/?from=USD&to=EUR&amount=1');
+			await page.getByRole('button', { name: /Target currency/ }).click();
+			const rows = page.locator('#to-picker-listbox [role="option"]');
+			await expect.poll(() => rows.count()).toBeGreaterThan(200);
+			const codes = await rows.evaluateAll((all) =>
+				all.map((row) => {
+					row.scrollIntoView();
+					const code = row.querySelector('.code')!;
+					const name = row.querySelector('.name')!.getBoundingClientRect().left;
+					const end = code.getBoundingClientRect().left + code.scrollWidth;
+					return { code: code.textContent!.trim(), clear: end <= name, name };
+				})
+			);
+			expect(codes.filter((c) => !c.clear).map((c) => c.code)).toEqual([]);
+			const first = codes[0]!.name;
+			expect(codes.filter((c) => c.name !== first).map((c) => c.code)).toEqual([]);
+		}
+	);
 
 	test('pins a year and keeps it in the URL', async ({ page }) => {
 		await page.goto('/?from=USD&to=EUR&amount=100');
@@ -453,29 +457,31 @@ test.describe('time dimension (M2)', () => {
 		await expect(summary).toContainText('EUR');
 	});
 
-	test('keeps the options on one line, the rest in a menu where they don’t fit', async ({
-		page
-	}) => {
-		const method = page.getByRole('group', { name: 'Method' });
-		const codes = page.getByRole('group', { name: 'Currency codes' });
-		const menu = page.getByRole('button', { name: 'Display', exact: true });
-		await page.setViewportSize({ width: 1280, height: 900 });
-		await page.goto('/?from=GBP&fromYear=1950&to=USD&amount=100');
-		await expect(method).toBeVisible();
-		await expect(menu).toHaveCount(0);
-		const top = async (l: typeof method) => Math.round((await l.boundingBox())!.y);
-		expect(await top(codes)).toBe(await top(method));
-		expect(await top(page.getByRole('group', { name: 'Amounts' }))).toBe(await top(method));
+	test(
+		'keeps the options on one line, the rest in a menu where they don’t fit',
+		{ tag: '@mobile' },
+		async ({ page }) => {
+			const method = page.getByRole('group', { name: 'Method' });
+			const codes = page.getByRole('group', { name: 'Currency codes' });
+			const menu = page.getByRole('button', { name: 'Display', exact: true });
+			await page.setViewportSize({ width: 1280, height: 900 });
+			await page.goto('/?from=GBP&fromYear=1950&to=USD&amount=100');
+			await expect(method).toBeVisible();
+			await expect(menu).toHaveCount(0);
+			const top = async (l: typeof method) => Math.round((await l.boundingBox())!.y);
+			expect(await top(codes)).toBe(await top(method));
+			expect(await top(page.getByRole('group', { name: 'Amounts' }))).toBe(await top(method));
 
-		await page.setViewportSize({ width: 390, height: 800 });
-		await expect(codes).toHaveCount(0);
-		await menu.click();
-		await codes.getByRole('radio', { name: 'Hide' }).check();
-		await expect(page.locator('.result .summary')).not.toContainText('GBP');
-		await page.keyboard.press('Escape');
-		await page.setViewportSize({ width: 1280, height: 900 });
-		await expect(codes.getByRole('radio', { name: 'Hide' })).toBeChecked();
-	});
+			await page.setViewportSize({ width: 390, height: 800 });
+			await expect(codes).toHaveCount(0);
+			await menu.click();
+			await codes.getByRole('radio', { name: 'Hide' }).check();
+			await expect(page.locator('.result .summary')).not.toContainText('GBP');
+			await page.keyboard.press('Escape');
+			await page.setViewportSize({ width: 1280, height: 900 });
+			await expect(codes.getByRole('radio', { name: 'Hide' })).toBeChecked();
+		}
+	);
 
 	test('names powers of ten instead of writing an exponent', async ({ page }) => {
 		await page.goto('/?from=USD&to=USD&amount=1234567.89');
@@ -585,7 +591,7 @@ test.describe('months of high inflation (F11)', () => {
 		await expect(months).toBeHidden();
 	});
 
-	test('keeps the amounts level, whatever is pinned', async ({ page }) => {
+	test('keeps the amounts level, whatever is pinned', { tag: '@mobile' }, async ({ page }) => {
 		await open(page, LINK.replace('&toYear=1923', ''));
 		await disclose(page, 'from', 'Month');
 		const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
@@ -659,19 +665,23 @@ test.describe('months of high inflation (F11)', () => {
 		await expect(days).toHaveCount(0);
 	});
 
-	test('switches how old money is written, beside the conversion', async ({ page }) => {
-		await open(page, '/?from=USD&fromYear=1950&to=GBP&toYear=1950&amount=10');
-		const style = page.getByRole('group', { name: 'Amounts' });
-		const menu = page.getByRole('button', { name: 'Display', exact: true });
-		if (page.viewportSize()!.width < 700) await menu.click();
-		const pounds = page.getByLabel('Amount in British Pound');
-		await expect(pounds).toHaveValue(/s/);
-		await style.getByRole('radio', { name: /Standard/ }).check();
-		await expect(pounds).toHaveValue(/^\d+\.\d\d$/);
-		// Nothing to choose between two currencies with one way of writing.
-		await open(page, '/?from=USD&to=CAD&amount=10');
-		await expect(style).toHaveCount(0);
-	});
+	test(
+		'switches how old money is written, beside the conversion',
+		{ tag: '@mobile' },
+		async ({ page }) => {
+			await open(page, '/?from=USD&fromYear=1950&to=GBP&toYear=1950&amount=10');
+			const style = page.getByRole('group', { name: 'Amounts' });
+			const menu = page.getByRole('button', { name: 'Display', exact: true });
+			if (page.viewportSize()!.width < 700) await menu.click();
+			const pounds = page.getByLabel('Amount in British Pound');
+			await expect(pounds).toHaveValue(/s/);
+			await style.getByRole('radio', { name: /Standard/ }).check();
+			await expect(pounds).toHaveValue(/^\d+\.\d\d$/);
+			// Nothing to choose between two currencies with one way of writing.
+			await open(page, '/?from=USD&to=CAD&amount=10');
+			await expect(style).toHaveCount(0);
+		}
+	);
 
 	test('offers the last steady year before', async ({ page }) => {
 		await open(page, LINK);
@@ -692,21 +702,25 @@ test.describe('months of high inflation (F11)', () => {
 });
 
 test.describe('review fixes', () => {
-	test('pins currencies with crowded histories without breaking the page', async ({ page }) => {
-		const errors: string[] = [];
-		page.on('pageerror', (e) => errors.push(String(e)));
-		// Several changeovers, symbol changes and repegs, some in the same year.
-		for (const q of [
-			'from=RUB&fromYear=1995',
-			'from=TRY&fromYear=1990',
-			'from=BYN&fromYear=2010'
-		]) {
-			await page.goto(`/?${q}&to=USD`);
-			await page.waitForSelector('html[data-hydrated]');
-			await expect(page.locator('.summary')).toBeVisible();
+	test(
+		'pins currencies with crowded histories without breaking the page',
+		{ tag: '@mobile' },
+		async ({ page }) => {
+			const errors: string[] = [];
+			page.on('pageerror', (e) => errors.push(String(e)));
+			// Several changeovers, symbol changes and repegs, some in the same year.
+			for (const q of [
+				'from=RUB&fromYear=1995',
+				'from=TRY&fromYear=1990',
+				'from=BYN&fromYear=2010'
+			]) {
+				await page.goto(`/?${q}&to=USD`);
+				await page.waitForSelector('html[data-hydrated]');
+				await expect(page.locator('.summary')).toBeVisible();
+			}
+			expect(errors).toEqual([]);
 		}
-		expect(errors).toEqual([]);
-	});
+	);
 
 	test('marks changeovers and fixed-rate changes on the year slider', async ({ page }) => {
 		await page.goto('/?from=TRY&fromYear=1990&to=USD');
@@ -842,27 +856,29 @@ test.describe('year sliders', () => {
 		await expect(page.locator('#from-pin-year')).toHaveValue('211 BCE');
 	});
 
-	test('a long track gives recent years more room, and the thumb follows its scale', async ({
-		page
-	}) => {
-		await page.goto('/?from=GBP&fromYear=1300&to=USD&amount=1');
-		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-		const slider = sourceSlider(page);
-		await expect(slider).toHaveAttribute('min', '1209');
-		const at1900 = await tickAt(page, '1900');
-		await page.mouse.click(at1900.x, at1900.y);
-		expect(Math.abs(Number(await slider.inputValue()) - 1900)).toBeLessThanOrEqual(3);
-		await expect(slider).toBeFocused();
-		const { track } = at1900;
-		await page.mouse.click(track.x + track.width * 0.95, at1900.y);
-		expect(Number(await slider.inputValue())).toBeGreaterThanOrEqual(1990);
+	test(
+		'a long track gives recent years more room, and the thumb follows its scale',
+		{ tag: '@mobile' },
+		async ({ page }) => {
+			await page.goto('/?from=GBP&fromYear=1300&to=USD&amount=1');
+			await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+			const slider = sourceSlider(page);
+			await expect(slider).toHaveAttribute('min', '1209');
+			const at1900 = await tickAt(page, '1900');
+			await page.mouse.click(at1900.x, at1900.y);
+			expect(Math.abs(Number(await slider.inputValue()) - 1900)).toBeLessThanOrEqual(3);
+			await expect(slider).toBeFocused();
+			const { track } = at1900;
+			await page.mouse.click(track.x + track.width * 0.95, at1900.y);
+			expect(Number(await slider.inputValue())).toBeGreaterThanOrEqual(1990);
 
-		// Typed, the thumb goes to the year's place on the scale.
-		await page.locator('#from-pin-year').fill('1900');
-		await expect(slider).toHaveValue('1900');
-		const thumb = (await page.locator('.pin').first().locator('.thumb').boundingBox())!;
-		expect(Math.abs(thumb.x + thumb.width / 2 - at1900.x)).toBeLessThan(2);
-	});
+			// Typed, the thumb goes to the year's place on the scale.
+			await page.locator('#from-pin-year').fill('1900');
+			await expect(slider).toHaveValue('1900');
+			const thumb = (await page.locator('.pin').first().locator('.thumb').boundingBox())!;
+			expect(Math.abs(thumb.x + thumb.width / 2 - at1900.x)).toBeLessThan(2);
+		}
+	);
 
 	test('a short track stays linear, without labels', async ({ page }) => {
 		await page.goto('/?from=USD&fromYear=1950&to=EUR&amount=1');

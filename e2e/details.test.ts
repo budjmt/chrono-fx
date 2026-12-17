@@ -14,79 +14,87 @@ async function details(page: Page, code: string, name: RegExp) {
 	return dialog;
 }
 
-test('the pictures beside the large one show whole, and never scroll sideways', async ({
-	page
-}) => {
-	const dialog = await details(page, 'RUB', /^Details of Russian Ruble/);
-	const column = dialog.locator('.viewer .thumbs');
-	await expect(column.getByRole('button').first()).toBeVisible();
-	expect(await column.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
-	const box = (await column.boundingBox())!;
-	for (const t of await column.getByRole('button').all()) {
-		const b = (await t.boundingBox())!;
-		expect(b.x).toBeGreaterThanOrEqual(box.x - 0.5);
-		expect(b.x + b.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+test(
+	'the pictures beside the large one show whole, and never scroll sideways',
+	{ tag: '@mobile' },
+	async ({ page }) => {
+		const dialog = await details(page, 'RUB', /^Details of Russian Ruble/);
+		const column = dialog.locator('.viewer .thumbs');
+		await expect(column.getByRole('button').first()).toBeVisible();
+		expect(await column.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+		const box = (await column.boundingBox())!;
+		for (const t of await column.getByRole('button').all()) {
+			const b = (await t.boundingBox())!;
+			expect(b.x).toBeGreaterThanOrEqual(box.x - 0.5);
+			expect(b.x + b.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+		}
 	}
-});
+);
 
-test('the lightbox keeps its pictures in a row under the one shown, which stays put', async ({
-	page
-}) => {
-	const dialog = await details(page, 'RUB', /^Details of Russian Ruble/);
-	await dialog.locator('.viewer .large').click();
-	const gallery = page.getByRole('dialog', { name: 'Pictures' });
-	const strip = gallery.getByRole('group', { name: 'Pictures' });
-	await expect(strip).toBeInViewport({ ratio: 1 });
-	const at = async () => (await strip.boundingBox())!;
-	const before = await at();
-	const scroll = () => strip.evaluate((e) => e.scrollLeft);
-	const left = await scroll();
-	// A thumbnail in view, chosen: neither the row nor its scroll moves. (Whole in view, as the
-	// test's click would otherwise scroll it in itself.)
-	await strip.getByRole('button').nth(2).click();
-	await strip.getByRole('button').nth(1).click();
-	await expect(strip.getByRole('button').nth(1)).toHaveAttribute('aria-pressed', 'true');
-	const shown = await scroll();
-	await strip
-		.getByRole('button')
-		.nth(2)
-		.evaluate((b: HTMLElement) => b.click());
-	await expect(strip.getByRole('button').nth(2)).toHaveAttribute('aria-pressed', 'true');
-	expect(await at()).toEqual(before);
-	expect(await scroll()).toBe(shown);
-	expect(shown).toBeGreaterThanOrEqual(left);
-	await expect(gallery).toHaveAccessibleName(/Pictures/);
-	await expect(page.locator('#gallery-note')).toHaveText(/3 of \d+/);
+test(
+	'the lightbox keeps its pictures in a row under the one shown, which stays put',
+	{ tag: '@mobile' },
+	async ({ page }) => {
+		const dialog = await details(page, 'RUB', /^Details of Russian Ruble/);
+		await dialog.locator('.viewer .large').click();
+		const gallery = page.getByRole('dialog', { name: 'Pictures' });
+		const strip = gallery.getByRole('group', { name: 'Pictures' });
+		await expect(strip).toBeInViewport({ ratio: 1 });
+		const at = async () => (await strip.boundingBox())!;
+		const before = await at();
+		const scroll = () => strip.evaluate((e) => e.scrollLeft);
+		const left = await scroll();
+		// A thumbnail in view, chosen: neither the row nor its scroll moves. (Whole in view, as the
+		// test's click would otherwise scroll it in itself.)
+		await strip.getByRole('button').nth(2).click();
+		await strip.getByRole('button').nth(1).click();
+		await expect(strip.getByRole('button').nth(1)).toHaveAttribute('aria-pressed', 'true');
+		const shown = await scroll();
+		await strip
+			.getByRole('button')
+			.nth(2)
+			.evaluate((b: HTMLElement) => b.click());
+		await expect(strip.getByRole('button').nth(2)).toHaveAttribute('aria-pressed', 'true');
+		expect(await at()).toEqual(before);
+		expect(await scroll()).toBe(shown);
+		expect(shown).toBeGreaterThanOrEqual(left);
+		await expect(gallery).toHaveAccessibleName(/Pictures/);
+		await expect(page.locator('#gallery-note')).toHaveText(/3 of \d+/);
 
-	// The arrows, and the keyboard's, step through them.
-	await gallery.getByRole('button', { name: 'Next picture' }).click();
-	await expect(page.locator('#gallery-note')).toHaveText(/4 of \d+/);
-	await page.keyboard.press('ArrowLeft');
-	await expect(page.locator('#gallery-note')).toHaveText(/3 of \d+/);
-	await gallery.getByRole('button', { name: 'Previous picture' }).click();
-	await gallery.getByRole('button', { name: 'Previous picture' }).click();
-	await expect(gallery.getByRole('button', { name: 'Previous picture' })).toBeDisabled();
-	expect(await at()).toEqual(before);
-});
+		// The arrows, and the keyboard's, step through them.
+		await gallery.getByRole('button', { name: 'Next picture' }).click();
+		await expect(page.locator('#gallery-note')).toHaveText(/4 of \d+/);
+		await page.keyboard.press('ArrowLeft');
+		await expect(page.locator('#gallery-note')).toHaveText(/3 of \d+/);
+		await gallery.getByRole('button', { name: 'Previous picture' }).click();
+		await gallery.getByRole('button', { name: 'Previous picture' }).click();
+		await expect(gallery.getByRole('button', { name: 'Previous picture' })).toBeDisabled();
+		expect(await at()).toEqual(before);
+	}
+);
 
-test('the lightbox opens with the picture chosen inline in view in its row', async ({ page }) => {
-	const dialog = await details(page, 'RUB', /^Details of Russian Ruble/);
-	const column = dialog.locator('.viewer .thumbs').getByRole('button');
-	const last = (await column.count()) - 1;
-	await column.nth(last).evaluate((b: HTMLElement) => b.click());
-	await dialog.locator('.viewer .large').click();
-	const strip = page.getByRole('dialog', { name: 'Pictures' }).getByRole('group', {
-		name: 'Pictures'
-	});
-	const thumb = strip.getByRole('button').nth(last);
-	await expect(thumb).toHaveAttribute('aria-pressed', 'true');
-	await expect
-		.poll(async () => {
-			const [s, t] = [(await strip.boundingBox())!, (await thumb.boundingBox())!];
-			return t.x >= s.x - 0.5 && t.x + t.width <= s.x + s.width + 0.5;
-		})
-		.toBe(true);
-});
+test(
+	'the lightbox opens with the picture chosen inline in view in its row',
+	{ tag: '@mobile' },
+	async ({ page }) => {
+		const dialog = await details(page, 'RUB', /^Details of Russian Ruble/);
+		const column = dialog.locator('.viewer .thumbs').getByRole('button');
+		const last = (await column.count()) - 1;
+		await column.nth(last).evaluate((b: HTMLElement) => b.click());
+		await dialog.locator('.viewer .large').click();
+		const strip = page.getByRole('dialog', { name: 'Pictures' }).getByRole('group', {
+			name: 'Pictures'
+		});
+		const thumb = strip.getByRole('button').nth(last);
+		await expect(thumb).toHaveAttribute('aria-pressed', 'true');
+		await expect
+			.poll(async () => {
+				const [s, t] = [(await strip.boundingBox())!, (await thumb.boundingBox())!];
+				return t.x >= s.x - 0.5 && t.x + t.width <= s.x + s.width + 0.5;
+			})
+			.toBe(true);
+	}
+);
 
 test('the lightbox swipes between pictures, and zooms by pinch, wheel and double tap', async ({
 	page
@@ -346,24 +354,26 @@ test('the quotation page shows what it is given as text, and links only to the w
 	await expect(page.locator('#source a')).toHaveCount(0);
 });
 
-test('a quotation’s lines, its source’s too, end where the article’s below it do', async ({
-	page
-}) => {
-	const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
-	const history = dialog.locator('section.history');
-	// The article, not its "Loading…" line, which goes when the article comes.
-	await expect(history.locator('.attribution')).toBeVisible();
-	const article = (await history.locator(':scope > p').first().boundingBox())!;
-	const right = article.x + article.width;
-	const quote = history.locator('blockquote').first();
-	const text = (await quote.locator('p').first().boundingBox())!;
-	expect(Math.abs(text.x + text.width - right)).toBeLessThan(2);
-	// Its source and translate line wraps inside the same edge.
-	for (const link of await quote.locator('footer a').all()) {
-		const box = await link.boundingBox();
-		if (box) expect(box.x + box.width).toBeLessThanOrEqual(right + 1);
+test(
+	'a quotation’s lines, its source’s too, end where the article’s below it do',
+	{ tag: '@mobile' },
+	async ({ page }) => {
+		const dialog = await details(page, 'X-XMS', /^Details of Merovingian solidus/);
+		const history = dialog.locator('section.history');
+		// The article, not its "Loading…" line, which goes when the article comes.
+		await expect(history.locator('.attribution')).toBeVisible();
+		const article = (await history.locator(':scope > p').first().boundingBox())!;
+		const right = article.x + article.width;
+		const quote = history.locator('blockquote').first();
+		const text = (await quote.locator('p').first().boundingBox())!;
+		expect(Math.abs(text.x + text.width - right)).toBeLessThan(2);
+		// Its source and translate line wraps inside the same edge.
+		for (const link of await quote.locator('footer a').all()) {
+			const box = await link.boundingBox();
+			if (box) expect(box.x + box.width).toBeLessThanOrEqual(right + 1);
+		}
 	}
-});
+);
 
 test('every currency icon opens its pictures large', async ({ page }) => {
 	await page.goto('/');
@@ -440,19 +450,23 @@ test('a card values by gold the years before its prices, with no empty rate line
 	await expect(card.getByRole('button', { name: /Gold: 1252–1531/ })).toBeVisible();
 });
 
-test('cards in a row are the same height, their coverage level', async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Browse currencies' }).click();
-	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
-	await dialog.getByRole('searchbox').fill('franc');
-	const cards = dialog.getByRole('article');
-	await expect(cards.nth(1)).toBeVisible();
-	const [a, b] = await Promise.all([cards.nth(0).boundingBox(), cards.nth(1).boundingBox()]);
-	if (a && b && Math.abs(a.y - b.y) < 1) {
-		expect(Math.abs(a.height - b.height)).toBeLessThan(1);
+test(
+	'cards in a row are the same height, their coverage level',
+	{ tag: '@mobile' },
+	async ({ page }) => {
+		await page.goto('/');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		await dialog.getByRole('searchbox').fill('franc');
+		const cards = dialog.getByRole('article');
+		await expect(cards.nth(1)).toBeVisible();
+		const [a, b] = await Promise.all([cards.nth(0).boundingBox(), cards.nth(1).boundingBox()]);
+		if (a && b && Math.abs(a.y - b.y) < 1) {
+			expect(Math.abs(a.height - b.height)).toBeLessThan(1);
+		}
 	}
-});
+);
 
 test('the details show what a currency with no prices or rates is valued by, over its own years, with sources on hover', async ({
 	page

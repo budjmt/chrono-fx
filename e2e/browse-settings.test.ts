@@ -40,42 +40,46 @@ test.describe('browse dialog (S4–S5)', () => {
 		).toHaveAttribute('aria-pressed', 'true');
 	});
 
-	test('filters, then assigns the chosen card to the chosen side', async ({ page }) => {
-		await ready(page);
-		await page.getByRole('button', { name: 'Browse currencies' }).click();
-		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
-		await expect(dialog).toBeVisible();
+	test(
+		'filters, then assigns the chosen card to the chosen side',
+		{ tag: '@mobile' },
+		async ({ page }) => {
+			await ready(page);
+			await page.getByRole('button', { name: 'Browse currencies' }).click();
+			const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+			await expect(dialog).toBeVisible();
 
-		await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('mark');
-		await showFilters(dialog);
-		await dialog.getByLabel('Status').selectOption('historical');
-		await dialog.getByLabel('Region').selectOption('europe');
+			await dialog.getByRole('searchbox', { name: 'Search currencies' }).fill('mark');
+			await showFilters(dialog);
+			await dialog.getByLabel('Status').selectOption('historical');
+			await dialog.getByLabel('Region').selectOption('europe');
 
-		const card = dialog
-			.getByRole('article')
-			.filter({ has: page.getByRole('heading', { name: /Deutsche Mark/ }) });
-		await expect(card).toContainText('Deutsche Mark');
-		await expect(card).toContainText('1948–2002');
-		await expect(card).toContainText(/Became\s*EUR/);
-		// Coverage comes from the summary file, with its reliability, over the mark's own years.
-		await expect(
-			card.getByRole('button', { name: /^Prices: 1948–2002, reliability/ })
-		).toBeVisible();
+			const card = dialog
+				.getByRole('article')
+				.filter({ has: page.getByRole('heading', { name: /Deutsche Mark/ }) });
+			await expect(card).toContainText('Deutsche Mark');
+			await expect(card).toContainText('1948–2002');
+			await expect(card).toContainText(/Became\s*EUR/);
+			// Coverage comes from the summary file, with its reliability, over the mark's own years.
+			await expect(
+				card.getByRole('button', { name: /^Prices: 1948–2002, reliability/ })
+			).toBeVisible();
 
-		// Filters sit on one line; the reliability filter uses the legend's swatches.
-		await dialog.getByRole('radio', { name: 'Secondary or better' }).check();
-		await expect(card).toBeVisible();
-		await dialog.getByRole('checkbox', { name: 'Favorites only' }).check();
-		await expect(card).toBeHidden();
-		await dialog.getByRole('checkbox', { name: 'Favorites only' }).uncheck();
+			// Filters sit on one line; the reliability filter uses the legend's swatches.
+			await dialog.getByRole('radio', { name: 'Secondary or better' }).check();
+			await expect(card).toBeVisible();
+			await dialog.getByRole('checkbox', { name: 'Favorites only' }).check();
+			await expect(card).toBeHidden();
+			await dialog.getByRole('checkbox', { name: 'Favorites only' }).uncheck();
 
-		// Each card can be used for either side.
-		await card.getByRole('button', { name: 'Use Deutsche Mark as target' }).click();
-		await expect(dialog).toBeHidden();
-		await expect(page.getByRole('button', { name: /Target currency/ })).toContainText('DEM');
-		// Focus returns to what opened the dialog.
-		await expect(page.getByRole('button', { name: 'Browse currencies' })).toBeFocused();
-	});
+			// Each card can be used for either side.
+			await card.getByRole('button', { name: 'Use Deutsche Mark as target' }).click();
+			await expect(dialog).toBeHidden();
+			await expect(page.getByRole('button', { name: /Target currency/ })).toContainText('DEM');
+			// Focus returns to what opened the dialog.
+			await expect(page.getByRole('button', { name: 'Browse currencies' })).toBeFocused();
+		}
+	);
 
 	test('a lineage link far down the list scrolls its card into view at once', async ({ page }) => {
 		await ready(page);
@@ -201,7 +205,7 @@ test.describe('browse dialog (S4–S5)', () => {
 		await expect(ecu).toBeInViewport();
 	});
 
-	test('sorts either way', async ({ page }) => {
+	test('sorts either way', { tag: '@mobile' }, async ({ page }) => {
 		await ready(page);
 		await page.getByRole('button', { name: 'Browse currencies' }).click();
 		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
@@ -457,53 +461,94 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 		).toEqual([]);
 	};
 
+	// One test a screen, so they spread over the workers: each audit takes seconds.
+	const screens: [string, (page: Page) => Promise<void>][] = [
+		[
+			'converter',
+			async (page) => {
+				await ready(page, '/?from=DEM&fromYear=1975&to=USD&amount=100');
+				await expect(page.getByText(/≈/)).toBeVisible();
+				await audit(page, 'converter');
+			}
+		],
+		[
+			'long tracks',
+			async (page) => {
+				// Both sides on long tracks: their labelled years and drawn thumbs.
+				await ready(page, '/?from=GBP&fromYear=1450&to=XRD&toYear=44BCE&amount=100');
+				await expect(page.locator('.pin').nth(1).locator('.tick').first()).toBeVisible();
+				await audit(page, 'long tracks');
+			}
+		],
+		[
+			'months and shillings',
+			async (page) => {
+				await ready(page, '/?from=ARA&fromYear=1989-07&to=GBP&toYear=1950&amount=1000');
+				await page.locator('.pin-slot summary').filter({ hasText: 'Month' }).click();
+				await expect(page.getByRole('group', { name: 'Month for the source' })).toBeVisible();
+				await audit(page, 'months and shillings');
+			}
+		],
+		[
+			'days',
+			async (page) => {
+				await ready(page, '/?from=X-DEP&fromYear=1923-11-15&to=USD&amount=1000');
+				await page.locator('.pin-slot summary').filter({ hasText: 'Month' }).click();
+				await page.locator('.pin-slot summary').filter({ hasText: 'Day' }).click();
+				await expect(page.getByRole('group', { name: 'Day for the source' })).toBeVisible();
+				await audit(page, 'days');
+			}
+		],
+		[
+			'picker',
+			async (page) => {
+				await ready(page, '/?from=X-DEP&fromYear=1923-11-15&to=USD&amount=1000');
+				await page.getByRole('button', { name: /Source currency/ }).click();
+				// Just the open picker: the rest of the page is audited above, and targets the
+				// popup covers for now (the slider) would otherwise count as too small.
+				await audit(page, 'picker', '.picker');
+			}
+		],
+		[
+			'browse',
+			async (page) => {
+				await ready(page, '/?from=X-DEP&fromYear=1923-11-15&to=USD&amount=1000');
+				await page.getByRole('button', { name: 'Browse currencies' }).click();
+				await expect(page.getByRole('article').first()).toBeVisible();
+				await showFilters(page.getByRole('dialog', { name: 'Browse currencies' }));
+				await audit(page, 'browse');
+			}
+		],
+		[
+			'details',
+			async (page) => {
+				await ready(page, '/?from=X-DEP&fromYear=1923-11-15&to=USD&amount=1000');
+				await page.getByRole('button', { name: 'Browse currencies' }).click();
+				await page
+					.getByRole('button', { name: /^Details of / })
+					.first()
+					.click();
+				await expect(page.getByText(/From Wikipedia,|No article found/)).toBeVisible();
+				await expect(page.getByRole('heading', { name: 'Changeovers' })).toBeVisible();
+				await audit(page, 'details');
+			}
+		],
+		[
+			'settings',
+			async (page) => {
+				await ready(page, '/?from=X-DEP&fromYear=1923-11-15&to=USD&amount=1000');
+				await page.getByRole('button', { name: 'Settings' }).click();
+				await audit(page, 'settings');
+			}
+		]
+	];
 	for (const scheme of ['light', 'dark'] as const) {
-		test(`passes axe WCAG 2.2 AA (${scheme})`, async ({ page }) => {
-			// Eight audits, each several seconds when other tests run beside it.
-			test.slow();
-			await page.emulateMedia({ colorScheme: scheme });
-			await ready(page, '/?from=DEM&fromYear=1975&to=USD&amount=100');
-			await expect(page.getByText(/≈/)).toBeVisible();
-			await audit(page, 'converter');
-
-			// Both sides on long tracks: their labelled years and drawn thumbs.
-			await ready(page, '/?from=GBP&fromYear=1450&to=XRD&toYear=44BCE&amount=100');
-			await expect(page.locator('.pin').nth(1).locator('.tick').first()).toBeVisible();
-			await audit(page, 'long tracks');
-
-			await ready(page, '/?from=ARA&fromYear=1989-07&to=GBP&toYear=1950&amount=1000');
-			await page.locator('.pin-slot summary').filter({ hasText: 'Month' }).click();
-			await expect(page.getByRole('group', { name: 'Month for the source' })).toBeVisible();
-			await audit(page, 'months and shillings');
-
-			await ready(page, '/?from=X-DEP&fromYear=1923-11-15&to=USD&amount=1000');
-			await page.locator('.pin-slot summary').filter({ hasText: 'Month' }).click();
-			await page.locator('.pin-slot summary').filter({ hasText: 'Day' }).click();
-			await expect(page.getByRole('group', { name: 'Day for the source' })).toBeVisible();
-			await audit(page, 'days');
-
-			await page.getByRole('button', { name: /Source currency/ }).click();
-			// Just the open picker: the rest of the page was audited above, and targets the
-			// popup covers for now (the slider) would otherwise count as too small.
-			await audit(page, 'picker', '.picker');
-			await page.keyboard.press('Escape');
-
-			await page.getByRole('button', { name: 'Browse currencies' }).click();
-			await expect(page.getByRole('article').first()).toBeVisible();
-			await showFilters(page.getByRole('dialog', { name: 'Browse currencies' }));
-			await audit(page, 'browse');
-			await page
-				.getByRole('button', { name: /^Details of / })
-				.first()
-				.click();
-			await expect(page.getByText(/From Wikipedia,|No article found/)).toBeVisible();
-			await expect(page.getByRole('heading', { name: 'Changeovers' })).toBeVisible();
-			await audit(page, 'details');
-			await page.keyboard.press('Escape');
-
-			await page.getByRole('button', { name: 'Settings' }).click();
-			await audit(page, 'settings');
-		});
+		for (const [name, open] of screens) {
+			test(`passes axe WCAG 2.2 AA: ${name} (${scheme})`, { tag: '@mobile' }, async ({ page }) => {
+				await page.emulateMedia({ colorScheme: scheme });
+				await open(page);
+			});
+		}
 	}
 });
 
@@ -524,45 +569,56 @@ test('a currency still in use lists the ones that split off from it in its detai
 	await expect(dialog.getByRole('heading', { name: 'Sri Lankan Rupee', level: 3 })).toBeFocused();
 });
 
-test('the grid has cards only near the view, and none of them missing in it', async ({ page }) => {
-	test.slow(); // A scroll through some 370 cards, a screen at a time.
-	await ready(page);
-	await page.getByRole('button', { name: 'Browse currencies' }).click();
-	const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
-	const cards = dialog.locator('.grid article[data-id]');
-	await expect(cards.first()).toBeVisible();
-	const all = await dialog.locator('.grid > li').count();
-	expect(all).toBeGreaterThan(200);
-	// Left idle, it doesn't make the rest.
-	await page.waitForTimeout(3000);
-	expect(await cards.count()).toBeLessThan(all / 4);
-	// Scrolled through to the end: what is in view is cards, the grid never moves by itself, and
-	// those gone far off are placeholders again.
-	const seen = await dialog.evaluate(async (d) => {
-		const box = [...d.querySelectorAll<HTMLElement>('*')].find((e) =>
-			/auto|scroll/.test(getComputedStyle(e).overflowY)
-		)!;
-		const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-		let moved = 0;
-		let missing = 0;
-		for (let y = 0; y < box.scrollHeight; y += box.clientHeight * 0.8) {
-			box.scrollTop = y;
-			await frame();
-			await new Promise((r) => setTimeout(r, 100));
-			moved = Math.max(
-				moved,
-				Math.abs(box.scrollTop - Math.min(y, box.scrollHeight - box.clientHeight))
-			);
+test(
+	'the grid has cards only near the view, and none of them missing in it',
+	{ tag: '@mobile' },
+	async ({ page }) => {
+		test.slow(); // A scroll through some 370 cards, a screen at a time.
+		await ready(page);
+		await page.getByRole('button', { name: 'Browse currencies' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Browse currencies' });
+		const cards = dialog.locator('.grid article[data-id]');
+		await expect(cards.first()).toBeVisible();
+		const all = await dialog.locator('.grid > li').count();
+		expect(all).toBeGreaterThan(200);
+		// Left idle, it doesn't make the rest.
+		await page.waitForTimeout(3000);
+		expect(await cards.count()).toBeLessThan(all / 4);
+		// Scrolled through to the end: what is in view is cards, the grid never moves by itself, and
+		// those gone far off are placeholders again.
+		const seen = await dialog.evaluate(async (d) => {
+			const box = [...d.querySelectorAll<HTMLElement>('*')].find((e) =>
+				/auto|scroll/.test(getComputedStyle(e).overflowY)
+			)!;
+			const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 			const v = box.getBoundingClientRect();
-			missing += [...box.querySelectorAll('.grid > li.slot')].filter((li) => {
-				const r = li.getBoundingClientRect();
-				return r.bottom > v.top && r.top < v.bottom;
-			}).length;
-		}
-		return { moved, missing };
-	});
-	expect(seen.missing).toBe(0);
-	// Less than a pixel: a scroll position can be a fraction of one.
-	expect(seen.moved).toBeLessThan(1);
-	expect(await cards.count()).toBeLessThan(all / 4);
-});
+			const empty = () =>
+				[...box.querySelectorAll('.grid > li.slot')].filter((li) => {
+					const r = li.getBoundingClientRect();
+					return r.bottom > v.top && r.top < v.bottom;
+				}).length;
+			let moved = 0;
+			let missing = 0;
+			// A whole screen at a time, so each part of the grid is in view once. At each stop the
+			// cards in view have two frames and 100 ms to be made, as long as they need and no more,
+			// then two frames more in which the grid must not move.
+			for (let y = 0; y < box.scrollHeight; y += box.clientHeight) {
+				box.scrollTop = y;
+				await frame();
+				const until = performance.now() + 100;
+				while (empty() && performance.now() < until) await frame();
+				await frame();
+				moved = Math.max(
+					moved,
+					Math.abs(box.scrollTop - Math.min(y, box.scrollHeight - box.clientHeight))
+				);
+				missing += empty();
+			}
+			return { moved, missing };
+		});
+		expect(seen.missing).toBe(0);
+		// Less than a pixel: a scroll position can be a fraction of one.
+		expect(seen.moved).toBeLessThan(1);
+		expect(await cards.count()).toBeLessThan(all / 4);
+	}
+);

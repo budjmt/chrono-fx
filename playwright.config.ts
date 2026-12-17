@@ -5,6 +5,11 @@ const port = Number(process.env.E2E_PORT ?? 4173);
 
 export default defineConfig({
 	testDir: 'e2e',
+	// Each test opens its own page, so a file's tests needn't share a worker: the long files
+	// would otherwise run one test at a time to the end.
+	fullyParallel: true,
+	// GitHub's runners have 4 CPUs, of which Playwright would use half.
+	workers: process.env.CI ? 4 : undefined,
 	webServer: {
 		// The single-file build is made too, for e2e/file-build.test.ts (opened via file://).
 		// It comes first: `vite preview` serves the last build's output, which must be the normal one.
@@ -18,7 +23,13 @@ export default defineConfig({
 	use: { baseURL: `http://localhost:${port}` },
 	projects: [
 		{ name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-		{ name: 'mobile', use: { ...devices['Pixel 7'] } },
+		// On a phone, only what a phone changes: the phone and tablet files, the browser's drawing,
+		// and tests tagged @mobile (a layout, a sheet or touch). The rest runs on desktop alone.
+		{
+			name: 'mobile',
+			use: { ...devices['Pixel 7'] },
+			grep: /(mobile|tablet|rendering)\.test\.ts|@mobile/
+		},
 		// Only what depends on the browser's own drawing, to keep the run short.
 		{
 			name: 'firefox',

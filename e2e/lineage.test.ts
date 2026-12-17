@@ -45,68 +45,74 @@ test('the lineage timeline shows merges, finds a family and opens a currency’s
 	await expect(page.getByRole('dialog', { name: /^Browse currencies/ })).toBeVisible();
 });
 
-test('a point where each currency starts and ends shows its card', async ({ page }) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
-	await dialog.getByRole('searchbox').fill('Czechoslovak');
-	// The Slovak koruna starts in the split and ends in the euro.
-	const dot = dialog.getByRole('button', { name: /^SKK · Slovak Koruna: show its card/ });
-	// Its start: drawn once scrolled to.
-	await reveal(dialog, dot);
-	await dot.first().scrollIntoViewIfNeeded();
-	await dot.first().hover();
-	await expect(dialog.locator('.tip')).toHaveText('SKK · Slovak Koruna');
-	await dot.first().click();
-	const card = page.locator('.card-pop');
-	await expect(card.getByRole('heading', { name: /Slovak Koruna/ })).toBeVisible();
-	await expect(card.getByRole('button', { name: /as source/ })).toBeVisible();
-	await page.keyboard.press('Escape');
-	await expect(card).toBeHidden();
-	await expect(dialog).toBeVisible();
-});
-
-test('where one currency gives way to the next, its point shows both cards', async ({
-	page
-}, testInfo) => {
-	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-	await page.getByRole('button', { name: 'Currency lineage' }).click();
-	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
-	await dialog.getByRole('searchbox').fill('Czechoslovak');
-	const card = page.locator('.card-pop');
-	const wide = (page.viewportSize()?.width ?? 0) >= 736;
-	testInfo.annotations.push({ type: 'layout', description: wide ? 'side by side' : 'halves' });
-	if (wide) {
-		const both = await reveal(
-			dialog,
-			dialog.getByRole('button', { name: /^CSK · .* → CZK · Czech Koruna: show both cards/ })
-		);
-		await both.click();
-		await expect(card.getByRole('heading')).toHaveText([/Czechoslovak/, /Czech Koruna/]);
-	} else {
-		// Cut in two: each half shows its own currency.
-		const halves = dialog.locator('.dot.half');
-		// Fitted to the screen's width, every lane across, a half is too small to choose: zoom in.
-		for (let i = 0; i < 5; i++) await dialog.getByRole('button', { name: 'Zoom in' }).click();
-		const czk = await reveal(
-			dialog,
-			dialog.getByRole('button', { name: /^CZK · Czech Koruna: show its card/ })
-		);
-		await czk.click();
-		await expect(card.getByRole('heading')).toHaveText([/Czech Koruna/]);
+test(
+	'a point where each currency starts and ends shows its card',
+	{ tag: '@mobile' },
+	async ({ page }) => {
+		await page.goto('/');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		await page.getByRole('button', { name: 'Currency lineage' }).click();
+		const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+		await dialog.getByRole('searchbox').fill('Czechoslovak');
+		// The Slovak koruna starts in the split and ends in the euro.
+		const dot = dialog.getByRole('button', { name: /^SKK · Slovak Koruna: show its card/ });
+		// Its start: drawn once scrolled to.
+		await reveal(dialog, dot);
+		await dot.first().scrollIntoViewIfNeeded();
+		await dot.first().hover();
+		await expect(dialog.locator('.tip')).toHaveText('SKK · Slovak Koruna');
+		await dot.first().click();
+		const card = page.locator('.card-pop');
+		await expect(card.getByRole('heading', { name: /Slovak Koruna/ })).toBeVisible();
+		await expect(card.getByRole('button', { name: /as source/ })).toBeVisible();
 		await page.keyboard.press('Escape');
-		// The other half of the same point, not where the Czechoslovak koruna starts in 1953.
-		const row = await czk.getAttribute('data-row');
-		await dialog
-			.getByRole('button', { name: /^CSK · .*: show its card/ })
-			.and(dialog.locator(`[data-row="${row}"]`))
-			.click();
-		await expect(card.getByRole('heading')).toHaveText([/Czechoslovak/]);
-		expect(await halves.count()).toBeGreaterThan(1);
+		await expect(card).toBeHidden();
+		await expect(dialog).toBeVisible();
 	}
-});
+);
+
+test(
+	'where one currency gives way to the next, its point shows both cards',
+	{ tag: '@mobile' },
+	async ({ page }, testInfo) => {
+		await page.goto('/');
+		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+		await page.getByRole('button', { name: 'Currency lineage' }).click();
+		const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+		await dialog.getByRole('searchbox').fill('Czechoslovak');
+		const card = page.locator('.card-pop');
+		const wide = (page.viewportSize()?.width ?? 0) >= 736;
+		testInfo.annotations.push({ type: 'layout', description: wide ? 'side by side' : 'halves' });
+		if (wide) {
+			const both = await reveal(
+				dialog,
+				dialog.getByRole('button', { name: /^CSK · .* → CZK · Czech Koruna: show both cards/ })
+			);
+			await both.click();
+			await expect(card.getByRole('heading')).toHaveText([/Czechoslovak/, /Czech Koruna/]);
+		} else {
+			// Cut in two: each half shows its own currency.
+			const halves = dialog.locator('.dot.half');
+			// Fitted to the screen's width, every lane across, a half is too small to choose: zoom in.
+			for (let i = 0; i < 5; i++) await dialog.getByRole('button', { name: 'Zoom in' }).click();
+			const czk = await reveal(
+				dialog,
+				dialog.getByRole('button', { name: /^CZK · Czech Koruna: show its card/ })
+			);
+			await czk.click();
+			await expect(card.getByRole('heading')).toHaveText([/Czech Koruna/]);
+			await page.keyboard.press('Escape');
+			// The other half of the same point, not where the Czechoslovak koruna starts in 1953.
+			const row = await czk.getAttribute('data-row');
+			await dialog
+				.getByRole('button', { name: /^CSK · .*: show its card/ })
+				.and(dialog.locator(`[data-row="${row}"]`))
+				.click();
+			await expect(card.getByRole('heading')).toHaveText([/Czechoslovak/]);
+			expect(await halves.count()).toBeGreaterThan(1);
+		}
+	}
+);
 
 test('an event with one point is one target: the point and its box', async ({ page }) => {
 	await page.goto('/');
@@ -153,7 +159,7 @@ test('commodities start where their figures begin, wheat after barley', async ({
 	await expect(page.locator('.card-pop .about')).toContainText('It is a commodity');
 });
 
-test('opens fitted to every lane, and zooms in and back', async ({ page }) => {
+test('opens fitted to every lane, and zooms in and back', { tag: '@mobile' }, async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 	await page.getByRole('button', { name: 'Currency lineage' }).click();
