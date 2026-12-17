@@ -2893,6 +2893,15 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Pooya Sedighi, Universitätsbibliothek Leipzig',
 		via: 'KENOM'
 	},
+	'Serbian National Bank 100 dinara, 1941 (KENOM 387684)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_387684/files/images/record_DE-MUS-106425_kenom_387684_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_387684/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
 	'Government of Sarawak 10 dollars, 1929 (KENOM 383273)': {
 		image:
 			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_383273/files/images/record_DE-MUS-106425_kenom_383273_vs.jpg/full/1600,/0/default.jpg',
@@ -3668,6 +3677,26 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'note',
 		crop: { x: 0, y: 0, width: 1, height: 0.5 },
 		alt: '5,000 korun note, 1943'
+	},
+	// The National Numismatic Collection's photographs show the front above the back.
+	'X-MYJ': {
+		file: 'MAL-M5c-Malaya-Japanese Occupation-One Dollar ND (1942).jpg',
+		shape: 'note',
+		crop: { x: 0, y: 0, width: 1, height: 0.5 },
+		alt: '1 dollar note, 1942'
+	},
+	'X-PHJ': {
+		file: 'PHI-106-Japanese Government (Philippines)-1 Peso (1942).jpg',
+		shape: 'note',
+		crop: { x: 0, y: 0, width: 1, height: 0.5 },
+		alt: '1 peso note, 1942'
+	},
+	// The photograph shows the front above the back.
+	'X-CNN': {
+		file: "The 10000 yuan note printed by Wang Jingwei's regime.jpg",
+		shape: 'note',
+		crop: { x: 0, y: 0, width: 1, height: 0.5 },
+		alt: '10,000 yuan note of the Central Reserve Bank of China, 1944'
 	},
 	'X-THS': {
 		file: 'Rama II era Pod Duang.jpg',
@@ -4682,6 +4711,119 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: '1 rial de Oman.jpg',
 			shape: 'note',
 			alt: '1 rial note'
+		}
+	],
+	'X-RSO': [
+		{
+			file: 'Serbian National Bank 100 dinara, 1941 (KENOM 387684)',
+			shape: 'note',
+			alt: '100 dinara note of the Serbian National Bank, 1941, a Yugoslav note overprinted'
+		}
+	],
+	'X-MYJ': [
+		{
+			file: 'MAL-M10b-Malaya-Japanese Occupation-1000 Dollars ND (1945).jpg',
+			shape: 'note',
+			alt: '1,000 dollars note, 1945'
+		},
+		{
+			file: 'MAL-M8b-Malaya-Japanese Occupation-100 Dollars ND (1944).jpg',
+			shape: 'note',
+			alt: '100 dollars note, 1944'
+		},
+		{
+			file: 'MAL-M5c-Malaya-Japanese Occupation-One Dollar ND (1942).jpg',
+			shape: 'note',
+			alt: '1 dollar note, 1942'
+		}
+	],
+	'X-PHJ': [
+		{
+			file: 'PHI-115-Japanese Government (Philippines)-1000 Pesos (1945).jpg',
+			shape: 'note',
+			alt: '1,000 pesos note, 1945'
+		},
+		{
+			file: 'PHI-112-Japanese Government (Philippines)-100 Pesos (1944).jpg',
+			shape: 'note',
+			alt: '100 pesos note, 1944'
+		},
+		{
+			file: 'PHI-106-Japanese Government (Philippines)-1 Peso (1942).jpg',
+			shape: 'note',
+			alt: '1 peso note, 1942'
+		}
+	],
+	'X-CNF': [
+		{
+			file: 'Federal Reserve Bank of China notes.jpg',
+			shape: 'note',
+			alt: 'Notes of the Federal Reserve Bank of China'
+		}
+	],
+	'X-CNN': [
+		{
+			file: "The 10000 yuan note printed by Wang Jingwei's regime.jpg",
+			shape: 'note',
+			alt: '10,000 yuan note of the Central Reserve Bank of China, 1944'
+		}
+	],
+	'X-CNJ': [
+		{
+			file: '5sen v Mengjiang-Bank 蒙疆銀行 pre1938.jpg',
+			shape: 'note',
+			alt: '5 fen note of the Mengchiang Bank'
+		}
+	],
+	'X-CNM': [
+		{
+			file: 'Manchuria. 10 Cents. 1938.JPG',
+			shape: 'coin',
+			alt: '10 fen coin, 1938'
+		},
+		{
+			file: '滿洲中央銀行五圓.jpg',
+			shape: 'note',
+			alt: '5 yuan note of the Central Bank of Manchukuo'
+		},
+		{
+			file: 'Manchukuo fiber coin.jpg',
+			shape: 'coin',
+			alt: '5 fen coin of pressed fibre, from the last years of the war'
+		}
+	],
+	'X-HRN': [
+		{
+			file: '5000 kuna 1. rujna 1943.jpg',
+			shape: 'note',
+			alt: '5,000 kuna note, 1943'
+		},
+		{
+			file: 'Banknote (AM 1954.73.2).jpg',
+			shape: 'note',
+			alt: '1 kuna note, 1942'
+		},
+		{
+			file: '100 kuna 26. svibnja 1941.jpg',
+			shape: 'note',
+			alt: '100 kuna note, 1941'
+		}
+	],
+	'X-HTL': [
+		{
+			file: 'Monnaie - Saint-Domingue, Toussaint Louverture, 1 escalin, Saint-Domingue, 1802 - btv1b113369669 (1 of 2).jpg',
+			shape: 'coin',
+			alt: '1 escalin of Toussaint Louverture, 1802'
+		},
+		{
+			file: 'Monnaie - Saint-Domingue, colonie française, 4 escalins, Le Cap, 1781 - btv1b11336992r (1 of 2).jpg',
+			shape: 'coin',
+			alt: '4 escalins of Le Cap, 1781'
+		},
+		{
+			file: 'Monnaie - Saint-Domingue, colonie française, 1 escalin, Le Cap, 1781 - btv1b11336989g (1 of 2).jpg',
+			shape: 'coin',
+			alt: '1 escalin of Le Cap, 1781'
 		}
 	],
 	'X-THS': [

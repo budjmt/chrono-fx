@@ -436,6 +436,19 @@ note (ucoin and Ron Wise's World Paper Money), the Gambian pound's 4 shillings o
 source), the 2018 dobra (nothing on Commons but the poster), and Commons's other ouguiya coins of
 2017–2018 (ucoin). The American Numismatic Society holds the somalo and its centesimi of 1950,
 the Saidi rial notes of 1970 and the Gambian coins of 1966, but its records of them have no photographs.
+The occupation currencies of R-095: the Federal Reserve Bank of China yuan has a photograph of three
+of its notes from the uploader's collection, the Central Reserve Bank of China yuan its 10,000 yuan
+of 1944 (the icon, its front), the Mengjiang yuan a Mengchiang Bank 5 fen note, and the Manchukuo
+yuan a 5 yuan note, a 10 fen coin of 1938 (CC BY-SA 4.0) and a 5 fen coin of pressed fibre; nearly
+all of Commons's other notes of these banks were copied from Banknote.ws, Primal Trek, banknotes.com
+or NumisBids and were left out. The Croatian kuna of 1941–1945 has 5,000 kuna of 1943 and 100 kuna of
+1941 (CC BY-SA 4.0) and the Auckland Museum's 1 kuna of 1942 (CC BY 4.0). The Serbian dinar of
+1941–1944 has the G+D Stiftung (formerly HVB) collection's 100 dinara of 1941 through KENOM (CC
+BY-NC-ND 4.0); that collection's records of the 1,000 dinara of 1942 and the 100 dinara of 1943 show
+each other's photographs, so they were left out. The Japanese occupation dollar of Malaya and peso of the Philippines have the National Numismatic
+Collection's notes of 1942, 1944 and 1945 (the icons the 1 dollar and 1 peso of 1942, their fronts).
+The Saint-Domingue livre has the BnF's 4 escalins
+and 1 escalin of Le Cap (1781) and Toussaint Louverture's 1 escalin of 1802.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.
