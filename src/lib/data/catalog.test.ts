@@ -455,6 +455,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-MMR')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-ITN')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-SOM')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-PRP')?.notation).toMatchObject({ position: 'before', space: false });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});

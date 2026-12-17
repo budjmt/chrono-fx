@@ -8747,6 +8747,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'si vende tale prodotto a So. 260 al Q.le'
 		)
 	},
+	// Before the amount, with no space: “$226,328”.
+	'X-PRP': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Íñigo Abbad y Lasierra, Historia geográfica, civil y natural de la Isla de San Juan Bautista de Puerto-Rico, annotated by José Julián Acosta (Puerto-Rico, Imprenta de Acosta, 1866), p. 230, editor’s note',
+			'https://archive.org/details/historiageografi00abba/page/n249',
+			'Los productos de sus riquezas ascendieron en 1863 á $226,328 segun declaracion de los propietarios'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
