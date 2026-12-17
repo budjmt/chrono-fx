@@ -249,7 +249,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-OTK    | Ottoman kuruş (1688–1844)                 | B (7)  | A (9)  |                           | a symbol                                                          |
 | X-PAC    | Pennsylvania pound                        | B (8)  | A (9)  |                           | a symbol                                                          |
 | X-PLM    | Polish marka                              | A (9)  | A (9)  |                           | 600+ characters of text                                           |
-| X-PRP    | Puerto Rican peso                         | D (3)  | A (9)  |                           | a symbol                                                          |
 | X-PTR    | Portuguese real                           | A (9)  | A (9)  |                           | 600+ characters of text                                           |
 | X-QDR    | Qatar and Dubai riyal                     | D (4)  | A (9)  | History                   | a symbol                                                          |
 | X-RIC    | Rhode Island pound                        | A (9)  | A (9)  |                           | a symbol                                                          |
@@ -487,6 +486,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-PHJ    | Japanese military peso                    | B (7)  | A (10) |                           |                                                                   |
 | X-PLB    | Polish złoty                              | A (9)  | A (10) |                           |                                                                   |
 | X-PLO    | Polish złoty (to 1842)                    | A (9)  | A (10) | First złoty               |                                                                   |
+| X-PRP    | Puerto Rican peso                         | D (4)  | A (10) |                           |                                                                   |
 | X-PYP    | Paraguayan peso                           | A (9)  | A (10) |                           |                                                                   |
 | X-RHP    | Rhodesian pound                           | B (8)  | A (10) |                           |                                                                   |
 | X-RNP    | Rhodesia and Nyasaland pound              | B (7)  | A (10) |                           |                                                                   |

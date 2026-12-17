@@ -9805,6 +9805,14 @@ export const CITED_SYMBOLS: Record<
 		),
 		note: 'Printed with two strokes, like the cifrão.'
 	},
+	'X-PRP': {
+		symbol: '$',
+		cite: read(
+			'Íñigo Abbad y Lasierra, Historia geográfica, civil y natural de la Isla de San Juan Bautista de Puerto-Rico, annotated by José Julián Acosta (Puerto-Rico, Imprenta de Acosta, 1866), p. 230, editor’s note',
+			'https://archive.org/details/historiageografi00abba/page/n249',
+			'Los productos de sus riquezas ascendieron en 1863 á $226,328 segun declaracion de los propietarios'
+		)
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(
