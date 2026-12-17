@@ -54,6 +54,7 @@ describe('statesItsYears', () => {
 		expect(statesItsYears(1650, 1931, 'a coin of 1649 and 1933')).toBe(false);
 		expect(statesItsYears(-322, -30, 'until 30 bc')).toBe(true);
 		expect(statesItsYears(1975, undefined, 'still in use')).toBe(false);
+		expect(statesItsYears(undefined, undefined, 'a troy ounce of silver')).toBe(true);
 	});
 });
 

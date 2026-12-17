@@ -2062,8 +2062,42 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-XWT',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-wheat',
+					'The archaeological record suggests that wheat was first cultivated in the regions of the Fertile Crescent around 9600 BC.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-XBL',
+		excerpts: [
+			en(
+				doc(
+					'enwiki-barley',
+					'One of the first cultivated grains, it was domesticated in the Fertile Crescent around 9000 BC, giving it nonshattering spikelets and making it much easier to harvest.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-barley',
+					'In ancient Mesopotamia, barley was used as a form of money, the standard unit of weight for barley, and hence of value, being the shekel.'
+				)
+			)
+		]
+	},
+	{
 		id: 'X-XWG',
 		excerpts: [
+			en(
+				doc('enwiki-wage', [
+					'Wages were paid in the Middle Kingdom of ancient Egypt',
+					'Codex Hammurabi Law 234 (c. 1755–1750 BC) stipulated a 2-shekel prevailing wage for each 60-gur (300-bushel) vessel constructed in an employment contract between a shipbuilder and a ship-owner.'
+				])
+			),
 			en(
 				wiki(
 					'Shekel',
@@ -5324,6 +5358,23 @@ export const HISTORIES: History[] = [
 		id: 'XAU',
 		excerpts: [
 			en(
+				DEBEN(
+					'Stone weights from the Old Kingdom have been found, weighing about 13.6 g (0.48 oz; 0.44 ozt), giving presumed value of the gold deben, e.g. the weighing stone of king Userkaf.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-gold',
+					'The first known coins containing gold were struck in Lydia, Asia Minor, around 600 BC.'
+				)
+			),
+			en(
+				doc(
+					'enwiki-croeseid',
+					'Croesus is credited with issuing the first true gold coins with a standardised purity for general circulation'
+				)
+			),
+			en(
 				doc(
 					'enwiki-gold-as-an-investment',
 					'Gold has been used throughout history as money and has been a relative standard for currency equivalents specific to economic regions or countries, until recent times. Many European countries implemented gold standards in the latter part of the 19th century until these were temporarily suspended in the financial crises involving World War I.'
@@ -5770,6 +5821,19 @@ export const HISTORIES: History[] = [
 	{
 		id: 'XAG',
 		excerpts: [
+			en(
+				doc('enwiki-silver', [
+					'Silver was known in prehistoric times',
+					'the three metals of group 11, copper, silver, and gold, occur in the elemental form in nature and were probably used as the first primitive forms of money as opposed to simple bartering.'
+				])
+			),
+			en(
+				wiki('Shekel', [
+					'A shekel or sheqel',
+					'is an ancient Mesopotamian coin, usually of silver. A shekel was first a unit of weight of a value that varied over time and by issuing authority.',
+					'Use of the word was first attested in c. 2150 BC under the reign of Naram-Sin of Akkad, and later in c. 1700 BC in the Code of Hammurabi.'
+				])
+			),
 			en(
 				doc(
 					'enwiki-silver-as-an-investment',

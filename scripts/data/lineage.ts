@@ -828,6 +828,14 @@ export const LINEAGE_CITES: { label: string; cite: Citation }[] = [
 			'Le 16 pluviôse an V (4 février 1797), le mandat territorial est retiré de la circulation.'
 		)
 	},
+	// R-079: the end of the Athenian drachm, for the display-only X-XAR → X-XRD link.
+	{
+		label: 'X-XAR → X-XRD',
+		cite: book('kroll-1993-agora26', 15, [
+			'enables us to place the formal end of the New Style silver in that year',
+			'the decision was taken to abandon the drachm for the denarius'
+		])
+	},
 	// R-050: the stavraton's value in hyperpyra.
 	{
 		label: 'X-XBH → X-XBT',
@@ -1930,10 +1938,15 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Constantine’s gold solidus (c. 312) took over as the coin the empire counted in; the denarius, by then a unit of account, kept falling: “the solidus was worth 275,000 increasingly debased denarii”.'
 	}),
-	link('X-XAR', 'X-XRD', '-0145', 1, 'D', {
-		...WIKI('Ancient drachma', '2026-12-07'),
+	// By the user's decision (2026-12-16): when Athens gave up the drachm, after Philippi, not when
+	// Greece came under Rome (146 BCE).
+	link('X-XAR', 'X-XRD', '-0041', 1, 'C', {
+		source: 'kroll-1993-agora26',
+		citation:
+			'Kroll, J. H. (1993). The Athenian Agora, vol. XXVI: The Greek Coins. Princeton: American School of Classical Studies at Athens, p. 15',
+		url: 'https://www.ascsa.edu.gr/uploads/media/oa_ebooks/oa_agora/Agora_XXVI.pdf',
 		informational: true,
-		note: 'Under Rome (Greece from 146 BCE) the drachma was reckoned with the denarius, each about 4 g of silver: “a silver drachma (or denarius), which constituted a day’s wage for a manual laborer”.'
+		note: 'After the Battle of Philippi in 42/1 BCE Athens ended its New Style silver: “the decision was taken to abandon the drachm for the denarius”. Each about 4 g of silver; one to one is how they were reckoned, not a legal rate.'
 	}),
 	link('X-XRS', 'X-XBH', '1092', 8, 'D', {
 		...WIKI('Hyperpyron', '2026-12-07'),

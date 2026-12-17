@@ -45,13 +45,16 @@ export function yearInText(year: number, lower: string): boolean {
 
 /**
  * Whether lowercased text states a currency's first or last year, or the year after its last: the year a
- * source gives for its replacement ("until 1932" for a currency whose last year is 1931).
+ * source gives for its replacement ("until 1932" for a currency whose last year is 1931). One with no
+ * years at all (silver, wheat, a day's wage) has none to state, and counts.
  */
 export function statesItsYears(
 	from: number | undefined,
 	to: number | undefined,
 	lower: string
 ): boolean {
+	// A commodity or a wage has no years to state (the user's decision, 2026-12-16).
+	if (from === undefined && to === undefined) return true;
 	const years = [from, to, to === undefined ? undefined : to + 1];
 	return years.some((y) => y !== undefined && yearInText(y, lower));
 }

@@ -1085,6 +1085,20 @@ export const SOURCES: Record<string, Source> = {
 			publisher: 'Dumbarton Oaks'
 		}
 	},
+	'kroll-1993-agora26': {
+		id: 'kroll-1993-agora26',
+		name: 'Kroll, The Athenian Agora XXVI: The Greek Coins (1993): the end of the Athenian drachm',
+		url: 'https://www.ascsa.edu.gr/uploads/media/oa_ebooks/oa_agora/Agora_XXVI.pdf',
+		license: 'CC BY-NC-ND (American School of Classical Studies at Athens); short quotes',
+		ref: {
+			type: 'book',
+			author: 'Kroll, J. H.',
+			date: '1993',
+			title: 'The Athenian Agora, vol. XXVI: The Greek Coins',
+			detail: 'pp. 5, 15',
+			publisher: 'American School of Classical Studies at Athens'
+		}
+	},
 	'grierson-doc5-1999': {
 		id: 'grierson-doc5-1999',
 		name: 'Grierson, Dumbarton Oaks Catalogue of Byzantine Coins, vol. 5 (1999): the hyperpyron’s weights and the stavraton',

@@ -5,19 +5,19 @@
 			"bytes": 1011204
 		},
 		"core/details.json": {
-			"version": "details-a82cbf842786",
-			"bytes": 652853
+			"version": "details-13baa467e0a6",
+			"bytes": 655633
 		},
 		"core/history.json": {
-			"version": "history-49bc9a824304",
-			"bytes": 3887472
+			"version": "history-a4a0b2462cc9",
+			"bytes": 3887972
 		},
 		"core/monthly.json": {
 			"version": "monthly-99baf1df1351",
 			"bytes": 118812
 		},
 		"core/summary.json": {
-			"version": "summary-94157ee47b37",
+			"version": "summary-b81fa6522025",
 			"bytes": 185095
 		}
 	}

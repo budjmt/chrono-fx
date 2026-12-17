@@ -1296,6 +1296,43 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20250622131813id_/https://ca.wikipedia.org/wiki/Seca_de_Mallorca',
 		html: true
 	},
+	// R-079: first uses of silver, gold, wheat, barley and wages, for the pages without years.
+	'enwiki-wheat': {
+		citation: 'Wikipedia, “Wheat” (Internet Archive copy, 2026-12-02)',
+		url: 'https://en.wikipedia.org/wiki/Wheat',
+		text: 'https://web.archive.org/web/20261202031642id_/https://en.wikipedia.org/wiki/Wheat',
+		html: true
+	},
+	'enwiki-barley': {
+		citation: 'Wikipedia, “Barley” (Internet Archive copy, 2026-12-06)',
+		url: 'https://en.wikipedia.org/wiki/Barley',
+		text: 'https://web.archive.org/web/20261206224820id_/https://en.wikipedia.org/wiki/Barley',
+		html: true
+	},
+	'enwiki-wage': {
+		citation: 'Wikipedia, “Wage” (Internet Archive copy, 2026-12-16)',
+		url: 'https://en.wikipedia.org/wiki/Wage',
+		text: 'https://web.archive.org/web/20261216084108id_/https://en.wikipedia.org/wiki/Wage',
+		html: true
+	},
+	'enwiki-silver': {
+		citation: 'Wikipedia, “Silver” (Internet Archive copy, 2026-12-12)',
+		url: 'https://en.wikipedia.org/wiki/Silver',
+		text: 'https://web.archive.org/web/20261212092001id_/https://en.wikipedia.org/wiki/Silver',
+		html: true
+	},
+	'enwiki-gold': {
+		citation: 'Wikipedia, “Gold” (Internet Archive copy, 2026-12-14)',
+		url: 'https://en.wikipedia.org/wiki/Gold',
+		text: 'https://web.archive.org/web/20261214210710id_/https://en.wikipedia.org/wiki/Gold',
+		html: true
+	},
+	'enwiki-croeseid': {
+		citation: 'Wikipedia, “Croeseid” (Internet Archive copy, 2026-12-06)',
+		url: 'https://en.wikipedia.org/wiki/Croeseid',
+		text: 'https://web.archive.org/web/20261206120346id_/https://en.wikipedia.org/wiki/Croeseid',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
