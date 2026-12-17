@@ -2180,6 +2180,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   222, 230, 238; read from the page images), Connecticut 1709–1712 at the 6s dollar (D), Grenada 1763–1766 at the
   Windward dollar of 8s 3d (D; McCusker doubts it) and the Virgin Islands 1799–1838 at the same dollar, 16 to the
   doubloon (D; Chalmers pp. 73, 76, 82). Georgia 1735–1764 has no rate in Bullock or Chalmers.
+  The Sarawak dollar 1858–1897 at the Mexican dollar (C), the Straits' silver dollar before 1898. Still empty: the
+  colón 1896–1899 (silver until gold redemption in July 1900, Young pp. 195–196), the gourde 1872–1880 (no par
+  before the 5 francs of 1881), the Indies guilder 1817–1853, Georgia 1735–1764.
   Bolivia's sol (1827–1863) from Mitre, El monedero de los Andes (1986, open on the Internet Archive): the colonial
   real to 1829 (C), then the moneda feble of 8 dineros at the old weight (D; discounted up to 35% at the coast).
   Nepal's mohar now runs 1650–1931 from Rhodes, Gabrisch and Valdettaro (1989, the user's borrowed copy): its silver

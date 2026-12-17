@@ -1156,6 +1156,18 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'X-SKD',
+		to: 'MXP',
+		ratio: 1,
+		years: [1858, 1897],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The Sarawak dollar stood at par with the Straits Settlements’ dollar from its introduction; before the Straits dollar of 1898–1903, the Straits reckoned in Spanish and then Mexican silver dollars (Wikipedia, “Straits dollar”), so the Sarawak dollar is taken at the Mexican peso.',
+		cite: wiki(
+			'Sarawak dollar',
+			'The dollar remained at par with the Straits dollar and its successor the Malayan dollar, the currency of Malaya and Singapore, from its introduction until both currencies were replaced by the Malaya and British Borneo dollar in 1953.'
+		)
+	},
+	{
 		id: 'X-FRR',
 		to: 'USD',
 		ratio: 24.057 / 4.5,

@@ -206,6 +206,12 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'GBP', 1820, 'X-VGC', 1820)).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Sarawak dollar before 1898 at the Mexican dollar', () => {
+		const r = run(1, 'MXP', 1880, 'X-SKD', 1880);
+		near(amount(r), 1, 1e-6);
+		expect(r).toMatchObject({ tier: 'C' });
+	});
+
 	it('the boliviano of 1864 as five francs’ silver until 1908', () => {
 		near(amount(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')) * 31.1034768, 22.5, 1e-5);
 		expect(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'D' });
