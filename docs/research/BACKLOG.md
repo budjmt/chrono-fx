@@ -2746,6 +2746,7 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
     ("FG", "F.G.", "francs guinéens"), TMM (in Turkmen, Russian and Turkish) or NIC (the archive's texts
     about Nicaragua in 1988–91 are American). The French _Journal officiel_, which gave the kip, writes the riel
     only as the word "riels" in the issues the full-text search found.
+    Slovene newspapers of 1994 on dLib.si write the Serbian dinars as the word "dinarjev", not a sign.
   - **Settled:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but writing of the time has
     `kr.`, as EEK's documents have `kr`.
 
