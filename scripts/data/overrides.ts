@@ -9605,7 +9605,7 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/tu-dien-thuc-vat-hoc/page/n198',
 			'Giá : 10,00đ'
 		),
-		note: 'Books of the years print their price so, after the amount with no space: “Giá: 0đ.90” (Hanoi, 1979), “Giá : 30,00đ” (Ho Chi Minh City, 1983).'
+		note: 'Other books of the years space it: “Giá: 0 đ.90” (Hanoi, 1979), with the đ between the đồng and the hào, and “Giá : 30,00 đ” (Ho Chi Minh City, 1983).'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
