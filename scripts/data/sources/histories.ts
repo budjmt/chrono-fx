@@ -75,6 +75,94 @@ const LATER_LEEWARDS = en(
 
 export const HISTORIES: History[] = [
 	{
+		// R-079 (2026-12-17): the occupation currencies of R-095, from their articles.
+		id: 'X-HKJ',
+		excerpts: [
+			en(
+				wiki('Japanese military currency (1937–1945)', [
+					'After the Hong Kong Government surrendered to the Japanese Imperial Army on 25 December 1941, the Japanese authorities decreed the military yen to be the legal tender of Hong Kong the following day.',
+					'The Japanese occupation also outlawed any use of Hong Kong dollar and set a deadline for exchanging dollars into yen.',
+					'When the military yen was first introduced on 26 December 1941, the exchange rate between the Hong Kong dollar and the military yen was 2 to 1. However, by October 1942, the rate was changed to 4 to 1.',
+					'As Japan became more desperate in the war effort in 1944, the Japanese military authorities in Hong Kong circulated more military yen, resulting in hyperinflation.',
+					'On 6 September 1945, the Japanese Ministry of Finance announced that all military yen became void, reducing the military yen to useless pieces of paper.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-PHJ',
+		excerpts: [
+			en(
+				wiki(
+					'Japanese government–issued Philippine peso',
+					'During World War II in the Philippines, the occupying Japanese government issued a fiat currency in several denominations; this is known as the Japanese government–issued Philippine peso'
+				)
+			),
+			en(
+				wiki(
+					'Economic history of the Philippines',
+					'The first issue in 1942 consisted of denominations of 1, 5, 10 and 50 centavos and 1, 5, and 10 Pesos.'
+				)
+			),
+			en(
+				wiki('Japanese government–issued Philippine peso', [
+					'According to one witness, 75 "Mickey Mouse" pesos, or about 35 U.S. dollars at that time, could buy one duck egg. In 1944, a box of matches cost more than 100 Mickey Mouse pesos.',
+					'Towards the end of the war, the currency underwent hyperinflation, causing a rapid increase of the denomination value of notes put into circulation.',
+					'Inflation also forced the Japanese to issue notes for 100, 500 and 1000 pesos in 1944.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-CNJ',
+		excerpts: [
+			en(
+				wiki('Mengjiang Bank', [
+					'The Chanan Bank turned out to be short-lived, however, and was soon reorganized as the Mengjiang Bank, established on 23 November 1937 and opened on 1 December 1937, on Gulou West Street in Kalgan.',
+					'In addition to banknotes, the Mengjiang Bank minted coins, which had a face partly written in Mongolian script with dating referring to the number of years since the era of Genghis Khan.',
+					'By 1945, the Mengjiang Bank had issued over 4.2 billion yuan in banknotes and coins.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-CNM',
+		excerpts: [
+			en(
+				wiki('Manchukuo yuan', [
+					'The Manchukuo yuan was the official unit of currency of Manchukuo, from June 1932 to August 1945.',
+					'The monetary unit was based on one basic pure silver patron of 23.91 grams.',
+					'Due to worldwide fluctuations in the price of silver during the 1930s, Manchukuo took the yuan off the silver standard in 1935 and subsequently pegged the yuan to, and later reached approximate exchange parity with, the Japanese yen.',
+					'To keep up with the inflationary pressures typically experienced by Japanese-controlled areas towards the end of World War II, a 1,000 yuan note was issued in 1944.',
+					'In 1948, after the end of World War II, approximately 12 billion yuan of Central Bank of Manchukou notes were redeemed by the Tung Pei Bank.'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-USN',
+		excerpts: [
+			en(
+				doc('bullock-1895', [
+					'In payment of this tax, silver and gold were made receivable at a ratio of one dollar in specie to forty in currency. As soon as paid in, the old money was to be destroyed, and replaced by bills of a new emission.',
+					'Six-tenths of these new emissions were to go to the States, and the rest were to be at the disposal of the United States.'
+				])
+			),
+			en(
+				doc(
+					'bullock-1895',
+					'they continued to circulate until after 1790, when they were received in subscription to the stocks created in order to fund the national debt.'
+				)
+			),
+			en(
+				doc(
+					'felt-1839',
+					'bills of the new emission, which began to circulate in 1780. The last paper is to be settled for at the rate of four for one of specie.'
+				)
+			)
+		]
+	},
+	{
 		// No article on Merovingian gold as such: "Tremissis" is a neighbour's (R-079).
 		id: 'X-XMS',
 		excerpts: [

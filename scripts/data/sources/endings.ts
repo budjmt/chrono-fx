@@ -4,7 +4,7 @@
  * grade counts one as "what it became" (scripts/data/doc-score.ts).
  */
 import type { CurrencyId, CurrencyNote } from '../../../src/lib/domain/types.js';
-import { book, doc, type Citation } from '../cite.js';
+import { book, doc, wiki, type Citation } from '../cite.js';
 
 interface Ending {
 	id: CurrencyId;
@@ -13,6 +13,28 @@ interface Ending {
 }
 
 export const ENDINGS: Ending[] = [
+	{
+		// R-079 (2026-12-17).
+		id: 'X-HKJ',
+		text: 'Nothing was exchanged for it: Japan’s Ministry of Finance declared all military yen void on 6 September 1945.',
+		cites: [
+			wiki(
+				'Japanese military currency (1937–1945)',
+				'On 6 September 1945, the Japanese Ministry of Finance announced that all military yen became void, reducing the military yen to useless pieces of paper.'
+			)
+		]
+	},
+	{
+		id: 'X-USN',
+		text: 'No currency replaced it. The bills went on passing until after 1790, when they were taken in subscriptions to the stock that funded the national debt; Massachusetts settled for them at four for one of specie.',
+		cites: [
+			doc(
+				'bullock-1895',
+				'they continued to circulate until after 1790, when they were received in subscription to the stocks created in order to fund the national debt.'
+			),
+			doc('felt-1839', 'The last paper is to be settled for at the rate of four for one of specie.')
+		]
+	},
 	{
 		// R-079 (2026-12-16): the user asked for a cited reason where a currency has no successor.
 		id: 'X-XCD',
