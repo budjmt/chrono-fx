@@ -6,7 +6,7 @@
  * where a footnote mark or some words are left out.
  */
 import type { CurrencyHistory, CurrencyId } from '../../../src/lib/domain/types.js';
-import { book, doc, wiki, type Citation } from '../cite.js';
+import { book, doc, read, wiki, type Citation } from '../cite.js';
 
 interface Excerpt {
 	cite: Citation;
@@ -2075,6 +2075,104 @@ export const HISTORIES: History[] = [
 				doc(
 					'zhwiki-feiliang',
 					'本部为准备废两先从上海开始实施，特规定上海市面通用银两与银本位币一元，或旧有一元银币之合原定成色者，以规元七钱一分五厘合银币一元为一定之换算率，并自本年三月十日起施行。'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-HTL',
+		excerpts: [
+			// McCusker, read by hand in the user's borrowed copy: the quotes the data already records
+			// (older-currencies.ts, SAINT_DOMINGUE), not checked again when the data is built.
+			en(
+				read(
+					'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 282',
+					'https://archive.org/details/moneyexchangeine0000mccu',
+					'The par of exchange between France and her American colonies was 133⅓ livres colonial currency (monnaie du pays) per 100 livres tournois (monnaie de France) from perhaps as early as the 1640s to 1727.'
+				)
+			),
+			en(
+				read(
+					'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 282',
+					'https://archive.org/details/moneyexchangeine0000mccu',
+					'This was the origin of the one-quarter discount or one-third advance, which was made law for all the French colonies by the arrêt of 18 November 1672'
+				)
+			),
+			en(
+				read(
+					'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 282',
+					'https://archive.org/details/moneyexchangeine0000mccu',
+					'From 1727 till 1775, and well beyond that year, the par of exchange for the French colonies (other than Canada) was 150 livres colonial currency per 100 livres tournois.'
+				)
+			),
+			en(
+				wiki(
+					'Haitian gourde',
+					'The first gourde was introduced in 1813 and replaced the livre at a rate of G 1 = 8 livres and 5 sous.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-CNF',
+		excerpts: [
+			en(
+				wiki('United Reserve Bank', [
+					'The United Reserve Bank, sometimes referred to as Federal Reserve Bank or Federated Reserve Bank (Chinese: 中國聯合準備銀行), was the central bank of the Japan-supported Provisional Government of the Republic of China (1937–1940) that governed North China in the early years of the Second Sino-Japanese War, and then of its successor the North China Political Council led by Wang Kemin.',
+					'Based in Peiping, it operated between March 1938 and August 1945.'
+				])
+			),
+			en(
+				wiki(
+					'United Reserve Bank',
+					'The bank was created on 10 March 1938 under the authority of Governor Wang Shijing, after a loss of confidence in the notes of the Bank of Chōsen which had previously been distributed by the Japanese occupation forces. It issued currency known as United Reserve Bank notes (lianyin-quan), which had the same value as the Chinese National Currency (fabi) and was pegged to the Japanese yen in the foreign exchange market.'
+				)
+			),
+			en(
+				wiki(
+					'United Reserve Bank',
+					'In its early years, the bank issued notes featuring Confucius making a rude hand gesture, an act of sabotage by the bank\'s own staff. The issuance of "rude Confucius" notes was only terminated by the Japanese occupation forces between mid-1940 and early 1941.'
+				)
+			),
+			en(
+				wiki(
+					'History of Chinese currency',
+					'The FRB issued notes in 1938 at par with Kuomintang fabi. Although initially equivalent, the Japanese banned the use of Nationalist currency in 1939 and set arbitrary exchange rates in favour of the FRB yuan. The FRB yuan was replaced by Kuomintang fabi in 1945 at 5 FRB yuan = 1 fabi.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-CNN',
+		excerpts: [
+			en(
+				wiki('Central Reserve Bank of China', [
+					'The Central Reserve Bank (Chinese: 中央儲備銀行) was the central bank of the Wang Jingwei regime that governed much of China during the Second Sino-Japanese War. Based in Nanjing and Shanghai, it operated between January 1941 and August 1945.',
+					'The bank was formally created on 21 December 1940 and started operations on 6 January 1941 in Nanjing.'
+				])
+			),
+			en(
+				wiki(
+					'Central Reserve Bank of China',
+					'The intent was to bring an end to the monetary chaos that afflicted China under Japanese occupation and to make it part of the yen zone, as had been done in Taiwan with the Bank of Taiwan, Korea with the Bank of Chōsen, and Manchukuo with the Central Bank of Manchou.'
+				)
+			),
+			en(
+				wiki(
+					'Central Reserve Bank of China',
+					'Confidence in the bank started to collapse in 1942, together with the prospects for Japanese victory in the Pacific War, leading to hyperinflation.'
+				)
+			),
+			en(
+				wiki('History of Chinese currency', [
+					'They established the Central Reserve Bank of China (中央儲備銀行, pinyin: Zhōngyāng Chǔbèi Yínháng) which began issuing CRB yuan in 1941. Although initially set at par with the Nationalist fabi, it also was arbitrarily changed to equal 0.18 Japanese military yen.',
+					"In 1945, the collaborationist regime's currency was also replaced by the Nationalist fabi at 200 CRB yuan = 1 fabi."
+				])
+			),
+			en(
+				wiki(
+					'Central Reserve Bank of China',
+					'Banknotes issued by the Central Reserve Bank bear a portrait of Sun Yat-sen, as did the earlier notes issued by the Central Bank of the Republic of China under Chiang Kai-shek.'
 				)
 			)
 		]

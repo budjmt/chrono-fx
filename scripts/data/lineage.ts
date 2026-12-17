@@ -45,6 +45,14 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	],
 	['Irish pound', 'in 1826 the Irish pound was merged with the pound sterling.'],
 	[
+		'History of Chinese currency',
+		'The FRB yuan was replaced by Kuomintang fabi in 1945 at 5 FRB yuan = 1 fabi.'
+	],
+	[
+		'History of Chinese currency',
+		"In 1945, the collaborationist regime's currency was also replaced by the Nationalist fabi at 200 CRB yuan = 1 fabi."
+	],
+	[
 		'Penny (English coin)',
 		'Pennies of the same nominal value, 1⁄240 of a pound sterling, were in circulation continuously until the creation of the Kingdom of Great Britain in 1707.'
 	],
@@ -1489,6 +1497,17 @@ export const LINEAGE: LineageLink[] = [
 		...OFFICIAL('X-YUA → BGO', book('lon-yearbook-1941-42', 186, 'Lev 1.60 (1.94)'), 186),
 		informational: true,
 		note: 'In the parts of Yugoslavia annexed by Bulgaria, the dinar was fixed at 1.60 leva in April 1941 (the last official rate had been 1.94), and replaced by the lev; Lemkin (1944, p. 264) did not know the rate. Shown for those regions only; each converts by its own value, not through this link.'
+	}),
+	// R-079: the occupation yuans' redemption into the fabi after Japan's surrender.
+	link('X-CNF', 'X-CNU', '1945', 5, 'C', {
+		...WIKI('History of Chinese currency', '2026-12-16'),
+		informational: true,
+		note: 'After Japan’s surrender the Federal Reserve Bank of China’s yuan, issued in Peking from 1938, was exchanged for the Nationalist fabi: “The FRB yuan was replaced by Kuomintang fabi in 1945 at 5 FRB yuan = 1 fabi.” Each converts by its own value, not through this link.'
+	}),
+	link('X-CNN', 'X-CNU', '1945', 200, 'C', {
+		...WIKI('History of Chinese currency', '2026-12-16'),
+		informational: true,
+		note: 'The Central Reserve Bank’s yuan of the Wang Jingwei regime was exchanged for the Nationalist fabi after the war: “the collaborationist regime’s currency was also replaced by the Nationalist fabi at 200 CRB yuan = 1 fabi.” Each converts by its own value, not through this link.'
 	}),
 	// R-095: the Central Reserve Bank's yuan, at par with the Chinese yuan it was issued beside.
 	link('X-CNU', 'X-CNN', '1941-01-06', 1, 'B', {
