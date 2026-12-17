@@ -1156,6 +1156,18 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'THB',
+		to: 'GBP',
+		ratio: 21.75,
+		years: [1902, 1902],
+		tier: 'C',
+		note: 'Derived from the rate at the change of 27 November 1902, when the baht left the silver basis at 21.75 to the pound and was then raised step by step to the peg of 13 in 1908. The years 1903–1907 have no figures.',
+		cite: wiki('Thai baht', [
+			'Until 27 November 1902, the baht was fixed on a purely silver basis, with 15 grams of silver to the baht.',
+			'Beginning at 21.75 baht per British £, the currency rose in value until, in 1908, a fixed peg to the British pound sterling was established of 13 baht per £.'
+		])
+	},
+	{
 		id: 'X-VID',
 		to: 'USD',
 		ratio: 1,

@@ -176,6 +176,10 @@ describe('golden: historical exchange rates', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('the baht in 1902 at 21.75 to the pound', () => {
+		near(amount(run(1, 'GBP', 1902, 'THB', 1902)), 21.75, 1e-3);
+	});
+
 	it('the Danish West Indian daler at the US dollar before 1904; the Angolan real at the Portuguese', () => {
 		near(amount(run(1, 'X-VID', 1880, 'USD', 1880)), 1, 1e-4);
 		expect(run(1, 'X-VID', 1880, 'USD', 1880)).toMatchObject({ tier: 'D' });

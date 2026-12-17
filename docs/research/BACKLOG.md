@@ -2236,6 +2236,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   The Danish West Indian daler 1849–1903 at the US dollar (D, inferred: countermarked US coins, and the 1904 reform's
   "from dollar" to 5 francs); the Angolan real 1750–1800 at the Portuguese real's gold (D). Not in the catalogue: the
   Danish West Indian rigsdaler (1766–1849, "4⁄5 Danish rigsdaler", Wikipedia), a candidate predecessor.
+  The baht in 1902 at 21.75 to the pound (C); 1903–1907 have no figures. Still empty, checked 2026-12-17: the Tunisian rial
+  1847–1854, the Serbian dinar 1868–1872 (bronze only before the franc par of 1873), the Honduran peso 1862–1894 (copper
+  and cupro-nickel, no weights), the Uruguayan peso 1862–1870 (the law of 1862 has no content in the sources read), the
+  Paraguayan peso 1856–1922 (paper), and Georgia 1735–1764 (needs McCusker's Georgia section; the loan had lapsed).
+  The bolívar's catalogue start (1871) is eight years before its introduction in 1879; the venezolano covers 1872–1879.
   New Hampshire 1709–1745 by Bullock's prices of silver in its bills (8s an ounce in 1709 to 35s in 1745, pp. 212,
   222, 230, 238; read from the page images), Connecticut 1709–1712 at the 6s dollar (D), Grenada 1763–1766 at the
   Windward dollar of 8s 3d (D; McCusker doubts it) and the Virgin Islands 1799–1838 at the same dollar, 16 to the
