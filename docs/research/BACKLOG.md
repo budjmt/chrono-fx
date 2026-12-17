@@ -2626,8 +2626,7 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   currency's own years. Four have since been found in writing of their years and are in `CITED_SYMBOLS` (commit
   `R-056: signs for four older currencies…`): X-AHK `K` (Statistisches Jahrbuch der Stadt Wien 1906, p. 36), X-LVT
   `Ls` (Latvijas Lauksaimnieks, 1 November 1933), X-LTS `Lt` (Žemės ūkio ministerijos metraštis 1918–1938, p. 57)
-  and X-LUR, whose Mémorial of 1935 writes `fr.`, not Wikipedia's `F`. Still without a document: X-HTA `G` (the
-  books of 1835–62 on the Internet Archive write no amounts in gourdes) and TMM `m`. CLDR has nothing for the
+  and X-LUR, whose Mémorial of 1935 writes `fr.`, not Wikipedia's `F`. Still without a document: TMM `m`. CLDR has nothing for the
   rest. A second pass, through the Internet Archive's full-text search, found eight more in documents of their
   time, each checked on the page scan (commit `R-056: signs for eight more…`): X-AHG `fl.`, X-GRR `δρχ.`, BGO
   `лв.`, X-YUA `Din`, X-PLO `złp.`, X-PLL and X-PLG `zł`, X-HUK `K`. A third pass added seven, in two more R-056
@@ -2641,7 +2640,9 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   `L.S.` (France's report on Syria and Lebanon for 1923, p. 49: "était de L. S. 9,775,900"). Then MCF `F` (Journal
   de Monaco, 10 January 1975, masthead, from a copy the user saved) and X-HTB `g.`, before the amount (Le
   Moniteur, Port-au-Prince, 15 June 1872: "cy g. 300", on the Digital Library of the Caribbean's scan); the
-  Moniteur of 28 June 1851 writes X-HTA's gourdes only in words. Then ALK `Lek`, before the amount (the back
+  Moniteur of 28 June 1851 writes the gourdes only in words, but X-HTA has `g.` too, before the amount (Le
+  Moniteur haïtien, 20 November 1847: "cent gourdes pour l'emplacement cy. . . g. 100"), found by a sweep of
+  every fifth issue of 1847–61 on dLOC. Then ALK `Lek`, before the amount (the back
   cover of Gëte, Poezi, Tirana, 1962: "Çmimi: Lek 40").
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-ALF `L`; NIC `C$`; X-KPA `₩`;
