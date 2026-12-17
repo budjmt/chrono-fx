@@ -9096,6 +9096,14 @@ const MASSACHUSETTS_STANDARDS: Standard[] = [
 	)
 ];
 const CONNECTICUT_STANDARDS: Standard[] = [
+	{
+		years: [1709, 1712],
+		grams: LAWFUL,
+		tier: 'D',
+		how: 'Connecticut’s first bills of 1709, before New England’s exchange rose from the 133 of 1702 (the 6s dollar) to 150: 83.5 g of silver to the pound (derived), taken for these years.',
+		cites: [BULLOCK_NE],
+		source: 'bullock-1900'
+	},
 	...NE_EARLY('D', 'Connecticut'),
 	{
 		years: [1749, 1750],
@@ -9134,6 +9142,40 @@ const RHODE_ISLAND_STANDARDS: Standard[] = [
 	)
 ];
 const NEW_HAMPSHIRE_STANDARDS: Standard[] = [
+	// R-024 (2026-12-17): the price of an ounce of silver in New Hampshire's paper (Bullock, from
+	// Belknap; the figures read from the page images): 20 shillings of the pound buy 31.1035 × 20 ÷
+	// the price in grams (derived).
+	...(
+		[
+			[
+				1709,
+				8,
+				230,
+				'The bills of credit had depreciated so that the price of silver had risen from',
+				'D',
+				'when the first bills were issued (the start of the rise to 29s 6d by 1739)'
+			],
+			[1718, 11, 212, 'As a result, the price of an ounce of silver rose to', 'C', ''],
+			[1719, 12, 212, 'As a result, the price of an ounce of silver rose to', 'C', ''],
+			[1734, 27, 222, 'had discredited the paper, so that silver was now selling', 'C', ''],
+			[
+				1739,
+				29.5,
+				230,
+				'The bills of credit had depreciated so that the price of silver had risen from',
+				'C',
+				''
+			],
+			[1745, 35, 238, 'At the opening of 1745, the price of silver was', 'C', '']
+		] as const
+	).map(([year, shillings, page, quote, tier, when]): Standard => ({
+		years: [year, year],
+		grams: (31.1034768 * 20) / shillings,
+		tier,
+		how: `Silver at ${shillings === 29.5 ? '29s 6d' : `${shillings}s`} an ounce in New Hampshire’s bills${when ? `, ${when}` : ''}: ${((31.1034768 * 20) / shillings).toFixed(2)} g of silver to the pound (derived). The four New England colonies’ bills circulated together, “a single currency, subject to a uniform rate of depreciation”, until 1749 (Bullock p. 209).`,
+		cites: [BULLOCK(page, quote)],
+		source: 'bullock-1900'
+	})),
 	{
 		years: [1760, 1760],
 		grams: STERLING_SILVER * (4.5 / 120),

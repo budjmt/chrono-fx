@@ -733,6 +733,22 @@ PARS['X-DMC'] = [
 ];
 PARS['X-VGC'] = [
 	{
+		years: [1799, 1838],
+		shillings: 132,
+		tier: 'D',
+		how: 'the dollar kept at 8s 3d (11 bits) when the other Leeward Islands raised it to 9s in 1798–99, and the doubloon counted as 16 dollars, so £6 12s currency; the coins in use were cut and light',
+		cites: [
+			CHALMERS(
+				73,
+				'where the old 8 s. 3 d. rating was retained, and where the dollar was still subdivided into 11 bits'
+			),
+			CHALMERS(
+				76,
+				'the doubloon, as 16 dollars, came to be the standard coin of the Leeward Islands'
+			)
+		]
+	},
+	{
 		years: [1839, 1851],
 		shillings: 128,
 		tier: 'C',
@@ -817,6 +833,20 @@ const EIGHT_PARS: Record<string, EightPar[]> = {
 				CHALMERS(49, [
 					'Barbados proceeded on 14 November 1668 to raise the piece of eight to',
 					'at the rate of five shillings per peese current money of England'
+				])
+			]
+		}
+	],
+	'X-GDC': [
+		{
+			years: [1763, 1766],
+			shillings: 8.25,
+			tier: 'D',
+			how: 'the Windward Islands’ dollar of 11 bits at 9d, 8s 3d currency, from the cession of 1763, their currency “derived from, and identical with, that of the Leewards”; McCusker thinks Grenada’s par before 1775 more likely £166.67 than this £183.33',
+			cites: [
+				CHALMERS(82, [
+					'was derived from, and identical with, that of the Leewards',
+					'rated at 8 s. 3 d. currency'
 				])
 			]
 		}

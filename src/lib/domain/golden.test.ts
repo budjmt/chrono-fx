@@ -196,6 +196,16 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-MDC', 1680, 'XAG', 1680, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('New Hampshire’s bills by the price of silver; Grenada and the Virgin Islands by the 8s 3d dollar', () => {
+		const g = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
+		near(g('X-NHC', 1734), (31.1034768 * 20) / 27, 1e-3);
+		near(g('X-NHC', 1739), (31.1034768 * 20) / 29.5, 1e-3);
+		expect(run(1, 'X-NHC', 1718, 'XAG', 1718, 'cti')).toMatchObject({ tier: 'C' });
+		near(amount(run(1, 'GBP', 1765, 'X-GDC', 1765)), 8.25 / 4.5, 1e-4);
+		near(amount(run(1, 'GBP', 1820, 'X-VGC', 1820)), 132 / 64, 1e-4);
+		expect(run(1, 'GBP', 1820, 'X-VGC', 1820)).toMatchObject({ tier: 'D' });
+	});
+
 	it('the boliviano of 1864 as five francs’ silver until 1908', () => {
 		near(amount(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')) * 31.1034768, 22.5, 1e-5);
 		expect(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'D' });
