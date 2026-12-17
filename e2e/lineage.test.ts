@@ -84,6 +84,29 @@ test(
 	}
 );
 
+test('events after a family’s last date are spread down its line, each to be clicked', async ({
+	page
+}) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Currency lineage' }).click();
+	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	// The yuan's family ends its dates in 1955; its pegs and revaluations come after.
+	await dialog.getByRole('searchbox').fill('Cowrie (Yunnan)');
+	for (const [name, pattern] of [
+		['CNY pegged, 1997', /^CNY pegged, 1997:/],
+		['CNY revalued, Jul 21, 2005', /^CNY revalued, Jul 21, 2005:/]
+	] as const) {
+		const mark = dialog.getByRole('button', { name: `${name}: show what happened` });
+		await reveal(dialog, pattern);
+		await mark.scrollIntoViewIfNeeded();
+		await mark.click();
+		await expect(page.locator('.card-pop')).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect(page.locator('.card-pop')).toBeHidden();
+	}
+});
+
 test('a changeover to a later code of the same currency shows its one card', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');

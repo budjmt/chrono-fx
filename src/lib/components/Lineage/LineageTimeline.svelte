@@ -177,6 +177,11 @@
 	const x = (l: number) => inset + (l + 0.5) * lane;
 	/** A point's size: no wider than a lane and a little, so that neighbours' points stay apart. */
 	const dot = $derived(Math.min(0.8 * rem, lane + 2));
+	/**
+	 * How far past a point it can be clicked or tapped: never onto the next lane's point, which
+	 * would then take a click aimed at this one.
+	 */
+	const reach = $derived(Math.max(0, Math.min(0.3 * rem, lane - dot)));
 	/** From a row's top to its predecessors' points, level with its date and box. */
 	const top = $derived(0.8 * rem);
 	/** From the predecessors' points down to the successors': more for branches that go further. */
@@ -196,6 +201,12 @@
 	 * break in the axis that says how long it was.
 	 */
 	const perYear = 2;
+	/** A date as a year with its fraction: a level's, or an event's between two levels. */
+	const yearOf = (year: number, date: string) => {
+		const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(date);
+		return m ? year + (Number(m[1]) - 1) / 12 + (Number(m[2]) - 1) / 365 : year;
+	};
+	const dateYear = (e: { year: number; date: string }) => yearOf(e.year, e.date);
 	const longest = $derived(10 * rem);
 	/** Rows on one date that share no currency, drawn level: one date, one box. */
 	const groups = $derived.by(() => {
@@ -227,8 +238,25 @@
 			}
 			for (const r of g) tops[r] = at;
 		});
-		const height = groups.length ? at + heights.at(-1)! + stub : 0;
-		return { tops, breaks, height };
+		// Past the last date, room for the events after it on lines still in use, to scale as far
+		// as `longest` allows (the yuan's after 1955, when a search shows its family alone).
+		const last = groups.length ? dateYear(timeline.rows[groups.at(-1)![0]!]!.event) : 0;
+		const shownIds = new Set(timeline.segments.map((s) => s.currency));
+		const latest = Math.max(
+			last,
+			...events
+				.filter((e) => shownIds.has(e.currency))
+				.map((e) => yearOf(Number(e.date.slice(0, 4)), e.date))
+		);
+		const after = {
+			from: last,
+			years: latest - last,
+			span: Math.min((latest - last) * perYear, longest)
+		};
+		const height = groups.length
+			? at + Math.max(heights.at(-1)!, after.span ? top + after.span + rem : 0) + stub
+			: 0;
+		return { tops, breaks, height, after };
 	});
 	/** A row's level, and so its group's: drops are the group's deepest, so branches stay apart. */
 	const groupDrop = $derived(
@@ -313,7 +341,13 @@
 	 * Where an arrow goes on its line: `at` from its end, or further along where another point is
 	 * too close (two events a row apart in lanes side by side).
 	 */
-	function clearOf(lineX: number, start: number, step: number, limit: number) {
+	function clearOf(
+		lineX: number,
+		start: number,
+		step: number,
+		limit: number,
+		taken: readonly { x: number; y: number }[] = []
+	) {
 		const reach = dot / 2 + 0.55 * rem;
 		/** An arrow's half-size, and a label's half-height, with a little room. */
 		const half = 0.6 * rem;
@@ -324,13 +358,21 @@
 				(b) =>
 					Math.abs(b.y - at) < label && lineX + half > b.left && lineX - half < b.left + b.width
 			) ||
-			marks.some((m) => Math.abs(m.x - lineX) < 0.4 * rem + half && Math.abs(m.y - at) < half + 3);
+			// A mark's click area, and the arrow's own reach past its size.
+			marks.some(
+				(m) =>
+					Math.abs(m.x - lineX) < 0.7 * rem + half &&
+					Math.abs(m.y - at) < 0.45 * rem + half + 0.35 * rem
+			) ||
+			// Another line's arrow, where lanes are narrower than an arrow.
+			taken.some((a) => Math.abs(a.x - lineX) < 2 * half && Math.abs(a.y - at) < 2 * half);
 		let at = start;
 		while (Math.abs(at - limit) > reach && blocked(at)) at += step;
 		return at;
 	}
-	const jumps = $derived(
-		timeline.segments.flatMap((s) => {
+	const jumps = $derived.by(() => {
+		const taken: { x: number; y: number }[] = [];
+		return timeline.segments.flatMap((s) => {
 			const from = y(s.start);
 			const to = y(s.end) - (handedOn.has(s.currency) ? breakGap : 0);
 			if (to - from < farther) return [];
@@ -338,10 +380,14 @@
 			const lineX = x(s.lane);
 			const name = label(s.currency);
 			const when = (row: number) => dateOf(timeline.rows[row]!.event.date);
+			const down = clearOf(lineX, from + at, 0.25 * rem, to, taken);
+			taken.push({ x: lineX, y: down });
+			const up = clearOf(lineX, to - at, -0.25 * rem, from, taken);
+			taken.push({ x: lineX, y: up });
 			return [
 				{
 					s,
-					y: clearOf(lineX, from + at, 0.25 * rem, to),
+					y: down,
 					down: true,
 					row: s.end.row,
 					text: s.present
@@ -350,14 +396,14 @@
 				},
 				{
 					s,
-					y: clearOf(lineX, to - at, -0.25 * rem, from),
+					y: up,
 					down: false,
 					row: s.start.row,
 					text: `To where ${name} starts, ${when(s.start.row)}`
 				}
 			];
-		})
-	);
+		});
+	});
 	let lanesBox = $state<HTMLElement>();
 	/**
 	 * Brings a currency's point in a row into view, and onto it. It may not be drawn yet, far from
@@ -448,11 +494,6 @@
 		}))
 	);
 
-	/** A date as a year with its fraction: a level's, or an event's between two levels. */
-	const yearOf = (year: number, date: string) => {
-		const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(date);
-		return m ? year + (Number(m[1]) - 1) / 12 + (Number(m[2]) - 1) / 365 : year;
-	};
 	/** Where a year falls on the axis: between the two levels around it, in proportion. */
 	const yOfYear = (year: number) => {
 		const ls = levels;
@@ -460,7 +501,10 @@
 		const at = ls.map((l) => yearOf(timeline.rows[l.first]!.event.year, l.date));
 		let i = at.findLastIndex((a) => a <= year);
 		if (i < 0) return ls[0]!.y;
-		if (i === ls.length - 1) return Math.min(height - stub, ls[i]!.y + (year - at[i]!) * perYear);
+		if (i === ls.length - 1) {
+			const { years, span } = layout.after;
+			return ls[i]!.y + (years ? Math.min(1, (year - at[i]!) / years) * span : 0);
+		}
 		const span = at[i + 1]! - at[i]!;
 		return ls[i]!.y + (span ? (year - at[i]!) / span : 0) * (ls[i + 1]!.y - ls[i]!.y);
 	};
@@ -473,7 +517,7 @@
 		inconvertible: 'made inconvertible'
 	};
 	/** A peg, devaluation or float: a notch across its currency's line, at its date. */
-	const marks = $derived(
+	const placed = $derived(
 		events.flatMap((e) => {
 			const s = timeline.segments.find((s) => s.currency === e.currency);
 			if (!s) return [];
@@ -507,9 +551,30 @@
 						: up;
 			}
 			const text = `${code(e.currency)} ${KIND[e.kind]}, ${dateOf(e.date)}`;
-			return [{ e, x: x(s.lane), y: at, text }];
+			return [{ e, x: x(s.lane), y: at, text, lo, hi }];
 		})
 	);
+	/**
+	 * Marks on one line a notch's height apart at least, so that each can be clicked: pushed down
+	 * in date order, then back up from the line's end where that runs past it.
+	 */
+	const marks = $derived.by(() => {
+		const gap = 0.9 * rem;
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
+		const lines = new Map<number, typeof placed>();
+		for (const m of placed) (lines.get(m.x) ?? lines.set(m.x, []).get(m.x)!).push(m);
+		const out: typeof placed = [];
+		for (const line of lines.values()) {
+			const ms = line.map((m) => ({ ...m })).sort((a, b) => a.y - b.y);
+			for (let i = 1; i < ms.length; i++) ms[i]!.y = Math.max(ms[i]!.y, ms[i - 1]!.y + gap);
+			for (let i = ms.length - 1; i >= 0; i--) {
+				const below = i < ms.length - 1 ? ms[i + 1]!.y - gap : Infinity;
+				ms[i]!.y = Math.min(ms[i]!.y, ms[i]!.hi, below);
+			}
+			out.push(...ms);
+		}
+		return out;
+	});
 	/**
 	 * Each event's label, beside its own points: right of them where there's room, else past the
 	 * points or labels in the way, or a step up or down, or on the left, whichever moves it least.
@@ -1190,6 +1255,9 @@
 							style:height="{height}px"
 							style:transform="scale({zoom})"
 							style:--dot="{dot}px"
+							style:--reach="{reach}px"
+							style:--notch="{Math.min(1.4 * rem, lane)}px"
+							style:--bar="{Math.min(0.8 * rem, lane - 2)}px"
 						>
 							<svg class="lines" width={lanesWidth} {height} aria-hidden="true">
 								{#each shownSegments as s (s.currency)}
@@ -1954,7 +2022,7 @@
 	.dot::after {
 		content: '';
 		position: absolute;
-		inset: -0.3rem;
+		inset: calc(-1 * var(--reach));
 		border-radius: 50%;
 	}
 	.dot:hover,
@@ -1967,12 +2035,13 @@
 		outline-offset: 2px;
 	}
 	/* A peg, devaluation or float: a short bar across the line, in the text's colour. */
+	/* As wide as its lane at most, so that marks side by side are each to be clicked. */
 	.notch {
 		position: absolute;
 		z-index: 1;
-		width: 1.4rem;
+		width: var(--notch);
 		height: 0.9rem;
-		margin: -0.45rem 0 0 -0.7rem;
+		margin: -0.45rem 0 0 calc(var(--notch) / -2);
 		padding: 0;
 		border: 0;
 		background: none;
@@ -1984,7 +2053,7 @@
 		position: absolute;
 		top: 50%;
 		left: 50%;
-		width: 0.8rem;
+		width: var(--bar);
 		height: 3px;
 		border-radius: 1.5px;
 		background: var(--text);
