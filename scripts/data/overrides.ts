@@ -8901,6 +8901,14 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'by which there appears to have been a Balance due the said Accountant of £ 165 5 9 since January 1st, 1777.'
 		)
 	},
+	'X-NHC': {
+		position: 'before',
+		cite: read(
+			'Acts and Laws of His Majesty’s Province of New-Hampshire, in New-England (Portsmouth, Daniel Fowle, 1761), the table of contents, under S',
+			'https://archive.org/details/actsandlawshism00britgoog/page/n20',
+			'Sale of Goods of the Value of £. 10, void, unless, &c.'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10110,6 +10118,14 @@ export const CITED_SYMBOLS: Record<
 			'A Journal of the Proceedings of the Legislative-Council of the State of New-Jersey (Burlington, Isaac Collins), sitting of 1780–81, p. 14, a message from the House of Assembly of early June 1781',
 			'https://archive.org/details/journalofproceed1780newj/page/n87',
 			'by which there appears to have been a Balance due the said Accountant of £ 165 5 9 since January 1st, 1777.'
+		)
+	},
+	'X-NHC': {
+		symbol: '£',
+		cite: read(
+			'Acts and Laws of His Majesty’s Province of New-Hampshire, in New-England (Portsmouth, Daniel Fowle, 1761), the table of contents, under S',
+			'https://archive.org/details/actsandlawshism00britgoog/page/n20',
+			'Sale of Goods of the Value of £. 10, void, unless, &c.'
 		)
 	},
 	'X-LTS': {
