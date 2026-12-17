@@ -1213,7 +1213,8 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   the military yen (Hong Kong dollar 0.50 then 0.25; Netherlands Indies gulden and Straits dollar 1; piastre
   0.976; baht 1.2525, 1.557, 1), but the yen has no value from July 1941 (p. 209), so none of it can be shown in
   dollars. Still open: a value for the yen in 1942–1945 (the key to every Japanese issue), and price series for
-  the occupied territories.
+  the occupied territories. The League's _Money and Banking 1942/44_, Table I (p. 21), has the yen at 27.8% of its
+  1929 gold parity to December 1940 and nothing after.
 
 <a id="r-096"></a>
 
