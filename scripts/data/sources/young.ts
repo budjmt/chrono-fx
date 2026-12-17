@@ -9,6 +9,17 @@
  * City"). A year given as a range takes the geometric mean of its high and low (derived), which is
  * the same whether the rate is read as pesos per dollar or cents per peso. From 1921 the League of
  * Nations' yearly averages are used (lon-fx.ts); Young's ranges for 1921–1922 contain them.
+ *
+ * Salvador, pp. 69 and 79: the high and low rates for sight drafts on New York, pesos per 100
+ * dollars, 1906–1923 ("Rates from 1905-1917 taken from Government reports; 1918-1923 supplied by
+ * Banco Occidental"), taken as for Guatemala. The silver pesos before 1906 are in ancient.ts.
+ * Honduras, p. 108: the yearly average rates at which the New York and Honduras Rosario Mining
+ * Company sold its gold drafts in Tegucigalpa, US cents a peso, 1912–1920; then the decree of
+ * 8 August 1918, which made American money legal tender "at the rate of 200%".
+ * Nicaragua, p. 180: the Banco Nacional's selling rates for sight drafts on New York, córdobas
+ * per 100 dollars, for June and December of each year; a year takes the mean of the two.
+ * Costa Rica, pp. 209, 221: round figures only: the gold par of 2.15 colones from 1900, "around
+ * 260" in 1915–1916, "about 450" in 1918.
  */
 import type { CurrencyId, Tier } from '../../../src/lib/domain/types.js';
 
@@ -79,6 +90,49 @@ const GUATEMALA_RANGE: Record<number, [high: number, low: number]> = {
 	1920: [45.65, 22.25]
 };
 
+/** Salvadoran pesos (colones from 1919) per 100 US dollars, the year's high and low (pp. 69, 79). */
+const SALVADOR_RANGE: Record<number, [high: number, low: number]> = {
+	1906: [237, 224],
+	1907: [262, 224],
+	1908: [269, 240],
+	1909: [285, 254],
+	1910: [303, 260],
+	1911: [258, 244],
+	1912: [255, 229],
+	1913: [255, 231],
+	1914: [350, 228],
+	1915: [311, 229],
+	1916: [293, 289],
+	1917: [275, 252],
+	1918: [264, 210],
+	1919: [215, 183]
+};
+
+/** US cents a Honduran peso, the Rosario company's yearly average (p. 108). */
+const HONDURAS_CENTS: Record<number, number> = {
+	1912: 40.9,
+	1913: 42.2,
+	1914: 41.0,
+	1915: 33.7,
+	1916: 38.6,
+	1917: 45.6,
+	1918: 49.8,
+	1919: 50.0,
+	1920: 50.0
+};
+
+/** Córdobas per 100 US dollars, June and December (p. 180); 1914 has June only. */
+const NICARAGUA_HALVES: Record<number, number[]> = {
+	1913: [101, 101],
+	1914: [101],
+	1915: [112.5, 105.5],
+	1916: [101, 101],
+	1917: [101, 101],
+	1918: [102, 101.5],
+	1919: [101.5, 101.5],
+	1920: [101.5, 102]
+};
+
 export function youngFx(): YoungRate[] {
 	const out: YoungRate[] = [];
 	for (const [y, v] of Object.entries(GUATEMALA_AVERAGE))
@@ -97,5 +151,62 @@ export function youngFx(): YoungRate[] {
 			tier: 'C',
 			note: `Between ${low.toFixed(2)} and ${high.toFixed(2)} pesos to the US gold dollar during the year, from Juan María de León, commission merchant of Guatemala City (Young 1925, p. 39); the value is their geometric mean (derived).`
 		});
+	for (const [y, [high, low]] of Object.entries(SALVADOR_RANGE))
+		out.push({
+			id: +y < 1919 ? 'X-SVO' : 'SVC',
+			year: +y,
+			value: Math.sqrt(high * low) / 100,
+			tier: 'C',
+			note: `Between ${low} and ${high} ${+y < 1919 ? 'pesos' : 'colones'} for 100 US dollars in sight drafts on New York during the year (Young 1925, ${+y < 1919 ? 'p. 69' : 'p. 79'}); the value is their geometric mean (derived).`
+		});
+	for (const [y, c] of Object.entries(HONDURAS_CENTS))
+		out.push({
+			id: 'X-HNP',
+			year: +y,
+			value: 100 / c,
+			tier: 'B',
+			note: `${c.toFixed(1)} US cents a peso, the year’s average rate at which the New York and Honduras Rosario Mining Company sold its gold drafts in Tegucigalpa (Young 1925, p. 108).`
+		});
+	for (let y = 1921; y <= 1930; y++)
+		out.push({
+			id: 'X-HNP',
+			year: y,
+			value: 2,
+			tier: 'C',
+			note: 'Derived from a fixed rate. The decree of 8 August 1918 made American money legal tender at 2 pesos to the dollar (“computing the rate of exchange at 200%”), approved by Congress on 23 January 1919; silver pesos, still current away from the coast and Tegucigalpa, traded at 2.05 to 2.35 (Young 1925, pp. 108, 116).'
+		});
+	for (const [y, halves] of Object.entries(NICARAGUA_HALVES)) {
+		const v = halves.reduce((s, x) => s + x, 0) / halves.length;
+		out.push({
+			id: 'X-NIR',
+			year: +y,
+			value: v / 100,
+			tier: 'B',
+			note: `${halves.join(' and ')} córdobas for 100 US dollars, the Banco Nacional’s selling rate for sight drafts on New York in ${halves.length === 2 ? 'June and December' : 'June'} (Young 1925, p. 180)${+y === 1915 ? ', the Anglo Central American Commercial Bank’s average selling rate' : ''}${halves.length === 2 ? '; the value is their mean (derived)' : ''}.`
+		});
+	}
+	for (let y = 1900; y <= 1913; y++)
+		out.push({
+			id: 'CRC',
+			year: y,
+			value: 2.15,
+			tier: 'C',
+			note: 'Derived from a fixed rate. The colón’s gold par, 2.15 to the dollar; “After the gold standard was inaugurated in 1900 fluctuations in exchange rates were not very great” (Young 1925, p. 221).'
+		});
+	for (const y of [1915, 1916])
+		out.push({
+			id: 'CRC',
+			year: y,
+			value: 2.6,
+			tier: 'D',
+			note: '“From the first of 1915 until about April 1917 exchange rates were fluctuating in a general way around 260” colones for 100 dollars, “although for the first month or two in 1916 they were down around 225” (Young 1925, p. 209).'
+		});
+	out.push({
+		id: 'CRC',
+		year: 1918,
+		value: 4.5,
+		tier: 'D',
+		note: 'Colones for the dollar “for 1918 they averaged about 450” for 100 dollars (Young 1925, p. 209).'
+	});
 	return out;
 }

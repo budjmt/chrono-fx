@@ -150,6 +150,18 @@ describe('golden: historical exchange rates', () => {
 		}
 	});
 
+	it('Salvador, Honduras, Nicaragua and Costa Rica from Young (1925)', () => {
+		const sv = run(100, 'USD', 1910, 'X-SVO', 1910);
+		near(amount(sv), Math.sqrt(303 * 260), 0.01);
+		expect(sv.ok && sv.tier).toBe('C');
+		const hn = run(1, 'X-HNP', 1916, 'USD', 1916);
+		near(amount(hn), 0.386, 0.001);
+		expect(hn.ok && hn.tier).toBe('B');
+		near(amount(run(100, 'USD', 1915, 'X-NIR', 1915)), 109, 0.01);
+		near(amount(run(1, 'USD', 1905, 'CRC', 1905)), 2.15, 0.001);
+		near(amount(run(1, 'USD', 1919, 'SVC', 1919)), Math.sqrt(2.15 * 1.83), 0.001);
+	});
+
 	it('the Guatemalan peso from Young (1925), before the League of Nations’ rates', () => {
 		const r = run(1, 'USD', 1890, 'X-GTP', 1890);
 		near(amount(r), 1.39, 0.001); // the year’s average, p. 39

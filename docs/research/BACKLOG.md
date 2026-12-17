@@ -2036,7 +2036,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   (1868–1876), Colombia (1871–1885, 5 francs), Venezuela (1879–1886), Bulgaria (1881–1889) and Haiti (1881–1912,
   5 francs), with the Tongan pound at par with sterling (1921–1935). Guatemala's franc peg (1870–1894) was replaced
   the same day by the market rates in Young, _Central American Currency and Finance_ (1925), p. 39, at the user's word:
-  the peso fell from par with the dollar in 1874 to two to the dollar in 1895, so the legal par overstated it. Pars whose dates the articles leave open (El Salvador's franc peg, Mauritius's dollar, Macau's pataca, the baht's sterling pegs, the
+  the peso fell from par with the dollar in 1874 to two to the dollar in 1895, so the legal par overstated it. Young's
+  chapters on Salvador, Honduras, Nicaragua and Costa Rica fill those currencies' years before the League of Nations'
+  rates too (m0-data-sources.md). Pars whose dates the articles leave open (El Salvador's franc peg, Mauritius's dollar, Macau's pataca, the baht's sterling pegs, the
   Yugoslav dinar's dollar peg, the tögrög's ruble par, Egypt's piastre and Nepal's rupee) are not filled.
   Mauritius's colonial dollar is now valued at two rupees, 1820–1876 (C, the user's choice), from Chalmers (1893),
   pp. 361–368: reckoned at two sicca rupees from 1810 and "still regarded as consisting of two rupees" after the

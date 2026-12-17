@@ -11180,6 +11180,56 @@ const MAURITIUS: PegRow[] = [
 	}
 ];
 
+/** Central America's silver pesos of 25 g at .900, valued by their silver (Young 1925). */
+const SALVADOR_PESO_LAW = read(
+	'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 64',
+	'https://archive.org/details/bwb_W9-DEE-197',
+	'This law adopted as the monetary unit the silver peso of 25 grams .900 fine'
+);
+const SALVADOR_FOLLOWS_SILVER = read(
+	'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 68',
+	'https://archive.org/details/bwb_W9-DEE-197',
+	'Since Salvador was on the silver standard exchange rates during this period followed, in general, movements of the price of silver'
+);
+const HONDURAS_PESO_LAW = read(
+	'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 93',
+	'https://archive.org/details/bwb_W9-DEE-197',
+	'The law provided that the unit be the silver peso of 100 centavos consisting of 25 grams of silver .900 fine.'
+);
+const HONDURAS_ONLY_SILVER = read(
+	'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 96',
+	'https://archive.org/details/bwb_W9-DEE-197',
+	'Since in gold standard countries the Honduran peso is worth only the silver it contains'
+);
+const SALVADOR_SILVER_PESO: Standard[] = [
+	{
+		years: [1883, 1898],
+		grams: 22.5,
+		tier: 'C',
+		how: 'The silver peso of the law of February 1883, 25 g at .900: 22.5 g of silver (derived). Salvador kept the silver standard until 1914 (the gold law of 1892 was repealed in 1894), and its exchange rates followed the price of silver.',
+		cites: [SALVADOR_PESO_LAW, SALVADOR_FOLLOWS_SILVER],
+		source: 'young-1925'
+	},
+	{
+		years: [1899, 1905],
+		grams: 22.5,
+		tier: 'D',
+		how: 'The silver peso, 22.5 g of silver (derived). From March 1899 a tax of 30% on exporting silver money held exchange rates somewhat above the peso’s silver, by as much as it was enforced; Young’s yearly rates begin in 1906.',
+		cites: [SALVADOR_PESO_LAW, SALVADOR_FOLLOWS_SILVER],
+		source: 'young-1925'
+	}
+];
+const HONDURAS_SILVER_PESO: Standard[] = [
+	{
+		years: [1879, 1911],
+		grams: 22.5,
+		tier: 'C',
+		how: 'The silver peso of the law of 1879, 25 g at .900: 22.5 g of silver (derived). Honduras was on the silver standard, and abroad its peso was worth its silver; Young’s yearly rates begin in 1912.',
+		cites: [HONDURAS_PESO_LAW, HONDURAS_ONLY_SILVER],
+		source: 'young-1925'
+	}
+];
+
 export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
@@ -11244,6 +11294,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
 	{ id: 'X-XEP', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
 	{ id: 'X-XLT', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
+	{ id: 'X-SVO', hub: 'XAG', reach: 0, anchors: anchorsOf(SALVADOR_SILVER_PESO) },
+	{ id: 'X-HNP', hub: 'XAG', reach: 0, anchors: anchorsOf(HONDURAS_SILVER_PESO) },
 	{
 		id: 'X-HTL',
 		hub: 'XAG',

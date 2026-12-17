@@ -1757,6 +1757,23 @@ from a copy in the user's cache, not committed).
   Ebeling–Irsigler on by the thaler rate.
 - All D. The 1815 link to the Prussian thaler is about 91 albus (16.704 g over 0.184 g, derived).
 
+### Salvador, Honduras, Nicaragua and Costa Rica from Young (2026-12-16, R-024)
+
+The rest of Young (1925), in `scripts/data/sources/young.ts` and, for the silver pesos, `ancient.ts`. Tables were read
+from the page images; the text layer garbles them.
+
+- **Salvador:** the silver peso of 1883 (25 g at .900) by its silver, 1883–1898 (C) and 1899–1905 (D: the 30%
+  export tax on silver from 1899 held the rates above it); the yearly high and low on New York, 1906–1918 (p. 69, C,
+  geometric mean as for Guatemala), and for the colón in 1919 (p. 79).
+- **Honduras:** the silver peso of 1879 (25 g at .900) by its silver, 1879–1911 (C); the Rosario mining company's
+  yearly average selling rates, 1912–1920 (p. 108, B); 2 pesos to the dollar, 1921–1930, by the decree of 8 August
+  1918 (C).
+- **Nicaragua:** the córdoba, 1913–1920, the mean of the Banco Nacional's June and December selling rates (p. 180, B).
+- **Costa Rica:** the colón at its gold par of 2.15, 1900–1913 (C); "around 260" for 1915–1916 and "about 450" for
+  1918 (p. 209, D).
+- Not filled: Salvador before 1883 (no monetary law), Nicaragua's peso (Young's 1912 rates fall after its end), Costa
+  Rica's peso and the colón in 1896–1899, 1914, 1917 and 1919–1920 (only a chart or rates within the year).
+
 ### Guatemala's peso, 1871–1920, from Young (2026-12-16, R-024)
 
 `scripts/data/sources/young.ts` (source `young-1925`): Young, _Central American Currency and Finance_ (Princeton,
