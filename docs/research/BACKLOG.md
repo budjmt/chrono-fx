@@ -2708,17 +2708,21 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   Moniteur haïtien, 20 November 1847: "cent gourdes pour l'emplacement cy. . . g. 100"), found by a sweep of
   every fifth issue of 1847–61 on dLOC. Then ALK `Lek`, before the amount (the back
   cover of Gëte, Poezi, Tirana, 1962: "Çmimi: Lek 40"). Then YUN `din`, without a full stop (Dolenjski list,
-  Novo mesto, 9 May 1991, p. 3: "prodajali po 10 din", from dLib.si).
+  Novo mesto, 9 May 1991, p. 3: "prodajali po 10 din", from dLib.si). Then X-ALF `Fr. ar`, before the amount
+  (the Council of State's laws for 1928, Tirana, 1939, p. 417: "nuk kapërcen Fr. ar 20"); X-MGC `frs`
+  (Institut de recherches agronomiques de Madagascar, 1959, no. 3, p. 72: "200 kg à 36 frs le kg"); X-THS
+  `Tl.`, after the amount (Bangkok Calendar for 1865, p. 31: "For $100 … 150· Tl."); X-AFR `Kabuli Rs.`, after
+  the amount (Report of the Bombay Chamber of Commerce for 1905, p. 477: "1,350 Kabuli Rs. cash = 675 British
+  Rs."); and VNN `đ`, after the amount (Từ điển thực vật học, 1982, back cover: "Giá : 10,00đ"; books of 1979
+  and 1983 space it).
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
-  - **The successor's sign, from an article the two share:** X-ALF `L`; NIC `C$`; X-KPA `₩`;
-    X-LAL and X-LRK `₭`; VNN `₫`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`; X-MGC `FC`; X-THS
-    `฿`.
+  - **The successor's sign, from an article the two share:** NIC `C$`; X-KPA `₩`; X-LAL and X-LRK `₭`;
+    X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **In the infobox but not the text:** the later Yugoslav dinars (X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`.
   - **Found but not yet enough:** AOK `Kz`, which _Angola – Natureza, População, Economia_ (1986), pp. 258–259
-    (archive.org `angolanatureza`), writes only as a unit on table rows ("milhões de Kz"); X-AFR `Rs.`: "Rs. 100 Kabuli
-    = Rs. 32 Indian" is in the Kabul legation's diary of December 1932 (FO 402-15, in archive.org
-    `afghanistan-from-the-foreign-office-files`), ten years after the catalog's end for the rupee, and the
-    _Imperial Gazetteer of India: Afghanistan and Nepal_ (1908) writes only "Kabuli rupees"; X-KHL
+    (archive.org `angolanatureza`), writes only as a unit on table rows ("milhões de Kz"), as does the _Diário
+    de Lisboa_ of 13 December 1984 ("865 milhões de Kz"); X-QDR `QDR`, in K. G. Fenelon's _The United Arab
+    Emirates_ (London, 1973), a lending-library copy whose text is not open; X-KHL
     `Rls`, in English-language IMF and ECAFE reports (1956, 1966), not Cambodian writing; French writing of
     Cambodia (1969) and Laos (1962, 1969) has "riels" and "kip" as words, not signs.
   - **Not to be confused:** "(L. S.)" beside signatures in French mandate documents for Syria is _locus
@@ -2738,7 +2742,9 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
     Hanoi books of 1981 and 1984 there print no legible price for VNN. dLib.si (Slovenia's digital library) has
     no robots.txt and serves each document's text and PDF through its EDM/JSON record; it covers Slovenia only,
     so not the dinars after 1991. The National Library of Serbia's digitalna.nb.rs disallows its search pages
-    (`/Search.jsp`) in robots.txt, so it was not searched.
+    (`/Search.jsp`) in robots.txt, so it was not searched. Searches of 2026-12-17 found nothing for X-GNR
+    ("FG", "F.G.", "francs guinéens"), TMM (in Turkmen, Russian and Turkish) or NIC (the archive's texts
+    about Nicaragua in 1988–91 are American).
   - **Settled:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but writing of the time has
     `kr.`, as EEK's documents have `kr`.
 
