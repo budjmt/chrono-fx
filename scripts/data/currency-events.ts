@@ -2061,6 +2061,42 @@ const EVENTS = [
 			'French franc',
 			'This was reduced further in 1957 and 1958, reaching 1382.3 to the pound (493.7 to the dollar'
 		)
+	),
+	event(
+		{
+			currency: 'GBP',
+			date: '1925',
+			kind: 'peg',
+			text: 'Sterling back on gold at its pre-war parity, as a gold bullion standard.',
+			tier: 'B'
+		},
+		wiki(
+			'Pound sterling',
+			'a version of the gold standard was reintroduced in 1925, under which the currency was fixed to gold at its pre-war peg'
+		)
+	),
+	event(
+		{
+			currency: 'X-AUP',
+			date: '1925',
+			kind: 'peg',
+			text: 'The Australian pound back on gold, with sterling.',
+			tier: 'B'
+		},
+		wiki('Australian pound', 'When it was returned to the gold standard in 1925')
+	),
+	event(
+		{
+			currency: 'X-ZAP',
+			date: '1925',
+			kind: 'peg',
+			text: 'The South African pound back on gold, with sterling.',
+			tier: 'B'
+		},
+		wiki(
+			'Gold standard',
+			'It was only in 1925, when Britain returned to the gold standard in conjunction with Australia and South Africa'
+		)
 	)
 ];
 

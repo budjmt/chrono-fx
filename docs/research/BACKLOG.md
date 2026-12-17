@@ -1407,8 +1407,9 @@ sterling's, the franc's and the Deutsche Mark's.
     changes between May 1969 and April 1971, among them the franc's of August 1969 (dated here from the Fed) and
     the Deutsche Mark's float of May 1971.
   - The returns to gold between the wars: fourteen of 1925–1929 are dated from the League's 1929 year-book
-    (p. 236), without most of their rates, whose cells the scan garbles; the earlier ones (sterling 1925, the
-    Reichsmark 1924, the schilling 1925) and the rates need another source.
+    (p. 236), without most of their rates, whose cells the scan garbles; sterling's, the Australian pound's and
+    the South African pound's of 1925 from Wikipedia, by year. The Reichsmark's of 1924, the rates, and official
+    sources for 1925 remain.
   - The post-1972 events from official sources (the IMF's _Annual Report on Exchange Arrangements and Exchange
     Restrictions_). The IMF's site refuses scripted downloads (403), so its reports need downloading by hand.
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
