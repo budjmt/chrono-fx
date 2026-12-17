@@ -956,6 +956,958 @@ const EVENTS = [
 			'Nigerian naira',
 			'On 14 June 2023, the naira fell 23% in a day, to a rate of ₦600 to US$1, as the central bank abandoned its currency peg (that started in 2017) and allowed the naira to trade freely.'
 		)
+	),
+	event(
+		{
+			currency: 'CHF',
+			date: '1936-09-27',
+			kind: 'devaluation',
+			text: 'The Swiss franc devalued, its only devaluation of the Great Depression, and left the gold standard.',
+			tier: 'B'
+		},
+		wiki(
+			'Swiss franc',
+			'the Swiss franc remained on that standard until 27 September 1936, when it suffered its sole devaluation during the  Great Depression.'
+		)
+	),
+	event(
+		{
+			currency: 'JPY',
+			date: '1931',
+			kind: 'inconvertible',
+			text: 'Japan left the gold standard, in December; the yen fell to 30 US cents by July 1932.',
+			tier: 'B'
+		},
+		wiki(
+			'Japanese yen',
+			'This exchange rate remained in place until Japan left the gold standard in December 1931, after which the yen fell to US$0.30 by July 1932 and to US$0.20 by 1933.'
+		)
+	),
+	event(
+		{
+			currency: 'NOK',
+			date: '1931',
+			kind: 'inconvertible',
+			text: 'The krone’s gold standard suspended for good.',
+			tier: 'B'
+		},
+		wiki(
+			'Norwegian krone',
+			'The gold standard was suspended from 1914 to 1916 and from 1920 to 1928, and in 1931 it was permanently suspended.'
+		)
+	),
+	event(
+		{
+			currency: 'NOK',
+			date: '1933',
+			kind: 'peg',
+			rate: 19.9,
+			against: 'GBP',
+			text: 'The krone pegged to sterling.',
+			tier: 'B'
+		},
+		wiki(
+			'Norwegian krone',
+			'In 1933 the krone was pegged to the pound sterling at 1 pound = 19.9 kroner'
+		)
+	),
+	event(
+		{
+			currency: 'NOK',
+			date: '1946',
+			kind: 'peg',
+			rate: 20,
+			against: 'GBP',
+			text: 'The krone pegged to sterling again, after the war.',
+			tier: 'B'
+		},
+		wiki('Norwegian krone', 'After the war, a peg of 1 pound = 20 kroner was established in 1946')
+	),
+	event(
+		{
+			currency: 'NOK',
+			date: '1949',
+			kind: 'devaluation',
+			rate: 7.142,
+			against: 'USD',
+			text: 'The krone devalued with sterling.',
+			tier: 'B'
+		},
+		wiki(
+			'Norwegian krone',
+			'equivalent to US$1 = 4.963 kroner before the 1949 devaluation of sterling revised it to US$1 = 7.142 kroner.'
+		)
+	),
+	event(
+		{
+			currency: 'NOK',
+			date: '1992',
+			kind: 'float',
+			text: 'The krone floats, in December, after heavy speculation against it.',
+			tier: 'B'
+		},
+		wiki(
+			'Norwegian krone',
+			'In December 1992, the Central Bank of Norway abandoned the fixed exchange rate system in favor of floating exchange rates (managed float)'
+		)
+	),
+	event(
+		{
+			currency: 'IRR',
+			date: '1932',
+			kind: 'peg',
+			rate: 59.75,
+			against: 'GBP',
+			text: 'The rial pegged to sterling.',
+			tier: 'B'
+		},
+		wiki('Iranian rial', 'In 1932, the rial was pegged to sterling at a rate of £1 = Rls 59.75.')
+	),
+	event(
+		{
+			currency: 'IRR',
+			date: '1975',
+			kind: 'float',
+			text: 'The rial’s peg to the US dollar dropped.',
+			tier: 'B'
+		},
+		wiki('Iranian rial', 'The dollar peg was dropped in 1975.')
+	),
+	event(
+		{
+			currency: 'ILP',
+			date: '1954-01-01',
+			kind: 'float',
+			text: 'The Israeli pound’s peg to sterling abolished.',
+			tier: 'B'
+		},
+		wiki('Israeli pound', 'The peg to sterling was abolished on 1 January 1954')
+	),
+	event(
+		{
+			currency: 'COP',
+			date: '1931',
+			kind: 'peg',
+			rate: 1.05,
+			against: 'USD',
+			text: 'The peso’s peg moved from sterling to the US dollar, as Britain left gold: a slight devaluation, held until 1949.',
+			tier: 'B'
+		},
+		wiki(
+			'Colombian peso',
+			'In 1931, the United Kingdom left the gold standard and the peso shifted its peg to the United States dollar, at a rate of 1.05 pesos = 1 dollar, a slight devaluation from its previous peg, this until 1949.'
+		)
+	),
+	event(
+		{
+			currency: 'SVC',
+			date: '1931',
+			kind: 'float',
+			text: 'El Salvador left the gold standard, and the colón floated.',
+			tier: 'B'
+		},
+		wiki('Salvadoran colón', 'El Salvador left the gold standard in 1931 and its value floated.')
+	),
+	event(
+		{
+			currency: 'ECS',
+			date: '1932-02-08',
+			kind: 'inconvertible',
+			text: 'The sucre’s gold standard suspended; exchange controls followed in April.',
+			tier: 'B'
+		},
+		wiki(
+			'Ecuadorian sucre',
+			'Following the suspension of the gold standard on February 8, 1932, foreign exchange controls were adopted on April 30'
+		)
+	),
+	event(
+		{
+			currency: 'X-EER',
+			date: '1933',
+			kind: 'devaluation',
+			rate: 18.35,
+			against: 'GBP',
+			text: 'The kroon left the gold standard, devalued by 35%, and was pegged to sterling.',
+			tier: 'B'
+		},
+		wiki(
+			'Estonian kroon',
+			'During the Great Depression in 1933, the kroon went off the gold standard, devalued 35% and obtained a currency peg with sterling at £1 stg = 18.35 KR.'
+		)
+	),
+	event(
+		{
+			currency: 'X-LVT',
+			date: '1936-09-28',
+			kind: 'peg',
+			rate: 25.22,
+			against: 'GBP',
+			text: 'The lats moved from gold to a peg to sterling.',
+			tier: 'B'
+		},
+		wiki(
+			'Latvian lats',
+			'The lats was pegged against the gold standard from its introduction until 28 September 1936, when it was pegged against the British pound sterling  at a rate of 1 £ = 25,22'
+		)
+	),
+	event(
+		{
+			currency: 'X-ROE',
+			date: '1929-02-07',
+			kind: 'peg',
+			rate: 167.2,
+			against: 'USD',
+			text: 'The leu pegged to the US dollar.',
+			tier: 'B'
+		},
+		wiki('Romanian leu', 'The exchange rate was pegged at 167.20 lei to US$1 on 7 February 1929')
+	),
+	event(
+		{
+			currency: 'ECS',
+			date: '1940-06-04',
+			kind: 'devaluation',
+			rate: 14.77,
+			against: 'USD',
+			text: 'The sucre devalued, and exchange controls returned.',
+			tier: 'B'
+		},
+		wiki(
+			'Ecuadorian sucre',
+			'On June 4, 1940, the sucre was finally devalued to 14.77 sucre per USD, and controls were put back in place.'
+		)
+	),
+	event(
+		{
+			currency: 'HTG',
+			date: '1912',
+			kind: 'peg',
+			rate: 5,
+			against: 'USD',
+			text: 'The gourde pegged to the US dollar at 5 to 1.',
+			tier: 'B'
+		},
+		wiki(
+			'Haitian gourde',
+			'In 1912, the gourde was pegged to the US dollar at a value of G 5 to US$1.'
+		)
+	),
+	event(
+		{
+			currency: 'PYG',
+			date: '1960',
+			kind: 'peg',
+			rate: 126,
+			against: 'USD',
+			text: 'The guaraní pegged at 126 to the US dollar, until 1985.',
+			tier: 'B'
+		},
+		wiki(
+			'Paraguayan guaraní',
+			'Between 1960 and 1985, the guaraní was pegged to the United States dollar at ₲126 = US$1.'
+		)
+	),
+	event(
+		{
+			currency: 'NPR',
+			date: '1960',
+			kind: 'peg',
+			rate: 1.6,
+			against: 'INR',
+			text: 'A hard peg of 1.60 Nepalese rupees to the Indian rupee.',
+			tier: 'B'
+		},
+		wiki('Nepalese rupee', 'A hard peg of रु1.60 = ₹1 was instituted in 1960')
+	),
+	event(
+		{
+			currency: 'TND',
+			date: '1964',
+			kind: 'devaluation',
+			rate: 0.5263157894736842,
+			against: 'USD',
+			text: 'The dinar devalued against the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Tunisian dinar',
+			'Instead a peg to the United States dollar of 1 dinar = US$2.38 was established which was maintained until 1964, when the dinar devalued to 1 dinar = $1.90.'
+		)
+	),
+	event(
+		{
+			currency: 'NPR',
+			date: '1966-06-06',
+			kind: 'revaluation',
+			rate: 1.0155,
+			against: 'INR',
+			text: 'The Nepalese rupee revalued against the Indian rupee, as India devalued.',
+			tier: 'B'
+		},
+		wiki(
+			'Nepalese rupee',
+			'which was revalued to रु1.0155 = ₹1 when the Indian rupee was sharply devalued on 6 June 1966.'
+		)
+	),
+	event(
+		{
+			currency: 'ANG',
+			date: '1971',
+			kind: 'peg',
+			rate: 1.79,
+			against: 'USD',
+			text: 'The Netherlands Antillean guilder’s peg to the US dollar adjusted.',
+			tier: 'B'
+		},
+		wiki(
+			'Netherlands Antillean guilder',
+			'The peg was adjusted to 1.79 guilders = 1 dollar in 1971.'
+		)
+	),
+	event(
+		{
+			currency: 'ZMK',
+			date: '1971',
+			kind: 'peg',
+			text: 'The kwacha’s ties to sterling broken, and the kwacha pegged to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Zambian kwacha',
+			"after the devaluation of the US dollar on August 15, 1971, Zambia broke all its currency's ties to the British monetary unit, and pegged the kwacha to the American monetary unit."
+		)
+	),
+	event(
+		{
+			currency: 'HKD',
+			date: '1972',
+			kind: 'float',
+			text: 'The Hong Kong dollar’s peg to sterling ended.',
+			tier: 'B'
+		},
+		wiki('Sterling area', 'In 1972, Hong Kong finally ended the currency peg with sterling.')
+	),
+	event(
+		{
+			currency: 'LYD',
+			date: '1973',
+			kind: 'peg',
+			rate: 0.29679,
+			against: 'USD',
+			text: 'The dinar pegged to the US dollar, in February, until 1986.',
+			tier: 'B'
+		},
+		wiki(
+			'Libyan dinar',
+			'In February 1973, the dinar was pegged to the US dollar at a rate of 0.29679 dinar per dollar (LD 1 = US$3.37), which was maintained until 1986.'
+		)
+	),
+	event(
+		{
+			currency: 'BSD',
+			date: '1973',
+			kind: 'peg',
+			rate: 1,
+			against: 'USD',
+			text: 'The Bahamian dollar pegged one to one to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Bahamian dollar',
+			'In 1973, the Bahamian government re-established the parity between the two currencies, and the Bahamian dollar has been pegged to US dollar on a one-to-one exchange rate ever since.'
+		)
+	),
+	event(
+		{
+			currency: 'BBD',
+			date: '1975-07-05',
+			kind: 'peg',
+			text: 'The Barbados dollar pegged to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Barbadian dollar',
+			'Since 5 July 1975, the Barbados dollar has been pegged to the US dollar.'
+		)
+	),
+	event(
+		{
+			currency: 'XCD',
+			date: '1976-07-07',
+			kind: 'peg',
+			rate: 2.7,
+			against: 'USD',
+			text: 'The East Caribbean dollar pegged to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Eastern Caribbean dollar',
+			'It has been pegged to the United States dollar since 7 July 1976, at the exchange rate of US$1 = EC$2.70.'
+		)
+	),
+	event(
+		{
+			currency: 'AED',
+			date: '1978-01-28',
+			kind: 'peg',
+			text: 'The dirham pegged to the IMF’s special drawing rights.',
+			tier: 'B'
+		},
+		wiki(
+			'United Arab Emirates dirham',
+			"On 28 January 1978, the dirham was officially pegged to the IMF's special drawing rights (SDRs)."
+		)
+	),
+	event(
+		{
+			currency: 'BZD',
+			date: '1978',
+			kind: 'peg',
+			rate: 2,
+			against: 'USD',
+			text: 'The Belize dollar’s link to sterling abandoned, and a peg to the US dollar set.',
+			tier: 'B'
+		},
+		wiki(
+			'Belize dollar',
+			'In 1978, the link to the British pound of BZ$4 = £1 was abandoned and once again the Belize unit was pegged to the US dollar at a fixed rate of BZ$2 = US$1.'
+		)
+	),
+	event(
+		{
+			currency: 'GHC',
+			date: '1978',
+			kind: 'float',
+			text: 'The cedi floats.',
+			tier: 'B'
+		},
+		wiki('Ghanaian cedi', 'before the currency was floated in 1978.')
+	),
+	event(
+		{
+			currency: 'BWP',
+			date: '1979',
+			kind: 'float',
+			text: 'The pula unpegged, in January.',
+			tier: 'B'
+		},
+		wiki('Botswana pula', 'In January 1979, the pula was changed to a floating, unpegged currency.')
+	),
+	event(
+		{
+			currency: 'BWP',
+			date: '1980',
+			kind: 'peg',
+			text: 'The pula pegged to a basket of the rand and the IMF’s special drawing rights, from June.',
+			tier: 'B'
+		},
+		wiki(
+			'Botswana pula',
+			"Since June 1980, it has been pegged to a basket of currencies that reflects the country's trading patterns, comprising the South African rand and the International Monetary Fund's special drawing rights."
+		)
+	),
+	event(
+		{
+			currency: 'BHD',
+			date: '1980',
+			kind: 'peg',
+			text: 'The dinar pegged to the IMF’s special drawing rights, in December.',
+			tier: 'B'
+		},
+		wiki(
+			'Bahraini dinar',
+			"In December 1980, the dinar was officially pegged to the IMF's special drawing rights (SDRs)."
+		)
+	),
+	event(
+		{
+			currency: 'ECS',
+			date: '1983',
+			kind: 'devaluation',
+			rate: 42,
+			against: 'USD',
+			text: 'The sucre devalued, and a crawling peg adopted.',
+			tier: 'B'
+		},
+		wiki(
+			'Ecuadorian sucre',
+			'dollar until 1983, when it was devalued to 42 per USD and a crawling peg was adopted.'
+		)
+	),
+	event(
+		{
+			currency: 'OMR',
+			date: '1986',
+			kind: 'devaluation',
+			rate: 0.38449707782220854,
+			against: 'USD',
+			text: 'The rial devalued by about 9% against the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Omani rial',
+			'a rate that would continue until 1986, when it was devalued by about 9% to 1 Omani rial = US$2.6008.'
+		)
+	),
+	event(
+		{
+			currency: 'LYD',
+			date: '1986-03-18',
+			kind: 'peg',
+			text: 'The dinar’s peg moved to the IMF’s special drawing rights.',
+			tier: 'B'
+		},
+		wiki(
+			'Libyan dinar',
+			'The peg was switched to the special drawing rights on 18 March 1986, with 1 dinar = 2.80 SDRs.'
+		)
+	),
+	event(
+		{
+			currency: 'HTG',
+			date: '1989',
+			kind: 'float',
+			text: 'The gourde’s peg abandoned: it floats.',
+			tier: 'B'
+		},
+		wiki(
+			'Haitian gourde',
+			'However this peg was also abandoned in 1989, and the currency now floats.'
+		)
+	),
+	event(
+		{
+			currency: 'HNL',
+			date: '1990',
+			kind: 'devaluation',
+			text: 'The lempira devalued in March, from 2 to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Honduran lempira',
+			'Until the March 1990 devaluation, the official exchange rate was two lempiras to the United States dollar'
+		)
+	),
+	event(
+		{
+			currency: 'ETB',
+			date: '1992-10-01',
+			kind: 'devaluation',
+			rate: 5,
+			against: 'USD',
+			text: 'The birr devalued against the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Ethiopian birr',
+			'On 1 October 1992, the Transitional Government of Ethiopia devalued the birr from 2.07 to 5 per U.S.'
+		)
+	),
+	event(
+		{
+			currency: 'TTD',
+			date: '1993',
+			kind: 'float',
+			text: 'The Trinidad and Tobago dollar moved from a fixed rate to a managed float.',
+			tier: 'B'
+		},
+		wiki(
+			'Trinidad and Tobago dollar',
+			'the dollar was switched from a fixed rate to a managed float regime on Easter Weekend, 1993.'
+		)
+	),
+	event(
+		{
+			currency: 'LTL',
+			date: '1994-04-01',
+			kind: 'peg',
+			text: 'The litas pegged to the US dollar, until February 2002.',
+			tier: 'B'
+		},
+		wiki(
+			'Lithuanian litas',
+			'From 1 April 1994 to 1 February 2002, the litas was pegged to the U.S.'
+		)
+	),
+	event(
+		{
+			currency: 'NPR',
+			date: '1994',
+			kind: 'peg',
+			rate: 1.6,
+			against: 'INR',
+			text: 'The Nepalese rupee pegged at 1.60 to the Indian rupee, from 1.45.',
+			tier: 'B'
+		},
+		wiki(
+			'Nepalese rupee',
+			'Since 1994, it has been officially pegged to the Indian rupee at a rate of रु1.60 = ₹1, having previously been pegged at रु1.45 = ₹1.'
+		)
+	),
+	event(
+		{
+			currency: 'MXN',
+			date: '1994-12-20',
+			kind: 'devaluation',
+			text: 'The peso devalued by 13 to 15%, starting the Mexican peso crisis.',
+			tier: 'B'
+		},
+		wiki(
+			'Mexican peso crisis',
+			"On December 20, 1994, nineteen days after his inauguration, President Ernesto Zedillo announced the Mexican central bank's devaluation of the peso between 13% and 15%."
+		)
+	),
+	event(
+		{
+			currency: 'BGL',
+			date: '1997',
+			kind: 'peg',
+			rate: 1000,
+			against: 'DEM',
+			text: 'The lev pegged to the Deutsche Mark under a currency board.',
+			tier: 'B'
+		},
+		wiki(
+			'Bulgarian lev',
+			'In order to change this, in 1997, the lev was pegged to the Deutsche Mark, with 1,000 leva equal to 1 DM'
+		)
+	),
+	event(
+		{
+			currency: 'AED',
+			date: '1997',
+			kind: 'peg',
+			rate: 3.6725,
+			against: 'USD',
+			text: 'The dirham pegged to the US dollar, in November.',
+			tier: 'B'
+		},
+		wiki(
+			'United Arab Emirates dirham',
+			'Since November 1997, the dirham has been pegged to the US dollar at a rate of US$1 = Dhs 3.6725'
+		)
+	),
+	event(
+		{
+			currency: 'LBP',
+			date: '1997',
+			kind: 'peg',
+			rate: 1507.5,
+			against: 'USD',
+			text: 'The Lebanese pound fixed at 1,507.50 to the US dollar, from December, until January 2023.',
+			tier: 'B'
+		},
+		wiki(
+			'Lebanese pound',
+			'From December 1997 through January 2023, the exchange rate was fixed at LL 1,507.50 per US dollar.'
+		)
+	),
+	event(
+		{
+			currency: 'UAH',
+			date: '2000',
+			kind: 'devaluation',
+			rate: 5.6,
+			against: 'USD',
+			text: 'The hryvnia devalued, in February, after the Asian financial crisis.',
+			tier: 'B'
+		},
+		wiki(
+			'Ukrainian hryvnia',
+			'Following the 1997 Asian financial crisis, the currency was devalued to UAH 5.6 = USD 1.00 in February 2000.'
+		)
+	),
+	event(
+		{
+			currency: 'LTL',
+			date: '2002-02-02',
+			kind: 'peg',
+			rate: 3.4528,
+			against: 'EUR',
+			text: 'The litas’ peg moved from the US dollar to the euro.',
+			tier: 'B'
+		},
+		wiki(
+			'Lithuanian litas',
+			'On 2 February 2002, the litas was pegged to the euro at a rate of 3.4528 to 1'
+		)
+	),
+	event(
+		{
+			currency: 'UYU',
+			date: '2002',
+			kind: 'float',
+			text: 'The peso floats again after a banking crisis, and loses almost half its value in weeks.',
+			tier: 'B'
+		},
+		wiki(
+			'Uruguayan peso',
+			'In 2002, after a banking crisis and amid a huge budget deficit, the currency was again allowed to float, losing almost 50% of its value in a couple of weeks'
+		)
+	),
+	event(
+		{
+			currency: 'LYD',
+			date: '2002',
+			kind: 'devaluation',
+			rate: 1.2987012987012987,
+			against: 'USD',
+			text: 'The dinar devalued by half.',
+			tier: 'B'
+		},
+		wiki('Libyan dinar', 'The dinar was devalued by 50% to US$0.77 in 2002.')
+	),
+	event(
+		{
+			currency: 'EEK',
+			date: '2004-06-28',
+			kind: 'peg',
+			rate: 15.6466,
+			against: 'EUR',
+			text: 'The kroon entered ERM II, its central parity to the euro revalued by less than 0.001%.',
+			tier: 'B'
+		},
+		wiki(
+			'Estonian kroon',
+			'On 28 June 2004, as Estonia joined the ERM II-system, the central parity of the Estonian kroon was revalued (by less than 0.001%) to 15.6466 KR per euro.'
+		)
+	),
+	event(
+		{
+			currency: 'SCR',
+			date: '2008',
+			kind: 'devaluation',
+			rate: 14.24,
+			against: 'USD',
+			text: 'The rupee devalued, in November.',
+			tier: 'B'
+		},
+		wiki(
+			'Seychellois rupee',
+			'In November 2008, the Seychellois rupee was devalued to R14.24 per U.S.'
+		)
+	),
+	event(
+		{
+			currency: 'VND',
+			date: '2010-02-11',
+			kind: 'devaluation',
+			rate: 18544,
+			against: 'USD',
+			text: 'The dong devalued by 3.25%.',
+			tier: 'B'
+		},
+		wiki(
+			'Vietnamese đồng',
+			'On 11 February 2010, the State Bank of Vietnam (SBV) adjusted the interbank exchange rate between the Vietnamese dong (VND) and the US dollar (USD) to 18,544 VND/USD, a devaluation of 3.25% from the previous rate of 17,941 VND/USD.'
+		)
+	),
+	event(
+		{
+			currency: 'VND',
+			date: '2010-08-17',
+			kind: 'devaluation',
+			rate: 18932,
+			against: 'USD',
+			text: 'The dong devalued by 2.04%.',
+			tier: 'B'
+		},
+		wiki(
+			'Vietnamese đồng',
+			'17 August 2010, The SBV further devalued the VND by 2.04% to 18,932 VND/USD'
+		)
+	),
+	event(
+		{
+			currency: 'VEF',
+			date: '2011-01-04',
+			kind: 'peg',
+			rate: 4.3,
+			against: 'USD',
+			text: 'The bolívar fuerte unified at 4.30 to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Venezuelan bolívar',
+			'On 4 January 2011, the fixed exchange rate became Bs.F 4.30 for US$1.00 for both sides of the economy.'
+		)
+	),
+	event(
+		{
+			currency: 'BYR',
+			date: '2011-10-20',
+			kind: 'float',
+			rate: 8680,
+			against: 'USD',
+			text: 'The rouble floated fully, and fell 42%.',
+			tier: 'B'
+		},
+		wiki(
+			'Belarusian ruble',
+			'On 20 October 2011, the exchange rate of the ruble dropped 42% (from Rbl 5,712 to Rbl 8,680 per US$) when it was fully floated following demands to do so by Russia and the IMF.'
+		)
+	),
+	event(
+		{
+			currency: 'MWK',
+			date: '2012',
+			kind: 'devaluation',
+			text: 'The kwacha devalued by 34%, in May, and unpegged from the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Malawian kwacha',
+			'In May 2012, the Reserve Bank of Malawi devalued the kwacha by 34% and unpegged it from the United States dollar.'
+		)
+	),
+	event(
+		{
+			currency: 'VEF',
+			date: '2013-02-13',
+			kind: 'devaluation',
+			rate: 6.3,
+			against: 'USD',
+			text: 'The bolívar fuerte devalued.',
+			tier: 'B'
+		},
+		wiki(
+			'Venezuelan bolívar',
+			'On 13 February 2013 the hard bolívar was devalued to Bs.F 6.30 per US$1 in an attempt to counter budget deficits.'
+		)
+	),
+	event(
+		{
+			currency: 'BYR',
+			date: '2015',
+			kind: 'devaluation',
+			text: 'The rouble devalued by 23% against the US dollar, in January.',
+			tier: 'B'
+		},
+		wiki(
+			'Belarusian ruble',
+			'In January 2015, the National Bank of the Republic of Belarus devalued its currency by 23% against the US dollar'
+		)
+	),
+	event(
+		{
+			currency: 'VEF',
+			date: '2016-02-18',
+			kind: 'devaluation',
+			rate: 10,
+			against: 'USD',
+			text: 'The bolívar fuerte’s official rate devalued by 37%.',
+			tier: 'B'
+		},
+		wiki(
+			'Venezuelan bolívar',
+			'On 18 February 2016, Nicolás Maduro used his newly granted economic powers to devalue the official exchange rate of the hard bolívar from Bs.F 6.30 per US$1 to Bs.F 10 per US$1, which was a 37% depreciation against the US dollar.'
+		)
+	),
+	event(
+		{
+			currency: 'VEF',
+			date: '2018-02-05',
+			kind: 'devaluation',
+			rate: 25000,
+			against: 'USD',
+			text: 'The bolívar fuerte devalued to 25,000 to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Venezuelan bolívar',
+			'On February 5, 2018, the Central Bank of Venezuela announced a 99.6% [sic] devaluation, with the exchange rate going to Bs.F 25,000 per US$.'
+		)
+	),
+	event(
+		{
+			currency: 'LYD',
+			date: '2021-01-03',
+			kind: 'devaluation',
+			rate: 4.48,
+			against: 'USD',
+			text: 'The dinar devalued, unifying the official and black market rates.',
+			tier: 'B'
+		},
+		wiki(
+			'Libyan dinar',
+			'On 3 January 2021, the dinar was devalued to US$1 = LD 4.48 for all transactions following exchange rate unification'
+		)
+	),
+	event(
+		{
+			currency: 'SDG',
+			date: '2021-02-23',
+			kind: 'devaluation',
+			rate: 375.08,
+			against: 'USD',
+			text: 'The pound devalued, from a fixed 55 to the US dollar, closing the gap with the black market.',
+			tier: 'B'
+		},
+		wiki(
+			'Sudanese pound',
+			'The Sudanese pound was devalued on 23 February 2021, with the official (indicative) exchange rate set to LS 375.08 per US dollar (from the previous fixed rate of LS 55)'
+		)
+	),
+	event(
+		{
+			currency: 'UAH',
+			date: '2022-07-21',
+			kind: 'devaluation',
+			rate: 36.5686,
+			against: 'USD',
+			text: 'The hryvnia devalued to match the black market.',
+			tier: 'B'
+		},
+		wiki(
+			'Ukrainian hryvnia',
+			'On 21 July 2022, it was devalued to ₴36.5686 per US dollar, to bring it into alignment with the black market.'
+		)
+	),
+	event(
+		{
+			currency: 'LBP',
+			date: '2023-02-01',
+			kind: 'devaluation',
+			rate: 15000,
+			against: 'USD',
+			text: 'The Lebanese pound’s official rate cut by 90%, the first change in 25 years.',
+			tier: 'B'
+		},
+		wiki('Lebanese pound', [
+			'On 1 February 2023, the Central Bank reset the currency peg at LL 15,000 per US dollar.',
+			'On 1 February 2023, Lebanon lowered its official exchange rate for the first time in 25 years, reducing it by 90%.'
+		])
+	),
+	event(
+		{
+			currency: 'NIO',
+			date: '2024',
+			kind: 'peg',
+			rate: 36.6243,
+			against: 'USD',
+			text: 'The córdoba fixed at 36.6243 to the US dollar, from January.',
+			tier: 'B'
+		},
+		wiki(
+			'Nicaraguan córdoba',
+			'Since January 2024 the Nicaraguan Central Bank has maintained a fixed exchange rate of 36.6243 córdobas to one US dollar.'
+		)
+	),
+	event(
+		{
+			currency: 'BDT',
+			date: '2024-05-08',
+			kind: 'peg',
+			rate: 117,
+			against: 'USD',
+			text: 'The taka placed in a crawling peg to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Bangladeshi taka',
+			'On 8 May 2024, the central bank placed the taka in a crawling peg to the US dollar, with a rate of 117 takas per US dollar.'
+		)
 	)
 ];
 
