@@ -2526,13 +2526,16 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   - **In the infobox but not the text:** the later Yugoslav dinars (YUN, X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`;
     MCF `F`; X-HTB `G`.
   - **Found but not yet enough:** AOK `Kz`, which _Angola – Natureza, População, Economia_ (1986), pp. 258–259
-    (archive.org `angolanatureza`), writes only as a unit on table rows ("milhões de Kz"); X-AFR `Rs.`, in a
-    British report of 1922 ("Rs. 100 Kabuli = Rs. 32 Indian") reprinted in _Foreign Office: Confidential Print
-    Afghanistan 1922–1957_ (archive.org `afghanistan-from-the-foreign-office-files`), page not yet found; X-KHL
+    (archive.org `angolanatureza`), writes only as a unit on table rows ("milhões de Kz"); X-AFR `Rs.`: "Rs. 100 Kabuli
+    = Rs. 32 Indian" is in the Kabul legation's diary of December 1932 (FO 402-15, in archive.org
+    `afghanistan-from-the-foreign-office-files`), ten years after the catalog's end for the rupee, and the
+    _Imperial Gazetteer of India: Afghanistan and Nepal_ (1908) writes only "Kabuli rupees"; X-KHL
     `Rls`, in English-language IMF and ECAFE reports (1956, 1966), not Cambodian writing; French writing of
     Cambodia (1969) and Laos (1962, 1969) has "riels" and "kip" as words, not signs.
   - **Not to be confused:** "(L. S.)" beside signatures in French mandate documents for Syria is _locus
-    sigilli_; beside an amount, the same documents mean the pound.
+    sigilli_; beside an amount, the same documents mean the pound. Korean writing of the 1950s writes the won
+    as the word "원" after the amount (조선중앙년감 1958: "4 만 4,000 원"); whether a word may stand as X-KPA's
+    symbol, as "lei" does for MDL, is a decision for the user.
     The Internet Archive's full-text search drops `$` from queries; the dollar signs were found by searching the
     texts of period publications directly.
   - **Settled:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but writing of the time has
