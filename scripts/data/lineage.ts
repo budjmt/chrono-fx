@@ -1448,6 +1448,11 @@ export const LINEAGE: LineageLink[] = [
 	// R-024: Poland's chain through two wars. Each exchange was limited, so these are shown but not
 	// used to convert (as the Deep Research report of 2026-12-09 advised for restricted exchanges);
 	// conversions go through each currency's own rates.
+	link('X-VIR', 'X-VID', '1849', 2.3, 'D', {
+		...WIKI('Danish West Indian daler', '2026-12-17'),
+		informational: true,
+		note: '“The daler replaced the rigsdaler in 1849”, at a rate no source read gives. 2.3 rigsdaler to the daler is the app’s own: 1.25 times the rigsbankdaler’s 1.838 to the US dollar in 1848, with the daler taken at the dollar (derived).'
+	}),
 	link('X-DEP', 'X-PLM', '1917', 1, 'B', {
 		...WIKI('Polish marka', '2026-11-30'),
 		informational: true,

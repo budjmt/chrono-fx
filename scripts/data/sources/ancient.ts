@@ -4319,6 +4319,26 @@ const danishExchange = () =>
 			`${value.toFixed(3)} rigsdaler courant to the pound sterling (Clio Infra’s rates to the pound). A rigsdaler courant was 4/5 of the specie’s 25.28 g of silver, about 5.5 to the pound sterling by silver (derived). ${citeText(DANISH_COURANT)}`
 	);
 
+/**
+ * The Danish West Indian rigsdaler (R-097, 2026-12-17), at 4/5 of the rigsdaler used in Denmark
+ * at the time: the courant's yearly rates to the pound from 1766, times 1.25 (derived). D: the
+ * English article gives the 4/5 without saying which rigsdaler, and the courant was itself 4/5 of
+ * the specie.
+ */
+const WEST_INDIAN_RIGSDALER = doc(
+	'dawiki-vestindisk-rigsdaler',
+	'En vestindisk rigsdaler svarede i værdi til 4⁄5 af dansk rigsdaler brugt i kongeriget Danmark på samme tidspunkt.'
+);
+const westIndianRigsdaler = (danish: AncientAnchor[]): AncientAnchor[] =>
+	danish
+		.filter((a) => a.year >= 1766)
+		.map((a) => ({
+			...a,
+			value: a.value * 1.25,
+			tier: 'D',
+			note: `${(a.value * 1.25).toFixed(3)} West Indian rigsdaler to the pound sterling (derived): the rigsdaler courant’s ${a.value.toFixed(3)}, the West Indian rigsdaler being “4⁄5 of the Danish rigsdaler used in Denmark at the time”. Which Danish rigsdaler is meant is not certain: the courant was itself 4/5 of the specie. ${citeText(WEST_INDIAN_RIGSDALER)}`
+		}));
+
 const SWEDISH_RIKSDALER = wiki(
 	'Swedish riksdaler',
 	'Between 1777 and 1873, it was the currency of Sweden.'
@@ -4378,11 +4398,13 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 								? { ...s, anchors: canadian }
 								: s.id === 'X-DKC'
 									? { ...s, anchors: danish }
-									: s.id === 'X-SER'
-										? { ...s, anchors: swedish }
-										: s.id === 'X-AHG'
-											? { ...s, anchors: [...s.anchors, ...viennaPaper].sort(byYear) }
-											: s
+									: s.id === 'X-VIR'
+										? { ...s, anchors: westIndianRigsdaler(danish) }
+										: s.id === 'X-SER'
+											? { ...s, anchors: swedish }
+											: s.id === 'X-AHG'
+												? { ...s, anchors: [...s.anchors, ...viennaPaper].sort(byYear) }
+												: s
 		),
 		await florentineLiraSilver(),
 		...(await colonialPounds()),
@@ -11807,6 +11829,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	// The same for the Canadian pound.
 	{ id: 'X-CAP', hub: 'GBP', reach: REACH, anchors: [] },
 	{ id: 'X-DKC', hub: 'GBP', reach: REACH, anchors: [] },
+	// The Danish West Indian rigsdaler, from the courant's (R-097).
+	{ id: 'X-VIR', hub: 'GBP', reach: 0, anchors: [] },
 	// Before its yearly rates, which start in 1803.
 	{ id: 'X-SER', hub: 'GBP', reach: REACH, anchors: [] },
 	// The silver ruble before its yearly rates (1839), and the paper assignat (R-024).

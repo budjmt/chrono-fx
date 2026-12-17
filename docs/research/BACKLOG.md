@@ -1374,6 +1374,10 @@ rigsdaler (to 1849) was "equal to 4/5 Danish rigsdaler", without saying which; t
 circulated beside the French franc, with no rate stated; the French Indian rupee was equal to the Indian rupee, with
 no dates; the Madras pagoda (42 fanams, 3½ rupees for the star pagoda) has no dates; the Ceylon rixdollar has only
 its 1825 rate (1s 6d). English Wikipedia has no article on the French Guiana franc or German New Guinea's mark.
+2026-12-17: the Danish West Indian rigsdaler (`X-VIR`, 1766–1849, 96 skilling) added, from Danish Wikipedia's "4⁄5 af
+dansk rigsdaler brugt i kongeriget Danmark på samme tidspunkt": the courant's rates ×1.25 for 1766–1807 and the
+rigsbankdaler's for 1819–1848, D (which rigsdaler is meant is not certain: the courant was itself 4/5 of the specie).
+Its link to the daler in 1849 is display only, at the app's 2.3 (D).
 Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
 the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German

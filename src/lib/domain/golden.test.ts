@@ -182,6 +182,16 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-GAC', 1750, 'XAG', 1750, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Danish West Indian rigsdaler at 4/5 of the Danish rigsdaler', () => {
+		near(
+			amount(run(1, 'GBP', 1780, 'X-VIR', 1780)) / amount(run(1, 'GBP', 1780, 'X-DKC', 1780)),
+			1.25,
+			1e-3
+		);
+		near(amount(run(1, 'X-DKR', 1836, 'X-VIR', 1836)), 1.25, 1e-3);
+		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'D' });
+	});
+
 	it('the baht in 1902 at 21.75 to the pound', () => {
 		near(amount(run(1, 'GBP', 1902, 'THB', 1902)), 21.75, 1e-3);
 	});

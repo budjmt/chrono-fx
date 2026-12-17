@@ -1227,6 +1227,24 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-XWD', date: '1949', ratio: 1, article: 'British West Indies dollar' }]
 	},
 	{
+		id: 'X-VIR',
+		name: 'Danish West Indian rigsdaler',
+		aliases: ['rigsdaler', 'West Indian rigsdaler', 'Danish West Indies'],
+		issuers: ['VI'],
+		region: 'americas',
+		years: [1766, 1849],
+		economy: 'VI',
+		cite: doc(
+			'dawiki-vestindisk-rigsdaler',
+			'Dansk vestindisk rigsdaler og dansk vestindisk daler var møntenheder brugt i Danske Vestindien fra 1766 til 1849 (rigsdaler) og fra 1849 til 1934 (daler).'
+		),
+		article: wiki(
+			'Danish West Indian rigsdaler',
+			'The rigsdaler was the currency of the Danish West Indies (now the U.S. Virgin Islands) until 1849.'
+		),
+		units: { units: [u(96, 'skilling')], quote: 'It was subdivided into 96 skilling.' }
+	},
+	{
 		id: 'X-VID',
 		name: 'Danish West Indian daler',
 		aliases: ['daler', 'Danish West Indies', 'US Virgin Islands'],

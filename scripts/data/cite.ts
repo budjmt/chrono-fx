@@ -517,6 +517,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://ca.wikipedia.org/w/index.php?title=Lliura_barcelonina&action=render',
 		html: true
 	},
+	// R-097 (2026-12-17): the Danish West Indian rigsdaler.
+	'dawiki-vestindisk-rigsdaler': {
+		citation: 'Wikipedia (Dansk), “Dansk vestindisk rigsdaler”',
+		url: 'https://da.wikipedia.org/wiki/Dansk_vestindisk_rigsdaler',
+		text: 'https://da.wikipedia.org/w/index.php?title=Dansk_vestindisk_rigsdaler&action=render',
+		html: true
+	},
 	// R-097 (2026-12-16): Puerto Rico's peso.
 	'eswiki-peso-pr': {
 		citation: 'Wikipedia (Español), “Peso puertorriqueño”',

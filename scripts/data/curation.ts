@@ -1156,6 +1156,18 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'X-VIR',
+		to: 'X-DKR',
+		ratio: 1.25,
+		years: [1819, 1848],
+		tier: 'D',
+		note: 'Derived from a fixed rate. The West Indian rigsdaler was 4/5 of the Danish rigsdaler used in Denmark at the time, here the rigsbankdaler of 1813. Which rigsdaler is meant is not certain; English Wikipedia gives the 4/5 without saying.',
+		cite: doc(
+			'dawiki-vestindisk-rigsdaler',
+			'En vestindisk rigsdaler svarede i værdi til 4⁄5 af dansk rigsdaler brugt i kongeriget Danmark på samme tidspunkt.'
+		)
+	},
+	{
 		id: 'THB',
 		to: 'GBP',
 		ratio: 21.75,
