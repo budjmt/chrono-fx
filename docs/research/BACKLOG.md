@@ -138,7 +138,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | done       | Claude Code |                                              |
 | [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
-| [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | open       |             | R-095                                        |
+| [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | open       | Claude Code | R-095                                        |
 
 Next free ID: **R-101**.
 
@@ -1573,6 +1573,12 @@ The peso's own prices (in good pesos) and the notes' are mixed in the one series
 - **Leads (unverified):** Hartendorp, _History of Industry and Trade of the Philippines_ (1958), archive.org loan
   `historyofindustr0000avhh`; the Central Bank of the Philippines' later price series.
 - **Acceptance:** S1–S5; a proposal for `cpi.PH` in 1942–1946 with its sources and the conversions it changes.
+- **Researched 2026-12-17 by Claude Code; blocked on the user's decision.** Clio's file names no source. Its figures
+  are Manila's cost of living in military notes in 1942 (160.8 against 161.1, 1941 = 100) and near it in 1943
+  (389 against 414), but near the same index in genuine pesos (derived through the Ballantyne scale) in 1944 (520
+  against 433) and January 1945 (696 against 728): a mixture. Proposed: 1943 and 1944 from the index in genuine
+  pesos, D; a peso of 1943 would be worth 49% more today, one of 1944 20% more.
+  [Report](investigations/R-101-philippines-1944/REPORT.md).
 
 <a id="r-031"></a>
 
