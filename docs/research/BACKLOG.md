@@ -1240,9 +1240,17 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   living by month, December 1941 = 100, from July 1942 to May 1945 ("Sliding Scale of Values of the Japanese Dollar
   Throughout the Period of Occupation", CO852/726/3), and Table 11.8, p. 332, the legal sliding scales valuing
   Malayan $100 in occupation currency (draft, first and second revised: 100 to 2,000 by January 1945 in the
-  second); not yet integrated. Hartendorp, _The Japanese Occupation of the Philippines_ (loan): the volume ends in
+  second); integrated as `X-MYJ` (below). Hartendorp, _The Japanese Occupation of the Philippines_ (loan): the volume ends in
   mid-1943, no price index; p. 205 uses the Ballantyne scale (120 to 1 in January 1945). A question it raised is
   R-101.
+- **2026-12-16, Claude Code (the user's decision):** the occupation dollar of Malaya, Singapore and British Borneo
+  (`X-MYJ`, 1942–1945), an economy of its own (`MY-OCC`), from Kratoska (1997), both tables read again from the
+  page images for the user: Singapore's weighted cost of living by month (Table 6.5; B for 1943–1944, C for January
+  to May 1945, D for 1942's two months) and the second revised sliding scale of Table 11.8 (C where printed; the
+  months between filled log-linearly, D), through the Malayan dollar's 60 to 7 pounds and sterling's $4.03. The
+  book doesn't say outright which scale was enacted: the second is "the result" of the committees' reconsideration
+  (p. 331), and the bill was approved at the end of 1948 (Federation) and early in 1949 (Singapore). The full
+  monthly scale is in the bill as passed (Federation of Malaya no. 42 of 1948; Singapore no. 5 of 1949): a lead.
 
 <a id="r-096"></a>
 

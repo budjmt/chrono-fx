@@ -1262,6 +1262,18 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(history.cpi['PH-OCC']).toBeDefined();
 	});
 
+	it('values the occupation dollar of Malaya by the sliding scale of 1948–1949 (R-095)', () => {
+		// At par with the Malayan dollar (60 to 7 pounds) in 1942; Singapore's prices for 1943, the
+		// mean of Kratoska's twelve months.
+		const myj = history.fx['X-MYJ']!;
+		near(at(myj, 1942)! / at(history.fx.GBP!, 1942)!, 60 / 7, 1e-5);
+		const prices = [
+			319.3, 328.0, 321.6, 329.2, 346.1, 420.1, 466.1, 527.2, 556.5, 603.7, 660.3, 762.1
+		];
+		const cpi = history.cpi['MY-OCC']!;
+		near(cpi.values[1943 - cpi.start]!, prices.reduce((a, b) => a + b) / 12, 1e-5);
+	});
+
 	it('takes US prices before 1774 from McCusker’s composite index', () => {
 		// Table A-2, col. 6 (1860 = 100): 130 in 1700, 76 in 1720, 97 in 1774, where Clio Infra joins.
 		const cpi = history.cpi.US!;

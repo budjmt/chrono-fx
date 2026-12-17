@@ -1983,6 +1983,34 @@ export const OLDER: OlderCurrency[] = [
 		cite: wiki('Mengjiang Bank', 'opened on 1 December 1937, on Gulou West Street in Kalgan')
 	},
 	{
+		// R-095: the occupation dollar of Malaya, Singapore and British Borneo, legal tender from 23
+		// February 1942 at par with the Straits dollar; an economy of its own
+		// (sources/malaya-occupation.ts).
+		id: 'X-MYJ',
+		name: 'Japanese government-issued dollar',
+		aliases: [
+			'banana money',
+			'duit pisang',
+			'Japanese invasion money',
+			'occupied Malaya',
+			'Malaya',
+			'Singapore',
+			'Syonan'
+		],
+		issuers: ['MY', 'SG', 'BN'],
+		region: 'asia',
+		years: [1942, 1945],
+		economy: 'MY-OCC',
+		cite: wiki(
+			'Japanese government–issued dollar in Malaya and Borneo',
+			'The new currency in Malaya and Singapore were issued with the same value as the Malayan dollar, and first entered circulation in 1942.'
+		),
+		units: {
+			units: [u(100, 'cent')],
+			quote: 'The currency were referred to as "dollars" and "cents" like its predecessors'
+		}
+	},
+	{
 		// R-095: the Japanese military peso, issued from January 1942 at par with the Philippine peso,
 		// worthless by February 1945; an economy of its own (sources/philippines-occupation.ts).
 		id: 'X-PHJ',

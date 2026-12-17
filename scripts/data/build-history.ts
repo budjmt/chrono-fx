@@ -157,6 +157,7 @@ import { bullionRatios } from './sources/bullion.js';
 import { ARGENTINA_FX } from './sources/williams.js';
 import { CONFEDERATE_FX, CSA_PRICES } from './sources/schwab.js';
 import { PH_OCC, PH_OCC_FX, PH_OCC_PRICES } from './sources/philippines-occupation.js';
+import { MY_OCC, MY_OCC_FX, MY_OCC_PRICES } from './sources/malaya-occupation.js';
 import { SEEMHN_FX } from './sources/seemhn.js';
 import { germanYearbookFx } from './sources/german-yearbooks.js';
 import { reinhartFx } from './sources/reinhart-fx.js';
@@ -1266,7 +1267,8 @@ const OWN_NAMES: Record<string, string> = {
 	EA: 'Euro area',
 	'GB-SCT': 'Scotland',
 	'US-CSA': 'Confederate States',
-	'PH-OCC': 'Japanese-occupied Philippines'
+	'PH-OCC': 'Japanese-occupied Philippines',
+	'MY-OCC': 'Japanese-occupied Malaya'
 };
 
 /** Sources that give what people paid, not the official rate. */
@@ -2017,7 +2019,8 @@ async function main() {
 		...SILVER_FX,
 		...bullion,
 		...CONFEDERATE_FX,
-		...PH_OCC_FX
+		...PH_OCC_FX,
+		...MY_OCC_FX
 	]) {
 		const pts = fxPoints.get(p.id) ?? new Map();
 		const to = p.to === 'USD' ? { value: 1, tier: 'A' as Tier } : fxPoints.get(p.to)?.get(p.year);
@@ -2598,6 +2601,16 @@ async function main() {
 			PH_OCC_PRICES.map(({ year, value, tier, note }) => [
 				year,
 				{ value, source: 'bps-1945', tier, note }
+			])
+		)
+	);
+	// Occupied Malaya and Singapore, 1942–1945: Singapore's prices in occupation dollars (R-095).
+	cpiPoints.set(
+		MY_OCC,
+		new Map(
+			MY_OCC_PRICES.map(({ year, value, tier, note }) => [
+				year,
+				{ value, source: 'kratoska-1997', tier, note }
 			])
 		)
 	);

@@ -7,6 +7,7 @@ import type { CurrencyId, EconomyId, Tier, Year } from '../../../src/lib/domain/
 import type { MonthlyPrices, Months } from '../monthly.js';
 import { CSA_MONTHLY_PRICES, CSA_MONTHLY_RATES } from './schwab.js';
 import { PH_OCC_MONTHLY_PRICES, PH_OCC_MONTHLY_RATES } from './philippines-occupation.js';
+import { MY_OCC_MONTHLY_PRICES, MY_OCC_MONTHLY_RATES } from './malaya-occupation.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 
 /** Consecutive months from a first one; null where there is no figure. */
@@ -299,6 +300,13 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		years: [1942, 1945],
 		prices: PH_OCC_MONTHLY_PRICES,
 		rates: PH_OCC_MONTHLY_RATES
+	},
+	{
+		// Kratoska (1997), Tables 6.5 and 11.8 (R-095).
+		economy: 'MY-OCC',
+		years: [1942, 1945],
+		prices: MY_OCC_MONTHLY_PRICES,
+		rates: MY_OCC_MONTHLY_RATES
 	},
 	{
 		// Arnold (1937), Tables 15, 19, 26 and 27 (R-098). Rates by month from 1922 only.

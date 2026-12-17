@@ -43,6 +43,13 @@ const rise = (id: string, from: string, to: string) =>
 	amount(run(1, `${id}@${from}`, `${id}@${to}`));
 
 describe('golden: months', () => {
+	it('the occupation dollar of Malaya (Kratoska, Tables 6.5 and 11.8, R-095)', () => {
+		// Singapore's cost of living: 912.8 in January 1944, 5,094 in January 1945.
+		near(rise('X-MYJ', '1944-01', '1945-01'), 5094 / 912.8, 1e-6);
+		// The scale: 455 for 100 Malayan dollars in January 1944; 60 to 7 pounds, $4.03 to the pound.
+		near(amount(run(1, 'USD@1944-01', 'X-MYJ@1944-01')), (4.55 * 60) / 7 / 4.03, 1e-5);
+	});
+
 	it('the Japanese military peso of the Philippines (Ballantyne scale; Bulletin of 1945, R-095)', () => {
 		// Manila's cost of living, 1941 = 100: 1,608.6 in January 1944, 87,318.6 in January 1945.
 		near(rise('X-PHJ', '1944-01', '1945-01'), 87_318.6 / 1_608.6, 1e-6);

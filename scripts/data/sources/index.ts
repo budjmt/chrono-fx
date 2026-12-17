@@ -1028,6 +1028,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.5287/ora-447rv5zwe'
 		}
 	},
+	'kratoska-1997': {
+		id: 'kratoska-1997',
+		name: 'Kratoska, The Japanese Occupation of Malaya (1997): Singapore’s prices and the sliding scale',
+		url: 'https://archive.org/details/japaneseoccupati0000krat',
+		license: '© University of Hawaiʻi Press, 1997; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Kratoska, P. H.',
+			date: '1997',
+			title: 'The Japanese occupation of Malaya: a social and economic history',
+			detail: 'Tables 6.5 (pp. 202–203) and 11.8 (p. 332)',
+			publisher: 'University of Hawaiʻi Press',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/japaneseoccupati0000krat'
+		}
+	},
 	'gibbs-1949': {
 		id: 'gibbs-1949',
 		name: 'Gibbs, in the American Chamber of Commerce Journal (1949): the Ballantyne scale',

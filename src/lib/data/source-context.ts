@@ -1429,6 +1429,14 @@ export const CONTEXT: Record<
 		context:
 			'Saint Helena’s retail price index for 2009–2011, the years after the ILO yearbooks stop. It prints 2006–08 exactly as the ILO does, and its changes match the government’s own annual means within 0.1% a year.'
 	},
+	'kratoska-1997': {
+		group: 'fx',
+		tier: 'C',
+		tierNote:
+			'D for 1943–1945’s rates, which fill months the scale doesn’t print, and for 1942’s prices (two months); B for prices in 1943 and 1944.',
+		context:
+			'The Japanese occupation dollar of Malaya and Singapore, 1942–1945: the legal sliding scale of its value in Malayan dollars, set in 1948–1949 for settling debts, through the Malayan dollar’s par in sterling; and Singapore’s cost of living by month, December 1941 = 100, in occupation dollars.'
+	},
 	'gibbs-1949': {
 		group: 'fx',
 		tier: 'C',

@@ -48,6 +48,7 @@ import { FIFE_CITES } from './sources/scots-fiars.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
 import { SOVIET_CITES } from './sources/soviet.js';
 import { PH_OCC_CITES } from './sources/philippines-occupation.js';
+import { MY_OCC_CITES } from './sources/malaya-occupation.js';
 import { MCCUSKER_CITES } from './sources/mccusker-prices.js';
 import { NOTE_CITES } from './sources/notes.js';
 import { ENDING_CITES } from './sources/endings.js';
@@ -172,6 +173,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...POLAND_FX_CITES,
 		...MCCUSKER_CITES,
 		...PH_OCC_CITES,
+		...MY_OCC_CITES,
 		...SOVIET_CITES.map((cite, i) => ({ label: `SOVIET paper money ${i}`, cite })),
 		...UNUSED_CITES,
 		...NOTE_CITES,

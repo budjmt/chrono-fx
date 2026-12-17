@@ -1863,6 +1863,25 @@ the user decided), with display-only links at par from the currency each replace
   p. 200), so none of these can be valued in dollars, and the yuans stop in 1941.
 - **Open:** a value for the yen in 1942–1945, which would carry the yuans and South-East Asia's occupation money.
 
+### The occupation dollar of Malaya and Singapore, 1942–1945 (2026-12-16, R-095)
+
+`X-MYJ`, the Japanese government-issued dollar, legal tender from 23 February 1942 at par with the Straits dollar, in
+`scripts/data/sources/malaya-occupation.ts`, with an economy of its own (`MY-OCC`, "Japanese-occupied Malaya"), as
+the occupied Philippines has (the user's decision). From Kratoska, _The Japanese Occupation of Malaya_ (University
+of Hawaiʻi Press, 1997), an archive.org loan, both tables read twice from the page images.
+
+- **Prices:** Table 6.5, pp. 202–203, Singapore's weighted cost of living, December 1941 = 100, from the Registrar of
+  Malayan Statistics' "Sliding Scale of Values of the Japanese Dollar Throughout the Period of Occupation" (1947,
+  CO852/726/3): July (195.1) and November (259.6) 1942, then every month to May 1945 (10,980). The year is the mean
+  of its months: B for 1943 and 1944, C for 1945 (January–May), D for 1942.
+- **Rates:** Table 11.8, p. 332, the value of Malayan $100 in occupation currency under the Debtor and Creditor
+  (Occupation Period) legislation, the second revised scale: 100 to December 1942, 105 in January 1943, 224 in June,
+  254 in July, 455 in January 1944, 1,010 in July, 2,000 in January 1945, 10,300 on 1 August, 95,000 on 12 August,
+  "no value" from the 13th. The book prints these months only; the others are filled log-linearly (D, derived).
+  The book doesn't say outright that the second scale was enacted. Through the Malayan dollar's par (60 dollars =
+  7 pounds) and sterling's $4.03 (1940).
+- **The Malayan dollar** (`X-MYD`) has no rate for 1942–1944 (its peg in `curation.ts` ends in 1941).
+
 ### The Japanese military peso of the Philippines, 1942–1945 (2026-12-16, R-095)
 
 `X-PHJ`, the notes the Japanese army issued from January 1942, in `scripts/data/sources/philippines-occupation.ts`,
