@@ -1280,6 +1280,12 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
     p. 385 (appendix to chapter 3, p. 423), the volume restricted to users in Japan. Malaya's line uses the same
     volume's Singapore wholesale prices to December 1944, which Huff says rose "substantially" faster than the
     British cost of living the app uses. Burma stays open on that volume.
+  - Later still: the Bank of Japan's _Senjichū kin'yū tōkei yōran_ (1947), public domain at the National Diet
+    Library, Table 57, p. 161: price indices, December 1941 = 100, quarterly to August 1945, for six South-East
+    Asian cities. Rangoon's (March 1943 – August 1945) is clear and agrees with Huff's chart; Batavia's and Medan's
+    have digits that can't be read for sure. See the
+    [report](investigations/R-095-occupation-currencies/REPORT.md). Burma's occupation rupee waits on the user's
+    decision.
 - **2026-12-17, Claude Code (R-079):** what the yuans became, found while writing their histories. Wikipedia
   ("History of Chinese currency") says the Manchukuo yuan "was replaced by the Northeastern Provinces Yuan issued by
   the Central Bank of China", which the catalog doesn't have, and ("Manchukuo yuan") that "approximately 12 billion

@@ -1,0 +1,22 @@
+# Bank of Japan, Statistics Bureau, 戦時中金融統計要覧 : 昭和12年から昭和20年(8月)迄 (1947), p. 161, Table 57,
+# 東南アジア諸地域通貨發行高及物價指數 (currency issued and price index, South-East Asia). Source line: 日本銀行外事局調.
+# National Diet Library Digital Collections, https://dl.ndl.go.jp/pid/1454605, frame 85; internet-public, public domain.
+# Read from the frame image (IIIF), 2026-12-17. Price index, December 1941 = 100 (every column has 100 there; no base
+# is printed). Blank: not given. "?" marks a digit where the old type's 3 and 8 can't be told apart.
+period,rangoon,medan,batavia,note
+1941-12,100,100,100,
+1942-03,,,102?,Batavia: 102 or 108
+1942-06,,,140,
+1942-09,,,130?,Batavia: 130 or 180
+1942-12,,308?,134?,Medan: 308 or 808 (308 fits its next quarters); Batavia: 134 or 184
+1943-03,705,384?,150,Medan: 384 or 884
+1943-06,900,432,166?,Batavia: 166 or 168
+1943-09,1253,,199?,Batavia: 199 or 190
+1943-12,1718,707,237?,Batavia: 237 or 227
+1944-03,2629,,304,
+1944-06,3635,986,482?,Batavia: 482 or 462
+1944-09,5765,1279,1279?,Batavia: 1279 or 1379
+1944-12,8707,1698,,Rangoon printed 8.707
+1945-03,12700,2253,1752,
+1945-06,30629,3252?,2421?,Medan: 3252 or 8252; Batavia: 2421 or 3421
+1945-08,185648,3300?,3197?,Medan: 3300 or 8300; Batavia: 3197 or 8197

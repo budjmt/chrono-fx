@@ -60,3 +60,21 @@ currencies, as the brief expected.
 Young (1965), Kratoska, Hartendorp, Cribb (1981) and Shibata (1996) were not looked for. The League's
 _Statistical Year-Book_ for 1941/42–1942/44, which may give the occupied countries' official rates, is not on
 archive.org.
+
+## The Bank of Japan's prices for South-East Asia, 1941–1945 (2026-12-17, Claude Code)
+
+The Bank of Japan's _Senjichū kin'yū tōkei yōran_ (1947), the source of Wong's Beijing and Shanghai figures, is
+public domain and online at the National Diet Library (<https://dl.ndl.go.jp/pid/1454605>; found for the user
+through their browser, since the library rate-limits scripts). Its Table 57, p. 161 (frame 85), gives currency
+issued and a price index, December 1941 = 100, quarterly to June 1945 and for August 1945, for Singapore, Kuching,
+Batavia, Medan, Rangoon and Manila. Huff (2020) takes Rangoon's and Jakarta's prices from the same Bank's later
+_Nihon kin'yū-shi shiryō_, p. 385. Transcription of three columns:
+[data/boj-1947-table57.csv](data/boj-1947-table57.csv).
+
+- **Rangoon:** clear, from March 1943 (705) to August 1945 (185,648); none for 1942. Its quarter-to-quarter changes
+  agree with Huff's Figure 3.3 (monthly rate of change from the same source): 11% a month in March–June 1944, 13% in
+  December 1944 – March 1945, about 120–146% in June–August 1945. Enough for Burma's occupation rupee.
+- **Batavia and Medan:** the old type's 3 and 8 can't be told apart in several figures (Batavia's August 1945 is
+  3,197 or 8,197). Not usable without a second copy or source.
+- **Not transcribed:** Singapore (the wholesale index Huff says runs well above the British cost of living), Kuching
+  and Manila, which the app already covers from other sources.
