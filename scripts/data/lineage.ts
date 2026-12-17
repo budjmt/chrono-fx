@@ -1385,7 +1385,19 @@ export const LINEAGE: LineageLink[] = [
 	link('KRH', 'KRW', '1962-06-10', 10, 'B', WIKI('South Korean won')),
 	link('LTT', 'LTL', '1993-06-25', 100, 'B', WIKI('Lithuanian talonas')),
 	link('LVR', 'LVL', '1993-03-05', 200, 'B', WIKI('Latvian lats')),
-	link('MAF', 'MAD', '1960-10-16', 100, 'B', WIKI('Moroccan dirham')),
+	// R-100: the IMF's report dates the dirham a year before Wikipedia (16 October 1960), on the same
+	// day and month; the user chose the IMF's year (2026-12-16).
+	link('MAF', 'MAD', '1959-10-16', 100, 'A', {
+		...OFFICIAL(
+			'MAF → MAD',
+			book('imf-ar-1960', 124, [
+				'On October 16, 1959, a par value of 5.06049 dirhams per U.S. dollar was agreed for the currency of Morocco.',
+				'The dirham is a new currency unit, equal to 100 Moroccan francs'
+			]),
+			124
+		),
+		note: 'Wikipedia dates the dirham’s introduction 16 October 1960; its coins came in 1960.'
+	}),
 	link('MDC', 'MDL', '1993-11-29', 1000, 'B', WIKI('Moldovan leu')),
 	link('MGF', 'MGA', '2005-01-01', 5, 'B', WIKI('Malagasy ariary')),
 	link('MKN', 'MKD', '1993-05-01', 100, 'B', WIKI('Macedonian denar')),

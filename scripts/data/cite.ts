@@ -74,13 +74,6 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/catalogueofengli01brituoft',
 		text: 'https://archive.org/download/catalogueofengli01brituoft/catalogueofengli01brituoft_djvu.txt'
 	},
-	// R-079: the first groats of Brabant, under John I. Public domain (1891).
-	'engel-serrure-1891-3': {
-		citation:
-			'Engel, A., and Serrure, R. (1891). Traité de numismatique du moyen âge, vol. 3. Paris: Leroux, pp. 1097–1098',
-		url: 'https://archive.org/details/traitdenumisma03enge',
-		text: 'https://archive.org/download/traitdenumisma03enge/traitdenumisma03enge_djvu.txt'
-	},
 	'round-1895': {
 		citation:
 			'Round, J. H. (1895). Feudal England: Historical studies on the XIth and XIIth centuries',

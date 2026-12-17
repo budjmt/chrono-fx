@@ -124,4 +124,5 @@ Reviewed and integrated 2026-12-16.
 - **Not taken:** the 17 rows marked "do not add". Norway's first par value (1946-12-18) is added beside the
   existing sterling peg of 1946 rather than replacing it.
 - **Open:** see BACKLOG R-100 (the 1970 and 1971 reports, the interwar returns to gold, post-1972 events from
-  official sources, the effective dates of September 1949, and the Moroccan dirham's year).
+  official sources and the effective dates of September 1949). The Moroccan dirham's link now starts on
+  16 October 1959, the IMF's date, on the user's decision.

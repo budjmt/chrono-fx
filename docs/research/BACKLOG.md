@@ -1406,10 +1406,10 @@ sterling's, the franc's and the Deutsche Mark's.
     official sources (the IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_).
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
     source read here says currency by currency.
-  - **Disputed:** the Moroccan dirham. The IMF's report for 1960 (p. 124) says its par value was agreed on
-    16 October 1959 and calls it "a new currency unit, equal to 100 Moroccan francs"; Wikipedia, and so the
-    lineage link MAF → MAD, dates its introduction 16 October 1960. The event is not drawn until the link's date
-    is settled.
+  - **Settled 2026-12-16:** the Moroccan dirham. The IMF's report for 1960 (p. 124) says its par value was agreed
+    on 16 October 1959 and calls it "a new currency unit, equal to 100 Moroccan francs"; Wikipedia dates its
+    introduction 16 October 1960, the same day a year later. The user chose the IMF's year: the MAF → MAD link is
+    now 1959-10-16, tier A.
 
 ## Deep history (M5)
 
