@@ -8453,6 +8453,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Giá 600,000đ'
 		)
 	},
+	// Before the amount: “cy. . . g. 100”.
+	'X-HTA': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Le Moniteur haïtien, 20 November 1847, fourth page (Digital Library of the Caribbean)',
+			'https://dloc.com/AA00098214/00012/images',
+			'sur la mise à prix de cent gourdes pour l’emplacement cy. . . g. 100'
+		)
+	},
 	// Before the amount: “cy g. 300”.
 	'X-HTB': {
 		position: 'before',
@@ -9283,6 +9293,15 @@ export const CITED_SYMBOLS: Record<
 			'INSERTIONS LÉGALES : 6,00 F la ligne'
 		)
 	},
+	'X-HTA': {
+		symbol: 'g.',
+		cite: read(
+			'Le Moniteur haïtien, 20 November 1847, fourth page (Digital Library of the Caribbean)',
+			'https://dloc.com/AA00098214/00012/images',
+			'sur la mise à prix de cent gourdes pour l’emplacement cy. . . g. 100'
+		),
+		note: 'Writing of the 1840s and 1850s has both: the Moniteur of 4 September 1847 writes “g. 93,000”, that of 28 June 1851 the word “gourdes”.'
+	},
 	'X-HTB': {
 		symbol: 'g.',
 		cite: read(
@@ -9290,7 +9309,7 @@ export const CITED_SYMBOLS: Record<
 			'https://dloc.com/AA00098215/00129/images',
 			'estimé à trois cents gourdes nationales par an cy g. 300'
 		),
-		note: 'The same issue’s municipal accounts write a capital G. (“Total G. 51313”). The Moniteur of 28 June 1851 writes the earlier gourde out in full.'
+		note: 'The same issue’s municipal accounts write a capital G. (“Total G. 51313”).'
 	},
 	ALK: {
 		symbol: 'Lek',
