@@ -159,6 +159,7 @@ describe('golden: historical exchange rates', () => {
 		expect(hn.ok && hn.tier).toBe('B');
 		near(amount(run(100, 'USD', 1915, 'X-NIR', 1915)), 109, 0.01);
 		near(amount(run(1, 'USD', 1905, 'CRC', 1905)), 2.15, 0.001);
+		near(amount(run(100, 'USD', 1909, 'X-NIP', 1909)), 913, 0.001);
 		near(amount(run(1, 'USD', 1919, 'SVC', 1919)), Math.sqrt(2.15 * 1.83), 0.001);
 	});
 
@@ -2500,8 +2501,9 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 	it('pegs the Ecuadorian peso at 5 francs, and joins the Central American pesos to their successors (R-024)', () => {
 		near(amount(run(1, 'X-ECP', 1870, 'X-FRR', 1870, 'cti')), 5, 1e-9);
 		expect(run(1, 'X-ECP', 1870, 'X-FRR', 1870, 'cti')).toMatchObject({ tier: 'C' });
-		// No rates or prices before the colón, so the Costa Rican peso shows but doesn't convert.
-		expect(run(1, 'X-CRP', 1880, 'USD', 1880, 'cti').ok).toBe(false);
+		// The Costa Rican peso by its silver (Young 1925): 22.5 g, D before 1886.
+		near(amount(run(1, 'X-CRP', 1880, 'XAG', 1880, 'cti')) * 31.1034768, 22.5, 1e-5);
+		expect(run(1, 'X-CRP', 1880, 'XAG', 1880, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
 	it('weighs the Lydian stater, siglos, Seleucid and Parthian drachms and kārṣāpaṇa by their metal (R-024)', () => {

@@ -1768,11 +1768,17 @@ from the page images; the text layer garbles them.
 - **Honduras:** the silver peso of 1879 (25 g at .900) by its silver, 1879–1911 (C); the Rosario mining company's
   yearly average selling rates, 1912–1920 (p. 108, B); 2 pesos to the dollar, 1921–1930, by the decree of 8 August
   1918 (C).
+- **Nicaragua's peso:** by its silver (about 25 g at .900, p. 124), 1878–1894 (C); the paper peso's yearly average
+  selling rate for gold, 1895–1911 (p. 125, B; 1911 "approximate", C). Young's text puts 1902 at "about 370", which
+  is the table's 1901; the table is used.
+- **Costa Rica's peso:** by the silver of the 25 g pesos current in Central America (p. 191), 1850–1885 (D: mixed
+  foreign coins and gold onzas) and 1886–1895 (C: "The rising exchange rates were merely following the fall in the
+  price of silver", p. 192).
 - **Nicaragua:** the córdoba, 1913–1920, the mean of the Banco Nacional's June and December selling rates (p. 180, B).
 - **Costa Rica:** the colón at its gold par of 2.15, 1900–1913 (C); "around 260" for 1915–1916 and "about 450" for
   1918 (p. 209, D).
-- Not filled: Salvador before 1883 (no monetary law), Nicaragua's peso (Young's 1912 rates fall after its end), Costa
-  Rica's peso and the colón in 1896–1899, 1914, 1917 and 1919–1920 (only a chart or rates within the year).
+- Not filled: Salvador before 1883 (no monetary law), Nicaragua's paper peso in 1912 (after its end year), the colón in
+  1896–1899, 1914, 1917 and 1919–1920 (only a chart or rates within the year).
 
 ### Guatemala's peso, 1871–1920, from Young (2026-12-16, R-024)
 

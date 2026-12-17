@@ -11201,6 +11201,49 @@ const HONDURAS_ONLY_SILVER = read(
 	'https://archive.org/details/bwb_W9-DEE-197',
 	'Since in gold standard countries the Honduran peso is worth only the silver it contains'
 );
+const COSTA_RICA_PESOS = read(
+	'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 191',
+	'https://archive.org/details/bwb_W9-DEE-197',
+	'Most of the silver pesos circulating throughout Central America were 25 grams .900 fine, although together with these were ones of lighter weight, also some of heavier weight, such as those of Mexico.'
+);
+const COSTA_RICA_FOLLOWS_SILVER = read(
+	'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 192',
+	'https://archive.org/details/bwb_W9-DEE-197',
+	'The rising exchange rates were merely following the fall in the price of silver.'
+);
+const NICARAGUA_PESO_SILVER = read(
+	'Young, J. P. (1925). Central American Currency and Finance. Princeton: Princeton University Press, p. 124',
+	'https://archive.org/details/bwb_W9-DEE-197',
+	'The silver peso was one of about 25 grams .900 fine.'
+);
+const COSTA_RICA_SILVER_PESO: Standard[] = [
+	{
+		years: [1850, 1885],
+		grams: 22.5,
+		tier: 'D',
+		how: 'The silver peso current in Central America, 25 g at .900: 22.5 g of silver (derived). Costa Rica’s money was a mixture of foreign coins of different weights, with gold onzas rated at 16 to 17½ pesos, and from 1871 a gold peso at about 15½ to 1; by the mid-1880s the gold had gone and the country was on silver.',
+		cites: [COSTA_RICA_PESOS, COSTA_RICA_FOLLOWS_SILVER],
+		source: 'young-1925'
+	},
+	{
+		years: [1886, 1895],
+		grams: 22.5,
+		tier: 'C',
+		how: 'The silver peso, 22.5 g of silver (derived): Costa Rica was on the silver standard until the reform of 1896, and its exchange rates followed the price of silver (the premium on sterling about 42% in 1886, nearly 150% in 1894).',
+		cites: [COSTA_RICA_PESOS, COSTA_RICA_FOLLOWS_SILVER],
+		source: 'young-1925'
+	}
+];
+const NICARAGUA_SILVER_PESO: Standard[] = [
+	{
+		years: [1878, 1894],
+		grams: 22.5,
+		tier: 'C',
+		how: 'The silver peso of about 25 g at .900: 22.5 g of silver (derived). Until the government notes of 1894 the bank notes were redeemable in coin; Young’s yearly rates begin in 1895.',
+		cites: [NICARAGUA_PESO_SILVER],
+		source: 'young-1925'
+	}
+];
 const SALVADOR_SILVER_PESO: Standard[] = [
 	{
 		years: [1883, 1898],
@@ -11295,6 +11338,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XEP', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
 	{ id: 'X-XLT', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
 	{ id: 'X-SVO', hub: 'XAG', reach: 0, anchors: anchorsOf(SALVADOR_SILVER_PESO) },
+	{ id: 'X-CRP', hub: 'XAG', reach: 0, anchors: anchorsOf(COSTA_RICA_SILVER_PESO) },
+	{ id: 'X-NIP', hub: 'XAG', reach: 0, anchors: anchorsOf(NICARAGUA_SILVER_PESO) },
 	{ id: 'X-HNP', hub: 'XAG', reach: 0, anchors: anchorsOf(HONDURAS_SILVER_PESO) },
 	{
 		id: 'X-HTL',

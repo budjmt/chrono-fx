@@ -16,6 +16,9 @@
  * Honduras, p. 108: the yearly average rates at which the New York and Honduras Rosario Mining
  * Company sold its gold drafts in Tegucigalpa, US cents a peso, 1912–1920; then the decree of
  * 8 August 1918, which made American money legal tender "at the rate of 200%".
+ * Nicaragua, p. 125: the paper peso's yearly average selling rate for American gold, pesos per $100,
+ * 1895–1911 (Harrison and Conant's figures; 1911 "approximate"). The text (p. 124) puts 1902 at
+ * "about 370", the table's 1901; the table is used.
  * Nicaragua, p. 180: the Banco Nacional's selling rates for sight drafts on New York, córdobas
  * per 100 dollars, for June and December of each year; a year takes the mean of the two.
  * Costa Rica, pp. 209, 221: round figures only: the gold par of 2.15 colones from 1900, "around
@@ -121,6 +124,27 @@ const HONDURAS_CENTS: Record<number, number> = {
 	1920: 50.0
 };
 
+/** Nicaraguan pesos per 100 US dollars, the year's average selling rate (p. 125). */
+const NICARAGUA_PESO: Record<number, number> = {
+	1895: 197,
+	1896: 191,
+	1897: 207,
+	1898: 219,
+	1899: 215,
+	1900: 208,
+	1901: 372,
+	1902: 528,
+	1903: 720,
+	1904: 684,
+	1905: 616,
+	1906: 540,
+	1907: 630,
+	1908: 797,
+	1909: 913,
+	1910: 1150,
+	1911: 1800
+};
+
 /** Córdobas per 100 US dollars, June and December (p. 180); 1914 has June only. */
 const NICARAGUA_HALVES: Record<number, number[]> = {
 	1913: [101, 101],
@@ -174,6 +198,14 @@ export function youngFx(): YoungRate[] {
 			value: 2,
 			tier: 'C',
 			note: 'Derived from a fixed rate. The decree of 8 August 1918 made American money legal tender at 2 pesos to the dollar (“computing the rate of exchange at 200%”), approved by Congress on 23 January 1919; silver pesos, still current away from the coast and Tegucigalpa, traded at 2.05 to 2.35 (Young 1925, pp. 108, 116).'
+		});
+	for (const [y, v] of Object.entries(NICARAGUA_PESO))
+		out.push({
+			id: 'X-NIP',
+			year: +y,
+			value: v / 100,
+			tier: +y === 1911 ? 'C' : 'B',
+			note: `${v.toLocaleString('en')} pesos for 100 US dollars in gold, the year’s average selling rate${+y === 1911 ? ' (“approximate”)' : ''} (Young 1925, p. 125, from Harrison and Conant’s plan of monetary reform of 1912${+y <= 1900 ? ' and the Collector-General of Customs' : ''}).${+y === 1901 || +y === 1902 ? ' Young’s text puts 1902 at “about 370”, which is the table’s 1901.' : ''}`
 		});
 	for (const [y, halves] of Object.entries(NICARAGUA_HALVES)) {
 		const v = halves.reduce((s, x) => s + x, 0) / halves.length;
