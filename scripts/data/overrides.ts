@@ -8807,6 +8807,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'а полпиво ведро по 2 руб. 65 коп., а бутылку указной мѣры по 20 коп.'
 		)
 	},
+	// After the amount: “3 руб. 60 коп.”.
+	'X-SUL': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Крокодил (Moscow), no. 15, 1949, last page, imprint',
+			'https://archive.org/details/1949-15/page/n14',
+			'Подписная цена на журнал — 3 руб. 60 коп. в месяц.'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9927,6 +9937,14 @@ export const CITED_SYMBOLS: Record<
 			'Полное собрание законов Российской империи, собрание первое, т. 38, 1822–1823 (St Petersburg, 1830), p. 237, the rules of 1822 for the liquor farm in the Siberian governorates, § 3',
 			'https://archive.org/details/rossijazakonyipostanovlenijapolnoesobr8246/page/n238',
 			'а полпиво ведро по 2 руб. 65 коп., а бутылку указной мѣры по 20 коп.'
+		)
+	},
+	'X-SUL': {
+		symbol: 'руб.',
+		cite: read(
+			'Крокодил (Moscow), no. 15, 1949, last page, imprint',
+			'https://archive.org/details/1949-15/page/n14',
+			'Подписная цена на журнал — 3 руб. 60 коп. в месяц.'
 		)
 	},
 	'X-LTS': {
