@@ -2488,6 +2488,30 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: "rchughtai -- 'not very active'",
 		via: 'Flickr'
 	},
+	'Specimen florin, British East Africa, 1920, obverse (Museums Victoria 77295)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/18/512968-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/77295',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Taryn Ellis, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Specimen florin, British East Africa, 1920, reverse (Museums Victoria 77295)': {
+		image: 'https://collections.museumsvictoria.com.au/content/media/20/512970-large.jpg',
+		page: 'https://collections.museumsvictoria.com.au/items/77295',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Taryn Ellis, Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Half rial Saidi note, Muscat and Oman, 1970 (Flickr, Vintage Printery)': {
+		image: 'https://live.staticflickr.com/65535/50067412413_9f785a2c0d_b.jpg',
+		page: 'https://www.flickr.com/photos/30438072@N07/50067412413',
+		license: 'CC BY-NC-SA 2.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/2.0/',
+		author: 'Vintage Printery',
+		via: 'Flickr'
+	},
 	'Coin, 1 shilling, Zambia, 1964 (Museums Victoria 79479)': {
 		image: 'https://collections.museumsvictoria.com.au/content/media/25/540975-large.jpg',
 		page: 'https://collections.museumsvictoria.com.au/items/79479',
@@ -3678,6 +3702,13 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		crop: { x: 0, y: 0, width: 1, height: 0.5 },
 		alt: '5,000 korun note, 1943'
 	},
+	// The photograph shows the front above the back.
+	'X-OMS': {
+		file: 'Half rial Saidi note, Muscat and Oman, 1970 (Flickr, Vintage Printery)',
+		shape: 'note',
+		crop: { x: 0, y: 0, width: 1, height: 0.46 },
+		alt: '½ rial Saidi note, 1970'
+	},
 	// The National Numismatic Collection's photographs show the front above the back.
 	'X-MYJ': {
 		file: 'MAL-M5c-Malaya-Japanese Occupation-One Dollar ND (1942).jpg',
@@ -4718,6 +4749,25 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Serbian National Bank 100 dinara, 1941 (KENOM 387684)',
 			shape: 'note',
 			alt: '100 dinara note of the Serbian National Bank, 1941, a Yugoslav note overprinted'
+		}
+	],
+	'X-EAF': [
+		{
+			file: 'Specimen florin, British East Africa, 1920, reverse (Museums Victoria 77295)',
+			shape: 'coin',
+			alt: 'Specimen 1 florin coin, 1920, reverse'
+		},
+		{
+			file: 'Specimen florin, British East Africa, 1920, obverse (Museums Victoria 77295)',
+			shape: 'coin',
+			alt: 'Specimen 1 florin coin, 1920, obverse'
+		}
+	],
+	'X-OMS': [
+		{
+			file: 'Half rial Saidi note, Muscat and Oman, 1970 (Flickr, Vintage Printery)',
+			shape: 'note',
+			alt: '½ rial Saidi note, 1970'
 		}
 	],
 	'X-MYJ': [

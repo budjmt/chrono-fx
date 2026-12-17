@@ -445,7 +445,13 @@ or NumisBids and were left out. The Croatian kuna of 1941–1945 has 5,000 kuna 
 1941 (CC BY-SA 4.0) and the Auckland Museum's 1 kuna of 1942 (CC BY 4.0). The Serbian dinar of
 1941–1944 has the G+D Stiftung (formerly HVB) collection's 100 dinara of 1941 through KENOM (CC
 BY-NC-ND 4.0); that collection's records of the 1,000 dinara of 1942 and the 100 dinara of 1943 show
-each other's photographs, so they were left out. The Japanese occupation dollar of Malaya and peso of the Philippines have the National Numismatic
+each other's photographs, so they were left out. The East African florin now has Museums Victoria's specimen florin of 1920 (CC BY 4.0), and the
+Saidi rial a ½ rial Saidi note of 1970 (Flickr, Vintage Printery, CC BY-NC-SA 2.0), both found
+through Openverse. Still none for the Moroccan rial, the somalo (Flickr's 1950 centesimi are a
+jeweller's pendants), the Gambian pound, or the dobra of 2018: the Banco Central de São Tomé e
+Príncipe's "current family" page shows the old dobra's notes and coins, and the Smithsonian's
+open-access records and the Internet Archive have nothing for them.
+The Japanese occupation dollar of Malaya and peso of the Philippines have the National Numismatic
 Collection's notes of 1942, 1944 and 1945 (the icons the 1 dollar and 1 peso of 1942, their fronts).
 The Saint-Domingue livre has the BnF's 4 escalins
 and 1 escalin of Le Cap (1781) and Toussaint Louverture's 1 escalin of 1802.
