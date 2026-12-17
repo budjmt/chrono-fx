@@ -399,7 +399,10 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-YUF': 'din.',
 			YUD: 'din.',
 			ISJ: 'kr.',
-			'X-EER': 'kr.'
+			'X-EER': 'kr.',
+			'X-XCD': '$',
+			'X-GYB': '$',
+			'X-UYN': '$'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });

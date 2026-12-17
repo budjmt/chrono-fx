@@ -209,7 +209,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-GRP    | Greek phoenix                             | C (6)  | A (9)  |                           | a symbol                                                                                 |
 | X-GTP    | Guatemalan peso                           | B (7)  | A (9)  |                           | a symbol                                                                                 |
 | X-GUR    | Gulf rupee                                | B (8)  | A (9)  |                           | a symbol                                                                                 |
-| X-GYB    | British Guiana dollar                     | B (7)  | A (9)  |                           | a symbol                                                                                 |
 | X-HNP    | Honduran peso                             | B (7)  | A (9)  |                           | a symbol                                                                                 |
 | X-HRN    | Croatian kuna (1941–1945)                 | C (5)  | A (9)  | History                   | a banknote or coin picture                                                               |
 | X-HUD    | Hungarian gold florin (ducat)             | C (5)  | A (9)  |                           | a symbol                                                                                 |
@@ -291,14 +290,12 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-TWY    | Taiwanese yen                             | B (8)  | A (9)  |                           | a symbol                                                                                 |
 | X-TZR    | German East African rupie                 | B (7)  | A (9)  |                           | a symbol                                                                                 |
 | X-USC    | Continental currency                      | C (6)  | A (9)  | Continental currency      | a symbol                                                                                 |
-| X-UYN    | Uruguayan peso (to 1975)                  | B (7)  | A (9)  | Introduction              | a symbol                                                                                 |
 | X-VAC    | Virginia pound                            | B (8)  | A (9)  |                           | a symbol                                                                                 |
 | X-VEV    | Venezolano                                | B (8)  | A (9)  |                           | a symbol                                                                                 |
 | X-VID    | Danish West Indian daler                  | B (7)  | A (9)  |                           | a symbol                                                                                 |
 | X-VNL    | Vietnamese đồng (1975–1978)               | B (7)  | A (9)  | Second đồng, 1975 to 1978 | a symbol                                                                                 |
 | X-XAR    | Athenian drachma                          | C (6)  | A (9)  | Athenian coinage          | price or exchange-rate data                                                              |
 | X-XBS    | Babylonian shekel (of silver)             | C (5)  | A (9)  |                           | price or exchange-rate data                                                              |
-| X-XCD    | Confederate States dollar                 | A (9)  | A (9)  |                           | a symbol                                                                                 |
 | X-XEP    | English penny (before 1209)               | B (8)  | A (9)  |                           | a symbol                                                                                 |
 | X-XFF    | Florentine florin                         | B (8)  | A (9)  |                           | a symbol                                                                                 |
 | X-XFL    | Florentine lira                           | C (6)  | A (9)  |                           | a symbol                                                                                 |
@@ -471,6 +468,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-GBP-NZ | British pound in New Zealand (1840–1933)  | B (7)  | A (10) |                           |                                                                                          |
 | X-GBP-ZA | British pound in South Africa (1825–1910) | B (8)  | A (10) |                           |                                                                                          |
 | X-GBS    | Pound Scots                               | A (9)  | A (10) | Medieval development      |                                                                                          |
+| X-GYB    | British Guiana dollar                     | B (8)  | A (10) |                           |                                                                                          |
 | X-HIP    | Hawaiian dollar                           | A (9)  | A (10) |                           |                                                                                          |
 | X-HUK    | Hungarian korona                          | A (9)  | A (10) |                           |                                                                                          |
 | X-IEO    | Irish pound (1701–1826)                   | B (8)  | A (10) | First pound               |                                                                                          |
@@ -488,8 +486,10 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-SRP    | Southern Rhodesian pound                  | B (7)  | A (10) |                           |                                                                                          |
 | X-TNF    | Tunisian franc                            | B (8)  | A (10) |                           |                                                                                          |
 | X-USD-ZW | US Dollar in Zimbabwe (2009–2019)         | B (8)  | A (10) |                           |                                                                                          |
+| X-UYN    | Uruguayan peso (to 1975)                  | B (8)  | A (10) | Introduction              |                                                                                          |
 | X-VGC    | Virgin Islands pound                      | D (4)  | A (10) |                           |                                                                                          |
 | X-WSP    | Western Samoan pound                      | B (8)  | A (10) |                           |                                                                                          |
+| X-XCD    | Confederate States dollar                 | A (10) | A (10) |                           |                                                                                          |
 | X-XLT    | French livre tournois                     | B (8)  | A (10) |                           |                                                                                          |
 | X-XMB    | Malaya and British Borneo dollar          | A (10) | A (10) |                           |                                                                                          |
 | X-XSD    | Spanish dollar (piece of eight)           | A (10) | A (10) |                           |                                                                                          |

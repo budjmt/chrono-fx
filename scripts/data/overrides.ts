@@ -9211,6 +9211,31 @@ export const CITED_SYMBOLS: Record<
 		),
 		note: 'The society’s history restates its accounts of 1919 in kroons; the same page writes those of 1933 in full, “13.135.84 krooni”.'
 	},
+	'X-XCD': {
+		symbol: '$',
+		cite: read(
+			'Instructions for the agents for collecting subscriptions to the produce loan, Confederate States of America, Treasury Department (Richmond, 3 January 1862), p. 3',
+			'https://archive.org/details/instructionsfora00conf/page/n3',
+			'shall reach $3,000, beyond which, no charge shall be allowed.'
+		)
+	},
+	'X-GYB': {
+		symbol: '$',
+		cite: read(
+			'Timehri, being the journal of the Royal Agricultural and Commercial Society of British Guiana, vol. IV (new series) (Demerara, 1890), p. 8',
+			'https://archive.org/details/nstimehri04roya/page/n19',
+			'The cost of labour for manufacture in the buildings is usually about $3 per ton of sugar made.'
+		),
+		note: 'The same page gives sterling beside the dollar: “an increase of $1.50 or 6/3 per ton of sugar”.'
+	},
+	'X-UYN': {
+		symbol: '$',
+		cite: read(
+			'Anuario estadístico de la República Oriental del Uruguay, año 1897, libro X (Montevideo, 1898), p. LXV',
+			'https://archive.org/details/anuarioestadsti14estagoog/page/n72',
+			'una disminución en el total del comercio exterior, importación y exportación reunidas, de $ 7:101.480'
+		)
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(
