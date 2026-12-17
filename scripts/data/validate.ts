@@ -226,9 +226,14 @@ export function validateData({ catalog, history, rates, summary, monthly }: Data
 			}
 		}
 	}
-	// Pegs, devaluations and floats: on a currency in use then, against one that exists.
+	// Pegs, devaluations and floats: on a currency in use then, against one that exists; one of a
+	// kind a currency and date (the timeline keys its marks so).
+	const eventKeys = new Set<string>();
 	for (const e of history.events ?? []) {
 		const name = `event ${e.currency} ${e.date}`;
+		const key = `${e.currency} ${e.date} ${e.kind}`;
+		if (eventKeys.has(key)) problems.push(`${name}: a second ${e.kind} that day`);
+		eventKeys.add(key);
 		const c = catalog.currencies.find((c) => c.id === e.currency);
 		const year = Number(e.date.slice(0, 4));
 		if (!c) problems.push(`${name}: no such currency`);

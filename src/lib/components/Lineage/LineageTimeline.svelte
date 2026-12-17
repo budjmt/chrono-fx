@@ -1423,7 +1423,7 @@
 									{/if}
 								{/each}
 							</div>
-							{#each shownMarks as m (`${m.e.currency} ${m.e.date}`)}
+							{#each shownMarks as m (`${m.e.currency} ${m.e.date} ${m.e.kind}`)}
 								<button
 									type="button"
 									class="notch"
