@@ -3662,12 +3662,6 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		shape: 'note',
 		alt: 'Assignat of 100 livres, 1790'
 	},
-	'X-MAR': {
-		file: '10 Dirham-1 Rial Yusef of Morocco - 1918 AU.png',
-		shape: 'coin',
-		crop: 'left',
-		alt: '1 rial (10 dirhams) of Sultan Yusuf, 1918'
-	},
 	// The National Numismatic Collection's photograph shows the front above the back.
 	'X-CZB': {
 		file: 'BOH&MOR-16-Protectorate of Bohemia and Moravia-5000 Korun (1943).jpg',
@@ -4618,26 +4612,6 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Promesse de mandat territorial de 500 francs, n°974, 28 ventôse an 4, GB164.jpg',
 			shape: 'note',
 			alt: 'Promesse de mandat territorial of 500 francs, 1796'
-		}
-	],
-	'X-EAF': [
-		{
-			file: '1 فلورين شرق أفريقي وجه.png',
-			shape: 'coin',
-			alt: '1 florin coin, 1920, obverse'
-		},
-		{
-			file: '1 فلورين شرق أفريقي عكس.png',
-			shape: 'coin',
-			alt: '1 florin coin, 1920, reverse'
-		}
-	],
-	'X-MAR': [
-		{
-			file: '10 Dirham-1 Rial Yusef of Morocco - 1918 AU.png',
-			shape: 'coin',
-			round: false,
-			alt: '1 rial (10 dirhams) of Sultan Yusuf, 1918'
 		}
 	],
 	'X-SUA': [
