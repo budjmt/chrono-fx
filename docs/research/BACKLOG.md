@@ -1408,6 +1408,13 @@ fractions read from the page images. Linked to the British Guiana dollar in 1839
 The Trinidad and Tobago dollar of 1935–1949 (`X-TTD`), the government's money of account from 1935 at 4s 2d (English
 Wikipedia), pegged to sterling at 4.80 (B) and linked to the British West Indies dollar in 1949 at par (derived). Before
 1935 Trinidad's accounts were in sterling; Chalmers ch. VIII (its currency pound, the dollar at 9s) is not yet used.
+The French Indian rupee (`X-INF`, 1815–1954; 8 fanons, 24 doudous, 160 cash): equal to the Indian rupee (English
+Wikipedia), pegged at par from 1835 (B); its reform of 1815 and end in November 1954 from French Wikipedia. The Company's
+earlier rupee and fanon (from 1736) have no stated value. The Curaçao guilder needs no entry: Dutch Wikipedia ("De
+Nederlandse gulden werd ingevoerd op de Nederlandse Antillen in 1828") makes the Antilles' money the Dutch guilder from
+1828, already linked to the Antillean guilder. Martinique's and Guadeloupe's francs (1816–1975, French Wikipedia) were
+of the French franc's weight, with a separate exchange: Guadeloupe's livre traded "autour de 1,85 franc" after 1816 and
+the cut dollar's last rate in 1858 was 4.85 francs; no series, so not added.
 Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
 the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German

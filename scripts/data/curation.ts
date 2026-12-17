@@ -1157,6 +1157,19 @@ export const FX_PEGS: {
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
 		// R-097 (2026-12-17).
+		id: 'X-INF',
+		to: 'INR',
+		ratio: 1,
+		years: [1835, 1954],
+		tier: 'B',
+		note: 'Derived from a fixed rate. From its reform of 1815 the French Indian rupee was equal to the Indian rupee; banknotes of the Banque de l’Indochine circulated beside British India’s coins. Before 1835 the Indian rupee has no yearly series here.',
+		cite: wiki(
+			'French Indian rupee',
+			'It was equal to the Indian rupee issued by the Indian government.'
+		)
+	},
+	{
+		// R-097 (2026-12-17).
 		id: 'X-TTD',
 		to: 'GBP',
 		ratio: 4.8,

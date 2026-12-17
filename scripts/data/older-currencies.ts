@@ -1235,6 +1235,37 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-XWD', date: '1949', ratio: 1, article: 'British West Indies dollar' }]
 	},
 	{
+		id: 'X-INF',
+		name: 'French Indian rupee',
+		aliases: ['roupie', 'fanon', 'doudou', 'Pondichéry', 'Pondicherry', 'French India'],
+		issuers: ['IN'],
+		region: 'asia',
+		years: [1815, 1954],
+		economy: 'IN',
+		cite: doc('frwiki-roupie-inde-francaise', [
+			'La monnaie de l’Inde française est réformée à partir de 1815',
+			'Cette monnaie disparaît en novembre 1954'
+		]),
+		article: wiki(
+			'French Indian rupee',
+			'It was equal to the Indian rupee issued by the Indian government.'
+		),
+		units: {
+			units: [u(8, 'fanon'), u(24, 'doudou'), u(160, 'cash')],
+			quote: 'the roupie divided into 8 fanons, each of 3 doudous or 20 cash'
+		},
+		successors: [
+			{
+				to: 'INR',
+				date: '1954-11',
+				ratio: 1,
+				article: 'French Indian rupee',
+				tier: 'B',
+				note: 'The French Indian rupee was equal to the Indian rupee. It ended in November 1954; its notes were withdrawn in May 1956 and could be exchanged for Indian rupees until July 1962 (French Wikipedia, “Roupie de l’Inde française”).'
+			}
+		]
+	},
+	{
 		id: 'X-TTD',
 		name: 'Trinidad and Tobago dollar (1935–1949)',
 		aliases: ['Trinidad dollar', 'Trinidad', 'Tobago'],
