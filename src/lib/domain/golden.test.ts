@@ -192,6 +192,13 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Cape and Ceylon rix-dollars against sterling (Chalmers)', () => {
+		near(amount(run(1, 'GBP', 1808, 'X-ZAR', 1808)), 20 / 3.5, 1e-3);
+		near(amount(run(1, 'GBP', 1830, 'X-ZAR', 1830)), 40 / 3, 1e-3);
+		near(amount(run(1, 'GBP', 1803, 'X-LKR', 1803)), 9.375, 1e-3);
+		expect(run(1, 'GBP', 1830, 'X-ZAR', 1830)).toMatchObject({ tier: 'B' });
+	});
+
 	it('the German New Guinean mark at the German mark', () => {
 		near(amount(run(1, 'X-PGM', 1900, 'X-DEG', 1900)), 1, 1e-6);
 		expect(run(1, 'X-PGM', 1900, 'X-DEG', 1900)).toMatchObject({ tier: 'B' });

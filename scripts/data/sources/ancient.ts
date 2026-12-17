@@ -9032,6 +9032,129 @@ const COWRIE_STANDARDS: Standard[] = [
 const FRAGNER = (page: number, quote: string | string[]) => book('fragner-1987', page, quote);
 const BULLOCK = (page: number, quote: string | string[]) => book('bullock-1900', page, quote);
 const CHALMERS = (page: number, quote: string | string[]) => book('chalmers-1893', page, quote);
+
+/**
+ * The paper rix-dollars of the Cape (1782–1841) and Ceylon (1785–1828), R-097 (2026-12-17), in
+ * rix-dollars to the pound sterling from Chalmers's sterling values (derived: 20 ÷ shillings).
+ */
+const rixdollar = (
+	years: [Year, Year],
+	shillings: number,
+	tier: Tier,
+	how: string,
+	cites: Citation[]
+): AncientAnchor => ({
+	year: (years[0] + years[1]) / 2,
+	span: (years[1] - years[0]) / 2,
+	value: 20 / shillings,
+	tier,
+	source: 'chalmers-1893',
+	note: `${years[0] === years[1] ? years[0] : `${years[0]}–${years[1]}`}: ${how}, ${(20 / shillings).toFixed(3)} rix-dollars to the pound sterling (derived). ${cites.map(citeText).join(' ')}`
+});
+const CAPE_ISSUE = CHALMERS(230, [
+	'It was in 1782, during the war, that Governor Joachim Van Plettenberg issued the first',
+	'a money of account, equal to 8 skillings or 48 stivers'
+]);
+const CAPE_STAGES = CHALMERS(
+	234,
+	'the successive stages of the depreciation in sterling value of the paper rix-dollar from 1806 onwards, as shown by the exchanges'
+);
+const CAPE_1825 = CHALMERS(235, [
+	'It had received a sterling rating at which it was readily exchangeable into sterling bills',
+	'would not be paid or exchanged after 31st March 1841'
+]);
+const CAPE_RIXDOLLAR: AncientAnchor[] = [
+	rixdollar(
+		[1782, 1794],
+		4,
+		'D',
+		'the paper rix-dollar at its par of 4s, at which it passed in 1795',
+		[CAPE_ISSUE]
+	),
+	rixdollar(
+		[1795, 1796],
+		4,
+		'C',
+		'at par, 4s, “the value at which they passed in circulation” when the British took the colony',
+		[CHALMERS(231, 'at 4 s. the rix-dollar, the value at which they passed in circulation')]
+	),
+	rixdollar(
+		[1797, 1805],
+		3,
+		'D',
+		'at 20 to 30 per cent below the par of 4s after the British issues of 1797 (3s taken)',
+		[
+			CHALMERS(
+				231,
+				'which depreciated the paper rix-dollar from the par of 1795 to from 20 to 30 per cent, discount'
+			)
+		]
+	),
+	rixdollar([1806, 1810], 3.5, 'C', 'at 3s 6d by the exchanges', [CAPE_STAGES]),
+	rixdollar([1811, 1815], 2.5, 'C', 'at 2s 6d by the exchanges', [CAPE_STAGES]),
+	rixdollar([1816, 1820], 1 + 10 / 12, 'C', 'at 1s 10d by the exchanges', [CAPE_STAGES]),
+	rixdollar([1821, 1825], 1.5, 'C', 'at 1s 6d by the exchanges', [CAPE_STAGES]),
+	rixdollar(
+		[1826, 1841],
+		1.5,
+		'B',
+		'rated at 1s 6d by the Order in Council of 1825 and exchangeable for sterling bills, until the paper was called in on 31 March 1841',
+		[CAPE_1825]
+	)
+];
+const CEYLON_FIXED = [
+	CHALMERS(352, [
+		'stuivers, 48 of which make one rix-dollar',
+		'that standard was taken as the rate of exchange between England and Ceylon'
+	]),
+	CHALMERS(
+		353,
+		'up till 1805, the fixed exchange at which the Colonial Government sold their bills'
+	)
+];
+const CEYLON_RIXDOLLAR: AncientAnchor[] = [
+	rixdollar(
+		[1801, 1805],
+		20 / 9.375,
+		'C',
+		'the fixed exchange of 9⅜ rix-dollars (112½ fanams) to the pound at which the government sold its bills, from Madras’s 2½ star pagodas',
+		CEYLON_FIXED
+	),
+	rixdollar(
+		[1812, 1812],
+		1.75,
+		'C',
+		'the rate of issue fixed at 1s 9d by the Proclamation of 10 March 1812',
+		[
+			CHALMERS(
+				354,
+				'By Proclamation of 10th March 1812, the sterling rate of issue of the rix-dollar was fixed at'
+			)
+		]
+	),
+	rixdollar([1813, 1813], 1 + 4 / 36, 'D', 'the exchange at the end of 1813, 1s 1⅓d', [
+		CHALMERS(354, 'end of 1813 the exchange had fallen to')
+	]),
+	rixdollar(
+		[1825, 1825],
+		4 / 3,
+		'C',
+		'about 15 rix-dollars to the pound on the sale of Treasury bills on London',
+		[
+			CHALMERS(
+				355,
+				'the price realised on the sale of Treasury Bills on London was about 15 rix-dollars per £., or 1 s. 4 d. per rix-dollar at this time'
+			)
+		]
+	),
+	rixdollar(
+		[1826, 1828],
+		1.5,
+		'B',
+		'fixed at 1s 6d when sterling denominations were introduced in 1825',
+		[CHALMERS(355, 'the value of the silver and paper rix-dollar was fixed at 1 s. 6 d.')]
+	)
+];
 /**
  * New England's pounds (R-024, 2026-12-14), by their exchange on London in grams of sterling’s
  * silver (111.358 g to the pound from 1601 to 1816, Allen–Unger; derived: 111.358 × 100 ÷ the
@@ -11831,6 +11954,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-DKC', hub: 'GBP', reach: REACH, anchors: [] },
 	// The Danish West Indian rigsdaler, from the courant's (R-097).
 	{ id: 'X-VIR', hub: 'GBP', reach: 0, anchors: [] },
+	{ id: 'X-ZAR', hub: 'GBP', reach: 0, anchors: CAPE_RIXDOLLAR },
+	{ id: 'X-LKR', hub: 'GBP', reach: 0, anchors: CEYLON_RIXDOLLAR },
 	// Before its yearly rates, which start in 1803.
 	{ id: 'X-SER', hub: 'GBP', reach: REACH, anchors: [] },
 	// The silver ruble before its yearly rates (1839), and the paper assignat (R-024).

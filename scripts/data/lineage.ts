@@ -1448,6 +1448,11 @@ export const LINEAGE: LineageLink[] = [
 	// R-024: Poland's chain through two wars. Each exchange was limited, so these are shown but not
 	// used to convert (as the Deep Research report of 2026-12-09 advised for restricted exchanges);
 	// conversions go through each currency's own rates.
+	link('X-LKR', 'INR', '1836-09-26', 4 / 3, 'C', {
+		...WIKI('Ceylonese rixdollar', '2026-12-17'),
+		informational: true,
+		note: 'From the Governor’s Minute of 26 September 1836 the Company’s rupee, rated at 2s, was Ceylon’s standard coin, with “a few silver rix-dollars rated at 1 s. 6 d.” still circulating (Chalmers 1893, p. 356): 1⅓ rix-dollars to the rupee (derived).'
+	}),
 	link('X-DEG', 'X-PGM', '1884', 1, 'B', {
 		...WIKI('New Guinean mark', '2026-12-17'),
 		informational: true,

@@ -1227,6 +1227,52 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-XWD', date: '1949', ratio: 1, article: 'British West Indies dollar' }]
 	},
 	{
+		id: 'X-ZAR',
+		name: 'Cape rix-dollar',
+		aliases: ['rix-dollar', 'rixdollar', 'rijksdaalder', 'Cape of Good Hope', 'Cape Colony'],
+		issuers: ['ZA'],
+		region: 'africa',
+		years: [1782, 1841],
+		economy: 'ZA',
+		cite: book('chalmers-1893', 230, [
+			'It was in 1782, during the war, that Governor Joachim Van Plettenberg issued the first',
+			'a money of account, equal to 8 skillings or 48 stivers'
+		]),
+		successors: [
+			{
+				to: 'X-GBP-ZA',
+				date: '1825',
+				ratio: 40 / 3,
+				article: 'South African pound',
+				tier: 'B',
+				note: 'Rated at 1s 6d sterling by the Order in Council of 1825; sterling accounts from 1 January 1826; the paper called in on 31 March 1841 (Chalmers 1893, pp. 234–235).'
+			}
+		]
+	},
+	{
+		id: 'X-LKR',
+		name: 'Ceylon rix-dollar',
+		aliases: ['rixdollar', 'rix-dollar', 'rijksdaalder', 'Ceylon'],
+		issuers: ['LK'],
+		region: 'asia',
+		years: [1785, 1828],
+		economy: 'LK',
+		cite: wiki(
+			'Ceylonese rixdollar',
+			'The rixdollar was the currency of British Ceylon until 1828.'
+		),
+		units: {
+			units: [u(12, 'fanam'), u(48, 'stiver')],
+			quote: [
+				'It was subdivided into 48 stivers, each of 4 duit.',
+				'Units called the fanam and larin were also used, worth 4 and 9½ stiver, respectively.'
+			]
+		},
+		successors: [
+			{ to: 'GBP', date: '1825', ratio: 40 / 3, article: 'Ceylonese rixdollar', tier: 'B' }
+		]
+	},
+	{
 		id: 'X-VIR',
 		name: 'Danish West Indian rigsdaler',
 		aliases: ['rigsdaler', 'West Indian rigsdaler', 'Danish West Indies'],

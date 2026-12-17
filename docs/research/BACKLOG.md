@@ -1390,7 +1390,13 @@ Its link to the daler in 1849 is display only, at the app's 2.3 (D). The German 
 added at par with the German mark (B, English Wikipedia, "New Guinean mark"), linked display only from the German
 mark and to the Australian pound (1915, the gold par of 20.43, D). The Azorean real stays out: its article gives its end
 (1931, at 25% below the escudo) but no start. English Wikipedia has no Curaçao guilder, Cape rixdollar, Madras pagoda or
-Gold Coast pound article (checked 2026-12-17).
+Gold Coast pound article (checked 2026-12-17). The Cape rix-dollar (`X-ZAR`, 1782–1841) and the Ceylon rix-dollar
+(`X-LKR`, 1785–1828) added from Chalmers (1893), chs. XXII and XXXV: the Cape's paper at its 4s par to 1796, 20–30% below
+it to 1805, then Chalmers's five-year sterling values (3s 6d, 2s 6d, 1s 10d, 1s 6d), fixed at 1s 6d from 1825; Ceylon at the
+fixed exchange of 9⅜ to the pound (1801–1805), 1s 9d (1812), 1s 1⅓d (end of 1813, read from the page image), about 15 to
+the pound in 1825, then 1s 6d. Both linked to sterling in 1825 at 13⅓; Ceylon's to the Company's rupee in 1836 is display
+only (1⅓, derived). The Cape's sub-units (8 skillings, 48 stivers; Chalmers p. 230) aren't in the catalogue, which
+checks sub-units against a Wikipedia article and there is none. Ceylon before 1801 (the Dutch rix-dollar of account, 60 then 48 stuivers) has no sterling rate.
 Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
 the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German
