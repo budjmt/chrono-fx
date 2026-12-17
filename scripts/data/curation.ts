@@ -1156,6 +1156,18 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'X-GTP',
+		to: 'X-FRR',
+		ratio: 0.2,
+		years: [1870, 1870],
+		tier: 'C',
+		note: 'Derived from a fixed rate. In 1870 Guatemala pegged the peso at 5 French francs, the year before Young’s rates begin.',
+		cite: wiki(
+			'Guatemalan peso',
+			'In 1870, the peso was pegged to the French franc at a rate of 1 peso = 5 francs.'
+		)
+	},
+	{
 		id: 'X-SKD',
 		to: 'MXP',
 		ratio: 1,

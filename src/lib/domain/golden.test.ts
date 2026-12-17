@@ -212,6 +212,18 @@ describe('golden: historical exchange rates', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('Chile’s peso of 8 reales before 1827, and Guatemala’s peso at 5 francs in 1870', () => {
+		near(amount(run(1, 'X-CLS', 1820, 'XAG', 1820, 'cti')) * 31.1034768, 24.443, 1e-3);
+		near(amount(run(1, 'X-GTP', 1870, 'X-FRR', 1870)), 5, 1e-4);
+	});
+
+	it('the Swiss franc before 1850 as the Helvetic franc of 6⅔ g of silver', () => {
+		const g = (y: number) => amount(run(1, 'CHF', y, 'XAG', y, 'cti')) * 31.1034768;
+		near(g(1800), 20 / 3, 1e-4);
+		expect(run(1, 'CHF', 1800, 'XAG', 1800, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'CHF', 1830, 'XAG', 1830, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('the boliviano of 1864 as five francs’ silver until 1908', () => {
 		near(amount(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')) * 31.1034768, 22.5, 1e-5);
 		expect(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'D' });

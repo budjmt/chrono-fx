@@ -2183,6 +2183,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   The Sarawak dollar 1858–1897 at the Mexican dollar (C), the Straits' silver dollar before 1898. Still empty: the
   colón 1896–1899 (silver until gold redemption in July 1900, Young pp. 195–196), the gourde 1872–1880 (no par
   before the 5 francs of 1881), the Indies guilder 1817–1853, Georgia 1735–1764.
+  The Swiss franc 1799–1849 as the Helvetic franc of 6⅔ g of silver (C to 1803, then D for the cantonal francs).
+  Chile's peso 1817–1826 at the Spanish dollar's silver (D), Guatemala's peso in 1870 at 5 francs (C). The Danish
+  rigsbankdaler 1813–1818 is left empty: its notes stood far below the silver par.
   Bolivia's sol (1827–1863) from Mitre, El monedero de los Andes (1986, open on the Internet Archive): the colonial
   real to 1829 (C), then the moneda feble of 8 dineros at the old weight (D; discounted up to 35% at the coast).
   Nepal's mohar now runs 1650–1931 from Rhodes, Gabrisch and Valdettaro (1989, the user's borrowed copy): its silver

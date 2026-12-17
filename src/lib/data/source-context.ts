@@ -265,6 +265,12 @@ export const CONTEXT: Record<
 		context:
 			'Virginia’s and New York’s pounds before McCusker’s tables, from their first legal ratings of the Spanish piece of eight (6s, then 5s in Virginia).'
 	},
+	'wiki-swiss-franc': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Swiss franc before 1850 as the Helvetic franc of 6⅔ g of silver, and the cantonal francs modelled on it (D).'
+	},
 	'wiki-goa-rupia': {
 		group: 'fx',
 		tier: 'D',

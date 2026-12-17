@@ -11453,6 +11453,58 @@ const MOHAR_STANDARDS: Standard[] = [
 	}
 ];
 
+/**
+ * The Swiss franc before the federal franc of 1850 (R-024, 2026-12-17): the Helvetic Republic's
+ * franc of 1798, the catalogue's CHF from 1799 (its link from the livre tournois), by its silver.
+ */
+/** Chile's peso of 8 reales before its rates (R-024, 2026-12-17), at the Spanish dollar's silver. */
+const CHILE_REALES: Standard[] = [
+	{
+		years: [1817, 1826],
+		grams: 24.443,
+		tier: 'D',
+		how: 'Chile kept the Spanish system, 8 reales to the peso, from independence until the decimal law of 1851; the peso is taken at the Spanish dollar of 1772’s 24.443 g of silver.',
+		cites: [
+			wiki(
+				'Chilean peso (1817–1960)',
+				'the Spanish currency system continued to be used, in which 8 reales were equal to 1 peso and 16 reales to 1 escudo.'
+			),
+			SPANISH(
+				'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
+			)
+		],
+		source: 'wiki-spdollar'
+	}
+];
+const HELVETIC = (quote: string) => wiki('Swiss franc', quote);
+const HELVETIC_FRANC: Standard[] = [
+	{
+		years: [1799, 1803],
+		grams: 20 / 3,
+		tier: 'C',
+		how: 'The Helvetic Republic’s franc of 1798, modelled on the Bern livre of a quarter écu: 6⅔ g of fine silver, 1.48 French francs; struck until 1803.',
+		cites: [
+			HELVETIC(
+				'It contained 6+2⁄3 grams of fine silver and was initially worth 1+1⁄2 livres tournois or 1.48 French francs.'
+			)
+		],
+		source: 'wiki-swiss-franc'
+	},
+	{
+		years: [1804, 1849],
+		grams: 20 / 3,
+		tier: 'D',
+		how: 'The cantons’ francs of the Mediation and after, modelled on the Helvetic franc (6⅔ g of silver), among some 8,000 different coins in circulation by 1820; taken at the Helvetic franc’s silver until the federal franc of 4.5 g in 1850.',
+		cites: [
+			HELVETIC(
+				'but served as the model for the currencies of several cantons in the Mediation period (1803–1814).'
+			),
+			HELVETIC('As of 1820, a total of 8,000 distinct coins were current in Switzerland')
+		],
+		source: 'wiki-swiss-franc'
+	}
+];
+
 /** The afghani's first silver coins, before the fixed rate of 1935 (R-024). */
 const AFGHANI_SILVER: Standard[] = [
 	{
@@ -11689,6 +11741,8 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-BOS', hub: 'XAG', reach: 0, anchors: anchorsOf(SOL_STANDARDS) },
 	{ id: 'BOL', hub: 'XAG', reach: 0, anchors: anchorsOf(BOLIVIANO_1864) },
 	{ id: 'AFA', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHANI_SILVER) },
+	{ id: 'CHF', hub: 'XAG', reach: 0, anchors: anchorsOf(HELVETIC_FRANC) },
+	{ id: 'X-CLS', hub: 'XAG', reach: 0, anchors: anchorsOf(CHILE_REALES) },
 	{ id: 'X-NPM', hub: 'XAG', reach: 0, anchors: anchorsOf(MOHAR_STANDARDS) },
 	CONTINENTAL_SERIES,
 	ASSIGNAT_SERIES,

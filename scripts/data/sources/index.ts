@@ -467,6 +467,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-17'
 		}
 	},
+	'wiki-swiss-franc': {
+		id: 'wiki-swiss-franc',
+		name: 'Wikipedia — Swiss franc (the Helvetic franc, 1799–1849)',
+		url: 'https://en.wikipedia.org/wiki/Swiss_franc',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'encyclopedia',
+			title: 'Swiss franc',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Swiss_franc',
+			retrieved: '2026-12-17'
+		}
+	},
 	'wiki-goa-rupia': {
 		id: 'wiki-goa-rupia',
 		name: 'Wikipedia — Portuguese Indian rupia (at par with the rupee of the rest of India)',
