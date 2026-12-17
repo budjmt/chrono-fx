@@ -164,6 +164,12 @@ export const CONTEXT: Record<
 		context:
 			'Continental currency, 1777–1781: Pennsylvania’s legal scale of depreciation, the dollars of the Continental bills for one Spanish dollar, month by month; the year’s mean, valued at the Spanish dollar’s silver.'
 	},
+	'felt-1839': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'The new emission of 1780, the bills the states issued under Congress’s guarantee in place of the old Continental bills: at par as issued in 1780, and in 1781 Massachusetts’s legal scale of their value in specie, which Felt says was kinder than the market.'
+	},
 	'seine-1797': {
 		group: 'fx',
 		tier: 'C',
@@ -1446,6 +1452,20 @@ export const CONTEXT: Record<
 		tier: 'B',
 		context:
 			'Saint Helena’s retail price index for 2009–2011, the years after the ILO yearbooks stop. It prints 2006–08 exactly as the ILO does, and its changes match the government’s own annual means within 0.1% a year.'
+	},
+	'wong-2025': {
+		group: 'prices',
+		tier: 'C',
+		tierNote: 'D for 1941 (August to December) and 1945 (February to August).',
+		context:
+			'Wholesale prices by month in Japanese-occupied Beijing and Shanghai, August 1941 – August 1945, 1936 = 100, from the Bank of Japan’s wartime statistics: the prices of the occupation yuans of North and Central China. Official prices; the black market’s were higher.'
+	},
+	'hk-cap250-1950': {
+		group: 'fx',
+		tier: 'C',
+		tierNote: 'D for 1944 and 1945, when the yen fell tenfold within the year.',
+		context:
+			'The Japanese military yen in occupied Hong Kong, 1942–1945: the value Hong Kong’s law of 1948 gave it month by month for settling debts, in Hong Kong dollars per 1,000 yen, through the Hong Kong dollar’s par in sterling. It values debts, not trade: well below the occupation’s official rate.'
 	},
 	'kratoska-1997': {
 		group: 'fx',

@@ -1952,7 +1952,8 @@ export const OLDER: OlderCurrency[] = [
 		issuers: ['CN'],
 		region: 'asia',
 		years: [1938, 1945],
-		economy: 'CN',
+		// R-095: an economy of its own from 1941, with Beijing's prices (sources/china-occupation.ts).
+		economy: 'CN-NC',
 		cite: wiki(
 			'United Reserve Bank',
 			'Based in Peiping, it operated between March 1938 and August 1945.'
@@ -1967,7 +1968,8 @@ export const OLDER: OlderCurrency[] = [
 		issuers: ['CN'],
 		region: 'asia',
 		years: [1941, 1945],
-		economy: 'CN',
+		// R-095: with Shanghai's prices (sources/china-occupation.ts).
+		economy: 'CN-CC',
 		cite: wiki(
 			'Central Reserve Bank of China',
 			'Based in Nanjing and Shanghai, it operated between January 1941 and August 1945.'
@@ -1984,6 +1986,22 @@ export const OLDER: OlderCurrency[] = [
 		years: [1937, 1945],
 		economy: 'CN',
 		cite: wiki('Mengjiang Bank', 'opened on 1 December 1937, on Gulou West Street in Kalgan')
+	},
+	{
+		// R-095: the Japanese military yen, Hong Kong's only legal tender in the occupation; valued by
+		// Hong Kong's law of 1948 for settling debts (sources/hongkong-occupation.ts). No prices. From
+		// 1942: introduced on 26 December 1941, and a 1941 here takes the Hong Kong dollar's yearly rate.
+		id: 'X-HKJ',
+		name: 'Japanese military yen',
+		aliases: ['military yen', 'gunpyo', 'gunpyō', 'Hong Kong', 'occupied Hong Kong'],
+		issuers: ['HK'],
+		region: 'asia',
+		years: [1942, 1945],
+		economy: 'HK',
+		cite: wiki(
+			'Japanese military currency (1937–1945)',
+			'After the Hong Kong Government surrendered to the Japanese Imperial Army on 25 December 1941, the Japanese authorities decreed the military yen to be the legal tender of Hong Kong the following day.'
+		)
 	},
 	{
 		// R-095: the occupation dollar of Malaya, Singapore and British Borneo, legal tender from 23

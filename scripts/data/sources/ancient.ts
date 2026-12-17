@@ -36,7 +36,12 @@ import {
 	SHAHI_STANDARDS
 } from './deyell.js';
 import { CONFEDERATE, CONFEDERATE_CITES } from './schwab.js';
-import { CONTINENTAL, CONTINENTAL_CITES, CONTINENTAL_SERIES } from './phillips.js';
+import {
+	CONTINENTAL,
+	CONTINENTAL_CITES,
+	CONTINENTAL_SERIES,
+	NEW_EMISSION_SERIES
+} from './phillips.js';
 import { ASSIGNAT_SERIES, MANDAT_SERIES, PAPER_LIVRES, SEINE_CITES } from './seine.js';
 import { pinkSheetYearly, SOETBEER_CITE, TROY_OUNCE, type BullionRatio } from './bullion.js';
 import { cached } from './fetch.js';
@@ -11782,6 +11787,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-CLS', hub: 'XAG', reach: 0, anchors: anchorsOf(CHILE_REALES) },
 	{ id: 'X-NPM', hub: 'XAG', reach: 0, anchors: anchorsOf(MOHAR_STANDARDS) },
 	CONTINENTAL_SERIES,
+	NEW_EMISSION_SERIES,
 	ASSIGNAT_SERIES,
 	MANDAT_SERIES,
 	{

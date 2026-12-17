@@ -1316,6 +1316,56 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(cpi.values[1943 - cpi.start]!, prices.reduce((a, b) => a + b) / 12, 1e-5);
 	});
 
+	it('values the new emission of 1780 at par, then by Massachusetts’s scale (R-093)', () => {
+		// 1780 at par, D; 1781 the scale's mean over its days, 27 February – 1 October (Felt, p. 196):
+		// 63 days at 1⅞, 24 at 2¼, 21 at 3, 108 at 4.
+		near(amount(run(1, 'X-XSD', 1780, 'X-USN', 1780, 'cti')), 1, 1e-4);
+		expect(run(1, 'X-XSD', 1780, 'X-USN', 1780, 'cti')).toMatchObject({ tier: 'D' });
+		const mean = (63 * 1.875 + 24 * 2.25 + 21 * 3 + 108 * 4) / 216;
+		near(amount(run(1, 'X-XSD', 1781, 'X-USN', 1781, 'cti')), mean, 1e-4);
+		expect(run(1, 'X-XSD', 1781, 'X-USN', 1781, 'cti')).toMatchObject({ tier: 'D' });
+		expect(history.lineage.find((l) => l.from === 'X-USC' && l.to === 'X-USN')).toMatchObject({
+			ratio: 40,
+			informational: true
+		});
+	});
+
+	it('values Hong Kong’s military yen by the ordinance of 1948 (R-095)', () => {
+		// HK$800 for 1,000 yen through 1942, at 16 Hong Kong dollars to the pound: 20 yen to the pound.
+		const hkj = history.fx['X-HKJ']!;
+		expect(at(hkj, 1941) ?? null).toBeNull();
+		near(at(hkj, 1942)! / at(history.fx.GBP!, 1942)!, 20, 1e-5);
+		expect(run(100, 'X-HKJ', 1942, 'USD', 1942, 'cti')).toMatchObject({ tier: 'C' });
+		// 1944's twelve months.
+		const hk = [260, 200, 160, 120, 120, 90, 80, 60, 48, 40, 32, 24];
+		near(
+			at(hkj, 1944)! / at(history.fx.GBP!, 1944)!,
+			hk.map((v) => (1000 / v) * 16).reduce((a, b) => a + b) / 12,
+			1e-5
+		);
+		expect(run(100, 'X-HKJ', 1944, 'USD', 1944, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
+	it('carries the occupation yuans of North and Central China back to 1941 by Wong’s prices (R-095)', () => {
+		// Table 6 (1936 = 100): Beijing 518 in December 1941; 1942's mean in Shanghai.
+		const nc = history.cpi['CN-NC']!;
+		const cc = history.cpi['CN-CC']!;
+		expect(nc.start).toBe(1941);
+		const shanghai = [1682, 1730, 1782, 1978, 2384, 2575, 2895, 2909, 2935, 3043, 3726, 3899];
+		near(cc.values[1942 - cc.start]!, shanghai.reduce((a, b) => a + b) / 12, 1e-5);
+		// Shanghai's 1945, on another base, is left out.
+		expect(cc.values[1945 - cc.start] ?? null).toBeNull();
+		// A yuan of 1943 goes back to 1941 by Beijing's prices and converts at 1941's rate.
+		const back = (nc.values[1941 - nc.start]! / nc.values[1943 - nc.start]!) * 100;
+		near(
+			amount(run(100, 'X-CNF', 1943, 'USD', 1941)),
+			back / at(history.fx['X-CNF']!, 1941)!,
+			1e-6
+		);
+		// No yearly rate after 1941.
+		expect(run(100, 'X-CNF', 1943, 'USD', 1943, 'cti').ok).toBe(false);
+	});
+
 	it('takes US prices before 1774 from McCusker’s composite index', () => {
 		// Table A-2, col. 6 (1860 = 100): 130 in 1700, 76 in 1720, 97 in 1774, where Clio Infra joins.
 		const cpi = history.cpi.US!;

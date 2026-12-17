@@ -76,3 +76,24 @@ about four times what its price index says. The price index gives the other choi
 - The kerenki: Yurovsky describes them (p. 23) as Treasury notes of 20 and 40 roubles at par with the other notes,
   so they need a note, not a currency.
 - _Our Monetary Circulation_ (1926) and Katzenellenbaum (1925): not found online.
+
+## The Russian Far East and Kolchak's Siberian notes (2026-12-17, Claude Code)
+
+Pogrebetsky, _Денежное обращение и денежные знаки Дальнего Востока за период войны и революции (1914–1924)_
+(Harbin, 1924), in Arnold's bibliography, is free on archive.org (`denezhnoeobraschenieidenezhnyeznakidaln24`,
+public domain). Read from the page images; transcription in [data/pogrebetsky-yen.csv](data/pogrebetsky-yen.csv).
+
+- **The credit rouble in Vladivostok, 1916–1918** (p. 22): roubles for one yen on the private market, by month:
+  1.60–1.80 in 1916, 1.77 in January 1917 to 8.20 in December, then back to 3.45 in May 1918 and 5.07 in December.
+  Printed yearly means 1.66, 3.47, 5.32.
+- **The Omsk government's Siberian notes ("сибзнаки"), 1919–1920:** monthly means for one yen, April–December 1919,
+  in Harbin (11.96 to 152.20) and Vladivostok (12.58 to 153.11) (p. 30); the nine-month means printed (61.40, 58.45)
+  agree with the months. For 1920, Vladivostok's monthly means: February 106.75, March 159, April 352.4, May
+  727.50, to 25 June 2,061 (p. 124), with minimum and maximum (p. 41). The Primorye reform of 5 June 1920 replaced
+  them; the Soviet authorities annulled them in the west in the spring of 1920.
+- **Use:** these would value a Siberian rouble (Kolchak's, late 1918 – June 1920) month by month through the yen,
+  which has dollar rates for these years. Not integrated: a new currency is the user's decision (code, dates, and
+  whether Harbin's or Vladivostok's series). No price index of its own, so like `X-HKJ` it would convert in its own
+  months and years only, unless joined to Russia's.
+- **Still to read in it:** the Primorye notes of 1920–1922, Chita's (Semenov's) notes, and gold prices for 1916–1919
+  (chapter IV, Sakhalin).

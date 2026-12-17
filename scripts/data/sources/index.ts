@@ -1070,6 +1070,37 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.5287/ora-447rv5zwe'
 		}
 	},
+	'wong-2025': {
+		id: 'wong-2025',
+		name: 'Wong, “The ‘internal financing mechanism’ and (hyper)inflation in the wartime Japanese Empire” (2025): Beijing’s and Shanghai’s prices',
+		url: 'https://doi.org/10.1017/S0968565025100073',
+		license: 'CC BY 4.0',
+		ref: {
+			type: 'article',
+			author: 'Wong, T. H.',
+			date: '2025',
+			title:
+				'The ‘internal financing mechanism’ and (hyper)inflation in the wartime Japanese Empire',
+			detail: 'Table 6, pp. 69–70',
+			container: 'Financial History Review',
+			url: 'https://doi.org/10.1017/S0968565025100073'
+		}
+	},
+	'hk-cap250-1950': {
+		id: 'hk-cap250-1950',
+		name: 'Debtor and Creditor (Occupation Period) Ordinance, Laws of Hong Kong, Cap. 250 (1950 edition): the military yen’s value',
+		url: 'https://oelawhk.lib.hku.hk/archive/files/fafffb61d2c4d541d16a0d336ea0fd76.pdf',
+		license: 'Official legislation; figures cited as facts',
+		ref: {
+			type: 'legislation',
+			title: 'Debtor and Creditor (Occupation Period) Ordinance',
+			date: '1948',
+			legal: 'Ordinance No. 24 of 1948; Laws of Hong Kong, 1950 revised edition, Cap. 250',
+			detail: 'Schedule, paragraph 3, pp. 50–51',
+			container: 'Historical Laws of Hong Kong Online, University of Hong Kong',
+			url: 'https://oelawhk.lib.hku.hk/archive/files/fafffb61d2c4d541d16a0d336ea0fd76.pdf'
+		}
+	},
 	'kratoska-1997': {
 		id: 'kratoska-1997',
 		name: 'Kratoska, The Japanese Occupation of Malaya (1997): Singapore’s prices and the sliding scale',
@@ -2589,6 +2620,22 @@ export const SOURCES: Record<string, Source> = {
 			publisher: 'Columbia University Press',
 			container: 'Internet Archive',
 			url: 'https://archive.org/details/in.ernet.dli.2015.190041'
+		}
+	},
+	'felt-1839': {
+		id: 'felt-1839',
+		name: 'Felt, An Historical Account of Massachusetts Currency (1839)',
+		url: 'https://archive.org/details/historicalaccoun00feltuoft',
+		license: 'Public domain (published 1839)',
+		ref: {
+			type: 'book',
+			author: 'Felt, J. B.',
+			date: '1839',
+			title: 'An historical account of Massachusetts currency',
+			detail: 'Massachusetts scale of depreciation for the new emission, p. 196',
+			publisher: 'Perkins & Marvin',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/historicalaccoun00feltuoft'
 		}
 	},
 	'seine-1797': {

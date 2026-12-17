@@ -100,7 +100,100 @@ export const CONTINENTAL_SERIES: AncientSeries = {
 	anchors: [PAR, ...yearly]
 };
 
-export const CONTINENTAL_CITES = [SCALES, NO_EARLIER, FIRST, END, FUNDED, SPANISH_DOLLAR];
+/**
+ * The new emission of 1780 (R-093, the user's choice, 2026-12-17): bills the states issued under
+ * Congress's resolution of 18 March 1780, guaranteed by the United States, in place of the old bills
+ * at forty to one (Bullock, p. 137). Valued at par in 1780, as issued (D), and in 1781 by
+ * Massachusetts's scale of depreciation for them in J. B. Felt, _An Historical Account of
+ * Massachusetts Currency_ (1839), p. 196, read from the page image (archive.org
+ * `historicalaccoun00feltuoft`, PDF page 198): 1⅞ to one in specie from 27 February 1781, 2¼ from 1
+ * May, 3 from 25 May, 4 from 15 June to 1 October. Felt calls the first "much more favorable than the
+ * market price", so the scale understates the fall (D).
+ */
+const NEW_EMISSION_1781: [from: string, perSpecie: number][] = [
+	['1781-02-27', 15 / 8],
+	['1781-05-01', 9 / 4],
+	['1781-05-25', 3],
+	['1781-06-15', 4],
+	['1781-10-01', 0] // the scale's end
+];
+
+const days = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 86_400_000;
+/** The scale's mean over its days, 27 February – 1 October 1781 (derived): 3.09. */
+const NEW_EMISSION_MEAN = (() => {
+	let sum = 0;
+	let total = 0;
+	for (let i = 0; i + 1 < NEW_EMISSION_1781.length; i++) {
+		const [a, v] = NEW_EMISSION_1781[i]!;
+		const d = days(a, NEW_EMISSION_1781[i + 1]![0]);
+		sum += v * d;
+		total += d;
+	}
+	return sum / total;
+})();
+
+const NEW_ISSUE = doc('bullock-1895', [
+	'silver and gold were made receivable at a ratio of one dollar in specie to forty in currency',
+	'replaced by bills of a new emission'
+]);
+const STILL_PASSING = doc('bullock-1895', 'but they continued to circulate until after 1790');
+const QUINCY = doc(
+	'phillips-1866',
+	'Our new paper money issued by recommendation of congress no sooner began to circulate, than two dollars of it were'
+);
+const MASSACHUSETTS = doc('felt-1839', [
+	'MASSACHUSETTS SCALE OF DEPRECIATION',
+	'One Dollar and seven eighths of a Dollar in New Emission equal to One Dollar in',
+	'two and one quarter of the New Emission',
+	'four of the New Emission equal to One'
+]);
+const BELOW_MARKET = doc('felt-1839', [
+	'take it at one and seven eighths for one silver dollar',
+	'This was an allowance much more favorable than the market price'
+]);
+const SETTLED = doc('felt-1839', [
+	'bills of the new emission, which began to circulate in 1780',
+	'The last paper is to be settled for at the rate of four for one of specie'
+]);
+
+export const NEW_EMISSION_SERIES: AncientSeries = {
+	id: 'X-USN',
+	hub: 'XAG',
+	reach: 0,
+	anchors: [
+		{
+			year: 1780,
+			span: 0,
+			value: SPANISH_DOLLARS_PER_OUNCE,
+			tier: 'D',
+			source: 'felt-1839',
+			note: `New emission bills, 1780: at par with the Spanish dollar, as issued under Congress’s resolution of 18 March 1780, which took the old Continental bills at forty to one (Bullock, p. 137). They fell soon after: by 27 November 1780 Josiah Quincy wrote from Braintree that “two dollars of it were given for one hard one” (Phillips, p. 171), and no scale values them before February 1781. ${citeText(NEW_ISSUE)} ${citeText(QUINCY)} ${citeText(SPANISH_DOLLAR)}`
+		},
+		{
+			year: 1781,
+			span: 0,
+			value: NEW_EMISSION_MEAN * SPANISH_DOLLARS_PER_OUNCE,
+			tier: 'D',
+			source: 'felt-1839',
+			note: `New emission bills, 1781: ${NEW_EMISSION_MEAN.toFixed(2)} dollars for one Spanish dollar, the mean over its days of Massachusetts’s scale for them, 27 February – 1 October 1781: 1⅞, then 2¼ from 1 May, 3 from 25 May and 4 from 15 June (Felt, p. 196); at the Spanish dollar’s 24.443 g of silver. Felt calls its first rate “much more favorable than the market price”, so the scale understates the fall. The bills went on passing until after 1790 (Bullock, p. 138); Massachusetts settled for them in 1794 at four for one of specie (Felt, p. 211). ${citeText(MASSACHUSETTS)} ${citeText(BELOW_MARKET)} ${citeText(STILL_PASSING)} ${citeText(SETTLED)} ${citeText(SPANISH_DOLLAR)}`
+		}
+	]
+};
+
+export const CONTINENTAL_CITES = [
+	SCALES,
+	NO_EARLIER,
+	FIRST,
+	END,
+	FUNDED,
+	SPANISH_DOLLAR,
+	NEW_ISSUE,
+	STILL_PASSING,
+	QUINCY,
+	MASSACHUSETTS,
+	BELOW_MARKET,
+	SETTLED
+];
 
 export const CONTINENTAL: Currency[] = [
 	{
@@ -120,6 +213,27 @@ export const CONTINENTAL: Currency[] = [
 		// From the first emission, resolved on 22 June 1775 (Phillips, p. 25), to May 1781, when the
 		// bills stopped passing (p. 183).
 		validFrom: 1775,
+		validTo: 1781,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Early American currency'
+	},
+	{
+		id: 'X-USN',
+		name: 'New emission dollar',
+		aliases: [
+			'new emission',
+			'new tenor',
+			'bills of the new emission',
+			'Continental Congress',
+			'American Revolution'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'americas',
+		// Resolved on 18 March 1780 (Bullock, p. 137); valued to 1781, though the bills went on passing
+		// until after 1790 (p. 138).
+		validFrom: 1780,
 		validTo: 1781,
 		kind: 'national',
 		metal: 'XAG',

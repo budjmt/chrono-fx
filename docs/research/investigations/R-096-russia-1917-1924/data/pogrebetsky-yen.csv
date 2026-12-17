@@ -1,0 +1,66 @@
+# Pogrebetsky, Denezhnoe obrashchenie i denezhnye znaki Dal'nego Vostoka za period voiny i revoliutsii (1914-1924), Harbin, 1924.
+# archive.org denezhnoeobraschenieidenezhnyeznakidaln24 (public domain). Read from the page images, 2026-12-17.
+# Roubles for one yen. series: credit = the Russian credit rouble, Vladivostok private market (p. 22, PDF 38);
+# sib-harbin, sib-vlad = the Omsk government's Siberian notes, monthly mean (p. 30, PDF 46; Harbin from the Harbin
+# Exchange Committee's report for 1919, Vladivostok from the State Bank's Special Credit Chancellery, "a little above
+# the actual market rate"); sib-vlad-1920 = monthly mean in Vladivostok (p. 124, PDF 140).
+series,year,month,roubles_per_yen,page,note
+credit,1916,1,1.75,22,
+credit,1916,2,1.65,22,
+credit,1916,3,1.60,22,
+credit,1916,4,1.62,22,
+credit,1916,5,1.63,22,
+credit,1916,6,1.64,22,
+credit,1916,7,1.63,22,
+credit,1916,8,1.63,22,
+credit,1916,9,1.60,22,
+credit,1916,10,1.63,22,
+credit,1916,11,1.73,22,
+credit,1916,12,1.80,22,year mean printed 1.66
+credit,1917,1,1.77,22,
+credit,1917,2,1.80,22,
+credit,1917,3,1.84,22,
+credit,1917,4,1.75,22,
+credit,1917,5,1.85,22,
+credit,1917,6,2.00,22,
+credit,1917,7,2.50,22,
+credit,1917,8,3.00,22,
+credit,1917,9,4.00,22,
+credit,1917,10,5.50,22,
+credit,1917,11,7.50,22,
+credit,1917,12,8.20,22,year mean printed 3.47
+credit,1918,1,8.00,22,
+credit,1918,2,6.50,22,
+credit,1918,3,4.90,22,
+credit,1918,4,3.63,22,
+credit,1918,5,3.45,22,
+credit,1918,6,5.70,22,
+credit,1918,7,5.60,22,
+credit,1918,8,5.20,22,
+credit,1918,9,5.87,22,
+credit,1918,10,5.94,22,
+credit,1918,11,4.87,22,
+credit,1918,12,5.07,22,year mean printed 5.32
+sib-harbin,1919,4,11.96,30,
+sib-harbin,1919,5,17.42,30,
+sib-harbin,1919,6,16.63,30,
+sib-harbin,1919,7,30.25,30,
+sib-harbin,1919,8,42.37,30,
+sib-harbin,1919,9,48.40,30,
+sib-harbin,1919,10,75.40,30,
+sib-harbin,1919,11,158.00,30,
+sib-harbin,1919,12,152.20,30,mean of nine months printed 61.40 (checks)
+sib-vlad,1919,4,12.58,30,first half of April 10.80; second 17.33 (p. 29)
+sib-vlad,1919,5,15.86,30,
+sib-vlad,1919,6,16.83,30,
+sib-vlad,1919,7,26.97,30,
+sib-vlad,1919,8,37.19,30,
+sib-vlad,1919,9,47.74,30,
+sib-vlad,1919,10,72.92,30,
+sib-vlad,1919,11,142.91,30,
+sib-vlad,1919,12,153.11,30,mean of nine months printed 58.45 (checks)
+sib-vlad-1920,1920,2,106.75,124,range 102-115 (p. 41)
+sib-vlad-1920,1920,3,159,124,range 110-270 (p. 41)
+sib-vlad-1920,1920,4,352.4,124,range 240-455 (p. 124; p. 41's scan is unclear)
+sib-vlad-1920,1920,5,727.50,124,maximum 1200 (p. 41)
+sib-vlad-1920,1920,6,2061,124,"to 25 June, when the new notes were paid out; 1,600-2,500 to 9 June (p. 41)"

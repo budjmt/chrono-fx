@@ -8,6 +8,7 @@ import type { MonthlyPrices, Months } from '../monthly.js';
 import { CSA_MONTHLY_PRICES, CSA_MONTHLY_RATES } from './schwab.js';
 import { PH_OCC_MONTHLY_PRICES, PH_OCC_MONTHLY_RATES } from './philippines-occupation.js';
 import { MY_OCC_MONTHLY_PRICES, MY_OCC_MONTHLY_RATES } from './malaya-occupation.js';
+import { CN_CC_MONTHLY_PRICES, CN_NC_MONTHLY_PRICES } from './china-occupation.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 
 /** Consecutive months from a first one; null where there is no figure. */
@@ -307,6 +308,18 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		years: [1942, 1945],
 		prices: MY_OCC_MONTHLY_PRICES,
 		rates: MY_OCC_MONTHLY_RATES
+	},
+	{
+		// Wong (2025), Table 6: Beijing's and Shanghai's wholesale prices (R-095). No rates: the yen,
+		// to which the yuans were tied, has none after 1941.
+		economy: 'CN-NC',
+		years: [1941, 1945],
+		prices: CN_NC_MONTHLY_PRICES
+	},
+	{
+		economy: 'CN-CC',
+		years: [1941, 1944],
+		prices: CN_CC_MONTHLY_PRICES
 	},
 	{
 		// Arnold (1937), Tables 15, 19, 26 and 27 (R-098). Rates by month from 1922 only.

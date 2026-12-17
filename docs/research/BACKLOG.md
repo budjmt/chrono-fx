@@ -1108,6 +1108,13 @@ the Continental dollar ("not worth a Continental"), is not.
   open:** the new emission's rates, for Deep Research.
 - **Done 2026-12-16 (Claude Code, the user's choice):** US prices for 1700–1773 from McCusker (1992), Table A-2, which
   Clio Infra follows from 1774; see m0-data-sources.md.
+- **2026-12-17, Claude Code** (commit `R-093: …`), the new emission, as the user decided: Bezanson (1951) couldn't be
+  had, so the works around it were searched. Felt, _An Historical Account of Massachusetts Currency_ (1839), p. 196,
+  has Massachusetts's scale for the new emission (1⅞ to one in specie from 27 February 1781, rising to 4 from 15
+  June to 1 October). Added as `X-USN`, "New emission dollar", 1780–1781: at par in 1780 (D, Quincy's two for one
+  in November in the note), 3.09 in 1781 (the scale's mean over its days, D: Felt calls it kinder than the
+  market); a display-only link from `X-USC` at 40. See m0-data-sources.md. **Still open:** the new emission's market
+  rates in Philadelphia (Bezanson; Founders Online's letters have scattered quotations), and monthly values.
 
 <a id="r-094"></a>
 
@@ -1251,6 +1258,22 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   book doesn't say outright which scale was enacted: the second is "the result" of the committees' reconsideration
   (p. 331), and the bill was approved at the end of 1948 (Federation) and early in 1949 (Singapore). The full
   monthly scale is in the bill as passed (Federation of Malaya no. 42 of 1948; Singapore no. 5 of 1949): a lead.
+- **2026-12-17, Claude Code** (commit `R-095: …`), as the user decided, from works that cite the sources that
+  couldn't be had:
+  - Hong Kong's Debtor and Creditor (Occupation Period) Ordinance is in the 1950 revised edition, Cap. 250, at HKU's
+    Historical Laws of Hong Kong Online (read for the user through their browser; the site doesn't answer
+    scripts). Its schedule values 1,000 military yen month by month, HK$800 in 1942 to 4 in August 1945. Added as
+    `X-HKJ`, "Japanese military yen", in Hong Kong's economy, with yearly rates through the Hong Kong dollar's 16
+    to the pound (C for 1942–1943, D after); no prices, so it converts in its own years only. A display-only link
+    from `HKD` at the official 2 to the yen.
+  - Wong, _Financial History Review_ 32 (1) (2025), Table 6 (open access, CC BY 4.0): Beijing's and Shanghai's
+    wholesale prices by month, August 1941 – August 1945. `X-CNF` and `X-CNN` now have economies of their own
+    (`CN-NC`, `CN-CC`) with these prices (C; D for 1941 and 1945), so a yuan of 1944 converts back to 1941's rate.
+    Shanghai's 1945 is on an unstated base and left out.
+  - Takagi (AGI working paper 2025-10), Table 1: Tianjin's and Shanghai's yearly inflation, 1938–1943, not used (see
+    m0-data-sources.md).
+  - Still open: Burma, the Netherlands Indies and Oceania; `X-CNF`'s prices for 1938–1940; the yuans' rates after
+    1941 (the yen has none).
 
 <a id="r-096"></a>
 
@@ -1285,6 +1308,10 @@ the White governments' notes.
   others"; p. 76: "Northern Russia, Siberia, the Far East, the Ukraine, the Caucasian Republics") but gives no rates,
   nor does Yurovsky (1925). Lead (unverified): Pogrebetsky, _Denezhnoe Obraschenie i Denezhnye Znaki Dalnego
   Vostoka za 1914–1924 gg._ (Harbin, 1924), in Arnold's bibliography; Russian-language, for Deep Research.
+- **2026-12-17, Claude Code:** Pogrebetsky is free on archive.org and was read from the page images: monthly rates
+  of the yen in Kolchak's Siberian notes, April 1919 – June 1920 (Harbin and Vladivostok, pp. 30 and 124), and in
+  the credit rouble at Vladivostok, 1916–1918 (p. 22). Enough to value a Siberian rouble through the yen; not
+  integrated, waiting on the user's decision. [Report](investigations/R-096-russia-1917-1924/REPORT.md).
 
 <a id="r-097"></a>
 

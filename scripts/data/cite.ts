@@ -648,9 +648,16 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/continentalpaper00phil',
 		text: 'https://archive.org/download/continentalpaper00phil/continentalpaper00phil_djvu.txt'
 	},
+	// R-093: Massachusetts's scale of depreciation for the new emission of 1780.
+	'felt-1839': {
+		citation:
+			'Felt, J. B. (1839). An Historical Account of Massachusetts Currency. Boston: Perkins & Marvin, pp. 196 and 211',
+		url: 'https://archive.org/details/historicalaccoun00feltuoft',
+		text: 'https://archive.org/download/historicalaccoun00feltuoft/historicalaccoun00feltuoft_djvu.txt'
+	},
 	'bullock-1895': {
 		citation:
-			'Bullock, C. J. (1895). The Finances of the United States from 1775 to 1789. Bulletin of the University of Wisconsin, Economics, Political Science and History Series 1(2), pp. 133 and 138',
+			'Bullock, C. J. (1895). The Finances of the United States from 1775 to 1789. Bulletin of the University of Wisconsin, Economics, Political Science and History Series 1(2), pp. 133 and 137–138',
 		url: 'https://archive.org/details/cu31924014007516',
 		text: 'https://archive.org/download/cu31924014007516/cu31924014007516_djvu.txt'
 	},
@@ -1592,6 +1599,14 @@ export const BOOKS = {
 	// R-095: the Ballantyne scale. F. J. Gibbs, American Chamber of Commerce Journal XXV (10),
 	// October 1949, pp. 430–433, from the University of the Philippines Diliman's repository; PDF page
 	// 2 is printed 431.
+	// R-095: Beijing's and Shanghai's wholesale prices, 1941–1945. Open access (CC BY 4.0).
+	'wong-2025': {
+		citation:
+			'Wong, T. H. (2025). The ‘internal financing mechanism’ and (hyper)inflation in the wartime Japanese Empire. Financial History Review 32(1), 43–81',
+		url: 'https://doi.org/10.1017/S0968565025100073',
+		file: '.cache/books/wong-2025.pdf',
+		offset: -42
+	},
 	'gibbs-1949': {
 		citation:
 			'Gibbs, F. J. (1949). Claims arising from Japanese seizure of American property in the Philippines. American Chamber of Commerce Journal, 25 (10), 430–433',

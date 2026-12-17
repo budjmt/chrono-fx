@@ -1863,6 +1863,73 @@ the user decided), with display-only links at par from the currency each replace
   p. 200), so none of these can be valued in dollars, and the yuans stop in 1941.
 - **Open:** a value for the yen in 1942–1945, which would carry the yuans and South-East Asia's occupation money.
 
+### Occupied China's prices, 1941–1945 (2026-12-17, R-095)
+
+The yuans of the Federal Reserve Bank of China (`X-CNF`, Beijing) and the Central Reserve Bank (`X-CNN`, Nanking and
+Shanghai) are economies of their own, `CN-NC` ("Japanese-occupied North China") and `CN-CC` ("Japanese-occupied
+Central China"), as the user decided, in `scripts/data/sources/china-occupation.ts`. Their rates still stop in 1941,
+with the yen's; these prices carry a later yuan back to 1941.
+
+- **Source:** T. H. Wong, "The 'internal financing mechanism' and (hyper)inflation in the wartime Japanese Empire",
+  _Financial History Review_ 32 (1) (2025), 43–81, Table 6, pp. 69–70 (open access, CC BY 4.0): monthly wholesale
+  prices in Tokyo, Beijing and Shanghai, August 1941 – August 1945, 1936 = 100, from the Bank of Japan's _Senjichū
+  kin'yū tōkei yōran_ (1947). Read from the page images; every month-on-month change agrees with the table's own
+  inflation column. Found by following works that cite Young (1965), which the user couldn't borrow.
+- **Tiers:** C, because the index follows "the movement of official prices, not black market prices" (p. 44); D for
+  1941 (August to December) and 1945 (Beijing, February to August). Episodes carry the months: North China
+  1941–1945, Central China 1941–1944.
+- **Left out:** Shanghai's 1945 (1,239 in January, against 94,170 in November 1944): the column's heading says 1936 =
+  100, but the figures are on another base the table doesn't give, so there is no way to join them. A single
+  year on its own would have no rate to convert through. Beijing has no figure for December 1944 or January 1945;
+  its February is taken as the same series (the heading's base, and its later changes agree).
+- **Also found:** Takagi, "Building a Potemkin Village in Occupied China" (Asian Growth Research Institute working
+  paper 2025-10), Table 1: yearly wholesale price inflation in Tianjin and Shanghai, 1938–1943 (from Kuwano 1965
+  and Young 1965), and the Central Reserve yuan's official rate from 8 March 1943, "CRY100=URY18" (100 to 18 of
+  the Federal Reserve Bank's). Not used: another city, and the paper doesn't say whether its rates compare yearly
+  means or year ends, so they can't be joined to Beijing's months. A lead for `X-CNF` in 1938–1940.
+
+### The military yen of Hong Kong, 1942–1945 (2026-12-17, R-095)
+
+`X-HKJ`, "Japanese military yen", 1942–1945 (Hong Kong's legal tender from 26 December 1941; a catalog year of
+1941 would take the Hong Kong dollar's yearly rate from the Federal Reserve's table), in
+`scripts/data/sources/hongkong-occupation.ts`, in Hong Kong's economy (the user's decision). No price index for
+Hong Kong in the war has been found, so it converts in its own years only.
+
+- **Rates:** the Debtor and Creditor (Occupation Period) Ordinance (No. 24 of 1948), Schedule, paragraph 3, in the
+  1950 revised edition of the Laws of Hong Kong, Cap. 250, pp. 50–51 (University of Hong Kong, Historical Laws of
+  Hong Kong Online; the earlier item address gave a 404, and the site doesn't answer scripts, so it was read from
+  the scan for the user through their browser on 2026-12-17, not checked against the scan by Claude Code): Hong
+  Kong dollars "to be taken as equivalent to 1,000 military yen": 800 through 1942; 600 to April 1943, then 560,
+  520, 480, 390, 320 and 280 from October; 260, 200, 160, 120, 120, 90, 80, 60, 48, 40, 32 and 24 in 1944; 20, 16,
+  16, 16, 12, 8, 4 in January–July 1945, 4 for 1–15 August, "Nil" after. Yen per pound = 1,000 ÷ the figure × 16,
+  the Hong Kong dollar's par; the year is the mean of its months. C for 1942–1943, D for 1944–1945, when the yen
+  fell tenfold within the year.
+- **The scale values debts, not trade:** the occupation's official rate was HK$2 to the yen from 26 December 1941
+  and HK$4 from mid-1942 (Wikipedia, "Japanese military currency (1937–1945)"; the League's _Statistical Year-Book
+  1942/44_, p. 202, has 0.50 and 0.25 yen to the dollar). Shown as a display-only link `HKD` → `X-HKJ` at 2.
+
+### The new emission of 1780 (2026-12-17, R-093)
+
+`X-USN`, "New emission dollar", 1780–1781, in `scripts/data/sources/phillips.ts`: the bills the states issued under
+Congress's resolution of 18 March 1780, guaranteed by the United States, which took the old Continental bills at
+forty to one (Bullock 1895, p. 137); valued in silver through the Spanish dollar, as `X-USC` is (the user's
+decision).
+
+- **1780:** at par, as issued (D). By 27 November 1780 Josiah Quincy wrote that "two dollars of it were given for
+  one hard one" (Phillips 1866, p. 171).
+- **1781:** Massachusetts's scale of depreciation for the new emission, in J. B. Felt, _An Historical Account of
+  Massachusetts Currency_ (1839), p. 196 (public domain; archive.org `historicalaccoun00feltuoft`, read from the
+  page image): 1⅞ to one in specie from 27 February, 2¼ from 1 May, 3 from 25 May, 4 from 15 June to 1 October 1781. The year is the mean over its days, 3.09 (derived). D: Felt calls 1⅞ "much more favorable than the market
+  price".
+- **After:** the bills "continued to circulate until after 1790" (Bullock, p. 138); Massachusetts settled for them in
+  1794 "at the rate of four for one of specie" (Felt, p. 211). Values stop in 1781, as the user decided.
+- **Link:** `X-USC` → `X-USN`, 18 March 1780, 40, B, display-only.
+- **How it was found:** Bezanson, _Prices and Inflation during the American Revolution_ (1951), couldn't be had, so
+  the works on the period that cite or precede it were searched: Felt has the Massachusetts table, which also gives
+  the old bills' legal values (40 to the Spanish dollar in April 1780, 75 from 27 February 1781). New Hampshire's
+  scale of 3 July 1781 (Library of Congress broadside, archive.org) has the old bills only. Pennsylvania's market
+  rates for the new emission (Bezanson's) are still open.
+
 ### The occupation dollar of Malaya and Singapore, 1942–1945 (2026-12-16, R-095)
 
 `X-MYJ`, the Japanese government-issued dollar, legal tender from 23 February 1942 at par with the Straits dollar, in

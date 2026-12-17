@@ -87,6 +87,7 @@ export const SECTION_FOR: Partial<Record<string, string>> = {
 	'X-IEO': 'First pound',
 	// The article covers all early American money; its own section (R-093).
 	'X-USC': 'Continental currency',
+	'X-USN': 'Continental currency',
 	// Not its list of coins.
 	'X-GBS': 'Medieval development',
 	// Currencies an article covers in one section only (ARTICLES): the heading's year is the

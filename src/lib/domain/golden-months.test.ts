@@ -50,6 +50,11 @@ describe('golden: months', () => {
 		near(amount(run(1, 'USD@1944-01', 'X-MYJ@1944-01')), (4.55 * 60) / 7 / 4.03, 1e-5);
 	});
 
+	it('the occupation yuans of Beijing and Shanghai (Wong 2025, Table 6, R-095)', () => {
+		near(rise('X-CNF', '1942-01', '1944-01'), 1492 / 533, 1e-6);
+		near(rise('X-CNN', '1941-08', '1944-11'), 94_170 / 1008, 1e-6);
+	});
+
 	it('the Japanese military peso of the Philippines (Ballantyne scale; Bulletin of 1945, R-095)', () => {
 		// Manila's cost of living, 1941 = 100: 1,608.6 in January 1944, 87,318.6 in January 1945.
 		near(rise('X-PHJ', '1944-01', '1945-01'), 87_318.6 / 1_608.6, 1e-6);

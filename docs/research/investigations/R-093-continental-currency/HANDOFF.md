@@ -64,6 +64,8 @@ notes (403 at Harvard, an access check at NBER), Bezanson (1951, not on archive.
    and Bullock give no series, only Josiah Quincy's "two dollars of it were given for one hard one" (Braintree,
    27 November 1780; Phillips, p. 171). Not enough for a catalog entry; a source with the new emission's rates
    by month or year is needed.
+   **2026-12-17:** found in Felt (1839), p. 196, Massachusetts's scale for 1781; integrated as `X-USN` (see
+   m0-data-sources.md). Market rates are still open.
 2. Monthly values: the CSV holds Pennsylvania's months, but the app makes monthly rates only within an economy's
    episode of high inflation, and the Continental has no price index of its own.
 

@@ -158,6 +158,8 @@ import { ARGENTINA_FX } from './sources/williams.js';
 import { CONFEDERATE_FX, CSA_PRICES } from './sources/schwab.js';
 import { PH_OCC, PH_OCC_FX, PH_OCC_PRICES } from './sources/philippines-occupation.js';
 import { MY_OCC, MY_OCC_FX, MY_OCC_PRICES } from './sources/malaya-occupation.js';
+import { HK_OCC_FX } from './sources/hongkong-occupation.js';
+import { CN_CC, CN_CC_PRICES, CN_NC, CN_NC_PRICES } from './sources/china-occupation.js';
 import { SEEMHN_FX } from './sources/seemhn.js';
 import { germanYearbookFx } from './sources/german-yearbooks.js';
 import { reinhartFx } from './sources/reinhart-fx.js';
@@ -1268,7 +1270,9 @@ const OWN_NAMES: Record<string, string> = {
 	'GB-SCT': 'Scotland',
 	'US-CSA': 'Confederate States',
 	'PH-OCC': 'Japanese-occupied Philippines',
-	'MY-OCC': 'Japanese-occupied Malaya'
+	'MY-OCC': 'Japanese-occupied Malaya',
+	'CN-NC': 'Japanese-occupied North China',
+	'CN-CC': 'Japanese-occupied Central China'
 };
 
 /** Sources that give what people paid, not the official rate. */
@@ -2020,7 +2024,8 @@ async function main() {
 		...bullion,
 		...CONFEDERATE_FX,
 		...PH_OCC_FX,
-		...MY_OCC_FX
+		...MY_OCC_FX,
+		...HK_OCC_FX
 	]) {
 		const pts = fxPoints.get(p.id) ?? new Map();
 		const to = p.to === 'USD' ? { value: 1, tier: 'A' as Tier } : fxPoints.get(p.to)?.get(p.year);
@@ -2614,6 +2619,20 @@ async function main() {
 			])
 		)
 	);
+	// Occupied North and Central China, 1941–1945: Beijing's and Shanghai's wholesale prices (R-095).
+	for (const [e, prices] of [
+		[CN_NC, CN_NC_PRICES],
+		[CN_CC, CN_CC_PRICES]
+	] as const)
+		cpiPoints.set(
+			e,
+			new Map(
+				prices.map(({ year, value, tier, note }) => [
+					year,
+					{ value, source: 'wong-2025', tier, note }
+				])
+			)
+		);
 
 	// docs/spec.md §6.4: inside a high-inflation year an annual figure says little about any date, so
 	// that year's price index and the economy's exchange rates are rated D until monthly data

@@ -1553,6 +1553,13 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'In the parts of Slovenia annexed by Germany (Carinthia and Carniola), the Reichsmark became legal tender on 1 June 1941, at 0.05 Reichsmark to the dinar; dinars stopped being legal tender after 15 June. Shown for those regions only; each converts by its own value, not through this link.'
 	}),
+	// R-095: the occupation's official rate in Hong Kong; the yen converts by the 1948 ordinance's scale
+	// (sources/hongkong-occupation.ts), far below it.
+	link('HKD', 'X-HKJ', '1941-12-26', 2, 'C', {
+		...WIKI('Japanese military currency (1937–1945)', '2026-12-17'),
+		informational: true,
+		note: 'The military yen became Hong Kong’s legal tender on 26 December 1941, at 2 Hong Kong dollars to the yen; the rate was changed to 4 to 1 in 1942, and the yen became the only legal tender in June 1943. Hong Kong’s own law of 1948 valued it far lower for settling debts, and the app converts by that; not through this link.'
+	}),
 	// R-095: the korunas of the Protectorate and of Slovakia, between Czechoslovakia's two. The
 	// pre-war koruna's own link to the post-war one (older-currencies.ts) is the one that converts.
 	link('X-CSO', 'X-CZB', '1939-03-15', 1, 'B', {
@@ -1971,6 +1978,20 @@ export const LINEAGE: LineageLink[] = [
 		),
 		informational: true,
 		note: 'No law exchanged the mandats territoriaux for coin or francs. Their forced circulation ended with the law of 29 messidor an IV (18 July 1796), when the Seine’s table of depreciation gave 100 livres in mandats as worth 5 l 10 s 10 d in coin: about 18.05 mandat livres to the coin livre, and 18.27 to the franc of 1795 at 1.0125 livres (derived). They were withdrawn on 4 February 1797 (Wikipedia (Français), “Assignat”). Each converts by its own value, not through this link.'
+	}),
+	// R-093: shown, not used to convert: the old bills were taken in for the new at forty to one, but
+	// each kept passing at its own value (sources/phillips.ts).
+	link('X-USC', 'X-USN', '1780-03-18', 40, 'B', {
+		...OFFICIAL(
+			'X-USC → X-USN',
+			doc('bullock-1895', [
+				'silver and gold were made receivable at a ratio of one dollar in specie to forty in currency',
+				'replaced by bills of a new emission'
+			]),
+			137
+		),
+		informational: true,
+		note: 'Congress’s resolution of 18 March 1780 took the old bills in taxes at forty to one dollar in specie and replaced them with bills of a new emission, which the states issued under the guarantee of the United States (Bullock 1895, p. 137). Both went on passing at their own, falling values; each converts by its own, not through this link.'
 	}),
 	// R-093: shown, not used to convert: 100 for 1 was what holders got in 1790 for bills that had
 	// stopped passing in 1781, not their value while in use (the scale, sources/phillips.ts).
