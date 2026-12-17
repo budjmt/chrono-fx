@@ -140,7 +140,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
 | [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | done       | Claude Code | R-095                                        |
 | [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | done       | Claude Code |                                              |
-| [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | open       |             | R-102                                        |
+| [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | open       | Claude Code | R-102                                        |
 
 Next free ID: **R-104**.
 
@@ -539,6 +539,12 @@ settles it (`ACCEPTED` in `scripts/data/check-macrohistory.ts`).
   Ballesteros; the _Estadísticas históricas de España_, 2005), and a third series for the years apart.
 - **Acceptance:** S1–S5; a proposal for `cpi.ES` in 1870–1950, with its licence and the conversions it changes.
   [Comparison](investigations/R-102-clio-prices-audit/REPORT.md).
+- **Researched 2026-12-17 by Claude Code; blocked on the user's decision** (the licence). Maluquer de Motes's
+  consumer price index (Banco de España, 2013, appendix A1, 1830–2012) agrees with Macrohistory over 1870–1913 and
+  1913–1950, and both are against Clio, which is nearly flat before 1913 and rises less after. Proposed: 1830–1953
+  from Maluquer, B, joined at 1954 (where the two agree); a peseta of 1870 worth 38% more today. Its terms allow
+  reproduction "para fines docentes o sin ánimo de lucro, siempre que se cite la fuente".
+  [Report](investigations/R-103-spain-prices/REPORT.md).
 
 ## Modern era: gaps
 
