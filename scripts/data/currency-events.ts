@@ -5,13 +5,14 @@
  * A first set of well-known events, each quoted from its Wikipedia article (tier B, as the
  * lineage's Wikipedia links are). The rest is research task R-100.
  */
-import type { CurrencyEvent } from '../../src/lib/domain/types.js';
-import { wiki, type Citation } from './cite.js';
+import type { CurrencyEvent, Source } from '../../src/lib/domain/types.js';
+import { doc, DOCS, wiki, type Citation } from './cite.js';
 
 const event = (e: Omit<CurrencyEvent, 'source' | 'citation' | 'url'>, cite: Citation) => ({
 	event: {
 		...e,
-		source: 'wikipedia',
+		// A document's own source entry (build-history.ts lists it), else Wikipedia's.
+		source: cite.doc ? `event-${cite.doc}` : 'wikipedia',
 		citation: cite.citation,
 		url: cite.url
 	} satisfies CurrencyEvent,
@@ -1908,6 +1909,48 @@ const EVENTS = [
 			'Bangladeshi taka',
 			'On 8 May 2024, the central bank placed the taka in a crawling peg to the US dollar, with a rate of 117 takas per US dollar.'
 		)
+	),
+	event(
+		{
+			currency: 'DEM',
+			date: '1961-03-06',
+			kind: 'revaluation',
+			rate: 4,
+			against: 'USD',
+			text: 'The Deutsche Mark revalued by 4.75%, to dampen the boom and the export surpluses.',
+			tier: 'B'
+		},
+		doc('bpb-chronik-1961-03-06', [
+			'DM-Aufwertung um 4,75 Prozent: Die Bundesregierung will damit die Hochkonjunktur mit ihren Preissteigerungen dämpfen und die Exportüberschüsse mit ihren hohen Devisenzuflüssen einschränken (Dollarparität DM 4 statt DM 4,20).'
+		])
+	),
+	event(
+		{
+			currency: 'DEM',
+			date: '1969-10-24',
+			kind: 'revaluation',
+			rate: 3.66,
+			against: 'USD',
+			text: 'The Deutsche Mark revalued by 8.5%, after a short float with the exchanges closed.',
+			tier: 'B'
+		},
+		doc('bpb-chronik-1969-10-24', [
+			'DM-Aufwertung um 8,5 Prozent durch die sozialliberale Bundesregierung (Dollarparität: 3,66 statt 4 DM).',
+			'Vorübergehend waren die Devisenbörsen geschlossen und die DM-Wechselkurse freigegeben worden (Floating), um Devisenspekulationen vorzubeugen.'
+		])
+	),
+	event(
+		{
+			currency: 'DEM',
+			date: '1971-12-17',
+			kind: 'revaluation',
+			text: 'The Deutsche Mark revalued again: by 13.8% against the US dollar, 4.6% against gold.',
+			tier: 'B'
+		},
+		doc(
+			'bpb-chronik-1969-10-24',
+			'Am 17. 12. 1971 wird die DM erneut aufgewertet. Ihr Wert steigt, bezogen auf den US-Dollar, um 13,8 Prozent (Gold: 4,6 Prozent).'
+		)
 	)
 ];
 
@@ -1915,6 +1958,19 @@ const EVENTS = [
 export const CURRENCY_EVENTS: CurrencyEvent[] = EVENTS.map((e) => e.event).sort((a, b) =>
 	a.date.localeCompare(b.date)
 );
+
+/** The documents cited, other than Wikipedia, each a source of its own (build-history.ts). */
+export const EVENT_SOURCES: Source[] = [
+	...new Set(EVENTS.flatMap(({ cite }) => (cite.doc ? [cite.doc] : [])))
+].map((d) => {
+	const src = DOCS[d]!;
+	return {
+		id: `event-${d}`,
+		name: src.citation,
+		url: src.url,
+		ref: { type: 'webpage', title: src.citation, url: src.url, retrieved: '2026-12-16' }
+	};
+});
 
 /** The quotes behind them, for the citation check (citations.ts). */
 export const EVENT_CITES = EVENTS.map(({ event: e, cite }) => ({

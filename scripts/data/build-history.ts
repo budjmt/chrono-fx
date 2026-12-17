@@ -19,7 +19,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { monthAt, monthNumber, periodOf, periodText, yearOf } from '../../src/lib/domain/period.js';
 import { writeDataFile } from './write.js';
-import { CURRENCY_EVENTS } from './currency-events.js';
+import { CURRENCY_EVENTS, EVENT_SOURCES } from './currency-events.js';
 import { Lineage } from '../../src/lib/domain/lineage.js';
 
 import { worstTier } from '../../src/lib/domain/reliability.js';
@@ -997,7 +997,10 @@ function indexed<T>(make: (key: string) => T) {
 	return { list, at };
 }
 const sourceOf = (id: string): Source => {
-	const s = SOURCES[id] ?? LINEAGE_SOURCES.find((x) => x.id === id);
+	const s =
+		SOURCES[id] ??
+		LINEAGE_SOURCES.find((x) => x.id === id) ??
+		EVENT_SOURCES.find((x) => x.id === id);
 	if (!s) throw new Error(`Unknown source ${id}`);
 	return s;
 };
@@ -2656,6 +2659,7 @@ async function main() {
 
 	// Lineage sources are cited too.
 	for (const l of LINEAGE) srcIdx(l.source);
+	for (const e of CURRENCY_EVENTS) srcIdx(e.source);
 	// So are those of the monthly file, which the Sources panel doesn't load.
 	for (const s of monthly.data.sources) srcIdx(s.id);
 	// GDP weights behind the synthetic euro-area index.

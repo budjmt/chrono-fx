@@ -410,6 +410,20 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.kursna-lista.com/en/historical-serbian-dinar-rates',
 		html: true
 	},
+	// The Federal Agency for Civic Education's chronicle of Germany: the Deutsche Mark's revaluations
+	// (R-100).
+	'bpb-chronik-1961-03-06': {
+		citation: 'Bundeszentrale für politische Bildung, Deutschland-Chronik, “6. März 1961”',
+		url: 'https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/131520/6-maerz-1961/',
+		text: 'https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/131520/6-maerz-1961/',
+		html: true
+	},
+	'bpb-chronik-1969-10-24': {
+		citation: 'Bundeszentrale für politische Bildung, Deutschland-Chronik, “24. Oktober 1969”',
+		url: 'https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/131933/24-oktober-1969/',
+		text: 'https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/131933/24-oktober-1969/',
+		html: true
+	},
 	'bog-evolution': {
 		citation: 'Bank of Ghana, “Evolution of Currency in Ghana”',
 		url: 'https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/',

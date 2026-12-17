@@ -55,6 +55,18 @@ export const CONTEXT: Record<
 		context:
 			'Current rate of the Sudanese pound only: the midpoint of buy and sell quotes on the parallel market, which the site collects from informants and calls indicative. The official rate, which the other sources give, was a twentieth of it in December 2026. Used if no more than three days old.'
 	},
+	'event-bpb-chronik-1961-03-06': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The Deutsche Mark’s revaluation of March 1961 and its new dollar parity, marked on its line in the lineage timeline.'
+	},
+	'event-bpb-chronik-1969-10-24': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The Deutsche Mark’s revaluations of October 1969 and December 1971, marked on its line in the lineage timeline.'
+	},
 	definition: {
 		group: 'rates',
 		tier: 'A',
