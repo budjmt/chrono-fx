@@ -96,5 +96,16 @@ public domain). Read from the page images; transcription in [data/pogrebetsky-ye
   whether Harbin's or Vladivostok's series). No price index of its own, so like `X-HKJ` it would convert in its own
   months and years only, unless joined to Russia's. **Integrated 2026-12-17** as `X-RUS`, Vladivostok's means, as
   the user decided.
-- **Still to read in it:** the Primorye notes of 1920–1922, Chita's (Semenov's) notes, and gold prices for 1916–1919
-  (chapter IV, Sakhalin).
+- **Harbin's 1920 means** (pp. 341 and 354), added to the transcription: 118.65 in January to 2,478.84 in June; from
+  July the notes were "nullified", and the bourse's figures (3,453.84 in July to 10,000 from October) were nominal.
+  `X-RUS` uses Vladivostok's, as decided; Harbin's add January.
+- **The Primorye notes of June 1920** (the "new notes" of the reform of 5 June): fixed at 9.50 roubles to the yen
+  (9.70 in July), but 19.12 in practice at the end of June, a mean of 36.70 in July (p. 124), near 90 by the end of
+  July (p. 86), and 17–20, then 27–30 in Harbin in the days of the exchange (p. 354). Scattered figures, not a
+  series: not enough for a currency yet.
+- **Blagoveshchensk, 1920** (p. 222): the Chinese silver dollar (dayan) in Siberian notes, from official sources, which
+  the author says understate it: 200 in January, 800 in March, 2,000 in April, 4,000 in May, 10,000 in June, 15,000 in
+  July, 80,000 in August, 100,000 in September (the market gave over 150,000). The Amur notes ("kuksinki") fell with
+  them.
+- **Still to read in it:** Chita's (Semenov's) notes, Harbin's 1920 table of the yen in the old notes
+  (romanovskie, kerenki), and gold prices for 1916–1919 (chapter IV, Sakhalin).
