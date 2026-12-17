@@ -2209,6 +2209,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Still without values: the Afghan rupee 1891–1922 (no weight given), the lats 1922–1923 (on gold, weight not given),
   the gold yuan, the old Taiwan dollar, the North Korean won of 1947 and the đồng of 1975 (no rates), and the mon
   (left without a conversion in R-038).
+  Colombia's peso 1837–1846 (8 reales) at the Spanish dollar's silver (D); its decimal peso of 1847–1870 has no weight.
   New Hampshire 1709–1745 by Bullock's prices of silver in its bills (8s an ounce in 1709 to 35s in 1745, pp. 212,
   222, 230, 238; read from the page images), Connecticut 1709–1712 at the 6s dollar (D), Grenada 1763–1766 at the
   Windward dollar of 8s 3d (D; McCusker doubts it) and the Virgin Islands 1799–1838 at the same dollar, 16 to the

@@ -219,6 +219,11 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-GRP', 1830, 'X-FRR', 1830)).toMatchObject({ tier: 'D' });
 	});
 
+	it('Colombia’s peso of 8 reales, 1837–1846, at the Spanish dollar’s silver', () => {
+		near(amount(run(1, 'COP', 1840, 'XAG', 1840, 'cti')) * 31.1034768, 24.443, 1e-3);
+		expect(run(1, 'COP', 1840, 'XAG', 1840, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('the Sarawak dollar before 1898 at the Mexican dollar', () => {
 		const r = run(1, 'MXP', 1880, 'X-SKD', 1880);
 		near(amount(r), 1, 1e-6);

@@ -11516,6 +11516,22 @@ const CHILE_REALES: Standard[] = [
 		source: 'wiki-spdollar'
 	}
 ];
+/** Colombia's peso of 8 reales, 1837–1846 (R-024, 2026-12-17), at the Spanish dollar's silver. */
+const COLOMBIA_REALES: Standard[] = [
+	{
+		years: [1837, 1846],
+		grams: 24.443,
+		tier: 'D',
+		how: 'Colombia’s peso of 1837 replaced the Colombian real at 8 reales, continuing the coins struck before 1837, until the decimal reform of 1847; taken at the Spanish dollar of 1772’s 24.443 g of silver.',
+		cites: [
+			wiki('Colombian peso', [
+				'In 1837, the Colombian real was replaced by the current peso at a rate of 1 peso = 8 reales and was initially subdivided into 8 reales.',
+				'These were mostly continuations of coins issued before 1837 in the name of the Republic of Colombia'
+			])
+		],
+		source: 'wiki-spdollar'
+	}
+];
 const HELVETIC = (quote: string) => wiki('Swiss franc', quote);
 const HELVETIC_FRANC: Standard[] = [
 	{
@@ -11782,6 +11798,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'BOL', hub: 'XAG', reach: 0, anchors: anchorsOf(BOLIVIANO_1864) },
 	{ id: 'AFA', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHANI_SILVER) },
 	{ id: 'CHF', hub: 'XAG', reach: 0, anchors: anchorsOf(HELVETIC_FRANC) },
+	{ id: 'COP', hub: 'XAG', reach: 0, anchors: anchorsOf(COLOMBIA_REALES) },
 	{ id: 'X-CNM', hub: 'XAG', reach: 0, anchors: anchorsOf(MANCHUKUO_SILVER) },
 	{ id: 'MNT', hub: 'XAG', reach: 0, anchors: anchorsOf(TOGROG_SILVER) },
 	{ id: 'X-CLS', hub: 'XAG', reach: 0, anchors: anchorsOf(CHILE_REALES) },
