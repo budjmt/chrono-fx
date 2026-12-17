@@ -175,7 +175,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-CNT    | Chinese tael (Shanghai)                   | C (6)  | A (9)  |                           | a symbol                                                          |
 | X-CNW    | Chinese cash (wén)                        | A (9)  | A (9)  |                           | a symbol                                                          |
 | X-CRP    | Costa Rican peso                          | B (8)  | A (9)  |                           | a symbol                                                          |
-| X-CSR    | Czechoslovak koruna                       | A (9)  | A (9)  |                           | a symbol                                                          |
 | X-CTC    | Connecticut pound                         | A (9)  | A (9)  |                           | a symbol                                                          |
 | X-DEA    | Cologne albus                             | D (3)  | A (9)  |                           | a symbol                                                          |
 | X-DEC    | Delaware pound                            | B (8)  | A (9)  |                           | a symbol                                                          |
@@ -227,7 +226,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-KRY    | Korean yen                                | A (9)  | A (9)  |                           | 600+ characters of text                                           |
 | X-LAL    | Lao kip (1976–1979)                       | B (7)  | A (9)  | Pathet Lao Kip (1976)     | a symbol                                                          |
 | X-LRK    | Royal Lao kip                             | C (5)  | A (9)  | Royal Kip (1953)          | a symbol                                                          |
-| X-LTA    | Lithuanian auksinas (ostmark)             | B (7)  | A (9)  |                           | a symbol                                                          |
 | X-LVU    | Latvian ruble (1919–1922)                 | B (7)  | A (9)  |                           | a symbol                                                          |
 | X-LYP    | Libyan pound                              | B (8)  | A (9)  |                           | 600+ characters of text                                           |
 | X-MAC    | Massachusetts pound                       | A (9)  | A (9)  |                           | a symbol                                                          |
@@ -452,6 +450,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-BRS    | Brazilian real (to 1942)                  | A (10) | A (10) |                           |                                                                   |
 | X-CAP    | Canadian pound                            | A (10) | A (10) |                           |                                                                   |
 | X-CNU    | Chinese yuan (1914–1948)                  | B (7)  | A (10) |                           |                                                                   |
+| X-CSR    | Czechoslovak koruna                       | A (10) | A (10) |                           |                                                                   |
 | X-CZB    | Bohemian and Moravian koruna              | B (8)  | A (10) |                           |                                                                   |
 | X-DEG    | German gold mark                          | B (8)  | A (10) |                           |                                                                   |
 | X-DEP    | German Papiermark                         | B (8)  | A (10) |                           |                                                                   |
@@ -475,6 +474,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-IEO    | Irish pound (1701–1826)                   | B (8)  | A (10) | First pound               |                                                                   |
 | X-INE    | Portuguese Indian escudo                  | B (8)  | A (10) |                           |                                                                   |
 | X-LSP    | Lebanese–Syrian pound                     | B (7)  | A (10) | French mandate            |                                                                   |
+| X-LTA    | Lithuanian auksinas (ostmark)             | B (8)  | A (10) |                           |                                                                   |
 | X-LTS    | Lithuanian litas (1922–1941)              | A (10) | A (10) |                           |                                                                   |
 | X-LUR    | Luxembourg franc (1854–1941)              | A (9)  | A (10) |                           |                                                                   |
 | X-LVT    | Latvian lats (1922–1940)                  | A (9)  | A (10) |                           |                                                                   |

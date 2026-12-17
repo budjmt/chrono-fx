@@ -9670,6 +9670,30 @@ export const CITED_SYMBOLS: Record<
 			'til Andenlæreren 180 Spd.'
 		)
 	},
+	'X-LTA': {
+		symbol: 'auks.',
+		cite: read(
+			'Lietuvos ūkis (Kaunas), no. 5 (1922), p. 32, market prices',
+			'https://archive.org/details/lietuvos-ukis-nr.-5-1922/page/n35',
+			'pūras rugių 450—460 auks., kviečių—600 auks.'
+		)
+	},
+	'X-CSO': {
+		symbol: 'Kč',
+		cite: read(
+			'Ministerstvo zahraničních věcí, Československá pomoc ruské a ukrajinské emigraci (Prague, 1924), p. 36',
+			'https://archive.org/details/ceskoslovenska_pomoc_ruske_a_ukrajinske_emigraci/page/n35',
+			'Na vydržování akademie poskytla vláda 100.000 Kč měsíčně'
+		)
+	},
+	'X-CSR': {
+		symbol: 'Kčs',
+		cite: read(
+			'Úřední svaz pro cizinecký ruch, Kam letos na dovolenou? Země Moravskoslezská (1946), p. 31',
+			'https://archive.org/details/kam_letos_na_dovolenou-zeme_moravskoslezska/page/n30',
+			'denní pense včetně ubytování 100 Kčs, snídaně 18 Kčs, oběd 25 Kčs'
+		)
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(

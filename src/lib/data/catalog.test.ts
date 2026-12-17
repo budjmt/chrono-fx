@@ -424,7 +424,10 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-RUE': 'руб.',
 			'X-SUB': 'руб.',
 			BOL: 'Bs.',
-			'X-NOR': 'Spd.'
+			'X-NOR': 'Spd.',
+			'X-LTA': 'auks.',
+			'X-CSO': 'Kč',
+			'X-CSR': 'Kčs'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
