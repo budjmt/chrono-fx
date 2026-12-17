@@ -55,17 +55,23 @@ export const CONTEXT: Record<
 		context:
 			'Current rate of the Sudanese pound only: the midpoint of buy and sell quotes on the parallel market, which the site collects from informants and calls indicative. The official rate, which the other sources give, was a twentieth of it in December 2026. Used if no more than three days old.'
 	},
-	'event-bpb-chronik-1961-03-06': {
+	'event-imf': {
 		group: 'lineage',
-		tier: 'B',
+		tier: 'A',
 		context:
-			'The Deutsche Mark’s revaluation of March 1961 and its new dollar parity, marked on its line in the lineage timeline.'
+			'Par values agreed with the IMF from December 1946, and their changes to 1972, marked on the currencies’ lines in the lineage timeline. Rates per SDR in the realignment of December 1971 are turned into dollar rates by the dollar’s own rate in the same table.'
 	},
-	'event-bpb-chronik-1969-10-24': {
+	'event-fed-bms': {
 		group: 'lineage',
 		tier: 'B',
 		context:
-			'The Deutsche Mark’s revaluations of October 1969 and December 1971, marked on its line in the lineage timeline.'
+			'The dates when some changes of parity took effect, from the footnotes to its exchange-rate tables, marked on the currencies’ lines in the lineage timeline.'
+	},
+	'event-league': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'When about thirty currencies left the gold standard in 1929–1934, from its table of currency depreciation, marked on their lines in the lineage timeline.'
 	},
 	definition: {
 		group: 'rates',

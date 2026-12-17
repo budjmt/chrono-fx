@@ -103,3 +103,25 @@ None on conversions: events are timeline markers. About 380 events instead of 14
   Exchange Arrangements and Exchange Restrictions_).
 
 ## Review (filled in by Claude Code)
+
+Reviewed and integrated 2026-12-16.
+
+- **Quotes:** every quote was checked against the PDFs' text with `cite.ts`, cell by cell for table rows. Some
+  failed on the text layer as delivered. Seven table pages of the annual reports and all 17 pages of the press
+  releases had to be read by OCR (`ocrPages`). The long press-release sentences don't survive OCR whole, so each
+  release is quoted by its parity lines instead ("21.0000 U.S. cents per Indian rupee."). Quotes
+  found on a page next to the one given were moved there. The Fed's volume is cited by PDF page, as
+  `fed-bms-1941-1970` has no offset. 464 citations, all found.
+- **Tiers:** findings.json has 206 A, 58 B and 2 C; the summary's 221 A and 43 B was wrong. The file's tiers are used.
+- **Dates:** the user chose the date a change took effect. So the Deutsche Mark's 1969 revaluation is 26 October
+  (Fed, B), its 1971 central rate 21 December (IMF, A), and its 1961 revaluation 6 March (IMF, A); the bpb's
+  quotes stay as support. Where only an announcement date is given (September 1949), it is used.
+- **First par values that changed nothing:** included as pegs, on the user's decision.
+- **Review rows:** France 1946, Turkey 1947, France 1948 and 1957, New Zealand July 1967 and Nepal 1967 added
+  alongside the existing events. New Zealand 1967-11-21 became 11-20, Ecuador 1932-02-08 became 02-09, and the
+  Deutsche Mark's 1971-12-17 became 12-21 at 3.2225. The Philippine peso's 1962 "devaluation" became the IMF's
+  float without its rate; the Wikipedia quote for it is dropped.
+- **Not taken:** the 17 rows marked "do not add". Norway's first par value (1946-12-18) is added beside the
+  existing sterling peg of 1946 rather than replacing it.
+- **Open:** see BACKLOG R-100 (the 1970 and 1971 reports, the interwar returns to gold, post-1972 events from
+  official sources, the effective dates of September 1949, and the Moroccan dirham's year).

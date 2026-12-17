@@ -3,10 +3,13 @@
  * revaluations, floats (History.events; the lineage timeline marks them on the currency's line).
  *
  * A first set of well-known events, each quoted from its Wikipedia article (tier B, as the
- * lineage's Wikipedia links are). The rest is research task R-100.
+ * lineage's Wikipedia links are). Research task R-100 added the IMF's par values of 1946–1972 and
+ * the suspensions of the gold standard in 1929–1934 (currency-events-official.ts), which correct
+ * some of these: there the official date, rate and tier win, and both quotes are checked.
  */
 import type { CurrencyEvent, Source } from '../../src/lib/domain/types.js';
 import { doc, DOCS, wiki, type Citation } from './cite.js';
+import { OFFICIAL_EVENTS } from './currency-events-official.js';
 
 const event = (e: Omit<CurrencyEvent, 'source' | 'citation' | 'url'>, cite: Citation) => ({
 	event: {
@@ -2062,25 +2065,104 @@ const EVENTS = [
 ];
 
 /** Oldest first. */
-export const CURRENCY_EVENTS: CurrencyEvent[] = EVENTS.map((e) => e.event).sort((a, b) =>
+const keyOf = (e: { currency: string; date: string; kind: string }) =>
+	`${e.currency} ${e.date} ${e.kind}`;
+
+/** The official sources, one entry for each publisher; an event's citation names the volume and page. */
+const OFFICIAL_SOURCES: Record<string, Source> = {
+	imf: {
+		id: 'event-imf',
+		name: 'International Monetary Fund, Annual Reports of the Executive Directors, 1947–1972, and press releases of September 1949',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/',
+		ref: {
+			type: 'report',
+			author: 'International Monetary Fund',
+			date: '1947',
+			title: 'Annual report of the Executive Directors',
+			detail: 'fiscal years 1947–1969 and 1972',
+			url: 'https://www.imf.org/external/pubs/ft/ar/archive/'
+		}
+	},
+	'fed-bms': {
+		id: 'event-fed-bms',
+		name: 'Board of Governors of the Federal Reserve System, Banking and Monetary Statistics, 1941–1970',
+		url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1941-1970-41',
+		ref: {
+			type: 'book',
+			author: 'Board of Governors of the Federal Reserve System',
+			date: '1976',
+			title: 'Banking and monetary statistics, 1941–1970',
+			url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1941-1970-41'
+		}
+	},
+	league: {
+		id: 'event-league',
+		name: 'League of Nations, Statistical Year-Book 1934/35',
+		url: 'https://deriv.nls.uk/dcn23/1912/5386/191253860.23.pdf',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1935',
+			title: 'Statistical year-book of the League of Nations 1934/35',
+			url: 'https://deriv.nls.uk/dcn23/1912/5386/191253860.23.pdf'
+		}
+	}
+};
+const officialSource = (cite: Citation) =>
+	cite.book?.startsWith('imf-')
+		? OFFICIAL_SOURCES.imf!
+		: cite.book?.startsWith('fed-bms')
+			? OFFICIAL_SOURCES['fed-bms']!
+			: OFFICIAL_SOURCES.league!;
+
+const replaced = new Map(OFFICIAL_EVENTS.flatMap((o) => (o.replaces ? [[o.replaces, o]] : [])));
+const MERGED = [
+	...EVENTS.filter(({ event: e }) => !replaced.has(keyOf(e))).map(({ event, cite }) => ({
+		event,
+		cites: [cite]
+	})),
+	...OFFICIAL_EVENTS.map((o) => {
+		const old = o.replaces ? EVENTS.find(({ event: e }) => keyOf(e) === o.replaces) : undefined;
+		if (o.replaces && !old) throw new Error(`R-100 ${o.record}: no event ${o.replaces} to replace`);
+		const cite = o.cites[0]!;
+		// The PHP 1962 Wikipedia event called it a devaluation; the IMF shows the par value kept.
+		const keep = old && o.record !== 'IMF62-PHP' ? [old.cite] : [];
+		const event = {
+			...(keep.length ? old?.event : {}),
+			...o.event,
+			source: officialSource(cite).id,
+			citation: cite.citation,
+			url: cite.url
+		} as CurrencyEvent;
+		if (!event.kind || !event.text) throw new Error(`R-100 ${o.record}: no kind or text`);
+		return { event, cites: [...o.cites, ...keep] };
+	})
+];
+
+export const CURRENCY_EVENTS: CurrencyEvent[] = MERGED.map((e) => e.event).sort((a, b) =>
 	a.date.localeCompare(b.date)
 );
 
 /** The documents cited, other than Wikipedia, each a source of its own (build-history.ts). */
 export const EVENT_SOURCES: Source[] = [
-	...new Set(EVENTS.flatMap(({ cite }) => (cite.doc ? [cite.doc] : [])))
-].map((d) => {
-	const src = DOCS[d]!;
-	return {
-		id: `event-${d}`,
-		name: src.citation,
-		url: src.url,
-		ref: { type: 'webpage', title: src.citation, url: src.url, retrieved: '2026-12-16' }
-	};
-});
+	...[...new Set(EVENTS.flatMap(({ cite }) => (cite.doc ? [cite.doc] : [])))].map((d) => {
+		const src = DOCS[d]!;
+		return {
+			id: `event-${d}`,
+			name: src.citation,
+			url: src.url,
+			ref: {
+				type: 'webpage' as const,
+				title: src.citation,
+				url: src.url,
+				retrieved: '2026-12-16'
+			}
+		};
+	}),
+	...Object.values(OFFICIAL_SOURCES)
+].filter((src) => CURRENCY_EVENTS.some((e) => e.source === src.id));
 
 /** The quotes behind them, for the citation check (citations.ts). */
-export const EVENT_CITES = EVENTS.map(({ event: e, cite }) => ({
-	label: `EVENTS ${e.currency} ${e.date} ${e.kind}`,
-	cite
-}));
+export const EVENT_CITES = MERGED.flatMap(({ event: e, cites }) =>
+	cites.map((cite) => ({ label: `EVENTS ${keyOf(e)}`, cite }))
+);

@@ -137,7 +137,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | open       |             |                                              |
-| [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | handed-off | Claude Code |                                              |
+| [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
 
 Next free ID: **R-101**.
 
@@ -1393,6 +1393,23 @@ sterling's, the franc's and the Deutsche Mark's.
   1941–1970_ and the League's 1934/35 year-book. Partial: the IMF's 1970 and 1971 reports, the interwar returns to
   gold and the post-1972 events remain.
   [Report](investigations/R-100-currency-events/REPORT.md) · [Handoff](investigations/R-100-currency-events/HANDOFF.md).
+- **Integrated 2026-12-16** (Claude Code): 249 of the 266 findings, as 254 events in
+  `scripts/data/currency-events-official.ts` (five more re-cite existing events to the IMF), 372 events in 156
+  currencies in all; 17 left out as the handoff advised. Counted from findings.json, the tiers are 206 A, 58 B and
+  2 C, not the 221 A and 43 B the handoff's summary gives. Dates are when a change took effect, where the source
+  says (the user's decision, 2026-12-16), so the Deutsche Mark's 1969 revaluation is 26 October. Status back to
+  `open` for what remains:
+  - The IMF's annual reports for 1970 and 1971 (too large for the fetch tool: download by hand): the par-value
+    changes between May 1969 and April 1971, among them the franc's of August 1969 (dated here from the Fed) and
+    the Deutsche Mark's float of May 1971.
+  - The returns to gold between the wars (the League's year-books before 1934/35) and the post-1972 events from
+    official sources (the IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_).
+  - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
+    source read here says currency by currency.
+  - **Disputed:** the Moroccan dirham. The IMF's report for 1960 (p. 124) says its par value was agreed on
+    16 October 1959 and calls it "a new currency unit, equal to 100 Moroccan francs"; Wikipedia, and so the
+    lineage link MAF → MAD, dates its introduction 16 October 1960. The event is not drawn until the link's date
+    is settled.
 
 ## Deep history (M5)
 

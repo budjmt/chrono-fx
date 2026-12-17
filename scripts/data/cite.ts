@@ -1687,6 +1687,185 @@ export const BOOKS = {
 		ocrPages: [37],
 		offset: 6
 	},
+	// R-100: the IMF's annual reports, for par values and their changes, 1946–1972 (tables read from
+	// the page images; the reports are © IMF, so the PDFs stay in .cache). Printed pages.
+	'imf-ar-1947': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended June 30, 1947',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1947.pdf',
+		file: '.cache/sources/ar1947.pdf',
+		offset: 9,
+		ocrPages: [74]
+	},
+	'imf-ar-1948': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1948',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1948.pdf',
+		file: '.cache/sources/ar1948.pdf',
+		offset: 13
+	},
+	'imf-ar-1949': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1949',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1949.pdf',
+		file: '.cache/sources/ar1949.pdf',
+		offset: 11
+	},
+	'imf-ar-1950': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1950',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1950.pdf',
+		file: '.cache/sources/ar1950.pdf',
+		offset: 13,
+		ocrPages: [88, 89]
+	},
+	'imf-ar-1951': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1951',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1951.pdf',
+		file: '.cache/sources/ar1951.pdf',
+		offset: 11
+	},
+	'imf-ar-1952': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1952',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1952.pdf',
+		file: '.cache/sources/ar1952.pdf',
+		offset: 11
+	},
+	'imf-ar-1953': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1953',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1953.pdf',
+		file: '.cache/sources/ar1953.pdf',
+		offset: 11
+	},
+	'imf-ar-1954': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1954',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1954.pdf',
+		file: '.cache/sources/ar1954.pdf',
+		offset: 11
+	},
+	'imf-ar-1955': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1955',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1955.pdf',
+		file: '.cache/sources/ar1955.pdf',
+		offset: 11
+	},
+	'imf-ar-1956': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1956',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1956.pdf',
+		file: '.cache/sources/ar1956.pdf',
+		offset: 13
+	},
+	'imf-ar-1957': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1957',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1957.pdf',
+		file: '.cache/sources/ar1957.pdf',
+		offset: 13
+	},
+	'imf-ar-1958': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1958',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1958.pdf',
+		file: '.cache/sources/ar1958.pdf',
+		offset: 11
+	},
+	'imf-ar-1959': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1959',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1959.pdf',
+		file: '.cache/sources/ar1959.pdf',
+		offset: 13
+	},
+	'imf-ar-1960': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1960',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1960.pdf',
+		file: '.cache/sources/ar1960.pdf',
+		offset: 13,
+		ocrPages: [124]
+	},
+	'imf-ar-1961': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1961',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1961.pdf',
+		file: '.cache/sources/ar1961.pdf',
+		offset: 13
+	},
+	'imf-ar-1962': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1962',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1962.pdf',
+		file: '.cache/sources/ar1962.pdf',
+		offset: 15,
+		ocrPages: [55, 56]
+	},
+	'imf-ar-1963': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1963',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1963.pdf',
+		file: '.cache/sources/ar1963.pdf',
+		offset: 19
+	},
+	'imf-ar-1964': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1964',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1964.pdf',
+		file: '.cache/sources/ar1964.pdf',
+		offset: 15
+	},
+	'imf-ar-1966': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1966',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1966.pdf',
+		file: '.cache/sources/ar1966.pdf',
+		offset: 15
+	},
+	'imf-ar-1967': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1967',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1967.pdf',
+		file: '.cache/sources/ar1967.pdf',
+		offset: 17,
+		ocrPages: [130]
+	},
+	'imf-ar-1968': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1968',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1968.pdf',
+		file: '.cache/sources/ar1968.pdf',
+		offset: 15,
+		ocrPages: [96]
+	},
+	'imf-ar-1969': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1969',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1969.pdf',
+		file: '.cache/sources/ar1969.pdf',
+		offset: 17
+	},
+	'imf-ar-1972': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1972',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1972.pdf',
+		file: '.cache/sources/ar1972.pdf',
+		offset: 13,
+		ocrPages: [38, 62, 63, 64]
+	},
+	// R-100: the IMF's press releases Nos. 91–106 of September 18–23, 1949 (the devaluations after
+	// sterling's), in the William McChesney Martin Jr. papers on FRASER. Unnumbered: PDF pages.
+	'imf-pr-1949-09': {
+		citation:
+			'International Monetary Fund, Press Releases Nos. 91–106, September 18–23, 1949 (William McChesney Martin Jr. papers, FRASER)',
+		url: 'https://fraser.stlouisfed.org/docs/historical/martin/18_01_19490918.pdf',
+		file: '.cache/sources/fraser-martin-1949-09-18.pdf',
+		ocrPages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+	},
 	'imf-ar-1965': {
 		citation:
 			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1965',

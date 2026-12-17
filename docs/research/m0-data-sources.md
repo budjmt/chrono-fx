@@ -1968,6 +1968,26 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   are now a 240th of what they were; the pfennig starts about 1160, when Frankfurt became a royal mint (Schneider,
   p. 103). Report: investigations/R-091-currency-start-years.
 
+- **Currency events from official sources (2026-12-16, R-100):** 254 pegs, devaluations, revaluations, floats and
+  suspensions of the gold standard, from the IMF's annual reports for 1947–1969 and 1972 (par-value schedules and
+  their changes, tier A; © IMF, read from copies in `.cache/`) and its press releases of September 1949 (on FRASER,
+  read by OCR), the Fed's _Banking and Monetary Statistics 1941–1970_ (footnotes to the rate tables, B) and the
+  League of Nations' _Statistical Year-Book 1934/35_ (pp. 219–220, the depreciation table, B)
+  (`currency-events-official.ts`). 29 of them correct or re-cite a Wikipedia event, which keeps its quote as
+  support: the day for Canada 1949, 1950, 1962 and 1970, Norway, the Netherlands and Belgium 1949, France 1949,
+  1958 and 1969, Spain 1959 and 1967, Finland and New Zealand 1967, Japan 1931 and 1971, Norway and El Salvador 1931,
+  Belgium 1935 and Ecuador 1932; the Deutsche Mark's revaluations dated when they took effect (6 March 1961,
+  26 October 1969, 21 December 1971, not the bpb's dates of decision); Tunisia 1964 at 0.525 to the dollar; the
+  Philippine peso's 1962 change a float, not a devaluation (its par value of 2 held until November 1965). New:
+  the first par values of December 1946 and later ones, even where they made a rate official without changing it,
+  and sterling's float of 23 June 1972. Dates are when a change took effect, where the source gives it; otherwise
+  the date announced (the September 1949 press releases). Rates set per SDR in December 1971 are turned into
+  dollar rates by the dollar's 1.08571 per SDR in the same table (derived). Every quote is checked against the
+  PDF's text (`pnpm data:citations`); the IMF's 1949 press releases and some table pages of the reports needed
+  OCR, so table rows are quoted cell by cell. Not added (17, listed in the handoff): duplicates, Jordan in 1949
+  (it used the Palestine pound) and two rates the IMF itself qualifies (tier C). Report:
+  investigations/R-100-currency-events.
+
 ## Gaps to plan around (M2)
 
 1. **Dissolved states before ~1992:** SUR, YUM, CSK, DDM have no WB or BIS FX/CPI. Official Soviet/GDR rates are administrative and not market rates. Options: hand-curate the official rates (tier C), or treat these as unavailable with a clear message. _Proposed: curate SUR, YUM, CSK and DDM official rates as tier C; no CPI, so the inflation steps go through the successor where the user pins a later year._

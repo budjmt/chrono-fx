@@ -18,6 +18,39 @@ describe('currency events (R-100)', () => {
 		expect(find('USD', '1971-08-15')).toMatchObject({ kind: 'inconvertible' });
 	});
 
+	it('takes the IMF’s par values and their changes, at the date they took effect', () => {
+		expect(find('GBP', '1972-06-23')).toMatchObject({
+			kind: 'float',
+			tier: 'A',
+			source: 'event-imf'
+		});
+		expect(find('CAD', '1949-09-19')).toMatchObject({ rate: 1.1, against: 'USD', tier: 'A' });
+		// November 1967: sterling and the currencies that followed it.
+		for (const [c, d] of [
+			['GBP', '1967-11-18'],
+			['IEP', '1967-11-18'],
+			['NZD', '1967-11-20'],
+			['ESP', '1967-11-20'],
+			['DKK', '1967-11-21']
+		])
+			expect(find(c!, d!), `${c} ${d}`).toMatchObject({ kind: 'devaluation', tier: 'A' });
+		expect(find('NZD', '1967-11-21')).toBeUndefined();
+		expect(find('X-FRR', '1948-01-26')).toMatchObject({ rate: 214.392, against: 'USD' });
+		expect(find('JPY', '1971-12-20')!.rate).toBeCloseTo(308, 0);
+		// The Deutsche Mark's revaluations by when they took effect (the bpb's dates were the decisions).
+		expect(find('DEM', '1969-10-26')).toMatchObject({
+			rate: 3.66,
+			tier: 'B',
+			source: 'event-fed-bms'
+		});
+		expect(find('DEM', '1969-10-24')).toBeUndefined();
+		expect(find('DEM', '1971-12-21')).toMatchObject({ rate: 3.2225, tier: 'A' });
+		// The peso's par value of 2 held until 1965; 1962 freed the market rate.
+		expect(find('PHP', '1962')).toMatchObject({ kind: 'float' });
+		expect(find('PHP', '1962')!.rate).toBeUndefined();
+		expect(find('PHP', '1965-11-08')).toMatchObject({ kind: 'devaluation', rate: 3.9, tier: 'A' });
+	});
+
 	it('are in date order, each once, each quoted from a source', () => {
 		const dates = CURRENCY_EVENTS.map((e) => e.date);
 		expect(dates).toEqual([...dates].sort());
