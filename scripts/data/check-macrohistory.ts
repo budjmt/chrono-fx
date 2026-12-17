@@ -44,14 +44,7 @@ const ECONOMIES: Record<string, string> = {
 	USA: 'US'
 };
 /** Drifts over the limit that are known, with the task that deals with them. */
-const ACCEPTED: Record<string, { span: [number, number]; reason: string }[]> = {
-	ES: [
-		{
-			span: [1870, 1950],
-			reason: 'Clio Infra and Macrohistory follow different Spanish series; R-103'
-		}
-	]
-};
+const ACCEPTED: Record<string, { span: [number, number]; reason: string }[]> = {};
 
 const history = JSON.parse(
 	readFileSync(resolve(import.meta.dirname, '../../static/data/core/history.json'), 'utf8')

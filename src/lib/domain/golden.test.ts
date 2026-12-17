@@ -1407,6 +1407,14 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(v(1913) / v(1870), 99.9 / 100.31, 1e-5);
 	});
 
+	it('takes Spain’s prices for 1830–1953 from Maluquer de Motes (R-103)', () => {
+		// Cuadro A1.4 on 1913 = 100: 85.55 in 1870; 1950 from Cuadro A1.7 (2,212 on 1935 = 416).
+		const es = history.cpi.ES!;
+		const v = (y: number) => es.values[y - es.start]!;
+		near(v(1870) / v(1913), 0.8555, 1e-5);
+		near(v(1950) / v(1913), (2212 * 175.43) / 416 / 100, 1e-5);
+	});
+
 	it('gives the peso its own prices in 1943–1944, not the military notes’ (R-101)', () => {
 		// Manila's index over the Ballantyne scale, month by month: 1943's mean is 261.5 on 1941.
 		const ph = history.cpi.PH!;

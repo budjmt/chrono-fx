@@ -187,6 +187,7 @@ import { DAILY_RATES } from './sources/daily.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
+import { ES_PRICES } from './sources/spain-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
 import { CPI_BREAKS, CPI_JOINS, EXPAT, YEARBOOK_CPI } from './sources/un-yearbooks.js';
 import { imfPars } from './sources/imf-par.js';
@@ -2528,6 +2529,23 @@ async function main() {
 			for (const y of [...base.keys()]) if (y < 1914) base.delete(y);
 			for (const { year, index, tier, note } of CH_PRICES_BEFORE_1914)
 				base.set(year, { value: (y1914 * index) / 100, source: 'bfs-hsso', tier, note });
+		}
+		// Spain 1830–1953 (R-103): Maluquer de Motes's index, joined at 1954, in place of Clio's
+		// rates; the years before 1830 keep Clio's rates, rescaled to the new 1830.
+		if (e === 'ES') {
+			const y1954 = base.get(1954)!.value;
+			const m1954 = ES_PRICES.find((p) => p.year === 1954)!.index;
+			const old1830 = base.get(1830)!.value;
+			for (const { year, index, tier, note } of ES_PRICES)
+				if (year < 1954)
+					base.set(year, {
+						value: (y1954 * index) / m1954,
+						source: 'maluquer-2013',
+						tier,
+						note
+					});
+			const k = base.get(1830)!.value / old1830;
+			for (const [y, p] of base) if (y < 1830) base.set(y, { ...p, value: p.value * k });
 		}
 		// The Philippines 1943–1944 (R-101): Manila's prices in pesos, not Clio's mix of the
 		// military notes' prices and the peso's.

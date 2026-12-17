@@ -1623,6 +1623,13 @@ export const BOOKS = {
 	// R-095: Beijing's and Shanghai's wholesale prices, 1941–1945. Open access (CC BY 4.0).
 	// R-095: Huff's history of the Japanese occupation of South-East Asia; under copyright, figures
 	// and short quotes. Read from a copy in the user's cache. Printed pages.
+	'maluquer-2013': {
+		citation:
+			'Maluquer de Motes, J. (2013). La inflación en España. Un índice de precios de consumo, 1830-2012. Estudios de Historia Económica 64. Madrid: Banco de España',
+		url: 'https://www.bde.es/wbe/en/publicaciones/analisis-economico-investigacion/historia-economica/inflacion-espana--indice-precios-consumo--18302012.html',
+		file: '.cache/books/maluquer-2013.pdf',
+		offset: 1
+	},
 	'huff-2020': {
 		citation:
 			'Huff, G. (2020). World War II and Southeast Asia: Economy and Society under Japanese Occupation. Cambridge: Cambridge University Press',

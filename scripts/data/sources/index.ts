@@ -1130,6 +1130,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/japaneseoccupati0000krat'
 		}
 	},
+	'maluquer-2013': {
+		id: 'maluquer-2013',
+		name: 'Maluquer de Motes, a consumer price index for Spain, 1830–2012 (Banco de España, 2013)',
+		url: 'https://www.bde.es/wbe/en/publicaciones/analisis-economico-investigacion/historia-economica/inflacion-espana--indice-precios-consumo--18302012.html',
+		license:
+			'Reproduction allowed for teaching or non-profit purposes with the source cited (“Se permite la reproducción para fines docentes o sin ánimo de lucro, siempre que se cite la fuente”, p. 2); accepted by the user, 2026-12-17',
+		ref: {
+			type: 'book',
+			author: 'Maluquer de Motes, J.',
+			date: '2013',
+			title: 'La inflación en España. Un índice de precios de consumo, 1830-2012',
+			detail: 'Estudios de Historia Económica 64, Cuadros A1.4 (pp. 98–99) and A1.7 (p. 104)',
+			container: 'Banco de España',
+			url: 'https://www.bde.es/wbe/en/publicaciones/analisis-economico-investigacion/historia-economica/inflacion-espana--indice-precios-consumo--18302012.html'
+		}
+	},
 	'bfs-hsso': {
 		id: 'bfs-hsso',
 		name: 'Federal Statistical Office, Historical Statistics of Switzerland: wholesale and consumer price indices, 1804–2003',

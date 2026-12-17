@@ -2044,6 +2044,20 @@ decision).
   `ACCEPTED` explains it (Spain, 1870–1950: R-103). The database is downloaded to `.cache/sources/`, never
   committed or shipped, as its licence requires (see the licence section above).
 
+### Spain's prices, 1830–1953, from Maluquer de Motes (2026-12-17, R-103)
+
+`cpi.ES` for 1830–1953 is Maluquer de Motes's index, _La inflación en España. Un índice de precios de consumo,
+1830-2012_ (Banco de España, Estudios de Historia Económica 64, 2013): Cuadro A1.4 (pp. 98–99, base 1913, two
+decimals) for 1830–1935, and Cuadro A1.7 (p. 104, whole numbers; from 1936 the INE's urban index) for 1936–1953,
+joined to A1.4 at 1935 and to the app's later series at 1954 (B). The two tables agree within 0.6% in the 92 years
+compared; over 1954–1960 the index and the app's series rise 1.502- and 1.499-fold. Before 1830 Clio Infra's rates
+continue, rescaled to the new 1830. In place of Clio's rates, which are nearly flat over 1870–1913 where this index
+and the Macrohistory database's both rise; a peseta of 1870 is now worth about 38% more in today's money, one of
+1913 about 14% more. The Bank's terms ("Se permite la reproducción para fines docentes o sin ánimo de lucro,
+siempre que se cite la fuente", p. 2) were accepted by the user on 2026-12-17. Read from a copy of the Bank's PDF in
+the user's cache; the Bank's repository refuses scripted requests. `scripts/data/sources/spain-prices.ts`. Spain's
+exception in `pnpm data:macrohistory` is gone.
+
 ### United States prices, 1700–1773, from McCusker (2026-12-16, R-093)
 
 US prices (`cpi.US`) started in 1720 with Clio Infra. Now they start in 1700, and 1700–1773 come from McCusker,

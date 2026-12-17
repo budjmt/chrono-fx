@@ -1487,6 +1487,12 @@ export const CONTEXT: Record<
 		context:
 			'The Japanese occupation dollar of Malaya and Singapore, 1942–1945: the legal sliding scale of its value in Malayan dollars, set in 1948–1949 for settling debts, through the Malayan dollar’s par in sterling; and Singapore’s cost of living by month, December 1941 = 100, in occupation dollars.'
 	},
+	'maluquer-2013': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Spain’s consumer prices from 1830 to 1953, from Maluquer de Motes’s index for the Bank of Spain (2013): a new index for 1830–1936, built from prices paid in Spanish towns, and the INE’s urban index from 1936, joined at 1954 to the later series.'
+	},
 	'bfs-hsso': {
 		group: 'prices',
 		tier: 'B',
