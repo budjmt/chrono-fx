@@ -2514,8 +2514,10 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
     (archive.org `angolanatureza`), writes only as a unit on table rows ("milhões de Kz"); X-AFR `Rs.`, in a
     British report of 1922 ("Rs. 100 Kabuli = Rs. 32 Indian") reprinted in _Foreign Office: Confidential Print
     Afghanistan 1922–1957_ (archive.org `afghanistan-from-the-foreign-office-files`), page not yet found; X-KHL
-    `Rls`, in English-language IMF and ECAFE reports (1956, 1966), not Cambodian writing.
-  - **Not to be confused:** "L. S." in French mandate documents for Syria is _locus sigilli_, not the pound.
+    `Rls`, in English-language IMF and ECAFE reports (1956, 1966), not Cambodian writing; French writing of
+    Cambodia (1969) and Laos (1962, 1969) has "riels" and "kip" as words, not signs.
+  - **Not to be confused:** "(L. S.)" beside signatures in French mandate documents for Syria is _locus
+    sigilli_; beside an amount, the same documents mean the pound.
     The Internet Archive's full-text search drops `$` from queries; the dollar signs were found by searching the
     texts of period publications directly.
   - **Settled:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but writing of the time has
