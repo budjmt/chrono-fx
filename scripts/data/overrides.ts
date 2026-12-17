@@ -8716,6 +8716,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Giá : 10,00đ'
 		)
 	},
+	// After the amount: “100 k.”, where Laos's kip goes before.
+	'X-LRK': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Journal officiel de la République française, 6 August 1958, p. 7391, order on school fees in the French schools of Laos',
+			'https://archive.org/details/sim_journal-officiel-de-la-republique-francaise_1958-08-06_183/page/n2',
+			'a) Education physique: cent kips (100 k.).'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9615,6 +9625,14 @@ export const CITED_SYMBOLS: Record<
 			'atingiram 608,731 e 865 milhões de Kz em 1984/85, num total de 2200 milhões de Kz'
 		),
 		note: 'A Lisbon daily on Angola’s economy; L. L. Fituni’s Angola – Natureza, População, Economia (1986), pp. 258–259, heads its table rows “milhões de Kz”.'
+	},
+	'X-LRK': {
+		symbol: 'k.',
+		cite: read(
+			'Journal officiel de la République française, 6 August 1958, p. 7391, order on school fees in the French schools of Laos',
+			'https://archive.org/details/sim_journal-officiel-de-la-republique-francaise_1958-08-06_183/page/n2',
+			'a) Education physique: cent kips (100 k.).'
+		)
 	},
 	'X-LTS': {
 		symbol: 'Lt',
