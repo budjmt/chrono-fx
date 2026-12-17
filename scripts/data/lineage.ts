@@ -2352,6 +2352,11 @@ export const LINEAGE: LineageLink[] = [
 		...OFFICIAL('X-PRP → USD', doc('usc-48-755', 'at rate of 60 cents per peso')),
 		note: 'The Act of 12 April 1900 (31 Stat. 80, § 11) redeemed the Puerto Rican peso “at rate of 60 cents per peso” and made United States coins the sole legal tender.'
 	}),
+	link('X-GHA', 'GBP', '1889-04-12', 40 / 9, 'B', {
+		...OFFICIAL('X-GHA → GBP', book('chalmers-1893', 215, 'to demonetise gold dust and nuggets')),
+		informational: true,
+		note: 'Ordinance No. 9 of 12 April 1889 demonetised gold dust and nuggets, leaving British coin. The ratio is the ackie’s legal rating of 1880, 4s 6d (£3 12s the ounce of 16 ackies). Each converts by its own value, not through this link.'
+	}),
 	link('X-PHF', 'PHP', '1903', 1.2535, 'D', {
 		...WIKI('Philippine peso', '2026-12-16'),
 		informational: true,

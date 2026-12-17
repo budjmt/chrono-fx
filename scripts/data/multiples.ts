@@ -1414,6 +1414,34 @@ export const MULTIPLES: Partial<Record<CurrencyId, CuratedMultiple[]>> = {
 			)
 		}
 	],
+	// The Gold Coast's weights of gold dust, in ackies (R-097), from Chalmers (1893), p. 212.
+	'X-GHA': [
+		{
+			name: 'ounce',
+			plural: 'ounces',
+			values: always(16, 'B', 'sixteen ackies', book('chalmers-1893', 212, 'into sixteen "ackies"'))
+		},
+		{
+			name: 'benda',
+			plural: 'bendas',
+			values: always(
+				32,
+				'C',
+				'two ounces',
+				book('chalmers-1893', 212, 'Other weights were the " benda " (two ounces)')
+			)
+		},
+		{
+			name: 'periquin',
+			plural: 'periquins',
+			values: always(
+				40,
+				'C',
+				'two and a half ounces, or £9',
+				book('chalmers-1893', 212, 'the * periquin " (two and a-half ounces, or 9 /.)')
+			)
+		}
+	],
 	// Bengal's counting units for cowries, from Elliot's glossary (R-089).
 	'X-INW': [
 		{

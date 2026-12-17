@@ -1235,6 +1235,24 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-XWD', date: '1949', ratio: 1, article: 'British West Indies dollar' }]
 	},
 	{
+		id: 'X-GHA',
+		name: 'Gold Coast ackie (gold dust)',
+		aliases: ['ackie', 'akey', 'taku', 'benda', 'periquin', 'gold dust', 'Gold Coast', 'Ashanti'],
+		issuers: ['GH'],
+		region: 'africa',
+		years: [1817, 1889],
+		economy: 'GH',
+		cite: book('chalmers-1893', 212, [
+			'its customary use as money by weight',
+			'The general rate at which rock gold and gold dust passed current was 3 /. 12 s. per ounce'
+		]),
+		units: {
+			units: [u(6, 'taku')],
+			quote: 'each ackie into six " takus " (9 d. each)',
+			cite: book('chalmers-1893', 212, 'each ackie into six " takus " (9 d. each)')
+		}
+	},
+	{
 		id: 'X-PHF',
 		name: 'Spanish-Filipino peso',
 		aliases: ['peso fuerte', 'peso', 'céntimo', 'cuarto', 'Philippines', 'Manila'],

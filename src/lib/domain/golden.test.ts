@@ -192,6 +192,12 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Gold Coast ackie of gold dust at 4s 6d (Chalmers)', () => {
+		near(amount(run(1, 'GBP', 1885, 'X-GHA', 1885)), 40 / 9, 1e-3);
+		expect(run(1, 'GBP', 1885, 'X-GHA', 1885)).toMatchObject({ tier: 'B' });
+		near(amount(run(1, 'GBP', 1850, 'X-GHA', 1850)), 40 / 9, 1e-3);
+	});
+
 	it('the Spanish-Filipino peso by its silver, 1900', () => {
 		near(amount(run(1, 'X-PHF', 1900, 'XAG', 1900, 'cti')) * 31.1034768, 27.07 * 0.903, 1e-3);
 	});

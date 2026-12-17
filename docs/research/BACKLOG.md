@@ -1439,8 +1439,12 @@ the cut dollar's last rate in 1858 was 4.85 francs; no series, so not added.
 The Spanish-Filipino peso (`X-PHF`, 1857–1903; 100 céntimos, 160 cuartos), from English Wikipedia: the Mexican peso's
 24.44 g of silver (derived) for 1857–1876, under the bimetallic standard (or 1/16 of the gold onza), and 1898–1903, C; the "fictitious gold
 standard" of 1877–1897 has no stated value. Its display link to the Philippine peso of 1903 replaces the Mexican peso's.
-The Gold Coast's gold dust passed at £3 12s the ounce of 16 ackies, each of 6 takus (Chalmers p. 212, to its
-demonetisation in 1889): a weight of gold rated in sterling, not a currency, so not added.
+The Gold Coast ackie of gold dust (`X-GHA`, 1817–1889; 6 takus; the ounce of 16 ackies, benda of 2 ounces and periquin
+of 2½ as multiples), added at the user's request (2026-12-17) from Chalmers ch. XVII: 1/16 of an ounce of gold dust,
+which "passed current" at £3 12s (4s 6d the ackie), C, 1821–1879; legal tender at that rate under the Ordinance No. 2 of
+1880 (read from the page image), B, to its demonetisation on 12 April 1889 (display link to sterling). Before 1821, when
+Chalmers says the coast's currency cannot be traced, Bowditch's £4 the ounce (Mission to Ashanti, 1819, as Chalmers
+quotes it), D.
 Predecessors still missing after the 2026-12-17 check, each with what its cached English article gives: the Netherlands
 Indies guilder (1817; the British Java rupee was worth 30 stuivers, and the Indies government issued credit paper in
 guilders from 1815, but no rate between them is stated); the New Hebrides franc (1941; "Until World War II, the New

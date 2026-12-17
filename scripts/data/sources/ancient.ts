@@ -9150,6 +9150,55 @@ const GUIANA_GUILDER: AncientAnchor[] = [
 		CHALMERS(134, 'or FL 2,176,129 at the current rate of exchange')
 	)
 ];
+/**
+ * The Gold Coast's ackie of gold dust (R-097, 2026-12-17), in ackies to the pound sterling: 1/16 of an ounce of
+ * gold dust, which passed at £3 12s (4s 6d the ackie), legal tender at that rate from 1880 to 1889. Bowditch's
+ * earlier £4 the ounce (5s the ackie) is the only figure before 1821.
+ */
+const ACKIE = (
+	y0: Year,
+	y1: Year,
+	value: number,
+	tier: Tier,
+	how: string,
+	cite: Citation
+): AncientAnchor => ({
+	year: (y0 + y1) / 2,
+	span: (y1 - y0) / 2,
+	value,
+	tier,
+	source: 'chalmers-1893',
+	note: `${y0 === y1 ? y0 : `${y0}–${y1}`}: ${how}, ${Math.round(value * 1000) / 1000} ackies to the pound sterling. ${citeText(cite)}`
+});
+const GOLD_COAST_ACKIE: AncientAnchor[] = [
+	ACKIE(
+		1817,
+		1820,
+		4,
+		'D',
+		'gold at £4 the ounce, 5s the ackie, in the glossary of Bowditch’s Mission to Ashanti (1819), as Chalmers gives it',
+		CHALMERS(212, ['make the price of gold 41. per ounce (i.e., 5s. per "ackie"'])
+	),
+	ACKIE(
+		1821,
+		1879,
+		40 / 9,
+		'C',
+		'gold dust at its customary £3 12s the ounce, 4s 6d the ackie',
+		CHALMERS(212, [
+			'The general rate at which rock gold and gold dust passed current was 3 /. 12 s. per ounce',
+			'sixteen "ackies" (4 s. 6d. each)'
+		])
+	),
+	ACKIE(
+		1880,
+		1888,
+		40 / 9,
+		'B',
+		'gold dust legal tender at £3 12s the ounce under the Demonetisation Ordinance, No. 2 of 1880, until its demonetisation on 12 April 1889',
+		CHALMERS(214, ['Gold dust and nuggets, at per oz.', 'No. 2 of 1880'])
+	)
+];
 const CAPE_ISSUE = CHALMERS(230, [
 	'It was in 1782, during the war, that Governor Joachim Van Plettenberg issued the first',
 	'a money of account, equal to 8 skillings or 48 stivers'
@@ -12089,6 +12138,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-VIR', hub: 'GBP', reach: 0, anchors: [] },
 	{ id: 'X-ZAR', hub: 'GBP', reach: 0, anchors: CAPE_RIXDOLLAR },
 	{ id: 'X-INH', hub: 'XAU', reach: 0, anchors: anchorsOf(STAR_PAGODA) },
+	{ id: 'X-GHA', hub: 'GBP', reach: 0, anchors: GOLD_COAST_ACKIE },
 	{ id: 'X-PHF', hub: 'XAG', reach: 0, anchors: anchorsOf(SPANISH_FILIPINO_SILVER) },
 	{ id: 'X-GYG', hub: 'GBP', reach: 0, anchors: GUIANA_GUILDER },
 	{ id: 'X-LKR', hub: 'GBP', reach: 0, anchors: CEYLON_RIXDOLLAR },
