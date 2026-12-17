@@ -395,7 +395,11 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-PLO': 'złp.',
 			'X-PLL': 'zł',
 			'X-PLG': 'zł',
-			'X-HUK': 'K'
+			'X-HUK': 'K',
+			'X-YUF': 'din.',
+			YUD: 'din.',
+			ISJ: 'kr.',
+			'X-EER': 'kr.'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });

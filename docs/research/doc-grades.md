@@ -195,7 +195,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-EAF    | East African florin                       | B (8)  | A (9)  |                           | a symbol                                                                                 |
 | X-EAS    | East African shilling                     | A (9)  | A (9)  |                           | 600+ characters of text                                                                  |
 | X-ECP    | Ecuadorian peso                           | B (7)  | A (9)  |                           | a symbol                                                                                 |
-| X-EER    | Estonian kroon (1928–1940)                | A (9)  | A (9)  |                           | a symbol                                                                                 |
 | X-EGA    | Mamluk ashrafi                            | C (5)  | A (9)  |                           | a symbol                                                                                 |
 | X-EGQ    | Egyptian piastre (1834–1885)              | A (9)  | A (9)  |                           | a symbol                                                                                 |
 | X-ESE    | Spanish escudo (1864–1868)                | C (6)  | A (9)  |                           | a symbol                                                                                 |
@@ -311,14 +310,12 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-XVL    | Venetian lira                             | B (8)  | A (9)  |                           | a symbol                                                                                 |
 | X-XWD    | British West Indies dollar                | A (9)  | A (9)  |                           | 600+ characters of text                                                                  |
 | X-XWP    | British West African pound                | A (9)  | A (9)  |                           | 600+ characters of text                                                                  |
-| X-YUF    | Yugoslavian Federation Dinar              | C (5)  | A (9)  |                           | a symbol                                                                                 |
 | X-YUG    | Yugoslavian 1994 Dinar                    | C (5)  | A (9)  |                           | a symbol                                                                                 |
 | X-YUO    | Yugoslavian 1993 Dinar                    | C (5)  | A (9)  |                           | a symbol                                                                                 |
 | X-ZMP    | Zambian pound                             | B (8)  | A (9)  |                           | 600+ characters of text                                                                  |
 | XPF      | CFP Franc                                 | A (9)  | A (9)  |                           | its years in the text                                                                    |
 | YDD      | Yemeni Dinar                              | A (9)  | A (9)  |                           | 600+ characters of text                                                                  |
 | YER      | Yemeni Rial                               | A (9)  | A (9)  |                           | its years in the text                                                                    |
-| YUD      | Yugoslavian Hard Dinar (1966–1990)        | C (5)  | A (9)  |                           | a symbol                                                                                 |
 | YUM      | Yugoslavian New Dinar (1994–2002)         | C (5)  | A (9)  |                           | a symbol                                                                                 |
 | YUN      | Yugoslavian Convertible Dinar (1990–1992) | C (5)  | A (9)  |                           | a symbol                                                                                 |
 | YUR      | Yugoslavian Reformed Dinar (1992–1993)    | C (5)  | A (9)  |                           | a symbol                                                                                 |
@@ -469,6 +466,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-DZF    | Algerian new franc (1960–1964)            | C (6)  | A (10) |                           |                                                                                          |
 | X-DZR    | Algerian franc (1848–1959)                | B (8)  | A (10) |                           |                                                                                          |
 | X-EEM    | Estonian mark                             | A (10) | A (10) |                           |                                                                                          |
+| X-EER    | Estonian kroon (1928–1940)                | A (10) | A (10) |                           |                                                                                          |
 | X-GBP-AU | British pound in Australia (to 1910)      | B (7)  | A (10) |                           |                                                                                          |
 | X-GBP-NZ | British pound in New Zealand (1840–1933)  | B (7)  | A (10) |                           |                                                                                          |
 | X-GBP-ZA | British pound in South Africa (1825–1910) | B (8)  | A (10) |                           |                                                                                          |
@@ -496,6 +494,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-XMB    | Malaya and British Borneo dollar          | A (10) | A (10) |                           |                                                                                          |
 | X-XSD    | Spanish dollar (piece of eight)           | A (10) | A (10) |                           |                                                                                          |
 | X-YUA    | Yugoslav dinar (1920–1941)                | A (9)  | A (10) |                           |                                                                                          |
+| X-YUF    | Yugoslavian Federation Dinar              | C (6)  | A (10) |                           |                                                                                          |
 | X-ZAP    | South African pound                       | A (10) | A (10) |                           |                                                                                          |
 | X-ZWF    | Zimbabwean Dollar (1980–2009)             | A (10) | A (10) |                           |                                                                                          |
 | XAF      | Central African CFA Franc                 | A (10) | A (10) |                           |                                                                                          |
@@ -503,6 +502,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | XCG      | Caribbean guilder                         | A (10) | A (10) |                           |                                                                                          |
 | XEU      | European Currency Unit                    | A (10) | A (10) |                           |                                                                                          |
 | XOF      | West African CFA Franc                    | A (10) | A (10) |                           |                                                                                          |
+| YUD      | Yugoslavian Hard Dinar (1966–1990)        | C (6)  | A (10) |                           |                                                                                          |
 | ZMW      | Zambian Kwacha                            | B (8)  | A (10) |                           |                                                                                          |
 | ZRN      | Zairean New Zaire (1993–1998)             | B (7)  | A (10) |                           |                                                                                          |
 | ZRZ      | Zairean Zaire (1971–1993)                 | B (7)  | A (10) |                           |                                                                                          |

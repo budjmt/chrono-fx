@@ -9178,6 +9178,39 @@ export const CITED_SYMBOLS: Record<
 			'E tekintetben az ár 60 és 90 K közt ingadozik.'
 		)
 	},
+	'X-YUF': {
+		symbol: 'din.',
+		cite: read(
+			'Statistički godišnjak FNRJ 1955, p. 466',
+			'https://archive.org/details/statisticki-godisnjak-srbije-i-crne-gore_1955_2/page/n469',
+			'U pretplati 10 brojeva 600 din. Cena po jednom broju 70 din.'
+		)
+	},
+	YUD: {
+		symbol: 'din.',
+		cite: read(
+			'MZ Doboj I i II, Mi gradu grad nama: mjesni samodoprinos (Doboj, 1978), p. 48',
+			'https://archive.org/details/mjesna-zajednica-doboj-mi-gradu-grad-nama-mjesni-samodoprinos-doboj-1978./page/n43',
+			'Izgradnja gradskog groblja 10.000.000 din.'
+		)
+	},
+	ISJ: {
+		symbol: 'kr.',
+		cite: read(
+			'Ísland: stutt lýsing á landi og þjóð (Reykjavík, 1922), p. 32',
+			'https://archive.org/details/islandstuttlysin00opa/page/n33',
+			'Tekjur ríkisins voru 1920: 16 milj. 640 þús. kr., en útgjöld 16 milj. 112 þús. kr.'
+		)
+	},
+	'X-EER': {
+		symbol: 'kr.',
+		cite: read(
+			'Õpetatud Eesti Selts 1838–1938 (1938), p. 56',
+			'https://archive.org/details/pbc.gda.pl.Opetatud_eesti_selts_1838_1938/page/n60',
+			'liikmemaksusid 2 kr. 50 senti ja protsente 0,42 senti — kokku 3 kr. 3,56 senti'
+		),
+		note: 'The society’s history restates its accounts of 1919 in kroons; the same page writes those of 1933 in full, “13.135.84 krooni”.'
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(
