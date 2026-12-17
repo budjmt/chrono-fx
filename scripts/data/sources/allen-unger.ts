@@ -663,6 +663,38 @@ const EARLY_RATINGS: Record<
 			source: 'leaming-spicer-1881'
 		}
 	],
+	'X-GAC': [
+		{
+			years: [1735, 1740],
+			shillings: 0,
+			grams: STERLING_G,
+			tier: 'C',
+			how: 'Georgia’s money was in effect sterling: the Trustees’ sola bills of 1735 were worth their face in pounds sterling in England, and par was £100 Georgia for £100 sterling; the bill rate ran from £107 to £95 and back between 1735 and 1740 (read in a borrowed copy)',
+			cite: citeText(
+				read(
+					'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, pp. 227–228',
+					'https://archive.org/details/moneyexchangeine0000mccu',
+					'Par was even at £100 Georgia money for £100 sterling.'
+				)
+			),
+			source: 'mccusker-1978'
+		},
+		{
+			years: [1741, 1764],
+			shillings: 0,
+			grams: STERLING_G,
+			tier: 'D',
+			how: 'the sola bills, and from 1755 the royal colony’s paper, were kept at a par equal to sterling; McCusker finds the evidence on their market value very poor (the sola bills at a premium in the 1740s and early 1750s, the paper perhaps somewhat depreciated). After 1764 the piece of eight rose to 5s, putting par at £111.11',
+			cite: citeText(
+				read(
+					'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, pp. 227–228',
+					'https://archive.org/details/moneyexchangeine0000mccu',
+					'Par was even at £100 Georgia money for £100 sterling.'
+				)
+			),
+			source: 'mccusker-1978'
+		}
+	],
 	'X-MDC': [
 		{
 			years: [1659, 1701],

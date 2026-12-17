@@ -2245,7 +2245,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   The baht in 1902 at 21.75 to the pound (C); 1903–1907 have no figures. Still empty, checked 2026-12-17: the Tunisian rial
   1847–1854, the Serbian dinar 1868–1872 (bronze only before the franc par of 1873), the Honduran peso 1862–1894 (copper
   and cupro-nickel, no weights), the Uruguayan peso 1862–1870 (the law of 1862 has no content in the sources read), the
-  Paraguayan peso 1856–1922 (paper), and Georgia 1735–1764 (needs McCusker's Georgia section; the loan had lapsed).
+  Paraguayan peso 1856–1922 (paper). Georgia 1735–1764 goes in at sterling par, from McCusker pp. 227–228 (read in a
+  borrowed copy, 2026-12-17): C for 1735–1740, when the bills ran £95–107, and D for 1741–1764.
   By the user's decision (2026-12-17) the bolívar's catalogue start moves from 1871 to 1879 (the venezolano covers
   1872–1879) and the Moroccan franc's from 1881 to 1921, when it replaced the rial (VALIDITY_FIXES).
   New Hampshire 1709–1745 by Bullock's prices of silver in its bills (8s an ounce in 1709 to 35s in 1745, pp. 212,

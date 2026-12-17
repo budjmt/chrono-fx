@@ -176,6 +176,12 @@ describe('golden: historical exchange rates', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('Georgia 1735–1764 at sterling par (McCusker)', () => {
+		near(amount(run(1, 'X-GAC', 1737, 'XAG', 1737, 'cti')) * 31.1034768, 111.3581, 1e-3);
+		expect(run(1, 'X-GAC', 1737, 'XAG', 1737, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-GAC', 1750, 'XAG', 1750, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('the baht in 1902 at 21.75 to the pound', () => {
 		near(amount(run(1, 'GBP', 1902, 'THB', 1902)), 21.75, 1e-3);
 	});
