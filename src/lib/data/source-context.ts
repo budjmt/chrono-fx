@@ -1481,6 +1481,20 @@ export const CONTEXT: Record<
 		context:
 			'The Japanese occupation dollar of Malaya and Singapore, 1942–1945: the legal sliding scale of its value in Malayan dollars, set in 1948–1949 for settling debts, through the Malayan dollar’s par in sterling; and Singapore’s cost of living by month, December 1941 = 100, in occupation dollars.'
 	},
+	'boj-1947': {
+		group: 'prices',
+		tier: 'C',
+		tierNote:
+			'D for 1942, which the table doesn’t print and is filled between December 1941 and March 1943, and for 1945.',
+		context:
+			'Prices in occupied Burma, 1942–1945: the Bank of Japan’s price index for Rangoon, December 1941 = 100, quarterly from March 1943 to August 1945, in the occupation notes then in use; the months between filled log-linearly.'
+	},
+	'huff-2020': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Japanese occupation rupee of Burma in 1942: at par with the Burmese rupee, which circulated beside it at par in the occupation’s first year, and so at the rupee’s par of one shilling and sixpence.'
+	},
 	'gibbs-1949': {
 		group: 'fx',
 		tier: 'C',

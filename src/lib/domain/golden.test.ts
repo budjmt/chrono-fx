@@ -1367,6 +1367,32 @@ describe('golden: data backlog (2026-11-30)', () => {
 		near(cpi.values[1943 - cpi.start]!, prices.reduce((a, b) => a + b) / 12, 1e-5);
 	});
 
+	it('values the occupation rupee of Burma at par in 1942, then by Rangoon’s prices (R-095)', () => {
+		// 1s 6d: 40/3 to the pound, C. Prices: the Bank of Japan's Table 57 (1947), December 1941 =
+		// 100, quarterly, months between filled log-linearly; 1943 is the mean of its twelve months.
+		const mmj = history.fx['X-MMJ']!;
+		near(at(mmj, 1942)! / at(history.fx.GBP!, 1942)!, 40 / 3, 1e-5);
+		expect(mmj.start).toBe(1942);
+		const pts: [number, number][] = [
+			[-1, 100],
+			[14, 705],
+			[17, 900],
+			[20, 1253],
+			[23, 1718],
+			[26, 2629]
+		];
+		const value = (n: number) => {
+			const i = pts.findIndex(([m]) => m >= n);
+			const [a, va] = pts[i - 1]!;
+			const [b, vb] = pts[i]!;
+			return n === b ? vb : va * (vb / va) ** ((n - a) / (b - a));
+		};
+		const months1943 = Array.from({ length: 12 }, (_, k) => value(12 + k));
+		const cpi = history.cpi['MM-OCC']!;
+		near(cpi.values[1943 - cpi.start]!, months1943.reduce((a, b) => a + b) / 12, 1e-5);
+		expect(cpi.start).toBe(1942);
+	});
+
 	it('values the new emission of 1780 at par, then by Massachusetts’s scale (R-093)', () => {
 		// 1780 at par, D; 1781 the scale's mean over its days, 27 February – 1 October (Felt, p. 196):
 		// 63 days at 1⅞, 24 at 2¼, 21 at 3, 108 at 4.

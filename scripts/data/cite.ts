@@ -1614,6 +1614,15 @@ export const BOOKS = {
 	// October 1949, pp. 430–433, from the University of the Philippines Diliman's repository; PDF page
 	// 2 is printed 431.
 	// R-095: Beijing's and Shanghai's wholesale prices, 1941–1945. Open access (CC BY 4.0).
+	// R-095: Huff's history of the Japanese occupation of South-East Asia; under copyright, figures
+	// and short quotes. Read from a copy in the user's cache. Printed pages.
+	'huff-2020': {
+		citation:
+			'Huff, G. (2020). World War II and Southeast Asia: Economy and Society under Japanese Occupation. Cambridge: Cambridge University Press',
+		url: 'https://doi.org/10.1017/9781108599405',
+		file: '.cache/books/huff-2020.pdf',
+		offset: 31
+	},
 	'wong-2025': {
 		citation:
 			'Wong, T. H. (2025). The ‘internal financing mechanism’ and (hyper)inflation in the wartime Japanese Empire. Financial History Review 32(1), 43–81',

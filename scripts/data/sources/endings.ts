@@ -25,6 +25,17 @@ export const ENDINGS: Ending[] = [
 		]
 	},
 	{
+		// R-095.
+		id: 'X-MMJ',
+		text: 'Nothing was exchanged for it: in 1945 the occupation currency was declared worthless, and Burma went back to its own rupee at its pre-war value.',
+		cites: [
+			wiki(
+				'Burmese rupee',
+				'In 1945, the Japanese occupation currency was declared worthless and Burma reverted to using Indian coinage and its own rupee paper money'
+			)
+		]
+	},
+	{
 		id: 'X-PHJ',
 		text: 'Nothing replaced it at a rate: by the end of 1944 the notes were practically worthless, and the scale that Philippine courts recognised for valuing them gives them no value after January 1945.',
 		cites: [

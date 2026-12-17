@@ -1284,8 +1284,12 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
     Library, Table 57, p. 161: price indices, December 1941 = 100, quarterly to August 1945, for six South-East
     Asian cities. Rangoon's (March 1943 – August 1945) is clear and agrees with Huff's chart; Batavia's and Medan's
     have digits that can't be read for sure. See the
-    [report](investigations/R-095-occupation-currencies/REPORT.md). Burma's occupation rupee waits on the user's
-    decision.
+    [report](investigations/R-095-occupation-currencies/REPORT.md). Burma's occupation rupee added on the user's
+    decision: `X-MMJ`, below. The Netherlands Indies stay open on the doubtful digits.
+  - **Integrated (2026-12-17, Claude Code):** `X-MMJ`, the Japanese occupation rupee of Burma, 1942–1945, an economy
+    of its own (`MM-OCC`): Rangoon's prices from Table 57, months between filled log-linearly (C for 1943–1944, D
+    for 1942, filled from December 1941, and 1945); 1942 at par with the Burmese rupee at 1s 6d (C), from Huff
+    (2020, p. 88) and Wikipedia. Golden test pins the par and 1943's mean.
 - **2026-12-17, Claude Code (R-079):** what the yuans became, found while writing their histories. Wikipedia
   ("History of Chinese currency") says the Manchukuo yuan "was replaced by the Northeastern Provinces Yuan issued by
   the Central Bank of China", which the catalog doesn't have, and ("Manchukuo yuan") that "approximately 12 billion

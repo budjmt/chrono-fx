@@ -1117,6 +1117,36 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/japaneseoccupati0000krat'
 		}
 	},
+	'boj-1947': {
+		id: 'boj-1947',
+		name: 'Bank of Japan, wartime financial statistics (1947): prices in occupied South-East Asia',
+		url: 'https://dl.ndl.go.jp/pid/1454605',
+		license: 'Public domain (the National Diet Library’s statement)',
+		ref: {
+			type: 'book',
+			author: 'Bank of Japan, Statistics Bureau',
+			date: '1947',
+			title: 'Senjichū kin’yū tōkei yōran: Shōwa 12-nen kara Shōwa 20-nen (8-gatsu) made',
+			detail: 'Table 57, p. 161',
+			container: 'National Diet Library Digital Collections',
+			url: 'https://dl.ndl.go.jp/pid/1454605'
+		}
+	},
+	'huff-2020': {
+		id: 'huff-2020',
+		name: 'Huff, World War II and Southeast Asia (2020): the occupation currencies',
+		url: 'https://doi.org/10.1017/9781108599405',
+		license: '© Cambridge University Press, 2020; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Huff, G.',
+			date: '2020',
+			title: 'World War II and Southeast Asia: economy and society under Japanese occupation',
+			detail: 'p. 88',
+			publisher: 'Cambridge University Press',
+			url: 'https://doi.org/10.1017/9781108599405'
+		}
+	},
 	'gibbs-1949': {
 		id: 'gibbs-1949',
 		name: 'Gibbs, in the American Chamber of Commerce Journal (1949): the Ballantyne scale',

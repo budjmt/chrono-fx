@@ -158,6 +158,7 @@ import { ARGENTINA_FX } from './sources/williams.js';
 import { CONFEDERATE_FX, CSA_PRICES } from './sources/schwab.js';
 import { PH_OCC, PH_OCC_FX, PH_OCC_PRICES } from './sources/philippines-occupation.js';
 import { MY_OCC, MY_OCC_FX, MY_OCC_PRICES } from './sources/malaya-occupation.js';
+import { MM_OCC, MM_OCC_FX, MM_OCC_PRICES } from './sources/burma-occupation.js';
 import { HK_OCC_FX } from './sources/hongkong-occupation.js';
 import { SIBERIA_FX } from './sources/siberia.js';
 import { CN_CC, CN_CC_PRICES, CN_NC, CN_NC_PRICES } from './sources/china-occupation.js';
@@ -1272,6 +1273,7 @@ const OWN_NAMES: Record<string, string> = {
 	'US-CSA': 'Confederate States',
 	'PH-OCC': 'Japanese-occupied Philippines',
 	'MY-OCC': 'Japanese-occupied Malaya',
+	'MM-OCC': 'Japanese-occupied Burma',
 	'CN-NC': 'Japanese-occupied North China',
 	'CN-CC': 'Japanese-occupied Central China',
 	'RU-SIB': 'Siberia under the Omsk government'
@@ -2027,6 +2029,7 @@ async function main() {
 		...CONFEDERATE_FX,
 		...PH_OCC_FX,
 		...MY_OCC_FX,
+		...MM_OCC_FX,
 		...HK_OCC_FX,
 		...SIBERIA_FX
 	]) {
@@ -2619,6 +2622,16 @@ async function main() {
 			MY_OCC_PRICES.map(({ year, value, tier, note }) => [
 				year,
 				{ value, source: 'kratoska-1997', tier, note }
+			])
+		)
+	);
+	// Occupied Burma, 1942–1945: Rangoon's prices in occupation rupees (R-095).
+	cpiPoints.set(
+		MM_OCC,
+		new Map(
+			MM_OCC_PRICES.map(({ year, value, tier, note }) => [
+				year,
+				{ value, source: 'boj-1947', tier, note }
 			])
 		)
 	);

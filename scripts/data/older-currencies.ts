@@ -2037,6 +2037,26 @@ export const OLDER: OlderCurrency[] = [
 		)
 	},
 	{
+		// R-095: the occupation rupee of Burma, issued from 1942, at par with the Burmese rupee at first;
+		// an economy of its own (sources/burma-occupation.ts). Its notes were in rupees, then from 1944
+		// in kyats.
+		id: 'X-MMJ',
+		name: 'Japanese occupation rupee',
+		aliases: ['Japanese invasion money', 'occupied Burma', 'Burma', 'Myanmar', 'kyat (1943–1945)'],
+		issuers: ['MM'],
+		region: 'asia',
+		years: [1942, 1945],
+		economy: 'MM-OCC',
+		cite: wiki(
+			'Burmese rupee',
+			'When the Japanese invaded Burma in 1942, they introduced a new currency: the rupee, divided into 100 cents.'
+		),
+		units: {
+			units: [u(100, 'cent')],
+			quote: 'the rupee, divided into 100 cents'
+		}
+	},
+	{
 		// R-095: the occupation dollar of Malaya, Singapore and British Borneo, legal tender from 23
 		// February 1942 at par with the Straits dollar; an economy of its own
 		// (sources/malaya-occupation.ts).

@@ -1906,6 +1906,24 @@ with the yen's; these prices carry a later yuan back to 1941.
   the Federal Reserve Bank's). Not used: another city, and the paper doesn't say whether its rates compare yearly
   means or year ends, so they can't be joined to Beijing's months. A lead for `X-CNF` in 1938–1940.
 
+### The occupation rupee of Burma, 1942–1945 (2026-12-17, R-095)
+
+- **What:** `X-MMJ`, the Japanese occupation rupee (notes in rupees from 1942, in kyats from 1944), in an economy
+  of its own, `MM-OCC`, as for Malaya and the Philippines. Code: `scripts/data/sources/burma-occupation.ts`.
+- **Prices:** Bank of Japan, Statistics Bureau, _Senjichū kin'yū tōkei yōran_ (1947), Table 57, p. 161 (`boj-1947`;
+  public domain, National Diet Library, <https://dl.ndl.go.jp/pid/1454605>, frame 85). Rangoon's price index,
+  quarterly from March 1943 to June 1945 and for August 1945. No base is printed; every city has 100 in December
+  1941, so December 1941 = 100. The kind of index isn't stated. Read from the page image; Rangoon's column is clear.
+  Months between printed ones are filled log-linearly (derived), and 1942, which isn't printed, is filled between
+  December 1941 and March 1943 (705). Each year is the mean of its months: C for 1943–1944, D for 1942 and 1945
+  (January–August, sixfold from June to August).
+  Yearly only: the monthly build needs a year of twelve printed months, and the table prints quarters.
+- **Rate:** 1942 only, at par with the Burmese rupee (Huff 2020, p. 88: "colonial currencies were allowed to
+  circulate at par alongside Japanese military scrip"), at the rupee's par of 1s 6d, 40/3 to the pound (C). Later
+  years convert through the prices back to 1942.
+- **Not used:** the same table's Batavia and Medan, whose 3s and 8s can't be told apart in the scan
+  ([R-095's report](investigations/R-095-occupation-currencies/REPORT.md)).
+
 ### The military yen of Hong Kong, 1942–1945 (2026-12-17, R-095)
 
 `X-HKJ`, "Japanese military yen", 1942–1945 (Hong Kong's legal tender from 26 December 1941; a catalog year of
