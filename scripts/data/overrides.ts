@@ -8687,16 +8687,6 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'kur shuma e detyrës nuk kapërcen Fr. ar 20'
 		)
 	},
-	// After the amount: “150· Tl.”, where Thailand's baht goes before.
-	'X-THS': {
-		position: 'after',
-		space: true,
-		cite: read(
-			'Bangkok Calendar for the year of Our Lord 1865 (Bangkok, American Missionary Association), p. 31, table of exchange',
-			'https://archive.org/details/b24862010/page/n34',
-			'Salungs per dollar. For $100 … 6 = 150· Tl. or 66·66 ₰ Tl.'
-		)
-	},
 	// After the amount with no space: “10,00đ”.
 	VNN: {
 		position: 'after',
@@ -9562,15 +9552,6 @@ export const CITED_SYMBOLS: Record<
 			'kur shuma e detyrës nuk kapërcen Fr. ar 20'
 		),
 		note: '“Franga ari”, gold francs; the same volume’s tables write it in lower case, “fr. ar 500”.'
-	},
-	'X-THS': {
-		symbol: 'Tl.',
-		cite: read(
-			'Bangkok Calendar for the year of Our Lord 1865 (Bangkok, American Missionary Association), p. 31, table of exchange',
-			'https://archive.org/details/b24862010/page/n34',
-			'Salungs per dollar. For $100 … 6 = 150· Tl. or 66·66 ₰ Tl.'
-		),
-		note: 'An English-language almanac of Bangkok; its table of Siamese money on the facing page (p. 30) has “1 Bāt or Tical”.'
 	},
 	VNN: {
 		symbol: 'đ',

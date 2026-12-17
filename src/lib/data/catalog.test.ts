@@ -412,7 +412,6 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-HTA': 'g.',
 			YUN: 'din',
 			'X-ALF': 'Fr. ar',
-			'X-THS': 'Tl.',
 			VNN: 'đ',
 			'X-KPA': '원'
 		};
@@ -424,7 +423,6 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('ALK')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-HTA')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-ALF')?.notation).toMatchObject({ position: 'before', space: true });
-		expect(index.get('X-THS')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('VNN')?.notation).toMatchObject({ position: 'after', space: false });
 		expect(index.get('X-KPA')?.notation).toMatchObject({ position: 'after', space: false });
 		expect(index.get('SDP')?.symbol).toBe('L.S.');
