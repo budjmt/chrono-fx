@@ -9057,6 +9057,19 @@ const rixdollar = (
  */
 const STAR_PAGODA: Standard[] = [
 	{
+		years: [1800, 1805],
+		grams: 42.048 * 0.06479891,
+		tier: 'C',
+		how: 'The star pagoda’s legal 42.048 grains of fine gold (2.725 g, derived), which Chalmers gives for Madras “prior to 1818”, carried back to 1800, when he says the pagoda was familiar throughout the Indian currency area and New South Wales proclaimed it legal tender. Before 1800 no content is given.',
+		cites: [
+			CHALMERS(342, [
+				'In Madras prior to 1818 the standard coin was the',
+				'Even in ]Sew South Wales, in 1800, the pagoda was proclaimed a legal tender.'
+			])
+		],
+		source: 'chalmers-1893'
+	},
+	{
 		years: [1806, 1817],
 		grams: 42.048 * 0.06479891,
 		tier: 'B',

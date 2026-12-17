@@ -1508,15 +1508,17 @@ What R-097 could not settle from English, Dutch, French, Spanish or Danish Wikip
 or McCusker (1978). Each item says what is known; see R-097 for the sources read.
 
 1. **Azorean real:** its start (its end, 1931, at 25% below the escudo, is known).
-2. **Puerto Rican peso (`X-PRP`):** a value before 1884 (from 1812).
+2. **Puerto Rican peso (`X-PRP`):** a better source for 1812–1883, now the Spanish dollar's silver at D (Spanish
+   Wikipedia's "ocho reales que equivalían a ocho reales españoles").
 3. **Martinique's and Guadeloupe's francs (1816–1975):** a yearly series or legal rate against the French franc.
    Known: Guadeloupe's livre traded "autour de 1,85 franc" after 1816; the cut dollar's last rate in 1858, 4.85 francs;
    the law of 11 July 1851 gave the Guadeloupe franc the French franc's weight of metal.
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder (1817; the British Java rupee was worth
    30 stuivers; credit paper in guilders from 1815), the New Hebrides franc (1941; the French franc and British and
    Australian pounds before), the Uruguayan peso (1862), the Albanian gold franc (1926) and the Mozambican real (1801).
-5. **Early values inside currencies already added:** the Madras pagoda's gold before 1806 (`X-INH`; Thurston could
-   find no date for the star type); the Ceylon rix-dollar's sterling rate before 1801 (`X-LKR`; the Dutch rix-dollar
+5. **Early values inside currencies already added:** the Madras pagoda's gold before 1800 (`X-INH`; Thurston could
+   find no date for the star type; 1800–1805 now at C from Chalmers p. 342, and the Madras Mint Regulation of 31 March
+   1815 in Thurston p. 48, single pagodas of 1 dwt 21 9⁄11 grains of 22-carat gold, 42.0 grains fine, derived, agrees); the Ceylon rix-dollar's sterling rate before 1801 (`X-LKR`; the Dutch rix-dollar
    of account, 60 then 48 stuivers); the Spanish-Filipino peso in 1877–1897 (`X-PHF`, the "fictitious gold
    standard").
 
