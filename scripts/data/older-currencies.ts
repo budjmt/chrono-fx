@@ -1988,7 +1988,7 @@ export const OLDER: OlderCurrency[] = [
 		issuers: ['CN'],
 		region: 'asia',
 		years: [1938, 1945],
-		// R-095: an economy of its own from 1941, with Beijing's prices (sources/china-occupation.ts).
+		// R-095: an economy of its own, with Beijing's prices from 1939 (sources/china-occupation.ts).
 		economy: 'CN-NC',
 		cite: wiki(
 			'United Reserve Bank',

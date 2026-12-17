@@ -310,10 +310,10 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		rates: MY_OCC_MONTHLY_RATES
 	},
 	{
-		// Wong (2025), Table 6: Beijing's and Shanghai's wholesale prices (R-095). No rates: the yen,
-		// to which the yuans were tied, has none after 1941.
+		// The Bank of Japan's Table 56 (1947) and Wong (2025), Table 6: Beijing's and Shanghai's
+		// wholesale prices (R-095). No rates: the yen, to which the yuans were tied, has none after 1941.
 		economy: 'CN-NC',
-		years: [1941, 1945],
+		years: [1939, 1944],
 		prices: CN_NC_MONTHLY_PRICES
 	},
 	{

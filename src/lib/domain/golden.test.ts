@@ -1436,11 +1436,16 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(rus, 1918) ?? null).toBeNull();
 	});
 
-	it('carries the occupation yuans of North and Central China back to 1941 by Wong’s prices (R-095)', () => {
-		// Table 6 (1936 = 100): Beijing 518 in December 1941; 1942's mean in Shanghai.
+	it('carries the occupation yuans of North and Central China back by Beijing’s and Shanghai’s prices (R-095)', () => {
+		// The Bank of Japan's Table 56 (1947) and Wong's Table 6 (1936 = 100): Beijing from August 1939,
+		// 1940's mean; 1942's mean in Shanghai.
 		const nc = history.cpi['CN-NC']!;
 		const cc = history.cpi['CN-CC']!;
-		expect(nc.start).toBe(1941);
+		expect(nc.start).toBe(1939);
+		const beijing1940 = [284, 357, 381, 405, 452, 429, 398, 403, 407, 410, 404, 409];
+		near(nc.values[1940 - nc.start]!, beijing1940.reduce((a, b) => a + b) / 12, 1e-5);
+		// From 1945 the Bank's figures are gold prices: left out in both.
+		expect(nc.values[1945 - nc.start] ?? null).toBeNull();
 		const shanghai = [1682, 1730, 1782, 1978, 2384, 2575, 2895, 2909, 2935, 3043, 3726, 3899];
 		near(cc.values[1942 - cc.start]!, shanghai.reduce((a, b) => a + b) / 12, 1e-5);
 		// Shanghai's 1945, on another base, is left out.

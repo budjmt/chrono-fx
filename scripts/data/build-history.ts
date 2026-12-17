@@ -2643,10 +2643,7 @@ async function main() {
 		cpiPoints.set(
 			e,
 			new Map(
-				prices.map(({ year, value, tier, note }) => [
-					year,
-					{ value, source: 'wong-2025', tier, note }
-				])
+				prices.map(({ year, value, source, tier, note }) => [year, { value, source, tier, note }])
 			)
 		);
 

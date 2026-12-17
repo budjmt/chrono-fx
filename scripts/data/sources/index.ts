@@ -1119,7 +1119,7 @@ export const SOURCES: Record<string, Source> = {
 	},
 	'boj-1947': {
 		id: 'boj-1947',
-		name: 'Bank of Japan, wartime financial statistics (1947): prices in occupied South-East Asia',
+		name: 'Bank of Japan, wartime financial statistics (1947): prices in occupied China and South-East Asia',
 		url: 'https://dl.ndl.go.jp/pid/1454605',
 		license: 'Public domain (the National Diet Library’s statement)',
 		ref: {
@@ -1127,7 +1127,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Bank of Japan, Statistics Bureau',
 			date: '1947',
 			title: 'Senjichū kin’yū tōkei yōran: Shōwa 12-nen kara Shōwa 20-nen (8-gatsu) made',
-			detail: 'Table 57, p. 161',
+			detail: 'Tables 56 and 57, pp. 159–161',
 			container: 'National Diet Library Digital Collections',
 			url: 'https://dl.ndl.go.jp/pid/1454605'
 		}

@@ -84,3 +84,20 @@ _Nihon kin'yū-shi shiryō_, p. 385. Transcription of three columns:
   figures are monthly.
 - **Not transcribed:** Singapore (the wholesale index Huff says runs well above the British cost of living), Kuching
   and Manila, which the app already covers from other sources.
+
+## The Bank of Japan's prices for East Asia, 1937–1945 (2026-12-17, Claude Code)
+
+The same volume's Table 56, pp. 159–160 (frame 84), gives monthly price indices for Keijō (Seoul) and Taipei (June
+1937 = 100), Hsinking (Manchukuo, June 1937 = 100), Beijing and Shanghai (1936 = 100). Transcription of Hsinking
+and Beijing: [data/boj-1947-table56.csv](data/boj-1947-table56.csv).
+
+- **Gold, not prices, in 1945:** note 1, Beijing from February 1945 "天津金相場ニヨル" (Tianjin's gold quotations);
+  note 2, Shanghai from 1945 "金塊相場ニヨル" (gold bullion). Wong (2025) prints both without saying so. North
+  China's 1945 was removed from the app.
+- **Beijing, August 1939 – November 1944:** agrees with Wong from August 1941 (November 1943 aside: 1,239 or 1,289
+  in the scan). Integrated: `CN-NC` from 1939.
+- **Hsinking, July 1937 – November 1944:** clear; January 1945's 254 (or 354) breaks the run. `X-CNM`, the
+  Manchukuo yuan, is in China's economy (`CN`), so it inflates with Nationalist China's prices. Its own economy
+  with these prices would fit Manchukuo better, but would leave 1932–1936 without prices. For the user.
+- **Shanghai:** differs from Wong in a few months of 1941–1942 (August–September 1941 and November 1942 not printed
+  here; December 1942 3,399 here against Wong's 3,899). Wong's are kept: his inflation column confirms them.

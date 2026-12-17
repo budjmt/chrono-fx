@@ -1881,12 +1881,23 @@ economy of its own (`RU-SIB`, no prices), as the user decided. From M. I. Pogreb
 - **Not used:** the credit rouble's price of the yen in Vladivostok, 1916–1918 (p. 22), and the Primorye notes after
   June 1920 (19.12 to the yen in late June, 36.70 in July, p. 124): leads for R-096.
 
-### Occupied China's prices, 1941–1945 (2026-12-17, R-095)
+### Occupied China's prices, 1939–1944 (2026-12-17, R-095)
 
 The yuans of the Federal Reserve Bank of China (`X-CNF`, Beijing) and the Central Reserve Bank (`X-CNN`, Nanking and
 Shanghai) are economies of their own, `CN-NC` ("Japanese-occupied North China") and `CN-CC` ("Japanese-occupied
 Central China"), as the user decided, in `scripts/data/sources/china-occupation.ts`. Their rates still stop in 1941,
 with the yen's; these prices carry a later yuan back to 1941.
+
+- **Revised the same day:** Beijing extended back to August 1939, and both cities' 1945 left out. The Bank of
+  Japan's _Senjichū kin'yū tōkei yōran_ (1947), Wong's source, is public domain at the National Diet Library
+  (<https://dl.ndl.go.jp/pid/1454605>, frame 84). Its Table 56, pp. 159–160, gives Beijing by month from August 1939
+  (`boj-1947`; from the Federal Reserve Bank's own figures), the same as Wong's from August 1941. Its notes say the
+  1945 figures are gold prices, not commodity prices: from February 1945 Tianjin's gold quotations for Beijing
+  ("昭和二十年二月以降天津金相場ニヨル"), from 1945 gold bullion for Shanghai ("昭和二十年以降ハ金塊相場ニヨル").
+  That explains Shanghai's new base, and it means Beijing's 1945, integrated earlier the same day from Wong (who
+  doesn't say this), wasn't a price index: removed. November 1943 in Beijing is 1,239 or 1,289 in the scan; Wong's
+  1,289 is kept, which his inflation column confirms. Episode: North China 1939–1944. The rest of this section
+  is as first written.
 
 - **Source:** T. H. Wong, "The 'internal financing mechanism' and (hyper)inflation in the wartime Japanese Empire",
   _Financial History Review_ 32 (1) (2025), 43–81, Table 6, pp. 69–70 (open access, CC BY 4.0): monthly wholesale
@@ -1894,12 +1905,12 @@ with the yen's; these prices carry a later yuan back to 1941.
   kin'yū tōkei yōran_ (1947). Read from the page images; every month-on-month change agrees with the table's own
   inflation column. Found by following works that cite Young (1965), which the user couldn't borrow.
 - **Tiers:** C, because the index follows "the movement of official prices, not black market prices" (p. 44); D for
-  1941 (August to December) and 1945 (Beijing, February to August). Episodes carry the months: North China
-  1941–1945, Central China 1941–1944.
+  a year of five months (Beijing's 1939, Shanghai's 1941). Episodes carry the months: North China 1939–1944,
+  Central China 1941–1944.
 - **Left out:** Shanghai's 1945 (1,239 in January, against 94,170 in November 1944): the column's heading says 1936 =
   100, but the figures are on another base the table doesn't give, so there is no way to join them. A single
-  year on its own would have no rate to convert through. Beijing has no figure for December 1944 or January 1945;
-  its February is taken as the same series (the heading's base, and its later changes agree).
+  year on its own would have no rate to convert through. Beijing's 1945 is
+  left out too: Tianjin's gold price (see the revision above).
 - **Also found:** Takagi, "Building a Potemkin Village in Occupied China" (Asian Growth Research Institute working
   paper 2025-10), Table 1: yearly wholesale price inflation in Tianjin and Shanghai, 1938–1943 (from Kuwano 1965
   and Young 1965), and the Central Reserve yuan's official rate from 8 March 1943, "CRY100=URY18" (100 to 18 of

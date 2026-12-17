@@ -1485,9 +1485,9 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		tierNote:
-			'D for 1942, which the table doesn’t print and is filled between December 1941 and March 1943, and for 1945.',
+			'D for Burma’s 1942, which the table doesn’t print and is filled between December 1941 and March 1943, and 1945; and for Beijing’s 1939, August to December only.',
 		context:
-			'Prices in occupied Burma, 1942–1945: the Bank of Japan’s price index for Rangoon, December 1941 = 100, quarterly from March 1943 to August 1945, in the occupation notes then in use; the months between filled log-linearly.'
+			'Prices in occupied China and Burma from the Bank of Japan’s wartime statistics: Beijing’s wholesale prices, 1936 = 100, by month from August 1939 to November 1944, in the Federal Reserve Bank’s yuan; and Rangoon’s price index, December 1941 = 100, quarterly from March 1943 to August 1945, in the occupation notes, the months between filled log-linearly. From 1945 the Bank’s Chinese figures are gold prices and are left out.'
 	},
 	'huff-2020': {
 		group: 'fx',
