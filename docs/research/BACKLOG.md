@@ -2235,6 +2235,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1939 at 1.60 to the Indian rupee (D). Wikipedia ("Nepalese rupee") gives two mohars at 1.28 Indian rupees "between
   1857 and 1930"; Rhodes, Gabrisch and Valdettaro (1989, p. 175) give 120 mohar rupees to 100 Indian rupees (1.2),
   dated 1831, 1876 and 1877, which the mohar uses. The tögrög 1929–1954 and the rupee's other years to 1951 are empty.
+  Decided by the user, 2026-12-17: the mohar keeps Rhodes's rate (120 mohar rupees to 100 Indian), not Wikipedia's
+  1.28; and the mon stays without a conversion, its official rate of 4,000 to the ryō (1609, restated 1700) shown
+  only, as events on its line (currency-events.ts).
   Bolivia's sol (1827–1863) from Mitre, El monedero de los Andes (1986, open on the Internet Archive): the colonial
   real to 1829 (C), then the moneda feble of 8 dineros at the old weight (D; discounted up to 35% at the coast).
   Nepal's mohar now runs 1650–1931 from Rhodes, Gabrisch and Valdettaro (1989, the user's borrowed copy): its silver
