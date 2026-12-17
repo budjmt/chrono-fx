@@ -2227,6 +2227,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   the gold yuan, the old Taiwan dollar, the North Korean won of 1947 and the đồng of 1975 (no rates), and the mon
   (left without a conversion in R-038).
   Colombia's peso 1837–1846 (8 reales) at the Spanish dollar's silver (D); its decimal peso of 1847–1870 has no weight.
+  Bermuda 1707–1737 at the Proclamation's 6s piece of eight (133⅓ to £100 sterling, D), from the 1707 gold Act and Popple's
+  report of 1739 (Chalmers pp. 155–156); Chalmers's light-coin reading would give 1.48, McCusker's 1738 rate is 1.40.
   New Hampshire 1709–1745 by Bullock's prices of silver in its bills (8s an ounce in 1709 to 35s in 1745, pp. 212,
   222, 230, 238; read from the page images), Connecticut 1709–1712 at the 6s dollar (D), Grenada 1763–1766 at the
   Windward dollar of 8s 3d (D; McCusker doubts it) and the Virgin Islands 1799–1838 at the same dollar, 16 to the
@@ -2739,7 +2741,7 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   (_Journal officiel de la République française_, 6 August 1958, p. 7391: "cent kips (100 k.)").
   **Narrowed 2026-12-17 at the user's direction:** a sign is cited only to writing from the currency's own
   country, and it must be short. Taken out again (commit `R-056: signs only from writing of the currency's own
-  country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bombay; too long), AOK `Kz`
+country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bombay; too long), AOK `Kz`
   (Lisbon), X-LRK `k.` (the French _Journal officiel_) and X-MGC `frs` (a plural). X-KPA was given `원`, after the
   amount with no space (조선중앙년감 1958, p. 119: "호당 평균 4만4,000원"), as the user decided. Six signs already
   in were re-cited to their own countries (commit `R-056: six signs re-cited…`): MLF `FM` (_Journal officiel de

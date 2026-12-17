@@ -176,6 +176,11 @@ describe('golden: historical exchange rates', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('Bermuda 1707–1737 on gold, at the Proclamation rate of 6s', () => {
+		near(amount(run(1, 'GBP', 1720, 'X-BMC', 1720)), 6 / 4.5, 1e-3);
+		expect(run(1, 'GBP', 1720, 'X-BMC', 1720)).toMatchObject({ tier: 'D' });
+	});
+
 	it('Barbados and Bermuda before the exchange tables, by the piece of eight (Chalmers)', () => {
 		// Currency per pound sterling: the island's rating of the piece of eight over its 4s 6d.
 		const r = (id: string, y: number) => amount(run(1, 'GBP', y, id, y));

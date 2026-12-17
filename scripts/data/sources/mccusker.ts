@@ -884,6 +884,18 @@ const EIGHT_PARS: Record<string, EightPar[]> = {
 					'And the new currency value of the piece of eight at 6 s. 8 d.'
 				])
 			]
+		},
+		{
+			years: [1707, 1737],
+			shillings: 6,
+			tier: 'D',
+			how: 'the gold standard of the Act of 9 May 1707, which rated the pistole at 24s on the Proclamation rate of 6s for a full piece of eight; Governor Popple reported in 1739 that it still held, with the crown at 6s 8d and the guinea at 28s 8d (both four-thirds of sterling’s old rating). Chalmers reads the light pistole as meaning about 6s 8d for a full piece (1.48), and McCusker’s first exchange rate, in 1738, is 1.40',
+			cites: [
+				CHALMERS(155, [
+					'the Act takes as its basis the Proclamation rate of 6 s. per (heavy) piece of eight',
+					'which tallies with a rating of 6 s. 8 d. for a piece of eight'
+				])
+			]
 		}
 	]
 };
