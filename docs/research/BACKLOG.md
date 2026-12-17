@@ -2168,7 +2168,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   The Spanish silver escudo (1864–1868) at 2½ francs, the Egyptian pound at 97.5 piastres to the sovereign
   (1885–1889) and the lempira at par with the peso (1926–1930), all C. Colombia's peso of 1837–1870, the venezolano,
   the Tunisian rial before 1855 needs a source for its silver. The Shanghai tael has no years to fill before 1857:
-  Wagel (Chinese Currency and Banking, 1915, p. 53) dates its adoption as the money of account to "about 1856".
+  Wagel (Chinese Currency and Banking, 1915, p. 53) dates its adoption as the money of account to "about 1856",
+  so its catalogue entry now starts in 1856 (the user's decision, 2026-12-17); the Qing tael covers the years before.
   The franc of 1795–1800 goes in at its silver against the dollar's (5.346 to the dollar, C).
   Barbados 1651–1686 and Bermuda 1658–1706 go in at their ratings of the piece of eight (Chalmers pp. 48–49,
   153–154) over its 4s 6d sterling: Barbados 6s, 4s 8d (both D), then 5s from 1669 (C); Bermuda 5s, 5s 4d (C), then

@@ -1742,13 +1742,16 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
-		// The tael of Shanghai, the one foreign exchange was quoted in.
+		// The tael of Shanghai, the one foreign exchange was quoted in. From 1856 (R-024, 2026-12-17,
+		// by the user's decision): “In about 1856 the insufficiency of the supply of Carolus and all
+		// other foreign dollars led to the adoption of the Shanghai tael as the money of account”
+		// (Wagel, Chinese Currency and Banking, 1915, p. 53). Before it, the Qing tael (X-CNL).
 		id: 'X-CNT',
 		name: 'Chinese tael (Shanghai)',
 		aliases: ['Shanghai tael', 'liang', 'sycee', 'Qing dynasty', 'China'],
 		issuers: ['CN'],
 		region: 'asia',
-		years: [1843, 1933],
+		years: [1856, 1933],
 		economy: 'CN',
 		cite: wiki('History of Chinese currency', [
 			'The liang was often referred to by Europeans by the Malay term tael.',
