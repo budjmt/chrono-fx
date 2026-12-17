@@ -1310,6 +1310,26 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20250622131813id_/https://ca.wikipedia.org/wiki/Seca_de_Mallorca',
 		html: true
 	},
+	// R-079: the Catalan lliura's years: Barcelona's Carolingian diners, the city's fall in 801 and
+	// Catalonia's own money until 1850.
+	'cawiki-diner': {
+		citation: 'Viquipèdia (Català), “Diner (moneda)” (Internet Archive copy, 2026-01-24)',
+		url: 'https://ca.wikipedia.org/wiki/Diner_(moneda)',
+		text: 'https://web.archive.org/web/20260124181339id_/https://ca.wikipedia.org/wiki/Diner_(moneda)',
+		html: true
+	},
+	'enwiki-county-of-barcelona': {
+		citation: 'Wikipedia, “County of Barcelona” (Internet Archive copy, 2026-12-05)',
+		url: 'https://en.wikipedia.org/wiki/County_of_Barcelona',
+		text: 'https://web.archive.org/web/20261205104618id_/https://en.wikipedia.org/wiki/County_of_Barcelona',
+		html: true
+	},
+	'enwiki-catalan-peseta': {
+		citation: 'Wikipedia, “Catalan peseta” (Internet Archive copy, 2026-09-13)',
+		url: 'https://en.wikipedia.org/wiki/Catalan_peseta',
+		text: 'https://web.archive.org/web/20260913200044id_/https://en.wikipedia.org/wiki/Catalan_peseta',
+		html: true
+	},
 	// R-079: first uses of silver, gold, wheat, barley and wages, for the pages without years.
 	'enwiki-wheat': {
 		citation: 'Wikipedia, “Wheat” (Internet Archive copy, 2026-12-02)',

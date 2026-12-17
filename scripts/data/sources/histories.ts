@@ -582,6 +582,18 @@ export const HISTORIES: History[] = [
 		excerpts: [
 			ca(
 				doc(
+					'cawiki-diner',
+					"L'arribada del diner a la regió geogràfica que posteriorment serà Catalunya, es va produir durant el període carolingi, en què Carlemany, Lluís el Piadós i Carles el Calb van encunyar diners i òbols a Barcelona, Girona, Empúries i Roses, essent aquestes les primeres emissions cristianes de la península Ibèrica des de la conquesta musulmana"
+				)
+			),
+			en(
+				doc(
+					'enwiki-county-of-barcelona',
+					'in 801, the city of Barcelona was conquered by King Louis the Pious of Aquitaine, and was incorporated into the Frankish kingdom.'
+				)
+			),
+			ca(
+				doc(
 					'cawiki-lliura-barcelonina',
 					'La lliura barcelonina era una unitat monetària encunyada a Barcelona i utilitzada a l’edat mitjana i l’edat moderna a Catalunya.'
 				)
@@ -617,6 +629,12 @@ export const HISTORIES: History[] = [
 					'cawiki-croat',
 					"Es van encunyar croats durant segles, encara que la quantitat de plata que duien va anar variant. Els darrers croats es van fer a Barcelona els anys 1705 i 1706, primer a nom de Felip V de Borbó, i després per al pretendent Carles III d'Àustria."
 				)
+			),
+			en(
+				doc('enwiki-catalan-peseta', [
+					'The Catalan peseta (in Catalan: peceta; pl. pecetes) was a unit of currency in Catalonia until 1850, when the whole of Spain decimalized.',
+					'In Catalonia, the peseta was subdivided into six sous, each of four quarts (also spelled cuartos in Spanish), eight ochavos or twelve dineros.'
+				])
 			)
 		]
 	},

@@ -4225,7 +4225,18 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	'X-ESV': { validFrom: 1247 },
 	// In 1300 James II “creà el sistema monetari mallorquí … basat en la lliura mallorquina com a unitat
 	// de compte” (ca.wikipedia, “Seca de Mallorca”). B.
-	'X-ESY': { validFrom: 1300 },
+	// …until “definitivament abolit el 1858” (ca.wikipedia, “Sistema monetari mallorquí”), not the
+	// end of Feliu's series (1800). By the user's decision (2026-12-16) that a currency's years are its
+	// life, not its data's. B.
+	'X-ESY': { validFrom: 1300, validTo: 1858 },
+	// The Catalan (Barcelona) lliura of account, its life rather than Feliu's series (1491–1808), by the
+	// user's decision (2026-12-16): Barcelona's diners began under the Carolingians (ca.wikipedia,
+	// “Diner (moneda)”), who took the city in 801 (Wikipedia, “County of Barcelona”); Catalonia's own
+	// money lasted “until 1850, when the whole of Spain decimalized” (Wikipedia, “Catalan peseta”). C.
+	'X-ESB': { validFrom: 801, validTo: 1849 },
+	// The Pisan lira from Pisa's mint, “opened first in Pisa in 1155” (Locatelli, The Florin, p. 57),
+	// not from Malanima's series (1252), by the user's decision (2026-12-16). B.
+	'X-ITP': { validFrom: 1155 },
 	// The Vienna mint: “Die Geschichte der Münze Österreich geht bis in das Jahr 1194 zurück”
 	// (de.wikipedia, “Münze Österreich”). C.
 	'X-ATP': { validFrom: 1194 },
