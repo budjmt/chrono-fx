@@ -192,6 +192,11 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Trinidad and Tobago dollar of 1935 at 4s 2d', () => {
+		near(amount(run(1, 'GBP', 1940, 'X-TTD', 1940)), 4.8, 1e-4);
+		expect(run(1, 'GBP', 1940, 'X-TTD', 1940)).toMatchObject({ tier: 'B' });
+	});
+
 	it('the Demerara guilder against sterling (Chalmers)', () => {
 		near(amount(run(1, 'GBP', 1831, 'X-GYG', 1831)), 15, 1e-3);
 		near(amount(run(1, 'GBP', 1833, 'X-GYG', 1833)), 18, 1e-3);

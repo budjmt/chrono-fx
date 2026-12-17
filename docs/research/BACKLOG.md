@@ -1405,6 +1405,9 @@ British Guiana's guilder (`X-GYG`, "Demerara and Berbice guilder", 1796–1839; 
 (pp. 126–135): guilders to the pound at the 18th-century par of 12 (D, to 1807), 15 (1808, D), 12 (Berbice, 1816),
 14 (1825), 14¼ (1826–27, D), 14⅓–14¾ (1829), 15 (1831), 18 (1833), 13 (1834, D), 14½ (1838–39), C unless marked;
 fractions read from the page images. Linked to the British Guiana dollar in 1839 at 3 guilders (B).
+The Trinidad and Tobago dollar of 1935–1949 (`X-TTD`), the government's money of account from 1935 at 4s 2d (English
+Wikipedia), pegged to sterling at 4.80 (B) and linked to the British West Indies dollar in 1949 at par (derived). Before
+1935 Trinidad's accounts were in sterling; Chalmers ch. VIII (its currency pound, the dollar at 9s) is not yet used.
 Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
 the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German

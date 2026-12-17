@@ -1157,6 +1157,19 @@ export const FX_PEGS: {
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
 		// R-097 (2026-12-17).
+		id: 'X-TTD',
+		to: 'GBP',
+		ratio: 4.8,
+		years: [1935, 1948],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The Trinidad and Tobago dollar of account replaced pounds, shillings and pence in the government’s accounts from 1935, at the fixed rate of 4s 2d, 4.80 dollars to the pound.',
+		cite: wiki('Trinidad and Tobago dollar', [
+			'The Currency Interpretation Ordinance of 1934 replaced the system of pounds, shillings and pence with the dollar, retaining the fixed exchange rate of 1 dollar for every 4 shillings 2 pence.',
+			'Government offices kept their accounts in British pounds, shillings, and pence until the year 1935.'
+		])
+	},
+	{
+		// R-097 (2026-12-17).
 		id: 'X-PGM',
 		to: 'X-DEG',
 		ratio: 1,

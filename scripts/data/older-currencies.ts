@@ -1235,6 +1235,29 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-XWD', date: '1949', ratio: 1, article: 'British West Indies dollar' }]
 	},
 	{
+		id: 'X-TTD',
+		name: 'Trinidad and Tobago dollar (1935–1949)',
+		aliases: ['Trinidad dollar', 'Trinidad', 'Tobago'],
+		issuers: ['TT'],
+		region: 'americas',
+		years: [1935, 1949],
+		economy: 'TT',
+		cite: wiki(
+			'Trinidad and Tobago dollar',
+			'The Currency Interpretation Ordinance of 1934 replaced the system of pounds, shillings and pence with the dollar, retaining the fixed exchange rate of 1 dollar for every 4 shillings 2 pence.'
+		),
+		successors: [
+			{
+				to: 'X-XWD',
+				date: '1949',
+				ratio: 1,
+				article: 'Trinidad and Tobago dollar',
+				tier: 'B',
+				note: 'Both were rated at 4s 2d, so the change was one for one (derived): “From 1949, with the introduction of the British West Indies dollar, the currency of Trinidad and Tobago became officially tied up with that of the British Eastern Caribbean territories in general.”'
+			}
+		]
+	},
+	{
 		id: 'X-GYG',
 		name: 'Demerara and Berbice guilder',
 		aliases: ['guilder', 'gulden', 'Demerara', 'Essequibo', 'Berbice', 'British Guiana', 'joe'],
