@@ -8827,6 +8827,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Цена 25 руб. вместе с № „Рабочей Газеты“'
 		)
 	},
+	// Before the amount, with a space: “Rs. 4.450”.
+	'X-INP': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Filipe Nery Xavier, Bosquejo histórico das comunidades das aldeias dos concelhos das Ilhas, Salsete e Bardez, vol. 2 (Bastorá, Tipografia Rangel, 1907), p. 54',
+			'https://archive.org/details/BosquejoHistorico2/page/n59',
+			'Predios rusticos: 70, do rend. collec. de Rs. 4.450.'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9963,6 +9973,14 @@ export const CITED_SYMBOLS: Record<
 			'Крокодил (Moscow), no. 4 (16), 1922, front page',
 			'https://archive.org/details/1922-no-04/page/n15',
 			'Цена 25 руб. вместе с № „Рабочей Газеты“'
+		)
+	},
+	'X-INP': {
+		symbol: 'Rs.',
+		cite: read(
+			'Filipe Nery Xavier, Bosquejo histórico das comunidades das aldeias dos concelhos das Ilhas, Salsete e Bardez, vol. 2 (Bastorá, Tipografia Rangel, 1907), p. 54',
+			'https://archive.org/details/BosquejoHistorico2/page/n59',
+			'Predios rusticos: 70, do rend. collec. de Rs. 4.450.'
 		)
 	},
 	'X-LTS': {
