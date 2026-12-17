@@ -65,7 +65,7 @@ export const CONTEXT: Record<
 		group: 'lineage',
 		tier: 'B',
 		context:
-			'The dates when some changes of parity took effect, from the footnotes to its exchange-rate tables, marked on the currencies’ lines in the lineage timeline.'
+			'The dates when some changes of parity took effect, from the footnotes to its exchange-rate tables, and the Reichsmark’s gold parity of 1924, from the 1914–1941 volume’s rates for gold reserves; marked on the currencies’ lines in the lineage timeline.'
 	},
 	'event-league': {
 		group: 'lineage',

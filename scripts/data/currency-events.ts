@@ -2097,6 +2097,19 @@ const EVENTS = [
 			'Gold standard',
 			'It was only in 1925, when Britain returned to the gold standard in conjunction with Australia and South Africa'
 		)
+	),
+	event(
+		{
+			currency: 'ATS',
+			date: '1976',
+			kind: 'peg',
+			text: 'The schilling tied to the Deutsche Mark, in July, after a basket of currencies from 1971.',
+			tier: 'B'
+		},
+		wiki(
+			'Austrian schilling',
+			'Following the breakdown of the Bretton Woods system in 1971, the schilling was initially tied to a basket of currencies until July 1976, when it was coupled to the German mark.'
+		)
 	)
 ];
 
@@ -2121,13 +2134,14 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 	},
 	'fed-bms': {
 		id: 'event-fed-bms',
-		name: 'Board of Governors of the Federal Reserve System, Banking and Monetary Statistics, 1941–1970',
+		name: 'Board of Governors of the Federal Reserve System, Banking and Monetary Statistics, 1914–1941 and 1941–1970',
 		url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1941-1970-41',
 		ref: {
 			type: 'book',
 			author: 'Board of Governors of the Federal Reserve System',
 			date: '1976',
 			title: 'Banking and monetary statistics, 1941–1970',
+			detail: 'and its 1914–1941 volume (1943)',
 			url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1941-1970-41'
 		}
 	},

@@ -2435,7 +2435,8 @@ export const BOOKS = {
 		citation:
 			'Board of Governors of the Federal Reserve System, Banking and Monetary Statistics, 1914–1941',
 		url: 'https://fraser.stlouisfed.org/title/banking-monetary-statistics-1914-1941-38',
-		file: '.cache/sources/BMS14-41_complete.pdf'
+		file: '.cache/sources/BMS14-41_complete.pdf',
+		offset: -1
 	},
 	'fed-bms-1943-part-2': {
 		citation:

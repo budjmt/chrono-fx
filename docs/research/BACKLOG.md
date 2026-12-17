@@ -1437,11 +1437,15 @@ sterling's, the franc's and the Deutsche Mark's.
     of the mark and the guilder from 10 May 1971, the Swiss franc's revaluation of that day, Turkey 1970, Ecuador
     1970, Yugoslavia 1971, and new par values for Malta, Jamaica, Fiji, Bermuda, the Bahamas, Zaire, Taiwan and
     Malawi. The franc's and the mark's 1969 changes and Canada's 1970 float now cite the IMF (A). Austria's
-    revaluation of May 1971 is mentioned there without its date or rate.
+    revaluation of May 1971 is mentioned there without its date or rate. Its tie to the Deutsche Mark from July
+    1976 is marked, from Wikipedia ("Austrian schilling"), by year.
   - The returns to gold between the wars: fourteen of 1925–1929 are dated from the League's 1929 year-book
     (p. 236), without most of their rates, whose cells the scan garbles; sterling's, the Australian pound's and
-    the South African pound's of 1925 from Wikipedia, by year. The Reichsmark's of 1924, the rates, and official
-    sources for 1925 remain.
+    the South African pound's of 1925 from Wikipedia, by year. The Reichsmark's of 30 August 1924 is dated from
+    Wikipedia ("Rentenmark") and rated from the Fed's _Banking and Monetary Statistics, 1914–1941_ (p. 531:
+    "1924-Jan. 1934, 1 Reichsmark = $0.2382", the rate the Fed converts the Reichsbank's gold at; 4.198 to the
+    dollar, derived), tier B. That volume's other conversion rates (pp. 528–535) give months only and four
+    places, too coarse for event rates. The rates, and official sources for 1925, remain.
   - After 1972: the IMF's annual reports for 1973–1980 (downloaded by the user) added 16 events, from the
     revaluations of the mark, guilder and krone in 1973 and the dollar's devaluation of 18 October 1973 to the EMS
     realignments of 1979; some only by year (the rand's and the Australian dollar's in 1974, the Scandinavian
@@ -1449,7 +1453,8 @@ sterling's, the franc's and the Deutsche Mark's.
     the SDR, is not used. Still open: exact days for those, and events after 1980 from official sources (the
     IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_).
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
-    source read here says currency by currency.
+    source read here says currency by currency. The IMF's report for 1950 (Appendix I, pp. 88–89) gives only the
+    date each was announced, the same days as now.
   - **Settled 2026-12-16:** the Moroccan dirham. The IMF's report for 1960 (p. 124) says its par value was agreed
     on 16 October 1959 and calls it "a new currency unit, equal to 100 Moroccan francs"; Wikipedia dates its
     introduction 16 October 1960, the same day a year later. The user chose the IMF's year: the MAF → MAD link is

@@ -68,6 +68,17 @@ describe('currency events (R-100)', () => {
 		});
 	});
 
+	it('puts the Reichsmark on gold in 1924 at the old mark’s parity', () => {
+		expect(find('X-DER', '1924-08-30')).toMatchObject({
+			kind: 'peg',
+			tier: 'B',
+			rate: 4.198,
+			against: 'USD',
+			source: 'event-fed-bms'
+		});
+		expect(find('ATS', '1976')).toMatchObject({ kind: 'peg', tier: 'B' });
+	});
+
 	it('takes the changes after 1972 that the IMF’s reports date', () => {
 		expect(find('USD', '1973-10-18')).toMatchObject({ kind: 'devaluation', tier: 'A' });
 		expect(find('DEM', '1973-06-29')).toMatchObject({ kind: 'revaluation' });

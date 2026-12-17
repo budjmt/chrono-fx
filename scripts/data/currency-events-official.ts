@@ -5,7 +5,7 @@
  * docs/research/investigations/R-100-currency-events/findings.json. An entry with `replaces` corrects or
  * re-cites a Wikipedia event in currency-events.ts: its fields win, the rest (and its quote) are kept.
  */
-import { book, type BookId, type Citation } from './cite.js';
+import { book, wiki, type BookId, type Citation } from './cite.js';
 import type { CurrencyEvent } from '../../src/lib/domain/types.js';
 
 export interface OfficialEvent {
@@ -5130,6 +5130,27 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 				'imf-ar-1980',
 				47,
 				'the Danish authorities announced a further devaluation of 4.76 per cent of the krone against all other participating currencies.'
+			)
+		]
+	},
+	// The Reichsmark of 30 August 1924, back on gold at the pre-war mark's parity: the Fed's rate for
+	// converting the Reichsbank's gold (p. 531, "1924-Jan. 1934"), as dollars per mark; 4.198 is derived.
+	{
+		record: 'BMS14-X-DER-1924',
+		event: {
+			currency: 'X-DER',
+			date: '1924-08-30',
+			kind: 'peg',
+			tier: 'B',
+			rate: 4.198,
+			against: 'USD',
+			text: 'The Reichsmark, legal tender from 30 August, back on gold at the old mark’s parity, under the Dawes Plan.'
+		},
+		cites: [
+			b('fed-bms-1914-1941', 531, '1924-Jan. 1934, 1 Reichsmark = $0.2382'),
+			wiki(
+				'Rentenmark',
+				'The Reichsmark became the new legal tender on 30 August 1924, equal in value to the Rentenmark; this marked a return to a gold-backed currency in connection with the implementation of the Dawes Plan.'
 			)
 		]
 	},

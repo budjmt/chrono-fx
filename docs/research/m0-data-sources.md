@@ -2066,6 +2066,10 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   the footnotes to the exchange-rate charts (1971 pp. 136–137) give 20 more events, tier A, from the franc's
   devaluation of August 1969 to the floats of the mark and the guilder from 10 May 1971; three Fed-dated events
   (the franc and the mark in 1969, Canada in 1970) now cite the IMF.
+- **The Reichsmark of 1924 (2026-12-16, R-100):** a peg on 30 August 1924 (Wikipedia, "Rentenmark") at 4.198
+  to the dollar, derived from the Fed's _Banking and Monetary Statistics, 1914–1941_, p. 531 ("1924-Jan. 1934,
+  1 Reichsmark = $0.2382", its rate for the Reichsbank's gold), tier B. The PDF's page is one less than the
+  printed one (offset −1 in `cite.ts`). Also the schilling's tie to the mark in 1976, from Wikipedia, by year.
 - **The IMF's reports for 1973–1980 (2026-12-16, R-100):** downloaded by the user; © IMF, kept in `.cache/`.
   16 events from their narrative (1974 pp. 54–55, 1975 pp. 65–66, 1978 p. 24, 1980 p. 47), tier A: the 1973
   revaluations of the mark, guilder and krone, the dollar's devaluation of 18 October 1973, the franc's and the
