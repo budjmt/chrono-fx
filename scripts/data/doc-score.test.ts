@@ -25,6 +25,21 @@ describe('yearInText', () => {
 		expect(yearInText(-210, 'in 1211 bce')).toBe(false);
 		expect(yearInText(-210, 'in 211 ce')).toBe(false);
 	});
+	it('reads the first year of a range before the common era', () => {
+		expect(yearInText(-2699, 'the period spanning c. 2700 – c. 2200 bc.')).toBe(true);
+		expect(yearInText(-1548, 'new kingdom (1549–1069 bc)')).toBe(true);
+		expect(yearInText(-2699, 'from 2700 to 2200 ce')).toBe(false);
+	});
+	it('reads a year that opens or closes a century from the century named', () => {
+		expect(yearInText(1001, 'used in eastern europe from the 11th century.')).toBe(true);
+		expect(yearInText(1399, 'since the 14th century, when coins started to be minted')).toBe(true);
+		expect(yearInText(1399, 'in the 14th-century charters')).toBe(true);
+		expect(yearInText(1100, 'ruling delhi in the 11th century')).toBe(false);
+		expect(yearInText(201, 'from the 3rd century')).toBe(true);
+		expect(yearInText(1101, 'from the 11th century')).toBe(false);
+		expect(yearInText(1050, 'from the 11th century')).toBe(false);
+		expect(yearInText(1001, 'from the 111th century')).toBe(false);
+	});
 	it('reads an archon year by its first year', () => {
 		expect(yearInText(-41, 'the end of the new style silver in 42/1 b.c.')).toBe(true);
 		expect(yearInText(-40, 'the end of the new style silver in 42/1 b.c.')).toBe(false);

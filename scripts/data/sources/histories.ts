@@ -1165,6 +1165,12 @@ export const HISTORIES: History[] = [
 		id: 'X-EGB',
 		excerpts: [
 			en(
+				wiki(
+					'Old Kingdom of Egypt',
+					'In ancient Egyptian history, the Old Kingdom is the period spanning c. 2700 – c. 2200 BC.'
+				)
+			),
+			en(
 				DEBEN(
 					'From the Middle Kingdom date deben weight units used for particular metals, referred to as copper deben and gold deben, the former being about twice as heavy (27 g (0.95 oz; 0.87 ozt)) as the latter.'
 				)
@@ -1196,6 +1202,12 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-EGG',
 		excerpts: [
+			en(
+				wiki(
+					'Old Kingdom of Egypt',
+					'In ancient Egyptian history, the Old Kingdom is the period spanning c. 2700 – c. 2200 BC.'
+				)
+			),
 			en(
 				DEBEN(
 					'Stone weights from the Old Kingdom have been found, weighing about 13.6 g (0.48 oz; 0.44 ozt), giving presumed value of the gold deben, e.g. the weighing stone of king Userkaf. The same unit was used for the jasper weighing stone of the First Intermediate Period king Nebkaure Khety. From the Middle Kingdom date deben weight units used for particular metals, referred to as copper deben and gold deben, the former being about twice as heavy (27 g (0.95 oz; 0.87 ozt)) as the latter.'
