@@ -1420,6 +1420,12 @@ The Spanish-Filipino peso (`X-PHF`, 1857–1903; 100 céntimos, 160 cuartos), fr
 standard" of 1877–1897 has no stated value. Its display link to the Philippine peso of 1903 replaces the Mexican peso's.
 The Gold Coast's gold dust passed at £3 12s the ounce of 16 ackies, each of 6 takus (Chalmers p. 212, to its
 demonetisation in 1889): a weight of gold rated in sterling, not a currency, so not added.
+Predecessors still missing after the 2026-12-17 check, each with what its cached English article gives: the Netherlands
+Indies guilder (1817; the British Java rupee was worth 30 stuivers, and the Indies government issued credit paper in
+guilders from 1815, but no rate between them is stated); the New Hebrides franc (1941; "Until World War II, the New
+Hebrides used the French franc and the British and Australian pounds", no rate for the Free French notes); the
+Uruguayan peso of 1862, the Albanian gold franc (1926) and the Mozambican real (1801), whose articles say nothing of what
+came before; and the Neapolitan ducat, whose start (1734) is a change of dynasty, not of money.
 Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
 the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German
