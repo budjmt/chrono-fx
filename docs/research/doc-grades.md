@@ -230,7 +230,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-LYP    | Libyan pound                              | B (8)  | A (9)  |                           | 600+ characters of text                                           |
 | X-MAC    | Massachusetts pound                       | A (9)  | A (9)  |                           | a symbol                                                          |
 | X-MDC    | Maryland pound                            | B (8)  | A (9)  |                           | a symbol                                                          |
-| X-MMR    | Burmese rupee                             | B (7)  | A (9)  |                           | a symbol                                                          |
 | X-MSC    | Montserrat pound                          | D (4)  | A (9)  |                           | 600+ characters of text                                           |
 | X-MUD    | Mauritian dollar                          | A (9)  | A (9)  |                           | a symbol                                                          |
 | X-MWP    | Malawian pound                            | A (9)  | A (9)  |                           | 600+ characters of text                                           |
@@ -479,6 +478,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-LUR    | Luxembourg franc (1854–1941)              | A (9)  | A (10) |                           |                                                                   |
 | X-LVT    | Latvian lats (1922–1940)                  | A (9)  | A (10) |                           |                                                                   |
 | X-MGC    | Madagascar–Comores CFA franc              | C (5)  | A (10) |                           |                                                                   |
+| X-MMR    | Burmese rupee                             | B (8)  | A (10) |                           |                                                                   |
 | X-NFD    | Newfoundland dollar                       | B (8)  | A (10) |                           |                                                                   |
 | X-NOR    | Norwegian speciedaler                     | B (7)  | A (10) | Norwegian speciedaler     |                                                                   |
 | X-OTL    | Ottoman lira                              | A (10) | A (10) |                           |                                                                   |

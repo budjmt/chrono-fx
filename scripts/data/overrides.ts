@@ -8717,6 +8717,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Kapaunen 1 fl. 42 kr.'
 		)
 	},
+	// Before the amount: “Rs. 45,326”.
+	'X-MMR': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Report on the Administration of Burma for the year 1907–08 (Rangoon, Government Printing, Burma, 1908), p. 15',
+			'https://archive.org/details/india.history.resource.108078/page/n44',
+			'Akyab Rs. 45,326, Kyaukpyu Rs. 10,927'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9692,6 +9702,22 @@ export const CITED_SYMBOLS: Record<
 			'Úřední svaz pro cizinecký ruch, Kam letos na dovolenou? Země Moravskoslezská (1946), p. 31',
 			'https://archive.org/details/kam_letos_na_dovolenou-zeme_moravskoslezska/page/n30',
 			'denní pense včetně ubytování 100 Kčs, snídaně 18 Kčs, oběd 25 Kčs'
+		)
+	},
+	'X-MMR': {
+		symbol: 'Rs.',
+		cite: read(
+			'Report on the Administration of Burma for the year 1907–08 (Rangoon, Government Printing, Burma, 1908), p. 15',
+			'https://archive.org/details/india.history.resource.108078/page/n44',
+			'Akyab Rs. 45,326, Kyaukpyu Rs. 10,927'
+		)
+	},
+	'X-ROE': {
+		symbol: 'lei',
+		cite: read(
+			'Filatelia (Bucharest), 1945, pp. 8–9, “1944 în filatelia română”',
+			'https://archive.org/details/revista-filatelia-1945/page/n5',
+			'— 10 lei + 40 lei suprataxă, de culoare violet deschis.'
 		)
 	},
 	'X-LTS': {
