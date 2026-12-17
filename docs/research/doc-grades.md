@@ -316,7 +316,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | YDD      | Yemeni Dinar                              | A (9)  | A (9)  |                           | 600+ characters of text                                                                                 |
 | YER      | Yemeni Rial                               | A (9)  | A (9)  |                           | its years in the text                                                                                   |
 | YUM      | Yugoslavian New Dinar (1994–2002)         | C (5)  | A (9)  |                           | a symbol                                                                                                |
-| YUN      | Yugoslavian Convertible Dinar (1990–1992) | C (5)  | A (9)  |                           | a symbol                                                                                                |
 | YUR      | Yugoslavian Reformed Dinar (1992–1993)    | C (5)  | A (9)  |                           | a symbol                                                                                                |
 | ZAR      | South African Rand                        | A (9)  | A (9)  |                           | its years in the text                                                                                   |
 | ADP      | Andorran Peseta                           | C (6)  | A (10) | Andorran peseta           |                                                                                                         |
@@ -511,6 +510,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | XEU      | European Currency Unit                    | A (10) | A (10) |                           |                                                                                                         |
 | XOF      | West African CFA Franc                    | A (10) | A (10) |                           |                                                                                                         |
 | YUD      | Yugoslavian Hard Dinar (1966–1990)        | C (6)  | A (10) |                           |                                                                                                         |
+| YUN      | Yugoslavian Convertible Dinar (1990–1992) | C (6)  | A (10) |                           |                                                                                                         |
 | ZMW      | Zambian Kwacha                            | B (8)  | A (10) |                           |                                                                                                         |
 | ZRN      | Zairean New Zaire (1993–1998)             | B (7)  | A (10) |                           |                                                                                                         |
 | ZRZ      | Zairean Zaire (1971–1993)                 | B (7)  | A (10) |                           |                                                                                                         |

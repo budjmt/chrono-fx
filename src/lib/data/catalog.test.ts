@@ -410,7 +410,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			MCF: 'F',
 			'X-HTB': 'g.',
 			ALK: 'Lek',
-			'X-HTA': 'g.'
+			'X-HTA': 'g.',
+			YUN: 'din'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });

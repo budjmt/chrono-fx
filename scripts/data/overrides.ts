@@ -9512,6 +9512,15 @@ export const CITED_SYMBOLS: Record<
 		),
 		note: 'The list of the publisher’s other books above it heads its column of prices “Lekë”, the plural.'
 	},
+	YUN: {
+		symbol: 'din',
+		cite: read(
+			'Dolenjski list (Novo mesto), no. 19 (2177), 9 May 1991, p. 3 (dLib.si)',
+			'https://www.dlib.si/details/URN:NBN:SI:DOC-1LCBTVUD',
+			'sadike paradižnika in paprike, ki so jih prodajali po 10 din, paprika je bila 5 din cenejša'
+		),
+		note: 'Without the full stop of the dinars before it; the same report writes “po 20 dinarjev šopek”.'
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(
