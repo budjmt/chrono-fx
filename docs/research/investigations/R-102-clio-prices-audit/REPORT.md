@@ -75,3 +75,13 @@ der Preisbewegung in der Schweiz – Landesindex der Konsumentenpreise 1800–20
 
 Economies outside Macrohistory's 18. The League of Nations' yearbooks (1913–1944, in `.cache/books/`) could check
 those, but their text layers are poor OCR; that is transcription work for Codex.
+
+## Exchange rates (2026-12-17, a first look)
+
+The same comparison for exchange rates (Macrohistory's `xrusd`, 15 currencies, 1871–1949, years more than 10
+points apart) is not a usable check as it stands. Most differences are a year out of step: Sweden and Norway in
+1931–34 (the app's +37–40% falls in 1932, Macrohistory's +44–45% in 1931), which suggests Macrohistory gives
+end-of-year rates where the app gives yearly averages (an inference, not checked in its documentation). Others are
+Macrohistory's own: sterling up 34% in 1946 and 20% in 1947, when it was fixed at $4.03; the lira up 1,044% in
+1942. And some are choices the app made on purpose: Japan 1947–48 at parallel-market rates (Reinhart–Rogoff), where
+Macrohistory has the official ones. Australia, Finland and Portugal agree in every year. No change proposed.
