@@ -8707,6 +8707,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'매 조합당 평균 256만원, 호당 평균 4만4,000원에 해당된다'
 		)
 	},
+	// After the amount: “1 fl. 42 kr.”.
+	'X-DES': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Münchener Tages-Anzeiger, 1865, no. 58, p. 870, market prices',
+			'https://archive.org/details/bub_gb_xH9EAAAAcAAJ/page/n11',
+			'Kapaunen 1 fl. 42 kr.'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9586,6 +9596,46 @@ export const CITED_SYMBOLS: Record<
 			'Institut de recherches agronomiques de Madagascar, 1959, no. 3, Service de recherches appliquées à la protection des végétaux, p. 189',
 			'https://archive.org/details/institut-de-recherches-agronomiques-madagascar_1959_3/page/n204',
 			'le prix de revient de ce genre d’intervention est encore trop élevé à Madagascar (800 fr. CFA par ha)'
+		)
+	},
+	'X-DET': {
+		symbol: 'Thlr.',
+		cite: read(
+			'Neue Preußische Zeitung (Berlin), no. 195, 23 August 1851, front page',
+			'https://archive.org/details/per_kreuz-zeitung_neue-preuische-zeitung_1851-08-23_195/page/n0',
+			'fiel ein Gewinn von 200 Thlr. auf Nr. 38,914'
+		)
+	},
+	'X-DES': {
+		symbol: 'fl.',
+		cite: read(
+			'Münchener Tages-Anzeiger, 1865, no. 58, p. 870, market prices',
+			'https://archive.org/details/bub_gb_xH9EAAAAcAAJ/page/n11',
+			'Kapaunen 1 fl. 42 kr.'
+		)
+	},
+	'X-DKR': {
+		symbol: 'Rbd.',
+		cite: read(
+			'A. F. Bergsøe, Den danske stats statistik (Copenhagen, 1844), p. 187',
+			'https://archive.org/details/dendanskestatss01berggoog/page/n195',
+			'for en Karl 24—28 Rbd.'
+		)
+	},
+	'X-SER': {
+		symbol: 'rdr',
+		cite: read(
+			'Wermlands-Posten (Carlstad), no. 1, 1853, last page, commercial notices',
+			'https://archive.org/details/wermlands-posten-1853/page/n5',
+			'Godt Hwete gäller 24 rdr'
+		)
+	},
+	'X-RSN': {
+		symbol: 'дин.',
+		cite: read(
+			'Доситеј Обрадовић, Басне (Belgrade, Српска књижевна задруга, 1895), the society’s list of its books',
+			'https://archive.org/details/basneobr02obrauoft/page/n5',
+			'свеска II. Цена 2 дин.'
 		)
 	},
 	'X-LTS': {
