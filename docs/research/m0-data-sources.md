@@ -2066,6 +2066,12 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   the footnotes to the exchange-rate charts (1971 pp. 136–137) give 20 more events, tier A, from the franc's
   devaluation of August 1969 to the floats of the mark and the guilder from 10 May 1971; three Fed-dated events
   (the franc and the mark in 1969, Canada in 1970) now cite the IMF.
+- **The IMF's reports for 1973–1980 (2026-12-16, R-100):** downloaded by the user; © IMF, kept in `.cache/`.
+  16 events from their narrative (1974 pp. 54–55, 1975 pp. 65–66, 1978 p. 24, 1980 p. 47), tier A: the 1973
+  revaluations of the mark, guilder and krone, the dollar's devaluation of 18 October 1973, the franc's and the
+  peseta's floats of January 1974, Costa Rica's par value of April 1974, Iceland's devaluation of 2 September 1974,
+  the rand's and the Australian dollar's moves of 1974 and Fiji's basket of 1975 (by year), the Scandinavian
+  devaluations of 1977 (by year) and the EMS realignments of September and November 1979.
 - **Returns to gold, 1925–1929 (2026-12-16, R-100):** fourteen stabilisations dated from the notes to the New
   York exchange table of the League's _Statistical Year-Book 1929_ (p. 236, B): Chile, Finland, Belgium, Brazil,
   Siam, Poland, Ecuador, India, Italy, Greece, France, Bolivia, Bulgaria and Czechoslovakia. The notes date Belgium's,

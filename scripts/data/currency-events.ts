@@ -2108,14 +2108,14 @@ const keyOf = (e: { currency: string; date: string; kind: string }) =>
 const OFFICIAL_SOURCES: Record<string, Source> = {
 	imf: {
 		id: 'event-imf',
-		name: 'International Monetary Fund, Annual Reports of the Executive Directors, 1947–1972, and press releases of September 1949',
+		name: 'International Monetary Fund, Annual Reports, 1947–1980, and press releases of September 1949',
 		url: 'https://www.imf.org/external/pubs/ft/ar/archive/',
 		ref: {
 			type: 'report',
 			author: 'International Monetary Fund',
 			date: '1947',
-			title: 'Annual report of the Executive Directors',
-			detail: 'fiscal years 1947–1972',
+			title: 'Annual report',
+			detail: 'fiscal years 1947–1980',
 			url: 'https://www.imf.org/external/pubs/ft/ar/archive/'
 		}
 	},

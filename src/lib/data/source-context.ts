@@ -59,7 +59,7 @@ export const CONTEXT: Record<
 		group: 'lineage',
 		tier: 'A',
 		context:
-			'Par values agreed with the IMF from December 1946, and their changes to 1972, marked on the currencies’ lines in the lineage timeline. Rates per SDR in the realignment of December 1971 are turned into dollar rates by the dollar’s own rate in the same table.'
+			'Par values agreed with the IMF from December 1946, their changes to 1973, and the floats, pegs and realignments its reports date to 1980, marked on the currencies’ lines in the lineage timeline. Rates per SDR in the realignment of December 1971 are turned into dollar rates by the dollar’s own rate in the same table.'
 	},
 	'event-fed-bms': {
 		group: 'lineage',

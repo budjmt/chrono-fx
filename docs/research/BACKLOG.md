@@ -1442,8 +1442,12 @@ sterling's, the franc's and the Deutsche Mark's.
     (p. 236), without most of their rates, whose cells the scan garbles; sterling's, the Australian pound's and
     the South African pound's of 1925 from Wikipedia, by year. The Reichsmark's of 1924, the rates, and official
     sources for 1925 remain.
-  - The post-1972 events from official sources (the IMF's _Annual Report on Exchange Arrangements and Exchange
-    Restrictions_). The IMF's site refuses scripted downloads (403), so its reports need downloading by hand.
+  - After 1972: the IMF's annual reports for 1973–1980 (downloaded by the user) added 16 events, from the
+    revaluations of the mark, guilder and krone in 1973 and the dollar's devaluation of 18 October 1973 to the EMS
+    realignments of 1979; some only by year (the rand's and the Australian dollar's in 1974, the Scandinavian
+    devaluations of 1977). The 1973 report's par-value table, mostly currencies following the dollar against
+    the SDR, is not used. Still open: exact days for those, and events after 1980 from official sources (the
+    IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_).
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
     source read here says currency by currency.
   - **Settled 2026-12-16:** the Moroccan dirham. The IMF's report for 1960 (p. 124) says its par value was agreed

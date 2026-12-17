@@ -68,6 +68,12 @@ describe('currency events (R-100)', () => {
 		});
 	});
 
+	it('takes the changes after 1972 that the IMF’s reports date', () => {
+		expect(find('USD', '1973-10-18')).toMatchObject({ kind: 'devaluation', tier: 'A' });
+		expect(find('DEM', '1973-06-29')).toMatchObject({ kind: 'revaluation' });
+		expect(find('DKK', '1979-11-30')).toMatchObject({ kind: 'devaluation', source: 'event-imf' });
+	});
+
 	it('dates the returns to gold of the 1920s from the League’s 1929 year-book', () => {
 		expect(find('INR', '1927-04-01')).toMatchObject({ kind: 'peg', against: 'GBP', tier: 'B' });
 		expect(find('INR', '1927-04-01')!.rate).toBeCloseTo(240 / 18, 3);

@@ -4856,6 +4856,283 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 			)
 		]
 	},
+	// From the IMF's reports for 1974–1980: the changes after the par values ended that they date.
+	{
+		record: 'IMF74-DEM-1973',
+		event: {
+			currency: 'DEM',
+			date: '1973-06-29',
+			kind: 'revaluation',
+			tier: 'A',
+			text: 'The Deutsche Mark revalued by a further 5.5%, within the European joint float.'
+		},
+		cites: [
+			b(
+				'imf-ar-1974',
+				54,
+				'On June 29, 1973 the German authorities communicated to the Fund a new central rate that revalued the deutsche mark by a further 5.5 per cent.'
+			)
+		]
+	},
+	{
+		record: 'IMF74-NLG-1973',
+		event: {
+			currency: 'NLG',
+			date: '1973-09-17',
+			kind: 'revaluation',
+			tier: 'A',
+			text: 'The guilder revalued by 5%, within the European joint float.'
+		},
+		cites: [
+			b(
+				'imf-ar-1974',
+				54,
+				'the Netherlands and Norway also revalued their currencies by 5 per cent',
+				'new central rates were communicated to the Fund by the Netherlands, effective September 17'
+			)
+		]
+	},
+	{
+		record: 'IMF74-NOK-1973',
+		event: {
+			currency: 'NOK',
+			date: '1973-11-16',
+			kind: 'revaluation',
+			tier: 'A',
+			text: 'The krone revalued by 5%, within the European joint float.'
+		},
+		cites: [
+			b(
+				'imf-ar-1974',
+				54,
+				'the Netherlands and Norway also revalued their currencies by 5 per cent',
+				'and by Norway, effective November 16'
+			)
+		]
+	},
+	{
+		record: 'IMF74-USD-1973',
+		event: {
+			currency: 'USD',
+			date: '1973-10-18',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'The dollar’s par value lowered by 10%, as proposed in February, after the Congress approved it.'
+		},
+		cites: [
+			b(
+				'imf-ar-1974',
+				54,
+				'the United States proposed and the Fund concurred in a change of the par value of the U.S. dollar effective October 18, 1973, thereby formalizing the devaluation proposed in February.'
+			)
+		]
+	},
+	{
+		record: 'IMF74-FRF-1974',
+		event: {
+			currency: 'FRF',
+			date: '1974-01-21',
+			kind: 'float',
+			tier: 'A',
+			text: 'The franc left the European joint float, at first for six months.'
+		},
+		cites: [
+			b(
+				'imf-ar-1974',
+				55,
+				'it had decided that from January 21, for a period of six months and on a provisional basis, the exchange rate between the French franc and certain other currencies in the official market would not necessarily be confined within predetermined margins'
+			)
+		]
+	},
+	{
+		record: 'IMF74-ESP-1974',
+		event: {
+			currency: 'ESP',
+			date: '1974-01-22',
+			kind: 'float',
+			tier: 'A',
+			text: 'The peseta no longer held within its margins against the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-ar-1974',
+				55,
+				'Spain similarly discontinued from January 22 observance of specified margins in exchange transactions between the peseta and the U.S. dollar.'
+			)
+		]
+	},
+	{
+		record: 'IMF74-CRC-1974',
+		event: {
+			currency: 'CRC',
+			date: '1974-04-25',
+			kind: 'peg',
+			tier: 'A',
+			text: 'A new par value, in a reform of the exchange system.'
+		},
+		cites: [
+			b(
+				'imf-ar-1974',
+				55,
+				'In the context of a reform of its exchange system, Costa Rica adopted a new par value, effective April 25, 1974.'
+			)
+		]
+	},
+	{
+		record: 'IMF75-ISJ-1974',
+		event: {
+			currency: 'ISJ',
+			date: '1974-09-02',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued by 17% against the US dollar, as the exchange market reopened after ten days’ suspension.'
+		},
+		cites: [
+			b(
+				'imf-ar-1975',
+				65,
+				'On September 2, 1974 the Icelandic authorities reopened the exchange market after trading had been suspended for the period August 21-30, 1974 and depreciated the krona/U.S. dollar rate by 17 per cent.'
+			)
+		]
+	},
+	{
+		record: 'IMF75-ZAR-1974',
+		event: {
+			currency: 'ZAR',
+			date: '1974',
+			kind: 'float',
+			tier: 'A',
+			text: 'The rand no longer pegged to the US dollar: a managed float, from mid-1974.'
+		},
+		cites: [
+			b(
+				'imf-ar-1975',
+				65,
+				'noted the circumstances that led South Africa to cease pegging the rand to the U.S. dollar and to adopt an exchange rate policy of independent managed floating'
+			)
+		]
+	},
+	{
+		record: 'IMF75-AUD-1974',
+		event: {
+			currency: 'AUD',
+			date: '1974',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued against the US dollar in the third quarter, and its fixed rate to it ended; set daily against its trading partners’ currencies.'
+		},
+		cites: [
+			b(
+				'imf-ar-1975',
+				65,
+				'noted the circumstances that led Australia to depreciate the Australian dollar in terms of the U.S. dollar, to discontinue the fixed exchange rate relationship between the Australian dollar and the U.S. dollar, and to determine exchange rates daily to maintain the effective value of the Australian dollar.'
+			)
+		]
+	},
+	{
+		record: 'IMF75-FJD-1975',
+		event: {
+			currency: 'FJD',
+			date: '1975',
+			kind: 'peg',
+			tier: 'A',
+			text: 'Pegged to a basket of its main trading partners’ currencies instead of the US dollar, in April.'
+		},
+		cites: [
+			b(
+				'imf-ar-1975',
+				66,
+				'The Fund noted the decision of Fiji to maintain the value of its currency in terms of a weighted basket of the currencies of major trading partners rather than in terms of the U.S. dollar.'
+			)
+		]
+	},
+	{
+		record: 'IMF78-SEK-1977',
+		event: {
+			currency: 'SEK',
+			date: '1977',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued twice, in April and August; it left the European joint float in August.'
+		},
+		cites: [
+			b(
+				'imf-ar-1978',
+				24,
+				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August, with Sweden leaving the',
+				'on the latter occasion'
+			)
+		]
+	},
+	{
+		record: 'IMF78-DKK-1977',
+		event: {
+			currency: 'DKK',
+			date: '1977',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued twice within the European joint float, in April and August.'
+		},
+		cites: [
+			b(
+				'imf-ar-1978',
+				24,
+				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August'
+			)
+		]
+	},
+	{
+		record: 'IMF78-NOK-1977',
+		event: {
+			currency: 'NOK',
+			date: '1977',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'Devalued twice within the European joint float, in April and August, and again in February 1978.'
+		},
+		cites: [
+			b(
+				'imf-ar-1978',
+				24,
+				'Sweden, Denmark, and Norway devalued twice during 1977, in April and in August',
+				'and Norway devalued again in February 1978.'
+			)
+		]
+	},
+	{
+		record: 'IMF80-DEM-1979',
+		event: {
+			currency: 'DEM',
+			date: '1979-09-23',
+			kind: 'revaluation',
+			tier: 'A',
+			text: 'The Deutsche Mark revalued in the European Monetary System: by 5% against the Danish krone, 2% against the others.'
+		},
+		cites: [
+			b(
+				'imf-ar-1980',
+				47,
+				'On September 23, 1979 the deutsche mark was revalued by 5 per cent against the Danish krone and by 2 per cent against the other participating currencies.'
+			)
+		]
+	},
+	{
+		record: 'IMF80-DKK-1979',
+		event: {
+			currency: 'DKK',
+			date: '1979-11-30',
+			kind: 'devaluation',
+			tier: 'A',
+			text: 'The krone devalued by 4.76% against the other currencies of the European Monetary System.'
+		},
+		cites: [
+			b(
+				'imf-ar-1980',
+				47,
+				'the Danish authorities announced a further devaluation of 4.76 per cent of the krone against all other participating currencies.'
+			)
+		]
+	},
 	// The returns to gold of 1925–1929, from the notes to the exchange table of the League's 1929 year-book
 	// (p. 236). Rates only where the note states one; the table's parities are too garbled in the scan to quote.
 	{

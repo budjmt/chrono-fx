@@ -1909,6 +1909,62 @@ export const BOOKS = {
 		offset: 13,
 		ocrPages: [38, 62, 63, 64]
 	},
+	'imf-ar-1973': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1973',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1973.pdf',
+		file: '.cache/sources/ar1973.pdf',
+		offset: 13
+	},
+	'imf-ar-1974': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1974',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1974.pdf',
+		file: '.cache/sources/ar1974.pdf',
+		offset: 15
+	},
+	'imf-ar-1975': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1975',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1975.pdf',
+		file: '.cache/sources/ar1975.pdf',
+		offset: 15
+	},
+	'imf-ar-1976': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1976',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1976.pdf',
+		file: '.cache/sources/ar1976.pdf',
+		offset: 13
+	},
+	'imf-ar-1977': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1977',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1977.pdf',
+		file: '.cache/sources/ar1977.pdf',
+		offset: 13
+	},
+	'imf-ar-1978': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Board for the financial year ended April 30, 1978',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1978.pdf',
+		file: '.cache/sources/ar1978.pdf',
+		offset: 13
+	},
+	'imf-ar-1979': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Board for the financial year ended April 30, 1979',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1979.pdf',
+		file: '.cache/sources/ar1979.pdf',
+		offset: 15
+	},
+	'imf-ar-1980': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Board for the financial year ended April 30, 1980',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1980.pdf',
+		file: '.cache/sources/ar1980.pdf',
+		offset: 15
+	},
 	// R-100: the IMF's press releases Nos. 91–106 of September 18–23, 1949 (the devaluations after
 	// sterling's), in the William McChesney Martin Jr. papers on FRASER. Unnumbered: PDF pages.
 	'imf-pr-1949-09': {
