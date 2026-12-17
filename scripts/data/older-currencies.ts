@@ -1917,6 +1917,60 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
+		// R-095: Manchukuo's yuan, tied to the yen at par from September 1935 (curation.ts).
+		id: 'X-CNM',
+		name: 'Manchukuo yuan',
+		aliases: ['Central Bank of Manchou', 'Manchuria', 'Manchukuo'],
+		issuers: ['CN'],
+		region: 'asia',
+		years: [1932, 1945],
+		economy: 'CN',
+		cite: wiki(
+			'Manchukuo yuan',
+			'The Manchukuo yuan was the official unit of currency of Manchukuo, from June 1932 to August 1945.'
+		),
+		units: {
+			units: [u(10, 'jiao', 'jiao'), u(100, 'fen', 'fen')],
+			quote: 'The Yuan was subdivided into 10 jiao (角), 100 fen (分) or 1000 li (釐).'
+		}
+	},
+	{
+		// R-095: the yuan of the Federal (United) Reserve Bank of China in Peking, at par with the yen
+		// from March 1938 (curation.ts).
+		id: 'X-CNF',
+		name: 'Federal Reserve Bank of China yuan',
+		aliases: [
+			'United Reserve Bank',
+			'Federated Reserve Bank',
+			'lianyin-quan',
+			'Tientsin yuan',
+			'North China'
+		],
+		issuers: ['CN'],
+		region: 'asia',
+		years: [1938, 1945],
+		economy: 'CN',
+		cite: wiki(
+			'United Reserve Bank',
+			'Based in Peiping, it operated between March 1938 and August 1945.'
+		)
+	},
+	{
+		// R-095: the Central Reserve Bank's yuan in Nanking, at par with the Chinese yuan (fabi) in
+		// 1941 (curation.ts, lineage.ts).
+		id: 'X-CNN',
+		name: 'Central Reserve Bank of China yuan',
+		aliases: ['Central Reserve Bank', 'Nanking yuan', 'Wang Jingwei regime'],
+		issuers: ['CN'],
+		region: 'asia',
+		years: [1941, 1945],
+		economy: 'CN',
+		cite: wiki(
+			'Central Reserve Bank of China',
+			'Based in Nanjing and Shanghai, it operated between January 1941 and August 1945.'
+		)
+	},
+	{
 		// R-095: the Serbian dinar of German-occupied Serbia, issued by the Serbian National Bank from
 		// May 1941 and pegged to the Reichsmark; at par with the Yugoslav dinar it replaced (lineage.ts).
 		id: 'X-RSO',

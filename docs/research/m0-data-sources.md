@@ -1825,7 +1825,17 @@ the user decided), with display-only links at par from the currency each replace
   30 lire to 100 dinars (16 and 24 April 1941, p. 577; Montenegro 38 to 100 from 6 October 1941, p. 248, in the
   note); to the pengő at 10 dinars (Hungary's part, by 12 July 1941, p. 263); to the Reichsmark at 0.05 (annexed
   Slovenia, 1 June 1941, p. 584). The Bulgarian part's rate is "unknown to the author" (p. 264).
-- **Open:** the Japanese issues.
+- **The League of Nations' _Statistical Year-Book 1941/42_, p. 186** (Table 93, "currency equivalents fixed",
+  read from the page image as well as the text): the Yugoslav dinar at RM 0.05, lira 0.30 then 0.38, Albanian franc
+  0.048 then 0.061, pengő 0.10 and lev 1.60 (April–June 1941), with the note "in Serbia, the old parity remains in
+  force"; the Serbian dinar's peg now cites it and is B (Lemkin's proclamation in the note). The lev, the dinar's
+  rate in the parts Bulgaria annexed, is a display-only link from `X-YUA` to `BGO` (1.60 leva). For China:
+  "Manchuria yuan = Yen 1" (September 1935), "Tientsin yuan = Yen 1" (March 1938) and "Nanking yuan = Yen 0.25 =
+  Chungking yuan 1" (December 1941). Added as the user decided: `X-CNM` (Manchukuo yuan, 1932–1945), `X-CNF`
+  (the Federal Reserve Bank of China's yuan, 1938–1945) and `X-CNN` (the Central Reserve Bank's, 1941–1945),
+  pegged to the yen (B; Nanking's C, 1941 only), and a display-only link at par from the Chinese yuan (`X-CNU`)
+  to `X-CNN`. The yen has no rates for 1942–1945, so all three stop in 1941 for now.
+- **Open:** the Japanese issues of South-East Asia and Oceania; the Mengjiang Bank's yuan; the yuans' rates after 1941.
 
 ### Soviet Russia's prices and rates by month, 1913–1924 (2026-12-16, R-096, R-098)
 

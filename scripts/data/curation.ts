@@ -808,9 +808,41 @@ export const FX_PEGS: {
 		to: 'X-DER',
 		ratio: 20,
 		years: [1941, 1944],
+		tier: 'B',
+		note: `The occupation’s rate, 20 dinars to the Reichsmark (0.05 Reichsmark to the dinar, April 1941; “in Serbia, the old parity remains in force”, the League of Nations, 1942), fixed by the German army’s proclamation to occupied Yugoslavia for the Yugoslav dinar, which the Serbian dinar replaced at par. (Wikipedia’s 250 dinars to the Reichsmark has no source.) ${citeText(lemkin(592, 'The rate of exchange is 100 dinars to 5 Reichsmarks.'))}`,
+		cite: book('lon-yearbook-1941-42', 186, [
+			'Yugoslavia: the Croat',
+			'in Serbia, the old parity remains in force'
+		])
+	},
+	// R-095: the yuans of Japan's client governments in China, at the rates the League gives (the
+	// user's choice, 2026-12-16). The yen has no rates for 1942–1945, so these stop in 1941 for now.
+	{
+		id: 'X-CNM',
+		to: 'JPY',
+		ratio: 1,
+		years: [1936, 1945],
+		tier: 'B',
+		note: 'Manchukuo’s yuan, taken off silver in October 1934, was tied to the Japanese yen at 1 yuan = 1 yen in September 1935.',
+		cite: book('lon-yearbook-1941-42', 186, 'Manchuria yuan = Yen 1')
+	},
+	{
+		id: 'X-CNF',
+		to: 'JPY',
+		ratio: 1,
+		years: [1938, 1945],
+		tier: 'B',
+		note: 'The Federal Reserve Bank of China’s yuan, issued in Peking and Tientsin from March 1938, at par with the Japanese yen.',
+		cite: book('lon-yearbook-1941-42', 186, 'Tientsin yuan = Yen 1')
+	},
+	{
+		id: 'X-CNN',
+		to: 'JPY',
+		ratio: 4,
+		years: [1941, 1941],
 		tier: 'C',
-		note: `The occupation’s rate, 20 dinars to the Reichsmark, fixed by the German army’s proclamation to occupied Yugoslavia in April 1941 for the Yugoslav dinar, which the Serbian dinar replaced at par; Lemkin’s table of the occupation rates gives the same. (Wikipedia’s 250 dinars to the Reichsmark has no source.) ${citeText(lemkin(52, '1 Reichsmark = 20.0 Yugoslav dinars'))}`,
-		cite: lemkin(592, 'The rate of exchange is 100 dinars to 5 Reichsmarks.')
+		note: 'The Central Reserve Bank’s yuan, issued in Nanking from January 1941, at 0.25 yen and one Chinese (Chungking) yuan in December 1941. Its later rates are not in this source.',
+		cite: book('lon-yearbook-1941-42', 186, ['Nanking yuan = Yen 0.25', 'Chungking yuan 1'])
 	},
 	// R-095: the two korunas that followed Czechoslovakia's, at their official rates.
 	{

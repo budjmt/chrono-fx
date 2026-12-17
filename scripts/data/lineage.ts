@@ -1485,6 +1485,21 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'In the parts of Yugoslavia occupied by Italy, Mussolini’s proclamations of 16 and 24 April 1941 fixed 30 lire to 100 dinars; in Montenegro, from 6 October 1941, dinars were exchanged at 38 lire to 100 (Lemkin, p. 248). Shown for those regions only; each converts by its own value, not through this link.'
 	}),
+	link('X-YUA', 'BGO', '1941-04', 1 / 1.6, 'B', {
+		...OFFICIAL('X-YUA → BGO', book('lon-yearbook-1941-42', 186, 'Lev 1.60 (1.94)'), 186),
+		informational: true,
+		note: 'In the parts of Yugoslavia annexed by Bulgaria, the dinar was fixed at 1.60 leva in April 1941 (the last official rate had been 1.94), and replaced by the lev; Lemkin (1944, p. 264) did not know the rate. Shown for those regions only; each converts by its own value, not through this link.'
+	}),
+	// R-095: the Central Reserve Bank's yuan, at par with the Chinese yuan it was issued beside.
+	link('X-CNU', 'X-CNN', '1941-01-06', 1, 'B', {
+		...OFFICIAL(
+			'X-CNU → X-CNN',
+			book('lon-yearbook-1941-42', 186, ['Nanking yuan = Yen 0.25', 'Chungking yuan 1']),
+			186
+		),
+		informational: true,
+		note: 'The Central Reserve Bank opened in Nanking on 6 January 1941, in Japanese-occupied China, and its yuan stood at one Chinese (Chungking) yuan, 0.25 yen, in December 1941. Shown for the occupied regions only; each converts by its own value, not through this link.'
+	}),
 	link('X-YUA', 'X-HUP', '1941-07-12', 10, 'B', {
 		...LEMKIN('X-YUA → X-HUP', 263, [
 			'Serbian dinar notes and coins ceased to be legal tender on July 12, 1941',

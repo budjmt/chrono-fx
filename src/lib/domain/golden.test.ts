@@ -1053,7 +1053,6 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// The Serbian dinar at the occupation's 20 to the Reichsmark (Lemkin 1944, p. 592); at par with
 		// the dinar it replaced and 20 to the dinar of 1944, both shown only.
 		near(amount(run(100, 'X-RSO', 1942, 'X-DER', 1942, 'cti')), 5, 1e-6);
-		expect(run(100, 'X-RSO', 1941, 'USD', 1941, 'cti')).toMatchObject({ tier: 'C' });
 		for (const [from, to, ratio] of [
 			['X-YUA', 'X-RSO', 1],
 			['X-RSO', 'X-YUF', 20],
@@ -1065,6 +1064,16 @@ describe('golden: data backlog (2026-11-30)', () => {
 				ratio,
 				informational: true
 			});
+		// The League of Nations, 1941/42, p. 186: the Serbian dinar's peg is B, and the yuans of Japan's
+		// client governments in China are tied to the yen.
+		expect(run(100, 'X-RSO', 1941, 'USD', 1941, 'cti')).toMatchObject({ tier: 'B' });
+		near(amount(run(100, 'X-CNM', 1937, 'JPY', 1937, 'cti')), 100, 1e-6);
+		near(amount(run(100, 'X-CNF', 1939, 'JPY', 1939, 'cti')), 100, 1e-6);
+		near(amount(run(100, 'X-CNN', 1941, 'JPY', 1941, 'cti')), 25, 1e-4);
+		expect(history.lineage.find((l) => l.from === 'X-YUA' && l.to === 'BGO')).toMatchObject({
+			ratio: 1 / 1.6,
+			informational: true
+		});
 		// Burma's rupee has no rate while the Japanese rupee circulated.
 		expect(at(history.fx['X-MMR']!, 1943) ?? null).toBeNull();
 		expect(at(history.fx['X-MMR']!, 1941)).toBeGreaterThan(3);

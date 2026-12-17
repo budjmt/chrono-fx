@@ -1197,6 +1197,15 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   Reichsmark in `FX_PEGS`, C; display-only links from `X-YUA` at par and to `X-YUF` at 20; Lemkin added to the
   kuna's note (still C); and display-only links for the dinar's other successors in 1941 (the lira at 30 to 100
   dinars, the pengő at 10 dinars, the Reichsmark at 0.05 in annexed Slovenia). Still open: the Japanese issues.
+- **2026-12-16, Claude Code:** the League of Nations' _Statistical Year-Book 1941/42_, p. 186 (Table 93's "currency
+  equivalents fixed", read from the page image) gives the occupation rates too: the Yugoslav dinar at RM 0.05 ("in
+  Serbia, the old parity remains in force"), 1.60 leva in the Bulgarian part (Lemkin's unknown), and for China
+  "Manchuria yuan = Yen 1" (IX.35), "Tientsin yuan = Yen 1" (III.38), "Nanking yuan = Yen 0.25 = Chungking yuan
+  1" (XII.41). Integrated as the user decided: `X-RSO`'s peg cited to it and raised to B; a display-only link
+  `X-YUA` → `BGO` at 1.60 leva; `X-CNM` (Manchukuo yuan), `X-CNF` (Federal Reserve Bank of China) and `X-CNN`
+  (Central Reserve Bank) pegged to the yen (B, B, C), with values to 1941 (the yen has none for 1942–1945), and
+  `X-CNU` → `X-CNN` at par, display-only. Still open: the Japanese issues of South-East Asia and Oceania, the
+  Mengjiang Bank, and the yuans after 1941.
 
 <a id="r-096"></a>
 
