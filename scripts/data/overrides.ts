@@ -8817,6 +8817,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Подписная цена на журнал — 3 руб. 60 коп. в месяц.'
 		)
 	},
+	// After the amount: “25 руб.”.
+	'X-SUA': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Крокодил (Moscow), no. 4 (16), 1922, front page',
+			'https://archive.org/details/1922-no-04/page/n15',
+			'Цена 25 руб. вместе с № „Рабочей Газеты“'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9945,6 +9955,14 @@ export const CITED_SYMBOLS: Record<
 			'Крокодил (Moscow), no. 15, 1949, last page, imprint',
 			'https://archive.org/details/1949-15/page/n14',
 			'Подписная цена на журнал — 3 руб. 60 коп. в месяц.'
+		)
+	},
+	'X-SUA': {
+		symbol: 'руб.',
+		cite: read(
+			'Крокодил (Moscow), no. 4 (16), 1922, front page',
+			'https://archive.org/details/1922-no-04/page/n15',
+			'Цена 25 руб. вместе с № „Рабочей Газеты“'
 		)
 	},
 	'X-LTS': {
