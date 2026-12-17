@@ -810,6 +810,14 @@ export const HISTORIES: History[] = [
 	{
 		id: 'X-BEB',
 		excerpts: [
+			fr(
+				// The OCR's slips left out: the quote is in three clean pieces.
+				doc('engel-serrure-1891-3', [
+					"L'origine de la grosse monnaie remonte, en Brabant, au règne de",
+					'Jean I (1268-1294) sous lequel nous voyons successivement apparaître',
+					'enfin le gros et le demi-gros copiés sur le gros tournois de France.'
+				])
+			),
 			en(
 				GUILDER([
 					'Philip the Good devised a monetary system in 1434 relating the new Dutch currency to that of its neighbors',
