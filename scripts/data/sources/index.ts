@@ -493,6 +493,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-17'
 		}
 	},
+	'leaming-spicer-1881': {
+		id: 'leaming-spicer-1881',
+		name: 'Leaming and Spicer, The Grants, Concessions, and Original Constitutions of New-Jersey (its coin ratings of 1681 and 1686)',
+		url: 'https://archive.org/details/grantsconcession00newj',
+		license: 'Public domain (1758; 1881 edition)',
+		ref: {
+			type: 'book',
+			author: 'Leaming, A., & Spicer, J.',
+			date: '1881',
+			title: 'The Grants, Concessions, and Original Constitutions of the Province of New-Jersey',
+			publisher: 'Somerville, NJ',
+			detail: 'Laws passed in 1686 (p. 287); laws passed in West Jersey (p. 434)',
+			url: 'https://archive.org/details/grantsconcession00newj',
+			retrieved: '2026-12-17'
+		}
+	},
 	'wiki-goa-rupia': {
 		id: 'wiki-goa-rupia',
 		name: 'Wikipedia — Portuguese Indian rupia (at par with the rupee of the rest of India)',

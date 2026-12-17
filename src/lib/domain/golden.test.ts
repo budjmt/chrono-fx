@@ -187,6 +187,13 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'GBP', 1695, 'X-BMC', 1695)).toMatchObject({ tier: 'D' });
 	});
 
+	it('New Jersey in 1681 and from 1686 by the Jerseys’ ratings of English coin', () => {
+		const g = (y: number) => amount(run(1, 'X-NJC', y, 'XAG', y, 'cti')) * 31.1034768;
+		near(g(1681), 111.3581 / 1.5, 1e-3);
+		near(g(1690), 111.3581 * (5 / (7 + 1 / 12)), 1e-3);
+		expect(run(1, 'X-NJC', 1686, 'XAG', 1686, 'cti')).toMatchObject({ tier: 'C' });
+	});
+
 	it('Virginia, New York and Maryland before McCusker, by the piece of eight', () => {
 		const g = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
 		near(g('X-VAC', 1650), (20 / 6) * 25.561, 1e-3);

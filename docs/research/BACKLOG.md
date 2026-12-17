@@ -2175,7 +2175,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   153–154) over its 4s 6d sterling: Barbados 6s, 4s 8d (both D), then 5s from 1669 (C); Bermuda 5s, 5s 4d (C), then
   6s 8d from 1686 (D, Chalmers's conjecture). Bermuda 1707–1737 (a gold standard of unknown rating) is still empty.
   Virginia 1645–1690 (6s, C; 5s from 1655, D), New York 1672–1682 (6s, C) and Maryland 1659–1701 (6s, D) go in at their
-  first ratings of the piece of eight (Crosby 1875, pp. 22, 289; Chalmers p. 6). New Jersey 1681–1702 is still empty.
+  first ratings of the piece of eight (Crosby 1875, pp. 22, 289; Chalmers p. 6). New Jersey goes in for 1681 (West Jersey,
+  the sterling shilling at 18d) and 1686–1702 (East Jersey, the crown at 7s 1d; D after 1686), from Leaming and Spicer
+  (1881 edn, pp. 434, 287); 1682–1685 is empty.
   New Hampshire 1709–1745 by Bullock's prices of silver in its bills (8s an ounce in 1709 to 35s in 1745, pp. 212,
   222, 230, 238; read from the page images), Connecticut 1709–1712 at the 6s dollar (D), Grenada 1763–1766 at the
   Windward dollar of 8s 3d (D; McCusker doubts it) and the Virgin Islands 1799–1838 at the same dollar, 16 to the

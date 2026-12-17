@@ -277,6 +277,12 @@ export const CONTEXT: Record<
 		context:
 			'The Manchukuo yuan of 1932–1934 at 23.91 g of silver, and the Mongolian tögrög of 1925–1928 at the Soviet ruble’s 18 g.'
 	},
+	'leaming-spicer-1881': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'New Jersey’s pound before McCusker’s tables, from the Jerseys’ own ratings of English coin: West Jersey 1681, East Jersey 1686.'
+	},
 	'wiki-goa-rupia': {
 		group: 'fx',
 		tier: 'D',

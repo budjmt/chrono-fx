@@ -558,9 +558,26 @@ const CROSBY = (page: number, quote: string) =>
 		quote
 	);
 const EIGHT_G = 25.561;
+/** Sterling's silver, 111.358 g to the pound from 1601 to 1816 (Allen–Unger). */
+const STERLING_G = 111.3581;
+const LEAMING = (page: number, quote: string) =>
+	read(
+		`Leaming, A., & Spicer, J. (1758; 2nd edn 1881). The Grants, Concessions, and Original Constitutions of the Province of New-Jersey. Somerville, NJ, p. ${page}`,
+		'https://archive.org/details/grantsconcession00newj',
+		quote
+	);
 const EARLY_RATINGS: Record<
 	string,
-	{ years: [Year, Year]; shillings: number; tier: Tier; how: string; cite: string }[]
+	{
+		years: [Year, Year];
+		shillings: number;
+		tier: Tier;
+		how: string;
+		cite: string;
+		/** Grams of silver to the pound, where the rating is of sterling coin (New Jersey). */
+		grams?: number;
+		source?: string;
+	}[]
 > = {
 	'X-VAC': [
 		{
@@ -602,6 +619,50 @@ const EARLY_RATINGS: Record<
 			)
 		}
 	],
+	'X-NJC': [
+		{
+			years: [1681, 1681],
+			shillings: 0,
+			grams: STERLING_G / 1.5,
+			tier: 'C',
+			how: 'West Jersey’s Act of 1681 advanced “an old England shilling, at eighteen pence, this Province pay”, made void from May 1682',
+			cite: citeText(
+				LEAMING(
+					434,
+					'old England money shall advance in country pay, (viz.) an old England shilling, at eighteen pence, this Province pay'
+				)
+			),
+			source: 'leaming-spicer-1881'
+		},
+		{
+			years: [1686, 1686],
+			shillings: 0,
+			grams: STERLING_G * (5 / (7 + 1 / 12)),
+			tier: 'C',
+			how: 'East Jersey’s Act of 1686 passed the English crown of 5s sterling at 7s 1d (the shilling at 17d, the piece of eight of 14 dwt at 6s)',
+			cite: citeText(
+				LEAMING(
+					287,
+					'That an English crown, which is sterling money, shall pass at seven shillings and one penny each crown'
+				)
+			),
+			source: 'leaming-spicer-1881'
+		},
+		{
+			years: [1687, 1702],
+			shillings: 0,
+			grams: STERLING_G * (5 / (7 + 1 / 12)),
+			tier: 'D',
+			how: 'East Jersey’s rating of 1686 (the crown at 7s 1d), taken for the years until McCusker’s first rate; West Jersey had its own money',
+			cite: citeText(
+				LEAMING(
+					287,
+					'That an English crown, which is sterling money, shall pass at seven shillings and one penny each crown'
+				)
+			),
+			source: 'leaming-spicer-1881'
+		}
+	],
 	'X-MDC': [
 		{
 			years: [1659, 1701],
@@ -620,15 +681,15 @@ const EARLY_RATINGS: Record<
 };
 const earlyAnchors = (id: string, colony: string): AncientAnchor[] =>
 	(EARLY_RATINGS[id] ?? []).map((r) => {
-		const grams = (20 / r.shillings) * EIGHT_G;
+		const grams = r.grams ?? (20 / r.shillings) * EIGHT_G;
 		const [from, to] = r.years;
 		return {
 			year: (from + to) / 2,
 			span: (to - from) / 2,
 			value: TROY_OUNCE / grams,
 			tier: r.tier,
-			source: id === 'X-MDC' ? 'chalmers-1893' : 'crosby-1875',
-			note: `The ${colony} pound, ${from}–${to}: ${r.how}. At the piece of eight’s 25.561 g of silver, 20 shillings held ${grams.toFixed(2)} g (derived). ${r.cite}`
+			source: r.source ?? (id === 'X-MDC' ? 'chalmers-1893' : 'crosby-1875'),
+			note: `The ${colony} pound, ${from}–${to}: ${r.how}. ${r.grams ? `At sterling’s 111.358 g of silver to the pound` : `At the piece of eight’s 25.561 g of silver`}, 20 shillings held ${grams.toFixed(2)} g (derived). ${r.cite}`
 		};
 	});
 
