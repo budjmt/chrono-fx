@@ -1524,6 +1524,19 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-079: when the leu became Wallachia's money of account. Bucharest's city museum's journal,
+	// vol. VIII (1971), pp. 253–259, digitised by the museum; under copyright, so short quotes. The
+	// scan's text layer is garbled: read by OCR in Romanian. Printed pages.
+	'cojocarescu-1971': {
+		citation:
+			'Cojocărescu, M. (1971). Contribuţii la studiul circulaţiei leului ca monedă de calcul în sec. XVIII–XIX. In București: Materiale de istorie și muzeografie, VIII, pp. 253–259',
+		url: 'https://bmim.muzeulbucurestiului.ro/fisiere/08-Bucuresti-Materiale-de-Istorie-si-Muzeografie-VIII-1971.pdf',
+		file: '.cache/books/cojocarescu-1971.pdf',
+		offset: 2,
+		ocrPages: [255, 256, 257],
+		ocrLang: 'ron',
+		fixes: [['cind anume', 'cînd anume']]
+	},
 	// R-079: the leu in the Danubian principalities, from the lion thaler to the money of account.
 	// A doctoral thesis (2020), open on HAL; under copyright, so short quotes. Printed pages.
 	'arcus-jantovan-2020': {

@@ -710,6 +710,22 @@ export const HISTORIES: History[] = [
 				)
 			),
 			ro(
+				book('cojocarescu-1971', 255, [
+					'Nu se poate spune cu precizie cînd anume leul devine monedă de calcul.'
+				])
+			),
+			ro(
+				book('cojocarescu-1971', 256, [
+					'În această funcție în prima jumătate a secolului al XVIII-lea credem că a fost folosit talerul',
+					'În acest caz, leul este folosit ca monedă de calcul.'
+				])
+			),
+			ro(
+				book('cojocarescu-1971', 257, [
+					'În a doua jumătate a secolului al XVIII-lea, cercetarea documentelor dovedește că leul ca monedă de calcul intră într-o nouă etapă'
+				])
+			),
+			ro(
 				book('arcus-jantovan-2020', 72, [
 					'În Principate leul apare în ultimul sfert al secolului al XVI-lea.'
 				])
