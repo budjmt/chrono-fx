@@ -8489,6 +8489,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'estimé à trois cents gourdes nationales par an cy g. 300'
 		)
 	},
+	// Before the amount: “Çmimi: Lek 40”.
+	ALK: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Gëte, Poezi, translated by Lasgush Poradeci (Tirana, Botimet “Naim Frashëri”, 1962), back cover',
+			'https://archive.org/details/gete-poezi-shq-lasgush-poradeci/page/n98',
+			'Çmimi: Lek 40'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9307,6 +9317,15 @@ export const CITED_SYMBOLS: Record<
 			'estimé à trois cents gourdes nationales par an cy g. 300'
 		),
 		note: 'The same issue’s municipal accounts write a capital G. (“Total G. 51313”). The Moniteur of 28 June 1851 writes the earlier gourde out in full.'
+	},
+	ALK: {
+		symbol: 'Lek',
+		cite: read(
+			'Gëte, Poezi, translated by Lasgush Poradeci (Tirana, Botimet “Naim Frashëri”, 1962), back cover',
+			'https://archive.org/details/gete-poezi-shq-lasgush-poradeci/page/n98',
+			'Çmimi: Lek 40'
+		),
+		note: 'The list of the publisher’s other books above it heads its column of prices “Lekë”, the plural.'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
