@@ -1516,7 +1516,10 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder (1817; since 2026-12-17 a display link from
    the Mughal rupee, D: the Java rupee, of the Mughal rupee's weight, was 30 stuivers, and Dutch Wikipedia makes the
    guilder that replaced it in 1816 30 stuivers too; a source with the rate itself would settle it), the New Hebrides franc (1941; the French franc and British and
-   Australian pounds before), the Uruguayan peso (1862), the Albanian gold franc (1926) and the Mozambican real (1801).
+   Australian pounds before), the Uruguayan peso (1862; Spanish Wikipedia gives the law of 23 June 1862 and the Spanish real
+   of 3.35 g as the reference from 1839, but no rate) and the Albanian gold franc (1926). The Mozambican real is linked
+   from the Portuguese real at par since 2026-12-17 (the archived English article: "equivalent to and circulated
+   alongside the Portuguese real").
 5. **Early values inside currencies already added:** the Madras pagoda's gold before 1800 (`X-INH`; Thurston could
    find no date for the star type; 1800–1805 now at C from Chalmers p. 342, and the Madras Mint Regulation of 31 March
    1815 in Thurston p. 48, single pagodas of 1 dwt 21 9⁄11 grains of 22-carat gold, 42.0 grains fine, derived, agrees); the Ceylon rix-dollar's sterling rate before 1801 (`X-LKR`; the Dutch rix-dollar

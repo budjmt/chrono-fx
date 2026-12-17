@@ -3242,6 +3242,14 @@ export const LINEAGE: LineageLink[] = [
 	link('X-PTR', 'X-GWR', '1801', 1, 'B', WIKI('Portuguese Guinean real', '2026-12-15')),
 	link('X-PTR', 'X-AOM', '1750', 1, 'B', WIKI('Angolan real', '2026-12-15')),
 	link('X-PTR', 'X-STR', '1801', 1, 'B', WIKI('São Tomé and Príncipe real', '2026-12-15')),
+	// R-104 (2026-12-17): English Wikipedia has dropped the article; an archived copy.
+	link('X-PTR', 'X-MZR', '1801', 1, 'B', {
+		...OFFICIAL(
+			'X-PTR → X-MZR',
+			doc('enwiki-mz-real', 'It was equivalent to and circulated alongside the Portuguese real')
+		),
+		note: 'The Mozambican real “was equivalent to and circulated alongside the Portuguese real”; the app starts it, as the other colonies’ réis, with the Portuguese real’s rates in 1801.'
+	}),
 	link('X-FRR', 'X-DZR', '1848', 1, 'B', WIKI('Algerian franc', '2026-12-15')),
 	link('X-FRR', 'MCF', '1960-01-01', 100, 'B', {
 		...WIKI('Monégasque franc', '2026-12-15'),
