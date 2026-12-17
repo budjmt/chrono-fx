@@ -2793,14 +2793,30 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   la République du Mali_, 1 January 1983, p. 5), TMT `manat` (the Turkmen government's oilgas.gov.tm, 2025),
   SDP, now `L.S.` (_Sudan Notes and Records_, Khartoum, 1958, p. 47), XAF `FCFA` (Cameroun24.net, 2026), MZM
   `MT` (_Estudos Moçambicanos_, Maputo, 1980) and X-FIR `mk` (a Finnish arithmetic book of 1944, p. 42).
+  A fourth pass, also 2026-12-17, kept to the country's own writing and checked each sign on the scan
+  (commits `R-056: …`): X-LSP `L.L.S.` (Menassa and Naggear, _Plan de reconstruction de l'économie libanaise_,
+  Beirut, 1948, p. 29, quoting the issuing bank's report of 1945); X-MGC `fr. CFA` (Institut de recherches
+  agronomiques de Madagascar, 1959, no. 3, p. 189: "800 fr. CFA par ha"); X-DET `Thlr.` (_Neue Preußische
+  Zeitung_, 23 August 1851); X-DES `fl.` (_Münchener Tages-Anzeiger_, 1865, p. 870); X-DKR `Rbd.` (Bergsøe,
+  Copenhagen, 1844, p. 187); X-SER `rdr` (_Wermlands-Posten_, 1853); X-RSN `дин.` (Belgrade, 1895); X-RUE and
+  X-SUB `руб.` (Vladivostok, 1916; _Огонёк_, 1927); BOL `Bs.` (_El Diario_, La Paz, 1951); X-NOR `Spd.`
+  (_Almueskole-Tidende_, 1868, p. 15); X-LTA `auks.` (_Lietuvos ūkis_, 1922, p. 32); X-CSO `Kč` (Prague, 1924,
+  p. 36); X-CSR `Kčs` (1946, p. 31); X-MMR `Rs.` (Report on the Administration of Burma, Rangoon, 1908, p. 15);
+  X-ROE `lei` (_Filatelia_, Bucharest, 1945); X-ITN `D.` (Abate, _Delle acque pubbliche della città di Napoli_,
+  1840, p. 43); X-SOM `So.` (_Il Corriere della Somalia_, 2 April 1952, p. 3); and `$` for X-GTP (Guatemala,
+  1920, p. 106), X-SVO (San Salvador, 1890, p. 2), X-CRP (San José, 1895, p. IX), X-HNP (Tegucigalpa, 1930),
+  X-NIP (Managua, 1896, p. 11) and X-PYP (Asunción, 1891, p. 299, where the sign has two strokes, like the
+  cifrão). Rejected on the way: _Náš cíl_ (1923), whose scan did not match its text and whose politics make it
+  no source to quote, and a Romanian book of 1916 whose `lei` converts seventeenth-century Italian postage.
+  Still without a document: X-PRP `$` (Abbad's _Historia geográfica_, Puerto-Rico, 1866, has "$226,328", not
+  yet located on its scan) and X-ECP `$` (the _Anales_ of Quito's university that has "$ 20" is of 1908, the
+  sucre's years).
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** NIC `C$`; X-LAL `₭`;
     X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **In the infobox but not the text:** the later Yugoslav dinars (X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`.
-  - **Found only in writing from abroad:** X-LSP `L.S.`; X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
+  - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
     legation papers of 1932); AOK `Kz`; X-LRK `k.`; X-THS `Tl.`. Each needs the same sign in the country's own writing.
-  - **Found but not right as a sign:** X-MGC `frs`, a plural ("200 kg à 36 frs le kg", Institut de recherches
-    agronomiques de Madagascar, 1959, p. 72); a singular or a symbol from Malagasy writing is wanted.
   - **Found but not yet enough:** X-QDR `QDR`, in K. G. Fenelon's _The United Arab
     Emirates_ (London, 1973), a lending-library copy whose text is not open; X-KHL
     `Rls`, in English-language IMF and ECAFE reports (1956, 1966), not Cambodian writing; French writing of
