@@ -1951,6 +1951,113 @@ const EVENTS = [
 			'bpb-chronik-1969-10-24',
 			'Am 17. 12. 1971 wird die DM erneut aufgewertet. Ihr Wert steigt, bezogen auf den US-Dollar, um 13,8 Prozent (Gold: 4,6 Prozent).'
 		)
+	),
+	event(
+		{
+			currency: 'BEF',
+			date: '1926',
+			kind: 'peg',
+			rate: 175,
+			against: 'GBP',
+			text: 'The Belgian franc stabilised: the belga, of 5 francs, tied to sterling and so to gold.',
+			tier: 'B'
+		},
+		wiki(
+			'Belgian franc',
+			'The Belga was tied to sterling at a rate of 35 belgas (175 francs) = £1 stg and was thus put on a gold standard of 1 Belga = 209.211 mg fine gold.'
+		)
+	),
+	event(
+		{
+			currency: 'ITL',
+			date: '1927',
+			kind: 'peg',
+			rate: 19,
+			against: 'USD',
+			text: 'The lira pegged to the US dollar, until 1934.',
+			tier: 'B'
+		},
+		wiki(
+			'Italian lira',
+			'In 1927, the lira was pegged to the U.S. dollar at a rate of $1 = Lit 19. This rate lasted until 1934'
+		)
+	),
+	event(
+		{
+			currency: 'X-FRR',
+			date: '1928',
+			kind: 'peg',
+			text: 'The franc back on the gold standard, as the franc Poincaré, until 1936.',
+			tier: 'B'
+		},
+		wiki('French franc', 'After a brief return to the gold standard between 1928 and 1936')
+	),
+	event(
+		{
+			currency: 'USD',
+			date: '1934',
+			kind: 'devaluation',
+			rate: 35,
+			against: 'XAU',
+			text: 'The dollar devalued against gold: the statutory price of gold raised from $20.67 an ounce to $35, under the Gold Reserve Act.',
+			tier: 'B'
+		},
+		wiki('Gold Reserve Act', [
+			'changed the statutory price of gold from $20.67 per troy ounce to $35.',
+			'Immediately following passage of the Act, the President revalued the price of gold to $35 per troy ounce.'
+		])
+	),
+	event(
+		{
+			currency: 'X-FRR',
+			date: '1936',
+			kind: 'devaluation',
+			text: 'France devalued the franc under the Tripartite Agreement with Britain and the United States.',
+			tier: 'B'
+		},
+		wiki('Tripartite Agreement (1936)', 'France devalued its currency as part of the agreement.')
+	),
+	event(
+		{
+			currency: 'X-FRR',
+			date: '1945',
+			kind: 'peg',
+			rate: 119.1,
+			against: 'USD',
+			text: 'The franc set at 480 to the pound, 119.1 to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'French franc',
+			'Beginning in 1945 at a rate of 480 francs to the British pound (119.1 to the U.S. dollar)'
+		)
+	),
+	event(
+		{
+			currency: 'X-FRR',
+			date: '1949',
+			kind: 'devaluation',
+			rate: 350,
+			against: 'USD',
+			text: 'The franc at 350 to the US dollar, 980 to the pound.',
+			tier: 'B'
+		},
+		wiki('French franc', 'by 1949 the rate was 980 to the pound (350 to the dollar).')
+	),
+	event(
+		{
+			currency: 'X-FRR',
+			date: '1958',
+			kind: 'devaluation',
+			rate: 493.7,
+			against: 'USD',
+			text: 'The franc devalued again, after 1957, to 493.7 to the US dollar, before the new franc of 1960.',
+			tier: 'B'
+		},
+		wiki(
+			'French franc',
+			'This was reduced further in 1957 and 1958, reaching 1382.3 to the pound (493.7 to the dollar'
+		)
 	)
 ];
 

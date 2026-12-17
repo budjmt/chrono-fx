@@ -1353,8 +1353,8 @@ both 1910 and 1913. Until one is, imperial roubles of before 1911 can't be carri
 P3 · Suited to: Codex, then Deep Research for disputed dates · Origin: the lineage timeline (2026-12-16)
 
 The lineage timeline marks changes in a currency's value that made no new currency on its line
-(`scripts/data/currency-events.ts`, `History.events`). It holds 136 well-known events in 75 currencies, each
-quoted from its Wikipedia article (tier B): sterling's from leaving gold in 1931 to Black Wednesday in 1992, the
+(`scripts/data/currency-events.ts`, `History.events`). It holds 147 well-known events in 77 currencies, each
+quoted from its Wikipedia article or, for the Deutsche Mark's revaluations, the bpb's chronicle (tier B): sterling's from leaving gold in 1931 to Black Wednesday in 1992, the
 Bretton Woods devaluations of 1949 and 1967 and their followers, the end of the dollar's convertibility into gold
 (1971), the gold standard's end in the 1930s, the pegs to sterling, the dollar and the IMF's special drawing
 rights after it, the floats of the 1970s and 1980s, and the crises from 1997 on. The exchange-rate series can't supply these:
