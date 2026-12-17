@@ -2550,6 +2550,12 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
     sigilli_; beside an amount, the same documents mean the pound. Korean writing of the 1950s writes the won
     as the word "원" after the amount (조선중앙년감 1958: "4 만 4,000 원"); whether a word may stand as X-KPA's
     symbol, as "lei" does for MDL, is a decision for the user.
+  - **Routes tried beyond the Internet Archive (2026-12-16):** Gallica refuses automated queries (a Cloudflare
+    check), so it was not used. The Journal de Monaco's site (journaldemonaco.gouv.mc) lists every issue back to
+    the 1960s as HTML, but the text is only in the PDFs, which its robots.txt disallows; a copy saved by hand
+    would do for MCF, for example issue 6120 of 10 January 1975, p. 23, an order fixing an allowance. The
+    Digital Library of the Caribbean (dloc.com, for Haiti's gourdes) is a JavaScript site with no documented
+    search interface. The Siamese tical is written "ticals", as a word, in _American Trade with Siam_ (1898).
     The Internet Archive's full-text search drops `$` from queries; the dollar signs were found by searching the
     texts of period publications directly.
   - **Settled:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but writing of the time has
