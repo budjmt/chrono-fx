@@ -46,9 +46,12 @@ interface OlderCurrency {
 	 * only in a section (SECTION_FOR in build-details.ts names which).
 	 */
 	article?: Citation;
-	/** Its sub-units, and the passage that gives them. */
+	/**
+	 * Its sub-units, and the passage that gives them: in its article, or in `cite` where it has none
+	 * (a book or document, checked in the same way).
+	 */
 	units?: { units: CurrencySubunit[]; quote: string | string[] };
-	/** Divided into 20 shillings of 12 pence throughout: the passage that says so. */
+	/** Divided into 20 shillings of 12 pence throughout: the passage that says so (as for `units`). */
 	lsd?: string;
 	successors?: Successor[];
 }
@@ -1238,6 +1241,10 @@ export const OLDER: OlderCurrency[] = [
 			'It was in 1782, during the war, that Governor Joachim Van Plettenberg issued the first',
 			'a money of account, equal to 8 skillings or 48 stivers'
 		]),
+		units: {
+			units: [u(8, 'skilling'), u(48, 'stiver')],
+			quote: 'a money of account, equal to 8 skillings or 48 stivers'
+		},
 		successors: [
 			{
 				to: 'X-GBP-ZA',
@@ -2549,20 +2556,19 @@ export const OLDER_SOURCES: Record<string, Citation> = Object.fromEntries(
 	OLDER.flatMap((o) => (o.article ? [[o.id, o.cite]] : []))
 );
 
+/** The passage, in the currency's article, or else in the source its entry cites. */
+const passage = (o: OlderCurrency, quote: string | string[]): Citation => {
+	const source = o.article ?? o.cite;
+	return source.article ? wiki(source.article, quote) : { ...source, quote };
+};
+
 export const OLDER_SUBUNITS: Record<string, { units: CurrencySubunit[]; cite: Citation }> =
 	Object.fromEntries(
 		OLDER.flatMap((o) =>
-			o.units
-				? [
-						[
-							o.id,
-							{ units: o.units.units, cite: wiki((o.article ?? o.cite).article!, o.units.quote) }
-						]
-					]
-				: []
+			o.units ? [[o.id, { units: o.units.units, cite: passage(o, o.units.quote) }]] : []
 		)
 	);
 
 export const OLDER_LSD: Record<string, Citation> = Object.fromEntries(
-	OLDER.flatMap((o) => (o.lsd ? [[o.id, wiki((o.article ?? o.cite).article!, o.lsd)]] : []))
+	OLDER.flatMap((o) => (o.lsd ? [[o.id, passage(o, o.lsd)]] : []))
 );

@@ -1395,8 +1395,8 @@ Gold Coast pound article (checked 2026-12-17). The Cape rix-dollar (`X-ZAR`, 178
 it to 1805, then Chalmers's five-year sterling values (3s 6d, 2s 6d, 1s 10d, 1s 6d), fixed at 1s 6d from 1825; Ceylon at the
 fixed exchange of 9⅜ to the pound (1801–1805), 1s 9d (1812), 1s 1⅓d (end of 1813, read from the page image), about 15 to
 the pound in 1825, then 1s 6d. Both linked to sterling in 1825 at 13⅓; Ceylon's to the Company's rupee in 1836 is display
-only (1⅓, derived). The Cape's sub-units (8 skillings, 48 stivers; Chalmers p. 230) aren't in the catalogue, which
-checks sub-units against a Wikipedia article and there is none. Ceylon before 1801 (the Dutch rix-dollar of account, 60 then 48 stuivers) has no sterling rate.
+only (1⅓, derived). The Cape's sub-units (8 skillings, 48 stivers) are checked against Chalmers p. 230: since
+2026-12-17 an older currency's sub-units are checked against its own source where it has no article. Ceylon before 1801 (the Dutch rix-dollar of account, 60 then 48 stuivers) has no sterling rate.
 Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
 the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German
