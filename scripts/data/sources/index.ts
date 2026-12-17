@@ -467,6 +467,19 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-17'
 		}
 	},
+	'wiki-philippine-peso': {
+		id: 'wiki-philippine-peso',
+		name: 'Wikipedia — Philippine peso (the Spanish-Filipino peso, 1857–1903)',
+		url: 'https://en.wikipedia.org/wiki/Philippine_peso',
+		license: 'CC BY-SA 4.0',
+		ref: {
+			type: 'encyclopedia',
+			title: 'Philippine peso',
+			container: 'Wikipedia',
+			url: 'https://en.wikipedia.org/wiki/Philippine_peso',
+			retrieved: '2026-12-17'
+		}
+	},
 	'wiki-swiss-franc': {
 		id: 'wiki-swiss-franc',
 		name: 'Wikipedia — Swiss franc (the Helvetic franc, 1799–1849)',

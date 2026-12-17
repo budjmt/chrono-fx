@@ -2352,7 +2352,7 @@ export const LINEAGE: LineageLink[] = [
 		...OFFICIAL('X-PRP → USD', doc('usc-48-755', 'at rate of 60 cents per peso')),
 		note: 'The Act of 12 April 1900 (31 Stat. 80, § 11) redeemed the Puerto Rican peso “at rate of 60 cents per peso” and made United States coins the sole legal tender.'
 	}),
-	link('MXP', 'PHP', '1903', 1.2535, 'D', {
+	link('X-PHF', 'PHP', '1903', 1.2535, 'D', {
 		...WIKI('Philippine peso', '2026-12-16'),
 		informational: true,
 		note: 'The Spanish-Filipino peso, on the Mexican peso’s silver standard, stayed legal tender “until 1904, when the American authorities demonetized them in favor of the new US-Philippine peso”, a peso of 50 US cents in gold. The ratio is the app’s own rates for 1903 (derived).'

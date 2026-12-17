@@ -1235,6 +1235,26 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-XWD', date: '1949', ratio: 1, article: 'British West Indies dollar' }]
 	},
 	{
+		id: 'X-PHF',
+		name: 'Spanish-Filipino peso',
+		aliases: ['peso fuerte', 'peso', 'céntimo', 'cuarto', 'Philippines', 'Manila'],
+		issuers: ['PH'],
+		region: 'asia',
+		years: [1857, 1903],
+		economy: 'PH',
+		cite: wiki('Philippine peso', [
+			'An 1857 decree requiring the keeping of accounts in pesos and céntimos',
+			'The first paper money circulated in the Philippines was the Philippine peso fuerte issued in 1851'
+		]),
+		units: {
+			units: [u(100, 'céntimo'), u(160, 'cuarto')],
+			quote: [
+				'An 1857 decree requiring the keeping of accounts in pesos and céntimos (worth 1⁄100of a peso)',
+				'copper cuartos worth 1⁄160 of a peso'
+			]
+		}
+	},
+	{
 		id: 'X-INF',
 		name: 'French Indian rupee',
 		aliases: ['roupie', 'fanon', 'doudou', 'Pondichéry', 'Pondicherry', 'French India'],

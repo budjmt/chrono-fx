@@ -192,6 +192,10 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Spanish-Filipino peso by its silver, 1900', () => {
+		near(amount(run(1, 'X-PHF', 1900, 'XAG', 1900, 'cti')) * 31.1034768, 27.07 * 0.903, 1e-3);
+	});
+
 	it('the French Indian rupee at par with the Indian rupee', () => {
 		near(amount(run(1, 'X-INF', 1900, 'INR', 1900)), 1, 1e-4);
 	});

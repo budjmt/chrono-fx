@@ -11790,6 +11790,40 @@ const COLOMBIA_REALES: Standard[] = [
 		source: 'wiki-spdollar'
 	}
 ];
+const PH = (quote: string | string[]) => wiki('Philippine peso', quote);
+/**
+ * The Spanish-Filipino peso (R-097, 2026-12-17), by the Mexican peso's silver: under the bimetallic standard to
+ * 1876, and once the Americans let Mexican pesos in, from 1898. 1877–1897, the "fictitious gold standard", has
+ * no stated value.
+ */
+const SPANISH_FILIPINO_SILVER: Standard[] = [
+	{
+		years: [1857, 1876],
+		grams: 27.07 * 0.903,
+		tier: 'C',
+		how: 'Accounts were kept in pesos and céntimos from 1857. On the bimetallic standard the peso was worth the silver Mexican peso, 27.07 g at 0.903 fine, 24.44 g of silver (derived), or 1/16 of the gold onza.',
+		cites: [
+			PH([
+				'An 1857 decree requiring the keeping of accounts in pesos and céntimos',
+				'worth either the silver Mexican peso (27.07 g 0.903 fine'
+			])
+		],
+		source: 'wiki-philippine-peso'
+	},
+	{
+		years: [1898, 1903],
+		grams: 27.07 * 0.903,
+		tier: 'C',
+		how: 'After 1898 the American administration let Mexican pesos in freely and the peso “became a silver standard currency”: the Mexican peso’s 27.07 g at 0.903 fine, 24.44 g of silver (derived).',
+		cites: [
+			PH([
+				'the Philippine peso became a silver standard currency with its value dropping to half a gold peso',
+				'worth either the silver Mexican peso (27.07 g 0.903 fine'
+			])
+		],
+		source: 'wiki-philippine-peso'
+	}
+];
 const HELVETIC = (quote: string) => wiki('Swiss franc', quote);
 const HELVETIC_FRANC: Standard[] = [
 	{
@@ -12055,6 +12089,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-VIR', hub: 'GBP', reach: 0, anchors: [] },
 	{ id: 'X-ZAR', hub: 'GBP', reach: 0, anchors: CAPE_RIXDOLLAR },
 	{ id: 'X-INH', hub: 'XAU', reach: 0, anchors: anchorsOf(STAR_PAGODA) },
+	{ id: 'X-PHF', hub: 'XAG', reach: 0, anchors: anchorsOf(SPANISH_FILIPINO_SILVER) },
 	{ id: 'X-GYG', hub: 'GBP', reach: 0, anchors: GUIANA_GUILDER },
 	{ id: 'X-LKR', hub: 'GBP', reach: 0, anchors: CEYLON_RIXDOLLAR },
 	// Before its yearly rates, which start in 1803.

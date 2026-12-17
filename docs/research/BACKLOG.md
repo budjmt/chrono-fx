@@ -1415,6 +1415,11 @@ Nederlandse gulden werd ingevoerd op de Nederlandse Antillen in 1828") makes the
 1828, already linked to the Antillean guilder. Martinique's and Guadeloupe's francs (1816–1975, French Wikipedia) were
 of the French franc's weight, with a separate exchange: Guadeloupe's livre traded "autour de 1,85 franc" after 1816 and
 the cut dollar's last rate in 1858 was 4.85 francs; no series, so not added.
+The Spanish-Filipino peso (`X-PHF`, 1857–1903; 100 céntimos, 160 cuartos), from English Wikipedia: the Mexican peso's
+24.44 g of silver (derived) for 1857–1876, under the bimetallic standard (or 1/16 of the gold onza), and 1898–1903, C; the "fictitious gold
+standard" of 1877–1897 has no stated value. Its display link to the Philippine peso of 1903 replaces the Mexican peso's.
+The Gold Coast's gold dust passed at £3 12s the ounce of 16 ackies, each of 6 takus (Chalmers p. 212, to its
+demonetisation in 1889): a weight of gold rated in sterling, not a currency, so not added.
 Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
 the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German

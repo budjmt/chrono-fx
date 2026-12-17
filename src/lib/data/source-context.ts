@@ -277,6 +277,12 @@ export const CONTEXT: Record<
 		context:
 			'Virginia’s and New York’s pounds before McCusker’s tables, from their first legal ratings of the Spanish piece of eight (6s, then 5s in Virginia).'
 	},
+	'wiki-philippine-peso': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Spanish-Filipino peso at the Mexican peso’s 24.44 g of silver, 1857–1876 and 1898–1903.'
+	},
 	'wiki-swiss-franc': {
 		group: 'fx',
 		tier: 'C',
