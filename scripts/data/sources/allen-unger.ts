@@ -75,6 +75,21 @@ function parseCsv(text: string): Record<string, string>[] {
 		.map((r) => Object.fromEntries(head!.map((c, i) => [c, r[i] ?? ''])));
 }
 
+const tables = new Map<string, Promise<readonly Readonly<Record<string, string>>[]>>();
+
+/** A cached table's rows, parsed once: the series read the same two files many times. */
+function tableRows(
+	file: string,
+	url: string
+): Promise<readonly Readonly<Record<string, string>>[]> {
+	let rows = tables.get(file);
+	if (!rows) {
+		rows = cached(file, url).then((b) => parseCsv(b.toString('latin1')));
+		tables.set(file, rows);
+	}
+	return rows;
+}
+
 /**
  * The pound's grams of silver, 1209–1791, as anchors in ounces of silver: one per run of years at
  * the same standard (two where a run has an even number of years, so that none reaches into the
@@ -218,8 +233,7 @@ async function runsOf(o: {
 	/** For a year listed twice, the value to keep (the other being the source's alternative). */
 	keep?: Partial<Record<Year, number>>;
 }): Promise<Run[]> {
-	const text = (await cached('allen-unger-currencies.tab', ALLEN_UNGER_URL)).toString('latin1');
-	const years = parseCsv(text)
+	const years = (await tableRows('allen-unger-currencies.tab', ALLEN_UNGER_URL))
 		.filter(
 			(r) => r.Geography === o.geography && r.Name === o.name && (!o.metal || r.Metal === o.metal)
 		)
@@ -933,9 +947,9 @@ const COMMODITIES_URL = 'https://ssh.datastations.nl/api/access/datafile/183974?
  * 32s. a quarter in 1750: 63 g of silver a hectolitre; Mitchell's 66 g).
  */
 export async function englishWheat(): Promise<AncientAnchor[]> {
-	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
+	const rows = await tableRows('allen-unger-commodities.tab', COMMODITIES_URL);
 	const byYear = new Map<Year, { pence?: number; gramsPerLitre: number; rogers: boolean }>();
-	for (const r of parseCsv(text)) {
+	for (const r of rows) {
 		if (r.Commodity !== 'Wheat' || r.Market !== 'Southern England') continue;
 		if (r['Standard Currency'] !== 'Silver' || r['Standard Measure'] !== 'Litre') continue;
 		const year = Number(r.Item_Years);
@@ -1022,7 +1036,7 @@ const CLARK_WHEAT_LAST: Year = 1259;
  * a jump. C: one series' level carried back along another, with its unit and years corrected.
  */
 export async function clarkWheat(): Promise<AncientAnchor[]> {
-	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
+	const rows = await tableRows('allen-unger-commodities.tab', COMMODITIES_URL);
 	const clark = new Map<Year, number>();
 	const rogers = new Map<Year, number>();
 	// Clark's earlier years, from his file, on Allen–Unger's terms (grams a litre, before the ×12).
@@ -1031,7 +1045,7 @@ export async function clarkWheat(): Promise<AncientAnchor[]> {
 		clark.set(year - 1, ((shillings * AU_PENNY_GRAMS) / BUSHEL_LITRES) * 12);
 		early.add(year - 1);
 	}
-	for (const r of parseCsv(text)) {
+	for (const r of rows) {
 		if (r.Commodity !== 'Wheat') continue;
 		if (r['Standard Currency'] !== 'Silver' || r['Standard Measure'] !== 'Litre') continue;
 		const year = Number(r.Item_Years);
@@ -1164,12 +1178,12 @@ function fitIndex(obs: Observation[], weight: Map<string, number>): Map<Year, nu
  * (fourteen before 1245) are left out.
  */
 export async function englishPrices(): Promise<Map<Year, number>> {
-	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
+	const rows = await tableRows('allen-unger-commodities.tab', COMMODITIES_URL);
 	const groupOf = new Map<string, string>();
 	for (const [group, items] of Object.entries(BASKET))
 		for (const i of items) groupOf.set(i.join('|'), group);
 	const obs: Observation[] = [];
-	for (const r of parseCsv(text)) {
+	for (const r of rows) {
 		const item = [r.Market, r.Commodity, r.Variety].join('|');
 		const year = Number(r.Item_Years);
 		const pence = Number(r.Item_Value_Original);
@@ -1220,12 +1234,12 @@ export const JAPAN_RICE_FROM: Year = 1818;
  * 1818–1871 (25–28% in the 1860s). 1713 stands alone and is left out.
  */
 export async function japanPrices(): Promise<Map<Year, number>> {
-	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
+	const rows = await tableRows('allen-unger-commodities.tab', COMMODITIES_URL);
 	const groupOf = new Map<string, string>();
 	for (const [group, items] of Object.entries(JAPAN_BASKET))
 		for (const i of items) groupOf.set(i, group);
 	const obs: Observation[] = [];
-	for (const r of parseCsv(text)) {
+	for (const r of rows) {
 		if (!['Kyoto', 'Osaka', 'Edo'].includes(r.Market!) || !groupOf.has(r.Commodity!)) continue;
 		if (!r.Source_Raw?.includes('Mitsui Bunko')) continue;
 		const year = Number(r.Item_Years);
@@ -1290,12 +1304,12 @@ export const PARIS_GROUP_COUNT = Object.keys(PARIS_BASKET).length;
  * 13% a decade.
  */
 export async function parisPrices(): Promise<Map<Year, { value: number; groups: number }>> {
-	const text = (await cached('allen-unger-commodities.tab', COMMODITIES_URL)).toString('latin1');
+	const rows = await tableRows('allen-unger-commodities.tab', COMMODITIES_URL);
 	const groupOf = new Map<string, string>();
 	for (const [group, items] of Object.entries(PARIS_BASKET))
 		for (const i of items) groupOf.set(i, group);
 	const obs: Observation[] = [];
-	for (const r of parseCsv(text)) {
+	for (const r of rows) {
 		if (r.Market !== 'Paris' || !groupOf.has(r.Commodity!)) continue;
 		// D'Avenel restated prices in silver francs of his own day, not livres of the time.
 		if (/avenel/i.test(r.Source_Raw ?? '')) continue;

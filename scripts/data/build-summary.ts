@@ -7,6 +7,8 @@
  * Run after build-catalog and build-history: `pnpm data:summary`.
  */
 import { readFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import { Worker, parentPort, workerData } from 'node:worker_threads';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { type ConversionContext, convert } from '../../src/lib/domain/convert.js';
@@ -65,7 +67,9 @@ export const byRelevance =
 export function buildSummary(
 	catalog: Catalog,
 	history: History,
-	snapshot: RateSnapshot
+	snapshot: RateSnapshot,
+	/** Only these currencies (the others still take part in their conversions). */
+	only?: ReadonlySet<string>
 ): Omit<Summary, 'version' | 'generatedAt'> {
 	const byId = new Map(catalog.currencies.map((c) => [c.id, c]));
 	const lineage = new Lineage(history.lineage, (id) => byId.get(id));
@@ -145,6 +149,7 @@ export function buildSummary(
 	// Another currency as listed: an earlier code by its currency's entry.
 	const entryOf = (id: string) => byId.get(id)?.familyOf ?? id;
 	for (const c of catalog.currencies) {
+		if (only && !only.has(c.id)) continue;
 		const own = codesOf(c);
 		const links = (
 			f: (id: string) => Iterable<LineageLink>,
@@ -206,18 +211,53 @@ export function buildSummary(
 	return { currencies };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-	const summary = buildSummary(
+const inputs = () =>
+	[
 		read<Catalog>('static/data/core/catalog.json'),
 		read<History>('static/data/core/history.json'),
 		read<RateSnapshot>('static/data/rates/latest.json')
+	] as const;
+
+/**
+ * The summary built across worker threads, a share of the currencies each: every currency is
+ * converted in every year, which takes a while on one thread. In the catalog's order, as one
+ * thread builds it.
+ */
+async function buildInParallel(): Promise<Omit<Summary, 'version' | 'generatedAt'>> {
+	const [catalog] = inputs();
+	const ids = catalog.currencies.map((c) => c.id);
+	const n = Math.max(1, Math.min(availableParallelism(), 8));
+	// Dealt out in turn, so slow currencies (the oldest, converted over the most years) spread.
+	const shares = Array.from({ length: n }, (_, i) => ids.filter((_, j) => j % n === i));
+	const parts = await Promise.all(
+		shares.map(
+			(share) =>
+				new Promise<Summary['currencies']>((done, fail) => {
+					const w = new Worker(new URL(import.meta.url), { workerData: { summaryShare: share } });
+					w.once('message', done);
+					w.once('error', fail);
+					w.once('exit', (code) => code && fail(new Error(`summary worker exited with ${code}`)));
+				})
+		)
 	);
-	const out = resolve(root, 'static/data/core/summary.json');
-	const { changed } = writeDataFile<Summary>(out, 'summary', summary);
-	const n = Object.values(summary.currencies);
-	console.log(
-		`${changed ? 'Wrote' : 'Unchanged:'} summary for ${n.length} currencies ` +
-			`(${n.filter((s) => s.prices.length).length} with price data, ` +
-			`${n.filter((s) => s.fx.length).length} with exchange rates) → static/data/core/summary.json`
-	);
+	const merged = Object.assign({}, ...parts) as Summary['currencies'];
+	return { currencies: Object.fromEntries(ids.map((id) => [id, merged[id]!])) };
+}
+
+/** In a worker of buildInParallel: its share. Not any worker thread: tests run in them too. */
+const share = (workerData as { summaryShare?: string[] } | null)?.summaryShare;
+
+if (share) {
+	parentPort!.postMessage(buildSummary(...inputs(), new Set(share)).currencies);
+} else if (import.meta.url === `file://${process.argv[1]}`) {
+	void buildInParallel().then((summary) => {
+		const out = resolve(root, 'static/data/core/summary.json');
+		const { changed } = writeDataFile<Summary>(out, 'summary', summary);
+		const n = Object.values(summary.currencies);
+		console.log(
+			`${changed ? 'Wrote' : 'Unchanged:'} summary for ${n.length} currencies ` +
+				`(${n.filter((s) => s.prices.length).length} with price data, ` +
+				`${n.filter((s) => s.fx.length).length} with exchange rates) → static/data/core/summary.json`
+		);
+	});
 }
