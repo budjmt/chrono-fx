@@ -8909,6 +8909,14 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Sale of Goods of the Value of £. 10, void, unless, &c.'
 		)
 	},
+	'X-RIC': {
+		position: 'before',
+		cite: read(
+			'The New-England Almanack, or Lady’s and Gentleman’s Diary, for 1776 (Providence, John Carter), the table of interest',
+			'https://archive.org/details/wa_b2f6/page/n25',
+			'EXAMPLE. Required the interest of £150 for 250 days, at 6 per cent.'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10126,6 +10134,14 @@ export const CITED_SYMBOLS: Record<
 			'Acts and Laws of His Majesty’s Province of New-Hampshire, in New-England (Portsmouth, Daniel Fowle, 1761), the table of contents, under S',
 			'https://archive.org/details/actsandlawshism00britgoog/page/n20',
 			'Sale of Goods of the Value of £. 10, void, unless, &c.'
+		)
+	},
+	'X-RIC': {
+		symbol: '£',
+		cite: read(
+			'The New-England Almanack, or Lady’s and Gentleman’s Diary, for 1776 (Providence, John Carter), the table of interest',
+			'https://archive.org/details/wa_b2f6/page/n25',
+			'EXAMPLE. Required the interest of £150 for 250 days, at 6 per cent.'
 		)
 	},
 	'X-LTS': {
