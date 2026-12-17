@@ -1391,6 +1391,14 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(history.cpi['PH-OCC']).toBeDefined();
 	});
 
+	it('gives the peso its own prices in 1943–1944, not the military notes’ (R-101)', () => {
+		// Manila's index over the Ballantyne scale, month by month: 1943's mean is 261.5 on 1941.
+		const ph = history.cpi.PH!;
+		const v = (y: number) => ph.values[y - ph.start]!;
+		near(v(1943) / v(1941), 2.615, 1e-3);
+		near(v(1944) / v(1941), 4.326, 1e-3);
+	});
+
 	it('values the occupation dollar of Malaya by the sliding scale of 1948–1949 (R-095)', () => {
 		// At par with the Malayan dollar (60 to 7 pounds) in 1942; Singapore's prices for 1943, the
 		// mean of Kratoska's twelve months.

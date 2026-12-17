@@ -156,7 +156,12 @@ import {
 import { bullionRatios } from './sources/bullion.js';
 import { ARGENTINA_FX } from './sources/williams.js';
 import { CONFEDERATE_FX, CSA_PRICES } from './sources/schwab.js';
-import { PH_OCC, PH_OCC_FX, PH_OCC_PRICES } from './sources/philippines-occupation.js';
+import {
+	PH_OCC,
+	PH_OCC_FX,
+	PH_OCC_PRICES,
+	PH_PESO_PRICES
+} from './sources/philippines-occupation.js';
 import { MY_OCC, MY_OCC_FX, MY_OCC_PRICES } from './sources/malaya-occupation.js';
 import { MM_OCC, MM_OCC_FX, MM_OCC_PRICES } from './sources/burma-occupation.js';
 import { HK_OCC_FX } from './sources/hongkong-occupation.js';
@@ -2514,6 +2519,13 @@ async function main() {
 			for (const { year, value, tier, note } of RU_PRICES)
 				base.set(year, { value, source: 'arnold-1937', tier, note });
 			splits.push(1989);
+		}
+		// The Philippines 1943–1944 (R-101): Manila's prices in pesos, not Clio's mix of the
+		// military notes' prices and the peso's.
+		if (e === 'PH') {
+			const y1941 = base.get(1941)!.value;
+			for (const { year, index, tier, note } of PH_PESO_PRICES)
+				base.set(year, { value: (y1941 * index) / 100, source: 'bps-1945', tier, note });
 		}
 		// Older runs of Clio's rates, newest first so that each break lands on the run after it.
 		for (const run of CLIO_PRICE_RUNS.filter((r) => r.economy === e).sort(

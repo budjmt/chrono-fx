@@ -96,6 +96,22 @@ export const PH_OCC_FX = Object.entries(BALLANTYNE).map(([y, ms]) => ({
 	note: `${RATE_NOTE} The year's mean of ${ms.length === 1 ? 'January, the last month the scale values' : 'its months'}.`
 }));
 
+/**
+ * The peso's own prices in 1943–1944 (R-101), Manila's index in military notes divided month by
+ * month by the Ballantyne scale, so in Philippine pesos (derived), as an index on 1941 = 100.
+ * Clio Infra's figures follow the notes in 1943 (389 against 414) and something near pesos from
+ * 1944, so they mix the two moneys. 1942 is left to Clio (the scale is 1, and the figures agree);
+ * 1945 too (the notes were void after liberation).
+ */
+export const PH_PESO_PRICES: { year: Year; index: number; tier: Tier; note: string }[] = [
+	1943, 1944
+].map((year) => ({
+	year,
+	index: mean(MANILA[year]!.map((v, i) => v / BALLANTYNE[year]![i]!)),
+	tier: 'D',
+	note: `Manila's cost of living in military notes divided month by month by the Ballantyne scale, so in Philippine pesos, joined to the peso's 1941 (derived; R-101). Clio Infra's figure for this year mixes the notes' prices with the peso's. ${citeText(TABLE_A)} ${citeText(SCALE)}`
+}));
+
 export const PH_OCC_MONTHLY_PRICES: MonthlyPrices = {
 	source: 'bps-1945',
 	values: months(MANILA),

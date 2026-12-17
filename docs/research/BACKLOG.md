@@ -138,7 +138,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | done       | Claude Code |                                              |
 | [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
-| [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | open       | Claude Code | R-095                                        |
+| [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | done       | Claude Code | R-095                                        |
 
 Next free ID: **R-101**.
 
@@ -1608,6 +1608,8 @@ The peso's own prices (in good pesos) and the notes' are mixed in the one series
   against 433) and January 1945 (696 against 728): a mixture. Proposed: 1943 and 1944 from the index in genuine
   pesos, D; a peso of 1943 would be worth 49% more today, one of 1944 20% more.
   [Report](investigations/R-101-philippines-1944/REPORT.md).
+- **Done 2026-12-17, Claude Code** (commit `R-101: …`), as the user decided: 1943 and 1944 from Manila's index in
+  pesos (D), 1942 and 1945 left to Clio. See m0-data-sources.md.
 
 <a id="r-031"></a>
 

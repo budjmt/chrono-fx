@@ -2022,8 +2022,13 @@ decision).
   (1.15) follow the scale's steps. Times the peso's par of two to the dollar (C). Hartendorp, _The Japanese
   Occupation of the Philippines_ (archive.org loan, read for the user), p. 205, uses the same scale: 1945's
   payments "when the Japanese notes, by the scale, were worth 120 to 1".
-- **The peso itself** has no rate for 1942–1944 (its peg in `curation.ts` ends in 1941), and its prices (Clio
-  Infra) disagree with Manila's in 1944 and 1945: R-101.
+- **The peso itself** has no rate for 1942–1944 (its peg in `curation.ts` ends in 1941). Its prices (Clio Infra)
+  mixed the two moneys: Manila's index in notes in 1942–1943, something near pesos from 1944 (R-101).
+- **The peso's prices in 1943–1944 (2026-12-17, R-101, the user's decision):** Manila's index divided month by
+  month by the Ballantyne scale, so in pesos (derived), joined to Clio's 1941: 261.5 and 432.6 on 1941 = 100 (D),
+  where Clio has 388.6 and 520.1. 1942 (the same figure either way) and 1945 stay Clio's. `PH_PESO_PRICES` in
+  `philippines-occupation.ts`. A peso of 1943 is now worth 49% more in today's pesos, one of 1944 20% more; and the
+  two routes from a military peso (its own prices, or the scale then the peso's) now agree.
 
 ### United States prices, 1700–1773, from McCusker (2026-12-16, R-093)
 
