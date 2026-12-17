@@ -2229,6 +2229,10 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Colombia's peso 1837–1846 (8 reales) at the Spanish dollar's silver (D); its decimal peso of 1847–1870 has no weight.
   Bermuda 1707–1737 at the Proclamation's 6s piece of eight (133⅓ to £100 sterling, D), from the 1707 gold Act and Popple's
   report of 1739 (Chalmers pp. 155–156); Chalmers's light-coin reading would give 1.48, McCusker's 1738 rate is 1.40.
+  The Portuguese real 1688–1721 by the moidore (4$800 for 9.86 g of fine gold, C); before 1688 it has no weights.
+  The Netherlands Indies guilder 1817–1853 stays empty: its money was copper notes, at 6 to 5 against silver recepis,
+  and no source ties its silver guilder to the Dutch standard before 1854.
+  The Afghan rupee 1919–1922 at its last coins' silver, 9/1.1 g from the afghani's quoted rate (D); 1891–1918 is empty.
   New Hampshire 1709–1745 by Bullock's prices of silver in its bills (8s an ounce in 1709 to 35s in 1745, pp. 212,
   222, 230, 238; read from the page images), Connecticut 1709–1712 at the 6s dollar (D), Grenada 1763–1766 at the
   Windward dollar of 8s 3d (D; McCusker doubts it) and the Virgin Islands 1799–1838 at the same dollar, 16 to the

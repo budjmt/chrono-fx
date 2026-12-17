@@ -176,6 +176,15 @@ describe('golden: historical exchange rates', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('the Afghan rupee’s last coins, 1919–1922, at 9/1.1 g of silver', () => {
+		near(amount(run(1, 'X-AFR', 1920, 'XAG', 1920, 'cti')) * 31.1034768, 9 / 1.1, 1e-3);
+	});
+
+	it('the Portuguese real 1688–1721 by the moidore’s gold', () => {
+		near(amount(run(4800, 'X-PTR', 1700, 'XAU', 1700, 'cti')) * 31.1034768, 9.86, 1e-3);
+		expect(run(1, 'X-PTR', 1700, 'XAU', 1700, 'cti')).toMatchObject({ tier: 'C' });
+	});
+
 	it('Bermuda 1707–1737 on gold, at the Proclamation rate of 6s', () => {
 		near(amount(run(1, 'GBP', 1720, 'X-BMC', 1720)), 6 / 4.5, 1e-3);
 		expect(run(1, 'GBP', 1720, 'X-BMC', 1720)).toMatchObject({ tier: 'D' });

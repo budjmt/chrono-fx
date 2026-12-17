@@ -10092,6 +10092,20 @@ const SWEDISH_DALER_STANDARDS: Standard[] = SWEDISH_MARKS.map(([year, marks, pag
 
 const PEÇA_STANDARDS: Standard[] = [
 	{
+		years: [1688, 1721],
+		grams: 9.86 / 4800,
+		tier: 'C',
+		how: 'The moidore series of 1688–1732: the moeda d’ouro, stamped 4,000 réis but valued 20% higher at 4$800, held 9.86 g of fine gold, 0.002054 g a real (derived), the same as the peça’s after 1722. Its first year is taken as the series’ start (R-024, 2026-12-17).',
+		cites: [
+			wiki('Portuguese real', [
+				'Gold coins issued during the Brazilian Gold Rush of the 18th century belonged to either the moidore series of 1688–1732 or the joannese series of 1722–1835.',
+				'stamped 4,000 réis but actually valued 20% higher or 4,800 réis (4$800).',
+				'This coin weighed 3⁄8 onça (explained below) and contained 9.86 g fine gold.'
+			])
+		],
+		source: 'wiki-portuguese-peca'
+	},
+	{
 		years: [1722, 1800],
 		grams: 13.145 / 6400,
 		tier: 'B',
@@ -11561,6 +11575,23 @@ const HELVETIC_FRANC: Standard[] = [
 	}
 ];
 
+/** The Afghan rupee's last coins (R-024, 2026-12-17), from the afghani's rate to it. */
+const AFGHAN_RUPEE_SILVER: Standard[] = [
+	{
+		years: [1919, 1922],
+		grams: 9 / 1.1,
+		tier: 'D',
+		how: 'The last rupee coins, of Amanullah Khan’s reign: the afghani of 9 g of silver is quoted at 1 rupee 6 paisas (1.1 rupees, 60 paisas to the rupee) “based on the silver contents of the last rupee coins”, so the rupee held about 8.18 g (derived). Earlier rupees, from 1891, are not given.',
+		cites: [
+			wiki('Afghan afghani', [
+				'The rate of conversion from the rupee is sometimes quoted as 1 afghani = 1 rupee 6 paisas, based on the silver contents of the last rupee coins and the first afghani coins.',
+				'The afghani initially contained 9 grams of silver.'
+			])
+		],
+		source: 'wiki-afghani'
+	}
+];
+
 /** The afghani's first silver coins, before the fixed rate of 1935 (R-024). */
 const AFGHANI_SILVER: Standard[] = [
 	{
@@ -11797,6 +11828,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-BOS', hub: 'XAG', reach: 0, anchors: anchorsOf(SOL_STANDARDS) },
 	{ id: 'BOL', hub: 'XAG', reach: 0, anchors: anchorsOf(BOLIVIANO_1864) },
 	{ id: 'AFA', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHANI_SILVER) },
+	{ id: 'X-AFR', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHAN_RUPEE_SILVER) },
 	{ id: 'CHF', hub: 'XAG', reach: 0, anchors: anchorsOf(HELVETIC_FRANC) },
 	{ id: 'COP', hub: 'XAG', reach: 0, anchors: anchorsOf(COLOMBIA_REALES) },
 	{ id: 'X-CNM', hub: 'XAG', reach: 0, anchors: anchorsOf(MANCHUKUO_SILVER) },
