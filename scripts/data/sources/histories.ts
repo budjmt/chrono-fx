@@ -635,6 +635,12 @@ export const HISTORIES: History[] = [
 					"La lliura valenciana era una unitat monetària referencial pertanyent a un sistema monetari valencià basat en monedes efectives encunyades des del segle xiii al xviii al País Valencià. La lliura valenciana s'encunyava a la ciutat de València i equivalia a 240 diners (diners valencians), és a dir, a vint sous (sous valencians).",
 					"El sistema monetari valencià, igual que el mallorquí, derivava del sistema barceloní, que a la vegada tenia el seu origen en el carolingi i es fonamentava en el pes de l'argent, de manera que una lliura corresponia a 327 grams de plata."
 				])
+			),
+			ca(
+				doc(
+					'cawiki-sistema-monetari-mallorqui',
+					'Finalment, el 1247, el rei va crear el ral de València, moneda de billó de llei ternal que va assignar expressament als regnes de València i de Mallorca.'
+				)
 			)
 		]
 	},
@@ -661,7 +667,19 @@ export const HISTORIES: History[] = [
 					'cawiki-lliura-mallorquina',
 					"Amb independència de la seva correlació amb la moneda circulant, la lliura i els seus divisors no varen perdre en cap moment la seva funció d'unitat de compte, de manera que s'utilitzà, gaire bé exclusivament, per fixar el valor de les coses entre els segles xiii al xix."
 				)
-			}
+			},
+			ca(
+				doc(
+					'cawiki-seca-de-mallorca',
+					"Però les emissions regulars no començaren fins a l'any 1300 en que el rei Jaume II de Mallorca creà el sistema monetari mallorquí, de tradició carolíngia, basat en la lliura mallorquina com a unitat de compte, que es dividia en 20 sous i el sou en 12 diners (o bé 240 diners per lliura)."
+				)
+			),
+			ca(
+				doc(
+					'cawiki-sistema-monetari-mallorqui',
+					"El sistema monetari mallorquí és l'organització monetària de que es va dotar el Regne de Mallorca a partir de l'any 1300, en que fou creat per Jaume II de Mallorca fins que fou definitivament abolit el 1858, tot i que des de finals del regnat de Felip V s'havien deixat de batre els seus valors a conseqüència de la Guerra de Successió, tot i dos breus períodes de batiments excepcionals en temps de Ferran VII."
+				)
+			)
 		]
 	},
 	{
@@ -914,6 +932,12 @@ export const HISTORIES: History[] = [
 					"Arnoraja's younger son Vigraharaja IV greatly expanded the Chahamana territories, and captured Delhi from the Tomaras.",
 					"Ajayadeva's queen Somalladevi was one of the few Indian queens who issued her own coinage. According to the Pṛithvīrājavijaya, like her husband, she issued coins everyday."
 				])
+			),
+			en(
+				wiki(
+					'History of the taka',
+					'Sultan Shams al-Din Iltutmish (r. 1210–1235) established the currency of the Delhi Sultanate drawing on Muslim settler and native Indian elements. The basic units were the silver tanka having the weight of one tola of 96 rattis (11.2 grams). The tanka was made up of 48 billon jitals containing 2 rattis of silver, mixed with copper, weighing about 3.5 grams in total.'
+				)
 			)
 		]
 	},
@@ -959,6 +983,12 @@ export const HISTORIES: History[] = [
 				PENG_EARLY(
 					20,
 					'Ancient Yunnan may have formed a single monetary region with the Bay of Bengal coast of India and Burma, and so its use of cowry may have derived from South Asian rather than from ancient Chinese practice.'
+				)
+			),
+			en(
+				wiki(
+					'History of Chinese currency',
+					'The Mongol-founded Yuan dynasty (Chinese: 元, 1271–1368) also attempted to use paper currency.'
 				)
 			),
 			en(
@@ -1379,6 +1409,19 @@ export const HISTORIES: History[] = [
 				doc('hobson-jobson-1903', [
 					'The cowry table given by Mr. Lindsay at Silhet, circa 1778, exactly agrees with that given by Milburn as in Calcutta use in the beginning of last century, and up to 1854 or thereabouts it continued to be the same',
 					'This gives about 5120 cowries to the Rupee.'
+				])
+			),
+			en(
+				doc(
+					'bowrey-1905',
+					'No other published record, at present known to me, covers the period 1669 — 1679, and this MS. therefore fills a gap in the early history of the doings of the English in Bengal, Madras and the Malay Archipelago.'
+				)
+			),
+			en(
+				doc('bowrey-1905', [
+					'Cowries',
+					'(all the moneys knowne to the ignorant Ourias) are Small Shells, brought from the Islands of Malldiva',
+					'A great quantitie passe for one Rupee, not lesse then 3200, as shall be shewed more largely in the moneys of this Kingdome.'
 				])
 			)
 		]

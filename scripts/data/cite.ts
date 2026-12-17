@@ -1282,6 +1282,20 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.archives.gov/founding-docs/amendments-11-27',
 		html: true
 	},
+	// R-079: when the Valencian real (1247) and the Majorcan system (1300) were created.
+	'cawiki-sistema-monetari-mallorqui': {
+		citation:
+			'Viquipèdia (Català), “Sistema monetari mallorquí” (Internet Archive copy, 2026-03-26)',
+		url: 'https://ca.wikipedia.org/wiki/Sistema_monetari_mallorqu%C3%AD',
+		text: 'https://web.archive.org/web/20260326191554id_/https://ca.wikipedia.org/wiki/Sistema_monetari_mallorqu%C3%AD',
+		html: true
+	},
+	'cawiki-seca-de-mallorca': {
+		citation: 'Viquipèdia (Català), “Seca de Mallorca” (Internet Archive copy, 2025-06-22)',
+		url: 'https://ca.wikipedia.org/wiki/Seca_de_Mallorca',
+		text: 'https://web.archive.org/web/20250622131813id_/https://ca.wikipedia.org/wiki/Seca_de_Mallorca',
+		html: true
+	},
 	'enwiki-tomara-dynasty': {
 		citation: 'Wikipedia, “Tomara dynasty” (Internet Archive copy, 2026-12-02)',
 		url: 'https://en.wikipedia.org/wiki/Tomara_dynasty',
