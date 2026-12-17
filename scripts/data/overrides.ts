@@ -9638,6 +9638,38 @@ export const CITED_SYMBOLS: Record<
 			'свеска II. Цена 2 дин.'
 		)
 	},
+	'X-RUE': {
+		symbol: 'руб.',
+		cite: read(
+			'Приморский хозяин (Vladivostok), January–February 1916, advertisements',
+			'https://archive.org/details/2.003.1916.001.170/page/n137',
+			'въ Петроградѣ на годъ 12 руб.'
+		)
+	},
+	'X-SUB': {
+		symbol: 'руб.',
+		cite: read(
+			'Огонёк (Moscow), no. 11, 1927, advertisements on the last page',
+			'https://archive.org/details/1927-11/page/n17',
+			'Цена 2 руб. 50 коп.'
+		)
+	},
+	BOL: {
+		symbol: 'Bs.',
+		cite: read(
+			'El Diario (La Paz), no. 16065, 15 July 1951, front page',
+			'https://archive.org/details/el-diario-16065/page/n0',
+			'Edición de 12 páginas — Precio del ejemplar Bs. 5.—'
+		)
+	},
+	'X-NOR': {
+		symbol: 'Spd.',
+		cite: read(
+			'Almueskole-Tidende, 8th year (1868), p. 15',
+			'https://archive.org/details/almueskoletidende08/page/n20',
+			'til Andenlæreren 180 Spd.'
+		)
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(

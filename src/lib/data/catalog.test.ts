@@ -420,7 +420,11 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-DES': 'fl.',
 			'X-DKR': 'Rbd.',
 			'X-SER': 'rdr',
-			'X-RSN': 'дин.'
+			'X-RSN': 'дин.',
+			'X-RUE': 'руб.',
+			'X-SUB': 'руб.',
+			BOL: 'Bs.',
+			'X-NOR': 'Spd.'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
