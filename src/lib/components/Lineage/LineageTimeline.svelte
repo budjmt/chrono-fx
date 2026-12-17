@@ -972,7 +972,7 @@
 		if (!pop) return;
 		if (!pop.matches(':popover-open')) pop.showPopover();
 		await tick();
-		place();
+		void place();
 	}
 	/** A point's cards: its currency's, or at a handover both. */
 	const idsOf = (p: LineagePoint) => (p.previous ? [p.previous, p.currency] : [p.currency]);
@@ -987,10 +987,13 @@
 		const ids = [...new Set(rows.flatMap((row) => [...row.event.from, ...row.event.to]))];
 		void pick(rows, ids.length <= 2 ? ids : [], anchor);
 	}
+	/** Room at the timeline's foot while the sheet is open, so that what's near the foot can scroll clear of it. */
+	let sheetRoom = $state(0);
 	/** A sheet across the part of the page on screen: smaller than the window where it's zoomed in. */
 	function fitSheet() {
 		const vv = visualViewport;
 		if (!pop || !vv) return;
+		sheetRoom = 0.62 * vv.height;
 		Object.assign(pop.style, {
 			left: `${vv.offsetLeft}px`,
 			top: '',
@@ -1004,16 +1007,21 @@
 	 * narrow screen it is a sheet along the bottom instead, and the timeline scrolls what was
 	 * selected into the room above it.
 	 */
-	function place() {
+	async function place() {
 		if (!pop || !picked) return;
 		const b = picked.anchor.getBoundingClientRect();
 		const p = pop.getBoundingClientRect();
 		const margin = 8;
 		if (!pairs) {
 			fitSheet();
+			// The room at the foot first, then where the sheet is now.
+			await tick();
 			const view = scroller?.getBoundingClientRect();
-			if (!scroller || !view) return;
-			const room = Math.min(view.bottom, p.top) - view.top;
+			if (!scroller || !view || !pop) return;
+			// Where the sheet's top will be once it has slid up: not its box now, mid-slide.
+			const vv = visualViewport;
+			const sheetTop = (vv ? vv.offsetTop + vv.height : innerHeight) - pop.offsetHeight;
+			const room = Math.min(view.bottom, sheetTop) - view.top;
 			const mid = (b.top + b.bottom) / 2 - view.top;
 			if (mid < 1.5 * rem || mid > room - 1.5 * rem)
 				scroller.scrollBy({ top: mid - room / 2, behavior: 'smooth' });
@@ -1120,6 +1128,7 @@
 			<div
 				class="timeline"
 				class:dragging
+				style:padding-bottom={picked && !pairs && sheetRoom ? `${sheetRoom}px` : undefined}
 				bind:this={scroller}
 				bind:clientWidth={boxWidth}
 				bind:clientHeight={viewHeight}
