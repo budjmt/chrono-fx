@@ -1230,6 +1230,35 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-XWD', date: '1949', ratio: 1, article: 'British West Indies dollar' }]
 	},
 	{
+		id: 'X-INH',
+		name: 'Madras pagoda',
+		aliases: ['star pagoda', 'pagoda', 'varaha', 'hun', 'Madras', 'Fort St George'],
+		issuers: ['IN'],
+		region: 'asia',
+		years: [1661, 1818],
+		economy: 'IN',
+		cite: book(
+			'thurston-1890',
+			14,
+			'were coined into pagodas in the Fort mint, of what denomination, however, is not stated.'
+		),
+		article: wiki(
+			'Pagoda (coin)',
+			'The most valuable was the star pagoda, 100 of them were worth 350 rupees, issued by the English East India Company at Chennai.'
+		),
+		units: { units: [u(42, 'fanam')], quote: 'It was subdivided into 42 fanams.' },
+		successors: [
+			{
+				to: 'X-INM',
+				date: '1818-01-07',
+				ratio: 100 / 350,
+				article: 'Pagoda (coin)',
+				tier: 'B',
+				note: 'The Proclamation of 7 January 1818 made the silver rupee Madras’s standard coin “in lieu of the gold pagoda, at the rate of 350 rupees to 100 pagodas” (Chalmers 1893, p. 338).'
+			}
+		]
+	},
+	{
 		id: 'X-ZAR',
 		name: 'Cape rix-dollar',
 		aliases: ['rix-dollar', 'rixdollar', 'rijksdaalder', 'Cape of Good Hope', 'Cape Colony'],

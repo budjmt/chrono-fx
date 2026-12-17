@@ -9051,6 +9051,23 @@ const rixdollar = (
 	source: 'chalmers-1893',
 	note: `${years[0] === years[1] ? years[0] : `${years[0]}–${years[1]}`}: ${how}, ${(20 / shillings).toFixed(3)} rix-dollars to the pound sterling (derived). ${cites.map(citeText).join(' ')}`
 });
+/**
+ * The Madras star pagoda (R-097, 2026-12-17): 42.048 grains of fine gold by law before 1818, from
+ * the Court of Directors' review of 1806, 2.725 g (derived). Before 1806 its content isn't stated.
+ */
+const STAR_PAGODA: Standard[] = [
+	{
+		years: [1806, 1817],
+		grams: 42.048 * 0.06479891,
+		tier: 'B',
+		how: 'The star pagoda of the Fort St George mint, Madras’s standard coin before 1818, held 42.048 grains of fine gold by law (2.725 g, derived), the figure of the Court of Directors’ review of 1806. Thurston could find no record of its first issue; its content before 1806 is not given.',
+		cites: [
+			CHALMERS(342, 'In Madras prior to 1818 the standard coin was the'),
+			CHALMERS(343, 'the star pagoda contains of fine gold')
+		],
+		source: 'chalmers-1893'
+	}
+];
 const CAPE_ISSUE = CHALMERS(230, [
 	'It was in 1782, during the war, that Governor Joachim Van Plettenberg issued the first',
 	'a money of account, equal to 8 skillings or 48 stivers'
@@ -11955,6 +11972,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	// The Danish West Indian rigsdaler, from the courant's (R-097).
 	{ id: 'X-VIR', hub: 'GBP', reach: 0, anchors: [] },
 	{ id: 'X-ZAR', hub: 'GBP', reach: 0, anchors: CAPE_RIXDOLLAR },
+	{ id: 'X-INH', hub: 'XAU', reach: 0, anchors: anchorsOf(STAR_PAGODA) },
 	{ id: 'X-LKR', hub: 'GBP', reach: 0, anchors: CEYLON_RIXDOLLAR },
 	// Before its yearly rates, which start in 1803.
 	{ id: 'X-SER', hub: 'GBP', reach: REACH, anchors: [] },

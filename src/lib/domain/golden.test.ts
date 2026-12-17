@@ -192,6 +192,11 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'D' });
 	});
 
+	it('the Madras star pagoda by its gold, 1806–1817', () => {
+		near(amount(run(1, 'X-INH', 1810, 'XAU', 1810, 'cti')) * 31.1034768, 42.048 * 0.06479891, 1e-4);
+		expect(run(1, 'X-INH', 1810, 'XAU', 1810, 'cti')).toMatchObject({ tier: 'B' });
+	});
+
 	it('the Cape and Ceylon rix-dollars against sterling (Chalmers)', () => {
 		near(amount(run(1, 'GBP', 1808, 'X-ZAR', 1808)), 20 / 3.5, 1e-3);
 		near(amount(run(1, 'GBP', 1830, 'X-ZAR', 1830)), 40 / 3, 1e-3);

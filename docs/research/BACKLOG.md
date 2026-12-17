@@ -1397,6 +1397,10 @@ fixed exchange of 9⅜ to the pound (1801–1805), 1s 9d (1812), 1s 1⅓d (end o
 the pound in 1825, then 1s 6d. Both linked to sterling in 1825 at 13⅓; Ceylon's to the Company's rupee in 1836 is display
 only (1⅓, derived). The Cape's sub-units (8 skillings, 48 stivers) are checked against Chalmers p. 230: since
 2026-12-17 an older currency's sub-units are checked against its own source where it has no article. Ceylon before 1801 (the Dutch rix-dollar of account, 60 then 48 stuivers) has no sterling rate.
+The Madras pagoda (`X-INH`, 42 fanams) from 1661, when, by the Madras Public Records, bullion "were coined into pagodas in
+the Fort mint" (Thurston 1890, p. 14; Thurston could find no date for the star type itself), to 7 January 1818, when the
+rupee replaced it at 350 to 100 pagodas (Chalmers p. 338; linked to the Mughal rupee, the catalogue's rupee then). Valued
+1806–1817 by its legal 42.048 grains of fine gold (Chalmers pp. 342–343), B; earlier years have no stated content.
 Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
 the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German
