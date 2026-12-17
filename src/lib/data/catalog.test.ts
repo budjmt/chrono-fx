@@ -427,6 +427,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-THS')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('VNN')?.notation).toMatchObject({ position: 'after', space: false });
 		expect(index.get('X-KPA')?.notation).toMatchObject({ position: 'after', space: false });
+		expect(index.get('SDP')?.symbol).toBe('L.S.');
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});

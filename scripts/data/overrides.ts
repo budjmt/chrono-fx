@@ -8919,9 +8919,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'UNIDO, report on industry in Mali, 1979',
-			'https://downloads.unido.org/ot/47/88/4788160/00001-10000_09987.pdf',
-			'40. 000 FM/mois'
+			'Journal officiel de la République du Mali, 1 January 1983, p. 5',
+			'https://sgg-mali.ml/JO/1983/mali-jo-1983-01.pdf',
+			'CENT DOUZE MILLIONS TROIS CENT VINGT CINQ MILLE FRANCS MALIENS (112 325 000 FM)'
 		)
 	},
 	GNS: {
@@ -8937,9 +8937,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Azatlyk Radiosy (Turkmen service of Radio Free Europe/Radio Liberty)',
-			'https://www.azathabar.com/a/prezident-saparyndan-on-it-pisikler-oldurildi-turkmen-news/33908363.html',
-			'her öldürilen it üçin 10 manat'
+			'Turkmenistan’s oil and gas industry portal (oilgas.gov.tm), 26 November 2025, on the 2026 state budget',
+			'https://oilgas.gov.tm/tm/posts/habarlar/15702',
+			'Döwlet býujetini girdejiler we çykdajylar boýunça 131 845,1 mln. manat möçberinde tassyklady'
 		)
 	},
 	BGL: {
@@ -9091,9 +9091,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'KOACI, 3 February 2024, on fuel prices in Cameroon',
-			'https://www.koaci.com/article/2024/02/03/cameroun/economie/cameroun-nouvelle-hausse-du-prix-du-carburant-un-an-apres-la-derniere-augmentation_175565.html',
-			'en hausse de 110 FCFA pour le super'
+			'Cameroun24.net (Cameroon), 3 December 2026, on fuel subsidies',
+			'https://cameroun24.net/article/77184-carburants-au-cameroun-la-subvention-de-letat-au-super-seffondre-de-75-en-decembre-voici-ce-qui-change.html',
+			'Les automobilistes continuent de payer le litre de super à 840 FCFA à Douala.'
 		)
 	},
 	SAR: {
@@ -9762,9 +9762,10 @@ export const CITED_SYMBOLS: Record<
 	MKN: { symbol: 'ден.', cite: wiki('Macedonian denar', 'The abbreviation is ден') },
 	MZM: {
 		symbol: 'MT',
-		cite: wiki(
-			'Mozambican metical',
-			'the new currency was locally abbreviated as MTn, but has since largely returned to MT'
+		cite: read(
+			'Estudos Moçambicanos, no. 1 (Maputo, Centro de Estudos Africanos, 1980), inside front cover',
+			'https://archive.org/details/dli.ernet.535216/page/n0',
+			'Preço — Moçambique: 75,00 MT'
 		)
 	},
 	SLL: { symbol: 'Le', cite: wiki('Sierra Leonean leone', 'The leone is abbreviated as Le') },
@@ -9782,9 +9783,10 @@ export const CITED_SYMBOLS: Record<
 	},
 	'X-FIR': {
 		symbol: 'mk',
-		cite: wiki(
-			'Finnish markka',
-			'The value of the markka was pegged to the dollar at 320 mk = US$1'
+		cite: read(
+			'K. Merikoski, Laskuharjoituksia kansakoulun jatko-opetusta varten (Valistus, 1944), p. 42',
+			'https://archive.org/details/laskuharjoituksia/page/n45',
+			'Kuinka paljon korkoa tuottaa 300 mk 1 vuodessa 7 %:n mukaan?'
 		)
 	},
 	ZMK: {
@@ -9815,9 +9817,9 @@ export const CITED_SYMBOLS: Record<
 	MLF: {
 		symbol: 'FM',
 		cite: read(
-			'UNIDO, report on industry in Mali, 1979',
-			'https://downloads.unido.org/ot/47/88/4788160/00001-10000_09987.pdf',
-			'40. 000 FM/mois'
+			'Journal officiel de la République du Mali, 1 January 1983, p. 5',
+			'https://sgg-mali.ml/JO/1983/mali-jo-1983-01.pdf',
+			'CENT DOUZE MILLIONS TROIS CENT VINGT CINQ MILLE FRANCS MALIENS (112 325 000 FM)'
 		)
 	},
 	GNS: {
@@ -9831,9 +9833,9 @@ export const CITED_SYMBOLS: Record<
 	TMT: {
 		symbol: 'manat',
 		cite: read(
-			'Azatlyk Radiosy (Turkmen service of Radio Free Europe/Radio Liberty)',
-			'https://www.azathabar.com/a/prezident-saparyndan-on-it-pisikler-oldurildi-turkmen-news/33908363.html',
-			'her öldürilen it üçin 10 manat'
+			'Turkmenistan’s oil and gas industry portal (oilgas.gov.tm), 26 November 2025, on the 2026 state budget',
+			'https://oilgas.gov.tm/tm/posts/habarlar/15702',
+			'Döwlet býujetini girdejiler we çykdajylar boýunça 131 845,1 mln. manat möçberinde tassyklady'
 		)
 	},
 	BGL: {
@@ -10171,9 +10173,9 @@ export const CITED_SYMBOLS: Record<
 	XAF: {
 		symbol: 'FCFA',
 		cite: read(
-			'KOACI, 3 February 2024, on fuel prices in Cameroon',
-			'https://www.koaci.com/article/2024/02/03/cameroun/economie/cameroun-nouvelle-hausse-du-prix-du-carburant-un-an-apres-la-derniere-augmentation_175565.html',
-			'en hausse de 110 FCFA pour le super'
+			'Cameroun24.net (Cameroon), 3 December 2026, on fuel subsidies',
+			'https://cameroun24.net/article/77184-carburants-au-cameroun-la-subvention-de-letat-au-super-seffondre-de-75-en-decembre-voici-ce-qui-change.html',
+			'Les automobilistes continuent de payer le litre de super à 840 FCFA à Douala.'
 		)
 	},
 	XOF: {
@@ -10201,11 +10203,11 @@ export const CITED_SYMBOLS: Record<
 		)
 	},
 	SDP: {
-		symbol: 'LS',
+		symbol: 'L.S.',
 		cite: read(
-			'World Bank, Sudan: Third Highway Project (1985)',
-			'https://documents1.worldbank.org/curated/en/237161468340797921/pdf/multi-page.pdf',
-			'toll revenue in 1981 totalled LS 935,000'
+			'Sudan Notes and Records, vol. 39 (Khartoum, 1958), p. 47',
+			'https://archive.org/details/sudan-notes-and-records_1958_39/page/n66',
+			'the total amount of loans in 1956 amounted to over L.S. 750,000 in the whole country'
 		)
 	}
 };
