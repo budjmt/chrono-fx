@@ -2819,9 +2819,22 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   X-NIP (Managua, 1896, p. 11) and X-PYP (Asunción, 1891, p. 299, where the sign has two strokes, like the
   cifrão). Rejected on the way: _Náš cíl_ (1923), whose scan did not match its text and whose politics make it
   no source to quote, and a Romanian book of 1916 whose `lei` converts seventeenth-century Italian postage.
-  Still without a document: X-PRP `$` (Abbad's _Historia geográfica_, Puerto-Rico, 1866, has "$226,328", not
-  yet located on its scan) and X-ECP `$` (the _Anales_ of Quito's university that has "$ 20" is of 1908, the
-  sucre's years).
+  Then X-PRP `$` (Acosta's notes to Abbad's _Historia geográfica_, Puerto-Rico, 1866, p. 230: "$226,328");
+  X-VEV `V.` (the Guzmán Blanco statues commission's _Memoria_, Caracas, 1876, p. IX); X-EGQ `P. T.` (the
+  Egyptian State Railways' report for 1882, p. 27); X-TZR `Rp.`, after the amount (the Tanganjikabahn's
+  timetable of 1 July 1914: "zum Preise von 2 Rp."); MAF `fr.`, after the amount (the Protectorate's budget
+  for 1925, Casablanca, p. XI); X-SSD and X-MYD `$` (Singapore's Government Printing Office: the Straits
+  Settlements' departmental reports for 1902, Christmas Island, p. 1, and the Colony of Singapore's report for
+  1951, p. 8); and `руб.`, after the amount, for X-RUA (the _Полное собрание законов_, vol. 38, 1830, p. 237,
+  a law of 1822), X-SUA (_Крокодил_, no. 4, 1922, masthead: "Цена 25 руб.") and X-SUL (_Крокодил_, no. 15,
+  1949, imprint).
+  Still without a document: X-ECP `$` (the _Anales_ of Quito's university that has "$ 20" is of 1908, the
+  sucre's years); X-SUC, the rouble of 1923 (_Крокодил_ of 1 January 1923 has "Цена 200 руб.", but whether in
+  roubles of 1922 or 1923 is not clear); X-SUD, the chervonets (_Крокодил_ of 13 January 1924 has "Цена 15
+  коп. (червон.)", the kopeck, not the unit). The thirteen colonies' pounds (X-NYC and the rest) are written
+  "l." after the amount in their own laws and books (Webb's _Office and Authority of a Justice of Peace_,
+  Williamsburg, 1736: "5 l. Current Money"); "£" before the amount, as the Caribbean colonies' pounds have it,
+  has not yet been found legible in a colonial printing, whose OCR loses the sign.
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** NIC `C$`; X-LAL `₭`;
     X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
