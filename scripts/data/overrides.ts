@@ -9587,7 +9587,7 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/b24862010/page/n34',
 			'Salungs per dollar. For $100 … 6 = 150· Tl. or 66·66 ₰ Tl.'
 		),
-		note: 'An English-language almanac of Bangkok; its table of Siamese money on the same page has “1 Bāt or Tical”.'
+		note: 'An English-language almanac of Bangkok; its table of Siamese money on the facing page (p. 30) has “1 Bāt or Tical”.'
 	},
 	'X-AFR': {
 		symbol: 'Kabuli Rs.',
