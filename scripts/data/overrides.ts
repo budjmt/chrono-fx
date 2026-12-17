@@ -8797,6 +8797,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'a budget with expenditure of $86,000,000, of which $46,000,000 is on revenue account and $40,000,000 on loan account'
 		)
 	},
+	// After the amount: “2 руб. 65 коп.”.
+	'X-RUA': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Полное собрание законов Российской империи, собрание первое, т. 38, 1822–1823 (St Petersburg, 1830), p. 237, the rules of 1822 for the liquor farm in the Siberian governorates, § 3',
+			'https://archive.org/details/rossijazakonyipostanovlenijapolnoesobr8246/page/n238',
+			'а полпиво ведро по 2 руб. 65 коп., а бутылку указной мѣры по 20 коп.'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9909,6 +9919,14 @@ export const CITED_SYMBOLS: Record<
 			'W. L. Blythe, Colony of Singapore Annual Report 1951 (Singapore, Government Printing Office, 1952), p. 8',
 			'https://archive.org/details/singapore-annual-report-1951/page/n26',
 			'a budget with expenditure of $86,000,000, of which $46,000,000 is on revenue account and $40,000,000 on loan account'
+		)
+	},
+	'X-RUA': {
+		symbol: 'руб.',
+		cite: read(
+			'Полное собрание законов Российской империи, собрание первое, т. 38, 1822–1823 (St Petersburg, 1830), p. 237, the rules of 1822 for the liquor farm in the Siberian governorates, § 3',
+			'https://archive.org/details/rossijazakonyipostanovlenijapolnoesobr8246/page/n238',
+			'а полпиво ведро по 2 руб. 65 коп., а бутылку указной мѣры по 20 коп.'
 		)
 	},
 	'X-LTS': {
