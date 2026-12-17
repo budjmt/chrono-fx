@@ -68,6 +68,18 @@ describe('currency events (R-100)', () => {
 		});
 	});
 
+	it('takes later pegs and floats from Wikipedia, rated B', () => {
+		expect(find('AUD', '1973-09-09')).toMatchObject({
+			kind: 'revaluation',
+			tier: 'B',
+			against: 'USD'
+		});
+		expect(find('AUD', '1983-12-09')).toMatchObject({ kind: 'float', source: 'wikipedia' });
+		expect(find('SKK', '2005-11-28')).toMatchObject({ kind: 'peg', rate: 38.455, against: 'EUR' });
+		expect(find('JOD', '1995-10-23')).toMatchObject({ kind: 'peg', rate: 0.709, against: 'USD' });
+		expect(find('ISK', '2008-10-08')).toMatchObject({ kind: 'float' });
+	});
+
 	it('puts the Reichsmark on gold in 1924 at the old mark’s parity', () => {
 		expect(find('X-DER', '1924-08-30')).toMatchObject({
 			kind: 'peg',

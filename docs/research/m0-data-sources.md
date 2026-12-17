@@ -2152,6 +2152,14 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   the footnotes to the exchange-rate charts (1971 pp. 136–137) give 20 more events, tier A, from the franc's
   devaluation of August 1969 to the floats of the mark and the guilder from 10 May 1971; three Fed-dated events
   (the franc and the mark in 1969, Canada in 1970) now cite the IMF.
+- **Later pegs and floats from Wikipedia (2026-12-17, R-100):** 16 events, tier B, each quoted from its
+  currency's article: the Australian dollar's tie to the US dollar in 1967, its revaluation of 9 September 1973
+  and its float announced on 9 December 1983 (and "September" for the 1974 move the IMF dates by quarter); the
+  Jordanian dinar's peg of 23 October 1995; the Slovak koruna's ERM II entry (28 November 2005) and revaluations
+  (17 March 2007, 28 May 2008); Iceland's one-day euro peg of 7–8 October 2008; the Saudi riyal's peg of 1986,
+  made official on 1 January 2003; the markka's ECU peg and devaluation of 1991, float of 1992 and ERM entry of
+  1996; Mexico's peg of 1988 ("Mexican peso crisis"). The IMF's 1977 and 1978 reports give the Nordic
+  devaluations of 1977 by month only, so those stay dated by year.
 - **The Reichsmark of 1924 (2026-12-16, R-100):** a peg on 30 August 1924 (Wikipedia, "Rentenmark") at 4.198
   to the dollar, derived from the Fed's _Banking and Monetary Statistics, 1914–1941_, p. 531 ("1924-Jan. 1934,
   1 Reichsmark = $0.2382", its rate for the Reichsbank's gold), tier B. The PDF's page is one less than the

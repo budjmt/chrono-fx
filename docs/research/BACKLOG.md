@@ -1485,8 +1485,10 @@ sterling's, the franc's and the Deutsche Mark's.
     revaluations of the mark, guilder and krone in 1973 and the dollar's devaluation of 18 October 1973 to the EMS
     realignments of 1979; some only by year (the rand's and the Australian dollar's in 1974, the Scandinavian
     devaluations of 1977). The 1973 report's par-value table, mostly currencies following the dollar against
-    the SDR, is not used. Still open: exact days for those, and events after 1980 from official sources (the
-    IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_).
+    the SDR, is not used. Still open: exact days for those (the IMF's 1977 and 1978 reports give the Nordic
+    devaluations' months, April and August 1977, not their days), and events after 1980 from official sources
+    (the IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_). Meanwhile 16 later events come
+    from Wikipedia, tier B (2026-12-17; m0-data-sources.md lists them).
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
     source read here says currency by currency. The IMF's report for 1950 (Appendix I, pp. 88–89) gives only the
     date each was announced, the same days as now.

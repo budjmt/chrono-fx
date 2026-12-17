@@ -2110,6 +2110,220 @@ const EVENTS = [
 			'Austrian schilling',
 			'Following the breakdown of the Bretton Woods system in 1971, the schilling was initially tied to a basket of currencies until July 1976, when it was coupled to the German mark.'
 		)
+	),
+	event(
+		{
+			currency: 'AUD',
+			date: '1967',
+			kind: 'peg',
+			rate: 0.8928571428571429,
+			against: 'USD',
+			text: 'The Australian dollar kept to the US dollar, at US$1.12, when sterling was devalued: no longer tied to sterling.',
+			tier: 'B'
+		},
+		wiki(
+			'Australian dollar',
+			'In 1967, Australia did not follow the pound sterling devaluation and remained fixed to the U.S. dollar at A$1 = US$1.12 = 9s 4d sterling.'
+		)
+	),
+	event(
+		{
+			currency: 'AUD',
+			date: '1973-09-09',
+			kind: 'revaluation',
+			rate: 0.6722689075630253,
+			against: 'USD',
+			text: 'Revalued to US$1.4875.',
+			tier: 'B'
+		},
+		wiki(
+			'Australian dollar',
+			'On 9 September 1973, the peg was adjusted to US$1.4875, the fluctuation limits being changed to US$1.485–US$1.490'
+		)
+	),
+	event(
+		{
+			currency: 'AUD',
+			date: '1983-12-09',
+			kind: 'float',
+			text: 'The Australian dollar floated, as announced on 9 December, in place of the managed rate.',
+			tier: 'B'
+		},
+		wiki(
+			'Australian dollar',
+			'ended the managed exchange rate scheme in favour of a floating exchange rate set by supply and demand on international money markets. The decision was made on 8 December 1983 and announced on 9 December 1983.'
+		)
+	),
+	event(
+		{
+			currency: 'JOD',
+			date: '1995-10-23',
+			kind: 'peg',
+			rate: 0.709,
+			against: 'USD',
+			text: 'Pegged to the IMF’s SDR officially; in practice 0.709 to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Jordanian dinar',
+			"Since October 23, 1995, the dinar has officially been pegged to the IMF's special drawing rights (SDRs), while in practice it was fixed at 1 U.S. dollar = 0.709 dinar most of the time"
+		)
+	),
+	event(
+		{
+			currency: 'SKK',
+			date: '2005-11-28',
+			kind: 'peg',
+			rate: 38.455,
+			against: 'EUR',
+			text: 'Joined ERM II at 38.4550 to the euro, with a 15% band.',
+			tier: 'B'
+		},
+		wiki(
+			'Slovak koruna',
+			'The koruna joined the ERM II on 28 November 2005 at the rate of € = 38.4550 Sk with a 15% band.'
+		)
+	),
+	event(
+		{
+			currency: 'SKK',
+			date: '2007-03-17',
+			kind: 'revaluation',
+			rate: 35.4424,
+			against: 'EUR',
+			text: 'Its ERM II central rate raised 8.5%, to 35.4424 to the euro.',
+			tier: 'B'
+		},
+		wiki(
+			'Slovak koruna',
+			'On 17 March 2007, this rate was readjusted to 35.4424 Sk with the same band, an 8.5% increase in the value of the koruna.'
+		)
+	),
+	event(
+		{
+			currency: 'SKK',
+			date: '2008-05-28',
+			kind: 'revaluation',
+			rate: 33.8545,
+			against: 'EUR',
+			text: 'Its ERM II central rate raised again, to 33.8545 to the euro.',
+			tier: 'B'
+		},
+		wiki(
+			'Slovak koruna',
+			'The central rate of koruna was then adjusted once more on 28 May 2008 to 33.8545 with no change in the band.'
+		)
+	),
+	event(
+		{
+			currency: 'ISK',
+			date: '2008-10-07',
+			kind: 'peg',
+			rate: 131,
+			against: 'EUR',
+			text: 'The central bank tried to peg the króna at 131 to the euro, in the banking crisis.',
+			tier: 'B'
+		},
+		wiki(
+			'Icelandic króna',
+			'on 7 October 2008 the Icelandic Central Bank attempted to peg it at 131 against the euro.'
+		)
+	),
+	event(
+		{
+			currency: 'ISK',
+			date: '2008-10-08',
+			kind: 'float',
+			text: 'The peg of the day before given up.',
+			tier: 'B'
+		},
+		wiki('Icelandic króna', 'This peg was abandoned the next day.')
+	),
+	event(
+		{
+			currency: 'SAR',
+			date: '1986',
+			kind: 'peg',
+			rate: 3.75,
+			against: 'USD',
+			text: 'Pegged to the IMF’s SDR in June; in practice 3.75 to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Saudi riyal',
+			"In June 1986, the riyal was officially pegged to the IMF's special drawing rights (SDRs). In practice, it is fixed at 1 U.S. dollar = 3.75 riyals"
+		)
+	),
+	event(
+		{
+			currency: 'SAR',
+			date: '2003-01-01',
+			kind: 'peg',
+			rate: 3.75,
+			against: 'USD',
+			text: 'The rate of 3.75 to the US dollar made official.',
+			tier: 'B'
+		},
+		wiki('Saudi riyal', 'This rate was made official on January 1, 2003.')
+	),
+	event(
+		{
+			currency: 'FIM',
+			date: '1991',
+			kind: 'peg',
+			text: 'Pegged to the ECU, the European currency basket.',
+			tier: 'B'
+		},
+		wiki('Finnish markka', 'In 1991, the markka was pegged to the currency basket ECU')
+	),
+	event(
+		{
+			currency: 'FIM',
+			date: '1991',
+			kind: 'devaluation',
+			text: 'Devalued by 12%, two months after the ECU peg, which was given up.',
+			tier: 'B'
+		},
+		wiki(
+			'Finnish markka',
+			'but the peg had to be withdrawn after two months with a devaluation of 12%.'
+		)
+	),
+	event(
+		{
+			currency: 'FIM',
+			date: '1992',
+			kind: 'float',
+			text: 'The markka floats.',
+			tier: 'B'
+		},
+		wiki(
+			'Finnish markka',
+			"Inflation was low during the markka's independent existence as a floating currency (1992–1999)"
+		)
+	),
+	event(
+		{
+			currency: 'FIM',
+			date: '1996',
+			kind: 'peg',
+			text: 'The markka joined the European Exchange Rate Mechanism.',
+			tier: 'B'
+		},
+		wiki('Finnish markka', 'The markka was added into the ERM system in 1996')
+	),
+	event(
+		{
+			currency: 'MXP',
+			date: '1988',
+			kind: 'peg',
+			text: 'Fixed to the US dollar by the Bank of Mexico.',
+			tier: 'B'
+		},
+		wiki(
+			'Mexican peso crisis',
+			"Mexico's central bank deviated from standard central banking policy when it fixed the peso to the dollar in 1988."
+		)
 	)
 ];
 

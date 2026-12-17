@@ -5019,13 +5019,17 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 			date: '1974',
 			kind: 'devaluation',
 			tier: 'A',
-			text: 'Devalued against the US dollar in the third quarter, and its fixed rate to it ended; set daily against its trading partners’ currencies.'
+			text: 'Devalued against the US dollar in September, and its fixed rate to it ended; set daily against a basket of its trading partners’ currencies.'
 		},
 		cites: [
 			b(
 				'imf-ar-1975',
 				65,
 				'noted the circumstances that led Australia to depreciate the Australian dollar in terms of the U.S. dollar, to discontinue the fixed exchange rate relationship between the Australian dollar and the U.S. dollar, and to determine exchange rates daily to maintain the effective value of the Australian dollar.'
+			),
+			wiki(
+				'Australian dollar',
+				"In September 1974, Australia managed the dollar's exchange rate against a basket of currencies (called the trade weighted index (TWI))"
 			)
 		]
 	},
