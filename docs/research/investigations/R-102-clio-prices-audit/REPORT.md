@@ -1,0 +1,77 @@
+# R-102: report
+
+## Method
+
+The app's yearly prices (`cpi`) for the 18 economies of the Macrohistory database were compared with its `cpi`
+column, 1871–1949: each year's inflation in both, and the change in level over five spans. Where Clio Infra is the
+app's source and the two disagree by much, a third series was looked for. Figures are in
+[data/years-vs-macrohistory.txt](data/years-vs-macrohistory.txt) and
+[data/drift-vs-macrohistory.txt](data/drift-vs-macrohistory.txt) (**derived**; the database's own figures are not
+committed, because of its licence).
+
+## Found
+
+**Clio Infra follows the same series as Macrohistory for most of these economies.** Its yearly inflation differs
+by under 2 points a year on average (root mean square) for Canada, Finland, France, Italy, Portugal and the
+United States, 2.6 for Japan, and 3–4 for Denmark and the Netherlands. Change in level over 1870–1950, the app's against
+Macrohistory's:
+
+| Economy     | 1870–1900 | 1900–1913 | 1913–1929 | 1929–1950 | 1870–1950 |
+| ----------- | --------- | --------- | --------- | --------- | --------- |
+| Switzerland | +115%     | −14%      | −3%       | −7%       | +67%      |
+| Spain       | −12%      | −10%      | −1%       | −17%      | −34%      |
+| Japan       | −20%      | 0%        | 0%        | −1%       | −21%      |
+| Australia   | −11%      | −3%       | +1%       | −8%       | −20%      |
+| Germany     | +12%      | +8%       | −3%       | 0%        | +17%      |
+| Netherlands | −13%      | −4%       | 0%        | 0%        | −16%      |
+| Denmark     | +15%      | −5%       | +2%       | −2%       | +9%       |
+
+The other eleven are within 10% over the whole span (Belgium and Ireland have too little overlap).
+
+### Switzerland, 1850–1913: Clio Infra is wrong
+
+Clio's Swiss prices rise steadily, 1.78 times from 1870 to 1913. Macrohistory's fall to 1886 and end at 0.96 times
+1870, as prices did across Europe in 1873–96. The Federal Statistical Office's table (Historical Statistics of
+Switzerland, T 5.1.1, consumer prices "1804–1913 nach Föllmi", 1914 = 100) settles it: 100.3 in 1870, 75.4 in
+1885, 99.9 in 1913. Its wholesale index (Projer) agrees in direction. On 1914 = 100:
+
+| Year | App (Clio Infra) | Federal Statistical Office |
+| ---- | ---------------- | -------------------------- |
+| 1850 | 36.9             | 67.2                       |
+| 1870 | 56.1             | 100.3                      |
+| 1885 | 68.0             | 75.4                       |
+| 1900 | 91.5             | 83.0                       |
+| 1913 | 100.0            | 99.9                       |
+| 1918 | 201.6            | 204.0                      |
+| 1925 | 165.3            | 168.2                      |
+
+From 1914 the two agree within 2%. Before, the app makes a franc of 1870 worth about 79% more today than the
+office's index does, and one of 1850 about 82% more. The office's series also starts in 1804, where the app's starts
+in 1850. [data/hsso-ch-prices.csv](data/hsso-ch-prices.csv) has both its columns, 1804–1925.
+
+The table's sources (its notes): Gross et al. (1982), _Reallöhne schweizerischer Industriearbeiter von 1890 bis
+1921_; Projer (1990), _Die schweizerischen Grosshandelspreise 1806–1928_; BIGA (1932); Föllmi (2001), _Die Messung
+der Preisbewegung in der Schweiz – Landesindex der Konsumentenpreise 1800–2000_.
+
+### The rest: two defensible series, not settled
+
+- **Spain** (all Clio to 1949): years apart by over 10 points in 1896–98, 1915, 1918 (Clio +12%, Macrohistory +45%),
+  1921–22 and 1943. Macrohistory's Spanish prices are from Spanish historical statistics; Clio's source for Spain was
+  not found in its file. A third series (the _Estadísticas históricas de España_) would settle it.
+- **Japan 1871:** −33% against −16%; early Meiji, both rough.
+- **Australia 1874–1891 and 1920–21, the Netherlands 1876, Germany 1871–73 and 1917–20** (Germany's from 1873 are
+  the Bundesbank's and the Reich statistical office's, not Clio's): single years apart.
+
+## Proposal (for the user)
+
+1. **Switzerland:** replace `cpi.CH` before 1914 with the Federal Statistical Office's consumer prices (Föllmi),
+   1804–1913, joined at 1914, tier B (an official compilation; C before 1850 if the user prefers). The app's Swiss
+   prices would start in 1804 instead of 1850.
+2. **Spain:** a follow-up task, to find the source of each series and a third one.
+3. **A test:** a check in the pipeline that compares `cpi` with Macrohistory where they overlap and fails on a
+   drift over 25% in any span (m0-data-sources.md already plans this use of the database).
+
+## Not done
+
+Economies outside Macrohistory's 18. The League of Nations' yearbooks (1913–1944, in `.cache/books/`) could check
+those, but their text layers are poor OCR; that is transcription work for Codex.

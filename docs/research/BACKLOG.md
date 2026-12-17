@@ -139,8 +139,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | done       | Claude Code |                                              |
 | [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
 | [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | done       | Claude Code | R-095                                        |
+| [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | open       | Claude Code |                                              |
 
-Next free ID: **R-101**.
+Next free ID: **R-103**.
 
 ---
 
@@ -498,6 +499,26 @@ Codex filed the [review handoff for the Brazil restatement verification and draf
   be reported to the IMF and the World Bank. (Brazil's central bank is already the app's source for 1960–94.)
 - **Deliverables:** the explanation with evidence, and a draft note the user could send.
 - **Acceptance:** S1, S4, S5.
+
+<a id="r-102"></a>
+
+### R-102 · Clio Infra's prices against independent series
+
+P2 · Suited to: Claude Code, then Codex · Origin: the user's question of 2026-12-17 ("Is the clio series overall
+more trouble than it's worth? It feels like you've found a lot of mistakes in it")
+
+Clio Infra gives most of the app's prices for 1800–1949 (about 70% of the yearly figures before 1914). Problems
+found so far were found one at a time (Poland 1927, Russia 1910, the Philippines 1943–44). This checks it
+systematically.
+
+- **Question:** where do the app's prices disagree with an independent series, and which is right?
+- **Acceptance:** S1–S5; the economies compared, the disagreements, and a proposal for each one settled.
+- **Researched 2026-12-17 by Claude Code; blocked on the user's decision.** Compared with the Macrohistory
+  database (checking only, not shipped), 18 economies, 1871–1949: most agree. Switzerland is wrong in Clio before
+  1914 (prices up 78% over 1870–1913 where the Federal Statistical Office's index is flat; a franc of 1870 comes out
+  79% too valuable). Proposed: the office's index (OPEN-BY), 1804–1913, B. Spain differs by 34% over 1870–1950 and
+  is not settled; Japan, Australia, Germany and the Netherlands differ in single years.
+  [Report](investigations/R-102-clio-prices-audit/REPORT.md).
 
 ## Modern era: gaps
 

@@ -1,0 +1,66 @@
+econ source | years | |diff|>10pt | rms diff (log pts)
+AU bis-cpi | 28 | 0 | 0.025
+AU clio-cpi | 51 | 5 | 0.058
+BE bis-cpi | 3 | 0 | 0.021
+CA bis-cpi | 36 | 0 | 0.004
+CA clio-cpi | 43 | 0 | 0.012
+CH bis-cpi | 29 | 0 | 0.002
+CH clio-cpi | 50 | 7 | 0.075
+DE bis-cpi | 26 | 0 | 0.026
+DE bundesbank-ppe | 14 | 4 | 0.077
+DE clio-cpi | 2 | 2 | 0.145
+DE destatis-1972 | 33 | 0 | 0.024
+DE reichsamt-1925 | 4 | 1 | 0.053
+DK bis-cpi | 50 | 0 | 0.019
+DK clio-cpi | 29 | 0 | 0.034
+ES clio-cpi | 79 | 8 | 0.064
+FI clio-cpi | 79 | 0 | 0.005
+FR clio-cpi | 79 | 0 | 0.016
+GB bis-cpi | 79 | 0 | 0.007
+IE bis-cpi | 27 | 0 | 0.002
+IT bis-cpi | 3 | 0 | 0.005
+IT clio-cpi | 68 | 0 | 0.006
+IT istat-foi | 7 | 0 | 0.002
+IT lon-syb-1931-32 | 1 | 0 | 0.007
+JP bis-cpi | 4 | 0 | 0.032
+JP clio-cpi | 75 | 1 | 0.026
+NL bis-cpi | 50 | 0 | 0.020
+NL clio-cpi | 29 | 1 | 0.042
+NO bis-cpi | 79 | 0 | 0.025
+PT bis-cpi | 2 | 1 | 0.081
+PT clio-cpi | 77 | 0 | 0.000
+SE bis-cpi | 79 | 0 | 0.001
+US bis-cpi | 37 | 0 | 0.003
+US clio-cpi | 42 | 0 | 0.000
+
+flagged years: econ year source tier ours% jst%
+AU 1874 clio-cpi C -8.9 4.9
+AU 1883 clio-cpi C -1.2 10.9
+AU 1891 clio-cpi C -14.6 -1.5
+AU 1920 clio-cpi B 12.5 1.7
+AU 1921 clio-cpi B 1.7 -9.2
+CH 1872 clio-cpi C -0.9 20.6
+CH 1874 clio-cpi C 5.2 -16.4
+CH 1875 clio-cpi C 8.4 -5.8
+CH 1877 clio-cpi C -10.9 0.9
+CH 1884 clio-cpi C 8.5 -10.1
+CH 1885 clio-cpi C 4.4 -10.4
+CH 1895 clio-cpi C 9.5 -2.6
+DE 1871 clio-cpi C 17.1 4.5
+DE 1872 clio-cpi C -10.5 6.0
+DE 1873 bundesbank-ppe C 22.2 5.7
+DE 1917 bundesbank-ppe C 27.6 50.0
+DE 1918 bundesbank-ppe C 38.1 23.0
+DE 1919 bundesbank-ppe C 50.0 32.8
+DE 1920 reichsamt-1925 D 121.5 145.4
+ES 1896 clio-cpi C 7.3 -4.7
+ES 1897 clio-cpi C -5.2 8.7
+ES 1898 clio-cpi C -2.9 9.8
+ES 1915 clio-cpi B -2.4 9.5
+ES 1918 clio-cpi B 11.9 45.3
+ES 1921 clio-cpi B -7.3 -19.4
+ES 1922 clio-cpi B 0.7 -12.5
+ES 1943 clio-cpi B -0.8 14.5
+JP 1871 clio-cpi C -33.0 -16.1
+NL 1876 clio-cpi C -15.0 -2.2
+PT 1949 bis-cpi B 3.3 15.9
