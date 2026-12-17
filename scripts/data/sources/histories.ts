@@ -2100,9 +2100,33 @@ export const HISTORIES: History[] = [
 				)
 			),
 			en(
-				doc(
-					'enwiki-barley',
-					'In ancient Mesopotamia, barley was used as a form of money, the standard unit of weight for barley, and hence of value, being the shekel.'
+				// Only the first clause: barley was counted by volume, not weighed in shekels (below).
+				doc('enwiki-barley', 'In ancient Mesopotamia, barley was used as a form of money')
+			),
+			en(
+				wiki('Ancient Mesopotamian units of measurement', [
+					'ŠE system Š used to count barley by volume',
+					'A sila was about 1 liter.'
+				])
+			),
+			en(
+				book(
+					'englund-2011',
+					33,
+					'the simple tokens were gathered in discrete assemblages and encased in clay balls in the periods immediately before the emergence of proto-cuneiform c . 3300 bc'
+				)
+			),
+			en(
+				book('englund-2011', 45, [
+					'pictographic representation of the bevelled',
+					'rim bowl, a clay bowl with a capacity equal to a standardized daily ration in Mesopotamia'
+				])
+			),
+			en(
+				book(
+					'englund-2011',
+					45,
+					'It therefore seems reasonable to assume that the numerical sign N 1 represents one month-ration for one labourer in the archaic period.'
 				)
 			)
 		]
