@@ -447,6 +447,41 @@
 		}))
 	);
 
+	/** A date as a year with its fraction: a level's, or an event's between two levels. */
+	const yearOf = (year: number, date: string) => {
+		const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(date);
+		return m ? year + (Number(m[1]) - 1) / 12 + (Number(m[2]) - 1) / 365 : year;
+	};
+	/** Where a year falls on the axis: between the two levels around it, in proportion. */
+	const yOfYear = (year: number) => {
+		const ls = levels;
+		if (!ls.length) return 0;
+		const at = ls.map((l) => yearOf(timeline.rows[l.first]!.event.year, l.date));
+		let i = at.findLastIndex((a) => a <= year);
+		if (i < 0) return ls[0]!.y;
+		if (i === ls.length - 1) return Math.min(height - stub, ls[i]!.y + (year - at[i]!) * perYear);
+		const span = at[i + 1]! - at[i]!;
+		return ls[i]!.y + (span ? (year - at[i]!) / span : 0) * (ls[i + 1]!.y - ls[i]!.y);
+	};
+	const KIND: Record<CurrencyEvent['kind'], string> = {
+		peg: 'pegged',
+		devaluation: 'devalued',
+		revaluation: 'revalued',
+		float: 'floated',
+		floor: 'given a floor',
+		inconvertible: 'made inconvertible'
+	};
+	/** A peg, devaluation or float: a notch across its currency's line, at its date. */
+	const marks = $derived(
+		events.flatMap((e) => {
+			const s = timeline.segments.find((s) => s.currency === e.currency);
+			if (!s) return [];
+			const at = yOfYear(yearOf(Number(e.date.slice(0, 4)), e.date));
+			if (at < y(s.start) || at > (s.present ? height : y(s.end))) return [];
+			const text = `${code(e.currency)} ${KIND[e.kind]}, ${dateOf(e.date)}`;
+			return [{ e, x: x(s.lane), y: at, text }];
+		})
+	);
 	/**
 	 * Each event's label, beside its own points: right of them where there's room, else past the
 	 * points or labels in the way, or a step up or down, or on the left, whichever moves it least.
@@ -477,6 +512,9 @@
 				add({ l: x(p.lane) - pad, r: x(p.lane) + pad, t: y(p) - pad, b: y(p) + pad })
 			)
 		);
+		// The bars for pegs and devaluations, so that no label hides one.
+		for (const m of marks)
+			add({ l: m.x - 0.45 * rem, r: m.x + 0.45 * rem, t: m.y - 3, b: m.y + 3 });
 		const out: {
 			r: number;
 			row: LineageRow;
@@ -864,41 +902,6 @@
 	);
 	const shownJumps = $derived(jumps.filter((j) => within(j.y)));
 
-	/** A date as a year with its fraction: a level's, or an event's between two levels. */
-	const yearOf = (year: number, date: string) => {
-		const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(date);
-		return m ? year + (Number(m[1]) - 1) / 12 + (Number(m[2]) - 1) / 365 : year;
-	};
-	/** Where a year falls on the axis: between the two levels around it, in proportion. */
-	const yOfYear = (year: number) => {
-		const ls = levels;
-		if (!ls.length) return 0;
-		const at = ls.map((l) => yearOf(timeline.rows[l.first]!.event.year, l.date));
-		let i = at.findLastIndex((a) => a <= year);
-		if (i < 0) return ls[0]!.y;
-		if (i === ls.length - 1) return Math.min(height - stub, ls[i]!.y + (year - at[i]!) * perYear);
-		const span = at[i + 1]! - at[i]!;
-		return ls[i]!.y + (span ? (year - at[i]!) / span : 0) * (ls[i + 1]!.y - ls[i]!.y);
-	};
-	const KIND: Record<CurrencyEvent['kind'], string> = {
-		peg: 'pegged',
-		devaluation: 'devalued',
-		revaluation: 'revalued',
-		float: 'floated',
-		floor: 'given a floor',
-		inconvertible: 'made inconvertible'
-	};
-	/** A peg, devaluation or float: a notch across its currency's line, at its date. */
-	const marks = $derived(
-		events.flatMap((e) => {
-			const s = timeline.segments.find((s) => s.currency === e.currency);
-			if (!s) return [];
-			const at = yOfYear(yearOf(Number(e.date.slice(0, 4)), e.date));
-			if (at < y(s.start) || at > (s.present ? height : y(s.end))) return [];
-			const text = `${code(e.currency)} ${KIND[e.kind]}, ${dateOf(e.date)}`;
-			return [{ e, x: x(s.lane), y: at, text }];
-		})
-	);
 	const shownMarks = $derived(marks.filter((m) => within(m.y)));
 
 	// ── Hover and the flyout ───────────────────────────────────────────────────
