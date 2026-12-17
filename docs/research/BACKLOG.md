@@ -2160,6 +2160,8 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   Barbados 1651–1686 and Bermuda 1658–1706 go in at their ratings of the piece of eight (Chalmers pp. 48–49,
   153–154) over its 4s 6d sterling: Barbados 6s, 4s 8d (both D), then 5s from 1669 (C); Bermuda 5s, 5s 4d (C), then
   6s 8d from 1686 (D, Chalmers's conjecture). Bermuda 1707–1737 (a gold standard of unknown rating) is still empty.
+  Virginia 1645–1690 (6s, C; 5s from 1655, D), New York 1672–1682 (6s, C) and Maryland 1659–1701 (6s, D) go in at their
+  first ratings of the piece of eight (Crosby 1875, pp. 22, 289; Chalmers p. 6). New Jersey 1681–1702 is still empty.
   Bolivia's sol (1827–1863) from Mitre, El monedero de los Andes (1986, open on the Internet Archive): the colonial
   real to 1829 (C), then the moneda feble of 8 dineros at the old weight (D; discounted up to 35% at the coast).
   Nepal's mohar now runs 1650–1931 from Rhodes, Gabrisch and Valdettaro (1989, the user's borrowed copy): its silver

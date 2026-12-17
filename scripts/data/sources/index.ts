@@ -451,6 +451,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-17'
 		}
 	},
+	'crosby-1875': {
+		id: 'crosby-1875',
+		name: 'Crosby, The Early Coins of America (the first colonial ratings of the piece of eight)',
+		url: 'https://archive.org/details/earlycoinsofamer00cros',
+		license: 'Public domain (1875)',
+		ref: {
+			type: 'book',
+			author: 'Crosby, S. S.',
+			date: '1875',
+			title: 'The Early Coins of America and the Laws Governing their Issue',
+			publisher: 'Boston',
+			detail: 'Virginia (p. 22), New York (p. 289)',
+			url: 'https://archive.org/details/earlycoinsofamer00cros',
+			retrieved: '2026-12-17'
+		}
+	},
 	'wiki-goa-rupia': {
 		id: 'wiki-goa-rupia',
 		name: 'Wikipedia — Portuguese Indian rupia (at par with the rupee of the rest of India)',

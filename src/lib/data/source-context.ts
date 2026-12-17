@@ -259,6 +259,12 @@ export const CONTEXT: Record<
 		context:
 			'Bolivia’s sol: the colonial real to 1829, then the debased moneda feble of two-thirds silver, until the boliviano of 1864.'
 	},
+	'crosby-1875': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'Virginia’s and New York’s pounds before McCusker’s tables, from their first legal ratings of the Spanish piece of eight (6s, then 5s in Virginia).'
+	},
 	'wiki-goa-rupia': {
 		group: 'fx',
 		tier: 'D',

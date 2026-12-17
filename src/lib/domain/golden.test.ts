@@ -187,6 +187,15 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'GBP', 1695, 'X-BMC', 1695)).toMatchObject({ tier: 'D' });
 	});
 
+	it('Virginia, New York and Maryland before McCusker, by the piece of eight', () => {
+		const g = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * 31.1034768;
+		near(g('X-VAC', 1650), (20 / 6) * 25.561, 1e-3);
+		near(g('X-VAC', 1670), (20 / 5) * 25.561, 1e-3);
+		near(g('X-NYC', 1675), (20 / 6) * 25.561, 1e-3);
+		expect(run(1, 'X-NYC', 1675, 'XAG', 1675, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'X-MDC', 1680, 'XAG', 1680, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('the boliviano of 1864 as five francs’ silver until 1908', () => {
 		near(amount(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')) * 31.1034768, 22.5, 1e-5);
 		expect(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'D' });

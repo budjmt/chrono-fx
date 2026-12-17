@@ -531,6 +531,93 @@ const COLONIAL_POUNDS: {
 			'Pennsylvania’s rate of exchange on London (McCusker, through Allen–Unger), taken for Delaware’s: both rated the Spanish dollar at 7s 6d (Robert Morris, 1782, quoted by Chalmers, History of Currency in the British Colonies, p. 18)'
 	}
 ];
+/**
+ * Before McCusker's tables (R-024, 2026-12-17): the first legal ratings of the Spanish piece of
+ * eight in three colonies. The pound of account held 20 shillings' worth of the piece of eight's
+ * 25.561 g of silver (the Spanish dollar of 1497 to 1727, Wikipedia): 85.20 g at 6s, 102.24 g at
+ * 5s (derived).
+ */
+const CROSBY = (page: number, quote: string) =>
+	read(
+		`Crosby, S. S. (1875). The Early Coins of America and the Laws Governing their Issue. Boston, p. ${page}`,
+		'https://archive.org/details/earlycoinsofamer00cros',
+		quote
+	);
+const EIGHT_G = 25.561;
+const EARLY_RATINGS: Record<
+	string,
+	{ years: [Year, Year]; shillings: number; tier: Tier; how: string; cite: string }[]
+> = {
+	'X-VAC': [
+		{
+			years: [1645, 1654],
+			shillings: 6,
+			tier: 'C',
+			how: 'Virginia’s legislature fixed the piece of eight at 6s in 1645',
+			cite: citeText(
+				CROSBY(
+					22,
+					'The legislature of Virginia [in 1645] prohibited dealing by barter, and established the Spanish piece of eight at six shillings, as the standard of currency for that colony.'
+				)
+			)
+		},
+		{
+			years: [1655, 1690],
+			shillings: 5,
+			tier: 'D',
+			how: 'in 1655 Virginia lowered it to 5s; Chalmers notes a 6s rating “temporarily in force again in 1679”, and tobacco remained the common money',
+			cite: citeText(
+				CROSBY(
+					22,
+					'the Virginian legislature changed the Spanish piece of eight from six shillings, and established it at five shillings sterling, as the standard of its currency.'
+				)
+			)
+		}
+	],
+	'X-NYC': [
+		{
+			years: [1672, 1682],
+			shillings: 6,
+			tier: 'C',
+			how: 'the Court of Assizes of October 1672 rated the piece of eight at 6s',
+			cite: citeText(
+				CROSBY(
+					289,
+					'a good piece of Eight Spanish Coine, whether of Mexico Sevill or a pillar piece shall be valued and go for six shillings in any payment'
+				)
+			)
+		}
+	],
+	'X-MDC': [
+		{
+			years: [1659, 1701],
+			shillings: 6,
+			tier: 'D',
+			how: 'Lord Baltimore’s few shillings of 1659 weighed nine pence sterling, “equivalent to a 6 s. rating of the Piece of Eight” (Chalmers); no other rating is known before 1702',
+			cite: citeText(
+				book(
+					'chalmers-1893',
+					6,
+					'This depreciation is equivalent to a 6 s. rating of the Piece of Eight.'
+				)
+			)
+		}
+	]
+};
+const earlyAnchors = (id: string, colony: string): AncientAnchor[] =>
+	(EARLY_RATINGS[id] ?? []).map((r) => {
+		const grams = (20 / r.shillings) * EIGHT_G;
+		const [from, to] = r.years;
+		return {
+			year: (from + to) / 2,
+			span: (to - from) / 2,
+			value: TROY_OUNCE / grams,
+			tier: r.tier,
+			source: id === 'X-MDC' ? 'chalmers-1893' : 'crosby-1875',
+			note: `The ${colony} pound, ${from}–${to}: ${r.how}. At the piece of eight’s 25.561 g of silver, 20 shillings held ${grams.toFixed(2)} g (derived). ${r.cite}`
+		};
+	});
+
 export async function colonialPounds(): Promise<AncientSeries[]> {
 	return Promise.all(
 		COLONIAL_POUNDS.map(async (c) => {
@@ -552,9 +639,10 @@ export async function colonialPounds(): Promise<AncientSeries[]> {
 				id: c.id,
 				hub: 'XAG' as const,
 				reach: 0,
-				anchors: parts.flatMap((s) =>
-					s.anchors.map((a) => ({ ...a, source: 'allen-unger-colonial' }))
-				)
+				anchors: [
+					...earlyAnchors(c.id, c.colony),
+					...parts.flatMap((s) => s.anchors.map((a) => ({ ...a, source: 'allen-unger-colonial' })))
+				]
 			};
 		})
 	);
