@@ -2352,6 +2352,25 @@ export const LINEAGE: LineageLink[] = [
 		...OFFICIAL('X-PRP → USD', doc('usc-48-755', 'at rate of 60 cents per peso')),
 		note: 'The Act of 12 April 1900 (31 Stat. 80, § 11) redeemed the Puerto Rican peso “at rate of 60 cents per peso” and made United States coins the sole legal tender.'
 	}),
+	// R-104 (2026-12-17): the Java rupee, of the Mughal rupee's weight, into the Indies guilder.
+	link('X-INM', 'X-NIG', '1817', 1, 'D', {
+		...OFFICIAL(
+			'X-INM → X-NIG (the guilder)',
+			doc(
+				'nlwiki-ni-gulden',
+				'Door inflatie zakte de verdeling tot 1 gulden = 30 stuivers = 120 duiten.'
+			)
+		),
+		...OFFICIAL(
+			'X-INM → X-NIG',
+			doc('nlwiki-javaanse-roepie', [
+				'De Javaanse roepie was de munteenheid van Java tot 1816, toen hij werd vervangen door de Nederlands-Indische gulden.',
+				'De roepie was onderverdeeld in 30 stuivers'
+			])
+		),
+		informational: true,
+		note: 'The Java rupee, “identical in weight to the Surat rupee of the Mughal Empire” and valued at 30 stuivers (English Wikipedia, “Netherlands Indies gulden”), gave way in 1816 to the Indies guilder, which inflation had brought to 30 stuivers or 120 duiten (Dutch Wikipedia): one for one (derived). The Java rupee is not in the catalogue; the Mughal rupee stands for it. Each converts by its own value, not through this link.'
+	}),
 	link('X-GHA', 'GBP', '1889-04-12', 40 / 9, 'B', {
 		...OFFICIAL('X-GHA → GBP', book('chalmers-1893', 215, 'to demonetise gold dust and nuggets')),
 		informational: true,

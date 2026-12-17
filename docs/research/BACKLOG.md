@@ -1513,8 +1513,9 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
 3. **Martinique's and Guadeloupe's francs (1816–1975):** a yearly series or legal rate against the French franc.
    Known: Guadeloupe's livre traded "autour de 1,85 franc" after 1816; the cut dollar's last rate in 1858, 4.85 francs;
    the law of 11 July 1851 gave the Guadeloupe franc the French franc's weight of metal.
-4. **Changeover rates, from what came before:** the Netherlands Indies guilder (1817; the British Java rupee was worth
-   30 stuivers; credit paper in guilders from 1815), the New Hebrides franc (1941; the French franc and British and
+4. **Changeover rates, from what came before:** the Netherlands Indies guilder (1817; since 2026-12-17 a display link from
+   the Mughal rupee, D: the Java rupee, of the Mughal rupee's weight, was 30 stuivers, and Dutch Wikipedia makes the
+   guilder that replaced it in 1816 30 stuivers too; a source with the rate itself would settle it), the New Hebrides franc (1941; the French franc and British and
    Australian pounds before), the Uruguayan peso (1862), the Albanian gold franc (1926) and the Mozambican real (1801).
 5. **Early values inside currencies already added:** the Madras pagoda's gold before 1800 (`X-INH`; Thurston could
    find no date for the star type; 1800–1805 now at C from Chalmers p. 342, and the Madras Mint Regulation of 31 March

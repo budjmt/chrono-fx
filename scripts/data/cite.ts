@@ -524,6 +524,19 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://da.wikipedia.org/w/index.php?title=Dansk_vestindisk_rigsdaler&action=render',
 		html: true
 	},
+	// R-104 (2026-12-17): the Java rupee and the Indies guilder that replaced it.
+	'nlwiki-javaanse-roepie': {
+		citation: 'Wikipedia (Nederlands), “Javaanse roepie”',
+		url: 'https://nl.wikipedia.org/wiki/Javaanse_roepie',
+		text: 'https://nl.wikipedia.org/w/index.php?title=Javaanse_roepie&action=render',
+		html: true
+	},
+	'nlwiki-ni-gulden': {
+		citation: 'Wikipedia (Nederlands), “Nederlands-Indische gulden”',
+		url: 'https://nl.wikipedia.org/wiki/Nederlands-Indische_gulden',
+		text: 'https://nl.wikipedia.org/w/index.php?title=Nederlands-Indische_gulden&action=render',
+		html: true
+	},
 	// R-097 (2026-12-17): French India's rupee, its reform of 1815 and its end in 1954.
 	'frwiki-roupie-inde-francaise': {
 		citation: 'Wikipedia (Français), “Roupie de l’Inde française”',
