@@ -1863,6 +1863,28 @@ the user decided), with display-only links at par from the currency each replace
   p. 200), so none of these can be valued in dollars, and the yuans stop in 1941.
 - **Open:** a value for the yen in 1942–1945, which would carry the yuans and South-East Asia's occupation money.
 
+### The Japanese military peso of the Philippines, 1942–1945 (2026-12-16, R-095)
+
+`X-PHJ`, the notes the Japanese army issued from January 1942, in `scripts/data/sources/philippines-occupation.ts`,
+with an economy of its own (`PH-OCC`, "Japanese-occupied Philippines"), as the Confederacy has (the user's
+decision).
+
+- **Prices:** Bureau of the Census and Statistics, _Bulletin of Philippine Statistics_ I (1) (September 1945), Table
+  A, p. 9: the cost of living of wage earners and low-salaried workers in Manila, 1941 = 100, by month, January
+  1942 – January 1945 (107.7 to 87,318.6). Read from the page image of Google's scan (the text layer is
+  unreadable); each figure agrees with the table's purchasing power of a peso. The year is the mean of its months
+  (B); 1945 is January only (C). An episode, 1942–1945, carries the months.
+- **Rates:** the Ballantyne scale, "Value in military notes of one Philippine Peso", by month: 1.00 through 1942,
+  1.05 to 2.50 in 1943, 4 to 90 in 1944, 120 in January 1945, "None" in February; prepared for the Philippine
+  Government by a United States Government expert and "generally recognized by the Philippine courts" (Gibbs,
+  _American Chamber of Commerce Journal_ 25 (10), October 1949, p. 431, from the University of the Philippines
+  Diliman's repository). Read from the page image: the type's 5s look like 6s, and June 1944 (15) and March 1943
+  (1.15) follow the scale's steps. Times the peso's par of two to the dollar (C). Hartendorp, _The Japanese
+  Occupation of the Philippines_ (archive.org loan, read for the user), p. 205, uses the same scale: 1945's
+  payments "when the Japanese notes, by the scale, were worth 120 to 1".
+- **The peso itself** has no rate for 1942–1944 (its peg in `curation.ts` ends in 1941), and its prices (Clio
+  Infra) disagree with Manila's in 1944 and 1945: R-101.
+
 ### United States prices, 1700–1773, from McCusker (2026-12-16, R-093)
 
 US prices (`cpi.US`) started in 1720 with Clio Infra. Now they start in 1700, and 1700–1773 come from McCusker,

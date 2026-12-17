@@ -138,6 +138,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | done       | Claude Code |                                              |
 | [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
+| [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | open       |             | R-095                                        |
 
 Next free ID: **R-101**.
 
@@ -1221,6 +1222,27 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   official conversion rate of ¥15/US$". So the gap is real, not missing data: the Japanese issues of 1942–1945 can
   be valued only through prices (Japan's, or the occupied territories' own), which is a question for Deep
   Research.
+- **2026-12-16, Claude Code (research subagent, then integration):** prices for the occupied territories. Notes and
+  transcriptions in `.cache/R-095/agent/NOTES.txt` (gitignored). Japan and the Philippines already have wartime
+  prices from Clio Infra; Manchukuo has the League's cost of living for Hsinking (1942/44, Table 95, p. 197) to
+  July 1944, and Saigon's runs through the war (same table); Malaya, Burma, the Netherlands Indies and occupied
+  China have leads only (Bank of Japan, _Nihon Kin'yūshi Shiryō, Shōwa-hen_ vol. 30, pp. 384–385, restricted to
+  users in Japan; Huff and Majima, Oxford discussion paper 109, give only each territory's total rise).
+  Integrated, as the user decided: the Japanese military peso of the Philippines (`X-PHJ`, 1942–1945), an economy
+  of its own (`PH-OCC`) like the Confederacy's, with the _Bulletin of Philippine Statistics_ (September 1945),
+  Table A, p. 9, Manila's cost of living by month in the notes (B; read from the page image and checked against
+  its purchasing-power column), and the Ballantyne scale of the notes' value in pesos by month (Gibbs, _American
+  Chamber of Commerce Journal_, October 1949, p. 431; C), times the peso's par of two to the dollar; an episode
+  from 1942 to 1945. Dead end: Hong Kong's Debtor and Creditor (Occupation Period) Ordinance (No. 24 of 1948),
+  whose schedule values the military yen, isn't at HKU's Historical Laws of Hong Kong (404). Still open: the
+  Japanese issues of Malaya, Burma, the Netherlands Indies and Oceania, and the yuans after 1941; Kratoska, _The
+  Japanese Occupation of Malaya_ (archive.org loan, read for the user): Table 6.5, pp. 202–203, Singapore's cost of
+  living by month, December 1941 = 100, from July 1942 to May 1945 ("Sliding Scale of Values of the Japanese Dollar
+  Throughout the Period of Occupation", CO852/726/3), and Table 11.8, p. 332, the legal sliding scales valuing
+  Malayan $100 in occupation currency (draft, first and second revised: 100 to 2,000 by January 1945 in the
+  second); not yet integrated. Hartendorp, _The Japanese Occupation of the Philippines_ (loan): the volume ends in
+  mid-1943, no price index; p. 205 uses the Ballantyne scale (120 to 1 in January 1945). A question it raised is
+  R-101.
 
 <a id="r-096"></a>
 
@@ -1430,6 +1452,25 @@ sterling's, the franc's and the Deutsche Mark's.
     now 1959-10-16, tier A.
 
 ## Deep history (M5)
+
+<a id="r-101"></a>
+
+### R-101 · The Philippines' prices in 1944: Clio Infra against Manila's index
+
+P3 · Suited to: Deep Research · Origin: R-095's integration (2026-12-16)
+
+The Philippines' prices (`cpi.PH`, Clio Infra) rise 61% in 1942 and 142% in 1943, as the _Bulletin of Philippine
+Statistics_ (September 1945), Table A, has Manila's cost of living in military notes; but only 34% in 1944, when
+the Bulletin's months average about 36 times 1943's, and 34% again in 1945. The UN's _Statistical Yearbook 1948_
+(Table 138, p. 367; Manila, 1937 = 100) gives 1944 as 150,751, about nine times the Bulletin's mean on that base.
+The peso's own prices (in good pesos) and the notes' are mixed in the one series.
+
+- **Question:** what Clio Infra's Philippine figures for 1942–1946 measure and come from; and whether the peso
+  (`PHP`) should carry prices in military notes for 1942–1944 at all, now that the notes are a currency of their
+  own (`X-PHJ`, economy `PH-OCC`, R-095).
+- **Leads (unverified):** Hartendorp, _History of Industry and Trade of the Philippines_ (1958), archive.org loan
+  `historyofindustr0000avhh`; the Central Bank of the Philippines' later price series.
+- **Acceptance:** S1–S5; a proposal for `cpi.PH` in 1942–1946 with its sources and the conversions it changes.
 
 <a id="r-031"></a>
 

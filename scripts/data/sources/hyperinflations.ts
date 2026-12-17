@@ -6,6 +6,7 @@ import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { CurrencyId, EconomyId, Tier, Year } from '../../../src/lib/domain/types.js';
 import type { MonthlyPrices, Months } from '../monthly.js';
 import { CSA_MONTHLY_PRICES, CSA_MONTHLY_RATES } from './schwab.js';
+import { PH_OCC_MONTHLY_PRICES, PH_OCC_MONTHLY_RATES } from './philippines-occupation.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 
 /** Consecutive months from a first one; null where there is no figure. */
@@ -291,6 +292,13 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		years: [1861, 1865],
 		prices: CSA_MONTHLY_PRICES,
 		rates: CSA_MONTHLY_RATES
+	},
+	{
+		// Bulletin of Philippine Statistics (1945), Table A; the Ballantyne scale (R-095).
+		economy: 'PH-OCC',
+		years: [1942, 1945],
+		prices: PH_OCC_MONTHLY_PRICES,
+		rates: PH_OCC_MONTHLY_RATES
 	},
 	{
 		// Arnold (1937), Tables 15, 19, 26 and 27 (R-098). Rates by month from 1922 only.

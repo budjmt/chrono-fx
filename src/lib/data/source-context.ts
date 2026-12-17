@@ -1423,6 +1423,19 @@ export const CONTEXT: Record<
 		context:
 			'Saint Helena’s retail price index for 2009–2011, the years after the ILO yearbooks stop. It prints 2006–08 exactly as the ILO does, and its changes match the government’s own annual means within 0.1% a year.'
 	},
+	'gibbs-1949': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Japanese military peso of the occupied Philippines, 1942–1945: the Ballantyne scale of its value in Philippine pesos, month by month, which the Philippine courts used after the war; times the peso’s par of two to the US dollar.'
+	},
+	'bps-1945': {
+		group: 'prices',
+		tier: 'B',
+		tierNote: 'C for 1945, January only.',
+		context:
+			'Prices in the occupied Philippines, 1942–1945: the Bureau of the Census and Statistics’ cost of living of wage earners and low-salaried workers in Manila, 1941 = 100, by month, in the military notes then in use.'
+	},
 	'mccusker-1992': {
 		group: 'prices',
 		tier: 'C',

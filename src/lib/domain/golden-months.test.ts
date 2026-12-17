@@ -43,6 +43,14 @@ const rise = (id: string, from: string, to: string) =>
 	amount(run(1, `${id}@${from}`, `${id}@${to}`));
 
 describe('golden: months', () => {
+	it('the Japanese military peso of the Philippines (Ballantyne scale; Bulletin of 1945, R-095)', () => {
+		// Manila's cost of living, 1941 = 100: 1,608.6 in January 1944, 87,318.6 in January 1945.
+		near(rise('X-PHJ', '1944-01', '1945-01'), 87_318.6 / 1_608.6, 1e-6);
+		// Military pesos per Philippine peso: 4 in January 1944, 120 in January 1945; two pesos a dollar.
+		near(amount(run(1, 'USD@1944-01', 'X-PHJ@1944-01')), 8, 1e-6);
+		near(amount(run(1, 'USD@1945-01', 'X-PHJ@1945-01')), 240, 1e-6);
+	});
+
 	it('Germany 1923 (Statistisches Reichsamt 1925)', () => {
 		// 109,996 marks per dollar in June, 4.2 trillion in December.
 		near(amount(run(1_000_000, 'X-DEP@1923-06', 'USD@1923', 'cti')), 1e6 / 109_996, 1e-5);

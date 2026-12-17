@@ -1576,6 +1576,16 @@ export const BOOKS = {
 		file: '.cache/books/w9230.pdf',
 		offset: 0
 	},
+	// R-095: the Ballantyne scale. F. J. Gibbs, American Chamber of Commerce Journal XXV (10),
+	// October 1949, pp. 430–433, from the University of the Philippines Diliman's repository; PDF page
+	// 2 is printed 431.
+	'gibbs-1949': {
+		citation:
+			'Gibbs, F. J. (1949). Claims arising from Japanese seizure of American property in the Philippines. American Chamber of Commerce Journal, 25 (10), 430–433',
+		url: 'https://repository.mainlib.upd.edu.ph/omekas/files/original/06a3b5c012c6a953f3f29faca6d00bc745040741.pdf',
+		file: '.cache/books/accj-1949-10.pdf',
+		offset: -429
+	},
 	// US prices 1700–1773: Table A-2. Proceedings of the American Antiquarian Society 101 (2),
 	// pp. 297–373; PDF page 1 is printed 297.
 	'mccusker-1992': {

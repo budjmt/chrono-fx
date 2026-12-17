@@ -1234,6 +1234,14 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(100, 'X-XSD', 1699, 'USD', 2020, 'cti').ok).toBe(false);
 	});
 
+	it('values the Japanese military peso of the Philippines by the Ballantyne scale (R-095)', () => {
+		// At par with the peso through 1942 (2 to the dollar); 1944's months average 26.33 to the peso.
+		const phj = history.fx['X-PHJ']!;
+		near(at(phj, 1942)!, 2, 1e-9);
+		near(at(phj, 1944)!, (2 * (4 + 5 + 6 + 9 + 12 + 15 + 20 + 25 + 30 + 40 + 60 + 90)) / 12, 1e-5);
+		expect(history.cpi['PH-OCC']).toBeDefined();
+	});
+
 	it('takes US prices before 1774 from McCusker’s composite index', () => {
 		// Table A-2, col. 6 (1860 = 100): 130 in 1700, 76 in 1720, 97 in 1774, where Clio Infra joins.
 		const cpi = history.cpi.US!;

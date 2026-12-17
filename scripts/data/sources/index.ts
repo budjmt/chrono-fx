@@ -1012,6 +1012,38 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.5287/ora-447rv5zwe'
 		}
 	},
+	'gibbs-1949': {
+		id: 'gibbs-1949',
+		name: 'Gibbs, in the American Chamber of Commerce Journal (1949): the Ballantyne scale',
+		url: 'https://repository.mainlib.upd.edu.ph/omekas/files/original/06a3b5c012c6a953f3f29faca6d00bc745040741.pdf',
+		license:
+			'In copyright, educational use permitted (the repository’s statement); figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'Gibbs, F. J.',
+			date: '1949',
+			title: 'Claims arising from Japanese seizure of American property in the Philippines',
+			container: 'American Chamber of Commerce Journal',
+			detail: '25 (10), p. 431',
+			url: 'https://repository.mainlib.upd.edu.ph/omekas/files/original/06a3b5c012c6a953f3f29faca6d00bc745040741.pdf'
+		}
+	},
+	'bps-1945': {
+		id: 'bps-1945',
+		name: 'Bulletin of Philippine Statistics (1945): Manila’s cost of living, 1935–1945',
+		url: 'https://seadelt.net/Asset/Source/Document_ID-424_No-01.pdf',
+		license: 'A Philippine government publication; figures cited as facts',
+		ref: {
+			type: 'article',
+			author: 'Bureau of the Census and Statistics',
+			date: '1945',
+			title:
+				'Index numbers of the cost of living of wage earners and low-salaried workers and the purchasing power of a peso in Manila: 1935–1945',
+			container: 'Bulletin of Philippine Statistics',
+			detail: 'vol. I, no. 1, Table A, p. 9',
+			url: 'https://seadelt.net/Asset/Source/Document_ID-424_No-01.pdf'
+		}
+	},
 	'mccusker-1992': {
 		id: 'mccusker-1992',
 		name: 'McCusker, How Much Is That in Real Money? (1992): a price index for the United States',

@@ -1983,6 +1983,28 @@ export const OLDER: OlderCurrency[] = [
 		cite: wiki('Mengjiang Bank', 'opened on 1 December 1937, on Gulou West Street in Kalgan')
 	},
 	{
+		// R-095: the Japanese military peso, issued from January 1942 at par with the Philippine peso,
+		// worthless by February 1945; an economy of its own (sources/philippines-occupation.ts).
+		id: 'X-PHJ',
+		name: 'Japanese military peso',
+		aliases: [
+			'Japanese government-issued Philippine peso',
+			'Japanese invasion money',
+			'Mickey Mouse money',
+			'military notes',
+			'occupied Philippines',
+			'Philippines'
+		],
+		issuers: ['PH'],
+		region: 'asia',
+		years: [1942, 1945],
+		economy: 'PH-OCC',
+		cite: wiki(
+			'Japanese government–issued Philippine peso',
+			'the occupying Japanese government issued a fiat currency in several denominations'
+		)
+	},
+	{
 		// R-095: the Serbian dinar of German-occupied Serbia, issued by the Serbian National Bank from
 		// May 1941 and pegged to the Reichsmark; at par with the Yugoslav dinar it replaced (lineage.ts).
 		id: 'X-RSO',
