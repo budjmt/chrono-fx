@@ -1723,6 +1723,22 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   between the gold-coin points and stops them joining); 1071–1160; 1228–1235. Hellenistic and Ptolemaic prices
   (Delos, Reger; Ptolemaic papyri, von Reden) were not found in an open source this pass.
 
+### Guatemala's peso, 1871–1920, from Young (2026-12-16, R-024)
+
+`scripts/data/sources/young.ts` (source `young-1925`): Young, _Central American Currency and Finance_ (Princeton,
+1925), p. 39, "Value in pesos of one dollar United States gold in Guatemala", read from the Internet Archive's scan
+(bwb_W9-DEE-197; 1892's 1.53 checked against the page image).
+
+- **1871–1895:** the year's average, from Julio Samayoa of Guatemala City (B): 1.00 to 1874, 1.39 in 1890, 2.00 in 1895.
+- **1896–1920:** the year's high and low, from Juan María de León, commission merchant of Guatemala City; the
+  value is their geometric mean (C, the user's choice): it is the same read as pesos per dollar or cents per peso.
+  The plain average is within 2% except in 1899 (14%), 1902 (8%), 1914 (8%) and 1920 (6.5%).
+- It replaces the franc par of 1870–1894 added earlier the same day (Spanish Wikipedia's 5 francs), which was the
+  legal value only. 1921 on stays the League of Nations' (`lon-fx.ts`), which Young's ranges for 1921–1922 contain.
+- **Still to read in Young:** Salvador (yearly high and low on New York, 1906–1923, p. 69; the silver peso of 25 g
+  .900 from 1883), Honduras (the silver peso of 1879; two to the dollar from August 1918), Nicaragua (1912's
+  monthly rates, pp. 158–159; the córdoba from 1913) and Costa Rica (2.15 colones to the dollar from 1900).
+
 ### Occupation currencies of 1939–1945: two korunas and the kuna (2026-12-16, R-095)
 
 Added in `scripts/data/older-currencies.ts`, valued by their official pegs to the Reichsmark (`FX_PEGS`, C, as

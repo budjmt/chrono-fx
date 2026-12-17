@@ -2431,6 +2431,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://fraser.stlouisfed.org/files/docs/publications/FRB/1920s/frb_011928.pdf#page=61'
 		}
 	},
+	'young-1925': {
+		id: 'young-1925',
+		name: 'Young, Central American Currency and Finance (exchange rates in Guatemala, 1871–1920)',
+		url: 'https://archive.org/details/bwb_W9-DEE-197',
+		license: 'Public domain in the United States (published 1925)',
+		ref: {
+			type: 'book',
+			author: 'Young, John Parke',
+			date: '1925',
+			title: 'Central American Currency and Finance',
+			publisher: 'Princeton University Press',
+			detail: 'p. 39',
+			url: 'https://archive.org/details/bwb_W9-DEE-197',
+			retrieved: '2026-12-16'
+		}
+	},
 	'lon-fx-1929': {
 		id: 'lon-fx-1929',
 		name: 'League of Nations, Statistical Year-Book 1929, table 107',

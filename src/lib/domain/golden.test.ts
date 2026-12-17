@@ -141,14 +141,22 @@ describe('golden: historical exchange rates', () => {
 			['VEB', 1880, 'X-FRR', 1],
 			['BGO', 1885, 'X-FRR', 1],
 			['HTG', 1900, 'X-FRR', 5],
-			['X-TON', 1930, 'GBP', 1],
-			['X-GTP', 1880, 'X-FRR', 5]
+			['X-TON', 1930, 'GBP', 1]
 		];
 		for (const [from, year, to, expected] of cases) {
 			const r = run(1, from, year, to, year);
 			near(amount(r), expected, 0.001);
 			expect(r.ok && r.tier).toBe('C'); // the franc's own values are C in these years
 		}
+	});
+
+	it('the Guatemalan peso from Young (1925), before the League of Nations’ rates', () => {
+		const r = run(1, 'USD', 1890, 'X-GTP', 1890);
+		near(amount(r), 1.39, 0.001); // the year’s average, p. 39
+		expect(r.ok && r.tier).toBe('B');
+		const s = run(1, 'USD', 1914, 'X-GTP', 1914);
+		near(amount(s), Math.sqrt(45 * 20.2), 0.001); // between 20.20 and 45.00
+		expect(s.ok && s.tier).toBe('C');
 	});
 
 	it('the Romanian leu at par with the franc before its yearly rates (1867–1881)', () => {

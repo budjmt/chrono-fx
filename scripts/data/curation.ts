@@ -1193,18 +1193,6 @@ export const FX_PEGS: {
 			'In 1936, one Tongan pound was devalued to be worth 16 shillings sterling, setting the Tongan pound equal to the Australian pound.'
 		])
 	},
-	{
-		id: 'X-GTP',
-		to: 'X-FRR',
-		ratio: 0.2,
-		years: [1870, 1894],
-		tier: 'C',
-		note: 'Derived from a fixed rate. From 1870 the peso was tied to the French franc at five francs; the parity was suspended in 1895 and the peso fell.',
-		cite: doc('eswiki-peso-gt', [
-			'En 1870, el peso estaba vinculado con el franco francés a una tasa de cambio fija de 1 peso = 5 francos.',
-			'Sin embargo, la paridad fue suspendida en 1895 y el valor del peso cayó considerablemente.'
-		])
-	},
 	// R-024 (2026-12-16): the Romanian leu between its law of 1867 and its yearly rates (1882).
 	{
 		id: 'X-ROE',

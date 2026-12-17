@@ -120,6 +120,7 @@ import { BRITAIN_FOR_SCOTLAND, fifeBear, fifeNote, FIFE_RUNS } from './sources/s
 import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
 import { TAIWAN_DEFLATOR, TAIWAN_MULTIPLE, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
+import { youngFx } from './sources/young.js';
 import { SILVER_FX } from './sources/us-mint.js';
 import {
 	ENGLISH_PRICES_C_FROM,
@@ -211,6 +212,7 @@ const SHORT: Record<string, string> = {
 	'stjb-1967': 'West Germany’s yearbook',
 	'stjb-ddr-1957': 'East Germany’s yearbook',
 	'stjb-ddr-1970': 'East Germany’s yearbook',
+	'young-1925': 'Young (1925)',
 	'lon-fx-1929': 'The League of Nations',
 	'lon-fx-1938-39': 'The League of Nations',
 	'lon-fx-1941-42': 'The League of Nations',
@@ -1651,6 +1653,16 @@ async function main() {
 			tier: o.tier,
 			priority: 1.5,
 			area: 'lon',
+			note: o.note
+		});
+	// Young's Central American rates, for years the others leave out (sources/young.ts).
+	for (const o of youngFx())
+		addFx(o.id, o.year, {
+			value: o.value,
+			source: 'young-1925',
+			tier: o.tier,
+			priority: 1.5,
+			area: 'young',
 			note: o.note
 		});
 	// The UN, for years the others leave out (sources/un-ama.ts).

@@ -1164,6 +1164,13 @@ export const CONTEXT: Record<
 		context:
 			'The dollar’s statutory price of gold, $35 an ounce, for 1934–1959, which central banks kept the free market near. From 1960 the World Bank’s market prices are used.'
 	},
+	'young-1925': {
+		group: 'fx',
+		tier: 'B',
+		tierNote: 'C for years given as a high and a low, which take their geometric mean.',
+		context:
+			'Guatemala’s peso against the US gold dollar, 1871–1920, transcribed from the printed table: yearly averages to 1895, then each year’s high and low.'
+	},
 	'lon-fx-1929': {
 		group: 'fx',
 		tier: 'B',
