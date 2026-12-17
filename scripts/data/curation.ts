@@ -1156,6 +1156,19 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		// R-097 (2026-12-17).
+		id: 'X-PGM',
+		to: 'X-DEG',
+		ratio: 1,
+		years: [1884, 1914],
+		tier: 'B',
+		note: 'Derived from a fixed rate. The New Guinean mark was equal to the German mark, which was legal tender beside it; the colony’s own coins of 1894 were demonetised in 1911. The Australian Treasury notes in marks of 1914–1915 have no stated rate.',
+		cite: wiki(
+			'New Guinean mark',
+			'It was equal to the German Mark, which was also legal tender in the colony.'
+		)
+	},
+	{
 		id: 'X-VIR',
 		to: 'X-DKR',
 		ratio: 1.25,

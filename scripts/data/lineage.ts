@@ -1448,6 +1448,16 @@ export const LINEAGE: LineageLink[] = [
 	// R-024: Poland's chain through two wars. Each exchange was limited, so these are shown but not
 	// used to convert (as the Deep Research report of 2026-12-09 advised for restricted exchanges);
 	// conversions go through each currency's own rates.
+	link('X-DEG', 'X-PGM', '1884', 1, 'B', {
+		...WIKI('New Guinean mark', '2026-12-17'),
+		informational: true,
+		note: 'The colony used German money, its own coins from 1894 at par: “It was equal to the German Mark, which was also legal tender in the colony.”'
+	}),
+	link('X-PGM', 'X-AUP', '1915', 20.43, 'D', {
+		...WIKI('New Guinean mark', '2026-12-17'),
+		informational: true,
+		note: '“In 1915, the Mark was replaced by the Australian pound”, at a rate no source read gives. 20.43 marks to the pound is the gold par of the mark and sterling, the Australian pound being at par with sterling (derived).'
+	}),
 	link('X-VIR', 'X-VID', '1849', 2.3, 'D', {
 		...WIKI('Danish West Indian daler', '2026-12-17'),
 		informational: true,

@@ -192,6 +192,11 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-VIR', 1836, 'USD', 1836)).toMatchObject({ tier: 'D' });
 	});
 
+	it('the German New Guinean mark at the German mark', () => {
+		near(amount(run(1, 'X-PGM', 1900, 'X-DEG', 1900)), 1, 1e-6);
+		expect(run(1, 'X-PGM', 1900, 'X-DEG', 1900)).toMatchObject({ tier: 'B' });
+	});
+
 	it('the baht in 1902 at 21.75 to the pound', () => {
 		near(amount(run(1, 'GBP', 1902, 'THB', 1902)), 21.75, 1e-3);
 	});

@@ -1290,6 +1290,24 @@ export const OLDER: OlderCurrency[] = [
 		successors: [{ to: 'X-EAF', date: '1920', ratio: 1, article: 'German East African rupie' }]
 	},
 	{
+		id: 'X-PGM',
+		name: 'German New Guinean mark',
+		aliases: ['Mark', 'German New Guinea', 'Neu-Guinea Compagnie'],
+		issuers: ['PG'],
+		region: 'oceania',
+		years: [1884, 1915],
+		economy: 'PG',
+		cite: wiki(
+			'New Guinean mark',
+			'The Mark (German plural: Mark, English plural: marks) was the currency of the colony of German New Guinea between 1884 and 1911.'
+		),
+		units: {
+			units: [u(100, 'Pfennig', 'Pfennig')],
+			quote:
+				'In 1894, the Neu-Guinea Companie issued bronze 1, 2 and 10 Pfennig and silver ½, 1, 2 and 5 Mark coins'
+		}
+	},
+	{
 		id: 'X-SKD',
 		name: 'Sarawak dollar',
 		aliases: ['Raj of Sarawak', 'Sarawak'],

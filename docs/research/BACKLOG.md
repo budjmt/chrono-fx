@@ -1381,7 +1381,11 @@ its 1825 rate (1s 6d). English Wikipedia has no article on the French Guiana fra
 2026-12-17: the Danish West Indian rigsdaler (`X-VIR`, 1766–1849, 96 skilling) added, from Danish Wikipedia's "4⁄5 af
 dansk rigsdaler brugt i kongeriget Danmark på samme tidspunkt": the courant's rates ×1.25 for 1766–1807 and the
 rigsbankdaler's for 1819–1848, D (which rigsdaler is meant is not certain: the courant was itself 4/5 of the specie).
-Its link to the daler in 1849 is display only, at the app's 2.3 (D).
+Its link to the daler in 1849 is display only, at the app's 2.3 (D). The German New Guinean mark (`X-PGM`, 1884–1915)
+added at par with the German mark (B, English Wikipedia, "New Guinean mark"), linked display only from the German
+mark and to the Australian pound (1915, the gold par of 20.43, D). The Azorean real stays out: its article gives its end
+(1931, at 25% below the escudo) but no start. English Wikipedia has no Curaçao guilder, Cape rixdollar, Madras pagoda or
+Gold Coast pound article (checked 2026-12-17).
 Predecessors, display only: sterling to the Irish pound (12/13, 1701, B), the Spanish dollar to the Canadian pound (4,
 the Halifax rating, C), the Egyptian pound to the Lebanese–Syrian (the app's 1920 rate, D), and the papiermark (2) and
 imperial ruble (1.5) to the Latvian ruble (1919, B). Not linked: the Estonian mark, "initially equivalent to the German
