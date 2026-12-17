@@ -1214,7 +1214,11 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   0.976; baht 1.2525, 1.557, 1), but the yen has no value from July 1941 (p. 209), so none of it can be shown in
   dollars. Still open: a value for the yen in 1942–1945 (the key to every Japanese issue), and price series for
   the occupied territories. The League's _Money and Banking 1942/44_, Table I (p. 21), has the yen at 27.8% of its
-  1929 gold parity to December 1940 and nothing after.
+  1929 gold parity to December 1940 and nothing after. Wikipedia ("Japanese yen") says why: "No true exchange
+  rate existed for the yen between 7 December 1941 and 25 April 1949"; after the surrender the occupation set "an
+  official conversion rate of ¥15/US$". So the gap is real, not missing data: the Japanese issues of 1942–1945 can
+  be valued only through prices (Japan's, or the occupied territories' own), which is a question for Deep
+  Research.
 
 <a id="r-096"></a>
 
