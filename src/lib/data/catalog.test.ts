@@ -416,7 +416,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-MGC': 'frs',
 			'X-THS': 'Tl.',
 			'X-AFR': 'Kabuli Rs.',
-			VNN: 'đ'
+			VNN: 'đ',
+			AOK: 'Kz'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });

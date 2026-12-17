@@ -9607,6 +9607,15 @@ export const CITED_SYMBOLS: Record<
 		),
 		note: 'Other books of the years space it: “Giá: 0 đ.90” (Hanoi, 1979), with the đ between the đồng and the hào, and “Giá : 30,00 đ” (Ho Chi Minh City, 1983).'
 	},
+	AOK: {
+		symbol: 'Kz',
+		cite: read(
+			'Diário de Lisboa, 13 December 1984, p. 14 (Economia: Angola–Portugal)',
+			'https://archive.org/details/cc_dl_06844.194.30117/page/n37',
+			'atingiram 608,731 e 865 milhões de Kz em 1984/85, num total de 2200 milhões de Kz'
+		),
+		note: 'A Lisbon daily on Angola’s economy; L. L. Fituni’s Angola – Natureza, População, Economia (1986), pp. 258–259, heads its table rows “milhões de Kz”.'
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(
