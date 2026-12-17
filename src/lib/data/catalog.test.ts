@@ -431,7 +431,13 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-MMR': 'Rs.',
 			'X-ROE': 'lei',
 			'X-ITN': 'D.',
-			'X-SOM': 'So.'
+			'X-SOM': 'So.',
+			'X-GTP': '$',
+			'X-SVO': '$',
+			'X-CRP': '$',
+			'X-HNP': '$',
+			'X-NIP': '$',
+			'X-PYP': '$'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });

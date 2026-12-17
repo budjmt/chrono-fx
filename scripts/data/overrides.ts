@@ -9756,6 +9756,55 @@ export const CITED_SYMBOLS: Record<
 			'si vende tale prodotto a So. 260 al Q.le'
 		)
 	},
+	'X-GTP': {
+		symbol: '$',
+		cite: read(
+			'Guillermo Rodríguez, Guatemala en 1919 (Guatemala, Tip. Sánchez & de Guise, 1920), p. 106',
+			'https://archive.org/details/guatemalaen191900rodrrich/page/n107',
+			'De los $ 30,000 recibidos paga a los indios $ 2,500'
+		)
+	},
+	'X-SVO': {
+		symbol: '$',
+		cite: read(
+			'Dirección General de la Renta de Licores, Informe y cuadros correspondientes al año de 1889 (San Salvador, Imprenta Nacional, 1890), p. 2',
+			'https://archive.org/details/informedela1889guat/page/n3',
+			'que solo ascendieron á la pequeña suma de $1,811 31'
+		)
+	},
+	'X-CRP': {
+		symbol: '$',
+		cite: read(
+			'Memoria de Instrucción Pública presentada al Congreso Constitucional (San José, Tipografía Nacional, 1895), p. IX',
+			'https://archive.org/details/memoinscj1895guat/page/n14',
+			'el Gobierno satisfizo la suma de $ 6,298-20 por Empréstito Escolar'
+		)
+	},
+	'X-HNP': {
+		symbol: '$',
+		cite: read(
+			'Boletín de la Biblioteca y Archivo Nacionales (Tegucigalpa), vol. 8, no. 12, 1930, inside front cover',
+			'https://archive.org/details/bolebiarna8121930guat/page/n1',
+			'PRECIOS DE SUSCRIPCION — Por un mes $ 0.50'
+		)
+	},
+	'X-NIP': {
+		symbol: '$',
+		cite: read(
+			'Memoria de la municipalidad de 1895 (Managua, Tipografía Nacional, 1896), p. 11',
+			'https://archive.org/details/memoriamun1895guat/page/n14',
+			'El acordado por la Junta de Regidores para el año de 1895, fué de $ 26,606-00'
+		)
+	},
+	'X-PYP': {
+		symbol: '$',
+		cite: read(
+			'Recopilación de leyes y disposiciones fiscales de la República del Paraguay (Asunción, Tip. de La República, 1891), p. 299',
+			'https://archive.org/details/recopilaciondel00unkngoog/page/n307',
+			'Corresponde á la primera categoría, las que tengan una venta, sueldo, profesion, negocio ó industria, que pueda proporcionarle $ 100 al mes.'
+		),
+		note: 'Printed with two strokes, like the cifrão.'
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(
