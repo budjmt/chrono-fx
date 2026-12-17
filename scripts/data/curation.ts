@@ -1156,6 +1156,22 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'X-NPM',
+		to: 'INR',
+		ratio: 2.4,
+		years: [1835, 1931],
+		tier: 'C',
+		note: 'The Kathmandu rate: 120 “mohar rupees” of two mohars each to 100 Indian rupees, so 2.4 mohars to the rupee. Hodgson gives the bazaar rate of 120 in 1831, Wright the same in 1877, and in 1876 the Indian rupee was “worth 1.2 mohar rupees”; it fluctuated from time to time. The mohar was about 80% silver by 1820 and still in 1866.',
+		cite: read(
+			'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 175',
+			'https://archive.org/details/coinageofnepalfr0000ngrh',
+			[
+				'THE MOHAR RUPEE Two Nepalese silver mohars',
+				'Generally, in Kathmandu, 120 mohar rupees were equal to 100 Indian rupees.'
+			]
+		)
+	},
+	{
 		id: 'X-ESE',
 		to: 'X-FRR',
 		ratio: 0.4,

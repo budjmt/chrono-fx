@@ -418,6 +418,39 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-16'
 		}
 	},
+	'rhodes-1989': {
+		id: 'rhodes-1989',
+		name: 'Rhodes, Gabrisch and Valdettaro, The Coinage of Nepal (Nepal’s silver mohar, 1650–1931)',
+		url: 'https://archive.org/details/coinageofnepalfr0000ngrh',
+		license: 'In copyright; figures transcribed from a borrowed copy, the book not redistributed',
+		ref: {
+			type: 'book',
+			author: 'Rhodes, N. G., Gabrisch, K., & Valdettaro, C.',
+			date: '1989',
+			title: 'The Coinage of Nepal from the Earliest Times until 1911',
+			publisher: 'Royal Numismatic Society',
+			detail:
+				'Metrology (p. 64), the mohar rupee (p. 175), tables of weights and analyses (pp. 222–229)',
+			url: 'https://archive.org/details/coinageofnepalfr0000ngrh',
+			retrieved: '2026-12-17'
+		}
+	},
+	'mitre-1986': {
+		id: 'mitre-1986',
+		name: 'Mitre, El monedero de los Andes (Bolivia’s sol and the moneda feble, 1827–1863)',
+		url: 'https://archive.org/details/1981mitreantoniopatriarcasdelaplataestructurasocioeconomicamineriaboliviaxix1',
+		license: 'In copyright; figures transcribed, the book not redistributed',
+		ref: {
+			type: 'book',
+			author: 'Mitre, A.',
+			date: '1986',
+			title: 'El monedero de los Andes: región económica y moneda boliviana en el siglo XIX',
+			publisher: 'Hisbol',
+			detail: 'The decree of 10 October 1829 (p. 31); the feble’s discount (p. 60)',
+			url: 'https://archive.org/details/1981mitreantoniopatriarcasdelaplataestructurasocioeconomicamineriaboliviaxix1',
+			retrieved: '2026-12-17'
+		}
+	},
 	'wiki-goa-rupia': {
 		id: 'wiki-goa-rupia',
 		name: 'Wikipedia — Portuguese Indian rupia (at par with the rupee of the rest of India)',

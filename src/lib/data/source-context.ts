@@ -241,6 +241,18 @@ export const CONTEXT: Record<
 		context:
 			'The afghani by the 9 g of silver of its first coins, 1927–1934, before the fixed rate of 1935.'
 	},
+	'rhodes-1989': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'Nepal’s silver mohar by its weight (about 5.4 g) and the fineness of dated assays, 1650–1834, through the debasements of 1735–1753 and 1808–1820; then 2.4 mohars to the Indian rupee, the Kathmandu rate.'
+	},
+	'mitre-1986': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Bolivia’s sol: the colonial real to 1829, then the debased moneda feble of two-thirds silver, until the boliviano of 1864.'
+	},
 	'wiki-goa-rupia': {
 		group: 'fx',
 		tier: 'D',

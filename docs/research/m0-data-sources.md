@@ -1757,6 +1757,22 @@ from a copy in the user's cache, not committed).
   Ebeling–Irsigler on by the thaler rate.
 - All D. The 1815 link to the Prussian thaler is about 91 albus (16.704 g over 0.184 g, derived).
 
+### Nepal's mohar, 1650–1931, from Rhodes, Gabrisch and Valdettaro (2026-12-17, R-024)
+
+_The Coinage of Nepal from the Earliest Times until 1911_ (Royal Numismatic Society, 1989), read in the user's
+borrowed copy by the Chrome worker (transcription in `.cache/research/rhodes-1989-transcription.md`; tables checked
+against the page images). Walsh, "The Coinage of Nepal" (JRAS, 1908, p. 683), open, agrees on two mohars to the
+Mughal rupee.
+
+- **Weight:** about 5.4 g from 1640 (p. 64; table of weights by reign, pp. 222–223, means 5.22–5.49 g), 5.25–5.3 g in
+  1745–1753.
+- **Fineness** (p. 64; analyses pp. 226–229; Prinsep's for 1808–1825, p. 229): about 95% 1650–1727 (B), 92.5%
+  1728–1734, 67% 1735–1744 and 50% 1745–1753 (C: the kingdoms did not debase together), 95% again 1754–1788 (C), 93%
+  1789–1807 (B, dated assays 88–94%), 76.8% 1808–1819 (B, Prinsep 68.5–82.9%), 80% 1820–1834 (B).
+- **From 1835:** 2.4 mohars to the Indian rupee, the Kathmandu rate of 120 mohar rupees (two mohars each) to 100 Indian
+  rupees (p. 175; Hodgson 1831, Wright 1877, p. 124; 1876, p. 183), C.
+- The book stops at 1911 and says nothing of the 1932 conversion; the Nepalese rupee (1932–1951) still has no values.
+
 ### Salvador, Honduras, Nicaragua and Costa Rica from Young (2026-12-16, R-024)
 
 The rest of Young (1925), in `scripts/data/sources/young.ts` and, for the silver pesos, `ancient.ts`. Tables were read

@@ -11289,6 +11289,128 @@ const HONDURAS_SILVER_PESO: Standard[] = [
 	}
 ];
 
+/**
+ * Nepal's silver mohar, 1650–1834 (R-024), from Rhodes, Gabrisch and Valdettaro (1989), read in the
+ * user's borrowed copy: the weight of about 5.4 g (their table of weights, pp. 222–223) times the
+ * fineness of their assays (pp. 226–229) and of Prinsep's (1834). From 1835 the mohar goes by the
+ * Kathmandu rate to the Indian rupee (curation.ts).
+ */
+const MOHAR_G = 5.4;
+const MOHAR_WEIGHT = read(
+	'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 64',
+	'https://archive.org/details/coinageofnepalfr0000ngrh',
+	'In contrast to the silver content, the weight standard adopted for the mohars after AD 1640 never changed from about 5.4 g.'
+);
+const MOHAR_FINENESS = read(
+	'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 64',
+	'https://archive.org/details/coinageofnepalfr0000ngrh',
+	'After AD 1640 a good standard of silver was adopted, and until about AD 1728 averaged about 95 per cent or better. After AD 1728 the fineness reduced slightly to 92.5 per cent, but about AD 1735 all the Malla silver coins were dramatically debased to about 67 per cent fine'
+);
+const MOHAR_WORST = read(
+	'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 64',
+	'https://archive.org/details/coinageofnepalfr0000ngrh',
+	'The fineness deteriorated even further in the late AD 1740s to about 50 per cent (i.e. equal parts silver and copper/brass), and this debased standard continued until about AD 1753.'
+);
+const MOHAR_LIGHT = read(
+	'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 64',
+	'https://archive.org/details/coinageofnepalfr0000ngrh',
+	'during the period of greatest debasement, from AD 1745-53, a weight standard of 5.25-5.3 g was used in all three Valley kingdoms.'
+);
+const MOHAR_RESTORED = read(
+	'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 64',
+	'https://archive.org/details/coinageofnepalfr0000ngrh',
+	'After AD 1753, all coins struck in the Valley once again reverted to about 95 per cent fine.'
+);
+const MOHAR_KIRKPATRICK = read(
+	'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 121',
+	'https://archive.org/details/coinageofnepalfr0000ngrh',
+	'implying that the coins should average 92 per cent fine, which roughly equates with the fineness of the actual specimens analysed.'
+);
+const MOHAR_PRINSEP = read(
+	'Rhodes, N. G., Gabrisch, K., & Valdettaro, C. (1989). The Coinage of Nepal from the Earliest Times until 1911. London: Royal Numismatic Society, p. 124',
+	'https://archive.org/details/coinageofnepalfr0000ngrh',
+	'Princep analysed a number of mohars dated between AD 1808 and 1824, and there ranged from 68.5 per cent to 82.9 per cent fine, with an average of 76.8 per cent fine. After AD 1820 the fineness of the silver mohar seems to have settled down at about 80 per cent'
+);
+const MOHAR_HALF_RUPEE = read(
+	'Walsh, E. H. C. (1908). The Coinage of Nepal. Journal of the Royal Asiatic Society, July 1908, p. 683',
+	'https://archive.org/details/coinageofnepal00wals',
+	'The value of the mohar was eight annas, and two of them were equivalent to the Mogul rupee.'
+);
+const MOHAR_STANDARDS: Standard[] = [
+	{
+		years: [1650, 1727],
+		grams: MOHAR_G * 0.95,
+		tier: 'B',
+		how: `About 5.4 g at about 95% silver: ${(5.4 * 0.95).toFixed(2)} g (derived). Assays of the Malla kings’ mohars give 92–99%; two mohars went to the Mughal rupee.`,
+		cites: [MOHAR_WEIGHT, MOHAR_FINENESS, MOHAR_HALF_RUPEE],
+		source: 'rhodes-1989'
+	},
+	{
+		years: [1728, 1734],
+		grams: MOHAR_G * 0.925,
+		tier: 'C',
+		how: `About 5.4 g at 92.5%: ${(5.4 * 0.925).toFixed(2)} g (derived); Jagajjaya’s mohars of 1728–36 assay at 92–93%.`,
+		cites: [MOHAR_WEIGHT, MOHAR_FINENESS],
+		source: 'rhodes-1989'
+	},
+	{
+		years: [1735, 1744],
+		grams: MOHAR_G * 0.67,
+		low: MOHAR_G * 0.6,
+		high: MOHAR_G * 0.73,
+		tier: 'C',
+		how: `About 5.4 g at about 67%, two parts silver to one of copper or brass: ${(5.4 * 0.67).toFixed(2)} g (derived); assays of these years give 65–73%. The three Valley kingdoms did not all debase at once.`,
+		cites: [MOHAR_WEIGHT, MOHAR_FINENESS],
+		source: 'rhodes-1989'
+	},
+	{
+		years: [1745, 1753],
+		grams: 5.275 * 0.5,
+		low: 5.25 * 0.41,
+		high: 5.3 * 0.58,
+		tier: 'C',
+		how: `5.25–5.3 g at about 50%, equal parts silver and copper: ${(5.275 * 0.5).toFixed(2)} g (derived); assays give 41–58%, and some mints struck fine coin beside the base.`,
+		cites: [MOHAR_LIGHT, MOHAR_WORST],
+		source: 'rhodes-1989'
+	},
+	{
+		years: [1754, 1788],
+		grams: MOHAR_G * 0.95,
+		tier: 'C',
+		how: `About 5.4 g, back to about 95%: ${(5.4 * 0.95).toFixed(2)} g (derived). Prithvi Narayan Shah, who took the Valley in 1768, struck fine mohars; the debased “Chyasing” mohars of 1775 were for Tibet.`,
+		cites: [MOHAR_WEIGHT, MOHAR_RESTORED],
+		source: 'rhodes-1989'
+	},
+	{
+		years: [1789, 1807],
+		grams: MOHAR_G * 0.93,
+		low: MOHAR_G * 0.88,
+		high: MOHAR_G * 0.94,
+		tier: 'B',
+		how: `About 5.4 g at about 93%: ${(5.4 * 0.93).toFixed(2)} g (derived). Kirkpatrick (1793) implies 92%; dated assays of 1794–1807 give 88–94%.`,
+		cites: [MOHAR_WEIGHT, MOHAR_KIRKPATRICK],
+		source: 'rhodes-1989'
+	},
+	{
+		years: [1808, 1819],
+		grams: MOHAR_G * 0.768,
+		low: MOHAR_G * 0.685,
+		high: MOHAR_G * 0.829,
+		tier: 'B',
+		how: `About 5.4 g at Prinsep’s average of 76.8% (68.5–82.9%) for mohars of 1808–1824: ${(5.4 * 0.768).toFixed(2)} g (derived).`,
+		cites: [MOHAR_WEIGHT, MOHAR_PRINSEP],
+		source: 'rhodes-1989'
+	},
+	{
+		years: [1820, 1834],
+		grams: MOHAR_G * 0.8,
+		tier: 'B',
+		how: `About 5.4 g at about 80%, the fineness from 1820 to at least 1866: ${(5.4 * 0.8).toFixed(2)} g (derived).`,
+		cites: [MOHAR_WEIGHT, MOHAR_PRINSEP],
+		source: 'rhodes-1989'
+	}
+];
+
 /** The afghani's first silver coins, before the fixed rate of 1935 (R-024). */
 const AFGHANI_SILVER: Standard[] = [
 	{
@@ -11303,6 +11425,45 @@ const AFGHANI_SILVER: Standard[] = [
 			])
 		],
 		source: 'wiki-afghani'
+	}
+];
+
+/**
+ * Bolivia's sol, the real of eight to the peso, 1827–1863 (R-024): the Spanish dollar's real until
+ * the decree of 10 October 1829, then the moneda feble, struck at 8 dineros (two-thirds fine) at the
+ * old weight (Mitre 1986). The peso fuerte went on at the old standard beside it.
+ */
+const SOL_FEBLE = read(
+	'Mitre, A. (1986). El monedero de los Andes: región económica y moneda boliviana en el siglo XIX. La Paz: Hisbol, p. 31',
+	'https://archive.org/details/1981mitreantoniopatriarcasdelaplataestructurasocioeconomicamineriaboliviaxix1',
+	'con la ley de 8 dineros justos sin alterar el peso ni la estampa'
+);
+const SOL_DISCOUNT = read(
+	'Mitre, A. (1986). El monedero de los Andes: región económica y moneda boliviana en el siglo XIX. La Paz: Hisbol, p. 60',
+	'https://archive.org/details/1981mitreantoniopatriarcasdelaplataestructurasocioeconomicamineriaboliviaxix1',
+	'por un 35% de diferencia que había entre la fuerte y la feble'
+);
+const SOL_STANDARDS: Standard[] = [
+	{
+		years: [1827, 1829],
+		grams: 24.443 / 8,
+		tier: 'C',
+		how: 'An eighth of the peso fuerte, struck at the colonial standard: the Spanish dollar of 1772’s 24.443 g of silver over 8, 3.055 g (derived).',
+		cites: [
+			SPANISH(
+				'In 1772: $8.50 to a mark, 130⁄144 or 0.9028 fine (24.443 g fine silver = 0,78554 oz t); but true fineness 1772–1821 believed to be only 0.89.'
+			)
+		],
+		source: 'mitre-1986'
+	},
+	{
+		years: [1830, 1863],
+		grams: ((24.443 / 8) * (8 / 12)) / (130 / 144),
+		high: 24.443 / 8,
+		tier: 'D',
+		how: 'The moneda feble: the real at its old weight but 8 dineros fine (two-thirds) instead of 10 dineros 20 granos, 2.26 g of silver (derived). Inside Bolivia it passed at face beside the fuerte; at the coast it was discounted by up to 35% around 1860, more than its silver warranted. The upper bound is the fuerte’s real.',
+		cites: [SOL_FEBLE, SOL_DISCOUNT],
+		source: 'mitre-1986'
 	}
 ];
 
@@ -11483,8 +11644,10 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRG', hub: 'XAU', reach: REACH, anchors: anchorsOf(RHGULDEN_STANDARDS) },
 	{ id: 'X-XSD', hub: 'XAG', reach: REACH, anchors: anchorsOf(SPDOLLAR_STANDARDS) },
 	{ id: 'X-PRP', hub: 'XAG', reach: 0, anchors: anchorsOf(PUERTO_RICO_PESO) },
+	{ id: 'X-BOS', hub: 'XAG', reach: 0, anchors: anchorsOf(SOL_STANDARDS) },
 	{ id: 'BOL', hub: 'XAG', reach: 0, anchors: anchorsOf(BOLIVIANO_1864) },
 	{ id: 'AFA', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHANI_SILVER) },
+	{ id: 'X-NPM', hub: 'XAG', reach: 0, anchors: anchorsOf(MOHAR_STANDARDS) },
 	CONTINENTAL_SERIES,
 	ASSIGNAT_SERIES,
 	MANDAT_SERIES,

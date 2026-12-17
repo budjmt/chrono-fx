@@ -154,6 +154,22 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-INP', 1700, 'X-INM', 1700, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
+	it('Nepal’s mohar by its silver to 1834, then 2.4 to the Indian rupee (Rhodes 1989)', () => {
+		const g = (y: number) => amount(run(1, 'X-NPM', y, 'XAG', y, 'cti')) * 31.1034768;
+		near(g(1700), 5.4 * 0.95, 1e-5);
+		expect(run(1, 'X-NPM', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'B' });
+		near(g(1750), 5.275 * 0.5, 1e-5);
+		near(g(1810), 5.4 * 0.768, 1e-5);
+		near(amount(run(1, 'INR', 1900, 'X-NPM', 1900)), 2.4, 0.001);
+	});
+
+	it('Bolivia’s sol: the real to 1829, then the moneda feble (Mitre 1986)', () => {
+		const g = (y: number) => amount(run(1, 'X-BOS', y, 'XAG', y, 'cti')) * 31.1034768;
+		near(g(1828), 24.443 / 8, 1e-5);
+		near(g(1850), ((24.443 / 8) * (8 / 12)) / (130 / 144), 1e-5);
+		expect(run(1, 'X-BOS', 1850, 'XAG', 1850, 'cti')).toMatchObject({ tier: 'D' });
+	});
+
 	it('the boliviano of 1864 as five francs’ silver until 1908', () => {
 		near(amount(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')) * 31.1034768, 22.5, 1e-5);
 		expect(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'D' });

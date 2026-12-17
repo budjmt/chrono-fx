@@ -2096,6 +2096,11 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   The Spanish silver escudo (1864–1868) at 2½ francs, the Egyptian pound at 97.5 piastres to the sovereign
   (1885–1889) and the lempira at par with the peso (1926–1930), all C. Colombia's peso of 1837–1870, the venezolano,
   the Tunisian rial before 1855 and the Shanghai tael before 1857 need a source for their silver.
+  Bolivia's sol (1827–1863) from Mitre, El monedero de los Andes (1986, open on the Internet Archive): the colonial
+  real to 1829 (C), then the moneda feble of 8 dineros at the old weight (D; discounted up to 35% at the coast).
+  Nepal's mohar now runs 1650–1931 from Rhodes, Gabrisch and Valdettaro (1989, the user's borrowed copy): its silver
+  by reign to 1834, then 2.4 to the Indian rupee (m0-data-sources.md). The Nepalese rupee's rates for 1932–1951 are
+  still wanted.
   The Romanian leu of 1867 had no values until its yearly rates begin in 1882; at the user's word it now holds the
   law's par with the French franc for 1867–1881 (C; English Wikipedia, "Romanian leu": 5 g of 83.5% silver or
   0.29032 g of gold, 20-franc pieces at par for 20 lei). A market series for the leu's paper and silver in the
