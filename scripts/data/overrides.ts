@@ -9271,6 +9271,15 @@ export const CITED_SYMBOLS: Record<
 			'Cada asegurado es atendido en el Consultorio Externo por enfermedades que no requieren hospitalización, con un promedio de 6 veces por año, a un costo anual de C$230.00.'
 		)
 	},
+	'X-LSP': {
+		symbol: 'L.S.',
+		cite: read(
+			'Ministère des affaires étrangères, Rapport sur la situation de la Syrie et du Liban, année 1923 (Paris, Imprimerie nationale), p. 49',
+			'https://archive.org/details/rapportsurlasitu02fran/page/n52',
+			'La circulation de la monnaie syrienne au 31 décembre 1923 était de L. S. 9,775,900, soit francs : 195,518,000.'
+		),
+		note: 'Printed “L. S.”, with a space. The same report writes “(L. S.)”, locus sigilli, beside signatures: that is the seal, not the pound.'
+	},
 	'X-LTS': {
 		symbol: 'Lt',
 		cite: read(
