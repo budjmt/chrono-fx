@@ -2715,9 +2715,10 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   the amount (Report of the Bombay Chamber of Commerce for 1905, p. 477: "1,350 Kabuli Rs. cash = 675 British
   Rs."); VNN `đ`, after the amount (Từ điển thực vật học, 1982, back cover: "Giá : 10,00đ"; books of 1979
   and 1983 space it); and AOK `Kz`, from running text in the _Diário de Lisboa_ of 13 December 1984, p. 14:
-  "865 milhões de Kz".
+  "865 milhões de Kz". Then X-LRK `k.`, after the amount, from a French order on school fees in Laos
+  (_Journal officiel de la République française_, 6 August 1958, p. 7391: "cent kips (100 k.)").
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
-  - **The successor's sign, from an article the two share:** NIC `C$`; X-KPA `₩`; X-LAL and X-LRK `₭`;
+  - **The successor's sign, from an article the two share:** NIC `C$`; X-KPA `₩`; X-LAL `₭`;
     X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **In the infobox but not the text:** the later Yugoslav dinars (X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`.
   - **Found but not yet enough:** X-QDR `QDR`, in K. G. Fenelon's _The United Arab
@@ -2743,7 +2744,8 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
     so not the dinars after 1991. The National Library of Serbia's digitalna.nb.rs disallows its search pages
     (`/Search.jsp`) in robots.txt, so it was not searched. Searches of 2026-12-17 found nothing for X-GNR
     ("FG", "F.G.", "francs guinéens"), TMM (in Turkmen, Russian and Turkish) or NIC (the archive's texts
-    about Nicaragua in 1988–91 are American).
+    about Nicaragua in 1988–91 are American). The French _Journal officiel_, which gave the kip, writes the riel
+    only as the word "riels" in the issues the full-text search found.
   - **Settled:** X-EER, the kroon of 1928–40: Wikipedia has `KR` for both kroons, but writing of the time has
     `kr.`, as EEK's documents have `kr`.
 
