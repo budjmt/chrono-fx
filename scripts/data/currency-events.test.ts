@@ -80,6 +80,17 @@ describe('currency events (R-100)', () => {
 		expect(find('ISK', '2008-10-08')).toMatchObject({ kind: 'float' });
 	});
 
+	it('marks entries to ERM II and later changes, from Wikipedia', () => {
+		expect(find('LVL', '2005-05-02')).toMatchObject({ kind: 'peg', tier: 'B' });
+		expect(find('HRK', '2020-07-10')).toMatchObject({ kind: 'peg' });
+		expect(find('ARS', '2023-08-14')).toMatchObject({
+			kind: 'devaluation',
+			rate: 350,
+			against: 'USD'
+		});
+		expect(find('X-SYL', '2007')).toMatchObject({ kind: 'peg' });
+	});
+
 	it('puts the Reichsmark on gold in 1924 at the old mark’s parity', () => {
 		expect(find('X-DER', '1924-08-30')).toMatchObject({
 			kind: 'peg',

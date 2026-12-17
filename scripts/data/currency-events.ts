@@ -2324,6 +2324,235 @@ const EVENTS = [
 			'Mexican peso crisis',
 			"Mexico's central bank deviated from standard central banking policy when it fixed the peso to the dollar in 1988."
 		)
+	),
+	event(
+		{
+			currency: 'LTL',
+			date: '2004-06-28',
+			kind: 'peg',
+			text: 'The litas joined ERM II, ahead of the euro.',
+			tier: 'B'
+		},
+		wiki(
+			'European Exchange Rate Mechanism',
+			'The Estonian kroon, Lithuanian litas, and Slovenian tolar were included in the ERM II on 28 June 2004'
+		)
+	),
+	event(
+		{
+			currency: 'SIT',
+			date: '2004-06-28',
+			kind: 'peg',
+			text: 'The tolar joined ERM II, ahead of the euro.',
+			tier: 'B'
+		},
+		wiki(
+			'European Exchange Rate Mechanism',
+			'The Estonian kroon, Lithuanian litas, and Slovenian tolar were included in the ERM II on 28 June 2004'
+		)
+	),
+	event(
+		{
+			currency: 'CYP',
+			date: '2005-05-02',
+			kind: 'peg',
+			text: 'The Cypriot pound joined ERM II, ahead of the euro.',
+			tier: 'B'
+		},
+		wiki(
+			'European Exchange Rate Mechanism',
+			'the Cypriot pound, the Latvian lats and the Maltese lira on 2 May 2005'
+		)
+	),
+	event(
+		{
+			currency: 'LVL',
+			date: '2005-05-02',
+			kind: 'peg',
+			text: 'The lats joined ERM II, ahead of the euro.',
+			tier: 'B'
+		},
+		wiki(
+			'European Exchange Rate Mechanism',
+			'the Cypriot pound, the Latvian lats and the Maltese lira on 2 May 2005'
+		)
+	),
+	event(
+		{
+			currency: 'MTL',
+			date: '2005-05-02',
+			kind: 'peg',
+			text: 'The Maltese lira joined ERM II, ahead of the euro.',
+			tier: 'B'
+		},
+		wiki(
+			'European Exchange Rate Mechanism',
+			'the Cypriot pound, the Latvian lats and the Maltese lira on 2 May 2005'
+		)
+	),
+	event(
+		{
+			currency: 'BGN',
+			date: '2020-07-10',
+			kind: 'peg',
+			text: 'The lev included in ERM II, ahead of the euro.',
+			tier: 'B'
+		},
+		wiki(
+			'European Exchange Rate Mechanism',
+			'On 10 July 2020 it was announced that the Bulgarian lev (which had joined the EU on 1 January 2007) and Croatian kuna (which had joined the EU on 1 July 2013) would be included in the ERM II.'
+		)
+	),
+	event(
+		{
+			currency: 'HRK',
+			date: '2020-07-10',
+			kind: 'peg',
+			text: 'The kuna included in ERM II, ahead of the euro.',
+			tier: 'B'
+		},
+		wiki(
+			'European Exchange Rate Mechanism',
+			'On 10 July 2020 it was announced that the Bulgarian lev (which had joined the EU on 1 January 2007) and Croatian kuna (which had joined the EU on 1 July 2013) would be included in the ERM II.'
+		)
+	),
+	event(
+		{
+			currency: 'ARS',
+			date: '2023-08-14',
+			kind: 'devaluation',
+			rate: 350,
+			against: 'USD',
+			text: 'The official rate fixed at 350 to the US dollar; the free market gave 665.',
+			tier: 'B'
+		},
+		wiki(
+			'Argentine peso',
+			'On 14 August 2023, the official exchange rate was fixed at ARS$350 to one US dollar'
+		)
+	),
+	event(
+		{
+			currency: 'ARS',
+			date: '2023-11-15',
+			kind: 'peg',
+			text: 'The crawling peg restored.',
+			tier: 'B'
+		},
+		wiki('Argentine peso', 'On 15 November 2023, the crawling peg was restored.')
+	),
+	event(
+		{
+			currency: 'ARS',
+			date: '2025-04-14',
+			kind: 'float',
+			text: 'Floats within a band of 1,000 to 1,400 to the US dollar, under an IMF agreement.',
+			tier: 'B'
+		},
+		wiki(
+			'Argentine peso',
+			'From 14 April 2025 on, the official peso is set to freely float within a currency band of 1,000 to 1,400 pesos per dollar'
+		)
+	),
+	event(
+		{
+			currency: 'KZT',
+			date: '2013-09-02',
+			kind: 'peg',
+			text: 'Pegged to the US dollar and the Russian rouble, in place of a managed float.',
+			tier: 'B'
+		},
+		wiki(
+			'Kazakhstani tenge',
+			'On 2 September 2013, the National Bank of Kazakhstan moved the tenge from a managed float and pegged it to the US dollar and the Russian ruble.'
+		)
+	),
+	event(
+		{
+			currency: 'UAH',
+			date: '2014-02-07',
+			kind: 'float',
+			text: 'The hryvnia floats, to meet the IMF’s terms.',
+			tier: 'B'
+		},
+		wiki(
+			'Ukrainian hryvnia',
+			'As from 7 February 2014, following political instability in Ukraine, the National Bank of Ukraine changed the hryvnia into a fluctuating/floating currency'
+		)
+	),
+	event(
+		{
+			currency: 'IQD',
+			date: '2020-12-19',
+			kind: 'devaluation',
+			text: 'Devalued by 24%, with oil revenue down.',
+			tier: 'B'
+		},
+		wiki('Iraqi dinar', "On 19 December 2020, Iraq's Central Bank devalued the dinar by 24%")
+	),
+	event(
+		{
+			currency: 'NGN',
+			date: '1993',
+			kind: 'peg',
+			text: 'Pegged to the US dollar, until 1998.',
+			tier: 'B'
+		},
+		wiki('Nigerian naira', 'The naira was pegged to the US$ between 1993 and 1998.')
+	),
+	event(
+		{
+			currency: 'NGN',
+			date: '2015',
+			kind: 'peg',
+			rate: 197,
+			against: 'USD',
+			text: 'Pegged at 197 to the US dollar, from March.',
+			tier: 'B'
+		},
+		wiki(
+			'Nigerian naira',
+			'after being pegged at ₦197 to US$1 for more than a year (since March 2015)'
+		)
+	),
+	event(
+		{
+			currency: 'GHC',
+			date: '1990',
+			kind: 'float',
+			text: 'The cedi floats, after years of gradual devaluation.',
+			tier: 'B'
+		},
+		wiki(
+			'Ghanaian cedi',
+			'This process ended in 1990 with a free float of the cedi against foreign currencies.'
+		)
+	),
+	event(
+		{
+			currency: 'VND',
+			date: '2009',
+			kind: 'devaluation',
+			text: 'Devalued by 5%, in November.',
+			tier: 'B'
+		},
+		wiki(
+			'Vietnamese đồng',
+			'In November 2009, the Vietnamese government decided to devalue the Vietnamese dong by 5%'
+		)
+	),
+	event(
+		{
+			currency: 'X-SYL',
+			date: '2007',
+			kind: 'peg',
+			text: 'Pegged to the IMF’s SDR, in July.',
+			tier: 'B'
+		},
+		wiki(
+			'Syrian pound',
+			'In July 2007, the currency was pegged to the IMF SDR (Special Drawing Rights).'
+		)
 	)
 ];
 

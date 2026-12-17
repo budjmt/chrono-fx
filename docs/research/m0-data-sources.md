@@ -2152,6 +2152,12 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   the footnotes to the exchange-rate charts (1971 pp. 136–137) give 20 more events, tier A, from the franc's
   devaluation of August 1969 to the floats of the mark and the guilder from 10 May 1971; three Fed-dated events
   (the franc and the mark in 1969, Canada in 1970) now cite the IMF.
+- **More pegs and floats from Wikipedia (2026-12-17, R-100):** 18 events, tier B. Entries to ERM II ("European
+  Exchange Rate Mechanism"): the litas and tolar on 28 June 2004; the Cypriot pound, lats and Maltese lira on 2 May
+  2005; the lev and kuna on 10 July 2020. From each currency's article: Argentina's fixed rate of 14 August 2023
+  (350), crawling peg of 15 November 2023 and band float of 14 April 2025; the tenge's peg of 2 September 2013;
+  the hryvnia's float of 7 February 2014; the Iraqi dinar's devaluation of 19 December 2020; the naira's pegs of
+  1993 and 2015 (197); the cedi's float of 1990; the dong's devaluation of 2009; the old Syrian pound's SDR peg of 2007.
 - **Later pegs and floats from Wikipedia (2026-12-17, R-100):** 16 events, tier B, each quoted from its
   currency's article: the Australian dollar's tie to the US dollar in 1967, its revaluation of 9 September 1973
   and its float announced on 9 December 1983 (and "September" for the 1974 move the IMF dates by quarter); the

@@ -1488,7 +1488,7 @@ sterling's, the franc's and the Deutsche Mark's.
     the SDR, is not used. Still open: exact days for those (the IMF's 1977 and 1978 reports give the Nordic
     devaluations' months, April and August 1977, not their days), and events after 1980 from official sources
     (the IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_). Meanwhile 16 later events come
-    from Wikipedia, tier B (2026-12-17; m0-data-sources.md lists them).
+    from Wikipedia, tier B, and 18 more after them (2026-12-17; m0-data-sources.md lists them).
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
     source read here says currency by currency. The IMF's report for 1950 (Appendix I, pp. 88–89) gives only the
     date each was announced, the same days as now.
