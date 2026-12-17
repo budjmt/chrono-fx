@@ -8777,6 +8777,26 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'il a été prévu un crédit de 200.000 fr. qui permettra de servir à ces établissements un léger intérêt'
 		)
 	},
+	// Before the amount, with no space: “$353.01”.
+	'X-SSD': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'Annual Departmental Reports of the Straits Settlements for the year 1902 (Singapore, Government Printing Office, 1903), District Office, Christmas Island, p. 1',
+			'https://archive.org/details/annualdepartmen1902stra_0/page/n8',
+			'The Revenue from Fines and Forfeitures during 1902 was $353.01 and that from Fees of Office and Miscellaneous Items $125.20.'
+		)
+	},
+	// Before the amount, with no space: “$86,000,000”.
+	'X-MYD': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'W. L. Blythe, Colony of Singapore Annual Report 1951 (Singapore, Government Printing Office, 1952), p. 8',
+			'https://archive.org/details/singapore-annual-report-1951/page/n26',
+			'a budget with expenditure of $86,000,000, of which $46,000,000 is on revenue account and $40,000,000 on loan account'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9873,6 +9893,22 @@ export const CITED_SYMBOLS: Record<
 			'Empire chérifien, Protectorat de la République française au Maroc, Budget de l’exercice 1925 (Casablanca, Imprimeries réunies de La Vigie marocaine et du Petit Marocain, 1925), p. XI',
 			'https://archive.org/details/sc_0001086003_00000001739245/page/n16',
 			'il a été prévu un crédit de 200.000 fr. qui permettra de servir à ces établissements un léger intérêt'
+		)
+	},
+	'X-SSD': {
+		symbol: '$',
+		cite: read(
+			'Annual Departmental Reports of the Straits Settlements for the year 1902 (Singapore, Government Printing Office, 1903), District Office, Christmas Island, p. 1',
+			'https://archive.org/details/annualdepartmen1902stra_0/page/n8',
+			'The Revenue from Fines and Forfeitures during 1902 was $353.01 and that from Fees of Office and Miscellaneous Items $125.20.'
+		)
+	},
+	'X-MYD': {
+		symbol: '$',
+		cite: read(
+			'W. L. Blythe, Colony of Singapore Annual Report 1951 (Singapore, Government Printing Office, 1952), p. 8',
+			'https://archive.org/details/singapore-annual-report-1951/page/n26',
+			'a budget with expenditure of $86,000,000, of which $46,000,000 is on revenue account and $40,000,000 on loan account'
 		)
 	},
 	'X-LTS': {
