@@ -249,6 +249,7 @@ For each change:
 pnpm data:history   # and data:catalog, data:summary, data:details as relevant
 pnpm data:validate  # coverage, ranges, lineage, plausibility, every source described
 pnpm data:citations # fetches cited articles and checks new or changed quotes (--all: every quote)
+pnpm data:macrohistory # prices against the Macrohistory database (18 economies), drift over 25% fails
 pnpm vitest run
 pnpm check && pnpm lint
 E2E_PORT=4273 pnpm test:e2e   # a port of your own, if another session may be running tests

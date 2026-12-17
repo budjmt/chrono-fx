@@ -1487,6 +1487,12 @@ export const CONTEXT: Record<
 		context:
 			'The Japanese occupation dollar of Malaya and Singapore, 1942–1945: the legal sliding scale of its value in Malayan dollars, set in 1948–1949 for settling debts, through the Malayan dollar’s par in sterling; and Singapore’s cost of living by month, December 1941 = 100, in occupation dollars.'
 	},
+	'bfs-hsso': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Switzerland’s consumer prices from 1804 to 1913, from the Federal Statistical Office’s Historical Statistics of Switzerland: an index reconstructed by Föllmi (2001) on 1914 = 100, joined at 1914 to the official index and its successors.'
+	},
 	'boj-1947': {
 		group: 'prices',
 		tier: 'C',

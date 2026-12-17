@@ -2030,6 +2030,20 @@ decision).
   `philippines-occupation.ts`. A peso of 1943 is now worth 49% more in today's pesos, one of 1944 20% more; and the
   two routes from a military peso (its own prices, or the scale then the peso's) now agree.
 
+### Switzerland's prices before 1914, and the Macrohistory check (2026-12-17, R-102)
+
+- **Swiss prices, 1804–1913:** the Federal Statistical Office's Historical Statistics of Switzerland, table T 5.1.1,
+  "Grosshandels- und Konsumentenpreisindizes 1804–2003" (hs-d-05.02.01; terms of use OPEN-BY, "Open use - Must
+  provide the source"), the consumer price column on 1914 = 100 (Föllmi, 2001, before 1914), joined to the app's
+  1914 (B). In place of Clio Infra's rates from 1850, which rise 1.78-fold over 1870–1913 where this index is flat
+  (100.3 to 99.9) and the Macrohistory database agrees with it; from 1914 the two agree within 2%. A franc of 1870
+  was worth about 79% too much in today's francs. Swiss prices now start in 1804. The user's decision.
+  `scripts/data/sources/swiss-prices.ts`.
+- **`pnpm data:macrohistory`** (`scripts/data/check-macrohistory.ts`) compares the app's prices with the
+  Macrohistory database's for its 18 economies over seven spans from 1870, and fails on a drift over 25% unless
+  `ACCEPTED` explains it (Spain, 1870–1950: R-103). The database is downloaded to `.cache/sources/`, never
+  committed or shipped, as its licence requires (see the licence section above).
+
 ### United States prices, 1700–1773, from McCusker (2026-12-16, R-093)
 
 US prices (`cpi.US`) started in 1720 with Clio Infra. Now they start in 1700, and 1700–1773 come from McCusker,

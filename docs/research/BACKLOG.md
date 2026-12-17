@@ -139,9 +139,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | done       | Claude Code |                                              |
 | [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
 | [R-101](#r-101) | The Philippines' prices in 1944: Clio Infra against Manila's index               | P3  | done       | Claude Code | R-095                                        |
-| [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | open       | Claude Code |                                              |
+| [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | done       | Claude Code |                                              |
+| [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | open       |             | R-102                                        |
 
-Next free ID: **R-103**.
+Next free ID: **R-104**.
 
 ---
 
@@ -519,6 +520,25 @@ systematically.
   79% too valuable). Proposed: the office's index (OPEN-BY), 1804–1913, B. Spain differs by 34% over 1870–1950 and
   is not settled; Japan, Australia, Germany and the Netherlands differ in single years.
   [Report](investigations/R-102-clio-prices-audit/REPORT.md).
+- **Done 2026-12-17, Claude Code** (commit `R-102: …`), as the user decided: Switzerland's prices before 1914 from
+  the Federal Statistical Office (1804–1913, B), and `pnpm data:macrohistory`, which fails on a drift over 25%
+  against the Macrohistory database. Spain is [R-103](#r-103). See m0-data-sources.md.
+
+<a id="r-103"></a>
+
+### R-103 · Spain's prices, 1870–1950: Clio Infra against Macrohistory
+
+P3 · Suited to: Deep Research, then Codex · Origin: R-102 (2026-12-17)
+
+The app's Spanish prices (`cpi.ES`, Clio Infra's rates to 1949) rise 34% less over 1870–1950 than the Macrohistory
+database's. Years more than 10 points apart: 1896–98, 1915, 1918 (Clio +12%, Macrohistory +45%), 1921–22 and 1943.
+Neither file says which Spanish series it follows. `pnpm data:macrohistory` accepts this drift until this task
+settles it (`ACCEPTED` in `scripts/data/check-macrohistory.ts`).
+
+- **Question:** which series each follows (leads, unverified: Maluquer de Motes's consumer price index; Reher and
+  Ballesteros; the _Estadísticas históricas de España_, 2005), and a third series for the years apart.
+- **Acceptance:** S1–S5; a proposal for `cpi.ES` in 1870–1950, with its licence and the conversions it changes.
+  [Comparison](investigations/R-102-clio-prices-audit/REPORT.md).
 
 ## Modern era: gaps
 

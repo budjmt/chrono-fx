@@ -1130,6 +1130,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/japaneseoccupati0000krat'
 		}
 	},
+	'bfs-hsso': {
+		id: 'bfs-hsso',
+		name: 'Federal Statistical Office, Historical Statistics of Switzerland: wholesale and consumer price indices, 1804–2003',
+		url: 'https://www.bfs.admin.ch/bfs/en/home/services/historical-data/tables.assetdetail.222119.html',
+		license:
+			'OPEN-BY: open use, the source must be named (the Federal Statistical Office’s terms of use)',
+		ref: {
+			type: 'dataset',
+			author: 'Federal Statistical Office (Switzerland)',
+			date: '2008',
+			retrieved: '2026-12-17',
+			title: 'Grosshandels- und Konsumentenpreisindizes 1804–2003',
+			detail: 'Table T 5.1.1 (hs-d-05.02.01); consumer prices before 1914 after Föllmi (2001)',
+			container: 'Historical Statistics of Switzerland',
+			url: 'https://www.bfs.admin.ch/bfs/en/home/services/historical-data/tables.assetdetail.222119.html'
+		}
+	},
 	'boj-1947': {
 		id: 'boj-1947',
 		name: 'Bank of Japan, wartime financial statistics (1947): prices in occupied China and South-East Asia',

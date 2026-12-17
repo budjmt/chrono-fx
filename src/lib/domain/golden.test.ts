@@ -1397,6 +1397,16 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(history.cpi['PH-OCC']).toBeDefined();
 	});
 
+	it('takes Switzerland’s prices before 1914 from the Federal Statistical Office (R-102)', () => {
+		// Föllmi's consumer prices on 1914 = 100: flat over 1870–1913, where Clio Infra rose 1.78-fold.
+		const ch = history.cpi.CH!;
+		const v = (y: number) => ch.values[y - ch.start]!;
+		expect(ch.start).toBe(1804);
+		near(v(1870) / v(1914), 1.0031, 1e-5);
+		near(v(1850) / v(1914), 0.6721, 1e-5);
+		near(v(1913) / v(1870), 99.9 / 100.31, 1e-5);
+	});
+
 	it('gives the peso its own prices in 1943–1944, not the military notes’ (R-101)', () => {
 		// Manila's index over the Ballantyne scale, month by month: 1943's mean is 261.5 on 1941.
 		const ph = history.cpi.PH!;

@@ -48,6 +48,7 @@ import { FIFE_CITES } from './sources/scots-fiars.js';
 import { POLAND_FX_CITES } from './sources/poland.js';
 import { SOVIET_CITES } from './sources/soviet.js';
 import { PH_OCC_CITES } from './sources/philippines-occupation.js';
+import { CH_PRICE_CITES } from './sources/swiss-prices.js';
 import { MY_OCC_CITES } from './sources/malaya-occupation.js';
 import { MM_OCC_CITES } from './sources/burma-occupation.js';
 import { HK_OCC_CITES } from './sources/hongkong-occupation.js';
@@ -177,6 +178,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...POLAND_FX_CITES,
 		...MCCUSKER_CITES,
 		...PH_OCC_CITES,
+		...CH_PRICE_CITES,
 		...MY_OCC_CITES,
 		...MM_OCC_CITES,
 		...HK_OCC_CITES,

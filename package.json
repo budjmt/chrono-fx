@@ -34,6 +34,7 @@
 		"data:validate": "tsx scripts/data/validate.ts",
 		"data:citations": "tsx scripts/data/citations.ts",
 		"data:grades": "tsx scripts/data/grade-docs.ts",
+		"data:macrohistory": "tsx scripts/data/check-macrohistory.ts",
 		"fonts:derived": "tsx scripts/data/derived-glyphs.ts"
 	},
 	"devDependencies": {

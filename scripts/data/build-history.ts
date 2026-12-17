@@ -186,6 +186,7 @@ import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
+import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
 import { CPI_BREAKS, CPI_JOINS, EXPAT, YEARBOOK_CPI } from './sources/un-yearbooks.js';
 import { imfPars } from './sources/imf-par.js';
@@ -2519,6 +2520,14 @@ async function main() {
 			for (const { year, value, tier, note } of RU_PRICES)
 				base.set(year, { value, source: 'arnold-1937', tier, note });
 			splits.push(1989);
+		}
+		// Switzerland before 1914 (R-102): the Federal Statistical Office's consumer prices from
+		// 1804, joined at 1914, in place of Clio's rates, which rise 1.78-fold over 1870–1913.
+		if (e === 'CH') {
+			const y1914 = base.get(1914)!.value;
+			for (const y of [...base.keys()]) if (y < 1914) base.delete(y);
+			for (const { year, index, tier, note } of CH_PRICES_BEFORE_1914)
+				base.set(year, { value: (y1914 * index) / 100, source: 'bfs-hsso', tier, note });
 		}
 		// The Philippines 1943–1944 (R-101): Manila's prices in pesos, not Clio's mix of the
 		// military notes' prices and the peso's.

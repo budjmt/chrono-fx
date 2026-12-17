@@ -94,9 +94,9 @@ Do not commit, push, merge or publish changes unless authorized.
 
 Requires Node 26+ (`.nvmrc`) and pnpm 10; `pnpm install` first.
 
-| Safe to run (writes nothing that is committed)                                                                       | Writes committed data: Claude Code only, or with authorization                                                                              |
-| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm test`, `pnpm check`, `pnpm lint`, `pnpm data:validate`, `pnpm data:citations` (fills the gitignored `.cache/`) | `pnpm data` and every `data:*` builder (`catalog`, `history`, `rates`, `summary`, `details`, `grades`), `pnpm fonts:derived`, `pnpm format` |
+| Safe to run (writes nothing that is committed)                                                                                                | Writes committed data: Claude Code only, or with authorization                                                                              |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm test`, `pnpm check`, `pnpm lint`, `pnpm data:validate`, `pnpm data:citations`, `pnpm data:macrohistory` (fill the gitignored `.cache/`) | `pnpm data` and every `data:*` builder (`catalog`, `history`, `rates`, `summary`, `details`, `grades`), `pnpm fonts:derived`, `pnpm format` |
 
 To test a proposal, a research agent may run a builder, but must not commit what
 it writes: restore it (`git checkout -- static/data docs/research/doc-grades.md`) before committing, and report
