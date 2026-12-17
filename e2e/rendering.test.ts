@@ -34,19 +34,10 @@ async function pixels(
 	}, png);
 }
 
-/** Runs of ink ([from, to] columns) in a row of dark text on white. */
-function runs(row: number[]): [number, number][] {
-	const out: [number, number][] = [];
-	row.forEach((v, x) => {
-		if (v > 128) return;
-		const last = out.at(-1);
-		if (last && last[1] === x - 1) last[1] = x;
-		else out.push([x, x]);
-	});
-	return out;
-}
-
-/** A sign in the app's fonts, large and black on white: the rows that have ink. */
+/**
+ * A sign in the app's fonts, large and black on white: for each row with ink, its runs of ink
+ * ([from, to] columns). Counted in the page, so only the runs come back, not every pixel.
+ */
 async function sign(page: Page, text: string, className = ''): Promise<[number, number][][]> {
 	await page.evaluate(
 		([text, className]) => {
@@ -58,7 +49,7 @@ async function sign(page: Page, text: string, className = ''): Promise<[number, 
 			document.body.append(el);
 			// The white shadow covers the page where the screenshot rounds a fractional width up.
 			el.style.cssText =
-				'position:fixed;inset:0 auto auto 0;z-index:9999;padding:40px;background:#fff;box-shadow:0 0 0 4px #fff;color:#000;font-size:200px;line-height:1.3;font-weight:600';
+				'position:fixed;inset:0 auto auto 0;z-index:9999;padding:16px;background:#fff;box-shadow:0 0 0 4px #fff;color:#000;font-size:100px;line-height:1.3;font-weight:600';
 			el.style.fontFamily = getComputedStyle(el).getPropertyValue('--font');
 		},
 		[text, className]
@@ -68,14 +59,42 @@ async function sign(page: Page, text: string, className = ''): Promise<[number, 
 		() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
 	);
 	await page.evaluate(() => document.fonts.ready.then(() => undefined));
-	return (await pixels(page, page.locator('#specimen'))).map(runs).filter((r) => r.length > 0);
+	const png = (await page.locator('#specimen').screenshot()).toString('base64');
+	return page.evaluate(async (data) => {
+		const img = new Image();
+		img.src = `data:image/png;base64,${data}`;
+		await img.decode();
+		const canvas = document.createElement('canvas');
+		canvas.width = img.width;
+		canvas.height = img.height;
+		const ctx = canvas.getContext('2d')!;
+		ctx.drawImage(img, 0, 0);
+		const { data: px } = ctx.getImageData(0, 0, img.width, img.height);
+		const rows: [number, number][][] = [];
+		for (let y = 0; y < img.height; y++) {
+			const runs: [number, number][] = [];
+			for (let x = 0; x < img.width; x++) {
+				const i = (y * img.width + x) * 4;
+				if (0.299 * px[i]! + 0.587 * px[i + 1]! + 0.114 * px[i + 2]! > 128) continue;
+				const last = runs.at(-1);
+				if (last && last[1] === x - 1) last[1] = x;
+				else runs.push([x, x]);
+			}
+			if (runs.length) rows.push(runs);
+		}
+		return rows;
+	}, png);
 }
+
 const middle = ([a, b]: [number, number]) => (a + b) / 2;
 
 test.describe('rendering', () => {
+	// The page a test opens, '/' unless it says (test.info().annotations, type 'url'): loaded
+	// once, as a page load is most of a test here, in Firefox above all.
 	test.beforeEach(async ({ page }) => {
 		await stubLiveRates(page);
-		await page.goto('/');
+		const url = test.info().annotations.find((a) => a.type === 'url')?.description ?? '/';
+		await page.goto(url);
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 	});
 
@@ -102,34 +121,34 @@ test.describe('rendering', () => {
 		}
 	});
 
-	test('draws one thumb on the track, with a focus ring that shows over the bands', async ({
-		page
-	}) => {
-		await page.goto('/?from=GBP&fromYear=1950&to=USD&amount=1');
-		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
-		const pin = page.locator('.pin').first();
-		const thumb = pin.locator('.thumb');
-		await expect(thumb).toBeVisible();
-		// The native input's thumb is there for keys and screen readers, but not drawn.
-		expect(await pin.locator('.slider').evaluate((e) => getComputedStyle(e).opacity)).toBe('0');
-		const t = (await thumb.boundingBox())!;
-		const clip = { x: t.x - 6, y: t.y - 6, width: t.width + 12, height: t.height + 12 };
-		const before = await pixels(page, page.locator('body'), clip);
-		// The thumb's dark edge stands out from its light fill.
-		const inside = before.slice(8, -8).map((r) => r.slice(6, -6));
-		const lum = inside.flat();
-		expect(Math.max(...lum) - Math.min(...lum)).toBeGreaterThan(100);
+	test(
+		'draws one thumb on the track, with a focus ring that shows over the bands',
+		{ annotation: { type: 'url', description: '/?from=GBP&fromYear=1950&to=USD&amount=1' } },
+		async ({ page }) => {
+			const pin = page.locator('.pin').first();
+			const thumb = pin.locator('.thumb');
+			await expect(thumb).toBeVisible();
+			// The native input's thumb is there for keys and screen readers, but not drawn.
+			expect(await pin.locator('.slider').evaluate((e) => getComputedStyle(e).opacity)).toBe('0');
+			const t = (await thumb.boundingBox())!;
+			const clip = { x: t.x - 6, y: t.y - 6, width: t.width + 12, height: t.height + 12 };
+			const before = await pixels(page, page.locator('body'), clip);
+			// The thumb's dark edge stands out from its light fill.
+			const inside = before.slice(8, -8).map((r) => r.slice(6, -6));
+			const lum = inside.flat();
+			expect(Math.max(...lum) - Math.min(...lum)).toBeGreaterThan(100);
 
-		await page.locator('#from-pin-year').focus();
-		await page.keyboard.press('Tab');
-		await expect(pin.locator('.slider')).toBeFocused();
-		const after = await pixels(page, page.locator('body'), clip);
-		// The ring: a band around the thumb that changed, and by much.
-		const changed = after.flatMap((row, y) =>
-			row.filter((v, x) => Math.abs(v - before[y]![x]!) > 40)
-		).length;
-		expect(changed).toBeGreaterThan(2 * (t.width + t.height));
-	});
+			await page.locator('#from-pin-year').focus();
+			await page.keyboard.press('Tab');
+			await expect(pin.locator('.slider')).toBeFocused();
+			const after = await pixels(page, page.locator('body'), clip);
+			// The ring: a band around the thumb that changed, and by much.
+			const changed = after.flatMap((row, y) =>
+				row.filter((v, x) => Math.abs(v - before[y]![x]!) > 40)
+			).length;
+			expect(changed).toBeGreaterThan(2 * (t.width + t.height));
+		}
+	);
 
 	test('draws the cedi with an upright stroke', async ({ page }) => {
 		const rows = await sign(page, '₵');
