@@ -2545,13 +2545,15 @@ P3 · Suited to: Codex · Origin: [data-backlog §5, "Symbols of older codes"](d
   the Diario Oficial of 1916, 1936 and 1956 one. Then X-PLB `zł` (Kraków's gazette, 1948, no. 1, p. 2) and X-SVP
   `đ`, after the amount with no space (Chính Luận, Saigon, 15 March 1972: "Giá 600,000đ"), not Wikipedia's `Đ`.
   Then X-NIR `C$` (Monografía de Managua, 1964, an advertisement: "a un costo anual de C$230.00") and X-LSP
-  `L.S.` (France's report on Syria and Lebanon for 1923, p. 49: "était de L. S. 9,775,900").
+  `L.S.` (France's report on Syria and Lebanon for 1923, p. 49: "était de L. S. 9,775,900"). Then MCF `F` (Journal
+  de Monaco, 10 January 1975, masthead, from a copy the user saved) and X-HTB `g.`, before the amount (Le
+  Moniteur, Port-au-Prince, 15 June 1872: "cy g. 300", on the Digital Library of the Caribbean's scan); the
+  Moniteur of 28 June 1851 writes X-HTA's gourdes only in words.
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** ALK and X-ALF `L`; NIC `C$`; X-KPA `₩`;
     X-LAL and X-LRK `₭`; VNN `₫`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`; X-MGC `FC`; X-THS
     `฿`.
-  - **In the infobox but not the text:** the later Yugoslav dinars (YUN, X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`;
-    MCF `F`; X-HTB `G`.
+  - **In the infobox but not the text:** the later Yugoslav dinars (YUN, X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`.
   - **Found but not yet enough:** AOK `Kz`, which _Angola – Natureza, População, Economia_ (1986), pp. 258–259
     (archive.org `angolanatureza`), writes only as a unit on table rows ("milhões de Kz"); X-AFR `Rs.`: "Rs. 100 Kabuli
     = Rs. 32 Indian" is in the Kabul legation's diary of December 1932 (FO 402-15, in archive.org
