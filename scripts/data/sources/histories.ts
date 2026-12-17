@@ -54,6 +54,7 @@ const nl = (cite: Citation): Excerpt => ({ cite, lang: 'nl' });
 const es = (cite: Citation): Excerpt => ({ cite, lang: 'es' });
 const zh = (cite: Citation): Excerpt => ({ cite, lang: 'zh' });
 const it = (cite: Citation): Excerpt => ({ cite, lang: 'it' });
+const ru = (cite: Citation): Excerpt => ({ cite, lang: 'ru' });
 
 /** The Leeward Islands' common dollar of 1800 on, and the date an island's pound became sterling. */
 const leeward = (sterling: string): Excerpt[] => [
@@ -74,6 +75,39 @@ const LATER_LEEWARDS = en(
 );
 
 export const HISTORIES: History[] = [
+	{
+		// R-079 (2026-12-17): Kolchak's Siberian notes (R-096), from Pogrebetsky's OCR text.
+		id: 'X-RUS',
+		excerpts: [
+			ru(
+				doc(
+					'pogrebetsky-1924',
+					'Пр-во широко использовало право эмиссии и залило всю Сибирь и Дальний Восток потоком бумажных денег.'
+				)
+			),
+			ru(
+				doc('pogrebetsky-1924', [
+					'Средний курс иены на сибзнаки был: В первой половине апреля 1919 года 10 руб. 80 коп.',
+					'Курс на сибзнаки в течение 1919 года упал в двадцать раз.'
+				])
+			),
+			ru(
+				doc('pogrebetsky-1924', [
+					'на территории от Урала до Байкала судьба их проста',
+					'постановлением советской власти они в феврале 1920 года',
+					'аннулированы, без какой-либо компенсации держателей.',
+					'некоторое время царили еще на денежном рынке.'
+				])
+			),
+			ru(
+				doc('pogrebetsky-1924', [
+					'А с апреля началось и катастрофическое падение курса сибзнаков.',
+					'эвакуируемых с Запада иностранных войск, главным образом чехов, везли несметные количества сибирок',
+					'Следовательно, всего было обменено и зарегистрировано сибирских денежных знаков'
+				])
+			)
+		]
+	},
 	{
 		// R-079 (2026-12-17): the occupation currencies of R-095, from their articles.
 		id: 'X-HKJ',

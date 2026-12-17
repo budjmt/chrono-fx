@@ -741,6 +741,7 @@ export const FILED_UNDER: Record<string, string[]> = {
  */
 export const PLACES: Record<string, string[]> = {
 	'X-XAR': ['Athens', 'Attica'],
+	'X-RUS': ['Сибирь'], // R-079: Pogrebetsky writes in Russian
 	'X-XEP': ['England'],
 	'X-XFD': ['Francia'],
 	'X-XMS': ['Francia'],
