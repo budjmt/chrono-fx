@@ -59,6 +59,17 @@ async function sign(page: Page, text: string, className = ''): Promise<[number, 
 		() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
 	);
 	await page.evaluate(() => document.fonts.ready.then(() => undefined));
+	// Again until the sign is in it: a busy Firefox can take the screenshot before it paints.
+	let rows: [number, number][][] = [];
+	await expect(async () => {
+		rows = await inkRuns(page);
+		expect(rows.length).toBeGreaterThan(10);
+	}).toPass({ timeout: 5000 });
+	return rows;
+}
+
+/** The runs of ink in each row of #specimen's screenshot that has any. */
+async function inkRuns(page: Page): Promise<[number, number][][]> {
 	const png = (await page.locator('#specimen').screenshot()).toString('base64');
 	return page.evaluate(async (data) => {
 		const img = new Image();
@@ -129,7 +140,7 @@ test.describe('rendering', () => {
 			const thumb = pin.locator('.thumb');
 			await expect(thumb).toBeVisible();
 			// The native input's thumb is there for keys and screen readers, but not drawn.
-			expect(await pin.locator('.slider').evaluate((e) => getComputedStyle(e).opacity)).toBe('0');
+			await expect(pin.locator('.slider')).toHaveCSS('opacity', '0');
 			const t = (await thumb.boundingBox())!;
 			const clip = { x: t.x - 6, y: t.y - 6, width: t.width + 12, height: t.height + 12 };
 			const before = await pixels(page, page.locator('body'), clip);
@@ -141,12 +152,15 @@ test.describe('rendering', () => {
 			await page.locator('#from-pin-year').focus();
 			await page.keyboard.press('Tab');
 			await expect(pin.locator('.slider')).toBeFocused();
-			const after = await pixels(page, page.locator('body'), clip);
-			// The ring: a band around the thumb that changed, and by much.
-			const changed = after.flatMap((row, y) =>
-				row.filter((v, x) => Math.abs(v - before[y]![x]!) > 40)
-			).length;
-			expect(changed).toBeGreaterThan(2 * (t.width + t.height));
+			// The ring: a band around the thumb that changed, and by much. Again until it has: a
+			// busy Firefox can take the screenshot before it paints the focus.
+			await expect(async () => {
+				const after = await pixels(page, page.locator('body'), clip);
+				const changed = after.flatMap((row, y) =>
+					row.filter((v, x) => Math.abs(v - before[y]![x]!) > 40)
+				).length;
+				expect(changed).toBeGreaterThan(2 * (t.width + t.height));
+			}).toPass({ timeout: 5000 });
 		}
 	);
 

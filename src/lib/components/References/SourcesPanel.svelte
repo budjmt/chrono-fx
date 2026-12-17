@@ -6,7 +6,8 @@
 		LINEAGE_SOURCE_TIER,
 		type SourceGroup
 	} from '#lib/data/source-context.js';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
+	import { SvelteSet } from 'svelte/reactivity';
 	import type { History, LineageLink, Reference, Source, Tier } from '#lib/domain/types.js';
 	import {
 		inText,
@@ -294,6 +295,37 @@
 		return works.size;
 	});
 
+	/**
+	 * Only what is near the view is drawn: some 1,200 entries and citations, 10,000 elements in all,
+	 * took about a second to draw at once. The rest are empty items of about their height, which
+	 * keep their ids, so a link to `#source-…` still finds its place and draws it there. (The
+	 * browser's own find sees only what is drawn; the search box above the list sees all.)
+	 */
+	const made = new SvelteSet<string>();
+	let observer: IntersectionObserver | undefined;
+	function near(key: string) {
+		return (node: HTMLElement) => {
+			if (untrack(() => made.has(key))) return;
+			observer ??= new IntersectionObserver(
+				(seen) => {
+					for (const e of seen) {
+						if (!e.isIntersecting) continue;
+						made.add((e.target as HTMLElement).dataset.lazy!);
+						observer?.unobserve(e.target);
+					}
+				},
+				// Two screens ahead, either way, so a scroll seldom meets an empty one.
+				{ rootMargin: '200% 0px' }
+			);
+			node.dataset.lazy = key;
+			observer.observe(node);
+			return () => observer?.unobserve(node);
+		};
+	}
+	/** About the height of what isn't drawn yet, so the list is about its full length. */
+	const lines = (links: number) => `${3.2 + 1.35 * links}rem`;
+	const estimate = (e: Entry) => (e.links ? lines(e.links.length) : '7rem');
+
 	let details: HTMLDetailsElement | undefined = $state();
 
 	/** In-app citations link to `#source-…`: open the panel (and its data) to show the entry. */
@@ -304,20 +336,45 @@
 		// Drawn now, not at the toggle event, so the entry is there to scroll to.
 		open = true;
 		onopen?.();
-		const id = location.hash.slice(1);
+		keepInView(location.hash.slice(1));
+	}
+
+	let stopKeeping: (() => void) | undefined;
+	/**
+	 * Scroll to an entry and keep it there while the list changes height: the historical data
+	 * arriving, and the entries around it drawn in place of their estimates. Until the reader
+	 * scrolls, or two seconds have passed.
+	 */
+	function keepInView(id: string) {
+		stopKeeping?.();
+		if (!details) return;
 		const show = () => document.getElementById(id)?.scrollIntoView({ block: 'center' });
-		requestAnimationFrame(() => requestAnimationFrame(show));
-		setTimeout(show, 400);
+		const resized = new ResizeObserver(show);
+		resized.observe(details);
+		const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+		const stop = () => {
+			resized.disconnect();
+			clearTimeout(timer);
+			for (const type of inputs) removeEventListener(type, stop, true);
+			stopKeeping = undefined;
+		};
+		const timer = setTimeout(stop, 2000);
+		for (const type of inputs) addEventListener(type, stop, { capture: true, passive: true });
+		stopKeeping = stop;
 	}
 	onMount(() => {
 		followHash();
 		window.addEventListener('hashchange', followHash);
-		return () => window.removeEventListener('hashchange', followHash);
+		return () => {
+			window.removeEventListener('hashchange', followHash);
+			stopKeeping?.();
+		};
 	});
 
 	function toggle(e: Event) {
 		open = (e.currentTarget as HTMLDetailsElement).open;
 		if (open) onopen?.();
+		else made.clear();
 	}
 </script>
 
@@ -414,24 +471,35 @@
 					<p class="blurb">{group.blurb}</p>
 					<ul>
 						{#each group.items as e (e.key)}
-							<li id="source-{e.key.replace(/[^a-z0-9]+/gi, '-')}">
-								{#if e.parts}
+							{@const lazy = !e.parts && !e.usages}
+							<li
+								id="source-{e.key.replace(/[^a-z0-9]+/gi, '-')}"
+								{@attach lazy && near(e.key)}
+								style:height={lazy && !made.has(e.key) ? estimate(e) : undefined}
+							>
+								{#if lazy && !made.has(e.key)}<!-- Drawn when near the view. -->
+								{:else if e.parts}
 									<p class="cite publisher">{e.name}</p>
 									<ul class="usages">
 										{#each e.parts as part (part.key)}
-											<li id="source-{part.key.replace(/[^a-z0-9]+/gi, '-')}">
-												<p class="usage">
-													{#each part.ref ? withoutAuthor(part.ref) : [] as run, i (i)}{@render runLink(
-															run
-														)}{/each}
-													{#if part.tier}<TierBadge tier={part.tier} subject={part.name}>
-															{@render sourceWhy(part)}
-														</TierBadge>{/if}
-												</p>
-												{#if part.tierNote}<p class="context part">
-														<CurrencyText text={part.tierNote} />
-													</p>{/if}
-												<p class="context part"><CurrencyText text={part.context} /></p>
+											{@const key = `${e.key} ${part.key}`}
+											<li
+												id="source-{part.key.replace(/[^a-z0-9]+/gi, '-')}"
+												{@attach near(key)}
+												style:height={made.has(key) ? undefined : '4.5rem'}
+											>
+												{#if made.has(key)}<p class="usage">
+														{#each part.ref ? withoutAuthor(part.ref) : [] as run, i (i)}{@render runLink(
+																run
+															)}{/each}
+														{#if part.tier}<TierBadge tier={part.tier} subject={part.name}>
+																{@render sourceWhy(part)}
+															</TierBadge>{/if}
+													</p>
+													{#if part.tierNote}<p class="context part">
+															<CurrencyText text={part.tierNote} />
+														</p>{/if}
+													<p class="context part"><CurrencyText text={part.context} /></p>{/if}
 											</li>
 										{/each}
 									</ul>
@@ -485,18 +553,23 @@
 										</p>
 										<ul class="usages">
 											{#each e.usages as u (u.key)}
-												<li id="source-lineage-{u.key.replace(/[^a-z0-9]+/gi, '-')}">
-													<p class="usage">
-														{@render title(u)}
-														{#each u.also as extra, k (k)}
-															<span class="see-also">
-																see also {#each reference(extra) as run, i (i)}{@render runLink(
-																		run
-																	)}{/each}
-															</span>
-														{/each}
-													</p>
-													{@render changes(u.links)}
+												{@const key = `${e.key} ${u.key}`}
+												<li
+													id="source-lineage-{u.key.replace(/[^a-z0-9]+/gi, '-')}"
+													{@attach near(key)}
+													style:height={made.has(key) ? undefined : lines(u.links.length)}
+												>
+													{#if made.has(key)}<p class="usage">
+															{@render title(u)}
+															{#each u.also as extra, k (k)}
+																<span class="see-also">
+																	see also {#each reference(extra) as run, i (i)}{@render runLink(
+																			run
+																		)}{/each}
+																</span>
+															{/each}
+														</p>
+														{@render changes(u.links)}{/if}
 												</li>
 											{/each}
 										</ul>
