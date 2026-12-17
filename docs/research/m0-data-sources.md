@@ -2024,6 +2024,11 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   OCR, so table rows are quoted cell by cell. Not added (17, listed in the handoff): duplicates, Jordan in 1949
   (it used the Palestine pound) and two rates the IMF itself qualifies (tier C). Report:
   investigations/R-100-currency-events.
+- **The IMF's reports for 1970 and 1971 (2026-12-16, R-100):** downloaded by the user, as the IMF's site refuses
+  scripted downloads; © IMF, kept in `.cache/`. Their notes on par values (1970 pp. 134–135, 1971 pp. 155–156) and
+  the footnotes to the exchange-rate charts (1971 pp. 136–137) give 20 more events, tier A, from the franc's
+  devaluation of August 1969 to the floats of the mark and the guilder from 10 May 1971; three Fed-dated events
+  (the franc and the mark in 1969, Canada in 1970) now cite the IMF.
 - **Returns to gold, 1925–1929 (2026-12-16, R-100):** fourteen stabilisations dated from the notes to the New
   York exchange table of the League's _Statistical Year-Book 1929_ (p. 236, B): Chile, Finland, Belgium, Brazil,
   Siam, Poland, Ecuador, India, Italy, Greece, France, Bolivia, Bulgaria and Czechoslovakia. The notes date Belgium's,

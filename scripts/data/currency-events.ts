@@ -2115,7 +2115,7 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			author: 'International Monetary Fund',
 			date: '1947',
 			title: 'Annual report of the Executive Directors',
-			detail: 'fiscal years 1947–1969 and 1972',
+			detail: 'fiscal years 1947–1972',
 			url: 'https://www.imf.org/external/pubs/ft/ar/archive/'
 		}
 	},

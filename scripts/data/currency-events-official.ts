@@ -3627,8 +3627,13 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 	},
 	{
 		record: 'BMS-CAD-1970',
-		event: { currency: 'CAD', date: '1970-06-01', tier: 'B' },
+		event: { currency: 'CAD', date: '1970-06-01', tier: 'A' },
 		cites: [
+			b(
+				'imf-ar-1971',
+				136,
+				'Effective June 1, 1970 the Canadian authorities have not maintained the exchange rate for their currency within the established margins.'
+			),
 			b(
 				'fed-bms-1941-1970',
 				1032,
@@ -3713,8 +3718,15 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 	},
 	{
 		record: 'BMS-FRF-1969',
-		event: { currency: 'FRF', date: '1969-08-10', tier: 'B', rate: 5.55, against: 'USD' },
+		event: { currency: 'FRF', date: '1969-08-10', tier: 'A', rate: 5.55419, against: 'USD' },
 		cites: [
+			b(
+				'imf-ar-1970',
+				134,
+				'the par value of the franc was',
+				'changed from F 4.93706 = US$1 to F 5.55419',
+				'= US$1, effective August 10, 1969'
+			),
 			b(
 				'fed-bms-1941-1970',
 				1033,
@@ -4430,14 +4442,419 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 			currency: 'DEM',
 			date: '1969-10-26',
 			kind: 'revaluation',
-			tier: 'B',
+			tier: 'A',
 			rate: 3.66,
 			against: 'USD'
 		},
 		cites: [
+			b(
+				'imf-ar-1970',
+				135,
+				'the par value of the deutsche mark was',
+				'changed from DM4.0 = US$1 to DM3.66 =',
+				'US$1, effective October 26, 1969'
+			),
 			b('fed-bms-1941-1970', 1033, 'Effective Oct. 26, the new par value of', '3.66 per U.S.')
 		],
 		replaces: 'DEM 1969-10-24 revaluation'
+	},
+	// From the IMF's reports for 1970 and 1971: the changes of May 1969 to May 1971.
+	{
+		record: 'IMF70-XAF',
+		event: {
+			currency: 'XAF',
+			date: '1969-08-11',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 277.71,
+			against: 'USD',
+			text: 'Devalued with the French franc, from 246.853 to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-ar-1970',
+				134,
+				'a change in the exchange rate of the CFA franc',
+				'from CFAF 246.853 = US$1 to CFAF 277.710',
+				'August 11, 1969'
+			)
+		]
+	},
+	{
+		record: 'IMF70-XOF',
+		event: {
+			currency: 'XOF',
+			date: '1969-08-11',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 277.71,
+			against: 'USD',
+			text: 'Devalued with the French franc, from 246.853 to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-ar-1970',
+				134,
+				'a change in the exchange rate of the CFA franc',
+				'from CFAF 246.853 = US$1 to CFAF 277.710',
+				'August 11, 1969'
+			)
+		]
+	},
+	{
+		record: 'IMF70-MGF',
+		event: {
+			currency: 'MGF',
+			date: '1969-08-11',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 277.71,
+			against: 'USD',
+			text: 'Devalued with the French franc, from 246.853 to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-ar-1970',
+				134,
+				'of the Malagasy Republic for a change',
+				'FMG 246.853 = US$1 to FMG 277.710',
+				'August 11, 1969'
+			)
+		]
+	},
+	{
+		record: 'IMF70-MLF',
+		event: {
+			currency: 'MLF',
+			date: '1969-08-11',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 555.419,
+			against: 'USD',
+			text: 'Devalued with the French franc, from 493.706 to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-ar-1970',
+				134,
+				'of Mali for a change in the exchange',
+				'rate of the Mali franc from MF 493.706 =',
+				'US$1 to MF 555.419',
+				'August 11, 1969'
+			)
+		]
+	},
+	{
+		record: 'IMF70-XPF',
+		event: {
+			currency: 'XPF',
+			date: '1969-08-10',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 100.985,
+			against: 'USD',
+			text: 'Devalued with the French franc, from 89.7647 to the US dollar.'
+		},
+		cites: [b('imf-ar-1970', 134, 'CFP franc', '=0.055 French', '89.7647', '100.985')]
+	},
+	{
+		record: 'IMF70-DEM-float',
+		event: {
+			currency: 'DEM',
+			date: '1969-09-30',
+			kind: 'float',
+			tier: 'A',
+			text: 'The Deutsche Mark left to float, outside its margins, until its revaluation of 26 October.'
+		},
+		cites: [
+			b(
+				'imf-ar-1970',
+				135,
+				'would',
+				'not ensure that rates for exchange transactions',
+				'involving the deutsche mark within their territory',
+				'This situation existed from September 30, 1969',
+				'until October 26, 1969.'
+			)
+		]
+	},
+	{
+		record: 'IMF70-MTL',
+		event: {
+			currency: 'MTL',
+			date: '1969-06-27',
+			kind: 'peg',
+			tier: 'A',
+			rate: 0.416667,
+			against: 'USD',
+			text: 'First par value agreed with the IMF, at the existing rate.'
+		},
+		cites: [
+			b(
+				'imf-ar-1970',
+				135,
+				'An initial par value for the Malta pound at the',
+				'0.416667 = US$1 was established',
+				'effective June 27, 1969. This did',
+				'not involve any change in the existing rate of'
+			)
+		]
+	},
+	{
+		record: 'IMF70-JMD',
+		event: {
+			currency: 'JMD',
+			date: '1969-09-08',
+			kind: 'peg',
+			tier: 'A',
+			rate: 0.833333,
+			against: 'USD',
+			text: 'Par value set for the new Jamaica dollar, at the pound’s rate.'
+		},
+		cites: [
+			b(
+				'imf-ar-1970',
+				135,
+				'the par value of',
+				'the Jamaica dollar was established at J$0.833333',
+				'effective September 8, 1969'
+			)
+		]
+	},
+	{
+		record: 'IMF70-FJD',
+		event: {
+			currency: 'FJD',
+			date: '1969-05-14',
+			kind: 'peg',
+			tier: 'A',
+			rate: 0.870836,
+			against: 'USD',
+			text: 'Par value set for the new Fiji dollar, at the pound’s rate.'
+		},
+		cites: [
+			b(
+				'imf-ar-1970',
+				135,
+				'values for the Fiji dollar, which replaced the Fiji',
+				'pound, at $F 0.870836 =',
+				'May 14, 1969'
+			)
+		]
+	},
+	{
+		record: 'IMF70-BMD',
+		event: {
+			currency: 'BMD',
+			date: '1970-02-06',
+			kind: 'peg',
+			tier: 'A',
+			rate: 1,
+			against: 'USD',
+			text: 'Par value set for the new Bermuda dollar, at par with the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-ar-1970',
+				135,
+				'for the Bermuda dollar, which',
+				'replaced the Bermuda pound, at BER$1 =',
+				'US$1, effective February 6, 1970'
+			)
+		]
+	},
+	{
+		record: 'IMF70-BSD',
+		event: {
+			currency: 'BSD',
+			date: '1970-02-02',
+			kind: 'revaluation',
+			tier: 'A',
+			rate: 1,
+			against: 'USD',
+			text: 'Revalued to par with the US dollar, from 1.02041.'
+		},
+		cites: [
+			b(
+				'imf-ar-1970',
+				135,
+				'the par value of the Bahamian',
+				'was changed from B$ 1.02041 = US$1 to',
+				'effective February 2, 1970'
+			)
+		]
+	},
+	{
+		record: 'IMF71-TRL-1970',
+		event: {
+			currency: 'TRL',
+			date: '1970-08-09',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 15,
+			against: 'USD',
+			text: 'Devalued, from 9 to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-ar-1971',
+				155,
+				'the par value of',
+				'the Turkish lira was changed from LT 9 = US$1',
+				'to LT 15 = US$1, effective August 9, 1970'
+			)
+		]
+	},
+	{
+		record: 'IMF71-ECS-1970',
+		event: {
+			currency: 'ECS',
+			date: '1970-08-17',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 25,
+			against: 'USD',
+			text: 'Devalued, from 18 to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-ar-1971',
+				156,
+				'par value of the sucre from S/ 18 = US$1 to',
+				'S/ 25 = US$1, effective August 17, 1970'
+			)
+		]
+	},
+	{
+		record: 'IMF71-YUD-1971',
+		event: {
+			currency: 'YUD',
+			date: '1971-01-23',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 15,
+			against: 'USD',
+			text: 'Devalued, from 12.5 to the US dollar.'
+		},
+		cites: [
+			b(
+				'imf-ar-1971',
+				156,
+				'dinar',
+				'from Din',
+				'12.5 = US$1 to',
+				'Din 15 = US$1, effective January 23, 1971'
+			)
+		]
+	},
+	{
+		record: 'IMF71-ZRZ',
+		event: {
+			currency: 'ZRZ',
+			date: '1970-09-02',
+			kind: 'peg',
+			tier: 'A',
+			rate: 0.5,
+			against: 'USD',
+			text: 'First par value agreed with the IMF, at the existing rate.'
+		},
+		cites: [
+			b(
+				'imf-ar-1971',
+				156,
+				'the zaire',
+				'at Z 0.50 = US$1, effective September 2, 1970',
+				'Both par values were established',
+				'at the existing rates of exchange.'
+			)
+		]
+	},
+	{
+		record: 'IMF71-TWD',
+		event: {
+			currency: 'TWD',
+			date: '1970-09-04',
+			kind: 'peg',
+			tier: 'A',
+			rate: 40,
+			against: 'USD',
+			text: 'First par value agreed with the IMF, at the existing rate.'
+		},
+		cites: [
+			b(
+				'imf-ar-1971',
+				156,
+				'for the new',
+				'Taiwan dollar at NT$40 = US$1, effective Sep',
+				'tember 4, 1970'
+			)
+		]
+	},
+	{
+		record: 'IMF71-MWK',
+		event: {
+			currency: 'MWK',
+			date: '1971-02-15',
+			kind: 'peg',
+			tier: 'A',
+			rate: 0.833333,
+			against: 'USD',
+			text: 'Par value set for the new kwacha, at the pound’s rate.'
+		},
+		cites: [
+			b(
+				'imf-ar-1971',
+				156,
+				'A par value',
+				'for the Malawi kwacha of MK 0.833333 = US$1',
+				'effective the same date'
+			)
+		]
+	},
+	{
+		record: 'IMF71-CHF-1971',
+		event: {
+			currency: 'CHF',
+			date: '1971-05-10',
+			kind: 'revaluation',
+			tier: 'A',
+			text: 'The Swiss franc revalued, after the exchange markets closed on 5 May.'
+		},
+		cites: [b('imf-ar-1971', 136, 'Revaluation of the Swiss franc, effective May 10, 1971.')]
+	},
+	{
+		record: 'IMF71-DEM-1971',
+		event: {
+			currency: 'DEM',
+			date: '1971-05-10',
+			kind: 'float',
+			tier: 'A',
+			text: 'The Deutsche Mark left to float, outside its margins, until the realignment of December.'
+		},
+		cites: [
+			b(
+				'imf-ar-1971',
+				137,
+				'Effective May 10, 1971 the German and the Netherlands authorities have not maintained the exchange rates for their currencies within the established margins.'
+			)
+		]
+	},
+	{
+		record: 'IMF71-NLG-1971',
+		event: {
+			currency: 'NLG',
+			date: '1971-05-10',
+			kind: 'float',
+			tier: 'A',
+			text: 'The guilder left to float, outside its margins, until the realignment of December.'
+		},
+		cites: [
+			b(
+				'imf-ar-1971',
+				137,
+				'Effective May 10, 1971 the German and the Netherlands authorities have not maintained the exchange rates for their currencies within the established margins.'
+			)
+		]
 	},
 	// The returns to gold of 1925–1929, from the notes to the exchange table of the League's 1929 year-book
 	// (p. 236). Rates only where the note states one; the table's parities are too garbled in the scan to quote.

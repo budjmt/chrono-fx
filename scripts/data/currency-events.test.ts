@@ -40,8 +40,8 @@ describe('currency events (R-100)', () => {
 		// The Deutsche Mark's revaluations by when they took effect (the bpb's dates were the decisions).
 		expect(find('DEM', '1969-10-26')).toMatchObject({
 			rate: 3.66,
-			tier: 'B',
-			source: 'event-fed-bms'
+			tier: 'A',
+			source: 'event-imf'
 		});
 		expect(find('DEM', '1969-10-24')).toBeUndefined();
 		expect(find('DEM', '1971-12-21')).toMatchObject({ rate: 3.2225, tier: 'A' });
@@ -49,6 +49,23 @@ describe('currency events (R-100)', () => {
 		expect(find('PHP', '1962')).toMatchObject({ kind: 'float' });
 		expect(find('PHP', '1962')!.rate).toBeUndefined();
 		expect(find('PHP', '1965-11-08')).toMatchObject({ kind: 'devaluation', rate: 3.9, tier: 'A' });
+	});
+
+	it('takes the changes of 1969–1971 from the IMF’s reports for 1970 and 1971', () => {
+		expect(find('FRF', '1969-08-10')).toMatchObject({
+			rate: 5.55419,
+			tier: 'A',
+			source: 'event-imf'
+		});
+		expect(find('XAF', '1969-08-11')).toMatchObject({ kind: 'devaluation', rate: 277.71 });
+		expect(find('DEM', '1969-09-30')).toMatchObject({ kind: 'float', tier: 'A' });
+		expect(find('DEM', '1971-05-10')).toMatchObject({ kind: 'float', tier: 'A' });
+		expect(find('TRL', '1970-08-09')).toMatchObject({ kind: 'devaluation', rate: 15 });
+		expect(find('CAD', '1970-06-01')).toMatchObject({
+			kind: 'float',
+			tier: 'A',
+			source: 'event-imf'
+		});
 	});
 
 	it('dates the returns to gold of the 1920s from the League’s 1929 year-book', () => {

@@ -1408,9 +1408,12 @@ sterling's, the franc's and the Deutsche Mark's.
   2 C, not the 221 A and 43 B the handoff's summary gives. Dates are when a change took effect, where the source
   says (the user's decision, 2026-12-16), so the Deutsche Mark's 1969 revaluation is 26 October. Status back to
   `open` for what remains:
-  - The IMF's annual reports for 1970 and 1971 (too large for the fetch tool: download by hand): the par-value
-    changes between May 1969 and April 1971, among them the franc's of August 1969 (dated here from the Fed) and
-    the Deutsche Mark's float of May 1971.
+  - The IMF's annual reports for 1970 and 1971, downloaded by the user (2026-12-16), added 20 events: the CFA,
+    Malagasy, Malian and CFP francs with the franc in August 1969, the mark's float of 30 September 1969 and those
+    of the mark and the guilder from 10 May 1971, the Swiss franc's revaluation of that day, Turkey 1970, Ecuador
+    1970, Yugoslavia 1971, and new par values for Malta, Jamaica, Fiji, Bermuda, the Bahamas, Zaire, Taiwan and
+    Malawi. The franc's and the mark's 1969 changes and Canada's 1970 float now cite the IMF (A). Austria's
+    revaluation of May 1971 is mentioned there without its date or rate.
   - The returns to gold between the wars: fourteen of 1925–1929 are dated from the League's 1929 year-book
     (p. 236), without most of their rates, whose cells the scan garbles; sterling's, the Australian pound's and
     the South African pound's of 1925 from Wikipedia, by year. The Reichsmark's of 1924, the rates, and official

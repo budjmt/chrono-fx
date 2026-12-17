@@ -1859,6 +1859,20 @@ export const BOOKS = {
 		file: '.cache/sources/ar1969.pdf',
 		offset: 17
 	},
+	'imf-ar-1970': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1970',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1970.pdf',
+		file: '.cache/sources/ar1970.pdf',
+		offset: 17
+	},
+	'imf-ar-1971': {
+		citation:
+			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1971',
+		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1971.pdf',
+		file: '.cache/sources/ar1971.pdf',
+		offset: 17
+	},
 	'imf-ar-1972': {
 		citation:
 			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1972',
