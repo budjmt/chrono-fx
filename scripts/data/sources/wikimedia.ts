@@ -19,9 +19,11 @@ const GAP_MS = 1500;
 let last = 0;
 async function politeFetch(url: string, accept?: string): Promise<Buffer> {
 	for (let attempt = 0; ; attempt++) {
-		const wait = last + GAP_MS - Date.now();
+		// Each request takes the next free slot, so ones made concurrently still keep the gap.
+		const slot = Math.max(Date.now(), last + GAP_MS);
+		last = slot;
+		const wait = slot - Date.now();
 		if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-		last = Date.now();
 		const res = await fetch(url, {
 			headers: { 'user-agent': USER_AGENT, ...(accept ? { accept } : {}) },
 			signal: AbortSignal.timeout(120_000)

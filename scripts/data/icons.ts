@@ -17,7 +17,9 @@
  * loads one small file instead of one request per flag, and each records its dominant colour to
  * show meanwhile.
  */
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
+import { availableParallelism } from 'node:os';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -64,6 +66,31 @@ export const PICTURES_DIR = resolve(root, 'static/pictures');
 const PICTURE_SIZE = 2000;
 /** Longest side of a copy of a picture used without a free license (D15). */
 const RESTRICTED_SIZE = 500;
+
+/** `fn` over `items`, at most `limit` at a time, results in the order of `items`. */
+async function mapLimit<T, R>(
+	items: readonly T[],
+	fn: (item: T) => Promise<R>,
+	limit = availableParallelism()
+): Promise<R[]> {
+	const out = new Array<R>(items.length);
+	let next = 0;
+	const worker = async () => {
+		while (next < items.length) {
+			const i = next++;
+			out[i] = await fn(items[i]!);
+		}
+	};
+	await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+	return out;
+}
+
+/**
+ * Encoded copies of outside pictures, by a hash of what makes them: the source's bytes, the
+ * settings and sharp's version. Encoding them takes most of a build; their sources rarely change.
+ * Not under .cache/catalog, whose time of last change dates the sources (catalogRetrievalDate).
+ */
+const COPY_CACHE = resolve(root, '.cache/outside-copy');
 
 /** A picture used without a free license (D15): the icon only where no free one is, stored small. */
 export const isRestricted = (file: string) => OUTSIDE_FILES[file]?.use !== undefined;
@@ -649,7 +676,7 @@ async function draw(p: Plan): Promise<Buffer> {
 }
 
 /** The most common opaque colour of a cell, for the loading placeholder. */
-async function dominant(raw: Buffer): Promise<string> {
+function dominant(raw: Buffer): string {
 	const [W, H] = CELL;
 	let r = 0,
 		g = 0,
@@ -759,14 +786,17 @@ export async function buildIcons(
 	const [W, H] = CELL;
 	const cells = new Map<string, { index: number; raw: Buffer; color: string }>();
 	const icons = new Map<string, CurrencyIcon>();
-	for (const [id, p] of [...primaries].sort(([a], [b]) => a.localeCompare(b))) {
-		const key = pictureKey(p);
-		let cell = cells.get(key);
-		if (!cell) {
-			const raw = await render(p);
-			cell = { index: cells.size, raw, color: await dominant(raw) };
-			cells.set(key, cell);
-		}
+	const ordered = [...primaries].sort(([a], [b]) => a.localeCompare(b));
+	// Each distinct picture once, numbered in the order of the currencies that show it.
+	const firsts = new Map<string, Plan>();
+	for (const [, p] of ordered) if (!firsts.has(pictureKey(p))) firsts.set(pictureKey(p), p);
+	const rendered = await mapLimit([...firsts.values()], render);
+	[...firsts.keys()].forEach((key, index) => {
+		const raw = rendered[index]!;
+		cells.set(key, { index, raw, color: dominant(raw) });
+	});
+	for (const [id, p] of ordered) {
+		const cell = cells.get(pictureKey(p))!;
 		const { credit, flag } = image(p);
 		icons.set(id, {
 			kind: p.kind,
@@ -815,22 +845,39 @@ export async function buildIcons(
 
 	// The gallery's copies of pictures from outside Commons; any no longer used are removed.
 	mkdirSync(PICTURES_DIR, { recursive: true });
+	mkdirSync(COPY_CACHE, { recursive: true });
 	const kept = new Set<string>();
-	for (const c of credits) {
+	const copies = credits.flatMap((c) => {
 		const outside = OUTSIDE_FILES[c.file];
-		if (!c.local || !outside) continue;
-		kept.add(c.local);
+		return c.local && outside ? [{ local: c.local, outside }] : [];
+	});
+	await mapLimit(copies, async ({ local, outside }) => {
+		kept.add(local);
 		const size = outside.use ? RESTRICTED_SIZE : PICTURE_SIZE;
-		const resized = await sharp(await outsideBytes(outside))
-			.resize(size, size, { fit: 'inside', withoutEnlargement: true })
-			.png()
-			.toBuffer();
-		const copy = await sharp(outside.use?.specimen ? await overprintSpecimen(resized) : resized)
-			.webp({ quality: 82, effort: 6 })
-			.toBuffer();
-		const path = resolve(PICTURES_DIR, c.local);
+		const source = await outsideBytes(outside);
+		const settings = { size, specimen: !!outside.use?.specimen, quality: 82, effort: 6 };
+		const key = createHash('sha256')
+			.update(
+				JSON.stringify({ ...settings, sharp: sharp.versions, overprint: `${overprintSpecimen}` })
+			)
+			.update(source)
+			.digest('hex');
+		const cached = resolve(COPY_CACHE, `${key}.webp`);
+		let copy: Buffer;
+		if (existsSync(cached)) copy = readFileSync(cached);
+		else {
+			const resized = await sharp(source)
+				.resize(size, size, { fit: 'inside', withoutEnlargement: true })
+				.png()
+				.toBuffer();
+			copy = await sharp(settings.specimen ? await overprintSpecimen(resized) : resized)
+				.webp({ quality: settings.quality, effort: settings.effort })
+				.toBuffer();
+			writeFileSync(cached, copy);
+		}
+		const path = resolve(PICTURES_DIR, local);
 		if (!(existsSync(path) && readFileSync(path).equals(copy))) writeFileSync(path, copy);
-	}
+	});
 	for (const f of readdirSync(PICTURES_DIR))
 		if (f.endsWith('.webp') && !kept.has(f)) rmSync(resolve(PICTURES_DIR, f));
 	console.log(
