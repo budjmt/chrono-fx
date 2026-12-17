@@ -544,10 +544,15 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 	];
 	for (const scheme of ['light', 'dark'] as const) {
 		for (const [name, open] of screens) {
-			test(`passes axe WCAG 2.2 AA: ${name} (${scheme})`, { tag: '@mobile' }, async ({ page }) => {
-				await page.emulateMedia({ colorScheme: scheme });
-				await open(page);
-			});
+			test(
+				`passes axe WCAG 2.2 AA: ${name} (${scheme})`,
+				// @a11y: a CI job of its own (.github/workflows/ci.yml).
+				{ tag: ['@mobile', '@a11y'] },
+				async ({ page }) => {
+					await page.emulateMedia({ colorScheme: scheme });
+					await open(page);
+				}
+			);
 		}
 	}
 });
@@ -571,7 +576,8 @@ test('a currency still in use lists the ones that split off from it in its detai
 
 test(
 	'the grid has cards only near the view, and none of them missing in it',
-	{ tag: '@mobile' },
+	// @grid: a CI job of its own (.github/workflows/ci.yml).
+	{ tag: ['@mobile', '@grid'] },
 	async ({ page }) => {
 		test.slow(); // A scroll through some 370 cards, a screen at a time.
 		await ready(page);

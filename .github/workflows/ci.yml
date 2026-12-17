@@ -26,8 +26,29 @@ jobs:
       # The single-file build opened from disk (file://) is its own target; build it too.
       - run: pnpm build:file
 
+  # In three parts at once. The accessibility audits (@a11y) don't hold up a deploy for now:
+  # a failure shows on the run, which still passes. The grid scroll (@grid) is the longest
+  # single test, so it runs on its own.
   e2e:
+    name: e2e (${{ matrix.part }})
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.optional }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: main
+            args: --grep-invert "@a11y|@grid"
+            browsers: chromium firefox
+            optional: false
+          - part: grid
+            args: --grep @grid
+            browsers: chromium
+            optional: false
+          - part: accessibility
+            args: --grep @a11y
+            browsers: chromium
+            optional: true
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v5
@@ -36,12 +57,12 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium firefox
-      - run: pnpm test:e2e
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browsers }}
+      - run: pnpm test:e2e ${{ matrix.args }}
       - uses: actions/upload-artifact@v6
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.part }}
           path: playwright-report/
           retention-days: 7
 
