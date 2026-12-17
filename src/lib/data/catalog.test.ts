@@ -402,10 +402,14 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-EER': 'kr.',
 			'X-XCD': '$',
 			'X-GYB': '$',
-			'X-UYN': '$'
+			'X-UYN': '$',
+			'X-PLB': 'zł',
+			'X-SVP': 'đ'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
+		// The piastre's đ follows the amount, unspaced, as Saigon's papers print it.
+		expect(index.get('X-SVP')?.notation).toMatchObject({ position: 'after', space: false });
 		// No document of their years found yet (R-057).
 		for (const id of ['X-HTA', 'TMM']) expect(index.get(id)?.symbol, id).toBeUndefined();
 	});

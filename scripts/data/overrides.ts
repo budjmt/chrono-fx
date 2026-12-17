@@ -8469,6 +8469,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'was inserted just after the thousands digit'
 		])
 	},
+	// Written after the amount, with no space: “Giá 600,000đ”.
+	'X-SVP': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'Chính Luận (Saigon), no. 2407, 15 March 1972, classified advertisements (Rao vặt)',
+			'https://archive.org/details/ChinhLuan_2407_15MAR1972/page/n3',
+			'Giá 600,000đ'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9236,6 +9246,22 @@ export const CITED_SYMBOLS: Record<
 			'una disminución en el total del comercio exterior, importación y exportación reunidas, de $ 7:101.480'
 		),
 		note: 'One stroke or two: the yearbook for 1886 (p. XLV, archive.org anuarioestadsti13estagoog) prints the $ with two strokes, like the cifrão, but the Diario Oficial of 1916, 1936 and 1956 has one, so the plain $ stands.'
+	},
+	'X-PLB': {
+		symbol: 'zł',
+		cite: read(
+			'Gazeta Urzędowa Zarządu Miejskiego w Krakowie, 1948, no. 1, p. 2',
+			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS002329_1948/page/n13',
+			'w poz. d/2 »Konserwacja instalacyj« z kwoty zł 150.000 o kwotę zł 70.000 do kwoty zł 80.000'
+		)
+	},
+	'X-SVP': {
+		symbol: 'đ',
+		cite: read(
+			'Chính Luận (Saigon), no. 2407, 15 March 1972, classified advertisements (Rao vặt)',
+			'https://archive.org/details/ChinhLuan_2407_15MAR1972/page/n3',
+			'Giá 600,000đ'
+		)
 	},
 	'X-LTS': {
 		symbol: 'Lt',
