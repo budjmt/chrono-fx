@@ -1344,12 +1344,10 @@ both 1910 and 1913. Until one is, imperial roubles of before 1911 can't be carri
 P3 · Suited to: Codex, then Deep Research for disputed dates · Origin: the lineage timeline (2026-12-16)
 
 The lineage timeline marks changes in a currency's value that made no new currency on its line
-(`scripts/data/currency-events.ts`, `History.events`). It starts with 35 well-known events, each quoted from its
-Wikipedia article (tier B): sterling in 1949 and 1967, the yen's peg (1949), revaluation (1971) and float (1973),
-the rupee in 1966 and 1991, the end of the dollar's convertibility into gold (1971), the Hong Kong dollar's peg
-(1983), the baht's peg and float (1984, 1997), the CFA francs' devaluation (1994), the renminbi's peg and
-revaluation (1997, 2005), the Swiss franc's floor (2011–2015), and the Turkish lira, Italian lira, Canadian
-dollar, peseta, won, Argentine peso and ringgit's pegs, devaluations and floats. The exchange-rate series can't supply these:
+(`scripts/data/currency-events.ts`, `History.events`). It holds 67 well-known events in 35 currencies, each
+quoted from its Wikipedia article (tier B): sterling's from leaving gold in 1931 to Black Wednesday in 1992, the
+Bretton Woods devaluations of 1949 and 1967 and their followers, the end of the dollar's convertibility into gold
+(1971), the floats of the 1970s and 1980s, and the crises of 1997–2002. The exchange-rate series can't supply these:
 they are yearly averages, so a devaluation shows as an in-between year, and detecting steps in them missed
 sterling's, the franc's and the Deutsche Mark's.
 

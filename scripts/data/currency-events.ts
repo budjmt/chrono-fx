@@ -515,6 +515,447 @@ const EVENTS = [
 			'Malaysian ringgit',
 			"On 21 July 2005, Central Bank of Malaysia announced the end of the peg to the US dollar immediately after China's announcement of the end of the renminbi peg to the dollar."
 		)
+	),
+	event(
+		{
+			currency: 'GBP',
+			date: '1931-09-21',
+			kind: 'float',
+			text: 'Sterling left the gold standard, in the Great Depression, and lost some 25% at first.',
+			tier: 'B'
+		},
+		wiki(
+			'Pound sterling',
+			'On 21 September 1931, this was abandoned during the Great Depression, and sterling suffered an initial devaluation of some 25%.'
+		)
+	),
+	event(
+		{
+			currency: 'BEF',
+			date: '1935',
+			kind: 'devaluation',
+			text: 'The Belgian franc devalued by 28%.',
+			tier: 'B'
+		},
+		wiki(
+			'Belgian franc',
+			'In 1935, the Belgian franc was devalued by 28% to 150.632 mg fine gold per Belga'
+		)
+	),
+	event(
+		{
+			currency: 'GBP',
+			date: '1940',
+			kind: 'peg',
+			rate: 0.24813895781637715,
+			against: 'USD',
+			text: 'Sterling pegged to the US dollar, by agreement with the United States.',
+			tier: 'B'
+		},
+		wiki(
+			'Pound sterling',
+			'In 1940, an agreement with the US pegged sterling to the US dollar at a rate of £1 = US$4.03.'
+		)
+	),
+	event(
+		{
+			currency: 'NLG',
+			date: '1949',
+			kind: 'devaluation',
+			rate: 3.8,
+			against: 'USD',
+			text: 'The guilder devalued, roughly as sterling did.',
+			tier: 'B'
+		},
+		wiki(
+			'Dutch guilder',
+			'In 1949, the peg was changed to 3.8 guilders = 1 dollar, approximately matching the devaluation of the British pound.'
+		)
+	),
+	event(
+		{
+			currency: 'BEF',
+			date: '1949',
+			kind: 'devaluation',
+			rate: 50,
+			against: 'USD',
+			text: 'The Belgian franc devalued after sterling, in September.',
+			tier: 'B'
+		},
+		wiki(
+			'Belgian franc',
+			'This was changed to 43.8275 in 1946 and then to 50 following the devaluation of sterling in September 1949.'
+		)
+	),
+	event(
+		{
+			currency: 'NLG',
+			date: '1961',
+			kind: 'revaluation',
+			rate: 3.62,
+			against: 'USD',
+			text: 'The guilder revalued, roughly as the Deutsche Mark did.',
+			tier: 'B'
+		},
+		wiki(
+			'Dutch guilder',
+			'In 1961, the guilder was revalued to 3.62 guilders = 1 dollar, a change approximately in line with that of the German mark.'
+		)
+	),
+	event(
+		{
+			currency: 'PHP',
+			date: '1962',
+			kind: 'devaluation',
+			rate: 3.9,
+			against: 'USD',
+			text: 'The peso devalued, ending its peg of 2 to the US dollar, held since 1946.',
+			tier: 'B'
+		},
+		wiki(
+			'Philippine peso',
+			'dollar from 1946 to 1962, devalued to ₱3.90 in 1962, and devalued again to ₱6.43 in 1970.'
+		)
+	),
+	event(
+		{
+			currency: 'FIM',
+			date: '1967',
+			kind: 'devaluation',
+			rate: 4.2,
+			against: 'USD',
+			text: 'The markka devalued.',
+			tier: 'B'
+		},
+		wiki(
+			'Finnish markka',
+			'The value of the markka was pegged to the dollar at 320 mk = US$1, which became New 3.20 mk = US$1 in 1963 and devalued to 4.20 mk = US$1 in 1967.'
+		)
+	),
+	event(
+		{
+			currency: 'NZD',
+			date: '1967-11-21',
+			kind: 'devaluation',
+			rate: 0.8928571428571428,
+			against: 'USD',
+			text: 'The New Zealand dollar devalued further than sterling, to match the Australian dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'New Zealand dollar',
+			'On 21 November 1967 sterling was devalued from UK£1 = US$2.80 to US$2.40 (see Bretton Woods system), but the New Zealand dollar was devalued even more from NZ$1 = US$1.40 to US$1.12, to match the value of the Australian dollar.'
+		)
+	),
+	event(
+		{
+			currency: 'PHP',
+			date: '1970',
+			kind: 'devaluation',
+			rate: 6.43,
+			against: 'USD',
+			text: 'The peso devalued again, and from then on was managed, without a fixed parity.',
+			tier: 'B'
+		},
+		wiki('Philippine peso', [
+			'devalued again to ₱6.43 in 1970.',
+			'The CBP\'s final era from 1970 until the BSP\'s reestablishment in 1993 involved a "managed float system" with no more fixed parity commitments versus the dollar.'
+		])
+	),
+	event(
+		{
+			currency: 'NZD',
+			date: '1971-12-23',
+			kind: 'peg',
+			rate: 0.8366800535475234,
+			against: 'USD',
+			text: 'The New Zealand dollar pegged anew, keeping its gold value as the US dollar was devalued.',
+			tier: 'B'
+		},
+		wiki(
+			'New Zealand dollar',
+			'In 1971, the US devalued its dollar relative to gold, leading New Zealand on 23 December 1971 to peg its dollar at US$1.1952, keeping the same gold value.'
+		)
+	),
+	event(
+		{
+			currency: 'PKR',
+			date: '1972-05-11',
+			kind: 'devaluation',
+			rate: 11,
+			against: 'USD',
+			text: 'The rupee devalued, ending the fixed rate kept since 1955.',
+			tier: 'B'
+		},
+		wiki(
+			'Pakistani rupee',
+			'This fixed exchange rate was maintained until 11 May 1972, in which the rupee was devalued to Rs.11/- per dollar.'
+		)
+	),
+	event(
+		{
+			currency: 'KWD',
+			date: '1975-03-18',
+			kind: 'peg',
+			text: 'The dinar pegged to a weighted basket of currencies, until 2003.',
+			tier: 'B'
+		},
+		wiki(
+			'Kuwaiti dinar',
+			'From 18 March 1975 to 4 January 2003, the dinar was pegged to a weighted currency basket.'
+		)
+	),
+	event(
+		{
+			currency: 'IEP',
+			date: '1979-03-30',
+			kind: 'float',
+			text: 'The Irish pound’s one-for-one link with sterling broken, under the European Exchange Rate Mechanism.',
+			tier: 'B'
+		},
+		wiki(
+			'Irish pound',
+			'The European Exchange Rate Mechanism finally broke the one-for-one link that existed between the Irish pound and the pound sterling; by 30 March 1979 an exchange rate was introduced.'
+		)
+	),
+	event(
+		{
+			currency: 'CLP',
+			date: '1979',
+			kind: 'peg',
+			text: 'The peso pegged to the US dollar, in June, until 1982.',
+			tier: 'B'
+		},
+		wiki(
+			'Chilean peso',
+			'From June 1979 to 1982 the peso was pegged to the United States dollar at a fixed exchange rate.'
+		)
+	),
+	event(
+		{
+			currency: 'PKR',
+			date: '1982',
+			kind: 'float',
+			text: 'The rupee’s peg to sterling replaced by a managed float.',
+			tier: 'B'
+		},
+		wiki(
+			'Pakistani rupee',
+			'The rupee was pegged to the Pound Sterling until 1982 when the government of General Zia-ul-Haq changed to a managed float.'
+		)
+	),
+	event(
+		{
+			currency: 'CLP',
+			date: '1982',
+			kind: 'devaluation',
+			text: 'The peso devalued in June, in that year’s economic crisis.',
+			tier: 'B'
+		},
+		wiki(
+			'Chilean peso',
+			"In June 1982, during that year's economic crisis, the peso was devalued and different exchange rate regimes were used."
+		)
+	),
+	event(
+		{
+			currency: 'BEF',
+			date: '1982',
+			kind: 'devaluation',
+			text: 'The Belgian franc devalued again.',
+			tier: 'B'
+		},
+		wiki('Belgian franc', 'The Belgian franc was devalued again in 1982.')
+	),
+	event(
+		{
+			currency: 'IDR',
+			date: '1983-03-30',
+			kind: 'devaluation',
+			rate: 970,
+			against: 'USD',
+			text: 'The rupiah devalued, as oil revenue fell.',
+			tier: 'B'
+		},
+		wiki(
+			'Indonesian rupiah',
+			'Falling oil revenue and pressure on the balance of payments led to another devaluation on 30 March 1983, from about Rp703 to Rp970 per dollar.'
+		)
+	),
+	event(
+		{
+			currency: 'NZD',
+			date: '1985-03-04',
+			kind: 'float',
+			text: 'The New Zealand dollar floats.',
+			tier: 'B'
+		},
+		wiki(
+			'New Zealand dollar',
+			'On 4 March 1985, the NZ$ was floated at the initial rate of US$0.4444.'
+		)
+	),
+	event(
+		{
+			currency: 'IDR',
+			date: '1986-09-12',
+			kind: 'devaluation',
+			rate: 1660,
+			against: 'USD',
+			text: 'The rupiah devalued, after the collapse in oil prices, to about 1,660 to the US dollar; then a managed float.',
+			tier: 'B'
+		},
+		wiki('Indonesian rupiah', [
+			'The collapse in oil prices prompted a further devaluation on 12 September 1986, from Rp1,134 to about Rp1,660 per dollar',
+			'After the 1986 devaluation, Bank Indonesia allowed the rupiah to depreciate gradually under a managed float rather than maintaining another fixed parity.'
+		])
+	),
+	event(
+		{
+			currency: 'GBP',
+			date: '1990-10-08',
+			kind: 'peg',
+			rate: 0.3389830508474576,
+			against: 'DEM',
+			text: 'Sterling joined the European Exchange Rate Mechanism.',
+			tier: 'B'
+		},
+		wiki(
+			'Pound sterling',
+			'On 8 October 1990 the Conservative government (Third Thatcher ministry) decided to join the European Exchange Rate Mechanism (ERM), with £1 set at DM 2.95.'
+		)
+	),
+	event(
+		{
+			currency: 'GBP',
+			date: '1992-09-16',
+			kind: 'float',
+			text: 'Black Wednesday: sterling forced out of the European Exchange Rate Mechanism.',
+			tier: 'B'
+		},
+		wiki(
+			'Black Wednesday',
+			'Black Wednesday, or the 1992 sterling crisis, was a financial crisis that occurred on 16 September 1992 when the UK Government was forced to withdraw pound sterling (GBP) from the (first) European Exchange Rate Mechanism (ERM I)'
+		)
+	),
+	event(
+		{
+			currency: 'IDR',
+			date: '1997-08-14',
+			kind: 'float',
+			text: 'The rupiah floats, in the Asian financial crisis.',
+			tier: 'B'
+		},
+		wiki(
+			'Indonesian rupiah',
+			'declining foreign-exchange reserves led it to abandon the band and allow the rupiah to float on 14 August.'
+		)
+	),
+	event(
+		{
+			currency: 'RUB',
+			date: '1998-08-17',
+			kind: 'devaluation',
+			text: 'The rouble devalued, with a default on domestic debt.',
+			tier: 'B'
+		},
+		wiki(
+			'Russian financial crisis (1998)',
+			'On 17 August 1998, the Russian government devalued the ruble, defaulted on domestic debt, and declared a moratorium on repayment of foreign debt.'
+		)
+	),
+	event(
+		{
+			currency: 'BRL',
+			date: '1999',
+			kind: 'float',
+			text: 'The real floats, in January, after the Russian default.',
+			tier: 'B'
+		},
+		wiki(
+			'Brazilian real',
+			'In January 1999 the deterioration of the international markets, disrupted by the Russian default, forced the Central Bank, under its new president Arminio Fraga, to float the exchange rate.'
+		)
+	),
+	event(
+		{
+			currency: 'CLP',
+			date: '1999',
+			kind: 'float',
+			text: 'The peso floats freely, from September, for the first time.',
+			tier: 'B'
+		},
+		wiki(
+			'Chilean peso',
+			'Starting in September 1999, the Chilean peso was allowed to float freely against the United States dollar for the first time.'
+		)
+	),
+	event(
+		{
+			currency: 'KWD',
+			date: '2007-06-16',
+			kind: 'peg',
+			text: 'The dinar pegged to a basket of currencies again.',
+			tier: 'B'
+		},
+		wiki(
+			'Kuwaiti dinar',
+			'From 16 June 2007, the Kuwaiti dinar was re-pegged to a basket of currencies'
+		)
+	),
+	event(
+		{
+			currency: 'KZT',
+			date: '2014-02-11',
+			kind: 'devaluation',
+			text: 'The tenge devalued by 19% against the US dollar, as the rouble weakened.',
+			tier: 'B'
+		},
+		wiki(
+			'Kazakhstani tenge',
+			'On 11 February 2014, the Kazakh National Bank chose to devalue the tenge by 19% against the U.S. dollar in response to a weakening of the Russian ruble.'
+		)
+	),
+	event(
+		{
+			currency: 'KZT',
+			date: '2015-08-20',
+			kind: 'float',
+			text: 'The tenge floats freely: its band ended.',
+			tier: 'B'
+		},
+		wiki(
+			'Kazakhstani tenge',
+			'On 20 August 2015, the Kazakhstan National Bank did away with the currency band with respect to conversion rate of tenge.'
+		)
+	),
+	event(
+		{
+			currency: 'NGN',
+			date: '2016-06-20',
+			kind: 'float',
+			text: 'The naira floats, after more than a year pegged at 197 to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Nigerian naira',
+			'From 20 June 2016, the naira was allowed to float, after being pegged at ₦197 to US$1 for more than a year (since March 2015).'
+		)
+	),
+	event(
+		{
+			currency: 'NGN',
+			date: '2023-06-14',
+			kind: 'float',
+			rate: 600,
+			against: 'USD',
+			text: 'The naira fell 23% in a day, as the central bank gave up its peg.',
+			tier: 'B'
+		},
+		wiki(
+			'Nigerian naira',
+			'On 14 June 2023, the naira fell 23% in a day, to a rate of ₦600 to US$1, as the central bank abandoned its currency peg (that started in 2017) and allowed the naira to trade freely.'
+		)
 	)
 ];
 

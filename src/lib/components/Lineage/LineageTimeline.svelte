@@ -323,7 +323,8 @@
 			labels.some(
 				(b) =>
 					Math.abs(b.y - at) < label && lineX + half > b.left && lineX - half < b.left + b.width
-			);
+			) ||
+			marks.some((m) => Math.abs(m.x - lineX) < 0.4 * rem + half && Math.abs(m.y - at) < half + 3);
 		let at = start;
 		while (Math.abs(at - limit) > reach && blocked(at)) at += step;
 		return at;
@@ -488,6 +489,23 @@
 			else if (at > hi && yearOnly && timeline.rows[s.end.row]!.event.year === year)
 				at = hi - 0.7 * rem;
 			if (at < lo || at > hi) return [];
+			// Off any point it would cover, its own line's or a neighbour's: down its line, or up.
+			const lineX = x(s.lane);
+			const covers = (a: number) =>
+				allPoints.some(
+					(q) => Math.abs(q.x - lineX) < 0.4 * rem + dot / 2 && Math.abs(q.y - a) < dot / 2 + 4
+				);
+			if (covers(at)) {
+				const step = 0.25 * rem;
+				let down = at;
+				let up = at;
+				while (covers(down) && down < hi) down += step;
+				while (covers(up) && up > lo) up -= step;
+				at =
+					!covers(down) && down <= hi && (down - at <= at - up || covers(up) || up < lo)
+						? down
+						: up;
+			}
 			const text = `${code(e.currency)} ${KIND[e.kind]}, ${dateOf(e.date)}`;
 			return [{ e, x: x(s.lane), y: at, text }];
 		})
