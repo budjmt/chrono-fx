@@ -1049,6 +1049,21 @@ describe('golden: data backlog (2026-11-30)', () => {
 			ratio: 40,
 			informational: true
 		});
+		// The Serbian dinar at the occupation's 20 to the Reichsmark (Lemkin 1944, p. 592); at par with
+		// the dinar it replaced and 20 to the dinar of 1944, both shown only.
+		near(amount(run(100, 'X-RSO', 1942, 'X-DER', 1942, 'cti')), 5, 1e-6);
+		expect(run(100, 'X-RSO', 1941, 'USD', 1941, 'cti')).toMatchObject({ tier: 'C' });
+		for (const [from, to, ratio] of [
+			['X-YUA', 'X-RSO', 1],
+			['X-RSO', 'X-YUF', 20],
+			['X-YUA', 'ITL', 100 / 30],
+			['X-YUA', 'X-HUP', 10],
+			['X-YUA', 'X-DER', 20]
+		] as const)
+			expect(history.lineage.find((l) => l.from === from && l.to === to)).toMatchObject({
+				ratio,
+				informational: true
+			});
 		// Burma's rupee has no rate while the Japanese rupee circulated.
 		expect(at(history.fx['X-MMR']!, 1943) ?? null).toBeNull();
 		expect(at(history.fx['X-MMR']!, 1941)).toBeGreaterThan(3);

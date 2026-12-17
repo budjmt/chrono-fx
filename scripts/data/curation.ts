@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { worstTier } from '../../src/lib/domain/reliability.js';
-import { book, BOOKS, citeText, doc, factbook, read, wiki, type Citation } from './cite.js';
+import { book, BOOKS, citeText, doc, factbook, lemkin, read, wiki, type Citation } from './cite.js';
 import { AMSTERDAM_AGIO, MCCUSKER_AGIO_CITE } from './sources/mccusker.js';
 import type { CurrencyId, EconomyId, Tier } from '../../src/lib/domain/types.js';
 
@@ -394,6 +394,12 @@ export const FX_EXCLUDE: {
 		years: [1926, 1926],
 		source: 'clio-fx',
 		why: 'Clio Infra’s figure (5.69) is in pengő, which began in 1927.'
+	},
+	{
+		id: 'X-RSO',
+		years: [1941, 1941],
+		source: 'clio-fx',
+		why: 'Clio Infra’s 44.64 for Serbia in 1941 is the Yugoslav dinar’s rate before the invasion (44.56 in the Federal Reserve’s figures). The Serbian dinar began in May 1941, at the occupation’s 20 to the Reichsmark (FX_PEGS).'
 	},
 	{
 		id: 'X-RUE',
@@ -790,11 +796,21 @@ export const FX_PEGS: {
 		ratio: 20,
 		years: [1941, 1944],
 		tier: 'C',
-		note: 'The official rate, 20 kunas to the Reichsmark. A second, “state-stimulated” rate fell from 25 kunas at the end of 1941 to 37.50 (1942), 40 (1943), 80 (1944) and 120 on 6 May 1945.',
+		note: `The official rate, 20 kunas to the Reichsmark, as Lemkin (1944) also gives it. A second, “state-stimulated” rate fell from 25 kunas at the end of 1941 to 37.50 (1942), 40 (1943), 80 (1944) and 120 on 6 May 1945. ${citeText(lemkin(52, '1 Reichsmark = 20.0 Croatian kuna'))}`,
 		cite: wiki(
 			'Independent State of Croatia kuna',
 			'fixed to the Reichsmark with dual exchange rates, one fixed at 20 kuna = 1 RM'
 		)
+	},
+	// R-095: the Serbian dinar at the occupation's rate (the user's choice, 2026-12-16).
+	{
+		id: 'X-RSO',
+		to: 'X-DER',
+		ratio: 20,
+		years: [1941, 1944],
+		tier: 'C',
+		note: `The occupation’s rate, 20 dinars to the Reichsmark, fixed by the German army’s proclamation to occupied Yugoslavia in April 1941 for the Yugoslav dinar, which the Serbian dinar replaced at par; Lemkin’s table of the occupation rates gives the same. (Wikipedia’s 250 dinars to the Reichsmark has no source.) ${citeText(lemkin(52, '1 Reichsmark = 20.0 Yugoslav dinars'))}`,
+		cite: lemkin(592, 'The rate of exchange is 100 dinars to 5 Reichsmarks.')
 	},
 	// R-095: the two korunas that followed Czechoslovakia's, at their official rates.
 	{

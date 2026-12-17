@@ -16,7 +16,17 @@
  * Verification notes: docs/research/m0-data-sources.md §"Lineage and redenominations".
  */
 import type { Currency, LineageLink, Reference, Source } from '../../src/lib/domain/types.js';
-import { book, BOOKS, doc, DOCS, wiki, type BookId, type Citation } from './cite.js';
+import {
+	book,
+	BOOKS,
+	doc,
+	DOCS,
+	lemkin,
+	LEMKIN_1944,
+	wiki,
+	type BookId,
+	type Citation
+} from './cite.js';
 import { OLDER, OLDER_CURRENCIES } from './older-currencies.js';
 
 /** The quotes behind the older money's links (in their notes), for the citation check. */
@@ -178,6 +188,11 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'Serbian dinar',
 		'establishing exchange rates based on the groat (Serbian groš, French and English piastre, Turkish kuruş, قروش) as money of account'
 	],
+	[
+		'Serbian dinar',
+		'In 1941, the Yugoslav dinar was replaced, at par, by a second Serbian dinar for use in the German occupied Serbia.'
+	],
+	['Serbian dinar', 'replacing the Serbian dinar rate of 1 Yugoslav dinar = 20 Serbian dinars'],
 	[
 		'Bulgarian lev',
 		"The lev was introduced as Bulgaria's currency in 1881 with a value equal to the French franc."
@@ -914,6 +929,40 @@ const WIKI = (article: string, retrieved = CHECKED) => {
 	};
 };
 
+/** A link cited to Lemkin (1944), read by hand (cite.ts); its quote is listed with the others. */
+const LEMKIN = (label: string, page: number, quote: string | string[]) => {
+	LINEAGE_CITES.push({ label, cite: lemkin(page, quote) });
+	const id = 'lineage-lemkin-1944';
+	if (!LINEAGE_SOURCES.some((s) => s.id === id))
+		LINEAGE_SOURCES.push({
+			id,
+			name: LEMKIN_1944.citation,
+			url: LEMKIN_1944.url,
+			ref: {
+				type: 'book',
+				author: 'Lemkin, R.',
+				date: '1944',
+				title: 'Axis Rule in Occupied Europe',
+				publisher: 'Carnegie Endowment for International Peace',
+				url: LEMKIN_1944.url
+			}
+		});
+	return {
+		source: id,
+		citation: `${LEMKIN_1944.citation}, p. ${page}`,
+		url: LEMKIN_1944.url,
+		ref: {
+			type: 'book',
+			author: 'Lemkin, R.',
+			date: '1944',
+			title: 'Axis Rule in Occupied Europe',
+			detail: `p. ${page}`,
+			publisher: 'Carnegie Endowment for International Peace',
+			url: LEMKIN_1944.url
+		} satisfies Reference
+	};
+};
+
 const ECB = {
 	source: 'ecb-euro',
 	citation: 'ECB, irrevocable euro conversion rates',
@@ -1407,6 +1456,41 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Independent State of Croatia kuna', '2026-12-16'),
 		informational: true,
 		note: 'Withdrawn from 30 June to 9 July 1945 and exchanged at 40 kunas to the dinar of the new Yugoslavia. Each converts by its own value, not through this link.'
+	}),
+	// R-095: the Serbian dinar of the occupation, between Yugoslavia's dinars, and what the dinar
+	// became in the parts of Yugoslavia annexed or occupied by Italy, Hungary and Germany (Lemkin).
+	link('X-YUA', 'X-RSO', '1941-05-29', 1, 'B', {
+		...WIKI('Serbian dinar', '2026-12-16'),
+		informational: true,
+		note: 'The Serbian National Bank, set up by the German military commander on 29 May 1941, exchanged the Yugoslav dinar notes (and the German Reich Credit Institutes’ notes; Lemkin 1944, p. 250) for its own Serbian dinars, at par, pegged at 20 to the Reichsmark.'
+	}),
+	link('X-RSO', 'X-YUF', '1944', 20, 'B', {
+		...WIKI('Serbian dinar', '2026-12-16'),
+		informational: true,
+		note: 'Replaced in 1944 by the Yugoslav dinar of the Partisans, at 20 Serbian dinars to the dinar. Each converts by its own value, not through this link.'
+	}),
+	link('X-YUA', 'ITL', '1941-04-16', 100 / 30, 'B', {
+		...LEMKIN('X-YUA → ITL', 577, [
+			'Proclamation of the Duce on Regulations concerning Payments to be Made in the Occupied Yugoslav Territory',
+			'100 dinari are equivalent to 30 Italian lire.'
+		]),
+		informational: true,
+		note: 'In the parts of Yugoslavia occupied by Italy, Mussolini’s proclamations of 16 and 24 April 1941 fixed 30 lire to 100 dinars; in Montenegro, from 6 October 1941, dinars were exchanged at 38 lire to 100 (Lemkin, p. 248). Shown for those regions only; each converts by its own value, not through this link.'
+	}),
+	link('X-YUA', 'X-HUP', '1941-07-12', 10, 'B', {
+		...LEMKIN('X-YUA → X-HUP', 263, [
+			'Serbian dinar notes and coins ceased to be legal tender on July 12, 1941',
+			'The exchange rate was established of 1 pengő to 10 dinars.'
+		]),
+		informational: true,
+		note: 'In the parts of Yugoslavia annexed by Hungary, dinars stopped being legal tender on 12 July 1941 and were exchanged at 10 to the pengő. Shown for those regions only; each converts by its own value, not through this link.'
+	}),
+	link('X-YUA', 'X-DER', '1941-06-01', 20, 'B', {
+		...LEMKIN('X-YUA → X-DER', 584, [
+			'The rate of conversion shall be as follows: 1 dinar equals 0.05 Reichsmark.'
+		]),
+		informational: true,
+		note: 'In the parts of Slovenia annexed by Germany (Carinthia and Carniola), the Reichsmark became legal tender on 1 June 1941, at 0.05 Reichsmark to the dinar; dinars stopped being legal tender after 15 June. Shown for those regions only; each converts by its own value, not through this link.'
 	}),
 	// R-095: the korunas of the Protectorate and of Slovakia, between Czechoslovakia's two. The
 	// pre-war koruna's own link to the post-war one (older-currencies.ts) is the one that converts.

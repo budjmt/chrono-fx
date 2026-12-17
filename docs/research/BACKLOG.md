@@ -1188,6 +1188,15 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   Banking 1942/44_ (pp. 33, 223) has the Serbian National Bank (founded by the German Military Commander on 29 May
   1941; no balance sheet published) and its note circulation (an estimated 10,000 million dinars in June 1942,
   against some 6,300 million in April 1941), but no rate to the Reichsmark.
+- **2026-12-16, Claude Code:** Lemkin, read in a copy the user borrowed on archive.org, settles the Serbian dinar.
+  The German army's proclamation to occupied Yugoslavia, April 1941, section IX (p. 592): "The rate of exchange is
+  100 dinars to 5 Reichsmarks"; his table of occupation rates (p. 52): "1 Reichsmark = 20.0 Yugoslav dinars" and
+  "1 Reichsmark = 20.0 Croatian kuna". The Serbian National Bank: decree of 29 May 1941 (p. 600); "The new
+  currency, called the Serbian dinar, was divided into 100 para" (p. 250). Wikipedia's 250 has no support.
+  Integrated the same day, as the user decided: `X-RSO`, "Serbian dinar (1941–1944)", pegged at 20 to the
+  Reichsmark in `FX_PEGS`, C; display-only links from `X-YUA` at par and to `X-YUF` at 20; Lemkin added to the
+  kuna's note (still C); and display-only links for the dinar's other successors in 1941 (the lira at 30 to 100
+  dinars, the pengő at 10 dinars, the Reichsmark at 0.05 in annexed Slovenia). Still open: the Japanese issues.
 
 <a id="r-096"></a>
 

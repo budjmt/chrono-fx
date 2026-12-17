@@ -1790,7 +1790,7 @@ from the page images; the text layer garbles them.
   .900 from 1883), Honduras (the silver peso of 1879; two to the dollar from August 1918), Nicaragua (1912's
   monthly rates, pp. 158–159; the córdoba from 1913) and Costa Rica (2.15 colones to the dollar from 1900).
 
-### Occupation currencies of 1939–1945: two korunas and the kuna (2026-12-16, R-095)
+### Occupation currencies of 1939–1945: two korunas, the kuna and the Serbian dinar (2026-12-16, R-095)
 
 Added in `scripts/data/older-currencies.ts`, valued by their official pegs to the Reichsmark (`FX_PEGS`, C, as
 the user decided), with display-only links at par from the currency each replaced.
@@ -1805,8 +1805,21 @@ the user decided), with display-only links at par from the currency each replace
   kuna = 1 RM", the other, "state-stimulated", 25 to 120 (in the note). Exchanged in June–July 1945 at 40 to the
   dinar of 1945 (display-only).
 - The years 1942–1944 take the Reichsmark's own D.
-- **Open:** the Serbian dinar of 1941–1944 (Wikipedia's "250 dinars = 1 reichsmark" is doubtful; Lemkin's _Axis
-  Rule in Occupied Europe_ is lending-only); the Japanese issues.
+- **`X-RSO`**, the Serbian dinar (1941–1944), issued by the Serbian National Bank that the German military
+  commander set up on 29 May 1941: 20 to the Reichsmark, from the German army's proclamation to occupied
+  Yugoslavia of April 1941, section IX, as Lemkin, _Axis Rule in Occupied Europe_ (1944), reprints it (p. 592:
+  "The rate of exchange is 100 dinars to 5 Reichsmarks"), and his table of occupation rates (p. 52: "1 Reichsmark =
+  20.0 Yugoslav dinars", and the same for the kuna, now cited in its note). Read by hand in a borrowed copy on
+  archive.org (the user's loan), so not checked again at build time (`lemkin()` in cite.ts). Wikipedia's "250
+  dinars = 1 reichsmark" has no source and is not used. At par with the Yugoslav dinar (Wikipedia; Lemkin, p.
+  250, describes the exchange without a rate); 20 to the Partisans' dinar in 1944 (Wikipedia); both
+  display-only. Clio Infra's 1941 figure for Serbia (44.64, the Yugoslav dinar's before the invasion) is excluded
+  (`FX_EXCLUDE`), so 1941 takes the peg.
+- **The dinar elsewhere in occupied Yugoslavia** (Lemkin; display-only links from `X-YUA`): to the Italian lira at
+  30 lire to 100 dinars (16 and 24 April 1941, p. 577; Montenegro 38 to 100 from 6 October 1941, p. 248, in the
+  note); to the pengő at 10 dinars (Hungary's part, by 12 July 1941, p. 263); to the Reichsmark at 0.05 (annexed
+  Slovenia, 1 June 1941, p. 584). The Bulgarian part's rate is "unknown to the author" (p. 264).
+- **Open:** the Japanese issues.
 
 ### Soviet Russia's prices and rates by month, 1913–1924 (2026-12-16, R-096, R-098)
 

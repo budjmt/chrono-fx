@@ -1917,6 +1917,25 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
+		// R-095: the Serbian dinar of German-occupied Serbia, issued by the Serbian National Bank from
+		// May 1941 and pegged to the Reichsmark; at par with the Yugoslav dinar it replaced (lineage.ts).
+		id: 'X-RSO',
+		name: 'Serbian dinar (1941–1944)',
+		aliases: ['Serbian National Bank', 'occupied Serbia', 'Serbia'],
+		issuers: ['RS'],
+		region: 'europe',
+		years: [1941, 1944],
+		economy: 'RS',
+		cite: wiki(
+			'Serbian dinar',
+			'In 1941, the Yugoslav dinar was replaced, at par, by a second Serbian dinar for use in the German occupied Serbia.'
+		),
+		units: {
+			units: [u(100, 'para', 'para')],
+			quote: 'One dinar was formerly subdivided into 100 para'
+		}
+	},
+	{
 		// R-095: the Protectorate's koruna, pegged to the Reichsmark; at par with the Czechoslovak
 		// koruna at both ends (lineage.ts).
 		id: 'X-CZB',

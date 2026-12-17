@@ -2805,6 +2805,18 @@ export const read = (citation: string, url: string, quote: string | string[]): C
 	quote
 });
 
+/**
+ * Lemkin, Axis Rule in Occupied Europe (1944), read by hand in a borrowed copy on archive.org
+ * (R-095, 2026-12-16): its passages aren't checked again when the data is built.
+ */
+export const LEMKIN_1944 = {
+	citation:
+		'Lemkin, R. (1944). Axis Rule in Occupied Europe: Laws of Occupation, Analysis of Government, Proposals for Redress. Washington: Carnegie Endowment for International Peace',
+	url: 'https://archive.org/details/axisruleinoccupi0000raph'
+};
+export const lemkin = (page: number, quote: string | string[]): Citation =>
+	read(`${LEMKIN_1944.citation}, p. ${page}`, LEMKIN_1944.url, quote);
+
 /** A citation as text for a note shown to users: Source: Wikipedia, “X”: “quote”. */
 export const citeText = (c: Citation) =>
 	`Source: ${c.citation}: ${quotes(c)
