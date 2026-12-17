@@ -2089,6 +2089,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   The afghani: 9 g of silver for 1927–1934 (D) and 4 to the Indian rupee in 1935 (C); its official rate for
   1936–1954 is still wanted. The Yugoslav dinar's 1948–1954 rates in the UN Statistical Yearbook 1955 (50, then 300
   to the dollar) are the registered par the app excludes, so 1945–1954 stay empty.
+  The Spanish silver escudo (1864–1868) at 2½ francs, the Egyptian pound at 97.5 piastres to the sovereign
+  (1885–1889) and the lempira at par with the peso (1926–1930), all C. Colombia's peso of 1837–1870, the venezolano,
+  the Tunisian rial before 1855 and the Shanghai tael before 1857 need a source for their silver.
   The Romanian leu of 1867 had no values until its yearly rates begin in 1882; at the user's word it now holds the
   law's par with the French franc for 1867–1881 (C; English Wikipedia, "Romanian leu": 5 g of 83.5% silver or
   0.29032 g of gold, 20-franc pieces at par for 20 lei). A market series for the leu's paper and silver in the

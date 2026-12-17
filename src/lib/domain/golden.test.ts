@@ -142,6 +142,9 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'GBP', 1850, 'X-EGQ', 1850)), 97.5, 0.001);
 		near(amount(run(1, 'GBP', 1910, 'THB', 1910)), 13, 0.001);
 		near(amount(run(1, 'INR', 1935, 'AFA', 1935)), 4, 0.001);
+		near(amount(run(1, 'X-ESE', 1866, 'X-FRR', 1866)), 2.5, 0.001);
+		near(amount(run(1, 'GBP', 1887, 'EGP', 1887)), 0.975, 0.001);
+		near(amount(run(1, 'USD', 1928, 'HNL', 1928)), 2, 0.001);
 		near(amount(run(1, 'AFA', 1930, 'XAG', 1930, 'cti')) * 31.1034768, 9, 1e-5);
 		near(amount(run(1, 'MOP', 1925, 'HKD', 1925)), 1, 0.001); // the Hong Kong dollar has gaps in 1912–1915 and 1919–1920
 	});

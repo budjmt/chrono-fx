@@ -1156,6 +1156,39 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'X-ESE',
+		to: 'X-FRR',
+		ratio: 0.4,
+		years: [1864, 1868],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The silver escudo of 10 reales was replaced by the peseta at 2½ pesetas to the escudo when Spain joined the Latin Monetary Union, whose units were the franc’s; the escudo is taken at 2½ francs.',
+		cite: wiki('Spanish escudo', [
+			'The escudo replaced the real at a rate of 10 reales = 1 escudo.',
+			'It was itself replaced by the peseta, at a rate of 2+1⁄2 pesetas = 1 escudo, when Spain joined the Latin Monetary Union.'
+		])
+	},
+	{
+		id: 'EGP',
+		to: 'GBP',
+		ratio: 0.975,
+		years: [1885, 1889],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The Egyptian pound was 100 piastres, and the tariff rated the sovereign at 97.5 piastres: 0.975 Egyptian pounds to the pound sterling.',
+		cite: wiki('Egyptian pound', [
+			'Each pound (Arabic: junayh, جُنَيْه) is divided into 100 piastres',
+			'the British gold sovereign was rated at 97.5 piastres.'
+		])
+	},
+	{
+		id: 'HNL',
+		to: 'X-HNP',
+		ratio: 1,
+		years: [1926, 1930],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The lempira, provided for in 1926, was put into circulation in 1931 at par with the peso, then 2 to the US dollar.',
+		cite: wiki('Honduran lempira', 'The lempira was introduced in 1931, replacing the peso at par.')
+	},
+	{
 		id: 'AFA',
 		to: 'INR',
 		ratio: 4,
