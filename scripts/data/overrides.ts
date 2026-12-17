@@ -8696,6 +8696,26 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Salungs per dollar. For $100 … 6 = 150· Tl. or 66·66 ₰ Tl.'
 		)
 	},
+	// After the amount: “1,350 Kabuli Rs.”.
+	'X-AFR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Report of the Bombay Chamber of Commerce for the year 1905 (Bombay, 1906), p. 477, duties levied in Afghanistan',
+			'https://archive.org/details/india.history.resource.110228/page/n584',
+			'Price at Ghazni— 1,350 Kabuli Rs. cash = 675 British Rs.'
+		)
+	},
+	// After the amount with no space: “10,00đ”.
+	VNN: {
+		position: 'after',
+		space: false,
+		cite: read(
+			'Từ điển thực vật học (Khoa học và Kỹ thuật, 1982), back cover',
+			'https://archive.org/details/tu-dien-thuc-vat-hoc/page/n198',
+			'Giá : 10,00đ'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9568,6 +9588,24 @@ export const CITED_SYMBOLS: Record<
 			'Salungs per dollar. For $100 … 6 = 150· Tl. or 66·66 ₰ Tl.'
 		),
 		note: 'An English-language almanac of Bangkok; its table of Siamese money on the same page has “1 Bāt or Tical”.'
+	},
+	'X-AFR': {
+		symbol: 'Kabuli Rs.',
+		cite: read(
+			'Report of the Bombay Chamber of Commerce for the year 1905 (Bombay, 1906), p. 477, duties levied in Afghanistan',
+			'https://archive.org/details/india.history.resource.110228/page/n584',
+			'Price at Ghazni— 1,350 Kabuli Rs. cash = 675 British Rs.'
+		),
+		note: 'Named to tell it from India’s rupee, as the same page’s “Kandahari Rs.” and “British Rs.” are; the Kabul legation writes “Rs. 100 Kabuli” in 1932.'
+	},
+	VNN: {
+		symbol: 'đ',
+		cite: read(
+			'Từ điển thực vật học (Khoa học và Kỹ thuật, 1982), back cover',
+			'https://archive.org/details/tu-dien-thuc-vat-hoc/page/n198',
+			'Giá : 10,00đ'
+		),
+		note: 'Books of the years print their price so, after the amount with no space: “Giá: 0đ.90” (Hanoi, 1979), “Giá : 30,00đ” (Ho Chi Minh City, 1983).'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
