@@ -8837,6 +8837,62 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Predios rusticos: 70, do rend. collec. de Rs. 4.450.'
 		)
 	},
+	'X-MDC': {
+		position: 'before',
+		cite: read(
+			'The Maryland Gazette (Annapolis), 4 October 1770, an advertisement for a public house at Upper Marlborough',
+			'https://archive.org/details/mg10041770/page/n19',
+			'There is about £ 70 of Furniture in the House, consisting of Beds, Chairs, Tables, &c.'
+		)
+	},
+	'X-PAC': {
+		position: 'before',
+		cite: read(
+			'The Pennsylvania Gazette (Philadelphia), 18 October 1770, p. 3, James Black’s advertisement',
+			'https://archive.org/details/per_pennsylvania-gazette_the-pennsylvania-gazette_1770-10-18_2182/page/n2',
+			'now rented by Mrs. Willing, at £ 52 per Annum'
+		)
+	},
+	'X-NYC': {
+		position: 'before',
+		cite: read(
+			'The New-York Journal, or General Advertiser, 5 May 1768, p. 3, James Cebra’s advertisement',
+			'https://archive.org/details/per_new-york-journal-patriotic-register_the-new-york-journal-or-general-advert_1768-05-05_1322/page/n2',
+			'has two Houses on the Rear, which rent for £ 46 a Year and Taxes'
+		)
+	},
+	'X-VAC': {
+		position: 'before',
+		cite: read(
+			'The Virginia Gazette (Williamsburg), 26 December 1777, p. 2, an advertisement for a schoolmaster in Cumberland',
+			'https://archive.org/details/per_virginia-gazette-weekly-advertiser_the-virginia-gazette_1777-12-26_1395/page/n1',
+			'will meet with encouragement to the amount of £40 per annum'
+		)
+	},
+	'X-MAC': {
+		position: 'before',
+		cite: read(
+			'The Boston-Gazette, and Country Journal, 26 February 1770, p. 4, notice of the proprietors of Lanesborough',
+			'https://archive.org/details/per_boston-gazette_the-boston-gazette-and-country-journal_1770-02-26_3_777/page/n3',
+			'said proprietors granted a tax of £.209 towards building the Meeting-House'
+		)
+	},
+	'X-SCC': {
+		position: 'before',
+		cite: read(
+			'The South-Carolina Gazette (Charles-Town), 17 January 1774, p. 2, a merchant’s advertisement',
+			'https://archive.org/details/per_south-carolina-state-gazette-and-timothys-dail_the-south-carolina-gazette_1774-01-17_1985/page/n1',
+			'Lead at £.7 per 100lb. bottled Porter 3l. 10s. the Dozen'
+		)
+	},
+	'X-CTC': {
+		position: 'before',
+		cite: read(
+			'The New-Haven Gazette, and the Connecticut Magazine, 16 August 1787, Hannah Hall’s notice, Cheshire, 10 August 1787',
+			'https://archive.org/details/sim_new-haven-gazette-and-the-connecticut-magazine_1787-08-16_2_26/page/n6',
+			'so much of the real estate of Benjamin Hall, Esq. late of Cheshire deceased, as to raise the sum of £259, 9, 1 with charges thereon arising'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9981,6 +10037,63 @@ export const CITED_SYMBOLS: Record<
 			'Filipe Nery Xavier, Bosquejo histórico das comunidades das aldeias dos concelhos das Ilhas, Salsete e Bardez, vol. 2 (Bastorá, Tipografia Rangel, 1907), p. 54',
 			'https://archive.org/details/BosquejoHistorico2/page/n59',
 			'Predios rusticos: 70, do rend. collec. de Rs. 4.450.'
+		)
+	},
+	'X-MDC': {
+		symbol: '£',
+		cite: read(
+			'The Maryland Gazette (Annapolis), 4 October 1770, an advertisement for a public house at Upper Marlborough',
+			'https://archive.org/details/mg10041770/page/n19',
+			'There is about £ 70 of Furniture in the House, consisting of Beds, Chairs, Tables, &c.'
+		)
+	},
+	'X-PAC': {
+		symbol: '£',
+		cite: read(
+			'The Pennsylvania Gazette (Philadelphia), 18 October 1770, p. 3, James Black’s advertisement',
+			'https://archive.org/details/per_pennsylvania-gazette_the-pennsylvania-gazette_1770-10-18_2182/page/n2',
+			'now rented by Mrs. Willing, at £ 52 per Annum'
+		)
+	},
+	'X-NYC': {
+		symbol: '£',
+		cite: read(
+			'The New-York Journal, or General Advertiser, 5 May 1768, p. 3, James Cebra’s advertisement',
+			'https://archive.org/details/per_new-york-journal-patriotic-register_the-new-york-journal-or-general-advert_1768-05-05_1322/page/n2',
+			'has two Houses on the Rear, which rent for £ 46 a Year and Taxes'
+		)
+	},
+	'X-VAC': {
+		symbol: '£',
+		cite: read(
+			'The Virginia Gazette (Williamsburg), 26 December 1777, p. 2, an advertisement for a schoolmaster in Cumberland',
+			'https://archive.org/details/per_virginia-gazette-weekly-advertiser_the-virginia-gazette_1777-12-26_1395/page/n1',
+			'will meet with encouragement to the amount of £40 per annum'
+		)
+	},
+	'X-MAC': {
+		symbol: '£',
+		cite: read(
+			'The Boston-Gazette, and Country Journal, 26 February 1770, p. 4, notice of the proprietors of Lanesborough',
+			'https://archive.org/details/per_boston-gazette_the-boston-gazette-and-country-journal_1770-02-26_3_777/page/n3',
+			'said proprietors granted a tax of £.209 towards building the Meeting-House'
+		)
+	},
+	'X-SCC': {
+		symbol: '£',
+		cite: read(
+			'The South-Carolina Gazette (Charles-Town), 17 January 1774, p. 2, a merchant’s advertisement',
+			'https://archive.org/details/per_south-carolina-state-gazette-and-timothys-dail_the-south-carolina-gazette_1774-01-17_1985/page/n1',
+			'Lead at £.7 per 100lb. bottled Porter 3l. 10s. the Dozen'
+		),
+		note: 'The same advertisement writes “3l. 10s.”, the pound after the amount, for another price.'
+	},
+	'X-CTC': {
+		symbol: '£',
+		cite: read(
+			'The New-Haven Gazette, and the Connecticut Magazine, 16 August 1787, Hannah Hall’s notice, Cheshire, 10 August 1787',
+			'https://archive.org/details/sim_new-haven-gazette-and-the-connecticut-magazine_1787-08-16_2_26/page/n6',
+			'so much of the real estate of Benjamin Hall, Esq. late of Cheshire deceased, as to raise the sum of £259, 9, 1 with charges thereon arising'
 		)
 	},
 	'X-LTS': {
