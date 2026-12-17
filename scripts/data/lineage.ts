@@ -200,7 +200,6 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 		'Serbian dinar',
 		'In 1941, the Yugoslav dinar was replaced, at par, by a second Serbian dinar for use in the German occupied Serbia.'
 	],
-	['Serbian dinar', 'replacing the Serbian dinar rate of 1 Yugoslav dinar = 20 Serbian dinars'],
 	[
 		'Bulgarian lev',
 		"The lev was introduced as Bulgaria's currency in 1881 with a value equal to the French franc."
@@ -1469,9 +1468,13 @@ export const LINEAGE: LineageLink[] = [
 		note: 'The kuna replaced the Yugoslav dinar at par in the Independent State of Croatia, and was pegged at 20 to the Reichsmark.'
 	}),
 	link('X-HRN', 'X-YUF', '1945-06-30', 40, 'B', {
-		...WIKI('Independent State of Croatia kuna', '2026-12-16'),
+		...OFFICIAL(
+			'X-HRN → X-YUF',
+			book('lon-yearbook-1942-44', 202, ['Neditch', 'Kuna 40', 'Leva 10']),
+			202
+		),
 		informational: true,
-		note: 'Withdrawn from 30 June to 9 July 1945 and exchanged at 40 kunas to the dinar of the new Yugoslavia. Each converts by its own value, not through this link.'
+		note: 'The new Yugoslavia’s dinar was set in April 1945 at 40 kunas (and 20 Serbian dinars, 10 leva, 3.33 lire, 1 pengő); the kunas were withdrawn from 30 June to 9 July 1945 (Wikipedia, “Independent State of Croatia kuna”). Each converts by its own value, not through this link.'
 	}),
 	// R-095: the Serbian dinar of the occupation, between Yugoslavia's dinars, and what the dinar
 	// became in the parts of Yugoslavia annexed or occupied by Italy, Hungary and Germany (Lemkin).
@@ -1481,9 +1484,9 @@ export const LINEAGE: LineageLink[] = [
 		note: 'The Serbian National Bank, set up by the German military commander on 29 May 1941, exchanged the Yugoslav dinar notes (and the German Reich Credit Institutes’ notes; Lemkin 1944, p. 250) for its own Serbian dinars, at par, pegged at 20 to the Reichsmark.'
 	}),
 	link('X-RSO', 'X-YUF', '1944', 20, 'B', {
-		...WIKI('Serbian dinar', '2026-12-16'),
+		...OFFICIAL('X-RSO → X-YUF', book('lon-yearbook-1942-44', 202, ['Neditch', 'Kuna 40']), 202),
 		informational: true,
-		note: 'Replaced in 1944 by the Yugoslav dinar of the Partisans, at 20 Serbian dinars to the dinar. Each converts by its own value, not through this link.'
+		note: 'Replaced from late 1944 by the Yugoslav dinar of the Partisans, set in April 1945 at 20 Serbian (“Neditch”) dinars to the dinar. Each converts by its own value, not through this link.'
 	}),
 	link('X-YUA', 'ITL', '1941-04-16', 100 / 30, 'B', {
 		...LEMKIN('X-YUA → ITL', 577, [

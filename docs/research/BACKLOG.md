@@ -1206,6 +1206,14 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   (Central Reserve Bank) pegged to the yen (B, B, C), with values to 1941 (the yen has none for 1942–1945), and
   `X-CNU` → `X-CNN` at par, display-only. Still open: the Japanese issues of South-East Asia and Oceania, the
   Mengjiang Bank, and the yuans after 1941.
+- **2026-12-16, Claude Code:** the League's _Statistical Year-Book 1942/44_, p. 202, extends that table: "Meng
+  Chiang Yuan = Yen 1" (X.38), added as `X-CNJ` (B), as the user decided; the Nanking yuan's later rates (0.20 and
+  0.18 military yen, 1942) in `X-CNN`'s note; and the new Yugoslav dinar of April 1945 at 20 "Neditch" dinars and
+  40 kunas, now the cite for those two links (the user's choice). It also gives South-East Asia's money against
+  the military yen (Hong Kong dollar 0.50 then 0.25; Netherlands Indies gulden and Straits dollar 1; piastre
+  0.976; baht 1.2525, 1.557, 1), but the yen has no value from July 1941 (p. 209), so none of it can be shown in
+  dollars. Still open: a value for the yen in 1942–1945 (the key to every Japanese issue), and price series for
+  the occupied territories.
 
 <a id="r-096"></a>
 

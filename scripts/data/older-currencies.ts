@@ -1971,6 +1971,18 @@ export const OLDER: OlderCurrency[] = [
 		)
 	},
 	{
+		// R-095: the Mengjiang Bank's yuan in Japanese-occupied Inner Mongolia, at par with the yen from
+		// October 1938 (curation.ts).
+		id: 'X-CNJ',
+		name: 'Mengjiang yuan',
+		aliases: ['Mengjiang Bank', 'Meng Chiang', 'Mengkiang', 'Kalgan', 'Inner Mongolia'],
+		issuers: ['CN'],
+		region: 'asia',
+		years: [1937, 1945],
+		economy: 'CN',
+		cite: wiki('Mengjiang Bank', 'opened on 1 December 1937, on Gulou West Street in Kalgan')
+	},
+	{
 		// R-095: the Serbian dinar of German-occupied Serbia, issued by the Serbian National Bank from
 		// May 1941 and pegged to the Reichsmark; at par with the Yugoslav dinar it replaced (lineage.ts).
 		id: 'X-RSO',

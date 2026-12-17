@@ -1835,7 +1835,17 @@ the user decided), with display-only links at par from the currency each replace
   (the Federal Reserve Bank of China's yuan, 1938–1945) and `X-CNN` (the Central Reserve Bank's, 1941–1945),
   pegged to the yen (B; Nanking's C, 1941 only), and a display-only link at par from the Chinese yuan (`X-CNU`)
   to `X-CNN`. The yen has no rates for 1942–1945, so all three stop in 1941 for now.
-- **Open:** the Japanese issues of South-East Asia and Oceania; the Mengjiang Bank's yuan; the yuans' rates after 1941.
+- **The League's _Statistical Year-Book 1942/44_, p. 202** (Table 96, "currency equivalents", read from the page
+  image): "Meng Chiang Yuan = Yen 1" (October 1938), added as `X-CNJ` (Mengjiang yuan, 1937–1945, B) as the user
+  decided; the Nanking yuan at 0.25 military yen from March 1941, 0.20 (March 1942) and 0.18 (May 1942), in
+  `X-CNN`'s note; and the Yugoslav dinar of April 1945 at "'Neditch' dinar 20", "Kuna 40", "Leva 10", "Lire
+  3.33", "Pengő 1", now the cite for the links `X-RSO` → `X-YUF` (20) and `X-HRN` → `X-YUF` (40). For South-East
+  Asia it gives the local money against the military yen: the Hong Kong dollar at 0.50 (January 1942) and 0.25
+  (July 1942), the Netherlands Indies gulden and the Straits dollar at 1 (March 1943), the Indochinese piastre at
+  0.976 yen and the baht at 1.2525, 1.557 and 1 yen (December 1941 – April 1942). The yen itself has no value
+  after June 1941 (p. 209: dots for 1941–1944; New York's quotations of the yen were suspended from 26 July 1941,
+  p. 200), so none of these can be valued in dollars, and the yuans stop in 1941.
+- **Open:** a value for the yen in 1942–1945, which would carry the yuans and South-East Asia's occupation money.
 
 ### Soviet Russia's prices and rates by month, 1913–1924 (2026-12-16, R-096, R-098)
 

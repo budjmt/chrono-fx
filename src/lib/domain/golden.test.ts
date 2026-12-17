@@ -1085,6 +1085,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(100, 'X-RSO', 1941, 'USD', 1941, 'cti')).toMatchObject({ tier: 'B' });
 		near(amount(run(100, 'X-CNM', 1937, 'JPY', 1937, 'cti')), 100, 1e-6);
 		near(amount(run(100, 'X-CNF', 1939, 'JPY', 1939, 'cti')), 100, 1e-6);
+		near(amount(run(100, 'X-CNJ', 1940, 'JPY', 1940, 'cti')), 100, 1e-6);
 		near(amount(run(100, 'X-CNN', 1941, 'JPY', 1941, 'cti')), 25, 1e-4);
 		expect(history.lineage.find((l) => l.from === 'X-YUA' && l.to === 'BGO')).toMatchObject({
 			ratio: 1 / 1.6,

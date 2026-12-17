@@ -836,12 +836,21 @@ export const FX_PEGS: {
 		cite: book('lon-yearbook-1941-42', 186, 'Tientsin yuan = Yen 1')
 	},
 	{
+		id: 'X-CNJ',
+		to: 'JPY',
+		ratio: 1,
+		years: [1938, 1945],
+		tier: 'B',
+		note: 'The Mengjiang Bank’s yuan, issued in Kalgan from December 1937, at par with the Japanese yen from October 1938.',
+		cite: book('lon-yearbook-1942-44', 202, 'Meng Chiang Yuan')
+	},
+	{
 		id: 'X-CNN',
 		to: 'JPY',
 		ratio: 4,
 		years: [1941, 1941],
 		tier: 'C',
-		note: 'The Central Reserve Bank’s yuan, issued in Nanking from January 1941, at 0.25 yen and one Chinese (Chungking) yuan in December 1941. Its later rates are not in this source.',
+		note: 'The Central Reserve Bank’s yuan, issued in Nanking from January 1941, at 0.25 military yen from March 1941, and one Chinese (Chungking) yuan in December 1941; 0.20 military yen from March 1942 and 0.18 from May 1942 (the League of Nations, 1942/44, p. 202). The yen has no rate from then.',
 		cite: book('lon-yearbook-1941-42', 186, ['Nanking yuan = Yen 0.25', 'Chungking yuan 1'])
 	},
 	// R-095: the two korunas that followed Czechoslovakia's, at their official rates.
