@@ -98,6 +98,7 @@ and Beijing: [data/boj-1947-table56.csv](data/boj-1947-table56.csv).
   in the scan). Integrated: `CN-NC` from 1939.
 - **Hsinking, July 1937 – November 1944:** clear; January 1945's 254 (or 354) breaks the run. `X-CNM`, the
   Manchukuo yuan, is in China's economy (`CN`), so it inflates with Nationalist China's prices. Its own economy
-  with these prices would fit Manchukuo better, but would leave 1932–1936 without prices. For the user.
+  with these prices would fit Manchukuo better, but would leave 1932–1936 without prices. Integrated on the user's
+  decision: `CN-MC`, 1937–1944.
 - **Shanghai:** differs from Wong in a few months of 1941–1942 (August–September 1941 and November 1942 not printed
   here; December 1942 3,399 here against Wong's 3,899). Wong's are kept: his inflation column confirms them.

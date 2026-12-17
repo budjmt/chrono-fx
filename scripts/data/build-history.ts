@@ -161,7 +161,14 @@ import { MY_OCC, MY_OCC_FX, MY_OCC_PRICES } from './sources/malaya-occupation.js
 import { MM_OCC, MM_OCC_FX, MM_OCC_PRICES } from './sources/burma-occupation.js';
 import { HK_OCC_FX } from './sources/hongkong-occupation.js';
 import { SIBERIA_FX } from './sources/siberia.js';
-import { CN_CC, CN_CC_PRICES, CN_NC, CN_NC_PRICES } from './sources/china-occupation.js';
+import {
+	CN_CC,
+	CN_CC_PRICES,
+	CN_MC,
+	CN_MC_PRICES,
+	CN_NC,
+	CN_NC_PRICES
+} from './sources/china-occupation.js';
 import { SEEMHN_FX } from './sources/seemhn.js';
 import { germanYearbookFx } from './sources/german-yearbooks.js';
 import { reinhartFx } from './sources/reinhart-fx.js';
@@ -1275,6 +1282,7 @@ const OWN_NAMES: Record<string, string> = {
 	'MY-OCC': 'Japanese-occupied Malaya',
 	'MM-OCC': 'Japanese-occupied Burma',
 	'CN-NC': 'Japanese-occupied North China',
+	'CN-MC': 'Manchukuo',
 	'CN-CC': 'Japanese-occupied Central China',
 	'RU-SIB': 'Siberia under the Omsk government'
 };
@@ -2638,7 +2646,8 @@ async function main() {
 	// Occupied North and Central China, 1941–1945: Beijing's and Shanghai's wholesale prices (R-095).
 	for (const [e, prices] of [
 		[CN_NC, CN_NC_PRICES],
-		[CN_CC, CN_CC_PRICES]
+		[CN_CC, CN_CC_PRICES],
+		[CN_MC, CN_MC_PRICES]
 	] as const)
 		cpiPoints.set(
 			e,

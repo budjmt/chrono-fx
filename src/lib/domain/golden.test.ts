@@ -1451,6 +1451,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(nc.start).toBe(1939);
 		const beijing1940 = [284, 357, 381, 405, 452, 429, 398, 403, 407, 410, 404, 409];
 		near(nc.values[1940 - nc.start]!, beijing1940.reduce((a, b) => a + b) / 12, 1e-5);
+		// Manchukuo: Hsinking's prices (June 1937 = 100), 1938's mean.
+		const mc = history.cpi['CN-MC']!;
+		expect(mc.start).toBe(1937);
+		const hsinking1938 = [100, 103, 104, 107, 116, 129, 135, 133, 130, 129, 125, 125];
+		near(mc.values[1938 - mc.start]!, hsinking1938.reduce((a, b) => a + b) / 12, 1e-5);
 		// From 1945 the Bank's figures are gold prices: left out in both.
 		expect(nc.values[1945 - nc.start] ?? null).toBeNull();
 		const shanghai = [1682, 1730, 1782, 1978, 2384, 2575, 2895, 2909, 2935, 3043, 3726, 3899];

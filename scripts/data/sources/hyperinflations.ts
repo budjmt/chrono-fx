@@ -8,7 +8,11 @@ import type { MonthlyPrices, Months } from '../monthly.js';
 import { CSA_MONTHLY_PRICES, CSA_MONTHLY_RATES } from './schwab.js';
 import { PH_OCC_MONTHLY_PRICES, PH_OCC_MONTHLY_RATES } from './philippines-occupation.js';
 import { MY_OCC_MONTHLY_PRICES, MY_OCC_MONTHLY_RATES } from './malaya-occupation.js';
-import { CN_CC_MONTHLY_PRICES, CN_NC_MONTHLY_PRICES } from './china-occupation.js';
+import {
+	CN_CC_MONTHLY_PRICES,
+	CN_MC_MONTHLY_PRICES,
+	CN_NC_MONTHLY_PRICES
+} from './china-occupation.js';
 import { RU_MONTHLY_PRICES, RU_MONTHLY_RATES } from './soviet.js';
 
 /** Consecutive months from a first one; null where there is no figure. */
@@ -315,6 +319,12 @@ export const HYPERINFLATIONS: Hyperinflation[] = [
 		economy: 'CN-NC',
 		years: [1939, 1944],
 		prices: CN_NC_MONTHLY_PRICES
+	},
+	{
+		// The Bank of Japan's Table 56 (1947): Hsinking's prices (R-095).
+		economy: 'CN-MC',
+		years: [1937, 1944],
+		prices: CN_MC_MONTHLY_PRICES
 	},
 	{
 		economy: 'CN-CC',

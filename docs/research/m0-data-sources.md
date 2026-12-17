@@ -1898,6 +1898,12 @@ with the yen's; these prices carry a later yuan back to 1941.
   doesn't say this), wasn't a price index: removed. November 1943 in Beijing is 1,239 or 1,289 in the scan; Wong's
   1,289 is kept, which his inflation column confirms. Episode: North China 1939–1944. The rest of this section
   is as first written.
+- **Manchukuo, added the same day on the user's decision:** `X-CNM` moved from China's economy (in practice
+  Nationalist China's prices) to one of its own, `CN-MC` ("Manchukuo"), with Table 56's Hsinking column, June 1937
+  = 100, July 1937 – November 1944, from the Manchukuo Central Bank (C; 1937, six months, D; episode 1937–1944).
+  December 1937 is printed 100 after 114 in November, and kept as printed; January 1945 (254) breaks the run and
+  is left out. A yuan of 1932–1936 now converts only through its own year's rate, since nothing gives
+  Manchukuo's prices before 1937.
 
 - **Source:** T. H. Wong, "The 'internal financing mechanism' and (hyper)inflation in the wartime Japanese Empire",
   _Financial History Review_ 32 (1) (2025), 43–81, Table 6, pp. 69–70 (open access, CC BY 4.0): monthly wholesale

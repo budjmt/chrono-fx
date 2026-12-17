@@ -12,6 +12,10 @@
  *   pp. 69–70 (open access, CC BY 4.0), from the same Bank's statistics. Read from the page images;
  *   every month-on-month change agrees with the table's own inflation column.
  *
+ * - Hsinking (Manchukuo, 'CN-MC'), July 1937 – November 1944: the same Table 56, June 1937 = 100,
+ *   from the Manchukuo Central Bank; read from the page image. December 1937 is printed 100, after
+ *   114 in November; January 1945 (254) breaks the run and is left out.
+ *
  * Official prices, not black-market ones (Wong, p. 44): C. Neither city has a figure for December
  * 1944. From 1945 the Bank's figures are gold prices, not commodity prices (Table 56's notes: from
  * February 1945 Tianjin's gold quotations for Beijing, from January gold bullion for Shanghai): left
@@ -26,6 +30,7 @@ import type { MonthlyPrices, Months } from '../monthly.js';
 
 export const CN_NC = 'CN-NC';
 export const CN_CC = 'CN-CC';
+export const CN_MC = 'CN-MC';
 
 type Table = Record<number, (number | null)[]>;
 const late1941 = (xs: number[]) => [null, null, null, null, null, null, null, ...xs];
@@ -38,6 +43,18 @@ const BEIJING: Table = {
 	1942: [533, 550, 565, 590, 631, 645, 660, 604, 618, 661, 718, 817],
 	1943: [885, 995, 1220, 1289, 1339, 1184, 1166, 1196, 1227, 1248, 1289, 1382],
 	1944: [1492, 1584, 1504, 1706, 1976, 2156, 2406, 2551, 2799, 3359, 4622, null]
+};
+
+/** Hsinking's prices, June 1937 = 100, to November 1944. */
+const HSINKING: Table = {
+	1937: [null, null, null, null, null, null, 101, 100, 100, 102, 114, 100],
+	1938: [100, 103, 104, 107, 116, 129, 135, 133, 130, 129, 125, 125],
+	1939: [129, 132, 137, 137, 143, 146, 149, 150, 150, 157, 156, 159],
+	1940: [162, 168, 175, 180, 185, 191, 217, 194, 194, 190, 193, 198],
+	1941: [204, 204, 198, 196, 198, 197, 198, 200, 200, 201, 205, 208],
+	1942: [210, 210, 210, 210, 210, 212, 213, 214, 216, 220, 225, 232],
+	1943: [233, 233, 235, 240, 237, 238, 239, 241, 242, 243, 254, 254],
+	1944: [258, 259, 262, 274, 281, 281, 301, 302, 303, 316, 336, null]
 };
 
 /** Shanghai's, the same, to November 1944. */
@@ -64,11 +81,27 @@ const OFFICIAL_ONLY = book(
 
 const GOLD = 'From 1945 the Bank’s figures are gold prices, not commodity prices: left out.';
 const note = (city: string) =>
-	city === 'Beijing'
-		? `Beijing’s wholesale prices, 1936 = 100, in the Federal Reserve Bank’s yuan, from the Bank of Japan’s wartime statistics, from the Federal Reserve Bank’s own figures; from August 1941 Wong (2025) gives the same. Official prices, not black-market ones. ${GOLD} ${citeText(TABLE_56)} ${citeText(TABLE_6)} ${citeText(OFFICIAL_ONLY)}`
-		: `Shanghai’s wholesale prices, 1936 = 100, in the occupation’s yuan, from the Bank of Japan’s wartime statistics as Wong (2025) gives them. Official prices, not black-market ones. ${GOLD} ${citeText(TABLE_6)} ${citeText(OFFICIAL_ONLY)}`;
+	city === 'Hsinking'
+		? `Hsinking’s prices, June 1937 = 100, in the Manchukuo yuan, from the Bank of Japan’s wartime statistics, from the Manchukuo Central Bank’s figures. ${citeText(TABLE_56)}`
+		: city === 'Beijing'
+			? `Beijing’s wholesale prices, 1936 = 100, in the Federal Reserve Bank’s yuan, from the Bank of Japan’s wartime statistics, from the Federal Reserve Bank’s own figures; from August 1941 Wong (2025) gives the same. Official prices, not black-market ones. ${GOLD} ${citeText(TABLE_56)} ${citeText(TABLE_6)} ${citeText(OFFICIAL_ONLY)}`
+			: `Shanghai’s wholesale prices, 1936 = 100, in the occupation’s yuan, from the Bank of Japan’s wartime statistics as Wong (2025) gives them. Official prices, not black-market ones. ${GOLD} ${citeText(TABLE_6)} ${citeText(OFFICIAL_ONLY)}`;
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+const MONTHS = [
+	'January',
+	'February',
+	'March',
+	'April',
+	'May',
+	'June',
+	'July',
+	'August',
+	'September',
+	'October',
+	'November',
+	'December'
+];
 
 const yearly = (table: Table, city: string, source: string) =>
 	Object.entries(table).map(([y, ms]) => {
@@ -84,13 +117,14 @@ const yearly = (table: Table, city: string, source: string) =>
 					? ''
 					: ms[11] === null
 						? '; none is given for December'
-						: ', August to December: the table starts in August'
+						: `, ${MONTHS[ms.findIndex((v) => v !== null)]} to December: the table starts then`
 			}.`
 		};
 	});
 
 export const CN_NC_PRICES = yearly(BEIJING, 'Beijing', 'boj-1947');
 export const CN_CC_PRICES = yearly(SHANGHAI, 'Shanghai', 'wong-2025');
+export const CN_MC_PRICES = yearly(HSINKING, 'Hsinking', 'boj-1947');
 
 const months = (table: Table): Months =>
 	new Map(
@@ -103,7 +137,7 @@ const months = (table: Table): Months =>
 
 const monthly = (table: Table, city: string, source: string): MonthlyPrices => ({
 	source,
-	measures: 'wholesale',
+	...(city === 'Hsinking' ? {} : { measures: 'wholesale' as const }),
 	values: months(table),
 	tier: () => 'C',
 	note: () => note(city)
@@ -111,6 +145,7 @@ const monthly = (table: Table, city: string, source: string): MonthlyPrices => (
 
 export const CN_NC_MONTHLY_PRICES = monthly(BEIJING, 'Beijing', 'boj-1947');
 export const CN_CC_MONTHLY_PRICES = monthly(SHANGHAI, 'Shanghai', 'wong-2025');
+export const CN_MC_MONTHLY_PRICES = monthly(HSINKING, 'Hsinking', 'boj-1947');
 
 export const CN_OCC_CITES = [TABLE_6, OFFICIAL_ONLY, TABLE_56].map((cite, i) => ({
 	label: `Occupied China prices ${i}`,

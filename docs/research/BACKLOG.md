@@ -1290,7 +1290,7 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
     1939, so `CN-NC` now runs 1939–1944. Its notes say the Chinese figures for 1945 are gold prices (Tianjin's gold
     quotations for Beijing from February, gold bullion for Shanghai), so North China's 1945, taken from Wong earlier
     the same day, was removed. The table also has Hsinking (Manchukuo), July 1937 – November 1944, June 1937 =
-    100: a candidate economy for `X-CNM`, which now uses China's prices; for the user to decide.
+    100: integrated on the user's decision as `X-CNM`'s own economy, `CN-MC`, 1937–1944.
   - **Integrated (2026-12-17, Claude Code):** `X-MMJ`, the Japanese occupation rupee of Burma, 1942–1945, an economy
     of its own (`MM-OCC`): Rangoon's prices from Table 57, months between filled log-linearly (C for 1943–1944, D
     for 1942, filled from December 1941, and 1945); 1942 at par with the Burmese rupee at 1s 6d (C), from Huff

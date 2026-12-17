@@ -2002,14 +2002,15 @@ export const OLDER: OlderCurrency[] = [
 		}
 	},
 	{
-		// R-095: Manchukuo's yuan, tied to the yen at par from September 1935 (curation.ts).
+		// R-095: Manchukuo's yuan, tied to the yen at par from September 1935 (curation.ts); an
+		// economy of its own, with Hsinking's prices from 1937 (sources/china-occupation.ts).
 		id: 'X-CNM',
 		name: 'Manchukuo yuan',
 		aliases: ['Central Bank of Manchou', 'Manchuria', 'Manchukuo'],
 		issuers: ['CN'],
 		region: 'asia',
 		years: [1932, 1945],
-		economy: 'CN',
+		economy: 'CN-MC',
 		cite: wiki(
 			'Manchukuo yuan',
 			'The Manchukuo yuan was the official unit of currency of Manchukuo, from June 1932 to August 1945.'
