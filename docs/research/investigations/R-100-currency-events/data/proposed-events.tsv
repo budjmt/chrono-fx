@@ -1,0 +1,267 @@
+action	currency	date	kind	rate	against	tier	record	source	page	text	note
+add	BEF	1946-12-18	peg	43.8275	USD	A	IMF46-BEF	imf-ar-1947	72; date p. 26	Par value set at 43.827 5 franc per US dollar (0.020 276 5 g fine gold).	
+add	BOL	1946-12-18	peg	42	USD	A	IMF46-BOL	imf-ar-1947	72; date p. 26	Par value set at 42.000 0 boliviano per US dollar (0.021 158 8 g fine gold).	
+add	CAD	1946-12-18	peg	1	USD	A	IMF46-CAD	imf-ar-1947	72; date p. 26	Par value set at 1.000 00 dollar per US dollar (0.888 671 g fine gold).	
+add	X-CLS	1946-12-18	peg	31	USD	A	IMF46-X-CLS	imf-ar-1947	72; date p. 26	Par value set at 31.000 0 peso per US dollar (0.028 666 8 g fine gold).	
+add	COP	1946-12-18	peg	1.74999	USD	A	IMF46-COP	imf-ar-1947	72; date p. 26	Par value set at 1.749 99 peso per US dollar (0.507 816 g fine gold).	
+add	CRC	1946-12-18	peg	5.615	USD	A	IMF46-CRC	imf-ar-1947	72; date p. 26	Par value set at 5.615 00 colon per US dollar (0.158 267 g fine gold).	
+add	CUP	1946-12-18	peg	1	USD	A	IMF46-CUP	imf-ar-1947	72; date p. 26	Par value set at 1.000 00 peso per US dollar (0.888 671 g fine gold).	
+add	X-CSR	1946-12-18	peg	50	USD	A	IMF46-X-CSR	imf-ar-1947	72; date p. 26	Par value set at 50.000 0 koruna per US dollar (0.017 773 4 g fine gold).	
+add	DKK	1946-12-18	peg	4.79901	USD	A	IMF46-DKK	imf-ar-1947	72; date p. 26	Par value set at 4.799 01 krone per US dollar (0.185 178 g fine gold).	
+add	ECS	1946-12-18	peg	13.5	USD	A	IMF46-ECS	imf-ar-1947	72; date p. 26	Par value set at 13.500 0 sucre per US dollar (0.065 827 5 g fine gold).	
+add	EGP	1946-12-18	peg	0.241955	USD	A	IMF46-EGP	imf-ar-1947	72; date p. 26	Par value set at 0.241 955 pound per US dollar (3.672 88 g fine gold).	
+add	SVC	1946-12-18	peg	2.5	USD	A	IMF46-SVC	imf-ar-1947	72; date p. 26	Par value set at 2.500 00 colon per US dollar (0.355 468 g fine gold).	
+add	ETB	1946-12-18	peg	2.48447	USD	A	IMF46-ETB	imf-ar-1947	72; date p. 26	Par value set at 2.484 47 dollar per US dollar (0.357 690 g fine gold).	
+review (differs)	X-FRR	1946-12-18	peg	119.107	USD	A	IMF46-X-FRR	imf-ar-1947	73; date p. 26	Par value set at 119.107 franc per US dollar (0.007 461 13 g fine gold).	differs: X-FRR 1945 peg 119.1 USD
+add	GTQ	1946-12-18	peg	1	USD	A	IMF46-GTQ	imf-ar-1947	73; date p. 26	Par value set at 1.000 00 quetzal per US dollar (0.888 671 g fine gold).	
+add	HNL	1946-12-18	peg	2	USD	A	IMF46-HNL	imf-ar-1947	73; date p. 26	Par value set at 2.000 00 lempira per US dollar (0.444 335 g fine gold).	
+add	ISJ	1946-12-18	peg	6.48885	USD	A	IMF46-ISJ	imf-ar-1947	73; date p. 26	Par value set at 6.488 85 krona per US dollar (0.136 954 g fine gold).	
+add	INR	1946-12-18	peg	3.30852	USD	A	IMF46-INR	imf-ar-1947	73; date p. 26	Par value set at 3.308 52 rupee per US dollar (0.268 601 g fine gold).	
+add	IRR	1946-12-18	peg	32.25	USD	A	IMF46-IRR	imf-ar-1947	73; date p. 26	Par value set at 32.250 0 rial per US dollar (0.027 555 7 g fine gold).	
+add	IQD	1946-12-18	peg	0.248139	USD	A	IMF46-IQD	imf-ar-1947	73; date p. 26	Par value set at 0.248 139 dinar per US dollar (3.581 34 g fine gold).	
+add	LUF	1946-12-18	peg	43.8275	USD	A	IMF46-LUF	imf-ar-1947	73; date p. 26	Par value set at 43.827 5 franc per US dollar (0.020 276 5 g fine gold).	
+add	MXP	1946-12-18	peg	4.855	USD	A	IMF46-MXP	imf-ar-1947	73; date p. 26	Par value set at 4.855 00 peso per US dollar (0.183 042 g fine gold).	
+add	NLG	1946-12-18	peg	2.65285	USD	A	IMF46-NLG	imf-ar-1947	73; date p. 26	Par value set at 2.652 85 guilder per US dollar (0.334 987 g fine gold).	
+add	X-NIR	1946-12-18	peg	5	USD	A	IMF46-X-NIR	imf-ar-1947	73; date p. 26	Par value set at 5.000 00 cordoba per US dollar (0.177 734 g fine gold).	
+change existing (date to the day, source, tier)	NOK	1946-12-18	peg	4.96278	USD	A	IMF46-NOK	imf-ar-1947	73; date p. 26	Par value set at 4.962 78 krone per US dollar (0.179 067 g fine gold).	dates: NOK 1946 peg 20 GBP
+add	PAB	1946-12-18	peg	1	USD	A	IMF46-PAB	imf-ar-1947	73; date p. 26	Par value set at 1.000 00 balboa per US dollar (0.888 671 g fine gold).	
+add	PYG	1946-12-18	peg	3.09	USD	A	IMF46-PYG	imf-ar-1947	73; date p. 26	Par value set at 3.090 00 guarani per US dollar (0.287 595 g fine gold).	
+add	PES	1946-12-18	peg	6.5	USD	A	IMF46-PES	imf-ar-1947	73; date p. 26	Par value set at 6.500 00 sol per US dollar (0.136 719 g fine gold).	
+add	PHP	1946-12-18	peg	2	USD	A	IMF46-PHP	imf-ar-1947	73; date p. 26	Par value set at 2.000 00 peso per US dollar (0.444 335 g fine gold).	
+add	X-ZAP	1946-12-18	peg	0.248139	USD	A	IMF46-X-ZAP	imf-ar-1947	73; date p. 26	Par value set at 0.248 139 pound per US dollar (3.581 34 g fine gold).	
+add	GBP	1946-12-18	peg	0.248139	USD	A	IMF46-GBP	imf-ar-1947	73; date p. 26	Par value set at 0.248 139 pound per US dollar (3.581 34 g fine gold).	
+add	USD	1946-12-18	peg	1	USD	A	IMF46-USD	imf-ar-1947	73; date p. 26	Par value set at 1.000 00 dollar per US dollar (0.888 671 g fine gold).	
+review (differs)	TRL	1947	peg	2.8	USD	A	IMF47-TRL	imf-ar-1947	73; date p. 26	Par value set at 2.800 00 per US dollar (0.317 382 g fine gold).	differs: TRL 1946 peg 2.8 USD
+add	VEB	1947	peg	3.35	USD	A	IMF47-VEB	imf-ar-1947	73; date p. 26	Par value set at 3.350 00 per US dollar (0.265 275 g fine gold).	
+add	X-BCF	1946-12-18	peg	43.8275	USD	A	IMF46-X-BCF	imf-ar-1947	74	Par value set at 43.827 5 per US dollar; parity with the Belgian franc.	
+add	XAF	1946-12-18	peg	70.0628	USD	A	IMF46-XAF	imf-ar-1947	74	Par value set at 70.062 8 CFA francs per US dollar; CFA franc = 1.70 French francs.	
+add	XOF	1946-12-18	peg	70.0628	USD	A	IMF46-XOF	imf-ar-1947	74	Par value set at 70.062 8 CFA francs per US dollar; CFA franc = 1.70 French francs.	
+add	X-MGC	1946-12-18	peg	70.0628	USD	A	IMF46-X-MGC	imf-ar-1947	74	Par value set at 70.062 8 CFA francs per US dollar; CFA franc = 1.70 French francs.	
+add	X-DZR	1946-12-18	peg	119.107	USD	A	IMF46-X-DZR	imf-ar-1947	74	Par value set at 119.107 per US dollar; parity with the French franc.	
+add	MAF	1946-12-18	peg	119.107	USD	A	IMF46-MAF	imf-ar-1947	74	Par value set at 119.107 per US dollar; parity with the French franc.	
+add	X-TNF	1946-12-18	peg	119.107	USD	A	IMF46-X-TNF	imf-ar-1947	74	Par value set at 119.107 per US dollar; parity with the French franc.	
+review (differs)	X-FRR	1948-01-26	devaluation	214.392	USD	A	IMF48-X-FRR	imf-ar-1948	37	Devalued to 214.392 francs per US dollar (official rate; not agreed with the Fund).	differs: X-FRR 1949 devaluation 350 USD
+add	DOP	1948-04-23	peg	1	USD	A	IMF48-DOP	imf-ar-1948	35	Par value set at at par with the US dollar.	
+add	BRZ	1948-07-14	peg	18.5	USD	A	IMF48-BRZ	imf-ar-1949	25	Par value set at 18.5 cruzeiros = US$1.	
+add	MXP	1948	float			A	IMF48-MXP-float	imf-ar-1949	25	Rate left to float.	
+add	COP	1948-12-17	devaluation	1.95	USD	A	IMF48-COP	imf-ar-1949	57	Devalued to approximately 1.95 pesos to the U. S. dollar (from approximately 1.75).	
+add	DJF	1949-03-22	devaluation	214.392	USD	A	IMF49-DJF	imf-ar-1949	58	Devalued to Djibouti francs 214.392 per U. S. dollar (was 70; 126 from 1948-01-25).	
+add	X-YUF	1949-05-24	peg	50	USD	A	IMF49-X-YUF	imf-ar-1949	25	Par value set at 50 dinars = US$1.	
+add	MXP	1949-06-17	peg	8.65	USD	A	IMF49-MXP	imf-ar-1949	25	Par value set at 8.65 pesos — US$1.	
+do not add	GBP	1949-09-18	devaluation	0.357143	USD	A	IMF49-GBP	imf-pr-1949-09	Press Release No. 91	Devalued to one pound sterling to 2.80 U.S. dollars (0.357143 pounds per dollar).	keep the existing 1949-09-19 (effective); the press release is dated the 18th, the evening before
+add	X-AUP	1949-09-18	devaluation	0.446429	USD	A	IMF49-X-AUP	imf-pr-1949-09	Press Release No. 92	Devalued to one Australian pound equals 2.24 U. S. dollars (0.446429 pounds per dollar).	
+add	X-ZAP	1949-09-18	devaluation	0.357143	USD	A	IMF49-X-ZAP	imf-pr-1949-09	Press Release No. 93	Devalued to one South African pound equals 2.80 U. S. dollars.	
+change existing (date to the day, source, tier)	NOK	1949-09-18	devaluation	7.14286	USD	A	IMF49-NOK	imf-pr-1949-09	Press Release No. 94	Devalued to 7.14286 Norwegian kroner equal one U. S. dollar.	dates: NOK 1949 devaluation 7.142 USD
+add	INR	1949-09-18	devaluation	4.76190	USD	A	IMF49-INR	imf-pr-1949-09	Press Release No. 95	Devalued to 21.0000 U.S. cents per rupee (4.76190 rupees per U.S. dollar).	
+add	DKK	1949-09-18	devaluation	6.90714	USD	A	IMF49-DKK	imf-pr-1949-09	Press Release No. 96	Devalued to 6.90714 kroner equal one U. S. dollar.	
+add	EGP	1949-09-19	devaluation	0.348242	USD	A	IMF49-EGP	imf-pr-1949-09	Press Release No. 97	Devalued to one Egyptian pound equals 2.87156 U.S. dollars (0.348242 pounds per dollar).	
+add	X-FIR	1949-09-19	devaluation	230	USD	A	IMF49-X-FIR	imf-pr-1949-09	Press Release No. 98	Devalued to 230 markkas per U.S. dollar (from 160); not a par value.	
+change existing (date to the day, source, tier)	CAD	1949-09-19	devaluation	1.1	USD	A	IMF49-CAD	imf-pr-1949-09	Press Release No. 100	Devalued to one Canadian dollar equals .90 10/11 United States dollar (1.10 Canadian dollars per US dollar).	dates: CAD 1949 devaluation 1.1 USD
+add	ISJ	1949-09-20	devaluation	9.34107	USD	A	IMF49-ISJ	imf-pr-1949-09	Press Release No. 101	Devalued to 9.34107 kronur per U.S. dollar.	
+change existing (date to the day, source, tier)	NLG	1949-09-20	devaluation	3.8	USD	A	IMF49-NLG	imf-pr-1949-09	Press Release No. 102	Devalued to 3.8 Netherlands guilders equals one U.S. dollar.	dates: NLG 1949 devaluation 3.8 USD
+add	X-GRC	1949-09-20	devaluation	15000	USD	A	IMF49-X-GRC	imf-pr-1949-09	Press Release No. 103	Devalued to 15,000 drachmas per U.S. dollar and 42,000 per pound sterling; not a par value.	
+add	IQD	1949-09-20	devaluation	0.357143	USD	A	IMF49-IQD	imf-pr-1949-09	Press Release No. 104	Devalued to one Iraqi dinar equals 2.80 U.S. dollars.	
+change existing (date to the day, source, tier)	BEF	1949-09-21	devaluation	50	USD	A	IMF49-BEF	imf-pr-1949-09	Press Release No. 105	Devalued to 50 Belgian francs equal one U.S. dollar.	dates: BEF 1949 devaluation 50 USD
+add	X-BCF	1949-09-21	devaluation	50	USD	A	IMF49-X-BCF	imf-pr-1949-09	Press Release No. 105	Devalued to 50 francs per U.S. dollar, as the Belgian franc.	
+add	LUF	1949-09-23	devaluation	50	USD	A	IMF49-LUF	imf-pr-1949-09	Press Release No. 106	Devalued to 50 Luxembourg francs equal one U.S. dollar.	
+do not add	X-FRR	1949-09-19	float			A	IMF49-X-FRR	imf-pr-1949-09	Press Release No. 99	Rate left to float (uniform rate based on the Paris free market; not fixed).	the reform announcement; the rate record IMF49-X-FRR-350 is the event
+add	XPF	1949-09-19	peg	0.181818	X-FRR	A	IMF49-XPF	imf-pr-1949-09	Press Release No. 99	Par value set at 5.50 metropolitan francs per CFP franc.	
+add	AFA	1949-10-19	devaluation	16.800	USD	B	IMF49-AFA	imf-ar-1950	88	Devalued to 16.800 per US dollar (was 14.000).	
+add	BOL	1950-04-24	devaluation	60.000	USD	A	IMF49-BOL	imf-ar-1950	88	Devalued to 60.000 per US dollar (was 42.000).	
+add	X-MMR	1949-09-18	devaluation	4.762	USD	A	IMF49-X-MMR	imf-ar-1950	88	Devalued to 4.762 per US dollar (was 3.309).	
+add	LKR	1949-09-18	devaluation	4.762	USD	A	IMF49-LKR	imf-ar-1950	88	Devalued to 4.762 per US dollar (was 3.309).	
+change existing (date to the day, source, tier)	X-FRR	1949-09-20	devaluation	350.000	USD	B	IMF49-X-FRR-350	imf-ar-1950	88	Devalued to 350.000 per US dollar (was .....).	dates: X-FRR 1949 devaluation 350 USD
+add	DEM	1949-09-29	devaluation	4.202	USD	B	IMF49-DEM	imf-ar-1950	88	Devalued to 4.202 per US dollar (was 3.333).	
+add	ISJ	1950-03-20	devaluation	16.286	USD	A	IMF49-ISJ-1950	imf-ar-1950	88	Devalued to 16.286 per US dollar (was 9.341).	
+add	IEP	1949-09-18	devaluation	0.357143	USD	A	IMF49-IEP	imf-ar-1950	89	Devalued to 0.357 per US dollar (was 0.248).	
+add	ILP	1949-09-19	devaluation	0.357143	USD	B	IMF49-ILP	imf-ar-1950	89	Devalued to 0.357 per US dollar (was 0.248).	
+do not add	JOD	1949-09-22	devaluation	0.357143	USD	B	IMF49-JOD	imf-ar-1950	89	Devalued to 0.357 per US dollar (was 0.248).	Jordan used the Palestine pound until July 1950; the catalog's JOD starts 1950 and X-PAP ends 1949: decide which line, or leave out
+add	X-NZP	1949-09-18	devaluation	0.357143	USD	A	IMF49-X-NZP	imf-ar-1950	89	Devalued to 0.357 per US dollar (was 0.248).	
+add	PTE	1949-09-19	devaluation	28.750	USD	B	IMF49-PTE	imf-ar-1950	89	Devalued to 28.750 per US dollar (was 25.000).	
+add	SEK	1949-09-18	devaluation	5.180	USD	B	IMF49-SEK	imf-ar-1950	89	Devalued to 5.180 per US dollar (was 3.600).	
+do not add	THB	1949-09-27	devaluation	12.500	USD	C	IMF49-THB	imf-ar-1950	89	Devalued to 12.500 per US dollar (was 10.000).	tier C; official rate applied only to surrendered export proceeds
+add	X-SUL	1950-02-28	revaluation	4.000	USD	B	IMF49-X-SUL	imf-ar-1950	89	Revalued to 4.000 per US dollar (was 5.300).	
+change existing (date to the day, source, tier)	CAD	1950-09-30	float			A	IMF50-CAD	imf-ar-1951	44	Rate left to float.	dates: CAD 1950 float
+add	ECS	1950-12-02	devaluation	15	USD	A	IMF50-ECS	imf-ar-1951	41	Devalued to 15 sucres per dollar (from 13.50).	
+add	PYG	1951-03-05	devaluation	6	USD	A	IMF51-PYG	imf-ar-1951	43	Devalued to 6.00 guaranies per dollar (from 3.09).	
+add	PKR	1951-03-19	peg	3.30852	USD	A	IMF51-PKR	imf-ar-1951	44	Par value set at PRs 3.30852 per U.S. dollar.	
+add	X-FIR	1951-06-28	peg	230	USD	A	IMF51-X-FIR	imf-ar-1951	41	Par value set at 230 markkas = US$1.	
+add	SEK	1951-11-05	peg	5.17321	USD	A	IMF51-SEK	imf-ar-1952	64	Par value set at 5.17321 kroner per U.S. dollar.	
+add	LKR	1952-01-16	peg	4.76190	USD	A	IMF52-LKR	imf-ar-1952	64	Par value set at 4.76190 rupees per U.S. dollar.	
+add	X-YUF	1952-01-01	devaluation	300	USD	A	IMF52-X-YUF	imf-ar-1952	64	Devalued to 300 dinars per U.S. dollar (from 50).	
+do not add	X-GRC	1951-06-01	devaluation	15000	USD	C	IMF51-X-GRC	imf-ar-1952	65-66	Devalued to 15,000 drachmas per U.S. dollar (official, from 5,000).	tier C; no change in the effective rate
+add	PES	1949	float			B	IMF49-PES-float	imf-ar-1952	66	Rate left to float.	
+add	DEM	1953-02-02	peg	4.20	USD	A	IMF53-DEM	imf-ar-1953	63	Par value set at 4.20 Deutsche Marks per U.S. dollar.	
+add	ATS	1953-05-04	peg	26	USD	A	IMF53-ATS	imf-ar-1953	63	Par value set at 26 schillings per U.S. dollar.	
+add	JPY	1953-05-11	peg	360	USD	A	IMF53-JPY	imf-ar-1953	64	Par value set at 360 yen per U.S. dollar.	
+add	BOL	1953-05-13	devaluation	190	USD	A	IMF53-BOL	imf-ar-1953	64-65	Devalued to Bs 190 per U.S. dollar (from Bs 60).	
+add	BUK	1953-08-07	peg	4.76190	USD	A	IMF53-BUK	imf-ar-1954	81	Par value set at 4.76190 kyats per U. S. dollar.	
+add	JOD	1953-10-02	peg	0.357143	USD	A	IMF53-JOD	imf-ar-1954	81	Par value set at 0.357143 dinars per U. S. dollar.	
+add	HTG	1954-04-09	peg	5	USD	A	IMF54-HTG	imf-ar-1954	81	Par value set at 5 gourdes per U. S. dollar.	
+add	X-CLS	1953-10-02	devaluation	110	USD	A	IMF53-X-CLS	imf-ar-1954	82	Devalued to 110 pesos per U. S. dollar (from 31).	
+add	PYG	1954-01-01	devaluation	15	USD	A	IMF54-PYG	imf-ar-1954	83	Devalued to 15 guaranies per U. S. dollar (from 6).	
+add	MXP	1954-04-19	devaluation	12.50	USD	A	IMF54-MXP	imf-ar-1954	84	Devalued to 12.50 pesos per U. S. dollar (from 8.65).	
+add	X-ICP	1953-05-10	devaluation	0.1	X-FRR	B	IMF53-X-ICP	imf-ar-1954	86	Devalued to 10 French francs per piastre (from 17).	
+add	CSK	1953-06-01	peg	7.20	USD	A	IMF53-CSK	imf-ar-1954	86	Par value set at 0.123426 grams of fine gold per koruna, the equivalent of 7.20 korunas per U. S. dollar.	
+add	PYG	1954-08-18	devaluation	21	USD	A	IMF54-PYG-21	imf-ar-1955	100	Devalued to 21 guaranies per U. S. dollar (from 15).	
+add	X-NIR	1955-07-01	devaluation	7	USD	A	IMF55-X-NIR	imf-ar-1956	83	Devalued to 7 cordobas per U. S. dollar (from 5).	
+add	PKR	1955-07-31	devaluation	4.76	USD	A	IMF55-PKR	imf-ar-1956	83	Devalued to 4.76 rupees per U. S. dollar (from 3.31).	
+add	PYG	1956-03-01	devaluation	60	USD	A	IMF56-PYG	imf-ar-1956	84	Devalued to 60 guaranies per U. S. dollar (from 21).	
+add	THB	1956-01-01	float			B	IMF56-THB	imf-ar-1956	87	Rate left to float.	
+do not add	ITL	1949	devaluation	625	USD	B	IMF56-ITL	imf-ar-1956	88	Devalued to approximately 625 lire per U. S. dollar.	corroboration of the existing event only
+add	ARM	1957-01-09	peg	18	USD	A	IMF57-ARM	imf-ar-1957	127-128	Par value set at M$N 18 per U.S. dollar.	
+add	ILP	1957-03-13	peg	1.800	USD	A	IMF57-ILP	imf-ar-1957	128	Par value set at I£1.800 per U.S. dollar.	
+add	GRD	1954	peg	30	USD	B	IMF57-GRD	imf-ar-1957	128	Par value set at 30 drachmas per U.S. dollar.	
+add	BOL	1956-12-19	float	7750	USD	A	IMF56-BOL	imf-ar-1957	129	Rate left to float (Bs 7,750 per U.S. dollar at the start).	
+add	X-CLS	1956	float			A	IMF56-X-CLS	imf-ar-1957	129	Rate left to float.	
+add	IEP	1958-05-14	peg	0.357143	USD	A	IMF58-IEP	imf-ar-1958	19	Par value set at 0.357143 Irish pound per U.S. dollar, or US$2.80 per pound.	
+add	X-FIR	1957-09-15	devaluation	320	USD	A	IMF57-X-FIR	imf-ar-1958	130	Devalued to Fmk 320 per U.S. dollar (from 230).	
+add	IRR	1957-05-22	devaluation	75.75	USD	A	IMF57-IRR	imf-ar-1958	130	Devalued to Rls 75.75 per U.S. dollar (from 32.25).	
+add	COP	1957-06-18	float			A	IMF57-COP	imf-ar-1958	132	Rate left to float.	
+add	PYG	1957	float	95	USD	A	IMF57-PYG	imf-ar-1958	133	Rate left to float (opened at G 95 per U.S. dollar).	
+add	PES	1958	float			B	IMF58-PES	imf-ar-1958	133	Rate left to float.	
+do not add	X-FRR	1957	devaluation	420	USD	B	IMF57-X-FRR	imf-ar-1958	130 and 52	Devalued to 350 to 420 francs per U.S. dollar (de facto).	duplicate of BMS-X-FRR-1957, which dates it
+add	X-GHN	1958-11-05	peg	0.357143	USD	A	IMF58-X-GHN	imf-ar-1959	134	Par value set at £G 0.357143 per U.S. dollar.	
+add	SDP	1958-07-23	peg	0.348242	USD	A	IMF58-SDP	imf-ar-1959	134	Par value set at LSd 0.348242 per U.S. dollar, or $2.87 per Sudanese pound.	
+do not add	X-FRR	1958-12-27	devaluation	493.706	USD	A	IMF58-X-FRR	imf-ar-1959	134	Devalued to F 493.706 per U.S. dollar (from 420).	BMS-X-FRR-1958 gives the effective date; this record dates the agreement
+add	ARM	1958	float			A	IMF58-ARM	imf-ar-1959	136-137	Rate left to float.	
+change existing (date to the day, source, tier)	ESP	1959-07-17	peg	60	USD	A	IMF59-ESP	imf-ar-1960	124	Par value set at 60 pesetas per U.S. dollar.	dates: ESP 1959 peg 60 USD
+add	X-LYP	1959-08-12	peg	0.357143	USD	A	IMF59-X-LYP	imf-ar-1960	124	Par value set at £L 0.357143 per U.S. dollar, or $2.80 per Libyan pound.	
+add	MAD	1959-10-16	peg	5.06049	USD	A	IMF59-MAD	imf-ar-1960	124	Par value set at 5.06049 dirhams per U.S. dollar.	
+add	SAR	1960-01-08	devaluation	4.50	USD	A	IMF60-SAR	imf-ar-1960	124	Devalued to 4.50 riyals per U.S. dollar (official rate had been 3.75).	
+add	ITL	1960-03-31	peg	625	USD	A	IMF60-ITL	imf-ar-1960	125	Par value set at 625 lire per U.S. dollar.	
+add	ISJ	1960-02-22	devaluation	38	USD	A	IMF60-ISJ	imf-ar-1960	125	Devalued to 38 krónur per U.S. dollar (from 16.2857).	
+add	ECS	1961-07-14	devaluation	18	USD	A	IMF61-ECS	imf-ar-1962	55; schedule 227	Devalued to 18.000 0 sucres per U.S. dollar (from 15).	
+add	ISJ	1961-08-04	devaluation	43	USD	A	IMF61-ISJ	imf-ar-1962	55; schedule 228	Devalued to 43.000 0 krónur per U.S. dollar (from 38).	
+add	CRC	1961-09-03	devaluation	6.625	USD	A	IMF61-CRC	imf-ar-1962	55; schedule 227	Devalued to 6.625 00 colones per U.S. dollar (from 5.615).	
+add	ILP	1962-02-09	devaluation	3	USD	A	IMF62-ILP	imf-ar-1962	55; schedule 228	Devalued to 3.000 00 Israel pounds per U.S. dollar (from 1.800).	
+add	X-NZP	1961-10-27	peg	0.359596	USD	A	IMF61-X-NZP	imf-ar-1962	55; schedule 228	Par value set at 0.359 596 pounds per U.S. dollar (278.090 cents).	
+add	PTE	1962-06-01	peg	28.75	USD	A	IMF62-PTE	imf-ar-1962	55; schedule 229	Par value set at 28.750 0 escudos per U.S. dollar.	
+change existing (date to the day, source, tier)	CAD	1962-05-02	peg	1.08108	USD	A	IMF62-CAD	imf-ar-1962	56; schedule 227	Par value set at 1.081 08 Canadian dollars per U.S. dollar (92.500 0 cents).	dates: CAD 1962 peg 1.08108 USD
+add	PHP	1962	float			A	IMF62-PHP	imf-ar-1962	57	Rate left to float.	
+add	AFA	1963	peg	45	USD	A	IMF63-AFA	imf-ar-1963	14	Par value set at 45 afghanis per U.S. dollar.	
+add	X-JMP	1963-03-08	peg	0.357143	USD	A	IMF63-X-JMP	imf-ar-1964	9	Par value set at 0.357143 per U.S. dollar.	
+add	KWD	1963-04-26	peg	0.357143	USD	A	IMF63-KWD	imf-ar-1964	9	Par value set at 0.357143 per U.S. dollar.	
+add	LRD	1963-03-13	peg	1.00000	USD	A	IMF63-LRD	imf-ar-1964	9	Par value set at 1.00000 per U.S. dollar.	
+add	X-NGP	1963-04-17	peg	0.357143	USD	A	IMF63-X-NGP	imf-ar-1964	9	Par value set at 0.357143 per U.S. dollar.	
+add	SOS	1963-06-14	peg	7.14286	USD	A	IMF63-SOS	imf-ar-1964	9	Par value set at 7.14286 per U.S. dollar.	
+add	THB	1963-10-20	peg	20.8000	USD	A	IMF63-THB	imf-ar-1964	9	Par value set at 20.8000 per U.S. dollar.	
+add	ETB	1963-12-31	devaluation	2.50000	USD	A	IMF63-ETB	imf-ar-1964	9	Devalued to Eth$2.50000 per U.S. dollar (from 2.48447).	
+change existing (date to the day, source, tier)	TND	1964-09-28	peg	0.52500	USD	A	IMF65-TND	imf-ar-1965	107	Par value set at 0.52500 per U.S. dollar.	dates: TND 1964 devaluation 0.526316 USD
+add	BIF	1965-01-26	peg	87.50000	USD	A	IMF65-BIF	imf-ar-1965	107	Par value set at 87.50000 per U.S. dollar.	
+add	TTD	1965-02-10	peg	1.71429	USD	A	IMF65-TTD	imf-ar-1965	107	Par value set at 1.71429 per U.S. dollar.	
+add	RWF	1966-04-07	peg	100.000	USD	A	IMF66-RWF	imf-ar-1966	123	Par value set at 100.000 per U.S. dollar.	
+add	SLL	1965-08-06	peg	0.714286	USD	A	IMF66-SLL	imf-ar-1966	123	Par value set at 0.714286 per U.S. dollar.	
+add	X-ZMP	1966-03-07	peg	0.357143	USD	A	IMF66-X-ZMP	imf-ar-1966	123	Par value set at 0.357143 per U.S. dollar.	
+add	X-GHD	1965-07-19	peg	0.857143	USD	A	IMF65-X-GHD	imf-ar-1966	123	Par value set at ₵0.857143 = US$1.	
+add	X-YUF	1965-07-26	devaluation	1250	USD	A	IMF65-X-YUF	imf-ar-1966	123	Devalued to Din 1,250 = US$1 (from Din 300).	
+add	PHP	1965-11-08	devaluation	3.90	USD	A	IMF65-PHP	imf-ar-1966	123	Devalued to P 3.90 = US$1 (from P 2.00).	
+add	YUD	1966-01-01	peg	12.50	USD	A	IMF66-YUD	imf-ar-1966	123	Par value set at Din 12.50 = US$1 (new dinar = 100 old).	
+do not add	INR	1966-06-06	devaluation	7.5	USD	A	IMF66-INR	imf-ar-1967	129	Devalued to Rs 7.5 per U.S. dollar (from Rs 4.7619).	existing event matches; cite it to raise the tier to A
+add	BSD	1966-05-25	peg	1.02041	USD	A	IMF66-BSD	imf-ar-1967	129	Par value set at 1.02041 Bahamian dollars per U.S. dollar.	
+add	GHC	1967-02-23	peg	0.714286	USD	A	IMF67-GHC	imf-ar-1967	130	Par value set at N₵ 0.714286 per U.S. dollar.	
+add	SGD	1967-06-12	peg	3.06122	USD	A	IMF67-SGD	imf-ar-1967	130	Par value set at S$3.06122 per U.S. dollar.	
+add	GHC	1967-07-08	devaluation	1.02041	USD	A	IMF67-GHC-dev	imf-ar-1967	130	Devalued to N₵ 1.02041 per U.S. dollar (from 0.714286).	
+review (differs)	NZD	1967-07-10	peg	0.719194	USD	A	IMF67-NZD	imf-ar-1967	130	Par value set at $NZ 0.719194 per U.S. dollar.	differs: NZD 1967-11-21 devaluation 0.892857 USD
+add	GYD	1967-02-13	peg	1.71429	USD	A	IMF66-GYD	imf-ar-1967	130	Par value set at 1.71429 per U.S. dollar.	
+add	KES	1966-09-14	peg	7.14286	USD	A	IMF66-KES	imf-ar-1967	130	Par value set at 7.14286 per U.S. dollar.	
+add	X-MWP	1966-05-27	peg	0.357143	USD	A	IMF66-X-MWP	imf-ar-1967	130	Par value set at 0.357143 per U.S. dollar.	
+add	TZS	1966-08-04	peg	7.14286	USD	A	IMF66-TZS	imf-ar-1967	130	Par value set at 7.14286 per U.S. dollar.	
+add	UGS	1966-08-15	peg	7.14286	USD	A	IMF66-UGS	imf-ar-1967	130	Par value set at 7.14286 per U.S. dollar.	
+add	LKR	1967-11-21	devaluation	5.95237	USD	A	IMF67-LKR	imf-ar-1968	96	Devalued to 5.95237 per U.S. dollar (from 4.76190).	
+add	CYP	1967-11-20	devaluation	0.416667	USD	A	IMF67-CYP	imf-ar-1968	96	Devalued to 0.416667 per U.S. dollar (from 0.357143).	
+add	DKK	1967-11-21	devaluation	7.50000	USD	A	IMF67-DKK	imf-ar-1968	96	Devalued to 7.50000 per U.S. dollar (from 6.90714).	
+change existing (date to the day, source, tier)	FIM	1967-10-12	devaluation	4.19997	USD	A	IMF67-FIM	imf-ar-1968	96	Devalued to 4.19997 per U.S. dollar (from 3.20000).	dates: FIM 1967 devaluation 4.2 USD
+add	GYD	1967-11-20	devaluation	2.00000	USD	A	IMF67-GYD	imf-ar-1968	96	Devalued to 2.00000 per U.S. dollar (from 1.71429).	
+add	ISJ	1967-11-27	devaluation	57.0000	USD	A	IMF67-ISJ	imf-ar-1968	96	Devalued to 57.0000 per U.S. dollar (from 43.0000).	
+add	IEP	1967-11-18	devaluation	0.416667	USD	A	IMF67-IEP	imf-ar-1968	96	Devalued to 0.416667 per U.S. dollar (from 0.357143).	
+add	ILP	1967-11-19	devaluation	3.50000	USD	A	IMF67-ILP	imf-ar-1968	96	Devalued to 3.50000 per U.S. dollar (from 3.00000).	
+add	X-JMP	1967-11-21	devaluation	0.416667	USD	A	IMF67-X-JMP	imf-ar-1968	96	Devalued to 0.416667 per U.S. dollar (from 0.357143).	
+add	X-MWP	1967-11-20	devaluation	0.416667	USD	A	IMF67-X-MWP	imf-ar-1968	96	Devalued to 0.416667 per U.S. dollar (from 0.357143).	
+review (differs)	NPR	1967-12-11	peg	10.1250	USD	A	IMF67-NPR	imf-ar-1968	96	Par value set at 10.1250 per U.S. dollar.	differs: NPR 1966-06-06 revaluation 1.0155 INR
+add	SLL	1967-11-21	devaluation	0.833333	USD	A	IMF67-SLL	imf-ar-1968	96	Devalued to 0.833333 per U.S. dollar (from 0.714286).	
+change existing (date to the day, source, tier)	ESP	1967-11-20	devaluation	70.0000	USD	A	IMF67-ESP	imf-ar-1968	96	Devalued to 70.0000 per U.S. dollar (from 60.0000).	dates: ESP 1967 devaluation 168 GBP
+add	TTD	1967-11-22	devaluation	2.00000	USD	A	IMF67-TTD	imf-ar-1968	96	Devalued to 2.00000 per U.S. dollar (from 1.71429).	
+do not add	GBP	1967-11-18	devaluation	0.416667	USD	A	IMF67-GBP	imf-ar-1968	96	Devalued to 0.416667 per U.S. dollar (from 0.357143).	existing event matches; cite it to raise the tier to A
+add	ZMK	1968-01-16	peg	0.714286	USD	A	IMF67-ZMK	imf-ar-1968	96	Par value set at 0.714286 per U.S. dollar.	
+add	XCD	1967-11-18	devaluation	2.00000	USD	A	IMF67-XCD	imf-ar-1968	96	Devalued to 2.00000 per U.S. dollar (from 1.71429).	
+add	BZD	1967-11-18	devaluation	1.66667	USD	A	IMF67-BZD	imf-ar-1968	96	Devalued to 1.66667 per U.S. dollar (from 1.42857).	
+add	FKP	1967-11-18	devaluation	0.416667	USD	A	IMF67-FKP	imf-ar-1968	96	Devalued to 0.416667 per U.S. dollar (from 0.357143).	
+add	GIP	1967-11-18	devaluation	0.416667	USD	A	IMF67-GIP	imf-ar-1968	96	Devalued to 0.416667 per U.S. dollar (from 0.357143).	
+add	X-FJP	1967-11-18	devaluation	0.462500	USD	A	IMF67-X-FJP	imf-ar-1968	96	Devalued to 0.462500 per U.S. dollar (from 0.396429).	
+add	X-FJP	1967-11-26	revaluation	0.435417	USD	A	IMF67-X-FJP-rev	imf-ar-1968	96	Revalued to 0.435417 per U.S. dollar (from 0.462500).	
+add	HKD	1967-11-18	devaluation	6.66667	USD	A	IMF67-HKD	imf-ar-1968	96	Devalued to 6.66667 per U.S. dollar (from 5.71429).	
+add	HKD	1967-11-22	revaluation	6.06061	USD	A	IMF67-HKD-rev	imf-ar-1968	96	Revalued to 6.06061 per U.S. dollar (from 6.66667).	
+add	MUR	1967-11-18	devaluation	5.55555	USD	A	IMF67-MUR	imf-ar-1968	96	Devalued to 5.55555 per U.S. dollar (from 4.76190).	
+add	SCR	1967-11-18	devaluation	5.55555	USD	A	IMF67-SCR	imf-ar-1968	96	Devalued to 5.55555 per U.S. dollar (from 4.76190).	
+review (differs)	NZD	1967-11-20	devaluation	0.892857	USD	A	IMF67-NZD-dev	imf-ar-1968	96	Devalued to 0.892857 per U.S. dollar (from 0.719194).	differs: NZD 1967-11-21 devaluation 0.892857 USD
+add	ISJ	1968-11-12	devaluation	88	USD	A	IMF68-ISJ	imf-ar-1969	140	Devalued to IKr 88 per U.S. dollar (from 57).	
+add	X-GMP	1968-07-08	peg	0.416667	USD	A	IMF68-X-GMP	imf-ar-1969	140	Par value set at £G 1 equals US$2.40 (0.416667 per dollar, derived: 1 / 2.40).	
+add	ZAR	1961-02-14	peg	0.714286	USD	A	IMF61-ZAR	imf-ar-1969	140	Par value set at R 1 equals US$ 1.40 (0.714286 per dollar, derived: 1 / 1.40).	
+add	X-QDR	1969-03-11	peg	4.76190	USD	A	IMF69-X-QDR	imf-ar-1969	141	Par value set at 1 Qatar/Dubai riyal equals US$0.21 (4.76190 per dollar, derived: 1 / 0.21).	
+add	TOP	1969-03-11	peg	0.892857	USD	A	IMF69-TOP	imf-ar-1969	141	Par value set at 1 pa'anga equals US$1.12 (0.892857 per dollar, derived: 1 / 1.12).	
+add	ATS	1971-12-22	revaluation	23.3001	USD	A	IMF71-ATS	imf-ar-1972	61	Revalued to 25.2971 per SDR (central rate); 23.3001 per U.S. dollar derived as 25.2971 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	BEF	1971-12-21	revaluation	44.816	USD	A	IMF71-BEF	imf-ar-1972	61	Revalued to 48.6572 per SDR (central rate); 44.816 per U.S. dollar derived as 48.6572 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	DKK	1971-12-21	revaluation	6.98	USD	A	IMF71-DKK	imf-ar-1972	61	Revalued to 7.57828 per SDR (central rate); 6.98 per U.S. dollar derived as 7.57828 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	FIM	1971-12-20	revaluation	4.1	USD	A	IMF71-FIM	imf-ar-1972	62	Revalued to 4.45143 per SDR (central rate); 4.1 per U.S. dollar derived as 4.45143 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+review (differs)	DEM	1971-12-21	revaluation	3.2225	USD	A	IMF71-DEM	imf-ar-1972	62	Revalued to 3.49872 per SDR (central rate); 3.2225 per U.S. dollar derived as 3.49872 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	differs: DEM 1971-12-17 revaluation
+add	GHC	1971-12-27	devaluation	1.8182	USD	A	IMF71-GHC	imf-ar-1972	62	Devalued to 1.97403 per SDR (par value); 1.8182 per U.S. dollar derived as 1.97403 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	INR	1971-12-20	revaluation	7.2793	USD	A	IMF71-INR	imf-ar-1972	62	Revalued to 7.90321 per SDR (central rate); 7.2793 per U.S. dollar derived as 7.90321 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	ITL	1971-12-20	revaluation	581.5015	USD	A	IMF71-ITL	imf-ar-1972	62	Revalued to 631.342 per SDR (central rate); 581.5015 per U.S. dollar derived as 631.342 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+change existing (date to the day, source, tier)	JPY	1971-12-20	revaluation	308.0012	USD	A	IMF71-JPY	imf-ar-1972	62	Revalued to 334.400 per SDR (central rate); 308.0012 per U.S. dollar derived as 334.400 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	dates: JPY 1971 revaluation 308 USD
+add	LUF	1971-12-21	revaluation	44.816	USD	A	IMF71-LUF	imf-ar-1972	63	Revalued to 48.6572 per SDR (central rate); 44.816 per U.S. dollar derived as 48.6572 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	NLG	1971-12-21	revaluation	3.2447	USD	A	IMF71-NLG	imf-ar-1972	63	Revalued to 3.52281 per SDR (central rate); 3.2447 per U.S. dollar derived as 3.52281 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	NOK	1971-12-21	revaluation	6.6454	USD	A	IMF71-NOK	imf-ar-1972	63	Revalued to 7.21500 per SDR (central rate); 6.6454 per U.S. dollar derived as 7.21500 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	PTE	1971-12-22	revaluation	27.2501	USD	A	IMF71-PTE	imf-ar-1972	63	Revalued to 29.5857 per SDR (central rate); 27.2501 per U.S. dollar derived as 29.5857 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	ZAR	1971-12-21	devaluation	0.75	USD	A	IMF71-ZAR	imf-ar-1972	63	Devalued to 0.814286 per SDR (par value); 0.75 per U.S. dollar derived as 0.814286 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	SEK	1971-12-21	revaluation	4.8129	USD	A	IMF71-SEK	imf-ar-1972	63	Revalued to 5.22545 per SDR (central rate); 4.8129 per U.S. dollar derived as 5.22545 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	TRL	1971-12-22	revaluation	14.0001	USD	A	IMF71-TRL	imf-ar-1972	64	Revalued to 15.2000 per SDR (central rate); 14.0001 per U.S. dollar derived as 15.2000 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+add	YUD	1971-12-21	devaluation	17.0	USD	A	IMF71-YUD	imf-ar-1972	64	Devalued to 18.4571 per SDR (par value); 17.0 per U.S. dollar derived as 18.4571 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	
+do not add	PKR	1972-05-11	devaluation	11.0	USD	A	IMF71-PKR	imf-ar-1972	63	Devalued to 11.9428 per SDR (par value); 11.0 per U.S. dollar derived as 11.9428 / 1.08571 (the U.S. dollar's own rate per SDR in the same table).	the existing event already has the date and rate; cite it to raise the tier
+add	ILP	1971-08-21	devaluation	4.2	USD	A	IMF71-ILP	imf-ar-1972	38; 62	Devalued to 16.7 per cent devaluation, 3.50 to 4.20 per U.S. dollar (4.20 derived: 3.50 / (1 - 0.1667); the table's 4.56000 per SDR / 1.08571 = 4.2000, derived).	
+add	USD	1972-05-08	devaluation	38	XAU	A	IMF72-USD	imf-ar-1972	39	Devalued to US$38 per troy ounce of fine gold.	
+add	GBP	1972-06-23	float			A	IMF72-GBP	imf-ar-1972	39	Rate left to float.	
+add	CAD	1946-07-05	revaluation	1	USD	B	BMS-CAD-1946	fed-bms-1941-1970	1037 (table 15.24)	Revalued to official buying rate 1.10 to 1.00 Canadian dollar per U.S. dollar.	
+do not add	CAD	1950-09-30	float			B	BMS-CAD-1950	fed-bms-1941-1970	1037 (table 15.24)	Rate left to float.	duplicate of IMF50-CAD
+change existing (date to the day, source, tier)	CAD	1970-06-01	float			B	BMS-CAD-1970	fed-bms-1941-1970	1037 (table 15.24)	Rate left to float.	dates: CAD 1970 float
+add	SEK	1946-07-13	revaluation	3.60	USD	B	BMS-SEK-1946	fed-bms-1941-1970	1045 (table 15.24)	Revalued to buying rate 4.20 to 3.60 kronor per U.S. dollar.	
+add	X-NZP	1948-08-19	revaluation	1	GBP	B	BMS-X-NZP-1948	fed-bms-1941-1970	1043 (table 15.24)	Revalued to on a par with the British pound.	
+review (differs)	X-FRR	1957-08-12	devaluation	420	USD	B	BMS-X-FRR-1957	fed-bms-1941-1970	1038 (table 15.24)	Devalued to effective rate of 420 francs per U.S. dollar for most transactions.	differs: X-FRR 1958 devaluation 493.7 USD
+change existing (date to the day, source, tier)	X-FRR	1958-12-29	devaluation	493.706	USD	B	BMS-X-FRR-1958	fed-bms-1941-1970	1038 (table 15.24)	Devalued to 420 to 493.706 francs per U.S. dollar.	dates: X-FRR 1958 devaluation 493.7 USD
+change existing (date to the day, source, tier)	FRF	1969-08-10	devaluation	5.55	USD	B	BMS-FRF-1969	fed-bms-1941-1970	1038 (table 15.24)	Devalued to 4.94 to 5.55 francs per U.S. dollar.	dates: FRF 1969 devaluation
+do not add	DEM	1961-03-05	revaluation	4.00	USD	B	BMS-DEM-1961	fed-bms-1941-1970	1038 (table 15.24)	Revalued to 4.20 to 4.00 marks per U.S. dollar.	the IMF (tier A) gives March 6, as the existing event does
+do not add	DEM	1969-10-26	revaluation	3.66	USD	B	BMS-DEM-1969	fed-bms-1941-1970	1038 (table 15.24)	Revalued to new par value 3.66 per U.S. dollar.	keep the existing 1969-10-24 (decision) or move to 1969-10-26 (effective): decision needed
+change existing (date to the day, source, tier)	NLG	1961-03-07	revaluation	3.62	USD	B	BMS-NLG-1961	fed-bms-1941-1970	1042 (table 15.24)	Revalued to 3.80 to 3.62 guilders per U.S. dollar.	dates: NLG 1961 revaluation 3.62 USD
+do not add	DEM	1961-03-06	revaluation	4.00	USD	A	IMF61-DEM	imf-ar-1961	6; schedule 184	Revalued to appreciated by 5 per cent (4.20 to 4.00, the schedule as of June 30, 1961: 4.000 00).	already the existing date; cite it to raise the tier
+add	X-ZAP	1932-12-28	inconvertible			B	LON-X-ZAP	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	ARM	1929-12-16	inconvertible			B	LON-ARM	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	X-AUP	1929-12-17	inconvertible			B	LON-X-AUP	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	X-ATC	1933-04-05	inconvertible			B	LON-X-ATC	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	BEF	1935-03-30	inconvertible			B	LON-BEF	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	BOL	1931-09-25	inconvertible			B	LON-BOL	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	CAD	1931-10-19	inconvertible			B	LON-CAD	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	X-CLS	1932-04-20	inconvertible			B	LON-X-CLS	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	COP	1931-09-21	inconvertible			B	LON-COP	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	DKK	1931-09-29	inconvertible			B	LON-DKK	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	EGP	1931-09-21	inconvertible			B	LON-EGP	lon-yearbook-1934-35	219	Gold standard suspended.	
+review (differs)	ECS	1932-02-09	inconvertible			B	LON-ECS	lon-yearbook-1934-35	219	Gold standard suspended.	differs: ECS 1932-02-08 inconvertible
+add	X-EER	1933-06-28	inconvertible			B	LON-X-EER	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	USD	1933-03-06	inconvertible			B	LON-USD	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	X-FIR	1931-10-12	inconvertible			B	LON-X-FIR	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	X-GRR	1932-04-26	inconvertible			B	LON-X-GRR	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	INR	1931-09-21	inconvertible			B	LON-INR	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	IEP	1931-09-26	inconvertible			B	LON-IEP	lon-yearbook-1934-35	219	Gold standard suspended.	
+change existing (date to the day, source, tier)	JPY	1931-12-13	inconvertible			B	LON-JPY	lon-yearbook-1934-35	219	Gold standard suspended.	dates: JPY 1931 inconvertible
+add	X-LUR	1935-04-01	inconvertible			B	LON-X-LUR	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	X-SSD	1931-09-21	inconvertible			B	LON-X-SSD	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	MXP	1931-07-25	inconvertible			B	LON-MXP	lon-yearbook-1934-35	219	Gold standard suspended.	
+change existing (date to the day, source, tier)	NOK	1931-09-29	inconvertible			B	LON-NOK	lon-yearbook-1934-35	219	Gold standard suspended.	dates: NOK 1931 inconvertible
+add	X-PAP	1931-09-21	inconvertible			B	LON-X-PAP	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	PES	1932-05-18	inconvertible			B	LON-PES	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	PTE	1931-12-31	inconvertible			B	LON-PTE	lon-yearbook-1934-35	219	Gold standard suspended.	
+do not add	GBP	1931-09-21	inconvertible			B	LON-GBP	lon-yearbook-1934-35	219	Gold standard suspended.	existing event matches (kind float)
+change existing (date to the day, source, tier)	SVC	1931-10-08	inconvertible			B	LON-SVC	lon-yearbook-1934-35	219	Gold standard suspended.	dates: SVC 1931 float
+add	THB	1932-05-11	inconvertible			B	LON-THB	lon-yearbook-1934-35	219	Gold standard suspended.	
+add	SEK	1931-09-29	inconvertible			B	LON-SEK	lon-yearbook-1934-35	219	Gold standard suspended.	
+do not add	X-UYN	1929	inconvertible			B	LON-X-UYN	lon-yearbook-1934-35	219	Gold standard suspended.	month only, and the table's columns are hard to read for this row
+change existing (date to the day, source, tier)	BEF	1935-03-31	devaluation			B	LON-BEF-1935	lon-yearbook-1934-35	220	Devalued to 0.150632 g fine gold per belga (from 0.20921 g): depreciation of 28 per cent.	dates: BEF 1935 devaluation

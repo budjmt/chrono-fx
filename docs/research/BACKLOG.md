@@ -137,7 +137,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
 | [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | open       |             |                                              |
-| [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
+| [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | handed-off | Claude Code |                                              |
 
 Next free ID: **R-101**.
 
@@ -1379,6 +1379,11 @@ sterling's, the franc's and the Deutsche Mark's.
   arrangements (already a source here, for the parallel markets); central banks' own histories.
 - **Acceptance:** S1–S5; each event with its date to the day where a source gives it, the rate as the instrument
   states it, and a quote; the events already here that it would change.
+- **Handed off 2026-12-16** (Claude Code research subagent): 266 events with quotes, 221 at tier A, from the IMF's
+  annual reports 1947–1969 and 1972, its September 1949 press releases, the Fed's _Banking and Monetary Statistics
+  1941–1970_ and the League's 1934/35 year-book. Partial: the IMF's 1970 and 1971 reports, the interwar returns to
+  gold and the post-1972 events remain.
+  [Report](investigations/R-100-currency-events/REPORT.md) · [Handoff](investigations/R-100-currency-events/HANDOFF.md).
 
 ## Deep history (M5)
 
