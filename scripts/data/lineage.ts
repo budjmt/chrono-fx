@@ -45,6 +45,10 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	],
 	['Irish pound', 'in 1826 the Irish pound was merged with the pound sterling.'],
 	[
+		'Seychellois rupee',
+		'In 1914, the government produced emergency issues of notes for 50c, R1, R5 and R10.'
+	],
+	[
 		'History of Chinese currency',
 		'The FRB yuan was replaced by Kuomintang fabi in 1945 at 5 FRB yuan = 1 fabi.'
 	],
@@ -3328,7 +3332,7 @@ export const LINEAGE: LineageLink[] = [
 	link('INR', 'SCR', '1914', 1, 'B', {
 		...WIKI('Seychellois rupee', '2026-12-15'),
 		informational: true,
-		note: 'The Seychelles’ own notes date from 1914; the catalogue starts the rupee in 1903. Each converts by its own value, not through this link.'
+		note: 'The Seychelles’ own notes date from the Paper Currency Ordinance of 1914: “In 1914, the government produced emergency issues of notes for 50c, R1, R5 and R10.” Before then the islands used Indian and Mauritian rupees. Each converts by its own value, not through this link.'
 	}),
 	link('INR', 'X-EAF', '1920', 1, 'C', {
 		...WIKI('East African florin', '2026-12-15'),
@@ -4161,6 +4165,11 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	// Law 84 “sobre moneda” of 28 June 1904 (Panama, Gaceta Oficial 33); “The balboa replaced the
 	// Colombian peso in 1904” (“Panamanian balboa”). CLDR has 1903, independence.
 	PAB: { validFrom: 1904 },
+	// The Seychelles' own rupee from the Paper Currency Ordinance, “enacted … on 10 August 1914”, and
+	// its emergency notes of that year (Wikipedia, “Seychellois rupee”); 1903, when the islands became
+	// a colony apart from Mauritius, was when Indian and Mauritian rupees still served. By the user's
+	// decision (2026-12-16) that a currency's years are its life. B.
+	SCR: { validFrom: 1914 },
 	// The US dollar “the only legal tender in the country” from 31 December 1943 (Liberia Past and
 	// Present, “President Edwin Barclay”); “the currency of Liberia since 1943” (“Liberian dollar”).
 	// CLDR has 1944.

@@ -1021,6 +1021,8 @@ export const HISTORIES: History[] = [
 					'The distinctive position in Chinese monetary history of Yunnan’s coinage does not merely rest in its use of haiba sea-cowry, but also in the circumstances of cowry’s abolition. This probably happened after Sun Kewang entered Yunnan.'
 				)
 			),
+			en(PENG(556, 'he prohibited use of the bazi cowry by the people')),
+			en(PENG(849, '1649 Sun Kewang mints Prosperous Dynasty')),
 			en(
 				PENG(
 					490,

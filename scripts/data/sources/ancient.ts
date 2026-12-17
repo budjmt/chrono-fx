@@ -1182,9 +1182,11 @@ export const ANCIENT: Currency[] = [
 		issuers: [],
 		region: 'asia',
 		// Valued from the start of Yuan to the end of Ming (Peng, p. 556); given up after Sun Kewang
-		// entered Yunnan in 1647, Peng says probably.
+		// entered Yunnan, Peng says probably, who “prohibited use of the bazi cowry” (p. 556) and minted
+		// his own coins there in 1649 (Peng's chronology, p. 849): so to 1648 (R-079, 2026-12-16; it was
+		// 1647, the year he entered, which Peng doesn't give). C.
 		validFrom: 1271,
-		validTo: 1647,
+		validTo: 1648,
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Shell money'
