@@ -710,6 +710,51 @@ export const HISTORIES: History[] = [
 				)
 			),
 			ro(
+				book('arcus-jantovan-2020', 72, [
+					'În Principate leul apare în ultimul sfert al secolului al XVI-lea.'
+				])
+			),
+			ro(
+				book('arcus-jantovan-2020', 73, [
+					'În prima jumătate a secolului al XVIII-lea am putea spune că are loc procesul de trecere de la moneda metalică la cea de calcul, ca spre jumatatea secolului al XVIII-lea să aibă loc trecerea definitivă la leul cu rol de monedă fictivă și să nu mai existe în circulație și în calitate de monedă reală.'
+				])
+			),
+			ro(
+				book('arcus-jantovan-2020', 75, [
+					'Astfel, unui leu îi era atribuită valoarea de 40 de parale, ca și piastrului'
+				])
+			),
+			ro(
+				book('arcus-jantovan-2020', 72, [
+					'În Principate leul apare în ultimul sfert al secolului al XVI-lea.'
+				])
+			),
+			ro(
+				book('arcus-jantovan-2020', 73, [
+					'În prima jumătate a secolului al XVIII-lea am putea spune că are loc procesul de trecere de la moneda metalică la cea de calcul, ca spre jumatatea secolului al XVIII-lea să aibă loc trecerea definitivă la leul cu rol de monedă fictivă și să nu mai existe în circulație și în calitate de monedă reală.'
+				])
+			),
+			ro(
+				book('arcus-jantovan-2020', 75, [
+					'Astfel, unui leu îi era atribuită valoarea de 40 de parale, ca și piastrului'
+				])
+			),
+			ro(
+				book('arcus-jantovan-2020', 72, [
+					'În Principate leul apare în ultimul sfert al secolului al XVI-lea.'
+				])
+			),
+			ro(
+				book('arcus-jantovan-2020', 73, [
+					'În prima jumătate a secolului al XVIII-lea am putea spune că are loc procesul de trecere de la moneda metalică la cea de calcul, ca spre jumatatea secolului al XVIII-lea să aibă loc trecerea definitivă la leul cu rol de monedă fictivă și să nu mai existe în circulație și în calitate de monedă reală.'
+				])
+			),
+			ro(
+				book('arcus-jantovan-2020', 75, [
+					'Astfel, unui leu îi era atribuită valoarea de 40 de parale, ca și piastrului'
+				])
+			),
+			ro(
 				doc(
 					'rowiki-romanat',
 					'Prima încercare de a reglementa politica monetară a fost redactată în Regulamentul Organic, o lege cvasi-constituțională adoptată în 1830. Legea a introdus o nouă unitate de cont, numită leu, după talerul de leu olandez, care circulase de multă vreme în principatele dunărene. Ducatul de aur era echivalent cu 31 de lei și 20 de parale, iar moneda de argint austriacă de 20 de creițari era echivalentă cu 2 lei și 10 parale. Mai multe încercări de a introduce o moneda fizică au eșuat înainte de 1867.'

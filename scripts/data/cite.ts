@@ -1524,6 +1524,33 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-079: the leu in the Danubian principalities, from the lion thaler to the money of account.
+	// A doctoral thesis (2020), open on HAL; under copyright, so short quotes. Printed pages.
+	'arcus-jantovan-2020': {
+		citation:
+			'Arcuș-Jantovan, E. (2020). Moneda și circulația monetară în Principatul Moldovei (1711–1859). Doctoral thesis, Université Paris sciences et lettres and Universitatea de Stat din Moldova',
+		url: 'https://theses.hal.science/tel-03586803',
+		file: '.cache/books/arcus-jantovan-2020.pdf',
+		offset: 1
+	},
+	// R-079: the leu in the Danubian principalities, from the lion thaler to the money of account.
+	// A doctoral thesis (2020), open on HAL; under copyright, so short quotes. Printed pages.
+	'arcus-jantovan-2020': {
+		citation:
+			'Arcuș-Jantovan, E. (2020). Moneda și circulația monetară în Principatul Moldovei (1711–1859). Doctoral thesis, Université Paris sciences et lettres and Universitatea de Stat din Moldova',
+		url: 'https://theses.hal.science/tel-03586803',
+		file: '.cache/books/arcus-jantovan-2020.pdf',
+		offset: 1
+	},
+	// R-079: the leu in the Danubian principalities, from the lion thaler to the money of account.
+	// A doctoral thesis (2020), open on HAL; under copyright, so short quotes. Printed pages.
+	'arcus-jantovan-2020': {
+		citation:
+			'Arcuș-Jantovan, E. (2020). Moneda și circulația monetară în Principatul Moldovei (1711–1859). Doctoral thesis, Université Paris sciences et lettres and Universitatea de Stat din Moldova',
+		url: 'https://theses.hal.science/tel-03586803',
+		file: '.cache/books/arcus-jantovan-2020.pdf',
+		offset: 1
+	},
 	// R-096: the Soviet paper rouble's price in gold and dollars, 1918–1924 (Tables 14, 23 and 26).
 	// R-079: Athens' silver from the Wappenmünzen to the end of the New Style in 42/1 B.C. Open
 	// access from the American School (CC BY-NC-ND). Printed pages.
