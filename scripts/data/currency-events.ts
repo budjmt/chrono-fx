@@ -270,6 +270,251 @@ const EVENTS = [
 			'Swiss franc',
 			'the Swiss National Bank abandoned the ceiling on 15 January 2015, and the franc promptly increased in value compared with the euro by 30%'
 		)
+	),
+	event(
+		{
+			currency: 'TRL',
+			date: '1946',
+			kind: 'peg',
+			rate: 2.8,
+			against: 'USD',
+			text: 'The lira pegged at 2.8 to the US dollar, until 1960.',
+			tier: 'B'
+		},
+		wiki(
+			'Turkish lira',
+			'After periods of the lira pegged to sterling and the franc, a peg of TL 2.8 = US$1 was adopted in 1946 and maintained until 1960, when the currency was devalued to TL 9 = US$1.'
+		)
+	),
+	event(
+		{
+			currency: 'TRL',
+			date: '1960',
+			kind: 'devaluation',
+			rate: 9,
+			against: 'USD',
+			text: 'The lira devalued to 9 to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Turkish lira',
+			'a peg of TL 2.8 = US$1 was adopted in 1946 and maintained until 1960, when the currency was devalued to TL 9 = US$1.'
+		)
+	),
+	event(
+		{
+			currency: 'ITL',
+			date: '1947',
+			kind: 'peg',
+			rate: 575,
+			against: 'USD',
+			text: 'The lira pegged at 575 to the US dollar, in November, under Bretton Woods.',
+			tier: 'B'
+		},
+		wiki(
+			'Italian lira',
+			'Italy set a peg of $1 = Lit 575 within the Bretton Woods system in November 1947.'
+		)
+	),
+	event(
+		{
+			currency: 'ITL',
+			date: '1949-09-21',
+			kind: 'devaluation',
+			rate: 625,
+			against: 'USD',
+			text: 'The lira devalued after sterling.',
+			tier: 'B'
+		},
+		wiki(
+			'Italian lira',
+			'Following the devaluation of the pound, Italy devalued to $1 = Lit 625 on 21 September 1949.'
+		)
+	),
+	event(
+		{
+			currency: 'CAD',
+			date: '1949',
+			kind: 'devaluation',
+			rate: 1.1,
+			against: 'USD',
+			text: 'The Canadian dollar devalued after sterling, back to a peg of 1.10 to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Canadian dollar',
+			'In 1949, the British pound was devalued, and Canada followed suit, returning to a peg of Can$1.10 = US$1.00.'
+		)
+	),
+	event(
+		{
+			currency: 'CAD',
+			date: '1950',
+			kind: 'float',
+			text: 'The Canadian dollar floats, unlike the other currencies of Bretton Woods, until 1962.',
+			tier: 'B'
+		},
+		wiki(
+			'Canadian dollar',
+			'Unlike other currencies in the Bretton Woods system, whose values were fixed, the Canadian dollar was allowed to float from 1950 to 1962.'
+		)
+	),
+	event(
+		{
+			currency: 'CAD',
+			date: '1962',
+			kind: 'peg',
+			rate: 1.081081081081081,
+			against: 'USD',
+			text: 'The Canadian dollar pegged again, at 92.5 US cents, until 1970.',
+			tier: 'B'
+		},
+		wiki(
+			'Canadian dollar',
+			'The Canadian dollar returned to a fixed exchange rate regime in 1962 when its value was set at US$0.925, where it remained until 1970.'
+		)
+	),
+	event(
+		{
+			currency: 'CAD',
+			date: '1970',
+			kind: 'float',
+			text: 'The Canadian dollar floats, as a measure against inflation.',
+			tier: 'B'
+		},
+		wiki(
+			'Canadian dollar',
+			'As an inflation-fighting measure, the Canadian dollar was allowed to float in 1970.'
+		)
+	),
+	event(
+		{
+			currency: 'ESP',
+			date: '1959',
+			kind: 'peg',
+			rate: 60,
+			against: 'USD',
+			text: 'The peseta pegged at 60 to the US dollar, as Spain joined Bretton Woods.',
+			tier: 'B'
+		},
+		wiki(
+			'Spanish peseta',
+			'In 1959, Spain became part of the Bretton Woods System, pegging the peseta at a value of Pts 60 = US$1.'
+		)
+	),
+	event(
+		{
+			currency: 'ESP',
+			date: '1967',
+			kind: 'devaluation',
+			rate: 168,
+			against: 'GBP',
+			text: 'The peseta devalued with sterling, keeping its rate to the pound.',
+			tier: 'B'
+		},
+		wiki(
+			'Spanish peseta',
+			'In 1967, the peseta followed the devaluation of sterling, maintaining the exchange rate of Pts 168 = £1 stg.'
+		)
+	),
+	event(
+		{
+			currency: 'KRW',
+			date: '1962',
+			kind: 'peg',
+			rate: 125,
+			against: 'USD',
+			text: 'The won, reintroduced, pegged at 125 to the US dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'South Korean won',
+			'At the reintroduction of the won in 1962, its value was pegged at 125 won = US$1.'
+		)
+	),
+	event(
+		{
+			currency: 'KRW',
+			date: '1997-12-24',
+			kind: 'float',
+			text: 'The won floats, under an agreement with the IMF, and soon loses almost half its value.',
+			tier: 'B'
+		},
+		wiki('South Korean won', [
+			'The won was allowed to float on December 24, 1997, when an agreement was signed with the International Monetary Fund.',
+			'Shortly after, the won was devalued by almost half, as part of the 1997 Asian financial crisis.'
+		])
+	),
+	event(
+		{
+			currency: 'ARS',
+			date: '1992',
+			kind: 'peg',
+			rate: 1,
+			against: 'USD',
+			text: 'The peso convertible fixed at one US dollar, a rate kept until early 2002.',
+			tier: 'B'
+		},
+		wiki('Argentine peso', [
+			'the international exchange rate was fixed by the Central Bank at 1 peso to 1 U.S. dollar',
+			'valued the peso convertible de curso legal at one US dollar at its introduction in 1992, which was maintained until early 2002.'
+		])
+	),
+	event(
+		{
+			currency: 'ARS',
+			date: '2002',
+			kind: 'float',
+			text: 'The peso’s fixed rate abandoned in January, after the crisis of 2001: it fell to four to the dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Argentine peso',
+			'After the financial crisis of 2001, the fixed exchange rate system was abandoned in January 2002, and the exchange rate fluctuated, up to a peak of four pesos to one dollar (a 75% devaluation) at the time.'
+		)
+	),
+	event(
+		{
+			currency: 'ARS',
+			date: '2023-12-12',
+			kind: 'devaluation',
+			rate: 800,
+			against: 'USD',
+			text: 'The official rate devalued by 54%, from 366.5 pesos to the dollar.',
+			tier: 'B'
+		},
+		wiki(
+			'Argentine peso',
+			'economy minister Luis Caputo changed the official exchange rate to 800 pesos to the dollar from the previous 366.5, a devaluation of 54%.'
+		)
+	),
+	event(
+		{
+			currency: 'MYR',
+			date: '1998',
+			kind: 'peg',
+			rate: 3.8,
+			against: 'USD',
+			text: 'The ringgit pegged at 3.80 to the US dollar, in September, during the Asian financial crisis.',
+			tier: 'B'
+		},
+		wiki(
+			'Malaysian ringgit',
+			'before the Central Bank of Malaysia moved to peg the ringgit to the dollar in September 1998, maintaining its 3.80 ringgit value while remaining floated against other currencies.'
+		)
+	),
+	event(
+		{
+			currency: 'MYR',
+			date: '2005-07-21',
+			kind: 'float',
+			text: 'The ringgit’s peg to the US dollar ended, straight after the renminbi’s.',
+			tier: 'B'
+		},
+		wiki(
+			'Malaysian ringgit',
+			"On 21 July 2005, Central Bank of Malaysia announced the end of the peg to the US dollar immediately after China's announcement of the end of the renminbi peg to the dollar."
+		)
 	)
 ];
 

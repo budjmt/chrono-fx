@@ -476,8 +476,18 @@
 		events.flatMap((e) => {
 			const s = timeline.segments.find((s) => s.currency === e.currency);
 			if (!s) return [];
-			const at = yOfYear(yearOf(Number(e.date.slice(0, 4)), e.date));
-			if (at < y(s.start) || at > (s.present ? height : y(s.end))) return [];
+			const year = Number(e.date.slice(0, 4));
+			const lo = y(s.start);
+			const hi = s.present ? height : y(s.end);
+			let at = yOfYear(yearOf(year, e.date));
+			// Dated by its year only, in the year the currency starts or ends: just inside its line
+			// (the won pegged in 1962, the year it came back).
+			const yearOnly = e.date.length === 4;
+			if (at < lo && yearOnly && timeline.rows[s.start.row]!.event.year === year)
+				at = lo + 0.7 * rem;
+			else if (at > hi && yearOnly && timeline.rows[s.end.row]!.event.year === year)
+				at = hi - 0.7 * rem;
+			if (at < lo || at > hi) return [];
 			const text = `${code(e.currency)} ${KIND[e.kind]}, ${dateOf(e.date)}`;
 			return [{ e, x: x(s.lane), y: at, text }];
 		})
