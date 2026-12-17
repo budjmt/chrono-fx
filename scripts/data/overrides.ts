@@ -8757,6 +8757,26 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Los productos de sus riquezas ascendieron en 1863 á $226,328 segun declaracion de los propietarios'
 		)
 	},
+	// After the amount: “2 Rp.”.
+	'X-TZR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Fahrplan der Tanganjikabahn, gültig vom 1. Juli 1914 (Daressalam), Bemerkungen, no. 3',
+			'https://archive.org/details/tanganyika-railway-timetable-1914/page/n0',
+			'auf der Strecke Morogoro - Itigi beim Zugführer Moskitonetze zum Preise von 2 Rp. für das Stück und die Nacht erhältlich'
+		)
+	},
+	// After the amount: “200.000 fr.”.
+	MAF: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Empire chérifien, Protectorat de la République française au Maroc, Budget de l’exercice 1925 (Casablanca, Imprimeries réunies de La Vigie marocaine et du Petit Marocain, 1925), p. XI',
+			'https://archive.org/details/sc_0001086003_00000001739245/page/n16',
+			'il a été prévu un crédit de 200.000 fr. qui permettra de servir à ces établissements un léger intérêt'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9821,6 +9841,38 @@ export const CITED_SYMBOLS: Record<
 			'Íñigo Abbad y Lasierra, Historia geográfica, civil y natural de la Isla de San Juan Bautista de Puerto-Rico, annotated by José Julián Acosta (Puerto-Rico, Imprenta de Acosta, 1866), p. 230, editor’s note',
 			'https://archive.org/details/historiageografi00abba/page/n249',
 			'Los productos de sus riquezas ascendieron en 1863 á $226,328 segun declaracion de los propietarios'
+		)
+	},
+	'X-VEV': {
+		symbol: 'V.',
+		cite: read(
+			'Memoria que la Comisión encargada de erigir e inaugurar las estatuas del general Guzmán Blanco presenta a la legislatura nacional de Venezuela en 1876 (Caracas, Imprenta de El Demócrata, 1876), p. IX',
+			'https://archive.org/details/memoriaquelacom01unkngoog/page/n15',
+			'Estos techos fueron contratados con el Sr. Augusto Lemoine, por la cantidad de V. 31.500'
+		)
+	},
+	'X-EGQ': {
+		symbol: 'P. T.',
+		cite: read(
+			'Egyptian State Railways, Report on the Egyptian State Railways & Telegraphs and Light Railways of Egypt (1883), p. 27, chapter VII, Ligne de Hélouan',
+			'https://archive.org/details/reportonegyptia00algoog/page/n29',
+			'Les recettes ont été de P. T. 808.364 et les dépenses de P. T. 468.927.'
+		)
+	},
+	'X-TZR': {
+		symbol: 'Rp.',
+		cite: read(
+			'Fahrplan der Tanganjikabahn, gültig vom 1. Juli 1914 (Daressalam), Bemerkungen, no. 3',
+			'https://archive.org/details/tanganyika-railway-timetable-1914/page/n0',
+			'auf der Strecke Morogoro - Itigi beim Zugführer Moskitonetze zum Preise von 2 Rp. für das Stück und die Nacht erhältlich'
+		)
+	},
+	MAF: {
+		symbol: 'fr.',
+		cite: read(
+			'Empire chérifien, Protectorat de la République française au Maroc, Budget de l’exercice 1925 (Casablanca, Imprimeries réunies de La Vigie marocaine et du Petit Marocain, 1925), p. XI',
+			'https://archive.org/details/sc_0001086003_00000001739245/page/n16',
+			'il a été prévu un crédit de 200.000 fr. qui permettra de servir à ces établissements un léger intérêt'
 		)
 	},
 	'X-LTS': {
