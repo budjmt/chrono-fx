@@ -943,6 +943,11 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(run(1000, 'X-PTR', 1900, 'EUR', 2020).ok).toBe(true);
 		expect(run(1, 'X-RUE', 1900, 'USD', 2020).ok).toBe(false);
 		expect(run(1, 'X-RUE', 1900, 'USD', 2020, 'cti').ok).toBe(true);
+		// R-099: Russia's prices 1885–1912 from Gregory's Table A.1 (Podtiagin, 1913 = 100), B, on
+		// Arnold's base, so a rouble of 1900 reaches 1913 and the war years.
+		near(amount(run(1, 'X-RUE', 1885, 'X-RUE', 1913)), 100 / 75.4, 1e-6);
+		near(amount(run(1, 'X-RUE', 1910, 'X-RUE', 1915)), 130 / 94.4, 1e-6);
+		expect(tierAt(history.cpi.RU!, 1911)).toBe('B');
 		// The forint's predecessor in 1913 is the common krone.
 		near(amount(run(1, 'USD', 1913, 'X-AHK', 1913)), 4.94, 0.01);
 		expect(tierAt(history.fx['X-ATK']!, 1922)).toBe('D');

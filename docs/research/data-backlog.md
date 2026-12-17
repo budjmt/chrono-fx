@@ -202,7 +202,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
     Continental currency (R-093; added the same day as `X-USC`, by Pennsylvania's scale of
     depreciation, 1775–1781), the assignat (R-094), occupation money of 1932–45 (R-095) and Russia's
     money of 1917–24 (R-096; Soviet Russia's roubles and the chervonets added 2026-12-16, with prices 1913–23 and
-    months from 1918 in R-098; Ukraine and the White governments still open).
+    months from 1918 in R-098, joined to 1885–1912 from Gregory 1982 in R-099; Ukraine and the White governments
+    still open).
   - **The cause of Brazil's 1.19** is unknown (the IMF converted at about 2,311 cruzeiros reais to the real, not 2,750); worth
     reporting to the IMF and the World Bank. Brazil's central bank is now the source for 1960–94.
 - **Prices before 1945 that don't join ours.** The League's 1942/44 yearbook (table 95, pp. 196–199) has cost-of-living
@@ -254,7 +255,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
   2. ~~Currencies before 1914 and between the wars~~: done 2026-12-04, see `m0-data-sources.md`, "Older currencies, and sources for them".
      **Needs files that couldn't be fetched from here:**
      - Soviet prices 1913–90: the article on consumer price indices and real wages in the USSR (_Modern History of Russia_, St Petersburg
-       University, 2025). It would join Russia's 1853–1910 run to 1989 and cover every Soviet ruble.
+       University, 2025). It would join Russia's 1853–1923 run to 1989 and cover every Soviet ruble.
      - China 1950–62: _China Compendium of Statistics 1949–2008_, consumer prices (the online yearbook starts in 1978). For 1937–57,
        "Prices in Communist China" (_Journal of Asian Studies_) has Shanghai's cost of living on both sides of 1949. **Done
        (2026-12-13):** the Compendium's consumer prices cover 1950–77, joined to BIS at 1978. "Prices in Communist China"

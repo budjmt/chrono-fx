@@ -1863,6 +1863,27 @@ the user decided), with display-only links at par from the currency each replace
   p. 200), so none of these can be valued in dollars, and the yuans stop in 1941.
 - **Open:** a value for the yen in 1942–1945, which would carry the yuans and South-East Asia's occupation money.
 
+### Russia's prices, 1885–1912, from Gregory (2026-12-16, R-099)
+
+Russia's prices had a gap in 1911–1912 between Clio Infra's run (1853–1910) and Arnold's (1913–1923). Filled in
+`scripts/data/sources/soviet.ts` with the user's choices: Gregory's index replaces Clio Infra from 1885, and the
+broadest of his three indices is used.
+
+- **Source:** Gregory, _Russian National Income, 1885–1913_ (Cambridge University Press, 1982; figures cited as
+  facts), Table A.1, p. 205, column (2c): average retail prices of 66 goods in various regional markets (Podtiagin),
+  weighted by workers' budgets, 1913 = 100, from Strumilin, _Ocherki ekonomicheskoi istorii Rossii i SSSR_ (1966),
+  p. 89. Read from the page image of a copy in the user's cache and checked against column 1÷2c (retail sales over
+  the index). B.
+- **Join:** the same base as Arnold's index (1913 = 100), so 1885–1923 is one run. Clio Infra's rates carry it back
+  to 1853, joined at 1885 (C).
+- **The other two indices** (Petersburg, 27 goods, rent excluded; Moscow–Petersburg, 39 goods) rise 11% and 6%
+  from 1910 to 1913, against Podtiagin's 6%.
+- **Clio Infra against Gregory, 1885–1910:** Clio's rates swing far harder: −22% in 1893 and in 1894, +27% in 1907,
+  −12% in 1910, where Podtiagin's index moves −11%, −16%, +13% and −4%, and the two capitals' indices less still.
+  Its source isn't stated.
+- **Not used:** Markevich and Harrison, "Great War, Civil War, and Recovery: Russia's National Income, 1913 to 1928"
+  (Maddison Project WP-2, 2011): national income at 1913 prices, with no price index.
+
 ### Soviet Russia's prices and rates by month, 1913–1924 (2026-12-16, R-096, R-098)
 
 Russia (`RU`) had no prices between Clio Infra's run (1853–1910) and 1989, so the roubles of 1918–1924 had yearly
@@ -1879,7 +1900,7 @@ recommendations: a run of its own; an episode from 1918; 1922's rate revised).
   `R-098-russia-months/data/`.
 - **Yearly prices (derived):** 1913 = 100; each year the mean of its figures, log-linear by day. 1914–15 C (Table
   9's yearly figures), 1916–17 D (few figures; the retail index joined to the Labour index in January 1918 without
-  an overlap), 1918–23 C. A run of its own: no index has been found for 1911–12, so breaks at 1913 and 1989.
+  an overlap), 1918–23 C. Joined since R-099 to Gregory's index for 1885–1912 (next section); a break at 1989.
 - **Months:** an episode for `RU`, 1918–1924 (`HYPERINFLATIONS`). Prices: each month's mean of the Labour index,
   January 1918 – February 1924, C. Rates: the paper rouble (`X-RUE`) and the roubles of 1922 (`X-SUA`) and 1923
   (`X-SUC`) from Table 26's official dollar, December 1922 – February 1924, C; January–November 1922 between the

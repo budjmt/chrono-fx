@@ -2438,6 +2438,21 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/confederatestate00schw'
 		}
 	},
+	'gregory-1982': {
+		id: 'gregory-1982',
+		name: 'Gregory, Russian National Income, 1885–1913 (1982)',
+		url: 'https://doi.org/10.1017/CBO9780511572500',
+		license: '© Cambridge University Press, 1982; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Gregory, P. R.',
+			date: '1982',
+			title: 'Russian national income, 1885–1913',
+			detail: 'Table A.1 (p. 205)',
+			publisher: 'Cambridge University Press',
+			url: 'https://doi.org/10.1017/CBO9780511572500'
+		}
+	},
 	'arnold-1937': {
 		id: 'arnold-1937',
 		name: 'Arnold, Banks, Credit, and Money in Soviet Russia (1937)',

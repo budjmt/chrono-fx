@@ -171,6 +171,12 @@ export const CONTEXT: Record<
 		context:
 			'The assignat and the mandat territorial, 1791–1796: the Seine department’s official table of the value in coin of 100 paper livres, by ten or five days, drawn up in 1797 for settling private debts; the year’s mean, valued at the coin livre’s silver.'
 	},
+	'gregory-1982': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Russia’s prices, 1885–1913: Podtiagin’s index of average retail prices of 66 goods in various regional markets, weighted by workers’ budgets, 1913 = 100, as Gregory gives it from Strumilin. It joins Arnold’s index, also 1913 = 100.'
+	},
 	'arnold-1937': {
 		group: 'fx',
 		tier: 'C',

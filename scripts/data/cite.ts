@@ -1567,6 +1567,15 @@ export const BOOKS = {
 		file: '.cache/books/w9230.pdf',
 		offset: 0
 	},
+	// R-099: Table A.1, consumer price indices 1885–1913 (Strumilin's, as Gregory gives them). A copy
+	// in the user's cache; printed page = PDF page − 10.
+	'gregory-1982': {
+		citation:
+			'Gregory, P. R. (1982). Russian National Income, 1885–1913. Cambridge: Cambridge University Press',
+		url: 'https://doi.org/10.1017/CBO9780511572500',
+		file: '.cache/books/gregory-1982.pdf',
+		offset: 10
+	},
 	'arnold-1937': {
 		citation:
 			'Arnold, A. Z. (1937). Banks, Credit, and Money in Soviet Russia. New York: Columbia University Press',

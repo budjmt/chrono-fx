@@ -136,7 +136,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-096](#r-096) | Russia and Ukraine, 1917–1924                                                    | P3  | open       | Claude Code |                                              |
 | [R-097](#r-097) | Colonial currencies and predecessors still missing                               | P3  | open       |             |                                              |
 | [R-098](#r-098) | Soviet Russia, 1922–1924: months for the short-lived roubles                     | P3  | done       | Claude Code |                                              |
-| [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | open       |             |                                              |
+| [R-099](#r-099) | Russia's prices, 1910–1913: joining the imperial index to the Soviet one         | P3  | done       | Claude Code |                                              |
 | [R-100](#r-100) | Currency events: pegs, devaluations, revaluations and floats                     | P3  | open       |             |                                              |
 
 Next free ID: **R-101**.
@@ -1367,6 +1367,11 @@ both 1910 and 1913. Until one is, imperial roubles of before 1911 can't be carri
   _Memorandum on Prices_ or _Statistical Year-Book_ (1913 = 100, with 1912?); Kondratiev's Conjuncture Institute
   wholesale index; Strumilin; Gregory, _Russian National Income, 1885–1913_ (1982), whose deflators cover 1913.
 - **Acceptance:** S1–S5; the join proposed with its arithmetic, and the series it would change.
+- **Done 2026-12-16 (Claude Code, the user's decisions):** Gregory (1982), Table A.1, p. 205, read from a copy in
+  the user's cache: Strumilin's retail indices for 1885–1913, 1913 = 100, the same base as Arnold's. Podtiagin's
+  (66 goods in regional markets) replaces Clio Infra from 1885 (B); Clio's rates are joined to it at 1885. Russia's
+  prices now run 1853–1923 unbroken. Clio's Russian rates swing far more than any of Gregory's three indices, and
+  their source is still unknown. Markevich and Harrison (2011) has no price index. See m0-data-sources.md.
 
 <a id="r-100"></a>
 

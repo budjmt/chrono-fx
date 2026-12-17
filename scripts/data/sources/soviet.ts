@@ -339,13 +339,33 @@ const chervonets: Point[] = [
 export const SOVIET_FX: Point[] = [...halves, ...late, ...scaled, ...chervonets];
 
 /**
+ * Russia's prices 1885–1912, 1913 = 100: Podtiagin's retail index of 66 goods in regional markets,
+ * column (2c) of Gregory's Table A.1, from Strumilin (1966), p. 89 (R-099). Same base as Arnold's.
+ */
+const PODTIAGIN = [
+	75.4, 73.1, 74.1, 75.4, 72.8, 70.4, 85.6, 88.2, 78.8, 66.4, 62.3, 62.2, 72.2, 79.2, 78.3, 76.0,
+	77.9, 79.0, 77.8, 80.1, 84.6, 91.0, 102.7, 103.3, 98.6, 94.4, 94.6, 101.5
+];
+const TABLE_A1 = book('gregory-1982', 205, [
+	'markets (Podtiagin)',
+	'the Podtiagin index encompasses 66'
+]);
+export const RU_PRICES_1885: { year: Year; value: number; tier: Tier; note: string }[] =
+	PODTIAGIN.map((value, i) => ({
+		year: 1885 + i,
+		value,
+		tier: 'B' as Tier,
+		note: `Russia’s prices: average retail prices of 66 goods in various regional markets (Podtiagin), weighted by workers’ budgets, 1913 = 100, as Gregory gives them from Strumilin (1966). On the same base as Arnold’s index, which follows from 1913. ${citeText(TABLE_A1)}`
+	}));
+
+/**
  * Russia's prices, 1913 = 100, by year (derived): Table 9's retail index for 1914 and 1915 (yearly)
  * and 1916–1917 (quarterly, then monthly from July 1917), the Labour Statistics index from January
  * 1918; each year the mean of its figures log-linear by day. A run of its own: nothing joins it to
- * Clio Infra's, which ends in 1910 (R-098).
+ * Gregory's 1885–1912, on the same base (R-098, R-099).
  */
 const RETAIL_AND_LABOUR: Dated[] = [...RETAIL_1916, ...LABOUR];
-const PRICE_SOURCES = `Russia’s prices: Arnold (1937), Table 9 (retail prices, 1913 = 1) to 1917 and the All-Union index of the Department of Labour Statistics from 1918 (Tables 15, 19 and 27), averaged over the year from its figures for the first of each month (quarters in 1916), log-linear between them. No index has been found for 1911 and 1912, so these can’t be compared with earlier prices or later ones.`;
+const PRICE_SOURCES = `Russia’s prices: Arnold (1937), Table 9 (retail prices, 1913 = 1) to 1917 and the All-Union index of the Department of Labour Statistics from 1918 (Tables 15, 19 and 27), averaged over the year from its figures for the first of each month (quarters in 1916), log-linear between them. Before 1913, Gregory’s index on the same base.`;
 export const RU_PRICES: { year: Year; value: number; tier: Tier; note: string }[] = [
 	{ year: 1913, value: 100, tier: 'C', note: `${PRICE_SOURCES} ${citeText(TABLE_9)}` },
 	{ year: 1914, value: 101, tier: 'C', note: `${PRICE_SOURCES} ${citeText(TABLE_9)}` },
@@ -416,6 +436,7 @@ export const RU_MONTHLY_RATES: CuratedRates[] = [
 ];
 
 export const SOVIET_CITES = [
+	TABLE_A1,
 	TABLE_9,
 	TABLE_15,
 	TABLE_19,
