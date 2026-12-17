@@ -1177,7 +1177,10 @@ The catalog has the occupation złoty (`X-PLG`) and nothing like it elsewhere. C
   reichsmark at a rate of 250 dinars = 1 reichsmark", which is doubtful (the same figure is the Yugoslav dinar's
   1937 tourist rate to the pound, and the kuna, also at par with the dinar, was 20); no other source found.
   Lemkin, _Axis Rule in Occupied Europe_ (1944), which reprints the occupation decrees, is lending-only on
-  archive.org (401), so it was left. The Japanese issues: Wikipedia's articles give no rates.
+  archive.org (401), so it was left. The Japanese issues: Wikipedia's articles give no rates. The League's _Money and
+  Banking 1942/44_ (pp. 33, 223) has the Serbian National Bank (founded by the German Military Commander on 29 May
+  1941; no balance sheet published) and its note circulation (an estimated 10,000 million dinars in June 1942,
+  against some 6,300 million in April 1941), but no rate to the Reichsmark.
 
 <a id="r-096"></a>
 
@@ -1317,6 +1320,11 @@ both 1910 and 1913. Until one is, imperial roubles of before 1911 can't be carri
   (Bulletin 284, p. 328): the Ministry of Commerce and Industry's wholesale index, 66 commodities, 1890–1899 = 100:
   1909 127.8, 1910 128.9, 1911 130.9, 1912 139.1, read from the page image. It ends with 1912 ("compiled from the
   1912 report"), and it moves unlike Clio Infra's (1909 to 1910: +0.9% against −11.7%), so it joins neither end.
+  The League of Nations' _Memorandum on Currency and Central Banks, 1913–1924_ (1925), Table VIII, and its _Statistical
+  Year-Books_ (1929, 1931/32: Gosplan's index to 1926, then the Central Statistical Office's) start Russia's
+  index at 1913. Archive.org (searched in English and Russian)
+  has the Ministry's _Svod tovarnykh tsen_ only for 1890–1895 (1896), and nothing by Strumilin or the Conjuncture
+  Institute.
 - **Leads (unverified):** the Ministry's _Summary of Prices_ for 1913 and 1914; the League of Nations'
   _Memorandum on Prices_ or _Statistical Year-Book_ (1913 = 100, with 1912?); Kondratiev's Conjuncture Institute
   wholesale index; Strumilin; Gregory, _Russian National Income, 1885–1913_ (1982), whose deflators cover 1913.
