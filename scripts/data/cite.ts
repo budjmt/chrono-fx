@@ -1761,13 +1761,7 @@ export const BOOKS = {
 		file: '.cache/sources/ar1956.pdf',
 		offset: 13
 	},
-	'imf-ar-1957': {
-		citation:
-			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1957',
-		url: 'https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1957.pdf',
-		file: '.cache/sources/ar1957.pdf',
-		offset: 13
-	},
+	// 'imf-ar-1957' is defined below, with the R-024 sources.
 	'imf-ar-1958': {
 		citation:
 			'International Monetary Fund, Annual Report of the Executive Directors for the fiscal year ended April 30, 1958',
