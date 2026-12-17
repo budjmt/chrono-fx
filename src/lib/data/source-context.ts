@@ -187,6 +187,12 @@ export const CONTEXT: Record<
 		context:
 			'Colonial pounds of account in grams of silver: McCusker’s rates of exchange on London, at sterling’s silver, for New York, Pennsylvania, Virginia, New Jersey, Maryland, North and South Carolina and Georgia, with gaps where his tables have none. Delaware’s is Pennsylvania’s (D). A market rate, not a coin’s standard.'
 	},
+	'metz-1990': {
+		group: 'fx',
+		tier: 'D',
+		context:
+			'Cologne’s albus of account in grams of silver, 1704–1790, from Metz’s tables of the Lower Rhine’s money, and to 1815 by his yearly rate of the thaler in albus.'
+	},
 	'allen-unger-europe': {
 		group: 'fx',
 		tier: 'C',

@@ -141,6 +141,7 @@ import { ONS_FROM, onsCpi } from './sources/ons.js';
 import {
 	ancientSeries,
 	barleyRatios,
+	SAINT_DOMINGUE,
 	scotsPerSterling,
 	wageRatios,
 	wheatRatios
@@ -1966,6 +1967,30 @@ async function main() {
 			}
 		if (anchors.length)
 			market[p.id] = { start: anchors[0]!.year, values: [], segments: [], anchors, hub: 'GBP' };
+	}
+	// Currencies pegged to one with a market rate take the same rate times the peg, so the two stay at
+	// their par under every method (the livre of Saint-Domingue to the livre tournois, R-024).
+	for (const [id, base, rows] of [['X-HTL', 'X-XLT', SAINT_DOMINGUE]] as const) {
+		const b = market[base];
+		if (!b) continue;
+		const anchors: SeriesAnchor[] = [];
+		for (const r of rows)
+			for (let y = r.years[0]; y <= r.years[1]; y++) {
+				const a = b.anchors!.find((x) => x.year === y);
+				if (!a) continue;
+				anchors.push({
+					year: y,
+					span: 0,
+					value: sig(a.value * r.units),
+					tier: worstTier([a.tier, r.tier]),
+					source: a.source,
+					note: noteIdx(
+						`${r.note} ${citeText(r.cite)} The livre tournois at its market rate, London’s rate on Paris (Denzel, via Clio Infra).`
+					)
+				});
+			}
+		if (anchors.length)
+			market[id] = { start: anchors[0]!.year, values: [], segments: [], anchors, hub: b.hub };
 	}
 
 	const wheat = await wheatRatios();

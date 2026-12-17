@@ -159,6 +159,30 @@ describe('golden: historical exchange rates', () => {
 		expect(s.ok && s.tier).toBe('C');
 	});
 
+	it('the Mauritian dollar at two rupees (Chalmers), 1820–1876', () => {
+		const r = run(1, 'X-MUD', 1850, 'INR', 1850);
+		near(amount(r), 2, 0.001);
+		expect(r.ok && r.tier).toBe('C');
+		near(amount(run(1, 'X-MUD', 1830, 'X-INM', 1830)), 2, 0.001);
+	});
+
+	it('Cologne’s albus from Metz to 1815, held through the French years', () => {
+		// 1800: 0.176 g of silver; the Prussian thaler of 16.704 g is about 95 albus.
+		const r = run(95, 'X-DEA', 1800, 'X-DET', 1800);
+		near(amount(r), (95 * 0.176) / 16.704, 0.005);
+		expect(r.ok && r.tier).toBe('D');
+	});
+
+	it('the livre of Saint-Domingue: the colonial par, and the Gazette’s rates (McCusker)', () => {
+		const r = run(150, 'X-HTL', 1750, 'X-XLT', 1750);
+		near(amount(r), 100, 0.001);
+		expect(r.ok && r.tier).toBe('C');
+		const s = run(157.78, 'X-HTL', 1766, 'X-XLT', 1766);
+		near(amount(s), 100, 0.001);
+		// The Gazette's rate is B, but the path runs through the livre tournois's market rate (C).
+		expect(s.ok && s.tier).toBe('C');
+	});
+
 	it('the Romanian leu at par with the franc before its yearly rates (1867–1881)', () => {
 		const r = run(1, 'X-ROE', 1870, 'X-FRR', 1870);
 		near(amount(r), 1, 0.001);

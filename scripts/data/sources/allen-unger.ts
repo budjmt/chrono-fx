@@ -13,6 +13,7 @@ import { book, citeText, read, wiki } from '../cite.js';
 import type { AncientAnchor, AncientSeries } from './ancient.js';
 import { TROY_OUNCE } from './bullion.js';
 import { cached } from './fetch.js';
+import { metzCologneAlbus } from './metz.js';
 
 /** The DANS edition's Currencies table (CC0): doi:10.17026/dans-zsu-xavf. */
 export const ALLEN_UNGER_URL =
@@ -722,19 +723,20 @@ const EUROPEAN_UNITS: {
 	},
 	{
 		// R-024, 2026-12-15, by the user's decision: Cologne's albus of account, 1386–1777, where
-		// Ebeling and Irsigler's table ends (Allen–Unger repeats 1777's value to 1797). Its jumps in
+		// Ebeling and Irsigler's table ends (Allen–Unger repeats 1777's value to 1797). From 1704
+		// Metz's table takes over (metz.ts, 2026-12-16, the user's choice). Its jumps in
 		// 1494, 1511 and 1566 are coin reforms; from 1512 the albus of account is the Raderalbus.
 		// Allen–Unger lists 1511 and 1566 twice: the source's value and its alternative. Its equal
 		// yearly steps suggest values interpolated between benchmarks: D.
 		id: 'X-DEA',
 		geography: 'Cologne',
 		name: 'Cologne Albus',
-		ranges: [[1386, 1777]],
+		ranges: [[1386, 1703]],
 		factor: 1,
 		tier: 'D',
 		keep: { 1511: 1.032, 1566: 0.499 },
 		describe: (g, y) =>
-			`Cologne’s albus of account held ${g.toFixed(3)} g of silver, ${y}: Ebeling and Irsigler (1976), as Allen–Unger give it (Global Commodity Prices, “Cologne Albus”). Rated D: it moves by equal steps for years at a time, which suggests values interpolated between benchmarks. Its jumps in 1494, 1511 and 1566 are coin reforms; the source gives 0.750 g, 0.520 g and 0.472 g as possible values for those years. From 1512 the albus of account is the heavier Raderalbus, which then lost half its silver by 1565, as Metz’s high inflation of 1511–1560 has it. Metz gives 1.737 g in 1399 and 0.178 g in 1784. ${ALBUS_CITES.map(citeText).join(' ')}`
+			`Cologne’s albus of account held ${g.toFixed(3)} g of silver, ${y}: Ebeling and Irsigler (1976), as Allen–Unger give it (Global Commodity Prices, “Cologne Albus”). Rated D: it moves by equal steps for years at a time, which suggests values interpolated between benchmarks. Its jumps in 1494, 1511 and 1566 are coin reforms; the source gives 0.750 g, 0.520 g and 0.472 g as possible values for those years. From 1512 the albus of account is the heavier Raderalbus, which then lost half its silver by 1565, as Metz’s high inflation of 1511–1560 has it. Metz gives 1.737 g in 1399 and 0.178 g in 1784; his yearly table is used from 1704. ${ALBUS_CITES.map(citeText).join(' ')}`
 	},
 	{
 		// R-024, 2026-12-15: the kingdom of Navarre's penny (dinero), from Hamilton.
@@ -820,6 +822,8 @@ export async function europeanUnits(): Promise<AncientSeries[]> {
 			return { id: u.id, hub: u.hub ?? ('XAG' as const), reach: 0, anchors: parts.flat() };
 		})
 	);
+	// Cologne's albus goes on in Metz's table from 1704 (metz.ts).
+	series.push({ id: 'X-DEA', hub: 'XAG', reach: 0, anchors: metzCologneAlbus() });
 	// A currency may take two series in turn (Valencia's lliura: Hamilton's diner, then Feliu).
 	return [...Map.groupBy(series, (s) => s.id).values()].map((group) => ({
 		...group[0]!,

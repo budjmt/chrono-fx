@@ -1193,6 +1193,36 @@ export const FX_PEGS: {
 			'In 1936, one Tongan pound was devalued to be worth 16 shillings sterling, setting the Tongan pound equal to the Australian pound.'
 		])
 	},
+	// R-024 (2026-12-16, the user's choice): Mauritius's colonial dollar at two rupees, as Chalmers says it was
+	// reckoned, not the legal 4 shillings of 1826, which he says did not hold. Before 1835 by the Mughal
+	// rupee's silver (ancient.ts, MAURITIUS).
+	{
+		id: 'X-MUD',
+		to: 'INR',
+		ratio: 0.5,
+		years: [1835, 1876],
+		tier: 'C',
+		note: 'Derived from a fixed rate. The colonial dollar of account was still reckoned at two rupees, worth about 3s 8d, though the law rated it at 4 shillings; in about 1852–1866 British coin drove the rupee from the island. In 1877 the rupee replaced the dollar at two to one.',
+		cite: book('chalmers-1893', 366, [
+			'the Colonial dollar of account was still regarded as consisting of two rupees',
+			'worth about 3 s, 8d. sterling'
+		])
+	},
+	// R-024 (2026-12-16): the livre of Saint-Domingue against the franc; before 1796 against the livre tournois's
+	// silver (ancient.ts, SAINT_DOMINGUE).
+	{
+		id: 'X-HTL',
+		to: 'X-FRR',
+		ratio: 1.5 * (81 / 80),
+		years: [1801, 1813],
+		tier: 'D',
+		note: 'Derived from a fixed rate. The par of 150 to 100 livres tournois carried on to the gourde of 1813, with the franc at 81/80 livre: no rate is known for these years.',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 282',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'From 1727 till 1775, and well beyond that year, the par of exchange for the French colonies (other than Canada) was 150 livres colonial currency per 100 livres tournois.'
+		)
+	},
 	// R-024 (2026-12-16): the Romanian leu between its law of 1867 and its yearly rates (1882).
 	{
 		id: 'X-ROE',

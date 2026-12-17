@@ -1723,6 +1723,40 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   between the gold-coin points and stops them joining); 1071–1160; 1228–1235. Hellenistic and Ptolemaic prices
   (Delos, Reger; Ptolemaic papyri, von Reden) were not found in an open source this pass.
 
+### The livre of Saint-Domingue, 1672–1813, from McCusker (2026-12-16, R-024)
+
+`X-HTL` in `scripts/data/older-currencies.ts`, valued in `curation.ts` against the livre tournois: McCusker, _Money
+and Exchange in Europe and America, 1600–1775_ (1978), pp. 280–290, read in the user's borrowed copy by the Chrome
+worker (tables and pars checked against the page images; transcription in `.cache/research/mccusker/`).
+
+- **1672–1726:** the par of 133⅓ colonial livres to 100 livres tournois, "made law for all the French colonies by the
+  arrêt of 18 November 1672" (p. 282), C.
+- **1727–1763 and 1775–1789:** the par of 150 (p. 282: "From 1727 till 1775, and well beyond that year"), C.
+- **1764–1774:** yearly averages of the monthly rates on Paris in the _Gazette de Saint-Domingue_, tables 4.8 (Cap
+  Français, pp. 289) and 4.9 (Port-au-Prince, p. 290), B: Cap Français for 1764–1770, the two combined for 1771 as
+  McCusker does (152.88, derived), Port-au-Prince for 1772–1774, where Cap Français has only a few months.
+- **1790–1795 and 1801–1813:** the par carried on, D (the franc at 81/80 livre). 1796–1800 stay empty: the app has no
+  French money for them.
+- **Link:** to Haiti's first gourde in 1813 at 8 livres 5 sous (Wikipedia), which is the island's rating of the
+  piastre gourde in a price list of 1786 (p. 286, n. 90).
+
+### Cologne's albus to 1815, from Metz (2026-12-16, R-024)
+
+`scripts/data/sources/metz.ts` (source `metz-1990`): Metz, _Geld, Währung und Preisentwicklung: Der Niederrheinraum
+im europäischen Vergleich, 1350–1800_ (1990), as GESIS gives his tables (study ZA8055, supplied by the user; read
+from a copy in the user's cache, not committed).
+
+- **1704–1790:** table A.3.g (pp. 381 f.), the albus of account's silver: 0.245 g in 1704, 0.190 g 1758–1783,
+  0.176 g 1784–1790. Table 01's column for the same thing has 0.178 g for 1784–1790; A.3.g, the appendix table,
+  is used.
+- **1791–1815:** table 01, "Kurs des Talers" (pp. 82 ff.), yearly averages of the thaler in albus: 154 every year
+  1790–1814, 147 in 1815. The albus holds 1790's silver to 1814 and is 0.184 g in 1815 (derived).
+- Metz and Ebeling–Irsigler (Allen–Unger, to 1777) agree about 1700 (0.244 and 0.246 g) and part after: 0.212 against
+  0.241 g in 1740, 0.157 against 0.190 g in 1777. Metz is used from 1704, so the join has no step; the albus's values
+  for 1705–1777 rise by up to 18%. The user chose this over appending Metz in 1778 (an 18% step) or carrying
+  Ebeling–Irsigler on by the thaler rate.
+- All D. The 1815 link to the Prussian thaler is about 91 albus (16.704 g over 0.184 g, derived).
+
 ### Guatemala's peso, 1871–1920, from Young (2026-12-16, R-024)
 
 `scripts/data/sources/young.ts` (source `young-1925`): Young, _Central American Currency and Finance_ (Princeton,

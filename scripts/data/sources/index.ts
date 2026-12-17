@@ -405,6 +405,24 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'metz-1990': {
+		id: 'metz-1990',
+		name: 'Metz, Geld, Währung und Preisentwicklung (Cologne’s albus of account, 1704–1815)',
+		url: 'https://search.gesis.org/research_data/ZA8055',
+		license: 'GESIS data archive (study ZA8055); figures transcribed, the file not redistributed',
+		ref: {
+			type: 'dataset',
+			author: 'Metz, R.',
+			date: '1990',
+			title:
+				'Geld, Währung und Preisentwicklung: Der Niederrheinraum im europäischen Vergleich, 1350–1800',
+			detail:
+				'Table A.3.g (pp. 381 f.) and table 01, “Kurs des Talers” (pp. 82 ff.); GESIS study ZA8055',
+			publisher: 'GESIS – Leibniz-Institut für Sozialwissenschaften',
+			url: 'https://search.gesis.org/research_data/ZA8055',
+			retrieved: '2026-12-16'
+		}
+	},
 	'allen-unger-europe': {
 		id: 'allen-unger-europe',
 		name: 'Allen–Unger Global Commodity Prices database: Vienna’s pound (Pribram), the Danish skilling (Christiansen; Friis and Glamann), the lire of Genoa and Milan (Malanima), and the sueldos of Catalonia, Valencia and Majorca (Feliu), the Brabant groot (van der Wee), in silver; the Wallachian leu (Popa), in gold',

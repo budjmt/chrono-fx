@@ -2040,6 +2040,18 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   the same day by the market rates in Young, _Central American Currency and Finance_ (1925), p. 39, at the user's word:
   the peso fell from par with the dollar in 1874 to two to the dollar in 1895, so the legal par overstated it. Pars whose dates the articles leave open (El Salvador's franc peg, Mauritius's dollar, Macau's pataca, the baht's sterling pegs, the
   Yugoslav dinar's dollar peg, the tögrög's ruble par, Egypt's piastre and Nepal's rupee) are not filled.
+  Mauritius's colonial dollar is now valued at two rupees, 1820–1876 (C, the user's choice), from Chalmers (1893),
+  pp. 361–368: reckoned at two sicca rupees from 1810 and "still regarded as consisting of two rupees" after the
+  law of 1826 rated it at 4 shillings. The legal rating would differ by about 3% in most years.
+  Cologne's albus now runs to 1815 (D, the user's choice), from Metz (1990) as GESIS gives his tables (ZA8055, which
+  the user supplied): the albus's silver for 1704–1790 (table A.3.g), and the thaler at 154 albus every year from
+  1790 to 1814, 147 in 1815 (table 01), so the albus was still Cologne's money under France. Metz replaces Ebeling and
+  Irsigler from 1704 (they agree about 1700, then run 18% below him by 1777). The 1815 link to the Prussian thaler is
+  now about 91 albus (it was 106, from 1777's silver).
+  The livre of Saint-Domingue (`X-HTL`, 1672–1813) is added, from McCusker (1978), pp. 280–290, in the user's borrowed
+  copy: the colonial par of 133⅓ livres to 100 livres tournois (1672–1726), then 150 (C), the Gazette de
+  Saint-Domingue's yearly averages for 1764–1774 (B), and the par carried to 1813 at D (1796–1800 empty: the app has
+  no French money for them). It links to Haiti's first gourde at 8 livres 5 sous (1813, C).
   Predecessors, display only: the Danish rigsdaler courant to the Norwegian speciedaler (1.25, B), the Spanish dollar to
   the Costa Rican peso (1, C), the Korean yen to the North Korean won (par, B), the French franc to the Madagascar–Comores
   CFA franc (1.7, B) and to the CFP franc (2.40 in December 1945, B; a duplicate link of 2026-12-15 removed 2026-12-16). Not linked: Haiti's first gourde (it replaced

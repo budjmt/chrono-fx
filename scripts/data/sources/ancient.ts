@@ -20,6 +20,7 @@ import {
 	venetianLiraSilver
 } from './allen-unger.js';
 import type { Currency, CurrencyId, Tier, Year } from '../../../src/lib/domain/types.js';
+import { worstTier } from '../../../src/lib/domain/reliability.js';
 import { book, bookText, citeText, doc, read, wiki, type Citation, type DocId } from '../cite.js';
 import {
 	WEST_INDIES,
@@ -865,9 +866,10 @@ export const ANCIENT: Currency[] = [
 		minorUnits: 0,
 		issuers: [],
 		region: 'europe',
-		// The albus of account, from Allen–Unger's series after Ebeling and Irsigler; the Raderalbus from 1512.
+		// The albus of account, from Allen–Unger's series after Ebeling and Irsigler (the Raderalbus from
+		// 1512), then Metz's from 1704 (metz.ts) to 1815.
 		validFrom: 1386,
-		validTo: 1777,
+		validTo: 1815,
 		kind: 'national',
 		metal: 'XAG',
 		wiki: 'Albus'
@@ -10957,6 +10959,227 @@ const GOLD_IN_SILVER: {
 	}))
 ];
 
+/**
+ * Currencies held at a fixed number to one valued by its metal (a peg to a silver series): each year
+ * takes the base's silver times the rate, and the worse of the two tiers. Pegs in curation.ts need
+ * the base's yearly dollar values, which these bases don't have.
+ */
+export interface PegRow {
+	years: [Year, Year];
+	/** Units of this currency per unit of the base. */
+	units: number;
+	tier: Tier;
+	note: string;
+	cite: Citation;
+}
+
+function peggedAnchors(base: AncientAnchor[], rows: PegRow[], source: string): AncientAnchor[] {
+	const out: AncientAnchor[] = [];
+	const at = (y: Year) => base.find((a) => a.year - a.span <= y && y <= a.year + a.span);
+	for (const r of rows) {
+		let y = r.years[0];
+		while (y <= r.years[1]) {
+			const b = at(y);
+			if (!b) {
+				y++;
+				continue;
+			}
+			let e = y;
+			while (e + 1 <= r.years[1] && at(e + 1) === b) e++;
+			out.push({
+				year: (y + e) / 2,
+				span: (e - y) / 2,
+				value: b.value * r.units,
+				tier: worstTier([b.tier, r.tier]),
+				source,
+				note: `${r.note} ${citeText(r.cite)}`
+			});
+			y = e + 1;
+		}
+	}
+	return out;
+}
+
+/** The livre of Saint-Domingue in livres tournois (McCusker 1978, pp. 280–290). */
+export const SAINT_DOMINGUE: PegRow[] = [
+	{
+		years: [1672, 1726],
+		units: 4 / 3,
+		tier: 'C',
+		note: 'Derived from a fixed rate. The par set in Paris for all the French colonies: 133⅓ colonial livres to 100 livres tournois, made law by the arrêt of 18 November 1672 (a colonial currency already existed by 1650).',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 282',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'The par of exchange between France and her American colonies was 133⅓ livres colonial currency (monnaie du pays) per 100 livres tournois (monnaie de France) from perhaps as early as the 1640s to 1727.'
+		)
+	},
+	{
+		years: [1727, 1763],
+		units: 1.5,
+		tier: 'C',
+		note: 'Derived from a fixed rate. From 1727 the par was 150 colonial livres to 100 livres tournois, a loss of one-third.',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 282',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'From 1727 till 1775, and well beyond that year, the par of exchange for the French colonies (other than Canada) was 150 livres colonial currency per 100 livres tournois.'
+		)
+	},
+	{
+		years: [1764, 1764],
+		units: 152.16 / 100,
+		tier: 'B',
+		note: '152.16 livres of Saint-Domingue to 100 livres tournois, the year’s average of the monthly rates on Paris at Cap Français, February–December in the Gazette de Saint-Domingue (McCusker, table 4.8, p. 289).',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 289',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Cap Français) on Paris, 1764–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1765, 1765],
+		units: 154.8 / 100,
+		tier: 'B',
+		note: '154.80 livres of Saint-Domingue to 100 livres tournois, the year’s average of the monthly rates on Paris at Cap Français in the Gazette de Saint-Domingue (McCusker, table 4.8, p. 289).',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 289',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Cap Français) on Paris, 1764–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1766, 1766],
+		units: 157.78 / 100,
+		tier: 'B',
+		note: '157.78 livres of Saint-Domingue to 100 livres tournois, the year’s average of the monthly rates on Paris at Cap Français in the Gazette de Saint-Domingue (McCusker, table 4.8, p. 289).',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 289',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Cap Français) on Paris, 1764–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1767, 1767],
+		units: 159.83 / 100,
+		tier: 'B',
+		note: '159.83 livres of Saint-Domingue to 100 livres tournois, the year’s average of the monthly rates on Paris at Cap Français in the Gazette de Saint-Domingue (McCusker, table 4.8, p. 289).',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 289',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Cap Français) on Paris, 1764–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1768, 1768],
+		units: 154.74 / 100,
+		tier: 'B',
+		note: '154.74 livres of Saint-Domingue to 100 livres tournois, the year’s average of the monthly rates on Paris at Cap Français in the Gazette de Saint-Domingue (McCusker, table 4.8, p. 289).',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 289',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Cap Français) on Paris, 1764–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1769, 1769],
+		units: 155.31 / 100,
+		tier: 'B',
+		note: '155.31 livres of Saint-Domingue to 100 livres tournois, the year’s average of the monthly rates on Paris at Cap Français in the Gazette de Saint-Domingue (McCusker, table 4.8, p. 289).',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 289',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Cap Français) on Paris, 1764–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1770, 1770],
+		units: 155.29 / 100,
+		tier: 'B',
+		note: '155.29 livres of Saint-Domingue to 100 livres tournois, the year’s average of the monthly rates on Paris at Cap Français in the Gazette de Saint-Domingue (McCusker, table 4.8, p. 289).',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 289',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Cap Français) on Paris, 1764–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1771, 1771],
+		units: 152.88 / 100,
+		tier: 'B',
+		note: '152.88 livres of Saint-Domingue to 100 livres tournois (derived): the monthly rates on Paris at Cap Français to July and at Port-au-Prince from August, as McCusker combines them for 1771 (tables 4.8 and 4.9, pp. 289–290).',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 289',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Cap Français) on Paris, 1764–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1772, 1772],
+		units: 158.57 / 100,
+		tier: 'B',
+		note: '158.57 livres of Saint-Domingue to 100 livres tournois, the year’s average of the monthly rates on Paris at Port-au-Prince in the Gazette de Saint-Domingue (McCusker, table 4.9, p. 290); Cap Français has a few months only.',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 290',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Port-au-Prince) on Paris, 1765–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1773, 1773],
+		units: 158.78 / 100,
+		tier: 'B',
+		note: '158.78 livres of Saint-Domingue to 100 livres tournois, the year’s average of the monthly rates on Paris at Port-au-Prince in the Gazette de Saint-Domingue (McCusker, table 4.9, p. 290); Cap Français has a few months only.',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 290',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Port-au-Prince) on Paris, 1765–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1774, 1774],
+		units: 160.0 / 100,
+		tier: 'B',
+		note: '160.00 livres of Saint-Domingue to 100 livres tournois, the year’s average of the monthly rates on Paris at Port-au-Prince in the Gazette de Saint-Domingue (McCusker, table 4.9, p. 290); Cap Français has a few months only.',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 290',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'Rate of Exchange: St. Domingue (Port-au-Prince) on Paris, 1765–1775 (Livres St. Domingue Currency per 100 Livres Tournois of France)'
+		)
+	},
+	{
+		years: [1775, 1789],
+		units: 1.5,
+		tier: 'C',
+		note: 'Derived from a fixed rate. The par of 150 colonial livres to 100 livres tournois held “well beyond” 1775; the commercial rate was nearer 155, and a price list of 1786 rates the piastre gourde at 8 livres 5 sous of the island to 5 livres 5 sous tournois (157.14).',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 282',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'From 1727 till 1775, and well beyond that year, the par of exchange for the French colonies (other than Canada) was 150 livres colonial currency per 100 livres tournois.'
+		)
+	},
+	{
+		years: [1790, 1795],
+		units: 1.5,
+		tier: 'D',
+		note: 'Derived from a fixed rate. The par of 150 to 100 livres tournois, carried past McCusker’s years through the revolution in Saint-Domingue: no rate is known.',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 282',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'From 1727 till 1775, and well beyond that year, the par of exchange for the French colonies (other than Canada) was 150 livres colonial currency per 100 livres tournois.'
+		)
+	}
+];
+
+/** Mauritius's colonial dollar at two (sicca) rupees, 1820–1834 (Chalmers 1893). */
+const MAURITIUS: PegRow[] = [
+	{
+		years: [1820, 1834],
+		units: 0.5,
+		tier: 'C',
+		note: 'Derived from a fixed rate. From 1810 the island’s colonial dollar was reckoned at two sicca rupees, and was still so regarded after the law of 1826 rated it at 4 shillings. Valued here through the Mughal rupee, of which the sicca rupee was the Bengal form.',
+		cite: book('chalmers-1893', 363, 'continued to be regarded as equal to 2 sicca rupees')
+	}
+];
+
 export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XRD', hub: 'XAG', reach: REACH, anchors: anchorsOf(STANDARDS) },
 	{ id: 'X-XRS', hub: 'XAU', reach: REACH, anchors: anchorsOf(SOLIDUS_STANDARDS) },
@@ -11021,6 +11244,18 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-XFD', hub: 'XAG', reach: REACH, anchors: anchorsOf(DENIER_STANDARDS) },
 	{ id: 'X-XEP', hub: 'XAG', reach: REACH, anchors: anchorsOf(PENNY_STANDARDS) },
 	{ id: 'X-XLT', hub: 'XAG', reach: REACH, anchors: livreAnchors() },
+	{
+		id: 'X-HTL',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(livreAnchors(), SAINT_DOMINGUE, 'mccusker-1978')
+	},
+	{
+		id: 'X-MUD',
+		hub: 'XAG',
+		reach: 0,
+		anchors: peggedAnchors(anchorsOf(MUGHAL_STANDARDS), MAURITIUS, 'chalmers-1893')
+	},
 	{ id: 'X-XAR', hub: 'XAG', reach: REACH, anchors: anchorsOf(DRACHMA_STANDARDS) },
 	{ id: 'X-XBS', hub: 'XAG', reach: REACH, anchors: anchorsOf(SHEKEL_STANDARDS) },
 	{ id: 'X-EGB', hub: 'XAG', reach: REACH, anchors: anchorsOf(DEBEN_STANDARDS) },

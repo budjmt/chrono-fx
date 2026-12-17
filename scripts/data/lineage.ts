@@ -163,6 +163,10 @@ export const ANCIENT_LINK_QUOTES: [article: string, quote: string][] = [
 	],
 	['Paraguayan peso', 'It replaced the real at a rate of 8 reales = 1 peso.'],
 	[
+		'Haitian gourde',
+		'The first gourde was introduced in 1813 and replaced the livre at a rate of G 1 = 8 livres and 5 sous.'
+	],
+	[
 		'Swiss franc',
 		'It contained 6+2⁄3 grams of fine silver and was initially worth 1+1⁄2 livres tournois or 1.48 French francs.'
 	],
@@ -2069,6 +2073,10 @@ export const LINEAGE: LineageLink[] = [
 		regional: true,
 		note: 'Wallachia, under Ottoman suzerainty, used Ottoman and other foreign coin (“taleri turcești”, Romanian Wikipedia); its leu of account, of 40 para like the kuruş, is the catalogue’s next unit for the region. A regional successor shown for the lineage, not a changeover: no source gives a rate. The ratio is the two units’ values in the app’s data for 1774 (derived), about 1¼ kuruş to the leu.'
 	}),
+	link('X-HTL', 'X-HTA', '1813', 8.25, 'C', {
+		...WIKI('Haitian gourde', '2026-12-16'),
+		note: 'The first gourde “replaced the livre at a rate of G 1 = 8 livres and 5 sous”: the island’s old rating of the piastre gourde, the Spanish dollar, which a price list of 1786 gives as 8 livres 5 sous of Saint-Domingue (McCusker, Money and Exchange in Europe and America, p. 286, n. 90).'
+	}),
 	// R-024 (2026-12-16): regional successors for currencies that end with no named heir.
 	link('X-EGB', 'X-EGD', '-0322', 2.3407, 'D', {
 		...WIKI('Ptolemaic coinage', '2026-12-16'),
@@ -2142,11 +2150,11 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Navarre, conquered by Castile in 1512, kept its own money of account, which Charles V’s ordinances of 1524 tied to Castile’s: the silver real at 11 sueldos 4 dineros of Navarre (Heiss, 1869, as Spanish Wikipedia’s “Tarja” quotes him). At 12 dineros to the sueldo that is 136 pennies to the real, and 1,088 to the dollar of 8 reales (derived). The Real Provisión of 30 March 1524 agrees: a libra of 120 cornados (240 pennies) to 60 Castilian maravedís (Spanish Wikipedia, “Moneda en Navarra”). The app’s penny of 1446 held about 0.038 g of silver, the 1524 rate implies about 0.023 g: the coinage was debased between. Each converts by its own value, not through this link.'
 	}),
-	link('X-DEA', 'X-DET', '1815', 106.39, 'D', {
+	link('X-DEA', 'X-DET', '1815', 16.704 / ((0.176 * 154) / 147), 'D', {
 		...WIKI('Cologne', '2026-12-16'),
 		informational: true,
 		regional: true,
-		note: 'Cologne reckoned in albus until the French took the city: Ebeling and Irsigler’s tables run to 1797, and the Reichstaler went from 80 albus in 1680 to 100 in 1700 (German Wikipedia, “Reichstaler”). Cologne was French from 1794 to 1815, and “In 1815, at the Congress of Vienna, Cologne was made part of the Kingdom of Prussia”, whose thaler is the albus’s regional successor. A regional successor shown for the lineage, not a changeover: no source found gives a rate between the two, or says what money Cologne used under France. The ratio is the two units’ silver in the app’s data for 1777, the albus’s last (derived).'
+		note: 'Cologne reckoned in albus through the French years (1794–1814): Metz’s yearly rate of the thaler in albus runs to 1815 (154 from 1790 to 1814, 147 in 1815). “In 1815, at the Congress of Vienna, Cologne was made part of the Kingdom of Prussia”, whose thaler is the albus’s regional successor. A regional successor shown for the lineage, not a changeover: no source found names a rate between the albus and the Prussian thaler. The ratio is the two units’ silver in 1815 (derived): the thaler’s 16.704 g over the albus’s 0.184 g, about 91 albus.'
 	}),
 	// R-097 (2026-12-16): Puerto Rico's peso into the dollar, by statute.
 	link('X-PRP', 'USD', '1900-04-12', 1 / 0.6, 'A', {

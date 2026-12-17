@@ -10,7 +10,7 @@
  * China's yuan), there is no link.
  */
 import type { Currency, CurrencySubunit, Tier } from '../../src/lib/domain/types.js';
-import { book, doc, wiki, type Citation } from './cite.js';
+import { book, doc, read, wiki, type Citation } from './cite.js';
 
 interface Successor {
 	to: string;
@@ -196,6 +196,31 @@ export const OLDER: OlderCurrency[] = [
 				'It was introduced in 1828 by Governor Count Ioannis Kapodistrias and was subdivided into 100 lepta'
 		},
 		successors: [{ to: 'X-GRR', date: '1832', ratio: 1, article: 'Phoenix (currency)' }]
+	},
+	// R-024 (2026-12-16): the livre of Saint-Domingue, from McCusker (the user's borrowed copy).
+	{
+		id: 'X-HTL',
+		name: 'Saint-Domingue livre',
+		aliases: [
+			'livre',
+			'livre coloniale',
+			'livre des îles',
+			'monnaie du pays',
+			'livre St. Domingue currency',
+			'Saint-Domingue',
+			'St. Domingue',
+			'Haiti',
+			'French West Indies'
+		],
+		issuers: ['HT'],
+		region: 'americas',
+		years: [1672, 1813],
+		economy: 'HT',
+		cite: read(
+			'McCusker, J. J. (1978). Money and Exchange in Europe and America, 1600–1775: A Handbook. Chapel Hill: University of North Carolina Press, p. 282',
+			'https://archive.org/details/moneyexchangeine0000mccu',
+			'This was the origin of the one-quarter discount or one-third advance, which was made law for all the French colonies by the arrêt of 18 November 1672'
+		)
 	},
 	{
 		id: 'X-HTA',
