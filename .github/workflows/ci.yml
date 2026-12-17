@@ -28,7 +28,9 @@ jobs:
 
   # In three parts at once. The accessibility audits (@a11y) don't hold up a deploy for now:
   # a failure shows on the run, which still passes. The grid scroll (@grid) is the longest
-  # single test, so it runs on its own.
+  # single test, so it runs on its own, with the Firefox tests: beside the Chromium ones they
+  # took several times as long. (The grep matches the project's name, which is in each
+  # test's title path.)
   e2e:
     name: e2e (${{ matrix.part }})
     runs-on: ubuntu-latest
@@ -38,12 +40,12 @@ jobs:
       matrix:
         include:
           - part: main
-            args: --grep-invert "@a11y|@grid"
-            browsers: chromium firefox
-            optional: false
-          - part: grid
-            args: --grep @grid
+            args: --project desktop --project mobile --grep-invert "@a11y|@grid"
             browsers: chromium
+            optional: false
+          - part: grid and Firefox
+            args: --grep "@grid|firefox"
+            browsers: chromium firefox
             optional: false
           - part: accessibility
             args: --grep @a11y

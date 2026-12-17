@@ -244,9 +244,11 @@ test('a tap sets the year, and a long track keeps modern years apart', async ({ 
 
 test('the page lines up, with larger text too', async ({ page }) => {
 	const box = async (l: Locator) => (await l.boundingBox())!;
+	// Loaded once: the layout follows the width by CSS alone, so a resize is enough.
+	await page.setViewportSize({ width: 320, height: 850 });
+	await ready(page, '/');
 	for (const width of [320, 360, 384, 393, 412, 440]) {
 		await page.setViewportSize({ width, height: 850 });
-		await ready(page, '/');
 		const side = page.locator('.side').first();
 		const actions = await box(side.locator('.actions'));
 		const pin = await box(side.locator('.pin-button'));
@@ -262,11 +264,16 @@ test('the page lines up, with larger text too', async ({ page }) => {
 				document.documentElement.style.fontSize = s;
 				document.body.style.fontSize = '1rem';
 			}, size);
-			const header = await box(page.locator('main > header'));
-			for (const b of await page.locator('.tools button').all()) {
-				const { x, width: w } = await box(b);
-				expect(x + w, `${width} at ${size}`).toBeLessThanOrEqual(header.x + header.width + 1);
-			}
+			// The right edge of each tool button past the header's, measured all at once.
+			const past = await page.evaluate(() => {
+				const header = document.querySelector('main > header')!.getBoundingClientRect();
+				return [...document.querySelectorAll('.tools button')]
+					.map((b) => b.getBoundingClientRect())
+					.filter((r) => r.width > 0)
+					.map((r) => r.right - header.right);
+			});
+			expect(past.length).toBeGreaterThan(1);
+			for (const over of past) expect(over, `${width} at ${size}`).toBeLessThanOrEqual(1);
 			const summary = page.locator('#reliability > summary');
 			// Lines of its text: the disclosure arrow beside it is a box of its own, not a line.
 			const lines = await summary.evaluate((e) => {
@@ -300,8 +307,9 @@ test('the tools give up their labels in turn: Settings’s and Copy link’s fir
 		[891, 412, true, true],
 		[744, 1053, true, true]
 	] as const) {
+		// Loaded once, at the first size: the labels follow the width by CSS alone.
 		await page.setViewportSize({ width, height });
-		await ready(page, '/');
+		if (width === 600) await ready(page, '/');
 		const at = `${width} × ${height}`;
 		expect(await shows('Settings'), at).toBe(settings);
 		expect(await shows('Copy link'), at).toBe(settings);

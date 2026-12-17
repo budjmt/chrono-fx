@@ -1,18 +1,34 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { stubLiveRates } from './helpers.js';
 
-/** Only what is near the view is drawn: scrolls down the timeline until `target` is there. */
-async function reveal(dialog: Locator, target: Locator) {
-	const timeline = dialog.locator('.timeline');
-	await timeline.evaluate((el) => el.scrollTo(0, 0));
-	for (let i = 0; i < 200 && !(await target.count()); i++) {
-		const end = await timeline.evaluate((el) => {
-			el.scrollBy(0, el.clientHeight * 0.8);
-			return el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
-		});
-		await dialog.page().waitForTimeout(30);
-		if (end && !(await target.count())) break;
-	}
+/**
+ * Only what is near the view is drawn: scrolls down the timeline until a button named `name`
+ * is there, in one call to the page. The timeline draws half a view above what is in view and
+ * a view below, so steps of 1.4 views leave nothing out; each waits two frames for the drawing.
+ */
+async function reveal(dialog: Locator, name: RegExp) {
+	const found = await dialog.locator('.timeline').evaluate(
+		async (el, [source, flags]) => {
+			const pattern = new RegExp(source!, flags);
+			const frames = () =>
+				new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+			const there = () =>
+				[...el.querySelectorAll('[aria-label]')].some((b) =>
+					pattern.test(b.getAttribute('aria-label')!)
+				);
+			el.scrollTo(0, 0);
+			await frames();
+			while (!there()) {
+				if (el.scrollTop + el.clientHeight >= el.scrollHeight - 1) return false;
+				el.scrollBy(0, el.clientHeight * 1.4);
+				await frames();
+			}
+			return true;
+		},
+		[name.source, name.flags]
+	);
+	expect(found, `${name} in the timeline`).toBe(true);
+	const target = dialog.getByRole('button', { name });
 	await target.first().scrollIntoViewIfNeeded();
 	return target;
 }
@@ -27,14 +43,11 @@ test('the lineage timeline shows merges, finds a family and opens a currency’s
 	await page.getByRole('button', { name: 'Currency lineage' }).click();
 	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
 	// The euro's merge, in codes, beside its points.
-	const euro = await reveal(dialog, dialog.getByRole('button', { name: /merged into Euro/ }));
+	const euro = await reveal(dialog, /merged into Euro/);
 	await expect(euro.first()).toContainText(/DEM \+ .*→ EUR/);
 
 	await dialog.getByRole('searchbox').fill('Czechoslovak');
-	const split = await reveal(
-		dialog,
-		dialog.getByRole('button', { name: /split into Czech Koruna and Slovak Koruna/ })
-	);
+	const split = await reveal(dialog, /split into Czech Koruna and Slovak Koruna/);
 	await expect(split).toHaveText('CSK → CZK + SKK');
 	// Selected: the split in full, with its ratios and ratings, each currency a link.
 	await split.click();
@@ -57,7 +70,7 @@ test(
 		// The Slovak koruna starts in the split and ends in the euro.
 		const dot = dialog.getByRole('button', { name: /^SKK · Slovak Koruna: show its card/ });
 		// Its start: drawn once scrolled to.
-		await reveal(dialog, dot);
+		await reveal(dialog, /^SKK · Slovak Koruna: show its card/);
 		await dot.first().scrollIntoViewIfNeeded();
 		await dot.first().hover();
 		await expect(dialog.locator('.tip')).toHaveText('SKK · Slovak Koruna');
@@ -84,10 +97,7 @@ test(
 		const wide = (page.viewportSize()?.width ?? 0) >= 736;
 		testInfo.annotations.push({ type: 'layout', description: wide ? 'side by side' : 'halves' });
 		if (wide) {
-			const both = await reveal(
-				dialog,
-				dialog.getByRole('button', { name: /^CSK · .* → CZK · Czech Koruna: show both cards/ })
-			);
+			const both = await reveal(dialog, /^CSK · .* → CZK · Czech Koruna: show both cards/);
 			await both.click();
 			await expect(card.getByRole('heading')).toHaveText([/Czechoslovak/, /Czech Koruna/]);
 		} else {
@@ -95,10 +105,7 @@ test(
 			const halves = dialog.locator('.dot.half');
 			// Fitted to the screen's width, every lane across, a half is too small to choose: zoom in.
 			for (let i = 0; i < 5; i++) await dialog.getByRole('button', { name: 'Zoom in' }).click();
-			const czk = await reveal(
-				dialog,
-				dialog.getByRole('button', { name: /^CZK · Czech Koruna: show its card/ })
-			);
+			const czk = await reveal(dialog, /^CZK · Czech Koruna: show its card/);
 			await czk.click();
 			await expect(card.getByRole('heading')).toHaveText([/Czech Koruna/]);
 			await page.keyboard.press('Escape');
@@ -203,10 +210,7 @@ test('a regional successor is dotted, and said to follow, not to replace', async
 	await page.getByRole('button', { name: 'Currency lineage' }).click();
 	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
 	await dialog.getByRole('searchbox').fill('Babylonian shekel');
-	const label = await reveal(
-		dialog,
-		dialog.getByRole('button', { name: /Parthian drachm followed Babylonian shekel/ })
-	);
+	const label = await reveal(dialog, /Parthian drachm followed Babylonian shekel/);
 	await expect(label).toBeVisible();
 	// The shekel's, and any other regional successor in its family.
 	await expect(dialog.locator('path.branch.dotted').first()).toBeAttached();
@@ -220,7 +224,7 @@ test('a peg is marked on its currency’s line, and says what happened', async (
 	await page.getByRole('button', { name: 'Currency lineage' }).click();
 	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
 	await dialog.getByRole('searchbox').fill('Hong Kong dollar');
-	const notch = await reveal(dialog, dialog.getByRole('button', { name: /^HKD pegged, / }));
+	const notch = await reveal(dialog, /^HKD pegged, /);
 	await expect(notch).toBeVisible();
 	await notch.click();
 	const pop = page.locator('.card-pop');
