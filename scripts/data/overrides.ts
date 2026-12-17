@@ -8675,6 +8675,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Çmimi: Lek 40'
 		)
 	},
+	// Before the amount: “Fr. ar 20”.
+	'X-ALF': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Ligje, dekret-ligje e rregullore të vjetit 1928 (Këshilli i Shtetit, vol. 5 of its collected laws, Tirana, 1939), p. 417',
+			'https://archive.org/details/ligje-dekret-ligje-e-rregullore-te-vjetit-1928.-vol.-5-i-permbledhjes-se-ligjeve/page/n422',
+			'kur shuma e detyrës nuk kapërcen Fr. ar 20'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9520,6 +9530,24 @@ export const CITED_SYMBOLS: Record<
 			'sadike paradižnika in paprike, ki so jih prodajali po 10 din, paprika je bila 5 din cenejša'
 		),
 		note: 'Without the full stop of the dinars before it; the same report writes “po 20 dinarjev šopek”.'
+	},
+	'X-ALF': {
+		symbol: 'Fr. ar',
+		cite: read(
+			'Ligje, dekret-ligje e rregullore të vjetit 1928 (Këshilli i Shtetit, vol. 5 of its collected laws, Tirana, 1939), p. 417',
+			'https://archive.org/details/ligje-dekret-ligje-e-rregullore-te-vjetit-1928.-vol.-5-i-permbledhjes-se-ligjeve/page/n422',
+			'kur shuma e detyrës nuk kapërcen Fr. ar 20'
+		),
+		note: '“Franga ari”, gold francs; the same volume’s tables write it in lower case, “fr. ar 500”.'
+	},
+	'X-MGC': {
+		symbol: 'frs',
+		cite: read(
+			'Institut de recherches agronomiques de Madagascar, 1959, no. 3, Service de phytotechnie, p. 72',
+			'https://archive.org/details/institut-de-recherches-agronomiques-madagascar_1959_3/page/n79',
+			'Nitrate de potassium 200 kg à 36 frs le kg'
+		),
+		note: 'The plural abbreviation, as the same page’s table heads its costs “en Frs”.'
 	},
 	'X-LTS': {
 		symbol: 'Lt',

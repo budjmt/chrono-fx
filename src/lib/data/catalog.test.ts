@@ -411,7 +411,9 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-HTB': 'g.',
 			ALK: 'Lek',
 			'X-HTA': 'g.',
-			YUN: 'din'
+			YUN: 'din',
+			'X-ALF': 'Fr. ar',
+			'X-MGC': 'frs'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -420,6 +422,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-HTB')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('ALK')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-HTA')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-ALF')?.notation).toMatchObject({ position: 'before', space: true });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});
