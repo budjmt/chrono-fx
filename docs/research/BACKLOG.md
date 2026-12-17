@@ -2869,10 +2869,24 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   Still without a document: X-ECP `$` (the _Anales_ of Quito's university that has "$ 20" is of 1908, the
   sucre's years); X-SUC, the rouble of 1923 (_Крокодил_ of 1 January 1923 has "Цена 200 руб.", but whether in
   roubles of 1922 or 1923 is not clear); X-SUD, the chervonets (_Крокодил_ of 13 January 1924 has "Цена 15
-  коп. (червон.)", the kopeck, not the unit). The thirteen colonies' pounds (X-NYC and the rest) are written
-  "l." after the amount in their own laws and books (Webb's _Office and Authority of a Justice of Peace_,
-  Williamsburg, 1736: "5 l. Current Money"); "£" before the amount, as the Caribbean colonies' pounds have it,
-  has not yet been found legible in a colonial printing, whose OCR loses the sign.
+  коп. (червон.)", the kopeck, not the unit). The thirteen colonies' pounds: by the user's choice
+  (2026-12-17), "£" from each colony's own printing, falling back to the period's "l." after the amount (Webb's
+  _Office and Authority of a Justice of Peace_, Williamsburg, 1736: "5 l. Current Money") only where "£" can't be
+  found. Ten now have "£" before the amount, each checked on the scan: Maryland, Pennsylvania, New York,
+  Virginia, Massachusetts, South Carolina, Connecticut (their newspapers, 1768–87), New Jersey (the Legislative
+  Council's journal, 1781), New Hampshire (the province's laws, Portsmouth, 1761) and Rhode Island (Carter's
+  almanack, Providence, 1776). Delaware (X-DEC), North Carolina (X-NCC) and Georgia (X-GAC) are open. The
+  Internet Archive has none of their newspapers or almanacs of the years, and the OCR of their laws (the
+  Newbern collections of 1751–73 and 1791, Delaware's session laws) gave no legible amount. Georgia: the
+  Digital Library of Georgia has the _Georgia Gazette_ (Savannah, 344 issues, 1763–70, LCCN sn83016182), but
+  its page and OCR views sit behind a Cloudflare Turnstile check, so it needs opening by hand. North Carolina:
+  _The Laws of North-Carolina_ (Newbern, Arnett & Hodge) for the session of 1795 prints a sheriffs' table in
+  "£." (internet archive `lawsofnorthcarol1796nort`), two years after the currency's end in the catalog.
+  Signs cited to colonial-government printing (X-SSD and X-MYD, Singapore's Government Printing Office; X-MMR;
+  MAF; X-TZR; X-EGQ) are to be replaced where the local people's own writing of the years has the sign (the
+  user, 2026-12-17). Not found yet: the _Straits Chinese Magazine_ (Singapore, 1897–1907) and the
+  _Usambara-Post_ (Tanga, 1904–16) are not on the Internet Archive; the French-language books on Morocco there
+  are Paris memoirs.
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** NIC `C$`; X-LAL `₭`;
     X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
