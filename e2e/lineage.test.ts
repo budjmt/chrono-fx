@@ -84,6 +84,23 @@ test(
 	}
 );
 
+test('a changeover to a later code of the same currency shows its one card', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
+	await page.getByRole('button', { name: 'Currency lineage' }).click();
+	const dialog = page.getByRole('dialog', { name: /^Currency lineage/ });
+	await dialog.getByRole('searchbox').fill('afgh');
+	// AFA's entry is AFN's: the afghani of 2002 under its earlier code.
+	const handover = dialog.getByRole('button', {
+		name: /Afghan Afghani \(1927–2002\) was replaced by Afghan Afghani$/
+	});
+	await handover.scrollIntoViewIfNeeded();
+	await handover.click();
+	const card = page.locator('.card-pop');
+	await expect(card.getByRole('heading', { name: /Afghan Afghani/ })).toHaveCount(1);
+	await expect(dialog).toBeVisible();
+});
+
 test(
 	'where one currency gives way to the next, its point shows both cards',
 	{ tag: '@mobile' },

@@ -959,9 +959,10 @@
 		/** A mark's event, shown in place of the rows'. */
 		event?: CurrencyEvent;
 	}>();
-	const cards = $derived(
-		(picked?.ids ?? []).map((id) => index.entry(id)).filter((c) => c !== undefined)
-	);
+	/** Each card once: an earlier code shares its currency's (AFA → AFN), so a handover may have one. */
+	const cards = $derived([
+		...new Set((picked?.ids ?? []).map((id) => index.entry(id)).filter((c) => c !== undefined))
+	]);
 	async function pick(
 		rows: LineageRow[],
 		ids: CurrencyId[],
