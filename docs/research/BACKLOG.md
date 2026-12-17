@@ -2827,7 +2827,10 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   Settlements' departmental reports for 1902, Christmas Island, p. 1, and the Colony of Singapore's report for
   1951, p. 8); and `руб.`, after the amount, for X-RUA (the _Полное собрание законов_, vol. 38, 1830, p. 237,
   a law of 1822), X-SUA (_Крокодил_, no. 4, 1922, masthead: "Цена 25 руб.") and X-SUL (_Крокодил_, no. 15,
-  1949, imprint).
+  1949, imprint); and X-INP `Rs.` (Filipe Nery Xavier, _Bosquejo histórico das comunidades_, vol. 2, Bastorá,
+  1907, p. 54). Searches that found only foreign writing: X-AOG (the angolar, in Lisbon's _O Século_ and
+  American consular reports), X-GUR (the Gulf rupee, in a German press directory), X-ERT (the tallero, in
+  Rome's _Gazzetta Ufficiale_); X-OMS, X-RSO, X-LVU and X-ROU had no hits in their years.
   Still without a document: X-ECP `$` (the _Anales_ of Quito's university that has "$ 20" is of 1908, the
   sucre's years); X-SUC, the rouble of 1923 (_Крокодил_ of 1 January 1923 has "Цена 200 руб.", but whether in
   roubles of 1922 or 1923 is not clear); X-SUD, the chervonets (_Крокодил_ of 13 January 1924 has "Цена 15
