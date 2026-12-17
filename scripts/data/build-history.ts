@@ -115,6 +115,13 @@ import {
 import { citeText } from './cite.js';
 import { FED_WEAKER, fed1943Fx, fed1943Gaps, fedFx } from './sources/fed-bms.js';
 import { ISTAT_FILL, ISTAT_FOI, ISTAT_NOTE } from './sources/istat.js';
+import {
+	MCCUSKER_FROM,
+	MCCUSKER_JOIN,
+	mccuskerAt,
+	mccuskerNote,
+	mccuskerTier
+} from './sources/mccusker-prices.js';
 import { CC_CPI, CC_JOIN, CC_NOTE } from './sources/china-compendium.js';
 import { hanyangRice, riceNote } from './sources/price-of-rice.js';
 import { BRITAIN_FOR_SCOTLAND, fifeBear, fifeNote, FIFE_RUNS } from './sources/scots-fiars.js';
@@ -2450,6 +2457,17 @@ async function main() {
 					source: 'istat-foi',
 					tier: 'C',
 					note: ISTAT_NOTE
+				});
+		}
+		// United States before 1774: McCusker's composite index, which Clio Infra follows from 1774.
+		if (e === 'US') {
+			const scale = base.get(MCCUSKER_JOIN)!.value / mccuskerAt(MCCUSKER_JOIN)!;
+			for (let y = MCCUSKER_FROM; y < MCCUSKER_JOIN; y++)
+				base.set(y, {
+					value: mccuskerAt(y)! * scale,
+					source: 'mccusker-1992',
+					tier: mccuskerTier(y),
+					note: mccuskerNote(y)
 				});
 		}
 		if (e === 'CN') {

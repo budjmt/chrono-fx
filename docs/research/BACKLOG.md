@@ -1105,6 +1105,8 @@ the Continental dollar ("not worth a Continental"), is not.
   The new-tenor notes: no series in Phillips or Bullock, only Quincy's "two dollars of it were given for one hard
   one" (November 1780). Monthly values wait for a price index of the Continental's own, as for R-092. **Still
   open:** the new emission's rates, for Deep Research.
+- **Done 2026-12-16 (Claude Code, the user's choice):** US prices for 1700–1773 from McCusker (1992), Table A-2, which
+  Clio Infra follows from 1774; see m0-data-sources.md.
 
 <a id="r-094"></a>
 

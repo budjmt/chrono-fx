@@ -1423,6 +1423,13 @@ export const CONTEXT: Record<
 		context:
 			'Saint Helena’s retail price index for 2009–2011, the years after the ILO yearbooks stop. It prints 2006–08 exactly as the ILO does, and its changes match the government’s own annual means within 0.1% a year.'
 	},
+	'mccusker-1992': {
+		group: 'prices',
+		tier: 'C',
+		tierNote: 'D for 1700–1719, five commodities only.',
+		context:
+			'Prices in the United States and its colonies, 1700–1773: McCusker’s composite index, wholesale prices at Philadelphia converted into silver, scaled to Clio Infra at 1774, where Clio Infra’s series is the same index.'
+	},
 	'istat-foi': {
 		group: 'prices',
 		tier: 'C',

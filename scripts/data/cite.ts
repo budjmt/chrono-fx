@@ -1567,6 +1567,15 @@ export const BOOKS = {
 		file: '.cache/books/w9230.pdf',
 		offset: 0
 	},
+	// US prices 1700–1773: Table A-2. Proceedings of the American Antiquarian Society 101 (2),
+	// pp. 297–373; PDF page 1 is printed 297.
+	'mccusker-1992': {
+		citation:
+			'McCusker, J. J. (1992). How Much Is That in Real Money? A Historical Price Index for Use as a Deflator of Money Values in the Economy of the United States. Proceedings of the American Antiquarian Society, 101 (2), 297–373',
+		url: 'https://www.americanantiquarian.org/proceedings/44517778.pdf',
+		file: '.cache/books/mccusker-1992.pdf',
+		offset: -296
+	},
 	// R-099: Table A.1, consumer price indices 1885–1913 (Strumilin's, as Gregory gives them). A copy
 	// in the user's cache; printed page = PDF page − 10.
 	'gregory-1982': {

@@ -1863,6 +1863,21 @@ the user decided), with display-only links at par from the currency each replace
   p. 200), so none of these can be valued in dollars, and the yuans stop in 1941.
 - **Open:** a value for the yen in 1942–1945, which would carry the yuans and South-East Asia's occupation money.
 
+### United States prices, 1700–1773, from McCusker (2026-12-16, R-093)
+
+US prices (`cpi.US`) started in 1720 with Clio Infra. Now they start in 1700, and 1700–1773 come from McCusker,
+"How Much Is That in Real Money?", _Proceedings of the American Antiquarian Society_ 101 (2) (1992), Table A-2,
+column 6, pp. 323–325 (the composite index, 1860 = 100). Read from the page images of a copy in the user's cache; the
+text layer is unreadable. In `scripts/data/sources/mccusker-prices.ts` (the user's choice).
+
+- **From 1774 Clio Infra's US series is McCusker's** (the Brady–David–Solar index): the two agree to 0.01% in every
+  year 1774–1909, so the join at 1774 is exact.
+- **Before 1774 they differ:** by up to 21% in single years (1725, 1737) and by 12.7% in the level of 1720 against 1774. McCusker's is wholesale prices at Philadelphia in silver: Bezanson's index of 1720–1774, converted from
+  Pennsylvania currency at its exchange on London (C), and for 1700–1719 his index of five commodities from
+  Bezanson's papers (Table A-1), spliced in 1720 (D).
+- **Effect:** Continental currency and the colonial pounds before 1774 reach today through these prices; years
+  1700–1719 now have a route.
+
 ### Russia's prices, 1885–1912, from Gregory (2026-12-16, R-099)
 
 Russia's prices had a gap in 1911–1912 between Clio Infra's run (1853–1910) and Arnold's (1913–1923). Filled in

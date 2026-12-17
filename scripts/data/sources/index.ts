@@ -1012,6 +1012,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://doi.org/10.5287/ora-447rv5zwe'
 		}
 	},
+	'mccusker-1992': {
+		id: 'mccusker-1992',
+		name: 'McCusker, How Much Is That in Real Money? (1992): a price index for the United States',
+		url: 'https://www.americanantiquarian.org/proceedings/44517778.pdf',
+		license: '© American Antiquarian Society, 1992; figures cited as facts, with short quotes',
+		ref: {
+			type: 'article',
+			author: 'McCusker, J. J.',
+			date: '1992',
+			title:
+				'How much is that in real money? A historical price index for use as a deflator of money values in the economy of the United States',
+			container: 'Proceedings of the American Antiquarian Society',
+			detail: '101 (2), Table A-2, pp. 323–325',
+			url: 'https://www.americanantiquarian.org/proceedings/44517778.pdf'
+		}
+	},
 	'mccusker-1978': {
 		id: 'mccusker-1978',
 		name: 'McCusker, Money and Exchange in Europe and America, 1600–1775 (1978): the West Indies’ rates of exchange on London',

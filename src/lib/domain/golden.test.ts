@@ -1230,8 +1230,19 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(inflate).toMatchObject({ economy: 'US', standIn: 'X-XSD', fromYear: 1779 });
 		// Back the other way too, by the target's own route.
 		expect(run(100, 'USD', 2020, 'X-USC', 1779, 'itc').ok).toBe(true);
-		// Before US prices (1720), no route to today.
-		expect(run(100, 'X-XSD', 1700, 'USD', 2020, 'cti').ok).toBe(false);
+		// Before US prices (1700, McCusker), no route to today.
+		expect(run(100, 'X-XSD', 1699, 'USD', 2020, 'cti').ok).toBe(false);
+	});
+
+	it('takes US prices before 1774 from McCusker’s composite index', () => {
+		// Table A-2, col. 6 (1860 = 100): 130 in 1700, 76 in 1720, 97 in 1774, where Clio Infra joins.
+		const cpi = history.cpi.US!;
+		const p = (y: number) => cpi.values[y - cpi.start]!;
+		expect(cpi.start).toBe(1700);
+		near(p(1700) / p(1774), 130 / 97, 1e-5);
+		near(p(1720) / p(1774), 76 / 97, 1e-5);
+		expect(tierAt(cpi, 1719)).toBe('D');
+		expect(tierAt(cpi, 1720)).toBe('C');
 	});
 
 	it('values the Confederate dollar by its price of gold, in greenbacks (R-092)', () => {
