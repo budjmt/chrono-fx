@@ -765,12 +765,121 @@ const parAnchors = (colony: string, pars: Par[]): AncientAnchor[] =>
 			note: `${colony} currency, ${from}–${to}: a coin par, not an exchange rate: ${p.how}. At the doubloon’s 64s sterling, ${value.toFixed(4)} currency to the pound sterling (derived). ${[...p.cites, DOUBLOON_STERLING].map(citeText).join(' ')}`
 		};
 	});
+/**
+ * Before the exchange tables (R-024, 2026-12-17): the islands' 17th-century ratings of the Spanish
+ * piece of eight in shillings of currency, from the Acts Chalmers quotes, divided by its 4s 6d
+ * sterling. Coin pars, derived.
+ */
+const EIGHT_STERLING = CHALMERS(
+	48,
+	'As the recognised sterling equivalent of the piece of eight in the 17th century was'
+);
+interface EightPar {
+	years: [number, number];
+	/** The piece of eight's rating, in shillings of currency. */
+	shillings: number;
+	tier: Tier;
+	how: string;
+	cites: Citation[];
+}
+const EIGHT_PARS: Record<string, EightPar[]> = {
+	'X-BBC': [
+		{
+			years: [1651, 1655],
+			shillings: 6,
+			tier: 'D',
+			how: 'the piece of eight at 6s by the Act of 12 September 1651, which Chalmers says “does not appear” to have lasted long; McCusker’s par of £133.33 for these years is the same rating',
+			cites: [
+				CHALMERS(48, [
+					'in sylver a peice of eight at 6',
+					'But it does not appear that this Act continued long in operation'
+				])
+			]
+		},
+		{
+			years: [1656, 1668],
+			shillings: 4 + 8 / 12,
+			tier: 'D',
+			how: 'the piece of eight at 4s 8d by an Act Chalmers dates “probably in 1656” (McCusker has a par of £111.11, the 5s rating, from 1666)',
+			cites: [
+				CHALMERS(48, [
+					'all peices of eight of Ciuel Mexico & ye Pillar peices shall passe currant at ye rate of',
+					'Probably in 1656.'
+				])
+			]
+		},
+		{
+			years: [1669, 1686],
+			shillings: 5,
+			tier: 'C',
+			how: 'the piece of eight at 5s by the Act of 14 November 1668, still so in 1691 (Codrington)',
+			cites: [
+				CHALMERS(49, [
+					'Barbados proceeded on 14 November 1668 to raise the piece of eight to',
+					'at the rate of five shillings per peese current money of England'
+				])
+			]
+		}
+	],
+	'X-BMC': [
+		{
+			years: [1658, 1667],
+			shillings: 5,
+			tier: 'C',
+			how: 'the piece of eight raised from 4s to 5s at the Assizes of June 1658, re-enacted in January 1663',
+			cites: [
+				CHALMERS(153, [
+					'at the Assizes of June 15-17, 1658',
+					'shall bee of the full value of ffiue shillings sterling per peece'
+				])
+			]
+		},
+		{
+			years: [1668, 1685],
+			shillings: 5 + 4 / 12,
+			tier: 'C',
+			how: 'the piece of eight at 5s 4d by the Company’s Law of 10 February 1668',
+			cites: [
+				CHALMERS(154, 'the foregoing Law of 1668 gave a rating of 5 s. 4 d. to the piece of eight')
+			]
+		},
+		{
+			years: [1686, 1706],
+			shillings: 6 + 8 / 12,
+			tier: 'D',
+			how: 'the piece of eight at 6s 8d from Spain’s new plate of 1686 to the gold standard of 1707, in what Chalmers calls a “conjectural history”, by analogy with Jamaica',
+			cites: [
+				CHALMERS(154, [
+					'conjectural history',
+					'And the new currency value of the piece of eight at 6 s. 8 d.'
+				])
+			]
+		}
+	]
+};
+const eightAnchors = (colony: string, pars: EightPar[]): AncientAnchor[] =>
+	pars.map((p) => {
+		const value = p.shillings / 4.5;
+		const [from, to] = p.years;
+		return {
+			year: (from + to) / 2,
+			span: (to - from) / 2,
+			value,
+			tier: p.tier,
+			source: 'chalmers-1893',
+			note: `${colony} currency, ${from}–${to}: a coin par, not an exchange rate: ${p.how}. At the piece of eight’s 4s 6d sterling, ${value.toFixed(4)} currency to the pound sterling (derived). ${[...p.cites, EIGHT_STERLING].map(citeText).join(' ')}`
+		};
+	});
 export const westIndiesSeries = (reach: number): AncientSeries[] => [
 	...COLONIES.map((c): AncientSeries => ({
 		id: c.id,
 		hub: 'GBP',
 		reach,
-		anchors: [...mcCuskerAnchors(c), ...parAnchors(c.colony, PARS[c.id] ?? [])]
+		anchors: [
+			...eightAnchors(c.colony, EIGHT_PARS[c.id] ?? []),
+			...mcCuskerAnchors(c),
+			...parAnchors(c.colony, PARS[c.id] ?? [])
+		]
 	})),
 	...ISLANDS.map((c): AncientSeries => ({
 		id: c.id,

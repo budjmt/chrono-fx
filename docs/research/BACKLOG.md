@@ -2153,6 +2153,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   the Tunisian rial before 1855 needs a source for its silver. The Shanghai tael has no years to fill before 1857:
   Wagel (Chinese Currency and Banking, 1915, p. 53) dates its adoption as the money of account to "about 1856".
   The franc of 1795–1800 goes in at its silver against the dollar's (5.346 to the dollar, C).
+  Barbados 1651–1686 and Bermuda 1658–1706 go in at their ratings of the piece of eight (Chalmers pp. 48–49,
+  153–154) over its 4s 6d sterling: Barbados 6s, 4s 8d (both D), then 5s from 1669 (C); Bermuda 5s, 5s 4d (C), then
+  6s 8d from 1686 (D, Chalmers's conjecture). Bermuda 1707–1737 (a gold standard of unknown rating) is still empty.
   Bolivia's sol (1827–1863) from Mitre, El monedero de los Andes (1986, open on the Internet Archive): the colonial
   real to 1829 (C), then the moneda feble of 8 dineros at the old weight (D; discounted up to 35% at the coast).
   Nepal's mohar now runs 1650–1931 from Rhodes, Gabrisch and Valdettaro (1989, the user's borrowed copy): its silver

@@ -176,6 +176,17 @@ describe('golden: historical exchange rates', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('Barbados and Bermuda before the exchange tables, by the piece of eight (Chalmers)', () => {
+		// Currency per pound sterling: the island's rating of the piece of eight over its 4s 6d.
+		const r = (id: string, y: number) => amount(run(1, 'GBP', y, id, y));
+		near(r('X-BBC', 1675), 5 / 4.5, 1e-4);
+		near(r('X-BBC', 1660), (4 + 8 / 12) / 4.5, 1e-4);
+		near(r('X-BMC', 1660), 5 / 4.5, 1e-4);
+		near(r('X-BMC', 1675), (5 + 4 / 12) / 4.5, 1e-4);
+		expect(run(1, 'GBP', 1675, 'X-BMC', 1675)).toMatchObject({ tier: 'C' });
+		expect(run(1, 'GBP', 1695, 'X-BMC', 1695)).toMatchObject({ tier: 'D' });
+	});
+
 	it('the boliviano of 1864 as five francs’ silver until 1908', () => {
 		near(amount(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')) * 31.1034768, 22.5, 1e-5);
 		expect(run(1, 'BOL', 1890, 'XAG', 1890, 'cti')).toMatchObject({ tier: 'D' });
