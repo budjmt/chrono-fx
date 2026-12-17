@@ -176,6 +176,12 @@ describe('golden: historical exchange rates', () => {
 		expect(r).toMatchObject({ tier: 'C' });
 	});
 
+	it('the Danish West Indian daler at the US dollar before 1904; the Angolan real at the Portuguese', () => {
+		near(amount(run(1, 'X-VID', 1880, 'USD', 1880)), 1, 1e-4);
+		expect(run(1, 'X-VID', 1880, 'USD', 1880)).toMatchObject({ tier: 'D' });
+		near(amount(run(6400, 'X-AOM', 1780, 'XAU', 1780, 'cti')) * 31.1034768, 13.145, 1e-3);
+	});
+
 	it('the Afghan rupee’s last coins, 1919–1922, at 9/1.1 g of silver', () => {
 		near(amount(run(1, 'X-AFR', 1920, 'XAG', 1920, 'cti')) * 31.1034768, 9 / 1.1, 1e-3);
 	});

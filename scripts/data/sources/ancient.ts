@@ -11575,6 +11575,27 @@ const HELVETIC_FRANC: Standard[] = [
 	}
 ];
 
+/** The Angolan real before 1801 (R-024, 2026-12-17), at the Portuguese real's gold. */
+const ANGOLAN_REAL: Standard[] = [
+	{
+		years: [1750, 1800],
+		grams: 13.145 / 6400,
+		tier: 'D',
+		how: 'The Angolan real “was equal to the Portuguese real”, whose gold peça of 13.145 g passed at 6$400 (0.002054 g a real, derived). Angola’s own coins were copper and silver macutas of 50 réis, so the par is nominal.',
+		cites: [
+			wiki('Angolan real', [
+				'It was equal to the Portuguese real.',
+				'In the mid-eighteenth century, copper coins were issued in denominations of 10, 20 and 40 réis'
+			]),
+			wiki(
+				'Portuguese real',
+				'The most familiar coin of this series is the peça or 1⁄2 onça worth 6$400.'
+			)
+		],
+		source: 'wiki-portuguese-peca'
+	}
+];
+
 /** The Afghan rupee's last coins (R-024, 2026-12-17), from the afghani's rate to it. */
 const AFGHAN_RUPEE_SILVER: Standard[] = [
 	{
@@ -11829,6 +11850,7 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'BOL', hub: 'XAG', reach: 0, anchors: anchorsOf(BOLIVIANO_1864) },
 	{ id: 'AFA', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHANI_SILVER) },
 	{ id: 'X-AFR', hub: 'XAG', reach: 0, anchors: anchorsOf(AFGHAN_RUPEE_SILVER) },
+	{ id: 'X-AOM', hub: 'XAU', reach: 0, anchors: anchorsOf(ANGOLAN_REAL) },
 	{ id: 'CHF', hub: 'XAG', reach: 0, anchors: anchorsOf(HELVETIC_FRANC) },
 	{ id: 'COP', hub: 'XAG', reach: 0, anchors: anchorsOf(COLOMBIA_REALES) },
 	{ id: 'X-CNM', hub: 'XAG', reach: 0, anchors: anchorsOf(MANCHUKUO_SILVER) },

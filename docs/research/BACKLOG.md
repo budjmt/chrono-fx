@@ -2233,6 +2233,9 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   The Netherlands Indies guilder 1817–1853 stays empty: its money was copper notes, at 6 to 5 against silver recepis,
   and no source ties its silver guilder to the Dutch standard before 1854.
   The Afghan rupee 1919–1922 at its last coins' silver, 9/1.1 g from the afghani's quoted rate (D); 1891–1918 is empty.
+  The Danish West Indian daler 1849–1903 at the US dollar (D, inferred: countermarked US coins, and the 1904 reform's
+  "from dollar" to 5 francs); the Angolan real 1750–1800 at the Portuguese real's gold (D). Not in the catalogue: the
+  Danish West Indian rigsdaler (1766–1849, "4⁄5 Danish rigsdaler", Wikipedia), a candidate predecessor.
   New Hampshire 1709–1745 by Bullock's prices of silver in its bills (8s an ounce in 1709 to 35s in 1745, pp. 212,
   222, 230, 238; read from the page images), Connecticut 1709–1712 at the 6s dollar (D), Grenada 1763–1766 at the
   Windward dollar of 8s 3d (D; McCusker doubts it) and the Virgin Islands 1799–1838 at the same dollar, 16 to the

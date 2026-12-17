@@ -1156,6 +1156,18 @@ export const FX_PEGS: {
 	},
 	// R-024 (2026-12-16): legal pars that fill the years before a currency's yearly rates begin.
 	{
+		id: 'X-VID',
+		to: 'USD',
+		ratio: 1,
+		years: [1849, 1903],
+		tier: 'D',
+		note: 'Derived from a fixed rate, inferred. The daler (“English: dollar”) circulated as American half and quarter dollars of 1848–1850, countermarked for the islands, and the reform of 1904 converted the islands’ standard “from dollar (of 100 cents)” to the franc at 1 dollar = 5 francs (Danish Wikipedia, “Dansk Vestindien”: “Dette betød at man konverterede møntfoden fra dollar (à 100 cent) til den latinamerikanske møntfod franc (à 100 bit). Vekselkursen var i denne forbindelse 1 dollar = 5 franc.”). Taken at par with the US dollar; no source states the par.',
+		cite: wiki('Danish West Indian daler', [
+			'The daler (Danish, plural the same or dalere, English: dollar)',
+			'half dollars with the years 1848, 1849 and 1850 and quarter dollars with the year 1849 were stamped with a crowned FRVII for circulation in the Danish West Indies'
+		])
+	},
+	{
 		id: 'X-LVU',
 		to: 'X-DEP',
 		ratio: 0.5,
