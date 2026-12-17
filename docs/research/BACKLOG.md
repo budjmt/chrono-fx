@@ -1040,8 +1040,14 @@ the Papiermark.
   `US-CSA` ("Confederate States"), yearly 1861–1864 (means of the months, B), and an episode of high inflation,
   1861–1865, with Lerner's months and monthly rates for `X-XCD` (Schwab's price of gold over Mitchell's price of
   gold in greenbacks, now read for every month from January 1862, p. 5 from a second scan, archive.org
-  `goldpriceswages0000unse`). Not found: Lerner's February–April 1865 (in HSUS, series Eh128, behind a login),
-  and April 1865's rate. [Data](investigations/R-092-confederate-dollar/data/lerner-berry.csv).
+  `goldpriceswages0000unse`). Not found: April 1865's rate. [Data](investigations/R-092-confederate-dollar/data/lerner-berry.csv).
+- **2026-12-16, Claude Code:** Lerner's February–April 1865 from Historical Statistics of the United States, Table
+  Eh128–130 (Ransom, "Prices and wage indexes for the eastern Confederacy: 1861–1865"), series Eh128, "General
+  index of prices", "Jan-Apr 1861 = 100", read in the user's signed-in browser: 6,427, 8,336 and 9,211. Its 49
+  months to January 1865 are the same as Burdekin and Weidenmier's (Jan–Mar 1861 = 100 there, the same figures).
+  Integrated as the episode's last three months and a yearly price for 1865 (the mean of January to April,
+  7,449.5, C; source `hsus-2006`). HSUS's source note gives the _Journal of Political Economy_'s volume as 43; it
+  is 63.
 
 <a id="r-093"></a>
 

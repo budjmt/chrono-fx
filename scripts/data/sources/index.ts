@@ -2300,6 +2300,23 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.nber.org/papers/w9230'
 		}
 	},
+	'hsus-2006': {
+		id: 'hsus-2006',
+		name: 'Historical Statistics of the United States, Millennial Edition (2006), Table Eh128–130, after Lerner (1955)',
+		url: 'https://hsus.cambridge.org/HSUSWeb/toc/treeTablePathIdEh128-130.html',
+		license: '© Cambridge University Press, 2006; figures cited as facts, with short quotes',
+		ref: {
+			type: 'book',
+			author: 'Ransom, R. L.',
+			date: '2006',
+			title: 'Prices and wage indexes for the eastern Confederacy: 1861–1865',
+			detail:
+				'Table Eh128–130, series Eh128, in Carter, S. B., et al. (eds.), Historical Statistics of the United States, Earliest Times to the Present: Millennial Edition (from Lerner, “Money, Prices, and Wages in the Confederacy, 1861–65”, Journal of Political Economy 63, 1955, Table 2, p. 24)',
+			publisher: 'Cambridge University Press',
+			container: 'Historical Statistics of the United States',
+			url: 'https://hsus.cambridge.org/HSUSWeb/toc/treeTablePathIdEh128-130.html'
+		}
+	},
 	'schwab-1901': {
 		id: 'schwab-1901',
 		name: 'Schwab, The Confederate States of America, 1861–1865',

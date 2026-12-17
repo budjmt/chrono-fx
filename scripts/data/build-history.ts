@@ -222,6 +222,7 @@ const SHORT: Record<string, string> = {
 	'williams-1920': 'Williams (1920)',
 	'schwab-1901': 'Schwab (1901)',
 	'burdekin-weidenmier-2002': 'Lerner (1955)',
+	'hsus-2006': 'Lerner (1955)',
 	seemhn: 'the south-east European central banks’ data volume',
 	'oenb-cpi': 'the Austrian central bank',
 	'oenb-dinar': 'The Austrian central bank study',
@@ -1473,6 +1474,7 @@ const PLACE_OF: Record<
 		kind: 'region',
 		measure: 'basket'
 	}),
+	'hsus-2006': () => ({ place: 'the eastern Confederacy', kind: 'region', measure: 'basket' }),
 	'gibson-smout-fiars': () => ({
 		place: 'Fife',
 		kind: 'region',
@@ -2530,14 +2532,11 @@ async function main() {
 		}
 		cpiPoints.set('GB-SCT', scot);
 	}
-	// The Confederacy, 1861–1864: Lerner's index, an economy of its own (R-092).
+	// The Confederacy, 1861–1865: Lerner's index, an economy of its own (R-092).
 	cpiPoints.set(
 		'US-CSA',
 		new Map(
-			CSA_PRICES.map(({ year, value, tier, note }) => [
-				year,
-				{ value, source: 'burdekin-weidenmier-2002', tier, note }
-			])
+			CSA_PRICES.map(({ year, value, source, tier, note }) => [year, { value, source, tier, note }])
 		)
 	);
 

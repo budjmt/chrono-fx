@@ -1834,9 +1834,14 @@ US for the country filter. No economy: it has no price index yet, so only "conve
   and `X-XCD`'s rate by month, Schwab's price of gold over Mitchell's price of gold in greenbacks (Table 2, pp.
   5–6; p. 5 from archive.org `goldpriceswages0000unse`, which the other scan lacks), B. Cross-check: the paper's
   own price of gold in Confederate notes is within a dollar of Schwab's (22 against 21 in January 1864).
-- **Open** (R-092): Lerner's February–April 1865 (Historical Statistics of the United States, series Eh128). Lerner (1955) is behind JSTOR's paywall and the Millennial Edition's login (series
-  Eh128–130); Schwab's Appendix I gives 22 commodities' monthly prices (1860 = 1.00) and their groups, no general
-  index. April 1865: nothing beyond Schwab's "1000 : 1 at the end of the following month" (p. 167).
+- **2026-12-16** (R-092): Lerner's February–April 1865 (6,427, 8,336, 9,211) from Historical Statistics of the
+  United States, Millennial Edition (Cambridge University Press, 2006), Table Eh128–130, series Eh128 ("Jan-Apr
+  1861 = 100"; the same figures as Burdekin and Weidenmier's for every month both give), read in the user's
+  signed-in browser; © Cambridge University Press, figures cited as facts. A yearly price for 1865, the mean of
+  January to April (C), source `hsus-2006`.
+- **Open** (R-092): April 1865's rate, for which there is nothing beyond Schwab's "1000 : 1 at the end of the
+  following month" (p. 167). Schwab's Appendix I gives 22 commodities' monthly prices (1860 = 1.00) and their
+  groups, no general index.
 
 ### Older currencies, and sources for them (2026-12-04)
 

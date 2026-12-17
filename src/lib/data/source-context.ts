@@ -165,7 +165,13 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'The Confederacy’s prices, January 1861 to January 1865: Lerner’s monthly index of commodity prices in the leading cities of the eastern Confederacy (January–March 1861 = 100), as Burdekin and Weidenmier reprint it. Wholesale prices; the year’s figure is the mean of its months.'
+			'The Confederacy’s prices, January 1861 to April 1865: Lerner’s monthly index of commodity prices in the leading cities of the eastern Confederacy (January–March 1861 = 100), as Burdekin and Weidenmier reprint it to January 1865; February to April 1865 from Historical Statistics of the United States. Wholesale prices; the year’s figure is the mean of its months.'
+	},
+	'hsus-2006': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'The Confederacy’s prices in 1865: the mean of Lerner’s index for January to April, its last four months, as Historical Statistics of the United States gives it (series Eh128). The months are in the Lerner series.'
 	},
 	'schwab-1901': {
 		group: 'fx',

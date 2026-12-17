@@ -1131,7 +1131,9 @@ describe('golden: data backlog (2026-11-30)', () => {
 		// 1865, January to March: each month's gold price in Confederate notes over its price in
 		// greenbacks (Mitchell 1908, p. 6), averaged.
 		near(at(xcd, 1865)!, (53 / 2.162 + 58 / 2.055 + 61 / 1.738) / 3, 1e-4);
-		// Its prices stop in 1864: carried to today through the dollar's.
+		// 1865: the mean of January to April (Historical Statistics of the United States, Eh128), C.
+		near(at(csa, 1865)!, (5824 + 6427 + 8336 + 9211) / 4, 1e-4);
+		// Its prices stop in 1865: carried to today through the dollar's.
 		expect(run(100, 'X-XCD', 1864, 'USD', 2020, 'cti').ok).toBe(true);
 		expect(run(100, 'X-XCD', 1864, 'USD', 2020, 'itc').ok).toBe(false);
 		// Within the war, Confederate prices: 100 of 1862 bought what 374.1 did in 1863.

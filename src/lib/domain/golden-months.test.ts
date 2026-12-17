@@ -63,6 +63,8 @@ describe('golden: months', () => {
 		near(amount(run(1.2, 'X-XCD@1861-12', 'USD@1861-12', 'cti')), 1, 1e-4);
 		// Lerner's index: 762 in January 1863, 1,178 in April.
 		near(rise('X-XCD', '1863-01', '1863-04'), 1178 / 762, 1e-4);
+		// February to April 1865 from Historical Statistics of the United States, series Eh128.
+		near(rise('X-XCD', '1865-01', '1865-04'), 9211 / 5824, 1e-4);
 		expect(run(1, 'X-XCD@1863-01', 'X-XCD@1863-04')).toMatchObject({ ok: true });
 	});
 

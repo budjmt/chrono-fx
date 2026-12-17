@@ -15,7 +15,7 @@
  */
 import { monthNumber } from '../../../src/lib/domain/period.js';
 import type { Currency, Tier, Year } from '../../../src/lib/domain/types.js';
-import { book, citeText, doc } from '../cite.js';
+import { book, citeText, doc, read } from '../cite.js';
 import type { MonthlyPrices, Months } from '../monthly.js';
 import type { CuratedRates } from './hyperinflations.js';
 
@@ -57,14 +57,16 @@ const GREENBACK_GOLD: Record<number, number[]> = {
 /**
  * Lerner's index of commodity prices in the eastern Confederacy, January–March 1861 = 100, monthly
  * from January 1861 to January 1865, as Burdekin and Weidenmier (2002) print it in their data
- * appendix ("Confederate Price Indices"), from Lerner (1955). Read from the page image.
+ * appendix ("Confederate Price Indices"), from Lerner (1955). Read from the page image. February to
+ * April 1865 from Historical Statistics of the United States (series Eh128), read by hand; its 49
+ * months to January 1865 are the same as Burdekin and Weidenmier's.
  */
 const LERNER: Record<number, number[]> = {
 	1861: [101, 99, 101, 101, 109, 109, 111, 120, 128, 136, 161, 172],
 	1862: [193, 211, 236, 281, 278, 331, 380, 419, 493, 526, 624, 686],
 	1863: [762, 900, 1051, 1178, 1279, 1308, 1326, 1428, 1617, 1879, 2236, 2464],
 	1864: [2801, 2947, 4128, 4470, 4575, 4198, 4094, 4097, 4279, 4001, 4029, 4285],
-	1865: [5824]
+	1865: [5824, 6427, 8336, 9211]
 };
 const LERNER_TABLE = book('burdekin-weidenmier-2002', 35, [
 	'Confederate Price Indices',
@@ -79,6 +81,13 @@ const LERNER_SOURCE = book(
 	'burdekin-weidenmier-2002',
 	5,
 	'available monthly data on commodity prices in Richmond (Berry, 1985) and the eastern Confederacy (Lerner, 1955)'
+);
+
+/** Historical Statistics of the United States, Table Eh128–130: Lerner's index to April 1865. */
+const HSUS = read(
+	'Ransom, R. L., “Prices and wage indexes for the eastern Confederacy: 1861–1865”, Table Eh128–130 in Historical Statistics of the United States, Millennial Edition (Cambridge University Press, 2006), series Eh128',
+	'https://hsus.cambridge.org/HSUSWeb/toc/treeTablePathIdEh128-130.html',
+	['General index of prices', 'Jan-Apr 1861 = 100']
 );
 
 const TABLE = doc('schwab-1901', [
@@ -156,17 +165,31 @@ const months = (table: Record<number, (number | null)[]>): Months =>
 		)
 	);
 
-const LERNER_NOTE = `Lerner’s index of commodity prices in the leading cities of the eastern Confederacy (January–March 1861 = 100), from Burdekin and Weidenmier’s data appendix. Wholesale prices, not a cost of living; west of the Mississippi prices differed. ${citeText(LERNER_SOURCE)} ${citeText(LERNER_BASE)}`;
+const LERNER_NOTE = `Lerner’s index of commodity prices in Richmond, Fayetteville, Augusta and Wilmington (January–March 1861 = 100), from Burdekin and Weidenmier’s data appendix to January 1865, and from Historical Statistics of the United States for February to April 1865 (which gives the base as January–April 1861; its months to January 1865 are the same). Wholesale prices, not a cost of living; west of the Mississippi prices differed. ${citeText(LERNER_SOURCE)} ${citeText(LERNER_BASE)}`;
 
-/** The Confederacy's prices by year, the mean of Lerner's months, 1861–1864 (derived). */
-export const CSA_PRICES: { year: Year; value: number; tier: Tier; note: string }[] = [
-	1861, 1862, 1863, 1864
-].map((year) => ({
-	year,
-	value: mean(LERNER[year]!),
-	tier: 'B',
-	note: `${LERNER_NOTE} The year’s figure is the mean of its twelve months. ${citeText(LERNER_TABLE)}`
-}));
+/** The Confederacy's prices by year, the mean of Lerner's months, 1861–1865 (derived). */
+export const CSA_PRICES: {
+	year: Year;
+	value: number;
+	source: 'burdekin-weidenmier-2002' | 'hsus-2006';
+	tier: Tier;
+	note: string;
+}[] = [
+	...[1861, 1862, 1863, 1864].map((year) => ({
+		year,
+		value: mean(LERNER[year]!),
+		source: 'burdekin-weidenmier-2002' as const,
+		tier: 'B' as Tier,
+		note: `${LERNER_NOTE} The year’s figure is the mean of its twelve months. ${citeText(LERNER_TABLE)}`
+	})),
+	{
+		year: 1865,
+		value: mean(LERNER[1865]!),
+		source: 'hsus-2006',
+		tier: 'C',
+		note: `${LERNER_NOTE} The mean of January to April only, the Confederacy’s last months: the index ends in April 1865, when the currency collapsed. ${citeText(HSUS)}`
+	}
+];
 
 export const CSA_MONTHLY_PRICES: MonthlyPrices = {
 	source: 'burdekin-weidenmier-2002',
@@ -203,7 +226,8 @@ export const CONFEDERATE_CITES = [
 	MITCHELL,
 	LERNER_TABLE,
 	LERNER_BASE,
-	LERNER_SOURCE
+	LERNER_SOURCE,
+	HSUS
 ];
 
 export const CONFEDERATE: Currency[] = [
