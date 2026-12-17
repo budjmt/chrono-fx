@@ -8893,6 +8893,14 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'so much of the real estate of Benjamin Hall, Esq. late of Cheshire deceased, as to raise the sum of £259, 9, 1 with charges thereon arising'
 		)
 	},
+	'X-NJC': {
+		position: 'before',
+		cite: read(
+			'A Journal of the Proceedings of the Legislative-Council of the State of New-Jersey (Burlington, Isaac Collins), sitting of 1780–81, p. 14, a message from the House of Assembly of early June 1781',
+			'https://archive.org/details/journalofproceed1780newj/page/n87',
+			'by which there appears to have been a Balance due the said Accountant of £ 165 5 9 since January 1st, 1777.'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10094,6 +10102,14 @@ export const CITED_SYMBOLS: Record<
 			'The New-Haven Gazette, and the Connecticut Magazine, 16 August 1787, Hannah Hall’s notice, Cheshire, 10 August 1787',
 			'https://archive.org/details/sim_new-haven-gazette-and-the-connecticut-magazine_1787-08-16_2_26/page/n6',
 			'so much of the real estate of Benjamin Hall, Esq. late of Cheshire deceased, as to raise the sum of £259, 9, 1 with charges thereon arising'
+		)
+	},
+	'X-NJC': {
+		symbol: '£',
+		cite: read(
+			'A Journal of the Proceedings of the Legislative-Council of the State of New-Jersey (Burlington, Isaac Collins), sitting of 1780–81, p. 14, a message from the House of Assembly of early June 1781',
+			'https://archive.org/details/journalofproceed1780newj/page/n87',
+			'by which there appears to have been a Balance due the said Accountant of £ 165 5 9 since January 1st, 1777.'
 		)
 	},
 	'X-LTS': {

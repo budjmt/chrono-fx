@@ -455,7 +455,8 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-VAC': '£',
 			'X-MAC': '£',
 			'X-SCC': '£',
-			'X-CTC': '£'
+			'X-CTC': '£',
+			'X-NJC': '£'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -488,6 +489,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-MAC')?.notation).toMatchObject({ position: 'before' });
 		expect(index.get('X-SCC')?.notation).toMatchObject({ position: 'before' });
 		expect(index.get('X-CTC')?.notation).toMatchObject({ position: 'before' });
+		expect(index.get('X-NJC')?.notation).toMatchObject({ position: 'before' });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});
