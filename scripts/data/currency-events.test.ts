@@ -51,6 +51,14 @@ describe('currency events (R-100)', () => {
 		expect(find('PHP', '1965-11-08')).toMatchObject({ kind: 'devaluation', rate: 3.9, tier: 'A' });
 	});
 
+	it('dates the returns to gold of the 1920s from the League’s 1929 year-book', () => {
+		expect(find('INR', '1927-04-01')).toMatchObject({ kind: 'peg', against: 'GBP', tier: 'B' });
+		expect(find('INR', '1927-04-01')!.rate).toBeCloseTo(240 / 18, 3);
+		expect(find('X-FRR', '1928-06-25')).toMatchObject({ kind: 'peg', source: 'event-league' });
+		expect(find('X-FRR', '1928')).toBeUndefined();
+		expect(find('ITL', '1927-12-21')).toMatchObject({ rate: 19, against: 'USD' });
+	});
+
 	it('are in date order, each once, each quoted from a source', () => {
 		const dates = CURRENCY_EVENTS.map((e) => e.date);
 		expect(dates).toEqual([...dates].sort());

@@ -4438,5 +4438,200 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 			b('fed-bms-1941-1970', 1033, 'Effective Oct. 26, the new par value of', '3.66 per U.S.')
 		],
 		replaces: 'DEM 1969-10-24 revaluation'
+	},
+	// The returns to gold of 1925–1929, from the notes to the exchange table of the League's 1929 year-book
+	// (p. 236). Rates only where the note states one; the table's parities are too garbled in the scan to quote.
+	{
+		record: 'LON29-BOL',
+		event: {
+			currency: 'BOL',
+			date: '1928-07-11',
+			kind: 'peg',
+			tier: 'B',
+			text: 'Gold parity introduced.'
+		},
+		cites: [b('lon-yearbook-1929', 236, 'Bolivia : parity in force since July 11th, 1928.')]
+	},
+	{
+		record: 'LON29-X-BRS',
+		event: {
+			currency: 'X-BRS',
+			date: '1926-12-18',
+			kind: 'peg',
+			tier: 'B',
+			text: 'A new gold parity, lower than the old one of 16 pence to the milréis.'
+		},
+		cites: [
+			b(
+				'lon-yearbook-1929',
+				236,
+				'Brazil : according to the parity fixed on December 18th, 1926',
+				'The old parity was 16d. per'
+			)
+		]
+	},
+	{
+		record: 'LON29-X-CLS',
+		event: {
+			currency: 'X-CLS',
+			date: '1925-09-16',
+			kind: 'peg',
+			tier: 'B',
+			text: 'Gold parity set.'
+		},
+		cites: [
+			b('lon-yearbook-1929', 236, 'Chile : according to the par fixed on September 16th, 1925.')
+		]
+	},
+	{
+		record: 'LON29-ECS',
+		event: {
+			currency: 'ECS',
+			date: '1927-03-04',
+			kind: 'peg',
+			tier: 'B',
+			text: 'Gold parity set.'
+		},
+		cites: [
+			b('lon-yearbook-1929', 236, 'Ecuador : according to the parity fixed on March 4th, 1927.')
+		]
+	},
+	{
+		record: 'LON29-INR',
+		event: {
+			currency: 'INR',
+			date: '1927-04-01',
+			kind: 'peg',
+			tier: 'B',
+			rate: 13.3333,
+			against: 'GBP',
+			text: 'A new legal parity of 18 pence to the rupee, in place of the 24 pence of 1920.'
+		},
+		cites: [
+			b(
+				'lon-yearbook-1929',
+				236,
+				'new parity in force since April 1st, 1927',
+				'legal parity fixed in February 1920'
+			)
+		]
+	},
+	{
+		record: 'LON29-THB',
+		event: {
+			currency: 'THB',
+			date: '1927',
+			kind: 'peg',
+			tier: 'B',
+			rate: 11,
+			against: 'GBP',
+			text: 'The rate fixed at 11 to the pound sterling, in April.'
+		},
+		cites: [b('lon-yearbook-1929', 236, 'the rate has been fixed at 11 ticals for £1')]
+	},
+	{
+		record: 'LON29-BGO',
+		event: {
+			currency: 'BGO',
+			date: '1928-11-22',
+			kind: 'peg',
+			tier: 'B',
+			text: 'Gold parity set.'
+		},
+		cites: [
+			b('lon-yearbook-1929', 236, 'Bulgaria : according to the par fixed on November 22nd, 1928.')
+		]
+	},
+	{
+		record: 'LON29-X-FIR',
+		event: {
+			currency: 'X-FIR',
+			date: '1925-12-21',
+			kind: 'peg',
+			tier: 'B',
+			text: 'Gold parity set by law.'
+		},
+		cites: [
+			b(
+				'lon-yearbook-1929',
+				236,
+				'Finland : according to the legal par fixed on December 21st, 1925.'
+			)
+		]
+	},
+	{
+		record: 'LON29-X-GRR',
+		event: {
+			currency: 'X-GRR',
+			date: '1928-05-12',
+			kind: 'peg',
+			tier: 'B',
+			text: 'A new gold parity, at 14.87 drachmae to the old gold drachma.'
+		},
+		cites: [
+			b(
+				'lon-yearbook-1929',
+				236,
+				'Greece : according to the new parity fixed on May 12th, 1928.',
+				'1 old gold drachma = 14.87 new drachmae.'
+			)
+		]
+	},
+	{
+		record: 'LON29-X-PLL',
+		event: {
+			currency: 'X-PLL',
+			date: '1927',
+			kind: 'peg',
+			tier: 'B',
+			text: 'A new gold parity, in October, at 1.719 new złoty to the old.'
+		},
+		cites: [
+			b(
+				'lon-yearbook-1929',
+				236,
+				'according to the new parity in force since October 1927',
+				'1.719 new zloty'
+			)
+		]
+	},
+	{
+		record: 'LON29-X-CSO',
+		event: {
+			currency: 'X-CSO',
+			date: '1929-11-27',
+			kind: 'peg',
+			tier: 'B',
+			text: 'Gold parity set; the rates before were based on the Austro-Hungarian crown’s.'
+		},
+		cites: [
+			b(
+				'lon-yearbook-1929',
+				236,
+				'Czechoslovakia: according to the par introduced on November 27th, 1929.'
+			)
+		]
+	},
+	{
+		record: 'LON29-BEF',
+		event: { currency: 'BEF', date: '1926-10-26', tier: 'B' },
+		cites: [
+			b('lon-yearbook-1929', 236, 'Belgium : unit in force since October 26th, 1926, the belga')
+		],
+		replaces: 'BEF 1926 peg'
+	},
+	{
+		record: 'LON29-X-FRR',
+		event: { currency: 'X-FRR', date: '1928-06-25', tier: 'B' },
+		cites: [
+			b('lon-yearbook-1929', 236, 'France : according to the new parity fixed on June 25th, 1928')
+		],
+		replaces: 'X-FRR 1928 peg'
+	},
+	{
+		record: 'LON29-ITL',
+		event: { currency: 'ITL', date: '1927-12-21', tier: 'B' },
+		cites: [b('lon-yearbook-1929', 236, 'Italy : parity in force since December 21st, 1927.')],
+		replaces: 'ITL 1927 peg'
 	}
 ];

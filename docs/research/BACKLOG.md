@@ -1406,8 +1406,11 @@ sterling's, the franc's and the Deutsche Mark's.
   - The IMF's annual reports for 1970 and 1971 (too large for the fetch tool: download by hand): the par-value
     changes between May 1969 and April 1971, among them the franc's of August 1969 (dated here from the Fed) and
     the Deutsche Mark's float of May 1971.
-  - The returns to gold between the wars (the League's year-books before 1934/35) and the post-1972 events from
-    official sources (the IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_).
+  - The returns to gold between the wars: fourteen of 1925–1929 are dated from the League's 1929 year-book
+    (p. 236), without most of their rates, whose cells the scan garbles; the earlier ones (sterling 1925, the
+    Reichsmark 1924, the schilling 1925) and the rates need another source.
+  - The post-1972 events from official sources (the IMF's _Annual Report on Exchange Arrangements and Exchange
+    Restrictions_). The IMF's site refuses scripted downloads (403), so its reports need downloading by hand.
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
     source read here says currency by currency.
   - **Settled 2026-12-16:** the Moroccan dirham. The IMF's report for 1960 (p. 124) says its par value was agreed

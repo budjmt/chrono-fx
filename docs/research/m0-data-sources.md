@@ -2003,6 +2003,12 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   OCR, so table rows are quoted cell by cell. Not added (17, listed in the handoff): duplicates, Jordan in 1949
   (it used the Palestine pound) and two rates the IMF itself qualifies (tier C). Report:
   investigations/R-100-currency-events.
+- **Returns to gold, 1925–1929 (2026-12-16, R-100):** fourteen stabilisations dated from the notes to the New
+  York exchange table of the League's _Statistical Year-Book 1929_ (p. 236, B): Chile, Finland, Belgium, Brazil,
+  Siam, Poland, Ecuador, India, Italy, Greece, France, Bolivia, Bulgaria and Czechoslovakia. The notes date Belgium's,
+  France's and Italy's, which Wikipedia gave by year only. Rates only where a note states one (India's 18 pence to
+  the rupee, 13.3333 to the pound, derived; Siam's 11 ticals to the pound); the table's gold parities are too
+  garbled in the scan to quote.
 
 ## Gaps to plan around (M2)
 

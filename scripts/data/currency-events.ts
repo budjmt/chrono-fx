@@ -2097,13 +2097,14 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 	},
 	league: {
 		id: 'event-league',
-		name: 'League of Nations, Statistical Year-Book 1934/35',
+		name: 'League of Nations, Statistical Year-Books 1929 and 1934/35',
 		url: 'https://deriv.nls.uk/dcn23/1912/5386/191253860.23.pdf',
 		ref: {
 			type: 'book',
 			author: 'League of Nations',
 			date: '1935',
-			title: 'Statistical year-book of the League of Nations 1934/35',
+			title: 'Statistical year-book of the League of Nations',
+			detail: '1929 and 1934/35',
 			url: 'https://deriv.nls.uk/dcn23/1912/5386/191253860.23.pdf'
 		}
 	}
