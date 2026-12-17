@@ -278,7 +278,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-SUC    | Soviet rouble (1923)                      | D (3)  | A (9)  |                           | a symbol                                                                                                |
 | X-SUD    | Chervonets (1922–1924)                    | D (3)  | A (9)  |                           | a symbol                                                                                                |
 | X-SVO    | Salvadoran peso                           | B (7)  | A (9)  |                           | a symbol                                                                                                |
-| X-THS    | Siamese tical (silver baht)               | B (7)  | A (9)  | Photduang coinage         | a symbol                                                                                                |
 | X-TNR    | Tunisian rial                             | B (8)  | A (9)  |                           | a symbol                                                                                                |
 | X-TON    | Tongan pound                              | B (8)  | A (9)  |                           | 600+ characters of text                                                                                 |
 | X-TWL    | Old Taiwan dollar                         | A (9)  | A (9)  |                           | 600+ characters of text                                                                                 |
@@ -491,6 +490,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-SKD    | Sarawak dollar                            | A (10) | A (10) |                           |                                                                                                         |
 | X-SRP    | Southern Rhodesian pound                  | B (7)  | A (10) |                           |                                                                                                         |
 | X-SVP    | South Vietnamese piastre                  | C (5)  | A (10) |                           |                                                                                                         |
+| X-THS    | Siamese tical (silver baht)               | B (8)  | A (10) | Photduang coinage         |                                                                                                         |
 | X-TNF    | Tunisian franc                            | B (8)  | A (10) |                           |                                                                                                         |
 | X-USD-ZW | US Dollar in Zimbabwe (2009–2019)         | B (8)  | A (10) |                           |                                                                                                         |
 | X-UYN    | Uruguayan peso (to 1975)                  | B (8)  | A (10) | Introduction              |                                                                                                         |

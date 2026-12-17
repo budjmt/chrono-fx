@@ -8685,6 +8685,16 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'kur shuma e detyrës nuk kapërcen Fr. ar 20'
 		)
 	},
+	// After the amount: “150· Tl.”, where Thailand's baht goes before.
+	'X-THS': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Bangkok Calendar for the year of Our Lord 1865 (Bangkok, American Missionary Association), p. 31, table of exchange',
+			'https://archive.org/details/b24862010/page/n34',
+			'Salungs per dollar. For $100 … 6 = 150· Tl. or 66·66 ₰ Tl.'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -9548,6 +9558,15 @@ export const CITED_SYMBOLS: Record<
 			'Nitrate de potassium 200 kg à 36 frs le kg'
 		),
 		note: 'The plural abbreviation, as the same page’s table heads its costs “en Frs”.'
+	},
+	'X-THS': {
+		symbol: 'Tl.',
+		cite: read(
+			'Bangkok Calendar for the year of Our Lord 1865 (Bangkok, American Missionary Association), p. 31, table of exchange',
+			'https://archive.org/details/b24862010/page/n34',
+			'Salungs per dollar. For $100 … 6 = 150· Tl. or 66·66 ₰ Tl.'
+		),
+		note: 'An English-language almanac of Bangkok; its table of Siamese money on the same page has “1 Bāt or Tical”.'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
