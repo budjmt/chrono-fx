@@ -4199,6 +4199,12 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   picture of the money.
 - **Found, 2026-12-18:** the Gambian pound has the Currency Board's £5, as fair use, from Greek Wikipedia. The copy
   comes from banknote.ws, so it is a one-off exception the user allowed "for now"; a free picture should replace it.
+- **Searched again, 2026-12-18 (evening), without result:** the user declined using the Cory Library's scans without its
+  licence. The South African Reserve Bank's history page pictures only modern rand, and its older page on the notes of
+  1782–1920 (Wayback Machine, 12 April 2011) is text. The Banca d'Italia's Quaderno dell'Archivio storico 3 (2017), on the
+  branches and the somalo's issuing Cassa, has no pictures of the notes. For the gourde of 1870–1872, a dealers' listing
+  gives the notes of 1871 as Pick 64 (10 gourdes) and 65 (20 gourdes), unverified; KENOM's 25 gourdes is Pick 7, an
+  older type, the Smithsonian's Haitian notes have no pictures, and Commons's other Haitian notes come from Numista.
 - **Decided by the user, 2026-12-18:** MOTAT's Gambian coins and Canterbury Museum's somalo aren't used as fair use,
   and the Cuban 1 peso of 2006 is left out. Searched again that day for the Gambian pound and the somalo, without
   result: Commons, the Wikipedias' own files, the American Numismatic Society, KENOM, Openverse, Te Papa and the
