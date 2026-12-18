@@ -529,6 +529,9 @@ systematically.
   the report: Egypt 1915–19, India (not Bombay's index), China 1934–37, Turkey 1930–38. Found and fixed: the app read
   BIS's rounded index levels (Chile's moved in steps of up to 20%); levels with fewer than four printed digits are
   now rebuilt from BIS's yearly rates.
+  The 1942/44 yearbook (1929–44) adds: South Africa, Uruguay, Peru and Brazil agree; Venezuela (up to 21% apart by
+  1944), Mexico (8–12% from 1937), India (1943–44) and Cuba (1939–41) do not, against one city's index each. Open;
+  each needs a national series.
 
 <a id="r-103"></a>
 

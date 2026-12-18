@@ -109,3 +109,21 @@ Read from the page images (the text layers are scrambled by column): _Statistica
   Israel.
 - Greece and Romania take their prices from SEEMHN, not Clio, and were not pursued.
 
+### 1929–1944, from the _Statistical Year-Book 1942/44_ (2026-12-17)
+
+Table 95 (pp. 196–198, yearly averages, 1929 = 100 or a later base), read from the page images, against the app on
+the same base.
+
+- **Agree within about 3% in every year:** South Africa (BIS), Uruguay, Peru, Brazil, Argentina to 1940, Egypt to
+  1939 (2–3% low in 1940–44).
+- **Apart by more than 8% in some years** (app / League):
+  - **Venezuela** (Caracas, 1933 = 100): the app is nearly flat to 1941 while Caracas's index rises; 1938 84/96,
+    1941 87/95, 1944 105/133. The League's series includes coal and soap.
+  - **Mexico** (Mexico City, 1934 = 100, food, fuel and clothing only): 1937 123/139, 1943 228/249; the gap opens in
+    1935–37 and holds.
+  - **India** (Bombay, 1935 = 100): 1938 97/106, then the app rises past Bombay: 1943 284/230, 1944 277/237.
+  - **Cuba** (Havana, 1937 = 100): 1939 101/89, 1940 104/96, 1941 113/123.
+  - **Argentina 1941–42:** 105/98, 107/104 (the app is BIS's from 1941).
+- Each League series is one city's, and some leave out rent, so none of these is settled by it alone. China is not
+  in the 1942/44 table.
+
