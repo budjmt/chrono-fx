@@ -4720,6 +4720,29 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 		expect(rate('X-KHL', 1974).tier).toBe('C');
 	});
 
+	it('years the IMF’s months cover only in part, over the whole year (R-111)', () => {
+		for (const [id, year, value, tier] of [
+			['VNN', 1985, 12.06, 'C'], // was 186: months of the new dong
+			['VND', 1985, 15, 'C'],
+			['UAK', 1992, 241.1, 'D'], // was 631, December's
+			['MNT', 1990, 4.31, 'C'],
+			['RUR', 1992, 222.1, 'D'],
+			['SUR', 1992, 222.1, 'D'],
+			['IQD', 2003, 1936, 'B'], // the Central Bank of Iraq's average
+			['MDL', 1994, 3.9633, 'D'],
+			['STD', 1991, 201.82, 'B'],
+			['TWD', 1983, 40.06, 'B']
+		] as const) {
+			near(rate(id, year).value, value, 1e-4);
+			expect(rate(id, year).tier, `${id} ${year}`).toBe(tier);
+		}
+		// The means of the bank's quarterly market rates confirm the Penn World Table's.
+		near(rate('IQD', 2001).value, (1797 + 1898 + 1989 + 2031) / 4, 1e-3);
+		near(rate('IQD', 2002).value, (1961 + 1850 + 1930 + 2085) / 4, 1e-3);
+		expect(rate('IQD', 2002).tier).toBe('B');
+		expect(rate('IQD', 2000).tier).toBe('C');
+	});
+
 	it('Macau, the two Vietnams and Mongolia', () => {
 		near(rate('MOP', 1960).value, 5.75, 1e-3);
 		near(rate('X-SVP', 1964).value, 60, 1e-5);

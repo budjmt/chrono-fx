@@ -2369,6 +2369,23 @@ Full evidence, licences and checks are in each investigation's report. In short:
   Shanghai, 19,135.9 old renminbi to a fabi of 1937 (**derived**), from the compilation of the Shanghai Institute of Economics (1958); no
   licence stated, figures cited as facts. Other estimates run from 15,000 to 28,000.
 
+### Exchange rates averaged from part of a year (2026-12-18, R-111)
+
+The World Bank, BIS and IMF average whatever months the IMF has, so a year with months missing can be far out. Ten
+currency-years were, and are dropped in `FX_EXCLUDE`. Replacements:
+
+- **The IMF's _Exchange Arrangements and Exchange Restrictions 1986_, pp. 541–542:** the old dong at 12.06 until 14
+  September 1985 (the app had 186) and the new one at 15 from 15 September. Official rates on those dates, not
+  averages; C.
+- **Central Bank of Iraq, _Annual Bulletin 2003_, table 18** (`cbi-bulletin-2003`, page image read): the dinar's market
+  rate averaged 1,936 in 2003; B. The bulletin states no terms; the user accepted shipping the figure with the
+  source named (2026-12-18). Its quarters average the Penn World Table's 1,929 and 1,957 for 2001 and 2002, now B.
+- **The UN's yearly averages** (`un-ama`): the tögrög 1990 (C), the dobra 1991 (B), and the karbovanets 1992, the
+  Soviet and Russian roubles 1992 and the Moldovan leu 1994 (D).
+- **Penn World Table 11.0:** the New Taiwan dollar 1983, 40.06 (B).
+
+Screens and the harmless cases: [R-111](investigations/R-111-part-year-fx/REPORT.md).
+
 ## Gaps to plan around (M2)
 
 1. **Dissolved states before ~1992:** SUR, YUM, CSK, DDM have no WB or BIS FX/CPI. Official Soviet/GDR rates are administrative and not market rates. Options: hand-curate the official rates (tier C), or treat these as unavailable with a clear message. _Proposed: curate SUR, YUM, CSK and DDM official rates as tier C; no CPI, so the inflation steps go through the successor where the user pins a later year._

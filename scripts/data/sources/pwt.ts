@@ -13,12 +13,12 @@
  * so it doesn't help there.
  */
 import type { Obs } from './index.js';
-import { citeText } from '../cite.js';
+import { book, citeText } from '../cite.js';
 import { TAIWAN_MULTIPLE_RATES } from '../curation.js';
 
 /**
- * Taiwan 1957–1982, which the World Bank and IMF leave out: PWT's yearly `xr`, in New Taiwan dollars.
- * From 1983 it agrees with the Federal Reserve's and the BIS's rates to within 0.5%.
+ * Taiwan 1957–1983, which the World Bank and IMF leave out: PWT's yearly `xr`, in New Taiwan dollars.
+ * From 1984 it agrees with the Federal Reserve's and the BIS's rates to within 0.5%.
  */
 const TAIWAN_XR: Record<number, number> = {
 	1957: 24.78,
@@ -46,7 +46,8 @@ const TAIWAN_XR: Record<number, number> = {
 	1979: 36,
 	1980: 36,
 	1981: 36.79,
-	1982: 39.12
+	1982: 39.12,
+	1983: 40.06 // the BIS has only October to December (R-111)
 };
 
 /**
@@ -103,13 +104,21 @@ const XR: Record<string, Record<number, number>> = {
 	}
 };
 
+/** Years whose figure is the mean of the central bank's quarterly market rates: 1797, 1898, 1989, 2031; 1961, 1850, 1930, 2085 (R-111). */
+const CENTRAL_BANK = new Set([2001, 2002]);
+
+/** Iraq's estimates are C; the years the central bank's figures confirm are B. */
+export const pwtTier = (year: number) => (CENTRAL_BANK.has(year) ? 'B' : 'C');
+
 export function pwtFx(): Obs[] {
 	return Object.entries(XR).flatMap(([area, years]) =>
 		Object.entries(years).map(([y, value]) => ({
 			area,
 			year: Number(y),
 			value,
-			note: 'Penn World Table 11.0 “market+estimated” exchange rate, used because the official rate (0.31 dinars per dollar) was nominal under sanctions. How the Table derives Iraq’s figures isn’t documented, and its series also departs from the official rate before 1991 (1.60 per dollar in 1970, against 0.36), so treat it as an estimate. The change of source between 1990 (official) and 1991 makes that step about 30× in one year. From 1993 the Kurdish north used the older “Swiss” dinar, which this rate doesn’t describe.'
+			note: CENTRAL_BANK.has(Number(y))
+				? `Penn World Table 11.0’s rate, used because the official rate (0.31 dinars per dollar) was nominal under sanctions. It is the average of the quarterly market rates the Central Bank of Iraq gives. ${citeText(book('cbi-bulletin-2003', 35, 'MARKET RATE'))}`
+				: 'Penn World Table 11.0 “market+estimated” exchange rate, used because the official rate (0.31 dinars per dollar) was nominal under sanctions. How the Table derives Iraq’s figures isn’t documented, and its series also departs from the official rate before 1991 (1.60 per dollar in 1970, against 0.36), so treat it as an estimate. The change of source between 1990 (official) and 1991 makes that step about 30× in one year. From 1993 the Kurdish north used the older “Swiss” dinar, which this rate doesn’t describe.'
 		}))
 	);
 }
@@ -124,5 +133,5 @@ export const pwtTaiwanFx = (): Obs[] =>
 		value,
 		note: TAIWAN_MULTIPLE.has(Number(y))
 			? `Taiwan’s rate as Penn World Table 11.0 gives it, one of several official rates in use that year, so treat it as a rough guide. ${citeText(TAIWAN_MULTIPLE_RATES)}.`
-			: 'Taiwan’s rate as Penn World Table 11.0 gives it. From 1983 it agrees with the Federal Reserve’s to within 0.5%. Until the early 1960s there were several official rates at once.'
+			: 'Taiwan’s rate as Penn World Table 11.0 gives it. From 1984 it agrees with the Federal Reserve’s to within 0.5%. Until the early 1960s there were several official rates at once.'
 	}));

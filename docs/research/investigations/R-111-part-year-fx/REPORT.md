@@ -1,7 +1,7 @@
 # R-111: Part-year averages in the BIS and IMF exchange rates (report and handoff, 2026-12-17)
 
 For ChronoFX, task [R-111](../../BACKLOG.md#r-111). Researched by Claude Code (Opus 5.5). Baseline: `81c95bea`. The BIS and IMF
-files are the build's cached downloads of 2026-12-03. **No app data changed.** **Derived** marks arithmetic of mine.
+files are the build's cached downloads of 2026-12-03. **Integrated 2026-12-18**, all three proposals, as the user decided; the report describes the data before that. **Derived** marks arithmetic of mine.
 
 ## Answer
 

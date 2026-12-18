@@ -149,7 +149,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-107](#r-107) | Asian rates R-013 left: Macau 1936–49, Nepal before 1932, Cambodia 1974          | P3  | done       | Claude Code |                                              |
 | [R-108](#r-108) | Syria's prices in 2013 and 2014                                                  | P2  | done       | Claude Code |                                              |
 | [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | handed-off | Claude Code | R-022                                        |
-| [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | handed-off | Claude Code | R-109                                        |
+| [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | done       | Claude Code | R-109                                        |
 | [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | open       |             |                                              |
 
 Next free ID: **R-113**.
@@ -4356,7 +4356,10 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-107](#r-107) (2026-12-17); s
 
 **Handed off 2026-12-17 by Claude Code:** [report and handoff](investigations/R-111-part-year-fx/REPORT.md). Ten currency-years average
 part of a year and are 2% or more out; the old dong of 1985 is 15 times too high. Replacements are proposed for all ten, from
-the IMF's 1986 report, the Central Bank of Iraq, the UN and the Penn World Table. Waiting on the user's decision. Not integrated.
+the IMF's 1986 report, the Central Bank of Iraq, the UN and the Penn World Table.
+
+**Done 2026-12-18 by Claude Code** (commit `R-111: …`): all ten integrated, and Iraq 2001–2002 raised from C to B, as the user
+decided. Leads left in the report: Vietnam 1986 and Bulgaria 1990.
 
 <a id="r-112"></a>
 

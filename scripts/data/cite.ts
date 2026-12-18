@@ -2276,6 +2276,13 @@ export const BOOKS = {
 		file: '.cache/sources/areaer1986.pdf',
 		offset: 11
 	},
+	// R-111. Read from the copy on the bank's site; it states no terms of use (the user accepted shipping it, named).
+	'cbi-bulletin-2003': {
+		citation: 'Central Bank of Iraq, Annual Bulletin 2003, table 18 (pages of the PDF)',
+		url: 'https://cbi.iq/static/uploads/up/file-176942374693166.pdf',
+		file: '.cache/books/cbi-bulletin-2003.pdf',
+		offset: 0
+	},
 	'imf-areaer-1987': {
 		citation:
 			'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 1987',

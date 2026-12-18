@@ -126,7 +126,7 @@ import { CC_CPI, CC_JOIN, CC_NOTE } from './sources/china-compendium.js';
 import { hanyangRice, riceNote } from './sources/price-of-rice.js';
 import { BRITAIN_FOR_SCOTLAND, fifeBear, fifeNote, FIFE_RUNS } from './sources/scots-fiars.js';
 import { DGBAS_CPI, DGBAS_URBAN_NOTE, DGBAS_URBAN_TO } from './sources/dgbas.js';
-import { TAIWAN_DEFLATOR, TAIWAN_MULTIPLE, pwtFx, pwtTaiwanFx } from './sources/pwt.js';
+import { TAIWAN_DEFLATOR, TAIWAN_MULTIPLE, pwtFx, pwtTaiwanFx, pwtTier } from './sources/pwt.js';
 import { ISK_PER_POUND, LON_CROSS, lonFx } from './sources/lon-fx.js';
 import { youngFx } from './sources/young.js';
 import { SILVER_FX } from './sources/us-mint.js';
@@ -1685,7 +1685,7 @@ async function main() {
 		pwtFx(),
 		'pwt-xr',
 		1.5,
-		() => 'C',
+		(o) => pwtTier(o.year),
 		() => false,
 		{ detect: false, areaUnits: false }
 	);

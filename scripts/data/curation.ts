@@ -340,6 +340,63 @@ export const FX_EXCLUDE: {
 	cite?: Citation;
 }[] = [
 	...GOLD_DOLLARS,
+	// R-111: yearly rates that average only part of the year, because the IMF's months (which the
+	// World Bank and BIS copy) start late or have a gap.
+	...(
+		[
+			[
+				'VNN',
+				1985,
+				'',
+				'The databases average August to December 1985, which mixes the old dong with the new one of 14 September, worth ten. FX_PEGS has the official rate.'
+			],
+			[
+				'VND',
+				1985,
+				'',
+				'The databases average August, at the old dong’s rate, with September to December. FX_PEGS has the official rate from 15 September.'
+			],
+			[
+				'IQD',
+				2003,
+				'',
+				'The IMF’s months lack July to September 2003. FX_PEGS has the central bank’s own average.'
+			],
+			[
+				'UAK',
+				1992,
+				'un-ama',
+				'The IMF’s only month of 1992 is December, when the rate was far above the year’s average.'
+			],
+			[
+				'RUR',
+				1992,
+				'un-ama',
+				'The IMF’s months of 1992 start in June, and the rouble lost most of its value that year.'
+			],
+			[
+				'SUR',
+				1992,
+				'un-ama',
+				'The IMF’s months of 1992 start in June, and the rouble lost most of its value that year.'
+			],
+			[
+				'MNT',
+				1990,
+				'un-ama',
+				'The IMF’s months start in July 1990, when the rate rose from about 3 to 5.63.'
+			],
+			['MDL', 1994, 'un-ama', 'The IMF’s months of 1994 start in May.'],
+			['STD', 1991, 'un-ama', 'The IMF’s months lack November 1991.'],
+			['TWD', 1983, 'pwt-xr', 'The BIS’s months start in October 1983.']
+		] as const
+	).map(([id, y, keep, why]) => ({
+		id,
+		years: [y, y] as [number, number],
+		source: '*',
+		...(keep ? { keep } : {}),
+		why
+	})),
 	{
 		id: 'X-KHL',
 		years: [1974, 1974],
@@ -1353,6 +1410,38 @@ export const FX_PEGS: {
 		cite: book('imf-ar-1950', 89, ['Feb 28 1950 Ruble 0.250 0.189 4.000 5.300'])
 	},
 	// R-107: 1974 over the whole year. 151 days at 375, 109 at 418, 13 at 1,100, 31 at 1,280, 30 at 1,475, 31 at 1,650.
+	// R-111: 1985's and 2003's averages cover only part of the year (FX_EXCLUDE).
+	{
+		id: 'VNN',
+		to: 'USD',
+		ratio: 12.06,
+		years: [1985, 1985],
+		tier: 'C',
+		note: 'The official rate when the new dong replaced it, on 14 September 1985; it was 10.28 in 1984. The dong couldn’t be freely exchanged: remittances got 150 from May.',
+		cite: book('imf-areaer-1986', 542, 'as against a rate of D 12.06 = US$1 for the old dong')
+	},
+	{
+		id: 'VND',
+		to: 'USD',
+		ratio: 15,
+		years: [1985, 1985],
+		tier: 'C',
+		note: 'The official rate from 15 September, the day after the new dong’s introduction, to the end of the year. The dong couldn’t be freely exchanged: remittances got 150.',
+		cite: book(
+			'imf-areaer-1986',
+			541,
+			'the official exchange rate of the new dong in terms of the U.S. dollar was D 15 = US$1'
+		)
+	},
+	{
+		id: 'IQD',
+		to: 'USD',
+		ratio: 1936,
+		years: [2003, 2003],
+		tier: 'B',
+		note: 'The market rate’s average over the year, from the Central Bank of Iraq. It ran from 2,354 in February to April to 1,211 in May, after the invasion.',
+		cite: book('cbi-bulletin-2003', 35, 'Av.of 2003')
+	},
 	{
 		id: 'X-KHL',
 		to: 'USD',

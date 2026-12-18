@@ -14,6 +14,8 @@ const URL = 'https://unstats.un.org/unsd/amaapi/api/file/30';
 /** The official rate of a currency that couldn't be freely exchanged. */
 const CONTROLLED =
 	'The official rate. The currency couldn’t be freely exchanged, so it says little about what money was worth.';
+const FULL_YEAR =
+	'The UN’s average for the whole year. The IMF’s monthly rates, which the other databases use, cover only part of it.';
 const RECENT = 'The rate the UN uses for its own operations, close to the official average.';
 
 export const UN_FILLS: {
@@ -71,6 +73,40 @@ export const UN_FILLS: {
 	{ country: 'Bulgaria', id: 'BGL', unit: 'BGN', years: [1976, 1984], tier: 'C', note: CONTROLLED },
 	{ country: 'Albania', id: 'ALL', years: [1970, 1991], tier: 'C', note: CONTROLLED },
 	{ country: 'Mongolia', id: 'MNT', years: [1970, 1989], tier: 'C', note: CONTROLLED },
+	// R-111: years for which the other databases average only some of the months (FX_EXCLUDE).
+	{
+		country: 'Mongolia',
+		id: 'MNT',
+		years: [1990, 1990],
+		tier: 'C',
+		note: 'The official average; the rate rose to 5.63 in July 1990. The currency couldn’t be freely exchanged, so it says little about what money was worth.'
+	},
+	{
+		country: 'Sao Tome and Principe',
+		id: 'STD',
+		unit: 'STN',
+		years: [1991, 1991],
+		tier: 'B',
+		note: FULL_YEAR
+	},
+	{ country: 'Republic of Moldova', id: 'MDL', years: [1994, 1994], tier: 'D', note: FULL_YEAR },
+	{
+		country: 'Russian Federation',
+		id: 'RUR',
+		unit: 'RUB',
+		years: [1992, 1992],
+		tier: 'D',
+		note: FULL_YEAR
+	},
+	{
+		country: 'Russian Federation',
+		id: 'SUR',
+		unit: 'RUB',
+		years: [1992, 1992],
+		tier: 'D',
+		note: FULL_YEAR
+	},
+	{ country: 'Ukraine', id: 'UAK', unit: 'UAH', years: [1992, 1992], tier: 'D', note: FULL_YEAR },
 	{ country: 'Cambodia', id: 'KHR', years: [1980, 1989], tier: 'C', note: CONTROLLED },
 	{
 		country: 'Yemen Democratic (Former)',
