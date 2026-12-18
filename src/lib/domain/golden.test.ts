@@ -2726,6 +2726,43 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 			expect(run(1, 'X-JMC', y, 'GBP', y, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
+	it('values four more West Indian pounds from Chalmers and Martin (R-076)', () => {
+		const per = (id: string, y: number) => 1 / amount(run(1, id, y, 'GBP', y, 'cti'));
+		const tier = (id: string, y: number) => run(1, id, y, 'GBP', y, 'cti');
+		const paper = per('X-CAP', 1812) / (10 / 9);
+		// St Vincent: the doubloon at £7 4s, £8 from 1818; £235 to £100 in 1836.
+		near(per('X-VCC', 1804), 2.25, 1e-5);
+		near(per('X-VCC', 1812), 2.25 * paper, 1e-5);
+		near(per('X-VCC', 1825), 2.5, 1e-5);
+		near(per('X-VCC', 1836), 2.35, 1e-5);
+		// St Lucia: 146 livres 5 sous in 1817, £8 by 1823; £227 in 1836.
+		near(per('X-LCC', 1820), 146.25 / 64, 1e-5);
+		near(per('X-LCC', 1830), 2.5, 1e-5);
+		near(per('X-LCC', 1836), 2.27, 1e-5);
+		// Trinidad: £7 4s in 1804, £8 from 1811; in 1805 the middle of £185 to £210.
+		near(per('X-TTC', 1804), 2.25, 1e-5);
+		near(per('X-TTC', 1805), 1.975, 1e-5);
+		near(per('X-TTC', 1812), 2.5 * paper, 1e-5);
+		near(per('X-TTC', 1830), 2.5, 1e-5);
+		// The Bahamas: the dollar at 5s in 1700; gold by weight in 1750; the doubloon at £6 4s in 1788.
+		near(per('X-BSC', 1700), 5 / 4.5, 1e-5);
+		near(per('X-BSC', 1760), 1.7335, 1e-4);
+		near(per('X-BSC', 1830), 124 / 64, 1e-5);
+		for (const [id, y] of [
+			['X-VCC', 1836],
+			['X-LCC', 1820],
+			['X-TTC', 1830],
+			['X-BSC', 1830]
+		] as const)
+			expect(tier(id, y)).toMatchObject({ tier: 'C' });
+		for (const [id, y] of [
+			['X-VCC', 1812],
+			['X-TTC', 1805],
+			['X-BSC', 1700]
+		] as const)
+			expect(tier(id, y)).toMatchObject({ tier: 'D' });
+	});
+
 	it('values early medieval North India’s coins by Deyell’s silver (R-024)', () => {
 		const OZ = 31.1034768;
 		const silver = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;

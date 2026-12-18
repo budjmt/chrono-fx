@@ -776,6 +776,59 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-VCC',
+		excerpts: [
+			en(
+				CHALMERS(87, [
+					'it is to St. Vincent that the dubious credit attaches of priority in raising the dollar to the ultimate Windward rating of 10'
+				])
+			),
+			en(
+				CHALMERS(89, [
+					'The gold coins in circulation are exclusively Spanish and Portuguese',
+					'formerly this coin was the most common throughout the islands'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-LCC',
+		excerpts: [
+			en(
+				CHALMERS(87, [
+					'The currency of St. Lucia is complicated by the fact that the denominations used were the French livre, sol, and denier'
+				])
+			),
+			en(CHALMERS(91, ['which abolished the French denominations of account']))
+		]
+	},
+	{
+		id: 'X-TTC',
+		excerpts: [
+			en(CHALMERS(115, ['Trinidad adopted the convenient'])),
+			en(
+				CHALMERS(123, [
+					'As no ordinance has ever been passed in this island prescribing sterling denominations of account'
+				])
+			)
+		]
+	},
+	{
+		id: 'X-BSC',
+		excerpts: [
+			en(
+				CHALMERS(164, [
+					'In 1816 the Colonial Agent stated that the current silver coins were dollars and their fractional parts'
+				])
+			),
+			en(
+				CHALMERS(165, [
+					'The Bahamas have the credit of being the first among the Colonies to take this sensible step.'
+				])
+			)
+		]
+	},
+	{
 		id: 'X-GDC',
 		excerpts: [
 			en(

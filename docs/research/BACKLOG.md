@@ -3748,11 +3748,12 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
   par overstated island currency to the pound: a Jamaica pound, three dollars by law, came out at $2.17 in 1812. In
   1799–1815 the ten islands' pars now carry the discount shown by Canada's exchange, year by year (D; up to 28% more
   in 1812). Jamaica's quoted exchange replaces the par in 1810 (£154, the Bullion Committee's evidence), 1823 (£168,
-  Stewart) and 1836 (£161, the mean of Martin's twelve months), C. Still open: exchange for 1776–1787; pounds for St
-  Vincent, St Lucia, Tobago, Trinidad and the Bahamas, for which Kelly (1821) and Martin (1839) give rates; the other
-  islands' rates of 1836, recorded in the report.
-- 2026-12-18: proposed, awaiting the user's decision: pounds for St Vincent, St Lucia, Trinidad and the Bahamas, and
-  none for Tobago ([proposal](investigations/R-076-west-indies-exchange/FIVE-ISLANDS.md)).
+  Stewart) and 1836 (£161, the mean of Martin's twelve months), C. The other islands' rates of 1836 are recorded in the report.
+- 2026-12-18: four more pounds (Claude Code, the user's choice;
+  [evidence](investigations/R-076-west-indies-exchange/FIVE-ISLANDS.md)): St Vincent (`X-VCC`, 1798–1839), St Lucia
+  (`X-LCC`, 1817–1840), Trinidad (`X-TTC`, 1804–1839) and the Bahamas (`X-BSC`, 1700–1838), from Chalmers' ratings, with
+  the quoted exchange of 1836 for the first two (Martin) and of about 1805 for Trinidad. None for Tobago. The Bahamas'
+  pound has no picture yet (its copper penny of 1806 would suit). Still open: exchange for 1776–1787.
 - **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
   years after 1775.
 

@@ -3347,6 +3347,51 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Grenada’s Act of 24 August 1840 adopted sterling as its money of account. Chalmers gives no rate in the Act; the ratio is the Governor’s proclamation of 22 November 1838, which rated the British shilling at 2s 6d currency (and the doubloon at £8 against its 64s sterling)'
 	}),
+	link('X-VCC', 'GBP', '1839-12-16', 2.5, 'B', {
+		...OFFICIAL(
+			'X-VCC → GBP',
+			book('chalmers-1893', 90, [
+				'Doubloon, 8 /. ; dollar, 10 s. 5 d. ; British shilling, 2 s. 6 d.',
+				'16th November 1838 in St. Vincent',
+				'on 16th December 1839 by St. Vincent'
+			]),
+			90
+		),
+		note: 'St Vincent’s Act of 16 December 1839 adopted sterling as its money of account. Chalmers gives no rate in the Act; the ratio is the Governor’s proclamation of 16 November 1838, which rated the British shilling at 2s 6d currency'
+	}),
+	link('X-LCC', 'GBP', '1841-04-01', 2.5, 'B', {
+		...OFFICIAL(
+			'X-LCC → GBP',
+			book('chalmers-1893', 91, [
+				'passed an Order in Council on 1st April 1841, which abolished the French denominations of account',
+				'should be the sole and exclusive currency and money of account'
+			]),
+			91
+		),
+		note: 'The Order in Council of 1 April 1841 made sterling St Lucia’s sole money of account. The ratio is the Governor’s proclamation of 12 December 1838 (Chalmers p. 90), which rated the sovereign at 50 livres, or 50s currency'
+	}),
+	link('X-TTC', 'GBP', '1839-05-03', 2.5, 'C', {
+		...OFFICIAL(
+			'X-TTC → GBP',
+			book('chalmers-1893', 121, [
+				'for the dollar and 2 s. 6 d. for the British shilling',
+				'on 3rd May 1839, confirmed the Governor'
+			]),
+			121
+		),
+		note: 'No ordinance ever prescribed sterling accounts in Trinidad (Chalmers p. 123). The date is the confirmation of the Governor’s proclamation of 20 November 1838, which rated the British shilling at 2s 6d currency and the doubloon at £8'
+	}),
+	link('X-BSC', 'X-BSP', '1838-11', 1.92, 'A', {
+		...OFFICIAL(
+			'X-BSC → X-BSP',
+			book('chalmers-1893', 165, [
+				'that sterling should thenceforth be the local money of account',
+				'sterling for every 8 s. ($1) of the old currency'
+			]),
+			165
+		),
+		note: 'The Bahamas’ Act of November 1838 made sterling the money of account, old debts payable at 4s 2d sterling for every 8s of the old currency: 1.92 to the pound'
+	}),
 	link('X-BMC', 'GBP', '1842-01-01', 5 / 3, 'A', {
 		...OFFICIAL(
 			'X-BMC → GBP',

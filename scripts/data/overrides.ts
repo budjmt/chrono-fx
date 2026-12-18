@@ -686,6 +686,10 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-MSC': ['MS'], // R-076: Chalmers only
 	'X-DMC': ['DM'],
 	'X-VGC': ['VG'],
+	'X-VCC': ['VC'],
+	'X-LCC': ['LC'],
+	'X-TTC': ['TT'],
+	'X-BSC': ['BS'],
 	'X-PAC': ['US'], // the Province of Pennsylvania
 	'X-VAC': ['US'], // the Colony of Virginia
 	'X-ATP': ['AT'], // Vienna and the Habsburg lands
@@ -8345,6 +8349,27 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Tortola cut half dollar, 1801 (ANS 1969.222.3382)',
 			shape: 'object',
 			alt: 'Half of a Spanish dollar cut and stamped TORTOLA, 1801'
+		}
+	],
+	'X-VCC': [
+		{
+			file: 'Anchor money quarter dollar, British West Indies, 1822, reverse (Museums Victoria 77233)',
+			shape: 'coin',
+			alt: 'Silver quarter dollar of the British "anchor money", 1822, current in St Vincent in 1831: the arms side'
+		}
+	],
+	'X-LCC': [
+		{
+			file: 'Anchor money quarter dollar, British West Indies, 1822, reverse (Museums Victoria 77233)',
+			shape: 'coin',
+			alt: 'Silver quarter dollar of the British "anchor money", 1822, made current in St Lucia in 1823: the arms side'
+		}
+	],
+	'X-TTC': [
+		{
+			file: 'Anchor money eighth dollar, British West Indies, 1822 (Museums Victoria 51534)',
+			shape: 'coin',
+			alt: 'Silver eighth of a dollar of the British "anchor money", 1822, made current in Trinidad in 1823'
 		}
 	],
 	'X-GDC': [

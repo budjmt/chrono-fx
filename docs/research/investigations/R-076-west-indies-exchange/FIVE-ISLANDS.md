@@ -1,7 +1,7 @@
 # R-076: pounds for St Vincent, St Lucia, Trinidad, the Bahamas and Tobago (proposal, 2026-12-18)
 
-Follows [REPORT.md](REPORT.md). Researched by: Claude Code (Claude Opus 5.5). Baseline: `82ed510c`. **Not integrated:
-it needs the user's decision.**
+Follows [REPORT.md](REPORT.md). Researched by: Claude Code (Claude Opus 5.5). Baseline: `82ed510c`. **Integrated
+2026-12-18, as proposed** (the user's choice).
 
 Values are island currency per pound sterling. Pars are **derived**: the doubloon's rating over its 64s of sterling,
 as for the other islands, unless stated. "Image-checked" means read from the page image; the rest is from the text

@@ -1556,6 +1556,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   1350–1374 goes from −15.2% to −2.3%; in soldi from −15.6% to 0.0% (1350–1374) and from +17.6% to −0.2%
   (1320–1336). Worse: the livre tournois in 1350–1374 (R-110). Evidence:
   [R-105](investigations/R-105-florin-1324-1374/REPORT.md).
+- **Pounds for St Vincent, St Lucia, Trinidad and the Bahamas (2026-12-18, R-076; the user's choice):** coin pars from
+  Chalmers, as for the other islands, with the paper pound's discount in 1799–1815 (D); C otherwise. St Vincent 2.25, then
+  2.5 from 1818; St Lucia 2.285 in 1817, 2.5 by 1823; Trinidad 2.25 in 1804, 2.5 from 1811; the Bahamas 1.111 about 1700
+  (D), 1.734 in 1750, 1.9375 from 1788. Quoted exchange replaces the par in 1836 for St Vincent (£235 to £100: Martin, p. 58) and St Lucia (£227: p. 73), C, and in 1805 for Trinidad (the middle of £185–£210: Chalmers, p. 115), D. All public
+  domain. Evidence: [R-076](investigations/R-076-west-indies-exchange/FIVE-ISLANDS.md).
 - **The West Indian pounds in the paper-pound years, and Jamaica's quoted exchange (2026-12-18, R-076; the user's
   choice):** ten islands' pounds are valued after 1775 by the doubloon's rating over its 64s of sterling in gold, but the
   pound sterling was paper from 1797 to 1821. In the years of 1799–1815 when the Canadian pound's exchange (Clio Infra)

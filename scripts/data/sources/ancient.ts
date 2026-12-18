@@ -25,7 +25,7 @@ import { book, bookText, citeText, doc, read, wiki, type Citation, type DocId } 
 import {
 	WEST_INDIES,
 	WEST_INDIES_CITES,
-	JAMAICA_QUOTED_CITES,
+	QUOTED_CITES,
 	WEST_INDIES_PAR_CITES,
 	paperDiscounts,
 	westIndiesSeries
@@ -12561,7 +12561,7 @@ export const ANCIENT_CITES = [
 	...CONFEDERATE_CITES.map((cite, i) => ({ label: `ANCIENT X-XCD (Schwab) ${i}`, cite })),
 	...SEINE_CITES.map((cite, i) => ({ label: `ANCIENT X-FRA, X-FRM (Seine, Harris) ${i}`, cite })),
 	...WEST_INDIES_CITES.map((cite, i) => ({ label: `ANCIENT West Indies (McCusker) ${i}`, cite })),
-	...JAMAICA_QUOTED_CITES,
+	...QUOTED_CITES,
 	...WEST_INDIES_PAR_CITES.map((cite, i) => ({
 		label: `ANCIENT West Indies (Chalmers) ${i}`,
 		cite

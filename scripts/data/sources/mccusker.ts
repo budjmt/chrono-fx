@@ -516,6 +516,8 @@ const DOUBLOON_1838 = CHALMERS(
 interface Par {
 	years: [number, number];
 	shillings: number;
+	/** The sterling worth of the coin rated, where it isn't the doubloon's 64s. */
+	sterling?: { shillings: number; text: string };
 	tier: Tier;
 	how: string;
 	cites: Citation[];
@@ -703,7 +705,11 @@ const LEEWARD_1839 = CHALMERS(78, [
 const ISLANDS = [
 	{ id: 'X-MSC', colony: 'Montserrat' },
 	{ id: 'X-DMC', colony: 'Dominica' },
-	{ id: 'X-VGC', colony: 'the Virgin Islands' }
+	{ id: 'X-VGC', colony: 'the Virgin Islands' },
+	{ id: 'X-VCC', colony: 'St Vincent' },
+	{ id: 'X-LCC', colony: 'St Lucia' },
+	{ id: 'X-TTC', colony: 'Trinidad' },
+	{ id: 'X-BSC', colony: 'the Bahamas' }
 ];
 PARS['X-MSC'] = [leeward(1863)];
 PARS['X-DMC'] = [
@@ -763,71 +769,203 @@ PARS['X-VGC'] = [
 		]
 	}
 ];
+/**
+ * St Vincent, St Lucia, Trinidad and the Bahamas (R-076, the user's choice 2026-12-18), from Chalmers
+ * on the same method. St Lucia kept accounts in livres, a livre being a shilling currency. Tobago
+ * has no series: its one dated rating is a committee's proposal of 1798 (FIVE-ISLANDS.md).
+ */
+PARS['X-VCC'] = [
+	{
+		years: [1799, 1817],
+		shillings: 144,
+		tier: 'C',
+		how: 'the dollar rated at 9s by the Act of 27 July 1798, and the doubloon at £7 4s currency as the colony’s Agent stated in 1815',
+		cites: [
+			CHALMERS(85, [
+				'The Spanish round dollar was to pass at 9',
+				'Reviewing in 1815 the currency of St. Vincent'
+			]),
+			CHALMERS(86, 'the Agent mentioned')
+		]
+	},
+	{
+		years: [1818, 1839],
+		shillings: 160,
+		tier: 'C',
+		how: 'the dollar raised to 10s and the doubloon to £8 currency by the proclamation of 5 March 1818; the doubloon was still 16 dollars of 10s in 1831',
+		cites: [
+			CHALMERS(86, 'dollar was raised to a currency rating of 10'),
+			CHALMERS(89, 'the dollar which passes for 10')
+		]
+	}
+];
+PARS['X-LCC'] = [
+	{
+		years: [1817, 1822],
+		shillings: 146.25,
+		tier: 'C',
+		how: 'the doubloon rated at 15 dollars, or 146 livres 5 sous, by the Ordonnance of 26 April 1817, a livre being the same as a shilling currency',
+		cites: [
+			CHALMERS(87, 'The Spanish doubloon was rated at 15 dollars, or 146 livres 5 sous'),
+			CHALMERS(88, 'as a livre was identical')
+		]
+	},
+	{
+		years: [1823, 1840],
+		shillings: 160,
+		tier: 'C',
+		how: 'the dollar at 10 livres, or 10s currency, by 1823, and the doubloon at £8, or 160 livres, the rating proclaimed on 12 December 1838',
+		cites: [
+			CHALMERS(88, 'had established by 1823 the final Windward Islands rating of the dollar at 10'),
+			CHALMERS(90, '160 livres for the doubloon')
+		]
+	}
+];
+PARS['X-TTC'] = [
+	{
+		years: [1804, 1810],
+		shillings: 144,
+		tier: 'C',
+		how: 'the dollar proclaimed at 9s currency on 9 February 1804, and the doubloon current at 16 dollars, £7 4s, as the Currency Committee of 1838 found',
+		cites: [CHALMERS(116, 'The current value of the doubloon at this time was 16')]
+	},
+	{
+		years: [1811, 1839],
+		shillings: 160,
+		tier: 'C',
+		how: 'the dollar at 10s and the doubloon at £8 currency, by popular agreement from August 1811, by proclamation for the dollar in 1814, and kept in the ratings of 20 November 1838',
+		cites: [
+			CHALMERS(118, 'the un mutilated dollar continued to pass at 10'),
+			CHALMERS(
+				121,
+				'properly retained as the basis for revised currency values the rating of the standard doubloon at 8'
+			)
+		]
+	}
+];
+PARS['X-BSC'] = [
+	{
+		years: [1750, 1787],
+		shillings: 121.5,
+		sterling: {
+			shillings: (18 * 24 * 77.875) / 480,
+			text: 'the coin’s 70s 1d sterling, 18 dwt of standard gold at the Mint’s £3 17s 10½d an ounce'
+		},
+		tier: 'C',
+		how: 'the johannes of 18 dwt rated at £6 1s 6d currency by the Act of 1750, which rated every gold coin at the same price by weight',
+		cites: [
+			CHALMERS(162, 'commonly called Jo'),
+			CHALMERS(163, 'As all these gold coins are rated alike, irrespective of fineness')
+		]
+	},
+	{
+		years: [1788, 1838],
+		shillings: 124,
+		tier: 'C',
+		how: 'the doubloon rated at £6 4s currency, and the dollar at 8s, by the Act of 1788',
+		cites: [CHALMERS(164, 'the doubloon ought to have been rated, not at 124')]
+	}
+];
 export const WEST_INDIES_PAR_CITES: Citation[] = [
 	DOUBLOON_STERLING,
 	DOUBLOON_1838,
 	...Object.values(PARS).flatMap((ps) => ps.flatMap((p) => p.cites))
 ];
 /**
- * Jamaica's quoted exchange on London (R-076, the user's choice 2026-12-18), as a premium on the
- * legal £140 currency to £100 sterling; it replaces the coin par in its year.
+ * The islands' quoted exchange on London (R-076, the user's choices 2026-12-18), in currency to £100
+ * sterling; each replaces the coin par in its year.
  */
 interface Quoted {
 	year: number;
-	/** The premium on £140, in percent. */
-	premium: number;
+	per100: number;
+	tier: Tier;
 	source: string;
 	how: string;
 	cite: Citation;
 }
-const JAMAICA_QUOTED: Quoted[] = [
-	{
-		year: 1810,
-		premium: 10,
-		source: 'bullion-report-1810',
-		how: 'the latest advices of a West India merchant examined on 27 February 1810; within the two years before, it had been as high as £168',
-		cite: book(
-			'bullion-report-1810',
-			64,
-			'the exchange has since declined, and, by my last advices, it was at ten per cent. or £. 154. currency for £. 100. sterling'
-		)
-	},
-	{
-		year: 1823,
-		premium: 20,
-		source: 'stewart-1823',
-		how: 'bills on Britain at ninety days’ sight, as Stewart gives them in his book of 1823; the premium had risen from 10 per cent since the peace',
-		cite: book('stewart-1823', 129, 'mous premium of 20 per cent')
-	},
-	{
-		year: 1836,
-		// January to December, ranges at their middle: 16, 15½, 14½, 14, 13½, 13½, 12½, 12½, 16, 16½, 16¾, 19.
-		premium: 180.25 / 12,
-		source: 'martin-1839',
-		how: 'the mean of the year’s twelve months (derived), from 12–13 per cent in July to 19 in December, for merchants’ drafts on London at 90 days',
-		cite: book(
-			'martin-1839',
-			20,
-			'Course of Exchange paid on Merchants drafts on London, at 90 days, during the year 1836'
-		)
-	}
-];
-export const JAMAICA_QUOTED_CITES = JAMAICA_QUOTED.map((q) => ({
-	label: `WEST INDIES Jamaica ${q.year}`,
-	cite: q.cite
-}));
-const jamaicaQuoted = (): AncientAnchor[] =>
-	JAMAICA_QUOTED.map((q) => {
-		const value = 1.4 * (1 + q.premium / 100);
-		return {
-			year: q.year,
-			span: 0,
-			value,
+const QUOTED: Record<string, Quoted[]> = {
+	'X-JMC': [
+		{
+			year: 1810,
+			per100: 154,
 			tier: 'C',
-			source: q.source,
-			note: `Jamaica’s exchange on London in ${q.year}: ${+q.premium.toFixed(1)} per cent above the legal £140 currency to £100 sterling, £${+(value * 100).toFixed(1)}: ${q.how}. ${citeText(q.cite)}`
-		};
-	});
+			source: 'bullion-report-1810',
+			how: '10 per cent above the legal £140, by the latest advices of a West India merchant examined on 27 February 1810; within the two years before, it had been as high as £168',
+			cite: book(
+				'bullion-report-1810',
+				64,
+				'the exchange has since declined, and, by my last advices, it was at ten per cent. or £. 154. currency for £. 100. sterling'
+			)
+		},
+		{
+			year: 1823,
+			per100: 168,
+			tier: 'C',
+			source: 'stewart-1823',
+			how: '20 per cent above the legal £140, for bills on Britain at ninety days’ sight, as Stewart gives them in his book of 1823; the premium had risen from 10 per cent since the peace',
+			cite: book('stewart-1823', 129, 'mous premium of 20 per cent')
+		},
+		{
+			year: 1836,
+			// Premium on £140, January to December, ranges at their middle:
+			// 16, 15½, 14½, 14, 13½, 13½, 12½, 12½, 16, 16½, 16¾, 19.
+			per100: 140 * (1 + 180.25 / 1200),
+			tier: 'C',
+			source: 'martin-1839',
+			how: 'the mean of the year’s twelve months (derived), from 12–13 per cent above the legal £140 in July to 19 in December, for merchants’ drafts on London at 90 days',
+			cite: book(
+				'martin-1839',
+				20,
+				'Course of Exchange paid on Merchants drafts on London, at 90 days, during the year 1836'
+			)
+		}
+	],
+	'X-VCC': [
+		{
+			year: 1836,
+			per100: 235,
+			tier: 'C',
+			source: 'martin-1839',
+			how: 'the exchange “generally”, 470 dollars at 10s currency',
+			cite: book('martin-1839', 58, 'The exchange in 1836 was generally 235')
+		}
+	],
+	'X-LCC': [
+		{
+			year: 1836,
+			per100: 227,
+			tier: 'C',
+			source: 'martin-1839',
+			how: 'private bills on London at 90 days’ sight',
+			cite: book('martin-1839', 73, 'Private bills, at 90 days sight, on London')
+		}
+	],
+	'X-TTC': [
+		{
+			year: 1805,
+			per100: 197.5,
+			tier: 'D',
+			source: 'chalmers-1893',
+			how: 'the middle (derived) of the range in which the exchange “fluctuated violently”, 185 to 210, in wartime and with heavy sales of government bills; Chalmers dates it only by the passage it annotates',
+			cite: CHALMERS(115, [
+				'the exchanges on London in Trinidad, which fluctuated violently',
+				'the exchanges were highly favourable to the buyers of such bills'
+			])
+		}
+	]
+};
+export const QUOTED_CITES = Object.entries(QUOTED).flatMap(([id, qs]) =>
+	qs.map((q) => ({ label: `WEST INDIES ${id} ${q.year}`, cite: q.cite }))
+);
+const quotedAnchors = (id: string, colony: string): AncientAnchor[] =>
+	(QUOTED[id] ?? []).map((q) => ({
+		year: q.year,
+		span: 0,
+		value: q.per100 / 100,
+		tier: q.tier,
+		source: q.source,
+		note: `${colony}’s exchange on London in ${q.year}, £${+q.per100.toFixed(1)} currency to £100 sterling: ${q.how}. ${citeText(q.cite)}`
+	}));
 
 /** The Halifax rating, 5s currency to the Spanish dollar: £111.11 to £100 sterling. */
 const HALIFAX_PAR = 10 / 9;
@@ -855,9 +993,10 @@ const parAnchors = (
 	quoted: number[] = []
 ): AncientAnchor[] =>
 	pars.flatMap((p) => {
-		const par = p.shillings / 64;
+		const par = p.shillings / (p.sterling?.shillings ?? 64);
+		const basis = p.sterling?.text ?? 'the doubloon’s 64s sterling';
 		const [from, to] = p.years;
-		const cites = [...p.cites, DOUBLOON_STERLING].map(citeText).join(' ');
+		const cites = [...p.cites, ...(p.sterling ? [] : [DOUBLOON_STERLING])].map(citeText).join(' ');
 		const out: AncientAnchor[] = [];
 		const gold = (a: number, b: number) =>
 			out.push({
@@ -866,7 +1005,7 @@ const parAnchors = (
 				value: par,
 				tier: p.tier,
 				source: 'chalmers-1893',
-				note: `${colony} currency, ${from}–${to}: a coin par, not an exchange rate: ${p.how}. At the doubloon’s 64s sterling, ${par.toFixed(4)} currency to the pound sterling (derived). ${cites}`
+				note: `${colony} currency, ${from}–${to}: a coin par, not an exchange rate: ${p.how}. At ${basis}, ${par.toFixed(4)} currency to the pound sterling (derived). ${cites}`
 			});
 		let start = from;
 		for (let year = from; year <= to + 1; year++) {
@@ -957,6 +1096,15 @@ const EIGHT_PARS: Record<string, EightPar[]> = {
 			]
 		}
 	],
+	'X-BSC': [
+		{
+			years: [1700, 1700],
+			shillings: 5,
+			tier: 'D',
+			how: 'the piece of eight “about five shillings”, in a memorial of 1700',
+			cites: [CHALMERS(161, 'about five shillings')]
+		}
+	],
 	'X-BMC': [
 		{
 			years: [1658, 1667],
@@ -1018,6 +1166,17 @@ const eightAnchors = (colony: string, pars: EightPar[]): AncientAnchor[] =>
 			note: `${colony} currency, ${from}–${to}: a coin par, not an exchange rate: ${p.how}. At the piece of eight’s 4s 6d sterling, ${value.toFixed(4)} currency to the pound sterling (derived). ${[...p.cites, EIGHT_STERLING].map(citeText).join(' ')}`
 		};
 	});
+/** An island's pars with its quoted years in their place, by year. */
+const parsAndQuoted = (id: string, colony: string, paper: Map<number, number>): AncientAnchor[] =>
+	[
+		...parAnchors(
+			colony,
+			PARS[id] ?? [],
+			paper,
+			(QUOTED[id] ?? []).map((q) => q.year)
+		),
+		...quotedAnchors(id, colony)
+	].sort((a, b) => a.year - b.year);
 export const westIndiesSeries = (reach: number, paper: Map<number, number>): AncientSeries[] => [
 	...COLONIES.map((c): AncientSeries => ({
 		id: c.id,
@@ -1026,24 +1185,17 @@ export const westIndiesSeries = (reach: number, paper: Map<number, number>): Anc
 		anchors: [
 			...eightAnchors(c.colony, EIGHT_PARS[c.id] ?? []),
 			...mcCuskerAnchors(c),
-			...(c.id === 'X-JMC'
-				? [
-						...parAnchors(
-							c.colony,
-							PARS[c.id]!,
-							paper,
-							JAMAICA_QUOTED.map((q) => q.year)
-						),
-						...jamaicaQuoted()
-					].sort((a, b) => a.year - b.year)
-				: parAnchors(c.colony, PARS[c.id] ?? [], paper))
+			...parsAndQuoted(c.id, c.colony, paper)
 		]
 	})),
 	...ISLANDS.map((c): AncientSeries => ({
 		id: c.id,
 		hub: 'GBP',
 		reach,
-		anchors: parAnchors(c.colony, PARS[c.id]!, paper)
+		anchors: [
+			...eightAnchors(c.colony, EIGHT_PARS[c.id] ?? []),
+			...parsAndQuoted(c.id, c.colony, paper)
+		]
 	}))
 ];
 const mcCuskerAnchors = (c: (typeof COLONIES)[number]): AncientAnchor[] =>
@@ -1115,5 +1267,30 @@ export const WEST_INDIES: Currency[] = [
 		['Tortola', 'British Virgin Islands', 'Leeward Islands'],
 		1799,
 		1851
+	),
+	pound(
+		'X-VCC',
+		'St Vincent pound',
+		'St Vincent',
+		['Saint Vincent', 'Windward Islands'],
+		1798,
+		1839
+	),
+	pound(
+		'X-LCC',
+		'St Lucia pound',
+		'St Lucia',
+		['Saint Lucia', 'Windward Islands', 'livre'],
+		1817,
+		1840
+	),
+	pound('X-TTC', 'Trinidad pound', 'Trinidad', ['Leeward Islands currency'], 1804, 1839),
+	pound(
+		'X-BSC',
+		'Bahamas pound',
+		'Bahamas',
+		['Bahama currency', 'old currency', 'Nassau'],
+		1700,
+		1838
 	)
 ];
