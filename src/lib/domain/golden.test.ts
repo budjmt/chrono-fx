@@ -3106,14 +3106,14 @@ describe('golden: gold against silver, 1344–1788 (M5)', () => {
 	const ratio = (year: number) => amount(run(1, 'XAU', year, 'XAG', year, 'cti'));
 
 	it('follows Florence’s yearly ratio, Soetbeer’s averages and his yearly figures', () => {
-		near(ratio(1351), 9.4, 0.001);
+		near(ratio(1355), 11.34, 0.001); // Zanetti's 69 soldi (R-105)
 		near(ratio(1412), 12.5, 0.01);
 		near(ratio(1510), 10.75, 1e-4);
 		near(ratio(1630), 14, 1e-4);
 		near(ratio(1717), 15.13, 1e-4);
 		near(ratio(1760), 14.14, 1e-4);
 		expect(run(1, 'XAU', 1717, 'XAG', 1717, 'cti')).toMatchObject({ tier: 'C' });
-		expect(run(1, 'XAU', 1351, 'XAG', 1351, 'cti')).toMatchObject({ tier: 'C' });
+		expect(run(1, 'XAU', 1355, 'XAG', 1355, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
 	it('ships a ratio for 651–1146 since R-032 (Ashtor, Goitein), joined where it has none (E)', () => {
@@ -3916,13 +3916,13 @@ describe('golden: Florence’s gold:silver ratio, its lira and the Tuscan fiorin
 	const OZ = 31.1034768;
 	const ratio = (y: number) => amount(run(1, 'XAU', y, 'XAG', y, 'cti'));
 
-	it('takes gold against silver each year 1252–1290 and 1324–1499 from the florin’s price in Florence', () => {
+	it('takes gold against silver each year 1252–1290, 1324–1349 and 1375–1499 from the florin’s price in Florence', () => {
 		// Within 1% of Venice's ducat at 18 grossi of 2.1 g (Wikipedia, "Venetian lira").
 		near(ratio(1284), (18 * 2.1) / (3.545 * 0.9947), 0.015);
 		// The late 1320s' dear gold, and the glut of the 1340s.
 		expect(ratio(1330)).toBeGreaterThan(14);
-		expect(ratio(1350)).toBeLessThan(9.5);
-		expect(run(1, 'XAU', 1350, 'XAG', 1350, 'cti')).toMatchObject({ tier: 'C' });
+		expect(ratio(1348)).toBeLessThan(10.5);
+		expect(run(1, 'XAU', 1348, 'XAG', 1348, 'cti')).toMatchObject({ tier: 'C' });
 		// It meets Soetbeer's 10.75 for 1501–1520 within 4%.
 		near(ratio(1499), 10.75, 0.04);
 	});
@@ -3941,6 +3941,23 @@ describe('golden: Florence’s gold:silver ratio, its lira and the Tuscan fiorin
 		// 1324 on is Florence's still, and the florin keeps its par with the ducat.
 		near(pence(1325), 36.1, 0.005);
 		near(amount(run(1, 'X-XFF', 1309, 'X-XVD', 1309, 'itc')), 0.992, 0.002);
+	});
+
+	it('takes the florin in Florentine soldi from Zanetti, 1320–1336 and 1350–1374 (R-105)', () => {
+		const soldi = (y: number) => amount(run(1, 'X-XFF', y, 'X-XFL', y, 'itc')) * 20;
+		near(soldi(1322), 65 + 7 / 12, 0.005);
+		near(soldi(1331), 60, 0.005);
+		near(soldi(1353), 68, 0.005);
+		near(soldi(1355), 69, 0.005);
+		near(ratio(1353), 11.17, 0.005);
+		near(ratio(1370), 10.83, 0.005);
+		for (const y of [1322, 1331])
+			expect(run(1, 'X-XFL', y, 'XAG', y, 'cti')).toMatchObject({ tier: 'C' });
+		for (const y of [1353, 1370])
+			expect(run(1, 'X-XFF', y, 'GBP', y, 'itc')).toMatchObject({ tier: 'C' });
+		// Joined between the points: the lira in 1325, the ratio in 1360.
+		expect(run(1, 'X-XFL', 1325, 'XAG', 1325, 'cti')).toMatchObject({ tier: 'E' });
+		expect(run(1, 'X-XFF', 1360, 'GBP', 1360, 'itc')).toMatchObject({ tier: 'E' });
 	});
 
 	it('puts the florin at par with the Florentine lira in 1252, and the lira at 3.8 g by 1803', () => {

@@ -1882,6 +1882,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-07'
 		}
 	},
+	'zanetti-1775': {
+		id: 'zanetti-1775',
+		name: 'Zanetti, Nuova raccolta delle monete e zecche d’Italia (1775), vol. 1: the Florentine florin’s value in soldi, 1252–1533',
+		url: 'https://archive.org/details/nuovaraccoltadel01zane',
+		license: 'Public domain (1775)',
+		ref: {
+			type: 'book',
+			author: 'Zanetti, G. A.',
+			date: '1775',
+			title: 'Nuova raccolta delle monete e zecche d’Italia',
+			detail:
+				'vol. 1, “Riflessioni sulle cause dell’accrescimento di valuta del fiorino d’oro”, pp. 289–291',
+			publisher: 'Lelio dalla Volpe, Bologna',
+			url: 'https://archive.org/details/nuovaraccoltadel01zane'
+		}
+	},
 	'papadopoli-1893': {
 		id: 'papadopoli-1893',
 		name: 'Papadopoli, Le monete di Venezia (1893), vol. 1: the gold ducat’s value in lire, 1284–1472',

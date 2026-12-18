@@ -4406,7 +4406,10 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 												? { ...s, anchors: [...s.anchors, ...viennaPaper].sort(byYear) }
 												: s
 		),
-		await florentineLiraSilver(),
+		await florentineLiraSilver().then((s) => ({
+			...s,
+			anchors: [...s.anchors, ...FLORENTINE_LIRA_ZANETTI].sort(byYear)
+		})),
 		...(await colonialPounds()),
 		...westIndiesSeries(REACH),
 		...(await europeanUnits()).map((s) =>
@@ -11377,8 +11380,66 @@ const FLORIN_PRICES: (typeof GOLD_IN_SILVER)[number][] = [
 		'schafer-1911',
 		GROSSI_24,
 		book('schafer-1911', 127, '2 s. gross. venet. (24 venet.) = 1 fl.')
+	),
+	// R-105 (the user's choice 2026-12-17): Florence's own price of the florin, in soldi di piccioli, over the
+	// app's lira (Malanima: 11.5 g in the 1350s, 11.1 g in the 1370s), in place of Cipolla's 9.4 for 1350–1374.
+	florinPrice(
+		[1352, 1353],
+		11.17,
+		'C',
+		'zanetti-1775',
+		'the florin at 68 soldi di piccioli in Florence, at a lira of 11.5 g of silver',
+		book('zanetti-1775-1', 290, ['1352 1 3. 8. — 816', '1353 1 3. 8. — 816'])
+	),
+	florinPrice(
+		[1355, 1355],
+		11.34,
+		'C',
+		'zanetti-1775',
+		'the florin at 69 soldi di piccioli in Florence, at a lira of 11.5 g of silver',
+		book('zanetti-1775-1', 290, '1355 1 3. 9. — 822')
+	),
+	florinPrice(
+		[1370, 1370],
+		10.83,
+		'C',
+		'zanetti-1775',
+		'the florin at 68¼ soldi di piccioli in Florence, at a lira of 11.1 g of silver',
+		book('zanetti-1775-1', 290, '1370 1 3. 8. 3 821')
 	)
 ];
+/**
+ * The Florentine lira's silver in 1320–1336 from the florin's price in soldi di piccioli (Zanetti's table,
+ * p. 290) and the app's gold:silver ratio then (14.4 from Venice's 24 grossi in 1321–1323 and from Cipolla
+ * in 1328–1336; Cipolla's 13.75 in 1324–1327): 20 × 3.499 g × ratio ÷ soldi (R-105, the user's choice
+ * 2026-12-17). Malanima's 12.8 g and 14.4 g put the florin at 70–79 soldi where Zanetti has 60–67. The same
+ * sum gives his own figure in 1319 and 1337 (15.9 g against 16.2 g, 14.45 g against 14.4 g). C: a
+ * reported price over a ratio.
+ */
+const FLORENTINE_LIRA_ZANETTI: AncientAnchor[] = (
+	[
+		[1322, [65 + 7 / 12], 14.4, ['1322 1 3. 5. 7 787']],
+		[1327, [66 + 1 / 12, 66 + 11 / 12], 13.75, ['1327 1 3. 6. 1 793', '3. 6. 11 804']],
+		[1331, [60], 14.4, ['1331 1 3. — — 720']],
+		[1333, [61, 62], 14.4, ['1333 1 3. 1. — 732', '3. 2. — 744']]
+	] as [Year, number[], number, string[]][]
+).map(([year, soldi, ratio, quotes]) => {
+	const grams = (s: number) => (20 * 3.499 * ratio) / s;
+	const mean = soldi.reduce((a, b) => a + b, 0) / soldi.length;
+	const cite = checkedOne(`ANCIENT X-XFL ${year} (Zanetti)`, book('zanetti-1775-1', 290, quotes));
+	const given = soldi.map((s) => (Number.isInteger(s) ? `${s}` : s.toFixed(2))).join(' and ');
+	return {
+		year,
+		span: 0,
+		value: perOunce(grams(mean)),
+		...(soldi.length > 1
+			? { low: perOunce(grams(Math.min(...soldi))), high: perOunce(grams(Math.max(...soldi))) }
+			: {}),
+		tier: 'C' as Tier,
+		source: 'zanetti-1775',
+		note: `The lira of 20 soldi passed for ${grams(mean).toFixed(2)} g of silver in ${year}: the florin at ${given} soldi di piccioli in Florence (Zanetti’s table, in lire, soldi and denari, then the denari in all), and its 3.499 g of gold at ${ratio} times its weight in silver (20 × 3.499 × ${ratio} ÷ soldi). ${citeText(cite)}`
+	};
+});
 const GOLD_IN_SILVER: {
 	years: [Year, Year];
 	ratio: number;

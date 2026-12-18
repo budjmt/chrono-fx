@@ -1814,6 +1814,30 @@ export const BOOKS = {
 		offset: 8
 	},
 	// Plates put the scan's numbering two pages further ahead after p. 169: checked book-wide.
+	// The florin's value in soldi di piccioli, year by year (pp. 289–291), and the notes on its sources (pp. 330–336).
+	// The table's text layer is read as printed where the fixes below restore a row, each checked against the image.
+	'zanetti-1775-1': {
+		citation:
+			'Zanetti, G. A. (1775). Nuova raccolta delle monete e zecche d’Italia, vol. 1 (“Riflessioni sulle cause dell’accrescimento di valuta del fiorino d’oro”). Bologna: Lelio dalla Volpe',
+		url: 'https://archive.org/details/nuovaraccoltadel01zane',
+		file: '.cache/books/zanetti-1775-1.pdf',
+		offset: 34,
+		// The table's rows as printed (p. 290: year, the ordinary florin's mark, its value in lire, soldi and denari
+		// di piccioli, the total in denari), where the text layer garbles them. Each checked against the image.
+		fixes: [
+			['1322 \n1 \n1 1 \n3- 5- 7 787', '1322 1 3. 5. 7 787'],
+			['1327 \n1 \n3. <5. 1 \n493 \n211 \n3. <5. 11 \n804', '1327 1 3. 6. 1 793 211 3. 6. 11 804'],
+			['•331 j_l \n3-- 720', '1331 1 3. — — 720'],
+			[
+				'13 3 3 \n1 \n1 \n1 \n3. 1.— 732 \n2I4 \nJ \n! \n! \n3- 2.— 744',
+				'1333 1 3. 1. — 732 214 3. 2. — 744'
+			],
+			['IJ \nco \nr \n11 f \n13. 8.— 8i6ì', '1352 1 3. 8. — 816'],
+			['1353 \n11 \n3. 8. — 816', '1353 1 3. 8. — 816'],
+			['1355 \n11 \n1 \n3.9.— 822', '1355 1 3. 9. — 822'],
+			['1370 \n1 \n3 3 \n8211', '1370 1 3. 8. 3 821']
+		]
+	},
 	'shaw-1895': {
 		citation: 'Shaw, W. A. (1895). The history of currency, 1252 to 1894. Wilsons & Milne',
 		url: 'https://archive.org/details/cu31924032520243',

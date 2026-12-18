@@ -335,7 +335,9 @@ export const FLORENCE_RATIO_UNTIL: Year = 1499;
  * gold per ounce of silver, the XAU series' unit. C: one market's price of its own gold coin.
  * 1291–1323 comes from FLORIN_PRICES (ancient.ts) instead (R-077, the user's choice 2026-12-17):
  * Cipolla's 10.0 and 10.8, held flat to 1323, put the florin at 18 Venetian grossi where the papal
- * accounts have 24, and at 28 pence where England's have 37½.
+ * accounts have 24, and at 28 pence where England's have 37½. 1350–1374 comes from Florence's own price
+ * of the florin in soldi (Zanetti, FLORIN_PRICES) instead (R-105, the user's choice 2026-12-17):
+ * Cipolla's 9.4 put the florin at 57 soldi where Zanetti has 68 to 69, and 15% low in sterling.
  * Checked: 10.6 in 1284, against 10.7 from Venice's ducat at 18 grossi; 10.8 in 1503, against
  * Soetbeer's 10.75 for 1501–1520.
  */
@@ -343,7 +345,8 @@ export async function florenceGoldRatios(): Promise<AncientAnchor[]> {
 	const runs: Run[] = [];
 	for (const [from, until] of [
 		[1252, 1290],
-		[1324, FLORENCE_RATIO_UNTIL]
+		[1324, 1349],
+		[1375, FLORENCE_RATIO_UNTIL]
 	] as [Year, Year][])
 		runs.push(
 			...(await runsOf({
@@ -418,9 +421,19 @@ export const FLORENTINE_LIRA_CITES = [
  * (Allen–Unger, "Florentine Lira"), until the Tuscan fiorino replaced it. Checked: 35.0 g in 1252,
  * when the florin (37.5 g of silver in Florence) was "equal to the lira"; 3.80 g from 1791,
  * against Wikipedia's 3.78 g in 1803. C: decade benchmarks for most of it.
+ * 1320–1336 comes from the florin's price in soldi (Zanetti, ancient.ts) instead (R-105, the user's
+ * choice 2026-12-17): Malanima's 12.8 g and 14.4 g put the florin at 70–79 soldi where Zanetti has 60–67.
+ * The years between those points are joined (reach 20), at E.
  */
+export const LIRA_FROM_FLORIN: [Year, Year] = [1320, 1336];
 export async function florentineLiraSilver(): Promise<AncientSeries> {
-	return silverSeries({
+	const [from, to] = LIRA_FROM_FLORIN;
+	const part = (a: AncientAnchor, lo: number, hi: number): AncientAnchor => ({
+		...a,
+		year: (lo + hi) / 2,
+		span: (hi - lo) / 2
+	});
+	const s = await silverSeries({
 		id: 'X-XFL',
 		geography: 'Florence',
 		name: 'Florentine Lira',
@@ -430,6 +443,15 @@ export async function florentineLiraSilver(): Promise<AncientSeries> {
 		describe: (run) =>
 			`The Florentine lira of 20 soldi held ${run.grams.toFixed(2)} g of silver, ${span(run)}: Malanima’s Florence series (Allen–Unger, Global Commodity Prices). ${FLORENTINE_LIRA_CITES.map(citeText).join(' ')}`
 	});
+	const anchors = s.anchors.flatMap((a) => {
+		const [lo, hi] = [a.year - a.span, a.year + a.span];
+		if (hi < from || lo > to) return [a];
+		return [
+			...(lo < from ? [part(a, lo, from - 1)] : []),
+			...(hi > to ? [part(a, to + 1, hi)] : [])
+		];
+	});
+	return { ...s, reach: 20, anchors };
 }
 
 /**

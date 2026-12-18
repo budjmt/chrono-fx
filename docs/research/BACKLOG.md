@@ -143,10 +143,11 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-102](#r-102) | Clio Infra's prices against independent series                                   | P2  | done       | Claude Code |                                              |
 | [R-103](#r-103) | Spain's prices, 1870–1950: Clio Infra against Macrohistory                       | P3  | done       | Claude Code | R-102                                        |
 | [R-104](#r-104) | Colonial gaps left by R-097: start dates, changeover rates, early values         | P3  | open       |             | R-097                                        |
-| [R-105](#r-105) | Gold against silver 1324–1374, and the Florentine lira c. 1320                   | P2  | claimed    | Claude Code | R-077                                        |
+| [R-105](#r-105) | Gold against silver 1324–1374, and the Florentine lira c. 1320                   | P2  | done       | Claude Code | R-077                                        |
+| [R-110](#r-110) | The livre tournois 1350–1374 against dated florin prices in France               | P3  | open       |             | R-105                                        |
 | [R-106](#r-106) | The afghani, 1955–1994: the app against the official rate                        | P1  | done       | Claude Code |                                              |
 
-Next free ID: **R-110**.
+Next free ID: **R-111**.
 
 ---
 
@@ -4167,3 +4168,25 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-077](#r-077) (2026-12-17); s
 Zanetti's table of the florin in soldi (1775) supports a ratio of about 11.2 for 1350–1374, not 9.4, and a lira of
 14.5–16.8 g for 1320–1336, not 12.8–14.4 g. Shaw's 60 soldi of 1324 misreads Zanetti. Waiting on the user's decision
 between these and Cipolla's and Malanima's figures.
+
+- **Done 2026-12-17 by Claude Code** (commit `R-105: …`; [report](investigations/R-105-florin-1324-1374/REPORT.md);
+  the user's choice of Zanetti's figures for both): Florence's ratio for 1350–1374 from the florin's price in soldi,
+  11.17 (1352–1353), 11.34 (1355) and 10.83 (1370), C, joined at E between; Cipolla's 9.4 dropped. The lira's silver
+  for 1320–1336 from the same prices over the app's ratio, 15.37 g (1322), 14.47 g (1327), 16.80 g (1331) and
+  16.39 g (1333), C, joined at E; Malanima's 12.8 g and 14.4 g dropped there. Check only (Spufford): the florin's gap
+  in pence for 1350–1374 goes from −15.2% to −2.3%, in soldi from −15.6% to 0.0%, and in soldi for 1320–1336 from
+  +17.6% to −0.2%. The livre tournois gets worse in 1350–1374 (+23.6% to +46.9%): [R-110](#r-110). 1337–1349 stays
+  (Zanetti agrees with Cipolla there; the sterling gap is R-077's English overvaluation).
+
+<a id="r-110"></a>
+
+### R-110 · The livre tournois 1350–1374 against dated florin prices in France
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-105](#r-105) (2026-12-17); see its report, finding 5
+
+- **Question:** With Florence's ratio at 11.2 for 1350–1374, the florin in sous tournois is a median 47% above
+  Spufford's eight quotations (24% before). France changed its coinage month by month in 1350–1360, and the app takes
+  yearly figures from Wailly. In the franc's years, 1361–1374, the franc was a livre: if it held about 3.89 g of gold
+  (unchecked), the florin was about 18 sous, where the app now gives 20. Are the app's yearly silver figures for the
+  livre right, and should the florin's price in France (or the franc's gold) set them in these years?
+- **Acceptance:** S1–S5.

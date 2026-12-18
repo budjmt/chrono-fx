@@ -1542,6 +1542,20 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   sterling and from −9.9% to +1.1% in livres tournois. Worse: the florin in Florentine lire about 1320, 79 soldi
   against Shaw's 60 in 1324. Evidence, and what fits less well:
   [R-077](investigations/R-077-spufford-check/FLORIN-REPORT.md).
+- **Florence's ratio for 1350–1374 and its lira for 1320–1336, from the florin's price in soldi (2026-12-17, R-105;
+  the user's choice):** C, joined years E. Zanetti, _Nuova raccolta delle monete e zecche d'Italia_, vol. 1 (Bologna,
+  1775; public domain), pp. 289–291, gives the florin's value in soldi di piccioli at dated points, with each document
+  in his notes. The scan's text layer garbles the table: the rows used are restored by fixes in `cite.ts`, each checked
+  against the page image. Ratio: 68 soldi in 1352 and 1353, 69 in 1355 and 68¼ in 1370 over Malanima's lira (11.5 g,
+  11.1 g) give 11.17, 11.34 and 10.83, in place of Cipolla's 9.4, which put the florin at 57 soldi. Lira: 65 7/12 soldi
+  in 1322, 66 1/12 and 66 11/12 in 1327, 60 in 1331 and 61 and 62 in 1333, over the app's ratio (14.4, 13.75), give
+  15.37, 14.47, 16.80 and 16.39 g, in place of Malanima's 12.8 g and 14.4 g, which put the florin at 70–79 soldi. The
+  same sum gives Malanima's own figure in 1319 and 1337. Shaw's 60 soldi of 1324 (p. 308) misreads Zanetti, who has
+  no value that year. Every gold currency rises by up to 21% against silver, wheat and wages in 1350–1374; amounts in
+  Florentine lire in 1320–1336 are worth 13–31% more silver. Check only (Spufford): the florin's gap in pence for
+  1350–1374 goes from −15.2% to −2.3%; in soldi from −15.6% to 0.0% (1350–1374) and from +17.6% to −0.2%
+  (1320–1336). Worse: the livre tournois in 1350–1374 (R-110). Evidence:
+  [R-105](investigations/R-105-florin-1324-1374/REPORT.md).
 - **Crete, 1176, not 1161: the Patmos commutation re-dated (2026-12-15, R-088):** D, was E. _Βυζαντινά έγγραφα της
   Μονής Πάτμου_, vol. A, _Αυτοκρατορικά_, ed. E. L. Vranousi (EIE, 1980; CC BY-NC-ND 4.0, as vol. B), read from the
   user's download (`.cache/books/patmos-1-1980.pdf`). Doc. 22, an order of Manuel I: the 700 modioi of wheat from

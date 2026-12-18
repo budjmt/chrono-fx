@@ -504,6 +504,12 @@ export const CONTEXT: Record<
 		context:
 			'Prices of barley in Babylon, 582–61 BCE, in grams of silver a hectolitre, mostly from the astronomical diaries, which recorded the market each month from the 4th century BCE. Each year’s median prices the "in barley" method; from 385 BCE they’re rated B, before that, with only a few prices, C.'
 	},
+	'zanetti-1775': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Florentine florin’s value in soldi di piccioli at dated points, from Zanetti’s table of 1775, which gives each value’s document in its notes. It sets Florence’s gold:silver ratio for 1350–1374 (68 to 69 soldi over the lira’s silver) and the lira’s silver for 1320–1336 (60 to 67 soldi over the ratio). C: a reported price, turned into metal with another series.'
+	},
 	'papadopoli-1893': {
 		group: 'fx',
 		tier: 'B',

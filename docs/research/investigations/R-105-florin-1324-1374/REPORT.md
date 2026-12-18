@@ -7,6 +7,11 @@ Conventions: tiers as the app's. **Derived** marks arithmetic of mine, with the 
 from the page image. Downloads: `.cache/research/R-105/`. Spufford (through MEMDB) is used only to check. No proposed
 value rests on it.
 
+**Integrated 2026-12-17** (the user's choice: Zanetti's figures for both the ratio and the lira). As built, the
+lira's years between Zanetti's points are joined by the build (the series' reach is now 20), so 1334–1336 runs from
+1333's 16.39 g to Malanima's 14.4 g of 1337 rather than holding at 1333's figure as the check script assumed. The
+livre tournois went to [R-110](../../BACKLOG.md#r-110).
+
 ## Headline findings
 
 1. **Cipolla's ratio of 9.4 for 1350–1374 is too low.** Zanetti's table of the florin's value in soldi di piccioli

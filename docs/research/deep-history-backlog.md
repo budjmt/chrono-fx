@@ -487,12 +487,16 @@ Then, harder data from Allen–Unger (CC0) in place of scattered points:
   run up to 21% off it (12.5 in 1412 against 10.3). Checks: 10.6 in 1284 against Venice's 10.7; 10.4 in 1499 against
   Soetbeer's 10.75 for 1501–1520. Gold now meets silver from 1252. **1291–1323 replaced 2026-12-17 (R-077):** the
   florin's price in English pence, gros tournois and Venetian grossi gives 11.4 (1292) to 14.4 (1309–1323), against
-  Florence's 10.0–10.8. Still open: 1337–1349, where the florin is about 19% low in sterling (it was overvalued in
-  England); Florence's 9.4 for 1350–1374, low beside England's 11.15; and the Florentine lira's silver in the 1320s.
+  Florence's 10.0–10.8. **1350–1374 replaced 2026-12-17 (R-105):** the florin's price in soldi (Zanetti, 1775) over
+  the lira gives 11.17 (1352–1353), 11.34 (1355) and 10.83 (1370), against Cipolla's 9.4. Still open: 1337–1349,
+  where the florin is about 19% low in sterling (it was overvalued in England); and the livre tournois in 1350–1374
+  (R-110).
 - The Venetian lira, 1390–1471 and 1473–1577, from Malanima ("Venetian Lire", C). Not before 1390: there it runs about
   40% above the lira the grosso implies (14.8 g in 1350 against 10.5 g). 1351–1389 is estimated (E).
 - `X-XFL`, the Florentine (Tuscan) lira, 1252–1826, from Malanima ("Florentine Lira", C): 35.0 g in 1252, when the
-  florin was "equal to the lira" (the app: 1.07); 3.80 g from 1791, against Wikipedia's 3.78 g in 1803.
+  florin was "equal to the lira" (the app: 1.07); 3.80 g from 1791, against Wikipedia's 3.78 g in 1803. **1320–1336
+  from the florin's price in soldi (2026-12-17, R-105):** 15.37 g (1322) to 16.80 g (1331), Zanetti over the app's
+  ratio, in place of Malanima's 12.8 g and 14.4 g; joined at E between.
 - `X-XTF`, the Tuscan fiorino, 1826–1859: 1⅔ lire of 3.78 g = 6.3 g, and at its end 1.4 Italian lire of 4.5 g,
   also 6.3 g (C). Links, shown only: Florentine lira → fiorino (1826, 1⅔), fiorino → Italian lira (1859, 1.4).
 - The Rhenish gulden's 1559 standard, 2.50 g of fine gold, "minted until the 18th century", runs 1559–1626 (B), in
