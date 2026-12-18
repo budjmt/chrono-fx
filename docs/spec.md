@@ -386,7 +386,7 @@ Labels were revised after M2 (previously Authoritative and Estimated for B and C
 
   | Tier | Citation |
   |------|----------|
-  | A | The ratio is stated in the governing instrument or an official notice: EU regulation, ECB or central-bank notice, ISO 4217 amendment. |
+  | A | The ratio is stated in the governing instrument or an official notice: EU regulation, ECB or central-bank notice, ISO 4217 amendment. A central bank's own later account, or an IMF report of the time, counts where it gives both the day and the ratio (the user's decision, 2026-12-17). |
   | B | The ratio is stated in a reputable secondary reference (encyclopedia, numismatic or scholarly handbook) and was checked against its text. |
   | C | Several ratios applied at the time (the one used is named, e.g. 1:1 for prices in 1948 Germany), or the reference is ambiguous or marked "citation needed". |
   | D | The ratio was not found in any source checked. |

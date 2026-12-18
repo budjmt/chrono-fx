@@ -180,8 +180,10 @@ Each link in [lineage.ts](../../scripts/data/lineage.ts) is `link(from, to, date
 `ratio` is old units per new unit (1,000 old francs = 1 new: `ratio: 1000`).
 
 - **Tier follows the citation:** A for the governing instrument (EU regulation, ISO amendment,
-  central-bank notice), B for a reference work checked against its text, C when several ratios
+  central-bank notice) and, where it gives both the day and the ratio, for a central bank's own later account
+  or an IMF report of the time; B for a reference work checked against its text, C when several ratios
   applied (name the one used in `note`), D when no source states it (avoid).
+- **A better source for the day alone doesn't replace the source of the ratio.** List it beside it (`ALSO`).
 - **Date only to the precision the source gives.** A year if it gives a year.
 - **Several successors:** a currency that split (RUR → RUB, KGS, KZT, AMD) needs one link marked
   `primary: true`, or amounts in it can't reach the present.

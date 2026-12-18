@@ -44,6 +44,182 @@ export interface Citation {
  * kept as its text without markup (`pageText`), for short quotes of pages under copyright.
  */
 export const DOCS: Record<string, { citation: string; url: string; text: string; html?: true }> = {
+	// R-006: laws and central banks' accounts behind changeovers. Quoted only.
+	'cz-60-1993': {
+		citation: 'Czech Republic, Act No. 60/1993 Coll., on the separation of the currency',
+		url: 'https://www.zakonyprolidi.cz/cs/1993-60',
+		text: 'https://www.zakonyprolidi.cz/cs/1993-60',
+		html: true
+	},
+	'cz-61-1993': {
+		citation: 'Czech Republic, Government Regulation No. 61/1993 Coll.',
+		url: 'https://www.zakonyprolidi.cz/cs/1993-61',
+		text: 'https://www.zakonyprolidi.cz/cs/1993-61',
+		html: true
+	},
+	'cs-41-1953': {
+		citation: 'Czechoslovakia, Act No. 41/1953 Coll., on the currency reform',
+		url: 'https://www.zakonyprolidi.cz/cs/1953-41',
+		text: 'https://www.zakonyprolidi.cz/cs/1953-41',
+		html: true
+	},
+	'ar-2128-1991': {
+		citation: 'Argentina, Decreto 2128/91',
+		url: 'https://www.argentina.gob.ar/normativa/nacional/decreto-2128-1991-7384/texto',
+		text: 'https://www.argentina.gob.ar/normativa/nacional/decreto-2128-1991-7384/texto',
+		html: true
+	},
+	'ar-22707-1983': {
+		citation: 'Argentina, Decree-Law 22.707 (1983)',
+		url: 'https://www.argentina.gob.ar/normativa/nacional/norma-266066/texto',
+		text: 'https://www.argentina.gob.ar/normativa/nacional/norma-266066/texto',
+		html: true
+	},
+	'bcra-emisiones': {
+		citation: 'Banco Central de la República Argentina, “Emisiones anteriores”',
+		url: 'https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/',
+		text: 'https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/',
+		html: true
+	},
+	'cl-1123-1975': {
+		citation: 'Chile, Decreto Ley 1.123 (1975)',
+		url: 'https://www.bcn.cl/leychile/navegar?idNorma=6492',
+		text: 'https://www.bcn.cl/leychile/navegar?idNorma=6492',
+		html: true
+	},
+	'uy-636-1992': {
+		citation: 'Uruguay, Decreto 636/992',
+		url: 'https://www.impo.com.uy/bases/decretos/636-1992',
+		text: 'https://www.impo.com.uy/bases/decretos/636-1992',
+		html: true
+	},
+	'uy-530-1975': {
+		citation: 'Uruguay, Decreto 530/975',
+		url: 'https://impo.com.uy/bases/decretos/530-1975',
+		text: 'https://impo.com.uy/bases/decretos/530-1975',
+		html: true
+	},
+	'bo-6161-1962': {
+		citation: 'Bolivia, Decreto Supremo 6161 of 13 July 1962 (republication)',
+		url: 'https://www.pixilegal.com/normativa/decreto-6161-1962-07-13',
+		text: 'https://www.pixilegal.com/normativa/decreto-6161-1962-07-13',
+		html: true
+	},
+	'bo-901-1986': {
+		citation: 'Bolivia, Ley 901 of 1986 (republication)',
+		url: 'https://www.lexivox.org/norms/BO-L-901.xhtml',
+		text: 'https://www.lexivox.org/norms/BO-L-901.xhtml',
+		html: true
+	},
+	've-3548-2018': {
+		citation: 'Venezuela, Decreto 3.548 of 2018 (republication of the Gaceta Oficial)',
+		url: 'https://vlexvenezuela.com/vid/decreto-n-3-548-735551953',
+		text: 'https://vlexvenezuela.com/vid/decreto-n-3-548-735551953',
+		html: true
+	},
+	've-4553-2021': {
+		citation: 'Venezuela, Decreto 4.553 of 2021 (republication of the Gaceta Oficial)',
+		url: 'https://accesoalajusticia.org/decreto-que-establece-la-nueva-expresion-monetaria-a-partir-del-01-10-2021/',
+		text: 'https://accesoalajusticia.org/decreto-que-establece-la-nueva-expresion-monetaria-a-partir-del-01-10-2021/',
+		html: true
+	},
+	'hr-nn-37-1994-685': {
+		citation: 'National Bank of Croatia, decision of 10 May 1994, Narodne novine 37/1994, item 685',
+		url: 'https://narodne-novine.nn.hr/clanci/sluzbeni/1994_05_37_685.html',
+		text: 'https://narodne-novine.nn.hr/clanci/sluzbeni/1994_05_37_685.html',
+		html: true
+	},
+	'ua-762-1996': {
+		citation: 'Ukraine, Decree of the President No. 762/96, on the currency reform',
+		url: 'https://zakon.rada.gov.ua/laws/show/762/96',
+		text: 'https://zakon.rada.gov.ua/laws/show/762/96',
+		html: true
+	},
+	'au-currency-act-1965': {
+		citation: 'Australia, Currency Act 1965 (No. 95)',
+		url: 'https://www.legislation.gov.au/C1965A00095/asmade/1965-12-10/text/original/epub/OEBPS/document_1/document_1.html',
+		text: 'https://www.legislation.gov.au/C1965A00095/asmade/1965-12-10/text/original/epub/OEBPS/document_1/document_1.html',
+		html: true
+	},
+	'boi-new-sheqel': {
+		citation: 'Bank of Israel, “First Series of the New Sheqel”',
+		url: 'https://boi.org.il/en/economic-roles/banknotes-and-coins/first-series-of-the-new-sheqel/',
+		text: 'https://boi.org.il/en/economic-roles/banknotes-and-coins/first-series-of-the-new-sheqel/',
+		html: true
+	},
+	'bcb-reforms': {
+		citation: 'Banco Central do Brasil, “Brazilian Monetary System Reforms”',
+		url: 'https://www.bcb.gov.br/ingles/museu-espacos/refmone-i.asp?frame=1',
+		text: 'https://www.bcb.gov.br/ingles/museu-espacos/refmone-i.asp?frame=1',
+		html: true
+	},
+	'br-9069-1995': {
+		citation: 'Brazil, Lei 9.069 of 29 June 1995',
+		url: 'https://www2.camara.leg.br/legin/fed/lei/1995/lei-9069-29-junho-1995-372117-normaatualizada-pl.html',
+		text: 'https://www2.camara.leg.br/legin/fed/lei/1995/lei-9069-29-junho-1995-372117-normaatualizada-pl.html',
+		html: true
+	},
+	'lv-transition': {
+		citation: 'Bank of Latvia, “Transition from Latvian ruble to lats”',
+		url: 'https://www.bank.lv/en/component/content/article/550-publications/3143-transition-from-latvian-ruble-to-lats',
+		text: 'https://www.bank.lv/en/component/content/article/550-publications/3143-transition-from-latvian-ruble-to-lats',
+		html: true
+	},
+	'bok-1953': {
+		citation: 'Bank of Korea, history of the currency, 1953',
+		url: 'https://www.bok.or.kr/eng/main/contents.do?menuNo=400117',
+		text: 'https://www.bok.or.kr/eng/main/contents.do?menuNo=400117',
+		html: true
+	},
+	'bok-1962': {
+		citation: 'Bank of Korea, history of the currency, 1962',
+		url: 'https://www.bok.or.kr/eng/main/contents.do?menuNo=400118',
+		text: 'https://www.bok.or.kr/eng/main/contents.do?menuNo=400118',
+		html: true
+	},
+	'bi-museum': {
+		citation: 'Bank Indonesia, museum: money of the government and Bank Indonesia',
+		url: 'https://www.bi.go.id/id/layanan/museum-bi/uang-pemerintahan-dan-bank-indonesia.aspx',
+		text: 'https://www.bi.go.id/id/layanan/museum-bi/uang-pemerintahan-dan-bank-indonesia.aspx',
+		html: true
+	},
+	'sarb-banknotes': {
+		citation: 'South African Reserve Bank, “History of banknotes and coin”',
+		url: 'https://www.resbank.co.za/en/home/what-we-do/banknotes-and-coin/history-of-banknotes-and-coin',
+		text: 'https://www.resbank.co.za/en/home/what-we-do/banknotes-and-coin/history-of-banknotes-and-coin',
+		html: true
+	},
+	'sarb-history': {
+		citation: 'South African Reserve Bank, “History”',
+		url: 'https://www.resbank.co.za/en/home/about-us/history',
+		text: 'https://www.resbank.co.za/en/home/about-us/history',
+		html: true
+	},
+	'aacb-madagascar': {
+		citation: 'Association of African Central Banks, Banky Foiben’i Madagasikara',
+		url: 'https://aacb.org/fr/book/export/html/327',
+		text: 'https://aacb.org/fr/book/export/html/327',
+		html: true
+	},
+	'su-decree-1947': {
+		citation:
+			'USSR, decree of 14 December 1947 on the currency reform, in translation (Seventeen Moments in Soviet History)',
+		url: 'https://soviethistory.msu.edu/1947/end-of-rationing/end-of-rationing-texts/currency-reform-and-the-end-of-rationing/',
+		text: 'https://soviethistory.msu.edu/1947/end-of-rationing/end-of-rationing-texts/currency-reform-and-the-end-of-rationing/',
+		html: true
+	},
+	'hu-9000-1946': {
+		citation: 'Hungary, Decree 9.000/1946 M.E.',
+		url: 'https://net.jogtar.hu/jogszabaly?docid=94609000.MEC',
+		text: 'https://net.jogtar.hu/jogszabaly?docid=94609000.MEC',
+		html: true
+	},
+	'at-bka-1925': {
+		citation: 'Austria, Federal Chancellery, “Jahr 1925”',
+		url: 'https://www.bundeskanzleramt.gv.at/bundeskanzleramt/besuchen-sie-uns/gang-der-geschichte/1925.html',
+		text: 'https://www.bundeskanzleramt.gv.at/bundeskanzleramt/besuchen-sie-uns/gang-der-geschichte/1925.html',
+		html: true
+	},
 	// Papadopoli, Le monete di Venezia, vol. 1 (1893), Project Gutenberg #30164: the appendix's table of the
 	// ducat's value in lire (R-077).
 	'papadopoli-1893': {
@@ -1621,6 +1797,107 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-006: laws and official publications behind changeovers. Offset 0: cited by PDF page. Quoted only.
+	'sk-26-1993': {
+		citation: 'Slovakia, Act No. 26/1993 Z. z.',
+		url: 'https://static.slov-lex.sk/pdf/SK/ZZ/1993/26/ZZ_1993_26_19930202.pdf',
+		file: '.cache/books/sk-26-1993.pdf',
+		offset: 0
+	},
+	'sk-27-1993': {
+		citation: 'Slovakia, Government Regulation No. 27/1993 Z. z.',
+		url: 'https://static.slov-lex.sk/pdf/SK/ZZ/1993/27/ZZ_1993_27_19930202.pdf',
+		file: '.cache/books/sk-27-1993.pdf',
+		offset: 0
+	},
+	'mg-circ-2005-001': {
+		citation: 'Madagascar, Treasury, Circular 2005-001',
+		url: 'https://www.dgfag.mg/wp-content/uploads/2019/06/CIRCULAIRE-2005-001.pdf',
+		file: '.cache/books/mg-circ-2005-001.pdf',
+		offset: 0
+	},
+	'banxico-monedas': {
+		citation: 'Banco de México, history of coins and notes, with the decree of 22 June 1992',
+		url: 'https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf?facet=app&mode=dark',
+		file: '.cache/books/banxico-monedas.pdf',
+		offset: 0
+	},
+	'pe-25295-1990': {
+		citation: 'Peru, Ley 25295 of 1990',
+		url: 'https://docs.peru.justia.com/federales/leyes/25295-dec-31-1990.pdf',
+		file: '.cache/books/pe-25295-1990.pdf',
+		offset: 0,
+		// Read by OCR, without Spanish: its accents put right, checked against the page image.
+		fixes: [['milldn', 'millón']]
+	},
+	'ec-2000-4': {
+		citation: 'Ecuador, Ley 2000-4, for the economic transformation',
+		url: 'https://www.finanzas.gob.ec/wp-content/uploads/downloads/2012/08/trole.pdf',
+		file: '.cache/books/ec-2000-4.pdf',
+		offset: 0
+	},
+	'sv-201-2000': {
+		citation: 'El Salvador, Decreto 201 (Ley de Integración Monetaria)',
+		url: 'https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2000-2009/2000/12/88933.PDF',
+		file: '.cache/books/sv-201-2000.pdf',
+		offset: 0
+	},
+	've-5229-redalyc': {
+		citation: 'Venezuela, Decreto 5.229 of 2007, quoted in a journal article (Redalyc 36413107)',
+		url: 'https://www.redalyc.org/pdf/364/36413107.pdf',
+		file: '.cache/books/ve-5229-redalyc.pdf',
+		offset: 0
+	},
+	'tr-5083-2004': {
+		citation: 'Turkey, Law No. 5083, on the monetary unit',
+		url: 'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5083.pdf',
+		file: '.cache/books/tr-5083-2004.pdf',
+		offset: 0
+	},
+	'pl-du-1994-386': {
+		citation:
+			'Poland, Act of 7 July 1994 on the redenomination of the złoty, Dz.U. 1994 no. 84 item 386',
+		url: 'https://api.sejm.gov.pl/eli/acts/DU/1994/386/text.pdf',
+		file: '.cache/books/pl-du-1994-386.pdf',
+		offset: 0
+	},
+	'pl-du-1924-351': {
+		citation: 'Poland, decree of the President of 14 April 1924, Dz.U. 1924 no. 34 item 351',
+		url: 'https://api.sejm.gov.pl/eli/acts/DU/1924/351/text.pdf',
+		file: '.cache/books/pl-du-1924-351.pdf',
+		offset: -509
+	},
+	'pl-mp-2024-347': {
+		citation: 'Poland, resolution of the Sejm of 26 April 2024, M.P. 2024 item 347',
+		url: 'https://eli.gov.pl/eli/MP/2024/347/ogl/pol/pdf',
+		file: '.cache/books/pl-mp-2024-347.pdf',
+		offset: 0
+	},
+	'wb-uganda-1987': {
+		citation: 'World Bank (1987). Report on a proposed credit to Uganda',
+		url: 'https://documents1.worldbank.org/curated/en/169341468110057350/pdf/multi-page.pdf',
+		file: '.cache/books/wb-uganda-1987.pdf',
+		offset: 0
+	},
+	'pbc-guiyang': {
+		citation:
+			'People’s Bank of China, Guiyang branch, on the issues of the renminbi (人民币发行的版本)',
+		url: 'https://guiyang.pbc.gov.cn/eportal/fileDir/image_public/UserFiles/guiyang/upload/File/%E4%BA%BA%E6%B0%91%E5%B8%81%E5%8F%91%E8%A1%8C%E7%9A%84%E7%89%88%E6%9C%AC.pdf',
+		file: '.cache/books/pbc-guiyang.pdf',
+		offset: 0
+	},
+	'bundesbank-papiergeld': {
+		citation: 'Deutsche Bundesbank, Das Papiergeld im Deutschen Reich 1871–1948',
+		url: 'https://www.bundesbank.de/resource/blob/607868/195d1b540a2053d42fe9f2b735835115/472B63F073F071307366337C94F8C870/das-papiergeld-im-deutschen-reich-data.pdf',
+		file: '.cache/books/bundesbank-papiergeld.pdf',
+		offset: 0
+	},
+	'nbkr-press-som': {
+		citation: 'Press article on the som, kept by the National Bank of the Kyrgyz Republic',
+		url: 'https://www.nbkr.kg/DOC/28012016/000000000040156.pdf',
+		file: '.cache/books/nbkr-press-som.pdf',
+		offset: 0
+	},
 	// R-104: Puerto Rico's cut money (macuquina), 1813–1857, with the decree of 5 May 1857. A scan of two
 	// printed pages to a sheet (no offset: quotes are checked book-wide); its fractions, misread by the
 	// text layer, read from the page images (pp. 112, 113, 117 and 120). Open to read; quoted only.

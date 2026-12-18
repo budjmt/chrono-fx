@@ -44,7 +44,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | done       | Claude Code |                                              |
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | done       | Claude Code |                                              |
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | done       | Claude Code |                                              |
-| [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | handed-off | Claude Code |                                              |
+| [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | done       | Claude Code |                                              |
 | [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex       |                                              |
 | [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | open       |             |                                              |
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | done       | Claude Code |                                              |
@@ -151,8 +151,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | handed-off | Claude Code | R-022                                        |
 | [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | done       | Claude Code | R-109                                        |
 | [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | open       |             |                                              |
+| [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       |             | R-006                                        |
 
-Next free ID: **R-113**.
+Next free ID: **R-114**.
 
 ---
 
@@ -371,8 +372,9 @@ lineage in 1972. Ghana's 1967 gazettes are still a manual download.
 
 P2 · Suited to: Codex · Origin: [data-backlog §4, §5](data-backlog.md#4-citations-to-strengthen)
 
-**Handed off 2026-12-17 by Claude Code:** [handoff](investigations/R-006-primary-lineage-citations/HANDOFF.md). Better sources for 65 links, 50 of which rise
-to A; no ratio changes, six dates do. The user settled both decisions. Not integrated. 218 links from 1900 on are untouched.
+**Done 2026-12-18 by Claude Code** (commit `R-006: …`): [handoff](investigations/R-006-primary-lineage-citations/HANDOFF.md) integrated, with
+its departures noted there. Better sources for 65 links, 50 of which rose to A; six dates changed, no ratio. Every quote was checked again
+by `pnpm data:citations`. The 218 links not looked at are [R-113](#r-113).
 
 - **Question:** Find primary sources for: `CSK→CZK` and `CSK→SKK` (1993; par only implied by overstamped notes:
   Czech National Bank, Slovak currency act); `MGF→MGA` (2005; 5:1 only implied; Banque Centrale de Madagascar);
@@ -4370,3 +4372,15 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-107](#r-107) (2026-12-17); s
 - **Question:** Portugal's colonial yearbook for 1949 has a retail index on 1939 = 100 (table 78, p. 117), seen but not transcribed. Transcribe it, and
   say whether it can join a later series.
 - **Acceptance:** S1–S5.
+
+<a id="r-113"></a>
+
+### R-113 · Lineage citations: the 218 links R-006 didn't reach
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
+
+- **Question:** For the links below A that convert and date from 1900 on, find the law, the central bank's account or the IMF's report of the time.
+  `weak-links.csv` in R-006's folder ranks them; start with the 53 of rank 2, in packets of about 20. Also apply the rule of 2026-12-17 to links
+  rated B before it, such as `ALK→ALL` (R-005).
+- **Deliverables:** as R-006: per link, the citation with its quote, what it states (day, ratio) and the tier.
+- **Acceptance:** S1, S4, S5.

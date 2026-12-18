@@ -1696,7 +1696,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(tierAt(history.fx.GNS!, 1986)).toBe('C');
 		const gn = history.lineage.find((x) => x.from === 'GNS' && x.to === 'GNF')!;
 		expect(gn.date).toBe('1986-01-06');
-		expect(gn.source).toBe('liganda-gn');
+		expect(gn.source).toBe('lineage-imf-areaer-1987');
 		// Albania 1932–33: confirmed by the official wholesale index.
 		for (const y of [1932, 1933]) expect(tierAt(history.cpi.AL!, y)).toBe('C');
 	});
@@ -4614,6 +4614,28 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 	it('keeps the ratios', () => {
 		near(amount(run(100, 'ALK', 1965, 'ALL', 1965)), 10, 1e-9);
 		near(amount(run(100, 'X-DZF', 1964, 'DZD', 1964)), 100, 1e-9);
+	});
+
+	it('dates and rates changeovers from laws, central banks and the IMF (R-006)', () => {
+		for (const [from, to, date, ratio, tier] of [
+			['CSK', 'CZK', '1993-02-08', 1, 'A'],
+			['CSK', 'SKK', '1993-02-08', 1, 'A'],
+			['ARA', 'ARS', '1992-01-01', 10_000, 'A'],
+			['X-BRS', 'BRZ', '1942-11-01', 1000, 'A'],
+			['X-PLM', 'X-PLL', '1924-04-29', 1_800_000, 'A'],
+			['GWE', 'GWP', '1976-02-28', 1, 'A'],
+			['BRZ', 'BRB', '1967-02-13', 1000, 'A'],
+			['X-MWP', 'MWK', '1971-02-15', 0.5, 'A'],
+			['MGF', 'MGA', '2005-01-01', 5, 'B'],
+			['UGS', 'UGX', '1987-05-15', 100, 'B'],
+			['X-LYP', 'LYD', '1971-09-01', 1, 'B'],
+			['X-CNR', 'CNY', '1955-03-01', 10_000, 'B'],
+			['X-SUB', 'X-SUL', '1947-12-16', 10, 'C']
+		] as const)
+			expect(link(from, to)).toMatchObject({ date, ratio, tier });
+		// A source that gives only the day stands beside the one that gives the ratio.
+		expect(link('X-HUP', 'HUF').source).toBe('wikipedia');
+		expect(link('X-HUP', 'HUF').seeAlso?.length).toBe(1);
 	});
 
 	it('settles the remaining links: the cruzado from its decree, the others as their sources date them', () => {

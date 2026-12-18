@@ -20,6 +20,12 @@ interface Successor {
 	ratio: number;
 	article: string;
 	tier?: Tier;
+	/**
+	 * Laws and official accounts that stand in the article's place (R-006). `dayOnly`: they give the
+	 * day and not the ratio, so the article stays the source. `ratioPartly`: the note also rests on
+	 * the article, which is listed beside them.
+	 */
+	official?: { cites: [Citation, ...Citation[]]; dayOnly?: true; ratioPartly?: true };
 	note?: string;
 	/** The main line, where the currency has several successors. */
 	primarySuccessor?: true;
@@ -84,7 +90,23 @@ export const OLDER: OlderCurrency[] = [
 			'Brazilian real (old)',
 			'remained in use until 1942, when it was replaced by the cruzeiro'
 		),
-		successors: [{ to: 'BRZ', date: '1942-11-01', ratio: 1000, article: 'Brazilian real (old)' }]
+		successors: [
+			{
+				to: 'BRZ',
+				date: '1942-11-01',
+				ratio: 1000,
+				article: 'Brazilian real (old)',
+				tier: 'A',
+				official: {
+					cites: [
+						doc('bcb-reforms', [
+							'= Cr$1 (with "centavos") - 11.01.1942',
+							'with equivalence to one thousand'
+						])
+					]
+				}
+			}
+		]
 	},
 	{
 		id: 'X-CLS',
@@ -103,7 +125,24 @@ export const OLDER: OlderCurrency[] = [
 			quote:
 				'in 1851 the decimal system was established in the peso, which was made up of 100 centavos'
 		},
-		successors: [{ to: 'CLE', date: '1960-01-01', ratio: 1000, article: 'Chilean escudo' }]
+		successors: [
+			{
+				to: 'CLE',
+				date: '1960-01-01',
+				ratio: 1000,
+				article: 'Chilean escudo',
+				tier: 'A',
+				official: {
+					cites: [
+						book(
+							'imf-ar-1960',
+							127,
+							'In Chile the escudo, equivalent to 1,000 pesos, was established on January 1, 1960.'
+						)
+					]
+				}
+			}
+		]
 	},
 	{
 		id: 'X-UYN',
@@ -121,7 +160,24 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(100, 'centésimo')],
 			quote: 'The nuevo peso was also subdivided into 100 centésimos.'
 		},
-		successors: [{ to: 'UYP', date: '1975-07-01', ratio: 1000, article: 'Uruguayan peso' }]
+		successors: [
+			{
+				to: 'UYP',
+				date: '1975-07-01',
+				ratio: 1000,
+				article: 'Uruguayan peso',
+				tier: 'B',
+				official: {
+					cites: [
+						doc(
+							'uy-530-1975',
+							'que establece que a partir del 1º de julio de 1975 el Banco Central del Uruguay emitirá billetes y monedas sobre la base del "Nuevo peso" (N$).'
+						)
+					],
+					dayOnly: true
+				}
+			}
+		]
 	},
 	{
 		id: 'X-PYP',
@@ -628,8 +684,17 @@ export const OLDER: OlderCurrency[] = [
 				date: '1953-06-01',
 				ratio: 5,
 				article: 'Czechoslovak koruna',
+				note: '5 to 1 for the first 1,500 korunas; the rest was exchanged at 50 to 1',
 				tier: 'C',
-				note: '5 to 1 for the first 1,500 korunas; the rest was exchanged at 50 to 1'
+				official: {
+					cites: [
+						doc(
+							'cs-41-1953',
+							'se přepočítají ke dni 1. června 1953 v poměru 5 Kčs starých peněz za 1 Kčs nových peněz.'
+						)
+					],
+					ratioPartly: true
+				}
 			}
 		]
 	},
@@ -646,7 +711,25 @@ export const OLDER: OlderCurrency[] = [
 			'was the temporary currency of the Kingdom of Poland and of the Republic of Poland between 1917 and 1924'
 		),
 		units: { units: [u(100, 'fenig', 'fenigi')], quote: 'It was subdivided into 100 Fenigów' },
-		successors: [{ to: 'X-PLL', date: '1924-04-29', ratio: 1_800_000, article: 'Polish marka' }]
+		successors: [
+			{
+				to: 'X-PLL',
+				date: '1924-04-29',
+				ratio: 1_800_000,
+				article: 'Polish marka',
+				tier: 'A',
+				official: {
+					cites: [
+						book('pl-du-1924-351', 510, 'wysokości 1,800,000 mk. pol.'),
+						book(
+							'pl-mp-2024-347',
+							1,
+							'29 kwietnia weszło w życie rozporządzenie Prezydenta Rzeczypospolitej z dnia 14 kwietnia 1924 roku o zmianie ustroju pieniężnego.'
+						)
+					]
+				}
+			}
+		]
 	},
 	{
 		id: 'X-PLL',
@@ -1006,8 +1089,17 @@ export const OLDER: OlderCurrency[] = [
 				date: '1947-12-16',
 				ratio: 10,
 				article: 'Monetary reform in the Soviet Union, 1947',
+				note: 'For cash. The first 3,000 roubles in a savings account were exchanged at par',
 				tier: 'C',
-				note: 'For cash. The first 3,000 roubles in a savings account were exchanged at par'
+				official: {
+					cites: [
+						doc(
+							'su-decree-1947',
+							'Exchange of cash money now in circulation for the new currency is to be effected at the rate of 10 rubles in old currency for one ruble in the currency of 1947 issue.'
+						)
+					],
+					ratioPartly: true
+				}
 			}
 		]
 	},
@@ -1204,7 +1296,25 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(100, 'piastre'), u(1000, 'millieme')],
 			quote: 'It was divided into 100 piastres (قرش, qirsh) and 1000 milliemes (مليم).'
 		},
-		successors: [{ to: 'LYD', date: '1971', ratio: 1, article: 'Libyan pound' }]
+		successors: [
+			{
+				to: 'LYD',
+				date: '1971-09-01',
+				ratio: 1,
+				article: 'Libyan pound',
+				tier: 'B',
+				official: {
+					cites: [
+						book(
+							'imf-ar-1972',
+							57,
+							'On September 1 the Libyan dinar replaced the Libyan pound. None of the changes involved appreciation or depreciation of the currencies affected.'
+						)
+					],
+					dayOnly: true
+				}
+			}
+		]
 	},
 	// R-097 (2026-12-16): colonial currencies with a stated peg.
 	{

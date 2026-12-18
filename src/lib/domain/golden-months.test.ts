@@ -126,6 +126,19 @@ describe('golden: months', () => {
 		near(amount(run(1, 'USD@1989-03', 'BRN@1989-03')), 1, 0.005);
 	});
 
+	it('Guinea-Bissau’s escudo to February 1976, and Brazil’s January 1989 (R-006)', () => {
+		// The peso began on 28 February 1976, not 1975: ten months of 1975 had no rate.
+		for (const id of ['GWE', 'GWP']) {
+			const r = run(1000, `${id}@1975-06`, 'USD@1975-06', 'cti');
+			near(amount(r), 39.1494, 1e-5);
+			expect(r).toMatchObject({ tier: 'A' });
+		}
+		// The cruzado novo's link stays on 15 January: from the 16th the month would use the year's rate.
+		const b = run(1000, 'BRC@1989-01', 'USD@1989-01', 'cti');
+		near(amount(b), 1.10186, 1e-4);
+		expect(b).toMatchObject({ tier: 'C' });
+	});
+
 	it('Hungary 1946 (Botos 2016, after Varga)', () => {
 		// The worst month on record: 4.19 × 10¹⁶ per cent (Hanke and Krus).
 		near(rise('X-HUP', '1946-06', '1946-07') - 1, 4.19e14, 0.001);

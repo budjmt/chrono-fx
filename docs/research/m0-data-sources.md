@@ -2369,6 +2369,16 @@ Full evidence, licences and checks are in each investigation's report. In short:
   Shanghai, 19,135.9 old renminbi to a fabi of 1937 (**derived**), from the compilation of the Shanghai Institute of Economics (1958); no
   licence stated, figures cited as facts. Other estimates run from 15,000 to 28,000.
 
+### Laws and official accounts for currency changes (2026-12-18, R-006)
+
+- 65 lineage links cite better sources, quoted only: laws and decrees (Argentina, Australia, Bolivia, Chile, the Czech Republic, Ecuador,
+  El Salvador, Peru, Poland, Slovakia, Turkey, Ukraine, Uruguay, Venezuela), central banks' own accounts (Argentina, Brazil, Croatia,
+  Indonesia, Israel, South Korea, Latvia, Mexico, South Africa), the BCEAO's history, and the IMF's annual reports. The
+  reuse terms of each site weren't examined one by one. URLs are in `cite.ts`.
+- Six dates changed. The Guinea-Bissau peso began on 28 February 1976, not 1975, so ten months of 1975 now convert.
+- Seven sources give only the day (or only an earlier step), so Wikipedia stays the source of the ratio and they are listed beside it:
+  `X-LYP→LYD`, `X-NZP→NZD`, `X-UYN→UYP`, `X-CNR→CNY`, `X-HUP→HUF`, `X-ATK→X-ATC`, `X-DEP→X-DER`.
+
 ### Exchange rates averaged from part of a year (2026-12-18, R-111)
 
 The World Bank, BIS and IMF average whatever months the IMF has, so a year with months missing can be far out. Ten

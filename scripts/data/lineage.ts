@@ -4,7 +4,8 @@
  * Every link cites where its ratio and date come from, and its tier reflects that citation
  * (docs/spec.md §6.3, "Lineage is cited per link"):
  *   A: ratio stated in the governing instrument or an official notice (EU regulation, ECB,
- *      central bank, ISO 4217 amendment).
+ *      central bank, ISO 4217 amendment). A central bank's own later account counts, and so does
+ *      an IMF report of the time, where it gives both the day and the ratio (R-006).
  *   B: ratio stated in a reputable secondary reference (Wikipedia, checked against the article
  *      text on 2026-11-29).
  *   C: several ratios applied at the time (the one used is noted), or the reference is
@@ -907,7 +908,7 @@ export const LINEAGE_CITES: { label: string; cite: Citation }[] = [
 		)
 	}
 ];
-const OFFICIAL = (label: string, cite: Citation, page?: number) => {
+const OFFICIAL = (label: string, cite: Citation, page?: number, retrieved = '2026-12-10') => {
 	LINEAGE_CITES.push({ label, cite });
 	const src = cite.book ? BOOKS[cite.book as BookId] : DOCS[cite.doc!]!;
 	const url =
@@ -921,15 +922,25 @@ const OFFICIAL = (label: string, cite: Citation, page?: number) => {
 			id,
 			name: src.citation,
 			url: src.url,
-			ref: { type: 'webpage', title: src.citation, url: src.url, retrieved: '2026-12-10' }
+			ref: { type: 'webpage', title: src.citation, url: src.url, retrieved }
 		});
 	return {
 		source: id,
 		citation: `${src.citation}${page ? `, p. ${page}` : ''}`,
 		url,
-		ref: { type: 'webpage', title: src.citation, url, retrieved: '2026-12-10' } satisfies Reference
+		ref: { type: 'webpage', title: src.citation, url, retrieved } satisfies Reference
 	};
 };
+
+/** Further documents behind a link (R-006), listed beside its source and checked like it. */
+const ALSO = (label: string, ...cites: Citation[]): Reference[] =>
+	cites.map((c) => OFFICIAL(label, c, c.page, '2026-12-17').ref);
+
+/** A link on one or more documents: the first is its source, the rest are listed with it (R-006). */
+const OFFICIALS = (label: string, first: Citation, ...more: Citation[]) => ({
+	...OFFICIAL(label, first, first.page, '2026-12-17'),
+	...(more.length ? { seeAlso: ALSO(label, ...more) } : {})
+});
 
 /** `retrieved`: when the article was read, if not with the first batch. */
 const WIKI = (article: string, retrieved = CHECKED) => {
@@ -1234,21 +1245,93 @@ export const LINEAGE: LineageLink[] = [
 	{ ...link('ANG', 'XCG', '2025-03-31', 1, 'A', ISO(176, '2023-12-06')), primarySuccessor: true },
 
 	// ── Ratios checked against Wikipedia article text ────────────────────────────
-	link('ARM', 'ARL', '1970-01-01', 100, 'B', WIKI('Argentine peso ley')),
-	link('ARL', 'ARP', '1983-06-01', 10_000, 'B', WIKI('Argentine peso argentino')),
-	link('ARP', 'ARA', '1985-06-15', 1000, 'B', WIKI('Argentine peso argentino')),
-	link('ARA', 'ARS', '1992-01-01', 10_000, 'B', WIKI('Argentine austral')),
+	link(
+		'ARM',
+		'ARL',
+		'1970-01-01',
+		100,
+		'A',
+		OFFICIALS(
+			'ARM → ARL',
+			doc(
+				'bcra-emisiones',
+				'vigente a partir del 1 ° de enero de 1970. La relación entre esta línea y su predecesora, la línea PESO Moneda Nacional, fue de 1 $Ley = 100 m$n.'
+			)
+		)
+	),
+	link(
+		'ARL',
+		'ARP',
+		'1983-06-01',
+		10_000,
+		'A',
+		OFFICIALS(
+			'ARL → ARP',
+			doc(
+				'ar-22707-1983',
+				"sobre la paridad de un (1) 'peso argentino' equivalente a diez mil (10.000) pesos (ley 18.188)."
+			),
+			doc('bcra-emisiones', 'PESO ARGENTINO ($a), vigente a partir del 1° de junio de 1983.')
+		)
+	),
+	link(
+		'ARP',
+		'ARA',
+		'1985-06-15',
+		1000,
+		'A',
+		OFFICIALS(
+			'ARP → ARA',
+			doc(
+				'bcra-emisiones',
+				'vigente a partir del 15 de junio de 1985. La relación entre esta línea y su predecesora, la línea PESO Ley, fue de 1 A = 1000 $a.'
+			)
+		)
+	),
+	link(
+		'ARA',
+		'ARS',
+		'1992-01-01',
+		10_000,
+		'A',
+		OFFICIALS(
+			'ARA → ARS',
+			doc('ar-2128-1991', [
+				'Establécese la paridad de UN PESO ($1) equivalente a DIEZ MIL AUSTRALES (A 10.000).',
+				'Cambio de denominación y valor de los billetes y monedas de curso legal, a partir del 1° de enero de 1992.'
+			])
+		)
+	),
 	// Venezuela. The bolívar of 2018 and that of 2021 share the code VES (X-VEL in PRE_ISO).
 	link('VEB', 'VEF', '2008-01-01', 1000, 'B', {
-		...WIKI('Venezuelan bolívar'),
+		...OFFICIALS(
+			'VEB → VEF',
+			book(
+				've-5229-redalyc',
+				3,
+				'a partir del 1ro. de enero de 2008, se re-expresa la unidad del sistema monetario de la República Bolivariana de Venezuela, en el equivalente a un mil bolívares actuales'
+			)
+		),
 		note: 'The hard bolívar replaced the original at Bs.F 1 to Bs. 1,000'
 	}),
-	link('VEF', 'X-VEL', '2018-08-20', 100_000, 'B', {
-		...WIKI('Venezuelan bolívar'),
+	link('VEF', 'X-VEL', '2018-08-20', 100_000, 'A', {
+		...OFFICIALS(
+			'VEF → X-VEL',
+			doc(
+				've-3548-2018',
+				'A partir del 20 de agosto de 2018, se reexpresa la unidad del sistema monetario de la República Bolivariana de Venezuela, en el equivalente a cien mil bolívares (Bs. 100.000) actuales'
+			)
+		),
 		note: 'The sovereign bolívar replaced the hard bolívar at Bs.S 1 to Bs.F 100,000'
 	}),
-	link('X-VEL', 'VES', '2021-10-01', 1_000_000, 'B', {
-		...WIKI('Venezuelan bolívar'),
+	link('X-VEL', 'VES', '2021-10-01', 1_000_000, 'A', {
+		...OFFICIALS(
+			'X-VEL → VES',
+			doc(
+				've-4553-2021',
+				'A partir del 1° de octubre de 2021, se expresará la unidad del sistema monetario de la República Bolivariana de Venezuela, en el equivalente a un millón de bolívares (Bs. 1.000.000) actuales'
+			)
+		),
 		note: 'The “digital bolívar”, worth Bs.S 1,000,000; the code VES was kept'
 	}),
 	// Syria. The new pound kept the code SYP (X-SYL in PRE_ISO).
@@ -1335,9 +1418,38 @@ export const LINEAGE: LineageLink[] = [
 		note: 'Prices, wages and rents were converted at 25 old leva to 1 new (used here, so prices run on); people’s cash was exchanged at 100 to 1, and savings at 25 to 100'
 	}),
 	link('BGM', 'BGL', '1962-01-01', 10, 'B', WIKI('Bulgarian lev')),
-	link('BOL', 'BOP', '1963-01-01', 1000, 'B', WIKI('Bolivian peso')),
-	link('BOP', 'BOB', '1987-01-01', 1_000_000, 'B', WIKI('Bolivian boliviano')),
-	link('BRZ', 'BRB', '1967', 1000, 'B', WIKI('Brazilian cruzeiro (1967–1986)')),
+	link(
+		'BOL',
+		'BOP',
+		'1963-01-01',
+		1000,
+		'A',
+		OFFICIALS(
+			'BOL → BOP',
+			doc('bo-6161-1962', [
+				'Un “Peso Boliviano” equivale a un mil bolivianos',
+				'A partir del primero de enero de 1963, los actos y datos relativos a moneda boliviana o que hagan referencia a ella, se expresarán en la nueva unidad monetaria.'
+			])
+		)
+	),
+	link(
+		'BOP',
+		'BOB',
+		'1987-01-01',
+		1_000_000,
+		'A',
+		OFFICIALS(
+			'BOP → BOB',
+			doc(
+				'bo-901-1986',
+				'a partir del primero de enero de 1987. Un BOLIVIANO tendrá una paridad equivalente a un millón de pesos bolivianos'
+			)
+		)
+	),
+	link('BRZ', 'BRB', '1967-02-13', 1000, 'A', {
+		...OFFICIALS('BRZ → BRB', doc('bcb-reforms', 'Cr$1000 = NCr$1 (with "centavos") - 02.13.1967')),
+		note: 'Resolution 47 of 8 February 1967'
+	}),
 	// R-005: in force on publication in the Diário Oficial of 28 February 1986 (the Senate's record).
 	link('BRB', 'BRC', '1986-02-28', 1000, 'A', {
 		...OFFICIAL(
@@ -1349,15 +1461,92 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Decree-Law 2,283 of 27 February 1986, in force on its publication in the Diário Oficial of 28 February'
 	}),
-	link('BRC', 'BRN', '1989-01-15', 1000, 'B', WIKI('Brazilian cruzado novo')),
-	link('BRN', 'BRE', '1990-03-16', 1, 'B', {
-		...WIKI('Brazilian cruzado novo'),
+	link('BRC', 'BRN', '1989-01-15', 1000, 'A', {
+		...OFFICIALS(
+			'BRC → BRN',
+			doc('bcb-reforms', [
+				'Cz$ 1000 = NCz$1 (with "centavos") - 01.16.1989',
+				'dated 01.15.1989 (D.O.U. , 01.16.89)'
+			])
+		),
+		note: 'Provisional Measure 32 of 15 January 1989, published on 16 January'
+	}),
+	link('BRN', 'BRE', '1990-03-16', 1, 'A', {
+		...OFFICIALS(
+			'BRN → BRE',
+			doc('bcb-reforms', [
+				'(with "centavos") - 03.16.1990',
+				're-established the denomination "CRUZEIRO" for the currency, with one "cruzeiro" corresponding to one "cruzado novo".'
+			])
+		),
 		note: 'Renamed at par'
 	}),
-	link('BRE', 'BRR', '1993-08-01', 1000, 'B', WIKI('Brazilian cruzeiro real')),
-	link('BRR', 'BRL', '1994-07-01', 2750, 'B', WIKI('Brazilian real')),
-	link('CLE', 'CLP', '1975-09-29', 1000, 'B', WIKI('Chilean peso')),
-	link('ECS', 'USD', '2000-03-13', 25_000, 'B', WIKI('Ecuadorian sucre')),
+	link(
+		'BRE',
+		'BRR',
+		'1993-08-01',
+		1000,
+		'A',
+		OFFICIALS(
+			'BRE → BRR',
+			doc(
+				'bcb-reforms',
+				'effective as of 08.01.93, substituting the "Cruzeiro" with equivalence of one "cruzeiro real" to one thousand "cruzeiros"'
+			)
+		)
+	),
+	link(
+		'BRR',
+		'BRL',
+		'1994-07-01',
+		2750,
+		'A',
+		OFFICIALS(
+			'BRR → BRL',
+			doc(
+				'bcb-reforms',
+				'instituted the "REAL" as the monetary system unit, effective as of 07.01.1994, with equivalence of CR$ 2.750,00'
+			),
+			doc(
+				'br-9069-1995',
+				'A paridade entre o REAL e o Cruzeiro Real, a partir de 1º de julho de 1994, será igual à paridade entre a Unidade Real de Valor - URV e o Cruzeiro Real fixada pelo Banco Central do Brasil para o dia 30 de junho de 1994.'
+			)
+		)
+	),
+	link(
+		'CLE',
+		'CLP',
+		'1975-09-29',
+		1000,
+		'A',
+		OFFICIALS(
+			'CLE → CLP',
+			doc(
+				'cl-1123-1975',
+				'A partir del 29 de septiembre de 1975, la unidad monetaria de Chile será el "peso" cuyo valor y poder liberatorio será igual a un mil escudos de la moneda en actual circulación.'
+			)
+		)
+	),
+	link(
+		'ECS',
+		'USD',
+		'2000-03-13',
+		25_000,
+		'A',
+		OFFICIALS(
+			'ECS → USD',
+			book(
+				'ec-2000-4',
+				2,
+				'a una relación fija e inalterable de veinticinco mil sucres por cada dólar'
+			),
+			book(
+				'ec-2000-4',
+				55,
+				'La presente Ley entrará en vigencia a partir de la fecha de su publicación en el Registro Oficial.'
+			)
+		)
+	),
 	link('GEK', 'GEL', '1995-10-02', 1_000_000, 'B', WIKI('Georgian lari')),
 	// R-005: the Annual Report gives 1 July (p. 7) and the cash issue on 3 July (p. 33).
 	link('GHC', 'GHS', '2007-07-01', 10_000, 'B', {
@@ -1372,31 +1561,165 @@ export const LINEAGE: LineageLink[] = [
 	// Liganda: "Presidential decree [No. 4] on the currency reform" of 3 January 1986, new notes from
 	// 6 January, the syli demonetised on 28 January; "Transition 1 : 1". ISO List Three withdraws GNS
 	// in February 1986. Wikipedia ("Guinean franc") dates the franc's return to 1985, which neither has.
-	link('GNS', 'GNF', '1986-01-06', 1, 'B', {
-		source: 'liganda-gn',
-		citation: 'Liganda, “Monetary History: Guinea”',
-		url: LIGANDA_GN,
-		ref: {
-			type: 'webpage',
-			title: 'Monetary history: Guinea',
-			container: 'Liganda',
-			url: LIGANDA_GN,
-			retrieved: '2026-12-05'
-		},
+	link('GNS', 'GNF', '1986-01-06', 1, 'A', {
+		...OFFICIALS(
+			'GNS → GNF',
+			book(
+				'imf-areaer-1987',
+				243,
+				'January 6. The official exchange rate (first window) was changed from GS 24.6853 = SDR 1 to GF 300 = US$1, with the Guinean franc (GF) replacing the Guinean Syli (GS) at par.'
+			)
+		),
 		note: 'At par, by the decree of 3 January 1986; the syli was demonetised on 28 January',
-		seeAlso: [ISO_LIST3('GNS, Syli, withdrawn 1986-02').ref]
+		seeAlso: [
+			{
+				type: 'webpage',
+				title: 'Monetary history: Guinea',
+				container: 'Liganda',
+				url: LIGANDA_GN,
+				retrieved: '2026-12-05'
+			},
+			ISO_LIST3('GNS, Syli, withdrawn 1986-02').ref
+		]
 	}),
 	link('GQE', 'XAF', '1985-01-02', 4, 'B', WIKI('Equatorial Guinean peseta')),
-	link('GWP', 'XOF', '1997-05-02', 65, 'B', WIKI('Guinea-Bissau peso')),
-	link('GWE', 'GWP', '1975-02-28', 1, 'B', { ...WIKI('Guinea-Bissau peso'), note: 'At par' }),
-	link('HRD', 'HRK', '1994-05-30', 1000, 'B', WIKI('Croatian kuna')),
-	link('ILP', 'ILR', '1980-02-24', 10, 'B', WIKI('Israeli pound')),
-	link('ILR', 'ILS', '1985-09-04', 1000, 'B', WIKI('Old Israeli shekel')),
-	link('ISJ', 'ISK', '1981-01-01', 100, 'B', WIKI('Icelandic króna')),
-	link('KRO', 'KRH', '1953-02-15', 100, 'B', WIKI('South Korean hwan')),
-	link('KRH', 'KRW', '1962-06-10', 10, 'B', WIKI('South Korean won')),
-	link('LTT', 'LTL', '1993-06-25', 100, 'B', WIKI('Lithuanian talonas')),
-	link('LVR', 'LVL', '1993-03-05', 200, 'B', WIKI('Latvian lats')),
+	link(
+		'GWP',
+		'XOF',
+		'1997-05-02',
+		65,
+		'A',
+		OFFICIALS(
+			'GWP → XOF',
+			book(
+				'imf-areaer-1998',
+				388,
+				'The CFA franc, issued by the BCEAO, replaced the Guinea-Bissau peso beginning May 2, 1997. The Guinea-Bissau peso was converted into the CFA franc at the rate of PG 65 per CFAF 1 during May 2-July 31, 1997.'
+			)
+		)
+	),
+	link('GWE', 'GWP', '1976-02-28', 1, 'A', {
+		...OFFICIALS(
+			'GWE → GWP',
+			book(
+				'bceao-wamu-2',
+				554,
+				'On 28 February 1976 it brought the national currency of Guinea-Bissau into circulation, the "Peso" (PG) whose parity was 1 Peso= 1 Portuguese Escudo.'
+			)
+		),
+		note: 'At par with the Portuguese escudo'
+	}),
+	link(
+		'HRD',
+		'HRK',
+		'1994-05-30',
+		1000,
+		'A',
+		OFFICIALS(
+			'HRD → HRK',
+			doc('hr-nn-37-1994-685', 'obavljat će se u omjeru 1000 hrvatskih dinara za jednu kunu.'),
+			book(
+				'imf-areaer-1995',
+				135,
+				'May 30. The kuna replaced the Croatian dinar as the national currency at the ratio of 1 kuna for 1,000 Croatian dinars.'
+			)
+		)
+	),
+	link('ILP', 'ILR', '1980-02-24', 10, 'B', {
+		...OFFICIALS(
+			'ILP → ILR',
+			book(
+				'imf-areaer-1981',
+				11,
+				'In February 1980 Israel introduced a new national currency, the shekel, equivalent to ten times the Israel pound'
+			)
+		),
+		seeAlso: [WIKI('Israeli pound').ref]
+	}),
+	link(
+		'ILR',
+		'ILS',
+		'1985-09-04',
+		1000,
+		'A',
+		OFFICIALS(
+			'ILR → ILS',
+			doc(
+				'boi-new-sheqel',
+				'On September 4, 1985 the new sheqel, equal to 1,000 old sheqalim, became the currency of Israel.'
+			)
+		)
+	),
+	link(
+		'ISJ',
+		'ISK',
+		'1981-01-01',
+		100,
+		'A',
+		OFFICIALS(
+			'ISJ → ISK',
+			book('imf-areaer-1982', 221, [
+				'On January 1, 1981 a new monetary unit',
+				'equivalent to 100 old kronur'
+			])
+		)
+	),
+	link(
+		'KRO',
+		'KRH',
+		'1953-02-15',
+		100,
+		'A',
+		OFFICIALS(
+			'KRO → KRH',
+			doc(
+				'bok-1953',
+				'the Currency Reform was carried out on February 15, 1953, on a 100-won to one hwan basis.'
+			)
+		)
+	),
+	link(
+		'KRH',
+		'KRW',
+		'1962-06-10',
+		10,
+		'A',
+		OFFICIALS(
+			'KRH → KRW',
+			doc('bok-1962', [
+				'Another Currency Reform was carried out on June 10, 1962',
+				'New won-denominated currency, which had a face value ten times higher than that of the hwan-denominated currency'
+			])
+		)
+	),
+	link(
+		'LTT',
+		'LTL',
+		'1993-06-25',
+		100,
+		'A',
+		OFFICIALS(
+			'LTT → LTL',
+			book('imf-areaer-1994', 297, [
+				'On June 25, 1993, the litas was introduced',
+				'The talonas was converted into litas at the rate of 100:1.'
+			])
+		)
+	),
+	link(
+		'LVR',
+		'LVL',
+		'1993-03-05',
+		200,
+		'A',
+		OFFICIALS(
+			'LVR → LVL',
+			doc(
+				'lv-transition',
+				'with the conversion of 1 lats for 200 Latvian rubles. The first 5 lats notes were put into circulation on March 5, 1993.'
+			)
+		)
+	),
 	// R-100: the IMF's report dates the dirham a year before Wikipedia (16 October 1960), on the same
 	// day and month; the user chose the IMF's year (2026-12-16).
 	link('MAF', 'MAD', '1959-10-16', 100, 'A', {
@@ -1410,8 +1733,36 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Wikipedia dates the dirham’s introduction 16 October 1960; its coins came in 1960.'
 	}),
-	link('MDC', 'MDL', '1993-11-29', 1000, 'B', WIKI('Moldovan leu')),
-	link('MGF', 'MGA', '2005-01-01', 5, 'B', WIKI('Malagasy ariary')),
+	link(
+		'MDC',
+		'MDL',
+		'1993-11-29',
+		1000,
+		'A',
+		OFFICIALS(
+			'MDC → MDL',
+			book(
+				'imf-areaer-1994',
+				333,
+				'the Moldovan leu, was introduced on November 29, 1993 at the conversion rate of 1,000 Moldovan rubles to 1 leu.'
+			)
+		)
+	),
+	link('MGF', 'MGA', '2005-01-01', 5, 'B', {
+		...OFFICIALS(
+			'MGF → MGA',
+			doc(
+				'aacb-madagascar',
+				'Depuis le 31 juillet 2003, l’unité monétaire malgache est devenue l’ARIARY (Ariary = 5 Francs malgaches)'
+			),
+			book(
+				'mg-circ-2005-001',
+				20,
+				'Aux termes du Décret n° 2003-781 du 08 juillet 2003, le passage à l’Ariary scriptural est fixé au 01 janvier 2005.'
+			)
+		),
+		note: 'The ariary was the unit from 31 July 2003; accounts changed on 1 January 2005'
+	}),
 	link('MKN', 'MKD', '1993-05-01', 100, 'B', WIKI('Macedonian denar')),
 	link('MLF', 'XOF', '1984-06-01', 2, 'A', {
 		...OFFICIAL(
@@ -1436,27 +1787,177 @@ export const LINEAGE: LineageLink[] = [
 		...ISO_LIST3('MVQ, Maldive Rupee, withdrawn 1989-12'),
 		note: 'Code change only: the rupee and rufiyaa were the same unit'
 	}),
-	link('MXP', 'MXN', '1993-01-01', 1000, 'B', WIKI('Mexican peso')),
+	link(
+		'MXP',
+		'MXN',
+		'1993-01-01',
+		1000,
+		'A',
+		OFFICIALS(
+			'MXP → MXN',
+			book('banxico-monedas', 10, 'equivalente a 1,000 pesos de la unidad anterior'),
+			book('banxico-monedas', 40, 'El presente Decreto entrará en vigor el 1º de enero de 1993')
+		)
+	),
 	link('MZE', 'MZM', '1980-06-16', 1, 'B', { ...WIKI('Mozambican metical'), note: 'At par' }),
-	link('PES', 'PEI', '1985-02-01', 1000, 'B', WIKI('Peruvian inti')),
-	link('PEI', 'PEN', '1991-07-01', 1_000_000, 'B', WIKI('Peruvian sol')),
-	link('PLZ', 'PLN', '1995-01-01', 10_000, 'B', WIKI('Polish złoty')),
+	link(
+		'PES',
+		'PEI',
+		'1985-02-01',
+		1000,
+		'A',
+		OFFICIALS(
+			'PES → PEI',
+			book('imf-areaer-1986', 415, [
+				'equivalent to 1,000 soles (i.e., I/. 1 = S/. 1,000)',
+				'February 1. In replacement of the sol, a new monetary unit'
+			])
+		)
+	),
+	link(
+		'PEI',
+		'PEN',
+		'1991-07-01',
+		1_000_000,
+		'A',
+		OFFICIALS(
+			'PEI → PEN',
+			book('pe-25295-1990', 1, 'millón de intis por'),
+			book(
+				'imf-areaer-1992',
+				381,
+				'replaced the Peruvian inti effective July 1, 1991 at a conversion rate of S/. 1 per I/. 1 million.'
+			)
+		)
+	),
+	link(
+		'PLZ',
+		'PLN',
+		'1995-01-01',
+		10_000,
+		'A',
+		OFFICIALS(
+			'PLZ → PLN',
+			book('pl-du-1994-386', 1, [
+				'będzie miała wartość równą 10000 starych złotych',
+				'Poczynając od dnia 1 stycznia 1995 r.'
+			])
+		)
+	),
 	link('ROL', 'RON', '2005-07-01', 10_000, 'B', WIKI('Romanian leu')),
 	link('SUR', 'RUR', '1992-01-01', 1, 'B', { ...WIKI('Russian ruble'), note: 'At par' }),
 	link('SDP', 'SDD', '1992-06-08', 10, 'B', WIKI('Sudanese dinar')),
 	link('SDD', 'SDG', '2007-01-10', 100, 'B', WIKI('Sudanese dinar')),
 	link('SRG', 'SRD', '2004-01-01', 1000, 'B', WIKI('Surinamese dollar')),
-	link('SVC', 'USD', '2001-01-01', 8.75, 'B', WIKI('Salvadoran colón')),
-	link('TRL', 'TRY', '2005-01-01', 1_000_000, 'B', WIKI('Turkish lira')),
-	link('UAK', 'UAH', '1996-09-02', 100_000, 'B', WIKI('Ukrainian hryvnia')),
-	link('UGS', 'UGX', '1987-05-18', 100, 'B', WIKI('Ugandan shilling')),
-	link('UYP', 'UYU', '1993-03-01', 1000, 'B', WIKI('Uruguayan peso')),
-	link('VNN', 'VND', '1985-09-14', 10, 'B', WIKI('Vietnamese đồng')),
+	link(
+		'SVC',
+		'USD',
+		'2001-01-01',
+		8.75,
+		'A',
+		OFFICIALS(
+			'SVC → USD',
+			book(
+				'sv-201-2000',
+				2,
+				'a razón de ocho colones setenta y cinco centavos por dólar de los Estados Unidos de América'
+			),
+			book(
+				'sv-201-2000',
+				8,
+				'El presente Decreto entrará en vigencia el día primero de enero del año dos mil uno'
+			)
+		)
+	),
+	link(
+		'TRL',
+		'TRY',
+		'2005-01-01',
+		1_000_000,
+		'A',
+		OFFICIALS(
+			'TRL → TRY',
+			book('tr-5083-2004', 1, 'birmilyon Türk Lirası (1.000.000 TL) eşittir bir Yeni Türk Lirası')
+		)
+	),
+	link(
+		'UAK',
+		'UAH',
+		'1996-09-02',
+		100_000,
+		'A',
+		OFFICIALS(
+			'UAK → UAH',
+			doc('ua-762-1996', [
+				'за курсом 100000 карбованців на 1 гривню',
+				'Національному банку України з 2 вересня 1996 року випустити в обіг банкноти'
+			])
+		)
+	),
+	link('UGS', 'UGX', '1987-05-15', 100, 'B', {
+		...OFFICIALS(
+			'UGS → UGX',
+			book(
+				'imf-areaer-1988',
+				493,
+				'On May 15, 1987 a new Uganda shilling was introduced, with one new shilling replacing 100 old shillings.'
+			),
+			book(
+				'wb-uganda-1987',
+				10,
+				'the May 15th announcement included: (a) a currency reform under which one new Uganda shilling would be equivalent to 100 old Uganda shillings'
+			)
+		),
+		note: 'The reform of 15 May 1987'
+	}),
+	link(
+		'UYP',
+		'UYU',
+		'1993-03-01',
+		1000,
+		'A',
+		OFFICIALS(
+			'UYP → UYU',
+			doc(
+				'uy-636-1992',
+				'A partir del 1º de marzo de 1993 la unidad monetaria nacional será el "peso uruguayo", equivalente a N$ 1.000 (mil nuevos pesos).'
+			)
+		)
+	),
+	link(
+		'VNN',
+		'VND',
+		'1985-09-14',
+		10,
+		'A',
+		OFFICIALS(
+			'VNN → VND',
+			book(
+				'imf-areaer-1986',
+				15,
+				'with effect from September 14, to issue new dong and to withdraw old dong from circulation. The new dong has a value equal to ten of the old dong.'
+			)
+		)
+	),
 	link('ZRZ', 'ZRN', '1993-10-22', 3_000_000, 'B', {
 		...WIKI('Zaire (currency)'),
 		note: 'ISO 4217 Amendment 67: "The New Zaire is effective from October 22, 1993; the old Zaire will run in parallel for a month."'
 	}),
-	link('ZRN', 'CDF', '1998-06-30', 100_000, 'B', WIKI('Congolese franc')),
+	link(
+		'ZRN',
+		'CDF',
+		'1998-06-30',
+		100_000,
+		'A',
+		OFFICIALS(
+			'ZRN → CDF',
+			book(
+				'imf-areaer-1999',
+				229,
+				'On June 30, 1998, the Democratic Republic of the Congo introduced a new currency, the Congo franc. The Congo franc was introduced at a rate of CGF 1 to NZ 100,000'
+			)
+		)
+	),
 	// R-024: Poland's chain through two wars. Each exchange was limited, so these are shown but not
 	// used to convert (as the Deep Research report of 2026-12-09 advised for restricted exchanges);
 	// conversions go through each currency's own rates.
@@ -1646,12 +2147,53 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Prices, wages, pensions and accounts were reckoned in the new lek from 16 August 1965.'
 	}),
-	link('CSK', 'CZK', '1993-02-08', 1, 'B', { ...WIKI('Czech koruna'), primarySuccessor: true }),
+	link('CSK', 'CZK', '1993-02-08', 1, 'A', {
+		...OFFICIALS(
+			'CSK → CZK',
+			doc(
+				'cz-60-1993',
+				'Nominální hodnota závazků a pohledávek vyjádřená v korunách československých se ke dni oddělení měny přepočte na koruny české v poměru jedna ku jedné.'
+			),
+			doc(
+				'cz-61-1993',
+				'Měna České republiky se dnem 8. února 1993 odděluje od československé měny.'
+			)
+		),
+		primarySuccessor: true
+	}),
 	// The Yugoslav dinar's redenominations, the currencies that replaced it as the federation broke
 	// up, and Bosnia's dinars. The line to Serbia's dinar is the one
 	// used to convert; the others from YUN are shown only.
-	link('X-YUF', 'YUD', '1966-01-01', 100, 'B', WIKI('Yugoslav dinar', '2026-12-03')),
-	link('YUD', 'YUN', '1990-01-01', 10_000, 'B', WIKI('Yugoslav dinar', '2026-12-03')),
+	link(
+		'X-YUF',
+		'YUD',
+		'1966-01-01',
+		100,
+		'A',
+		OFFICIALS(
+			'X-YUF → YUD',
+			book(
+				'imf-ar-1966',
+				123,
+				'with effect from January 1, 1966, a new monetary unit, also called the dinar, would be introduced to become the legal unit of currency and proposed a par value for the new dinar equivalent to 100 former dinars.'
+			)
+		)
+	),
+	link(
+		'YUD',
+		'YUN',
+		'1990-01-01',
+		10_000,
+		'A',
+		OFFICIALS(
+			'YUD → YUN',
+			book(
+				'imf-areaer-1990',
+				548,
+				'Effective January 1, 1990, the dinar was replaced by the new dinar at the rate of Din 10,000 (old)'
+			)
+		)
+	),
 	link('YUN', 'SIT', '1991-10-08', 1, 'B', {
 		...WIKI('Slovenian tolar', '2026-12-03'),
 		informational: true,
@@ -2110,11 +2652,62 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The English penny followed the Frankish denier: “These coins were similar in size and weight to the continental deniers of the period”.'
 	}),
-	{ ...link('X-FRR', 'FRF', '1960-01-01', 100, 'B', WIKI('French franc')), primarySuccessor: true },
+	{
+		...link(
+			'X-FRR',
+			'FRF',
+			'1960-01-01',
+			100,
+			'A',
+			OFFICIALS(
+				'X-FRR → FRF',
+				book(
+					'imf-ar-1960',
+					127,
+					'A "new franc," equivalent to 100 old francs, was made legal tender on January 1 in France'
+				)
+			)
+		),
+		primarySuccessor: true
+	},
 	link('X-FIR', 'FIM', '1963-01-01', 100, 'B', WIKI('Finnish markka')),
-	link('X-AUP', 'AUD', '1966-02-14', 0.5, 'B', WIKI('Australian pound')),
-	link('X-NZP', 'NZD', '1967-07-10', 0.5, 'B', WIKI('New Zealand pound')),
-	link('X-ZAP', 'ZAR', '1961-02-14', 0.5, 'B', WIKI('South African pound')),
+	link(
+		'X-AUP',
+		'AUD',
+		'1966-02-14',
+		0.5,
+		'A',
+		OFFICIALS(
+			'X-AUP → AUD',
+			doc('au-currency-act-1965', [
+				'One sovereign or pound in the currency provided for by the repealed Acts is Two dollars',
+				'shall come into operation on the fourteenth day of February, One thousand nine hundred and sixty-six.'
+			])
+		)
+	),
+	link('X-NZP', 'NZD', '1967-07-10', 0.5, 'B', {
+		...WIKI('New Zealand pound'),
+		seeAlso: ALSO(
+			'X-NZP → NZD',
+			book(
+				'imf-ar-1968',
+				95,
+				'the New Zealand dollar—to replace the New Zealand pound, on July 10, 1967'
+			)
+		)
+	}),
+	link(
+		'X-ZAP',
+		'ZAR',
+		'1961-02-14',
+		0.5,
+		'A',
+		OFFICIALS(
+			'X-ZAP → ZAR',
+			doc('sarb-banknotes', 'resulting in the one pound becoming a two rand coin'),
+			doc('sarb-history', 'South Africa introduced the rand on 14 February 1961')
+		)
+	),
 
 	// Mid-century currencies, so the IMF's 1950s data has somewhere to go (docs/spec.md M2 gaps).
 	// Each successor's own article states the date and the par ratio ("replaced the East African
@@ -2133,8 +2726,36 @@ export const LINEAGE: LineageLink[] = [
 	},
 	link('X-XWP', 'SLL', '1964-08-04', 0.5, 'B', WIKI('Sierra Leonean leone')),
 	link('X-XWP', 'X-GMP', '1964-10-01', 1, 'B', WIKI('British West African pound')),
-	link('X-NGP', 'NGN', '1973-01-01', 0.5, 'B', WIKI('Nigerian pound')),
-	link('X-GMP', 'GMD', '1971-07-01', 0.2, 'B', WIKI('Gambian pound')),
+	link(
+		'X-NGP',
+		'NGN',
+		'1973-01-01',
+		0.5,
+		'A',
+		OFFICIALS(
+			'X-NGP → NGN',
+			book(
+				'imf-ar-1973',
+				75,
+				'the naira, was introduced on January 1, 1973 on the basis of 1 Nigerian pound equals 2 naira'
+			)
+		)
+	),
+	link(
+		'X-GMP',
+		'GMD',
+		'1971-07-01',
+		0.2,
+		'A',
+		OFFICIALS(
+			'X-GMP → GMD',
+			book(
+				'imf-ar-1972',
+				57,
+				'introduced by The Gambia to replace the Gambian pound effective July 1, 1971. The par value of the new currency is dalasis 2.08333 = US$1'
+			)
+		)
+	),
 	{
 		...link('X-XWD', 'XCD', '1965', 1, 'B', WIKI('British West Indies dollar')),
 		primarySuccessor: true
@@ -2704,7 +3325,17 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Jamaican pound'),
 		note: 'The dollar was worth 10 shillings, half a pound'
 	}),
-	link('X-GRC', 'GRD', '1954-05-01', 1000, 'B', WIKI('Modern drachma')),
+	link('X-GRC', 'GRD', '1954-05-01', 1000, 'B', {
+		...OFFICIALS(
+			'X-GRC → GRD',
+			book(
+				'imf-ar-1955',
+				105,
+				'the rate established in May 1954 when all Greek prices and claims were simultaneously reduced in the proportion of 1,000 to 1.'
+			)
+		),
+		seeAlso: [WIKI('Modern drachma').ref]
+	}),
 	link('X-XWD', 'TTD', '1964-12-14', 1, 'A', {
 		source: 'bcca-1964',
 		citation:
@@ -2739,7 +3370,21 @@ export const LINEAGE: LineageLink[] = [
 	link('X-RNP', 'X-MWP', '1964-07-06', 1, 'B', WIKI('Malawian pound')),
 	link('X-RHP', 'RHD', '1970-02-17', 0.5, 'B', WIKI('Rhodesian pound')),
 	link('X-ZMP', 'ZMK', '1968-01-16', 0.5, 'B', WIKI('Zambian pound')),
-	link('X-MWP', 'MWK', '1971', 0.5, 'B', WIKI('Malawian pound')),
+	link(
+		'X-MWP',
+		'MWK',
+		'1971-02-15',
+		0.5,
+		'A',
+		OFFICIALS(
+			'X-MWP → MWK',
+			book(
+				'imf-ar-1971',
+				156,
+				'to replace the Malawi pound, effective February 15, 1971. A par value for the Malawi kwacha of MK 0.833333 = US$1 was established'
+			)
+		)
+	),
 	{
 		...link('X-BCF', 'ZRZ', '1967-06-23', 1000, 'B', WIKI('Zaire (currency)')),
 		primarySuccessor: true
@@ -2752,6 +3397,14 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	link('X-DEP', 'X-DER', '1924', 1e12, 'B', {
 		...WIKI('Reichsmark'),
+		seeAlso: ALSO(
+			'X-DEP → X-DER',
+			book(
+				'bundesbank-papiergeld',
+				47,
+				'die Währung im Verhältnis 1 Billion Mark gleich 1 Rentenmark stabilisiert worden war'
+			)
+		),
 		note: '10¹² marks per Reichsmark, by way of the Rentenmark (15 November 1923), which the Reichsmark replaced at par'
 	}),
 	// Portugal and Austria-Hungary (Wikipedia): "1 escudo = 1000 réis"; "1 gulden = 2 kronen"; the krone
@@ -2779,7 +3432,16 @@ export const LINEAGE: LineageLink[] = [
 		primarySuccessor: true
 	},
 	link('X-AHK', 'X-HUK', '1919', 1, 'B', WIKI('Hungarian korona')),
-	link('X-ATK', 'X-ATC', '1925-03-01', 10_000, 'B', WIKI('Austrian schilling')),
+	link('X-ATK', 'X-ATC', '1925-03-01', 10_000, 'B', {
+		...WIKI('Austrian schilling'),
+		seeAlso: ALSO(
+			'X-ATK → X-ATC',
+			doc(
+				'at-bka-1925',
+				'Ab dem 1. März 1925 konnte die alte Krone in den Schilling umgewechselt werden'
+			)
+		)
+	}),
 	link('X-ATC', 'ATS', '1945-11-30', 1.5, 'C', {
 		...WIKI('Austrian schilling'),
 		note: 'Through the Reichsmark: 1.50 old schillings to one in 1938, and one to a new schilling in 1945, for the first 150 each person had'
@@ -2790,7 +3452,11 @@ export const LINEAGE: LineageLink[] = [
 	// 1965); the Malaysian, Singapore and Brunei dollars replaced the Malaya and British Borneo
 	// dollar at par on 12 June 1967 (Malaysia's is the main successor: the union's price proxy is Malaysia).
 	link('X-TWL', 'TWD', '1949-06-15', 40000, 'B', WIKI('New Taiwan dollar')),
-	link('X-CNR', 'CNY', '1955', 10000, 'B', WIKI('Renminbi')),
+	link('X-CNR', 'CNY', '1955-03-01', 10000, 'B', {
+		...WIKI('Renminbi'),
+		seeAlso: ALSO('X-CNR → CNY', book('pbc-guiyang', 2, '1955 年3 月1 日起发行第')),
+		note: 'The old notes ceased on 10 May 1955'
+	}),
 	// R-024: more changeovers from the Bundesbank's metadata. Links from a currency still in use mark
 	// the changeover; Lineage.fixedPath ignores them.
 	{
@@ -2990,7 +3656,20 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Under German occupation the franc was set at 10 to the Reichsmark in July 1940; on 20 January 1941 the Reichsmark became the only legal tender and the franc was abolished. It returned in 1944 at par with the Belgian franc.'
 	}),
-	link('X-IDP', 'IDR', '1965-12-13', 1000, 'B', WIKI('Indonesian rupiah')),
+	link(
+		'X-IDP',
+		'IDR',
+		'1965-12-13',
+		1000,
+		'A',
+		OFFICIALS(
+			'X-IDP → IDR',
+			doc(
+				'bi-museum',
+				'berdasarkan Penetapan Presiden No. 27/1965 tanggal 13 Desember 1965 diterbitkan uang rupiah baru sebagai alat pembayaran yang sah di seluruh wilayah Republik Indonesia. Dengan perbandingan Rp 1 Baru = 1000 Lama'
+			)
+		)
+	),
 	{
 		...link('X-XMB', 'MYR', '1967-06-12', 1, 'B', WIKI('Malaysian ringgit')),
 		primarySuccessor: true
@@ -3001,7 +3680,8 @@ export const LINEAGE: LineageLink[] = [
 	// "₸ 1 = Rbls 500", "Rbls 200 = 1 dram"). From a currency Russia kept until 1998, so, like
 	// the links below, they mark the changeover without joining the series.
 	link('RUR', 'KGS', '1993-05-10', 200, 'B', {
-		...WIKI('Kyrgyz som'),
+		...OFFICIALS('RUR → KGS', book('nbkr-press-som', 1, 'была равна 200 рублям')),
+		seeAlso: [WIKI('Kyrgyz som').ref],
 		note: '200 roubles per som'
 	}),
 	link('RUR', 'KZT', '1993-11-15', 500, 'B', {
@@ -3176,6 +3856,13 @@ export const LINEAGE: LineageLink[] = [
 	// Across the 1945–46 hyperinflation: the price index has the same 4 × 10²⁹ in it (marton-2012).
 	link('X-HUP', 'HUF', '1946-08-01', 4e29, 'B', {
 		...WIKI('Hungarian pengő'),
+		seeAlso: ALSO(
+			'X-HUP → HUF',
+			doc(
+				'hu-9000-1946',
+				'A pengőben való kötelező számitás helyébe az 1946. évi augusztus 1. napjától a forintértékben való kötelező számitás lép.'
+			)
+		),
 		note: '400 octillion (4×10²⁹) pengő per forint, ending the 1945–46 hyperinflation'
 	}),
 	// West Germany's mark is the Reichsmark's main successor (East Germany's took it a few days
@@ -3222,9 +3909,17 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Liberian dollar'),
 		note: 'The Liberian dollar of 1943 was pegged to the US dollar at par, which had been Liberia’s money since 1935'
 	}),
-	link('CSK', 'SKK', '1993-02-08', 1, 'C', {
-		...WIKI('Czech koruna'),
-		note: 'Split at par with the Czech koruna; not checked against a Slovak source'
+	link('CSK', 'SKK', '1993-02-08', 1, 'A', {
+		...OFFICIALS(
+			'CSK → SKK',
+			book(
+				'sk-26-1993',
+				1,
+				'Nominálna hodnota záväzkov a pohľadávok vyjadrená v česko-slovenských korunách sa ku dňu prechodu česko-slovenskej meny na slovenskú menu prepočíta na slovenské koruny v pomere jedna k jednej.'
+			),
+			book('sk-27-1993', 1, 'Dňom prechodu na slovenskú menu je 8. február 1993.')
+		),
+		note: 'Split at par with the Czech koruna'
 	}),
 	link('YDD', 'YER', '1990-05-22', 1 / 26, 'C', {
 		...WIKI('South Yemeni dinar'),
@@ -3634,7 +4329,15 @@ export const LINEAGE: LineageLink[] = [
 	...OLDER.flatMap((o) =>
 		(o.successors ?? []).map((x) => ({
 			...link(o.id, x.to, x.date, x.ratio, x.tier ?? 'B', {
-				...WIKI(x.article, '2026-12-04'),
+				...(x.official
+					? x.official.dayOnly
+						? {
+								...WIKI(x.article, '2026-12-04'),
+								seeAlso: ALSO(`${o.id} → ${x.to}`, ...x.official.cites)
+							}
+						: OFFICIALS(`${o.id} → ${x.to}`, ...x.official.cites)
+					: WIKI(x.article, '2026-12-04')),
+				...(x.official?.ratioPartly ? { seeAlso: [WIKI(x.article, '2026-12-04').ref] } : {}),
 				...(x.note ? { note: x.note } : {})
 			}),
 			...(x.primarySuccessor ? { primarySuccessor: true } : {}),

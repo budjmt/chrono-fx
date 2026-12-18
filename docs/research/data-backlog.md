@@ -76,11 +76,13 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 
 ## 4. Citations to strengthen
 
-| Item                        | Problem                                                       | Better source                                  |
-| --------------------------- | ------------------------------------------------------------- | ---------------------------------------------- |
-| `CSK→CZK`, `CSK→SKK` (1993) | Par only implied by overstamped notes.                        | Czech National Bank; Slovak currency act 1993. |
-| `MGF→MGA` (2005)            | 5:1 only implied (a "5 francs (1 ariary)" coin).              | Banque Centrale de Madagascar notice.          |
-| ISO amendments 106, 107     | The fax PDFs carry no year; 1999/2000 inferred from sequence. | ISO 4217 Maintenance Agency archive.           |
+Done 2026-12-18 (R-006): the Czech and Slovak par is in each state's act of 1993, and ISO amendments 106 and 107 stand, their
+years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2000). Better sources for 65 links; 50 rose to A.
+
+| Item              | Problem                                                                         | Better source                                                                   |
+| ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `MGF→MGA` (2005)  | B: a Treasury circular and the African central banks' association, not the law. | Law 2003-004, to be saved by hand from the National Assembly's site (HTTP 403). |
+| 218 further links | Below A, from 1900 on, not looked at (R-113).                                   | See R-006's `weak-links.csv`.                                                   |
 
 ## 5. Coverage gaps
 

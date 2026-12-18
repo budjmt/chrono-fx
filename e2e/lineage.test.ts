@@ -54,7 +54,7 @@ test('the lineage timeline shows merges, finds a family and opens a currency’s
 	await split.click();
 	const about = page.locator('.card-pop .about');
 	await expect(about).toContainText('1 CSK = 1 SKK');
-	await expect(about).toContainText(/Secondary|Uncertain/);
+	await expect(about).toContainText(/Official/);
 	await about.getByRole('button', { name: 'Slovak Koruna', exact: true }).click();
 	await expect(page.getByRole('dialog', { name: /^Browse currencies/ })).toBeVisible();
 });

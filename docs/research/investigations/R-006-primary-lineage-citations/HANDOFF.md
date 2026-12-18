@@ -90,3 +90,11 @@ proposed tier, 10 of them on the laws alone. Details in REPORT.md, "Quantitative
 - Let a changeover after the 15th use the month's own rate when the old currency's monthly series has ended (`BRC`, January 1989).
 
 ## Review (filled in by Claude Code)
+
+2026-12-18, integrated: all 65 links, the six dates and the three tests. Departures:
+
+- Seven sources in item 3 don't state the ratio (`X-LYP→LYD`, `X-NZP→NZD`, `X-UYN→UYP`, `X-CNR→CNY`, `X-HUP→HUF`, `X-ATK→X-ATC`) or cover
+  only the first step (`X-DEP→X-DER`). Wikipedia stays their source and the new document is listed beside it.
+- `ILP→ILR`, `X-GRC→GRD`, `X-CSR→CSK`, `X-SUB→X-SUL` and `RUR→KGS` take the new source and keep Wikipedia beside it, for the day or the note.
+- `ECS→USD` is A for the law's ratio. The day, 13 March 2000, isn't printed in the copy read.
+- The late-in-month rule for `BRC` (follow-up 3) is left as it is. The untouched links are R-113.
