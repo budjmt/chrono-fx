@@ -157,7 +157,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-116](#r-116) | Currency events before 1914                                                      | P2  | handed-off | Claude Code | R-100                                        |
 | [R-117](#r-117) | Events for currencies in use that have none, and events since 2000               | P2  | claimed    | Claude Code | R-100                                        |
 | [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | done       | Claude Code |                                              |
-| [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | claimed    | Claude Code | R-024                                        |
+| [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | handed-off | Claude Code | R-024                                        |
 | [R-120](#r-120) | Currencies still missing: Europe                                                 | P3  | handed-off | Claude Code | R-024                                        |
 | [R-121](#r-121) | A second picture for currencies that have only one                               | P3  | claimed    | Claude Code | R-086                                        |
 
@@ -4835,6 +4835,11 @@ Netherlands Indies (R-095 has the doubtful figures).
 - **Acceptance:** S1–S5; at least five proposed in full, or the searches that failed recorded.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Which currencies to add, and their codes, is
   the user's decision: propose a ranked list with evidence before changing the catalogue.
+- **Researched 2026-12-18 by Claude Code**, waiting on the user's decision. Nine proposals in seven places: Hyderabad's rupee; the Saudi riyal
+  from 1928; Korea's yang and won; Zanzibar's ryal and rupee; Ethiopia's birr of 1894–1936; the East African rupee; Tibet's tangka.
+  Recommended: the first six places. Not proposed, for want of a usable rate: Vietnam's cash, the Central Asian tenga, Travancore's rupee,
+  Kutch's kori, Katanga's franc, Biafra's pound and the Japanese issue of the Netherlands Indies. Nothing in the catalogue has changed.
+  [Report](investigations/R-119-asia-africa-currencies/REPORT.md) · [Handoff](investigations/R-119-asia-africa-currencies/HANDOFF.md).
 
 <a id="r-120"></a>
 
