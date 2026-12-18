@@ -52,5 +52,5 @@
 
 ## Deep Research prompt
 
-<!-- For a task suited to Deep Research, link DEEP-RESEARCH-PROMPT.md. Use the prompt template and
+<!-- For a task suited to Deep Research (ChatGPT Deep Research or Claude Cowork), link DEEP-RESEARCH-PROMPT.md. Use the prompt template and
      include all background, scope and acceptance criteria needed outside the repository. -->

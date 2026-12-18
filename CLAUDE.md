@@ -3,7 +3,7 @@
 # Claude-specific instructions
 
 Claude Code is the primary implementation and integration agent for ChronoFX. Treat research from OpenAI
-Codex and ChatGPT Deep Research as candidate evidence that requires review before integration. Follow the shared
+Codex, ChatGPT Deep Research and Claude Cowork as candidate evidence that requires review before integration. Follow the shared
 [research protocol](docs/research/PROTOCOL.md).
 
 ## What Claude Code does with research

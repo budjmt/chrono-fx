@@ -36,6 +36,8 @@ R-062 has completed its first baseline pass. Its remaining gaps and the R-031 be
 
 ## Deep Research commissioning
 
+These commissions can go to ChatGPT Deep Research or Claude Cowork.
+
 Use the [complete commissioning queue](DEEP-RESEARCH-QUEUE.md) for the current submission order,
 standalone prompts and later evidence dependencies. It accounts for all 63 backlog IDs. One active
 commission is enough, and the first two can run independently.

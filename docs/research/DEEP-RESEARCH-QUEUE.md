@@ -12,7 +12,7 @@ at once, start R-004 and R-024. Submit the next prompt as soon as quota permits.
 constraint is review time. Three or more simultaneous reports are only useful if you want to build a
 review queue. Send reports back as they finish. There is no need to wait for a batch.
 
-Open a link and paste the complete prompt into a fresh ChatGPT Deep Research session. Each prompt
+Open a link and paste the complete prompt into a fresh ChatGPT Deep Research or Claude Cowork session. Each prompt
 includes the context and baseline available to the outside researcher.
 
 | Order | Standalone prompt | Why now |

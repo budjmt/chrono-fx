@@ -3,7 +3,7 @@
 ## Orientation
 
 Every AI agent working in this repository reads this file first: OpenAI Codex, Claude Code (through
-[CLAUDE.md](CLAUDE.md), which imports it), and anyone preparing a brief for ChatGPT Deep Research. People are
+[CLAUDE.md](CLAUDE.md), which imports it), and anyone preparing a brief for ChatGPT Deep Research or Claude Cowork. People are
 welcome to read it too.
 
 ChronoFX is a historically informed currency and purchasing-power conversion application. It converts money
@@ -26,12 +26,12 @@ and relevant existing [investigations](docs/research/INDEX.md).
 
 ## Roles
 
-| Agent                                         | Does                                                                                                                                                                       | Writes to the repository                                                                                                                                     |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **OpenAI Codex**                              | Systematic research: transcribing tables from page images, cross-checking series against sources, checking citations and licences, sweeps across many currencies or years. | Its own investigation folder, its task's entry in BACKLOG.md and its row in INDEX.md (see [PROTOCOL.md §4](docs/research/PROTOCOL.md#4-who-may-write-what)). |
-| **ChatGPT Deep Research**                     | Academic investigation: finding primary and scholarly sources, disputed figures, historiography, licence and access questions.                                             | None directly. Its report is saved by the user to `docs/research/incoming/` and triaged from there.                                                          |
-| **Claude Code**                               | Implementation and integration: reviews evidence, settles decisions with the user, changes data, code, tests and the authoritative documents, and closes tasks.            | Everything, as the user directs.                                                                                                                             |
-| **Claude Code subagents** (`.claude/agents/`) | `financial-history-auditor` and `i18n-finance-reviewer`: read-only audits.                                                                                                 | Nothing. They report to Claude Code.                                                                                                                         |
+| Agent                                          | Does                                                                                                                                                                       | Writes to the repository                                                                                                                                     |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **OpenAI Codex**                               | Systematic research: transcribing tables from page images, cross-checking series against sources, checking citations and licences, sweeps across many currencies or years. | Its own investigation folder, its task's entry in BACKLOG.md and its row in INDEX.md (see [PROTOCOL.md §4](docs/research/PROTOCOL.md#4-who-may-write-what)). |
+| **ChatGPT Deep Research** or **Claude Cowork** | Academic investigation: finding primary and scholarly sources, disputed figures, historiography, licence and access questions.                                             | Its report only, in `docs/research/incoming/`, triaged from there. The user saves it, or Claude Cowork does when the user has given it this folder.          |
+| **Claude Code**                                | Implementation and integration: reviews evidence, settles decisions with the user, changes data, code, tests and the authoritative documents, and closes tasks.            | Everything, as the user directs.                                                                                                                             |
+| **Claude Code subagents** (`.claude/agents/`)  | `financial-history-auditor` and `i18n-finance-reviewer`: read-only audits.                                                                                                 | Nothing. They report to Claude Code.                                                                                                                         |
 
 ## Research mode
 

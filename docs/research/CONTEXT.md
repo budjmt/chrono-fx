@@ -126,18 +126,18 @@ themes:
 
 ## 9. Where things are
 
-| Path                                                                                   | What                                                                           |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `AGENTS.md`, `CLAUDE.md`                                                               | Agent instructions                                                             |
-| `docs/spec.md`, `docs/m6-spec.md`                                                      | Specification                                                                  |
-| `docs/research/`                                                                       | Research: this file, the protocol, backlogs, the sourcing guide, the M0 notes  |
-| `docs/research/m5/`                                                                    | M5 research reports (2026-12-06), the model for new reports                    |
-| `docs/research/investigations/`                                                        | One folder per research task in progress or done                               |
-| `docs/research/incoming/`                                                              | Material from outside the repository (Deep Research reports), not yet triaged  |
-| `docs/research/doc-grades.md`, `docs/doc-scoring.md`                                   | Each currency page's documentation grade, and the rubric                       |
-| `docs/currency-audit-report.md`, `docs/currency-*.json`, `docs/currency-pictures.html` | The picture, sample-value and symbol audit (2026-12-05/06) and its review page |
-| `scripts/data/`                                                                        | The data pipeline; `sources/` loaders and transcriptions                       |
-| `scripts/pictures/`                                                                    | The picture harvest and review                                                 |
-| `src/lib/domain/`                                                                      | The conversion engine; `golden.test.ts` and `golden-months.test.ts`            |
-| `src/lib/data/source-context.ts`                                                       | What the app tells users about each source                                     |
-| `.claude/agents/`                                                                      | Read-only reviewer agents (auditor, i18n reviewer)                             |
+| Path                                                                                   | What                                                                                           |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `AGENTS.md`, `CLAUDE.md`                                                               | Agent instructions                                                                             |
+| `docs/spec.md`, `docs/m6-spec.md`                                                      | Specification                                                                                  |
+| `docs/research/`                                                                       | Research: this file, the protocol, backlogs, the sourcing guide, the M0 notes                  |
+| `docs/research/m5/`                                                                    | M5 research reports (2026-12-06), the model for new reports                                    |
+| `docs/research/investigations/`                                                        | One folder per research task in progress or done                                               |
+| `docs/research/incoming/`                                                              | Material from outside the repository (Deep Research or Claude Cowork reports), not yet triaged |
+| `docs/research/doc-grades.md`, `docs/doc-scoring.md`                                   | Each currency page's documentation grade, and the rubric                                       |
+| `docs/currency-audit-report.md`, `docs/currency-*.json`, `docs/currency-pictures.html` | The picture, sample-value and symbol audit (2026-12-05/06) and its review page                 |
+| `scripts/data/`                                                                        | The data pipeline; `sources/` loaders and transcriptions                                       |
+| `scripts/pictures/`                                                                    | The picture harvest and review                                                                 |
+| `src/lib/domain/`                                                                      | The conversion engine; `golden.test.ts` and `golden-months.test.ts`                            |
+| `src/lib/data/source-context.ts`                                                       | What the app tells users about each source                                                     |
+| `.claude/agents/`                                                                      | Read-only reviewer agents (auditor, i18n reviewer)                                             |

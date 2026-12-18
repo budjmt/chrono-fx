@@ -16,7 +16,8 @@ exit. P2: fills a gap people will meet, or unblocks other tasks. P3: worthwhile,
 **Statuses** are defined in [PROTOCOL.md §2](PROTOCOL.md#2-task-lifecycle). All tasks below are `open` unless the
 table says otherwise. Only Claude Code or the user sets `done` or `dropped`. The
 [execution plan](EXECUTION-PLAN.md) gives commissioning order and readiness, and the
-[investigation index](INDEX.md#investigations) links every brief and Deep Research prompt.
+[investigation index](INDEX.md#investigations) links every brief and Deep Research prompt. In "Suited to", "Deep Research" means ChatGPT
+Deep Research or Claude Cowork.
 
 ## Standard acceptance criteria
 
