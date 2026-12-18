@@ -2977,6 +2977,25 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 			specimen: true
 		}
 	},
+	// Cory's own plate of 1910, out of copyright: not the Cory Library's scans, which need its licence.
+	'Cape 1 rix-dollar note, 1822 (Cory 1910)': {
+		image:
+			'https://iiif.archive.org/image/iiif/3/riseofsouthafric01cory%2Friseofsouthafric01cory_jp2.zip%2Friseofsouthafric01cory_jp2%2Friseofsouthafric01cory_0218.jp2/405,775,1062,592/max/90/default.jpg',
+		page: 'https://archive.org/details/riseofsouthafric01cory/page/n217',
+		license: 'Public domain',
+		author:
+			'Hepburn & Jeanes, in George E. Cory, The Rise of South Africa, vol. 1 (1910), plate facing p. 161',
+		via: 'the Internet Archive (University of Pretoria)'
+	},
+	'Cape 20 rix-dollars note, 1814 (Cory 1910)': {
+		image:
+			'https://iiif.archive.org/image/iiif/3/riseofsouthafric01cory%2Friseofsouthafric01cory_jp2.zip%2Friseofsouthafric01cory_jp2%2Friseofsouthafric01cory_0218.jp2/480,1460,922,440/max/90/default.jpg',
+		page: 'https://archive.org/details/riseofsouthafric01cory/page/n217',
+		license: 'Public domain',
+		author:
+			'Hepburn & Jeanes, in George E. Cory, The Rise of South Africa, vol. 1 (1910), plate facing p. 161',
+		via: 'the Internet Archive (University of Pretoria)'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -8197,6 +8216,18 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Gambian 5 pounds note, front (Greek Wikipedia)',
 			shape: 'note',
 			alt: '5 pounds note of the Gambia Currency Board, whose notes were issued from October 1964'
+		}
+	],
+	'X-ZAR': [
+		{
+			file: 'Cape 1 rix-dollar note, 1822 (Cory 1910)',
+			shape: 'note',
+			alt: '1 rix-dollar note of the Cape of Good Hope, 8 June 1822 (Cory, The Rise of South Africa, 1910)'
+		},
+		{
+			file: 'Cape 20 rix-dollars note, 1814 (Cory 1910)',
+			shape: 'note',
+			alt: '20 rix-dollars note of the Cape of Good Hope, 1814 (Cory, The Rise of South Africa, 1910)'
 		}
 	],
 	'X-ITM': [

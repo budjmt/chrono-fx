@@ -215,7 +215,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-XWG    | Day’s wage (unskilled)                    | B (7)  | A (9)  |                               | a banknote or coin picture                                              |
 | X-XWP    | British West African pound                | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-XWT    | Wheat (hectolitre)                        | A (9)  | A (9)  |                               | a banknote or coin picture                                              |
-| X-ZAR    | Cape rix-dollar                           | D (3)  | A (9)  |                               | a banknote or coin picture                                              |
 | X-ZMP    | Zambian pound                             | B (8)  | A (9)  |                               | 600+ characters of text                                                 |
 | XAG      | Silver (troy ounce)                       | A (9)  | A (9)  |                               | a banknote or coin picture                                              |
 | XAU      | Gold (troy ounce)                         | B (8)  | A (9)  |                               | a banknote or coin picture                                              |
@@ -524,6 +523,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-YUG    | Yugoslavian 1994 Dinar                    | C (6)  | A (10) |                               |                                                                         |
 | X-YUO    | Yugoslavian 1993 Dinar                    | C (6)  | A (10) |                               |                                                                         |
 | X-ZAP    | South African pound                       | A (10) | A (10) |                               |                                                                         |
+| X-ZAR    | Cape rix-dollar                           | D (4)  | A (10) |                               |                                                                         |
 | X-ZWF    | Zimbabwean Dollar (1980–2009)             | A (10) | A (10) |                               |                                                                         |
 | XAF      | Central African CFA Franc                 | A (10) | A (10) |                               |                                                                         |
 | XCD      | East Caribbean Dollar                     | B (7)  | A (10) |                               |                                                                         |

@@ -4173,7 +4173,7 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
 - **Found since (2026-12-17):** the East African florin, the Saidi rial, the Moroccan rial, the Babylonian shekel's
   200s BCE (Antiochos II, Seleucia on the Tigris) and the Algerian franc's 1800s (notes of 1880 and 1884). The
   Gibraltar pound now starts in 1898, so its 1700s no longer count.
-- **Still open:** `X-SOM`, `X-HTB`, the Cape rix-dollar (`X-ZAR`), the Azorean real's 1700s, and the other
+- **Still open:** `X-SOM`, `X-HTB`, the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
   rights (both through DigitalNZ).
@@ -4211,6 +4211,8 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   branches and the somalo's issuing Cassa, has no pictures of the notes. For the gourde of 1870–1872, a dealers' listing
   gives the notes of 1871 as Pick 64 (10 gourdes) and 65 (20 gourdes), unverified; KENOM's 25 gourdes is Pick 7, an
   older type, the Smithsonian's Haitian notes have no pictures, and Commons's other Haitian notes come from Numista.
+- **Found, 2026-12-18:** the Cape rix-dollar has the notes of 1822 and 1814 from the plate in Cory's _The Rise of South
+  Africa_, vol. 1 (1910), out of copyright. They are the notes the Cory Library scanned; its scans were not used.
 - **Decided by the user, 2026-12-18:** MOTAT's Gambian coins and Canterbury Museum's somalo aren't used as fair use,
   and the Cuban 1 peso of 2006 is left out. Searched again that day for the Gambian pound and the somalo, without
   result: Commons, the Wikipedias' own files, the American Numismatic Society, KENOM, Openverse, Te Papa and the
