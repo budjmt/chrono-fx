@@ -1682,6 +1682,10 @@ sterling's, the franc's and the Deutsche Mark's.
     corrected: the Pakistani rupee left a peg to the US dollar, not sterling; the baht was pegged to a basket
     from 5 November 1984, not to the dollar at 25. Added: the austral's peg of 19 March 1991. Still dated by year,
     with no day found there: BHD 1980, SAR 1986, GHC 1990, LBP 1997, CNY 1997, CLP 1999.
+  - A search of the IMF's annual reports for the year-only events before 1980 added the rand's return to a dollar
+    peg (27 June 1975) and the drachma's devaluation of 9 April 1953; dated the drachma's rate of 30 to 1 May 1954;
+    and corrected the rial's event of 1975, a move from the dollar to the SDR, not a float. The reports give no day
+    for the rest (JPY 1973, ZMK 1971, HKD 1972, LYD and BSD 1973, ATS 1976, BZD and GHC 1978, CLP and BWP 1979).
   - The September 1949 devaluations announced on the 18th are dated then; most took effect on the 19th, which no
     source read here says currency by currency. The IMF's report for 1950 (Appendix I, pp. 88–89) gives only the
     date each was announced, the same days as now.

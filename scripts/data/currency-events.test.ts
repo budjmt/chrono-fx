@@ -127,6 +127,11 @@ describe('currency events (R-100)', () => {
 		expect(find('MYR', '1998-09-02')).toMatchObject({ rate: 3.8, against: 'USD', tier: 'A' });
 		expect(find('AED', '1980')).toMatchObject({ kind: 'peg', tier: 'A' });
 		expect(find('AED', '1997')).toBeUndefined();
+		// A replacement doesn't keep a rate its own source doesn't give.
+		expect(find('AED', '1980')!.rate).toBeUndefined();
+		expect(CURRENCY_EVENTS.filter((e) => e.currency === 'THB' && e.rate === 25)).toEqual([]);
+		expect(find('ZAR', '1975-06-27')).toMatchObject({ kind: 'peg', tier: 'A' });
+		expect(find('X-GRC', '1953-04-09')).toMatchObject({ rate: 30000, against: 'USD', tier: 'A' });
 	});
 
 	it('dates the returns to gold of the 1920s from the League’s 1929 year-book', () => {

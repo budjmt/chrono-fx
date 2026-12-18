@@ -1998,25 +1998,6 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 		]
 	},
 	{
-		record: 'IMF57-GRD',
-		event: {
-			currency: 'GRD',
-			date: '1954',
-			kind: 'peg',
-			tier: 'B',
-			rate: 30.0,
-			against: 'USD',
-			text: 'Par value set.'
-		},
-		cites: [
-			b(
-				'imf-ar-1957',
-				128,
-				'Although Greece and Italy have no par value, they have maintained unitary fixed rates—Italy since 1949 at approximately 625 lire per U.S. dollar, and Greece since 1954 at 30 drachmas per U.S. dollar.'
-			)
-		]
-	},
-	{
 		record: 'IMF56-BOL',
 		event: {
 			currency: 'BOL',
@@ -2140,17 +2121,6 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 				'imf-ar-1958',
 				133,
 				'In August 1957, when the Fund was informed that the Paraguayan exchange rate would not be maintained within the prescribed margins of the par value of 60 guaranies per U.S. dollar, which had been agreed with the Fund in March 1956, Paraguay eliminated its quantitative restrictions on imports and adopted a freely fluctuating exchange rate'
-			)
-		]
-	},
-	{
-		record: 'IMF58-PES',
-		event: { currency: 'PES', date: '1958', kind: 'float', tier: 'B', text: 'Left to float.' },
-		cites: [
-			b(
-				'imf-ar-1958',
-				133,
-				'In Peru, the free exchange rate for the sol in the certificate market, which had been maintained at S/. 19 per U.S. dollar since late 1954, was allowed to fall in January 1958.'
 			)
 		]
 	},
@@ -7578,6 +7548,9 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 			date: '1980',
 			kind: 'peg',
 			tier: 'A',
+			// Not the rate of the event it replaces.
+			rate: undefined,
+			against: undefined,
 			text: 'The dirham held to the US dollar, from November.'
 		},
 		cites: [
@@ -7646,13 +7619,16 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 		]
 	},
 	{
-		record: 'AREAER85-THB-1984-11-05',
+		record: 'AREAER85-THB-1984-11-05-peg',
 		replaces: 'THB 1984 peg',
 		event: {
 			currency: 'THB',
 			date: '1984-11-05',
 			kind: 'peg',
 			tier: 'A',
+			// Not the rate of the event it replaces.
+			rate: undefined,
+			against: undefined,
 			text: 'The baht’s peg to the US dollar since 1981 ended; its value set against a basket of currencies.'
 		},
 		cites: [
@@ -7873,6 +7849,97 @@ export const OFFICIAL_EVENTS: OfficialEvent[] = [
 				'imf-areaer-1999',
 				532,
 				'rate of the ringgit would be pegged against the dollar at RM 3.80 per $1'
+			)
+		]
+	},
+	{
+		record: 'AR75-ZAR-1975-06-27',
+		event: {
+			currency: 'ZAR',
+			date: '1975-06-27',
+			kind: 'peg',
+			tier: 'A',
+			text: 'The rand pegged to the US dollar again, after a year’s managed float.'
+		},
+		cites: [
+			b(
+				'imf-ar-1975',
+				23,
+				'announced on June 27, 1975 that the rate for the rand would in future be held constant in terms of the U. S. dollar'
+			)
+		]
+	},
+	{
+		record: 'AR75-IRR-1975',
+		replaces: 'IRR 1975 float',
+		event: {
+			currency: 'IRR',
+			date: '1975',
+			kind: 'peg',
+			tier: 'A',
+			text: 'The rial pegged to the IMF’s SDR instead of the US dollar, by the end of March.'
+		},
+		cites: [
+			b('imf-ar-1975', 65, 'January 1-March 31, 1975'),
+			b(
+				'imf-ar-1975',
+				66,
+				'pegging the Iranian rial to the U.S. dollar and to maintain the par value of the rial in terms of SDRs'
+			)
+		]
+	},
+	{
+		record: 'AR53-X-GRC-1953-04-09',
+		event: {
+			currency: 'X-GRC',
+			date: '1953-04-09',
+			kind: 'devaluation',
+			tier: 'A',
+			rate: 30000,
+			against: 'USD',
+			text: 'Devalued by half, from 15,000 to 30,000 to the US dollar, at a single rate.'
+		},
+		cites: [
+			b(
+				'imf-ar-1953',
+				71,
+				'announced the adjustment of the official exchange rate from Dr 15,000 per U.S. dollar to Dr 30,000 per U.S. dollar'
+			)
+		]
+	},
+	{
+		record: 'AR54-GRD-1954-05-01',
+		event: {
+			currency: 'GRD',
+			date: '1954-05-01',
+			kind: 'peg',
+			tier: 'A',
+			rate: 30,
+			against: 'USD',
+			text: 'Set at 30 to the US dollar, in place of 30,000 of the old drachma.'
+		},
+		cites: [
+			b(
+				'imf-ar-1954',
+				92,
+				'On May 1, 1954, Greece changed its U. S. dollar exchange rate from 30,000 drachmas to 30 drachmas per U. S. dollar'
+			)
+		]
+	},
+	{
+		record: 'AR59-PES-1958',
+		event: {
+			currency: 'PES',
+			date: '1958',
+			kind: 'float',
+			tier: 'A',
+			text: 'The sol left to float in January: it had fallen by some 30% by the end of the year.'
+		},
+		cites: [
+			b(
+				'imf-ar-1959',
+				58,
+				'was unpegged in January 1958, and by the end of the year it had fallen by some 30 per cent'
 			)
 		]
 	}
