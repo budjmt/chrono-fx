@@ -185,6 +185,7 @@ import { polandOfficialFx } from './sources/poland.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { CN_RETAIL, CN_RETAIL_NOTE } from './sources/china-inflation.js';
+import { checkPriceYears, suspectPriceYears } from './price-check.js';
 import { CPI_RATES, CPI_TAILS } from './sources/stale-cpi.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
@@ -1341,6 +1342,7 @@ const MARKET_RATES = new Set(['wb-dec-fx', 'zw-parallel', 'pwt-xr', 'nielsen-200
 
 const WEO_ONLY =
 	'The only index we have for this country. Early years can be the IMF staff’s estimates, which it doesn’t mark.';
+const WEO_FISCAL = 'The IMF’s years here can be fiscal years, standing in for calendar years.';
 /** The IMF's outlook must move with the series it extends to within this (log) in each shared year. */
 const WEO_FIT = 0.05;
 
@@ -1348,7 +1350,12 @@ const WEO_FIT = 0.05;
  * Carry an index past either end with the IMF World Economic Outlook's, if the two moved together in
  * the years they share nearest that end (up to three).
  */
-function extendWithWeo(e: EconomyId, base: Points, weo: ReadonlyMap<number, number>) {
+function extendWithWeo(
+	e: EconomyId,
+	base: Points,
+	weo: ReadonlyMap<number, number>,
+	fiscal: boolean
+) {
 	const ends = [Math.min(...base.keys()), Math.max(...base.keys())];
 	for (const [i, end] of ends.entries()) {
 		const step = i ? 1 : -1;
@@ -1361,12 +1368,12 @@ function extendWithWeo(e: EconomyId, base: Points, weo: ReadonlyMap<number, numb
 		});
 		if (!gaps.length || Math.max(...gaps) > WEO_FIT) continue;
 		const scale = at.value / weo.get(end)!;
-		const note = `${SHORT[at.source] ?? at.source} ${i ? 'stops' : 'starts'} in ${end}; extended with ${SHORT['imf-weo']}’s index, which moves with it in the years they share.${i ? '' : ' Early years can be the IMF staff’s estimates, which it doesn’t mark.'}`;
+		const note = `${SHORT[at.source] ?? at.source} ${i ? 'stops' : 'starts'} in ${end}; extended with ${SHORT['imf-weo']}’s index, which moves with it in the years they share.${i ? '' : ' Early years can be the IMF staff’s estimates, which it doesn’t mark.'}${fiscal ? ` ${WEO_FISCAL}` : ''}`;
 		for (let y = end + step; weo.has(y) && !base.has(y); y += step)
 			base.set(y, {
 				value: weo.get(y)! * scale,
 				source: 'imf-weo',
-				tier: i ? 'B' : 'C',
+				tier: i && !fiscal ? 'B' : 'C',
 				note
 			});
 		weoExtended.push(`${e} ${i ? 'after' : 'before'} ${end}`);
@@ -2186,6 +2193,7 @@ async function main() {
 	const bisC = byArea(bCpi);
 	const clioC = byArea(cInfl);
 	const weoC = byArea(weo);
+	const weoFiscal = new Set(weo.filter((o) => o.fiscal).map((o) => o.area));
 	const cpi: Record<EconomyId, AnnualSeries> = {};
 	const cpiPoints = new Map<EconomyId, Points>();
 	/** Breaks declared by CPI_SPLITS (curation.ts), on top of CPI_BREAKS. */
@@ -2431,7 +2439,7 @@ async function main() {
 		if (weoE && !base.size) {
 			for (const [y, value] of weoE)
 				base.set(y, { value, source: 'imf-weo', tier: 'B', note: WEO_ONLY });
-		} else if (weoE) extendWithWeo(e, base, weoE);
+		} else if (weoE) extendWithWeo(e, base, weoE, weoFiscal.has(e));
 		// Indices that stop early, carried on from another source, ahead of the WEO (R-009).
 		const tail = CPI_TAILS[e];
 		if (tail) {
@@ -2485,8 +2493,8 @@ async function main() {
 				base,
 				weoE,
 				'imf-weo',
-				(y) => (expat(y) ? 'C' : 'B'),
-				(y) => (expat(y) ? EXPAT : undefined)
+				(y) => (expat(y) || weoFiscal.has(e) ? 'C' : 'B'),
+				(y) => (expat(y) ? EXPAT : weoFiscal.has(e) ? WEO_FISCAL : undefined)
 			);
 		// Then printed UN yearbooks, for years no database has.
 		// Entries citing the IMF World Economic Outlook take its values from the dataset.
@@ -2689,6 +2697,25 @@ async function main() {
 		if (base.size) cpiPoints.set(e, base);
 	}
 
+	// The World Bank's years that look wrong must be corrected or accepted with a reason (R-115).
+	const priceYears = checkPriceYears(suspectPriceYears(wbCpi, iCpiM, weo), (area, year, growth) => {
+		const points = cpiPoints.get(area);
+		const [p, q] = [points?.get(year - 1), points?.get(year)];
+		return !!p && !!q && Math.abs(q.value / p.value / (1 + growth / 100) - 1) < 1e-3;
+	});
+	if (priceYears.open.length || priceYears.stale.length)
+		throw new Error(
+			[
+				'Price years to correct, or to accept in price-years-accepted.ts (rules: price-check.ts):',
+				...priceYears.open.map(
+					(f) =>
+						`  ${f.area} ${f.year} [${f.rules.join('')}] ${Object.entries(f.growth)
+							.map(([k, v]) => `${k} ${v.toFixed(2)}%`)
+							.join(', ')}`
+				),
+				...priceYears.stale.map((s) => `  ${s}: accepted, but no longer flagged`)
+			].join('\n')
+		);
 	console.log(`Extended with the IMF World Economic Outlook: ${weoExtended.join('; ')}`);
 
 	// Euro area: HICP from 1996; BIS back data 1990–95; synthetic before (docs/spec.md §4.2, D9).

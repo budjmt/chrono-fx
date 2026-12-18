@@ -1562,6 +1562,10 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   3.2, 6.2 and 9.9, which the OECD repeats; the years on either side keep the World Bank's growth. Conversions in rand
   across the five years rise by 7.3%. Free use with acknowledgement, not for sale; five figures cited. Evidence:
   [R-001](investigations/R-001-national-cpi/2026-12-18-national-offices.md).
+- **The IMF outlook's fiscal years, and a check on yearly prices (2026-12-18, R-115):** economies whose last actual year is written "FY2025/26" were left out of
+  the WEO by mistake. They are now read, to 2025: Bangladesh 1980–85 and Afghanistan 2002–03 and 2025 gain prices, C. `data:history` now stops on World Bank
+  years that disagree with the IMF's months or outlook, unless `price-years-accepted.ts` gives a reason. Evidence:
+  [R-115](investigations/R-115-yearly-prices/2026-12-18-recent-years.md).
 - **Prices in Sri Lanka 2024–2025, Malawi 2018 and Ghana 2018 (2026-12-18, R-115; the user's decision):** official average
   inflation, B, in place of the World Bank's: Sri Lanka 1.6 and 0.2% (was −0.4 and −4.8; Central Bank of Sri Lanka, _Annual Economic
   Review 2025_, p. 2), Malawi 9.2% (was 12.4; World Bank, _Malawi Economic Monitor_, July 2020, p. 37), Ghana 9.8% (was 7.8; World Bank,

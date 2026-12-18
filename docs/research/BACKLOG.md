@@ -4561,12 +4561,12 @@ user decided.
 P2 · Suited to: Codex or Claude Code · Origin: [R-109](#r-109) (2026-12-18); see its handoff and the report's "Gaps"
 
 **Started 2026-12-18 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-18-recent-years.md)): three recent faults, Sri Lanka 2024–25, Malawi
-2018 and Ghana 2018, corrected the same day by the user's decision (B). A plain refresh of the World Bank file would lose Nepal 2017–2025.
+2018 and Ghana 2018, corrected the same day by the user's decision (B). The build check and the WEO's fiscal years are done too; the cases left are the
+"Unsettled" entries in `scripts/data/price-years-accepted.ts`. A plain refresh of the World Bank file would lose Nepal 2017–2025.
 
 - **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
   Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the rest, and the 82 rows of `weo-screen.csv` not yet examined.
-- **In code (Claude Code):** read the WEO's fiscal years ("FY2025/26"), which adds Bangladesh 1980–85 and Afghanistan 2002–03 and 2025 at C; and fail the
-  history build on rules a to e of the handoff, with an accepted list. Refresh the World Bank file, which has since been revised.
+- **In code (Claude Code):** refresh the World Bank file, with a plan for Nepal. The fiscal years and the build check are done.
 - **Second sources:** the OECD's prices can't confirm the World Bank's. Both have the same wrong figures for South Africa 2004–2008
   ([R-001](#r-001)). Check against the statistics office, and use `CPI_RATES` in `stale-cpi.ts` for official yearly rates.
 - **Acceptance:** S1–S5.

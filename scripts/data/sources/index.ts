@@ -4816,7 +4816,21 @@ export async function imfFxMonthly(): Promise<MonthObs[]> {
  * Consumer price index, annual average, from the World Economic Outlook: only the years up to
  * each country's last actual (not projected) year. Used to fill gaps inside other series.
  */
-export async function imfWeoCpi(): Promise<Obs[]> {
+/** The last calendar year over when the WEO was published (October 2026): later ones are forecasts in part. */
+const WEO_LAST_FULL_YEAR = 2025;
+
+/**
+ * The last calendar year the WEO has actual figures for. "FY2025/26" stands for its second year, unless the dataset's
+ * note maps fiscal years to the first ("FY(t/t+1) = CY(t)").
+ */
+export function weoLastYear(label: string, notes: string): { year: number; fiscal: boolean } {
+	const m = /^FY(\d{4})\/\d{2}$/.exec(label);
+	if (!m) return { year: Number(label), fiscal: false };
+	const first = /[FS]Y\(t\/t\+1\)\s*=\s*CY\(t\)/.test(notes);
+	return { year: Math.min(Number(m[1]) + (first ? 0 : 1), WEO_LAST_FULL_YEAR), fiscal: true };
+}
+
+export async function imfWeoCpi(): Promise<(Obs & { fiscal: boolean })[]> {
 	const rows = parseCsv(
 		await cachedText(
 			'imf-weo-pcpi.csv',
@@ -4826,11 +4840,16 @@ export async function imfWeoCpi(): Promise<Obs[]> {
 	);
 	const a2 = alpha3Index();
 	return rows
-		.filter((r) => Number(r.TIME_PERIOD) <= Number(r.LATEST_ACTUAL_ANNUAL_DATA))
 		.map((r) => ({
+			r,
+			last: weoLastYear(r.LATEST_ACTUAL_ANNUAL_DATA ?? '', r.METHODOLOGY_NOTES ?? '')
+		}))
+		.filter(({ r, last }) => Number(r.TIME_PERIOD) <= last.year)
+		.map(({ r, last }) => ({
 			area: a2.get(r.COUNTRY!) ?? r.COUNTRY!,
 			year: Number(r.TIME_PERIOD),
-			value: Number(r.OBS_VALUE)
+			value: Number(r.OBS_VALUE),
+			fiscal: last.fiscal
 		}))
 		.filter((o) => o.value > 0 && /^[A-Z]{2}$/.test(o.area));
 }

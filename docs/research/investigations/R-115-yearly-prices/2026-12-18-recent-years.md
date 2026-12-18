@@ -71,7 +71,16 @@ The file of 2026-12-16 against the cached one:
 
 So a plain refresh would take away nine years of Nepal's prices. Refresh only with a plan for Nepal, and compare Venezuela with what the app has. Not done.
 
+## The build check and the fiscal years (done, 2026-12-18)
+
+- **Check:** `data:history` now fails when a World Bank year the app uses looks wrong and has no accepted reason. The rules are in `scripts/data/price-check.ts`
+  (R-109's a to e, and f: from 2015, over 1.5% from the WEO). The accepted years, each with its reason, are in
+  `scripts/data/price-years-accepted.ts`; those marked "Unsettled" are this task's remaining list. Rule b skips years where the WEO agrees with the World Bank.
+- **Fiscal years:** the loader reads "FY2025/26" by the dataset's own note and stops at 2025. It adds Bangladesh 1980–85 and Afghanistan 2002–03
+  and 2025, all C. Nothing else changes.
+- **Limit:** the check compares IMF files with each other. It can't see a fault that they share, such as South Africa 2004–2008 or Libya 1978–79.
+
 ## Still open
 
-Libya 1978–79, Haiti 1993–97, Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the others in R-109's "Gaps"; most of the 82
-rows; the WEO's fiscal years; the build check.
+Libya 1978–79, which the check can't see; the "Unsettled" years in `price-years-accepted.ts`; the rest of the 82 rows (gaps of 4 to 10% before 2015); and the refresh of the
+World Bank file.

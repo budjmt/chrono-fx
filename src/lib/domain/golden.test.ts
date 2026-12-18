@@ -5547,6 +5547,20 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		near(amount(run(1000, 'LKR', 2023, 'LKR', 2025)), 1018, 1e-3); // was 948
 	});
 
+	it('reads the IMF outlook’s fiscal years, as C (R-115)', () => {
+		for (const [e, y] of [
+			['BD', 1980],
+			['BD', 1985],
+			['AF', 2002],
+			['AF', 2025]
+		] as const)
+			expect(tierAt(history.cpi[e]!, y)).toBe('C');
+		expect(tierAt(history.cpi.BD!, 1986)).toBe('A');
+		// No year that wasn't over when the outlook was published.
+		for (const c of Object.values(history.cpi))
+			expect(c.start + c.values.length - 1).toBeLessThanOrEqual(2025);
+	});
+
 	it('carries on indices that stopped (R-009)', () => {
 		const rise = (e: string, a: number, b: number) => {
 			const c = history.cpi[e]!;
