@@ -800,6 +800,7 @@ test.describe('year sliders', () => {
 		await page.goto('/?from=GBP&fromYear=1950&to=USD&amount=1');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 		const slider = sourceSlider(page);
+		await expect(slider).not.toHaveAttribute('min', '1900'); // the range before the data loads
 		const year = page.locator('#from-pin-year');
 		const min = await slider.getAttribute('min');
 		const max = await slider.getAttribute('max');
@@ -827,6 +828,7 @@ test.describe('year sliders', () => {
 		await page.goto('/?from=XRD&fromYear=40CE&to=USD&amount=1');
 		await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 		const slider = sourceSlider(page);
+		await expect(slider).not.toHaveAttribute('min', '1900'); // the range before the data loads
 		await slider.focus();
 		await page.keyboard.press('Home');
 		await expect(slider).toHaveAttribute('aria-valuetext', /^211 BCE, /);
