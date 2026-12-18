@@ -149,8 +149,10 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-107](#r-107) | Asian rates R-013 left: Macau 1936–49, Nepal before 1932, Cambodia 1974          | P3  | done       | Claude Code |                                              |
 | [R-108](#r-108) | Syria's prices in 2013 and 2014                                                  | P2  | claimed    | Claude Code |                                              |
 | [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | claimed    | Claude Code | R-022                                        |
+| [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | open       |             | R-109                                        |
+| [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | open       |             |                                              |
 
-Next free ID: **R-111**.
+Next free ID: **R-113**.
 
 ---
 
@@ -2528,7 +2530,7 @@ P3 · Suited to: Deep Research · Origin: [deep-history-backlog §3](deep-histor
   1857 and 1930"; Rhodes, Gabrisch and Valdettaro (1989, p. 175) give 120 mohar rupees to 100 Indian rupees (1.2),
   dated 1831, 1876 and 1877, which the mohar uses. The tögrög 1929–1954 and the rupee's other years to 1951 are empty.
   Decided by the user, 2026-12-17: the mohar keeps Rhodes's rate (120 mohar rupees to 100 Indian), not Wikipedia's
-  1.28; and the mon stays without a conversion, its official rate of 4,000 to the ryō (1609, restated 1700) shown
+  1.28, to 1877 (from 1878 it is 1.28, by the user's later choice, R-107); and the mon stays without a conversion, its official rate of 4,000 to the ryō (1609, restated 1700) shown
   only, as events on its line (currency-events.ts).
   Bolivia's sol (1827–1863) from Mitre, El monedero de los Andes (1986, open on the Internet Archive): the colonial
   real to 1829 (C), then the moneda feble of 8 dineros at the old weight (D; discounted up to 35% at the coast).
@@ -4235,7 +4237,7 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-013](#r-013) (2026-12-17); s
 
 **Done 2026-12-17 by Claude Code** (commit `R-107: …`): [handoff](investigations/R-107-macau-nepal-cambodia-fx/HANDOFF.md). The pataca at par
 with the Hong Kong dollar in 1936–41 and 1946–49, the mohar at 2.56 to the Indian rupee from 1878, the riel of 1974 at 689.2: the user's
-choices. The session that did the research integrated it, so the evidence has had no independent review.
+choices. The decrees on the pataca weren't found. The session that did the research integrated it, so the evidence has had no independent review.
 
 - **Question:** The UN's trade tables imply about 3.3 patacas to the dollar in 1937–38 and 4.0 in 1948, not the app's 4.05–4.52: which rate
   was in use? Was the Nepalese rupee 1.28 or 1.20 to the Indian rupee before 1932? Does Cambodia's 391.125 for 1974 miss the change to
@@ -4267,4 +4269,24 @@ P1 · Suited to: Codex or Claude Code · Origin: [R-022](#r-022) (2026-12-17); s
   Mongolia's of January 1995, as the app's monthly figures use it.
 - **Related, in code:** R-009 reports that the WEO loader drops 16 countries whose last actual year is written as a fiscal year
   ("FY2023/24"). Claude Code should confirm and fix that.
+- **Acceptance:** S1–S5.
+
+<a id="r-111"></a>
+
+### R-111 · Part-year averages in the BIS and IMF exchange rates
+
+P2 · Suited to: Codex or Claude Code · Origin: [R-107](#r-107) (2026-12-17); see its handoff
+
+- **Question:** Cambodia's 1974 averaged January to August only. Which other yearly rates average part of a year, because the monthly series stops
+  or has gaps? R-109 covers the same fault in prices.
+- **Acceptance:** S1–S5.
+
+<a id="r-112"></a>
+
+### R-112 · Macau's retail prices, 1940–49
+
+P3 · Suited to: Codex or Claude Code · Origin: [R-107](#r-107) (2026-12-17); see its handoff
+
+- **Question:** Portugal's colonial yearbook for 1949 has a retail index on 1939 = 100 (table 78, p. 117), seen but not transcribed. Transcribe it, and
+  say whether it can join a later series.
 - **Acceptance:** S1–S5.
