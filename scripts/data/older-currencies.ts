@@ -22,7 +22,7 @@ interface Successor {
 	tier?: Tier;
 	/**
 	 * Laws and official accounts that stand in the article's place (R-006). `dayOnly`: they give the
-	 * day and not the ratio, so the article stays the source. `ratioPartly`: the note also rests on
+	 * day and not the ratio (or, as Samoa's act, the ratio and not the day), so the article stays the source. `ratioPartly`: the note also rests on
 	 * the article, which is listed beside them.
 	 */
 	official?: { cites: [Citation, ...Citation[]]; dayOnly?: true; ratioPartly?: true };
@@ -2877,7 +2877,18 @@ export const OLDER: OlderCurrency[] = [
 			'The pound was the currency of Western Samoa between 1914 and 1967.'
 		),
 		lsd: 'It was subdivided into 20 shillings, each of 12 pence.',
-		successors: [{ to: 'WST', date: '1967', ratio: 0.5, article: 'Western Samoan pound' }]
+		successors: [
+			{
+				to: 'WST',
+				date: '1967',
+				ratio: 0.5,
+				article: 'Western Samoan pound',
+				official: {
+					cites: [book('ws-decimal-currency-1966', 4, '1 pound in the existing currency is $2')],
+					dayOnly: true
+				}
+			}
+		]
 	},
 	{
 		id: 'X-NHF',

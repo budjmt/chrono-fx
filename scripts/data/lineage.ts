@@ -1303,9 +1303,13 @@ export const LINEAGE: LineageLink[] = [
 		)
 	),
 	// Venezuela. The bolívar of 2018 and that of 2021 share the code VES (X-VEL in PRE_ISO).
-	link('VEB', 'VEF', '2008-01-01', 1000, 'B', {
+	link('VEB', 'VEF', '2008-01-01', 1000, 'A', {
 		...OFFICIALS(
 			'VEB → VEF',
+			book('ve-bcv-aviso-2007', 1, [
+				'El 1º de enero de 2008',
+				'1.000 bolívares de los actuales equivaldrán a 1'
+			]),
 			book(
 				've-5229-redalyc',
 				3,
@@ -1786,7 +1790,17 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The ariary was the unit from 31 July 2003; accounts changed on 1 January 2005'
 	}),
-	link('MKN', 'MKD', '1993-05-01', 100, 'B', WIKI('Macedonian denar')),
+	link('MKN', 'MKD', '1993-05-10', 100, 'A', {
+		...OFFICIALS(
+			'MKN → MKD',
+			book(
+				'mk-nbrm-1993',
+				15,
+				'When definite banknotes and coins were put in circulation on May 10,1993, the reduction of denar value in ratio 100:1 was realized'
+			)
+		),
+		note: 'The larger value coupons stayed legal tender until August and November 1993, at a hundredth of their face value'
+	}),
 	link('MLF', 'XOF', '1984-06-01', 2, 'A', {
 		...OFFICIAL(
 			'MLF → XOF',
@@ -1878,7 +1892,16 @@ export const LINEAGE: LineageLink[] = [
 	link('SUR', 'RUR', '1992-01-01', 1, 'B', { ...WIKI('Russian ruble'), note: 'At par' }),
 	link('SDP', 'SDD', '1992-06-08', 10, 'B', WIKI('Sudanese dinar')),
 	link('SDD', 'SDG', '2007-01-10', 100, 'B', WIKI('Sudanese dinar')),
-	link('SRG', 'SRD', '2004-01-01', 1000, 'B', WIKI('Surinamese dollar')),
+	link('SRG', 'SRD', '2004-01-01', 1000, 'A', {
+		...OFFICIALS(
+			'SRG → SRD',
+			book('sr-sb-2003-89', 1, [
+				'vastgesteld op: 1 dollar = 1000 gulden',
+				'munt geacht op 1 januari 2004 van rechtswege te zijn vernoemd tot de dollar'
+			])
+		),
+		note: 'Coins and the currency notes of 1 and 2½ guilders kept their face value, and so became dollars'
+	}),
 	link(
 		'SVC',
 		'USD',
@@ -2247,10 +2270,17 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'At par, in Slovenia'
 	}),
-	link('YUN', 'HRD', '1991-12-23', 1, 'B', {
-		...WIKI('Croatian dinar', '2026-12-03'),
+	link('YUN', 'HRD', '1991-12-23', 1, 'A', {
+		...OFFICIALS(
+			'YUN → HRD',
+			doc('hr-odluka-71-1991', [
+				'obavIjat će se u omjeru 1: 1 u razdoblju od dana stavljanja u opticaj hrvatskog dinara do 31. prosinca 1991',
+				'stupa na snagu danom objave',
+				'Datum tiskanog izdanja: 23.12.1991'
+			])
+		),
 		informational: true,
-		note: 'At par, in Croatia'
+		note: 'At par, in Croatia. The decision took effect when it was published, on 23 December 1991, and Yugoslav notes ceased to be means of payment on 25 December.'
 	}),
 	link('YUN', 'MKN', '1992-04-26', 1, 'B', {
 		...WIKI('Macedonian denar', '2026-12-03'),
@@ -2722,7 +2752,21 @@ export const LINEAGE: LineageLink[] = [
 		),
 		primarySuccessor: true
 	},
-	link('X-FIR', 'FIM', '1963-01-01', 100, 'B', WIKI('Finnish markka')),
+	link(
+		'X-FIR',
+		'FIM',
+		'1963-01-01',
+		100,
+		'A',
+		OFFICIALS(
+			'X-FIR → FIM',
+			book(
+				'fi-sp-vuosikirja-1963',
+				41,
+				'annettu uusi rahalaki astui voimaan tammikuun 1 päivänä 1963, ja sen nojalla tapahtui rahanuudistus vuodenvaihteessa. Tämä toimenpide merkitsi siirtymistä uuteen rahayksikköön, joka on sata kertaa niin suuri kuin entinen'
+			)
+		)
+	),
 	link(
 		'X-AUP',
 		'AUD',

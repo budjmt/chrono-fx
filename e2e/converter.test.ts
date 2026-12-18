@@ -304,7 +304,7 @@ test.describe('time dimension (M2)', () => {
 	});
 
 	test('goes through US prices when neither method has the data, and says so', async ({ page }) => {
-		await page.goto('/?from=THB&fromYear=1930&to=SAR&toYear=2020&amount=100');
+		await page.goto('/?from=CUP&fromYear=1930&to=SAR&toYear=2020&amount=100');
 		await expect(page.locator('.summary')).toContainText('SAR');
 		await expect(page.getByText(/^Neither method has the data here/)).toBeVisible();
 		await expect(page.getByText(/Depending on the method/)).toHaveCount(0);
@@ -312,7 +312,7 @@ test.describe('time dimension (M2)', () => {
 		await expect(page.getByText(/US prices stand in for both currencies’ own/)).toBeVisible();
 		// A method chosen outright has no such fallback.
 		await page.getByRole('radio', { name: 'Inflate, then convert' }).check();
-		await expect(page.getByText(/No consumer price data for Thailand/)).toBeVisible();
+		await expect(page.getByText(/No consumer price data for Cuba/)).toBeVisible();
 		await expect(page.locator('label', { has: page.locator('.suggested') })).toContainText(
 			'Most accurate'
 		);

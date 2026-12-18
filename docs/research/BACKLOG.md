@@ -4511,11 +4511,13 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   than one rate.
 - **Found on the way:** the builder reached the euro from the guilder by a display-only link to the Belgian franc, so the guilder stood at about 32.7
   to the dollar for 1953–59 instead of 3.80 (since `846895bd`). It now tries the converting links first.
-- **Leads from the second packet:** Croatia's decision of 19 December 1991 (Narodne novine 71/91), not found online; Matić (2006, MPRA 11093, p. 4)
-  gives 23 December 1991 and 1:1. Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on 5 April 2024, where the app has 8 April, but not the
-  figure 2,498.7242. Suriname's law is S.B. 2003 no. 89. The Bank of Guatemala gives 60 pesos to the quetzal, without a day. Finland's is Act 277/1962,
-  whose text Finlex doesn't carry. The sites of the Macedonian and Finnish central banks and of PacLII refuse scripts; Slovenia's gazette
-  (no. 599 of 1991) and Venezuela's central bank didn't answer.
+- **Third packet (Claude Code, 2026-12-18):** 5 more rise to A: `YUN→HRD` (the decision in Narodne novine 71/1991), `SRG→SRD` (S.B. 2003 no. 89),
+  and, from copies the user saved by hand, `X-FIR→FIM` (the Bank of Finland's yearbook for 1963), `MKN→MKD` (the National Bank's report for 1993,
+  which dates it 10 May, not 1 May) and `VEB→VEF` (the central bank's notice of 2007). Samoa's Act of 1966 stands beside `X-WSP→WST`, at B: it gives
+  the ratio and leaves the day to a proclamation.
+- **Leads:** Romania's Law 348/2004 is at legislatie.just.ro/Public/DetaliiDocumentAfis/53757, which doesn't answer scripts. Slovenia's acts are
+  nos. 598 and 599 in Uradni list 17/1991; the site doesn't answer either. Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
+  5 April 2024, where the app has 8 April, but not the figure 2,498.7242. The Bank of Guatemala gives 60 pesos to the quetzal, without a day.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and
   central banks.
 - **Deliverables:** as R-006: per link, the citation with its quote, what it states (day, ratio) and the tier.

@@ -235,6 +235,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://legalacts.az/ru/document/478/144346',
 		html: true
 	},
+	'hr-odluka-71-1991': {
+		citation:
+			'Croatia, Decision introducing the Croatian dinar, Narodne novine 71/1991, no. 1851, items VII and XII',
+		url: 'https://narodne-novine.nn.hr/clanci/sluzbeni/1991_12_71_1851.html',
+		text: 'https://narodne-novine.nn.hr/clanci/sluzbeni/1991_12_71_1851.html',
+		html: true
+	},
 	'kz-komissiya-1993': {
 		citation:
 			'Kazakhstan, State Commission for the Introduction of the National Currency, Resolution No. 1 of 12 November 1993, items 1–2',
@@ -2954,6 +2961,37 @@ export const BOOKS = {
 		citation: 'Austria, Schillinggesetz, StGBl. No. 231/1945, § 3',
 		url: 'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041992/NOR12041992.pdf',
 		file: '.cache/books/at-schillinggesetz-3.pdf',
+		offset: 0
+	},
+	'fi-sp-vuosikirja-1963': {
+		citation: 'Suomen Pankki (1964). Vuosikirja 1963, 44. vuosikerta',
+		url: 'https://publications.bof.fi/bitstream/10024/42151/1/SP_Vsk_1963.pdf',
+		file: '.cache/books/fi-sp-vuosikirja-1963.pdf',
+		offset: 0
+	},
+	'mk-nbrm-1993': {
+		citation: 'National Bank of the Republic of Macedonia, Annual Report 1993',
+		url: 'https://www.nbrm.mk/WBStorage/Files/annual_report_1993.pdf',
+		file: '.cache/books/mk-nbrm-1993.pdf',
+		offset: 0
+	},
+	've-bcv-aviso-2007': {
+		citation: 'Banco Central de Venezuela, notice on the monetary reconversion, March 2007',
+		url: 'https://bcv.org.ve/system/files/documentos/aviso140307.pdf',
+		file: '.cache/books/ve-bcv-aviso-2007.pdf',
+		offset: 0
+	},
+	'sr-sb-2003-89': {
+		citation:
+			'Suriname, Wet Vernoeming en Herleiding van Guldensbedragen tot Dollarbedragen, S.B. 2003 no. 89',
+		url: 'https://www.dna.sr/media/dvsljckv/sb-2003-no-89.pdf',
+		file: '.cache/books/sr-sb-2003-89.pdf',
+		offset: 0
+	},
+	'ws-decimal-currency-1966': {
+		citation: 'Samoa, Decimal Currency Act 1966, s. 3(4)',
+		url: 'https://mygov.gov.ws/wp-content/uploads/simple-file-list/Decimal-Currency-Act-1966.pdf',
+		file: '.cache/books/ws-decimal-currency-1966.pdf',
 		offset: 0
 	},
 	'py-regimen-1943': {

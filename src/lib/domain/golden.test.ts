@@ -4751,7 +4751,7 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 		});
 	});
 
-	it('takes changeovers from the laws themselves (R-113, second packet)', () => {
+	it('takes changeovers from the laws themselves (R-113, second and third packets)', () => {
 		for (const [from, to, date, ratio, source] of [
 			['X-AHK', 'X-CSO', '1919-04-12', 1, 'cs-187-1919'],
 			['X-HUK', 'X-HUP', '1927-01-01', 12_500, 'hu-1925-xxxv'],
@@ -4764,7 +4764,12 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['RUR', 'KZT', '1993-11-15', 500, 'kz-komissiya-1993'],
 			['RUR', 'UZS', '1994-07-01', 1000, 'uz-up-870-1994'],
 			['CUC', 'CUP', '2021-01-01', 1 / 24, 'cu-goc-2020-ex73'],
-			['X-SYL', 'SYP', '2026-01-01', 100, 'sy-293-2025']
+			['X-SYL', 'SYP', '2026-01-01', 100, 'sy-293-2025'],
+			['X-FIR', 'FIM', '1963-01-01', 100, 'fi-sp-vuosikirja-1963'],
+			['YUN', 'HRD', '1991-12-23', 1, 'hr-odluka-71-1991'],
+			['MKN', 'MKD', '1993-05-10', 100, 'mk-nbrm-1993'],
+			['SRG', 'SRD', '2004-01-01', 1000, 'sr-sb-2003-89'],
+			['VEB', 'VEF', '2008-01-01', 1000, 've-bcv-aviso-2007']
 		] as const) {
 			expect(link(from, to)).toMatchObject({
 				date,
