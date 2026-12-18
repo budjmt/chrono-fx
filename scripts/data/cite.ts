@@ -242,6 +242,19 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://narodne-novine.nn.hr/clanci/sluzbeni/1991_12_71_1851.html',
 		html: true
 	},
+	'ro-348-2004': {
+		citation: 'Romania, Law No. 348 of 14 July 2004, art. 1',
+		url: 'https://lege5.ro/Gratuit/gu3dmmrq/art-1-lege-348-2004?dp=ge2diobvgayti',
+		text: 'https://lege5.ro/Gratuit/gu3dmmrq/art-1-lege-348-2004?dp=ge2diobvgayti',
+		html: true
+	},
+	'si-gov-1991': {
+		citation:
+			'Government of Slovenia, Communication Office (2021), “8. 10. 1991: … uvedba tolarja”',
+		url: 'https://www.gov.si/novice/2021-10-08-8-10-1991-moratorij-se-je-iztekel-uvedba-tolarja-in-nastop-slovenske-carine',
+		text: 'https://www.gov.si/novice/2021-10-08-8-10-1991-moratorij-se-je-iztekel-uvedba-tolarja-in-nastop-slovenske-carine',
+		html: true
+	},
 	'kz-komissiya-1993': {
 		citation:
 			'Kazakhstan, State Commission for the Introduction of the National Currency, Resolution No. 1 of 12 November 1993, items 1–2',

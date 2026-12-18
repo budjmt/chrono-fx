@@ -1888,7 +1888,20 @@ export const LINEAGE: LineageLink[] = [
 			])
 		)
 	),
-	link('ROL', 'RON', '2005-07-01', 10_000, 'B', WIKI('Romanian leu')),
+	link(
+		'ROL',
+		'RON',
+		'2005-07-01',
+		10_000,
+		'A',
+		OFFICIALS(
+			'ROL → RON',
+			doc('ro-348-2004', [
+				'La data de 1 iulie 2005, moneda naţională a României, leul, va fi denominată astfel încât 10.000 lei vechi',
+				'vor fi preschimbaţi pentru 1 leu nou'
+			])
+		)
+	),
 	link('SUR', 'RUR', '1992-01-01', 1, 'B', { ...WIKI('Russian ruble'), note: 'At par' }),
 	link('SDP', 'SDD', '1992-06-08', 10, 'B', WIKI('Sudanese dinar')),
 	link('SDD', 'SDG', '2007-01-10', 100, 'B', WIKI('Sudanese dinar')),
@@ -2266,9 +2279,15 @@ export const LINEAGE: LineageLink[] = [
 		)
 	),
 	link('YUN', 'SIT', '1991-10-08', 1, 'B', {
-		...WIKI('Slovenian tolar', '2026-12-03'),
+		...OFFICIALS(
+			'YUN → SIT',
+			doc('si-gov-1991', [
+				'Nova slovenska denarna enota je postal tolar',
+				'zamenjati dinarje s tolarji v razmerju 1 : 1'
+			])
+		),
 		informational: true,
-		note: 'At par, in Slovenia'
+		note: 'At par, in Slovenia, for notes exchanged from 9 to 11 October 1991; later that month the rate varied'
 	}),
 	link('YUN', 'HRD', '1991-12-23', 1, 'A', {
 		...OFFICIALS(

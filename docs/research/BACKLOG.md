@@ -4515,8 +4515,10 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   and, from copies the user saved by hand, `X-FIR→FIM` (the Bank of Finland's yearbook for 1963), `MKN→MKD` (the National Bank's report for 1993,
   which dates it 10 May, not 1 May) and `VEB→VEF` (the central bank's notice of 2007). Samoa's Act of 1966 stands beside `X-WSP→WST`, at B: it gives
   the ratio and leaves the day to a proclamation.
-- **Leads:** Romania's Law 348/2004 is at legislatie.just.ro/Public/DetaliiDocumentAfis/53757, which doesn't answer scripts. Slovenia's acts are
-  nos. 598 and 599 in Uradni list 17/1991; the site doesn't answer either. Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
+- **Fourth packet (Claude Code, 2026-12-18):** `ROL→RON` rises to A from art. 1 of Law 348/2004, as lege5.ro gives it. `YUN→SIT` now cites the
+  Slovenian government's own account, at B: par held for 9–11 October 1991, and the rate varied after. The acts are nos. 598 and 599 in Uradni
+  list 17/1991, whose site has a certificate that browsers reject.
+- **Leads:** Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
   5 April 2024, where the app has 8 April, but not the figure 2,498.7242. The Bank of Guatemala gives 60 pesos to the quetzal, without a day.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and
   central banks.
