@@ -9385,6 +9385,36 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'la somme de 48 Rs. et demie'
 		)
 	},
+	'X-MZR': {
+		decimal: '$',
+		decimalScale: 1000,
+		drawn: CIFRAO,
+		cite: read(
+			'Projecto de reorganização administrativa da provincia de Moçambique, elaborado na provincia em 1905 (Lisbon, Imprensa Nacional, 1905), p. 6',
+			'https://archive.org/details/projectodereorg00ultrgoog/page/n11',
+			'A alfandega de Lourenço Marques rendeu em 1904, 999:531$162 réis: rendera em 1867, 2:348$302 réis.'
+		)
+	},
+	'X-GWR': {
+		decimal: '$',
+		decimalScale: 1000,
+		drawn: CIFRAO,
+		cite: read(
+			'Certificate of the acting director of the Bissau customs house, 19 April 1839, in Documentos relativos á questão dos direitos de Portugal (Lisbon, Imprensa Nacional, 1870), p. 9',
+			'https://archive.org/details/documentosrelat00britgoog/page/n26',
+			'pagou os direitos dos mesmos, na rasão de 2$400 réis cada um'
+		)
+	},
+	'X-STR': {
+		decimal: '$',
+		decimalScale: 1000,
+		drawn: CIFRAO,
+		cite: read(
+			'A Agencia do Banco Nacional Ultramarino na Provincia de S. Thomé (Lisbon, Lucas Evangelista Torres, 1889), p. 10, citing a deed of 1881',
+			'https://archive.org/details/aagenciadobanco00unkngoog/page/n21',
+			'confessam que a referida divida de 24:000$000 réis se achava na quantia de 22:625$676 réis'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10767,6 +10797,33 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/in.ernet.dli.2015.81089/page/n12',
 			'la somme de 48 Rs. et demie'
 		)
+	},
+	'X-MZR': {
+		symbol: '$',
+		cite: read(
+			'Projecto de reorganização administrativa da provincia de Moçambique, elaborado na provincia em 1905 (Lisbon, Imprensa Nacional, 1905), p. 6',
+			'https://archive.org/details/projectodereorg00ultrgoog/page/n11',
+			'A alfandega de Lourenço Marques rendeu em 1904, 999:531$162 réis: rendera em 1867, 2:348$302 réis.'
+		),
+		note: 'Written in Mozambique and dated Lourenço Marques, 2 August 1905; printed in Lisbon.'
+	},
+	'X-GWR': {
+		symbol: '$',
+		cite: read(
+			'Certificate of the acting director of the Bissau customs house, 19 April 1839, in Documentos relativos á questão dos direitos de Portugal (Lisbon, Imprensa Nacional, 1870), p. 9',
+			'https://archive.org/details/documentosrelat00britgoog/page/n26',
+			'pagou os direitos dos mesmos, na rasão de 2$400 réis cada um'
+		),
+		note: 'Written in Bissau; printed in Lisbon.'
+	},
+	'X-STR': {
+		symbol: '$',
+		cite: read(
+			'A Agencia do Banco Nacional Ultramarino na Provincia de S. Thomé (Lisbon, Lucas Evangelista Torres, 1889), p. 10, citing a deed of 1881',
+			'https://archive.org/details/aagenciadobanco00unkngoog/page/n21',
+			'confessam que a referida divida de 24:000$000 réis se achava na quantia de 22:625$676 réis'
+		),
+		note: 'About the bank’s loans on the island, from their deeds; printed in Lisbon.'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
