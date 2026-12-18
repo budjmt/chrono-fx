@@ -482,7 +482,11 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-GWR': '$',
 			'X-STR': '$',
 			'X-SED': 'Dalr.',
-			'X-DEH': 'Mrk. B.'
+			'X-DEH': 'Mrk. B.',
+			GEK: 'კუპ.',
+			CSD: 'din.',
+			'X-ROU': 'lei',
+			'X-INH': 'Pags.'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -542,6 +546,10 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-STR')?.notation).toMatchObject({ decimal: '$', decimalScale: 1000 });
 		expect(index.get('X-SED')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('X-DEH')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('GEK')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('CSD')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-ROU')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-INH')?.notation).toMatchObject({ position: 'before', space: true });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});

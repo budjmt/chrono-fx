@@ -9433,6 +9433,42 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'120 Mrk. - 20 Mrk. - 126 Mrk. C. | 21 | 105 Mrk. B.'
 		)
 	},
+	GEK: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'ნიანგი (Niangi), Tbilisi, 1993, no. 4, p. 8, the magazine’s price',
+			'https://archive.org/details/niangi-1993-n-11-12',
+			'ფასი 25 კუპ.'
+		)
+	},
+	CSD: {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Knjizara.co.yu, a Belgrade bookshop’s order form for a magazine, archived 19 November 2004',
+			'https://web.archive.org/web/20041119210215/http://www.knjizara.co.yu:80/casopisi/naruci_casopis.php?idcas=2&oblast=aam',
+			'Cena po komadu: 725 din.'
+		)
+	},
+	'X-ROU': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Filatelia (Bucharest), no. 74, 15 January 1948, p. 2, the magazine’s prices',
+			'https://archive.org/details/revista-filatelia-1948-49-50/page/n1',
+			'Un exemplar vechi lei 20.'
+		)
+	},
+	'X-INH': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Letters for the culture of bastard cedar trees, on the coast of Coromandel (Madras, J. D. Matthews, 1794), p. 3, the rent of a farm',
+			'https://archive.org/details/lettersforcultur00andeiala/page/n10',
+			'To hold it on the same terms as the present Renter, for the two years unexpired of his lease. Pags. 1675'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10860,6 +10896,39 @@ export const CITED_SYMBOLS: Record<
 			'120 Mrk. - 20 Mrk. - 126 Mrk. C. | 21 | 105 Mrk. B.'
 		),
 		note: '“B.” for banco, against “C.” for courant.'
+	},
+	GEK: {
+		symbol: 'კუპ.',
+		cite: read(
+			'ნიანგი (Niangi), Tbilisi, 1993, no. 4, p. 8, the magazine’s price',
+			'https://archive.org/details/niangi-1993-n-11-12',
+			'ფასი 25 კუპ.'
+		),
+		note: 'Short for კუპონი, “coupon”; nos. 5 and 10 print the word in full.'
+	},
+	CSD: {
+		symbol: 'din.',
+		cite: read(
+			'Knjizara.co.yu, a Belgrade bookshop’s order form for a magazine, archived 19 November 2004',
+			'https://web.archive.org/web/20041119210215/http://www.knjizara.co.yu:80/casopisi/naruci_casopis.php?idcas=2&oblast=aam',
+			'Cena po komadu: 725 din.'
+		)
+	},
+	'X-ROU': {
+		symbol: 'lei',
+		cite: read(
+			'Filatelia (Bucharest), no. 74, 15 January 1948, p. 2, the magazine’s prices',
+			'https://archive.org/details/revista-filatelia-1948-49-50/page/n1',
+			'Un exemplar vechi lei 20.'
+		)
+	},
+	'X-INH': {
+		symbol: 'Pags.',
+		cite: read(
+			'Letters for the culture of bastard cedar trees, on the coast of Coromandel (Madras, J. D. Matthews, 1794), p. 3, the rent of a farm',
+			'https://archive.org/details/lettersforcultur00andeiala/page/n10',
+			'To hold it on the same terms as the present Renter, for the two years unexpired of his lease. Pags. 1675'
+		)
 	},
 	'X-LTS': {
 		symbol: 'Lt',
