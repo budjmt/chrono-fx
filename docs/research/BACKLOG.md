@@ -1581,14 +1581,17 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    exchange on New York (Modern Currency Reforms, 1916, Appendix A, pp. 235–236, read from the page images: 82.3, 82.5,
    78.8, 73.1, 65.8 and 61.1 US cents), B, replacing the five-peseta par for those years; his source for 1878 (Úbeda y
    Delgado, Isla de Puerto Rico, pp. 90–91) is a lead for the earlier years.
-3. **Martinique's and Guadeloupe's francs (1816–1975):** a yearly series or legal rate against the French franc.
-   Known: Guadeloupe's livre traded "autour de 1,85 franc" after 1816; the cut dollar's last rate in 1858, 4.85 francs;
-   the law of 11 July 1851 gave the Guadeloupe franc the French franc's weight of metal.
-   Read 2026-12-18: _Un dernier mot sur la crise monétaire aux Antilles françaises_ (Manioc, PAP11171) has French coin
-   and bills at a premium of 2 to 15% in 1853–1856, 7% in April 1855, at Martinique: points, not a series. Leads that
-   refuse automated readers (Érudit), for a person to open: Schnakenbourg on the Banque de la Guadeloupe and the
-   exchange crisis of 1895–1904 (Bulletin de la Société d'histoire de la Guadeloupe 87–90, 1991, and 104–105, 1995), and
-   Buffon on the two banks, 1853–1944 (no. 132, 2002).
+3. **Martinique's and Guadeloupe's francs (`X-MQF`, `X-GPF`):** added 2026-12-18, 1826–1944, from papers the user
+   downloaded (Érudit refuses automated readers). Guadeloupe: the bank's premium on 90-day bills on Paris, from its
+   council's minutes (Schnakenbourg 1991 and 1995), averaged by days: 1884–86, 1889 and 1891–1904, B (C for 1886, 1893,
+   1896 and 1897, when bills outside the bank cost more: 17–18% from September 1896, up to 35% late in 1897); 3% for
+   1905–09 and 2% for 1910, C. It peaked at 30% from 30 March 1897. Martinique: single dates, C: 2% in 1853, 7% in
+   April 1855, 15% in 1859 (Basiège 1860; an earlier note here wrongly put the 15% in 1853–1856) and 8–10% early in 1897
+   (Schnakenbourg 1995, p. 22). Both are taken at par for 1826–52, C. They end on 1 July 1944, when the Caisse centrale
+   took over the notes and moved money to France free of charge (Buffon 2002, pp. 59 and 62). Still without a value:
+   Guadeloupe 1853–83, 1887–88, 1890 and 1911–43; Martinique 1854, 1856–58, 1860–96 and 1898–1943. Leads: Buffon,
+   _Monnaie et crédit en économie coloniale_ (1979); the banks' yearly reports. The convention of 12 November 1926 was
+   meant to end the exchange risk; no rate under it was found.
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder (1817; since 2026-12-17 a display link from
    the Mughal rupee, D: the Java rupee, of the Mughal rupee's weight, was 30 stuivers, and Dutch Wikipedia makes the
    guilder that replaced it in 1816 30 stuivers too; a source with the rate itself would settle it).
@@ -1610,7 +1613,7 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    1893–1904 are in his Second Annual Report as Chief of the Division of the Currency for the Philippine Islands,
    pp. 23–26, not found online.
 
-- **Left:** item 3; the rate for the Indies guilder (item 4); the pagoda of 1661–1740 and the Spanish-Filipino peso but for
+- **Left:** the years without a value in item 3; the rate for the Indies guilder (item 4); the pagoda of 1661–1740 and the Spanish-Filipino peso but for
   1894 (item 5). The University of the Azores' repository and Murcia's (the file on the exchange of 1857) refuse
   automated readers.
 - **Question:** for each, a dated figure and a source that gives it.

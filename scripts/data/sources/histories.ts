@@ -786,6 +786,91 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-GPF',
+		excerpts: [
+			en(
+				doc(
+					'liganda-gp',
+					'Royal ordinance (for Guadeloupe and Martinique) on the adoption of the French Franc as unit of account'
+				)
+			),
+			fr(
+				book(
+					'schnakenbourg-1991',
+					35,
+					'les différentes monnaies coloniales sont complètement indépendantes de celui-ci et, naturellement, entre elles.'
+				)
+			),
+			fr(
+				book(
+					'schnakenbourg-1991',
+					31,
+					"Le Franc guadeloupéen s'effondre, perdant en quelques mois le tiers de sa valeur par rapport au Franc métropolitain."
+				)
+			),
+			fr(
+				book(
+					'schnakenbourg-1995',
+					22,
+					"A partir du sommet de Mars 1897, il faut plus de sept ans, jusqu'en Décembre 1904, pour que la prime des traites redescende à 3%."
+				)
+			),
+			fr(
+				book(
+					'schnakenbourg-1991',
+					71,
+					'il faudra tout de même attendre le début de 1910 pour que celui-ci retrouve son niveau antérieur de 2 %'
+				)
+			),
+			fr(
+				book(
+					'buffon-2002',
+					59,
+					'C’est donc à cette Caisse centrale que l’ordonnance du 27 juin 1944 du Gouvernement provisoire de la République française va transférer, à dater du 1er juillet 1944, le privilège de l’émission précédemment exercé par les vieilles banques coloniales dans les colonies de la Réunion, la Martinique et la Guadeloupe.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MQF',
+		excerpts: [
+			en(
+				doc(
+					'liganda-mq',
+					'Royal ordinance (for Guadeloupe and Martinique) on the adoption of the French Franc as unit of account'
+				)
+			),
+			fr(
+				book(
+					'festre-raybaut-2009',
+					12,
+					'Le franc métropolitain est une monnaie d’argent, tandis que le franc créole est une monnaie d’or. Il s’agit en fait principalement de doublons espagnols et mexicains dont le cours légal a été autorisé en 1826'
+				)
+			),
+			fr(
+				book(
+					'basiege-1860',
+					3,
+					"La crise monétaire s'est fait sentir, pour la première fois, à la Martinique, dans le courant de l'année 1853."
+				)
+			),
+			fr(
+				book(
+					'basiege-1860',
+					10,
+					"avant la création de ces établissements, les Antilles n'ont jamais éprouvé de crises monétaires, sauf des pénuries de menue monnaie"
+				)
+			),
+			fr(
+				book(
+					'buffon-2002',
+					59,
+					'C’est donc à cette Caisse centrale que l’ordonnance du 27 juin 1944 du Gouvernement provisoire de la République française va transférer, à dater du 1er juillet 1944, le privilège de l’émission précédemment exercé par les vieilles banques coloniales dans les colonies de la Réunion, la Martinique et la Guadeloupe.'
+				)
+			)
+		]
+	},
+	{
 		// R-104: no live article is read; archived copies, and the latest history's author.
 		id: 'X-PTI',
 		excerpts: [

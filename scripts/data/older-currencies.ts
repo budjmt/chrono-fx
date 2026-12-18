@@ -1949,6 +1949,42 @@ export const OLDER: OlderCurrency[] = [
 		]
 	},
 	{
+		// R-104: the island's own franc, to 1 July 1944, when a state bank took over its notes.
+		id: 'X-GPF',
+		name: 'Guadeloupe franc',
+		aliases: ['franc guadeloupéen', 'Guadeloupe', 'French Antilles', 'French West Indies'],
+		issuers: ['GP'],
+		region: 'americas',
+		years: [1826, 1944],
+		economy: 'FR',
+		economyProxy: true,
+		cite: doc(
+			'liganda-gp',
+			'Royal ordinance (for Guadeloupe and Martinique) on the adoption of the French Franc as unit of account'
+		)
+	},
+	{
+		// R-104: the island's own franc, to 1 July 1944, when a state bank took over its notes.
+		id: 'X-MQF',
+		name: 'Martinique franc',
+		aliases: [
+			'franc martiniquais',
+			'franc créole',
+			'Martinique',
+			'French Antilles',
+			'French West Indies'
+		],
+		issuers: ['MQ'],
+		region: 'americas',
+		years: [1826, 1944],
+		economy: 'FR',
+		economyProxy: true,
+		cite: doc(
+			'liganda-mq',
+			'Royal ordinance (for Guadeloupe and Martinique) on the adoption of the French Franc as unit of account'
+		)
+	},
+	{
 		// R-104: the Azores' (and, to 1879, Madeira's) weaker real.
 		id: 'X-PTI',
 		name: 'Azorean real',

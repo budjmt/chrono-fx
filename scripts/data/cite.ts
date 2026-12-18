@@ -1100,6 +1100,18 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://web.archive.org/web/20251227105037id_/https://en.wikipedia.org/wiki/Mozambican_real',
 		html: true
 	},
+	'liganda-gp': {
+		citation: 'Liganda, “Monetary History: Guadeloupe”, 1670–1974',
+		url: 'https://liganda.ch/ligmohi/GP_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/GP_ccyunit.html',
+		html: true
+	},
+	'liganda-mq': {
+		citation: 'Liganda, “Monetary History: Martinique”, 1670–1974',
+		url: 'https://liganda.ch/ligmohi/MQ_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/MQ_ccyunit.html',
+		html: true
+	},
 	// R-104: the Azores' money of account; the live articles aren't read, only archived copies.
 	'enwiki-azorean-real': {
 		citation: 'Wikipedia, “Azorean real” (Internet Archive copy, 2026-01-15)',
@@ -1897,6 +1909,43 @@ export const BOOKS = {
 		url: 'https://www.nbkr.kg/DOC/28012016/000000000040156.pdf',
 		file: '.cache/books/nbkr-press-som.pdf',
 		offset: 0
+	},
+	// R-104: Guadeloupe's and Martinique's francs against France's. Érudit refuses automated readers:
+	// read from the user's downloads. Copyright; figures cited, quoted only.
+	'schnakenbourg-1991': {
+		citation:
+			'Schnakenbourg, C. (1991). La Banque de la Guadeloupe et la crise de change (1895–1904): loi de l’Usine ou loi du marché ? Bulletin de la Société d’histoire de la Guadeloupe 87–90, 31–95',
+		url: 'https://doi.org/10.7202/1043740ar',
+		file: '.cache/books/schnakenbourg-change-1.pdf',
+		offset: -29
+	},
+	'schnakenbourg-1995': {
+		citation:
+			'Schnakenbourg, C. (1995). La Banque de la Guadeloupe et la crise de change (1895–1904), deuxième partie. Bulletin de la Société d’histoire de la Guadeloupe 104–105, 3–99',
+		url: 'https://doi.org/10.7202/1043287ar',
+		file: '.cache/books/schnakenbourg-change-2.pdf',
+		offset: -2
+	},
+	'buffon-2002': {
+		citation:
+			'Buffon, A. (2002). Les vieilles banques coloniales d’émission : la Banque de la Guadeloupe et la Banque de la Martinique. Bulletin de la Société d’histoire de la Guadeloupe 132, 51–63',
+		url: 'https://doi.org/10.7202/1040764ar',
+		file: '.cache/books/buffon-banques.pdf',
+		offset: -49
+	},
+	'basiege-1860': {
+		citation:
+			'Basiège, G. (1860). Un dernier mot sur la crise monétaire aux Antilles françaises: réponse à M. Jules Duval. Paris: Noblet',
+		url: 'https://beta-omk.manioc.org/files/original/7686/PAP11171.pdf',
+		file: '.cache/books/basiege-1860.pdf',
+		offset: 0
+	},
+	'festre-raybaut-2009': {
+		citation:
+			'Festré, A. and Raybaut, A. (2009). Banques coloniales, crédit et circulation: l’exemple de la Martinique 1848–1871. Œconomia 43 (7–8), 1177–1199 (author’s copy, HAL halshs-00408829)',
+		url: 'https://halshs.archives-ouvertes.fr/halshs-00408829v1',
+		file: '.cache/books/festre-raybaut-2008.pdf',
+		offset: 1
 	},
 	// R-104: Puerto Rico's cut money (macuquina), 1813–1857, with the decree of 5 May 1857. A scan of two
 	// printed pages to a sheet (no offset: quotes are checked book-wide); its fractions, misread by the

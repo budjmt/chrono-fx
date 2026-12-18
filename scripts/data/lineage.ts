@@ -2335,7 +2335,11 @@ export const LINEAGE: LineageLink[] = [
 	// Pre-ISO predecessors added to the catalog (see PRE_ISO below).
 	// The livre tournois became the franc germinal at 1 franc = 1 livre 3 deniers (1.0125 livres):
 	// "In August 1795, the Monetary Law replaced the livre" (Wikipedia, "French franc").
-	link('X-XLT', 'X-FRR', '1795', 1.0125, 'B', WIKI('French franc')),
+	link('X-XLT', 'X-FRR', '1795', 1.0125, 'B', {
+		...WIKI('French franc'),
+		// Not Guadeloupe's or Martinique's franc, which joined France's in 1944 (R-104).
+		primary: true
+	}),
 	// Older money (M5). Each note's quote is checked (ANCIENT_LINK_QUOTES, citations.ts). Only
 	// where the value carried over; a name passed on (denarius → denier) is not a link.
 	link('X-XEP', 'GBP', '1209', 240, 'B', {
@@ -4200,6 +4204,46 @@ export const LINEAGE: LineageLink[] = [
 	link('X-PTR', 'X-GWR', '1801', 1, 'B', WIKI('Portuguese Guinean real', '2026-12-15')),
 	link('X-PTR', 'X-AOM', '1750', 1, 'B', WIKI('Angolan real', '2026-12-15')),
 	link('X-PTR', 'X-STR', '1801', 1, 'B', WIKI('São Tomé and Príncipe real', '2026-12-15')),
+	link('X-FRR', 'X-GPF', '1826-10-27', 1, 'B', {
+		...OFFICIAL('X-FRR → X-GPF', doc('liganda-gp', 'French Franc (1795) at 1 : 1')),
+		informational: true,
+		note: 'A royal ordinance of 30 August 1826, in force from 27 October, made the franc the unit of account of Guadeloupe and Martinique in place of the colonial livre, 185 to 100 francs in 1817. The island’s franc had the same metal by law but its own exchange. Each converts by its own value, not through this link.'
+	}),
+	link('X-GPF', 'X-FRR', '1944-07-01', 1, 'B', {
+		...OFFICIAL(
+			'X-GPF → X-FRR',
+			book('buffon-2002', 59, 'dans les colonies de la Réunion, la Martinique et la Guadeloupe')
+		),
+		...OFFICIAL(
+			'X-GPF → X-FRR (the rate)',
+			book(
+				'buffon-2002',
+				62,
+				'Trésor permet désormais, sans frais, les transferts de fonds entre les'
+			)
+		),
+		note: 'An ordinance of 27 June 1944 passed the note issue of the Guadeloupe bank to the Caisse centrale de la France d’Outre-mer from 1 July, whose account at the Treasury moved money to and from France free of charge: one for one. The departments’ own notes ended in 1975.'
+	}),
+	link('X-FRR', 'X-MQF', '1826-10-27', 1, 'B', {
+		...OFFICIAL('X-FRR → X-MQF', doc('liganda-mq', 'French Franc (1795) at 1 : 1')),
+		informational: true,
+		note: 'A royal ordinance of 30 August 1826, in force from 27 October, made the franc the unit of account of Guadeloupe and Martinique in place of the colonial livre, 185 to 100 francs in 1817. The island’s franc had the same metal by law but its own exchange. Each converts by its own value, not through this link.'
+	}),
+	link('X-MQF', 'X-FRR', '1944-07-01', 1, 'B', {
+		...OFFICIAL(
+			'X-MQF → X-FRR',
+			book('buffon-2002', 59, 'dans les colonies de la Réunion, la Martinique et la Guadeloupe')
+		),
+		...OFFICIAL(
+			'X-MQF → X-FRR (the rate)',
+			book(
+				'buffon-2002',
+				62,
+				'Trésor permet désormais, sans frais, les transferts de fonds entre les'
+			)
+		),
+		note: 'An ordinance of 27 June 1944 passed the note issue of the Martinique bank to the Caisse centrale de la France d’Outre-mer from 1 July, whose account at the Treasury moved money to and from France free of charge: one for one. The departments’ own notes ended in 1975.'
+	}),
 	link('X-PTR', 'X-PTI', '1794', 0.8, 'C', {
 		...OFFICIAL(
 			'X-PTR → X-PTI',

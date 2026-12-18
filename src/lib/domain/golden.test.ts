@@ -373,6 +373,16 @@ describe('golden: historical exchange rates', () => {
 		);
 	});
 
+	it('Guadeloupe’s and Martinique’s francs by the premium on bills on Paris (R-104)', () => {
+		const perFranc = (id: string, year: number) => amount(run(1, 'X-FRR', year, id, year, 'cti'));
+		near(perFranc('X-GPF', 1902), 1.12, 1e-4);
+		// 10% to 9 February 1897, 15% to 29 March, 30% after.
+		near(perFranc('X-GPF', 1897), 1 + (40 * 0.1 + 48 * 0.15 + 277 * 0.3) / 365, 1e-4);
+		near(perFranc('X-MQF', 1859), 1.15, 1e-4);
+		expect(run(1, 'X-GPF', 1902, 'X-FRR', 1902, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(1, 'X-GPF', 1897, 'X-FRR', 1897, 'cti')).toMatchObject({ tier: 'C' });
+	});
+
 	it('the star pagoda’s gold from 1741, as a guess before 1800 (R-104)', () => {
 		near(amount(run(1, 'X-INH', 1760, 'XAU', 1760, 'cti')) * 31.1034768, 42.048 * 0.06479891, 1e-4);
 		expect(run(1, 'X-INH', 1760, 'XAU', 1760, 'cti')).toMatchObject({ tier: 'D' });

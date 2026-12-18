@@ -842,6 +842,132 @@ export const DEC_NOT_RECENT: ReadonlySet<string> = new Set(['LR', 'VE', 'ZW', 'K
 export const WEO_TAIL = ['VE', 'ZW'];
 
 /**
+ * The premium (%) the Banque de la Guadeloupe asked for bills on Paris at 90 days, by the date each
+ * rate began, from its council's minutes (Schnakenbourg 1991, pp. 42–71; 1995, p. 35, n. 126). The
+ * August 1895 and November 1904 steps are dated in the text, the rest in its notes (R-104).
+ */
+const GUADELOUPE_STEPS: [from: string, percent: number][] = [
+	['1884-01-01', 1],
+	['1884-06-09', 2],
+	['1885-01-02', 5],
+	['1885-03-10', 2],
+	['1891-01-01', 2],
+	['1891-06-30', 2.5],
+	['1892-02-16', 2],
+	['1892-10-25', 2.5],
+	['1893-02-03', 2],
+	['1893-10-01', 2.5],
+	['1894-02-16', 2],
+	['1894-08-03', 2.5],
+	['1895-03-16', 3],
+	['1895-04-13', 5],
+	['1895-08-10', 7],
+	['1896-06-19', 10],
+	['1897-02-10', 15],
+	['1897-03-30', 30],
+	['1898-04-25', 28],
+	['1898-07-13', 26],
+	['1899-02-15', 21],
+	['1899-06-21', 19],
+	['1900-03-10', 17],
+	['1901-01-22', 13],
+	['1901-07-05', 12],
+	['1903-01-21', 10],
+	['1903-05-08', 8],
+	['1903-06-29', 6],
+	['1904-11-23', 3]
+];
+
+/** A year's average of dated steps, each weighted by the days it held. */
+export function stepAverage(steps: [from: string, value: number][], year: number): number {
+	const [start, end] = [Date.UTC(year, 0, 1), Date.UTC(year + 1, 0, 1)];
+	let sum = 0;
+	steps.forEach(([from, value], i) => {
+		const a = Math.max(start, Date.parse(from));
+		const next = steps[i + 1];
+		const b = Math.min(end, next ? Date.parse(next[0]) : Infinity);
+		if (b > a) sum += value * (b - a);
+	});
+	return sum / (end - start);
+}
+
+const schnak = (page: number, quote: string | string[]) => book('schnakenbourg-1991', page, quote);
+const GUADELOUPE_CITES: Record<number, Citation> = {
+	1884: book(
+		'schnakenbourg-1995',
+		35,
+		'La prime des traites sur France est portée par la Banque de 1 à 2 % en Juin 1884'
+	),
+	1885: book('schnakenbourg-1995', 35, "puis à 5 % au début de l'année suivante"),
+	1891: schnak(42, "la prime n'est alors portée qu'à 2,5 %"),
+	1892: schnak(42, 'ramener au taux habituel (de 2 %) la prime des mandats'),
+	1893: schnak(42, 'de ramener comme chaque année le taux de la prime à 2 %'),
+	1894: schnak(49, 'diminue la prime des mandats à 2 % en Février 1894'),
+	1895: schnak(50, 'il se contente de porter le change de 2,5 à 3 %'),
+	1896: schnak(56, 'sur ses mandats de 7 à 10 %'),
+	1897: schnak(59, 'de porter le change à 30 % à 90 jours'),
+	1898: schnak(62, 'ramenant ainsi le taux à 90 jours à 26 %'),
+	1899: schnak(64, 'retient le chiffre médian et fixe à 21 % le change à 90'),
+	1900: schnak(65, 'le change à 17 %'),
+	1901: schnak(65, 'la prime des traites à 13 %'),
+	1902: schnak(70, "le change demeure fixé à 12 % jusqu'à la fin de l'année"),
+	1903: schnak(70, 'abaissé à 10 % dès Janvier'),
+	1904: schnak(71, 'la prime des traites est ramenée à 3 % à 90 jours')
+};
+const MARKET_GAP: Record<number, string> = {
+	1893: ' The rise in October is the bank’s yearly habit, not a dated decision.',
+	1896: ' Outside the bank, which rationed its bills, they cost 10–12% early in the year and 17–18% from September.',
+	1897: ' Outside the bank, which rationed its bills and stopped selling them for nearly four months, they cost 18% in January and up to 35% late in the year.'
+};
+const GUADELOUPE_PREMIUM: {
+	years: [number, number];
+	percent: number;
+	tier: Tier;
+	how: string;
+	cite: Citation;
+}[] = [
+	...Object.entries(GUADELOUPE_CITES).map(([y, cite]) => {
+		const year = Number(y);
+		const percent = stepAverage(GUADELOUPE_STEPS, year);
+		return {
+			years: [year, year] as [number, number],
+			percent,
+			tier: (MARKET_GAP[year] ? 'C' : 'B') as Tier,
+			how: `The Banque de la Guadeloupe’s premium on bills on Paris at 90 days, from its council’s minutes: ${percent.toFixed(1)}% on average, each rate weighted by the days it held.${MARKET_GAP[year] ?? ''}`,
+			cite
+		};
+	}),
+	{
+		years: [1886, 1886],
+		percent: 2.5,
+		tier: 'C',
+		how: 'The Banque de la Guadeloupe’s premium on bills on Paris moved between 2 and 3%; the middle.',
+		cite: book('schnakenbourg-1995', 35, 'Puis elle évolue normalement entre 2 et')
+	},
+	{
+		years: [1889, 1889],
+		percent: 2,
+		tier: 'B',
+		how: 'The Banque de la Guadeloupe’s premium on bills on Paris stayed at 2% all year.',
+		cite: schnak(42, "prime à 2 % pendant toute l'intercampagne")
+	},
+	{
+		years: [1905, 1909],
+		percent: 3,
+		tier: 'C',
+		how: 'The Banque de la Guadeloupe’s premium on bills on Paris was cut to 3% in November 1904, and came back to its old 2% only at the beginning of 1910; taken as unchanged between.',
+		cite: schnak(71, 'mais il faudra tout de même attendre le début de 1910 pour que celui-ci')
+	},
+	{
+		years: [1910, 1910],
+		percent: 2,
+		tier: 'C',
+		how: 'The Banque de la Guadeloupe’s premium on bills on Paris came back to 2% at the beginning of 1910.',
+		cite: schnak(71, 'retrouve son niveau antérieur de 2 %')
+	}
+];
+
+/**
  * Currencies pegged to another at a cited ratio (units of `id` per unit of `to`), for years no
  * source covers: the rate is the anchor's, times the ratio, rated B (Secondary) at best, or `tier`.
  */
@@ -2813,6 +2939,79 @@ export const FX_PEGS: {
 		note: 'Derived: one Guinean real was one Portuguese real, and Portugal’s escudo of 1911 was 1,000 réis.',
 		cite: wiki('Portuguese Guinean real', 'It was equal to the Portuguese real.')
 	},
+	// R-104: Guadeloupe's franc, by the premium its bank asked for francs payable in Paris at 90 days.
+	{
+		id: 'X-GPF',
+		to: 'X-FRR',
+		ratio: 1,
+		years: [1826, 1852],
+		tier: 'C',
+		note: 'Taken at par. The royal ordinance of 30 August 1826 made the French franc the island’s unit of account. Before the colonial banks, French coin cost up to 3% more in the Antilles.',
+		cite: doc('liganda-gp', 'French Franc (1795) at 1 : 1')
+	},
+	...GUADELOUPE_PREMIUM.map(({ years, percent, tier, how, cite }) => ({
+		id: 'X-GPF',
+		to: 'X-FRR',
+		ratio: 1 + percent / 100,
+		years,
+		tier,
+		note: `${how} A French franc cost ${(1 + percent / 100).toFixed(3)} Guadeloupe francs (derived). French money on the spot cost a little more: 4 points when the premium was 30%.`,
+		cite
+	})),
+	// Martinique's, only where a source dates the premium on bills of exchange.
+	...(
+		[
+			[
+				1826,
+				1852,
+				0,
+				'Before the island’s bank opened in 1853, bills on France were often at par and often below; French coin cost 2–3% more. The law’s rating of the gold doubloon, 86.40 francs, was about 5% above its worth in France.',
+				book('basiege-1860', 3, [
+					'qui se plaçaient auparavant, celles-ci de 2 à 3 pour 100 de',
+					'celles-là souvent au pair, souvent aussi à escompte'
+				])
+			],
+			[
+				1853,
+				1853,
+				2,
+				'Bills on France and French coin stood at a premium of 2%.',
+				book('basiege-1860', 11, [
+					'Les lettres de change et le numéraire français étaient cotés',
+					'2 0/0'
+				])
+			],
+			[
+				1855,
+				1855,
+				7,
+				'Bills on France and French coin stood at a premium of 7% in April 1855, after 5–6% a little before; one date, not the year’s average.',
+				book('basiege-1860', 5, "s'était accrue et avait atteint le taux de 7 p. 100")
+			],
+			[
+				1859,
+				1859,
+				15,
+				'Bills on France and French coin stood at a premium of 15%. Another writer had the notes down by more than 16% in September 1858.',
+				book('basiege-1860', 11, 'La prime était montée à 15 0/0.')
+			],
+			[
+				1897,
+				1897,
+				9,
+				'The exchange on France was 8–10% at the beginning of 1897; the middle, not the year’s average.',
+				book('schnakenbourg-1995', 22, 'celui-ci est de 8 à 10 % à la Martinique')
+			]
+		] as const
+	).map(([from, to, percent, how, cite]) => ({
+		id: 'X-MQF',
+		to: 'X-FRR',
+		ratio: 1 + percent / 100,
+		years: [from, to] as [number, number],
+		tier: 'C' as const,
+		note: `${how}${percent ? ` A French franc cost ${(1 + percent / 100).toFixed(2)} Martinique francs (derived).` : ' Taken at par.'}`,
+		cite
+	})),
 	{
 		id: 'X-PTI',
 		to: 'X-PTR',
