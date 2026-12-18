@@ -495,7 +495,9 @@ Israel packets.
   dollars (UN Statistical Yearbook 1955, table 146, pp. 392–393; 1954 provisional), rated B. **Derived:**
   (importer's × imports + exporter's × exports) ÷ (imports + exports) = 0.6950 (1952), 0.8883 (1953), 1.5426
   (1954); 1955 is 1.800 for both. In `sources/israel.ts`.
-- **Still open:** Austria 1950, and Taiwan's 1958 and its rate schedules.
+- **Austria 1950 and Taiwan 1958 checked 2026-12-18 by Claude Code** ([note](investigations/R-011-doubtful-midcentury-rates/2026-12-18-austria-1950-taiwan-1958.md)): 21.36 schillings (C) for 1950, and C for Austria 1949 and
+  Taiwan 1958, are proposed, for the user's decision.
+- **Still open:** Taiwan's rate schedules.
 
 The research behind them:
 
