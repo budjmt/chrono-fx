@@ -4102,9 +4102,14 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   Central de Cuba's [1 peso of 2006](https://www.bc.gob.cu/billetes/cup), whose terms forbid copying without
   authorisation. The Gambian central bank's history page has no pictures of the coins or notes of 1964–1971.
 - **Found on 2026-12-18:** the Bahamian pound's 1800s (the Bank of Nassau's 5 shillings, at the American Numismatic
-  Society). **Added:** a free picture of the Bahamas' own penny of 1806, for the Bahamas pound (`X-BSC`), which shows
-  Spanish dollars meanwhile. Museums Victoria has one (item 82759), but its site answers automated requests with
-  a bot check; a page opened by hand would show its licence.
+  Society), and the Bahamas' own penny of 1806 (`X-BSC`, Museums Victoria 82759).
+- **Decided by the user, 2026-12-18:** MOTAT's Gambian coins and Canterbury Museum's somalo aren't used as fair use,
+  and the Cuban 1 peso of 2006 is left out. Searched again that day for the Gambian pound and the somalo, without
+  result: Commons, the Wikipedias' own files, the American Numismatic Society, KENOM, Openverse, Te Papa and the
+  Smithsonian (four Gambian records, CC0, but no pictures). Commons's somalo coins come from uCoin and its
+  10 somali note from Ron Wise's site; Flickr's are enamelled pendants from a coin shop. Lead: Museums Victoria's
+  Gambian [8 shillings of 1970](https://collections.museumsvictoria.com.au/items/83101), which a person must open
+  to see its picture and licence.
 - **Question:** a freely licensed (or public-domain) photograph of each, with its source, licence, and the year or
   reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.

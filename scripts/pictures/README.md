@@ -501,9 +501,10 @@ The West Indian pounds added on 2026-12-18 have pieces of the Spanish dollar sta
 American Numismatic Society (public domain mark): St Vincent's six bits of 1811–1814 and half dollar of 1797, St
 Lucia's segment of 1813, and Trinidad's shilling of 1811. The Society marks several others of these as counterfeits
 or forgeries (1985.134.9, 1985.134.21, 1985.134.25, 1969.118.105, 1969.222.3394); they weren't used. The Bahamas
-pound has two Spanish dollars, which its Act of 1788 rated at 8 shillings. Its own copper penny of 1806 is at
-Museums Victoria (item 82759), whose site is behind a bot check, and in Greenwich (MEC2013), whose pictures must
-be licensed. The Bahamian pound has the Bank of Nassau's 5 shillings specimen of the 1800s, also from the Society.
+pound has its own copper penny of 1806 from Museums Victoria (item 82759, CC BY 4.0) and two Spanish dollars,
+which its Act of 1788 rated at 8 shillings. The museum's site is behind a bot check, so the user opened the page
+and saved both sides by hand, 500 pixels wide; they are kept in `scripts/pictures/originals`, which an
+`OUTSIDE_FILES` entry's `image` may name in place of an address. The Bahamian pound has the Bank of Nassau's 5 shillings specimen of the 1800s, also from the Society.
 
 The French Indian rupee and the Danish West Indian rigsdaler no longer show the flags of British India
 and the U.S. Virgin Islands (`NO_FLAG`): their icons are their own note and coin.

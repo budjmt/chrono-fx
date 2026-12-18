@@ -134,7 +134,9 @@ export function jpegInPdf(pdf: Buffer, width: number, height: number): Buffer {
 
 /** An outside picture's image, taken out of its PDF where it is in one. */
 async function outsideBytes(outside: OutsideFile): Promise<Buffer> {
-	const got = await outsideImage(outside.image);
+	const got = /^https?:/.test(outside.image)
+		? await outsideImage(outside.image)
+		: readFileSync(resolve(root, outside.image));
 	return outside.pdfImage ? jpegInPdf(got, outside.pdfImage.width, outside.pdfImage.height) : got;
 }
 

@@ -1650,7 +1650,10 @@ export interface CuratedPicture {
  * scripts/pictures/README.md.
  */
 export interface OutsideFile {
-	/** The image, as the collection serves it; or the PDF that holds it, with `pdfImage`. */
+	/**
+	 * The image, as the collection serves it; or the PDF that holds it, with `pdfImage`; or a file in
+	 * scripts/pictures/originals, for a page that only a person can open.
+	 */
 	image: string;
 	/**
 	 * Set when `image` is a PDF: the size of the JPEG in it to show, which the build takes out
@@ -2815,6 +2818,23 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 	},
 	// American Numismatic Society: images under the Public Domain Mark, as each record's NUDS/XML states
 	// (`<license for="images">`), 2026-12-15.
+	// Saved from the page by hand (2026-12-18): the site answers automated requests with a bot check.
+	'Bahamas penny, 1806, reverse (Museums Victoria 82759)': {
+		image: 'scripts/pictures/originals/bahamas-penny-1806-reverse-museums-victoria-82759.png',
+		page: 'https://collections.museumsvictoria.com.au/items/82759',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Museums Victoria',
+		via: 'Museums Victoria'
+	},
+	'Bahamas penny, 1806, obverse (Museums Victoria 82759)': {
+		image: 'scripts/pictures/originals/bahamas-penny-1806-obverse-museums-victoria-82759.png',
+		page: 'https://collections.museumsvictoria.com.au/items/82759',
+		license: 'CC BY 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+		author: 'Museums Victoria',
+		via: 'Museums Victoria'
+	},
 	'St Vincent six bits, 1811–1814 (ANS 1969.118.107)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.118.107.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1969.118.107',
@@ -4262,6 +4282,11 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'Trinidad shilling, 1811 (ANS 1969.222.3431)',
 		shape: 'coin',
 		alt: 'Eight-sided centre of a Spanish dollar stamped T for Trinidad: a shilling, 1811'
+	},
+	'X-BSC': {
+		file: 'Bahamas penny, 1806, reverse (Museums Victoria 82759)',
+		shape: 'coin',
+		alt: 'Copper penny of the Bahamas, 1806: a ship, and “Expulsis piratis restituta commercia” (pirates expelled, commerce restored)'
 	},
 	'X-BSP': {
 		file: 'Bahamas Government 1 pound (ANS 1992.117.460)',
@@ -8435,8 +8460,17 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Silver quarter dollar of the British "anchor money", 1822, made current in St Lucia in 1823: the arms side'
 		}
 	],
-	// The Bahamas' own penny of 1806 has no picture free to reuse within reach (README.md).
 	'X-BSC': [
+		{
+			file: 'Bahamas penny, 1806, reverse (Museums Victoria 82759)',
+			shape: 'coin',
+			alt: 'Copper penny of the Bahamas, 1806: a ship, and “Expulsis piratis restituta commercia” (pirates expelled, commerce restored)'
+		},
+		{
+			file: 'Bahamas penny, 1806, obverse (Museums Victoria 82759)',
+			shape: 'coin',
+			alt: 'Copper penny of the Bahamas, 1806: George III'
+		},
 		{
 			file: '8 Reales Carlos III 1763 MM.png',
 			shape: 'coin',
