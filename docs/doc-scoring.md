@@ -41,8 +41,8 @@ or begin as it ends (the Yugoslav Kingdom's dinars for the 1990s dinar). Referen
 Everything shown is from the cited sources: the added text is Wikipedia's own, not written for
 the app.
 
-Where no article covers the currency itself (the Merovingian solidus has only the tremissis's),
-its details quote its sources instead (`sources/histories.ts`), before the article: passages
+Where no article covers the currency itself (the Merovingian solidus has only the tremissis's), or its
+opening is short or about several currencies (R-118), its details quote its sources instead (`sources/histories.ts`), before the article: passages
 in the source's own words and language, each with its source and page, checked against the
 source by `pnpm data:citations`. No text is written for the app. Where the browser can't translate a
 quotation not in English in the page, it opens it alone on a page in its language

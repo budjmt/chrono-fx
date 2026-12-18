@@ -687,8 +687,8 @@ export interface Details {
 	 */
 	endings?: Record<CurrencyId, CurrencyNote>;
 	/**
-	 * Passages quoted from sources, for a currency whose Wikipedia article is missing or about
-	 * something else (scripts/data/sources/histories.ts). Shown before the article.
+	 * Passages quoted from sources, for a currency whose Wikipedia article is missing, about
+	 * something else or short on it (scripts/data/sources/histories.ts). Shown before the article.
 	 */
 	histories?: Record<CurrencyId, CurrencyHistory>;
 }

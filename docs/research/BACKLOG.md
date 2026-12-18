@@ -156,7 +156,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | open       |             | R-109                                        |
 | [R-116](#r-116) | Currency events before 1914                                                      | P2  | claimed    | Claude Code | R-100                                        |
 | [R-117](#r-117) | Events for currencies in use that have none, and events since 2000               | P2  | claimed    | Claude Code | R-100                                        |
-| [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | claimed    | Claude Code |                                              |
+| [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | done       | Claude Code |                                              |
 | [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | claimed    | Claude Code | R-024                                        |
 | [R-120](#r-120) | Currencies still missing: Europe                                                 | P3  | claimed    | Claude Code | R-024                                        |
 | [R-121](#r-121) | A second picture for currencies that have only one                               | P3  | claimed    | Claude Code | R-086                                        |
@@ -4797,6 +4797,10 @@ P2 · Suited to: Claude Code · Origin: the content survey of 2026-12-18 · Clai
 On 2026-12-18, 52 currencies had under 400 characters of history and no quotation of their own: ALK, ARA, AWG, BOP, BRC, BRE, BRL, CLE, ECS,
 FJD, IEP, ISJ, JMD, MKN, MZM, NAD, NIC, PEI, PES, ROL, SIT, SLE, SLL, SRG, TMM, UAH, UGS, UYP, UYU, X-ATC, X-ATK, X-AUP, X-BSP, X-EAS,
 X-GHN, X-GRC, X-GRR, X-ICP, X-INF, X-JMP, X-KRY, X-NHF, X-NIR, X-NZP, X-PLM, X-ROE, X-ROU, X-TWL, X-VIR, X-XWP, YDD and ZMK.
+
+**Done 2026-12-18 by Claude Code** (commit `R-118: …`; [report](investigations/R-118-fuller-histories/REPORT.md)): each of the 52 has passages of
+its own in `scripts/data/sources/histories.ts`, from Wikipedia, central banks, governments and the IMF. Their text goes from 15,186 characters to
+59,693; the shortest is 715. The Aruban florin is thin: its central bank's site has a bot check.
 
 - **Question:** what does a reader need to know about each: why it was made, what it replaced, what happened to its value, how it ended?
 - **Scope:** the text in `static/data/core/details.json` (its builder and sources, not the built file). Use the article section about that very
