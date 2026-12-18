@@ -10145,6 +10145,78 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'the present income of the Society is Sa. Rs. 400 per mensem'
 		)
 	},
+	'X-USC': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Maryland Gazette (Annapolis), 1 February 1781, a reward',
+			'https://archive.org/details/mg02011781/page/n3',
+			'500 Continental Dollars Reward'
+		)
+	},
+	'X-USN': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Journals of Congress, 1 August 1781 (vol. 7, p. 160)',
+			'https://archive.org/details/bim_eighteenth-century_journals-of-congress-an_continental-congress_1781_7/page/n159',
+			'the sum of three thousand dollars new emission'
+		)
+	},
+	'X-XTF': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Boccaccio, La caccia di Diana (Florence, Magheri, 1832), back cover, the price',
+			'https://archive.org/details/bub_gb_WTwjeYryPxoC/page/n61',
+			'Fiorini Toscani ... 2. 40'
+		)
+	},
+	'X-IRQ': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Iran’s law on the municipal tax on vehicles, 5 Rabi I 1328 (March 1910), art. 1',
+			'https://mashruteh.org/wiki/index.php?title=%D9%82%D8%A7%D9%86%D9%88%D9%86_%D9%85%D8%A7%D9%84%DB%8C%D8%A7%D8%AA_%D8%A8%D9%84%D8%AF%DB%8C_%D9%86%D9%88%D8%A7%D9%82%D9%84',
+			'درشکه مطلقاً دوازده قران'
+		)
+	},
+	'X-OMS': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Omani Nationality Law no. 1/72, published 27 April 1972',
+			'https://qanoon.om/p/1972/legacy1972001/',
+			'بغرامة لا تزيد عن خمسمائة ريال سعيدي'
+		)
+	},
+	'X-GUR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Kuwait’s decree no. 34 of 1960 on health checks for returning pilgrims',
+			'https://mesferlaw.com/%D9%85%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%85%D9%8A%D8%B1%D9%8A-%D8%B1%D9%82%D9%85-34-%D9%84%D8%B3%D9%86%D8%A9-1960-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7/',
+			'وبغرامة لا تتجاوز ثلاثمائة روبية'
+		)
+	},
+	'X-TNR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Tunisia’s constitution of 1861, the ruler’s allowance',
+			'https://gnazinews.blogspot.com/2019/10/1861_6.html',
+			'وهو مليون ومائتا ألف ريال في السنة الواحدة'
+		)
+	},
+	'X-AFR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Sirāj al-akhbār (Kabul), no. 1, 15 Shawwal 1329 (October 1911), p. 1, the yearly price; image 9',
+			'https://hdl.handle.net/2333.1/rn8pk0wv',
+			'در دارالسلطنه کابل ۸ روپیه کابلی'
+		)
+	},
 	'X-MUD': {
 		position: 'before',
 		space: true,
@@ -12023,6 +12095,137 @@ export const CITED_SYMBOLS: Record<
 			'Kurier Wileński (Vilnius), 17 December 1992, p. 1, the Bank of Lithuania’s rate for the Russian rouble',
 			'https://pbc.uw.edu.pl/id/eprint/16053/',
 			'a za 1 rubel rosyjski — 0,75 tal.'
+		)
+	},
+	'X-SUC': {
+		symbol: 'руб.',
+		cite: read(
+			'Московские городские железные дороги, the city trams’ guide (Moscow, 1923), p. 7, fine set on 9 June 1923',
+			'https://archive.org/details/moskovskiegorodskiezheleznyedorogisprav48/page/n12',
+			'50 руб. дензнаками 1923 года'
+		)
+	},
+	'X-SUD': {
+		symbol: 'черв.',
+		cite: read(
+			'Katsenelenbaum, Денежное обращение России 1914–1924 (Moscow, 1924), p. 178, deposits at Prombank',
+			'https://archive.org/details/katsenelenbaumzsdenezhnoeobrascheniero54/page/n183',
+			'текущие счета в червонцах 2.119 тыс. черв.'
+		)
+	},
+	'X-USC': {
+		symbol: 'dollars',
+		cite: read(
+			'Maryland Gazette (Annapolis), 1 February 1781, a reward',
+			'https://archive.org/details/mg02011781/page/n3',
+			'500 Continental Dollars Reward'
+		)
+	},
+	'X-USN': {
+		symbol: 'dollars',
+		cite: read(
+			'Journals of Congress, 1 August 1781 (vol. 7, p. 160)',
+			'https://archive.org/details/bim_eighteenth-century_journals-of-congress-an_continental-congress_1781_7/page/n159',
+			'the sum of three thousand dollars new emission'
+		)
+	},
+	'X-XTF': {
+		symbol: 'Fiorini',
+		cite: read(
+			'Boccaccio, La caccia di Diana (Florence, Magheri, 1832), back cover, the price',
+			'https://archive.org/details/bub_gb_WTwjeYryPxoC/page/n61',
+			'Fiorini Toscani ... 2. 40'
+		)
+	},
+	'X-ECP': {
+		symbol: '$',
+		cite: read(
+			'Mera, Catecismo de geografía de la república del Ecuador (Quito, Imprenta Nacional, 1875), p. 64, the towns’ revenues',
+			'https://archive.org/details/catecismodegeog00meragoog/page/n74',
+			'Imbabura, $ 14,445'
+		)
+	},
+	'X-IRQ': {
+		symbol: 'قران',
+		cite: read(
+			'Iran’s law on the municipal tax on vehicles, 5 Rabi I 1328 (March 1910), art. 1',
+			'https://mashruteh.org/wiki/index.php?title=%D9%82%D8%A7%D9%86%D9%88%D9%86_%D9%85%D8%A7%D9%84%DB%8C%D8%A7%D8%AA_%D8%A8%D9%84%D8%AF%DB%8C_%D9%86%D9%88%D8%A7%D9%82%D9%84',
+			'درشکه مطلقاً دوازده قران'
+		)
+	},
+	'X-OMS': {
+		symbol: 'ريال',
+		cite: read(
+			'Omani Nationality Law no. 1/72, published 27 April 1972',
+			'https://qanoon.om/p/1972/legacy1972001/',
+			'بغرامة لا تزيد عن خمسمائة ريال سعيدي'
+		)
+	},
+	'X-GUR': {
+		symbol: 'روبية',
+		cite: read(
+			'Kuwait’s decree no. 34 of 1960 on health checks for returning pilgrims',
+			'https://mesferlaw.com/%D9%85%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%85%D9%8A%D8%B1%D9%8A-%D8%B1%D9%82%D9%85-34-%D9%84%D8%B3%D9%86%D8%A9-1960-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7/',
+			'وبغرامة لا تتجاوز ثلاثمائة روبية'
+		),
+		note: 'Kuwait used the Gulf rupee until its own dinar of 1961.'
+	},
+	'X-TNR': {
+		symbol: 'ريال',
+		cite: read(
+			'Tunisia’s constitution of 1861, the ruler’s allowance',
+			'https://gnazinews.blogspot.com/2019/10/1861_6.html',
+			'وهو مليون ومائتا ألف ريال في السنة الواحدة'
+		)
+	},
+	'X-AFR': {
+		symbol: 'روپیه',
+		cite: read(
+			'Sirāj al-akhbār (Kabul), no. 1, 15 Shawwal 1329 (October 1911), p. 1, the yearly price; image 9',
+			'https://hdl.handle.net/2333.1/rn8pk0wv',
+			'در دارالسلطنه کابل ۸ روپیه کابلی'
+		)
+	},
+	'X-GNR': {
+		symbol: 'francs',
+		cite: read(
+			'Guinea’s Plan Septennal 1964–1970 (Ministry of Planning, Conakry, 1965), p. 3',
+			'https://archive.org/details/micro_IA40244301_0098/page/n6',
+			'une réserve de 159.775.000 francs'
+		)
+	},
+	BAD: {
+		symbol: 'BHD',
+		cite: read(
+			'Službeni list RBiH (Sarajevo), no. 16, 31 July 1993, p. 394, farm prices',
+			'https://fmeri.gov.ba/media/2539/pravilnik-o-sadrzini-programa-elaborata-projekata.pdf',
+			'173.000 BHD za kg'
+		),
+		note: 'For “bosanskohercegovački dinar”. The same letters are now the ISO code of Bahrain’s dinar.'
+	},
+	BAN: {
+		symbol: 'BHD',
+		cite: read(
+			'Službene novine Tuzlansko-podrinjskog kantona (Tuzla), no. 4, 30 December 1995, p. 54',
+			'https://vladatk.kim.ba/Vlada/Dokumenti/sl_novine/1995/sl_novine_4-1995.pdf',
+			'Ukupan prihod 886.775.000.- BHD'
+		),
+		note: 'For “bosanskohercegovački dinar”. The same letters are now the ISO code of Bahrain’s dinar.'
+	},
+	HRD: {
+		symbol: 'dinara',
+		cite: read(
+			'Narodne novine (Zagreb) 14/1992, gas prices',
+			'https://narodne-novine.nn.hr/clanci/sluzbeni/1992_03_14_314.html',
+			'12,73 hrvatskih dinara/m3'
+		)
+	},
+	'X-RSO': {
+		symbol: 'дин.',
+		cite: read(
+			'Ново време (Belgrade), 16 January 1943, the budget of Niš, reprinted in Ниш у листу „Ново време“ 1941–1944 (Niš archive), p. 282',
+			'https://www.arhivnis.rs/Izdavacka%20delatnost/Monografske%20publikacije/Novo%20Vreme/Nis%20u%20listu%20Novo%20vreme%201941-1944.pdf',
+			'Буџетски расходи износе 60.014,902 дин.'
 		)
 	},
 	'X-MUD': {

@@ -3254,6 +3254,25 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     `nowe.pbc.uw.edu.pl`, doesn't answer. A Lithuanian-language source would be better still.
   - X-USC: the Library of Congress shows a bot check, and the Internet Archive had nothing usable.
 
+  A thirteenth pass, 2026-12-18 (16 signs; each citation is in `CITED_SYMBOLS`): X-SUC `руб.`, X-SUD `черв.`, X-ECP
+  `$`, BAD and BAN `BHD` and X-RSO `дин.`; and words, where a word is what was found: X-USC and X-USN `dollars`,
+  X-XTF `Fiorini`, X-GNR `francs`, HRD `dinara`, X-IRQ `قران`, X-OMS and X-TNR `ريال`, X-GUR `روبية`, X-AFR
+  `روپیه`. X-IRQ, X-OMS,
+  X-GUR, X-TNR and HRD are from laws as printed on law sites, and X-RSO from a reprint, not from page images. What found
+  most of them was the Internet Archive's full-text search, which can be asked without a browser
+  (`archive.org/services/search/beta/page_production/`, `service_backend=fts`). Notes:
+  - X-QDR: Qatar's law portal (almeezan.qa) has laws of 1967–71 in `ريال`, but its firewall blocked the automated
+    browser, so it was left alone. A person can open it.
+  - TMM: a Moscow news site quotes a presidential decree of 2001, "950 тысяч манатов"; a Turkmen source is wanted.
+  - TJR: the wage decree of 1996 and the tax code both have "рублов", which is not standard Russian. A cleaner source
+    is wanted; the state budget law for 1999 (no. 673, 13 November 1998) is at ncz.tj.
+  - X-LVU: an article in _Latvijas Vēstnesis_ gives a tax of January 1920 as "7 rbļ. 20 kap."; the law's own printing
+    in _Valdības Vēstnesis_ is wanted.
+  - X-AFR: the Kabul paper _Siraj al-Akhbar_ of 1911–18 is at New York University (`adl0616`); image 9 has the price.
+  - X-MAR: "200 p. h." again, in books printed in Madrid (1916) and Paris (1914). The French gazette of the
+    Protectorate, printed in Morocco, would settle it; its copies online need a login or refuse automated requests.
+  - X-UAO: _Волинь_ (Rivne) cost 1 karbovanets in 1942, says Kyiv's Institute of Journalism; no scan was found.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
