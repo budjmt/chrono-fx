@@ -524,7 +524,9 @@ test.describe('accessibility audit (M3 exit, N2)', () => {
 			async (page) => {
 				await ready(page, '/?from=X-DEP&fromYear=1923-11-15&to=USD&amount=1000');
 				await page.getByRole('button', { name: 'Browse currencies' }).click();
+				// In the dialog: the main screen has such a button too, behind it.
 				await page
+					.getByRole('dialog', { name: 'Browse currencies' })
 					.getByRole('button', { name: /^Details of / })
 					.first()
 					.click();
