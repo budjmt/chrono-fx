@@ -10024,6 +10024,51 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'figures of 120 to 125 Tls. per Coyan for White No. 1'
 		)
 	},
+	'X-EAF': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Practical coffee planting (Nairobi, Caxton (B.E.A.) Printing and Publishing, 1922), costs of a large estate, first year',
+			'https://archive.org/details/practicalcoffeep00spro/page/n23',
+			'Purchase of 30,000 coffee plants at Fls. 25/- per 1,000'
+		)
+	},
+	'X-FRM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Mémoire sur le traité concernant les mandats (Paris, Ant. Bailleul, 6 nivôse an 5, 26 December 1796), p. 24',
+			'https://archive.org/details/memoiresurletrai00dijo_0/page/n25',
+			'rendre un mandat de 100 liv., ou rendre 20 sols en argent'
+		)
+	},
+	'X-KHL': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Cambodia’s Plan d’équipement biennal, 1956–1957, p. 79, costs of studies for tourism',
+			'https://archive.org/details/micro_IA40244302_0131/page/n64',
+			'300.000 riels dont'
+		)
+	},
+	'X-ESY': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Diario de Mallorca (Palma), 7 April 1809, p. 392, gifts to the hospitals',
+			'https://archive.org/details/DiarioDeMallorca_18090407/page/n3',
+			'Dinero ........ 129 lib. 6 s. 8 d.'
+		)
+	},
+	'X-INM': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Journal of the Asiatic Society of Bengal, vol. 2 (Calcutta, 1833), p. 323, the Society’s income',
+			'https://archive.org/details/journalofasiatic218asia/page/n82',
+			'the present income of the Society is Sa. Rs. 400 per mensem'
+		)
+	},
 	'X-MUD': {
 		position: 'before',
 		space: true,
@@ -11854,6 +11899,47 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/b24862010/page/n137',
 			'figures of 120 to 125 Tls. per Coyan for White No. 1'
 		)
+	},
+	'X-EAF': {
+		symbol: 'Fls.',
+		cite: read(
+			'Practical coffee planting (Nairobi, Caxton (B.E.A.) Printing and Publishing, 1922), costs of a large estate, first year',
+			'https://archive.org/details/practicalcoffeep00spro/page/n23',
+			'Purchase of 30,000 coffee plants at Fls. 25/- per 1,000'
+		)
+	},
+	'X-FRM': {
+		symbol: 'liv.',
+		cite: read(
+			'Mémoire sur le traité concernant les mandats (Paris, Ant. Bailleul, 6 nivôse an 5, 26 December 1796), p. 24',
+			'https://archive.org/details/memoiresurletrai00dijo_0/page/n25',
+			'rendre un mandat de 100 liv., ou rendre 20 sols en argent'
+		)
+	},
+	'X-KHL': {
+		symbol: 'riels',
+		cite: read(
+			'Cambodia’s Plan d’équipement biennal, 1956–1957, p. 79, costs of studies for tourism',
+			'https://archive.org/details/micro_IA40244302_0131/page/n64',
+			'300.000 riels dont'
+		)
+	},
+	'X-ESY': {
+		symbol: 'lib.',
+		cite: read(
+			'Diario de Mallorca (Palma), 7 April 1809, p. 392, gifts to the hospitals',
+			'https://archive.org/details/DiarioDeMallorca_18090407/page/n3',
+			'Dinero ........ 129 lib. 6 s. 8 d.'
+		)
+	},
+	'X-INM': {
+		symbol: 'Rs.',
+		cite: read(
+			'Journal of the Asiatic Society of Bengal, vol. 2 (Calcutta, 1833), p. 323, the Society’s income',
+			'https://archive.org/details/journalofasiatic218asia/page/n82',
+			'the present income of the Society is Sa. Rs. 400 per mensem'
+		),
+		note: '“Sa.” is sicca: the rupee the Company struck in Bengal in the Mughal emperor’s name.'
 	},
 	'X-MUD': {
 		symbol: '$',

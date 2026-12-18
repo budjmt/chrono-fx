@@ -532,7 +532,12 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-PTI': 'reis',
 			'X-PGM': 'Mark',
 			'X-ROW': 'lei',
-			'X-THS': 'Tls.'
+			'X-THS': 'Tls.',
+			'X-EAF': 'Fls.',
+			'X-FRM': 'liv.',
+			'X-KHL': 'riels',
+			'X-ESY': 'lib.',
+			'X-INM': 'Rs.'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -617,7 +622,9 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('X-JPM')?.notation).toMatchObject({ position: 'after' });
 		expect(index.get('X-ESM')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('X-MUD')?.notation).toMatchObject({ position: 'before', space: true });
-		for (const id of ['X-MQF', 'X-PTI', 'X-PGM', 'X-ROW', 'X-THS'])
+		for (const id of ['X-EAF', 'X-INM'])
+			expect(index.get(id)?.notation).toMatchObject({ position: 'before', space: true });
+		for (const id of ['X-MQF', 'X-PTI', 'X-PGM', 'X-ROW', 'X-THS', 'X-FRM', 'X-KHL', 'X-ESY'])
 			expect(index.get(id)?.notation).toMatchObject({ position: 'after', space: true });
 		for (const id of ['KRH', 'X-VNL'])
 			expect(index.get(id)?.notation).toMatchObject({ position: 'after', space: false });

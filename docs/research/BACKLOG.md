@@ -3228,6 +3228,24 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     `api.digitale-sammlungen.de/iiif/services/search/v1/<bsb number>?q=`.
   - X-ECP: the `$` in Guayaquil's _La Nación_ of 1884 is for Peruvian and Chilean sums.
 
+  A twelfth pass, 2026-12-18: X-EAF `Fls.`, from a coffee planters' handbook printed in Nairobi in 1922; X-FRM `liv.`,
+  from a Paris memoir of December 1796; X-KHL `riels`, a word, from Cambodia's plan for 1956–57; X-ESY `lib.`, from
+  Palma's daily paper of 1809; X-INM `Rs.`, from Calcutta's "Sa. Rs." (sicca rupees) of 1833. Leads:
+  - X-KHL: the Buddhist Institute's _Kambuja Suriya_ (Phnom Penh, January 1958, on Wikisource) prints its yearly price
+    as "230 r 00" in French. The Khmer page has a mark in the same place, perhaps `៛`, but the scan is too coarse to
+    tell. A sharper copy would settle it.
+  - X-INM: Persian or Indian writing of the Mughals' own time would be better than the Company's English.
+  - X-DKM: the mark here ends in 1713, so "4 Mk. 8 ß." in a Copenhagen journal of 1803 is too late.
+  - X-REF: "5 francs" (_Papiers de Joseph Hubert_, Saint-Denis, 1881) is a word; an abbreviation is wanted.
+  - X-SOR: "rupie 300,000" in the Ministry of Colonies' _Bollettino_ of 1921 is a word, printed in Rome.
+  - X-ERT: "65 901 T. M. T." in the governor's report (Rome, 1913, `relazionesullaco03erit`) is for Maria Theresa
+    thalers, not the colony's tallero.
+  - X-GUR: Bahrain's reports with "Rs." are of 1937–44, before the Gulf rupee.
+  - X-BOS: "170,159 pesos 6 rs." in a presidential manifesto of 1858 is again the peso.
+  - LTT: _Kurier Wileński_ (Vilnius, 17 December 1992) is in the University of Warsaw's library online; its file didn't
+    finish loading.
+  - X-USC: the Library of Congress shows a bot check, and the Internet Archive had nothing usable.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
