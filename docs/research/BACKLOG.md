@@ -4419,6 +4419,21 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
 - **Question:** For the links below A that convert and date from 1900 on, find the law, the central bank's account or the IMF's report of the time.
   `weak-links.csv` in R-006's folder ranks them; start with the 53 of rank 2, in packets of about 20. Also apply the rule of 2026-12-17 to links
   rated B before it, such as `ALK→ALL` (R-005).
+- **First packet (Claude Code, 2026-12-18):** 32 links read against the IMF's reports already in the cache, and against two central banks'
+  own accounts. 21 rise to A: `ZRZ→ZRN`, `RUR→TMM`, `RUR→AMD`, `X-LAL→LAK`, `AOK→AON`, `ETB→ERN`, `ZAR→NAD`, `ZAR→LSL`, `X-GHD→GHC`,
+  `X-JMP→JMD`, `X-ZMP→ZMK`, `GBP→BMD`, `X-XMB→MYR`, `X-XMB→SGD`, `X-XMB→BND`, `GQE→XAF`, `MVP→MVR`, `X-DZR→X-DZF`, `X-NIR→NIC`, `ALK→ALL`
+  and `GHC→GHS`. For the Jamaican, Zambian, Bermudian and second Ghanaian changes the ratio is derived from the two par values the Fund
+  printed. 11 stay at B with a report beside them that gives only the day. No ratio changed. `MVP→MVR` moved from December 1989, the day ISO
+  changed the code, to 1 July 1981, the day the name changed; `GQE→XAF` from 2 to 1 January 1985; `X-NIR→NIC` from 14 to 15 February 1988.
+- **Found and not applied:** the 1996 report has the lari introduced on 25 September 1995 (p. 188), where the app has 2 October. The 1970 report
+  has the Fiji dollar's par value from 14 May 1969 (p. 135), where the app has 15 January for the change itself. Latvia's rouble and
+  Belarus's were the only legal tender from 20 July 1992 and 18 May 1994, but their links keep the year alone, since both were in use before
+  and a later date would drop months of rates. The Guyana dollar began on 15 November 1965; the catalog still starts it in 1966.
+- **Tried, 2026-12-18:** Romania's Law 348/2004 (`ROL→RON`): the state's law portal didn't answer, and the National Bank's old links lead to
+  its home page. Paraguay's central bank has a page on the guaraní and Decree-Law 655 (bcp.gov.py/guarani-signo-monetario-paraguay), but
+  refuses scripts; someone would need to save it by hand.
+- **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and
+  central banks.
 - **Deliverables:** as R-006: per link, the citation with its quote, what it states (day, ratio) and the tier.
 - **Acceptance:** S1, S4, S5.
 

@@ -396,7 +396,24 @@ export const OLDER: OlderCurrency[] = [
 			'the córdoba, under the Sandinista regime\'s "Operation Berta" (Operación Berta), was replaced by the "new córdoba" (córdoba nuevo) at an exchange rate of 1,000 to 1'
 		]),
 		units: { units: [u(100, 'centavo')], quote: 'It is subdivided into 100 centavos.' },
-		successors: [{ to: 'NIC', date: '1988-02-14', ratio: 1000, article: 'Nicaraguan córdoba' }]
+		successors: [
+			{
+				to: 'NIC',
+				date: '1988-02-15',
+				ratio: 1000,
+				tier: 'A',
+				article: 'Nicaraguan córdoba',
+				official: {
+					cites: [
+						book('imf-areaer-1989', 346, [
+							'February 15. A new monetary unit called the new',
+							'equal to 1,000 old',
+							'was introduced'
+						])
+					]
+				}
+			}
+		]
 	},
 
 	// ── Northern and western Europe ───────────────────────────────────────────
@@ -1245,7 +1262,17 @@ export const OLDER: OlderCurrency[] = [
 			},
 			{
 				to: 'JOD',
-				date: '1950',
+				date: '1950-07-01',
+				official: {
+					cites: [
+						book(
+							'imf-ar-1954',
+							81,
+							'The Jordan dinar, which replaced the Palestinian pound, was first put into circulation on July 1, 1950'
+						)
+					],
+					dayOnly: true
+				},
 				ratio: 1,
 				article: 'Palestine pound',
 				note: 'Both were at par with sterling'
@@ -1738,7 +1765,23 @@ export const OLDER: OlderCurrency[] = [
 			'was the official currency used in the British protectorates of the Arabian Peninsula that are around the Persian Gulf between 1959 and 1966 (1970 Oman)'
 		),
 		successors: [
-			{ to: 'BHD', date: '1965', ratio: 10, article: 'Gulf rupee', primarySuccessor: true },
+			{
+				to: 'BHD',
+				date: '1965-10-16',
+				ratio: 10,
+				article: 'Gulf rupee',
+				primarySuccessor: true,
+				official: {
+					cites: [
+						book(
+							'imf-ar-1966',
+							123,
+							'the Bahrain dinar, introduced on October 16, 1965 by the Government of Bahrain to replace Indian rupee notes and coin'
+						)
+					],
+					dayOnly: true
+				}
+			},
 			{ to: 'X-QDR', date: '1966', ratio: 1, article: 'Gulf rupee' },
 			{ to: 'X-OMS', date: '1970-05-07', ratio: 21, article: 'Omani rial' }
 		]

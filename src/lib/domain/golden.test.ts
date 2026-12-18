@@ -603,7 +603,7 @@ describe('golden: data backlog (2026-11-30)', () => {
 	it('links the loti to the rand and the Yugoslav dinar to the Serbian dinar, at par', () => {
 		const link = (from: string, to: string) =>
 			history.lineage.find((l) => l.from === from && l.to === to);
-		expect(link('ZAR', 'LSL')).toMatchObject({ ratio: 1, date: '1980' });
+		expect(link('ZAR', 'LSL')).toMatchObject({ ratio: 1, date: '1980-01-22' });
 		// ISO 4217 Amendment 119: CSD replaces Yugoslavia's entry, same numeric code (891).
 		expect(link('YUM', 'CSD')).toMatchObject({ ratio: 1, date: '2003-02', source: 'iso4217' });
 	});
@@ -4600,12 +4600,12 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 	it('dates and rates the seven checked changeovers', () => {
 		for (const [from, to, date, tier] of [
 			['AON', 'AOR', '1995-07-01', 'A'],
-			['ALK', 'ALL', '1965-08-16', 'B'],
+			['ALK', 'ALL', '1965-08-16', 'A'],
 			['X-DZF', 'DZD', '1964-04-10', 'A'],
 			['MLF', 'XOF', '1984-06-01', 'A'],
 			['X-BSP', 'BSD', '1966-05-25', 'B'],
-			['GHC', 'GHS', '2007-07-01', 'B'],
-			['X-GHD', 'GHC', '1967-02-23', 'B']
+			['GHC', 'GHS', '2007-07-01', 'A'],
+			['X-GHD', 'GHC', '1967-02-23', 'A']
 		] as const)
 			expect(link(from, to)).toMatchObject({ date, tier });
 		expect(link('X-GHD', 'GHC').note).toMatch(/17 February 1967/);
@@ -4638,18 +4638,52 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 		expect(link('X-HUP', 'HUF').seeAlso?.length).toBe(1);
 	});
 
+	it('takes changeovers from the IMF’s reports of the time (R-113, 2026-12-18)', () => {
+		for (const [from, to, date, ratio, tier] of [
+			['RUR', 'TMM', '1993-11-01', 500, 'A'],
+			['RUR', 'AMD', '1993-11-22', 200, 'A'],
+			['X-LAL', 'LAK', '1979-12-10', 100, 'A'],
+			['AOK', 'AON', '1990-09-25', 1, 'A'],
+			['ETB', 'ERN', '1997-11-08', 1, 'A'],
+			['ZAR', 'NAD', '1993-09-15', 1, 'A'],
+			['ZAR', 'LSL', '1980-01-22', 1, 'A'],
+			['X-GHD', 'GHC', '1967-02-23', 1.2, 'A'],
+			['X-JMP', 'JMD', '1969-09-08', 0.5, 'A'],
+			['X-ZMP', 'ZMK', '1968-01-16', 0.5, 'A'],
+			['GBP', 'BMD', '1970-02-06', 100 / 240, 'A'],
+			['X-XMB', 'MYR', '1967-06-12', 1, 'A'],
+			['X-XMB', 'SGD', '1967-06-12', 1, 'A'],
+			['X-XMB', 'BND', '1967-06-12', 1, 'A'],
+			['MVP', 'MVR', '1981-07-01', 1, 'A'],
+			['X-DZR', 'X-DZF', '1960-01-01', 100, 'A'],
+			['X-NIR', 'NIC', '1988-02-15', 1000, 'A'],
+			['X-XWD', 'XCD', '1965-10-06', 1, 'B'],
+			['XCD', 'GYD', '1965-11-15', 1, 'B'],
+			['X-EAS', 'YDD', '1965-04-01', 20, 'B'],
+			['X-GUR', 'BHD', '1965-10-16', 10, 'B'],
+			['X-PAP', 'JOD', '1950-07-01', 1, 'B'],
+			['RUR', 'LVR', '1992', 1, 'B'],
+			['RUR', 'BYB', '1994', 10, 'B']
+		] as const) {
+			expect(link(from, to)).toMatchObject({ date, ratio, tier });
+			// Where the report gives only the day, it stands beside the source of the ratio.
+			const imf = [link(from, to).source, ...(link(from, to).seeAlso ?? []).map((r) => r.title)];
+			expect(imf.join(' ')).toMatch(/imf-a|International Monetary Fund/);
+		}
+	});
+
 	it('settles the remaining links: the cruzado from its decree, the others as their sources date them', () => {
 		for (const [from, to, date, tier] of [
 			['BRB', 'BRC', '1986-02-28', 'A'],
-			['ZRZ', 'ZRN', '1993-10-22', 'B'],
-			['GQE', 'XAF', '1985-01-02', 'B'],
+			['ZRZ', 'ZRN', '1993-10-22', 'A'],
+			['GQE', 'XAF', '1985-01-01', 'A'],
 			['X-SRP', 'X-RNP', '1956', 'B'],
 			['MTP', 'MTL', '1972', 'B']
 		] as const)
 			expect(link(from, to)).toMatchObject({ date, tier });
 		expect(link('BRB', 'BRC').source).toBe('lineage-br-dl-2283-1986');
 		expect(link('ZRZ', 'ZRN').note).toMatch(/Amendment 67/);
-		expect(link('GQE', 'XAF').citation).toMatch(/Equatorial Guinean peseta/);
+		expect(link('GQE', 'XAF').source).toBe('lineage-imf-areaer-1986');
 		near(amount(run(1000, 'BRB', 1986, 'BRC', 1986)), 1, 1e-9);
 	});
 });
@@ -5026,7 +5060,7 @@ describe('golden: the rouble’s successors and Poland’s official złoty (R-02
 			['UZS', 1000],
 			['TJR', 100]
 		] as const)
-			expect(link('RUR', to), to).toMatchObject({ ratio, tier: 'B' });
+			expect(link('RUR', to), to).toMatchObject({ ratio, tier: to === 'TMM' ? 'A' : 'B' });
 	});
 	it('ends the imperial rouble in the markka and the Soviet rouble of 1924', () => {
 		expect(link('X-RUE', 'X-FIR')).toMatchObject({

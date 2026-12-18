@@ -363,15 +363,15 @@ test.describe('time dimension (M2)', () => {
 		// Every Wikipedia article counts, once, however many changes cite it.
 		const count = page.locator('.sources .count');
 		await expect(count).toContainText(/^\s*\d{3} unique sources, \d{3} citations/);
-		await search.fill('Ghanaian cedi wikipedia');
+		await search.fill('Costa Rican peso wikipedia');
 		await expect(count).toContainText('1 unique source, ');
-		await search.fill('Ghanaian cedi');
+		await search.fill('Costa Rican peso');
 		// Wikipedia citations sit under one Wikipedia heading, each with its own link.
 		const wiki = page.locator('#source-lineage-source-wikipedia');
 		await expect(wiki.locator('.cite')).toContainText('Wikipedia');
-		await expect(wiki.locator('.usage a', { hasText: 'Ghanaian cedi' })).toHaveAttribute(
+		await expect(wiki.locator('.usage a', { hasText: 'Costa Rican peso' })).toHaveAttribute(
 			'href',
-			/wikipedia\.org\/wiki\/Ghanaian_cedi/
+			/wikipedia\.org\/wiki\/Costa_Rican_peso/
 		);
 		await expect(wiki.locator('.usages > li')).toHaveCount(1);
 		await search.fill('price index founding');
