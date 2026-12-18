@@ -447,7 +447,7 @@ or NumisBids and were left out. The Croatian kuna of 1941–1945 has 5,000 kuna 
 BY-NC-ND 4.0); that collection's records of the 1,000 dinara of 1942 and the 100 dinara of 1943 show
 each other's photographs, so they were left out. The East African florin now has Museums Victoria's specimen florin of 1920 (CC BY 4.0), and the
 Saidi rial a ½ rial Saidi note of 1970 (Flickr, Vintage Printery, CC BY-NC-SA 2.0), both found
-through Openverse. Still none for the Moroccan rial, the somalo (Flickr's 1950 centesimi are a
+through Openverse. Still none for the somalo (Flickr's 1950 centesimi are a
 jeweller's pendants), the Gambian pound, or the dobra of 2018: the Banco Central de São Tomé e
 Príncipe's "current family" page shows the old dobra's notes and coins, and the Smithsonian's
 open-access records and the Internet Archive have nothing for them.
@@ -455,6 +455,33 @@ The Japanese occupation dollar of Malaya and peso of the Philippines have the Na
 Collection's notes of 1942, 1944 and 1945 (the icons the 1 dollar and 1 peso of 1942, their fronts).
 The Saint-Domingue livre has the BnF's 4 escalins
 and 1 escalin of Le Cap (1781) and Toussaint Louverture's 1 escalin of 1802.
+
+The Moroccan rial has Hassan I's dirham of 1299 AH and half dirham of 1310 AH, both struck in Paris
+(KENOM, CC BY-NC 4.0); no photograph of the rial itself with an open licence was found. Other
+currencies added in December 2026:
+
+- **KENOM**: the Gold Coast half ackey of 1818 (Landesmuseum Hannover, CC BY-NC 4.0; its ackey of 1796
+  is earlier than the entry), the Danish West Indian 24 skilling of 1766, 2 skilling of 1816 and 20
+  skilling of 1840 (Universitätsbibliothek Leipzig, CC0), the French Indian 1 roupie of 1919 and 5
+  roupies of about 1937 (CC BY-NC-ND 4.0), and a pagoda with Vishnu (Göttingen, CC BY-NC 4.0), a type
+  the record says the Dutch struck first and the British copied at Madras. Search it by a single
+  place name in German, as `https://www.kenom.de/search/-/Marokko/1/`. Its record of the 3 gulden of
+  Demerara of 1809 has no photograph.
+- **American Numismatic Society** (public domain mark): Demerary and Essequibo's 3 guilder of 1816 and
+  1 guilder of 1809.
+- **Commons**: the 20 Neu-Guinea mark of 1895, the Burma notes of 1942–1944 (both National Numismatic
+  Collection), Ceylon's stivers of 1803 and 1815, the Philippine gold 4 pesos of 1865 and peso of 1862,
+  the Canadian Bank of Commerce's 5 dollars of Port of Spain of 1939, Prinsep's engraving of a Madras
+  double pagoda (1834), the Omsk government's 25 rouble bond of 1919 (Belarusian museums), and
+  Massachusetts's 2 dollars of 1780 (Harvard), a new emission bill: its back carries the United States'
+  guarantee under the resolution of 18 March 1780.
+- **Left out**: the Madras star pagoda and Danish West Indian daler of Classical Numismatic Group, the
+  French Indian notes copied from Banknote.ws, and a Spanish coin with a French Indian cock that
+  Commons files under fake countermarks.
+- **Not found**: the Cape rix-dollar.
+
+The French Indian rupee and the Danish West Indian rigsdaler no longer show the flags of British India
+and the U.S. Virgin Islands (`NO_FLAG`): their icons are their own note and coin.
 
 The Muscovite ruble's icon is now a wire kopeck of Mikhail Fyodorovich (1613–1645; Portable
 Antiquities Scheme, CC BY-SA 2.0), whose legend reads clearly, in place of a worn denga of Ivan IV.

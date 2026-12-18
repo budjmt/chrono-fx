@@ -2803,6 +2803,30 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'ANS 1996.31.1. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
 	},
+	'Demerary and Essequibo 3 guilder, 1816, reverse (ANS 1969.111.58)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.111.58.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.111.58',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.111.58. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Demerary and Essequibo 3 guilder, 1816, obverse (ANS 1969.111.58)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.111.58.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.111.58',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.111.58. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Essequibo and Demerary 1 guilder, 1809, reverse (ANS 1969.111.56)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.111.56.rev.noscale.jpg',
+		page: 'https://numismatics.org/collection/1969.111.56',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1969.111.56. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	'Tortola cut half dollar, 1801 (ANS 1969.222.3382)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1969/1969.222.3382.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1969.222.3382',
@@ -2917,6 +2941,105 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		license: 'CC0',
 		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
 		author: 'Pooya Sedighi, Universitätsbibliothek Leipzig',
+		via: 'KENOM'
+	},
+	'Dirham of Hassan I of Morocco, 1299 AH (KENOM 179465)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-104627_kenom_179465/files/images/record_DE-MUS-104627_kenom_179465_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-104627_kenom_179465/1/-/',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Wolfgang Pechstedt, Deutsche Morgenländische Gesellschaft',
+		via: 'KENOM'
+	},
+	'Half dirham of Hassan I of Morocco, 1310 AH (KENOM 179477)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-104627_kenom_179477/files/images/record_DE-MUS-104627_kenom_179477_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-104627_kenom_179477/1/-/',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Wolfgang Pechstedt, Deutsche Morgenländische Gesellschaft',
+		via: 'KENOM'
+	},
+	'Half ackey of the Gold Coast, 1818, obverse (KENOM 11725)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-163517_kenom_11725/files/images/record_DE-MUS-163517_kenom_11725_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-163517_kenom_11725/1/-/',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Landesmuseum Hannover',
+		via: 'KENOM'
+	},
+	'Half ackey of the Gold Coast, 1818, reverse (KENOM 11725)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-163517_kenom_11725/files/images/record_DE-MUS-163517_kenom_11725_rs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-163517_kenom_11725/1/-/',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Landesmuseum Hannover',
+		via: 'KENOM'
+	},
+	'Danish West Indies 24 skilling, 1766, reverse (KENOM 421990)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-15_kenom_421990/files/images/record_DE-15_kenom_421990_rs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-15_kenom_421990/1/-/',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Universitätsbibliothek Leipzig',
+		via: 'KENOM'
+	},
+	'Danish West Indies 24 skilling, 1766, obverse (KENOM 421990)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-15_kenom_421990/files/images/record_DE-15_kenom_421990_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-15_kenom_421990/1/-/',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Universitätsbibliothek Leipzig',
+		via: 'KENOM'
+	},
+	'Danish West Indies 2 skilling, 1816 (KENOM 422046)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-15_kenom_422046/files/images/record_DE-15_kenom_422046_rs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-15_kenom_422046/1/-/',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Universitätsbibliothek Leipzig',
+		via: 'KENOM'
+	},
+	'Danish West Indies 20 skilling, 1840 (KENOM 422049)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-15_kenom_422049/files/images/record_DE-15_kenom_422049_rs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-15_kenom_422049/1/-/',
+		license: 'CC0',
+		licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+		author: 'Universitätsbibliothek Leipzig',
+		via: 'KENOM'
+	},
+	'Banque de l’Indochine 1 roupie, Pondicherry, 1919 (KENOM 381234)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_381234/files/images/record_DE-MUS-106425_kenom_381234_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_381234/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	'Banque de l’Indochine 5 roupies, Pondicherry, about 1937 (KENOM 381235)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-106425_kenom_381235/files/images/record_DE-MUS-106425_kenom_381235_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-106425_kenom_381235/1/-/',
+		license: 'CC BY-NC-ND 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+		author: 'Katharina Depner, HVB Stiftung Geldscheinsammlung',
+		via: 'KENOM'
+	},
+	'Pagoda with Vishnu, southern India (KENOM 184857)': {
+		image:
+			'https://www.kenom.de/api/v1/records/record_DE-MUS-062622_kenom_184857/files/images/record_DE-MUS-062622_kenom_184857_vs.jpg/full/1600,/0/default.jpg',
+		page: 'https://www.kenom.de/objekt/record_DE-MUS-062622_kenom_184857/1/-/',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'Stephan Eckardt, Archäologisches Institut Göttingen',
 		via: 'KENOM'
 	},
 	'Serbian National Bank 100 dinara, 1941 (KENOM 387684)': {
@@ -3705,6 +3828,12 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		alt: '5,000 korun note, 1943'
 	},
 	// The photograph shows the front above the back.
+	'X-MMJ': {
+		file: 'BUR-14-Burma-Japanese Occupation-One Rupee ND (1942).jpg',
+		shape: 'note',
+		crop: { x: 0, y: 0, width: 1, height: 0.48 },
+		alt: '1 rupee note for Burma, 1942'
+	},
 	'X-OMS': {
 		file: 'Half rial Saidi note, Muscat and Oman, 1970 (Flickr, Vintage Printery)',
 		shape: 'note',
@@ -4763,6 +4892,172 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Specimen florin, British East Africa, 1920, obverse (Museums Victoria 77295)',
 			shape: 'coin',
 			alt: 'Specimen 1 florin coin, 1920, obverse'
+		}
+	],
+	'X-MAR': [
+		{
+			file: 'Dirham of Hassan I of Morocco, 1299 AH (KENOM 179465)',
+			shape: 'coin',
+			alt: 'Silver dirham of Hassan I, a tenth of a rial, struck in Paris in 1299 AH (1881–1882)'
+		},
+		{
+			file: 'Half dirham of Hassan I of Morocco, 1310 AH (KENOM 179477)',
+			shape: 'coin',
+			alt: 'Silver half dirham of Hassan I, a twentieth of a rial, struck in Paris in 1310 AH (1892–1893)'
+		}
+	],
+	'X-PGM': [
+		{
+			file: 'German New Guinea 1895-A 20 Mark.jpg',
+			shape: 'coin',
+			alt: 'Gold 20 mark of the New Guinea Company, 1895'
+		}
+	],
+	'X-LKR': [
+		{
+			file: 'British Ceylon, two Stivers 1815. George III.jpg',
+			shape: 'coin',
+			alt: 'Copper 2 stivers of George III, 1815'
+		},
+		{
+			file: 'Reverse of Ceylon Government copper elephant dump coin (1803), Hannover, Germany, 2014.jpg',
+			shape: 'coin',
+			alt: 'Copper 4 stivers, a twelfth of a rix-dollar, 1803'
+		},
+		{
+			file: 'British Ceylon, one stiver 1815. George III.jpg',
+			shape: 'coin',
+			alt: 'Copper stiver of George III, 1815'
+		}
+	],
+	'X-PHF': [
+		{
+			file: '1865 Isabel 4p Philippines gold coin.jpg',
+			shape: 'coin',
+			alt: 'Gold 4 pesos of Isabella II, 1865'
+		},
+		{
+			file: '1862 Isabel 1p Philippines gold coin.jpg',
+			shape: 'coin',
+			alt: 'Gold peso of Isabella II, 1862'
+		}
+	],
+	'X-TTD': [
+		{
+			file: 'Canadian Bank of Commerce, Trinidad, 1939, $5.jpg',
+			shape: 'note',
+			alt: '5 dollars note of the Canadian Bank of Commerce, Port of Spain, 1939'
+		}
+	],
+	'X-INH': [
+		{
+			file: 'Pagoda with Vishnu, southern India (KENOM 184857)',
+			shape: 'coin',
+			alt: 'Gold pagoda with Vishnu, a type also struck by the British at Madras'
+		},
+		{
+			file: 'Double Pagoda, Madras.jpg',
+			shape: 'coin',
+			alt: 'Gold double pagoda of Madras, as engraved in 1834'
+		}
+	],
+	'X-MMJ': [
+		{
+			file: 'BUR-17b-Burma-Japanese Occupation-100 Rupees ND (1944).jpg',
+			shape: 'note',
+			alt: '100 rupees note for Burma, 1944'
+		},
+		{
+			file: 'BUR-16-Japanese occupation Burma-10 rupees (1942-44).jpg',
+			shape: 'note',
+			alt: '10 rupees note for Burma, 1942–1944'
+		},
+		{
+			file: 'BUR-14-Burma-Japanese Occupation-One Rupee ND (1942).jpg',
+			shape: 'note',
+			alt: '1 rupee note for Burma, 1942'
+		}
+	],
+	'X-USN': [
+		{
+			file: 'Recto Massachusetts 2 dollars 1780 urn-3 HBS.Baker.AC 1086035.jpeg',
+			shape: 'note',
+			alt: '2 dollars note of Massachusetts, 1780, with the hole that cancelled it'
+		},
+		{
+			file: 'Verso Massachusetts 2 dollars 1780 urn-3 HBS.Baker.AC 1086036.jpeg',
+			shape: 'note',
+			alt: 'Back of the 2 dollars note of 1780, with the guarantee of the United States'
+		}
+	],
+	'X-RUS': [
+		{
+			file: 'Siberian Government Omsk short-term treasury obligation 25 rubles (1 July 1919) - Orsha Museum Complex.jpg',
+			shape: 'note',
+			alt: '25 roubles treasury bond of the Omsk government, 1919'
+		}
+	],
+	'X-GHA': [
+		{
+			file: 'Half ackey of the Gold Coast, 1818, obverse (KENOM 11725)',
+			shape: 'coin',
+			alt: 'Silver half ackey of George III, 1818'
+		},
+		{
+			file: 'Half ackey of the Gold Coast, 1818, reverse (KENOM 11725)',
+			shape: 'coin',
+			alt: 'Back of the half ackey of 1818, with the arms of the African Company'
+		}
+	],
+	'X-VIR': [
+		{
+			file: 'Danish West Indies 24 skilling, 1766, reverse (KENOM 421990)',
+			shape: 'coin',
+			alt: 'Silver 24 skilling, with a ship, 1766'
+		},
+		{
+			file: 'Danish West Indies 24 skilling, 1766, obverse (KENOM 421990)',
+			shape: 'coin',
+			alt: 'Front of the 24 skilling of 1766, with the monogram of Christian VII'
+		},
+		{
+			file: 'Danish West Indies 2 skilling, 1816 (KENOM 422046)',
+			shape: 'coin',
+			alt: 'Silver 2 skilling, 1816'
+		},
+		{
+			file: 'Danish West Indies 20 skilling, 1840 (KENOM 422049)',
+			shape: 'coin',
+			alt: 'Silver 20 skilling, 1840'
+		}
+	],
+	'X-INF': [
+		{
+			file: 'Banque de l’Indochine 5 roupies, Pondicherry, about 1937 (KENOM 381235)',
+			shape: 'note',
+			alt: '5 roupies note of the Banque de l’Indochine, about 1937'
+		},
+		{
+			file: 'Banque de l’Indochine 1 roupie, Pondicherry, 1919 (KENOM 381234)',
+			shape: 'note',
+			alt: '1 roupie note of the Banque de l’Indochine, Pondicherry, 1919'
+		}
+	],
+	'X-GYG': [
+		{
+			file: 'Demerary and Essequibo 3 guilder, 1816, reverse (ANS 1969.111.58)',
+			shape: 'coin',
+			alt: 'Silver 3 guilder of Demerary and Essequibo, 1816'
+		},
+		{
+			file: 'Demerary and Essequibo 3 guilder, 1816, obverse (ANS 1969.111.58)',
+			shape: 'coin',
+			alt: 'Front of the 3 guilder of 1816, with George III'
+		},
+		{
+			file: 'Essequibo and Demerary 1 guilder, 1809, reverse (ANS 1969.111.56)',
+			shape: 'coin',
+			alt: 'Silver 1 guilder of Essequibo and Demerary, 1809'
 		}
 	],
 	'X-OMS': [
@@ -8464,13 +8759,16 @@ export const EXCLUDED_FLAG_FILES = new Set(['Flag of Germany (1935–1945).svg']
 
 /**
  * Currencies shown without their country's flag, though still written its way (CLDR): issued by an
- * occupation authority, not the state whose flag the code finds, and with no flag of their own
- * that can be shown. Unlike FILED_UNDER, which also drops the country's notation.
+ * occupation authority or another power's colony, not the state whose flag the code finds, and with
+ * no flag of their own that can be shown. Unlike FILED_UNDER, which also drops the country's notation.
  */
 export const NO_FLAG: Record<string, string> = {
 	// The General Government's bank of issue under German occupation; Poland's flag was the
 	// government in exile's. (The Protectorate koruna has its own era flag, FLAG_ERAS.)
-	'X-PLG': 'the General Government, 1940–1945'
+	'X-PLG': 'the General Government, 1940–1945',
+	// Colonies filed under the country they later joined, whose flag was never theirs.
+	'X-INF': 'French India, not British India',
+	'X-VIR': 'the Danish West Indies, not the United States Virgin Islands (1917)'
 };
 
 /**
