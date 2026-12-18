@@ -5315,3 +5315,25 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		for (const y of [1948, 1949]) expect(c.values[y - c.start] ?? null).toBeNull();
 	});
 });
+
+describe('golden: prices integrated on 2026-12-18 (R-109)', () => {
+	it('prices across hidden changes of base and part-year averages (R-109)', () => {
+		near(amount(run(100, 'CDF', 2008, 'CDF', 2009)), 146.1, 0.001); // was 102.8
+		near(amount(run(100, 'CDF', 2009, 'CDF', 2010)), 123.5, 0.001); // was 107.1
+		near(amount(run(100, 'ROL', 1989, 'ROL', 1990)), 105.1, 0.001); // was 227.9
+		near(amount(run(100, 'ROL', 1990, 'ROL', 1991)), 261.1, 0.001); // was 330.6
+		near(amount(run(100, 'LSL', 2008, 'LSL', 2009)), 107.3, 0.001); // was 83.1
+		near(amount(run(1000, 'DJF', 2012, 'DJF', 2013)), 1010.6, 0.001); // was 874.4
+		near(amount(run(100, 'BZD', 2004, 'BZD', 2005)), 103.7, 0.001); // was 98.9
+		near(amount(run(1000, 'IQD', 2006, 'IQD', 2007)), 1308, 0.001); // was 899
+		near(amount(run(100, 'KES', 2007, 'KES', 2008)), 115.1, 0.001); // was 126.2
+		near(amount(run(100, 'NGN', 1983, 'NGN', 1984)), (100 * 94.8) / 67.9, 0.001); // was 117.8
+		near(amount(run(100, 'GHC', 2000, 'GHC', 2001)), 132.9, 0.001); // was 141.5
+		near(amount(run(100, 'MVR', 2003, 'MVR', 2004)), 106.3, 0.001); // was 98.3
+		near(amount(run(100, 'GEL', 2002, 'GEL', 2003)), 104.8, 0.001); // was 100.8
+		near(amount(run(1000, 'RWF', 1994, 'RWF', 1995)), 1560, 0.001); // was 1410
+		near(amount(run(1000, 'ALL', 2001, 'ALL', 2002)), 1055, 0.001); // was 1078
+		const r = run(100, 'LSL', 2008, 'LSL', 2025);
+		expect(r.ok && r.tier).toBe('B');
+	});
+});

@@ -132,7 +132,7 @@ years fixed by the notices either side (no. 104 of July 1999, no. 108 of March 2
   other in the three years nearest the join (`extendWithWeo`). Years before another index starts are rated C,
   as they can be staff estimates. Armenia, Kazakhstan, Laos, Mongolia, Mozambique, Cambodia and São Tomé,
   left out because the two disagreed, were settled 2026-12-17 (R-022): five had a wrong year in the app’s own index. South Sudan and
-  Yemen stay out. **Still no prices:** Cuba, North Korea, East Germany,
+  Yemen stay out. Fourteen more wrong years were corrected 2026-12-18 (R-109); the unsettled cases are R-115. **Still no prices:** Cuba, North Korea, East Germany,
   South Yemen, Bermuda, ~~the Falklands, Saint Helena~~, Monaco. (Gibraltar's own index from 1974, done 2026-12-10,
   R-021. The Falklands 1973–88 and 1990–2002 and Saint Helena 1981–2008 from the ILO yearbooks, done 2026-12-10,
   R-021; later years need the governments' permission.)

@@ -148,13 +148,14 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-106](#r-106) | The afghani, 1955–1994: the app against the official rate                        | P1  | done       | Claude Code |                                              |
 | [R-107](#r-107) | Asian rates R-013 left: Macau 1936–49, Nepal before 1932, Cambodia 1974          | P3  | done       | Claude Code |                                              |
 | [R-108](#r-108) | Syria's prices in 2013 and 2014                                                  | P2  | done       | Claude Code |                                              |
-| [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | handed-off | Claude Code | R-022                                        |
+| [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | done       | Claude Code | R-022                                        |
 | [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | done       | Claude Code | R-109                                        |
 | [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | handed-off | Claude Code |                                              |
 | [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       |             | R-006                                        |
 | [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | open       |             | R-112                                        |
+| [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | open       |             | R-109                                        |
 
-Next free ID: **R-114**.
+Next free ID: **R-116**.
 
 ---
 
@@ -4347,7 +4348,10 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-009](#r-009) (2026-12-17); s
 P1 · Suited to: Codex or Claude Code · Origin: [R-022](#r-022) (2026-12-17); see its handoff
 
 **Handed off 2026-12-17 by Claude Code:** [handoff](investigations/R-109-part-year-prices/HANDOFF.md), with a patch. Fourteen economies have a real fault. The user
-chose Kenya's revised index, and to ship the central banks' figures for Lesotho and Nigeria with the source named. Not integrated.
+chose Kenya's revised index, and to ship the central banks' figures for Lesotho and Nigeria with the source named.
+
+**Integrated 2026-12-18 by Claude Code** (commit `R-109: …`), as handed off: 397 yearly values in 14 economies (the handoff's 392, five more as
+Romania 1942–47 had been added since and Croatia's 1986 doesn't move). The WEO loader, the build check and the unsettled cases are [R-115](#r-115).
 
 - **Question:** The World Bank's annual index seems to average only some months in Costa Rica 1973–74, Dominica 1964, Burma 2003,
   Rwanda 1995 and 1997, Saudi Arabia 1980 and Chad 1983–86. Check each. Look too for breaks of base inside the IMF's monthly data like
@@ -4407,4 +4411,16 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-112](#r-112) (2026-12-18)
   and the ILO's yearbooks of 1954–79, that could carry them towards the app's series.
 - **Start from:** the editions and pages in R-112's report. The 1953 edition has the latest revisions; Lourenço Marques' 1946 and 1947 differ
   from earlier editions, where they cover one quarter.
+- **Acceptance:** S1–S5.
+
+<a id="r-115"></a>
+
+### R-115 · Yearly prices R-109 left: unsettled cases, the WEO loader and a build check
+
+P2 · Suited to: Codex or Claude Code · Origin: [R-109](#r-109) (2026-12-18); see its handoff and the report's "Gaps"
+
+- **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
+  Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the rest, and the 82 rows of `weo-screen.csv` not yet examined.
+- **In code (Claude Code):** read the WEO's fiscal years ("FY2025/26"), which adds Bangladesh 1980–85 and Afghanistan 2002–03 and 2025 at C; and fail the
+  history build on rules a to e of the handoff, with an accepted list. Refresh the World Bank file, which has since been revised.
 - **Acceptance:** S1–S5.

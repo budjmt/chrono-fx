@@ -18,6 +18,10 @@ export interface YearbookCpi {
 	area: string;
 	source:
 		| 'escwa-sa-1989'
+		| 'imf-cpi'
+		| 'cbl-2009'
+		| 'cbn-2002'
+		| 'wb-rou-1991'
 		| 'lon-syb-1931-32'
 		| 'lon-syb-1938-39'
 		| 'lon-syb-1942-44'
@@ -522,6 +526,177 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		replaces: [2001, 2001],
 		replaced:
 			'Replaces the World Bank’s figure, which falls 9.6% and then rises 33.8% where the IMF’s series rises 8.0% and 12.2%.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. The IMF’s months fall 24% from December 2009 to January 2010. The IMF staff table in the
+		// World Bank’s March 2011 report has +46.2% and +23.5%, against +2.8% and +7.1% here before.
+		area: 'CD',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [2009, 2009],
+		chain: 'end',
+		replaced: 'The World Bank’s index changes base between December 2009 and January 2010.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. 1990 is +5.1% (this source); 1991 is +161.1% (EBRD and WEO), the National Bank’s months
+		// giving the same. The World Bank’s index has +230.6%, and Clio Infra’s 1990 (+127.9%) is wrong.
+		area: 'RO',
+		source: 'wb-rou-1991',
+		where: 'paragraph 1.67, p. 33',
+		values: { 1989: 100, 1990: 105.1, 1991: 105.1 * 2.611 },
+		replaces: [1990, 1990],
+		chain: 'end',
+		replaced: 'The World Bank’s figure for 1990 does not cover the whole year.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. 2009 is the mean of the IMF’s months, January and February divided by 1.367 so that
+		// December 2009 is 4.2% above December 2008, as the bank reports; 2008 is 2009 less its 7.3%.
+		area: 'LS',
+		source: 'cbl-2009',
+		where: 'section 3.2.3, p. 16',
+		values: { 2008: 90.0915, 2009: 96.6682, 2010: 100 },
+		replaces: [2009, 2009],
+		chain: 'end',
+		replaced: 'The World Bank’s index changes base between February and March 2009.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. The IMF’s months fall 15% in January 2013. A World Bank study of 2015 has +2.5% for 2013.
+		area: 'DJ',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [2012, 2012],
+		chain: 'end',
+		replaced: 'The World Bank’s index changes base between December 2012 and January 2013.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. The World Bank’s 2002–05 are its 2006–09 again. ECLAC has +3.7% for 2005 and +4.3% for 2006.
+		area: 'BZ',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [1998, 2005],
+		replaced:
+			'Replaces the World Bank’s figures for these years, which repeat the changes of 2002–09.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. The World Bank has −10.1% for 2007, between an old index and a new one; the WEO +30.8%.
+		area: 'IQ',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [2006, 2006],
+		chain: 'end',
+		replaced: 'The World Bank’s index starts again on new weights in 2007.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. The statistics bureau gave up the arithmetic mean of price ratios in October 2009.
+		area: 'KE',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [2006, 2008],
+		chain: 'end',
+		replaced:
+			'The World Bank keeps the old index, whose method overstated price rises; this is the revised one.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. The same changes as the IMF’s months (+39.6%, 5.5, 5.4, 10.2). 1988 is left out of the values:
+		// this table starts a new index there.
+		area: 'NG',
+		source: 'cbn-2002',
+		where: 'table C.3.1a, p. 147',
+		values: { 1983: 67.9, 1984: 94.8, 1985: 100, 1986: 105.4, 1987: 116.1 },
+		replaces: [1984, 1987],
+		replaced:
+			'Replaces the World Bank’s figures for these years, which are not the averages of their months.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. The World Bank’s years are 1.5, 3.5, 10, 150, 900, 2,000 and 14,500 times 1985.
+		area: 'HR',
+		source: 'imf-cpi',
+		where: 'mean of the twelve months (SRP_IX)',
+		values: {
+			1986: 0.00018081,
+			1987: 0.000401893,
+			1988: 0.0011905,
+			1989: 0.0154391,
+			1990: 0.107168,
+			1991: 0.240262,
+			1992: 1.753656,
+			1993: 27.965272
+		},
+		replaces: [1986, 1992],
+		replaced:
+			'Replaces the World Bank’s figures for these years, which are rounded to one or two digits.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. A World Bank programme document (2004) has +25.2, 32.9, 14.8 and 26.7% for 2000–03, as the WEO;
+		// the World Bank’s index has +40.2, 41.5, 9.4 and 29.8%.
+		area: 'GH',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [1999, 2004],
+		chain: 'end',
+		replaced:
+			'Replaces the World Bank’s figures for these years, which disagree with Ghana’s official inflation.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. The World Bank’s own country strategy (2007) has +6.4% for 2004; its index has −1.7%.
+		area: 'MV',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [2002, 2005],
+		chain: 'end',
+		replaced:
+			'Replaces the World Bank’s figures for these years, which miss the price rise of 2004.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. 2003 is +4.8% in the IMF’s months and the WEO, +0.8% in the World Bank’s years.
+		area: 'GE',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [2002, 2002],
+		chain: 'end',
+		replaced:
+			'The World Bank’s index drops by 4% between 2002 and 2003, which its months do not show.',
+		tier: () => 'B'
+	},
+	{
+		// R-109. The IMF has no months from April 1994 to March 1995.
+		area: 'RW',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [1994, 1995],
+		replaced: 'Replaces the World Bank’s figure for 1995, which covers April to December only.',
+		tier: () => 'C',
+		scope: () => 'The IMF has no monthly prices from April 1994 to March 1995.'
+	},
+	{
+		// R-109. The government’s 2004 report has +5.3% for 2002 and +2.37% for 2003; the World Bank +7.8 and +0.5%.
+		area: 'AL',
+		source: 'imf-weo',
+		where: 'consumer prices (PCPI)',
+		values: {},
+		replaces: [2002, 2002],
+		replaced: 'Replaces the World Bank’s figure for 2002, which is not the average of its months.',
 		tier: () => 'B'
 	},
 	{

@@ -129,4 +129,5 @@ Congolese francs of 2005). No year is gained or lost. Monthly figures change wit
 
 ## Review (filled in by Claude Code)
 
-<!-- Date, verdict (integrated in <commit> / returned with reasons / dropped), quotes spot-checked. -->
+2026-12-18: integrated (commit `R-109: …`), entries 1–15 as proposed. The printed pages for Romania, Lesotho and Nigeria and the means of the
+months for Croatia, Lesotho and Nigeria were checked again. Entry 16, the build check and the unsettled cases are R-115.

@@ -1750,7 +1750,24 @@ export const CONTEXT: Record<
 		tierNote:
 			'C for months in which prices rose by more than half, or where it differs from the yearly index; D where they more than doubled.',
 		context:
-			'Monthly consumer prices during high inflation, for economies the BIS doesn’t cover (Bolivia, Russia, Ukraine, Zambia…). Each year’s months are scaled to average to its yearly value.'
+			'Monthly consumer prices during high inflation, for economies the BIS doesn’t cover (Bolivia, Russia, Ukraine, Zambia…). Each year’s months are scaled to average to its yearly value. Croatia’s yearly figures for 1986–92 are the averages of these months.'
+	},
+	'cbl-2009': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'Lesotho’s inflation in 2009, as its central bank reported it. It links prices before and after the change of base in March 2009.'
+	},
+	'cbn-2002': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Nigeria’s composite consumer price index for 1983–87, from the Federal Office of Statistics (1985 = 100).'
+	},
+	'wb-rou-1991': {
+		group: 'prices',
+		tier: 'B',
+		context: 'Romania’s average consumer price rise in 1990, the year price controls began to end.'
 	},
 	'imf-weo': {
 		group: 'prices',

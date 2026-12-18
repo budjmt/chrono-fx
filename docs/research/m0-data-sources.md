@@ -2396,6 +2396,22 @@ currency-years were, and are dropped in `FX_EXCLUDE`. Replacements:
 
 Screens and the harmless cases: [R-111](investigations/R-111-part-year-fx/REPORT.md).
 
+### Prices: part-year averages and hidden changes of base (2026-12-18, R-109)
+
+The World Bank's yearly index is the IMF's yearly series, so the two are not independent. Comparing it with the IMF's months, the WEO and
+national reports found a wrong year in fourteen economies. In nine, the year is where two bases meet, so every earlier year moves too.
+
+- **From the WEO (`imf-weo`):** DR Congo 2009, Djibouti 2012, Belize 1998–2005, Iraq 2006, Kenya 2006–08 (the revised index, by the user's
+  decision: the statistics bureau gave up the old method in 2009), Ghana 1999–2004, the Maldives 2002–05, Georgia 2002, Albania 2002, and
+  Rwanda 1994–95 at C, as no prices were recorded from April 1994 to March 1995.
+- **`wb-rou-1991`:** World Bank report 9497-RO, volume 1, paragraph 1.67, p. 33: Romania's prices rose 5.1% on average in 1990. 1991 is 161.1% (EBRD).
+- **`cbl-2009`:** Central Bank of Lesotho, annual report for 2009, p. 16: 7.3% on average in 2009. The index changes base in March 2009.
+- **`cbn-2002`:** Central Bank of Nigeria, Statistical Bulletin 13, table C.3.1a, p. 147: 1983–87. No licence is stated in this or the two reports above;
+  single figures are cited with the source named, by the user's decision.
+- **Croatia 1986–92:** the means of the IMF's months, as the World Bank's years are rounded to one or two digits.
+- **Checked again on integration:** the printed pages for Romania, Lesotho and Nigeria, and the means of the months for Croatia, Lesotho and Nigeria.
+- **Unsettled:** [R-115](BACKLOG.md#r-115).
+
 ## Gaps to plan around (M2)
 
 1. **Dissolved states before ~1992:** SUR, YUM, CSK, DDM have no WB or BIS FX/CPI. Official Soviet/GDR rates are administrative and not market rates. Options: hand-curate the official rates (tier C), or treat these as unavailable with a clear message. _Proposed: curate SUR, YUM, CSK and DDM official rates as tier C; no CPI, so the inflation steps go through the successor where the user pins a later year._

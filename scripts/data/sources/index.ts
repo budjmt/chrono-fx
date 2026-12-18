@@ -191,6 +191,48 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://data.imf.org/en/datasets/IMF.STA:CPI'
 		})
 	},
+	'cbl-2009': {
+		id: 'cbl-2009',
+		name: 'Central Bank of Lesotho, Annual Report 2009, section 3.2.3, p. 16',
+		url: 'https://centralbank.org.ls/wp-content/uploads/2009_CBL_Annual_Report.pdf',
+		license: 'Central Bank of Lesotho publication; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'Central Bank of Lesotho',
+			date: '2010',
+			title: 'Annual report 2009',
+			detail: 'section 3.2.3, p. 16',
+			url: 'https://centralbank.org.ls/wp-content/uploads/2009_CBL_Annual_Report.pdf'
+		}
+	},
+	'cbn-2002': {
+		id: 'cbn-2002',
+		name: 'Central Bank of Nigeria, Statistical Bulletin, volume 13 (2002), table C.3.1a, p. 147',
+		url: 'https://www.cbn.gov.ng/OUT/PUBLICATIONS/STATBULLETIN/RD/2003/STATISTICAL%20BULLETIN%20_VOLUME%2013%2C%202002_PRICE%20STATISTICS.PDF',
+		license: 'Central Bank of Nigeria publication; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'Central Bank of Nigeria',
+			date: '2002',
+			title: 'Statistical bulletin, volume 13',
+			detail: 'table C.3.1a, p. 147',
+			url: 'https://www.cbn.gov.ng/OUT/PUBLICATIONS/STATBULLETIN/RD/2003/STATISTICAL%20BULLETIN%20_VOLUME%2013%2C%202002_PRICE%20STATISTICS.PDF'
+		}
+	},
+	'wb-rou-1991': {
+		id: 'wb-rou-1991',
+		name: 'World Bank, Romania: The challenge of transition, Report No. 9497-RO, volume 1, p. 33',
+		url: 'https://documents.worldbank.org/curated/en/707811468294348121',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '1991',
+			title: 'Romania: The challenge of transition, volume 1',
+			detail: 'Report No. 9497-RO, paragraph 1.67, p. 33',
+			url: 'https://documents.worldbank.org/curated/en/707811468294348121'
+		}
+	},
 	'imf-weo': {
 		id: 'imf-weo',
 		name: 'IMF, World Economic Outlook: consumer prices (PCPI), actual years only',
