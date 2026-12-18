@@ -3094,6 +3094,24 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   histories printed in Cairo (1832); X-ESE, whose books of 1866–68 write "escudos" in full; X-USC, "dollars" in full
   in the Journals of Congress. No usable hits: X-LVU, X-ROU, X-RSO, X-GNR, X-BOS, X-MUD, X-PGM, X-NPM, X-XTF,
   X-GRP, X-TWY, KRO and KRH (the Korean magazines there are North Korean).
+  A sixth pass, 2026-12-17, from page images (commits `R-056: …`, 25 signs; each citation is in `CITED_SYMBOLS`):
+  GEK `კუპ.`, CSD `din.`, X-ROU `lei`, X-INH `Pags.`, UGS `Shs.`, X-XVD `duc.`, X-DEA `Alb.`, X-ESB `ll.`, X-ESV
+  `libras`, X-XRG `fl.`, X-RUM `рублев`, X-ESM `mrs.`, KRO, X-CNN, X-CNM, X-CNJ and X-TWY `圓`, X-CNF `元`, X-CNG
+  `金圓`, X-CNL and X-CNT `兩`, X-CNW and X-JPC `文`, X-JPR `両`, X-JPM `匁`. Two kinds of source did most of it, and
+  neither shows up in a text search: printed arithmetics of the unit's own years, and newspaper mastheads, which
+  print the paper's price. The Internet Archive has runs of 申報 (Shanghai, 1872–1949), 盛京時報 (Shenyang),
+  臺灣日日新報 (Taipei), 青島新民報 (Qingdao), 京報 (Nanjing) and the 朝鮮日報 (Seoul; the listing has issues of 1946 to
+  1950, none of 1953).
+  Leads: X-DKM, the mark's looped-m sign in _En ny Regnekonstis Bog_ (Copenhagen, 1576,
+  `den-kbd-pil-130018166675-001`, image 112: "2000 [mark] skyldig"), which has no Unicode character, so print with
+  "Mk." or "Marck" is needed; X-DEF `₰`, in Egenolff's arithmetic (Frankfurt, 1544, `ldpd_6422765_000`, image 108),
+  but its sum counts 30 pfennigs to the shilling, not Frankfurt's reckoning; X-NPM `मोहोरु`, in the Muluki Ain of
+  1854, read only in the Law Ministry's edition of 1965 (2022 in the Nepalese calendar), and perhaps a double mohar;
+  X-XFF, in Calandri's arithmetic (Florence, 1491), of which the archive has one page image; KRH, for which no South
+  Korean paper of 1953–62 was found. Rejected: the kip in a Lao grammar of 1972, as the copy is a modern
+  retyping; `Kz` in _Angola: natureza, população, economia_ (1986), printed in Moscow; and the archive's
+  Tehran books for X-IRQ, whose catalogue dates can't be trusted (the _Blind Owl_, of 1936, is dated 1908). Tokyo Gakugei University's image server refuses automated
+  requests (403), so it was not used. NIN (Belgrade, 2000) writes YUM as the word "dinara"; `din.` is still wanted.
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** NIC `C$`; X-LAL `₭`;
     X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
