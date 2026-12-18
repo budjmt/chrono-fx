@@ -161,8 +161,9 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-120](#r-120) | Currencies still missing: Europe                                                 | P3  | done       | Claude Code | R-024                                        |
 | [R-121](#r-121) | A second picture for currencies that have only one                               | P3  | claimed    | Claude Code | R-086                                        |
 | [R-122](#r-122) | The Montenegrin perper and the Sicilian onza                                     | P3  | open       |             | R-120                                        |
+| [R-123](#r-123) | Three sources for each older currency's sign                                     | P3  | claimed    | Claude Code | R-056, R-057                                 |
 
-Next free ID: **R-123**.
+Next free ID: **R-124**.
 
 ---
 
@@ -3292,7 +3293,7 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   - X-DKM: `Marck`, from a Copenhagen book of 1597. "Mk." has still been read only in a later edition.
 
   A fifteenth pass, 2026-12-18, for short forms in place of words (the user asked for this): X-USC `dol.`, X-USN `doll.`,
-  X-XTF `Fior.`, X-SOR `R.`, X-ESV `lib.`, X-MAR `D. H.`, and X-AOG `$`, written at the decimal point like the
+  X-XTF `Fior.`, X-SOR `R.`, X-ESV `lib.`, and X-AOG `$`, written at the decimal point like the
   escudo's. New: X-QDR `ريال`, from a law of 1969 whose text the user read on Qatar's law portal; the citation is to
   a legal site with the same words. Still words, after a search for something shorter:
   - X-ERT `talleri`: "Tal. 4" (_Le attitudini della colonia Eritrea all'agricoltura_, 1902, `leattitudinidel00giolgoog`)
@@ -3303,6 +3304,8 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     can't help X-GNR. "FG" in that issue is the new franc of 1986.
   - X-GNR `francs`, X-DKM `Marck`, X-RUM `рублев`, AZM `manat`: nothing shorter found in the Internet Archive's
     full-text search. Magnitsky's _Арифметика_ of 1703, searched by its poor text layer, shows no "руб." either.
+  - X-MAR `douros`: changed to `D. H.` for a few hours, then back. One book writes "20 Douros Hasani (D. H.)", as a weight;
+    nine others that mention douros hassani don't shorten it.
   - ERN `Nakfa`: 15 issues and laws of the Gazette of Eritrean Laws (FAOLEX and cms.int) have only the word.
   - TMT `manat`: shops in Turkmenistan (gerekli.tm, tmcars.info, business.com.tm) write the code, "15 447 TMT".
 
@@ -4923,3 +4926,25 @@ picture with a free licence.
   person would have to save it; the Sicilian mint ordinance of 22 July 1785 itself.
 - **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Adding either currency is the user's decision.
+
+<a id="r-123"></a>
+
+### R-123 · Three sources for each older currency's sign
+
+P3 · Suited to: Codex or Claude Code · Origin: the user, 2026-12-18 · Claimed 2026-12-18 by Claude Code
+
+`CITED_SYMBOLS` (scripts/data/overrides.ts) gives most older currencies' signs a single source. One source can mislead: Morocco's
+"D. H." turned out to be one author's shorthand.
+
+- **Question:** for each entry, two more documents, so that it reaches the standard R-056 uses: three documents from two or more
+  publishers, each opened, with the sign beside an amount. Here they must also be of the currency's own years and country, with
+  both official (laws, gazettes, government tables) and private ones (newspapers, advertisements, price lists).
+- **Scope:** writing printed in the ruling country counts if it was written in the territory, made for its government, or is the
+  issuer's own decree (the user, 2026-12-18). Ancient and medieval units may not reach three; say what was searched.
+- **Deliverables:** `also` entries (it takes a list). If the documents disagree, the most usual form becomes the sign, and `note`
+  names the other.
+- **Acceptance:** S1, S4, S5; the page image checked, not only the text layer.
+- **Done 2026-12-18:** three each for X-PLL, YUD, X-AHK and X-LTS; two for X-SOR, whose official port charges head the column
+  "R. b." but write "Rp. 0,25" in a sentence.
+- **Found, page images not yet checked:** X-LVT `Ls`, bank notices in the Riga address books of 1925 (`1925RGasAdresuGrMata19251925`)
+  and 1928 (`RigaAddressReferenceBook1928`), both private; X-EER `Kr.`, a bank notice in `EstonianAddressCalendar1929`.

@@ -10645,9 +10645,9 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		position: 'after',
 		space: true,
 		cite: read(
-			'Villes et tribus du Maroc, vol. 2, Casablanca et les Châouïa (for the Résidence générale of Morocco; Paris, 1915), image 344',
-			'https://archive.org/details/villesettribusdu02missuoft/page/n344',
-			'pèse 20 Douros Hasani (D. H.)'
+			'Villes et tribus du Maroc, vol. 2, Casablanca et les Châouïa (for the Résidence générale of Morocco; Paris, 1915), land prices near Casablanca; image 62',
+			'https://archive.org/details/villesettribusdu02missuoft/page/n62',
+			'de 100 à 200 douros hassani la charrue'
 		)
 	},
 	'X-AOG': {
@@ -11328,12 +11328,13 @@ const PTAS = {
 };
 
 /**
- * `also`: a second source shown beside the first, e.g. the Wikipedia article. `note`: shown to
+ * `also`: further sources shown beside the first. The aim is three documents of the currency's own
+ * time and country from two or more publishers, official and private (R-123). `note`: shown to
  * readers, e.g. why the symbol differs from the one Wikipedia gives.
  */
 export const CITED_SYMBOLS: Record<
 	string,
-	{ symbol: string; cite: Citation; also?: Citation; note?: string }
+	{ symbol: string; cite: Citation; also?: Citation | Citation[]; note?: string }
 > = {
 	// R-120
 	'X-PLD': {
@@ -11378,7 +11379,19 @@ export const CITED_SYMBOLS: Record<
 			'Statistisches Jahrbuch der Stadt Wien für das Jahr 1906 (Vienna, 1908), p. 36',
 			'https://archive.org/details/bub_gb_MwcAAAAAMAAJ/page/n56',
 			'Die Einnahmen der Gemeinde aus dem Wohnungsnachweise betrugen im Jahre 1902: 548 K 50 h, 1903: 406 K 50 h, 1904: 278 K'
-		)
+		),
+		also: [
+			read(
+				'Der liebe Augustin (Vienna), 1904, an advertisement for a book; image 11',
+				'https://archive.org/details/derliebeaugustin00unse/page/n11',
+				'Novelle von Roda Roda. Broschiert K 2.—.'
+			),
+			read(
+				'A kolozsvári unitárius kollégium értesítője, 1902–1903 (Kolozsvár, 1903), a school fund; image 36',
+				'https://archive.org/details/ertesitoje_1902-1903_24/page/n36',
+				'a melyre eddig 700 K. meghaladó összeg gyűlt be'
+			)
+		]
 	},
 	'X-LVT': {
 		symbol: 'Ls',
@@ -11445,6 +11458,18 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS002329_1937/page/n35',
 			'cenę budynku ustala się na ryczałtową kwotę 1.800 zł (tysiąc ośmset złotych)'
 		),
+		also: [
+			read(
+				'Dziennik Urzędowy Kuratorjum Okręgu Szkolnego Łuckiego, no. 3, March 1936, a fee set by the education ministry; image 3',
+				'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS020036_67934846/page/n3',
+				'opłatę w wysokości 5 zł. (pięć złotych) za dyplom'
+			),
+			read(
+				'Dziennik Bydgoski, 1927, no. 222, its subscription price; front page',
+				'https://archive.org/details/kpbc.umk.pl.publikacja27222_186127/page/n0',
+				'Przedpłata wynosi w ekspedycji i agencjach 2.75 zł. miesięcznie'
+			)
+		],
 		note: 'The old złp. lingered at first: Ziemia Tomaszowska of 10 June 1924 prints both “1 zł. 20 gr.” and “10 złp.” on its front page. zł is the usual form by the 1930s.'
 	},
 	'X-PLG': {
@@ -11478,7 +11503,19 @@ export const CITED_SYMBOLS: Record<
 			'MZ Doboj I i II, Mi gradu grad nama: mjesni samodoprinos (Doboj, 1978), p. 48',
 			'https://archive.org/details/mjesna-zajednica-doboj-mi-gradu-grad-nama-mjesni-samodoprinos-doboj-1978./page/n43',
 			'Izgradnja gradskog groblja 10.000.000 din.'
-		)
+		),
+		also: [
+			read(
+				'Galaksija (Belgrade), 1973, a publisher’s price list; image 21',
+				'https://archive.org/details/GalaksijaCasopis-1973/page/n21',
+				'Nikola Milošević: IDEOLOGIJA, PSIHOLOGIJA I STVARALAŠTVO … 40 din'
+			),
+			read(
+				'Hrvatski tjednik (Matica hrvatska, Zagreb), 1971, a gift to a school; image 21',
+				'https://archive.org/details/hrvatski_tjednik_br_1-34_1971-matica_hrvatska/page/n21',
+				'Prvi prilog iznosi 20.350 din.'
+			)
+		]
 	},
 	ISJ: {
 		symbol: 'kr.',
@@ -12716,7 +12753,15 @@ export const CITED_SYMBOLS: Record<
 			'L’Agricoltura coloniale, vol. 4 (Istituto agricolo coloniale italiano, Florence), p. 414, building costs in rupie and beze',
 			'https://archive.org/details/lagricolturacolo04isti/page/n467',
 			'travi grossi sbozzati del diametro di cm. 10-12 del costo di R. 2 l’uno'
-		)
+		),
+		also: [
+			read(
+				'Annuario delle Colonie 1926, p. 389, Italian Somalia’s port charges, in rupie (R.) and bese (b.)',
+				'https://archive.org/details/annuario-colonie-1926-35/page/n422',
+				'Facchini R. b.'
+			)
+		],
+		note: 'The same port charges write Rp. in a sentence: “Rp. 0,25 per ogni collo”.'
 	},
 	'X-ESV': {
 		symbol: 'lib.',
@@ -12727,13 +12772,13 @@ export const CITED_SYMBOLS: Record<
 		)
 	},
 	'X-MAR': {
-		symbol: 'D. H.',
+		symbol: 'douros',
 		cite: read(
-			'Villes et tribus du Maroc, vol. 2, Casablanca et les Châouïa (for the Résidence générale of Morocco; Paris, 1915), image 344',
-			'https://archive.org/details/villesettribusdu02missuoft/page/n344',
-			'pèse 20 Douros Hasani (D. H.)'
+			'Villes et tribus du Maroc, vol. 2, Casablanca et les Châouïa (for the Résidence générale of Morocco; Paris, 1915), land prices near Casablanca; image 62',
+			'https://archive.org/details/villesettribusdu02missuoft/page/n62',
+			'de 100 à 200 douros hassani la charrue'
 		),
-		note: 'For “douros hassani”, coins of five pesetas hassani. On this page the coin serves as a weight; the same book writes prices in “douros hassani”.'
+		note: 'A douro was five pesetas hassani. “P. H.”, common in books and budgets of the time, is the peseta hassani, a fifth of it. This book also shortens douros hassani to “D. H.”, but only as a weight, and no other source found does.'
 	},
 	'X-AOG': {
 		symbol: '$',
@@ -12782,7 +12827,19 @@ export const CITED_SYMBOLS: Record<
 			'Žemės ūkio ministerijos metraštis XX, 1918–1938 (1940), p. 57',
 			'https://archive.org/details/zum.xx/page/n52',
 			'1934 m. nuo Lt 19,43 ligi Lt 114,91; 1935 m. nuo Lt. 20,70 ligi Lt 97,43'
-		)
+		),
+		also: [
+			read(
+				'Bibliografijos žinios (Kaunas), 1928, no. 3, its subscription price; front page',
+				'https://archive.org/details/bibliografijos-zinios-1928-nr.-3/page/n0',
+				'Prenumerata: metams (6 Nr.Nr.) Lt. 7,50'
+			),
+			read(
+				'Trečias frontas, 1931, no. 4, a list of new books; image 53',
+				'https://archive.org/details/tf-4_20201110/page/n53',
+				'Vilnius. 1930 m. Kaina 4,50 lt.'
+			)
+		]
 	},
 	'X-XAR': {
 		symbol: '𐅻',

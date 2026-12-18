@@ -571,7 +571,7 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			'X-REF': 'fr.',
 			'X-DKM': 'Marck',
 			'X-AOG': '$',
-			'X-MAR': 'D. H.',
+			'X-MAR': 'douros',
 			'X-QDR': 'ريال',
 			TJS: 'с.'
 		};

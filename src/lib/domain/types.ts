@@ -187,8 +187,8 @@ export interface Currency {
 	 */
 	symbolSource?: 'wikidata' | 'wikipedia' | 'document' | 'emoji';
 	symbolCite?: { citation: string; url: string };
-	/** A second source for the symbol, shown beside `symbolCite` (often its Wikipedia article). */
-	symbolAlso?: { citation: string; url: string };
+	/** Further sources for the symbol, shown beside `symbolCite`. */
+	symbolAlso?: { citation: string; url: string }[];
 	/** For readers: why the symbol is written this way, e.g. where it differs from Wikipedia's. */
 	symbolNote?: string;
 	/**

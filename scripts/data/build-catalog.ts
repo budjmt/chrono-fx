@@ -781,7 +781,9 @@ export async function enrichCatalog(catalog: Catalog): Promise<Catalog> {
 				symbolCite: { citation, url },
 				...(cited.note ? { symbolNote: cited.note } : {}),
 				...(cited.also
-					? { symbolAlso: { citation: cited.also.citation, url: cited.also.url } }
+					? {
+							symbolAlso: [cited.also].flat().map((c) => ({ citation: c.citation, url: c.url }))
+						}
 					: {})
 			};
 		}

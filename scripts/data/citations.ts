@@ -109,7 +109,10 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		]),
 		...Object.entries(CITED_SYMBOLS).flatMap(([id, s]) => [
 			{ label: `CITED_SYMBOLS.${id} (${s.symbol})`, cite: s.cite },
-			...(s.also ? [{ label: `CITED_SYMBOLS.${id} also`, cite: s.also }] : [])
+			...[s.also ?? []].flat().map((cite, i) => ({
+				label: `CITED_SYMBOLS.${id} also${i ? ` ${i + 1}` : ''}`,
+				cite
+			}))
 		]),
 		...Object.entries(FLAG_ERAS).flatMap(([id, eras]) =>
 			eras.map((e) => ({ label: `FLAG_ERAS.${id} ${e.file}`, cite: e.cite }))

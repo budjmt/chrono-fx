@@ -582,11 +582,11 @@
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 					<a href={c.symbolCite.url} target="_blank" rel="noopener noreferrer">
 						{c.symbolCite.citation}
-					</a>{#if c.symbolAlso}; see also
+					</a>{#each c.symbolAlso ?? [] as also, i (also.url)}{i ? '; ' : '; see also '}
 						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-						<a href={c.symbolAlso.url} target="_blank" rel="noopener noreferrer">
-							{c.symbolAlso.citation}
-						</a>{/if}.
+						<a href={also.url} target="_blank" rel="noopener noreferrer">
+							{also.citation}
+						</a>{/each}.
 					{#if c.symbolNote}{c.symbolNote}{/if}
 				{:else if c.symbol && c.symbolSource === 'emoji'}Symbol: a pictograph chosen by this
 					converter (Noto Emoji), as the unit has no sign of its own.
