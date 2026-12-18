@@ -768,18 +768,124 @@ export const WEST_INDIES_PAR_CITES: Citation[] = [
 	DOUBLOON_1838,
 	...Object.values(PARS).flatMap((ps) => ps.flatMap((p) => p.cites))
 ];
-const parAnchors = (colony: string, pars: Par[]): AncientAnchor[] =>
-	pars.map((p) => {
-		const value = p.shillings / 64;
-		const [from, to] = p.years;
+/**
+ * Jamaica's quoted exchange on London (R-076, the user's choice 2026-12-18), as a premium on the
+ * legal £140 currency to £100 sterling; it replaces the coin par in its year.
+ */
+interface Quoted {
+	year: number;
+	/** The premium on £140, in percent. */
+	premium: number;
+	source: string;
+	how: string;
+	cite: Citation;
+}
+const JAMAICA_QUOTED: Quoted[] = [
+	{
+		year: 1810,
+		premium: 10,
+		source: 'bullion-report-1810',
+		how: 'the latest advices of a West India merchant examined on 27 February 1810; within the two years before, it had been as high as £168',
+		cite: book(
+			'bullion-report-1810',
+			64,
+			'the exchange has since declined, and, by my last advices, it was at ten per cent. or £. 154. currency for £. 100. sterling'
+		)
+	},
+	{
+		year: 1823,
+		premium: 20,
+		source: 'stewart-1823',
+		how: 'bills on Britain at ninety days’ sight, as Stewart gives them in his book of 1823; the premium had risen from 10 per cent since the peace',
+		cite: book('stewart-1823', 129, 'mous premium of 20 per cent')
+	},
+	{
+		year: 1836,
+		// January to December, ranges at their middle: 16, 15½, 14½, 14, 13½, 13½, 12½, 12½, 16, 16½, 16¾, 19.
+		premium: 180.25 / 12,
+		source: 'martin-1839',
+		how: 'the mean of the year’s twelve months (derived), from 12–13 per cent in July to 19 in December, for merchants’ drafts on London at 90 days',
+		cite: book(
+			'martin-1839',
+			20,
+			'Course of Exchange paid on Merchants drafts on London, at 90 days, during the year 1836'
+		)
+	}
+];
+export const JAMAICA_QUOTED_CITES = JAMAICA_QUOTED.map((q) => ({
+	label: `WEST INDIES Jamaica ${q.year}`,
+	cite: q.cite
+}));
+const jamaicaQuoted = (): AncientAnchor[] =>
+	JAMAICA_QUOTED.map((q) => {
+		const value = 1.4 * (1 + q.premium / 100);
 		return {
-			year: (from + to) / 2,
-			span: (to - from) / 2,
+			year: q.year,
+			span: 0,
 			value,
-			tier: p.tier,
-			source: 'chalmers-1893',
-			note: `${colony} currency, ${from}–${to}: a coin par, not an exchange rate: ${p.how}. At the doubloon’s 64s sterling, ${value.toFixed(4)} currency to the pound sterling (derived). ${[...p.cites, DOUBLOON_STERLING].map(citeText).join(' ')}`
+			tier: 'C',
+			source: q.source,
+			note: `Jamaica’s exchange on London in ${q.year}: ${+q.premium.toFixed(1)} per cent above the legal £140 currency to £100 sterling, £${+(value * 100).toFixed(1)}: ${q.how}. ${citeText(q.cite)}`
 		};
+	});
+
+/** The Halifax rating, 5s currency to the Spanish dollar: £111.11 to £100 sterling. */
+const HALIFAX_PAR = 10 / 9;
+/**
+ * From 1797 to 1821 the pound sterling was inconvertible paper, so the doubloon's 64s of sterling in
+ * gold overstates island currency to the (paper) pound. Canada's money was rated on the same
+ * Spanish dollar and was quoted on London every year: its rate over its par is the paper's
+ * discount (R-076, the user's choice 2026-12-18). Used in the years it shows one, 1799–1815.
+ */
+const PAPER_YEARS: [number, number] = [1799, 1815];
+export function paperDiscounts(canadian: AncientAnchor[]): Map<number, number> {
+	const out = new Map<number, number>();
+	for (const a of canadian) {
+		const factor = a.value / HALIFAX_PAR;
+		if (a.year >= PAPER_YEARS[0] && a.year <= PAPER_YEARS[1] && factor < 0.995)
+			out.set(a.year, factor);
+	}
+	return out;
+}
+/** A par's points: its span, less the paper pound's years (one point each) and the quoted years. */
+const parAnchors = (
+	colony: string,
+	pars: Par[],
+	paper: Map<number, number>,
+	quoted: number[] = []
+): AncientAnchor[] =>
+	pars.flatMap((p) => {
+		const par = p.shillings / 64;
+		const [from, to] = p.years;
+		const cites = [...p.cites, DOUBLOON_STERLING].map(citeText).join(' ');
+		const out: AncientAnchor[] = [];
+		const gold = (a: number, b: number) =>
+			out.push({
+				year: (a + b) / 2,
+				span: (b - a) / 2,
+				value: par,
+				tier: p.tier,
+				source: 'chalmers-1893',
+				note: `${colony} currency, ${from}–${to}: a coin par, not an exchange rate: ${p.how}. At the doubloon’s 64s sterling, ${par.toFixed(4)} currency to the pound sterling (derived). ${cites}`
+			});
+		let start = from;
+		for (let year = from; year <= to + 1; year++) {
+			const factor = paper.get(year);
+			const apart = year > to || factor !== undefined || quoted.includes(year);
+			if (!apart) continue;
+			if (year > start) gold(start, year - 1);
+			start = year + 1;
+			if (year > to || factor === undefined || quoted.includes(year)) continue;
+			out.push({
+				year,
+				span: 0,
+				value: par * factor,
+				tier: 'D',
+				source: 'chalmers-1893',
+				note: `${colony} currency in ${year}: a coin par, ${par.toFixed(4)} currency to the pound sterling in gold (derived), less the ${((1 - factor) * 100).toFixed(1)}% by which the pound, inconvertible paper from 1797, stood below its gold in the Canadian pound’s exchange on London, rated on the same Spanish dollar (Clio Infra’s rates; derived): ${(par * factor).toFixed(4)}. The par: ${p.how}. ${cites}`
+			});
+		}
+		return out;
 	});
 /**
  * Before the exchange tables (R-024, 2026-12-17): the islands' 17th-century ratings of the Spanish
@@ -912,7 +1018,7 @@ const eightAnchors = (colony: string, pars: EightPar[]): AncientAnchor[] =>
 			note: `${colony} currency, ${from}–${to}: a coin par, not an exchange rate: ${p.how}. At the piece of eight’s 4s 6d sterling, ${value.toFixed(4)} currency to the pound sterling (derived). ${[...p.cites, EIGHT_STERLING].map(citeText).join(' ')}`
 		};
 	});
-export const westIndiesSeries = (reach: number): AncientSeries[] => [
+export const westIndiesSeries = (reach: number, paper: Map<number, number>): AncientSeries[] => [
 	...COLONIES.map((c): AncientSeries => ({
 		id: c.id,
 		hub: 'GBP',
@@ -920,14 +1026,24 @@ export const westIndiesSeries = (reach: number): AncientSeries[] => [
 		anchors: [
 			...eightAnchors(c.colony, EIGHT_PARS[c.id] ?? []),
 			...mcCuskerAnchors(c),
-			...parAnchors(c.colony, PARS[c.id] ?? [])
+			...(c.id === 'X-JMC'
+				? [
+						...parAnchors(
+							c.colony,
+							PARS[c.id]!,
+							paper,
+							JAMAICA_QUOTED.map((q) => q.year)
+						),
+						...jamaicaQuoted()
+					].sort((a, b) => a.year - b.year)
+				: parAnchors(c.colony, PARS[c.id] ?? [], paper))
 		]
 	})),
 	...ISLANDS.map((c): AncientSeries => ({
 		id: c.id,
 		hub: 'GBP',
 		reach,
-		anchors: parAnchors(c.colony, PARS[c.id]!)
+		anchors: parAnchors(c.colony, PARS[c.id]!, paper)
 	}))
 ];
 const mcCuskerAnchors = (c: (typeof COLONIES)[number]): AncientAnchor[] =>

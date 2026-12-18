@@ -3725,6 +3725,14 @@ P2 · Suited to: Claude Code with the user's borrowed copy · Origin: R-054 (202
   Virgin Islands (`X-VGC`, 1799–1851) at 2.0 from the proclamation of 1839 (the £6 8s doubloon, its £200 to £100),
   with no value before, as no earlier gold rating is given. Still open: exchange rates for 1776–1839, Grenada's
   conversion rate, and the Virgin Islands and Dominica before 1839–40.
+- 2026-12-18: the pars corrected for the paper pound (Claude Code, the user's choice;
+  [report](investigations/R-076-west-indies-exchange/REPORT.md)). Sterling was inconvertible from 1797 to 1821, so a gold
+  par overstated island currency to the pound: a Jamaica pound, three dollars by law, came out at $2.17 in 1812. In
+  1799–1815 the ten islands' pars now carry the discount shown by Canada's exchange, year by year (D; up to 28% more
+  in 1812). Jamaica's quoted exchange replaces the par in 1810 (£154, the Bullion Committee's evidence), 1823 (£168,
+  Stewart) and 1836 (£161, the mean of Martin's twelve months), C. Still open: exchange for 1776–1787; pounds for St
+  Vincent, St Lucia, Tobago, Trinidad and the Bahamas, for which Kelly (1821) and Martin (1839) give rates; the other
+  islands' rates of 1836, recorded in the report.
 - **Acceptance:** S1, S4, S5; a proposed catalog entry per colony, with its rates and tiers, and a source for the
   years after 1775.
 

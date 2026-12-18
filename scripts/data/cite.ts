@@ -3777,6 +3777,33 @@ export const BOOKS = {
 			['re IIl l’uno', 're III l’uno']
 		]
 	},
+	// R-076: Jamaica's exchange on London. Out of copyright.
+	'bullion-report-1810': {
+		citation:
+			'Great Britain, House of Commons (1810). Report, together with Minutes of Evidence, and Accounts, from the Select Committee on the High Price of Gold Bullion',
+		url: 'https://archive.org/details/cu31924030185361',
+		file: '.cache/books/bullion-report-1810.pdf',
+		offset: 4,
+		// Its long s is read as f, and the figures garbled: checked against the page image.
+		fixes: [
+			[
+				"the exchange has\nfince\ndeclined,\nand, by my laft advices,\n' it was -at ten\nper\ncent.\nor^^. 154. currency\nfor £, 100,\n:fterling",
+				'the exchange has since declined, and, by my last advices, it was at ten per cent. or £. 154. currency for £. 100. sterling'
+			]
+		]
+	},
+	'stewart-1823': {
+		citation: 'Stewart, J. (1823). A View of the Past and Present State of the Island of Jamaica',
+		url: 'https://archive.org/details/b29308732',
+		file: '.cache/books/stewart-jamaica-1823.pdf',
+		offset: 20
+	},
+	'martin-1839': {
+		citation: 'Martin, R. M. (1839). Statistics of the Colonies of the British Empire',
+		url: 'https://archive.org/details/statisticsofcolo00mart_0',
+		file: '.cache/books/martin-statistics-1839.pdf',
+		offset: 22
+	},
 	'chalmers-1893': {
 		citation: 'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO',
 		url: 'https://archive.org/details/historyofcurrenc00chaluoft',

@@ -1556,6 +1556,15 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   1350–1374 goes from −15.2% to −2.3%; in soldi from −15.6% to 0.0% (1350–1374) and from +17.6% to −0.2%
   (1320–1336). Worse: the livre tournois in 1350–1374 (R-110). Evidence:
   [R-105](investigations/R-105-florin-1324-1374/REPORT.md).
+- **The West Indian pounds in the paper-pound years, and Jamaica's quoted exchange (2026-12-18, R-076; the user's
+  choice):** ten islands' pounds are valued after 1775 by the doubloon's rating over its 64s of sterling in gold, but the
+  pound sterling was paper from 1797 to 1821. In the years of 1799–1815 when the Canadian pound's exchange (Clio Infra)
+  stood below its Halifax par of 1.111, both being rated on the Spanish dollar, the par is multiplied by that ratio:
+  0.939 in 1810, 0.781 in 1812, 0.928 in 1815 (derived, D). McCulloch's table of sterling's value in gold
+  (_Dictionary of Commerce_, 1834, p. 86) was tried and overshoots Jamaica's quoted rates in 1810 and 1815. Jamaica
+  takes its own quoted exchange, C, in 1810 (£154 to £100: _Report on the High Price of Gold Bullion_, evidence p. 64),
+  1823 (20 per cent on £140: Stewart, p. 129) and 1836 (the mean of twelve months, £161.0, derived: Martin, p. 20). All
+  public domain. Evidence: [R-076](investigations/R-076-west-indies-exchange/REPORT.md).
 - **The livre tournois, 1349–1351 C, was B (2026-12-18, R-110; the user's choice):** no value changes. Wailly's
   standards were already C for 1352–1360, when the coinage changed faster than coins could circulate; the mutations
   began in December 1348 (three standards in 1349, two in 1350, six in 1351), and the florin's quotations depart from

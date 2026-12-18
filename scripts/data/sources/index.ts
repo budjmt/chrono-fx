@@ -466,6 +466,55 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-18'
 		}
 	},
+	'bullion-report-1810': {
+		id: 'bullion-report-1810',
+		name: 'Great Britain, House of Commons, Report, together with Minutes of Evidence, and Accounts, from the Select Committee on the High Price of Gold Bullion (Jamaica’s exchange, 1810)',
+		url: 'https://archive.org/details/cu31924030185361',
+		license: 'Public domain (1810)',
+		ref: {
+			type: 'book',
+			author: 'Great Britain, House of Commons',
+			date: '1810',
+			title:
+				'Report, together with Minutes of Evidence, and Accounts, from the Select Committee on the High Price of Gold Bullion',
+			publisher: 'House of Commons',
+			detail: 'p. 64',
+			url: 'https://archive.org/details/cu31924030185361',
+			retrieved: '2026-12-18'
+		}
+	},
+	'stewart-1823': {
+		id: 'stewart-1823',
+		name: 'Stewart, J., A View of the Past and Present State of the Island of Jamaica (Jamaica’s exchange, 1823)',
+		url: 'https://archive.org/details/b29308732',
+		license: 'Public domain (1823)',
+		ref: {
+			type: 'book',
+			author: 'Stewart, J.',
+			date: '1823',
+			title: 'A View of the Past and Present State of the Island of Jamaica',
+			publisher: 'Oliver & Boyd',
+			detail: 'p. 129',
+			url: 'https://archive.org/details/b29308732',
+			retrieved: '2026-12-18'
+		}
+	},
+	'martin-1839': {
+		id: 'martin-1839',
+		name: 'Martin, R. M., Statistics of the Colonies of the British Empire (Jamaica’s exchange by month, 1836)',
+		url: 'https://archive.org/details/statisticsofcolo00mart_0',
+		license: 'Public domain (1839)',
+		ref: {
+			type: 'book',
+			author: 'Martin, R. M.',
+			date: '1839',
+			title: 'Statistics of the Colonies of the British Empire',
+			publisher: 'W. H. Allen',
+			detail: 'p. 20',
+			url: 'https://archive.org/details/statisticsofcolo00mart_0',
+			retrieved: '2026-12-18'
+		}
+	},
 	'chalmers-1893': {
 		id: 'chalmers-1893',
 		name: 'Chalmers, A History of Currency in the British Colonies (the Spanish dollar’s rating in each of the thirteen states, from Robert Morris, 1782)',

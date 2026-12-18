@@ -25,7 +25,9 @@ import { book, bookText, citeText, doc, read, wiki, type Citation, type DocId } 
 import {
 	WEST_INDIES,
 	WEST_INDIES_CITES,
+	JAMAICA_QUOTED_CITES,
 	WEST_INDIES_PAR_CITES,
+	paperDiscounts,
 	westIndiesSeries
 } from './mccusker.js';
 import {
@@ -4411,7 +4413,7 @@ export async function ancientSeries(): Promise<AncientSeries[]> {
 			anchors: [...s.anchors, ...FLORENTINE_LIRA_ZANETTI].sort(byYear)
 		})),
 		...(await colonialPounds()),
-		...westIndiesSeries(REACH),
+		...westIndiesSeries(REACH, paperDiscounts(canadian)),
 		...(await europeanUnits()).map((s) =>
 			s.id === 'X-ROW'
 				? { ...s, anchors: [...s.anchors, ...anchorsOf(ORGANIC_LEU_STANDARDS)].sort(byYear) }
@@ -12533,6 +12535,7 @@ export const ANCIENT_CITES = [
 	...CONFEDERATE_CITES.map((cite, i) => ({ label: `ANCIENT X-XCD (Schwab) ${i}`, cite })),
 	...SEINE_CITES.map((cite, i) => ({ label: `ANCIENT X-FRA, X-FRM (Seine, Harris) ${i}`, cite })),
 	...WEST_INDIES_CITES.map((cite, i) => ({ label: `ANCIENT West Indies (McCusker) ${i}`, cite })),
+	...JAMAICA_QUOTED_CITES,
 	...WEST_INDIES_PAR_CITES.map((cite, i) => ({
 		label: `ANCIENT West Indies (Chalmers) ${i}`,
 		cite

@@ -2658,7 +2658,7 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-JMC', 1820, 'GBP', 1820, 'cti')).toMatchObject({ tier: 'C' });
 		near(per('X-JMC', 1795), 105 / 64, 1e-5);
 		expect(run(1, 'X-JMC', 1795, 'GBP', 1795, 'cti')).toMatchObject({ tier: 'D' });
-		near(per('X-BBC', 1800), 90 / 64, 1e-5);
+		near(per('X-BBC', 1795), 90 / 64, 1e-5);
 		near(per('X-BBC', 1830), 100 / 64, 1e-5);
 		// The Leewards from 1799: the doubloon at £7 4s, 2.25 to the pound, the Acts' £225 to £100.
 		near(per('X-AGC', 1820), 2.25, 1e-5);
@@ -2666,15 +2666,44 @@ describe('golden: the Venetian ducat and the Spanish dollar (M5)', () => {
 		expect(run(1, 'X-KNC', 1820, 'GBP', 1820, 'cti')).toMatchObject({ tier: 'C' });
 		// Grenada: 9s dollar from 1798 (2.25), the shilling at 2s 6d from 1827 (2.5). Bermuda: the
 		// 1787 Act's 3d a grain, £161.55 to £100; the quarter-dollar shilling after 1825, 5/3.
-		near(per('X-GDC', 1810), 2.25, 1e-5);
+		near(per('X-GDC', 1804), 2.25, 1e-5);
 		near(per('X-GDC', 1835), 2.5, 1e-5);
-		near(per('X-BMC', 1800), 1.6155, 1e-5);
+		near(per('X-BMC', 1798), 1.6155, 1e-5);
 		near(per('X-BMC', 1835), 5 / 3, 1e-5);
 		// Montserrat with the Leewards (2.25); Dominica's £8 doubloon of 1840 (2.5); the Virgin
 		// Islands' £6 8s of 1839 (2.0): each its Act's conversion rate.
 		near(per('X-MSC', 1850), 2.25, 1e-5);
 		near(per('X-DMC', 1841), 2.5, 1e-5);
 		near(per('X-VGC', 1845), 2, 1e-5);
+	});
+
+	it('takes the paper pound’s discount off the islands’ coin pars, 1799–1815 (R-076)', () => {
+		const per = (id: string, y: number) => 1 / amount(run(1, id, y, 'GBP', y, 'cti'));
+		// Canada's exchange over its Halifax par of 10/9 is the discount; the same for each island.
+		const paper = per('X-CAP', 1812) / (10 / 9);
+		near(paper, 0.781, 1e-3);
+		for (const [id, par] of [
+			['X-JMC', 5 / 3],
+			['X-BBC', 90 / 64],
+			['X-AGC', 2.25],
+			['X-GDC', 2.25],
+			['X-BMC', 1.6155],
+			['X-VGC', 132 / 64]
+		] as const) {
+			near(per(id, 1812), par * paper, 1e-5);
+			expect(run(1, id, 1812, 'GBP', 1812, 'cti')).toMatchObject({ tier: 'D' });
+		}
+		// A Jamaica pound was three dollars by law (6s 8d each); it was $2.17 at the gold par.
+		near(amount(run(1, 'X-JMC', 1812, 'USD', 1812, 'cti')), 2.78, 0.01);
+		// Canada shows no discount in 1804 or from 1816: the pars stand.
+		near(per('X-JMC', 1804), 5 / 3, 1e-5);
+		near(per('X-JMC', 1816), 5 / 3, 1e-5);
+		// Quoted: £154 in February 1810, 20 per cent on £140 in 1823, the mean of 1836's months.
+		near(per('X-JMC', 1810), 1.54, 1e-5);
+		near(per('X-JMC', 1823), 1.68, 1e-5);
+		near(per('X-JMC', 1836), 1.6103, 1e-4);
+		for (const y of [1810, 1823, 1836])
+			expect(run(1, 'X-JMC', y, 'GBP', y, 'cti')).toMatchObject({ tier: 'C' });
 	});
 
 	it('values early medieval North India’s coins by Deyell’s silver (R-024)', () => {

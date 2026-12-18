@@ -289,6 +289,24 @@ export const CONTEXT: Record<
 		context:
 			'Puerto Rico’s cut silver coin (macuquina) against the milled dollar: 12½% dearer in 1821, 25% in April 1823, 6½% in about 1828 and 12½% in 1831, and withdrawn in 1857 at a discount of 12½%. From documents of the Spanish overseas ministry and of Ponce, as the paper transcribes them.'
 	},
+	'bullion-report-1810': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A West India merchant’s evidence to the House of Commons on 27 February 1810: £154 Jamaica currency to £100 sterling by his latest advices, after £168 at its highest in the two years before.'
+	},
+	'stewart-1823': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'A resident’s account of Jamaica: bills on Britain at a premium of 20 per cent on the legal £140 currency to £100 sterling.'
+	},
+	'martin-1839': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The course of exchange at Jamaica in each month of 1836, from the colonial returns: 12 to 19 per cent above the legal £140 currency to £100 sterling.'
+	},
 	'chalmers-1893': {
 		group: 'fx',
 		tier: 'C',
