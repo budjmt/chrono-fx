@@ -2463,6 +2463,20 @@ national reports found a wrong year in fourteen economies. In nine, the year is 
 - **Checked again on integration:** the printed pages for Romania, Lesotho and Nigeria, and the means of the months for Croatia, Lesotho and Nigeria.
 - **Unsettled:** [R-115](BACKLOG.md#r-115).
 
+### Six European currencies (2026-12-18, R-120)
+
+Added as the user decided; evidence in `docs/research/investigations/R-120-europe-currencies/`.
+
+- **Danzig gulden** (`X-PLD`, 1923–1939; economy `PL-DZ`, "Free City of Danzig"; `scripts/data/sources/danzig.ts`). Rates: New York's months for December 1923 and
+  1924 (League of Nations, _Memorandum on Currency_, 1926, p. 116), 25 to the pound for 1925–27 (C), then the League's percentages of gold parity (`lon-fx.ts`).
+  Within 0.3% of the złoty in 1936–38, with which it was at par. Prices: Danzig's cost of living, 1925–38, joined at 1934.
+- **By silver, all C** (`scripts/data/sources/ancient.ts`): the Roman scudo, 1753–1866 (24.53 g, 24.23 g from 1818, 24.21 g from 1835); the Papal lira, 1866–1870, and the Sardinian lira,
+  1816–1861 (4.5 g each); the Lombardo-Venetian lira, 1823–1858 (3.898 g); the Maltese scudo, 1755–1825 (9.894 g, then 9.10 g from 1801 by the Sicilian dollar). The weights are
+  Liganda's, checked against Kelly's _Universal Cambist_ (1821) or a legal rate, all within 2%.
+- **Limits:** no prices at home for the last five in their years. Rome's bank notes passed below silver by an amount Kelly doesn't give. The two scudi start where their silver is
+  sourced, not where they began (`data-starts.ts`).
+- **Licences:** Liganda is cited for facts; Kelly is in the public domain; the League's volumes as before.
+
 ### Macau's retail prices, 1939–1952 (2026-12-18, R-112)
 
 `ine-ultramar-1953`: Instituto Nacional de Estatística, _Anuário Estatístico do Ultramar_ 1953, p. 183 (PDF p. 189), and for 1940 the

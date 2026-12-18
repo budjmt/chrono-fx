@@ -984,6 +984,37 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://fr.wikipedia.org/w/index.php?title=Franc_guin%C3%A9en&action=render',
 		html: true
 	},
+	// R-120: the silver of the Papal, Sardinian, Maltese and Lombardo-Venetian money; Danzig's parities.
+	'liganda-itpp': {
+		citation: 'Liganda, “Monetary History: Papal States (Italy)”',
+		url: 'https://liganda.ch/ligmohi/ITPP_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/ITPP_ccyunit.html',
+		html: true
+	},
+	'liganda-itsa': {
+		citation: 'Liganda, “Monetary History: Sardinia-Piedmont (Italy)”',
+		url: 'https://liganda.ch/ligmohi/ITSA_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/ITSA_ccyunit.html',
+		html: true
+	},
+	'liganda-itlv': {
+		citation: 'Liganda, “Monetary History: Lombardy-Venice (Italy)”',
+		url: 'https://liganda.ch/ligmohi/ITLV_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/ITLV_ccyunit.html',
+		html: true
+	},
+	'liganda-mt': {
+		citation: 'Liganda, “Monetary History: Malta”',
+		url: 'https://liganda.ch/ligmohi/MT_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/MT_ccyunit.html',
+		html: true
+	},
+	'liganda-pldz': {
+		citation: 'Liganda, “Monetary History: Danzig (Poland)”',
+		url: 'https://liganda.ch/ligmohi/PLDZ_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/PLDZ_ccyunit.html',
+		html: true
+	},
 	// Djibouti's franc at par with the French franc until March 1949 (R-024).
 	'liganda-dj': {
 		citation: 'Liganda, “Monetary History: Djibouti”',
@@ -4604,6 +4635,14 @@ export const BOOKS = {
 		url: 'https://archive.org/details/statisticsofcolo00mart_0',
 		file: '.cache/books/martin-statistics-1839.pdf',
 		offset: 22
+	},
+	// R-120: Rome, Malta, Sicily and Turin. The text layer garbles fractions; read from the page images.
+	'kelly-cambist-1821': {
+		citation:
+			'Kelly, P. (1821). The Universal Cambist, and Commercial Instructor (2nd ed., Vol. 1). London',
+		url: 'https://archive.org/details/b22012060_0001',
+		file: '.cache/books/kelly-cambist-1821.pdf',
+		offset: 46
 	},
 	'chalmers-1893': {
 		citation: 'Chalmers, R. (1893). A History of Currency in the British Colonies. London: HMSO',

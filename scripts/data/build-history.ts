@@ -166,6 +166,7 @@ import { MY_OCC, MY_OCC_FX, MY_OCC_PRICES } from './sources/malaya-occupation.js
 import { MM_OCC, MM_OCC_FX, MM_OCC_PRICES } from './sources/burma-occupation.js';
 import { HK_OCC_FX } from './sources/hongkong-occupation.js';
 import { SIBERIA_FX } from './sources/siberia.js';
+import { DANZIG_FX } from './sources/danzig.js';
 import {
 	CN_CC,
 	CN_CC_PRICES,
@@ -319,6 +320,7 @@ const SHORT: Record<string, string> = {
 	'wb-mpo-er': 'the World Bank’s Macro Poverty Outlook',
 	'china-handbook-1950': 'the China Handbook 1950',
 	'lon-syb-1931-32': 'the League of Nations Statistical Year-Book 1931/32',
+	'lon-syb-1934-35': 'the League of Nations Statistical Year-Book 1934/35',
 	'lon-syb-1938-39': 'the League of Nations Statistical Year-Book 1938/39',
 	'lon-syb-1942-44': 'the League of Nations Statistical Year-Book 1942/44',
 	'imf-cr-96-44': 'the IMF Djibouti Statistical Annex (1996)',
@@ -1338,7 +1340,8 @@ const OWN_NAMES: Record<string, string> = {
 	'CN-NC': 'Japanese-occupied North China',
 	'CN-MC': 'Manchukuo',
 	'CN-CC': 'Japanese-occupied Central China',
-	'RU-SIB': 'Siberia under the Omsk government'
+	'RU-SIB': 'Siberia under the Omsk government',
+	'PL-DZ': 'Free City of Danzig'
 };
 
 /** Sources that give what people paid, not the official rate. */
@@ -2117,7 +2120,8 @@ async function main() {
 		...MY_OCC_FX,
 		...MM_OCC_FX,
 		...HK_OCC_FX,
-		...SIBERIA_FX
+		...SIBERIA_FX,
+		...DANZIG_FX
 	]) {
 		const pts = fxPoints.get(p.id) ?? new Map();
 		const to = p.to === 'USD' ? { value: 1, tier: 'A' as Tier } : fxPoints.get(p.to)?.get(p.year);

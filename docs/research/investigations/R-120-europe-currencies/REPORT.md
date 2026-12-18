@@ -53,7 +53,7 @@ to other money by their silver; they cannot show what the money bought at home.
   4.5 g fine silver from 1 August 1866. Tie it to silver, not to the Italian lira: Italy's
   notes are said to have lost their convertibility in 1866 (unverified; check before linking the two).
 - **Symbol:** it.wikipedia gives "sc."; no Roman writing of the time with it was found (two volumes of the _Raccolta delle leggi_ searched by OCR). Propose none.
-- **Pictures:** `Scudo pontificio, 1846.jpg` (CC BY-SA 2.5), `Dritto e rovescio Scudo 1853.png` (CC BY-SA 4.0), `Papal States 20 Lire.png` (CC BY-SA 4.0).
+- **Pictures:** `Scudo pontificio, 1846.jpg` (CC BY-SA 2.5), `100 Scudi pontifici, banconota.jpg` (CC BY-SA 3.0), `Papal States 20 Lire.png` (CC BY-SA 4.0).
 
 ## 3. Sardinian lira
 
@@ -63,7 +63,7 @@ to other money by their silver; they cannot show what the money bought at home.
 - Kelly, p. 339: "pieces have been coined of the value of the French Franc, which are called Nuove Lire".
 - **What came before** is a lead, not a proposal: the old Piedmontese lira, 5.31121 g (Liganda), agrees with Kelly, p. 340 ("It therefore contains 492 troy
   Grains of fine silver", the scudo of 6 lire: 5.31 g, derived). Liganda's 0.842 old lire to the new one fits the silver (4.5 / 5.31121 = 0.847).
-- **Symbol:** Wikipedia's "£" has no source. Propose none.
+- **Symbol: L.** The kingdom's own coins read "L. 1" (1828) and "L. 20" (1849), seen in the Commons photographs.
 - **Picture:** `Carlo Felice 1 lira genova.jpg` (public domain).
 
 ## 4. Maltese scudo
@@ -83,7 +83,8 @@ to other money by their silver; they cannot show what the money bought at home.
 - Liganda ITLV: royal coinage decree of 1 November 1823; 3'897.88 mg fine silver; "100 : 87 Italian Lire"; old money demonetised on 31 October 1858.
 - Wikipedia (rev. 1363029370): "The lira was made of 4.33 grams of silver (with 9/10 of purity). Six lire were equal to the scudo which was equivalent to the
   Austrian Conventionsthaler". Tate, _The Modern Cambist_ (1861; OCR text): "100 Lire Austriache = 87 Lire Italiane".
-- Three lire made one Austrian gulden of the convention standard: the app's `X-AHG`. After 1858 the florin there is the Austrian one, which the app has, so no separate entry.
+- Three lire made one Austrian gulden of the convention standard (11.69 g of silver). The app's `X-AHG` is that coin only to 1796: for 1797–1857 it is Vienna's
+  paper gulden, by the user's choice, and from 1858 the new florin (11.11 g), which was 2.85 lire (derived). After 1858 the florin there is the Austrian one, which the app has, so no separate entry.
 - **Symbol:** Wikipedia's "£" has no source. Propose none.
 - **Pictures:** `Scudo nuovo da 6 lire, 1824.jpg` (CC BY-SA 2.5), `Svanzica obverse.jpg` (CC BY-SA 4.0).
 
@@ -124,5 +125,5 @@ lire of Italy and Naples, Parma's lira (1815–59), the Ionian Islands' thaler a
 - **Liganda** (`https://liganda.ch/ligmohi/<CODE>_ccyunit.html`; codes ITPP, ITSA, ITLV, ITSZ, MT, ME, PLDZ, DESL): already cited by the app for facts (`cite.ts`). Secondary; it names laws and dates but not where it read them.
 - **Kelly 1821** (archive.org `b22012060_0001`), **Tate 1861** (`in.ernet.dli.2015.216243`), **Chalmers 1893**: public domain. Kelly's pages 249, 250, 292, 293, 313, 339 and 340 were read as images; Tate only as OCR.
 - **Gesetzblatt für die Freie Stadt Danzig** (archive.org, from the Jagiellonian Digital Library, `jbc.bj.uj.edu.pl.NDIGCZAS018825_66759976`, `…66759990`, `…66786562`): official texts, quoted briefly.
-- **League of Nations** volumes: already cited by the app. **Wikipedia:** CC BY-SA 4.0. **Pictures:** licences as shown by Commons on 2026-12-18; the files were not opened or cropped.
+- **League of Nations** volumes: already cited by the app. **Wikipedia:** CC BY-SA 4.0. **Pictures:** licences as shown by Commons on 2026-12-18; each file used was looked at on integration.
 - Clio Infra's exchange rates have no figures for Danzig, the Papal States, Piedmont-Sardinia, the Saar or the Knights of Malta. Its "Malta 1809–1824" is in an unstated unit and was not used.

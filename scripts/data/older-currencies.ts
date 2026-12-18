@@ -2695,6 +2695,28 @@ export const OLDER: OlderCurrency[] = [
 		cite: wiki('Mengjiang Bank', 'opened on 1 December 1937, on Gulou West Street in Kalgan')
 	},
 	{
+		// R-120: the Free City of Danzig's gulden. Rates: sources/danzig.ts, curation.ts (1925–27) and
+		// lon-fx.ts (1928–39); its own prices, 1925–38.
+		id: 'X-PLD',
+		name: 'Danzig gulden',
+		aliases: [
+			'Danziger Gulden',
+			'gulden gdański',
+			'Danzig guilder',
+			'Free City of Danzig',
+			'Gdańsk'
+		],
+		issuers: [],
+		region: 'europe',
+		years: [1923, 1939],
+		economy: 'PL-DZ',
+		cite: wiki('Danzig gulden', 'was the currency of the Free City of Danzig from 1923 to 1939'),
+		units: {
+			units: [u(100, 'pfennig')],
+			quote: 'The gulden, divided into 100 Pfennig'
+		}
+	},
+	{
 		// R-096: Kolchak's Siberian notes, valued through the yen (sources/siberia.ts). Put out from late
 		// 1918; from 1919 here, the first year with a rate, so that 1918 doesn't take another rouble's.
 		id: 'X-RUS',

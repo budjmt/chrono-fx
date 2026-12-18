@@ -152,6 +152,18 @@ const CENTS_1940: Row[] = [
 const PERCENT: (Row & { page: string; parity: number })[] = [
 	// Older currencies (../older-currencies.ts).
 	{
+		// R-120: the Free City of Danzig's, at par with the złoty from 2 May 1935.
+		id: 'X-PLD',
+		page: '210',
+		parity: 19.47,
+		from: 1928,
+		values: [100.2, 99.5, 99.7, 99.9, 100.3, 100, 99.7, 71.5, 57.3, 57.4, 57.2, 57],
+		notes: {
+			1935: 'On 2 May 1935 Danzig cut the gulden’s gold by 42%, to the złoty’s.',
+			1939: 'From January to July.'
+		}
+	},
+	{
 		// The table has the milréis, of 1,000 réis (11.96 cents).
 		id: 'X-BRS',
 		page: '208',

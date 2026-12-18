@@ -1075,6 +1075,16 @@ export const FX_PEGS: {
 	note: string;
 	cite: Citation;
 }[] = [
+	// R-120: Danzig's gulden was a twenty-fifth of a pound by law; the League's yearly rates start in 1928.
+	{
+		id: 'X-PLD',
+		to: 'GBP',
+		ratio: 25,
+		years: [1925, 1927],
+		tier: 'C',
+		note: 'Danzig held the gulden at 25 to the pound sterling.',
+		cite: doc('liganda-pldz', 'Fixed British Pound at 1 : 25')
+	},
 	// R-011: the same for exporters all year; the basic rate of 14.40 ended on 6 October.
 	{
 		id: 'ATS',

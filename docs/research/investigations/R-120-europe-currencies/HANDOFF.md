@@ -105,3 +105,14 @@ On integration: m0-data-sources.md (a dated pass), deep-history-backlog.md and d
 ## Follow-up tasks
 
 None opened. Candidates: Norway's price index before 1816 (its unit, then Norway as issuer of the Danish money); the old Piedmontese lira.
+
+## Review (Claude Code, 2026-12-18)
+
+Integrated, as the user decided: places 1 to 5. The perper and the onza are left for later (R-122). Departures from the proposal:
+
+- **Maltese scudo, 1801–1825:** by the Sicilian dollar's silver (9.10 g, tier C), not by sterling's 12 scudi carried back (D). Sterling was paper until 1821,
+  so the later rating would have carried its fall into the scudo.
+- **Links:** all six are shown and not used to convert. Danzig's 0.70 reichsmark was "a favourable exchange rate": the market's was about 0.47.
+- **Lombardo-Venetian lira to `X-AHG`:** 2.85 lire from 1 November 1858, not 3. Three was its ratio to the old convention gulden, which the new florin replaced.
+- **Sardinian lira:** gains the symbol "L.", from its own coins.
+- **Pictures:** `Dritto e rovescio Scudo 1853.png`, first listed for the Papal States, is a Lombardo-Venetian scudo by its own description. Not used there.

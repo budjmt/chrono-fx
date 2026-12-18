@@ -709,6 +709,94 @@ export const ANCIENT: Currency[] = [
 		wiki: 'Two Sicilies ducat'
 	},
 	{
+		id: 'X-ITR',
+		name: 'Roman scudo',
+		aliases: [
+			'scudo romano',
+			'scudo pontificio',
+			'Papal scudo',
+			'baiocco',
+			'baiocchi',
+			'paolo',
+			'Papal States',
+			'Rome'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// R-120. From the silver of 1753 (Liganda): scudi were struck long before (data-starts.ts).
+		validFrom: 1753,
+		validTo: 1866,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Roman scudo'
+	},
+	{
+		id: 'X-ITH',
+		name: 'Papal lira',
+		aliases: ['lira pontificia', 'lire', 'Papal States', 'Rome'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// R-120.
+		validFrom: 1866,
+		validTo: 1870,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Papal lira'
+	},
+	{
+		id: 'X-ITS',
+		name: 'Sardinian lira',
+		aliases: ['lira sarda', 'lira nuova', 'lire', 'Kingdom of Sardinia', 'Piedmont', 'Savoy'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// R-120. The new lira of 1816, not the old Piedmontese one or the island's.
+		validFrom: 1816,
+		validTo: 1861,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Sardinian lira'
+	},
+	{
+		id: 'X-ITV',
+		name: 'Lombardo-Venetian lira',
+		aliases: [
+			'lira austriaca',
+			'Austrian lira',
+			'svanzica',
+			'lire',
+			'Lombardy',
+			'Venetia',
+			'Milan',
+			'Venice'
+		],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// R-120. By the decree of 1 November 1823, to its demonetisation on 31 October 1858.
+		validFrom: 1823,
+		validTo: 1858,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Lombardo-Venetian lira'
+	},
+	{
+		id: 'X-MTS',
+		name: 'Maltese scudo',
+		aliases: ['scudo maltese', 'skud Malti', 'scudi', 'tarì', 'Knights of Malta', 'Malta'],
+		minorUnits: 2,
+		issuers: [],
+		region: 'europe',
+		// R-120. From the silver of about 1755 (data-starts.ts) to sterling's introduction on 25 December 1825.
+		validFrom: 1755,
+		validTo: 1825,
+		kind: 'national',
+		metal: 'XAG',
+		wiki: 'Maltese scudo'
+	},
+	{
 		id: 'X-BEB',
 		name: 'Brabant groot',
 		aliases: [
@@ -10237,6 +10325,124 @@ const TWO_SICILIES_STANDARDS: Standard[] = [
 	}
 ];
 
+/** Rome's scudo and the Papal lira by their silver (R-120, 2026-12-18). */
+const ROMAN_SCUDO_STANDARDS: Standard[] = [
+	{
+		years: [1753, 1817],
+		grams: 24.52982,
+		tier: 'C',
+		how: 'From 1753 the scudo was 24.53 g of fine silver. Kelly (1821) has 403 grains of English standard silver, 24.16 g fine (derived), 1.5% less. The value is the silver scudo’s: large sums were paid in the notes of two Roman banks, “constantly at a discount” (p. 293). French money was official in about 1809–1814.',
+		cites: [
+			doc('liganda-itpp', "24'529.82mg AG fine"),
+			book('kelly-cambist-1821', 293, [
+				'403 Grains of English standard silver',
+				'constantly at a discount'
+			])
+		],
+		source: 'liganda-itpp'
+	},
+	{
+		years: [1818, 1834],
+		grams: 24.22572,
+		tier: 'C',
+		how: 'The mint ordinance of 25 March 1818 took the scudo to 24.23 g of fine silver.',
+		cites: [doc('liganda-itpp', "24'225.72mg AG fine")],
+		source: 'liganda-itpp'
+	},
+	{
+		years: [1835, 1866],
+		grams: 24.2082,
+		tier: 'C',
+		how: 'From 10 January 1835 the scudo was 26.898 g of silver at 900 thousandths, 24.21 g fine. It became 5.375 lire of 4.5 g in 1866: 24.19 g (derived).',
+		cites: [doc('liganda-itpp', "24'208.20mg AG fine")],
+		source: 'liganda-itpp'
+	}
+];
+const PAPAL_LIRA_STANDARDS: Standard[] = [
+	{
+		years: [1866, 1870],
+		grams: 4.5,
+		tier: 'C',
+		how: 'The French franc’s silver: 4.5 g fine, in the five-lira piece. Smaller silver was 835 thousandths fine.',
+		cites: [
+			doc('liganda-itpp', "4'500.00mg AG fine"),
+			wiki(
+				'Papal lira',
+				'The lira, was introduced with the same value of the French franc and the Italian lira'
+			)
+		],
+		source: 'liganda-itpp'
+	}
+];
+
+/** The Sardinian lira of 1816: the franc's silver (R-120). */
+const SARDINIAN_LIRA_STANDARDS: Standard[] = [
+	{
+		years: [1816, 1861],
+		grams: 4.5,
+		tier: 'C',
+		how: 'The mint ordinance of 6 August 1816: 5 g of silver at 900 thousandths, 4.5 g fine, as the French franc. Kelly (1821, p. 339) says pieces “of the value of the French Franc, which are called Nuove Lire” had been coined.',
+		cites: [
+			doc('liganda-itsa', "4'500.00mg AG fine"),
+			wiki('Sardinian lira', 'was equal in value to the French franc (4.5 grams of silver)'),
+			book(
+				'kelly-cambist-1821',
+				339,
+				'of the value of the French Franc, which are called Nuove Lire'
+			)
+		],
+		source: 'liganda-itsa'
+	}
+];
+
+/** The lira austriaca: a sixth of the convention thaler (R-120). */
+const LOMBARDO_VENETIAN_STANDARDS: Standard[] = [
+	{
+		years: [1823, 1858],
+		grams: 3.89788,
+		tier: 'C',
+		how: '3.898 g of fine silver, a third of the convention gulden. At the legal 87 Italian lire to 100 it would be 3.915 g (derived), 0.4% more.',
+		cites: [
+			doc('liganda-itlv', ["3'897.88mg AG fine", '100 : 87 Italian Lire']),
+			wiki(
+				'Lombardo-Venetian lira',
+				'The lira was made of 4.33 grams of silver (with 9/10 of purity).'
+			)
+		],
+		source: 'liganda-itlv'
+	}
+];
+
+/** Malta's scudo: the Order's silver, then the Sicilian dollar's (R-120). */
+const MALTESE_SCUDO_STANDARDS: Standard[] = [
+	{
+		years: [1755, 1800],
+		grams: 9.89378,
+		tier: 'C',
+		how: 'From about 1755 the scudo was 9.894 g of fine silver. Kelly (1821, p. 250) has the piece of 30 tarì, 2½ scudi, at 458¼ grains, ten twelfths fine: 9.898 g a scudo (derived).',
+		cites: [
+			doc('liganda-mt', "9'893.78mg AG fine"),
+			book('kelly-cambist-1821', 250, 'the silver is to be 10 Carats')
+		],
+		source: 'liganda-mt'
+	},
+	{
+		years: [1801, 1825],
+		grams: (877.75 * 0.06479891 * 12) / 30 / 2.5,
+		tier: 'C',
+		how: 'The Order’s coins went out of use after 1800, and scudi were counted in Sicilian dollars at 2½ (30 tarì of Malta). That dollar, 12 of the 30 Sicilian tarì in an onza of 877¾ grains of fine silver, held 22.75 g: 9.10 g a scudo (derived). Sterling’s rating of 12 scudi to the pound (1826) is close: 9.4 g at 15½ of silver to one of gold (derived).',
+		cites: [
+			book('kelly-cambist-1821', 249, [
+				'which are now nearly out of circulation',
+				'Accounts are kept in this Island in Scudi of 12 Tari'
+			]),
+			book('kelly-cambist-1821', 313, 'English Grains of fine silver'),
+			doc('liganda-mt', 'Rating of the Sicilian 12 Tarì in silver at 2½ Maltese Scudo')
+		],
+		source: 'kelly-cambist-1821'
+	}
+];
+
 /** The Brazilian real from 1747, when the gold peça was raised to 7,040 réis in Brazil (R-024). */
 const BRAZIL_PEÇA_STANDARDS: Standard[] = [
 	{
@@ -12391,6 +12597,11 @@ export const ANCIENT_FX: AncientSeries[] = [
 	{ id: 'X-BRS', hub: 'XAU', reach: 0, anchors: anchorsOf(BRAZIL_PEÇA_STANDARDS) },
 	{ id: 'X-DES', hub: 'XAG', reach: 0, anchors: anchorsOf(SOUTH_GERMAN_STANDARDS) },
 	{ id: 'X-ITN', hub: 'XAG', reach: 0, anchors: anchorsOf(TWO_SICILIES_STANDARDS) },
+	{ id: 'X-ITR', hub: 'XAG', reach: 0, anchors: anchorsOf(ROMAN_SCUDO_STANDARDS) },
+	{ id: 'X-ITH', hub: 'XAG', reach: 0, anchors: anchorsOf(PAPAL_LIRA_STANDARDS) },
+	{ id: 'X-ITS', hub: 'XAG', reach: 0, anchors: anchorsOf(SARDINIAN_LIRA_STANDARDS) },
+	{ id: 'X-ITV', hub: 'XAG', reach: 0, anchors: anchorsOf(LOMBARDO_VENETIAN_STANDARDS) },
+	{ id: 'X-MTS', hub: 'XAG', reach: 0, anchors: anchorsOf(MALTESE_SCUDO_STANDARDS) },
 	{ id: 'X-ESM', hub: 'XAG', reach: REACH, anchors: anchorsOf(MARAVEDI_STANDARDS) },
 	{ id: 'X-INT', hub: 'XAG', reach: REACH, anchors: anchorsOf(TANKA_STANDARDS) },
 	{ id: 'X-INV', hub: 'XAG', reach: REACH, anchors: anchorsOf(PRATIHARA_STANDARDS) },

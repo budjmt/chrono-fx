@@ -6,6 +6,7 @@
  * Each run is chained into the main series where the two overlap (scripts/data/build-history.ts,
  * fillGaps), so only year-on-year movements matter, not the base.
  */
+import { DANZIG_CPI, PL_DZ } from './danzig.js';
 import { GIBRALTAR_IRP } from './gibraltar.js';
 import { FALKLANDS_CPI, SAINT_HELENA_CPI } from './ilo-yearbooks.js';
 import { yearMean } from '../monthly.js';
@@ -24,6 +25,7 @@ export interface YearbookCpi {
 		| 'cbn-2002'
 		| 'wb-rou-1991'
 		| 'lon-syb-1931-32'
+		| 'lon-syb-1934-35'
 		| 'lon-syb-1938-39'
 		| 'lon-syb-1942-44'
 		| 'oecd-yugoslavia'
@@ -313,6 +315,20 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 			]
 				.filter(Boolean)
 				.join(' ')
+	},
+	// R-120: the Free City of Danzig's cost of living (danzig.ts).
+	{
+		area: PL_DZ,
+		source: 'lon-syb-1938-39',
+		where: 'cost of living, Danzig',
+		values: DANZIG_CPI,
+		seed: true,
+		sourceOf: (y) => (y <= 1934 ? 'lon-syb-1934-35' : undefined),
+		tier: () => 'B',
+		scope: (y) =>
+			y <= 1934
+				? 'Printed in the 1934/35 yearbook (p. 231), with 1913–14 as 100.'
+				: 'Printed in the 1938/39 yearbook (p. 235), with 1929 as 100; joined to the earlier figures at 1934 (derived).'
 	},
 	// R-021: the Falklands' and Saint Helena's indices, from the ILO's printed yearbooks.
 	{

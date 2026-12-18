@@ -1897,6 +1897,47 @@ export const CONTEXT: Record<
 		context:
 			'Iraq’s official consumer price index for 1979–1987 (Central Statistical Organization), which no database carries; transcribed from the printed table and chained to the World Bank series at 1978. Iraq published nothing for 1988–1989, and the World Bank series restarts in 1990 on a different base, so conversions across those years are unavailable.'
 	},
+	'liganda-itpp': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Roman scudo from 1753 and the Papal lira of 1866 by their silver, as Liganda works it out from the mint laws; within 2% of Kelly’s figure of 1821.'
+	},
+	'liganda-itsa': {
+		group: 'fx',
+		tier: 'C',
+		context: 'The Sardinian lira of 1816 by its silver: 4.5 g, the French franc’s.'
+	},
+	'liganda-itlv': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The lira of Lombardy–Venetia by its silver, 1823–1858: 3.898 g, a third of Austria’s convention gulden.'
+	},
+	'liganda-mt': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Maltese scudo by its silver, about 1755–1800, which Kelly’s figure of 1821 confirms.'
+	},
+	'kelly-cambist-1821': {
+		group: 'fx',
+		tier: 'C',
+		context:
+			'The Maltese scudo, 1801–1825: two fifths of the Sicilian dollar, whose silver a London handbook for merchants gives in 1821.'
+	},
+	'lon-memorandum-1926': {
+		group: 'fx',
+		tier: 'B',
+		context:
+			'The Danzig gulden’s first rates, December 1923 and 1924: New York’s monthly figures, as the League of Nations printed them.'
+	},
+	'lon-syb-1934-35': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'The cost of living in the Free City of Danzig, 1925–1934, transcribed from the printed table.'
+	},
 	'lon-syb-1931-32': {
 		group: 'prices',
 		tier: 'B',
@@ -1907,7 +1948,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Egypt’s cost of living for 1929–1938 (Cairo), replacing Clio Infra’s figures, which fall far below the index after 1920; transcribed from the printed table and chained at 1939, where Clio Infra rejoins it. Egypt’s earlier years are moved to join the index at 1920.'
+			'Egypt’s cost of living for 1929–1938 (Cairo), replacing Clio Infra’s figures, which fall far below the index after 1920; transcribed from the printed table and chained at 1939, where Clio Infra rejoins it. Egypt’s earlier years are moved to join the index at 1920. Also Danzig’s cost of living, 1935–1938.'
 	},
 	'lon-syb-1942-44': {
 		group: 'prices',

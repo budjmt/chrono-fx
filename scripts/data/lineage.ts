@@ -2655,6 +2655,38 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: '“When the Italian lira replaced the coinage of the House of Bourbon in 1861, a rate of 1 piastra = 5.1 lire was established.” The piastra was 120 grana, 1.2 ducats: 4.25 lire a ducat (derived).'
 	}),
+	// R-120: the Papal, Sardinian, Lombardo-Venetian and Maltese money, and Danzig's. All shown, not used
+	// to convert: the lira's yearly values begin in 1862, and Danzig's annexation rate wasn't the market's.
+	link('X-ITR', 'X-ITH', '1866', 1 / 5.375, 'C', {
+		...WIKI('Roman scudo', '2026-12-18'),
+		informational: true,
+		note: 'Pius IX replaced the scudo with a lira equal to the franc: “The exchange rate used was 5.375 lire = 1 scudo.” By their silver it is 5.380 (derived). Each converts by its own value, not through this link.'
+	}),
+	link('X-ITH', 'ITL', '1870', 1, 'B', {
+		...WIKI('Papal lira', '2026-12-18'),
+		informational: true,
+		note: '“With the annexation of the Papal States to Italy in 1870, the Papal lira was replaced by the Italian lira at par.” Each converts by its own value, not through this link.'
+	}),
+	link('X-ITS', 'ITL', '1861-03-17', 1, 'B', {
+		...WIKI('Sardinian lira', '2026-12-18'),
+		informational: true,
+		note: '“The Sardinian lira was replaced at par by the Italian lira in 1861, as a consequence of the process of Italian unification.” The Italian lira here starts in 1862. Each converts by its own value, not through this link.'
+	}),
+	link('X-ITV', 'X-AHG', '1858-11-01', 2.85, 'C', {
+		...WIKI('Lombardo-Venetian lira', '2026-12-18'),
+		informational: true,
+		note: 'Austria’s new florin of 100 soldi was extended to Lombardy–Venetia on 1 November 1858 (Italian Wikipedia, “Lira austriaca”). By silver it was 2.85 lire: 11.11 g (a thaler of 16⅔ g was 1½ florins) against 3.898 g (derived). The lira had been a third of the old convention gulden, a heavier coin, which is not the gulden shown here for 1797–1857: that is Vienna’s paper money. Each converts by its own value, not through this link.'
+	}),
+	link('X-MTS', 'GBP', '1825-12-25', 12, 'B', {
+		...WIKI('Maltese scudo', '2026-12-18'),
+		informational: true,
+		note: 'Sterling replaced the scudo in Malta “at a rate of £1 to 12 scudi (or 1 scudo = 1s. 8d.)”; some scudi stayed in use until 1886. Each converts by its own value, not through this link.'
+	}),
+	link('X-PLD', 'X-DER', '1939-09-01', 1 / 0.7, 'B', {
+		...WIKI('Danzig gulden', '2026-12-18'),
+		informational: true,
+		note: 'On the day Germany annexed Danzig the reichsmark became legal tender at 0.70 to the gulden, “a favourable exchange rate for inhabitants of Danzig, since the actual exchange rate was around 47 reichspfennig per gulden”. Bank assets were converted at 0.47. Each converts by its own value, not through this link.'
+	}),
 	// R-024: Vienna's pound of 240 pfennigs was the gulden of 60 kreuzer (Pribram's series, in
 	// Allen–Unger, is the same in every year); shown, not used to convert.
 	link('X-ATP', 'X-AHG', '1754', 1, 'C', {

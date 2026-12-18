@@ -704,6 +704,13 @@ export const FILED_UNDER: Record<string, string[]> = {
 	'X-SED': ['SE', 'FI'], // Sweden–Finland
 	'X-DES': ['DE'], // Frankfurt, Bavaria, Baden, Württemberg, Hohenzollern
 	'X-ITN': ['IT'], // the Kingdom of the Two Sicilies
+	// R-120: the Papal States, the Kingdom of Sardinia, Lombardy–Venetia, the Knights' Malta, Danzig
+	'X-ITR': ['IT'],
+	'X-ITH': ['IT'],
+	'X-ITS': ['IT'],
+	'X-ITV': ['IT'],
+	'X-MTS': ['MT'],
+	'X-PLD': ['PL'],
 	'X-BEG': ['BE', 'NL', 'FR'], // Flanders: Belgium, Zeeland Flanders, French Flanders
 	'X-ESB': ['ES'], // Catalonia
 	'X-ESV': ['ES'], // the Kingdom of Valencia
@@ -780,6 +787,12 @@ export const PLACES: Record<string, string[]> = {
 	'X-ROW': ['Wallachia'],
 	'X-BEB': ['Brabant'],
 	'X-ITN': ['Two Sicilies', 'Naples'],
+	'X-ITR': ['Papal States', 'Rome'],
+	'X-ITH': ['Papal States', 'Rome'],
+	'X-ITS': ['Sardinia', 'Piedmont'],
+	'X-ITV': ['Lombardy', 'Venetia'],
+	'X-MTS': ['Malta'],
+	'X-PLD': ['Danzig'],
 	'X-BEG': ['Flanders'],
 	'X-ESB': ['Catalonia'],
 	'X-ESV': ['Valencia'],
@@ -3616,6 +3629,41 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
  * note: a weight, a grain, a bar) is drawn whole, in its frame. Chosen by eye for one clear object of the currency's own era; Nazi-era coins (with a swastika) are avoided.
  */
 export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
+	// R-120
+	'X-PLD': {
+		file: '5guldenow gdansk.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver 5 gulden of the Free City of Danzig, 1923'
+	},
+	'X-ITR': {
+		file: 'Scudo pontificio, 1846.jpg',
+		shape: 'coin',
+		crop: { x: 0.51, y: 0, width: 0.49, height: 1 },
+		alt: 'Silver scudo of Gregory XVI, 1846'
+	},
+	'X-ITH': {
+		file: 'Papal States 20 Lire.png',
+		shape: 'coin',
+		alt: 'Gold 20 lire of Pius IX, 1866–1870'
+	},
+	'X-ITS': {
+		file: 'Carlo Felice 1 lira genova.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver lira of Charles Felix, Genoa, 1828'
+	},
+	'X-ITV': {
+		file: 'Svanzica reverse.jpg',
+		shape: 'coin',
+		alt: 'Silver 20 kreuzer (svanzica) of Ferdinand I, Milan, 1843, which passed for a lira'
+	},
+	'X-MTS': {
+		file: 'Hompesch Tari 1798 2070482.jpg',
+		shape: 'coin',
+		crop: 'left',
+		alt: 'Silver 30 tarì (2½ scudi) of Grand Master Hompesch, Malta, 1798'
+	},
 	'X-AOM': {
 		file: 'Portuguese Angola, 1 makuta 1814.jpg',
 		shape: 'coin',
@@ -4634,6 +4682,42 @@ export const PICTURE_YEARS: Record<string, number> = {
  * like the rest.
  */
 export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
+	// R-120
+	'X-PLD': [
+		{
+			file: 'DAN-63-Bank von Danzig-20 Gulden (1937) (cropped).jpg',
+			shape: 'note',
+			alt: '20 gulden note of the Bank of Danzig, 1937'
+		}
+	],
+	'X-ITR': [
+		{
+			file: '100 Scudi pontifici, banconota.jpg',
+			shape: 'note',
+			alt: 'Treasury bond for 100 scudi of the Papal States, 1848'
+		}
+	],
+	'X-ITS': [
+		{
+			file: '20 Lire CAlberto 1849.jpg',
+			shape: 'coin',
+			alt: 'Gold 20 lire of Charles Albert, 1849'
+		}
+	],
+	'X-ITV': [
+		{
+			file: 'Scudo nuovo da 6 lire, 1824.jpg',
+			shape: 'coin',
+			alt: 'Silver scudo of 6 lire of Francis I, 1824'
+		}
+	],
+	'X-MTS': [
+		{
+			file: '2 Scudi di Ramon Despuig.jpg',
+			shape: 'coin',
+			alt: 'Silver 2 scudi of Grand Master Despuig, Malta, 1738'
+		}
+	],
 	// Currencies whose only picture was a flag: their notes and coins, found by hand on Commons.
 	ADP: [
 		{
@@ -9562,6 +9646,25 @@ export interface CuratedNotation extends Notation {
 	cite: Citation;
 }
 export const NOTATIONS: Record<string, CuratedNotation> = {
+	// R-120
+	'X-PLD': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Gesetzblatt für die Freie Stadt Danzig 1935, no. 36 (2 May), § 12, a fine',
+			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS018825_66786565',
+			'bis zu 3000 G'
+		)
+	},
+	'X-ITS': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'20 lire of Charles Albert, 1849, reverse',
+			'https://commons.wikimedia.org/wiki/File:20_Lire_CAlberto_1849.jpg',
+			'L. 20'
+		)
+	},
 	// Réis by the thousand: 60,500 réis written 60$500, and Brazil's with "Rs" before (R-075).
 	'X-PTR': {
 		decimal: '$',
@@ -11232,6 +11335,23 @@ export const CITED_SYMBOLS: Record<
 	string,
 	{ symbol: string; cite: Citation; also?: Citation; note?: string }
 > = {
+	// R-120
+	'X-PLD': {
+		symbol: 'G',
+		cite: read(
+			'Gesetzblatt für die Freie Stadt Danzig 1923, no. 89 (7 November), p. 1189',
+			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS018825_66759990',
+			'Die amtliche Abkürzung für den Gulden ist G (ein großes lateinisches G ohne Punkt)'
+		)
+	},
+	'X-ITS': {
+		symbol: 'L.',
+		cite: read(
+			'20 lire of Charles Albert, 1849, reverse',
+			'https://commons.wikimedia.org/wiki/File:20_Lire_CAlberto_1849.jpg',
+			'L. 20'
+		)
+	},
 	// Ancient units' own signs, as encoded in Unicode.
 	'X-XRD': {
 		symbol: '𐆖',

@@ -158,10 +158,11 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-117](#r-117) | Events for currencies in use that have none, and events since 2000               | P2  | claimed    | Claude Code | R-100                                        |
 | [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | done       | Claude Code |                                              |
 | [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | handed-off | Claude Code | R-024                                        |
-| [R-120](#r-120) | Currencies still missing: Europe                                                 | P3  | handed-off | Claude Code | R-024                                        |
+| [R-120](#r-120) | Currencies still missing: Europe                                                 | P3  | done       | Claude Code | R-024                                        |
 | [R-121](#r-121) | A second picture for currencies that have only one                               | P3  | claimed    | Claude Code | R-086                                        |
+| [R-122](#r-122) | The Montenegrin perper and the Sicilian onza                                     | P3  | open       |             | R-120                                        |
 
-Next free ID: **R-122**.
+Next free ID: **R-123**.
 
 ---
 
@@ -4877,11 +4878,12 @@ Fiume's krone; the Swiss cantons' money before the franc of 1850; Norway's money
 - **Acceptance:** S1–S5; at least five proposed in full, or the searches that failed recorded.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Which currencies to add, and their codes, is
   the user's decision: propose a ranked list with evidence before changing the catalogue.
-- **Researched 2026-12-18 by Claude Code**, waiting on the user's decision. Eight currencies proposed in seven places: the Danzig gulden; the
-  Roman scudo with the Papal lira; the Sardinian lira; the Maltese scudo; the Lombardo-Venetian lira; the Montenegrin perper; the Sicilian
-  onza. Recommended: the first five places. Not proposed: the Saar's francs (the French franc), Fiume's krone and Ukraine's money (no
-  usable rates), the Swiss cantons' (`CHF` covers the main one), Norway's (Danish money, which the app has). Nothing in the catalogue has changed.
+- **Researched 2026-12-18 by Claude Code.** Eight currencies proposed in seven places. Not proposed: the Saar's francs (the French franc),
+  Fiume's krone and Ukraine's money (no usable rates), the Swiss cantons' (`CHF` covers the main one), Norway's (Danish money, which the app has).
   [Report](investigations/R-120-europe-currencies/REPORT.md) · [Handoff](investigations/R-120-europe-currencies/HANDOFF.md).
+- **Integrated 2026-12-18 by Claude Code** (commit `R-120: …`), as the user decided: the Danzig gulden (`X-PLD`, with Danzig's own prices, `PL-DZ`), the
+  Roman scudo (`X-ITR`), the Papal lira (`X-ITH`), the Sardinian lira (`X-ITS`), the Maltese scudo (`X-MTS`) and the Lombardo-Venetian lira (`X-ITV`).
+  The user left the Montenegrin perper and the Sicilian onza for later: [R-122](#r-122).
 
 <a id="r-121"></a>
 
@@ -4899,3 +4901,20 @@ dirham, taka, Barbadian dollar, Turkish lira and South Korean hwan among them.
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate findings that
   follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence question or a choice between
   two defensible sources goes to the user first.
+
+<a id="r-122"></a>
+
+### R-122 · The Montenegrin perper and the Sicilian onza
+
+P3 · Suited to: Claude Code, Deep Research · Origin: [R-120](#r-120), left for later by the user (2026-12-18)
+
+R-120 drafted both entries ([report, §§6–7](investigations/R-120-europe-currencies/REPORT.md)); neither was added. The perper (1906–1918) can be
+valued only to 1914, at par with the Austrian krone. The onza (1785–1820) has two sources for about 57 g of silver and one, Liganda, for 62 g, and no
+picture with a free licence.
+
+- **Question:** what was the perper worth in 1915–1918, in kronen or at Cetinje's or Vienna's rates? Which silver is right for the onza, and is
+  there a picture that may be used?
+- **Leads (unverified):** Wikipedia's two paper perpera to the krone in 1917; Fabris (2015) on the perper, which cbcg.me would not serve to a script, so a
+  person would have to save it; the Sicilian mint ordinance of 22 July 1785 itself.
+- **Acceptance:** S1–S5; for each, an entry ready to add, or what was searched.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Adding either currency is the user's decision.

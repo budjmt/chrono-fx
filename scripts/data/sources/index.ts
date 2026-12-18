@@ -3172,6 +3172,106 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://deriv.nls.uk/dcn23/1912/5390/191253905.23.pdf'
 		}
 	},
+	'liganda-itpp': {
+		id: 'liganda-itpp',
+		name: 'Liganda — Monetary History: Papal States (Italy) (silver of the scudo and the Papal lira)',
+		url: 'https://liganda.ch/ligmohi/ITPP_ccyunit.html',
+		license: 'Facts, cited (Liganda)',
+		ref: {
+			type: 'webpage',
+			title: 'Monetary History: Papal States (Italy)',
+			container: 'Liganda',
+			url: 'https://liganda.ch/ligmohi/ITPP_ccyunit.html',
+			retrieved: '2026-12-18'
+		}
+	},
+	'liganda-itsa': {
+		id: 'liganda-itsa',
+		name: 'Liganda — Monetary History: Sardinia-Piedmont (Italy) (silver of the lira of 1816)',
+		url: 'https://liganda.ch/ligmohi/ITSA_ccyunit.html',
+		license: 'Facts, cited (Liganda)',
+		ref: {
+			type: 'webpage',
+			title: 'Monetary History: Sardinia-Piedmont (Italy)',
+			container: 'Liganda',
+			url: 'https://liganda.ch/ligmohi/ITSA_ccyunit.html',
+			retrieved: '2026-12-18'
+		}
+	},
+	'liganda-itlv': {
+		id: 'liganda-itlv',
+		name: 'Liganda — Monetary History: Lombardy-Venice (Italy) (silver of the lira of 1823)',
+		url: 'https://liganda.ch/ligmohi/ITLV_ccyunit.html',
+		license: 'Facts, cited (Liganda)',
+		ref: {
+			type: 'webpage',
+			title: 'Monetary History: Lombardy-Venice (Italy)',
+			container: 'Liganda',
+			url: 'https://liganda.ch/ligmohi/ITLV_ccyunit.html',
+			retrieved: '2026-12-18'
+		}
+	},
+	'liganda-mt': {
+		id: 'liganda-mt',
+		name: 'Liganda — Monetary History: Malta (silver of the scudo)',
+		url: 'https://liganda.ch/ligmohi/MT_ccyunit.html',
+		license: 'Facts, cited (Liganda)',
+		ref: {
+			type: 'webpage',
+			title: 'Monetary History: Malta',
+			container: 'Liganda',
+			url: 'https://liganda.ch/ligmohi/MT_ccyunit.html',
+			retrieved: '2026-12-18'
+		}
+	},
+	'kelly-cambist-1821': {
+		id: 'kelly-cambist-1821',
+		name: 'Kelly, The Universal Cambist (1821): the silver of the Maltese scudo',
+		url: 'https://archive.org/details/b22012060_0001',
+		license: 'Public domain (published 1821)',
+		ref: {
+			type: 'book',
+			author: 'Kelly, P.',
+			date: '1821',
+			title: 'The universal cambist, and commercial instructor (2nd ed., Vol. 1)',
+			detail: 'Malta, pp. 249–250; Sicily, p. 313',
+			publisher: 'London',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/b22012060_0001'
+		}
+	},
+	'lon-memorandum-1926': {
+		id: 'lon-memorandum-1926',
+		name: 'League of Nations, Memorandum on Currency and Central Banks 1913–1925: the Danzig gulden in New York',
+		url: 'https://archive.org/details/memorandumoncurr0001leag',
+		license: 'League of Nations publication',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1926',
+			title: 'Memorandum on currency and central banks 1913–1925',
+			detail: 'Rates on New York, p. 116',
+			publisher: 'League of Nations',
+			container: 'Internet Archive',
+			url: 'https://archive.org/details/memorandumoncurr0001leag'
+		}
+	},
+	'lon-syb-1934-35': {
+		id: 'lon-syb-1934-35',
+		name: 'League of Nations, Statistical Year-Book 1934/35, cost of living',
+		url: 'https://deriv.nls.uk/dcn23/1912/5386/191253860.23.pdf',
+		license: 'League of Nations publication (digitised by the National Library of Scotland)',
+		ref: {
+			type: 'book',
+			author: 'League of Nations',
+			date: '1935',
+			title: 'Statistical year-book of the League of Nations 1934/35',
+			detail: 'Cost of living, p. 231',
+			publisher: 'League of Nations',
+			container: 'National Library of Scotland, League of Nations digitised collection',
+			url: 'https://deriv.nls.uk/dcn23/1912/5386/191253860.23.pdf'
+		}
+	},
 	'lon-syb-1931-32': {
 		id: 'lon-syb-1931-32',
 		name: 'League of Nations, Statistical Year-Book 1931/32, table 135 a)',
@@ -3198,7 +3298,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'League of Nations',
 			date: '1939',
 			title: 'Statistical year-book of the League of Nations 1938/39',
-			detail: 'Table 122, p. 234',
+			detail: 'Table 122, pp. 234–235',
 			publisher: 'League of Nations',
 			container: 'National Library of Scotland, League of Nations digitised collection',
 			url: 'https://deriv.nls.uk/dcn23/1912/5387/191253872.23.pdf'

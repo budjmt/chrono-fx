@@ -1,7 +1,7 @@
 # R-120: currencies still missing, Europe
 
 The brief is the task's section in [BACKLOG.md](../../BACKLOG.md#r-120). Started 2026-12-18 by Claude Code, in research
-mode. Which currencies to add, and their codes, is the user's decision: nothing in the catalogue has changed.
+mode. The user chose six of the eight on 2026-12-18, which were then integrated; the other two are R-122.
 
 - Baseline: `main` at `2e26324c`; `static/data/core/catalog.json` and `history.json` as committed.
 - Findings, ranked: [REPORT.md](REPORT.md)

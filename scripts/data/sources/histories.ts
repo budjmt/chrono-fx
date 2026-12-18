@@ -5214,6 +5214,79 @@ export const HISTORIES: History[] = [
 			)
 		]
 	},
+	// R-120
+	{
+		id: 'X-PLD',
+		excerpts: [
+			en(
+				wiki(
+					'Danzig gulden',
+					'The gulden was introduced at a value of 25 gulden = 1 pound sterling, or 9.6d sterling per gulden.'
+				)
+			),
+			en(
+				wiki(
+					'Danzig gulden',
+					'On 30 September the reichsmark became the sole currency on the territory of the former free city. Notes and coins of 5 and 10 gulden were withdrawn that day and could be exchanged for reichsmarks until 15 October.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITR',
+		excerpts: [
+			en(
+				wiki(
+					'Roman scudo',
+					"In 1808, the Papal States were annexed by France, and the French franc circulated officially. When the Pope's authority was restored in 1814, the scudo was restored as the currency. However, outside Rome solely the coinage of Bologna was resumed. In 1849, another Roman Republic was established which issued coins centrally and in Ancona."
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITH',
+		excerpts: [
+			en(
+				wiki(
+					'Papal lira',
+					'In 1866 Pope Pius IX, whose temporal domain had been reduced to only the province of Latium, decided to match its coinage to the Latin Monetary Union. The Papal States was never a formal member of that currency union, but this coinage was used in all of its neighboring countries.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITS',
+		excerpts: [
+			en(
+				wiki(
+					'Sardinian lira',
+					'Since the Sardinian lira was little more than another version of the French franc, it could circulate also in France, and the French coins could circulate in Piedmont (the mainland part of the Kingdom of Sardinia). The Sardinian lira was replaced at par by the Italian lira in 1861, as a consequence of the process of Italian unification.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-ITV',
+		excerpts: [
+			en(
+				wiki(
+					'Lombardo-Venetian lira',
+					'Due to the heavy consequences of the war, Austria was not able to immediately produce the new currency when it took possession of the territory in 1814. Hence the Napoleonic Italian lira continued to be a legal tender for eight years after the fall of its inventor. The first issue of the Austrian currency was possible only in 1822. The new lire had a lower value than their French-Italian predecessors, which weighed 5 grams.'
+				)
+			)
+		]
+	},
+	{
+		id: 'X-MTS',
+		excerpts: [
+			en(
+				wiki(
+					'Maltese scudo',
+					"During the French occupation of Malta in 1798, the French authorities melted down some of the silver from the island's churches and struck it into 15 and 30 tarì coins from the 1798 dies of Grandmaster Hompesch. After the Maltese rebellion, gold and silver ingots were stamped with a face value in grani, tarì and scudi and they briefly circulated as coinage in Valletta and the surrounding area."
+				)
+			)
+		]
+	},
 	{
 		id: 'X-XTF',
 		excerpts: [

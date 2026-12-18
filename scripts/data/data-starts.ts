@@ -14,6 +14,9 @@ export const DATA_STARTS: ReadonlySet<string> = new Set([
 	// From the first year of McCusker's table (Pennsylvania's was founded in 1681–82).
 	'X-PAC',
 	'X-SCC',
+	// Liganda's silver standards begin in 1753 and about 1755; both scudi are centuries older (R-120).
+	'X-ITR', // Roman scudo
+	'X-MTS', // Maltese scudo
 	// Series that begin in a year of the source's choosing.
 	'X-ESB', // Catalan lliura: Feliu's series, 1491–1808
 	'X-BEB', // Brabant groot: Van der Wee's series

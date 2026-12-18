@@ -1605,6 +1605,35 @@ describe('golden: data backlog (2026-11-30)', () => {
 		expect(at(rus, 1918) ?? null).toBeNull();
 	});
 
+	it('values the Danzig gulden by the League’s rates, with its own prices (R-120)', () => {
+		const pld = history.fx['X-PLD']!;
+		near(at(pld, 1924)!, 5.6667, 1e-4); // the mean of twelve months
+		near(at(pld, 1926)! / at(history.fx.GBP!, 1926)!, 25, 1e-5); // the law’s 25 to the pound
+		near(at(pld, 1938)!, 59.1 / (0.1947 * 57.2), 1e-5); // 1942/44, p. 210
+		// At par with the złoty from 2 May 1935, from another source.
+		for (const y of [1936, 1937, 1938]) near(at(pld, y)!, at(history.fx['X-PLL']!, y)!, 5e-3);
+		expect(run(100, 'X-PLD', 1938, 'USD', 1938, 'cti')).toMatchObject({ tier: 'B' });
+		expect(run(100, 'X-PLD', 1926, 'USD', 1926, 'cti')).toMatchObject({ tier: 'C' });
+		const prices = history.cpi['PL-DZ']!;
+		near(at(prices, 1938)! / at(prices, 1929)!, (97.2 / 76.2) * (108 / 142), 1e-4);
+	});
+
+	it('values Italy’s older money and the Maltese scudo by their silver (R-120)', () => {
+		const OZ = 31.1034768;
+		const of = (id: string, y: number) => amount(run(1, id, y, 'XAG', y, 'cti')) * OZ;
+		near(of('X-ITR', 1780), 24.52982, 1e-4);
+		near(of('X-ITR', 1850) / of('X-ITS', 1850), 5.375, 2e-3); // the legal rate of 1866
+		near(of('X-ITV', 1840) / of('X-ITS', 1840), 0.87, 5e-3); // 100 = 87 Italian lire
+		near(of('X-AHG', 1780) / of('X-ITV', 1840), 3, 2e-3); // three lire to the convention gulden
+		near(of('X-ITH', 1868), 4.5, 1e-4);
+		near(of('X-MTS', 1790), 9.89378, 1e-4);
+		near(of('X-MTS', 1820), 9.1004, 1e-4);
+		for (const id of ['X-ITR', 'X-ITS', 'X-ITV'])
+			expect(run(1, id, 1840, 'XAG', 1840, 'cti')).toMatchObject({ tier: 'C' });
+		// No silver is sourced for the scudo before 1753.
+		expect(run(1, 'X-ITR', 1740, 'XAG', 1740, 'cti').ok).toBe(false);
+	});
+
 	it('carries the occupation yuans of North and Central China back by Beijing’s and Shanghai’s prices (R-095)', () => {
 		// The Bank of Japan's Table 56 (1947) and Wong's Table 6 (1936 = 100): Beijing from August 1939,
 		// 1940's mean; 1942's mean in Shanghai.
