@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // R-111: the app's yearly exchange rates (World Bank, BIS, IMF) against the UN's "IMF based exchange
 // rate" (National Accounts Main Aggregates), 1970 on. Differences over 3%, allowing powers of ten for
 // changes of unit. Run from the repository root: npx tsx docs/research/investigations/R-111-part-year-fx/data/compare-un.mts
