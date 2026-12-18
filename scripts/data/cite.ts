@@ -3928,6 +3928,13 @@ export const BOOKS = {
 			['re IIl l’uno', 're III l’uno']
 		]
 	},
+	// R-001: South Africa's official inflation rates. Quoted only.
+	'statssa-cpi-history': {
+		citation: 'Statistics South Africa, CPI History (Statistical release P0141), table B2, 2026',
+		url: 'https://www.statssa.gov.za/publications/P0141/CPIHistory.pdf',
+		file: '.cache/books/statssa-cpi-history.pdf',
+		offset: 0
+	},
 	// R-076: Jamaica's exchange on London. Out of copyright.
 	'bullion-report-1810': {
 		citation:

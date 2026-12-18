@@ -177,7 +177,7 @@ No data changed.
 
 **Compared with nine national offices 2026-12-18 by Claude Code** ([note](investigations/R-001-national-cpi/2026-12-18-national-offices.md)):
 South Africa departs, 2004–2008, where the app's prices rise 6.8% less than Stats SA's official rates; the World Bank and
-OECD share the error. A correction awaits the user's decision. India is explained: the OECD has the industrial workers'
+OECD share the error. Corrected the same day, by the user's decision (A). India is explained: the OECD has the industrial workers'
 index, the World Bank the all-India one. Still open: Italy, Switzerland and Mexico, and the earlier years of six others.
 
 - **Question:** The UK's World Bank CPI ran 0.5–2.5 points a year above the ONS's over 1974–2001, and the app

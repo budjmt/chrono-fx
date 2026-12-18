@@ -1741,6 +1741,12 @@ export const CONTEXT: Record<
 		context:
 			'Prices of everything the economy produces, for Bermuda, Cuba and Monaco, where no consumer price index was found.'
 	},
+	'statssa-cpi': {
+		group: 'prices',
+		tier: 'A',
+		context:
+			'South Africa’s official yearly inflation for 2004–2008, as its statistics office published it. Used instead of the World Bank’s, which shows 6.8% less over the five years and prices falling in 2004.'
+	},
 	'ons-cpi': {
 		group: 'prices',
 		tier: 'A',

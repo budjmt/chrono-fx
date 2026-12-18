@@ -2,7 +2,7 @@
 
 Follows the [OECD screen](2026-12-11-oecd-screen.md), which compared the World Bank with the OECD. This compares the app's
 yearly CPI growth (the World Bank's from 1960) with each office's own series, for nine economies, and settles India. Baseline:
-`c238de0a`. No data changed.
+`c238de0a`. The South African correction below was made the same day, by the user's decision; "App" means the app before it.
 
 **Derived** throughout: growth is `100 × (I[y] / I[y−1] − 1)`, on the mean of a full year's months or quarters. A gap counts only
 beyond what rounding in the office's printed index allows. Script: [data/compare-offices.py](data/compare-offices.py); output:
@@ -20,7 +20,7 @@ beyond what rounding in the office's printed index allows. Script: [data/compare
 | Spain | INE, table 24077 | 2003–2025 | none |
 | Sweden | SCB, KPI2020M, shadow index | 1981–2025 | none |
 
-## South Africa, 2004–2008: the app is wrong
+## South Africa, 2004–2008: the app was wrong
 
 | Year | Stats SA, official average | App | Gap |
 | ---- | -------------------------- | --- | --- |
@@ -44,8 +44,8 @@ beyond what rounding in the office's printed index allows. Script: [data/compare
 - Terms: Stats SA allows use with acknowledgement, and its publications forbid sale of the data without permission (seen in search
   extracts of _Stats in Brief_ and the Annual Report 2024/25, not on a terms page). Five quoted rates are proposed, not its series.
 
-**Proposed:** chain 2004–2008 on the official averages from the app's 2003, keeping the World Bank's growth before and after, A. Every
-conversion across those years in rand rises by 7.3%. Add a golden test on 2003–2008.
+**Done (the user's decision, 2026-12-18):** chain 2004–2008 on the official averages from the app's 2003, keeping the World Bank's growth before and after, A. Every
+conversion across those years in rand rises by 7.3%. A golden test pins 2003–2009.
 
 ## India: explained, no change
 
@@ -67,7 +67,7 @@ documentation.
 
 - **Germany 2020:** 0.14% against the office's 0.54%. The World Bank and OECD appear to join the 2015-based index to the
   2020-based one in 2020 (an inference). It lowers every later level by 0.4%.
-- **Netherlands:** CBS's yearly changes put prices 4.3% higher over 1963–2025 than the app, mostly from five single years.
+- **Netherlands:** CBS's yearly changes put prices 4.5% higher over 1963–2025 than the app, mostly from five single years.
   CBS publishes more than one series; which the World Bank carries isn't known.
 - **Australia before 1971:** gaps up to 0.4, about what one-decimal index numbers of the time would give.
 

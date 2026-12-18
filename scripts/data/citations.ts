@@ -56,6 +56,7 @@ import { HK_OCC_CITES } from './sources/hongkong-occupation.js';
 import { SIBERIA_CITES } from './sources/siberia.js';
 import { CN_OCC_CITES } from './sources/china-occupation.js';
 import { MCCUSKER_CITES } from './sources/mccusker-prices.js';
+import { CPI_RATES_CITES } from './sources/stale-cpi.js';
 import { NOTE_CITES } from './sources/notes.js';
 import { ENDING_CITES } from './sources/endings.js';
 import { UNUSED_CITES } from './sources/unused.js';
@@ -178,6 +179,7 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...FIFE_CITES,
 		...POLAND_FX_CITES,
 		...MCCUSKER_CITES,
+		...CPI_RATES_CITES,
 		...PH_OCC_CITES,
 		...CH_PRICE_CITES,
 		...ES_PRICE_CITES,

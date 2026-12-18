@@ -5478,6 +5478,26 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		expect(run(1000, 'YER', 2014, 'YER', 2025).ok).toBe(false);
 	});
 
+	it('takes South Africa’s official inflation for 2004–2008 (R-001)', () => {
+		const c = history.cpi.ZA!;
+		const rate = (y: number) => 100 * (c.values[y - c.start]! / c.values[y - 1 - c.start]! - 1);
+		// Statistics South Africa, P0141, table B2; the World Bank has -0.7, 2.1, 3.2, 6.2 and 9.9.
+		for (const [y, r] of [
+			[2004, 1.4],
+			[2005, 3.4],
+			[2006, 4.7],
+			[2007, 7.1],
+			[2008, 11.5]
+		] as const) {
+			expect(rate(y)).toBeCloseTo(r, 2);
+			expect(tierAt(c, y)).toBe('A');
+		}
+		// The years on either side keep the World Bank's growth.
+		expect(rate(2003)).toBeCloseTo(5.68, 2);
+		expect(rate(2009)).toBeCloseTo(7.24, 2);
+		near(amount(run(100, 'ZAR', 2003, 'ZAR', 2008)), 131.1, 1e-3); // was 122.1
+	});
+
 	it('carries on indices that stopped (R-009)', () => {
 		const rise = (e: string, a: number, b: number) => {
 			const c = history.cpi[e]!;

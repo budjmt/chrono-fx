@@ -185,7 +185,7 @@ import { polandOfficialFx } from './sources/poland.js';
 import { BERLIN_DOLLAR, BERLIN_DOLLAR_GOLD_1914 } from './sources/germany.js';
 import { DAILY_RATES } from './sources/daily.js';
 import { CN_RETAIL, CN_RETAIL_NOTE } from './sources/china-inflation.js';
-import { CPI_TAILS } from './sources/stale-cpi.js';
+import { CPI_RATES, CPI_TAILS } from './sources/stale-cpi.js';
 import { HYPERINFLATIONS, ZW_YEAR_NOTE, zwParallelYears } from './sources/hyperinflations.js';
 import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
@@ -285,6 +285,7 @@ const SHORT: Record<string, string> = {
 	'wb-deflator': 'World Bank',
 	'bis-cpi': 'BIS',
 	'ons-cpi': 'the ONS',
+	'statssa-cpi': 'Statistics South Africa',
 	'clio-cpi': 'Clio Infra',
 	'allen-unger-prices': 'Allen–Unger',
 	'allen-unger-japan': 'Allen–Unger (Mitsui Bunko)',
@@ -2236,6 +2237,27 @@ async function main() {
 			for (const y of [...base.keys()]) if (y >= ONS_FROM) base.delete(y);
 			for (const [y, p] of ukCpi)
 				base.set(y, { value: p.value * link, source: 'ons-cpi', tier: p.tier });
+		}
+		// The statistics office's own rates for years the World Bank has wrong (R-001); later years keep their growth.
+		const official = CPI_RATES[e];
+		if (official) {
+			const years = Object.keys(official.rates).map(Number);
+			const [first, last] = [Math.min(...years), Math.max(...years)];
+			const before = base.get(first - 1);
+			const was = base.get(last);
+			if (!before || !was) throw new Error(`${e}: no prices to chain official rates on`);
+			let v = before.value;
+			for (let y = first; y <= last; y++) {
+				v *= 1 + official.rates[y]! / 100;
+				base.set(y, {
+					value: v,
+					source: official.source,
+					tier: official.tier,
+					note: official.note
+				});
+			}
+			for (const [y, p] of base)
+				if (y > last) base.set(y, { ...p, value: (p.value * v) / was.value });
 		}
 		// An economy no database covers: a yearbook run marked `seed` is the base, extended below.
 		// Years left out go first, so they neither block the seed nor anchor a chain through them.

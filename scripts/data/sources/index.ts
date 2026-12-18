@@ -152,6 +152,18 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://data.bis.org/topics/CPI'
 		})
 	},
+	'statssa-cpi': {
+		id: 'statssa-cpi',
+		name: 'Statistics South Africa, CPI History (P0141), official yearly inflation, 2004–2008',
+		url: 'https://www.statssa.gov.za/publications/P0141/CPIHistory.pdf',
+		license: 'Free use with acknowledgement; not for sale. Five figures cited',
+		ref: ds({
+			author: 'Statistics South Africa',
+			title: 'CPI History (Statistical release P0141), table B2',
+			container: 'Statistics South Africa',
+			url: 'https://www.statssa.gov.za/publications/P0141/CPIHistory.pdf'
+		})
+	},
 	'ons-cpi': {
 		id: 'ons-cpi',
 		name: 'ONS, Consumer Prices Index (D7BT, from 1988; modelled estimates JFDN, 1950–1987)',

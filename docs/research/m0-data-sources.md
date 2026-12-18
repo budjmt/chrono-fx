@@ -1556,6 +1556,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   1350–1374 goes from −15.2% to −2.3%; in soldi from −15.6% to 0.0% (1350–1374) and from +17.6% to −0.2%
   (1320–1336). Worse: the livre tournois in 1350–1374 (R-110). Evidence:
   [R-105](investigations/R-105-florin-1324-1374/REPORT.md).
+- **South Africa's prices, 2004–2008 (2026-12-18, R-001; the user's decision):** Statistics South Africa's official
+  yearly inflation (_CPI History_, P0141, table B2: 1.4, 3.4, 4.7, 7.1 and 11.5%), A, in place of the World Bank's −0.7, 2.1,
+  3.2, 6.2 and 9.9, which the OECD repeats; the years on either side keep the World Bank's growth. Conversions in rand
+  across the five years rise by 7.3%. Free use with acknowledgement, not for sale; five figures cited. Evidence:
+  [R-001](investigations/R-001-national-cpi/2026-12-18-national-offices.md).
 - **Pounds for St Vincent, St Lucia, Trinidad and the Bahamas (2026-12-18, R-076; the user's choice):** coin pars from
   Chalmers, as for the other islands, with the paper pound's discount in 1799–1815 (D); C otherwise. St Vincent 2.25, then
   2.5 from 1818; St Lucia 2.285 in 1817, 2.5 by 1823; Trinidad 2.25 in 1804, 2.5 from 1811; the Bahamas 1.111 about 1700

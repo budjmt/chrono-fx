@@ -1,4 +1,5 @@
 import type { Tier } from '../../../src/lib/domain/types.js';
+import { book } from '../cite.js';
 
 /** Indices that stop early in the World Bank's data, carried on from another source (R-009). Each starts at the join year. */
 export interface CpiTail {
@@ -123,3 +124,36 @@ export const CPI_TAILS: Record<string, CpiTail> = {
 				: 'An independent survey of Syrian prices gives a different path: 28% lower in 2024, 10% higher in 2025.'
 	}
 };
+
+/**
+ * Years whose growth in the World Bank's data isn't the statistics office's, replaced by the office's
+ * own yearly rates (percent). The years before and after keep the World Bank's growth.
+ */
+export interface CpiRates {
+	source: 'statssa-cpi';
+	rates: Record<number, number>;
+	tier: Tier;
+	note: string;
+}
+export const CPI_RATES: Record<string, CpiRates> = {
+	// R-001, the user's decision of 2026-12-18. The World Bank and the OECD have -0.7, 2.1, 3.2, 6.2 and 9.9.
+	ZA: {
+		source: 'statssa-cpi',
+		rates: { 2004: 1.4, 2005: 3.4, 2006: 4.7, 2007: 7.1, 2008: 11.5 },
+		tier: 'A',
+		note: 'South Africa’s official yearly inflation as its statistics office published it: 1.4% in 2004, 3.4%, 4.7%, 7.1%, and 11.5% in 2008. The World Bank’s index rises 6.8% less over these five years, for a reason not found.'
+	}
+};
+export const CPI_RATES_CITES = [
+	{
+		label: 'CPI ZA 2004–2008 (Statistics South Africa)',
+		cite: book('statssa-cpi-history', 3, [
+			'Rates shown in Table B2 show the official inflation rates as published in the monthly CPI release.',
+			'2004 0,2 0,7 0,4 0,2 0,6 1,2 1,6 1,0 1,3 2,4 3,7 3,4 1,4',
+			'2005 3,0 2,6 3,0 3,4 3,3 2,8 3,4 3,9 4,4 4,0 3,4 3,6 3,4',
+			'2006 4,0 3,9 3,4 3,3 3,9 4,9 5,0 5,4 5,3 5,4 5,4 5,8 4,7',
+			'2007 6,0 5,7 6,1 7,0 6,9 7,0 7,0 6,7 7,2 7,9 8,4 9,0 7,1',
+			'2008 9,3 9,8 10,6 11,1 11,7 12,2 13,4 13,7 13,1 12,1 11,8 9,5 11,5'
+		])
+	}
+];
