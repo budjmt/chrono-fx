@@ -1,0 +1,11 @@
+code,from,to,value,unit,kind,tier,source,place,checked against
+X-ITR,1753,1818,24.52982,g fine silver per scudo,quoted,C,Liganda ITPP,Rate Arrangements,"24.16 g (Kelly 1821, vol. 1, p. 293: 403 grains of English standard silver; derived)"
+X-ITR,1818,1835,24.22572,g fine silver per scudo,quoted,C,Liganda ITPP,Rate Arrangements 25.03.1818,24.16 g (as above)
+X-ITR,1835,1866,24.20820,g fine silver per scudo,quoted,C,Liganda ITPP,Rate Arrangements 10.01.1835,"24.19 g (5.375 lire of 4.5 g, Wikipedia, Papal lira; derived)"
+X-ITH,1866,1870,4.5,g fine silver per lira,quoted,C,Liganda ITPP,Rate Arrangements 01.08.1866,"1 French franc (Wikipedia, Papal lira)"
+X-ITS,1816,1861,4.5,g fine silver per lira,quoted,C,Liganda ITSA,Rate Arrangements 06.08.1816,"1 French franc (Wikipedia, Sardinian lira; Kelly 1821, vol. 1, p. 339)"
+X-ITV,1823,1858,3.89788,g fine silver per lira,quoted,C,Liganda ITLV,Rate Arrangements,"3.915 g (100 = 87 Italian lire of 4.5 g; derived); 3.897 g (4.33 g at 9/10, Wikipedia; derived)"
+X-MTS,1755,1800,9.89378,g fine silver per scudo,quoted,C,Liganda MT,Rate Arrangements about 1755,"9.90 g (Kelly 1821, vol. 1, p. 250: 458¼ grains at 10/12 for 2½ scudi; derived)"
+X-MTS,1801,1825,12,scudi per pound sterling,quoted (1826 rating carried back),D,Liganda MT,06.03.1826,"11.25 to the pound (Kelly 1821, vol. 1, p. 250: 21⅓d a scudo; derived); 12.5 (48d a dollar of 2½ scudi; derived)"
+X-MEP,1906,1914,1,perper per Austro-Hungarian krone,quoted,C,Statesman's Year-Book 1913,p. 1054,"304.88 mg fine gold each (Liganda ME)"
+X-ITO,1785,1820,56.87,g fine silver per onza,derived,C,Kelly 1821 vol. 1,p. 313 (877¾ grains; fraction indistinct),"56.78 g (12-tari coin of 27.265 g at 833‰, it.wikipedia; derived)"

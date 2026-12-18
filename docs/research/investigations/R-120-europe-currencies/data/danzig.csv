@@ -1,0 +1,32 @@
+currency,year,value,unit,tier
+X-PLD,1923,5.73,gulden per USD (December only),C
+X-PLD,1924,5.6667,gulden per USD,B
+X-PLD,1925,25,gulden per GBP (fixed rate),C
+X-PLD,1926,25,gulden per GBP (fixed rate),C
+X-PLD,1927,25,gulden per GBP (fixed rate),C
+X-PLD,1928,25,gulden per GBP (fixed rate),C
+X-PLD,1929,5.1619,gulden per USD,B
+X-PLD,1930,5.1516,gulden per USD,B
+X-PLD,1931,5.1412,gulden per USD,B
+X-PLD,1932,5.1207,gulden per USD,B
+X-PLD,1933,4.1448,gulden per USD,B
+X-PLD,1934,3.0703,gulden per USD,B
+X-PLD,1935,4.2669,gulden per USD,B
+X-PLD,1936,5.3064,gulden per USD,B
+X-PLD,1937,5.2882,gulden per USD,B
+X-PLD,1938,5.3067,gulden per USD,B
+X-PLD,1939,5.3253,gulden per USD,B
+DZ-prices,1925,141,1913-14 = 100,B
+DZ-prices,1926,134,1913-14 = 100,B
+DZ-prices,1927,140,1913-14 = 100,B
+DZ-prices,1928,141,1913-14 = 100,B
+DZ-prices,1929,142,1913-14 = 100,B
+DZ-prices,1930,135,1913-14 = 100,B
+DZ-prices,1931,124,1913-14 = 100,B
+DZ-prices,1932,113,1913-14 = 100,B
+DZ-prices,1933,110,1913-14 = 100,B
+DZ-prices,1934,108,1913-14 = 100,B
+DZ-prices,1935,119.9,1913-14 = 100 (derived),B
+DZ-prices,1936,131.8,1913-14 = 100 (derived),B
+DZ-prices,1937,137.9,1913-14 = 100 (derived),B
+DZ-prices,1938,137.8,1913-14 = 100 (derived),B
