@@ -9829,6 +9829,33 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'Amount of former deposits.. $325,137 06'
 		)
 	},
+	KRH: {
+		position: 'after',
+		space: false,
+		cite: read(
+			'Criminal Code of the Republic of Korea, Act No. 293, 18 September 1953, art. 106 (Korean Law Information Center)',
+			'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=62390&efYd=19531003',
+			'1만환 이하의 벌금에 처한다'
+		)
+	},
+	'X-EUA': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Council Decision 78/870/EEC, 16 October 1978, art. 1',
+			'https://www.legislation.gov.uk/eudn/1978/870/pdfs/eudn_19780870_adopted_en.pdf',
+			'shall not exceed the equivalent of 1 000 million EUA in principal'
+		)
+	},
+	'X-VNL': {
+		position: 'after',
+		space: false,
+		cite: read(
+			'Ho Chi Minh City People’s Committee, Decision 387/QĐ-UB, 31 March 1978, retail prices',
+			'https://caselaw.vn/van-ban-phap-luat/245996-quyet-dinh-387-qd-ub-nam-1978-ve-viec-binh-on-va-dieu-chinh-gia-ban-le-mot-so-hang-tieu-dung-do-uy-ban-nhan-dan-thanh-pho-ho-chi-minh-ban-hanh',
+			['Đơn vị tính: đồng tiền miền Nam', 'kg 12đ 64đ']
+		)
+	},
 	'X-MUD': {
 		position: 'before',
 		space: true,
@@ -11586,6 +11613,30 @@ export const CITED_SYMBOLS: Record<
 			'Službeni glasnik Republike Srbije (Belgrade), no. 2, 6 January 1993, its subscription',
 			'https://slgl.pravno-informacioni-sistem.rs/api/Prins/viewAct/591000',
 			'Годишња претплата 45.000 дин. (аконтација)'
+		)
+	},
+	KRH: {
+		symbol: '환',
+		cite: read(
+			'Criminal Code of the Republic of Korea, Act No. 293, 18 September 1953, art. 106 (Korean Law Information Center)',
+			'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=62390&efYd=19531003',
+			'1만환 이하의 벌금에 처한다'
+		)
+	},
+	'X-EUA': {
+		symbol: 'EUA',
+		cite: read(
+			'Council Decision 78/870/EEC, 16 October 1978, art. 1',
+			'https://www.legislation.gov.uk/eudn/1978/870/pdfs/eudn_19780870_adopted_en.pdf',
+			'shall not exceed the equivalent of 1 000 million EUA in principal'
+		)
+	},
+	'X-VNL': {
+		symbol: 'đ',
+		cite: read(
+			'Ho Chi Minh City People’s Committee, Decision 387/QĐ-UB, 31 March 1978, retail prices',
+			'https://caselaw.vn/van-ban-phap-luat/245996-quyet-dinh-387-qd-ub-nam-1978-ve-viec-binh-on-va-dieu-chinh-gia-ban-le-mot-so-hang-tieu-dung-do-uy-ban-nhan-dan-thanh-pho-ho-chi-minh-ban-hanh',
+			['Đơn vị tính: đồng tiền miền Nam', 'kg 12đ 64đ']
 		)
 	},
 	'X-MUD': {

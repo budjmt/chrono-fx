@@ -3176,6 +3176,19 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   - X-ERT: "5 talleri" as a word in Italian books of the 1890s; a sign is wanted.
   - LTT: the Lithuanian register shows a bot check, so it was left alone.
 
+  A ninth pass, 2026-12-18: KRH `환`, a word, as X-KPA's is, from the Criminal Code of 1953; X-EUA `EUA`,
+  from a Council decision of 1978; X-VNL `đ`, from Ho Chi Minh City's price list of 31 March 1978, whose unit is
+  "đồng tiền miền Nam". Leads:
+  - X-SUD: _Книжная летопись_ (Internet Archive, issues of 1923 and 1924) prices books at "1 червонец" and "75 черв.
+    коп.", and Moscow's _Право и жизнь_ of 1924 at "6 черв. руб.". The last two are roubles and kopecks in chervonets
+    money, not chervontsy.
+  - X-BOS: _La Época_ (La Paz, 16 May 1846) has "(4500 ps.)", but that is the peso of eight soles. Its price, "20 rs.",
+    may be in soles; nothing read says so.
+  - TJR: a decree of 15 February 1996 sets a wage of "230 рублов", a word; a sign is wanted.
+  - X-ECP: "500 $" in papers printed in 1860 is colonial money, and "50,000 $" was printed in Peru (1883).
+  - X-RSO: the _Ново време_ images at missingstories.unilib.rs are cuttings, without the masthead's price.
+  - X-LVU: the National Library of Latvia's PDFs (dom.lndb.lv) were too slow to load.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
