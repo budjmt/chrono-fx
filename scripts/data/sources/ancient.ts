@@ -12118,15 +12118,14 @@ const COLOMBIA_REALES: Standard[] = [
 const PH = (quote: string | string[]) => wiki('Philippine peso', quote);
 /**
  * The Spanish-Filipino peso (R-097, 2026-12-17), by the Mexican peso's silver: under the bimetallic standard to
- * 1876, and once the Americans let Mexican pesos in, from 1898. 1877–1897, the "fictitious gold standard", has
- * no stated value.
+ * 1876. From 1877 its exchange on London is used (FX_PEGS).
  */
 const SPANISH_FILIPINO_SILVER: Standard[] = [
 	{
 		years: [1857, 1876],
 		grams: 27.07 * 0.903,
 		tier: 'C',
-		how: 'Accounts were kept in pesos and céntimos from 1857. On the bimetallic standard the peso was worth the silver Mexican peso, 27.07 g at 0.903 fine, 24.44 g of silver (derived), or 1/16 of the gold onza.',
+		how: 'Accounts were kept in pesos and céntimos from 1857. On the bimetallic standard the peso was worth the silver Mexican peso, 27.07 g at 0.903 fine, 24.44 g of silver (derived), or 1/16 of the gold onza. In 1869 sight rates on London ran from 4s 1¾d to 4s 5¼d (Foreman), which fits its silver.',
 		cites: [
 			PH([
 				'An 1857 decree requiring the keeping of accounts in pesos and céntimos',

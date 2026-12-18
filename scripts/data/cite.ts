@@ -229,6 +229,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://mirrors.xmission.com/gutenberg/3/0/1/6/30164/30164-0.txt'
 	},
 	// Cicero, Against Verres, Yonge's translation (1851, public domain), Internet Archive's text.
+	// R-104: Manila's highest and lowest sight rates on London, p. 647 (checked against a scan of the page).
+	'foreman-1906': {
+		citation:
+			'Foreman, J. (1906). The Philippine Islands (3rd ed.). London: T. Fisher Unwin (Project Gutenberg ebook 22815)',
+		url: 'https://www.gutenberg.org/ebooks/22815',
+		text: 'https://www.gutenberg.org/cache/epub/22815/pg22815.txt'
+	},
 	'cia-factbook-1990': {
 		citation: 'Central Intelligence Agency, The World Factbook 1990',
 		url: 'https://www.gutenberg.org/ebooks/14',

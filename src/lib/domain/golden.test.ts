@@ -211,7 +211,10 @@ describe('golden: historical exchange rates', () => {
 		near(amount(run(1, 'X-PRP', 1890, 'USD', 1890)), 0.823, 1e-3);
 	});
 
-	it('the Spanish-Filipino peso on London, 1890–1903 (Kemmerer), and by its silver before 1877 (R-104)', () => {
+	it('the Spanish-Filipino peso on London, 1877–1903 (Foreman, Kemmerer), and by its silver before 1877 (R-104)', () => {
+		near(amount(run(1, 'X-PHF', 1878, 'GBP', 1878)), 48.5 / 240, 1e-3);
+		near(amount(run(1, 'X-PHF', 1887, 'GBP', 1887)), 41.75 / 240, 1e-3);
+		expect(run(1, 'X-PHF', 1887, 'GBP', 1887)).toMatchObject({ tier: 'C' });
 		near(amount(run(1, 'X-PHF', 1890, 'GBP', 1890)), 41.7 / 240, 1e-3);
 		near(amount(run(1, 'X-PHF', 1897, 'GBP', 1897)), 25.1 / 240, 1e-3);
 		near(amount(run(1, 'X-PHF', 1903, 'GBP', 1903)), 20.6 / 240, 1e-3);

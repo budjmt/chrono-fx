@@ -1997,6 +1997,42 @@ export const FX_PEGS: {
 		)
 	},
 	// R-097 (2026-12-16): colonial currencies (older-currencies.ts).
+	{
+		// R-104: 1/16 of the onza, 1.6915 g of gold at 0.875 (the Philippine peso article), against the
+		// sovereign's 7.3224 g fine.
+		id: 'X-PHF',
+		to: 'GBP',
+		ratio: 7.32238 / (1.6915 * 0.875),
+		years: [1877, 1878],
+		tier: 'D',
+		note: 'Derived from the peso’s gold: a sixteenth of the gold onza, 1.48 g fine, about 48.5d sterling. In 1878 gold and silver still passed at their nominal values in Manila; in 1879 the peso’s exchange on London was 45d to 47d.',
+		cite: doc('foreman-1906', 'In 1878 gold and silver were worth their nominal relative values.')
+	},
+	...(
+		[
+			[1879, 47, 45, '3/11 3/9'],
+			[1880, 47.75, 45.75, '3/11-3/4 3/9-3/4'],
+			[1881, 49.5, 47, '4/1-1/2 3/11'],
+			[1882, 49, 47.5, '4/1 3/11-1/2'],
+			[1883, 48.25, 45.5, '4/0-1/4 3/9-1/2'],
+			[1884, 45.25, 43.75, '3/9-1/4 3/7-3/4'],
+			[1885, 46.25, 44.5, '3/10-1/4 3/8-1/2'],
+			[1886, 45.75, 43.5, '3/9-3/4 3/7-1/2'],
+			[1887, 44.5, 39, '3/8-1/2 3/3'],
+			[1888, 42.75, 38.75, '3/6-3/4 3/2-3/4'],
+			[1889, 42.25, 39, '3/6-1/4 3/3']
+		] as const
+	).map(([year, high, low, printed]) => ({
+		// R-104: the middle of Foreman's highest and lowest sight rates. For 1892 it gives 37.9d, where
+		// Kemmerer's average is 37.8d.
+		id: 'X-PHF' as const,
+		to: 'GBP' as const,
+		ratio: 480 / (high + low),
+		years: [year, year] as [number, number],
+		tier: 'C' as const,
+		note: `The middle of the year’s highest and lowest sight rates on London, ${high}d and ${low}d sterling to the peso (Foreman).`,
+		cite: doc('foreman-1906', `${year} ${printed}`)
+	})),
 	...(
 		[
 			[1890, 41.7],

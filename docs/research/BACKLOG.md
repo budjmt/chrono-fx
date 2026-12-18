@@ -1614,11 +1614,11 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    about 22 in 1795/6, read from the page image), and p. 147's 9⅜ to the pound for the notes of 1800, all C; the Spanish-Filipino peso in 1877–1897 (`X-PHF`, the "fictitious gold
    standard"): 1890–1903 done 2026-12-18 from Manila's yearly averages on
    London in Kemmerer's Second Annual Report as Chief of the Division of the Currency (1905), pp. 23–27 (National
-   Library of the Philippines, page images), each checked against its months, B; 1877–1889 has none.
+   Library of the Philippines, page images), each checked against its months, B; 1879–1889 done 2026-12-18
+   from the highest and lowest sight rates in Foreman, The Philippine Islands (1906), p. 647, C; 1877–1878 by the peso's
+   gold, D. Wolters (Philippine Studies 51, 2003, fig. 3) charts Kemmerer's table and starts in 1890.
 
-- **Left:** the years without a value in item 3; and the Spanish-Filipino peso of
-  1877–1889 (item 5; W. G. Wolters's paper, "From Silver Currency to the Gold Standard
-  in the Philippine Islands", Philippine Studies, plots Manila's rate by half-years; its two hosts refuse automated readers). The University of the Azores' repository and Murcia's (the file on the exchange of 1857) refuse
+- **Left:** the years without a value in item 3. The University of the Azores' repository and Murcia's (the file on the exchange of 1857) refuse
   automated readers.
 - **Question:** for each, a dated figure and a source that gives it.
 - **Acceptance:** S1–S5; proposed entries, values and tiers, or a record of the sources searched.
