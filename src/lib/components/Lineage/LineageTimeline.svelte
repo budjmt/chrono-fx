@@ -514,7 +514,8 @@
 		revaluation: 'revalued',
 		float: 'floated',
 		floor: 'given a floor',
-		inconvertible: 'made inconvertible'
+		inconvertible: 'made inconvertible',
+		standard: 'changed standard'
 	};
 	/** A peg, devaluation or float: a notch across its currency's line, at its date. */
 	const placed = $derived(

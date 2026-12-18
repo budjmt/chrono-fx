@@ -4,8 +4,9 @@
  *
  * The kinds are R-100's: `inconvertible` for a suspension; `peg` for a return to convertibility or a
  * parity set by law, as for the returns to gold of 1925–1929; `devaluation` for less metal in the coin
- * or a lower official rate. Closing the mints to silver with the notes still paid is none of these, and
- * is left out (docs/research/investigations/R-116-early-events). Nearly all come from histories of the
+ * or a lower official rate. `standard` is for a metal dropped or added with no new parity set, as when the
+ * mints closed to silver; a move from silver to gold that set a parity is a `peg` (the user's rule of
+ * 2026-12-18; docs/research/investigations/R-116-early-events). Nearly all come from histories of the
  * time or since, so tier B. Russia and Greece kept the Julian calendar: their events are dated by the
  * year, with the day, where known, in the text as the source prints it.
  */
@@ -515,8 +516,8 @@ export const EARLY_EVENTS: EarlyEvent[] = [
 	early(
 		'INR',
 		'1893-06-26',
-		'peg',
-		'India closed its mints to silver and offered 15 rupees for a gold sovereign (16 pence to the rupee). That was a ceiling at first: the rupee reached it only later.',
+		'standard',
+		'India dropped silver: the mints closed to its free coinage. No parity was set, only a ceiling, 15 rupees for a gold sovereign (16 pence to the rupee), which the rupee reached later.',
 		[
 			b(
 				'kemmerer-1916-text',
@@ -529,8 +530,7 @@ export const EARLY_EVENTS: EarlyEvent[] = [
 				108,
 				'When the Indian mints were closed in 1893 the Indian Government offered to give'
 			)
-		],
-		pence(16)
+		]
 	),
 	early(
 		'JPY',
@@ -559,5 +559,145 @@ export const EARLY_EVENTS: EarlyEvent[] = [
 		'peg',
 		'Siam went from silver to gold.',
 		wiki('Thai baht', 'again in 1908, converting the baht to the gold standard')
+	),
+	early(
+		'INR',
+		'1899',
+		'peg',
+		'The British sovereign became legal tender in India, at the 16 pence to the rupee (15 rupees to the sovereign) that the rupee had reached the year before.',
+		[
+			b(
+				'kemmerer-1916-text',
+				108,
+				'The Fowler Committee had recommended that the sovereign be made legal tender in India',
+				'put into effect in 1899 (Act XXII)'
+			),
+			b(
+				'kemmerer-1916-text',
+				94,
+				'The Fowler Committee favored (though not unanimously) the 1 6d. rate'
+			),
+			b('kemmerer-1916-text', 37, 'there would be exactly 15 rupees to the sovereign')
+		],
+		pence(16)
+	),
+	// Metals dropped with no new parity: silver everywhere but in the Netherlands of 1847.
+	early(
+		'GBP',
+		'1816',
+		'standard',
+		'Britain dropped silver: gold became the only full legal tender, and silver coins were good for no more than 40 shillings. The notes weren’t paid in coin again until 1821.',
+		bookText('shaw-1895', [
+			'that statute of 1816 (56 Geo. III. c. 68), which established the gold standard in England',
+			'should henceforth be the sole standard measure of value and legal tender for payment',
+			'prescribes the limit of 40s. for the tender of silver'
+		])
+	),
+	early(
+		'NLG',
+		'1847-11-26',
+		'standard',
+		'The Netherlands dropped gold: its gold coins stopped being legal tender, and the silver guilder kept its weight.',
+		bookText('shaw-1895', [
+			'This prescription was retained as to the gulden in the more important Act of 26th November 1847. This Act definitely established the silver standard',
+			'The trade money was expressly declared to be no legal tender'
+		])
+	),
+	early(
+		'NLG',
+		'1875-06-06',
+		'peg',
+		'The Netherlands went from silver to gold, with 6.048 g of fine gold to 10 guilders. The silver coins already struck stayed full money.',
+		bookText('shaw-1895', [
+			'the law of 6th June 1875, which introduced the gold standard',
+			'the gold i o-gulden piece, .900 fine, containing 6.048 grs. fine gold'
+		])
+	),
+	early(
+		'USD',
+		'1873-02-12',
+		'standard',
+		'An act dropped the silver dollar, leaving gold, which had been the metal in use for over twenty years.',
+		bookText('laughlin-1895', [
+			'The act of February 12, 1873',
+			'is known as the act which demonetized the silver dollar',
+			'had been in use thus for more than twenty years'
+		])
+	),
+	early(
+		'X-FRR',
+		'1876-08-06',
+		'standard',
+		'France dropped silver: a decree stopped the coining of silver five-franc pieces, limited since 1874.',
+		b(
+			'willis-1901',
+			165,
+			'became a law on August 5, 1876, and by a decree of August 6',
+			'the coinage of silver five-franc pieces was suspended at the French mint'
+		)
+	),
+	...(
+		[
+			['BEF', 'Belgium'],
+			['ITL', 'Italy'],
+			['CHF', 'Switzerland'],
+			['X-GRR', 'Greece']
+		] as const
+	).map(([currency, country]) =>
+		early(
+			currency,
+			'1878-11-05',
+			'standard',
+			`${country} dropped silver, with the rest of the Latin Monetary Union: their treaty stopped the coining of silver five-franc pieces until all agreed to resume it.`,
+			[
+				bookText('laughlin-1895', [
+					'a treaty of November 5, 1878',
+					'in 1878 the final policy of complete suspension was accepted'
+				]),
+				b('willis-1901', 279, 'The coinage of silver five-franc pieces is provisionally suspended'),
+				b('willis-1901', 280, 'The governments of Belgium, France, Greece, Italy, and Switzerland')
+			]
+		)
+	),
+	early(
+		'ESP',
+		'1878',
+		'standard',
+		'Spain dropped the free coinage of silver: only the state could have it coined.',
+		b('muhleman-1895', 79, 'Silver coinage was suspended in 1878, except on Government account')
+	),
+	early(
+		'X-AHG',
+		'1879',
+		'standard',
+		'Austria-Hungary dropped the free coinage of silver: the mints closed to private silver in March. The notes stayed inconvertible.',
+		bookText('shaw-1895', [
+			'In March 1879 the Austrian and Hungarian Mints were closed to the coinage of silver on private account'
+		])
+	),
+	early(
+		'X-OTL',
+		'1881',
+		'standard',
+		'The Ottoman Empire dropped silver: the lira, of gold and silver since 1844, was on gold alone.',
+		wiki('Ottoman lira', [
+			'Between 1844 and 1881, the lira was on a bimetallic standard',
+			'In 1881, the gold standard was adopted and continued until 1914'
+		])
+	),
+	early(
+		'X-ROE',
+		'1890',
+		'standard',
+		'Romania dropped silver: gold became the only standard, and surplus silver was sold. The coins kept their weights (law of 2 March, as printed).',
+		[
+			b(
+				'muhleman-1895',
+				84,
+				'in 1890 the single-gold standard was adopted and the silver surplus sold',
+				'The weight and fineness of the coins remain the same'
+			),
+			bookText('conant-1915', ['by the law of March 2, 1890'])
+		]
 	)
 ];

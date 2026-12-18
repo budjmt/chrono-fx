@@ -509,7 +509,11 @@ export interface CurrencyEvent {
 	currency: CurrencyId;
 	/** YYYY-MM-DD, or YYYY when the source gives only the year. */
 	date: string;
-	kind: 'peg' | 'devaluation' | 'revaluation' | 'float' | 'floor' | 'inconvertible';
+	/**
+	 * `standard`: a metal dropped or added with no new parity set (the United States in 1873). A move to
+	 * gold that set a parity is a `peg`, as a return to gold is (R-116).
+	 */
+	kind: 'peg' | 'devaluation' | 'revaluation' | 'float' | 'floor' | 'inconvertible' | 'standard';
 	/** The rate set: units of `currency` per 1 `against` (sterling in 1949: 1 / 2.80 per USD). */
 	rate?: number;
 	against?: CurrencyId;

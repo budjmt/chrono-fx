@@ -4770,10 +4770,15 @@ catalogue has 233 currencies that start before 1900, and 187 of them have no eve
   follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence question or a choice between
   two defensible sources goes to the user first.
 
-**Handed off 2026-12-18 by Claude Code** (commit `R-116: …`): [report and handoff](investigations/R-116-early-events/REPORT.md). 51 events
-for 25 currencies are in the app, tier B, in `scripts/data/currency-events-early.ts`. Two decisions wait for the user: a new kind
-for a change of metal standard (recommended; eleven such events have checked quotes), and whether Spain left gold in 1883 or 1891
-(1891 recommended).
+**Handed off 2026-12-18 by Claude Code** (commits `R-116: …`): [report and handoff](investigations/R-116-early-events/REPORT.md). 65 events
+for 30 currencies are in the app, tier B, in `scripts/data/currency-events-early.ts`.
+
+**The user's decision, 2026-12-18:** a new event kind, `standard`, labelled "changed standard" in the timeline ("USD changed standard, 1873").
+It is used only where a metal was dropped or added and no new parity was set (the United States 1873, the Latin Monetary Union in the 1870s,
+India 1893). Where a new parity was set, including a move from silver to gold, the kind is `peg`, as for returns to gold. Each event's text
+says which metal was dropped or added.
+
+**Waits for the user:** whether Spain left gold in 1883 or 1891 (1891 recommended).
 
 <a id="r-117"></a>
 

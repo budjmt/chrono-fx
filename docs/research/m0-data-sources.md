@@ -2391,9 +2391,9 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   France's and Italy's, which Wikipedia gave by year only. Rates only where a note states one (India's 18 pence to
   the rupee, 13.3333 to the pound, derived; Siam's 11 ticals to the pound); the table's gold parities are too
   garbled in the scan to quote.
-- **Before 1914 (2026-12-18, R-116):** 51 events for 25 currencies, tier B, in `currency-events-early.ts`: suspensions, resumptions and legal
+- **Before 1914 (2026-12-18, R-116):** 65 events for 30 currencies, tier B, in `currency-events-early.ts`: suspensions, resumptions and legal
   parities from 1797 on. Mostly from Conant (1915), with Willis (1901), Muhleman (1895), Subercaseaux (1922) and Kemmerer (1916), all public
-  domain in the US. Changes of metal standard are left out until the user decides on a kind for them
+  domain in the US. A metal dropped or added with no new parity is the kind `standard`, by the user's decision
   ([report](investigations/R-116-early-events/REPORT.md)).
 
 ### Prices: indices that stopped, eastern Europe, the WEO and China (2026-12-17, R-009, R-020, R-022, R-078)

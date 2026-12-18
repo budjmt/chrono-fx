@@ -172,7 +172,7 @@ describe('currency events (R-100)', () => {
 		expect(find('ITL', '1866-04-30')).toMatchObject({ kind: 'inconvertible' });
 		// Pence to the unit: India 16, the Straits 28, Chile 18, Brazil 27 to 1,000 réis.
 		for (const [c, d, p] of [
-			['INR', '1893-06-26', 16],
+			['INR', '1899', 16],
 			['X-SSD', '1906-01-29', 28],
 			['X-CLS', '1895-06-01', 18],
 			['X-BRS', '1846', 0.027]
@@ -183,6 +183,33 @@ describe('currency events (R-100)', () => {
 		// 2⅔ francs to the rouble; the Julian date stays in the text, so dated by the year.
 		expect(1 / find('X-RUE', '1897')!.rate!).toBeCloseTo(8 / 3, 10);
 		expect(find('X-RUE', '1897-11-14')).toBeUndefined();
+	});
+
+	it('marks a metal dropped with no new parity as a change of standard (R-116)', () => {
+		const standard = CURRENCY_EVENTS.filter((e) => e.kind === 'standard');
+		expect(standard.map((e) => `${e.currency} ${e.date}`).sort()).toEqual([
+			'BEF 1878-11-05',
+			'CHF 1878-11-05',
+			'ESP 1878',
+			'GBP 1816',
+			'INR 1893-06-26',
+			'ITL 1878-11-05',
+			'NLG 1847-11-26',
+			'USD 1873-02-12',
+			'X-AHG 1879',
+			'X-FRR 1876-08-06',
+			'X-GRR 1878-11-05',
+			'X-OTL 1881',
+			'X-ROE 1890'
+		]);
+		for (const e of standard) {
+			// No parity was set, and the text says which metal went.
+			expect(e.rate, e.currency).toBeUndefined();
+			expect(e.text, e.currency).toMatch(/dropped .*(silver|gold)/);
+		}
+		// Silver to gold at a parity is a peg.
+		expect(find('NLG', '1875-06-06')).toMatchObject({ kind: 'peg' });
+		expect(find('JPY', '1897-10-01')).toMatchObject({ kind: 'peg' });
 	});
 
 	it('are in date order, each once, each quoted from a source', () => {

@@ -119,24 +119,25 @@ export const CONTEXT: Record<
 		group: 'lineage',
 		tier: 'B',
 		context:
-			'The dollar’s lighter gold coin of 1834, the return to payments in coin in 1879, and Italy’s of 1883, from a history of bimetallism, marked on the currencies’ lines.'
+			'The dollar’s lighter gold coin of 1834, the silver dollar dropped in 1873 and the return to payments in coin in 1879, the Latin Monetary Union’s end to silver coining in 1878, and Italy’s return to coin in 1883, from a history of bimetallism, marked on the currencies’ lines.'
 	},
 	'event-muhleman-1895': {
 		group: 'lineage',
 		tier: 'B',
 		context:
-			'Portugal’s gold standard of 1854 and Russia’s suspension of payments in coin from 1855, from a survey of the world’s money in 1895, marked on the currencies’ lines.'
+			'Portugal’s gold standard of 1854, Russia’s suspension of payments in coin from 1855, Spain’s end to private silver coining in 1878 and Romania’s gold standard of 1890, from a survey of the world’s money in 1895, marked on the currencies’ lines.'
 	},
 	'event-willis-1901': {
 		group: 'lineage',
 		tier: 'B',
 		context:
-			'The French franc’s suspension of payments in coin in 1870 and the end of the notes’ forced currency in 1878, marked on its line.'
+			'The French franc’s suspension of payments in coin in 1870, its end to silver five-franc pieces in 1876 and the end of the notes’ forced currency in 1878, marked on its line.'
 	},
 	'event-shaw-1895': {
 		group: 'lineage',
 		tier: 'B',
-		context: 'The day Italy stopped payments in coin, 30 April 1866, marked on the lira’s line.'
+		context:
+			'Britain’s and the Netherlands’ changes between silver and gold (1816, 1847 and 1875), the closing of Austria-Hungary’s mints to silver in 1879 and the day Italy stopped payments in coin, 30 April 1866, from a history of currency, marked on the currencies’ lines.'
 	},
 	'event-subercaseaux-1922': {
 		group: 'lineage',
