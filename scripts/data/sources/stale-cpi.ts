@@ -1,5 +1,5 @@
 import type { Tier } from '../../../src/lib/domain/types.js';
-import { book } from '../cite.js';
+import { book, doc } from '../cite.js';
 
 /** Indices that stop early in the World Bank's data, carried on from another source (R-009). Each starts at the join year. */
 export interface CpiTail {
@@ -126,16 +126,16 @@ export const CPI_TAILS: Record<string, CpiTail> = {
 };
 
 /**
- * Years whose growth in the World Bank's data isn't the official one, replaced by the official
- * yearly rates (percent). The years before and after keep the World Bank's growth.
+ * Years whose growth in the World Bank's data is wrong, replaced by the official yearly rates
+ * (percent), or by the growth of the IMF's own months. The years before and after keep the World Bank's growth.
  */
 export interface CpiRates {
-	source: 'statssa-cpi' | 'cbsl-2025' | 'wb-mwi-2020' | 'wb-gha-2019';
+	source: 'statssa-cpi' | 'cbsl-2025' | 'wb-mwi-2020' | 'wb-gha-2019' | 'imf-cpi';
 	rates: Record<number, number>;
 	tier: Tier;
 	note: string;
 }
-export const CPI_RATES: Record<string, CpiRates> = {
+export const CPI_RATES: Record<string, CpiRates | CpiRates[]> = {
 	// R-001, the user's decision of 2026-12-18. The World Bank and the OECD have -0.7, 2.1, 3.2, 6.2 and 9.9.
 	ZA: {
 		source: 'statssa-cpi',
@@ -161,7 +161,37 @@ export const CPI_RATES: Record<string, CpiRates> = {
 		rates: { 2018: 9.8 },
 		tier: 'B',
 		note: 'Ghana’s average inflation in 2018 was 9.8%, from a World Bank report of 2019; the IMF’s yearly figures agree. The World Bank’s index has 7.8%, for a reason not found.'
-	}
+	},
+	// R-115, the user's decision of 2026-12-18, as are the next two. The IMF's months step up by 1.2148 in January 1978 and
+	// down by 0.8035 in April 1979. Between the two they are divided by 1.2148, then averaged by year.
+	LY: {
+		source: 'imf-cpi',
+		rates: { 1978: 6.5, 1979: 8.2 },
+		tier: 'C',
+		note: 'Estimated. Libya’s published index stands about 20% too high from January 1978 to March 1979, while its food prices show no such jump; the jump is taken out here. As published, prices rose 29% in 1978 and fell 6% in 1979.'
+	},
+	// The World Bank's 1996 is 3.6% below the mean of the IMF's months; every other year from 1990 to 2001 equals it.
+	ET: {
+		source: 'imf-cpi',
+		rates: { 1996: -5.07, 1997: -1.29 },
+		tier: 'A',
+		note: 'The average of the IMF’s monthly index. World Bank reports on Ethiopia agree with the months. The World Bank’s yearly index, −8.5% in 1996 and 2.4% in 1997, does not match them.'
+	},
+	// 1985, 1988, 1995 and 1997 equal the mean of the months; only the years between are off.
+	CD: [
+		{
+			source: 'imf-cpi',
+			rates: { 1986: 46.73, 1987: 90.37, 1988: 58.03 },
+			tier: 'C',
+			note: 'The average of the IMF’s monthly index, as the World Bank’s yearly index does not match its own months in 1986 and 1987. World Bank reports of the time conflict: 46% or 38% for 1986, over 90% or 77% for 1987.'
+		},
+		{
+			source: 'imf-cpi',
+			rates: { 1996: 658.83, 1997: 133.06 },
+			tier: 'D',
+			note: 'The average of the IMF’s monthly index. The World Bank’s yearly index is 22% below its own months in 1996; the IMF’s yearly figures show 617%, then 199%.'
+		}
+	]
 };
 export const CPI_RATES_CITES = [
 	{
@@ -197,5 +227,23 @@ export const CPI_RATES_CITES = [
 			6,
 			'Ghana’s average inflation rate in 2018 was 9.8 percent, which is lower than the level in 2017 (12.4 percent)'
 		)
+	},
+	// All items, 1976–79, and food (1979 = 100). Table 32.
+	{ label: 'CPI LY 1978–1979 (UN)', cite: book('un-syb-1983', 199, '77 82 106 100') },
+	{
+		label: 'CPI ET 1996–1997, fiscal 1993/94–1996/97 (World Bank)',
+		cite: doc('wb-ethiopia-1999', 'Consumer prices (% change) 1.2 13.4 0.9 -6.4')
+	},
+	{
+		label: 'CPI CD 1986 (World Bank)',
+		cite: doc('wb-zaire-1987', 'Compared with an annual inflation rate of 46 percent in 1986')
+	},
+	{
+		label: 'CPI CD 1987 (World Bank)',
+		cite: doc('wb-zaire-1993', 'Inflation running at over 90%')
+	},
+	{
+		label: 'CPI CD 1986–1987, against (World Bank)',
+		cite: doc('wb-zaire-1990', 'After an increase of 38% in 1986, prices rose by 77% in 1987')
 	}
 ];

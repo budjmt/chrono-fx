@@ -44,6 +44,28 @@ export interface Citation {
  * kept as its text without markup (`pageText`), for short quotes of pages under copyright.
  */
 export const DOCS: Record<string, { citation: string; url: string; text: string; html?: true }> = {
+	// R-115: inflation in Ethiopia and Zaire. Quoted only.
+	'wb-ethiopia-1999': {
+		citation: 'World Bank, Ethiopia: Structural Adjustment Credit Project, 16 March 1999',
+		url: 'https://documents.worldbank.org/curated/en/216421506445632798/text/multi-page.txt',
+		text: 'https://documents.worldbank.org/curated/en/216421506445632798/text/multi-page.txt'
+	},
+	'wb-zaire-1987': {
+		citation: 'World Bank, Zaire: Structural Adjustment Program Project, 29 May 1987',
+		url: 'https://documents.worldbank.org/curated/en/773791468244562892/text/multi0page.txt',
+		text: 'https://documents.worldbank.org/curated/en/773791468244562892/text/multi0page.txt'
+	},
+	'wb-zaire-1990': {
+		citation: 'World Bank, Zaire: Industrial Sector Adjustment Project, 28 June 1990',
+		url: 'https://documents.worldbank.org/curated/en/358971468914964095/text/multi-page.txt',
+		text: 'https://documents.worldbank.org/curated/en/358971468914964095/text/multi-page.txt'
+	},
+	'wb-zaire-1993': {
+		citation:
+			'World Bank, Zaire: Seventh and Eighth Société Financière de Développement projects, 1 April 1993',
+		url: 'https://documents.worldbank.org/curated/en/367461468027260443/text/multi-page.txt',
+		text: 'https://documents.worldbank.org/curated/en/367461468027260443/text/multi-page.txt'
+	},
 	// R-006: laws and central banks' accounts behind changeovers. Quoted only.
 	'cz-60-1993': {
 		citation: 'Czech Republic, Act No. 60/1993 Coll., on the separation of the currency',
@@ -4043,6 +4065,25 @@ export const BOOKS = {
 		citation: 'Statistics South Africa, CPI History (Statistical release P0141), table B2, 2026',
 		url: 'https://www.statssa.gov.za/publications/P0141/CPIHistory.pdf',
 		file: '.cache/books/statssa-cpi-history.pdf',
+		offset: 0
+	},
+	// R-115: yearly prices, quoted only. The UN's are cited by PDF page.
+	'un-syb-1983': {
+		citation: 'United Nations, Statistical Yearbook 1983/84 (34th issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB34.pdf',
+		file: '.cache/books/un-syb-1983.pdf',
+		offset: 0
+	},
+	'un-syb-1997': {
+		citation: 'United Nations, Statistical Yearbook 1997 (44th issue)',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB44.pdf',
+		file: '.cache/books/un-syb-1997.pdf',
+		offset: 0
+	},
+	'cepal-1997-98': {
+		citation: 'CEPAL, Estudio económico de América Latina y el Caribe 1997–1998',
+		url: 'https://repositorio.cepal.org/server/api/core/bitstreams/294118bd-9ee7-4e8f-8245-3bc09832fe82/content',
+		file: '.cache/books/cepal-1997-98.pdf',
 		offset: 0
 	},
 	// R-115: official average inflation, quoted only. Read from a copy in the user's cache.

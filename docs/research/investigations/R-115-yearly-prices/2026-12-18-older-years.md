@@ -1,6 +1,6 @@
 # R-115 · Yearly prices: the older years (2026-12-18, Claude Code)
 
-Follows [R-109](../R-109-part-year-prices/REPORT.md) and [the recent years](2026-12-18-recent-years.md). Research only: no data or code changed.
+Follows [R-109](../R-109-part-year-prices/REPORT.md) and [the recent years](2026-12-18-recent-years.md). The user agreed to every proposal below the same day, and they are made. "The app" figures are those before.
 "The app" has the World Bank's yearly index, which is the IMF's. "Months" are the IMF's monthly index, averaged over the year (**derived**). WEO is the
 IMF's World Economic Outlook, October 2026. "UN" is the _United Nations Statistical Yearbook_, by issue and PDF page. **Derived** marks my own arithmetic.
 
@@ -134,7 +134,7 @@ less than twelve months" (note 18). The IMF's file has six months of each. The t
 Iran 1986: the app has 18.4%, and the WEO 23.7% for a fiscal year from March. The IMF has only six months of 1986. The UN's issue 36 (table 22, PDF p. 144) stops at 1985
 and issue 42 starts at 1986, on another base. The Central Bank of Iran's yearly table would settle it.
 
-## For the code, if the user agrees
+## For the code (done)
 
 - `CPI_RATES` in `scripts/data/sources/stale-cpi.ts`: the yearly rates above for Libya, Ethiopia and DR Congo. Tiers as proposed. It takes one tier for each economy, so
   DR Congo's two spells need checking there.

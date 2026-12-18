@@ -5528,16 +5528,42 @@ export const CLIO_PRICE_RUNS: {
 
 /**
  * Years whose level rests on a source rate that disagrees with the neighbouring index, without
- * a way to tell which is right: rated D (Rough) with a note.
+ * a way to tell which is right, or whose source averages part of a year: lowered to `tier`, with a note.
  */
-export const CPI_DOUBTS: { economy: EconomyId; years: [number, number]; why: string }[] = [];
+export const CPI_DOUBTS: {
+	economy: EconomyId;
+	years: [number, number];
+	tier: 'C' | 'D';
+	why: string;
+	cite: Citation;
+}[] = [
+	// R-115, the user's decision of 2026-12-18.
+	{
+		economy: 'HT',
+		years: [1993, 1997],
+		tier: 'C',
+		why: 'The sources disagree on Haiti’s prices in 1993–97. For 1997 they have rises of 12 to 23%.',
+		cite: book(
+			'cepal-1997-98',
+			240,
+			'El alza promedio del nivel de precios al consumidor se redujo de 20.6% en 1996 a 16.2% en 1997'
+		)
+	},
+	{
+		economy: 'KW',
+		years: [1990, 1991],
+		tier: 'C',
+		why: 'During the war of 1990–91 the index covered only some months of each year.',
+		cite: book('un-syb-1997', 338, 'Average of less than twelve months.')
+	}
+];
 
 export function doubtCpi(e: EconomyId, points: Points): void {
 	for (const d of CPI_DOUBTS) {
 		if (d.economy !== e) continue;
 		for (let y = d.years[0]; y <= d.years[1]; y++) {
 			const p = points.get(y);
-			if (p) downgrade(p, 'D', d.why);
+			if (p) downgrade(p, d.tier, d.why);
 		}
 	}
 }

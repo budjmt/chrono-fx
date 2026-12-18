@@ -4573,7 +4573,7 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-109](#r-109) (2026-12-18); s
 "Unsettled" entries in `scripts/data/price-years-accepted.ts`. A plain refresh of the World Bank file would lose Nepal 2017–2025.
 
 **Older years checked 2026-12-18 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-18-older-years.md)): Libya 1978–79, Ethiopia 1996 and DR Congo
-1986–87 and 1996 look wrong, with replacements proposed for the user's decision. Haiti 1993–97 is doubtful. Liberia, Bolivia, Paraguay and Iran 1987–90 are confirmed; Iran 1986 is open. No data changed.
+1986–87 and 1996 were wrong and are corrected, by the user's decision. Haiti 1993–97 and Kuwait 1990–91 are lowered to C. Liberia, Bolivia, Paraguay and Iran 1987–90 are confirmed; Iran 1986 is open.
 
 - **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
   Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the rest, and the 82 rows of `weo-screen.csv` not yet examined.

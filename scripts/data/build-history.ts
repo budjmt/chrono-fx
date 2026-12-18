@@ -2253,8 +2253,7 @@ async function main() {
 				base.set(y, { value: p.value * link, source: 'ons-cpi', tier: p.tier });
 		}
 		// Official rates for years the World Bank has wrong (R-001, R-115); later years keep their growth.
-		const official = CPI_RATES[e];
-		if (official) {
+		for (const official of [CPI_RATES[e] ?? []].flat()) {
 			const years = Object.keys(official.rates).map(Number);
 			const [first, last] = [Math.min(...years), Math.max(...years)];
 			const before = base.get(first - 1);

@@ -16,6 +16,7 @@ import {
 	CLIO_POUND,
 	FX_BASIS,
 	CLIO_PRICE_RUNS,
+	CPI_DOUBTS,
 	EXCHANGE_CONTROLS,
 	EXPLAINED_MOVES,
 	FX_EXCLUDE,
@@ -132,6 +133,10 @@ export function allCitations(): { label: string; cite: Citation }[] {
 		...Object.entries(CITED_SUBUNITS).map(([id, s]) => ({
 			label: `CITED_SUBUNITS.${id}`,
 			cite: s.cite
+		})),
+		...CPI_DOUBTS.map((x) => ({
+			label: `CPI_DOUBTS ${x.economy} ${x.years.join('–')}`,
+			cite: x.cite
 		})),
 		...EXCHANGE_CONTROLS.map((x) => ({
 			label: `EXCHANGE_CONTROLS ${x.ids.join('/')} ${x.from}–${x.to}`,

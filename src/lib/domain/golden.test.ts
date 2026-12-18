@@ -5552,6 +5552,42 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		near(amount(run(1000, 'LKR', 2023, 'LKR', 2025)), 1018, 1e-3); // was 948
 	});
 
+	it('corrects prices in Libya 1978–79, Ethiopia 1996–97 and DR Congo (R-115)', () => {
+		const rate = (e: string, y: number) => {
+			const c = history.cpi[e]!;
+			return 100 * (c.values[y - c.start]! / c.values[y - 1 - c.start]! - 1);
+		};
+		// The means of the IMF's months; Libya's with the jump of January 1978 to March 1979 taken out.
+		for (const [e, y, r, tier] of [
+			['LY', 1978, 6.5, 'C'], // was 29.4
+			['LY', 1979, 8.2, 'C'], // was -6.0
+			['ET', 1996, -5.07, 'A'], // was -8.5
+			['ET', 1997, -1.29, 'A'], // was 2.4
+			['CD', 1986, 46.73, 'C'], // was 44.4
+			['CD', 1987, 90.37, 'C'], // was 78.7
+			['CD', 1988, 58.03, 'C'], // was 71.1
+			['CD', 1996, 658.83, 'D'], // was 492.4
+			['CD', 1997, 133.06, 'D'] // was 198.5
+		] as const) {
+			expect(rate(e, y)).toBeCloseTo(r, 1);
+			expect(tierAt(history.cpi[e]!, y)).toBe(tier);
+		}
+		// The years on either side keep the World Bank's growth.
+		expect(rate('LY', 1977)).toBeCloseTo(6.3, 1);
+		expect(rate('LY', 1980)).toBeCloseTo(9.7, 1);
+		expect(rate('ET', 1998)).toBeCloseTo(0.9, 1);
+		expect(rate('CD', 1998)).toBeCloseTo(29.1, 1);
+		// The sources disagree on Haiti, and Kuwait's war years average a few months.
+		for (const [e, from, to] of [
+			['HT', 1993, 1997],
+			['KW', 1990, 1991]
+		] as const) {
+			for (let y = from; y <= to; y++) expect(tierAt(history.cpi[e]!, y)).toBe('C');
+			expect(tierAt(history.cpi[e]!, from - 1)).toBe('A');
+			expect(tierAt(history.cpi[e]!, to + 1)).toBe('A');
+		}
+	});
+
 	it('reads the IMF outlook’s fiscal years, as C (R-115)', () => {
 		for (const [e, y] of [
 			['BD', 1980],

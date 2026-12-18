@@ -1792,7 +1792,7 @@ export const CONTEXT: Record<
 		tierNote:
 			'C for months in which prices rose by more than half, or where it differs from the yearly index; D where they more than doubled.',
 		context:
-			'Monthly consumer prices during high inflation, for economies the BIS doesn’t cover (Bolivia, Russia, Ukraine, Zambia…). Each year’s months are scaled to average to its yearly value. Croatia’s yearly figures for 1986–92 are the averages of these months.'
+			'Monthly consumer prices during high inflation, for economies the BIS doesn’t cover (Bolivia, Russia, Ukraine, Zambia…). Each year’s months are scaled to average to its yearly value. Croatia’s yearly figures for 1986–92 are the averages of these months, as are Ethiopia’s for 1996–97 and DR Congo’s for 1986–88 and 1996–97. Libya’s for 1978–79 are estimated from them.'
 	},
 	'cbl-2009': {
 		group: 'prices',

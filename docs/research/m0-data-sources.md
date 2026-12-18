@@ -1572,6 +1572,11 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   _Fourth Ghana Economic Update_, June 2019, p. 6). The IMF's months, which the World Bank follows, appear to change from Sri Lanka's national
   index to Colombo's in September 2024 without rescaling. Amounts carried across the corrected years move by +7.4%, −2.9% and +1.8%. No licence is stated
   by the central bank; two figures cited. Evidence: [R-115](investigations/R-115-yearly-prices/2026-12-18-recent-years.md).
+- **Prices in Libya, Ethiopia and DR Congo, and tiers for Haiti and Kuwait (2026-12-18, R-115; the user's decision):** averages of the IMF's
+  months replace the World Bank's yearly figures where the two disagree. Ethiopia 1996–97: −5.07 and −1.29%, A (was −8.5 and 2.4). DR Congo 1986–88: 46.73,
+  90.37 and 58.03%, C (was 44.4, 78.7 and 71.1); 1996–97: 658.83 and 133.06%, D (was 492.4 and 198.5). Libya 1978–79: 6.5 and 8.2%, C, **derived** by taking
+  out a jump of 21% that the published index carries from January 1978 to March 1979 (was 29.4 and −6.0). Haiti 1993–97, where the sources disagree, and Kuwait
+  1990–91, averages of part of each year, keep their values at C. Zaire's official exchange rate for 1997 rises from D to A: by the corrected figures its prices had settled by the end of 1996. Evidence: [R-115](investigations/R-115-yearly-prices/2026-12-18-older-years.md).
 - **Pounds for St Vincent, St Lucia, Trinidad and the Bahamas (2026-12-18, R-076; the user's choice):** coin pars from
   Chalmers, as for the other islands, with the paper pound's discount in 1799–1815 (D); C otherwise. St Vincent 2.25, then
   2.5 from 1818; St Lucia 2.285 in 1817, 2.5 by 1823; Trinidad 2.25 in 1804, 2.5 from 1811; the Bahamas 1.111 about 1700
