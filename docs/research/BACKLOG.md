@@ -3006,6 +3006,19 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   user, 2026-12-17). Not found yet: the _Straits Chinese Magazine_ (Singapore, 1897–1907) and the
   _Usambara-Post_ (Tanga, 1904–16) are not on the Internet Archive; the French-language books on Morocco there
   are Paris memoirs.
+  A fifth pass, 2026-12-17, again from page images (commits `R-056: …`, 21 signs; each citation is in
+  `CITED_SYMBOLS`): X-TTD `$`, X-PHF `$`, X-ZAR and X-LKR `Rds.`, X-HTL and X-FRA `liv.`, X-ITM, X-ITG and X-XFL
+  `lir.`, X-XVL `L.`, X-GYG `ƒ`, X-DKC `Rdlr.`, X-VIR `Rd.`, X-INF `Rs.`, X-SED `Dalr.`, X-DEH `Mrk. B.`, and `$`
+  between the thousands and the units for X-AOM, X-CVR, X-GWR, X-MZR and X-STR. Those of Cape Verde, Guinea,
+  Mozambique and São Tomé were written in or from documents of the province but printed in Portugal, and X-VIR's is
+  a report from the islands printed in Copenhagen; printing from the place itself would be better. One lead for
+  Cape Verde is the _Indice remissivo da legislação ultramarina_ (Praia, 1882, `indiceremissivo00portgoog`).
+  Rejected on the way, because the archive misdates them: the Quito _Anales_ catalogued as 1883 (really 1907) and a
+  Tehran memoir catalogued as 1932 (1351 in the Iranian calendar, 1972). Also rejected: "mandats territoriaux de 5
+  fr.", in a report of September 1798, after the mandat (X-FRM) had ended. Leads: X-OTK `غروش`, a word, in Ottoman
+  histories printed in Cairo (1832); X-ESE, whose books of 1866–68 write "escudos" in full; X-USC, "dollars" in full
+  in the Journals of Congress. No usable hits: X-LVU, X-ROU, X-RSO, X-GNR, X-BOS, X-MUD, X-PGM, X-NPM, X-XTF,
+  X-GRP, X-TWY, KRO and KRH (the Korean magazines there are North Korean).
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** NIC `C$`; X-LAL `₭`;
     X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
