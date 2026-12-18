@@ -2412,6 +2412,14 @@ national reports found a wrong year in fourteen economies. In nine, the year is 
 - **Checked again on integration:** the printed pages for Romania, Lesotho and Nigeria, and the means of the months for Croatia, Lesotho and Nigeria.
 - **Unsettled:** [R-115](BACKLOG.md#r-115).
 
+### Macau's retail prices, 1939–1952 (2026-12-18, R-112)
+
+`ine-ultramar-1953`: Instituto Nacional de Estatística, _Anuário Estatístico do Ultramar_ 1953, p. 183 (PDF p. 189), and for 1940 the
+_Anuário Estatístico do Império Colonial_ 1949, p. 117; read from the page images of copies in the user's cache. An index on 1939 =
+100 of food, fuel and household goods. C; D for 1942–45 (shortage) and 1948 (the total is about 8% above what its parts give). The build also makes 1941 D, as prices more than doubled. A run
+of its own: nothing covers 1953–1987 (`CPI_BREAKS`). The volumes state no reuse terms; the user accepted shipping the figures with the
+source named. Report: [R-112](investigations/R-112-macau-prices-1939-1952/REPORT.md).
+
 ## Gaps to plan around (M2)
 
 1. **Dissolved states before ~1992:** SUR, YUM, CSK, DDM have no WB or BIS FX/CPI. Official Soviet/GDR rates are administrative and not market rates. Options: hand-curate the official rates (tier C), or treat these as unavailable with a clear message. _Proposed: curate SUR, YUM, CSK and DDM official rates as tier C; no CPI, so the inflation steps go through the successor where the user pins a later year._

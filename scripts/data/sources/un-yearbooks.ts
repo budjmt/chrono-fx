@@ -47,6 +47,7 @@ export interface YearbookCpi {
 		| 'oenb-cpi'
 		| 'gi-irp'
 		| 'ilo-ylb'
+		| 'ine-ultramar-1953'
 		| 'seemhn';
 	/** Years whose database values are dropped in favour of the yearbook's, and why. */
 	replaces?: [number, number];
@@ -95,6 +96,41 @@ function bulgaria(): Record<number, number> {
 }
 
 export const YEARBOOK_CPI: YearbookCpi[] = [
+	// R-112: nothing joins Macau's old index to the one from 1988, so it stands alone (CPI_BREAKS).
+	{
+		area: 'MO',
+		source: 'ine-ultramar-1953',
+		where: 'retail prices in Macau, 1939 = 100, p. 183 (1940: the 1949 colonial yearbook, p. 117)',
+		values: {
+			1939: 100,
+			1940: 124,
+			1941: 256,
+			1942: 493,
+			1943: 800,
+			1944: 928,
+			1945: 806,
+			1946: 622,
+			1947: 551,
+			1948: 594,
+			1949: 519,
+			1950: 535,
+			1951: 597,
+			1952: 666
+		},
+		separate: [1939, 1952],
+		tier: (y) => ((y >= 1942 && y <= 1945) || y === 1948 ? 'D' : 'C'),
+		scope: (y) =>
+			[
+				'Food, fuel and household goods only. The yearbook doesn’t say how it was made.',
+				y >= 1942 && y <= 1945
+					? 'A time of shortage, when people may have paid more.'
+					: y === 1948
+						? 'The total looks about 8% too high for its parts.'
+						: undefined
+			]
+				.filter(Boolean)
+				.join(' ')
+	},
 	// R-021: the Falklands' and Saint Helena's indices, from the ILO's printed yearbooks.
 	{
 		area: 'FK',
@@ -1048,6 +1084,7 @@ export const EXPAT =
  *   - Iraq: 1960–1978 on its own base (1975 ≈ 100), 1990 on at 2010 = 100. ESCWA fills to 1987.
  *   - Djibouti: 1979–1987 (1987 = 123) doesn't fit the expatriate index from 1989 (IMF CR 96/44)
  *     and the WEO, chained at 2000; nothing covers 1988.
+ *   - Macau: 1939–1952 on 1939 = 100 (R-112); nothing covers 1953–1987.
  *   - Zimbabwe: the index up to 2007 is in Zimbabwe dollars, and from 2009 in US dollars. The two are
  *     joined below (CPI_JOINS).
  */
@@ -1058,6 +1095,7 @@ export const CPI_BREAKS: Record<string, number[]> = {
 	BG: [1980],
 	GR: [1944],
 	IQ: [1990],
+	MO: [1988],
 	// R-067: Kyoto's prices have nothing for 1763–1790; they really fell about 12% across it.
 	JP: [1791],
 	RO: [1970],

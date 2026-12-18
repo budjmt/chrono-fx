@@ -1,7 +1,7 @@
 # R-112: Macau's retail prices, 1939–1952 (report and handoff, 2026-12-18)
 
-For ChronoFX, task [R-112](../../BACKLOG.md#r-112). Researched by Claude Code (Opus 5.5). Baseline: `66a56d04`. **No app data
-changed.** **Derived** marks arithmetic of mine.
+For ChronoFX, task [R-112](../../BACKLOG.md#r-112). Researched by Claude Code (Opus 5.5). Baseline: `66a56d04`. **Integrated
+2026-12-18**, as recommended. **Derived** marks arithmetic of mine.
 
 ## Answer
 
@@ -29,7 +29,7 @@ R-107 downloaded.
 | The same, 1952 | as above | 161 (165) | 1941–50 |
 | The same, 1953 | as above | 183 (189) | 1941–52 |
 
-**Terms:** not checked.
+**Terms:** none printed in the front or end pages of the 1949 and 1953 volumes.
 
 ## Checks
 

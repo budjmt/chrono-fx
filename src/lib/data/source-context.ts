@@ -1808,6 +1808,12 @@ export const CONTEXT: Record<
 		context:
 			'Austria’s consumer prices for 1800–1959, as its central bank chained them through the empire’s end, the hyperinflation of 1921–1922 and the changes of currency; joined to the World Bank’s index at 1960.'
 	},
+	'ine-ultramar-1953': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Retail prices in Macau, 1939–1952, from Portugal’s yearbook of its overseas provinces. Food, fuel and household goods; nothing joins it to the index that starts in 1988.'
+	},
 	'un-syb-1948': {
 		group: 'prices',
 		tier: 'C',

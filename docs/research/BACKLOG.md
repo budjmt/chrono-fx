@@ -150,7 +150,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-108](#r-108) | Syria's prices in 2013 and 2014                                                  | P2  | done       | Claude Code |                                              |
 | [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | done       | Claude Code | R-022                                        |
 | [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | done       | Claude Code | R-109                                        |
-| [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | handed-off | Claude Code |                                              |
+| [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | done       | Claude Code |                                              |
 | [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       |             | R-006                                        |
 | [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | open       |             | R-112                                        |
 | [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | open       |             | R-109                                        |
@@ -4388,7 +4388,10 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-107](#r-107) (2026-12-17); s
 - **Acceptance:** S1–S5.
 
 **Handed off 2026-12-18 by Claude Code:** [report and handoff](investigations/R-112-macau-prices-1939-1952/REPORT.md). Transcribed for 1939–52
-from five editions. It can't join the series from 1988, but could stand alone. Waiting on the user's decision. Not integrated.
+from five editions. It can't join the series from 1988, but could stand alone.
+
+**Done 2026-12-18 by Claude Code** (commit `R-112: …`): in the app as a run of its own, C, with D for 1942–45 and 1948, as the user
+decided.
 
 <a id="r-113"></a>
 

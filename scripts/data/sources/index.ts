@@ -3063,6 +3063,22 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://deriv.nls.uk/dcn23/1912/5390/191253905.23.pdf'
 		}
 	},
+	'ine-ultramar-1953': {
+		id: 'ine-ultramar-1953',
+		name: 'Instituto Nacional de Estatística, Anuário Estatístico do Ultramar 1953',
+		url: 'https://www.ine.pt/',
+		license:
+			'No licence stated; figures cited as facts. Read from a copy in the user’s cache (shipping accepted 2026-12-18)',
+		ref: {
+			type: 'book',
+			author: 'Instituto Nacional de Estatística',
+			date: '1955',
+			title: 'Anuário Estatístico do Ultramar 1953',
+			detail: 'retail price indices, p. 183 (PDF p. 189)',
+			publisher: 'Sociedade Tipográfica',
+			url: 'https://www.ine.pt/'
+		}
+	},
 	'un-syb-1948': {
 		id: 'un-syb-1948',
 		name: 'United Nations, Statistical Yearbook 1948, table 138',

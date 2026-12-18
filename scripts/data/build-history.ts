@@ -287,6 +287,7 @@ const SHORT: Record<string, string> = {
 	'un-syb-1981': 'the UN Statistical Yearbook 1981',
 	'un-syb-1985': 'the UN Statistical Yearbook 1985/86',
 	'ilo-ylb': 'the ILO Year Book of Labour Statistics',
+	'ine-ultramar-1953': 'Portugal’s overseas statistical yearbook for 1953',
 	'un-syb-2008': 'the UN Statistical Yearbook, 52nd issue',
 	'un-syb-2011': 'the UN Statistical Yearbook, 56th issue',
 	'un-syb-1961': 'the UN Statistical Yearbook 1961',

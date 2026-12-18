@@ -4742,6 +4742,15 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 		expect(rate('X-KHL', 1974).tier).toBe('C');
 	});
 
+	it('Macau’s retail prices stand alone, 1939–1952 (R-112)', () => {
+		const r = run(100, 'MOP', 1939, 'MOP', 1947);
+		near(amount(r), 551, 1e-4);
+		expect(r).toMatchObject({ tier: 'D' }); // prices more than doubled in 1941
+		expect(run(100, 'MOP', 1939, 'MOP', 1944)).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(100, 'MOP', 1949, 'MOP', 1952)).toMatchObject({ ok: true, tier: 'C' });
+		expect(run(100, 'MOP', 1952, 'MOP', 1990).ok).toBe(false); // no index for 1953–1987
+	});
+
 	it('years the IMF’s months cover only in part, over the whole year (R-111)', () => {
 		for (const [id, year, value, tier] of [
 			['VNN', 1985, 12.06, 'C'], // was 186: months of the new dong
