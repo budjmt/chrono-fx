@@ -212,7 +212,7 @@ of 1847) and New Zealand's from 1934 (a florin of 1933 and a penny of 1940), cap
 European Unit of Account, a unit of account only, shows the Official Journal's pages that defined it
 (Council Decision 75/250/EEC, its icon cropped to the basket of nine currencies) and used it
 (77/250/EEC): legislation.gov.uk's scans on Commons, under the Open Government Licence 3.0, which
-the build now accepts as an attribution licence. Greek Wikipedia's Gambian pound note was not used:
+the build now accepts as an attribution licence. Greek Wikipedia's Gambian pound note was not used at first (the user allowed it on 2026-12-18, as a one-off):
 it was taken from a collector's site. The Mamluk ashrafi has gold ashrafis of Barsbay (British
 Museum) and of the later 1400s (LACMA). Cacao as money gained the Codex Mendoza's tribute pages for
 Xoconochco and Quauhtochco (folios 47r and 48r, about 1541, the Bodleian's photographs, CC BY 4.0)

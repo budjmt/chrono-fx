@@ -4167,7 +4167,7 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
 - **Found since (2026-12-17):** the East African florin, the Saidi rial, the Moroccan rial, the Babylonian shekel's
   200s BCE (Antiochos II, Seleucia on the Tigris) and the Algerian franc's 1800s (notes of 1880 and 1884). The
   Gibraltar pound now starts in 1898, so its 1700s no longer count.
-- **Still open:** `X-GMP`, `X-SOM`, `X-HTB`, the Cape rix-dollar (`X-ZAR`), the Azorean real's 1700s, and the other
+- **Still open:** `X-SOM`, `X-HTB`, the Cape rix-dollar (`X-ZAR`), the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
   rights (both through DigitalNZ).
@@ -4197,6 +4197,8 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   ordinances 14, 15 and 17 of 16 May 1950 (the gold parity, the designs, and the exchange against the East African
   shilling and the lira) are a lead for that currency's rates. Il Corriere della Somalia of 15–27 May 1950 printed no
   picture of the money.
+- **Found, 2026-12-18:** the Gambian pound has the Currency Board's £5, as fair use, from Greek Wikipedia. The copy
+  comes from banknote.ws, so it is a one-off exception the user allowed "for now"; a free picture should replace it.
 - **Decided by the user, 2026-12-18:** MOTAT's Gambian coins and Canterbury Museum's somalo aren't used as fair use,
   and the Cuban 1 peso of 2006 is left out. Searched again that day for the Gambian pound and the somalo, without
   result: Commons, the Wikipedias' own files, the American Numismatic Society, KENOM, Openverse, Te Papa and the

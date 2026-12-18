@@ -2963,6 +2963,20 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'Ola Norén, Norrbottens museum',
 		via: 'K-samsök, the Swedish National Heritage Board'
 	},
+	// The copy comes from a collector's site (banknote.ws): a one-off exception to D15, allowed by the user 2026-12-18.
+	'Gambian 5 pounds note, front (Greek Wikipedia)': {
+		image: 'https://upload.wikimedia.org/wikipedia/el/2/2b/GAM0003ao.jpg',
+		page: 'https://el.wikipedia.org/wiki/%CE%91%CF%81%CF%87%CE%B5%CE%AF%CE%BF:GAM0003ao.jpg',
+		license: 'Fair use',
+		author: 'The Gambia Currency Board',
+		via: 'Greek Wikipedia',
+		use: {
+			basis: 'fair-use',
+			rationale:
+				"Shows this currency's coins or notes, now withdrawn; Commons has none, their design being under copyright.",
+			specimen: true
+		}
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -8176,6 +8190,13 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			shape: 'coin',
 			crop: { x: 0.12, y: 0.035, width: 0.63, height: 0.54 },
 			alt: '1 pound coin of Syria, 1994'
+		}
+	],
+	'X-GMP': [
+		{
+			file: 'Gambian 5 pounds note, front (Greek Wikipedia)',
+			shape: 'note',
+			alt: '5 pounds note of the Gambia Currency Board, whose notes were issued from October 1964'
 		}
 	],
 	'X-ITM': [
