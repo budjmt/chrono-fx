@@ -154,13 +154,15 @@ describe('golden: historical exchange rates', () => {
 		expect(run(1, 'X-INP', 1700, 'X-INM', 1700, 'cti')).toMatchObject({ tier: 'D' });
 	});
 
-	it('Nepal’s mohar by its silver to 1834, then 2.4 to the Indian rupee (Rhodes 1989)', () => {
+	it('Nepal’s mohar by its silver to 1834, then 2.4 and 2.56 to the Indian rupee', () => {
 		const g = (y: number) => amount(run(1, 'X-NPM', y, 'XAG', y, 'cti')) * 31.1034768;
 		near(g(1700), 5.4 * 0.95, 1e-5);
 		expect(run(1, 'X-NPM', 1700, 'XAG', 1700, 'cti')).toMatchObject({ tier: 'B' });
 		near(g(1750), 5.275 * 0.5, 1e-5);
 		near(g(1810), 5.4 * 0.768, 1e-5);
-		near(amount(run(1, 'INR', 1900, 'X-NPM', 1900)), 2.4, 0.001);
+		near(amount(run(1, 'INR', 1870, 'X-NPM', 1870)), 2.4, 0.001); // Rhodes (1989)
+		near(amount(run(1, 'INR', 1900, 'X-NPM', 1900)), 2.56, 0.001); // Nepal Rastra Bank (2007)
+		near(amount(run(1, 'INR', 1932, 'NPR', 1932)), 1.28, 0.001);
 	});
 
 	it('Bolivia’s sol: the real to 1829, then the moneda feble (Mitre 1986)', () => {
@@ -4645,6 +4647,21 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 		expect(rate('AFA', 1998).tier).toBe('C');
 		// The day in 1994 when the rate went from 50 to 1,000 isn't known.
 		expect(run(1, 'AFA', 1994, 'USD', 1994, 'cti').ok).toBe(false);
+	});
+
+	it('the pataca at par with the Hong Kong dollar, 1936–41 and 1946–49 (R-107)', () => {
+		for (const y of [1937, 1948]) {
+			const r = run(1, 'MOP', y, 'HKD', y);
+			near(amount(r), 1, 0.001);
+			expect(r).toMatchObject({ tier: 'C' });
+		}
+		near(rate('MOP', 1937).value, 20.3 / 6.2, 0.02); // the UN's trade values, 3.274
+		expect(rate('MOP', 1943).tier).toBe('D');
+	});
+
+	it('the riel of 1974 over the whole year, not to August (R-107)', () => {
+		near(rate('X-KHL', 1974).value, 689.2, 1e-4);
+		expect(rate('X-KHL', 1974).tier).toBe('C');
 	});
 
 	it('Macau, the two Vietnams and Mongolia', () => {

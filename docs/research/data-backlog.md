@@ -152,7 +152,7 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
     through the occupier's rates and 2.50 Reichsmarks to the dollar. Rated D: nobody could freely buy dollars at them.
   - Gaps of up to four years between 1935 and 1971 whose rate is the same (within 2%) on both sides, rated C
     (`STEADY_GAP` in `build-history.ts`; the build lists them).
-  - Cited fixed rates: the Andorran peseta, the pataca 1936–49, the Australian pound 1922–27 and South Korea 1945–49.
+  - Cited fixed rates: the Andorran peseta, the pataca 1942–45 (1936–41 and 1946–49 at par with the Hong Kong dollar, R-107), the Australian pound 1922–27 and South Korea 1945–49.
   - **Still missing:** Albania 1946–48, Mongolia 1925–42; China before 1950; the Republic of Indonesia's rupiah 1946–49; the Indochinese piastre 1941–45; South Vietnam's dong 1975 and 1977; Thailand 1942–47; Japan 1942–45; Paraguay 1943–45; Afghanistan 1927–34; Nepal 1935, 1936 and 1940; Mauritius 1934–47; Yugoslavia 1945–54; Germany 1945–48; Bulgaria 1945; Hungary 1942–46 (pengő). Cambodia 1975–79 had no money, so it has no rate (R-013).
   - **Left as they are:** the pengő 1936–40 (Clio Infra includes the official premium, so it is up to a third weaker than
     the League's figure), the lev 1933–37 (New York against Sofia), and Argentina 1940–44 (the BIS's 4.00 lies

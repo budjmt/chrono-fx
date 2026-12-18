@@ -4264,6 +4264,9 @@ export const VALIDITY_FIXES: Record<string, { validFrom?: number; validTo?: numb
 	GIP: { validFrom: 1898 },
 	// “The peseta … was the currency of Spain between 1868 and 2002” (“Spanish peseta”); CLDR has 1800.
 	ESP: { validFrom: 1868 },
+	// The mohar was the currency “until 1932” (“Nepalese mohar”); the Mint Department, set up on 2 December
+	// 1932, struck the first rupees (Liganda, “Nepal”). CLDR has 1933 (R-107).
+	NPR: { validFrom: 1932 },
 	// “The tögrög was introduced on December 9, 1925” (“Mongolian tögrög”); CLDR has 1915.
 	MNT: { validFrom: 1925 },
 	// “The escudo was the currency of Portuguese Timor between 1959 and 1976” (“Portuguese Timorese escudo”); CLDR has 2002.

@@ -1,0 +1,70 @@
+currency,year,proposed,unit,nature,tier,formula,check,app_value,app_tier,difference_percent,decision
+MOP,1936,3.15353,MOP per USD,market,C,HKD per USD x 1,"official: PTE/5.5 = 4.03125, PTE/5 = 4.43438",4.03126,C,-21.77,replace
+MOP,1937,3.25792,MOP per USD,market,C,HKD per USD x 1,"UN imports 3.274; UN exports 3.277; official: PTE/5.5 = 4.05284, PTE/5 = 4.45812",4.05283,C,-19.61,replace
+MOP,1938,3.28327,MOP per USD,market,C,HKD per USD x 1,"UN imports 3.341; UN exports 3.339; official: PTE/5.5 = 4.10051, PTE/5 = 4.51056",4.10051,C,-19.93,replace
+MOP,1939,3.64244,MOP per USD,market,C,HKD per USD x 1,"official: PTE/5.5 = 4.53535, PTE/5 = 4.98888",4.53534,C,-19.69,replace
+MOP,1940,4.3557,MOP per USD,market,C,HKD per USD x 1,"official: PTE/5.5 = 5.01082, PTE/5 = 5.5119",5.01081,C,-13.07,replace
+MOP,1941,4.06631,MOP per USD,market,C,HKD per USD x 1,"official: PTE/5.5 = 4.58145, PTE/5 = 5.0396",4.58145,C,-11.24,replace
+MOP,1942,4.5552,MOP per USD,official,D,PTE per USD / 5.5,"official: PTE/5.5 = 4.5552, PTE/5 = 5.01072",4.55521,C,0.00,keep the value; tier C to D
+MOP,1943,4.55455,MOP per USD,official,D,PTE per USD / 5.5,"official: PTE/5.5 = 4.55455, PTE/5 = 5.01",4.55455,C,0.00,keep the value; tier C to D
+MOP,1944,4.54124,MOP per USD,official,D,PTE per USD / 5.5,"official: PTE/5.5 = 4.54124, PTE/5 = 4.99536",4.54125,C,0.00,keep the value; tier C to D
+MOP,1945,4.53089,MOP per USD,official,D,PTE per USD / 5.5,"official: PTE/5.5 = 4.53089, PTE/5 = 4.98398",4.53089,C,0.00,keep the value; tier C to D
+MOP,1946,3.96742,MOP per USD,market,C,HKD per USD x 1,"official: PTE/5.5 = 4.48922, PTE/5 = 4.93814",4.48923,C,-11.62,replace
+MOP,1947,3.97163,MOP per USD,market,C,HKD per USD x 1,"official: PTE/5.5 = 4.51464, PTE/5 = 4.9661",4.51464,C,-12.03,replace
+MOP,1948,3.97022,MOP per USD,market,C,HKD per USD x 1,"UN imports 3.962; UN exports 3.952; official: PTE/5.5 = 4.52475, PTE/5 = 4.97722",4.52475,C,-12.26,replace
+MOP,1949,4.35236,MOP per USD,market,C,HKD per USD x 1,"official: PTE/5.5 = 4.68604, PTE/5 = 5.15464",4.68604,C,-7.12,replace
+X-NPM,1878,6.25902,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.06343,5.86783,C,6.67,replace (user's decision)
+X-NPM,1879,6.63286,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.42558,6.21831,C,6.67,replace (user's decision)
+X-NPM,1880,6.34701,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.14866,5.95032,C,6.67,replace (user's decision)
+X-NPM,1881,6.41674,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.21622,6.0157,C,6.67,replace (user's decision)
+X-NPM,1882,6.29701,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.10023,5.90345,C,6.67,replace (user's decision)
+X-NPM,1883,6.54623,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.34166,6.13709,C,6.67,replace (user's decision)
+X-NPM,1884,6.48148,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.27894,6.07639,C,6.67,replace (user's decision)
+X-NPM,1885,6.75121,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.54023,6.32926,C,6.67,replace (user's decision)
+X-NPM,1886,7.26006,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.03318,6.80631,C,6.67,replace (user's decision)
+X-NPM,1887,7.37475,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.14428,6.91382,C,6.67,replace (user's decision)
+X-NPM,1888,7.67037,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.43068,7.19097,C,6.67,replace (user's decision)
+X-NPM,1889,7.65166,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.41255,7.17342,C,6.67,replace (user's decision)
+X-NPM,1890,6.95926,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.74178,6.52431,C,6.67,replace (user's decision)
+X-NPM,1891,7.33588,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.10664,6.8774,C,6.67,replace (user's decision)
+X-NPM,1892,8.24036,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.98285,7.72534,C,6.67,replace (user's decision)
+X-NPM,1893,8.41656,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 8.15355,7.89054,C,6.67,replace (user's decision)
+X-NPM,1894,9.36253,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 9.06996,8.77738,C,6.67,replace (user's decision)
+X-NPM,1895,9.4666,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 9.17077,8.87494,C,6.67,replace (user's decision)
+X-NPM,1896,8.8212,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 8.54553,8.26987,C,6.67,replace (user's decision)
+X-NPM,1897,8.21681,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.96003,7.70326,C,6.67,replace (user's decision)
+X-NPM,1898,7.95658,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.70794,7.45929,C,6.67,replace (user's decision)
+X-NPM,1899,7.88652,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.64006,7.3936,C,6.67,replace (user's decision)
+X-NPM,1900,7.87771,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.63153,7.38536,C,6.67,replace (user's decision)
+X-NPM,1901,7.86724,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.62139,7.37554,C,6.67,replace (user's decision)
+X-NPM,1902,7.86929,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.62337,7.37744,C,6.67,replace (user's decision)
+X-NPM,1903,7.88234,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.63602,7.38968,C,6.67,replace (user's decision)
+X-NPM,1904,7.88874,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.64222,7.3957,C,6.67,replace (user's decision)
+X-NPM,1905,7.89228,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.64564,7.39901,C,6.67,replace (user's decision)
+X-NPM,1906,7.9158,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.66843,7.42108,C,6.67,replace (user's decision)
+X-NPM,1907,7.9042,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.6572,7.4102,C,6.67,replace (user's decision)
+X-NPM,1908,7.89174,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.64512,7.3985,C,6.67,replace (user's decision)
+X-NPM,1909,7.88019,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.63394,7.38767,C,6.67,replace (user's decision)
+X-NPM,1910,7.89466,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.64795,7.40124,C,6.67,replace (user's decision)
+X-NPM,1911,7.89704,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.65025,7.40347,C,6.67,replace (user's decision)
+X-NPM,1912,7.89153,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.64492,7.39832,C,6.67,replace (user's decision)
+X-NPM,1913,7.89481,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.6481,7.40138,C,6.67,replace (user's decision)
+X-NPM,1914,7.78995,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.54652,7.30307,C,6.67,replace (user's decision)
+X-NPM,1916,7.78957,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.54614,7.30271,C,6.67,replace (user's decision)
+X-NPM,1917,7.47628,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.24264,7.009,C,6.67,replace (user's decision)
+X-NPM,1918,6.9663,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.7486,6.53091,C,6.67,replace (user's decision)
+X-NPM,1919,6.16274,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 5.97015,5.77756,C,6.67,replace (user's decision)
+X-NPM,1920,6.6528,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.4449,6.23701,C,6.67,replace (user's decision)
+X-NPM,1921,9.92632,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 9.61613,9.30593,C,6.67,replace (user's decision)
+X-NPM,1922,8.96358,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 8.68347,8.40336,C,6.67,replace (user's decision)
+X-NPM,1923,8.22359,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.9666,7.7096,C,6.67,replace (user's decision)
+X-NPM,1924,8.10383,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 7.85059,7.59734,C,6.67,replace (user's decision)
+X-NPM,1925,7.06401,X-NPM per USD,official fixing,C,INR per USD x 2.56,Landon's 1.24 gives 6.84326,6.62252,C,6.67,replace (user's decision)
+X-NPM,1926,7.04264,X-NPM per USD,market annual average,C,INR per USD x 2.56,Landon's 1.24 gives 6.82255,6.60248,C,6.67,replace
+X-NPM,1927,7.05428,X-NPM per USD,market annual average,C,INR per USD x 2.56,Landon's 1.24 gives 6.83384,6.61339,C,6.67,replace
+X-NPM,1928,7.01755,X-NPM per USD,market annual average,C,INR per USD x 2.56,Landon's 1.24 gives 6.79825,6.57895,C,6.67,replace
+X-NPM,1929,7.06988,X-NPM per USD,market annual average,C,INR per USD x 2.56,Landon's 1.24 gives 6.84894,6.628,C,6.67,replace
+X-NPM,1930,7.14486,X-NPM per USD,market annual average,C,INR per USD x 2.56,Landon's 1.24 gives 6.92158,6.6983,C,6.67,replace
+X-NPM,1931,7.56948,X-NPM per USD,market annual average,C,INR per USD x 2.56,Landon's 1.24 gives 7.33294,7.09639,C,6.67,replace
+NPR,1932,4.85585,NPR per USD,market annual average,C,INR per USD x 1.28,NPR 1933 is at 1.29,,,,add
+X-KHL,1974,689.2,X-KHL per USD,"official to 17 September, then market",C,day-weighted mean (cambodia-1974.csv),other readings 596.4 to 695.6; the app's value is (5x375+3x418)/8 = 391.125,391.125,A,76.21,replace

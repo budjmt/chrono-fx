@@ -1782,7 +1782,7 @@ Mughal rupee.
 - **Fineness** (p. 64; analyses pp. 226–229; Prinsep's for 1808–1825, p. 229): about 95% 1650–1727 (B), 92.5%
   1728–1734, 67% 1735–1744 and 50% 1745–1753 (C: the kingdoms did not debase together), 95% again 1754–1788 (C), 93%
   1789–1807 (B, dated assays 88–94%), 76.8% 1808–1819 (B, Prinsep 68.5–82.9%), 80% 1820–1834 (B).
-- **From 1835:** 2.4 mohars to the Indian rupee, the Kathmandu rate of 120 mohar rupees (two mohars each) to 100 Indian
+- **From 1835 to 1877** (to 1931 until R-107, below): 2.4 mohars to the Indian rupee, the Kathmandu rate of 120 mohar rupees (two mohars each) to 100 Indian
   rupees (p. 175; Hodgson 1831, Wright 1877, p. 124; 1876, p. 183), C.
 - The book stops at 1911 and says nothing of the 1932 conversion; the Nepalese rupee (1932–1951) still has no values.
 
@@ -2269,6 +2269,14 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   Indies guilder 1946–49, the riel 1975), the BIS's year-ends (South Vietnam 1962–74) and Wikipedia (the pataca 1950–66).
   The IMF dataset's afghani of 1955–94 is divided back to the rates the IMF printed at the time (R-106). Its 1994–2001
   figures are dropped for the official rates in the AREAER of 1995 and the CIA Factbook of 1999.
+- **The pataca 1936–49, the mohar 1878–1931 and the riel of 1974 (2026-12-17, R-107; the user's choices):** the pataca
+  at par with the Hong Kong dollar, the market's rate (Chan, _The Macau Economy_, 2000; licence not stated, facts
+  cited), where the UN's trade values imply the same within 2%; the official 5.50 escudos stay for 1942–45 only, at D. The
+  mohar at 2.56 to the Indian rupee from 1878, not 2.4: Nepal Rastra Bank has 128 to 100 fixed in 1877, and 1.28 in each
+  year 1926–32; Landon (1928) has about 124. The Nepalese rupee gains 1932. The riel of 1974 is 689.2, weighted by days: the
+  BIS's 391.125 averaged January to August only. From October it uses the US Treasury's _Treasury Reporting Rates of
+  Exchange_ (US government work), a new source. The decrees on the pataca weren't found. See the
+  [report](investigations/R-107-macau-nepal-cambodia-fx/REPORT.md).
 - **Exchange arrangements, 1980–1999 (2026-12-17, R-100):** 128 events, tier A, from the IMF's _Annual Report on
   Exchange Arrangements and Exchange Restrictions_, 1981–1999, read from copies in the user's cache. Each
   country's chapter lists the year's changes by day; an extraction of the entries naming a devaluation, peg, float,

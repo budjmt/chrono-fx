@@ -124,7 +124,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | NAD      | Namibian Dollar                           | A (9)  | A (9)  |                           | 600+ characters of text                                           |
 | NGN      | Nigerian Naira                            | A (9)  | A (9)  |                           | its years in the text                                             |
 | NOK      | Norwegian Krone                           | A (9)  | A (9)  |                           | its years in the text                                             |
-| NPR      | Nepalese Rupee                            | A (9)  | A (9)  |                           | its years in the text                                             |
 | PEI      | Peruvian Inti                             | A (9)  | A (9)  |                           | 600+ characters of text                                           |
 | PES      | Peruvian Sol (1863–1965)                  | A (9)  | A (9)  |                           | 600+ characters of text                                           |
 | PHP      | Philippine Peso                           | A (9)  | A (9)  |                           | its years in the text                                             |
@@ -363,6 +362,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | MZN      | Mozambican Metical                        | B (8)  | A (10) |                           |                                                                   |
 | NIO      | Nicaraguan Córdoba                        | B (7)  | A (10) |                           |                                                                   |
 | NLG      | Dutch Guilder                             | A (10) | A (10) |                           |                                                                   |
+| NPR      | Nepalese Rupee                            | A (10) | A (10) |                           |                                                                   |
 | NZD      | New Zealand Dollar                        | A (10) | A (10) |                           |                                                                   |
 | OMR      | Omani Rial                                | B (7)  | A (10) |                           |                                                                   |
 | PAB      | Panamanian Balboa                         | B (8)  | A (10) |                           |                                                                   |

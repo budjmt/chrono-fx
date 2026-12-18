@@ -2125,6 +2125,14 @@ export const BOOKS = {
 		file: '.cache/books/nrb-wp-3.pdf',
 		offset: 3
 	},
+	// The riel after the BIS's series stops in August 1974 (R-107). No printed page numbers: the PDF's.
+	'us-treasury-rates-1974': {
+		citation:
+			'US Department of the Treasury, Bureau of Government Financial Operations (1974). Treasury Reporting Rates of Exchange, lists and amendments of 1974 (pages of the PDF)',
+		url: 'https://www.govinfo.gov/content/pkg/GOVPUB-T63_100-953ef7e79a66697c1c6e99309a5d200c/pdf/GOVPUB-T63_100-953ef7e79a66697c1c6e99309a5d200c.pdf',
+		file: '.cache/books/us-treasury-rates-1974.pdf',
+		offset: 0
+	},
 	'cia-mongolia-1956': {
 		citation:
 			'Central Intelligence Agency (1956). OCI Handbook: Mongolian People’s Republic, CIA-RDP79T01049A001600050001-8',

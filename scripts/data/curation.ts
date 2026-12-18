@@ -341,6 +341,12 @@ export const FX_EXCLUDE: {
 }[] = [
 	...GOLD_DOLLARS,
 	{
+		id: 'X-KHL',
+		years: [1974, 1974],
+		source: '*',
+		why: '391.125 is the mean of January to August (five months at 375, three at 418): the series have no month after that, and the riel fell to 1,100 on 18 September (R-107)'
+	},
+	{
 		id: 'X-NIR',
 		years: [1946, 1987],
 		source: '*',
@@ -945,6 +951,15 @@ export const FX_PEGS: {
 	{
 		id: 'NPR',
 		to: 'INR',
+		ratio: 1.28,
+		years: [1932, 1932],
+		tier: 'C',
+		note: 'Derived from the market rate against the Indian rupee, an annual average among money changers.',
+		cite: book('nrb-wp-3', 12, ['Data are obtained from Pant (1964) for 1926 - 1959.', '1932 1.28'])
+	},
+	{
+		id: 'NPR',
+		to: 'INR',
 		ratio: 1.29,
 		years: [1933, 1933],
 		tier: 'C',
@@ -1336,6 +1351,19 @@ export const FX_PEGS: {
 		tier: 'C',
 		note: 'The rate of 1955, carried back to the rouble’s change of 28 February 1950. The CIA’s handbook of 1956 counts the budget of 1952 at about the same.',
 		cite: book('imf-ar-1950', 89, ['Feb 28 1950 Ruble 0.250 0.189 4.000 5.300'])
+	},
+	// R-107: 1974 over the whole year. 151 days at 375, 109 at 418, 13 at 1,100, 31 at 1,280, 30 at 1,475, 31 at 1,650.
+	{
+		id: 'X-KHL',
+		to: 'USD',
+		ratio: 689.2,
+		years: [1974, 1974],
+		tier: 'C',
+		note: 'Derived: an average weighted by days. The official rate was 375, then 418 from June. From 18 September the riel had a market rate: 1,100, then the US Treasury’s 1,280 for October, 1,475 for November and 1,650 for December.',
+		cite: book('us-treasury-rates-1974', 19, [
+			'for November and December transactions',
+			'Khmer Republic - Cambodian riels 1,475.'
+		])
 	},
 	{
 		id: 'X-KHL',
@@ -1933,7 +1961,7 @@ export const FX_PEGS: {
 		id: 'X-NPM',
 		to: 'INR',
 		ratio: 2.4,
-		years: [1835, 1931],
+		years: [1835, 1877],
 		tier: 'C',
 		note: 'The Kathmandu rate: 120 “mohar rupees” of two mohars each to 100 Indian rupees, so 2.4 mohars to the rupee. Hodgson gives the bazaar rate of 120 in 1831, Wright the same in 1877, and in 1876 the Indian rupee was “worth 1.2 mohar rupees”; it fluctuated from time to time. The mohar was about 80% silver by 1820 and still in 1866.',
 		cite: read(
@@ -1944,6 +1972,16 @@ export const FX_PEGS: {
 				'Generally, in Kathmandu, 120 mohar rupees were equal to 100 Indian rupees.'
 			]
 		)
+	},
+	// R-107, the user's choice of 2026-12-17: the central bank's 1.28 from 1878, not Rhodes's 1.20.
+	{
+		id: 'X-NPM',
+		to: 'INR',
+		ratio: 2.56,
+		years: [1878, 1931],
+		tier: 'C',
+		note: 'Derived from 128 Nepalese rupees of two mohars to 100 Indian rupees, fixed in 1877 and held to 1932, says Nepal’s central bank; its table has 1.28 for each year from 1926. Landon (1928) puts the exchange at around 124, and the mint par at 120½.',
+		cite: book('nrb-wp-3', 2, 'at 128 NC for 100 IC')
 	},
 	{
 		id: 'X-ESE',
@@ -3163,13 +3201,40 @@ export const FX_PEGS: {
 		note: 'Derived from a fixed rate. One Andorran peseta was one Spanish peseta.',
 		cite: wiki('Spanish peseta', 'was pegged at 1:1 to the Spanish peseta.')
 	},
+	// R-107: the market's rate, not the official one, as the user chose (2026-12-17).
+	{
+		id: 'MOP',
+		to: 'HKD',
+		ratio: 1,
+		years: [1936, 1941],
+		tier: 'C',
+		note: 'The open-market rate, par with the Hong Kong dollar. The official rate against the Portuguese escudo was used for few transactions. The UN’s trade values imply nearly the same: 3.27 patacas to the dollar in 1937, 3.34 in 1938 and 3.96 in 1948.',
+		cite: read(
+			'Chan, S. S. (2000). The Macau Economy. University of Macau Press, ch. 4',
+			'https://www.macaudata.mo/macaubook/book219/html/03301.htm',
+			'the exchange rate stability between the pataca and the Hong Kong dollar in the open market remained intact'
+		)
+	},
+	{
+		id: 'MOP',
+		to: 'HKD',
+		ratio: 1,
+		years: [1946, 1949],
+		tier: 'C',
+		note: 'The open-market rate, par with the Hong Kong dollar. The official rate against the Portuguese escudo was used for few transactions. The UN’s trade values imply nearly the same: 3.27 patacas to the dollar in 1937, 3.34 in 1938 and 3.96 in 1948.',
+		cite: read(
+			'Chan, S. S. (2000). The Macau Economy. University of Macau Press, ch. 4',
+			'https://www.macaudata.mo/macaubook/book219/html/03301.htm',
+			'in practice maintained a stable exchange rate relationship with the Hong Kong dollar'
+		)
+	},
 	{
 		id: 'MOP',
 		to: 'PTE',
 		ratio: 1 / 5.5,
-		years: [1936, 1949],
-		tier: 'C',
-		note: 'Derived from a fixed rate. The pataca was 5.50 Portuguese escudos from 1935. The source doesn’t say until when.',
+		years: [1942, 1945],
+		tier: 'D',
+		note: 'The official rate, 5.50 Portuguese escudos. Macau’s monetary authority has 5 until 1946. The market’s link with the Hong Kong dollar was broken while Japan held Hong Kong, so the rate in use isn’t known.',
 		cite: wiki(
 			'Macanese pataca',
 			'the Macau pataca was pegged to the Portuguese escudo at a rate of MOP 1 = Esc 5$50'
