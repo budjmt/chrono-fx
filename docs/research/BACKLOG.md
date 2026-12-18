@@ -2979,16 +2979,14 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   коп. (червон.)", the kopeck, not the unit). The thirteen colonies' pounds: by the user's choice
   (2026-12-17), "£" from each colony's own printing, falling back to the period's "l." after the amount (Webb's
   _Office and Authority of a Justice of Peace_, Williamsburg, 1736: "5 l. Current Money") only where "£" can't be
-  found. Ten now have "£" before the amount, each checked on the scan: Maryland, Pennsylvania, New York,
-  Virginia, Massachusetts, South Carolina, Connecticut (their newspapers, 1768–87), New Jersey (the Legislative
-  Council's journal, 1781), New Hampshire (the province's laws, Portsmouth, 1761) and Rhode Island (Carter's
-  almanack, Providence, 1776). Delaware (X-DEC), North Carolina (X-NCC) and Georgia (X-GAC) are open. The
-  Internet Archive has none of their newspapers or almanacs of the years, and the OCR of their laws (the
-  Newbern collections of 1751–73 and 1791, Delaware's session laws) gave no legible amount. Georgia: the
-  Digital Library of Georgia has the _Georgia Gazette_ (Savannah, 344 issues, 1763–70, LCCN sn83016182), but
-  its page and OCR views sit behind a Cloudflare Turnstile check, so it needs opening by hand. North Carolina:
-  _The Laws of North-Carolina_ (Newbern, Arnett & Hodge) for the session of 1795 prints a sheriffs' table in
-  "£." (internet archive `lawsofnorthcarol1796nort`), two years after the currency's end in the catalog.
+  found. All thirteen now have "£" before the amount, each checked on the page image: Maryland, Pennsylvania,
+  New York, Virginia, Massachusetts, South Carolina, Connecticut (their newspapers, 1768–87), Georgia (the
+  _Georgia Gazette_, Savannah, 1763), New Jersey (the Legislative Council's journal, 1781), New Hampshire (the
+  province's laws, Portsmouth, 1761), Rhode Island (Carter's almanack, Providence, 1776), North Carolina (the
+  finance report with the laws of 1790, Edenton) and Delaware (the convention's minutes, Wilmington, 1792). The
+  archive's OCR text drops or garbles "£", so a search of it proves nothing: OCR the page images. Its volumes
+  of Delaware session laws dated 1776–77 are of the 1860s to 1900s. The _Georgia Gazette_'s site has a bot
+  check; it was read in the user's browser.
   Signs cited to colonial-government printing (X-SSD and X-MYD, Singapore's Government Printing Office; X-MMR;
   MAF; X-TZR; X-EGQ) are to be replaced where the local people's own writing of the years has the sign (the
   user, 2026-12-17). Not found yet: the _Straits Chinese Magazine_ (Singapore, 1897–1907) and the
