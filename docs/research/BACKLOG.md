@@ -4592,6 +4592,9 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-109](#r-109) (2026-12-18); s
 **Older years checked 2026-12-18 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-18-older-years.md)): Libya 1978–79, Ethiopia 1996 and DR Congo
 1986–87 and 1996 were wrong and are corrected, by the user's decision. Haiti 1993–97 and Kuwait 1990–91 are lowered to C. Liberia, Bolivia, Paraguay and Iran 1987–90 are confirmed; Iran 1986 is open.
 
+**Unsettled years before 2015 checked 2026-12-18 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-18-unsettled-years.md)): corrections proposed for Poland (the statistics office's own rates,
+1951–2025), Sierra Leone 2008–14, Syria 1975–77, Nepal 2006–08, Guinea 2007–08, Libya 1965 and Burma 1961, for the user's decision. Twelve others are confirmed; Bahrain, the Bahamas, Mauritania and Serbia are open. No data changed.
+
 - **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
   Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the rest, and the 82 rows of `weo-screen.csv` not yet examined.
 - **In code (Claude Code):** done. The World Bank file isn't refreshed: the new one drops Nepal 2017–2025 (see the note).
