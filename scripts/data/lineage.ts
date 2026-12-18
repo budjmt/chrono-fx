@@ -2609,8 +2609,15 @@ export const LINEAGE: LineageLink[] = [
 	}),
 	// R-024: the South German gulden into the mark, at 35 kreuzer to the mark.
 	link('X-DES', 'X-DEG', '1873', 7 / 12, 'B', {
-		...WIKI('South German gulden', '2026-12-14'),
-		note: 'The mark was set at 35 kreuzer, or 7/12 gulden; the gulden was withdrawn from 1 January 1876.'
+		...OFFICIALS(
+			'X-DES → X-DEG',
+			doc('de-muenzgesetz-1873', 'der Gulden süddeutscher Währung zum Werthe von 1'),
+			doc(
+				'de-reichswaehrung-1875',
+				'Die Reichswährung tritt im gesammten Reichsgebiete am 1. Januar 1876 in Kraft'
+			)
+		),
+		note: 'The coinage act of 9 July 1873 counts the gulden at 1 5/7 marks, so 7/12 gulden to the mark. States could change over earlier; the mark was in force everywhere from 1 January 1876.'
 	}),
 	// R-024: the Two Sicilies ducat into the lira, at 5.1 lire to the piastra of 1.2 ducats (4.25 lire
 	// a ducat, derived). Shown, not used to convert: the lira's yearly values begin in 1862.
@@ -3685,7 +3692,17 @@ export const LINEAGE: LineageLink[] = [
 		primary: true,
 		primarySuccessor: true
 	},
-	link('X-AHG', 'X-AHK', '1892', 0.5, 'B', WIKI('Austro-Hungarian gulden')),
+	link('X-AHG', 'X-AHK', '1892-08-11', 0.5, 'A', {
+		...OFFICIALS(
+			'X-AHG → X-AHK',
+			doc(
+				'at-krone-1892',
+				'je ein Gulden österreichischer Währung des Nennwertes der betreffenden Papiergeldzeichen gleich zwei Kronen gerechnet wird'
+			),
+			doc('at-krone-1892-ris', 'Inkrafttretensdatum 11.08.1892')
+		),
+		note: 'The Austrian act took effect on 11 August 1892. Gulden and kronen then circulated side by side; the act left compulsory accounts in kronen to a later law.'
+	}),
 	link('X-IRT', 'X-IRQ', '1825', 0.1, 'B', {
 		...WIKI('Iranian toman'),
 		note: 'The tūmān was 10,000 dinars; the qiran of 1825 was 1,000 dinars (“In 1825, the qiran was introduced, worth 1,000 dinars or one-tenth of a toman”). As a check, Fragner gives the ašrafī of 1830–34 at 3.498 g of gold, “identical with the tūmān” (Encyclopædia Iranica, “Ašrafī”).'
@@ -3698,15 +3715,20 @@ export const LINEAGE: LineageLink[] = [
 		primarySuccessor: true
 	},
 	link('X-AHK', 'X-HUK', '1919', 1, 'B', WIKI('Hungarian korona')),
-	link('X-ATK', 'X-ATC', '1925-03-01', 10_000, 'B', {
-		...WIKI('Austrian schilling'),
-		seeAlso: ALSO(
+	link('X-ATK', 'X-ATC', '1925-01-01', 10_000, 'A', {
+		...OFFICIALS(
 			'X-ATK → X-ATC',
+			doc('at-schilling-1924', [
+				'An Stelle der geltenden Rechnung in Kronen tritt die Schillingrechnung',
+				'10.000 K gleich 1 Schilling',
+				'Alle in Kronen erfüllbaren Verbindlichkeiten können vom 1. Jänner 1925 an nach dem im § 2 festgesetzten Umrechnungsverhältnis in Schillingen erfüllt werden'
+			]),
 			doc(
 				'at-bka-1925',
 				'Ab dem 1. März 1925 konnte die alte Krone in den Schilling umgewechselt werden'
 			)
-		)
+		),
+		note: 'The act counts in schillings from 1 January 1925. Krone notes could be changed for schillings from 1 March.'
 	}),
 	link('X-ATC', 'ATS', '1945-12-21', 1.5, 'C', {
 		...WIKI('Austrian schilling'),

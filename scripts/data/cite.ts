@@ -424,6 +424,40 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.gesetze-im-internet.de/wwsuvtr/BJNR205370990.html',
 		html: true
 	},
+	'at-krone-1892': {
+		citation:
+			'Austria, Gesetz vom 2. August 1892, womit die Kronenwährung festgestellt wird, RGBl. No. 126/1892',
+		url: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003735&FassungVom=2000-01-01',
+		text: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003735&FassungVom=2000-01-01',
+		html: true
+	},
+	'at-krone-1892-ris': {
+		citation:
+			'Austria, Rechtsinformationssystem des Bundes, entry for RGBl. No. 126/1892 (Kronenwährung)',
+		url: 'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR11003768/NOR11003768.html',
+		text: 'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR11003768/NOR11003768.html',
+		html: true
+	},
+	'at-schilling-1924': {
+		citation: 'Austria, Schillingrechnungsgesetz of 20 December 1924, BGBl. No. 461/1924',
+		url: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003748&FassungVom=2004-12-31',
+		text: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003748&FassungVom=2004-12-31',
+		html: true
+	},
+	'de-muenzgesetz-1873': {
+		citation:
+			'German Empire, Münzgesetz of 9 July 1873, Reichs-Gesetzblatt 1873, p. 233, as transcribed by Wikisource',
+		url: 'https://de.wikisource.org/wiki/M%C3%BCnzgesetz',
+		text: 'https://de.wikisource.org/wiki/M%C3%BCnzgesetz',
+		html: true
+	},
+	'de-reichswaehrung-1875': {
+		citation:
+			'German Empire, Verordnung, betreffend die Einführung der Reichswährung (22 September 1875), as transcribed by Wikisource',
+		url: 'https://de.wikisource.org/wiki/Verordnung,_betreffend_die_Einf%C3%BChrung_der_Reichsw%C3%A4hrung',
+		text: 'https://de.wikisource.org/wiki/Verordnung,_betreffend_die_Einf%C3%BChrung_der_Reichsw%C3%A4hrung',
+		html: true
+	},
 	'at-bka-1925': {
 		citation: 'Austria, Federal Chancellery, “Jahr 1925”',
 		url: 'https://www.bundeskanzleramt.gv.at/bundeskanzleramt/besuchen-sie-uns/gang-der-geschichte/1925.html',

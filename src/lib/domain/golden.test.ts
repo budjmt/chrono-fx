@@ -4857,6 +4857,8 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['X-DEP', 'X-DER', '1924-10-11', 1e12, 'bundesbank-historical-amounts'],
 			['MZE', 'MZM', '1980-06-16', 1, 'mz-lei-3-1980'],
 			['X-PTR', 'PTE', '1911-05-22', 1000, 'pt-dg-122-1911'],
+			['X-AHG', 'X-AHK', '1892-08-11', 0.5, 'at-krone-1892'],
+			['X-ATK', 'X-ATC', '1925-01-01', 10_000, 'at-schilling-1924'],
 			['X-AOM', 'X-AOP', '1914-01-01', 1000, 'pt-dg-219-1913'],
 			['X-CVR', 'CVE', '1914-01-01', 1000, 'pt-dg-219-1913'],
 			['X-GWR', 'GWE', '1914-01-01', 1000, 'pt-dg-219-1913'],

@@ -475,7 +475,23 @@ export const OLDER: OlderCurrency[] = [
 		},
 		successors: [
 			// The gold mark's main predecessor; Hamburg's mark banco joined it in 1875.
-			{ to: 'X-DEG', date: '1873-07-09', ratio: 1 / 3, article: 'Vereinsthaler', primary: true }
+			{
+				to: 'X-DEG',
+				date: '1873-07-09',
+				ratio: 1 / 3,
+				article: 'Vereinsthaler',
+				official: {
+					cites: [
+						doc('de-muenzgesetz-1873', 'der Thaler zum Werthe von 3 Mark'),
+						doc(
+							'de-reichswaehrung-1875',
+							'Die Reichswährung tritt im gesammten Reichsgebiete am 1. Januar 1876 in Kraft'
+						)
+					]
+				},
+				primary: true,
+				note: 'The day is that of the coinage act, which counts the thaler at 3 marks. States could change over earlier; the mark was in force everywhere from 1 January 1876.'
+			}
 		]
 	},
 	{
