@@ -4285,7 +4285,7 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-009](#r-009) (2026-12-17); s
 P1 · Suited to: Codex or Claude Code · Origin: [R-022](#r-022) (2026-12-17); see its handoff
 
 **Handed off 2026-12-17 by Claude Code:** [handoff](investigations/R-109-part-year-prices/HANDOFF.md), with a patch. Fourteen economies have a real fault. The user
-chose Kenya's revised index; whether the central banks' figures for Lesotho and Nigeria may ship is open. Not integrated.
+chose Kenya's revised index, and to ship the central banks' figures for Lesotho and Nigeria with the source named. Not integrated.
 
 - **Question:** The World Bank's annual index seems to average only some months in Costa Rica 1973–74, Dominica 1964, Burma 2003,
   Rwanda 1995 and 1997, Saudi Arabia 1980 and Chad 1983–86. Check each. Look too for breaks of base inside the IMF's monthly data like

@@ -49,7 +49,8 @@ monthly file cached 2026-12-03; WEO 9.0.0 (2026-10-13).
 | WB CR 77  | World Bank, Costa Rica, Report 1666-CR (1977), table 8.1 ("Source: Central Bank.")                                       | disclosed; none stated           | check only | <https://documents.worldbank.org/curated/en/253101468261584533>                                                                                     |
 | WB FSU 95 | World Bank, _Statistical Handbook 1995: States of the Former USSR_, table 8-1, Moldova                                   | disclosed; none stated           | check only | <https://documents.worldbank.org/curated/en/271611468757191932>                                                                                     |
 
-The user decided on 2026-12-17 (R-022) that figures from disclosed World Bank reports may ship with the source named. Image-checked:
+The user decided on 2026-12-17 (R-022) that figures from disclosed World Bank reports may ship with the source named. On the same day (R-109) they decided the same for the two central
+bank reports, CBL 2009 and CBN 2002. Image-checked:
 CBL 2009, CBN 2002, WB RO 91, RO 94, CD 11, DJ 15, KE 09, KE 13, GH 04, MV 07, AL 04, HR 97 and CR 77. The rest were read from the text.
 
 ## Main tables

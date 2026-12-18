@@ -11,7 +11,7 @@
 ## Outcome
 
 Answered. Fourteen economies in the app have a real fault, and in nine of them every earlier year moves. I recommend applying
-[`data/proposed.patch`](data/proposed.patch) once decision 2 below is made (decision 1 is settled). The smaller cases under "Gaps" in the report stay unsettled, with no change proposed.
+[`data/proposed.patch`](data/proposed.patch) now: the user has settled both decisions below. The smaller cases under "Gaps" in the report stay unsettled, with no change proposed.
 
 ## Acceptance criteria
 
@@ -101,12 +101,12 @@ it('prices across hidden changes of base and part-year averages (R-109)', () => 
 See [REPORT.md](REPORT.md#quantitative-impact). 392 economy-years change: 41 replaced, 351 moved. The largest changes are −63.6% (100 lei of 1989 in 2025) and +63.8% (100
 Congolese francs of 2005). No year is gained or lost. Monthly figures change with their years for CD, GE, GH, HR and RO.
 
-## Decisions needed
+## Decisions (both settled)
 
 1. **Kenya 2006–08: the old official index or the revised one?** **Decided by the user, 2026-12-17: the revised one** (entry 7), as in the patch. The old one is what was published at the time, but the
    statistics bureau dropped its method in October 2009 for overstating price rises. It lowers amounts of 2005 and before by 18.8%.
-2. **May figures from the Central Banks of Lesotho and Nigeria ship?** Neither report states a licence. _Recommended:_ yes, with the source named, as decided for World Bank
-   reports on 2026-12-17 (R-022). Without them, Lesotho can use the WEO (5.8% for 2009 in place of 7.3) and Nigeria the means of the IMF's months.
+2. **May figures from the Central Banks of Lesotho and Nigeria ship?** Neither report states a licence. **Decided by the user, 2026-12-17: yes, with the source named**, as decided for World Bank
+   reports on 2026-12-17 (R-022). The patch names them in each entry, `SOURCES` record and context.
 
 ## Documents to update
 
