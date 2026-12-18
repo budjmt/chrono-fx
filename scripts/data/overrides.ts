@@ -9036,12 +9036,7 @@ export const SYMBOLS_BEFORE: Record<
 };
 
 const CIFRAO = 'the cifrão, a dollar sign with two strokes (Unicode has one character for both)';
-const escudo = (quote: string | string[]): CuratedNotation => ({
-	decimal: '$',
-	drawn: CIFRAO,
-	cite: wiki('Cifrão', quote)
-});
-/** The same, from a page of the currency's own years that prints the two strokes (R-081). */
+/** An escudo's cifrão, from a page of the currency's own years that prints the two strokes (R-081). */
 const escudoRead = (title: string, url: string, quote: string): CuratedNotation => ({
 	decimal: '$',
 	drawn: CIFRAO,
@@ -10371,7 +10366,15 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		'https://archive.org/details/dli.ernet.535202/page/n34',
 		'Em 1905, exportaram-se 126.601 k. de quina no valor de 29.320$20'
 	),
-	'X-INE': escudo(['Portuguese India (1958–1961)', 'all using the cifrão as decimals separator']),
+	// One stroke, in Goa's gazette of February 1962, with sums still in escudos; its 1959 note has no sign (R-081).
+	'X-INE': {
+		decimal: '$',
+		cite: read(
+			'Boletim Oficial / Government Gazette (Goa), series III, no. 6, 8 February 1962',
+			'https://archive.org/details/in.goa.egaz.6162-6.SIII',
+			'on the annual lease rent of 60$00 (Rs. 10-00-00)'
+		)
+	},
 	ILR: {
 		drawn:
 			'the old shekel’s sign, which was never encoded, for the usual “IS” (after the public-domain reconstruction “Old Sheqel sign.svg” on Wikimedia Commons)',

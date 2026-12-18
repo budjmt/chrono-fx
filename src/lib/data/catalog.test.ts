@@ -313,7 +313,8 @@ describe('named multiples (multiples.ts)', () => {
 		for (const id of ['PTE', 'CVE', 'MZE', 'GWE', 'TPE', 'X-AOE', 'X-AOP', 'X-STE', 'X-INE'])
 			expect(index.get(id), id).toMatchObject({ symbol: '$', notation: { decimal: '$' } });
 		// One stroke on the pages found for these (R-081).
-		for (const id of ['CVE', 'TPE', 'X-AOE']) expect(index.get(id)?.drawn, id).toBeUndefined();
+		for (const id of ['CVE', 'TPE', 'X-AOE', 'X-INE'])
+			expect(index.get(id)?.drawn, id).toBeUndefined();
 		// Two strokes, read on pages of their own years (R-081).
 		for (const id of ['X-PTR', 'X-BRS', 'PTE', 'MZE', 'GWE', 'X-AOP', 'X-STE'])
 			expect(index.get(id)?.drawn, id).toMatch(/two strokes/);

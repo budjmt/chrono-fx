@@ -370,6 +370,13 @@ describe('golden: historical exchange rates', () => {
 		expect(run(300, 'X-PTI', 1850, 'X-PTR', 1850, 'cti')).toMatchObject({ tier: 'C' });
 		// Beside Portugal’s own line, not in it: the real stays the escudo’s main predecessor.
 		expect(history.lineage.find((l) => l.from === 'X-PTR' && l.to === 'PTE')?.primary).toBe(true);
+		// Six escudos to the rupee, as Goa's gazette of February 1962 converts them (R-081).
+		expect(history.lineage.find((l) => l.from === 'X-INE')).toMatchObject({
+			to: 'INR',
+			ratio: 6,
+			tier: 'B',
+			source: 'lineage-goa-gazette-1962'
+		});
 		near(
 			amount(run(1250, 'X-PTI', 1900, 'EUR', 2020)),
 			amount(run(1000, 'X-PTR', 1900, 'EUR', 2020)),

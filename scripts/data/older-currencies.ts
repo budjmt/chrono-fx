@@ -2152,7 +2152,7 @@ export const OLDER: OlderCurrency[] = [
 	},
 	{
 		// R-082. Six escudos to the rupia, which was at par with the Indian rupee; so six to the
-		// rupee that replaced it in 1961 (derived).
+		// rupee that replaced it in 1961. Goa's gazette of February 1962 converts sums at that rate (R-081).
 		id: 'X-INE',
 		name: 'Portuguese Indian escudo',
 		aliases: ['Escudo da Índia Portuguesa', 'Portuguese India', 'Goa', 'Daman', 'Diu'],
@@ -2174,9 +2174,12 @@ export const OLDER: OlderCurrency[] = [
 				to: 'INR',
 				date: '1961',
 				ratio: 6,
-				tier: 'C',
 				article: 'Portuguese Indian escudo',
-				note: 'Six escudos to the rupee: the escudo replaced the rupia at 6 to 1, and the rupia was pegged to the Indian rupee (derived).'
+				official: {
+					cites: [doc('goa-gazette-1962', 'calculated at 45.000 $ 00 (Rs. 7.500 / - )')],
+					ratioPartly: true
+				},
+				note: 'Six escudos to the rupee: Goa’s gazette of 8 February 1962 gives “45.000$00 (Rs. 7.500/-)” and “60$00 (Rs. 10-00-00)”. It agrees with the escudo’s replacing the rupia at 6 to 1, the rupia being at par with the Indian rupee. The rule that fixed the rate has not been read.'
 			}
 		]
 	},

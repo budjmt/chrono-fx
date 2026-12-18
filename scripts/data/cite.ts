@@ -250,6 +250,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		url: 'https://archive.org/details/catalogueofengli01brituoft',
 		text: 'https://archive.org/download/catalogueofengli01brituoft/catalogueofengli01brituoft_djvu.txt'
 	},
+	// R-081: what the Goa gazette gives in rupees for sums in escudos. The quotes keep the text layer's spaces.
+	'goa-gazette-1962': {
+		citation: 'Boletim Oficial / Government Gazette (Goa), series III, no. 6, 8 February 1962',
+		url: 'https://archive.org/details/in.goa.egaz.6162-6.SIII',
+		text: 'https://archive.org/download/in.goa.egaz.6162-6.SIII/6162-6-SIII-OG_djvu.txt'
+	},
 	// R-079: the first groats of Brabant, under John I. Public domain (1891).
 	'engel-serrure-1891-3': {
 		citation:

@@ -3891,8 +3891,12 @@ P3 · Suited to: Codex (images and documents), or Deep Research · Origin: R-059
   1995 to 2005 that the bank put on its site write "100.000.000$00" with the ordinary one-stroke sign. So `CVE` takes
   the standard `$` too, citing the _Boletim Oficial_ of 1995.
 - **Portuguese India's notes, 2026-12-18:** the 100 escudos of 1959 (Wikimedia Commons) has no `$`, only "CEM ESCUDOS".
-- **Left:** a page for `X-INE` (none found for 1959–61); the other currencies'
-  banknotes and coins, not examined.
+- **Portuguese India's page, 2026-12-18:** no Goan page of 1959–61 was found, but Goa's gazette is on the Internet
+  Archive from January 1962, when sums were still in escudos. The issue of 8 February 1962 prints "60$00
+  (Rs. 10-00-00)" with one stroke, so `X-INE` takes the standard `$`. It also converts at six escudos to the rupee
+  throughout ("45.000$00 (Rs. 7.500/-)", "494$20 (Rs. 82.38 np)"), so the link to INR rises from C, derived, to B. An
+  order fixing the rate would make it A. No currency cites Wikipedia for the cifrão now.
+- **Left:** the other currencies' banknotes and coins, not examined.
 
 <a id="r-082"></a>
 
