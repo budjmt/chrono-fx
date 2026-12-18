@@ -6,6 +6,8 @@ export interface CpiTail {
 	values: Record<number, number>;
 	tier: (y: number) => Tier;
 	note: (y: number) => string | undefined;
+	/** Replaces the note's first sentence, where the tail corrects years as well as adding them. */
+	lead?: string;
 }
 export const CPI_TAILS: Record<string, CpiTail> = {
 	CW: {
@@ -94,7 +96,18 @@ export const CPI_TAILS: Record<string, CpiTail> = {
 	// Shipped with attribution, by the user’s decision of 2026-12-17.
 	SY: {
 		source: 'sy-psc-2026',
+		// From 2011, not 2019: the World Bank's index joins 2005 = 100 to 2010 = 100 without rescaling (R-108).
+		lead: 'Syria’s official index. It replaces the World Bank’s from 2011, which joined two bases without rescaling and ran 31% too low from 2014.',
 		values: {
+			2010: 100,
+			2011: 106.3,
+			2012: 145.07,
+			2013: 264.54,
+			2014: 324.17,
+			2015: 448.84,
+			2016: 662.95,
+			2017: 782.78,
+			2018: 790.14,
 			2019: 896.16,
 			2020: 1919.67,
 			2021: 4201.13,

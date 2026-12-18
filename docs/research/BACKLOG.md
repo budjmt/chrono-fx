@@ -44,7 +44,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-003](#r-003) | Eastern-bloc and controlled official rates still rated A                         | P1  | done       | Claude Code |                                              |
 | [R-004](#r-004) | Exchange-control periods after 1998 without a quote                              | P1  | done       | Claude Code |                                              |
 | [R-005](#r-005) | Lineage dates more precise than their sources                                    | P1  | done       | Claude Code |                                              |
-| [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | claimed    | Claude Code |                                              |
+| [R-006](#r-006) | Lineage citations to strengthen                                                  | P2  | handed-off | Claude Code |                                              |
 | [R-007](#r-007) | Unexplained extreme moves rated D                                                | P2  | handed-off | Codex       |                                              |
 | [R-008](#r-008) | Market rates for currencies quoted only officially today                         | P2  | open       |             |                                              |
 | [R-009](#r-009) | Price indices that stopped                                                       | P2  | done       | Claude Code |                                              |
@@ -54,8 +54,8 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-013](#r-013) | Exchange-rate gaps before 1960: Asia                                             | P2  | done       | Claude Code |                                              |
 | [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex       |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | open       |             |                                              |
-| [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | claimed    | Claude Code |                                              |
-| [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | claimed    | Claude Code |                                              |
+| [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | blocked    | Claude Code |                                              |
+| [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | handed-off | Claude Code |                                              |
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
 | [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | done       | Claude Code |                                              |
 | [R-020](#r-020) | Series with no file found                                                        | P3  | open       |             |                                              |
@@ -147,8 +147,8 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-110](#r-110) | The livre tournois 1350–1374 against dated florin prices in France               | P3  | open       |             | R-105                                        |
 | [R-106](#r-106) | The afghani, 1955–1994: the app against the official rate                        | P1  | done       | Claude Code |                                              |
 | [R-107](#r-107) | Asian rates R-013 left: Macau 1936–49, Nepal before 1932, Cambodia 1974          | P3  | done       | Claude Code |                                              |
-| [R-108](#r-108) | Syria's prices in 2013 and 2014                                                  | P2  | claimed    | Claude Code |                                              |
-| [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | claimed    | Claude Code | R-022                                        |
+| [R-108](#r-108) | Syria's prices in 2013 and 2014                                                  | P2  | done       | Claude Code |                                              |
+| [R-109](#r-109) | Annual prices averaged from part of a year, and breaks of base in IMF months     | P1  | handed-off | Claude Code | R-022                                        |
 | [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | open       |             | R-109                                        |
 | [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | open       |             |                                              |
 
@@ -371,7 +371,8 @@ lineage in 1972. Ghana's 1967 gazettes are still a manual download.
 
 P2 · Suited to: Codex · Origin: [data-backlog §4, §5](data-backlog.md#4-citations-to-strengthen)
 
-**Claimed 2026-12-17 by Claude Code** as a research agent; it works in the shared checkout and commits nothing.
+**Handed off 2026-12-17 by Claude Code:** [handoff](investigations/R-006-primary-lineage-citations/HANDOFF.md). Better sources for 65 links, 50 of which rise
+to A; no ratio changes, six dates do. The user settled both decisions. Not integrated. 218 links from 1900 on are untouched.
 
 - **Question:** Find primary sources for: `CSK→CZK` and `CSK→SKK` (1993; par only implied by overstamped notes:
   Czech National Bank, Slovak currency act); `MGF→MGA` (2005; 5:1 only implied; Banque Centrale de Madagascar);
@@ -639,7 +640,8 @@ P2 · Suited to: Codex · Origin: [data-backlog §5, "Yugoslavia"](data-backlog.
 
 P2 · Suited to: Codex · Origin: [data-backlog §1](data-backlog.md#1-values-removed-for-lack-of-a-sourced-replacement)
 
-**Claimed 2026-12-17 by Claude Code** as a research agent; it works in the shared checkout and commits nothing.
+**Second pass 2026-12-17 by Claude Code:** [handoff](investigations/R-016-liberia-market-rates/SECOND-PASS-HANDOFF.md). It recommends keeping the gaps. Blocked on two
+IMF papers of 1994–95 that a person must download; the user hasn't decided yet.
 
 **Integrated in part 2026-12-10 by Claude Code** (commit `R-016: …`): the parity years are C from 1985, not 1989, quoting
 IMF 00/52 Box 7 (p. 20, "Beginning in 1985, a parallel market thrived"). 1995–96 (WDI, a market rate) C with their own
@@ -660,7 +662,8 @@ IFS 668 and National Bank of Liberia records.
 
 P2 · Suited to: Deep Research · Origin: [data-backlog §2](data-backlog.md#2-price-index-problems-handled-conservatively)
 
-**Claimed 2026-12-17 by Claude Code** as a research agent; it works in the shared checkout and commits nothing.
+**Second pass handed off 2026-12-17 by Claude Code:** [handoff](investigations/R-017-thailand-colombia-prices/SECOND-PASS-HANDOFF.md). A food index for Colombia
+1932–36, and one Bangkok index for 1938–60. Four decisions are open. Not integrated.
 
 Codex checked original pages, the Clio workbook and the shipped series on 2026-12-08. The [Deep Research report](investigations/R-017-thailand-colombia-prices/R-017-prices-thailand-colombia.md) and [partial handoff](investigations/R-017-thailand-colombia-prices/HANDOFF.md) document the Thailand 1942 gap and Colombia's 1931–32 splice. Integration decisions and further source checks are pending.
 
@@ -4268,7 +4271,8 @@ choices. The decrees on the pataca weren't found. The session that did the resea
 
 P2 · Suited to: Codex or Claude Code · Origin: [R-009](#r-009) (2026-12-17); see its handoff
 
-**Claimed 2026-12-17 by Claude Code** as a research agent; it works in the shared checkout and commits nothing.
+**Done 2026-12-17 by Claude Code** (commit `R-108: …`): [handoff](investigations/R-108-syria-prices-2013-14/HANDOFF.md). The commission is right; its figures replace
+2011–2019 at B, by the user's decisions. The bureau's months from October 2013 are the IMF's, unscaled. R-109 looks for the same fault elsewhere.
 
 - **Question:** Syria's statistics commission has prices up 82% and 23%, where the app has 40% and 11%. Find the statistics bureau's
   monthly bulletins for 2013 and decide which is right.
@@ -4280,7 +4284,8 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-009](#r-009) (2026-12-17); s
 
 P1 · Suited to: Codex or Claude Code · Origin: [R-022](#r-022) (2026-12-17); see its handoff
 
-**Claimed 2026-12-17 by Claude Code** as a research agent; it works in the shared checkout and commits nothing.
+**Handed off 2026-12-17 by Claude Code:** [handoff](investigations/R-109-part-year-prices/HANDOFF.md), with a patch. Fourteen economies have a real fault. The user
+chose Kenya's revised index; whether the central banks' figures for Lesotho and Nigeria may ship is open. Not integrated.
 
 - **Question:** The World Bank's annual index seems to average only some months in Costa Rica 1973–74, Dominica 1964, Burma 2003,
   Rwanda 1995 and 1997, Saudi Arabia 1980 and Chad 1983–86. Check each. Look too for breaks of base inside the IMF's monthly data like

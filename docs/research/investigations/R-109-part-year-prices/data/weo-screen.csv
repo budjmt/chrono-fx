@@ -1,0 +1,216 @@
+economy,year,wb_change_pct,weo_change_pct,gap_pct,app_value,app_source,app_tier,verdict
+AGO,1994,949.8,1050,-8.71,2.53009e-05,wb-cpi,D,not examined
+ARE,2009,1.562,-4.725,6.6,99.1297,wb-cpi,A,not examined
+ARM,1994,3374,5273,-35.4,16.0498,wb-cpi,D,R-022
+AZE,2001,1.547,-6.027,8.06,49.6229,wb-cpi,A,not examined
+BGD,1996,2.377,6.838,-4.18,43.5456,wb-cpi,A,WEO year is a fiscal year
+BGR,1992,91.3,82,5.11,0.2963,wb-cpi,A,not examined
+BLZ,2005,-1.104,3.651,-4.59,99.0904,wb-cpi,A,FAULT: changes of 2002-09 repeated four years early
+BLZ,2006,-7.114,4.24,-10.9,92.0413,wb-cpi,A,FAULT: changes of 2002-09 repeated four years early
+BRN,1982,6.357,0,6.36,67.7739,wb-cpi,A,not examined
+BTN,1981,9.972,4.967,4.77,11.943,wb-cpi,A,WEO year is a fiscal year
+BTN,1983,18.06,12.14,5.28,15.488,wb-cpi,A,WEO year is a fiscal year
+BTN,1984,7.038,13.05,-5.31,16.578,wb-cpi,A,WEO year is a fiscal year
+BTN,1985,1.882,8.001,-5.67,16.89,wb-cpi,A,WEO year is a fiscal year
+BTN,1986,9.964,5.177,4.55,18.573,wb-cpi,A,WEO year is a fiscal year
+BTN,1992,15.98,8.144,7.24,33.881,wb-cpi,A,WEO year is a fiscal year
+CAF,1981,-0.03333,14.66,-12.8,,,,not examined
+CIV,2008,6.309,1.706,4.53,97.7914,wb-cpi,A,not examined
+CMR,1985,8.508,4.202,4.13,38.0907,wb-cpi,A,not examined
+CMR,1987,13.14,2.794,10.1,46.4446,wb-cpi,A,not examined
+CMR,1994,35.09,14.88,17.6,61.42,wb-cpi,A,not examined
+CMR,1995,9.07,25.81,-13.3,66.9906,wb-cpi,A,not examined
+COD,1993,1987,1780,11,8.22046e-06,wb-cpi,D,not examined
+COD,1996,492.4,617,-17.4,0.0746319,wb-cpi,D,unsettled
+COD,2000,513.9,550,-5.55,6.79874,wb-cpi,D,not examined
+COD,2002,31.52,25.32,4.95,41.127,wb-cpi,A,not examined
+COD,2009,2.8,46.1,-29.6,93.3707,wb-cpi,A,"FAULT: change of base, January 2010"
+COD,2010,7.1,23.46,-13.3,100,wb-cpi,A,"FAULT: change of base, January 2010"
+COD,2012,9.722,0.8566,8.79,126.527,wb-cpi,A,harmless: follows 2011's rise; the WEO is the odd one
+COG,1988,1.03,-13.01,16.1,,,,not examined
+COG,1989,-1.797,-9.582,8.61,,,,not examined
+COG,1991,-1.678,9.358,-10.1,,,,not examined
+COG,1993,4.924,-4.1,9.41,,,,not examined
+COG,1994,42.44,7.497,32.5,,,,not examined
+COM,2013,-4.295,0.4157,-4.69,103.624,wb-cpi,A,unsettled
+COM,2014,7.548,-0.008096,7.56,111.445,wb-cpi,A,unsettled
+CPV,1992,3.117,13.43,-9.09,54.2823,wb-cpi,A,not examined
+CRI,1991,28.71,10.15,16.9,11.0104,wb-cpi,A,not examined
+DJI,2013,-12.56,1.063,-13.5,95.2966,wb-cpi,A,"FAULT: change of base, January 2013"
+DMA,2022,2.885,7.707,-4.48,,,,not examined
+DZA,1990,16.65,9.272,6.75,15.5194,wb-cpi,A,not examined
+EGY,1987,19.69,25.19,-4.39,11.4937,wb-cpi,A,WEO year is a fiscal year
+EGY,1991,19.75,14.74,4.37,22.9285,wb-cpi,A,WEO year is a fiscal year
+EGY,1992,13.64,21.14,-6.19,26.0553,wb-cpi,A,WEO year is a fiscal year
+EGY,1995,15.74,9.361,5.84,36.5593,wb-cpi,A,WEO year is a fiscal year
+EGY,2008,18.32,11.74,5.88,80.4157,wb-cpi,A,WEO year is a fiscal year
+EGY,2017,29.51,23.53,4.84,231.094,wb-cpi,A,WEO year is a fiscal year
+EGY,2018,14.4,20.85,-5.34,264.375,wb-cpi,A,WEO year is a fiscal year
+EGY,2019,9.153,13.87,-4.15,288.573,wb-cpi,A,WEO year is a fiscal year
+EGY,2022,13.9,8.5,4.97,363.255,wb-cpi,A,WEO year is a fiscal year
+EGY,2023,33.88,24.39,7.63,486.343,wb-cpi,A,WEO year is a fiscal year
+EGY,2025,14.07,20.42,-5.27,711.63,wb-cpi,A,WEO year is a fiscal year
+ETH,1983,-0.6754,3.569,-4.1,14.4273,wb-cpi,A,WEO year is a fiscal year
+ETH,1984,8.417,-0.334,8.78,15.6417,wb-cpi,A,WEO year is a fiscal year
+ETH,1986,-9.809,5.55,-14.6,16.797,wb-cpi,A,WEO year is a fiscal year
+ETH,1987,-2.429,-9.146,7.39,16.389,wb-cpi,A,WEO year is a fiscal year
+ETH,1988,7.081,2.206,4.77,17.5495,wb-cpi,A,WEO year is a fiscal year
+ETH,1991,35.72,20.87,12.3,27.0038,wb-cpi,A,WEO year is a fiscal year
+ETH,1992,10.53,21.02,-8.67,29.8466,wb-cpi,A,WEO year is a fiscal year
+ETH,1993,3.543,9.99,-5.86,30.9041,wb-cpi,A,WEO year is a fiscal year
+ETH,1994,7.594,1.166,6.35,33.2509,wb-cpi,A,WEO year is a fiscal year
+ETH,1996,-8.484,0.9193,-9.32,33.4795,wb-cpi,A,unsettled
+ETH,1997,2.395,-6.42,9.42,34.2815,wb-cpi,A,unsettled
+ETH,2000,0.6625,6.159,-5.18,37.5823,wb-cpi,A,WEO year is a fiscal year
+ETH,2002,0.6751,-7.224,8.51,34.7192,wb-cpi,A,WEO year is a fiscal year
+ETH,2004,3.327,8.616,-4.87,40.7799,wb-cpi,A,WEO year is a fiscal year
+ETH,2008,44.36,25.32,15.2,85.2339,wb-cpi,A,WEO year is a fiscal year
+ETH,2009,8.484,36.4,-20.5,92.4648,wb-cpi,A,WEO year is a fiscal year
+ETH,2010,8.149,2.786,5.22,100,wb-cpi,A,WEO year is a fiscal year
+ETH,2011,33.25,18.11,12.8,133.25,wb-cpi,A,WEO year is a fiscal year
+ETH,2012,23.6,34.1,-7.83,164.698,wb-cpi,A,WEO year is a fiscal year
+ETH,2013,7.464,13.5,-5.32,176.991,wb-cpi,A,WEO year is a fiscal year
+ETH,2021,26.84,20.16,5.56,492.357,wb-cpi,A,WEO year is a fiscal year
+ETH,2024,21.04,26.57,-4.37,1039.02,wb-cpi,A,WEO year is a fiscal year
+GAB,1990,7.725,15.37,-6.63,,,,not examined
+GHA,1999,4.865,12.47,-6.76,13.6967,wb-cpi,A,FAULT: disagrees with official inflation
+GHA,2000,40.24,25.11,12.1,19.2083,wb-cpi,A,FAULT: disagrees with official inflation
+GHA,2001,41.51,32.93,6.45,27.1816,wb-cpi,A,FAULT: disagrees with official inflation
+GHA,2002,9.361,14.85,-4.78,29.7261,wb-cpi,A,FAULT: disagrees with official inflation
+GHA,2004,18.04,12.67,4.77,45.5367,wb-cpi,A,FAULT: disagrees with official inflation
+GHA,2009,19.25,13.14,5.4,90.307,wb-cpi,A,unsettled: perhaps a later official revision in the WEO
+GTM,1982,0.3074,4.898,-4.38,5.30764,wb-cpi,A,not examined
+HRV,1994,107.3,97.51,4.97,57.9797,wb-cpi,A,not examined
+HTI,1993,29.71,22.56,5.83,10.529,wb-cpi,A,unsettled
+HTI,1997,20.56,11.61,8.02,27.2148,wb-cpi,A,unsettled
+HTI,2003,28.7,22.24,5.29,50.3618,wb-cpi,A,WEO year is a fiscal year
+HTI,2009,0.3939,5.597,-4.93,95.395,wb-cpi,A,WEO year is a fiscal year
+HTI,2022,33.98,27.58,5.02,409.127,wb-cpi,A,WEO year is a fiscal year
+HTI,2023,36.81,44.1,-5.06,559.742,wb-cpi,A,WEO year is a fiscal year
+IRN,1986,18.43,23.72,-4.28,1.36528,wb-cpi,A,WEO year is a fiscal year
+IRN,1989,22.35,17.4,4.22,2.76343,wb-cpi,A,WEO year is a fiscal year
+IRN,1996,28.94,23.92,4.05,13.4734,wb-cpi,A,WEO year is a fiscal year
+IRN,2018,18.01,26.92,-7.01,393.782,wb-cpi,A,WEO year is a fiscal year
+IRN,2020,30.59,36.46,-4.3,719.482,wb-cpi,A,WEO year is a fiscal year
+IRN,2025,42.17,50.61,-5.6,4030.34,wb-cpi,A,WEO year is a fiscal year
+IRQ,2007,-10.07,30.83,-31.3,81.0816,wb-cpi,A,FAULT: old and new weights not linked
+IRQ,2008,12.66,2.668,9.74,91.3488,wb-cpi,A,harmless: new weights against the WEO's old ones
+IRQ,2009,6.874,-2.801,9.95,97.6278,wb-cpi,A,harmless: new weights against the WEO's old ones
+ISL,1989,20.76,14.51,5.46,34.5895,wb-cpi,A,not examined
+JAM,1983,11.58,16.66,-4.35,1.25135,wb-cpi,A,not examined
+JAM,1986,15.11,24.4,-7.47,2.31365,wb-cpi,A,not examined
+JAM,1987,6.652,11.2,-4.09,2.46757,wb-cpi,A,not examined
+KAZ,1994,1877,1402,31.7,7.38872,wb-cpi,D,R-022
+KEN,2006,14.45,6.032,7.94,63.5526,wb-cpi,A,FAULT: superseded index (the user chose the revised one)
+KEN,2007,9.759,4.271,5.26,69.7547,wb-cpi,A,FAULT: superseded index (the user chose the revised one)
+KEN,2008,26.24,15.11,9.67,88.0582,wb-cpi,A,FAULT: superseded index (the user chose the revised one)
+KHM,1995,-0.7989,10.08,-9.88,44.5099,wb-cpi,A,R-022
+LAO,1990,35.64,-26.32,84.1,3.67016,wb-cpi,A,R-022
+LAO,1996,13.02,19.15,-5.14,7.01623,wb-cpi,A,R-022
+LAO,1997,27.51,19.54,6.66,8.94631,wb-cpi,A,R-022
+LAO,2000,25.08,8.369,15.4,48.1443,wb-cpi,A,R-022
+LBR,2004,7.829,3.555,4.13,55.7225,wb-cpi,A,unsettled
+LBY,1990,8.451,0.7208,7.68,57.9164,wb-cpi,A,not examined
+LBY,1994,5.113,10.67,-5.02,82.7446,wb-cpi,A,not examined
+LKA,2025,-4.764,-0.4977,-4.29,292.339,wb-cpi,A,not examined
+LSO,2001,-9.616,7.965,-16.3,74.8102,imf-weo,B,WEO year is a fiscal year
+LSO,2002,33.81,12.21,19.2,83.8752,wb-cpi,A,WEO year is a fiscal year
+LSO,2009,-16.86,5.832,-21.4,102.465,wb-cpi,A,"FAULT: change of base, March 2009"
+LSO,2010,-2.405,3.307,-5.53,100,wb-cpi,A,"FAULT: change of base, March 2009"
+MDA,1993,1614,788.5,92.9,1.93367,wb-cpi,D,harmless: equals the official monthly rates
+MDA,1994,486.4,329.6,36.5,11.3396,wb-cpi,D,harmless: equals the official monthly rates
+MDV,1990,3.65,15.54,-10.3,35.3043,wb-cpi,A,not examined
+MDV,2004,-1.685,6.339,-7.55,72.3713,wb-cpi,A,FAULT: the rise of 2004 is missing
+MMR,1999,18.4,26.8,-6.62,15.0077,wb-cpi,A,WEO year is a fiscal year
+MMR,2000,-0.1092,4.254,-4.19,14.9913,wb-cpi,A,WEO year is a fiscal year
+MMR,2001,21.1,-19.79,51,18.1547,wb-cpi,A,WEO year is a fiscal year
+MMR,2002,57.07,21.92,28.8,28.5164,wb-cpi,A,WEO year is a fiscal year
+MMR,2003,36.59,47.47,-7.38,38.9504,wb-cpi,A,"harmless: one month missing, 0.02%"
+MMR,2008,26.8,20.91,4.87,91.4877,wb-cpi,A,WEO year is a fiscal year
+MNG,1994,87.58,193.4,-36.1,15.805,wb-cpi,A,R-022
+MNG,1997,36.56,30.03,5.02,31.7166,wb-cpi,A,R-022
+MRT,1991,5.629,11.29,-5.08,31.2805,wb-cpi,A,not examined
+MRT,1993,9.37,4.306,4.86,37.6813,wb-cpi,A,not examined
+MRT,2003,5.152,11.57,-5.75,60.8069,wb-cpi,A,not examined
+MRT,2005,12.13,6.661,5.12,75.2488,wb-cpi,A,not examined
+MUS,1981,14.46,26.45,-9.48,15.519,wb-cpi,A,not examined
+MUS,1988,9.159,3.6,5.37,23.3287,wb-cpi,A,not examined
+MUS,1991,7.001,12.82,-5.15,31.9182,wb-cpi,A,not examined
+MUS,1993,10.52,15.29,-4.14,36.9133,wb-cpi,A,not examined
+MWI,1991,12.62,8.227,4.06,2.35975,wb-cpi,A,not examined
+NER,1983,-2.49,1.621,-4.05,,,,not examined
+NER,1991,-7.797,1.499,-9.16,,,,not examined
+NIC,2000,7.07,11.55,-4.01,45.715,wb-cpi,A,not examined
+NPL,1991,15.56,7.943,7.05,27.2815,wb-cpi,A,WEO year is a fiscal year
+PAK,1992,9.509,4.849,4.44,22.0314,wb-cpi,A,WEO year is a fiscal year
+PAK,2008,20.29,12,7.4,77.9104,wb-cpi,A,WEO year is a fiscal year
+PAK,2009,13.65,19.56,-4.95,88.5435,wb-cpi,A,WEO year is a fiscal year
+PAK,2022,19.87,12.15,6.88,262.618,wb-cpi,A,WEO year is a fiscal year
+PAK,2024,12.63,23.41,-8.73,386.804,wb-cpi,A,WEO year is a fiscal year
+PER,1981,75.43,100,-12.3,2.43042e-06,wb-cpi,A,not examined
+PER,1982,64.45,50,9.63,3.99678e-06,wb-cpi,A,not examined
+PER,1983,111.2,100,5.58,8.43924e-06,wb-cpi,D,not examined
+PHL,1983,10.03,5.252,4.54,10.2347,wb-cpi,A,not examined
+PLW,2004,4.964,0.5374,4.4,,,,WEO year is a fiscal year
+POL,1984,15.4,75.65,-34.3,0.116401,wb-cpi,A,not examined
+ROU,1991,230.6,161.1,26.6,0.0773291,wb-cpi,D,FAULT: 1990 is not a full year's average
+RWA,1996,7.411,13.19,-5.11,38.7206,wb-cpi,A,FAULT: 1995 is April to December; 1994 taken from Clio Infra
+RWA,2023,19.79,14.03,5.05,233.036,wb-cpi,A,not examined
+SDN,1986,24.45,59.99,-22.2,0.0344221,wb-cpi,A,not examined
+SDN,1987,20.56,26.51,-4.71,0.0414983,wb-cpi,A,not examined
+SDN,1990,65.16,-0.8735,66.6,0.188197,wb-cpi,A,not examined
+SDN,1996,132.8,86.76,24.7,15.571,wb-cpi,D,not examined
+SLE,2007,11.65,16.98,-4.55,80.2247,wb-cpi,A,unsettled
+SRB,2001,95.01,80.74,7.89,38.5285,wb-cpi,A,not examined
+SRB,2002,19.49,8.868,9.76,46.0381,wb-cpi,A,not examined
+SRB,2003,9.876,2.901,6.78,50.5849,wb-cpi,A,not examined
+SSD,2016,380,346.1,7.61,1592.38,wb-cpi,D,R-022
+SSD,2017,187.9,213,-8.03,4583.71,wb-cpi,D,R-022
+SSD,2019,87.24,49.29,25.4,15749.2,wb-cpi,A,R-022
+SSD,2020,29.68,23.98,4.59,20422.9,wb-cpi,A,R-022
+SSD,2021,10.52,30.23,-15.1,22570.7,wb-cpi,A,R-022
+SSD,2023,2.383,39.67,-26.7,21563.2,wb-cpi,A,R-022
+SSD,2024,91.44,99.81,-4.19,41280.7,wb-cpi,D,R-022
+STP,1997,35.82,69.05,-19.7,11.7408,wb-cpi,A,R-022
+STP,1998,50.49,42.11,5.9,17.6692,wb-cpi,A,R-022
+STP,2025,11.05,0.9203,10,430.233,wb-cpi,A,R-022
+SUR,1991,25.97,10.49,14,0.131319,wb-cpi,A,not examined
+SUR,1992,43.67,21.31,18.4,0.18866,wb-cpi,A,not examined
+SUR,1993,143.5,79.26,35.8,0.45941,wb-cpi,D,not examined
+SUR,1994,368.5,142.8,92.9,2.15224,wb-cpi,D,not examined
+SUR,1995,235.6,24.16,170,7.22202,wb-cpi,D,not examined
+SUR,1998,18.98,11.25,6.95,9.14174,wb-cpi,A,not examined
+SUR,1999,98.77,60.53,23.8,18.1713,wb-cpi,A,not examined
+SUR,2000,59.4,29.56,23,28.9654,wb-cpi,A,not examined
+SYR,1987,59.48,71.43,-6.97,18.6546,wb-cpi,A,not examined
+SYR,1990,19.4,11.11,7.46,33.3876,wb-cpi,A,not examined
+TCD,2014,1.682,-5.498,7.6,,,,not examined
+TCD,2020,4.464,-2.659,7.32,,,,not examined
+TCD,2023,10.84,4.11,6.46,,,,not examined
+TON,1984,0.1065,7.908,-7.23,17.1452,wb-cpi,A,WEO year is a fiscal year
+TON,1985,16.77,5.201,11,20.0196,wb-cpi,A,WEO year is a fiscal year
+TON,1986,21.67,29.87,-6.31,24.3586,wb-cpi,A,WEO year is a fiscal year
+TON,2021,5.641,0.5875,5.02,135.565,wb-cpi,A,WEO year is a fiscal year
+TON,2022,10.97,6.55,4.15,150.439,wb-cpi,A,WEO year is a fiscal year
+TON,2023,6.351,12.55,-5.51,159.993,wb-cpi,A,WEO year is a fiscal year
+TON,2024,3.182,8.001,-4.46,165.084,wb-cpi,A,WEO year is a fiscal year
+UGA,1998,0.0688,5.834,-5.45,49.101,wb-cpi,A,not examined
+VCT,1981,12.74,17.45,-4.01,,,,not examined
+WSM,1987,4.567,11.16,-5.93,31.2355,wb-cpi,A,WEO year is a fiscal year
+WSM,1988,8.508,3.192,5.15,33.893,wb-cpi,A,WEO year is a fiscal year
+WSM,1989,6.463,12.25,-5.16,36.0834,wb-cpi,A,WEO year is a fiscal year
+WSM,1990,15.24,8.483,6.23,41.5819,wb-cpi,A,WEO year is a fiscal year
+WSM,2003,0.1158,4.367,-4.07,64.4918,wb-cpi,A,WEO year is a fiscal year
+WSM,2004,16.31,7.847,7.85,75.0124,wb-cpi,A,WEO year is a fiscal year
+WSM,2005,1.857,7.821,-5.53,76.4052,wb-cpi,A,WEO year is a fiscal year
+WSM,2008,11.57,6.267,4.99,93.3261,wb-cpi,A,WEO year is a fiscal year
+WSM,2009,6.325,14.64,-7.25,99.229,wb-cpi,A,WEO year is a fiscal year
+WSM,2021,3.133,-3.01,6.33,119.337,wb-cpi,A,WEO year is a fiscal year
+ZMB,1986,55.83,47.99,5.3,0.0211177,wb-cpi,A,not examined
+ZMB,1989,123.4,113.2,4.81,0.104757,wb-cpi,D,not examined
+ZMB,1990,107,93.87,6.78,0.216873,wb-cpi,D,not examined
+ZMB,1991,97.64,85.28,6.67,0.428632,wb-cpi,A,not examined
+ZMB,1992,165.7,146.7,7.7,1.1389,wb-cpi,D,not examined
+ZMB,1993,183.3,158.4,9.64,3.22665,wb-cpi,D,not examined
+ZMB,1994,54.6,46.07,5.84,4.98844,wb-cpi,A,not examined
+ZWE,2022,104.7,193.4,-30.2,11076.6,wb-cpi,D,not examined

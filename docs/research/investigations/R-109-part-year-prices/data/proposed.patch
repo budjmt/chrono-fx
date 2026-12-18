@@ -1,0 +1,281 @@
+--- a/scripts/data/build-history.ts
++++ b/scripts/data/build-history.ts
+@@ -223,6 +223,10 @@
+ 	'imf-fx': 'The IMF',
+ 	'clio-fx': 'Clio Infra',
+ 	'clio-gbp': 'Clio Infra',
++	'cbl-2009': 'the Central Bank of Lesotho',
++	'cbn-2002': 'the Central Bank of Nigeria',
++	'wb-rou-1991': 'the World Bank’s 1991 report',
++	'imf-cpi': 'the IMF (monthly index)',
+ 	'fed-bms-1941-1970': 'The Federal Reserve',
+ 	'bde-weighted-fx': 'Martínez-Ruiz and Nogues-Marco (Banco de España)',
+ 	'michaely-fx': 'Michaely (Falk Institute)',
+--- a/scripts/data/sources/index.ts
++++ b/scripts/data/sources/index.ts
+@@ -191,6 +191,48 @@
+ 			url: 'https://data.imf.org/en/datasets/IMF.STA:CPI'
+ 		})
+ 	},
++	'cbl-2009': {
++		id: 'cbl-2009',
++		name: 'Central Bank of Lesotho, Annual Report 2009, section 3.2.3, p. 16',
++		url: 'https://centralbank.org.ls/wp-content/uploads/2009_CBL_Annual_Report.pdf',
++		license: 'Central Bank of Lesotho publication; no licence stated',
++		ref: {
++			type: 'report',
++			author: 'Central Bank of Lesotho',
++			date: '2010',
++			title: 'Annual report 2009',
++			detail: 'section 3.2.3, p. 16',
++			url: 'https://centralbank.org.ls/wp-content/uploads/2009_CBL_Annual_Report.pdf'
++		}
++	},
++	'cbn-2002': {
++		id: 'cbn-2002',
++		name: 'Central Bank of Nigeria, Statistical Bulletin, volume 13 (2002), table C.3.1a, p. 147',
++		url: 'https://www.cbn.gov.ng/OUT/PUBLICATIONS/STATBULLETIN/RD/2003/STATISTICAL%20BULLETIN%20_VOLUME%2013%2C%202002_PRICE%20STATISTICS.PDF',
++		license: 'Central Bank of Nigeria publication; no licence stated',
++		ref: {
++			type: 'report',
++			author: 'Central Bank of Nigeria',
++			date: '2002',
++			title: 'Statistical bulletin, volume 13',
++			detail: 'table C.3.1a, p. 147',
++			url: 'https://www.cbn.gov.ng/OUT/PUBLICATIONS/STATBULLETIN/RD/2003/STATISTICAL%20BULLETIN%20_VOLUME%2013%2C%202002_PRICE%20STATISTICS.PDF'
++		}
++	},
++	'wb-rou-1991': {
++		id: 'wb-rou-1991',
++		name: 'World Bank, Romania: The challenge of transition, Report No. 9497-RO, volume 1, p. 33',
++		url: 'https://documents.worldbank.org/curated/en/707811468294348121',
++		license: 'World Bank document, publicly disclosed; no licence stated',
++		ref: {
++			type: 'report',
++			author: 'World Bank',
++			date: '1991',
++			title: 'Romania: The challenge of transition, volume 1',
++			detail: 'Report No. 9497-RO, paragraph 1.67, p. 33',
++			url: 'https://documents.worldbank.org/curated/en/707811468294348121'
++		}
++	},
+ 	'imf-weo': {
+ 		id: 'imf-weo',
+ 		name: 'IMF, World Economic Outlook: consumer prices (PCPI), actual years only',
+--- a/scripts/data/sources/un-yearbooks.ts
++++ b/scripts/data/sources/un-yearbooks.ts
+@@ -18,6 +18,10 @@
+ 	area: string;
+ 	source:
+ 		| 'escwa-sa-1989'
++		| 'imf-cpi'
++		| 'cbl-2009'
++		| 'cbn-2002'
++		| 'wb-rou-1991'
+ 		| 'lon-syb-1931-32'
+ 		| 'lon-syb-1938-39'
+ 		| 'lon-syb-1942-44'
+@@ -375,6 +379,177 @@
+ 		tier: () => 'B'
+ 	},
+ 	{
++		// R-109. The IMF’s months fall 24% from December 2009 to January 2010. The IMF staff table in the
++		// World Bank’s March 2011 report has +46.2% and +23.5%, against +2.8% and +7.1% here before.
++		area: 'CD',
++		source: 'imf-weo',
++		where: 'consumer prices (PCPI)',
++		values: {},
++		replaces: [2009, 2009],
++		chain: 'end',
++		replaced: 'The World Bank’s index changes base between December 2009 and January 2010.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. 1990 is +5.1% (this source); 1991 is +161.1% (EBRD and WEO), the National Bank’s months
++		// giving the same. The World Bank’s index has +230.6%, and Clio Infra’s 1990 (+127.9%) is wrong.
++		area: 'RO',
++		source: 'wb-rou-1991',
++		where: 'paragraph 1.67, p. 33',
++		values: { 1989: 100, 1990: 105.1, 1991: 105.1 * 2.611 },
++		replaces: [1990, 1990],
++		chain: 'end',
++		replaced: 'The World Bank’s figure for 1990 does not cover the whole year.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. 2009 is the mean of the IMF’s months, January and February divided by 1.367 so that
++		// December 2009 is 4.2% above December 2008, as the bank reports; 2008 is 2009 less its 7.3%.
++		area: 'LS',
++		source: 'cbl-2009',
++		where: 'section 3.2.3, p. 16',
++		values: { 2008: 90.0915, 2009: 96.6682, 2010: 100 },
++		replaces: [2009, 2009],
++		chain: 'end',
++		replaced: 'The World Bank’s index changes base between February and March 2009.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. The IMF’s months fall 15% in January 2013. A World Bank study of 2015 has +2.5% for 2013.
++		area: 'DJ',
++		source: 'imf-weo',
++		where: 'consumer prices (PCPI)',
++		values: {},
++		replaces: [2012, 2012],
++		chain: 'end',
++		replaced: 'The World Bank’s index changes base between December 2012 and January 2013.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. The World Bank’s 2002–05 are its 2006–09 again. ECLAC has +3.7% for 2005 and +4.3% for 2006.
++		area: 'BZ',
++		source: 'imf-weo',
++		where: 'consumer prices (PCPI)',
++		values: {},
++		replaces: [1998, 2005],
++		replaced:
++			'Replaces the World Bank’s figures for these years, which repeat the changes of 2002–09.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. The World Bank has −10.1% for 2007, between an old index and a new one; the WEO +30.8%.
++		area: 'IQ',
++		source: 'imf-weo',
++		where: 'consumer prices (PCPI)',
++		values: {},
++		replaces: [2006, 2006],
++		chain: 'end',
++		replaced: 'The World Bank’s index starts again on new weights in 2007.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. The statistics bureau gave up the arithmetic mean of price ratios in October 2009.
++		area: 'KE',
++		source: 'imf-weo',
++		where: 'consumer prices (PCPI)',
++		values: {},
++		replaces: [2006, 2008],
++		chain: 'end',
++		replaced:
++			'The World Bank keeps the old index, whose method overstated price rises; this is the revised one.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. The same changes as the IMF’s months (+39.6%, 5.5, 5.4, 10.2). 1988 is left out of the values:
++		// this table starts a new index there.
++		area: 'NG',
++		source: 'cbn-2002',
++		where: 'table C.3.1a, p. 147',
++		values: { 1983: 67.9, 1984: 94.8, 1985: 100, 1986: 105.4, 1987: 116.1 },
++		replaces: [1984, 1987],
++		replaced:
++			'Replaces the World Bank’s figures for these years, which are not the averages of their months.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. The World Bank’s years are 1.5, 3.5, 10, 150, 900, 2,000 and 14,500 times 1985.
++		area: 'HR',
++		source: 'imf-cpi',
++		where: 'mean of the twelve months (SRP_IX)',
++		values: {
++			1986: 0.00018081,
++			1987: 0.000401893,
++			1988: 0.0011905,
++			1989: 0.0154391,
++			1990: 0.107168,
++			1991: 0.240262,
++			1992: 1.753656,
++			1993: 27.965272
++		},
++		replaces: [1986, 1992],
++		replaced:
++			'Replaces the World Bank’s figures for these years, which are rounded to one or two digits.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. A World Bank programme document (2004) has +25.2, 32.9, 14.8 and 26.7% for 2000–03, as the WEO;
++		// the World Bank’s index has +40.2, 41.5, 9.4 and 29.8%.
++		area: 'GH',
++		source: 'imf-weo',
++		where: 'consumer prices (PCPI)',
++		values: {},
++		replaces: [1999, 2004],
++		chain: 'end',
++		replaced:
++			'Replaces the World Bank’s figures for these years, which disagree with Ghana’s official inflation.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. The World Bank’s own country strategy (2007) has +6.4% for 2004; its index has −1.7%.
++		area: 'MV',
++		source: 'imf-weo',
++		where: 'consumer prices (PCPI)',
++		values: {},
++		replaces: [2002, 2005],
++		chain: 'end',
++		replaced:
++			'Replaces the World Bank’s figures for these years, which miss the price rise of 2004.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. 2003 is +4.8% in the IMF’s months and the WEO, +0.8% in the World Bank’s years.
++		area: 'GE',
++		source: 'imf-weo',
++		where: 'consumer prices (PCPI)',
++		values: {},
++		replaces: [2002, 2002],
++		chain: 'end',
++		replaced:
++			'The World Bank’s index drops by 4% between 2002 and 2003, which its months do not show.',
++		tier: () => 'B'
++	},
++	{
++		// R-109. The IMF has no months from April 1994 to March 1995.
++		area: 'RW',
++		source: 'imf-weo',
++		where: 'consumer prices (PCPI)',
++		values: {},
++		replaces: [1994, 1995],
++		replaced: 'Replaces the World Bank’s figure for 1995, which covers April to December only.',
++		tier: () => 'C',
++		scope: () => 'The IMF has no monthly prices from April 1994 to March 1995.'
++	},
++	{
++		// R-109. The government’s 2004 report has +5.3% for 2002 and +2.37% for 2003; the World Bank +7.8 and +0.5%.
++		area: 'AL',
++		source: 'imf-weo',
++		where: 'consumer prices (PCPI)',
++		values: {},
++		replaces: [2002, 2002],
++		replaced: 'Replaces the World Bank’s figure for 2002, which is not the average of its months.',
++		tier: () => 'B'
++	},
++	{
+ 		// The World Bank series has no 1997–98 and resumes in 1999 37% below 1996: a change of base,
+ 		// since the WEO (one series from 1980, matching the World Bank's yearly changes within 2.4
+ 		// points over 1991–96 and 0.4 over 1999–2004) rises 26% over 1996–99. Bridged with the WEO, chained at 1999; the
+--- a/src/lib/data/source-context.ts
++++ b/src/lib/data/source-context.ts
+@@ -1740,6 +1740,23 @@
+ 		context:
+ 			'Monthly consumer prices during high inflation, for economies the BIS doesn’t cover (Bolivia, Russia, Ukraine, Zambia…). Each year’s months are scaled to average to its yearly value.'
+ 	},
++	'cbl-2009': {
++		group: 'prices',
++		tier: 'A',
++		context:
++			'Lesotho’s inflation in 2009, as its central bank reported it. It links prices before and after the change of base in March 2009.'
++	},
++	'cbn-2002': {
++		group: 'prices',
++		tier: 'B',
++		context:
++			'Nigeria’s composite consumer price index for 1983–87, from the Federal Office of Statistics (1985 = 100).'
++	},
++	'wb-rou-1991': {
++		group: 'prices',
++		tier: 'B',
++		context: 'Romania’s average consumer price rise in 1990, the year price controls began to end.'
++	},
+ 	'imf-weo': {
+ 		group: 'prices',
+ 		tier: 'B',

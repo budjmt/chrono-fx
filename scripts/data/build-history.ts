@@ -2373,7 +2373,8 @@ async function main() {
 						source: tail.source,
 						tier: tail.tier(y),
 						note: [
-							`${SHORT[from.source] ?? from.source}’s index stops in ${at}; carried on with ${SHORT[tail.source]}’s, chained at ${at}.`,
+							tail.lead ??
+								`${SHORT[from.source] ?? from.source}’s index stops in ${at}; carried on with ${SHORT[tail.source]}’s, chained at ${at}.`,
 							tail.note(y)
 						]
 							.filter(Boolean)

@@ -221,7 +221,8 @@ own neighbouring years show more than 50% inflation or deflation. Rated C either
 - **Indexes that stopped (2026-12-03).** Syria, Curaçao, Burma and Eritrea end in 2019, the Cayman Islands and New Caledonia in
   2016, Yemen in 2014. They still stand in for today's prices, but are rated D (`STALE_AFTER`), so "most reliable"
   converts first. **Done 2026-12-17 (R-009)** for all but Yemen, where nothing
-  found can be joined: they now run to 2025.
+  found can be joined: they now run to 2025. Syria's 2011–2019 were replaced too
+  (R-108): the World Bank's index joins two bases without rescaling, so it was 31% too low from 2014.
 - **Clio Infra's units (checked 2026-12-03).** Every country in the Federal Reserve's 1943 table was compared
   with ours, which turned up Belgium 1927–40 (in belgas of 5 francs), Bulgaria 1919–39 (a tenth) and Egypt 1920–41
   (piastres). Fixed rates turned up Venezuela and El Salvador 1920–34 (per pound) and Guatemala 1925–35 (wrong).

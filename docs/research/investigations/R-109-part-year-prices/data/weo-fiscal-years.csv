@@ -1,0 +1,17 @@
+economy,last_actual,last_actual_as_calendar_year,in_app,app_last_year,years_weo_would_add,worst_gap_last_3_years_pct,passes_the_builds_5pct_test
+AFG,FY2025/26,2025,yes,2024,2025,3.27,yes
+BGD,FY2025/26,2026,yes,2025,2026,1.17,yes
+BTN,FY2025/26,2025,yes,2025,,1.48,
+EGY,FY2025/26,2026,yes,2025,2026,7.35,no
+ETH,FY2024/25,2025,yes,2025,,4.47,
+FSM,FY2024/25,2025,,,,,
+HTI,FY2024/25,2025,yes,2025,,5.19,
+IND,FY2025/26,2025,yes,2025,,0.342,
+IRN,FY2025/26,2025,yes,2025,,5.77,
+MHL,FY2024/25,2025,,,,,
+MMR,FY2023/24,2024,yes,2019,2020 2021 2022 2023 2024,0.516,yes
+NPL,FY2025/26,2026,yes,2025,2026,1.36,yes
+NRU,FY2023/24,2024,,,,,
+PAK,FY2025/26,2026,yes,2025,2026,9.14,no
+TON,FY2024/25,2025,yes,2025,,5.67,
+WSM,FY2025/26,2026,yes,2025,2026,3.69,yes

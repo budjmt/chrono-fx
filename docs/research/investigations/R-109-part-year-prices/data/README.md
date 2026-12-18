@@ -1,0 +1,16 @@
+# R-109 data files
+
+| File                                                       | Holds                                                                                                                                                                                                |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [screen.py](screen.py)                                     | Makes the four screens below from `.cache/sources/` and the app's data at `1dc25318`. Downloads nothing. It also prints what the proposed build check would flag.                                    |
+| [annual-screen.csv](annual-screen.csv)                     | Every economy-year with fewer than 12 months, or where the World Bank's year is over 0.1% from the mean of the IMF's months. `step_pct` is the change of that gap on the year before: the part that matters. |
+| [weo-screen.csv](weo-screen.csv)                           | Every year whose World Bank change is over 4% from the World Economic Outlook's (WEO). "Not examined" rows are leads.                                                                                |
+| [monthly-jumps.csv](monthly-jumps.csv)                     | One-month falls of 8% or more and rises of 15% or more that stand out from nearby months. An empty verdict means no finding, not a clean result.                                                     |
+| [weo-fiscal-years.csv](weo-fiscal-years.csv)               | The 16 economies the WEO loader drops. The added years are those after the app's last year only; REPORT.md gives the earlier ones.                                                                   |
+| [proposed.patch](proposed.patch)                           | The proposed entries, against `1dc25318`. It applies alone or after R-022's patch.                                                                                                                   |
+| [compare-builds.py](compare-builds.py)                     | Makes `proposed-values.csv` from the app and a patched copy.                                                                                                                                         |
+| [proposed-values.csv](proposed-values.csv)                 | All 392 economy-years the patch changes: 41 replaced, 351 moved.                                                                                                                                     |
+| [conversion-effects.ts](conversion-effects.ts)             | Makes `conversion-effects.csv` from the same two copies.                                                                                                                                             |
+| [conversion-effects.csv](conversion-effects.csv)           | 24 sample conversions, before and after.                                                                                                                                                             |
+
+The World Bank's and the app's values are on 2010 = 100. Verdicts marked `R-022` belong to the nine economies settled there.

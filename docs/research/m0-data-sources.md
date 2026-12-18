@@ -2347,7 +2347,9 @@ Full evidence, licences and checks are in each investigation's report. In short:
 - **Indices that stopped (R-009, `sources/stale-cpi.ts`).** `faostat-cp` (CC BY 4.0) carries Curaçao, the Cayman Islands, New Caledonia and
   Burma to 2025; the Cayman Islands' year is the mean of March, June, September and December, as FAO interpolates the rest. FAO marks
   Burma's months from August 2022 as imputed (B, then C from 2024). `wb-mpo-er`: World Bank staff's rates for Asmara (C, D from 2022).
-  `sy-psc-2026`: Syria's statistics commission, all rights reserved, six figures cited with attribution by the user's decision. Yemen
+  `sy-psc-2026`: Syria's statistics commission, all rights reserved, figures cited with attribution by the user's decision. From 2011 it
+  replaces the World Bank's (R-108, B for 2011–2019): the IMF's months are the bureau's on 2005 = 100 to September 2012, and on
+  2010 = 100 from October 2013, joined without rescaling. The bureau's own monthly tables average to the commission's figures in 2011–2016. Yemen
   still ends in 2014.
 - **Eastern Europe (R-020).** `un-syb-1948`, table 138: Bulgaria 1942–47 and Bucharest 1941–47. `un-syb-1951`: Warsaw 1939. Official prices in
   Bulgaria, so black-market buyers paid more. Bulgaria's 1952 link is now

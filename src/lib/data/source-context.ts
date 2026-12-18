@@ -1809,9 +1809,9 @@ export const CONTEXT: Record<
 	},
 	'sy-psc-2026': {
 		group: 'prices',
-		tier: 'C',
+		tier: 'B',
 		context:
-			'Syria’s official consumer price index for 2020–2025, from a study its statistics commission published in 2026.'
+			'Syria’s official consumer price index for 2011–2025, from a study its statistics commission published in 2026.'
 	},
 	'china-handbook-1950': {
 		group: 'prices',

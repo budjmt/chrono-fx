@@ -1,0 +1,6 @@
+year,dated_quotations_lrd_per_usd,months_covered,nearest_at_or_before_start,nearest_at_or_after_end,disposition
+1991,8 (25 Jan),1 of 12,8,7,"keep 1.00, nominal, C"
+1992,7 (7 Jan),1 of 12,7,unknown,gap
+1993,"10 (undated); 45 (end of year, not opened)",0 or 1 of 12,unknown,45 (not opened),gap
+1994,none,0 of 12,"45 (end of 1993, not opened)",50 (19 May 1995),gap
+1995,"50 (19 May); 50 (Oct, World Factbook)",2 of 12,unknown,unknown,"keep 49.8383, C"

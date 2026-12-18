@@ -5194,6 +5194,11 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		near(rise('MM', 2020, 2021), 171.646 / 161.57, 1e-3); // Burma's statistics office
 		near(rise('ER', 2019, 2025), 1.39134, 1e-3);
 		near(rise('SY', 2019, 2025), 24138.64 / 896.16, 1e-3);
+		// R-108: the bureau's own index from 2011, not the IMF's, which joined two bases without rescaling.
+		near(rise('SY', 2010, 2012), 1.4507, 1e-3);
+		near(rise('SY', 2012, 2013), 264.54 / 145.07, 1e-3); // was 1.40
+		near(rise('SY', 2013, 2014), 324.17 / 264.54, 1e-3); // was 1.11
+		near(rise('SY', 2010, 2019), 8.9616, 1e-3); // was 6.15
 		for (const [e, y, tier] of [
 			['CW', 2025, 'A'],
 			['KY', 2025, 'B'],
@@ -5202,6 +5207,9 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 			['MM', 2025, 'C'],
 			['ER', 2021, 'C'],
 			['ER', 2025, 'D'],
+			['SY', 2012, 'B'],
+			['SY', 2013, 'B'],
+			['SY', 2019, 'B'],
 			['SY', 2021, 'D'],
 			['SY', 2022, 'C'],
 			['SY', 2024, 'D'],
