@@ -2818,6 +2818,22 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 	},
 	// American Numismatic Society: images under the Public Domain Mark, as each record's NUDS/XML states
 	// (`<license for="images">`), 2026-12-15.
+	'Vienna pfennig of Albert V, about 1427 (Kunsthistorisches Museum MK 4298a)': {
+		image: 'http://imageapi.khm.at/images/1009762/MK_004298aa_1.jpg',
+		page: 'https://www.khm.at/de/objektdb/detail/1009762/',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'KHM-Museumsverband',
+		via: 'Kunsthistorisches Museum Wien, Münzkabinett'
+	},
+	'Vienna pfennig of Frederick V, about 1460–1462 (Kunsthistorisches Museum MA 13158)': {
+		image: 'http://imageapi.khm.at/images/1141685/MK_MA_013158_1.jpg',
+		page: 'https://www.khm.at/de/objektdb/detail/1141685/',
+		license: 'CC BY-NC-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		author: 'KHM-Museumsverband',
+		via: 'Kunsthistorisches Museum Wien, Münzkabinett'
+	},
 	// Saved from the page by hand (2026-12-18): the site answers automated requests with a bot check.
 	'Bahamas penny, 1806, reverse (Museums Victoria 82759)': {
 		image: 'scripts/pictures/originals/bahamas-penny-1806-reverse-museums-victoria-82759.png',
@@ -7985,6 +8001,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Monnaie - Italie, Commune de Milan, Ambrosino, 1310-1313, Milan - btv1b113118387 (1 of 2).jpg',
 			shape: 'coin',
 			alt: 'Silver ambrosino of the commune of Milan, 1310–1313'
+		},
+		{
+			file: 'Monnaie - Italie, Première république Milanaise, Ambrosino, 1250-1310, Milan - btv1b11311839p (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver ambrosino of the first Milanese republic, 1250–1310 (Bibliothèque nationale de France)'
 		}
 	],
 	'X-ATP': [
@@ -8012,6 +8033,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Wiener Pfennig Lamm Gottes.JPG',
 			shape: 'coin',
 			alt: 'Viennese pfennig with a lion and shield, 1300s'
+		},
+		{
+			file: 'Vienna pfennig of Frederick V, about 1460–1462 (Kunsthistorisches Museum MA 13158)',
+			shape: 'coin',
+			alt: 'Silver pfennig of Frederick V (Emperor Frederick III), about 1460–1462, with the cross shield of Vienna (Kunsthistorisches Museum)'
+		},
+		{
+			file: 'Vienna pfennig of Albert V, about 1427 (Kunsthistorisches Museum MK 4298a)',
+			shape: 'coin',
+			alt: 'Silver pfennig of Albert V, Vienna, about 1427: the Austrian shield in a trefoil (Kunsthistorisches Museum)'
 		}
 	],
 	'X-DKM': [
@@ -8041,6 +8072,26 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'MAN Hispalois cincotrentines Barcelona FelipeIII.jpg',
 			shape: 'coin',
 			alt: 'Gold five trentins of Philip III, Barcelona, about 1609–1618 (Museo Arqueológico Nacional)'
+		},
+		{
+			file: 'Monnaie - Espagne, Catalogne, Jeanne et Charles, double principat, Barcelone - btv1b11335472p (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold double principat of Joanna and Charles I, Barcelona, 1520–1540 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Espagne, Catalogne, Ferdinand II, double principat, Barcelone - btv1b11335442f (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Gold double principat of Ferdinand II, Barcelona, 1493 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Espagne, Catalogne, Alphonse III, gros, Barcelone - btv1b11335431k (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver croat of Alfonso III, Barcelona, 1327–1336 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Espagne, Catalogne, Jaime II, denier, Barcelone - btv1b113354304 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Denier of James II, Barcelona, 1291–1327 (Bibliothèque nationale de France)'
 		}
 	],
 	'X-ESV': [
@@ -8075,6 +8126,31 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Monnaie - Espagne, royaume de Majorque, Charles Ier, ducat, Majorque - btv1b11335769j (1 of 2).jpg',
 			shape: 'coin',
 			alt: 'Gold ducat of Charles I, Majorca, 1516–1556'
+		},
+		{
+			file: 'Monnaie - Majorque, Ferdinand VII, Palma de Majorque, 30 sous, 1808 - btv1b11354989d (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver 30 sous of Ferdinand VII, Palma, 1808: a lliura and a half (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Espagne, Aragon, Philippe V, treseta, Majorque - btv1b11336034r (2 of 2).jpg',
+			shape: 'coin',
+			alt: 'Copper treseta of Philip V, Majorca, 1722–1724: the arms side (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Espagne, Aragon, Charles II, denier, Majorque - btv1b11335979q (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Copper denier of Charles II, Majorca, 1665–1700 (Bibliothèque nationale de France)'
+		},
+		{
+			file: "Monnaie - Espagne, royaume de Majorque, Alphonse V d'Aragon, réal, Majorque - btv1b11335149f (1 of 2).jpg",
+			shape: 'coin',
+			alt: 'Silver real of Alfonso V of Aragon, Majorca, 1416–1458 (Bibliothèque nationale de France)'
+		},
+		{
+			file: 'Monnaie - Espagne, royaume de Majorque, Jaime II, 1 réal, Majorque - btv1b113355779 (1 of 2).jpg',
+			shape: 'coin',
+			alt: 'Silver real of James II of Majorca, about 1300 (Bibliothèque nationale de France)'
 		}
 	],
 	'X-ROW': [

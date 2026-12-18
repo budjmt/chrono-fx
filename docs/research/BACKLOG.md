@@ -4148,6 +4148,11 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   authorisation. The Gambian central bank's history page has no pictures of the coins or notes of 1964–1971.
 - **Found on 2026-12-18:** the Bahamian pound's 1800s (the Bank of Nassau's 5 shillings, at the American Numismatic
   Society), and the Bahamas' own penny of 1806 (`X-BSC`, Museums Victoria 82759).
+- **Also found on 2026-12-18:** the Majorcan 1600s and 1700s, the Catalan 1500s, the Milanese 1200s and the Viennese
+  1400s, from the BnF's coins on Commons (search its French titles, `intitle:"Monnaie"`) and the Kunsthistorisches Museum
+  through Europeana. Neither they nor Europeana have anything for the Gambian pound, the somalo, the Cape rix-dollar, the
+  gourde of 1870–1872, the Afghan rupee's coins or the Azores' 1700s; the Chinese ingots there are dated 1893 and
+  1894, or only to the 1800s. Gallica itself, the Science Museum and Yale refuse automated requests.
 - **Decided by the user, 2026-12-18:** MOTAT's Gambian coins and Canterbury Museum's somalo aren't used as fair use,
   and the Cuban 1 peso of 2006 is left out. Searched again that day for the Gambian pound and the somalo, without
   result: Commons, the Wikipedias' own files, the American Numismatic Society, KENOM, Openverse, Te Papa and the

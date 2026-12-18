@@ -243,9 +243,10 @@ Majorcan lliures have their coins from Sailko's and Francesco Bini's museum phot
 the Bode-Museum, the Wien Museum and the Museo Arqueológico Nacional. The Wallachian leu, a money of
 account, shows Ottoman coins of Selim III and Mahmud II. Rejected: the Classical Numismatic
 Group's and Schulman's photographs (dealers), files whose names carry what look like a
-catalogue site's numbers, and a Danish 2 marks with a "©AD" mark. Not found: Majorcan coins of the
-1600s and 1700s, a Catalan coin of the 1500s, a Milanese coin of the 1200s, and a Viennese coin
-of the 1400s. The Flemish pound has groats and double groats of the counts of Flanders from Louis of
+catalogue site's numbers, and a Danish 2 marks with a "©AD" mark. Found on 2026-12-18: the Majorcan coins
+of the 1600s and 1700s, the Catalan of the 1500s and the Milanese of the 1200s are the BnF's, which Commons files
+under French titles ("Monnaie - Espagne, Catalogne, …"; search `intitle:"Monnaie"`), and the Viennese
+pfennigs of the 1400s are the Kunsthistorisches Museum's (CC BY-NC-SA 4.0), found through Europeana. The Flemish pound has groats and double groats of the counts of Flanders from Louis of
 Nevers (1322–1346) to Charles the Bold (1467–1477), from the BnF, the Portable Antiquities Scheme and a
 Flickr photographer; Numisantica's photographs (a dealer) were not used. The Brabant groot has the BnF's coins
 of Brabant: groats of Joanna (1384–1389) and Philip the Good, Charles V's gold real and Philip II's
