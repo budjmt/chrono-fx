@@ -4650,6 +4650,11 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   June 1863 puts the boliviano at 5/4 of the 400-grain peso, the piece of 8 soles struck from 1859 (derived; Wikipedia gives 8). Better cited at
   B: `X-SER→SEK` (the Riksdag's text of the act of 1873: one krona to the riksdaler riksmynt; the day is open, since public accounts had until 1
   January 1875) and `EGP→X-PAP` (the Palestine Currency Order, 1927, which leaves the day to a proclamation).
+- **Eleventh packet (Claude Code, 2026-12-18):** better cited at B: `X-ESE→ESP` (the decree of 19 October 1868, compulsory from 31 December 1870; 2.50
+  pesetas to the escudo from Serrano Sanz 2018) and `CSD→RSD` (the code applies from 25 October 2006). `X-AHG→X-AHK` also cites Hungary's Act XVII
+  of 1892. No use: Bangladesh's Currency Order (P.O. 84 of 1972) gives neither the day nor the rate; the State Bank of Pakistan's circular on
+  Sudan's pound and Malta's Central Bank Act refuse scripts (403). Nothing found online: Costa Rica's law of 1896, Venezuela's of 1879, Ecuador's
+  of 1884, Honduras's decree 102 of 1926. Secondary sources disagree on the peso's rate to the lempira (1 or 2).
 - **Leads:** Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
   5 April 2024, where the app has 8 April, but not the figure 2,498.7242. The Bank of Guatemala gives 60 pesos to the quetzal, without a day.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and

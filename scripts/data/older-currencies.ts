@@ -256,7 +256,21 @@ export const OLDER: OlderCurrency[] = [
 			'Spanish escudo',
 			'The second escudo was the currency of Spain between 1864 and 1869.'
 		),
-		successors: [{ to: 'ESP', date: '1868-10-19', ratio: 0.4, article: 'Spanish escudo' }]
+		successors: [
+			{
+				to: 'ESP',
+				date: '1868-10-19',
+				ratio: 0.4,
+				article: 'Spanish escudo',
+				official: {
+					cites: [
+						book('es-leyes-monetarias-1868', 146, 'En todos los dominios españoles la unidad'),
+						book('es-funcas-peseta', 66, 'el escudo eran diez reales, 2,50 pesetas o medio duro')
+					]
+				},
+				note: 'The day is that of the decree that made the peseta the unit. Its use was compulsory from 31 December 1870.'
+			}
+		]
 	},
 	{
 		id: 'X-NIP',

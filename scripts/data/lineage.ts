@@ -2426,7 +2426,14 @@ export const LINEAGE: LineageLink[] = [
 		...ISO(119, '2003-07-29'),
 		note: 'Same dinar under a new name: ISO keeps the numeric code 891 for both'
 	}),
-	link('CSD', 'RSD', '2006-10-25', 1, 'B', { ...WIKI('Serbian dinar'), note: 'Same dinar' }),
+	link('CSD', 'RSD', '2006-10-25', 1, 'B', {
+		...WIKI('Serbian dinar'),
+		seeAlso: ALSO(
+			'CSD → RSD',
+			doc('rs-bsi-rsd', 'alpha code for the dinar is RSD, and applies as of 25 October 2006')
+		),
+		note: 'Same dinar'
+	}),
 	// The country was renamed Myanmar on 20 June 1989 (Wikipedia, "Myanmar kyat"); ISO withdrew
 	// BUK in February 1990.
 	link('BUK', 'MMK', '1989-06-20', 1, 'B', {
@@ -3699,7 +3706,8 @@ export const LINEAGE: LineageLink[] = [
 				'at-krone-1892',
 				'je ein Gulden österreichischer Währung des Nennwertes der betreffenden Papiergeldzeichen gleich zwei Kronen gerechnet wird'
 			),
-			doc('at-krone-1892-ris', 'Inkrafttretensdatum 11.08.1892')
+			doc('at-krone-1892-ris', 'Inkrafttretensdatum 11.08.1892'),
+			doc('hu-1892-xvii', 'névértékük minden forintja két koronával számittassék')
 		),
 		note: 'The Austrian act took effect on 11 August 1892. Gulden and kronen then circulated side by side; the act left compulsory accounts in kronen to a later law.'
 	}),
