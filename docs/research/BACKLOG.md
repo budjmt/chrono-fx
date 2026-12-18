@@ -4010,10 +4010,16 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
 - **Found since (2026-12-17):** the East African florin, the Saidi rial, the Moroccan rial, the Babylonian shekel's
   200s BCE (Antiochos II, Seleucia on the Tigris) and the Algerian franc's 1800s (notes of 1880 and 1884). The
   Gibraltar pound now starts in 1898, so its 1700s no longer count.
-- **Still open:** `X-GMP`, `X-SOM`, `X-HTB`, the Cape rix-dollar (`X-ZAR`), the dobra of 2018 (`STN`), and the other
+- **Still open:** `X-GMP`, `X-SOM`, `X-HTB`, the Cape rix-dollar (`X-ZAR`), the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
   rights (both through DigitalNZ).
+- **2026-12-18:** the dobra of 2018 has its 200 dobras note (the central bank's poster), and the new Azorean real
+  (`X-PTI`) a note of 1905 and coins of the 1800s, but nothing from the 1700s. Leads: the Cory Library's scans of
+  [Cape notes of 1808–1824](http://hdl.handle.net/10962/22000), which need a licence from it; the Fitzwilliam's Cape
+  note of 1819 (object 136313) and Azorean 10 réis of 1795 (object 264570), whose site couldn't be read; the Banco
+  Central de Cuba's [1 peso of 2006](https://www.bc.gob.cu/billetes/cup), whose terms forbid copying without
+  authorisation. The Gambian central bank's history page has no pictures of the coins or notes of 1964–1971.
 - **Question:** a freely licensed (or public-domain) photograph of each, with its source, licence, and the year or
   reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.

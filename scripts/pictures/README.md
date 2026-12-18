@@ -486,6 +486,17 @@ karbovanets of 1992–1996 has the National Bank's coupons of 1992 and 1995 (Com
 and the Algerian franc notes of 1880 and 1884 (KENOM, CC BY-NC-ND 4.0). Left out from KENOM: an 8 reales
 and a gold scudo found under Barcelona, which are lead casts of Mexican and Aragonese coins.
 
+The Azorean real (2026-12-18) has the National Numismatic Collection's 10,000 réis note of 1905,
+overprinted "Moeda insulana" and "Açôres" (public domain), a 20 réis of Luís I, 1865 (CC0), and a
+Spanish 5 pesetas of 1871 with the crowned G.P. countermark (CC BY-SA 3.0). Commons's 8 reales of 1786
+has the same later countermark, so it isn't a picture of the 1700s. The São Tomé dobra of 2018 now has its
+200 dobras note, taken out of the central bank's poster in PDF, beside the poster itself. Left out: the
+Cory Library's scans of Cape rix-dollar notes (Rhodes University: a licence must be asked for); Commons's
+Haitian notes "of the Bank of the Republic of Haiti", which come from Numista; and its croat of
+Ferdinand II (CNG). The Banco Central de Cuba shows a 1 peso note of 2006, but its terms forbid copying
+without authorisation. The Fitzwilliam Museum (a Cape note, Azorean coins) and Museum Wales (Azorean coins)
+could not be read: the first's certificate doesn't cover its data site, the second refuses automated visits.
+
 The French Indian rupee and the Danish West Indian rigsdaler no longer show the flags of British India
 and the U.S. Virgin Islands (`NO_FLAG`): their icons are their own note and coin.
 

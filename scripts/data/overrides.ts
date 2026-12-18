@@ -1757,6 +1757,22 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 					"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright."
 			}
 		},
+	// The note's picture as it is stored in the same bank's poster as a PDF (2026-12-18).
+	'São Tomé and Príncipe dobra 200 note of the 2018 family, front (Banco Central de São Tomé e Príncipe)':
+		{
+			image: 'https://bcstp.st/Bcstp/rm/Poster.pdf',
+			pdfImage: { width: 692, height: 297 },
+			page: 'https://www.bcstp.st/Reforma_Monetaria',
+			license: 'Fair use',
+			author: 'Banco Central de São Tomé e Príncipe',
+			via: 'the Banco Central de São Tomé e Príncipe',
+			use: {
+				basis: 'fair-use',
+				rationale:
+					"Shows this currency's notes in use now; neither Commons nor English Wikipedia has a picture of them, their design being under copyright.",
+				specimen: true
+			}
+		},
 	// From the issuers' own sites, read through a browser (2026-12-14). The Taiwanese central bank's site lets
 	// works published under its name be reproduced within reasonable scope, with the source credited.
 	'New Taiwan dollar 100 note of 2001, front (Central Bank of the Republic of China (Taiwan) currency museum)':
@@ -3864,6 +3880,13 @@ export const CURRENCY_IMAGES: Record<string, CuratedPicture> = {
 		file: 'FRA-A39-Domaines Nationaux-100 livres (1790).jpg',
 		shape: 'note',
 		alt: 'Assignat of 100 livres, 1790'
+	},
+	// The National Numismatic Collection's photograph shows the front above the back.
+	'X-PTI': {
+		file: 'AZO-11-Banco De Portugal-10 Mil Reis Ouro (1905).jpg',
+		shape: 'note',
+		crop: { x: 0.02, y: 0.013, width: 0.962, height: 0.479 },
+		alt: '10,000 réis note in “moeda insulana” of the Banco de Portugal for the Azores, 1905'
 	},
 	// The National Numismatic Collection's photograph shows the front above the back.
 	'X-CZB': {
@@ -6002,6 +6025,23 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			alt: 'Silver grosso of 1 soldo of Florence, 1250–1256'
 		}
 	],
+	'X-PTI': [
+		{
+			file: 'AZO-11-Banco De Portugal-10 Mil Reis Ouro (1905).jpg',
+			shape: 'note',
+			alt: '10,000 réis note in “moeda insulana” of the Banco de Portugal for the Azores, 1905'
+		},
+		{
+			file: 'Portugal, 1865 - 20 reals, Luis I (Azores).jpg',
+			shape: 'coin',
+			alt: 'Copper 20 réis of Luís I for the Azores, 1865'
+		},
+		{
+			file: 'Azores I.jpg',
+			shape: 'coin',
+			alt: 'Spanish 5 pesetas of 1871 with the crowned G.P. countermark for the Azores'
+		}
+	],
 	'X-PTR': [
 		{
 			file: 'Monnaie - Portugal, Sébastien, Cruzado, 1563 - btv1b11354910g (1 of 2).jpg',
@@ -6908,6 +6948,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 		}
 	],
 	STN: [
+		{
+			file: 'São Tomé and Príncipe dobra 200 note of the 2018 family, front (Banco Central de São Tomé e Príncipe)',
+			shape: 'note',
+			alt: '200 dobras note of the 2018 family'
+		},
 		{
 			file: 'São Tomé and Príncipe dobra: poster of the 2018 monetary reform (Banco Central de São Tomé e Príncipe)',
 			shape: 'object',
