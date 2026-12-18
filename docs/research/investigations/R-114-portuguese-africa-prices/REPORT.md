@@ -1,6 +1,6 @@
 # R-114: Prices in Portugal's African colonies, 1939–1978 (report and handoff, 2026-12-18)
 
-For ChronoFX, task [R-114](../../BACKLOG.md#r-114). Researched by Claude Code (Opus 5.5). **No app data changed.** **Derived** marks
+For ChronoFX, task [R-114](../../BACKLOG.md#r-114). Researched by Claude Code (Opus 5.5); integrated the same day. **Derived** marks
 arithmetic of mine.
 
 ## Answer
@@ -13,7 +13,7 @@ arithmetic of mine.
 | Guinea-Bissau      | Bissau          | 1939–1952   | 1980           | No                                                               |
 | São Tomé and Príncipe | São Tomé     | 1939–1953   | 1986           | No                                                               |
 
-Cape Verde lacks 1940; São Tomé lacks 1941–43. The chained series, on 1939 = 100 (derived), are in
+Cape Verde and Mozambique lack 1940; São Tomé lacks 1941–43. The chained series, on 1939 = 100 (derived), are in
 [data/chained.csv](data/chained.csv), the printed figures in [data/readings.csv](data/readings.csv).
 
 | 1939 = 100    | 1945 | 1950 | 1953 | 1960 | 1970 | Last        |
@@ -73,7 +73,9 @@ Mozambique can't be joined this way. Its deflator rises by exactly 2.0% every ye
 - The ILO's 1982 yearbook: Maputo to 1976, nothing for Praia, Luanda, Bissau or São Tomé.
 - Web searches for Praia in 1979 and Maputo in 1977–79.
 
-## Recommendation, for the user's decision
+## Recommendation
+
+**Integrated 2026-12-18:** the user accepted both.
 
 1. Add all five runs in `un-yearbooks.ts`: C to 1953, B for 1954 on, D for São Tomé across 1940–44, and C for Luanda's 1962. Each apart
    from the later series (`CPI_BREAKS`), except Cape Verde. Not run through the build.

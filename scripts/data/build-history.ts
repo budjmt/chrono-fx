@@ -191,7 +191,13 @@ import { RU_PRICES, RU_PRICES_1885, SOVIET_FX } from './sources/soviet.js';
 import { CH_PRICES_BEFORE_1914 } from './sources/swiss-prices.js';
 import { ES_PRICES } from './sources/spain-prices.js';
 import { yugoslavFx } from './sources/yugoslavia.js';
-import { CPI_BREAKS, CPI_JOINS, EXPAT, YEARBOOK_CPI } from './sources/un-yearbooks.js';
+import {
+	CPI_BREAKS,
+	CPI_JOINS,
+	EXPAT,
+	YEARBOOK_CPI,
+	type YearbookCpi
+} from './sources/un-yearbooks.js';
 import { imfPars } from './sources/imf-par.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -291,6 +297,10 @@ const SHORT: Record<string, string> = {
 	'un-syb-2008': 'the UN Statistical Yearbook, 52nd issue',
 	'un-syb-2011': 'the UN Statistical Yearbook, 56th issue',
 	'un-syb-1961': 'the UN Statistical Yearbook 1961',
+	'un-syb-1964': 'the UN Statistical Yearbook 1964',
+	'un-syb-1968': 'the UN Statistical Yearbook 1968',
+	'un-syb-1974': 'the UN Statistical Yearbook 1974',
+	'un-syb-1979': 'the UN Statistical Yearbook 1979/80',
 	'un-syb-1948': 'the UN Statistical Yearbook 1948',
 	'faostat-cp': 'FAOSTAT',
 	'sy-psc-2026': 'Syria’s statistics commission',
@@ -1510,6 +1520,17 @@ function joinRuns(e: EconomyId, base: Points) {
  * Where the price series measured only one city or region (R-055, the user's choice of
  * 2026-12-13), by source and year: read from the segments, so the places follow the data.
  */
+const portugueseAfrica = (_y: Year, e: EconomyId): Omit<PricePlace, 'from' | 'to'> | undefined => {
+	const place = {
+		AO: 'Luanda',
+		CV: 'Praia',
+		GW: 'Bissau',
+		MZ: 'Lourenço Marques (now Maputo)',
+		ST: 'the city of São Tomé'
+	}[e as string];
+	return place ? { place, kind: 'city', measure: 'basket' } : undefined;
+};
+
 const PLACE_OF: Record<
 	SourceId,
 	(year: Year, economy: EconomyId) => Omit<PricePlace, 'from' | 'to'> | undefined
@@ -1535,6 +1556,13 @@ const PLACE_OF: Record<
 		measure: 'one-good',
 		good: 'bear'
 	}),
+	// The capitals of Portugal's African colonies (R-114).
+	'ine-ultramar-1953': portugueseAfrica,
+	'un-syb-1961': portugueseAfrica,
+	'un-syb-1964': portugueseAfrica,
+	'un-syb-1968': portugueseAfrica,
+	'un-syb-1974': portugueseAfrica,
+	'un-syb-1979': portugueseAfrica,
 	// Britain's index inside Scotland's series (R-040).
 	'clio-cpi': (_y, e) =>
 		e === 'GB-SCT' ? { place: 'Britain', kind: 'region', measure: 'basket' } : undefined
@@ -2275,7 +2303,7 @@ async function main() {
 		}
 		// A run before the main series, kept apart by a break (CPI_BREAKS) or chained to it: the
 		// yearbook's values, extended with Clio Infra's rates within the years `separate` allows.
-		for (const yb of YEARBOOK_CPI.filter((x) => x.area === e && x.separate)) {
+		const addSeparate = (yb: YearbookCpi) => {
 			const [from, to] = yb.separate!;
 			if (yb.replaces) for (let y = yb.replaces[0]; y <= yb.replaces[1]; y++) base.delete(y);
 			const name = SHORT[yb.source];
@@ -2349,7 +2377,9 @@ async function main() {
 					note: note('end', g.assumed)
 				});
 			}
-		}
+		};
+		const separate = YEARBOOK_CPI.filter((x) => x.area === e && x.separate);
+		separate.filter((x) => !x.late).forEach(addSeparate);
 		// Taiwan's own index (R-023), ahead of the IMF's.
 		if (e === 'TW')
 			for (const [y, value] of Object.entries(DGBAS_CPI))
@@ -2500,6 +2530,7 @@ async function main() {
 					});
 			}
 		}
+		separate.filter((x) => x.late).forEach(addSeparate);
 		for (const y of [...base.keys()]) if (noPrices(e, y)) base.delete(y);
 		// China 1950–77: the official consumer price index, joined to BIS at 1978 (R-019). Clio's
 		// figures for 1962–77 are replaced; 1937–47 is the national retail

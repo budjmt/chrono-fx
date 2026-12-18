@@ -2434,6 +2434,21 @@ _Anuário Estatístico do Império Colonial_ 1949, p. 117; read from the page im
 of its own: nothing covers 1953–1987 (`CPI_BREAKS`). The volumes state no reuse terms; the user accepted shipping the figures with the
 source named. Report: [R-112](investigations/R-112-macau-prices-1939-1952/REPORT.md).
 
+### Prices in Portugal's African colonies, 1939–1978 (2026-12-18, R-114)
+
+Prices in each capital: Praia 1939–78, Lourenço Marques 1939–76, Luanda 1939–62, Bissau 1939–52, São Tomé 1939–53. Praia and Lourenço
+Marques lack 1940, and São Tomé 1941–43.
+
+- **To 1953:** `ine-ultramar-1953`, pp. 182–183; 1940 from the 1950–51 edition (p. 210) and, for Luanda, the colonial yearbook for 1949
+  (p. 116). Food, fuel and household goods. C; D for São Tomé in 1944, after the missing years. No reuse terms are printed; the user accepted
+  shipping the figures with the source named, as for Macau.
+- **From 1954:** the UN's _Statistical Yearbook_ 1961, 1964, 1968, 1974 and 1979/80 (`un-syb-1961` and so on), all items, each chained to
+  the one before. B; C for Luanda's 1962, which averages fewer than twelve months. The issues are at `unstats.un.org`.
+- **Cape Verde, 1978 to 1980:** joined by an estimate (`CPI_JOINS`), 1.0955 × 1.1507, from the UN's deflator for 1979 and the WEO's rise for 1980. D, by the user's decision. It could be about a third too low.
+- **The others** stand apart from the later series (`CPI_BREAKS`). Mozambique's only figures for 1977–79 are an assumed 2% a year.
+
+Report: [R-114](investigations/R-114-portuguese-africa-prices/REPORT.md).
+
 ## Gaps to plan around (M2)
 
 1. **Dissolved states before ~1992:** SUR, YUM, CSK, DDM have no WB or BIS FX/CPI. Official Soviet/GDR rates are administrative and not market rates. Options: hand-curate the official rates (tier C), or treat these as unavailable with a clear message. _Proposed: curate SUR, YUM, CSK and DDM official rates as tier C; no CPI, so the inflation steps go through the successor where the user pins a later year._

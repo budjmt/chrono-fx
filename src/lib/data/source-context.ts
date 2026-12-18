@@ -1830,7 +1830,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'C',
 		context:
-			'Retail prices in Macau, 1939–1952, from Portugal’s yearbook of its overseas provinces. Food, fuel and household goods; nothing joins it to the index that starts in 1988.'
+			'Retail prices from 1939 to 1952 or 1953 in Macau and the capitals of Cape Verde, Guinea-Bissau, São Tomé, Angola and Mozambique, from Portugal’s yearbook of its overseas provinces. Food, fuel and household goods only.'
 	},
 	'un-syb-1948': {
 		group: 'prices',
@@ -1866,11 +1866,34 @@ export const CONTEXT: Record<
 		context:
 			'China’s retail prices 1937–1947 and by month to June 1948: the Nationalist government’s index for the cities it could survey, not the occupied ones. From July 1948 to May 1949 the months follow wholesale prices in Shanghai, from its Institute of Economics’ compilation of 1958. Joined to 1950 by the prices of 22 goods in Shanghai, so a result across 1949 is rough.'
 	},
+	'un-syb-1964': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Consumer prices in Luanda, 1959–1962 (Angola), and Lourenço Marques, 1959–1963 (Mozambique), chained to the 1961 yearbook’s.'
+	},
+	'un-syb-1968': {
+		group: 'prices',
+		tier: 'B',
+		context: 'Consumer prices in Praia, 1959–1963 (Cape Verde), chained to the 1961 yearbook’s.'
+	},
+	'un-syb-1974': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Consumer prices in Praia (Cape Verde) and Lourenço Marques (Mozambique), 1964–1969, chained to earlier yearbooks’.'
+	},
+	'un-syb-1979': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Consumer prices in Praia, 1970–1978 (Cape Verde), and Lourenço Marques, 1970–1976 (Mozambique), chained to the 1974 yearbook’s.'
+	},
 	'un-syb-1961': {
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Consumer prices for Greece 1955–1957 (Athens) and South Korea 1952–1959 (Seoul), replacing Clio Infra’s figures for those years, which are out of line with the indices around them; transcribed from the printed table and chained to the neighbouring years (Greece at 1954 and 1958, Korea to the World Bank series at 1960).'
+			'Consumer prices for Greece 1955–1957 (Athens) and South Korea 1952–1959 (Seoul), replacing Clio Infra’s figures for those years, which are out of line with the indices around them; transcribed from the printed table and chained to the neighbouring years (Greece at 1954 and 1958, Korea to the World Bank series at 1960). Also prices in the capitals of Cape Verde, Angola and Mozambique, 1954–1958.'
 	},
 	'un-syb-1981': {
 		group: 'prices',

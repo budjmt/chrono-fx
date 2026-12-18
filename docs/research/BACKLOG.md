@@ -152,7 +152,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-111](#r-111) | Part-year averages in the BIS and IMF exchange rates                             | P2  | done       | Claude Code | R-109                                        |
 | [R-112](#r-112) | Macau's retail prices, 1940–49                                                   | P3  | done       | Claude Code |                                              |
 | [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       |             | R-006                                        |
-| [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | handed-off | Claude Code | R-112                                        |
+| [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | done       | Claude Code | R-112                                        |
 | [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | open       |             | R-109                                        |
 
 Next free ID: **R-116**.
@@ -4486,11 +4486,14 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-112](#r-112) (2026-12-18)
   from earlier editions, where they cover one quarter.
 - **Acceptance:** S1–S5.
 
-<a id="r-115"></a>
-
 **Handed off 2026-12-18 by Claude Code:** [report and handoff](investigations/R-114-portuguese-africa-prices/REPORT.md). Praia 1939–78,
 Lourenço Marques 1939–76, Luanda 1939–62, Bissau 1939–52, São Tomé 1939–53. Only Cape Verde can reach the app's later series, by an estimate
-for 1979. Waiting on the user's decision. Not integrated.
+for 1979.
+
+**Done 2026-12-18 by Claude Code** (commit `R-114: …`): all five runs are in the app, and Cape Verde's is joined to today's prices at D, as the
+user decided.
+
+<a id="r-115"></a>
 
 ### R-115 · Yearly prices R-109 left: unsettled cases, the WEO loader and a build check
 

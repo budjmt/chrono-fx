@@ -4890,6 +4890,30 @@ describe('golden: the remaining Asian gaps and the afghani (R-013, R-106, 2026-1
 		expect(run(100, 'MOP', 1952, 'MOP', 1990).ok).toBe(false); // no index for 1953–1987
 	});
 
+	it('prices in Portugal’s African colonies, 1939–1978 (R-114)', () => {
+		for (const [id, from, to, value, tier] of [
+			['CVE', 1939, 1953, 213, 'C'],
+			['CVE', 1970, 1977, 303, 'B'],
+			['CVE', 1978, 1980, 126.061, 'D'], // 1979 is an estimate
+			['MZE', 1939, 1953, 205, 'C'],
+			['MZE', 1970, 1976, 172, 'B'],
+			['GWE', 1939, 1952, 254, 'C'],
+			['X-STE', 1946, 1953, (100 * 167) / 195, 'C'],
+			['X-STE', 1940, 1953, (100 * 167) / 107, 'D'], // nothing for 1941–1943
+			['X-AOE', 1958, 1961, 101, 'B'],
+			['X-AOE', 1958, 1962, 107, 'C']
+		] as const) {
+			const r = run(100, id, from, id, to);
+			near(amount(r), value, 1e-4);
+			expect(r, `${id} ${from}–${to}`).toMatchObject({ ok: true, tier });
+		}
+		expect(run(100, 'CVE', 1939, 'CVE', 2020)).toMatchObject({ ok: true, tier: 'D' });
+		expect(run(100, 'MZE', 1976, 'MZM', 1985).ok).toBe(false); // 1977–79 have only an assumed 2% a year
+		expect(history.places?.AO).toEqual([
+			{ from: 1939, to: 1962, place: 'Luanda', kind: 'city', measure: 'basket' }
+		]);
+	});
+
 	it('years the IMF’s months cover only in part, over the whole year (R-111)', () => {
 		for (const [id, year, value, tier] of [
 			['VNN', 1985, 12.06, 'C'], // was 186: months of the new dong

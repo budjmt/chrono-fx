@@ -28,6 +28,10 @@ export interface YearbookCpi {
 		| 'oecd-yugoslavia'
 		| 'un-syb-1948'
 		| 'un-syb-1961'
+		| 'un-syb-1964'
+		| 'un-syb-1968'
+		| 'un-syb-1974'
+		| 'un-syb-1979'
 		| 'un-syb-1981'
 		| 'un-syb-1985'
 		| 'un-syb-2008'
@@ -68,6 +72,8 @@ export interface YearbookCpi {
 	 * earlier entry's run, at the latest common year.
 	 */
 	separate?: [number, number];
+	/** With `separate`: added after the IMF's World Economic Outlook, which extends the main series back from its own start. */
+	late?: true;
 	/** Where in the source, for the note. */
 	where: string;
 	/** Index values by year, as printed (for 'imf-weo', filled from the dataset at build time). */
@@ -95,7 +101,153 @@ function bulgaria(): Record<number, number> {
 	]);
 }
 
+/** Index values for consecutive years from `first`. */
+const from = (first: number, ...values: number[]): Record<number, number> =>
+	Object.fromEntries(values.map((v, i) => [first + i, v]));
+
+/**
+ * R-114: prices in the capitals of Portugal's African colonies. Portugal's overseas yearbook to 1953,
+ * then the UN's yearbooks, each chained at its first year here to the one before.
+ */
+const PORTUGUESE_AFRICA: YearbookCpi[] = [
+	...(
+		[
+			[
+				'CV',
+				'Praia',
+				'p. 182',
+				{
+					1939: 100,
+					...from(1941, 110, 125, 141, 148, 150, 162, 195, 229, 239, 226, 214, 217, 213)
+				}
+			],
+			[
+				'GW',
+				'Bissau',
+				'p. 182 (1940: the 1950–51 edition, p. 210)',
+				from(1939, 100, 120, 131, 165, 206, 234, 221, 231, 243, 238, 245, 249, 243, 254)
+			],
+			[
+				'ST',
+				'São Tomé',
+				'p. 182 (1940: the 1950–51 edition, p. 210)',
+				{ 1939: 100, 1940: 107, ...from(1944, 172, 194, 195, 193, 181, 173, 177, 154, 164, 167) }
+			],
+			[
+				'AO',
+				'Luanda',
+				'p. 183 (1940: the 1949 colonial yearbook, p. 116)',
+				from(1939, 100, 114, 133, 156, 177, 192, 200, 211, 240, 199, 196, 204, 190, 195, 195)
+			],
+			[
+				'MZ',
+				'Lourenço Marques',
+				'p. 183',
+				{
+					1939: 100,
+					...from(1941, 120, 131, 141, 145, 169, 181, 184, 190, 194, 196, 200, 209, 205)
+				}
+			]
+		] as const
+	).map(([area, city, page, values]): YearbookCpi => {
+		const years = Object.keys(values).map(Number);
+		return {
+			area,
+			source: 'ine-ultramar-1953',
+			where: `retail prices in ${city}, 1939 = 100, ${page}`,
+			values,
+			separate: [1939, years.at(-1)!],
+			late: true,
+			tier: (y) => (area === 'ST' && y === 1944 ? 'D' : 'C'),
+			scope: (y) =>
+				[
+					'Food, fuel and household goods only.',
+					area === 'ST' && y === 1944 ? 'The yearbooks give no figures for 1941–1943.' : undefined,
+					y >= 1942 && y <= 1945 ? 'A time of shortage, when people may have paid more.' : undefined
+				]
+					.filter(Boolean)
+					.join(' ')
+		};
+	}),
+	...(
+		[
+			[
+				'CV',
+				'un-syb-1961',
+				'table 162, p. 480 (Praia',
+				1953,
+				from(1953, 100, 105, 102, 110, 110, 116)
+			],
+			['CV', 'un-syb-1968', 'table 181, p. 541 (Praia', 1963, from(1958, 86, 81, 83, 84, 91, 100)],
+			[
+				'CV',
+				'un-syb-1974',
+				'table 179, p. 592 (Praia',
+				1970,
+				from(1963, 91, 92, 93, 90, 94, 93, 97)
+			],
+			[
+				'CV',
+				'un-syb-1979',
+				'table 168, p. 720 (Praia',
+				1970,
+				from(1969, 94, 100, 115, 127, 144, 219, 280, 284, 303, 437)
+			],
+			[
+				'AO',
+				'un-syb-1961',
+				'table 162, p. 480 (Luanda',
+				1953,
+				from(1953, 100, 96, 96, 98, 99, 102)
+			],
+			['AO', 'un-syb-1964', 'table 169, p. 520 (Luanda', 1958, from(1958, 100, 100, 99, 101, 107)],
+			[
+				'MZ',
+				'un-syb-1961',
+				'table 162, p. 483 (Lourenço Marques',
+				1953,
+				from(1953, 100, 100, 100, 100, 104, 105)
+			],
+			[
+				'MZ',
+				'un-syb-1964',
+				'table 169, p. 524 (Lourenço Marques',
+				1958,
+				from(1958, 100, 100, 96, 95, 98, 99)
+			],
+			[
+				'MZ',
+				'un-syb-1974',
+				'table 179, p. 595 (Lourenço Marques',
+				1970,
+				from(1963, 81, 82, 84, 87, 90, 93, 96)
+			],
+			[
+				'MZ',
+				'un-syb-1979',
+				'table 168, p. 724 (Lourenço Marques',
+				1970,
+				from(1969, 96, 100, 116, 124, 131, 159, 164, 172)
+			]
+		] as const
+	).map(([area, source, where, base, values]): YearbookCpi => {
+		const years = Object.keys(values).map(Number);
+		return {
+			area,
+			source,
+			where: `${where}, consumer prices, all items, ${base} = 100)`,
+			values,
+			separate: [years[0]!, years.at(-1)!],
+			late: true,
+			tier: (y) => (area === 'AO' && y === 1962 ? 'C' : 'B'),
+			scope: (y) =>
+				area === 'AO' && y === 1962 ? 'This year averages fewer than twelve months.' : undefined
+		};
+	})
+];
+
 export const YEARBOOK_CPI: YearbookCpi[] = [
+	...PORTUGUESE_AFRICA,
 	// R-112: nothing joins Macau's old index to the one from 1988, so it stands alone (CPI_BREAKS).
 	{
 		area: 'MO',
@@ -1085,11 +1237,19 @@ export const EXPAT =
  *   - Djibouti: 1979–1987 (1987 = 123) doesn't fit the expatriate index from 1989 (IMF CR 96/44)
  *     and the WEO, chained at 2000; nothing covers 1988.
  *   - Macau: 1939–1952 on 1939 = 100 (R-112); nothing covers 1953–1987.
+ *   - Portugal's African colonies (R-114), from 1939: Mozambique to 1976 (1977–79 have only an assumed
+ *     2% a year), Angola to 1962, Guinea-Bissau to 1952, São Tomé to 1953. Cape Verde, to 1978, is
+ *     joined below (CPI_JOINS).
  *   - Zimbabwe: the index up to 2007 is in Zimbabwe dollars, and from 2009 in US dollars. The two are
  *     joined below (CPI_JOINS).
  */
 export const CPI_BREAKS: Record<string, number[]> = {
 	AL: [1989],
+	AO: [1990],
+	CV: [1980],
+	GW: [1980],
+	MZ: [1980],
+	ST: [1986],
 	// R-021: the Falklands' index without rent stops in 1988; the one with rent starts in 1990.
 	FK: [1990],
 	BG: [1980],
@@ -1146,6 +1306,14 @@ export const CPI_JOINS: Record<string, CpiJoin> = {
 		years: [1931, 1932],
 		ratio: 1 - 0.185840707965,
 		note: 'No index spans 1931–32 in Colombia: the League of Nations’ 16-town index ends in 1931, and the figures from 1932 are on another scale. They are joined using Clio Infra’s fall in prices for 1932, 18.6%. The two may not cover the same goods or towns.'
+	},
+	// R-114: only 1979 has no index. The UN's deflator for the whole economy (un-ama) gives 1979, the
+	// IMF's World Economic Outlook 1980. The user chose to join them, at D (2026-12-18).
+	CV: {
+		at: 1980,
+		years: [1978, 1980],
+		ratio: 1.0955 * 1.15071305,
+		note: 'No index covers Cape Verde in 1979. Prices up to 1978 are joined to those from 1980 by an estimate: a rise of 9.5% in 1979, the UN’s figure for the whole economy, then the IMF’s 15.1% in 1980. Prices had risen 44% in 1978, so the true rise could be about a third larger.'
 	},
 	ZW: {
 		at: 2009,

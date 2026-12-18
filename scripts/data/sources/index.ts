@@ -3123,7 +3123,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'Instituto Nacional de Estatística',
 			date: '1955',
 			title: 'Anuário Estatístico do Ultramar 1953',
-			detail: 'retail price indices, p. 183 (PDF p. 189)',
+			detail: 'retail price indices, pp. 182–183 (PDF pp. 188–189)',
 			publisher: 'Sociedade Tipográfica',
 			url: 'https://www.ine.pt/'
 		}
@@ -3216,6 +3216,66 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://archive.org/details/chinahandbook19500chin'
 		}
 	},
+	'un-syb-1964': {
+		id: 'un-syb-1964',
+		name: 'United Nations, Statistical Yearbook 1964, table 169',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB16.pdf',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1965',
+			title: 'Statistical yearbook 1964',
+			detail: '16th issue, table 169, pp. 520, 524',
+			publisher: 'United Nations',
+			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB16.pdf'
+		}
+	},
+	'un-syb-1968': {
+		id: 'un-syb-1968',
+		name: 'United Nations, Statistical Yearbook 1968, table 181',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB20.pdf',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1969',
+			title: 'Statistical yearbook 1968',
+			detail: '20th issue, table 181, p. 541',
+			publisher: 'United Nations',
+			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB20.pdf'
+		}
+	},
+	'un-syb-1974': {
+		id: 'un-syb-1974',
+		name: 'United Nations, Statistical Yearbook 1974, table 179',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB26.pdf',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1975',
+			title: 'Statistical yearbook 1974',
+			detail: '26th issue, table 179, pp. 592, 595',
+			publisher: 'United Nations',
+			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB26.pdf'
+		}
+	},
+	'un-syb-1979': {
+		id: 'un-syb-1979',
+		name: 'United Nations, Statistical Yearbook 1979/80, table 168',
+		url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB31.pdf',
+		license: 'United Nations publication',
+		ref: {
+			type: 'book',
+			author: 'United Nations',
+			date: '1981',
+			title: 'Statistical yearbook 1979/80',
+			detail: '31st issue, table 168, pp. 720, 724',
+			publisher: 'United Nations',
+			url: 'https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/SYB31.pdf'
+		}
+	},
 	'un-syb-1961': {
 		id: 'un-syb-1961',
 		name: 'United Nations, Statistical Yearbook 1961, table 162',
@@ -3226,7 +3286,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'United Nations',
 			date: '1962',
 			title: 'Statistical yearbook 1961',
-			detail: '13th issue, table 162, pp. 482–483',
+			detail: '13th issue, table 162, pp. 480–483',
 			publisher: 'United Nations',
 			url: 'https://digitallibrary.un.org/record/3845693'
 		}
