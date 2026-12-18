@@ -2800,6 +2800,15 @@ export const BOOKS = {
 		offset: 0,
 		ocrPages: [1, 2]
 	},
+	// The central bank's scan, saved from a browser by the user: bcp.gov.py refuses scripts. It has the
+	// decree-law's text and a speech on it by the Banco de la República's president, 13 October 1943.
+	'py-regimen-1943': {
+		citation:
+			'El régimen monetario orgánico de la República del Paraguay (Asunción: Editorial Guarania, 1943), with Decree-Law No. 655 of 5 October 1943',
+		url: 'https://www.bcp.gov.py/documents/20117/0/El+r%C3%A9gimen+monetario+org%C3%A1nico+del+Py.pdf/9572f61a-8eda-0568-1d52-1af631134437',
+		file: '.cache/books/py-regimen-1943.pdf',
+		offset: -2
+	},
 	'jora-1964-30': {
 		citation:
 			'Journal officiel de la République algérienne, 10 avril 1964, n° 30: Loi n° 64-111 du 10 avril 1964 instituant l’unité monétaire nationale',

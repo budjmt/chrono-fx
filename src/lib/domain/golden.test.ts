@@ -4681,6 +4681,15 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 		expect(link('X-HUP', 'HUF').seeAlso?.length).toBe(1);
 	});
 
+	it('dates the guaraní from the day its decree-law took effect, not its signing (R-113)', () => {
+		expect(link('X-PYP', 'PYG')).toMatchObject({
+			date: '1943-11-07',
+			ratio: 100,
+			tier: 'A',
+			source: 'lineage-py-regimen-1943'
+		});
+	});
+
 	it('takes changeovers from the IMF’s reports of the time (R-113, 2026-12-18)', () => {
 		for (const [from, to, date, ratio, tier] of [
 			['RUR', 'TMM', '1993-11-01', 500, 'A'],

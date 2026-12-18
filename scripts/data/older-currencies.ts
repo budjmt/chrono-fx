@@ -192,7 +192,30 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(8, 'real', 'reales', 'to 1870'), u(100, 'centavo', undefined, 'from 1870')],
 			quote: 'Until 1870, the peso was subdivided into 8 reales.'
 		},
-		successors: [{ to: 'PYG', date: '1943-10-05', ratio: 100, article: 'Paraguayan peso' }]
+		successors: [
+			{
+				to: 'PYG',
+				date: '1943-11-07',
+				ratio: 100,
+				tier: 'A',
+				article: 'Paraguayan peso',
+				official: {
+					cites: [
+						book(
+							'py-regimen-1943',
+							24,
+							'El reemplazo se efectuará a razón de un guaraní por cada cien pesos fuertes'
+						),
+						book(
+							'py-regimen-1943',
+							40,
+							'Cuando entre en vigencia la ley monetaria, esto es, el 7 de noviembre'
+						)
+					]
+				},
+				note: 'Decree-Law 655 was signed on 5 October 1943 and took effect 30 days after its promulgation (art. 19): on 7 November, as the president of the Banco de la República said that October. Prices were converted at the same ratio (art. 18). Peso notes could be exchanged until the end of 1945.'
+			}
+		]
 	},
 	{
 		id: 'X-GTP',

@@ -4441,8 +4441,9 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   Belarus's were the only legal tender from 20 July 1992 and 18 May 1994, but their links keep the year alone, since both were in use before
   and a later date would drop months of rates. The Guyana dollar began on 15 November 1965; the catalog still starts it in 1966.
 - **Tried, 2026-12-18:** Romania's Law 348/2004 (`ROL→RON`): the state's law portal didn't answer, and the National Bank's old links lead to
-  its home page. Paraguay's central bank has a page on the guaraní and Decree-Law 655 (bcp.gov.py/guarani-signo-monetario-paraguay), but
-  refuses scripts; someone would need to save it by hand.
+  its home page.
+- **Paraguay, 2026-12-18:** `X-PYP→PYG` rises to A from the text of Decree-Law 655, in a book of 1943 on the central bank's site, which the
+  user saved by hand. The date moves from 5 October, when it was signed, to 7 November 1943, when it took effect.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and
   central banks.
 - **Deliverables:** as R-006: per link, the citation with its quote, what it states (day, ratio) and the tier.
