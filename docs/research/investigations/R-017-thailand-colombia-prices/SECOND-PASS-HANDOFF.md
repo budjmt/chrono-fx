@@ -159,3 +159,6 @@ by prices from 1932 or earlier to 1937 or later. One year is newly covered, Thai
 - Check whether Clio Infra's Colombian figures for 1933–36 are dated a year early: its 38% rise in 1933 matches the 1934 rise in both indices.
 
 ## Review (filled in by Claude Code)
+
+**2026-12-18: accepted and integrated in full,** with the user's yes to all four decisions. Two differences from the proposal: 1944 is D by the
+app's own rule (prices more than doubled), so 1944 to 1945 is D; and the golden test on line 59 now uses the Cuban peso.

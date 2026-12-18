@@ -54,12 +54,12 @@ const near = (actual: number, expected: number, tolerance: number) =>
 	expect(Math.abs(actual / expected - 1)).toBeLessThan(tolerance);
 
 describe('golden: through US prices', () => {
-	it('baht of 1930 in Saudi riyals of 2020, where neither has prices for the time between', () => {
+	it('Cuban pesos of 1930 in Saudi riyals of 2020, where neither has prices for the time between', () => {
 		for (const m of ['itc', 'cti'] as const)
-			expect(run(1, 'THB', 1930, 'SAR', 2020, m).ok).toBe(false);
-		const r = run(100, 'THB', 1930, 'SAR', 2020, 'ref');
-		// About 2.2 baht to the dollar then (11 to the pound); BLS: 16.7 → 258.811; the riyal's 3.75 peg.
-		near(amount(r), (100 / (11 / 4.8665)) * (258.811 / 16.7) * 3.75, 0.02);
+			expect(run(1, 'CUP', 1930, 'SAR', 2020, m).ok).toBe(false);
+		const r = run(100, 'CUP', 1930, 'SAR', 2020, 'ref');
+		// The peso was at par with the dollar; BLS: 16.7 → 258.811; the riyal's 3.75 peg.
+		near(amount(r), 100 * (258.811 / 16.7) * 3.75, 0.02);
 		expect(r.ok && r.tier).toBe('C');
 	});
 });
@@ -5018,17 +5018,33 @@ describe('golden: the ruble’s 1991 auction rate and the krone before 1875 (R-0
 	});
 });
 
-describe('golden: Colombia’s prices joined at 1932 (R-017, 2026-12-10)', () => {
-	it('carries Clio Infra’s 1932 fall across the join, at D', () => {
-		const f = run(100, 'COP', 1931, 'COP', 1932);
-		near(amount(f), 81.415929, 1e-5);
-		expect(f).toMatchObject({ ok: true, tier: 'D' });
-		near(amount(run(100, 'COP', 1932, 'COP', 1931)), 122.826087, 1e-5);
+describe('golden: prices in Colombia 1931–1937 and Thailand 1938–1960 (R-017)', () => {
+	it('follows the Banco de la República’s food prices between the two Colombian indices', () => {
+		for (const [from, to, value] of [
+			[1931, 1932, 81.4286],
+			[1932, 1933, 101.754], // Clio Infra has 138
+			[1931, 1937, 130]
+		] as const) {
+			const r = run(100, 'COP', from, 'COP', to);
+			near(amount(r), value, 1e-4);
+			expect(r).toMatchObject({ ok: true, tier: 'C' });
+		}
+		near(amount(run(100, 'COP', 1924, 'COP', 1931)), 76, 1e-5);
 	});
 
-	it('leaves each side as it was', () => {
-		near(amount(run(100, 'COP', 1924, 'COP', 1931)), 76, 1e-5);
-		near(amount(run(100, 'COP', 1932, 'COP', 1933)), 138.405797, 1e-5);
+	it('follows one Bangkok index from 1938 to the World Bank’s series', () => {
+		for (const [from, to, value, tier] of [
+			[1941, 1942, 135.115, 'C'],
+			[1942, 1943, 127.119, 'D'], // 225 (the UN) against Ingram's 265
+			[1944, 1945, 191.915, 'D'], // prices more than doubled in 1944
+			[1948, 1960, 159.011, 'B']
+		] as const) {
+			const r = run(100, 'THB', from, 'THB', to);
+			near(amount(r), value, 1e-4);
+			expect(r, `${from}–${to}`).toMatchObject({ ok: true, tier });
+		}
+		// The rice and cloth prices before it are joined at 1938.
+		expect(run(100, 'THB', 1925, 'THB', 2020).ok).toBe(true);
 	});
 });
 

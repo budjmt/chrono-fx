@@ -55,7 +55,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-014](#r-014) | Exchange-rate gaps before 1960: Europe, Africa, the Americas                     | P2  | handed-off | Codex       |                                              |
 | [R-015](#r-015) | Yugoslavia: 1945–54 rates, prices before 1956, black market 1994–2000            | P2  | open       |             |                                              |
 | [R-016](#r-016) | Liberia 1992–94 market rate                                                      | P2  | blocked    | Claude Code |                                              |
-| [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | handed-off | Claude Code |                                              |
+| [R-017](#r-017) | Prices: Thailand before 1943, Colombia 1931–37                                   | P2  | done       | Claude Code |                                              |
 | [R-018](#r-018) | Pre-1945 price indices that don't join                                           | P2  | handed-off | Codex       |                                              |
 | [R-019](#r-019) | Files that couldn't be fetched: access paths                                     | P2  | done       | Claude Code |                                              |
 | [R-020](#r-020) | Series with no file found                                                        | P3  | open       |             |                                              |
@@ -677,7 +677,10 @@ IFS 668 and National Bank of Liberia records.
 P2 · Suited to: Deep Research · Origin: [data-backlog §2](data-backlog.md#2-price-index-problems-handled-conservatively)
 
 **Second pass handed off 2026-12-17 by Claude Code:** [handoff](investigations/R-017-thailand-colombia-prices/SECOND-PASS-HANDOFF.md). A food index for Colombia
-1932–36, and one Bangkok index for 1938–60. Four decisions are open. Not integrated.
+1932–36, and one Bangkok index for 1938–60.
+
+**Done 2026-12-18 by Claude Code** (commit `R-017: …`): both are in the app, with Thailand's 1943 at 225 (D) and 1902–37 joined at 1938, as the
+user decided. The join of 2026-12-10 is gone. See [m0-data-sources.md](m0-data-sources.md).
 
 Codex checked original pages, the Clio workbook and the shipped series on 2026-12-08. The [Deep Research report](investigations/R-017-thailand-colombia-prices/R-017-prices-thailand-colombia.md) and [partial handoff](investigations/R-017-thailand-colombia-prices/HANDOFF.md) document the Thailand 1942 gap and Colombia's 1931–32 splice. Integration decisions and further source checks are pending.
 

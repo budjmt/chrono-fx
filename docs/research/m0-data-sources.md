@@ -244,8 +244,9 @@ refuse automated clients):
   discontinued (absent from the 1932/33 yearbook on), and the Bogotá index starts in 1937, so nothing
   covers 1932–36: those years stay Clio's (C), and the join implies a 10% rise in 1932, which is doubtful
   during the depression. 1930 is rated D automatically (a 22% fall; the yearbook's months show it,
-  95 in January to 79 in December, but no cited event explains it).
-- **Not in the yearbooks:** a Siam cost-of-living series, and an Austrian one after the 1938 annexation.
+  95 in January to 79 in December, but no cited event explains it). **Superseded 2026-12-18 (R-017):** 1932–36 now have
+  a food index, and this one appears to be food only too; see the pass of that date below.
+- **Not in the League's yearbooks:** a Siam cost-of-living series (found elsewhere, R-017), and an Austrian one after the 1938 annexation.
 
 ### Data backlog, third pass (2026-11-30)
 
@@ -2454,6 +2455,23 @@ Marques lack 1940, and São Tomé 1941–43.
 - **The others** stand apart from the later series (`CPI_BREAKS`). Mozambique's only figures for 1977–79 are an assumed 2% a year.
 
 Report: [R-114](investigations/R-114-portuguese-africa-prices/REPORT.md).
+
+### Prices in Colombia 1932–1936 and Thailand 1938–1959 (2026-12-18, R-017)
+
+- **Colombia 1932–36** (`banrep-revista`): the Banco de la República's index of 15 foods in 16 towns, 1923 = 100: 70, 57, 58, 81, 84, 90,
+  91 for 1931–37, from its _Revista_, nos. 98 (p. 440) and 110 (p. 451) and 1939 (p. 307). C. It replaces Clio Infra, which has prices up 38%
+  in 1933, where this index and the Contraloría's for Bogotá rise 2%. `CPI_JOINS.CO` is gone.
+- **Thailand 1953–59** (`un-syb-1961`, table 162, p. 485) and **1948–52** (`th-syb-1945-55`, the mean of the months, derived): Bangkok. B.
+- **Thailand 1938–47** (`ibrd-thailand-1950`, p. 15): the Bank of Thailand's cost of living in Bangkok. C, and B for 1946–47. 1942 (177) is
+  Ingram's, as Huff (2020), p. 344, prints it. 1939 and 1943 are D: 1939 is the UN's whole number, and 1943 (225) is estimated from the UN's
+  (218–228), where Ingram has 265. The build also makes 1944 D, as prices more than doubled.
+- **Thailand 1902–37:** Clio Infra's rice and cloth prices, C, now joined at 1938. Over 1915–38 and 1931–38 they stay within 14% of 18 foods.
+- **Terms:** the _Revista_, the World Bank's report and the Thai yearbook state none that could be confirmed; the user accepted shipping the
+  figures with the source named.
+- **Checked again on integration** against the page images: Colombia 1933–35, the World Bank's table and the UN's row.
+- **Lead:** Ingram, _Economic Change in Thailand since 1850_ (1955), p. 164, would settle 1943 (lending copy only).
+
+Report: [R-017, second pass](investigations/R-017-thailand-colombia-prices/SECOND-PASS-REPORT.md).
 
 ## Gaps to plan around (M2)
 

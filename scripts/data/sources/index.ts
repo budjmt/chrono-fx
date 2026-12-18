@@ -3124,6 +3124,51 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://deriv.nls.uk/dcn23/1912/5390/191253905.23.pdf'
 		}
 	},
+	'banrep-revista': {
+		id: 'banrep-revista',
+		name: 'Banco de la República (Colombia), Revista del Banco de la República',
+		url: 'https://publicaciones.banrepcultural.org/index.php/banrep',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Banco de la República',
+			date: '1935',
+			title: 'Revista del Banco de la República',
+			detail: 'nos. 98 (p. 440) and 110 (p. 451), and 1939, p. 307',
+			publisher: 'Banco de la República',
+			url: 'https://publicaciones.banrepcultural.org/index.php/banrep'
+		}
+	},
+	'ibrd-thailand-1950': {
+		id: 'ibrd-thailand-1950',
+		name: 'World Bank, Economic Report on Thailand (1950)',
+		url: 'https://documents1.worldbank.org/curated/en/902711468119358584/pdf/669970SR0Box260c0report0on0Thailand.pdf',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'International Bank for Reconstruction and Development',
+			date: '1950',
+			title: 'Economic report on Thailand',
+			detail:
+				'p. 15; 1939 and 1943 from the UN Statistical Yearbooks 1952 and 1958; 1942 from Huff, World War II and Southeast Asia (2020), p. 344',
+			publisher: 'World Bank',
+			url: 'https://documents1.worldbank.org/curated/en/902711468119358584/pdf/669970SR0Box260c0report0on0Thailand.pdf'
+		}
+	},
+	'th-syb-1945-55': {
+		id: 'th-syb-1945-55',
+		name: 'Thailand, Statistical Yearbook, B.E. 2488–98 (1945–1955)',
+		url: 'https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2488-2498-V2/',
+		license: 'No licence stated; figures cited as facts',
+		ref: {
+			type: 'book',
+			author: 'Thailand, Central Statistical Office, Office of the National Economic Council',
+			title: 'Statistical yearbook, Thailand, B.E. 2488–2498',
+			detail: 'vol. 2, chapter XIV, table 3, pp. 502–503',
+			publisher: 'Central Statistical Office',
+			url: 'https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2488-2498-V2/'
+		}
+	},
 	'ine-ultramar-1953': {
 		id: 'ine-ultramar-1953',
 		name: 'Instituto Nacional de Estatística, Anuário Estatístico do Ultramar 1953',
@@ -3298,7 +3343,7 @@ export const SOURCES: Record<string, Source> = {
 			author: 'United Nations',
 			date: '1962',
 			title: 'Statistical yearbook 1961',
-			detail: '13th issue, table 162, pp. 480–483',
+			detail: '13th issue, table 162, pp. 480–485',
 			publisher: 'United Nations',
 			url: 'https://digitallibrary.un.org/record/3845693'
 		}

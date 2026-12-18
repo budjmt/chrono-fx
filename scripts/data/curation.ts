@@ -5361,7 +5361,13 @@ export const CLIO_PRICE_RUNS: {
 	},
 	// R-099: joined to Gregory's index from 1885 (sources/soviet.ts).
 	{ economy: 'RU', years: [1853, 1884], joined: true },
-	{ economy: 'TH', years: [1902, 1941] }
+	// R-017: joined to the Bangkok index from 1938.
+	{
+		economy: 'TH',
+		years: [1902, 1937],
+		joined: true,
+		why: 'These years follow the prices of rice and cloth only.'
+	}
 ];
 
 /**

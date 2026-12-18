@@ -52,6 +52,9 @@ export interface YearbookCpi {
 		| 'gi-irp'
 		| 'ilo-ylb'
 		| 'ine-ultramar-1953'
+		| 'banrep-revista'
+		| 'ibrd-thailand-1950'
+		| 'th-syb-1945-55'
 		| 'seemhn';
 	/** Years whose database values are dropped in favour of the yearbook's, and why. */
 	replaces?: [number, number];
@@ -1071,8 +1074,8 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 	{
 		// 16 towns, 1923 = 100 (italic: a base later than 1914). Clio Infra rises 3% over 1923–31
 		// where this index falls 24%. Discontinued after 1931 (absent from the 1932/33 yearbook);
-		// the Bogotá index (1942/44 entry below) starts in 1937, so nothing covers 1932–36 and
-		// the run is chained at 1923 only.
+		// the Banco de la República's food index carries it on (next entry). It appears to be that bank's
+		// index too, so food only (R-017).
 		area: 'CO',
 		source: 'lon-syb-1931-32',
 		where: 'table 135 a), p. 316 (cost of living, 16 towns, 1923 = 100)',
@@ -1090,7 +1093,91 @@ export const YEARBOOK_CPI: YearbookCpi[] = [
 		replaces: [1924, 1931],
 		replaced:
 			'Replaces Clio Infra’s figures, which rise 3% over 1923–1931 where this index falls 24%.',
-		tier: () => 'B'
+		tier: () => 'B',
+		scope: () => 'The index appears to cover food only, in 16 towns.'
+	},
+	{
+		// R-017: 15 foods in 16 towns. The Contraloría's food index for Bogotá has the same turns.
+		area: 'CO',
+		source: 'banrep-revista',
+		where: 'nos. 98 (p. 440) and 110 (p. 451), and 1939, p. 307 (food prices, 1923 = 100)',
+		values: { 1931: 70, 1932: 57, 1933: 58, 1934: 81, 1935: 84, 1936: 90, 1937: 91 },
+		replaces: [1932, 1936],
+		chain: 'end',
+		replaced:
+			'Replaces Clio Infra’s figures, which show prices rising 38% in 1933, where this index and another for Bogotá rise 2%.',
+		tier: () => 'C',
+		scope: () => 'The index covers food only: 15 foods in 16 towns, unweighted.'
+	},
+	// R-017: one Bangkok index from 1938 to 1960, from three printings, latest first.
+	{
+		area: 'TH',
+		source: 'un-syb-1961',
+		where: 'table 162, p. 485 (consumer prices, Bangkok, all items, 1953 = 100)',
+		values: {
+			1952: 90,
+			1953: 100,
+			1954: 100,
+			1955: 105,
+			1956: 111,
+			1957: 118,
+			1958: 124,
+			1959: 119,
+			1960: 118
+		},
+		replaces: [1953, 1959],
+		chain: 'end',
+		replaced: 'Replaces Clio Infra’s figures, which fall 7% in 1954 and are blank for 1957.',
+		tier: () => 'B',
+		scope: () => 'The index covers clerical workers and civil servants in Bangkok only.'
+	},
+	{
+		area: 'TH',
+		source: 'th-syb-1945-55',
+		where:
+			'vol. 2, chapter XIV, table 3, p. 502 (cost of living, Bangkok, 1948 = 100; the mean of the months)',
+		values: { 1948: 100, 1949: 96.1667, 1950: 99, 1951: 110.1667, 1952: 121.1667, 1953: 134.75 },
+		replaces: [1948, 1952],
+		chain: 'end',
+		replaced: 'Replaces Clio Infra’s figures.',
+		tier: () => 'B',
+		scope: () => 'The index covers low-salaried workers in Bangkok only.'
+	},
+	{
+		area: 'TH',
+		source: 'ibrd-thailand-1950',
+		where: 'p. 15 (cost of living, Bangkok, April 1938 to March 1939 = 100)',
+		values: {
+			1938: 100,
+			1939: 100,
+			1940: 113,
+			1941: 131,
+			1942: 177,
+			1943: 225,
+			1944: 470,
+			1945: 902,
+			1946: 1070,
+			1947: 1250,
+			1948: 1250
+		},
+		replaces: [1938, 1947],
+		chain: 'end',
+		replaced:
+			'Replaces Clio Infra’s figures, which show prices rising 18% in 1945, where this index rises 92%.',
+		tier: (y) => (y === 1939 || y === 1943 ? 'D' : y < 1946 ? 'C' : 'B'),
+		scope: (y) =>
+			[
+				'The index covers Bangkok only, and may understate wartime prices.',
+				y === 1939
+					? 'This year’s figure is the UN’s, a whole number the same as 1938’s.'
+					: y === 1942
+						? 'This year’s figure is from Ingram, as printed by Huff (2020), p. 344; the UN’s yearbooks agree.'
+						: y === 1943
+							? 'This year’s figure is an estimate from the UN yearbooks’ whole numbers, which allow 218–228; Ingram gives 265.'
+							: undefined
+			]
+				.filter(Boolean)
+				.join(' ')
 	},
 	{
 		// Milan, July 1914 = 100, in lire (the next column, a gold index from 1928, moves the same:
@@ -1297,15 +1384,6 @@ export const CPI_JOINS: Record<string, CpiJoin> = {
 		years: [1937, 1950],
 		ratio: 19_135.9 * 3_000_000 * 100_000,
 		note: 'No index spans the change from the gold yuan to the renminbi in 1949. Prices in 1950 are joined to those of 1937 by the wholesale prices of 22 goods in Shanghai: what cost one yuan in 1937 cost about 19,100 old renminbi in 1950. Other estimates run from 15,000 to 28,000, so a result across 1949 could be out by half.'
-	},
-	// R-017: the League's 16-town index ends in 1931 and Clio Infra's figures run on from 1932 on another
-	// scale, which made prices rise 10.4% in 1932. Clio Infra's own change for 1932 (file 575954) is
-	// −18.5840707965%. The user chose this join, at D, over a break (2026-12-10).
-	CO: {
-		at: 1932,
-		years: [1931, 1932],
-		ratio: 1 - 0.185840707965,
-		note: 'No index spans 1931–32 in Colombia: the League of Nations’ 16-town index ends in 1931, and the figures from 1932 are on another scale. They are joined using Clio Infra’s fall in prices for 1932, 18.6%. The two may not cover the same goods or towns.'
 	},
 	// R-114: only 1979 has no index. The UN's deflator for the whole economy (un-ama) gives 1979, the
 	// IMF's World Economic Outlook 1980. The user chose to join them, at D (2026-12-18).

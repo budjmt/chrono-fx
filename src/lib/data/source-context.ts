@@ -1832,6 +1832,24 @@ export const CONTEXT: Record<
 		context:
 			'Austria’s consumer prices for 1800–1959, as its central bank chained them through the empire’s end, the hyperinflation of 1921–1922 and the changes of currency; joined to the World Bank’s index at 1960.'
 	},
+	'banrep-revista': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'Food prices in 16 Colombian towns, 1932–1936, from the central bank’s review: 15 foods, unweighted. They link the League of Nations’ index, to 1931, with Bogotá’s cost of living from 1937.'
+	},
+	'ibrd-thailand-1950': {
+		group: 'prices',
+		tier: 'C',
+		context:
+			'The Bank of Thailand’s cost of living in Bangkok, 1938–1947, as a World Bank report printed it. The war years may be too low; 1939 and 1943 are rough.'
+	},
+	'th-syb-1945-55': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'The cost of living of low-paid workers in Bangkok, 1948–1952, from Thailand’s official yearbook; the app uses the mean of the months.'
+	},
 	'ine-ultramar-1953': {
 		group: 'prices',
 		tier: 'C',
@@ -1899,7 +1917,7 @@ export const CONTEXT: Record<
 		group: 'prices',
 		tier: 'B',
 		context:
-			'Consumer prices for Greece 1955–1957 (Athens) and South Korea 1952–1959 (Seoul), replacing Clio Infra’s figures for those years, which are out of line with the indices around them; transcribed from the printed table and chained to the neighbouring years (Greece at 1954 and 1958, Korea to the World Bank series at 1960). Also prices in the capitals of Cape Verde, Angola and Mozambique, 1954–1958.'
+			'Consumer prices for Greece 1955–1957 (Athens) and South Korea 1952–1959 (Seoul), replacing Clio Infra’s figures for those years, which are out of line with the indices around them; transcribed from the printed table and chained to the neighbouring years (Greece at 1954 and 1958, Korea to the World Bank series at 1960). Also prices in the capitals of Cape Verde, Angola and Mozambique, 1954–1958, and in Bangkok, 1953–1959.'
 	},
 	'un-syb-1981': {
 		group: 'prices',
