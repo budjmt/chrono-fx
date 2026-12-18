@@ -155,7 +155,7 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | done       | Claude Code | R-112                                        |
 | [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | open       |             | R-109                                        |
 | [R-116](#r-116) | Currency events before 1914                                                      | P2  | handed-off | Claude Code | R-100                                        |
-| [R-117](#r-117) | Events for currencies in use that have none, and events since 2000               | P2  | claimed    | Claude Code | R-100                                        |
+| [R-117](#r-117) | Events for currencies in use that have none, and events since 2000               | P2  | done       | Claude Code | R-100                                        |
 | [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | done       | Claude Code |                                              |
 | [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | handed-off | Claude Code | R-024                                        |
 | [R-120](#r-120) | Currencies still missing: Europe                                                 | P3  | done       | Claude Code | R-024                                        |
@@ -4816,6 +4816,11 @@ dram and Syrian pound among them. Only 54 of the 588 events are from 2000 on, si
 - **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate findings that
   follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence question or a choice between
   two defensible sources goes to the user first.
+
+**Done 2026-12-18 by Claude Code** (commit `R-117: …`): [report](investigations/R-117-modern-events/REPORT.md). 232 events for 103 currencies are in the
+app, in `scripts/data/currency-events-modern.ts`; 141 are from 2000 on. 34 of the 57 have an event, and the report says why each of the others has none.
+Two held events were wrong and are corrected (the koruna 2008, the hryvnia 2000). Still open, if a person can download them: the IMF's reports on exchange
+arrangements for 2000–2011, 2015 and 2019–2024, which would give days for the events dated by year. The report lists the files.
 
 <a id="r-118"></a>
 

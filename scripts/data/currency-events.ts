@@ -5,13 +5,18 @@
  * A first set of well-known events, each quoted from its Wikipedia article (tier B, as the
  * lineage's Wikipedia links are). Research task R-100 added the IMF's par values of 1946–1972 and
  * the suspensions of the gold standard in 1929–1934 (currency-events-official.ts), which correct
- * some of these: there the official date, rate and tier win, and both quotes are checked. The events
+ * some of these: there the official date, rate and tier win, and both quotes are checked. R-117 added
+ * the currencies in use that had none and the years since 2000 (currency-events-modern.ts). The events
  * before 1914 are R-116's, in currency-events-early.ts.
  */
 import type { CurrencyEvent, Source } from '../../src/lib/domain/types.js';
 import { BOOKS, doc, DOCS, wiki, type BookId, type Citation } from './cite.js';
 import { EARLY_EVENTS } from './currency-events-early.js';
-import { OFFICIAL_EVENTS } from './currency-events-official.js';
+import { MODERN_EVENTS } from './currency-events-modern.js';
+import { OFFICIAL_EVENTS as R100_EVENTS } from './currency-events-official.js';
+
+/** R-100's and R-117's, which share a shape. */
+const OFFICIAL_EVENTS = [...R100_EVENTS, ...MODERN_EVENTS];
 
 const event = (e: Omit<CurrencyEvent, 'source' | 'citation' | 'url'>, cite: Citation) => ({
 	event: {
@@ -2643,7 +2648,7 @@ const keyOf = (e: { currency: string; date: string; kind: string }) =>
 const OFFICIAL_SOURCES: Record<string, Source> = {
 	imf: {
 		id: 'event-imf',
-		name: 'International Monetary Fund, Annual Reports, 1947–1980, Annual Reports on Exchange Arrangements and Exchange Restrictions, 1981–1999, and press releases of September 1949',
+		name: 'International Monetary Fund, Annual Reports, 1947–1980, Annual Reports on Exchange Arrangements and Exchange Restrictions, 1981–1999 and 2012–2016, country reports since 2000, and press releases of September 1949',
 		url: 'https://www.imf.org/external/pubs/ft/ar/archive/',
 		ref: {
 			type: 'report',
@@ -2651,7 +2656,7 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			date: '1947',
 			title: 'Annual report',
 			detail:
-				'fiscal years 1947–1980; and Annual Report on Exchange Arrangements and Exchange Restrictions, 1981–1999',
+				'fiscal years 1947–1980; and Annual Report on Exchange Arrangements and Exchange Restrictions, 1981–1999 and 2012–2016; and country reports since 2000',
 			url: 'https://www.imf.org/external/pubs/ft/ar/archive/'
 		}
 	},
@@ -2680,6 +2685,43 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 			url: 'https://www.mof.go.jp/english/pri/publication/policy_1972-1990/Chapter1-3.pdf'
 		}
 	},
+	bundesbank: {
+		id: 'event-bundesbank',
+		name: 'Deutsche Bundesbank, Metadata on the Exchange rate statistics (each country’s exchange-rate arrangement as the IMF classed it)',
+		url: BOOKS['bundesbank-metadata'].url,
+		ref: {
+			type: 'report',
+			author: 'Deutsche Bundesbank',
+			date: '2025',
+			title: 'Metadata on the exchange rate statistics',
+			url: BOOKS['bundesbank-metadata'].url
+		}
+	},
+	releases: {
+		id: 'event-central-banks',
+		name: 'Documents on single changes: central banks’ and governments’ releases, laws and histories, and a few studies (each event names its own)',
+		url: 'https://www.bis.org/cbanks.htm',
+		ref: {
+			type: 'webpage',
+			title:
+				'Documents on single changes: central banks’ and governments’ releases, laws and histories, and a few studies',
+			detail: 'each event names and links its own; the central banks’ sites are listed by the BIS',
+			url: 'https://www.bis.org/cbanks.htm',
+			retrieved: '2026-12-18'
+		}
+	},
+	worldBank: {
+		id: 'event-world-bank',
+		name: 'World Bank, country and project documents (each event names its own)',
+		url: 'https://documents.worldbank.org/',
+		ref: {
+			type: 'webpage',
+			author: 'World Bank',
+			title: 'Documents and reports',
+			url: 'https://documents.worldbank.org/',
+			retrieved: '2026-12-18'
+		}
+	},
 	league: {
 		id: 'event-league',
 		name: 'League of Nations, Statistical Year-Books 1929 and 1934/35',
@@ -2694,14 +2736,25 @@ const OFFICIAL_SOURCES: Record<string, Source> = {
 		}
 	}
 };
-const officialSource = (cite: Citation) =>
-	cite.book === 'mof-policy-1972'
-		? OFFICIAL_SOURCES.mof!
-		: cite.book?.startsWith('imf-')
-			? OFFICIAL_SOURCES.imf!
-			: cite.book?.startsWith('fed-bms')
-				? OFFICIAL_SOURCES['fed-bms']!
-				: OFFICIAL_SOURCES.league!;
+const officialSource = (cite: Citation): string => {
+	if (cite.article) return 'wikipedia';
+	const id = cite.doc ?? cite.book ?? '';
+	if (id.startsWith('wikipedia-')) return 'wikipedia';
+	if (id === 'mof-policy-1972') return OFFICIAL_SOURCES.mof!.id;
+	if (id.startsWith('bundesbank-metadata')) return OFFICIAL_SOURCES.bundesbank!.id;
+	if (id.startsWith('imf-')) return OFFICIAL_SOURCES.imf!.id;
+	if (id.startsWith('fed-bms')) return OFFICIAL_SOURCES['fed-bms']!.id;
+	if (id.startsWith('lon-')) return OFFICIAL_SOURCES.league!.id;
+	if (/^(wb|world-bank)-/.test(id)) return OFFICIAL_SOURCES.worldBank!.id;
+	return OFFICIAL_SOURCES.releases!.id;
+};
+
+/**
+ * Records that overturn the Wikipedia event they replace, whose quote goes too: the Philippines kept
+ * their par value in 1962; the koruna’s ERM II rate of 2008 was 30.1260; Ukraine confirmed a float in
+ * 2000 and devalued nothing.
+ */
+const OVERTURNS = new Set(['IMF62-PHP', 'R117-SKK-2008-05-29', 'R117-UAH-2000-02-22']);
 
 /** The histories behind the events before 1914 (R-116), each a source of its own. */
 const EARLY_SOURCES: Source[] = (
@@ -2730,18 +2783,17 @@ const MERGED = [
 	})),
 	...OFFICIAL_EVENTS.map((o) => {
 		const old = o.replaces ? EVENTS.find(({ event: e }) => keyOf(e) === o.replaces) : undefined;
-		if (o.replaces && !old) throw new Error(`R-100 ${o.record}: no event ${o.replaces} to replace`);
+		if (o.replaces && !old) throw new Error(`${o.record}: no event ${o.replaces} to replace`);
 		const cite = o.cites[0]!;
-		// The PHP 1962 Wikipedia event called it a devaluation; the IMF shows the par value kept.
-		const keep = old && o.record !== 'IMF62-PHP' ? [old.cite] : [];
+		const keep = old && !OVERTURNS.has(o.record) ? [old.cite] : [];
 		const event = {
 			...(keep.length ? old?.event : {}),
 			...o.event,
-			source: officialSource(cite).id,
+			source: officialSource(cite),
 			citation: cite.citation,
 			url: cite.url
 		} as CurrencyEvent;
-		if (!event.kind || !event.text) throw new Error(`R-100 ${o.record}: no kind or text`);
+		if (!event.kind || !event.text) throw new Error(`${o.record}: no kind or text`);
 		return { event, cites: [...o.cites, ...keep] };
 	}),
 	...EARLY_EVENTS.map(({ event, cites }) => {

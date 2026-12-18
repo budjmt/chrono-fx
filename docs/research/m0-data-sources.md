@@ -2395,6 +2395,11 @@ changed. Nothing is linked where no stated rate joins two currencies of one name
   parities from 1797 on. Mostly from Conant (1915), with Willis (1901), Muhleman (1895), Subercaseaux (1922) and Kemmerer (1916), all public
   domain in the US. A metal dropped or added with no new parity is the kind `standard`, by the user's decision
   ([report](investigations/R-116-early-events/REPORT.md)).
+- **Currencies in use, and events since 2000 (2026-12-18, R-117):** 232 events for 103 currencies (181 at A, 51 at B), in `currency-events-modern.ts`.
+  From the IMF's exchange-arrangements reports (1981–1999, and the overviews of 2012–2014, 2016 and 2017) and country reports, central banks' own
+  releases and laws, and, at B, the Bundesbank's metadata on its exchange-rate statistics, World Bank and CEPAL reports, and Wikipedia last. 25
+  replace an event held before. Two of those were wrong: the koruna's ERM II rate of 2008 is 30.1260, and Ukraine confirmed a float in February
+  2000 rather than devaluing. The IMF's changes of label are not events ([report](investigations/R-117-modern-events/REPORT.md)).
 
 ### Prices: indices that stopped, eastern Europe, the WEO and China (2026-12-17, R-009, R-020, R-022, R-078)
 

@@ -44,6 +44,299 @@ export interface Citation {
  * kept as its text without markup (`pageText`), for short quotes of pages under copyright.
  */
 export const DOCS: Record<string, { citation: string; url: string; text: string; html?: true }> = {
+	// R-117 regional DOCS: documents on single changes of rate. Quoted only.
+	'bank-of-botswana-chronology': {
+		citation: 'Bank of Botswana, Exchange Rate Chronology',
+		url: 'https://bankofbotswana.bw/content/exchange-rate-chronology',
+		text: 'https://bankofbotswana.bw/content/exchange-rate-chronology',
+		html: true
+	},
+	'banque-de-france-africa': {
+		citation: 'Banque de France, Africa–France partnership',
+		url: 'https://www.banque-france.fr/en/banque-de-france/strong-transparent-governance/international-ecosystem/africa-France-partnership',
+		text: 'https://www.banque-france.fr/en/banque-de-france/strong-transparent-governance/international-ecosystem/africa-France-partnership',
+		html: true
+	},
+	'bcb-politica-cambial-1999': {
+		citation:
+			'Banco Central do Brasil, Análise do Mercado de Câmbio, first quarter 1999, Política cambial',
+		url: 'https://www.bcb.gov.br/rex/MerCambio/Port/cambio991/1999-1Pol%C3%ADticaCambial.asp?frame=1',
+		text: 'https://www.bcb.gov.br/rex/MerCambio/Port/cambio991/1999-1Pol%C3%ADticaCambial.asp?frame=1',
+		html: true
+	},
+	'bceao-cfa-history': {
+		citation: 'Central Bank of West African States (BCEAO), History of the CFA franc',
+		url: 'https://www.bceao.int/en/content/history-cfa-franc',
+		text: 'https://www.bceao.int/en/content/history-cfa-franc',
+		html: true
+	},
+	'bcra-bandas': {
+		citation: 'Banco Central de la República Argentina, Régimen de bandas cambiarias',
+		url: 'https://www.bcra.gob.ar/regimen-de-bandas-cambiarias/',
+		text: 'https://www.bcra.gob.ar/regimen-de-bandas-cambiarias/',
+		html: true
+	},
+	'boi-2005-06-09': {
+		citation: 'Bank of Israel, Press Release, 9 June 2005',
+		url: 'https://boi.org.il/en/communication-and-publications/press-releases/press-release-the-prime-minister-the-minister-of-finance-and-the-governor-of-the-bank-of-israel-the-exchange-rate-band-vis-a-vis-the-currency-basket-is-abolished-with-immediate-effect/',
+		text: 'https://boi.org.il/en/communication-and-publications/press-releases/press-release-the-prime-minister-the-minister-of-finance-and-the-governor-of-the-bank-of-israel-the-exchange-rate-band-vis-a-vis-the-currency-basket-is-abolished-with-immediate-effect/',
+		html: true
+	},
+	'carnegie-sudan-2018': {
+		citation:
+			'Brendan Meighan, “What Sudan Can Learn From Egypt on Exchange Rate Policy”, Sada, Carnegie Endowment, 13 February 2018',
+		url: 'https://carnegieendowment.org/sada/75529',
+		text: 'https://carnegieendowment.org/sada/75529',
+		html: true
+	},
+	'cbi-2023-02-07': {
+		citation: 'Central Bank of Iraq, press release, 7 February 2023 (in Arabic)',
+		url: 'https://cbi.iq/news/print_news/2229',
+		text: 'https://cbi.iq/news/print_news/2229',
+		html: true
+	},
+	'cbk-exchange-rate-policy': {
+		citation: 'Central Bank of Kuwait, Exchange Rate Policy',
+		url: 'https://www.cbk.gov.kw/en/monetary-policy/exchange-rate-policy',
+		text: 'https://www.cbk.gov.kw/en/monetary-policy/exchange-rate-policy',
+		html: true
+	},
+	'cbl-exchange-rate-history': {
+		citation: 'Central Bank of Libya, exchange rate history',
+		url: 'https://cbl.gov.ly/en/?p=8833',
+		text: 'https://cbl.gov.ly/en/?p=8833',
+		html: true
+	},
+	'cbr-fx-policy-history': {
+		citation: 'Bank of Russia, The History of the Bank of Russia FX policy',
+		url: 'https://www.cbr.ru/eng/dkp/about_inflation/history/',
+		text: 'https://www.cbr.ru/eng/dkp/about_inflation/history/',
+		html: true
+	},
+	'cbu-2017-09-04': {
+		citation:
+			'Central Bank of the Republic of Uzbekistan, press release, 4 September 2017 (in Russian)',
+		url: 'https://cbu.uz/ru/press_center/news/38073/',
+		text: 'https://cbu.uz/ru/press_center/news/38073/',
+		html: true
+	},
+	'cnb-2017-04-06': {
+		citation: 'Czech National Bank, Press Release, 6 April 2017',
+		url: 'https://www.cnb.cz/en/cnb-news/press-releases/5d36fae9-3a7c-11e8-a804-5254004e4603/',
+		text: 'https://www.cnb.cz/en/cnb-news/press-releases/5d36fae9-3a7c-11e8-a804-5254004e4603/',
+		html: true
+	},
+	'cnb-faq-commitment': {
+		citation: 'Czech National Bank, What was the exchange rate commitment?',
+		url: 'https://www.cnb.cz/en/faq/What-was-the-exchange-rate-commitment',
+		text: 'https://www.cnb.cz/en/faq/What-was-the-exchange-rate-commitment',
+		html: true
+	},
+	'convenio-cambiario-2-2003': {
+		citation: 'Venezuela, Convenio Cambiario N° 2, Gaceta Oficial 37.625, 5 February 2003',
+		url: 'https://venezuela.justia.com/federales/convenios-cambiarios/convenio-cambiario-n-2/gdoc/',
+		text: 'https://venezuela.justia.com/federales/convenios-cambiarios/convenio-cambiario-n-2/gdoc/',
+		html: true
+	},
+	'decreto-260-2002': {
+		citation: 'Argentina, Decreto 260/2002, 8 February 2002',
+		url: 'https://www.argentina.gob.ar/normativa/nacional/norma-72193/texto',
+		text: 'https://www.argentina.gob.ar/normativa/nacional/norma-72193/texto',
+		html: true
+	},
+	'decreto-71-2002': {
+		citation: 'Argentina, Decreto 71/2002, 9 January 2002',
+		url: 'https://www.argentina.gob.ar/normativa/nacional/norma-71543/texto',
+		text: 'https://www.argentina.gob.ar/normativa/nacional/norma-71543/texto',
+		html: true
+	},
+	'ecb-2020-07-10-bulgaria': {
+		citation: 'European Central Bank, Communiqué on Bulgaria, 10 July 2020',
+		url: 'https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr200710~4aa5e3565a.en.html',
+		text: 'https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr200710~4aa5e3565a.en.html',
+		html: true
+	},
+	'ecb-2020-07-10-croatia': {
+		citation: 'European Central Bank, Communiqué on Croatia, 10 July 2020',
+		url: 'https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr200710_1~88c0f764e7.en.html',
+		text: 'https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr200710_1~88c0f764e7.en.html',
+		html: true
+	},
+	'ecb-pr000117': {
+		citation:
+			'European Central Bank, Euro central rates and intervention rates in ERM II, 17 January 2000',
+		url: 'https://www.ecb.europa.eu/press/pr/date/2000/html/pr000117.en.html',
+		text: 'https://www.ecb.europa.eu/press/pr/date/2000/html/pr000117.en.html',
+		html: true
+	},
+	'ecb-pr040628': {
+		citation:
+			'European Central Bank, Euro central rates and compulsory intervention rates in ERM II, 28 June 2004',
+		url: 'https://www.ecb.europa.eu/press/pr/date/2004/html/pr040628.en.html',
+		text: 'https://www.ecb.europa.eu/press/pr/date/2004/html/pr040628.en.html',
+		html: true
+	},
+	'ecb-pr050502': {
+		citation:
+			'European Central Bank, Euro central rates and compulsory intervention rates in ERM II, 2 May 2005',
+		url: 'https://www.ecb.europa.eu/press/pr/date/2005/html/pr050502.en.html',
+		text: 'https://www.ecb.europa.eu/press/pr/date/2005/html/pr050502.en.html',
+		html: true
+	},
+	'ecb-pr070319': {
+		citation:
+			'European Central Bank, Euro central rates and compulsory intervention rates in ERM II, 19 March 2007',
+		url: 'https://www.ecb.europa.eu/press/pr/date/2007/html/pr070319.en.html',
+		text: 'https://www.ecb.europa.eu/press/pr/date/2007/html/pr070319.en.html',
+		html: true
+	},
+	'ecb-pr080529': {
+		citation:
+			'European Central Bank, Euro central rates and compulsory intervention rates in ERM II, 29 May 2008',
+		url: 'https://www.ecb.europa.eu/press/pr/date/2008/html/pr080529_1.en.html',
+		text: 'https://www.ecb.europa.eu/press/pr/date/2008/html/pr080529_1.en.html',
+		html: true
+	},
+	'ecb-pr981231-3': {
+		citation:
+			'European Central Bank, Euro central rates and intervention rates in ERM II, 31 December 1998',
+		url: 'https://www.ecb.europa.eu/press/pr/date/1998/html/pr981231_3.en.html',
+		text: 'https://www.ecb.europa.eu/press/pr/date/1998/html/pr981231_3.en.html',
+		html: true
+	},
+	'elcano-balza-2010': {
+		citation:
+			'Ronald Balza Guanipa, "Hugo Chávez’s Third Devaluation", Elcano Royal Institute, 8 March 2010',
+		url: 'https://realinstitutoelcano.org/en/analyses/hugo-chavezs-third-devaluation-ari',
+		text: 'https://realinstitutoelcano.org/en/analyses/hugo-chavezs-third-devaluation-ari',
+		html: true
+	},
+	'frb-h10-venezuela': {
+		citation:
+			'Board of Governors of the Federal Reserve System, H.10 Foreign Exchange Rates, historical rates for the Venezuelan bolívar',
+		url: 'https://www.federalreserve.gov/releases/h10/hist/dat00_ve.htm',
+		text: 'https://www.federalreserve.gov/releases/h10/hist/dat00_ve.htm',
+		html: true
+	},
+	'gonzalez-corzo-2006': {
+		citation: 'Mario A. González-Corzo, Delaware Review of Latin American Studies 7(2), 2006',
+		url: 'https://www1.udel.edu/LAS/Vol7-2GonzalezCorzo.html',
+		text: 'https://www1.udel.edu/LAS/Vol7-2GonzalezCorzo.html',
+		html: true
+	},
+	'mnb-exchange-rate-regime': {
+		citation: 'Magyar Nemzeti Bank, Exchange rate regime',
+		url: 'https://www.mnb.hu/en/monetary-policy/monetary-policy-framework/exchange-rate-regime',
+		text: 'https://www.mnb.hu/en/monetary-policy/monetary-policy-framework/exchange-rate-regime',
+		html: true
+	},
+	'mnb-forint-devaluations': {
+		citation: 'Magyar Nemzeti Bank, Official devaluations of the forint, 1990-2003',
+		url: 'https://www.mnb.hu/en/statistics/statistical-data-and-information/statistical-time-series/exchange-rates/official-devaluations-of-the-forint-1990-2003',
+		text: 'https://www.mnb.hu/en/statistics/statistical-data-and-information/statistical-time-series/exchange-rates/official-devaluations-of-the-forint-1990-2003',
+		html: true
+	},
+	'monetary-frameworks-eritrea': {
+		citation: 'Monetary Frameworks project (D. Cobham), Eritrea',
+		url: 'https://monetaryframeworks.org/eritrea/',
+		text: 'https://monetaryframeworks.org/eritrea/',
+		html: true
+	},
+	'monetaryframeworks-turkmenistan': {
+		citation: 'Monetary Frameworks, Turkmenistan',
+		url: 'https://monetaryframeworks.org/countries/turkmenistan',
+		text: 'https://monetaryframeworks.org/countries/turkmenistan',
+		html: true
+	},
+	'nbrm-bis-2015': {
+		citation:
+			'National Bank of the Republic of Macedonia, speech on reserve management, 19 October 2015 (BIS)',
+		url: 'https://www.bis.org/speeches/20151019-macedonia-s-central-bank-reserve-management-strategy',
+		text: 'https://www.bis.org/speeches/20151019-macedonia-s-central-bank-reserve-management-strategy',
+		html: true
+	},
+	'nbs-historical-rates': {
+		citation: 'Národná banka Slovenska, Historical exchange rates',
+		url: 'https://nbs.sk/en/news/historical-exchange-rates/',
+		text: 'https://nbs.sk/en/news/historical-exchange-rates/',
+		html: true
+	},
+	'nbs-history-1993-1999': {
+		citation: 'Národná banka Slovenska, History of NBS monetary policy, 1993–1999',
+		url: 'https://nbs.sk/en/monetary-policy/history-of-nbs-monetary-policy/1993-1999-independent-mp-of-the-nbs/',
+		text: 'https://nbs.sk/en/monetary-policy/history-of-nbs-monetary-policy/1993-1999-independent-mp-of-the-nbs/',
+		html: true
+	},
+	'nbu-2022-07-21': {
+		citation: 'National Bank of Ukraine, Press Release, 21 July 2022',
+		url: 'https://bank.gov.ua/en/news/all/nbu-zafiksuvav-ofitsiyniy-kurs-grivni-do-dolara-ssha-na-novomu-rivni-ta-vjiv-nizku-dodatkovih-zahodiv-dlya-zbalansuvannya-valyutnogo-rinku-ta-pidtrimannya-stiykosti-ekonomiki-v-umovah-viyni',
+		text: 'https://bank.gov.ua/en/news/all/nbu-zafiksuvav-ofitsiyniy-kurs-grivni-do-dolara-ssha-na-novomu-rivni-ta-vjiv-nizku-dodatkovih-zahodiv-dlya-zbalansuvannya-valyutnogo-rinku-ta-pidtrimannya-stiykosti-ekonomiki-v-umovah-viyni',
+		html: true
+	},
+	'nbu-2023-10-02': {
+		citation: 'National Bank of Ukraine, Press Release, 2 October 2023',
+		url: 'https://bank.gov.ua/en/news/all/nbu-vprovadjuye-kerovanu-gnuchkist-obminnogo-kursu-scho-posilit-stiykist-valyutnogo-rinku-ta-ekonomiki',
+		text: 'https://bank.gov.ua/en/news/all/nbu-vprovadjuye-kerovanu-gnuchkist-obminnogo-kursu-scho-posilit-stiykist-valyutnogo-rinku-ta-ekonomiki',
+		html: true
+	},
+	'rbf-press-2009-16': {
+		citation: 'Reserve Bank of Fiji, Press Release No. 16, 15 April 2009',
+		url: 'https://www.rbf.gov.fj/press-release-no-16-reserve-bank-announces-the-following-monetary-policy-changes/',
+		text: 'https://www.rbf.gov.fj/press-release-no-16-reserve-bank-announces-the-following-monetary-policy-changes/',
+		html: true
+	},
+	'safe-2010-07-30': {
+		citation: 'State Administration of Foreign Exchange, 30 July 2010',
+		url: 'https://www.safe.gov.cn/en/2010/0730/943.html',
+		text: 'https://www.safe.gov.cn/en/2010/0730/943.html',
+		html: true
+	},
+	'sanaa-center-4740': {
+		citation: "Sana'a Center for Strategic Studies, 2017",
+		url: 'https://sanaacenter.org/publications/analysis/4740',
+		text: 'https://sanaacenter.org/publications/analysis/4740',
+		html: true
+	},
+	'tilleke-2022': {
+		citation: 'Tilleke & Gibbins, Myanmar Increases Official Exchange Rates, 2022',
+		url: 'https://www.tilleke.com/insights/myanmar-increases-official-exchange-rates-and-clarifies-currency-conversion-rules-for-exporters/',
+		text: 'https://www.tilleke.com/insights/myanmar-increases-official-exchange-rates-and-clarifies-currency-conversion-rules-for-exporters/',
+		html: true
+	},
+	'wb-iran-monitor-2018': {
+		citation: 'World Bank, Iran Economic Monitor, Fall 2018',
+		url: 'https://documents.worldbank.org/curated/en/676781543436287317/text/Iran-Economic-Monitor-Weathering-Economic-Challenges.txt',
+		text: 'https://documents.worldbank.org/curated/en/676781543436287317/text/Iran-Economic-Monitor-Weathering-Economic-Challenges.txt'
+	},
+	'wb-myanmar-2023': {
+		citation: 'World Bank, Myanmar Economic Monitor, January 2023',
+		url: 'https://documents.worldbank.org/curated/en/099134001292342538/text/P1791060704c4d0720a7ac0c3c23f1b5b90.txt',
+		text: 'https://documents.worldbank.org/curated/en/099134001292342538/text/P1791060704c4d0720a7ac0c3c23f1b5b90.txt'
+	},
+	'wb-sri-lanka-2022': {
+		citation: 'World Bank, Sri Lanka Development Update, October 2022',
+		url: 'https://documents.worldbank.org/curated/en/099052823154036369/text/P179559078517c0bd0bcc20748bed66c540.txt',
+		text: 'https://documents.worldbank.org/curated/en/099052823154036369/text/P179559078517c0bd0bcc20748bed66c540.txt'
+	},
+	'wikipedia-mop': {
+		citation: 'Wikipedia, "Macanese pataca"',
+		url: 'https://en.wikipedia.org/wiki/Macanese_pataca',
+		text: 'https://en.wikipedia.org/wiki/Macanese_pataca',
+		html: true
+	},
+	'wikipedia-zwd': {
+		citation: 'Wikipedia, “Zimbabwean dollar (1980–2009)”',
+		url: 'https://en.wikipedia.org/wiki/Zimbabwean_dollar_(1980%E2%80%932009)',
+		text: 'https://en.wikipedia.org/wiki/Zimbabwean_dollar_(1980%E2%80%932009)',
+		html: true
+	},
+	'world-bank-zimbabwe-2021': {
+		citation:
+			'World Bank, Zimbabwe Economic Update: Overcoming Economic Challenges, Natural Disasters, and the Pandemic, 2021',
+		url: 'https://documents.worldbank.org/curated/en/563161623257944434/text/Overcoming-Economic-Challenges-Natural-Disasters-and-the-Pandemic-Social-and-Economic-Impacts.txt',
+		text: 'https://documents.worldbank.org/curated/en/563161623257944434/text/Overcoming-Economic-Challenges-Natural-Disasters-and-the-Pandemic-Social-and-Economic-Impacts.txt'
+	},
+	// End of R-117 DOCS.
 	// R-115: inflation in Poland, Ethiopia and Zaire. Quoted only.
 	'gus-cpi': {
 		citation: 'Statistics Poland, Roczne wskaźniki cen towarów i usług konsumpcyjnych od 1950 r.',
@@ -3183,6 +3476,442 @@ export const BOOKS = {
 		url: 'https://www.elibrary.imf.org/display/book/9781451942804/9781451942804.xml',
 		file: '.cache/sources/areaer1999.pdf',
 		offset: 13
+	},
+	// R-117 regional BOOKS: documents on single changes of rate. Quoted only.
+	'banrep-banda-cambiaria': {
+		citation: 'Banco de la República (Colombia), Banda cambiaria',
+		url: 'https://www.banrep.gov.co/es/print/pdf/node/53726',
+		file: '.cache/books/banrep-banda-cambiaria.pdf',
+		offset: 0
+	},
+	'bcb-np42-2011': {
+		citation: 'Banco Central de Bolivia, Nota de prensa NP 42/2011, 1 November 2011',
+		url: 'https://www.bcb.gob.bo/webdocs/10_notas_prensa/np42-%20Tipo%20de%20Cambio-1-nov-11_1.pdf',
+		file: '.cache/books/bcb-np42-2011.pdf',
+		offset: 0
+	},
+	'bcb-tco-2026': {
+		citation: 'Banco Central de Bolivia, press conference presentation, 30 July 2026',
+		url: 'https://www.bcb.gob.bo/webdocs/conf-prensa/archivos/PP%20CONFERENCIA%2030%20JULIO.pdf',
+		file: '.cache/books/bcb-tco-2026.pdf',
+		offset: 0
+	},
+	'cbar-annual-2015': {
+		citation: 'Central Bank of the Republic of Azerbaijan, Annual Report 2015',
+		url: 'https://uploads.cbar.az/assets/23ed9ba2935758150b5ac03f2.pdf',
+		file: '.cache/books/cbar-annual-2015.pdf',
+		offset: 0
+	},
+	'cbi-declaration-2001': {
+		citation:
+			'Central Bank of Iceland, Declaration on inflation target and a change in the exchange rate policy, 27 March 2001',
+		url: 'https://cb.is/library/monetary-policy/monetary-policy-committee/Declaration%20inflation.pdf',
+		file: '.cache/books/cbi-declaration-2001.pdf',
+		offset: 0
+	},
+	'cbn-communique-98': {
+		citation:
+			'Central Bank of Nigeria, Communiqué No. 98 of the Monetary Policy Committee, November 2014',
+		url: 'https://www.cbn.gov.ng/Out/2014/CCD/Communique%2098%20of%20November%202014%20Final.pdf',
+		file: '.cache/books/cbn-communique-98.pdf',
+		offset: 0
+	},
+	'cbrt-ar-2001': {
+		citation: 'Central Bank of the Republic of Turkey, Annual Report 2001',
+		url: 'https://tcmb.gov.tr/wps/wcm/connect/4e54e67b-88e4-4d2a-b23d-7530762577c2/2001AR.pdf?MOD=AJPERES',
+		file: '.cache/books/cbrt-ar-2001.pdf',
+		offset: 16
+	},
+	'cbvs-jaarrekening-2018': {
+		citation: 'Centrale Bank van Suriname, Jaarrekening 2018 (events after the balance sheet date)',
+		url: 'https://gov.sr/wp-content/uploads/2022/11/Centrale-Bank-van-Suriname-CBvS-Jaarrekening-2018.pdf',
+		file: '.cache/books/cbvs-jaarrekening-2018.pdf',
+		offset: 16
+	},
+	'cbvs-jaarverslag-2015': {
+		citation: 'Centrale Bank van Suriname, Jaarverslag 2015',
+		url: 'https://gov.sr/wp-content/uploads/2022/11/Centrale-Bank-van-Suriname-CBvS-Jaarrekening-2015.pdf',
+		file: '.cache/books/cbvs-jaarverslag-2015.pdf',
+		offset: 14
+	},
+	'cepal-bp-2024-cub': {
+		citation: 'CEPAL, Balance Preliminar de las Economías de América Latina y el Caribe 2024, Cuba',
+		url: 'https://repositorio.cepal.org/server/api/core/bitstreams/cfe74133-4b1f-4878-964e-e7e2630ec59c/content',
+		file: '.cache/books/cepal-bp-2024-cub.pdf',
+		offset: 0
+	},
+	'cepal-ee-2007-cri': {
+		citation: 'CEPAL, Estudio Económico de América Latina y el Caribe 2006-2007, Costa Rica',
+		url: 'https://repositorio.cepal.org/server/api/core/bitstreams/2d7eabbb-1fa1-4ced-919a-af64f5786283/content',
+		file: '.cache/books/cepal-ee-2007-cri.pdf',
+		offset: 0
+	},
+	'ec-convergence-2000': {
+		citation: 'European Commission, Convergence Report 2000',
+		url: 'https://ec.europa.eu/economy_finance/publications/pages/publication7499_en.pdf',
+		file: '.cache/books/ec-convergence-2000.pdf',
+		offset: 1
+	},
+	'ecb-mb-2005-05': {
+		citation: 'European Central Bank, Monthly Bulletin, May 2005, Box 8',
+		url: 'https://www.ecb.europa.eu/pub/pdf/other/mb200505_focus08.en.pdf',
+		file: '.cache/books/ecb-mb-2005-05.pdf',
+		offset: 0
+	},
+	'eclac-prelim-2015-cri': {
+		citation:
+			'ECLAC, Preliminary Overview of the Economies of Latin America and the Caribbean 2015, Costa Rica',
+		url: 'https://repositorio.cepal.org/server/api/core/bitstreams/2e512b67-19c6-46f5-b39a-dd82b641dc38/content',
+		file: '.cache/books/eclac-prelim-2015-cri.pdf',
+		offset: 0
+	},
+	'imf-angola-2018': {
+		citation: 'International Monetary Fund, Angola, 2018, Country Report No. 18/156',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2018/cr18156.pdf',
+		file: '.cache/books/imf-angola-2018.pdf',
+		offset: 4
+	},
+	'imf-areaer-2016': {
+		citation:
+			'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 2016 (overview)',
+		url: 'https://www.imf.org/-/media/files/publications/areaer/areaer_2016_overview.pdf',
+		file: '.cache/books/imf-areaer-2016.pdf',
+		offset: 11
+	},
+	'imf-areaer-2017': {
+		citation:
+			'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 2017 (overview)',
+		url: 'https://www.imf.org/-/media/files/publications/areaer/areaer-2017-overview.pdf',
+		file: '.cache/books/imf-areaer-2017.pdf',
+		offset: 9
+	},
+	'imf-burundi-2002': {
+		citation: 'International Monetary Fund, Burundi, 2002, Country Report No. 02/242',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2002/cr02242.pdf',
+		file: '.cache/books/imf-burundi-2002.pdf',
+		offset: 1
+	},
+	'imf-burundi-2023': {
+		citation: 'International Monetary Fund, Burundi, 2023, Country Report No. 23/270',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2023/english/1bdiea2023001.pdf',
+		file: '.cache/books/imf-burundi-2023.pdf',
+		offset: 6
+	},
+	'imf-congo-dr-2001': {
+		citation:
+			'International Monetary Fund, Democratic Republic of the Congo, 2001, Country Report No. 01/123',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2001/cr01123.pdf',
+		file: '.cache/books/imf-congo-dr-2001.pdf',
+		offset: 1
+	},
+	'imf-cr-00-29': {
+		citation:
+			'IMF, Republic of Kazakhstan: Selected Issues and Statistical Appendix, Staff Country Report No. 00/29, March 2000',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2000/cr0029.pdf',
+		file: '.cache/books/imf-cr-00-29.pdf',
+		offset: 0
+	},
+	'imf-cr-01-7': {
+		citation:
+			'International Monetary Fund, Federal Republic of Yugoslavia, Country Report No. 01/7 (January 2001)',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2001/cr0107.pdf',
+		file: '.cache/books/imf-cr-01-7.pdf',
+		offset: 0
+	},
+	'imf-cr-02-211': {
+		citation: 'IMF, Islamic Republic of Iran, Country Report No. 02/211, 2002',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2002/cr02211.pdf',
+		file: '.cache/books/imf-cr-02-211.pdf',
+		offset: 0
+	},
+	'imf-cr-03-205': {
+		citation: 'IMF, Bangladesh, Country Report No. 03/205, 2003',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2003/cr03205.pdf',
+		file: '.cache/books/imf-cr-03-205.pdf',
+		offset: 0
+	},
+	'imf-cr-04-202': {
+		citation:
+			'International Monetary Fund, Serbia and Montenegro, Country Report No. 04/202 (July 2004)',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2004/cr04202.pdf',
+		file: '.cache/books/imf-cr-04-202.pdf',
+		offset: 2
+	},
+	'imf-cr-05-15': {
+		citation: 'International Monetary Fund, Ukraine, Country Report No. 05/15 (January 2005)',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2005/cr0515.pdf',
+		file: '.cache/books/imf-cr-05-15.pdf',
+		offset: 1
+	},
+	'imf-cr-05-213': {
+		citation: 'International Monetary Fund, Hungary, Country Report No. 05/213 (June 2005)',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2005/cr05213.pdf',
+		file: '.cache/books/imf-cr-05-213.pdf',
+		offset: 2
+	},
+	'imf-cr-09-140': {
+		citation: 'IMF, Republic of Armenia, Country Report No. 09/140, 2009',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2009/cr09140.pdf',
+		file: '.cache/books/imf-cr-09-140.pdf',
+		offset: 0
+	},
+	'imf-cr-09-260': {
+		citation:
+			'International Monetary Fund, Republic of Belarus, Country Report No. 09/260 (August 2009)',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2009/cr09260.pdf',
+		file: '.cache/books/imf-cr-09-260.pdf',
+		offset: 2
+	},
+	'imf-cr-09-300': {
+		citation:
+			'International Monetary Fund, Republic of Kazakhstan, Country Report No. 09/300 (2009)',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2009/cr09300.pdf',
+		file: '.cache/books/imf-cr-09-300.pdf',
+		offset: 0
+	},
+	'imf-cr-15-136': {
+		citation:
+			'International Monetary Fund, Republic of Belarus, Country Report No. 15/136 (May 2015)',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2015/cr15136.pdf',
+		file: '.cache/books/imf-cr-15-136.pdf',
+		offset: 5
+	},
+	'imf-cr-15-69': {
+		citation: 'International Monetary Fund, Ukraine, Country Report No. 15/69 (March 2015)',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2015/cr1569.pdf',
+		file: '.cache/books/imf-cr-15-69.pdf',
+		offset: 1
+	},
+	'imf-egypt-2005': {
+		citation:
+			'International Monetary Fund, Arab Republic of Egypt: 2005 Article IV Consultation, Country Report No. 05/177',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2005/cr05177.pdf',
+		file: '.cache/books/imf-egypt-2005.pdf',
+		offset: 2
+	},
+	'imf-egypt-2017': {
+		citation: 'International Monetary Fund, Arab Republic of Egypt, 2017, Country Report No. 17/17',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2017/cr1717.pdf',
+		file: '.cache/books/imf-egypt-2017.pdf',
+		offset: 6
+	},
+	'imf-egypt-2023': {
+		citation: 'International Monetary Fund, Arab Republic of Egypt, 2023, Country Report No. 23/2',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2023/english/1egyea2023001.pdf',
+		file: '.cache/books/imf-egypt-2023.pdf',
+		offset: 3
+	},
+	'imf-egypt-2024': {
+		citation: 'International Monetary Fund, Arab Republic of Egypt, 2024, Country Report No. 24/98',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2024/english/1egyea2024001.pdf',
+		file: '.cache/books/imf-egypt-2024.pdf',
+		offset: 4
+	},
+	'imf-eritrea-2003': {
+		citation:
+			'International Monetary Fund, Eritrea: Selected Issues and Statistical Appendix, 2003, Country Report No. 03/166',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2003/cr03166.pdf',
+		file: '.cache/books/imf-eritrea-2003.pdf',
+		offset: 1
+	},
+	'imf-ethiopia-2010': {
+		citation:
+			'International Monetary Fund, The Federal Democratic Republic of Ethiopia, 2010, Country Report No. 10/339',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2010/cr10339.pdf',
+		file: '.cache/books/imf-ethiopia-2010.pdf',
+		offset: 1
+	},
+	'imf-ethiopia-2018': {
+		citation:
+			'International Monetary Fund, The Federal Democratic Republic of Ethiopia, 2018, Country Report No. 18/18',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2018/cr1818.pdf',
+		file: '.cache/books/imf-ethiopia-2018.pdf',
+		offset: 0
+	},
+	'imf-gambia-2015': {
+		citation:
+			'International Monetary Fund, The Gambia: 2015 Article IV Consultation, Country Report No. 15/272',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2015/cr15272.pdf',
+		file: '.cache/books/imf-gambia-2015.pdf',
+		offset: 4
+	},
+	'imf-guinea-2006': {
+		citation:
+			'International Monetary Fund, Guinea: 2005 Article IV Consultation, Country Report No. 06/37',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2006/cr0637.pdf',
+		file: '.cache/books/imf-guinea-2006.pdf',
+		offset: 0
+	},
+	'imf-malawi-2023': {
+		citation: 'International Monetary Fund, Malawi, 2023, Country Report No. 23/375',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2023/english/1mwiea2023002.pdf',
+		file: '.cache/books/imf-malawi-2023.pdf',
+		offset: 0
+	},
+	'imf-mdv-2001': {
+		citation: 'IMF, Maldives: Staff Report for the 2001 Article IV Consultation',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2019/1mdvea2019004.pdf',
+		file: '.cache/books/imf-mdv-2001.pdf',
+		offset: 0
+	},
+	'imf-nigeria-2016': {
+		citation:
+			'International Monetary Fund, Nigeria: 2016 Article IV Consultation, Country Report No. 16/101',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2016/cr16101.pdf',
+		file: '.cache/books/imf-nigeria-2016.pdf',
+		offset: 5
+	},
+	'imf-nigeria-2021': {
+		citation:
+			'International Monetary Fund, Nigeria: 2020 Article IV Consultation, Country Report No. 21/33',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2021/english/1ngaea2021001.pdf',
+		file: '.cache/books/imf-nigeria-2021.pdf',
+		offset: 4
+	},
+	'imf-op-256': {
+		citation:
+			'International Monetary Fund, Moving to Greater Exchange Rate Flexibility (Occasional Paper 256, 2007), Table 8',
+		url: 'https://www.imf.org/external/pubs/ft/op/256/op256.pdf',
+		file: '.cache/books/imf-op-256.pdf',
+		offset: 9
+	},
+	'imf-sao-tome-2010': {
+		citation: 'International Monetary Fund, São Tomé and Príncipe, 2010, Country Report No. 10/100',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2010/cr10100.pdf',
+		file: '.cache/books/imf-sao-tome-2010.pdf',
+		offset: 1
+	},
+	'imf-seychelles-2008': {
+		citation:
+			'International Monetary Fund, Seychelles: 2008 Article IV Consultation, Country Report No. 08/365',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2008/cr08365.pdf',
+		file: '.cache/books/imf-seychelles-2008.pdf',
+		offset: 0
+	},
+	'imf-south-sudan-2017': {
+		citation: 'International Monetary Fund, South Sudan, 2017, Country Report No. 17/73',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2017/cr1773.pdf',
+		file: '.cache/books/imf-south-sudan-2017.pdf',
+		offset: 0
+	},
+	'imf-sudan-2012': {
+		citation:
+			'International Monetary Fund, Sudan: 2012 Article IV Consultation, Country Report No. 12/298',
+		url: 'https://www.imf.org/external/pubs/ft/scr/2012/cr12298.pdf',
+		file: '.cache/books/imf-sudan-2012.pdf',
+		offset: 1
+	},
+	'imf-sudan-2020': {
+		citation: 'International Monetary Fund, Sudan, 2020, Country Report No. 20/72',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2020/english/1sdnea2020001.pdf',
+		file: '.cache/books/imf-sudan-2020.pdf',
+		offset: 4
+	},
+	'imf-wp-05-128': {
+		citation:
+			'International Monetary Fund, Too Much of a Good Thing? Credit Booms in Transition Economies (Working Paper WP/05/128, 2005)',
+		url: 'https://www.imf.org/external/pubs/ft/wp/2005/wp05128.pdf',
+		file: '.cache/books/imf-wp-05-128.pdf',
+		offset: 1
+	},
+	'imf-zimbabwe-2025': {
+		citation: 'International Monetary Fund, Zimbabwe, 2025, Country Report No. 25/282',
+		url: 'https://www.imf.org/-/media/files/publications/cr/2025/english/1zweea2025001-source-pdf.pdf',
+		file: '.cache/books/imf-zimbabwe-2025.pdf',
+		offset: 5
+	},
+	'kase-weekly-2009-02-11': {
+		citation: 'Kazakhstan Stock Exchange, weekly bond market report, 5 to 11 February 2009',
+		url: 'https://KASE.KZ/files/weekly_reports/en/2009/nbfr02050211.pdf',
+		file: '.cache/books/kase-weekly-2009-02-11.pdf',
+		offset: 0
+	},
+	'massoud-willett-egypt-2014': {
+		citation:
+			'Ali A. Massoud and Thomas D. Willett, “Egypt’s Exchange Rate Regime Policy after the Float”, International Journal of Social Science Studies, vol. 2, no. 4, October 2014',
+		url: 'https://research.cgu.edu/economic-policy-studies/wp-content/uploads/sites/25/2016/11/Egypts-Exchaneg-Rate-Regime-Policy-after-the-Float.pdf',
+		file: '.cache/books/massoud-willett-egypt-2014.pdf',
+		offset: 0
+	},
+	'nbe-reform-2024': {
+		citation:
+			'National Bank of Ethiopia, press release on the reform of the foreign exchange regime, 29 July 2024',
+		url: 'https://nbe.gov.et/wp-content/uploads/2024/07/FXD012024-FOREIGN-EXCHANGE-PR-English.pdf',
+		file: '.cache/books/nbe-reform-2024.pdf',
+		offset: 0
+	},
+	'nbu-ar-2022': {
+		citation: 'National Bank of Ukraine, Annual Report 2022',
+		url: 'https://bank.gov.ua/admin_uploads/article/annual_report_2022_eng.pdf?v=4',
+		file: '.cache/books/nbu-ar-2022.pdf',
+		offset: 0
+	},
+	'rbz-covid-statement-2020': {
+		citation: 'Reserve Bank of Zimbabwe, press statement on COVID-19 interventions, 26 March 2020',
+		url: 'https://aacb.org/sites/default/files/documentation/Reserve%20Bank%20of%20Zimbabwe%20-%20COVID19__.pdf',
+		file: '.cache/books/rbz-covid-statement-2020.pdf',
+		offset: 0
+	},
+	'sdmo-jaarverslag-2016': {
+		citation: 'Bureau voor de Staatsschuld (Suriname), Jaarverslag 2016',
+		url: 'https://gov.sr/wp-content/uploads/2022/11/Bureau-voor-de-Staatsschuld-Jaarrekening-2016.pdf',
+		file: '.cache/books/sdmo-jaarverslag-2016.pdf',
+		offset: 2
+	},
+	'wb-fyrm-psmal': {
+		citation:
+			'World Bank, FYR Macedonia: Public Sector Management Adjustment Loan (Loan No. 4734-MK)',
+		url: 'https://documents1.worldbank.org/curated/en/316771468050668314/pdf/326350rev.pdf',
+		file: '.cache/books/wb-fyrm-psmal.pdf',
+		offset: 0
+	},
+	'wb-syria-2022': {
+		citation: 'World Bank, Syria Economic Monitor, Winter 2022/23',
+		url: 'https://documents1.worldbank.org/curated/en/099720503172334463/pdf/IDU08b76f71b0bfa8045db09e8007c3df330e5fe.pdf',
+		file: '.cache/books/wb-syria-2022.pdf',
+		offset: 0
+	},
+	'wb-syria-2023': {
+		citation: 'World Bank, Syria Economic Monitor, Summer 2023',
+		url: 'https://documents1.worldbank.org/curated/en/099540309012311026/pdf/IDU0a8823acd034ac04efd0abc20842c479023f4.pdf',
+		file: '.cache/books/wb-syria-2023.pdf',
+		offset: 0
+	},
+	'wb-ukraine-dpl-2005': {
+		citation: 'World Bank, Ukraine: First Development Policy Loan, Report No. 32369-UA (2005)',
+		url: 'https://documents1.worldbank.org/curated/en/879921468109449173/pdf/323690rev.pdf',
+		file: '.cache/books/wb-ukraine-dpl-2005.pdf',
+		offset: 8
+	},
+	'world-bank-malawi-2022': {
+		citation: 'World Bank, Malawi Economic Monitor, 15th edition, 2022',
+		url: 'https://documents1.worldbank.org/curated/en/099900006222264015/pdf/P17502000bcd8b0fe08d780fac9104e7ee5.pdf',
+		file: '.cache/books/world-bank-malawi-2022.pdf',
+		offset: 0
+	},
+	// End of R-117 BOOKS.
+	// R-117: the overviews, which list each year's dated changes of arrangement. The volumes between 1999
+	// and 2012, and from 2015, are open only to a person.
+	'imf-areaer-2012': {
+		citation:
+			'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 2012 (overview)',
+		url: 'https://www.imf.org/external/pubs/nft/2012/eaer/ar2012.pdf',
+		file: '.cache/books/imf-areaer-2012.pdf',
+		offset: 11
+	},
+	'imf-areaer-2013': {
+		citation:
+			'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 2013 (overview)',
+		url: 'https://www.imf.org/external/pubs/nft/2013/areaers/ar2013.pdf',
+		file: '.cache/books/imf-areaer-2013.pdf',
+		offset: 12
+	},
+	'imf-areaer-2014': {
+		citation:
+			'International Monetary Fund, Annual Report on Exchange Arrangements and Exchange Restrictions, 2014 (overview)',
+		url: 'https://www.imf.org/external/pubs/nft/2014/areaers/ar2014.pdf',
+		file: '.cache/books/imf-areaer-2014.pdf',
+		offset: 11
 	},
 	// R-100: the IMF's press releases Nos. 91–106 of September 18–23, 1949 (the devaluations after
 	// sterling's), in the William McChesney Martin Jr. papers on FRASER. Unnumbered: PDF pages.

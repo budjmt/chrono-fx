@@ -1,0 +1,233 @@
+currency,date,kind,rate,against,tier,replaces,sources,text
+ALL,1991-09-10,peg,30,XEU,A,,imf-areaer-1992 p. 6,Pegged to the ECU at 30 lekë.
+ALL,1992-01-20,devaluation,62,XEU,A,,imf-areaer-1992 p. 6,"Devalued, from 30 to 62 lekë to the ECU."
+ALL,1992-07-01,float,,,A,,imf-areaer-1993 p. 7,The peg to the ECU ended and the lek left to the market.
+AMD,2009-03-03,float,,,A,,imf-cr-09-140 p. 101,The dram returned to a float and fell by about 22%.
+AOA,2016,peg,,,A,,imf-angola-2018 p. 39,"Pegged again to the US dollar, in April."
+AOA,2018-01-09,float,,,A,,imf-angola-2018 p. 27; bundesbank-metadata p. 8,"The peg to the US dollar given up, in January."
+ARS,2002-01-10,devaluation,1.4,USD,A,,decreto-71-2002,"Convertibility ended; the official market’s rate set at 1.40 pesos to the US dollar, from 1."
+ARS,2002-02-11,float,,,A,ARS 2002 float,decreto-260-2002; bundesbank-metadata p. 11,The official rate of 1.40 given up for a single free market; the peso fell to four to the dollar.
+ARS,2015-12-17,float,,,A,,imf-areaer-2016 p. 9; imf-areaer-2017 p. 19,"The managed rate given up and the peso left to float, as exchange controls were lifted."
+ARS,2025-04-11,float,,,A,ARS 2025-04-14 float,bcra-bandas,"Floats within a band of 1,000 to 1,400 to the US dollar, its limits moved apart by 1% a month, under an IMF agreement."
+AWG,1986-01-01,peg,1.79,USD,A,,imf-areaer-1989 p. 18; bundesbank-metadata p. 15,"The florin introduced, pegged to the US dollar at 1.79, as the Netherlands Antillean guilder was."
+AZN,2011-01-20,peg,,,A,,imf-areaer-2012 p. 18,"Pegged to the US dollar, in place of a basket of the dollar and the euro."
+AZN,2015-02-21,devaluation,1.05,USD,A,,cbar-annual-2015 p. 36,"Devalued to 1.05 manats to the US dollar, as oil prices fell."
+AZN,2015-12-21,float,,,A,,cbar-annual-2015 p. 37,The central bank moved to a managed float.
+BAM,1999-01-01,peg,,,B,,bundesbank-metadata p. 34,"Pegged to the euro, in place of the Deutsche Mark, at the same value."
+BDT,2003-05-31,float,,,A,,imf-cr-03-205 p. 11,The taka allowed to float: Bangladesh Bank no longer set a band for its dealings.
+BGL,1999-01-01,peg,1955.83,EUR,A,,imf-areaer-1999 p. 142,The euro took the place of the Deutsche Mark as the currency board’s anchor.
+BGN,2020-07-10,peg,1.95583,EUR,A,BGN 2020-07-10 peg,ecb-2020-07-10-bulgaria,"The lev included in ERM II, its central rate 1.95583 to the euro, the rate of its currency board."
+BHD,2001,peg,0.376,USD,B,,Wikipedia: Bahraini dinar,"The rate of 0.376 dinars to the US dollar, long held in practice, made official."
+BIF,2002-08-28,devaluation,1062,USD,A,,imf-burundi-2002 p. 16,"Fell from 885 to 1,062 to the US dollar at an official auction, when import limits were lifted."
+BIF,2023-05-04,devaluation,2875.16,USD,A,,imf-burundi-2023 p. 16,"The official rate tied to the new interbank market, taking it from 2,081 to 2,875 francs to the US dollar."
+BND,1973-06-21,peg,1,SGD,B,,bundesbank-metadata p. 38; imf-areaer-1997 p. 132,Pegged to the Singapore dollar at par.
+BOB,2011-11-02,peg,6.96,USD,A,,bcb-np42-2011 p. 1; bundesbank-metadata p. 32,"Held at 6.96 bolivianos to the US dollar (selling), after years of small steps, until June 2026."
+BOB,2026-06-29,float,,,A,,bcb-tco-2026 p. 5,The fixed rate of 6.96 bolivianos to the US dollar given up for a flexible official rate.
+BRL,1999-01-18,float,,,A,BRL 1999 float,bcb-politica-cambial-1999,"The real left to the market, after the Russian default; its band had been suspended three days before."
+BTN,1974-06-01,peg,1,INR,A,,imf-areaer-1983 p. 106; bundesbank-metadata p. 31,"The ngultrum introduced, pegged to the Indian rupee at par."
+BWP,2004,devaluation,,,A,,bank-of-botswana-chronology,"Devalued by 7.5%, in February."
+BWP,2005,devaluation,,,A,,bank-of-botswana-chronology,"Devalued by 12%, in May, and then allowed to crawl against its basket."
+BYR,2009-01-02,devaluation,,,A,,imf-cr-09-260 p. 3,"Devalued by 20% against the US dollar, and pegged to a basket of the dollar, the euro and the Russian rouble."
+BYR,2011-05-24,devaluation,,,A,,imf-areaer-2012 p. 18,"The central rate devalued, from 1,054.68 to 1,810 roubles to the currency basket, and the band around it widened."
+BYR,2011-10-20,float,,,A,BYR 2011-10-20 float,imf-areaer-2012 p. 18,"Left to a managed float, which ended the black market; the rouble fell 42%."
+BYR,2015,devaluation,,,A,BYR 2015 devaluation,imf-cr-15-136 p. 6,"Devalued in steps by about 30% against the US dollar, from late December 2014, after the Russian rouble’s fall."
+CDF,1998,peg,1.525,USD,A,,imf-congo-dr-2001 p. 40,"The float replaced by a fixed official rate, in August."
+CDF,2000,devaluation,50,USD,A,,imf-congo-dr-2001 p. 40,"The fixed official rate devalued three times, in January, June and October, from 4.5 to 50 to the US dollar."
+CDF,2001-05-26,float,,,A,,imf-congo-dr-2001 p. 41,"Floated, ending the fixed official rate and unifying the exchange rates."
+CLP,1999-09-02,float,,,B,CLP 1999 float,bundesbank-metadata p. 51,"Left to float freely, for the first time."
+CNY,1986-01-01,float,,,A,,imf-areaer-1987 p. 159,The peg to a currency basket replaced by managed floating.
+CNY,1986-07-05,devaluation,3.7036,USD,A,,imf-areaer-1987 p. 25,"Devalued by 13.6%, from 3.1983 to 3.7036 yuan to the US dollar."
+CNY,1989-12-16,devaluation,4.72,USD,A,,imf-areaer-1990 p. 104,Devalued from 3.72 to 4.72 yuan to the US dollar.
+CNY,1990-11-17,devaluation,5.22,USD,A,,imf-areaer-1991 p. 108,Devalued from 4.72 to 5.22 yuan to the US dollar.
+CNY,1994-01-01,devaluation,,,A,,imf-areaer-1995 p. 114,The official rate unified with the lower swap market rate.
+CNY,2010-06-19,float,,,A,,safe-2010-07-30,"The hold at about 6.83 yuan to the US dollar ended, and the managed float resumed."
+COP,1999-09-25,float,,,A,,banrep-banda-cambiaria p. 1,The crawling band given up for a free float.
+CRC,2006,peg,,,B,,cepal-ee-2007-cri p. 2,"The crawling peg replaced in October by a crawling band, at first 3% wide."
+CRC,2015-02-02,float,,,B,,eclac-prelim-2015-cri p. 2,"The currency band ended, and a managed float begun."
+CUC,2005-04-09,revaluation,,,B,,gonzalez-corzo-2006,"Revalued by 8%, from US$1 to US$1.08."
+CUC,2011-03-15,devaluation,1,USD,B,,Wikipedia: Cuban convertible peso,"Devalued, from US$1.08 back to par with the US dollar."
+CUP,2021-01-01,devaluation,24,USD,B,,Wikipedia: Cuban peso,"The official rate for state enterprises devalued from 1 to 24 pesos to the US dollar, the rate for the public."
+CUP,2022,devaluation,120,USD,B,,cepal-bp-2024-cub p. 2,"A second official rate set in August for the public and private businesses, 120 pesos to the US dollar; the state kept 24."
+CVE,1977-03-01,peg,,,B,,bundesbank-metadata p. 43,"Pegged to a basket of currencies, in place of parity with the Portuguese escudo."
+CVE,1998-03-30,devaluation,0.55,PTE,A,,imf-areaer-1999 p. 179; imf-areaer-1999 p. 182,"Pegged to the Portuguese escudo instead of a basket, and devalued from 0.50 to 0.55 escudos."
+CVE,1999-01-01,peg,,,A,,imf-areaer-1999 p. 183,"Pegged to the euro, in place of the Portuguese escudo."
+CYP,2005-05-02,peg,0.585274,EUR,A,CYP 2005-05-02 peg,ecb-pr050502,"The Cypriot pound joined ERM II at 0.585274 to the euro, ahead of adopting it."
+CZK,2013-11-07,floor,27,EUR,A,,cnb-faq-commitment,The Czech National Bank undertook to stop the koruna strengthening beyond about 27 to the euro.
+CZK,2017-04-06,float,,,A,,cnb-2017-04-06,The Czech National Bank ended its commitment to keep the koruna near 27 to the euro.
+DKK,1999-01-01,peg,7.46038,EUR,A,,ecb-pr981231-3,"Joined ERM II, the euro in place of the ECU, at 7.46038 kroner with a band of 2.25%."
+EGP,2001,devaluation,4.14,USD,B,,massoud-willett-egypt-2014 p. 4,The central rate devalued from 3.85 to 4.14 to the US dollar.
+EGP,2001,peg,3.85,USD,B,,massoud-willett-egypt-2014 p. 4,"A central rate set against the US dollar, in January."
+EGP,2002,devaluation,4.5,USD,B,,massoud-willett-egypt-2014 p. 4,"The central rate devalued again, to 4.50 to the US dollar, in January."
+EGP,2003-01-29,float,,,A,,imf-egypt-2005 p. 35,Allowed to float.
+EGP,2016,devaluation,,,A,,imf-egypt-2017 p. 7,"Devalued by 13% against the US dollar, in March."
+EGP,2016-11-03,float,13,USD,A,,imf-egypt-2017 p. 9,"Devalued by 32.5%, to 13 to the US dollar, and floated."
+EGP,2022-03-21,devaluation,,,A,,imf-egypt-2023 p. 6; imf-egypt-2023 p. 49,Devalued by around 15%.
+EGP,2022-10-27,float,,,A,,imf-egypt-2023 p. 49,"A flexible rate announced, and the pound fell by 23% by 7 November."
+EGP,2024-03-06,float,,,A,,imf-egypt-2024 p. 7; imf-egypt-2024 p. 6,Fell by 38% as the official and parallel rates were unified under a flexible rate.
+ERN,1998-05-01,float,,,A,,imf-areaer-1999 p. 308,"Left to the market, as exchange bureaux were licensed."
+ERN,2001,devaluation,13.8,USD,A,,imf-eritrea-2003 p. 48,"Fell by almost 35%, in September, when the foreign exchange market was freed, then was held near the new rate."
+ERN,2005,peg,,,B,,monetary-frameworks-eritrea,The dual exchange rates unified and fixed to the US dollar.
+ETB,2010-09-01,devaluation,,,A,,imf-ethiopia-2010 p. 4; imf-ethiopia-2010 p. 21,Devalued by 16.5%.
+ETB,2017,devaluation,,,A,,imf-ethiopia-2018 p. 2,"Devalued by 15% against the US dollar, in October."
+ETB,2024-07-29,float,,,A,,nbe-reform-2024 p. 1,The managed rate given up for one set by the market.
+FJD,1987-06-29,devaluation,,,A,,imf-areaer-1988 p. 56,Devalued by 17.8% against its currency basket.
+FJD,1987-10-07,devaluation,,,A,,imf-areaer-1988 p. 56,Devalued by 15.25% against its currency basket.
+FJD,2009-04-15,devaluation,,,A,,rbf-press-2009-16,Devalued by 20%.
+GEL,1998-12-07,float,,,A,,imf-areaer-1999 p. 342,The National Bank stopped supporting the lari and let it float.
+GMD,2015-05-04,peg,,,A,,imf-gambia-2015 p. 7; imf-gambia-2015 p. 6,"The exchange rate fixed by presidential directive, at a level overvalued by more than 20%."
+GNF,1986-06-01,float,,,A,,imf-areaer-1987 p. 243,The official rate merged with the rate of the weekly auctions.
+GNF,2005-03-01,float,,,A,,imf-guinea-2006 p. 3; imf-guinea-2006 p. 54,"Floated, in place of rates set at official auctions."
+GRD,1998-03-16,peg,,,A,,ec-convergence-2000 p. 26,"Joined the ERM of the European Monetary System, at a central rate some 12% below the market’s."
+GRD,1999-01-01,peg,353.109,EUR,A,,ecb-pr981231-3,"Joined ERM II, at 353.109 drachmas to the euro."
+GRD,2000-01-17,revaluation,340.75,EUR,A,,ecb-pr000117,"Its ERM II central rate raised by 3.5%, to 340.750 drachmas to the euro."
+HRK,2020-07-10,peg,7.5345,EUR,A,HRK 2020-07-10 peg,ecb-2020-07-10-croatia,The kuna included in ERM II at 7.53450 to the euro.
+HUF,1991-01-07,devaluation,,,A,,mnb-forint-devaluations,Devalued by 15%.
+HUF,1991-11-08,devaluation,,,A,,mnb-forint-devaluations,Devalued by 5.8%.
+HUF,1994-08-05,devaluation,,,A,,mnb-forint-devaluations,"Devalued by 8%, the largest of seven steps that year."
+HUF,2001-10-01,peg,,,A,,mnb-forint-devaluations,The crawl ended: the forint held within 15% of a fixed central rate to the euro.
+HUF,2003-06-04,devaluation,282.36,EUR,A,,imf-cr-05-213 p. 38,"Central rate devalued by 2.26%, to 282.36 to the euro."
+HUF,2008-02-26,float,,,A,,mnb-exchange-rate-regime,"The band given up, and the forint floated."
+ILS,1988-12-27,devaluation,,,A,,imf-areaer-1989 p. 250,Devalued by 4.8% against the US dollar.
+ILS,1989-01-03,devaluation,,,A,,imf-areaer-1990 p. 249,Devalued by 8% against its currency basket.
+ILS,2005-06-09,float,,,A,,boi-2005-06-09,The band against the currency basket abolished.
+IQD,1982-10-17,devaluation,,,A,,imf-areaer-1983 p. 263,"Devalued by 5%, from 3.3950 to 3.2249 US dollars to the dinar (buying)."
+IQD,2023-02-08,revaluation,1300,USD,A,,cbi-2023-02-07,"Revalued to 1,300 dinars to the US dollar, the rate at which the central bank buys from the finance ministry."
+IRR,1993-03-21,float,,,A,,imf-areaer-1993 p. 250,"The official, competitive and floating rates replaced by one rate based on the free market."
+IRR,2002-03-21,float,,,A,,imf-cr-02-211 p. 11,The exchange rates unified under a managed float.
+IRR,2013-07-03,devaluation,,,A,,imf-areaer-2014 p. 17,The official rate devalued.
+IRR,2018-04-10,devaluation,42000,USD,B,,wb-iran-monitor-2018,"The official rate devalued from 37,830 to 42,000 rials to the US dollar, and all other rates banned."
+ISK,1993-06-28,devaluation,,,A,,imf-areaer-1994 p. 226,Devalued by 7.5% against its basket of currencies.
+ISK,2001-03-28,float,,,A,,cbi-declaration-2001 p. 1,"Its band abolished, and an inflation target put in its place."
+JOD,1988-10-15,float,,,A,,imf-areaer-1989 p. 265,The dinar allowed to float.
+JOD,1989-02-08,peg,0.54,USD,A,,imf-areaer-1990 p. 265,Fixed at 0.540 dinars to the US dollar.
+JOD,1990-02-17,devaluation,0.6729,USD,A,,imf-areaer-1991 p. 271,The exchange rates unified at 0.6729 dinars to the US dollar.
+KMF,1999-01-01,peg,491.968,EUR,A,,banque-de-france-africa,"The peg moved from the French franc to the euro, with no change in value."
+KPW,2002,devaluation,150,USD,B,,nautilus-dprk-monetary,"The trade rate devalued from 2.15 to 150 won to the US dollar, in the summer."
+KWD,2003-01-05,peg,0.29963,USD,A,,cbk-exchange-rate-policy,"The dinar pegged to the US dollar at 299.63 fils, with margins of 3.5% either way."
+KWD,2007-05-20,peg,,,A,KWD 2007-06-16 peg,cbk-exchange-rate-policy,The dinar pegged to an undisclosed weighted basket of currencies again.
+KYD,1974-04-01,peg,1 / 1.2,USD,B,,Wikipedia: Cayman Islands dollar,"The Cayman Islands dollar pegged to the US dollar, at US$1.20."
+KZT,1999-04-05,float,,,A,,imf-cr-00-29 p. 24; imf-cr-00-29 p. 11,"The tenge allowed to float freely, in place of its crawling peg."
+KZT,2009-02-04,devaluation,,,B,,kase-weekly-2009-02-11 p. 1; imf-cr-09-300 p. 4,Devalued by 17.7% against the US dollar.
+LAK,1980-01-15,revaluation,10,USD,A,,imf-areaer-1981 p. 256,"The official rate raised, from 16 to 10 kip to the US dollar."
+LAK,1987-09-01,devaluation,350,USD,A,,imf-areaer-1988 p. 55,Three exchange rates unified at 350 kips to the US dollar.
+LAK,1995,float,,,A,,imf-areaer-1996 p. 274; imf-areaer-1996 p. 275,"The kip left to float, in September, and the official rate abolished."
+LKR,2001-01-23,float,,,B,,bundesbank-metadata p. 227,"The rupee left to float, in place of a crawling band."
+LKR,2022-03-07,float,,,B,,wb-sri-lanka-2022,"The rupee allowed to float, as reserves ran out; its rate was managed again from 12 May."
+LSL,1980-01-22,peg,1,ZAR,A,,imf-areaer-1981 p. 260,"The loti introduced, pegged to the South African rand at par."
+LTL,2004-06-28,peg,3.4528,EUR,A,LTL 2004-06-28 peg,ecb-pr040628,"The litas joined ERM II at 3.4528 to the euro, ahead of adopting it."
+LVL,1994,peg,,,A,,imf-areaer-1997 p. 483,"Pegged to the SDR in February, at 0.7997 lats, at first informally."
+LVL,2005-01-01,peg,0.702804,EUR,A,,ecb-mb-2005-05 p. 2,"The lats’ peg moved from the SDR to the euro, at 0.702804."
+LVL,2005-05-02,peg,0.702804,EUR,A,LVL 2005-05-02 peg,ecb-pr050502,"The lats joined ERM II at 0.702804 to the euro, ahead of adopting it."
+LYD,2002-01-01,devaluation,,,A,LYD 2002 devaluation,cbl-exchange-rate-history,"The official rate devalued by half, to 0.6080 SDR, unifying the exchange rates."
+LYD,2003-06-16,devaluation,,,A,,cbl-exchange-rate-history,"Devalued by 15%, to 0.5175 SDR."
+LYD,2021-01-03,devaluation,,,A,LYD 2021-01-03 devaluation,cbl-exchange-rate-history,"Devalued by 70%, to 0.1555 SDR."
+LYD,2025-04-06,devaluation,,,A,,cbl-exchange-rate-history,"Devalued by 13.3%, to 0.1349 SDR."
+LYD,2026-01-18,devaluation,,,A,,cbl-exchange-rate-history,"Devalued by 14.7%, to 0.1150 SDR."
+MDL,1998-11-02,float,,,A,,imf-areaer-1999 p. 586,The National Bank stopped supporting the leu.
+MKD,1995,peg,,,A,,nbrm-bis-2015,"The denar held at a steady rate to the Deutsche Mark, and later to the euro."
+MKD,1997,devaluation,,,B,,wb-fyrm-psmal p. 1,"Devalued by 15.5% in the middle of the year, under market pressure, then held steady again."
+MMK,2012-04-02,float,,,A,,imf-areaer-2012 p. 20,"The official peg to the IMF’s special drawing rights, at 8.50847 kyats, ended for a managed float."
+MMK,2022,peg,1850,USD,B,,wb-myanmar-2023,"The reference rate fixed at 1,850 kyats to the US dollar, in April."
+MMK,2022-08-05,devaluation,2100,USD,B,,tilleke-2022,"The reference rate cut from 1,850 to 2,100 kyats to the US dollar."
+MNT,1990,peg,5.63,USD,A,,imf-areaer-1992 p. 322,"Pegged to the US dollar, in July, with a base rate of 5.63."
+MNT,1991-06-10,devaluation,40,USD,A,,imf-areaer-1992 p. 324,The commercial and non-commercial rates unified at 40 to the US dollar.
+MNT,1993-05-27,float,,,A,,imf-areaer-1994 p. 336,The tögrög left to float.
+MOP,1977,peg,1.075,HKD,B,,wikipedia-mop,"Pegged to the Hong Kong dollar at 1.075 patacas, after the Portuguese escudo was devalued."
+MOP,1978,revaluation,1.0025,HKD,B,,wikipedia-mop,Revalued to 1.0025 patacas to the Hong Kong dollar.
+MOP,1979,devaluation,1.0425,HKD,B,,wikipedia-mop,Devalued to 1.0425 patacas to the Hong Kong dollar.
+MOP,1983,revaluation,1.03,HKD,B,,wikipedia-mop,"Revalued to 1.03 patacas to the Hong Kong dollar, the rate since."
+MTL,2005-05-02,peg,0.4293,EUR,A,MTL 2005-05-02 peg,ecb-pr050502,"The Maltese lira joined ERM II at 0.4293 to the euro, ahead of adopting it."
+MVR,1985-07-01,peg,,,A,,imf-areaer-1986 p. 9,"Pegged to a trade-weighted basket, at 7.1 rufiyaa to the US dollar."
+MVR,1994,peg,11.77,USD,A,,imf-mdv-2001 p. 6,"Pegged at 11.77 rufiyaa to the US dollar, in October."
+MVR,2001-07-25,devaluation,,,A,,imf-mdv-2001 p. 2; imf-mdv-2001 p. 6,"Devalued by 9%, from 11.77 rufiyaa to the US dollar to 12.75 buying and 12.85 selling."
+MVR,2011-04-11,devaluation,,,A,,imf-areaer-2012 p. 19,The peg to the US dollar replaced by a band of 20% either side of 12.85.
+MWK,2012-05-07,devaluation,250,USD,A,MWK 2012 devaluation,imf-areaer-2012 p. 19,"Devalued from 168 to 250 to the US dollar, and unpegged from it."
+MWK,2022-05-26,devaluation,,,B,,world-bank-malawi-2022 p. 29,The official rate devalued by 25%.
+MWK,2023-11-09,devaluation,1700,USD,A,,imf-malawi-2023 p. 136,"Devalued from 1,180 to 1,700 to the US dollar."
+NAD,1993-09-15,peg,1,ZAR,A,,imf-areaer-1994 p. 350,"The Namibia dollar introduced, pegged to the South African rand at par."
+NGN,2014-11-25,devaluation,168,USD,A,,cbn-communique-98 p. 16; cbn-communique-98 p. 1,The midpoint of the official band moved from 155 to 168 to the US dollar.
+NGN,2015,devaluation,,,A,,imf-nigeria-2016 p. 5,"The official auctions closed, in February, devaluing the official rate by about 18%."
+NGN,2020,devaluation,,,A,,imf-nigeria-2021 p. 8,"The official rate devalued by 18% in March, and by 6% in August."
+NZD,1983-03-08,devaluation,,,A,,imf-areaer-1984 p. 353,Devalued by 6% against its weighted basket.
+PGK,1983-03-08,devaluation,,,A,,imf-areaer-1984 p. 382,Devalued by 10% against the US dollar.
+PLN,1995-12-22,revaluation,,,A,,imf-op-256 p. 46,"Central rate revalued by 6%, with capital flowing in."
+PLN,2000-04-12,float,,,A,,imf-op-256 p. 46,"The crawling band given up, and the zloty floated."
+PLZ,1992-02-26,devaluation,,,A,,imf-op-256 p. 46,"Devalued by 12% against its basket of currencies, besides the daily crawl."
+PLZ,1993-08-27,devaluation,,,A,,imf-op-256 p. 46,"Devalued by 8% against its basket of currencies, besides the daily crawl."
+QAR,1975-03-19,peg,,,B,,bundesbank-metadata p. 198; imf-areaer-1981 p. 344,"The riyal’s value set in the IMF’s special drawing rights, at 4.7619 riyals with wide margins; in practice it has held to the US dollar at 3.64 since June 1980."
+QAR,2001-07-09,peg,3.64,USD,B,,Wikipedia: Qatari riyal,The peg of 3.64 riyals to the US dollar made law.
+ROL,1990-02-01,devaluation,21,USD,A,,imf-areaer-1991 p. 417,"The commercial and non-commercial rates made one, at 21 to the US dollar."
+ROL,1990-11-01,devaluation,35,USD,A,,imf-areaer-1991 p. 417,Devalued to 35 to the US dollar.
+ROL,1991-04-01,devaluation,60,USD,A,,imf-areaer-1992 p. 409,"Devalued, from 35 to 60 to the US dollar."
+ROL,1991-11-11,devaluation,,,A,,imf-areaer-1992 p. 409,The official rate unified with the interbank market’s.
+ROL,2004-11-02,float,,,A,,imf-wp-05-128 p. 5; bundesbank-metadata p. 199,"Left to a managed float, in place of a guided crawl against the euro."
+RUB,1998-09-02,float,,,A,,imf-areaer-1999 p. 713,"The band abolished, and the rouble left to float."
+RUB,2014-11-10,float,,,A,,cbr-fx-policy-history,"The band for the rouble against the dollar and the euro abolished, and regular intervention ended."
+RUR,1995-07-06,peg,,,A,,imf-areaer-1996 p. 403,"Held within a band, at first 4,300 to 4,900 to the US dollar."
+SBD,2012-10-01,peg,,,A,,imf-areaer-2013 p. 16,"Pegged to a basket of currencies, in place of the US dollar."
+SCR,2007,devaluation,8,USD,A,,imf-seychelles-2008 p. 77,"Devalued in steps to 8 to the US dollar, from October 2006 to October 2007."
+SCR,2008-11-03,float,,,A,SCR 2008 devaluation,imf-seychelles-2008 p. 3,"The peg to the US dollar given up for a managed float, and the rupee devalued."
+SDG,2012-06-25,devaluation,4.42,USD,A,,imf-sudan-2012 p. 18,The official rate devalued from 2.67 to 4.42 to the US dollar.
+SDG,2018,devaluation,47.5,USD,B,,carnegie-sudan-2018; imf-sudan-2020 p. 7,"The official rate devalued to 18 to the US dollar in January, and to 47.5 in October."
+SIT,2004-06-28,peg,239.64,EUR,A,SIT 2004-06-28 peg,ecb-pr040628,"The tolar joined ERM II at 239.64 to the euro, ahead of adopting it."
+SKK,1993-07-10,devaluation,,,A,,nbs-history-1993-1999,Devalued by 10% against the convertible currencies.
+SKK,1998-10-02,float,,,A,,nbs-historical-rates,"The peg to the mark and the dollar, and its band, given up for a float."
+SKK,2007-03-19,revaluation,35.4424,EUR,A,SKK 2007-03-17 revaluation,ecb-pr070319,"Its ERM II central rate raised 8.5%, to 35.4424 to the euro."
+SKK,2008-05-29,revaluation,30.126,EUR,A,SKK 2008-05-28 revaluation,ecb-pr080529,"Its ERM II central rate raised again, by 17.6%, to 30.1260 to the euro."
+SRD,2011-01-20,devaluation,,,A,,imf-areaer-2012 p. 20,"Devalued by 20% against the US dollar, to a band of 3.25 to 3.35."
+SRD,2015-11-18,devaluation,4.04,USD,A,,cbvs-jaarverslag-2015 p. 29,"Devalued by 20.6%, from 3.35 to 4.04 dollars to the US dollar (selling)."
+SRD,2016-05-10,float,,,A,,sdmo-jaarverslag-2016 p. 8,"Left to the market, after two months of currency auctions."
+SRD,2020-09-22,devaluation,14.29,USD,A,,cbvs-jaarrekening-2018 p. 108,Devalued from 7.52 to 14.29 dollars to the US dollar (selling).
+SRD,2021-06-07,float,,,A,,cbvs-jaarrekening-2018 p. 109,"The managed rate given up for a flexible one, with money supply as the anchor instead."
+SSP,2011,peg,2.95,USD,A,,imf-south-sudan-2017 p. 50,"Pegged to the US dollar, in September."
+SSP,2015-12-15,float,,,A,,imf-south-sudan-2017 p. 51,"The peg to the US dollar given up, and the pound fell by 84%."
+STD,2010-01-01,peg,24500,EUR,A,,imf-sao-tome-2010 p. 5; imf-sao-tome-2010 p. 13,Pegged to the euro.
+SZL,1974-09-06,peg,1,ZAR,B,,bundesbank-metadata p. 83; imf-areaer-1981 p. 392,"The lilangeni introduced, pegged to the South African rand at par."
+TMM,1998-04-20,devaluation,5200,USD,A,,imf-areaer-1999 p. 899,"The two rates unified at 5,200 to the US dollar, the official rate devalued by 20%."
+TMM,2008,peg,,,B,,monetaryframeworks-turkmenistan,"The official and commercial rates unified and the manat pegged to the US dollar, by May."
+TMT,2015-01-01,devaluation,3.5,USD,B,,Wikipedia: Economy of Turkmenistan,Devalued from 2.85 to 3.50 manats to the US dollar.
+TRL,2001-02-22,float,,,A,,cbrt-ar-2001 p. 14,"The path set in advance for the lira given up in a banking crisis, and the lira floated."
+UAH,1998-09-04,devaluation,,,A,,imf-areaer-1999 p. 906,"Devalued: its band moved to 2.5–3.5 to the US dollar, from 1.8–2.25."
+UAH,1999-02-09,devaluation,,,A,,imf-cr-05-15 p. 45,Devalued again: its band moved to 3.4–4.6 to the US dollar.
+UAH,2000-02-22,float,,,A,UAH 2000 devaluation,imf-cr-05-15 p. 45,"The National Bank of Ukraine confirmed that the hryvnia would float, though it went on managing the rate."
+UAH,2005-04-20,revaluation,5.05,USD,B,,wb-ukraine-dpl-2005 p. 7,"Revalued by nearly 3%, to 5.05 to the US dollar, against inflation."
+UAH,2015-02-05,float,,,A,,imf-cr-15-69 p. 9,"The central bank stopped its currency auctions, and the official rate fell to the black market’s."
+UAH,2022-02-24,peg,29.25,USD,A,,nbu-ar-2022 p. 24,"Fixed at 29.25 to the US dollar, on the day of Russia’s full-scale invasion."
+UAH,2022-07-21,devaluation,36.5686,USD,A,UAH 2022-07-21 devaluation,nbu-2022-07-21,"Devalued from 29.25 to 36.5686 to the US dollar, and fixed there."
+UAH,2023-10-03,float,,,A,,nbu-2023-10-02,The fixed rate of wartime given up for “managed flexibility”.
+UYU,2002-06-20,float,,,B,UYU 2002 float,bundesbank-metadata p. 258,Left to float after a banking crisis; it lost almost half its value in weeks.
+UZS,2017-09-05,devaluation,8100,USD,A,,cbu-2017-09-04,"The official rate devalued to 8,100 sums to the US dollar."
+VEB,2002-02-13,float,,,B,,bundesbank-metadata p. 262,"The bolívar left to a managed float, in place of a crawling band."
+VEB,2003-02-05,peg,1600,USD,A,,convenio-cambiario-2-2003,"Fixed at 1,600 bolívares to the US dollar, under new exchange controls."
+VEB,2004-02-09,devaluation,1920,USD,B,,elcano-balza-2010,"Devalued from 1,600 to 1,920 bolívares to the US dollar."
+VEB,2005-03-03,devaluation,2150,USD,B,,elcano-balza-2010,"Devalued from 1,920 to 2,150 bolívares to the US dollar."
+VEF,2010-01-08,devaluation,4.3,USD,B,,elcano-balza-2010,Devalued from 2.15 to 4.30 bolívares fuertes to the US dollar; essential imports kept a rate of 2.60.
+VEF,2011-01-11,peg,4.3,USD,A,VEF 2011-01-04 peg,imf-areaer-2012 p. 21,The rate of 2.60 for essential imports ended; the official rate unified at 4.30 bolívares fuertes to the US dollar.
+VEF,2013-02-08,devaluation,6.3,USD,A,VEF 2013-02-13 devaluation,imf-areaer-2014 p. 18,Devalued from 4.30 to 6.30 bolívares fuertes to the US dollar.
+VND,1989-03-13,devaluation,4500,USD,A,,imf-areaer-1990 p. 539,"The two official rates, 900 and 3,500 dong to the US dollar, unified at 4,500."
+VND,2011-02-11,devaluation,,,A,,imf-areaer-2012 p. 21,"Devalued by 9.3% against the US dollar, and the band narrowed to 1%."
+VUV,1981-09-10,peg,,,A,,imf-areaer-1982 p. 465,"Pegged to the IMF’s special drawing rights at 106.20 vatu, in place of the French franc."
+VUV,1984-03-12,revaluation,,,A,,imf-areaer-1985 p. 519,"Revalued by 5.6%, from 106.20 to 100.60 vatu to the IMF’s special drawing right."
+VUV,1986-02-13,devaluation,,,A,,imf-areaer-1987 p. 520,"Devalued by 9.8%, from 110 to 122 vatu to the IMF’s special drawing right."
+VUV,1986-10-23,devaluation,,,A,,imf-areaer-1987 p. 521,"Devalued by 14.1%, from 122 to 142 vatu to the IMF’s special drawing right."
+VUV,1988-02-05,peg,,,A,,imf-areaer-1989 p. 523,"Pegged to a basket of currencies, whose weights are not published, in place of the IMF’s special drawing rights."
+X-SYL,2022,devaluation,3015,USD,B,,wb-syria-2022 p. 32,"The official rate devalued twice, to 3,015 pounds to the US dollar."
+X-SYL,2023,devaluation,6532,USD,B,,wb-syria-2023 p. 32,"The rate for banks devalued to 6,532 pounds to the US dollar in April, the second cut of the year."
+X-VEL,2018-08-21,devaluation,59.85,USD,B,,frb-h10-venezuela,"Devalued by 96%, from 2.48 to 59.85 sovereign bolívares to the US dollar, the day after their introduction."
+X-ZWN,2007-09-06,devaluation,30000,USD,B,,Wikipedia: Zimbabwean dollar (1980–2009),"The official rate devalued to 30,000 to the US dollar."
+XAF,1999-01-01,peg,655.957,EUR,A,,banque-de-france-africa,"The peg moved from the French franc to the euro, with no change in value."
+XOF,1999-01-01,peg,655.957,EUR,A,,bceao-cfa-history,"The peg moved from the French franc to the euro, with no change in value."
+YER,1995-03-29,devaluation,50.04,USD,A,,imf-areaer-1996 p. 529,"The official rate devalued by 76%, from 12 to 50.04 rials to the US dollar."
+YER,1996-01-15,devaluation,100,USD,A,,imf-areaer-1997 p. 931,"The official rate halved, from 50 to 100 rials to the US dollar."
+YER,1996-07-01,float,,,A,,imf-areaer-1997 p. 931,The official rate ended and the rial left to the market.
+YER,2016,devaluation,250,USD,B,,sanaa-center-4740,The official rate devalued from 214.9 to 250 rials to the US dollar.
+YER,2017-08-14,float,,,B,,sanaa-center-4740,The central bank in Aden announced that the rial would float.
+YUM,2000-12-05,devaluation,30,DEM,A,,imf-cr-01-7 p. 30,"The official rate of 6 dinars to the Deutsche Mark given up for the market’s, 30."
+YUM,2001-01-01,float,,,A,,imf-cr-04-202 p. 39,A managed float adopted.
+YUN,1991-04-19,devaluation,13,DEM,A,,imf-areaer-1992 p. 541,"Devalued, from 9 to 13 dinars to the Deutsche Mark."
+ZWD,1999-03-31,peg,38,USD,B,,wikipedia-zwd,The official rate pegged to the US dollar.
+ZWD,2000,devaluation,50,USD,B,,wikipedia-zwd,"The official peg devalued from 38 to 50 to the US dollar, in August, and later to 55."
+ZWD,2003,devaluation,824,USD,B,,wikipedia-zwd,"The official peg devalued from 55 to 824 to the US dollar, in February."
+ZWG,2024-09-27,devaluation,,,A,,imf-zimbabwe-2025 p. 7; imf-zimbabwe-2025 p. 33,Lost nearly 43% of its value overnight in the official market.
+ZWL,2020,float,,,B,,world-bank-zimbabwe-2021,"The fixed rate given up for foreign exchange auctions, in June."
+ZWL,2020-03-26,peg,25,USD,A,,rbz-covid-statement-2020 p. 3,"The managed float suspended for a fixed rate, at the start of the COVID-19 pandemic."

@@ -89,7 +89,25 @@ export const CONTEXT: Record<
 		group: 'lineage',
 		tier: 'A',
 		context:
-			'Par values agreed with the IMF from December 1946, their changes to 1973, the floats, pegs and realignments its annual reports date to 1980, and the devaluations, pegs and floats of 1980–1999 from its yearly report on exchange arrangements, marked on the currencies’ lines in the lineage timeline. Rates per SDR in the realignment of December 1971 are turned into dollar rates by the dollar’s own rate in the same table.'
+			'Par values agreed with the IMF from December 1946, their changes to 1973, the floats, pegs and realignments its annual reports date to 1980, and the devaluations, pegs and floats of 1980–1999 and 2011–2015 from its yearly report on exchange arrangements, and later ones from its reports on single countries, marked on the currencies’ lines in the lineage timeline. Rates per SDR in the realignment of December 1971 are turned into dollar rates by the dollar’s own rate in the same table.'
+	},
+	'event-bundesbank': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'The days when some pegs began and some currencies were left to float, from the German central bank’s list of each country’s arrangement as the IMF classed it; marked on the currencies’ lines in the lineage timeline. Changes of the IMF’s label alone are left out.'
+	},
+	'event-central-banks': {
+		group: 'lineage',
+		tier: 'A',
+		context:
+			'Pegs, devaluations, revaluations and floats, most of them since 1990, each from the central bank or government that made the change, marked on the currencies’ lines in the lineage timeline. Where only a study or a market report dates the change, the event is rated B.'
+	},
+	'event-world-bank': {
+		group: 'lineage',
+		tier: 'B',
+		context:
+			'Some devaluations and floats since 1997 that the World Bank’s reports on the country date, marked on the currencies’ lines in the lineage timeline.'
 	},
 	'event-fed-bms': {
 		group: 'lineage',

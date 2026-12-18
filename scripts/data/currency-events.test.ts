@@ -79,9 +79,9 @@ describe('currency events (R-100)', () => {
 		expect(find('ISK', '2008-10-08')).toMatchObject({ kind: 'float' });
 	});
 
-	it('marks entries to ERM II and later changes, from Wikipedia', () => {
-		expect(find('LVL', '2005-05-02')).toMatchObject({ kind: 'peg', tier: 'B' });
-		expect(find('HRK', '2020-07-10')).toMatchObject({ kind: 'peg' });
+	it('marks entries to ERM II, from the ECB, and later changes, from Wikipedia', () => {
+		expect(find('LVL', '2005-05-02')).toMatchObject({ kind: 'peg', rate: 0.702804, tier: 'A' });
+		expect(find('HRK', '2020-07-10')).toMatchObject({ kind: 'peg', rate: 7.5345, against: 'EUR' });
 		expect(find('ARS', '2023-08-14')).toMatchObject({
 			kind: 'devaluation',
 			rate: 350,
@@ -210,6 +210,29 @@ describe('currency events (R-100)', () => {
 		// Silver to gold at a parity is a peg.
 		expect(find('NLG', '1875-06-06')).toMatchObject({ kind: 'peg' });
 		expect(find('JPY', '1897-10-01')).toMatchObject({ kind: 'peg' });
+	});
+
+	it('takes the years since 2000, and the currencies that had none, from central banks and the IMF (R-117)', () => {
+		expect(find('ALL', '1992-01-20')).toMatchObject({ kind: 'devaluation', rate: 62, tier: 'A' });
+		expect(find('ARS', '2002-01-10')).toMatchObject({ rate: 1.4, against: 'USD', tier: 'A' });
+		expect(find('ARS', '2002-02-11')).toMatchObject({ kind: 'float', tier: 'A' });
+		expect(find('ARS', '2002')).toBeUndefined();
+		expect(find('BOB', '2026-06-29')).toMatchObject({ kind: 'float', tier: 'A' });
+		expect(find('SRD', '2020-09-22')).toMatchObject({ rate: 14.29, against: 'USD' });
+		expect(find('EGP', '2016-11-03')).toMatchObject({ kind: 'float', source: 'event-imf' });
+		expect(find('CZK', '2013-11-07')).toMatchObject({ kind: 'floor', rate: 27, against: 'EUR' });
+		expect(find('UZS', '2017-09-05')).toMatchObject({ rate: 8100, source: 'event-central-banks' });
+		expect(find('XOF', '1999-01-01')).toMatchObject({ rate: 655.957, against: 'EUR' });
+		// The central bank's day for the return to a basket, not Wikipedia's.
+		expect(find('KWD', '2007-05-20')).toMatchObject({ kind: 'peg', tier: 'A' });
+		expect(find('KWD', '2007-06-16')).toBeUndefined();
+		// The ECB's central rate, in place of a wrong one.
+		expect(find('SKK', '2008-05-29')).toMatchObject({ rate: 30.126, against: 'EUR', tier: 'A' });
+		expect(find('SKK', '2008-05-28')).toBeUndefined();
+		// Ukraine confirmed a float in February 2000; it devalued nothing.
+		expect(find('UAH', '2000-02-22')).toMatchObject({ kind: 'float' });
+		expect(find('UAH', '2000-02-22')!.rate).toBeUndefined();
+		expect(CURRENCY_EVENTS.filter((e) => e.currency === 'UAH' && e.date === '2000')).toEqual([]);
 	});
 
 	it('are in date order, each once, each quoted from a source', () => {
