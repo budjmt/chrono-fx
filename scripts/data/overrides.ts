@@ -8996,6 +8996,12 @@ const escudo = (quote: string | string[]): CuratedNotation => ({
 	drawn: CIFRAO,
 	cite: wiki('Cifrão', quote)
 });
+/** The same, from a page of the currency's own years that prints the two strokes (R-081). */
+const escudoRead = (title: string, url: string, quote: string): CuratedNotation => ({
+	decimal: '$',
+	drawn: CIFRAO,
+	cite: read(title, url, quote)
+});
 
 /**
  * Exceptions to the notation CLDR gives a currency's home, the rules central banks set for their
@@ -9012,9 +9018,10 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		decimal: '$',
 		decimalScale: 1000,
 		drawn: CIFRAO,
-		cite: wiki(
-			'Portuguese real',
-			'In figures, a mil-réis was written as 1$000, with the cifrão or $ sign functioning as a decimal point for monetary amounts, so that 60,500 réis would be written as 60$500 or 60.5 milréis.'
+		cite: read(
+			'Relatorio sobre a epidemia de cholera-morbus no Hospital de Sant’Anna em 1856 (Lisbon, Imprensa Nacional, 1858), p. 120',
+			'https://archive.org/details/b2234648x/page/n127',
+			'o tratamento de cada doente veio a importar em 3$547 réis'
 		)
 	},
 	'X-BRS': {
@@ -9022,10 +9029,11 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		decimalScale: 1000,
 		lead: 'Rs',
 		drawn: CIFRAO,
-		cite: wiki('Brazilian real (old)', [
-			'In amounts of 1,000 réis and over, the "Rs" remained as the prefix, but the cifrão',
-			'was inserted just after the thousands digit'
-		])
+		cite: read(
+			'Relatorio da Directoria Provisoria da Companhia Mogyana (Mogi Mirim, Typographia do Progresso, 1873), p. 4',
+			'https://archive.org/details/ciamogiana1873set/page/n3',
+			'entrando para o cofre da Companhia a quantia de Rs. 107:910$000'
+		)
 	},
 	// Written after the amount, with no space: “Giá 600,000đ”.
 	'X-SVP': {
@@ -10217,25 +10225,39 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 		)
 	},
 	// CLDR gives the escudo's "$" separator for Portugal and Cape Verde; their former colonies'
-	// escudos were written the same way.
+	// escudos were written the same way. Print of the escudo's years has both one stroke and two (R-081).
 	CVE: escudo('is the official sign of the Cape Verdean escudo (ISO 4217: CVE)'),
-	PTE: escudo('the cifrão continued to be used as the decimal separator'),
+	PTE: escudoRead(
+		'Raridade Camilliana: A bella portuense (publisher’s notice, Lisbon, 1916), bound in Camilliana: descrição bibliográfica (Porto, Empresa Literária e Tipográfica, 1916)',
+		'https://archive.org/details/camillianadescri00santuoft/page/n144',
+		'6 exemplares » » Japão, cada . . 4$00'
+	),
 	TPE: escudo(['East Timor (1958–1975)', 'all using the cifrão as decimals separator']),
-	MZE: escudo(['Mozambique (1914–1980)', 'all using the cifrão as decimals separator']),
-	GWE: escudo(['Portuguese Guinea (1914–1975)', 'all using the cifrão as decimals separator']),
+	MZE: escudoRead(
+		'Moçambique, província portuguesa de ontem e de hoje (Vila Nova de Famalicão, Centro Gráfico, 1962), p. 294',
+		'https://archive.org/details/dli.ernet.535207/page/n147',
+		'nos foi pago ao preço médio de 8.473$33 por tonelada'
+	),
+	GWE: escudoRead(
+		'Boletim Cultural da Guiné Portuguesa, vol. 11, no. 42 (Bolama, Imprensa Nacional da Guiné, 1956), p. 142',
+		'https://archive.org/details/dli.ernet.448002/page/n72',
+		'Indústrias em regime tributário especial … 257.879$80'
+	),
 	'X-AOE': escudo([
 		'Angola (1914–1928 and 1958–1977)',
 		'all using the cifrão as decimals separator'
 	]),
 	// R-082.
-	'X-AOP': escudo([
-		'Angola (1914–1928 and 1958–1977)',
-		'all using the cifrão as decimals separator'
-	]),
-	'X-STE': escudo([
-		'São Tomé and Príncipe (1914–1977)',
-		'all using the cifrão as decimals separator'
-	]),
+	'X-AOP': escudoRead(
+		'Angola: notas e comentários dum colono (Lisbon, 1926), p. 99',
+		'https://archive.org/details/angolanotasecome00ferr/page/n140',
+		'um quilo de milho por $60 (ou mesmo por Esc. 1$00, como aconteceu êste ano em certa altura)'
+	),
+	'X-STE': escudoRead(
+		'S. Tomé e Príncipe (Lisbon, Tipografia da Cooperativa Militar, 1918), p. 69',
+		'https://archive.org/details/dli.ernet.535202/page/n34',
+		'Em 1905, exportaram-se 126.601 k. de quina no valor de 29.320$20'
+	),
 	'X-INE': escudo(['Portuguese India (1958–1961)', 'all using the cifrão as decimals separator']),
 	ILR: {
 		drawn:

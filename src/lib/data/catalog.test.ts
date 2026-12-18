@@ -314,6 +314,9 @@ describe('named multiples (multiples.ts)', () => {
 		for (const id of ['PTE', 'CVE', 'MZE', 'GWE', 'TPE', 'X-AOE', 'X-AOP', 'X-STE', 'X-INE'])
 			expect(index.get(id), id).toMatchObject({ symbol: '$', notation: { decimal: '$' } });
 		expect(index.get('X-AOE')?.drawn).toMatch(/cifrão/);
+		// Two strokes, read on pages of their own years (R-081).
+		for (const id of ['X-PTR', 'X-BRS', 'PTE', 'MZE', 'GWE', 'X-AOP', 'X-STE'])
+			expect(index.get(id)?.drawn, id).toMatch(/two strokes/);
 		// The $ cited to Cajori's reading of the manuscripts, with the ps it grew from (R-059).
 		expect(index.get('X-XSD')).toMatchObject({ symbol: '$', symbolSource: 'document' });
 		expect(index.get('X-XSD')?.symbolNote).toMatch(/ps or p/);
