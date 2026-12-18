@@ -4173,6 +4173,14 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
 - **Found since (2026-12-17):** the East African florin, the Saidi rial, the Moroccan rial, the Babylonian shekel's
   200s BCE (Antiochos II, Seleucia on the Tigris) and the Algerian franc's 1800s (notes of 1880 and 1884). The
   Gibraltar pound now starts in 1898, so its 1700s no longer count.
+- **Searched without result, 2026-12-18 (third round):** for the somalo, the _Rivista italiana di numismatica_ of 1950–1953
+  (socnumit.org; scans, searched by OCR) has no picture of it. Its 1952–53 volume, p. 85, gives 31,480,000 "somali"
+  struck, "coniati nel 1940"; its table on p. 87 has 31,488,544 foreign and colonial coins in 1950 and 4,516,200 in 1940,
+  so 1940 is probably a misprint for 1950 (an inference). Pagani's _Monete italiane_ (1965; Internet Archive,
+  `moneteitalianeda00paga`) is for borrowers only and was not read. For the gourde of 1870–1872, the Banque de la
+  République d'Haïti's site, its museum page and its archived banknote page show modern notes only. Not answered or not
+  readable by script: the Library of Congress, dLOC, the New York Public Library, and DigitaltMuseum without an owner
+  filter.
 - **Still open:** `X-SOM`, `X-HTB`, the Azorean real's 1700s, and the other
   centuries above. Searched without result on 2026-12-17: KENOM (a few terms each) for the Haitian, Majorcan, Catalan and
   Viennese gaps. MOTAT's Gambian coins of 1966 are all rights reserved, and Canterbury Museum's somalo has unknown
