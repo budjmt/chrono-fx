@@ -2939,6 +2939,22 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'ANS 1950.122.509. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
 	},
+	'Portuguese India rupia, 1881 (ANS 1956.163.1586)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1956/1956.163.1586.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1956.163.1586',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1956.163.1586. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
+	'Angola 1,000 reis note, 1909 (ANS 1987.88.11)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1987/1987.88.11.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1987.88.11',
+		license: 'Public domain (PDM 1.0)',
+		licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+		author: 'ANS 1987.88.11. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -7218,6 +7234,11 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Portuguese Angola, 1 makuta 1814.jpg',
 			shape: 'coin',
 			alt: 'Copper makuta of Portuguese Angola, 1814'
+		},
+		{
+			file: 'Angola 1,000 reis note, 1909 (ANS 1987.88.11)',
+			shape: 'note',
+			alt: '1,000 réis note of the Luanda branch of the Banco Nacional Ultramarino, 1 March 1909 (American Numismatic Society)'
 		}
 	],
 	'X-ESM': [
@@ -7251,6 +7272,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'IPT001.JPG',
 			shape: 'coin',
 			alt: '1 rupia coin of Portuguese India with King Carlos I, about 1900'
+		},
+		{
+			file: 'Portuguese India, 0.5 tanga 1903, Carlos I.jpg',
+			shape: 'object',
+			alt: 'Half tanga of Portuguese India with King Carlos I, 1903 (both sides)'
+		},
+		{
+			file: 'Portuguese India rupia, 1881 (ANS 1956.163.1586)',
+			shape: 'coin',
+			alt: 'Silver rupia of Portuguese India with King Luís I, 1881 (American Numismatic Society)'
 		}
 	],
 	'X-STE': [
@@ -8114,6 +8145,14 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Coins of Iceland Island 25 aurar 1925 10 aurar 1922.jpg',
 			shape: 'object',
 			alt: '10 aurar coins of 1922 and a 25 aurar coin of 1925 (both sides)'
+		}
+	],
+	'X-SYL': [
+		{
+			file: '1 сирийский фунт 1994 (аверс).jpg',
+			shape: 'coin',
+			crop: { x: 0.12, y: 0.035, width: 0.63, height: 0.54 },
+			alt: '1 pound coin of Syria, 1994'
 		}
 	],
 	'X-ITM': [

@@ -520,6 +520,10 @@ Also from the American Numismatic Society on 2026-12-18 (public domain): Grenada
 Second pictures were added the same day for the Belgian Congo franc (ANS, CC BY-NC), the Paraguayan peso, the
 Pakistani rupee and the Icelandic króna. Commons's Icelandic 5 aurar of 1946 is the dealer cgb's and was not used.
 
+The Portuguese Indian rupia (ANS 1881 rupia, a half tanga of 1903), the Angolan real (a Luanda note of 1909, ANS) and
+the Syrian pound (a coin of 1994) also gained pictures. The ANS's Goan 300 réis of 1834 is listed as a pattern and
+was not used.
+
 The French Indian rupee and the Danish West Indian rigsdaler no longer show the flags of British India
 and the U.S. Virgin Islands (`NO_FLAG`): their icons are their own note and coin.
 
