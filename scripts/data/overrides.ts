@@ -9773,6 +9773,42 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'仍て廿五両一歩二朱と銀一匁と知るなり'
 		)
 	},
+	AOK: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Diário da República (Angola), series I, no. 217, 13 September 1978, its price',
+			'https://faolex.fao.org/docs/pdf/ang51567.pdf',
+			'Preço deste número — Kz 4.00'
+		)
+	},
+	GWP: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Boletim Oficial (Guinea-Bissau), no. 3, 15 January 1977, its subscriptions',
+			'https://faolex.fao.org/docs/pdf/gbs209812.pdf',
+			'Fixada em PG. 600,00 a assinatura anual para os Serviços Públicos.'
+		)
+	},
+	'X-GPF': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Annuaire de la Guadeloupe et dépendances (Basse-Terre, 1860), p. 127, postage within the colony',
+			'https://archive.org/details/bub_gb_9jZFAAAAYAAJ/page/n134',
+			'sont taxés 80 centimes ou 1 fr. 20 cent. pour chaque 100 grammes'
+		)
+	},
+	'X-VID': {
+		position: 'before',
+		space: false,
+		cite: read(
+			'St. Croix Avis (Christiansted), 4 January 1870, report of the St. Croix Savings Bank',
+			'https://www.loc.gov/resource/sn84037526/1870-01-04/ed-1/?sp=1',
+			'Amount of former deposits.. $325,137 06'
+		)
+	},
 	'X-MUD': {
 		position: 'before',
 		space: true,
@@ -11450,6 +11486,78 @@ export const CITED_SYMBOLS: Record<
 			'塵劫記 (Jinkōki), Osaka, Kawachiya Tokubei and others, late Edo period, Tohoku University’s copy, image 10, a sum on changing silver into gold',
 			'https://touda.tohoku.ac.jp/collection/en/database/library/public/10020000004727',
 			'仍て廿五両一歩二朱と銀一匁と知るなり'
+		)
+	},
+	AOK: {
+		symbol: 'Kz',
+		cite: read(
+			'Diário da República (Angola), series I, no. 217, 13 September 1978, its price',
+			'https://faolex.fao.org/docs/pdf/ang51567.pdf',
+			'Preço deste número — Kz 4.00'
+		)
+	},
+	GWP: {
+		symbol: 'PG',
+		cite: read(
+			'Boletim Oficial (Guinea-Bissau), no. 3, 15 January 1977, its subscriptions',
+			'https://faolex.fao.org/docs/pdf/gbs209812.pdf',
+			'Fixada em PG. 600,00 a assinatura anual para os Serviços Públicos.'
+		)
+	},
+	NIC: {
+		symbol: 'C$',
+		cite: read(
+			'La Gaceta (Nicaragua), 28 March 1990, its price',
+			'https://sajurin.enriquebolanos.org/docs/G-1990-03-28.pdf',
+			'Valor C$ 15,000.00'
+		)
+	},
+	'X-GPF': {
+		symbol: 'fr.',
+		cite: read(
+			'Annuaire de la Guadeloupe et dépendances (Basse-Terre, 1860), p. 127, postage within the colony',
+			'https://archive.org/details/bub_gb_9jZFAAAAYAAJ/page/n134',
+			'sont taxés 80 centimes ou 1 fr. 20 cent. pour chaque 100 grammes'
+		)
+	},
+	'X-VID': {
+		symbol: '$',
+		cite: read(
+			'St. Croix Avis (Christiansted), 4 January 1870, report of the St. Croix Savings Bank',
+			'https://www.loc.gov/resource/sn84037526/1870-01-04/ed-1/?sp=1',
+			'Amount of former deposits.. $325,137 06'
+		)
+	},
+	'X-YUG': {
+		symbol: 'дин',
+		cite: read(
+			'Službeni glasnik Republike Srbije (Belgrade), no. 5, 12 January 1994, p. 1, highest flour prices',
+			'https://slgl.pravno-informacioni-sistem.rs/api/Prins/viewAct/600450',
+			'брашно Тип „850“ 17.600 дин/кг.'
+		)
+	},
+	'X-YUO': {
+		symbol: 'дин.',
+		cite: read(
+			'Službeni glasnik Republike Srbije (Belgrade), no. 115, 30 December 1993, its price',
+			'https://slgl.pravno-informacioni-sistem.rs/api/Prins/viewAct/596100',
+			'Цена овог броја 480.000.000 дин. (6 табака)'
+		)
+	},
+	YUM: {
+		symbol: 'дин.',
+		cite: read(
+			'Službeni glasnik Republike Srbije (Belgrade), no. 40, 8 September 1997, its price',
+			'https://slgl.pravno-informacioni-sistem.rs/api/Prins/viewAct/597500',
+			'Цена овог броја 7 дин.'
+		)
+	},
+	YUR: {
+		symbol: 'дин.',
+		cite: read(
+			'Službeni glasnik Republike Srbije (Belgrade), no. 2, 6 January 1993, its subscription',
+			'https://slgl.pravno-informacioni-sistem.rs/api/Prins/viewAct/591000',
+			'Годишња претплата 45.000 дин. (аконтација)'
 		)
 	},
 	'X-MUD': {

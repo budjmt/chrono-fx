@@ -3155,12 +3155,26 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   _Revista michaelense_ (Ponta Delgada, 1918), but the amounts checked are not shown to be in island money; HRD, the
   _Narodne novine_ online, whose decisions of December 1991 write "dinara". Rejected: the "$ 4" that the text layer of
   _La Época_ (La Paz, 23 August 1845) gives, which the page has as "ó á".
+  An eighth pass, 2026-12-18, mostly from official gazettes' own prices: AOK `Kz` (1978), GWP `PG` (1977), NIC `C$`
+  (28 March 1990; the mastheads of 1988 to February 1990 have a C with a stroke through it, but the notices of
+  26 February 1990 also print `C$`), X-GPF `fr.` (1860), X-VID `$` (1870), and the Yugoslav dinars YUR, X-YUO and
+  YUM `дин.` and X-YUG `дин`. The last is from a price list, "дин/кг", of the three weeks it was money; the
+  gazette's masthead of those weeks has "д." and "динара". Leads:
+  - X-MQF: "1 fr. 30" in _La Martinique en 1910_ (Mâcon and Paris), so not the island's printing. The _Annuaire de la
+    vie martiniquaise_ of 1936 (Fort-de-France, `MMC16033`) is on manioc.org, but its 85 MB file stopped at about 4 MB
+    each time; the _Annuaire_ of 1893 is there too.
+  - HRD: the National Bank of Croatia's report for 1992 writes `HRD`, the code itself ("55 HRD/DEM").
+  - X-GNR: the Guinean government's site for its _Journal officiel_ has issues of 1920–45 and from 1994; none of the
+    1960s was found.
+  - X-PGM: "88000 Mk." in _Deutsch-Neuguinea_ (W. Süsserott, 1901, `deutschneuguine00tappgoog`), German printing. The colony's _Amtsblatt_ is
+    at the National Library of Australia (`nla.obj-60438915`), not yet read.
+  - X-ERT: "5 talleri" as a word in Italian books of the 1890s; a sign is wanted.
+  - LTT: the Lithuanian register shows a bot check, so it was left alone.
+
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
-  - **The successor's sign, from an article the two share:** NIC `C$`; X-LAL `₭`;
-    X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
-  - **In the infobox but not the text:** the later Yugoslav dinars (X-YUO, X-YUG, YUR, YUM) `din.`/`дин.`.
+  - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.
   - **Found only in writing from abroad:** X-AFR `Kabuli Rs.` (and "Rs. 100 Kabuli" in British
-    legation papers of 1932); AOK `Kz`; X-LRK `k.`; X-THS `Tl.`. Each needs the same sign in the country's own writing.
+    legation papers of 1932); X-LRK `k.`; X-THS `Tl.`. Each needs the same sign in the country's own writing.
   - **Found but not yet enough:** X-QDR `QDR`, in K. G. Fenelon's _The United Arab
     Emirates_ (London, 1973), a lending-library copy whose text is not open; X-KHL
     `Rls`, in English-language IMF and ECAFE reports (1956, 1966), not Cambodian writing; French writing of
@@ -3876,6 +3890,7 @@ P3 · Suited to: Codex (images and documents), or Deep Research · Origin: R-059
   "Notas Retiradas de Circulação", issues of 1989 to 2015) show no `$` at all, only "ESCUDOS". The decrees and laws of
   1995 to 2005 that the bank put on its site write "100.000.000$00" with the ordinary one-stroke sign. So `CVE` takes
   the standard `$` too, citing the _Boletim Oficial_ of 1995.
+- **Portuguese India's notes, 2026-12-18:** the 100 escudos of 1959 (Wikimedia Commons) has no `$`, only "CEM ESCUDOS".
 - **Left:** a page for `X-INE` (none found for 1959–61); the other currencies'
   banknotes and coins, not examined.
 
