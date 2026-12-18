@@ -4690,8 +4690,10 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   of 1884, Honduras's decree 102 of 1926. Secondary sources disagree on the peso's rate to the lempira (1 or 2).
 - **Malta (Claude Code, 2026-12-18):** `MTP→MTL` cites Act XX of 1971, which the user saved by hand, and is dated 16 May 1972 instead of the year alone,
   from a University of Malta library record. It stays at B: the act leaves the day to a notice in the Gazette, not found. The central bank's currency
-  page gives the same day, but refuses scripts. The State Bank of Pakistan's circular on Sudan, also saved by hand, is only the covering letter:
-  the Central Bank of Sudan's announcement is its attachment of eight pages, still wanted for `SDD→SDG`.
+  page gives the same day, but refuses scripts.
+- **Sudan (Claude Code, 2026-12-18):** `SDD→SDG` rises to A from the Central Bank of Sudan's announcement, annexed to the State Bank of Pakistan's
+  EPD Circular Letter 07 of 2007, which the user saved by hand: introduced on 10 January 2007 at 100 dinars, beside the dinar until 30 June.
+  It also gives ten old pounds to the dinar, now listed with `SDP→SDD`, which stays at B: its day, 8 June 1992, still rests on Wikipedia.
 - **Leads:** Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
   5 April 2024, where the app has 8 April, but not the figure 2,498.7242. The Bank of Guatemala gives 60 pesos to the quetzal, without a day.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and

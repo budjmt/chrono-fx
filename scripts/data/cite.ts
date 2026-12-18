@@ -3444,6 +3444,20 @@ export const BOOKS = {
 		file: '.cache/books/act-no-20-of-1971-central-bank.pdf',
 		offset: 0
 	},
+	// The scan's text layer is unreadable, so the two pages cited are read by OCR.
+	'sd-cbos-2007': {
+		citation:
+			'Central Bank of Sudan, announcement on the introduction of the new national currency and withdrawal of the old currency, annex to State Bank of Pakistan, EPD Circular Letter No. 07 of 2007 (20 April 2007)',
+		url: 'https://www.sbp.org.pk/assets/documents/circulars/EPD-2007-CL7-Annex.pdf',
+		file: '.cache/books/EPD-2007-CL7-Annex.pdf',
+		offset: 0,
+		ocrPages: [3, 5],
+		// Checked against the page images; paragraph 2 on p. 5 repeats the date.
+		fixes: [
+			['introduced on, 10/04/2007 AD', 'introduced on 10/01/2007 AD'],
+			['(Le. lem old Sudaiucse pounds)', '(i.e. ten old Sudanese pounds)']
+		]
+	},
 	'py-regimen-1943': {
 		citation:
 			'El régimen monetario orgánico de la República del Paraguay (Asunción: Editorial Guarania, 1943), with Decree-Law No. 655 of 5 October 1943',

@@ -1946,8 +1946,22 @@ export const LINEAGE: LineageLink[] = [
 		)
 	),
 	link('SUR', 'RUR', '1992-01-01', 1, 'B', { ...WIKI('Russian ruble'), note: 'At par' }),
-	link('SDP', 'SDD', '1992-06-08', 10, 'B', WIKI('Sudanese dinar')),
-	link('SDD', 'SDG', '2007-01-10', 100, 'B', WIKI('Sudanese dinar')),
+	link('SDP', 'SDD', '1992-06-08', 10, 'B', {
+		...WIKI('Sudanese dinar'),
+		// R-113: the central bank gives the ratio, in passing, but not the day.
+		seeAlso: ALSO(
+			'SDP → SDD',
+			book('sd-cbos-2007', 3, 'one Sudanese dinar (i.e. ten old Sudanese pounds)')
+		)
+	}),
+	link('SDD', 'SDG', '2007-01-10', 100, 'A', {
+		...OFFICIALS(
+			'SDD → SDG',
+			book('sd-cbos-2007', 5, 'The pound will be introduced on 10/01/2007 AD'),
+			book('sd-cbos-2007', 3, 'One Sudanese pound equals one hundred Sudanese dinars')
+		),
+		note: 'The dinar stayed legal tender beside the pound until 30 June 2007'
+	}),
 	link('SRG', 'SRD', '2004-01-01', 1000, 'A', {
 		...OFFICIALS(
 			'SRG → SRD',

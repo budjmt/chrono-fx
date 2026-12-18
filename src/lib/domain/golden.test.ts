@@ -4881,7 +4881,9 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['ZRZ', 'ZRN', '1993-10-22', 'A'],
 			['GQE', 'XAF', '1985-01-01', 'A'],
 			['X-SRP', 'X-RNP', '1956', 'B'],
-			['MTP', 'MTL', '1972-05-16', 'B']
+			['MTP', 'MTL', '1972-05-16', 'B'],
+			['SDD', 'SDG', '2007-01-10', 'A'],
+			['SDP', 'SDD', '1992-06-08', 'B']
 		] as const)
 			expect(link(from, to)).toMatchObject({ date, tier });
 		expect(link('BRB', 'BRC').source).toBe('lineage-br-dl-2283-1986');
