@@ -121,7 +121,9 @@ describe('issuers', () => {
 	it('files earlier states under the countries they lie within, without their flags', () => {
 		const venice = index.get('X-XVD')!;
 		expect(venice.issuers).toEqual(['IT']);
-		expect(venice.notation).toBeUndefined();
+		expect(venice.notation).toEqual({ position: 'before', space: true });
+		// No cited writing yet, so it doesn't take the Italian style of today.
+		expect(index.get('X-ITP')!.notation).toBeUndefined();
 		expect(index.get('X-XAR')!.issuers).toEqual(['GR']);
 		expect(index.get('X-XLT')!.icon?.kind).toBe('coin');
 	});
@@ -486,7 +488,14 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 			GEK: 'კუპ.',
 			CSD: 'din.',
 			'X-ROU': 'lei',
-			'X-INH': 'Pags.'
+			'X-INH': 'Pags.',
+			UGS: 'Shs.',
+			'X-XVD': 'duc.',
+			'X-DEA': 'Alb.',
+			'X-ESB': 'll.',
+			'X-ESV': 'libras',
+			'X-XRG': 'fl.',
+			'X-RUM': 'рублев'
 		};
 		for (const [id, symbol] of Object.entries(signs))
 			expect(index.get(id), id).toMatchObject({ symbol, symbolSource: 'document' });
@@ -550,6 +559,13 @@ describe('older currencies’ signs, from writing of their own years (CITED_SYMB
 		expect(index.get('CSD')?.notation).toMatchObject({ position: 'after', space: true });
 		expect(index.get('X-ROU')?.notation).toMatchObject({ position: 'before', space: true });
 		expect(index.get('X-INH')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('UGS')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-XVD')?.notation).toMatchObject({ position: 'before', space: true });
+		expect(index.get('X-DEA')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-ESB')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-ESV')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-XRG')?.notation).toMatchObject({ position: 'after', space: true });
+		expect(index.get('X-RUM')?.notation).toMatchObject({ position: 'after', space: true });
 		// No document of its years found yet (R-057).
 		expect(index.get('TMM')?.symbol).toBeUndefined();
 	});

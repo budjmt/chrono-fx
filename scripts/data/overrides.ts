@@ -9469,6 +9469,69 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'To hold it on the same terms as the present Renter, for the two years unexpired of his lease. Pags. 1675'
 		)
 	},
+	UGS: {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Republic of Uganda, Annual Report of the Agriculture Department for 1967, p. 7, the price of cured tobacco',
+			'https://archive.org/details/annual-report-of-the-department-of-agriculture-uganda_1967_0/page/n12',
+			'The average price per lb. of cured leaf was Shs. 3/21.'
+		)
+	},
+	'X-XVD': {
+		position: 'before',
+		space: true,
+		cite: read(
+			'Luca Pacioli, Summa de arithmetica (Venice, Paganino de Paganini, 1494), distinctio nona, tractatus x, a sum on cloth',
+			'https://archive.org/details/A335068/page/n409',
+			'e poi spese duc̃.20.'
+		)
+	},
+	'X-DEA': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Vollständige Sammlung deren die Verfassung des Hohen Erzstifts Cölln betreffender Stucken, vol. 1 (Cologne, 1772), p. 110, boat fares between Cologne and Bonn',
+			'https://archive.org/details/10490453bsb/page/n131',
+			'und jede Person, so darin hinunterfahret, gleichfals zahlen 8. Alb.'
+		)
+	},
+	'X-ESB': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Reglas breus de arithmetica (Barcelona, Jaume Cendrat, 1596), fol. 29, the price of a quintal',
+			'https://archive.org/details/ARes28706/page/n84',
+			'29. ll. 18. ſs. lo quintar.'
+		)
+	},
+	'X-ESV': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Bordázar, Proporción de monedas, pesos i medidas (Valencia, 1736), p. 100, the money of Valencia',
+			'https://archive.org/details/proporciondemone00bord/page/n127',
+			'El doblon de à 4. vale 80. reales de plata, ò 10. libras.'
+		)
+	},
+	'X-XRG': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Ein newe und wolgegründte Underweisunge aller Kauffmans Rechnung (Frankfurt, Christian Egenolff, 1544), a sum on wax',
+			'https://archive.org/details/ldpd_6422765_000/page/n108',
+			'Item jr drei kauffen 1. ct. Wachs vmb 14. fl. 6. ß.'
+		)
+	},
+	'X-RUM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Магницкий, Арифметика (Moscow, 1703), a sum on money lent',
+			'https://archive.org/details/01004091683/page/n57',
+			'пришло в раздачу 106 рублев'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -10929,6 +10992,64 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/lettersforcultur00andeiala/page/n10',
 			'To hold it on the same terms as the present Renter, for the two years unexpired of his lease. Pags. 1675'
 		)
+	},
+	UGS: {
+		symbol: 'Shs.',
+		cite: read(
+			'Republic of Uganda, Annual Report of the Agriculture Department for 1967, p. 7, the price of cured tobacco',
+			'https://archive.org/details/annual-report-of-the-department-of-agriculture-uganda_1967_0/page/n12',
+			'The average price per lb. of cured leaf was Shs. 3/21.'
+		)
+	},
+	'X-XVD': {
+		symbol: 'duc.',
+		cite: read(
+			'Luca Pacioli, Summa de arithmetica (Venice, Paganino de Paganini, 1494), distinctio nona, tractatus x, a sum on cloth',
+			'https://archive.org/details/A335068/page/n409',
+			'e poi spese duc̃.20.'
+		)
+	},
+	'X-DEA': {
+		symbol: 'Alb.',
+		cite: read(
+			'Vollständige Sammlung deren die Verfassung des Hohen Erzstifts Cölln betreffender Stucken, vol. 1 (Cologne, 1772), p. 110, boat fares between Cologne and Bonn',
+			'https://archive.org/details/10490453bsb/page/n131',
+			'und jede Person, so darin hinunterfahret, gleichfals zahlen 8. Alb.'
+		)
+	},
+	'X-ESB': {
+		symbol: 'll.',
+		cite: read(
+			'Reglas breus de arithmetica (Barcelona, Jaume Cendrat, 1596), fol. 29, the price of a quintal',
+			'https://archive.org/details/ARes28706/page/n84',
+			'29. ll. 18. ſs. lo quintar.'
+		)
+	},
+	'X-ESV': {
+		symbol: 'libras',
+		cite: read(
+			'Bordázar, Proporción de monedas, pesos i medidas (Valencia, 1736), p. 100, the money of Valencia',
+			'https://archive.org/details/proporciondemone00bord/page/n127',
+			'El doblon de à 4. vale 80. reales de plata, ò 10. libras.'
+		),
+		note: 'The book writes the word in full.'
+	},
+	'X-XRG': {
+		symbol: 'fl.',
+		cite: read(
+			'Ein newe und wolgegründte Underweisunge aller Kauffmans Rechnung (Frankfurt, Christian Egenolff, 1544), a sum on wax',
+			'https://archive.org/details/ldpd_6422765_000/page/n108',
+			'Item jr drei kauffen 1. ct. Wachs vmb 14. fl. 6. ß.'
+		)
+	},
+	'X-RUM': {
+		symbol: 'рублев',
+		cite: read(
+			'Магницкий, Арифметика (Moscow, 1703), a sum on money lent',
+			'https://archive.org/details/01004091683/page/n57',
+			'пришло в раздачу 106 рублев'
+		),
+		note: 'The quotation is in modern letters. The book writes the word in full in its sentences.'
 	},
 	'X-LTS': {
 		symbol: 'Lt',
