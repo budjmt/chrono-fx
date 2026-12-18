@@ -3273,10 +3273,14 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
     Protectorate, printed in Morocco, would settle it; its copies online need a login or refuse automated requests.
   - X-UAO: _Волинь_ (Rivne) cost 1 karbovanets in 1942, says Kyiv's Institute of Journalism; no scan was found.
 
-  A fourteenth pass, 2026-12-18 (4 signs): X-REF `fr.`, from a book on the island's produce, printed in Paris but
-  written as from the island ("nos forêts", "vaut ici"); X-ERT `talleri` and X-SOR `rupie`, both from decrees of Italy, which issued the coins and notes.
-  - X-AOG: the _Diário de Lisboa_ of 3 September 1947 quotes sugar advertisements from the colony's papers, "2,30
-    angolares cada quilo" (`cc_dl_05781.045.11262`, leaf 10). It is a Lisbon paper; one from Luanda is wanted.
+  A fourteenth pass, 2026-12-18 (6 signs): X-REF `fr.`, from a book on the island's produce, printed in Paris but
+  written as from the island ("nos forêts", "vaut ici"); X-ERT `talleri` and X-SOR `rupie`, both from decrees of Italy,
+  which issued the coins and notes; X-AOG `angolares`; X-MAR `douros`; X-DKM `Marck`. Notes:
+  - X-AOG: from a report sent from Luanda in January 1947 and printed in Lisbon. A paper printed in Angola would be
+    better.
+  - X-MAR: the app's rial is the douro of five pesetas hassani ("Le Douro (5 pesetas)", `lemaroc00saurgoog`, 1905), so
+    the "P. H." noted in earlier passes is a fifth of it and can't be its sign. `douros` is from the survey made for the
+    Residency, printed in Paris.
   - X-DKM: `Marck`, from a Copenhagen book of 1597. "Mk." has still been read only in a later edition.
 
   What is left are leads, not evidence; each needs a document of its own years writing an amount:

@@ -143,7 +143,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | VES      | Venezuelan Bolívar                        | A (9)  | A (9)  |                               | its years in the text                                                   |
 | VND      | Vietnamese Dong                           | A (9)  | A (9)  |                               | its years in the text                                                   |
 | X-AGC    | Antigua pound                             | D (4)  | A (9)  |                               | 600+ characters of text                                                 |
-| X-AOG    | Angolan angolar                           | B (7)  | A (9)  |                               | a symbol                                                                |
 | X-ATK    | Austrian krone                            | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-ATP    | Viennese pfund                            | C (5)  | A (9)  |                               | a symbol                                                                |
 | X-ATT    | Maria Theresa thaler                      | B (8)  | A (9)  |                               | a symbol                                                                |
@@ -185,7 +184,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-LRK    | Royal Lao kip                             | C (5)  | A (9)  | Royal Kip (1953)              | a symbol                                                                |
 | X-LVU    | Latvian ruble (1919–1922)                 | B (7)  | A (9)  |                               | a symbol                                                                |
 | X-LYP    | Libyan pound                              | B (8)  | A (9)  |                               | 600+ characters of text                                                 |
-| X-MAR    | Moroccan rial                             | B (7)  | A (9)  |                               | a symbol                                                                |
 | X-MQF    | Martinique franc                          | D (3)  | A (9)  |                               | a banknote or coin picture                                              |
 | X-MSC    | Montserrat pound                          | D (4)  | A (9)  |                               | 600+ characters of text                                                 |
 | X-MWP    | Malawian pound                            | A (9)  | A (9)  |                               | 600+ characters of text                                                 |
@@ -379,6 +377,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-AHK    | Austro-Hungarian krone                    | A (10) | A (10) |                               |                                                                         |
 | X-ALF    | Albanian gold franc                       | C (5)  | A (10) | Gold standard                 |                                                                         |
 | X-AOE    | Angolan escudo (1958–1977)                | B (8)  | A (10) |                               |                                                                         |
+| X-AOG    | Angolan angolar                           | B (8)  | A (10) |                               |                                                                         |
 | X-AOM    | Angolan real                              | B (8)  | A (10) |                               |                                                                         |
 | X-AOP    | Angolan escudo (1914–1928)                | B (8)  | A (10) |                               |                                                                         |
 | X-BCF    | Belgian Congo franc                       | C (6)  | A (10) |                               |                                                                         |
@@ -453,6 +452,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-LUR    | Luxembourg franc (1854–1941)              | A (9)  | A (10) |                               |                                                                         |
 | X-LVT    | Latvian lats (1922–1940)                  | A (9)  | A (10) |                               |                                                                         |
 | X-MAC    | Massachusetts pound                       | A (10) | A (10) |                               |                                                                         |
+| X-MAR    | Moroccan rial                             | B (8)  | A (10) |                               |                                                                         |
 | X-MDC    | Maryland pound                            | A (9)  | A (10) |                               |                                                                         |
 | X-MGC    | Madagascar–Comores CFA franc              | C (5)  | A (10) |                               |                                                                         |
 | X-MMR    | Burmese rupee                             | B (8)  | A (10) |                               |                                                                         |

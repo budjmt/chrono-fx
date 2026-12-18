@@ -10253,6 +10253,24 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'som en halff Daler / eller To Marck Danske'
 		)
 	},
+	'X-AOG': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Diário de Lisboa, 22 January 1947, a report sent from Luanda on Angola’s poll tax; image 8',
+			'https://archive.org/details/cc_dl_05780.044.11027/page/n8',
+			'pagamento do imposto anual de 150 angolares por cabeça'
+		)
+	},
+	'X-MAR': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Villes et tribus du Maroc, vol. 2, Casablanca et les Châouïa (for the Résidence générale of Morocco; Paris, 1915), land prices near Casablanca; image 62',
+			'https://archive.org/details/villesettribusdu02missuoft/page/n62',
+			'de 100 à 200 douros hassani la charrue'
+		)
+	},
 	'X-MUD': {
 		position: 'before',
 		space: true,
@@ -12295,6 +12313,23 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/den-kbd-pil-130018161193-001/page/n420',
 			'som en halff Daler / eller To Marck Danske'
 		)
+	},
+	'X-AOG': {
+		symbol: 'angolares',
+		cite: read(
+			'Diário de Lisboa, 22 January 1947, a report sent from Luanda on Angola’s poll tax; image 8',
+			'https://archive.org/details/cc_dl_05780.044.11027/page/n8',
+			'pagamento do imposto anual de 150 angolares por cabeça'
+		)
+	},
+	'X-MAR': {
+		symbol: 'douros',
+		cite: read(
+			'Villes et tribus du Maroc, vol. 2, Casablanca et les Châouïa (for the Résidence générale of Morocco; Paris, 1915), land prices near Casablanca; image 62',
+			'https://archive.org/details/villesettribusdu02missuoft/page/n62',
+			'de 100 à 200 douros hassani la charrue'
+		),
+		note: 'A douro was five pesetas hassani.'
 	},
 	'X-MUD': {
 		symbol: '$',
