@@ -9628,6 +9628,23 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			'仍て廿五両一歩二朱と銀一匁と知るなり'
 		)
 	},
+	'X-ESM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Leyes del quaderno nuevo de las rentas de las alcavalas (the Catholic Monarchs’ sales-tax laws; Salamanca, about 1498–1500), law 42',
+			'https://archive.org/details/A3350591/page/n24',
+			'so pena de dos mil mr̃s para la nuestra camara'
+		)
+	},
+	KRO: {
+		position: 'after',
+		cite: read(
+			'朝鮮日報 (Chosun Ilbo, Seoul), 2 October 1948, p. 1, the paper’s monthly price',
+			'https://archive.org/details/chosun-ilbo-1948.10.02m',
+			'月定購讀料 貳百圓'
+		)
+	},
 	MDL: {
 		position: 'after',
 		space: true,
@@ -11242,6 +11259,23 @@ export const CITED_SYMBOLS: Record<
 			'塵劫記 (Jinkōki), Osaka, Kawachiya Tokubei and others, late Edo period, Tohoku University’s copy, image 10, a sum on changing silver into gold',
 			'https://touda.tohoku.ac.jp/collection/en/database/library/public/10020000004727',
 			'仍て廿五両一歩二朱と銀一匁と知るなり'
+		)
+	},
+	'X-ESM': {
+		symbol: 'mrs.',
+		cite: read(
+			'Leyes del quaderno nuevo de las rentas de las alcavalas (the Catholic Monarchs’ sales-tax laws; Salamanca, about 1498–1500), law 42',
+			'https://archive.org/details/A3350591/page/n24',
+			'so pena de dos mil mr̃s para la nuestra camara'
+		),
+		note: 'The book prints the abbreviation with a stroke over the r.'
+	},
+	KRO: {
+		symbol: '圓',
+		cite: read(
+			'朝鮮日報 (Chosun Ilbo, Seoul), 2 October 1948, p. 1, the paper’s monthly price',
+			'https://archive.org/details/chosun-ilbo-1948.10.02m',
+			'月定購讀料 貳百圓'
 		)
 	},
 	'X-LTS': {
