@@ -483,6 +483,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.globalcustodian.com/bsi-changes-alpha-and-numeric-currency-codes-for-the-republic-of-serbia/',
 		html: true
 	},
+	'um-muniti-1972': {
+		citation:
+			'University of Malta, OAR@UM library record of A. Bonniċi, “Il-muniti l-ġodda u l-istorja ta’ Malta”, Leħen is-Sewwa (22 April 1972), abstract',
+		url: 'https://www.um.edu.mt/library/oar/handle/123456789/48064',
+		text: 'https://www.um.edu.mt/library/oar/handle/123456789/48064',
+		html: true
+	},
 	'at-bka-1925': {
 		citation: 'Austria, Federal Chancellery, “Jahr 1925”',
 		url: 'https://www.bundeskanzleramt.gv.at/bundeskanzleramt/besuchen-sie-uns/gang-der-geschichte/1925.html',
@@ -3394,6 +3401,12 @@ export const BOOKS = {
 		url: 'https://www.funcas.es/wp-content/uploads/Migracion/Articulos/FUNCAS_CIE/267art08.pdf',
 		file: '.cache/books/es-funcas-peseta.pdf',
 		offset: -64
+	},
+	'mt-act-20-1971': {
+		citation: 'Malta, Central Bank of Malta (Amendment) (No. 2) Act, 1971 (Act XX of 1971)',
+		url: 'https://parlament.mt/media/139113/act-no-20-of-1971-central-bank.pdf',
+		file: '.cache/books/act-no-20-of-1971-central-bank.pdf',
+		offset: 0
 	},
 	'py-regimen-1943': {
 		citation:

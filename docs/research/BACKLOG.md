@@ -4678,6 +4678,10 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   of 1892. No use: Bangladesh's Currency Order (P.O. 84 of 1972) gives neither the day nor the rate; the State Bank of Pakistan's circular on
   Sudan's pound and Malta's Central Bank Act refuse scripts (403). Nothing found online: Costa Rica's law of 1896, Venezuela's of 1879, Ecuador's
   of 1884, Honduras's decree 102 of 1926. Secondary sources disagree on the peso's rate to the lempira (1 or 2).
+- **Malta (Claude Code, 2026-12-18):** `MTP→MTL` cites Act XX of 1971, which the user saved by hand, and is dated 16 May 1972 instead of the year alone,
+  from a University of Malta library record. It stays at B: the act leaves the day to a notice in the Gazette, not found. The central bank's currency
+  page gives the same day, but refuses scripts. The State Bank of Pakistan's circular on Sudan, also saved by hand, is only the covering letter:
+  the Central Bank of Sudan's announcement is its attachment of eight pages, still wanted for `SDD→SDG`.
 - **Leads:** Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
   5 April 2024, where the app has 8 April, but not the figure 2,498.7242. The Bank of Guatemala gives 60 pesos to the quetzal, without a day.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and
