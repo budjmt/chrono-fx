@@ -89,6 +89,5 @@ Try again when the World Bank restores Nepal. Delete `.cache/sources/wb-FP.CPI.T
 
 ## Still open
 
-- **From 2015** (the "Unsettled" years in `scripts/data/price-years-accepted.ts`): Guinea 2015 and 2023–24, Guinea-Bissau 2017, St Lucia 2020, Mali 2018, Mozambique 2019–20, Rwanda
-  2017–24, Uganda 2015 and Zimbabwe 2022.
+- **From 2015:** checked in [the note on those years](2026-12-18-from-2015.md).
 - **Before 2015:** the older "Unsettled" years, Libya 1978–79, which the check can't see, and the rest of the 82 rows (gaps of 4 to 10%).

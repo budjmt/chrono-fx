@@ -86,17 +86,17 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'GN',
 		years: [2015, 2015],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Unsettled: the IMF’s months run backwards in late 2014; a correction is proposed (R-115).'
 	},
 	{
 		area: 'GN',
 		years: [2023, 2024],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Settled: the app has Conakry’s index, as the statistics office does; the outlook has the national one (R-115).'
 	},
 	{
 		area: 'GW',
 		years: [2017, 2017],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Settled: the BCEAO’s 1.0% is nearer the app than the outlook (R-115).'
 	},
 	{
 		area: 'HT',
@@ -135,7 +135,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'LC',
 		years: [2020, 2020],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Unsettled: the statistics office’s revised rates differ; a correction is proposed (R-115).'
 	},
 	{
 		area: 'LK',
@@ -175,7 +175,7 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'ML',
 		years: [2018, 2018],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Unsettled: the BCEAO’s rates differ; a correction is proposed (R-115).'
 	},
 	{
 		area: 'MM',
@@ -190,7 +190,11 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 		why: 'Harmless: the IMF’s months start part-way through the first year; the yearly index covers all of it (R-115).'
 	},
 	{ area: 'MV', years: [1990, 1990], why: 'Settled: the UN’s yearbook agrees (R-115).' },
-	{ area: 'MZ', years: [2019, 2020], why: 'Unsettled: looked at in R-022.' },
+	{
+		area: 'MZ',
+		years: [2019, 2020],
+		why: 'Settled: the central bank and a commercial bank are within 0.4 points of the app (R-115).'
+	},
 	{
 		area: 'NG',
 		years: [1976, 1978],
@@ -218,17 +222,17 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'RW',
 		years: [2017, 2018],
-		why: 'Unsettled: the outlook may have the urban index and the World Bank the whole country’s.'
+		why: 'Settled: the app has the whole country’s index; the outlook has the urban one (R-115).'
 	},
 	{
 		area: 'RW',
 		years: [2020, 2020],
-		why: 'Unsettled: the outlook may have the urban index and the World Bank the whole country’s.'
+		why: 'Settled: the app has the whole country’s index; the outlook has the urban one (R-115).'
 	},
 	{
 		area: 'RW',
 		years: [2022, 2024],
-		why: 'Unsettled: the outlook may have the urban index and the World Bank the whole country’s.'
+		why: 'Settled: the app has the whole country’s index; the outlook has the urban one (R-115).'
 	},
 	{
 		area: 'SC',
@@ -287,12 +291,12 @@ export const PRICE_YEARS_ACCEPTED: { area: string; years: [number, number]; why:
 	{
 		area: 'UG',
 		years: [2015, 2015],
-		why: 'Unsettled: the outlook differs and no third source was found.'
+		why: 'Settled: the statistics office’s own index agrees (R-115).'
 	},
 	{ area: 'YE', years: [1997, 1997], why: 'Settled: the UN’s yearbook agrees (R-115).' },
 	{
 		area: 'ZW',
 		years: [2022, 2022],
-		why: 'Unsettled: the statistics office changed its method in these years; see R-025.'
+		why: 'Unsettled: the IMF joins two indices in February 2022; a correction is proposed (R-115).'
 	}
 ];

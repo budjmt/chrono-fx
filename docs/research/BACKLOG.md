@@ -4624,6 +4624,9 @@ P2 · Suited to: Codex or Claude Code · Origin: [R-109](#r-109) (2026-12-18); s
 **Last cases before 2015 settled 2026-12-18 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-18-sierra-leone-and-last-cases.md)): Bahrain, the Bahamas, Mauritania, Serbia and Iran 1986 need no change. For Sierra Leone, the central bank's own
 rates for 2008–14 and 8.1% for 2015 are in, by the user's decision.
 
+**From 2015, checked 2026-12-18 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-18-from-2015.md)): Rwanda, Uganda, Mozambique, Guinea-Bissau 2017 and Guinea 2023–24
+need no change. Corrections are proposed for Guinea 2014–15, St Lucia 2020–25, Mali 2018–19 and Zimbabwe 2022, and wait for the user.
+
 - **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
   Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the rest, and the 82 rows of `weo-screen.csv` not yet examined.
 - **In code (Claude Code):** done. The World Bank file isn't refreshed: the new one drops Nepal 2017–2025 (see the note).
