@@ -11343,6 +11343,11 @@ export const CITED_SYMBOLS: Record<
 			'Gesetzblatt für die Freie Stadt Danzig 1923, no. 89 (7 November), p. 1189',
 			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS018825_66759990',
 			'Die amtliche Abkürzung für den Gulden ist G (ein großes lateinisches G ohne Punkt)'
+		),
+		also: read(
+			'Die landwirtschaftliche Produktion im Gebiet der Freien Stadt Danzig (1928), the sugar tax; image 30',
+			'https://archive.org/details/IA41556026_0122/page/n30',
+			'33 G auf 100 kg Reingewicht Zucker'
 		)
 	},
 	'X-ITS': {
@@ -11449,6 +11454,11 @@ export const CITED_SYMBOLS: Record<
 			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS026631_77813033/page/n1',
 			'Etatowa pensja téj posady, wynosi 1200 złp.'
 		),
+		also: read(
+			'Dziennik Urzędowy Województwa Mazowieckiego, no. 33, 18 July 1831, a fine; image 6',
+			'https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS025392_75579932/page/n6',
+			'na karę 10 do 50 złp skazanym zostanie'
+		),
 		note: 'złp. for złoty polski, the złoty of Congress Poland. zł. is found too, but złp. is the usual form in the Polish press of the 1820s to the 1860s; from the 1860s, zł. and złr. mostly meant the Austrian gulden (złoty reński) in Galicia.'
 	},
 	'X-PLL': {
@@ -11495,6 +11505,11 @@ export const CITED_SYMBOLS: Record<
 			'Statistički godišnjak FNRJ 1955, p. 466',
 			'https://archive.org/details/statisticki-godisnjak-srbije-i-crne-gore_1955_2/page/n469',
 			'U pretplati 10 brojeva 600 din. Cena po jednom broju 70 din.'
+		),
+		also: read(
+			'Blagovest, a religious monthly, 1952–1955, its subscription price; image 35',
+			'https://archive.org/details/blagovest_verski_mesecnik_1952-1955/page/n35',
+			'Godišnja pretplata je 150 din.'
 		)
 	},
 	YUD: {
@@ -11531,6 +11546,11 @@ export const CITED_SYMBOLS: Record<
 			'Õpetatud Eesti Selts 1838–1938 (1938), p. 56',
 			'https://archive.org/details/pbc.gda.pl.Opetatud_eesti_selts_1838_1938/page/n60',
 			'liikmemaksusid 2 kr. 50 senti ja protsente 0,42 senti — kokku 3 kr. 3,56 senti'
+		),
+		also: read(
+			'Estonian Address Calendar 1929, a notice of the Tallinna Krediit Pank; image 1',
+			'https://archive.org/details/EstonianAddressCalendar1929/page/n1',
+			'Aktsiakapital Kr. 1.290.000'
 		),
 		note: 'The society’s history restates its accounts of 1919 in kroons; the same page writes those of 1933 in full, “13.135.84 krooni”.'
 	},
@@ -11679,6 +11699,11 @@ export const CITED_SYMBOLS: Record<
 			'Neue Preußische Zeitung (Berlin), no. 195, 23 August 1851, front page',
 			'https://archive.org/details/per_kreuz-zeitung_neue-preuische-zeitung_1851-08-23_195/page/n0',
 			'fiel ein Gewinn von 200 Thlr. auf Nr. 38,914'
+		),
+		also: read(
+			'Neue Berliner Musikzeitung, 1862, its subscription price; image 10',
+			'https://archive.org/details/bub_gb_MeIsAAAAYAAJ/page/n10',
+			'Halbjährlich 3 Thlr.'
 		)
 	},
 	'X-DES': {
@@ -11735,6 +11760,11 @@ export const CITED_SYMBOLS: Record<
 			'El Diario (La Paz), no. 16065, 15 July 1951, front page',
 			'https://archive.org/details/el-diario-16065/page/n0',
 			'Edición de 12 páginas — Precio del ejemplar Bs. 5.—'
+		),
+		also: read(
+			'La Calle (La Paz), no. 279, 15 June 1937, a small advertisement; image 1',
+			'https://archive.org/details/la-calle-279/page/n1',
+			'Bs. 12,000 SE OFRECE EN anticresis'
 		)
 	},
 	'X-NOR': {
@@ -11759,7 +11789,19 @@ export const CITED_SYMBOLS: Record<
 			'Ministerstvo zahraničních věcí, Československá pomoc ruské a ukrajinské emigraci (Prague, 1924), p. 36',
 			'https://archive.org/details/ceskoslovenska_pomoc_ruske_a_ukrajinske_emigraci/page/n35',
 			'Na vydržování akademie poskytla vláda 100.000 Kč měsíčně'
-		)
+		),
+		also: [
+			read(
+				'Československé divadlo (Prague), 1923, the amateur theatres’ accounts; image 31',
+				'https://archive.org/details/ceskoslovenskedi8192unse/page/n31',
+				'svého jmění 2,141.732 Kč'
+			),
+			read(
+				'Cesty a cíle, 1925–1926, nos. 3–4, a publisher’s book prices; image 19',
+				'https://archive.org/details/cesty-a-cile_1925-1926_3-4/page/n19',
+				'Stran 144. Cena 12 Kč.'
+			)
+		]
 	},
 	'X-CSR': {
 		symbol: 'Kčs',
@@ -11767,6 +11809,11 @@ export const CITED_SYMBOLS: Record<
 			'Úřední svaz pro cizinecký ruch, Kam letos na dovolenou? Země Moravskoslezská (1946), p. 31',
 			'https://archive.org/details/kam_letos_na_dovolenou-zeme_moravskoslezska/page/n30',
 			'denní pense včetně ubytování 100 Kčs, snídaně 18 Kčs, oběd 25 Kčs'
+		),
+		also: read(
+			'Práce výzkumných ústavů lesnických ČSR, 1953, vol. 2, the cost of a power saw; image 22',
+			'https://archive.org/details/prace-vyzkumneho-ustavu-lesniho-hospodarstvi-a-myslivosti_1953_2/page/n22',
+			'30 Kčs/směnu'
 		)
 	},
 	'X-MMR': {
