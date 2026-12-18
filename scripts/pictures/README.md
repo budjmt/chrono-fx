@@ -517,6 +517,9 @@ Also from the American Numismatic Society on 2026-12-18 (public domain): Grenada
 1814, a dollar of 1777 stamped for Montserrat and an Antiguan merchants' farthing of 1836. Its Montserrat quarter
 1969.118.115 is recorded as a counterfeit and was not used. Newfoundland's cent of 1865 is the BnF's.
 
+Second pictures were added the same day for the Belgian Congo franc (ANS, CC BY-NC), the Paraguayan peso, the
+Pakistani rupee and the Icelandic króna. Commons's Icelandic 5 aurar of 1946 is the dealer cgb's and was not used.
+
 The French Indian rupee and the Danish West Indian rigsdaler no longer show the flags of British India
 and the U.S. Virgin Islands (`NO_FLAG`): their icons are their own note and coin.
 

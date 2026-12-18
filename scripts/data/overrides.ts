@@ -2931,6 +2931,14 @@ export const OUTSIDE_FILES: Record<string, OutsideFile> = {
 		author: 'ANS 1969.222.3407. American Numismatic Society',
 		via: 'MANTIS, the ANS collection database'
 	},
+	'Belgian Congo 5 francs, 1947 (ANS 1950.122.509)': {
+		image: 'https://numismatics.org/collectionimages/19501999/1950/1950.122.509.obv.noscale.jpg',
+		page: 'https://numismatics.org/collection/1950.122.509',
+		license: 'CC BY-NC 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+		author: 'ANS 1950.122.509. American Numismatic Society',
+		via: 'MANTIS, the ANS collection database'
+	},
 	'Dominica moco, 1798 (ANS 1996.31.1)': {
 		image: 'https://numismatics.org/collectionimages/19501999/1996/1996.31.1.obv.noscale.jpg',
 		page: 'https://numismatics.org/collection/1996.31.1',
@@ -5795,6 +5803,16 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Pakistan 2 rupees coin (Flickr, rchughtai)',
 			shape: 'coin',
 			alt: '2 rupee coin of Pakistan (Badshahi Mosque)'
+		},
+		{
+			file: 'YNK1033485 Pakistan-1-pice-1957.jpg',
+			shape: 'coin',
+			alt: '1 pice coin of Pakistan, 1957 (National Museum in Kraków)'
+		},
+		{
+			file: 'Pakistani one rupee coin 1948.JPG',
+			shape: 'coin',
+			alt: '1 rupee coin of Pakistan, 1948'
 		}
 	],
 	BYN: [
@@ -8075,6 +8093,27 @@ export const GALLERY_IMAGES: Record<string, CuratedPicture[]> = {
 			file: 'Monnaie - Terre neuve, colonie anglaise, Victoria, 1 cent, 1865 - btv1b11337459p (2 of 2).jpg',
 			shape: 'coin',
 			alt: '1 cent of Newfoundland, 1865 (Bibliothèque nationale de France)'
+		}
+	],
+	'X-BCF': [
+		{
+			file: 'Belgian Congo 5 francs, 1947 (ANS 1950.122.509)',
+			shape: 'coin',
+			alt: 'Brass 5 francs of the Belgian Congo with an elephant, 1947 (American Numismatic Society)'
+		}
+	],
+	'X-PYP': [
+		{
+			file: 'Paraguay, 4 centesimo, 1870.jpg',
+			shape: 'object',
+			alt: 'Copper 4 centésimos of Paraguay, 1870 (both sides)'
+		}
+	],
+	ISJ: [
+		{
+			file: 'Coins of Iceland Island 25 aurar 1925 10 aurar 1922.jpg',
+			shape: 'object',
+			alt: '10 aurar coins of 1922 and a 25 aurar coin of 1925 (both sides)'
 		}
 	],
 	'X-ITM': [
