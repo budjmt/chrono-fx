@@ -5524,6 +5524,28 @@ describe('golden: prices integrated on 2026-12-17 (R-009, R-020, R-022, R-078)',
 		near(amount(run(100, 'ZAR', 2003, 'ZAR', 2008)), 131.1, 1e-3); // was 122.1
 	});
 
+	it('takes official inflation for Sri Lanka 2024–2025, Malawi 2018 and Ghana 2018 (R-115)', () => {
+		const rate = (e: string, y: number) => {
+			const c = history.cpi[e]!;
+			return 100 * (c.values[y - c.start]! / c.values[y - 1 - c.start]! - 1);
+		};
+		// Central Bank of Sri Lanka 2025, p. 2; World Bank 2020, p. 37; World Bank 2019, p. 6.
+		for (const [e, y, r] of [
+			['LK', 2024, 1.6], // was -0.4
+			['LK', 2025, 0.2], // was -4.8
+			['MW', 2018, 9.2], // was 12.4
+			['GH', 2018, 9.8] // was 7.8
+		] as const) {
+			expect(rate(e, y)).toBeCloseTo(r, 2);
+			expect(tierAt(history.cpi[e]!, y)).toBe('B');
+		}
+		// The years on either side keep the World Bank's growth.
+		expect(rate('LK', 2023)).toBeCloseTo(16.54, 2);
+		expect(rate('MW', 2019)).toBeCloseTo(9.37, 2);
+		expect(rate('GH', 2019)).toBeCloseTo(7.14, 2);
+		near(amount(run(1000, 'LKR', 2023, 'LKR', 2025)), 1018, 1e-3); // was 948
+	});
+
 	it('carries on indices that stopped (R-009)', () => {
 		const rise = (e: string, a: number, b: number) => {
 			const c = history.cpi[e]!;

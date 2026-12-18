@@ -4548,7 +4548,7 @@ user decided.
 P2 · Suited to: Codex or Claude Code · Origin: [R-109](#r-109) (2026-12-18); see its handoff and the report's "Gaps"
 
 **Started 2026-12-18 by Claude Code** ([note](investigations/R-115-yearly-prices/2026-12-18-recent-years.md)): three recent faults, Sri Lanka 2024–25, Malawi
-2018 and Ghana 2018, proposed for correction and awaiting the user's decision. A plain refresh of the World Bank file would lose Nepal 2017–2025.
+2018 and Ghana 2018, corrected the same day by the user's decision (B). A plain refresh of the World Bank file would lose Nepal 2017–2025.
 
 - **Question:** Which of the cases without a second source are wrong? Start with Libya 1978–79, about 20% high for 15 months. Then Haiti 1993–97,
   Ethiopia 1996–97, Liberia 2004–05, DR Congo 1986–88 and 1996–97, Iran 1986–90 and the rest, and the 82 rows of `weo-screen.csv` not yet examined.

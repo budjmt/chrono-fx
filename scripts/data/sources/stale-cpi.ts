@@ -126,11 +126,11 @@ export const CPI_TAILS: Record<string, CpiTail> = {
 };
 
 /**
- * Years whose growth in the World Bank's data isn't the statistics office's, replaced by the office's
- * own yearly rates (percent). The years before and after keep the World Bank's growth.
+ * Years whose growth in the World Bank's data isn't the official one, replaced by the official
+ * yearly rates (percent). The years before and after keep the World Bank's growth.
  */
 export interface CpiRates {
-	source: 'statssa-cpi';
+	source: 'statssa-cpi' | 'cbsl-2025' | 'wb-mwi-2020' | 'wb-gha-2019';
 	rates: Record<number, number>;
 	tier: Tier;
 	note: string;
@@ -142,6 +142,25 @@ export const CPI_RATES: Record<string, CpiRates> = {
 		rates: { 2004: 1.4, 2005: 3.4, 2006: 4.7, 2007: 7.1, 2008: 11.5 },
 		tier: 'A',
 		note: 'South Africa’s official yearly inflation as its statistics office published it: 1.4% in 2004, 3.4%, 4.7%, 7.1%, and 11.5% in 2008. The World Bank’s index rises 6.8% less over these five years, for a reason not found.'
+	},
+	// R-115, the user's decision of 2026-12-18. The IMF's months change from the national index to Colombo's in September 2024.
+	LK: {
+		source: 'cbsl-2025',
+		rates: { 2024: 1.6, 2025: 0.2 },
+		tier: 'B',
+		note: 'Sri Lanka’s average inflation by its national index, as its central bank reports it: 1.6% in 2024 and 0.2% in 2025. The World Bank’s index falls by 0.4% and 4.8%. It appears to join the national index to Colombo’s in September 2024 without rescaling.'
+	},
+	MW: {
+		source: 'wb-mwi-2020',
+		rates: { 2018: 9.2 },
+		tier: 'B',
+		note: 'Malawi’s average inflation in 2018 was 9.2%, from a World Bank report of 2020; the IMF’s yearly figures agree. The World Bank’s index has 12.4%, for a reason not found.'
+	},
+	GH: {
+		source: 'wb-gha-2019',
+		rates: { 2018: 9.8 },
+		tier: 'B',
+		note: 'Ghana’s average inflation in 2018 was 9.8%, from a World Bank report of 2019; the IMF’s yearly figures agree. The World Bank’s index has 7.8%, for a reason not found.'
 	}
 };
 export const CPI_RATES_CITES = [
@@ -155,5 +174,28 @@ export const CPI_RATES_CITES = [
 			'2007 6,0 5,7 6,1 7,0 6,9 7,0 7,0 6,7 7,2 7,9 8,4 9,0 7,1',
 			'2008 9,3 9,8 10,6 11,1 11,7 12,2 13,4 13,7 13,1 12,1 11,8 9,5 11,5'
 		])
+	},
+	{
+		label: 'CPI LK 2024–2025 (Central Bank of Sri Lanka)',
+		cite: book(
+			'cbsl-aer-2025',
+			2,
+			'the annual average NCPI-based headline inflation in 2025 decelerated to 0.2% from 1.6% in 2024'
+		)
+	},
+	{
+		label: 'CPI MW 2018 (World Bank)',
+		cite: book('wb-mwi-2020', 37, [
+			'Macroeconomic Indicators 2016 2017 2018 2019 2020 2021',
+			'Consumer prices (annual average) 21.7 11.5 9.2 9.3 10.1 8.4'
+		])
+	},
+	{
+		label: 'CPI GH 2018 (World Bank)',
+		cite: book(
+			'wb-gha-2019',
+			6,
+			'Ghana’s average inflation rate in 2018 was 9.8 percent, which is lower than the level in 2017 (12.4 percent)'
+		)
 	}
 ];

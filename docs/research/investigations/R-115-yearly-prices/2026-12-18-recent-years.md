@@ -1,6 +1,6 @@
 # R-115 · Yearly prices: three recent faults, and the screen so far (2026-12-18, Claude Code)
 
-Follows [R-109](../R-109-part-year-prices/REPORT.md). Baseline `f4b18402`. Nothing in the app has changed. **Derived** marks my own arithmetic.
+Follows [R-109](../R-109-part-year-prices/REPORT.md). Baseline `f4b18402`. The three corrections below were made the same day, by the user's decision; "App" means the app before them. **Derived** marks my own arithmetic.
 "The app" has the World Bank's yearly index, which is the IMF's. WEO is the IMF's World Economic Outlook, October 2026.
 
 ## Three faults found
@@ -26,12 +26,12 @@ at the change. The evidence:
   30 October 2024.
 - The IMF's months rise 2.1% in the year to December 2025. The NCPI rose 2.9%.
 
-The official averages, 1.6% and 0.2%, are from the Central Bank of Sri Lanka's _Annual Economic Review 2025_: "annual average NCPI-based headline
-inflation in 2025 decelerated to 0.2% from 1.6% in 2024". **Seen in search extracts only.** The bank's site refuses automated requests (403, not
-retried), and the statistics office's timed out. The file to save by hand:
-<https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/aer/2025/en/Full_Text.pdf>.
+The official averages are from the Central Bank of Sri Lanka, _Annual Economic Review 2025_, p. 2: "the annual average NCPI-based headline inflation in
+2025 decelerated to 0.2% from 1.6% in 2024"
+(<https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/aer/2025/en/Full_Text.pdf>). Read from a copy in the user's cache, because the
+bank's site refuses automated requests (403, not retried).
 
-A second choice can be cited now. The World Bank's _Macro Poverty Outlook for Sri Lanka_ (October 2026), p. 2, "Inflation (consumer price index)", has 1.2 and
+A second choice was not taken. The World Bank's _Macro Poverty Outlook for Sri Lanka_ (October 2026), p. 2, "Inflation (consumer price index)", has 1.2 and
 −0.5 for 2024 and 2025 (<https://documents.worldbank.org/curated/en/099549510162682926/pdf/Bulk-0c2f7c5a-e50c-4519-b7f8-73dcd75a9af8.pdf>). The WEO
 has the same. These match the Colombo index, not the national one the app follows before 2024.
 
@@ -47,7 +47,7 @@ World Bank, _Fourth Ghana Economic Update_ (June 2019), PDF page 20: "On annual 
 than the level in 2017 (12.4 percent)" (<https://documents.worldbank.org/curated/en/395721560318628665/pdf/Fourth-Ghana-Economic-Update-Enhancing-Financial-Inclusion-Africa-Region.pdf>).
 The WEO has 9.8. Ghana changed its base to 2018 = 100, so a bad join there is likely (an inference).
 
-## Proposed change
+## The change (done)
 
 Three entries in `CPI_RATES` (`scripts/data/sources/stale-cpi.ts`), tier B, because each rate comes from a report and not the office's own table:
 LK 2024–25 (1.6, 0.2), MW 2018 (9.2) and GH 2018 (9.8). A golden test for each.

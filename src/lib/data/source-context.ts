@@ -1747,6 +1747,24 @@ export const CONTEXT: Record<
 		context:
 			'South Africa’s official yearly inflation for 2004–2008, as its statistics office published it. Used instead of the World Bank’s, which shows 6.8% less over the five years and prices falling in 2004.'
 	},
+	'cbsl-2025': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Sri Lanka’s average inflation in 2024 and 2025 by its national index. Used instead of the World Bank’s, which shows prices falling 5% over the two years.'
+	},
+	'wb-mwi-2020': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Malawi’s average inflation in 2018, used instead of the World Bank’s own index, which is about 3 points higher that year.'
+	},
+	'wb-gha-2019': {
+		group: 'prices',
+		tier: 'B',
+		context:
+			'Ghana’s average inflation in 2018, used instead of the World Bank’s own index, which is 2 points lower that year.'
+	},
 	'ons-cpi': {
 		group: 'prices',
 		tier: 'A',

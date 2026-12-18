@@ -286,6 +286,9 @@ const SHORT: Record<string, string> = {
 	'bis-cpi': 'BIS',
 	'ons-cpi': 'the ONS',
 	'statssa-cpi': 'Statistics South Africa',
+	'cbsl-2025': 'the Central Bank of Sri Lanka',
+	'wb-mwi-2020': 'the World Bank’s 2020 report',
+	'wb-gha-2019': 'the World Bank’s 2019 report',
 	'clio-cpi': 'Clio Infra',
 	'allen-unger-prices': 'Allen–Unger',
 	'allen-unger-japan': 'Allen–Unger (Mitsui Bunko)',
@@ -2241,7 +2244,7 @@ async function main() {
 			for (const [y, p] of ukCpi)
 				base.set(y, { value: p.value * link, source: 'ons-cpi', tier: p.tier });
 		}
-		// The statistics office's own rates for years the World Bank has wrong (R-001); later years keep their growth.
+		// Official rates for years the World Bank has wrong (R-001, R-115); later years keep their growth.
 		const official = CPI_RATES[e];
 		if (official) {
 			const years = Object.keys(official.rates).map(Number);

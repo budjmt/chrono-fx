@@ -164,6 +164,48 @@ export const SOURCES: Record<string, Source> = {
 			url: 'https://www.statssa.gov.za/publications/P0141/CPIHistory.pdf'
 		})
 	},
+	'cbsl-2025': {
+		id: 'cbsl-2025',
+		name: 'Central Bank of Sri Lanka, Annual Economic Review 2025, p. 2',
+		url: 'https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/aer/2025/en/Full_Text.pdf',
+		license: 'No licence stated. Two figures cited',
+		ref: {
+			type: 'report',
+			author: 'Central Bank of Sri Lanka',
+			date: '2026',
+			title: 'Annual Economic Review 2025',
+			detail: 'p. 2',
+			url: 'https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/aer/2025/en/Full_Text.pdf'
+		}
+	},
+	'wb-mwi-2020': {
+		id: 'wb-mwi-2020',
+		name: 'World Bank, Malawi Economic Monitor, July 2020, table 5, p. 37',
+		url: 'https://documents.worldbank.org/curated/en/835161595529532367',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '2020',
+			title: 'Malawi Economic Monitor: From Crisis Response to a Strong Recovery',
+			detail: 'table 5, p. 37',
+			url: 'https://documents.worldbank.org/curated/en/835161595529532367'
+		}
+	},
+	'wb-gha-2019': {
+		id: 'wb-gha-2019',
+		name: 'World Bank, Fourth Ghana Economic Update, June 2019, p. 6',
+		url: 'https://documents.worldbank.org/curated/en/395721560318628665',
+		license: 'World Bank document, publicly disclosed; no licence stated',
+		ref: {
+			type: 'report',
+			author: 'World Bank',
+			date: '2019',
+			title: 'Fourth Ghana Economic Update: Enhancing Financial Inclusion',
+			detail: 'p. 6',
+			url: 'https://documents.worldbank.org/curated/en/395721560318628665'
+		}
+	},
 	'ons-cpi': {
 		id: 'ons-cpi',
 		name: 'ONS, Consumer Prices Index (D7BT, from 1988; modelled estimates JFDN, 1950–1987)',

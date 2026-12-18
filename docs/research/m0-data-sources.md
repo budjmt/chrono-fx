@@ -1562,6 +1562,12 @@ Seven currencies added and one extended, with 313 currency-years of rates. Dates
   3.2, 6.2 and 9.9, which the OECD repeats; the years on either side keep the World Bank's growth. Conversions in rand
   across the five years rise by 7.3%. Free use with acknowledgement, not for sale; five figures cited. Evidence:
   [R-001](investigations/R-001-national-cpi/2026-12-18-national-offices.md).
+- **Prices in Sri Lanka 2024–2025, Malawi 2018 and Ghana 2018 (2026-12-18, R-115; the user's decision):** official average
+  inflation, B, in place of the World Bank's: Sri Lanka 1.6 and 0.2% (was −0.4 and −4.8; Central Bank of Sri Lanka, _Annual Economic
+  Review 2025_, p. 2), Malawi 9.2% (was 12.4; World Bank, _Malawi Economic Monitor_, July 2020, p. 37), Ghana 9.8% (was 7.8; World Bank,
+  _Fourth Ghana Economic Update_, June 2019, p. 6). The IMF's months, which the World Bank follows, appear to change from Sri Lanka's national
+  index to Colombo's in September 2024 without rescaling. Amounts carried across the corrected years move by +7.4%, −2.9% and +1.8%. No licence is stated
+  by the central bank; two figures cited. Evidence: [R-115](investigations/R-115-yearly-prices/2026-12-18-recent-years.md).
 - **Pounds for St Vincent, St Lucia, Trinidad and the Bahamas (2026-12-18, R-076; the user's choice):** coin pars from
   Chalmers, as for the other islands, with the paper pound's discount in 1799–1815 (D); C otherwise. St Vincent 2.25, then
   2.5 from 1818; St Lucia 2.285 in 1817, 2.5 by 1823; Trinidad 2.25 in 1804, 2.5 from 1811; the Bahamas 1.111 about 1700

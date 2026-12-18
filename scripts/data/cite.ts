@@ -3995,6 +3995,26 @@ export const BOOKS = {
 		file: '.cache/books/statssa-cpi-history.pdf',
 		offset: 0
 	},
+	// R-115: official average inflation, quoted only. Read from a copy in the user's cache.
+	'cbsl-aer-2025': {
+		citation: 'Central Bank of Sri Lanka, Annual Economic Review 2025, 2026',
+		url: 'https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/aer/2025/en/Full_Text.pdf',
+		file: '.cache/books/cbsl-aer-2025.pdf',
+		offset: 26
+	},
+	'wb-mwi-2020': {
+		citation:
+			'World Bank, Malawi Economic Monitor: From Crisis Response to a Strong Recovery, July 2020',
+		url: 'https://documents.worldbank.org/curated/en/835161595529532367',
+		file: '.cache/books/wb-mwi-2020.pdf',
+		offset: 9
+	},
+	'wb-gha-2019': {
+		citation: 'World Bank, Fourth Ghana Economic Update: Enhancing Financial Inclusion, June 2019',
+		url: 'https://documents.worldbank.org/curated/en/395721560318628665',
+		file: '.cache/books/wb-gha-2019.pdf',
+		offset: 14
+	},
 	// R-076: Jamaica's exchange on London. Out of copyright.
 	'bullion-report-1810': {
 		citation:
