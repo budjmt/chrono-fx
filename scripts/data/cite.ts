@@ -1233,6 +1233,13 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://liganda.ch/ligmohi/GP_ccyunit.html',
 		html: true
 	},
+	// Its section on Réunion's money.
+	'notices-coloniales-1885': {
+		citation:
+			'Ministère de la Marine et des Colonies. Notices coloniales publiées à l’occasion de l’Exposition universelle d’Anvers en 1885, vol. 2',
+		url: 'https://archive.org/details/noticescoloniale02faur',
+		text: 'https://archive.org/download/noticescoloniale02faur/noticescoloniale02faur_djvu.txt'
+	},
 	'liganda-re': {
 		citation: 'Liganda, “Monetary History: Réunion”, 1723–1975',
 		url: 'https://liganda.ch/ligmohi/RE_ccyunit.html',
@@ -2100,6 +2107,31 @@ export const BOOKS = {
 			['au 22 mars 1906', 'au 22 mars 1905'],
 			['de 0,20 p. % pour les traites à go jours', 'de 0,25 p. % pour les traites à 90 jours']
 		]
+	},
+	'denizet-1899': {
+		citation: 'Denizet, P. (1899). Essai sur les banques coloniales (doctoral thesis, Paris)',
+		url: 'https://archive.org/details/IA41543707_0017',
+		file: '.cache/books/denizet-1899.pdf',
+		offset: 4,
+		// Checked on the page images.
+		fixes: [
+			['monte à 15 et 18°/,', 'monte à 15 et 18 %'],
+			['15 à 16°/, à la', '15 à 16 % à la'],
+			['revenu à 2°/, aux', 'revenu à 2 % aux'],
+			['dépassant pas 1°/,', 'dépassant pas 1 %'],
+			['maintint à 2? ou 3°/,', 'maintint à 2 ou 3 %'],
+			['baissé à 2? ou 3 °/,,', 'baissé à 2 ou 3 %,'],
+			['puis à 4et 3°/,', 'puis à 4 et 3 %'],
+			['que de { °/, monta', 'que de 1 % monta'],
+			['à ? 1/2, pour', 'à 2 1/2, pour']
+		]
+	},
+	'fuma-1998': {
+		citation:
+			'Fuma, S. (1998). Les problèmes monétaires à La Réunion au milieu du XIXe siècle : un frein au développement économique. Revue historique des Mascareignes, 1, 169–178',
+		url: 'https://hal.science/hal-03454036',
+		file: '.cache/books/fuma-kreutzers.pdf',
+		offset: -167
 	},
 	'renaud-1899': {
 		citation: 'Renaud, A. (1899). Les banques coloniales',

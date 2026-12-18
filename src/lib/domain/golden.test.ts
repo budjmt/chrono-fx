@@ -394,6 +394,9 @@ describe('golden: historical exchange rates', () => {
 		near(perFranc('X-GPF', 1897), 1 + (40 * 0.1 + 48 * 0.15 + 277 * 0.3) / 365, 1e-4);
 		near(perFranc('X-GPF', 1886), 1 + (120 * 0.03 + 123 * 0.02 + 122 * 0.03) / 365, 1e-4);
 		near(perFranc('X-GPF', 1911), 1.0025, 1e-4);
+		near(perFranc('X-GPF', 1860), 1.02, 1e-4);
+		near(perFranc('X-MQF', 1860), 1.02, 1e-4);
+		near(perFranc('X-REF', 1882), 1.025, 1e-4);
 		near(perFranc('X-MQF', 1859), 1.15, 1e-4);
 		near(perFranc('X-MQF', 1897), 1.115, 1e-4);
 		near(perFranc('X-MQF', 1904), 1.015, 1e-4);

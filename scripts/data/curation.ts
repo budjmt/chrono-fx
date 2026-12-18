@@ -930,6 +930,11 @@ const MARKET_GAP: Record<number, string> = {
 	1896: ' Outside the bank, which rationed its bills, they cost 10–12% early in the year and 17–18% from September.',
 	1897: ' Outside the bank, which rationed its bills and stopped selling them for nearly four months, they cost 18% in January and up to 35% late in the year.'
 };
+/** The Antilles' banks in the crisis of 1857–58 and after it. */
+const DENIZET_1860 = book('denizet-1899', 169, [
+	'le taux du change monte à 15 et 18 % à la Martinique, 15 à 16 % à la Guadeloupe',
+	'en 1860, le change est revenu à 2 % aux Antilles'
+]);
 /** Ceccaldi's table of 1911, by bank years from July to June. */
 const CECCALDI = book('mingot-1912', 171, [
 	'Nous reproduisons ici le tableau des taux du change',
@@ -943,6 +948,11 @@ const WARTIME = book(
 const VALLY_LIMIT = book('vally-1924', 63, 'Les taux des tirages sur Paris n’ont pas');
 const AFTER_WAR =
 	'After the war the premium on bills on Paris never passed 3% in Guadeloupe, Martinique or Réunion (Vally, writing in 1924); the middle of 0 and 3%.';
+const DENIZET_1892 = book(
+	'denizet-1899',
+	181,
+	"la prime du change qui n'était que de 1 % monta un peu, jusqu’à 2 1/2"
+);
 const MARTINIQUE_1905 = book('banques-coloniales-1904', 8, [
 	'Du 1er juillet 1904 au 22 mars 1905, le taux du change a été de 1,50 p. %',
 	'de 0,25 p. % pour les traites à 90 jours de vue'
@@ -1005,6 +1015,20 @@ const REUNION_PREMIUM: {
 		cite: doc('liganda-re', 'French Franc (1795) at 1 : 1')
 	},
 	{
+		years: [1854, 1854],
+		percent: 3.5,
+		tier: 'D',
+		how: 'In the coin shortage of 1854 the bank’s notes lost 3 to 4%; the middle.',
+		cite: book('fuma-1998', 172, 'subissaient une dépréciation de 3 à 4%')
+	},
+	{
+		years: [1855, 1855],
+		percent: 3,
+		tier: 'D',
+		how: 'After the shortage of 1854 the premium fell back to 3%, on silver coin.',
+		cite: book('fuma-1998', 174, 'l’agio de change retombera à 3% sur les monnaies d’argent')
+	},
+	{
 		years: [1878, 1878],
 		percent: 25,
 		tier: 'D',
@@ -1012,11 +1036,28 @@ const REUNION_PREMIUM: {
 		cite: book('renaud-1899', 118, 'le change baissa subitement de 25 0/0 à 2 ou 3 0/0')
 	},
 	{
+		years: [1880, 1883],
+		percent: 2.5,
+		tier: 'C',
+		how: 'From 1879 the State had the bank sell bills on Paris at par and held the exchange at 2 or 3%, until the crisis of 1884; the middle.',
+		cite: book('denizet-1899', 176, 'A partir de 1879 le change avait baissé à 2 ou 3 %,')
+	},
+	{
 		years: [1884, 1884],
-		percent: 11.5,
+		percent: 8.5,
 		tier: 'D',
-		how: 'In the sugar crisis of 1884 the premium on Paris rose to 7%, then 16%; the middle.',
-		cite: book('renaud-1899', 206, 'le change monta à 7, puis à 16 0/0')
+		how: 'From June to September 1884 the exchange on Paris rose from 3½ to 17%. A rough average (derived): 2½% for five months, 10¼% for four, 16% for the last three.',
+		cite: doc(
+			'notices-coloniales-1885',
+			"le change s'était élevé de 3 1/2 p. 0/0 (change à vue) à 17 p. 0/0"
+		)
+	},
+	{
+		years: [1886, 1886],
+		percent: 4.3,
+		tier: 'D',
+		how: 'In 1886 the exchange on Paris fell to 6%, then to 4 and 3%; the mean of the three.',
+		cite: book('denizet-1899', 177, '1886 le change tomba à 6, puis à 4 et 3 %')
 	},
 	{
 		years: [1893, 1893],
@@ -1086,7 +1127,14 @@ const GUADELOUPE_PREMIUM: {
 		cite: book('buffon-1979', 170, 'époque de la pénurie des moyens de remise')
 	},
 	{
-		years: [1858, 1859],
+		years: [1858, 1858],
+		percent: 15.5,
+		tier: 'D',
+		how: 'In the crisis of 1857–58 the exchange on Paris rose to 15 or 16%; the middle, its height rather than an average.',
+		cite: DENIZET_1860
+	},
+	{
+		years: [1859, 1859],
 		percent: 11,
 		tier: 'D',
 		how: 'Some time after the reform of April 1855 the premium on bills reached 10 to 12%; the middle, dated here by the writers of 1858–1859. One of them gives 12 to 14%.',
@@ -1095,6 +1143,20 @@ const GUADELOUPE_PREMIUM: {
 			171,
 			'la prime sur les traites, sur les monnaies, atteignit de 10 à 12 %.'
 		)
+	},
+	{
+		years: [1860, 1860],
+		percent: 2,
+		tier: 'C',
+		how: 'After the crisis of 1857–58 the exchange on Paris was back at 2% in 1860.',
+		cite: DENIZET_1860
+	},
+	{
+		years: [1883, 1883],
+		percent: 1,
+		tier: 'C',
+		how: 'The Banque de la Guadeloupe’s premium on bills on Paris at 90 days was 1% until June 1884.',
+		cite: book('buffon-1979', 283, 'de 1 % à 2 % en juin 1884')
 	},
 	...[1888, 1890].map((year) => ({
 		years: [year, year] as [number, number],
@@ -3246,11 +3308,47 @@ export const FX_PEGS: {
 				book('basiege-1860', 5, "s'était accrue et avait atteint le taux de 7 p. 100")
 			],
 			[
+				1858,
+				1858,
+				16.5,
+				'In the crisis of 1857–58 the exchange on Paris rose to 15 and 18%; the middle, its height rather than an average.',
+				DENIZET_1860
+			],
+			[
 				1859,
 				1859,
 				15,
 				'Bills on France and French coin stood at a premium of 15%. Another writer had the notes down by more than 16% in September 1858.',
 				book('basiege-1860', 11, 'La prime était montée à 15 0/0.')
+			],
+			[1860, 1860, 2, 'The exchange on Paris was back at 2% in 1860.', DENIZET_1860],
+			[
+				1882,
+				1883,
+				1,
+				'The premium on the bank’s bills on Paris was not above 1% in 1882–83.',
+				book('denizet-1899', 173, 'la prime ne dépassant pas 1 %')
+			],
+			[
+				1885,
+				1885,
+				2.5,
+				'In the sugar crisis the bank kept the exchange on Paris at 2 or 3% in 1884–85; the middle.',
+				book('denizet-1899', 175, 'le change se maintint à 2 ou 3 %')
+			],
+			[
+				1891,
+				1891,
+				1,
+				'The premium on the bank’s bills on Paris was only 1% before the cyclone.',
+				DENIZET_1892
+			],
+			[
+				1892,
+				1892,
+				2.5,
+				'The premium on the bank’s bills on Paris rose to 2½% in 1891–92, after the cyclone.',
+				DENIZET_1892
 			],
 			[
 				1893,
@@ -3304,7 +3402,7 @@ export const FX_PEGS: {
 		to: 'X-FRR',
 		ratio: 1 + percent / 100,
 		years: [from, to] as [number, number],
-		tier: from === 1904 || from === 1905 ? ('B' as const) : ('C' as const),
+		tier: (from === 1904 || from === 1905 ? 'B' : from === 1858 ? 'D' : 'C') as Tier,
 		note: `${how}${percent ? ` A French franc cost ${(1 + percent / 100).toFixed(4).replace(/0+$/, '')} Martinique francs (derived).` : ' Taken at par.'}`,
 		cite
 	})),
