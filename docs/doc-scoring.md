@@ -22,7 +22,7 @@ Grades: **A** 9–10, **B** 7–8, **C** 5–6, **D** 0–4.
 
 ## Improving a thin page
 
-For a page graded C or D, `build-details` adds one further section of the same Wikipedia
+For a page graded C or D, or a B that it would make an A, `build-details` adds one further section of the same Wikipedia
 article (credited like the lead: "lead and “X” sections"), chosen in this order:
 
 1. a section whose heading names the currency's code ("Novo kwanza, AON, 1990–1995");

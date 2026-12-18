@@ -396,7 +396,12 @@ describe('golden: historical exchange rates', () => {
 		near(perFranc('X-GPF', 1911), 1.0025, 1e-4);
 		near(perFranc('X-MQF', 1859), 1.15, 1e-4);
 		near(perFranc('X-MQF', 1897), 1.115, 1e-4);
-		near(perFranc('X-MQF', 1904), 1.01375, 1e-4);
+		near(perFranc('X-MQF', 1904), 1.015, 1e-4);
+		near(perFranc('X-MQF', 1905), 1 + (80 * 0.015 + 285 * 0.0025) / 365, 1e-5);
+		// Réunion: 15–20¾% in 1905–06 and 4¼–17¾% in 1906–07.
+		near(perFranc('X-REF', 1906), 1 + (0.17875 + 0.11) / 2, 1e-4);
+		near(perFranc('X-REF', 1947), 1 / 1.7, 1e-4);
+		near(amount(run(1, 'FRF', 1970, 'X-REF', 1970, 'cti')), 50, 1e-2);
 		near(perFranc('X-MQF', 1922), 1.015, 1e-4);
 		expect(run(1, 'X-GPF', 1902, 'X-FRR', 1902, 'cti')).toMatchObject({ tier: 'B' });
 		expect(run(1, 'X-GPF', 1897, 'X-FRR', 1897, 'cti')).toMatchObject({ tier: 'C' });

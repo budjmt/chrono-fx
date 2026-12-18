@@ -892,6 +892,43 @@ export const HISTORIES: History[] = [
 		]
 	},
 	{
+		id: 'X-REF',
+		excerpts: [
+			en(
+				doc('liganda-re', [
+					'Local ordinance on the introduction of the Franc accounting; effective immediately',
+					'The ordinance was informally applied to Réunion, as well, although the colonial status ended with becoming a French oversees department on 16.03.1946.'
+				])
+			),
+			fr(
+				book(
+					'renaud-1899',
+					206,
+					"le change monta à 7, puis à 16 0/0, et la monnaie disparut de l'île"
+				)
+			),
+			fr(
+				book(
+					'banques-coloniales-1904',
+					26,
+					"La prime d'achat des traites du commerce à 90 jours a varié de 9 p. % à 16 p. %."
+				)
+			),
+			fr(
+				book('mingot-1912', 171, [
+					'Depuis 1901-02 le change a été en diminuant; il a cependant encore connu des taux élevés à la Réunion.'
+				])
+			),
+			en(
+				doc('liganda-re', [
+					'paper money was issued for Réunion with overprinted denominations in "New Franc" at 50 Réunion Francs.',
+					'01.01.1975: Start of issuance of French banknotes and coins',
+					'31.03.1975: End of exchange period and demonetization of the former currency.'
+				])
+			)
+		]
+	},
+	{
 		id: 'X-MQF',
 		excerpts: [
 			en(

@@ -2754,21 +2754,18 @@ export const LINEAGE: LineageLink[] = [
 		note: 'The English penny followed the Frankish denier: “These coins were similar in size and weight to the continental deniers of the period”.'
 	}),
 	{
-		...link(
-			'X-FRR',
-			'FRF',
-			'1960-01-01',
-			100,
-			'A',
-			OFFICIALS(
+		...link('X-FRR', 'FRF', '1960-01-01', 100, 'A', {
+			...OFFICIALS(
 				'X-FRR → FRF',
 				book(
 					'imf-ar-1960',
 					127,
 					'A "new franc," equivalent to 100 old francs, was made legal tender on January 1 in France'
 				)
-			)
-		),
+			),
+			// Not Réunion's franc, which joined it in 1975 (R-104).
+			primary: true
+		}),
 		primarySuccessor: true
 	},
 	link(
@@ -4411,6 +4408,28 @@ export const LINEAGE: LineageLink[] = [
 			)
 		),
 		note: 'An ordinance of 27 June 1944 passed the note issue of the Guadeloupe bank to the Caisse centrale de la France d’Outre-mer from 1 July, whose account at the Treasury moved money to and from France free of charge: one for one. The departments’ own notes ended in 1975.'
+	}),
+	link('X-FRR', 'X-REF', '1839-07-16', 1, 'B', {
+		...OFFICIAL(
+			'X-FRR → X-REF',
+			doc('liganda-re', 'French Franc (1795) at 1 : 1'),
+			undefined,
+			'2026-12-18'
+		),
+		informational: true,
+		note: 'A local ordinance of 16 July 1839 put Réunion’s accounts into francs. The island’s franc was the French one by law but had its own exchange on Paris, and from 26 December 1945 the CFA franc’s rate; each converts by its own value, not through this link.'
+	}),
+	link('X-REF', 'FRF', '1975-01-01', 50, 'B', {
+		...OFFICIAL(
+			'X-REF → FRF',
+			doc('liganda-re', [
+				'Fixed French Franc (1958) at 1 : 50',
+				'Start of issuance of French banknotes and coins'
+			]),
+			undefined,
+			'2026-12-18'
+		),
+		note: 'French notes and coins replaced Réunion’s own from 1 January 1975, at 50 to the French franc; the exchange closed on 31 March 1975.'
 	}),
 	link('X-FRR', 'X-MQF', '1826-10-27', 1, 'B', {
 		...OFFICIAL('X-FRR → X-MQF', doc('liganda-mq', 'French Franc (1795) at 1 : 1')),

@@ -2017,6 +2017,21 @@ export const OLDER: OlderCurrency[] = [
 		)
 	},
 	{
+		// R-104: one money throughout: the CFA franc's rates from 26 December 1945 changed its value, not its notes.
+		id: 'X-REF',
+		name: 'Réunion franc',
+		aliases: ['franc réunionnais', 'Réunion', 'Reunion', 'franc CFA', 'Bourbon', 'REF', 'REE'],
+		issuers: ['RE'],
+		region: 'africa',
+		years: [1839, 1974],
+		economy: 'FR',
+		economyProxy: true,
+		cite: doc('liganda-re', [
+			'Local ordinance on the introduction of the Franc accounting',
+			'End of exchange period and demonetization of the former currency.'
+		])
+	},
+	{
 		// R-104: the Azores' (and, to 1879, Madeira's) weaker real.
 		id: 'X-PTI',
 		name: 'Azorean real',

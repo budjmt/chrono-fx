@@ -1606,10 +1606,13 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    1894/95–1909/10 in Mingot (1912, p. 171; it gives Réunion too) and Vally (1924, pp. 56 and 63: at or near par in the war,
    never above 3% after it). Guadeloupe's 2% for 1910 was wrong: the bank dropped its premium on 20 January 1910 (Mingot
    p. 113). Légier (1905, p. 32) also says that only Guadeloupe then had an exchange to speak of. Still without a value:
-   Guadeloupe 1855–57, 1860–83 and 1925–43; Martinique 1854, 1856–58, 1860–94 and 1925–43. Leads: the
-   surveillance commission's yearly reports (Gallica; it refuses automated readers). The convention of 12 November
-   1926 was meant to end the exchange risk; no rate under it was found. The Réunion franc isn't in the catalogue;
-   Ceccaldi's table has its premium (up to 20¾% in 1905–06).
+   Guadeloupe 1855–57, 1860–83 and 1925–43; Martinique 1854, 1856–58, 1860–92 and 1925–43. Leads: the
+   surveillance commission's other yearly reports (Gallica refuses automated readers; the user could get 1893–94 and
+   1904–05 there, and nothing after 1921). Read: Martinique 3% in 1893–94 and 1.5% cut to 0.25% on 22 March 1905. The convention of 12 November
+   1926 was meant to end the exchange risk; no rate under it was found. Réunion's franc
+   (`X-REF`, 1839–1974) added 2026-12-18: the premium from Ceccaldi's table and the 1893–94 report, single dates from Renaud
+   (1899, pp. 118 and 206), the CFA franc's rates from 1946 (Liganda). Without a value: 1853–77, 1879–83, 1885–92 and
+   1925–43. It has no symbol or picture yet.
 4. **Changeover rates, from what came before:** the Netherlands Indies guilder done 2026-12-18 (display only, B): the
    publication of 14 January 1817 (Indisch Staatsblad no. 4) rated the guilder and the Java, Surat and Arcot rupees at 120
    duits each (Wiki Munten en papiergeld).

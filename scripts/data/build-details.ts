@@ -176,7 +176,8 @@ export async function buildDetails(
 			: page.extract;
 		articles[t] = { lead: leadParagraphs(extract) };
 	}
-	// Thin pages (grade C or D, docs/doc-scoring.md): add a further section of the article.
+	// Pages short of an A (docs/doc-scoring.md): add a further section of the article to one graded C or D,
+	// and to one graded B if the section makes it an A.
 	const extra: NonNullable<Details['extra']> = {};
 	if (summary) {
 		const names = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -193,7 +194,8 @@ export async function buildDetails(
 		for (const c of catalog.currencies) {
 			if (c.familyOf || !c.wiki || !articles[c.wiki]) continue;
 			const heading = SECTION_FOR[c.id];
-			if (!heading && scoreDoc(c, catalog, base, summary, issuerName).score >= 7) continue;
+			const { grade } = scoreDoc(c, catalog, base, summary, issuerName);
+			if (!heading && grade === 'A') continue;
 			const text = await fullText(c.wiki);
 			if (!text) continue;
 			const words = [
@@ -212,9 +214,14 @@ export async function buildDetails(
 			const paragraphs = leadParagraphs(pick.body, 1100);
 			const lead = articles[c.wiki]!.lead.join(' ');
 			if (!paragraphs.length || paragraphs.every((p) => lead.includes(p))) continue;
-			extra[c.id] = { section: pick.heading, paragraphs };
+			const section = { section: pick.heading, paragraphs };
+			if (!heading && grade === 'B') {
+				const withIt = { ...base, extra: { [c.id]: section } };
+				if (scoreDoc(c, catalog, withIt, summary, issuerName).grade !== 'A') continue;
+			}
+			extra[c.id] = section;
 		}
-		console.log(`Added a section to ${Object.keys(extra).length} thin pages`);
+		console.log(`Added a section to ${Object.keys(extra).length} pages`);
 	}
 	const boxes = await infoboxes(titles);
 	const subunits = subunitsByCurrency(catalog.currencies, boxes);

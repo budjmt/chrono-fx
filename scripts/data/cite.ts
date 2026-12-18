@@ -1211,6 +1211,12 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://liganda.ch/ligmohi/GP_ccyunit.html',
 		html: true
 	},
+	'liganda-re': {
+		citation: 'Liganda, “Monetary History: Réunion”, 1723–1975',
+		url: 'https://liganda.ch/ligmohi/RE_ccyunit.html',
+		text: 'https://liganda.ch/ligmohi/RE_ccyunit.html',
+		html: true
+	},
 	'liganda-mq': {
 		citation: 'Liganda, “Monetary History: Martinique”, 1670–1974',
 		url: 'https://liganda.ch/ligmohi/MQ_ccyunit.html',
@@ -2052,6 +2058,37 @@ export const BOOKS = {
 		url: 'https://archive.org/details/IA41547507_0063',
 		file: '.cache/books/vally-1924.pdf',
 		offset: 2
+	},
+	// The yearly reports on the colonial banks, the user's copies from Gallica. Offsets as above.
+	'banques-coloniales-1893': {
+		citation:
+			'Commission de surveillance des banques coloniales. Rapport au Président de la République sur les opérations des banques coloniales, exercice 1893–1894',
+		url: 'https://gallica.bnf.fr/ark:/12148/bpt6k5832978f',
+		file: '.cache/books/banques-coloniales-1893-94.pdf',
+		offset: 11
+	},
+	'banques-coloniales-1904': {
+		citation:
+			'Commission de surveillance des banques coloniales. Rapport au Président de la République sur les opérations des banques coloniales, exercice 1904–1905 (Paris, 1906)',
+		url: 'https://gallica.bnf.fr/ark:/12148/bpt6k5832992q',
+		file: '.cache/books/banques-coloniales-1904-05.pdf',
+		offset: 4,
+		// Checked on the page image.
+		fixes: [
+			['au 22 mars 1906', 'au 22 mars 1905'],
+			['de 0,20 p. % pour les traites à go jours', 'de 0,25 p. % pour les traites à 90 jours']
+		]
+	},
+	'renaud-1899': {
+		citation: 'Renaud, A. (1899). Les banques coloniales',
+		url: 'https://archive.org/details/lesbanquescoloni00renauoft',
+		file: '.cache/books/renaud-1899.pdf',
+		offset: 8,
+		fixes: [
+			['0/0 à2 ou', '0/0 à 2 ou'],
+			['puis à\n1 6 0/0', 'puis à\n16 0/0'],
+			['de 1 884;', 'de 1884;']
+		]
 	},
 	'buffon-2002': {
 		citation:

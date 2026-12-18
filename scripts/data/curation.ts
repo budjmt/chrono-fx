@@ -943,8 +943,13 @@ const WARTIME = book(
 const VALLY_LIMIT = book('vally-1924', 63, 'Les taux des tirages sur Paris n’ont pas');
 const AFTER_WAR =
 	'After the war the premium on bills on Paris never passed 3% in Guadeloupe, Martinique or Réunion (Vally, writing in 1924); the middle of 0 and 3%.';
+const MARTINIQUE_1905 = book('banques-coloniales-1904', 8, [
+	'Du 1er juillet 1904 au 22 mars 1905, le taux du change a été de 1,50 p. %',
+	'de 0,25 p. % pour les traites à 90 jours de vue'
+]);
 /** Martinique's premium (%) in each bank year to June, from the same table; the middle where it gives two. */
 const MARTINIQUE_YEARS: Record<number, number> = {
+	1894: 3,
 	1895: 9,
 	1896: 9,
 	1897: 11.5,
@@ -962,6 +967,99 @@ const MARTINIQUE_YEARS: Record<number, number> = {
 	1909: 0.25,
 	1910: 0.25
 };
+/**
+ * Réunion's (%), the middle of the range the table gives for each bank year; 1893–94 from that year's report
+ * (10 to 15%).
+ */
+const REUNION_YEARS: Record<number, number> = {
+	1894: 12.5,
+	1895: 14,
+	1896: 6.5,
+	1897: 1.75,
+	1898: 2.125,
+	1899: 1.75,
+	1900: 2.125,
+	1901: 4.125,
+	1902: 7.125,
+	1903: 6.5,
+	1904: 12.625,
+	1905: 13.25,
+	1906: 17.875,
+	1907: 11,
+	1908: 5.5,
+	1909: 2.5,
+	1910: 1.125
+};
+const REUNION_PREMIUM: {
+	years: [number, number];
+	percent: number;
+	tier: Tier;
+	how: string;
+	cite: Citation;
+}[] = [
+	{
+		years: [1839, 1852],
+		percent: 0,
+		tier: 'C',
+		how: 'Taken at par. A local ordinance of 16 July 1839 put the island’s accounts into francs; its bank opened in 1853.',
+		cite: doc('liganda-re', 'French Franc (1795) at 1 : 1')
+	},
+	{
+		years: [1878, 1878],
+		percent: 25,
+		tier: 'D',
+		how: 'The premium on Paris was 25% until it fell suddenly in 1879.',
+		cite: book('renaud-1899', 118, 'le change baissa subitement de 25 0/0 à 2 ou 3 0/0')
+	},
+	{
+		years: [1884, 1884],
+		percent: 11.5,
+		tier: 'D',
+		how: 'In the sugar crisis of 1884 the premium on Paris rose to 7%, then 16%; the middle.',
+		cite: book('renaud-1899', 206, 'le change monta à 7, puis à 16 0/0')
+	},
+	{
+		years: [1893, 1893],
+		percent: 12.5,
+		tier: 'D',
+		how: 'The bank’s premium on bills on Paris at 90 days ran from 10 to 15% in the year from July 1893; the middle. It had risen from 1½ to 25% in the year before.',
+		cite: book('banques-coloniales-1893', 19, 'de 10, 12, 13, 14, 15 p. 0/0')
+	},
+	...Array.from({ length: 16 }, (_, i) => 1894 + i).map((year) => ({
+		years: [year, year] as [number, number],
+		percent: (REUNION_YEARS[year]! + REUNION_YEARS[year + 1]!) / 2,
+		// Ranges wider than 10 points.
+		tier: ([1903, 1904, 1906, 1907].includes(year) ? 'D' : 'C') as Tier,
+		how: `The bank’s premium on bills on Paris, from an official table by bank years (July to June): the mean of the two that share ${year}, each at the middle of its range.`,
+		cite: CECCALDI
+	})),
+	{
+		years: [1910, 1913],
+		percent: 0.25,
+		tier: 'C',
+		how: 'The bank’s premium on bills on Paris had fallen to 0.25% by June 1910 and was very small in 1912; taken as unchanged to 1913.',
+		cite: CECCALDI
+	},
+	{
+		years: [1914, 1919],
+		percent: 0,
+		tier: 'C',
+		how: 'During the war the colonies’ notes were at par with French ones or very slightly below. Taken at par.',
+		cite: WARTIME
+	},
+	{ years: [1920, 1924], percent: 1.5, tier: 'C', how: AFTER_WAR, cite: VALLY_LIMIT },
+	{
+		years: [1944, 1945],
+		percent: 0,
+		tier: 'C',
+		how: 'From 1 July 1944 a state bank issued the notes and moved money to France free of charge: at par, until the CFA franc of 26 December 1945.',
+		cite: book(
+			'buffon-2002',
+			62,
+			'Trésor permet désormais, sans frais, les transferts de fonds entre les'
+		)
+	}
+];
 const GUADELOUPE_PREMIUM: {
 	years: [number, number];
 	percent: number;
@@ -3154,7 +3252,14 @@ export const FX_PEGS: {
 				'Bills on France and French coin stood at a premium of 15%. Another writer had the notes down by more than 16% in September 1858.',
 				book('basiege-1860', 11, 'La prime était montée à 15 0/0.')
 			],
-			...[1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905].map(
+			[
+				1893,
+				1893,
+				3,
+				'The bank’s premium on bills on Paris at 90 days was 3% throughout the year from July 1893.',
+				book('banques-coloniales-1893', 6, "3 p. 0/0 pendant l'année.")
+			],
+			...[1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903].map(
 				(year) =>
 					[
 						year,
@@ -3164,6 +3269,20 @@ export const FX_PEGS: {
 						CECCALDI
 					] as const
 			),
+			[
+				1904,
+				1904,
+				1.5,
+				'The bank’s premium on bills on Paris at 90 days was 1.5% in the year to June 1904, and still to 22 March 1905.',
+				MARTINIQUE_1905
+			],
+			[
+				1905,
+				1905,
+				(80 * 1.5 + 285 * 0.25) / 365,
+				'The bank’s premium on bills on Paris at 90 days was 1.5% to 22 March 1905 and 0.25% after; the average by days.',
+				MARTINIQUE_1905
+			],
 			[
 				1906,
 				1913,
@@ -3185,10 +3304,47 @@ export const FX_PEGS: {
 		to: 'X-FRR',
 		ratio: 1 + percent / 100,
 		years: [from, to] as [number, number],
-		tier: 'C' as const,
+		tier: from === 1904 || from === 1905 ? ('B' as const) : ('C' as const),
 		note: `${how}${percent ? ` A French franc cost ${(1 + percent / 100).toFixed(4).replace(/0+$/, '')} Martinique francs (derived).` : ' Taken at par.'}`,
 		cite
 	})),
+	// Réunion's, the same way to 1945; then the CFA franc's rates, which its own franc kept to the end of 1974.
+	...REUNION_PREMIUM.map(({ years, percent, tier, how, cite }) => ({
+		id: 'X-REF',
+		to: 'X-FRR',
+		ratio: 1 + percent / 100,
+		years,
+		tier,
+		note: `${how}${percent ? ` A French franc cost ${(1 + percent / 100).toFixed(4).replace(/0+$/, '')} Réunion francs (derived).` : ''}`,
+		cite
+	})),
+	{
+		id: 'X-REF',
+		to: 'X-FRR',
+		ratio: 1 / 1.7,
+		years: [1946, 1948],
+		tier: 'B',
+		note: 'Derived from a fixed rate. Réunion’s franc followed the CFA franc, worth 1.70 French francs from 26 December 1945 to October 1948.',
+		cite: doc('liganda-re', 'Fixed French Franc (1795) at 1.7 : 1')
+	},
+	{
+		id: 'X-REF',
+		to: 'X-FRR',
+		ratio: 1 / 2,
+		years: [1949, 1959],
+		tier: 'B',
+		note: 'Derived from a fixed rate. Réunion’s franc, like the CFA franc, was worth 2 French francs from October 1948 to the end of 1959.',
+		cite: doc('liganda-re', 'Fixed French Franc (1795) at 2 : 1')
+	},
+	{
+		id: 'X-REF',
+		to: 'FRF',
+		ratio: 50,
+		years: [1960, 1974],
+		tier: 'B',
+		note: 'Derived from a fixed rate: 50 Réunion francs to the new French franc.',
+		cite: doc('liganda-re', 'Fixed French Franc (1958) at 1 : 50')
+	},
 	{
 		id: 'X-PTI',
 		to: 'X-PTR',
