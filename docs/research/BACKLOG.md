@@ -3210,10 +3210,19 @@ country…`): X-LSP `L.S.` (a report printed in Paris), X-AFR `Kabuli Rs.` (Bomb
   converts English prices into "moeda insulana". Leads:
   - X-PGM: the _Amtsblatt für das Schutzgebiet Deutsch-Neuguinea_ (Rabaul, 1909–14) is digitised at the National
     Library of Australia (`nla.obj-48330386`) and the Deutsche Digitale Bibliothek. Both check for bots, so a person
-    has to open it.
+    has to open it. Settled in the eleventh pass from another source.
   - X-GNR: the government's archive of the _Journal officiel_ (journal-officiel.sgg.gov.gn) has nothing from 1946 to 1985.
   - LTT: the government's resolution no. 329 of 14 May 1993 has "2680 talonų", a word; an abbreviation is wanted.
   - X-UAO: museum-digital.de, which shows wartime Ukrainian papers, was down.
+
+  An eleventh pass, 2026-12-18: X-PGM `Mark`, a word, from the governor's ordinance at Finschhafen in 1887, printed in
+  the Neu Guinea Compagnie's _Nachrichten_; X-ROW `lei`, a word, from a Bucharest newspaper's price of 1863; X-THS
+  `Tls.`, from the _Bangkok Calendar_ for 1865. Notes:
+  - X-ROW: before about 1860 Romanian was printed in Cyrillic. The official _Vestitorul Românesc_ of 1 October 1846
+    (p. 308) heads an account "леї: пар:".
+  - The Bavarian State Library's items can be searched by word without a browser, at
+    `api.digitale-sammlungen.de/iiif/services/search/v1/<bsb number>?q=`.
+  - X-ECP: the `$` in Guayaquil's _La Nación_ of 1884 is for Peruvian and Chilean sums.
 
   What is left are leads, not evidence; each needs a document of its own years writing an amount:
   - **The successor's sign, from an article the two share:** X-LAL `₭`; X-KHL `៛`; X-QDR `QR`; X-GNR `FG`.

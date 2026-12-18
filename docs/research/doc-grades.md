@@ -18,7 +18,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-LKR    | Ceylon rix-dollar                         | B (7)  | B (7)  |                                         | article about this currency; its country in the text                    |
 | X-MMJ    | Japanese occupation rupee                 | C (5)  | B (7)  | History                                 | article about this currency; a symbol                                   |
 | X-NGC    | Cowrie (Guinea coast)                     | D (4)  | B (7)  |                                         | its years in the text; a symbol; a banknote or coin picture             |
-| X-PGM    | German New Guinean mark                   | B (7)  | B (7)  |                                         | article about this currency; a symbol                                   |
 | X-PHF    | Spanish-Filipino peso                     | B (7)  | B (7)  |                                         | article about this currency; its years in the text                      |
 | X-RUG    | Grivna of silver                          | D (3)  | B (7)  |                                         | a symbol; a banknote or coin picture; price or exchange-rate data       |
 | X-UAO    | Ukrainian karbovanets (1942–1944)         | C (6)  | B (7)  | Third karbovanets (1942–1945)           | article about this currency; a symbol                                   |
@@ -46,6 +45,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-ITP    | Pisan lira                                | C (6)  | B (8)  |                                         | a symbol; price or exchange-rate data                                   |
 | X-MLC    | Cowrie (Niger Bend)                       | D (4)  | B (8)  |                                         | a symbol; a banknote or coin picture                                    |
 | X-MXC    | Mesoamerican cacao bean                   | C (5)  | B (8)  |                                         | a symbol; a banknote or coin picture                                    |
+| X-PGM    | German New Guinean mark                   | B (8)  | B (8)  |                                         | article about this currency                                             |
 | X-REF    | Réunion franc                             | D (2)  | B (8)  |                                         | a symbol; a banknote or coin picture                                    |
 | X-RUS    | Siberian rouble                           | D (2)  | B (8)  |                                         | a symbol; what it became                                                |
 | X-TNC    | Carthaginian shekel                       | C (5)  | B (8)  |                                         | a symbol; price or exchange-rate data                                   |
@@ -216,7 +216,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-PLM    | Polish marka                              | A (9)  | A (9)  |                                         | 600+ characters of text                                                 |
 | X-PTR    | Portuguese real                           | A (9)  | A (9)  |                                         | 600+ characters of text                                                 |
 | X-QDR    | Qatar and Dubai riyal                     | D (4)  | A (9)  | History                                 | a symbol                                                                |
-| X-ROW    | Wallachian leu                            | D (3)  | A (9)  |                                         | a symbol                                                                |
 | X-RSO    | Serbian dinar (1941–1944)                 | B (8)  | A (9)  | Second modern Serbian dinar (1941–1944) | a symbol                                                                |
 | X-SKS    | Slovak koruna (1939–1945)                 | A (9)  | A (9)  |                                         | 600+ characters of text                                                 |
 | X-SOM    | Somalo                                    | B (8)  | A (9)  |                                         | a banknote or coin picture                                              |
@@ -226,7 +225,6 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-SUA    | Soviet rouble (1922)                      | D (4)  | A (9)  |                                         | 600+ characters of text                                                 |
 | X-SUC    | Soviet rouble (1923)                      | D (3)  | A (9)  |                                         | a symbol                                                                |
 | X-SUD    | Chervonets (1922–1924)                    | D (3)  | A (9)  |                                         | a symbol                                                                |
-| X-THS    | Siamese tical (silver baht)               | B (7)  | A (9)  | Photduang coinage                       | a symbol                                                                |
 | X-TNR    | Tunisian rial                             | B (8)  | A (9)  |                                         | a symbol                                                                |
 | X-TON    | Tongan pound                              | B (8)  | A (9)  |                                         | 600+ characters of text                                                 |
 | X-TTD    | Trinidad and Tobago dollar (1935–1949)    | B (8)  | A (9)  | History                                 | its years in the text                                                   |
@@ -488,6 +486,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-RHP    | Rhodesian pound                           | B (8)  | A (10) |                                         |                                                                         |
 | X-RIC    | Rhode Island pound                        | A (10) | A (10) |                                         |                                                                         |
 | X-RNP    | Rhodesia and Nyasaland pound              | B (7)  | A (10) |                                         |                                                                         |
+| X-ROW    | Wallachian leu                            | D (4)  | A (10) |                                         |                                                                         |
 | X-RSN    | Serbian dinar (1868–1920)                 | A (10) | A (10) |                                         |                                                                         |
 | X-RUA    | Russian assignat ruble                    | B (7)  | A (10) |                                         |                                                                         |
 | X-RUE    | Imperial Russian ruble                    | B (7)  | A (10) |                                         |                                                                         |
@@ -500,6 +499,7 @@ alone; "Now" adds the section `build-details` includes for a page that graded C 
 | X-SSD    | Straits dollar                            | B (8)  | A (10) |                                         |                                                                         |
 | X-SVO    | Salvadoran peso                           | B (8)  | A (10) |                                         |                                                                         |
 | X-SVP    | South Vietnamese piastre                  | C (5)  | A (10) |                                         |                                                                         |
+| X-THS    | Siamese tical (silver baht)               | B (8)  | A (10) | Photduang coinage                       |                                                                         |
 | X-TNF    | Tunisian franc                            | B (8)  | A (10) |                                         |                                                                         |
 | X-TWY    | Taiwanese yen                             | A (9)  | A (10) |                                         |                                                                         |
 | X-TZR    | German East African rupie                 | B (8)  | A (10) |                                         |                                                                         |

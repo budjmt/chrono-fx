@@ -9997,6 +9997,33 @@ export const NOTATIONS: Record<string, CuratedNotation> = {
 			['Correspondente em moeda insulana', '1.150 reis']
 		)
 	},
+	'X-PGM': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Police ordinance of the governor at Finschhafen, 18 August 1887, § 5, in Nachrichten über Kaiser-Wilhelms-Land und den Bismarck-Archipel (1888), p. 96',
+			'https://www.digitale-sammlungen.de/en/view/bsb11612925?page=104',
+			'werden mit Geldstrafe bis zu 50 Mark resp. mit Haft bestraft'
+		)
+	},
+	'X-ROW': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Românul (Bucharest), 18 April 1863, p. 1, subscription prices',
+			'https://commons.wikimedia.org/wiki/File:Rom%C3%A2nul_1863-04-18.pdf',
+			'Abonarea pentru districte de 152 lei'
+		)
+	},
+	'X-THS': {
+		position: 'after',
+		space: true,
+		cite: read(
+			'Bangkok Calendar for 1865 (Bangkok, American Missionary Association), p. 134, rice prices',
+			'https://archive.org/details/b24862010/page/n137',
+			'figures of 120 to 125 Tls. per Coyan for White No. 1'
+		)
+	},
 	'X-MUD': {
 		position: 'before',
 		space: true,
@@ -11802,6 +11829,30 @@ export const CITED_SYMBOLS: Record<
 			'Revista Michaelense (Ponta Delgada, July 1919), p. 273, English food prices in island money',
 			'https://archive.org/details/revistamichaelen0719pont_202508/page/n66',
 			['Correspondente em moeda insulana', '1.150 reis']
+		)
+	},
+	'X-PGM': {
+		symbol: 'Mark',
+		cite: read(
+			'Police ordinance of the governor at Finschhafen, 18 August 1887, § 5, in Nachrichten über Kaiser-Wilhelms-Land und den Bismarck-Archipel (1888), p. 96',
+			'https://www.digitale-sammlungen.de/en/view/bsb11612925?page=104',
+			'werden mit Geldstrafe bis zu 50 Mark resp. mit Haft bestraft'
+		)
+	},
+	'X-ROW': {
+		symbol: 'lei',
+		cite: read(
+			'Românul (Bucharest), 18 April 1863, p. 1, subscription prices',
+			'https://commons.wikimedia.org/wiki/File:Rom%C3%A2nul_1863-04-18.pdf',
+			'Abonarea pentru districte de 152 lei'
+		)
+	},
+	'X-THS': {
+		symbol: 'Tls.',
+		cite: read(
+			'Bangkok Calendar for 1865 (Bangkok, American Missionary Association), p. 134, rice prices',
+			'https://archive.org/details/b24862010/page/n137',
+			'figures of 120 to 125 Tls. per Coyan for White No. 1'
 		)
 	},
 	'X-MUD': {
