@@ -806,7 +806,25 @@ export const OLDER: OlderCurrency[] = [
 		economy: 'EE',
 		cite: wiki('Estonian mark', 'was the currency of Estonia between 1918 and 1928'),
 		units: { units: [u(100, 'penn', 'penni')], quote: 'It was divided into 100 penns' },
-		successors: [{ to: 'X-EER', date: '1928-01-01', ratio: 100, article: 'Estonian mark' }]
+		successors: [
+			{
+				to: 'X-EER',
+				date: '1928-01-01',
+				ratio: 100,
+				article: 'Estonian mark',
+				// The law gives the ratio, and takes force when Eesti Pank receives £1,000,000 of the League's loan (Statutes, art. 83).
+				official: {
+					cites: [
+						book(
+							'ee-currency-laws-1927',
+							31,
+							'The mark circulating at present shall be equivalent to one cent'
+						)
+					],
+					dayOnly: true
+				}
+			}
+		]
 	},
 	{
 		id: 'X-EER',
@@ -1168,7 +1186,22 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(100, 'kopeck')],
 			quote: '10, 15, 20 and 50 kopecks and 1 ruble in cupro-nickel-zinc'
 		},
-		successors: [{ to: 'SUR', date: '1961-01-01', ratio: 10, article: 'Soviet ruble' }]
+		successors: [
+			{
+				to: 'SUR',
+				date: '1961-01-01',
+				ratio: 10,
+				article: 'Soviet ruble',
+				official: {
+					cites: [
+						doc(
+							'ru-prlib-1961',
+							'1 января 1961 г. в СССР была проведена денежная реформа, в результате которой в стране было произведено изменение масштаба цен, укрупнение денежной единицы в десять раз'
+						)
+					]
+				}
+			}
+		]
 	},
 
 	// ── The Middle East and North Africa ──────────────────────────────────────
@@ -1286,9 +1319,15 @@ export const OLDER: OlderCurrency[] = [
 		successors: [
 			{
 				to: 'ILP',
-				date: '1948',
+				date: '1948-08-17',
 				ratio: 1,
 				article: 'Israeli pound',
+				official: {
+					cites: [
+						doc('il-boi-currency-system', 'From August 17, 1948: One Israeli Pound = 1000 mils')
+					],
+					dayOnly: true
+				},
 				primarySuccessor: true,
 				note: 'Both were at par with sterling'
 			},
@@ -2165,7 +2204,23 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(100, 'centavo')],
 			quote: 'It was subdivided into 100 centavos with the macuta worth 5 centavos'
 		},
-		successors: [{ to: 'AOK', date: '1977', ratio: 1, article: 'Angolan escudo' }]
+		successors: [
+			{
+				to: 'AOK',
+				date: '1977-01-08',
+				ratio: 1,
+				article: 'Angolan escudo',
+				tier: 'A',
+				official: {
+					cites: [
+						book('ao-lei-71a-1976', 17, [
+							'a partir do dia 8 de Janeiro de 1977',
+							'ao par, por notas nacionais'
+						])
+					]
+				}
+			}
+		]
 	},
 
 	// ── Asia ──────────────────────────────────────────────────────────────────

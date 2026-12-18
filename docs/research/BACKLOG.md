@@ -4614,6 +4614,11 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   Law of 1947), `X-HUP→HUF` (the central bank's history of the forint, beside the decree), `X-FRR→XPF` (the overseas issuing bank, which dates it
   25 December 1945) and `X-FJP→FJD` (the Reserve Bank of Fiji, 13 January 1969, not the 15th). Not found, or not answering scripts: Zimbabwe's 2009
   regulations, the Soviet decrees of 1924 and 1960, Germany's Münzgesetz of 1924, Tunisia's Law 58-109, Estonia's Monetary Law of 1927.
+- **Seventh packet (Claude Code, 2026-12-18):** `X-AOE→AOK` (Law 1/77: at par from 8 January 1977) and `MZE→MZM` (Law 3/80) rise to A, as does `X-DEP→X-DER` (the Bundesbank: introduced on 11 October 1924). `INR→IQD` is
+  corrected from 11 to 13⅓ rupees, after the Central Bank of Iraq. Better cited at B: `X-EEM→X-EER` (the Monetary Law of 1927 gives the ratio; it took
+  force when Eesti Pank received £1,000,000 of the League of Nations loan, a day not yet found), `X-SUL→SUR`, `X-EAS→ETB`, `X-PAP→ILP` (17 August
+  1948), `ZAR→SZL` (6 September 1974) and `X-XWP→X-GMP`. Not read: São Tomé's central bank history (expired certificate), and the pages of the central
+  banks of Oman, Somalia and the United Arab Emirates, which don't answer scripts.
 - **Leads:** Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
   5 April 2024, where the app has 8 April, but not the figure 2,498.7242. The Bank of Guatemala gives 60 pesos to the quetzal, without a day.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and

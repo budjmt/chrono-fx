@@ -4842,7 +4842,7 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 		}
 	});
 
-	it('takes changeovers from laws and central banks’ own histories (R-113, fifth and sixth packets)', () => {
+	it('takes changeovers from laws and central banks’ own histories (R-113, fifth to seventh packets)', () => {
 		for (const [from, to, date, ratio, source] of [
 			['AUD', 'PGK', '1975-04-19', 1, 'rba-ar-1975-png'],
 			['ZAR', 'BWP', '1976-08-23', 1, 'bw-bob-currency'],
@@ -4852,9 +4852,15 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['X-FRR', 'XPF', '1945-12-25', 2.4, 'fr-ieom-cfp-2014'],
 			['USD', 'DOP', '1947-10-13', 1, 'do-ley-monetaria-1528'],
 			['ZWD', 'X-ZWN', '2006-08-01', 1000, 'zw-si-199-2006'],
-			['X-ZWN', 'ZWR', '2008-08-01', 1e10, 'zw-si-109-2008']
+			['X-ZWN', 'ZWR', '2008-08-01', 1e10, 'zw-si-109-2008'],
+			['X-AOE', 'AOK', '1977-01-08', 1, 'ao-lei-71a-1976'],
+			['X-DEP', 'X-DER', '1924-10-11', 1e12, 'bundesbank-historical-amounts'],
+			['MZE', 'MZM', '1980-06-16', 1, 'mz-lei-3-1980']
 		] as const)
 			expect(link(from, to)).toMatchObject({ date, ratio, tier: 'A', source: `lineage-${source}` });
+		// The Central Bank of Iraq's 13.33 rupees, not Wikipedia's 11.
+		near(link('INR', 'IQD').ratio, 40 / 3, 1e-9);
+		expect(link('INR', 'IQD')).toMatchObject({ tier: 'B', source: 'lineage-iq-cbi-history' });
 		// Guyana's dollar followed the West Indian dollar, not the East Caribbean one.
 		expect(history.lineage.some((x) => x.from === 'XCD' && x.to === 'GYD')).toBe(false);
 	});

@@ -362,7 +362,7 @@ test.describe('time dimension (M2)', () => {
 		const search = page.getByRole('searchbox', { name: 'Search sources' });
 		// Every Wikipedia article counts, once, however many changes cite it.
 		const count = page.locator('.sources .count');
-		await expect(count).toContainText(/^\s*\d{3} unique sources, \d{3} citations/);
+		await expect(count).toContainText(/^\s*\d{3} unique sources, \d{3,} citations/);
 		await search.fill('Costa Rican peso wikipedia');
 		await expect(count).toContainText('1 unique source, ');
 		await search.fill('Costa Rican peso');

@@ -344,6 +344,42 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://nbg.gov.ge/en/media/news/natia-turnava-i-congratulate-the-entire-nation-on-the-30th-anniversary-of-the-lari-our',
 		html: true
 	},
+	'ru-prlib-1961': {
+		citation: 'Presidential Library (Russia), “Денежная реформа 1961 г.”',
+		url: 'https://www.prlib.ru/history/618911',
+		text: 'https://www.prlib.ru/history/618911',
+		html: true
+	},
+	'iq-cbi-history': {
+		citation: 'Central Bank of Iraq, “تاريخ البنك المركزي العراقي” (history of the bank)',
+		url: 'https://cbi.iq/page/39',
+		text: 'https://cbi.iq/page/39',
+		html: true
+	},
+	'il-boi-currency-system': {
+		citation: 'Bank of Israel, “The Israeli Currency System”',
+		url: 'https://boi.org.il/en/economic-roles/coins/currency-system/',
+		text: 'https://boi.org.il/en/economic-roles/coins/currency-system/',
+		html: true
+	},
+	'sz-cbe-50': {
+		citation: 'Central Bank of Eswatini, “Central Bank of Eswatini’s 50th Anniversary” (BIS, 2024)',
+		url: 'https://www.bis.org/review/r240813l.htm',
+		text: 'https://www.bis.org/review/r240813l.htm',
+		html: true
+	},
+	'gm-cbg-currency': {
+		citation: 'Central Bank of The Gambia, “Evolution of Currency in The Gambia”',
+		url: 'https://www.cbg.gm/evolution-of-currency-in-the-gambia',
+		text: 'https://www.cbg.gm/evolution-of-currency-in-the-gambia',
+		html: true
+	},
+	'bundesbank-historical-amounts': {
+		citation: 'Deutsche Bundesbank, “Purchasing power comparisons of historical monetary amounts”',
+		url: 'https://www.bundesbank.de/en/statistics/economic-activity-and-prices/producer-and-consumer-prices/purchasing-power-comparisons-of-historical-monetary-amounts-795290',
+		text: 'https://www.bundesbank.de/en/statistics/economic-activity-and-prices/producer-and-consumer-prices/purchasing-power-comparisons-of-historical-monetary-amounts-795290',
+		html: true
+	},
 	'kz-komissiya-1993': {
 		citation:
 			'Kazakhstan, State Commission for the Introduction of the National Currency, Resolution No. 1 of 12 November 1993, items 1–2',
@@ -3190,6 +3226,36 @@ export const BOOKS = {
 		url: 'https://repositoriocultural.bancentral.gov.do/items/7e76bd2a-7e9c-44a1-af69-8c1be114bc98/full',
 		file: '.cache/books/do-ley-monetaria-1528.pdf',
 		offset: 0
+	},
+	'ao-lei-71a-1976': {
+		citation:
+			'Angola, Lei n.º 71-A/76 (11 November 1976) and Lei n.º 1/77 (7 January 1977), on the kwanza and the exchange of notes',
+		url: 'https://www.marxists.org/portugues/tematica/mpla/pdf/98.pdf',
+		file: '.cache/books/ao-lei-71a-1976.pdf',
+		offset: -2
+	},
+	'mz-lei-3-1980': {
+		citation:
+			'Mozambique, Lei n.º 3/80 (16 June 1980), on the exchange of notes, art. 2, in Criação da moeda nacional: o metical (Maputo: CEDIMO)',
+		url: 'https://www.mozambiquehistory.net/economy/finance/money/19800616_lei_sobre_troca.pdf',
+		file: '.cache/books/mz-lei-3-1980.pdf',
+		offset: -12,
+		ocrPages: [14],
+		ocrLang: 'ita'
+	},
+	'ee-currency-laws-1927': {
+		citation: 'Eesti Pank (1927), Estonian Currency Reform Laws of 1927, Monetary Law',
+		url: 'https://www.digar.ee/viewer/en/nlib-digar:301519',
+		file: '.cache/books/ee-currency-laws-1927.pdf',
+		offset: 2,
+		ocrPages: [31, 32]
+	},
+	'mauri-ethiopia-2008': {
+		citation:
+			'Mauri, A. (2008). The Re-establishment of Ethiopia’s Monetary and Banking Systems. University of Milan, Working Paper 2008-11',
+		url: 'https://air.unimi.it/retrieve/handle/2434/59613/90643/Deas2008_11wp.pdf',
+		file: '.cache/books/mauri-ethiopia-2008.pdf',
+		offset: 1
 	},
 	'py-regimen-1943': {
 		citation:

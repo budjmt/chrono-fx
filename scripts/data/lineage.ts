@@ -1864,7 +1864,21 @@ export const LINEAGE: LineageLink[] = [
 			book('banxico-monedas', 40, 'El presente Decreto entrará en vigor el 1º de enero de 1993')
 		)
 	),
-	link('MZE', 'MZM', '1980-06-16', 1, 'B', { ...WIKI('Mozambican metical'), note: 'At par' }),
+	link(
+		'MZE',
+		'MZM',
+		'1980-06-16',
+		1,
+		'A',
+		OFFICIALS(
+			'MZE → MZM',
+			book('mz-lei-3-1980', 14, [
+				'partir do dia 16 de',
+				'Assim, por cada Escudo',
+				'pago um Metical'
+			])
+		)
+	),
 	link(
 		'PES',
 		'PEI',
@@ -2878,7 +2892,10 @@ export const LINEAGE: LineageLink[] = [
 		primarySuccessor: true
 	},
 	link('X-XWP', 'SLL', '1964-08-04', 0.5, 'B', WIKI('Sierra Leonean leone')),
-	link('X-XWP', 'X-GMP', '1964-10-01', 1, 'B', WIKI('British West African pound')),
+	link('X-XWP', 'X-GMP', '1964-10-01', 1, 'B', {
+		...WIKI('British West African pound'),
+		seeAlso: ALSO('X-XWP → X-GMP', doc('gm-cbg-currency', 'came into force 1st. October 1964'))
+	}),
 	link(
 		'X-NGP',
 		'NGN',
@@ -3628,10 +3645,13 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Papiermark'),
 		note: 'The same mark, off the gold standard from August 1914'
 	}),
-	link('X-DEP', 'X-DER', '1924', 1e12, 'B', {
-		...WIKI('Reichsmark'),
-		seeAlso: ALSO(
+	link('X-DEP', 'X-DER', '1924-10-11', 1e12, 'A', {
+		...OFFICIALS(
 			'X-DEP → X-DER',
+			doc('bundesbank-historical-amounts', [
+				'The exchange rate of the Mark against the Reichsmark was set at 1 Reichsmark = 1 trillion Mark',
+				'until the Reichsmark was introduced on 11 October 1924'
+			]),
 			book(
 				'bundesbank-papiergeld',
 				47,
@@ -4194,7 +4214,16 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'The rand stays legal tender in Namibia'
 	}),
-	link('ZAR', 'SZL', '1974', 1, 'B', WIKI('Swazi lilangeni')),
+	link('ZAR', 'SZL', '1974-09-06', 1, 'B', {
+		...WIKI('Swazi lilangeni'),
+		seeAlso: ALSO(
+			'ZAR → SZL',
+			doc('sz-cbe-50', [
+				'September 1974 when the national currency',
+				'issued to Emaswati as legal tender'
+			])
+		)
+	}),
 	link('ZAR', 'LSL', '1980-01-22', 1, 'A', {
 		...OFFICIALS(
 			'ZAR → LSL',
@@ -4595,7 +4624,21 @@ export const LINEAGE: LineageLink[] = [
 		...WIKI('Maldivian rufiyaa', '2026-12-15'),
 		note: 'The Maldives had used the Ceylonese rupee: “the Sultanate came to use the Ceylonese rupee.”'
 	}),
-	link('X-EAS', 'ETB', '1945-07-23', 2, 'B', WIKI('Ethiopian birr', '2026-12-15')),
+	link(
+		'X-EAS',
+		'ETB',
+		'1945-07-23',
+		2,
+		'B',
+		OFFICIALS(
+			'X-EAS → ETB',
+			book(
+				'mauri-ethiopia-2008',
+				6,
+				'denominated in East African shillings at 23 July 1945 was to be converted into Ethiopian dollars. That rate was two shillings per Ethiopian dollar'
+			)
+		)
+	),
 	link('EGP', 'X-PAP', '1927-11-01', 0.975, 'B', WIKI('Palestine pound', '2026-12-15')),
 	link('NLG', 'SRG', '1940', 1, 'C', WIKI('Surinamese guilder', '2026-12-15')),
 	link('USD', 'DOP', '1947-10-13', 1, 'A', {
@@ -4776,10 +4819,11 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'The Free State used sterling from 1922 and issued its own pound from 1928, pegged 1:1 with sterling. Each converts by its own value, not through this link.'
 	}),
-	link('INR', 'IQD', '1932-04-01', 11, 'C', {
-		...WIKI('Iraqi dinar', '2026-12-15'),
+	link('INR', 'IQD', '1932-04-01', 40 / 3, 'B', {
+		...OFFICIALS('INR → IQD', doc('iq-cbi-history', 'دينار = 13.33 روبية')),
+		seeAlso: [WIKI('Iraqi dinar', '2026-12-15').ref],
 		informational: true,
-		note: 'Wikipedia gives 11 rupees to the dinar. The dinar was at par with sterling and the rupee at £1 = ₹13.33, which would make it 13⅓ (derived), so the 11 is doubtful. Each converts by its own value, not through this link.'
+		note: 'The central bank gives 13.33 rupees to the dinar; at par with sterling and £1 = 13⅓ rupees, 13⅓ (derived). Wikipedia, which gives the day, has 11. Each converts by its own value, not through this link.'
 	}),
 	// Display only (R-024, 2026-12-16): the Maria Theresa thaler, the two riels and the commodity monies.
 	link('X-ATT', 'X-AHG', '1754', 0.5, 'B', {
