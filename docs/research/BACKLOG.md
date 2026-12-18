@@ -154,8 +154,14 @@ for access or a decision documents the checks that apply to those outcomes.
 | [R-113](#r-113) | Lineage citations: the 218 links R-006 didn't reach                              | P3  | open       |             | R-006                                        |
 | [R-114](#r-114) | Retail prices in Portugal's African colonies, 1939–53                            | P2  | done       | Claude Code | R-112                                        |
 | [R-115](#r-115) | Yearly prices R-109 left: unsettled cases, the WEO loader and a build check      | P2  | open       |             | R-109                                        |
+| [R-116](#r-116) | Currency events before 1914                                                      | P2  | claimed    | Claude Code | R-100                                        |
+| [R-117](#r-117) | Events for currencies in use that have none, and events since 2000               | P2  | claimed    | Claude Code | R-100                                        |
+| [R-118](#r-118) | Fuller histories for the 52 currencies with the shortest                         | P2  | claimed    | Claude Code |                                              |
+| [R-119](#r-119) | Currencies still missing: Asia and Africa                                        | P3  | claimed    | Claude Code | R-024                                        |
+| [R-120](#r-120) | Currencies still missing: Europe                                                 | P3  | claimed    | Claude Code | R-024                                        |
+| [R-121](#r-121) | A second picture for currencies that have only one                               | P3  | claimed    | Claude Code | R-086                                        |
 
-Next free ID: **R-116**.
+Next free ID: **R-122**.
 
 ---
 
@@ -4725,3 +4731,115 @@ need no change. Corrections are proposed for Guinea 2014–15, St Lucia 2020–2
 - **Second sources:** the OECD's prices can't confirm the World Bank's. Both have the same wrong figures for South Africa 2004–2008
   ([R-001](#r-001)). Check against the statistics office, and use `CPI_RATES` in `stale-cpi.ts` for official yearly rates.
 - **Acceptance:** S1–S5.
+
+<a id="r-116"></a>
+
+### R-116 · Currency events before 1914
+
+P2 · Suited to: Claude Code, Codex · Origin: the content survey of 2026-12-18 · Claimed 2026-12-18 by Claude Code
+
+Of the 588 events on 2026-12-18, two are dated before 1900 (one in the 1600s, one in the 1700s) and one is from the 1910s. The
+catalogue has 233 currencies that start before 1900, and 187 of them have no event.
+
+- **Question:** for the main currencies before 1914, when was convertibility suspended or resumed, a metal standard adopted or left, or
+  the coin's legal content or official rate changed, where that made no new currency?
+- **Scope:** In: to 1913, starting with the 1700s and 1800s. Leads, all unverified: the Bank of England's restriction (1797) and
+  resumption (1821), the American greenbacks (1862) and resumption (1879), France in 1848–50 and 1870–78, Italy's corso forzoso
+  (1866), Austria, Russia, Spain, Portugal, Argentina, Brazil and Chile, the Latin Monetary Union, the closing of India's mints
+  (1893) and the moves to gold of the 1870s–1890s. Out: changes of currency, which are the lineage's; 1914 on (R-100).
+- **Deliverables:** events for `scripts/data/currency-events.ts`, each with date, kind, rate if set, text, tier and a checked quote. If a kind
+  of event doesn't exist yet (`CurrencyEvent` in `src/lib/domain/types.ts`), propose it to the user.
+- **Acceptance:** S1–S5; the 25 best-known pre-1914 currencies covered, or listed with what was searched.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate findings that
+  follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence question or a choice between
+  two defensible sources goes to the user first.
+
+<a id="r-117"></a>
+
+### R-117 · Events for currencies in use that have none, and events since 2000
+
+P2 · Suited to: Claude Code, Codex · Origin: the content survey of 2026-12-18 · Claimed 2026-12-18 by Claude Code
+
+On 2026-12-18, 57 of the 155 ISO currencies in use had no event, the boliviano, cedi, sol, złoty, Romanian leu, Turkish lira, lari,
+dram and Syrian pound among them. Only 54 of the 588 events are from 2000 on, since R-100's IMF volumes end in 1999.
+
+- **Question:** for each of the 57, which pegs, devaluations, revaluations or floats has it had? And which such events since 2000
+  are missing for the other currencies in use?
+- **Scope:** In: the 57 from their start to today; every currency in use from 2000. Out: events before 1914 (R-116); metals (XAU, XAG); moves of a
+  basket or crawling peg of a few percent, as R-100 decided.
+- **Leads (unverified):** the IMF's _Annual Report on Exchange Arrangements and Exchange Restrictions_ from 2000; central banks' own
+  histories and press releases; IMF country reports.
+- **Acceptance:** S1–S5; each of the 57 has an event, or a line saying why it has none.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate findings that
+  follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence question or a choice between
+  two defensible sources goes to the user first.
+
+<a id="r-118"></a>
+
+### R-118 · Fuller histories for the 52 currencies with the shortest
+
+P2 · Suited to: Claude Code · Origin: the content survey of 2026-12-18 · Claimed 2026-12-18 by Claude Code
+
+On 2026-12-18, 52 currencies had under 400 characters of history and no quotation of their own: ALK, ARA, AWG, BOP, BRC, BRE, BRL, CLE, ECS,
+FJD, IEP, ISJ, JMD, MKN, MZM, NAD, NIC, PEI, PES, ROL, SIT, SLE, SLL, SRG, TMM, UAH, UGS, UYP, UYU, X-ATC, X-ATK, X-AUP, X-BSP, X-EAS,
+X-GHN, X-GRC, X-GRR, X-ICP, X-INF, X-JMP, X-KRY, X-NHF, X-NIR, X-NZP, X-PLM, X-ROE, X-ROU, X-TWL, X-VIR, X-XWP, YDD and ZMK.
+
+- **Question:** what does a reader need to know about each: why it was made, what it replaced, what happened to its value, how it ended?
+- **Scope:** the text in `static/data/core/details.json` (its builder and sources, not the built file). Use the article section about that very
+  currency where the article covers several, or quotations from central banks, laws and histories, as the 340 currencies that have them
+  do. Both Nicaraguan córdobas and both modern drachmas come first: they have under 200 characters each. Out: new design.
+- **Acceptance:** S1, S4, S5; each of the 52 covered, or listed with what was searched; licences recorded.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate findings that
+  follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence question or a choice between
+  two defensible sources goes to the user first.
+
+<a id="r-119"></a>
+
+### R-119 · Currencies still missing: Asia and Africa
+
+P3 · Suited to: Claude Code, Deep Research · Origin: [R-024](#r-024), [R-095](#r-095) (2026-12-18) · Claimed 2026-12-18 by Claude Code
+
+A search of the catalogue's names and aliases on 2026-12-18 found none of these. Their details are leads, all unverified: Korea's mun, yang and
+won before the Korean yen of 1910; Vietnam's cash coins before the piastre; Tibet's tangka and srang; Hyderabad's rupee; the Hejaz's and
+Saudi Arabia's riyal before 1952; Ethiopia's birr before 1945; the Central Asian khanates' tenga; the Japanese issues of the
+Netherlands Indies (R-095 has the doubtful figures).
+
+- **Question:** for each, its dates, units, issuer, what it came from and became, and what it was worth: by its metal, a rate or prices.
+- **Deliverables:** a list ranked by the evidence; for the best supported, proposed catalogue entries, links, values with tiers, a history, a
+  symbol if one was in use, and a picture whose licence allows it. Add others found on the way.
+- **Acceptance:** S1–S5; at least five proposed in full, or the searches that failed recorded.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Which currencies to add, and their codes, is
+  the user's decision: propose a ranked list with evidence before changing the catalogue.
+
+<a id="r-120"></a>
+
+### R-120 · Currencies still missing: Europe
+
+P3 · Suited to: Claude Code, Deep Research · Origin: [R-024](#r-024), [R-096](#r-096) (2026-12-18) · Claimed 2026-12-18 by Claude Code
+
+A search of the catalogue's names and aliases on 2026-12-18 found none of these. Their details are leads, all unverified: the Papal States' scudo
+and lira; Sardinia-Piedmont's scudo and lira; Sicily's own money; Lombardy–Venetia's lira and florin; the Danzig gulden; the Saar's francs;
+Fiume's krone; the Swiss cantons' money before the franc of 1850; Norway's money before 1816; Ukraine's of 1917–1920 (R-096).
+
+- **Question:** as R-119. Check first that an existing currency doesn't already stand for it (the Danish and Swiss ones may).
+- **Deliverables:** as R-119.
+- **Acceptance:** S1–S5; at least five proposed in full, or the searches that failed recorded.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Which currencies to add, and their codes, is
+  the user's decision: propose a ranked list with evidence before changing the catalogue.
+
+<a id="r-121"></a>
+
+### R-121 · A second picture for currencies that have only one
+
+P3 · Suited to: Claude Code · Origin: the content survey of 2026-12-18 · Claimed 2026-12-18 by Claude Code
+
+On 2026-12-18, 148 currencies had a single picture of their money (flags aside), and 89 of those were in use for ten years or more: the UAE
+dirham, taka, Barbadian dollar, Turkish lira and South Korean hwan among them.
+
+- **Question:** for each of the 89, longest in use first, a second picture that shows something else: a coin where there is a note, or another period.
+- **Scope:** the rules of [scripts/pictures/README.md](../../scripts/pictures/README.md) and decision D15 (docs/spec.md). Out: currencies
+  with no picture, and missing centuries, which are R-086's; R-086's dead ends.
+- **Acceptance:** S1, S4; each file's licence, source page and date shown; the currencies left with one picture listed with what was searched.
+- **Authorized writes:** the task's folder, its entry here and its row in INDEX.md. Claude Code may also integrate findings that
+  follow existing rules and decisions, with the checks in the sourcing guide. A new rule, a licence question or a choice between
+  two defensible sources goes to the user first.
