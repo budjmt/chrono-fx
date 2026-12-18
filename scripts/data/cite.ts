@@ -458,6 +458,18 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://de.wikisource.org/wiki/Verordnung,_betreffend_die_Einf%C3%BChrung_der_Reichsw%C3%A4hrung',
 		html: true
 	},
+	'no-nb-smu': {
+		citation: 'Norges Bank, “Utdyping om den skandinaviske myntunion”',
+		url: 'https://www.norges-bank.no/tema/Om-Norges-Bank/historie/norges-banks-historie/e3-artikkel2/1873-/1875-utdyping-om-smu/',
+		text: 'https://www.norges-bank.no/tema/Om-Norges-Bank/historie/norges-banks-historie/e3-artikkel2/1873-/1875-utdyping-om-smu/',
+		html: true
+	},
+	'bo-ley-1863': {
+		citation: 'Bolivia, Ley de 29 de junio de 1863 (moneda nacional), in Lexivox',
+		url: 'https://www.lexivox.org/norms/BO-L-18630629-6.xhtml',
+		text: 'https://www.lexivox.org/norms/BO-L-18630629-6.xhtml',
+		html: true
+	},
 	'at-bka-1925': {
 		citation: 'Austria, Federal Chancellery, “Jahr 1925”',
 		url: 'https://www.bundeskanzleramt.gv.at/bundeskanzleramt/besuchen-sie-uns/gang-der-geschichte/1925.html',
@@ -3328,6 +3340,33 @@ export const BOOKS = {
 		url: 'https://s3.amazonaws.com/pmarchives.spmc/pm334-2021-danish-and-american-national-banks-virgin-islands.pdf',
 		file: '.cache/books/vi-national-banks.pdf',
 		offset: -291
+	},
+	'se-rskr-1873-97': {
+		citation:
+			'Sweden, Riksdagens skrivelse 1873:97 (24 May 1873), on the coinage act and the act on the change to it',
+		url: 'https://weburn.kb.se/riks/tv%C3%A5kammarriksdagen/pdf/web/1873/web_rskr_1873____97/rskr_1873____97.pdf',
+		file: '.cache/books/se-rskr-1873-97.pdf',
+		offset: -32
+	},
+	'ni-conversion-1912': {
+		citation: 'Nicaragua, Ley de Conversión Monetaria (20 March 1912), art. 1',
+		url: 'https://www.leybook.com/doc/22428/pdf',
+		file: '.cache/books/ni-conversion-1912.pdf',
+		offset: 0
+	},
+	'ni-tipo-cambio-1913': {
+		citation:
+			'Nicaragua, Decreto Ejecutivo of 28 February 1913 (official rate for the conversion), art. 2',
+		url: 'https://www.leybook.com/doc/22426/pdf',
+		file: '.cache/books/ni-tipo-cambio-1913.pdf',
+		offset: 0
+	},
+	'ps-currency-order-1927': {
+		citation:
+			'The Palestine Currency Order, 1927, art. 4, London Gazette, no. 33250 (22 February 1927)',
+		url: 'https://www.thegazette.co.uk/London/issue/33250/page/1184/data.pdf',
+		file: '.cache/books/ps-currency-order-1927.pdf',
+		offset: -1183
 	},
 	'py-regimen-1943': {
 		citation:

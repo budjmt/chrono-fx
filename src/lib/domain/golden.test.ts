@@ -4858,6 +4858,8 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['MZE', 'MZM', '1980-06-16', 1, 'mz-lei-3-1980'],
 			['X-PTR', 'PTE', '1911-05-22', 1000, 'pt-dg-122-1911'],
 			['X-AHG', 'X-AHK', '1892-08-11', 0.5, 'at-krone-1892'],
+			['X-NOR', 'NOK', '1875-04-17', 0.25, 'no-nb-smu'],
+			['X-NIP', 'X-NIR', '1912-03-20', 12.5, 'ni-conversion-1912'],
 			['X-ATK', 'X-ATC', '1925-01-01', 10_000, 'at-schilling-1924'],
 			['X-AOM', 'X-AOP', '1914-01-01', 1000, 'pt-dg-219-1913'],
 			['X-CVR', 'CVE', '1914-01-01', 1000, 'pt-dg-219-1913'],

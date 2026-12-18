@@ -4681,7 +4681,17 @@ export const LINEAGE: LineageLink[] = [
 			)
 		)
 	),
-	link('EGP', 'X-PAP', '1927-11-01', 0.975, 'B', WIKI('Palestine pound', '2026-12-15')),
+	link('EGP', 'X-PAP', '1927-11-01', 0.975, 'B', {
+		...WIKI('Palestine pound', '2026-12-15'),
+		seeAlso: ALSO(
+			'EGP → X-PAP',
+			book(
+				'ps-currency-order-1927',
+				1184,
+				'one Palestine pound for every nine hundred and seventy-five thousandths of an Egyptian pound'
+			)
+		)
+	}),
 	link('NLG', 'SRG', '1940', 1, 'C', WIKI('Surinamese guilder', '2026-12-15')),
 	link('USD', 'DOP', '1947-10-13', 1, 'A', {
 		...OFFICIALS(

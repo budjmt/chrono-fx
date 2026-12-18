@@ -275,7 +275,28 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(100, 'centavo')],
 			quote: 'It was subdivided into 100 centavos and when it was introduced, it was worth 8 reales'
 		},
-		successors: [{ to: 'X-NIR', date: '1912', ratio: 12.5, article: 'Nicaraguan peso' }]
+		successors: [
+			{
+				to: 'X-NIR',
+				date: '1912-03-20',
+				ratio: 12.5,
+				article: 'Nicaraguan peso',
+				tier: 'A',
+				official: {
+					cites: [
+						book('ni-conversion-1912', 1, [
+							'aprobado el 20 de marzo de 1912',
+							'La Unidad Monetaria de la República se denominará “Córdova'
+						]),
+						book('ni-tipo-cambio-1913', 1, [
+							'contados del 23 de marzo hasta el 23 de setiembre del corriente año',
+							'doce cincuenta billetes nacionales por un Córdoba'
+						])
+					]
+				},
+				note: 'The law of 20 March 1912 made the córdoba the unit. Peso notes were exchanged for it from 23 March to 23 September 1913.'
+			}
+		]
 	},
 	{
 		id: 'X-GRP',
@@ -563,7 +584,10 @@ export const OLDER: OlderCurrency[] = [
 				date: '1873',
 				ratio: 1,
 				article: 'Swedish krona',
-				note: 'The riksdaler riksmynt, once called riksgälds, which prices were in'
+				official: {
+					cites: [book('se-rskr-1873-97', 40, 'en Krona räknas lika med En Riksdaler Riksmynt')]
+				},
+				note: 'The riksdaler riksmynt, once called riksgälds, which prices were in. Public accounts had to be in kronor from 1 January 1875.'
 			}
 		]
 	},
@@ -583,7 +607,24 @@ export const OLDER: OlderCurrency[] = [
 			units: [u(120, 'skilling', 'skilling')],
 			quote: 'renaming the specie coin as the Speciedaler but still divided into 120 skillings'
 		},
-		successors: [{ to: 'NOK', date: '1875', ratio: 0.25, article: 'Norwegian rigsdaler' }]
+		successors: [
+			{
+				to: 'NOK',
+				date: '1875-04-17',
+				ratio: 0.25,
+				article: 'Norwegian rigsdaler',
+				tier: 'A',
+				official: {
+					cites: [
+						doc('no-nb-smu', [
+							'til speciedaler ble brutt 17. april 1875 da en ny lov om pengevesenet ble vedtatt',
+							'Ved omveksling fikk man 4 kroner for en speciedaler'
+						])
+					]
+				},
+				note: 'The krone was also a unit beside the speciedaler from 1 January 1874.'
+			}
+		]
 	},
 	{
 		id: 'X-LUR',
@@ -999,7 +1040,23 @@ export const OLDER: OlderCurrency[] = [
 		years: [1827, 1863],
 		economy: 'BO',
 		cite: wiki('Bolivian sol', 'The sol was the currency of Bolivia between 1827 and 1864.'),
-		successors: [{ to: 'BOL', date: '1864', ratio: 8, article: 'Bolivian sol' }]
+		successors: [
+			{
+				to: 'BOL',
+				date: '1864',
+				ratio: 10,
+				article: 'Bolivian sol',
+				official: {
+					cites: [
+						doc(
+							'bo-ley-1863',
+							'La relacion entre el valor de la moneda de este decreto y la circulante de 400 granos, es de cinco á cuatro ó de 100 á 80'
+						)
+					]
+				},
+				note: 'Derived: the peso of 400 grains struck from 1859 was the piece of 8 soles, and the law puts the boliviano at 5/4 of it, so 10 soles. The article gives 8.'
+			}
+		]
 	},
 	{
 		id: 'X-TNR',

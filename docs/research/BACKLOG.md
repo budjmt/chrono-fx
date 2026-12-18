@@ -4645,6 +4645,11 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   could be changed) rise to A, from Austria's law database (RIS). `X-DET→X-DEG` and `X-DES→X-DEG` cite the coinage act of 9 July 1873 (3 and
   1 5/7 marks) and the ordinance of 22 September 1875 (in force everywhere on 1 January 1876); they stay at B, since states changed over on
   different days.
+- **Tenth packet (Claude Code, 2026-12-18):** `X-NOR→NOK` (Norges Bank: the act of 17 April 1875, 4 kroner to the speciedaler) and `X-NIP→X-NIR` (the
+  law of 20 March 1912; 12.50 notes by the decree of 28 February 1913) rise to A. `X-BOS→BOL` is corrected from 8 to 10 soles, B: the law of 29
+  June 1863 puts the boliviano at 5/4 of the 400-grain peso, the piece of 8 soles struck from 1859 (derived; Wikipedia gives 8). Better cited at
+  B: `X-SER→SEK` (the Riksdag's text of the act of 1873: one krona to the riksdaler riksmynt; the day is open, since public accounts had until 1
+  January 1875) and `EGP→X-PAP` (the Palestine Currency Order, 1927, which leaves the day to a proclamation).
 - **Leads:** Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
   5 April 2024, where the app has 8 April, but not the figure 2,498.7242. The Bank of Guatemala gives 60 pesos to the quetzal, without a day.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and
