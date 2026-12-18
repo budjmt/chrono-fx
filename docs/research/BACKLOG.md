@@ -1538,7 +1538,10 @@ or McCusker (1978). Each item says what is known; see R-097 for the sources read
    Ceylon Coins and Currency (1924), p. 145's table of the rix-dollar in pence by the coins it was reckoned against
    (42.2d in 1784, 31.0 in 1787, 31.3–31.7 in 1788, 26.8–27.7 in 1791, 27.4 in 1792, 28.1–28.9 in 1793, 27.4 in 1795,
    about 22 in 1795/6, read from the page image), and p. 147's 9⅜ to the pound for the notes of 1800, all C; the Spanish-Filipino peso in 1877–1897 (`X-PHF`, the "fictitious gold
-   standard").
+   standard"): 1894 done 2026-12-17 from Kemmerer, Modern Currency Reforms (1916), p. 251 (Manila's average exchange
+   30.19d against the Mexican peso's bullion 24.59d, so 30.0 g of silver, derived, C). His monthly Manila rates for
+   1893–1904 are in his Second Annual Report as Chief of the Division of the Currency for the Philippine Islands,
+   pp. 23–26, not found online.
 
 - **Question:** for each, a dated figure and a source that gives it.
 - **Acceptance:** S1–S5; proposed entries, values and tiers, or a record of the sources searched.

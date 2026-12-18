@@ -11939,6 +11939,19 @@ const SPANISH_FILIPINO_SILVER: Standard[] = [
 		source: 'wiki-philippine-peso'
 	},
 	{
+		years: [1894, 1894],
+		grams: (27.07 * 0.903 * 30.19) / 24.59,
+		tier: 'C',
+		how: 'Under the “fiduciary standard” of 1877–1898, with Mexican pesos kept out, the peso passed above its silver. In 1894 Manila’s exchange on London averaged 30.19d to the peso against the Mexican peso’s bullion value of 24.59d (Kemmerer, from the Hongkong and Shanghai Bank’s Manila records): the peso bought as much as 30.0 g of silver (derived, 24.44 g × 30.19 / 24.59).',
+		cites: [
+			book('kemmerer-1916', 251, [
+				'average exchange rate was 30.19d., and the average bullion',
+				'value of the Mexican peso in London was 24.59d'
+			])
+		],
+		source: 'kemmerer-1916'
+	},
+	{
 		years: [1898, 1903],
 		grams: 27.07 * 0.903,
 		tier: 'C',

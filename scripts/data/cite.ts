@@ -1565,6 +1565,19 @@ const lon = (edition: string, scan: string, offset: number): Book => ({
 });
 
 export const BOOKS = {
+	// R-104: the Philippine peso's gold value under the "fiduciary standard" of 1877–1898. Public domain
+	// (1916). Google's scan has no text layer; the page cited is read by OCR. Printed pages; the scan lacks
+	// pp. 248–249, so the offset (15) holds only from p. 250 to about p. 260.
+	'kemmerer-1916': {
+		citation:
+			'Kemmerer, E. W. (1916). Modern Currency Reforms: A History and Discussion of Recent Currency Reforms in India, Porto Rico, Philippine Islands, Straits Settlements and Mexico. New York: Macmillan',
+		url: 'https://archive.org/details/moderncurrencyr00klemgoog',
+		file: '.cache/books/kemmerer-1916.pdf',
+		offset: 15,
+		ocrPages: [251],
+		// OCR loses the left edge of the footnote's last line (checked against the page image).
+		fixes: [['\nrican pesc —', '\nvalue of the Mexican peso in London was 24.59d., —']]
+	},
 	// R-104: the Ceylon rix-dollar under the Dutch, valued in pence, and the first British years. Public
 	// domain (Codrington died in 1942). The Tamil Virtual Academy's scan; its text layer is Tamil OCR, so the
 	// pages cited are read by OCR in English. Printed pages.

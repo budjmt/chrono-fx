@@ -376,6 +376,22 @@ export const SOURCES: Record<string, Source> = {
 			retrieved: '2026-12-14'
 		}
 	},
+	'kemmerer-1916': {
+		id: 'kemmerer-1916',
+		name: 'Kemmerer, Modern Currency Reforms (1916): the Philippine peso against sterling in 1894',
+		url: 'https://archive.org/details/moderncurrencyr00klemgoog',
+		license: 'Public domain (1916)',
+		ref: {
+			type: 'book',
+			author: 'Kemmerer, E. W.',
+			date: '1916',
+			title: 'Modern Currency Reforms',
+			publisher: 'Macmillan',
+			detail: 'p. 251',
+			url: 'https://archive.org/details/moderncurrencyr00klemgoog',
+			retrieved: '2026-12-17'
+		}
+	},
 	'codrington-1924': {
 		id: 'codrington-1924',
 		name: 'Codrington, Ceylon Coins and Currency (1924): the rix-dollar in pence, 1780–1801',
