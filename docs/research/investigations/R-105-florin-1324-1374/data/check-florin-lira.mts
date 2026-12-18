@@ -108,7 +108,7 @@ if (existsSync(SP)) {
 	const split = (l: string) => l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)!.map((c) => c.replace(/,$/, '').replace(/^"|"$/g, ''));
 	for (const l of lines) {
 		const [place, from, , , a, af, b, bf] = split(l);
-		const y = Number(from);
+		const y = Number((from ?? "").slice(0, 4)); // dates may run to the day: "1361.01.12"
 		if (!(y >= 1320 && y <= 1380) || a !== 'Florence, florin of') continue;
 		const per = Number(bf) / Number(af);
 		const key = b === 'England, shilling sterling of' ? 'pence' : b === 'France, tournois, sou of' ? 'tournois' : b === 'Florence, soldo of' && place === 'Florence' ? 'soldi' : '';

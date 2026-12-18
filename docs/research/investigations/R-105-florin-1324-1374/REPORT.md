@@ -12,6 +12,12 @@ lira's years between Zanetti's points are joined by the build (the series' reach
 1333's 16.39 g to Malanima's 14.4 g of 1337 rather than holding at 1333's figure as the check script assumed. The
 livre tournois went to [R-110](../../BACKLOG.md#r-110).
 
+**Corrected 2026-12-17 (R-110):** the check script dropped every Spufford quotation dated to the month or day
+(`Number("1361.01.12")` is not a number). Fixed and rerun against the data before R-105; `data/effect-of-proposal.csv`
+is the rerun. The conclusions hold: the florin in pence for 1350–1374 goes from −15.2% to −0.2% (reported below as
+−2.3%), in soldi from −15.3% to 0.0% and, for 1320–1336, from +17.6% to −0.2%. Finding 5's figures for the livre
+tournois are superseded by [R-110's report](../R-110-livre-tournois-1350-1374/REPORT.md).
+
 ## Headline findings
 
 1. **Cipolla's ratio of 9.4 for 1350–1374 is too low.** Zanetti's table of the florin's value in soldi di piccioli
