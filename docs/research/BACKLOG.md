@@ -4120,9 +4120,9 @@ P3 · Suited to: Codex · Origin: the picture passes of 2026-12-14 ([scripts/pic
   and the Cuban 1 peso of 2006 is left out. Searched again that day for the Gambian pound and the somalo, without
   result: Commons, the Wikipedias' own files, the American Numismatic Society, KENOM, Openverse, Te Papa and the
   Smithsonian (four Gambian records, CC0, but no pictures). Commons's somalo coins come from uCoin and its
-  10 somali note from Ron Wise's site; Flickr's are enamelled pendants from a coin shop. Lead: Museums Victoria's
-  Gambian [8 shillings of 1970](https://collections.museumsvictoria.com.au/items/83101), which a person must open
-  to see its picture and licence.
+  10 somali note from Ron Wise's site; Flickr's are enamelled pendants from a coin shop. Museums Victoria's
+  Gambian [8 shillings of 1970](https://collections.museumsvictoria.com.au/items/83101) is all rights reserved (the
+  user read its page), so it isn't used either. Not searched: the British Museum's collection, behind a bot check.
 - **Question:** a freely licensed (or public-domain) photograph of each, with its source, licence, and the year or
   reign it shows. Under decision D15 (docs/spec.md), a picture of a design under copyright may come from a
   Wikipedia's non-free copy or the issuer's own site, but never from a dealer's or collector's site.
