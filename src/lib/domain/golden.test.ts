@@ -4745,9 +4745,8 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 			['X-SUB', 'X-SUL', '1947-12-16', 10, 'C']
 		] as const)
 			expect(link(from, to)).toMatchObject({ date, ratio, tier });
-		// A source that gives only the day stands beside the one that gives the ratio.
-		expect(link('X-HUP', 'HUF').source).toBe('wikipedia');
-		expect(link('X-HUP', 'HUF').seeAlso?.length).toBe(1);
+		// The decree gives only the day; the central bank's history of the forint gives the ratio.
+		expect(link('X-HUP', 'HUF')).toMatchObject({ ratio: 4e29, date: '1946-08-01', tier: 'A' });
 	});
 
 	it('dates the guaraní from the day its decree-law took effect, not its signing (R-113)', () => {
@@ -4836,12 +4835,17 @@ describe('golden: changeover dates from the laws and central banks (R-005, 2026-
 		}
 	});
 
-	it('takes changeovers from central banks’ own histories (R-113, fifth packet)', () => {
+	it('takes changeovers from laws and central banks’ own histories (R-113, fifth and sixth packets)', () => {
 		for (const [from, to, date, ratio, source] of [
 			['AUD', 'PGK', '1975-04-19', 1, 'rba-ar-1975-png'],
 			['ZAR', 'BWP', '1976-08-23', 1, 'bw-bob-currency'],
 			['XOF', 'X-GNR', '1960-03-01', 1, 'gn-bcrg-revue-2022'],
-			['X-GNR', 'GNS', '1972-10-02', 10, 'gn-bcrg-revue-2022']
+			['X-GNR', 'GNS', '1972-10-02', 10, 'gn-bcrg-revue-2022'],
+			['X-FJP', 'FJD', '1969-01-13', 0.5, 'fj-rbf-50-years'],
+			['X-FRR', 'XPF', '1945-12-25', 2.4, 'fr-ieom-cfp-2014'],
+			['USD', 'DOP', '1947-10-13', 1, 'do-ley-monetaria-1528'],
+			['ZWD', 'X-ZWN', '2006-08-01', 1000, 'zw-si-199-2006'],
+			['X-ZWN', 'ZWR', '2008-08-01', 1e10, 'zw-si-109-2008']
 		] as const)
 			expect(link(from, to)).toMatchObject({ date, ratio, tier: 'A', source: `lineage-${source}` });
 		// Guyana's dollar followed the West Indian dollar, not the East Caribbean one.

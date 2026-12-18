@@ -2894,7 +2894,29 @@ export const OLDER: OlderCurrency[] = [
 		economy: 'FJ',
 		cite: wiki('Fijian pound', 'was the currency of Fiji between 1873 and 1969'),
 		lsd: 'It was subdivided into 20 shillings, each of 12 pence.',
-		successors: [{ to: 'FJD', date: '1969-01-15', ratio: 0.5, article: 'Fijian pound' }]
+		successors: [
+			{
+				to: 'FJD',
+				date: '1969-01-13',
+				ratio: 0.5,
+				article: 'Fijian pound',
+				tier: 'A',
+				official: {
+					cites: [
+						doc(
+							'fj-rbf-50-years',
+							'13 January 1969 officially marked the day the Government proclaimed that the unit of currency in Fiji was the dollar'
+						),
+						book('imf-ar-1970', 134, [
+							'0.435417',
+							'0.870836',
+							'Par value of the Fiji pound, former currency unit. The par value of the new currency did not involve any appreciation or depreciation of the currency'
+						])
+					]
+				},
+				note: 'The ratio is derived from the two par values, 0.435417 pounds and 0.870836 dollars to the US dollar'
+			}
+		]
 	},
 	{
 		id: 'X-TON',

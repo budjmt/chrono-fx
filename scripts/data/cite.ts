@@ -313,6 +313,37 @@ export const DOCS: Record<string, { citation: string; url: string; text: string;
 		text: 'https://www.centralbank.org.bb/news/general-coins-notes',
 		html: true
 	},
+	'zw-si-199-2006': {
+		citation: 'Zimbabwe, Statutory Instrument 199 of 2006, Currency Revaluation Regulations, s. 3',
+		url: 'https://hrlibrary.umn.edu/research/zimbabwe-currencyrevaluation.html',
+		text: 'https://hrlibrary.umn.edu/research/zimbabwe-currencyrevaluation.html',
+		html: true
+	},
+	'zw-si-109-2008': {
+		citation:
+			'Zimbabwe, Statutory Instrument 109 of 2008, Currency Revaluation and Issue of New Currency Regulations',
+		url: 'https://www.law.co.zw/download/presidential-powers-temporary-measures-currency-revaluation-and-issue-of-new-currency-regulations-2008/',
+		text: 'https://www.law.co.zw/download/presidential-powers-temporary-measures-currency-revaluation-and-issue-of-new-currency-regulations-2008/',
+		html: true
+	},
+	'fj-rbf-50-years': {
+		citation: 'Reserve Bank of Fiji, “50 years of Our Currency”',
+		url: 'https://www.rbf.gov.fj/core-functions/currency-management/50-years-of-fijis-currency/',
+		text: 'https://www.rbf.gov.fj/core-functions/currency-management/50-years-of-fijis-currency/',
+		html: true
+	},
+	'ss-boss-notes': {
+		citation: 'Bank of South Sudan, “South Sudan Bank Notes”',
+		url: 'https://boss.gov.ss/bank-notes/',
+		text: 'https://boss.gov.ss/bank-notes/',
+		html: true
+	},
+	'ge-nbg-lari-30': {
+		citation: 'National Bank of Georgia (2025), “30th Anniversary of the Lari”',
+		url: 'https://nbg.gov.ge/en/media/news/natia-turnava-i-congratulate-the-entire-nation-on-the-30th-anniversary-of-the-lari-our',
+		text: 'https://nbg.gov.ge/en/media/news/natia-turnava-i-congratulate-the-entire-nation-on-the-30th-anniversary-of-the-lari-our',
+		html: true
+	},
 	'kz-komissiya-1993': {
 		citation:
 			'Kazakhstan, State Commission for the Introduction of the National Currency, Resolution No. 1 of 12 November 1993, items 1–2',
@@ -3139,6 +3170,25 @@ export const BOOKS = {
 			'Banque Centrale de la République de Guinée (2022), Revue de la monnaie (pages of the PDF)',
 		url: 'https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf',
 		file: '.cache/books/gn-bcrg-revue-2022.pdf',
+		offset: 0
+	},
+	'hu-mnb-forint-70': {
+		citation: 'Magyar Nemzeti Bank (2016), 70 Years of the Forint',
+		url: 'https://www.mnb.hu/letoltes/mnb-70-years-of-the-forint-road-from-hyperinflation-to-price-stability.pdf',
+		file: '.cache/books/hu-mnb-forint-70.pdf',
+		offset: 2
+	},
+	'fr-ieom-cfp-2014': {
+		citation: 'Institut d’émission d’outre-mer (2014), L’histoire du franc Pacifique, chapter 1',
+		url: 'https://www.ieom.fr/IMG/pdf/livre_ieom_f_cfp_10.2014_-_web02_chapitre-1-p1417.pdf',
+		file: '.cache/books/fr-ieom-cfp-2014.pdf',
+		offset: -13
+	},
+	'do-ley-monetaria-1528': {
+		citation:
+			'Dominican Republic, Ley Monetaria No. 1528, Gaceta Oficial 6699, 13 October 1947, art. 20 (pages of the PDF)',
+		url: 'https://repositoriocultural.bancentral.gov.do/items/7e76bd2a-7e9c-44a1-af69-8c1be114bc98/full',
+		file: '.cache/books/do-ley-monetaria-1528.pdf',
 		offset: 0
 	},
 	'py-regimen-1943': {

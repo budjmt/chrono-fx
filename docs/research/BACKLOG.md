@@ -4554,6 +4554,10 @@ P3 · Suited to: Codex or Claude Code · Origin: [R-006](#r-006) (2026-12-18)
   the IMF's annual reports (`X-XWD→XCD`, `X-XWD→GYD`, `X-NZP→NZD`, `X-BSP→BSD`). Two were wrong: Guyana's dollar replaced the West Indian dollar on
   15 November 1965, not the East Caribbean dollar, and Guinea's syli came on 2 October 1972, not in 1971. Kuwait, Barbados and Uganda gain a day
   and stay at B, as do the Qatar and Dubai riyal, Kenya and Ghana, whose official source gives only part.
+- **Sixth packet (Claude Code, 2026-12-18):** 6 more rise to A: `ZWD→X-ZWN` and `X-ZWN→ZWR` (S.I. 199 of 2006 and 109 of 2008), `USD→DOP` (the Monetary
+  Law of 1947), `X-HUP→HUF` (the central bank's history of the forint, beside the decree), `X-FRR→XPF` (the overseas issuing bank, which dates it
+  25 December 1945) and `X-FJP→FJD` (the Reserve Bank of Fiji, 13 January 1969, not the 15th). Not found, or not answering scripts: Zimbabwe's 2009
+  regulations, the Soviet decrees of 1924 and 1960, Germany's Münzgesetz of 1924, Tunisia's Law 58-109, Estonia's Monetary Law of 1927.
 - **Leads:** Zimbabwe's S.I. 60 of 2024 gives the formula and takes effect on
   5 April 2024, where the app has 8 April, but not the figure 2,498.7242. The Bank of Guatemala gives 60 pesos to the quetzal, without a day.
 - **Left:** the rest of the 218. The IMF reports have been searched for those of 1950–1999, so what remains mostly needs laws and

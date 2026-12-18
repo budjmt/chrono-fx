@@ -1358,16 +1358,28 @@ export const LINEAGE: LineageLink[] = [
 		'X-ZWN',
 		'2006-08-01',
 		1000,
-		'B',
-		WIKI('Zimbabwean dollar (1980–2009)', '2026-12-03')
+		'A',
+		OFFICIALS(
+			'ZWD → X-ZWN',
+			doc(
+				'zw-si-199-2006',
+				'with effect from the 1st August, 2006, to the 21st August, 2006, every financial institution shall exchange old bearer cheques for revalued currency or new bearer cheques at the rate of one thousand dollars of the old bearer cheque for one dollar of the revalued currency or new bearer cheque'
+			)
+		)
 	),
 	link(
 		'X-ZWN',
 		'ZWR',
 		'2008-08-01',
 		1e10,
-		'B',
-		WIKI('Zimbabwean dollar (1980–2009)', '2026-12-03')
+		'A',
+		OFFICIALS(
+			'X-ZWN → ZWR',
+			doc(
+				'zw-si-109-2008',
+				'With effect from the 1st August, 2008, to the 31st January, 2009, every financial institution shall accept old bearer cheques at the rate of ten billion dollars of the old bearer cheque for one dollar of the new currency system'
+			)
+		)
 	),
 	link(
 		'ZWR',
@@ -1560,7 +1572,16 @@ export const LINEAGE: LineageLink[] = [
 			)
 		)
 	),
-	link('GEK', 'GEL', '1995-10-02', 1_000_000, 'B', WIKI('Georgian lari')),
+	link('GEK', 'GEL', '1995-10-02', 1_000_000, 'B', {
+		...WIKI('Georgian lari'),
+		seeAlso: ALSO(
+			'GEK → GEL',
+			doc(
+				'ge-nbg-lari-30',
+				'October 2, 1995, when the Lari was declared the sole legal tender across the entire territory of Georgia'
+			)
+		)
+	}),
 	// R-005: the Annual Report gives 1 July and the ratio (p. 70) and the cash issue on 3 July (p. 33).
 	link('GHC', 'GHS', '2007-07-01', 10_000, 'A', {
 		...OFFICIAL(
@@ -3259,10 +3280,16 @@ export const LINEAGE: LineageLink[] = [
 		informational: true,
 		note: 'Madagascar’s franc “was pegged at par to the French franc”; the Madagascar-Comores CFA franc “replaced the franc of Madagascar on 26 December 1945”, and “The CFA franc was worth 1.7 French francs until 1948”.'
 	}),
-	link('X-FRR', 'XPF', '1945-12-26', 2.4, 'B', {
-		...WIKI('CFP franc', '2026-12-16'),
+	link('X-FRR', 'XPF', '1945-12-25', 2.4, 'A', {
+		...OFFICIALS(
+			'X-FRR → XPF',
+			book('fr-ieom-cfp-2014', 16, [
+				'le franc des Colonies françaises du Pacifique (franc CFP)',
+				'à compter du 25 décembre 1945, 100 francs CFP s’échangeaient contre 240 francs métropolitains'
+			])
+		),
 		informational: true,
-		note: '“The CFP franc was created in December 1945, together with the CFA franc”, to spare the colonies the French franc’s devaluation, “From F.CFP 1 = FF 2.40 (FF = French franc) in December 1945”. It was pegged to the dollar, not the franc, until September 1949; each converts by its own value, not through this link.'
+		note: 'Created to spare the colonies the French franc’s devaluation. It was pegged to the dollar, not the franc, until September 1949; each converts by its own value, not through this link.'
 	}),
 	// R-024 (2026-12-16): successors for the currencies that had none, shown only. Where no source
 	// gives a rate, the ratio is the two currencies' metal in the app's own data (derived).
@@ -4145,7 +4172,16 @@ export const LINEAGE: LineageLink[] = [
 		),
 		note: 'Exchanged at par from 8 to 22 November 1997; the link is dated to the first day'
 	}),
-	link('SDG', 'SSP', '2011-07-18', 1, 'B', WIKI('South Sudanese pound')),
+	link('SDG', 'SSP', '2011-07-18', 1, 'B', {
+		...WIKI('South Sudanese pound'),
+		seeAlso: ALSO(
+			'SDG → SSP',
+			doc(
+				'ss-boss-notes',
+				'introduced the South Sudanese Pound (SSP) on 18 July 2011, replacing the Sudanese Pound'
+			)
+		)
+	}),
 	link('PKR', 'BDT', '1972-03-04', 1, 'B', WIKI('Bangladeshi taka')),
 	link('ZAR', 'NAD', '1993-09-15', 1, 'A', {
 		...OFFICIALS(
@@ -4277,16 +4313,20 @@ export const LINEAGE: LineageLink[] = [
 		note: '1:1 for wages, pensions, rents and other regular payments (used here) and for savings up to a limit set by age; 2:1 for other claims and debts; 3:1 for speculative money (Wikipedia, “East German mark”)'
 	}),
 	// Across the 1945–46 hyperinflation: the price index has the same 4 × 10²⁹ in it (marton-2012).
-	link('X-HUP', 'HUF', '1946-08-01', 4e29, 'B', {
-		...WIKI('Hungarian pengő'),
-		seeAlso: ALSO(
+	link('X-HUP', 'HUF', '1946-08-01', 4e29, 'A', {
+		...OFFICIALS(
 			'X-HUP → HUF',
 			doc(
 				'hu-9000-1946',
 				'A pengőben való kötelező számitás helyébe az 1946. évi augusztus 1. napjától a forintértékben való kötelező számitás lép.'
+			),
+			book(
+				'hu-mnb-forint-70',
+				22,
+				'400,000 quadrillion ordinary pengős equalled 200 million tax pengős, which then became equivalent to 1 new forint'
 			)
 		),
-		note: '400 octillion (4×10²⁹) pengő per forint, ending the 1945–46 hyperinflation'
+		note: '4×10²⁹ pengő per forint (a quadrillion here is the long-scale one, 10²⁴), ending the 1945–46 hyperinflation'
 	}),
 	// West Germany's mark is the Reichsmark's main successor (East Germany's took it a few days
 	// later), and the Reichsmark the Deutsche Mark's main predecessor (East Germany's joined it in 1990).
@@ -4558,9 +4598,15 @@ export const LINEAGE: LineageLink[] = [
 	link('X-EAS', 'ETB', '1945-07-23', 2, 'B', WIKI('Ethiopian birr', '2026-12-15')),
 	link('EGP', 'X-PAP', '1927-11-01', 0.975, 'B', WIKI('Palestine pound', '2026-12-15')),
 	link('NLG', 'SRG', '1940', 1, 'C', WIKI('Surinamese guilder', '2026-12-15')),
-	link('USD', 'DOP', '1947', 1, 'B', {
-		...WIKI('Dominican peso', '2026-12-15'),
-		note: 'The dollar “continued to be used alongside the peso oro until 1947”, where the catalogue starts the peso.'
+	link('USD', 'DOP', '1947-10-13', 1, 'A', {
+		...OFFICIALS(
+			'USD → DOP',
+			book('do-ley-monetaria-1528', 7, [
+				'con la publicación de esta',
+				'ilimitado, a la par, de billetes de d'
+			])
+		),
+		note: 'From the law’s publication the dollar and the peso oro were both legal tender, and the central bank exchanged one for the other without limit, at par'
 	}),
 	link('X-XRS', 'X-XMS', '0575', 1, 'C', {
 		...WIKI('Solidus (coin)', '2026-12-15'),
